@@ -44,6 +44,16 @@ namespace RE
 			return func(this);
 		}
 
+		// Ends a_actor's combat and the alarm it raised, as Papyrus Actor.StopCombatAlarm does first (with false, before
+		// Actor::StopCombat and SetAngryAtPlayer(false)): the combat manager's combat with it stopped, the player's
+		// teammates' too where it is the player, the guards arresting it dropped and, unless a_keepAlarm, its alarm ended.
+		void StopCombatAndAlarmOnActor(Actor* a_actor, bool a_keepAlarm)
+		{
+			using func_t = decltype(&ProcessLists::StopCombatAndAlarmOnActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(676054, 2234049) };  // VR: tested
+			return func(this, a_actor, a_keepAlarm);
+		}
+
 		// Every loaded actor within a_radius of the world point, through the engine, so ProcessLists' own actor
 		// arrays are not read.
 		void GetActorsWithinRangeOfPoint(const NiPoint3& a_point, float a_radius, BSScrapArray<NiPointer<Actor>>& a_outActors)

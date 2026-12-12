@@ -1610,6 +1610,26 @@ namespace RE
 			return func(nullptr, 0, this, a_other, a_rank);
 		}
 
+		// The faction that tracks crimes against the actor: the one a quest or script set on the reference, else its base
+		// record's; null where the actor has none or is flagged to have none. A companion's is its own
+		// (CompanionCrimeFaction_<name>), which the player's assault on it marks an enemy of the player.
+		[[nodiscard]] TESFaction* GetCrimeTrackingFaction()
+		{
+			using func_t = decltype(&Actor::GetCrimeTrackingFaction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1108024, 2229787) };  // VR: tested
+			return func(this);
+		}
+
+		// Sets or clears the actor's kAngryWithPlayer flag, which the player's assault on it sets and which keeps it
+		// hostile to the player after combat ends; a change tells the engine to read the actor's hostility again. Papyrus
+		// Actor.StopCombatAlarm clears it last.
+		void SetAngryAtPlayer(bool a_angry)
+		{
+			using func_t = decltype(&Actor::SetAngryAtPlayer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(107262, 2229876) };  // VR: tested
+			return func(this, a_angry);
+		}
+
 		void SetHeading(float a_angle)
 		{
 			using func_t = decltype(&Actor::SetHeading);
