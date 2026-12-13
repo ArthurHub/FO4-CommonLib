@@ -65,19 +65,19 @@ namespace RE
 	public:
 		struct RUNTIME_DATA
 		{
-#define RUNTIME_DATA_CONTENT                                  \
-	BSTArray<std::uint32_t> releasedFormIDArray;   /* 0FF0 */ \
-	bool                    masterSave;            /* 1008 */ \
-	bool                    blockSave;             /* 1009 */ \
-	bool                    saveLoadGame;          /* 100A */ \
-	bool                    autoSaving;            /* 100B */ \
-	bool                    exportingPlugin;       /* 100C */ \
-	bool                    clearingData;          /* 100D */ \
-	bool                    hasDesiredFiles;       /* 100E */ \
-	bool                    checkingModels;        /* 100F */ \
-	bool                    loadingFiles;          /* 1010 */ \
-	bool                    dontRemoveIDs;         /* 1011 */ \
-	char                    gameSettingsLoadState; /* 1012*/
+#define RUNTIME_DATA_CONTENT                                           \
+	BSTArray<std::uint32_t> releasedFormIDArray;   /* 0FF0, VR 17C0 */ \
+	bool                    masterSave;            /* 1008, VR 17D8 */ \
+	bool                    blockSave;             /* 1009, VR 17D9 */ \
+	bool                    saveLoadGame;          /* 100A, VR 17DA */ \
+	bool                    autoSaving;            /* 100B, VR 17DB */ \
+	bool                    exportingPlugin;       /* 100C, VR 17DC */ \
+	bool                    clearingData;          /* 100D, VR 17DD */ \
+	bool                    hasDesiredFiles;       /* 100E, VR 17DE */ \
+	bool                    checkingModels;        /* 100F, VR 17DF */ \
+	bool                    loadingFiles;          /* 1010, VR 17E0 */ \
+	bool                    dontRemoveIDs;         /* 1011, VR 17E1 */ \
+	char                    gameSettingsLoadState; /* 1012, VR 17E2 */
             RUNTIME_DATA_CONTENT
 		};
 
@@ -319,14 +319,15 @@ namespace RE
 			return func(this, a_formID);
 		}
 
+		// VR: checked, after loadedMods: the binary reaches each field 0x7D0 past flat's, and the game shows it there
 		[[nodiscard]] inline RUNTIME_DATA& GetRuntimeData() noexcept
 		{
-			return REL::RelocateMember<RUNTIME_DATA>(this, 0x0FF0, 0x0FF0);
+			return REL::RelocateMember<RUNTIME_DATA>(this, 0x0FF0, 0x17C0);
 		}
 
 		[[nodiscard]] inline const RUNTIME_DATA& GetRuntimeData() const noexcept
 		{
-			return REL::RelocateMember<RUNTIME_DATA>(this, 0x0FF0, 0x0FF0);
+			return REL::RelocateMember<RUNTIME_DATA>(this, 0x0FF0, 0x17C0);
 		}
 
 		[[nodiscard]] inline VR_MOD_DATA* GetVRModData() noexcept
@@ -401,6 +402,7 @@ namespace RE
 	static_assert(offsetof(TESDataHandler, regionDataManager) == 0x17E8);
 	static_assert(offsetof(TESDataHandler, loadedModCount) == 0xFC0);
 	static_assert(offsetof(TESDataHandler, loadedMods) == 0xFC8);
+	static_assert(offsetof(TESDataHandler, releasedFormIDArray) == 0x17C0);
 #else
 	static_assert(sizeof(TESDataHandler) == 0xFC0);
 #endif
