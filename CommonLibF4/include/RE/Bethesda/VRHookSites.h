@@ -44,9 +44,27 @@ namespace RE::VRHookSites
 			return at && std::memcmp(reinterpret_cast<const void*>(at), expected.data(), expected.size()) == 0;  // NOLINT(performance-no-int-to-ptr)
 		}
 
+		// Whether the `padding` bytes right before the site are int3 (CC), where a hot patch writes its long jump and
+		// the site's first 2 bytes jump back to it: false where the site has none, off VR, or once something wrote there.
+		[[nodiscard]] bool HasPadding() const
+		{
+			const auto at = address();
+			if (!at || padding == 0) {
+				return false;
+			}
+			const auto bytes = reinterpret_cast<const std::uint8_t*>(at - padding);  // NOLINT(performance-no-int-to-ptr)
+			for (std::size_t i = 0; i < padding; ++i) {
+				if (bytes[i] != 0xCC) {
+					return false;
+				}
+			}
+			return true;
+		}
+
 		// members
 		std::size_t                   site;
 		std::span<const std::uint8_t> expected;
+		std::size_t                   padding{ 0 };  // the int3 bytes expected before the site, none by default
 	};
 
 	namespace detail
@@ -115,7 +133,8 @@ namespace RE::VRHookSites
 	inline constexpr PatchSite PrimaryWandMeshPath{ 0x2D686D8, detail::PRIMARY_WAND_MESH };
 	// The start of BGSEntryPoint::HandleEntryPoint, its first 4 instructions (mov rax, rsp, then rdx, r8 and r9 stored
 	// to the shadow space): none is rip-relative, so a detour's thunk runs them as copied and a 5-byte branch fits
-	// over them. Cheats and Tools FO4 VR detours it.  // VR: tested
-	inline constexpr PatchSite HandleEntryPointStart{ 0x54B7E0, detail::HANDLE_ENTRY_POINT_START };
+	// over them. 16 int3 bytes come before it (0x54B7D0), room for a hot patch's long jump at the start minus 5, which a
+	// short jump over the first 2 bytes (EB F9) reaches. Cheats and Tools FO4 VR detours it.  // VR: tested
+	inline constexpr PatchSite HandleEntryPointStart{ 0x54B7E0, detail::HANDLE_ENTRY_POINT_START, 5 };
 }
 #endif

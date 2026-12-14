@@ -61,10 +61,29 @@ namespace RE::FlatHookSites
 			return at && std::memcmp(reinterpret_cast<const void*>(at), expected.data(), expected.size()) == 0;  // NOLINT(performance-no-int-to-ptr)
 		}
 
+		// Whether the `padding` bytes right before the site are int3 (CC), where a hot patch writes its long jump and
+		// the site's first 2 bytes jump back to it: false where the site has none, on VR, on a runtime whose compiler
+		// left less there, or once something wrote there.
+		[[nodiscard]] bool HasPadding() const
+		{
+			const auto at = address();
+			if (!at || padding == 0) {
+				return false;
+			}
+			const auto bytes = reinterpret_cast<const std::uint8_t*>(at - padding);  // NOLINT(performance-no-int-to-ptr)
+			for (std::size_t i = 0; i < padding; ++i) {
+				if (bytes[i] != 0xCC) {
+					return false;
+				}
+			}
+			return true;
+		}
+
 		// members
 		REL::RelocationID             function;  // the function the bytes are in
 		REL::VariantOffset            offset;    // their offset into it
 		std::span<const std::uint8_t> expected;
+		std::size_t                   padding{ 0 };  // the int3 bytes a hot patch needs before the site, none by default
 	};
 
 	namespace detail
@@ -87,11 +106,14 @@ namespace RE::FlatHookSites
 
 	// The start of BGSEntryPoint::HandleEntryPoint, its first 4 instructions (mov rax, rsp, then rdx, r8 and r9 stored
 	// to the shadow space), the same on 1.10.163, 1.10.984 and 1.11.240 as on VR: none is rip-relative, so a detour's
-	// thunk runs them as copied and a 5-byte branch fits over them. Cheats and Tools FO4 detours it.
+	// thunk runs them as copied and a 5-byte branch fits over them. The 5 int3 bytes a hot patch needs before it are
+	// there on 1.10.163 (16) and not on 1.10.984 and 1.11.240 (1, after the previous function's ret), so HasPadding is
+	// false on those. Cheats and Tools FO4 detours it.
 	inline constexpr PatchSite HandleEntryPointStart{
 		REL::RelocationID(714336, 2206243),  // BGSEntryPoint::HandleEntryPoint
 		REL::VariantOffset(0, 0, 0),
-		detail::HANDLE_ENTRY_POINT_START
+		detail::HANDLE_ENTRY_POINT_START,
+		5
 	};
 }
 #endif
