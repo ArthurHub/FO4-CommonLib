@@ -98,7 +98,7 @@ namespace RE
 		bool PickObject(bhkPickData& a_pickData)
 		{
 			using func_t = decltype(&bhkWorld::PickObject);
-			static REL::Relocation<func_t> func{ REL::ID(547249) };
+			static REL::Relocation<func_t> func{ REL::ID(547249) };  // VR: tested
 			return func(this, a_pickData);
 		}
 

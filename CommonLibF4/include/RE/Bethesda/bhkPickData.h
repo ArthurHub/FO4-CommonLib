@@ -66,7 +66,7 @@ namespace RE
 		bhkPickData()
 		{
 			typedef bhkPickData*           func_t(bhkPickData*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(526783, 2230668) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(526783, 2230668) };  // VR: tested
 			func(this);
 		}
 
@@ -78,7 +78,7 @@ namespace RE
 		void SetStartEnd(const NiPoint3& start, const NiPoint3& end)
 		{
 			using func_t = decltype(&bhkPickData::SetStartEnd);
-			static REL::Relocation<func_t> func{ REL::RelocationID(747470, 2236622) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(747470, 2236622) };  // VR: tested
 			return func(this, start, end);
 		}
 
@@ -96,7 +96,7 @@ namespace RE
 		bool HasHit()
 		{
 			using func_t = decltype(&bhkPickData::HasHit);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1181584, 2277770) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1181584, 2277770) };  // VR: tested
 			return func(this);
 		}
 
@@ -106,7 +106,7 @@ namespace RE
 		float GetHitFraction()
 		{
 			using func_t = decltype(&bhkPickData::GetHitFraction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(476687, 2277772) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(476687, 2277772) };  // VR: tested
 			return func(this);
 		}
 

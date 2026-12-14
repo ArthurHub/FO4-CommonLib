@@ -1518,7 +1518,7 @@ namespace RE
 		[[nodiscard]] bhkWorld* GetbhkWorld() const
 		{
 			using func_t = decltype(&TESObjectCELL::GetbhkWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1326073, 2200260) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1326073, 2200260) };  // VR: tested
 			return func(this);
 		}
 
