@@ -166,7 +166,39 @@ namespace RE
 			kVATSApplyParalyzingPalmSpell = 0x9B,
 			kModFatigueForFatigueAPMax = 0x9C,
 			kSetFatigueToAPMult = 0x9D,
+
+			kTotal
 		};
+
+		// A row of the engine's entry point table, which HandleEntryPoint reads: the argument count and the result
+		// type, each by its low byte. The count and the types are filled by a static initializer at startup.
+		struct EntryPointData
+		{
+		public:
+			// members
+			const char*   name;           // 00 - as the Creation Kit shows it ("Mod Breath Timer")
+			std::uint64_t argumentCount;  // 08 - the filter arguments a caller passes, the perk owner the first
+			const void*   argumentTypes;  // 10
+			std::uint32_t resultType;     // 18 - its place in GetResultCounts
+		};
+		static_assert(sizeof(EntryPointData) == 0x20);
+
+		// How many result types an entry point's results follow: type 0 is one float.
+		inline constexpr std::size_t RESULT_TYPE_COUNT = 7;
+
+		// The engine's table of entry points, a row each in ENTRY_POINT's order.
+		[[nodiscard]] inline std::span<const EntryPointData, std::to_underlying(ENTRY_POINT::kTotal)> GetEntryPoints()
+		{
+			static REL::Relocation<const EntryPointData*> table{ REL::RelocationID(483198, 483198) };  // VR: tested
+			return std::span<const EntryPointData, std::to_underlying(ENTRY_POINT::kTotal)>{ table.get(), std::to_underlying(ENTRY_POINT::kTotal) };
+		}
+
+		// How many results a caller passes for each result type, after the arguments.
+		[[nodiscard]] inline std::span<const std::uint32_t, RESULT_TYPE_COUNT> GetResultCounts()
+		{
+			static REL::Relocation<const std::uint32_t*> counts{ REL::RelocationID(567520, 2662201) };  // VR: tested
+			return std::span<const std::uint32_t, RESULT_TYPE_COUNT>{ counts.get(), RESULT_TYPE_COUNT };
+		}
 
 		template <class... Args>
 		inline void HandleEntryPoint(ENTRY_POINT a_entryPoint, Actor* a_perkOwner, Args... a_args)

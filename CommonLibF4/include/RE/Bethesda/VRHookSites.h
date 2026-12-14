@@ -54,6 +54,7 @@ namespace RE::VRHookSites
 		inline constexpr std::uint8_t PLAYER_POST_ANIM_GRAPH[]{ 0xF6, 0x81, 0x56, 0x12, 0x00, 0x00, 0x10 };
 		inline constexpr std::uint8_t PLAYER_UPDATE_VCALL_458[]{ 0xFF, 0x90, 0x58, 0x04, 0x00, 0x00 };
 		inline constexpr std::uint8_t PRIMARY_WAND_MESH[]{ 'D', 'a', 't', 'a', '\\', 'M', 'e', 's', 'h', 'e', 's', '\\', 'w', 'o', 'r', 'l', 'd', '_', 'p', 'r', 'i', 'm', 'a', 'r', 'y', 'W', 'a', 'n', 'd', '.', 'n', 'i', 'f', 0 };
+		inline constexpr std::uint8_t HANDLE_ENTRY_POINT_START[]{ 0x48, 0x8B, 0xC4, 0x48, 0x89, 0x50, 0x10, 0x4C, 0x89, 0x40, 0x18, 0x4C, 0x89, 0x48, 0x20 };
 	}
 
 	// Main loop, Main::OnIdle and the update it runs. VR: checked, unless marked.
@@ -112,5 +113,9 @@ namespace RE::VRHookSites
 	inline constexpr PatchSite PlayerUpdateVirtualCall458{ 0xF1004C, detail::PLAYER_UPDATE_VCALL_458 };
 	// The primary wand's mesh path, a string the game loads it from.  // VR: tested
 	inline constexpr PatchSite PrimaryWandMeshPath{ 0x2D686D8, detail::PRIMARY_WAND_MESH };
+	// The start of BGSEntryPoint::HandleEntryPoint, its first 4 instructions (mov rax, rsp, then rdx, r8 and r9 stored
+	// to the shadow space): none is rip-relative, so a detour's thunk runs them as copied and a 5-byte branch fits
+	// over them. Cheats and Tools FO4 VR detours it.  // VR: tested
+	inline constexpr PatchSite HandleEntryPointStart{ 0x54B7E0, detail::HANDLE_ENTRY_POINT_START };
 }
 #endif

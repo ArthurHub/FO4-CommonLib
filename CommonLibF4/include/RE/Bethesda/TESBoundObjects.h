@@ -172,6 +172,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESObjectARMO };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kARMO };
 
+		// An armor's bits of TESForm::formFlags, as xEdit names the record's. GetPlayable reads kNonPlayable.
+		struct RecordFlags
+		{
+			enum RecordFlag : std::uint32_t
+			{
+				kNonPlayable = 1 << 2,
+				kShield = 1 << 6
+			};
+		};
+
 		struct __declspec(novtable) InstanceData :
 			public TBO_InstanceData  // 00
 		{
@@ -227,6 +237,15 @@ namespace RE
 			BGSPerk*        perk;
 		};
 		static_assert(sizeof(Teaches) == 0x8);
+
+		// The bits of `flags`, as xEdit names the record's (BOOK DNAM); the three that teach say which of `teaches` it is.
+		enum class Flag : std::int8_t
+		{
+			kAdvanceActorValue = 1 << 0,
+			kCantBeTaken = 1 << 1,
+			kAddSpell = 1 << 2,
+			kAddPerk = 1 << 4
+		};
 
 		// members
 		std::int8_t   flags;        // 00
@@ -736,6 +755,14 @@ namespace RE
 	struct AMMO_DATA
 	{
 	public:
+		// The bits of `flags`, as xEdit names the record's (AMMO DNAM). TESAmmo::GetPlayable reads kNonPlayable.
+		enum class Flag : std::int8_t
+		{
+			kIgnoresNormalWeaponResistance = 1 << 0,
+			kNonPlayable = 1 << 1,
+			kHasCountBased3D = 1 << 2
+		};
+
 		// members
 		BGSProjectile* projectile;  // 00
 		std::uint32_t  health;      // 08

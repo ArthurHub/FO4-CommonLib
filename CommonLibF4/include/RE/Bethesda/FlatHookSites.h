@@ -41,6 +41,37 @@ namespace RE::FlatHookSites
 		REL::RelocationID  target;    // the function it calls
 	};
 
+	// Bytes at an offset into a function, which a mod overwrites, and what the unpatched game has there.
+	struct PatchSite
+	{
+	public:
+		[[nodiscard]] std::uintptr_t address() const
+		{
+			if (REL::Module::IsVR()) {
+				return 0;
+			}
+			const auto start = function.address();
+			return start ? start + offset.offset() : 0;
+		}
+
+		// Whether the bytes are still the game's own: false on VR, or once something patched them.
+		[[nodiscard]] bool Verify() const
+		{
+			const auto at = address();
+			return at && std::memcmp(reinterpret_cast<const void*>(at), expected.data(), expected.size()) == 0;  // NOLINT(performance-no-int-to-ptr)
+		}
+
+		// members
+		REL::RelocationID             function;  // the function the bytes are in
+		REL::VariantOffset            offset;    // their offset into it
+		std::span<const std::uint8_t> expected;
+	};
+
+	namespace detail
+	{
+		inline constexpr std::uint8_t HANDLE_ENTRY_POINT_START[]{ 0x48, 0x8B, 0xC4, 0x48, 0x89, 0x50, 0x10, 0x4C, 0x89, 0x40, 0x18, 0x4C, 0x89, 0x48, 0x20 };
+	}
+
 	// Main loop.
 
 	// Main::OnIdle's call of BGSDynamicPersistenceManager::DemoteQueuedActors, behind the same game-data-loaded gate as
@@ -50,6 +81,17 @@ namespace RE::FlatHookSites
 		REL::RelocationID(633524, 2228917),  // Main::OnIdle
 		REL::VariantOffset(0x210, 0x492, 0),
 		REL::RelocationID(727554, 2193821)  // BGSDynamicPersistenceManager::DemoteQueuedActors
+	};
+
+	// Patch sites.
+
+	// The start of BGSEntryPoint::HandleEntryPoint, its first 4 instructions (mov rax, rsp, then rdx, r8 and r9 stored
+	// to the shadow space), the same on 1.10.163, 1.10.984 and 1.11.240 as on VR: none is rip-relative, so a detour's
+	// thunk runs them as copied and a 5-byte branch fits over them. Cheats and Tools FO4 detours it.
+	inline constexpr PatchSite HandleEntryPointStart{
+		REL::RelocationID(714336, 2206243),  // BGSEntryPoint::HandleEntryPoint
+		REL::VariantOffset(0, 0, 0),
+		detail::HANDLE_ENTRY_POINT_START
 	};
 }
 #endif

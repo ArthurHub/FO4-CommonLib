@@ -806,6 +806,25 @@ namespace RE
 	};
 	static_assert(sizeof(ExtraUniqueID) == 0x20);
 
+	// On an actor in power armor (PowerArmor::ActorInPowerArmor looks for it). The layout is the constructor's, the
+	// same on VR (0xC68C0), 1.10.163 (0xC5CD0), 1.10.984 and 1.11.240.
+	class __declspec(novtable) ExtraPowerArmor :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPowerArmor };
+		static constexpr auto VTABLE{ VTABLE::ExtraPowerArmor };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPowerArmor };
+
+		// members
+		ObjectRefHandle frame;  // 18 - the power armor frame the actor wears, its reference disabled meanwhile
+		std::int32_t    unk1C;  // 1C - -1 as constructed
+		void*           unk20;  // 20
+		bool            unk28;  // 28
+		bool            unk29;  // 29 - true as constructed
+	};
+	static_assert(sizeof(ExtraPowerArmor) == 0x30);
+
 	class __declspec(novtable) ExtraPowerLinks :
 		public BSExtraData  // 00
 	{

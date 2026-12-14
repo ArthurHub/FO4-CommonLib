@@ -893,6 +893,14 @@ namespace RE
 			return static_cast<WEAPON_STATE>((flags >> (REL::Module::IsVR() ? 2 : 1)) & 7);
 		}
 
+		// lifeState on every runtime: 08:17 on flat, 08:18 on VR (see vrMoveModeFlag).
+		[[nodiscard]] LIFE_STATE GetLifeState() const noexcept
+		{
+			std::uint32_t flags = 0;
+			std::memcpy(&flags, reinterpret_cast<const std::byte*>(this) + 0x08, sizeof(flags));
+			return static_cast<LIFE_STATE>((flags >> (REL::Module::IsVR() ? 18 : 17)) & 0xF);
+		}
+
 		// members
 		std::uint32_t moveMode: 14;  // 08:00
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)

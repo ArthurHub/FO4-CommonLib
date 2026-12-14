@@ -62,7 +62,7 @@ namespace RE
 		}
 
 		// members
-		ActiveEffectReferenceEffectController                   hitEffectController;  // 0C
+		ActiveEffectReferenceEffectController                   hitEffectController;  // 10
 		BSSoundHandle                                           persistentSound;      // 30
 		ActorHandle                                             caster;               // 38
 		NiPointer<NiNode>                                       sourceNode;           // 40
@@ -72,13 +72,15 @@ namespace RE
 		TESBoundObject*                                         source;               // 60
 		BSSimpleList<ReferenceEffect*>*                         hitEffects;           // 68
 		MagicItem*                                              displacementSpell;    // 70
-		float                                                   elapsedSeconds;       // 74
-		float                                                   duration;             // 78
-		float                                                   magnitude;            // 7C
-		REX::EnumSet<Flags, std::uint32_t>                      flags;                // 80
-		REX::EnumSet<ConditionStatus, std::uint32_t>            conditionStatus;      // 84
+		float                                                   elapsedSeconds;       // 78
+		float                                                   duration;             // 7C
+		float                                                   magnitude;            // 80
+		REX::EnumSet<Flags, std::uint32_t>                      flags;                // 84
+		REX::EnumSet<ConditionStatus, std::uint32_t>            conditionStatus;      // 88
 		std::uint16_t                                           uniqueID;             // 8C
 		REX::EnumSet<MagicSystem::CastingSource, std::uint32_t> castingSource;        // 90
 	};
 	static_assert(sizeof(ActiveEffect) == 0x98);
+	// where ActiveEffectReferenceEffectController::GetElapsedTime reads it on every runtime (VR 0xCC44B0, 1.10.163 0xC7D800)
+	static_assert(offsetof(ActiveEffect, elapsedSeconds) == 0x78);
 }

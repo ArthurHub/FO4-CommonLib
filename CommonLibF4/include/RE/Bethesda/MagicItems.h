@@ -241,6 +241,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::AlchemyItem };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kALCH };
 
+		// The bits of `data.flags`, as xEdit names the record's (ALCH ENIT).
+		enum class AlchemyFlag : std::uint32_t
+		{
+			kNoAutoCalc = 1 << 0,
+			kFoodItem = 1 << 1,
+			kMedicine = 1 << 16,
+			kPoison = 1 << 17
+		};
+
 		class Data :
 			public MagicItem::Data  // 00
 		{

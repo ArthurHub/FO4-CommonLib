@@ -14,6 +14,8 @@ namespace RE
 {
 	class bhkNPCollisionObject;
 	class BGSMessage;
+	class BGSPerk;
+	class BGSPerkEntry;
 	class HUDModeType;
 	class TESObjectCELL;
 	class TESObjectREFR;
@@ -390,6 +392,39 @@ namespace RE
 		std::uint8_t perkCount{ 0 };  // 00
 	};
 	static_assert(sizeof(PerkPointIncreaseEvent) == 0x1);
+
+	// An actor's own events (Actor is their source). The owner's place in each is the one the Pip-Boy's handlers
+	// read on VR (0xC205E0, 0xC20650).
+	namespace PerkValueEvents
+	{
+		enum class Type : std::int32_t
+		{
+			kAdd,
+			kRemove
+		};
+
+		// A perk added to or removed from an actor.
+		struct PerkValueChangedEvent
+		{
+		public:
+			// members
+			Type         changeType;  // 00
+			ActorHandle  owner;       // 04
+			BGSPerk*     perk;        // 08
+			std::uint8_t rank;        // 10
+		};
+		static_assert(sizeof(PerkValueChangedEvent) == 0x18);
+
+		// A perk entry of an actor applied or taken away. The player's own handler reads no member of it.
+		struct PerkEntryUpdatedEvent
+		{
+		public:
+			// members
+			ActorHandle   owner;      // 00
+			BGSPerkEntry* perkEntry;  // 08
+		};
+		static_assert(sizeof(PerkEntryUpdatedEvent) == 0x10);
+	}
 
 	class PipboyLightEvent :
 		public BSTValueEvent<bool>

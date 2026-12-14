@@ -33,7 +33,7 @@ namespace RE
 
 		[[nodiscard]] static Calendar* GetSingleton()
 		{
-			static REL::Relocation<Calendar**> singleton{ REL::RelocationID(1444952, 2689092, 1444952, 4796378) };
+			static REL::Relocation<Calendar**> singleton{ REL::RelocationID(1444952, 2689092, 1444952, 4796378) };  // VR: tested
 			return *singleton;
 		}
 
