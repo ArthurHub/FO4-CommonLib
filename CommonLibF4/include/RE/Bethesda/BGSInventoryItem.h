@@ -127,6 +127,30 @@ namespace RE
 		};
 		static_assert(sizeof(ModifyModDataFunctor) == 0x30);
 
+		// Gives a stack a custom name, as the workbench's rename does: makes the stack's ExtraTextDisplayData where it
+		// has none, and sets its name unless a message or a quest names it. Splits the stack off where it has more than one.
+		// VR: tested (vtable 0x2D51FC8, WriteDataImpl 0x1B0210 reads name at +0x10 as flat 1.10.163's does)
+		class __declspec(novtable) WriteTextExtra :
+			public StackDataWriteFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSInventoryItem__WriteTextExtra };
+			static constexpr auto VTABLE{ VTABLE::BGSInventoryItem__WriteTextExtra };
+
+			explicit WriteTextExtra(const char* a_name) :
+				name(a_name)
+			{
+				stl::emplace_vtable(this);
+			}
+
+			// override (StackDataWriteFunctor)
+			void WriteDataImpl(TESBoundObject&, BGSInventoryItem::Stack&) override;  // 00
+
+			// members
+			const char* name;  // 10
+		};
+		static_assert(sizeof(WriteTextExtra) == 0x18);
+
 		bool FindAndWriteStackData(StackDataCompareFunctor& a_compareFunc, StackDataWriteFunctor& a_writeFunc, bool a_manualMerge, ObjectRefHandle a_owner)
 		{
 			using func_t = decltype(&BGSInventoryItem::FindAndWriteStackData);
