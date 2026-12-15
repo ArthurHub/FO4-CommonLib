@@ -259,7 +259,7 @@ namespace RE
 
 		[[nodiscard]] static std::span<SCRIPT_FUNCTION> GetConsoleFunctions()
 		{
-			static REL::Relocation<SCRIPT_FUNCTION*> functions{ REL::ID(901511) };
+			static REL::Relocation<SCRIPT_FUNCTION*> functions{ REL::ID(901511) };  // VR: tested
 			const auto                               count = REL::Module::IsVR() ? 0x203 :
 			                                                 REL::Module::IsNG() ? 0x20D :
 			                                                                       0x209;
@@ -268,7 +268,7 @@ namespace RE
 
 		[[nodiscard]] static std::span<SCRIPT_FUNCTION, 819> GetScriptFunctions()
 		{
-			static REL::Relocation<SCRIPT_FUNCTION(*)[819]> functions{ REL::ID(75173) };
+			static REL::Relocation<SCRIPT_FUNCTION(*)[819]> functions{ REL::ID(75173) };  // VR: tested
 			return { *functions };
 		}
 
