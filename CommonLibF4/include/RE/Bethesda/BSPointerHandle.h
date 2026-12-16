@@ -88,6 +88,12 @@ namespace RE
 			get_handle(a_rhs);
 		}
 
+		// A handle from the value native_handle() gave, as code that keeps it in plain data hands it back; get() still
+		// checks the value's age, so a value whose reference is gone resolves to nothing.
+		explicit BSPointerHandle(native_handle_type a_handle) noexcept :
+			_handle(a_handle)
+		{}
+
 		~BSPointerHandle() noexcept = default;
 
 		template <class Y>
@@ -115,7 +121,7 @@ namespace RE
 			return ptr;
 		}
 
-		[[nodiscard]] native_handle_type native_handle() noexcept
+		[[nodiscard]] native_handle_type native_handle() const noexcept
 		{
 			return _handle.value();
 		}
