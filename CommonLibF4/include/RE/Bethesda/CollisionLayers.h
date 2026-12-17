@@ -74,6 +74,44 @@ namespace RE::CollisionLayers
 		return mask;
 	}
 
+	// The layers of actors' bodies, alive and dead, and of the capsules that move them.
+	inline constexpr std::uint64_t ACTOR_LAYERS = LayerMask({
+		COL_LAYER::kBiped,
+		COL_LAYER::kBipedNoCC,
+		COL_LAYER::kDeadBip,
+		COL_LAYER::kCharController,
+	});
+
+	// The layers of what is not seen: triggers, and the volumes of AI, sound and cameras. A ray that does not pass through
+	// them stops in mid-air.
+	inline constexpr std::uint64_t INVISIBLE_LAYERS = LayerMask({
+		COL_LAYER::kTrigger,
+		COL_LAYER::kNonCollidable,
+		COL_LAYER::kCloudTrap,
+		COL_LAYER::kGasTrap,
+		COL_LAYER::kPortal,
+		COL_LAYER::kAcousticSpace,
+		COL_LAYER::kActorZone,
+		COL_LAYER::kProjectileZone,
+		COL_LAYER::kInvisibleWall,
+		COL_LAYER::kStairHelper,
+		COL_LAYER::kAvoidBox,
+		COL_LAYER::kCameraSphere,
+		COL_LAYER::kDoorDetection,
+	});
+
+	// The layers of what is solid and seen through: glass.
+	inline constexpr std::uint64_t TRANSPARENT_LAYERS = LayerMask({
+		COL_LAYER::kTransparent,
+		COL_LAYER::kTransparentSmall,
+		COL_LAYER::kTransparentSmallAnim,
+	});
+
+	// A collision-filter word for a ray that stops on the world and the bodies in it (layer itemPick, group 0x242), for
+	// bhkPickData::collisionFilter. The lineOfSight layer's, 0x02420029, was seen to stop in mid-air, on a layer that
+	// COL_LAYER lacks.
+	inline constexpr std::uint32_t ITEM_PICK_FILTER = 0x02420028;
+
 	// The bitmask of a comma-separated list of layer names and numbers, as from config. Tokens that name no
 	// layer are skipped, and added to a_unknown when it is given.
 	[[nodiscard]] inline std::uint64_t ParseMask(std::string_view a_list, std::vector<std::string>* a_unknown = nullptr)

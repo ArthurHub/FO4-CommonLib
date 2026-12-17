@@ -15,14 +15,14 @@
 //   (it will crash — this is a confirmed FO4VR-specific issue).
 //
 // Collision filter values (common):
-//   0x02420028 — ItemPicker layer (picks up interactive objects)
+//   0x02420028 — RE::CollisionLayers::ITEM_PICK_FILTER, the world and the bodies in it
 //   0x00000001 — Everything
 //   See COL_LAYER enum for layer definitions.
 //
 // Usage:
 //   RE::bhkPickData pick;
 //   pick.SetStartEnd(handPos, handPos + handForward * maxDist);
-//   pick.collisionFilter.filter = 0x02420028;
+//   pick.collisionFilter.filter = RE::CollisionLayers::ITEM_PICK_FILTER;
 //
 //   if (bhkWorld->PickObject(pick)) {
 //       // Single closest hit
@@ -106,7 +106,7 @@ namespace RE
 		float GetHitFraction()
 		{
 			using func_t = decltype(&bhkPickData::GetHitFraction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(476687, 2277772) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(476687, 2277771) };  // VR: tested
 			return func(this);
 		}
 
@@ -146,7 +146,7 @@ namespace RE
 		NiAVObject* GetNiAVObject()
 		{
 			using func_t = decltype(&bhkPickData::GetNiAVObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(863406, 2277764) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(863406, 2277763) };  // VR: tested
 			return func(this);
 		}
 
@@ -175,7 +175,7 @@ namespace RE
 		// members
 		std::uint64_t       raycastFlags;     // 00 — raycast configuration flags
 		std::uint16_t       raycastMode;      // 08 — query mode (single/all hits)
-		CFilter             collisionFilter;  // 0A — collision layer filter (set before PickObject)
+		CFilter             collisionFilter;  // 0C — collision layer filter (set before PickObject)
 		std::uint64_t       shapeCastInfo;    // 10 — shape cast extra info
 		std::uint32_t       queryFlags;       // 18 — additional query flags
 		hkVector4f          rayOrigin;        // 20 — ray start point (Havok space, set by SetStartEnd)

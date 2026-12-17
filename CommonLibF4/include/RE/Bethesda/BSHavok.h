@@ -90,7 +90,7 @@ namespace RE
 		/// Example:
 		///   RE::bhkPickData pick;
 		///   pick.SetStartEnd(eyePos, eyePos + lookDir * 1000.0f);
-		///   pick.collisionFilter.filter = 0x02420028;  // ItemPicker layer
+		///   pick.collisionFilter.filter = RE::CollisionLayers::ITEM_PICK_FILTER;
 		///   if (bhkWorld->PickObject(pick)) {
 		///       RE::NiAVObject* hitObj = pick.GetNiAVObject();
 		///       float hitDist = pick.GetHitFraction() * 1000.0f;
@@ -98,7 +98,7 @@ namespace RE
 		bool PickObject(bhkPickData& a_pickData)
 		{
 			using func_t = decltype(&bhkWorld::PickObject);
-			static REL::Relocation<func_t> func{ REL::ID(547249) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(547249, 2277718) };  // VR: tested
 			return func(this, a_pickData);
 		}
 
