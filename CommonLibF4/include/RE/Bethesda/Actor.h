@@ -1244,6 +1244,11 @@ namespace RE
 			return func(this, a_aimVector);
 		}
 
+		// HandleHealthDamage's slot in the vtables of Actor and PlayerCharacter, which hold the same function there, for a
+		// mod that hooks it. The game calls it on its worker threads, after Health dropped, with the amount negative, for
+		// each loss of health: a hit's, an effect's each frame. Healing does not come here.  // VR: tested
+		[[nodiscard]] static std::size_t HandleHealthDamageSlot() { return REL::Relocate<std::size_t>(0x110, 0x110, 0x112); }
+
 		[[nodiscard]] float GetAmmoClipPercentage(BGSEquipIndex a_equipIndex)
 		{
 			using func_t = decltype(&Actor::GetAmmoClipPercentage);

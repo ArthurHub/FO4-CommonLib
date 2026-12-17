@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	class ActorValueInfo;
+
 	enum class LOCK_LEVEL;
 
 	enum class DIFFICULTY_LEVEL
@@ -37,6 +39,17 @@ namespace RE
 			using func_t = decltype(&GamePlayFormulas::CanPickLockGateCheck);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1160841, 2209066) };
 			return func(a_lockLevel);
+		}
+
+		// What a difficulty multiplies a change of an actor value by: for Health the fDiffMultHPToPC* settings where
+		// the player takes the damage (a_toPlayer) and fDiffMultHPByPC* where the player deals it, for Experience
+		// fDiffMultXP*, for any other value 1. Actor::DoDamage asks it for Health, for damage the player takes or deals
+		// alone, so a teammate's is not scaled.
+		inline float GetDifficultyMultiplier(DIFFICULTY_LEVEL a_difficulty, const ActorValueInfo& a_info, bool a_toPlayer)
+		{
+			using func_t = decltype(&GamePlayFormulas::GetDifficultyMultiplier);
+			static REL::Relocation<func_t> func{ REL::RelocationID(228393, 2209077) };  // VR: tested
+			return func(a_difficulty, a_info, a_toPlayer);
 		}
 
 		inline float GetExperienceReward(EXPERIENCE_ACTIVITY a_activity, DIFFICULTY_LEVEL a_difficulty, float a_xpBase)
