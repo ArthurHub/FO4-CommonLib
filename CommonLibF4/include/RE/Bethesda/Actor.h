@@ -24,7 +24,6 @@ namespace RE
 {
 	enum class ACTOR_CRITICAL_STAGE;
 	enum class ACTOR_LIFE_STATE;
-	enum class ACTOR_LOS_LOCATION;
 	enum class ATTACK_STATE_ENUM;
 	enum class COMMAND_TYPE;
 	enum class DEFAULT_OBJECT;
@@ -186,6 +185,17 @@ namespace RE
 		std::int32_t hourPackageEvaluated;  // 0
 	};
 	static_assert(sizeof(MiddleLowProcessData) == 0x4);
+
+	// Where on an actor CalculateLOSLocation answers: the bones its race names for the head and the torso, else a share of
+	// its height.
+	enum class ACTOR_LOS_LOCATION
+	{
+		kNone = 0,
+		kEye = 1,
+		kHead = 2,
+		kTorso = 3,
+		kFeet = 4,
+	};
 
 	class __declspec(novtable) ActorPackageData
 	{
@@ -371,45 +381,39 @@ namespace RE
 	{
 	public:
 		// members
-		BSTEventSource<ActorInventoryEvent>                                                        inventoryEventSource;     // 000
-		NiPointer<bhkNPCollisionObject>                                                            poseBound;                // 058
-		ActorPackage                                                                               runOncePackage;           // 060
-		BSTArray<ActorHandle>                                                                      deadDetectList;           // 090
-		BSSimpleList<TESObjectREFR*>                                                               refListChairBed;          // 0A8
-		NiPoint3                                                                                   rotation;                 // 0B8
-		NiPoint3                                                                                   rotationSpeed;            // 0C4
-		NiPoint3                                                                                   actorMountPosition;       // 0D0
-		NiPoint3                                                                                   furniturePathPoint;       // 0DC
-		NiPoint3                                                                                   lastSeenPosition;         // 0E8
-		ActorHandle                                                                                bleedoutAttacker;         // 0F4
-		REX::EnumSet<MagicSystem::WardState, std::int32_t>                                         wardState;                // 0F8
-		BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>> animResponse;             // 100
-		BSTArray<CommandedActorData>                                                               commandedActors;          // 108
-		NiNode*                                                                                    damageRootNode[26];       // 120
-		NiNode*                                                                                    weaponBone;               // 1F0
-		NiAVObject*                                                                                headNode;                 // 1F8
-		NiAVObject*                                                                                torsoNode;                // 200
-		NiAVObject*                                                                                faceTargetSourceNode;     // 208
-		BSFaceGenNiNode*                                                                           faceNodeSkinned;          // 210
-		NiPointer<BSLightingShaderProperty>                                                        lightingProperty;         // 218
-		QueuedItem*                                                                                listItemstoEquipUnequip;  // 220
-		HitData*                                                                                   lastHitData;              // 228
-		DeferredHideLimb*                                                                          headDeferredHideLimb;     // 230
-		ActiveEffectList                                                                           activeEffects;            // 238
-		BSTSmartPointer<BSAnimationGraphManager>                                                   animationGraphManager;    // 258
-		BSAnimationGraphVariableCache*                                                             animationVariableCache;   // 260
+		BSTEventSource<ActorInventoryEvent>                                                        inventoryEventSource;  // 000
+		NiPointer<bhkNPCollisionObject>                                                            poseBound;             // 058
+		ActorPackage                                                                               runOncePackage;        // 060
+		BSTArray<ActorHandle>                                                                      deadDetectList;        // 090
+		BSSimpleList<TESObjectREFR*>                                                               refListChairBed;       // 0A8
+		NiPoint3                                                                                   rotation;              // 0B8
+		NiPoint3                                                                                   rotationSpeed;         // 0C4
+		NiPoint3                                                                                   actorMountPosition;    // 0D0
+		NiPoint3                                                                                   furniturePathPoint;    // 0DC
+		NiPoint3                                                                                   lastSeenPosition;      // 0E8
+		ActorHandle                                                                                bleedoutAttacker;      // 0F4
+		REX::EnumSet<MagicSystem::WardState, std::int32_t>                                         wardState;             // 0F8
+		BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>> animResponse;          // 100
+		BSTArray<CommandedActorData>                                                               commandedActors;       // 108
+		NiNode*                                                                                    damageRootNode[26];    // 120
+		NiNode*                                                                                    weaponBone;            // 1F0
 #ifdef ENABLE_FALLOUT_VR
-		// f4sevr-port: VR inserts 8 bytes of state here (a single qword, init'd to 0 by the
-		// MiddleHighProcessData ctor at FUN_140ed8370 via `*(_QWORD *)(a1 + 616) = 0`). The
-		// destructor never touches it, so it's a non-owning POD — likely a void* / handle.
-		// All fields from subGraphIdleManagerRoots onward are shifted by +8 in VR vs flat.
-		// Verified against Fallout4VR.exe via IDA:
-		//   AIProcess::GetEquippedItems       → middleHigh + 0x290 (BSTArray<EquippedItem>)
-		//   FUN_140ecf0a0 (lock getter)        → middleHigh + 0x288 (equippedItemsLock)
-		//   AIProcess::AccessClothExtraDataCache → middleHigh + 0x2A8 (clothExtraDataCache)
-		// The shift cascades to the end of the struct (sizeof grows from 0x4C0 to 0x4C8).
-		std::byte vrPostAnimVarCachePadding[0x8];  // 268 (VR only)
+		// A pointer VR adds (AIProcess has a getter of it at 0xEC5320), so every field below is 8 further on than flat's:
+		// read off the game's own getters of headNode, torsoNode and faceTargetSourceNode, the constructor and the
+		// destructor.
+		void* vrUnk1F8;  // 1F8 (VR only)
 #endif
+		NiAVObject*                                                                  headNode;                                       // flat: 1F8  vr: 200
+		NiAVObject*                                                                  torsoNode;                                      // flat: 200  vr: 208
+		NiAVObject*                                                                  faceTargetSourceNode;                           // flat: 208  vr: 210
+		BSFaceGenNiNode*                                                             faceNodeSkinned;                                // flat: 210  vr: 218
+		NiPointer<BSLightingShaderProperty>                                          lightingProperty;                               // flat: 218  vr: 220
+		QueuedItem*                                                                  listItemstoEquipUnequip;                        // flat: 220  vr: 228
+		HitData*                                                                     lastHitData;                                    // flat: 228  vr: 230
+		DeferredHideLimb*                                                            headDeferredHideLimb;                           // flat: 230  vr: 238
+		ActiveEffectList                                                             activeEffects;                                  // flat: 238  vr: 240
+		BSTSmartPointer<BSAnimationGraphManager>                                     animationGraphManager;                          // flat: 258  vr: 260
+		BSAnimationGraphVariableCache*                                               animationVariableCache;                         // flat: 260  vr: 268
 		BSTArray<SubGraphIdleRootData>                                               subGraphIdleManagerRoots;                       // flat: 268  vr: 270
 		BSSpinLock                                                                   equippedItemsLock;                              // flat: 280  vr: 288
 		BSTArray<EquippedItem>                                                       equippedItems;                                  // flat: 288  vr: 290
@@ -507,9 +511,11 @@ namespace RE
 		bool                                                                         usingPathingFaceTargetWhileTrackingOutOfRange;  // 4BB
 	};
 #ifdef ENABLE_FALLOUT_VR
-	// f4sevr-port: VR adds 8 bytes after animationVariableCache (offset 0x268); everything from
-	// subGraphIdleManagerRoots onward shifts by +8.
+	// VR adds 8 bytes after weaponBone (vrUnk1F8, 0x1F8): everything from headNode onward shifts by +8.
 	static_assert(sizeof(MiddleHighProcessData) == 0x4C8);
+	static_assert(offsetof(MiddleHighProcessData, headNode) == 0x200);
+	static_assert(offsetof(MiddleHighProcessData, activeEffects) == 0x240);
+	static_assert(offsetof(MiddleHighProcessData, animationGraphManager) == 0x260);
 	static_assert(offsetof(MiddleHighProcessData, subGraphIdleManagerRoots) == 0x270);
 	static_assert(offsetof(MiddleHighProcessData, equippedItemsLock) == 0x288);
 	static_assert(offsetof(MiddleHighProcessData, equippedItems) == 0x290);
@@ -518,6 +524,7 @@ namespace RE
 	static_assert(offsetof(MiddleHighProcessData, charController) == 0x3E8);
 #else
 	static_assert(sizeof(MiddleHighProcessData) == 0x4C0);
+	static_assert(offsetof(MiddleHighProcessData, headNode) == 0x1F8);
 #endif
 
 	class CachedValueData
