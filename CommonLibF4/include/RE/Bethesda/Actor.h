@@ -1244,6 +1244,23 @@ namespace RE
 			return func(this, a_aimVector);
 		}
 
+		// The body parts the game goes by for the actor: its race's, else the game's default. Null for neither.
+		[[nodiscard]] BGSBodyPartData* GetBodyPartData() const
+		{
+			using func_t = decltype(&Actor::GetBodyPartData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1485196, 2229571) };  // VR: tested
+			return func(this);
+		}
+
+		// The node of a limb in the actor's 3D: its body part's nodeName, where the limb comes off, which for a human's
+		// head is the neck. Null for no such part or node, or an actor with no 3D.
+		[[nodiscard]] NiNode* GetNodeFromBodyPart(BGSBodyPartDefs::LIMB_ENUM a_limb) const
+		{
+			using func_t = decltype(&Actor::GetNodeFromBodyPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(952858, 2229572) };  // VR: tested
+			return func(this, a_limb);
+		}
+
 		// HandleHealthDamage's slot in the vtables of Actor and PlayerCharacter, which hold the same function there, for a
 		// mod that hooks it. The game calls it on its worker threads, after Health dropped, with the amount negative, for
 		// each loss of health: a hit's, an effect's each frame. Healing does not come here.  // VR: tested
