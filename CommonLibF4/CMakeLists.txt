@@ -40,7 +40,7 @@ find_package(mmio REQUIRED CONFIG)
 
 include(cmake/sourcelist.cmake)
 
-# include(cmake/testlist.cmake)
+include(cmake/testlist.cmake)
 source_group(
 	TREE "${CMAKE_CURRENT_SOURCE_DIR}"
 	FILES ${SOURCES}
@@ -204,33 +204,11 @@ if(BUILD_TESTS)
 		${TESTS}
 	)
 
-	target_include_directories(
-		"${PROJECT_NAME}Tests"
-		PUBLIC
-		"$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
-		"$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
-	)
-
-	target_include_directories(
-		"${PROJECT_NAME}Tests"
-		PRIVATE
-		${Catch2_INCLUDE_DIRS}
-		${fmt_INCLUDE_DIRS}
-		${spdlog_INCLUDE_DIRS}
-		${RAPIDCSV_INCLUDE_DIRS}
-	)
-
-	target_compile_definitions(
-		"${PROJECT_NAME}Tests"
-		PUBLIC
-		COMMONLIBF4_ENABLE_TESTING=1
-	)
-
 	target_link_libraries(
 		"${PROJECT_NAME}Tests"
 		PRIVATE
 		${PROJECT_NAME}
-		Catch2::Catch2
+		Catch2::Catch2WithMain
 	)
 
 	target_precompile_headers(
@@ -239,11 +217,5 @@ if(BUILD_TESTS)
 		include/F4SE/Impl/PCH.h
 	)
 
-	file(COPY
-		tests/REL/version-1-2-72-0.csv
-		DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/Data/F4SE/Plugins/"
-	)
-
 	catch_discover_tests("${PROJECT_NAME}Tests")
-	add_test(NAME "${PROJECT_NAME}Tests" COMMAND "${PROJECT_NAME}Tests")
 endif()

@@ -37,9 +37,9 @@ def make_header(a_directory, a_filename, a_exclude):
 			out.write(file)
 			out.write('"\n')
 
-def make_cmake():
+def find_sources(a_directories):
 	tmp = []
-	for directory in { "include", "src" }:
+	for directory in a_directories:
 		for dirpath, dirnames, filenames in os.walk(directory):
 			for filename in filenames:
 				if filename.endswith(ALL_TYPES):
@@ -51,7 +51,9 @@ def make_cmake():
 		name = file.replace("\\", "/")
 		sources.append(name)
 	sources.sort()
+	return sources
 
+def make_cmake():
 	def do_make(a_filename, a_varname, a_files):
 		with open("cmake/{}.cmake".format(a_filename), "w", encoding="utf-8") as out:
 			out.write("set({}\n".format(a_varname))
@@ -59,7 +61,8 @@ def make_cmake():
 				out.write("\t{}\n".format(file))
 			out.write(")\n")
 
-	do_make("sourcelist", "SOURCES", sources)
+	do_make("sourcelist", "SOURCES", find_sources([ "include", "src" ]))
+	do_make("testlist", "TESTS", find_sources([ "tests" ]))
 
 def main():
 	root = os.path.split(os.path.dirname(os.path.realpath(__file__)))[0]

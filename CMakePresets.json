@@ -10,7 +10,8 @@
       "name": "common",
       "hidden": true,
       "cacheVariables": {
-        "CMAKE_CXX_FLAGS": "$env{PROJECT_PLATFORM_FLAGS} $env{PROJECT_TEXT_FLAGS} $env{PROJECT_COMPILER_FLAGS} $penv{CXX_FLAGS}"
+        "CMAKE_CXX_FLAGS": "$env{PROJECT_PLATFORM_FLAGS} $env{PROJECT_TEXT_FLAGS} $env{PROJECT_COMPILER_FLAGS} $penv{CXX_FLAGS}",
+        "BUILD_TESTS": "ON"
       },
       "errors": {
         "deprecated": true
@@ -306,6 +307,18 @@
         "noTestsAction": "error",
         "stopOnFailure": false
       }
+    },
+    {
+      "name": "vr",
+      "displayName": "All Tests (VR)",
+      "configurePreset": "build-debug-msvc-vcpkg-vr",
+      "inherits": "all"
+    },
+    {
+      "name": "flat",
+      "displayName": "All Tests (Flat)",
+      "configurePreset": "build-debug-msvc-vcpkg-flat",
+      "inherits": "all"
     },
     {
       "name": "unit",

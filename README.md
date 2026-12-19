@@ -21,6 +21,15 @@ The `ENABLE_FALLOUT_*` options pick the runtimes a build supports:
   and only the accessors that switch at runtime (`GetRuntimeData`, `RelocateMember`) read the right field on both.
 
 
+The unit tests, in `CommonLibF4/tests/`, run without the game. The presets build them:
+
+```
+cmake --preset build-debug-msvc-vcpkg-vr
+cmake --build --preset debug-msvc-vcpkg-vr
+ctest --preset vr
+```
+
+
 ## What works on VR
 
 A relocation's line is tagged `// VR: tested` (called in game on VR and seen to work), `// VR: checked`

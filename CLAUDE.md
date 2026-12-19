@@ -13,7 +13,10 @@ carries it as a submodule, and the mods build on that. It keeps upstream's names
   build (`FALLOUT_CROSS_VR`). Build a change in each build whose code it touches: the presets are
   `build-debug-msvc-vcpkg-vr` / `-flat` / `-all` (configure) and `debug-msvc-vcpkg-vr` / `-flat` / `-all` (build).
 - A new or removed file: run `python CommonLibF4/scripts/glob_files.py`, which writes `RE/Fallout.h`, `F4SE/F4SE.h`
-  and `cmake/sourcelist.cmake`. CI fails on a stale one.
+  `cmake/sourcelist.cmake` and `cmake/testlist.cmake`. CI fails on a stale one.
+- Unit tests (Catch2) are in `CommonLibF4/tests/`, in the folders of `include/`, named `*Tests.cpp`. The presets build
+  them (`BUILD_TESTS`); run them with `ctest --preset vr` / `flat` / `all`. `tests/NoGame.cpp` sets `REL::NO_GAME`: a
+  test may use whatever doesn't read or call the game, so no heap (`malloc`, a growing `BSTArray`, `BSFixedString`).
 - `pre-commit run --files <changed files>` formats (clang-format 16, tabs) and runs the checks.
 
 ## Addresses
