@@ -258,6 +258,17 @@ namespace RE
 	template ThumbstickEvent*       InputEvent::As() noexcept;
 	template const ThumbstickEvent* InputEvent::As() const noexcept;
 
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	template VrWandTouchpadPositionEvent*       InputEvent::As() noexcept;
+	template const VrWandTouchpadPositionEvent* InputEvent::As() const noexcept;
+
+	template VrWandTouchpadSwipeEvent*       InputEvent::As() noexcept;
+	template const VrWandTouchpadSwipeEvent* InputEvent::As() const noexcept;
+
+	template VrWandTriggerAnalogEvent*       InputEvent::As() noexcept;
+	template const VrWandTriggerAnalogEvent* InputEvent::As() const noexcept;
+#endif
+
 	template class SettingT<GameSettingCollection>;
 	static_assert(sizeof(SettingT<GameSettingCollection>) == 0x18);
 

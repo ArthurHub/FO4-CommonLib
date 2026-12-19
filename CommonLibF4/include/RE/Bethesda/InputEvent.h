@@ -23,7 +23,12 @@ namespace RE
 		kThumbstick,
 		kDeviceConnect,
 		kKinect,
-		kNone
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		kVrWandTouchpadPosition,
+		kVrWandTouchpadSwipe,
+		kVrWandTriggerAnalog,
+#endif
+		kNone  // 7, VR 10
 	};
 
 	enum class BS_BUTTON_CODE : std::int32_t
@@ -427,4 +432,100 @@ namespace RE
 
 	extern template ThumbstickEvent*       InputEvent::As() noexcept;
 	extern template const ThumbstickEvent* InputEvent::As() const noexcept;
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * Where the finger is on a wand's touchpad or the deflection of its stick, sent every frame of a touch and once
+	 * when it ends. deviceID is the controller's OpenVR device index, as in every wand event.
+	 */
+	class __declspec(novtable) VrWandTouchpadPositionEvent :
+		public IDEvent  // 00
+	{
+	public:
+		static constexpr auto TYPE{ INPUT_EVENT_TYPE::kVrWandTouchpadPosition };
+
+		enum class TOUCH : std::int32_t
+		{
+			kPressed,
+			kTouched,
+			kNone
+		};
+
+		enum class PHASE : std::int32_t
+		{
+			kNone,
+			kStarted,
+			kMoved,
+			kEnded
+		};
+
+		// NOLINTNEXTLINE(modernize-use-override)
+		virtual ~VrWandTouchpadPositionEvent() = default;  // 00
+
+		// members
+		float xValue{ 0.0F };             // 38 - -1 to 1
+		float yValue{ 0.0F };             // 3C
+		float xDelta{ 0.0F };             // 40 - since the last frame; the last one again once the touch ended
+		float yDelta{ 0.0F };             // 44
+		TOUCH touch{ TOUCH::kNone };      // 48
+		PHASE phase{ PHASE::kNone };      // 4C
+		float prevXValue{ 0.0F };         // 50
+		float prevYValue{ 0.0F };         // 54
+		TOUCH prevTouch{ TOUCH::kNone };  // 58
+		bool  unk5C{ false };             // 5C - MenuCursor ignores the event without it
+	};
+	static_assert(sizeof(VrWandTouchpadPositionEvent) == 0x60);
+
+	extern template VrWandTouchpadPositionEvent*       InputEvent::As() noexcept;
+	extern template const VrWandTouchpadPositionEvent* InputEvent::As() const noexcept;
+
+	/**
+	 * A swipe across a wand's touchpad, sent again for each further step of a long one.
+	 */
+	class __declspec(novtable) VrWandTouchpadSwipeEvent :
+		public IDEvent  // 00
+	{
+	public:
+		static constexpr auto TYPE{ INPUT_EVENT_TYPE::kVrWandTouchpadSwipe };
+
+		enum class DIRECTION : std::int32_t
+		{
+			kUp,
+			kDown,
+			kLeft,
+			kRight,
+			kNone
+		};
+
+		// NOLINTNEXTLINE(modernize-use-override)
+		virtual ~VrWandTouchpadSwipeEvent() = default;  // 00
+
+		// members
+		DIRECTION direction{ DIRECTION::kNone };  // 38
+	};
+	static_assert(sizeof(VrWandTouchpadSwipeEvent) == 0x40);
+
+	extern template VrWandTouchpadSwipeEvent*       InputEvent::As() noexcept;
+	extern template const VrWandTouchpadSwipeEvent* InputEvent::As() const noexcept;
+
+	/**
+	 * How far a wand's trigger is pulled.
+	 */
+	class __declspec(novtable) VrWandTriggerAnalogEvent :
+		public IDEvent  // 00
+	{
+	public:
+		static constexpr auto TYPE{ INPUT_EVENT_TYPE::kVrWandTriggerAnalog };
+
+		// NOLINTNEXTLINE(modernize-use-override)
+		virtual ~VrWandTriggerAnalogEvent() = default;  // 00
+
+		// members
+		float value{ 0.0F };  // 38 - 0 to 1, and 0 within the trigger's dead zone
+	};
+	static_assert(sizeof(VrWandTriggerAnalogEvent) == 0x40);
+
+	extern template VrWandTriggerAnalogEvent*       InputEvent::As() noexcept;
+	extern template const VrWandTriggerAnalogEvent* InputEvent::As() const noexcept;
+#endif
 }
