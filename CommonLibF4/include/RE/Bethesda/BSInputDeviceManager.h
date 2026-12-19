@@ -47,10 +47,14 @@ namespace RE
 			kKeyboard,
 			kMouse,
 			kGamepad,
-			kDebugGamepad,
+			kDebugGamepad,  // null on 1.10.984 and 1.11.x, unless the game's own debug flag is on
 			kVirtualKeyboard,
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			kLeftWand,
+			kRightWand,
+#endif
 
-			kTotal
+			kTotal  // 5, VR 7
 		};
 
 		[[nodiscard]] static BSInputDeviceManager* GetSingleton()
@@ -61,7 +65,7 @@ namespace RE
 
 		[[nodiscard]] BSInputDevice* GetGamepad() const noexcept
 		{
-			return devices[std::to_underlying(INPUT_DEVICE::kGamepad)];
+			return devices[std::to_underlying(BS_DEVICES::kGamepad)];
 		}
 
 		[[nodiscard]] bool IsGamepadConnected() const
@@ -71,11 +75,19 @@ namespace RE
 		}
 
 		// members
-		BSInputDevice* devices[std::to_underlying(INPUT_DEVICE::kTotal)];  // 08
-		bool           deviceLightStates[3];                               // 30
-		bool           queuedGamepadEnableValue;                           // 33
-		bool           valueQueued;                                        // 34
-		bool           pollingEnabled;                                     // 35
+		BSInputDevice* devices[std::to_underlying(BS_DEVICES::kTotal)];  // 08
+		bool           deviceLightStates[3];                             // 30, VR 40
+		bool           queuedGamepadEnableValue;                         // 33, VR 43
+		bool           valueQueued;                                      // 34, VR 44
+		bool           pollingEnabled;                                   // 35, VR 45
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool unk46;  // VR 46 - keeps ControlMap::ignoreKeyboardMouse false with a gamepad connected
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(BSInputDeviceManager, pollingEnabled) == 0x45);
+	static_assert(sizeof(BSInputDeviceManager) == 0x48);
+#else
 	static_assert(sizeof(BSInputDeviceManager) == 0x38);
+#endif
 }

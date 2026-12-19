@@ -8,6 +8,8 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/IMovementInterface.h"
+#include "RE/Bethesda/Settings.h"
+#include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
@@ -24,13 +26,16 @@ namespace RE
 	struct JumpHandler;
 	struct MeleeThrowHandler;
 	struct MovementHandler;
+	struct PipboyLightHandler;
 	struct ReadyWeaponHandler;
 	struct RunHandler;
 	struct SneakHandler;
 	struct SprintHandler;
+	struct TeleportHandler;
 	struct TESFurnitureEvent;
 	struct TogglePOVHandler;
 	struct ToggleRunHandler;
+	struct VrSwimHandler;
 
 	class __declspec(novtable) ActionInput
 	{
@@ -70,21 +75,45 @@ namespace RE
 	struct PlayerControlsData
 	{
 	public:
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// one wand's state; the defaults are the constructor's
+		struct WandData
+		{
+		public:
+			// members
+			std::int32_t unk00{ -1 };  // 00
+			NiPoint3     unk04;        // 04
+			NiMatrix3    unk10;        // 10 - identity
+			NiPoint2     unk40;        // 40
+			std::int32_t unk48{ 2 };   // 48
+		};
+		static_assert(sizeof(WandData) == 0x50);
+#endif
+
 		// members
-		NiPoint2                        moveInputVec;               // 00
-		NiPoint2                        lookInputVec;               // 08
-		NiPoint2                        lookInputVecNormalized;     // 10
-		NiPoint2                        prevMoveVec;                // 18
-		NiPoint2                        prevLookVec;                // 20
-		BSSpring::SpringState<NiPoint3> rotationSpeedSpring;        // 28
-		bool                            autoMove;                   // 44
-		bool                            running;                    // 45
-		bool                            togglePOV;                  // 46
-		bool                            vanityModeEnabled;          // 47
-		bool                            checkHeldStates;            // 48
-		bool                            setupHeldStatesForRelease;  // 49
+		NiPoint2 moveInputVec;            // 00
+		NiPoint2 lookInputVec;            // 08
+		NiPoint2 lookInputVecNormalized;  // 10
+		NiPoint2 prevMoveVec;             // 18
+		NiPoint2 prevLookVec;             // 20
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		WandData wands[2];  // VR 30 - left, right
+#endif
+		BSSpring::SpringState<NiPoint3> rotationSpeedSpring;        // 28, VR D0
+		bool                            autoMove;                   // 44, VR EC
+		bool                            running;                    // 45, VR ED
+		bool                            togglePOV;                  // 46, VR EE
+		bool                            vanityModeEnabled;          // 47, VR EF
+		bool                            checkHeldStates;            // 48, VR F0
+		bool                            setupHeldStatesForRelease;  // 49, VR F1
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(PlayerControlsData, rotationSpeedSpring) == 0xD0);
+	static_assert(offsetof(PlayerControlsData, running) == 0xED);
+	static_assert(sizeof(PlayerControlsData) == 0x100);
+#else
 	static_assert(sizeof(PlayerControlsData) == 0x4C);
+#endif
 
 	class PlayerInputHandler :
 		public BSInputEventUser  // 00
@@ -105,7 +134,10 @@ namespace RE
 
 		// members
 		PlayerControlsData& data;                       // 10
-		bool                inQuickContainer{ false };  // 18
+		bool                inQuickContainer{ false };  // 18 - VR: of the primary hand
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool inQuickContainerSecondary{ false };  // VR 19
+#endif
 	};
 	static_assert(sizeof(PlayerInputHandler) == 0x20);
 
@@ -144,14 +176,46 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::AttackBlockHandler };
 		static constexpr auto VTABLE{ VTABLE::AttackBlockHandler };
 
-		// Whether the player is throwing a grenade or a mine right now. Members past HeldStateHandler are not mapped.
+		enum class POWER_ATTACK_STATE
+		{
+			kNone,
+			kLeft,
+			kRight,
+			kDual
+		};
+
+		// Whether the player is throwing a grenade or a mine right now.
 		[[nodiscard]] static bool IsPlayerThrowingWeapon()
 		{
 			using func_t = decltype(&AttackBlockHandler::IsPlayerThrowingWeapon);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1229807, 0) };  // VR: checked
 			return func();
 		}
+
+		// members
+		std::uint64_t                                   dualAttackStartTime;         // 28
+		BSFixedString                                   debounceEvent;               // 30
+		REX::EnumSet<POWER_ATTACK_STATE, std::uint32_t> checkForPowerAttack;         // 38
+		std::uint32_t                                   numPowerAttacks;             // 3C
+		SettingT<INISettingCollection>*                 initialDelay;                // 40
+		SettingT<INISettingCollection>*                 subsequentDelay;             // 48
+		float                                           attackTimer;                 // 50
+		std::uint64_t                                   rightAttackTimestamp;        // 58
+		float                                           rightAttackHeldSeconds;      // 60
+		float                                           rightAttackLastHeldSeconds;  // 64
+		float                                           rightAttackLatchEngage;      // 68
+		float                                           rightAttackLatchRelease;     // 6C
+		bool                                            debounce;                    // 70
+		bool                                            castAttemptMade;             // 71
+		bool                                            leftAttackButtonHeld;        // 72
+		bool                                            rightAttackButtonHeld;       // 73
+		bool                                            rightAttackQueued;           // 74
+		bool                                            rightAttackPrevFrame;        // 75
+		bool                                            setAttackTimer;              // 76
+		bool                                            checkPostMeleeActions;       // 77
+		bool                                            checkPostThrowActions;       // 78
 	};
+	static_assert(sizeof(AttackBlockHandler) == 0x80);
 
 	class LookHandler :
 		public PlayerInputHandler
@@ -165,9 +229,16 @@ namespace RE
 		{}
 
 		// members
-		float thumbstickMaxedSec{ 0.0f };  // 20
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		NiPoint2 thumbstickInputVec;  // VR 20 - the stick's last deflection
+#endif
+		float thumbstickMaxedSec{ 0.0f };  // 20, VR 28
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(LookHandler) == 0x30);
+#else
 	static_assert(sizeof(LookHandler) == 0x28);
+#endif
 
 	class __declspec(novtable) PlayerControls :
 		BSInputEventReceiver,                    // 000
@@ -207,31 +278,39 @@ namespace RE
 		void RegisterHandler(HeldStateHandler* a_handler) { DoRegisterHandler(a_handler, true); }
 
 		// members
-		PlayerControlsData            data;                    // 044
-		BSTArray<PlayerInputHandler*> handlers;                // 090
-		BSTArray<HeldStateHandler*>   heldStateHandlers;       // 0A8
-		std::uint32_t                 topGraphPoint[3];        // 0C0
-		float                         graphPoints[3][10][2];   // 0CC
-		BSTArray<ActorHandle>         actionInterestedActors;  // 1C0
-		BSSpinLock                    actorArraySpinLock;      // 1D8
-		MovementHandler*              movementHandler;         // 1E0
-		LookHandler*                  lookHandler;             // 1E8
-		SprintHandler*                sprintHandler;           // 1F0
-		ReadyWeaponHandler*           readyWeaponHandler;      // 1F8
-		AutoMoveHandler*              autoMoveHandler;         // 200
-		ToggleRunHandler*             toggleRunHandler;        // 208
-		ActivateHandler*              activateHandler;         // 210
-		JumpHandler*                  jumpHandler;             // 218
-		AttackBlockHandler*           attackHandler;           // 220
-		RunHandler*                   runHandler;              // 228
-		SneakHandler*                 sneakHandler;            // 230
-		TogglePOVHandler*             togglePOVHandler;        // 238
-		MeleeThrowHandler*            meleeThrowHandler;       // 240
-		GrabRotationHandler*          grabRotationHandler;     // 248
-		bool                          notifyingHandlers;       // 250
-		bool                          blockPlayerInput;        // 251
-		float                         cameraAutoRotationX;     // 254
-		float                         cameraAutoRotationY;     // 258
+		PlayerControlsData            data;                    // 044, VR 050
+		BSTArray<PlayerInputHandler*> handlers;                // 090, VR 150
+		BSTArray<HeldStateHandler*>   heldStateHandlers;       // 0A8, VR 168
+		std::uint32_t                 topGraphPoint[3];        // 0C0, VR 180
+		float                         graphPoints[3][10][2];   // 0CC, VR 18C
+		BSTArray<ActorHandle>         actionInterestedActors;  // 1C0, VR 280
+		BSSpinLock                    actorArraySpinLock;      // 1D8, VR 298
+		MovementHandler*              movementHandler;         // 1E0, VR 2A0
+		LookHandler*                  lookHandler;             // 1E8, VR 2A8
+		SprintHandler*                sprintHandler;           // 1F0, VR 2B0
+		ReadyWeaponHandler*           readyWeaponHandler;      // 1F8, VR 2B8
+		AutoMoveHandler*              autoMoveHandler;         // 200, VR 2C0
+		ToggleRunHandler*             toggleRunHandler;        // 208, VR 2C8
+		ActivateHandler*              activateHandler;         // 210, VR 2D0
+		JumpHandler*                  jumpHandler;             // 218, VR 2D8
+		AttackBlockHandler*           attackHandler;           // 220, VR 2E0
+		RunHandler*                   runHandler;              // 228, VR 2E8
+		SneakHandler*                 sneakHandler;            // 230, VR 2F0
+		TogglePOVHandler*             togglePOVHandler;        // 238, VR 2F8
+		MeleeThrowHandler*            meleeThrowHandler;       // 240, VR 300
+		GrabRotationHandler*          grabRotationHandler;     // 248, VR 308
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		TeleportHandler*    teleportHandler;              // VR 310
+		PipboyLightHandler* pipboyLightHandler;           // VR 318
+		VrSwimHandler*      vrSwimHandler;                // VR 320
+		bool                smoothTurning;                // VR 328 - LookHandler is turning the player by the stick
+		bool                quickContainerOpen;           // VR 329 - the primary hand's, in a mode with a container
+		bool                quickContainerOpenSecondary;  // VR 32A
+#endif
+		bool  notifyingHandlers;    // 250, VR 32B
+		bool  blockPlayerInput;     // 251, VR 32C
+		float cameraAutoRotationX;  // 254, VR 330
+		float cameraAutoRotationY;  // 258, VR 334
 
 	private:
 		void DoRegisterHandler(PlayerInputHandler* a_handler, bool a_isHeldStateHandler)
@@ -241,5 +320,13 @@ namespace RE
 			return func(this, a_handler, a_isHeldStateHandler);
 		}
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(PlayerControls, data) == 0x50);
+	static_assert(offsetof(PlayerControls, actorArraySpinLock) == 0x298);
+	static_assert(offsetof(PlayerControls, attackHandler) == 0x2E0);
+	static_assert(offsetof(PlayerControls, notifyingHandlers) == 0x32B);
+	static_assert(sizeof(PlayerControls) == 0x340);
+#else
 	static_assert(sizeof(PlayerControls) == 0x260);
+#endif
 }

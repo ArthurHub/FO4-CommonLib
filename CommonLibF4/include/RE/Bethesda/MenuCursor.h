@@ -81,6 +81,18 @@ namespace RE
 		std::uint32_t registeredCursors;           // 50
 		bool          forceOSCursorPos;            // 54
 		bool          allowGamepadCursorOverride;  // 55
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// a wand's touchpad moves the cursor by how far the finger is from where its touch began
+		bool         resetTouchpadOrigin;  // VR 56 - the next position event is taken as the touch's beginning
+		float        touchpadOriginX;      // VR 58
+		float        touchpadOriginY;      // VR 5C
+		std::int32_t cursorPosXAtOrigin;   // VR 60
+		std::int32_t cursorPosYAtOrigin;   // VR 64
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(MenuCursor) == 0x68);
+#else
 	static_assert(sizeof(MenuCursor) == 0x58);
+#endif
 }

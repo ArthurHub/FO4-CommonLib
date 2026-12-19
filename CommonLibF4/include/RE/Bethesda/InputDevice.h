@@ -9,12 +9,18 @@ namespace RE
 		kKeyboard = 0,
 		kMouse,
 		kGamepad,
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// FO4VR has the wands as devices of their own, by the headset's OpenVR tracking system
+		kVive,       // lighthouse
+		kOculus,     // oculus
+		kWindowsMR,  // holographic
+#endif
 
-		kSupported,
+		kSupported,  // 3, VR 6
 
-		kKinect = 3,
-		kVirtualKeyboard,
+		kKinect = kSupported,
+		kVirtualKeyboard,  // 4, VR 7
 
-		kTotal
+		kTotal  // 5, VR 8
 	};
 }

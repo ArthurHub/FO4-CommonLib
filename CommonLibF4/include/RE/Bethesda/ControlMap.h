@@ -46,7 +46,11 @@ namespace RE
 			// members
 			BSTArray<UserEventMapping> deviceMappings[std::to_underlying(INPUT_DEVICE::kSupported)];  // 00
 		};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(sizeof(InputContext) == 0x90);
+#else
 		static_assert(sizeof(InputContext) == 0x48);
+#endif
 
 		struct LinkedMapping
 		{
