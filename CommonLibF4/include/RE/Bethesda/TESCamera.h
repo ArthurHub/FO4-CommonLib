@@ -39,13 +39,16 @@ namespace RE
 			kPCTransition,
 			kTween,
 			kAnimated,
-			k3rdPerson,
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			kVR,  // VrCameraState, the state the game plays in
+#endif
+			k3rdPerson,  // 8, VR 9
 			kFurniture,
 			kMount,
 			kBleedout,
 			kDialogue,
 
-			kTotal
+			kTotal  // 13, VR 14
 		};
 	};
 	using CameraState = CameraStates::CameraState;
@@ -73,6 +76,7 @@ namespace RE
 		// members
 		TESCamera*                               camera;  // 18
 		REX::EnumSet<CameraState, std::uint32_t> id;      // 20
+		bool                                     active;  // 24 - 1.10.984 and later: between Begin and End. Not set before, nor on VR
 	};
 	static_assert(sizeof(TESCameraState) == 0x28);
 
@@ -280,37 +284,43 @@ namespace RE
 		// members
 		ActorHandle                                                          cameraTarget;                        // 064
 		BSTSmallArray<BSTSmartPointer<TESCameraState>, CameraStates::kTotal> tempReturnStates;                    // 068
-		BSTSmartPointer<TESCameraState>                                      cameraStates[CameraStates::kTotal];  // 0E0
-		hknpBodyId                                                           cameraBodyID;                        // 148
-		hkRefPtr<hknpShape>                                                  cameraShape;                         // 150
-		hkRefPtr<hknpBSWorld>                                                physicsWorld;                        // 158
-		ActorHandle                                                          savedCollidedActor;                  // 160
-		ObjectRefHandle                                                      collisionIgnoredReference;           // 164
-		float                                                                worldFOV;                            // 168
-		float                                                                firstPersonFOV;                      // 16C
-		float                                                                fovAdjustCurrent;                    // 170
-		float                                                                fovAdjustTarget;                     // 174
-		float                                                                fovAdjustPerSec;                     // 178
-		float                                                                fovAnimatorAdjust;                   // 17C
-		float                                                                collisionDistPercent;                // 180
-		float                                                                curPlayerVisible;                    // 184
-		NiPoint3                                                             bufferedCameraPos;                   // 188
-		float                                                                heading;                             // 194
-		float                                                                timeInPitchZero;                     // 198
-		float                                                                originalPitchToZero;                 // 19C
-		std::uint32_t                                                        furnitureCollisionGroup;             // 1A0
-		bool                                                                 allowAutoVanityMode;                 // 1A4
-		bool                                                                 bowZoomedIn;                         // 1A5
-		bool                                                                 freeRotationReady;                   // 1A6
-		bool                                                                 cameraPosBuffered;                   // 1A7
-		bool                                                                 zeroOutPitch;                        // 1A8
-		bool                                                                 adjustFOV;                           // 1A9
-		bool                                                                 trailerCameraMode;                   // 1AA
-		bool                                                                 pipboyMode;                          // 1AB
-		bool                                                                 savedFadeOutCloseActors;             // 1AC
+		BSTSmartPointer<TESCameraState>                                      cameraStates[CameraStates::kTotal];  // 0E0, VR 0E8
+		hknpBodyId                                                           cameraBodyID;                        // 148, VR 158
+		hkRefPtr<hknpShape>                                                  cameraShape;                         // 150, VR 160
+		hkRefPtr<hknpBSWorld>                                                physicsWorld;                        // 158, VR 168
+		ActorHandle                                                          savedCollidedActor;                  // 160, VR 170
+		ObjectRefHandle                                                      collisionIgnoredReference;           // 164, VR 174
+		float                                                                worldFOV;                            // 168, VR 178
+		float                                                                firstPersonFOV;                      // 16C, VR 17C
+		float                                                                fovAdjustCurrent;                    // 170, VR 180
+		float                                                                fovAdjustTarget;                     // 174, VR 184
+		float                                                                fovAdjustPerSec;                     // 178, VR 188
+		float                                                                fovAnimatorAdjust;                   // 17C, VR 18C
+		float                                                                collisionDistPercent;                // 180, VR 190
+		float                                                                curPlayerVisible;                    // 184, VR 194
+		NiPoint3                                                             bufferedCameraPos;                   // 188, VR 198
+		float                                                                heading;                             // 194, VR 1A4
+		float                                                                timeInPitchZero;                     // 198, VR 1A8
+		float                                                                originalPitchToZero;                 // 19C, VR 1AC
+		std::uint32_t                                                        furnitureCollisionGroup;             // 1A0, VR 1B0
+		bool                                                                 allowAutoVanityMode;                 // 1A4, VR 1B4
+		bool                                                                 bowZoomedIn;                         // 1A5, VR 1B5
+		bool                                                                 freeRotationReady;                   // 1A6, VR 1B6
+		bool                                                                 cameraPosBuffered;                   // 1A7, VR 1B7
+		bool                                                                 zeroOutPitch;                        // 1A8, VR 1B8
+		bool                                                                 adjustFOV;                           // 1A9, VR 1B9
+		bool                                                                 trailerCameraMode;                   // 1AA, VR 1BA
+		bool                                                                 pipboyMode;                          // 1AB, VR 1BB
+		bool                                                                 savedFadeOutCloseActors;             // 1AC, VR 1BC
 	};
-	static_assert(sizeof(PlayerCamera) == 0x1B0);
-	// f4sevr-port: lock down field offsets confirmed against f4sevr Forms.h
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(PlayerCamera, cameraStates) == 0xE8);
+	static_assert(offsetof(PlayerCamera, cameraBodyID) == 0x158);
+	static_assert(offsetof(PlayerCamera, furnitureCollisionGroup) == 0x1B0);
+	static_assert(sizeof(PlayerCamera) == 0x1C0);
+#else
 	static_assert(offsetof(PlayerCamera, cameraStates) == 0xE0);
 	static_assert(offsetof(PlayerCamera, cameraBodyID) == 0x148);
+	static_assert(sizeof(PlayerCamera) == 0x1B0);
+#endif
 }

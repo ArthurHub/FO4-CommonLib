@@ -1760,6 +1760,7 @@ namespace RE
 		std::int8_t                                      raceSwitchPending: 1;         // 488:0
 		std::int8_t                                      soundCallBackSet;             // 489
 		bool                                             trespassing;                  // 48A
+		bool                                             unk48B;                       // 48B - 1.10.984 and later: the constructors clear it, nothing reads it. Not set before, nor on VR
 	};
 	static_assert(sizeof(Actor) == 0x490);
 	// f4sevr-port: lock down field offsets confirmed against f4sevr Forms.h.

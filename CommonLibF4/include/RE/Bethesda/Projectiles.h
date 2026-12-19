@@ -6,6 +6,7 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/CELLJobs.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTransform.h"
@@ -31,6 +32,7 @@ namespace RE
 	class BSProceduralGeomEvent;
 	class EffectSetting;
 	class hknpShape;
+	class hknpSphereShape;
 	class NiAVObject;
 	class NiLight;
 	class NiNode;
@@ -158,10 +160,17 @@ namespace RE
 		float                                                  movementDelta;        // 258
 		float                                                  scale;                // 25C
 		std::uint64_t                                          flags;                // 260
-		bool                                                   artRequested;         // 268
-		bool                                                   animationsLoaded;     // 269
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint64_t unk268;  // VR 268 - an engine global's value at the last update
+#endif
+		bool artRequested;      // 268, VR 270
+		bool animationsLoaded;  // 269, VR 271
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(Projectile) == 0x280);
+#else
 	static_assert(sizeof(Projectile) == 0x270);
+#endif
 
 	class __declspec(novtable) MissileProjectile :
 		public Projectile  // 000
@@ -175,14 +184,18 @@ namespace RE
 		virtual bool ShouldReorient() const;  // EA
 
 		// members
-		NiMatrix3                                dismemberedLimbRotation;  // 270
-		NiPoint3                                 dismemberedLimbOffset;    // 2A0
-		NiPointer<bhkNPCollisionObject>          modelCollision;           // 2B0
-		REX::EnumSet<ImpactResult, std::int32_t> impactResult;             // 2B8
-		bool                                     waitingToInitialize3D;    // 2BC
-		bool                                     deferProcessImpale;       // 2BD
+		NiMatrix3                                dismemberedLimbRotation;  // 270, VR 280
+		NiPoint3                                 dismemberedLimbOffset;    // 2A0, VR 2B0
+		NiPointer<bhkNPCollisionObject>          modelCollision;           // 2B0, VR 2C0
+		REX::EnumSet<ImpactResult, std::int32_t> impactResult;             // 2B8, VR 2C8
+		bool                                     waitingToInitialize3D;    // 2BC, VR 2CC
+		bool                                     deferProcessImpale;       // 2BD, VR 2CD
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(MissileProjectile) == 0x2D0);
+#else
 	static_assert(sizeof(MissileProjectile) == 0x2C0);
+#endif
 
 	class __declspec(novtable) ArrowProjectile :
 		public MissileProjectile  // 000
@@ -193,9 +206,13 @@ namespace RE
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kPARW };
 
 		// members
-		AlchemyItem* poison;  // 2C0
+		AlchemyItem* poison;  // 2C0, VR 2D0
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(ArrowProjectile) == 0x2E0);
+#else
 	static_assert(sizeof(ArrowProjectile) == 0x2D0);
+#endif
 
 	class __declspec(novtable) GrenadeProjectile :
 		public Projectile  // 000
@@ -206,10 +223,14 @@ namespace RE
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kPGRE };
 
 		// members
-		BGSDecalGroup* decalGroup;           // 270
-		bool           collisionGroupReset;  // 278
+		BGSDecalGroup* decalGroup;           // 270, VR 280
+		bool           collisionGroupReset;  // 278, VR 288
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(GrenadeProjectile) == 0x290);
+#else
 	static_assert(sizeof(GrenadeProjectile) == 0x280);
+#endif
 
 	class ProjectileLaunchData
 	{
@@ -252,8 +273,8 @@ namespace RE
 
 	class __declspec(novtable) BeamProjectile :
 		public Projectile,                                 // 000
-		public BSTEventSource<BeamProjectileImpactEvent>,  // 278
-		public BSTEventSink<BSProceduralGeomEvent>         // 270
+		public BSTEventSource<BeamProjectileImpactEvent>,  // 278, VR 288
+		public BSTEventSink<BSProceduralGeomEvent>         // 270, VR 280
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::BeamProjectile };
@@ -261,14 +282,18 @@ namespace RE
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kPBEA };
 
 		// members
-		ProjectileLaunchData          launchData;       // 2D0
-		bhkCollisionQueryResultHandle castResult;       // 370
-		float                         baseModelLength;  // 378
-		bool                          transformSet;     // 37C
-		bool                          queueUncull;      // 37D
-		bool                          dealtDamage;      // 37E
+		ProjectileLaunchData          launchData;       // 2D0, VR 2E0
+		bhkCollisionQueryResultHandle castResult;       // 370, VR 380
+		float                         baseModelLength;  // 378, VR 388
+		bool                          transformSet;     // 37C, VR 38C
+		bool                          queueUncull;      // 37D, VR 38D
+		bool                          dealtDamage;      // 37E, VR 38E
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BeamProjectile) == 0x390);
+#else
 	static_assert(sizeof(BeamProjectile) == 0x380);
+#endif
 
 	class __declspec(novtable) FlameProjectile :
 		public Projectile  // 000
@@ -279,10 +304,14 @@ namespace RE
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kPFLA };
 
 		// members
-		float expirationTimer;  // 270
-		float coneAngle;        // 274
+		float expirationTimer;  // 270, VR 280
+		float coneAngle;        // 274, VR 284
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(FlameProjectile) == 0x290);
+#else
 	static_assert(sizeof(FlameProjectile) == 0x280);
+#endif
 
 	class __declspec(novtable) ConeProjectile :
 		public Projectile  // 000
@@ -293,10 +322,19 @@ namespace RE
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kPCON };
 
 		// members
-		float expirationTimer;  // 270
-		float coneAngle;        // 274
+		float                     unk270;                  // 270, VR 280 - 0 again at each impact that doesn't end it
+		float                     environmentTimer;        // 274, VR 284 - the time since the last check around the projectile
+		float                     coneAngleTangent;        // 278, VR 288 - of the base projectile's cone spread
+		float                     initialCollisionRadius;  // 27C, VR 28C - the base projectile's; the sphere grows by coneAngleTangent
+		NiPoint3                  origin;                  // 280, VR 290
+		hkRefPtr<hknpSphereShape> collisionShape;          // 290, VR 2A0
+		BSTArray<std::uint32_t>   hitBodies;               // 298, VR 2A8 - the bodies an impact is made for already
 	};
-	static_assert(sizeof(ConeProjectile) == 0x280);
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(ConeProjectile) == 0x2C0);
+#else
+	static_assert(sizeof(ConeProjectile) == 0x2B0);
+#endif
 
 	class __declspec(novtable) BarrierProjectile :
 		public Projectile  // 000
@@ -316,8 +354,12 @@ namespace RE
 		static_assert(sizeof(CollisionData) == 0x8);
 
 		// members
-		float                   width;          // 270
-		BSTArray<CollisionData> collisionData;  // 278
+		float                   width;          // 270, VR 280
+		BSTArray<CollisionData> collisionData;  // 278, VR 288
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BarrierProjectile) == 0x2A0);
+#else
 	static_assert(sizeof(BarrierProjectile) == 0x290);
+#endif
 }

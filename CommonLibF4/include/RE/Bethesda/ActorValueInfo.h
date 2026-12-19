@@ -214,20 +214,72 @@ namespace RE
 		using ModifiedCallback_t = void(Actor* a_actor, const ActorValueInfo& a_info, float a_originalValue, float a_delta, Actor* a_actorSource);
 		using DerivationFunction_t = float(const ActorValueOwner* a_actor, const ActorValueInfo& a_info);
 
-		// The flags and the type where each game lays them out: VR's members before them take 0x40 less, so VR reads the
-		// flags at 0x16C and the type at 0x170 (VR 0x1414B2208, Papyrus GetWorkshopResourceObjects' walk of the resource
-		// actor values), where the members below are flat's.
+		// 1.10.163 and VR were built with a std::function of 0x20 bytes, so every member after the first is elsewhere
+		// there. The flat members below are 1.10.984's and later; these accessors are right on every runtime.
 		[[nodiscard]] REX::EnumSet<ActorValue::Flags, std::int32_t> GetFlags() const noexcept
 		{
-			return REL::RelocateMember<const REX::EnumSet<ActorValue::Flags, std::int32_t>>(this, 0x1AC, 0x16C);
+			return Member<REX::EnumSet<ActorValue::Flags, std::int32_t>>(0x1AC, 0x16C);
 		}
 
 		[[nodiscard]] ActorValue::AVType GetAVType() const noexcept
 		{
-			return REL::RelocateMember<const REX::EnumSet<ActorValue::AVType, std::int32_t>>(this, 0x1B0, 0x170).get();
+			return Member<REX::EnumSet<ActorValue::AVType, std::int32_t>>(0x1B0, 0x170).get();
+		}
+
+		// The index of an actor value the game's code makes, whose form ID is 0x2BC more.
+		[[nodiscard]] std::int32_t GetOldActorValue() const noexcept
+		{
+			return Member<std::int32_t>(0x1A8, 0x168);
+		}
+
+		[[nodiscard]] std::span<ActorValueInfo* const> GetDependentActorValues() const noexcept
+		{
+			return { &Member<ActorValueInfo*>(0x98, 0x78), Member<std::uint32_t>(0x1B4, 0x174) };
+		}
+
+		[[nodiscard]] std::span<const char* const> GetEnumNames() const noexcept
+		{
+			return { &Member<const char*>(0x150, 0x110), Member<std::uint32_t>(0x1B8, 0x178) };
+		}
+
+		[[nodiscard]] const BGSLocalizedString& GetAbbreviation() const noexcept
+		{
+			return Member<BGSLocalizedString>(0x1A0, 0x160);
+		}
+
+		[[nodiscard]] float GetDefaultValue() const noexcept
+		{
+			return Member<float>(0x1C4, 0x184);
 		}
 
 		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// the std::function FO4VR was built with, which this compiler's can't stand in for
+		struct OldFunction
+		{
+		public:
+			// members
+			std::uint64_t space[3];  // 00
+			void*         impl;      // 18
+		};
+		static_assert(sizeof(OldFunction) == 0x20);
+
+		OldFunction                                    modifiedCallback;          // VR 048
+		BSStringT<char>                                formEditorID;              // VR 068
+		ActorValueInfo*                                dependentActorValues[15];  // VR 078
+		OldFunction                                    derivationFunction;        // VR 0F0
+		const char*                                    enumNames[10];             // VR 110
+		BGSLocalizedString                             abbreviation;              // VR 160
+		std::int32_t                                   oldActorValue;             // VR 168
+		REX::EnumSet<ActorValue::Flags, std::int32_t>  flags;                     // VR 16C
+		REX::EnumSet<ActorValue::AVType, std::int32_t> avType;                    // VR 170
+		std::uint32_t                                  numDependentActorValues;   // VR 174
+		std::uint32_t                                  enumCount;                 // VR 178
+		std::int32_t                                   fullCacheIndex;            // VR 17C
+		std::int32_t                                   permanentCacheIndex;       // VR 180
+		float                                          defaultValue;              // VR 184
+		std::uint32_t                                  sortIndex;                 // VR 188
+#else
 		std::function<ModifiedCallback_t>              modifiedCallback;          // 048
 		BSStringT<char>                                formEditorID;              // 088
 		ActorValueInfo*                                dependentActorValues[15];  // 098
@@ -243,6 +295,20 @@ namespace RE
 		std::int32_t                                   permanentCacheIndex;       // 1C0
 		float                                          defaultValue;              // 1C4
 		std::uint32_t                                  sortIndex;                 // 1C8
+#endif
+
+	private:
+		template <class T>
+		[[nodiscard]] const T& Member(std::ptrdiff_t a_ng, std::ptrdiff_t a_f4AndVR) const noexcept
+		{
+			return REL::RelocateMemberIf<const T>(REL::Module::IsNG(), this, a_ng, a_f4AndVR);
+		}
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(ActorValueInfo, flags) == 0x16C);
+	static_assert(offsetof(ActorValueInfo, avType) == 0x170);
+	static_assert(sizeof(ActorValueInfo) == 0x190);
+#else
 	static_assert(sizeof(ActorValueInfo) == 0x1D0);
+#endif
 }

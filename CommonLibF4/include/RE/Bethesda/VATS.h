@@ -9,7 +9,9 @@
 namespace RE
 {
 	class Actor;
+	class BGSBodyPart;
 	class BSLight;
+	class NiAVObject;
 	class TESIdleForm;
 	class TESObjectREFR;
 	class Projectile;
@@ -22,11 +24,13 @@ namespace RE
 	struct WeaponFiredEvent;
 
 	class __declspec(novtable) VATS :
-		public BSTEventSink<WeaponFiredEvent>,            // 00
+		public BSTEventSink<WeaponFiredEvent>,  // 00
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
 		public BSTEventSink<ProjectileBeginUpdateEvent>,  // 08
-		public BSTEventSink<TESHitEvent>,                 // 10
-		public BSTEventSink<TESDeathEvent>,               // 18
-		public BSTSingletonSDM<VATS>                      // 20
+#endif
+		public BSTEventSink<TESHitEvent>,    // 10, VR 08
+		public BSTEventSink<TESDeathEvent>,  // 18, VR 10
+		public BSTSingletonSDM<VATS>         // 20, VR 18
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::VATS };
@@ -41,10 +45,12 @@ namespace RE
 		virtual ~VATS();  // 00
 
 		// override
-		virtual BSEventNotifyControl ProcessEvent(const WeaponFiredEvent& a_event, BSTEventSource<WeaponFiredEvent>* a_source) override;                      // 01
+		virtual BSEventNotifyControl ProcessEvent(const WeaponFiredEvent& a_event, BSTEventSource<WeaponFiredEvent>* a_source) override;  // 01
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
 		virtual BSEventNotifyControl ProcessEvent(const ProjectileBeginUpdateEvent& a_event, BSTEventSource<ProjectileBeginUpdateEvent>* a_source) override;  // 02
-		virtual BSEventNotifyControl ProcessEvent(const TESHitEvent& a_event, BSTEventSource<TESHitEvent>* a_source) override;                                // 03
-		virtual BSEventNotifyControl ProcessEvent(const TESDeathEvent& a_event, BSTEventSource<TESDeathEvent>* a_source) override;                            // 04
+#endif
+		virtual BSEventNotifyControl ProcessEvent(const TESHitEvent& a_event, BSTEventSource<TESHitEvent>* a_source) override;      // 03
+		virtual BSEventNotifyControl ProcessEvent(const TESDeathEvent& a_event, BSTEventSource<TESDeathEvent>* a_source) override;  // 04
 
 		[[nodiscard]] static VATS* GetSingleton()
 		{
@@ -53,6 +59,47 @@ namespace RE
 		}
 
 		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// FO4VR has no kill camera, and keeps the body part aimed at
+		struct Unk0D8
+		{
+		public:
+			// members
+			std::uint64_t unk00[4];  // 00
+		};
+		static_assert(sizeof(Unk0D8) == 0x20);
+
+		BSTArray<BSTSmartPointer<VATSCommand>>      commands;                 // VR 20
+		REX::EnumSet<VATS_MODE_ENUM, std::uint32_t> mode;                     // VR 38
+		BSTArray<TESObjectREFR*>                    unk040;                   // VR 40 - each once
+		float                                       fakeShotCounter;          // VR 58
+		float                                       unk05C;                   // VR 5C
+		NiPointer<TESObjectREFR>                    previousTarget;           // VR 60
+		NiPointer<NiAVObject>                       previousTargetPart;       // VR 68
+		std::uint32_t                               sameTargetCount;          // VR 70 - the checks in a row with the same VATSTarget and targetPart
+		NiPointer<BSLight>                          VATSLight;                // VR 78
+		std::int32_t                                killCount;                // VR 80
+		float                                       magicTimeSlowdown;        // VR 84
+		float                                       playerMagicTimeSlowdown;  // VR 88
+		NiPointer<TESObjectREFR>                    VATSTarget;               // VR 90
+		BGSBodyPart*                                targetBodyPart;           // VR 98
+		NiPointer<NiAVObject>                       targetPart;               // VR A0 - targetBodyPart's 3D
+		NiPointer<TESObjectREFR>                    unk0A8;                   // VR A8 - becomes the VATSTarget as the stranger comes
+		float                                       unk0B0;                   // VR B0 - a time
+		NiPointer<Actor>                            VATSAttacker;             // VR B8
+		NiPointer<Actor>                            stranger;                 // VR C0
+		NiPointer<Projectile>                       predictionProjectile;     // VR C8
+		float                                       VATSPlaybackTimer;        // VR D0
+		float                                       VATSCommandTimer;         // VR D4
+		BSTArray<Unk0D8>                            unk0D8;                   // VR D8
+		bool                                        projectileNearTarget;     // VR F0
+		bool                                        applyCritical;            // VR F1
+		bool                                        firstAttackExecuted;      // VR F2
+		bool                                        firstAttackFired;         // VR F3
+		bool                                        readyForShutdown;         // VR F4
+		bool                                        wantsStranger;            // VR F5
+		BSSpinLock                                  spinLock;                 // VR F8
+#else
 		BSTArray<BSTSmartPointer<VATSCommand>>      commands;                 // 28
 		REX::EnumSet<VATS_MODE_ENUM, std::uint32_t> mode;                     // 40
 		VATSCameraContext*                          cameraContext;            // 48
@@ -79,7 +126,15 @@ namespace RE
 		bool                                        firstAttackFired;         // CB
 		bool                                        readyForShutdown;         // CC
 		bool                                        wantsStranger;            // CD
-		BSSpinLock                                  spinLock;                 // D0 VR f8
+		BSSpinLock                                  spinLock;                 // D0
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(VATS, commands) == 0x20);
+	static_assert(offsetof(VATS, VATSTarget) == 0x90);
+	static_assert(offsetof(VATS, spinLock) == 0xF8);
+	static_assert(sizeof(VATS) == 0x100);
+#else
 	static_assert(sizeof(VATS) == 0xD8);
+#endif
 }

@@ -3,10 +3,17 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/Events.h"
 #include "RE/Bethesda/HUDModes.h"
+#include "RE/NetImmerse/NiMatrix3.h"
+#include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
 {
 	namespace ExitPowerArmor
+	{
+		struct Event;
+	}
+
+	namespace ExitTerminalInPowerArmor
 	{
 		struct Event;
 	}
@@ -89,8 +96,11 @@ namespace RE
 		public SimpleAnimationGraphManagerHolder,       // 00
 		public BSTEventSink<PreloadPowerArmor::Event>,  // 18
 		public BSTEventSink<ExitPowerArmor::Event>,     // 20
-		public BSIntrusiveRefCounted,                   // 28
-		public BSTSingletonSDM<PowerArmorGeometry>      // 2C
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		public BSTEventSink<ExitTerminalInPowerArmor::Event>,  // VR 28
+#endif
+		public BSIntrusiveRefCounted,               // 28, VR 30
+		public BSTSingletonSDM<PowerArmorGeometry>  // 2C, VR 34
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::PowerArmorGeometry };
@@ -102,6 +112,9 @@ namespace RE
 		virtual void                 BackgroundTaskFinishedLoading() override;                                                                            // 01
 		virtual BSEventNotifyControl ProcessEvent(const PreloadPowerArmor::Event& a_event, BSTEventSource<PreloadPowerArmor::Event>* a_source) override;  // 02
 		virtual BSEventNotifyControl ProcessEvent(const ExitPowerArmor::Event& a_event, BSTEventSource<ExitPowerArmor::Event>* a_source) override;        // 03
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		virtual BSEventNotifyControl ProcessEvent(const ExitTerminalInPowerArmor::Event& a_event, BSTEventSource<ExitTerminalInPowerArmor::Event>* a_source) override;  // 04
+#endif
 
 		[[nodiscard]] static PowerArmorGeometry* GetSingleton()
 		{
@@ -124,6 +137,48 @@ namespace RE
 		}
 
 		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// moves the overlay as the head turns; the offsets in the comments are PowerArmorGeometry's
+		struct OverlayMotion
+		{
+		public:
+			// members
+			NiMatrix3     unk00;    // 110
+			NiMatrix3     unk30;    // 140
+			NiPoint3      unk60;    // 170
+			NiPoint3      unk6C;    // 17C
+			NiPoint3      unk78;    // 188
+			NiPoint3      unk84;    // 194
+			float         unk90;    // 1A0
+			std::uint32_t unk94;    // 1A4
+			float         heading;  // 1A8 - radians; the compass's dials turn by it
+		};
+		static_assert(sizeof(OverlayMotion) == 0xA0);
+
+		bool                                           pipboyScreenShown;          // VR 035 - pipboyPAGlass and projectedPipboyScreen are attached
+		BSTValueEventSink<PipboyLightEvent>            pipboySpotLightEvent;       // VR 038
+		BSTValueEventSink<PlayerAmmoCountEvent>        nextAmmoCount;              // VR 050
+		BSTValueEventSink<PlayerWeaponReloadEvent>     playerReloaded;             // VR 070
+		BSTValueEventSink<CurrentRadsDisplayMagnitude> radsCount;                  // VR 088
+		BSTValueEventSink<CurrentRadsPercentOfLethal>  radsPercentOfLethal;        // VR 0A8
+		BSTValueEventSink<CurrentRadiationSourceCount> radiationSourceCount;       // VR 0C8
+		TESImageSpaceModifier*                         paPipboyEffect;             // VR 0E8
+		NiPointer<NiNode>                              helmetRoot;                 // VR 0F0 - "PowerArmorHelmetRoot", paDashDials' parent
+		NiPointer<NiNode>                              paDashDials;                // VR 0F8 - the helmet's overlay
+		NiPointer<NiNode>                              pipboyPAGlass;              // VR 100
+		NiPointer<NiNode>                              projectedPipboyScreen;      // VR 108
+		OverlayMotion                                  overlayMotion;              // VR 110
+		NiPointer<NiNode>                              compassDials;               // VR 1B0
+		NiMatrix3                                      compassDialsRotation;       // VR 1C0 - compassDials' own, before any turn
+		bool                                           compassDialsRotationSaved;  // VR 1F0
+		BSTArray<void*>                                queued3D;                   // VR 1F8
+		HUDModes                                       validHUDModes;              // VR 210
+		bool                                           prevShouldBeVisible;        // VR 230
+		bool                                           queueInit;                  // VR 231
+		bool                                           unk232;                     // VR 232
+		bool                                           unk233;                     // VR 233
+		bool                                           initialized;                // VR 234
+#else
 		BSTValueEventSink<PipboyLightEvent>            pipboySpotLightEvent;        // 030
 		BSTValueEventSink<PlayerAmmoCountEvent>        nextAmmoCount;               // 048
 		BSTValueEventSink<PlayerWeaponReloadEvent>     playerReloaded;              // 068
@@ -150,6 +205,15 @@ namespace RE
 		bool                                           prevIsFirstPerson;           // 174
 		bool                                           ammoDirty;                   // 175
 		bool                                           initialized;                 // 176
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(PowerArmorGeometry, pipboyScreenShown) == 0x35);
+	static_assert(offsetof(PowerArmorGeometry, pipboyPAGlass) == 0x100);
+	static_assert(offsetof(PowerArmorGeometry, compassDials) == 0x1B0);
+	static_assert(offsetof(PowerArmorGeometry, initialized) == 0x234);
+	static_assert(sizeof(PowerArmorGeometry) == 0x240);
+#else
 	static_assert(sizeof(PowerArmorGeometry) == 0x178);
+#endif
 }
