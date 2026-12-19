@@ -222,7 +222,7 @@ namespace RE::BSResource::Archive2
 
 		bool DoGetName(BSFixedString& a_result) const override  // 0F
 		{
-			a_result = this->name;
+			a_result = GetMember(&ReaderStream::name);
 			return a_result.size() != 0;
 		}
 
@@ -235,15 +235,31 @@ namespace RE::BSResource::Archive2
 
 		bool DoGetIsFromArchive() const override { return true; }  // 13
 
-		[[nodiscard]] bool IsCompressedStandard() const noexcept { return (this->flags & 0x100) != 0; }
-		[[nodiscard]] bool IsCompressedPlatform() const noexcept { return (this->flags & 0x200) != 0; }
-		[[nodiscard]] bool IsCompressed() const noexcept { return (this->flags & 0x300) != 0; }
-		[[nodiscard]] bool CtxInFullRead() const noexcept { return (this->flags & 0x400) != 0; }
-		[[nodiscard]] bool CtxInScrapHeap() const noexcept { return (this->flags & 0x800) != 0; }
-		[[nodiscard]] bool CtxMultiplexed() const noexcept { return (this->flags & 0x1000) != 0; }
-		[[nodiscard]] bool HasEmbeddedName() const noexcept { return (this->flags & 0x2000) != 0; }
+		[[nodiscard]] bool IsCompressedStandard() const noexcept { return HasFlags(0x100); }
+		[[nodiscard]] bool IsCompressedPlatform() const noexcept { return HasFlags(0x200); }
+		[[nodiscard]] bool IsCompressed() const noexcept { return HasFlags(0x300); }
+		[[nodiscard]] bool CtxInFullRead() const noexcept { return HasFlags(0x400); }
+		[[nodiscard]] bool CtxInScrapHeap() const noexcept { return HasFlags(0x800); }
+		[[nodiscard]] bool CtxMultiplexed() const noexcept { return HasFlags(0x1000); }
+		[[nodiscard]] bool HasEmbeddedName() const noexcept { return HasFlags(0x2000); }
 
-		// members
+		/**
+		 * A member on the running game, as GetMember(&ReaderStream::name). StreamBase is 8 larger on 1.11.x, so a member of this
+		 * class read directly is 1.10.x's and VR's only.
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T ReaderStream::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T ReaderStream::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.x's and VR's offsets
 		BSTSmartPointer<Stream> source;  // 10
 		union
 		{
@@ -256,6 +272,22 @@ namespace RE::BSResource::Archive2
 		std::uint32_t       compressedSize = 0;         // 34
 		std::uint32_t       uncompressedSize = 0;       // 38
 		std::uint32_t       flags = 0;                  // 3C
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsAE() && offset >= 0x10 ? 0x8 : 0);
+		}
+
+		/**
+		 * Whether any of these flags is set. They are given as 1.10.x has them: 1.11.x's data file index is two bits
+		 * longer, and the flags above it are two bits up.
+		 */
+		[[nodiscard]] bool HasFlags(std::uint32_t a_flags) const noexcept
+		{
+			return (GetMember(&ReaderStream::flags) & (REL::Module::IsAE() ? a_flags << 2 : a_flags)) != 0;
+		}
 	};
 	static_assert(sizeof(ReaderStream) == 0x40);
 
@@ -334,11 +366,35 @@ namespace RE::BSResource::Archive2
 			return func(this, a_transferred, a_block);
 		}
 
-		// members
+		using AsyncStream::GetMember;
+
+		/**
+		 * AsyncStream::GetMember() for this class's own members, as GetMember(&AsyncReaderStream::source).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T AsyncReaderStream::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T AsyncReaderStream::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.x's and VR's offsets
 		BSTSmartPointer<AsyncStream> source;                   // 18
 		std::uint64_t                startOffset = 0;          // 20
 		PacketAlignedBuffer*         currentBuffer = nullptr;  // 28
 		BSFixedString                nameText;                 // 30
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsAE() && offset >= 0x10 ? 0x8 : 0);
+		}
 	};
 	static_assert(sizeof(AsyncReaderStream) == 0x38);
 }

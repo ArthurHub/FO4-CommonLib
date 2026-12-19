@@ -115,6 +115,7 @@ namespace RE
 		Scaleform::Ptr<Scaleform::GFx::DrawTextManager> textManager;     // 20
 		Scaleform::Ptr<BSScaleformImageLoader>          imageLoader;     // 28
 		BSStringT<char>                                 validNameChars;  // 30
+																		 // 1.10.984 and later have one pointer more, at 40
 
 	private:
 		[[nodiscard]] bool GetMovieFilename(char const* a_menuName, BSStaticStringT<260>& a_filePath)

@@ -30,7 +30,23 @@ namespace RE
 			return func(this, a_mult, a_now);
 		}
 
-		// members
+		/**
+		 * A member on the running game, as GetMember(&BSTimer::firstTime). 1.11.x has a member more ahead of lastTime and
+		 * one behind it, so from lastTime on a member read directly is 1.10.x's and VR's only.
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSTimer::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSTimer::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.x's and VR's offsets
 		std::int64_t  highPrecisionInitTime;          // 00
 		float         clamp;                          // 08
 		float         clampRemainder;                 // 0C
@@ -42,6 +58,16 @@ namespace RE
 		std::uint64_t disabledFirstTime;              // 30
 		std::uint32_t disableCounter;                 // 38
 		bool          useGlobalTimeMultiplierTarget;  // 3C
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			if (!REL::Module::IsAE() || offset < 0x18) {
+				return offset;
+			}
+			return offset + (offset == 0x18 ? 0x08 : 0x10);
+		}
 	};
 	static_assert(sizeof(BSTimer) == 0x40);
 }

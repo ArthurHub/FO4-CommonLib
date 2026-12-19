@@ -120,39 +120,47 @@ namespace RE
 		float                                                      parallaxRefractionScale;                        // 158
 		float                                                      parallaxInnerLayerUScale;                       // 15C
 		float                                                      parallaxInnerLayerVScale;                       // 160
-		float                                                      displacementTextureBias;                        // 164
-		float                                                      displacementTextureScale;                       // 168
-		float                                                      tessellationPNScale;                            // 16C
-		float                                                      tessellationFadeDistance;                       // 170
-		float                                                      tessellationBaseFactor;                         // 174
-		bool                                                       tessellationNeedsDominantUVs;                   // 178
-		bool                                                       tessellationNeedsCrackFreeNormals;              // 179
-		bool                                                       environmentMapping;                             // 17A
-		bool                                                       environmentMappingEye;                          // 17B
-		bool                                                       environmentMappingWindow;                       // 17C
-		float                                                      environmentMappingMaskScale;                    // 180
-		std::int32_t                                               skyTYpe;                                        // 184
-		bool                                                       reflectionsEnabled;                             // 188
-		bool                                                       silhouetteReflectionsEnabled;                   // 189
-		bool                                                       refractionsEnabled;                             // 18A
-		bool                                                       depthEnabled;                                   // 18B
-		bool                                                       vertexUVEnabled;                                // 18C
-		bool                                                       vertexAlphaDepthEnabled;                        // 18D
-		bool                                                       foggingEnabled;                                 // 18E
-		bool                                                       falloffEnabled;                                 // 18F
-		bool                                                       rgbFalloffEnabled;                              // 190
-		NiColorA                                                   falloffData;                                    // 194
-		bool                                                       softEnabled;                                    // 1A4
-		float                                                      softDepth;                                      // 1A8
-		NiPoint2                                                   uvOffset;                                       // 1AC
-		NiPoint2                                                   uvScale;                                        // 1B4
-		bool                                                       grayscaleToPaletteColor;                        // 1BC
-		bool                                                       grayscaleToPaletteAlpha;                        // 1BD
-		NiColor                                                    hairTintColor;                                  // 1C0
-		NiPointer<BSShaderTextureSet>                              textureSet;                                     // 1D0
-		REX::EnumSet<BSGraphics::TextureAddressMode, std::int32_t> clampMode;                                      // 1D8
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
+		// VR has none of these seven: environmentMapping is at 164 there, and the members from environmentMappingMaskScale
+		// (168) on are 0x18 nearer
+		float displacementTextureBias;            // 164
+		float displacementTextureScale;           // 168
+		float tessellationPNScale;                // 16C
+		float tessellationFadeDistance;           // 170
+		float tessellationBaseFactor;             // 174
+		bool  tessellationNeedsDominantUVs;       // 178
+		bool  tessellationNeedsCrackFreeNormals;  // 179
+#endif
+		bool                                                       environmentMapping;            // 17A
+		bool                                                       environmentMappingEye;         // 17B
+		bool                                                       environmentMappingWindow;      // 17C
+		float                                                      environmentMappingMaskScale;   // 180
+		std::int32_t                                               skyTYpe;                       // 184
+		bool                                                       reflectionsEnabled;            // 188
+		bool                                                       silhouetteReflectionsEnabled;  // 189
+		bool                                                       refractionsEnabled;            // 18A
+		bool                                                       depthEnabled;                  // 18B
+		bool                                                       vertexUVEnabled;               // 18C
+		bool                                                       vertexAlphaDepthEnabled;       // 18D
+		bool                                                       foggingEnabled;                // 18E
+		bool                                                       falloffEnabled;                // 18F
+		bool                                                       rgbFalloffEnabled;             // 190
+		NiColorA                                                   falloffData;                   // 194
+		bool                                                       softEnabled;                   // 1A4
+		float                                                      softDepth;                     // 1A8
+		NiPoint2                                                   uvOffset;                      // 1AC
+		NiPoint2                                                   uvScale;                       // 1B4
+		bool                                                       grayscaleToPaletteColor;       // 1BC
+		bool                                                       grayscaleToPaletteAlpha;       // 1BD
+		NiColor                                                    hairTintColor;                 // 1C0
+		NiPointer<BSShaderTextureSet>                              textureSet;                    // 1D0
+		REX::EnumSet<BSGraphics::TextureAddressMode, std::int32_t> clampMode;                     // 1D8
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSShaderData) == 0x1C8);
+#else
 	static_assert(sizeof(BSShaderData) == 0x1E0);
+#endif
 
 	class __declspec(novtable) BGSTextureSet :
 		public TESBoundObject,  // 000
@@ -173,5 +181,9 @@ namespace RE
 		BSResource::ID textureFileIDs[8];  // 10C
 		BSShaderData   materialData;       // 170
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BGSTextureSet) == 0x338);
+#else
 	static_assert(sizeof(BGSTextureSet) == 0x350);
+#endif
 }

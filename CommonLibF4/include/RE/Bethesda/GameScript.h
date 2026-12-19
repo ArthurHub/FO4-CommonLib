@@ -71,6 +71,7 @@ namespace RE
 	struct BGSOnPlayerHealTeammateEvent;
 	struct BGSOnPlayerModArmorWeaponEvent;
 	struct BGSOnPlayerModRobotEvent;
+	struct BGSOnPlayerInWaterShoulderDepthEvent;
 	struct BGSOnPlayerSwimmingEvent;
 	struct BGSOnPlayerUseWorkBenchEvent;
 	struct BGSOnSpeechChallengeAvailable;
@@ -523,7 +524,23 @@ namespace RE
 			return func(this, a_object, a_eventName, a_args, a_filter, a_callback);
 		}
 
-		// members
+		/**
+		 * A member on the running game, as GetMember(&GameVM::frozen). profiler is 0x10 larger on 1.11.x, so from savePatcher
+		 * on a member read directly is 1.10.x's and VR's only.
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T GameVM::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T GameVM::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.x's and VR's offsets
 		BSTSmartPointer<BSScript::IVirtualMachine>                          impl;                           // 00B0
 		BSScript::IVMSaveLoadInterface*                                     saveLoadInterface;              // 00B8
 		BSScript::IVMDebugInterface*                                        debugInterface;                 // 00C0
@@ -566,22 +583,32 @@ namespace RE
 		std::uint32_t                                                       initialStackMemoryOverageTime;  // 8798
 		std::uint32_t                                                       lastWarningTime;                // 879C
 		std::uint32_t                                                       overflowFlags;                  // 87A0
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsAE() && offset >= 0x5f0 ? 0x10 : 0);
+		}
 	};
 	static_assert(sizeof(GameVM) == 0x87A8);
 
 	namespace GameScript
 	{
 		class __declspec(novtable) BasicEventHandler :
-			public BSTEventSink<BGSLocationLoadedEvent>,                         // 000
-			public BSTEventSink<BGSOnPlayerCompanionDismiss>,                    // 008
-			public BSTEventSink<BGSOnPlayerEnterVertibirdEvent>,                 // 010
-			public BSTEventSink<BGSOnPlayerFallLongDistances>,                   // 018
-			public BSTEventSink<BGSOnPlayerFireWeaponEvent>,                     // 020
-			public BSTEventSink<BGSOnPlayerHealTeammateEvent>,                   // 028
-			public BSTEventSink<BGSOnPlayerModArmorWeaponEvent>,                 // 030
-			public BSTEventSink<BGSOnPlayerCreateRobotEvent>,                    // 038
-			public BSTEventSink<BGSOnPlayerModRobotEvent>,                       // 040
-			public BSTEventSink<BGSOnPlayerSwimmingEvent>,                       // 048
+			public BSTEventSink<BGSLocationLoadedEvent>,          // 000
+			public BSTEventSink<BGSOnPlayerCompanionDismiss>,     // 008
+			public BSTEventSink<BGSOnPlayerEnterVertibirdEvent>,  // 010
+			public BSTEventSink<BGSOnPlayerFallLongDistances>,    // 018
+			public BSTEventSink<BGSOnPlayerFireWeaponEvent>,      // 020
+			public BSTEventSink<BGSOnPlayerHealTeammateEvent>,    // 028
+			public BSTEventSink<BGSOnPlayerModArmorWeaponEvent>,  // 030
+			public BSTEventSink<BGSOnPlayerCreateRobotEvent>,     // 038
+			public BSTEventSink<BGSOnPlayerModRobotEvent>,        // 040
+			public BSTEventSink<BGSOnPlayerSwimmingEvent>,        // 048
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			public BSTEventSink<BGSOnPlayerInWaterShoulderDepthEvent>,  // 050 - VR only, every base below is 8 further there
+#endif
 			public BSTEventSink<BGSOnPlayerUseWorkBenchEvent>,                   // 050
 			public BSTEventSink<BGSOnSpeechChallengeAvailable>,                  // 058
 			public BSTEventSink<PlayerDifficultySettingChanged::Event>,          // 060
@@ -641,13 +668,17 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::GameScript__BasicEventHandler };
 
 			// members
-			GameVM*                                    gameVM;            // 1F8
-			FragmentSystem*                            fragmentSystem;    // 200
-			HandlePolicy*                              handlePolicy;      // 208
-			ObjectBindPolicy*                          objectBindPolicy;  // 210
-			BSTSmartPointer<BSScript::IVirtualMachine> vm;                // 218
+			GameVM*                                    gameVM;            // 1F8, VR 200
+			FragmentSystem*                            fragmentSystem;    // 200, VR 208
+			HandlePolicy*                              handlePolicy;      // 208, VR 210
+			ObjectBindPolicy*                          objectBindPolicy;  // 210, VR 218
+			BSTSmartPointer<BSScript::IVirtualMachine> vm;                // 218, VR 220
 		};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(sizeof(BasicEventHandler) == 0x228);
+#else
 		static_assert(sizeof(BasicEventHandler) == 0x220);
+#endif
 
 		class __declspec(novtable) CombatEventHandler :
 			public BSTEventSink<TESHitEvent>,               // 00

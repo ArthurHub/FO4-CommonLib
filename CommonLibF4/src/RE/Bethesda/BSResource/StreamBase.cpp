@@ -10,13 +10,13 @@ namespace RE
 		{}
 
 		StreamBase::StreamBase(const StreamBase& a_rhs) :
-			totalSize(a_rhs.totalSize),
-			flags(a_rhs.flags & ~kRefCountMask)
+			totalSize(static_cast<std::uint32_t>(a_rhs.GetTotalSize())),
+			flags(a_rhs.GetFlags() & ~kRefCountMask)
 		{}
 
 		StreamBase::StreamBase(StreamBase&& a_rhs) :
-			totalSize(a_rhs.totalSize),
-			flags(a_rhs.flags & ~kRefCountMask)
+			totalSize(static_cast<std::uint32_t>(a_rhs.GetTotalSize())),
+			flags(a_rhs.GetFlags() & ~kRefCountMask)
 		{}
 
 		StreamBase::StreamBase(std::uint32_t a_totalSize, bool writable) :
@@ -36,7 +36,7 @@ namespace RE
 
 		std::uint32_t StreamBase::DecRef()
 		{
-			stl::atomic_ref myFlags{ flags };
+			stl::atomic_ref myFlags{ GetFlags() };
 			std::uint32_t   expected;
 			do {
 				expected = myFlags;
@@ -46,7 +46,7 @@ namespace RE
 
 		std::uint32_t StreamBase::IncRef()
 		{
-			stl::atomic_ref myFlags{ flags };
+			stl::atomic_ref myFlags{ GetFlags() };
 			std::uint32_t   expected;
 			do {
 				expected = myFlags;
@@ -56,7 +56,7 @@ namespace RE
 
 		bool StreamBase::IsWritable() const
 		{
-			return static_cast<bool>(flags & kWritable);
+			return static_cast<bool>(GetFlags() & kWritable);
 		}
 	}
 }

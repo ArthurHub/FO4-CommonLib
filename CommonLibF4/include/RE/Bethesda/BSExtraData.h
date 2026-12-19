@@ -18,6 +18,7 @@ namespace RE
 	class ExtraCellWaterType;
 	class ExtraInstanceData;
 	class ExtraLightData;
+	class BSLight;
 	class NiLight;
 	class ExtraLight;
 	class ExtraLocation;
@@ -712,22 +713,24 @@ namespace RE
 	struct REFR_LIGHT
 	{
 		NiPointer<NiLight> light;       // 00
-		float              wantDimmer;  // 08
-		std::uint32_t      pad0C;       // 0C
+		NiPointer<BSLight> bsLight;     // 08
+		float              wantDimmer;  // 10
+		std::uint32_t      pad14;       // 14
 	};
-	static_assert(sizeof(REFR_LIGHT) == 0x10);
+	static_assert(sizeof(REFR_LIGHT) == 0x18);
 
 	class __declspec(novtable) ExtraLight :
 		public BSExtraData  // 00
 	{
+	public:
 		inline static constexpr auto RTTI{ RTTI::ExtraLight };
 		static constexpr auto        VTABLE{ VTABLE::ExtraLight };
 		inline static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLight };
 
 		// members
-		REFR_LIGHT* lightData;  // 18
+		REFR_LIGHT lightData;  // 18
 	};
-	static_assert(sizeof(ExtraLight) == 0x20);
+	static_assert(sizeof(ExtraLight) == 0x30);
 
 	class __declspec(novtable) ExtraLocation :
 		public BSExtraData  // 00

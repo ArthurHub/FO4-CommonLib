@@ -258,22 +258,43 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderProperty };
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSLightingShaderProperty };
 
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		/**
+		 * The depth map passes of one user of the property. The one used longest ago makes room for a new one.
+		 */
+		struct DepthMapRenderPasses
+		{
+			void*           unk00;          // 00 - whose passes these are: what they are looked up by
+			std::uint32_t   lastUsedFrame;  // 08
+			RenderPassArray passListA[2];   // 10
+		};
+		static_assert(sizeof(DepthMapRenderPasses) == 0x20);
+
+#endif
 		// members
-		NiColorA                          projectedUVParams;           // 70
-		NiColorA                          projectedUVColor;            // 80
+		NiColorA projectedUVParams;  // 70
+		NiColorA projectedUVColor;   // 80
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		DepthMapRenderPasses depthMapRenderPasses[8];  // 90 - from here on every member is 0xE8 further on VR
+#else
 		BSShaderProperty::RenderPassArray depthMapRenderPassListA[3];  // 90
-		BSRenderPass*                     depthRenderPass;             // A8
-		BSShaderProperty::RenderPassArray forwardPassList;             // B0
-		NiColor*                          emitColor;                   // B8
-		BSFixedString                     rootName;                    // C0
-		float                             emitColorScale;              // C8
-		float                             forcedDarkness;              // CC
-		float                             specularLODFade;             // D0
-		float                             envmapLODFade;               // D4
-		std::uint32_t                     baseTechniqueID;             // D8
-		std::uint32_t                     clearCommandBufferCount;     // DC
-		std::uint16_t                     debugTintIndex;              // E0
-		std::uint32_t                     stencilRef;                  // E4
+#endif
+		BSRenderPass*                     depthRenderPass;          // A8
+		BSShaderProperty::RenderPassArray forwardPassList;          // B0
+		NiColor*                          emitColor;                // B8
+		BSFixedString                     rootName;                 // C0
+		float                             emitColorScale;           // C8
+		float                             forcedDarkness;           // CC
+		float                             specularLODFade;          // D0
+		float                             envmapLODFade;            // D4
+		std::uint32_t                     baseTechniqueID;          // D8
+		std::uint32_t                     clearCommandBufferCount;  // DC
+		std::uint16_t                     debugTintIndex;           // E0
+		std::uint32_t                     stencilRef;               // E4
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLightingShaderProperty) == 0x1D0);
+#else
 	static_assert(sizeof(BSLightingShaderProperty) == 0xE8);
+#endif
 }

@@ -56,6 +56,7 @@ namespace RE
 		BSTHashMap<BSFixedString, NiControllerSequence*> stringMap;                     // 70
 		BSAnimNoteListener*                              listener;                      // A0
 		bool                                             cumulative;                    // A8
+		std::byte                                        padA9[0xB0 - 0xA9];            // A9
 		std::byte                                        tempBlendSeqs[0xC0 - 0xB0];    // B0 - TODO
 		NiPointer<NiAVObjectPalette>                     objectPalette;                 // C0
 	};

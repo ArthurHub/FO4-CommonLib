@@ -139,7 +139,23 @@ namespace RE
 			GetEventSource<T>()->UnregisterSink(a_sink);
 		}
 
-		// members
+		/**
+		 * A member on the running game, as GetMember(&UI::menuSystemVisible). uiTimer is 0x10 larger on 1.11.x, so the members
+		 * behind it, read directly, are 1.10.x's and VR's only.
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T UI::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T UI::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.x's and VR's offsets
 		BSTArray<BSFixedString>                releasedMovies;              // 178
 		BSTArray<Scaleform::Ptr<IMenu>>        menuStack;                   // 190
 		BSTHashMap<BSFixedString, UIMenuEntry> menuMap;                     // 1A8
@@ -157,6 +173,13 @@ namespace RE
 		bool                                   menuSystemVisible;           // 248
 		bool                                   closingAllMenus;             // 249
 		bool                                   freezeFrameScreenshotReady;  // 24A
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsAE() && offset >= 0x248 ? 0x10 : 0);
+		}
 	};
 	static_assert(sizeof(UI) == 0x250);
 

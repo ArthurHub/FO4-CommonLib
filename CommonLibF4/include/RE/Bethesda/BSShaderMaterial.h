@@ -102,7 +102,7 @@ namespace RE
 
 		// members - offsets are VR's, read from Fallout4VR.exe: Create 0x2894720 allocates 0xB0, CopyMembers
 		// 0x2894780 and BSEffectShaderProperty::LoadBinary 0x279DFC0 place the members, the draw setup 0x279E950
-		// reads baseTexture. Flat is expected 0x10 higher (the larger base) but unverified.
+		// reads baseTexture. Flat has each of them 0x10 higher, behind the larger base, and ends with envMapMinLOD.
 		float                falloffStartAngle;      // 28 - cosine of the view angle the falloff starts at
 		float                falloffStopAngle;       // 2C
 		float                falloffStartOpacity;    // 30
@@ -125,12 +125,14 @@ namespace RE
 		std::uint8_t         lightingInfluence;      // A5
 		std::uint8_t         envMapMinLOD;           // A6
 		std::uint8_t         padA7;                  // A7
-		std::uint32_t        unkA8;                  // A8
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint32_t unkA8;  // A8
+#endif
 	};
-#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSEffectShaderMaterial) == 0xB0);
 #else
-	static_assert(sizeof(BSEffectShaderMaterial) == 0xC0);
+	static_assert(sizeof(BSEffectShaderMaterial) == 0xB8);
 #endif
 
 	struct __declspec(novtable) BSLightingShaderMaterialBase :

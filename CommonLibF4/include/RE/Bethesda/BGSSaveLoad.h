@@ -1,6 +1,9 @@
 #pragma once
 
+#include "RE/Bethesda/Atomic.h"
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSThread.h"
 #include "RE/Bethesda/Events.h"
@@ -93,10 +96,18 @@ namespace RE
 		bool        running;   // 50
 		bool        busy;      // 51
 		BSEventFlag haveTask;  // 58
-		// BSTCommonStaticMessageQueue<AsyncRequest, 8> asyncSaveLoadOperationQueue;  // 80
+							   // BSTCommonStaticMessageQueue<AsyncRequest, 8> asyncSaveLoadOperationQueue;  // 80
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::byte pad80[0x580 - 0x80];
+#else
 		std::byte pad80[0x780 - 0x80];
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BGSSaveLoadThread) == 0x580);
+#else
 	static_assert(sizeof(BGSSaveLoadThread) == 0x780);
+#endif
 
 	class BSSaveDataSystemUtilityImage
 	{
@@ -202,6 +213,21 @@ namespace RE
 		BSSaveDataSystemUtilityImage             saveDataIconEncodedImage;      // 180
 		NiPointer<NiTexture>                     screenshot[1];                 // 198
 		BGSSaveLoadThread                        saveLoadTasksThread;           // 200
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// a load asked for on another thread than the main one: its arguments wait here for the main thread
+		BSStringT<char>               queuedLoadFileName;   // 780
+		std::uint32_t                 unk790;               // 790
+		std::uint32_t                 unk794;               // 794
+		bool                          unk798;               // 798
+		std::byte                     unk7A0[0x20];         // 7A0 - the function to call after it
+		BSSpinLock                    queuedLoadLock;       // 7C0
+		bool                          queuedLoadIsWaiting;  // 7C8
+		BSTAtomicValue<std::uint32_t> unk7CC;               // 7CC
+#endif
 	};
-	static_assert(sizeof(BGSSaveLoadManager) == 0x980);
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BGSSaveLoadManager) == 0x800);
+#else
+	static_assert(sizeof(BGSSaveLoadManager) == 0x980);  // 1.11.x has 0x80 more behind saveLoadTasksThread
+#endif
 }

@@ -89,7 +89,7 @@ namespace RE
 		// interface functions
 		ErrorCode Stream::Read(void* a_buffer, std::uint64_t a_toRead, std::uint64_t& a_read) const
 		{
-			if ((flags & kWritable) != 0) {
+			if ((GetFlags() & kWritable) != 0) {
 				return ErrorCode::kUnsupported;
 			}
 			return DoRead(a_buffer, a_toRead, a_read);
@@ -97,7 +97,7 @@ namespace RE
 
 		ErrorCode Stream::ReadAt(void* a_buffer, std::uint64_t a_offset, std::uint64_t a_toRead, std::uint64_t& a_read) const
 		{
-			if ((flags & kWritable) != 0) {
+			if ((GetFlags() & kWritable) != 0) {
 				return ErrorCode::kUnsupported;
 			}
 			// DoReadAt takes the byte count before the position.
@@ -118,10 +118,10 @@ namespace RE
 			if (readFullHint) {
 				_flags |= kBuffered | kFullReadHint;
 			}
-			static std::atomic_ref myflags{ flags };
-			uint32_t               old_flags = flags;
+			std::atomic_ref myflags{ GetFlags() };
+			uint32_t        old_flags = GetFlags();
 			while (!myflags.compare_exchange_strong(old_flags, (old_flags | _flags))) {
-				old_flags = flags;
+				old_flags = GetFlags();
 			}
 			return DoOpen();
 		}
@@ -133,7 +133,7 @@ namespace RE
 
 		ErrorCode Stream::Write(const void* a_buffer, std::uint64_t a_toWrite, std::uint64_t& a_written) const
 		{
-			if ((flags & kWritable) != 0) {
+			if ((GetFlags() & kWritable) != 0) {
 				return DoWrite(a_buffer, a_toWrite, a_written);
 			}
 			return ErrorCode::kUnsupported;
@@ -151,7 +151,7 @@ namespace RE
 
 		ErrorCode Stream::PrefetchAll(std::uint32_t a_v) const
 		{
-			if ((flags & kWritable) != 0) {
+			if ((GetFlags() & kWritable) != 0) {
 				return ErrorCode::kUnsupported;
 			}
 			return DoPrefetchAll(a_v);
@@ -159,7 +159,7 @@ namespace RE
 
 		ErrorCode Stream::PrefetchAt(std::uint64_t a_v, std::uint64_t b_v, std::uint32_t c_v) const
 		{
-			if ((flags & kWritable) != 0) {
+			if ((GetFlags() & kWritable) != 0) {
 				return ErrorCode::kUnsupported;
 			}
 			return DoPrefetchAt(a_v, b_v, c_v);
@@ -167,7 +167,7 @@ namespace RE
 
 		std::uint32_t Stream::QFullReadHint() const
 		{
-			return flags & kFullReadHint;
+			return GetFlags() & kFullReadHint;
 		}
 
 		bool Stream::QTaggedPrioritizedReadSupported() const
@@ -177,7 +177,7 @@ namespace RE
 
 		ErrorCode Stream::StartTaggedPrioritizedRead(void* buf, std::uint64_t a_v, std::uint64_t b_v, std::uint32_t c_V, std::uint32_t volatile* d_v, std::uint32_t& e_v, BSEventFlag* event_flag) const
 		{
-			if ((flags & kWritable) != 0) {
+			if ((GetFlags() & kWritable) != 0) {
 				return ErrorCode::kUnsupported;
 			}
 			return DoStartTaggedPrioritizedRead(buf, a_v, b_v, c_V, d_v, e_v, event_flag);
@@ -190,7 +190,7 @@ namespace RE
 
 		std::uint32_t Stream::QBuffered() const
 		{
-			return flags & kBuffered;
+			return GetFlags() & kBuffered;
 		}
 
 		ErrorCode Stream::SetEndOfStream()

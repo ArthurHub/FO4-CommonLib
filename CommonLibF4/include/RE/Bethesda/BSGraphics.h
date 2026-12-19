@@ -679,7 +679,58 @@ namespace RE
 				return func(this, a_enableDynamicResolution);
 			}
 
+			/**
+			 * A member on the running game, as GetMember(&RenderTargetManager::dynamicWidthRatio). 1.10.984 and later have
+			 * the members behind depthStencilTargetData elsewhere and in another order, so read directly they are
+			 * 1.10.163's, and VR's in a VR build. depthStencilTargetData has GetDepthStencilTargetData() instead.
+			 */
+			template <class T>
+			[[nodiscard]] T& GetMember(T RenderTargetManager::*a_member) noexcept
+			{
+				return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+			}
+
+			template <class T>
+			[[nodiscard]] const T& GetMember(T RenderTargetManager::*a_member) const noexcept
+			{
+				return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+			}
+
+			/**
+			 * The properties of a depth stencil target on the running game: each is 4 bytes longer from 1.10.984 on.
+			 */
+			[[nodiscard]] const DepthStencilTargetProperties& GetDepthStencilTargetData(std::uint32_t a_target) const noexcept
+			{
+				return REL::RelocateMember<const DepthStencilTargetProperties>(this, (REL::Module::IsVR() ? 0x1200 : 0xC80) + static_cast<std::ptrdiff_t>(a_target) * (REL::Module::IsNG() ? 0x1C : 0x18));
+			}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 			// members
+			RenderTargetProperties        renderTargetData[144];                          // 0000
+			DepthStencilTargetProperties  depthStencilTargetData[17];                     // 1200
+			CubeMapRenderTargetProperties cubeMapRenderTargetData[1];                     // 1398
+			std::uint32_t                 renderTargetID[144];                            // 13BC
+			std::uint32_t                 depthStencilTargetID[17];                       // 15FC
+			std::uint32_t                 cubeMapRenderTargetID[1];                       // 1640
+			bool                          unk1644[32];                                    // 1644 - which of the render targets 112 to 143 are taken
+			float                         dynamicWidthRatio;                              // 1664
+			float                         dynamicHeightRatio;                             // 1668
+			float                         lowestWidthRatio;                               // 166C
+			float                         lowestHeightRatio;                              // 1670
+			float                         ratioIncreasePerSeconds;                        // 1674
+			float                         ratioDecreasePerSeconds;                        // 1678
+			float                         movementDelta;                                  // 167C
+			bool                          increaseResolution;                             // 1680
+			bool                          freezeResolution;                               // 1681
+			bool                          updateResolutionOnlyWhenMoving;                 // 1682
+			bool                          useDynamicResolutionViewportAsDefaultViewport;  // 1683
+			bool                          isDynamicResolutionCurrentlyActivated;          // 1684
+			std::uint32_t                 nbFramePause;                                   // 1688
+			std::uint32_t                 nbFramesSinceLastIncrease;                      // 168C
+			BSTAtomicValue<std::uint32_t> dynamicResolutionDisabled;                      // 1690
+			Create_T                      create;                                         // 1698
+#else
+			// members, at 1.10.163's offsets
 			RenderTargetProperties        renderTargetData[100];                          // 000
 			DepthStencilTargetProperties  depthStencilTargetData[12];                     // C80
 			CubeMapRenderTargetProperties cubeMapRenderTargetData[1];                     // DA0
@@ -702,8 +753,49 @@ namespace RE
 			std::uint32_t                 nbFramesSinceLastIncrease;                      // FB0
 			BSTAtomicValue<std::uint32_t> dynamicResolutionDisabled;                      // FB4
 			Create_T                      create;                                         // FB8
+#endif
+
+		private:
+			[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+			{
+				const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+				return offset;
+#else
+                struct Moved
+                {
+                    std::ptrdiff_t from;  // 1.10.163's offset
+                    std::ptrdiff_t ng;    // how much further 1.10.984 and later have the members from there on
+                    std::ptrdiff_t vr;
+                };
+                static constexpr Moved moved[]{
+                    { 0xC80, 0x00, 0x580 },  // depthStencilTargetData
+                    { 0xDA0, 0x30, 0x5F8 },  // cubeMapRenderTargetData, renderTargetID
+                    { 0xF54, 0x30, 0x6A8 },  // depthStencilTargetID
+                    { 0xF84, 0x30, 0x6BC },  // cubeMapRenderTargetID
+                    { 0xF88, 0x30, 0x6DC },  // dynamicWidthRatio to ratioDecreasePerSeconds
+                    { 0xFA0, 0x3C, 0x6DC },  // movementDelta to freezeResolution
+                    { 0xFA6, 0x3D, 0x6DC },  // updateResolutionOnlyWhenMoving to isDynamicResolutionCurrentlyActivated
+                    { 0xFAC, 0x24, 0x6DC },  // nbFramePause, nbFramesSinceLastIncrease
+                    { 0xFB4, 0x34, 0x6DC },  // dynamicResolutionDisabled
+                    { 0xFB8, 0x38, 0x6E0 },  // create
+                };
+                std::ptrdiff_t further = 0;
+                for (const auto& [from, ng, vr] : moved) {
+                    if (offset >= from) {
+                        further = REL::Module::IsVR() ? vr : REL::Module::IsNG() ? ng :
+						                                                                                0;
+                    }
+                }
+                return offset + further;
+#endif
+			}
 		};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(sizeof(RenderTargetManager) == 0x16A0);
+#else
 		static_assert(sizeof(RenderTargetManager) == 0xFC0);
+#endif
 	};
 
 	namespace BSShaderTechniqueIDMap

@@ -20,6 +20,7 @@ namespace RE
 		std::size_t bufferAllocSize;  // 20
 		std::size_t currentFilePos;   // 28
 		bool        good;             // 30
+		bool        bufferTaken;      // 31 - the buffer has been handed out, so the destructor leaves it
 	};
 	static_assert(sizeof(NiMemStream) == 0x38);
 }

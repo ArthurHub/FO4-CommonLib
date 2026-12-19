@@ -5,6 +5,10 @@
 
 namespace RE::BSResource
 {
+	/**
+	 * The base of the engine's streams. 1.11.x's is 8 bytes larger, so a mod can't make a stream for it from this class or
+	 * a class derived from it: the object would be too small. The engine's own streams are read with the accessors.
+	 */
 	class __declspec(novtable) StreamBase
 	{
 	public:
@@ -40,7 +44,21 @@ namespace RE::BSResource
 		std::uint32_t      IncRef();
 		[[nodiscard]] bool IsWritable() const;
 
-		// members
+		/**
+		 * The stream's size on the running game: 64 bits long on 1.11.x, 32 before.
+		 */
+		[[nodiscard]] std::uint64_t GetTotalSize() const noexcept
+		{
+			return REL::Module::IsAE() ? REL::RelocateMember<const std::uint64_t>(this, 0x08) : totalSize;
+		}
+
+		/**
+		 * The flags on the running game, with the reference count above them.
+		 */
+		[[nodiscard]] std::uint32_t&       GetFlags() noexcept { return REL::RelocateMember<std::uint32_t>(this, REL::Module::IsAE() ? 0x10 : 0x0C); }
+		[[nodiscard]] const std::uint32_t& GetFlags() const noexcept { return REL::RelocateMember<const std::uint32_t>(this, REL::Module::IsAE() ? 0x10 : 0x0C); }
+
+		// members, at 1.10.x's and VR's offsets
 		std::uint32_t totalSize;  // 08
 		std::uint32_t flags;      // 0C
 	};

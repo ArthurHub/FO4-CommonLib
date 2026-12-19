@@ -181,11 +181,17 @@ namespace RE
 
 		inline static REL::Relocation<bool*> bPowerArmorPipboy{ REL::RelocationID(1065542, 2713203) };
 
-		// members
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
+		// members, none on VR
 		NiPointer<NiTexture> scanlineTexture;  // B0
 		NiPointer<NiTexture> vScanTexture;     // B8
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(ImageSpaceEffectPipboyScreen) == 0xB0);
+#else
 	static_assert(sizeof(ImageSpaceEffectPipboyScreen) == 0xC0);
+#endif
 
 	class __declspec(novtable) ImageSpaceEffectRadialBlur :
 		public ImageSpaceEffect  // 00
