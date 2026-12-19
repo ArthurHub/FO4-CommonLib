@@ -25,8 +25,14 @@ namespace RE
 		}
 	}
 
+	/**
+	 * The object mods on the item, empty for an item without any.
+	 */
 	std::span<BGSMod::ObjectIndexData> BGSObjectInstanceExtra::GetIndexData() const noexcept
 	{
+		if (!values) {
+			return {};
+		}
 		return values->GetBuffer<BGSMod::ObjectIndexData>(0);
 	}
 

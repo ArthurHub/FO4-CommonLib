@@ -557,10 +557,10 @@ namespace RE
 		class State
 		{
 		public:
-			[[nodiscard]] static State GetSingleton()
+			[[nodiscard]] static State* GetSingleton()
 			{
 				static REL::Relocation<State*> singleton{ REL::RelocationID(600795, 2704621) };
-				return *singleton;
+				return singleton.get();
 			}
 
 			// members
@@ -666,10 +666,10 @@ namespace RE
 		public:
 			using Create_T = void (*)();
 
-			[[nodiscard]] static RenderTargetManager GetSingleton()
+			[[nodiscard]] static RenderTargetManager* GetSingleton()
 			{
 				static REL::Relocation<RenderTargetManager*> singleton{ REL::RelocationID(1508457, 2666735) };
-				return *singleton;
+				return singleton.get();
 			}
 
 			void SetEnableDynamicResolution(bool a_enableDynamicResolution)

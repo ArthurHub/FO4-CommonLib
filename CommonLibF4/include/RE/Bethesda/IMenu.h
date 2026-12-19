@@ -614,7 +614,8 @@ namespace RE
 		// override
 		virtual BSEventNotifyControl ProcessEvent(const ApplyColorUpdateEvent& a_event, BSTEventSource<ApplyColorUpdateEvent>* a_source) override  // 01
 		{
-			using func_t = decltype(&BSGFxShaderFXTarget::ProcessEvent);
+			// the engine's function is in the sink's vtable, so it takes the sink at 50 and not the whole object
+			using func_t = BSEventNotifyControl (*)(BSTEventSink<ApplyColorUpdateEvent>*, const ApplyColorUpdateEvent&, BSTEventSource<ApplyColorUpdateEvent>*);
 			static REL::Relocation<func_t> func{ REL::VariantID(848563, 2287033, 0x217BE30) };
 			return func(this, a_event, a_source);
 		}
@@ -662,7 +663,7 @@ namespace RE
 		}
 
 		// members
-		UIShaderColors                             shaderFX;             // 58
+		UIShaderColors                             shaderFX{};           // 58
 		BSTArray<BSGFxShaderFXTarget*>             shaderFXObjects;      // 90
 		REX::EnumSet<HUDColorTypes, std::uint32_t> HUDColorType;         // A8
 		REX::EnumSet<HUDColorTypes, std::uint32_t> backgroundColorType;  // AC
@@ -670,6 +671,8 @@ namespace RE
 	private:
 		void ctor_shared()
 		{
+			shaderFX.colorBrightness = 1.0F;
+
 			if (HasMember("bUseShadedBackground")) {
 				Scaleform::GFx::Value bUseShadedBackground;
 				if (GetMember("bUseShadedBackground", &bUseShadedBackground)) {
@@ -1435,8 +1438,8 @@ namespace RE
 	{
 	public:
 		// members
-		InventoryInterface::Handle     invHandle;   // 00
-		BSTSmallArray<std::uint8_t, 4> stackIndex;  // 08
+		InventoryInterface::Handle      invHandle;   // 00
+		BSTSmallArray<std::uint16_t, 4> stackIndex;  // 08
 	};
 	static_assert(sizeof(InventoryUserUIInterfaceEntry) == 0x20);
 
@@ -2065,7 +2068,7 @@ namespace RE
 		InventoryInterface::Handle                         modItem;                             // 3F0
 		std::uint32_t                                      modStack;                            // 3F4
 		BSTHashMap<std::uint32_t, std::uint32_t>           scrappableItemsMap;                  // 3F8
-		BSTArray<BSTTuple<TESBoundObject*, std::uint32_t>> scrappingArray;                      // 420
+		BSTArray<BSTTuple<TESBoundObject*, std::uint32_t>> scrappingArray;                      // 428
 		BSTArray<BSTTuple<NiAVObject*, BGSKeyword const*>> slotObjects;                         // 440
 		BSTSmartPointer<ExtraDataList>                     extraDataList;                       // 458
 		std::uint32_t                                      slotObjectIndex;                     // 460

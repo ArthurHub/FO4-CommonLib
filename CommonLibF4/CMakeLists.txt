@@ -217,5 +217,5 @@ if(BUILD_TESTS)
 		include/F4SE/Impl/PCH.h
 	)
 
-	catch_discover_tests("${PROJECT_NAME}Tests")
+	catch_discover_tests("${PROJECT_NAME}Tests" PROPERTIES TIMEOUT 60)
 endif()

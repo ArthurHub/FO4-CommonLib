@@ -1,5 +1,9 @@
 set(TESTS
 	tests/NoGame.cpp
+	tests/RE/Bethesda/BSTArrayTests.cpp
+	tests/RE/Bethesda/CRCTests.cpp
+	tests/RE/Bethesda/FormsTests.cpp
+	tests/RE/Bethesda/InventoryTests.cpp
 	tests/REL/NoGameTests.cpp
 	tests/REL/VersionTests.cpp
 )

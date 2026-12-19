@@ -68,7 +68,7 @@ hook, each with what the unpatched game has there).
 
 ### End User Dependencies
 
-- VR: [VR Address Library for F4SEVR Plugins](https://www.nexusmods.com/fallout4/mods/64879) and
+- VR: [VR Address Library for F4SEVR Plugins](https://www.nexusmods.com/fallout4/mods/64879) 1.14.0 or newer and
   [F4SEVR](https://f4se.silverlock.org/)
 - Flat: [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) and
   [F4SE](https://f4se.silverlock.org/)

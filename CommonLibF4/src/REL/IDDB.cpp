@@ -123,6 +123,7 @@ namespace REL
 #ifdef ENABLE_FALLOUT_VR
 		} else {
 			load_csv(path, version, true);
+			(void)IsVRAddressLibraryAtLeastVersion(MINIMUM_VR_ADDRESS_LIBRARY, true);
 		}
 #endif
 	}
@@ -222,8 +223,11 @@ namespace REL
 		}
 
 		stl::report_and_fail(
-			std::format("You need version: {} of VR Address Library for F4SEVR, you have version: {}"sv,
-				minimalVersion, _vrAddressLibraryVersion));
+			std::format(
+				"This plugin needs VR Address Library for F4SEVR Plugins {} or newer, and {}.{}.{} is installed.\n"
+				"Install the latest version from its Nexus page (Fallout 4, mod 64879)."sv,
+				a_minimalVRAddressLibVersion,
+				_vrAddressLibraryVersion[0], _vrAddressLibraryVersion[1], _vrAddressLibraryVersion[2]));
 	}
 #endif
 }

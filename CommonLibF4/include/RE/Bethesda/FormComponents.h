@@ -1746,7 +1746,7 @@ namespace RE
 		ContainerItemExtra* itemExtra;   // 08
 		std::uint16_t       count;       // 10
 		std::uint16_t       level;       // 12
-		std::int8_t         chanceNone;  // 14
+		std::uint8_t        chanceNone;  // 14
 	};
 	static_assert(sizeof(LEVELED_OBJECT) == 0x18);
 
@@ -1766,13 +1766,13 @@ namespace RE
 		};
 
 		// add
-		virtual std::int8_t  GetChanceNone();                                          // 07
+		virtual std::uint8_t GetChanceNone();                                          // 07
 		virtual bool         GetMultCalc();                                            // 08
 		virtual std::int32_t GetMaxLevelDifference() { return 0; }                     // 09
 		virtual const char*  GetOverrideName() { return nullptr; }                     // 0A
 		virtual bool         GetCanContainFormsOfType(ENUM_FORM_ID a_type) const = 0;  // 0B
 
-		LEVELED_OBJECT* AddLeveledObject(std::uint16_t a_level, uint16_t a_count, int8_t a_chanceNone, TESForm* a_item, ContainerItemExtra* a_itemExtra)
+		LEVELED_OBJECT* AddLeveledObject(std::uint16_t a_level, std::uint16_t a_count, std::uint8_t a_chanceNone, TESForm* a_item, ContainerItemExtra* a_itemExtra)
 		{
 			using func_t = decltype(&TESLeveledList::AddLeveledObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1163308, 2193258) };
@@ -1819,9 +1819,9 @@ namespace RE
 		BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* keywordChances;    // 10
 		LEVELED_OBJECT*                                                 leveledLists;      // 18
 		LEVELED_OBJECT**                                                scriptAddedLists;  // 20
-		std::int8_t                                                     scriptListCount;   // 28
-		std::int8_t                                                     baseListCount;     // 29
-		std::int8_t                                                     chanceNone;        // 2A
+		std::uint8_t                                                    scriptListCount;   // 28
+		std::uint8_t                                                    baseListCount;     // 29
+		std::uint8_t                                                    chanceNone;        // 2A
 		std::int8_t                                                     llFlags;           // 2B
 		std::int8_t                                                     maxUseAllCount;    // 2C
 	};

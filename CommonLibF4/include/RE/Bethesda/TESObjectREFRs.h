@@ -406,11 +406,46 @@ namespace RE
 	};
 	static_assert(sizeof(BGSInventoryList) == 0x80);
 
+	// The slots of an actor's worn gear: an index up to kFX is the Creation Kit's biped slot less 30
 	enum class BIPED_OBJECT
 	{
 		kNone = static_cast<std::underlying_type_t<BIPED_OBJECT>>(-1),
 
+		kHairTop = 0,
+		kHairLong = 1,
+		kFaceGenHead = 2,
+		kBody = 3,
+		kLeftHand = 4,
+		kRightHand = 5,
+		kUnderTorso = 6,
+		kUnderLeftArm = 7,
+		kUnderRightArm = 8,
+		kUnderLeftLeg = 9,
+		kUnderRightLeg = 10,
+		kAboveTorso = 11,
+		kAboveLeftArm = 12,
+		kAboveRightArm = 13,
+		kAboveLeftLeg = 14,
+		kAboveRightLeg = 15,
+		kHeadband = 16,
+		kEyes = 17,
+		kBeard = 18,
+		kMouth = 19,
+		kNeck = 20,
+		kRing = 21,
+		kScalp = 22,
+		kDecapitation = 23,
+		kUnnamed1 = 24,
+		kUnnamed2 = 25,
+		kUnnamed3 = 26,
+		kUnnamed4 = 27,
+		kUnnamed5 = 28,
+		kShield = 29,
+		kPipboy = 30,
+		kFX = 31,
+
 		kEditorCount = 32,
+		kEditorTotal = kEditorCount,
 
 		kWeaponHand = kEditorCount,
 		kWeaponSword,

@@ -151,7 +151,7 @@ namespace RE
 		};
 		static_assert(sizeof(WriteTextExtra) == 0x18);
 
-		bool FindAndWriteStackData(StackDataCompareFunctor& a_compareFunc, StackDataWriteFunctor& a_writeFunc, bool a_manualMerge, ObjectRefHandle a_owner)
+		bool FindAndWriteStackData(StackDataCompareFunctor& a_compareFunc, StackDataWriteFunctor& a_writeFunc, bool a_manualMerge, const ObjectRefHandle& a_owner)
 		{
 			using func_t = decltype(&BGSInventoryItem::FindAndWriteStackData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(770140, 2194123) };
@@ -159,10 +159,14 @@ namespace RE
 		}
 
 		[[nodiscard]] std::uint32_t GetCount() const noexcept;
-		[[nodiscard]] Stack*        GetStackByID(std::uint32_t a_stackID) const
+
+		/**
+		 * The stack of an index, null past the last one.
+		 */
+		[[nodiscard]] Stack* GetStackByID(std::uint32_t a_stackID) const
 		{
 			auto iter = stackData.get();
-			while (a_stackID--) {
+			while (iter && a_stackID--) {
 				iter = iter->nextStack.get();
 			}
 

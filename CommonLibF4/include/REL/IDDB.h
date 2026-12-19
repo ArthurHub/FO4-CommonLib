@@ -31,6 +31,12 @@ namespace REL
 		[[nodiscard]] std::size_t id2offset(std::uint64_t a_id) const;
 
 #ifdef ENABLE_FALLOUT_VR
+		/**
+		 * The oldest VR Address Library release with every ID this library uses. F4SE::Init stops the game with a message
+		 * on an older one, which would otherwise stop it in play at the first ID it lacks.
+		 */
+		static constexpr auto MINIMUM_VR_ADDRESS_LIBRARY = "1.14.0";
+
 		bool IsVRAddressLibraryAtLeastVersion(const char* a_minimalVRAddressLibVersion, bool a_reportAndFail = false) const;
 #endif
 

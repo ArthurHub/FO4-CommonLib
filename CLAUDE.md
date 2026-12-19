@@ -12,11 +12,12 @@ carries it as a submodule, and the mods build on that. It keeps upstream's names
 - The `ENABLE_FALLOUT_*` options pick the runtimes. The framework builds VR alone or flat alone, devbench the cross
   build (`FALLOUT_CROSS_VR`). Build a change in each build whose code it touches: the presets are
   `build-debug-msvc-vcpkg-vr` / `-flat` / `-all` (configure) and `debug-msvc-vcpkg-vr` / `-flat` / `-all` (build).
-- A new or removed file: run `python CommonLibF4/scripts/glob_files.py`, which writes `RE/Fallout.h`, `F4SE/F4SE.h`
+- A new or removed file: run `python CommonLibF4/scripts/glob_files.py`, which writes `RE/Fallout.h`, `F4SE/F4SE.h`,
   `cmake/sourcelist.cmake` and `cmake/testlist.cmake`. CI fails on a stale one.
 - Unit tests (Catch2) are in `CommonLibF4/tests/`, in the folders of `include/`, named `*Tests.cpp`. The presets build
   them (`BUILD_TESTS`); run them with `ctest --preset vr` / `flat` / `all`. `tests/NoGame.cpp` sets `REL::NO_GAME`: a
-  test may use whatever doesn't read or call the game, so no heap (`malloc`, a growing `BSTArray`, `BSFixedString`).
+  test may use whatever doesn't read or call the game, so no heap (`malloc`, `BSFixedString`, a `BSTArray`
+  that grows without an allocator of the test's own).
 - `pre-commit run --files <changed files>` formats (clang-format 16, tabs) and runs the checks.
 
 ## Addresses
@@ -27,8 +28,8 @@ carries it as a submodule, and the mods build on that. It keeps upstream's names
   vrOffset)`.
 - Every relocation's line carries its `// VR:` marker (`tested`, `checked`, `broken (why)`), set in the change that
   adds or verifies it; the meanings are in [VRAddressCheck](VRAddressCheck/README.md). Run VRAddressCheck before
-  committing a change to an address: exit 1 is a failure. Players run older VR address library CSVs than the newest,
-  so check an ID against the oldest too.
+  committing a change to an address: exit 1 is a failure. An ID has to be in the VR address library release
+  `IDDB::MINIMUM_VR_ADDRESS_LIBRARY` names, which `F4SE::Init` requires of the player.
 - A call or patch site mods hook goes in `RE/Bethesda/VRHookSites.h` (flat's in `FlatHookSites.h`), with the bytes the
   unpatched game has there. A VR-only engine piece with no ID goes in `RE/Bethesda/VR*.h`.
 

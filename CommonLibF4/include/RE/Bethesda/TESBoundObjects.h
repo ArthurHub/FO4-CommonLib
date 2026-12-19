@@ -19,10 +19,15 @@
 namespace RE
 {
 	enum class CHUNK_ID;
-	enum class SOUND_LEVEL;
-	enum class STAGGER_MAGNITUDE;
 	enum class WEAPON_RUMBLE_PATTERN;
-	enum class WEAPONHITBEHAVIOR;
+
+	enum class WEAPONHITBEHAVIOR : std::int32_t
+	{
+		kNormal = 0,
+		kDismemberOnly = 1,
+		kExplodeOnly = 2,
+		kNoDismemberOrExplode = 3
+	};
 
 	class BGSObjectInstanceExtra;
 	class NiAVObject;
@@ -131,7 +136,7 @@ namespace RE
 
 		// members
 		TESObjectMISC* scrapItem;       // 98
-		TESGlobal*     modScrapScalar;  // 90
+		TESGlobal*     modScrapScalar;  // A0
 	};
 	static_assert(sizeof(BGSComponent) == 0xA8);
 

@@ -379,8 +379,31 @@ namespace RE
 	enum class _D3DCMPFUNC;  // NOLINT(bugprone-reserved-identifier)
 	enum class CHUNK_ID;
 	enum class COMMAND_REFUSAL_TYPE;
-	enum class SOUND_LEVEL;
-	enum class STAGGER_MAGNITUDE;
+
+	enum class SOUND_LEVEL : std::int32_t
+	{
+		kLoud = 0,
+		kNormal = 1,
+		kSilent = 2,
+		kVeryLoud = 3,
+		kQuiet = 4,
+
+		kCount = 5
+	};
+
+	enum class STAGGER_MAGNITUDE : std::int32_t
+	{
+		kNone = 0,
+		kSmall = 1,
+		kMedium = 2,
+		kLarge = 3,
+		kExtraLarge = 4,
+
+		kMagnitudeMin = kNone,
+		kMagnitudeMax = kExtraLarge,
+
+		kCount = 5
+	};
 
 	namespace BGSMod::Template
 	{
@@ -543,7 +566,7 @@ namespace RE
 			kTopicSaidPlayer = 1u << 30,
 			kTopicSaidOnce = 1u << 31,
 			kRelationshipData = 1u << 1,
-			kLocationSpecRefs = 1u < 28,
+			kLocationSpecRefs = 1u << 28,
 			kLocationNewRefs = 1u << 29,
 			kLocationKeywordData = 1u << 30,
 			kLocationCleared = 1u << 31,
