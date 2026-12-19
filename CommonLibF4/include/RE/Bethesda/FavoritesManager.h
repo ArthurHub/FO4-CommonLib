@@ -5,13 +5,13 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTSingleton.h"
+#include "RE/Bethesda/Events.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
 	class BGSConstructibleObject;
 	class QueuedFile;
-	class QuickContainerStateEvent;
 	class TESBoundObject;
 
 	namespace BGSInventoryListEvent
@@ -60,7 +60,19 @@ namespace RE
 		BSTHashMap<const TESBoundObject*, std::uint32_t> favoritedComponents;        // 180
 		BSTSmallArray<std::int32_t, 12>                  weaponLoadedAmmo;           // 1B0
 		BSTValueEventSink<QuickContainerStateEvent>      quickContainerMode;         // 1F0
-		bool                                             allowStimpakUse;            // 2C8
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		BSTValueEventSink<PrimaryHUDRolloverStateEvent> hudRollover;  // VR 2D8
+#endif
+		bool allowStimpakUse;  // 2C8, VR 320
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool  unk321;  // VR 321
+		float unk324;  // VR 324 - a time, when unk321 is set
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(FavoritesManager, allowStimpakUse) == 0x320);
+	static_assert(sizeof(FavoritesManager) == 0x328);
+#else
 	static_assert(sizeof(FavoritesManager) == 0x2D0);
+#endif
 }

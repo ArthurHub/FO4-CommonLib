@@ -9,7 +9,7 @@ namespace RE
 	class PipboyThrottleManager;
 
 	class PipboyDataGroup :
-		public BSTEventSource<PipboyValueChangedEvent>  // 00
+		public BSTEventSource<PipboyValueChangedEvent>  // 08
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::PipboyDataGroup };
@@ -17,13 +17,10 @@ namespace RE
 
 		virtual ~PipboyDataGroup();  // 00
 
-		// override
-		virtual BSEventNotifyControl ProcessEvent(const PipboyValueChangedEvent& a_event, BSTEventSource<PipboyValueChangedEvent>* a_source);  // 01
-
 		// add
-		virtual void Populate(bool a_arg1) = 0;  // 02
-		virtual void DoClearData() = 0;          // 03
-		virtual void DoClearSink() = 0;          // 04
+		virtual void Populate(bool a_arg1) = 0;  // 01
+		virtual void DoClearData() = 0;          // 02
+		virtual void DoClearSink() = 0;          // 03
 
 		// members
 		REX::W32::CRITICAL_SECTION pipboyDataMutex;  // 60

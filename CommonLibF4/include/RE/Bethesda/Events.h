@@ -507,15 +507,57 @@ namespace RE
 		bool                                           buttonXEnabled;        // B5
 		bool                                           refreshContainerSize;  // B6
 		bool                                           containerActivated;    // B7
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		ObjectRefHandle unkB8;          // VR B8
+		ObjectRefHandle unkBC;          // VR BC
+		bool            primaryHand;    // VR C0 - the container the primary hand points at
+		bool            secondaryHand;  // VR C1
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(QuickContainerStateData) == 0xC8);
+#else
 	static_assert(sizeof(QuickContainerStateData) == 0xB8);
+#endif
 
 	class QuickContainerStateEvent :
 		public BSTValueEvent<QuickContainerStateData>  // 00
 	{
 	public:
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(QuickContainerStateEvent) == 0xD0);
+#else
 	static_assert(sizeof(QuickContainerStateEvent) == 0xC0);
+#endif
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * VR only: the activation text of what the primary hand points at.
+	 */
+	struct PrimaryHUDRolloverStateData
+	{
+	public:
+		// members
+		BSFixedString unk00;  // 00
+		BSFixedString unk08;  // 08
+		BSFixedString unk10;  // 10
+		bool          unk18;  // 18
+		bool          unk19;  // 19
+		bool          unk1A;  // 1A
+		bool          unk1B;  // 1B
+		bool          unk1C;  // 1C
+		std::uint32_t unk20;  // 20
+	};
+	static_assert(sizeof(PrimaryHUDRolloverStateData) == 0x28);
+
+	class PrimaryHUDRolloverStateEvent :
+		public BSTValueEvent<PrimaryHUDRolloverStateData>  // 00
+	{
+	public:
+	};
+	static_assert(sizeof(PrimaryHUDRolloverStateEvent) == 0x30);
+#endif
 
 	struct HUDPerkVaultBoyData
 	{

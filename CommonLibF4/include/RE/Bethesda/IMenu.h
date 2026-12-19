@@ -73,12 +73,14 @@ namespace RE
 	struct LoadedInventoryModel;
 	struct ProcessObjectsLocal;
 	struct PickRefUpdateEvent;
+	struct PrimaryPickRefUpdateEvent;
 	struct PipboyValueChangedEvent;
 	struct QueueSurvivalBumpDownMessage;
 	struct RequestHUDModesEvent;
 	struct RevertPlayerCharacterEvent;
 	struct SaveLoadMessageTypeEvent;
 	struct UIAdvanceMenusFunctionCompleteEvent;
+	struct UIHUDOpacityUpdateEvent;
 
 	enum class HUDColorTypes
 	{
@@ -169,9 +171,39 @@ namespace RE
 		kUsesMovementToDirection = 1 << 27
 	};
 
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * VR only: an interface surface that stands in the world as a model, the base of FlatScreenModel. Its added virtual
+	 * functions' arguments aren't mapped.
+	 */
+	class __declspec(novtable) WSUIModel :
+		public BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>,  // 00
+		public BSTEventSink<UIHUDOpacityUpdateEvent>               // 08
+	{
+	public:
+		// add
+		virtual void Unk_02() = 0;  // 02
+		virtual void Unk_03();      // 03
+		virtual void Unk_04();      // 04
+
+		// members
+		NiPointer<NiAVObject> model;               // 10
+		bool                  unk18;               // 18
+		bool                  unk19;               // 19
+		BSFixedString         unk20;               // 20
+		BSFixedString         customRendererName;  // 28
+	};
+	static_assert(sizeof(WSUIModel) == 0x30);
+#endif
+
 	class __declspec(novtable) FlatScreenModel :
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		public WSUIModel,                        // 00
+		public BSTSingletonSDM<FlatScreenModel>  // 30
+#else
 		public BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>,  // 00
 		public BSTSingletonSDM<FlatScreenModel>                    // 08
+#endif
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::FlatScreenModel };
@@ -184,18 +216,24 @@ namespace RE
 		}
 
 		// members
-		BSFixedString customRendererName;  // 10
-		void*         model;               // 18 - TODO
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		void* unk38;  // 38
+	};
+	static_assert(sizeof(FlatScreenModel) == 0x40);
+#else
+		BSFixedString customRendererName;                          // 10
+		void*         model;                                       // 18 - TODO
 	};
 	static_assert(sizeof(FlatScreenModel) == 0x20);
+#endif
 
 	class __declspec(novtable) GameUIModel :
-		public BSTSingletonSDM<GameUIModel>,
-		public BSTEventSink<ApplyColorUpdateEvent>,
-		public BSTEventSink<RevertPlayerCharacterEvent>,
-		public BSTEventSink<DoBeforeNewOrLoadCompletedEvent>,
-		public BSTEventSink<SaveLoadMessageTypeEvent>,
-		public BSTEventSink<QueueSurvivalBumpDownMessage>
+		public BSTSingletonSDM<GameUIModel>,                   // 28
+		public BSTEventSink<ApplyColorUpdateEvent>,            // 00
+		public BSTEventSink<RevertPlayerCharacterEvent>,       // 08
+		public BSTEventSink<DoBeforeNewOrLoadCompletedEvent>,  // 10
+		public BSTEventSink<SaveLoadMessageTypeEvent>,         // 18
+		public BSTEventSink<QueueSurvivalBumpDownMessage>      // 20
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::GameUIModel };
@@ -213,7 +251,19 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(1269653, 2220905, 0xA54B70) };
 			return func(this);
 		}
+
+		// members
+		std::uint64_t unk30[5];  // 30 - BSTValueEventSource<SaveLoadMessageStringEvent>
+		std::uint64_t unk58[5];  // 58 - BSTValueEventSink<FaderMenuDisplayState>
+		std::uint32_t unk80;     // 80 - a value, when unk84 is set
+		bool          unk84;     // 84
+		void*         unk88;     // 88
+		void*         unk90;     // 90
+		bool          unk98;     // 98
+		std::uint32_t unk9C;     // 9C
+		std::uint32_t unkA0;     // A0
 	};
+	static_assert(sizeof(GameUIModel) == 0xA8);
 
 	class IMenu :
 		public SWFToCodeFunctionHandler,  // 00
@@ -390,19 +440,25 @@ namespace RE
 		[[nodiscard]] bool UsesCursor() const noexcept { return menuFlags.all(UI_MENU_FLAGS::kUsesCursor); }
 
 		// members
-		Scaleform::GFx::Value                                    menuObj;                                              // 20
-		Scaleform::Ptr<Scaleform::GFx::Movie>                    uiMovie;                                              // 40
-		BSFixedString                                            customRendererName;                                   // 48
-		BSFixedString                                            menuName;                                             // 50
-		REX::EnumSet<UI_MENU_FLAGS, std::uint32_t>               menuFlags;                                            // 58
-		BSTAtomicValue<std::uint32_t>                            advanceWithoutRenderCount{ 0 };                       // 5C
-		bool                                                     passesTopMenuTest{ true };                            // 60
-		bool                                                     menuCanBeVisible{ true };                             // 61
-		bool                                                     hasQuadsForCumstomRenderer{ false };                  // 62
-		bool                                                     hasDoneFirstAdvanceMovie{ false };                    // 63
-		REX::EnumSet<UI_DEPTH_PRIORITY, std::uint8_t>            depthPriority{ UI_DEPTH_PRIORITY::kStandard };        // 64
+		Scaleform::GFx::Value                      menuObj;                              // 20
+		Scaleform::Ptr<Scaleform::GFx::Movie>      uiMovie;                              // 40
+		BSFixedString                              customRendererName;                   // 48
+		BSFixedString                              menuName;                             // 50
+		REX::EnumSet<UI_MENU_FLAGS, std::uint32_t> menuFlags;                            // 58
+		BSTAtomicValue<std::uint32_t>              advanceWithoutRenderCount{ 0 };       // 5C
+		bool                                       passesTopMenuTest{ true };            // 60
+		bool                                       menuCanBeVisible{ true };             // 61
+		bool                                       hasQuadsForCumstomRenderer{ false };  // 62
+		bool                                       hasDoneFirstAdvanceMovie{ false };    // 63
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool unk64{ true };  // VR 64
+#endif
+		REX::EnumSet<UI_DEPTH_PRIORITY, std::uint8_t>            depthPriority{ UI_DEPTH_PRIORITY::kStandard };        // 64, VR 65
 		REX::EnumSet<UserEvents::INPUT_CONTEXT_ID, std::int32_t> inputContext{ UserEvents::INPUT_CONTEXT_ID::kNone };  // 68
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(IMenu, depthPriority) == 0x65);
+#endif
 	static_assert(sizeof(IMenu) == 0x70);
 
 	class HUDModeType
@@ -905,18 +961,25 @@ namespace RE
 	};
 	static_assert(sizeof(BaseLoadedInventoryModel) == 0x40);
 
-	struct DisplayItemModel :
+	struct alignas(0x10) DisplayItemModel :
 		public BaseLoadedInventoryModel  // 00
 	{
 	public:
 		// members
-		float         itemRotation;  // 40
-		std::uint32_t uniqueIndex;   // 44
-		std::uint16_t column;        // 48
-		std::uint16_t index;         // 4A
-		std::uint16_t row;           // 4C
+		float itemRotation;  // 40
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		float unk44;  // VR 44
+#endif
+		std::uint32_t uniqueIndex;  // 44, VR 48
+		std::uint16_t column;       // 48, VR 4C
+		std::uint16_t index;        // 4A, VR 4E
+		std::uint16_t row;          // 4C, VR 50
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(DisplayItemModel) == 0x60);
+#else
 	static_assert(sizeof(DisplayItemModel) == 0x50);
+#endif
 
 	namespace nsInventory3DManager
 	{
@@ -1036,11 +1099,14 @@ namespace RE
 #endif
 
 	class __declspec(novtable) WorkshopMenu :
-		public GameMenuBase,                                 // 000
-		public BSTEventSink<UserEventEnabledEvent>,          // 0E0
-		public BSTEventSink<Workshop::BuildableAreaEvent>,   // 0E8
-		public BSTEventSink<PickRefUpdateEvent>,             // 0F0
-		public BSTEventSink<Workshop::PlacementStatusEvent>  // 0F8
+		public GameMenuBase,                                // 000
+		public BSTEventSink<UserEventEnabledEvent>,         // 0E0
+		public BSTEventSink<Workshop::BuildableAreaEvent>,  // 0E8
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		public BSTEventSink<PrimaryPickRefUpdateEvent>,  // VR 0F0
+#endif
+		public BSTEventSink<PickRefUpdateEvent>,             // 0F0, VR 0F8
+		public BSTEventSink<Workshop::PlacementStatusEvent>  // 0F8, VR 100
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::WorkshopMenu };
@@ -1052,47 +1118,60 @@ namespace RE
 		{
 		public:
 			// members
-			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground1;            // 0B0
-			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground2;            // 0B8
-			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground3;            // 0C0
-			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground4;            // 0C8
-			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground5;            // 0D0
-			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground6;            // 0D8
-			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground7;            // 0E0
-			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground8;            // 0E8
-			msvc::unique_ptr<BSGFxShaderFXTarget> buttonBackground;            // 0F0
-			msvc::unique_ptr<BSGFxShaderFXTarget> iconCardBackground;          // 0F8
-			msvc::unique_ptr<BSGFxShaderFXTarget> requirementsListBackground;  // 100
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessPeopleBase;         // 108
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessFoodBase;           // 110
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessWaterBase;          // 118
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessPowerBase;          // 120
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessSafetyBase;         // 128
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessBedsBase;           // 130
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessHappyValue;         // 138
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessHappyLabel;         // 140
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessHappyIcon;          // 148
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessHappyArrow;         // 150
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessSizeBase;           // 158
-			msvc::unique_ptr<BSGFxShaderFXTarget> happinessBarBrackets;        // 160
-			msvc::unique_ptr<BSGFxShaderFXTarget> requirementsBase;            // 168
-			msvc::unique_ptr<BSGFxShaderFXTarget> itemName;                    // 170
-			msvc::unique_ptr<BSGFxShaderFXTarget> selectionBracket;            // 178
-			msvc::unique_ptr<BSGFxShaderFXTarget> itemCounts;                  // 180
-			msvc::unique_ptr<BSGFxShaderFXTarget> newRecipeIcon;               // 188
-			msvc::unique_ptr<BSGFxShaderFXTarget> iconCardBracketsAndText;     // 190
-			msvc::unique_ptr<BSGFxShaderFXTarget> producesIcons;               // 198
-			msvc::unique_ptr<BSGFxShaderFXTarget> requiresIcon1;               // 1A0
-			msvc::unique_ptr<BSGFxShaderFXTarget> requiresIcon2;               // 1A8
-			msvc::unique_ptr<BSGFxShaderFXTarget> assignmentIcon;              // 1B0
-			msvc::unique_ptr<BSGFxShaderFXTarget> rowBrackets;                 // 1B8
-			msvc::unique_ptr<BSGFxShaderFXTarget> displayPath;                 // 1C0
-			msvc::unique_ptr<BSGFxShaderFXTarget> perkPanel1;                  // 1C8
-			msvc::unique_ptr<BSGFxShaderFXTarget> perkPanel2;                  // 1D0
-			msvc::unique_ptr<BSGFxShaderFXTarget> descriptionBase;             // 1D8
-			msvc::unique_ptr<BSGFxShaderFXTarget> iconBackground;              // 1E0
+			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground1;  // 0B0
+			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground2;  // 0B8
+			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground3;  // 0C0
+			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground4;  // 0C8
+			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground5;  // 0D0
+			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground6;  // 0D8
+			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground7;  // 0E0
+			msvc::unique_ptr<BSGFxShaderFXTarget> happyBackground8;  // 0E8
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
+			msvc::unique_ptr<BSGFxShaderFXTarget> buttonBackground;  // 0F0
+#endif
+			msvc::unique_ptr<BSGFxShaderFXTarget> iconCardBackground;          // 0F8, VR 0F0
+			msvc::unique_ptr<BSGFxShaderFXTarget> requirementsListBackground;  // 100, VR 0F8
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessPeopleBase;         // 108, VR 100
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessFoodBase;           // 110, VR 108
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessWaterBase;          // 118, VR 110
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessPowerBase;          // 120, VR 118
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessSafetyBase;         // 128, VR 120
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessBedsBase;           // 130, VR 128
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessHappyValue;         // 138, VR 130
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessHappyLabel;         // 140, VR 138
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessHappyIcon;          // 148, VR 140
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessHappyArrow;         // 150, VR 148
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessSizeBase;           // 158, VR 150
+			msvc::unique_ptr<BSGFxShaderFXTarget> happinessBarBrackets;        // 160, VR 158
+			msvc::unique_ptr<BSGFxShaderFXTarget> requirementsBase;            // 168, VR 160
+			msvc::unique_ptr<BSGFxShaderFXTarget> itemName;                    // 170, VR 168
+			msvc::unique_ptr<BSGFxShaderFXTarget> selectionBracket;            // 178, VR 170
+			msvc::unique_ptr<BSGFxShaderFXTarget> itemCounts;                  // 180, VR 178
+			msvc::unique_ptr<BSGFxShaderFXTarget> newRecipeIcon;               // 188, VR 180
+			msvc::unique_ptr<BSGFxShaderFXTarget> iconCardBracketsAndText;     // 190, VR 188
+			msvc::unique_ptr<BSGFxShaderFXTarget> producesIcons;               // 198, VR 190
+			msvc::unique_ptr<BSGFxShaderFXTarget> requiresIcon1;               // 1A0, VR 198
+			msvc::unique_ptr<BSGFxShaderFXTarget> requiresIcon2;               // 1A8, VR 1A0
+			msvc::unique_ptr<BSGFxShaderFXTarget> assignmentIcon;              // 1B0, VR 1A8
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
+			msvc::unique_ptr<BSGFxShaderFXTarget> rowBrackets;  // 1B8
+#endif
+			msvc::unique_ptr<BSGFxShaderFXTarget> displayPath;      // 1C0, VR 1B0
+			msvc::unique_ptr<BSGFxShaderFXTarget> perkPanel1;       // 1C8, VR 1B8
+			msvc::unique_ptr<BSGFxShaderFXTarget> perkPanel2;       // 1D0, VR 1C0
+			msvc::unique_ptr<BSGFxShaderFXTarget> descriptionBase;  // 1D8, VR 1C8
+			msvc::unique_ptr<BSGFxShaderFXTarget> iconBackground;   // 1E0, VR 1D0
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			msvc::unique_ptr<BSGFxShaderFXTarget> backgroundRing_mc;  // VR 1D8
+			msvc::unique_ptr<BSGFxShaderFXTarget> cursor_mc;          // VR 1E0
+			void*                                 unk1E8;             // VR 1E8 - owned
+#endif
 		};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(sizeof(FXWorkshopMenu) == 0x1F0);
+#else
 		static_assert(sizeof(FXWorkshopMenu) == 0x1E8);
+#endif
 
 		struct IconBG
 		{
@@ -1118,33 +1197,44 @@ namespace RE
 		}
 
 		// members
-		BSTArray<NiPoint3>                                                                          item3DPositions[4];                      // 100
-		BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR*>>                                        displayItemModels;                       // 160
-		IconBG                                                                                      iconBG;                                  // 178
-		Inventory3DManager                                                                          inv3DModelManager;                       // 1B0
-		BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>> loadTasks;                               // 2F0
-		BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor>                      upDownGlassAnimationInterpolator;        // 308
-		BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor>                      leftRightGlassAnimationInterpolator[4];  // 320
-		BSTSmartPointer<WorkshopMenuGeometry>                                                       displayGeometry;                         // 380
-		BSFixedString                                                                               dpadInput;                               // 388
-		BGSListForm                                                                                 includeList;                             // 390
-		BGSListForm                                                                                 excludeList;                             // 3D8
-		long double                                                                                 lastBudget;                              // 420
-		std::uint16_t                                                                               topMenuCount;                            // 428
-		bool                                                                                        inputAdjustMode;                         // 42A
-		bool                                                                                        verticalAdjustment;                      // 42B
-		bool                                                                                        disableAdjustOnThumbEvent;               // 42C
-		bool                                                                                        initialized;                             // 42D
-		bool                                                                                        inEditMode;                              // 42E
-		bool                                                                                        electricalDevice;                        // 42F
-		bool                                                                                        useMovementAsDirectional;                // 430
-		bool                                                                                        motionBlurActive;                        // 431
-		bool                                                                                        exitDebounce;                            // 432
-		msvc::unique_ptr<FXWorkshopMenu>                                                            workshopMenuBase;                        // 438
+		BSTArray<NiPoint3>                                                                          item3DPositions[4];                      // 100, VR 108
+		BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR*>>                                        displayItemModels;                       // 160, VR 168
+		IconBG                                                                                      iconBG;                                  // 178, VR 180
+		Inventory3DManager                                                                          inv3DModelManager;                       // 1B0, VR 1C0
+		BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>> loadTasks;                               // 2F0, VR 310
+		BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor>                      upDownGlassAnimationInterpolator;        // 308, VR 328
+		BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor>                      leftRightGlassAnimationInterpolator[4];  // 320, VR 340
+		BSTSmartPointer<WorkshopMenuGeometry>                                                       displayGeometry;                         // 380, VR 3A0
+		BSFixedString                                                                               dpadInput;                               // 388, VR 3A8
+		BGSListForm                                                                                 includeList;                             // 390, VR 3B0
+		BGSListForm                                                                                 excludeList;                             // 3D8, VR 3F8
+		long double                                                                                 lastBudget;                              // 420, VR 440
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint32_t unk448;  // VR 448
+		bool          unk44C;  // VR 44C
+#endif
+		std::uint16_t topMenuCount;               // 428, VR 44E
+		bool          inputAdjustMode;            // 42A, VR 450
+		bool          verticalAdjustment;         // 42B, VR 451
+		bool          disableAdjustOnThumbEvent;  // 42C, VR 452
+		bool          initialized;                // 42D, VR 453
+		bool          inEditMode;                 // 42E, VR 454
+		bool          electricalDevice;           // 42F, VR 455
+		bool          useMovementAsDirectional;   // 430, VR 456
+		bool          motionBlurActive;           // 431, VR 457
+		bool          exitDebounce;               // 432, VR 458
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		void* unk460;  // VR 460
+#endif
+		msvc::unique_ptr<FXWorkshopMenu> workshopMenuBase;  // 438, VR 468
 	};
-#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
-	// VR layout not mapped beyond Inventory3DManager: Fallout4VR.exe allocates 0x470 (0xC12D27).
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSTTuple<DisplayItemModel, TESObjectREFR*>) == 0x70);
+	static_assert(offsetof(WorkshopMenu, loadTasks) == 0x310);
+	static_assert(offsetof(WorkshopMenu, inputAdjustMode) == 0x450);
+	static_assert(sizeof(WorkshopMenu) == 0x470);
 #else
+	static_assert(sizeof(BSTTuple<DisplayItemModel, TESObjectREFR*>) == 0x60);
 	static_assert(sizeof(WorkshopMenu) == 0x440);
 #endif
 
@@ -1223,8 +1313,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(783380, 2224224, 0xBA8C60) };
 			return func(this);
 		}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// members
+		Scaleform::GFx::Value unk18;  // VR 18
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(PipboyPerksMenu) == 0x38);
+#else
 	static_assert(sizeof(PipboyPerksMenu) == 0x18);
+#endif
 
 	class __declspec(novtable) PipboyInventoryMenu :
 		public PipboySubMenu  // 00
@@ -1240,8 +1339,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(762897, 2224143, 0xB99C30) };
 			return func(this);
 		}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// members
+		Scaleform::GFx::Value unk18;  // VR 18
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(PipboyInventoryMenu) == 0x38);
+#else
 	static_assert(sizeof(PipboyInventoryMenu) == 0x18);
+#endif
 
 	class __declspec(novtable) PipboyQuestMenu :
 		public PipboySubMenu  // 00
@@ -1257,8 +1365,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(1495929, 2224231, 0xBA9B50) };
 			return func(this);
 		}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// members
+		Scaleform::GFx::Value unk18;  // VR 18
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(PipboyQuestMenu) == 0x38);
+#else
 	static_assert(sizeof(PipboyQuestMenu) == 0x18);
+#endif
 
 	class __declspec(novtable) PipboyWorkshopMenu :
 		public PipboySubMenu  // 00
@@ -1274,8 +1391,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(1370368, 2224273, 0xBB0C20) };
 			return func(this);
 		}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// members
+		Scaleform::GFx::Value unk18;  // VR 18
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(PipboyWorkshopMenu) == 0x38);
+#else
 	static_assert(sizeof(PipboyWorkshopMenu) == 0x18);
+#endif
 
 	class __declspec(novtable) PipboyLogMenu :
 		public PipboySubMenu  // 00
@@ -1395,20 +1521,41 @@ namespace RE
 		PipboyStatsMenu       statsMenuObj;               // 110
 		PipboySpecialMenu     specialMenuObj;             // 130
 		PipboyPerksMenu       perksMenuObj;               // 148
-		PipboyInventoryMenu   inventoryMenuObj;           // 160
-		PipboyQuestMenu       questMenuObj;               // 178
-		PipboyWorkshopMenu    workshopMenuObj;            // 190
-		PipboyLogMenu         logMenuObj;                 // 1A8
-		PipboyMapMenu         mapMenuObj;                 // 1C0
-		PipboyRadioMenu       radioMenuObj;               // 220
-		PipboyPlayerInfoMenu  playerInfoMenuObj;          // 240
-		std::int8_t           disableInputCounter;        // 258
-		bool                  pipboyCursorEnabled;        // 259
-		bool                  showingModalMessage;        // 25A
-		bool                  pipboyHiddenByAnotherMenu;  // 25B
-		bool                  performFastTravelCheck;     // 25C
+		PipboyInventoryMenu   inventoryMenuObj;           // 160, VR 180
+		PipboyQuestMenu       questMenuObj;               // 178, VR 1B8
+		PipboyWorkshopMenu    workshopMenuObj;            // 190, VR 1F0
+		PipboyLogMenu         logMenuObj;                 // 1A8, VR 228
+		PipboyMapMenu         mapMenuObj;                 // 1C0, VR 240
+		PipboyRadioMenu       radioMenuObj;               // 220, VR 2A0
+		PipboyPlayerInfoMenu  playerInfoMenuObj;          // 240, VR 2C0
+		std::int8_t           disableInputCounter;        // 258, VR 2D8
+		bool                  pipboyCursorEnabled;        // 259, VR 2D9
+		bool                  showingModalMessage;        // 25A, VR 2DA
+		bool                  pipboyHiddenByAnotherMenu;  // 25B, VR 2DB
+		bool                  performFastTravelCheck;     // 25C, VR 2DC
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool          unk2DD;  // VR 2DD
+		bool          unk2DE;  // VR 2DE
+		std::uint32_t unk2E0;  // VR 2E0
+		bool          unk2E4;  // VR 2E4
+		bool          unk2E5;  // VR 2E5
+		bool          unk2E6;  // VR 2E6
+		std::uint32_t unk2E8;  // VR 2E8
+		bool          unk2EC;  // VR 2EC
+		std::uint32_t unk2F0;  // VR 2F0
+		std::uint32_t unk2F4;  // VR 2F4
+		void*         unk2F8;  // VR 2F8 - ref-counted
+		bool          unk300;  // VR 300
+		bool          unk301;  // VR 301
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(PipboyMenu, inventoryMenuObj) == 0x180);
+	static_assert(offsetof(PipboyMenu, pipboyCursorEnabled) == 0x2D9);
+	static_assert(sizeof(PipboyMenu) == 0x308);
+#else
 	static_assert(sizeof(PipboyMenu) == 0x260);
+#endif
 
 	class __declspec(novtable) CursorMenu :
 		public GameMenuBase  // 00
@@ -1535,29 +1682,37 @@ namespace RE
 		}
 
 		// members
-		ItemSorter                                     containerItemSorter;            // 0F0
-		ItemSorter                                     playerItemSorter;               // 12C
-		msvc::unique_ptr<BSGFxShaderFXTarget>          playerBracketBackground_mc;     // 168
-		msvc::unique_ptr<BSGFxShaderFXTarget>          containerBracketBackground_mc;  // 170
-		msvc::unique_ptr<BSGFxShaderFXTarget>          containerList_mc;               // 178
-		msvc::unique_ptr<BSGFxShaderFXTarget>          playerInventory_mc;             // 180
-		msvc::unique_ptr<BSGFxShaderFXTarget>          containerInventory_mc;          // 188
-		msvc::unique_ptr<BSGFxShaderFXTarget>          itemCard_mc;                    // 190
-		msvc::unique_ptr<FXQuantityMenu>               quantityMenu_mc;                // 198
-		InventoryUserUIInterface                       playerInv;                      // 1A0
-		InventoryUserUIInterface                       containerInv;                   // 220
-		Inventory3DManager                             inv3DModelManager;              // 2A0
-		BSTArray<const TESBoundObject*>                partialPlayerUpdateList;        // 3E0
-		BSTArray<const TESBoundObject*>                partialContainerUpdateList;     // 3F8
-		REX::EnumSet<ContainerMenuMode, std::uint32_t> menuMode;                       // 410
-		Rumble::AutoRumblePause                        autoRumblePause;                // 414
-		DisableHeavyItemsFunc                          disableHeavyFunc;               // 418
-		ObjectRefHandle                                containerRef;                   // 428
-		bool                                           suppressed;                     // 42C
-		bool                                           menuOpening;                    // 42D
+		ItemSorter                            containerItemSorter;            // 0F0
+		ItemSorter                            playerItemSorter;               // 12C
+		msvc::unique_ptr<BSGFxShaderFXTarget> playerBracketBackground_mc;     // 168
+		msvc::unique_ptr<BSGFxShaderFXTarget> containerBracketBackground_mc;  // 170
+		msvc::unique_ptr<BSGFxShaderFXTarget> containerList_mc;               // 178
+		msvc::unique_ptr<BSGFxShaderFXTarget> playerInventory_mc;             // 180
+		msvc::unique_ptr<BSGFxShaderFXTarget> containerInventory_mc;          // 188
+		msvc::unique_ptr<BSGFxShaderFXTarget> itemCard_mc;                    // 190
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		msvc::unique_ptr<BSGFxShaderFXTarget> messageHolder_mc;  // VR 198
+#endif
+		msvc::unique_ptr<FXQuantityMenu>               quantityMenu_mc;             // 198, VR 1A0
+		InventoryUserUIInterface                       playerInv;                   // 1A0, VR 1A8
+		InventoryUserUIInterface                       containerInv;                // 220, VR 228
+		Inventory3DManager                             inv3DModelManager;           // 2A0, VR 2B0
+		BSTArray<const TESBoundObject*>                partialPlayerUpdateList;     // 3E0, VR 400
+		BSTArray<const TESBoundObject*>                partialContainerUpdateList;  // 3F8, VR 418
+		REX::EnumSet<ContainerMenuMode, std::uint32_t> menuMode;                    // 410, VR 430
+		Rumble::AutoRumblePause                        autoRumblePause;             // 414, VR 434
+		DisableHeavyItemsFunc                          disableHeavyFunc;            // 418, VR 438
+		ObjectRefHandle                                containerRef;                // 428, VR 448
+		bool                                           suppressed;                  // 42C, VR 44C
+		bool                                           menuOpening;                 // 42D, VR 44D
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool unk44E;  // VR 44E
+#endif
 	};
-#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
-	// VR layout not mapped beyond Inventory3DManager: the VR subclasses are larger.
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(ContainerMenuBase, playerInv) == 0x1A8);
+	static_assert(offsetof(ContainerMenuBase, partialPlayerUpdateList) == 0x400);
+	static_assert(sizeof(ContainerMenuBase) == 0x450);
 #else
 	static_assert(sizeof(ContainerMenuBase) == 0x430);
 #endif
@@ -1588,15 +1743,22 @@ namespace RE
 		}
 
 		// members
-		msvc::unique_ptr<BSGFxShaderFXTarget> pickpocketInfo_mc;         // 430
-		std::uint32_t                         valueStolenFromContainer;  // 438
-		bool                                  containerAccessed;         // 43C
-		bool                                  addedTempItems;            // 43D
-		bool                                  plantedExplosiveWeapon;    // 43E
-		bool                                  containerIsAnimatingOpen;  // 43F
+		msvc::unique_ptr<BSGFxShaderFXTarget> pickpocketInfo_mc;         // 430, VR 450
+		std::uint32_t                         valueStolenFromContainer;  // 438, VR 458
+		bool                                  containerAccessed;         // 43C, VR 45C
+		bool                                  addedTempItems;            // 43D, VR 45D
+		bool                                  plantedExplosiveWeapon;    // 43E, VR 45E
+		bool                                  containerIsAnimatingOpen;  // 43F, VR 45F
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint32_t                           unk460;  // VR 460
+		std::uint32_t                           unk464;  // VR 464 - an index into unk470
+		std::uint32_t                           unk468;  // VR 468 - an index into unk470
+		BSTArray<InventoryUserUIInterfaceEntry> unk470;  // VR 470
+#endif
 	};
-#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
-	// VR layout not mapped beyond Inventory3DManager: Fallout4VR.exe allocates 0x490 (0x12EB060).
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(ContainerMenu, pickpocketInfo_mc) == 0x450);
+	static_assert(sizeof(ContainerMenu) == 0x490);
 #else
 	static_assert(sizeof(ContainerMenu) == 0x440);
 #endif
@@ -1680,17 +1842,18 @@ namespace RE
 		}
 
 		// members
-		BSTHashMap<InventoryInterface::Handle*, ItemBarterData*> barteredItems;              // 430
-		msvc::unique_ptr<BSGFxShaderFXTarget>                    capsTransferInfo_mc;        // 460
-		msvc::unique_ptr<BSGFxShaderFXTarget>                    capsTransferBackground_mc;  // 468
-		ObjectRefHandle                                          vendorChestRef;             // 470
-		ObjectRefHandle                                          vendorActor;                // 474
-		BarterMenuTentativeInventoryUIInterface                  playerTentativeInv;         // 478
-		BarterMenuTentativeInventoryUIInterface                  containerTentativeInv;      // 4F8
-		bool                                                     confirmingTrade;            // 578
+		BSTHashMap<InventoryInterface::Handle*, ItemBarterData*> barteredItems;              // 430, VR 450
+		msvc::unique_ptr<BSGFxShaderFXTarget>                    capsTransferInfo_mc;        // 460, VR 480
+		msvc::unique_ptr<BSGFxShaderFXTarget>                    capsTransferBackground_mc;  // 468, VR 488
+		ObjectRefHandle                                          vendorChestRef;             // 470, VR 490
+		ObjectRefHandle                                          vendorActor;                // 474, VR 494
+		BarterMenuTentativeInventoryUIInterface                  playerTentativeInv;         // 478, VR 498
+		BarterMenuTentativeInventoryUIInterface                  containerTentativeInv;      // 4F8, VR 518
+		bool                                                     confirmingTrade;            // 578, VR 598
 	};
-#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
-	// VR layout not mapped beyond Inventory3DManager: Fallout4VR.exe allocates 0x5A0 (0xB21BB7).
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(BarterMenu, capsTransferInfo_mc) == 0x480);
+	static_assert(sizeof(BarterMenu) == 0x5A0);
 #else
 	static_assert(sizeof(BarterMenu) == 0x580);
 #endif
@@ -1717,13 +1880,17 @@ namespace RE
 		}
 
 		// currentMessage on every runtime (1.10.x E8, 1.11.x F0, VR F8): 1.11.x adds a byte at E8 and a dword at F8
-		// around it, so the member below is right on 1.10.x only.
+		// around it and is 0x100 long, so flat's member below is right on 1.10.x only.
 		[[nodiscard]] MessageBoxData*& GetCurrentMessage() noexcept { return REL::RelocateMember<MessageBoxData*>(this, CurrentMessageOffset()); }
 
 		[[nodiscard]] MessageBoxData* const& GetCurrentMessage() const noexcept { return REL::RelocateMember<MessageBoxData* const>(this, CurrentMessageOffset()); }
 
 		// members
-		MessageBoxData* currentMessage;  // E8
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool  unkE8;  // VR E8
+		void* unkF0;  // VR F0 - ref-counted
+#endif
+		MessageBoxData* currentMessage;  // E8, VR F8
 
 	private:
 		[[nodiscard]] static std::ptrdiff_t CurrentMessageOffset() noexcept
@@ -1731,7 +1898,11 @@ namespace RE
 			return REL::Module::IsVR() ? 0xF8 : (REL::Module::IsAE() ? 0xF0 : 0xE8);
 		}
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(MessageBoxMenu) == 0x100);
+#else
 	static_assert(sizeof(MessageBoxMenu) == 0xF0);
+#endif
 
 	class __declspec(novtable) WorkbenchMenuBase :
 		public GameMenuBase  // 00
@@ -1830,8 +2001,8 @@ namespace RE
 		bool                                       initialized;               // 335
 		bool                                       soundsQueued;              // 336
 	};
-#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
-	// VR layout not mapped beyond Inventory3DManager: the VR subclasses are larger.
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(WorkbenchMenuBase) == 0x350);
 #else
 	static_assert(sizeof(WorkbenchMenuBase) == 0x340);
 #endif
@@ -1928,9 +2099,16 @@ namespace RE
 		static_assert(sizeof(InitDataScrap) == 0x40);
 
 		// members
-		Scaleform::GFx::Value confirmObj;  // E0
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool unkE0;  // VR E0
+#endif
+		Scaleform::GFx::Value confirmObj;  // E0, VR E8
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(ExamineConfirmMenu) == 0x108);
+#else
 	static_assert(sizeof(ExamineConfirmMenu) == 0x100);
+#endif
 
 	class __declspec(novtable) ScrapItemCallback :
 		public ExamineConfirmMenu::ICallback  // 00
@@ -2061,53 +2239,61 @@ namespace RE
 		}
 
 		// members
-		ComponentBuilderFunctor                            componentFunctor;                    // 340
-		REX::EnumSet<INSPECT_MODE_STATE, std::uint32_t>    inspectModeState;                    // 368
-		ObjectRefHandle                                    inventorySource;                     // 36C
-		InventoryUserUIInterface                           invInterface;                        // 370
-		InventoryInterface::Handle                         modItem;                             // 3F0
-		std::uint32_t                                      modStack;                            // 3F4
-		BSTHashMap<std::uint32_t, std::uint32_t>           scrappableItemsMap;                  // 3F8
-		BSTArray<BSTTuple<TESBoundObject*, std::uint32_t>> scrappingArray;                      // 428
-		BSTArray<BSTTuple<NiAVObject*, BGSKeyword const*>> slotObjects;                         // 440
-		BSTSmartPointer<ExtraDataList>                     extraDataList;                       // 458
-		std::uint32_t                                      slotObjectIndex;                     // 460
-		Scaleform::GFx::Value                              buttonAnimBase;                      // 468
-		Scaleform::GFx::Value                              itemList;                            // 488
-		Scaleform::GFx::Value                              itemNameTextField;                   // 4A8
-		Scaleform::GFx::Value                              itemInfoList;                        // 4C8
-		Scaleform::GFx::Value                              modChoiceList;                       // 4E8
-		Scaleform::GFx::Value                              modSlotList;                         // 508
-		Scaleform::GFx::Value                              currentModsList;                     // 528
-		BGSInventoryItem                                   moddedInventoryItem;                 // 548
-		bool                                               queueItemHighlight;                  // 558
-		float                                              zoomDistance;                        // 55C
-		float                                              lastFrameDelta;                      // 560
-		float                                              menuCursorLeftPct;                   // 564
-		float                                              menuCursorRightPct;                  // 568
-		float                                              menuCursorTopPct;                    // 56C
-		float                                              menuCursorBottomPct;                 // 570
-		BSTArray<BGSComponent*>                            queuedSoundArray;                    // 578
-		std::byte                                          attachPointSource3D[0x598 - 0x590];  // 590 - TODO
-		const BGSMod::Attachment::Mod*                     nullMod;                             // 598
-		Scaleform::GFx::Value                              requirementsList;                    // 5A0
-		Scaleform::GFx::Value                              itemSelectList;                      // 5C0
-		const BGSKeyword*                                  keyword;                             // 5E0
-		bool                                               queueChangeCameraPosition;           // 5E8
-		bool                                               returnToInspect;                     // 5E9
-		bool                                               highlightStoredItem;                 // 5EA
-		bool                                               textEntry;                           // 5EB
-		bool                                               virtualKeyboardPendingEvt;           // 5EC
-		bool                                               inspectMode;                         // 5ED
-		bool                                               inspectingSingleItem;                // 5EE
-		bool                                               inspectingFeaturedItem;              // 5EF
-		bool                                               showFeaturedItemMessage;             // 5F0
-		char                                               renameItemTo[260];                   // 5F1
-		char                                               renameItemCancelState[260];          // 6F5
-		BSTSmartPointer<BSInputEnableLayer>                inputLayer;                          // 800
+		ComponentBuilderFunctor                            componentFunctor;     // 340, VR 350
+		REX::EnumSet<INSPECT_MODE_STATE, std::uint32_t>    inspectModeState;     // 368, VR 378
+		ObjectRefHandle                                    inventorySource;      // 36C, VR 37C
+		InventoryUserUIInterface                           invInterface;         // 370, VR 380
+		InventoryInterface::Handle                         modItem;              // 3F0, VR 400
+		std::uint32_t                                      modStack;             // 3F4, VR 404
+		BSTHashMap<std::uint32_t, std::uint32_t>           scrappableItemsMap;   // 3F8, VR 408
+		BSTArray<BSTTuple<TESBoundObject*, std::uint32_t>> scrappingArray;       // 428, VR 438
+		BSTArray<BSTTuple<NiAVObject*, BGSKeyword const*>> slotObjects;          // 440, VR 450
+		BSTSmartPointer<ExtraDataList>                     extraDataList;        // 458, VR 468
+		std::uint32_t                                      slotObjectIndex;      // 460, VR 470
+		Scaleform::GFx::Value                              buttonAnimBase;       // 468, VR 478
+		Scaleform::GFx::Value                              itemList;             // 488, VR 498
+		Scaleform::GFx::Value                              itemNameTextField;    // 4A8, VR 4B8
+		Scaleform::GFx::Value                              itemInfoList;         // 4C8, VR 4D8
+		Scaleform::GFx::Value                              modChoiceList;        // 4E8, VR 4F8
+		Scaleform::GFx::Value                              modSlotList;          // 508, VR 518
+		Scaleform::GFx::Value                              currentModsList;      // 528, VR 538
+		BGSInventoryItem                                   moddedInventoryItem;  // 548, VR 558
+		bool                                               queueItemHighlight;   // 558, VR 568
+		float                                              zoomDistance;         // 55C, VR 56C
+		float                                              lastFrameDelta;       // 560, VR 570
+		float                                              menuCursorLeftPct;    // 564, VR 574
+		float                                              menuCursorRightPct;   // 568, VR 578
+		float                                              menuCursorTopPct;     // 56C, VR 57C
+		float                                              menuCursorBottomPct;  // 570, VR 580
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		void* unk588[13];  // VR 588
+		void* unk5F0;      // VR 5F0
+		bool  unk5F8;      // VR 5F8
+		bool  unk5F9;      // VR 5F9
+#endif
+		BSTArray<BGSComponent*>             queuedSoundArray;                    // 578, VR 600
+		std::byte                           attachPointSource3D[0x598 - 0x590];  // 590, VR 618 - TODO
+		const BGSMod::Attachment::Mod*      nullMod;                             // 598, VR 620
+		Scaleform::GFx::Value               requirementsList;                    // 5A0, VR 628
+		Scaleform::GFx::Value               itemSelectList;                      // 5C0, VR 648
+		const BGSKeyword*                   keyword;                             // 5E0, VR 668
+		bool                                queueChangeCameraPosition;           // 5E8, VR 670
+		bool                                returnToInspect;                     // 5E9, VR 671
+		bool                                highlightStoredItem;                 // 5EA, VR 672
+		bool                                textEntry;                           // 5EB, VR 673
+		bool                                virtualKeyboardPendingEvt;           // 5EC, VR 674
+		bool                                inspectMode;                         // 5ED, VR 675
+		bool                                inspectingSingleItem;                // 5EE, VR 676
+		bool                                inspectingFeaturedItem;              // 5EF, VR 677
+		bool                                showFeaturedItemMessage;             // 5F0, VR 678
+		char                                renameItemTo[260];                   // 5F1, VR 679
+		char                                renameItemCancelState[260];          // 6F5, VR 77D
+		BSTSmartPointer<BSInputEnableLayer> inputLayer;                          // 800, VR 888
 	};
-#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
-	// VR layout not mapped beyond Inventory3DManager: Fallout4VR.exe allocates 0x890 (0xB520C7).
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(ExamineMenu, queuedSoundArray) == 0x600);
+	static_assert(offsetof(ExamineMenu, inputLayer) == 0x888);
+	static_assert(sizeof(ExamineMenu) == 0x890);
 #else
 	static_assert(sizeof(ExamineMenu) == 0x810);
 #endif
@@ -2248,6 +2434,9 @@ namespace RE
 		bool                  crimeDetected;            // 1B5
 		bool                  VATSWasEnabled;           // 1B6
 		bool                  VATSDepthTestMask;        // 1B7
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint32_t unk1B8;  // VR 1B8
+#endif
 	};
 	static_assert(sizeof(LockpickingMenu) == 0x1C0);
 
@@ -2429,10 +2618,22 @@ namespace RE
 
 		// members
 		BSTArray<BSSoundHandle> registeredSounds;  // 0E8
-		bool                    useOwnCursor;      // 100
-		bool                    isMinigame;        // 101
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint32_t unk100;  // VR 100
+		std::uint32_t unk104;  // VR 104
+		std::uint32_t unk108;  // VR 108
+		std::uint32_t unk10C;  // VR 10C
+		std::uint32_t unk110;  // VR 110
+#endif
+		bool useOwnCursor;  // 100, VR 114
+		bool isMinigame;    // 101, VR 115
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(HolotapeMenu, useOwnCursor) == 0x114);
+	static_assert(sizeof(HolotapeMenu) == 0x118);
+#else
 	static_assert(sizeof(HolotapeMenu) == 0x108);
+#endif
 
 	class __declspec(novtable) PipboyHolotapeMenu :
 		public HolotapeMenu  // 00
@@ -2448,9 +2649,16 @@ namespace RE
 		virtual void ProcessCancel() override;  // 14
 
 		// members
-		bool wasPipboyActive;  // 108
+		bool wasPipboyActive;  // 108, VR 118
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool unk119;  // VR 119
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(PipboyHolotapeMenu) == 0x120);
+#else
 	static_assert(sizeof(PipboyHolotapeMenu) == 0x110);
+#endif
 
 	class __declspec(novtable) TerminalHolotapeMenu :
 		public HolotapeMenu  // 00
@@ -2466,7 +2674,11 @@ namespace RE
 		virtual void ProcessCancel() override;                    // 14
 		virtual void ProcessChatterImpl(const Params&) override;  // 15
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(TerminalHolotapeMenu) == 0x118);
+#else
 	static_assert(sizeof(TerminalHolotapeMenu) == 0x108);
+#endif
 
 	class __declspec(novtable) PowerArmorModMenu :
 		public ExamineMenu
@@ -2506,11 +2718,11 @@ namespace RE
 		virtual void                 UpdateModChoiceList() override;                                                                                                              // 3F
 
 		// members
-		WorkbenchMenuBase::ModChoiceData repairData;                  // 810
-		bool                             queuePreviewedPieceAttatch;  // 848
+		WorkbenchMenuBase::ModChoiceData repairData;                  // 810, VR 890
+		bool                             queuePreviewedPieceAttatch;  // 848, VR 8C8
 	};
-#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
-	// VR layout not mapped beyond Inventory3DManager: Fallout4VR.exe allocates 0x8D0 (0xBB8D04).
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(PowerArmorModMenu) == 0x8D0);
 #else
 	static_assert(sizeof(PowerArmorModMenu) == 0x850);
 #endif
