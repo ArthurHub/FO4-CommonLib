@@ -354,6 +354,47 @@ namespace RE
 			return a_lhs == a_rhs;
 		}
 
+		// Adds to the list alone, which keeps a_extra. That must not be null: `new ExtraDataList()` for a plain item.
+		// a_flags are Stack::Flag's. TESObjectREFR::AddInventoryItem is the whole of adding an item.
+		void AddItem(TESBoundObject* a_object, std::uint32_t a_count, ExtraDataList* a_extra, std::uint16_t a_flags = 0)
+		{
+			using func_t = void (*)(BGSInventoryList*, TESBoundObject*, std::uint32_t, ExtraDataList*, std::uint16_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(98986, 2194160) };  // VR: tested
+			return func(this, a_object, a_count, a_extra, a_flags);
+		}
+
+		// Adds a copy of the stack, and gives the count of the stack it went to, before and after.
+		void AddItem(TESBoundObject* a_object, const BGSInventoryItem::Stack& a_stack, std::uint32_t* a_oldCount = nullptr, std::uint32_t* a_newCount = nullptr)
+		{
+			using func_t = void (*)(BGSInventoryList*, TESBoundObject*, const BGSInventoryItem::Stack&, std::uint32_t*, std::uint32_t*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(19103, 2194159) };  // VR: tested
+			return func(this, a_object, a_stack, a_oldCount, a_newCount);
+		}
+
+		// AddItem for a caller that holds rwLock for writing.
+		void AddItem_PostLock(TESBoundObject* a_object, const BGSInventoryItem::Stack& a_stack, std::uint32_t* a_oldCount = nullptr, std::uint32_t* a_newCount = nullptr)
+		{
+			using func_t = decltype(&BGSInventoryList::AddItem_PostLock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(564032, 2194191) };  // VR: tested
+			return func(this, a_object, a_stack, a_oldCount, a_newCount);
+		}
+
+		// Removes every item, equipped ones too, from the list alone.
+		void Clear()
+		{
+			using func_t = decltype(&BGSInventoryList::Clear);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1080446, 2194162) };  // VR: checked
+			return func(this);
+		}
+
+		// Marks a stack as equipped in the owner's slot of a_equipIndex. ActorEquipManager::EquipObject is what equips.
+		void EquipItem(TESBoundObject* a_object, std::uint32_t a_count, ExtraDataList* a_extra, BGSEquipIndex a_equipIndex, bool a_locked)
+		{
+			using func_t = decltype(&BGSInventoryList::EquipItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(348096, 2194166) };  // VR: checked
+			return func(this, a_object, a_count, a_extra, a_equipIndex, a_locked);
+		}
+
 		void FindAndWriteStackDataForItem(
 			TESBoundObject*                            a_object,
 			BGSInventoryItem::StackDataCompareFunctor& a_compareFunc,
@@ -364,6 +405,14 @@ namespace RE
 			using func_t = decltype(&BGSInventoryList::FindAndWriteStackDataForItem);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1354005, 2194179) };
 			return func(this, a_object, a_compareFunc, a_writeFunc, a_objCompFn, a_alwaysContinue);
+		}
+
+		// The object's index in data, -1 when the list has none.
+		[[nodiscard]] std::uint32_t FindItemIndex(const TESBoundObject* a_object) const
+		{
+			using func_t = decltype(&BGSInventoryList::FindItemIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(2111, 2194165) };  // VR: tested
+			return func(this, a_object);
 		}
 
 		// DOES NOT LOCK
@@ -381,6 +430,31 @@ namespace RE
 					}
 				}
 			}
+		}
+
+		// How many of the object the list has, over all its stacks.
+		[[nodiscard]] std::uint32_t GetCount(const TESBoundObject* a_object) const
+		{
+			using func_t = decltype(&BGSInventoryList::GetCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(894081, 2194163) };  // VR: tested
+			return func(this, a_object);
+		}
+
+		// How many of them a quest holds.
+		[[nodiscard]] std::uint32_t GetQuestItemCount(const TESBoundObject* a_object) const
+		{
+			using func_t = decltype(&BGSInventoryList::GetQuestItemCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(800903, 2194164) };  // VR: tested
+			return func(this, a_object);
+		}
+
+		// Takes a_count off a stack, and drops the item with its last stack. Returns how many it took. It doesn't lock the
+		// list: hold rwLock for writing.
+		std::uint32_t RemoveFromItem(TESBoundObject* a_object, std::uint32_t a_stackID, std::uint32_t a_count, bool a_manualMerge = false)
+		{
+			using func_t = decltype(&BGSInventoryList::RemoveFromItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(400062, 2194169, 0x1B4010) };  // VR: tested
+			return func(this, a_object, a_stackID, a_count, a_manualMerge);
 		}
 
 		void BuildFromContainer(const TESContainer* a_container)
@@ -842,6 +916,14 @@ namespace RE
 		}
 
 		[[nodiscard]] TESBoundObject* GetObjectReference() const noexcept { return data.objectReference; }
+
+		// An ID for ExtraDataList::SetUniqueID that no item of this inventory has.
+		[[nodiscard]] std::uint16_t GetNextUniqueID()
+		{
+			using func_t = decltype(&TESObjectREFR::GetNextUniqueID);
+			static REL::Relocation<func_t> func{ REL::VariantID(651603, 2200945, 0x3E3A10) };  // VR: tested
+			return func(this);
+		}
 
 		[[nodiscard]] TESForm* GetOwner()
 		{

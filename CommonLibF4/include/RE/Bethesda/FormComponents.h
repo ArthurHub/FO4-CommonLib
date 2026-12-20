@@ -76,6 +76,7 @@ namespace RE
 	class ActorValueInfo;
 	class ActorValueOwner;
 	class BGSDebris;
+	class BGSObjectInstance;
 	class BGSEquipSlot;
 	class BGSExplosion;
 	class BGSImpactDataSet;
@@ -837,6 +838,30 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BGSEquipType };
 		static constexpr auto VTABLE{ VTABLE::BGSEquipType };
+
+		// GetEquipSlot of any form, null for one that can't be equipped.
+		[[nodiscard]] static BGSEquipSlot* GetEquipSlotForForm(const TESForm* a_form, const TBO_InstanceData* a_data)
+		{
+			using func_t = decltype(&BGSEquipType::GetEquipSlotForForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(723322, 2192731) };  // VR: tested
+			return func(a_form, a_data);
+		}
+
+		// The slot an item takes for the bit a_index of BGSInventoryItem::Stack::Flag::kSlotMask.
+		[[nodiscard]] static BGSEquipSlot* GetEquipSlot(const BGSObjectInstance& a_item, std::uint32_t a_index)
+		{
+			using func_t = BGSEquipSlot* (*)(const BGSObjectInstance&, std::uint32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1068313, 2192733) };  // VR: tested
+			return func(a_item, a_index);
+		}
+
+		// The bit of kSlotMask for a slot of the item: the other way round.
+		[[nodiscard]] static std::uint32_t GetEquipSlotIndex(const BGSObjectInstance& a_item, const BGSEquipSlot* a_slot)
+		{
+			using func_t = decltype(&BGSEquipType::GetEquipSlotIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(536618, 2192734) };  // VR: tested
+			return func(a_item, a_slot);
+		}
 
 		// add
 		[[nodiscard]] virtual BGSEquipSlot* GetEquipSlot([[maybe_unused]] const TBO_InstanceData* a_data) const { return equipSlot; }  // 06
@@ -1772,6 +1797,14 @@ namespace RE
 			kShiftUp = 2,
 		};
 
+		// The bits of llFlags.
+		enum class Flag : std::uint8_t
+		{
+			kCalculateFromAllLevels = 1 << 0,
+			kCalculateForEachItemInCount = 1 << 1,
+			kUseAll = 1 << 2
+		};
+
 		// add
 		virtual std::uint8_t GetChanceNone();                                          // 07
 		virtual bool         GetMultCalc();                                            // 08
@@ -1784,6 +1817,15 @@ namespace RE
 			using func_t = decltype(&TESLeveledList::AddLeveledObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1163308, 2193258) };
 			return func(this, a_level, a_count, a_chanceNone, a_item, a_itemExtra);
+		}
+
+		// Adds an entry as Papyrus LeveledItem.AddForm does, which the save keeps. a_owner is the list's own form.
+		// RemoveAllScriptAddedLeveledObjects takes such entries away again.
+		void AddScriptAddedLeveledObject(TESForm* a_owner, std::uint16_t a_level, std::uint16_t a_count, TESForm* a_item)
+		{
+			using func_t = decltype(&TESLeveledList::AddScriptAddedLeveledObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(860553, 2193269) };  // VR: checked
+			return func(this, a_owner, a_level, a_count, a_item);
 		}
 
 		void CalculateCurrentFormList(
@@ -1829,7 +1871,7 @@ namespace RE
 		std::uint8_t                                                    scriptListCount;   // 28
 		std::uint8_t                                                    baseListCount;     // 29
 		std::uint8_t                                                    chanceNone;        // 2A
-		std::int8_t                                                     llFlags;           // 2B
+		std::int8_t                                                     llFlags;           // 2B - Flag
 		std::int8_t                                                     maxUseAllCount;    // 2C
 	};
 	static_assert(sizeof(TESLeveledList) == 0x30);

@@ -280,6 +280,28 @@ namespace RE
 	};
 	static_assert(sizeof(HUDModeEvent) == 0x08);
 
+	// The categories of a menu's item list, as PipboyInventoryUtils::GetFilterFlag gives them.
+	enum class ITEM_CHANGE_FILTER : std::uint32_t
+	{
+		kNone = 0,
+		kFavorites = 1 << 0,
+		kWeapons = 1 << 1,
+		kApparel = 1 << 2,
+		kAid = 1 << 3,
+		kScrolls = 1 << 4,
+		kFood = 1 << 5,
+		kIngredients = 1 << 6,
+		kBooks = 1 << 7,
+		kKeys = 1 << 8,
+		kMisc = 1 << 9,
+		kJunk = 1 << 10,
+		kMods = 1 << 11,
+		kAmmo = 1 << 12,
+		kHolotapes = 1 << 13,
+		kTotal = 14,  // how many there are
+		kAll = (1 << 14) - 1
+	};
+
 	struct InventoryItemDisplayData
 	{
 	public:
@@ -305,8 +327,8 @@ namespace RE
 		// members
 		BSFixedStringCS itemName;                           // 00
 		std::uint32_t   itemCount{ 0 };                     // 08
-		std::uint32_t   equipState{ 0 };                    // 0C
-		std::uint32_t   filterFlag{ 0 };                    // 10
+		std::uint32_t   equipState{ 0 };                    // 0C - EQUIP_TYPE
+		std::uint32_t   filterFlag{ 0 };                    // 10 - ITEM_CHANGE_FILTER
 		bool            isLegendary{ false };               // 14
 		bool            isFavorite{ false };                // 15
 		bool            isTaggedForSearch{ false };         // 16
@@ -641,6 +663,14 @@ namespace RE
 			using func_t = decltype(&TESContainerChangedEvent::GetEventSource);
 			static REL::Relocation<func_t> func{ REL::RelocationID(242538, 2201832) };
 			return func();
+		}
+
+		// Sends the event to every sink, for a mod that moves items past the engine's own calls.
+		static void Send(TESFormID a_oldContainer, TESFormID a_newContainer, TESFormID a_baseObject, std::int32_t a_count, TESFormID a_reference, std::uint16_t a_uniqueID)
+		{
+			using func_t = decltype(&TESContainerChangedEvent::Send);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1111666, 2201594) };  // VR: checked
+			return func(a_oldContainer, a_newContainer, a_baseObject, a_count, a_reference, a_uniqueID);
 		}
 
 		// members

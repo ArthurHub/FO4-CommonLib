@@ -80,6 +80,90 @@ namespace RE
 		};
 		static_assert(sizeof(CheckStackIDFunctor) == 0x10);
 
+		// Matches the stack with this very extra data list.
+		class __declspec(novtable) CheckExtraDataFunctor :
+			public StackDataCompareFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSInventoryItem__CheckExtraDataFunctor };
+			static constexpr auto VTABLE{ VTABLE::BGSInventoryItem__CheckExtraDataFunctor };
+
+			explicit CheckExtraDataFunctor(const ExtraDataList* a_extra) :
+				extra(a_extra)
+			{
+				stl::emplace_vtable(this);
+			}
+
+			// override (StackDataCompareFunctor)
+			bool CompareData(const BGSInventoryItem::Stack&) override;  // 00
+
+			// members
+			const ExtraDataList* extra;  // 08
+		};
+		static_assert(sizeof(CheckExtraDataFunctor) == 0x10);
+
+		// Matches an equipped stack.
+		class __declspec(novtable) FindEquippedStackFunctor :
+			public StackDataCompareFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSInventoryItem__FindEquippedStackFunctor };
+			static constexpr auto VTABLE{ VTABLE::BGSInventoryItem__FindEquippedStackFunctor };
+
+			FindEquippedStackFunctor()
+			{
+				stl::emplace_vtable(this);
+			}
+
+			// override (StackDataCompareFunctor)
+			bool CompareData(const BGSInventoryItem::Stack&) override;  // 00
+		};
+		static_assert(sizeof(FindEquippedStackFunctor) == 0x8);
+
+		// Matches a stack that has extra data of a type. Every stack must have a list.
+		class __declspec(novtable) HasExtraDataFunctor :
+			public StackDataCompareFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSInventoryItem__HasExtraDataFunctor };
+			static constexpr auto VTABLE{ VTABLE::BGSInventoryItem__HasExtraDataFunctor };
+
+			explicit HasExtraDataFunctor(EXTRA_DATA_TYPE a_type) :
+				type(a_type)
+			{
+				stl::emplace_vtable(this);
+			}
+
+			// override (StackDataCompareFunctor)
+			bool CompareData(const BGSInventoryItem::Stack&) override;  // 00
+
+			// members
+			REX::EnumSet<EXTRA_DATA_TYPE, std::uint8_t> type;  // 08
+		};
+		static_assert(sizeof(HasExtraDataFunctor) == 0x10);
+
+		// Matches another stack that a menu shows as one with this one.
+		class __declspec(novtable) IsUIEquivalentStackFunctor :
+			public StackDataCompareFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSInventoryItem__IsUIEquivalentStackFunctor };
+			static constexpr auto VTABLE{ VTABLE::BGSInventoryItem__IsUIEquivalentStackFunctor };
+
+			explicit IsUIEquivalentStackFunctor(Stack* a_stack) :
+				stack(a_stack)
+			{
+				stl::emplace_vtable(this);
+			}
+
+			// override (StackDataCompareFunctor)
+			bool CompareData(const BGSInventoryItem::Stack&) override;  // 00
+
+			// members
+			BSTSmartPointer<Stack> stack;  // 08
+		};
+		static_assert(sizeof(IsUIEquivalentStackFunctor) == 0x10);
+
 		class __declspec(novtable) alignas(0x08) StackDataWriteFunctor
 		{
 		public:
@@ -151,6 +235,92 @@ namespace RE
 		};
 		static_assert(sizeof(WriteTextExtra) == 0x18);
 
+		// Clears the flags of the equip slots and the lock, without unequipping.
+		class __declspec(novtable) ClearEquipFlagsFunctor :
+			public StackDataWriteFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSInventoryItem__ClearEquipFlagsFunctor };
+			static constexpr auto VTABLE{ VTABLE::BGSInventoryItem__ClearEquipFlagsFunctor };
+
+			ClearEquipFlagsFunctor()
+			{
+				stl::emplace_vtable(this);
+			}
+
+			// override (StackDataWriteFunctor)
+			void WriteDataImpl(TESBoundObject&, BGSInventoryItem::Stack&) override;  // 00
+		};
+		static_assert(sizeof(ClearEquipFlagsFunctor) == 0x10);
+
+		// Adds to a stack's count, which stops at 0.
+		class __declspec(novtable) ModCountFunctor :
+			public StackDataWriteFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSInventoryItem__ModCountFunctor };
+			static constexpr auto VTABLE{ VTABLE::BGSInventoryItem__ModCountFunctor };
+
+			explicit ModCountFunctor(std::int32_t a_count) :
+				count(a_count)
+			{
+				stl::emplace_vtable(this);
+			}
+
+			// override (StackDataWriteFunctor)
+			void WriteDataImpl(TESBoundObject&, BGSInventoryItem::Stack&) override;  // 00
+
+			// members
+			std::int32_t count;  // 10 - after a write, what is left to take where the stack had too few
+		};
+		static_assert(sizeof(ModCountFunctor) == 0x18);
+
+		// Sets or clears a flag of Stack::Flag, named by its bit's number: 3 for kEquipStateLocked.
+		class __declspec(novtable) SetFlagFunctor :
+			public StackDataWriteFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSInventoryItem__SetFlagFunctor };
+			static constexpr auto VTABLE{ VTABLE::BGSInventoryItem__SetFlagFunctor };
+
+			SetFlagFunctor(std::uint32_t a_flagIndex, bool a_setFlag) :
+				flagIndex(a_flagIndex),
+				setFlag(a_setFlag)
+			{
+				stl::emplace_vtable(this);
+			}
+
+			// override (StackDataWriteFunctor)
+			void WriteDataImpl(TESBoundObject&, BGSInventoryItem::Stack&) override;  // 00
+
+			// members
+			std::uint32_t flagIndex;  // 10
+			bool          setFlag;    // 14
+		};
+		static_assert(sizeof(SetFlagFunctor) == 0x18);
+
+		// Sets a stack's health, as ExtraDataList::SetHealthPercent does.
+		class __declspec(novtable) SetHealthFunctor :
+			public StackDataWriteFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSInventoryItem__SetHealthFunctor };
+			static constexpr auto VTABLE{ VTABLE::BGSInventoryItem__SetHealthFunctor };
+
+			explicit SetHealthFunctor(float a_health) :
+				health(a_health)
+			{
+				stl::emplace_vtable(this);
+			}
+
+			// override (StackDataWriteFunctor)
+			void WriteDataImpl(TESBoundObject&, BGSInventoryItem::Stack&) override;  // 00
+
+			// members
+			float health;  // 10
+		};
+		static_assert(sizeof(SetHealthFunctor) == 0x18);
+
 		bool FindAndWriteStackData(StackDataCompareFunctor& a_compareFunc, StackDataWriteFunctor& a_writeFunc, bool a_manualMerge, const ObjectRefHandle& a_owner)
 		{
 			using func_t = decltype(&BGSInventoryItem::FindAndWriteStackData);
@@ -175,8 +345,32 @@ namespace RE
 
 		[[nodiscard]] const char* GetDisplayFullName(std::uint32_t a_stackID)
 		{
-			using func_t = decltype(&BGSInventoryItem::GetDisplayFullName);
+			using func_t = const char* (*)(BGSInventoryItem*, std::uint32_t);
 			static REL::Relocation<func_t> func{ REL::RelocationID(277641, 2194079) };
+			return func(this, a_stackID);
+		}
+
+		// The item's name with this extra data, its object's where the extra data names none.
+		[[nodiscard]] const char* GetDisplayFullName(const ExtraDataList& a_extra) const
+		{
+			using func_t = const char* (*)(const BGSInventoryItem*, const ExtraDataList&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(623232, 2194080) };  // VR: tested
+			return func(this, a_extra);
+		}
+
+		// The index of the equipped stack, -1 for none.
+		[[nodiscard]] std::uint32_t GetEquippedStackID() const
+		{
+			using func_t = decltype(&BGSInventoryItem::GetEquippedStackID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(886081, 2194089) };  // VR: tested
+			return func(this);
+		}
+
+		// The stack's own list, null past the last stack.
+		[[nodiscard]] ExtraDataList* GetExtraDataAt(std::uint32_t a_stackID) const
+		{
+			using func_t = decltype(&BGSInventoryItem::GetExtraDataAt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(340277, 2194092) };  // VR: tested
 			return func(this, a_stackID);
 		}
 
@@ -194,11 +388,26 @@ namespace RE
 			return func(this, a_stackID, a_scale);
 		}
 
-		bool GetStackCount()
+		// The weight of all its stacks.
+		[[nodiscard]] float GetTotalWeight() const
+		{
+			using func_t = decltype(&BGSInventoryItem::GetTotalWeight);
+			static REL::Relocation<func_t> func{ REL::VariantID(571297, 2194074, 0x1AE300) };  // VR: tested
+			return func(this);
+		}
+
+		std::uint32_t GetStackCount()
 		{
 			using func_t = decltype(&BGSInventoryItem::GetStackCount);
 			static REL::Relocation<func_t> func{ REL::RelocationID(82050, 2194107) };
 			return func(this);
+		}
+
+		[[nodiscard]] bool IsEquipped(std::uint32_t a_stackID) const
+		{
+			using func_t = decltype(&BGSInventoryItem::IsEquipped);
+			static REL::Relocation<func_t> func{ REL::RelocationID(806787, 2194086) };  // VR: tested
+			return func(this, a_stackID);
 		}
 
 		bool IsQuestObject(std::int32_t a_stackIterations)
@@ -208,11 +417,38 @@ namespace RE
 			return func(this, a_stackIterations);
 		}
 
+		// Joins the stacks that a menu shows as one, and drops the empty ones.
+		void MergeStacks()
+		{
+			using func_t = decltype(&BGSInventoryItem::MergeStacks);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1132179, 2194109) };  // VR: tested
+			return func(this);
+		}
+
+		// Lets a_writeFunc write to a stack of the item, or to one copy it splits off it where the functor says so.
+		void WriteStackData(BSTSmartPointer<Stack> a_stack, StackDataWriteFunctor& a_writeFunc)
+		{
+			using func_t = decltype(&BGSInventoryItem::WriteStackData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(224388, 2194126) };  // VR: checked
+			return func(this, a_stack, a_writeFunc);
+		}
+
 		// members
 		TESBoundObject*        object;     // 00
 		BSTSmartPointer<Stack> stackData;  // 08
 	};
 	static_assert(sizeof(BGSInventoryItem) == 0x10);
+
+	namespace BGSInventoryItemUtils
+	{
+		// What one of the object is worth with this extra data.
+		[[nodiscard]] inline std::int32_t GetInventoryValue(const TESBoundObject* a_object, const ExtraDataList& a_extra)
+		{
+			using func_t = decltype(&GetInventoryValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(23543, 2194127) };  // VR: tested
+			return func(a_object, a_extra);
+		}
+	}
 
 	class __declspec(novtable) ApplyChangesFunctor :
 		public BGSInventoryItem::StackDataWriteFunctor  // 00

@@ -40,7 +40,17 @@
 namespace RE
 {
 	enum class ContainerMenuMode;
-	enum class EQUIP_TYPE;
+
+	// How a menu's list marks an item.
+	enum class EQUIP_TYPE
+	{
+		kNone = 0,
+		kEquipped = 1,
+		kLeftHandEquip = 2,
+		kRightHandEquip = 3,
+		kBothHandEquip = 4,
+		kWillEquipAgain = 5  // armor with BGSInventoryItem::Stack::Flag::kInvShouldEquip
+	};
 
 	namespace Workshop
 	{

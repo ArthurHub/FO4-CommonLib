@@ -12,6 +12,7 @@
 #include "RE/Bethesda/FormComponents.h"
 #include "RE/Bethesda/TESCondition.h"
 #include "RE/Bethesda/TESForms.h"
+#include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
@@ -219,6 +220,14 @@ namespace RE
 			TESObjectARMA* armorAddon;  // 08
 		};
 		static_assert(sizeof(ArmorAddon) == 0x10);
+
+		// Whether the armor covers the body part of a limb's condition. With a_only, whether it covers no other too.
+		[[nodiscard]] bool Protects(const ActorValueInfo* a_condition, bool a_only)
+		{
+			using func_t = decltype(&TESObjectARMO::Protects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1028523, 2198535) };  // VR: tested
+			return func(this, a_condition, a_only);
+		}
 
 		// members
 		InstanceData         armorData;      // 250
@@ -666,6 +675,38 @@ namespace RE
 		};
 		static_assert(sizeof(Data) == 0x138);
 
+		static void EjectShellCasing(TESObjectREFR& a_shooter, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&TESObjectWEAP::EjectShellCasing);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1578899, 2198917) };  // VR: checked
+			return func(a_shooter, a_weapon, a_equipIndex);
+		}
+
+		// Fires the weapon from a shooter that has 3D. Null ammo takes the shooter's current ammo.
+		static void Fire(const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, TESObjectREFR* a_shooter, BGSEquipIndex a_equipIndex, TESAmmo* a_ammo, AlchemyItem* a_poison)
+		{
+			using func_t = decltype(&TESObjectWEAP::Fire);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1056037, 2198960) };  // VR: checked
+			return func(a_weapon, a_shooter, a_equipIndex, a_ammo, a_poison);
+		}
+
+		// The node shots leave from, in a_attached3D or, where that is null, in the weapon's 3D. With a_useRoot, that root itself
+		// for a grenade or a mine.
+		[[nodiscard]] NiAVObject* GetFireNode(NiAVObject* a_weapon3D, NiAVObject* a_attached3D, bool a_useRoot)
+		{
+			using func_t = decltype(&TESObjectWEAP::GetFireNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(154322, 2198953) };  // VR: checked
+			return func(this, a_weapon3D, a_attached3D, a_useRoot);
+		}
+
+		// The zoom data's field of view multiplier, the base weapon's where the instance data is null or has none.
+		[[nodiscard]] float GetIronSightFOV(const InstanceData* a_instanceData) const
+		{
+			using func_t = decltype(&TESObjectWEAP::GetIronSightFOV);
+			static REL::Relocation<func_t> func{ REL::RelocationID(848088, 2198936) };  // VR: tested
+			return func(this, a_instanceData);
+		}
+
 		[[nodiscard]] MELEE_ATTACK_SPEED GetMeleeAttackSpeed()
 		{
 			using func_t = decltype(&TESObjectWEAP::GetMeleeAttackSpeed);
@@ -678,6 +719,14 @@ namespace RE
 			using func_t = decltype(&TESObjectWEAP::GetMeleeAttackSpeedLabel);
 			static REL::Relocation<func_t> func{ REL::RelocationID(178784, 2198959) };
 			return func(a_speed);
+		}
+
+		// What the weapon fires: the projectile its ranged data overrides, else the ammo's. Either argument may be null.
+		[[nodiscard]] BGSProjectile* GetProjectile(const TESAmmo* a_ammo, const InstanceData* a_instanceData) const
+		{
+			using func_t = decltype(&TESObjectWEAP::GetProjectile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1379893, 2198934) };  // VR: tested
+			return func(this, a_ammo, a_instanceData);
 		}
 
 		float GetShotsPerSecond(InstanceData* a_instanceData)

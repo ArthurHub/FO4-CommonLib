@@ -73,6 +73,8 @@ namespace RE::VRHookSites
 		inline constexpr std::uint8_t PLAYER_UPDATE_VCALL_458[]{ 0xFF, 0x90, 0x58, 0x04, 0x00, 0x00 };
 		inline constexpr std::uint8_t PRIMARY_WAND_MESH[]{ 'D', 'a', 't', 'a', '\\', 'M', 'e', 's', 'h', 'e', 's', '\\', 'w', 'o', 'r', 'l', 'd', '_', 'p', 'r', 'i', 'm', 'a', 'r', 'y', 'W', 'a', 'n', 'd', '.', 'n', 'i', 'f', 0 };
 		inline constexpr std::uint8_t HANDLE_ENTRY_POINT_START[]{ 0x48, 0x8B, 0xC4, 0x48, 0x89, 0x50, 0x10, 0x4C, 0x89, 0x40, 0x18, 0x4C, 0x89, 0x48, 0x20 };
+		inline constexpr std::uint8_t EQUIP_ITEM_GET_SLOT[]{ 0x49, 0x8B, 0x06, 0x48, 0x8B, 0xD3, 0x49, 0x8B, 0xCE, 0xFF, 0x50, 0x38 };
+		inline constexpr std::uint8_t PLAYER_WEAPON_ALPHA[]{ 0x0F, 0x2E, 0xB7, 0x10, 0x09, 0x00, 0x00, 0x0F, 0x84, 0x7D, 0x00, 0x00, 0x00 };
 	}
 
 	// Main loop, Main::OnIdle and the update it runs. VR: checked, unless marked.
@@ -119,6 +121,26 @@ namespace RE::VRHookSites
 	// The call of Actor::GetItemSound for the player's pickup and putdown sound: null plays nothing.  // VR: checked
 	inline constexpr CallSite PlayerItemSound{ 0xF2073A, 0xDC13D0 };
 
+	// Equipping; ROCK redirects these for a weapon in each hand.  // VR: checked
+
+	// ActorEquipManager::ToggleEquipItem's BGSEquipType::GetEquipSlotForForm, and its test whether the equip waits for the
+	// animation.
+	inline constexpr CallSite ToggleEquipItemGetSlot{ 0xE70A37, 0x146260 };
+	inline constexpr CallSite ToggleEquipItemQueues{ 0xE70A79, 0xDF5050 };
+	// ActorEquipManager::RestoreLastOneHandItem, at the end of each Equip and Unequip.
+	inline constexpr CallSite EquipSpellRestoreOneHand{ 0xE72CE9, 0xE714A0 };
+	inline constexpr CallSite EquipItemRestoreOneHand{ 0xE732AA, 0xE714A0 };
+	inline constexpr CallSite UnequipSpellRestoreOneHand{ 0xE7453D, 0xE714A0 };
+	inline constexpr CallSite UnequipItemRestoreOneHand{ 0xE7486D, 0xE714A0 };
+	// BGSEquipType::GetEquipSlot for one bit of a stack being unequipped.
+	inline constexpr CallSite UnequipStackGetSlot{ 0xE202ED, 0x1462E0 };
+	// The search for the worn copy's extra data as an equipped item's model is put together.
+	inline constexpr CallSite EquippedModelFindExtra{ 0x1CCFB8, 0x1CE8A0 };
+	// The player's recoil in TESObjectWEAP::Fire.
+	inline constexpr CallSite WeaponFireRecoil{ 0x333E26, 0xEF96B0 };
+	// The inventory's 3D preview drawing its composite. Inventory 3D Fix redirects it.
+	inline constexpr CallSite Inventory3DComposite{ 0xB03497, 0x27B08C0 };
+
 	// Rendering.  // VR: tested
 
 	// The scene depth-stencil is bound while this commits the graphics state.
@@ -141,6 +163,12 @@ namespace RE::VRHookSites
 	inline constexpr PatchSite PlayerUpdateVirtualCall458{ 0xF1004C, detail::PLAYER_UPDATE_VCALL_458 };
 	// The primary wand's mesh path, a string the game loads it from.  // VR: tested
 	inline constexpr PatchSite PrimaryWandMeshPath{ 0x2D686D8, detail::PRIMARY_WAND_MESH };
+	// ActorEquipManager's Equip asking the item for its slot (mov rax, [r14]; mov rdx, rbx; mov rcx, r14; call [rax+38h]).
+	// ROCK puts its own choice of hand there.  // VR: checked
+	inline constexpr PatchSite EquipItemGetSlot{ 0xE72E19, detail::EQUIP_ITEM_GET_SLOT };
+	// The player update's test whether the weapon's alpha changed (ucomiss xmm6, [rdi+910h]; je). ROCK keeps the alpha at 1
+	// there.  // VR: checked
+	inline constexpr PatchSite PlayerWeaponAlpha{ 0xEF7EAA, detail::PLAYER_WEAPON_ALPHA };
 	// The start of BGSEntryPoint::HandleEntryPoint, its first 4 instructions (mov rax, rsp, then rdx, r8 and r9 stored
 	// to the shadow space): none is rip-relative, so a detour's thunk runs them as copied and a 5-byte branch fits
 	// over them. 16 int3 bytes come before it (0x54B7D0), room for a hot patch's long jump at the start minus 5, which a

@@ -3282,8 +3282,24 @@ namespace RE
 		};
 		static_assert(sizeof(ConstructibleObjectData) == 0x4);
 
+		// The first recipe that makes the form, or a form list that has it; null for none.
+		[[nodiscard]] static BGSConstructibleObject* FindRecipeForCreatedForm(const TESForm* a_form)
+		{
+			using func_t = decltype(&BGSConstructibleObject::FindRecipeForCreatedForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1036659, 2197324) };  // VR: tested
+			return func(a_form);
+		}
+
 		[[nodiscard]] TESForm*      GetCreatedItem() const noexcept { return createdItem; }
 		[[nodiscard]] std::uint16_t GetWorkshopPriority() const noexcept { return data.workshopPriority; }
+
+		// Whether the recipe's conditions hold for the player, as they do where it has none.
+		[[nodiscard]] bool PlayerPassesConditions()
+		{
+			using func_t = decltype(&BGSConstructibleObject::PlayerPassesConditions);
+			static REL::Relocation<func_t> func{ REL::VariantID(293575, 2197318, 0x2CDE60) };  // VR: tested
+			return func(this);
+		}
 
 		// members
 		BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* requiredItems;   // 50

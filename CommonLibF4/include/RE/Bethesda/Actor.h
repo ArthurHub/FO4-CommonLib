@@ -350,6 +350,33 @@ namespace RE
 	};
 	static_assert(sizeof(EquippedWeaponData) == 0xA8);
 
+	// What ActorEquipManager's EquipObject and UnequipObject make of their arguments.
+	struct ObjectEquipParams
+	{
+	public:
+		// members
+		std::uint32_t       stackID{ static_cast<std::uint32_t>(-1) };  // 00 - -1 for any
+		std::uint32_t       number{ 1 };                                // 04
+		const BGSEquipSlot* equipSlot{ nullptr };                       // 08
+		const BGSEquipSlot* slotBeingReplaced{ nullptr };               // 10
+		bool                queueEquip{ false };                        // 18
+		bool                forceEquip{ false };                        // 19 - passes over kEquipStateLocked
+		bool                playEquipSounds{ true };                    // 1A
+		bool                applyNow{ false };                          // 1B
+		bool                locked{ false };                            // 1C
+		bool                extraWasDeleted{ false };                   // 1D - set by the engine
+	};
+	static_assert(sizeof(ObjectEquipParams) == 0x20);
+
+	// What unequips every copy of an item from an actor. It has no vtable.
+	struct UnequipObjectFunctor
+	{
+	public:
+		// members
+		Actor* actor;  // 00
+	};
+	static_assert(sizeof(UnequipObjectFunctor) == 0x8);
+
 	class EquippedItem
 	{
 	public:
@@ -1366,6 +1393,22 @@ namespace RE
 			return (delta - pi) * (180.0f / pi);
 		}
 
+		// What the actor's process has equipped there, of any kind; its object is null for nothing.
+		[[nodiscard]] BGSObjectInstance GetEquippedItem(BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&Actor::GetEquippedItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1318331, 2231089) };  // VR: tested
+			return func(this, a_equipIndex);
+		}
+
+		// The health of the weapon equipped there, 0 to 1 and 1 for one that has none; 0 without a weapon.
+		[[nodiscard]] float GetEquippedItemHealth(BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&Actor::GetEquippedItemHealth);
+			static REL::Relocation<func_t> func{ REL::RelocationID(783643, 2231099) };  // VR: tested
+			return func(this, a_equipIndex);
+		}
+
 		// The actor's rank in a faction, -1 for not a member: its own faction changes (ExtraFactionChanges) where they
 		// name the faction, else its base record's. a_isPlayer is passed on to the base record's read.
 		[[nodiscard]] std::int32_t GetFactionRank(TESFaction* a_faction, bool a_isPlayer)
@@ -1545,6 +1588,15 @@ namespace RE
 			return func(this, a_deltaTime, a_deltaPos, a_defer);
 		}
 
+		// Stops the attack of the weapon equipped there, or of all weapons for an index of -1.
+		// The address database calls it StopAttack.
+		void OnMagazineEmpty(BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&Actor::OnMagazineEmpty);
+			static REL::Relocation<func_t> func{ REL::RelocationID(763822, 2231137) };  // VR: checked
+			return func(this, a_equipIndex);
+		}
+
 		bool PerformAction(BGSAction* a_action, TESObjectREFR* a_target)
 		{
 			using func_t = decltype(&Actor::PerformAction);
@@ -1573,6 +1625,14 @@ namespace RE
 			using func_t = decltype(&Actor::ReEquipAll);
 			static REL::Relocation<func_t> func{ REL::RelocationID(461874, 0) };  // VR: tested
 			return func(this);
+		}
+
+		// Has the process of a loaded actor rebuild its model: RESET_3D_FLAGS kModel and kInitDefault, and kDontAddOutfit if asked.
+		void RedressIfNeeded(bool a_dontAddOutfit)
+		{
+			using func_t = decltype(&Actor::RedressIfNeeded);
+			static REL::Relocation<func_t> func{ REL::RelocationID(323782, 2230394) };  // VR: tested
+			return func(this, a_dontAddOutfit);
 		}
 
 		void RemovePerk(BGSPerk* a_perk)
@@ -1713,6 +1773,14 @@ namespace RE
 			using func_t = decltype(&Actor::SwitchRace);
 			static REL::Relocation<func_t> func{ REL::RelocationID(982494, 0) };  // VR: checked
 			return func(this, a_race, a_player, a_unk);
+		}
+
+		// The part of unequipping that is the actor's own. ActorEquipManager::UnequipObject is the whole of it.
+		void UnequipObject(TESBoundObject* a_object, ObjectEquipParams& a_params)
+		{
+			using func_t = decltype(&Actor::UnequipObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1363509, 2230479) };  // VR: checked
+			return func(this, a_object, a_params);
 		}
 
 		void UpdateVoiceTimer(bool a_force)
@@ -1857,10 +1925,30 @@ namespace RE
 		public BSTEventSource<ActorEquipManagerEvent::Event>  // 08
 	{
 	public:
+		enum class CanEquipResult
+		{
+			kSuccess = 0,
+			kInvalidItem = 1,
+			kNoModEquip = 2,
+			kPAWhileNotInPA = 3,
+			kNonPAWhileInPA = 4,
+			kEquipStateLocked = 5,
+			kItemBroken = 6,
+			kNoEquipKeyword = 7
+		};
+
 		[[nodiscard]] static ActorEquipManager* GetSingleton()
 		{
 			static REL::Relocation<ActorEquipManager**> singleton{ REL::RelocationID(1174340, 2690994, 1174340, 4798287) };
 			return *singleton;
+		}
+
+		// Whether the actor may equip the stack of an inventory handle (BGSInventoryInterface), and what stops it.
+		[[nodiscard]] CanEquipResult CanEquip(Actor* a_actor, const std::uint32_t& a_handleID, std::uint32_t a_stackID)
+		{
+			using func_t = decltype(&ActorEquipManager::CanEquip);
+			static REL::Relocation<func_t> func{ REL::RelocationID(702912, 2231405) };  // VR: tested
+			return func(this, a_actor, a_handleID, a_stackID);
 		}
 
 		bool EquipObject(
@@ -1880,6 +1968,30 @@ namespace RE
 			return func(this, a_actor, a_object, a_stackID, a_number, a_slot, a_queueEquip, a_forceEquip, a_playSounds, a_applyNow, a_locked);
 		}
 
+		// Equips the item an equip pushed out of the slot, if the actor still has a free one.
+		void RestoreLastOneHandItem(Actor* a_actor, const BGSObjectInstance& a_item, const BGSEquipSlot* a_slot)
+		{
+			using func_t = decltype(&ActorEquipManager::RestoreLastOneHandItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(21714, 2231409) };  // VR: checked
+			return func(this, a_actor, a_item, a_slot);
+		}
+
+		// Equips, unequips or uses an item as choosing it in the Pip-Boy does, with the message of what stops it.
+		bool ToggleEquipItem(Actor* a_actor, const std::uint32_t& a_handleID, std::uint32_t a_stackID, const BGSEquipSlot* a_slot, bool a_allowUnequip, bool a_ignoreLock)
+		{
+			using func_t = decltype(&ActorEquipManager::ToggleEquipItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(332489, 2231402) };  // VR: checked
+			return func(this, a_actor, a_handleID, a_stackID, a_slot, a_allowUnequip, a_ignoreLock);
+		}
+
+		// UnequipObject of what an actor has equipped, a spell too.
+		void UnequipItem(Actor* a_actor, const EquippedItem& a_item, bool a_queueEquip)
+		{
+			using func_t = decltype(&ActorEquipManager::UnequipItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1316852, 2231399) };  // VR: tested
+			return func(this, a_actor, a_item, a_queueEquip);
+		}
+
 		bool UnequipObject(
 			Actor*                   a_actor,
 			const BGSObjectInstance* a_object,
@@ -1895,6 +2007,14 @@ namespace RE
 			using func_t = decltype(&ActorEquipManager::UnequipObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1292493, 2231395) };
 			return func(this, a_actor, a_object, a_number, a_slot, a_stackID, a_queueEquip, a_forceEquip, a_playSounds, a_applyNow, a_slotBeingReplaced);
+		}
+
+		// Uses an item that isn't worn, such as food; EquipObject calls it first. False when the item is none of those.
+		bool UseObject(Actor* a_actor, const BGSObjectInstanceT<TESBoundObject>& a_object, ObjectEquipParams& a_params)
+		{
+			using func_t = decltype(&ActorEquipManager::UseObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(301794, 2231408) };  // VR: checked
+			return func(this, a_actor, a_object, a_params);
 		}
 	};
 	static_assert(sizeof(ActorEquipManager) == 0x60);

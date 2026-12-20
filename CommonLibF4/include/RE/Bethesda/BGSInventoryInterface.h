@@ -4,6 +4,7 @@
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
+#include "RE/Bethesda/TESObjectREFRs.h"
 
 namespace RE
 {
@@ -60,10 +61,39 @@ namespace RE
 		};
 		static_assert(sizeof(Agent) == 0xC);
 
+		// A stack as the equip code reads it.
+		struct EquippedItemData
+		{
+		public:
+			// members
+			BGSObjectInstance item{ nullptr, nullptr };   // 00
+			std::uint32_t     count{ 0 };                 // 10
+			std::uint32_t     equipSlots{ 0 };            // 14 - the bits of Stack::Flag::kSlotMask
+			bool              equipStateLocked{ false };  // 18
+			bool              shouldEquip{ false };       // 19
+		};
+		static_assert(sizeof(EquippedItemData) == 0x20);
+
 		[[nodiscard]] static BGSInventoryInterface* GetSingleton()
 		{
 			static REL::Relocation<BGSInventoryInterface**> singleton{ REL::RelocationID(501899, 2689299, 501899, 4796586) };
 			return *singleton;
+		}
+
+		// BGSInventoryItem::MergeStacks of the handle's item. True when it has fewer stacks for it.
+		bool ForceMergeStacks(const std::uint32_t& a_handleID)
+		{
+			using func_t = decltype(&BGSInventoryInterface::ForceMergeStacks);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1356509, 2194032) };  // VR: checked
+			return func(this, a_handleID);
+		}
+
+		// Fills a_data from a stack, equipped or not; leaves it as it is for an unknown handle.
+		void GetEquippedItemData(const std::uint32_t& a_handleID, std::uint32_t a_stackID, EquippedItemData& a_data) const
+		{
+			using func_t = decltype(&BGSInventoryInterface::GetEquippedItemData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(786764, 2194025) };  // VR: tested
+			return func(this, a_handleID, a_stackID, a_data);
 		}
 
 		[[nodiscard]] const BGSInventoryItem* RequestInventoryItem(const std::uint32_t& a_handleID) const

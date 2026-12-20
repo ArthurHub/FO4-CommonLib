@@ -12,7 +12,9 @@
 
 namespace RE
 {
+	class AlchemyItem;
 	class BGSObjectInstanceExtra;
+	class BGSPrimitive;
 	class BSExtraData;
 	class ExtraAliasInstanceArray;
 	class ExtraCellWaterType;
@@ -579,6 +581,22 @@ namespace RE
 
 		void CreateBaseInstanceData(const TESBoundObject& a_object, BSTSmartPointer<TBO_InstanceData>& a_instanceData) const;
 
+		// The object mod of a form ID, as ObjectIndexData::objectID holds it; null for any other form.
+		[[nodiscard]] static BGSMod::Attachment::Mod* GetModFromID(std::uint32_t a_formID)
+		{
+			using func_t = decltype(&BGSObjectInstanceExtra::GetModFromID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(270045, 2189032) };  // VR: tested
+			return func(a_formID);
+		}
+
+		// The mods attached, disabled ones too. With a_ignoreCollections, those flagged as a mod collection don't count.
+		[[nodiscard]] std::uint32_t GetNumMods(bool a_ignoreCollections) const
+		{
+			using func_t = decltype(&BGSObjectInstanceExtra::GetNumMods);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1526690, 2189019) };  // VR: tested
+			return func(this, a_ignoreCollections);
+		}
+
 		[[nodiscard]] std::span<BGSMod::ObjectIndexData> GetIndexData() const noexcept;
 
 		std::uint32_t RemoveInvalidMods(const BGSAttachParentArray* a_baseObjectParents)
@@ -633,6 +651,20 @@ namespace RE
 	};
 	static_assert(sizeof(ExtraStartingWorldOrCell) == 0x20);
 
+	// The rounds loaded in a stack's weapon.
+	class __declspec(novtable) ExtraAmmo :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraAmmo };
+		static constexpr auto VTABLE{ VTABLE::ExtraAmmo };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAmmo };
+
+		// members
+		std::uint32_t count;  // 18
+	};
+	static_assert(sizeof(ExtraAmmo) == 0x20);
+
 	class __declspec(novtable) ExtraFavorite :
 		public BSExtraData  // 00
 	{
@@ -645,6 +677,62 @@ namespace RE
 		std::int8_t quickkeyIndex;  //18
 	};
 	static_assert(sizeof(ExtraFavorite) == 0x20);
+
+	// An item a leveled list gave.
+	class __declspec(novtable) ExtraLeveledItem :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraLeveledItem };
+		static constexpr auto VTABLE{ VTABLE::ExtraLeveledItem };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLevelItem };
+
+		explicit ExtraLeveledItem(TESFormID a_levItem) :
+			BSExtraData(TYPE),
+			levItem(a_levItem)
+		{
+			stl::emplace_vtable(this);
+		}
+
+		// members
+		TESFormID levItem;  // 18 - the leveled list's
+	};
+	static_assert(sizeof(ExtraLeveledItem) == 0x20);
+
+	// An item an actor has for its outfit.
+	class __declspec(novtable) ExtraOutfitItem :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraOutfitItem };
+		static constexpr auto VTABLE{ VTABLE::ExtraOutfitItem };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kOutfitItem };
+
+		explicit ExtraOutfitItem(TESFormID a_outfit) :
+			BSExtraData(TYPE),
+			outfit(a_outfit)
+		{
+			stl::emplace_vtable(this);
+		}
+
+		// members
+		TESFormID outfit;  // 18 - the outfit's
+	};
+	static_assert(sizeof(ExtraOutfitItem) == 0x20);
+
+	class __declspec(novtable) ExtraPoison :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPoison };
+		static constexpr auto VTABLE{ VTABLE::ExtraPoison };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPoison };
+
+		// members
+		std::uint32_t count;   // 18 - the doses left
+		AlchemyItem*  poison;  // 20
+	};
+	static_assert(sizeof(ExtraPoison) == 0x28);
 
 	struct BGSRefAliasInstanceData
 	{
@@ -1016,6 +1104,16 @@ namespace RE
 	public:
 		F4_HEAP_REDEFINE_NEW(ExtraDataList);
 
+		// Which extra data CompareList is to compare; ComparisonQualifiers has the engine's.
+		using ComparisonQualifier = bool (*)(const BSExtraData*);
+
+		// What a list is kept for, for the engine's removal of the extra data that has no place there.
+		enum class CLEAR_FOR
+		{
+			kContainer = 0,
+			kReference = 1
+		};
+
 		ExtraDataList() { ctor(); }
 
 		void AddExtra(BSExtraData* a_extra)
@@ -1024,11 +1122,36 @@ namespace RE
 			extraData.AddExtra(a_extra);
 		}
 
+		// True when the lists DIFFER in extra data the qualifier takes, false when they are equal. With the engine's own UI
+		// qualifier it compares as the menus stack items.
+		[[nodiscard]] bool CompareList(const ExtraDataList& a_other, ComparisonQualifier a_qualifier)
+		{
+			using func_t = decltype(&ExtraDataList::CompareList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(585876, 2190098) };  // VR: tested
+			return func(this, a_other, a_qualifier);
+		}
+
+		// Drops what can be copied of this list's extra data, then copies a_other's.
+		void CopyList(const ExtraDataList* a_other)
+		{
+			using func_t = decltype(&ExtraDataList::CopyList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(561304, 2190094) };  // VR: tested
+			return func(this, a_other);
+		}
+
 		stl::observer<TBO_InstanceData*> CreateInstanceData(TESBoundObject* a_object, bool a_generateName)
 		{
 			using func_t = decltype(&ExtraDataList::CreateInstanceData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1280130, 2190185) };
 			return func(this, a_object, a_generateName);
+		}
+
+		// ExtraAmmo's count, 0 without one.
+		[[nodiscard]] std::uint32_t GetAmmoCount()
+		{
+			using func_t = decltype(&ExtraDataList::GetAmmoCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(556390, 2190537) };  // VR: tested
+			return func(this);
 		}
 
 		[[nodiscard]] BSExtraData* GetByType(EXTRA_DATA_TYPE a_type) const noexcept
@@ -1043,11 +1166,43 @@ namespace RE
 			return static_cast<T*>(GetByType(T::TYPE));
 		}
 
+		// ExtraInstanceData's data, null without one.
+		[[nodiscard]] TBO_InstanceData* GetInstanceData()
+		{
+			using func_t = decltype(&ExtraDataList::GetInstanceData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1345655, 2190186) };  // VR: tested
+			return func(this);
+		}
+
 		[[nodiscard]] BGSMod::Attachment::Mod* GetLegendaryMod()
 		{
 			using func_t = decltype(&ExtraDataList::GetLegendaryMod);
 			static REL::Relocation<func_t> func{ REL::RelocationID(178075, 2190180) };
 			return func(this);
+		}
+
+		// Gives ExtraPowerArmor's frame; false, with an empty handle, without one.
+		bool GetPowerArmorHandle(ObjectRefHandle& a_frame)
+		{
+			using func_t = decltype(&ExtraDataList::GetPowerArmorHandle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(606934, 2190600) };  // VR: tested
+			return func(this, a_frame);
+		}
+
+		// The shape of a trigger or marker reference, null without one.
+		[[nodiscard]] BGSPrimitive* GetPrimitive()
+		{
+			using func_t = decltype(&ExtraDataList::GetPrimitive);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1271508, 2190427) };  // VR: tested
+			return func(this);
+		}
+
+		// Gives ExtraUniqueID's two IDs, 0 and 0 without one.
+		void GetUniqueID(std::uint16_t& a_uniqueID, std::uint32_t& a_baseID)
+		{
+			using func_t = decltype(&ExtraDataList::GetUniqueID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1430471, 2190548) };  // VR: tested
+			return func(this, a_uniqueID, a_baseID);
 		}
 
 		[[nodiscard]] bool HasType(EXTRA_DATA_TYPE a_type) const noexcept
@@ -1060,6 +1215,22 @@ namespace RE
 		[[nodiscard]] bool HasType() const noexcept
 		{
 			return HasType(T::TYPE);
+		}
+
+		// Whether its health is below full; false without any.
+		[[nodiscard]] bool IsDamaged()
+		{
+			using func_t = decltype(&ExtraDataList::IsDamaged);
+			static REL::Relocation<func_t> func{ REL::RelocationID(116730, 2190224) };  // VR: tested
+			return func(this);
+		}
+
+		// Whether its health is 0 or less; false without any.
+		[[nodiscard]] bool IsItemBroken()
+		{
+			using func_t = decltype(&ExtraDataList::IsItemBroken);
+			static REL::Relocation<func_t> func{ REL::RelocationID(382709, 2190223) };  // VR: tested
+			return func(this);
 		}
 
 		std::unique_ptr<BSExtraData> RemoveExtra(EXTRA_DATA_TYPE a_type)
@@ -1112,7 +1283,7 @@ namespace RE
 		void SetAmmoCount(std::uint32_t a_count)
 		{
 			using func_t = decltype(&ExtraDataList::SetAmmoCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(290026, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(290026, 2190538) };  // VR: checked
 			return func(this, a_count);
 		}
 
@@ -1133,15 +1304,31 @@ namespace RE
 		void SetMultiBoundRef(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&ExtraDataList::SetMultiBoundRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(840201, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(840201, 2190365) };  // VR: tested
 			return func(this, a_ref);
 		}
 
 		void SetPersistentCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&ExtraDataList::SetPersistentCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(335243, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(335243, 2190147) };  // VR: checked
 			return func(this, a_cell);
+		}
+
+		// Makes the item a favorite: a_quickKeyIndex is its slot in the favorites menu, -1 for none. -2 takes the mark off.
+		void SetFavorite(std::int8_t a_quickKeyIndex)
+		{
+			using func_t = decltype(&ExtraDataList::SetFavorite);
+			static REL::Relocation<func_t> func{ REL::RelocationID(534268, 2190188) };  // VR: tested
+			return func(this, a_quickKeyIndex);
+		}
+
+		// Sets ExtraUniqueID, or removes it for 0 and 0. TESObjectREFR::GetNextUniqueID gives a free one.
+		void SetUniqueID(std::uint16_t a_uniqueID, std::uint32_t a_baseID)
+		{
+			using func_t = decltype(&ExtraDataList::SetUniqueID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(459599, 2190549) };  // VR: tested
+			return func(this, a_uniqueID, a_baseID);
 		}
 
 		bool ClearFavorite()
@@ -1192,4 +1379,23 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(ExtraDataList) == 0x28);
+
+	// The engine's qualifiers for ExtraDataList::CompareList: the functions themselves, as CompareList knows the UI's by
+	// its address.
+	namespace ComparisonQualifiers
+	{
+		// What tells two stacks in a container apart: all but three types, the favorite mark among them.
+		[[nodiscard]] inline ExtraDataList::ComparisonQualifier GetContainerQualifier()
+		{
+			static REL::Relocation<ExtraDataList::ComparisonQualifier> func{ REL::VariantID(883895, 2190674, 0xA2F20) };  // VR: tested
+			return func.get();
+		}
+
+		// What tells two items apart in a menu's list.
+		[[nodiscard]] inline ExtraDataList::ComparisonQualifier GetUIQualifier()
+		{
+			static REL::Relocation<ExtraDataList::ComparisonQualifier> func{ REL::RelocationID(179412, 2190675) };  // VR: tested
+			return func.get();
+		}
+	}
 }

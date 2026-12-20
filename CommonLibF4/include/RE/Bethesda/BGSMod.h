@@ -43,6 +43,13 @@ namespace RE::BGSMod
 			kPair
 		};
 
+		// The blocks of a Container's buffer.
+		enum class BLOCKIDS : std::uint32_t
+		{
+			kOMOD = 0,  // Attachment::Instance
+			kPMOD = 1   // Property::Mod
+		};
+
 		class Mod  // id == 1
 		{
 		public:
@@ -116,6 +123,30 @@ namespace RE::BGSMod
 			std::uint32_t         propertyModCount;  // 14
 		};
 		static_assert(sizeof(Data) == 0x18);
+
+		// Frees the container's mods and leaves it empty.
+		void FreeBuffer()
+		{
+			using func_t = decltype(&Container::FreeBuffer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(752713, 2197550) };  // VR: tested
+			return func(this);
+		}
+
+		// Points a_data at the container's own mods, null and 0 for a kind it has none of, and returns it.
+		Data& GetData(Data& a_data) const
+		{
+			using func_t = decltype(&Container::GetData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(659507, 2189206) };  // VR: tested
+			return func(this, a_data);
+		}
+
+		// Copies a_data's mods, without the empty ones. It does nothing to a container that has mods: FreeBuffer first.
+		void Set(const Data& a_data)
+		{
+			using func_t = decltype(&Container::Set);
+			static REL::Relocation<func_t> func{ REL::RelocationID(33420, 2189188) };  // VR: tested
+			return func(this, a_data);
+		}
 	};
 	static_assert(sizeof(Container) == 0x10);
 
