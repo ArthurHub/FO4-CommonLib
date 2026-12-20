@@ -197,6 +197,15 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSOpenCloseForm };
 		static constexpr auto VTABLE{ VTABLE::BGSOpenCloseForm };
 
+		enum class OPEN_STATE : std::int32_t
+		{
+			kNone = 0,
+			kOpen = 1,
+			kOpening = 2,
+			kClosed = 3,
+			kClosing = 4
+		};
+
 		virtual ~BGSOpenCloseForm() = default;  // 00
 
 		// add
@@ -204,6 +213,62 @@ namespace RE
 		virtual void HandleCloseStart(TESObjectREFR*, TESObjectREFR*, bool) { return; }  // 02
 		virtual void HandleOpenFinish(TESObjectREFR*, TESObjectREFR*) { return; }        // 03
 		virtual void HandleCloseFinish(TESObjectREFR*, TESObjectREFR*) { return; }       // 04
+
+		// Has the reference close by itself after a while, as a door the player left open. It needs its 3D.
+		static void AutoCloseRef(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&BGSOpenCloseForm::AutoCloseRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(1175698, 2192797, 0x14A200) };  // VR: tested
+			return func(a_ref);
+		}
+
+		// kNone for what doesn't open.
+		[[nodiscard]] static OPEN_STATE GetOpenState(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&BGSOpenCloseForm::GetOpenState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1480253, 2192799) };  // VR: tested
+			return func(a_ref);
+		}
+
+		// Whether all the animations of its 3D are for opening and closing.
+		[[nodiscard]] static bool HasOnlyOpenCloseAnims(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&BGSOpenCloseForm::HasOnlyOpenCloseAnims);
+			static REL::Relocation<func_t> func{ REL::VariantID(45754, 2192796, 0x14A0F0) };  // VR: tested
+			return func(a_ref);
+		}
+
+		// Whether it opens or closes right now.
+		[[nodiscard]] static bool IsAnimating(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&BGSOpenCloseForm::IsAnimating);
+			static REL::Relocation<func_t> func{ REL::RelocationID(495235, 2192801) };  // VR: tested
+			return func(a_ref);
+		}
+
+		// Whether an animation event is one of opening or closing; a_open then gets which, and is left alone otherwise.
+		static bool IsOpenCloseEvent(const BSFixedString& a_event, bool& a_open)
+		{
+			using func_t = decltype(&BGSOpenCloseForm::IsOpenCloseEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1016560, 2192795) };  // VR: tested
+			return func(a_event, a_open);
+		}
+
+		// Whether the base form opens and closes: an activator, a container, a door and the like.
+		[[nodiscard]] static bool IsOpenCloseForm(TESForm* a_form)
+		{
+			using func_t = decltype(&BGSOpenCloseForm::IsOpenCloseForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(860629, 2192790) };  // VR: tested
+			return func(a_form);
+		}
+
+		// Opens or closes the reference, as Papyrus SetOpen; a_snap skips the animation. Whether it has an animation for it.
+		static bool SetOpenState(TESObjectREFR* a_ref, bool a_open, bool a_snap)
+		{
+			using func_t = decltype(&BGSOpenCloseForm::SetOpenState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(895942, 2192798) };  // VR: tested
+			return func(a_ref, a_open, a_snap);
+		}
 	};
 	static_assert(sizeof(BGSOpenCloseForm) == 0x8);
 
@@ -1824,7 +1889,7 @@ namespace RE
 		void AddScriptAddedLeveledObject(TESForm* a_owner, std::uint16_t a_level, std::uint16_t a_count, TESForm* a_item)
 		{
 			using func_t = decltype(&TESLeveledList::AddScriptAddedLeveledObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(860553, 2193269) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(860553, 2193269) };  // VR: tested
 			return func(this, a_owner, a_level, a_count, a_item);
 		}
 

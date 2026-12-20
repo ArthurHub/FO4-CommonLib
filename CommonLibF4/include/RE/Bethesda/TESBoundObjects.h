@@ -502,7 +502,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESObjectTREE };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kTREE };
 
-		enum class etTreeType;
+		enum class etTreeType
+		{
+			kShortAndThin = 0,
+			kShortAndThick = 1,
+			kTallAndThin = 2,
+			kTallAndThick = 3,
+
+			kTotal = 4
+		};
 
 		// members
 		OBJ_TREE                               data;      // 0D8

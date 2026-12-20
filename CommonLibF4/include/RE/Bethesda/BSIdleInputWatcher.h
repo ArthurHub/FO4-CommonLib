@@ -29,7 +29,7 @@ namespace RE
 
 		[[nodiscard]] static BSIdleInputWatcher* GetSingleton()
 		{
-			static REL::Relocation<BSIdleInputWatcher**> singleton{ REL::RelocationID(487306, 2693716, 487306, 4801008) };  // VR: checked
+			static REL::Relocation<BSIdleInputWatcher**> singleton{ REL::RelocationID(487306, 2693716, 487306, 4801008) };  // VR: tested
 			return *singleton;
 		}
 

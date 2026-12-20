@@ -351,6 +351,57 @@ namespace RE
 	};
 	static_assert(sizeof(ExtraReferenceHandles) == 0x20);
 
+	// The region whose weather an interior cell's sky shows
+	class __declspec(novtable) ExtraCellSkyRegion :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCellSkyRegion };
+		static constexpr auto VTABLE{ VTABLE::ExtraCellSkyRegion };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSkyRegion };
+
+		// members
+		TESRegion* skyRegion;  // 18
+	};
+	static_assert(sizeof(ExtraCellSkyRegion) == 0x20);
+
+	class __declspec(novtable) ExtraRadius :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRadius };
+		static constexpr auto VTABLE{ VTABLE::ExtraRadius };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRadius };
+
+		// members
+		float radius;  // 18
+	};
+	static_assert(sizeof(ExtraRadius) == 0x20);
+
+	// The references this one links to, by keyword. TESObjectREFR::GetLinkedRef looks one up.
+	class __declspec(novtable) ExtraLinkedRef :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraLinkedRef };
+		static constexpr auto VTABLE{ VTABLE::ExtraLinkedRef };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLinkedRef };
+
+		struct LinkedRef
+		{
+		public:
+			// members
+			BGSKeyword*    keyword;  // 00 - null for a link without one
+			TESObjectREFR* ref;      // 08
+		};
+		static_assert(sizeof(LinkedRef) == 0x10);
+
+		// members
+		BSTSmallArray<LinkedRef, 1> linkedRefs;     // 18
+		bool                        transientRefs;  // 38
+	};
+	static_assert(sizeof(ExtraLinkedRef) == 0x40);
+
 	// The references linked to this one (each one's ExtraLinkedRef names it), by their keyword, as the engine's
 	// ExtraDataList::ForEachLinkedRefChild walks them: a small array of 16-byte entries, its one element in place while
 	// the capacity's high bit is set, else on the heap (VR 0x140236000 reads it so).
@@ -504,6 +555,14 @@ namespace RE
 	class DoorTeleportData
 	{
 	public:
+		// The bits of flags. kInstant shows no loading screen; kRelative keeps the player's place in front of the door.
+		enum class TELEPORT_DATA_FLAGS
+		{
+			kNoAlarm = 1 << 0,
+			kInstant = 1 << 1,
+			kRelative = 1 << 2
+		};
+
 		// members
 		TESObjectCELL*  transitionCell;  // 00
 		ObjectRefHandle linkedDoor;      // 08

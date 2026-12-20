@@ -2012,7 +2012,7 @@ namespace RE
 		void UnequipObject(TESBoundObject* a_object, ObjectEquipParams& a_params)
 		{
 			using func_t = decltype(&Actor::UnequipObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1363509, 2230479) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1363509, 2230479) };  // VR: tested
 			return func(this, a_object, a_params);
 		}
 
@@ -2205,7 +2205,7 @@ namespace RE
 		void RestoreLastOneHandItem(Actor* a_actor, const BGSObjectInstance& a_item, const BGSEquipSlot* a_slot)
 		{
 			using func_t = decltype(&ActorEquipManager::RestoreLastOneHandItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(21714, 2231409) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(21714, 2231409) };  // VR: tested
 			return func(this, a_actor, a_item, a_slot);
 		}
 
@@ -2213,7 +2213,7 @@ namespace RE
 		bool ToggleEquipItem(Actor* a_actor, const std::uint32_t& a_handleID, std::uint32_t a_stackID, const BGSEquipSlot* a_slot, bool a_allowUnequip, bool a_ignoreLock)
 		{
 			using func_t = decltype(&ActorEquipManager::ToggleEquipItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(332489, 2231402) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(332489, 2231402) };  // VR: tested
 			return func(this, a_actor, a_handleID, a_stackID, a_slot, a_allowUnequip, a_ignoreLock);
 		}
 

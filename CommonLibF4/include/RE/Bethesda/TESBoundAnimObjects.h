@@ -108,6 +108,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESObjectACTI };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kACTI };
 
+		// The bits of flags
+		enum class ActiFlags
+		{
+			kNoDisplacement = 1 << 0,
+			kNoSandbox = 1 << 1,
+			kIsProceduralWater = 1 << 2,
+			kIsLODWater = 1 << 3,
+			kIsRadio = 1 << 4
+		};
+
 		// members
 		BGSSoundDescriptorForm* soundLoop;      // 128
 		BGSSoundDescriptorForm* soundActivate;  // 130
@@ -160,6 +170,13 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESObjectCONT };
 		static constexpr auto VTABLE{ VTABLE::TESObjectCONT };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kCONT };
+
+		// The bits of data.contFlags
+		enum class Flags : std::int8_t
+		{
+			kRespawn = 1 << 1,
+			kShowOwner = 1 << 2
+		};
 
 		// members
 		CONT_DATA               data;              // 149
@@ -335,6 +352,14 @@ namespace RE
 		{
 			using func_t = decltype(&TESFurniture::GetContainer);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1049933, 2198043) };
+			return func(this);
+		}
+
+		// Whether actors path through it as if it weren't there: by its record's flag, or as a power armor frame.
+		[[nodiscard]] bool ShouldIgnoreNavmeshObstacleCutting()
+		{
+			using func_t = decltype(&TESFurniture::ShouldIgnoreNavmeshObstacleCutting);
+			static REL::Relocation<func_t> func{ REL::RelocationID(508846, 2198061) };  // VR: tested
 			return func(this);
 		}
 
@@ -616,6 +641,17 @@ namespace RE
 		class MenuItem
 		{
 		public:
+			// The bits of flags: what selecting the item does
+			enum class Flag : std::uint8_t
+			{
+				kBackToTop = 1 << 0,
+				kRedraw = 1 << 1,
+				kSubmenu = 1 << 2,
+				kText = 1 << 3,
+				kImage = 1 << 4,
+				kHolotape = 1 << 5
+			};
+
 			union USelectionResult
 			{
 				BGSTerminal*        subMenu;

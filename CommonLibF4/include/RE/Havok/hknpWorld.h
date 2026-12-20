@@ -362,7 +362,7 @@ namespace RE
 			// Allocate and initialize motion from the world's motion manager
 			std::int32_t                          motionId = 0;
 			typedef std::int32_t*                 allocMotion_t(hknpWorld*, std::int32_t*, void*);
-			static REL::Relocation<allocMotion_t> allocMotion{ REL::RelocationID(1574333, 2255688) };  // VR: checked
+			static REL::Relocation<allocMotion_t> allocMotion{ REL::RelocationID(1574333, 2255688) };  // VR: tested
 			allocMotion(this, &motionId, motionCinfo);
 
 			return static_cast<std::uint32_t>(motionId);
@@ -373,7 +373,7 @@ namespace RE
 		hknpMotionId CreateMotion(const hknpMotionCinfo& a_cinfo)
 		{
 			using func_t = hknpMotionId* (*)(hknpWorld*, hknpMotionId*, const hknpMotionCinfo&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1574333, 2255688) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1574333, 2255688) };  // VR: tested
 			hknpMotionId                   result{};
 			func(this, &result, a_cinfo);
 			return result;
@@ -419,7 +419,7 @@ namespace RE
 		void AddBodies(const hknpBodyId* a_bodyIds, std::int32_t a_count, AdditionMode a_additionMode = AdditionMode::kAddBodyNow, std::uint8_t a_additionFlags = 0)
 		{
 			using func_t = decltype(&hknpWorld::AddBodies);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1454855, 2255681) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1454855, 2255681) };  // VR: tested
 			return func(this, a_bodyIds, a_count, a_additionMode, a_additionFlags);
 		}
 
@@ -786,7 +786,7 @@ namespace RE
 		void ActivateBodiesInAabb(const hkAabb& a_aabb)
 		{
 			using func_t = decltype(&hknpWorld::ActivateBodiesInAabb);
-			static REL::Relocation<func_t> func{ REL::RelocationID(106615, 2255697) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(106615, 2255697) };  // VR: tested
 			return func(this, a_aabb);
 		}
 

@@ -104,7 +104,7 @@ namespace RE
 		bool ForceMergeStacks(const std::uint32_t& a_handleID)
 		{
 			using func_t = decltype(&BGSInventoryInterface::ForceMergeStacks);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1356509, 2194032) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1356509, 2194032) };  // VR: tested
 			return func(this, a_handleID);
 		}
 

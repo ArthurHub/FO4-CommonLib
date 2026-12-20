@@ -383,7 +383,7 @@ namespace RE
 		void Clear()
 		{
 			using func_t = decltype(&BGSInventoryList::Clear);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1080446, 2194162) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1080446, 2194162) };  // VR: tested
 			return func(this);
 		}
 
@@ -606,18 +606,59 @@ namespace RE
 	struct REFR_LOCK
 	{
 	public:
+		// The bits of flags
+		enum class Flags : std::uint8_t
+		{
+			kLocked = 1 << 0,
+			kLeveled = 1 << 2
+		};
+
+		// The step its level falls in, whether it is locked or not: kLocked in flags says that.
 		[[nodiscard]] LOCK_LEVEL GetLockLevel(TESObjectREFR* a_owner)
 		{
 			using func_t = decltype(&REFR_LOCK::GetLockLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(782953, 2191018) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(782953, 2191018) };  // VR: checked
 			return func(this, a_owner);
 		}
 
 		void SetLocked(bool a_locked)
 		{
 			using func_t = decltype(&REFR_LOCK::SetLocked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(157617, 2191020) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(157617, 2191020) };  // VR: checked
 			return func(this, a_locked);
+		}
+
+		// The lock's level as a number: its base level, which a leveled lock raises with the level of a_owner's place, 99 at
+		// most. GetLockLevel gives the step it falls in.
+		[[nodiscard]] std::int32_t GetLevel(TESObjectREFR* a_owner)
+		{
+			using func_t = decltype(&REFR_LOCK::GetLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(689812, 2191019) };  // VR: tested
+			return func(this, a_owner);
+		}
+
+		// Whether the player's failed tries broke it, so that it can't be picked again; a perk allows one more.
+		[[nodiscard]] bool IsBroken()
+		{
+			using func_t = decltype(&REFR_LOCK::IsBroken);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1034859, 2191021) };  // VR: tested
+			return func(this);
+		}
+
+		// Whether the player can do nothing with a lock of that level: inaccessible, barred or chained.
+		[[nodiscard]] static bool IsInaccessible(LOCK_LEVEL a_level)
+		{
+			using func_t = decltype(&REFR_LOCK::IsInaccessible);
+			static REL::Relocation<func_t> func{ REL::RelocationID(502938, 2191022) };  // VR: tested
+			return func(a_level);
+		}
+
+		// The step a level as a number falls in, by the game settings of the lock levels; never kUnlocked.
+		[[nodiscard]] static LOCK_LEVEL NumericValueToEnum(std::int32_t a_value)
+		{
+			using func_t = decltype(&REFR_LOCK::NumericValueToEnum);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1380232, 2191023) };  // VR: tested
+			return func(a_value);
 		}
 
 		// members
@@ -1061,6 +1102,141 @@ namespace RE
 		{
 			using func_t = decltype(&TESObjectREFR::MarkAsDeleted);
 			static REL::Relocation<func_t> func{ REL::RelocationID(192661, 2201156) };
+			return func(this);
+		}
+
+		// Whether it may be moved: one made at run time always, else not a static, a tree, a flora, a terminal, or a furniture
+		// but a power armor frame.
+		[[nodiscard]] bool CanBeMoved()
+		{
+			using func_t = decltype(&TESObjectREFR::CanBeMoved);
+			static REL::Relocation<func_t> func{ REL::RelocationID(683719, 2200898) };  // VR: tested
+			return func(this);
+		}
+
+		// The container of its base form, null when that has none.
+		[[nodiscard]] TESContainer* HasContainer()
+		{
+			using func_t = decltype(&TESObjectREFR::HasContainer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1213017, 2201022) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] float GetDistanceFromPoint(const NiPoint3& a_point) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetDistanceFromPoint);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1332593, 2201172) };  // VR: tested
+			return func(this, a_point);
+		}
+
+		[[nodiscard]] float GetDistanceSqFromPoint(const NiPoint3& a_point) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetDistanceSqFromPoint);
+			static REL::Relocation<func_t> func{ REL::RelocationID(361891, 2201173) };  // VR: tested
+			return func(this, a_point);
+		}
+
+		// The distance to a_ref. FLT_MAX for none, a deleted one, a disabled one unless a_allowDisabled, and one in another
+		// cell or worldspace unless a_ignoreSpace.
+		[[nodiscard]] float GetDistanceFromReference(const TESObjectREFR* a_ref, bool a_allowDisabled, bool a_ignoreSpace) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetDistanceFromReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(268887, 2201174) };  // VR: tested
+			return func(this, a_ref, a_allowDisabled, a_ignoreSpace);
+		}
+
+		// The same squared; without a_useHeight only over x and y.
+		[[nodiscard]] float GetDistanceSqFromReference(const TESObjectREFR* a_ref, bool a_allowDisabled, bool a_ignoreSpace, bool a_useHeight) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetDistanceSqFromReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1225962, 2201175) };  // VR: tested
+			return func(this, a_ref, a_allowDisabled, a_ignoreSpace, a_useHeight);
+		}
+
+		// Whether an actor starts dead by its record; false for what isn't an actor.
+		[[nodiscard]] bool GetEditorDead() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetEditorDead);
+			static REL::Relocation<func_t> func{ REL::RelocationID(941388, 2200781) };  // VR: tested
+			return func(this);
+		}
+
+		// The index a_slot has for this reference's race; -1 for a slot it lacks.
+		[[nodiscard]] BGSEquipIndex GetEquipIndex(const BGSEquipSlot* a_slot)
+		{
+			using func_t = decltype(&TESObjectREFR::GetEquipIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(792417, 2200981) };  // VR: tested
+			return func(this, a_slot);
+		}
+
+		// The item of a_object in its inventory, null without one. Adding or removing any item may move it.
+		[[nodiscard]] BGSInventoryItem* GetInventoryItem(const TESBoundObject* a_object)
+		{
+			using func_t = decltype(&TESObjectREFR::GetInventoryItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1126857, 2200971) };  // VR: tested
+			return func(this, a_object);
+		}
+
+		// How many different items it holds: its inventory list's, else its base container's.
+		[[nodiscard]] std::uint32_t GetInventoryItemCount()
+		{
+			using func_t = decltype(&TESObjectREFR::GetInventoryItemCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(931133, 2200941) };  // VR: tested
+			return func(this);
+		}
+
+		// Its lock's level as a number (REFR_LOCK::GetLevel), 0 without a lock.
+		[[nodiscard]] std::int32_t GetLockLevel()
+		{
+			using func_t = decltype(&TESObjectREFR::GetLockLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(305507, 2202650) };  // VR: tested
+			return func(this);
+		}
+
+		// Whether someone uses that marker of a furniture or idle marker, or, unless a_ignoreReserved, is on the way to it.
+		[[nodiscard]] bool GetMarkerUsed(std::uint32_t a_marker, bool a_ignoreReserved)
+		{
+			using func_t = decltype(&TESObjectREFR::GetMarkerUsed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1303490, 2202565) };  // VR: tested
+			return func(this, a_marker, a_ignoreReserved);
+		}
+
+		// Whether its base form forces that location reference type on it, or its own data names it.
+		[[nodiscard]] bool HasLocationRefType(BGSLocationRefType* a_type)
+		{
+			using func_t = decltype(&TESObjectREFR::HasLocationRefType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(845267, 2202676) };  // VR: tested
+			return func(this, a_type);
+		}
+
+		// Whether activating it runs only scripts: Papyrus BlockActivation, or the keyword for it.
+		[[nodiscard]] bool IsActivationBlocked()
+		{
+			using func_t = decltype(&TESObjectREFR::IsActivationBlocked);
+			static REL::Relocation<func_t> func{ REL::RelocationID(407609, 2201146) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsDecalRef() const
+		{
+			using func_t = decltype(&TESObjectREFR::IsDecalRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(686485, 2200794) };  // VR: tested
+			return func(this);
+		}
+
+		// Whether its base form is one the player never sees, as an XMarker.
+		[[nodiscard]] bool IsMarker()
+		{
+			using func_t = decltype(&TESObjectREFR::IsMarker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(364958, 2201157) };  // VR: tested
+			return func(this);
+		}
+
+		// Puts it back where it was placed, if it has that on record.
+		void MoveToStartingLocation()
+		{
+			using func_t = decltype(&TESObjectREFR::MoveToStartingLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(883250, 2201161) };  // VR: tested
 			return func(this);
 		}
 

@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/Atomic.h"
 #include "RE/Bethesda/BGSBodyPartDefs.h"
+#include "RE/Bethesda/BSContainer.h"
 #include "RE/Bethesda/BSCoreTypes.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
@@ -511,6 +512,9 @@ namespace RE
 	class TESPackageData;
 	class TESRegionDataList;
 	class TESRegionPointList;
+	class BGSTerrainVisibilityData;
+	class BSTriShape;
+	class hknpShape;
 
 	struct BGSDebrisData;
 	struct FORM;
@@ -1431,6 +1435,64 @@ namespace RE
 	};
 	static_assert(sizeof(BGSReferenceEffect) == 0x38);
 
+	enum class REGION_DATA_ID : std::uint32_t
+	{
+		kNone = 0,
+		kGeneralID = 1,
+		kObjectsID = 2,
+		kWeatherID = 3,
+		kMapID = 4,
+		kLandscapeID = 5,
+		kGrassID = 6,
+		kSoundID = 7,
+
+		kTotal = 8
+	};
+
+	// The head of a region's data in its record
+	struct REGION_DATA_BASE
+	{
+	public:
+		// members
+		REGION_DATA_ID dataTypeID;  // 0
+		bool           override;    // 4
+		std::uint8_t   priority;    // 5
+	};
+	static_assert(sizeof(REGION_DATA_BASE) == 0x8);
+
+	// One kind of data of a region: its weathers, sounds, grass...
+	class __declspec(novtable) TESRegionData
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESRegionData };
+		static constexpr auto VTABLE{ VTABLE::TESRegionData };
+
+		virtual ~TESRegionData();  // 00
+
+		// add
+		virtual bool           LoadRegionData(REGION_DATA_BASE* a_data);                                         // 01
+		virtual void           Initialize(TESRegion* a_region);                                                  // 02
+		virtual REGION_DATA_ID GetID() = 0;                                                                      // 03
+		virtual TESRegionData* Copy() = 0;                                                                       // 04
+		virtual TESRegionData* Blend(TESRegionData* a_regionData) = 0;                                           // 05
+		virtual void           BlendInto(const TESRegionData* a_regionData, std::uint32_t a_totalBlending) = 0;  // 06
+		virtual bool           Validate() = 0;                                                                   // 07
+
+		// members
+		bool         override;  // 08
+		bool         ignore;    // 09
+		std::uint8_t priority;  // 0A
+	};
+	static_assert(sizeof(TESRegionData) == 0x10);
+
+	class TESRegionPoint
+	{
+	public:
+		// members
+		NiPoint2 point;  // 0
+	};
+	static_assert(sizeof(TESRegionPoint) == 0x8);
+
 	class __declspec(novtable) TESRegion :
 		public TESForm  // 00
 	{
@@ -1504,6 +1566,31 @@ namespace RE
 	};
 	static_assert(sizeof(LOADED_CELL_DATA) == 0x218);
 
+	struct EXTERIOR_DATA
+	{
+	public:
+		// The quarters of the land that are hidden; the same four bits above them are the quarters with no land at all.
+		enum class LandHideFlag : std::uint8_t
+		{
+			kNone = 0,
+			kQuad1 = 1 << 0,
+			kQuad2 = 1 << 1,
+			kQuad3 = 1 << 2,
+			kQuad4 = 1 << 3
+		};
+
+		// members
+		std::int32_t                             cellX;          // 00
+		std::int32_t                             cellY;          // 04
+		std::uint8_t*                            maxHeightData;  // 08
+		BGSTerrainVisibilityData*                lodVisData;     // 10
+		float                                    maxHeight;      // 18
+		float                                    worldX;         // 1C - the cell's corner, its lowest x and y
+		float                                    worldY;         // 20
+		REX::EnumSet<LandHideFlag, std::uint8_t> landHideFlags;  // 24
+	};
+	static_assert(sizeof(EXTERIOR_DATA) == 0x28);
+
 	class __declspec(novtable) TESObjectCELL :
 		public TESForm,     // 00
 		public TESFullName  // 20
@@ -1539,6 +1626,67 @@ namespace RE
 			kHasWater = 1u << 1,
 			kWarnToLeave = 1u << 9,
 		};
+
+		// The children of the cell's 3D (GetChildNode)
+		enum class CELLNODE
+		{
+			kActor = 0,
+			kMarker = 1,
+			kLand = 2,
+			kStatic = 3,
+			kDynamic = 4,
+			kOcclusionPlane = 5,
+			kPortal = 6,
+			kMultibound = 7,
+			kCollision = 8,
+			kSmallObjects = 9,
+			kLightMarker = 10,
+			kSoundMarker = 11
+		};
+
+		enum class CELL_CULL_NODE
+		{
+			kActor = 0,
+			kMarker = 1,
+			kLand = 2,
+			kStatic = 3,
+			kDynamic = 4,
+			kOcclusionPlane = 5,
+			kPortal = 6,
+			kMultibound = 7,
+			kCollision = 8,
+			kLightMarker = 9,
+			kSoundMarker = 10,
+			kWater = 11
+		};
+
+		enum class MARKERNODECHILD
+		{
+			kLightMarker = 0,
+			kSoundMarker = 1
+		};
+
+		// What a quarter of the land is: shown, hidden by the cell, or not there
+		enum class QUAD_HIDE_STATE
+		{
+			kNormal = 0,
+			kCulled = 1,
+			kMissing = 2
+		};
+
+		// What rendering the cell costs, as the engine's render test counts it
+		struct RENDER_DATA
+		{
+		public:
+			// members
+			std::uint32_t geometryCount;       // 00
+			std::uint32_t triangleCount;       // 04
+			std::uint32_t newRenderPassCount;  // 08
+			std::uint32_t activeLights;        // 0C
+			std::uint64_t totalTime;           // 10
+			std::uint32_t accumulateTime;      // 18
+		};
+		static_assert(sizeof(RENDER_DATA) == 0x20);
 
 		void AttachReference3D(TESObjectREFR* a_ref, bool a_unk1, bool a_unk2)
 		{
@@ -1618,6 +1766,54 @@ namespace RE
 			return func(this, pd);
 		}
 
+		// That child of the cell's 3D, null while the cell has none.
+		[[nodiscard]] NiNode* GetChildNode(CELLNODE a_node)
+		{
+			using func_t = decltype(&TESObjectCELL::GetChildNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(567239, 2200115) };  // VR: tested
+			return func(this, a_node);
+		}
+
+		// The height of the water at a_point, into a_height: the cell's, or a placed water's, whose reference a_waterRef gets if
+		// it isn't null. False, and -FLT_MAX, where there is none.
+		bool GetWaterHeight(const NiPoint3& a_point, float& a_height, ObjectRefHandle* a_waterRef)
+		{
+			using func_t = decltype(&TESObjectCELL::GetWaterHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(486913, 2200268) };  // VR: tested
+			return func(this, a_point, a_height, a_waterRef);
+		}
+
+		// Takes the reference out of the cell's list, and its 3D out of the cell's.
+		void RemoveReference(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESObjectCELL::RemoveReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(650855, 2200299) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		// Hides or shows the cell's multibound markers.
+		void SetCullCellMarkers(bool a_cull)
+		{
+			using func_t = decltype(&TESObjectCELL::SetCullCellMarkers);
+			static REL::Relocation<func_t> func{ REL::VariantID(172461, 2192259, 0x1014D0) };  // VR: tested
+			return func(this, a_cull);
+		}
+
+		void UpdateAllDecals()
+		{
+			using func_t = decltype(&TESObjectCELL::UpdateAllDecals);
+			static REL::Relocation<func_t> func{ REL::VariantID(283071, 2200643, 0x3CA8B0) };  // VR: tested
+			return func(this);
+		}
+
+		// Finishes the cell's load once none of its references is queued any more.
+		void UpdateAllRefsLoaded()
+		{
+			using func_t = decltype(&TESObjectCELL::UpdateAllRefsLoaded);
+			static REL::Relocation<func_t> func{ REL::RelocationID(374552, 2200415) };  // VR: tested
+			return func(this);
+		}
+
 		// Locks the cell's references against changes from other threads while they are walked, as the game does
 		// (TESObjectCELL::AddMapMarkersToList); each call is paired with CellRefLockLeave.
 		void CellRefLockEnter()
@@ -1636,8 +1832,18 @@ namespace RE
 
 		[[nodiscard]] TESWaterForm* GetWaterType() const noexcept;
 		[[nodiscard]] bool          HasWater() const noexcept { return cellFlags.all(Flag::kHasWater); }
-		[[nodiscard]] bool          IsExterior() const noexcept { return !IsInterior(); }
-		[[nodiscard]] bool          IsInterior() const noexcept { return cellFlags.all(Flag::kInterior); }
+
+		// Whether the cell is in the loaded world. FO4VR's states are one lower from kAttaching on.
+		[[nodiscard]] bool IsAttached() const noexcept { return cellState.underlying() == (REL::Module::IsVR() ? 7 : 8); }
+
+		// The exterior data, with the cell's place in the grid; null for an interior.
+		[[nodiscard]] EXTERIOR_DATA* GetCoordinates() const noexcept { return IsExterior() ? cellDataExterior : nullptr; }
+
+		BSContainer::ForEachResult ForEachReference(const std::function<BSContainer::ForEachResult(TESObjectREFR*)>& a_callback);
+		BSContainer::ForEachResult ForEachReferenceInRange(const NiPoint3& a_origin, float a_radius, const std::function<BSContainer::ForEachResult(TESObjectREFR*)>& a_callback);
+
+		[[nodiscard]] bool IsExterior() const noexcept { return !IsInterior(); }
+		[[nodiscard]] bool IsInterior() const noexcept { return cellFlags.all(Flag::kInterior); }
 
 		// members
 		BSSpinLock                             grassCreateLock;  // 30
@@ -1697,6 +1903,17 @@ namespace RE
 	};
 	static_assert(sizeof(OBJ_LAND) == 0x4);
 
+	// A normal, each part 127 times what it is
+	struct CHAR_NORM
+	{
+	public:
+		// members
+		std::int8_t x;  // 0
+		std::int8_t y;  // 1
+		std::int8_t z;  // 2
+	};
+	static_assert(sizeof(CHAR_NORM) == 0x3);
+
 	class __declspec(novtable) TESObjectLAND :
 		public TESForm,      // 00
 		public TESChildCell  // 20
@@ -1706,7 +1923,38 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESObjectLAND };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kLAND };
 
-		struct LoadedLandData;
+		enum class COORD_DATA_FLAGS
+		{
+			kVertexCoord = 1 << 0,
+			kForceToVertex = 1 << 1,
+			kCalcNearest = 1 << 2,
+			kBlockOnly = 1 << 3,
+
+			kDefaults = kVertexCoord | kCalcNearest
+		};
+
+		// The land of a loaded cell, in four quarters of 17 * 17 vertices
+		struct LoadedLandData
+		{
+		public:
+			// members
+			NiNode*                             mesh[4];                    // 0000
+			float                               heights[4][289];            // 0020
+			std::uint8_t                        percentArrays[4][289][12];  // 1230
+			std::uint8_t                        colors[4][289][3];          // 4860
+			CHAR_NORM                           normals[4][289];            // 55EC
+			BSTArray<hkRefPtr<const hknpShape>> saveLoadHFData;             // 6378
+			NiPointer<BSTriShape>               geom[4];                    // 6390
+			NiPointer<BSTriShape>               border;                     // 63B0
+			NiPoint2                            heightExtents;              // 63B8 - the lowest and the highest
+			TESLandTexture*                     defQuadTexture[4];          // 63C0
+			TESLandTexture*                     quadTextureArray[4][12];    // 63E0
+			std::int32_t                        cellX;                      // 6560
+			std::int32_t                        cellY;                      // 6564
+			float                               baseHeight;                 // 6568
+			LoadedLandData*                     next;                       // 6570
+		};
+		static_assert(sizeof(LoadedLandData) == 0x6578);
 
 		// members
 		OBJ_LAND              data;            // 28

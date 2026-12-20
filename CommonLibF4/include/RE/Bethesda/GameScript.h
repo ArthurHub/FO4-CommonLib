@@ -148,6 +148,25 @@ namespace RE
 			return func(a_obj, a_error, a_vm, a_stackID, a_severity);
 		}
 
+		// What ObjectReference.GetWorkshopResourceObjects walks the workshop's linked references with: collects the ones with the
+		// resource.
+		struct GetWorkshopResourceObjectsLinkedRefChildVisitor
+		{
+		public:
+			enum class OPTIONS : std::uint32_t
+			{
+				kAllObjects = 0,
+				kDamagedObjects = 1,
+				kUndamagedObjects = 2
+			};
+
+			// members
+			BSScrapArray<TESObjectREFR*>*        array;   // 00
+			const ActorValueInfo*                filter;  // 08
+			REX::EnumSet<OPTIONS, std::uint32_t> option;  // 10
+		};
+		static_assert(sizeof(GetWorkshopResourceObjectsLinkedRefChildVisitor) == 0x18);
+
 		class __declspec(novtable) DelayFunctor :
 			public BSIntrusiveRefCounted  // 08
 		{

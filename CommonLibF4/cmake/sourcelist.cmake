@@ -192,6 +192,7 @@ set(SOURCES
 	include/RE/Bethesda/FunctionArgs.h
 	include/RE/Bethesda/GamePlayFormulas.h
 	include/RE/Bethesda/GameScript.h
+	include/RE/Bethesda/GridCellArray.h
 	include/RE/Bethesda/HUDModes.h
 	include/RE/Bethesda/HighProcessData.h
 	include/RE/Bethesda/IMenu.h

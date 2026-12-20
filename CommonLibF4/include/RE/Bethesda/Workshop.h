@@ -82,6 +82,15 @@ namespace RE
 		};
 		static_assert(sizeof(PlacementStatusEvent) == 0x1);
 
+		// Whether the workshop nearby can be entered, and if not, why
+		enum class StartWorkshopStatus : std::uint8_t
+		{
+			kOk = 0,
+			kNoNearbyWorkshop = 1,
+			kAlreadyInWorkshopMode = 2,
+			kActivationBlocked = 3
+		};
+
 		struct ContextData
 		{
 		public:
@@ -246,6 +255,22 @@ namespace RE
 		};
 		static_assert(sizeof(WorkshopModeEvent) == 0x10);
 
+		// The workshop the player is in the build area of, null without one; a_status says whether it can be entered.
+		[[nodiscard]] inline TESObjectREFR* FindNearbyWorkshop(StartWorkshopStatus& a_status)
+		{
+			using func_t = decltype(&Workshop::FindNearbyWorkshop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(592127, 2194879) };  // VR: tested
+			return func(a_status);
+		}
+
+		// Enters the workshop FindNearbyWorkshop finds, if it can be, and returns it.
+		inline TESObjectREFR* StartNearbyWorkshop(StartWorkshopStatus& a_status)
+		{
+			using func_t = decltype(&Workshop::StartNearbyWorkshop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(937340, 2194880) };  // VR: tested
+			return func(a_status);
+		}
+
 		[[nodiscard]] inline TESObjectREFR* FindNearestValidWorkshop(const TESObjectREFR& a_refr)
 		{
 			using func_t = decltype(&Workshop::FindNearestValidWorkshop);
@@ -398,6 +423,14 @@ namespace RE
 			using func_t = decltype(&Workshop::WorkshopCanShowRecipe);
 			static REL::Relocation<func_t> func{ REL::RelocationID(239190, 2194978) };
 			return func(a_recipe, a_filter);
+		}
+
+		// Has the workshop object of PlacementItem repaired, if it needs it and has a recipe.
+		inline void RequestRepairItem(const ContextData& a_context)
+		{
+			using func_t = decltype(&Workshop::RequestRepairItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(974466, 2195196, 0x223360) };  // VR: checked
+			return func(a_context);
 		}
 
 		inline REL::Relocation<PlacementItemData*> CurrentPlacementItemData{ REL::RelocationID(1279207, 2689973, 1279207, 4797261) };

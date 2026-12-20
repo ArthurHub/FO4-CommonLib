@@ -1,11 +1,113 @@
 #pragma once
 
+#include "RE/Bethesda/BSContainer.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTList.h"
+#include "RE/Bethesda/BSTSingleton.h"
+#include "RE/Bethesda/BSTTuple.h"
+#include "RE/Bethesda/GridCellArray.h"
+#include "RE/Bethesda/TESForms.h"
+#include "RE/Bethesda/TESObjectREFRs.h"
+#include "RE/Bethesda/TESWorldSpace.h"
+#include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
+
 namespace RE
 {
-	// The game's world manager. Only its singleton and the player's collision are declared: its layout is not mapped.
-	class __declspec(novtable) TES
+	namespace BSResource
+	{
+		namespace Archive2
+		{
+			class StreamOpenedEvent;
+		}
+	}
+
+	class BSCullingProcess;
+	class GridDistantArray;
+	class ImageSpaceModifierInstance;
+	class LoadedAreaBound;
+	class NavMeshInfoMap;
+	class NiAVObject;
+	class NiDirectionalLight;
+	class NiFogProperty;
+	class NiNode;
+	class NiTexture;
+	class QueuedFile;
+	class Sky;
+	class TESActorBase;
+	class TESRegion;
+	class bhkWorld;
+
+	struct PositionPlayerEvent;
+
+	// The game's world manager: the cells around the player and the world they are in.
+	class __declspec(novtable) TES :
+		public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>,  // 000
+		public BSTEventSink<PositionPlayerEvent>                       // 008
 	{
 	public:
+		static constexpr auto RTTI{ RTTI::TES };
+		static constexpr auto VTABLE{ VTABLE::TES };
+
+		using TACCallbackFunc_t = void(TESObjectCELL*, void*, void*);
+
+		enum class PICKWORLD_NODE
+		{
+			kActors = 1 << 0,
+			kMarkers = 1 << 1,
+			kLand = 1 << 2,
+			kStatic = 1 << 3,
+			kActive = 1 << 4,
+			kAll = kActors | kMarkers | kLand | kStatic | kActive
+		};
+
+		// Which cells a test of all cells goes through
+		enum class TACMode
+		{
+			kAll = 0,
+			kMainWorldOnly = 1,
+			kOtherWorldsOnly = 2,
+			kInteriorsOnly = 3,
+			kSpecifiedWorldOnly = 4
+		};
+
+		enum class TAC_CONTROL : std::uint32_t
+		{
+			kStop = static_cast<std::underlying_type_t<TAC_CONTROL>>(-1),
+			kContinue = 0,
+			kAllStandard = 1,
+			kInteriorsStandard = 2,
+			kStartInCurrentCell = 3,
+			kAllSaves = 4,
+			kAllSavesAfterChangingObjects = 5,
+			kAllRenderTest = 6,
+			kInteriorsRenderTest = 7,
+			kRegionFilter = 8,
+			kAllFileUsage = 9,
+			kAllGraphicsTest = 10,
+			kAllGraphicsTestLimited = 11
+		};
+
+		// The particle objects kept to be used again, by the model they are copies of
+		struct ParticleObjectCache
+		{
+		public:
+			// members
+			NiPointer<NiAVObject>  model;   // 00
+			NiPointer<NiAVObject>* clones;  // 08 - three of them
+			ParticleObjectCache*   next;    // 10
+		};
+		static_assert(sizeof(ParticleObjectCache) == 0x18);
+
+		virtual ~TES();  // 00
+
+		// override (BSTEventSink<BSResource::Archive2::StreamOpenedEvent>)
+		BSEventNotifyControl ProcessEvent(const BSResource::Archive2::StreamOpenedEvent& a_event, BSTEventSource<BSResource::Archive2::StreamOpenedEvent>* a_source) override;  // 01
+
+		// override (BSTEventSink<PositionPlayerEvent>)
+		BSEventNotifyControl ProcessEvent(const PositionPlayerEvent& a_event, BSTEventSource<PositionPlayerEvent>* a_source) override;  // 01
+
 		[[nodiscard]] static TES* GetSingleton()
 		{
 			static REL::Relocation<TES**> singleton{ REL::RelocationID(1194835, 2698044) };  // VR: tested
@@ -28,5 +130,146 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(551325, 2192101) };  // VR: tested
 			return func(this);
 		}
+
+		// Culls the rooms and multibounds the camera of a_cullingProcess can't see into.
+		void UpdateMultiBoundVisibility(BSCullingProcess* a_cullingProcess)
+		{
+			using func_t = decltype(&TES::UpdateMultiBoundVisibility);
+			static REL::Relocation<func_t> func{ REL::VariantID(1281872, 2192134, 0xFE100) };  // VR: checked
+			return func(this, a_cullingProcess);
+		}
+
+		// Calls a_callback on each reference of the loaded world, as the engine walks them: the interior cell's, or those of
+		// the attached cells around the player and then of the world's sky cell. kStop ends the walk and is returned. The
+		// cell's references are locked meanwhile: don't wait for another thread in the callback.
+		BSContainer::ForEachResult ForEachReference(const std::function<BSContainer::ForEachResult(TESObjectREFR*)>& a_callback)
+		{
+			return ForEachLoadedCell([&](TESObjectCELL& a_cell) {
+				return a_cell.ForEachReference(a_callback);
+			});
+		}
+
+		// The same for the references within a_radius of a_origin; with no radius above 0, for all of them.
+		BSContainer::ForEachResult ForEachReferenceInRange(const NiPoint3& a_origin, float a_radius, const std::function<BSContainer::ForEachResult(TESObjectREFR*)>& a_callback)
+		{
+			if (a_radius <= 0.0f) {
+				return ForEachReference(a_callback);
+			}
+			return ForEachLoadedCell([&](TESObjectCELL& a_cell) {
+				// a cell of the grid holds only references inside its square; the sky cell's and an interior's are anywhere
+				const auto* corner = &a_cell == interiorCell || (worldSpace && &a_cell == worldSpace->skyCell) ? nullptr : a_cell.GetCoordinates();
+				if (corner && (a_origin.x + a_radius < corner->worldX || a_origin.x - a_radius > corner->worldX + CELL_SIZE || a_origin.y + a_radius < corner->worldY || a_origin.y - a_radius > corner->worldY + CELL_SIZE)) {
+					return BSContainer::ForEachResult::kContinue;
+				}
+				return a_cell.ForEachReferenceInRange(a_origin, a_radius, a_callback);
+			});
+		}
+
+		// The same around a reference, which is one of them.
+		BSContainer::ForEachResult ForEachReferenceInRange(const TESObjectREFR* a_ref, float a_radius, const std::function<BSContainer::ForEachResult(TESObjectREFR*)>& a_callback)
+		{
+			return ForEachReferenceInRange(a_ref->GetPosition(), a_radius, a_callback);
+		}
+
+		// members
+		GridDistantArray*                                   gridDistant;                    // 010
+		GridCellArray*                                      gridCells;                      // 018
+		NiNode*                                             objRoot;                        // 020
+		NiNode*                                             lodLandRoot;                    // 028
+		NiNode*                                             objLODWaterRoot;                // 030
+		NiDirectionalLight*                                 objLight;                       // 038
+		NiFogProperty*                                      objFog;                         // 040
+		std::int32_t                                        currentGridX;                   // 048
+		std::int32_t                                        currentGridY;                   // 04C
+		std::int32_t                                        currentQueuedX;                 // 050
+		std::int32_t                                        currentQueuedY;                 // 054
+		TESObjectCELL*                                      interiorCell;                   // 058 - null in an exterior
+		TESObjectCELL**                                     interiorBuffer;                 // 060
+		TESObjectCELL**                                     exteriorBuffer;                 // 068
+		std::uint32_t                                       tempInteriorBufferSize;         // 070
+		std::uint32_t                                       tempExteriorBufferSize;         // 074
+		std::int32_t                                        saveGridX;                      // 078
+		std::int32_t                                        saveGridY;                      // 07C
+		TACCallbackFunc_t*                                  tacCallbackFunc;                // 080
+		void*                                               tacCallbackData;                // 088
+		TESRegion*                                          tacRegionFilter;                // 090
+		Sky*                                                sky;                            // 098
+		BSSimpleList<NiPointer<ImageSpaceModifierInstance>> activeImageSpaceModifiers;      // 0A0
+		std::uint32_t                                       totalToLoad;                    // 0B0
+		std::uint32_t                                       loaded;                         // 0B4
+		std::uint64_t                                       cellCaptureStartTime;           // 0B8
+		bool                                                disablePercentageUpdate;        // 0C0
+		bool                                                showLANDborders;                // 0C1
+		bool                                                fadeWhenLoading;                // 0C2
+		bool                                                forceUpdateMultiBoundExterior;  // 0C3
+		bool                                                collisionBoxes;                 // 0C4
+		bool                                                runningCellTests;               // 0C5
+		bool                                                runningCellTests2;              // 0C6
+		bool                                                runningGraphicsTests;           // 0C7
+		bool                                                runningCellListGraphicsTests;   // 0C8
+		bool                                                runningSubmergedObjectTest;     // 0C9
+		bool                                                allowUnusedPurge;               // 0CA
+		float                                               cellDeltaX;                     // 0CC
+		float                                               cellDeltaY;                     // 0D0
+		TESWorldSpace*                                      worldSpace;                     // 0D8
+		BSTArray<BSTTuple<TESActorBase*, std::uint16_t>>    deadCount;                      // 0E0
+		NiPointer<QueuedFile>                               preloadedAddonNodes;            // 0F8
+		NiPointer<NiTexture>                                bloodDecalPreload1;             // 100
+		NiPointer<QueuedFile>                               preloadedForms;                 // 108
+		NiPointer<QueuedFile>                               preloadedDefaultModels;         // 110
+		ParticleObjectCache*                                particleCacheHead;              // 118
+		std::uint32_t                                       placeableWaterCount;            // 120
+		NavMeshInfoMap*                                     navMeshInfoMap;                 // 128
+		NiPointer<LoadedAreaBound>                          loadedAreaBound;                // 130
+
+	private:
+		// the side of an exterior cell, in game units
+		static constexpr float CELL_SIZE = 4096.0f;
+
+		// The cells whose references are in the loaded world, in the engine's order
+		template <class F>
+		BSContainer::ForEachResult ForEachLoadedCell(F a_visit)
+		{
+			using enum BSContainer::ForEachResult;
+			if (interiorCell) {
+				return a_visit(*interiorCell);
+			}
+			const auto length = gridCells ? gridCells->dimension : 0;
+			for (std::uint32_t x = 0; x < length; ++x) {
+				for (std::uint32_t y = 0; y < length; ++y) {
+					if (auto* cell = gridCells->GetCell(x, y); cell && cell->IsAttached() && a_visit(*cell) == kStop) {
+						return kStop;
+					}
+				}
+			}
+			auto* skyCell = worldSpace ? worldSpace->GetSkyCell() : nullptr;
+			return skyCell && skyCell->IsAttached() ? a_visit(*skyCell) : kContinue;
+		}
 	};
+	static_assert(sizeof(TES) == 0x138);
+
+	// The physics world the exterior cells share; an interior cell has its own (TESObjectCELL::GetbhkWorld finds either).
+	class ExteriorCellSingleton :
+		public BSTSingletonExplicit<ExteriorCellSingleton>
+	{
+	public:
+		[[nodiscard]] static ExteriorCellSingleton* GetSingleton()
+		{
+			static REL::Relocation<ExteriorCellSingleton**> singleton{ REL::RelocationID(128691, 2689084, 128691, 4796370) };  // VR: tested
+			return *singleton;
+		}
+
+		// members
+		NiPointer<bhkWorld> exteriorWorld;  // 00
+	};
+	static_assert(sizeof(ExteriorCellSingleton) == 0x8);
+
+	// What the engine walks a cell's references with to cull their markers.
+	struct SetCullMarkersFunctor
+	{
+	public:
+		// members
+		bool cull;  // 00
+	};
+	static_assert(sizeof(SetCullMarkersFunctor) == 0x1);
 }

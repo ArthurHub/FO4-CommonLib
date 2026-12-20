@@ -133,6 +133,22 @@ namespace RE
 			}
 		}
 
+		// Turns a place in the world into one on its map, by the world's map scale and offsets, or back when a_toWorld.
+		void AdjustMapMarkerCoord(NiPoint3& a_coord, bool a_toWorld)
+		{
+			using func_t = decltype(&TESWorldSpace::AdjustMapMarkerCoord);
+			static REL::Relocation<func_t> func{ REL::RelocationID(896772, 2202880) };  // VR: tested
+			return func(this, a_coord, a_toWorld);
+		}
+
+		// The cell of what flies above the world: its parent's when it shares that, made on the first call.
+		[[nodiscard]] TESObjectCELL* GetSkyCell()
+		{
+			using func_t = decltype(&TESWorldSpace::GetSkyCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(903020, 2202924) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTHashMap<std::int32_t, TESObjectCELL*>                       cellMap;                  // 040
 		TESObjectCELL*                                                 persistentCell;           // 070

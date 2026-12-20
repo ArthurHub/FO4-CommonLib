@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class TESObjectREFR;
+
 	namespace PowerUtils
 	{
 		struct GridConnection
@@ -57,5 +59,32 @@ namespace RE
 			float                                              load{ 0.0 };       // 6C
 		};
 		static_assert(sizeof(PowerGrid) == 0x70);
+
+		// Which connections a walk of the grid follows
+		struct TraverseConnectionsOptions
+		{
+		public:
+			// members
+			std::uint32_t ignoreMode;  // 0
+			bool          wiredOnly;   // 4
+			bool          inputsOnly;  // 5
+		};
+		static_assert(sizeof(TraverseConnectionsOptions) == 0x8);
+
+		// Whether the workshop object passes power on, as a pylon or a conduit.
+		[[nodiscard]] inline bool ItemIsPowerConnection(const TESObjectREFR& a_refr)
+		{
+			using func_t = decltype(&PowerUtils::ItemIsPowerConnection);
+			static REL::Relocation<func_t> func{ REL::RelocationID(17704, 2195078) };  // VR: tested
+			return func(a_refr);
+		}
+
+		// Whether the workshop object only takes power, as a lamp.
+		[[nodiscard]] inline bool ItemIsPowerReceiver(const TESObjectREFR& a_refr)
+		{
+			using func_t = decltype(&PowerUtils::ItemIsPowerReceiver);
+			static REL::Relocation<func_t> func{ REL::RelocationID(210626, 2195060) };  // VR: tested
+			return func(a_refr);
+		}
 	}
 }

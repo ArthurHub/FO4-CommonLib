@@ -1,0 +1,130 @@
+#pragma once
+
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/NetImmerse/NiPoint.h"
+
+namespace RE
+{
+	class TESObjectCELL;
+
+	// A square grid of dimension * dimension items around a center, which moves with the player.
+	class __declspec(novtable) GridArray
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::GridArray };
+		static constexpr auto VTABLE{ VTABLE::GridArray };
+
+		virtual ~GridArray();  // 00
+
+		// add
+		virtual void DetachAll();                                                                                           // 01
+		virtual void KillAll();                                                                                             // 02
+		virtual bool SetCenter(std::int32_t a_x, std::int32_t a_y);                                                         // 03
+		virtual void Shift(std::int32_t a_x, std::int32_t a_y);                                                             // 04
+		virtual void Detach(std::uint32_t a_x, std::uint32_t a_y) = 0;                                                      // 05
+		virtual void ClearItem(std::uint32_t a_x, std::uint32_t a_y) = 0;                                                   // 06
+		virtual void MoveItem(std::uint32_t a_fromX, std::uint32_t a_fromY, std::uint32_t a_toX, std::uint32_t a_toY) = 0;  // 07
+		virtual void SwapItem(std::uint32_t a_fromX, std::uint32_t a_fromY, std::uint32_t a_toX, std::uint32_t a_toY) = 0;  // 08
+
+		// members
+		std::int32_t  centerX;    // 08
+		std::int32_t  centerY;    // 0C
+		std::uint32_t dimension;  // 10
+	};
+	static_assert(sizeof(GridArray) == 0x18);
+
+	class GridCell
+	{
+	public:
+		// members
+		TESObjectCELL* cell;  // 00
+	};
+	static_assert(sizeof(GridCell) == 0x8);
+
+	// The exterior cells around the player, uGridsToLoad of them on a side: TES::gridCells. A place may hold no cell, or
+	// one that isn't attached yet.
+	class __declspec(novtable) GridCellArray :
+		public GridArray  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::GridCellArray };
+		static constexpr auto VTABLE{ VTABLE::GridCellArray };
+
+		struct QueuedAttach
+		{
+		public:
+			enum class ProgressiveAttachState : std::int32_t
+			{
+				kWorld = 0,
+				kModels = 1,
+				kRegisterCombinedObjectVisibility = 2,
+				kDone = 3
+			};
+
+			// members
+			TESObjectCELL*         cell;         // 00
+			ProgressiveAttachState attachState;  // 08
+		};
+		static_assert(sizeof(QueuedAttach) == 0x10);
+
+		struct QueuedDetach
+		{
+		public:
+			enum class ProgressiveDetachState : std::int32_t
+			{
+				kActorsNext = 0,
+				kRefsNext = 1,
+				kCombinedArtNext = 2,
+				kDone = 3
+			};
+
+			// members
+			TESObjectCELL*         cell;         // 00
+			ProgressiveDetachState detachState;  // 08
+		};
+		static_assert(sizeof(QueuedDetach) == 0x10);
+
+		// The engine keeps the queues off for a scope with it.
+		struct AutoDisableQueuedCellAttachDetach
+		{
+		public:
+			// members
+			GridCellArray* grid;  // 00
+		};
+		static_assert(sizeof(AutoDisableQueuedCellAttachDetach) == 0x8);
+
+		~GridCellArray() override;  // 00
+
+		// override (GridArray)
+		void KillAll() override;                                                                                         // 02
+		bool SetCenter(std::int32_t a_x, std::int32_t a_y) override;                                                     // 03
+		void Detach(std::uint32_t a_x, std::uint32_t a_y) override;                                                      // 05
+		void ClearItem(std::uint32_t a_x, std::uint32_t a_y) override;                                                   // 06
+		void MoveItem(std::uint32_t a_fromX, std::uint32_t a_fromY, std::uint32_t a_toX, std::uint32_t a_toY) override;  // 07
+		void SwapItem(std::uint32_t a_fromX, std::uint32_t a_fromY, std::uint32_t a_toX, std::uint32_t a_toY) override;  // 08
+
+		// The place at a_x and a_y, each from 0 to dimension - 1; null past them.
+		[[nodiscard]] GridCell* Get(std::uint32_t a_x, std::uint32_t a_y) const
+		{
+			using func_t = decltype(&GridCellArray::Get);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1330136, 2194566) };  // VR: tested
+			return func(this, a_x, a_y);
+		}
+
+		// The cell at a_x and a_y, null where there is none.
+		[[nodiscard]] TESObjectCELL* GetCell(std::uint32_t a_x, std::uint32_t a_y) const
+		{
+			const auto* item = Get(a_x, a_y);
+			return item ? item->cell : nullptr;
+		}
+
+		// members
+		GridCell*              gridCell;                       // 18 - dimension * dimension of them, by x, then y
+		std::uint32_t          cellAttachDetachQueueDisabled;  // 20
+		BSTArray<QueuedAttach> queuedAttach;                   // 28
+		BSTArray<QueuedDetach> queuedDetach;                   // 40
+		NiPoint3               worldCenter;                    // 58
+		bool                   landAttached;                   // 64
+	};
+	static_assert(sizeof(GridCellArray) == 0x68);
+}
