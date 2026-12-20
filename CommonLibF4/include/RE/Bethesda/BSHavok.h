@@ -300,7 +300,7 @@ namespace RE
 		static bool SetCollisionGroup(NiAVObject* a_object, std::uint32_t a_group, bool a_recurse, bool a_force)
 		{
 			using func_t = decltype(&bhkWorld::SetCollisionGroup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(717116, 2277722) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(717116, 2277722) };  // VR: tested
 			return func(a_object, a_group, a_recurse, a_force);
 		}
 
@@ -315,7 +315,7 @@ namespace RE
 		static bool SetDismemberedLimb(NiAVObject* a_object, bool a_dismembered, bool a_recurse)
 		{
 			using func_t = decltype(&bhkWorld::SetDismemberedLimb);
-			static REL::Relocation<func_t> func{ REL::VariantID(1566977, 2277726, 0x1DF9770) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1566977, 2277726, 0x1DF9770) };  // VR: tested
 			return func(a_object, a_dismembered, a_recurse);
 		}
 
@@ -475,7 +475,7 @@ namespace RE
 		inline void AddAngularVelocity(NiAVObject* a_object, const NiPoint3& a_velocity, bool a_replace)
 		{
 			using func_t = decltype(&AddAngularVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(54668, 2278097) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(54668, 2278097) };  // VR: tested
 			return func(a_object, a_velocity, a_replace);
 		}
 
@@ -535,7 +535,7 @@ namespace RE
 		[[nodiscard]] inline float GetDamageForImpact(float a_mass, float a_speed)
 		{
 			using func_t = decltype(&GetDamageForImpact);
-			static REL::Relocation<func_t> func{ REL::RelocationID(149676, 2208698) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(149676, 2208698) };  // VR: tested
 			return func(a_mass, a_speed);
 		}
 

@@ -148,7 +148,7 @@ namespace RE
 		void ApplyHardKeyFrame(hknpBodyId a_bodyId, const hkVector4f& a_position, const hkQuaternionf& a_rotation, float a_deltaTime)
 		{
 			using func_t = decltype(&hknpBSWorld::ApplyHardKeyFrame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1272993, 2277676) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1272993, 2277676) };  // VR: tested
 			return func(this, a_bodyId, a_position, a_rotation, a_deltaTime);
 		}
 
@@ -162,7 +162,7 @@ namespace RE
 		void SetBodyCollisionFilterInfo(hknpBodyId a_bodyId, std::uint32_t a_filterInfo, RebuildCachesMode a_cacheBehavior = RebuildCachesMode::kRebuild)
 		{
 			using func_t = decltype(&hknpBSWorld::SetBodyCollisionFilterInfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(101950, 2277679) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(101950, 2277679) };  // VR: tested
 			return func(this, a_bodyId, a_filterInfo, a_cacheBehavior);
 		}
 
@@ -187,7 +187,7 @@ namespace RE
 		void SetBodyStatic(hknpBodyId a_bodyId, RebuildCachesMode a_cacheBehavior = RebuildCachesMode::kRebuild)
 		{
 			using func_t = decltype(&hknpBSWorld::SetBodyStatic);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1058828, 2277683) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1058828, 2277683) };  // VR: tested
 			return func(this, a_bodyId, a_cacheBehavior);
 		}
 
@@ -195,7 +195,7 @@ namespace RE
 		void SetBodyTransform(hknpBodyId a_bodyId, const hkTransformf& a_transform, std::int32_t a_activationBehavior = 0)
 		{
 			using func_t = decltype(&hknpBSWorld::SetBodyTransform);
-			static REL::Relocation<func_t> func{ REL::RelocationID(609585, 2277668) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(609585, 2277668) };  // VR: tested
 			return func(this, a_bodyId, a_transform, a_activationBehavior);
 		}
 

@@ -428,7 +428,7 @@ namespace RE
 		bool ApplyHardKeyframe(const hkTransformf& a_transform, float a_deltaTime)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::ApplyHardKeyframe);
-			static REL::Relocation<func_t> func{ REL::RelocationID(485130, 2277943) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(485130, 2277943) };  // VR: tested
 			return func(this, a_transform, a_deltaTime);
 		}
 
@@ -448,7 +448,7 @@ namespace RE
 		[[nodiscard]] bool IsBodyConstrainedChild()
 		{
 			using func_t = decltype(&bhkNPCollisionObject::IsBodyConstrainedChild);
-			static REL::Relocation<func_t> func{ REL::RelocationID(268211, 2277955) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(268211, 2277955) };  // VR: tested
 			return func(this);
 		}
 
@@ -795,7 +795,7 @@ namespace RE
 		[[nodiscard]] static bool IsHurtfulBody(const hknpBody& a_body, const hknpMotion& a_motion)
 		{
 			using func_t = decltype(&bhkCharacterController::IsHurtfulBody);
-			static REL::Relocation<func_t> func{ REL::RelocationID(731633, 2278228) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(731633, 2278228) };  // VR: tested
 			return func(a_body, a_motion);
 		}
 

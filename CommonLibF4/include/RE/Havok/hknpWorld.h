@@ -510,7 +510,7 @@ namespace RE
 		void SetBodyPosition(hknpBodyId a_bodyId, const hkVector4f& a_position, std::int32_t a_activationBehavior = 0)
 		{
 			using func_t = decltype(&hknpWorld::SetBodyPosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1472754, 2255610) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1472754, 2255610) };  // VR: tested
 			return func(this, a_bodyId, a_position, a_activationBehavior);
 		}
 
@@ -586,7 +586,7 @@ namespace RE
 		void SetBodyQuality(hknpBodyId a_bodyId, std::uint8_t a_qualityId, RebuildCachesMode a_cacheBehavior = RebuildCachesMode::kRebuild)
 		{
 			using func_t = decltype(&hknpWorld::SetBodyQuality);
-			static REL::Relocation<func_t> func{ REL::RelocationID(130358, 2255628) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(130358, 2255628) };  // VR: tested
 			return func(this, a_bodyId, a_qualityId, a_cacheBehavior);
 		}
 
@@ -595,7 +595,7 @@ namespace RE
 		void SetBodyCollisionLookAheadDistance(hknpBodyId a_bodyId, float a_distance, const hkVector4f& a_velocity)
 		{
 			using func_t = decltype(&hknpWorld::SetBodyCollisionLookAheadDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(210021, 2255629) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(210021, 2255629) };  // VR: tested
 			return func(this, a_bodyId, a_distance, a_velocity);
 		}
 
@@ -603,7 +603,7 @@ namespace RE
 		void SetBodyMass(hknpBodyId a_bodyId, float a_mass)
 		{
 			using func_t = decltype(&hknpWorld::SetBodyMass);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1377602, 2255633) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1377602, 2255633) };  // VR: tested
 			return func(this, a_bodyId, a_mass);
 		}
 
@@ -612,7 +612,7 @@ namespace RE
 		void RebuildMotionMassProperties(hknpMotionId a_motionId, std::int32_t a_mode = 1)
 		{
 			using func_t = decltype(&hknpWorld::RebuildMotionMassProperties);
-			static REL::Relocation<func_t> func{ REL::RelocationID(669332, 2255690) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(669332, 2255690) };  // VR: tested
 			return func(this, a_motionId, a_mode);
 		}
 
@@ -949,7 +949,7 @@ namespace RE
 		void SetBodyCollisionFilterInfo(hknpBodyId a_bodyId, std::uint32_t a_filterInfo, std::int32_t a_rebuildCachesMode = 1)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, std::uint32_t, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1114792, 2255626) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1114792, 2255626) };  // VR: tested
 			func(this, a_bodyId, a_filterInfo, a_rebuildCachesMode);
 		}
 
