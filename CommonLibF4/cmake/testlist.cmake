@@ -9,5 +9,6 @@ set(TESTS
 	tests/RE/Havok/hkRefPtrTests.cpp
 	tests/RE/NetImmerse/NiTransformTests.cpp
 	tests/REL/NoGameTests.cpp
+	tests/REL/RelocationTests.cpp
 	tests/REL/VersionTests.cpp
 )

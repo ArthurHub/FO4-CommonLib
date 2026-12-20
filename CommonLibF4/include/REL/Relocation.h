@@ -194,11 +194,15 @@ namespace REL
 		template <class T>
 		inline constexpr bool is_x64_pod_v = is_x64_pod<T>::value;
 
+		/**
+		 * Calls a member function that writes its result to a place the caller gives, and returns that result. What the
+		 * function wrote is moved out and destroyed here, as it would be for a call the compiler made.
+		 */
 		template <
 			class F,
 			class First,
 			class... Rest>
-		decltype(auto) invoke_member_function_non_pod(F&& a_func, First&& a_first, Rest&&... a_rest)  //
+		std::invoke_result_t<F, First, Rest...> invoke_member_function_non_pod(F&& a_func, First&& a_first, Rest&&... a_rest)  //
 			noexcept(std::is_nothrow_invocable_v<F, First, Rest...>)
 		{
 			using result_t = std::invoke_result_t<F, First, Rest...>;
@@ -207,7 +211,14 @@ namespace REL
 			using func_t = member_function_non_pod_type_t<F>;
 			auto func = stl::unrestricted_cast<func_t*>(std::forward<F>(a_func));
 
-			return func(std::forward<First>(a_first), std::addressof(result), std::forward<Rest>(a_rest)...);
+			struct destroyer
+			{
+				~destroyer() { std::destroy_at(std::addressof(object)); }
+
+				result_t& object;
+			};
+			const destroyer written{ func(std::forward<First>(a_first), std::addressof(result), std::forward<Rest>(a_rest)...) };
+			return std::move(written.object);
 		}
 
 		std::optional<std::string> sha512(std::span<const std::byte> a_data);
