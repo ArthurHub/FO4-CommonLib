@@ -2008,7 +2008,9 @@ namespace RE
 			return func(this, a_race, a_player, a_unk);
 		}
 
-		// The part of unequipping that is the actor's own. ActorEquipManager::UnequipObject is the whole of it.
+		// The part of unequipping that is the actor's own. ActorEquipManager::UnequipObject is the whole of it. It does nothing when
+		// a_params.equipSlot isn't the slot of the equipped copy: BGSEquipType::GetEquipSlotForForm with the copy's instance data,
+		// as a weapon's mods may change it.
 		void UnequipObject(TESBoundObject* a_object, ObjectEquipParams& a_params)
 		{
 			using func_t = decltype(&Actor::UnequipObject);
