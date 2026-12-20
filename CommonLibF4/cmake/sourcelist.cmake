@@ -37,6 +37,7 @@ set(SOURCES
 	include/RE/Bethesda/BGSTextureSet.h
 	include/RE/Bethesda/BSAnimationGraph.h
 	include/RE/Bethesda/BSAttachTechniques.h
+	include/RE/Bethesda/BSAudio.h
 	include/RE/Bethesda/BSAudioManager.h
 	include/RE/Bethesda/BSAudioUtil.h
 	include/RE/Bethesda/BSBTreeFile.h
@@ -198,6 +199,7 @@ set(SOURCES
 	include/RE/Bethesda/Interface3D.h
 	include/RE/Bethesda/InventoryUserUIUtils.h
 	include/RE/Bethesda/ItemCrafted.h
+	include/RE/Bethesda/LipSynchAnim.h
 	include/RE/Bethesda/MagicItems.h
 	include/RE/Bethesda/Main.h
 	include/RE/Bethesda/MemoryManager.h
@@ -232,6 +234,7 @@ set(SOURCES
 	include/RE/Bethesda/Sky.h
 	include/RE/Bethesda/SplineUtils.h
 	include/RE/Bethesda/TES.h
+	include/RE/Bethesda/TESAudio.h
 	include/RE/Bethesda/TESBoundAnimObjects.h
 	include/RE/Bethesda/TESBoundObjects.h
 	include/RE/Bethesda/TESCamera.h
@@ -438,6 +441,10 @@ set(SOURCES
 	include/REX/W32/SHELL32.h
 	include/REX/W32/USER32.h
 	include/REX/W32/VERSION.h
+	include/REX/W32/X3DAUDIO.h
+	include/REX/W32/XAPO.h
+	include/REX/W32/XAUDIO2.h
+	include/REX/W32/XAUDIO2FX.h
 	include/REX/W32/XINPUT.h
 	src/F4SE/API.cpp
 	src/F4SE/Impl/PCH.cpp

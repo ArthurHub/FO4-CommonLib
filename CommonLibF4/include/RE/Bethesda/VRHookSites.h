@@ -109,6 +109,16 @@ namespace RE::VRHookSites
 	// everywhere.  // VR: tested
 	inline constexpr CallSite InitPipboyIsPipboyLightOn{ 0xC34AB1, 0xF27790 };
 
+	// The calls of BGSAudio::PlaySoundDescriptor that play an item's equip and unequip sounds; the last is in the player's
+	// fast equip sound handler. ROCK redirects them.  // VR: checked
+	inline constexpr CallSite EquipSound1{ 0xFF48D1, 0x81FBF0 };
+	inline constexpr CallSite EquipSound2{ 0xFF6046, 0x81FBF0 };
+	inline constexpr CallSite UnequipSound1{ 0xFF4961, 0x81FBF0 };
+	inline constexpr CallSite UnequipSound2{ 0xFF5EE6, 0x81FBF0 };
+	inline constexpr CallSite FastEquipSound{ 0xFF4572, 0x81FBF0 };
+	// The call of Actor::GetItemSound for the player's pickup and putdown sound: null plays nothing.  // VR: checked
+	inline constexpr CallSite PlayerItemSound{ 0xF2073A, 0xDC13D0 };
+
 	// Rendering.  // VR: tested
 
 	// The scene depth-stencil is bound while this commits the graphics state.

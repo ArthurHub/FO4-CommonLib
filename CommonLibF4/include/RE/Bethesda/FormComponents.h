@@ -227,7 +227,14 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSIMusicTrack };
 		static constexpr auto VTABLE{ VTABLE::BSIMusicTrack };
 
-		enum class MUSIC_STATUS;
+		enum class MUSIC_STATUS
+		{
+			kInactive = 0,
+			kPlaying = 1,
+			kPaused = 2,
+			kFinishing = 3,
+			kFinished = 4
+		};
 
 		virtual ~BSIMusicTrack() = default;  // 00
 

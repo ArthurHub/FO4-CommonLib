@@ -1,0 +1,63 @@
+#pragma once
+
+#include "RE/Bethesda/BSResource/BSResourceEnums.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
+
+namespace RE
+{
+	namespace BSExternalAudioIO
+	{
+		// The sound data of a file the engine reads for the audio manager: a voice file's, which follows its lip data.
+		class ExternalLoad :
+			public BSIntrusiveRefCounted  // 00
+		{
+		public:
+			// members
+			std::uint32_t bufferSize;    // 04
+			std::uint32_t sourceSize;    // 08
+			std::uint32_t streamOffset;  // 0C
+			void*         buffer;        // 10
+		};
+		static_assert(sizeof(ExternalLoad) == 0x18);
+
+		class __declspec(novtable) ExternalIOInterface
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSExternalAudioIO__ExternalIOInterface };
+			static constexpr auto VTABLE{ VTABLE::BSExternalAudioIO__ExternalIOInterface };
+
+			virtual ~ExternalIOInterface() = default;  // 00
+
+			// add
+			virtual BSResource::ErrorCode Request(const BSResource::ID& a_file, ExternalLoad*& a_load) = 0;  // 01
+		};
+		static_assert(sizeof(ExternalIOInterface) == 0x8);
+
+		// The start of a .fuz voice file: "FUZE", then the size of the lip data before the sound.
+		struct LipVoiceHeader
+		{
+		public:
+			// members
+			std::uint32_t magic;    // 0
+			std::uint32_t version;  // 4
+			std::uint32_t lipSize;  // 8
+		};
+		static_assert(sizeof(LipVoiceHeader) == 0xC);
+	}
+
+	class LipSynchAnim
+	{
+	public:
+		// members
+		std::uint32_t                   numFrames;          // 00
+		std::int32_t                    startingFrame;      // 04
+		std::uint32_t                   numPhonemeTargets;  // 08
+		float**                         phonemesByFrame;    // 10
+		float**                         modifiersByFrame;   // 18 - null without gestures
+		float*                          frameData;          // 20
+		bool                            hasGestures;        // 28
+		std::uint32_t                   versionNumber;      // 2C
+		BSExternalAudioIO::ExternalLoad voiceData;          // 30
+	};
+	static_assert(sizeof(LipSynchAnim) == 0x48);
+}

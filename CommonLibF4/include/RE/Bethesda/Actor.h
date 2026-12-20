@@ -1552,6 +1552,22 @@ namespace RE
 			return func(this, a_action, a_target);
 		}
 
+		// The sound of an item this actor picks up or puts down, or, with a_use, of an aid item being consumed.
+		[[nodiscard]] BGSSoundDescriptorForm* GetItemSound(TESBoundObject* a_item, bool a_pickup, bool a_use)
+		{
+			using func_t = decltype(&Actor::GetItemSound);
+			static REL::Relocation<func_t> func{ REL::VariantID(535667, 2229587, 0xDC13D0) };  // VR: tested
+			return func(this, a_item, a_pickup, a_use);
+		}
+
+		// Plays the sound with this editor ID where the actor is, following its 3D. a_handle gets the sound, and is returned.
+		BSSoundHandle& PlaySoundByEditorName(BSSoundHandle& a_handle, const char* a_editorName, bool a_loop, std::uint32_t a_usageFlags) const
+		{
+			using func_t = decltype(&Actor::PlaySoundByEditorName);
+			static REL::Relocation<func_t> func{ REL::VariantID(763587, 2230172, 0xDFA470) };  // VR: tested
+			return func(this, a_handle, a_editorName, a_loop, a_usageFlags);
+		}
+
 		void ReEquipAll()
 		{
 			using func_t = decltype(&Actor::ReEquipAll);
@@ -1697,6 +1713,13 @@ namespace RE
 			using func_t = decltype(&Actor::SwitchRace);
 			static REL::Relocation<func_t> func{ REL::RelocationID(982494, 0) };  // VR: checked
 			return func(this, a_race, a_player, a_unk);
+		}
+
+		void UpdateVoiceTimer(bool a_force)
+		{
+			using func_t = decltype(&Actor::UpdateVoiceTimer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1160883, 2230178) };  // VR: checked
+			return func(this, a_force);
 		}
 
 		void TrespassAlarm(TESObjectREFR* a_refr, TESForm* a_owner, std::int32_t a_crime)

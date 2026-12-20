@@ -1,0 +1,226 @@
+#pragma once
+
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/NetImmerse/NiPoint.h"
+#include "REX/W32/X3DAUDIO.h"
+#include "REX/W32/XAPO.h"
+#include "REX/W32/XAUDIO2.h"
+#include "REX/W32/XAUDIO2FX.h"
+
+namespace RE
+{
+	class BSGameSound;
+	class BSIReverbType;
+
+	namespace BSResource
+	{
+		struct ID;
+	}
+
+	namespace BSAudioMonitor
+	{
+		// Where a sound is measured as it plays: the monitor BSAudio::CreateMonitor made, and how much of the sound it gets.
+		class Request
+		{
+		public:
+			Request(std::uint16_t a_monitorID, float a_sendLevel) noexcept :
+				sendLevel(a_sendLevel), monitorID(a_monitorID)
+			{}
+
+			// members
+			float         sendLevel;  // 0
+			std::uint16_t monitorID;  // 4
+		};
+		static_assert(sizeof(Request) == 0x8);
+
+		// What BSAudio::GetReceiver gives: a pointer to the monitor's amplitude, which the audio thread writes.
+		class Receiver
+		{
+		public:
+			explicit Receiver(const float* a_amplitude) noexcept :
+				amplitude(a_amplitude)
+			{}
+
+			[[nodiscard]] float GetAmplitude() const noexcept { return *amplitude; }
+
+			// members
+			const float* amplitude;  // 0
+		};
+		static_assert(sizeof(Receiver) == 0x8);
+	}
+
+	class __declspec(novtable) BSAudioListener
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSAudioListener };
+		static constexpr auto VTABLE{ VTABLE::BSAudioListener };
+
+		virtual ~BSAudioListener() = default;  // 00
+
+		// add
+		virtual void SetPosition(const NiPoint3& a_position) = 0;                         // 01
+		virtual void SetOrientation(const NiPoint3& a_front, const NiPoint3& a_top) = 0;  // 02
+
+		// members
+		NiPoint3      position;          // 08
+		NiPoint3      frontOrientation;  // 14
+		NiPoint3      topOrientation;    // 20
+		NiPoint3      velocity;          // 2C
+		std::uint64_t timeLastUpdated;   // 38
+		float         unk40;             // 40
+	};
+	static_assert(sizeof(BSAudioListener) == 0x48);
+
+	class __declspec(novtable) BSXAudio2AudioListener :
+		public BSAudioListener  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSXAudio2AudioListener };
+		static constexpr auto VTABLE{ VTABLE::BSXAudio2AudioListener };
+
+		// members
+		REX::W32::X3DAUDIO_LISTENER x3DListener;  // 48 - y and z are swapped, as X3DAudio has them
+	};
+	static_assert(sizeof(BSXAudio2AudioListener) == 0x80);
+
+	// The audio platform behind BSAudioManager: BSXAudio2Audio, or one that plays nothing when that fails to start.
+	class __declspec(novtable) BSAudio
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSAudio };
+		static constexpr auto VTABLE{ VTABLE::BSAudio };
+
+		virtual ~BSAudio() = default;  // 00
+
+		// add
+		virtual bool                     Init() { return initialized = true; }                                           // 01
+		virtual void                     Shutdown() { initialized = false; }                                             // 02
+		virtual BSGameSound*             GetGameSound(const BSResource::ID& a_file) = 0;                                 // 03
+		virtual void                     ReleaseGameSound(BSGameSound* a_sound) = 0;                                     // 04
+		virtual const BSFixedString&     GetSystemName() = 0;                                                            // 05
+		virtual void                     ApplyReverbType(std::uint8_t, const BSIReverbType*, std::uint64_t) { return; }  // 06 - the reverb's index, its type, how long the change takes
+		virtual void                     Initialize3D() { return; }                                                      // 07
+		virtual void                     Unk_08() { return; }                                                            // 08
+		virtual std::uint32_t            CreateMonitor([[maybe_unused]] float a_decayTime) { return 0; }                 // 09
+		virtual void                     ReleaseMonitor([[maybe_unused]] std::uint32_t a_monitorID) { return; }          // 0A
+		virtual BSAudioMonitor::Receiver GetReceiver(std::uint32_t a_monitorID) = 0;                                     // 0B
+		virtual void                     GetDeviceInfo() { return; }                                                     // 0C
+
+		// members
+		BSAudioListener* listener;        // 08
+		std::uint32_t    outputChannels;  // 10
+		bool             initialized;     // 14
+	};
+	static_assert(sizeof(BSAudio) == 0x18);
+
+	class __declspec(novtable) BSXAudio2Audio :
+		public BSAudio  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSXAudio2Audio };
+		static constexpr auto VTABLE{ VTABLE::BSXAudio2Audio };
+
+		// Null until it has started, and for good when XAudio 2 doesn't start.
+		[[nodiscard]] static BSXAudio2Audio* GetSingleton()
+		{
+			static REL::Relocation<BSXAudio2Audio**> singleton{ REL::RelocationID(1345596, 2703146) };  // VR: checked
+			return *singleton;
+		}
+
+		// members
+		REX::W32::X3DAUDIO_HANDLE x3DHandle;  // 18
+	};
+	static_assert(sizeof(BSXAudio2Audio) == 0x30);
+
+	// A reverb voice and the two settings it moves between, over the ticks from transitionStart to transitionEnd.
+	struct ReverbSendData
+	{
+	public:
+		// members
+		REX::W32::XAUDIO2FX_REVERB_I3DL2_PARAMETERS currentParams;    // 00
+		REX::W32::XAUDIO2FX_REVERB_I3DL2_PARAMETERS targetParams;     // 34
+		REX::W32::IUnknown*                         effectAPO;        // 68
+		REX::W32::IXAudio27SubmixVoice*             reverbVoice;      // 70
+		std::uint64_t                               transitionStart;  // 78
+		std::uint64_t                               transitionEnd;    // 80
+	};
+	static_assert(sizeof(ReverbSendData) == 0x88);
+
+	class __declspec(novtable) BSXAudio2Graph :
+		public REX::W32::IXAudio2EngineCallback  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::__BSXAudio2Graph };
+		static constexpr auto VTABLE{ VTABLE::__BSXAudio2Graph };
+
+		[[nodiscard]] static BSXAudio2Graph* GetSingleton()
+		{
+			static REL::Relocation<BSXAudio2Graph**> singleton{ REL::RelocationID(1219921, 2703127) };  // VR: tested
+			return *singleton;
+		}
+
+		// override (REX::W32::IXAudio2EngineCallback)
+		void OnProcessingPassStart() noexcept override { return; }  // 00
+		void OnProcessingPassEnd() noexcept override                // 01
+		{
+			using func_t = void (*)(BSXAudio2Graph*);
+			static REL::Relocation<func_t> func{ REL::VariantID(351273, 2267567, 0x1B765D0) };  // VR: checked
+			return func(this);
+		}
+		void OnCriticalError(REX::W32::HRESULT) noexcept override { return; }  // 02
+
+		BSXAudio2Graph* ctor(bool a_protected)
+		{
+			using func_t = decltype(&BSXAudio2Graph::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(799447, 2267547) };  // VR: checked
+			return func(this, a_protected);
+		}
+
+		// members
+		REX::W32::IXAudio27*               instance;           // 008
+		REX::W32::IXAudio27MasteringVoice* masteringVoice;     // 010
+		ReverbSendData                     reverbSends[2];     // 018
+		std::uint32_t                      masterChannelMask;  // 128
+		std::uint32_t                      outputChannels;     // 12C
+		bool                               reverbInitialized;  // 130
+		bool                               valid;              // 131
+		bool                               canMonitor;         // 132
+	};
+	static_assert(sizeof(BSXAudio2Graph) == 0x138);
+
+	// The base of an audio effect, from the DirectX SDK's samples.
+	class __declspec(novtable) CXAPOBase :
+		public REX::W32::IXAPO  // 00
+	{
+	public:
+		// add
+		virtual REX::W32::HRESULT ValidateFormatDefault(REX::W32::WAVEFORMATEX* a_format, REX::W32::BOOL a_overwrite) noexcept = 0;  // 0D
+		virtual ~CXAPOBase() = default;                                                                                              // 0E
+
+		// members
+		const REX::W32::XAPO_REGISTRATION_PROPERTIES* registrationProperties;  // 08
+		void*                                         matrixMixFunction;       // 10
+		float*                                        matrixCoefficients;      // 18
+		std::uint32_t                                 srcFormatType;           // 20
+		REX::W32::BOOL                                isScalarMatrix;          // 24
+		REX::W32::BOOL                                isLocked;                // 28
+		std::int32_t                                  referenceCount;          // 2C
+	};
+	static_assert(sizeof(CXAPOBase) == 0x30);
+
+	// The effect behind BSAudio::CreateMonitor: it keeps the amplitude of what passes through it.
+	class __declspec(novtable) MonitorAPO :
+		public CXAPOBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::__MonitorAPO };
+		static constexpr auto VTABLE{ VTABLE::__MonitorAPO };
+
+		// members
+		std::uint32_t numChannels;  // 30
+		float         amplitude;    // 34 - what BSAudioMonitor::Receiver points at
+		float         decay;        // 38
+		float         decayTime;    // 3C
+	};
+	static_assert(sizeof(MonitorAPO) == 0x40);
+}

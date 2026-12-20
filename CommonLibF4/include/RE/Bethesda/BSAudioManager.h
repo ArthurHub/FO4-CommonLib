@@ -1,9 +1,11 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTList.h"
+#include "RE/Bethesda/FormComponents.h"
 #include "RE/NetImmerse/NiAVObject.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
@@ -15,11 +17,9 @@ namespace RE
 		class ExternalIOInterface;
 	}
 
+	class BSAudio;
 	class BSAudioManagerThread;
 	class BSGameSound;
-	class BSISoundDescriptor;
-	struct BSISoundDescriptor::ExtraResolutionData;
-	class BSISoundOutputModel;
 	class BSMultisound;
 	class BSSoundInfo;
 	class SoundMessageList;
@@ -70,10 +70,50 @@ namespace RE
 		};
 		static_assert(sizeof(SyncedPlaybackManager) == 0x18);
 
+		enum class State : std::uint32_t
+		{
+			kManagerInitialized = 1 << 0,
+			kPlatformInitialized = 1 << 1,
+			kPlatformInitFailed = 1 << 2,
+			kCacheEnabled = 1 << 3,
+			kShuttingDown = 1 << 4,
+			kRunDisabled = 1 << 5
+		};
+
 		[[nodiscard]] static BSAudioManager* GetSingleton()
 		{
 			static REL::Relocation<BSAudioManager**> singleton{ REL::RelocationID(1321158, 2703058) };
 			return *singleton;
+		}
+
+		// The platform the manager plays through: a BSXAudio2Audio, or one that plays nothing when that failed to start.
+		[[nodiscard]] static BSAudio* GetPlatformSingleton()
+		{
+			using func_t = decltype(&BSAudioManager::GetPlatformSingleton);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1117951, 2267094) };  // VR: tested
+			return func();
+		}
+
+		[[nodiscard]] float GetListenerDistance(const NiPoint3& a_position)
+		{
+			using func_t = decltype(&BSAudioManager::GetListenerDistance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1442297, 2267159) };  // VR: checked
+			return func(this, a_position);
+		}
+
+		// Gives a handle of a new sound, which Play starts. False, with an empty handle, when the descriptor has nothing to play.
+		bool GetSoundHandle(BSSoundHandle& a_handle, const BSISoundDescriptor* a_descriptor, float a_distance, std::uint32_t a_usageFlags, BSISoundDescriptor::ExtraResolutionData* a_data = nullptr)
+		{
+			using func_t = decltype(&BSAudioManager::GetSoundHandle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1419045, 2267105) };  // VR: tested
+			return func(this, a_handle, a_descriptor, a_distance, a_usageFlags, a_data);
+		}
+
+		void GetSoundHandleByFile(BSSoundHandle& a_handle, const BSResource::ID& a_file, std::uint32_t a_usageFlags, std::uint8_t a_priority)
+		{
+			using func_t = decltype(&BSAudioManager::GetSoundHandleByFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(37039, 2267103) };  // VR: tested
+			return func(this, a_handle, a_file, a_usageFlags, a_priority);
 		}
 
 		void GetSoundHandleByName(BSSoundHandle& a_handle, const char* a_soundName, float a_distance, std::uint32_t a_usageFlags, BSISoundDescriptor::ExtraResolutionData* a_data)
@@ -107,7 +147,7 @@ namespace RE
 		std::uint32_t                                             audioCacheSize;              // 200
 		std::uint32_t                                             maxAudioCacheSize;           // 204
 		std::uint32_t                                             maxSizeForCachedSound;       // 208
-		std::uint32_t                                             stateFlags;                  // 20C
+		REX::EnumSet<State, std::uint32_t>                        stateFlags;                  // 20C
 		float                                                     masterVolume;                // 210
 		std::uint8_t                                              asyncPriorityThreshold;      // 214
 		float                                                     invSpeedInUnitsPerMS;        // 218

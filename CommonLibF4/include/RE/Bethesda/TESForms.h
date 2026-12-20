@@ -3083,6 +3083,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSSoundDescriptorForm };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kSNDR };
 
+		[[nodiscard]] bool GetIsLoop() const
+		{
+			using func_t = decltype(&BGSSoundDescriptorForm::GetIsLoop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(13527, 2203593) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BGSSoundDescriptor* impl;  // 28
 	};

@@ -174,6 +174,39 @@ namespace REX::W32
 	};
 }
 
+#pragma pack(push, 1)
+
+namespace REX::W32
+{
+	struct WAVEFORMATEX
+	{
+		std::uint16_t formatTag;       // 00
+		std::uint16_t channels;        // 02
+		std::uint32_t samplesPerSec;   // 04
+		std::uint32_t avgBytesPerSec;  // 08
+		std::uint16_t blockAlign;      // 0C
+		std::uint16_t bitsPerSample;   // 0E
+		std::uint16_t size;            // 10
+	};
+	static_assert(sizeof(WAVEFORMATEX) == 0x12);
+
+	struct WAVEFORMATEXTENSIBLE
+	{
+		WAVEFORMATEX format;  // 00
+		union
+		{
+			std::uint16_t validBitsPerSample;
+			std::uint16_t samplesPerBlock;
+			std::uint16_t reserved;
+		} samples;                  // 12
+		std::uint32_t channelMask;  // 14
+		GUID          subFormat;    // 18
+	};
+	static_assert(sizeof(WAVEFORMATEXTENSIBLE) == 0x28);
+}
+
+#pragma pack(pop)
+
 namespace REX::W32
 {
 	constexpr bool SUCCESS(const HRESULT a_result)
