@@ -684,7 +684,7 @@ namespace RE
 		static void Send(TESFormID a_oldContainer, TESFormID a_newContainer, TESFormID a_baseObject, std::int32_t a_count, TESFormID a_reference, std::uint16_t a_uniqueID)
 		{
 			using func_t = decltype(&TESContainerChangedEvent::Send);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1111666, 2201594) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1111666, 2201594) };  // VR: tested
 			return func(a_oldContainer, a_newContainer, a_baseObject, a_count, a_reference, a_uniqueID);
 		}
 

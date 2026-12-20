@@ -785,7 +785,7 @@ namespace RE
 		void HandleBumpedCharacter(bhkCharacterController& a_other, const hkContactPoint& a_contact)
 		{
 			using func_t = decltype(&bhkCharacterController::HandleBumpedCharacter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(448223, 2278232) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(448223, 2278232) };  // VR: tested
 			return func(this, a_other, a_contact);
 		}
 
@@ -815,7 +815,7 @@ namespace RE
 		void ProcessHurtfulBody(const hknpBodyId& a_bodyId, const hkContactPoint& a_contact)
 		{
 			using func_t = decltype(&bhkCharacterController::ProcessHurtfulBody);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1553911, 2278231) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1553911, 2278231) };  // VR: tested
 			return func(this, a_bodyId, a_contact);
 		}
 
@@ -825,7 +825,7 @@ namespace RE
 		void SetBumperEnabled(bool a_enabled)
 		{
 			using func_t = decltype(&bhkCharacterController::SetBumperEnabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(414489, 2278199) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(414489, 2278199) };  // VR: tested
 			return func(this, a_enabled);
 		}
 
@@ -835,7 +835,7 @@ namespace RE
 		void SetVelocityModifier(const NiPoint3A& a_distance, float a_seconds)
 		{
 			using func_t = decltype(&bhkCharacterController::SetVelocityModifier);
-			static REL::Relocation<func_t> func{ REL::RelocationID(60014, 2278213) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(60014, 2278213) };  // VR: tested
 			return func(this, a_distance, a_seconds);
 		}
 

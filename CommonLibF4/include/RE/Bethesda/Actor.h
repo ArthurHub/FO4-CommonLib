@@ -1819,7 +1819,7 @@ namespace RE
 		void OnMagazineEmpty(BGSEquipIndex a_equipIndex)
 		{
 			using func_t = decltype(&Actor::OnMagazineEmpty);
-			static REL::Relocation<func_t> func{ REL::RelocationID(763822, 2231137) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(763822, 2231137) };  // VR: tested
 			return func(this, a_equipIndex);
 		}
 
@@ -2019,7 +2019,7 @@ namespace RE
 		void UpdateVoiceTimer(bool a_force)
 		{
 			using func_t = decltype(&Actor::UpdateVoiceTimer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1160883, 2230178) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1160883, 2230178) };  // VR: tested
 			return func(this, a_force);
 		}
 
@@ -2247,7 +2247,7 @@ namespace RE
 		bool UseObject(Actor* a_actor, const BGSObjectInstanceT<TESBoundObject>& a_object, ObjectEquipParams& a_params)
 		{
 			using func_t = decltype(&ActorEquipManager::UseObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(301794, 2231408) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(301794, 2231408) };  // VR: tested
 			return func(this, a_actor, a_object, a_params);
 		}
 	};

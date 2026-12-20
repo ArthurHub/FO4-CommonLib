@@ -678,7 +678,7 @@ namespace RE
 		static void EjectShellCasing(TESObjectREFR& a_shooter, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, BGSEquipIndex a_equipIndex)
 		{
 			using func_t = decltype(&TESObjectWEAP::EjectShellCasing);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1578899, 2198917) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1578899, 2198917) };  // VR: tested
 			return func(a_shooter, a_weapon, a_equipIndex);
 		}
 
@@ -686,7 +686,7 @@ namespace RE
 		static void Fire(const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, TESObjectREFR* a_shooter, BGSEquipIndex a_equipIndex, TESAmmo* a_ammo, AlchemyItem* a_poison)
 		{
 			using func_t = decltype(&TESObjectWEAP::Fire);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1056037, 2198960) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1056037, 2198960) };  // VR: tested
 			return func(a_weapon, a_shooter, a_equipIndex, a_ammo, a_poison);
 		}
 
@@ -695,7 +695,7 @@ namespace RE
 		[[nodiscard]] NiAVObject* GetFireNode(NiAVObject* a_weapon3D, NiAVObject* a_attached3D, bool a_useRoot)
 		{
 			using func_t = decltype(&TESObjectWEAP::GetFireNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(154322, 2198953) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(154322, 2198953) };  // VR: tested
 			return func(this, a_weapon3D, a_attached3D, a_useRoot);
 		}
 

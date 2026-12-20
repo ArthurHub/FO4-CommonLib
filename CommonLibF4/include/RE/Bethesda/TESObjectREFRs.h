@@ -392,7 +392,7 @@ namespace RE
 		void EquipItem(TESBoundObject* a_object, std::uint32_t a_count, ExtraDataList* a_extra, BGSEquipIndex a_equipIndex, bool a_locked)
 		{
 			using func_t = decltype(&BGSInventoryList::EquipItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(348096, 2194166) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(348096, 2194166) };  // VR: tested
 			return func(this, a_object, a_count, a_extra, a_equipIndex, a_locked);
 		}
 

@@ -52,7 +52,7 @@ namespace RE
 		bool FadeTo(std::uint16_t a_attenuation, std::uint16_t a_milliseconds)
 		{
 			using func_t = decltype(&BSSoundHandle::FadeTo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(446556, 2267074) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(446556, 2267074) };  // VR: tested
 			return func(this, a_attenuation, a_milliseconds);
 		}
 
@@ -60,7 +60,7 @@ namespace RE
 		bool FadeVolume(float a_volume, std::uint16_t a_unk1, std::uint16_t a_unk2, std::uint16_t a_unk3)
 		{
 			using func_t = decltype(&BSSoundHandle::FadeVolume);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1033816, 2267058) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1033816, 2267058) };  // VR: tested
 			return func(this, a_volume, a_unk1, a_unk2, a_unk3);
 		}
 
@@ -75,7 +75,7 @@ namespace RE
 		[[nodiscard]] bool IsEnvelopeLoop() const
 		{
 			using func_t = decltype(&BSSoundHandle::IsEnvelopeLoop);
-			static REL::Relocation<func_t> func{ REL::RelocationID(529498, 2267051) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(529498, 2267051) };  // VR: tested
 			return func(this);
 		}
 
@@ -120,7 +120,7 @@ namespace RE
 		bool PlayAfter(std::uint64_t a_delay)
 		{
 			using func_t = decltype(&BSSoundHandle::PlayAfter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(557072, 2267043) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(557072, 2267043) };  // VR: tested
 			return func(this, a_delay);
 		}
 
@@ -135,14 +135,14 @@ namespace RE
 		bool SetFrequency(float a_frequency)
 		{
 			using func_t = decltype(&BSSoundHandle::SetFrequency);
-			static REL::Relocation<func_t> func{ REL::VariantID(940583, 2267059, 0x1B4AE90) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(940583, 2267059, 0x1B4AE90) };  // VR: tested
 			return func(this, a_frequency);
 		}
 
 		bool SetFrequencyVariance(std::uint8_t a_variance)
 		{
 			using func_t = decltype(&BSSoundHandle::SetFrequencyVariance);
-			static REL::Relocation<func_t> func{ REL::VariantID(1552262, 2267060, 0x1B4AEE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1552262, 2267060, 0x1B4AEE0) };  // VR: tested
 			return func(this, a_variance);
 		}
 
@@ -156,7 +156,7 @@ namespace RE
 		void SetOutputModel(const BSISoundOutputModel* a_outputModel)
 		{
 			using func_t = decltype(&BSSoundHandle::SetOutputModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(170407, 2267053) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(170407, 2267053) };  // VR: tested
 			return func(this, a_outputModel);
 		}
 
@@ -170,7 +170,7 @@ namespace RE
 		bool SetStaticAttenuation(std::uint16_t a_attenuation)
 		{
 			using func_t = decltype(&BSSoundHandle::SetStaticAttenuation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(581557, 2267061) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(581557, 2267061) };  // VR: tested
 			return func(this, a_attenuation);
 		}
 

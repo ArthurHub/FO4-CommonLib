@@ -429,7 +429,7 @@ namespace RE
 		void WriteStackData(BSTSmartPointer<Stack> a_stack, StackDataWriteFunctor& a_writeFunc)
 		{
 			using func_t = decltype(&BGSInventoryItem::WriteStackData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(224388, 2194126) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(224388, 2194126) };  // VR: tested
 			return func(this, a_stack, a_writeFunc);
 		}
 

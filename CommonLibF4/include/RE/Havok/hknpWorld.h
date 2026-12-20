@@ -794,7 +794,7 @@ namespace RE
 		hknpActionManager* GetActionManager()
 		{
 			using func_t = decltype(&hknpWorld::GetActionManager);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1548356, 2255709) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1548356, 2255709) };  // VR: tested
 			return func(this);
 		}
 

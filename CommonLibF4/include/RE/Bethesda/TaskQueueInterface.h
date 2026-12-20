@@ -41,7 +41,7 @@ namespace RE
 		void QueueAttachWeapon(Actor* a_actor, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, BGSEquipIndex a_equipIndex)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueAttachWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(916430, 2229228) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(916430, 2229228) };  // VR: tested
 			return func(this, a_actor, a_weapon, a_equipIndex);
 		}
 

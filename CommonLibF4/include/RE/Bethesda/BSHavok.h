@@ -284,7 +284,7 @@ namespace RE
 		bool AddObjects(NiAVObject* a_object, bool a_recurse, bool a_notify, std::uint32_t a_group, bool a_force, const bhkIAddToWorld* a_addToWorld = nullptr)
 		{
 			using func_t = decltype(&bhkWorld::AddObjects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(585426, 2277719) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(585426, 2277719) };  // VR: tested
 			return func(this, a_object, a_recurse, a_notify, a_group, a_force, a_addToWorld);
 		}
 
@@ -293,7 +293,7 @@ namespace RE
 		void AddObjectsAndMoveController(NiAVObject* a_object, NiAVObject* a_collision)
 		{
 			using func_t = decltype(&bhkWorld::AddObjectsAndMoveController);
-			static REL::Relocation<func_t> func{ REL::RelocationID(398592, 2277720) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(398592, 2277720) };  // VR: tested
 			return func(this, a_object, a_collision);
 		}
 
@@ -308,7 +308,7 @@ namespace RE
 		static bool Enable(NiAVObject* a_object, bool a_enable, bool a_recurse, bool a_force)
 		{
 			using func_t = decltype(&bhkWorld::Enable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(343580, 2277725) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(343580, 2277725) };  // VR: tested
 			return func(a_object, a_enable, a_recurse, a_force);
 		}
 
@@ -544,14 +544,14 @@ namespace RE
 		inline void SetTelekinesisObject(bhkNPCollisionObject* a_object, float a_value)
 		{
 			using func_t = decltype(&SetTelekinesisObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1438266, 2208702) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438266, 2208702) };  // VR: tested
 			return func(a_object, a_value);
 		}
 
 		inline void ClearTelekinesisObject(bhkNPCollisionObject* a_object)
 		{
 			using func_t = decltype(&ClearTelekinesisObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1518048, 2208703) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1518048, 2208703) };  // VR: tested
 			return func(a_object);
 		}
 	}

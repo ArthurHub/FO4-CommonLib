@@ -164,7 +164,7 @@ namespace RE
 		void OnProcessingPassEnd() noexcept override                // 01
 		{
 			using func_t = void (*)(BSXAudio2Graph*);
-			static REL::Relocation<func_t> func{ REL::VariantID(351273, 2267567, 0x1B765D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(351273, 2267567, 0x1B765D0) };  // VR: tested
 			return func(this);
 		}
 		void OnCriticalError(REX::W32::HRESULT) noexcept override { return; }  // 02
@@ -172,7 +172,7 @@ namespace RE
 		BSXAudio2Graph* ctor(bool a_protected)
 		{
 			using func_t = decltype(&BSXAudio2Graph::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(799447, 2267547) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(799447, 2267547) };  // VR: tested
 			return func(this, a_protected);
 		}
 
