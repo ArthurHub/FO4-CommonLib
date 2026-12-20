@@ -141,7 +141,23 @@ namespace RE::BSResource::Archive2
 		};
 		static_assert(sizeof(CursorWithEntry) == 0x170);
 
-		// members
+		/**
+		 * A member on the running game, as GetMember(&Index::dataFileCount). 1.11.x has room for 1024 data files, so read
+		 * directly the members behind dataFiles are 1.10.x's and VR's only, and an array returned here is its first 256.
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T Index::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T Index::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.x's and VR's offsets
 		BSTSmallIndexScatterTable<ID, NameIDAccess>                           nameTable;             // 0010
 		BSTSmartPointer<Stream>                                               dataFiles[256];        // 0030
 		BSTSmartPointer<AsyncStream>                                          asyncDataFiles[256];   // 0830
@@ -149,6 +165,17 @@ namespace RE::BSResource::Archive2
 		std::uint32_t                                                         dataFileCount;         // 1C30
 		BSBTreeFile::BPTree<Pager, BSBTreeFile::PGFSEDL<Entry, ID, 4096>, 16> tr;                    // 1C38
 		BSReadWriteLock                                                       lock;                  // 1C58
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			if (!REL::Module::IsAE() || offset < 0x830) {
+				return offset;
+			}
+			return offset + (offset < 0x1030 ? 0x1800 : offset < 0x1C30 ? 0x3000 :
+																		  0x5400);
+		}
 	};
 	static_assert(sizeof(Index) == 0x1C60);
 

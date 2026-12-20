@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSResource/BSResourceEnums.h"
 #include "RE/Bethesda/BSResource/Stream.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiBinaryStream.h"
 
 namespace RE
@@ -46,6 +47,9 @@ namespace RE
 		bool good() { return static_cast<bool>(stream); };
 
 		[[nodiscard]] static BSResourceNiBinaryStream* BinaryStreamWithRescan(const char* a_fileName);
+
+		// the constructor installs the game's vtable, whose deleting destructor frees with the game's heap
+		F4_HEAP_REDEFINE_NEW(BSResourceNiBinaryStream);
 
 		// members
 		BSTSmartPointer<BSResource::Stream> stream;     // 10
