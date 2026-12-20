@@ -37,12 +37,24 @@ namespace RE
 	class hkHalf
 	{
 	public:
-		[[nodiscard]] float ToFloat() const noexcept { return std::bit_cast<float>(static_cast<std::uint32_t>(static_cast<std::uint16_t>(value)) << 16); }
+		[[nodiscard]] float         ToFloat() const noexcept { return std::bit_cast<float>(static_cast<std::uint32_t>(static_cast<std::uint16_t>(value)) << 16); }
+		[[nodiscard]] static hkHalf FromFloat(float a_value) noexcept { return { static_cast<std::int16_t>(std::bit_cast<std::uint32_t>(a_value) >> 16) }; }
 
 		// members
 		std::int16_t value;  // 0
 	};
 	static_assert(sizeof(hkHalf) == 0x2);
+
+	/**
+	 * A positive float in one byte, in Havok's own code.
+	 */
+	class hkUFloat8
+	{
+	public:
+		// members
+		std::uint8_t value;  // 0
+	};
+	static_assert(sizeof(hkUFloat8) == 0x1);
 
 	/**
 	 * A pointer with a small number in its unused bits.

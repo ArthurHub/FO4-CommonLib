@@ -1,0 +1,52 @@
+#pragma once
+
+#include "RE/Havok/hkVector4.h"
+#include "RE/Havok/hknpShape.h"
+#include "RE/Havok/hknpShapeSignals.h"
+
+namespace RE
+{
+	class hknpConvexShape;
+
+	class __declspec(novtable) hknpDecoratorShape :
+		public hknpShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpDecoratorShape };
+		static constexpr auto VTABLE{ VTABLE::hknpDecoratorShape };
+
+		// members
+		const hknpShape* coreShape;      // 30
+		std::int32_t     coreShapeSize;  // 38
+	};
+	static_assert(offsetof(hknpDecoratorShape, coreShape) == 0x30);
+	static_assert(sizeof(hknpDecoratorShape) == 0x40);
+
+	class __declspec(novtable) hknpScaledConvexShapeBase :
+		public hknpDecoratorShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpScaledConvexShapeBase };
+		static constexpr auto VTABLE{ VTABLE::hknpScaledConvexShapeBase };
+
+		// members
+		hkVector4f scale;        // 40 - the lowest bit of w is set when the three are equal
+		hkVector4f translation;  // 50 - after the scale, what keeps the surface where it belongs
+	};
+	static_assert(sizeof(hknpScaledConvexShapeBase) == 0x60);
+
+	/**
+	 * Another convex shape at a scale, which it holds one reference on.
+	 */
+	class __declspec(novtable) hknpScaledConvexShape :
+		public hknpScaledConvexShapeBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpScaledConvexShape };
+		static constexpr auto VTABLE{ VTABLE::hknpScaledConvexShape };
+
+		// members
+		hknpShapeSignals mutationSignals;  // 60
+	};
+	static_assert(sizeof(hknpScaledConvexShape) == 0x70);
+}

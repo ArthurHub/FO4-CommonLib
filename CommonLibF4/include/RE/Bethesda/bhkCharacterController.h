@@ -132,7 +132,17 @@ namespace RE
 
 		kTotal = 32
 	};
-	enum class SHAPE_TYPES;
+	/**
+	 * A character controller's shapes, by their index in bhkCharacterController::shapes.
+	 */
+	enum class SHAPE_TYPES
+	{
+		kCapsule = 0,
+		kCustom = 0,
+		kConvex = 1,  // CreatePencilShape's, alone or in a compound
+		kNumTypes = 2,
+		kInvalid = 2
+	};
 
 	class bhkCharacterControllerCinfo;
 	class bhkCharacterMoveFinishEvent;
@@ -146,7 +156,28 @@ namespace RE
 	struct hknpBody;
 	struct hknpMotion;
 	class hknpBSWorld;
+	class hknpConvexPolytopeShape;
 	class hknpShape;
+
+	/**
+	 * Makes the shapes of the character controllers, and keeps them for the next of the same size.
+	 */
+	class bhkCharacterControllerShapeManager
+	{
+	public:
+		/**
+		 * An upright actor's hull: a tip below, two rings of eight and a low top, 18 points in all. The two ends and the
+		 * radius are in game units; a_step, in Havok's, lifts the lower ring. a_inset leaves room for the engine's margin.
+		 * The shape has one reference, which RemoveReference gives back.
+		 */
+		[[nodiscard]] static hknpConvexPolytopeShape* CreatePencilShape(const NiPoint3A& a_upper, const NiPoint3A& a_lower, float a_radius, float a_step, bool a_inset)
+		{
+			// the engine's is a member function that never reads its object
+			using func_t = hknpConvexPolytopeShape* (*)(bhkCharacterControllerShapeManager*, const NiPoint3A&, const NiPoint3A&, float, float, bool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1093988, 2278281) };  // VR: checked
+			return func(nullptr, a_upper, a_lower, a_radius, a_step, a_inset);
+		}
+	};
 
 	struct DamageImpactData;
 	struct MoveData;

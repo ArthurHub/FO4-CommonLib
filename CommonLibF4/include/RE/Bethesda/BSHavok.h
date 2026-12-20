@@ -485,6 +485,14 @@ namespace RE
 			return func(a_root, a_child);
 		}
 
+		// The material of a shape, or of the part of a compound or mesh that a_shapeKey names, as BGSMaterialType's ID. 0 = none.
+		[[nodiscard]] inline std::uint32_t GetMaterialForShape(const hknpShape* a_shape, std::uint32_t a_shapeKey = 0xFFFFFFFF)
+		{
+			using func_t = decltype(&GetMaterialForShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1349330, 2278083) };  // VR: tested
+			return func(a_shape, a_shapeKey);
+		}
+
 		// Sets the collision layer of the Havok bodies under a_object.
 		inline void SetLayer(NiAVObject* a_object, COL_LAYER a_layer)
 		{

@@ -67,6 +67,7 @@
 #include "RE/Havok/hknpMotion.h"
 #include "RE/Havok/hknpMotionManager.h"
 #include "RE/Havok/hknpRayCastQuery.h"
+#include "RE/Havok/hknpShapeManager.h"
 #include "RE/Havok/hknpSolverInfo.h"
 #include "RE/Havok/hknpThreadSafetyCheck.h"
 #include "RE/Havok/hknpWorldCinfo.h"
@@ -967,12 +968,7 @@ namespace RE
 		// with stride 0x50 per material. Materials are indexed by materialId
 		// (uint16, stored at body+0x70).
 		//
-		// Key material field offsets (within 0x50 byte struct):
-		//   +0x10 = triggerType (uint8, 0=normal)
-		//   +0x11 = dynamicFriction (quantized byte 0-255)
-		//   +0x12 = staticFriction (hkHalf16)
-		//   +0x28 = restitution (hkHalf16)
-		//   +0x0C = flags (auto-computed, call updateFlags after changes)
+		// hknpMaterial.h has its fields, and hknpMaterialLibrary::AddEntry: the library is materialLibrary.
 		// =====================================================================
 
 		/// Get the material library pointer.
@@ -1099,7 +1095,7 @@ namespace RE
 		hknpBodyQualityLibrary*                                         qualityLibrary;                    // 5D8 - counted
 		hkBitField                                                      dirtyMaterials;                    // 5E0
 		hkBitField                                                      dirtyQualities;                    // 5F8
-		std::byte                                                       shapeManager[0x28];                // 610 - a hknpShapeManager
+		hknpShapeManager                                                shapeManager;                      // 610
 		hknpShapeTagCodec*                                              shapeTagCodec;                     // 638 - counted
 		hknpNullShapeTagCodec*                                          nullShapeTagCodec;                 // 640
 		hknpEventDispatcher*                                            eventDispatcher;                   // 648 - counted

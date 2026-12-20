@@ -72,7 +72,7 @@ namespace RE
 	public:
 		// +0x00: World-space position (Havok coordinates, divide by kHavokScale for game units).
 		// This is the CENTER OF MASS position, not necessarily the visual origin.
-		// w component may contain encoded data — treat as padding.
+		// w is the mass factor: RebuildMotionMassProperties multiplies the shapes' mass by it, and SetBodyMass sets it.
 		hkVector4f position;  // 00
 
 		// +0x10: Orientation quaternion (x, y, z, w).

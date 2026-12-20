@@ -9,11 +9,11 @@
 // Shape hierarchy in FO4:
 //   hknpShape (abstract base)
 //   ├── hknpConvexShape (convex primitives)
-//   │   ├── hknpCapsuleShape    — pill shape (hand colliders, character controllers)
-//   │   ├── hknpSphereShape     — sphere (not RE'd yet)
-//   │   └── hknpConvexPolytopeShape — arbitrary convex hull
+//   │   ├── hknpSphereShape     — sphere
+//   │   └── hknpConvexPolytopeShape — arbitrary convex hull; hknpTriangleShape and hknpCapsuleShape derive from it
 //   ├── hknpCompressedMeshShape — triangle mesh (most static world geometry)
-//   ├── hknpStaticCompoundShape — compound of multiple child shapes
+//   ├── hknpCompoundShape — child shapes, each with a transform: hknpStaticCompoundShape, hknpDynamicCompoundShape
+//   ├── hknpScaledConvexShape — another convex shape at a scale
 //   └── hknpHeightFieldShape    — terrain
 //
 // Shape types (hknpShapeType::Enum):
@@ -25,6 +25,10 @@
 // Creating shapes:
 //   // Capsule (for hand colliders):
 //   auto* capsule = RE::hknpCapsuleShape::CreateCapsuleShape(start, end, radius);
+//   auto* sphere = RE::hknpSphereShape::CreateSphereShape(center, radius);
+//   auto* box = RE::hknpConvexShape::CreateFromHalfExtents(halfExtent, radius);
+//   auto* hull = RE::hknpConvexShape::CreateFromVertices({ points, count }, radius);
+//   sphere->RemoveReference();  // each holds one reference, and frees itself with the last
 //
 //   // Bethesda's cached capsule factory (auto-scales, 10-entry cache):
 //   // REL::ID(1526865) — bhkCharacterControllerShapeManager::GetCapsuleShape
@@ -35,8 +39,7 @@
 //   for the body's lifetime, or use hkRefPtr<hknpShape> for automatic management.
 //
 // userData field (offset +0x18):
-//   Per-shape user data, separate from body userData. Often unused (0).
-//   Can store a pointer to application-specific shape metadata.
+//   The game keeps the shape's material in it, as bhkUtilFunctions::GetMaterialForShape reads it. 0 = none.
 
 #include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkBlockStream.h"
@@ -151,9 +154,33 @@ namespace RE
 			kIsQuadShape = 1u << 12
 		};
 
+		/// Which of a shape's dimensions a scale keeps: its surface, or its vertices without the radius.
+		enum class ScaleMode
+		{
+			kSurface = 0,
+			kVertices = 1
+		};
+
+		/// How the mass of a shape is computed, with Havok's defaults.
+		struct MassConfig
+		{
+		public:
+			enum class Quality : std::int32_t
+			{
+				kLow = 0,
+				kMedium = 1,
+				kHigh = 2
+			};
+
+			// members
+			Quality quality{ Quality::kHigh };       // 0
+			float   inertiaFactor{ 1.5f };           // 4
+			float   massOrNegativeDensity{ -1.0f };  // 8 — the mass, or a density as a negative number
+		};
+		static_assert(sizeof(MassConfig) == 0xC);
+
 		struct BuildSurfaceGeometryConfig;
 		struct GetShapeKeysConfig;
-		struct MassConfig;
 		struct SdfContactPoint;
 		struct SdfQuery;
 
@@ -190,8 +217,9 @@ namespace RE
 		std::uint8_t                                          numShapeKeyBits;  // 12 — bits used for shape key encoding
 		hkEnum<hknpCollisionDispatchType::Enum, std::uint8_t> dispatchType;     // 13 — collision algorithm selection
 		float                                                 convexRadius;     // 14 — convex radius (margin for GJK)
-		std::uintptr_t                                        userData;         // 18 — per-shape user data (often 0)
+		std::uintptr_t                                        userData;         // 18 — the game's material ID, 0 for none
 		hkRefCountedProperties*                               properties;       // 20 — optional ref-counted properties
+		std::uint64_t                                         pad28;            // 28 — the compiler would start a derived class here
 	};
 	static_assert(sizeof(hknpShape) == 0x30);
 }
