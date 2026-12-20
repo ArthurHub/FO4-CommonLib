@@ -2,9 +2,12 @@ set(TESTS
 	tests/NoGame.cpp
 	tests/RE/Bethesda/BSTArrayTests.cpp
 	tests/RE/Bethesda/CRCTests.cpp
+	tests/RE/Bethesda/CollisionFilterTests.cpp
 	tests/RE/Bethesda/FormsTests.cpp
 	tests/RE/Bethesda/InputEventTests.cpp
 	tests/RE/Bethesda/InventoryTests.cpp
+	tests/RE/Havok/hkRefPtrTests.cpp
+	tests/RE/NetImmerse/NiTransformTests.cpp
 	tests/REL/NoGameTests.cpp
 	tests/REL/VersionTests.cpp
 )

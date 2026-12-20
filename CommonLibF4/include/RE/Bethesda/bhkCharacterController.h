@@ -74,6 +74,62 @@ namespace RE
 		kUnused1 = 44,
 		kSpellExplosion = 45,
 		kDroppingPick = 46,
+
+		kNumFilterLayers = 47,  ///< The layers the game names; a plugin's collision layers take the ones after them
+		kDataDefinedLayersBegin = kNumFilterLayers,
+		kDataDefined1 = 48,
+		kDataDefined2 = 49,
+		kDataDefined3 = 50,
+		kDataDefined4 = 51,
+		kDataDefined5 = 52,
+		kDataDefined6 = 53,
+		kDataDefined7 = 54,
+		kDataDefined8 = 55,
+		kDataDefined9 = 56,
+		kDataDefined10 = 57,
+		kDataDefined11 = 58,
+		kDataDefined12 = 59,
+		kDataDefined13 = 60,
+		kDataDefined14 = 61,
+		kDataDefined15 = 62,
+		kDataDefined16 = 63,
+		kMaxLayerSize = 64,  ///< The rows and columns of the game's layer matrix
+	};
+
+	/// The part of a body in a collision-filter word, from the name table behind the layers' (VR 0x1438af8e0).
+	enum class BIPED_PART : std::uint32_t
+	{
+		kOther = 0,
+		kHead = 1,
+		kBody = 2,
+		kSpine1 = 3,
+		kSpine2 = 4,
+		kLUpperArm = 5,
+		kLForearm = 6,
+		kLHand = 7,
+		kLThigh = 8,
+		kLCalf = 9,
+		kLFoot = 10,
+		kRUpperArm = 11,
+		kRForearm = 12,
+		kRHand = 13,
+		kRThigh = 14,
+		kRCalf = 15,
+		kRFoot = 16,
+		kTail = 17,
+		kShield = 18,
+		kQuiver = 19,
+		kWeapon = 20,
+		kPonytail = 21,
+		kWing = 22,
+		kPack = 23,
+		kChain = 24,
+		kAddonHead = 25,
+		kAddonChest = 26,
+		kAddonArm = 27,
+		kAddonLeg = 28,
+
+		kTotal = 32
 	};
 	enum class SHAPE_TYPES;
 
@@ -120,10 +176,58 @@ namespace RE
 	};
 	using hkTransform = hkTransformf;
 
+	/**
+	 * A collision-filter word: the layer in bits 0-6, the part of the body in 8-12, two flags in 14 and 15, and the
+	 * system group, which the bodies of one object share, in 16-31. A word of group 0 collides with everything.
+	 */
 	class CFilter
 	{
 	public:
-		~CFilter() noexcept {}  // intentional
+		struct Flags
+		{
+			enum Flag : std::uint32_t
+			{
+				kNone = 0,
+				kNoCollision = 1u << 14,  // collides with nothing
+				kLinkedGroup = 1u << 15,  // within a group, parts next to each other don't collide
+
+				kPartMask = 0x1F,
+				kLayerMask = 0x7F
+			};
+		};
+
+		~CFilter() noexcept {}  // intentional: the game returns the class through a hidden pointer
+
+		[[nodiscard]] constexpr COL_LAYER     GetCollisionLayer() const noexcept { return static_cast<COL_LAYER>(filter & Flags::kLayerMask); }
+		[[nodiscard]] constexpr BIPED_PART    GetBipedPart() const noexcept { return static_cast<BIPED_PART>((filter >> 8) & Flags::kPartMask); }
+		[[nodiscard]] constexpr bool          QNoCollision() const noexcept { return (filter & Flags::kNoCollision) != 0; }
+		[[nodiscard]] constexpr bool          QLinkedGroup() const noexcept { return (filter & Flags::kLinkedGroup) != 0; }
+		[[nodiscard]] constexpr std::uint32_t GetSystemGroup() const noexcept { return filter >> 16; }
+
+		constexpr void SetCollisionLayer(COL_LAYER a_layer) noexcept
+		{
+			filter = (filter & ~static_cast<std::uint32_t>(Flags::kLayerMask)) | (std::to_underlying(a_layer) & Flags::kLayerMask);
+		}
+
+		constexpr void SetBipedPart(BIPED_PART a_part) noexcept
+		{
+			filter = (filter & ~(static_cast<std::uint32_t>(Flags::kPartMask) << 8)) | ((std::to_underlying(a_part) & Flags::kPartMask) << 8);
+		}
+
+		constexpr void SetNoCollision(bool a_set) noexcept
+		{
+			filter = a_set ? filter | Flags::kNoCollision : filter & ~static_cast<std::uint32_t>(Flags::kNoCollision);
+		}
+
+		constexpr void SetLinkedGroup(bool a_set) noexcept
+		{
+			filter = a_set ? filter | Flags::kLinkedGroup : filter & ~static_cast<std::uint32_t>(Flags::kLinkedGroup);
+		}
+
+		constexpr void SetSystemGroup(std::uint32_t a_group) noexcept
+		{
+			filter = (filter & 0xFFFF) | (a_group << 16);
+		}
 
 		// members
 		std::uint32_t filter;  // 0

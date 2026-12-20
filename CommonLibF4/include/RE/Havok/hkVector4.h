@@ -7,9 +7,8 @@
 //
 // Coordinate space:
 //   Havok uses a different scale than Bethesda game units.
-//   1 Havok unit ≈ 70 game units.
-//   Convert: havokPos = gamePos * (1.0f / 70.0f)
-//            gamePos  = havokPos * 70.0f
+//   1 Havok unit is 69.99125 game units.
+//   Convert with NI_TO_HK and HK_TO_NI of RE/Bethesda/BSHavok.h.
 //
 // The w component:
 //   - For positions: usually 0 or contains encoded data (ignore)

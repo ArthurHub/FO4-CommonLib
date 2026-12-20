@@ -133,6 +133,22 @@ namespace RE
 			return a_lhs._handle == a_rhs._handle;
 		}
 
+		/**
+		 * The object, held for as long as the returned pointer lives. It is null when the object is gone, which a handle
+		 * that isn't empty doesn't rule out: use get() and check it unless the object is known to exist.
+		 */
+		[[nodiscard]] NiPointer<T> operator*() const
+		{
+			assert(static_cast<bool>(*this));
+			return get();
+		}
+
+		[[nodiscard]] NiPointer<T> operator->() const
+		{
+			assert(static_cast<bool>(*this));
+			return get();
+		}
+
 	private:
 		template <class, class>
 		friend class BSPointerHandle;
@@ -181,9 +197,16 @@ namespace RE
 
 		static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_smartPointerOut)
 		{
-			using func_t = decltype(&BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer);
+			using func_t = bool (*)(const BSPointerHandle<T>&, NiPointer<T>&);
 			static REL::Relocation<func_t> func{ REL::RelocationID(967277, 2188681) };
 			return func(a_handle, a_smartPointerOut);
+		}
+
+		static NiPointer<T> GetSmartPointer(const BSPointerHandle<T>& a_handle)
+		{
+			NiPointer<T> result;
+			GetSmartPointer(a_handle, result);
+			return result;
 		}
 	};
 

@@ -2,6 +2,16 @@
 
 namespace RE
 {
+	/**
+	 * Whether two floats are equal within an epsilon: the == of the NetImmerse types.
+	 * The epsilon is absolute, and the default is smaller than the step between two floats from 128 up.
+	 */
+	[[nodiscard]] constexpr bool NiFloatEqual(float a_lhs, float a_rhs, float a_epsilon = 0.00001F) noexcept
+	{
+		const float difference = a_lhs - a_rhs;
+		return difference < a_epsilon && -difference < a_epsilon;
+	}
+
 	class NiPoint2
 	{
 	public:

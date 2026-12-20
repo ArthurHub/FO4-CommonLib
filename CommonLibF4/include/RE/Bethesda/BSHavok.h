@@ -27,9 +27,67 @@
 
 #include "RE/NetImmerse/NiObject.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiTransform.h"
+
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
+	class hkTransformf;
+
+	// The game's own pair of factors between a Havok length and a game unit.
+	inline constexpr float HK_TO_BS_SCALE{ 69.99125F };
+	inline constexpr float BS_TO_HK_SCALE{ 0.0142875F };
+
+	/**
+	 * A Havok position or transform in game units: HK_TO_NI<NiPoint3>(hkVector4f), HK_TO_NI<NiTransform>(hkTransformf).
+	 * The rotation keeps its elements: a column of Havok's matrix and a row of NiMatrix3 are the same axis.
+	 */
+	template <class To, class From>
+	[[nodiscard]] To HK_TO_NI(const From& a_hk) noexcept
+	{
+		if constexpr (std::is_same_v<From, hkVector4f> && (std::is_same_v<To, NiPoint3> || std::is_same_v<To, NiPoint3A>)) {
+			return To(a_hk.x * HK_TO_BS_SCALE, a_hk.y * HK_TO_BS_SCALE, a_hk.z * HK_TO_BS_SCALE);
+		} else if constexpr (std::is_same_v<From, hkVector4f> && std::is_same_v<To, NiPoint4>) {
+			return To(a_hk.x * HK_TO_BS_SCALE, a_hk.y * HK_TO_BS_SCALE, a_hk.z * HK_TO_BS_SCALE, a_hk.w * HK_TO_BS_SCALE);
+		} else if constexpr (std::is_same_v<From, hkTransformf> && std::is_same_v<To, NiTransform>) {
+			To result;
+			result.rotate = a_hk.rotation;
+			for (auto& row : result.rotate.entry) {
+				row.w = 0.0F;  // Havok keeps other data there
+			}
+			result.translate = NiPoint3(a_hk.translation.x, a_hk.translation.y, a_hk.translation.z) * HK_TO_BS_SCALE;
+			return result;
+		} else {
+			static_assert(!sizeof(From), "no conversion between these types");
+		}
+	}
+
+	/**
+	 * A position or transform in game units as Havok has it, the other way of HK_TO_NI. Havok's transform has no scale: a
+	 * NiTransform's is dropped.
+	 */
+	template <class To, class From>
+	[[nodiscard]] To NI_TO_HK(const From& a_ni) noexcept
+	{
+		if constexpr (std::is_same_v<To, hkVector4f> && (std::is_same_v<From, NiPoint3> || std::is_same_v<From, NiPoint3A>)) {
+			return To(a_ni.x * BS_TO_HK_SCALE, a_ni.y * BS_TO_HK_SCALE, a_ni.z * BS_TO_HK_SCALE, 0.0F);
+		} else if constexpr (std::is_same_v<To, hkVector4f> && std::is_same_v<From, NiPoint4>) {
+			return To(a_ni.x * BS_TO_HK_SCALE, a_ni.y * BS_TO_HK_SCALE, a_ni.z * BS_TO_HK_SCALE, a_ni.w * BS_TO_HK_SCALE);
+		} else if constexpr (std::is_same_v<To, hkTransformf> && std::is_same_v<From, NiTransform>) {
+			To result;
+			result.rotation = a_ni.rotate;
+			for (auto& column : result.rotation.entry) {
+				column.w = 0.0F;
+			}
+			result.translation = NiPoint4(a_ni.translate * BS_TO_HK_SCALE);
+			result.translation.w = 1.0F;
+			return result;
+		} else {
+			static_assert(!sizeof(From), "no conversion between these types");
+		}
+	}
+
 	struct bhkPickData;
 	struct hknpWorldCinfo;
 	class bhkIWorldStepListener;

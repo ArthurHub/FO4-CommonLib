@@ -22,7 +22,7 @@ namespace RE
 
 	bool NiPoint2::operator==(const NiPoint2& a_rhs) const noexcept
 	{
-		return (x == a_rhs.x) && (y == a_rhs.y);
+		return NiFloatEqual(x, a_rhs.x) && NiFloatEqual(y, a_rhs.y);
 	}
 
 	bool NiPoint2::operator!=(const NiPoint2& a_rhs) const noexcept
@@ -159,7 +159,7 @@ namespace RE
 
 	bool NiPoint3::operator==(const NiPoint3& a_rhs) const noexcept
 	{
-		return (x == a_rhs.x) && (y == a_rhs.y) && (z == a_rhs.z);
+		return NiFloatEqual(x, a_rhs.x) && NiFloatEqual(y, a_rhs.y) && NiFloatEqual(z, a_rhs.z);
 	}
 
 	bool NiPoint3::operator!=(const NiPoint3& a_rhs) const noexcept
@@ -377,7 +377,7 @@ namespace RE
 
 	bool NiPoint4::operator==(const NiPoint4& a_rhs) const noexcept
 	{
-		return (x == a_rhs.x) && (y == a_rhs.y) && (z == a_rhs.z) && (w == a_rhs.w);
+		return NiFloatEqual(x, a_rhs.x) && NiFloatEqual(y, a_rhs.y) && NiFloatEqual(z, a_rhs.z) && NiFloatEqual(w, a_rhs.w);
 	}
 
 	bool NiPoint4::operator!=(const NiPoint4& a_rhs) const noexcept

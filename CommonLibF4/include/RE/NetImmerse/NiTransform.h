@@ -5,9 +5,62 @@
 
 namespace RE
 {
+	/**
+	 * A rotation, a scale and a translation from a node's space to its parent's, or to the world.
+	 * The engine stores the rotation transposed: each row of rotate is one of the node's axes. So rotate * point goes the
+	 * other way, from the parent's space to the node's, while the operators of this class follow the engine's order.
+	 */
 	class NiTransform
 	{
 	public:
+		/**
+		 * Equal within NiFloatEqual's epsilon in every element, the rows' unused w included.
+		 */
+		[[nodiscard]] bool operator==(const NiTransform& a_rhs) const noexcept
+		{
+			return rotate == a_rhs.rotate && translate == a_rhs.translate && NiFloatEqual(scale, a_rhs.scale);
+		}
+
+		[[nodiscard]] bool operator!=(const NiTransform& a_rhs) const noexcept { return !operator==(a_rhs); }
+
+		/**
+		 * Composes as the engine's own operator does: parent.world * node.local is node.world.
+		 */
+		[[nodiscard]] NiTransform operator*(const NiTransform& a_rhs) const noexcept
+		{
+			NiTransform result;
+			result.rotate = a_rhs.rotate * rotate;
+			result.translate = operator*(a_rhs.translate);
+			result.scale = scale * a_rhs.scale;
+			return result;
+		}
+
+		/**
+		 * A point of the node's space in the parent's space: node.world * localPoint is the point in the world.
+		 */
+		[[nodiscard]] NiPoint3 operator*(const NiPoint3& a_rhs) const noexcept
+		{
+			return translate + rotate.Transpose() * a_rhs * scale;
+		}
+
+		/**
+		 * The transform back: parent.world.Invert() * node.world is node.local. The scale must not be 0.
+		 */
+		[[nodiscard]] NiTransform Invert() const noexcept
+		{
+			NiTransform result;
+			result.rotate = rotate.Transpose();
+			result.translate = rotate * -translate / scale;
+			result.scale = 1.0F / scale;
+			return result;
+		}
+
+		NiTransform& MakeInvert() noexcept
+		{
+			*this = Invert();
+			return *this;
+		}
+
 		void MakeIdentity() noexcept
 		{
 			rotate.MakeIdentity();
