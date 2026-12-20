@@ -33,20 +33,25 @@
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpBodyId.h"
+#include "RE/Havok/hknpCollisionFlags.h"
 #include "RE/Havok/hknpMaterialId.h"
 #include "RE/Havok/hknpShape.h"
 
 namespace RE
 {
-	struct hknpMotionIdDiscriminant;
-	struct hknpMotionPropertiesIdDiscriminant;
+	struct hknpMotionIdBaseDiscriminant
+	{};
+
+	struct hknpMotionPropertiesIdBaseDiscriminant
+	{};
+
 	struct hknpBodyQualityIdDiscriminant;
 
 	/// Motion ID handle — indexes into the world's motion array.
 	/// 0x7FFFFFFF = auto-assign (not recommended — prefer explicit AllocateMotion).
 	/// 0 = shared static motion (for static bodies only).
 	struct hknpMotionId :
-		public hkHandle<std::uint32_t, 0x7FFF'FFFF, hknpMotionIdDiscriminant>
+		public hkHandle<std::uint32_t, 0x7FFF'FFFF, hknpMotionIdBaseDiscriminant>
 	{
 	public:
 	};
@@ -59,9 +64,9 @@ namespace RE
 	///   2 = KEYFRAMED (externally driven, no gravity — for VR controllers)
 	///   3 = FROZEN  (high damping, no gravity)
 	///   4 = DEBRIS  (dynamic with aggressive deactivation)
-	/// 0xFF = default (typically resolves to DYNAMIC).
+	/// 0xFFFF = none: a new motion gets DYNAMIC.
 	struct hknpMotionPropertiesId_Handle :
-		public hkHandle<std::uint16_t, 0xFF, hknpMotionPropertiesIdDiscriminant>
+		public hkHandle<std::uint16_t, 0xFFFF, hknpMotionPropertiesIdBaseDiscriminant>
 	{
 	public:
 	};
@@ -103,8 +108,8 @@ namespace RE
 		hknpMotionPropertiesId_Handle motionPropertiesId;          // 10 — {0}=STATIC, {1}=DYNAMIC, {2}=KEYFRAMED, 0xFF=default→DYNAMIC
 		hknpMaterialId                materialId;                  // 12 — physics material (friction/restitution)
 		std::uint32_t                 collisionFilterInfo;         // 14 — collision layer bits
-		std::uint32_t                 pad18;                       // 18
-		std::uint32_t                 collisionLookAheadDistance;  // 1C — CCD look-ahead distance
+		hknpCollisionFlags            flags;                       // 18 — the body's own flags; the low four bits are the engine's
+		float                         collisionLookAheadDistance;  // 1C — CCD look-ahead distance
 		const char*                   name;                        // 20 — debug name string (can be nullptr)
 		std::uintptr_t                userData;                    // 28 — user data (SET TO 0 for custom bodies!)
 		hkVector4f                    position;                    // 30 — world-space position (Havok coordinates)

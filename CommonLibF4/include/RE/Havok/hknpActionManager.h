@@ -15,6 +15,8 @@
 //   AddAction:    VR 0x14155b6d0 (REL::ID 411727)
 //   RemoveAction: VR 0x14155ba60 (REL::ID 104709)
 
+#include "RE/Havok/hkBaseTypes.h"
+
 namespace RE
 {
 	class hknpBSMouseSpringAction;
@@ -34,22 +36,28 @@ namespace RE
 		/// The action's applyAction() method will be called each step until removed.
 		///
 		/// @param a_action  The action to register (e.g., hknpBSMouseSpringAction*)
-		void AddAction(void* a_action)
+		/// @return kSuccess, or kFailure when it is there already
+		hkResult AddAction(void* a_action)
 		{
-			using func_t = void (*)(hknpActionManager*, void*);
-			static REL::Relocation<func_t> func{ REL::ID(411727) };
-			func(this, a_action);
+			using func_t = hkResult* (*)(hknpActionManager*, hkResult*, void*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(411727, 2255882) };  // VR: checked
+			hkResult                       result{ hkResultEnum::kFailure };
+			func(this, &result, a_action);
+			return result;
 		}
 
 		/// Remove a previously registered action.
 		/// The action will no longer run during physics steps.
 		///
 		/// @param a_action  The action to remove
-		void RemoveAction(void* a_action)
+		/// @return kSuccess, or kFailure when it is not there
+		hkResult RemoveAction(void* a_action)
 		{
-			using func_t = void (*)(hknpActionManager*, void*);
-			static REL::Relocation<func_t> func{ REL::ID(104709) };
-			func(this, a_action);
+			using func_t = hkResult* (*)(hknpActionManager*, hkResult*, void*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(104709, 2255883) };  // VR: checked
+			hkResult                       result{ hkResultEnum::kFailure };
+			func(this, &result, a_action);
+			return result;
 		}
 	};
 }

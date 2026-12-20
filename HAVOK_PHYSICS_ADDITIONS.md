@@ -22,13 +22,14 @@ Body descriptor struct (0x90 bytes per body). Bodies live in a flat array at hkn
 
 Key fields:
 - `+0x48` = shape pointer (hknpShape*)
-- `+0x88` = userData (often TESObjectREFR*, MUST validate before dereferencing)
+- `+0x88` = userData (the bhkNPCollisionObject* in a body the game made, else 0)
 - `+0x68` = motionIndex (indexes into motion array, 0 = shared static)
-- `+0x72` = motionPropertiesId (lower byte: 0=STATIC, 1=DYNAMIC, 2=KEYFRAMED)
+- `+0x40` = flags (`hknpCollisionFlagsEnum`: 1 static, 2 dynamic, 4 keyframed, 8 active)
+- `+0x72` = the quality ID. The motion properties ID (0=STATIC, 1=DYNAMIC, 2=KEYFRAMED) is in the motion, at +0x38
 
 Helper functions: `IsBodyDynamic()`, `IsBodyKeyframed()`, `IsBodyStatic()`
 
-**IMPORTANT**: body+0x00 is AABB data, NOT position. Real position lives in the motion struct.
+**IMPORTANT**: body+0x00 is the body's transform, with its position at +0x30. The motion's position is the center of mass.
 
 ### `RE/Havok/hknpMotion.h` (NEW)
 Motion data struct (0x80 bytes per motion). Motions live at hknpWorld+0xE0.
@@ -164,7 +165,7 @@ Complete hknpWorld class with 30+ methods, now including type-safe body/motion a
 - `+0x178` = collision query dispatcher
 - `+0x5C8` = simulation island manager
 - `+0x648` = event dispatcher (hknpEventDispatcher*)
-- `+0x690` = read/write lock
+- `+0x690` = Havok's check for two threads (no lock); hknpBSWorld's read/write lock is at `+0x6D8`
 
 ### `RE/Havok/hknpBodyCinfo.h` (ENHANCED)
 Body creation info struct (0x60 bytes), with comprehensive documentation.

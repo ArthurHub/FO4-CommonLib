@@ -269,18 +269,26 @@ set(SOURCES
 	include/RE/Bethesda/bhkPhysicsSystem.h
 	include/RE/Bethesda/bhkPickData.h
 	include/RE/Fallout.h
+	include/RE/Havok/hkAabb.h
 	include/RE/Havok/hkArray.h
 	include/RE/Havok/hkBaseObject.h
 	include/RE/Havok/hkBaseTypes.h
+	include/RE/Havok/hkBitField.h
 	include/RE/Havok/hkBlockStream.h
+	include/RE/Havok/hkContainerHeapAllocator.h
+	include/RE/Havok/hkCriticalSection.h
+	include/RE/Havok/hkFreeListArray.h
 	include/RE/Havok/hkHandle.h
 	include/RE/Havok/hkLifoAllocator.h
+	include/RE/Havok/hkMap.h
+	include/RE/Havok/hkMatrix3.h
 	include/RE/Havok/hkMemoryAllocator.h
 	include/RE/Havok/hkMemoryRouter.h
 	include/RE/Havok/hkMemorySystem.h
 	include/RE/Havok/hkRefPtr.h
 	include/RE/Havok/hkReferencedObject.h
 	include/RE/Havok/hkSimdFloat.h
+	include/RE/Havok/hkStringPtr.h
 	include/RE/Havok/hkVector4.h
 	include/RE/Havok/hknpAabbQuery.h
 	include/RE/Havok/hknpActionManager.h
@@ -290,12 +298,14 @@ set(SOURCES
 	include/RE/Havok/hknpBody.h
 	include/RE/Havok/hknpBodyCinfo.h
 	include/RE/Havok/hknpBodyId.h
+	include/RE/Havok/hknpBodyManager.h
 	include/RE/Havok/hknpCapsuleShape.h
 	include/RE/Havok/hknpCharacterContext.h
 	include/RE/Havok/hknpCharacterState.h
 	include/RE/Havok/hknpCharacterSurfaceInfo.h
 	include/RE/Havok/hknpClosestHitCollector.h
 	include/RE/Havok/hknpClosestUniqueBodyIdHitCollector.h
+	include/RE/Havok/hknpCollisionFlags.h
 	include/RE/Havok/hknpCollisionQueryCollector.h
 	include/RE/Havok/hknpCollisionResult.h
 	include/RE/Havok/hknpConstraintCinfo.h
@@ -303,10 +313,15 @@ set(SOURCES
 	include/RE/Havok/hknpDynamicCompoundShape.h
 	include/RE/Havok/hknpMaterialId.h
 	include/RE/Havok/hknpMotion.h
+	include/RE/Havok/hknpMotionManager.h
+	include/RE/Havok/hknpRayCastQuery.h
 	include/RE/Havok/hknpShape.h
 	include/RE/Havok/hknpShapeInstance.h
+	include/RE/Havok/hknpSolverInfo.h
+	include/RE/Havok/hknpThreadSafetyCheck.h
 	include/RE/Havok/hknpUniqueBodyIdHitCollector.h
 	include/RE/Havok/hknpWorld.h
+	include/RE/Havok/hknpWorldCinfo.h
 	include/RE/NetImmerse/NiAVObject.h
 	include/RE/NetImmerse/NiAlphaProperty.h
 	include/RE/NetImmerse/NiBinaryStream.h

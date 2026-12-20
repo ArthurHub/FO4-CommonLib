@@ -12,6 +12,7 @@
 #include "RE/Havok/hknpCharacterState.h"
 #include "RE/Havok/hknpCharacterSurfaceInfo.h"
 #include "RE/NetImmerse/NiCollisionObject.h"
+#include "RE/NetImmerse/NiExtraData.h"
 #include "RE/NetImmerse/NiFlags.h"
 #include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -141,7 +142,10 @@ namespace RE
 	class bhkNPCollisionObject;
 	class bhkPhysicsSystem;
 	class bhkWorld;
+	struct hkContactPoint;
 	struct hknpBody;
+	struct hknpMotion;
+	class hknpBSWorld;
 	class hknpShape;
 
 	struct DamageImpactData;
@@ -158,7 +162,8 @@ namespace RE
 			FROZEN,      ///< like KEYFRAMED, but lots of damping
 			DEBRIS,      ///< like DYNAMIC, but aggressive deactivation
 
-			NUM_PRESETS
+			NUM_PRESETS,
+			INVALID = 0xFFFF  ///< What a motion's creation info starts with; the engine makes it DYNAMIC
 		};
 	};
 
@@ -252,6 +257,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::bhkNPCollisionObjectBase };
 		static constexpr auto VTABLE{ VTABLE::bhkNPCollisionObjectBase };
 
+		// The bits of flags. kSetLocalPos, kResetPos, kSyncOnUpdate and kDismemberedLimb were read in the engine's code; the
+		// other names are libxse's.
+		enum class Flag : std::uint16_t
+		{
+			kNotifyPos = 1u << 2,
+			kSetLocalPos = 1u << 3,  // the physics writes the node's local transform, not only the world one
+			kUseVelPos = 1u << 5,
+			kResetPos = 1u << 6,
+			kSyncOnUpdate = 1u << 7,
+			kAnimTargeted = 1u << 10,
+			kDismemberedLimb = 1u << 11
+		};
+
+		enum class TRANSCHANGEFLAGS : std::uint32_t
+		{
+			kNone = 0,
+			kPos = 1u << 0,
+			kRot = 1u << 1
+		};
+
 		// add
 		void LockMotionImpl()  // 2C
 		{
@@ -304,6 +329,98 @@ namespace RE
 			return REL::RelocateVirtual<decltype(&bhkNPCollisionObject::SetCollisionFilterInfo)>(0x30, 0x32, this, a_filterInfo);
 		}
 
+		/**
+		 * A new collision object without a physics system, with no reference on it yet.
+		 */
+		[[nodiscard]] static bhkNPCollisionObject* CreateObject()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::CreateObject);
+			static REL::Relocation<func_t> func{ REL::VariantID(1264820, 2277912, 0x1E07240) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The body to read, or nullptr before CreateInstance. It crashes without a physics system. The pointer is into the
+		 * world's array, which moves when it grows: use it under the world's lock, and keep the ID.
+		 */
+		[[nodiscard]] const hknpBody* GetBody() const
+		{
+			using func_t = decltype(&bhkNPCollisionObject::GetBody);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1127049, 2277926) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * GetBody for a change of the body, under the world's write lock.
+		 */
+		[[nodiscard]] hknpBody* AccessBody()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::AccessBody);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1206897, 2277927) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The ID of its body in the world, 0x7FFFFFFF without one.
+		 */
+		[[nodiscard]] hknpBodyId GetBodyId() const
+		{
+			using func_t = hknpBodyId* (*)(const bhkNPCollisionObject*, hknpBodyId*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1286222, 2277928) };  // VR: tested
+			hknpBodyId                     result{};
+			func(this, &result);
+			return result;
+		}
+
+		/**
+		 * The world its body is in, or nullptr.
+		 */
+		[[nodiscard]] hknpBSWorld* AccessWorld()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::AccessWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(222310, 2277931) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bhkPhysicsSystem* GetPhysicsSystem() const { return spSystem.get(); }
+
+		/**
+		 * Takes a reference on the system and gives back the one on the system before. bhkPhysicsSystem is counted as a
+		 * NiRefObject, which its declaration doesn't say.
+		 */
+		void SetPhysicsSystem(bhkPhysicsSystem* a_system) { reinterpret_cast<NiPointer<NiRefObject>&>(spSystem).reset(reinterpret_cast<NiRefObject*>(a_system)); }
+
+		/**
+		 * Moves a keyframed body to a pose in Havok's units, reached after a_deltaTime seconds, or at once when its motion's
+		 * speed limits don't allow that. False without a body or a time above 0. It crashes without a physics system.
+		 */
+		bool ApplyHardKeyframe(const hkTransformf& a_transform, float a_deltaTime)
+		{
+			using func_t = decltype(&bhkNPCollisionObject::ApplyHardKeyframe);
+			static REL::Relocation<func_t> func{ REL::RelocationID(485130, 2277943) };  // VR: checked
+			return func(this, a_transform, a_deltaTime);
+		}
+
+		/**
+		 * False, and a_velocityOut left alone, when there is no body. It crashes without a physics system.
+		 */
+		bool GetLinearVelocity(hkVector4f& a_velocityOut)
+		{
+			using func_t = decltype(&bhkNPCollisionObject::GetLinearVelocity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1099771, 2277932) };  // VR: tested
+			return func(this, a_velocityOut);
+		}
+
+		/**
+		 * Whether a constraint of its physics system holds the body to another as the child.
+		 */
+		[[nodiscard]] bool IsBodyConstrainedChild()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsBodyConstrainedChild);
+			static REL::Relocation<func_t> func{ REL::RelocationID(268211, 2277955) };  // VR: checked
+			return func(this);
+		}
+
 		void CopyMembers(bhkNPCollisionObject* from, NiCloningProcess& cp)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::CopyMembers);
@@ -313,9 +430,16 @@ namespace RE
 
 		static bhkNPCollisionObject* Getbhk(bhkWorld* world, hknpBodyId& bodyId)
 		{
-			using func_t = decltype(&bhkNPCollisionObject::Getbhk);
-			static REL::Relocation<func_t> func{ REL::RelocationID(730034, 2277919) };
+			using func_t = bhkNPCollisionObject* (*)(bhkWorld*, hknpBodyId&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(730034, 2277920) };  // VR: checked
 			return func(world, bodyId);
+		}
+
+		static bhkNPCollisionObject* Getbhk(hknpBSWorld* a_world, const hknpBodyId& a_bodyId)
+		{
+			using func_t = bhkNPCollisionObject* (*)(hknpBSWorld*, const hknpBodyId&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(823017, 2277919) };  // VR: checked
+			return func(a_world, a_bodyId);
 		}
 
 		hknpShape* GetShape()
@@ -349,63 +473,68 @@ namespace RE
 		void SetLinearVelocity(hkVector4f& a_velocity)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::SetLinearVelocity);
-			static REL::Relocation<func_t> func{ REL::ID(301531) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(301531, 2277933) };  // VR: checked
 			return func(this, a_velocity);
 		}
 
 		void SetAngularVelocity(hkVector4f& a_velocity)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::SetAngularVelocity);
-			static REL::Relocation<func_t> func{ REL::ID(287752) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(287752, 2277935) };  // VR: checked
 			return func(this, a_velocity);
 		}
 
 		void SetVelocity(hkVector4f& a_linearVelocity, hkVector4f& a_angularVelocity)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::SetVelocity);
-			static REL::Relocation<func_t> func{ REL::ID(713376) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(713376, 2277937) };  // VR: checked
 			return func(this, a_linearVelocity, a_angularVelocity);
 		}
 
 		void GetPreviousLinearVelocity(hkVector4f& a_velocityOut)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::GetPreviousLinearVelocity);
-			static REL::Relocation<func_t> func{ REL::ID(353575) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(353575, 2277938) };  // VR: checked
 			return func(this, a_velocityOut);
 		}
 
 		void ApplyLinearImpulse(hkVector4f& a_impulse)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::ApplyLinearImpulse);
-			static REL::Relocation<func_t> func{ REL::ID(858124) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(858124, 2277940) };  // VR: checked
 			return func(this, a_impulse);
 		}
 
 		void ApplyPointImpulseAt(hkVector4f& a_impulse, hkVector4f& a_point)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::ApplyPointImpulseAt);
-			static REL::Relocation<func_t> func{ REL::ID(844417) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(844417, 2277942) };  // VR: checked
 			return func(this, a_impulse, a_point);
 		}
 
 		void SetMass(float a_mass)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::SetMass);
-			static REL::Relocation<func_t> func{ REL::ID(70998) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(70998, 2277947) };  // VR: checked
 			return func(this, a_mass);
 		}
 
-		std::uint32_t GetCollisionFilterInfo()
+		/**
+		 * The word of its body's CFilter, or of the body's template before there is one; 0xFFFFFFFF without either. The game
+		 * returns the CFilter through a hidden pointer.
+		 */
+		std::uint32_t GetCollisionFilterInfo() const
 		{
-			using func_t = decltype(&bhkNPCollisionObject::GetCollisionFilterInfo);
-			static REL::Relocation<func_t> func{ REL::ID(229984) };
-			return func(this);
+			using func_t = CFilter* (*)(const bhkNPCollisionObject*, CFilter*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(229984, 2277949) };  // VR: checked
+			CFilter                        result{};
+			return func(this, &result)->filter;
 		}
 
 		void GetCenterOfMassInWorld(hkVector4f& a_centerOut)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::GetCenterOfMassInWorld);
-			static REL::Relocation<func_t> func{ REL::ID(122876) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(122876, 2277951) };  // VR: checked
 			return func(this, a_centerOut);
 		}
 
@@ -421,6 +550,19 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::bhkNPCollisionObjectUnlinked };
 		static constexpr auto VTABLE{ VTABLE::bhkNPCollisionObjectUnlinked };
+
+		// On a node: the unlinked collision objects that follow it.
+		class __declspec(novtable) LinkExtraData :
+			public NiExtraData  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::bhkNPCollisionObjectUnlinked__LinkExtraData };
+			static constexpr auto VTABLE{ VTABLE::bhkNPCollisionObjectUnlinked__LinkExtraData };
+
+			// members
+			BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>> linkedCollisionObjSet;  // 18
+		};
+		static_assert(sizeof(LinkExtraData) == 0x48);
 	};
 	static_assert(sizeof(bhkNPCollisionObjectUnlinked) == 0x30);
 
@@ -434,7 +576,25 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::bhkCharacterController };
 		static constexpr auto VTABLE{ VTABLE::bhkCharacterController };
 
-		enum class CHARACTER_SIZE;
+		enum class CHARACTER_SIZE
+		{
+			kNormal = 0,
+			kSized = 1,
+			kSizing = 2
+		};
+
+		// What CheckGoodPos counts as in the way.
+		struct CheckGoodType
+		{
+		public:
+			// members
+			bool checkDangerous;        // 0
+			bool checkActors;           // 1
+			bool checkGround;           // 2
+			bool checkEnvironment;      // 3
+			bool useHitToleranceCheck;  // 4
+		};
+		static_assert(sizeof(CheckGoodType) == 0x5);
 
 		// add
 		float GetKeepDistanceImpl() const  // 31
@@ -576,6 +736,76 @@ namespace RE
 		void ClearCollectorDataImpl()  // 4C
 		{
 			REL::RelocateVirtual<decltype(&bhkCharacterController::ClearCollectorDataImpl)>(0x4C, 0x4E, this);
+		}
+
+		/**
+		 * The shape in use, or nullptr. It has no reference for the caller. Hides the collision object's GetShape.
+		 */
+		[[nodiscard]] hknpShape* GetShape()
+		{
+			using func_t = decltype(&bhkCharacterController::GetShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(117231, 2232658) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * What happens when the character runs into another one.
+		 */
+		void HandleBumpedCharacter(bhkCharacterController& a_other, const hkContactPoint& a_contact)
+		{
+			using func_t = decltype(&bhkCharacterController::HandleBumpedCharacter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(448223, 2278232) };  // VR: checked
+			return func(this, a_other, a_contact);
+		}
+
+		/**
+		 * Whether a body can hurt a character it hits: a dynamic one that is heavy enough, or a projectile.
+		 */
+		[[nodiscard]] static bool IsHurtfulBody(const hknpBody& a_body, const hknpMotion& a_motion)
+		{
+			using func_t = decltype(&bhkCharacterController::IsHurtfulBody);
+			static REL::Relocation<func_t> func{ REL::RelocationID(731633, 2278228) };  // VR: checked
+			return func(a_body, a_motion);
+		}
+
+		/**
+		 * Makes the character jump: to a_height, in game units.
+		 */
+		void Jump(float a_height)
+		{
+			using func_t = decltype(&bhkCharacterController::Jump);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1067306, 2278191) };  // VR: tested
+			return func(this, a_height);
+		}
+
+		/**
+		 * What happens when a body hits the character.
+		 */
+		void ProcessHurtfulBody(const hknpBodyId& a_bodyId, const hkContactPoint& a_contact)
+		{
+			using func_t = decltype(&bhkCharacterController::ProcessHurtfulBody);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1553911, 2278231) };  // VR: checked
+			return func(this, a_bodyId, a_contact);
+		}
+
+		/**
+		 * Switches the part of the shape that pushes other characters away.
+		 */
+		void SetBumperEnabled(bool a_enabled)
+		{
+			using func_t = decltype(&bhkCharacterController::SetBumperEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(414489, 2278199) };  // VR: checked
+			return func(this, a_enabled);
+		}
+
+		/**
+		 * Moves the character by a_distance, in game units, over a_seconds. A shorter push doesn't replace a running one.
+		 */
+		void SetVelocityModifier(const NiPoint3A& a_distance, float a_seconds)
+		{
+			using func_t = decltype(&bhkCharacterController::SetVelocityModifier);
+			static REL::Relocation<func_t> func{ REL::RelocationID(60014, 2278213) };  // VR: checked
+			return func(this, a_distance, a_seconds);
 		}
 
 		// members

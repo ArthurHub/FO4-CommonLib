@@ -26,12 +26,21 @@
 
 namespace RE
 {
-	/// Collision query type (forward-declared enum).
+	/// The query a result is from.
 	struct hknpCollisionQueryType
 	{
 	public:
-		enum class Enum;
+		enum class Enum
+		{
+			kUndefined = 0,
+			kRayCast = 1,
+			kShapeCast = 2,
+			kPointQuery = 3,
+			kGetClosestPoints = 4,
+			kQueryAABB = 5
+		};
 	};
+	static_assert(std::is_empty_v<hknpCollisionQueryType>);
 
 	/// hknpCollisionResult — a single collision query hit result.
 	///

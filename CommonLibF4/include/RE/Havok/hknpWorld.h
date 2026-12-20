@@ -8,7 +8,8 @@
 // direct access to the underlying hknpWorld.
 //
 // Thread safety (Ghidra confirmed 2026-03-19):
-//   The world has a read/write lock at offset +0x690 (hknpThreadSafetyCheck).
+//   The world has Havok's own check for two threads at offset +0x690 (hknpThreadSafetyCheck). It counts the users and
+//   makes nobody wait: the game's lock is hknpBSWorld's at +0x6D8, which hknpBSWorld::ReadLock and WriteLock take.
 //   Structure at +0x690:
 //     +0x00: uint32  state (reader count in bits 0-4, writer thread ID in bits 8-31)
 //     +0x08: CRITICAL_SECTION (Windows critical section, ~40 bytes)
@@ -48,24 +49,59 @@
 // Ghidra RE on Fallout4VR.exe.unpacked.exe.
 
 #include "RE/Bethesda/bhkCharacterController.h"
+#include "RE/Havok/hkAabb.h"
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBitField.h"
+#include "RE/Havok/hkBlockStream.h"
+#include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkSimdFloat.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpAabbQuery.h"
 #include "RE/Havok/hknpBody.h"
 #include "RE/Havok/hknpBodyCinfo.h"
 #include "RE/Havok/hknpBodyId.h"
+#include "RE/Havok/hknpBodyManager.h"
 #include "RE/Havok/hknpCollisionResult.h"
 #include "RE/Havok/hknpConstraintCinfo.h"
 #include "RE/Havok/hknpMaterialId.h"
 #include "RE/Havok/hknpMotion.h"
+#include "RE/Havok/hknpMotionManager.h"
+#include "RE/Havok/hknpRayCastQuery.h"
+#include "RE/Havok/hknpSolverInfo.h"
+#include "RE/Havok/hknpThreadSafetyCheck.h"
+#include "RE/Havok/hknpWorldCinfo.h"
 
 namespace RE
 {
-	struct hknpBody;
-	class hknpCollisionQueryCollector;
-	class hknpShape;
+	struct hknpMotionCinfo;
 
-	struct hknpWorldCinfo;
+	class hkPrimaryCommandDispatcher;
+	class hkSecondaryCommandDispatcher;
+	class hknpActionManager;
+	class hknpBodyQualityLibrary;
+	class hknpBroadPhase;
+	class hknpCollisionCacheManager;
+	class hknpCollisionDispatcher;
+	class hknpCollisionQueryCollector;
+	class hknpCollisionQueryDispatcherBase;
+	class hknpConstraintAtomSolver;
+	class hknpContactConstraintSolver;
+	class hknpDeactivationManager;
+	class hknpEventDispatcher;
+	class hknpInternalCommandProcessor;
+	class hknpMaterialLibrary;
+	class hknpModifierManager;
+	class hknpMotionPropertiesLibrary;
+	class hknpNullShapeTagCodec;
+	class hknpPostCollideTask;
+	class hknpPostSolveTask;
+	class hknpShape;
+	class hknpShapeTagCodec;
+	class hknpSimulation;
+	class hknpSimulationContext;
+	class hknpSolverSumVelocity;
+	class hknpSolverVelocity;
+	class hknpSpaceSplitter;
 
 	/// hknpStepInput — parameters for a single physics step.
 	/// TODO: RE internal fields (currently padded to 0x20 bytes).
@@ -108,9 +144,40 @@ namespace RE
 	///   4. ... use body ...
 	///   5. RemoveBodies()       — remove from simulation
 	///   6. DestroyBodies()      — free body and motion slots
-	class hknpWorld
+	class hknpWorld :
+		public hkReferencedObject  // 000
 	{
 	public:
+		static constexpr auto RTTI{ RTTI::hknpWorld };
+		static constexpr auto VTABLE{ VTABLE::hknpWorld };
+
+		/// What CreateBody and AddBodies do about adding a body to the simulation.
+		enum class AdditionMode : std::int32_t
+		{
+			kDoNotAddBody = 0,
+			kAddBodyNow = 1,
+			kAddBodyInNextStep = 2  ///< Or with CommitAddBodies, whichever comes first
+		};
+
+		/// What a change of a body does with its cached collisions.
+		enum class RebuildCachesMode : std::int32_t
+		{
+			kRebuild = 0,
+			kKeep = 1
+		};
+
+		/// Where in a step the world is.
+		enum class SimulationStage : std::uint32_t
+		{
+			kDone = 1u << 0,
+			kPreCollide = 1u << 1,
+			kCollide = 1u << 2,
+			kPostCollide = 1u << 3,
+			kPreSolve = 1u << 4,
+			kSolve = 1u << 5,
+			kPostSolve = 1u << 6
+		};
+
 		// =====================================================================
 		// Construction / Configuration
 		// =====================================================================
@@ -119,7 +186,7 @@ namespace RE
 		hknpWorld(hknpWorldCinfo& a_cinfo)
 		{
 			typedef hknpWorld*             func_t(hknpWorld*, hknpWorldCinfo&);
-			static REL::Relocation<func_t> func{ REL::ID(864328) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(864328, 2255669) };  // VR: checked
 			func(this, a_cinfo);
 		}
 
@@ -127,7 +194,7 @@ namespace RE
 		~hknpWorld()
 		{
 			typedef void                   func_t(hknpWorld*);
-			static REL::Relocation<func_t> func{ REL::ID(748654) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(748654, 2255670) };  // VR: checked
 			func(this);
 		}
 
@@ -135,7 +202,7 @@ namespace RE
 		void GetCinfo(hknpWorldCinfo& a_cinfo)
 		{
 			using func_t = decltype(&hknpWorld::GetCinfo);
-			static REL::Relocation<func_t> func{ REL::ID(624763) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(624763, 2255673) };  // VR: checked
 			return func(this, a_cinfo);
 		}
 
@@ -160,9 +227,17 @@ namespace RE
 		/// also handles NiAVObject resolution automatically.
 		void CastRay(void* a_query, hknpCollisionQueryCollector* a_collector)
 		{
-			using func_t = decltype(&hknpWorld::CastRay);
-			static REL::Relocation<func_t> func{ REL::ID(1440166) };
+			using func_t = void (*)(hknpWorld*, void*, hknpCollisionQueryCollector*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1440166, 2256242) };  // VR: checked
 			return func(this, a_query, a_collector);
+		}
+
+		/// CastRay with the query's own type. Its filter is modifierManager's, as hknpAabbQuery.h says.
+		void CastRay(const hknpRayCastQuery& a_query, hknpCollisionQueryCollector* a_collector)
+		{
+			using func_t = void (*)(hknpWorld*, const hknpRayCastQuery&, hknpCollisionQueryCollector*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1440166, 2256242) };  // VR: checked
+			func(this, a_query, a_collector);
 		}
 
 		/// Sweep a shape through the world (linear cast / shape cast).
@@ -182,7 +257,7 @@ namespace RE
 		void CastShape(void* a_query, void* a_queryShapeInfo, hknpCollisionQueryCollector* a_collector, hknpCollisionQueryCollector* a_startPointCollector)
 		{
 			using func_t = decltype(&hknpWorld::CastShape);
-			static REL::Relocation<func_t> func{ REL::ID(110287) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(110287, 2256243) };  // VR: checked
 			return func(this, a_query, a_queryShapeInfo, a_collector, a_startPointCollector);
 		}
 
@@ -197,7 +272,7 @@ namespace RE
 		void GetClosestPoints(void* a_query, hkTransformf& a_transform, hknpCollisionQueryCollector* a_collector)
 		{
 			using func_t = decltype(&hknpWorld::GetClosestPoints);
-			static REL::Relocation<func_t> func{ REL::ID(1053489) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1053489, 2256245) };  // VR: checked
 			return func(this, a_query, a_transform, a_collector);
 		}
 
@@ -227,7 +302,7 @@ namespace RE
 		void QueryAabb(hknpAabbQuery* a_query, hknpCollisionQueryCollector* a_collector)
 		{
 			typedef void                   func_t(hknpWorld*, hknpAabbQuery*, hknpCollisionQueryCollector*);
-			static REL::Relocation<func_t> func{ REL::ID(990501) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(990501, 2256241) };  // VR: checked
 			func(this, a_query, a_collector);
 		}
 
@@ -240,7 +315,7 @@ namespace RE
 		void QueryAabb(hknpAabbQuery* a_query, hkArray<hknpBodyId>* a_hitsOut)
 		{
 			typedef void                   func_t(hknpWorld*, hknpAabbQuery*, hkArray<hknpBodyId>*);
-			static REL::Relocation<func_t> func{ REL::ID(1536729) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1536729, 2256240) };  // VR: checked
 			func(this, a_query, a_hitsOut);
 		}
 
@@ -273,16 +348,27 @@ namespace RE
 			// Construct default motion creation info (0x70 bytes)
 			alignas(16) std::uint8_t                  motionCinfo[0x70];
 			typedef void*                             motionCinfoCtor_t(void*);
-			static REL::Relocation<motionCinfoCtor_t> motionCinfoCtor{ REL::Offset(0x17A2FC0) };
+			static REL::Relocation<motionCinfoCtor_t> motionCinfoCtor{ REL::RelocationID(1248706, 2258369) };  // VR: checked
 			motionCinfoCtor(motionCinfo);
 
 			// Allocate and initialize motion from the world's motion manager
 			std::int32_t                          motionId = 0;
 			typedef std::int32_t*                 allocMotion_t(hknpWorld*, std::int32_t*, void*);
-			static REL::Relocation<allocMotion_t> allocMotion{ REL::Offset(0x1546350) };
+			static REL::Relocation<allocMotion_t> allocMotion{ REL::RelocationID(1574333, 2255688) };  // VR: checked
 			allocMotion(this, &motionId, motionCinfo);
 
 			return static_cast<std::uint32_t>(motionId);
+		}
+
+		/// Make a motion from its creation info. AllocateMotion is this with the default one.
+		/// @return The motion's index, which a body's creation info takes as motionId
+		hknpMotionId CreateMotion(const hknpMotionCinfo& a_cinfo)
+		{
+			using func_t = hknpMotionId* (*)(hknpWorld*, hknpMotionId*, const hknpMotionCinfo&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1574333, 2255688) };  // VR: checked
+			hknpMotionId                   result{};
+			func(this, &result, a_cinfo);
+			return result;
 		}
 
 		// =====================================================================
@@ -295,8 +381,8 @@ namespace RE
 		/// Create a new body in the world.
 		///
 		/// @param a_cinfo         Body creation info (shape, motion, position, etc.)
-		/// @param a_additionMode  0 = deferred (call CommitAddBodies later), 1 = immediate (default)
-		/// @param a_flags         Creation flags (0 = default)
+		/// @param a_additionMode  An AdditionMode: 0 = only made, 1 = added now (default), 2 = added by CommitAddBodies or the next step
+		/// @param a_flags         Bit 0: added deactivated
 		/// @return The new body's ID (use to reference the body in all other methods)
 		///
 		/// IMPORTANT: For non-static bodies, you MUST call AllocateMotion() first
@@ -320,6 +406,16 @@ namespace RE
 			return bodyId;
 		}
 
+		/// Add bodies that are made already to the simulation.
+		///
+		/// @param a_additionFlags  Bit 0: added deactivated
+		void AddBodies(const hknpBodyId* a_bodyIds, std::int32_t a_count, AdditionMode a_additionMode = AdditionMode::kAddBodyNow, std::uint8_t a_additionFlags = 0)
+		{
+			using func_t = decltype(&hknpWorld::AddBodies);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1454855, 2255681) };  // VR: checked
+			return func(this, a_bodyIds, a_count, a_additionMode, a_additionFlags);
+		}
+
 		/// Remove bodies from the simulation (but don't free their slots).
 		/// Use DestroyBodies() to fully release body and motion slots.
 		///
@@ -329,7 +425,7 @@ namespace RE
 		void RemoveBodies(hknpBodyId* a_bodyIds, std::int32_t a_count, std::int32_t a_activationMode = 0)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId*, std::int32_t, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::ID(201384) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(201384, 2255683) };  // VR: checked
 			func(this, a_bodyIds, a_count, a_activationMode);
 		}
 
@@ -342,7 +438,7 @@ namespace RE
 		void DestroyBodies(hknpBodyId* a_bodyIds, std::int32_t a_count, std::int32_t a_activationMode = 0)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId*, std::int32_t, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::ID(1037327) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1037327, 2255684) };  // VR: checked
 			func(this, a_bodyIds, a_count, a_activationMode);
 		}
 
@@ -351,7 +447,7 @@ namespace RE
 		void CommitAddBodies()
 		{
 			using func_t = decltype(&hknpWorld::CommitAddBodies);
-			static REL::Relocation<func_t> func{ REL::ID(121748) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(121748, 2255682) };  // VR: checked
 			return func(this);
 		}
 
@@ -364,7 +460,7 @@ namespace RE
 		void AttachBodies(const hknpBodyId* a_bodyIds, int a_count)
 		{
 			using func_t = decltype(&hknpWorld::AttachBodies);
-			static REL::Relocation<func_t> func{ REL::ID(609545) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(609545, 2255686) };  // VR: checked
 			return func(this, a_bodyIds, a_count);
 		}
 
@@ -397,15 +493,24 @@ namespace RE
 		void SetBodyTransform(hknpBodyId a_bodyId, hkTransformf& a_transform, std::int32_t a_activationBehavior = 0)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, hkTransformf&, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::ID(367136) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(367136, 2255612) };  // VR: checked
 			func(this, a_bodyId, a_transform, a_activationBehavior);
+		}
+
+		/// Move a body without turning it.
+		/// @param a_activationBehavior  0 = auto-activate if sleeping
+		void SetBodyPosition(hknpBodyId a_bodyId, const hkVector4f& a_position, std::int32_t a_activationBehavior = 0)
+		{
+			using func_t = decltype(&hknpWorld::SetBodyPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1472754, 2255610) };  // VR: checked
+			return func(this, a_bodyId, a_position, a_activationBehavior);
 		}
 
 		/// Replace a body's collision shape.
 		void SetBodyShape(hknpBodyId a_bodyId, const hknpShape* a_shape)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, const hknpShape*);
-			static REL::Relocation<func_t> func{ REL::ID(531033) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(531033, 2255625) };  // VR: checked
 			func(this, a_bodyId, a_shape);
 		}
 
@@ -413,7 +518,7 @@ namespace RE
 		[[nodiscard]] static bool SetBodyShapeVRCodeMatches()
 		{
 			static constexpr std::uint8_t code[]{ 0x48, 0x89, 0x5C, 0x24, 0x18, 0x48, 0x89, 0x6C };
-			return REL::code_matches(REL::ID(531033).address(), code);
+			return REL::code_matches(REL::RelocationID(531033, 2255625).address(), code);
 		}
 
 		/// True when the engine reference-counts body shapes. SetBodyShape adds a reference to
@@ -421,17 +526,17 @@ namespace RE
 		/// set (FO4VR flag 0x14386601E, read by setBodyShape 0x14153AC70 and by body creation).
 		[[nodiscard]] static bool AreBodyShapesReferenceCounted()
 		{
-			static REL::Relocation<std::uint8_t*> flag{ REL::ID(1490162) };
+			static REL::Relocation<std::uint8_t*> flag{ REL::RelocationID(1490162, 2665423) };  // VR: checked
 			return *flag != 0;
 		}
 
 		/// Change a body's physics material (affects friction, restitution, etc.).
 		///
-		/// @param a_rebuildCachesMode 0 = rebuild collision caches immediately
+		/// @param a_rebuildCachesMode 0 = rebuild the body's collision caches, 1 = keep them
 		void SetBodyMaterial(hknpBodyId a_bodyId, hknpMaterialId a_materialId, std::int32_t a_rebuildCachesMode = 0)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, hknpMaterialId, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::ID(50770) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(50770, 2255627) };  // VR: checked
 			func(this, a_bodyId, a_materialId, a_rebuildCachesMode);
 		}
 
@@ -451,20 +556,56 @@ namespace RE
 		void SetBodyMotionProperties(hknpBodyId a_bodyId, hknpMotionPropertiesId_Handle a_motionPropertiesId)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, hknpMotionPropertiesId_Handle);
-			static REL::Relocation<func_t> func{ REL::ID(275629) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(275629, 2255630) };  // VR: checked
 			func(this, a_bodyId, a_motionPropertiesId);
 		}
 
 		/// Assign a body to a different motion slot.
 		/// Used when transferring bodies between motion groups (e.g., compound objects).
 		///
-		/// @param a_bodyId    Body to reassign
-		/// @param a_motionId  New motion index
-		void SetBodyMotion(hknpBodyId a_bodyId, std::uint32_t a_motionId)
+		/// @param a_bodyId         Body to reassign
+		/// @param a_motionId       New motion index; 0 makes the body static
+		/// @param a_cacheBehavior  Whether the body's collision caches are rebuilt
+		void SetBodyMotion(hknpBodyId a_bodyId, std::uint32_t a_motionId, RebuildCachesMode a_cacheBehavior = RebuildCachesMode::kRebuild)
 		{
-			typedef void                   func_t(hknpWorld*, hknpBodyId, std::uint32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(618186, 2255634) };
-			func(this, a_bodyId, a_motionId);
+			typedef void                   func_t(hknpWorld*, hknpBodyId, std::uint32_t, RebuildCachesMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(618186, 2255634) };  // VR: checked
+			func(this, a_bodyId, a_motionId, a_cacheBehavior);
+		}
+
+		/// Set the quality a body collides and is solved with.
+		/// @param a_qualityId  An index into the world's quality library
+		void SetBodyQuality(hknpBodyId a_bodyId, std::uint8_t a_qualityId, RebuildCachesMode a_cacheBehavior = RebuildCachesMode::kRebuild)
+		{
+			using func_t = decltype(&hknpWorld::SetBodyQuality);
+			static REL::Relocation<func_t> func{ REL::RelocationID(130358, 2255628) };  // VR: checked
+			return func(this, a_bodyId, a_qualityId, a_cacheBehavior);
+		}
+
+		/// Set how far ahead of a fast body collisions are looked for.
+		/// @param a_distance  In Havok's units; 0 looks no further than the velocity asks
+		void SetBodyCollisionLookAheadDistance(hknpBodyId a_bodyId, float a_distance, const hkVector4f& a_velocity)
+		{
+			using func_t = decltype(&hknpWorld::SetBodyCollisionLookAheadDistance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(210021, 2255629) };  // VR: checked
+			return func(this, a_bodyId, a_distance, a_velocity);
+		}
+
+		/// Set a body's mass. 0 is an infinite one: it makes the body keyframed, and another value makes it dynamic again.
+		void SetBodyMass(hknpBodyId a_bodyId, float a_mass)
+		{
+			using func_t = decltype(&hknpWorld::SetBodyMass);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1377602, 2255633) };  // VR: checked
+			return func(this, a_bodyId, a_mass);
+		}
+
+		/// Compute a motion's mass and inertia again from the shapes of its bodies.
+		/// @param a_mode  0 = now, 1 = with the next step
+		void RebuildMotionMassProperties(hknpMotionId a_motionId, std::int32_t a_mode = 1)
+		{
+			using func_t = decltype(&hknpWorld::RebuildMotionMassProperties);
+			static REL::Relocation<func_t> func{ REL::RelocationID(669332, 2255690) };  // VR: checked
+			return func(this, a_motionId, a_mode);
 		}
 
 		/// Get a body's axis-aligned bounding box.
@@ -472,7 +613,7 @@ namespace RE
 		void GetBodyAabb(hknpBodyId a_bodyId, void* a_aabbOut)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, void*);
-			static REL::Relocation<func_t> func{ REL::ID(249572) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(249572, 2255609) };  // VR: checked
 			func(this, a_bodyId, a_aabbOut);
 		}
 
@@ -486,7 +627,7 @@ namespace RE
 		void PredictBodyTransform(hknpBodyId a_bodyId, float a_deltaTime, float* a_transformOut)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, float, float*);
-			static REL::Relocation<func_t> func{ REL::ID(823517) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(823517, 2255685) };  // VR: checked
 			func(this, a_bodyId, a_deltaTime, a_transformOut);
 		}
 
@@ -505,7 +646,7 @@ namespace RE
 		void SetBodyLinearVelocity(hknpBodyId a_bodyId, hkVector4f& a_velocity)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, hkVector4f&);
-			static REL::Relocation<func_t> func{ REL::ID(1082668) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1082668, 2255616) };  // VR: checked
 			func(this, a_bodyId, a_velocity);
 		}
 
@@ -515,7 +656,7 @@ namespace RE
 		void SetBodyAngularVelocity(hknpBodyId a_bodyId, hkVector4f& a_velocity)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, hkVector4f&);
-			static REL::Relocation<func_t> func{ REL::ID(1068862) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1068862, 2255617) };  // VR: checked
 			func(this, a_bodyId, a_velocity);
 		}
 
@@ -524,7 +665,7 @@ namespace RE
 		void SetBodyVelocity(hknpBodyId a_bodyId, hkVector4f& a_linearVelocity, hkVector4f& a_angularVelocity)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, hkVector4f&, hkVector4f&);
-			static REL::Relocation<func_t> func{ REL::ID(868461) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(868461, 2255618) };  // VR: checked
 			func(this, a_bodyId, a_linearVelocity, a_angularVelocity);
 		}
 
@@ -533,7 +674,7 @@ namespace RE
 		void GetBodyAngularVelocity(hknpBodyId a_bodyId, hkVector4f& a_velocityOut)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, hkVector4f&);
-			static REL::Relocation<func_t> func{ REL::ID(405369) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(405369, 2255614) };  // VR: checked
 			func(this, a_bodyId, a_velocityOut);
 		}
 
@@ -543,7 +684,7 @@ namespace RE
 		void ApplyBodyLinearImpulse(hknpBodyId a_bodyId, hkVector4f& a_impulse)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, hkVector4f&);
-			static REL::Relocation<func_t> func{ REL::ID(654985) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(654985, 2255620) };  // VR: checked
 			func(this, a_bodyId, a_impulse);
 		}
 
@@ -552,7 +693,7 @@ namespace RE
 		void ApplyBodyAngularImpulse(hknpBodyId a_bodyId, hkVector4f& a_impulse)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, hkVector4f&);
-			static REL::Relocation<func_t> func{ REL::ID(1345477) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1345477, 2255621) };  // VR: checked
 			func(this, a_bodyId, a_impulse);
 		}
 
@@ -570,7 +711,7 @@ namespace RE
 		void ApplyBodyImpulseAt(hknpBodyId a_bodyId, hkVector4f& a_impulse, hkVector4f& a_point)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, hkVector4f&, hkVector4f&);
-			static REL::Relocation<func_t> func{ REL::ID(800106) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(800106, 2255622) };  // VR: checked
 			func(this, a_bodyId, a_impulse, a_point);
 		}
 
@@ -597,7 +738,7 @@ namespace RE
 		void ComputeHardKeyFrame(hknpBodyId a_bodyId, float* a_targetPos, float* a_targetRot, float a_deltaTime, float* a_linVelOut, float* a_angVelOut)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, float*, float*, float, float*, float*);
-			static REL::Relocation<func_t> func{ REL::ID(865502) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(865502, 2255623) };  // VR: checked
 			func(this, a_bodyId, a_targetPos, a_targetRot, a_deltaTime, a_linVelOut, a_angVelOut);
 		}
 
@@ -613,7 +754,7 @@ namespace RE
 		void ApplyHardKeyFrame(hknpBodyId a_bodyId, float* a_targetPos, float* a_targetRot, float a_deltaTime)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, float*, float*, float);
-			static REL::Relocation<func_t> func{ REL::Offset(0x153ABD0) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(890176, 2255624) };  // VR: checked
 			func(this, a_bodyId, a_targetPos, a_targetRot, a_deltaTime);
 		}
 
@@ -627,8 +768,24 @@ namespace RE
 		void ActivateBody(hknpBodyId a_bodyId)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId);
-			static REL::Relocation<func_t> func{ REL::ID(904571) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(904571, 2255696) };  // VR: checked
 			func(this, a_bodyId);
+		}
+
+		/// Wake up the bodies whose boxes touch this one, in Havok's units.
+		void ActivateBodiesInAabb(const hkAabb& a_aabb)
+		{
+			using func_t = decltype(&hknpWorld::ActivateBodiesInAabb);
+			static REL::Relocation<func_t> func{ REL::RelocationID(106615, 2255697) };  // VR: checked
+			return func(this, a_aabb);
+		}
+
+		/// The world's actions, which are made at the first call.
+		hknpActionManager* GetActionManager()
+		{
+			using func_t = decltype(&hknpWorld::GetActionManager);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1548356, 2255709) };  // VR: checked
+			return func(this);
 		}
 
 		// =====================================================================
@@ -647,7 +804,7 @@ namespace RE
 		/// NOT a return value. Signature: uint* createConstraint(this, uint* outId, cinfo*)
 		void CreateConstraint(std::uint32_t* a_outId, hknpConstraintCinfo& a_cinfo)
 		{
-			static REL::Relocation<std::uintptr_t> addr{ REL::ID(441087) };
+			static REL::Relocation<std::uintptr_t> addr{ REL::RelocationID(441087, 2255691) };  // VR: checked
 			auto                                   fn = reinterpret_cast<std::uint32_t* (*)(hknpWorld*, std::uint32_t*, hknpConstraintCinfo*)>(addr.address());
 			fn(this, a_outId, &a_cinfo);
 		}
@@ -656,7 +813,7 @@ namespace RE
 		void DestroyConstraints(std::uint32_t* a_constraintIds, std::int32_t a_count)
 		{
 			typedef void                   func_t(hknpWorld*, std::uint32_t*, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::ID(334340) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(334340, 2255692) };  // VR: checked
 			func(this, a_constraintIds, a_count);
 		}
 
@@ -664,7 +821,7 @@ namespace RE
 		void DisableConstraint(std::uint32_t a_constraintId)
 		{
 			typedef void                   func_t(hknpWorld*, std::uint32_t);
-			static REL::Relocation<func_t> func{ REL::ID(320495) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(320495, 2255693) };  // VR: checked
 			func(this, a_constraintId);
 		}
 
@@ -672,7 +829,7 @@ namespace RE
 		void EnableConstraint(std::uint32_t a_constraintId, std::int32_t a_activationMode = 0)
 		{
 			typedef void                   func_t(hknpWorld*, std::uint32_t, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::ID(399921) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(399921, 2255694) };  // VR: checked
 			func(this, a_constraintId, a_activationMode);
 		}
 
@@ -694,7 +851,7 @@ namespace RE
 		void* GetEventSignal(hknpEventType::Enum a_eventType)
 		{
 			typedef void*                  func_t(hknpWorld*, std::int16_t);
-			static REL::Relocation<func_t> func{ REL::ID(1029853) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1029853, 2255707) };  // VR: checked
 			return func(this, static_cast<std::int16_t>(a_eventType));
 		}
 
@@ -703,7 +860,7 @@ namespace RE
 		void* GetEventSignalForBody(hknpEventType::Enum a_eventType, hknpBodyId a_bodyId)
 		{
 			typedef void*                  func_t(hknpWorld*, std::int32_t, std::uint32_t);
-			static REL::Relocation<func_t> func{ REL::ID(497909) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(497909, 2255708) };  // VR: checked
 			return func(this, static_cast<std::int32_t>(a_eventType), a_bodyId.value);
 		}
 
@@ -718,7 +875,7 @@ namespace RE
 		void StepCollide(hknpStepInput& a_input, void* a_taskQueue, void*& a_solverData)
 		{
 			typedef void                   func_t(hknpWorld*, hknpStepInput&, void*, void*&);
-			static REL::Relocation<func_t> func{ REL::ID(687604) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(687604, 2255676) };  // VR: checked
 			func(this, a_input, a_taskQueue, a_solverData);
 		}
 
@@ -727,7 +884,7 @@ namespace RE
 		void ShiftBroadPhase(hkVector4f& a_offset, hkVector4f& a_offset2, void* a_bodyIdArray)
 		{
 			typedef void                   func_t(hknpWorld*, hkVector4f&, hkVector4f&, void*);
-			static REL::Relocation<func_t> func{ REL::ID(218299) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(218299, 2255711) };  // VR: checked
 			func(this, a_offset, a_offset2, a_bodyIdArray);
 		}
 
@@ -745,7 +902,7 @@ namespace RE
 		///
 		/// @param a_bodyId            Target body
 		/// @param a_flags             Flag bits to enable (OR'd into body flags at body+0x40)
-		/// @param a_rebuildCachesMode 0 = don't rebuild, 1 = rebuild collision caches
+		/// @param a_rebuildCachesMode A RebuildCachesMode: 0 = rebuild the collision caches, 1 = keep them (the default here)
 		void EnableBodyFlags(hknpBodyId a_bodyId, std::uint32_t a_flags, std::int32_t a_rebuildCachesMode = 1)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, std::uint32_t, std::int32_t);
@@ -757,7 +914,7 @@ namespace RE
 		///
 		/// @param a_bodyId            Target body
 		/// @param a_flags             Flag bits to clear
-		/// @param a_rebuildCachesMode 0 = don't rebuild, 1 = rebuild collision caches
+		/// @param a_rebuildCachesMode A RebuildCachesMode: 0 = rebuild the collision caches, 1 = keep them (the default here)
 		void DisableBodyFlags(hknpBodyId a_bodyId, std::uint32_t a_flags, std::int32_t a_rebuildCachesMode = 1)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, std::uint32_t, std::int32_t);
@@ -773,7 +930,7 @@ namespace RE
 		///
 		/// @param a_bodyId            Target body
 		/// @param a_filterInfo        New filter info (bits 0-6 = layer, bits 7+ = group)
-		/// @param a_rebuildCachesMode 0 = don't rebuild, 1 = rebuild collision caches
+		/// @param a_rebuildCachesMode A RebuildCachesMode: 0 = rebuild the collision caches, 1 = keep them (the default here)
 		///
 		/// Example (grab with layer change):
 		///   uint32_t origFilter = collObj->GetCollisionFilterInfo();
@@ -783,16 +940,16 @@ namespace RE
 		void SetBodyCollisionFilterInfo(hknpBodyId a_bodyId, std::uint32_t a_filterInfo, std::int32_t a_rebuildCachesMode = 1)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, std::uint32_t, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::Offset(0x153AF00) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1114792, 2255626) };  // VR: checked
 			func(this, a_bodyId, a_filterInfo, a_rebuildCachesMode);
 		}
 
 		/// Rebuild collision caches for a body after changing its properties.
-		/// Call after SetBodyCollisionFilterInfo if rebuildCachesMode was 0.
+		/// Call after SetBodyCollisionFilterInfo if rebuildCachesMode was 1.
 		void RebuildBodyCollisionCaches(hknpBodyId a_bodyId)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId);
-			static REL::Relocation<func_t> func{ REL::ID(135033) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(135033, 2255641) };  // VR: checked
 			func(this, a_bodyId);
 		}
 
@@ -902,5 +1059,61 @@ namespace RE
 			}
 			return motion->position;
 		}
+
+		// members
+		// The pointers the world holds a reference on are plain here, since its own destructor releases them.
+		hknpBodyManager                                                 bodyManager;                       // 010
+		hknpMotionManager                                               motionManager;                     // 0D8
+		std::byte                                                       constraintManager[0x30];           // 120 - a hknpConstraintManager
+		hknpModifierManager*                                            modifierManager;                   // 150
+		hkBlockStreamAllocator*                                         persistentStreamAllocator;         // 158 - counted
+		hkBlockStreamAllocator*                                         stepLocalStreamAllocator;          // 160
+		hknpSimulation*                                                 simulation;                        // 168
+		hknpSpaceSplitter*                                              spaceSplitter;                     // 170
+		hknpBroadPhase*                                                 broadPhase;                        // 178
+		hkIntSpaceUtil                                                  intSpaceUtil;                      // 180
+		hkSimdFloat32                                                   collisionTolerance;                // 1E0
+		hknpCollisionCacheManager*                                      collisionCacheManager;             // 1F0
+		hknpCollisionDispatcher*                                        collisionDispatcher;               // 1F8
+		hknpCollisionQueryDispatcherBase*                               collisionQueryDispatcher;          // 200
+		hkBool                                                          contactCachingEnabled;             // 208
+		hkBlockStream<std::int8_t>                                      lastFrameContactData;              // 210
+		hknpContactSolverType::Enum                                     contactSolverType;                 // 310
+		hknpContactConstraintSolver*                                    contactSolver;                     // 318
+		hknpConstraintAtomSolver*                                       constraintAtomSolver;              // 320
+		hknpSolverInfo                                                  solverInfo;                        // 330
+		hkBool                                                          enableSolverDynamicScheduling;     // 470
+		hkArray<hknpSolverVelocity>                                     solverVelocities;                  // 478
+		hkArray<hknpSolverSumVelocity>                                  solverSumVelocities;               // 488
+		hkBool                                                          deactivationEnabled;               // 498
+		hknpDeactivationManager*                                        deactivationManager;               // 4A0
+		hkBool                                                          deleteCachesOnDeactivation;        // 4A8
+		void*                                                           signals[0x1D];                     // 4B0 - a hknpWorldSignals
+		hkPrimaryCommandDispatcher*                                     commandDispatcher;                 // 598
+		hkSecondaryCommandDispatcher*                                   traceDispatcher;                   // 5A0 - counted
+		std::uint64_t                                                   userData;                          // 5A8
+		hkVector4f                                                      gravity;                           // 5B0
+		hkReferencedObject*                                             defaultModifierSet;                // 5C0 - counted
+		hknpMaterialLibrary*                                            materialLibrary;                   // 5C8 - counted
+		hknpMotionPropertiesLibrary*                                    motionPropertiesLibrary;           // 5D0 - counted
+		hknpBodyQualityLibrary*                                         qualityLibrary;                    // 5D8 - counted
+		hkBitField                                                      dirtyMaterials;                    // 5E0
+		hkBitField                                                      dirtyQualities;                    // 5F8
+		std::byte                                                       shapeManager[0x28];                // 610 - a hknpShapeManager
+		hknpShapeTagCodec*                                              shapeTagCodec;                     // 638 - counted
+		hknpNullShapeTagCodec*                                          nullShapeTagCodec;                 // 640
+		hknpEventDispatcher*                                            eventDispatcher;                   // 648 - counted
+		hknpInternalCommandProcessor*                                   internalPhysicsCommandDispatcher;  // 650 - counted
+		hkBool                                                          consistencyChecksEnabled;          // 658
+		hknpPostCollideTask*                                            postCollideTask;                   // 660
+		hknpPostSolveTask*                                              postSolveTask;                     // 668
+		hkEnum<SimulationStage, std::uint32_t>                          simulationStage;                   // 670
+		hknpSimulationContext*                                          simulationContext;                 // 678
+		hknpActionManager*                                              actionManager;                     // 680 - null until it is asked for
+		hkEnum<hknpWorldCinfo::SimulationType, std::uint8_t>            simulationType;                    // 688
+		hkBool                                                          mergeEventsBeforeDispatch;         // 689
+		hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior, std::uint8_t> leavingBroadPhaseBehavior;         // 68A
+		hknpThreadSafetyCheck                                           threadSafetyCheck;                 // 690
 	};
+	static_assert(sizeof(hknpWorld) == 0x6D0);
 }

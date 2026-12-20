@@ -1,9 +1,13 @@
 #pragma once
 
+#include "RE/Havok/hkContainerHeapAllocator.h"
+
 namespace RE
 {
-	struct hkContainerHeapAllocator;
-
+	/**
+	 * Havok's array. It has no destructor, since most are the game's own: an array of a mod's that has grown is freed with
+	 * clear_and_deallocate.
+	 */
 	template <class T>
 	class hkArrayBase
 	{
@@ -11,10 +15,99 @@ namespace RE
 		using size_type = std::int32_t;
 		using value_type = T;
 		using pointer = value_type*;
+		using reference = value_type&;
+		using const_reference = const value_type&;
+		using iterator = value_type*;
+		using const_iterator = const value_type*;
 
-		pointer   _data;              // 00
-		size_type _size;              // 08
-		size_type _capacityAndFlags;  // 0C
+		enum : std::uint32_t
+		{
+			kCapacityMask = 0x3FFFFFFF,
+			kFlagMask = 0xC0000000,
+			kDontDeallocateFlag = 0x80000000  // the memory isn't the heap's: it is inline, or there is none
+		};
+
+		[[nodiscard]] T*             data() noexcept { return _data; }
+		[[nodiscard]] const T*       data() const noexcept { return _data; }
+		[[nodiscard]] size_type      size() const noexcept { return _size; }
+		[[nodiscard]] size_type      capacity() const noexcept { return static_cast<size_type>(static_cast<std::uint32_t>(_capacityAndFlags) & kCapacityMask); }
+		[[nodiscard]] bool           empty() const noexcept { return _size == 0; }
+		[[nodiscard]] iterator       begin() noexcept { return _data; }
+		[[nodiscard]] const_iterator begin() const noexcept { return _data; }
+		[[nodiscard]] const_iterator cbegin() const noexcept { return _data; }
+		[[nodiscard]] iterator       end() noexcept { return _data + _size; }
+		[[nodiscard]] const_iterator end() const noexcept { return _data + _size; }
+		[[nodiscard]] const_iterator cend() const noexcept { return _data + _size; }
+
+		[[nodiscard]] reference operator[](size_type a_pos) noexcept
+		{
+			assert(a_pos >= 0 && a_pos < _size);
+			return _data[a_pos];
+		}
+
+		[[nodiscard]] const_reference operator[](size_type a_pos) const noexcept
+		{
+			assert(a_pos >= 0 && a_pos < _size);
+			return _data[a_pos];
+		}
+
+		[[nodiscard]] reference       front() noexcept { return operator[](0); }
+		[[nodiscard]] const_reference front() const noexcept { return operator[](0); }
+		[[nodiscard]] reference       back() noexcept { return operator[](_size - 1); }
+		[[nodiscard]] const_reference back() const noexcept { return operator[](_size - 1); }
+
+		/**
+		 * Makes room for a_count elements, as the engine's hkArrayUtil does: from the container heap, with the elements
+		 * copied byte by byte. The calling thread needs a hkMemoryRouter, which the game's threads have.
+		 */
+		void reserve(size_type a_count)
+		{
+			if (a_count <= capacity()) {
+				return;
+			}
+			auto*        allocator = hkContainerHeapAllocator::GetSingleton();
+			std::int32_t bytes = a_count * static_cast<std::int32_t>(sizeof(T));
+			void*        memory = nullptr;
+			if ((static_cast<std::uint32_t>(_capacityAndFlags) & kDontDeallocateFlag) != 0) {
+				memory = allocator->BufAlloc(bytes);
+				if (memory && _size > 0) {
+					std::memcpy(memory, static_cast<const void*>(_data), static_cast<std::size_t>(_size) * sizeof(T));
+				}
+			} else {
+				memory = allocator->BufRealloc(_data, capacity() * static_cast<std::int32_t>(sizeof(T)), bytes);
+			}
+			assert(memory);
+			_data = static_cast<T*>(memory);
+			_capacityAndFlags = bytes / static_cast<std::int32_t>(sizeof(T));
+		}
+
+		void push_back(const T& a_value)
+		{
+			const T value(a_value);  // a_value may be an element of this array
+			if (_size == capacity()) {
+				reserve(_size > 0 ? _size * 2 : 1);
+			}
+			std::construct_at(_data + _size, value);
+			++_size;
+		}
+
+		/**
+		 * Empties the array and gives its memory back to the container heap, if it is from there.
+		 */
+		void clear_and_deallocate()
+		{
+			if ((static_cast<std::uint32_t>(_capacityAndFlags) & kDontDeallocateFlag) == 0 && _data) {
+				hkContainerHeapAllocator::GetSingleton()->BufFree(_data, capacity() * static_cast<std::int32_t>(sizeof(T)));
+			}
+			_data = nullptr;
+			_size = 0;
+			_capacityAndFlags = static_cast<size_type>(kDontDeallocateFlag);
+		}
+
+		// members
+		pointer   _data{ nullptr };                                                  // 00
+		size_type _size{ 0 };                                                        // 08
+		size_type _capacityAndFlags{ static_cast<size_type>(kDontDeallocateFlag) };  // 0C
 	};
 
 	template <class T, class Allocator = hkContainerHeapAllocator>
@@ -36,7 +129,8 @@ namespace RE
 	};
 
 	template <class T, std::uint32_t N, class Allocator = hkContainerHeapAllocator>
-	class hkInplaceArrayAligned16
+	class hkInplaceArrayAligned16 :
+		public hkArray<T, Allocator>  // 00
 	{
 	public:
 		using value_type = T;
@@ -45,4 +139,5 @@ namespace RE
 		std::int32_t _padding;                                    // 10
 		alignas(0x10) std::byte _buffer[N * sizeof(value_type)];  // 20
 	};
+	static_assert(sizeof(hkInplaceArrayAligned16<void*, 24>) == 0xE0);
 }

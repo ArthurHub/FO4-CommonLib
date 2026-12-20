@@ -8,11 +8,11 @@
 // Key relationships:
 //   hknpBody -> hknpMotion  (via motionIndex)
 //   hknpBody -> hknpShape   (via shape pointer at +0x48)
-//   hknpBody -> NiAVObject  (via userData at +0x88, when valid — see validation notes below)
+//   hknpBody -> bhkNPCollisionObject  (via userData at +0x88: bhkNPCollisionObject::Getbhk)
 //
 // ┌─────────────────────────────────────────────────────────────────────────┐
 // │  IMPORTANT: userData validation                                        │
-// │  body.userData (+0x88) is NOT always a TESObjectREFR* or valid pointer.│
+// │  body.userData (+0x88) is the game's bhkNPCollisionObject*, or 0.       │
 // │  FOIslandActivationListener dereferences it unconditionally, so if you │
 // │  create bodies, set cinfo.userData = 0 unless you have a valid pointer.│
 // │  Before dereferencing: check alignment (% 8 == 0), pointer range      │
@@ -35,7 +35,10 @@
 //   auto* shape = body.shape;                     // +0x48
 //   auto* motion = world->GetBodyMotion(bodyId);  // via motionIndex at +0x68
 
+#include "RE/Havok/hkAabb.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hknpBodyId.h"
+#include "RE/Havok/hknpCollisionFlags.h"
 #include "RE/Havok/hknpMaterialId.h"
 
 namespace RE
@@ -57,6 +60,12 @@ namespace RE
 	struct hknpBody
 	{
 	public:
+		enum class SpuFlagsEnum : std::uint8_t
+		{
+			kNone = 0,
+			kForceNarrowPhasePPU = 1u << 0
+		};
+
 		// +0x00..+0x3F: hkTransform — 3x3 rotation (COLUMN-MAJOR) + translation.
 		// Ghidra-verified 2026-03-25 via hknpBody::initFromCinfo (0x1415616f0):
 		//   FUN_1417213a0 converts cinfo quaternion → 3 columns of 4 floats.
@@ -99,8 +108,8 @@ namespace RE
 		// Copied from cinfo.shape. Raw pointer — NOT ref-counted in the body.
 		const hknpShape* shape;  // 48
 
-		// +0x50..+0x5F: Internal data (broadphase AABB quantized, set during commit)
-		std::uint8_t pad50[0x10];  // 50
+		// +0x50: the body's box in the broad phase's 16-bit grid; hknpWorld::GetBodyAabb gives it in Havok's units.
+		hkAabb16 aabb;  // 50
 
 		// +0x60: Body ID (matches the array index, set by initFromCinfo)
 		hknpBodyId bodyId;  // 60
@@ -125,7 +134,11 @@ namespace RE
 		// Use (motionPropertiesId & 0xFF) to get the base preset.
 		std::uint8_t motionPropertiesId;  // 72
 
-		std::uint8_t pad73[0x0B];  // 73
+		std::uint8_t  timAngle;                                  // 73
+		std::uint16_t maxTimDistance;                            // 74
+		std::uint16_t maxContactDistance;                        // 76
+		std::uint32_t indexIntoActiveListOrDeactivatedIslandId;  // 78
+		hkHalf        radiusOfComCenteredBoundingSphere;         // 7C
 
 		// +0x7E: Quality ID — affects solver iteration count.
 		// Set from cinfo.qualityId. 0xFF = default.
@@ -135,26 +148,27 @@ namespace RE
 		// +0x7F: Shape complexity flag (derived from shape during initFromCinfo)
 		std::uint8_t shapeComplexity;  // 7F
 
-		// +0x80..+0x87: Internal data
-		std::uint8_t pad80[0x08];  // 80
+		// +0x80: the rotation from the motion to the body, a packed unit quaternion.
+		std::uint16_t motionToBodyRotation[4];  // 80
 
-		// +0x88: User data — often a TESObjectREFR* but MUST be validated before use.
+		// +0x88: User data — the bhkNPCollisionObject the body belongs to, in a body the game made.
 		// Set from cinfo.userData. Set to 0 for custom bodies (hand colliders, etc.)
 		// to avoid crashes in FOIslandActivationListener.
 		std::uintptr_t userData;  // 88
 	};
 	static_assert(sizeof(hknpBody) == 0x90);
 
-	/// Helper to check if a body is dynamic (affected by physics simulation)
+	/// Whether the solver moves the body: it has a motion of its own and a finite mass.
 	inline bool IsBodyDynamic(const hknpBody& body)
 	{
-		return (body.motionPropertiesId & 0xFF) == 1;
+		constexpr auto mask = std::to_underlying(hknpCollisionFlagsEnum::kIsDynamic) | std::to_underlying(hknpCollisionFlagsEnum::kIsKeyframed);
+		return (body.flags & mask) == std::to_underlying(hknpCollisionFlagsEnum::kIsDynamic);
 	}
 
-	/// Helper to check if a body is keyframed (position set externally)
+	/// Whether the body moves only as it is told: the engine marks a body of infinite mass so.
 	inline bool IsBodyKeyframed(const hknpBody& body)
 	{
-		return (body.motionPropertiesId & 0xFF) == 2;
+		return (body.flags & std::to_underlying(hknpCollisionFlagsEnum::kIsKeyframed)) != 0;
 	}
 
 	/// Helper to check if a body is static (never moves)

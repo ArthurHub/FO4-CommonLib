@@ -1,6 +1,7 @@
 #include "RE/Bethesda/BSVisit.h"
 
 #include "RE/NetImmerse/NiAVObject.h"
+#include "RE/NetImmerse/NiCollisionObject.h"
 #include "RE/NetImmerse/NiNode.h"
 
 namespace RE
@@ -55,6 +56,18 @@ namespace RE
 			}
 
 			return result;
+		}
+
+		/**
+		 * Calls a_func for the collision object of every node under a_object, itself first, until it returns kStop.
+		 */
+		BSVisitControl TraverseScenegraphCollision(NiAVObject* a_object, std::function<BSVisitControl(bhkNPCollisionObject*)> a_func)
+		{
+			return TraverseScenegraphObjects(a_object, [&](NiAVObject* a_node) {
+				const auto collision = a_node->collisionObject.get();
+				const auto collisionNP = collision ? collision->IsbhkNPCollisionObject() : nullptr;
+				return collisionNP ? a_func(collisionNP) : BSVisitControl::kContinue;
+			});
 		}
 	}
 }

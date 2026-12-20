@@ -2,7 +2,7 @@
 
 namespace RE
 {
-	class bhkNiCollisionObject;
+	class bhkNPCollisionObject;
 	class BSGeometry;
 	class NiAVObject;
 
@@ -16,5 +16,6 @@ namespace RE
 
 		BSVisitControl TraverseScenegraphGeometries(NiAVObject* a_object, std::function<BSVisitControl(BSGeometry*)> a_func);
 		BSVisitControl TraverseScenegraphObjects(NiAVObject* a_object, std::function<BSVisitControl(NiAVObject*)> a_func);
+		BSVisitControl TraverseScenegraphCollision(NiAVObject* a_object, std::function<BSVisitControl(bhkNPCollisionObject*)> a_func);
 	}
 }

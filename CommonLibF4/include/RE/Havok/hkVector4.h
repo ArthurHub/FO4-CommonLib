@@ -63,6 +63,31 @@ namespace RE
 			w = _w;
 		}
 
+		[[nodiscard]] hkReal& operator[](std::size_t a_pos) noexcept
+		{
+			assert(a_pos < 4);
+			return std::addressof(x)[a_pos];
+		}
+
+		[[nodiscard]] const hkReal& operator[](std::size_t a_pos) const noexcept
+		{
+			assert(a_pos < 4);
+			return std::addressof(x)[a_pos];
+		}
+
+		/**
+		 * Equal within NiFloatEqual's epsilon, w included. A NiPoint3 compares without w.
+		 */
+		[[nodiscard]] bool operator==(const hkVector4f& a_rhs) const noexcept
+		{
+			return NiFloatEqual(x, a_rhs.x) && NiFloatEqual(y, a_rhs.y) && NiFloatEqual(z, a_rhs.z) && NiFloatEqual(w, a_rhs.w);
+		}
+		[[nodiscard]] bool operator==(const NiPoint3& a_rhs) const noexcept { return NiFloatEqual(x, a_rhs.x) && NiFloatEqual(y, a_rhs.y) && NiFloatEqual(z, a_rhs.z); }
+
+		// By x, then y, z and w, exactly: an order to sort by.
+		[[nodiscard]] bool operator<(const hkVector4f& a_rhs) const noexcept { return std::tie(x, y, z, w) < std::tie(a_rhs.x, a_rhs.y, a_rhs.z, a_rhs.w); }
+		[[nodiscard]] bool operator>(const hkVector4f& a_rhs) const noexcept { return a_rhs < *this; }
+
 		hkVector4f& operator=(const hkVector4f& v)
 		{
 			this->x = v.x;

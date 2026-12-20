@@ -24,7 +24,16 @@ namespace RE
 			kClimbing,
 			kFlying,
 			kSwimming,
-			kFloating
+			kFloating,
+
+			// Havok's names for the states it leaves to the game
+			kUserState0 = kSwimming,
+			kUserState1 = kFloating,
+			kUserState2 = 7,
+			kUserState3 = 8,
+			kUserState4 = 9,
+			kUserState5 = 10,
+			kMaxStateID = 11
 		};
 
 		// add

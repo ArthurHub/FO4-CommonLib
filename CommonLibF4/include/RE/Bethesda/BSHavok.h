@@ -29,7 +29,13 @@
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiTransform.h"
 
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTHashMap.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkVector4.h"
+#include "RE/Havok/hknpBSWorld.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
@@ -90,9 +96,83 @@ namespace RE
 
 	struct bhkPickData;
 	struct hknpWorldCinfo;
-	class bhkIWorldStepListener;
+	class bhkCharProxyController;
+	class bhkCharRigidBodyController;
+	class bhkIAddToWorld;
+	class bhkNPCollisionObject;
+	class bhkTrapListener;
+	class hclBSWorld;
+	class hkbnpPhysicsInterface;
 	class hknpWorld;
+	class hkTaskGraph;
+	class hkTaskQueue;
+	class TESObjectREFR;
 	enum class COL_LAYER : std::uint32_t;
+
+	/**
+	 * What bhkWorld::AddPhysicsStepListener takes: the engine calls it before, between and after the parts of each physics
+	 * update, from the physics' threads. Ten functions follow the destructor; a listener must have them all.
+	 */
+	class __declspec(novtable) bhkIWorldStepListener
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::bhkIWorldStepListener };
+		static constexpr auto VTABLE{ VTABLE::bhkIWorldStepListener };
+
+		virtual ~bhkIWorldStepListener();  // 00
+
+		// add
+		virtual void BeforeWholePhysicsUpdate_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph);  // 01
+		virtual void BeforeWholePhysicsUpdate_FinishImpl();                                                        // 02
+		virtual void Unk_03();                                                                                     // 03
+		virtual void Unk_04();                                                                                     // 04
+		virtual void Unk_05();                                                                                     // 05
+		virtual void Unk_06();                                                                                     // 06 - the rigid body manager's BetweenPhysicsCollideAndSolve_FinishImpl
+		virtual void Unk_07();                                                                                     // 07
+		virtual void Unk_08();                                                                                     // 08
+		virtual void AfterWholePhysicsUpdate_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph);   // 09
+		virtual void Unk_0A();                                                                                     // 0A
+
+		// members
+		BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>>>* deferredReleaseColObjs;  // 08
+	};
+	static_assert(sizeof(bhkIWorldStepListener) == 0x10);
+
+	class __declspec(novtable) bhkCharProxyManager :
+		public bhkIWorldStepListener  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::bhkCharProxyManager };
+		static constexpr auto VTABLE{ VTABLE::bhkCharProxyManager };
+
+		class ThreadLocalCharRBDeferredCmds;
+
+		~bhkCharProxyManager() override;  // 00
+
+		// members
+		BSTArray<bhkCharProxyController*>                  proxyControllersA;     // 10
+		BSTHashMap<bhkCharProxyController*, std::uint32_t> proxyControllerIndex;  // 28
+		BSTArray<ThreadLocalCharRBDeferredCmds>            deferredCommandsA;     // 58
+	};
+	static_assert(sizeof(bhkCharProxyManager) == 0x70);
+
+	class __declspec(novtable) bhkCharRigidBodyManager :
+		public bhkIWorldStepListener  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::bhkCharRigidBodyManager };
+		static constexpr auto VTABLE{ VTABLE::bhkCharRigidBodyManager };
+
+		class ThreadLocalCharRBDeferredCmds;
+
+		~bhkCharRigidBodyManager() override;  // 00
+
+		// members
+		BSTArray<bhkCharRigidBodyController*>                  rigidBodyControllersA;     // 10
+		BSTHashMap<bhkCharRigidBodyController*, std::uint32_t> rigidBodyControllerIndex;  // 28
+		BSTArray<ThreadLocalCharRBDeferredCmds>                deferredCommandsA;         // 58
+	};
+	static_assert(sizeof(bhkCharRigidBodyManager) == 0x70);
 
 	/// bhkWorld — Bethesda's game-level physics world wrapper.
 	///
@@ -167,7 +247,7 @@ namespace RE
 		void AddPhysicsStepListener(bhkIWorldStepListener& a_listener)
 		{
 			using func_t = decltype(&bhkWorld::AddPhysicsStepListener);
-			static REL::Relocation<func_t> func{ REL::ID(137330) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(137330, 2277747) };  // VR: checked
 			return func(this, a_listener);
 		}
 
@@ -176,20 +256,110 @@ namespace RE
 		/// @param a_deltaTime  Time step in seconds (typically 1/60 or 1/90 for VR)
 		/// @param a_param2     Purpose not fully RE'd (typically false)
 		/// @param a_param3     Purpose not fully RE'd (typically false)
-		void SetDeltaTime(float a_deltaTime, bool a_param2, bool a_param3)
+		/// Static in the game: the time is the first argument, and all worlds share it.
+		static void SetDeltaTime(float a_deltaTime, bool a_param2, bool a_param3)
 		{
 			using func_t = decltype(&bhkWorld::SetDeltaTime);
-			static REL::Relocation<func_t> func{ REL::ID(12890) };
-			return func(this, a_deltaTime, a_param2, a_param3);
+			static REL::Relocation<func_t> func{ REL::RelocationID(12890, 2277709) };  // VR: checked
+			return func(a_deltaTime, a_param2, a_param3);
 		}
 
 		/// Get the world's gravity vector.
 		/// Default is approximately {0, 0, -9.81} in Havok space.
-		void GetGravity()
+		const hkVector4f& GetGravity()
 		{
 			using func_t = decltype(&bhkWorld::GetGravity);
-			static REL::Relocation<func_t> func{ REL::ID(386279) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(386279, 2277707) };  // VR: checked
 			return func(this);
+		}
+
+		// a_recurse: with the children. a_force: also without the Havok bit of the object's BSXFlags, which the functions
+		// ask for otherwise. They return false only when they did nothing for that reason or without an object.
+
+		/// Put an object's collision objects into this world.
+		/// @param a_notify      Purpose read only in part: it counts only for an object that has no collision object itself
+		/// @param a_group       The collision group the bodies get, 0 to keep theirs
+		/// @param a_addToWorld  Called for each collision object in place of the adding itself; may be nullptr
+		bool AddObjects(NiAVObject* a_object, bool a_recurse, bool a_notify, std::uint32_t a_group, bool a_force, const bhkIAddToWorld* a_addToWorld = nullptr)
+		{
+			using func_t = decltype(&bhkWorld::AddObjects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(585426, 2277719) };  // VR: checked
+			return func(this, a_object, a_recurse, a_notify, a_group, a_force, a_addToWorld);
+		}
+
+		/// Put a_collision's collision objects into this world for a_object, whose controller is moved along.
+		/// What the two stand for was read only in part: the Havok bit is asked of the second.
+		void AddObjectsAndMoveController(NiAVObject* a_object, NiAVObject* a_collision)
+		{
+			using func_t = decltype(&bhkWorld::AddObjectsAndMoveController);
+			static REL::Relocation<func_t> func{ REL::RelocationID(398592, 2277720) };  // VR: checked
+			return func(this, a_object, a_collision);
+		}
+
+		static bool SetCollisionGroup(NiAVObject* a_object, std::uint32_t a_group, bool a_recurse, bool a_force)
+		{
+			using func_t = decltype(&bhkWorld::SetCollisionGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(717116, 2277722) };  // VR: checked
+			return func(a_object, a_group, a_recurse, a_force);
+		}
+
+		static bool Enable(NiAVObject* a_object, bool a_enable, bool a_recurse, bool a_force)
+		{
+			using func_t = decltype(&bhkWorld::Enable);
+			static REL::Relocation<func_t> func{ REL::RelocationID(343580, 2277725) };  // VR: checked
+			return func(a_object, a_enable, a_recurse, a_force);
+		}
+
+		/// Mark the collision objects as a dismembered limb's, or no longer.
+		static bool SetDismemberedLimb(NiAVObject* a_object, bool a_dismembered, bool a_recurse)
+		{
+			using func_t = decltype(&bhkWorld::SetDismemberedLimb);
+			static REL::Relocation<func_t> func{ REL::VariantID(1566977, 2277726, 0x1DF9770) };  // VR: checked
+			return func(a_object, a_dismembered, a_recurse);
+		}
+
+		/// Wake up an object's bodies. The game ignores a_activate: false wakes them up too.
+		static bool Activate(NiAVObject* a_object, bool a_activate, bool a_recurse, bool a_force)
+		{
+			using func_t = decltype(&bhkWorld::Activate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1207639, 2277728) };  // VR: tested
+			return func(a_object, a_activate, a_recurse, a_force);
+		}
+
+		/// Whether one of an object's bodies is awake.
+		static bool IsActive(NiAVObject* a_object, bool a_recurse, bool a_force)
+		{
+			using func_t = decltype(&bhkWorld::IsActive);
+			static REL::Relocation<func_t> func{ REL::RelocationID(848114, 2277729) };  // VR: tested
+			return func(a_object, a_recurse, a_force);
+		}
+
+		/// Whether a body is in the simulation, or waits to be.
+		bool IsBodyAdded(hknpBodyId a_bodyId)
+		{
+			using func_t = decltype(&bhkWorld::IsBodyAdded);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1062018, 2277997) };  // VR: tested
+			return func(this, a_bodyId);
+		}
+
+		// The physics clock: what SetDeltaTime made of the last frame's time, in seconds.
+		[[nodiscard]] static float GetRawDeltaTime()
+		{
+			static REL::Relocation<float*> value{ REL::RelocationID(1187008, 2704757) };  // VR: checked
+			return *value;
+		}
+
+		[[nodiscard]] static float GetSubstepDeltaTime()
+		{
+			static REL::Relocation<float*> value{ REL::RelocationID(505537, 2704758) };  // VR: checked
+			return *value;
+		}
+
+		/// The time left over after the last whole step.
+		[[nodiscard]] static float GetRemainderDeltaTime()
+		{
+			static REL::Relocation<float*> value{ REL::RelocationID(725279, 2704760) };  // VR: checked
+			return *value;
 		}
 
 		/// Change the motion type of a NiAVObject's physics body.
@@ -221,33 +391,97 @@ namespace RE
 			return func(this, a_object, a_enable, a_param3, a_param4);
 		}
 
-		/// Set the physics world origin offset.
-		/// Used during cell transitions to re-center the physics world and prevent
-		/// floating-point precision issues far from the origin.
+		/// Moves the center of the broad phase, given in game units, so that its grid covers what is around the player.
+		/// Bodies keep their positions, which are not relative to it. Takes the world's write lock.
 		void SetOrigin(NiPoint3& a_origin)
 		{
-			using func_t = decltype(&bhkWorld::SetOrigin);
-			static REL::Relocation<func_t> func{ REL::ID(54519) };
-			return func(this, a_origin);
+			using func_t = void (*)(bhkWorld*, const hkVector4f&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1450435, 2277706) };  // VR: checked
+			return func(this, NI_TO_HK<hkVector4f>(a_origin));
 		}
 
 		// members
-		// +0x10: Start of Bethesda-specific members
-		// +0x18: Physics step listener array
-		// +0x60: hknpWorld* — the underlying Havok 2014 physics world
-		// Remaining layout TODO — 0x170 bytes of unmapped state
-		std::byte pad[0x180 - 0x10];  // 10
+		hkRefPtr<hkTaskQueue>                               taskQueue;                 // 010
+		BSTArray<bhkIWorldStepListener*>                    stepListenerA;             // 018
+		hkRefPtr<hkbnpPhysicsInterface>                     behaviorInterface;         // 030
+		BSReadWriteLock                                     charProxyManagerLock;      // 038
+		BSReadWriteLock                                     charRigidBodyManagerLock;  // 040
+		BSReadWriteLock                                     stepListenerALock;         // 048
+		hkVector4f                                          origin;                    // 050 - the broad phase's center, in Havok's units
+		hkRefPtr<hknpBSWorld>                               worldNP;                   // 060
+		bhkCharProxyManager                                 charProxyManager;          // 068
+		bhkCharRigidBodyManager                             charRigidBodyManager;      // 0D8
+		hkRefPtr<hclBSWorld>                                clothWorld;                // 148
+		char*                                               clothStepBuffer;           // 150
+		std::int32_t                                        clothStepBufferSize;       // 158
+		REX::EnumSet<hknpWorld::AdditionMode, std::int32_t> additionMode;              // 15C
+		bhkTrapListener*                                    trapListener;              // 160
+		float                                               originalTau;               // 168
+		float                                               originalDamping;           // 16C
+		bool                                                globalWindActivated;       // 170
+		bool                                                added;                     // 171
+		bool                                                enabled;                   // 172
 	};
 	static_assert(sizeof(bhkWorld) == 0x180);
+
+	/**
+	 * The world of the exterior cells, which moves its origin along with the player.
+	 */
+	class bhkWorldM :
+		public bhkWorld  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::bhkWorldM };
+		static constexpr auto VTABLE{ VTABLE::bhkWorldM };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::bhkWorldM };
+
+		// members
+		hkVector4f worldTotalSize;  // 180
+		hkVector4f borderSize;      // 190
+		hkVector4f broadPhaseSize;  // 1A0
+	};
+	static_assert(sizeof(bhkWorldM) == 0x1B0);
 
 	// The game's helpers for the Havok bodies of a scene graph.
 	namespace bhkUtilFunctions
 	{
+		// Adds to the velocity of the dynamic bodies under a_object, in game units a second, or replaces it.
+		inline void AddVelocity(NiAVObject* a_object, const NiPoint3& a_velocity, bool a_replace)
+		{
+			using func_t = decltype(&AddVelocity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(413799, 2278095) };  // VR: tested
+			return func(a_object, a_velocity, a_replace);
+		}
+
+		// The same for the angular velocity, which is scaled to Havok's like a length.
+		inline void AddAngularVelocity(NiAVObject* a_object, const NiPoint3& a_velocity, bool a_replace)
+		{
+			using func_t = decltype(&AddAngularVelocity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(54668, 2278097) };  // VR: checked
+			return func(a_object, a_velocity, a_replace);
+		}
+
+		// The first collision object in the scene graph under a_object, itself included, or nullptr.
+		[[nodiscard]] inline bhkNPCollisionObject* FindFirstCollisionObject(const NiAVObject* a_object)
+		{
+			using func_t = decltype(&FindFirstCollisionObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(507243, 2278093) };  // VR: tested
+			return func(a_object);
+		}
+
+		// The node a body moves, or nullptr.
+		[[nodiscard]] inline NiAVObject* GetAVObjectFromBodyID(const hknpBSWorld* a_world, hknpBodyId a_bodyId)
+		{
+			using func_t = decltype(&GetAVObjectFromBodyID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(962716, 2278085) };  // VR: tested
+			return func(a_world, a_bodyId);
+		}
+
 		// Moves the first collision object found under a_child onto a_root.
 		inline void MoveFirstCollisionObjectToRoot(NiAVObject& a_root, NiAVObject* a_child)
 		{
 			using func_t = decltype(&MoveFirstCollisionObjectToRoot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(270518, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(270518, 2278114) };  // VR: checked
 			return func(a_root, a_child);
 		}
 
@@ -255,8 +489,43 @@ namespace RE
 		inline void SetLayer(NiAVObject* a_object, COL_LAYER a_layer)
 		{
 			using func_t = decltype(&SetLayer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(715635, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(715635, 2278105) };  // VR: checked
 			return func(a_object, a_layer);
+		}
+	}
+
+	// The game's helpers between Havok's bodies and its references.
+	namespace TESHavokUtilities
+	{
+		// The reference a body belongs to, or nullptr.
+		[[nodiscard]] inline TESObjectREFR* FindBodyIdRef(hknpBSWorld& a_world, hknpBodyId a_bodyId)
+		{
+			using func_t = decltype(&FindBodyIdRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(881781, 2208693) };  // VR: tested
+			return func(a_world, a_bodyId);
+		}
+
+		// The damage a body of that mass does at that speed.
+		[[nodiscard]] inline float GetDamageForImpact(float a_mass, float a_speed)
+		{
+			using func_t = decltype(&GetDamageForImpact);
+			static REL::Relocation<func_t> func{ REL::RelocationID(149676, 2208698) };  // VR: checked
+			return func(a_mass, a_speed);
+		}
+
+		// Marks a body as held by telekinesis, with a value kept as a property of the body. Once: a second value is ignored.
+		inline void SetTelekinesisObject(bhkNPCollisionObject* a_object, float a_value)
+		{
+			using func_t = decltype(&SetTelekinesisObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438266, 2208702) };  // VR: checked
+			return func(a_object, a_value);
+		}
+
+		inline void ClearTelekinesisObject(bhkNPCollisionObject* a_object)
+		{
+			using func_t = decltype(&ClearTelekinesisObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1518048, 2208703) };  // VR: checked
+			return func(a_object);
 		}
 	}
 }

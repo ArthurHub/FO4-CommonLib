@@ -4,7 +4,8 @@
 
 namespace RE
 {
-	struct hknpMaterialIdBaseDiscriminant;
+	struct hknpMaterialIdBaseDiscriminant
+	{};
 
 	struct hknpMaterialId :
 		public hkHandle<std::uint16_t, 0xFFFF, hknpMaterialIdBaseDiscriminant>
