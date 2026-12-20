@@ -1198,7 +1198,7 @@ namespace RE
 
 		// members
 		BSTArray<NiPoint3>                                                                          item3DPositions[4];                      // 100, VR 108
-		BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR*>>                                        displayItemModels;                       // 160, VR 168
+		BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR*>>                                        displayItemModels;                       // 160, VR 168 - the reference is the load task's own, deleted with the task: it dangles
 		IconBG                                                                                      iconBG;                                  // 178, VR 180
 		Inventory3DManager                                                                          inv3DModelManager;                       // 1B0, VR 1C0
 		BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>> loadTasks;                               // 2F0, VR 310
@@ -2276,7 +2276,7 @@ namespace RE
 		const BGSMod::Attachment::Mod*      nullMod;                             // 598, VR 620
 		Scaleform::GFx::Value               requirementsList;                    // 5A0, VR 628
 		Scaleform::GFx::Value               itemSelectList;                      // 5C0, VR 648
-		const BGSKeyword*                   keyword;                             // 5E0, VR 668
+		const BGSKeyword*                   keyword;                             // 5E0, VR 668 - set only while highlightStoredItem is
 		bool                                queueChangeCameraPosition;           // 5E8, VR 670
 		bool                                returnToInspect;                     // 5E9, VR 671
 		bool                                highlightStoredItem;                 // 5EA, VR 672

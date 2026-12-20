@@ -895,6 +895,14 @@ namespace RE
 			return func(this, a_keyword);
 		}
 
+		// The reference's lock, which it gets if it has none: open and of level 0 until REFR_LOCK says otherwise.
+		REFR_LOCK* AddLock()
+		{
+			using func_t = decltype(&TESObjectREFR::AddLock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1303717, 2202646) };  // VR: tested
+			return func(this);
+		}
+
 		[[nodiscard]] REFR_LOCK* GetLock()
 		{
 			using func_t = decltype(&TESObjectREFR::GetLock);
