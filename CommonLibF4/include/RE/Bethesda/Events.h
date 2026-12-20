@@ -851,7 +851,7 @@ namespace RE
 		void ApplyDamageTypes(const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, float a_mult)
 		{
 			using func_t = decltype(&HitData::ApplyDamageTypes);
-			static REL::Relocation<func_t> func{ REL::RelocationID(15680, 2236861) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(15680, 2236861) };  // VR: tested
 			return func(this, a_weapon, a_mult);
 		}
 
@@ -859,7 +859,7 @@ namespace RE
 		void ClearData()
 		{
 			using func_t = decltype(&HitData::ClearData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(55727, 2236842) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(55727, 2236842) };  // VR: tested
 			return func(this);
 		}
 
@@ -867,7 +867,7 @@ namespace RE
 		void DetermineOutcome()
 		{
 			using func_t = decltype(&HitData::DetermineOutcome);
-			static REL::Relocation<func_t> func{ REL::RelocationID(684660, 2236865) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(684660, 2236865) };  // VR: tested
 			return func(this);
 		}
 
@@ -875,7 +875,7 @@ namespace RE
 		void InitializeHitData(Actor* a_aggressor, Actor* a_target, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, BGSEquipIndex a_equipIndex, bool a_meleeAttack)
 		{
 			using func_t = void (*)(HitData*, Actor*, Actor*, const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex, bool);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1330650, 2236845) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1330650, 2236845) };  // VR: tested
 			return func(this, a_aggressor, a_target, a_weapon, a_equipIndex, a_meleeAttack);
 		}
 
@@ -907,7 +907,7 @@ namespace RE
 		void ReduceDamage(bool a_ignoreBlocking)
 		{
 			using func_t = decltype(&HitData::ReduceDamage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(879813, 2236862) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(879813, 2236862) };  // VR: tested
 			return func(this, a_ignoreBlocking);
 		}
 
@@ -915,7 +915,7 @@ namespace RE
 		void SetTargetedLimb(Projectile* a_projectile)
 		{
 			using func_t = decltype(&HitData::SetTargetedLimb);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1035766, 2236863) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1035766, 2236863) };  // VR: tested
 			return func(this, a_projectile);
 		}
 

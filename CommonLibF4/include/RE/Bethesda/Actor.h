@@ -639,7 +639,7 @@ namespace RE
 		void AddToProcedureIndexRunning(Actor* a_actor, std::int32_t a_number)
 		{
 			using func_t = decltype(&AIProcess::AddToProcedureIndexRunning);
-			static REL::Relocation<func_t> func{ REL::RelocationID(134486, 2718412) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(134486, 2718412) };  // VR: tested
 			return func(this, a_actor, a_number);
 		}
 
@@ -813,7 +813,7 @@ namespace RE
 		void SetCurrentAmmoCount(BGSEquipIndex a_equipIndex, std::uint32_t a_count)
 		{
 			using func_t = decltype(&AIProcess::SetCurrentAmmoCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(940905, 2232303) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(940905, 2232303) };  // VR: tested
 			return func(this, a_equipIndex, a_count);
 		}
 
@@ -858,7 +858,7 @@ namespace RE
 		void SetRunOncePackage(TESPackage* a_package, Actor* a_actor)
 		{
 			using func_t = decltype(&AIProcess::SetRunOncePackage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(155445, 2232344) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(155445, 2232344) };  // VR: tested
 			return func(this, a_package, a_actor);
 		}
 
@@ -879,7 +879,7 @@ namespace RE
 		void SetTarget(Actor* a_actor, const ObjectRefHandle& a_target)
 		{
 			using func_t = decltype(&AIProcess::SetTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(376043, 2231565) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(376043, 2231565) };  // VR: tested
 			return func(this, a_actor, a_target);
 		}
 
@@ -930,7 +930,7 @@ namespace RE
 		void Update3dModel(Actor* a_actor, bool a_queue)
 		{
 			using func_t = decltype(&AIProcess::Update3dModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(986782, 2231882) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(986782, 2231882) };  // VR: tested
 			return func(this, a_actor, a_queue);
 		}
 
