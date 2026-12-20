@@ -48,7 +48,7 @@ namespace RE
 	class NiNode;
 	class OtherEventEnabledEvent;
 	class QuestTargetArray;
-	class TeleportPath;
+	struct TeleportPath;
 	class TESHitEvent;
 	class TESQuestStageItem;
 	class UserEventEnabledEvent;
@@ -497,6 +497,15 @@ namespace RE
 		}
 
 		// Whether god mode is in effect: forced by bForceGodMode:VR, or on (SetGodMode) outside Survival, where the engine ignores it.
+		// Whether the player's camera has an unblocked view of the target. a_pickPerformed is false when the target isn't in
+		// the view, so nothing was traced.
+		[[nodiscard]] bool HasLOSToTarget(TESObjectREFR* a_target, bool& a_pickPerformed)
+		{
+			using func_t = decltype(&PlayerCharacter::HasLOSToTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(449775, 2233004) };  // VR: tested
+			return func(this, a_target, a_pickPerformed);
+		}
+
 		bool IsGodMode()
 		{
 			using func_t = decltype(&PlayerCharacter::IsGodMode);

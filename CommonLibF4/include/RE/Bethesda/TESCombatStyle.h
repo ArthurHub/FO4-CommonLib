@@ -109,6 +109,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESCombatStyle };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kCSTY };
 
+		enum class FLAG : std::uint32_t
+		{
+			kDuelingStyle = 1 << 0,
+			kFlankingStyle = 1 << 1,
+			kAllowDualWielding = 1 << 2,
+			kChargingStyle = 1 << 3,
+			kAllowMeleeRetarget = 1 << 4
+		};
+
 		// members
 		CombatStyleGeneralData    generalData;     // 20
 		CombatStyleMeleeData      meleeData;       // 50

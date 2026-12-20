@@ -10,7 +10,35 @@
 
 namespace RE
 {
-	enum class EDGE_EXTRA_INFO_TYPE;
+	enum class EDGE_EXTRA_INFO_TYPE
+	{
+		kInvalid = -1,
+		kPortal = 0,
+		kLedgeUp = 1,
+		kLedgeDown = 2,
+		kEnableDisablePortal = 3
+	};
+
+	// The cover a navmesh edge gives, with the side to lean out of in the top two bits.
+	enum class COVER_TYPE : std::uint32_t
+	{
+		kNone = 0x0,
+		kLedge = 0x1,
+		kCrouch = 0x2,
+		kPartial = 0x2,
+		kNarrow = 0x3,
+		kVeryLow = 0x4,
+		kLow = 0x4,
+		kFull = 0x4,
+		kMid = 0x5,
+		kHigh = 0x6,
+		kTypeCount = 0x7,
+
+		kTypeMask = 0xFFFFFF,
+		kDirectionLeft = 0x40000000,
+		kDirectionRight = 0x80000000,
+		kDirectionMask = 0xC0000000
+	};
 
 	class BSNavmeshInfo;
 	class BSNavmeshObstacleData;
@@ -92,6 +120,54 @@ namespace RE
 		std::uint32_t data;            // 4
 	};
 	static_assert(sizeof(BSNavmeshCoverEdge) == 0x8);
+
+	// The cover an object on the navmesh gives.
+	class __declspec(novtable) BSNavmeshObstacleCoverData :
+		public NiRefObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSNavmeshObstacleCoverData };
+		static constexpr auto VTABLE{ VTABLE::BSNavmeshObstacleCoverData };
+
+		// members
+		BSTArray<BSNavmeshCoverEdge> coverEdgeArray;  // 10
+		std::uint32_t                flags;           // 28
+	};
+	static_assert(sizeof(BSNavmeshObstacleCoverData) == 0x30);
+
+	struct BSNavmeshTriHandle
+	{
+	public:
+		// members
+		BSNavmeshInfo* navMeshInfo;  // 00
+		std::uint16_t  triangle;     // 08
+	};
+	static_assert(sizeof(BSNavmeshTriHandle) == 0x10);
+
+	struct BSNavmeshTriLocation :
+		public BSNavmeshTriHandle  // 00
+	{
+	public:
+		// members
+		NiPoint3 location;  // 10
+	};
+	static_assert(sizeof(BSNavmeshTriLocation) == 0x20);
+
+	// Which triangles of a navmesh are in sight of each other, packed.
+	class __declspec(novtable) BGSLOSData :
+		public NiRefObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSLOSData };
+		static constexpr auto VTABLE{ VTABLE::BGSLOSData };
+
+		// members
+		std::uint8_t*  losData;              // 10
+		std::uint16_t* quadGridOffsetArray;  // 18
+		std::uint32_t  losDataSize;          // 20
+		std::uint16_t  indexCount;           // 24
+	};
+	static_assert(sizeof(BGSLOSData) == 0x28);
 
 	struct BSNavmeshGrid
 	{

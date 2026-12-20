@@ -1,10 +1,14 @@
 #pragma once
 
+#include "RE/Bethesda/ActorValueInfo.h"
+#include "RE/Bethesda/BGSBodyPartDefs.h"
+#include "RE/Bethesda/TESForms.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 
 namespace RE
 {
 	class Actor;
+	class BGSBodyPart;
 
 	namespace CombatFormulas
 	{
@@ -36,11 +40,61 @@ namespace RE
 			return func(a_weapon, a_data);
 		}
 
-		[[nodiscard]] inline double CalculateAimModelWobble(Actor* a_actor)
+		// The share of a damage that goes through, 1 for all of it.
+		[[nodiscard]] inline float CalcResistedPercentage(const ActorValueInfo& a_resistance, float a_damage, float a_resistancePoints)
+		{
+			using func_t = decltype(&CombatFormulas::CalcResistedPercentage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(420470, 2209007) };  // VR: tested
+			return func(a_resistance, a_damage, a_resistancePoints);
+		}
+
+		// What holding the breath in a scope changes the action points by, so below 0.
+		[[nodiscard]] inline float CalcScopeSteadyActionPointDrain(Actor& a_actor, float a_deltaSec)
+		{
+			using func_t = decltype(&CombatFormulas::CalcScopeSteadyActionPointDrain);
+			static REL::Relocation<func_t> func{ REL::RelocationID(380926, 2209045) };  // VR: tested
+			return func(a_actor, a_deltaSec);
+		}
+
+		// The damage to a body part's condition, 0 to 100, with the target's resistances taken off. a_damageTypes may be null.
+		[[nodiscard]] inline float CalcTargetedLimbDamage(Actor& a_target, const BGSBodyPart& a_bodyPart, float a_physicalDamage, BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* a_damageTypes)
+		{
+			using func_t = decltype(&CombatFormulas::CalcTargetedLimbDamage);
+			static REL::Relocation<func_t> func{ REL::VariantID(1530751, 2209033, 0x64F080) };  // VR: tested
+			return func(a_target, a_bodyPart, a_physicalDamage, a_damageTypes);
+		}
+
+		[[nodiscard]] inline float CalcWeaponAnimationSpeed(Actor* a_actor, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&CombatFormulas::CalcWeaponAnimationSpeed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(700855, 2209006) };  // VR: tested
+			return func(a_actor, a_weapon, a_equipIndex);
+		}
+
+		// How many of the limbs an actor attacks with are crippled.
+		[[nodiscard]] inline std::int32_t GetNumCrippledAttackConditions(Actor& a_actor)
+		{
+			using func_t = decltype(&CombatFormulas::GetNumCrippledAttackConditions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(170270, 2209041) };  // VR: tested
+			return func(a_actor);
+		}
+
+		[[nodiscard]] inline float CalculateAimModelWobble(Actor* a_actor)
 		{
 			using func_t = decltype(&CombatFormulas::CalculateAimModelWobble);
-			static REL::Relocation<func_t> func{ REL::RelocationID(211411, 2209001) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(211411, 2209037) };  // VR: checked
 			return func(a_actor);
+		}
+	}
+
+	namespace AiFormulas
+	{
+		// The reach of a sound level (the iSoundLevel settings) times a_mult, as detection counts it.
+		[[nodiscard]] inline std::int32_t GetSoundLevelValue(SOUND_LEVEL a_level, float a_mult)
+		{
+			using func_t = decltype(&AiFormulas::GetSoundLevelValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(134575, 2208966) };  // VR: tested
+			return func(a_level, a_mult);
 		}
 	}
 }

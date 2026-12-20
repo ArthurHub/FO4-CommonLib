@@ -6,6 +6,7 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/Bethesda/UserEvents.h"
+#include "RE/Havok/hkVector4.h"
 #include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/Scaleform/GFx/GFx_Player.h"
@@ -17,6 +18,7 @@ namespace RE
 	class BGSPerk;
 	class BGSPerkEntry;
 	class HUDModeType;
+	class Projectile;
 	class TESObjectCELL;
 	class TESObjectREFR;
 	class VATSCommand;
@@ -785,6 +787,25 @@ namespace RE
 	};
 	static_assert(sizeof(DamageImpactData) == 0x40);
 
+	// What a trap does to an actor it hits (Actor::DoTrap).
+	class TrapData
+	{
+	public:
+		// members
+		ObjectRefHandle trap;            // 00
+		float           damage;          // 04
+		float           leveledDamage;   // 08
+		float           minVelocity;     // 0C
+		float           pushBack;        // 10
+		float           deathPushback;   // 14
+		float           stagger;         // 18
+		bool            continuous;      // 1C
+		hkVector4f      pushbackVector;  // 20
+		hkVector4f      hitLocation;     // 30 - in Havok units
+		std::uint32_t   material;        // 40
+	};
+	static_assert(sizeof(TrapData) == 0x50);
+
 	class HitData
 	{
 	public:
@@ -812,6 +833,78 @@ namespace RE
 			kRicochet = 1 << 19,
 			kExplosion = 1 << 20
 		};
+
+		// Adds the weapon's damage types, times a_mult, to damageTypes. The address database calls it CollectDamage.
+		void ApplyDamageTypes(const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, float a_mult)
+		{
+			using func_t = decltype(&HitData::ApplyDamageTypes);
+			static REL::Relocation<func_t> func{ REL::RelocationID(15680, 2236861) };  // VR: checked
+			return func(this, a_weapon, a_mult);
+		}
+
+		// Sets what a hit starts with, but for the handles, the impact and the equip index.
+		void ClearData()
+		{
+			using func_t = decltype(&HitData::ClearData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(55727, 2236842) };  // VR: checked
+			return func(this);
+		}
+
+		// Sets the flags of what the damage does: fatal, crippling, severing a limb.
+		void DetermineOutcome()
+		{
+			using func_t = decltype(&HitData::DetermineOutcome);
+			static REL::Relocation<func_t> func{ REL::RelocationID(684660, 2236865) };  // VR: checked
+			return func(this);
+		}
+
+		// Makes it a hit with a weapon.
+		void InitializeHitData(Actor* a_aggressor, Actor* a_target, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, BGSEquipIndex a_equipIndex, bool a_meleeAttack)
+		{
+			using func_t = void (*)(HitData*, Actor*, Actor*, const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex, bool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1330650, 2236845) };  // VR: checked
+			return func(this, a_aggressor, a_target, a_weapon, a_equipIndex, a_meleeAttack);
+		}
+
+		// Makes it a hit by a projectile.
+		void InitializeHitData(Actor* a_aggressor, Actor* a_target, Projectile* a_projectile)
+		{
+			using func_t = void (*)(HitData*, Actor*, Actor*, Projectile*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1327603, 2236846) };  // VR: checked
+			return func(this, a_aggressor, a_target, a_projectile);
+		}
+
+		// Makes it a hit of a given damage; the aggressor may be null.
+		void InitializeHitData(Actor* a_aggressor, Actor* a_target, float a_damage)
+		{
+			using func_t = void (*)(HitData*, Actor*, Actor*, float);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1113731, 2236847) };  // VR: tested
+			return func(this, a_aggressor, a_target, a_damage);
+		}
+
+		// Makes it a hit by a trap.
+		void InitializeHitData(const TrapData& a_trap, Actor* a_target)
+		{
+			using func_t = void (*)(HitData*, const TrapData&, Actor*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(905826, 2236844) };  // VR: tested
+			return func(this, a_trap, a_target);
+		}
+
+		// Takes the target's resistances off the damage.
+		void ReduceDamage(bool a_ignoreBlocking)
+		{
+			using func_t = decltype(&HitData::ReduceDamage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(879813, 2236862) };  // VR: checked
+			return func(this, a_ignoreBlocking);
+		}
+
+		// Finds the limb that was hit and its damage. The projectile may be null.
+		void SetTargetedLimb(Projectile* a_projectile)
+		{
+			using func_t = decltype(&HitData::SetTargetedLimb);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1035766, 2236863) };  // VR: checked
+			return func(this, a_projectile);
+		}
 
 		// members
 		DamageImpactData                                                impactData;              // 00
@@ -850,6 +943,39 @@ namespace RE
 	static_assert(offsetof(HitData, damageLimb) == 0xD0);
 	static_assert(offsetof(HitData, projectileContext) == 0xD8);
 	static_assert(sizeof(HitData) == 0xE0);
+
+	// A hit of a mod's own, made and destroyed by the game's constructor and destructor: fill it with one of
+	// HitData::InitializeHitData's and give it to Actor::DoHitMe.
+	class ScopedHitData
+	{
+	public:
+		ScopedHitData()
+		{
+			using func_t = HitData* (*)(void*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(335592, 2236839) };  // VR: tested
+			func(buffer);
+		}
+
+		ScopedHitData(const ScopedHitData&) = delete;
+
+		~ScopedHitData()
+		{
+			using func_t = void (*)(HitData*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1292566, 2236841) };  // VR: tested
+			func(get());
+		}
+
+		ScopedHitData& operator=(const ScopedHitData&) = delete;
+
+		[[nodiscard]] HitData* get() noexcept { return reinterpret_cast<HitData*>(buffer); }
+		[[nodiscard]] HitData& operator*() noexcept { return *get(); }
+		[[nodiscard]] HitData* operator->() noexcept { return get(); }
+
+	private:
+		// members
+		alignas(0x10) std::byte buffer[sizeof(HitData)];  // 00
+	};
+	static_assert(sizeof(ScopedHitData) == sizeof(HitData));
 
 	class TESHitEvent
 	{

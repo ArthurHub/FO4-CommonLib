@@ -1269,6 +1269,20 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::Explosion };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kREFR };
 
+		enum class Flags : std::uint32_t
+		{
+			kDecalsPlaced = 1 << 0,
+			kTargetsFound = 1 << 1,
+			kTargetsProcessed = 1 << 2,
+			kForcesApplied = 1 << 3,
+			kIgnoreImageSpaceSwap = 1 << 4,
+			kUnderwater = 1 << 5,
+			kInitialized = 1 << 6,
+			kNonHostile = 1 << 7,
+			kWaterTestDone = 1 << 8,
+			kSoundTestDone = 1 << 9
+		};
+
 		struct ExplodedLimb
 		{
 		public:
@@ -1282,6 +1296,14 @@ namespace RE
 		class ExplosionTarget
 		{
 		public:
+			enum class Flags : std::uint32_t
+			{
+				kHitWeakPoint = 1 << 0,
+				kMobile = 1 << 1,
+				kProcessed = 1 << 2,
+				kProcessedLimbs = 1 << 3
+			};
+
 			// members
 			ObjectRefHandle        ref;                     // 00
 			std::uint32_t          flags;                   // 04
@@ -1294,6 +1316,30 @@ namespace RE
 		virtual void Initialize();           // C6
 		virtual void Update(float a_delta);  // C7
 		virtual void FindTargets();          // C8
+
+		// The actor its hits are credited to, or null when the owner is gone or no actor.
+		[[nodiscard]] Actor* GetActorOwner()
+		{
+			using func_t = decltype(&Explosion::GetActorOwner);
+			static REL::Relocation<func_t> func{ REL::RelocationID(551996, 2236659) };  // VR: checked
+			return func(this);
+		}
+
+		// What it is worth, from its base and damageMult: worked out once, then kept in calculatedDamage.
+		[[nodiscard]] float GetDamage()
+		{
+			using func_t = decltype(&Explosion::GetDamage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1270292, 2236658) };  // VR: checked
+			return func(this);
+		}
+
+		// Deals the damage to what FindTargets found.
+		void ProcessTargets()
+		{
+			using func_t = decltype(&Explosion::ProcessTargets);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1146379, 2236664) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		hknpClosestUniqueBodyIdHitCollector collector;           // 110

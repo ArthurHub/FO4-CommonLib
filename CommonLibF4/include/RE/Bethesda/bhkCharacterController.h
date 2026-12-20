@@ -180,7 +180,7 @@ namespace RE
 	};
 
 	struct DamageImpactData;
-	struct MoveData;
+	class MoveData;
 
 	class hknpMotionPropertiesId
 	{

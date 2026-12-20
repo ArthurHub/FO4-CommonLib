@@ -31,7 +31,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::IMovementState };
 		static constexpr auto VTABLE{ VTABLE::IMovementState };
 
-		enum class CHARACTER_STATE;
+		enum class CHARACTER_STATE
+		{
+			kOnGround = 0,
+			kJumping = 1,
+			kInAir = 2,
+			kClimbing = 3,
+			kFlying = 4,
+			kSwimming = 5,
+			kFloating = 6
+		};
 
 		// add
 		virtual std::uint32_t              DoGetNumericID() const = 0;                                                                     // 01

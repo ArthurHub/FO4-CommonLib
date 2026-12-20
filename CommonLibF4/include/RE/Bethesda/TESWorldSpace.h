@@ -60,6 +60,17 @@ namespace RE
 	};
 	static_assert(sizeof(BGSLargeRefData) == 0x60);
 
+	// A place in a cell or a worldspace, as a plugin's records have it.
+	struct WORLD_LOCATION
+	{
+	public:
+		// members
+		TESForm* locationForm;  // 00
+		NiPoint3 locPt;         // 08
+		float    zRot;          // 14
+	};
+	static_assert(sizeof(WORLD_LOCATION) == 0x18);
+
 	class __declspec(novtable) TESWorldSpace :
 		public TESForm,      // 000
 		public TESFullName,  // 020

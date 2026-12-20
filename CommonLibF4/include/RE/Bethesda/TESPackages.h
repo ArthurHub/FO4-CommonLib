@@ -10,7 +10,50 @@
 
 namespace RE
 {
-	enum class PACK_EVENT_ACTION_TYPE;
+	enum class PACK_EVENT_ACTION_TYPE
+	{
+		kBegin = 0,
+		kEnd = 1,
+		kChange = 2,
+		kPatrol = 3,
+		kTotal = 4
+	};
+
+	// The kinds of object a package looks for.
+	enum class PACKAGE_OBJECT_TYPE
+	{
+		kNone = 0x0,
+		kActi = 0x1,
+		kArmo = 0x2,
+		kBook = 0x3,
+		kCont = 0x4,
+		kDoor = 0x5,
+		kIngr = 0x6,
+		kLigh = 0x7,
+		kMisc = 0x8,
+		kFlor = 0x9,
+		kFurn = 0xA,
+		kWeap = 0xB,
+		kAmmo = 0xC,
+		kKeym = 0xD,
+		kAlch = 0xE,
+		kFood = 0xF,
+		kClot = 0x10,
+		kWear = 0x11,
+		kWeapNone = 0x12,
+		kWeapMelee = 0x13,
+		kWeapRanged = 0x14,
+		kSpell = 0x15,
+		kSpellRanged = 0x16,
+		kSpellTouch = 0x17,
+		kSpellSelf = 0x18,
+		kActor = 0x19,
+		kFurnBed = 0x1A,
+		kFurnChair = 0x1B,
+		kShout = 0x1C,
+		kHeadtrack = 0x1D
+	};
+
 	enum class PACKAGE_PROCEDURE_TYPE;
 	enum class TOPIC_MODE;
 
@@ -93,6 +136,22 @@ namespace RE
 		virtual bool IsTargetAtLocation(Actor* a_actor, std::int32_t a_extraRadius);                                                                        // 4D
 		virtual bool IsPackageOwner(Actor*) { return true; }                                                                                                // 4E
 
+		// Where the package has the actor be; NiPoint3's no-value for one with no location.
+		[[nodiscard]] NiPoint3 GetLocationCoord(Actor* a_actor)
+		{
+			using func_t = decltype(&TESPackage::GetLocationCoord);
+			static REL::Relocation<func_t> func{ REL::RelocationID(479761, 2211712) };  // VR: tested
+			return func(this, a_actor);
+		}
+
+		// How near to its location, or to its second one, the actor has to be.
+		[[nodiscard]] float GetPackageRadiusActorToLocation(Actor* a_actor, bool a_secondLocation)
+		{
+			using func_t = decltype(&TESPackage::GetPackageRadiusActorToLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(479983, 2211752) };  // VR: tested
+			return func(this, a_actor, a_secondLocation);
+		}
+
 		// members
 		PACKAGE_DATA                                       data;            // 20
 		TESPackageData*                                    packData;        // 30
@@ -171,7 +230,14 @@ namespace RE
 	class SpectatorThreatInfo
 	{
 	public:
-		enum class THREAT_LEVEL;
+		enum class THREAT_LEVEL
+		{
+			kNone = 0,
+			kMeleeWeapons = 1,
+			kProjectileWeapons = 2,
+			kExplosion = 3,
+			kInsane = 4
+		};
 
 		// members
 		ActorHandle                              source;              // 00

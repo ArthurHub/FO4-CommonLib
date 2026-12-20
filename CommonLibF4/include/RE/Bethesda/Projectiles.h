@@ -7,6 +7,7 @@
 #include "RE/Bethesda/CELLJobs.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/Havok/hkRefPtr.h"
+#include "RE/Havok/hknpBodyId.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTransform.h"
@@ -14,7 +15,16 @@
 namespace RE
 {
 	enum class COL_LAYER : std::uint32_t;
-	enum class ImpactResult;
+
+	// What becomes of a projectile that hits.
+	enum class ImpactResult
+	{
+		kNone = 0,
+		kDestroy = 1,
+		kBounce = 2,
+		kImpale = 3,
+		kStick = 4
+	};
 
 	namespace BGSBodyPartDefs
 	{
@@ -57,7 +67,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::Projectile };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kREFR };
 
-		struct ImpactCreation;
+		// A hit, before the projectile makes an ImpactData of it.
+		struct ImpactCreation
+		{
+		public:
+			// members
+			NiPoint3A      contactPoint;       // 00
+			NiPoint3A      contactNormal;      // 10
+			TESObjectREFR* collidee;           // 20
+			std::uint32_t  collisionFilter;    // 28
+			hknpBodyId     collisionBodyId;    // 2C
+			std::uint32_t  collisionShapeKey;  // 30
+			bool           spellCast;          // 34
+			bool           backface;           // 35
+			bool           trigger;            // 36
+		};
+		static_assert(sizeof(ImpactCreation) == 0x40);
 
 		class ImpactData
 		{
@@ -129,6 +154,22 @@ namespace RE
 			using func_t = decltype(&Projectile::Launch);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1452334, 2236958) };  // VR: tested
 			return func(a_data);
+		}
+
+		// Fills in where a shot of a_data's shooter starts and which way it goes: from the weapon's fire node to the aim.
+		static void SetOriginAndDirection(ProjectileLaunchData& a_data)
+		{
+			using func_t = decltype(&Projectile::SetOriginAndDirection);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1314608, 2236960) };  // VR: checked
+			return func(a_data);
+		}
+
+		// Pushes the body the projectile hit, by the force of its base projectile.
+		void ApplyImpactForce(const NiPoint3& a_location, const NiPoint3& a_direction, hknpBodyId a_body)
+		{
+			using func_t = decltype(&Projectile::ApplyImpactForce);
+			static REL::Relocation<func_t> func{ REL::RelocationID(962090, 2237074) };  // VR: checked
+			return func(this, a_location, a_direction, a_body);
 		}
 
 		// members

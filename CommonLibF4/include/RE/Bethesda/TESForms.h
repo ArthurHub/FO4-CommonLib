@@ -378,7 +378,16 @@ namespace RE
 	enum class _D3DBLENDOP;  // NOLINT(bugprone-reserved-identifier)
 	enum class _D3DCMPFUNC;  // NOLINT(bugprone-reserved-identifier)
 	enum class CHUNK_ID;
-	enum class COMMAND_REFUSAL_TYPE;
+
+	// Why a companion refuses to do something.
+	enum class COMMAND_REFUSAL_TYPE
+	{
+		kNone = 0,
+		kAny = 1,
+		kImpossible = 2,
+		kMoral = 3,
+		kTotal = 4
+	};
 
 	enum class SOUND_LEVEL : std::int32_t
 	{
@@ -2445,7 +2454,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSImpactData };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kIPCT };
 
-		enum class ORIENTATION;
+		// How an impact's effect is turned: by the surface, the shot, or the shot thrown back by the surface.
+		enum class ORIENTATION
+		{
+			kSurfaceNormal = 0,
+			kProjVector = 1,
+			kProjReflect = 2
+		};
 
 		struct IMPACT_DATA_DATA
 		{

@@ -47,6 +47,21 @@ namespace RE
 			return func(a_actor);
 		}
 
+		[[nodiscard]] inline bool IsActorUsingUnarmed(Actor* a_actor)
+		{
+			using func_t = decltype(&CombatUtilities::IsActorUsingUnarmed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1483696, 2240625) };  // VR: tested
+			return func(a_actor);
+		}
+
+		// The angles in radians that aim along a vector.
+		inline void GetAimAnglesFromVector(const NiPoint3& a_vector, float& a_heading, float& a_pitch)
+		{
+			using func_t = decltype(&CombatUtilities::GetAimAnglesFromVector);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1306269, 2240698) };  // VR: tested
+			return func(a_vector, a_heading, a_pitch);
+		}
+
 		inline bool CalculateProjectileTrajectory(
 			const NiPoint3& a_projectilePos,
 			const NiPoint3& a_projectileVelocity,

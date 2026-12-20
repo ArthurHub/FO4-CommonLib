@@ -13,6 +13,7 @@
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTTuple.h"
+#include "RE/Bethesda/Detection.h"
 #include "RE/Bethesda/IMovementInterface.h"
 #include "RE/Bethesda/TESBoundObjects.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
@@ -195,6 +196,7 @@ namespace RE
 		kHead = 2,
 		kTorso = 3,
 		kFeet = 4,
+		kCount = 5,
 	};
 
 	class __declspec(novtable) ActorPackageData
@@ -594,6 +596,14 @@ namespace RE
 	class AITimer
 	{
 	public:
+		// The clock of every AITimer and AITimeStamp, in seconds.
+		[[nodiscard]] static float fTimer()
+		{
+			static REL::Relocation<float*> singleton{ REL::RelocationID(936770, 2698609) };  // VR: tested
+			return *singleton;
+		}
+
+		// members
 		float startTime;   // 0
 		float targetTime;  // 4
 	};
@@ -602,6 +612,45 @@ namespace RE
 	class AIProcess
 	{
 	public:
+		enum class FADE_STATE : std::uint32_t
+		{
+			kNormal = 0,
+			kIn = 1,
+			kOut = 2,
+			kTeleportIn = 3,
+			kTeleportOut = 4,
+			kOutDisable = 5,
+			kOutDelete = 6
+		};
+
+		// What can have an actor turn its head, the strongest last.
+		enum class HEAD_TRACK_TYPE
+		{
+			kDefault = 0,
+			kAction = 1,
+			kCombat = 2,
+			kDialog = 3,
+			kScript = 4,
+			kProcedure = 5,
+			kTotal = 6
+		};
+
+		// Moves the running package on by a number of procedures.
+		void AddToProcedureIndexRunning(Actor* a_actor, std::int32_t a_number)
+		{
+			using func_t = decltype(&AIProcess::AddToProcedureIndexRunning);
+			static REL::Relocation<func_t> func{ REL::RelocationID(134486, 2718412) };  // VR: checked
+			return func(this, a_actor, a_number);
+		}
+
+		// Stamps the process with the calendar's hour and date, which the catch-up of an actor out of sight counts from.
+		void ComputeLastTimeProcessed()
+		{
+			using func_t = decltype(&AIProcess::ComputeLastTimeProcessed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(941571, 2231541) };  // VR: tested
+			return func(this);
+		}
+
 		void ClearMuzzleFlashes()
 		{
 			using func_t = decltype(&AIProcess::ClearMuzzleFlashes);
@@ -635,6 +684,14 @@ namespace RE
 			return func(this);
 		}
 
+		// The last noise the actor made (SetActorsDetectionEvent), or null.
+		[[nodiscard]] DetectionEvent* GetActorsDetectionEvent() const
+		{
+			using func_t = decltype(&AIProcess::GetActorsDetectionEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(499000, 2231737) };  // VR: tested
+			return func(this);
+		}
+
 		// Copies the graph manager of the process's middle-high data (+0x260) into a_out.
 		void GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& a_out) const
 		{
@@ -650,10 +707,32 @@ namespace RE
 			return func(this, a_equipIndex);
 		}
 
+		[[nodiscard]] std::uint32_t GetCurrentAmmoCount(BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&AIProcess::GetCurrentAmmoCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(184463, 2232301) };  // VR: tested
+			return func(this, a_equipIndex);
+		}
+
+		[[nodiscard]] bhkCharacterController* GetCharController() const
+		{
+			using func_t = decltype(&AIProcess::GetCharController);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1191821, 2232351) };  // VR: tested
+			return func(this);
+		}
+
 		COMMAND_TYPE GetCommandType()
 		{
 			using func_t = decltype(&AIProcess::GetCommandType);
 			static REL::Relocation<func_t> func{ REL::RelocationID(678523, 2231825) };
+			return func(this);
+		}
+
+		// Where the actor last saw its target; null without high process data.
+		[[nodiscard]] const NiPoint3* GetLastSeenLocation() const
+		{
+			using func_t = decltype(&AIProcess::GetLastSeenLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(777469, 2231724) };  // VR: tested
 			return func(this);
 		}
 
@@ -711,10 +790,12 @@ namespace RE
 		void SetActorLightLevel(float a_level)
 		{
 			using func_t = decltype(&AIProcess::SetActorLightLevel);
-			static REL::Relocation<func_t> func{ REL::VariantID(194422, 0, 0xE9A3C0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(194422, 2231982, 0xE9A3C0) };  // VR: tested
 			return func(this, a_level);
 		}
 
+		// Has the actor make a noise at a place, which others hear until it expires. The level is the sound's reach, as
+		// AiFormulas::GetSoundLevelValue gives it.
 		void SetActorsDetectionEvent(Actor* a_actor, const NiPoint3& a_location, std::int32_t a_soundLevel, TESObjectREFR* a_refr)
 		{
 			using func_t = decltype(&AIProcess::SetActorsDetectionEvent);
@@ -729,6 +810,28 @@ namespace RE
 			return func(this, a_equipIndex, a_ammo);
 		}
 
+		void SetCurrentAmmoCount(BGSEquipIndex a_equipIndex, std::uint32_t a_count)
+		{
+			using func_t = decltype(&AIProcess::SetCurrentAmmoCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(940905, 2232303) };  // VR: checked
+			return func(this, a_equipIndex, a_count);
+		}
+
+		void SetDesiredSpeed(float a_speed)
+		{
+			using func_t = decltype(&AIProcess::SetDesiredSpeed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(163114, 2232365) };  // VR: tested
+			return func(this, a_speed);
+		}
+
+		// Sets the heading of MiddleHighProcessData::rotation, in radians.
+		void SetDirection(float a_angle)
+		{
+			using func_t = decltype(&AIProcess::SetDirection);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1385763, 2232369) };  // VR: tested
+			return func(this, a_angle);
+		}
+
 		void SetCommandType(COMMAND_TYPE a_type)
 		{
 			using func_t = decltype(&AIProcess::SetCommandType);
@@ -741,6 +844,43 @@ namespace RE
 			using func_t = decltype(&AIProcess::SetEquippedItem);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1200276, 2231627) };
 			return func(this, a_actor, a_instance, a_slot);
+		}
+
+		// Does nothing without high process data.
+		void SetLastSeenLocation(const NiPoint3& a_location)
+		{
+			using func_t = decltype(&AIProcess::SetLastSeenLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1043144, 2231723) };  // VR: tested
+			return func(this, a_location);
+		}
+
+		// Has the actor run a package once, before its own; null ends the one it has.
+		void SetRunOncePackage(TESPackage* a_package, Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::SetRunOncePackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(155445, 2232344) };  // VR: checked
+			return func(this, a_package, a_actor);
+		}
+
+		void SetSitSleepState(Actor* a_actor, SIT_SLEEP_STATE a_state)
+		{
+			using func_t = decltype(&AIProcess::SetSitSleepState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1459515, 2232394) };  // VR: checked
+			return func(this, a_actor, a_state);
+		}
+
+		void SetStaggerDirection(float a_direction)
+		{
+			using func_t = decltype(&AIProcess::SetStaggerDirection);
+			static REL::Relocation<func_t> func{ REL::RelocationID(647750, 2231844) };  // VR: tested
+			return func(this, a_direction);
+		}
+
+		void SetTarget(Actor* a_actor, const ObjectRefHandle& a_target)
+		{
+			using func_t = decltype(&AIProcess::SetTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(376043, 2231565) };  // VR: checked
+			return func(this, a_actor, a_target);
 		}
 
 		bool SetupSpecialIdle(Actor& a_actor, RE::DEFAULT_OBJECT a_defaultObject, TESIdleForm* a_idle, bool a_testConditions, TESObjectREFR* a_targetOverride)
@@ -760,8 +900,23 @@ namespace RE
 		TESPackage* GetPackageThatIsRunning()
 		{
 			using func_t = decltype(&AIProcess::GetPackageThatIsRunning);
-			static REL::Relocation<func_t> func{ REL::VariantID(148295, 0, 0xE7E9B0) };
+			static REL::Relocation<func_t> func{ REL::VariantID(148295, 2231586, 0xE7E9B0) };  // VR: checked
 			return func(this);
+		}
+
+		[[nodiscard]] std::int32_t GetProcedureIndexRunning()
+		{
+			using func_t = decltype(&AIProcess::GetProcedureIndexRunning);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1198688, 2231588) };  // VR: tested
+			return func(this);
+		}
+
+		// The node of the biped's skeleton that the weapon at the equip index hangs on.
+		[[nodiscard]] NiAVObject* GetWeaponBone(const Actor& a_actor, const BSTSmartPointer<BipedAnim>& a_biped, BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&AIProcess::GetWeaponBone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1563455, 2232310) };  // VR: tested
+			return func(this, a_actor, a_biped, a_equipIndex);
 		}
 
 		void StopCurrentIdle(Actor* a_actor, bool a_instant, bool a_killFlavor)
@@ -769,6 +924,14 @@ namespace RE
 			using func_t = decltype(&AIProcess::StopCurrentIdle);
 			static REL::Relocation<func_t> func{ REL::RelocationID(434460, 2231705) };
 			return func(this, a_actor, a_instant, a_killFlavor);
+		}
+
+		// Does what Set3DUpdateFlag asked for: at once, or with a_queue as a task where it can.
+		void Update3dModel(Actor* a_actor, bool a_queue)
+		{
+			using func_t = decltype(&AIProcess::Update3dModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(986782, 2231882) };  // VR: checked
+			return func(this, a_actor, a_queue);
 		}
 
 		// members
@@ -899,6 +1062,28 @@ namespace RE
 		kWaitingToInteract,
 		kInteracting,
 		kWaitingToStopInteracting
+	};
+
+	// How an actor leaves what it interacts with, such as furniture.
+	enum class INTERACTION_EXIT : std::int32_t
+	{
+		kNormal = 0,
+		kQuick = 1,
+		kInstant = 2
+	};
+
+	enum class LANDING_TYPE : std::uint32_t
+	{
+		kDefault = 0,
+		kHasty = 1,
+		kCrash = 2
+	};
+
+	enum class RECOIL_ENUM : std::uint32_t
+	{
+		kNone = 0,
+		kSmall = 1,
+		kLarge = 2
 	};
 
 	class __declspec(novtable) ActorState :
@@ -1243,11 +1428,28 @@ namespace RE
 			return func(this, a_idle);
 		}
 
+		// Checks at once how this actor detects the target, as the detection threads do, and fills a_data with the result and
+		// what went into it; the actor's own knowledge stays as it is. Start from DetectionData{}. Both need an AI process.
+		void CalculateDetectionFormula(Actor& a_target, DetectionData& a_data)
+		{
+			using func_t = decltype(&Actor::CalculateDetectionFormula);
+			static REL::Relocation<func_t> func{ REL::RelocationID(589441, 2230213) };  // VR: tested
+			return func(this, a_target, a_data);
+		}
+
 		void ClearAttackStates()
 		{
 			using func_t = decltype(&Actor::ClearAttackStates);
 			static REL::Relocation<func_t> func{ REL::VariantID(1525555, 2229773, 0xDCEB40) };
 			return func(this);
+		}
+
+		// Has the actor take a hit: its damage, stagger, reaction and alarm. See HitData::InitializeHitData.
+		void DoHitMe(const HitData& a_hitData)
+		{
+			using func_t = decltype(&Actor::DoHitMe);
+			static REL::Relocation<func_t> func{ REL::RelocationID(881215, 2231148) };  // VR: tested
+			return func(this, a_hitData);
 		}
 
 		void EndInterruptPackage(bool a_notRunOnceDialogue)
@@ -1267,7 +1469,7 @@ namespace RE
 		ActorHandle GetActorHandle()
 		{
 			using func_t = decltype(&Actor::GetActorHandle);
-			static REL::Relocation<func_t> func{ REL::ID(1145222) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1145222, 2229894) };  // VR: checked
 			return func(this);
 		}
 
@@ -1339,6 +1541,14 @@ namespace RE
 			using func_t = decltype(&Actor::GetCurrentAmmoCount);
 			static REL::Relocation<func_t> func{ REL::RelocationID(33890, 2229950) };  // VR: checked
 			return func(this, a_equipIndex);
+		}
+
+		// How much the actor wants an inventory object of its own (a_form); 0 for one it doesn't have.
+		[[nodiscard]] float GetDesirability(TBO_InstanceData* a_instanceData, TESForm* a_form)
+		{
+			using func_t = decltype(&Actor::GetDesirability);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1325769, 2229946) };  // VR: tested
+			return func(this, a_instanceData, a_form);
 		}
 
 		std::uint32_t GetCurrentCollisionGroup()
@@ -1418,10 +1628,19 @@ namespace RE
 			return func(this, a_faction, a_isPlayer);
 		}
 
+		// Has this actor detect the target at level 100 for a time in seconds, or the game's own for a negative one; a_forceLOS
+		// counts the target as in sight too.
+		void ForceDetect(Actor* a_target, bool a_forceLOS, float a_time)
+		{
+			using func_t = decltype(&Actor::ForceDetect);
+			static REL::Relocation<func_t> func{ REL::RelocationID(131995, 2230194) };  // VR: tested
+			return func(this, a_target, a_forceLOS, a_time);
+		}
+
 		float GetHealthPercent()
 		{
 			using func_t = decltype(&Actor::GetHealthPercent);
-			static REL::Relocation<func_t> func{ REL::ID(260817) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(260817, 2229740) };  // VR: checked
 			return func(this);
 		}
 
@@ -1504,6 +1723,13 @@ namespace RE
 			return a_halfAngleDegrees >= 180.0f || std::abs(GetFacingAngleTo(a_point)) <= a_halfAngleDegrees;
 		}
 
+		[[nodiscard]] bool IsAngryWithPlayer()
+		{
+			using func_t = decltype(&Actor::IsAngryWithPlayer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1433187, 2229998) };  // VR: tested
+			return func(this);
+		}
+
 		bool IsFollowing()
 		{
 			using func_t = decltype(&Actor::IsFollowing);
@@ -1530,7 +1756,7 @@ namespace RE
 		bool IsPathValid()
 		{
 			using func_t = decltype(&Actor::IsPathValid);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1522194, 2230279) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1522194, 2230273) };  // VR: checked
 			return func(this);
 		}
 
@@ -1644,15 +1870,22 @@ namespace RE
 
 		// How well this actor detects the target, light, distance, facing and sneak included, as a continuous scale.
 		// Measured on VR 1.2.72: below 0 unaware, 0 to about 20 suspicious, about 20 and up has seen the target
-		// (50-60 at point blank). Creates this actor's knowledge entry for the target, which needs its high process
-		// data. Not RequestDetectionLevels (ID 1368522, VR 0x140DFB3A0), the visual / sound split: it returns
-		// through a hidden result pointer of a type the symbol does not name, and a guessed 16-byte buffer for it
-		// overran the caller's stack. Nor AIProcess::SetDetectionModifier (VR 0x140E910D0): on VR its value is
-		// written, saved and never read by the detection code (its getter at 0x140E91100 has no callers).
+		// (50-60 at point blank); the higher of RequestDetectionLevels' two. Creates this actor's knowledge entry for
+		// the target, which needs its high process data. AIProcess::SetDetectionModifier (ID 759482) is no way to
+		// change it: on VR and flat alike nothing reads its value but the save.
 		int32_t RequestDetectionLevel(Actor* a_target, DETECTION_PRIORITY a_priority = DETECTION_PRIORITY::kNormal)
 		{
 			using func_t = decltype(&Actor::RequestDetectionLevel);
-			static REL::Relocation<func_t> func{ REL::ID(943772) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(943772, 2230190) };  // VR: tested
+			return func(this, a_target, a_priority);
+		}
+
+		// How well this actor sees and how well it hears the target. The GetDetected condition asks this: the target is
+		// detected when either is above 0. See RequestDetectionLevel.
+		DetectionLevels RequestDetectionLevels(Actor* a_target, DETECTION_PRIORITY a_priority = DETECTION_PRIORITY::kNormal)
+		{
+			using func_t = decltype(&Actor::RequestDetectionLevels);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1368522, 2230193) };  // VR: tested
 			return func(this, a_target, a_priority);
 		}
 

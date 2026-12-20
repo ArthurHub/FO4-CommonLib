@@ -981,6 +981,34 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProjectile };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kPROJ };
 
+		// BGSProjectileData::flags
+		enum class BGSProjectileFlags : std::uint32_t
+		{
+			kHitscan = 1 << 0,
+			kExplosion = 1 << 1,
+			kExplosionAltTrigger = 1 << 2,
+			kMuzzleFlash = 1 << 3,
+			kBounceOnImpact = 1 << 4,
+			kCanTurnOff = 1 << 5,
+			kCanPickup = 1 << 6,
+			kSupersonic = 1 << 7,
+			kPinsLimbs = 1 << 8,
+			kPassSMTransparent = 1 << 9,
+			kDisableCombatAimCorrection = 1 << 10,
+			kPenetratesGeometry = 1 << 11,
+			kContinuousUpdate = 1 << 12,
+			kSeeksTarget = 1 << 13,
+
+			kMotionMissile = 1 << 16,
+			kMotionGrenade = 1 << 17,
+			kMotionBeam = 1 << 18,
+			kMotionFlamethrower = 1 << 19,
+			kMotionCone = 1 << 20,
+			kMotionBarrier = 1 << 21,
+			kMotionArrow = 1 << 22,
+			kMotionTypes = 0x7F0000
+		};
+
 		bool CollidesWithSmallTransparentLayer()
 		{
 			using func_t = decltype(&BGSProjectile::CollidesWithSmallTransparentLayer);
@@ -1153,6 +1181,20 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSExplosion };
 		static constexpr auto VTABLE{ VTABLE::BGSExplosion };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kEXPL };
+
+		enum class EXPLOSION_TYPE
+		{
+			kNormal = 0,
+			kChain = 1
+		};
+
+		enum class KnockDownMode
+		{
+			kNever = 0,
+			kAlways = 1,
+			kFormula = 2,
+			kNPC = 3
+		};
 
 		// members
 		BGSExplosionData data;  // 0D8
