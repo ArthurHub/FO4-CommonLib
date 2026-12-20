@@ -388,6 +388,7 @@ namespace RE
 		}
 
 		// Marks a stack as equipped in the owner's slot of a_equipIndex. ActorEquipManager::EquipObject is what equips.
+		// a_extra is the stack's own list (BGSInventoryItem::GetExtraDataAt) and must not be null: merging the stacks reads it.
 		void EquipItem(TESBoundObject* a_object, std::uint32_t a_count, ExtraDataList* a_extra, BGSEquipIndex a_equipIndex, bool a_locked)
 		{
 			using func_t = decltype(&BGSInventoryList::EquipItem);

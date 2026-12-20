@@ -44,6 +44,26 @@ namespace RE
 		static_assert(sizeof(Handle) == 0x4);
 	}
 
+	// An item stack of an inventory updated.
+	namespace BGSInventoryItemEvent
+	{
+		struct Event
+		{
+		public:
+			// members
+			ObjectRefHandle            owner;  // 00
+			InventoryInterface::Handle item;   // 04
+		};
+		static_assert(sizeof(Event) == 0x8);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&BGSInventoryItemEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1364360, 2194144) };  // VR: checked
+			return func();
+		}
+	}
+
 	class BGSInventoryInterface :
 		BSTSingletonSDM<BGSInventoryInterface>,                   // 00
 		BSTEventSource<InventoryInterface::CountChangedEvent>,    // 08

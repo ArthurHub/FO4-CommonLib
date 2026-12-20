@@ -4,6 +4,7 @@
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/FormComponents.h"
@@ -458,7 +459,24 @@ namespace RE
 	struct TravelMarkerStateChange
 	{
 	public:
-		struct Event;
+		// A map marker whose flags changed. NotifyOfChange sends it.
+		struct Event
+		{
+		public:
+			// members
+			ObjectRefHandle markerRef;            // 00
+			MapMarkerData*  data;                 // 08
+			std::uint32_t   selectedMarkerIndex;  // 10
+			bool            discovered;           // 14
+		};
+		static_assert(sizeof(Event) == 0x18);
+
+		[[nodiscard]] static BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&TravelMarkerStateChange::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1289495, 2233752) };  // VR: checked
+			return func();
+		}
 
 		// Tells the map that a marker's flags changed, as the console's tmm and AddToMap do after they set them;
 		// a_shown is whether the marker is now shown on the map.

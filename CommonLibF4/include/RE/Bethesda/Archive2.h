@@ -9,6 +9,40 @@
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/MemoryManager.h"
 
+namespace RE::BSResource
+{
+	namespace Archive2
+	{
+		// A file opened in an archive.
+		class StreamOpenedEvent
+		{
+		public:
+			// members
+			BSFixedString streamName;     // 00
+			BSFixedString sourceName;     // 08
+			std::uint64_t startOffset;    // 10
+			std::uint32_t sizeInArchive;  // 18
+		};
+		static_assert(sizeof(StreamOpenedEvent) == 0x20);
+	}
+
+	// No code found in the four exes sends this event: its source is made, registered with and destroyed, nothing more. Crossing
+	// 27 cells on 1.11.240 sent none. Don't wait for it.
+	inline void RegisterArchiveStreamOpenedEventSink(BSTEventSink<Archive2::StreamOpenedEvent>* a_sink)
+	{
+		using func_t = decltype(&RegisterArchiveStreamOpenedEventSink);
+		static REL::Relocation<func_t> func{ REL::RelocationID(317011, 2269297) };  // VR: checked
+		return func(a_sink);
+	}
+
+	inline void UnregisterArchiveStreamOpenedEventSink(BSTEventSink<Archive2::StreamOpenedEvent>* a_sink)
+	{
+		using func_t = decltype(&UnregisterArchiveStreamOpenedEventSink);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1194613, 2269298) };  // VR: checked
+		return func(a_sink);
+	}
+}
+
 namespace RE::BSResource::Archive2
 {
 	class DataReader

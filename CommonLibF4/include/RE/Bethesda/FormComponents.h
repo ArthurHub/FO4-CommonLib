@@ -1868,8 +1868,8 @@ namespace RE
 		BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* keywordChances;    // 10
 		LEVELED_OBJECT*                                                 leveledLists;      // 18
 		LEVELED_OBJECT**                                                scriptAddedLists;  // 20
-		std::uint8_t                                                    scriptListCount;   // 28
-		std::uint8_t                                                    baseListCount;     // 29
+		std::uint8_t                                                    scriptListCount;   // 28 - of scriptAddedLists, which points into leveledLists
+		std::uint8_t                                                    baseListCount;     // 29 - the entries of leveledLists, the scripts' among them
 		std::uint8_t                                                    chanceNone;        // 2A
 		std::int8_t                                                     llFlags;           // 2B - Flag
 		std::int8_t                                                     maxUseAllCount;    // 2C

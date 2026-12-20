@@ -13,17 +13,30 @@
 
 namespace RE
 {
+	enum class ACTOR_LIFE_STATE;
+	enum class CrosshairMode;
+
+	class ActiveEffect;
+	class Actor;
+	class AlchemyItem;
 	class bhkNPCollisionObject;
+	class BGSInstancedQuestObjective;
+	class BGSLocation;
 	class BGSMessage;
 	class BGSPerk;
 	class BGSPerkEntry;
+	class BGSQuestObjective;
 	class HUDModeType;
+	class TESBoundObject;
+	class TESObjectBOOK;
 	class Projectile;
 	class TESObjectCELL;
 	class TESObjectREFR;
+	class TESQuest;
 	class VATSCommand;
 
 	struct InventoryUserUIInterfaceEntry;
+	struct MapMarkerData;
 
 	enum class QuickContainerMode : std::int32_t
 	{
@@ -1098,9 +1111,609 @@ namespace RE
 	};
 	static_assert(sizeof(PositionPlayerEvent) == 0x08);
 
+	// An item equipped. Actor::EquipObject sends it for the player only; ActorEquipManagerEvent is for every actor.
+	namespace ActorItemEquipped
+	{
+		struct Event
+		{
+		public:
+			// members
+			const TESBoundObject* item;      // 00
+			const Actor*          equipper;  // 08
+		};
+		static_assert(sizeof(Event) == 0x10);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&ActorItemEquipped::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(378134, 2230879) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace ActorKill
+	{
+		struct Event
+		{
+		public:
+			// members
+			const Actor* killer;  // 00
+			const Actor* victim;  // 08
+		};
+		static_assert(sizeof(Event) == 0x10);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&ActorKill::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(191995, 2230880) };  // VR: checked
+			return func();
+		}
+	}
+
+	// An essential actor going down (Actor::SetEssentialDown).
+	namespace Bleedout
+	{
+		struct Event
+		{
+		public:
+			// members
+			Actor* actorBleedingOut;  // 00
+		};
+		static_assert(sizeof(Event) == 0x8);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&Bleedout::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1052896, 2231216) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace BobbleheadCollected
+	{
+		struct Event
+		{};
+		static_assert(std::is_empty_v<Event>);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&BobbleheadCollected::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::VariantID(486756, 2233716, 0xF31D30) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace BooksRead
+	{
+		struct Event
+		{
+		public:
+			// members
+			const TESObjectBOOK* book;                // 00
+			bool                 advancedActorValue;  // 08
+			bool                 addedPerk;           // 09
+		};
+		static_assert(sizeof(Event) == 0x10);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&BooksRead::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(642340, 2198633) };  // VR: checked
+			return func();
+		}
+	}
+
+	// The player's own map marker, or the power armor's, set or removed.
+	namespace CustomMarkerUpdate
+	{
+		struct Event
+		{};
+		static_assert(std::is_empty_v<Event>);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&CustomMarkerUpdate::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(632277, 2233721) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace FatmanDeaths
+	{
+		struct Event
+		{
+		public:
+			// members
+			Actor* victim;  // 00
+		};
+		static_assert(sizeof(Event) == 0x8);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&FatmanDeaths::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::VariantID(1496150, 2233723, 0xF320F0) };  // VR: checked
+			return func();
+		}
+	}
+
+	// The player's holotape played, paused or stopped.
+	namespace HolotapeStateChanged
+	{
+		struct Event
+		{};
+		static_assert(std::is_empty_v<Event>);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&HolotapeStateChanged::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(58711, 2233728) };  // VR: checked
+			return func();
+		}
+	}
+
+	// Not once an hour: Calendar::Update sends it each time it moves the clock.
+	namespace HourPassed
+	{
+		struct Event
+		{};
+		static_assert(std::is_empty_v<Event>);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&HourPassed::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1151601, 2228591) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace LevelIncrease
+	{
+		struct Event
+		{
+		public:
+			// members
+			std::uint32_t newLevel;  // 00
+		};
+		static_assert(sizeof(Event) == 0x4);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&LevelIncrease::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(349120, 2233736) };  // VR: tested
+			return func();
+		}
+	}
+
+	// The loading menu shown (TES::ShowLoadingMenu) or hidden (TES::HideLoadingMenu).
+	namespace LoadingStatusChanged
+	{
+		struct Event
+		{
+		public:
+			// members
+			bool isLoading;  // 00
+		};
+		static_assert(sizeof(Event) == 0x1);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&LoadingStatusChanged::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(199922, 2192179) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace LocalMapCameraUpdate
+	{
+		struct Event
+		{};
+		static_assert(std::is_empty_v<Event>);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&LocalMapCameraUpdate::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(516248, 2224130) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace LocationMarkerArrayUpdate
+	{
+		struct Event
+		{
+		public:
+			// members
+			bool shouldClearMapMarkers;  // 00
+		};
+		static_assert(sizeof(Event) == 0x1);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&LocationMarkerArrayUpdate::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1572555, 2233737) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace PerkAdded
+	{
+		struct Event
+		{
+		public:
+			// members
+			const Actor*   adder;  // 00 - the actor who has the perk now
+			const BGSPerk* perk;   // 08
+			std::uint8_t   rank;   // 10
+		};
+		static_assert(sizeof(Event) == 0x18);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&PerkAdded::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(870532, 2206609) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace PlayerActiveEffectChanged
+	{
+		enum Status : std::int32_t
+		{
+			kAdded = 0,
+			kRemoved = 1,
+			kStatusChanged = 2
+		};
+
+		struct Event
+		{
+		public:
+			// members
+			BSTSmartPointer<ActiveEffect> effect;  // 00
+			Status                        status;  // 08
+		};
+		static_assert(sizeof(Event) == 0x10);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&PlayerActiveEffectChanged::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(304936, 2233740) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace PlayerAddicted
+	{
+		struct Event
+		{
+		public:
+			// members
+			const AlchemyItem* chem;  // 00
+		};
+		static_assert(sizeof(Event) == 0x8);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&PlayerAddicted::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::VariantID(494381, 2233741, 0xF32AF0) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace PlayerCharacterQuestEvent
+	{
+		enum Type : std::int32_t
+		{
+			kAddObjective = 0,
+			kUpdateObjective = 1,
+			kRemoveQuest = 2,
+			kRemoveQuestTarget = 3,
+			kUpdateQuestTarget = 4
+		};
+
+		struct Event
+		{
+		public:
+			// members
+			Type                        changeType;      // 00
+			BGSInstancedQuestObjective* questObjective;  // 08
+		};
+		static_assert(sizeof(Event) == 0x10);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&PlayerCharacterQuestEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(755328, 2233742) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace PlayerDifficultySettingChanged
+	{
+		struct Event
+		{
+		public:
+			// members
+			std::uint32_t oldDifficulty;  // 00 - DIFFICULTY_LEVEL
+			std::uint32_t newDifficulty;  // 04
+		};
+		static_assert(sizeof(Event) == 0x8);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&PlayerDifficultySettingChanged::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(135270, 2233743) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace PlayerInDialogueChanged
+	{
+		struct Event
+		{
+		public:
+			// members
+			bool isPlayerInDialogue;  // 00
+		};
+		static_assert(sizeof(Event) == 0x1);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&PlayerInDialogueChanged::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::VariantID(1358031, 2233744, 0xF32C30) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace PlayerLifeStateChanged
+	{
+		struct Event
+		{
+		public:
+			// members
+			ACTOR_LIFE_STATE lifeState;  // 00
+		};
+		static_assert(sizeof(Event) == 0x4);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&PlayerLifeStateChanged::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(998799, 2233745) };  // VR: checked
+			return func();
+		}
+	}
+
+	namespace TESHarvestEvent
+	{
+		struct ItemHarvested
+		{
+		public:
+			[[nodiscard]] static BSTEventSource<ItemHarvested>* GetEventSource()
+			{
+				using func_t = decltype(&ItemHarvested::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::RelocationID(693088, 2193351) };  // VR: tested
+				return func();
+			}
+
+			// members
+			const TESBoundObject* itemHarvested;       // 00
+			TESObjectREFR*        referenceHarvested;  // 08
+			const Actor*          harvestedBy;         // 10 - null from TESProduceForm::SetHarvested
+		};
+		static_assert(sizeof(ItemHarvested) == 0x18);
+	}
+
+	namespace TESQuestEvent
+	{
+		enum Type : std::int32_t
+		{
+			kUpdateQuestActiveStatus = 0,
+			kUpdateQuestEnableStatus = 1,
+			kUpdateQuestStageChange = 2,
+			kUpdateMiscQuestVisibility = 3
+		};
+
+		struct Event
+		{
+		public:
+			// members
+			Type      changeType;  // 00
+			TESQuest* quest;       // 08
+		};
+		static_assert(sizeof(Event) == 0x10);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&TESQuestEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(476335, 2208010) };  // VR: checked
+			return func();
+		}
+	}
+
+	struct TESCellFullyLoadedEvent
+	{
+	public:
+		[[nodiscard]] static BSTEventSource<TESCellFullyLoadedEvent>* GetEventSource()
+		{
+			using func_t = decltype(&TESCellFullyLoadedEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::VariantID(1534478, 2201824, 0x42A6B0) };  // VR: tested
+			return func();
+		}
+
+		// members
+		TESObjectCELL* cell;  // 00
+	};
+	static_assert(sizeof(TESCellFullyLoadedEvent) == 0x8);
+
+	// A save loaded (BGSSaveLoadManager::EndLoadGame).
+	struct TESLoadGameEvent
+	{
+	public:
+		[[nodiscard]] static BSTEventSource<TESLoadGameEvent>* GetEventSource()
+		{
+			using func_t = decltype(&TESLoadGameEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::VariantID(823570, 2201848, 0x42B5B0) };  // VR: tested
+			return func();
+		}
+	};
+	static_assert(sizeof(TESLoadGameEvent) == 0x1);
+
+	struct TESLocationClearedEvent
+	{
+	public:
+		[[nodiscard]] static BSTEventSource<TESLocationClearedEvent>* GetEventSource()
+		{
+			using func_t = decltype(&TESLocationClearedEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(463910, 2201849) };  // VR: tested
+			return func();
+		}
+
+		// members
+		const BGSLocation* location;  // 00
+	};
+	static_assert(sizeof(TESLocationClearedEvent) == 0x8);
+
+	// A stat of the Pip-Boy's log with its new value.
+	struct TESTrackedStatsEvent
+	{
+	public:
+		[[nodiscard]] static BSTEventSource<TESTrackedStatsEvent>* GetEventSource()
+		{
+			using func_t = decltype(&TESTrackedStatsEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(257918, 2201876) };  // VR: checked
+			return func();
+		}
+
+		// members
+		BSFixedString stat;   // 00
+		std::int32_t  value;  // 08
+	};
+	static_assert(sizeof(TESTrackedStatsEvent) == 0x10);
+
+	class PlayerCrosshairModeEvent :
+		public BSTValueEvent<CrosshairMode>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1231665, 2694517, 1231665, 4801808) };  // VR: tested
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(PlayerCrosshairModeEvent) == 0x08);
+
+	// Sent once for every update of the player.
+	struct PlayerUpdateEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<PlayerUpdateEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(587138, 2697300, 587138, 4804675) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<PlayerUpdateEvent>);
+
+	struct HUDSubtitleDisplayData
+	{
+	public:
+		[[nodiscard]] bool operator==(const HUDSubtitleDisplayData& a_rhs) const { return speakerName == a_rhs.speakerName && subtitleText == a_rhs.subtitleText; }
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint32_t unk00;  // VR 00
+#endif
+		BSFixedStringCS speakerName;   // 00, VR 08
+		BSFixedStringCS subtitleText;  // 08, VR 10
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDSubtitleDisplayData) == 0x18);
+#else
+	static_assert(sizeof(HUDSubtitleDisplayData) == 0x10);
+#endif
+
+	// The subtitle on the screen; no value when it goes away.
+	class HUDSubtitleDisplayEvent :
+		public BSTValueEvent<HUDSubtitleDisplayData>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantID(53894, 2696413, 0x5AC89F8, 4803704) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDSubtitleDisplayEvent) == 0x20);
+#else
+	static_assert(sizeof(HUDSubtitleDisplayEvent) == 0x18);
+#endif
+
+	struct XPChangeData
+	{
+	public:
+		// members
+		std::uint32_t playerLevel;              // 00
+		float         initialExperiencePoints;  // 04
+		float         experiencePointsAdded;    // 08
+		bool          syncedXP;                 // 0C
+	};
+	static_assert(sizeof(XPChangeData) == 0x10);
+
+	// A quest or objective message of the HUD, as SendHUDMessage's functions send it.
+	struct HUDNotificationEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<HUDNotificationEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(457958, 2695746, 457958, 4803037) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+
+		// members
+		BSFixedString             messageType;           // 00
+		BSFixedStringCS           messageTitle;          // 08
+		TESQuest*                 quest;                 // 10
+		BGSQuestObjective*        objective;             // 18
+		const MapMarkerData*      markerData;            // 20
+		BSTOptional<XPChangeData> xpChange;              // 28
+		bool                      suppressNotification;  // 3C
+	};
+	static_assert(sizeof(HUDNotificationEvent) == 0x40);
+
 	class TESInitScriptEvent
 	{
 	public:
+		[[nodiscard]] static BSTEventSource<TESInitScriptEvent>* GetEventSource()
+		{
+			using func_t = decltype(&TESInitScriptEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1542080, 2201846) };  // VR: tested
+			return func();
+		}
+
 		// Members
 		TESObjectREFR* hObjectInitialized;  // 00
 	};

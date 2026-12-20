@@ -304,6 +304,7 @@ namespace RE
 			return func(a_object, a_group, a_recurse, a_force);
 		}
 
+		/// Does nothing to the bodies: what it calls for each collision object is an empty function on all four exes.
 		static bool Enable(NiAVObject* a_object, bool a_enable, bool a_recurse, bool a_force)
 		{
 			using func_t = decltype(&bhkWorld::Enable);

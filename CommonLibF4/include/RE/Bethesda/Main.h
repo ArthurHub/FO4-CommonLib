@@ -23,6 +23,42 @@ namespace RE
 	};
 	static_assert(sizeof(BSPackedTaskQueue) == 0x30);
 
+	// One step of the game's texture streaming. Main::UpdateTextures runs them in turn until one answers true.
+	class __declspec(novtable) TextureUpdateStage
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TextureUpdateStage };
+		static constexpr auto VTABLE{ VTABLE::TextureUpdateStage };
+
+		// add
+		virtual bool Update() = 0;  // 00
+	};
+	static_assert(sizeof(TextureUpdateStage) == 0x8);
+
+	class __declspec(novtable) TextureUpdateStart :
+		public TextureUpdateStage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TextureUpdateStart };
+		static constexpr auto VTABLE{ VTABLE::TextureUpdateStart };
+
+		// override (TextureUpdateStage)
+		virtual bool Update() override;  // 00
+	};
+	static_assert(sizeof(TextureUpdateStart) == 0x8);
+
+	class __declspec(novtable) TextureUpdateDone :
+		public TextureUpdateStage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TextureUpdateDone };
+		static constexpr auto VTABLE{ VTABLE::TextureUpdateDone };
+
+		// override (TextureUpdateStage)
+		virtual bool Update() override;  // 00
+	};
+	static_assert(sizeof(TextureUpdateDone) == 0x8);
+
 	class Main :
 		public BSTEventSink<PositionPlayerEvent>
 	{

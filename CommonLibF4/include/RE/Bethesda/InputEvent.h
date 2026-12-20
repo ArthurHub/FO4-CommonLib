@@ -33,6 +33,18 @@ namespace RE
 
 	enum class BS_BUTTON_CODE : std::int32_t
 	{
+		// the mouse's; the event's device tells them from a key's, which are virtual key codes
+		kLeftButton = 0x00,
+		kRightButton = 0x01,
+		kMiddleButton = 0x02,
+		kMouseButton3 = 0x03,
+		kMouseButton4 = 0x04,
+		kMouseButton5 = 0x05,
+		kMouseButton6 = 0x06,
+		kMouseButton7 = 0x07,
+		kWheelUp = 0x800,
+		kWheelDown = 0x900,
+
 		kBackspace = 0x08,
 		kTab = 0x09,
 		kEnter = 0x0D,
@@ -87,6 +99,7 @@ namespace RE
 		kX = 0x58,
 		kY = 0x59,
 		kZ = 0x5A,
+		kApps = 0x5D,
 		kNumpad_0 = 0x60,
 		kNumpad_1 = 0x61,
 		kNumpad_2 = 0x62,
@@ -150,9 +163,6 @@ namespace RE
 		kBButton = 0x12000,
 		kXButton = 0x14000,
 		kYButton = 0x18000,
-
-		kWheelUp = 0x10800,
-		kWheelDown = 0x10900,
 	};
 
 	class IDEvent;

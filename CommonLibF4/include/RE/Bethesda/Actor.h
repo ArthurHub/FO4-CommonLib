@@ -2242,7 +2242,8 @@ namespace RE
 			return func(this, a_actor, a_object, a_number, a_slot, a_stackID, a_queueEquip, a_forceEquip, a_playSounds, a_applyNow, a_slotBeingReplaced);
 		}
 
-		// Uses an item that isn't worn, such as food; EquipObject calls it first. False when the item is none of those.
+		// Has the actor use an item with its animation, as a stimpak: one with the keyword PlayAnimOnActivateKeyword_DO. False for any
+		// other item. EquipObject calls it first.
 		bool UseObject(Actor* a_actor, const BGSObjectInstanceT<TESBoundObject>& a_object, ObjectEquipParams& a_params)
 		{
 			using func_t = decltype(&ActorEquipManager::UseObject);

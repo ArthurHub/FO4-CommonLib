@@ -10,6 +10,15 @@ namespace RE
 
 	struct TESCellAttachDetachEvent
 	{
+	public:
+		[[nodiscard]] static BSTEventSource<TESCellAttachDetachEvent>* GetEventSource()
+		{
+			using func_t = decltype(&TESCellAttachDetachEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::VariantID(311270, 2201823, 0x42A610) };  // VR: tested
+			return func();
+		}
+
+		// members
 		NiPointer<TESObjectREFR> reference;  // 00
 		bool                     attached;   // 08	- 01 - attached, 00 - detached
 	};

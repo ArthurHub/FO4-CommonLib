@@ -38,6 +38,14 @@ namespace RE
 	};
 	static_assert(sizeof(BSInputDevice) == 0x70);
 
+	// What lights the gamepad's light bar: the places of BSInputDeviceManager::deviceLightStates. The first that is on wins.
+	enum class INPUT_DEVICE_LIGHT_STATE
+	{
+		kDeviceLightStatePowerArmorLight = 0,
+		kDeviceLightStatePowerArmor = 1,
+		kDeviceLightStatePipboyLight = 2
+	};
+
 	class BSInputDeviceManager :
 		public BSTSingletonSDM<BSInputDeviceManager>  // 00
 	{

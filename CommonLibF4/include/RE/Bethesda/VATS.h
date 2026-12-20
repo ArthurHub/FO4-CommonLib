@@ -137,4 +137,23 @@ namespace RE
 #else
 	static_assert(sizeof(VATS) == 0xD8);
 #endif
+
+	namespace VATSEvents
+	{
+		struct ModeChange
+		{
+		public:
+			[[nodiscard]] static BSTEventSource<ModeChange>* GetEventSource()
+			{
+				using func_t = decltype(&ModeChange::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::VariantID(1489320, 2237290, 0x106ABD0) };  // VR: checked
+				return func();
+			}
+
+			// members
+			VATS::VATS_MODE_ENUM oldMode;  // 00
+			VATS::VATS_MODE_ENUM newMode;  // 04
+		};
+		static_assert(sizeof(ModeChange) == 0x8);
+	}
 }

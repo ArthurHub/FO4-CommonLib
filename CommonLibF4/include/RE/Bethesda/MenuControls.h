@@ -12,8 +12,25 @@ namespace RE
 	struct CameraZoomHandler;
 	struct ClickHandler;
 	struct GFxConvertHandler;
-	struct MenuOpenHandler;
 	struct QuickSaveLoadHandler;
+
+	struct __declspec(novtable) MenuOpenHandler :
+		public BSInputEventUser  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MenuOpenHandler };
+		static constexpr auto VTABLE{ VTABLE::MenuOpenHandler };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool canStartWorkshop;  // VR 10 - the button went down near a workshop, so holding it starts workshop mode
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(MenuOpenHandler) == 0x18);
+#else
+	static_assert(sizeof(MenuOpenHandler) == 0x10);
+#endif
 
 	class MenuControls :
 		public BSInputEventReceiver,          // 00
@@ -31,6 +48,21 @@ namespace RE
 			using func_t = decltype(&MenuControls::ForcePauseGame);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1307560, 2249384) };  // VR: checked
 			return func(this);
+		}
+
+		// Enables the handler (inputEventHandlingEnabled) and adds it behind the others, even if it is there already.
+		void RegisterHandler(BSInputEventUser* a_handler)
+		{
+			using func_t = decltype(&MenuControls::RegisterHandler);
+			static REL::Relocation<func_t> func{ REL::VariantID(827678, 2249387, 0x1323720) };  // VR: tested
+			return func(this, a_handler);
+		}
+
+		void UnregisterHandler(BSInputEventUser* a_handler)
+		{
+			using func_t = decltype(&MenuControls::UnregisterHandler);
+			static REL::Relocation<func_t> func{ REL::RelocationID(734727, 2249388) };  // VR: tested
+			return func(this, a_handler);
 		}
 
 		bool QueueScreenshot() const

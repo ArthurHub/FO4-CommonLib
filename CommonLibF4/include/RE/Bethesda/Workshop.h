@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSExtraData.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiPoint.h"
 
@@ -30,8 +31,56 @@ namespace RE
 
 	namespace Workshop
 	{
-		struct BuildableAreaEvent;
-		struct PlacementStatusEvent;
+		enum class PlacementStatusValue : std::int8_t
+		{
+			kNoEditItem = 0,
+			kValidPlacement = 1,
+			kFloating = 2,
+			kIntersecting = 3,
+			kTerrainOnly = 4,
+			kWaterRestriction = 5,
+			kSplineTooLong = 6,
+			kOutsideBuildArea = 7,
+			kRedundantSpline = 8,
+			kAttachedSplineInvalid = 9,
+			kUnsupported = 10,
+			kMustSnap = 11,
+			kRadiusOverlap = 12,
+			kTimer = 13,
+
+			kReasonCount = 14
+		};
+
+		// In workshop mode: the player leaves the buildable area, or comes back into it.
+		struct BuildableAreaEvent
+		{
+		public:
+			[[nodiscard]] static BSTEventSource<BuildableAreaEvent>* GetEventSource()
+			{
+				using func_t = decltype(&BuildableAreaEvent::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::RelocationID(922238, 2195285) };  // VR: checked
+				return func();
+			}
+
+			// members
+			bool exit;  // 00
+		};
+		static_assert(sizeof(BuildableAreaEvent) == 0x1);
+
+		struct PlacementStatusEvent
+		{
+		public:
+			[[nodiscard]] static BSTEventSource<PlacementStatusEvent>* GetEventSource()
+			{
+				using func_t = decltype(&PlacementStatusEvent::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::VariantID(1213076, 2195293, 0x239FB0) };  // VR: checked
+				return func();
+			}
+
+			// members
+			PlacementStatusValue value;  // 00
+		};
+		static_assert(sizeof(PlacementStatusEvent) == 0x1);
 
 		struct ContextData
 		{

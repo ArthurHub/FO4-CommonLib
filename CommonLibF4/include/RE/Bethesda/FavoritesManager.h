@@ -12,6 +12,7 @@ namespace RE
 {
 	class BGSConstructibleObject;
 	class QueuedFile;
+	class BGSComponent;
 	class TESBoundObject;
 
 	namespace BGSInventoryListEvent
@@ -21,7 +22,15 @@ namespace RE
 
 	namespace FavoriteMgr_Events
 	{
-		struct ComponentFavoriteEvent;
+		// A component tagged for search, or no longer. FavoritesManager is its source.
+		struct ComponentFavoriteEvent
+		{
+		public:
+			// members
+			BGSComponent* component;    // 00
+			bool          isFavorited;  // 08
+		};
+		static_assert(sizeof(ComponentFavoriteEvent) == 0x10);
 	}
 
 	namespace InventoryInterface

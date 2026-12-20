@@ -866,6 +866,20 @@ namespace RE
 	struct Rumble
 	{
 	public:
+		enum RUMBLE_TYPE : std::uint32_t
+		{
+			kBigMotor = 0,
+			kSmallMotor = 1
+		};
+
+		enum RUMBLE_PATTERN : std::uint32_t
+		{
+			kConstant = 0,
+			kPeriodicSquare = 1,
+			kPeriodicTriangle = 2,
+			kPeriodicSawtooth = 3
+		};
+
 		struct AutoRumblePause
 		{
 		public:

@@ -47,6 +47,26 @@ namespace RE
 	};
 	static_assert(sizeof(DisconnectHandler) == 0x10);
 
+	// LooksMenu's: repeats the direction keys and the bumpers while they are held.
+	struct __declspec(novtable) LooksInputRepeatHandler :
+		public BSInputEventUser  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LooksInputRepeatHandler };
+		static constexpr auto VTABLE{ VTABLE::LooksInputRepeatHandler };
+
+		// members
+		float                repeatTimerArray[3];        // 10
+		float                longRepeatRate;             // 1C
+		float                shortRepeatRate;            // 20
+		const BSFixedString* lastEventArray[3];          // 28
+		bool                 processInputEventArray[3];  // 40
+		bool                 sculptMode;                 // 43
+		bool                 featureMode;                // 44
+		bool                 bumpersRepeat;              // 45
+	};
+	static_assert(sizeof(LooksInputRepeatHandler) == 0x48);
+
 	struct __declspec(novtable) ScreenshotHandler :
 		public BSInputEventUser  // 00
 	{

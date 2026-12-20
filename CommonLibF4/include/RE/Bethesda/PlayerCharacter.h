@@ -14,6 +14,7 @@
 #include "RE/Bethesda/BSTOptional.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTTuple.h"
+#include "RE/Bethesda/Events.h"
 #include "RE/Bethesda/IMovementInterface.h"
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -24,9 +25,29 @@ namespace RE
 {
 	enum class DEFAULT_OBJECT;
 	enum class DIFFICULTY_LEVEL;
-	enum class PLAYER_ACTION;
 	enum class QUEST_OBJECTIVE_STATE;
 	enum class SCENE_ACTION_PLAYER_RESPONSE_TYPE;
+
+	// What the player did, for the NPCs' comments on it.
+	enum class PLAYER_ACTION
+	{
+		kNone = 0,
+		kSwingMeleeWeapon = 1,
+		kCastProjectileSpell = 2,
+		kShootBow = 3,
+		kZKeyObject = 4,
+		kJumping = 5,
+		kKnockingOverObjects = 6,
+		kStandOnTableChair = 7,
+		kIronSights = 8,
+		kDestroyObject = 9,
+		kLockedObject = 10,
+		kPickpocket = 11,
+		kCastSelfSpell = 12,
+		kShout = 13,
+		kActorCollision = 14,
+		kInvalidMarker = 16  // an unused place of the player's list
+	};
 
 	class BGSQuestObjective;
 	class BipedAnim;
@@ -182,17 +203,6 @@ namespace RE
 	public:
 	};
 	static_assert(sizeof(PlayerAutoAimActorEvent) == 0x8);
-
-	struct XPChangeData
-	{
-	public:
-		// members
-		std::uint32_t playerLevel;              // 00
-		float         initialExperiencePoints;  // 04
-		float         experiencePointsAdded;    // 08
-		bool          syncedXP;                 // 0C
-	};
-	static_assert(sizeof(XPChangeData) == 0x10);
 
 #ifdef ENABLE_FALLOUT_VR
 	// f4sevr-port: the VR-only wand / HMD node table PlayerCharacter carries inline at 6E0, which the

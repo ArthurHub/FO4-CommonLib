@@ -240,6 +240,92 @@ namespace RE
 	static_assert(sizeof(LookHandler) == 0x28);
 #endif
 
+	struct AutoMoveHandler :
+		public PlayerInputHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AutoMoveHandler };
+		static constexpr auto VTABLE{ VTABLE::AutoMoveHandler };
+
+		explicit constexpr AutoMoveHandler(PlayerControlsData& a_data) noexcept :
+			PlayerInputHandler(a_data)
+		{}
+	};
+	static_assert(sizeof(AutoMoveHandler) == 0x20);
+
+	struct JumpHandler :
+		public PlayerInputHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::JumpHandler };
+		static constexpr auto VTABLE{ VTABLE::JumpHandler };
+
+		explicit constexpr JumpHandler(PlayerControlsData& a_data) noexcept :
+			PlayerInputHandler(a_data)
+		{}
+
+		// members
+		bool debounceAlternateExit{ false };  // 20
+	};
+	static_assert(sizeof(JumpHandler) == 0x28);
+
+	struct MeleeThrowHandler :
+		public HeldStateHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MeleeThrowHandler };
+		static constexpr auto VTABLE{ VTABLE::MeleeThrowHandler };
+
+		explicit constexpr MeleeThrowHandler(PlayerControlsData& a_data) noexcept :
+			HeldStateHandler(a_data)
+		{}
+
+		// members
+		bool buttonHoldDebounce{ false };  // 28
+		bool pressRegistered{ false };     // 29
+		bool queueThrow{ false };          // 2A
+	};
+	static_assert(sizeof(MeleeThrowHandler) == 0x30);
+
+	struct ReadyWeaponHandler :
+		public PlayerInputHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ReadyWeaponHandler };
+		static constexpr auto VTABLE{ VTABLE::ReadyWeaponHandler };
+
+		explicit constexpr ReadyWeaponHandler(PlayerControlsData& a_data) noexcept :
+			PlayerInputHandler(a_data)
+		{}
+
+		// members
+		bool actionTaken{ false };  // 20
+	};
+	static_assert(sizeof(ReadyWeaponHandler) == 0x28);
+
+	// On VR the stick sneaks as well: JumpHandler and SneakHandler also override OnThumbstickEvent there.
+	struct SneakHandler :
+		public PlayerInputHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SneakHandler };
+		static constexpr auto VTABLE{ VTABLE::SneakHandler };
+
+		explicit constexpr SneakHandler(PlayerControlsData& a_data) noexcept :
+			PlayerInputHandler(a_data)
+		{}
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool heldInPowerArmor{ false };  // VR 20 - the button was held down in power armor: its release doesn't sneak
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(SneakHandler) == 0x28);
+#else
+	static_assert(sizeof(SneakHandler) == 0x20);
+#endif
+
 	class __declspec(novtable) PlayerControls :
 		BSInputEventReceiver,                    // 000
 		BSTEventSink<MenuOpenCloseEvent>,        // 010
@@ -253,6 +339,14 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::PlayerControls };
 		static constexpr auto VTABLE{ VTABLE::PlayerControls };
+
+		// The graphs topGraphPoint and graphPoints hold; the ini's [Controls] calls them Move3rd, Move1st and Look.
+		enum class LERP_GRAPH
+		{
+			kMovementThird = 0,
+			kMovementFirst = 1,
+			kLooking = 2
+		};
 
 		static PlayerControls* GetSingleton()
 		{
