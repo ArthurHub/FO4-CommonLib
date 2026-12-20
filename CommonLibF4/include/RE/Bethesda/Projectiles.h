@@ -33,6 +33,7 @@ namespace RE
 	class EffectSetting;
 	class hknpShape;
 	class hknpSphereShape;
+	class ProjectileLaunchData;
 	class NiAVObject;
 	class NiLight;
 	class NiNode;
@@ -120,6 +121,15 @@ namespace RE
 		virtual void          AddInitialVelocity();                                                                               // E7
 		virtual void          Handle3DLoaded() { return; }                                                                        // E8
 		virtual bool          ShouldUseDesiredTarget() { return false; }                                                          // E9
+
+		// Makes a projectile of the class a_data.projectileBase is for, flying from a_data.origin along its angles
+		// (radians). TESObjectWEAP::Fire calls it for each shot, and placeatme for a projectile's base form.
+		static ProjectileHandle Launch(ProjectileLaunchData& a_data)
+		{
+			using func_t = decltype(&Projectile::Launch);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1452334, 2236958) };  // VR: tested
+			return func(a_data);
+		}
 
 		// members
 		BSTArray<ImpactData>                                   impacts;              // 110
@@ -232,42 +242,43 @@ namespace RE
 	static_assert(sizeof(GrenadeProjectile) == 0x280);
 #endif
 
+	// what Projectile::Launch is given; the defaults are the constructor's (1312955)
 	class ProjectileLaunchData
 	{
 	public:
 		// members
-		NiPoint3                                               origin;                   // 00
-		NiPoint3                                               contactNormal;            // 0C
-		BGSProjectile*                                         projectileBase;           // 18
-		TESObjectREFR*                                         shooter;                  // 20
-		CombatController*                                      shooterCombatController;  // 28
-		BGSObjectInstanceT<TESObjectWEAP>                      fromWeapon;               // 30
-		TESAmmo*                                               fromAmmo;                 // 40
-		BGSEquipIndex                                          equipIndex;               // 48
-		float                                                  zAngle;                   // 4C
-		float                                                  xAngle;                   // 50
-		float                                                  yAngle;                   // 54
-		TESObjectREFR*                                         homingTarget;             // 58
-		TESObjectCELL*                                         parentCell;               // 60
-		MagicItem*                                             spell;                    // 68
-		REX::EnumSet<MagicSystem::CastingSource, std::int32_t> castingSource;            // 70
-		AlchemyItem*                                           poison;                   // 78
-		std::int32_t                                           area;                     // 80
-		float                                                  power;                    // 84
-		float                                                  scale;                    // 88
-		float                                                  coneOfFireRadiusMult;     // 8C
-		REX::EnumSet<BGSBodyPartDefs::LIMB_ENUM, std::int32_t> targetLimb;               // 90
-		bool                                                   alwaysHit;                // 94
-		bool                                                   noDamageOutsideCombat;    // 95
-		bool                                                   autoAim;                  // 96
-		bool                                                   useOrigin;                // 97
-		bool                                                   deferInitialization;      // 98
-		bool                                                   tracer;                   // 99
-		bool                                                   forceConeOfFire;          // 9A
-		bool                                                   intentionalMiss;          // 9B
-		bool                                                   allow3D;                  // 9C
-		bool                                                   penetrates;               // 9D
-		bool                                                   ignoreNearCollisions;     // 9E
+		NiPoint3                                               origin;                                                       // 00
+		NiPoint3                                               contactNormal;                                                // 0C
+		BGSProjectile*                                         projectileBase{ nullptr };                                    // 18
+		TESObjectREFR*                                         shooter{ nullptr };                                           // 20
+		CombatController*                                      shooterCombatController{ nullptr };                           // 28
+		BGSObjectInstanceT<TESObjectWEAP>                      fromWeapon{ nullptr, nullptr };                               // 30
+		TESAmmo*                                               fromAmmo{ nullptr };                                          // 40
+		BGSEquipIndex                                          equipIndex{ static_cast<std::uint32_t>(-1) };                 // 48
+		float                                                  zAngle{ 0.0F };                                               // 4C
+		float                                                  xAngle{ 0.0F };                                               // 50
+		float                                                  yAngle{ 0.0F };                                               // 54
+		TESObjectREFR*                                         homingTarget{ nullptr };                                      // 58
+		TESObjectCELL*                                         parentCell{ nullptr };                                        // 60
+		MagicItem*                                             spell{ nullptr };                                             // 68
+		REX::EnumSet<MagicSystem::CastingSource, std::int32_t> castingSource{ static_cast<MagicSystem::CastingSource>(4) };  // 70
+		AlchemyItem*                                           poison{ nullptr };                                            // 78
+		std::int32_t                                           area{ 0 };                                                    // 80
+		float                                                  power{ 1.0F };                                                // 84
+		float                                                  scale{ 1.0F };                                                // 88
+		float                                                  coneOfFireRadiusMult{ 1.0F };                                 // 8C
+		REX::EnumSet<BGSBodyPartDefs::LIMB_ENUM, std::int32_t> targetLimb{ static_cast<BGSBodyPartDefs::LIMB_ENUM>(-1) };    // 90
+		bool                                                   alwaysHit{ false };                                           // 94
+		bool                                                   noDamageOutsideCombat{ false };                               // 95
+		bool                                                   autoAim{ false };                                             // 96
+		bool                                                   useOrigin{ false };                                           // 97
+		bool                                                   deferInitialization{ false };                                 // 98
+		bool                                                   tracer{ false };                                              // 99
+		bool                                                   forceConeOfFire{ false };                                     // 9A
+		bool                                                   intentionalMiss{ false };                                     // 9B
+		bool                                                   allow3D{ true };                                              // 9C
+		bool                                                   penetrates{ false };                                          // 9D
+		bool                                                   ignoreNearCollisions{ false };                                // 9E
 	};
 	static_assert(sizeof(ProjectileLaunchData) == 0xA0);
 
