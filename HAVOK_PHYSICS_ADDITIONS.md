@@ -15,6 +15,30 @@ This documents the comprehensive Havok 2014 (New Physics / hknp) API additions m
 - **VR controller tracking** — smooth, solver-friendly body tracking via ComputeHardKeyFrame
 - **Direct body/motion access** — type-safe access to internal Havok arrays
 
+## Renamed to Havok's Own Names
+
+Havok's reflection data in the four exes names these fields, and some of the first names were wrong. Code that uses an old
+name stops compiling, except for `qualityId`. The headers have the same notes at each field, marked `RENAMED`, `MOVED`,
+`RETYPED`, `SPLIT` or `CHANGED`.
+
+| Was | Is | What to do |
+| --- | --- | --- |
+| `hknpBody::motionPropertiesId` (0x72) | `qualityId` | Never the motion's preset. Test the kind of body with `IsBodyDynamic`, `IsBodyKeyframed`, `IsBodyStatic`; the preset is `hknpMotion::motionPropertiesId` |
+| `hknpBody::qualityId` (0x7E) | `spuFlags` | **Compiles as before:** `qualityId` is the byte at 0x72 now, the real quality. Nothing to change if the quality was meant |
+| `hknpBody::shapeComplexity`, `deactivationIslandId` | `shapeSizeDiv16`, `broadPhaseId` | `broadPhaseId` is unsigned: 0xFFFFFFFF while the body isn't in the simulation |
+| `hknpBodyCinfo::motionPropertiesId` (0x10) | `qualityId` | For a keyframed body call `SetBodyMass(id, 0)` once it is made |
+| `hknpBodyCinfo::qualityId` (0x50), `reserved58` | `spuFlags`, `localFrame` | `qualityId` is the byte at 0x10 now |
+| `hknpMotion::maxLinearVelocity`, `maxAngularVelocity` | `maxLinearAccelerationDistancePerStep`, `maxRotationToPreventTunneling` | The speed limits are `hknpMotionProperties::maxLinearSpeed` and `maxAngularSpeed` |
+| `hknpMotion::deactivationState`, `activationTickCounter` | `cellIndex`, `spaceSplitterWeight` | Whether a body sleeps: `hknpCollisionFlagsEnum::kIsActive` in its flags, or `bhkWorld::IsActive` |
+| `hknpMotion::deactivationListIndex`, `internalData` | `solverId`, `linearVelocityCage` and `integrationFactor` | |
+| `hknpContactSignalData::separatingVelocities` | `contactImpulses` | Impulses, not speeds |
+| `hknpWorld::AttachBodies(ids, count)` | `AttachBodies(parentId, ids, count, mode)` | It joins bodies into one. Remove a call made to get collisions |
+| `hknpWorld::GetMaterial`, `GetMaterialLibrary` (`void*`) | typed | Drop the casts; `hknpMaterial.h` has the fields |
+| `hknpShapeInstance::transform`, `data` | `rotation`, `translation`, `scale`, `shape`, ... | Or `GetTransform()`, `GetScale()`, `GetShape()` |
+| `hknpShapeInstanceId` (`std::int16_t`) | a struct | `{ index }` makes one, `.value` reads it |
+| `hknpCompoundShapeCinfo::unk10`, `massConfig` (`void*`) | `isMutable`, `hknpShape::MassConfig*` | |
+| `bhkPhysicsSystem`, `hknpPhysicsSystemData` | a `NiObject`, a `hkReferencedObject` | Their `vtable` and count fields are the base's |
+
 ## New Headers
 
 ### `RE/Havok/hknpBody.h` (NEW)
@@ -95,7 +119,7 @@ Key fields:
 - `+0x00` = contact point (hkVector4f, world-space)
 - `+0x10` = contact normal
 - `+0x20` = bodyIdA
-- `+0x24` = separating velocity (negative = approaching)
+- `+0x30` = the solver's impulses, one per contact point (`hknpContactSignalData::contactImpulses`)
 - `+0x28` = bodyIdB
 
 ### `RE/Havok/hknpWorld.h` (ENHANCED)
@@ -175,7 +199,7 @@ Constructor at REL::ID(718403). All fields documented with usage notes.
 +0x00 = const hknpShape* shape        — raw pointer (NOT ref-counted here)
 +0x08 = hknpBodyId bodyId             — 0x7FFFFFFF = auto-assign
 +0x0C = hknpMotionId motionId         — MUST set via AllocateMotion() for non-static
-+0x10 = motionPropertiesId            — {0}=STATIC, {1}=DYNAMIC, {2}=KEYFRAMED
++0x10 = uint8_t qualityId             — into the world's quality library; 0xFF = the default of its kind
 +0x12 = hknpMaterialId materialId
 +0x14 = uint32_t collisionFilterInfo
 +0x20 = const char* name              — debug name
@@ -294,8 +318,8 @@ These are mapped in the author's own Ghidra notes, outside this repo, but not ye
 Heisenberg (closed-source FO4VR mod) already implements:
 - Pre/PostPhysicsCallback — working, exposed via API
 - 6-DOF constraint grab — HIGGS-style (object DYNAMIC, hand KEYFRAMED)
-- CollisionCallback with mass + separating velocity
-- Contact detection via native CONTACT_STARTED events (event type 3)
+- CollisionCallback with mass + contact impulse
+- Contact detection via native contact impulse events (event type 3; their status says started, continued or finished)
 
 Heisenberg does NOT have:
 - linearCast / capsule shapes / collision layer setup
@@ -321,7 +345,7 @@ These are hard-won discoveries from the HIGGS-FO4VR implementation:
 
 8. **PickObject needs world lock** — bhkWorld::PickObject handles this internally. Direct hknpWorld::CastRay without lock = crash.
 
-9. **motionPropertiesId changes at runtime** — values like 259, 515, 770 appear. Use (id & 0xFF) to get the base preset.
+9. **The motion preset isn't in the body** — the byte at body+0x72 is the quality ID. Use `IsBodyDynamic` / `IsBodyKeyframed`, or `hknpMotion::motionPropertiesId`, which may also be an entry of the object's own past the five presets.
 
 ## How to Use
 
@@ -355,10 +379,10 @@ auto* capsule = RE::hknpCapsuleShape::CreateCapsuleShape(start, end, 0.015f);
 RE::hknpBodyCinfo cinfo;
 cinfo.shape = capsule;
 cinfo.motionId = { world->AllocateMotion() };      // MUST allocate motion first!
-cinfo.motionPropertiesId = { 2 };                    // KEYFRAMED
 cinfo.collisionFilterInfo = myCollisionLayer;
 cinfo.userData = 0;                                  // MUST be 0 for custom bodies!
 RE::hknpBodyId handBodyId = world->CreateBody(cinfo);
+world->SetBodyMass(handBodyId, 0.0f);                // an infinite mass makes it keyframed
 
 // === Sync hand collider to VR controller each frame ===
 float targetPos[4] = { handX / 70.0f, handY / 70.0f, handZ / 70.0f, 0 };

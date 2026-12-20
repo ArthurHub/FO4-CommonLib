@@ -416,8 +416,8 @@ namespace RE
 		[[nodiscard]] bhkPhysicsSystem* GetPhysicsSystem() const { return spSystem.get(); }
 
 		/**
-		 * Takes a reference on the system and gives back the one on the system before. bhkPhysicsSystem is counted as a
-		 * NiRefObject, which its declaration doesn't say.
+		 * Takes a reference on the system and gives back the one on the system before. The system is counted as a
+		 * NiRefObject, which its class says only in bhkPhysicsSystem.h.
 		 */
 		void SetPhysicsSystem(bhkPhysicsSystem* a_system) { reinterpret_cast<NiPointer<NiRefObject>&>(spSystem).reset(reinterpret_cast<NiRefObject*>(a_system)); }
 

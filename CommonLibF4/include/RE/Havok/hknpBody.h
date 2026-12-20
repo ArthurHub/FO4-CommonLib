@@ -50,12 +50,12 @@ namespace RE
 	/// Memory layout: 0x90 bytes per body (stride confirmed via Ghidra).
 	/// The body array is at hknpWorld+0x20 and indexed directly by hknpBodyId::value.
 	///
-	/// Bodies come in three motion types (controlled by motionPropertiesId at +0x72):
+	/// Bodies come in three motion types (by flags, and by the motion's motionPropertiesId):
 	///   STATIC (0)    — never moves, motionIndex typically 0 (shared static motion)
 	///   DYNAMIC (1)   — simulated by solver, affected by gravity and impulses
 	///   KEYFRAMED (2) — position set externally (e.g., VR controller tracking)
 	///
-	/// To check if a body is dynamic: (motionPropertiesId & 0xFF) == 1
+	/// To check if a body is dynamic: IsBodyDynamic
 	/// To check if a body is static:  motionIndex == 0 (shared static motion slot)
 	struct hknpBody
 	{
@@ -122,17 +122,18 @@ namespace RE
 		// Compound objects share the same motionId (e.g., bodies 1593-1597 all use motionId=165).
 		std::uint32_t motionIndex;  // 68
 
-		// +0x6C: Deactivation island ID (-1 = none / not in any island).
-		std::int32_t deactivationIslandId;  // 6C
+		// +0x6C: its place in the broad phase; 0xFFFFFFFF while the body isn't in the simulation.
+		// RENAMED: was deactivationIslandId, a signed number. Compare with 0xFFFFFFFF where code compared with -1.
+		std::uint32_t broadPhaseId;  // 6C
 
 		// +0x70: Material ID (uint16) — from cinfo.materialId
 		hknpMaterialId materialId;  // 70
 
-		// +0x72: Motion properties ID — determines physics behavior.
-		// Lower byte is the preset: 0=STATIC, 1=DYNAMIC, 2=KEYFRAMED, 3=FROZEN
-		// Set by initializeDynamicBody from cinfo.motionPropertiesId.
-		// Use (motionPropertiesId & 0xFF) to get the base preset.
-		std::uint8_t motionPropertiesId;  // 72
+		// +0x72: an index into the world's quality library, set by hknpWorld::SetBodyQuality.
+		// RENAMED: was motionPropertiesId. It never held the motion's preset. To tell the kind of body use IsBodyDynamic,
+		// IsBodyKeyframed or IsBodyStatic below; for the preset itself, hknpMotion::motionPropertiesId of the body's motion.
+		// MOVED: qualityId was the name of the byte at 0x7E, so code that read it compiles as before and reads this one now.
+		std::uint8_t qualityId;  // 72
 
 		std::uint8_t  timAngle;                                  // 73
 		std::uint16_t maxTimDistance;                            // 74
@@ -140,13 +141,9 @@ namespace RE
 		std::uint32_t indexIntoActiveListOrDeactivatedIslandId;  // 78
 		hkHalf        radiusOfComCenteredBoundingSphere;         // 7C
 
-		// +0x7E: Quality ID — affects solver iteration count.
-		// Set from cinfo.qualityId. 0xFF = default.
-		// KEYFRAMED bodies should use quality 2.
-		std::uint8_t qualityId;  // 7E
-
-		// +0x7F: Shape complexity flag (derived from shape during initFromCinfo)
-		std::uint8_t shapeComplexity;  // 7F
+		// RENAMED: spuFlags was qualityId (the quality is at 0x72), shapeSizeDiv16 was shapeComplexity.
+		REX::EnumSet<SpuFlagsEnum, std::uint8_t> spuFlags;        // 7E
+		std::uint8_t                             shapeSizeDiv16;  // 7F - 0 for a shape larger than 0x800 bytes
 
 		// +0x80: the rotation from the motion to the body, a packed unit quaternion.
 		std::uint16_t motionToBodyRotation[4];  // 80

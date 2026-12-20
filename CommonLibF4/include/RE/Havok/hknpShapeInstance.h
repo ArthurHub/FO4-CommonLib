@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Havok/hkHandle.h"
+#include "RE/Havok/hkMatrix3.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpShape.h"
 
@@ -41,12 +43,12 @@ namespace RE
 		 */
 		void Reset()
 		{
-			static constexpr std::uint32_t FLAGS = 0x3F000040;
-			static constexpr float         IDENTITY[5][4]{ { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f } };
-			std::memset(static_cast<void*>(this), 0, sizeof(*this));
-			std::memcpy(static_cast<void*>(this), IDENTITY, sizeof(IDENTITY));
-			std::memcpy(transform + 0x0C, &FLAGS, sizeof(FLAGS));
-			std::memset(data + 0x18, 0xFF, 4);
+			*this = {};
+			rotation = { { 1.0f, 0.0f, 0.0f, std::bit_cast<float>(0x3F000040) }, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 1.0f } };
+			translation = { 0.0f, 0.0f, 0.0f, 1.0f };
+			scale = { 1.0f, 1.0f, 1.0f, 1.0f };
+			shapeTag = 0xFFFF;
+			destructionTag = 0xFFFF;
 		}
 
 		/**
@@ -67,23 +69,38 @@ namespace RE
 			func(this, a_scale, a_mode);
 		}
 
-		// The w components of the transform and of the scale aren't numbers.
-		[[nodiscard]] const hkTransformf& GetTransform() const noexcept { return reinterpret_cast<const hkTransformf&>(transform); }
-		[[nodiscard]] const hkVector4f&   GetScale() const noexcept { return reinterpret_cast<const hkVector4f&>(data); }
-		[[nodiscard]] const hknpShape*    GetShape() const noexcept { return *reinterpret_cast<const hknpShape* const*>(data + 0x10); }
-		[[nodiscard]] std::uint16_t       GetShapeTag() const noexcept { return *reinterpret_cast<const std::uint16_t*>(data + 0x18); }
+		[[nodiscard]] const hkTransformf& GetTransform() const noexcept { return reinterpret_cast<const hkTransformf&>(rotation); }
+		[[nodiscard]] const hkVector4f&   GetScale() const noexcept { return scale; }
+		[[nodiscard]] const hknpShape*    GetShape() const noexcept { return shape; }
+		[[nodiscard]] std::uint16_t       GetShapeTag() const noexcept { return shapeTag; }
 
 		/**
 		 * True for a slot of a compound's array without a child. The rest of the record is meaningless then.
 		 */
-		[[nodiscard]] bool IsFree() const noexcept { return data[0x20] != std::byte{ 0 }; }
+		[[nodiscard]] bool IsFree() const noexcept { return padding[4] != 0; }
 
 		// members
-		std::byte transform[0x40];  // 00 - rotation columns and translation; w components hold flags
-		std::byte data[0x40];       // 40 - scale, +0x50 counted shape, +0x58 shape tag, +0x5A destruction tag; in a free slot +0x5C is the next one's index and +0x60 is set
+		// The w components of the rotation, the translation and the scale hold flags: change the three with the functions.
+		// SPLIT: transform[0x40] is rotation and translation, data[0x40] is scale and what follows. Read them with GetTransform,
+		// GetScale, GetShape and GetShapeTag.
+		hkRotationf      rotation;        // 00
+		hkVector4f       translation;     // 30
+		hkVector4f       scale;           // 40
+		const hknpShape* shape;           // 50 - counted
+		std::uint16_t    shapeTag;        // 58
+		std::uint16_t    destructionTag;  // 5A
+		std::uint8_t     padding[30];     // 5C - in a free slot the next one's index, and a set byte at +60
 	};
 	static_assert(sizeof(hknpShapeInstance) == 0x80);
 
 	/// Index of an instance inside its compound shape (Havok's hknpShapeInstanceId).
-	using hknpShapeInstanceId = std::int16_t;
+	struct hknpShapeInstanceIdDiscriminant;
+
+	// RETYPED: was std::int16_t. Write { index } to make one, and read its value.
+	struct hknpShapeInstanceId :
+		public hkHandle<std::int16_t, 0x7FFF, hknpShapeInstanceIdDiscriminant>
+	{
+	public:
+	};
+	static_assert(sizeof(hknpShapeInstanceId) == 0x2);
 }

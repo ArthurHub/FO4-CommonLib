@@ -51,7 +51,7 @@
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkStringPtr.h"
 #include "RE/Havok/hknpBodyId.h"
-#include "RE/NetImmerse/NiRefObject.h"
+#include "RE/NetImmerse/NiObject.h"
 
 namespace RE
 {
@@ -112,9 +112,15 @@ namespace RE
 	///
 	/// Contains the template for body shapes, materials, and constraints.
 	/// Used to create runtime instances via CreateInstance().
-	struct hknpPhysicsSystemData
+	///
+	/// RETYPED: is a hkReferencedObject now, with AddReference and RemoveReference; vtable and pad08 are its.
+	struct __declspec(novtable) hknpPhysicsSystemData :
+		public hkReferencedObject  // 00
 	{
 	public:
+		static constexpr auto RTTI{ RTTI::hknpPhysicsSystemData };
+		static constexpr auto VTABLE{ VTABLE::hknpPhysicsSystemData };
+
 		/// Makes an empty one from Havok's heap, with the calling thread's hkMemoryRouter and one reference, which
 		/// is the caller's (RemoveReference of hkReferencedObject gives it back).
 		[[nodiscard]] static hknpPhysicsSystemData* Create()
@@ -124,9 +130,6 @@ namespace RE
 			void*                          memory = hkMemoryRouter::GetInstance().heap->BlockAlloc(0x78);
 			return memory ? func(memory) : nullptr;
 		}
-
-		void*         vtable;  // 00
-		std::uint64_t pad08;   // 08
 
 		/// Material creation info array (stride 0x50 per material).
 		/// Used by GetMaterialCinfo to look up physics materials by index.
@@ -162,14 +165,15 @@ namespace RE
 	///   2. Cell loads → CreateInstance() creates runtime bodies in hknpWorld
 	///   3. Cell unloads → instance destroyed, bodies removed
 	///   4. Cell transition → ChangeWorld() recreates instance in new world
-	class bhkPhysicsSystem
+	///
+	/// RETYPED: is a NiObject now, so NiPointer holds it; vtable, refCountAndFlags, pad0C and pad0E are NiObject's.
+	class __declspec(novtable) bhkPhysicsSystem :
+		public NiObject  // 00
 	{
 	public:
-		void* vtable;  // 00
-
-		std::uint32_t refCountAndFlags;  // 08 — ref count in lower 16 bits
-		std::uint16_t pad0C;             // 0C
-		std::uint16_t pad0E;             // 0E
+		static constexpr auto RTTI{ RTTI::bhkPhysicsSystem };
+		static constexpr auto VTABLE{ VTABLE::bhkPhysicsSystem };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::bhkPhysicsSystem };
 
 		/// Serialized physics system data (shapes, materials, constraint descriptors).
 		/// Loaded from the .nif file. Persists across cell transitions.
@@ -178,7 +182,8 @@ namespace RE
 		/// Runtime instance with live body IDs in the current hknpWorld.
 		/// nullptr when not instantiated (between cell transitions).
 		/// Created by CreateInstance(), destroyed by ChangeWorld/destructor.
-		hknpPhysicsSystemInstance* instance;  // 18
+		// RETYPED: was hknpPhysicsSystemInstance*, the same object's first fields.
+		hknpPhysicsSystem* instance;  // 18
 
 		/// Activation flag passed to hknpPhysicsSystem::addToWorld.
 		/// Controls whether bodies start active or sleeping.
@@ -201,12 +206,8 @@ namespace RE
 			func(this, a_data);
 		}
 
-		// what NiPointer needs: the class is counted as a NiRefObject
-		std::uint32_t IncRefCount() { return reinterpret_cast<NiRefObject*>(this)->IncRefCount(); }
-		std::uint32_t DecRefCount() { return reinterpret_cast<NiRefObject*>(this)->DecRefCount(); }
-
 		/// The instance with its own type, or nullptr.
-		[[nodiscard]] hknpPhysicsSystem* GetInstance() const { return reinterpret_cast<hknpPhysicsSystem*>(instance); }
+		[[nodiscard]] hknpPhysicsSystem* GetInstance() const { return instance; }
 
 		/// Fill a clone: a_destination shares this system's data, or gets a scaled copy of it when the clone has another
 		/// scale.
@@ -350,7 +351,7 @@ namespace RE
 		template <class F, class... Args>
 		decltype(auto) CallVirtual(std::size_t a_flatIndex, Args&&... a_args)
 		{
-			const auto* table = static_cast<const std::uintptr_t*>(vtable);
+			const auto* table = *reinterpret_cast<const std::uintptr_t* const*>(this);
 			return reinterpret_cast<F>(table[REL::Module::IsVR() ? a_flatIndex + 2 : a_flatIndex])(this, std::forward<Args>(a_args)...);
 		}
 	};

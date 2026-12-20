@@ -40,7 +40,7 @@ namespace RE
 	///       auto* data = static_cast<const RE::hknpContactSignalData*>(eventData);
 	///       uint32_t bodyA = data->bodyIdA;
 	///       uint32_t bodyB = data->bodyIdB;
-	///       float sepVel = data->separatingVelocities[0];
+	///       float impulse = data->contactImpulses[0];
 	///   }
 	struct hknpContactSignalData
 	{
@@ -68,10 +68,11 @@ namespace RE
 		// +0x1A: +0x20 is the contact's status, a hknpContactImpulseEvent::Status; the rest is padding
 		std::uint8_t pad1A[0x16];  // 1A
 
-		// +0x30: The solver's impulses, one per contact point: not velocities, whatever the name says.
+		// +0x30: The solver's impulses, one per contact point.
 		// FOCollisionListener adds up the positive ones. They are 0 when the contact ends.
 		// The number of valid entries depends on the manifold's contact count.
-		float separatingVelocities[4];  // 30 (4 entries covers typical max contacts)
+		// RENAMED: was separatingVelocities. For a speed use the bodies' motions, not these.
+		float contactImpulses[4];  // 30 (4 entries covers typical max contacts)
 	};
 	static_assert(sizeof(hknpContactSignalData) == 0x40);
 

@@ -23,10 +23,10 @@ namespace RE
 			return REL::code_matches(ConstructorID.address(), code);
 		}
 
-		/// a_massConfig is an optional hknpShape::MassConfig*; nullptr builds no mass properties.
-		hknpCompoundShapeCinfo(const hknpShapeInstance* a_instances, std::int32_t a_numInstances, void* a_massConfig = nullptr)
+		/// Without a_massConfig the shape gets no mass properties.
+		hknpCompoundShapeCinfo(const hknpShapeInstance* a_instances, std::int32_t a_numInstances, hknpShape::MassConfig* a_massConfig = nullptr)
 		{
-			using func_t = hknpCompoundShapeCinfo* (*)(hknpCompoundShapeCinfo*, const hknpShapeInstance*, std::int32_t, void*);
+			using func_t = hknpCompoundShapeCinfo* (*)(hknpCompoundShapeCinfo*, const hknpShapeInstance*, std::int32_t, hknpShape::MassConfig*);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1066123, 2257225) };  // VR: tested
 			func(this, a_instances, a_numInstances, a_massConfig);
 		}
@@ -35,10 +35,12 @@ namespace RE
 		const hknpShapeInstance* instances;         // 00
 		std::int32_t             numInstances;      // 08
 		std::int32_t             instanceCapacity;  // 0C - the shape reserves max(numInstances, instanceCapacity)
-		bool                     unk10;             // 10 - the shape's isMutable; hknpDynamicCompoundShape sets it anyway
-		std::uint8_t             pad11[7];          // 11
-		void*                    massConfig;        // 18 - hknpShape::MassConfig*
-		hknpShapeInstanceId*     instanceIdsOut;    // 20 - receives each instance's id, in order; may be nullptr
+		// RENAMED: was unk10.
+		bool         isMutable;  // 10 - the shape's isMutable; hknpDynamicCompoundShape sets it anyway
+		std::uint8_t pad11[7];   // 11
+		// RETYPED: was void*.
+		hknpShape::MassConfig* massConfig;      // 18
+		hknpShapeInstanceId*   instanceIdsOut;  // 20 - receives each instance's id, in order; may be nullptr
 	};
 	static_assert(sizeof(hknpCompoundShapeCinfo) == 0x28);
 
@@ -62,10 +64,10 @@ namespace RE
 		 */
 		[[nodiscard]] const hknpShapeInstance* GetInstance(hknpShapeInstanceId a_id) const
 		{
-			if (a_id < 0 || a_id >= numInstances || instances[a_id].IsFree()) {
+			if (a_id.value < 0 || a_id.value >= numInstances || instances[a_id.value].IsFree()) {
 				return nullptr;
 			}
-			return std::addressof(instances[a_id]);
+			return std::addressof(instances[a_id.value]);
 		}
 
 		// members

@@ -31,9 +31,9 @@
 //   // Read velocity
 //   float speed = motion->linearVelocity.Length();
 //
-//   // Check if motion is active (not sleeping)
-//   bool active = (motion->deactivationState == 0);  // deactivationState at +0x3E
+//   // Whether a body is active (not sleeping) is a flag of the body: hknpCollisionFlagsEnum::kIsActive
 
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkVector4.h"
 
 namespace RE
@@ -56,13 +56,14 @@ namespace RE
 	///   +0x10  hkVector4f  orientation quaternion (x, y, z, w)
 	///   +0x20  int16[4]    packed inverse inertia [invInertiaX, Y, Z, invMass]
 	///   +0x28  uint32      firstBodyId
-	///   +0x2C  uint32      deactivationListIndex (sentinel = 0x7FFFFFFF)
-	///   +0x30  uint64      internalData
+	///   +0x2C  uint32      solverId (0x7FFFFFFF while the motion isn't active)
+	///   +0x30  hkHalf[3]   linearVelocityCage
+	///   +0x36  hkHalf      integrationFactor
 	///   +0x38  uint16      motionPropertiesId (2=KEYFRAMED)
-	///   +0x3A  uint16      maxLinearVelocity (half-float)
-	///   +0x3C  uint16      maxAngularVelocity (half-float)
-	///   +0x3E  uint8       deactivationState
-	///   +0x3F  uint8       activationTickCounter
+	///   +0x3A  hkHalf      maxLinearAccelerationDistancePerStep
+	///   +0x3C  hkHalf      maxRotationToPreventTunneling
+	///   +0x3E  uint8       cellIndex
+	///   +0x3F  uint8       spaceSplitterWeight
 	///   +0x40  hkVector4f  LINEAR VELOCITY (world-space, Havok units/sec)
 	///   +0x50  hkVector4f  ANGULAR VELOCITY (body-local, 2x scaled)
 	///   +0x60  hkVector4f  previousStepLinearVelocity (SDK hknpPatches.cxx:1334)
@@ -87,30 +88,32 @@ namespace RE
 		// +0x28: First body ID that references this motion.
 		std::uint32_t firstBodyId;  // 28
 
-		// +0x2C: Deactivation list index — index into the deactivation island's body list.
-		// Initialized to 0x7FFFFFFF (sentinel = "not in any deactivation list").
-		// Ghidra-verified 2026-03-30: used as list index by deactivation functions,
-		// NOT as inverse mass or state flag.
-		std::uint32_t deactivationListIndex;  // 2C
+		// +0x2C: its place among the active motions the solver handles; 0x7FFFFFFF without one.
+		// RENAMED: was deactivationListIndex.
+		std::uint32_t solverId;  // 2C
 
-		// +0x30: Internal data used by the solver.
-		std::uint64_t internalData;  // 30
+		// +0x30: the velocity the collision look-ahead was made for.
+		// RENAMED: the eight bytes were internalData.
+		hkHalf linearVelocityCage[3];  // 30
+		hkHalf integrationFactor;      // 36
 
 		// +0x38: Motion properties ID — determines physics behavior preset.
 		// 0=STATIC, 1=DYNAMIC, 2=KEYFRAMED, 3=FROZEN
 		std::uint16_t motionPropertiesId;  // 38
 
-		// +0x3A: Maximum linear velocity (half-float encoded).
-		std::uint16_t maxLinearVelocity;  // 3A
+		// +0x3A: how far a step may move the body beyond what its velocity asks; hknpWorld::SetBodyCollisionLookAheadDistance sets it.
+		// RENAMED: was maxLinearVelocity. The speed limits are in the world's motion properties: hknpMotionProperties::maxLinearSpeed
+		// and maxAngularSpeed, at motionPropertiesId in hknpWorld::motionPropertiesLibrary.
+		hkHalf maxLinearAccelerationDistancePerStep;  // 3A
 
-		// +0x3C: Maximum angular velocity (half-float encoded).
-		std::uint16_t maxAngularVelocity;  // 3C
+		// +0x3C: how far a step may turn the body.
+		// RENAMED: was maxAngularVelocity.
+		hkHalf maxRotationToPreventTunneling;  // 3C
 
-		// +0x3E: Deactivation state (island sleeping).
-		std::uint8_t deactivationState;  // 3E
-
-		// +0x3F: Activation tick counter.
-		std::uint8_t activationTickCounter;  // 3F
+		// RENAMED: cellIndex was deactivationState, spaceSplitterWeight was activationTickCounter. Whether a body sleeps is in its flags:
+		// hknpCollisionFlagsEnum::kIsActive, or bhkWorld::IsActive for an object.
+		std::uint8_t cellIndex;            // 3E - the cell of the solver's grid it is in
+		std::uint8_t spaceSplitterWeight;  // 3F
 
 		// +0x40: LINEAR VELOCITY in Havok space (units/second).
 		// For keyframed bodies, this is set via ComputeHardKeyFrame() each frame.

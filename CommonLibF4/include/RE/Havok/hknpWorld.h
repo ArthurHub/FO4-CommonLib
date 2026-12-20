@@ -65,6 +65,7 @@
 #include "RE/Havok/hknpConstraintCinfo.h"
 #include "RE/Havok/hknpConstraintManager.h"
 #include "RE/Havok/hknpEvents.h"
+#include "RE/Havok/hknpMaterial.h"
 #include "RE/Havok/hknpMaterialId.h"
 #include "RE/Havok/hknpMotion.h"
 #include "RE/Havok/hknpMotionManager.h"
@@ -147,7 +148,7 @@ namespace RE
 	///
 	/// Body lifecycle:
 	///   1. AllocateMotion()     — get a motion slot (skip for static bodies)
-	///   2. hknpBodyCinfo setup  — set shape, motionId, motionPropertiesId, etc.
+	///   2. hknpBodyCinfo setup  — set shape, motionId, qualityId, etc.
 	///   3. CreateBody(cinfo)    — creates body and adds to world
 	///   4. ... use body ...
 	///   5. RemoveBodies()       — remove from simulation
@@ -349,7 +350,6 @@ namespace RE
 		///   RE::hknpBodyCinfo cinfo;
 		///   cinfo.shape = myShape;
 		///   cinfo.motionId = { world->AllocateMotion() };  // allocate motion first!
-		///   cinfo.motionPropertiesId = { 2 };  // KEYFRAMED
 		///   auto bodyId = world->CreateBody(cinfo);
 		std::uint32_t AllocateMotion()
 		{
@@ -401,7 +401,6 @@ namespace RE
 		///   RE::hknpBodyCinfo cinfo;
 		///   cinfo.shape = capsule;
 		///   cinfo.motionId = { world->AllocateMotion() };
-		///   cinfo.motionPropertiesId = { 2 };  // KEYFRAMED
 		///   cinfo.position = { x, y, z, 0 };   // Havok space
 		///   cinfo.userData = 0;                  // MUST be 0 or valid pointer
 		///   auto bodyId = world->CreateBody(cinfo);
@@ -459,17 +458,20 @@ namespace RE
 			return func(this);
 		}
 
-		/// Attach bodies to the broadphase so they participate in collision detection.
-		/// MUST be called after CreateBody + CommitAddBodies for bodies to actually collide.
-		/// Without this, bodies exist in the body array but the broadphase never checks them.
+		/// Attach bodies to another one, so that they share its motion and move as one.
 		///
+		/// @param a_parentId  The body whose motion they get
 		/// @param a_bodyIds   Array of body IDs to attach
 		/// @param a_count     Number of bodies
-		void AttachBodies(const hknpBodyId* a_bodyIds, int a_count)
+		/// @param a_updateMassPropertiesMode  2 = work the mass out again unless the parent is static or keyframed
+		///
+		/// CHANGED: was (a_bodyIds, a_count), which passed the array as the parent. Creating a body already puts it in the broad
+		/// phase (CreateBody, then CommitAddBodies), so a call made for that is to be removed.
+		void AttachBodies(hknpBodyId a_parentId, const hknpBodyId* a_bodyIds, std::int32_t a_count, std::int32_t a_updateMassPropertiesMode)
 		{
 			using func_t = decltype(&hknpWorld::AttachBodies);
 			static REL::Relocation<func_t> func{ REL::RelocationID(609545, 2255686) };  // VR: checked
-			return func(this, a_bodyIds, a_count);
+			return func(this, a_parentId, a_bodyIds, a_count, a_updateMassPropertiesMode);
 		}
 
 		// =====================================================================
@@ -981,23 +983,20 @@ namespace RE
 
 		/// Get the material library pointer.
 		/// The material array base is at *(matLib + 0x28).
-		void* GetMaterialLibrary() const
-		{
-			return *reinterpret_cast<void* const*>(
-				reinterpret_cast<std::uintptr_t>(this) + 0x5C8);
-		}
+		// RETYPED: was void*. hknpMaterial.h has the library and the material, so offsets read by hand have names now.
+		hknpMaterialLibrary* GetMaterialLibrary() const { return materialLibrary; }
 
 		/// Get a raw pointer to a material by ID.
 		/// Returns pointer to an 0x50-byte hknpMaterial struct.
 		/// No bounds checking — caller must ensure materialId is valid.
-		void* GetMaterial(std::uint16_t a_materialId) const
+		hknpMaterial* GetMaterial(std::uint16_t a_materialId) const
 		{
 			auto* matLib = GetMaterialLibrary();
 			if (!matLib)
 				return nullptr;
 			auto arrayBase = *reinterpret_cast<std::uintptr_t*>(
 				reinterpret_cast<std::uintptr_t>(matLib) + 0x28);
-			return reinterpret_cast<void*>(arrayBase + a_materialId * 0x50);
+			return reinterpret_cast<hknpMaterial*>(arrayBase + a_materialId * 0x50);
 		}
 
 		/// Get the material count (number of allocated material slots).

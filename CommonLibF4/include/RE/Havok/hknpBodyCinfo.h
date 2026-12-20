@@ -25,7 +25,7 @@
 //   RE::hknpBodyCinfo cinfo;
 //   cinfo.shape = myShape;
 //   cinfo.motionId = { world->AllocateMotion() };
-//   cinfo.motionPropertiesId = { 2 };  // KEYFRAMED for VR tracking
+//   cinfo.qualityId = 0xFF;  // the default of its kind; the motion's creation info has the motion properties
 //   cinfo.position = { x * kHavokScale, y * kHavokScale, z * kHavokScale, 0 };
 //   cinfo.userData = 0;  // MUST be 0 or valid pointer!
 //   auto bodyId = world->CreateBody(cinfo);
@@ -90,7 +90,7 @@ namespace RE
 	public:
 		/// Default constructor — sets safe defaults.
 		/// After construction: shape=nullptr, bodyId=auto, motionId=auto,
-		/// motionPropertiesId=DYNAMIC, identity orientation, zero position.
+		/// the default quality, identity orientation, zero position.
 		hknpBodyCinfo()
 		{
 			typedef hknpBodyCinfo*         func_t(hknpBodyCinfo*);
@@ -102,21 +102,24 @@ namespace RE
 		// and initFromCinfo (VR 0x1415616f0) which reads shape from offset 0x00.
 
 		// members
-		const hknpShape*              shape;                       // 00 — collision shape (raw pointer, NOT ref-counted here)
-		hknpBodyId                    bodyId;                      // 08 — 0x7FFFFFFF = auto-assign (default)
-		hknpMotionId                  motionId;                    // 0C — motion slot index (MUST set for non-static bodies)
-		hknpMotionPropertiesId_Handle motionPropertiesId;          // 10 — {0}=STATIC, {1}=DYNAMIC, {2}=KEYFRAMED, 0xFF=default→DYNAMIC
-		hknpMaterialId                materialId;                  // 12 — physics material (friction/restitution)
-		std::uint32_t                 collisionFilterInfo;         // 14 — collision layer bits
-		hknpCollisionFlags            flags;                       // 18 — the body's own flags; the low four bits are the engine's
-		float                         collisionLookAheadDistance;  // 1C — CCD look-ahead distance
-		const char*                   name;                        // 20 — debug name string (can be nullptr)
-		std::uintptr_t                userData;                    // 28 — user data (SET TO 0 for custom bodies!)
-		hkVector4f                    position;                    // 30 — world-space position (Havok coordinates)
-		hkVector4f                    orientation;                 // 40 — quaternion {x,y,z,w}, identity = {0,0,0,1}
-		std::uint8_t                  qualityId;                   // 50 — solver quality preset
-		std::uint8_t                  pad51[7];                    // 51
-		std::uint64_t                 reserved58;                  // 58 — ref-counted by ctor/dtor, don't touch
+		const hknpShape* shape;     // 00 — collision shape (raw pointer, NOT ref-counted here)
+		hknpBodyId       bodyId;    // 08 — 0x7FFFFFFF = auto-assign (default)
+		hknpMotionId     motionId;  // 0C — motion slot index (MUST set for non-static bodies)
+		// RENAMED: was motionPropertiesId. To make a body keyframed, set the preset in its motion's creation info (hknpMotionCinfo) or call
+		// hknpBSWorld::SetBodyKeyframed. MOVED: qualityId was the name of the byte at 0x50, which is spuFlags.
+		std::uint8_t       qualityId;                   // 10 — an index into the world's quality library, 0xFF = 0 for a static body, 3 for another
+		hknpMaterialId     materialId;                  // 12 — physics material (friction/restitution)
+		std::uint32_t      collisionFilterInfo;         // 14 — collision layer bits
+		hknpCollisionFlags flags;                       // 18 — the body's own flags; the low four bits are the engine's
+		float              collisionLookAheadDistance;  // 1C — CCD look-ahead distance
+		const char*        name;                        // 20 — debug name string (can be nullptr)
+		std::uintptr_t     userData;                    // 28 — user data (SET TO 0 for custom bodies!)
+		hkVector4f         position;                    // 30 — world-space position (Havok coordinates)
+		hkVector4f         orientation;                 // 40 — quaternion {x,y,z,w}, identity = {0,0,0,1}
+		std::uint8_t       spuFlags;                    // 50
+		std::uint8_t       pad51[7];                    // 51
+		// RENAMED: was reserved58.
+		std::uint64_t localFrame;  // 58 — a counted hkLocalFrame*, don't touch
 	};
 	static_assert(sizeof(hknpBodyCinfo) == 0x60);
 }
