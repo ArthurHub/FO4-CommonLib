@@ -174,7 +174,7 @@ namespace RE
 		{
 			// the engine's is a member function that never reads its object
 			using func_t = hknpConvexPolytopeShape* (*)(bhkCharacterControllerShapeManager*, const NiPoint3A&, const NiPoint3A&, float, float, bool);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1093988, 2278281) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1093988, 2278281) };  // VR: tested
 			return func(nullptr, a_upper, a_lower, a_radius, a_step, a_inset);
 		}
 	};

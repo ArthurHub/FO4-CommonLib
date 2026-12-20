@@ -20,7 +20,7 @@ namespace RE
 		 */
 		[[nodiscard]] static hknpStaticCompoundShape* Create(const hknpCompoundShapeCinfo& a_cinfo)
 		{
-			return detail::CreateCompoundShape<hknpStaticCompoundShape>(a_cinfo, REL::RelocationID(184740, 2280860));  // VR: checked
+			return detail::CreateCompoundShape<hknpStaticCompoundShape>(a_cinfo, REL::RelocationID(184740, 2280860));  // VR: tested
 		}
 
 		// members

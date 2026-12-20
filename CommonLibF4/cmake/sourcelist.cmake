@@ -269,6 +269,8 @@ set(SOURCES
 	include/RE/Bethesda/bhkPhysicsSystem.h
 	include/RE/Bethesda/bhkPickData.h
 	include/RE/Fallout.h
+	include/RE/Havok/hclTriangleBuffer.h
+	include/RE/Havok/hclVectorBuffer.h
 	include/RE/Havok/hkAabb.h
 	include/RE/Havok/hkArray.h
 	include/RE/Havok/hkBaseObject.h
@@ -279,20 +281,30 @@ set(SOURCES
 	include/RE/Havok/hkCriticalSection.h
 	include/RE/Havok/hkFreeListArray.h
 	include/RE/Havok/hkHandle.h
+	include/RE/Havok/hkHardwareInfo.h
+	include/RE/Havok/hkIArchive.h
 	include/RE/Havok/hkLifoAllocator.h
 	include/RE/Havok/hkMap.h
 	include/RE/Havok/hkMatrix3.h
 	include/RE/Havok/hkMemoryAllocator.h
 	include/RE/Havok/hkMemoryRouter.h
 	include/RE/Havok/hkMemorySystem.h
+	include/RE/Havok/hkMonitorStream.h
+	include/RE/Havok/hkOArchive.h
+	include/RE/Havok/hkProcess.h
 	include/RE/Havok/hkRefPtr.h
 	include/RE/Havok/hkReferencedObject.h
 	include/RE/Havok/hkRelArray.h
 	include/RE/Havok/hkSignal.h
 	include/RE/Havok/hkSimdFloat.h
+	include/RE/Havok/hkStopwatch.h
+	include/RE/Havok/hkStreamReader.h
+	include/RE/Havok/hkStreamWriter.h
 	include/RE/Havok/hkStridedVertices.h
 	include/RE/Havok/hkStringPtr.h
 	include/RE/Havok/hkVector4.h
+	include/RE/Havok/hkVisualDebugger.h
+	include/RE/Havok/hkVtableClassRegistry.h
 	include/RE/Havok/hkcdVertex.h
 	include/RE/Havok/hknpAabbQuery.h
 	include/RE/Havok/hknpActionManager.h
@@ -317,15 +329,20 @@ set(SOURCES
 	include/RE/Havok/hknpCompositeShape.h
 	include/RE/Havok/hknpCompoundShape.h
 	include/RE/Havok/hknpConstraintCinfo.h
+	include/RE/Havok/hknpConstraintId.h
+	include/RE/Havok/hknpConstraintManager.h
 	include/RE/Havok/hknpContactEvent.h
 	include/RE/Havok/hknpConvexPolytopeShape.h
 	include/RE/Havok/hknpConvexShape.h
 	include/RE/Havok/hknpDynamicCompoundShape.h
+	include/RE/Havok/hknpEvents.h
 	include/RE/Havok/hknpMaterial.h
 	include/RE/Havok/hknpMaterialId.h
 	include/RE/Havok/hknpMotion.h
+	include/RE/Havok/hknpMotionCinfo.h
 	include/RE/Havok/hknpMotionManager.h
 	include/RE/Havok/hknpMotionProperties.h
+	include/RE/Havok/hknpPhysicsSystem.h
 	include/RE/Havok/hknpRayCastQuery.h
 	include/RE/Havok/hknpScaledConvexShape.h
 	include/RE/Havok/hknpShape.h
@@ -340,6 +357,7 @@ set(SOURCES
 	include/RE/Havok/hknpUniqueBodyIdHitCollector.h
 	include/RE/Havok/hknpWorld.h
 	include/RE/Havok/hknpWorldCinfo.h
+	include/RE/Havok/hknpWorldSignals.h
 	include/RE/NetImmerse/NiAVObject.h
 	include/RE/NetImmerse/NiAlphaProperty.h
 	include/RE/NetImmerse/NiBinaryStream.h

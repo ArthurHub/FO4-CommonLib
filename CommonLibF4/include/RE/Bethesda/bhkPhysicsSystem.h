@@ -44,18 +44,31 @@
 //       // This body is part of this physics system
 //   }
 
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkMemoryAllocator.h"
+#include "RE/Havok/hkMemoryRouter.h"
+#include "RE/Havok/hkRefPtr.h"
+#include "RE/Havok/hkStringPtr.h"
 #include "RE/Havok/hknpBodyId.h"
+#include "RE/NetImmerse/NiRefObject.h"
 
 namespace RE
 {
 	class bhkWorld;
 	class hkTransformf;
+	class hknpPhysicsSystem;
 	class hknpWorld;
+	class NiCloningProcess;
+	struct hknpBodyCinfo;
+	struct hknpMotionCinfo;
+	struct hknpMotionProperties;
 
 	/// Internal instance data created when a bhkPhysicsSystem is added to a world.
 	/// Lives at bhkPhysicsSystem+0x18 when active.
 	///
-	/// This is a ref-counted object with body ID tracking.
+	/// This is a ref-counted object with body ID tracking: the first fields of a hknpPhysicsSystem,
+	/// which bhkPhysicsSystem::GetInstance gives.
 	struct hknpPhysicsSystemInstance
 	{
 	public:
@@ -102,6 +115,16 @@ namespace RE
 	struct hknpPhysicsSystemData
 	{
 	public:
+		/// Makes an empty one from Havok's heap, with the calling thread's hkMemoryRouter and one reference, which
+		/// is the caller's (RemoveReference of hkReferencedObject gives it back).
+		[[nodiscard]] static hknpPhysicsSystemData* Create()
+		{
+			using func_t = hknpPhysicsSystemData* (*)(void*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(265717, 2189410) };  // VR: tested
+			void*                          memory = hkMemoryRouter::GetInstance().heap->BlockAlloc(0x78);
+			return memory ? func(memory) : nullptr;
+		}
+
 		void*         vtable;  // 00
 		std::uint64_t pad08;   // 08
 
@@ -109,7 +132,11 @@ namespace RE
 		/// Used by GetMaterialCinfo to look up physics materials by index.
 		void* materialCinfos;  // 10
 
-		std::uint8_t pad18[0x38];  // 18
+		std::int32_t                  materialCount;             // 18
+		std::uint32_t                 materialCapacityAndFlags;  // 1C
+		hkArray<hknpMotionProperties> motionProperties;          // 20
+		hkArray<hknpMotionCinfo>      motionCinfos;              // 30
+		hkArray<hknpBodyCinfo>        bodyCinfos;                // 40
 
 		/// Constraint descriptor array (stride 0x18).
 		/// Each entry has a constraintData pointer and two body indices.
@@ -119,8 +146,11 @@ namespace RE
 		std::int32_t constraintCount;  // 58
 
 		std::uint32_t pad5C;  // 5C
+
+		hkArray<hkRefPtr<const hkReferencedObject>> referencedObjects;  // 60
+		hkStringPtr                                 name;               // 70
 	};
-	// Note: full size not confirmed — don't add static_assert
+	static_assert(sizeof(hknpPhysicsSystemData) == 0x78);
 
 	/// bhkPhysicsSystem — Bethesda wrapper that groups physics bodies and constraints.
 	///
@@ -156,9 +186,67 @@ namespace RE
 
 		std::uint8_t pad21[7];  // 21
 
+		F4_HEAP_REDEFINE_NEW(bhkPhysicsSystem);
+
 		// =====================================================================
 		// Methods
 		// =====================================================================
+
+		/// A system without an instance. It takes a reference on the data and has none on itself yet: put it in a
+		/// NiPointer. Make it with new.
+		explicit bhkPhysicsSystem(hknpPhysicsSystemData& a_data)
+		{
+			using func_t = bhkPhysicsSystem* (*)(bhkPhysicsSystem*, hknpPhysicsSystemData&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1338184, 2278008) };  // VR: tested
+			func(this, a_data);
+		}
+
+		// what NiPointer needs: the class is counted as a NiRefObject
+		std::uint32_t IncRefCount() { return reinterpret_cast<NiRefObject*>(this)->IncRefCount(); }
+		std::uint32_t DecRefCount() { return reinterpret_cast<NiRefObject*>(this)->DecRefCount(); }
+
+		/// The instance with its own type, or nullptr.
+		[[nodiscard]] hknpPhysicsSystem* GetInstance() const { return reinterpret_cast<hknpPhysicsSystem*>(instance); }
+
+		/// Fill a clone: a_destination shares this system's data, or gets a scaled copy of it when the clone has another
+		/// scale.
+		void CopyMembers(bhkPhysicsSystem* a_destination, NiCloningProcess& a_cloning)
+		{
+			using func_t = decltype(&bhkPhysicsSystem::CopyMembers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(301764, 2278007) };  // VR: tested
+			func(this, a_destination, a_cloning);
+		}
+
+		/// Make a system of its own from some of this one's bodies, by their indices. nullptr for no indices.
+		[[nodiscard]] bhkPhysicsSystem* CreateUniqueSystem(const BSScrapArray<std::uint32_t>& a_bodyIndices)  // 28
+		{
+			using func_t = bhkPhysicsSystem* (*)(bhkPhysicsSystem*, const BSScrapArray<std::uint32_t>&);
+			return CallVirtual<func_t>(0x28, a_bodyIndices);
+		}
+
+		/// Take some of the instance's bodies out of the simulation, with the constraints between them.
+		bool RemoveSubSystemFromWorld(const hkArrayBase<hknpBodyId>& a_bodyIds)  // 29
+		{
+			using func_t = bool (*)(bhkPhysicsSystem*, const hkArrayBase<hknpBodyId>&);
+			return CallVirtual<func_t>(0x29, a_bodyIds);
+		}
+
+		/// How many bodies the data describes. 0 without data.
+		[[nodiscard]] std::uint32_t GetNumBodies() const
+		{
+			using func_t = std::uint32_t (*)(const bhkPhysicsSystem*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(312579, 2278026) };  // VR: tested
+			return data ? func(this) : 0;
+		}
+
+		/// Take the instance's bodies out of the simulation. AddToWorld puts them back.
+		/// @return False when there is no instance
+		bool RemoveFromWorld()
+		{
+			using func_t = bool (*)(bhkPhysicsSystem*);
+			static REL::Relocation<func_t> func{ REL::VariantID(1563419, 2278020, 0x1E0C5E0) };  // VR: tested
+			return func(this);
+		}
 
 		/// Create a runtime instance of this physics system in the given world.
 		/// Allocates bodies and constraints from the serialized data template.
@@ -172,7 +260,7 @@ namespace RE
 		bool CreateInstance(bhkWorld& a_world, hkTransformf& a_transform)
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*, bhkWorld&, hkTransformf&);
-			static REL::Relocation<func_t> func{ REL::ID(1245299) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1245299, 2278009) };  // VR: checked
 			return func(this, a_world, a_transform);
 		}
 
@@ -185,7 +273,7 @@ namespace RE
 		bool HasInstanceInWorld(bhkWorld& a_world)
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*, bhkWorld&);
-			static REL::Relocation<func_t> func{ REL::ID(792872) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(792872, 2278011) };  // VR: checked
 			return func(this, a_world);
 		}
 
@@ -199,7 +287,7 @@ namespace RE
 		void GetBodyId(hknpBodyId* a_outBodyId, std::int32_t a_index)
 		{
 			using func_t = void (*)(bhkPhysicsSystem*, hknpBodyId*, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::ID(526734) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(526734, 2278013) };  // VR: checked
 			func(this, a_outBodyId, a_index);
 		}
 
@@ -213,7 +301,7 @@ namespace RE
 		bool ContainsBodyId(hknpBodyId a_bodyId)
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*, hknpBodyId);
-			static REL::Relocation<func_t> func{ REL::ID(260599) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(260599, 2278014) };  // VR: checked
 			return func(this, a_bodyId);
 		}
 
@@ -227,7 +315,7 @@ namespace RE
 		bool AddToWorld()
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(512878, 2278019) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(512878, 2278019) };  // VR: checked
 			return func(this);
 		}
 
@@ -241,21 +329,30 @@ namespace RE
 		bool ChangeWorld(bhkWorld& a_newWorld, hkTransformf& a_transform)
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*, bhkWorld&, hkTransformf&);
-			static REL::Relocation<func_t> func{ REL::ID(153808) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(153808, 2278021) };  // VR: checked
 			return func(this, a_newWorld, a_transform);
 		}
 
 		/// Get the material creation info for a body at the given index.
-		/// Returns a pointer into the data's material array (stride 0x50).
+		/// Returns a pointer into the data's material array (stride 0x50). There has to be data.
 		///
 		/// @param a_index  Material index
 		/// @return Pointer to material cinfo data
 		void* GetMaterialCinfo(std::int32_t a_index)
 		{
 			using func_t = void* (*)(bhkPhysicsSystem*, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::ID(139822) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(139822, 2278024) };  // VR: checked
 			return func(this, a_index);
 		}
+
+	private:
+		/// The class's own virtual functions come after NiObject's, which has two more on VR.
+		template <class F, class... Args>
+		decltype(auto) CallVirtual(std::size_t a_flatIndex, Args&&... a_args)
+		{
+			const auto* table = static_cast<const std::uintptr_t*>(vtable);
+			return reinterpret_cast<F>(table[REL::Module::IsVR() ? a_flatIndex + 2 : a_flatIndex])(this, std::forward<Args>(a_args)...);
+		}
 	};
-	// Note: total size not fully confirmed — pad fields may extend further
+	static_assert(sizeof(bhkPhysicsSystem) == 0x28);
 }

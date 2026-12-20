@@ -166,6 +166,16 @@ namespace RE
 			return func(this, a_bodyId, a_filterInfo, a_cacheBehavior);
 		}
 
+		/// Gives the body's motion infinite mass: it keeps the velocity it has, and nothing but a velocity moves it. Set the
+		/// velocity to 0 for a body that has to stay. hknpWorld::SetBodyMass undoes it.
+		/// @param a_cacheBehavior  The game's code doesn't read it
+		void SetBodyKeyframed(hknpBodyId a_bodyId, RebuildCachesMode a_cacheBehavior = RebuildCachesMode::kRebuild)
+		{
+			using func_t = decltype(&hknpBSWorld::SetBodyKeyframed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(527037, 2277684) };  // VR: tested
+			return func(this, a_bodyId, a_cacheBehavior);
+		}
+
 		void SetBodyLinearVelocity(hknpBodyId a_bodyId, const hkVector4f& a_linearVelocity)
 		{
 			using func_t = decltype(&hknpBSWorld::SetBodyLinearVelocity);

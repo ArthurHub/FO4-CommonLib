@@ -51,7 +51,7 @@ namespace RE
 		/// The new shape holds one reference: release it with RemoveReference.
 		[[nodiscard]] static hknpDynamicCompoundShape* Create(const hknpCompoundShapeCinfo& a_cinfo)
 		{
-			return detail::CreateCompoundShape<hknpDynamicCompoundShape>(a_cinfo, REL::RelocationID(1316944, 2257246));  // VR: checked
+			return detail::CreateCompoundShape<hknpDynamicCompoundShape>(a_cinfo, REL::RelocationID(1316944, 2257246));  // VR: tested
 		}
 
 		/// Replaces the instances named by a_ids with the records in a_instances. Havok's updateInstances.
@@ -61,7 +61,7 @@ namespace RE
 		void UpdateInstances(const hknpShapeInstanceId* a_ids, std::int32_t a_count, const hknpShapeInstance* a_instances)
 		{
 			using func_t = void (*)(hknpDynamicCompoundShape*, const hknpShapeInstanceId*, std::int32_t, const hknpShapeInstance*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1248513, 2257252) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1248513, 2257252) };  // VR: tested
 			func(this, a_ids, a_count, a_instances);
 		}
 

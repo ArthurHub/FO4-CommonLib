@@ -103,6 +103,7 @@ namespace RE
 	class bhkTrapListener;
 	class hclBSWorld;
 	class hkbnpPhysicsInterface;
+	class hknpPhysicsSystem;
 	class hknpWorld;
 	class hkTaskGraph;
 	class hkTaskQueue;
@@ -332,6 +333,23 @@ namespace RE
 			using func_t = decltype(&bhkWorld::IsActive);
 			static REL::Relocation<func_t> func{ REL::RelocationID(848114, 2277729) };  // VR: tested
 			return func(a_object, a_recurse, a_force);
+		}
+
+		/// Put a system's bodies into the simulation, in the way this world is set to. It takes the world's write lock.
+		/// @param a_startActive  Otherwise the bodies sleep until something wakes them
+		void AddPhysicsSystem(hknpPhysicsSystem& a_system, bool a_startActive)
+		{
+			using func_t = decltype(&bhkWorld::AddPhysicsSystem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(82382, 2277752) };  // VR: tested
+			return func(this, a_system, a_startActive);
+		}
+
+		/// Take a system's bodies out of the simulation. They still exist. It takes the world's write lock.
+		void RemovePhysicsSystem(hknpPhysicsSystem& a_system)
+		{
+			using func_t = decltype(&bhkWorld::RemovePhysicsSystem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1039226, 2277753) };  // VR: tested
+			return func(this, a_system);
 		}
 
 		/// Whether a body is in the simulation, or waits to be.

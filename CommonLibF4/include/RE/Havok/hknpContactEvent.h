@@ -19,13 +19,8 @@
 //   - *worldPtrHolder: dereference to get hknpWorld*
 //   - contactSignalData: pointer to hknpContactSignalData below
 //
-// SUBSCRIBE PATTERN:
-//   void* signal = hknpWorld->GetEventSignal(3);  // REL::ID(1029853)
-//   // Use extended subscribe at VR 0x1403b9e50 (no REL::ID):
-//   struct { void* fn; uint64_t ctx; } info = { &Callback, 0 };
-//   subscribeExt(signal, userData, &info);
-//
-// No explicit unsubscribe needed — hknpWorld destructor cleans up all slots.
+// That is a slot with an object. hknpEvents.h has the same event as hknpContactImpulseEvent, with the types of a plain
+// function: hknpWorld::GetEventSignal(hknpEventType::kContactImpulse)->Subscribe(&OnContact), and Unsubscribe.
 
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpBodyId.h"
@@ -70,12 +65,11 @@ namespace RE
 		// When 1, use contactIndex to index into the manifold's per-point data.
 		std::uint8_t manifoldType;  // 19
 
-		// +0x1A: Padding
+		// +0x1A: +0x20 is the contact's status, a hknpContactImpulseEvent::Status; the rest is padding
 		std::uint8_t pad1A[0x16];  // 1A
 
-		// +0x30: Array of separating velocities (one float per contact point).
-		// Positive = bodies separating. Negative = bodies approaching.
-		// For simple contacts, just read separatingVelocities[0].
+		// +0x30: The solver's impulses, one per contact point: not velocities, whatever the name says.
+		// FOCollisionListener adds up the positive ones. They are 0 when the contact ends.
 		// The number of valid entries depends on the manifold's contact count.
 		float separatingVelocities[4];  // 30 (4 entries covers typical max contacts)
 	};

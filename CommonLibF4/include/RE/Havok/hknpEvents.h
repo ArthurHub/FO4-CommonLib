@@ -1,0 +1,139 @@
+#pragma once
+
+#include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkSignal.h"
+#include "RE/Havok/hkVector4.h"
+#include "RE/Havok/hknpBodyId.h"
+
+namespace RE
+{
+	class hknpWorld;
+
+	/**
+	 * The second argument of an event signal's function. Cast it to the type that goes with the event's type.
+	 */
+	struct hknpEvent
+	{
+	public:
+		// members
+		std::uint16_t size;         // 00 - in bytes, a multiple of 16
+		std::uint8_t  filterBits;   // 02
+		std::uint8_t  primaryType;  // 03
+		std::uint16_t eventType;    // 04 - a hknpEventType::Enum
+	};
+	static_assert(sizeof(hknpEvent) == 0x6);
+
+	/**
+	 * The first argument of an event signal's function.
+	 */
+	struct hknpEventHandlerInput
+	{
+	public:
+		// members
+		hknpWorld*    world;      // 00
+		void*         unk08;      // 08
+		void*         unk10;      // 10
+		void*         unk18;      // 18
+		std::uint32_t bodyIndex;  // 20 - for a body's signal: which of the event's bodies that is, 0 or 1
+	};
+	static_assert(sizeof(hknpEventHandlerInput) == 0x28);
+
+	/**
+	 * What hknpWorld::GetEventSignal gives.
+	 */
+	using hknpEventSignal = hkSignal2<const hknpEventHandlerInput&, const hknpEvent&>;
+
+	/**
+	 * Two bodies got a contact manifold, or lost it. They may still be apart, by the look-ahead distance. Only raised for
+	 * bodies with kRaiseManifoldStatusEvents.
+	 */
+	struct hknpManifoldStatusEvent :
+		public hknpEvent  // 00
+	{
+	public:
+		enum class Status : std::uint8_t
+		{
+			kCreated = 0,
+			kDestroyed = 1
+		};
+
+		// members
+		hknpBodyId    bodyIds[2];     // 08
+		std::uint32_t shapeKeys[2];   // 10
+		Status        status;         // 18
+		void*         manifoldCache;  // 20 - nullptr when it is destroyed
+		std::uint64_t pad28;          // 28
+	};
+	static_assert(sizeof(hknpManifoldStatusEvent) == 0x30);
+
+	/**
+	 * The contact points of two bodies in this step, before the solver. Only raised for bodies with
+	 * kRaiseManifoldProcessedEvents.
+	 */
+	struct hknpManifoldProcessedEvent :
+		public hknpEvent  // 00
+	{
+	public:
+		// members
+		hknpBodyId    bodyIds[2];     // 08
+		std::uint32_t shapeKeys[2];   // 10
+		std::uint8_t  unk18;          // 18
+		std::uint8_t  unk19;          // 19
+		void*         manifoldCache;  // 20
+		std::uint64_t pad28;          // 28
+		std::int32_t  numPoints;      // 30 - up to 4
+		float         unk34;          // 34
+		hkVector4f    normal;         // 40
+		hkVector4f    unk50;          // 50
+		float         distances[4];   // 60 - per point, negative when the bodies overlap
+		hkVector4f    positions[4];   // 70 - in Havok's units
+	};
+	static_assert(sizeof(hknpManifoldProcessedEvent) == 0xB0);
+
+	/**
+	 * The solver pushed two bodies apart. Only raised for bodies with kRaiseContactImpulseEvents. A keyframed body has it
+	 * too: it is the game's own FOCollisionListener that ignores those.
+	 */
+	struct hknpContactImpulseEvent :
+		public hknpEvent  // 00
+	{
+	public:
+		enum class Status : std::uint8_t
+		{
+			kStarted = 1,
+			kFinished = 2,   // without impulses; not raised unless the contact asks for it
+			kContinued = 3,  // not raised unless the contact asks for it
+			kNoCache = 4     // the contact has no cache, so nothing is known of the step before
+		};
+
+		// members
+		hknpBodyId    bodyIds[2];          // 08
+		void*         manifoldCache;       // 10 - nullptr when it is gone
+		std::uint8_t  manifoldIndex;       // 18 - in the cache, for solver type 1
+		std::uint8_t  contactSolverType;   // 19 - the world's hknpContactSolverType::Enum
+		std::uint8_t  pad1A[6];            // 1A
+		Status        status;              // 20
+		float         unk24;               // 24
+		std::uint64_t pad28;               // 28
+		float         contactImpulses[4];  // 30 - per contact point
+	};
+	static_assert(sizeof(hknpContactImpulseEvent) == 0x40);
+
+	/**
+	 * An impulse was cut to what the bodies allow. Only raised for bodies with kEnableImpulseClipping.
+	 */
+	struct hknpContactImpulseClippedEvent :
+		public hknpEvent  // 00
+	{
+	public:
+		// members
+		hknpBodyId    bodyIds[2];         // 08
+		void*         manifoldCache;      // 10
+		std::uint8_t  manifoldIndex;      // 18
+		std::uint8_t  contactSolverType;  // 19
+		std::uint8_t  pad1A[6];           // 1A
+		float         unk20;              // 20
+		std::uint32_t pad24[3];           // 24
+	};
+	static_assert(sizeof(hknpContactImpulseClippedEvent) == 0x30);
+}

@@ -63,6 +63,8 @@
 #include "RE/Havok/hknpBodyManager.h"
 #include "RE/Havok/hknpCollisionResult.h"
 #include "RE/Havok/hknpConstraintCinfo.h"
+#include "RE/Havok/hknpConstraintManager.h"
+#include "RE/Havok/hknpEvents.h"
 #include "RE/Havok/hknpMaterialId.h"
 #include "RE/Havok/hknpMotion.h"
 #include "RE/Havok/hknpMotionManager.h"
@@ -71,6 +73,7 @@
 #include "RE/Havok/hknpSolverInfo.h"
 #include "RE/Havok/hknpThreadSafetyCheck.h"
 #include "RE/Havok/hknpWorldCinfo.h"
+#include "RE/Havok/hknpWorldSignals.h"
 
 namespace RE
 {
@@ -115,15 +118,19 @@ namespace RE
 
 	/// hknpEventType — event type enum for the world's event dispatcher.
 	///
-	/// Subscribe to events via hknpWorld::GetEventSignal(eventType).
-	/// Contact events (kContact = 3) are the most commonly used — they fire
+	/// Subscribe to events via hknpWorld::GetEventSignal(eventType). hknpEvents.h has what each event holds.
+	/// Contact impulses (kContactImpulse = 3) are the most commonly used — they fire
 	/// when bodies collide and are used by FOCollisionListener for gameplay.
 	struct hknpEventType
 	{
 	public:
 		enum Enum
 		{
-			kContact = 3,                             ///< Contact/collision events (FOCollisionListener uses this)
+			kManifoldStatus = 1,                      ///< hknpManifoldStatusEvent
+			kManifoldProcessed = 2,                   ///< hknpManifoldProcessedEvent
+			kContactImpulse = 3,                      ///< hknpContactImpulseEvent (FOCollisionListener uses this)
+			kContact = kContactImpulse,               ///< The same by its older name
+			kContactImpulseClipped = 4,               ///< hknpContactImpulseClippedEvent
 			kIslandActivation = 0xB,                  ///< Simulation island activated/deactivated
 			kBroadPhaseExit = 0xC,                    ///< Body left the broadphase region
 			kBreakableConstraintForceExceeded = 0x16  ///< Breakable constraint exceeded its force threshold
@@ -349,7 +356,7 @@ namespace RE
 			// Construct default motion creation info (0x70 bytes)
 			alignas(16) std::uint8_t                  motionCinfo[0x70];
 			typedef void*                             motionCinfoCtor_t(void*);
-			static REL::Relocation<motionCinfoCtor_t> motionCinfoCtor{ REL::RelocationID(1248706, 2258369) };  // VR: checked
+			static REL::Relocation<motionCinfoCtor_t> motionCinfoCtor{ REL::RelocationID(1248706, 2258369) };  // VR: tested
 			motionCinfoCtor(motionCinfo);
 
 			// Allocate and initialize motion from the world's motion manager
@@ -837,30 +844,31 @@ namespace RE
 		// =====================================================================
 		// Events
 		//
-		// Subscribe to physics events via signals. The event dispatcher lives at
-		// world+0x648. Use hkSignal2::subscribe to register callbacks:
-		//   - GlobalSlot: REL::ID(277607)
-		//   - MemberSlot: REL::ID(427291)
+		// Subscribe to physics events via signals, with the world's write lock:
+		//   world->GetEventSignal(hknpEventType::kContactImpulse)->Subscribe(&OnContact);
+		//   void OnContact(const hknpEventHandlerInput& a_input, const hknpEvent& a_event);
+		// The function runs on the physics' threads: don't lock the world or change bodies in it.
 		//
-		// Contact modifier flag: 0x20000 — set via hknpModifierManager::addModifier
-		// REL::ID(1455691) to enable contact callbacks for specific bodies.
+		// An event is raised only when one of the bodies has its flag (EnableBodyFlags): see hknpEvents.h.
+		//
+		// Don't keep the signal: it moves when another one is asked for. Ask again to unsubscribe.
 		// =====================================================================
 
 		/// Get the event signal for a given event type (world-wide).
 		/// @param a_eventType  One of hknpEventType::Enum values
-		/// @return Signal pointer to subscribe to (use hkSignal2::subscribe)
-		void* GetEventSignal(hknpEventType::Enum a_eventType)
+		/// @return Signal pointer to subscribe to
+		hknpEventSignal* GetEventSignal(hknpEventType::Enum a_eventType)
 		{
-			typedef void*                  func_t(hknpWorld*, std::int16_t);
+			typedef hknpEventSignal*       func_t(hknpWorld*, std::int16_t);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1029853, 2255707) };  // VR: checked
 			return func(this, static_cast<std::int16_t>(a_eventType));
 		}
 
 		/// Get the event signal for a specific body (per-body filtering).
-		/// Only fires for events involving the specified body.
-		void* GetEventSignalForBody(hknpEventType::Enum a_eventType, hknpBodyId a_bodyId)
+		/// Only fires for events involving the specified body. The world drops its slots when the body is destroyed.
+		hknpEventSignal* GetEventSignalForBody(hknpEventType::Enum a_eventType, hknpBodyId a_bodyId)
 		{
-			typedef void*                  func_t(hknpWorld*, std::int32_t, std::uint32_t);
+			typedef hknpEventSignal*       func_t(hknpWorld*, std::int32_t, std::uint32_t);
 			static REL::Relocation<func_t> func{ REL::RelocationID(497909, 2255708) };  // VR: checked
 			return func(this, static_cast<std::int32_t>(a_eventType), a_bodyId.value);
 		}
@@ -1060,7 +1068,7 @@ namespace RE
 		// The pointers the world holds a reference on are plain here, since its own destructor releases them.
 		hknpBodyManager                                                 bodyManager;                       // 010
 		hknpMotionManager                                               motionManager;                     // 0D8
-		std::byte                                                       constraintManager[0x30];           // 120 - a hknpConstraintManager
+		hknpConstraintManager                                           constraintManager;                 // 120
 		hknpModifierManager*                                            modifierManager;                   // 150
 		hkBlockStreamAllocator*                                         persistentStreamAllocator;         // 158 - counted
 		hkBlockStreamAllocator*                                         stepLocalStreamAllocator;          // 160
@@ -1084,7 +1092,7 @@ namespace RE
 		hkBool                                                          deactivationEnabled;               // 498
 		hknpDeactivationManager*                                        deactivationManager;               // 4A0
 		hkBool                                                          deleteCachesOnDeactivation;        // 4A8
-		void*                                                           signals[0x1D];                     // 4B0 - a hknpWorldSignals
+		hknpWorldSignals                                                signals;                           // 4B0
 		hkPrimaryCommandDispatcher*                                     commandDispatcher;                 // 598
 		hkSecondaryCommandDispatcher*                                   traceDispatcher;                   // 5A0 - counted
 		std::uint64_t                                                   userData;                          // 5A8

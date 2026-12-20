@@ -248,15 +248,17 @@ Headers registered in:
 ## Key Constants
 
 - **Havok scale factor**: 69.99125 (~70.0). 1 Havok unit = ~70 Bethesda game units. Stored at DAT_143718110 (REL::ID 771023). Reciprocal ~0.01429.
-- **Contact event type**: `hknpEventType::Enum` value 3 for contact/collision events.
-- **Contact modifier flag**: 0x20000 for contact callbacks via `hknpModifierManager::addModifier` REL::ID(1455691).
-- **Signal subscribe**: `hkSignal2::subscribe<GlobalSlot>` REL::ID(277607), `<MemberSlot>` REL::ID(427291).
+- **Contact event type**: `hknpEventType::Enum` value 3 for contact impulses; a body needs `kRaiseContactImpulseEvents` (0x80).
+- **Signal subscribe**: `hkSignalN::Subscribe` and `Unsubscribe` (`hkSignal.h`), with the world's write lock. The events are in `hknpEvents.h`.
 
 ## hknpEventType::Enum Values
 
 | Value | Event |
 |---|---|
-| 3 | Contact / Collision (FOCollisionListener) |
+| 1 | Manifold created or destroyed |
+| 2 | Manifold processed: the contact points of a step |
+| 3 | Contact impulse: started, finished, continued (FOCollisionListener) |
+| 4 | Contact impulse clipped |
 | 0xB | Island activation |
 | 0xC | Broadphase exit |
 | 0x16 | Breakable constraint force exceeded |
@@ -389,8 +391,9 @@ world->ApplyBodyImpulseAt(bodyId, throwImpulse, grabPoint);
 world->SetBodyMotionProperties(bodyId, { 2 });  // KEYFRAMED — we control position
 
 // === Register contact listener ===
-void* signal = world->GetEventSignal(RE::hknpEventType::kContact);
-// subscribe callback to signal via hkSignal2::subscribe REL::ID(277607)
+world->EnableBodyFlags(handBodyId, 0x80);  // kRaiseContactImpulseEvents
+world->GetEventSignalForBody(RE::hknpEventType::kContactImpulse, handBodyId)->Subscribe(&OnContact);
+// void OnContact(const RE::hknpEventHandlerInput& a_input, const RE::hknpEvent& a_event);
 
 // === Destroy hand collider (on cell transition or shutdown) ===
 world->DestroyBodies(&handBodyId, 1);

@@ -27,7 +27,7 @@ namespace RE
 		hknpCompoundShapeCinfo(const hknpShapeInstance* a_instances, std::int32_t a_numInstances, void* a_massConfig = nullptr)
 		{
 			using func_t = hknpCompoundShapeCinfo* (*)(hknpCompoundShapeCinfo*, const hknpShapeInstance*, std::int32_t, void*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1066123, 2257225) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1066123, 2257225) };  // VR: tested
 			func(this, a_instances, a_numInstances, a_massConfig);
 		}
 

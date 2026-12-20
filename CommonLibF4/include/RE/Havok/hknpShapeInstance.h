@@ -31,7 +31,7 @@ namespace RE
 		void SetTransform(const hkTransformf& a_transform)
 		{
 			using func_t = void (*)(hknpShapeInstance*, const hkTransformf&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1387039, 2257219) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1387039, 2257219) };  // VR: tested
 			func(this, a_transform);
 		}
 
@@ -56,14 +56,14 @@ namespace RE
 		void SetShape(const hknpShape* a_shape)
 		{
 			using func_t = void (*)(hknpShapeInstance*, const hknpShape*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(868770, 2257218) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(868770, 2257218) };  // VR: tested
 			func(this, a_shape);
 		}
 
 		void SetScale(const hkVector4f& a_scale, hknpShape::ScaleMode a_mode = hknpShape::ScaleMode::kSurface)
 		{
 			using func_t = void (*)(hknpShapeInstance*, const hkVector4f&, hknpShape::ScaleMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(762205, 2257220) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(762205, 2257220) };  // VR: tested
 			func(this, a_scale, a_mode);
 		}
 
