@@ -143,6 +143,13 @@ namespace RE
 		struct ItemDestroyedEvent
 		{
 		public:
+			[[nodiscard]] static BSTEventSource<ItemDestroyedEvent>* GetEventSource()
+			{
+				using func_t = decltype(&ItemDestroyedEvent::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::RelocationID(563220, 2195286) };  // VR: tested
+				return func();
+			}
+
 			// members
 			NiPointer<TESObjectREFR> workshop;         // 00
 			NiPointer<TESObjectREFR> objectDestroyed;  // 08
@@ -152,6 +159,13 @@ namespace RE
 		struct ItemMovedEvent
 		{
 		public:
+			[[nodiscard]] static BSTEventSource<ItemMovedEvent>* GetEventSource()
+			{
+				using func_t = decltype(&ItemMovedEvent::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1426604, 2195288) };  // VR: tested
+				return func();
+			}
+
 			// members
 			NiPointer<TESObjectREFR> workshop;   // 00
 			NiPointer<TESObjectREFR> movedItem;  // 08
@@ -161,11 +175,81 @@ namespace RE
 		struct ItemPlacedEvent
 		{
 		public:
+			[[nodiscard]] static BSTEventSource<ItemPlacedEvent>* GetEventSource()
+			{
+				using func_t = decltype(&ItemPlacedEvent::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::VariantID(1067439, 2195289, 0x239D30) };  // VR: tested
+				return func();
+			}
+
 			// members
 			NiPointer<TESObjectREFR> workshop;    // 00
 			NiPointer<TESObjectREFR> placedItem;  // 08
 		};
 		static_assert(sizeof(ItemPlacedEvent) == 0x10);
+
+		struct ItemGrabbedEvent
+		{
+		public:
+			[[nodiscard]] static BSTEventSource<ItemGrabbedEvent>* GetEventSource()
+			{
+				using func_t = decltype(&ItemGrabbedEvent::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::VariantID(203989, 2195287, 0x239BF0) };  // VR: tested
+				return func();
+			}
+
+			// members
+			NiPointer<TESObjectREFR> unk00;  // 00
+			NiPointer<TESObjectREFR> unk08;  // 08
+		};
+		static_assert(sizeof(ItemGrabbedEvent) == 0x10);
+
+		struct ItemRepairedEvent
+		{
+		public:
+			[[nodiscard]] static BSTEventSource<ItemRepairedEvent>* GetEventSource()
+			{
+				using func_t = decltype(&ItemRepairedEvent::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::RelocationID(708832, 2195290) };  // VR: tested
+				return func();
+			}
+
+			// members
+			NiPointer<TESObjectREFR> unk00;  // 00
+			NiPointer<TESObjectREFR> unk08;  // 08
+		};
+		static_assert(sizeof(ItemRepairedEvent) == 0x10);
+
+		struct PowerOffEvent
+		{
+		public:
+			[[nodiscard]] static BSTEventSource<PowerOffEvent>* GetEventSource()
+			{
+				using func_t = decltype(&PowerOffEvent::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::RelocationID(853526, 2195294) };  // VR: tested
+				return func();
+			}
+
+			// members
+			NiPointer<TESObjectREFR> ref;  // 00
+		};
+		static_assert(sizeof(PowerOffEvent) == 0x8);
+
+		struct PowerOnEvent
+		{
+		public:
+			[[nodiscard]] static BSTEventSource<PowerOnEvent>* GetEventSource()
+			{
+				using func_t = decltype(&PowerOnEvent::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::RelocationID(494172, 2195295) };  // VR: tested
+				return func();
+			}
+
+			// members
+			NiPointer<TESObjectREFR> ref;    // 00
+			std::uint64_t            unk08;  // 08
+		};
+		static_assert(sizeof(PowerOnEvent) == 0x10);
 
 		class alignas(0x10) PlacementItemData
 		{
@@ -249,6 +333,13 @@ namespace RE
 		struct WorkshopModeEvent
 		{
 		public:
+			[[nodiscard]] static BSTEventSource<WorkshopModeEvent>* GetEventSource()
+			{
+				using func_t = decltype(&WorkshopModeEvent::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::VariantID(135059, 2195296, 0x23A230) };  // VR: tested
+				return func();
+			}
+
 			// members
 			NiPointer<TESObjectREFR> workshop;  // 00
 			bool                     start;     // 08
