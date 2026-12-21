@@ -164,7 +164,7 @@ namespace RE
 			void MainScreen_ClearLights()
 			{
 				using func_t = decltype(&Renderer::MainScreen_ClearLights);
-				static REL::Relocation<func_t> func{ REL::VariantID(683530, 2222533, 0xB00860) };
+				static REL::Relocation<func_t> func{ REL::VariantID(683530, 2222533, 0xB00860) };  // VR: checked
 				return func(this);
 			}
 
@@ -268,7 +268,7 @@ namespace RE
 			void Offscreen_ClearLights()
 			{
 				using func_t = decltype(&Renderer::Offscreen_ClearLights);
-				static REL::Relocation<func_t> func{ REL::VariantID(1039253, 2222545, 0xB00F30) };
+				static REL::Relocation<func_t> func{ REL::VariantID(1039253, 2222545, 0xB00F30) };  // VR: checked (the VR CSV's 1039253 is MainScreen_ClearLights)
 				return func(this);
 			}
 

@@ -369,11 +369,12 @@ namespace RE
 			return func(this, a_stage);
 		}
 
-		// The handle of the reference a quest's alias holds, by the alias's ID, an empty handle where it holds none.
+		// The handle of the reference a quest's alias holds, by the alias's ID, an empty handle where it holds none. Read
+		// under the quest's alias lock (aliasAccessLock).
 		BSPointerHandle<TESObjectREFR>* GetAliasedRef(BSPointerHandle<TESObjectREFR>* a_result, std::uint32_t a_aiAliasID)
 		{
 			using func_t = decltype(&TESQuest::GetAliasedRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(847223, 2207810) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(688914, 2207810) };  // VR: tested
 			return func(this, a_result, a_aiAliasID);
 		}
 

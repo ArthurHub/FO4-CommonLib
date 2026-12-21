@@ -1248,7 +1248,7 @@ namespace RE
 		void UpdateButtonText()
 		{
 			using func_t = decltype(&WorkshopMenu::UpdateButtonText);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1089189, 2224992) };  // VR: broken (no VR function matches it by code, callers or call graph)
+			static REL::Relocation<func_t> func{ REL::VariantID(1089189, 2224992, 0xC03210) };  // VR: checked
 			return func(this);
 		}
 

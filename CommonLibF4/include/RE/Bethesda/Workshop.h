@@ -365,7 +365,7 @@ namespace RE
 		inline void SetSelectedEditItem(ObjectRefHandle a_refr)
 		{
 			using func_t = decltype(&Workshop::SetSelectedEditItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(2562, 2195119) };  // VR: broken (no VR function matches it by code, callers or call graph)
+			static REL::Relocation<func_t> func{ REL::VariantID(2562, 2195119, 0x2170A0) };  // VR: checked
 			return func(a_refr);
 		}
 
@@ -379,7 +379,7 @@ namespace RE
 		inline void ToggleEditMode(const ContextData& a_context)
 		{
 			using func_t = decltype(&Workshop::ToggleEditMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1243386, 2195130) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1243386, 2195138) };  // VR: checked
 			return func(a_context);
 		}
 
@@ -414,7 +414,7 @@ namespace RE
 		inline void UpdateActiveEdit(const ContextData& a_context, bool a_multiselect = false)
 		{
 			using func_t = decltype(&Workshop::UpdateActiveEdit);
-			static REL::Relocation<func_t> func{ REL::VariantID(69261, 2195210, 0x21B430) };
+			static REL::Relocation<func_t> func{ REL::VariantID(69261, 2195152, 0x21B430) };  // VR: checked
 			return func(a_context, a_multiselect);
 		}
 

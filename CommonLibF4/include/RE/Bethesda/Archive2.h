@@ -277,7 +277,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode DoPrefetchAll(std::uint32_t a_priority) const override  // 0E
 		{
 			using func_t = decltype(&ReaderStream::DoPrefetchAll);
-			static REL::Relocation<func_t> func{ REL::VariantID(1518821, 2269390, 0x1BEFD10) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1518821, 2269284, 0x1BEFD10) };  // VR: checked
 			return func(this, a_priority);
 		}
 
