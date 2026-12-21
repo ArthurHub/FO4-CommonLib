@@ -19,11 +19,13 @@
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Havok/hkMap.h"
 #include "RE/Havok/hkMatrix3.h"
+#include "RE/Havok/hknpShape.h"
 #include "RE/Havok/hknpWorld.h"
 
 namespace RE
 {
 	class bhkWorld;
+	class hknpScaledConvexShape;
 
 	class hknpBSWorld :
 		public hknpWorld  // 000
@@ -206,6 +208,93 @@ namespace RE
 			return func(this, a_bodyId, a_linearVelocity, a_angularVelocity);
 		}
 
+		// The game's own impulses (hknpBSWorld::applyBody*). They hide hknpWorld's functions of the same names: each calls
+		// hknpWorld's, then also activates a body that still waits to be added to the world, which hknpWorld's alone don't.
+		void ApplyBodyLinearImpulse(hknpBodyId a_bodyId, const hkVector4f& a_impulse)
+		{
+			using func_t = decltype(&hknpBSWorld::ApplyBodyLinearImpulse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(488591, 2721630) };  // VR: tested
+			return func(this, a_bodyId, a_impulse);
+		}
+
+		void ApplyBodyAngularImpulse(hknpBodyId a_bodyId, const hkVector4f& a_impulse)
+		{
+			using func_t = decltype(&hknpBSWorld::ApplyBodyAngularImpulse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(222853, 2721631) };  // VR: tested
+			return func(this, a_bodyId, a_impulse);
+		}
+
+		void ApplyBodyImpulseAt(hknpBodyId a_bodyId, const hkVector4f& a_impulse, const hkVector4f& a_position)
+		{
+			using func_t = decltype(&hknpBSWorld::ApplyBodyImpulseAt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1539078, 2721632) };  // VR: tested
+			return func(this, a_bodyId, a_impulse, a_position);
+		}
+
+		/**
+		 * Removes a property of a body by its key, under the world's write lock.
+		 */
+		void ClearBodyProperty(hknpBodyId a_bodyId, std::uint16_t a_key)
+		{
+			using func_t = decltype(&hknpBSWorld::ClearBodyProperty);
+			static REL::Relocation<func_t> func{ REL::RelocationID(634156, 2277678) };  // VR: checked
+			return func(this, a_bodyId, a_key);
+		}
+
+		/**
+		 * Activates a body now, or once it is added when it still waits to be.
+		 */
+		void DeferActivationForPendingBody(hknpBodyId a_bodyId)
+		{
+			using func_t = decltype(&hknpBSWorld::DeferActivationForPendingBody);
+			static REL::Relocation<func_t> func{ REL::RelocationID(565322, 2277696) };  // VR: checked
+			return func(this, a_bodyId);
+		}
+
+		/**
+		 * Gives a body's scaled convex shape another scale, and its body new caches.
+		 */
+		void SetScaledConvexShapeScale(hknpBodyId a_bodyId, hknpScaledConvexShape* a_shape, const hkVector4f& a_scale, hknpShape::ScaleMode a_mode)
+		{
+			using func_t = decltype(&hknpBSWorld::SetScaledConvexShapeScale);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1045112, 2277686) };  // VR: checked
+			return func(this, a_bodyId, a_shape, a_scale, a_mode);
+		}
+
+		/**
+		 * Sets this thread's flag that makes the setters above queue their changes, for ProcessDeferredCommands to make
+		 * after the step; the physics' threads set it while they step. It is per thread, in the game's thread-local data.
+		 * A setter queues in its thread's slot (the dword at 0x153C of that block, 0x152C on VR), which only the physics'
+		 * threads have: on another thread, the main one included (-1), a setter called while it is set crashes.
+		 */
+		static void DeferPhysicsCommands(bool a_defer)
+		{
+			using func_t = decltype(&hknpBSWorld::DeferPhysicsCommands);
+			static REL::Relocation<func_t> func{ REL::RelocationID(612602, 2277665) };  // VR: tested
+			return func(a_defer);
+		}
+
+		/**
+		 * Whether DeferPhysicsCommands is set on this thread. Its byte is at 0x1538 of the game's thread-local block
+		 * (0x1528 on VR); the one after it, set with it, makes bhkWorld's functions skip the world's lock.
+		 */
+		[[nodiscard]] static bool AreCommandsDeferred() noexcept
+		{
+			static REL::Relocation<std::uint32_t*> tlsIndex{ REL::RelocationID(842564, 2787938) };  // VR: tested
+			const auto*                            blocks = reinterpret_cast<std::uint8_t* const*>(__readgsqword(0x58));
+			return blocks[*tlsIndex][REL::Module::IsVR() ? 0x1528 : 0x1538] != 0;
+		}
+
+		/**
+		 * Makes the changes the setters of every world queued while DeferPhysicsCommands was set, from every thread's
+		 * queue (one 0xA8-byte slot per physics thread, in one array for the game).
+		 */
+		static void ProcessDeferredCommands()
+		{
+			using func_t = decltype(&hknpBSWorld::ProcessDeferredCommands);
+			static REL::Relocation<func_t> func{ REL::RelocationID(425828, 2277667) };  // VR: checked
+			return func();
+		}
 		// members
 		void*                     bsUserData;                   // 6D0
 		BSReadWriteLock           worldLock;                    // 6D8

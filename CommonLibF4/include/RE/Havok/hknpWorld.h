@@ -680,6 +680,16 @@ namespace RE
 			func(this, a_bodyId, a_linearVelocity, a_angularVelocity);
 		}
 
+		/**
+		 * The body's linear velocity: its motion's, read under Havok's thread check. A static body gives the static motion's.
+		 */
+		[[nodiscard]] const hkVector4f& GetBodyLinearVelocity(hknpBodyId a_bodyId) const
+		{
+			using func_t = decltype(&hknpWorld::GetBodyLinearVelocity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1203631, 2255613) };  // VR: tested
+			return func(this, a_bodyId);
+		}
+
 		/// Get a body's current angular velocity.
 		/// @param a_velocityOut  [out] Angular velocity in radians/second
 		void GetBodyAngularVelocity(hknpBodyId a_bodyId, hkVector4f& a_velocityOut)
@@ -1129,4 +1139,27 @@ namespace RE
 		hknpThreadSafetyCheck                                           threadSafetyCheck;                 // 690
 	};
 	static_assert(sizeof(hknpWorld) == 0x6D0);
+
+	/**
+	 * Puts the world's resting bodies to sleep and wakes them: hknpWorld::deactivationManager. Only its world is declared.
+	 */
+	class hknpDeactivationManager
+	{
+	public:
+		/**
+		 * Wakes the body's island at the next step: nothing for a static body or one that is awake already. A body still
+		 * waiting to be added (placed this frame) has no island yet, and the call crashes on it.
+		 */
+		void MarkBodyForActivation(hknpBodyId a_bodyId)
+		{
+			using func_t = decltype(&hknpDeactivationManager::MarkBodyForActivation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1139629, 2258652) };  // VR: tested
+			return func(this, a_bodyId);
+		}
+
+		// members
+		hknpWorld*   world;        // 00 - set after the constructor, which nulls it
+		std::uint8_t unk08[0xC0];  // 08
+	};
+	static_assert(sizeof(hknpDeactivationManager) == 0xC8);
 }

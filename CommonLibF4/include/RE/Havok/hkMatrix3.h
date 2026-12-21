@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Havok/hkSimdFloat.h"
 #include "RE/Havok/hkVector4.h"
 
 namespace RE
@@ -47,6 +48,16 @@ namespace RE
 			return result;
 		}
 
+		/**
+		 * Whether every element of the three columns is within a_epsilon of a_other's (w aside).
+		 */
+		[[nodiscard]] bool IsApproximatelyEqual(const hkMatrix3f& a_other, const hkSimdFloat32& a_epsilon) const
+		{
+			using func_t = decltype(&hkMatrix3f::IsApproximatelyEqual);
+			static REL::Relocation<func_t> func{ REL::RelocationID(926094, 2257331) };  // VR: tested
+			return func(this, a_other, a_epsilon);
+		}
+
 		// members
 		hkVector4f col[3];  // 00
 	};
@@ -58,12 +69,32 @@ namespace RE
 	{
 	public:
 		using hkMatrix3f::hkMatrix3f;
+
+		/**
+		 * Makes the columns unit length and square to each other again, after small errors have added up.
+		 */
+		void Renormalize()
+		{
+			using func_t = decltype(&hkRotationf::Renormalize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(452401, 2257389) };  // VR: tested
+			return func(this);
+		}
 	};
 	static_assert(sizeof(hkRotationf) == 0x30);
 
 	class hkQuaternionf
 	{
 	public:
+		/**
+		 * The rotation of a_rotation, which has to be one (orthonormal).
+		 */
+		void Set(const hkRotationf& a_rotation)
+		{
+			using func_t = decltype(&hkQuaternionf::Set);
+			static REL::Relocation<func_t> func{ REL::RelocationID(192631, 2257322) };  // VR: tested
+			return func(this, a_rotation);
+		}
+
 		// members
 		hkVector4f vec;  // 00 - x, y, z and the real part in w
 	};

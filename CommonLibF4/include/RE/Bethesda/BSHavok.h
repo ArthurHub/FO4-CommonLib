@@ -381,6 +381,35 @@ namespace RE
 			return *value;
 		}
 
+		/**
+		 * The time the clock has gathered towards the next step, in seconds.
+		 */
+		[[nodiscard]] static float GetAccumulatedDeltaTime()
+		{
+			static REL::Relocation<float*> value{ REL::RelocationID(944230, 2704762) };  // VR: tested
+			return *value;
+		}
+
+		/**
+		 * The number of substeps the last frame's update ran.
+		 */
+		[[nodiscard]] static std::uint32_t GetSubstepCount()
+		{
+			static REL::Relocation<std::uint32_t*> value{ REL::RelocationID(1163732, 2704764) };  // VR: tested
+			return *value;
+		}
+
+		/**
+		 * Asks Havok's memory system to give back what its allocators hold free. Nothing on a thread without a
+		 * hkMemoryRouter.
+		 */
+		static void GarbageCollectHavokMemory()
+		{
+			using func_t = decltype(&bhkWorld::GarbageCollectHavokMemory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(374215, 2277717) };  // VR: tested
+			return func();
+		}
+
 		/// Change the motion type of a NiAVObject's physics body.
 		/// This is the Bethesda-level way to switch between STATIC/DYNAMIC/KEYFRAMED.
 		///

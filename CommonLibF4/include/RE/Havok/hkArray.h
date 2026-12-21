@@ -4,6 +4,21 @@
 
 namespace RE
 {
+	struct hkArrayUtil
+	{
+		/**
+		 * Grows the array at a_array (any hkArrayBase) to room for twice its size, or for one element when it is empty (the
+		 * engine reads the size, not the capacity), moving the elements; the old storage goes back to a_allocator unless the
+		 * array doesn't own it. The capacity is what the allocator gave, in a_elementSize-byte elements.
+		 */
+		static void ReserveMore(hkMemoryAllocator& a_allocator, void* a_array, std::int32_t a_elementSize)
+		{
+			using func_t = decltype(&hkArrayUtil::ReserveMore);
+			static REL::Relocation<func_t> func{ REL::RelocationID(92548, 2255914) };  // VR: tested
+			return func(a_allocator, a_array, a_elementSize);
+		}
+	};
+
 	/**
 	 * Havok's array. It has no destructor, since most are the game's own: an array of a mod's that has grown is freed with
 	 * clear_and_deallocate.

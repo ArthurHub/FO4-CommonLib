@@ -44,6 +44,7 @@
 namespace RE
 {
 	class hknpShape;
+	struct hknpBodyCinfo;
 
 	/// hknpBody — per-body data stored in the world's body array.
 	///
@@ -147,6 +148,17 @@ namespace RE
 
 		// +0x80: the rotation from the motion to the body, a packed unit quaternion.
 		std::uint16_t motionToBodyRotation[4];  // 80
+
+		/**
+		 * Fills the body from its creation info, as hknpWorld::CreateBody does before it adds the body. A body made this way
+		 * isn't in a world.
+		 */
+		void Initialize(hknpBodyId a_id, const hknpBodyCinfo& a_cinfo)
+		{
+			using func_t = decltype(&hknpBody::Initialize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1505636, 2255961) };  // VR: tested
+			return func(this, a_id, a_cinfo);
+		}
 
 		// +0x88: User data — the bhkNPCollisionObject the body belongs to, in a body the game made.
 		// Set from cinfo.userData. Set to 0 for custom bodies (hand colliders, etc.)

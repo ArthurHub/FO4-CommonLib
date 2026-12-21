@@ -29,6 +29,40 @@ namespace RE
 			REX::W32::TlsSetValue(*slot, a_router);
 		}
 
+		/**
+		 * A block of a_size bytes from a_allocator, with the size kept in front of it so that EasyFree needs none.
+		 */
+		[[nodiscard]] static void* EasyAlloc(hkMemoryAllocator& a_allocator, std::int32_t a_size)
+		{
+			using func_t = decltype(&hkMemoryRouter::EasyAlloc);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1247772, 2255552) };  // VR: tested
+			return func(a_allocator, a_size);
+		}
+
+		static void EasyFree(hkMemoryAllocator& a_allocator, void* a_memory)
+		{
+			using func_t = decltype(&hkMemoryRouter::EasyFree);
+			static REL::Relocation<func_t> func{ REL::RelocationID(715945, 2255554) };  // VR: tested
+			return func(a_allocator, a_memory);
+		}
+
+		/**
+		 * EasyAlloc's block aligned to a_alignment, a power of two. Free it with AlignedFree.
+		 */
+		[[nodiscard]] static void* AlignedAlloc(hkMemoryAllocator& a_allocator, std::int32_t a_size, std::int32_t a_alignment)
+		{
+			using func_t = decltype(&hkMemoryRouter::AlignedAlloc);
+			static REL::Relocation<func_t> func{ REL::RelocationID(462960, 2255550) };  // VR: tested
+			return func(a_allocator, a_size, a_alignment);
+		}
+
+		static void AlignedFree(hkMemoryAllocator& a_allocator, void* a_memory)
+		{
+			using func_t = decltype(&hkMemoryRouter::AlignedFree);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1513834, 2255551) };  // VR: tested
+			return func(a_allocator, a_memory);
+		}
+
 		void                 SetDebug(Allocator* a_val) noexcept { debug = a_val; }
 		void                 SetHeap(Allocator* a_val) noexcept { heap = a_val; }
 		void                 SetSolver(Allocator* a_val) noexcept { solver = a_val; }

@@ -57,6 +57,7 @@ namespace RE
 {
 	class bhkWorld;
 	class hkTransformf;
+	class hknpBSWorld;
 	class hknpPhysicsSystem;
 	class hknpWorld;
 	class NiCloningProcess;
@@ -345,6 +346,57 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(139822, 2278024) };  // VR: checked
 			return func(this, a_index);
 		}
+
+		/**
+		 * The world of its instance, or nullptr. The game has the same code as getWorld and accessWorld.
+		 */
+		[[nodiscard]] hknpWorld* GetWorld() const noexcept { return instance ? reinterpret_cast<hknpPhysicsSystemInstance*>(instance)->world : nullptr; }
+
+		/**
+		 * The bhkWorld of its instance's world (the hknpBSWorld's own pointer at 0x6D0), or nullptr.
+		 */
+		[[nodiscard]] bhkWorld* GetBhkWorld() const
+		{
+			using func_t = decltype(&bhkPhysicsSystem::GetBhkWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(779111, 2278018) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsSameInstance(const hknpPhysicsSystem* a_instance) const noexcept { return instance == a_instance; }
+
+		/**
+		 * The body template a_index of the data. There has to be data.
+		 */
+		[[nodiscard]] hknpBodyCinfo* GetBodyCinfo(std::uint32_t a_index)
+		{
+			using func_t = decltype(&bhkPhysicsSystem::GetBodyCinfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1549476, 2278022) };  // VR: tested
+			return func(this, a_index);
+		}
+
+		/**
+		 * The motion template a_index of the data. There has to be data.
+		 */
+		[[nodiscard]] hknpMotionCinfo* GetMotionCinfo(std::uint32_t a_index)
+		{
+			using func_t = decltype(&bhkPhysicsSystem::GetMotionCinfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(844641, 2278023) };  // VR: tested
+			return func(this, a_index);
+		}
+
+		/**
+		 * The constraint template a_index of the data. There has to be data.
+		 */
+		[[nodiscard]] hknpPhysicsSystemConstraintDesc* GetConstraintCinfo(std::uint32_t a_index)
+		{
+			using func_t = decltype(&bhkPhysicsSystem::GetConstraintCinfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1017277, 2278025) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		[[nodiscard]] std::uint32_t GetNumConstraintCinfo() const noexcept { return data ? static_cast<std::uint32_t>(data->constraintCount) : 0; }
+
+		[[nodiscard]] std::uint32_t GetNumMotionCinfo() const noexcept { return data ? static_cast<std::uint32_t>(data->motionCinfos.size()) : 0; }
 
 	private:
 		/// The class's own virtual functions come after NiObject's, which has two more on VR.

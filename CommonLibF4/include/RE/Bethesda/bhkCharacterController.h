@@ -18,6 +18,7 @@
 #include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
+#include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
@@ -154,6 +155,8 @@ namespace RE
 	class bhkPhysicsSystem;
 	class bhkWorld;
 	struct hkContactPoint;
+	class hkAabb;
+	class NiAVObject;
 	struct hknpBody;
 	struct hknpMotion;
 	class hknpBSWorld;
@@ -313,6 +316,18 @@ namespace RE
 		void LockMotionImpl()  // 2C
 		{
 			REL::RelocateVirtual<decltype(&bhkNPCollisionObjectBase::LockMotionImpl)>(0x2C, 0x2E, this);
+		}
+
+		/**
+		 * Moves the owner node to a_transform and updates it: its local transform when kSetLocalPos is set, else its world
+		 * one. a_transform is in game units, as a node's. Nothing without an owner node. The physics calls it after a step
+		 * for each body it moved.
+		 */
+		void SetSceneGraphTransformAndNotify(const NiTransform& a_transform)
+		{
+			using func_t = decltype(&bhkNPCollisionObjectBase::SetSceneGraphTransformAndNotify);
+			static REL::Relocation<func_t> func{ REL::VariantID(1001621, 2277905, 0x1E06B00) };  // VR: tested
+			return func(this, a_transform);
 		}
 
 		// members
@@ -570,6 +585,257 @@ namespace RE
 			return func(this, a_centerOut);
 		}
 
+		/**
+		 * A collision object for body a_bodyIndex of a_system, which it takes a reference on (none for nullptr), with no
+		 * owner node and kSyncOnUpdate set, on the game's heap. It has no reference yet: put it in a NiPointer.
+		 */
+		[[nodiscard]] static bhkNPCollisionObject* Create(std::uint32_t a_bodyIndex, bhkPhysicsSystem* a_system)
+		{
+			auto* memory = RE::malloc<bhkNPCollisionObject>();
+			return memory ? memory->ctor(a_bodyIndex, a_system) : nullptr;
+		}
+
+		/**
+		 * The collision object of a node, or nullptr when it has none or another kind.
+		 */
+		[[nodiscard]] static bhkNPCollisionObject* GetbhkNPCollisionObject(NiAVObject* a_object)
+		{
+			using func_t = decltype(&bhkNPCollisionObject::GetbhkNPCollisionObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1075179, 2277921) };  // VR: tested
+			return func(a_object);
+		}
+
+		/**
+		 * The collision object a body belongs to: its userData, nullptr for a body the game didn't make.
+		 */
+		[[nodiscard]] static bhkNPCollisionObject* Getbhk(const hknpBody& a_body)
+		{
+			using func_t = decltype(static_cast<bhkNPCollisionObject* (*)(const hknpBody&)>(&bhkNPCollisionObject::Getbhk));
+			static REL::Relocation<func_t> func{ REL::RelocationID(384125, 2277918) };  // VR: tested
+			return func(a_body);
+		}
+
+		/**
+		 * Sets kResetPos on the collision objects under a_object: each body goes back to where its node is at a later
+		 * update, not in this call.
+		 * @param a_unused  The game's code doesn't read it
+		 */
+		static void ResetSim(NiAVObject* a_object, bool a_unused = false)
+		{
+			using func_t = decltype(&bhkNPCollisionObject::ResetSim);
+			static REL::Relocation<func_t> func{ REL::RelocationID(358157, 2277966) };  // VR: tested
+			return func(a_object, a_unused);
+		}
+
+		/**
+		 * The world its body is in, or nullptr. AccessWorld is the same for a change.
+		 */
+		[[nodiscard]] const hknpBSWorld* GetWorld() const
+		{
+			using func_t = decltype(&bhkNPCollisionObject::GetWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(926846, 2277930) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * False, and a_velocityOut left alone, when there is no body. It crashes without a physics system.
+		 */
+		bool GetAngularVelocity(hkVector4f& a_velocityOut)
+		{
+			using func_t = decltype(&bhkNPCollisionObject::GetAngularVelocity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1085886, 2277934) };  // VR: tested
+			return func(this, a_velocityOut);
+		}
+
+		/**
+		 * Both velocities at once; false, and both left alone, when there is no body. It crashes without a physics system.
+		 */
+		bool GetVelocity(hkVector4f& a_linearOut, hkVector4f& a_angularOut)
+		{
+			using func_t = decltype(&bhkNPCollisionObject::GetVelocity);
+			static REL::Relocation<func_t> func{ REL::VariantID(1072108, 2277936, 0x1E08200) };  // VR: tested
+			return func(this, a_linearOut, a_angularOut);
+		}
+
+		void ApplyAngularImpulse(hkVector4f& a_impulse)
+		{
+			using func_t = decltype(&bhkNPCollisionObject::ApplyAngularImpulse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(60083, 2277941) };  // VR: tested
+			return func(this, a_impulse);
+		}
+
+		/**
+		 * Its body's bounding box in Havok's units; false without a body. It crashes without a physics system.
+		 */
+		bool GetAabb(hkAabb& a_aabbOut)
+		{
+			using func_t = decltype(&bhkNPCollisionObject::GetAabb);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1156327, 2277965) };  // VR: tested
+			return func(this, a_aabbOut);
+		}
+
+		/**
+		 * Its body's mass: 0 for an infinite one, or without a body.
+		 */
+		[[nodiscard]] float GetMass()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::GetMass);
+			static REL::Relocation<func_t> func{ REL::RelocationID(962058, 2277946) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The mass its body's motion template has in the physics system's data.
+		 */
+		[[nodiscard]] float GetMassFromSystemData()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::GetMassFromSystemData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1466745, 2277948) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether its body's material is a trigger (hknpMaterial::triggerType isn't kNone).
+		 */
+		[[nodiscard]] bool IsTrigger()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsTrigger);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1345664, 2277952) };  // VR: tested
+			return func(this);
+		}
+
+		// The body's flags; the first three are true without a body.
+		[[nodiscard]] bool IsBodyStatic()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsBodyStatic);
+			static REL::Relocation<func_t> func{ REL::RelocationID(53993, 2277959) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsBodyKeyframed()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsBodyKeyframed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1277107, 2277960) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsBodyStaticOrKeyframed()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsBodyStaticOrKeyframed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(413143, 2277958) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsActive()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsActive);
+			static REL::Relocation<func_t> func{ REL::RelocationID(917774, 2277961) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the physics system has an instance, so the body is made.
+		 */
+		[[nodiscard]] bool HasInstance() const
+		{
+			using func_t = decltype(&bhkNPCollisionObject::HasInstance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(278806, 2277964) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsAddedToWorld()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsAddedToWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(558744, 2277962) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the body has the flag 0x40000 the game gives a body it adds from its pending list. The flag stays once
+		 * the body is in the world: a placed object's body still had it with IsAddedToWorld true.
+		 */
+		[[nodiscard]] bool IsPendingAddToWorld()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsPendingAddToWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(199545, 2277963) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether its body is one of several bodies attached to one motion (its nextAttachedBodyId names another body),
+		 * not whether its shape is a compound shape. Without a body, the system's data says it.
+		 */
+		[[nodiscard]] bool IsCompoundBody()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsCompoundBody);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1052331, 2277956) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether a constraint of its physics system holds the body, as either of the two.
+		 */
+		[[nodiscard]] bool IsBodyConstrained()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsBodyConstrained);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1066019, 2277954) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsBodyConstrainedToWorld()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsBodyConstrainedToWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1425140, 2277953) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsBodyFirstAttachedToMotion()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::IsBodyFirstAttachedToMotion);
+			static REL::Relocation<func_t> func{ REL::RelocationID(599988, 2277957) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Removes a property of its body by its key; false without a body.
+		 */
+		bool RemoveProperty(std::uint16_t a_key)
+		{
+			using func_t = decltype(&bhkNPCollisionObject::RemoveProperty);
+			static REL::Relocation<func_t> func{ REL::RelocationID(807978, 2277969) };  // VR: checked
+			return func(this, a_key);
+		}
+
+		/**
+		 * Sets kResetPos and kSyncOnUpdate, lets the object take its node's pose, then clears kResetPos and keeps
+		 * kSyncOnUpdate only for a dismembered limb.
+		 */
+		void ForceNoSync()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::ForceNoSync);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1476021, 2277914) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Lets go of the physics system's instance, with its bodies. Nothing without one.
+		 */
+		void ReleaseSystemInstance()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::ReleaseSystemInstance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(9254, 2277970) };  // VR: tested
+			return func(this);
+		}
+
+	private:
+		bhkNPCollisionObject* ctor(std::uint32_t a_bodyIndex, bhkPhysicsSystem* a_system)
+		{
+			using func_t = decltype(&bhkNPCollisionObject::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(238994, 2277915) };  // VR: tested
+			return func(this, a_bodyIndex, a_system);
+		}
+
+	public:
 		// members
 		NiPointer<bhkPhysicsSystem> spSystem;       // 20
 		std::uint32_t               systemBodyIdx;  // 28
@@ -583,6 +849,15 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::bhkNPCollisionObjectUnlinked };
 		static constexpr auto VTABLE{ VTABLE::bhkNPCollisionObjectUnlinked };
 
+		/**
+		 * bhkNPCollisionObject::Create of this kind.
+		 */
+		[[nodiscard]] static bhkNPCollisionObjectUnlinked* Create(std::uint32_t a_bodyIndex, bhkPhysicsSystem* a_system)
+		{
+			auto* memory = RE::malloc<bhkNPCollisionObjectUnlinked>();
+			return memory ? memory->ctor(a_bodyIndex, a_system) : nullptr;
+		}
+
 		// On a node: the unlinked collision objects that follow it.
 		class __declspec(novtable) LinkExtraData :
 			public NiExtraData  // 00
@@ -595,8 +870,51 @@ namespace RE
 			BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>> linkedCollisionObjSet;  // 18
 		};
 		static_assert(sizeof(LinkExtraData) == 0x48);
+
+	private:
+		bhkNPCollisionObjectUnlinked* ctor(std::uint32_t a_bodyIndex, bhkPhysicsSystem* a_system)
+		{
+			using func_t = decltype(&bhkNPCollisionObjectUnlinked::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(262019, 2277973) };  // VR: tested
+			return func(this, a_bodyIndex, a_system);
+		}
 	};
 	static_assert(sizeof(bhkNPCollisionObjectUnlinked) == 0x30);
+
+	/**
+	 * A collision object without a body of its own, for a node that moves with another object's body.
+	 */
+	class __declspec(novtable) bhkNPCollisionProxyObject :
+		public bhkNPCollisionObjectBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::bhkNPCollisionProxyObject };
+		static constexpr auto VTABLE{ VTABLE::bhkNPCollisionProxyObject };
+
+		/**
+		 * A proxy of a_target, which it takes a reference on, on the game's heap. It has no reference yet: put it in a
+		 * NiPointer.
+		 */
+		[[nodiscard]] static bhkNPCollisionProxyObject* Create(bhkNPCollisionObject& a_target, const NiTransform& a_transform)
+		{
+			auto* memory = RE::malloc<bhkNPCollisionProxyObject>();
+			return memory ? memory->ctor(a_target, a_transform) : nullptr;
+		}
+
+		// members
+		NiPointer<bhkNPCollisionObject> target;  // 20
+		std::uint64_t                   pad28;   // 28
+		NiTransform                     unk30;   // 30 - the constructor's a_transform
+
+	private:
+		bhkNPCollisionProxyObject* ctor(bhkNPCollisionObject& a_target, const NiTransform& a_transform)
+		{
+			using func_t = decltype(&bhkNPCollisionProxyObject::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(220867, 2277975) };  // VR: tested
+			return func(this, a_target, a_transform);
+		}
+	};
+	static_assert(sizeof(bhkNPCollisionProxyObject) == 0x70);
 
 	// The bits of bhkCharacterController::flags.
 	enum class CHARACTER_FLAGS : std::uint32_t

@@ -33,6 +33,16 @@ namespace RE
 		~hknpPhysicsSystem() override;  // 00
 
 		/**
+		 * Makes the bodies and constraints of a_data in a_world, at a_transform, on Havok's heap of this thread. It has one
+		 * reference, the caller's. a_additionFlags are hknpWorld::CreateBody's.
+		 */
+		[[nodiscard]] static hknpPhysicsSystem* Create(const hknpPhysicsSystemData* a_data, hknpWorld* a_world, const hkTransformf& a_transform, hknpWorld::AdditionMode a_additionMode, std::uint8_t a_additionFlags = 0, Flags a_flags = Flags::kDefaultFlags)
+		{
+			void* memory = hkMemoryRouter::GetInstance().heap->BlockAlloc(sizeof(hknpPhysicsSystem));
+			return memory ? static_cast<hknpPhysicsSystem*>(memory)->ctor(a_data, a_world, a_transform, a_additionMode, a_additionFlags, a_flags) : nullptr;
+		}
+
+		/**
 		 * Adds the bodies that aren't in the simulation yet. bhkWorld::AddPhysicsSystem is this under the game's lock.
 		 * @param a_startDeactivated          The bodies sleep until something wakes them
 		 * @param a_constraintActivationMode  The game's code doesn't read it
@@ -55,6 +65,15 @@ namespace RE
 			func(this);
 		}
 
+	private:
+		hknpPhysicsSystem* ctor(const hknpPhysicsSystemData* a_data, hknpWorld* a_world, const hkTransformf& a_transform, hknpWorld::AdditionMode a_additionMode, std::uint8_t a_additionFlags, Flags a_flags)
+		{
+			using func_t = decltype(&hknpPhysicsSystem::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1097352, 2255982) };  // VR: tested
+			return func(this, a_data, a_world, a_transform, a_additionMode, a_additionFlags, a_flags);
+		}
+
+	public:
 		// members
 		hkRefPtr<const hknpPhysicsSystemData> data;           // 10
 		hkRefPtr<hknpWorld>                   world;          // 18

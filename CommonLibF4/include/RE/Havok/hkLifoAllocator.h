@@ -57,6 +57,26 @@ namespace RE
 			[[maybe_unused]] const void* a_obj,
 			std::int32_t                 a_numBytes) const override { return a_numBytes; }  // 09
 
+		/**
+		 * BlockAlloc when the slab is full: a new slab, or the large allocator for a block larger than a slab.
+		 */
+		void* AllocateFromNewSlab(std::int32_t a_numBytes)
+		{
+			using func_t = decltype(&hkLifoAllocator::AllocateFromNewSlab);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1110224, 2256194) };  // VR: checked
+			return func(this, a_numBytes);
+		}
+
+		/**
+		 * BlockFree of a block that isn't the last one made.
+		 */
+		void SlowBlockFree(void* a_ptr, std::int32_t a_numBytes)
+		{
+			using func_t = decltype(&hkLifoAllocator::SlowBlockFree);
+			static REL::Relocation<func_t> func{ REL::RelocationID(816831, 2256196) };  // VR: checked
+			return func(this, a_ptr, a_numBytes);
+		}
+
 		void Init(
 			hkMemoryAllocator* a_slabAllocator,
 			hkMemoryAllocator* a_largeAllocator,

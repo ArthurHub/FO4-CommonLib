@@ -22,6 +22,11 @@
 typedef float hkReal;
 namespace RE
 {
+	class hkMatrix3f;
+	class hkQsTransformf;
+	class hkQuaternionf;
+	class hkTransformf;
+
 	/// hkVector4f — 16-byte aligned SIMD vector.
 	///
 	/// Memory layout: 16 bytes, 16-byte aligned.
@@ -229,6 +234,64 @@ namespace RE
 		operator NiPoint3()
 		{
 			return NiPoint3(x, y, z);
+		}
+
+		// The engine's own: a_vector turned (Dir) or turned and moved (Pos), into this; Inverse undoes the turn or move.
+		// A hkQsTransformf scales too. w is left as the computation leaves it.
+		void SetRotatedDir(const hkMatrix3f& a_rotation, const hkVector4f& a_vector)
+		{
+			using func_t = void (*)(hkVector4f*, const hkMatrix3f&, const hkVector4f&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(293659, 2257143) };  // VR: tested
+			return func(this, a_rotation, a_vector);
+		}
+
+		void SetRotatedInverseDir(const hkMatrix3f& a_rotation, const hkVector4f& a_vector)
+		{
+			using func_t = void (*)(hkVector4f*, const hkMatrix3f&, const hkVector4f&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(466371, 2257144) };  // VR: tested
+			return func(this, a_rotation, a_vector);
+		}
+
+		void SetRotatedDir(const hkQuaternionf& a_rotation, const hkVector4f& a_vector)
+		{
+			using func_t = void (*)(hkVector4f*, const hkQuaternionf&, const hkVector4f&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1157662, 2257147) };  // VR: tested
+			return func(this, a_rotation, a_vector);
+		}
+
+		void SetRotatedInverseDir(const hkQuaternionf& a_rotation, const hkVector4f& a_vector)
+		{
+			using func_t = void (*)(hkVector4f*, const hkQuaternionf&, const hkVector4f&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1503515, 2257148) };  // VR: tested
+			return func(this, a_rotation, a_vector);
+		}
+
+		void SetTransformedPos(const hkTransformf& a_transform, const hkVector4f& a_position)
+		{
+			using func_t = void (*)(hkVector4f*, const hkTransformf&, const hkVector4f&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1517105, 2257145) };  // VR: tested
+			return func(this, a_transform, a_position);
+		}
+
+		void SetTransformedInversePos(const hkTransformf& a_transform, const hkVector4f& a_position)
+		{
+			using func_t = void (*)(hkVector4f*, const hkTransformf&, const hkVector4f&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(107454, 2257146) };  // VR: tested
+			return func(this, a_transform, a_position);
+		}
+
+		void SetTransformedPos(const hkQsTransformf& a_transform, const hkVector4f& a_position)
+		{
+			using func_t = void (*)(hkVector4f*, const hkQsTransformf&, const hkVector4f&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(266448, 2257149) };  // VR: tested
+			return func(this, a_transform, a_position);
+		}
+
+		void SetTransformedInversePos(const hkQsTransformf& a_transform, const hkVector4f& a_position)
+		{
+			using func_t = void (*)(hkVector4f*, const hkQsTransformf&, const hkVector4f&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1050604, 2257150) };  // VR: tested
+			return func(this, a_transform, a_position);
 		}
 	};
 	static_assert(sizeof(hkVector4f) == 0x10);

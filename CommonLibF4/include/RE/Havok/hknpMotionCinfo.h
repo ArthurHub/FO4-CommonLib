@@ -34,6 +34,16 @@ namespace RE
 			func(this, a_bodyCinfos, a_numBodies);
 		}
 
+		/**
+		 * Makes it a dynamic motion of a_mass for these bodies, with the inertia of their shapes, at their center of mass.
+		 */
+		void InitializeWithMass(const hknpBodyCinfo* a_bodyCinfos, std::int32_t a_numBodies, float a_mass)
+		{
+			using func_t = decltype(&hknpMotionCinfo::InitializeWithMass);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1379720, 2258371) };  // VR: tested
+			func(this, a_bodyCinfos, a_numBodies, a_mass);
+		}
+
 		// members
 		hknpMotionPropertiesId_Handle motionPropertiesId;                    // 00
 		hkBool                        enableDeactivation;                    // 02

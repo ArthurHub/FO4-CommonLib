@@ -8,6 +8,17 @@ namespace RE
 	struct hknpSolverInfo
 	{
 	public:
+		/**
+		 * Sets the step's times and gravity: a_deltaTime is the whole step's, split in a_numSteps substeps of a_numMicroSteps
+		 * solver iterations each; the fields that follow from them are worked out too.
+		 */
+		void SetStepInfo(const hkVector4f& a_gravity, float a_collisionTolerance, float a_deltaTime, std::int32_t a_numSteps, std::int32_t a_numMicroSteps)
+		{
+			using func_t = decltype(&hknpSolverInfo::SetStepInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1387975, 2258824) };  // VR: tested
+			return func(this, a_gravity, a_collisionTolerance, a_deltaTime, a_numSteps, a_numMicroSteps);
+		}
+
 		// members
 		float         tau;                                   // 000
 		float         frictionTau;                           // 004
