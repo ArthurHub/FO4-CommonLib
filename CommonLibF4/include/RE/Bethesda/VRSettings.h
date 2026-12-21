@@ -35,15 +35,31 @@ namespace RE::VRSettings
 		kSmooth = 3,        // continuous turn at fRotationSpeed while the stick is held
 	};
 
-	[[nodiscard]] inline Setting* LeftHandedMode() { return detail::At(0x37D5E40); }              // bLeftHandedMode:VR  // VR: tested
-	[[nodiscard]] inline Setting* AlwaysUseProjectedPipboy() { return detail::At(0x37B4278); }    // bAlwaysUseProjectedPipboy:VR  // VR: tested
-	[[nodiscard]] inline Setting* AttachPipboyToHMD() { return detail::At(0x37B4290); }           // bAttachPipboyToHMD:VR  // VR: tested
-	[[nodiscard]] inline Setting* ComfortSneak() { return detail::At(0x37D6170); }                // bComfortSneak:VR  // VR: tested
-	[[nodiscard]] inline Setting* UseWandDirectionalMovement() { return detail::At(0x37D6158); }  // bUseWandDirectionalMovement:VRInput  // VR: tested
-	[[nodiscard]] inline Setting* RotationTypeSetting() { return detail::At(0x37D5E70); }         // iRotationType:VR  // VR: tested
-	[[nodiscard]] inline Setting* RotationAngle() { return detail::At(0x37D5E88); }               // fRotationAngle:VR, degrees  // VR: tested
-	[[nodiscard]] inline Setting* RotationSpeed() { return detail::At(0x37D5EA0); }               // fRotationSpeed:VR, degrees a second  // VR: tested
-	[[nodiscard]] inline Setting* AngleSnapSmoothingSpeed() { return detail::At(0x37CFD90); }     // fAngleSnapSmoothingSpeed:VR, degrees a second  // VR: tested
+	[[nodiscard]] inline Setting* LeftHandedMode() { return detail::At(0x37D5E40); }                         // bLeftHandedMode:VR  // VR: tested
+	[[nodiscard]] inline Setting* AlwaysUseProjectedPipboy() { return detail::At(0x37B4278); }               // bAlwaysUseProjectedPipboy:VR  // VR: tested
+	[[nodiscard]] inline Setting* AttachPipboyToHMD() { return detail::At(0x37B4290); }                      // bAttachPipboyToHMD:VR  // VR: tested
+	[[nodiscard]] inline Setting* ComfortSneak() { return detail::At(0x37D6170); }                           // bComfortSneak:VR  // VR: tested
+	[[nodiscard]] inline Setting* UseWandDirectionalMovement() { return detail::At(0x37D6158); }             // bUseWandDirectionalMovement:VRInput  // VR: tested
+	[[nodiscard]] inline Setting* RotationTypeSetting() { return detail::At(0x37D5E70); }                    // iRotationType:VR  // VR: tested
+	[[nodiscard]] inline Setting* RotationAngle() { return detail::At(0x37D5E88); }                          // fRotationAngle:VR, degrees  // VR: tested
+	[[nodiscard]] inline Setting* RotationSpeed() { return detail::At(0x37D5EA0); }                          // fRotationSpeed:VR, degrees a second  // VR: tested
+	[[nodiscard]] inline Setting* AngleSnapSmoothingSpeed() { return detail::At(0x37CFD90); }                // fAngleSnapSmoothingSpeed:VR, degrees a second  // VR: tested
+	[[nodiscard]] inline Setting* RotationSpeedMin() { return detail::At(0x37D5EB8); }                       // fRotationSpeedMin:VR  // VR: tested
+	[[nodiscard]] inline Setting* RotationSpeedMax() { return detail::At(0x37D5ED0); }                       // fRotationSpeedMax:VR  // VR: tested
+	[[nodiscard]] inline Setting* PipboyScaleInnerAngle() { return detail::At(0x37CF070); }                  // fPipboyScaleInnerAngle:VRPipboy  // VR: tested
+	[[nodiscard]] inline Setting* PipboyScaleOuterAngle() { return detail::At(0x37CF088); }                  // fPipboyScaleOuterAngle:VRPipboy  // VR: tested
+	[[nodiscard]] inline Setting* HMDToPipboyScaleInnerAngle() { return detail::At(0x37CF0A0); }             // fHMDToPipboyScaleInnerAngle:VRPipboy  // VR: tested
+	[[nodiscard]] inline Setting* HMDToPipboyScaleOuterAngle() { return detail::At(0x37CF0B8); }             // fHMDToPipboyScaleOuterAngle:VRPipboy  // VR: tested
+	[[nodiscard]] inline Setting* HMDScopeOffsetX() { return detail::At(0x37CF460); }                        // fHMDScopeOffsetX:VRInput  // VR: tested
+	[[nodiscard]] inline Setting* HMDScopeOffsetY() { return detail::At(0x37CF478); }                        // fHMDScopeOffsetY:VRInput  // VR: tested
+	[[nodiscard]] inline Setting* HMDScopeOffsetZ() { return detail::At(0x37CF490); }                        // fHMDScopeOffsetZ:VRInput  // VR: tested
+	[[nodiscard]] inline Setting* HmdToWeaponAngleEnterScopeConeDegrees() { return detail::At(0x37CF4F0); }  // fHmdToWeaponAngleEnterScopeConeDegrees:VRInput  // VR: tested
+	[[nodiscard]] inline Setting* HmdToWeaponAngleExitScopeConeDegrees() { return detail::At(0x37CF520); }   // fHmdToWeaponAngleExitScopeConeDegrees:VRInput  // VR: tested
+	[[nodiscard]] inline Setting* WeaponAngleEnterScopeConeDegrees() { return detail::At(0x37CF538); }       // fWeaponAngleEnterScopeConeDegrees:VRInput  // VR: tested
+	[[nodiscard]] inline Setting* WeaponAngleExitScopeConeDegrees() { return detail::At(0x37CF568); }        // fWeaponAngleExitScopeConeDegrees:VRInput  // VR: tested
+	[[nodiscard]] inline Setting* WeaponDistEnterScope() { return detail::At(0x37CF598); }                   // fWeaponDistEnterScope:VRInput  // VR: tested
+	[[nodiscard]] inline Setting* BookModelY() { return detail::At(0x37B7158); }                             // fBookModelY:VRUI  // VR: tested
+	[[nodiscard]] inline Setting* BookModelPitch() { return detail::At(0x37B71A0); }                         // fBookModelPitch:VRUI  // VR: tested
 
 	[[nodiscard]] inline bool IsLeftHandedMode()
 	{

@@ -407,6 +407,41 @@ namespace RE
 	static_assert(sizeof(SneakHandler) == 0x20);
 #endif
 
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	// VR only: the three handlers CreatePlayerControlHandlers (VR 0xFC2910) adds to the flat game's, at PlayerControls
+	// VR 310, 318 and 320. None has IDs.
+	struct TeleportHandler :
+		public HeldStateHandler  // 00
+	{
+	public:
+		// members
+		float         unk28;  // 28
+		std::uint32_t unk2C;  // 2C
+	};
+	static_assert(sizeof(TeleportHandler) == 0x30);
+
+	struct PipboyLightHandler :
+		public HeldStateHandler  // 00
+	{
+	public:
+		// members
+		bool unk28;  // 28
+	};
+	static_assert(sizeof(PipboyLightHandler) == 0x30);
+
+	struct VrSwimHandler :
+		public HeldStateHandler  // 00
+	{
+	public:
+		// members
+		std::byte     unk28[0x90];  // 28 - the constructor leaves these to the allocator
+		std::uint64_t unkB8;        // B8
+		std::byte     unkC0[0x8];   // C0
+		std::uint16_t unkC8;        // C8
+	};
+	static_assert(sizeof(VrSwimHandler) == 0xD0);
+#endif
+
 	class __declspec(novtable) PlayerControls :
 		BSInputEventReceiver,                    // 000
 		BSTEventSink<MenuOpenCloseEvent>,        // 010

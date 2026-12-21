@@ -38,6 +38,37 @@ namespace RE
 	};
 	static_assert(sizeof(BSInputDevice) == 0x70);
 
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * VR only: a wand as an input device, abstract (Initialize, Poll, Shutdown and ClearInputState are pure). Its
+	 * constructor (VR 0x1BBFC10) sets deviceType from the headset's tracking system. Where it ends isn't proven. No IDs.
+	 */
+	class __declspec(novtable) BSVIVEControllerDevice :
+		public BSInputDevice  // 00
+	{
+	public:
+		// members
+		std::uint32_t unk70;  // 70
+		std::int32_t  unk74;  // 74 - -1 from the constructor
+	};
+
+	/**
+	 * VR only: the wand device the game makes (VR 0x1BBCC70 allocates 0x1B0; constructor 0x1BBCFD0). No IDs.
+	 */
+	class __declspec(novtable) BSPCVIVEControllerDevice :
+		public BSVIVEControllerDevice  // 00
+	{
+	public:
+		// members
+		std::byte unk078[0x88];  // 078
+		std::byte unk100[0x50];  // 100 - built by VR 0x1BAB1B0
+		std::byte unk150[0x1C];  // 150 - built by VR 0x1BBFD90
+		std::byte unk16C[0x1C];  // 16C - built by VR 0x1BBFD90
+		std::byte unk188[0x28];  // 188
+	};
+	static_assert(sizeof(BSPCVIVEControllerDevice) == 0x1B0);
+#endif
+
 	// What lights the gamepad's light bar: the places of BSInputDeviceManager::deviceLightStates. The first that is on wins.
 	enum class INPUT_DEVICE_LIGHT_STATE
 	{

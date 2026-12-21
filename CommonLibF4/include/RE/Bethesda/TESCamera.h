@@ -81,6 +81,20 @@ namespace RE
 	};
 	static_assert(sizeof(TESCameraState) == 0x28);
 
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * VR only: the camera state the game plays in, PlayerCamera::cameraStates[kVR]. It adds no members and no virtual
+	 * functions (PlayerCamera's constructor, VR 0x12CB43A, allocates 0x28). No IDs.
+	 */
+	class __declspec(novtable) VrCameraState :
+		public TESCameraState  // 00
+	{
+	public:
+		static constexpr auto STATE{ CameraStates::kVR };
+	};
+	static_assert(sizeof(VrCameraState) == 0x28);
+#endif
+
 	class __declspec(novtable) FreeCameraState :
 		public TESCameraState
 	{

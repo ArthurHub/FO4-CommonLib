@@ -316,8 +316,8 @@ namespace RE
 		NiPoint3      unk8B4;             // 74 (8B4)
 		std::uint8_t  unk8C0[8];          // 80 (8C0)  packed: the ctor writes a word, a byte, then an unaligned word. [0] goes 1 with unk8F8 on entering power armor
 		float         snapTurnTargetYaw;  // 88 (8C8)  the snap-turn target, see UpdateVRUI
-		std::uint32_t rightHandedMode;    // 8C (8CC)  1 when bLeftHandedMode:VR is off
-		std::uint32_t leftHandedMode;     // 90 (8D0)  1 when it is on
+		std::uint32_t primaryWandHand;    // 8C (8CC)  0 left, 1 right: 1 when bLeftHandedMode:VR is off. RENAMED: was rightHandedMode
+		std::uint32_t secondaryWandHand;  // 90 (8D0)  0 left, 1 right: 1 when it is on. RENAMED: was leftHandedMode
 		std::uint32_t unk8D4;             // 94 (8D4)
 		void*         unk8D8;             // 98 (8D8)
 		void*         unk8E0;             // A0 (8E0)
@@ -376,8 +376,8 @@ namespace RE
 	static_assert(offsetof(VRPlayerState, uiHeadYaw) == 0x54);
 	static_assert(offsetof(VRPlayerState, uiRecoverySpeed) == 0x5C);
 	static_assert(offsetof(VRPlayerState, snapTurnTargetYaw) == 0x88);
-	static_assert(offsetof(VRPlayerState, rightHandedMode) == 0x8C);
-	static_assert(offsetof(VRPlayerState, leftHandedMode) == 0x90);
+	static_assert(offsetof(VRPlayerState, primaryWandHand) == 0x8C);
+	static_assert(offsetof(VRPlayerState, secondaryWandHand) == 0x90);
 	static_assert(offsetof(VRPlayerState, fistHelperMaleLeft) == 0x120);
 	static_assert(offsetof(VRPlayerState, fistHelperMaleRight) == 0x128);
 	static_assert(offsetof(VRPlayerState, fistHelperFemaleLeft) == 0x130);
@@ -803,16 +803,16 @@ namespace RE
 	public:
 #ifdef ENABLE_FALLOUT_VR
 
-		// The wand node of the left hand, whichever hand is primary (vrState.leftHandedMode, which the game keeps
-		// from bLeftHandedMode:VR).
+		// The wand node of the left hand, whichever hand is primary (vrState.primaryWandHand, 0 for the left, which the
+		// game keeps from bLeftHandedMode:VR).
 		[[nodiscard]] NiNode* GetLeftHandWandNode() const
 		{
-			return vrState.leftHandedMode ? vrNodes.primaryWandNode : vrNodes.secondaryWandNode;
+			return vrState.primaryWandHand == 0 ? vrNodes.primaryWandNode : vrNodes.secondaryWandNode;
 		}
 
 		[[nodiscard]] NiNode* GetRightHandWandNode() const
 		{
-			return vrState.leftHandedMode ? vrNodes.secondaryWandNode : vrNodes.primaryWandNode;
+			return vrState.primaryWandHand == 0 ? vrNodes.secondaryWandNode : vrNodes.primaryWandNode;
 		}
 
 		// Fallout 4 VR only, no ID. Poses the first-person arm from the upper arm down so the hand holds *a_weapon

@@ -1,0 +1,202 @@
+#pragma once
+
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSTSingleton.h"
+#include "RE/Havok/hkRefPtr.h"
+#include "RE/NetImmerse/NiPoint.h"
+
+namespace RE
+{
+	class hknpShape;
+
+	/**
+	 * What a caster publishes with its update event (ViewCasterUpdateEvent, and the wands' own events on VR): only the
+	 * first member is mapped. The name is taken from ViewCasterBase::GetViewCasterDataRef.
+	 */
+	struct ViewCasterData
+	{
+	public:
+		// members
+		ObjectRefHandle activatePickRef;  // 00 - what QActivatePickRef returns
+	};
+
+	/**
+	 * The activation ray's caster: which reference the player's look (flat) or a wand (VR) points at. Flat has no vtable;
+	 * Fallout 4 VR adds one, so every member there sits 0x10 later. Read under `lock`.
+	 */
+	class ViewCasterBase
+	{
+	public:
+		/**
+		 * What GetGrabObjectData copies out of a caster.
+		 */
+		struct GrabObjectData
+		{
+		public:
+			// members
+			NiPoint3        unk00;            // 00 - the caster's point (unk50, VR unk60), zero while it has none
+			ObjectRefHandle activatePickRef;  // 0C
+			void*           unk10;            // 10
+			void*           unk18;            // 18
+		};
+		static_assert(sizeof(GrabObjectData) == 0x20);
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// add
+		virtual void                  Unk_00();                                           // 00 - clears the event value and unk6C
+		virtual void                  Unk_01(const void* a_unk, const NiPoint3* a_unk2);  // 01 - sets the event value and unk60
+		virtual const ViewCasterData& GetViewCasterDataRef();                             // 02 - the event value, or a static default
+#endif
+
+		/**
+		 * The reference the caster's ray is on, or an empty handle. Calls GetViewCasterDataRef under a read lock.
+		 */
+		[[nodiscard]] ObjectRefHandle QActivatePickRef()
+		{
+			using func_t = ObjectRefHandle* (*)(ViewCasterBase*, ObjectRefHandle*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(345895, 2219544) };  // VR: tested
+			ObjectRefHandle                handle;
+			func(this, &handle);
+			return handle;
+		}
+
+		/**
+		 * Copies the caster's point and its pick into a_data, under a read lock.
+		 */
+		void GetGrabObjectData(GrabObjectData& a_data)
+		{
+			using func_t = void (*)(ViewCasterBase*, GrabObjectData*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1462159, 2219549) };  // VR: tested
+			func(this, &a_data);
+		}
+
+#if !defined(ENABLE_FALLOUT_VR)
+		// The event value, or a static default while the caster has none. A virtual function on VR.
+		[[nodiscard]] const ViewCasterData& GetViewCasterDataRef()
+		{
+			using func_t = decltype(&ViewCasterBase::GetViewCasterDataRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1448339, 2219551) };  // VR: broken (virtual on VR, slot 2)
+			return func(this);
+		}
+#endif
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::byte       updateEventSource[0x58];  // 08 - BSTValueEventSource<ViewCasterUpdateEvent>; its value is 0x40 here
+		NiPoint3        unk60;                    // 60
+		bool            unk6C;                    // 6C - set with unk60
+		BSReadWriteLock lock;                     // 70
+#else
+		std::byte       updateEventSource[0x50];  // 00 - BSTValueEventSource<ViewCasterUpdateEvent>; its value is 0x38
+		NiPoint3        unk50;                    // 50
+		bool            unk5C;                    // 5C - set with unk50
+		BSReadWriteLock lock;                     // 60
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(ViewCasterBase, lock) == 0x70);
+	static_assert(sizeof(ViewCasterBase) == 0x78);
+#else
+	static_assert(offsetof(ViewCasterBase, lock) == 0x60);
+	static_assert(sizeof(ViewCasterBase) == 0x68);
+#endif
+
+	/**
+	 * The look caster, a singleton on every runtime. On VR the wands have casters of their own (ViewCasterPrimaryWand,
+	 * ViewCasterSecondaryWand), which the wand prompts and activation read.
+	 */
+	class ViewCaster :
+		public ViewCasterBase,              // 00
+		public BSTSingletonSDM<ViewCaster>  // 68, VR 78
+	{
+	public:
+		[[nodiscard]] static ViewCaster* GetSingleton()
+		{
+			static REL::Relocation<ViewCaster**> singleton{ REL::RelocationID(1261078, 2690449, 1261078, 4797738) };  // VR: tested
+			return *singleton;
+		}
+
+		// members
+		hkRefPtr<hknpShape> sphereShape;  // 70, VR 80 - an hknpSphereShape the constructor makes
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(ViewCaster, sphereShape) == 0x80);
+	static_assert(sizeof(ViewCaster) == 0x88);
+#else
+	static_assert(offsetof(ViewCaster, sphereShape) == 0x70);
+	static_assert(sizeof(ViewCaster) == 0x78);
+#endif
+
+#ifdef ENABLE_FALLOUT_VR
+	/**
+	 * VR only: a wand's caster. Its own update event source (PrimaryWandViewCasterUpdateEvent or
+	 * SecondaryWandViewCasterUpdateEvent) holds the value GetViewCasterDataRef returns; the base's stays unused. The
+	 * cross build lays ViewCasterBase out as flat's: there the wand casters have only GetSingleton and the base's
+	 * functions (QActivatePickRef, GetGrabObjectData), which work on VR's object.
+	 */
+	class ViewCasterWandBase :
+		public ViewCasterBase  // 00
+	{
+	public:
+#	ifndef FALLOUT_CROSS_VR
+		// add
+		virtual std::uint32_t Unk_03() = 0;  // 03 - the player's id for the wand: PlayerCharacter VR 8CC (primary), 8D0 (secondary)
+
+		// members
+		hkRefPtr<hknpShape> sphereShape;  // 78 - an hknpSphereShape the constructor makes
+		std::uint64_t       unk80;        // 80
+#	endif
+	};
+#	ifndef FALLOUT_CROSS_VR
+	static_assert(sizeof(ViewCasterWandBase) == 0x88);
+#	endif
+
+	/**
+	 * VR only: the primary wand's caster, a static object the player's constructor builds. It replaces VRViewCaster:
+	 * GetSingleton() for GetPrimary(), QActivatePickRef() for GetActivatePickRef().
+	 */
+	class ViewCasterPrimaryWand :
+		public ViewCasterWandBase  // 00
+	{
+	public:
+		// Null before the player exists, or off VR.
+		[[nodiscard]] static ViewCasterPrimaryWand* GetSingleton()
+		{
+			static REL::Relocation<ViewCasterPrimaryWand**> singleton{ REL::VariantOffset(0, 0, 0x5AC72B0) };  // VR: tested
+			return singleton.address() ? *singleton : nullptr;
+		}
+
+#	ifndef FALLOUT_CROSS_VR
+		// members
+		std::byte updateEventSource[0x58];  // 88 - BSTValueEventSource<PrimaryWandViewCasterUpdateEvent>
+#	endif
+	};
+#	ifndef FALLOUT_CROSS_VR
+	static_assert(sizeof(ViewCasterPrimaryWand) == 0xE0);
+#	endif
+
+	/**
+	 * VR only: the secondary wand's caster, a static object the player's constructor builds.
+	 */
+	class ViewCasterSecondaryWand :
+		public ViewCasterWandBase  // 00
+	{
+	public:
+		// Null before the player exists, or off VR.
+		[[nodiscard]] static ViewCasterSecondaryWand* GetSingleton()
+		{
+			static REL::Relocation<ViewCasterSecondaryWand**> singleton{ REL::VariantOffset(0, 0, 0x5AC7F10) };  // VR: tested
+			return singleton.address() ? *singleton : nullptr;
+		}
+
+#	ifndef FALLOUT_CROSS_VR
+		// members
+		std::byte updateEventSource[0x58];  // 88 - BSTValueEventSource<SecondaryWandViewCasterUpdateEvent>
+#	endif
+	};
+#	ifndef FALLOUT_CROSS_VR
+	static_assert(sizeof(ViewCasterSecondaryWand) == 0xE0);
+#	endif
+#endif
+}
