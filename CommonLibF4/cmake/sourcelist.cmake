@@ -197,6 +197,7 @@ set(SOURCES
 	include/RE/Bethesda/BSUtilities.h
 	include/RE/Bethesda/BSVisit.h
 	include/RE/Bethesda/BSXFlags.h
+	include/RE/Bethesda/BShkbHkxDB.h
 	include/RE/Bethesda/CELLJobs.h
 	include/RE/Bethesda/CRC.h
 	include/RE/Bethesda/Calendar.h
@@ -283,6 +284,7 @@ set(SOURCES
 	include/RE/Bethesda/TESFaction.h
 	include/RE/Bethesda/TESFile.h
 	include/RE/Bethesda/TESForms.h
+	include/RE/Bethesda/TESIdleManager.h
 	include/RE/Bethesda/TESObjectREFRs.h
 	include/RE/Bethesda/TESPackages.h
 	include/RE/Bethesda/TESRace.h
@@ -305,6 +307,7 @@ set(SOURCES
 	include/RE/Bethesda/VRWorldData.h
 	include/RE/Bethesda/Workshop.h
 	include/RE/Bethesda/bhkCharacterController.h
+	include/RE/Bethesda/bhkCollisionFilter.h
 	include/RE/Bethesda/bhkPhysicsSystem.h
 	include/RE/Bethesda/bhkPickData.h
 	include/RE/Fallout.h
@@ -323,6 +326,7 @@ set(SOURCES
 	include/RE/Havok/hkHardwareInfo.h
 	include/RE/Havok/hkIArchive.h
 	include/RE/Havok/hkLifoAllocator.h
+	include/RE/Havok/hkLoader.h
 	include/RE/Havok/hkMap.h
 	include/RE/Havok/hkMatrix3.h
 	include/RE/Havok/hkMemoryAllocator.h
@@ -344,6 +348,7 @@ set(SOURCES
 	include/RE/Havok/hkVector4.h
 	include/RE/Havok/hkVisualDebugger.h
 	include/RE/Havok/hkVtableClassRegistry.h
+	include/RE/Havok/hkbClipGenerator.h
 	include/RE/Havok/hkcdVertex.h
 	include/RE/Havok/hknpAabbQuery.h
 	include/RE/Havok/hknpActionManager.h
@@ -357,10 +362,12 @@ set(SOURCES
 	include/RE/Havok/hknpBodyQuality.h
 	include/RE/Havok/hknpCapsuleShape.h
 	include/RE/Havok/hknpCharacterContext.h
+	include/RE/Havok/hknpCharacterProxy.h
 	include/RE/Havok/hknpCharacterState.h
 	include/RE/Havok/hknpCharacterSurfaceInfo.h
 	include/RE/Havok/hknpClosestHitCollector.h
 	include/RE/Havok/hknpClosestUniqueBodyIdHitCollector.h
+	include/RE/Havok/hknpCollisionFilter.h
 	include/RE/Havok/hknpCollisionFlags.h
 	include/RE/Havok/hknpCollisionQueryCollector.h
 	include/RE/Havok/hknpCollisionQueryDispatcherBase.h

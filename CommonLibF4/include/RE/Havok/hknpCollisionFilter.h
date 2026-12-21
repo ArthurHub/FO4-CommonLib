@@ -1,0 +1,160 @@
+#pragma once
+
+#include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkMap.h"
+#include "RE/Havok/hkRefPtr.h"
+#include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hknpBodyId.h"
+#include "RE/Havok/hknpConstraintId.h"
+
+namespace RE
+{
+	class hknpWorld;
+
+	/**
+	 * What decides whether two bodies, or a query and a body, collide. A world has one: hknpWorld::GetCollisionFilter.
+	 */
+	class __declspec(novtable) hknpCollisionFilter :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpCollisionFilter };
+		static constexpr auto VTABLE{ VTABLE::hknpCollisionFilter };
+
+		enum class FilterType : std::uint8_t
+		{
+			kUnknown = 0,
+			kConstraint = 1,  // hknpConstraintCollisionFilter
+			kGroup = 2,
+			kPair = 3,  // hknpPairCollisionFilter
+			kUser = 4   // bhkCollisionFilter
+		};
+
+		// add: the five filter functions, pure here; their arguments aren't declared
+		virtual void Unk_04() = 0;  // 04 - (world, body ID pairs, count) -> the count kept; bhkCollisionFilter's checks the layers
+		virtual void Unk_05() = 0;  // 05
+		virtual void Unk_06() = 0;  // 06
+		virtual void Unk_07() = 0;  // 07
+		virtual void Unk_08() = 0;  // 08
+
+		// members
+		FilterType    type;   // 10
+		std::uint8_t  pad11;  // 11
+		std::uint16_t pad12;  // 12
+		std::uint32_t pad14;  // 14
+	};
+	static_assert(sizeof(hknpCollisionFilter) == 0x18);
+
+	/**
+	 * A filter that keeps a count of the reasons two bodies must not collide, and asks its child filter about every
+	 * other pair. The engine's hknpConstraintCollisionFilter derives from it.
+	 */
+	class __declspec(novtable) hknpPairCollisionFilter :
+		public hknpCollisionFilter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpPairCollisionFilter };
+		static constexpr auto VTABLE{ VTABLE::hknpPairCollisionFilter };
+
+		/**
+		 * A pair of bodies, the lower ID first.
+		 */
+		struct Key
+		{
+		public:
+			Key() noexcept = default;
+
+			Key(hknpBodyId a_bodyA, hknpBodyId a_bodyB) noexcept
+			{
+				const bool aFirst = a_bodyA.value < a_bodyB.value;
+				bodyA = aFirst ? a_bodyA : a_bodyB;
+				bodyB = aFirst ? a_bodyB : a_bodyA;
+			}
+
+			// members
+			hknpBodyId bodyA;  // 00
+			hknpBodyId bodyB;  // 04
+		};
+		static_assert(sizeof(Key) == 0x8);
+
+		struct MapOperations
+		{};
+
+		using Map = hkMapBase<Key, std::uint32_t, MapOperations>;
+
+		// Adds one to the pair's count and rebuilds the collision caches of one of the bodies. Returns the new count.
+		std::int32_t DisableCollisionsBetween(hknpWorld* a_world, hknpBodyId a_bodyA, hknpBodyId a_bodyB)
+		{
+			using func_t = decltype(&hknpPairCollisionFilter::DisableCollisionsBetween);
+			static REL::Relocation<func_t> func{ REL::RelocationID(379288, 2261661) };  // VR: tested
+			return func(this, a_world, a_bodyA, a_bodyB);
+		}
+
+		// Takes one off the pair's count; at 0 the pair collides again. Returns the count left.
+		std::int32_t EnableCollisionsBetween(hknpWorld* a_world, hknpBodyId a_bodyA, hknpBodyId a_bodyB)
+		{
+			using func_t = decltype(&hknpPairCollisionFilter::EnableCollisionsBetween);
+			static REL::Relocation<func_t> func{ REL::VariantID(1509398, 2261662, 0x196DF80) };  // VR: tested
+			return func(this, a_world, a_bodyA, a_bodyB);
+		}
+
+		// Forgets every pair, whatever its count, without rebuilding any collision caches.
+		void ClearAll()
+		{
+			using func_t = decltype(&hknpPairCollisionFilter::ClearAll);
+			static REL::Relocation<func_t> func{ REL::RelocationID(524605, 2261663) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Drops a pair from disabledPairs whatever its count, without rebuilding any collision caches: kFailure when it
+		 * wasn't there. Prefer EnableCollisionsBetween, which keeps the count of the other reasons.
+		 */
+		hkResult RemovePair(Key a_key)
+		{
+			using func_t = hkResult*(Map*, hkResult*, Key);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1264604, 2261684) };  // VR: tested
+			hkResult                       result;
+			func(&disabledPairs, &result, a_key);
+			return result;
+		}
+
+		// members
+		Map                           disabledPairs;  // 18 - how many reasons each pair has not to collide
+		hkRefPtr<hknpCollisionFilter> childFilter;    // 28 - asked about every pair that isn't disabled
+	};
+	static_assert(sizeof(hknpPairCollisionFilter) == 0x30);
+
+	/**
+	 * Keeps the two bodies of each enabled constraint from colliding. The engine's subscribes to the world's constraint
+	 * signals with the two handlers below (it is not hknpWorld::GetCollisionFilter, which is bhkCollisionFilter), and
+	 * keeps its counts in the pairs of its base.
+	 */
+	class __declspec(novtable) hknpConstraintCollisionFilter :
+		public hknpPairCollisionFilter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpConstraintCollisionFilter };
+		static constexpr auto VTABLE{ VTABLE::hknpConstraintCollisionFilter };
+
+		// The world's signal handler for a constraint that is added or enabled: disables collisions between its bodies.
+		void OnConstraintEnabledSignal(hknpWorld* a_world, hknpConstraintId a_constraintId)
+		{
+			using func_t = decltype(&hknpConstraintCollisionFilter::OnConstraintEnabledSignal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1162312, 2258896) };  // VR: tested
+			return func(this, a_world, a_constraintId);
+		}
+
+		// The world's signal handler for a constraint that is removed or disabled: enables collisions between its bodies again.
+		void OnConstraintDisabledSignal(hknpWorld* a_world, hknpConstraintId a_constraintId)
+		{
+			using func_t = decltype(&hknpConstraintCollisionFilter::OnConstraintDisabledSignal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(364134, 2258897) };  // VR: tested
+			return func(this, a_world, a_constraintId);
+		}
+
+		// members
+		hknpWorld* subscribedWorld;  // 30 - whose constraint signals it follows
+	};
+	static_assert(sizeof(hknpConstraintCollisionFilter) == 0x38);
+}

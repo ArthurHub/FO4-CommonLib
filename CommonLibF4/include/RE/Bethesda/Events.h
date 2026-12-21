@@ -1589,6 +1589,34 @@ namespace RE
 	};
 	static_assert(sizeof(TESTrackedStatsEvent) == 0x10);
 
+	// Sent when an item's unique ID changes because it moved: TESObjectREFR::AddInventoryItem gives it the new owner's next ID.
+	struct TESUniqueIDChangeEvent
+	{
+	public:
+		[[nodiscard]] static BSTEventSource<TESUniqueIDChangeEvent>* GetEventSource()
+		{
+			using func_t = decltype(&TESUniqueIDChangeEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(43761, 2201881) };  // VR: tested
+			return func();
+		}
+
+		// Sends the event to every sink (TESObjectREFR_Events::SendUniqueIDChange). The argument order is the engine's.
+		static void Send(std::uint16_t a_oldUniqueID, TESFormID a_oldOwnerID, std::uint16_t a_newUniqueID, TESFormID a_newOwnerID, TESFormID a_baseObjectID)
+		{
+			using func_t = decltype(&TESUniqueIDChangeEvent::Send);
+			static REL::Relocation<func_t> func{ REL::RelocationID(948211, 2201743) };  // VR: tested
+			return func(a_oldUniqueID, a_oldOwnerID, a_newUniqueID, a_newOwnerID, a_baseObjectID);
+		}
+
+		// members
+		TESFormID     oldOwnerID;    // 00
+		TESFormID     newOwnerID;    // 04
+		TESFormID     baseObjectID;  // 08
+		std::uint16_t oldUniqueID;   // 0C
+		std::uint16_t newUniqueID;   // 0E
+	};
+	static_assert(sizeof(TESUniqueIDChangeEvent) == 0x10);
+
 	class PlayerCrosshairModeEvent :
 		public BSTValueEvent<CrosshairMode>  // 00
 	{

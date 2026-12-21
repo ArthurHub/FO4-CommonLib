@@ -40,11 +40,13 @@
 //   // Later: destroy it
 //   world->DestroyConstraints(&constraintId, 1);
 
+#include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpBodyId.h"
 
 namespace RE
 {
 	class hkpConstraintData;
+	class hkTransformf;
 
 	/// hknpConstraintCinfo — parameters for creating a constraint between two bodies.
 	///
@@ -163,11 +165,9 @@ namespace RE
 	/// active, the solver tries to keep both pivots at the same world position.
 	///
 	/// Usage:
-	///   // Allocate on Havok heap (0x70 bytes)
-	///   // Set vtable to hkpBallAndSocketConstraintData vtable
-	///   // Set pivots:
-	///   data->pivotA = grabPointInHandLocalSpace;   // +0x30
-	///   data->pivotB = grabPointInObjectLocalSpace;  // +0x40
+	///   // Construct on Havok heap memory (0x70 bytes): the constructor sets the vtable
+	///   auto* data = new (memory) RE::hkpBallAndSocketConstraintData();
+	///   data->SetInBodySpace(grabPointInHandLocalSpace, grabPointInObjectLocalSpace);  // +0x30, +0x40
 	///
 	/// For grab: pivotA is typically {0,0,0} (hand center), pivotB is the
 	/// grab point transformed into the object's local space.
@@ -179,6 +179,18 @@ namespace RE
 	struct hkpBallAndSocketConstraintData : public hkpConstraintData
 	{
 	public:
+		// CHANGED: the engine's constructor (vtable, a reference count of 1, zero pivots). The struct is no longer an
+		// aggregate: `hkpBallAndSocketConstraintData d{}` runs it instead of zero-filling, and designated initializers
+		// don't compile. Code that set the vtable by hand can drop that; set the pivots after constructing.
+		hkpBallAndSocketConstraintData() { ctor(); }
+
+		// Sets the two pivots, each in its own body's space. The engine's own is inline in 1.10.984 and later.
+		void SetInBodySpace(const hkVector4f& a_pivotA, const hkVector4f& a_pivotB) noexcept
+		{
+			pivotA = a_pivotA;
+			pivotB = a_pivotB;
+		}
+
 		// Atoms data (solver atoms start at +0x18 in base, but with alignment)
 		std::uint8_t atomData[0x18];  // 18 — solver atom header (bridge atom type=3, etc.)
 
@@ -194,8 +206,152 @@ namespace RE
 
 		// Remaining atom/solver data
 		std::uint8_t pad50[0x20];  // 50
+
+	private:
+		hkpBallAndSocketConstraintData* ctor()
+		{
+			using func_t = decltype(&hkpBallAndSocketConstraintData::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(404219, 2261961) };  // VR: tested
+			return func(this);
+		}
 	};
 	static_assert(sizeof(hkpBallAndSocketConstraintData) == 0x70);
+
+	/**
+	 * A hinge with angle limits, a motor and friction: its atoms in Havok's order. Make it with its constructor on
+	 * memory from Havok's heap; the world takes a reference when hknpWorld::CreateConstraint gets it.
+	 */
+	struct hkpLimitedHingeConstraintData : public hkpConstraintData
+	{
+	public:
+		hkpLimitedHingeConstraintData() { ctor(); }
+
+		/**
+		 * Sets both bodies' frames from a pivot and a hinge axis in world space, given the bodies' transforms.
+		 */
+		void SetInWorldSpace(const hkTransformf& a_bodyA, const hkTransformf& a_bodyB, const hkVector4f& a_pivot, const hkVector4f& a_axis)
+		{
+			using func_t = decltype(&hkpLimitedHingeConstraintData::SetInWorldSpace);
+			static REL::Relocation<func_t> func{ REL::VariantID(554221, 2261900, 0x19ACD90) };  // VR: tested
+			return func(this, a_bodyA, a_bodyB, a_pivot, a_axis);
+		}
+
+		// Turns the motor on or off, and friction the other way; clears a_runtime (0x20 bytes) when it isn't null.
+		void SetMotorEnabled(void* a_runtime, bool a_enabled)
+		{
+			using func_t = decltype(&hkpLimitedHingeConstraintData::SetMotorEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1310652, 2261902) };  // VR: tested
+			return func(this, a_runtime, a_enabled);
+		}
+
+		// members
+		std::uint64_t pad18;                   // 18
+		std::uint16_t transformsType;          // 20 - the atoms' types are Havok's hkpConstraintAtom::AtomType
+		std::uint8_t  pad22[0xE];              // 22
+		hkVector4f    transformA[4];           // 30 - body A's frame: rotation columns, then the pivot
+		hkVector4f    transformB[4];           // 70 - body B's
+		std::uint16_t stabilizationType;       // B0
+		bool          stabilizationEnabled;    // B2
+		std::uint8_t  padB3;                   // B3
+		float         maxLinearImpulse;        // B4
+		float         maxAngularImpulse;       // B8
+		float         maxStabilizationAngle;   // BC
+		std::uint16_t motorType;               // C0
+		bool          motorEnabled;            // C2
+		std::uint8_t  motorAxis;               // C3
+		std::int16_t  motorOffsets[3];         // C4 - places in the constraint's runtime: 0x50, 0x54, 0x20 from the constructor
+		std::uint16_t padCA;                   // CA
+		float         motorTargetAngle;        // CC
+		void*         motor;                   // D0 - hkpConstraintMotor*, none from the constructor
+		std::uint8_t  padD8[0x10];             // D8
+		std::uint16_t frictionType;            // E8
+		bool          frictionEnabled;         // EA
+		std::uint8_t  firstFrictionAxis;       // EB
+		std::uint8_t  numFrictionAxes;         // EC
+		std::uint8_t  padED[3];                // ED
+		float         maxFrictionTorque;       // F0
+		std::uint32_t padF4;                   // F4
+		std::uint16_t limitType;               // F8
+		bool          limitEnabled;            // FA
+		std::uint8_t  limitAxis;               // FB
+		float         minAngle;                // FC - radians, -pi from the constructor
+		float         maxAngle;                // 100 - radians, pi from the constructor
+		float         angularLimitsTauFactor;  // 104
+		std::uint16_t twoDAngType;             // 108
+		std::uint8_t  freeRotationAxis;        // 10A
+		std::uint8_t  pad10B[0xD];             // 10B
+		std::uint16_t ballSocketType;          // 118
+		std::uint8_t  ballSocketData[0xE];     // 11A
+		std::uint64_t pad128;                  // 128
+
+	private:
+		hkpLimitedHingeConstraintData* ctor()
+		{
+			using func_t = decltype(&hkpLimitedHingeConstraintData::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(595492, 2261898) };  // VR: tested
+			return func(this);
+		}
+	};
+	static_assert(sizeof(hkpLimitedHingeConstraintData) == 0x130);
+	static_assert(offsetof(hkpLimitedHingeConstraintData, limitEnabled) == 0xFA);
+	static_assert(offsetof(hkpLimitedHingeConstraintData, minAngle) == 0xFC);
+
+	/**
+	 * A slider: the bodies move along one axis with limits, a motor and friction, and don't turn.
+	 */
+	struct hkpPrismaticConstraintData : public hkpConstraintData
+	{
+	public:
+		hkpPrismaticConstraintData() { ctor(); }
+
+		/**
+		 * Sets both bodies' frames from a pivot and a sliding axis in world space, given the bodies' transforms.
+		 */
+		void SetInWorldSpace(const hkTransformf& a_bodyA, const hkTransformf& a_bodyB, const hkVector4f& a_pivot, const hkVector4f& a_axis)
+		{
+			using func_t = decltype(&hkpPrismaticConstraintData::SetInWorldSpace);
+			static REL::Relocation<func_t> func{ REL::VariantID(1348990, 2262005, 0x19B1520) };  // VR: tested
+			return func(this, a_bodyA, a_bodyB, a_pivot, a_axis);
+		}
+
+		// members
+		std::uint64_t pad18;              // 18
+		std::uint16_t transformsType;     // 20
+		std::uint8_t  pad22[0xE];         // 22
+		hkVector4f    transformA[4];      // 30
+		hkVector4f    transformB[4];      // 70
+		std::uint16_t motorType;          // B0
+		bool          motorEnabled;       // B2 - false from the constructor
+		std::uint8_t  motorData[0x15];    // B3
+		std::uint16_t frictionType;       // C8
+		bool          frictionEnabled;    // CA
+		std::uint8_t  frictionData[0xD];  // CB
+		std::uint16_t angType;            // D8
+		std::uint8_t  angData[0xE];       // DA
+		std::uint16_t lin0Type;           // E8
+		std::uint8_t  lin0Axis;           // EA
+		std::uint8_t  padEB[0xD];         // EB
+		std::uint16_t lin1Type;           // F8
+		std::uint8_t  lin1Axis;           // FA
+		std::uint8_t  padFB[0xD];         // FB
+		std::uint16_t linLimitType;       // 108
+		std::uint8_t  linLimitAxis;       // 10A
+		std::uint8_t  pad10B;             // 10B
+		float         minDistance;        // 10C - -FLT_MAX from the constructor
+		float         maxDistance;        // 110 - FLT_MAX from the constructor
+		std::uint32_t pad114;             // 114
+		std::uint64_t pad118;             // 118
+
+	private:
+		hkpPrismaticConstraintData* ctor()
+		{
+			using func_t = decltype(&hkpPrismaticConstraintData::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1283447, 2262003) };  // VR: tested
+			return func(this);
+		}
+	};
+	static_assert(sizeof(hkpPrismaticConstraintData) == 0x120);
+	static_assert(offsetof(hkpPrismaticConstraintData, minDistance) == 0x10C);
 
 	/// hkpRagdollConstraintData — ragdoll constraint with cone, twist, and plane limits.
 	///

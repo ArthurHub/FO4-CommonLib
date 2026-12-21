@@ -480,9 +480,11 @@ namespace RE
 		virtual std::uint32_t GetNonViolentCrimeGoldValue(const TESFaction* a_faction);  // 135
 		virtual void          ClearAllCrimeGold(TESFaction* a_faction);                  // 136
 
+		// The global Main_CreatePlayerCharacter sets (1,800 readers in each exe). The constructor also keeps the player in
+		// a second one (1.10.163 ID 412034, 1.10.984 2690919, 1.11.x 4798212), which other libraries read on 1.10.984+.
 		[[nodiscard]] static PlayerCharacter* GetSingleton()
 		{
-			static REL::Relocation<NiPointer<PlayerCharacter>*> singleton{ REL::RelocationID(303410, 2690919, 303410, 4798212) };
+			static REL::Relocation<NiPointer<PlayerCharacter>*> singleton{ REL::RelocationID(303410, 2698073) };  // VR: tested
 			return singleton->get();
 		}
 
@@ -847,6 +849,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF7180) };  // VR: checked
 			return func(this, a_deltaSeconds, a_unk);
 		}
+
+		// Fallout 4 VR only, no ID. Shows or hides the player's weapon, as the Pip-Boy and the pause menu do: a hide culls the weapon
+		// bone at once; a show of a hidden weapon sets 12A3 bit 0x80 and arms unk8A8 (now + 0.5 s) and actionCooldown, and the player
+		// update brings the weapon back when that runs out. Keeps the state in 12A4 bit 0x01.
+		void SetWeaponShown(bool a_shown)
+		{
+			using func_t = decltype(&PlayerCharacter::SetWeaponShown);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF9E80) };  // VR: tested
+			return func(this, a_shown);
+		}
 #endif
 
 		// members
@@ -1088,7 +1100,7 @@ namespace RE
 		//   12A3 & 0x02  flips every frame
 		//   12A3 & 0x40  clear while a weapon is drawn
 		//   12A3 & 0x80  set for half a second after a full-screen menu closes
-		//   12A4 & 0x01  the player has control: 0 while a menu owns the view (lockpicking, crafting, the Pip-Boy)
+		//   12A4 & 0x01  the weapon is shown (SetWeaponShown): 0 while a menu owns the view (lockpicking, crafting, the Pip-Boy)
 		//   12A4 & 0x20  the snap turn is handed to UpdateVRUI
 		//   12A4 & 0x40  a snap turn is asked for (0xEFA980), until the stick is centred again
 		//   12A5 & 0x02  set by the player's update (0xF16A70), with the Pip-Boy and melee work that arms

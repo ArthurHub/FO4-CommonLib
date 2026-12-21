@@ -528,6 +528,33 @@ namespace RE
 	};
 	static_assert(sizeof(ObjectEquipParams) == 0x20);
 
+	/**
+	 * An equip or unequip the actor's process holds until the item's files are in: AIProcess::AddQueuedItem
+	 * (Actor::QueueEquipObject / QueueUnequipObject) makes one and links it into the middle-high data's list.
+	 */
+	class QueuedItem
+	{
+	public:
+		/**
+		 * Starts loading the item's models for a_actor, for an equip of an armor, a weapon or one of a few other
+		 * bound object types. False, with nothing queued, for an unequip, another type or a null actor.
+		 */
+		bool QueueFiles(Actor* a_actor)
+		{
+			using func_t = decltype(&QueuedItem::QueueFiles);
+			static REL::Relocation<func_t> func{ REL::RelocationID(390151, 2232597) };  // VR: tested
+			return func(this, a_actor);
+		}
+
+		// members
+		QueuedItem*       next;        // 00
+		TESBoundObject*   object;      // 08
+		ObjectEquipParams params;      // 10
+		QueuedFile*       queuedFile;  // 30 - reference counted at its own +30, made by QueueFiles
+		bool              equip;       // 38 - false for an unequip
+	};
+	static_assert(sizeof(QueuedItem) == 0x40);
+
 	// What unequips every copy of an item from an actor. It has no vtable.
 	struct UnequipObjectFunctor
 	{
@@ -1668,6 +1695,26 @@ namespace RE
 			return func(this, a_item, a_stackID);
 		}
 
+		/**
+		 * Fills a_request with a path to a_goal for the actor that controls this one, as SetPathfindingGoal does before it sends
+		 * it. a_request must hold a request already (the engine makes a PathingRequest, 0x140 bytes, 1.10.163 ID 233037): a
+		 * null one crashes. a_avoidNodes may be null. a_furnitureExits: false leaves out the furniture's exits as start points.
+		 */
+		void BuildRequest(BSTSmartPointer<BSPathingRequest>& a_request, const NiPoint3& a_goal, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes, bool a_furnitureExits)
+		{
+			using func_t = decltype(&Actor::BuildRequest);
+			static REL::Relocation<func_t> func{ REL::RelocationID(820290, 2230266) };  // VR: tested
+			return func(this, a_request, a_goal, a_cell, a_worldSpace, a_radius, a_avoidNodes, a_furnitureExits);
+		}
+
+		// Stops the look-at that SetLookAtTarget gave the actor's mover.
+		void ClearLookAtTarget()
+		{
+			using func_t = decltype(&Actor::ClearLookAtTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1345971, 2230291) };  // VR: tested
+			return func(this);
+		}
+
 		// Hits a_target with the weapon at the equip index, as a swing does that reaches it; a_projectile is null for a melee hit.
 		void CombatHit(Actor* a_target, BGSEquipIndex a_equipIndex, Projectile* a_projectile)
 		{
@@ -1682,6 +1729,17 @@ namespace RE
 			using func_t = decltype(&Actor::DifficultyLevelAdjustHealthModifier);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1269359, 2229933) };  // VR: tested
 			return func(this, a_damage);
+		}
+
+		/**
+		 * Takes off or explodes the hit's limb, as a killing hit does, by the body part's chances. a_bloodyMess uses the Bloody Mess
+		 * chances (iMess*) as if the attacker had the perk; a_dismember and a_explode force that outcome where the part allows it.
+		 */
+		void DismemberLimbs(HitData& a_hitData, const BGSObjectInstance& a_weapon, BGSBodyPartDefs::CAUSE_OF_DEATH a_causeOfDeath, bool a_bloodyMess, bool a_dismember, bool a_explode)
+		{
+			using func_t = decltype(&Actor::DismemberLimbs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(348276, 2230058) };  // VR: tested
+			return func(this, a_hitData, a_weapon, a_causeOfDeath, a_bloodyMess, a_dismember, a_explode);
 		}
 
 		// Takes health from the actor, with the difficulty's factor when the player is in it. True when that killed it.
@@ -2343,6 +2401,17 @@ namespace RE
 			using func_t = decltype(&Actor::SetAngryAtPlayer);
 			static REL::Relocation<func_t> func{ REL::RelocationID(107262, 2229876) };  // VR: tested
 			return func(this, a_angry);
+		}
+
+		/**
+		 * Has the actor's mover turn its look to a_heading (radians) at a_rate; FLT_MIN takes the race's rate, or 5 without one.
+		 * The engine passes 1.0 for a_unk3 and a_unk4, which go to the movement controller unread here.
+		 */
+		void SetLookAtTarget(float a_heading, float a_rate, float a_unk3, float a_unk4)
+		{
+			using func_t = decltype(&Actor::SetLookAtTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1387228, 2230285) };  // VR: tested
+			return func(this, a_heading, a_rate, a_unk3, a_unk4);
 		}
 
 		void SetPathfindingGoal(const BSTSmartPointer<BSPathingRequest>& a_request)

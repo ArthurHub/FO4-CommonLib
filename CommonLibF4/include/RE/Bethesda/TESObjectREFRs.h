@@ -224,6 +224,15 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(41382, 2214541) };
 			return func(this, a_performModifyInitialAnimationStateC);
 		}
+
+		// Updates the holder's graph manager by a_delta seconds, between the Pre- and PostUpdateAnimationGraphManager
+		// virtuals. False when ShouldUpdateAnimation says no or there is no manager.
+		bool UpdateAnimationGraphManager(float a_delta)
+		{
+			using func_t = decltype(&IAnimationGraphManagerHolder::UpdateAnimationGraphManager);
+			static REL::Relocation<func_t> func{ REL::RelocationID(973903, 2214535) };  // VR: tested
+			return func(this, a_delta);
+		}
 	};
 	static_assert(sizeof(IAnimationGraphManagerHolder) == 0x8);
 
@@ -238,6 +247,40 @@ namespace RE
 
 		// add
 		virtual void BackgroundTaskFinishedLoading() { return; }  // 01
+
+		// Makes one in a_storage (0x18 bytes, 8-aligned) with the engine's constructor; the class is abstract here.
+		// Undo it with Destruct, which leaves the storage to its owner.
+		static SimpleAnimationGraphManagerHolder* Construct(void* a_storage)
+		{
+			using func_t = SimpleAnimationGraphManagerHolder* (*)(void*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(705730, 2214626) };  // VR: tested
+			return func(a_storage);
+		}
+
+		// The engine's destructor, without freeing the memory: releases the manager and the loading task.
+		void Destruct()
+		{
+			using func_t = void (*)(SimpleAnimationGraphManagerHolder*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(877940, 2214627) };  // VR: tested
+			return func(this);
+		}
+
+		// Starts loading a manager for the behavior projects (TESObjectREFR::PopulateGraphProjectsToLoad gives a
+		// reference's) on a background task. False when a_projects is empty or the task wasn't made.
+		bool CreateBackgroundSimpleManager(BSScrapArray<BSStaticStringT<260>>& a_projects, IO_TASK_PRIORITY a_priority)
+		{
+			using func_t = decltype(&SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager);
+			static REL::Relocation<func_t> func{ REL::RelocationID(80085, 2214628) };  // VR: tested
+			return func(this, a_projects, a_priority);
+		}
+
+		// True when no loading task is left or it has finished; animationGraphManager is set then if it loaded.
+		[[nodiscard]] bool IsAnimationLoadingComplete()
+		{
+			using func_t = decltype(&SimpleAnimationGraphManagerHolder::IsAnimationLoadingComplete);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1275535, 2214631) };  // VR: tested
+			return func(this);
+		}
 
 		// members
 		BSTSmartPointer<BSAnimationGraphManager>          animationGraphManager;  // 08
@@ -1173,6 +1216,19 @@ namespace RE
 			using func_t = decltype(&TESObjectREFR::CanBeMoved);
 			static REL::Relocation<func_t> func{ REL::RelocationID(683719, 2200898) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Whether a_object may be taken off: false when it can't be held in a container, or when its stack equipped in
+		 * a_slot's index is locked (BGSInventoryItem::Stack::Flag::kEquipStateLocked). The stack is found by a_object's
+		 * instance data and the index: pass the equipped stack's own instance data (a weapon's isn't null) and the item's
+		 * own slot (BGSEquipType::GetEquipSlotForForm), or no stack matches and the answer is true.
+		 */
+		[[nodiscard]] bool CanUnequipObject(const BGSObjectInstance& a_object, const BGSEquipSlot* a_slot)
+		{
+			using func_t = decltype(&TESObjectREFR::CanUnequipObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1542743, 2200942) };  // VR: tested
+			return func(this, a_object, a_slot);
 		}
 
 		// The container of its base form, null when that has none.

@@ -9,6 +9,7 @@
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpBodyId.h"
 #include "RE/Havok/hknpCharacterContext.h"
+#include "RE/Havok/hknpCharacterProxy.h"
 #include "RE/Havok/hknpCharacterState.h"
 #include "RE/Havok/hknpCharacterSurfaceInfo.h"
 #include "RE/NetImmerse/NiCollisionObject.h"
@@ -950,4 +951,44 @@ namespace RE
 		bool                                                                   inAirPreMove;               // 442
 	};
 	static_assert(sizeof(bhkCharacterController) == 0x450);
+
+	/**
+	 * The character controller of an actor that moves by a character proxy (the player's and most NPCs'). Its
+	 * listener base gets the proxy's callbacks; ProcessConstraintsCallback is where it pushes and is pushed.
+	 */
+	class __declspec(novtable) bhkCharProxyController :
+		public hknpCharacterProxyListener,  // 000
+		public bhkCharacterController       // 010
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::bhkCharProxyController };
+		static constexpr auto VTABLE{ VTABLE::bhkCharProxyController };
+
+		// override (hknpCharacterProxyListener)
+		void ProcessConstraintsCallback(const hknpCharacterProxy* a_proxy, const hkArray<hknpCharacterProxyContact>& a_manifold, hkSimplexSolverInput& a_input) override;  // 04
+
+		// The Havok proxy of its bhkCharacterProxy, a hknpBSCharacterProxy; null before the controller is set up.
+		[[nodiscard]] hknpCharacterProxy* GetCharacterProxy() const noexcept { return characterProxy.proxy; }
+
+		struct CharacterProxy
+		{
+		public:
+			// members
+			void*               vtable;    // 00 - bhkCharacterProxy's
+			std::uint32_t       refCount;  // 08
+			std::uint32_t       pad0C;     // 0C
+			hknpCharacterProxy* proxy;     // 10 - hkRefPtr; bhkCharacterProxy::Init makes it
+			std::uint64_t       unk18;     // 18
+		};
+		static_assert(sizeof(CharacterProxy) == 0x20);
+
+		// members
+		std::uint64_t  unk460[2];       // 460
+		CharacterProxy characterProxy;  // 470 - a bhkCharacterProxy, made in place
+		std::uint8_t   unk490[0x420];   // 490
+		std::uint32_t  unk8B0;          // 8B0 - -1 from the constructor
+		std::uint8_t   unk8B4;          // 8B4
+		std::uint64_t  unk8B8;          // 8B8
+	};
+	static_assert(sizeof(bhkCharProxyController) == 0x8C0);
 }

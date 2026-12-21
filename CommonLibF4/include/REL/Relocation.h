@@ -262,6 +262,21 @@ namespace REL
 
 	void safe_fill(std::uintptr_t a_dst, std::uint8_t a_value, std::size_t a_count);
 
+	namespace detail
+	{
+		/**
+		 * The message of a call through a relocation the running game has no address for: a_function is the binding.
+		 */
+		[[nodiscard]] inline std::string no_address_message(std::string_view a_function, std::string_view a_gameVersion)
+		{
+			return std::format(
+				"A function this plugin calls{} has no address in this version of the game.\n"
+				"This means this script extender plugin does not support this version of the game yet.\n"
+				"Game version: {}",
+				a_function.empty() ? std::string() : std::format(" ({})", a_function), a_gameVersion);
+		}
+	}
+
 	template <class T = std::uintptr_t>
 	class Relocation
 	{
@@ -307,13 +322,14 @@ namespace REL
 		explicit Relocation(RelocationID a_id, VariantOffset a_offset) :
 			_impl{ a_id.address() + a_offset.offset() } {}
 
-		// An Address Library ID on flat and a fixed offset on FO4VR, for what the FO4VR
-		// database has no ID for.
-		explicit Relocation(VariantID a_id) :
-			_impl{ a_id.address() } {}
+		// An Address Library ID on flat and a fixed offset on FO4VR, for what the FO4VR database has no ID for. A runtime
+		// the VariantID has no address for leaves address() 0, so code can test for it; a call through it stops the
+		// plugin with a message naming a_where, the binding's line, instead of calling 0.
+		explicit Relocation(VariantID a_id, std::source_location a_where = std::source_location::current()) :
+			_impl{ a_id.address() }, _where{ a_where } {}
 
-		explicit Relocation(VariantID a_id, std::ptrdiff_t a_offset) :
-			_impl{ a_id.address() + a_offset } {}
+		explicit Relocation(VariantID a_id, std::ptrdiff_t a_offset, std::source_location a_where = std::source_location::current()) :
+			_impl{ a_id.address() ? a_id.address() + a_offset : 0 }, _where{ a_where } {}
 
 		constexpr Relocation& operator=(std::uintptr_t a_address) noexcept
 		{
@@ -364,11 +380,17 @@ namespace REL
 			noexcept(std::is_nothrow_invocable_v<const value_type&, Args...>)
 			requires(std::invocable<const value_type&, Args...>)
 		{
+			if (_impl == 0) [[unlikely]] {
+				fail_no_address();
+			}
 			return REL::invoke(get(), std::forward<Args>(a_args)...);
 		}
 
 		[[nodiscard]] constexpr std::uintptr_t address() const noexcept { return _impl; }
-		[[nodiscard]] std::size_t              offset() const { return _impl - base(); }
+
+		// Where a relocation made from a VariantID was declared: the binding a call without an address names.
+		[[nodiscard]] constexpr const std::source_location& where() const noexcept { return _where; }
+		[[nodiscard]] std::size_t                           offset() const { return _impl - base(); }
 
 		[[nodiscard]] value_type get() const
 			noexcept(std::is_nothrow_copy_constructible_v<value_type>)
@@ -459,7 +481,13 @@ namespace REL
         [[nodiscard]] static std::uintptr_t base() { return Module::get().base(); }
 		// clang-format on
 
-		std::uintptr_t _impl{ 0 };
+		[[noreturn]] void fail_no_address() const
+		{
+			stl::report_and_fail(detail::no_address_message(_where.function_name(), Module::get().version().string()), _where);
+		}
+
+		std::uintptr_t       _impl{ 0 };
+		std::source_location _where{};
 	};
 
 	/**

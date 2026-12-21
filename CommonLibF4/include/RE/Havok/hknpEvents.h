@@ -91,6 +91,24 @@ namespace RE
 	static_assert(sizeof(hknpManifoldProcessedEvent) == 0xB0);
 
 	/**
+	 * Up to four contact points of two bodies, with one normal: what hknpContactImpulseEvent::CalculateContactPointPositions
+	 * fills, and the end of hknpManifoldProcessedEvent.
+	 */
+	struct hkcdManifold4
+	{
+	public:
+		// members
+		std::int32_t  numPoints;     // 00 - up to 4
+		float         minDistance;   // 04 - the least of distances
+		std::uint64_t pad08;         // 08
+		hkVector4f    normal;        // 10
+		hkVector4f    unk20;         // 20
+		float         distances[4];  // 30 - per point, negative when the bodies overlap
+		hkVector4f    positions[4];  // 40 - in Havok's units
+	};
+	static_assert(sizeof(hkcdManifold4) == 0x80);
+
+	/**
 	 * The solver pushed two bodies apart. Only raised for bodies with kRaiseContactImpulseEvents. A keyframed body has it
 	 * too: it is the game's own FOCollisionListener that ignores those.
 	 */
@@ -105,6 +123,17 @@ namespace RE
 			kContinued = 3,  // not raised unless the contact asks for it
 			kNoCache = 4     // the contact has no cache, so nothing is known of the step before
 		};
+
+		/**
+		 * The contact points of the event's manifold, from its cache and the bodies' motions now. Call it from the event's
+		 * handler: the cache is gone after the step.
+		 */
+		void CalculateContactPointPositions(hknpWorld* a_world, hkcdManifold4* a_manifold) const
+		{
+			using func_t = decltype(&hknpContactImpulseEvent::CalculateContactPointPositions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1415603, 2257618) };  // VR: tested
+			return func(this, a_world, a_manifold);
+		}
 
 		// members
 		hknpBodyId    bodyIds[2];          // 08

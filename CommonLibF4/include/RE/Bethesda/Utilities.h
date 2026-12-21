@@ -86,6 +86,23 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(35074, 2214271) };
 			return func(a_ref, a_evn);
 		}
+
+		// True when each graph of the manager has loaded its sub-graph in a_handles (or a_handles is empty); queues the
+		// loads not started yet at a_priority. False for a null manager.
+		[[nodiscard]] inline bool IsAnimationSubGraphLoaded(BSTSmartPointer<BSAnimationGraphManager>& a_manager, BSTSmallArray<SubgraphHandle, 2>& a_handles, IO_TASK_PRIORITY& a_priority)
+		{
+			using func_t = decltype(&IsAnimationSubGraphLoaded);
+			static REL::Relocation<func_t> func{ REL::RelocationID(367210, 2214335) };  // VR: tested
+			return func(a_manager, a_handles, a_priority);
+		}
+
+		// Releases the manager's graphs' sub-graphs in a_handles. Does nothing for empty a_handles.
+		inline void ReleaseSubGraph(BSTSmartPointer<BSAnimationGraphManager>& a_manager, BSTSmallArray<SubgraphHandle, 2>& a_handles)
+		{
+			using func_t = decltype(&ReleaseSubGraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(7503, 2214336) };  // VR: tested
+			return func(a_manager, a_handles);
+		}
 	}
 
 	namespace BGSAnimationSystemUtils
@@ -108,6 +125,16 @@ namespace RE
 			return func(a_graphHolder, a_infoOut);
 		}
 
+		// Asks for the sub-graphs that the target keywords pick for the actor's visuals race in a_role (an index of the
+		// race's sub-graph data), one handle and identifier per graph of a_manager. Load them with
+		// AnimationSystemUtils::IsAnimationSubGraphLoaded, free them with ReleaseSubGraph. False when the actor has no race.
+		inline bool RequestAnimationSubGraph(Actor& a_actor, BSAnimationGraphManager& a_manager, std::int32_t& a_role, BSScrapArray<IKeywordFormBase*>& a_targetKeywords, IO_TASK_PRIORITY& a_priority, BSTSmallArray<SubgraphHandle, 2>& a_handles, BSTSmallArray<SubgraphIdentifier, 2>& a_identifiers)
+		{
+			using func_t = decltype(&RequestAnimationSubGraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(185117, 2236382) };  // VR: tested
+			return func(a_actor, a_manager, a_role, a_targetKeywords, a_priority, a_handles, a_identifiers);
+		}
+
 		inline bool InitializeActorInstant(Actor& a_actor, bool a_update3D)
 		{
 			using func_t = decltype(&InitializeActorInstant);
@@ -122,6 +149,35 @@ namespace RE
 			return func(a_refr);
 		}
 	};
+
+	namespace MiddleHighUtil
+	{
+		// Adds the keyword holders of the actor's equipped weapons to a_keywords.
+		inline void AddActorWeaponsToTargetKeywords(Actor& a_actor, BSScrapArray<IKeywordFormBase*>& a_keywords)
+		{
+			using func_t = decltype(&AddActorWeaponsToTargetKeywords);
+			static REL::Relocation<func_t> func{ REL::RelocationID(9003, 2232588) };  // VR: tested
+			return func(a_actor, a_keywords);
+		}
+
+		// Adds the item's keyword holder (its form's BGSKeywordForm::GetInstanceKeywordData for its instance data) to
+		// a_keywords, when it has one.
+		inline void AddItemToTargetKeywords(BGSObjectInstance& a_item, BSScrapArray<IKeywordFormBase*>& a_keywords)
+		{
+			using func_t = decltype(&AddItemToTargetKeywords);
+			static REL::Relocation<func_t> func{ REL::RelocationID(403882, 2232596) };  // VR: tested
+			return func(a_item, a_keywords);
+		}
+	}
+
+	// Whether the weapon sub-graphs that the actor's weapons pick differ from a_current, such as the actor's
+	// MiddleHighProcessData::currentWeaponSubGraphID. The engine's own is in an anonymous namespace.
+	[[nodiscard]] inline bool IsWeaponAnimationChangeNecessary(Actor& a_actor, const BSTSmallArray<SubgraphIdentifier, 2>& a_current)
+	{
+		using func_t = decltype(&IsWeaponAnimationChangeNecessary);
+		static REL::Relocation<func_t> func{ REL::RelocationID(331808, 2232157) };  // VR: tested
+		return func(a_actor, a_current);
+	}
 
 	namespace PerkUtilities
 	{

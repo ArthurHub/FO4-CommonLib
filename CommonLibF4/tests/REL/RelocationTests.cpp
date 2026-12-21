@@ -53,3 +53,20 @@ TEST_CASE("invoke: a member function's class result is whole, and the only one l
 	}
 	CHECK(Result::alive == 0);
 }
+
+TEST_CASE("Relocation: a VariantID with no address keeps address 0, and a call names its binding", "[REL][Relocation]")
+{
+	// no address in any runtime: what VariantID(0, 0, vr) is on flat
+	const REL::Relocation<void (*)()> missing{ REL::VariantID(0, 0, 0) };
+	const auto                        line = std::source_location::current().line() - 1;
+	CHECK(missing.address() == 0);
+	CHECK(missing.where().line() == line);
+
+	const REL::Relocation<std::uintptr_t> offset{ REL::VariantID(0, 0, 0), 0x10 };
+	CHECK(offset.address() == 0);
+
+	const auto message = REL::detail::no_address_message("RE::PlayerCharacter::SetWeaponShown", "1.11.240.0");
+	CHECK(message.find("(RE::PlayerCharacter::SetWeaponShown)") != std::string::npos);
+	CHECK(message.find("Game version: 1.11.240.0") != std::string::npos);
+	CHECK(REL::detail::no_address_message("", "1.10.984.0").starts_with("A function this plugin calls has no address"));
+}

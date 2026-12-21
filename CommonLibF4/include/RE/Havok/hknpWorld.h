@@ -84,6 +84,7 @@ namespace RE
 	class hkSecondaryCommandDispatcher;
 	class hknpActionManager;
 	class hknpBodyQualityLibrary;
+	class hknpCollisionFilter;
 	class hknpBroadPhase;
 	class hknpCollisionCacheManager;
 	class hknpCollisionDispatcher;
@@ -953,6 +954,15 @@ namespace RE
 			typedef void                   func_t(hknpWorld*, hknpBodyId, std::uint32_t, std::int32_t);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1114792, 2255626) };  // VR: tested
 			func(this, a_bodyId, a_filterInfo, a_rebuildCachesMode);
+		}
+
+		/**
+		 * The filter the world asks whether two bodies collide: the engine's is bhkCollisionFilter's singleton, by its
+		 * layers. It is the modifier manager's, at 0x5E8 on every runtime.
+		 */
+		[[nodiscard]] hknpCollisionFilter* GetCollisionFilter() const noexcept
+		{
+			return modifierManager ? *reinterpret_cast<hknpCollisionFilter* const*>(reinterpret_cast<std::uintptr_t>(modifierManager) + 0x5E8) : nullptr;
 		}
 
 		/// Rebuild collision caches for a body after changing its properties.

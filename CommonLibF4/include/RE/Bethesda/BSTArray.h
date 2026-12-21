@@ -155,7 +155,9 @@ namespace RE
 	private:
 		// members
 		size_type _capacity: 31 { 0 };  // 00:00
-		size_type _local: 1 { 0 };      // 00:31
+		// The engine's constructor sets it, and its own growth keeps the elements inline (by the capacity alone) while
+		// it is set: an array made with it clear would be grown in place and then read from a null _heap.
+		size_type _local: 1 { 1 };  // 00:31
 		union
 		{
 			void*     _heap{ nullptr };

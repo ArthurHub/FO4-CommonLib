@@ -1,0 +1,120 @@
+#pragma once
+
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkRefPtr.h"
+#include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
+#include "RE/Havok/hknpBodyId.h"
+
+namespace RE
+{
+	class hknpCharacterProxy;
+	class hknpShape;
+	class hknpWorld;
+	struct hkContactPoint;
+	struct hkSimplexSolverInput;
+	struct hknpCharacterObjectInteractionEvent;
+	struct hknpCharacterObjectInteractionResult;
+
+	/**
+	 * One surface a character proxy touches: an element of its manifold.
+	 */
+	struct hknpCharacterProxyContact
+	{
+	public:
+		// members
+		hkVector4f    position;          // 00
+		hkVector4f    separatingNormal;  // 10
+		float         unk20;             // 20
+		std::uint32_t unk24;             // 24
+		hknpBodyId    bodyId;            // 28 - the body touched
+		std::uint32_t unk2C;             // 2C
+		std::uint64_t unk30;             // 30
+		std::uint64_t unk38;             // 38
+	};
+	static_assert(sizeof(hknpCharacterProxyContact) == 0x40);
+
+	/**
+	 * Told what a character proxy runs into. A mod's own listener derives from it, sets memSizeAndRefCount to 1 (a
+	 * memory size of 0 keeps the proxy from counting references to it) and goes in with hknpCharacterProxy::AddListener.
+	 */
+	class __declspec(novtable) hknpCharacterProxyListener :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpCharacterProxyListener };
+		static constexpr auto VTABLE{ VTABLE::hknpCharacterProxyListener };
+
+		// add
+		virtual void ProcessConstraintsCallback([[maybe_unused]] const hknpCharacterProxy* a_proxy, [[maybe_unused]] const hkArray<hknpCharacterProxyContact>& a_manifold, [[maybe_unused]] hkSimplexSolverInput& a_input) { return; }          // 04 - the surfaces it is about to be solved against
+		virtual void ContactPointAddedCallback([[maybe_unused]] const hknpCharacterProxy* a_proxy, [[maybe_unused]] const hknpCharacterProxyContact& a_contact) { return; }                                                                     // 05
+		virtual void ContactPointRemovedCallback([[maybe_unused]] const hknpCharacterProxy* a_proxy, [[maybe_unused]] const hknpCharacterProxyContact& a_contact) { return; }                                                                   // 06
+		virtual void CharacterInteractionCallback([[maybe_unused]] hknpCharacterProxy* a_proxy, [[maybe_unused]] hknpCharacterProxy* a_otherProxy, [[maybe_unused]] const hkContactPoint& a_contact) { return; }                                // 07
+		virtual void ObjectInteractionCallback([[maybe_unused]] hknpCharacterProxy* a_proxy, [[maybe_unused]] const hknpCharacterObjectInteractionEvent& a_event, [[maybe_unused]] hknpCharacterObjectInteractionResult& a_result) { return; }  // 08
+		virtual void ShapeChangedCallback([[maybe_unused]] hknpCharacterProxy* a_proxy) { return; }                                                                                                                                             // 09 - also when it is added
+		virtual void PostSolveCallback([[maybe_unused]] hknpCharacterProxy* a_proxy) { return; }                                                                                                                                                // 0A - from the proxy's world post-solve signal
+		virtual void TriggerVolumeInteractionCallback([[maybe_unused]] hknpCharacterProxy* a_proxy, [[maybe_unused]] hknpBodyId a_triggerBody, [[maybe_unused]] std::uint32_t a_shapeKey, [[maybe_unused]] std::uint32_t a_status) { return; }  // 0B
+	};
+	static_assert(sizeof(hknpCharacterProxyListener) == 0x10);
+
+	/**
+	 * Havok's character proxy: a shape cast through the world each step. The engine's is a hknpBSCharacterProxy,
+	 * made by bhkCharacterProxy::Init; bhkCharProxyController::GetCharacterProxy finds an actor's.
+	 */
+	class __declspec(novtable) hknpCharacterProxy :
+		public hkReferencedObject  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpCharacterProxy };
+		static constexpr auto VTABLE{ VTABLE::hknpCharacterProxy };
+
+		using Contact = hknpCharacterProxyContact;
+
+		// Adds a listener, with a reference on it, and calls its ShapeChangedCallback.
+		void AddListener(hknpCharacterProxyListener* a_listener)
+		{
+			using func_t = decltype(&hknpCharacterProxy::AddListener);
+			static REL::Relocation<func_t> func{ REL::RelocationID(723671, 2266311) };  // VR: tested
+			return func(this, a_listener);
+		}
+
+		// Removes a listener and releases the proxy's reference on it.
+		void RemoveListener(hknpCharacterProxyListener* a_listener)
+		{
+			using func_t = decltype(&hknpCharacterProxy::RemoveListener);
+			static REL::Relocation<func_t> func{ REL::RelocationID(363893, 2266312) };  // VR: tested
+			return func(this, a_listener);
+		}
+
+		// Gives the proxy another shape (with a reference) and rebuilds its manifold; the body it collects with too.
+		void SetShape(hknpShape* a_shape)
+		{
+			using func_t = decltype(&hknpCharacterProxy::SetShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1369577, 2266009) };  // VR: tested
+			return func(this, a_shape);
+		}
+
+		// Calls every listener's ProcessConstraintsCallback, the last added first: what the proxy does before it solves.
+		void FireConstraintsProcessed(hkArray<Contact>& a_manifold, hkSimplexSolverInput& a_input)
+		{
+			using func_t = decltype(&hknpCharacterProxy::FireConstraintsProcessed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(429540, 2266316) };  // VR: tested
+			return func(this, a_manifold, a_input);
+		}
+
+		// members
+		hkArray<Contact>                     manifold;      // 010
+		hkRefPtr<hknpShape>                  shape;         // 020
+		std::uint64_t                        unk028;        // 028
+		hknpBodyId                           bodyId;        // 030 - the body it collects with, 0x7FFFFFFF without one
+		std::uint32_t                        unk034;        // 034
+		hknpWorld*                           world;         // 038
+		std::uint8_t                         unk040[0x30];  // 040
+		hkVector4f                           position;      // 070
+		std::uint8_t                         unk080[0x80];  // 080
+		hkArray<hknpCharacterProxyListener*> listeners;     // 100
+		hkArray<void*>                       unk110;        // 110
+		std::uint8_t                         unk120[0x10];  // 120
+	};
+	static_assert(sizeof(hknpCharacterProxy) == 0x130);
+}

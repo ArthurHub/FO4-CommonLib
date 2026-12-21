@@ -2317,6 +2317,18 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The voice file's name for this response of a_info, without folder or extension, into a_buffer (MAX_PATH chars):
+		 * "<info form ID, 8 hex digits>_<response number>", with the topic's name in front when a_withTopicName. 1.10.163
+		 * and later take the light plugin's 3 hex digits of the ID; VR all 6. Writes nothing when a_topic is null.
+		 */
+		void GetAudioFileName(char* a_buffer, TESTopic* a_topic, TESTopicInfo* a_info, bool a_withTopicName)
+		{
+			using func_t = decltype(&TESResponse::GetAudioFileName);
+			static REL::Relocation<func_t> func{ REL::VariantID(713394, 2208290, 0x5FCE20) };  // VR: tested
+			return func(this, a_buffer, a_topic, a_info, a_withTopicName);
+		}
+
 		// Members
 		BGSLocalizedString                                    responseText;
 		TESResponse*                                          pNext;

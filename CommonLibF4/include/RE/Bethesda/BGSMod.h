@@ -232,6 +232,17 @@ namespace RE::BGSMod
 				return func(this);
 			}
 
+			/**
+			 * Loads the mod's model, scaled as the reference a_root belongs to, swaps its materials for a_instanceData (may be
+			 * null) and connects it to a_root's connect points. a_nodeSuffix is the GetNodeSuffix part of the names; "" for none.
+			 */
+			bool TryAttach3DRecurse(NiNode* a_root, const char* a_nodeSuffix, TBO_InstanceData* a_instanceData)
+			{
+				using func_t = decltype(&Mod::TryAttach3DRecurse);
+				static REL::Relocation<func_t> func{ REL::RelocationID(832528, 2197531) };  // VR: tested
+				return func(this, a_root, a_nodeSuffix, a_instanceData);
+			}
+
 			void SetLooseMod(TESObjectMISC* misc)
 			{
 				using func_t = decltype(&Mod::SetLooseMod);

@@ -149,6 +149,47 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The plugin's cell offset data of this world, made empty (bounds inverted) and kept in offsetDataMap when it has none.
+		 * A file is looked up by its thread-safe parent, as GetOffsetData does.
+		 */
+		OFFSET_DATA* CreateOffsetData(TESFile* a_file)
+		{
+			using func_t = decltype(&TESWorldSpace::CreateOffsetData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(320570, 2202942) };  // VR: tested
+			return func(this, a_file);
+		}
+
+		/**
+		 * Puts a_file's read position on the cell at (a_x, a_y), in cells: by the offset data when the file has it, else by
+		 * searching its groups. TESFile::SetOffset opens the file when it is closed. False when the file has no such cell.
+		 */
+		bool FindCellInFile(TESFile* a_file, std::int32_t a_x, std::int32_t a_y)
+		{
+			using func_t = decltype(&TESWorldSpace::FindCellInFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1012650, 2202847) };  // VR: tested
+			return func(this, a_file, a_x, a_y);
+		}
+
+		/**
+		 * The index of the cell at (a_x, a_y) in the file's cellFileOffsets: (x - minX) + (y - minY) * width, the bounds in cells.
+		 * -1 when the file has no offset data or the cell is outside it.
+		 */
+		[[nodiscard]] std::int32_t GetIndexForCellCoord(TESFile* a_file, std::int32_t a_x, std::int32_t a_y)
+		{
+			using func_t = decltype(&TESWorldSpace::GetIndexForCellCoord);
+			static REL::Relocation<func_t> func{ REL::RelocationID(266861, 2202849) };  // VR: tested
+			return func(this, a_file, a_x, a_y);
+		}
+
+		// The plugin's cell offset data of this world in offsetDataMap, null when it has none.
+		[[nodiscard]] OFFSET_DATA* GetOffsetData(TESFile* a_file)
+		{
+			using func_t = decltype(&TESWorldSpace::GetOffsetData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1384464, 2202941) };  // VR: tested
+			return func(this, a_file);
+		}
+
 		// members
 		BSTHashMap<std::int32_t, TESObjectCELL*>                       cellMap;                  // 040
 		TESObjectCELL*                                                 persistentCell;           // 070
