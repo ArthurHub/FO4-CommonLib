@@ -84,6 +84,7 @@ namespace F4SE
 			std::uint32_t interfaceVersion;
 			void(F4SEAPI* AddTask)(void*);
 			void(F4SEAPI* AddUITask)(void*);
+			void(F4SEAPI* AddTaskPermanent)(void*);  // 0.7.0+, flat only: past the end of older F4SE's
 		};
 
 		struct F4SEObjectInterface
@@ -129,6 +130,24 @@ namespace F4SE
 		[[nodiscard]] std::string_view GetSaveFolderName() const { return (F4SEVersion() >= REL::Version(0, 7, 1, 0) && GetProxy().GetSaveFolderName() && !GetProxy().GetSaveFolderName()[0]) ? GetProxy().GetSaveFolderName() : (REL::Module::IsVR() ? "Fallout4VR"sv : "Fallout4"sv); }
 		[[nodiscard]] bool             IsEditor() const noexcept { return GetProxy().isEditor != 0; }
 		[[nodiscard]] REL::Version     RuntimeVersion() const noexcept { return MakeVersion(GetProxy().runtimeVersion); }
+	};
+
+	/**
+	 * What F4SEPlugin_Preload gets: F4SE 0.7.0 and later (flat 1.10.980+) call it before the game's own code starts, with only
+	 * the trampoline interface to query. F4SE for 1.10.163 and F4SEVR never call it, so a plugin that needs one also
+	 * exports F4SEPlugin_Load.
+	 */
+	class PreLoadInterface :
+		public QueryInterface
+	{
+	public:
+		enum : std::uint32_t
+		{
+			kInvalid = 0,
+			kTrampoline = 7
+		};
+
+		[[nodiscard]] void* QueryInterface(std::uint32_t a_id) const { return GetProxy().QueryInterface(a_id); }
 	};
 
 	class LoadInterface :
@@ -382,6 +401,10 @@ namespace F4SE
 		void AddTask(std::function<void()> a_task) const { AddTask(new TaskDelegate(std::move(a_task))); }
 		void AddUITask(ITaskDelegate* a_task) const { GetProxy().AddUITask(a_task); }
 		void AddUITask(std::function<void()> a_task) const { AddUITask(new TaskDelegate(std::move(a_task))); }
+
+		[[nodiscard]] static bool HasTaskPermanent() noexcept;
+		bool                      AddTaskPermanent(ITaskDelegate* a_task) const;
+		bool                      AddTaskPermanent(std::function<void()> a_task) const;
 	};
 
 	class ObjectInterface

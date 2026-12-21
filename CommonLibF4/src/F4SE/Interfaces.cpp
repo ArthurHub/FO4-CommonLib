@@ -7,6 +7,40 @@
 
 namespace F4SE
 {
+	/**
+	 * Whether the running F4SE has AddTaskPermanent: flat F4SE 0.7.0 and later. Its interface version didn't change
+	 * with it, so the F4SE version is what tells; F4SE for 1.10.163 (0.6.23) and F4SEVR (0.6.21) lack it.
+	 */
+	bool TaskInterface::HasTaskPermanent() noexcept
+	{
+		return !REL::Module::IsVR() && GetF4SEVersion() >= REL::Version(0, 7, 0, 0);
+	}
+
+	/**
+	 * Runs a_task on the game thread every frame, under F4SE's task lock, for the rest of the session: F4SE never
+	 * deletes it. False, keeping a_task the caller's, when F4SE lacks it (see HasTaskPermanent). The task must not add
+	 * another permanent task: F4SE is walking the list it would grow.
+	 */
+	bool TaskInterface::AddTaskPermanent(ITaskDelegate* a_task) const
+	{
+		if (!HasTaskPermanent()) {
+			log::warn("F4SE {} has no permanent tasks"sv, GetF4SEVersion().string());
+			return false;
+		}
+		GetProxy().AddTaskPermanent(a_task);
+		return true;
+	}
+
+	bool TaskInterface::AddTaskPermanent(std::function<void()> a_task) const
+	{
+		const auto task = new TaskDelegate(std::move(a_task));
+		if (!AddTaskPermanent(task)) {
+			delete task;
+			return false;
+		}
+		return true;
+	}
+
 	bool MessagingInterface::RegisterListener(EventCallback* a_handler, stl::zstring a_sender) const
 	{
 		const auto success =

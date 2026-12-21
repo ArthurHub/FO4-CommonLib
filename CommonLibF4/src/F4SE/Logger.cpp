@@ -27,11 +27,20 @@ namespace F4SE::log
 
 	void init()
 	{
+		init(InitInfo{});
+	}
+
+	/**
+	 * The plugin's log, in F4SE's folder of the game's documents, with a_info's name, level and pattern; the
+	 * debugger's output too.
+	 */
+	void init(const InitInfo& a_info)
+	{
 		auto path = log_directory();
 		if (!path)
 			return;
 
-		*path /= std::format("{}.log", F4SE::GetPluginName());
+		*path /= std::format("{}.log", a_info.logName ? std::string_view{ a_info.logName } : F4SE::GetPluginName());
 
 		std::vector<spdlog::sink_ptr> sinks{
 			std::make_shared<spdlog::sinks::basic_file_sink_mt>(path->string(), true),
@@ -39,14 +48,9 @@ namespace F4SE::log
 		};
 
 		auto logger = std::make_shared<spdlog::logger>("global", sinks.begin(), sinks.end());
-#ifndef NDEBUG
-		logger->set_level(spdlog::level::debug);
-		logger->flush_on(spdlog::level::debug);
-#else
-		logger->set_level(spdlog::level::info);
-		logger->flush_on(spdlog::level::info);
-#endif
+		logger->set_level(a_info.logLevel);
+		logger->flush_on(a_info.logLevel);
 		spdlog::set_default_logger(std::move(logger));
-		spdlog::set_pattern("[%T.%e] [%=5t] [%L] %v");
+		spdlog::set_pattern(a_info.logPattern ? a_info.logPattern : "[%T.%e] [%=5t] [%L] %v");
 	}
 }

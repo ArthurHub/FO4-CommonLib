@@ -89,6 +89,7 @@
 #include "RE/Bethesda/BSScript/Array.h"
 #include "RE/Bethesda/BSScript/ArrayWrapper.h"
 #include "RE/Bethesda/BSScript/CompiledScriptLoader.h"
+#include "RE/Bethesda/BSScript/ENUM_TYPE_ID.h"
 #include "RE/Bethesda/BSScript/ErrorLogger.h"
 #include "RE/Bethesda/BSScript/ICachedErrorMessage.h"
 #include "RE/Bethesda/BSScript/IClientVM.h"

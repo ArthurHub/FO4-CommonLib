@@ -195,6 +195,12 @@ namespace RE
 				const BSFixedString&           a_eventName,
 				BSScrapArray<Variable>         a_args);
 
+			void SendEventPacked(
+				std::uint64_t                                 a_objHandle,
+				const BSFixedString&                          a_eventName,
+				const BSScrapArray<Variable>&                 a_args,
+				const BSTSmartPointer<IStackCallbackFunctor>& a_callback);
+
 			void PostError(std::string_view a_msg, std::uint32_t a_stackID, ErrorLogger::Severity a_severity)
 			{
 				class ErrorImpl :

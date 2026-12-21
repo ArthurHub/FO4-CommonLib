@@ -318,6 +318,17 @@ namespace RE
 			return func(this, a_compiler, a_compilerIndex, a_ownerObject);
 		}
 
+		/**
+		 * What ObjectReference.MoveTo does, at once: moves a_ref to a_target, offset by the given game units along the
+		 * world's axes (not a_target's). Game thread only.
+		 */
+		static void MoveToFunctionBase(TESObjectREFR* a_ref, TESObjectREFR* a_target, float a_offsetX, float a_offsetY, float a_offsetZ)
+		{
+			using func_t = decltype(&Script::MoveToFunctionBase);
+			static REL::Relocation<func_t> func{ REL::RelocationID(561829, 2204669) };  // VR: tested
+			return func(a_ref, a_target, a_offsetX, a_offsetY, a_offsetZ);
+		}
+
 		static bool GetProcessScripts()
 		{
 			using func_t = decltype(&Script::GetProcessScripts);

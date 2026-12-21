@@ -517,6 +517,17 @@ namespace RE
 
 		[[nodiscard]] BSTSmartPointer<BSScript::IVirtualMachine> GetVM() const noexcept { return impl; }
 
+		/**
+		 * The script VM's frame, which the main loop calls once a frame with its time budget: mods detour it to run on
+		 * the game thread after the scripts. Calling it again runs a second VM frame.
+		 */
+		void Update(float a_budget)
+		{
+			using func_t = decltype(&GameVM::Update);
+			static REL::Relocation<func_t> func{ REL::RelocationID(759508, 2251303) };  // VR: checked
+			return func(this, a_budget);
+		}
+
 		bool QueuePostRenderCall(const BSTSmartPointer<GameScript::DelayFunctor>& a_functor)
 		{
 			using func_t = decltype(&GameVM::QueuePostRenderCall);

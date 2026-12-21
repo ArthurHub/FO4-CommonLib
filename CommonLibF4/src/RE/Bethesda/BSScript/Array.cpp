@@ -7,11 +7,18 @@ namespace RE
 		Array::~Array()
 		{
 		}
-		// Array* Array::Ctor(const TypeInfo *type_info, std::uint32_t initial_size){
-		// 	using func_t = decltype(&Array::Ctor);
-		// 	REL::Relocation<func_t> func{ REL::ID(870924) };
-		// 	return func(this, type_info, initial_size);
-		// }
+
+		/**
+		 * The game's constructor: a reference count of 0, the element type (its complex type held), and a_size elements,
+		 * each a None of that type. The array belongs to whoever holds it by BSTSmartPointer, as the VM's own do.
+		 */
+		Array* Array::ctor(const TypeInfo& a_type, std::uint32_t a_size)
+		{
+			using func_t = decltype(&Array::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(870924, 2314915) };  // VR: tested
+			return func(this, a_type, a_size);
+		}
+
 		[[nodiscard]] auto Array::operator[](size_type a_pos)
 			-> reference
 		{

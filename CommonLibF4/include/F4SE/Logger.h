@@ -1,5 +1,7 @@
 #pragma once
 
+#include "F4SE/API.h"
+
 #define F4SE_MAKE_SOURCE_LOGGER(a_func, a_type)                           \
                                                                           \
 	template <class... Args>                                              \
@@ -38,6 +40,7 @@ namespace F4SE::log
 	[[nodiscard]] std::optional<std::filesystem::path> log_directory();
 
 	void init();
+	void init(const InitInfo& a_info);
 }
 
 #undef F4SE_MAKE_SOURCE_LOGGER

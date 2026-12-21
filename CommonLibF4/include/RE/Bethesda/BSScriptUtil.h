@@ -1462,6 +1462,61 @@ namespace RE::BSScript
 	}
 
 	/**
+	 * Send a Papyrus event to the scripts bound to the object of a_objHandle, as the game sends its own events: each bound
+	 * script with an event of that name gets it, with a copy of a_args (packed as PackVariables packs). Nothing happens for
+	 * a handle without such a script. The VM calls the arguments callable once per script before this returns, so the
+	 * arguments only have to live until then; a_callback (may be null) gets each call's result.
+	 */
+	inline void IVirtualMachine::SendEventPacked(
+		std::uint64_t                                 a_objHandle,
+		const BSFixedString&                          a_eventName,
+		const BSScrapArray<Variable>&                 a_args,
+		const BSTSmartPointer<IStackCallbackFunctor>& a_callback)
+	{
+#if defined(ENABLE_FALLOUT_F4) || defined(ENABLE_FALLOUT_VR)
+#	ifdef ENABLE_FALLOUT_NG
+		if (!REL::Module::IsNG())
+#	endif
+		{
+			using FilterFunction = msvc::function<bool(const BSTSmartPointer<Object>&)>;
+			detail::ScrapFunctionArguments arguments{ *this, BSScrapArray<Variable>(a_args) };
+			const FilterFunction           noFilter;
+#	ifdef ENABLE_FALLOUT_NG
+			// slot 0x2B, SendEvent, with the OG / VR callables (see CallScrapDispatch)
+			using func_t = void (*)(IVirtualMachine*, std::uint64_t, const BSFixedString&, const detail::ScrapArgumentsFunction&, const FilterFunction&, const BSTSmartPointer<IStackCallbackFunctor>&);
+			const auto vtable = *reinterpret_cast<func_t* const*>(this);
+			vtable[0x2B](this, a_objHandle, a_eventName, arguments.Get(), noFilter, a_callback);
+#	else
+			SendEvent(a_objHandle, a_eventName, arguments.Get(), noFilter, a_callback);
+#	endif
+			return;
+		}
+#endif
+#ifdef ENABLE_FALLOUT_NG
+		SendEvent(
+			a_objHandle,
+			a_eventName,
+			[&](BSScrapArray<Variable>& a_out) {
+				a_out = a_args;
+				return true;
+			},
+			{},
+			a_callback);
+#endif
+	}
+
+	/**
+	 * The game's empty arguments callable: destroys whatever a_out holds, leaves it empty and returns true. On NG / AE it
+	 * can be passed itself as a call's arguments; on OG / VR pass an empty array to a *Packed call instead.
+	 */
+	inline bool ZeroFunctionArguments(BSScrapArray<Variable>& a_out)
+	{
+		using func_t = decltype(&ZeroFunctionArguments);
+		static REL::Relocation<func_t> func{ REL::RelocationID(704975, 2314598) };  // VR: tested
+		return func(a_out);
+	}
+
+	/**
 	 * Send a CustomEvent of a script, as its ScriptObject.SendCustomEvent does: each script that registered for it on
 	 * a_sender gets it, with the arguments packed in a_args (its Var[]). a_eventName is the name the Papyrus compiler
 	 * writes, the declaring script and the event joined by '_' ("MyMod:Sender_OnThing"), not the bare event name. It is

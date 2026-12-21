@@ -23,9 +23,6 @@ namespace RE
 		class Array :
 			public BSIntrusiveRefCounted  // 00
 		{
-		private:
-			// Array * Ctor(const TypeInfo *type_info, std::uint32_t initial_size = 0);
-
 		public:
 			using value_type = Variable;
 			using size_type = std::uint32_t;
@@ -39,8 +36,11 @@ namespace RE
 			using reverse_iterator = std::reverse_iterator<iterator>;
 			using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-			// Array(const TypeInfo *type_info, std::uint32_t initial_size = 0);
+			Array() = default;
+			Array(const TypeInfo& a_type, std::uint32_t a_size) { ctor(a_type, a_size); }
 			~Array();
+
+			F4_HEAP_REDEFINE_NEW(Array);
 
 			[[nodiscard]] reference       operator[](size_type a_pos);
 			[[nodiscard]] const_reference operator[](size_type a_pos) const;
@@ -81,6 +81,10 @@ namespace RE
 
 			[[nodiscard]] TypeInfo::RawType type() const;
 
+		private:
+			Array* ctor(const TypeInfo& a_type, std::uint32_t a_size);
+
+		public:
 			// members
 			TypeInfo           elementType;   // 08
 			BSSpinLock         elementsLock;  // 10

@@ -2,10 +2,15 @@ set(SOURCES
 	include/F4SE/API.h
 	include/F4SE/F4SE.h
 	include/F4SE/Impl/PCH.h
+	include/F4SE/Impl/RegistrationTraits.h
 	include/F4SE/Impl/WinSTL.h
 	include/F4SE/InputMap.h
 	include/F4SE/Interfaces.h
 	include/F4SE/Logger.h
+	include/F4SE/RegistrationMap.h
+	include/F4SE/RegistrationMapUnique.h
+	include/F4SE/RegistrationSet.h
+	include/F4SE/RegistrationSetUnique.h
 	include/F4SE/Trampoline.h
 	include/F4SE/Version.h
 	include/RE/Bethesda/AITimeStamp.h
@@ -95,6 +100,7 @@ set(SOURCES
 	include/RE/Bethesda/BSScript/Array.h
 	include/RE/Bethesda/BSScript/ArrayWrapper.h
 	include/RE/Bethesda/BSScript/CompiledScriptLoader.h
+	include/RE/Bethesda/BSScript/ENUM_TYPE_ID.h
 	include/RE/Bethesda/BSScript/ErrorLogger.h
 	include/RE/Bethesda/BSScript/ICachedErrorMessage.h
 	include/RE/Bethesda/BSScript/IClientVM.h
@@ -538,6 +544,8 @@ set(SOURCES
 	src/F4SE/InputMap.cpp
 	src/F4SE/Interfaces.cpp
 	src/F4SE/Logger.cpp
+	src/F4SE/RegistrationSet.cpp
+	src/F4SE/RegistrationSetUnique.cpp
 	src/F4SE/Trampoline.cpp
 	src/RE/Bethesda/Actor.cpp
 	src/RE/Bethesda/BGSInventoryItem.cpp
