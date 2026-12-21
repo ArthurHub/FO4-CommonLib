@@ -2115,6 +2115,64 @@ namespace RE
 	};
 	static_assert(sizeof(DIALOGUE_DATA) == 0x4);
 
+	/**
+	 * One line of an info as it is spoken, made from its TESResponse. DialogueItem owns it.
+	 */
+	class DialogueResponse
+	{
+	public:
+		F4_HEAP_REDEFINE_NEW(DialogueResponse);
+
+		// members
+		BSFixedStringCS         text;              // 00
+		BGSKeyword*             animFaceArchType;  // 08
+		std::uint16_t           percent;           // 10
+		BSFixedString           voice;             // 18 - the voice file's path
+		TESIdleForm*            speakerIdle;       // 20
+		TESIdleForm*            listenIdle;        // 28
+		BGSSoundDescriptorForm* voiceSound;        // 30
+		bool                    useEmotion;        // 38
+		bool                    soundLip;          // 39 - false when the info has kNoLIPFile
+		bool                    unk3A;             // 3A
+	};
+	static_assert(sizeof(DialogueResponse) == 0x40);
+
+	/**
+	 * An info about to be spoken: its lines, who says them and which one is next. The defaults are the engine
+	 * constructor's; TESTopic::InitDialogueItem fills one. The destructor frees the lines, as the engine's does.
+	 */
+	class DialogueItem
+	{
+	public:
+		DialogueItem() = default;
+		DialogueItem(const DialogueItem&) = delete;
+		DialogueItem& operator=(const DialogueItem&) = delete;
+
+		~DialogueItem()
+		{
+			for (auto* response : responses) {
+				delete response;
+			}
+		}
+
+		[[nodiscard]] DialogueResponse* GetCurrentResponse() const noexcept
+		{
+			return currentResponse < responses.size() ? responses[currentResponse] : nullptr;
+		}
+
+		// members
+		BSTArray<DialogueResponse*> responses;                                          // 00
+		TESTopicInfo*               info{ nullptr };                                    // 18
+		TESTopic*                   topic{ nullptr };                                   // 20
+		TESQuest*                   quest{ nullptr };                                   // 28
+		TESObjectREFR*              speaker{ nullptr };                                 // 30
+		std::uint32_t               currentResponse{ static_cast<std::uint32_t>(-1) };  // 38
+		bool                        unk3C{ false };                                     // 3C
+		bool                        unk3D{ false };                                     // 3D - set when the info has flag 0x4000
+		bool                        unk3E{ false };                                     // 3E
+	};
+	static_assert(sizeof(DialogueItem) == 0x40);
+
 	class __declspec(novtable) TESTopic :
 		public TESForm,     // 00
 		public TESFullName  // 20
@@ -2124,7 +2182,39 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESTopic };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kDIAL };
 
-		struct InfoTree;
+		/**
+		 * The topic's infos as a tree by info group (GetParentInfoGroup): a root node, then one node per info by its
+		 * infoIndex. A node's firstChild and nextSibling are info indices, 0xFFFF for none.
+		 */
+		struct InfoTree
+		{
+		public:
+			struct Node
+			{
+			public:
+				// members
+				std::uint16_t nextSibling;  // 00
+				std::uint16_t firstChild;   // 02
+			};
+			static_assert(sizeof(Node) == 0x4);
+
+			[[nodiscard]] Node* GetNodes() noexcept { return std::addressof(root) + 1; }
+
+			// members
+			Node root;  // 00 - its firstChild is the first info without a group; numTopicInfos nodes follow
+		};
+		static_assert(sizeof(InfoTree) == 0x4);
+
+		/**
+		 * Fills a_outItem with a_speaker's lines to a_target from this topic: a_info's, or with null those of the info the
+		 * topic picks. False when there is none.
+		 */
+		bool InitDialogueItem(DialogueItem& a_outItem, TESObjectREFR* a_speaker, TESObjectREFR* a_target, TESTopicInfo* a_info, TESTopic* a_previousTopic, BSSimpleList<DialogueItem*>* a_conversationList = nullptr)
+		{
+			using func_t = decltype(&TESTopic::InitDialogueItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(49777, 2208360) };  // VR: tested
+			return func(this, a_outItem, a_speaker, a_target, a_info, a_previousTopic, a_conversationList);
+		}
 
 		// members
 		DIALOGUE_DATA      data;                     // 30
@@ -2194,6 +2284,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The idle the speaker plays with this response, or null.
+		 */
+		[[nodiscard]] TESIdleForm* GetSpeakerIdle()
+		{
+			using func_t = decltype(&TESResponse::GetSpeakerIdle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(606043, 2208293) };  // VR: tested
+			return func(this);
+		}
+
 		// Members
 		BGSLocalizedString                                    responseText;
 		TESResponse*                                          pNext;
@@ -2209,6 +2309,18 @@ namespace RE
 		TESResponse* head;  // 0
 	};
 	static_assert(sizeof(ResponseListWrapper) == 0x8);
+
+	/**
+	 * The scene an info starts and the phase it starts at, kept by the game in a table beside the info.
+	 */
+	struct TOPIC_INFO_SCENEDATA
+	{
+	public:
+		// members
+		BGSScene*     scene;  // 00
+		std::uint32_t phase;  // 08
+	};
+	static_assert(sizeof(TOPIC_INFO_SCENEDATA) == 0x10);
 
 	class __declspec(novtable) TESTopicInfo :
 		public TESForm  // 00
@@ -2265,6 +2377,54 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1023955, 2208444) };
 			return func(this);
 		}
+
+		/**
+		 * The scene the info starts (TOPIC_INFO_SCENEDATA), or null.
+		 */
+		[[nodiscard]] BGSScene* GetScene()
+		{
+			using func_t = decltype(&TESTopicInfo::GetScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(820897, 2208453) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The actor the info is for, or null.
+		 */
+		[[nodiscard]] TESActorBase* GetSpeaker()
+		{
+			using func_t = decltype(&TESTopicInfo::GetSpeaker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1048628, 2208449) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Starts the info's scene (GetScene) for a_ref; nothing happens when the info has no scene.
+		 */
+		void StartScene(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESTopicInfo::StartScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(269139, 2208469) };  // VR: tested
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Starts the info's scene with a_ref's reference if the info has kStartSceneOnEnd, as the game does when the info's
+		 * lines end. The scene, or null when the flag is off or a_ref is gone.
+		 */
+		BGSScene* StartSceneOnEnd(const BSPointerHandle<TESObjectREFR>& a_ref)
+		{
+			using func_t = decltype(&TESTopicInfo::StartSceneOnEnd);
+			static REL::Relocation<func_t> func{ REL::RelocationID(376042, 2208466) };  // VR: tested
+			return func(this, a_ref);
+		}
+
+		[[nodiscard]] bool IsEndRunningScene() const noexcept { return data.flags.all(TOPIC_INFO_DATA::TOPIC_INFO_FLAGS::kEndRunningScene); }
+		[[nodiscard]] bool IsForceGreet() const noexcept { return data.flags.all(TOPIC_INFO_DATA::TOPIC_INFO_FLAGS::kIsForceGreet); }
+		[[nodiscard]] bool IsRandom() const noexcept { return data.flags.all(TOPIC_INFO_DATA::TOPIC_INFO_FLAGS::kRandom); }
+		[[nodiscard]] bool IsRandomEnd() const noexcept { return data.flags.all(TOPIC_INFO_DATA::TOPIC_INFO_FLAGS::kRandomEnd); }
+		[[nodiscard]] bool IsSayOnce() const noexcept { return data.flags.all(TOPIC_INFO_DATA::TOPIC_INFO_FLAGS::kSayOnce); }
+		[[nodiscard]] bool IsStartSceneOnEnd() const noexcept { return data.flags.all(TOPIC_INFO_DATA::TOPIC_INFO_FLAGS::kStartSceneOnEnd); }
 
 		// members
 		TESTopic*           parentTopic;       // 20
@@ -3474,6 +3634,18 @@ namespace RE
 	};
 	static_assert(sizeof(BGSScenePhase) == 0x18);
 
+	/**
+	 * A scene actor's flag: an index into BGSScene::actorFlags, two bits per flag.
+	 */
+	enum class SCENE_ACTOR_FLAG : std::uint32_t
+	{
+		kNoPlayerActivation = 0x0,
+		kOption = 0x1,
+		kRunOnlyScenePackages = 0x2,
+		kNoCommandState = 0x3,
+		kCount = 0x4
+	};
+
 	class __declspec(novtable) BGSScene :
 		public TESForm,          // 00
 		public IKeywordFormBase  // 20
@@ -3483,8 +3655,66 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSScene };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kSCEN };
 
+		// The bits of flags, by index.
+		enum class FLAG
+		{
+			kBeginOnQuestStart = 0x0,
+			kStopQuestOnEnd = 0x1,
+			kShowAllTextInEditor = 0x2,
+			kRepeats = 0x3,
+			kInterruptible = 0x4,
+			kPlayerDialogue = 0x5,
+			kNoPlayerExitDialogue = 0x6,
+			kPlayerRadioStation = 0x7,
+			kBroadCastScene = 0x8,
+			kPauseActorsCurrentSceneinDialogue = 0x9,
+			kLookAhead = 0xA,
+			kAllowDialogueCamera = 0xB,
+			kNoFollowerIdleChatter = 0xC,
+		};
+
+		// The bits of niFlags: the scene's state.
+		enum class BOOL_BITS
+		{
+			kActive = 0x1,
+			kPhaseActionDone = 0x2,
+			kPauseScene = 0x4,
+			kSceneScriptFinished = 0x8,
+			kNeedsToEnd = 0x10,
+			kRandom = 0x20,
+			kCombatPause = 0x40,
+			kDialoguePause = 0x80,
+			kObserveCombatPause = 0x100,
+			kPlayerWalkedAway = 0x200,
+			kNoUpdate = 0x400,
+			kInheritedPhases = 0x800,
+			kQueueActive = 0x100000,
+			kSceneJumpActive = 0x200000,
+			kGamePause = 0x400000,
+		};
+
+		/**
+		 * Resets each of the scene's actions (slot 0D of each, with false).
+		 */
+		void ResetAllSceneActions()
+		{
+			using func_t = decltype(&BGSScene::ResetAllSceneActions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1356678, 2206864) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Starts the scene (true) or ends it (false); either clears BOOL_BITS::kQueueActive first.
+		 */
+		void SetSceneActive(bool a_active)
+		{
+			using func_t = decltype(&BGSScene::SetSceneActive);
+			static REL::Relocation<func_t> func{ REL::RelocationID(820354, 2206845) };  // VR: tested
+			return func(this, a_active);
+		}
+
 		// members
-		NiTFlags<std::uint32_t, BGSScene> niFlags;                 // 28
+		NiTFlags<std::uint32_t, BGSScene> niFlags;                 // 28 BOOL_BITS
 		BSTArray<BGSScenePhase*>          phases;                  // 30
 		BSTArray<std::uint32_t>           actors;                  // 48
 		BSTArray<std::uint32_t>           actorFlags;              // 60
@@ -3492,7 +3722,7 @@ namespace RE
 		BSTArray<BGSSceneAction*>         actions;                 // 90
 		TESQuest*                         parentQuest;             // A8
 		BGSScene*                         templateScene;           // B0
-		std::uint32_t                     flags;                   // B8
+		std::uint32_t                     flags;                   // B8 bits by FLAG
 		TESCondition                      repeatConditions;        // C0
 		std::uint32_t                     speakerID;               // C8
 		std::uint32_t                     currentActivePhase;      // CC

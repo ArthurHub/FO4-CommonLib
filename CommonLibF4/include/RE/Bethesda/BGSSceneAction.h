@@ -96,7 +96,7 @@ namespace RE
 		virtual void              StartAction(BGSScene* scene);                                         // 12
 		virtual void              EndAction(BGSScene* scene);                                           // 13
 		virtual void              CleanUpActionActor(void);                                             // 14
-		virtual void              UpdateAction(BGSScene* scene);                                        // 14
+		virtual void              UpdateAction(BGSScene* scene);                                        // 15
 
 		// members
 		std::uint32_t                      actorID;     // 08
@@ -159,11 +159,28 @@ namespace RE
 		BGSKeyword*                       pNPCResponseSubtypeKeywords[4];  // B8
 		TESTopic*                         pTopic;                          // D8
 		SCENE_ACTION_PLAYER_RESPONSE_TYPE playerInput;                     // E0
+
+		/**
+		 * The info the action gives for a response type (kTotal takes playerInput): the player's line where a_target is the
+		 * player, else the NPC's answer, from the topics or subtype keywords of that type. Null where none applies.
+		 */
+		TESTopicInfo* GetCurrentTopicInfo(BGSScene* a_parentScene, TESObjectREFR* a_target, SCENE_ACTION_PLAYER_RESPONSE_TYPE a_type)
+		{
+			using func_t = decltype(&BGSSceneActionPlayerDialogue::GetCurrentTopicInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(781358, 2196825) };  // VR: tested
+			return func(this, a_parentScene, a_target, a_type);
+		}
 	};
 	static_assert(sizeof(BGSSceneActionPlayerDialogue) == 0xE8);
 
-	class __declspec(novtable) BGSSceneActionNPCResponseDialogue : public BGSSceneActionConversationBase
-	{};
+	class __declspec(novtable) BGSSceneActionNPCResponseDialogue :
+		public BGSSceneActionConversationBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSSceneActionNPCResponseDialogue };
+		static constexpr auto VTABLE{ VTABLE::BGSSceneActionNPCResponseDialogue };
+	};
+	static_assert(sizeof(BGSSceneActionNPCResponseDialogue) == 0x90);
 
 	class __declspec(novtable) BGSSceneActionStartScene :
 		public BGSSceneAction

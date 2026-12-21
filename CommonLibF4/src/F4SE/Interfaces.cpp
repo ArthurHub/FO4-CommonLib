@@ -17,8 +17,9 @@ namespace F4SE
 	}
 
 	/**
-	 * Runs a_task on the game thread every frame, under F4SE's task lock, for the rest of the session: F4SE never
-	 * deletes it. False, keeping a_task the caller's, when F4SE lacks it (see HasTaskPermanent). The task must not add
+	 * Runs a_task on the game thread each time F4SE pumps the game's task queue, under F4SE's task lock, for the rest of
+	 * the session: F4SE never deletes it. On 1.11.240 that is more than once a frame (three functions call ProcessTask,
+	 * 2229181, Main::OnIdle among them), so a task that counts frames counts pumps. False, keeping a_task the caller's, when F4SE lacks it (see HasTaskPermanent). The task must not add
 	 * another permanent task: F4SE is walking the list it would grow.
 	 */
 	bool TaskInterface::AddTaskPermanent(ITaskDelegate* a_task) const

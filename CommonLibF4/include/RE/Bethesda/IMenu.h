@@ -1879,6 +1879,39 @@ namespace RE
 	};
 	static_assert(sizeof(DialogueMenu) == 0x168);
 
+	namespace DialogueMenuUtils
+	{
+		/**
+		 * Opens the dialogue menu through the UI message queue.
+		 */
+		inline void OpenMenu()
+		{
+			using func_t = decltype(&DialogueMenuUtils::OpenMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1562703, 2249658) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * Closes the dialogue menu through the UI message queue.
+		 */
+		inline void CloseMenu()
+		{
+			using func_t = decltype(&DialogueMenuUtils::CloseMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(764651, 2249659) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * Plays the Vault Boy animation of a speech challenge on the HUD (a HUDPerkVaultBoyData event).
+		 */
+		inline void ShowSpeechChallengeAnim()
+		{
+			using func_t = decltype(&DialogueMenuUtils::ShowSpeechChallengeAnim);
+			static REL::Relocation<func_t> func{ REL::RelocationID(868159, 2249665) };  // VR: tested
+			return func();
+		}
+	}
+
 	class __declspec(novtable) BarterMenuTentativeInventoryUIInterface :
 		public InventoryUserUIInterface  // 00
 	{

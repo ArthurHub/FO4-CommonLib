@@ -43,10 +43,13 @@ namespace F4SE
 
 				bool Register(RE::TESForm* a_form, const Filter& a_filter, bool a_matchFilter);
 				bool Register(RE::ActiveEffect* a_activeEffect, const Filter& a_filter, bool a_matchFilter);
+				bool Register(RE::BGSRefAlias* a_alias, const Filter& a_filter, bool a_matchFilter);
 				bool Unregister(RE::TESForm* a_form, const Filter& a_filter, bool a_matchFilter);
 				bool Unregister(RE::ActiveEffect* a_activeEffect, const Filter& a_filter, bool a_matchFilter);
+				bool Unregister(RE::BGSRefAlias* a_alias, const Filter& a_filter, bool a_matchFilter);
 				void UnregisterAll(const RE::TESForm* a_form);
 				void UnregisterAll(RE::ActiveEffect* a_activeEffect);
+				void UnregisterAll(RE::BGSRefAlias* a_alias);
 				void UnregisterAll(RE::VMHandle a_handle);
 				void UnregisterAll(RE::TESFormID a_uniqueID);
 				void Clear();
@@ -80,6 +83,15 @@ namespace F4SE
 				{
 					const auto target = a_effect->target;
 					return target && target->MagicTargetIsActor() ? static_cast<RE::Actor*>(target)->GetFormID() : 0;
+				}
+
+				/**
+				 * The form ID of the actor an alias holds, 0 when it holds none.
+				 */
+				static RE::TESFormID AliasActorID(const RE::BGSRefAlias* a_alias)
+				{
+					const auto actor = a_alias->GetActorReference();
+					return actor ? actor->GetFormID() : 0;
 				}
 
 				std::map<RE::TESFormID, EventFilterHandleMap> _regs;
@@ -305,6 +317,17 @@ namespace F4SE
 			return formID != 0 && Register(a_activeEffect, formID, { a_filter, a_matchFilter }, RE::BSScript::ENUM_TYPE_ID::kActiveMagicEffect);
 		}
 
+		/**
+		 * Registers the alias's script under the actor it holds, for a_filter: false when it holds no actor.
+		 */
+		template <class Filter>
+		bool EventFilterUnique<Filter>::RegistrationMapUniqueBase::Register(RE::BGSRefAlias* a_alias, const Filter& a_filter, bool a_matchFilter)
+		{
+			assert(a_alias);
+			const auto formID = AliasActorID(a_alias);
+			return formID != 0 && Register(a_alias, formID, { a_filter, a_matchFilter }, RE::BGSRefAlias::TYPE_ID);
+		}
+
 		template <class Filter>
 		bool EventFilterUnique<Filter>::RegistrationMapUniqueBase::Unregister(RE::TESForm* a_form, const Filter& a_filter, bool a_matchFilter)
 		{
@@ -319,6 +342,17 @@ namespace F4SE
 			assert(a_activeEffect);
 			const auto formID = TargetID(a_activeEffect);
 			return formID != 0 && Unregister(a_activeEffect, formID, { a_filter, a_matchFilter }, RE::BSScript::ENUM_TYPE_ID::kActiveMagicEffect);
+		}
+
+		/**
+		 * Unregisters the alias's script for a_filter from the actor it holds now: false when it holds no actor.
+		 */
+		template <class Filter>
+		bool EventFilterUnique<Filter>::RegistrationMapUniqueBase::Unregister(RE::BGSRefAlias* a_alias, const Filter& a_filter, bool a_matchFilter)
+		{
+			assert(a_alias);
+			const auto formID = AliasActorID(a_alias);
+			return formID != 0 && Unregister(a_alias, formID, { a_filter, a_matchFilter }, RE::BGSRefAlias::TYPE_ID);
 		}
 
 		template <class Filter>
@@ -336,6 +370,18 @@ namespace F4SE
 			assert(a_activeEffect);
 			if (const auto formID = TargetID(a_activeEffect); formID != 0) {
 				UnregisterAll(a_activeEffect, formID, RE::BSScript::ENUM_TYPE_ID::kActiveMagicEffect);
+			}
+		}
+
+		/**
+		 * Unregisters the alias's script for every filter, from the actor it holds now.
+		 */
+		template <class Filter>
+		void EventFilterUnique<Filter>::RegistrationMapUniqueBase::UnregisterAll(RE::BGSRefAlias* a_alias)
+		{
+			assert(a_alias);
+			if (const auto formID = AliasActorID(a_alias); formID != 0) {
+				UnregisterAll(a_alias, formID, RE::BGSRefAlias::TYPE_ID);
 			}
 		}
 

@@ -38,6 +38,15 @@ namespace F4SE
 				const auto target = a_effect->target;
 				return target && target->MagicTargetIsActor() ? static_cast<RE::Actor*>(target)->GetFormID() : 0;
 			}
+
+			/**
+			 * The form ID of the actor an alias holds, 0 when it holds none.
+			 */
+			RE::TESFormID AliasActorID(const RE::BGSRefAlias* a_alias)
+			{
+				const auto actor = a_alias->GetActorReference();
+				return actor ? actor->GetFormID() : 0;
+			}
 		}
 
 		RegistrationSetUniqueBase::RegistrationSetUniqueBase(const std::string_view& a_eventName) :
@@ -119,6 +128,16 @@ namespace F4SE
 			return formID != 0 && Register(a_activeEffect, formID, RE::BSScript::ENUM_TYPE_ID::kActiveMagicEffect);
 		}
 
+		/**
+		 * Registers the alias's script under the actor it holds: false when it holds no actor.
+		 */
+		bool RegistrationSetUniqueBase::Register(RE::BGSRefAlias* a_alias)
+		{
+			assert(a_alias);
+			const auto formID = AliasActorID(a_alias);
+			return formID != 0 && Register(a_alias, formID, RE::BGSRefAlias::TYPE_ID);
+		}
+
 		bool RegistrationSetUniqueBase::Unregister(RE::TESForm* a_form)
 		{
 			assert(a_form);
@@ -131,6 +150,16 @@ namespace F4SE
 			assert(a_activeEffect);
 			const auto formID = TargetID(a_activeEffect);
 			return formID != 0 && Unregister(a_activeEffect, formID, RE::BSScript::ENUM_TYPE_ID::kActiveMagicEffect);
+		}
+
+		/**
+		 * Unregisters the alias's script from the actor it holds now: false when it holds no actor.
+		 */
+		bool RegistrationSetUniqueBase::Unregister(RE::BGSRefAlias* a_alias)
+		{
+			assert(a_alias);
+			const auto formID = AliasActorID(a_alias);
+			return formID != 0 && Unregister(a_alias, formID, RE::BGSRefAlias::TYPE_ID);
 		}
 
 		/**

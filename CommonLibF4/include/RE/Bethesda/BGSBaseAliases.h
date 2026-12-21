@@ -1,10 +1,15 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSScript/ENUM_TYPE_ID.h"
 
 namespace RE
 {
+	class Actor;
+	class BGSKeyword;
+	class BGSLocation;
 	class TESCondition;
+	class TESObjectREFR;
 	class TESQuest;
 
 	class __declspec(novtable) BGSBaseAlias
@@ -12,6 +17,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraReferenceHandles };
 		static constexpr auto VTABLE{ VTABLE::ExtraReferenceHandles };
+		static constexpr auto TYPE_ID{ BSScript::ENUM_TYPE_ID::kAlias };
 
 		enum class FLAGS : unsigned
 		{
@@ -52,7 +58,8 @@ namespace RE
 		virtual void                               UpdateFromExternalAlias() const = 0;  // 06
 		[[nodiscard]] virtual BGSBaseAlias*        GetLinkedAlias() const = 0;           // 07
 
-		[[nodiscard]] bool IsQuestObject() const noexcept { return flags.all(FLAGS::kQuestObject); }
+		[[nodiscard]] VMTypeID GetVMTypeID() const;
+		[[nodiscard]] bool     IsQuestObject() const noexcept { return flags.all(FLAGS::kQuestObject); }
 
 		// mmebers
 		BSFixedString                      aliasName;    // 08
@@ -70,6 +77,7 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSRefAlias };
 		static constexpr auto VTABLE{ VTABLE::BGSRefAlias };
 		static constexpr auto TYPE{ "Ref"sv };
+		static constexpr auto TYPE_ID{ BSScript::ENUM_TYPE_ID::kReferenceAlias };
 
 		enum class FILL_TYPE
 		{
@@ -91,9 +99,48 @@ namespace RE
 		};
 		static_assert(sizeof(GenericFillData) == 0x18);
 
+		[[nodiscard]] TESObjectREFR* GetReference() const;
+		[[nodiscard]] Actor*         GetActorReference() const;
+
 		// members
 		GenericFillData fillData;    // 28
 		TESCondition*   conditions;  // 40
 	};
 	static_assert(sizeof(BGSRefAlias) == 0x48);
+
+	class __declspec(novtable) BGSLocAlias :
+		public BGSBaseAlias  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSLocAlias };
+		static constexpr auto VTABLE{ VTABLE::BGSLocAlias };
+		static constexpr auto TYPE{ "Loc"sv };
+		static constexpr auto TYPE_ID{ BSScript::ENUM_TYPE_ID::kLocationAlias };
+
+		// members
+		BGSLocation*  forcedLoc;              // 28
+		BGSKeyword*   forcedFromAliasFilter;  // 30
+		TESQuest*     externalQuest;          // 38 - QExternalQuest()
+		TESCondition* conditions;             // 40
+		std::uint32_t forcedFromAlias;        // 48 - the constructor sets 48 to 58 to -1
+		std::uint32_t forcedFromEvent;        // 4C
+		std::uint32_t forcedEventData;        // 50
+		std::uint32_t externalAlias;          // 54
+		std::uint32_t closestToAlias;         // 58
+	};
+	static_assert(sizeof(BGSLocAlias) == 0x60);
+
+	class __declspec(novtable) BGSRefCollectionAlias :
+		public BGSRefAlias  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSRefCollectionAlias };
+		static constexpr auto VTABLE{ VTABLE::BGSRefCollectionAlias };
+		static constexpr auto TYPE{ "RefColl"sv };
+		static constexpr auto TYPE_ID{ BSScript::ENUM_TYPE_ID::kRefCollectionAlias };
+
+		// members
+		std::uint8_t maxInitialCount;  // 48 - 1 from the constructor
+	};
+	static_assert(sizeof(BGSRefCollectionAlias) == 0x50);
 }

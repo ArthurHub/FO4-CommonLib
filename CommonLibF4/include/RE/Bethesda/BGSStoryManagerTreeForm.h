@@ -86,7 +86,10 @@ namespace RE
 		kRepeatsConditions = 0x1000,
 		kKeepInstance = 0x2000,
 		kWantDormant = 0x4000,
-		kHasDialogueData = 0x8000
+		kHasDialogueData = 0x8000,
+
+		// The flags a save doesn't carry: loading a quest keeps these and takes the others from the save.
+		kNonSaveFlags = 0x970C
 	};
 
 	// QUEST_DATA::questType, the Pip-Boy's quest groups
@@ -127,6 +130,7 @@ namespace RE
 			kShutDown = 0x4,
 			kKeepInstance = 0x8
 		};
+		using Flags = Flag;
 
 		// members
 		std::uint16_t index;  // 00
@@ -252,6 +256,7 @@ namespace RE
 			float            value;   // 08
 		};
 		static_assert(sizeof(GlobabValueData) == 0x10);
+		using GlobalValueData = GlobabValueData;
 
 		static void ParseString(BSStringT<char>* a_inOutText, const TESQuest* a_quest, std::uint32_t a_instanceID)
 		{
@@ -345,6 +350,16 @@ namespace RE
 			using func_t = decltype(&TESQuest::SetEnabled);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1276838, 2207727) };  // VR: tested
 			return func(this, a_enabled);
+		}
+
+		/**
+		 * Whether the quest is active, as the Pip-Boy's quest list marks it (QuestFlag::kActive).
+		 */
+		[[nodiscard]] bool GetActive()
+		{
+			using func_t = decltype(&TESQuest::GetActive);
+			static REL::Relocation<func_t> func{ REL::RelocationID(690102, 2207733) };  // VR: tested
+			return func(this);
 		}
 
 		bool SetStage(std::uint16_t a_stage)

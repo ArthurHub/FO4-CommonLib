@@ -17,6 +17,11 @@ namespace RE
 			return *singleton;
 		}
 
+		/**
+		 * Whether the dialogue menu is open with a_handle's reference as the one who speaks.
+		 */
+		[[nodiscard]] bool IsCurrentSpeaker(const BSPointerHandle<TESObjectREFR>& a_handle) const noexcept { return menuOpen && speaker == a_handle; }
+
 		// members
 		BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> speaker;                       // 14
 		BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> lastSpeaker;                   // 18
@@ -45,4 +50,19 @@ namespace RE
 		bool                                                          forceCameraRotationStart;      // 5A
 	};
 	static_assert(sizeof(MenuTopicManager) == 0x60);
+
+	/**
+	 * Whether the player talks to someone: the dialogue menu is open or, on flat, the camera is in its dialogue state.
+	 * VR has no function of its own: its callers read MenuTopicManager::menuOpen, which is all VR asks.
+	 */
+	[[nodiscard]] inline bool IsPlayerInDialogue()
+	{
+		if (REL::Module::IsVR()) {
+			const auto manager = MenuTopicManager::GetSingleton();
+			return manager && manager->menuOpen;
+		}
+		using func_t = decltype(&IsPlayerInDialogue);
+		static REL::Relocation<func_t> func{ REL::RelocationID(60126, 2188686) };  // VR: broken (inlined on VR; the menuOpen read above stands in)
+		return func();
+	}
 }

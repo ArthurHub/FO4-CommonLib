@@ -150,16 +150,7 @@ namespace F4SE
 		 */
 		[[nodiscard]] inline RE::VMTypeID GetAliasVMTypeID(const RE::BGSBaseAlias& a_alias)
 		{
-			using RE::BSScript::ENUM_TYPE_ID;
-			const std::string_view type = a_alias.QType().c_str();
-			if (type == "Ref"sv) {
-				return ENUM_TYPE_ID::kReferenceAlias;
-			} else if (type == "Loc"sv) {
-				return ENUM_TYPE_ID::kLocationAlias;
-			} else if (type == "RefColl"sv) {
-				return ENUM_TYPE_ID::kRefCollectionAlias;
-			}
-			return ENUM_TYPE_ID::kAlias;
+			return a_alias.GetVMTypeID();
 		}
 
 		/**

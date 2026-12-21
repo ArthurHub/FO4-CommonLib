@@ -26,8 +26,10 @@ namespace F4SE
 
 			bool Register(RE::TESForm* a_form);
 			bool Register(RE::ActiveEffect* a_activeEffect);
+			bool Register(RE::BGSRefAlias* a_alias);
 			bool Unregister(RE::TESForm* a_form);
 			bool Unregister(RE::ActiveEffect* a_activeEffect);
+			bool Unregister(RE::BGSRefAlias* a_alias);
 			bool Unregister(RE::VMHandle a_handle);
 			bool Unregister(RE::TESFormID a_uniqueID);
 			void Clear();

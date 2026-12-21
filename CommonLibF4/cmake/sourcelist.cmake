@@ -548,6 +548,7 @@ set(SOURCES
 	src/F4SE/RegistrationSetUnique.cpp
 	src/F4SE/Trampoline.cpp
 	src/RE/Bethesda/Actor.cpp
+	src/RE/Bethesda/BGSBaseAliases.cpp
 	src/RE/Bethesda/BGSInventoryItem.cpp
 	src/RE/Bethesda/BSExtraData.cpp
 	src/RE/Bethesda/BSResource.cpp
