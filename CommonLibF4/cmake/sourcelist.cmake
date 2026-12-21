@@ -158,6 +158,7 @@ set(SOURCES
 	include/RE/Bethesda/BSSoundHandle.h
 	include/RE/Bethesda/BSSpring.h
 	include/RE/Bethesda/BSStorage.h
+	include/RE/Bethesda/BSStreamParser.h
 	include/RE/Bethesda/BSStringPool.h
 	include/RE/Bethesda/BSStringT.h
 	include/RE/Bethesda/BSSystemFile.h
@@ -207,6 +208,8 @@ set(SOURCES
 	include/RE/Bethesda/GamePlayFormulas.h
 	include/RE/Bethesda/GameScript.h
 	include/RE/Bethesda/GridCellArray.h
+	include/RE/Bethesda/HUDComponents.h
+	include/RE/Bethesda/HUDMenuUtils.h
 	include/RE/Bethesda/HUDModes.h
 	include/RE/Bethesda/HighProcessData.h
 	include/RE/Bethesda/IMenu.h
@@ -233,7 +236,9 @@ set(SOURCES
 	include/RE/Bethesda/Movement.h
 	include/RE/Bethesda/NavMesh.h
 	include/RE/Bethesda/NavMeshInfoMap.h
+	include/RE/Bethesda/PipboyCommand.h
 	include/RE/Bethesda/PipboyDataGroup.h
+	include/RE/Bethesda/PipboyDataManager.h
 	include/RE/Bethesda/PipboyInventoryUtils.h
 	include/RE/Bethesda/PipboyManager.h
 	include/RE/Bethesda/PipboyValue.h

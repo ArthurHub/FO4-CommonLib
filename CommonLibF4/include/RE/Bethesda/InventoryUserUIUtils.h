@@ -5,8 +5,11 @@
 
 namespace RE
 {
+	class BGSInventoryItem;
 	class EffectItem;
 	class MagicItem;
+	class TESForm;
+	class TESObjectREFR;
 
 	class HUDModeType;
 
@@ -44,6 +47,30 @@ namespace RE
 			Scaleform::GFx::Value entry;
 			detail::AddItemCardInfoEntry(a_array, entry, a_name, a_value);
 		}
+
+		// Fills an item card: a_target gets an entry for each value of the item, with the difference to the compared items.
+		inline void PopulateItemCardInfo_Helper(
+			Scaleform::GFx::Value&                                                a_target,
+			const BGSInventoryItem&                                               a_item,
+			std::uint32_t                                                         a_stackID,
+			const BSScrapArray<BSTTuple<const BGSInventoryItem*, std::uint32_t>>& a_compareItems,
+			bool                                                                  a_compareArmorWeightAndValue)
+		{
+			using func_t = decltype(&InventoryUserUIUtils::PopulateItemCardInfo_Helper);
+			static REL::Relocation<func_t> func{ REL::RelocationID(475551, 2222625) };  // VR: tested
+			return func(a_target, a_item, a_stackID, a_compareItems, a_compareArmorWeightAndValue);
+		}
+	}
+
+	namespace MenuGameSettings
+	{
+		// Whether a form is the game's stimpak (its default object).
+		[[nodiscard]] inline bool IsStimpak(const TESForm& a_form)
+		{
+			using func_t = decltype(&MenuGameSettings::IsStimpak);
+			static REL::Relocation<func_t> func{ REL::RelocationID(364328, 2209104) };  // VR: tested
+			return func(a_form);
+		}
 	}
 
 	namespace StatsMenuUtils
@@ -79,6 +106,22 @@ namespace RE
 			using func_t = decltype(&PlayMenuSound);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1227993, 2249707) };
 			return func(a_soundName);
+		}
+
+		// Whether the player has an item the workbench can work on; a workbench that needs none has it always.
+		[[nodiscard]] inline bool HasRequiredInventoryForCraftingMenu(TESObjectREFR* a_furniture)
+		{
+			using func_t = decltype(&HasRequiredInventoryForCraftingMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(639634, 2249717) };  // VR: tested
+			return func(a_furniture);
+		}
+
+		// Opens the menu of a workbench: cooking, armor, weapons, power armor or robots.
+		inline void ShowCraftingMenu(TESObjectREFR* a_furniture)
+		{
+			using func_t = decltype(&ShowCraftingMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(877836, 2249718) };  // VR: tested
+			return func(a_furniture);
 		}
 	}
 }

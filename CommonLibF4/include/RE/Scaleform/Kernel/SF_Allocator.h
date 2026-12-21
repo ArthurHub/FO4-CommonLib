@@ -63,4 +63,12 @@ namespace RE::Scaleform
 	{
 	public:
 	};
+
+	template <class T, std::int32_t SID = kStat_Default_Mem>
+	struct AllocatorGH_POD :
+		public AllocatorBaseGH<SID>,  // 0
+		public ConstructorPOD<T>      // 1
+	{
+	public:
+	};
 }

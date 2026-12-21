@@ -6,6 +6,19 @@ namespace RE
 {
 	namespace PipboyInventoryUtils
 	{
+		enum class PAPER_DOLL_ARMOR_SLOTS
+		{
+			kUnderwear = 0,
+			kLeftLeg = 1,
+			kRightLeg = 2,
+			kLeftArm = 3,
+			kRightArm = 4,
+			kTorso = 5,
+			kHelmet = 6,
+			kGoggles = 7,
+			kGasMask = 8
+		};
+
 		inline bool DoSlotsOverlap(const TESObjectARMO* a_armor1, const TESObjectARMO* a_armor2)
 		{
 			using func_t = decltype(&DoSlotsOverlap);

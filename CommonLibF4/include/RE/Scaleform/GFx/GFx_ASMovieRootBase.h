@@ -1,13 +1,11 @@
 #pragma once
 
 #include "RE/Scaleform/GFx/GFx_Player.h"
+#include "RE/Scaleform/Kernel/SF_Array.h"
 
 namespace RE::Scaleform
 {
 	class String;
-
-	template <class>
-	class ArrayPOD;
 
 	namespace Render::Text
 	{

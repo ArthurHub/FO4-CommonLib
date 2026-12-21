@@ -125,6 +125,14 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSUIScaleformData };
 		static constexpr auto VTABLE{ VTABLE::BSUIScaleformData };
 
+		// Sends an input event to a menu's movie. The message owns the event from here on.
+		static void SendUIScaleformEvent(const BSFixedString& a_menuName, Scaleform::GFx::Event* a_event)
+		{
+			using func_t = decltype(&BSUIScaleformData::SendUIScaleformEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(922159, 2284983) };  // VR: checked
+			return func(a_menuName, a_event);
+		}
+
 		// members
 		Scaleform::GFx::Event* scaleformEvent{ nullptr };  // 18
 	};

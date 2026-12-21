@@ -8,6 +8,29 @@
 
 namespace RE
 {
+	/**
+	 * Interface\\Translations\\<name>_<language>.txt, by sLanguage:General.
+	 */
+	void BSScaleformTranslator::AddTranslationsMod(const std::string_view a_name)
+	{
+		const auto setting = GetINISetting("sLanguage:General");
+		const auto language = setting ? setting->GetString() : "en"sv;
+		AddTranslationsFile(std::format("Interface\\Translations\\{}_{}.txt", a_name, language).c_str());
+	}
+
+	/**
+	 * GetStateAddRef adds a reference of its own, so the pointer takes it over and adds none.
+	 */
+	Scaleform::Ptr<BSScaleformTranslator> BSScaleformManager::GetTranslator() const
+	{
+		const auto                                  state = loader ? loader->GetStateAddRef(Scaleform::GFx::State::StateType::kTranslator) : nullptr;
+		const Scaleform::Ptr<BSScaleformTranslator> translator{ static_cast<BSScaleformTranslator*>(state) };
+		if (state) {
+			state->Release();
+		}
+		return translator;
+	}
+
 	bool BSScaleformManager::LoadMovieEx(
 		IMenu&        a_menu,
 		stl::zstring  a_filePath,

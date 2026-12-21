@@ -14,6 +14,26 @@ namespace RE::Scaleform
 	public:
 		using ChildListType = List<MemoryHeap>;
 
+		// The bits of HeapDesc::flags.
+		enum class HeapFlags : std::uint32_t
+		{
+			kThreadUnsafe = 1u << 0,
+			kFastTinyBlocks = 1u << 1,
+			kFixedGranularity = 1u << 2,
+			kRoot = 1u << 3,
+			kNoDebugInfo = 1u << 4,
+			kUserDebug = 1u << 12
+		};
+
+		enum class RootHeapParameters : std::uint32_t
+		{
+			kMinAlign = 0x10,
+			kGranularity = 0x4000,
+			kReserve = 0x4000,
+			kThreshold = 0x40000,
+			kLimit = 0
+		};
+
 		struct HeapDesc
 		{
 		public:

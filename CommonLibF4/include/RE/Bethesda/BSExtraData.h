@@ -474,6 +474,103 @@ namespace RE
 	};
 	static_assert(sizeof(ExtraCharge) == 0x20);
 
+	// The icon of a map marker, MapMarkerData::type. A record has one below kCountEditor; the rest are the map's own.
+	enum class MARKER_TYPE : std::uint32_t
+	{
+		kCave = 0,
+		kCity = 1,
+		kDiamondCity = 2,
+		kEncampment = 3,
+		kIndustrial = 4,
+		kGovtBuilding = 5,
+		kMetro = 6,
+		kMilitaryBase = 7,
+		kLandmark = 8,
+		kOffice = 9,
+		kRuinsTown = 10,
+		kRuinsUrban = 11,
+		kSanctuary = 12,
+		kSettlement = 13,
+		kSewer = 14,
+		kVault = 15,
+		kAirfield = 16,
+		kBunkerHill = 17,
+		kCamper = 18,
+		kCar = 19,
+		kChurch = 20,
+		kCountryClub = 21,
+		kCustomHouse = 22,
+		kDriveIn = 23,
+		kElevatedHighway = 24,
+		kFaneuilHall = 25,
+		kFarm = 26,
+		kFillingStation = 27,
+		kForest = 28,
+		kGoodNeighbor = 29,
+		kGraveyard = 30,
+		kHospital = 31,
+		kIndustrialDome = 32,
+		kIndustrialStacks = 33,
+		kInstitute = 34,
+		kIrishPride = 35,
+		kJunkyard = 36,
+		kObservatory = 37,
+		kPier = 38,
+		kPondOrLake = 39,
+		kQuarry = 40,
+		kRadioactiveArea = 41,
+		kRadioTower = 42,
+		kSalem = 43,
+		kSchool = 44,
+		kShipwreck = 45,
+		kSubmarine = 46,
+		kSwanPond = 47,
+		kSynthHead = 48,
+		kTown = 49,
+		kBOS = 50,
+		kBrownstone = 51,
+		kBunker = 52,
+		kCastle = 53,
+		kSkyscraper = 54,
+		kLibertalia = 55,
+		kLowrise = 56,
+		kMinutemen = 57,
+		kPoliceStation = 58,
+		kPrydwen = 59,
+		kRailroadFaction = 60,
+		kRailroad = 61,
+		kSatellite = 62,
+		kSentinel = 63,
+		kUSSConstitution = 64,
+		kMechanist = 65,
+		kRaiderSettlement = 66,
+		kVassalSettlement = 67,
+		kPotentialVassalSettlement = 68,
+		kBottlingPlant = 69,
+		kGalactic = 70,
+		kHub = 71,
+		kKiddieKingdom = 72,
+		kMonorail = 73,
+		kRides = 74,
+		kSafari = 75,
+		kWildWest = 76,
+		kPOI = 77,
+		kDisciples = 78,
+		kOperators = 79,
+		kPack = 80,
+		kDoor = 81,
+		kCountEditor = 82,
+		kQuest = 83,
+		kQuestDoor = 84,
+		kQuestMultiple = 85,
+		kPlayerSet = 86,
+		kPlayerLocation = 87,
+		kPowerArmorLocation = 88,
+		kDogmeat = 89,
+		kTeammate = 90,
+		kCountTotal = 91
+	};
+
 	struct __declspec(novtable) MapMarkerData :
 		public TESFullName  // 00
 	{
@@ -485,6 +582,13 @@ namespace RE
 			kCanTravelTo = 1u << 1,  // a fast travel target
 			kHidden = 1u << 2,       // never shown on the map
 		};
+
+		[[nodiscard]] const char* GetLocationName()
+		{
+			using func_t = decltype(&MapMarkerData::GetLocationName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(50980, 2191791) };  // VR: tested
+			return func(this);
+		}
 
 		// members
 		REX::EnumSet<Flag, std::uint8_t> flags;          // 10 - as the game has them now

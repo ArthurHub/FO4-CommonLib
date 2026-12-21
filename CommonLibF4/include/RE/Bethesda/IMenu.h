@@ -20,10 +20,12 @@
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/Events.h"
+#include "RE/Bethesda/GamePlayFormulas.h"
 #include "RE/Bethesda/ImageSpaceData.h"
 #include "RE/Bethesda/InventoryUserUIUtils.h"
 #include "RE/Bethesda/SWFToCodeFunctionHandler.h"
 #include "RE/Bethesda/SendHUDMessage.h"
+#include "RE/Bethesda/Settings.h"
 #include "RE/Bethesda/TESForms.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/Bethesda/UIMessage.h"
@@ -253,6 +255,14 @@ namespace RE
 		{
 			static REL::Relocation<GameUIModel**> singleton{ REL::RelocationID(17419, 2695523, 17419, 4802814) };
 			return *singleton;
+		}
+
+		// Passes the HUD's colors (HUDMenuUtils::GetGameplayHUDColor and the others) on to the shaders and the movies.
+		void SetGameColors()
+		{
+			using func_t = decltype(&GameUIModel::SetGameColors);
+			static REL::Relocation<func_t> func{ REL::RelocationID(523665, 2220911) };  // VR: tested
+			return func(this);
 		}
 
 		void UpdateDataModels()
@@ -611,9 +621,8 @@ namespace RE
 
 		void RemoveChild(const BSGFxDisplayObject& a_child) const
 		{
-			using func_t = decltype(&BSGFxDisplayObject::RemoveChild);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1229383, 2287327) };
-			return func(this, a_child);
+			Scaleform::GFx::Value self{ *this };
+			self.Invoke("removeChild", nullptr, &a_child, 1);
 		}
 
 		// members
@@ -1137,6 +1146,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::WorkshopMenu };
 		static constexpr auto MENU_NAME{ "WorkshopMenu"sv };
 
+		enum class TAG_FOR_SEARCH_RESULT
+		{
+			kNone = 0,
+			kTaggedComponents = 1,
+			kUntaggedComponents = 2
+		};
+
 		class FXWorkshopMenu :
 			public BSGFxShaderFXTarget  // 000
 		{
@@ -1301,6 +1317,14 @@ namespace RE
 			return func(this);
 		}
 
+		// Passes the active effects of the data model on to the page.
+		void UpdateActiveEffects()
+		{
+			using func_t = decltype(&PipboyStatsMenu::UpdateActiveEffects);
+			static REL::Relocation<func_t> func{ REL::VariantID(236337, 2224262, 0xBAF5E0) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BSSoundHandle perkSound;  // 18
 	};
@@ -1362,6 +1386,38 @@ namespace RE
 			using func_t = decltype(&PipboyInventoryMenu::UpdateData);
 			static REL::Relocation<func_t> func{ REL::VariantID(762897, 2224143, 0xB99C30) };
 			return func(this);
+		}
+
+		// Makes a row of PipboyInventoryData::sortedItems the favorite of a slot (a FavoritesManager::FAVORITE_SLOT).
+		void SetQuickkey(std::int32_t a_selectedIndex, std::int32_t a_quickkeyIndex)
+		{
+			using func_t = decltype(&PipboyInventoryMenu::SetQuickkey);
+			static REL::Relocation<func_t> func{ REL::VariantID(539741, 2224159, 0xB9B5A0) };  // VR: tested
+			return func(this, a_selectedIndex, a_quickkeyIndex);
+		}
+
+		// Sorts by the next field the tab of the page offers.
+		static void SortItems(std::uint32_t a_filterIndex)
+		{
+			using func_t = decltype(&PipboyInventoryMenu::SortItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1082239, 2224164) };  // VR: tested
+			return func(a_filterIndex);
+		}
+
+		// Uses or equips an item of the player's, by its InventoryInterface::Handle and stack.
+		static void UseItem(std::uint32_t a_handleID, std::uint32_t a_stackID, bool& a_used, bool& a_equipped)
+		{
+			using func_t = decltype(&PipboyInventoryMenu::UseItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(591762, 2224162, 0xB9B890) };  // VR: tested
+			return func(a_handleID, a_stackID, a_used, a_equipped);
+		}
+
+		// Drops an item of the player's; a quest item only gets the game's message.
+		static void DropItem(std::uint32_t a_handleID, const BSTArray<std::uint32_t>& a_stackIDs, std::uint32_t a_count)
+		{
+			using func_t = decltype(&PipboyInventoryMenu::DropItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(311743, 2224163, 0xB9B9E0) };  // VR: tested
+			return func(a_handleID, a_stackIDs, a_count);
 		}
 
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -1539,6 +1595,14 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::PipboyMenu };
 		static constexpr auto VTABLE{ VTABLE::PipboyMenu };
 		static constexpr auto MENU_NAME{ "PipboyMenu"sv };
+
+		// Sends TravelMarkerStateChange for each of the player's map markers.
+		void RefreshMapMarkers(std::uint32_t a_markerID)
+		{
+			using func_t = decltype(&PipboyMenu::RefreshMapMarkers);
+			static REL::Relocation<func_t> func{ REL::VariantID(434114, 2224187, 0xBA20E0) };  // VR: tested
+			return func(this, a_markerID);
+		}
 
 		// members
 		Scaleform::GFx::Value dataObj;                    // 0F0
@@ -1759,6 +1823,14 @@ namespace RE
 		virtual void               UpdateItemPickpocketInfo(std::int32_t a_index, bool a_inContainer, std::int32_t a_count) override;                                         // 25
 		virtual void               UpdateList(bool a_inContainer) override;                                                                                                   // 26
 
+		// Opens the menu on a container or an actor, without the activation's checks. Mode 0 loots; taking becomes stealing by itself.
+		static void OpenContainerMenu(TESObjectREFR& a_container, ContainerMenuMode a_mode, bool a_unk)
+		{
+			using func_t = decltype(&ContainerMenu::OpenContainerMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1105206, 2248608) };  // VR: tested
+			return func(a_container, a_mode, a_unk);
+		}
+
 		void TakeAllItems()
 		{
 			using func_t = decltype(&ContainerMenu::TakeAllItems);
@@ -1935,6 +2007,20 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::WorkbenchMenuBase };
 		static constexpr auto VTABLE{ VTABLE::WorkbenchMenuBase };
 
+		// What the movie calls (Call's userData); ExamineMenu's own start at 9.
+		enum class CodeObjectFunction : std::uint32_t
+		{
+			kRegisterComponents = 0,
+			kPlaySound = 1,
+			kStartAnimation = 2,
+			kConfirmBuild = 3,
+			kStartBuildConfirm = 4,
+			kCancelConfirm = 5,
+			kHideMenu = 6,
+			kSendTutorialEvent = 7,
+			kOnAlternateButton = 8
+		};
+
 		enum class HighlightMode
 		{
 			kModMenu,
@@ -2001,6 +2087,14 @@ namespace RE
 		virtual const ModChoiceData* QCurrentModChoiceData();                      // 19
 		virtual void                 ShowBuildFailureMessage();                    // 1A
 		virtual bool                 TryCreate() = 0;                              // 1B
+
+		// Fills optimizedAutoBuildInv from the container, sorted as the automatic choice of components takes them.
+		void UpdateOptimizedAutoBuildInv()
+		{
+			using func_t = decltype(&WorkbenchMenuBase::UpdateOptimizedAutoBuildInv);
+			static REL::Relocation<func_t> func{ REL::RelocationID(769581, 2224955) };  // VR: tested
+			return func(this);
+		}
 
 		// members
 		NiPointer<TESObjectREFR>                   sharedContainerRef;        // 0E0
@@ -2122,6 +2216,40 @@ namespace RE
 		};
 		static_assert(sizeof(InitDataScrap) == 0x40);
 
+		// Lists what a repair still needs. a_requiredItems has to outlive the menu.
+		class __declspec(novtable) InitDataRepairFailure :
+			public InitData  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::ExamineConfirmMenu__InitDataRepairFailure };
+			static constexpr auto VTABLE{ VTABLE::ExamineConfirmMenu__InitDataRepairFailure };
+
+			explicit InitDataRepairFailure(const BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* a_requiredItems) :
+				InitData(CannotRepairMessage(), "$OK", CONFIRM_TYPE::kRepairFailure),
+				requiredItems(a_requiredItems)
+			{
+				stl::emplace_vtable(this);
+				hasCancelButton = false;
+			}
+
+			virtual ~InitDataRepairFailure() = default;  // 00
+
+			F4_HEAP_REDEFINE_NEW(InitDataRepairFailure);
+
+			// members
+			const BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* requiredItems;        // 20
+			BSTHashMap<TESBoundObject*, std::uint32_t>                            availableComponents;  // 28
+
+		private:
+			[[nodiscard]] static const char* CannotRepairMessage()
+			{
+				const auto settings = GameSettingCollection::GetSingleton();
+				const auto message = settings ? settings->GetSetting("sCannotRepairMessage") : nullptr;
+				return message ? message->GetString().data() : "";
+			}
+		};
+		static_assert(sizeof(InitDataRepairFailure) == 0x58);
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		bool unkE0;  // VR E0
@@ -2160,6 +2288,75 @@ namespace RE
 	};
 	static_assert(sizeof(ScrapItemCallback) == 0x18);
 
+	// Builds the mod chosen in the menu.
+	class __declspec(novtable) ModConfirmCallback :
+		public ExamineConfirmMenu::ICallback  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::__ModConfirmCallback };
+		static constexpr auto VTABLE{ VTABLE::__ModConfirmCallback };
+
+		explicit ModConfirmCallback(ExamineMenu* a_thisMenu) :
+			ExamineConfirmMenu::ICallback(a_thisMenu)
+		{
+			stl::emplace_vtable(this);
+		}
+
+		virtual ~ModConfirmCallback() = default;  // 00
+
+		// override
+		virtual void OnAccept() override;  // 01
+
+		F4_HEAP_REDEFINE_NEW(ModConfirmCallback);
+	};
+	static_assert(sizeof(ModConfirmCallback) == 0x10);
+
+	// Closes the message of a repair that can't be done.
+	class __declspec(novtable) RepairFailureCallback :
+		public ExamineConfirmMenu::ICallback  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::__RepairFailureCallback };
+		static constexpr auto VTABLE{ VTABLE::__RepairFailureCallback };
+
+		explicit RepairFailureCallback(ExamineMenu* a_thisMenu) :
+			ExamineConfirmMenu::ICallback(a_thisMenu)
+		{
+			stl::emplace_vtable(this);
+		}
+
+		virtual ~RepairFailureCallback() = default;  // 00
+
+		// override
+		virtual void OnAccept() override;  // 01
+
+		F4_HEAP_REDEFINE_NEW(RepairFailureCallback);
+	};
+	static_assert(sizeof(RepairFailureCallback) == 0x10);
+
+	// Builds the robot chosen in the menu.
+	class __declspec(novtable) BaseBotConfirmCallback :
+		public ExamineConfirmMenu::ICallback  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::__BaseBotConfirmCallback };
+		static constexpr auto VTABLE{ VTABLE::__BaseBotConfirmCallback };
+
+		explicit BaseBotConfirmCallback(ExamineMenu* a_thisMenu) :
+			ExamineConfirmMenu::ICallback(a_thisMenu)
+		{
+			stl::emplace_vtable(this);
+		}
+
+		virtual ~BaseBotConfirmCallback() = default;  // 00
+
+		// override
+		virtual void OnAccept() override;  // 01
+
+		F4_HEAP_REDEFINE_NEW(BaseBotConfirmCallback);
+	};
+	static_assert(sizeof(BaseBotConfirmCallback) == 0x10);
+
 	class __declspec(novtable) ExamineMenu :
 		public WorkbenchMenuBase  // 00
 	{
@@ -2168,7 +2365,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExamineMenu };
 		static constexpr auto MENU_NAME{ "ExamineMenu"sv };
 
-		enum class INSPECT_MODE_STATE;
+		enum class INSPECT_MODE_STATE
+		{
+			kModSlotSelect = 0,
+			kSelectNewMod = 1,
+			kInvComponentSelect = 2,
+			kItemSelect = 3,
+			kConfirm = 4
+		};
 
 		struct ComponentBuilderFunctor
 		{
@@ -2248,6 +2452,14 @@ namespace RE
 			return func(this);
 		}
 
+		// Takes what the chosen mod costs out of the player's and the workbench's inventory.
+		void ConsumeSelectedItems(bool a_autoBuild, const BGSSoundDescriptorForm* a_consumeSound)
+		{
+			using func_t = decltype(&ExamineMenu::ConsumeSelectedItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(686586, 2223052) };  // VR: tested
+			return func(this, a_autoBuild, a_consumeSound);
+		}
+
 		[[nodiscard]] std::uint32_t GetSelectedIndex()
 		{
 			using func_t = decltype(&ExamineMenu::GetSelectedIndex);
@@ -2322,6 +2534,21 @@ namespace RE
 	static_assert(sizeof(ExamineMenu) == 0x810);
 #endif
 
+	// What a load tells the LoadingMenu.
+	class __declspec(novtable) LoadingMenuData :
+		public IUIMessageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LoadingMenuData };
+		static constexpr auto VTABLE{ VTABLE::LoadingMenuData };
+
+		// members
+		BSFixedString action;    // 18
+		BGSLocation*  location;  // 20
+		bool          interior;  // 28
+	};
+	static_assert(sizeof(LoadingMenuData) == 0x30);
+
 	class __declspec(novtable) LoadingMenu :
 		public GameMenuBase  // 00
 	{
@@ -2343,6 +2570,41 @@ namespace RE
 		virtual bool ShouldHandleEvent(const InputEvent*) override;       // 01
 		virtual void OnThumbstickEvent(const ThumbstickEvent*) override;  // 04
 		virtual void OnButtonEvent(const ButtonEvent*) override;          // 08
+
+		/**
+		 * Sorts the loading screens whose conditions hold into two lists: all of them, and those with a model. 1.10.984
+		 * and later have this inlined in CollectLoadScreens' loop over the forms, so only 1.10.163 and VR have the call.
+		 */
+		struct LoadScreenCandidates
+		{
+		public:
+			// members
+			LoadingMenu*                  menu;                        // 00
+			std::uint32_t*                numNonDefaultScreens;        // 08
+			BSScrapArray<TESLoadScreen*>* artCandidates;               // 10
+			BSTArray<TESLoadScreen*>*     validScreens;                // 18
+			std::uint32_t                 numNonDefaultArtCandidates;  // 20
+		};
+		static_assert(sizeof(LoadScreenCandidates) == 0x28);
+
+		// Adds every loading screen whose conditions hold now to the candidates.
+		static void CollectLoadScreens(LoadScreenCandidates& a_candidates);
+
+		// Chooses validScreens and artScreen for the place being loaded.
+		void PopulateLoadScreens()
+		{
+			using func_t = decltype(&LoadingMenu::PopulateLoadScreens);
+			static REL::Relocation<func_t> func{ REL::VariantID(316170, 2249232, 0x1315C00) };  // VR: checked
+			return func(this);
+		}
+
+		// The console's TestLoadingMenu: loads the player's place again and shows the screens one after the other.
+		static void StartTestingLoadMenu()
+		{
+			using func_t = decltype(&LoadingMenu::StartTestingLoadMenu);
+			static REL::Relocation<func_t> func{ REL::VariantID(933696, 2249224, 0x1314AE0) };  // VR: checked
+			return func();
+		}
 
 		// members
 		BGSLocation*             loadLocation;                      // 0E0
@@ -2422,6 +2684,22 @@ namespace RE
 			using func_t = decltype(&LockpickingMenu::OpenLockpickingMenu);
 			static REL::Relocation<func_t> func{ REL::RelocationID(129892, 2249263) };
 			return func(a_lockedRef);
+		}
+
+		// Shows the lock's level and the number of bobby pins.
+		void SendLockInfoToMenu()
+		{
+			using func_t = decltype(&LockpickingMenu::SendLockInfoToMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1256681, 2249267) };  // VR: tested
+			return func(this);
+		}
+
+		// Wears the bobby pin, and breaks it when it has no strength left.
+		void DamageLockpick()
+		{
+			using func_t = decltype(&LockpickingMenu::DamageLockpick);
+			static REL::Relocation<func_t> func{ REL::VariantID(1118991, 2249275, 0x131D110) };  // VR: tested
+			return func(this);
 		}
 
 		// members
@@ -2749,5 +3027,281 @@ namespace RE
 	static_assert(sizeof(PowerArmorModMenu) == 0x8D0);
 #else
 	static_assert(sizeof(PowerArmorModMenu) == 0x850);
+#endif
+
+	// What the main menu and the pause menu share: saves, settings, downloadable content and help.
+	class __declspec(novtable) StartMenuBase :
+		public GameMenuBase  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::StartMenuBase };
+		static constexpr auto VTABLE{ VTABLE::StartMenuBase };
+
+		virtual ~StartMenuBase();  // 00
+
+		// add; 1.11.x has one more at 17, which moves the last two by one
+		virtual void DoLoadGame(std::int32_t a_saveIndex) = 0;  // 14
+		virtual void InitMainList() = 0;                        // 15
+		virtual bool GetIsMenuReady();                          // 16
+		virtual void SaveSettings_Derived() = 0;                // 17
+		virtual void SetMenuColor();                            // 18
+
+		/**
+		 * A member on the running game, as GetMember(&StartMenuBase::modManager). 1.10.984 and 1.11.x have more members in
+		 * between, so from there on a member read directly is 1.10.163's and VR's only.
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T StartMenuBase::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T StartMenuBase::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// The difficulty the menu shows: the player's, until the settings page changed it.
+		[[nodiscard]] DIFFICULTY_LEVEL GetMenuDifficultyLevel()
+		{
+			using func_t = decltype(&StartMenuBase::GetMenuDifficultyLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1089336, 2224540) };  // VR: tested
+			return func(this);
+		}
+
+		// members, at 1.10.163's and VR's offsets
+		msvc::unique_ptr<BSGFxShaderFXTarget> mainPanel;             // 0E0
+		msvc::unique_ptr<BSGFxShaderFXTarget> versionText;           // 0E8
+		msvc::unique_ptr<BSGFxShaderFXTarget> mainPanelBackground;   // 0F0
+		msvc::unique_ptr<BSGFxShaderFXTarget> loadPanelBackground;   // 0F8
+		msvc::unique_ptr<BSGFxShaderFXTarget> loadPanelBrackets;     // 100
+		msvc::unique_ptr<BSGFxShaderFXTarget> loadPanelList;         // 108
+		msvc::unique_ptr<BSGFxShaderFXTarget> loadPanelPlayerInfo;   // 110
+		msvc::unique_ptr<BSGFxShaderFXTarget> confirmText;           // 118
+		msvc::unique_ptr<BSGFxShaderFXTarget> levelText;             // 120
+		msvc::unique_ptr<BSGFxShaderFXTarget> playtimeText;          // 128
+		msvc::unique_ptr<BSGFxShaderFXTarget> locationText;          // 130
+		msvc::unique_ptr<BSGFxShaderFXTarget> levelMeter;            // 138
+		msvc::unique_ptr<BSGFxShaderFXTarget> modsLoadedText;        // 140
+		msvc::unique_ptr<BSGFxShaderFXTarget> settingsCategoryList;  // 148
+		msvc::unique_ptr<BSGFxShaderFXTarget> settingsList;          // 150
+		msvc::unique_ptr<BSGFxShaderFXTarget> DLCList;               // 158
+		msvc::unique_ptr<BSGFxShaderFXTarget> loadingIcon;           // 160
+		msvc::unique_ptr<BSGFxShaderFXTarget> colorReference;        // 168
+		msvc::unique_ptr<BSGFxShaderFXTarget> splashScreenText;      // 170
+		msvc::unique_ptr<BSGFxShaderFXTarget> controlsPanel;         // 178
+		msvc::unique_ptr<BSGFxShaderFXTarget> helpPanelBackground;   // 180
+		msvc::unique_ptr<BSGFxShaderFXTarget> helpListBackground;    // 188
+		msvc::unique_ptr<BSGFxShaderFXTarget> gamerTagPanel;         // 190
+		msvc::unique_ptr<BSGFxShaderFXTarget> gamerTagText;          // 198
+		msvc::unique_ptr<BSGFxShaderFXTarget> gamerTagIcon;          // 1A0
+		msvc::unique_ptr<BSGFxShaderFXTarget> bethesdaLogo;          // 1A8
+		msvc::unique_ptr<BSGFxShaderFXTarget> characterSelectList;   // 1B0
+		msvc::unique_ptr<BSGFxShaderFXTarget> remapPrompt;           // 1B8
+		msvc::unique_ptr<BSGFxShaderFXTarget> settingGuideText;      // 1C0
+		msvc::unique_ptr<BSGFxShaderFXTarget> blackBackground;       // 1C8
+		msvc::unique_ptr<BSGFxShaderFXTarget> modManager;            // 1D0
+		msvc::unique_ptr<BSGFxShaderFXTarget> DLCImageSizer;         // 1D8
+		msvc::unique_ptr<BSGFxShaderFXTarget> DLCPanelBrackets;      // 1E0
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
+		msvc::unique_ptr<BSGFxShaderFXTarget> loginObj;  // 1E8
+		msvc::unique_ptr<BSGFxShaderFXTarget> motD;      // 1F0
+#endif
+		BSTOptional<DIFFICULTY_LEVEL> currentDisplayDifficultyLevel;  // 1F8, VR 1E8
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint32_t unk1F0;  // VR 1F0
+#endif
+		Scaleform::GFx::Value saveLoadPanelObj;  // 200, VR 1F8
+		bool                  gameDataReady;     // 220, VR 218
+		bool                  controlsChanged;   // 221, VR 219
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			if (!REL::Module::IsNG()) {  // true on 1.11.x too
+				return offset;
+			}
+			if (offset < 0x190) {
+				return offset;
+			}
+			return offset + (REL::Module::IsAE() && offset >= 0x1F8 ? 0x20 : 0x10);
+		}
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(StartMenuBase, currentDisplayDifficultyLevel) == 0x1E8);
+	static_assert(offsetof(StartMenuBase, saveLoadPanelObj) == 0x1F8);
+	static_assert(sizeof(StartMenuBase) == 0x220);
+#else
+	static_assert(offsetof(StartMenuBase, gamerTagPanel) == 0x190);
+	static_assert(offsetof(StartMenuBase, currentDisplayDifficultyLevel) == 0x1F8);
+	static_assert(sizeof(StartMenuBase) == 0x228);
+#endif
+
+	class __declspec(novtable) PauseMenu :
+		public StartMenuBase  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PauseMenu };
+		static constexpr auto VTABLE{ VTABLE::PauseMenu };
+		static constexpr auto MENU_NAME{ "PauseMenu"sv };
+
+		virtual ~PauseMenu();  // 00
+
+		// override (StartMenuBase)
+		virtual void DoLoadGame(std::int32_t a_saveIndex) override;  // 14
+		virtual void InitMainList() override;                        // 15
+		virtual void SaveSettings_Derived() override;                // 17
+
+		/**
+		 * A member on the running game, as GetMember(&PauseMenu::quitToDesktopQueued). 1.10.984 and 1.11.x have more members in
+		 * between, so from there on a member read directly is 1.10.163's and VR's only.
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T PauseMenu::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T PauseMenu::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		using StartMenuBase::GetMember;
+
+		// members, at 1.10.163's and VR's offsets
+		msvc::unique_ptr<BSGFxShaderFXTarget> helpTopicList;            // 228, VR 220
+		msvc::unique_ptr<BSGFxShaderFXTarget> helpPanelBrackets;        // 230, VR 228
+		msvc::unique_ptr<BSGFxShaderFXTarget> helpListBrackets;         // 238, VR 230
+		msvc::unique_ptr<BSGFxShaderFXTarget> helpText;                 // 240, VR 238
+		msvc::unique_ptr<BSGFxShaderFXTarget> helpTitleText;            // 248, VR 240
+		msvc::unique_ptr<BSGFxShaderFXTarget> helpScrollUp;             // 250, VR 248
+		msvc::unique_ptr<BSGFxShaderFXTarget> helpScrollDown;           // 258, VR 250
+		Rumble::AutoRumblePause               rumbleLock;               // 260, VR 258
+		bool                                  hideScreen3D;             // 261, VR 259
+		bool                                  modMenuShaderWasEnabled;  // 262, VR 25A
+		bool                                  vatsWasEnabled;           // 263, VR 25B
+		bool                                  vatsDepthTestMask;        // 264, VR 25C
+		bool                                  quitToMainMenuQueued;     // 265, VR 25D
+		bool                                  quitToDesktopQueued;      // 266, VR 25E
+		bool                                  noProfileSelected;        // 267, VR 25F
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		BSTSmartPointer<BSInputEnableLayer> inputLayer;  // VR 260 - "PauseMenu Input Layer"
+#endif
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			if (!REL::Module::IsNG()) {  // true on 1.11.x too
+				return offset;
+			}
+			if (offset >= 0x260) {
+				return offset + (REL::Module::IsAE() ? 0x58 : 0x48);
+			}
+			return offset + (REL::Module::IsAE() ? 0x20 : 0x10);
+		}
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(PauseMenu, hideScreen3D) == 0x259);
+	static_assert(offsetof(PauseMenu, inputLayer) == 0x260);
+#else
+	static_assert(offsetof(PauseMenu, hideScreen3D) == 0x261);
+#endif
+	static_assert(sizeof(PauseMenu) == 0x268);
+
+	class __declspec(novtable) MainMenu :
+		public StartMenuBase,                    // 000
+		public BSTEventSink<MenuOpenCloseEvent>  // 228, VR 220
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MainMenu };
+		static constexpr auto VTABLE{ VTABLE::MainMenu };
+		static constexpr auto MENU_NAME{ "MainMenu"sv };
+
+		enum class MAIN_MENU_EXIT_CONDITION : std::int32_t
+		{
+			kNoExit = 0,
+			kNewGame = 1,
+			kContinue = 2,
+			kLoadGame = 3
+		};
+
+		virtual ~MainMenu();  // 00
+
+		// override (StartMenuBase)
+		virtual void DoLoadGame(std::int32_t a_saveIndex) override;  // 14
+		virtual void InitMainList() override;                        // 15
+		virtual bool GetIsMenuReady() override;                      // 16
+		virtual void SaveSettings_Derived() override;                // 17
+
+		// override (BSTEventSink<MenuOpenCloseEvent>)
+		virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent& a_event, BSTEventSource<MenuOpenCloseEvent>* a_source) override;  // 01
+
+		/**
+		 * A member on the running game, as GetMember(&MainMenu::creationTime). 1.10.984 and 1.11.x have more members in
+		 * between, so from there on a member read directly is 1.10.163's and VR's only.
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T MainMenu::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T MainMenu::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		using StartMenuBase::GetMember;
+
+		// members, at 1.10.163's and VR's offsets
+		REX::EnumSet<MAIN_MENU_EXIT_CONDITION, std::int32_t> mainMenuExitCondition;        // 230, VR 228
+		BSTSet<std::uint32_t>                                ownedDLC;                     // 238, VR 230
+		std::uint64_t                                        creationTime;                 // 268, VR 260
+		std::int32_t                                         queuedLoadIndex;              // 270, VR 268
+		bool                                                 choseContinue;                // 274, VR 26C
+		bool                                                 queueStartNewGame;            // 275, VR 26D
+		bool                                                 queueContinueGame;            // 276, VR 26E
+		bool                                                 creditScreen;                 // 277, VR 26F
+		bool                                                 userEngaged;                  // 278, VR 270
+		bool                                                 mainBinkShown;                // 279, VR 271
+		bool                                                 allowSkip;                    // 27A, VR 272
+		bool                                                 debounceMainListPress;        // 27B, VR 273
+		bool                                                 nativeConsolePanelIsOpen;     // 27C, VR 274
+		bool                                                 shouldDebounceMainListPress;  // 27D, VR 275
+		BSScaleformExternalTexture                           gamerIconTexture;             // 280, VR 278
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		BSScaleformExternalTexture dlcImageTextures[12];  // VR 290
+#else
+		BSScaleformExternalTexture dlcImageTextures[14];  // 298 - 16 on 1.11.x
+#endif
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			if (!REL::Module::IsNG()) {  // true on 1.11.x too
+				return offset;
+			}
+			const bool isAE = REL::Module::IsAE();
+			if (isAE && offset >= 0x27A && offset < 0x280) {
+				return offset + 0x21;  // 1.11.x has a flag more ahead of allowSkip
+			}
+			return offset + (isAE ? 0x20 : 0x10);
+		}
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(MainMenu, creationTime) == 0x260);
+	static_assert(offsetof(MainMenu, gamerIconTexture) == 0x278);
+	static_assert(sizeof(MainMenu) == 0x3B0);
+#else
+	static_assert(offsetof(MainMenu, creationTime) == 0x268);
+	static_assert(offsetof(MainMenu, gamerIconTexture) == 0x280);
+	static_assert(sizeof(MainMenu) == 0x3E8);
 #endif
 }

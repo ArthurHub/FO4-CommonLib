@@ -50,6 +50,14 @@ namespace RE
 			return func(this);
 		}
 
+		// Ends what ForcePauseGame() began.
+		void ForceResumeGame()
+		{
+			using func_t = decltype(&MenuControls::ForceResumeGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(668856, 2249385) };  // VR: tested
+			return func(this);
+		}
+
 		// Enables the handler (inputEventHandlingEnabled) and adds it behind the others, even if it is there already.
 		void RegisterHandler(BSInputEventUser* a_handler)
 		{

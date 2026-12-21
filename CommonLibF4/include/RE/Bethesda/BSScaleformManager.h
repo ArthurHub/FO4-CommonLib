@@ -1,10 +1,12 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSStreamParser.h"
 #include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTSingleton.h"
+#include "RE/Scaleform/GFx/GFx_Loader.h"
 #include "RE/Scaleform/GFx/GFx_Player.h"
 #include "RE/Scaleform/Kernel/SF_RefCount.h"
 
@@ -68,6 +70,25 @@ namespace RE
 		public Scaleform::GFx::Translator
 	{
 	public:
+		// Adds the lines of a translation file: a key with its $, a tab, and the text, in UTF-16.
+		void AddTranslations(BSStreamParser<wchar_t>& a_parser)
+		{
+			using func_t = decltype(&BSScaleformTranslator::AddTranslations);
+			static REL::Relocation<func_t> func{ REL::RelocationID(810671, 2295298) };  // VR: tested
+			return func(this, a_parser);
+		}
+
+		// AddTranslations() of a file below Data, such as "Interface\\Translations\\MyMod_en.txt". A file that isn't there adds nothing.
+		void AddTranslationsFile(const char* a_fileName)
+		{
+			BSResourceStreamParser  file(a_fileName);
+			BSStreamParser<wchar_t> parser(&file);
+			AddTranslations(parser);
+		}
+
+		// AddTranslations() of a mod's file for the game's language, as the game loads it for a plugin of that name.
+		void AddTranslationsMod(std::string_view a_name);
+
 		// members
 		BSTranslator translator;  //20
 	};
@@ -87,6 +108,17 @@ namespace RE
 		{
 			static REL::Relocation<BSScaleformManager**> singleton{ REL::RelocationID(106578, 2689600, 106578, 4796889) };
 			return *singleton;
+		}
+
+		// The translator of the game's movies; null before the loader has one.
+		[[nodiscard]] Scaleform::Ptr<BSScaleformTranslator> GetTranslator() const;
+
+		// Whether a name has only characters the game can show (validNameChars).
+		[[nodiscard]] bool IsNameValid(const char* a_name)
+		{
+			using func_t = decltype(&BSScaleformManager::IsNameValid);
+			static REL::Relocation<func_t> func{ REL::VariantID(593721, 2287425, 0x219AE00) };  // VR: tested
+			return func(this, a_name);
 		}
 
 		bool LoadMovie(

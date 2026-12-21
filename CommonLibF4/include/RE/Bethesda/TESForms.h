@@ -2346,7 +2346,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESLoadScreen };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kLSCR };
 
-		struct LoadNIFData;
+		// The model of the screen.
+		struct LoadNIFData
+		{
+		public:
+			// members
+			TESBoundObject* loadNif;                 // 00
+			std::int16_t    rotationConstraints[2];  // 08
+			TESModel        cameraPath;              // 10
+			BGSTransform*   transform;               // 40
+			float           zoomConstraints[2];      // 48
+		};
+		static_assert(sizeof(LoadNIFData) == 0x50);
 
 		// members
 		TESCondition       conditions;   // 20

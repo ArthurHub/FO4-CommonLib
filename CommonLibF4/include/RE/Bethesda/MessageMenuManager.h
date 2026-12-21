@@ -108,6 +108,25 @@ namespace RE
 			return func(this, a_headerText, a_bodyText, a_callback, a_warningContext, a_button1Text, a_button2Text, a_button3Text, a_button4Text, a_ensureUnique);
 		}
 
+		/**
+		 * Shows a message box with any number of buttons. The callback gets the index of the one pressed; the queue keeps a
+		 * reference to it. a_cancelButtonIndex is 1.11.x's: the button the cancel key presses, -1 for none.
+		 */
+		void QueueMessage(
+			const char*                          a_headerText,
+			const char*                          a_bodyText,
+			IMessageBoxCallback*                 a_callback,
+			WARNING_TYPES                        a_warningContext,
+			const BSScrapArray<BSStringT<char>>* a_buttonText,
+			bool                                 a_modal = true,
+			bool                                 a_ensureUnique = false,
+			std::int32_t                         a_cancelButtonIndex = -1)
+		{
+			using func_t = decltype(&MessageMenuManager::QueueMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1191794, 2249457) };  // VR: tested
+			return func(this, a_headerText, a_bodyText, a_callback, a_warningContext, a_buttonText, a_modal, a_ensureUnique, a_cancelButtonIndex);
+		}
+
 		// members
 		BSReadWriteLock                            messageRWLock;          // 04
 		BSTArray<MessageBoxData*>                  messages;               // 10

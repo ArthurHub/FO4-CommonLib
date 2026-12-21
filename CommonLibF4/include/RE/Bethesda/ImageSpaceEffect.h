@@ -153,6 +153,13 @@ namespace RE
 		virtual void Setup(ImageSpaceManager* a_manager, ImageSpaceEffectParam* a_param) override;  // 03
 		virtual void Shutdown() override;                                                           // 04
 		virtual bool UpdateParams(ImageSpaceEffectParam* a_param) override;                         // 09
+
+		// Whether the Pip-Boy's screen is masked out of the effect.
+		[[nodiscard]] static bool& UsePipboyScreenMask()
+		{
+			static REL::Relocation<bool*> value{ REL::VariantID(405286, 2678029, 0x3924704, 4784697) };  // VR: checked
+			return *value;
+		}
 	};
 	static_assert(sizeof(ImageSpaceEffectHDR) == 0xB0);
 

@@ -49,6 +49,22 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::FavoritesManager };
 		static constexpr auto VTABLE{ VTABLE::FavoritesManager };
 
+		enum class FAVORITE_SLOT
+		{
+			kLeft3 = 0,
+			kLeft2 = 1,
+			kLeft1 = 2,
+			kRight1 = 3,
+			kRight2 = 4,
+			kRight3 = 5,
+			kUp3 = 6,
+			kUp2 = 7,
+			kUp1 = 8,
+			kDown1 = 9,
+			kDown2 = 10,
+			kDown3 = 11
+		};
+
 		[[nodiscard]] static FavoritesManager* GetSingleton()
 		{
 			static REL::Relocation<FavoritesManager**> singleton{ REL::RelocationID(198281, 2694399, 198281, 4801690) };
@@ -60,6 +76,22 @@ namespace RE
 			using func_t = decltype(&FavoritesManager::IsComponentFavorite);
 			static REL::Relocation<func_t> func{ REL::RelocationID(352046, 2248752) };
 			return func(this, a_component);
+		}
+
+		// Equips or uses the item of a favorite slot (a FAVORITE_SLOT), as its key does.
+		bool UseQuickkeyItem(std::uint32_t a_quickkeyIndex)
+		{
+			using func_t = decltype(&FavoritesManager::UseQuickkeyItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(303130, 2248744, 0x12F1E10) };  // VR: tested
+			return func(this, a_quickkeyIndex);
+		}
+
+		// Forgets the loaded ammunition kept for the favorite weapon in the player's hands.
+		void ClearCurrentAmmoCount()
+		{
+			using func_t = decltype(&FavoritesManager::ClearCurrentAmmoCount);
+			static REL::Relocation<func_t> func{ REL::VariantID(541959, 2248745, 0x12F2060) };  // VR: tested
+			return func(this);
 		}
 
 		// members

@@ -96,4 +96,11 @@ namespace RE::Scaleform
 	{
 	public:
 	};
+
+	template <class T, std::int32_t SID = kStat_Default_Mem, class SizePolicy = ArrayDefaultPolicy>
+	class ArrayPOD :
+		public ArrayBase<ArrayData<T, AllocatorGH_POD<T, SID>, SizePolicy>>
+	{
+	public:
+	};
 }

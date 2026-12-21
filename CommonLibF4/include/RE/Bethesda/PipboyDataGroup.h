@@ -22,6 +22,20 @@ namespace RE
 		virtual void DoClearData() = 0;          // 02
 		virtual void DoClearSink() = 0;          // 03
 
+		void LockDataGroup()
+		{
+			using func_t = decltype(&PipboyDataGroup::LockDataGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(287528, 2225147) };  // VR: tested
+			return func(this);
+		}
+
+		void UnlockDataGroup()
+		{
+			using func_t = decltype(&PipboyDataGroup::UnlockDataGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1165260, 2225148) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		REX::W32::CRITICAL_SECTION pipboyDataMutex;  // 60
 		PipboyThrottleManager*     throttleManager;  // 88
