@@ -59,6 +59,70 @@ namespace RE
 			return func(a_activity, a_difficulty, a_xpBase);
 		}
 
+		// The chance (0 to fLockMaxChance) of forcing a lock of that numeric level with that skill.
+		inline float GetForceLockChance(float a_skill, std::int32_t a_lockLevel)
+		{
+			using func_t = decltype(&GamePlayFormulas::GetForceLockChance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(549534, 2209065) };  // VR: tested
+			return func(a_skill, a_lockLevel);
+		}
+
+		// The number of words a terminal's hack shows, between iHackingMinWords and iHackingMaxWords.
+		inline std::uint32_t GetHackingWordCount(float a_skill)
+		{
+			using func_t = decltype(&GamePlayFormulas::GetHackingWordCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(190347, 2209067) };  // VR: tested
+			return func(a_skill);
+		}
+
+		// The action points sprinting drains over a_elapsedTime.
+		inline float CalcSprintingActionPoints(float a_equippedWeight, float a_elapsedTime, float a_endurance)
+		{
+			using func_t = decltype(&GamePlayFormulas::CalcSprintingActionPoints);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1053786, 2209071) };  // VR: tested
+			return func(a_equippedWeight, a_elapsedTime, a_endurance);
+		}
+
+		// An item's value at a condition.
+		inline float CalculateItemValue(float a_baseValue, float a_health)
+		{
+			using func_t = decltype(&GamePlayFormulas::CalculateItemValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(960532, 2209074) };  // VR: tested
+			return func(a_baseValue, a_health);
+		}
+
+		// The damage bonus of an item's condition, never below 0.
+		inline float CalculateItemHealthDamageBonus(float a_itemHealth)
+		{
+			using func_t = decltype(&GamePlayFormulas::CalculateItemHealthDamageBonus);
+			static REL::Relocation<func_t> func{ REL::RelocationID(612133, 2209087) };  // VR: tested
+			return func(a_itemHealth);
+		}
+
+		// The lock's sweet spot (fSweetSpot<level>) widened by the skill (times a_skillMult) and the picks broken on it.
+		inline float GetSweetSpotAngle(float a_skill, LOCK_LEVEL a_lockLevel, std::uint32_t a_brokenPicks, float a_skillMult)
+		{
+			using func_t = decltype(&GamePlayFormulas::GetSweetSpotAngle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(293819, 2209082) };  // VR: tested
+			return func(a_skill, a_lockLevel, a_brokenPicks, a_skillMult);
+		}
+
+		// The angle around the sweet spot that turns the lock partly.
+		inline float GetPartialPickAngle(float a_skill, LOCK_LEVEL a_lockLevel)
+		{
+			using func_t = decltype(&GamePlayFormulas::GetPartialPickAngle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1078228, 2209083) };  // VR: tested
+			return func(a_skill, a_lockLevel);
+		}
+
+		// How long a pick lasts when forced (fLockpickBreak<level> times a_mult, scaled by the skill).
+		inline float GetPickBreakSeconds(float a_skill, LOCK_LEVEL a_lockLevel, float a_mult)
+		{
+			using func_t = decltype(&GamePlayFormulas::GetPickBreakSeconds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(984807, 2209084) };  // VR: tested
+			return func(a_skill, a_lockLevel, a_mult);
+		}
+
 		inline float GetLockXPReward(LOCK_LEVEL a_lockLevel)
 		{
 			using func_t = decltype(&GamePlayFormulas::GetLockXPReward);

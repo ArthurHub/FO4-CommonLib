@@ -37,6 +37,17 @@ namespace RE
 			va_end(args);
 		}
 
+		// Adds a line made by std::format's rules (checked at compile time) to the console.
+		template <class... Args>
+		void Log(const std::format_string<Args...> a_fmt, Args&&... a_args)
+		{
+			auto str = std::vformat(a_fmt.get(), std::make_format_args(a_args...));
+			str += '\n';
+			AddString(str.c_str());
+		}
+
+		void SetUseConsoleOverlay(bool a_value) noexcept { useConsoleOverlay = a_value; }
+
 		// members
 		BSStringT<char> buffer;             // 08 - the lines the Console menu has not taken yet, which it empties as it takes them; AddString drops a line past 0xFFFE bytes
 		bool            useConsoleOverlay;  // 18

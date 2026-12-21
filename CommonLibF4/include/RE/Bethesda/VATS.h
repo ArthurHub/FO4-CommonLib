@@ -1,9 +1,11 @@
 #pragma once
 
+#include "RE/Bethesda/BGSBodyPartDefs.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/Bethesda/Events.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
@@ -22,6 +24,54 @@ namespace RE
 	struct TESDeathEvent;
 	class TESHitEvent;
 	struct WeaponFiredEvent;
+
+	class ActionPoints
+	{
+	public:
+		// What an action costs action points for; kUnarmed to kHeal have a setting each, fActionPointsAttackUnarmed on.
+		enum class Action
+		{
+			kUnarmed = 0x0,
+			kOneHandMelee = 0x1,
+			kTwoHandMelee = 0x2,
+			kMagic = 0x3,
+			kRanged = 0x4,
+			kReload = 0x5,
+			kSwitchWeapon = 0x6,
+			kToggleWeaponDrawn = 0x7,
+			kHeal = 0x8,
+			kPlayerVATSDeath = 0x9,
+			kPlayerDialogue = 0xA,
+			kSightedEnter = 0xB,
+			kTotal = 0xC
+		};
+	};
+	static_assert(std::is_empty_v<ActionPoints>);
+
+	// One attack queued in V.A.T.S. The members without a name are the engine's; libxse's names are in the comments.
+	class VATSCommand :
+		public BSIntrusiveRefCounted  // 000
+	{
+	public:
+		// members
+		REX::EnumSet<ActionPoints::Action, std::int32_t>       action;    // 004 - kTotal when made
+		ObjectRefHandle                                        target;    // 008
+		REX::EnumSet<BGSBodyPartDefs::LIMB_ENUM, std::int32_t> limb;      // 00C - kNone when made
+		NiPointer<NiAVObject>                                  aimAtObj;  // 010
+		HitData                                                hitData;   // 020
+		std::uint64_t                                          unk100;    // 100 - meleeImpactEffect
+		float                                                  unk108;    // 108 - actionPointCost
+		float                                                  unk10C;    // 10C - minActionTime
+		float                                                  unk110;    // 110 - actionExecuteDelay
+		float                                                  unk114;    // 114 - fakeShotFrequency
+		float                                                  unk118;    // 118 - damageMult; 1 when made
+		std::uint32_t                                          unk11C;    // 11C - loadedAmmoCount
+		std::uint8_t                                           unk120;    // 120 - fireShots
+		std::uint8_t                                           unk121;    // 121 - flags: stranger (bit 0) ... attackChanceHit (bit 7, set when made)
+		std::uint8_t                                           unk122;    // 122 - flags: shotFired (bit 0) ... attemptChain (bit 3, set when made)
+	};
+	static_assert(offsetof(VATSCommand, hitData) == 0x20);
+	static_assert(sizeof(VATSCommand) == 0x130);
 
 	class __declspec(novtable) VATS :
 		public BSTEventSink<WeaponFiredEvent>,  // 00
@@ -56,6 +106,14 @@ namespace RE
 		{
 			static REL::Relocation<VATS**> singleton{ REL::RelocationID(570121, 2690444, 570121, 4797733) };
 			return *singleton;
+		}
+
+		// Whether the next attack may be a critical: false while a stranger attacks, or after a shot of several queued.
+		[[nodiscard]] bool CanActivateCriticals()
+		{
+			using func_t = decltype(&VATS::CanActivateCriticals);
+			static REL::Relocation<func_t> func{ REL::VariantID(1057603, 2237208, 0x1067610) };  // VR: tested
+			return func(this);
 		}
 
 		// members

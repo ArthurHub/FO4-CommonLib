@@ -72,23 +72,35 @@ namespace RE
 	};
 	static_assert(sizeof(ActionInput) == 0x28);
 
+	// What an action resolved to: BGSActionData's second base, at 0x28 of it.
+	class ActionOutput
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ActionOutput };
+
+		// members
+		BSFixedString animEvent;        // 00
+		BSFixedString targetAnimEvent;  // 08
+		std::uint32_t unk10;            // 10 - libxse: result
+		TESIdleForm*  idle;             // 18
+		std::uint64_t unk20;            // 20 - libxse: animObjIdle
+		std::uint32_t unk28;            // 28 - libxse: sequenceIndex
+	};
+	static_assert(sizeof(ActionOutput) == 0x30);
+
 	// An action on its way through the idles: what it was resolved to. The members without a name are the engine's.
+	// RENAMED: the members from 0x28 to 0x58 are ActionOutput's, its second base: animEvent, targetAnimEvent and idle keep
+	// their names; unk38, unk48 and unk50 are ActionOutput's unk10, unk20 and unk28, and pad54 is ActionOutput's padding.
 	class __declspec(novtable) BGSActionData :
-		public ActionInput  // 00
+		public ActionInput,  // 00
+		public ActionOutput  // 28
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::BGSActionData };
 		static constexpr auto VTABLE{ VTABLE::BGSActionData };
 
 		// members
-		BSFixedString animEvent;        // 28
-		BSFixedString targetAnimEvent;  // 30
-		std::uint32_t unk38;            // 38
-		TESIdleForm*  idle;             // 40
-		std::uint64_t unk48;            // 48
-		std::uint32_t unk50;            // 50
-		std::uint32_t pad54;            // 54
-		std::uint32_t unk58;            // 58
+		std::uint32_t unk58;  // 58
 	};
 	static_assert(sizeof(BGSActionData) == 0x60);
 

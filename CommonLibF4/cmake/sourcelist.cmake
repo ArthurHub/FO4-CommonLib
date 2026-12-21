@@ -73,6 +73,7 @@ set(SOURCES
 	include/RE/Bethesda/BSInputEventUser.h
 	include/RE/Bethesda/BSLight.h
 	include/RE/Bethesda/BSLock.h
+	include/RE/Bethesda/BSLog.h
 	include/RE/Bethesda/BSMTAManager.h
 	include/RE/Bethesda/BSMemStorage.h
 	include/RE/Bethesda/BSModelDB.h
@@ -269,6 +270,7 @@ set(SOURCES
 	include/RE/Bethesda/Sky.h
 	include/RE/Bethesda/SkyObject.h
 	include/RE/Bethesda/SplineUtils.h
+	include/RE/Bethesda/SubtitleManager.h
 	include/RE/Bethesda/TES.h
 	include/RE/Bethesda/TESAudio.h
 	include/RE/Bethesda/TESBoundAnimObjects.h

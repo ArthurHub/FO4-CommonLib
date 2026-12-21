@@ -37,6 +37,14 @@ namespace RE
 			return *singleton;
 		}
 
+		// The whole days passed in the game: the GameDaysPassed global's value, truncated.
+		[[nodiscard]] std::uint32_t GetDaysPassed() const
+		{
+			using func_t = decltype(&Calendar::GetDaysPassed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1209930, 2228563) };  // VR: tested
+			return func(this);
+		}
+
 		[[nodiscard]] float         GetHoursPassed() const noexcept;
 		[[nodiscard]] std::uint32_t GetMonth() const noexcept;
 

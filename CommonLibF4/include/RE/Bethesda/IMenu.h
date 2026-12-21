@@ -912,6 +912,14 @@ namespace RE
 			return func(a_command);
 		}
 
+		// Runs the commands queued for the console (ExecuteCommand's and the batch files'); Main calls it each frame.
+		static void RunQueuedCommands()
+		{
+			using func_t = decltype(&Console::RunQueuedCommands);
+			static REL::Relocation<func_t> func{ REL::VariantID(675475, 2248538, 0x12DC740) };  // VR: tested
+			return func();
+		}
+
 		[[nodiscard]] static decltype(auto) GetCurrentPickIndex()
 		{
 			static REL::Relocation<std::int32_t*> currentPickIndex{ REL::RelocationID(1407033, 2701382) };
@@ -937,6 +945,14 @@ namespace RE
 			return 0 <= idx && static_cast<std::size_t>(idx) < refs.size() ?
 			           refs[static_cast<std::size_t>(idx)] :
 			           ObjectRefHandle{};
+		}
+
+		// Draws the debug text about a reference that picking it in the console shows. The console itself isn't read.
+		void DisplayRef(NiPointer<TESObjectREFR>& a_ref)
+		{
+			using func_t = decltype(&Console::DisplayRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1107782, 2248550) };  // VR: checked
+			return func(this, a_ref);
 		}
 
 		void SetCurrentPickREFR(stl::not_null<ObjectRefHandle*> a_refr)

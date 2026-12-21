@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/MemoryManager.h"
 
 namespace RE
@@ -763,4 +764,13 @@ namespace RE
 
 	extern template class BSTDataBuffer<1>;
 	extern template class BSTDataBuffer<2>;
+
+	// An array shared by reference count: the count follows the array, at 0x18.
+	template <class T, class Allocator = BSTArrayHeapAllocator>
+	class alignas(0x8) BSTArrayRefCounted :
+		public BSTArray<T, Allocator>,  // 00
+		public BSIntrusiveRefCounted    // 18
+	{
+	public:
+	};
 }

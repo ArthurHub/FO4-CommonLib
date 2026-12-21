@@ -15,6 +15,7 @@ namespace RE
 {
 	class AlchemyItem;
 	class BGSObjectInstanceExtra;
+	class BGSSoundOutput;
 	class BGSPrimitive;
 	class BSExtraData;
 	class ExtraAliasInstanceArray;
@@ -30,6 +31,7 @@ namespace RE
 	class ExtraReferenceHandles;
 	class ExtraTextDisplayData;
 	class ExtraUniqueID;
+	class TrespassPackage;
 
 	enum EXTRA_DATA_TYPE : std::uint32_t
 	{
@@ -1197,6 +1199,102 @@ namespace RE
 		ParamData data;  // 18
 	};
 	static_assert(sizeof(ExtraBendableSplineParams) == 0x30);
+
+	class __declspec(novtable) ExtraEditorID :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraEditorID };
+		static constexpr auto VTABLE{ VTABLE::ExtraEditorID };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEditorID };
+
+		// members
+		BSFixedString editorID;  // 18
+	};
+	static_assert(sizeof(ExtraEditorID) == 0x20);
+
+	class __declspec(novtable) ExtraTresPassPackage :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraTresPassPackage };
+		static constexpr auto VTABLE{ VTABLE::ExtraTresPassPackage };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kTrespassPackage };
+
+		// members
+		TrespassPackage* pack;  // 18 - owned: the destructor deletes it
+	};
+	static_assert(sizeof(ExtraTresPassPackage) == 0x20);
+
+	// A radio transmitter's station.
+	struct RADIO_DATA
+	{
+	public:
+		// members
+		float radioStation;         // 00 - the frequency
+		float minWeakSignalRange;   // 04
+		float maxWeakSignalRange;   // 08
+		bool  ignoreDistanceCheck;  // 0C
+	};
+	static_assert(sizeof(RADIO_DATA) == 0x10);
+
+	class __declspec(novtable) ExtraRadioData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRadioData };
+		static constexpr auto VTABLE{ VTABLE::ExtraRadioData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRadioData };
+
+		// members
+		RADIO_DATA data;  // 18
+	};
+	static_assert(sizeof(ExtraRadioData) == 0x28);
+
+	namespace TESObjectACTIDefs
+	{
+		// A radio receiver: what it plays through, and the RADR record's frequency, volume and flags.
+		struct RadioReceiverData
+		{
+		public:
+			// members
+			BGSSoundOutput* outputOverride;  // 00
+			float           frequency;       // 08
+			float           volume;          // 0C
+			bool            active;          // 10
+			bool            noStatic;        // 11
+		};
+		static_assert(sizeof(RadioReceiverData) == 0x18);
+	}
+
+	class __declspec(novtable) ExtraRadioReceiver :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRadioReceiver };
+		static constexpr auto VTABLE{ VTABLE::ExtraRadioReceiver };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRadioReceiver };
+
+		// members
+		TESObjectACTIDefs::RadioReceiverData data;  // 18
+	};
+	static_assert(sizeof(ExtraRadioReceiver) == 0x30);
+
+	class __declspec(novtable) ExtraRadioRepeater :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRadioRepeater };
+		static constexpr auto VTABLE{ VTABLE::ExtraRadioRepeater };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRadioRepeater };
+
+		// members
+		ObjectRefHandle transmitterToRepeat;  // 18
+		float           innerRadius;          // 1C
+		float           outerRadius;          // 20
+		bool            unlimitedRange;       // 24
+	};
+	static_assert(sizeof(ExtraRadioRepeater) == 0x28);
 
 	class BaseExtraList
 	{

@@ -272,6 +272,44 @@ namespace RE
 			return { *functions };
 		}
 
+		// The console command of that long name, ignoring case; nullptr when there is none.
+		[[nodiscard]] static SCRIPT_FUNCTION* LocateConsoleCommand(std::string_view a_longName)
+		{
+			for (auto& command : GetConsoleFunctions()) {
+				if (command.functionName && std::strlen(command.functionName) == a_longName.size() &&
+					_strnicmp(command.functionName, a_longName.data(), a_longName.size()) == 0) {
+					return std::addressof(command);
+				}
+			}
+			return nullptr;
+		}
+
+		// The script command of that long name, ignoring case; nullptr when there is none.
+		[[nodiscard]] static SCRIPT_FUNCTION* LocateScriptCommand(std::string_view a_longName)
+		{
+			for (auto& command : GetScriptFunctions()) {
+				if (command.functionName && std::strlen(command.functionName) == a_longName.size() &&
+					_strnicmp(command.functionName, a_longName.data(), a_longName.size()) == 0) {
+					return std::addressof(command);
+				}
+			}
+			return nullptr;
+		}
+
+		// Points the command at a parameter array that must outlive it.
+		template <std::uint16_t SIZE>
+		void SetParameters(SCRIPT_PARAMETER (&a_params)[SIZE]) noexcept
+		{
+			paramCount = SIZE;
+			parameters = a_params;
+		}
+
+		void SetParameters() noexcept
+		{
+			paramCount = 0;
+			parameters = nullptr;
+		}
+
 		// members
 		const char*                               functionName{ "" };                                                                                  // 00
 		const char*                               shortName{ "" };                                                                                     // 08

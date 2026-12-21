@@ -1,0 +1,63 @@
+#pragma once
+
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTSingleton.h"
+#include "RE/Bethesda/Events.h"
+
+namespace RE
+{
+	class TESTopicInfo;
+
+	enum class SUBTITLE_PRIORITY : std::int32_t
+	{
+		kLow = 0x0,
+		kNormal = 0x1,
+		kHigh = 0x2,
+		kForce = 0x3,
+		kTotal = 0x4
+	};
+
+	// A line someone speaks near the player, waiting in SubtitleManager's queue for its turn on the screen.
+	class SubtitleInfo
+	{
+	public:
+		// members
+		ObjectRefHandle                               speaker;         // 00
+		BSFixedStringCS                               subtitleText;    // 08
+		TESTopicInfo*                                 topicInfo;       // 10
+		REX::EnumSet<SUBTITLE_PRIORITY, std::int32_t> priority;        // 18
+		float                                         distFromPlayer;  // 1C
+	};
+	static_assert(sizeof(SubtitleInfo) == 0x20);
+
+	// The subtitles waiting to be shown, and the one on the screen. Read the queue under GetRWLock().
+	class SubtitleManager :
+		public BSTSingletonSDM<SubtitleManager>  // 00
+	{
+	public:
+		[[nodiscard]] static SubtitleManager* GetSingleton()
+		{
+			static REL::Relocation<SubtitleManager**> singleton{ REL::RelocationID(740511, 2689088, 740511, 4796374) };  // VR: tested
+			return *singleton;
+		}
+
+		[[nodiscard]] static BSReadWriteLock& GetRWLock()
+		{
+			static REL::Relocation<BSReadWriteLock*> rwLock{ REL::RelocationID(589656, 2701704) };  // VR: tested
+			return *rwLock;
+		}
+
+		// members
+		BSTArray<SubtitleInfo>                       subtitlePriorityArray;  // 08
+		ObjectRefHandle                              currentSpeaker;         // 20
+		BSTValueEventSource<HUDSubtitleDisplayEvent> subtitleDisplayData;    // 28
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(SubtitleManager) == 0x58);
+#else
+	static_assert(sizeof(SubtitleManager) == 0x50);
+#endif
+}

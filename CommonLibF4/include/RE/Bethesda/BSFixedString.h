@@ -6,6 +6,8 @@
 
 namespace RE
 {
+	class TESFile;
+
 	namespace detail
 	{
 		template <class CharT, bool CS>
@@ -313,6 +315,20 @@ namespace RE
 			return BSCRC32<BSFixedStringCS>()(a_key.hash_accessor());
 		}
 	};
+
+	// A plugin's localized strings, looked up by their ID.
+	class BGSLocalizedStringIL
+	{
+	public:
+		// Sets a_text to the string of a_id in a_file's string tables (empty for 0).
+		static void LookupByID(BSFixedStringCS& a_text, const TESFile* a_file, std::uint32_t a_id)
+		{
+			using func_t = decltype(&BGSLocalizedStringIL::LookupByID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(496859, 2194243) };  // VR: tested
+			return func(a_text, a_file, a_id);
+		}
+	};
+	static_assert(std::is_empty_v<BGSLocalizedStringIL>);
 
 	struct BGSLocalizedStrings
 	{

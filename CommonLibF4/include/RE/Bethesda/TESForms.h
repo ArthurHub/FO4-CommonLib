@@ -3933,6 +3933,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSColorForm };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kCLFM };
 
+		// The bits of flags.
+		enum class Flags : std::int32_t
+		{
+			kPlayable = 0x1,
+			kRemappingIndex = 0x2,  // remappingIndex, not color
+			kExtendedLUT = 0x4      // the CLFM record's Extended LUT flag; Fallout4.esm has forms with it
+		};
+
 		// members
 		union
 		{

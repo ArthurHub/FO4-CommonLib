@@ -80,9 +80,17 @@ namespace RE
 
 		[[nodiscard]] bool IsTrue(TESObjectREFR* a_actionRef, TESObjectREFR* a_targetRef)
 		{
-			using func_t = decltype(&TESConditionItem::IsTrue);
+			using func_t = bool (TESConditionItem::*)(TESObjectREFR*, TESObjectREFR*);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1453240, 2212008) };
 			return func(this, a_actionRef, a_targetRef);
+		}
+
+		// The item for the references and scope that a_params names.
+		[[nodiscard]] bool IsTrue(ConditionCheckParams& a_params)
+		{
+			using func_t = bool (TESConditionItem::*)(ConditionCheckParams&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(43452, 2212009) };  // VR: tested
+			return func(this, a_params);
 		}
 
 		// members
@@ -113,6 +121,14 @@ namespace RE
 			using func_t = decltype(&TESCondition::IsTrueForAllButFunction);
 			static REL::Relocation<func_t> func{ REL::ID(1182457) };
 			return func(this, a_paramData, a_function);
+		}
+
+		// Frees every item and leaves the condition empty (always true).
+		void ClearAllConditionItems()
+		{
+			using func_t = decltype(&TESCondition::ClearAllConditionItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(757713, 2211988) };  // VR: tested
+			return func(this);
 		}
 
 		// members

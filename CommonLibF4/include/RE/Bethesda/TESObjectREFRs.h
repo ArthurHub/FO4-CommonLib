@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BGSInventoryItem.h"
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSModelDB.h"
 #include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTArray.h"
@@ -572,7 +573,8 @@ namespace RE
 		BGSModelMaterialSwap* part;         // 20
 		BGSTextureSet*        skinTexture;  // 28
 		NiPointer<NiAVObject> partClone;    // 30
-		void*                 handleList;   // 38 - TODO: BSModelDB::HandleListHead
+		// RETYPED: was void*, which held the list's first node: read handleList.head where code read handleList.
+		BSModelDB::HandleListHead handleList;  // 38
 		union
 		{
 			std::byte                                          spare40;

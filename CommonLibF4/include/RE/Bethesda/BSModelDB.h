@@ -52,6 +52,8 @@ namespace RE
 		};
 		static_assert(std::is_empty_v<DBTraits>);
 
+		struct HandleListHead;
+
 		static BSResource::ErrorCode Demand(
 			const char*                                                                                                                                                                                               a_name,
 			BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>& a_result,
@@ -74,4 +76,23 @@ namespace RE
 	};
 
 	using ModelDBHandle = BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>;
+
+	// The model handles a loaded reference or biped part holds, in a list of nodes the game allocates, ended by null.
+	// Add puts a node after the first; Clear frees them from the first on. BIPOBJECT holds one at 0x38 by value.
+	struct BSModelDB::HandleListHead
+	{
+	public:
+		struct HandleList
+		{
+		public:
+			// members
+			ModelDBHandle handle;  // 00
+			HandleList*   next;    // 08
+		};
+		static_assert(sizeof(HandleList) == 0x10);
+
+		// members
+		HandleList* head;  // 00
+	};
+	static_assert(sizeof(BSModelDB::HandleListHead) == 0x8);
 }

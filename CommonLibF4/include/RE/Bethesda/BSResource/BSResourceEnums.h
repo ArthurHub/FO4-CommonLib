@@ -39,6 +39,14 @@ namespace RE::BSResource
 	public:
 		[[nodiscard]] bool operator==(const ID&) const noexcept = default;
 
+		// Sets the ID to the one of a path relative to Data (file, extension and folder hashed apart).
+		void GenerateFromPath(const char* a_path)
+		{
+			using func_t = void (*)(ID&, const char*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(570861, 2269259) };  // VR: tested
+			return func(*this, a_path);
+		}
+
 		// members
 		std::uint32_t dir = 0;  // 8
 	};

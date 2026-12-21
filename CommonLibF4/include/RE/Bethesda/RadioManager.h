@@ -17,4 +17,12 @@ namespace RE::RadioManager
 		static REL::Relocation<func_t> func{ REL::RelocationID(811921, 2227674) };  // VR: tested
 		return func();
 	}
+
+	// Turns the player's radio on or off, with the Pip-Boy's on/off sound if a_playOnOffSound.
+	inline void EnablePlayerRadio(bool a_enable, bool a_playOnOffSound)
+	{
+		using func_t = decltype(&EnablePlayerRadio);
+		static REL::Relocation<func_t> func{ REL::RelocationID(653012, 2227673) };  // VR: tested
+		return func(a_enable, a_playOnOffSound);
+	}
 }

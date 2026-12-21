@@ -4,6 +4,7 @@ namespace RE
 {
 	enum class DEFAULT_OBJECT;
 
+	class BSPackedTask;
 	class BSPackedTaskQueue;
 	class NiAVObject;
 	class TESAmmo;
@@ -85,6 +86,14 @@ namespace RE
 			using func_t = decltype(&TaskQueueInterface::QueueWeaponFire);
 			static REL::Relocation<func_t> func{ REL::RelocationID(15449, 2229186) };
 			return func(this, a_weapon, a_refObject, a_equipIndex, a_ammo);
+		}
+
+		// Runs one packed task: what the task queue does with each it takes; static, the task says what it acts on.
+		static void TaskUnpackFunc(BSPackedTask& a_task)
+		{
+			using func_t = decltype(&TaskQueueInterface::TaskUnpackFunc);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1546751, 2229323) };  // VR: checked
+			return func(a_task);
 		}
 
 		// members
