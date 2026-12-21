@@ -15,6 +15,35 @@ namespace RE
 		enum class RESULT;
 	}
 
+	// What the game reads from a save's file name (the player, the save's number, the playtime), not from the file.
+	class SavefileMetadata
+	{
+	public:
+		void FillDataFromFileName(const char* a_saveName)
+		{
+			using func_t = decltype(&SavefileMetadata::FillDataFromFileName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(116131, 2228156) };  // VR: tested
+			return func(this, a_saveName);
+		}
+
+		// members
+		char               fileNameA[260];     // 000
+		REX::W32::FILETIME creationTimeStamp;  // 104
+		std::uint64_t      playerLevel;        // 110
+		std::uint32_t      filenameVersion;    // 118
+		std::uint32_t      saveGameNumber;     // 11C
+		std::uint64_t      playerID;           // 120
+		BSStringT<char>    playerName;         // 128
+		BSStringT<char>    playerLocID;        // 138
+		BSStringT<char>    playTime;           // 148
+		bool               isValid;            // 158
+		bool               hasSaveNumber;      // 159
+		bool               needsSync;          // 15A
+		bool               modded;             // 15B
+		bool               survival;           // 15C
+	};
+	static_assert(sizeof(SavefileMetadata) == 0x160);
+
 	class BGSSaveLoadFile;
 	class BSEventFlag;
 	class BSSaveDataSystemUtilityFile;
@@ -67,27 +96,52 @@ namespace RE
 	};
 	static_assert(sizeof(BGSNumericIDIndex) == 0x3);
 
-	// A save in the game's list of saves (BGSSaveLoadManager::saveGameList), the Load menu's rows. Only its first members
-	// are known, so it is reached through the list's pointers, never made.
+	// A save in the game's list of saves (BGSSaveLoadManager::saveGameList), the Load menu's rows. It is reached through
+	// the list's pointers, never made.
 	class BGSSaveLoadFileEntry
 	{
 	public:
 		// Deletes the save as the Load menu's Delete does: BGSSaveLoadManager::DeleteSaveFile, then
 		// BGSSaveLoadManager::RemoveSaveGame, which takes this entry out of the list, so the entry is not used after.
-		// 1.10.984 and later first check that the file can go and return whether it did; that result is not kept here,
-		// so a caller checks the file.
 		void DeleteGame()
 		{
 			using func_t = decltype(&BGSSaveLoadFileEntry::DeleteGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(91575, 2227853) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(91575, 2227855) };  // VR: tested
+			return func(this);
+		}
+
+		// Reads the save's header (player, location, level, screenshot size) once; a save it can't open is marked
+		// corrupt. The Load menu does this for the rows it shows.
+		void LoadData()
+		{
+			using func_t = decltype(&BGSSaveLoadFileEntry::LoadData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1100644, 2227871) };  // VR: tested
 			return func(this);
 		}
 
 		// members
-		char*        fileName;            // 00 the save's file name, no folder; ".fos" may be left off
-		std::byte    pad08[0x60 - 0x08];  // 08
-		std::int32_t deviceID;            // 60 ignored on PC
+		char*              fileName;          // 00 the save's file name, no folder; ".fos" may be left off
+		char*              playerName;        // 08
+		char*              playerTitle;       // 10
+		char*              location;          // 18
+		char*              playTime;          // 20
+		char*              raceName;          // 28
+		std::int32_t       version;           // 30
+		std::uint32_t      saveGameNumber;    // 34
+		std::uint32_t      playerLevel;       // 38
+		float              levelProgress;     // 3C
+		float              levelThreshold;    // 40
+		std::uint32_t      screenshotWidth;   // 44
+		std::uint32_t      screenshotHeight;  // 48
+		std::uint32_t      screenshotOffset;  // 4C
+		REX::W32::FILETIME fileTime;          // 50
+		REX::W32::FILETIME saveTime;          // 58
+		std::int32_t       deviceID;          // 60 ignored on PC
+		bool               loaded;            // 64 the header is read
+		bool               corrupt;           // 65
+		bool               needsSync;         // 66
 	};
+	static_assert(sizeof(BGSSaveLoadFileEntry) == 0x68);
 
 	class alignas(0x80) BGSSaveLoadThread :
 		public BSThread  // 00
@@ -164,6 +218,23 @@ namespace RE
 			kSaveAndQuitToDesktop = 0x10000,
 		};
 
+		// what a save file is opened for
+		enum class SAVEFILE_TYPE : std::int32_t
+		{
+			kScreenshot = 0,
+			kLoad = 1,
+			kSave = 2
+		};
+
+		// the kind of save, which names its file: "Save", "Autosave", "Quicksave", "Exitsave"
+		enum class SAVEFILE_CATEGORY : std::int32_t
+		{
+			kUser = 0,
+			kAuto = 1,
+			kQuick = 2,
+			kExit = 3
+		};
+
 		virtual ~BGSSaveLoadManager();  // 00
 
 		// override (BSTEventSink)
@@ -180,6 +251,23 @@ namespace RE
 			using func_t = decltype(&BGSSaveLoadManager::QueueSaveLoadTask);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1487308, 2228080) };
 			return func(this, a_task);
+		}
+
+		// Builds saveGameList: the saves of the player with this ID (the Load menu's choice), or of all players.
+		void BuildSaveGameList(std::uint64_t a_playerID)
+		{
+			using func_t = decltype(&BGSSaveLoadManager::BuildSaveGameList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1342984, 2228053) };  // VR: tested
+			return func(this, a_playerID);
+		}
+
+		// Writes the saves folder (My Games' folder and sLocalSavePath) into a_directoryPath, which holds 260 chars,
+		// and makes the folder where it is missing.
+		void GetSaveDirectoryPath(char* a_directoryPath)
+		{
+			using func_t = decltype(&BGSSaveLoadManager::GetSaveDirectoryPath);
+			static REL::Relocation<func_t> func{ REL::VariantID(1569549, 2228028, 0xD36190) };  // VR: tested
+			return func(this, a_directoryPath);
 		}
 
 		// Deletes <the saves folder>\<a_fileName>.fos (".fos" added where the name lacks it) and forgets it as the most

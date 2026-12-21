@@ -1,0 +1,180 @@
+#pragma once
+
+#include "RE/Bethesda/BGSCharacterMorph.h"
+#include "RE/Bethesda/BGSCharacterTint.h"
+#include "RE/Bethesda/BGSHeadPart.h"
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSInputEventUser.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTHashMap.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/Bethesda/IMenu.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
+#include "RE/NetImmerse/NiTexture.h"
+
+namespace RE
+{
+	namespace LooksMenuEvent
+	{
+		enum class EventType;
+	}
+
+	class Actor;
+	class BGSColorForm;
+	class BGSTextureSet;
+	class BSInputEnableLayer;
+	class ChargenCharacterUpdateEvent;
+	class TESNPC;
+
+	namespace BSFaceGenUtils
+	{
+		// The face customization textures of an NPC being edited, made by BSFaceGenManager.
+		class FaceGenData :
+			public BSIntrusiveRefCounted  // 000
+		{
+		public:
+			// members
+			NiPointer<NiTexture> textures[4];                     // 008 - BSTextureArray::StaticTextureIndexed
+			std::byte            hairLookupTexture[0x30 - 0x28];  // 028 - BSResource::RHandleType
+			std::uint32_t        layerCount;                      // 030
+			std::uint32_t        lru[128];                        // 034
+			std::uint32_t        stamp;                           // 234
+		};
+		static_assert(sizeof(FaceGenData) == 0x238);
+	}
+
+	namespace NonMorphFaceManagement
+	{
+		// A handle to an actor's face animation that isn't done with morphs; HighProcessData keeps one.
+		class InstanceData
+		{
+		public:
+			// members
+			void* instanceData;  // 00
+		};
+		static_assert(sizeof(InstanceData) == 0x8);
+	}
+
+	// The character editor's state, for the NPC LooksMenu edits: its presets, the regions of the face and their
+	// sliders, and the undo points. LooksMenu makes one as it opens.
+	class BGSChargenUtils :
+		public BSTEventSource<ChargenCharacterUpdateEvent>  // 000
+	{
+	public:
+		enum class EditMode;
+		enum class UndoType;
+
+		struct AxisRemappingData
+		{
+		public:
+			// members
+			std::int32_t axisMap[6];  // 00
+		};
+		static_assert(sizeof(AxisRemappingData) == 0x18);
+
+		struct UndoData
+		{
+		public:
+			struct Vec3
+			{
+			public:
+				// members
+				float x;  // 00
+				float y;  // 04
+				float z;  // 08
+			};
+			static_assert(sizeof(Vec3) == 0x0C);
+
+			struct Transform
+			{
+			public:
+				// members
+				Vec3  pos;    // 00
+				Vec3  rot;    // 0C
+				float scale;  // 18
+			};
+			static_assert(sizeof(Transform) == 0x1C);
+
+			// members
+			UndoType      type;             // 00
+			std::uint32_t targetID;         // 04
+			float         featureModifier;  // 08
+			union
+			{
+				Vec3          weight;
+				Transform     transform;
+				std::uint32_t featureIndex;
+			};                                                   // 0C
+			BGSCharacterTint::Entries        tintEntries;        // 28
+			BSTHashMap<std::uint32_t, float> morphSliderValues;  // 40
+		};
+		static_assert(sizeof(UndoData) == 0x70);
+
+		// members
+		Actor*                                                                            targetActor;                                                // 058
+		TESNPC*                                                                           targetNPC;                                                  // 060
+		TESNPC*                                                                           cacheNPC;                                                   // 068
+		const BSTArray<TESNPC*>*                                                          characterPresets;                                           // 070
+		BSTArray<BGSColorForm*>                                                           hairColors;                                                 // 078
+		const BSTArray<BGSTextureSet*>*                                                   complexions;                                                // 090
+		BSTArray<BGSHeadPart*>                                                            headParts[10];                                              // 098
+		BSTHashMap<std::uint32_t, AxisRemappingData>                                      facialBoneRegionAxisRemapping;                              // 188
+		BSTHashMap<std::uint32_t, std::uint32_t>                                          textureValueToFacialBoneRegionMap;                          // 1B8
+		BSTHashMap<std::uint32_t, std::int32_t>                                           sliderAxisMapping;                                          // 1E8
+		BSTHashMap<std::uint32_t, const BGSCharacterMorph::Group*>                        regionIDToMorphGroupMap;                                    // 218
+		BSTHashMap<std::uint32_t, const BGSCharacterTint::Template::Group*>               regionIDToTintGroupMap;                                     // 248
+		BSTHashMap<BGSHeadPart::HeadPartType, std::uint32_t>                              headPartTypeToRegionIDMap;                                  // 278
+		BSTHashMap<std::uint32_t, LooksMenuEvent::EventType>                              regionIDToEventTypeMap;                                     // 2A8
+		BSTArray<const BGSCharacterMorph::Group*>                                         morphGroups;                                                // 2D8
+		BSTHashMap<const BGSCharacterMorph::Group*, BSTArray<BGSCharacterMorph::Preset>*> morphPresets;                                               // 2F0
+		BSTArray<const BGSCharacterTint::Template::Group*>                                facePartCustomizationGroups;                                // 320
+		BSTArray<BSTArray<const BGSCharacterTint::Template::Entry*>*>                     facePartCustomizationGroupEntries;                          // 338
+		const BGSCharacterTint::Template::Palette*                                        skinToneCustomizationPalette;                               // 350
+		BSTArray<const BGSCharacterTint::Template::Group*>                                faceExtraGroups;                                            // 358
+		BSTArray<BSTArray<const BGSCharacterTint::Template::Entry*>*>                     faceExtraEntries;                                           // 370
+		std::uint32_t                                                                     tempFaceExtra;                                              // 388
+		UndoData                                                                          undoData;                                                   // 390
+		UndoData                                                                          saveData;                                                   // 400
+		UndoData                                                                          detailUndoData;                                             // 470
+		BSTHashMap<BSFixedString, float>                                                  morphSliderDeltas;                                          // 4E0
+		std::uint32_t                                                                     lastCharacterPreset;                                        // 510
+		bool                                                                              needsCustomizationUpdate;                                   // 514
+		bool                                                                              needsFaceUpdate;                                            // 515
+		bool                                                                              needsBodyUpdate;                                            // 516
+		bool                                                                              needsMorphUpdate;                                           // 517
+		bool                                                                              needsFullUpdate;                                            // 518
+		bool                                                                              playableOnly;                                               // 519
+		std::byte                                                                         characterCustomizationTextureArraysHandles[0x540 - 0x520];  // 520 - BSResource::RHandleType[4]
+		BSTSmartPointer<BSFaceGenUtils::FaceGenData>                                      customizationData;                                          // 540
+	};
+	static_assert(sizeof(BGSChargenUtils) == 0x548);
+
+	// The character editor (the mirror, the surgeon, the barber). Only its first members are known.
+	class __declspec(novtable) LooksMenu :
+		public GameMenuBase,                              // 000
+		public BSTEventSink<ChargenCharacterUpdateEvent>  // 0E0
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LooksMenu };
+		static constexpr auto VTABLE{ VTABLE::LooksMenu };
+		static constexpr auto MENU_NAME{ "LooksMenu"sv };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool unkE8;  // VR 0E8 - false when made
+#endif
+		BSTSmartPointer<BSInputEnableLayer> inputLayer;                   // 0E8, VR 0F0
+		LooksInputRepeatHandler             inputRepeatHandler;           // 0F0, VR 0F8
+		void*                               bracketExtents;               // 138, VR 140 - std::unique_ptr<BSGFxShaderFXTarget>
+		std::byte                           facePickMask[0x150 - 0x140];  // 140, VR 148
+		std::uint32_t                       currentRegionID;              // 150, VR 158
+		std::uint32_t                       lastRegionID;                 // 154, VR 15C
+		std::byte                           pad158[0x218 - 0x158];        // 158, VR 160
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(LooksMenu) == 0x220);
+#else
+	static_assert(sizeof(LooksMenu) == 0x218);
+#endif
+}

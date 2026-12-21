@@ -97,5 +97,37 @@ namespace RE
 			float maxZ;  // 0C
 		};
 		static_assert(sizeof(BONE_MODIFIER_MIN_MAX) == 0x10);
+
+		// A float of Transform, in its order: position, rotation, scale, each x, y, z.
+		enum class Axis : std::uint32_t
+		{
+			kPosX = 0,
+			kPosY = 1,
+			kPosZ = 2,
+			kRotX = 3,
+			kRotY = 4,
+			kRotZ = 5,
+			kScaleX = 6,
+			kScaleY = 7,
+			kScaleZ = 8
+		};
+
+		// The body's morph regions, in the order of an NPC's region values.
+		enum class BODY_MORPH_REGION : std::uint32_t
+		{
+			kHead = 0,
+			kUpperTorso = 1,
+			kArms = 2,
+			kLowerTorso = 3,
+			kLegs = 4
+		};
+
+		// The components of TESNPC::morphWeight.
+		enum class WeightComponent : std::uint32_t
+		{
+			kThin = 0,
+			kMuscular = 1,
+			kFat = 2
+		};
 	}
 }

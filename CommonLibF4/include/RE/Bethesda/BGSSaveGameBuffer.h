@@ -6,6 +6,15 @@ namespace RE
 	class TESForm;
 	class TESObjectREFR;
 
+	// The buffer BGSSaveGameBuffer writes into.
+	class BGSSaveLoadBuffer
+	{
+	public:
+		// members
+		char* buffer;  // 00
+	};
+	static_assert(sizeof(BGSSaveLoadBuffer) == 0x08);
+
 	class __declspec(novtable) BGSSaveGameBuffer
 	{
 	public:

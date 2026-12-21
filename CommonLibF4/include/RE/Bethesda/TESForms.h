@@ -1208,6 +1208,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESEyes };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kEYES };
 
+		// the record's DATA flags
+		enum class Flags : std::int8_t
+		{
+			kPlayable = 1 << 0,
+			kNotMale = 1 << 1,
+			kNotFemale = 1 << 2
+		};
+
 		// members
 		std::int8_t flags;  // 40
 	};
@@ -3568,6 +3576,20 @@ namespace RE
 			float           recoveryTime;  // 10
 		};
 		static_assert(sizeof(Variation) == 0x18);
+
+		struct VariationIDs
+		{
+			enum VariationID : std::uint32_t
+			{
+				kNone = static_cast<std::underlying_type_t<VariationID>>(-1),
+				kOne = 0,
+				kTwo,
+				kThree,
+
+				kTotal
+			};
+		};
+		using VariationID = VariationIDs::VariationID;
 
 		// members
 		Variation variations[3];  // 68

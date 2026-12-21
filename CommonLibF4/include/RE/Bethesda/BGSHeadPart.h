@@ -42,6 +42,14 @@ namespace RE
 			kHeadRear
 		};
 
+		// the index into morphs
+		enum class MorphIndex
+		{
+			kRaceMorph = 0,
+			kDefaultMorph = 1,
+			kChargenMorph = 2
+		};
+
 		[[nodiscard]] bool IsExtraPart() const noexcept { return flags.all(Flag::kExtraPart); }
 
 		// members

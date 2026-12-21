@@ -595,6 +595,14 @@ namespace RE
 			return func(this);
 		}
 
+		// Sets the hair colour of the NPC's head data, making the head data if the NPC has none.
+		void SetHairColor(BGSColorForm* a_color)
+		{
+			using func_t = decltype(&TESNPC::SetHairColor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1201742, 2207426) };  // VR: tested
+			return func(this, a_color);
+		}
+
 		// members
 		BGSAttachParentArray attachParents;    // 220
 		NPC_DATA             data;             // 238

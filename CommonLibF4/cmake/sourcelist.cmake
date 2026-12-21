@@ -24,6 +24,7 @@ set(SOURCES
 	include/RE/Bethesda/BGSBodyPartDefs.h
 	include/RE/Bethesda/BGSCharacterMorph.h
 	include/RE/Bethesda/BGSCharacterTint.h
+	include/RE/Bethesda/BGSChargenUtils.h
 	include/RE/Bethesda/BGSCreatedObjectManager.h
 	include/RE/Bethesda/BGSDecalManager.h
 	include/RE/Bethesda/BGSDefaultObjectManager.h
@@ -230,6 +231,7 @@ set(SOURCES
 	include/RE/Bethesda/InventoryUserUIUtils.h
 	include/RE/Bethesda/ItemCrafted.h
 	include/RE/Bethesda/LipSynchAnim.h
+	include/RE/Bethesda/MagicCaster.h
 	include/RE/Bethesda/MagicItems.h
 	include/RE/Bethesda/Main.h
 	include/RE/Bethesda/MemoryManager.h

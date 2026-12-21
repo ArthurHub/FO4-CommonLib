@@ -1,0 +1,163 @@
+#pragma once
+
+#include "RE/Bethesda/BSAttachTechniques.h"
+#include "RE/Bethesda/BSExtraData.h"
+#include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSSoundHandle.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/TESObjectREFRs.h"
+
+namespace RE
+{
+	namespace MagicSystem
+	{
+		enum class CannotCastReason;
+		enum class CastingSource;
+	}
+
+	class ActiveEffect;
+	class Actor;
+	struct BSAnimationGraphEvent;
+	class MagicItem;
+	class NiNode;
+	class TESBoundObject;
+
+	// What casts a spell: an actor's hand or voice (ActorMagicCaster), or a reference that isn't an actor
+	// (NonActorMagicCaster). TESObjectREFR::GetMagicCaster gives one, making a reference's on first use.
+	class __declspec(novtable) MagicCaster
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MagicCaster };
+		static constexpr auto VTABLE{ VTABLE::MagicCaster };
+
+		virtual ~MagicCaster();  // 00
+
+		// add
+		virtual void                       Unk01();                                                                                                                                                                                         // 01
+		virtual void                       CastSpellImmediate(MagicItem* a_spell, bool a_noHitEffectArt, TESObjectREFR* a_target, float a_effectiveness, bool a_hostileEffectivenessOnly, float a_magnitudeOverride, Actor* a_blameActor);  // 02
+		virtual void                       Unk03();                                                                                                                                                                                         // 03
+		virtual void                       Unk04();                                                                                                                                                                                         // 04
+		virtual void                       Unk05();                                                                                                                                                                                         // 05
+		virtual void                       Unk06();                                                                                                                                                                                         // 06
+		virtual void                       Unk07();                                                                                                                                                                                         // 07
+		virtual void                       Unk08();                                                                                                                                                                                         // 08
+		virtual void                       Unk09();                                                                                                                                                                                         // 09
+		virtual void                       Unk0A();                                                                                                                                                                                         // 0A
+		virtual bool                       CheckCast(MagicItem* a_spell, bool a_dualCast, float* a_effectiveness, MagicSystem::CannotCastReason* a_reason, bool a_arg5);                                                                    // 0B
+		virtual TESObjectREFR*             GetCasterStatsObject() const;                                                                                                                                                                    // 0C
+		virtual Actor*                     GetCasterAsActor() const;                                                                                                                                                                        // 0D
+		virtual TESObjectREFR*             GetCasterObjectReference(Actor** a_outCaster) const;                                                                                                                                             // 0E
+		virtual NiNode*                    GetMagicNode();                                                                                                                                                                                  // 0F
+		virtual void                       ClearMagicNode();                                                                                                                                                                                // 10
+		virtual void                       Unk11();                                                                                                                                                                                         // 11
+		virtual void                       Unk12();                                                                                                                                                                                         // 12
+		virtual void                       Unk13();                                                                                                                                                                                         // 13
+		virtual void                       Unk14();                                                                                                                                                                                         // 14
+		virtual void                       Unk15();                                                                                                                                                                                         // 15
+		virtual MagicSystem::CastingSource GetCastingSource() const;                                                                                                                                                                        // 16
+		virtual bool                       GetIsDualCasting() const;                                                                                                                                                                        // 17
+		virtual void                       SetDualCasting(bool a_dualCasting);                                                                                                                                                              // 18
+		virtual void                       Unk19();                                                                                                                                                                                         // 19
+		virtual void                       Unk1A();                                                                                                                                                                                         // 1A
+		virtual void                       Unk1B();                                                                                                                                                                                         // 1B
+		virtual void                       Unk1C();                                                                                                                                                                                         // 1C
+		virtual void                       AdjustActiveEffect(ActiveEffect* a_effect, float a_power, bool a_hostileEffectivenessOnly);                                                                                                      // 1D
+
+		// Delivers currentSpell: finds its targets (aimed, area, touch), fires its projectiles or explosions, applies it,
+		// then finishes the cast. The engine's MagicCaster::FindTargets; a_targetCount receives the number hit.
+		bool Cast(float a_effectiveness, std::uint32_t* a_targetCount, TESBoundObject* a_source, bool a_noHitEffectArt, bool a_hostileEffectivenessOnly)
+		{
+			using func_t = decltype(&MagicCaster::Cast);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1558908, 2226296) };  // VR: tested
+			return func(this, a_effectiveness, a_targetCount, a_source, a_noHitEffectArt, a_hostileEffectivenessOnly);
+		}
+
+		// members
+		BSTArray<BSSoundHandle> sounds;             // 08
+		ObjectRefHandle         desiredTarget;      // 20
+		MagicItem*              currentSpell;       // 28
+		std::uint32_t           state;              // 30
+		float                   unk34;              // 34
+		float                   unk38;              // 38 - 1.0 when made
+		float                   magnitudeOverride;  // 3C
+		float                   unk40;              // 40
+		float                   unk44;              // 44
+	};
+	static_assert(sizeof(MagicCaster) == 0x48);
+
+	// An actor's caster for one casting source; Actor::magicCasters holds them.
+	class __declspec(novtable) ActorMagicCaster :
+		public MagicCaster,                         // 00
+		public SimpleAnimationGraphManagerHolder,   // 48
+		public BSTEventSink<BSAnimationGraphEvent>  // 60
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ActorMagicCaster };
+		static constexpr auto VTABLE{ VTABLE::ActorMagicCaster };
+
+		~ActorMagicCaster() override;  // 00
+
+		// override (MagicCaster)
+		bool                       CheckCast(MagicItem* a_spell, bool a_dualCast, float* a_effectiveness, MagicSystem::CannotCastReason* a_reason, bool a_arg5) override;  // 0B
+		TESObjectREFR*             GetCasterStatsObject() const override;                                                                                                  // 0C
+		Actor*                     GetCasterAsActor() const override;                                                                                                      // 0D
+		NiNode*                    GetMagicNode() override;                                                                                                                // 0F
+		void                       ClearMagicNode() override;                                                                                                              // 10
+		MagicSystem::CastingSource GetCastingSource() const override;                                                                                                      // 16
+		bool                       GetIsDualCasting() const override;                                                                                                      // 17
+		void                       SetDualCasting(bool a_dualCasting) override;                                                                                            // 18
+		void                       AdjustActiveEffect(ActiveEffect* a_effect, float a_power, bool a_hostileEffectivenessOnly) override;                                    // 1D
+
+		// members
+		RefAttachTechniqueInput    unk68;          // 68
+		std::uint64_t              unkB0;          // B0
+		Actor*                     actor;          // B8
+		NiNode*                    magicNode;      // C0
+		std::uint64_t              unkC8;          // C8
+		std::uint64_t              unkD0;          // D0
+		std::uint64_t              unkD8;          // D8
+		std::uint64_t              unkE0;          // E0
+		std::uint64_t              unkE8;          // E8
+		std::uint32_t              unkF0;          // F0
+		MagicSystem::CastingSource castingSource;  // F4
+		std::uint32_t              flags;          // F8 - bit 0: dual casting
+	};
+	static_assert(sizeof(ActorMagicCaster) == 0x100);
+
+	class __declspec(novtable) ExtraMagicCaster :
+		public BSExtraData,  // 00
+		public MagicCaster   // 18
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraMagicCaster };
+		static constexpr auto VTABLE{ VTABLE::ExtraMagicCaster };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kMagicCaster };
+
+		~ExtraMagicCaster() override;  // 00
+	};
+	static_assert(sizeof(ExtraMagicCaster) == 0x60);
+
+	// The caster of a reference that isn't an actor, kept in its extra data.
+	class __declspec(novtable) NonActorMagicCaster :
+		public ExtraMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NonActorMagicCaster };
+		static constexpr auto VTABLE{ VTABLE::NonActorMagicCaster };
+
+		~NonActorMagicCaster() override;  // 00
+
+		// override (MagicCaster)
+		void           CastSpellImmediate(MagicItem* a_spell, bool a_noHitEffectArt, TESObjectREFR* a_target, float a_effectiveness, bool a_hostileEffectivenessOnly, float a_magnitudeOverride, Actor* a_blameActor) override;  // 02
+		TESObjectREFR* GetCasterStatsObject() const override;                                                                                                                                                                    // 0C
+		Actor*         GetCasterAsActor() const override;                                                                                                                                                                        // 0D
+		TESObjectREFR* GetCasterObjectReference(Actor** a_outCaster) const override;                                                                                                                                             // 0E
+		NiNode*        GetMagicNode() override;                                                                                                                                                                                  // 0F
+
+		// members
+		TESObjectREFR* ref;         // 60
+		ActorHandle    blameActor;  // 68
+	};
+	static_assert(sizeof(NonActorMagicCaster) == 0x70);
+}
