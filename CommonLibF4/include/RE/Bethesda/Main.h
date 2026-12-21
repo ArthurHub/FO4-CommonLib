@@ -110,6 +110,14 @@ namespace RE
 			return func(this, a_fov);
 		}
 
+		// Draws the frame: the world, then the menus. The main loop calls it; a hook target, not for other threads.
+		void DrawWorld_And_UI(bool a_unk1)
+		{
+			using func_t = decltype(&Main::DrawWorld_And_UI);
+			static REL::Relocation<func_t> func{ REL::RelocationID(408683, 2228969) };  // VR: checked
+			return func(this, a_unk1);
+		}
+
 		[[nodiscard]] static bool QGameSystemsShouldUpdate()
 		{
 			static REL::Relocation<bool*> singleton{ REL::RelocationID(779552, 2698031) };

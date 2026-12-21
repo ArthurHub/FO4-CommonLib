@@ -10,6 +10,8 @@
 
 #include "REX/W32/D3D11.h"
 
+#include <intrin.h>
+
 namespace RE
 {
 	enum class DXGI_MODE_SCALING;
@@ -89,6 +91,15 @@ namespace RE
 			using func_t = decltype(&BSGraphics::LoadTextureData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(415185, 2277289) };  // VR: checked
 			return func(texture, data, dataSize, mipLevel);
+		}
+
+		// Makes the renderer's depth stencil state objects, once, as the renderer starts. A hook target; calling it again
+		// makes a second set.
+		inline void CreateDepthStencilStateObjects()
+		{
+			using func_t = void (*)();
+			static REL::Relocation<func_t> func{ REL::RelocationID(690745, 2277494) };  // VR: checked
+			return func();
 		}
 
 		enum class TextureFilterMode
@@ -327,9 +338,25 @@ namespace RE
 		class alignas(0x10) RendererShadowState
 		{
 		public:
+			// Marks every state as changed, so the next draw sets them all again.
+			void Invalidate()
+			{
+				using func_t = decltype(&BSGraphics::RendererShadowState::Invalidate);
+				static REL::Relocation<func_t> func{ REL::VariantID(1244391, 2277078, 0x1DA6170) };  // VR: checked
+				return func(this);
+			}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			std::byte pad[0x730];  // 000 - VR's two in Context are 0x730 apart (VR 0x1D8BD00 builds them at 1EE0 and 2610)
+#else
 			std::byte pad[0x910];  // 000
+#endif
 		};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(sizeof(RendererShadowState) == 0x730);
+#else
 		static_assert(sizeof(RendererShadowState) == 0x910);
+#endif
 
 		class RendererData
 		{
@@ -383,6 +410,10 @@ namespace RE
 #else
 		static_assert(sizeof(RendererData) == 0x25C0);
 #endif
+
+		struct RenderTargetProperties;
+		struct DepthStencilTargetProperties;
+		struct CubeMapRenderTargetProperties;
 
 		class Renderer
 		{
@@ -490,8 +521,102 @@ namespace RE
 				return func(this);
 			}
 
+			// The game's renderer, a static object; RendererData::GetSingleton() is its data member.
+			[[nodiscard]] static Renderer* GetSingleton()
+			{
+				static REL::Relocation<Renderer*> singleton{ REL::RelocationID(1378294, 2704525) };  // VR: tested
+				return singleton.get();
+			}
+
+			// A vertex buffer with a reference count of 1, filled with a_size bytes of a_data.
+			VertexBuffer* CreateVertexBuffer(std::uint32_t& a_size, void* a_data, std::uint32_t a_stride, std::uint64_t a_vertexDesc)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreateVertexBuffer);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1379034, 2276868) };  // VR: checked
+				return func(this, a_size, a_data, a_stride, a_vertexDesc);
+			}
+
+			// An index buffer of a_count 16-bit indices, with a reference count of 1. DecRef releases it.
+			IndexBuffer* CreateIndexBuffer(std::uint32_t a_count, std::uint16_t* a_indices)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreateIndexBuffer);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1071944, 2276871) };  // VR: tested
+				return func(this, a_count, a_indices);
+			}
+
+			// Makes the texture of the render target slot a_target in RendererData::renderTargets.
+			void CreateRenderTarget(std::int32_t a_target, const wchar_t* a_name, RenderTargetProperties& a_properties)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreateRenderTarget);
+				static REL::Relocation<func_t> func{ REL::RelocationID(425575, 2276996) };  // VR: checked
+				return func(this, a_target, a_name, a_properties);
+			}
+
+			void CreateDepthStencilTarget(std::int32_t a_target, const wchar_t* a_name, DepthStencilTargetProperties& a_properties)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreateDepthStencilTarget);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1355019, 2276997) };  // VR: checked
+				return func(this, a_target, a_name, a_properties);
+			}
+
+			void CreateCubeMapRenderTarget(std::int32_t a_target, const wchar_t* a_name, CubeMapRenderTargetProperties& a_properties)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreateCubeMapRenderTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(1313877, 2276998, 0x1D99C00) };  // VR: checked
+				return func(this, a_target, a_name, a_properties);
+			}
+
+			void DestroyRenderTarget(std::uint32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::DestroyRenderTarget);
+				static REL::Relocation<func_t> func{ REL::RelocationID(940922, 2276999) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			void DestroyDepthStencilTarget(std::uint32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::DestroyDepthStencilTarget);
+				static REL::Relocation<func_t> func{ REL::RelocationID(927136, 2277000) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			void DestroyCubeMapRenderTarget(std::uint32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::DestroyCubeMapRenderTarget);
+				static REL::Relocation<func_t> func{ REL::RelocationID(913441, 2277001) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			void GetTextureDimensions(Texture* a_texture, std::uint32_t& a_width, std::uint32_t& a_height)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::GetTextureDimensions);
+				static REL::Relocation<func_t> func{ REL::RelocationID(289187, 2276926) };  // VR: checked
+				return func(this, a_texture, a_width, a_height);
+			}
+
+			// The DXGI_FORMAT of the texture's resource, 0 without one.
+			std::uint32_t GetTextureFormat(Texture* a_texture)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::GetTextureFormat);
+				static REL::Relocation<func_t> func{ REL::RelocationID(9074, 2276929) };  // VR: checked
+				return func(this, a_texture);
+			}
+
+			void UpdateViewPort(RendererShadowState& a_state, std::uint32_t a_width, std::uint32_t a_height, bool a_dynamicResolution)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::UpdateViewPort);
+				static REL::Relocation<func_t> func{ REL::VariantID(689998, 2276826, 0x1D8D480) };  // VR: checked
+				return func(this, a_state, a_width, a_height, a_dynamicResolution);
+			}
+
 			// members
-			bool                 skipNextPresent;     // 00
+			bool skipNextPresent;  // 00
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			std::uint8_t unk01;  // 01 - set by VR 0x1D94750
+			std::uint8_t unk02;  // 02
+			std::uint8_t unk03;  // 03 - set and read by VR 0x1D947A0 / 0x1D947B0; True Scopes and ROCK read it for the scope pass
+			std::uint8_t unk04;  // 04 - read by VR 0x1D947D0: 0 picks depth target 1 for the scene depth, 1 target 12
+#endif
 			ResetRenderTargets_t resetRenderTargets;  // 08
 			RendererData         data;                // 10
 		};
@@ -502,46 +627,75 @@ namespace RE
 		class Context
 		{
 		public:
-			REX::W32::ID3D11DeviceContext*                          deferredContext;                           // 0000
-			REX::W32::ID3D11Buffer*                                 shaderConstantBuffer[541];                 // 0008
-			REX::W32::ID3D11Buffer*                                 vertexShaderConstantBufferTechnique[20];   // 10F0
-			REX::W32::ID3D11Buffer*                                 vertexShaderConstantBufferMaterial[10];    // 1190
-			REX::W32::ID3D11Buffer*                                 vertexShaderConstantBufferGeometry[28];    // 11E0
-			REX::W32::ID3D11Buffer*                                 hullShaderConstantBufferTechnique[20];     // 12C0
-			REX::W32::ID3D11Buffer*                                 hullShaderConstantBufferMaterial[10];      // 1360
-			REX::W32::ID3D11Buffer*                                 hullShaderConstantBufferGeometry[20];      // 13B0
-			REX::W32::ID3D11Buffer*                                 domainShaderConstantBufferTechnique[20];   // 1450
-			REX::W32::ID3D11Buffer*                                 domainShaderConstantBufferMaterial[10];    // 14F0
-			REX::W32::ID3D11Buffer*                                 domainShaderConstantBufferGeometry[20];    // 1540
-			REX::W32::ID3D11Buffer*                                 pixelShaderConstantBufferTechnique[36];    // 15E0
-			REX::W32::ID3D11Buffer*                                 pixelShaderConstantBufferMaterial[20];     // 1700
-			REX::W32::ID3D11Buffer*                                 pixelShaderConstantBufferGeometry[40];     // 17A0
-			REX::W32::ID3D11Buffer*                                 computeShaderConstantBufferTechnique[20];  // 18E0
-			REX::W32::ID3D11Buffer*                                 computeShaderConstantBufferMaterial[20];   // 1980
-			REX::W32::ID3D11Buffer*                                 computeShaderConstantBufferGeometry[34];   // 1A20
-			REX::W32::ID3D11Buffer*                                 alphaTestConstantBuffer;                   // 1B30
-			REX::W32::ID3D11Buffer*                                 perFrameConstantBuffer;                    // 1B38
-			REX::W32::ID3D11Buffer*                                 computeConstantBuffer;                     // 1B40
-			REX::W32::ID3D11Buffer*                                 instanceTransformConstantBuffer;           // 1B48
-			ConstantGroup                                           miscConstantGroup;                         // 1B50
-			RendererShadowState                                     shadowState;                               // 1B70
-			RendererShadowState                                     lastDrawCallShadowState;                   // 2480
-			REX::W32::ID3D11Buffer*                                 dynamicVertexBuffer[8];                    // 2D90
-			REX::W32::ID3D11Query*                                  dynamicVertexBufferAvailQuery[8];          // 2DD0
-			std::int32_t                                            dynamicVertexBufferAvail[8];               // 2E10
-			std::uint32_t                                           currentDynamicVertexBuffer;                // 2E30
-			std::uint32_t                                           currentDynamicVertexBufferOffset;          // 2E34
-			REX::W32::ID3D11Buffer*                                 sharedParticleIndexBuffer;                 // 2E38
-			REX::W32::ID3D11Buffer*                                 sharedParticleStaticBuffer;                // 2E40
-			ConstantGroup                                           vertexConstantBuffersA[3];                 // 2E48
-			ConstantGroup                                           pixelConstantBuffersA[3];                  // 2E90
-			ConstantGroup                                           domainConstantBuffersA[3];                 // 2ED8
-			ConstantGroup                                           hullConstantBuffersA[3];                   // 2F20
-			ConstantGroup                                           computeConstantBuffersA[3];                // 2F68
-			BSTHashMap<std::uint64_t, REX::W32::ID3D11InputLayout*> inputLayoutMap;                            // 2FB0
-			REX::W32::ID3D11InputLayout*                            particleShaderInputLayout;                 // 2FE0
+			REX::W32::ID3D11DeviceContext* deferredContext;  // 0000 - null for a context that draws with the immediate one (VR's main)
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			// VR's constant buffers take 0x370 more bytes, in a layout not mapped yet; from shadowState on the members are
+			// flat's, with smaller shadow states (VR 0x1D8BD00, the constructor, against OG 792233).
+			std::byte           unk0008[0x1ED8];          // 0008
+			RendererShadowState shadowState;              // 1EE0
+			RendererShadowState lastDrawCallShadowState;  // 2610
+#else
+			REX::W32::ID3D11Buffer* shaderConstantBuffer[541];                 // 0008
+			REX::W32::ID3D11Buffer* vertexShaderConstantBufferTechnique[20];   // 10F0
+			REX::W32::ID3D11Buffer* vertexShaderConstantBufferMaterial[10];    // 1190
+			REX::W32::ID3D11Buffer* vertexShaderConstantBufferGeometry[28];    // 11E0
+			REX::W32::ID3D11Buffer* hullShaderConstantBufferTechnique[20];     // 12C0
+			REX::W32::ID3D11Buffer* hullShaderConstantBufferMaterial[10];      // 1360
+			REX::W32::ID3D11Buffer* hullShaderConstantBufferGeometry[20];      // 13B0
+			REX::W32::ID3D11Buffer* domainShaderConstantBufferTechnique[20];   // 1450
+			REX::W32::ID3D11Buffer* domainShaderConstantBufferMaterial[10];    // 14F0
+			REX::W32::ID3D11Buffer* domainShaderConstantBufferGeometry[20];    // 1540
+			REX::W32::ID3D11Buffer* pixelShaderConstantBufferTechnique[36];    // 15E0
+			REX::W32::ID3D11Buffer* pixelShaderConstantBufferMaterial[20];     // 1700
+			REX::W32::ID3D11Buffer* pixelShaderConstantBufferGeometry[40];     // 17A0
+			REX::W32::ID3D11Buffer* computeShaderConstantBufferTechnique[20];  // 18E0
+			REX::W32::ID3D11Buffer* computeShaderConstantBufferMaterial[20];   // 1980
+			REX::W32::ID3D11Buffer* computeShaderConstantBufferGeometry[34];   // 1A20
+			REX::W32::ID3D11Buffer* alphaTestConstantBuffer;                   // 1B30
+			REX::W32::ID3D11Buffer* perFrameConstantBuffer;                    // 1B38
+			REX::W32::ID3D11Buffer* computeConstantBuffer;                     // 1B40
+			REX::W32::ID3D11Buffer* instanceTransformConstantBuffer;           // 1B48
+			ConstantGroup           miscConstantGroup;                         // 1B50
+			RendererShadowState     shadowState;                               // 1B70
+			RendererShadowState     lastDrawCallShadowState;                   // 2480
+#endif
+			REX::W32::ID3D11Buffer*                                 dynamicVertexBuffer[8];            // 2D90, VR 2D40
+			REX::W32::ID3D11Query*                                  dynamicVertexBufferAvailQuery[8];  // 2DD0, VR 2D80
+			std::int32_t                                            dynamicVertexBufferAvail[8];       // 2E10, VR 2DC0
+			std::uint32_t                                           currentDynamicVertexBuffer;        // 2E30, VR 2DE0
+			std::uint32_t                                           currentDynamicVertexBufferOffset;  // 2E34, VR 2DE4
+			REX::W32::ID3D11Buffer*                                 sharedParticleIndexBuffer;         // 2E38, VR 2DE8
+			REX::W32::ID3D11Buffer*                                 sharedParticleStaticBuffer;        // 2E40, VR 2DF0
+			ConstantGroup                                           vertexConstantBuffersA[3];         // 2E48, VR 2DF8
+			ConstantGroup                                           pixelConstantBuffersA[3];          // 2E90, VR 2E40
+			ConstantGroup                                           domainConstantBuffersA[3];         // 2ED8, VR 2E88
+			ConstantGroup                                           hullConstantBuffersA[3];           // 2F20, VR 2ED0
+			ConstantGroup                                           computeConstantBuffersA[3];        // 2F68, VR 2F18
+			BSTHashMap<std::uint64_t, REX::W32::ID3D11InputLayout*> inputLayoutMap;                    // 2FB0, VR 2F60
+			REX::W32::ID3D11InputLayout*                            particleShaderInputLayout;         // 2FE0, VR 2F90
 		};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(sizeof(Context) == 0x2FA0);
+#else
 		static_assert(sizeof(Context) == 0x2FF0);
+#endif
+
+		/**
+		 * The context the calling thread draws with: the one SetCurrentContext gave it, else the main context. Flat keeps
+		 * the current one per thread (TLS +0xB20); VR keeps one for the whole game in a global, set by any thread.
+		 */
+		[[nodiscard]] inline Context* GetCurrentContext()
+		{
+			static REL::Relocation<Context**> main{ REL::VariantID(33539, 2704428, 0x6235AC0) };  // VR: tested
+			if (REL::Module::IsVR()) {
+				static REL::Relocation<Context**> current{ REL::VariantOffset(0, 0, 0x6235AC8) };  // VR: tested
+				return *current ? *current : *main;
+			}
+			static REL::Relocation<std::uint32_t*> tlsIndex{ REL::RelocationID(842564, 2787938) };
+			const auto                             slots = reinterpret_cast<const std::uintptr_t*>(__readgsqword(0x58));
+			auto* const                            current = *reinterpret_cast<Context* const*>(slots[*tlsIndex] + 0xB20);
+			return current ? current : *main;
+		}
 
 		struct Vertex
 		{
@@ -914,6 +1068,129 @@ namespace RE
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::ApplyRenderTargets);
 				static REL::Relocation<func_t> func{ REL::VariantID(158420, 2277192, 0x1DB9F80) };  // VR: checked
+				return func(this);
+			}
+
+			// Takes the render target a_target for the caller, making its texture when it has none; ReleaseRenderTarget gives it back.
+			// For the thread that draws, or under Renderer::Lock.
+			void AcquireRenderTarget(std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::AcquireRenderTarget);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1468639, 2277219) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			void ReleaseRenderTarget(std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::ReleaseRenderTarget);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1374956, 2277220) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			void AcquireDepthStencil(std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::AcquireDepthStencil);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1015879, 2277221) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			void ReleaseDepthStencil(std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::ReleaseDepthStencil);
+				static REL::Relocation<func_t> func{ REL::RelocationID(922599, 2277222) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			// Whether the render target has a texture now: its renderTargetID isn't -1.
+			[[nodiscard]] bool QIsAcquiredRenderTarget(std::int32_t a_target) const
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::QIsAcquiredRenderTarget);
+				static REL::Relocation<func_t> func{ REL::RelocationID(110930, 2277225) };  // VR: tested
+				return func(this, a_target);
+			}
+
+			[[nodiscard]] bool QIsAcquiredDepthStencil(std::int32_t a_target) const
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::QIsAcquiredDepthStencil);
+				static REL::Relocation<func_t> func{ REL::RelocationID(988205, 2277226) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			// The width of the render target bound to the current context, else the back buffer's; 0 with neither.
+			[[nodiscard]] std::uint32_t QCurrentRenderTargetWidth() const
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::QCurrentRenderTargetWidth);
+				static REL::Relocation<func_t> func{ REL::RelocationID(838590, 2277180) };  // VR: tested
+				return func(this);
+			}
+
+			[[nodiscard]] std::uint32_t QCurrentRenderTargetHeight() const
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::QCurrentRenderTargetHeight);
+				static REL::Relocation<func_t> func{ REL::RelocationID(745539, 2277181) };  // VR: tested
+				return func(this);
+			}
+
+			// The depth stencil target of the shadow map array.
+			[[nodiscard]] std::int32_t QShadowMapArrayDepthStencil() const
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::QShadowMapArrayDepthStencil);
+				static REL::Relocation<func_t> func{ REL::VariantID(638475, 2277185, 0x1DB9CF0) };  // VR: tested
+				return func(this);
+			}
+
+			// Binds the render target's texture to the pixel shader's texture slot a_slot. For the thread that draws.
+			void SetTextureRenderTarget(std::uint32_t a_slot, std::int32_t a_target, bool a_copy)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetTextureRenderTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(1433009, 2277198, 0x1DBA300) };  // VR: checked
+				return func(this, a_slot, a_target, a_copy);
+			}
+
+			// Binds the depth of the depth stencil target to the pixel shader's texture slot a_slot. For the thread that draws.
+			void SetTextureDepth(std::uint32_t a_slot, std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetTextureDepth);
+				static REL::Relocation<func_t> func{ REL::VariantID(182949, 2277200, 0x1DBA470) };  // VR: checked
+				return func(this, a_slot, a_target);
+			}
+
+			// A new texture with a copy of the render target, made on the immediate context.
+			Texture* SaveRenderTargetToTexture(std::int32_t a_target, bool a_unk2, bool a_unk3, Usage a_usage)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SaveRenderTargetToTexture);
+				static REL::Relocation<func_t> func{ REL::RelocationID(950217, 2277215) };  // VR: checked
+				return func(this, a_target, a_unk2, a_unk3, a_usage);
+			}
+
+			void CopyRenderTargetToTexture(std::int32_t a_target, Texture* a_texture, bool a_unk3, bool a_unk4)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::CopyRenderTargetToTexture);
+				static REL::Relocation<func_t> func{ REL::VariantID(1561984, 2277216, 0x1DBAD20) };  // VR: checked
+				return func(this, a_target, a_texture, a_unk3, a_unk4);
+			}
+
+			void GenerateMipsForRenderTarget(std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::GenerateMipsForRenderTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(591200, 2277218, 0x1DBAD70) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			// Destroys every target the manager made; the game does it as the renderer shuts down or resizes.
+			void DestroyRenderTargets()
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::DestroyRenderTargets);
+				static REL::Relocation<func_t> func{ REL::RelocationID(456166, 2277229) };  // VR: checked
+				return func(this);
+			}
+
+			// Sets every target ID to -1 but the first render target's and depth stencil target's (0, the frame buffer's),
+			// as the renderer starts.
+			void InitializeTargets()
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::InitializeTargets);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1199591, 2277232) };  // VR: checked
 				return func(this);
 			}
 

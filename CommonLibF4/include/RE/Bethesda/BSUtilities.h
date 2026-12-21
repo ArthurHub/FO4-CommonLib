@@ -38,4 +38,12 @@ namespace RE::BSUtilities
 		static REL::Relocation<func_t> func{ REL::RelocationID(1539401, 2274858) };  // VR: tested
 		return func(a_root);
 	}
+
+	// Marks a_object and everything under it to be drawn whatever culling says.
+	inline void SetAlwaysDraw(NiAVObject* a_object)
+	{
+		using func_t = decltype(&SetAlwaysDraw);
+		static REL::Relocation<func_t> func{ REL::RelocationID(59285, 2274840) };  // VR: tested
+		return func(a_object);
+	}
 }

@@ -1,5 +1,8 @@
 #pragma once
 
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
+
 namespace RE
 {
 	class BSCullingProcess;
@@ -15,6 +18,23 @@ namespace RE::BSShaderUtil
 		using func_t = decltype(&AccumulateScene);
 		static REL::Relocation<func_t> func{ REL::RelocationID(1551978, 2317574) };  // VR: checked
 		return func(a_camera, a_scene, a_process, a_unk);
+	}
+
+	// AccumulateScene for each object of a_scenes. For the render thread.
+	inline void AccumulateSceneArray(NiCamera* a_camera, BSTArray<NiPointer<NiAVObject>>& a_scenes, BSCullingProcess& a_process, bool a_unk)
+	{
+		using func_t = decltype(&AccumulateSceneArray);
+		static REL::Relocation<func_t> func{ REL::RelocationID(899120, 2317575) };  // VR: checked
+		return func(a_camera, a_scenes, a_process, a_unk);
+	}
+
+	// Drops the render passes of every geometry under a_object, through its shader property. For the render thread:
+	// the passes are what it draws.
+	inline void ClearRenderPasses(NiAVObject* a_object)
+	{
+		using func_t = decltype(&ClearRenderPasses);
+		static REL::Relocation<func_t> func{ REL::RelocationID(613616, 2317600) };  // VR: checked
+		return func(a_object);
 	}
 
 	// Gives a_camera a frustum of a_fov degrees. The far distance comes before the near one; equal ones make a frustum

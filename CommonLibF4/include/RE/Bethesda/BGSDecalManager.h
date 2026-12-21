@@ -74,6 +74,28 @@ namespace RE
 	};
 	static_assert(sizeof(BGSDecalGroup) == 0x38);
 
+	// Makes and keeps the game's decals. Only its singleton and AddDecal are mapped.
+	class BGSDecalManager
+	{
+	public:
+		[[nodiscard]] static BGSDecalManager* GetSingleton()
+		{
+			static REL::Relocation<BGSDecalManager**> singleton{ REL::RelocationID(716374, 2689264, 716374, 4796551) };  // VR: checked
+			return *singleton;
+		}
+
+		// Adds the decal a_data describes, in a_group when one is given.
+		void AddDecal(DECAL_CREATION_DATA& a_data, bool a_force, BGSDecalGroup* a_group)
+		{
+			using func_t = decltype(&BGSDecalManager::AddDecal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(550968, 2193648) };  // VR: checked
+			return func(this, a_data, a_force, a_group);
+		}
+
+	private:
+		BGSDecalManager() = delete;
+	};
+
 	// Leaves decals where the particles of an impact land.
 	class BGSDecalEmitter
 	{

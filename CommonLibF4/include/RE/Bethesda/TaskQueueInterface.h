@@ -46,6 +46,22 @@ namespace RE
 			return func(this, a_actor, a_weapon, a_equipIndex);
 		}
 
+		// Queues taking a_node off the biped 3D of a_ref; does nothing with no node.
+		void QueueBiped3DDetach(const ObjectRefHandle& a_ref, NiAVObject* a_node, bool a_unk3)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueBiped3DDetach);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1076851, 2229191) };  // VR: checked
+			return func(this, a_ref, a_node, a_unk3);
+		}
+
+		// Queues the water splash effects at a_position.
+		void QueueWaterSplashEffects(float a_scale, const NiPoint3& a_position)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueWaterSplashEffects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(60360, 2229241) };  // VR: checked
+			return func(this, a_scale, a_position);
+		}
+
 		void QueueClosePipboy()
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueClosePipboy);

@@ -173,6 +173,14 @@ namespace RE
 
 		F4_HEAP_REDEFINE_NEW(BGSTextureSet);
 
+		// A new shader texture set with this set's texture paths, the caller's to release.
+		[[nodiscard]] BSShaderTextureSet* CreateShaderTextureSet()
+		{
+			using func_t = decltype(&BGSTextureSet::CreateShaderTextureSet);
+			static REL::Relocation<func_t> func{ REL::RelocationID(650360, 2203689) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BSFixedString  materialName;       // 078
 		TESTexture     textures[8];        // 080
