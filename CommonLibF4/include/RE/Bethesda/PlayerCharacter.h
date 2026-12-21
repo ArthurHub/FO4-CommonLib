@@ -757,7 +757,7 @@ namespace RE
 		void TogglePipBoyLight(bool a_unk)
 		{
 			using func_t = decltype(&PlayerCharacter::TogglePipBoyLight);
-			static REL::Relocation<func_t> func{ REL::ID(520007) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(520007, 2233201) };  // VR: tested
 			return func(this, a_unk);
 		}
 

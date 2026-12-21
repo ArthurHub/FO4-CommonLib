@@ -319,7 +319,7 @@ namespace RE
 		void SetPerkToAdd(BGSPerk* a_perk)
 		{
 			using func_t = decltype(&TESObjectBOOK::SetPerkToAdd);
-			static REL::Relocation<func_t> func{ REL::VariantID(472219, 0, 0x31CA20) };
+			static REL::Relocation<func_t> func{ REL::VariantID(472219, 2198603, 0x31CA20) };  // VR: tested
 			return func(this, a_perk);
 		}
 
@@ -835,7 +835,7 @@ namespace RE
 		float GetShotsPerSecond(InstanceData* a_instanceData)
 		{
 			using func_t = decltype(&TESObjectWEAP::GetShotsPerSecond);
-			static REL::Relocation<func_t> func{ REL::ID(752116) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(752116, 2198956) };  // VR: tested
 			return func(this, a_instanceData);
 		}
 

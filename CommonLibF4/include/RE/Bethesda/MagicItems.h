@@ -167,11 +167,13 @@ namespace RE
 		};
 		static_assert(sizeof(Data) == 0x28);
 
-		bool Cast(TESObjectREFR* caster, TESObjectREFR* target, Actor* anyActor, BSScript::IVirtualMachine* vm)
+		// CHANGED: takes stackID, the calling script's stack, which the game passes with vm to its error report. Calls
+		// without it compile as before and pass 0. 1.10.984 and 1.11.x inline it into CastFunctor: no function there.
+		bool Cast(TESObjectREFR* caster, TESObjectREFR* target, Actor* anyActor, BSScript::IVirtualMachine* vm, std::uint32_t stackID = 0)
 		{
 			using func_t = decltype(&SpellItem::Cast);
-			static REL::Relocation<func_t> func{ REL::ID(1511987) };
-			return func(this, caster, target, anyActor, vm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1511987, 0) };  // VR: tested
+			return func(this, caster, target, anyActor, vm, stackID);
 		}
 
 		// members

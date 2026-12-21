@@ -925,7 +925,7 @@ namespace RE
 		void AttachAllChildRef3D()
 		{
 			using func_t = decltype(&TESObjectREFR::AttachAllChildRef3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1047133, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1047133, 2202699) };  // VR: checked
 			return func(this);
 		}
 
@@ -933,7 +933,7 @@ namespace RE
 		void AttachToParentRef3D()
 		{
 			using func_t = decltype(&TESObjectREFR::AttachToParentRef3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(145114, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(145114, 2202697) };  // VR: checked
 			return func(this);
 		}
 
@@ -982,7 +982,7 @@ namespace RE
 		void DropAddOn3DReplacement(NiAVObject* a_object)
 		{
 			using func_t = decltype(&TESObjectREFR::DropAddOn3DReplacement);
-			static REL::Relocation<func_t> func{ REL::RelocationID(66286, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(66286, 2201030) };  // VR: checked
 			return func(this, a_object);
 		}
 
@@ -1125,12 +1125,11 @@ namespace RE
 			return func(this);
 		}
 
-		[[nodiscard]] bool IsInWater()
-		{
-			using func_t = decltype(&TESObjectREFR::IsInWater);
-			static REL::Relocation<func_t> func{ REL::VariantID(315318, 0, 0x4C7550) };
-			return func(this);
-		}
+		/**
+		 * Whether the water here is above the reference's position, as the game's 1.10.163 315318 asks. Written here:
+		 * 1.10.984 and 1.11.x inline it and have no function to call.
+		 */
+		[[nodiscard]] bool IsInWater() { return GetRelevantWaterHeight() > data.location.z; }
 
 		[[nodiscard]] bool IsLeveledCreature()
 		{
@@ -1156,7 +1155,7 @@ namespace RE
 		void InitHavokForCollisionObject()
 		{
 			using func_t = decltype(&TESObjectREFR::InitHavokForCollisionObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(471391, 0, 0x3EEE60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(471391, 2201067, 0x3EEE60) };  // VR: checked
 			return func(this);
 		}
 
@@ -1346,7 +1345,7 @@ namespace RE
 		void Set3DSimple(NiAVObject* a_object, bool a_unk)
 		{
 			using func_t = decltype(&TESObjectREFR::Set3DSimple);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1409981, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1409981, 2201056) };  // VR: tested
 			return func(this, a_object, a_unk);
 		}
 
@@ -1363,7 +1362,7 @@ namespace RE
 		BSAnimationUpdateData* SetupAnimationUpdateDataForReference(BSAnimationUpdateData& a_data)
 		{
 			using func_t = decltype(&TESObjectREFR::SetupAnimationUpdateDataForReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1556434, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1556434, 2201478) };  // VR: tested
 			return func(this, a_data);
 		}
 

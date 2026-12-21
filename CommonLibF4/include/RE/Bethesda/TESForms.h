@@ -708,11 +708,26 @@ namespace RE
 		struct FormSortFunc
 		{
 		public:
+			/**
+			 * Orders forms as the game's 1.10.163 705530 does: null first, then by the form type's code, editor ID (case
+			 * ignored) and form ID. Written here: 1.10.984 and 1.11.x inline it and have no function to call.
+			 */
 			std::int32_t operator()(const TESForm* a_arg1, const TESForm* a_arg2)
 			{
-				using func_t = decltype(&FormSortFunc::operator());
-				static REL::Relocation<func_t> func{ REL::VariantID(705530, 0, 0x5356F0) };
-				return func(this, a_arg1, a_arg2);
+				if (!a_arg1 || !a_arg2) {
+					return a_arg1 ? 1 : (a_arg2 ? -1 : 0);
+				}
+				const auto code1 = TESForm::GetFormCode(a_arg1->GetFormType());
+				const auto code2 = TESForm::GetFormCode(a_arg2->GetFormType());
+				if (code1 != code2) {
+					return code1 > code2 ? 1 : -1;
+				}
+				if (const auto order = _stricmp(a_arg1->GetFormEditorID(), a_arg2->GetFormEditorID()); order != 0) {
+					return order;
+				}
+				const auto id1 = a_arg1->GetFormID();
+				const auto id2 = a_arg2->GetFormID();
+				return id1 == id2 ? 0 : (id1 > id2 ? 1 : -1);
 			}
 		};
 		static_assert(std::is_empty_v<FormSortFunc>);
@@ -1855,7 +1870,7 @@ namespace RE
 		bool GetLandHeight(const NiPoint3& a_point, float& a_height)
 		{
 			using func_t = decltype(&TESObjectCELL::GetLandHeight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(953304, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(953304, 2200264) };  // VR: tested
 			return func(this, a_point, a_height);
 		}
 
@@ -2720,12 +2735,11 @@ namespace RE
 			return func(this, a_form);
 		}
 
-		[[nodiscard]] bool ContainsItem(const TESForm* a_form)
-		{
-			using func_t = decltype(&BGSListForm::ContainsItem);
-			static REL::Relocation<func_t> func{ REL::VariantID(688500, 0, 0x252390) };
-			return func(this, a_form);
-		}
+		/**
+		 * Whether the list holds a_form, its script-added forms included, as the game's 1.10.163 688500 asks. Written
+		 * here with GetItemIndex: 1.10.984 and 1.11.x inline it and have no function to call.
+		 */
+		[[nodiscard]] bool ContainsItem(const TESForm* a_form) { return a_form && GetItemIndex(*a_form).has_value(); }
 
 		void ForEachForm(std::function<BSContainer::ForEachResult(TESForm*)> a_callback) const
 		{
@@ -3289,7 +3303,7 @@ namespace RE
 		void AddButton(MESSAGEBOX_BUTTON* btn)
 		{
 			using func_t = decltype(&BGSMessage::AddButton);
-			static REL::Relocation<func_t> func{ REL::VariantID(236744, 0, 0x49E620) };
+			static REL::Relocation<func_t> func{ REL::VariantID(236744, 2203350, 0x49E620) };  // VR: tested
 			return func(this, btn);
 		}
 

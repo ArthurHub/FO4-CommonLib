@@ -14,7 +14,8 @@ namespace RE
 	struct hknpCompoundShapeCinfo
 	{
 	public:
-		static constexpr REL::ID ConstructorID{ 1066123 };  // FO4VR 0x1416E1CF0
+		// RETYPED: was REL::ID, which has no 1.10.984 or 1.11.x ID and stopped those games with the missing-ID box.
+		static constexpr REL::RelocationID ConstructorID{ 1066123, 2257225 };  // FO4VR 0x1416E1CF0
 
 		/// True when FO4VR's constructor starts with the expected code.
 		[[nodiscard]] static bool VRCodeMatches()

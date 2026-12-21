@@ -463,7 +463,7 @@ namespace RE
 	// The game's table of default objects, by GetDefaultObjectIndex.
 	[[nodiscard]] inline std::span<DEFAULT_OBJECT_DATA> GetDefaultObjectData()
 	{
-		static REL::Relocation<DEFAULT_OBJECT_DATA*> data{ REL::VariantID(838886, 0, 0x3712E80) };  // VR: checked
+		static REL::Relocation<DEFAULT_OBJECT_DATA*> data{ REL::VariantID(838886, 838886, 0x3712E80) };  // VR: checked
 		return { data.get(), GetDefaultObjectCount() };
 	}
 

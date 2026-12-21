@@ -326,7 +326,7 @@ namespace RE
 		[[nodiscard]] Setting* GetPtr(const char* name)
 		{
 			using func_t = decltype(&SettingCollectionList::GetPtr);
-			static REL::Relocation<func_t> func{ REL::ID(504957) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(504957, 2205219) };  // VR: tested
 			return func(this, name);
 		}
 		// members
@@ -416,7 +416,7 @@ namespace RE
 		static void SettingUpdated(Setting& a_setting)
 		{
 			using func_t = decltype(&SettingHandlerMap::SettingUpdated);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1267051, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1267051, 2274827) };  // VR: tested
 			return func(a_setting);
 		}
 	};

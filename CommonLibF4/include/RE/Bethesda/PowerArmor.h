@@ -36,7 +36,7 @@ namespace RE
 		inline bool SwitchToPowerArmor(Actor& a_actor, TESObjectREFR* a_furniture, bool a_unk)
 		{
 			using func_t = decltype(&SwitchToPowerArmor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1187476, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1187476, 2219442) };  // VR: tested
 			return func(a_actor, a_furniture, a_unk);
 		}
 
@@ -44,7 +44,7 @@ namespace RE
 		inline void SwitchFromPowerArmorFurnitureLoaded(Actor& a_actor, std::uint32_t a_processType)
 		{
 			using func_t = decltype(&SwitchFromPowerArmorFurnitureLoaded);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1150710, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1150710, 2219448) };  // VR: tested
 			return func(a_actor, a_processType);
 		}
 

@@ -17,7 +17,8 @@ namespace RE
 
 		// Address Library ID of NiNode's GetObjectByName (FO4VR 0x141C18500), which searches
 		// the children. See NiAVObject::VR_GetObjectByNameSlot.
-		static constexpr REL::ID GetObjectByNameID{ 1068190 };
+		// RETYPED: was REL::ID, which has no 1.10.984 or 1.11.x ID and stopped those games with the missing-ID box.
+		static constexpr REL::RelocationID GetObjectByNameID{ 1068190, 2269960 };
 
 		/// True when FO4VR's NiNode GetObjectByName starts with the expected code.
 		[[nodiscard]] static bool VRCodeMatches()

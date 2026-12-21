@@ -1083,7 +1083,7 @@ namespace RE
 		void ClearAllKeywords()
 		{
 			using func_t = decltype(&BGSKeywordForm::ClearAllKeywords);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1121947, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1121947, 2192765) };  // VR: tested
 			return func(this);
 		}
 
@@ -2005,7 +2005,7 @@ namespace RE
 		void RemoveAllScriptAddedLeveledObjects()
 		{
 			using func_t = decltype(&TESLeveledList::RemoveAllScriptAddedLeveledObjects);
-			static REL::Relocation<func_t> func{ REL::ID(1500052) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1500052, 2193268) };  // VR: tested
 			return func(this);
 		}
 

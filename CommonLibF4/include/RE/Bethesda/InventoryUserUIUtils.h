@@ -90,7 +90,8 @@ namespace RE
 		inline void GetComparisonItems(const TESBoundObject* a_object, ComparisonItems& a_comparisonItems)
 		{
 			using func_t = decltype(&GetComparisonItems);
-			static REL::Relocation<func_t> func{ REL::ID(593818) };
+			// 1.10.984 and 1.11.x inline it into its callers: no function of its own there
+			static REL::Relocation<func_t> func{ REL::RelocationID(593818, 0) };  // VR: tested
 			return func(a_object, a_comparisonItems);
 		}
 

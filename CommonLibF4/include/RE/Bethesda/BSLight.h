@@ -57,7 +57,7 @@ namespace RE
 		[[nodiscard]] float GetLuminanceAtPoint(const NiPoint3& a_point, const NiLight* a_excluded)
 		{
 			using func_t = decltype(&BSLight::GetLuminanceAtPoint);
-			static REL::Relocation<func_t> func{ REL::ID(170662) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(170662, 2318428) };  // VR: tested
 			return func(this, a_point, a_excluded);
 		}
 
@@ -71,7 +71,7 @@ namespace RE
 		void SetShape(Shape a_shape, float a_width, float a_baseRadius, float a_height, float a_x, float a_y, float a_z)
 		{
 			using func_t = decltype(&BSLight::SetShape);
-			static REL::Relocation<func_t> func{ REL::VariantID(776089, 0, 0x286F9B0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(776089, 2318437, 0x286F9B0) };  // VR: tested
 			return func(this, a_shape, a_width, a_baseRadius, a_height, a_x, a_y, a_z);
 		}
 
@@ -81,7 +81,7 @@ namespace RE
 		void SetCameraFrustum(float a_fovX, float a_fovY, NiCamera* a_camera, float a_near, float a_far)
 		{
 			using func_t = decltype(&BSLight::SetCameraFrustum);
-			static REL::Relocation<func_t> func{ REL::VariantID(1138070, 0, 0x286F180) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1138070, 2318434, 0x286F180) };  // VR: tested
 			return func(this, a_fovX, a_fovY, a_camera, a_near, a_far);
 		}
 

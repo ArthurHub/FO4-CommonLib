@@ -36,7 +36,7 @@ namespace RE
 		[[nodiscard]] inline bool IsActorUsingMagic(Actor* a_actor)
 		{
 			using func_t = decltype(&IsActorUsingMagic);
-			static REL::Relocation<func_t> func{ REL::VariantID(1203754, 0, 0x1133C30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1203754, 2240627, 0x1133C30) };  // VR: tested
 			return func(a_actor);
 		}
 

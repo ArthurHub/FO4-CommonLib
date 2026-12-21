@@ -66,7 +66,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetBoneIndex(const BSFixedString& a_name)
 		{
 			using func_t = decltype(&BSFlattenedBoneTree::GetBoneIndex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(906762, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(906762, 2270069) };  // VR: tested
 			return func(this, a_name);
 		}
 
@@ -74,7 +74,7 @@ namespace RE
 		[[nodiscard]] NiNode* GetBoneNode(const BSFixedString& a_name)
 		{
 			using func_t = NiNode* (BSFlattenedBoneTree::*)(const BSFixedString&);
-			static REL::Relocation<func_t> func{ REL::VariantID(67532, 0, 0x1C21070) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(67532, 2270073, 0x1C21070) };  // VR: tested
 			return func(this, a_name);
 		}
 
@@ -82,7 +82,7 @@ namespace RE
 		[[nodiscard]] NiNode* GetBoneNode(std::int32_t a_index)
 		{
 			using func_t = NiNode* (BSFlattenedBoneTree::*)(std::int32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1477276, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1477276, 2270072) };  // VR: tested
 			return func(this, a_index);
 		}
 
@@ -90,7 +90,7 @@ namespace RE
 		void UpdateBoneArray()
 		{
 			using func_t = decltype(&BSFlattenedBoneTree::UpdateBoneArray);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1421730, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1421730, 2270082) };  // VR: tested
 			return func(this);
 		}
 

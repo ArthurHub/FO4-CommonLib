@@ -34,8 +34,10 @@ namespace RE
 		// Address Library IDs of NiAVObject's own implementations. Compare one with an
 		// object's vtable entry to learn whether the object keeps the base behaviour.
 		// FO4VR: GetObjectByName 0x141C233F0, UpdateWorldData 0x141C23740.
-		static constexpr REL::ID GetObjectByNameID{ 1330146 };
-		static constexpr REL::ID UpdateWorldDataID{ 850280 };
+		// RETYPED: was REL::ID, which has no 1.10.984 or 1.11.x ID and stopped those games with the missing-ID box.
+		static constexpr REL::RelocationID GetObjectByNameID{ 1330146, 2270108 };
+		// RETYPED: was REL::ID, which has no 1.10.984 or 1.11.x ID and stopped those games with the missing-ID box.
+		static constexpr REL::RelocationID UpdateWorldDataID{ 850280, 2270113 };
 
 		/// True when FO4VR's NiAVObject GetObjectByName and UpdateWorldData start with the
 		/// expected code.

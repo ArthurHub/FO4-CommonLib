@@ -62,7 +62,7 @@ namespace RE
 		void SetActiveGraph(std::int32_t a_index)
 		{
 			using func_t = decltype(&BSAnimationGraphManager::SetActiveGraph);
-			static REL::Relocation<func_t> func{ REL::VariantID(121579, 0, 0x1690240) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(121579, 2256665, 0x1690240) };  // VR: tested
 			return func(this, a_index);
 		}
 	};

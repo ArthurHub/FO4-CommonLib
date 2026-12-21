@@ -34,8 +34,10 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpDynamicCompoundShape };
 		static constexpr auto VTABLE{ VTABLE::hknpDynamicCompoundShape };
 
-		static constexpr REL::ID ConstructorID{ 1316944 };      // FO4VR 0x1416E42B0
-		static constexpr REL::ID UpdateInstancesID{ 1248513 };  // FO4VR 0x1416E4850
+		// RETYPED: was REL::ID, which has no 1.10.984 or 1.11.x ID and stopped those games with the missing-ID box.
+		static constexpr REL::RelocationID ConstructorID{ 1316944, 2257246 };  // FO4VR 0x1416E42B0
+		// RETYPED: was REL::ID, which has no 1.10.984 or 1.11.x ID and stopped those games with the missing-ID box.
+		static constexpr REL::RelocationID UpdateInstancesID{ 1248513, 2257252 };  // FO4VR 0x1416E4850
 
 		/// True when FO4VR's constructor and UpdateInstances start with the expected code.
 		[[nodiscard]] static bool VRCodeMatches()

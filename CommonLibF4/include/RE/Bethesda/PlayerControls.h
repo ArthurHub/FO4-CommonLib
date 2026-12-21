@@ -269,7 +269,7 @@ namespace RE
 		[[nodiscard]] static bool IsPlayerThrowingWeapon()
 		{
 			using func_t = decltype(&AttackBlockHandler::IsPlayerThrowingWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1229807, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1229807, 2234897) };  // VR: tested
 			return func();
 		}
 
@@ -438,7 +438,7 @@ namespace RE
 		bool CanPerformAction(DEFAULT_OBJECT a_action)
 		{
 			using func_t = decltype(&PlayerControls::CanPerformAction);
-			static REL::Relocation<func_t> func{ REL::VariantID(565925, 0, 0xFC06F0) };
+			static REL::Relocation<func_t> func{ REL::VariantID(565925, 2234795, 0xFC06F0) };  // VR: tested
 			return func(this, a_action);
 		}
 

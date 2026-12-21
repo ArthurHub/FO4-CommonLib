@@ -52,39 +52,45 @@ namespace RE
 
 		F4_HEAP_REDEFINE_ALIGNED_NEW(NiAlphaProperty);
 
+		/**
+		 * Sets the destination blend function, bits 5-8 of flags. Written here, as the game's own setter is (1.10.163
+		 * 725249): 1.10.984 and 1.11.x inline it and have no function to call.
+		 */
 		void SetDestBlendMode(AlphaFunction f)
 		{
-			using func_t = decltype(&NiAlphaProperty::SetDestBlendMode);
-			static REL::Relocation<func_t> func{ REL::ID(725249) };
-			return func(this, f);
+			flags.flags = static_cast<std::uint16_t>((flags.flags & 0xFE1F) | (static_cast<std::uint16_t>(f) << 5));
 		}
 
+		/**
+		 * Sets the source blend function, bits 1-4 of flags (the game's 1.10.163 976961, inlined on later runtimes).
+		 */
 		void SetSrcBlendMode(AlphaFunction f)
 		{
-			using func_t = decltype(&NiAlphaProperty::SetSrcBlendMode);
-			static REL::Relocation<func_t> func{ REL::ID(976961) };
-			return func(this, f);
+			flags.flags = static_cast<std::uint16_t>((flags.flags & 0xFFE1) | (static_cast<std::uint16_t>(f) << 1));
 		}
 
+		/**
+		 * Sets the alpha test function, bits 10-12 of flags (the game's setter next to 976961, inlined on later runtimes).
+		 */
 		void SetTestMode(TestFunction f)
 		{
-			using func_t = decltype(&NiAlphaProperty::SetTestMode);
-			static REL::Relocation<func_t> func{ REL::ID(976961), 0x20 };
-			return func(this, f);
+			flags.flags = static_cast<std::uint16_t>((flags.flags & 0xE3FF) | (static_cast<std::uint16_t>(f) << 10));
 		}
 
+		/**
+		 * Turns alpha blending, bit 0 of flags, on or off (the game's 1.10.163 645586, inlined on later runtimes).
+		 */
 		void SetAlphaBlending(bool b)
 		{
-			using func_t = decltype(&NiAlphaProperty::SetAlphaBlending);
-			static REL::Relocation<func_t> func{ REL::ID(645586) };
-			return func(this, b);
+			flags.flags = static_cast<std::uint16_t>(b ? flags.flags | 0x0001 : flags.flags & 0xFFFE);
 		}
 
+		/**
+		 * Turns alpha testing, bit 9 of flags, on or off (the game's setter next to 645586, inlined on later runtimes).
+		 */
 		void SetAlphaTesting(bool b)
 		{
-			using func_t = decltype(&NiAlphaProperty::SetAlphaTesting);
-			static REL::Relocation<func_t> func{ REL::ID(645586), 0x20 };
-			return func(this, b);
+			flags.flags = static_cast<std::uint16_t>(b ? flags.flags | 0x0200 : flags.flags & 0xFDFF);
 		}
 
 		// members

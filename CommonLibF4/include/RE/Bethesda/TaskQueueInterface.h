@@ -34,7 +34,7 @@ namespace RE
 		void QueueActorStartCombat(Actor& a_combatant, Actor& a_target, bool a_commandAlly)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueActorStartCombat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(179777, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(179777, 2229207) };  // VR: tested
 			return func(this, a_combatant, a_target, a_commandAlly);
 		}
 

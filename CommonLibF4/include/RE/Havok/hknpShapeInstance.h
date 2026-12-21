@@ -19,7 +19,8 @@ namespace RE
 	struct alignas(0x10) hknpShapeInstance
 	{
 	public:
-		static constexpr REL::ID SetTransformID{ 1387039 };  // FO4VR 0x1416E1840
+		// RETYPED: was REL::ID, which has no 1.10.984 or 1.11.x ID and stopped those games with the missing-ID box.
+		static constexpr REL::RelocationID SetTransformID{ 1387039, 2257219 };  // FO4VR 0x1416E1840
 
 		/// True when FO4VR's SetTransform starts with the expected code.
 		[[nodiscard]] static bool VRCodeMatches()

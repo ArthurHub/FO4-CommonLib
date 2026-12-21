@@ -62,7 +62,7 @@ namespace RE
 		void SetWorldPosition(hkVector4f& a_position)
 		{
 			using func_t = void (*)(hknpBSMouseSpringAction*, hkVector4f&);
-			static REL::Relocation<func_t> func{ REL::Offset(0x1E4A960) };
+			static REL::Relocation<func_t> func{ REL::VariantID(399959, 2278516, 0x1E4A960) };  // VR: tested
 			func(this, a_position);
 		}
 
@@ -72,7 +72,7 @@ namespace RE
 		void SetGoalRotation(void* a_rotation, void* a_transform)
 		{
 			using func_t = void (*)(hknpBSMouseSpringAction*, void*, void*);
-			static REL::Relocation<func_t> func{ REL::Offset(0x1E4A9B0) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1277635, 2278517, 0x1E4A9B0) };  // VR: tested
 			func(this, a_rotation, a_transform);
 		}
 
@@ -80,7 +80,7 @@ namespace RE
 		hkVector4f* GetWorldPosition()
 		{
 			using func_t = hkVector4f* (*)(hknpBSMouseSpringAction*);
-			static REL::Relocation<func_t> func{ REL::Offset(0x1E4AA10) };
+			static REL::Relocation<func_t> func{ REL::VariantID(745851, 2278518, 0x1E4AA10) };  // VR: tested
 			return func(this);
 		}
 
@@ -88,17 +88,18 @@ namespace RE
 		hkVector4f* GetLocalPosition()
 		{
 			using func_t = hkVector4f* (*)(hknpBSMouseSpringAction*);
-			static REL::Relocation<func_t> func{ REL::Offset(0x1E4AA20) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1184410, 2278519, 0x1E4AA20) };  // VR: tested
 			return func(this);
 		}
 
 		/// Manually trigger one step of the spring physics.
 		/// Normally called automatically by the action manager each physics step.
 		/// Also called during paused physics (flag at 0x1465a3d8c == 0).
+		/// The action's own virtual applyAction (vtable slot 6) calls it with a_param3 true.
 		void ApplyAction(hknpWorld* a_world, float a_deltaTime, bool a_param3 = false)
 		{
 			using func_t = void (*)(hknpBSMouseSpringAction*, hknpWorld*, float, bool);
-			static REL::Relocation<func_t> func{ REL::Offset(0x1E4AA30) };
+			static REL::Relocation<func_t> func{ REL::VariantID(40673, 2278520, 0x1E4AA30) };  // VR: tested
 			func(this, a_world, a_deltaTime, a_param3);
 		}
 

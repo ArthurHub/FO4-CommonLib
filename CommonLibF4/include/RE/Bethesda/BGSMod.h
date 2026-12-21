@@ -211,17 +211,24 @@ namespace RE::BGSMod
 				return func(a_looseMod, a_result);
 			}
 
+			/**
+			 * Fills a_data with the mod's target, rank and flags and its own mods, as the game's 1.10.163 33658 does.
+			 * Written here: 1.10.984 and 1.11.x inline it and have no function to call.
+			 */
 			void GetData(Data& a_data) const
 			{
-				using func_t = decltype(&Mod::GetData);
-				static REL::Relocation<func_t> func{ REL::Offset(0x004F3C0) };  // VR: ID 33658 not in address library
-				return func(this, a_data);
+				a_data.targetFormType = targetFormType;
+				a_data.maxRank = static_cast<std::int8_t>(maxRank);
+				a_data.lvlsPerTierScaledOffset = static_cast<std::int8_t>(lvlsPerTierScaledOffset);
+				a_data.optional = optional;
+				a_data.childrenExclusive = childrenExclusive;
+				Container::GetData(a_data);
 			}
 
 			TESObjectMISC* GetLooseMod()
 			{
 				using func_t = decltype(&Mod::GetLooseMod);
-				static REL::Relocation<func_t> func{ REL::ID(1359613) };
+				static REL::Relocation<func_t> func{ REL::RelocationID(1359613, 2197514) };  // VR: tested
 				return func(this);
 			}
 

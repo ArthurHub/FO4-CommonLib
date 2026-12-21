@@ -119,7 +119,7 @@ namespace RE
 		[[nodiscard]] bool IsTrueForAllButFunction(ConditionCheckParams& a_paramData, SCRIPT_OUTPUT a_function) const
 		{
 			using func_t = decltype(&TESCondition::IsTrueForAllButFunction);
-			static REL::Relocation<func_t> func{ REL::ID(1182457) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1182457, 2211991) };  // VR: tested
 			return func(this, a_paramData, a_function);
 		}
 

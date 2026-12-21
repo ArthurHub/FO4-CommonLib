@@ -62,7 +62,7 @@ namespace RE
 		void MergeWorldBounds()
 		{
 			using func_t = decltype(&BSFadeNode::MergeWorldBounds);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1012658, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1012658, 2316484) };  // VR: tested
 			return func(this);
 		}
 
@@ -71,7 +71,7 @@ namespace RE
 		bool UpdateGeomArray(std::uint32_t a_unk)
 		{
 			using func_t = decltype(&BSFadeNode::UpdateGeomArray);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1572609, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1572609, 2316480) };  // VR: tested
 			return func(this, a_unk);
 		}
 

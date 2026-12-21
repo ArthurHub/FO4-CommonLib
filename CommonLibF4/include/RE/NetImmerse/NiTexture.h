@@ -31,24 +31,26 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiTexture };
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiTexture };
 
+		// The game's own function makes a texture with no stream and hands it to the shader resource manager, whose loader
+		// reads that stream: on VR it crashes for any path (no caller in the game). Load through a stream overload instead.
 		static NiTexture* Create(RE::BSFixedString& texturePath, bool isSRGB, bool allowDegrade)
 		{
 			using func_t = NiTexture* (*)(RE::BSFixedString& texturePath, bool isSRGB, bool allowDegrade);
-			static REL::Relocation<func_t> func{ REL::ID(1071950) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1071950, 2270134) };  // VR: checked
 			return func(texturePath, isSRGB, allowDegrade);
 		}
 
 		static NiTexture* Create(RE::BSResourceNiBinaryStream* stream, const char* texturePath, bool isDDX, bool isSRGB, bool allowDegrade)
 		{
 			using func_t = NiTexture* (*)(RE::BSResourceNiBinaryStream* stream, const char* texturePath, bool isDDX, bool isSRGB, bool allowDegrade);
-			static REL::Relocation<func_t> func{ REL::VariantID(964969, 0, 0x1C243B0) };
+			static REL::Relocation<func_t> func{ REL::VariantID(964969, 2270135, 0x1C243B0) };  // VR: checked
 			return func(stream, texturePath, isDDX, isSRGB, allowDegrade);
 		}
 
 		static NiTexture* Create(BSTSmartPointer<RE::BSResource::Stream>& stream, const char* texturePath, bool isDDX, bool isSRGB, bool allowDegrade)
 		{
 			using func_t = NiTexture* (*)(BSTSmartPointer<RE::BSResource::Stream>& stream, const char* texturePath, bool isDDX, bool isSRGB, bool allowDegrade);
-			static REL::Relocation<func_t> func{ REL::ID(685580) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(685580, 2270136) };  // VR: checked
 			return func(stream, texturePath, isDDX, isSRGB, allowDegrade);
 		}
 

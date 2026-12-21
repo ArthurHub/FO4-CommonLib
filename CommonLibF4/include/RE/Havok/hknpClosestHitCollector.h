@@ -32,11 +32,33 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpClosestHitCollector };
 		static constexpr auto VTABLE{ VTABLE::hknpClosestHitCollector };
 
+		/**
+		 * Sets the fields as the game's constructor does (1.10.163 951692+0x10; 1.10.984 and 1.11.x inline it at every
+		 * use): no hit, the early-out distance at its largest, the result's distance and keys empty.
+		 */
 		hknpClosestHitCollector()
 		{
-			typedef hknpClosestHitCollector* func_t(hknpClosestHitCollector*);
-			static REL::Relocation<func_t>   func{ REL::VariantID(951692, 0, 0x1FA60), 0x10 };
-			func(this);
+			stl::emplace_vtable(this);
+			auto*      bytes = reinterpret_cast<std::byte*>(this);
+			const auto put = [&]<class T>(std::size_t a_offset, T a_value) { std::memcpy(bytes + a_offset, &a_value, sizeof(T)); };
+			put(0x08, std::uint32_t{ 0 });
+			for (std::size_t offset = 0x10; offset < 0x20; offset += 4) {
+				put(offset, std::uint32_t{ 0x5F7FFFF0 });
+			}
+			std::memset(bytes + 0x20, 0, 0x20);
+			put(0x40, std::uint32_t{ 0x7F7FFFEE });
+			put(0x48, std::uint32_t{ 0x7FFFFFFF });
+			put(0x4C, std::uint16_t{ 0xFFFF });
+			put(0x50, std::uint32_t{ 0xFFFFFFFF });
+			put(0x54, std::uint32_t{ 0 });
+			put(0x58, std::uint64_t{ 0 });
+			put(0x60, std::uint32_t{ 0x7FFFFFFF });
+			put(0x64, std::uint16_t{ 0xFFFF });
+			put(0x68, std::uint32_t{ 0xFFFFFFFF });
+			put(0x6C, std::uint32_t{ 0 });
+			put(0x70, std::uint64_t{ 0 });
+			put(0x78, std::uint64_t{ 0 });
+			put(0x80, std::uint8_t{ 0 });
 		}
 
 		// override (hknpCollisionQueryCollector)

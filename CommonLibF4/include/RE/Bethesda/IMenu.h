@@ -1522,14 +1522,14 @@ namespace RE
 		void SetTexture(NiTexture* niTexture)
 		{
 			using func_t = decltype(&BSScaleformExternalTexture::SetTexture);
-			static REL::Relocation<func_t> func{ REL::ID(119731) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(119731, 2287494) };  // VR: tested
 			return func(this, niTexture);
 		}
 
 		void ReleaseTexture()
 		{
 			using func_t = decltype(&BSScaleformExternalTexture::ReleaseTexture);
-			static REL::Relocation<func_t> func{ REL::ID(651971) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(651971, 2287493) };  // VR: tested
 			return func(this);
 		}
 

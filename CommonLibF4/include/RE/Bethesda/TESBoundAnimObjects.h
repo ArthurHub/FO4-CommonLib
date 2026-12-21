@@ -272,7 +272,7 @@ namespace RE
 		NiLight* GenDynamic(TESObjectREFR* a_ref, NiAVObject* a_parent, bool a_dynamic, bool a_ignoreRefRadius, bool a_unk5, NiPointer<BSLight>* a_bsLight, float a_unk7, bool a_noShadows)
 		{
 			using func_t = decltype(&TESObjectLIGH::GenDynamic);
-			static REL::Relocation<func_t> func{ REL::ID(30546) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(30546, 2198256) };  // VR: tested
 			return func(this, a_ref, a_parent, a_dynamic, a_ignoreRefRadius, a_unk5, a_bsLight, a_unk7, a_noShadows);
 		}
 
@@ -482,10 +482,11 @@ namespace RE
 			return *map;
 		}
 
+		// The NPC the game makes once to stand in for a missing one. The game's function takes no argument: npc is ignored.
 		[[nodiscard]] static TESNPC* GetDefaultNPC(TESNPC* npc)
 		{
 			using func_t = decltype(&TESNPC::GetDefaultNPC);
-			static REL::Relocation<func_t> func{ REL::ID(1073775) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1073775, 2207507) };  // VR: tested
 			return func(npc);
 		}
 

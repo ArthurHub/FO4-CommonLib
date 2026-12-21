@@ -31,7 +31,8 @@ namespace RE
 
 		// Address Library ID of BSGeometry's UpdateWorldData (FO4VR 0x141C31C10).
 		// See NiAVObject::VR_UpdateWorldDataSlot.
-		static constexpr REL::ID UpdateWorldDataID{ 551661 };
+		// RETYPED: was REL::ID, which has no 1.10.984 or 1.11.x ID and stopped those games with the missing-ID box.
+		static constexpr REL::RelocationID UpdateWorldDataID{ 551661, 2270409 };
 
 		/// True when FO4VR's BSGeometry UpdateWorldData starts with the expected code.
 		[[nodiscard]] static bool VRCodeMatches()

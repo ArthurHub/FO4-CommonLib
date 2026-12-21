@@ -46,7 +46,7 @@ namespace RE
 
 			static BSResource::EntryDB<BSModelDB::DBTraits>* GetSingleton()
 			{
-				static REL::Relocation<BSResource::EntryDB<BSModelDB::DBTraits>**> singleton{ REL::ID(45807) };
+				static REL::Relocation<BSResource::EntryDB<BSModelDB::DBTraits>**> singleton{ REL::RelocationID(45807, 2688962, 45807, 4796252) };  // VR: checked
 				return *singleton;
 			}
 		};

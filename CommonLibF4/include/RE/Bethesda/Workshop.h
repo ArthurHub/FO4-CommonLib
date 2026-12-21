@@ -295,7 +295,7 @@ namespace RE
 		inline void InitializePlacementReference(const ContextData& a_context, TESBoundObject& a_object)
 		{
 			using func_t = decltype(&Workshop::InitializePlacementReference);
-			static REL::Relocation<func_t> func{ REL::VariantID(1577199, 0, 0x224A20) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1577199, 2195201, 0x224A20) };  // VR: checked
 			return func(a_context, a_object);
 		}
 

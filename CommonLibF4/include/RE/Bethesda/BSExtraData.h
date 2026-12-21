@@ -1677,21 +1677,21 @@ namespace RE
 		float GetScale()
 		{
 			using func_t = decltype(&ExtraDataList::GetScale);
-			static REL::Relocation<func_t> func{ REL::VariantID(1499172, 0, 0x8C080) };
+			static REL::Relocation<func_t> func{ REL::VariantID(1499172, 2190233, 0x8C080) };  // VR: tested
 			return func(this);
 		}
 
 		float GetCurrentCharge()
 		{
 			using func_t = decltype(&ExtraDataList::GetCurrentCharge);
-			static REL::Relocation<func_t> func{ REL::ID(980329) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(980329, 2190229) };  // VR: tested
 			return func(this);
 		}
 
 		void SetCurrentCharge(float a_charge)
 		{
 			using func_t = decltype(&ExtraDataList::SetCurrentCharge);
-			static REL::Relocation<func_t> func{ REL::ID(648722) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(648722, 2190127) };  // VR: tested
 			return func(this, a_charge);
 		}
 

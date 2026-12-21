@@ -182,7 +182,7 @@ namespace RE
 		[[nodiscard]] NiObject* Clone(NiCloningProcess& a_cloning)
 		{
 			using func_t = decltype(&NiObject::Clone);
-			static REL::Relocation<func_t> func{ REL::RelocationID(418201, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(418201, 2269855) };  // VR: tested
 			return func(this, a_cloning);
 		}
 

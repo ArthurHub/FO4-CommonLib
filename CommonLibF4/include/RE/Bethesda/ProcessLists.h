@@ -66,7 +66,7 @@ namespace RE
 		void GetActorsWithinRangeOfPoint(const NiPoint3& a_point, float a_radius, BSScrapArray<NiPointer<Actor>>& a_outActors)
 		{
 			using func_t = decltype(&ProcessLists::GetActorsWithinRangeOfPoint);
-			static REL::Relocation<func_t> func{ REL::RelocationID(734562, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(734562, 2234128) };  // VR: tested
 			return func(this, a_point, a_radius, a_outActors);
 		}
 
