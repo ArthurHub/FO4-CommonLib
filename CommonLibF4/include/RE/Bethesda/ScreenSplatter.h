@@ -1,0 +1,37 @@
+#pragma once
+
+namespace RE
+{
+	enum class ScreenSplatterType : std::uint32_t
+	{
+		kBlood = 0x0,
+		kBlood2 = 0x1,
+		kBlood3 = 0x2
+	};
+}
+
+// The blood on the screen.
+namespace RE::ScreenSplatter
+{
+	enum class SCREENSPLATTER_TEXTURES : std::uint32_t
+	{
+		kColor = 0x0,
+		kAlpha = 0x1,
+		kFlare = 0x2
+	};
+
+	inline void Clear()
+	{
+		using func_t = decltype(&Clear);
+		static REL::Relocation<func_t> func{ REL::VariantID(1478405, 2194783, 0x1F2950) };  // VR: tested
+		return func();
+	}
+
+	// Fades the splatters, as the game does every frame.
+	inline void Update()
+	{
+		using func_t = decltype(&Update);
+		static REL::Relocation<func_t> func{ REL::VariantID(907893, 2194781, 0x1F25C0) };  // VR: tested
+		return func();
+	}
+}

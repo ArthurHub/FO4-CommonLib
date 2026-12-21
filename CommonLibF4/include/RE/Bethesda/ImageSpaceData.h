@@ -59,6 +59,23 @@ namespace RE
 		};
 		static_assert(sizeof(Tint) == 0x10);
 
+		struct DepthOfField  // DNAM
+		{
+		public:
+			// members
+			float strength;          // 00
+			float distance;          // 04
+			float range;             // 08
+			float vignetteRadius;    // 0C
+			float vignetteStrength;  // 10
+			float mode;              // 14
+		};
+		static_assert(sizeof(DepthOfField) == 0x18);
+
+		// dofData by name.
+		[[nodiscard]] DepthOfField&       GetDepthOfField() noexcept { return *reinterpret_cast<DepthOfField*>(dofData); }
+		[[nodiscard]] const DepthOfField& GetDepthOfField() const noexcept { return *reinterpret_cast<const DepthOfField*>(dofData); }
+
 		// members
 		HDR       hdrData;        // 00
 		Cinematic cinematicData;  // 24

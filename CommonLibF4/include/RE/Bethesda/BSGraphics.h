@@ -22,6 +22,10 @@ namespace RE
 		kTGA = 2,
 		kPNG = 3,
 		kDDS = 4,
+		kPPM = 5,
+		kDIB = 6,
+		kHDR = 7,
+		kPFM = 8,
 	};
 
 	class BSD3DResourceCreator;
@@ -87,6 +91,43 @@ namespace RE
 			return func(texture, data, dataSize, mipLevel);
 		}
 
+		enum class TextureFilterMode
+		{
+			kNearest = 0x0,
+			kBilerp = 0x1,
+			kTrilerp = 0x2,
+			kAniso = 0x3,
+			kCompBilerp = 0x4
+		};
+
+		enum class TextureAddressMode
+		{
+			kClamp_S_Clamp_T = 0x0,
+			kClamp_S_Wrap_T = 0x1,
+			kWrap_S_Clamp_T = 0x2,
+			kWrap_S_Wrap_T = 0x3
+		};
+
+		enum class Usage
+		{
+			kDefault = 0x0,
+			kImmutable = 0x1,
+			kDynamic = 0x2,
+			kStaging = 0x3
+		};
+
+		// What becomes of a target's contents when it is bound.
+		enum class SetRenderTargetMode
+		{
+			kClear = 0x0,
+			kClearDepth = 0x1,
+			kClearStencil = 0x2,
+			kNoClear = 0x3,
+			kRestore = 0x3,
+			kForceCopyRestore = 0x4,
+			kInit = 0x5
+		};
+
 		enum class MultiSampleLevel
 		{
 			kNone,
@@ -108,6 +149,10 @@ namespace RE
 			kTGA = 2,
 			kPNG = 3,
 			kDDS = 4,
+			kPPM = 5,
+			kDIB = 6,
+			kHDR = 7,
+			kPFM = 8,
 		};
 
 		struct Buffer
@@ -254,6 +299,14 @@ namespace RE
 		class RendererWindow
 		{
 		public:
+			// Left, right, top and bottom.
+			template <class T = std::int32_t>
+			[[nodiscard]] NiRect<T> GetWindowRect() const noexcept
+			{
+				return { static_cast<T>(windowX), static_cast<T>(windowX + windowWidth), static_cast<T>(windowY), static_cast<T>(windowY + windowHeight) };
+			}
+
+			// members
 			REX::W32::HWND            hwnd;
 			std::int32_t              windowX;
 			std::int32_t              windowY;
@@ -263,6 +316,13 @@ namespace RE
 			RenderTarget              swapChainRenderTarget;
 		};
 		static_assert(sizeof(RendererWindow) == 0x50);
+
+		// The window the frame is drawn for.
+		[[nodiscard]] inline RendererWindow* GetCurrentRendererWindow()
+		{
+			static REL::Relocation<RendererWindow**> window{ REL::VariantID(91810, 2704431, 0x60F3CF8) };  // VR: tested
+			return *window;
+		}
 
 		class alignas(0x10) RendererShadowState
 		{
@@ -340,6 +400,94 @@ namespace RE
 				using func_t = decltype(&BSGraphics::Renderer::DecRef);
 				static REL::Relocation<func_t> func{ REL::RelocationID(194808, 2276870) };
 				return func(this, a_vertexBuffer);
+			}
+
+			// Enters rendererLock, which the thread that draws holds while it does.
+			void Lock()
+			{
+				using func_t = decltype(&BSGraphics::Renderer::Lock);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1087134, 2276828) };  // VR: tested
+				return func(this);
+			}
+
+			void Unlock()
+			{
+				using func_t = decltype(&BSGraphics::Renderer::Unlock);
+				static REL::Relocation<func_t> func{ REL::RelocationID(382332, 2276829) };  // VR: tested
+				return func(this);
+			}
+
+			// The rest is for the thread that draws, and works on the targets bound there.
+
+			// Starts a frame in the window, which becomes GetCurrentRendererWindow.
+			void Begin(std::uint32_t a_windowID)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::Begin);
+				static REL::Relocation<func_t> func{ REL::VariantID(288964, 2276833, 0x1D8D860) };  // VR: checked
+				return func(this, a_windowID);
+			}
+
+			// Ends the frame and presents it. FO4VR also hands it to the headset, always with a_submit; the flat game has no use for
+			// a_submit.
+			void End(bool a_submit = false)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::End);
+				static REL::Relocation<func_t> func{ REL::VariantID(700869, 2276834, 0x1D8DAB0) };  // VR: checked
+				return func(this, a_submit);
+			}
+
+			// Binds what was set since the last draw.
+			void Flush()
+			{
+				using func_t = decltype(&BSGraphics::Renderer::Flush);
+				static REL::Relocation<func_t> func{ REL::RelocationID(952687, 2276835) };  // VR: checked
+				return func(this);
+			}
+
+			void SetClearColor(float a_red, float a_green, float a_blue, float a_alpha)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::SetClearColor);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1391151, 2276836) };  // VR: checked
+				return func(this, a_red, a_green, a_blue, a_alpha);
+			}
+
+			// Fills the first render target with the clear color.
+			void ClearColor()
+			{
+				using func_t = decltype(&BSGraphics::Renderer::ClearColor);
+				static REL::Relocation<func_t> func{ REL::RelocationID(673185, 2276839) };  // VR: checked
+				return func(this);
+			}
+
+			// The stencil value of ClearDepthStencil.
+			void SetClearStencil(std::uint8_t a_value)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::SetClearStencil);
+				static REL::Relocation<func_t> func{ REL::VariantID(500036, 2276838, 0x1D8DD60) };  // VR: checked
+				return func(this, a_value);
+			}
+
+			// Clears the depth stencil target, the depth to 1: a_flags is D3D11_CLEAR_DEPTH (1), D3D11_CLEAR_STENCIL (2) or both.
+			void ClearDepthStencil(std::uint32_t a_flags)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::ClearDepthStencil);
+				static REL::Relocation<func_t> func{ REL::VariantID(1191155, 2276840, 0x1D8DE10) };  // VR: checked
+				return func(this, a_flags);
+			}
+
+			// Takes every shader, texture and buffer off the pipeline.
+			void ResetState()
+			{
+				using func_t = decltype(&BSGraphics::Renderer::ResetState);
+				static REL::Relocation<func_t> func{ REL::RelocationID(405603, 2276966) };  // VR: checked
+				return func(this);
+			}
+
+			void ResetZPrePass()
+			{
+				using func_t = decltype(&BSGraphics::Renderer::ResetZPrePass);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1359409, 2276968) };  // VR: checked
+				return func(this);
 			}
 
 			// members
@@ -504,6 +652,33 @@ namespace RE
 			std::uint32_t uiRefCount;    // 18
 		};
 		static_assert(sizeof(TriShape) == 0x20);
+
+		class DynamicTriShapeData
+		{
+		public:
+			// members
+			VertexBuffer* vertexBuffer;  // 00
+			std::uint32_t dataStride;    // 08
+		};
+		static_assert(sizeof(DynamicTriShapeData) == 0x10);
+
+		class DynamicTriShapeDrawData
+		{
+		public:
+			// members
+			REX::W32::ID3D11Buffer* buffer;  // 00
+			std::uint32_t           offset;  // 08
+		};
+		static_assert(sizeof(DynamicTriShapeDrawData) == 0x10);
+
+		class OcclusionQuery
+		{
+		public:
+			// members
+			REX::W32::ID3D11Query* occlusionQuery;  // 00
+			std::uint32_t          inUse;           // 08
+		};
+		static_assert(sizeof(OcclusionQuery) == 0x10);
 
 		struct FogStateType
 		{
@@ -677,6 +852,45 @@ namespace RE
 				using func_t = decltype(&RenderTargetManager::SetEnableDynamicResolution);
 				static REL::Relocation<func_t> func{ REL::VariantID(116947, 2277197, 0x1DBA2D0) };  // VR: checked
 				return func(this, a_enableDynamicResolution);
+			}
+
+			// The platform's target behind a logical one, which is the place in RendererData::renderTargets.
+			[[nodiscard]] std::uint32_t GetPlatformTargetFromRenderTarget(std::int32_t a_target) const
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::GetPlatformTargetFromRenderTarget);
+				static REL::Relocation<func_t> func{ REL::RelocationID(149236, 2277230) };  // VR: tested
+				return func(this, a_target);
+			}
+
+			// The same for RendererData::depthStencilTargets.
+			[[nodiscard]] std::uint32_t GetPlatformTargetFromDepthStencilTarget(std::int32_t a_target) const
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::GetPlatformTargetFromDepthStencilTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(1026498, 2277231, 0x1DBB4F0) };  // VR: tested
+				return func(this, a_target);
+			}
+
+			// Puts a logical render target in a slot of the output, -1 for none. For the thread that draws, as the two below.
+			void SetCurrentRenderTarget(std::uint32_t a_slot, std::int32_t a_target, SetRenderTargetMode a_mode)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetCurrentRenderTarget);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1502425, 2277188) };  // VR: checked
+				return func(this, a_slot, a_target, a_mode);
+			}
+
+			void SetCurrentDepthStencilTarget(std::int32_t a_target, SetRenderTargetMode a_mode, std::uint32_t a_slice)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetCurrentDepthStencilTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(704517, 2277189, 0x1DB9E40) };  // VR: checked
+				return func(this, a_target, a_mode, a_slice);
+			}
+
+			// Binds the targets set with the two above now, not at the next draw.
+			void ApplyRenderTargets()
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::ApplyRenderTargets);
+				static REL::Relocation<func_t> func{ REL::VariantID(158420, 2277192, 0x1DB9F80) };  // VR: checked
+				return func(this);
 			}
 
 			/**

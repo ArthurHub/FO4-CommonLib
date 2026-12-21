@@ -1147,7 +1147,7 @@ namespace RE
 		[[nodiscard]] TESWorldSpace* GetWorldSpace()
 		{
 			using func_t = decltype(&TESObjectREFR::GetWorldSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(576133, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(576133, 2201167) };  // VR: tested
 			return func(this);
 		}
 

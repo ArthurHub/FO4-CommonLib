@@ -1,14 +1,217 @@
 #pragma once
 
+#include "RE/NetImmerse/NiColor.h"
+#include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
+#include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
+	class BSGeometry;
 	class NiTexture;
+	class ShadowSceneNode;
 
 	class BSShaderManager
 	{
 	public:
+		enum class BSShaderTimerMode : std::uint32_t
+		{
+			kDefault = 0x0,
+			kDelta = 0x1,
+			kSystem = 0x2,
+			kRealDelta = 0x3,
+			kFrameCount = 0x4,
+			kAccumulatedDelta = 0x5,
+			kTotal = 0x6
+		};
+
+		enum class ShaderEnum : std::uint32_t
+		{
+			kEffect = 0x0,
+			kUtility = 0x1,
+			kDistantTree = 0x2,
+			kParticle = 0x3,
+			kDFPrepass = 0x4,
+			kDFLight = 0x5,
+			kDFComposite = 0x6,
+			kSky = 0x7,
+			kLighting = 0x8,
+			kBloodSpatter = 0x9,
+			kWater = 0xA,
+			kFaceCustomization = 0xB,
+			kImageSpace = 0xC,
+			kTotal = 0xD
+		};
+
+		enum class eCameraInWaterState : std::uint32_t
+		{
+			kAboveWater = 0x0,
+			kPartiallyAboveWater = 0x1,
+			kPartiallyUnderWater = 0x2,
+			kUnderWater = 0x3
+		};
+
+		enum class eSceneGraphEnum : std::uint32_t
+		{
+			kWorld = 0x0,
+			kUIOld = 0x1,
+			kPreview = 0x2,
+			kUILoadingMenu = 0x3,
+			kUI = 0x4,
+			kTotal = 0x5
+		};
+
+		enum class etRenderFlag : std::uint32_t
+		{
+			kColorWriteDisable = 0x0
+		};
+
+		// The flat game's values; FO4VR draws its world with 0x19 too, the others weren't compared.
+		enum class etRenderMode : std::uint32_t
+		{
+			kNormal = 0x0,
+			kNumLights = 0x1,
+			kNumNonShadowLights = 0x2,
+			kNumShadowLights = 0x3,
+			kNumPasses = 0x4,
+			kSinglePass = 0x5,
+			kTexUsage = 0x6,
+			kDegrade = 0x7,
+			kFade = 0x8,
+			kShadowSplitDebug = 0x9,
+			kTexSize = 0xA,
+			kFadeNodeTriDebug = 0xB,
+			kOverdraw = 0xC,
+			kDepthPrepass = 0xD,
+			kOcclusionMap = 0xE,
+			kShadowmap = 0xF,
+			kShadowmapDir = 0x10,
+			kShadowmapPB = 0x11,
+			kLocalmap = 0x12,
+			kFrozen = 0x13,
+			kScreenSplatter = 0x14,
+			kLODOnlyNoNoise = 0x15,
+			kSilhouetteLOD = 0x16,
+			kSilhouette = 0x17,
+			kDeferredGBuffer = 0x18,
+			kDeferredGB0 = 0x19,
+			kDeferredGBDebugStart = 0x19,
+			kDeferredGB1 = 0x1A,
+			kDeferredGB2 = 0x1B,
+			kDeferredGB3 = 0x1C,
+			kDeferredGB4 = 0x1D,
+			kDeferredGB5 = 0x1E,
+			kDeferredGBDebugEnd = 0x1E,
+			kDeferredGBAll = 0x1F,
+			kLightvis = 0x20,
+			kVATSMask = 0x21,
+			kVATSMaskDebug = 0x22,
+			kVATSMaskPrepass = 0x23,
+			kMapMaker = 0x25,
+			kSimpleLighting = 0x26,
+			kTotal = 0x27
+		};
+
+		enum class etShadowMode : std::uint32_t
+		{
+			kISFilter = 0x0,
+			kPCF4 = 0x1,
+			kPCF9 = 0x2,
+			kLoopFilter = 0x3
+		};
+
+		class State
+		{
+		public:
+			[[nodiscard]] static State* GetSingleton()
+			{
+				static REL::Relocation<State*> singleton{ REL::RelocationID(1327069, 2712479) };  // VR: tested
+				return singleton.get();
+			}
+
+			[[nodiscard]] ShadowSceneNode* GetShadowSceneNode(eSceneGraphEnum a_scene) const noexcept { return shadowSceneNode[std::to_underlying(a_scene)]; }
+
+			[[nodiscard]] float GetTimerValue(BSShaderTimerMode a_mode) const noexcept
+			{
+				return REL::RelocateMember<const float[6]>(this, 0x28, 0x30)[std::to_underlying(a_mode)];
+			}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			// members - FO4VR keeps the flat game's other fields in globals of their own
+			ShadowSceneNode* shadowSceneNode[6];  // 00
+			float            timerValues[6];      // 30
+			float            boneTintingTiming;   // 48
+#else
+			// members - FO4VR has only shadowSceneNode here as it stands; see GetTimerValue
+			ShadowSceneNode*      shadowSceneNode[5];                      // 000
+			float                 timerValues[6];                          // 028
+			std::uint32_t         frameCount;                              // 040
+			NiColorA              loadedRange;                             // 044
+			bool                  interior;                                // 054
+			bool                  liteBrite;                               // 055
+			bool                  deferredRGBEmit;                         // 056
+			bool                  deferredRGBSpec;                         // 057
+			bool                  menuScreenPremultAlpha;                  // 058
+			bool                  menuScreenPostAA;                        // 059
+			float                 menuScreenAlpha;                         // 05C
+			bool                  characterLightEnabled;                   // 060
+			bool                  screenSpaceReflectionsEnabled;           // 061
+			bool                  screenSpaceSubsurfaceScatteringEnabled;  // 062
+			std::uint32_t         pipboyScreenTarget;                      // 064
+			NiPointer<NiTexture>  pipboyFXTexture;                         // 068
+			float                 pipboyScreenEmitIntensity;               // 070
+			float                 pipboyScreenDiffuseIntensity;            // 074
+			float                 pipboyScreenEmitIntensityWA;             // 078
+			float                 pipboyScreenDiffuseIntensityWA;          // 07C
+			float                 specularLODStartFadeSquared;             // 080
+			float                 specularLODEndSquared;                   // 084
+			float                 landLOFadeSeconds;                       // 088
+			float                 leafAnimDampenDistStartSPU;              // 08C
+			float                 leafAnimDampenDistEndSPU;                // 090
+			NiPoint2              oldGridArrayCenter;                      // 094
+			NiPoint2              gridArrayCenter;                         // 09C
+			float                 gridArrayLerpStart;                      // 0A4
+			bool                  lodFadeInProgress;                       // 0A8
+			std::uint8_t          sceneGraph;                              // 0A9
+			etRenderMode          debugMode;                               // 0AC
+			std::uint32_t         debugColorWrite;                         // 0B0
+			NiTransform           directionalAmbientTransform;             // 0C0
+			NiTransform           localDirectionalAmbientTransform;        // 100
+			NiColorA              ambientSpecular;                         // 140
+			bool                  ambientSpecularEnabled;                  // 150
+			std::uint32_t         textureTransformCurrentBuffer;           // 154
+			std::uint32_t         textureTransformFlipMode;                // 158
+			std::uint32_t         cameraInWaterState;                      // 15C
+			float                 cameraNear;                              // 160
+			float                 cameraFar;                               // 164
+			float                 waterIntersect;                          // 168
+			NiColorA              menuScreenBlendParams;                   // 16C
+			NiColorA              debugTintColor;                          // 17C
+			float                 boneTintingTiming;                       // 18C
+			NiPoint3              forwardLightOffset;                      // 190
+			NiPoint3              clipVolume[2];                           // 19C
+			NiPointer<BSGeometry> clipVolumeGeom;                          // 1B8
+			NiColorA              maskRectParams;                          // 1C0
+			NiColorA              uiMaskRects[16];                         // 1D0
+			NiColorA              uiMaskRectColors[16];                    // 2D0
+			NiColorA              characterLightParams;                    // 3D0
+			std::uint32_t         forceDisableFrame;                       // 3E0
+			bool                  effectShaderVATSHighlight;               // 3E4
+			bool                  forceEffectShaderPremultAlpha;           // 3E5
+			bool                  forceDisableSSR;                         // 3E6
+			bool                  forceDisableGodrays;                     // 3E7
+			bool                  forceDisableDirLights;                   // 3E8
+			bool                  pendingForceDisableSSR;                  // 3E9
+			bool                  pendingForceDisableGodrays;              // 3EA
+			bool                  pendingForceDisableDirLights;            // 3EB
+#endif
+		};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(sizeof(State) == 0x50);
+#else
+		static_assert(sizeof(State) == 0x3F0);
+#endif
+
 		// The texture at a path such as "Data\Textures\Effects\Gobos\FlashlightGobo01.DDS", loaded or taken from
 		// the game's texture cache, which is keyed by the path: a texture loaded here is the one the game finds
 		// later under that path. Called as (path, true, texture, false, false, false).

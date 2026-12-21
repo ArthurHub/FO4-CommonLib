@@ -272,6 +272,14 @@ namespace RE
 
 		~BSTempEffectWeaponBlood() override;
 
+		// Wipes the blood off a weapon's 3D.
+		static void ClearEffectForWeapon(NiAVObject* a_weapon3D)
+		{
+			using func_t = decltype(&BSTempEffectWeaponBlood::ClearEffectForWeapon);
+			static REL::Relocation<func_t> func{ REL::RelocationID(718866, 2212158) };  // VR: tested
+			return func(a_weapon3D);
+		}
+
 		// members
 		NiPointer<NiAVObject> weapon;        // 30
 		float                 fBloodAmount;  // 38
@@ -533,6 +541,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ShaderReferenceEffect };
 		static constexpr auto Ni_RTTI{ Ni_RTTI::ShaderReferenceEffect };
 		static constexpr auto TYPE{ TEMP_EFFECT_TYPE::kRefShader };
+
+		// The places of the bits in flags
+		enum class Flag
+		{
+			kThirdPerson = 0x0,
+			kInterfaceEffect = 0x1,
+			kRestart = 0x2,
+			kAllTexturesAvailable = 0x3,
+			kParticleShadersStarted = 0x4,
+			kSuspended = 0x5,
+			kDisallowTargetRoot = 0x6
+		};
 
 		~ShaderReferenceEffect() override;
 

@@ -10,15 +10,7 @@ namespace RE
 
 	NiExtraData* NiObjectNET::GetExtraData(BSFixedString a_key) const noexcept
 	{
-		if (extra) {
-			for (auto it = extra->begin(); it != extra->end(); ++it) {
-				if ((*it)->name == a_key) {
-					return *it;
-				}
-			}
-		}
-
-		return nullptr;
+		return extra ? extra->FindExtra(a_key) : nullptr;
 	}
 	// NOLINT(modernize-use-equals-default)
 }

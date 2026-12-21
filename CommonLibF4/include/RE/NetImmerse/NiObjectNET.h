@@ -9,11 +9,58 @@
 
 namespace RE
 {
+	// An object's extra data. Each entry counts as a reference to it.
 	class NiExtraDataContainer : public BSTArray<NiExtraData*>
 	{
 	public:
-		BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> lock;
+		void Add(NiExtraData* a_extra)
+		{
+			const BSAutoWriteLock locker{ lock };
+			if (a_extra) {
+				a_extra->IncRefCount();
+				push_back(a_extra);
+			}
+		}
+
+		[[nodiscard]] NiExtraData* FindExtra(const BSFixedString& a_key) const
+		{
+			const BSAutoReadLock locker{ lock };
+			const auto           it = std::find_if(begin(), end(), [&](const NiExtraData* a_extra) { return a_extra && a_extra->name == a_key; });
+			return it != end() ? *it : nullptr;
+		}
+
+		template <class T>
+		[[nodiscard]] T* FindExtra(const BSFixedString& a_key) const
+		{
+			return static_cast<T*>(FindExtra(a_key));
+		}
+
+		// The place of the entry with that name, -1 without one.
+		[[nodiscard]] std::int32_t FindIndex(const BSFixedString& a_key) const
+		{
+			using func_t = decltype(&NiExtraDataContainer::FindIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1017602, 2269897) };  // VR: tested
+			return func(this, a_key);
+		}
+
+		[[nodiscard]] std::uint32_t GetSize() const
+		{
+			const BSAutoReadLock locker{ lock };
+			return size();
+		}
+
+		// Whether there was one. The last entry takes its place.
+		bool RemoveExtra(const BSFixedString& a_key)
+		{
+			using func_t = decltype(&NiExtraDataContainer::RemoveExtra);
+			static REL::Relocation<func_t> func{ REL::VariantID(1097280, 2269898, 0x1C15EB0) };  // VR: tested
+			return func(this, a_key);
+		}
+
+		// members
+		mutable BSReadWriteLock lock;  // 18
 	};
+	static_assert(sizeof(NiExtraDataContainer) == 0x20);
 	class NiTimeController;
 
 	class __declspec(novtable) NiObjectNET :
@@ -32,6 +79,54 @@ namespace RE
 		[[nodiscard]] std::string_view GetName() const { return name; }
 
 		[[nodiscard]] NiExtraData* GetExtraData(BSFixedString a_key) const noexcept;
+
+		template <class T>
+		[[nodiscard]] T* GetExtraData(const BSFixedString& a_key) const noexcept
+		{
+			return static_cast<T*>(GetExtraData(a_key));
+		}
+
+		[[nodiscard]] bool          HasExtraData(const BSFixedString& a_key) const { return extra && extra->FindExtra(a_key); }
+		[[nodiscard]] std::uint32_t GetExtraDataSize() const { return extra ? extra->GetSize() : 0; }
+
+		void SetName(const BSFixedString& a_name)
+		{
+			using func_t = void (NiObjectNET::*)(const BSFixedString&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(493272, 2269918) };  // VR: tested
+			return func(this, a_name);
+		}
+
+		// Adds a_extra under a_key, which becomes its name. False when it has another name already, or a_key is empty.
+		bool AddExtraData(const BSFixedString& a_key, NiExtraData* a_extra)
+		{
+			using func_t = bool (NiObjectNET::*)(const BSFixedString&, NiExtraData*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1370670, 2269920) };  // VR: tested
+			return func(this, a_key, a_extra);
+		}
+
+		// Adds a_extra under its own name; one without a name gets one made of its class and the number of entries.
+		bool AddExtraData(NiExtraData* a_extra)
+		{
+			using func_t = bool (NiObjectNET::*)(NiExtraData*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(573050, 2269921) };  // VR: tested
+			return func(this, a_extra);
+		}
+
+		// Adds a_extra as it is. The object makes its container with the first one.
+		bool InsertExtraData(NiExtraData* a_extra)
+		{
+			using func_t = decltype(&NiObjectNET::InsertExtraData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(956675, 2269929) };  // VR: tested
+			return func(this, a_extra);
+		}
+
+		// Whether there was one with that name.
+		bool RemoveExtraData(const BSFixedString& a_key)
+		{
+			using func_t = decltype(&NiObjectNET::RemoveExtraData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(904664, 2269923) };  // VR: tested
+			return func(this, a_key);
+		}
 
 		// members
 		BSFixedString               name{ "" };        // 10

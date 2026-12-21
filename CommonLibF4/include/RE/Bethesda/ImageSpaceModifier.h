@@ -27,6 +27,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ImageSpaceModifierInstance };
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceModifierInstance };
 
+		// The bits of flags
+		enum class FLAGS
+		{
+			kNone = 0,
+			kPermanent = 1 << 0,
+			kCrossfade = 1 << 1,
+			kPreviousCrossfade = 1 << 2,
+			kMenuIMOD = 1 << 3,
+			kStopped = 1 << 4
+		};
+
 		virtual ~ImageSpaceModifierInstance();  // 00
 
 		// add
@@ -48,6 +59,14 @@ namespace RE
 		ImageSpaceModifierInstanceForm* IsForm()  // 2B
 		{
 			return REL::RelocateVirtual<decltype(&ImageSpaceModifierInstance::IsForm)>(0x2B, 0x2D, this);
+		}
+
+		// Ends the effect, a permanent one too.
+		void Stop()
+		{
+			using func_t = decltype(&ImageSpaceModifierInstance::Stop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1471580, 2199897) };  // VR: tested
+			return func(this);
 		}
 
 		// members
@@ -125,7 +144,23 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ImageSpaceModifierInstanceDOF };
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceModifierInstanceDOF };
 
+		enum class DepthOfFieldMode
+		{
+			kFrontBack = 0,
+			kFront = 1,
+			kBack = 2,
+			kNone = 3
+		};
+
 		virtual ~ImageSpaceModifierInstanceDOF();  // 00
+
+		// Blurs what isn't at a_distance, for a_duration seconds. Stop ends it before that.
+		static ImageSpaceModifierInstanceDOF* Trigger(float a_distance, float a_range, float a_vignetteRadius, float a_vignetteStrength, DepthOfFieldMode a_mode, float a_strength, float a_duration)
+		{
+			using func_t = decltype(&ImageSpaceModifierInstanceDOF::Trigger);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1158048, 2199922) };  // VR: tested
+			return func(a_distance, a_range, a_vignetteRadius, a_vignetteStrength, a_mode, a_strength, a_duration);
+		}
 
 		// members
 		ImageSpaceModData data;  // 30

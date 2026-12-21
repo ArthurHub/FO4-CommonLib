@@ -1,0 +1,171 @@
+#pragma once
+
+#include "RE/Bethesda/BSMTAManager.h"
+#include "RE/Bethesda/BSShaderManager.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/NetImmerse/NiAccumulator.h"
+#include "RE/NetImmerse/NiColor.h"
+#include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
+
+namespace RE
+{
+	class BSLight;
+	class BSRenderPass;
+	class ShadowSceneNode;
+
+	namespace BSGraphics
+	{
+		class OcclusionQuery;
+	}
+
+	class SunOcclusionTest
+	{
+	public:
+		// members
+		BSGraphics::OcclusionQuery* occlusionQuery;   // 00
+		float                       percentOccluded;  // 08
+		std::uint32_t               pixelCount;       // 0C
+		std::uint32_t               frameCount;       // 10
+		bool                        waiting;          // 14
+	};
+	static_assert(sizeof(SunOcclusionTest) == 0x18);
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	// The geometry a camera sees, sorted into groups of render passes. FO4VR has another class here than the flat game: it
+	// keeps its passes itself, in 38 groups, has no BSBatchRenderer, and is not a NiAlphaAccumulator. Laid out from
+	// Fallout4VR.exe: the constructor 0x281B790, the destructor 0x281BA10 and the group functions from 0x281E400.
+	class __declspec(novtable) BSShaderAccumulator :
+		public NiAccumulator  // 0000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSShaderAccumulator };
+		static constexpr auto VTABLE{ VTABLE::BSShaderAccumulator };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSShaderAccumulator };
+
+		enum class WATER_SIDE : std::uint32_t
+		{
+			kAboveWater = 0x0,
+			kBelowWater = 0x1
+		};
+
+		class PassGroup
+		{
+		public:
+			struct Entry
+			{
+			public:
+				// members
+				BSRenderPass* pass;   // 00
+				std::uint64_t unk08;  // 08
+				std::uint64_t unk10;  // 10
+			};
+			static_assert(sizeof(Entry) == 0x18);
+
+			[[nodiscard]] bool IsEmpty() const noexcept
+			{
+				return std::ranges::all_of(passes, [](const auto& a_list) { return a_list.empty(); });
+			}
+
+			// members
+			std::byte       unk000[0x608];  // 000
+			BSTArray<Entry> passes[4];      // 608
+			BSRenderPass**  sortedPasses;   // 668 - while the group is drawn
+			std::uint32_t   sortedCount;    // 670
+		};
+		static_assert(sizeof(PassGroup) == 0x678);
+
+		static constexpr std::size_t GROUP_COUNT{ 38 };
+
+		[[nodiscard]] ShadowSceneNode*              GetActiveShadowSceneNode() const noexcept { return activeShadowSceneNode; }
+		[[nodiscard]] BSShaderManager::etRenderMode GetRenderMode() const noexcept { return *renderMode; }
+		[[nodiscard]] const NiPoint3A&              GetEyePosition() const noexcept { return eyePosition; }
+
+		// members
+		PassGroup                                                  groups[GROUP_COUNT];       // 0018
+		BSTArray<void*>                                            unkF5E8;                   // F5E8
+		std::uint32_t                                              unkF600;                   // F600
+		std::uint32_t                                              unkF604;                   // F604
+		void*                                                      unkF608;                   // F608
+		std::uint32_t                                              sunPixelCount;             // F610
+		bool                                                       waitingForSunQuery;        // F614
+		float                                                      percentSunOccludedStored;  // F618
+		SunOcclusionTest                                           sunTests[3];               // F620
+		bool                                                       firstPerson;               // F668
+		bool                                                       unkF669;                   // F669
+		bool                                                       unkF66A;                   // F66A
+		NiColorA                                                   silhouetteColor;           // F66C
+		bool                                                       renderDecals;              // F67C
+		ShadowSceneNode*                                           activeShadowSceneNode;     // F680
+		REX::EnumSet<BSShaderManager::etRenderMode, std::uint32_t> renderMode;                // F688
+		NiPoint3A                                                  eyePosition;               // F690
+		NiPoint3A                                                  unkF6A0;                   // F6A0 - starts as eyePosition does
+		std::uint32_t                                              unkF6B0;                   // F6B0
+		void*                                                      unkF6B8;                   // F6B8
+		BSTArray<BSGeometry*>                                      unkF6C0;                   // F6C0
+		std::uint32_t                                              unkF6D8;                   // F6D8 - how many of unkF6C0 are done
+		bool                                                       unkF6DC;                   // F6DC
+	};
+	static_assert(offsetof(BSShaderAccumulator, unkF5E8) == 0xF5E8);
+	static_assert(offsetof(BSShaderAccumulator, silhouetteColor) == 0xF66C);
+	static_assert(offsetof(BSShaderAccumulator, eyePosition) == 0xF690);
+	static_assert(sizeof(BSShaderAccumulator) == 0xF6E0);
+#else
+	// The geometry a camera sees, sorted into render passes. FO4VR's is another class, 0xF6E0 bytes long: in a build that
+	// runs on both, only the accessors are right there.
+	class __declspec(novtable) BSShaderAccumulator :
+		public NiAlphaAccumulator  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSShaderAccumulator };
+		static constexpr auto VTABLE{ VTABLE::BSShaderAccumulator };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSShaderAccumulator };
+
+		enum class WATER_SIDE : std::uint32_t
+		{
+			kAboveWater = 0x0,
+			kBelowWater = 0x1
+		};
+
+#	if !defined(ENABLE_FALLOUT_VR)
+		// add
+		void FinishAccumulatingPreResolveDepth()  // 2E
+		{
+			REL::RelocateVirtual<decltype(&BSShaderAccumulator::FinishAccumulatingPreResolveDepth)>(0x2E, 0x2E, this);
+		}
+
+		void FinishAccumulatingPostResolveDepth()  // 2F
+		{
+			REL::RelocateVirtual<decltype(&BSShaderAccumulator::FinishAccumulatingPostResolveDepth)>(0x2F, 0x2F, this);
+		}
+#	endif
+
+		[[nodiscard]] ShadowSceneNode* GetActiveShadowSceneNode() const noexcept
+		{
+			return REL::RelocateMember<ShadowSceneNode* const>(this, 0x558, 0xF680);
+		}
+		[[nodiscard]] BSShaderManager::etRenderMode GetRenderMode() const noexcept { return REL::RelocateMember<const BSShaderManager::etRenderMode>(this, 0x560, 0xF688); }
+		[[nodiscard]] const NiPoint3A&              GetEyePosition() const noexcept { return REL::RelocateMember<const NiPoint3A>(this, 0x570, 0xF690); }
+
+		// members
+		std::uint32_t                                              sunPixelCount;             // 058
+		bool                                                       waitingForSunQuery;        // 05C
+		float                                                      percentSunOccludedStored;  // 060
+		SunOcclusionTest                                           sunTests[3];               // 068
+		bool                                                       firstPerson;               // 0B0
+		bool                                                       zPrePass;                  // 0B1
+		NiColorA                                                   silhouetteColor;           // 0B4
+		bool                                                       renderDecals;              // 0C4
+		BSBatchRenderer                                            batchRenderer;             // 0C8
+		std::uint32_t                                              currentPass;               // 548
+		std::uint32_t                                              currentBucket;             // 54C
+		bool                                                       currentActive;             // 550
+		ShadowSceneNode*                                           activeShadowSceneNode;     // 558
+		REX::EnumSet<BSShaderManager::etRenderMode, std::uint32_t> renderMode;                // 560
+		NiPointer<BSLight>                                         shadowLight;               // 568
+		NiPoint3A                                                  eyePosition;               // 570
+		std::uint32_t                                              depthPassIndex;            // 580
+	};
+	static_assert(sizeof(BSShaderAccumulator) == 0x590);
+#endif
+}

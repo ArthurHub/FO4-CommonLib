@@ -4,6 +4,7 @@
 
 namespace RE
 {
+	class BSFlattenedBoneTree;
 	class NiAVObject;
 }
 
@@ -28,5 +29,13 @@ namespace RE::BSUtilities
 		using func_t = decltype(&GetObjectByName);
 		static REL::Relocation<func_t> func{ REL::RelocationID(843650, 2274841) };
 		return func(a_root, a_name, a_tryInternal, a_dontAttach);
+	}
+
+	// The flat bone tree at or under a_root, null without.
+	[[nodiscard]] inline BSFlattenedBoneTree* GetFlattenedBoneTree(NiAVObject* a_root)
+	{
+		using func_t = decltype(&GetFlattenedBoneTree);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1539401, 2274858) };  // VR: tested
+		return func(a_root);
 	}
 }

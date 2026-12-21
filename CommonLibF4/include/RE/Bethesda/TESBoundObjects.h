@@ -42,7 +42,26 @@ namespace RE
 	class BGSObjectInstanceExtra;
 	class NiAVObject;
 
-	struct BaseTreeData;
+	// The bones a tree bends in the wind.
+	struct BaseTreeData :
+		public BSIntrusiveRefCounted  // 00
+	{
+	public:
+		class BoneData
+		{
+		public:
+			// members
+			NiMatrix3     localBoneRotation;             // 00
+			NiPoint3      worldBoneDir;                  // 30
+			std::uint32_t parentWorldBoneRotationIndex;  // 3C
+		};
+		static_assert(sizeof(BoneData) == 0x40);
+
+		// members
+		BSTArray<BoneData>  branchBoneData;            // 08
+		BSTArray<NiMatrix3> parentWorldBoneRotations;  // 20
+	};
+	static_assert(sizeof(BaseTreeData) == 0x38);
 
 	class __declspec(novtable) TESObject :
 		public TESForm  // 00
@@ -429,11 +448,30 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESGrass };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kGRAS };
 
-		enum class GRASS_WATER_STATE;
+		enum class GRASS_WATER_STATE
+		{
+			kAboveOnlyAtLeast = 0x0,
+			kAboveOnlyAtMost = 0x1,
+			kBelowOnlyAtLeast = 0x2,
+			kBelowOnlyAtMost = 0x3,
+			kBothAtLeast = 0x4,
+			kBothAtMost = 0x5,
+			kBothAtMostAbove = 0x6,
+			kBothAtMostBelow = 0x7,
+			kTotal = 0x8
+		};
 
 		struct GRASS_DATA
 		{
 		public:
+			// The bits of flags
+			enum class Flags : std::int8_t
+			{
+				kVertexLighting = 0x1,
+				kUniformScaling = 0x2,
+				kFitToSlope = 0x4
+			};
+
 			// members
 			std::int8_t                                   density;                 // 00
 			std::int8_t                                   minSlopeDegrees;         // 01
@@ -480,6 +518,54 @@ namespace RE
 		GRASS_DATA data;  // 98
 	};
 	static_assert(sizeof(TESGrass) == 0xB8);
+
+	// How one kind of grass grows, as the renderer takes it.
+	class GrassParam
+	{
+	public:
+		// members
+		const char*   geomFilename;     // 00
+		std::uint32_t grassID;          // 08
+		float         positionRange;    // 0C
+		float         heightRange;      // 10
+		float         colorRange;       // 14
+		float         waveOffsetRange;  // 18
+		float         wavePeriod;       // 1C
+		bool          vertexLighting;   // 20
+		bool          uniformScaling;   // 21
+		bool          fitToSlope;       // 22
+		bool          wind;             // 23
+	};
+	static_assert(sizeof(GrassParam) == 0x28);
+
+	class TESGrassAreaParam
+	{
+	public:
+		// members
+		GrassParam grassParam;  // 00
+		float      density[9];  // 28
+	};
+	static_assert(sizeof(TESGrassAreaParam) == 0x50);
+
+	struct CreateGrassParams
+	{
+	public:
+		// members
+		std::int32_t                cellX;            // 00
+		std::int32_t                cellY;            // 04
+		std::int32_t                block;            // 08
+		const TESObjectLAND*        land;             // 10
+		const NiPoint3*             coord;            // 18
+		const GrassParam*           grassParam;       // 20
+		const float*                density;          // 28
+		float                       heightLimit;      // 30
+		TESGrass::GRASS_WATER_STATE waterState;       // 34
+		float                       cellWaterHeight;  // 38
+		std::uint32_t               minSlope;         // 3C
+		std::uint32_t               maxSlope;         // 40
+		std::uint32_t               randomSeed;       // 44
+	};
+	static_assert(sizeof(CreateGrassParams) == 0x48);
 
 	struct OBJ_TREE
 	{

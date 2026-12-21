@@ -172,6 +172,14 @@ namespace RE
 		virtual void SetEnabled(bool a_enabled) { enabled = a_enabled; }  // 02
 		virtual void Update();                                            // 03
 
+		// Sets a_root to cameraRoot; false when there is none.
+		bool GetCameraRoot(NiPointer<NiNode>& a_root)
+		{
+			using func_t = decltype(&TESCamera::GetCameraRoot);
+			static REL::Relocation<func_t> func{ REL::RelocationID(261092, 2214738) };  // VR: tested
+			return func(this, a_root);
+		}
+
 		// members
 		BSTPoint2<float>                rotationInput;     // 08
 		BSTPoint3<float>                translationInput;  // 10
@@ -266,6 +274,16 @@ namespace RE
 			using func_t = decltype(&PlayerCamera::QCameraEquals);
 			static REL::Relocation<func_t> func{ REL::RelocationID(839543, 2248421) };
 			return func(this, a_state);
+		}
+
+		[[nodiscard]] BSTSmartPointer<TESCameraState> GetCameraCurrentState() const { return currentState; }
+
+		// Where the camera is, or was when it was last asked for in this frame. False without a camera target.
+		bool GetCameraPosition(NiPoint3& a_position, bool a_addPlayerPos) const
+		{
+			using func_t = decltype(&PlayerCamera::GetCameraPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1574794, 2248334) };  // VR: tested
+			return func(this, a_position, a_addPlayerPos);
 		}
 
 		// f4sevr-port: reverse lookup of a TESCameraState* pointer to its enum index.

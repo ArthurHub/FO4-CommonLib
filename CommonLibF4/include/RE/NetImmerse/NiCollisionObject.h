@@ -40,6 +40,8 @@ namespace RE
 			REL::RelocateVirtual<decltype(&NiCollisionObject::Convert)>(0x2B, 0x2D, this, a_version, a_data);
 		}
 
+		[[nodiscard]] NiAVObject* GetSceneGraphObject() const noexcept { return sceneObject; }
+
 		// members
 		NiAVObject* sceneObject;  // 10
 	};

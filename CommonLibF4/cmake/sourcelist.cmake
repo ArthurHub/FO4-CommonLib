@@ -20,6 +20,7 @@ set(SOURCES
 	include/RE/Bethesda/BGSCharacterMorph.h
 	include/RE/Bethesda/BGSCharacterTint.h
 	include/RE/Bethesda/BGSCreatedObjectManager.h
+	include/RE/Bethesda/BGSDecalManager.h
 	include/RE/Bethesda/BGSDefaultObjectManager.h
 	include/RE/Bethesda/BGSDynamicPersistenceManager.h
 	include/RE/Bethesda/BGSEntryPoint.h
@@ -36,6 +37,7 @@ set(SOURCES
 	include/RE/Bethesda/BGSStoryEventManager.h
 	include/RE/Bethesda/BGSStoryManagerTreeForm.h
 	include/RE/Bethesda/BGSSynchronizedAnimationManager.h
+	include/RE/Bethesda/BGSTerrainManager.h
 	include/RE/Bethesda/BGSTextureSet.h
 	include/RE/Bethesda/BSAnimationGraph.h
 	include/RE/Bethesda/BSAttachTechniques.h
@@ -46,6 +48,8 @@ set(SOURCES
 	include/RE/Bethesda/BSBound.h
 	include/RE/Bethesda/BSContainer.h
 	include/RE/Bethesda/BSCoreTypes.h
+	include/RE/Bethesda/BSCubeMapCamera.h
+	include/RE/Bethesda/BSCullingProcess.h
 	include/RE/Bethesda/BSExtraData.h
 	include/RE/Bethesda/BSFadeNode.h
 	include/RE/Bethesda/BSFixedString.h
@@ -66,8 +70,12 @@ set(SOURCES
 	include/RE/Bethesda/BSMTAManager.h
 	include/RE/Bethesda/BSMemStorage.h
 	include/RE/Bethesda/BSModelDB.h
+	include/RE/Bethesda/BSMultiBound.h
+	include/RE/Bethesda/BSNiNode.h
+	include/RE/Bethesda/BSOcclusionShape.h
 	include/RE/Bethesda/BSPathing.h
 	include/RE/Bethesda/BSPointerHandle.h
+	include/RE/Bethesda/BSPortalGraph.h
 	include/RE/Bethesda/BSPreCulledObjects.h
 	include/RE/Bethesda/BSRandom.h
 	include/RE/Bethesda/BSResource.h
@@ -82,6 +90,7 @@ set(SOURCES
 	include/RE/Bethesda/BSResource/StreamBase.h
 	include/RE/Bethesda/BSResourceNiBinaryStream.h
 	include/RE/Bethesda/BSScaleformManager.h
+	include/RE/Bethesda/BSSceneGraph.h
 	include/RE/Bethesda/BSScript.h
 	include/RE/Bethesda/BSScript/Array.h
 	include/RE/Bethesda/BSScript/ArrayWrapper.h
@@ -139,9 +148,12 @@ set(SOURCES
 	include/RE/Bethesda/BSScriptUtil.h
 	include/RE/Bethesda/BSSemaphore.h
 	include/RE/Bethesda/BSShader.h
+	include/RE/Bethesda/BSShaderAccumulator.h
 	include/RE/Bethesda/BSShaderManager.h
 	include/RE/Bethesda/BSShaderMaterial.h
 	include/RE/Bethesda/BSShaderProperty.h
+	include/RE/Bethesda/BSShaderResourceManager.h
+	include/RE/Bethesda/BSShaderUtil.h
 	include/RE/Bethesda/BSSkin.h
 	include/RE/Bethesda/BSSoundHandle.h
 	include/RE/Bethesda/BSSpring.h
@@ -175,6 +187,7 @@ set(SOURCES
 	include/RE/Bethesda/BSTimer.h
 	include/RE/Bethesda/BSUtilities.h
 	include/RE/Bethesda/BSVisit.h
+	include/RE/Bethesda/BSXFlags.h
 	include/RE/Bethesda/CELLJobs.h
 	include/RE/Bethesda/CRC.h
 	include/RE/Bethesda/Calendar.h
@@ -235,11 +248,13 @@ set(SOURCES
 	include/RE/Bethesda/SCRIPT_OUTPUT.h
 	include/RE/Bethesda/SDirectory2.h
 	include/RE/Bethesda/SWFToCodeFunctionHandler.h
+	include/RE/Bethesda/ScreenSplatter.h
 	include/RE/Bethesda/Script.h
 	include/RE/Bethesda/SendHUDMessage.h
 	include/RE/Bethesda/SendPapyrusEvent.h
 	include/RE/Bethesda/Settings.h
 	include/RE/Bethesda/Sky.h
+	include/RE/Bethesda/SkyObject.h
 	include/RE/Bethesda/SplineUtils.h
 	include/RE/Bethesda/TES.h
 	include/RE/Bethesda/TESAudio.h
@@ -257,6 +272,7 @@ set(SOURCES
 	include/RE/Bethesda/TESPackages.h
 	include/RE/Bethesda/TESRace.h
 	include/RE/Bethesda/TESWaterForm.h
+	include/RE/Bethesda/TESWaterObject.h
 	include/RE/Bethesda/TESWorldSpace.h
 	include/RE/Bethesda/TaskQueueInterface.h
 	include/RE/Bethesda/UI.h
@@ -367,7 +383,9 @@ set(SOURCES
 	include/RE/Havok/hknpWorldCinfo.h
 	include/RE/Havok/hknpWorldSignals.h
 	include/RE/NetImmerse/NiAVObject.h
+	include/RE/NetImmerse/NiAccumulator.h
 	include/RE/NetImmerse/NiAlphaProperty.h
+	include/RE/NetImmerse/NiBillboardNode.h
 	include/RE/NetImmerse/NiBinaryStream.h
 	include/RE/NetImmerse/NiBound.h
 	include/RE/NetImmerse/NiCamera.h
@@ -375,10 +393,12 @@ set(SOURCES
 	include/RE/NetImmerse/NiCollisionObject.h
 	include/RE/NetImmerse/NiColor.h
 	include/RE/NetImmerse/NiController.h
+	include/RE/NetImmerse/NiCullingProcess.h
 	include/RE/NetImmerse/NiExtraData.h
 	include/RE/NetImmerse/NiFile.h
 	include/RE/NetImmerse/NiFlags.h
 	include/RE/NetImmerse/NiFrustum.h
+	include/RE/NetImmerse/NiFrustumPlanes.h
 	include/RE/NetImmerse/NiLight.h
 	include/RE/NetImmerse/NiMatrix3.h
 	include/RE/NetImmerse/NiMemStream.h
@@ -386,6 +406,8 @@ set(SOURCES
 	include/RE/NetImmerse/NiNodeUtils.h
 	include/RE/NetImmerse/NiObject.h
 	include/RE/NetImmerse/NiObjectNET.h
+	include/RE/NetImmerse/NiParticleInfo.h
+	include/RE/NetImmerse/NiPlane.h
 	include/RE/NetImmerse/NiPoint.h
 	include/RE/NetImmerse/NiPointLight.h
 	include/RE/NetImmerse/NiProperty.h
@@ -406,6 +428,7 @@ set(SOURCES
 	include/RE/NetImmerse/NiTMap.h
 	include/RE/NetImmerse/NiTMapBase.h
 	include/RE/NetImmerse/NiTPointerAllocator.h
+	include/RE/NetImmerse/NiTPointerList.h
 	include/RE/NetImmerse/NiTPointerListBase.h
 	include/RE/NetImmerse/NiTPointerMap.h
 	include/RE/NetImmerse/NiTexture.h

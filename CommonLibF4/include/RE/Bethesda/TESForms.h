@@ -375,10 +375,52 @@ namespace RE
 		kActiveEffect = 163
 	};
 
-	enum class _D3DBLEND;    // NOLINT(bugprone-reserved-identifier)
-	enum class _D3DBLENDOP;  // NOLINT(bugprone-reserved-identifier)
-	enum class _D3DCMPFUNC;  // NOLINT(bugprone-reserved-identifier)
 	enum class CHUNK_ID;
+
+	enum class _D3DBLEND  // NOLINT(bugprone-reserved-identifier)
+	{
+		kZero = 0x1,
+		kOne = 0x2,
+		kSrcColor = 0x3,
+		kInvSrcColor = 0x4,
+		kSrcAlpha = 0x5,
+		kInvSrcAlpha = 0x6,
+		kDestAlpha = 0x7,
+		kInvDestAlpha = 0x8,
+		kDestColor = 0x9,
+		kInvDestColor = 0xA,
+		kSrcAlphaSat = 0xB,
+		kBothSrcAlpha = 0xC,
+		kBothInvSrcAlpha = 0xD,
+		kBlendFactor = 0xE,
+		kInvBlendFactor = 0xF,
+		kSrcColor2 = 0x10,
+		kInvSrcColor2 = 0x11,
+		kForce_DWORD = 0x7FFFFFFF
+	};
+
+	enum class _D3DBLENDOP  // NOLINT(bugprone-reserved-identifier)
+	{
+		kAdd = 0x1,
+		kSubtract = 0x2,
+		kRevSubtract = 0x3,
+		kMin = 0x4,
+		kMax = 0x5,
+		kForce_DWORD = 0x7FFFFFFF
+	};
+
+	enum class _D3DCMPFUNC  // NOLINT(bugprone-reserved-identifier)
+	{
+		kNever = 0x1,
+		kLess = 0x2,
+		kEqual = 0x3,
+		kLessEqual = 0x4,
+		kGreater = 0x5,
+		kNotEqual = 0x6,
+		kGreaterEqual = 0x7,
+		kAlways = 0x8,
+		kForce_DWORD = 0x7FFFFFFF
+	};
 
 	// Why a companion refuses to do something.
 	enum class COMMAND_REFUSAL_TYPE
@@ -1309,6 +1351,59 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESWeather };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kWTHR };
 
+		// The second index of the color data
+		enum class ColorTime
+		{
+			kSunrise = 0x0,
+			kDay = 0x1,
+			kSunset = 0x2,
+			kNight = 0x3,
+			kEarlySunrise = 0x4,
+			kLateSunrise = 0x5,
+			kEarlySunset = 0x6,
+			kLateSunset = 0x7,
+			kCount = 0x8
+		};
+
+		// The places in weatherData
+		enum class WeatherData
+		{
+			kWindSpeed = 0x0,
+			kCloudSpeedY = 0x1,
+			kCloudSpeedX = 0x2,
+			kTransDelta = 0x3,
+			kSunGlare = 0x4,
+			kSunDamage = 0x5,
+			kBeginPrecip = 0x6,
+			kEndPrecip = 0x7,
+			kBeginThunder = 0x8,
+			kEndThunder = 0x9,
+			kThunderFreq = 0xA,
+			kFlags = 0xB,
+			kLightningR = 0xC,
+			kLightningG = 0xD,
+			kLightningB = 0xE,
+			kBeginEffect = 0xF,
+			kEndEffect = 0x10,
+			kWindDir = 0x11,
+			kWindDirRange = 0x12,
+			kWindTurbulence = 0x13,
+			kCount = 0x14
+		};
+
+		// The bits of weatherData[kFlags]
+		enum class WeatherDataFlags
+		{
+			kPleasant = 0x1,
+			kCloudy = 0x2,
+			kRainy = 0x4,
+			kSnow = 0x8,
+			kPermAurora = 0x10,
+			kAuroraFollowsSun = 0x20,
+			kRainOcclusion = 0x40,
+			kHudRain = 0x80
+		};
+
 		enum class SpellContext
 		{
 			kApplyOnLightning,
@@ -1400,6 +1495,32 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESClimate };
 		static constexpr auto VTABLE{ VTABLE::TESClimate };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kCLMT };
+
+		// The places in data after the times of TransTime
+		enum class MiscData
+		{
+			kVolatility = 0x4,
+			kMoonData = 0x5,
+			kNumSliders = 0x6
+		};
+
+		// The places in skyObjects
+		enum class TextureType
+		{
+			kSun = 0x0,
+			kGlare = 0x1,
+			kCount = 0x2
+		};
+
+		// The places in data of the times
+		enum class TransTime
+		{
+			kSunriseBegin = 0x0,
+			kSunriseEnd = 0x1,
+			kSunsetBegin = 0x2,
+			kSunsetEnd = 0x3,
+			kCount = 0x4
+		};
 
 		// members
 		TESModel       nightSky;       // 20
@@ -2347,6 +2468,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESImageSpaceModifier };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kIMAD };
 
+		// The second index of keySize and interpolator
+		enum class ImageSpaceModifierOperations
+		{
+			kMult = 0x0,
+			kAdd = 0x1
+		};
+
 		struct ImageSpaceModifierData
 		{
 		public:
@@ -2615,8 +2743,37 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSCameraShot };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kCAMS };
 
-		enum class CAM_ACTION;
-		enum class CAM_OBJECT;
+		enum class CAM_ACTION
+		{
+			kShoot = 0x0,
+			kFly = 0x1,
+			kHit = 0x2,
+			kZoom = 0x3,
+			kTotal = 0x4
+		};
+
+		enum class CAM_OBJECT
+		{
+			kAttacker = 0x0,
+			kProjectile = 0x1,
+			kTarget = 0x2,
+			kLeadActor = 0x3,
+			kTotal = 0x4
+		};
+
+		enum class CAM_USER
+		{
+			kNone = 0x0,
+			kVATS = 0x1,
+			kDialogue = 0x2
+		};
+
+		enum class CAM_ZOOM
+		{
+			kDefault = 0x0,
+			kDisable = 0x1,
+			kShotList = 0x2
+		};
 
 		struct CAMERA_SHOT_DATA
 		{
@@ -3681,6 +3838,29 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSZoomData };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kZOOM };
 
+		// The values of Data::overlay
+		enum class Overlay : std::uint32_t
+		{
+			kDefault = 0x0,
+			kFine = 0x1,
+			kDuplex = 0x2,
+			kGerman = 0x3,
+			kDot = 0x4,
+			kMilDot = 0x5,
+			kCircle = 0x6,
+			kOldRangefind = 0x7,
+			kModernRangefind = 0x8,
+			kSvd = 0x9,
+			kHandPainted = 0xA,
+			kBinoculars = 0xB,
+			kCross = 0xC,
+			kDoubleZero = 0xD,
+			kRangefinder1 = 0xE,
+			kRangefinder2 = 0xF,
+			kRectangle = 0x10,
+			kCount = 0x11
+		};
+
 		struct Data
 		{
 		public:
@@ -3818,6 +3998,26 @@ namespace RE
 		BSTHashMap<BSFixedString, BGSSoundDescriptorForm*> soundTags;  // 20
 	};
 	static_assert(sizeof(BGSSoundTagSet) == 0x50);
+
+	class BSLensFlareSpriteData
+	{
+	public:
+		enum class Flags
+		{
+			kRotates = 0x1,
+			kShrinks = 0x2
+		};
+
+		// members
+		NiColor                            color;        // 00
+		float                              width;        // 0C
+		float                              height;       // 10
+		float                              position;     // 14
+		float                              angularFade;  // 18
+		float                              opacity;      // 1C
+		REX::EnumSet<Flags, std::uint32_t> flags;        // 20
+	};
+	static_assert(sizeof(BSLensFlareSpriteData) == 0x24);
 
 	class BSLensFlareRenderData
 	{

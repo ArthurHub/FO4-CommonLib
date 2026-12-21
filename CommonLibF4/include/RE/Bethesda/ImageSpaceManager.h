@@ -275,6 +275,14 @@ namespace RE
 			return *singleton;
 		}
 
+		// Draws one logical render target over another. For the thread that draws.
+		static void Copy(std::int32_t a_sourceTarget, std::int32_t a_target)
+		{
+			using func_t = decltype(&ImageSpaceManager::Copy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1386071, 2316602) };  // VR: checked
+			return func(a_sourceTarget, a_target);
+		}
+
 		// members
 		NiRect<std::int32_t>                 scissorRect;               // 000
 		NiTPrimitiveArray<ImageSpaceEffect*> effectList;                // 010
