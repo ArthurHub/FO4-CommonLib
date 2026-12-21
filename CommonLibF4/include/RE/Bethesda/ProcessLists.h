@@ -54,6 +54,13 @@ namespace RE
 			return func(this, a_actor, a_keepAlarm);
 		}
 
+		bool GetClosestActorWithinRangeOfPoint(const NiPoint3& a_point, float a_radius, NiPointer<Actor>& a_outActor)
+		{
+			using func_t = decltype(&ProcessLists::GetClosestActorWithinRangeOfPoint);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1000030, 2234127) };  // VR: tested
+			return func(this, a_point, a_radius, a_outActor);
+		}
+
 		// Every loaded actor within a_radius of the world point, through the engine, so ProcessLists' own actor
 		// arrays are not read.
 		void GetActorsWithinRangeOfPoint(const NiPoint3& a_point, float a_radius, BSScrapArray<NiPointer<Actor>>& a_outActors)

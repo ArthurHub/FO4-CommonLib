@@ -1704,6 +1704,15 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESActorBaseData };
 		static constexpr auto VTABLE{ VTABLE::TESActorBaseData };
 
+		enum class ALIGNMENT : std::uint32_t
+		{
+			kGood = 0,
+			kNeutral = 1,
+			kEvil = 2,
+			kVeryGood = 3,
+			kVeryEvil = 4,
+		};
+
 		// add
 		virtual void CopyFromTemplateForms([[maybe_unused]] TESActorBase** a_forceTemplates) { return; }  // 07
 		virtual bool GetIsGhost() const;                                                                  // 08
@@ -1726,6 +1735,32 @@ namespace RE
 		[[nodiscard]] constexpr bool Respawns() const noexcept { return actorData.actorBaseFlags.all(ACTOR_BASE_DATA::Flag::kRespawn); }
 		[[nodiscard]] constexpr bool UsesOppositeGenderAnims() const noexcept { return actorData.actorBaseFlags.all(ACTOR_BASE_DATA::Flag::kOppositeGenderanims); }
 		[[nodiscard]] constexpr bool UsesTemplate() const noexcept { return actorData.actorBaseFlags.all(ACTOR_BASE_DATA::Flag::kUsesTemplate); }
+
+		// The form an actor base takes this part of its template from: the flag's own (templateForms), else baseTemplateForm.
+		// Null when the base doesn't use its template for it. kNone gives the base template.
+		[[nodiscard]] TESForm* GetTemplateForm(ACTOR_BASE_DATA::TEMPLATE_USE_FLAG a_flag) const
+		{
+			using func_t = TESForm* (*)(const TESActorBaseData*, std::int32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1394291, 2192879) };  // VR: tested
+			return func(this, TemplateIndex(a_flag));
+		}
+
+		// Sets the template of one part, null to take it out. Takes one flag, not several and not kNone.
+		void SetTemplateForm(TESForm* a_form, ACTOR_BASE_DATA::TEMPLATE_USE_FLAG a_flag)
+		{
+			using func_t = void (*)(TESActorBaseData*, TESForm*, std::int32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(862440, 2192880) };  // VR: tested
+			if (const auto index = TemplateIndex(a_flag); index >= 0) {
+				func(this, a_form, index);
+			}
+		}
+
+		// The place of a flag in templateForms, which is what the engine's functions take. -1 for kNone.
+		[[nodiscard]] static constexpr std::int32_t TemplateIndex(ACTOR_BASE_DATA::TEMPLATE_USE_FLAG a_flag) noexcept
+		{
+			const auto bits = static_cast<std::uint32_t>(a_flag);
+			return bits ? std::countr_zero(bits) : -1;
+		}
 
 		std::uint16_t GetLevel() const
 		{

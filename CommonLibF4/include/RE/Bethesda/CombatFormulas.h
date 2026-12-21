@@ -10,6 +10,8 @@ namespace RE
 	class Actor;
 	class BGSBodyPart;
 
+	class Actor;
+
 	namespace CombatFormulas
 	{
 		[[nodiscard]] inline float GetWeaponDisplayAccuracy(const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, Actor* a_actor)
@@ -89,6 +91,23 @@ namespace RE
 
 	namespace AiFormulas
 	{
+		// What an item of a value costs the player, or brings with a_selling: charisma, then the player's perks for the trader,
+		// within the fBarter limits.
+		[[nodiscard]] inline float GetBarterValue(float a_baseValue, float a_charisma, bool a_selling, TESObjectREFR* a_refTarget)
+		{
+			using func_t = decltype(&AiFormulas::GetBarterValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(984344, 2208969) };  // VR: tested
+			return func(a_baseValue, a_charisma, a_selling, a_refTarget);
+		}
+
+		// The chance to pick a pocket, in percent.
+		[[nodiscard]] inline std::int32_t ComputePickpocketSuccess(float a_thiefSkill, float a_targetSkill, std::uint32_t a_valueStolen, float a_weightStolen, Actor* a_thief, Actor* a_target, TESForm* a_itemPickpocketing, bool a_placingItem)
+		{
+			using func_t = decltype(&AiFormulas::ComputePickpocketSuccess);
+			static REL::Relocation<func_t> func{ REL::RelocationID(915759, 2208977) };  // VR: tested
+			return func(a_thiefSkill, a_targetSkill, a_valueStolen, a_weightStolen, a_thief, a_target, a_itemPickpocketing, a_placingItem);
+		}
+
 		// The reach of a sound level (the iSoundLevel settings) times a_mult, as detection counts it.
 		[[nodiscard]] inline std::int32_t GetSoundLevelValue(SOUND_LEVEL a_level, float a_mult)
 		{

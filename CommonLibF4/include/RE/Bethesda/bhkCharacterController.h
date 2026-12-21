@@ -597,6 +597,42 @@ namespace RE
 	};
 	static_assert(sizeof(bhkNPCollisionObjectUnlinked) == 0x30);
 
+	// The bits of bhkCharacterController::flags.
+	enum class CHARACTER_FLAGS : std::uint32_t
+	{
+		kQuadruped = 1u << 0,
+		kNoGravityOnGround = 1u << 1,
+		kTryStep = 1u << 2,
+		kNoFriction = 1u << 3,
+		kAllowJumpNoContact = 1u << 4,
+		kStuckQuad = 1u << 5,
+		kAnimAngleMod = 1u << 6,
+		kHitDamage = 1u << 7,
+		kSupport = 1u << 8,
+		kHasPotentialSupportManifold = 1u << 9,
+		kCanJump = 1u << 10,
+		kChaseBip = 1u << 11,
+		kFollowRagdoll = 1u << 12,
+		kJumping = 1u << 13,
+		kNotPushable = 1u << 14,
+		kCheckSupport = 1u << 16,
+		kNoSim = 1u << 17,
+		kFarAway = 1u << 18,
+		kOnStilts = 1u << 19,
+		kQuickSimulate = 1u << 20,
+		kRecordHits = 1u << 21,
+		kComputeTiltPreIntegrate = 1u << 22,
+		kShouldersUnderWater = 1u << 23,
+		kOnStairs = 1u << 24,
+		kCanPitch = 1u << 25,
+		kCanRoll = 1u << 26,
+		kNoCharacterCollisions = 1u << 27,
+		kNotPushablePermanent = 1u << 28,
+		kPossiblePathObstacle = 1u << 29,
+		kShapeRequiresZRot = 1u << 30,
+		kSwimAtWaterSurface = 1u << 31,
+	};
+
 	class __declspec(novtable) bhkCharacterController :
 		public bhkNPCollisionObjectUnlinked,                 // 000
 		public BSTEventSource<bhkCharacterMoveFinishEvent>,  // 030

@@ -244,6 +244,24 @@ namespace RE
 	};
 	static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18);
 
+	// The animation graph of an equipped weapon (BIPOBJECT::objectGraphManager), and who carries it.
+	class __declspec(novtable) WeaponAnimationGraphManagerHolder :
+		public IAnimationGraphManagerHolder,         // 00
+		public BSTEventSink<BSAnimationGraphEvent>,  // 08
+		public BSIntrusiveRefCounted                 // 10
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::WeaponAnimationGraphManagerHolder };
+		static constexpr auto VTABLE{ VTABLE::WeaponAnimationGraphManagerHolder };
+
+		virtual ~WeaponAnimationGraphManagerHolder() = default;  // 00
+
+		// members
+		BSTSmartPointer<BSAnimationGraphManager> animationGraphManager;  // 18
+		ObjectRefHandle                          owner;                  // 20
+	};
+	static_assert(sizeof(WeaponAnimationGraphManagerHolder) == 0x28);
+
 	class BGSEquipIndex
 	{
 	public:
@@ -581,6 +599,48 @@ namespace RE
 		public BSIntrusiveRefCounted  // 0000
 	{
 	public:
+		[[nodiscard]] BIPOBJECT* GetBipObject(BIPED_OBJECT a_bipedObject) { return std::addressof(object[std::to_underlying(a_bipedObject)]); }
+
+		[[nodiscard]] const BIPOBJECT* GetBipObject(BIPED_OBJECT a_bipedObject) const { return std::addressof(object[std::to_underlying(a_bipedObject)]); }
+
+		// The slot a weapon's 3D goes in at an equip index.
+		[[nodiscard]] static BIPED_OBJECT GetBipedObject(TESObjectREFR* a_ref, TESForm* a_form, BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&BipedAnim::GetBipedObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1022008, 2194379) };  // VR: tested
+			return func(a_ref, a_form, a_equipIndex);
+		}
+
+		// The reference whose biped this is.
+		[[nodiscard]] ObjectRefHandle GetRequester() const { return actorRef; }
+
+		[[nodiscard]] NiNode* GetRoot() const { return root; }
+
+		// Takes one slot's 3D off and empties it, as unequipping does.
+		void RemovePart(BIPOBJECT* a_part, bool a_updateGraph)
+		{
+			using func_t = decltype(&BipedAnim::RemovePart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(575576, 2194342) };  // VR: tested
+			return func(this, a_part, a_updateGraph);
+		}
+
+		// Takes a piece of a biped's 3D out of the scene.
+		static void RunBiped3DDetach(const ObjectRefHandle& a_ref, NiAVObject* a_object, bool a_updateGraph)
+		{
+			using func_t = decltype(&BipedAnim::RunBiped3DDetach);
+			static REL::Relocation<func_t> func{ REL::RelocationID(589483, 2194341) };  // VR: tested
+			return func(a_ref, a_object, a_updateGraph);
+		}
+
+		// Sets a variable of the animation graph of an equipped weapon. False when the slot has no graph; true for a variable the
+		// graph lacks as well.
+		bool SetObjectGraphVariableInt(BIPED_OBJECT a_bipedObject, const BSFixedString& a_variable, std::int32_t a_value)
+		{
+			using func_t = decltype(&BipedAnim::SetObjectGraphVariableInt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(831035, 2194367) };  // VR: tested
+			return func(this, a_bipedObject, a_variable, a_value);
+		}
+
 		// members
 		NiNode*         root;                                                       // 0008
 		BIPOBJECT       object[std::to_underlying(BIPED_OBJECT::kTotal)];           // 0010

@@ -72,6 +72,75 @@ namespace RE
 	};
 	static_assert(sizeof(ActionInput) == 0x28);
 
+	// An action on its way through the idles: what it was resolved to. The members without a name are the engine's.
+	class __declspec(novtable) BGSActionData :
+		public ActionInput  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSActionData };
+		static constexpr auto VTABLE{ VTABLE::BGSActionData };
+
+		// members
+		BSFixedString animEvent;        // 28
+		BSFixedString targetAnimEvent;  // 30
+		std::uint32_t unk38;            // 38
+		TESIdleForm*  idle;             // 40
+		std::uint64_t unk48;            // 48
+		std::uint32_t unk50;            // 50
+		std::uint32_t pad54;            // 54
+		std::uint32_t unk58;            // 58
+	};
+	static_assert(sizeof(BGSActionData) == 0x60);
+
+	class __declspec(novtable) TESActionData :
+		public BGSActionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESActionData };
+		static constexpr auto VTABLE{ VTABLE::TESActionData };
+
+		// Plays the idle the action leads to for its reference. False when no idle's conditions hold or the graph refuses it.
+		bool DoIt()
+		{
+			using func_t = decltype(&TESActionData::DoIt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(390914, 2234273) };  // VR: tested
+			return func(this);
+		}
+	};
+	static_assert(sizeof(TESActionData) == 0x60);
+
+	// An action of any actor, made and destroyed by the engine: ScopedActionData(priority, actor, action)->DoIt().
+	// PlayerControls::DoAction is the player's.
+	class ScopedActionData
+	{
+	public:
+		ScopedActionData(ActionInput::ACTIONPRIORITY a_priority, TESObjectREFR* a_ref, BGSAction* a_action, TESObjectREFR* a_target = nullptr, ActionInput::Data a_data = {})
+		{
+			using func_t = TESActionData* (*)(void*, ActionInput::ACTIONPRIORITY, TESObjectREFR*, BGSAction*, TESObjectREFR*, ActionInput::Data);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1307135, 2211562) };  // VR: tested
+			func(buffer, a_priority, a_ref, a_action, a_target, a_data);
+		}
+
+		ScopedActionData(const ScopedActionData&) = delete;
+
+		~ScopedActionData()
+		{
+			// the deleting destructor, without the delete
+			using func_t = void (*)(void*, std::uint32_t);
+			(*reinterpret_cast<func_t**>(buffer))[0](buffer, 0);
+		}
+
+		ScopedActionData& operator=(const ScopedActionData&) = delete;
+
+		[[nodiscard]] TESActionData* get() noexcept { return reinterpret_cast<TESActionData*>(buffer); }
+		TESActionData*               operator->() noexcept { return get(); }
+
+	private:
+		// members
+		alignas(TESActionData) std::byte buffer[sizeof(TESActionData)];  // 00
+	};
+	static_assert(sizeof(ScopedActionData) == sizeof(TESActionData));
+
 	struct PlayerControlsData
 	{
 	public:

@@ -800,6 +800,14 @@ namespace RE
 			}
 		}
 
+		// GetFormByID through the engine's own function.
+		[[nodiscard]] static TESForm* GetFormByNumericID(TESFormID a_formID)
+		{
+			using func_t = decltype(&TESForm::GetFormByNumericID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(796114, 2193092) };  // VR: tested
+			return func(a_formID);
+		}
+
 		template <class T>
 		[[nodiscard]] static T* GetFormByID(TESFormID a_formID)
 		{
@@ -832,6 +840,13 @@ namespace RE
 			return { *functions };
 		}
 
+		// The four letters of a form type's record, as a number.
+		[[nodiscard]] static std::uint32_t GetFormCode(ENUM_FORM_ID a_formType)
+		{
+			auto formEnumString = GetFormEnumString();
+			return formEnumString[std::to_underlying(a_formType)].formCode;
+		}
+
 		[[nodiscard]] static ENUM_FORM_ID GetFormTypeFromString(const char* a_formTypeString)
 		{
 			using func_t = decltype(&TESForm::GetFormTypeFromString);
@@ -851,6 +866,7 @@ namespace RE
 		}
 
 		[[nodiscard]] std::uint32_t GetFormFlags() const noexcept { return formFlags; }
+		[[nodiscard]] std::uint32_t GetFormCode() const { return GetFormCode(GetFormType()); }
 		[[nodiscard]] TESFormID     GetFormID() const noexcept { return formID; }
 		[[nodiscard]] ENUM_FORM_ID  GetFormType() const noexcept { return *formType; }
 
@@ -882,11 +898,15 @@ namespace RE
 			return Is(T::FORM_ID);
 		}
 
+		[[nodiscard]] bool IsActor() const noexcept { return Is(ENUM_FORM_ID::kACHR); }
 		[[nodiscard]] bool IsAlchemyItem() const noexcept { return Is(ENUM_FORM_ID::kALCH); }
 		[[nodiscard]] bool IsCreated() const noexcept { return (formID >> (8 * 3)) == 0xFF; }
 		[[nodiscard]] bool IsDeleted() noexcept { return (formFlags & (1u << 5)) != 0; }
 		[[nodiscard]] bool IsDisabled() noexcept { return (formFlags & (1u << 11)) != 0; }
 		[[nodiscard]] bool IsInitialized() const noexcept { return (formFlags & (1u << 3)) != 0; }
+
+		// An ID from 1 to 0x7FF, which the game keeps for the forms it makes itself.
+		[[nodiscard]] static constexpr bool IsDefaultForm(TESFormID a_formID) noexcept { return a_formID - 1 <= 0x7FE; }
 
 		[[nodiscard]] bool IsNot(ENUM_FORM_ID a_type) const noexcept { return !Is(a_type); }
 		template <class... Args>
@@ -2149,6 +2169,15 @@ namespace RE
 	};
 	static_assert(sizeof(IDLE_DATA) == 0x6);
 
+	struct IDLE_REPLAY_DELAY
+	{
+	public:
+		// members
+		const TESIdleForm* idleForm;  // 00
+		float              delay;     // 08
+	};
+	static_assert(sizeof(IDLE_REPLAY_DELAY) == 0x10);
+
 	class __declspec(novtable) TESIdleForm :
 		public TESForm  // 00
 	{
@@ -2156,6 +2185,24 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESIdleForm };
 		static constexpr auto VTABLE{ VTABLE::TESIdleForm };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kIDLE };
+
+		// The idle that plays when this one is asked for: itself, or the one its children's conditions lead to. Null when its own
+		// conditions fail. a_replayDelays (HighProcessData::replayDelay, or null) leaves out idles played too recently.
+		[[nodiscard]] TESIdleForm* GetIdleToPlay(ConditionCheckParams& a_params, BSTSmallArray<IDLE_REPLAY_DELAY, 1>* a_replayDelays)
+		{
+			using func_t = decltype(&TESIdleForm::GetIdleToPlay);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1239307, 2207233) };  // VR: tested
+			return func(this, a_params, a_replayDelays);
+		}
+
+		// Whether the idle's own conditions hold, and with a_recurseUp those of every idle above it.
+		[[nodiscard]] bool CheckConditions(TESObjectREFR* a_actionRef, TESObjectREFR* a_targetRef, bool a_recurseUp) const
+		{
+			if (!conditions.IsTrue(a_actionRef, a_targetRef)) {
+				return false;
+			}
+			return !a_recurseUp || !parentIdle || parentIdle->CheckConditions(a_actionRef, a_targetRef, true);
+		}
 
 		// members
 		TESCondition    conditions;         // 20
@@ -3222,6 +3269,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSRelationship };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kRELA };
 
+		enum class RELATIONSHIP_LEVEL
+		{
+			kLover = 0,
+			kAlly = 1,
+			kConfidant = 2,
+			kFriend = 3,
+			kAcquaintance = 4,
+			kRival = 5,
+			kFoe = 6,
+			kEnemy = 7,
+			kArchnemesis = 8,
+			kCount = 9,
+		};
+
+		[[nodiscard]] RELATIONSHIP_LEVEL GetRelationshipLevel() const noexcept { return static_cast<RELATIONSHIP_LEVEL>(packedData & 0x7FFFFFFF); }
+
 		// members
 		TESNPC*             npc1;        // 20
 		TESNPC*             npc2;        // 28
@@ -3280,6 +3343,20 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSAssociationType };
 		static constexpr auto VTABLE{ VTABLE::BGSAssociationType };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kASTP };
+
+		// The first index of associationLabel. The second is the member's SEX.
+		enum class Member
+		{
+			kParent = 0,
+			kChild = 1,
+			kCount = 2,
+		};
+
+		// The bits of flags.
+		enum class Flags : std::uint32_t
+		{
+			kFamily = 1 << 0,
+		};
 
 		// members
 		BSFixedStringCS associationLabel[2][2];  // 20

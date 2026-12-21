@@ -33,15 +33,6 @@ namespace RE
 	class QueuedDialogueType;
 	class StandardDetectionListener;
 
-	struct IDLE_REPLAY_DELAY
-	{
-	public:
-		// members
-		const TESIdleForm* idleForm;  // 00
-		float              delay;     // 08
-	};
-	static_assert(sizeof(IDLE_REPLAY_DELAY) == 0x10);
-
 	struct GunStateData
 	{
 	public:

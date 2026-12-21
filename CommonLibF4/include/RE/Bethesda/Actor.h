@@ -31,6 +31,7 @@ namespace RE
 	enum class PACKAGE_OBJECT_TYPE;
 	enum class POWER_ATTACK_TYPE;
 	enum class RESET_3D_FLAGS;
+	enum class SEX : std::uint32_t;
 
 	template <class>
 	class AnimationStanceFireLocationData;
@@ -50,6 +51,10 @@ namespace RE
 	class ActorPackageLoadFormBuffer;
 	class AimModel;
 	class AIProcess;
+	class AlchemyItem;
+	class BGSAction;
+	class BSPathingAvoidNodeArray;
+	class EnchantmentItem;
 	class BGSSaveFormBuffer;
 	class bhkCharacterController;
 	class bhkCharacterMoveFinishEvent;
@@ -160,6 +165,122 @@ namespace RE
 		kDismountActor = 42,
 		kClearMountPosition = 43,
 		kClearPowerArmorExit = 44,
+		kCount = 45,
+	};
+
+	enum class ACTOR_AGGRESSION : std::int32_t
+	{
+		kCalmed = -1,
+		kUnaggressive = 0,
+		kAggressive = 1,
+		kVeryAggressive = 2,
+		kFrenzied = 3,
+		kMax = kFrenzied,
+	};
+
+	enum class ACTOR_AGGRO_RADIUS : std::uint32_t
+	{
+		kWarn = 0,
+		kWarnAndAttack = 1,
+		kAttack = 2,
+		kCount = 3,
+	};
+
+	enum class ACTOR_ASSISTANCE : std::uint32_t
+	{
+		kHelpsNobody = 0,
+		kHelpsAllies = 1,
+		kHelpsFriends = 2,
+		kCount = 3,
+	};
+
+	enum class ACTOR_COMBAT_STATE : std::int32_t
+	{
+		kNone = 0,
+		kCombat = 1,
+		kSearching = 2,
+	};
+
+	enum class ACTOR_CONFIDENCE : std::uint32_t
+	{
+		kCowardly = 0,
+		kCautious = 1,
+		kAverage = 2,
+		kBrave = 3,
+		kFoolhardy = 4,
+		kCount = 5,
+	};
+
+	enum class ACTOR_CRITICAL_STAGE
+	{
+		kNone = 0,
+		kGooStart = 1,
+		kGooEnd = 2,
+		kDisintegrateStart = 3,
+		kDisintegrateEnd = 4,
+		kFreezeStart = 5,
+		kFreezeEnd = 6,
+	};
+
+	// LIFE_STATE by the engine's name.
+	enum class ACTOR_LIFE_STATE
+	{
+		kAlive = 0,
+		kDying = 1,
+		kDead = 2,
+		kUnconscious = 3,
+		kReanimate = 4,
+		kRecycle = 5,
+		kRestrained = 6,
+		kEssentialDown = 7,
+		kBleedout = 8,
+	};
+
+	enum class ACTOR_MOVEMENT_TYPE : std::uint32_t
+	{
+		kWalk = 0,
+		kRun = 1,
+		kSneak = 2,
+		kBleedout = 3,
+		kSwim = 4,
+	};
+
+	// ActorState::stance.
+	enum class ACTOR_STANCE : std::uint32_t
+	{
+		kNormal = 0,
+		kSneaking = 1,
+		kCoverVeryLow = 2,
+		kCoverLow = 3,
+		kCoverMid = 4,
+		kCoverHigh = 5,
+		kCount = 6,
+	};
+
+	// The first seven states, the melee ones of ActorState::meleeAttackState. A gun's go on from there.
+	enum class ATTACK_STATE_ENUM
+	{
+		kNone = 0,
+		kDraw = 1,
+		kSwing = 2,
+		kHit = 3,
+		kNextAttack = 4,
+		kFollowThrough = 5,
+		kBash = 6,
+	};
+
+	// ActorState::knockState.
+	enum class KNOCK_STATE_ENUM : std::uint32_t
+	{
+		kNormal = 0,
+		kExplode = 1,
+		kExplodeLeadIn = 2,
+		kOut = 3,
+		kOutLeadIn = 4,
+		kQueued = 5,
+		kGetUp = 6,
+		kDown = 7,
+		kWaitForTaskQueue = 8,
 	};
 
 	enum class SIT_SLEEP_STATE : std::uint32_t
@@ -178,6 +299,43 @@ namespace RE
 		kIsSleeping = 7,
 		kWantToWake = 8
 	};
+
+	// How far the actor was meant to move and did, in a frame: what Actor::ComputeMotionFeedbackSpeedAndDirection reads.
+	struct ActorMotionFeedbackData
+	{
+	public:
+		// members
+		NiPoint3 desiredWorldDelta;  // 00
+		NiPoint3 actualWorldDelta;   // 0C
+		float    previousSpeed;      // 18
+		float    previousDirection;  // 1C
+		float    currentHeading;     // 20
+	};
+	static_assert(sizeof(ActorMotionFeedbackData) == 0x24);
+
+	struct ActorStance
+	{
+	public:
+		// members
+		std::uint8_t stance;          // 00
+		std::uint8_t stanceModifier;  // 01
+		bool         mirrored;        // 02
+	};
+	static_assert(sizeof(ActorStance) == 0x03);
+
+	// A limb that came off and waits to be hidden, in a list (MiddleHighProcessData::headDeferredHideLimb).
+	struct DeferredHideLimb
+	{
+	public:
+		// members
+		float                      dismemberTimer;       // 00
+		BGSBodyPartDefs::LIMB_ENUM limbIndex;            // 04
+		NiPointer<NiNode>          dismemberedLimbRoot;  // 08
+		NiPointer<NiNode>          replacementLimb;      // 10
+		DeferredHideLimb*          next;                 // 18
+		bool                       explosion;            // 20
+	};
+	static_assert(sizeof(DeferredHideLimb) == 0x28);
 
 	struct MiddleLowProcessData
 	{
@@ -780,7 +938,7 @@ namespace RE
 		void Set3DUpdateFlag(RESET_3D_FLAGS a_flags)
 		{
 			using func_t = decltype(&AIProcess::Set3DUpdateFlag);
-			static REL::Relocation<func_t> func{ REL::RelocationID(236542, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(236542, 2232389) };  // VR: tested
 			return func(this, a_flags);
 		}
 
@@ -865,7 +1023,7 @@ namespace RE
 		void SetSitSleepState(Actor* a_actor, SIT_SLEEP_STATE a_state)
 		{
 			using func_t = decltype(&AIProcess::SetSitSleepState);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1459515, 2232394) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1459515, 2232394) };  // VR: tested
 			return func(this, a_actor, a_state);
 		}
 
@@ -1102,6 +1260,12 @@ namespace RE
 		virtual void            SetReloadingImpl(bool a_reloading);               // 26
 
 		[[nodiscard]] bool GetWeaponMagicDrawn() const noexcept { return GetWeaponState() >= WEAPON_STATE::kDrawn; }
+
+		// The movement bits are the same on flat and VR.
+		[[nodiscard]] bool DoGetMoveModeBits(std::uint16_t a_bits) const noexcept { return (a_bits & moveMode) == a_bits; }
+
+		// The actor's animation swims. Actor::IsSwimming asks its character controller.
+		[[nodiscard]] bool IsSwimming() const noexcept { return DoGetMoveModeBits(0x400); }
 
 		// weaponState on every runtime: 0C:01 on flat, 0C:02 on VR (see vrMoveModeFlag). A build for flat and VR at
 		// once lays the bits out as flat, so its weaponState bit-field is right on flat only.
@@ -1480,6 +1644,69 @@ namespace RE
 			return func(this, a_aimVector);
 		}
 
+		// Has the actor and its friends take a_attacker's blow as a crime. Papyrus SendAssaultAlarm calls it.
+		void AttackAlarm(Actor* a_attacker, bool a_flag)
+		{
+			using func_t = decltype(&Actor::AttackAlarm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(756976, 2229832) };  // VR: tested
+			return func(this, a_attacker, a_flag);
+		}
+
+		// The damage resistance the worn armor gives; worked out again after a change of it, else armorRating.
+		[[nodiscard]] float CalcArmorRating()
+		{
+			using func_t = float (*)(Actor*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1295757, 2230008) };  // VR: tested
+			return func(this);
+		}
+
+		// The rating one stack of an item would give the actor, with its armor perks; -1 for the worn stack.
+		[[nodiscard]] float CalcArmorRating(const BGSInventoryItem& a_item, std::uint32_t a_stackID)
+		{
+			using func_t = float (*)(Actor*, const BGSInventoryItem&, std::uint32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(843406, 2230009) };  // VR: tested
+			return func(this, a_item, a_stackID);
+		}
+
+		// Hits a_target with the weapon at the equip index, as a swing does that reaches it; a_projectile is null for a melee hit.
+		void CombatHit(Actor* a_target, BGSEquipIndex a_equipIndex, Projectile* a_projectile)
+		{
+			using func_t = decltype(&Actor::CombatHit);
+			static REL::Relocation<func_t> func{ REL::RelocationID(401356, 2231181) };  // VR: tested
+			return func(this, a_target, a_equipIndex, a_projectile);
+		}
+
+		// Damage to the actor times the difficulty's factor, which differs for the player.
+		[[nodiscard]] float DifficultyLevelAdjustHealthModifier(float a_damage)
+		{
+			using func_t = decltype(&Actor::DifficultyLevelAdjustHealthModifier);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1269359, 2229933) };  // VR: tested
+			return func(this, a_damage);
+		}
+
+		// Takes health from the actor, with the difficulty's factor when the player is in it. True when that killed it.
+		bool DoDamage(float a_damage, Actor* a_attacker)
+		{
+			using func_t = decltype(&Actor::DoDamage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1539010, 2229735) };  // VR: tested
+			return func(this, a_damage, a_attacker);
+		}
+
+		// Has the actor choose its package again, as the console's evp does.
+		void EvaluatePackage(bool a_immediate = false, bool a_resetAI = false)
+		{
+			using func_t = decltype(&Actor::EvaluatePackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1395257, 2229805) };  // VR: tested
+			return func(this, a_immediate, a_resetAI);
+		}
+
+		void ForceUpdateCachedMovementType()
+		{
+			using func_t = decltype(&Actor::ForceUpdateCachedMovementType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(496525, 2230395) };  // VR: checked
+			return func(this);
+		}
+
 		// The body parts the game goes by for the actor: its race's, else the game's default. Null for neither.
 		[[nodiscard]] BGSBodyPartData* GetBodyPartData() const
 		{
@@ -1541,6 +1768,43 @@ namespace RE
 			using func_t = decltype(&Actor::GetCurrentAmmoCount);
 			static REL::Relocation<func_t> func{ REL::RelocationID(33890, 2229950) };  // VR: checked
 			return func(this, a_equipIndex);
+		}
+
+		// Null without high process data. The game has one for all equip indices.
+		[[nodiscard]] AimModel* GetAimModel(BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&Actor::GetAimModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1147239, 2231147) };  // VR: tested
+			return func(this, a_equipIndex);
+		}
+
+		[[nodiscard]] bhkCharacterController* GetCharController() const
+		{
+			using func_t = decltype(&Actor::GetCharController);
+			static REL::Relocation<func_t> func{ REL::RelocationID(396460, 2229651) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] AlchemyItem* GetCurrentWeaponPoison(BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&Actor::GetCurrentWeaponPoison);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1430779, 2231262) };  // VR: tested
+			return func(this, a_equipIndex);
+		}
+
+		[[nodiscard]] EnchantmentItem* GetCurrentWeaponEnchantment(BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&Actor::GetCurrentWeaponEnchantment);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1178773, 2231261) };  // VR: tested
+			return func(this, a_equipIndex);
+		}
+
+		// The limb that a node of the actor's 3D belongs to, looking up its parents.
+		[[nodiscard]] BGSBodyPartDefs::LIMB_ENUM GetDamageLocation(NiAVObject* a_node)
+		{
+			using func_t = decltype(&Actor::GetDamageLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1245898, 2230052) };  // VR: tested
+			return func(this, a_node);
 		}
 
 		// How much the actor wants an inventory object of its own (a_form); 0 for one it doesn't have.
@@ -1619,6 +1883,14 @@ namespace RE
 			return func(this, a_equipIndex);
 		}
 
+		// Where the weapon at the equip index fires from: its projectile node, else the bone it hangs on.
+		[[nodiscard]] NiAVObject* GetFireNode(BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&Actor::GetFireNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(654154, 2230017) };  // VR: tested
+			return func(this, a_equipIndex);
+		}
+
 		// The actor's rank in a faction, -1 for not a member: its own faction changes (ExtraFactionChanges) where they
 		// name the faction, else its base record's. a_isPlayer is passed on to the base record's read.
 		[[nodiscard]] std::int32_t GetFactionRank(TESFaction* a_faction, bool a_isPlayer)
@@ -1644,11 +1916,27 @@ namespace RE
 			return func(this);
 		}
 
+		// Can't be hit: its own flag (ExtraGhost), its package's or its base's.
+		[[nodiscard]] bool GetGhost()
+		{
+			using func_t = decltype(&Actor::GetGhost);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1298473, 2229668) };  // VR: tested
+			return func(this);
+		}
+
 		[[nodiscard]] bool GetHostileToActor(Actor* a_actor)
 		{
 			using func_t = decltype(&Actor::GetHostileToActor);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1148686, 2229968) };  // VR: tested
 			return func(this, a_actor);
+		}
+
+		// How many of the legs are crippled, 0 to 2. An actor in power armor counts the frame's.
+		[[nodiscard]] std::uint8_t GetMobilityCrippled()
+		{
+			using func_t = decltype(&Actor::GetMobilityCrippled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(281477, 2230996) };  // VR: tested
+			return func(this);
 		}
 
 		[[nodiscard]] ActorHandle GetMountHandle()
@@ -1679,6 +1967,21 @@ namespace RE
 			using func_t = decltype(&Actor::GetPerkRank);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1368313, 2230125) };  // VR: tested
 			return func(this, a_perk);
+		}
+
+		[[nodiscard]] SEX GetSex()
+		{
+			using func_t = decltype(&Actor::GetSex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1216256, 2229674) };  // VR: tested
+			return func(this);
+		}
+
+		// Whether the actor's animation moves it, rather than its movement.
+		[[nodiscard]] bool GetTransformFromGraph()
+		{
+			using func_t = decltype(&Actor::GetTransformFromGraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(39187, 2229765) };  // VR: tested
+			return func(this);
 		}
 
 		[[nodiscard]] BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP>& a_weapon)
@@ -1737,6 +2040,31 @@ namespace RE
 			return func(this);
 		}
 
+		// Whether the actor carries at least a_number of an object, or of a package's type of object without one. a_matchedType is
+		// read and written.
+		[[nodiscard]] bool HasObjects(TESBoundObject* a_object, PACKAGE_OBJECT_TYPE a_type, std::int32_t a_number, std::uint32_t a_id, PACKAGE_OBJECT_TYPE& a_matchedType)
+		{
+			using func_t = decltype(&Actor::HasObjects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(861256, 2229961) };  // VR: tested
+			return func(this, a_object, a_type, a_number, a_id, a_matchedType);
+		}
+
+		// Sends a commanded companion to a reference.
+		void InitiateCommandModeTravelPackage(TESObjectREFR* a_target, COMMAND_TYPE a_command)
+		{
+			using func_t = decltype(&Actor::InitiateCommandModeTravelPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(8493, 2229825) };  // VR: tested
+			return func(this, a_target, a_command);
+		}
+
+		// Has a companion do something with a reference, such as loot it.
+		void InitiateFavorPackage(TESObjectREFR* a_target, COMMAND_TYPE a_command)
+		{
+			using func_t = decltype(&Actor::InitiateFavorPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1020961, 2229824) };  // VR: tested
+			return func(this, a_target, a_command);
+		}
+
 		// In combat, and the combat group has not ended. Use instead of the IsInCombat virtual, which reads false on
 		// VR and stays true for an ended combat where it works. currentCombatTarget is only meaningful while this holds.
 		[[nodiscard]] bool IsInActiveCombat()
@@ -1751,6 +2079,14 @@ namespace RE
 			using func_t = decltype(&Actor::IsJumping);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1041558, 2229640) };  // VR: tested
 			return func(this);
+		}
+
+		// Jumps, or jumps on landing: a_height in game units, 0 for the actor's own. Needs a character controller.
+		void Jump(float a_height)
+		{
+			using func_t = decltype(&Actor::Jump);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1394576, 2229650) };  // VR: tested
+			return func(this, a_height);
 		}
 
 		bool IsPathValid()
@@ -1846,6 +2182,24 @@ namespace RE
 			return func(this, a_handle, a_editorName, a_loop, a_usageFlags);
 		}
 
+		using ActorValueOwner::ModActorValue;
+
+		// ActorValueOwner's, with who caused it.
+		void ModActorValue(ACTOR_VALUE_MODIFIER a_modifier, const ActorValueInfo& a_info, float a_delta, Actor* a_source)
+		{
+			using func_t = void (*)(Actor*, ACTOR_VALUE_MODIFIER, const ActorValueInfo&, float, Actor*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1227917, 2230987) };  // VR: tested
+			return func(this, a_modifier, a_info, a_delta, a_source);
+		}
+
+		// Has a_victim and whoever sees it take this actor's pickpocketing as a crime.
+		void PickpocketAlarm(TESObjectREFR* a_victim, BGSObjectInstance* a_object, std::int32_t a_count)
+		{
+			using func_t = decltype(&Actor::PickpocketAlarm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1105203, 2229831) };  // VR: tested
+			return func(this, a_victim, a_object, a_count);
+		}
+
 		void ReEquipAll()
 		{
 			using func_t = decltype(&Actor::ReEquipAll);
@@ -1903,12 +2257,27 @@ namespace RE
 			return func(this, a_amount, a_direct, a_actionTarget, a_killWeapon);
 		}
 
+		// Puts the limbs of the actor's 3D off again that it has lost, after it is loaded.
+		void RestoreDismembermentData()
+		{
+			using func_t = decltype(&Actor::RestoreDismembermentData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1294595, 2230057) };  // VR: checked
+			return func(this);
+		}
+
 		// Health back to its maximum and every crippled limb healed, as the console's resethealth does.
 		void RestoreFullHealthAndConditions()
 		{
 			using func_t = decltype(&Actor::RestoreFullHealthAndConditions);
 			static REL::Relocation<func_t> func{ REL::RelocationID(74409, 2229742) };  // VR: tested
 			return func(this);
+		}
+
+		void SetAttackState(BGSEquipIndex a_equipIndex, ATTACK_STATE_ENUM a_state)
+		{
+			using func_t = decltype(&Actor::SetAttackState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(873525, 2231116) };  // VR: tested
+			return func(this, a_equipIndex, a_state);
 		}
 
 		void SetCurrentAmmo(BGSEquipIndex a_equipIndex, TESAmmo* a_ammo)
@@ -1976,6 +2345,29 @@ namespace RE
 			return func(this, a_angry);
 		}
 
+		void SetPathfindingGoal(const BSTSmartPointer<BSPathingRequest>& a_request)
+		{
+			using func_t = void (*)(Actor*, const BSTSmartPointer<BSPathingRequest>&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1158070, 2230244) };  // VR: checked
+			return func(this, a_request);
+		}
+
+		// Has the actor's mover path to a place. a_avoidNodes may be null. The running package sets its own goals over it.
+		void SetPathfindingGoal(const NiPoint3& a_goal, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
+		{
+			using func_t = void (*)(Actor*, const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, BSPathingAvoidNodeArray*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(971401, 2230245) };  // VR: tested
+			return func(this, a_goal, a_cell, a_worldSpace, a_radius, a_avoidNodes);
+		}
+
+		// Papyrus SetPlayerTeammate's.
+		void SetPlayerTeammate(bool a_teammate, bool a_canDoFavor, bool a_givePlayerXP)
+		{
+			using func_t = decltype(&Actor::SetPlayerTeammate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(964994, 2230143) };  // VR: tested
+			return func(this, a_teammate, a_canDoFavor, a_givePlayerXP);
+		}
+
 		void SetHeading(float a_angle)
 		{
 			using func_t = decltype(&Actor::SetHeading);
@@ -1991,6 +2383,30 @@ namespace RE
 			return func(this, a_restrained);
 		}
 
+		// Whether a shot with the weapon takes ammo from the actor.
+		[[nodiscard]] bool ShouldUseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& a_weapon)
+		{
+			using func_t = decltype(&Actor::ShouldUseAmmo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(771253, 2231062) };  // VR: tested
+			return func(this, a_weapon);
+		}
+
+		// What the game runs when one of the SPECIAL values changes: the values that depend on it follow.
+		static void SPECIALModifiedCallback(Actor* a_actor, const ActorValueInfo& a_info, float a_originalValue, float a_delta, Actor* a_source)
+		{
+			using func_t = decltype(&Actor::SPECIALModifiedCallback);
+			static REL::Relocation<func_t> func{ REL::RelocationID(234305, 2231020) };  // VR: checked
+			return func(a_actor, a_info, a_originalValue, a_delta, a_source);
+		}
+
+		// Plays a stagger: magnitude 1 to 4. a_action is the default object's stagger action, a_hit may be null.
+		void Stagger(std::int32_t a_magnitude, BGSAction* a_action, HitData* a_hit)
+		{
+			using func_t = decltype(&Actor::Stagger);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1140790, 2230135) };  // VR: tested
+			return func(this, a_magnitude, a_action, a_hit);
+		}
+
 		// Starts combat with the target at once, on the calling thread; a_commandingActor is the actor commanding the
 		// attack, null for an actor attacking on its own account (Papyrus Actor.StartCombat). Does nothing to an
 		// actor already in combat with the target.
@@ -1999,6 +2415,22 @@ namespace RE
 			using func_t = decltype(&Actor::StartCombat);
 			static REL::Relocation<func_t> func{ REL::RelocationID(765218, 2231078) };  // VR: tested
 			return func(this, a_target, a_commandingActor);
+		}
+
+		// Takes the actor out of its furniture. a_moveActor puts it at the furniture's exit, with a_update3D its 3D at once.
+		void StopInteractingQuick(bool a_instant, bool a_moveActor, bool a_update3D)
+		{
+			using func_t = decltype(&Actor::StopInteractingQuick);
+			static REL::Relocation<func_t> func{ REL::RelocationID(129904, 2231227) };  // VR: tested
+			return func(this, a_instant, a_moveActor, a_update3D);
+		}
+
+		// Ends the mover's path.
+		void StopMoving(float a_arg1)
+		{
+			using func_t = decltype(&Actor::StopMoving);
+			static REL::Relocation<func_t> func{ REL::RelocationID(940952, 2230262) };  // VR: checked
+			return func(this, a_arg1);
 		}
 
 		void SwitchRace(TESRace* a_race, bool a_player, bool a_unk)
@@ -2016,6 +2448,14 @@ namespace RE
 			using func_t = decltype(&Actor::UnequipObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1363509, 2230479) };  // VR: tested
 			return func(this, a_object, a_params);
+		}
+
+		// Starts, keeps up or ends the sprint and takes its action points, each update.
+		void UpdateSprinting()
+		{
+			using func_t = decltype(&Actor::UpdateSprinting);
+			static REL::Relocation<func_t> func{ REL::VariantID(385539, 2230498, 0xE13B90) };  // VR: tested
+			return func(this);
 		}
 
 		void UpdateVoiceTimer(bool a_force)

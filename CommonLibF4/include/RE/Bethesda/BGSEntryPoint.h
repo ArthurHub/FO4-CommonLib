@@ -4,6 +4,14 @@ namespace RE
 {
 	class Actor;
 
+	enum class PERK_ENTRY_TYPE : std::uint32_t
+	{
+		kQuest = 0,
+		kAbility = 1,
+		kEntryPoint = 2,
+		kTotal = 3,
+	};
+
 	namespace BGSEntryPoint
 	{
 		enum class ENTRY_POINT : std::uint32_t

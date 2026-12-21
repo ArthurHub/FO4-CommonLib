@@ -538,6 +538,24 @@ namespace RE
 			return func(this);
 		}
 
+		// The short name, or the full one without it.
+		[[nodiscard]] const char* GetShortName()
+		{
+			using func_t = decltype(&TESNPC::GetShortName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1221705, 2207405) };  // VR: tested
+			return func(this);
+		}
+
+		struct InstanceData;
+
+		// The experience for killing one: its race's and its own offset, or with a_instanceData that one's offset.
+		[[nodiscard]] std::int16_t GetXPValue(const InstanceData* a_instanceData) const
+		{
+			using func_t = decltype(&TESNPC::GetXPValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1134136, 2207384) };  // VR: tested
+			return func(this, a_instanceData);
+		}
+
 		[[nodiscard]] TESSpellList::SpellData* GetSpellList()
 		{
 			if (!spellData) {
@@ -561,6 +579,14 @@ namespace RE
 		}
 
 		[[nodiscard]] bool UsingAlternateHeadPartList() const;
+
+		// The path of the head mesh the Creation Kit made for the NPC, or for the one its face is from. False without a file.
+		bool GetFaceGenGeomFileName(char (&a_fileName)[260])
+		{
+			using func_t = decltype(&TESNPC::GetFaceGenGeomFileName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1135980, 2207453) };  // VR: tested
+			return func(this, a_fileName);
+		}
 
 		float GetFacialBoneMorphIntensity()
 		{

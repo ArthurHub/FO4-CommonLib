@@ -6,6 +6,7 @@
 
 namespace RE
 {
+	class Actor;
 	class ActiveEffect;
 	class EffectItem;
 	class MagicItem;
@@ -60,6 +61,8 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1415178, 2226001) };
 			return func(this);
 		}
+
+		[[nodiscard]] Actor* GetTargetActor() const;
 
 		// members
 		ActiveEffectReferenceEffectController                   hitEffectController;  // 10

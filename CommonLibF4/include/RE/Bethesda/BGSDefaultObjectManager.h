@@ -476,10 +476,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSDefaultObjectManager };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kDOBJ };
 
+		// The static instance, constructed on the first call (BSTSingletonImplicit::QInstance).
 		[[nodiscard]] static BGSDefaultObjectManager* GetSingleton()
 		{
 			using func_t = decltype(&BGSDefaultObjectManager::GetSingleton);
-			static REL::Relocation<func_t> func{ REL::ID(484974) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(484974, 2192468) };  // VR: tested
 			return func();
 		}
 

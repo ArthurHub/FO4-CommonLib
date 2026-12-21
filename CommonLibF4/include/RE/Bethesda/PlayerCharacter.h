@@ -407,7 +407,27 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PlayerCharacter };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kACHR };
 
-		enum class GrabbingType;
+		// The bits of byCharGenFlag.
+		enum class CHAR_GEN_DISABLE_FLAGS
+		{
+			kDisableSave = 1 << 0,
+			kDisableWait = 1 << 1,
+			kShowControlsDisabledMessage = 1 << 2,
+		};
+
+		enum class GrabbingType
+		{
+			kNone = 0,
+			kNormal = 1,
+			kTelekinesis = 2,
+		};
+
+		enum class PROGRESS_EVENT
+		{
+			kLevelUp = 0,
+			kDeath = 1,
+			kChargen = 2,
+		};
 
 		struct PlayerActionObject
 		{
@@ -570,6 +590,61 @@ namespace RE
 			return func(this, a_marker, a_allowAutoSave);
 		}
 
+		// Forgets the one-handed items it equips again after a two-handed one.
+		void ClearLastOneHandItems()
+		{
+			using func_t = decltype(&PlayerCharacter::ClearLastOneHandItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(726002, 2233950) };  // VR: tested
+			return func(this);
+		}
+
+		// Grabs a reference as the activate key held does.
+		bool CreateMouseSpring(TESObjectREFR* a_ref, GrabbingType a_type, float a_distance, NiAVObject* a_object, const NiPoint3& a_point)
+		{
+			using func_t = decltype(&PlayerCharacter::CreateMouseSpring);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1094185, 2233048) };  // VR: tested
+			return func(this, a_ref, a_type, a_distance, a_object, a_point);
+		}
+
+		// Lets go of what CreateMouseSpring grabbed.
+		void DestroyMouseSprings()
+		{
+			using func_t = decltype(&PlayerCharacter::DestroyMouseSprings);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1098922, 2233050) };  // VR: tested
+			return func(this);
+		}
+
+		// False turns the radio off if it plays, and true on again if that did it (disabledRadio).
+		void EnableRadio(bool a_enable)
+		{
+			using func_t = decltype(&PlayerCharacter::EnableRadio);
+			static REL::Relocation<func_t> func{ REL::RelocationID(741937, 2233211) };  // VR: tested
+			return func(this, a_enable);
+		}
+
+		// The companion the player commands, or null.
+		[[nodiscard]] Actor* GetActorDoingPlayerCommand()
+		{
+			using func_t = decltype(&PlayerCharacter::GetActorDoingPlayerCommand);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1539559, 2233148) };  // VR: tested
+			return func(this);
+		}
+
+		// Carries out a queued move of the player to another cell, from the player's own update. False with none.
+		bool HandlePositionPlayerRequest()
+		{
+			using func_t = decltype(&PlayerCharacter::HandlePositionPlayerRequest);
+			static REL::Relocation<func_t> func{ REL::VariantID(146861, 2232905, 0xF03BD0) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool Is1stPersonBiped(const BSTSmartPointer<BipedAnim>& a_biped) const
+		{
+			using func_t = decltype(&PlayerCharacter::Is1stPersonBiped);
+			static REL::Relocation<func_t> func{ REL::RelocationID(200811, 2232948) };  // VR: tested
+			return func(this, a_biped);
+		}
+
 		// Sets the player's level, as the console's setlevel does for the player.
 		void RaiseLevelTo(std::uint32_t a_level)
 		{
@@ -590,6 +665,14 @@ namespace RE
 			using func_t = decltype(&PlayerCharacter::SelectPerk);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1397326, 2232926) };
 			return func(this, a_formID, a_rank);
+		}
+
+		// Has packages move the player instead of the controls, as Papyrus Game.SetPlayerAIDriven does.
+		void SetAIControlledPackage(bool a_enable)
+		{
+			using func_t = decltype(&PlayerCharacter::SetAIControlledPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1431972, 2233087) };  // VR: tested
+			return func(this, a_enable);
 		}
 
 		// Sets the game's difficulty, as the pause menu does when it closes (a_force false, a_updateHardcoreSettings true).
@@ -652,6 +735,23 @@ namespace RE
 			using func_t = decltype(&PlayerCharacter::ShowPipboyLight);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1304102, 2233203) };
 			return func(this, a_show, a_skipEffects);
+		}
+
+		// Stops a holotape; null stops currHolotape, which the Pip-Boy sets and PlayHolotape doesn't. Keeps currHolotape.
+		void StopHolotape(BGSNote* a_holotape)
+		{
+			using func_t = decltype(&PlayerCharacter::StopHolotape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1021305, 2233209) };  // VR: tested
+			return func(this, a_holotape);
+		}
+
+		// Rolls for a lock without the minigame, against the player's skill; a failure costs a bobby pin. Says on the HUD how it
+		// went or what is missing. True when the lock opened.
+		bool TryUnlockObject(TESObjectREFR* a_ref, bool a_tryToPick)
+		{
+			using func_t = decltype(&PlayerCharacter::TryUnlockObject);
+			static REL::Relocation<func_t> func{ REL::VariantID(1341574, 2233040, 0xF18920) };  // VR: tested
+			return func(this, a_ref, a_tryToPick);
 		}
 
 		void TogglePipBoyLight(bool a_unk)

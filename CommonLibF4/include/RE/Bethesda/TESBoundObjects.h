@@ -22,6 +22,15 @@ namespace RE
 	enum class CHUNK_ID;
 	enum class WEAPON_RUMBLE_PATTERN;
 
+	enum class WEAPON_RUMBLE_PATTERN : std::int32_t
+	{
+		kConstant = 0,
+		kPeriodicSquare = 1,
+		kPeriodicTriangle = 2,
+		kPeriodicSawtooth = 3,
+		kPatternCount = 4,
+	};
+
 	enum class WEAPONHITBEHAVIOR : std::int32_t
 	{
 		kNormal = 0,

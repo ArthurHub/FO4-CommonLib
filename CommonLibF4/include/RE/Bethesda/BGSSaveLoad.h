@@ -33,6 +33,22 @@ namespace RE
 		[[nodiscard]] bool IsCreated() const noexcept { return flags.all(Flags::kCreated); }
 		[[nodiscard]] bool IsDefault() const noexcept { return flags.all(Flags::kDefault); }
 
+		// The form ID. One that is neither of the base game nor created is looked up in the save's table.
+		[[nodiscard]] std::uint32_t GetNumericID() const
+		{
+			using func_t = decltype(&BGSNumericIDIndex::GetNumericID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(915982, 2228199) };  // VR: tested
+			return func(this);
+		}
+
+		// Puts an ID of another plugin into the save's table.
+		void SetNumericID(std::uint32_t a_formID)
+		{
+			using func_t = decltype(&BGSNumericIDIndex::SetNumericID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1527703, 2228200) };  // VR: tested
+			return func(this, a_formID);
+		}
+
 		// members
 		union
 		{

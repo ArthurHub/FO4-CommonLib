@@ -897,6 +897,56 @@ namespace RE
 	};
 	static_assert(sizeof(ExtraLight) == 0x30);
 
+	// An actor's own changes to its base's factions, and the faction its crimes count for.
+	class __declspec(novtable) ExtraFactionChanges :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraFactionChanges };
+		static constexpr auto VTABLE{ VTABLE::ExtraFactionChanges };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFactionChanges };
+
+		// members
+		bool                   removeCrimeFaction;  // 18
+		BSTArray<FACTION_RANK> factionChanges;      // 20
+		TESFaction*            crimeFaction;        // 38
+	};
+	static_assert(sizeof(ExtraFactionChanges) == 0x40);
+
+	struct RagDollBone
+	{
+	public:
+		// members
+		std::uint8_t boneID;   // 00
+		NiPoint3     bonePos;  // 04
+		NiPoint3     boneRot;  // 10
+	};
+	static_assert(sizeof(RagDollBone) == 0x1C);
+
+	struct RagDollData
+	{
+	public:
+		// members
+		std::uint8_t boneCount;  // 00
+		RagDollBone* boneArray;  // 08
+		NiPoint3     bip01Rot;   // 10
+	};
+	static_assert(sizeof(RagDollData) == 0x20);
+
+	// The pose a placed body has in its cell.
+	class __declspec(novtable) ExtraRagDollData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRagDollData };
+		static constexpr auto VTABLE{ VTABLE::ExtraRagDollData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRagdollData };
+
+		// members
+		RagDollData* ragDollData;  // 18
+	};
+	static_assert(sizeof(ExtraRagDollData) == 0x20);
+
 	class __declspec(novtable) ExtraLocation :
 		public BSExtraData  // 00
 	{
