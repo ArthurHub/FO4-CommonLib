@@ -8,6 +8,17 @@
 namespace F4SE
 {
 	/**
+	 * The save folder F4SE names (0.7.1+, flat: "Fallout4", "Fallout4 GOG", ...), else the game's default one. Older F4SE
+	 * and F4SEVR have no such member: their interface ends before it.
+	 */
+	std::string_view QueryInterface::GetSaveFolderName() const
+	{
+		const auto& proxy = GetProxy();
+		const char* name = !REL::Module::IsVR() && F4SEVersion() >= REL::Version(0, 7, 1, 0) && proxy.GetSaveFolderName ? proxy.GetSaveFolderName() : nullptr;
+		return name && name[0] ? std::string_view{ name } : (REL::Module::IsVR() ? "Fallout4VR"sv : "Fallout4"sv);
+	}
+
+	/**
 	 * Whether the running F4SE has AddTaskPermanent: flat F4SE 0.7.0 and later. Its interface version didn't change
 	 * with it, so the F4SE version is what tells; F4SE for 1.10.163 (0.6.23) and F4SEVR (0.6.21) lack it.
 	 */

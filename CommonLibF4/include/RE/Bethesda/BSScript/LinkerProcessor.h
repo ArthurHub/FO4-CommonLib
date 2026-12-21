@@ -31,11 +31,15 @@ namespace RE
 			virtual bool              Process(const BSFixedString& a_className) override;  // 03
 
 			// members
-			Internal::VirtualMachine*   virtualMachine;      // 08  //size 0x8
-			ErrorLogger*                errorLogger;         // 10  //size 0x8
-			ILoader*                    loader;              // 18  //size 0x8
-			std::uint64_t               unk20;               // 20
-			char*                       unk28;               // 28
+			Internal::VirtualMachine* virtualMachine;  // 08  //size 0x8
+			ErrorLogger*              errorLogger;     // 10  //size 0x8
+			ILoader*                  loader;          // 18  //size 0x8
+			std::uint64_t             unk20;           // 20
+			// RENAMED and RETYPED: was unk28, a char*. The flag is its low byte; pad29 to pad2C are the rest.
+			bool                        forceReload;         // 28 - IVirtualMachine::ReloadType sets it; Process passes it to LoadAndLinkClass
+			std::uint8_t                pad29;               // 29
+			std::uint16_t               pad2A;               // 2A
+			std::uint32_t               pad2C;               // 2C
 			BSScrapArray<BSFixedString> loadedParents;       // 30 //size 0x20
 			BSScrapArray<BSFixedString> objectsToTypecheck;  // 50 //size 0x20
 			BSScrapArray<BSFixedString> processQueue;        // 70 //size 0x20
