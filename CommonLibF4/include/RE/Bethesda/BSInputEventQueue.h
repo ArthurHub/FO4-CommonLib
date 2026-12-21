@@ -52,13 +52,14 @@ namespace RE
 		}
 
 		/**
-		 * Queues an absolute cursor position from the mouse.
+		 * Queues an absolute cursor position from the mouse. VR's function takes the event's device as a fifth argument;
+		 * flat's sets the mouse itself and never reads one, so the mouse is passed on every runtime.
 		 */
 		void AddCursorMoveEvent(std::int32_t a_deviceID, std::int32_t a_x, std::int32_t a_y)
 		{
-			using func_t = decltype(&BSInputEventQueue::AddCursorMoveEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(1132643, 2268426, 0x1BBA460) };  // VR: checked
-			return func(this, a_deviceID, a_x, a_y);
+			using func_t = void (*)(BSInputEventQueue*, std::int32_t, std::int32_t, std::int32_t, INPUT_DEVICE);
+			static REL::Relocation<func_t> func{ REL::VariantID(1132643, 2268426, 0x1BBA460) };  // VR: tested
+			return func(this, a_deviceID, a_x, a_y, INPUT_DEVICE::kMouse);
 		}
 
 		/**

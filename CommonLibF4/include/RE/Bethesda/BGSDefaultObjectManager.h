@@ -406,7 +406,11 @@ namespace RE
 
 		// Fallout 4 VR only, past the flat table: GetDefaultObjectIndex places them on VR, and nowhere else
 		kHelpManualVRViveWand = kTotal,
-		kTutorialSwimming
+		kTutorialSwimming,
+
+		// Fallout 4 1.10.984 and later only: GetDefaultObjectIndex places them there, and nowhere else
+		kInstalledContent,
+		kKeywordBypassDestroyedExplosionTest
 	};
 
 	enum class DEFAULT_OBJECT_TYPE
@@ -433,31 +437,37 @@ namespace RE
 	static_assert(sizeof(DEFAULT_OBJECT_DATA) == 0x20);
 
 	// The game's index of a default object, in GetDefaultObjectData and BGSDefaultObjectManager's arrays, or -1 for
-	// one this runtime lacks. The enum follows the flat table; Fallout 4 VR's has 396 entries: it inserts
-	// "Help Manual VR - Vive Wand" at 230, before "Keyword - Type Ammo", and adds "Tutorial - Swimming" at the end,
-	// so on VR every object from 230 on sits one index later.
+	// one this runtime lacks. The enum follows 1.10.163's table of 394. Fallout 4 VR's and 1.10.984's and later have
+	// 396 entries: each inserts one at 230, before "Keyword - Type Ammo" ("Help Manual VR - Vive Wand" on VR,
+	// "Installed Content" on 1.10.984 and later), and adds one at the end ("Tutorial - Swimming", "Keyword - Bypass
+	// Destroyed Explosion Test"), so there every object from 230 on sits one index later.
 	[[nodiscard]] inline std::int32_t GetDefaultObjectIndex(DEFAULT_OBJECT a_object) noexcept
 	{
-		constexpr std::int32_t VR_INSERTED = 230;
+		constexpr std::int32_t INSERTED = 230;
 		const auto             value = static_cast<std::int32_t>(std::to_underlying(a_object));
 		const auto             flatTotal = static_cast<std::int32_t>(std::to_underlying(DEFAULT_OBJECT::kTotal));
-		if (REL::Module::IsVR()) {
+		const bool             isVR = REL::Module::IsVR();
+		if (isVR || REL::Module::IsNG()) {
 			switch (a_object) {
 			case DEFAULT_OBJECT::kHelpManualVRViveWand:
-				return VR_INSERTED;
+				return isVR ? INSERTED : -1;
 			case DEFAULT_OBJECT::kTutorialSwimming:
-				return flatTotal + 1;
+				return isVR ? flatTotal + 1 : -1;
+			case DEFAULT_OBJECT::kInstalledContent:
+				return isVR ? -1 : INSERTED;
+			case DEFAULT_OBJECT::kKeywordBypassDestroyedExplosionTest:
+				return isVR ? -1 : flatTotal + 1;
 			default:
-				return value < 0 || value >= flatTotal ? -1 : (value >= VR_INSERTED ? value + 1 : value);
+				return value < 0 || value >= flatTotal ? -1 : (value >= INSERTED ? value + 1 : value);
 			}
 		}
 		return value < 0 || value >= flatTotal ? -1 : value;
 	}
 
-	// How many default objects this runtime has: 394, and 396 on Fallout 4 VR.
+	// How many default objects this runtime has: 394 on 1.10.163, 396 on 1.10.984 and later and on Fallout 4 VR.
 	[[nodiscard]] inline std::size_t GetDefaultObjectCount() noexcept
 	{
-		return std::to_underlying(DEFAULT_OBJECT::kTotal) + (REL::Module::IsVR() ? 2 : 0);
+		return std::to_underlying(DEFAULT_OBJECT::kTotal) + (REL::Module::IsVR() || REL::Module::IsNG() ? 2 : 0);
 	}
 
 	// The game's table of default objects, by GetDefaultObjectIndex.
@@ -491,15 +501,16 @@ namespace RE
 		}
 
 		// Which entries of objectArray are set, indexed by GetDefaultObjectIndex. objectArray starts at 20 on every
-		// runtime; this array follows it, so it sits at C70, and at C80 on VR's longer table.
+		// runtime; this array follows it, so it sits at C70 on 1.10.163, and at C80 on the longer tables of 1.10.984
+		// and later and of VR.
 		[[nodiscard]] bool* GetObjectInitArray() noexcept
 		{
-			return &REL::RelocateMember<bool>(this, 0xC70, 0xC80);
+			return &REL::RelocateMember<bool>(this, REL::Module::IsF4() ? 0xC70 : 0xC80);
 		}
 
 		[[nodiscard]] const bool* GetObjectInitArray() const noexcept
 		{
-			return &REL::RelocateMember<const bool>(this, 0xC70, 0xC80);
+			return &REL::RelocateMember<const bool>(this, REL::Module::IsF4() ? 0xC70 : 0xC80);
 		}
 
 		template <class T>
@@ -517,8 +528,8 @@ namespace RE
 		TESForm* objectArray[std::to_underlying(DEFAULT_OBJECT::kTotal) + 2];      // 020
 		bool     objectInitArray[std::to_underlying(DEFAULT_OBJECT::kTotal) + 2];  // C80
 #else
-		// A build that includes the flat game declares the flat layout: on VR, objectInitArray is at C80, so reach
-		// it through GetObjectInitArray.
+		// A build that includes the flat game declares 1.10.163's layout: on 1.10.984 and later and on VR,
+		// objectInitArray is at C80, so reach it through GetObjectInitArray.
 		TESForm* objectArray[std::to_underlying(DEFAULT_OBJECT::kTotal)];      // 020
 		bool     objectInitArray[std::to_underlying(DEFAULT_OBJECT::kTotal)];  // C70
 #endif

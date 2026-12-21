@@ -37,10 +37,13 @@ namespace RE
 		void ConstrainForPipboy();
 		void ConstrainForPipboyPA();
 
+		/**
+		 * Counts one more user of the cursor (registeredCursors) and tells the cursors where it is.
+		 */
 		void RegisterCursor()
 		{
 			using func_t = decltype(&MenuCursor::RegisterCursor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1318193, 2287475) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1318193, 2287485) };  // VR: tested
 			return func(this);
 		}
 
@@ -59,10 +62,13 @@ namespace RE
 			return func(this, a_x, a_y);
 		}
 
+		/**
+		 * Counts one user of the cursor fewer (registeredCursors); the last one hides it.
+		 */
 		void UnregisterCursor()
 		{
 			using func_t = decltype(&MenuCursor::UnregisterCursor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1225249, 2287486) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1225249, 2287486) };  // VR: tested
 			return func(this);
 		}
 

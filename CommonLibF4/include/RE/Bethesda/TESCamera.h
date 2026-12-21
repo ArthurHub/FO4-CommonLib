@@ -16,6 +16,7 @@
 namespace RE
 {
 	class BGSLoadFormBuffer;
+	class BGSScene;
 	class BGSSaveFormBuffer;
 	class hknpBSWorld;
 	class hknpShape;
@@ -158,6 +159,47 @@ namespace RE
 		bool                  ironSights;                    // 130
 	};
 	static_assert(sizeof(ThirdPersonState) == 0x138);
+
+	// The camera of a conversation: a third person camera that frames the scene's speaker and target. Its constructor
+	// (1.10.163 1282866, VR 0x829820) zeroes all but the defaults noted; the meaning of its members isn't known.
+	class __declspec(novtable) DialogueCameraState :
+		public ThirdPersonState  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DialogueCameraState };
+		static constexpr auto VTABLE{ VTABLE::DialogueCameraState };
+		static constexpr auto STATE{ CameraStates::kDialogue };
+
+		/**
+		 * Reads a_scene's last speaker and last target (BGSScene::GetLastSpeaker, GetLastTarget) and frames them.
+		 */
+		void UpdateActorsAndAction(BGSScene* a_scene)
+		{
+			using func_t = decltype(&DialogueCameraState::UpdateActorsAndAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(24497, 2214898) };  // VR: checked
+			return func(this, a_scene);
+		}
+
+		// members
+		std::uint64_t unk138;        // 138
+		std::uint64_t unk140;        // 140
+		std::uint64_t unk148;        // 148
+		std::byte     unk150[0x20];  // 150 - the constructor leaves it
+		std::uint64_t unk170[13];    // 170
+		std::uint32_t unk1D8;        // 1D8
+		std::uint64_t unk1E0;        // 1E0
+		std::uint32_t unk1E8;        // 1E8
+		std::uint32_t unk1EC;        // 1EC
+		std::uint32_t unk1F0;        // 1F0
+		float         unk1F4[9];     // 1F4 - three times the same three settings' values
+		bool          unk218;        // 218
+		bool          unk219;        // 219 - a setting's value
+		bool          unk21A;        // 21A
+		bool          unk21B;        // 21B
+		bool          unk21C;        // 21C - true
+		bool          unk21D;        // 21D
+	};
+	static_assert(sizeof(DialogueCameraState) == 0x220);
 
 	class __declspec(novtable) TESCamera
 	{

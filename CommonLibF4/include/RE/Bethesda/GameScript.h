@@ -476,7 +476,7 @@ namespace RE
 			BSTArray<BSTTuple<BSFixedString, std::size_t>> watchedStackRoots;   // 0A8
 			BSTimer                                        timer;               // 0C0
 		};
-		static_assert(sizeof(Profiler) == 0x100);
+		static_assert(sizeof(Profiler) == 0x100);  // 1.10.x's and VR's: 1.11.x's BSTimer, its last member, is 0x10 longer
 
 		class __declspec(novtable) SavePatcher :
 			public BSScript::ISavePatcherInterface  // 0

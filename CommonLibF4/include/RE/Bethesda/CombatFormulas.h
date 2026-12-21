@@ -73,6 +73,17 @@ namespace RE
 			return func(a_actor, a_weapon, a_equipIndex);
 		}
 
+		/**
+		 * The damage a shot of a_data with a_ammo does: a_condition is the weapon's health (0 to 1), a_rangeMult the
+		 * range's share. a_avOwner's actor values and perks count when it is an actor; nullptr leaves them out.
+		 */
+		[[nodiscard]] inline float CalcWeaponDamage(const TESForm* a_avOwner, const TESObjectWEAP::InstanceData* a_data, const TESAmmo* a_ammo, float a_condition, float a_rangeMult)
+		{
+			using func_t = decltype(&CombatFormulas::CalcWeaponDamage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(651643, 2209001) };  // VR: tested
+			return func(a_avOwner, a_data, a_ammo, a_condition, a_rangeMult);
+		}
+
 		// How many of the limbs an actor attacks with are crippled.
 		[[nodiscard]] inline std::int32_t GetNumCrippledAttackConditions(Actor& a_actor)
 		{

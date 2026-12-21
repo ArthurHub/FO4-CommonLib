@@ -720,11 +720,17 @@ namespace RE
 			return func(a_refr);
 		}
 
-		static void Show(TESObjectREFR* a_refr)
+		/**
+		 * Opens this terminal's menu for a_refr, the terminal's reference, or for none (nullptr), as PipboyManager does.
+		 *
+		 * CHANGED: was static, Show(a_refr), which passed the reference as the terminal. Call it on the reference's base
+		 * form: terminal->Show(ref).
+		 */
+		void Show(TESObjectREFR* a_refr)
 		{
 			using func_t = decltype(&BGSTerminal::Show);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1069012, 2197776) };
-			return func(a_refr);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1069012, 2197776) };  // VR: tested
+			return func(this, a_refr);
 		}
 
 		// members

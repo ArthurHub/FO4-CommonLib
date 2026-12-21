@@ -738,7 +738,24 @@ namespace RE
 				return singleton.get();
 			}
 
-			// members
+			/**
+			 * A member on the running game, as GetMember(&State::taaState). 1.10.984 and later have taaState,
+			 * taaDisableCounter and trijuiceState 4 bytes further on (AC, B0, B4), so those read directly are 1.10.163's
+			 * and VR's only; the members around them don't move.
+			 */
+			template <class T>
+			[[nodiscard]] T& GetMember(T State::*a_member) noexcept
+			{
+				return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+			}
+
+			template <class T>
+			[[nodiscard]] const T& GetMember(T State::*a_member) const noexcept
+			{
+				return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+			}
+
+			// members, at 1.10.163's and VR's offsets
 			std::uint32_t                                 currentFrame;                      // 000
 			float                                         offsetX;                           // 004
 			float                                         offsetY;                           // 008
@@ -783,6 +800,13 @@ namespace RE
 			CameraStateData                               cameraState;                       // 160
 			bool                                          commitTexturesOnCreation;          // 3B0
 			bool                                          immediateTextureLoads;             // 3B1
+
+		private:
+			[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+			{
+				const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+				return offset + (REL::Module::IsNG() && offset >= 0xA8 && offset < 0xB4 ? 4 : 0);
+			}
 		};
 		static_assert(sizeof(State) == 0x3C0);
 

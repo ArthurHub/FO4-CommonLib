@@ -70,7 +70,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::MessageBoxData };
 		static constexpr auto VTABLE{ VTABLE::MessageBoxData };
 
-		// members
+		/**
+		 * The button the cancel key presses, -1 for none. Only 1.11.x has one: at 68, after the members below, which
+		 * makes the box 0x70 long there. The other runtimes give -1.
+		 */
+		[[nodiscard]] std::int32_t GetCancelButtonIndex() const noexcept
+		{
+			return REL::Module::IsAE() ? REL::RelocateMember<const std::int32_t>(this, 0x68) : -1;
+		}
+
+		// members, at 1.10.x's and VR's offsets
 		BSStringT<char>                                headerText;      // 18
 		BSStringT<char>                                bodyText;        // 28
 		BSTArray<BSStringT<char>>                      buttonText;      // 38
@@ -80,7 +89,7 @@ namespace RE
 		bool                                           modal;           // 64
 		bool                                           ensureUnique;    // 65
 	};
-	static_assert(sizeof(MessageBoxData) == 0x68);
+	static_assert(sizeof(MessageBoxData) == 0x68);  // 1.10.x's and VR's; 1.11.x's is 0x70
 
 	class MessageMenuManager :
 		public BSTSingletonSDM<MessageMenuManager>  // 00
@@ -92,6 +101,10 @@ namespace RE
 			return *singleton;
 		}
 
+		/**
+		 * Shows a message box with up to four buttons. a_cancelButtonIndex is 1.11.x's: the button the cancel key
+		 * presses, -1 for none; the other runtimes' function has no such argument and never reads it.
+		 */
 		void Create(
 			const char*          a_headerText,
 			const char*          a_bodyText,
@@ -101,11 +114,12 @@ namespace RE
 			const char*          a_button2Text = nullptr,
 			const char*          a_button3Text = nullptr,
 			const char*          a_button4Text = nullptr,
-			bool                 a_ensureUnique = false)
+			bool                 a_ensureUnique = false,
+			std::int32_t         a_cancelButtonIndex = -1)
 		{
 			using func_t = decltype(&MessageMenuManager::Create);
-			static REL::Relocation<func_t> func{ REL::RelocationID(89563, 2249456) };
-			return func(this, a_headerText, a_bodyText, a_callback, a_warningContext, a_button1Text, a_button2Text, a_button3Text, a_button4Text, a_ensureUnique);
+			static REL::Relocation<func_t> func{ REL::RelocationID(89563, 2249456) };  // VR: tested
+			return func(this, a_headerText, a_bodyText, a_callback, a_warningContext, a_button1Text, a_button2Text, a_button3Text, a_button4Text, a_ensureUnique, a_cancelButtonIndex);
 		}
 
 		/**
