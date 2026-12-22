@@ -1498,15 +1498,16 @@ namespace RE
 		};
 		static_assert(sizeof(Conditional) == 0x8);
 
+		// CHANGED: healthMult starts at 1.0, the engine's default (full health), not 100.
 		ContainerItemExtra() :
 			ownerForm(nullptr),
 			conditional(),
-			healthMult(100.0f)
+			healthMult(1.0f)
 		{}
 		ContainerItemExtra(TESForm* a_owner) :
 			ownerForm(a_owner),
 			conditional(),
-			healthMult(100.0f)
+			healthMult(1.0f)
 		{}
 
 		F4_HEAP_REDEFINE_NEW(ContainerItemExtra);
@@ -1514,7 +1515,7 @@ namespace RE
 		// members
 		TESForm*    ownerForm;    // 00
 		Conditional conditional;  // 08
-		float       healthMult;   // 10
+		float       healthMult;   // 10 - the item's health, 1.0 for full (no ExtraHealth); AdjustHealthPercent keeps it in [0, 2]
 	};
 	static_assert(sizeof(ContainerItemExtra) == 0x18);
 
