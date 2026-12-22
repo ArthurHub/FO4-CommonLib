@@ -261,7 +261,7 @@ namespace RE
 			return func(this);
 		}
 
-		static constexpr REL::RelocationID ParseFontConfigID{ 272576, 2287431 };  // VR: checked
+		static constexpr REL::RelocationID ParseFontConfigID{ 272576, 2287431 };  // VR: tested
 
 		/**
 		 * Makes textManager, the text drawn outside movies, from a_movieDef's fonts with the default text format, unless

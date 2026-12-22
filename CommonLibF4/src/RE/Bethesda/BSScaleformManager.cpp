@@ -38,7 +38,7 @@ namespace RE
 		ScaleModeType a_scaleMode,
 		float         a_backgroundAlpha)
 	{
-		if (REL::Relocation<SettingT<INISettingCollection>*> fileUncacheOnMenuOpen{ REL::VariantID(454316, 2667999, 0x38C3548) };  // VR: checked
+		if (REL::Relocation<SettingT<INISettingCollection>*> fileUncacheOnMenuOpen{ REL::VariantID(454316, 2667999, 0x38C3548) };  // VR: tested
 			fileUncacheOnMenuOpen->GetBinary()) {
 			BSSystemFileStreamer::UncacheAll(true);
 		}

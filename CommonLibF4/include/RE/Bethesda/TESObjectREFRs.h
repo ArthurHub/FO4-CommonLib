@@ -1348,7 +1348,7 @@ namespace RE
 		void InitHavokForCollisionObject()
 		{
 			using func_t = decltype(&TESObjectREFR::InitHavokForCollisionObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(471391, 2201067, 0x3EEE60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(471391, 2201067, 0x3EEE60) };  // VR: tested
 			return func(this);
 		}
 
@@ -1808,7 +1808,7 @@ namespace RE
 		[[nodiscard]] bool GetDismembered(BGSBodyPartDefs::LIMB_ENUM a_limb) const
 		{
 			using func_t = decltype(&TESObjectREFR::GetDismembered);
-			static REL::Relocation<func_t> func{ REL::RelocationID(957917, 2201105) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(957917, 2201105) };  // VR: tested
 			return func(this, a_limb);
 		}
 
@@ -1819,7 +1819,7 @@ namespace RE
 		void SetLimbRemoved(BGSBodyPartDefs::LIMB_ENUM a_limb, bool a_removed)
 		{
 			using func_t = decltype(&TESObjectREFR::SetLimbRemoved);
-			static REL::Relocation<func_t> func{ REL::RelocationID(785412, 2201104) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(785412, 2201104) };  // VR: tested
 			return func(this, a_limb, a_removed);
 		}
 
@@ -2424,7 +2424,7 @@ namespace RE
 		void AddQuestAlias(TESQuest* a_quest, BGSRefAlias* a_alias, BSTArray<TESPackage*>* a_packages)
 		{
 			using func_t = decltype(&TESObjectREFR::AddQuestAlias);
-			static REL::Relocation<func_t> func{ REL::RelocationID(982718, 2200876) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(982718, 2200876) };  // VR: tested
 			return func(this, a_quest, a_alias, a_packages);
 		}
 
@@ -2784,7 +2784,7 @@ namespace RE
 		[[nodiscard]] Actor* GetActorOwner()
 		{
 			using func_t = decltype(&Explosion::GetActorOwner);
-			static REL::Relocation<func_t> func{ REL::RelocationID(551996, 2236659) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(551996, 2236659) };  // VR: tested
 			return func(this);
 		}
 
@@ -2792,7 +2792,7 @@ namespace RE
 		[[nodiscard]] float GetDamage()
 		{
 			using func_t = decltype(&Explosion::GetDamage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1270292, 2236658) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1270292, 2236658) };  // VR: tested
 			return func(this);
 		}
 
@@ -2800,7 +2800,7 @@ namespace RE
 		void ProcessTargets()
 		{
 			using func_t = decltype(&Explosion::ProcessTargets);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1146379, 2236664) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1146379, 2236664) };  // VR: tested
 			return func(this);
 		}
 

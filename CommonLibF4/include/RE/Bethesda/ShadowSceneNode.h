@@ -51,7 +51,7 @@ namespace RE
 		void SetPortalGraph(BSPortalGraph* a_graph)
 		{
 			using func_t = decltype(&ShadowSceneNode::SetPortalGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(152805, 2317496) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(152805, 2317496) };  // VR: tested
 			return func(this, a_graph);
 		}
 

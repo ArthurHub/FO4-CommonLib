@@ -118,7 +118,7 @@ namespace RE
 		void BeforeWholePhysicsUpdate(void* a_buffer)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::BeforeWholePhysicsUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1348502, 2256836) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1348502, 2256836) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -129,7 +129,7 @@ namespace RE
 		void AfterWholePhysicsUpdate(void* a_buffer, DeferredMove* a_move)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::AfterWholePhysicsUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1414229, 2256837) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1414229, 2256837) };  // VR: tested
 			return func(this, a_buffer, a_move);
 		}
 
@@ -140,7 +140,7 @@ namespace RE
 		void InterpPose(std::uint16_t a_bones, DeferredMove* a_move)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::InterpPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1273937, 2256850) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1273937, 2256850) };  // VR: tested
 			return func(this, a_bones, a_move);
 		}
 
@@ -150,7 +150,7 @@ namespace RE
 		void UseContextEventQueue(hkbContext& a_context, BSScrapArray<BSTTuple<BSFixedString, BSFixedString>>* a_events)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::UseContextEventQueue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(777324, 2256852) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(777324, 2256852) };  // VR: tested
 			return func(this, a_context, a_events);
 		}
 
@@ -160,7 +160,7 @@ namespace RE
 		void UpdateImpl(BSAnimationUpdateData& a_data)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::UpdateImpl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(800317, 2256858) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(800317, 2256858) };  // VR: tested
 			return func(this, a_data);
 		}
 

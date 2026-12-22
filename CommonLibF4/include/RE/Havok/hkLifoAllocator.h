@@ -63,7 +63,7 @@ namespace RE
 		void* AllocateFromNewSlab(std::int32_t a_numBytes)
 		{
 			using func_t = decltype(&hkLifoAllocator::AllocateFromNewSlab);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1110224, 2256194) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1110224, 2256194) };  // VR: tested
 			return func(this, a_numBytes);
 		}
 
@@ -73,7 +73,7 @@ namespace RE
 		void SlowBlockFree(void* a_ptr, std::int32_t a_numBytes)
 		{
 			using func_t = decltype(&hkLifoAllocator::SlowBlockFree);
-			static REL::Relocation<func_t> func{ REL::RelocationID(816831, 2256196) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(816831, 2256196) };  // VR: tested
 			return func(this, a_ptr, a_numBytes);
 		}
 

@@ -471,7 +471,7 @@ namespace RE
 		void SetMenuCanBeVisible(bool a_canBeVisible)
 		{
 			using func_t = decltype(&IMenu::SetMenuCanBeVisible);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1507913, 2287390) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1507913, 2287390) };  // VR: tested
 			return func(this, a_canBeVisible);
 		}
 
@@ -1092,7 +1092,7 @@ namespace RE
 		static void SetGameColors(const GameColorData& a_colors)
 		{
 			using func_t = decltype(&BSGFxShaderFXTarget::SetGameColors);
-			static REL::Relocation<func_t> func{ REL::RelocationID(64326, 2287032) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(64326, 2287032) };  // VR: tested
 			return func(a_colors);
 		}
 
@@ -1489,21 +1489,21 @@ namespace RE
 		void End3D()
 		{
 			using func_t = decltype(&Inventory3DManager::End3D);
-			static REL::Relocation<func_t> func{ REL::VariantID(1512675, 2249086, 0x1307050) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1512675, 2249086, 0x1307050) };  // VR: tested
 			return func(this);
 		}
 
 		void SetModelScale(float a_scale)
 		{
 			using func_t = decltype(&Inventory3DManager::SetModelScale);
-			static REL::Relocation<func_t> func{ REL::VariantID(1319701, 2249097, 0x1307FF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1319701, 2249097, 0x1307FF0) };  // VR: tested
 			return func(this, a_scale);
 		}
 
 		void SetModelScreenPosition(const NiPoint3& a_position, bool a_screenCoords)
 		{
 			using func_t = decltype(&Inventory3DManager::SetModelScreenPosition);
-			static REL::Relocation<func_t> func{ REL::VariantID(2967, 2249096, 0x1307FC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(2967, 2249096, 0x1307FC0) };  // VR: tested
 			return func(this, a_position, a_screenCoords);
 		}
 
@@ -3575,7 +3575,7 @@ namespace RE
 		void OnExitingFade()
 		{
 			using func_t = decltype(&ScopeMenu::OnExitingFade);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1112032, 2224475) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112032, 2224475) };  // VR: tested
 			return func(this);
 		}
 

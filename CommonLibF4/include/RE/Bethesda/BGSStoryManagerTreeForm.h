@@ -515,7 +515,7 @@ namespace RE
 		void ClearAliasFromRef(BGSRefAlias& a_alias, TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&TESQuest::ClearAliasFromRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(97125, 2207843) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(97125, 2207843) };  // VR: tested
 			return func(this, a_alias, a_ref);
 		}
 
@@ -542,7 +542,7 @@ namespace RE
 		static void LoadAllChildDataForAllQuests()
 		{
 			using func_t = decltype(&TESQuest::LoadAllChildDataForAllQuests);
-			static REL::Relocation<func_t> func{ LoadAllChildDataForAllQuestsID };  // VR: checked
+			static REL::Relocation<func_t> func{ LoadAllChildDataForAllQuestsID };  // VR: tested
 			return func();
 		}
 
@@ -554,7 +554,7 @@ namespace RE
 		void AddAliasToRef(BGSRefAlias& a_alias, TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&TESQuest::AddAliasToRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(414927, 2207844) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(414927, 2207844) };  // VR: tested
 			return func(this, a_alias, a_ref);
 		}
 
@@ -565,7 +565,7 @@ namespace RE
 		void StoreRefHandleInAlias(std::uint32_t a_aliasID, const BSPointerHandle<TESObjectREFR>& a_ref)
 		{
 			using func_t = decltype(&TESQuest::StoreRefHandleInAlias);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1073700, 2207790) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1073700, 2207790) };  // VR: tested
 			return func(this, a_aliasID, a_ref);
 		}
 
@@ -576,7 +576,7 @@ namespace RE
 		void SwapAliasedRefsAt(std::uint32_t a_aliasIndex, const BSPointerHandle<TESObjectREFR>& a_old, const BSPointerHandle<TESObjectREFR>& a_new)
 		{
 			using func_t = decltype(&TESQuest::SwapAliasedRefsAt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(126031, 2208039) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(126031, 2208039) };  // VR: tested
 			return func(this, a_aliasIndex, a_old, a_new);
 		}
 
@@ -586,7 +586,7 @@ namespace RE
 		void SwapAliasedRefs(BGSRefAlias& a_alias, const BSPointerHandle<TESObjectREFR>& a_old, const BSPointerHandle<TESObjectREFR>& a_new)
 		{
 			using func_t = decltype(&TESQuest::SwapAliasedRefs);
-			static REL::Relocation<func_t> func{ REL::VariantID(1220863, 2207809, 0x5C79C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1220863, 2207809, 0x5C79C0) };  // VR: tested
 			return func(this, a_alias, a_old, a_new);
 		}
 
@@ -618,7 +618,7 @@ namespace RE
 		void SetCurrentJournalText(std::uint16_t a_stage, std::uint8_t a_item)
 		{
 			using func_t = decltype(&TESQuest::SetCurrentJournalText);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1563363, 2207822) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1563363, 2207822) };  // VR: tested
 			return func(this, a_stage, a_item);
 		}
 

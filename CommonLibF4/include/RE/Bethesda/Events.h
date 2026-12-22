@@ -774,7 +774,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESEquipEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESEquipEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1251703, 2201838) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1251703, 2201838) };  // VR: tested
 			return func();
 		}
 
@@ -1047,7 +1047,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESHitEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESHitEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1411899, 2201886) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1411899, 2201886) };  // VR: tested
 			return func();
 		}
 
@@ -1068,7 +1068,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESMagicEffectApplyEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESMagicEffectApplyEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(1327824, 2201851, 0x42B790) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1327824, 2201851, 0x42B790) };  // VR: tested
 			return func();
 		}
 
@@ -1085,7 +1085,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESObjectLoadedEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESObjectLoadedEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(609604, 2201853, 0x42B8D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(609604, 2201853, 0x42B8D0) };  // VR: tested
 			return func();
 		}
 
@@ -1401,7 +1401,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&PerkAdded::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(870532, 2206609) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(870532, 2206609) };  // VR: tested
 			return func();
 		}
 	}
@@ -1803,7 +1803,7 @@ namespace RE
 	public:
 		[[nodiscard]] static TESInitScriptEventSource* GetSingleton()
 		{
-			static REL::Relocation<TESInitScriptEventSource*> singleton{ REL::VariantID(444105, 2691330, 0x5A398F0, 4798623) };  // VR: checked
+			static REL::Relocation<TESInitScriptEventSource*> singleton{ REL::VariantID(444105, 2691330, 0x5A398F0, 4798623) };  // VR: tested
 			return singleton.get();
 		}
 	};

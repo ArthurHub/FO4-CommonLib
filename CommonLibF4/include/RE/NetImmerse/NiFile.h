@@ -33,7 +33,7 @@ namespace RE
 		std::size_t DiskRead(void* a_buffer, std::size_t a_bytes)
 		{
 			using func_t = decltype(&NiFile::DiskRead);
-			static REL::Relocation<func_t> func{ REL::RelocationID(274551, 2268565) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(274551, 2268565) };  // VR: tested
 			return func(this, a_buffer, a_bytes);
 		}
 

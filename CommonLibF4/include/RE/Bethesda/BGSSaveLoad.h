@@ -28,16 +28,16 @@ namespace RE
 	public:
 		[[nodiscard]] static BGSSaveLoadGame* GetSingleton()
 		{
-			static REL::Relocation<BGSSaveLoadGame**> singleton{ REL::RelocationID(177947, 2697789) };  // VR: checked
+			static REL::Relocation<BGSSaveLoadGame**> singleton{ REL::RelocationID(177947, 2697789) };  // VR: tested
 			return *singleton;
 		}
 
-		static constexpr REL::RelocationID ConstructorID{ 337678, 2227883 };                // VR: checked
-		static constexpr REL::VariantID    DestructorID{ 230846, 2227884, 0xD25420 };       // VR: checked
-		static constexpr REL::RelocationID SaveGameID{ 1037908, 2227919 };                  // VR: checked - (this, ?, bool): f4se's save hook
-		static constexpr REL::VariantID    LoadGameID{ 1328347, 2227920, 0xD28280 };        // VR: checked - f4se's load hook
-		static constexpr REL::VariantID    SavePluginListID{ 1363393, 2227921, 0xD28E70 };  // VR: checked
-		static constexpr REL::VariantID    LoadPluginListID{ 1522958, 2227922, 0xD28F30 };  // VR: checked
+		static constexpr REL::RelocationID ConstructorID{ 337678, 2227883 };                // VR: tested
+		static constexpr REL::VariantID    DestructorID{ 230846, 2227884, 0xD25420 };       // VR: tested
+		static constexpr REL::RelocationID SaveGameID{ 1037908, 2227919 };                  // VR: tested - (this, ?, bool): f4se's save hook
+		static constexpr REL::VariantID    LoadGameID{ 1328347, 2227920, 0xD28280 };        // VR: tested - f4se's load hook
+		static constexpr REL::VariantID    SavePluginListID{ 1363393, 2227921, 0xD28E70 };  // VR: tested
+		static constexpr REL::VariantID    LoadPluginListID{ 1522958, 2227922, 0xD28F30 };  // VR: tested
 
 		/**
 		 * Forgets the changes recorded for the form a_formID, so the next save doesn't carry them.
@@ -45,7 +45,7 @@ namespace RE
 		void ClearChanges(std::uint32_t a_formID)
 		{
 			using func_t = decltype(&BGSSaveLoadGame::ClearChanges);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1364817, 2227903) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1364817, 2227903) };  // VR: tested
 			return func(this, a_formID);
 		}
 
@@ -55,7 +55,7 @@ namespace RE
 		void RemoveChanges(TESForm* a_form)
 		{
 			using func_t = decltype(&BGSSaveLoadGame::RemoveChanges);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1112868, 2227902) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112868, 2227902) };  // VR: tested
 			return func(this, a_form);
 		}
 	};
@@ -67,7 +67,7 @@ namespace RE
 	class BGSSaveLoadFormIDMap
 	{
 	public:
-		static constexpr REL::VariantID LoadID{ 220073, 2227880, 0xD24DA0 };         // VR: checked
+		static constexpr REL::VariantID LoadID{ 220073, 2227880, 0xD24DA0 };         // VR: tested
 		static constexpr REL::VariantID DestructorID{ 1038153, 2227937, 0xD2BC10 };  // VR: checked
 
 		/**
@@ -77,7 +77,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t AddFormID(std::uint32_t a_formID)
 		{
 			using func_t = decltype(&BGSSaveLoadFormIDMap::AddFormID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1404634, 2227877) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1404634, 2227877) };  // VR: tested
 			return func(this, a_formID);
 		}
 
@@ -87,7 +87,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetFormID(std::uint32_t a_formID)
 		{
 			using func_t = decltype(&BGSSaveLoadFormIDMap::GetFormID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(593231, 2227878) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(593231, 2227878) };  // VR: tested
 			return func(this, a_formID);
 		}
 	};
@@ -96,7 +96,7 @@ namespace RE
 	class BGSSaveLoadStatsMap
 	{
 	public:
-		static constexpr REL::RelocationID BuildStatsMapID{ 830509, 2228213 };  // VR: checked
+		static constexpr REL::RelocationID BuildStatsMapID{ 830509, 2228213 };  // VR: tested
 	};
 
 	// What the game reads from a save's file name (the player, the save's number, the playtime), not from the file.

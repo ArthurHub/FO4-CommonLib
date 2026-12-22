@@ -2095,7 +2095,7 @@ namespace RE
 		void SetCount(std::int16_t a_count)
 		{
 			using func_t = decltype(&ExtraDataList::SetCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1460465, 2190125) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1460465, 2190125) };  // VR: tested
 			return func(this, a_count);
 		}
 
@@ -2116,7 +2116,7 @@ namespace RE
 		void SetPersistentCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&ExtraDataList::SetPersistentCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(335243, 2190147) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(335243, 2190147) };  // VR: tested
 			return func(this, a_cell);
 		}
 
@@ -3939,7 +3939,7 @@ namespace RE
 		ExtraDataList* ctor()
 		{
 			using func_t = decltype(&ExtraDataList::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1329859, 2190088) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1329859, 2190088) };  // VR: tested
 			return func(this);
 		}
 	};

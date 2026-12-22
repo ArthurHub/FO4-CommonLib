@@ -118,7 +118,7 @@ namespace RE
 		void ApplyToRef(const BSPointerHandle<TESObjectREFR>& a_ref, bool a_flag)
 		{
 			using func_t = decltype(&BGSRefAlias::ApplyToRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1380083, 2206685) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1380083, 2206685) };  // VR: tested
 			return func(this, a_ref, a_flag);
 		}
 

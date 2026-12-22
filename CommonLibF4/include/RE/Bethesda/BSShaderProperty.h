@@ -131,18 +131,18 @@ namespace RE
 			{
 				if FALLOUT_REL_CONSTEXPR (!REL::Module::IsVR()) {
 					using flat_t = BSRenderPass* (*)(RenderPassArray*, BSShader*, BSShaderProperty*, BSGeometry*, std::uint32_t, std::uint8_t, BSLight*, BSLight*, BSLight*, BSLight*);
-					static REL::Relocation<flat_t> flat{ REL::RelocationID(563779, 2316273) };
+					static REL::Relocation<flat_t> flat{ REL::RelocationID(563779, 2316273) };  // VR: broken (flat's arguments: VR builds call 0x278E4F0 above)
 					return flat(this, a_shader, a_property, a_geometry, a_technique, a_numLights, a_light0, a_light1, a_light2, a_light3);
 				}
 				using func_t = BSRenderPass* (*)(RenderPassArray*, BSShader*, BSShaderProperty*, std::uint32_t, std::uint8_t, BSGeometry*, std::uint8_t, BSLight*, BSLight*, BSLight*, BSLight*);
-				static REL::Relocation<func_t> func{ REL::VariantID(563779, 2316273, 0x278E4F0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(563779, 2316273, 0x278E4F0) };  // VR: tested
 				return func(this, a_shader, a_property, a_technique, a_group, a_geometry, a_numLights, a_light0, a_light1, a_light2, a_light3);
 			}
 #else
 			BSRenderPass* Add(BSShader* a_shader, BSShaderProperty* a_property, BSGeometry* a_geometry, std::uint32_t a_technique, std::uint8_t a_numLights, BSLight* a_light0, BSLight* a_light1, BSLight* a_light2, BSLight* a_light3)
 			{
 				using func_t = decltype(&RenderPassArray::Add);
-				static REL::Relocation<func_t> func{ REL::RelocationID(563779, 2316273) };
+				static REL::Relocation<func_t> func{ REL::RelocationID(563779, 2316273) };  // VR: broken (flat's arguments: VR builds call 0x278E4F0 above)
 				return func(this, a_shader, a_property, a_geometry, a_technique, a_numLights, a_light0, a_light1, a_light2, a_light3);
 			}
 #endif
@@ -157,18 +157,18 @@ namespace RE
 			{
 				if FALLOUT_REL_CONSTEXPR (!REL::Module::IsVR()) {
 					using flat_t = BSRenderPass* (*)(RenderPassArray*, BSRenderPass*, BSShader*, BSShaderProperty*, BSGeometry*, std::uint32_t);
-					static REL::Relocation<flat_t> flat{ REL::RelocationID(111126, 2316274) };
+					static REL::Relocation<flat_t> flat{ REL::RelocationID(111126, 2316274) };  // VR: broken (flat's arguments: VR builds call 0x278E610 above)
 					return flat(this, a_pass, a_shader, a_property, a_geometry, a_technique);
 				}
 				using func_t = BSRenderPass* (*)(RenderPassArray*, BSRenderPass*, BSShaderProperty*, BSShader*, std::uint32_t, std::uint8_t, BSGeometry*);
-				static REL::Relocation<func_t> func{ REL::VariantID(111126, 2316274, 0x278E610) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(111126, 2316274, 0x278E610) };  // VR: tested
 				return func(this, a_pass, a_property, a_shader, a_technique, a_group, a_geometry);
 			}
 #else
 			BSRenderPass* Replace(BSRenderPass* a_pass, BSShader* a_shader, BSShaderProperty* a_property, BSGeometry* a_geometry, std::uint32_t a_technique)
 			{
 				using func_t = decltype(&RenderPassArray::Replace);
-				static REL::Relocation<func_t> func{ REL::RelocationID(111126, 2316274) };
+				static REL::Relocation<func_t> func{ REL::RelocationID(111126, 2316274) };  // VR: broken (flat's arguments: VR builds call 0x278E610 above)
 				return func(this, a_pass, a_shader, a_property, a_geometry, a_technique);
 			}
 #endif
@@ -179,7 +179,7 @@ namespace RE
 			void Clear()
 			{
 				using func_t = decltype(&RenderPassArray::Clear);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1016072, 2316270) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1016072, 2316270) };  // VR: tested
 				return func(this);
 			}
 
@@ -454,7 +454,7 @@ namespace RE
 		void MakeValidForRendering(BSGeometry* a_geometry)
 		{
 			using func_t = decltype(&BSLightingShaderProperty::MakeValidForRendering);
-			static REL::Relocation<func_t> func{ REL::RelocationID(226872, 2316421) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(226872, 2316421) };  // VR: tested
 			return func(this, a_geometry);
 		}
 
@@ -562,7 +562,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t DetermineTechniqueID(BSGeometry* a_geometry, NiAlphaProperty* a_alpha)
 		{
 			using func_t = decltype(&BSEffectShaderProperty::DetermineTechniqueID);
-			static REL::Relocation<func_t> func{ REL::VariantID(1431082, 2316393, 0x279F360) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1431082, 2316393, 0x279F360) };  // VR: tested
 			return func(this, a_geometry, a_alpha);
 		}
 

@@ -403,14 +403,14 @@ namespace RE
 		static void RestoreReferenceCollisionGroup(TESObjectREFR& a_ref, std::uint32_t a_group)
 		{
 			using func_t = decltype(&PlayerCamera::RestoreReferenceCollisionGroup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(946472, 2248416) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(946472, 2248416) };  // VR: tested
 			return func(a_ref, a_group);
 		}
 
 		void SetCameraOverride(bool a_override)
 		{
 			using func_t = decltype(&PlayerCamera::SetCameraOverride);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1418633, 2248407) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1418633, 2248407) };  // VR: tested
 			return func(this, a_override);
 		}
 
@@ -435,7 +435,7 @@ namespace RE
 		static std::uint32_t SetReferenceCollisionGroupToCamera(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&PlayerCamera::SetReferenceCollisionGroupToCamera);
-			static REL::Relocation<func_t> func{ REL::RelocationID(601180, 2248415) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(601180, 2248415) };  // VR: tested
 			return func(a_ref);
 		}
 
@@ -587,7 +587,7 @@ namespace RE
 		void UpdateTargetLooking()
 		{
 			using func_t = decltype(&PlayerCamera::UpdateTargetLooking);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1087085, 2248405) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1087085, 2248405) };  // VR: tested
 			return func(this);
 		}
 

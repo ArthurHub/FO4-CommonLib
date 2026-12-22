@@ -58,7 +58,7 @@ namespace RE
 		void SetCursorPos(std::int32_t a_x, std::int32_t a_y)
 		{
 			using func_t = decltype(&MenuCursor::SetCursorPos);
-			static REL::Relocation<func_t> func{ REL::RelocationID(865628, 2287488) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(865628, 2287488) };  // VR: tested
 			return func(this, a_x, a_y);
 		}
 

@@ -943,7 +943,7 @@ namespace RE
 		[[nodiscard]] static ENUM_FORM_ID GetFormTypeFromString(const char* a_formTypeString)
 		{
 			using func_t = decltype(&TESForm::GetFormTypeFromString);
-			static REL::Relocation<func_t> func{ REL::VariantID(565203, 2193108, 0x15A470) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(565203, 2193108, 0x15A470) };  // VR: tested
 			return func(a_formTypeString);
 		}
 
@@ -1070,7 +1070,7 @@ namespace RE
 		void CopyAllComponents(TESForm* a_source)
 		{
 			using func_t = decltype(&TESForm::CopyAllComponents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1011340, 2193143) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1011340, 2193143) };  // VR: tested
 			return func(this, a_source);
 		}
 
@@ -1092,7 +1092,7 @@ namespace RE
 		void RemoveFromDataStructures()
 		{
 			using func_t = decltype(&TESForm::RemoveFromDataStructures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1256105, 2193111) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1256105, 2193111) };  // VR: tested
 			return func(this);
 		}
 
@@ -1103,7 +1103,7 @@ namespace RE
 		void SetFile(TESFile* a_file)
 		{
 			using func_t = decltype(&TESForm::SetFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(140014, 2193106) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(140014, 2193106) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -2187,7 +2187,7 @@ namespace RE
 		void AttachReference3D(TESObjectREFR* a_ref, bool a_unk1, bool a_unk2)
 		{
 			using func_t = decltype(&TESObjectCELL::AttachReference3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(125567, 2200620) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(125567, 2200620) };  // VR: tested
 			return func(this, a_ref, a_unk1, a_unk2);
 		}
 
@@ -2430,7 +2430,7 @@ namespace RE
 		void AttachToWorld(NiNode* a_root)
 		{
 			using func_t = decltype(&TESObjectCELL::AttachToWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1105920, 2200231) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1105920, 2200231) };  // VR: tested
 			return func(this, a_root);
 		}
 
@@ -2440,7 +2440,7 @@ namespace RE
 		void CreateCellData()
 		{
 			using func_t = decltype(&TESObjectCELL::CreateCellData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(917757, 2200190) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(917757, 2200190) };  // VR: tested
 			return func(this);
 		}
 
@@ -2450,7 +2450,7 @@ namespace RE
 		void DecCriticalQueuedRefCount()
 		{
 			using func_t = decltype(&TESObjectCELL::DecCriticalQueuedRefCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(174569, 2200422) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(174569, 2200422) };  // VR: tested
 			return func(this);
 		}
 
@@ -2460,7 +2460,7 @@ namespace RE
 		void DecQueuedDistantRefCount(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESObjectCELL::DecQueuedDistantRefCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(865141, 2200424) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(865141, 2200424) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -2470,7 +2470,7 @@ namespace RE
 		void DecQueuedRefCount()
 		{
 			using func_t = decltype(&TESObjectCELL::DecQueuedRefCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(533740, 2200419) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(533740, 2200419) };  // VR: tested
 			return func(this);
 		}
 
@@ -2541,7 +2541,7 @@ namespace RE
 		void QueueReferences(bool a_unk)
 		{
 			using func_t = decltype(&TESObjectCELL::QueueReferences);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1465588, 2200293) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1465588, 2200293) };  // VR: tested
 			return func(this, a_unk);
 		}
 
@@ -2551,7 +2551,7 @@ namespace RE
 		void ReAddCombinedObjectRefs()
 		{
 			using func_t = decltype(&TESObjectCELL::ReAddCombinedObjectRefs);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1214859, 2200246) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1214859, 2200246) };  // VR: tested
 			return func(this);
 		}
 
@@ -2561,7 +2561,7 @@ namespace RE
 		void SetHasTempData(bool a_set)
 		{
 			using func_t = decltype(&TESObjectCELL::SetHasTempData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1103589, 2200380) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1103589, 2200380) };  // VR: tested
 			return func(this, a_set);
 		}
 
@@ -2571,7 +2571,7 @@ namespace RE
 		void SetupCellHfCollision()
 		{
 			using func_t = decltype(&TESObjectCELL::SetupCellHfCollision);
-			static REL::Relocation<func_t> func{ REL::RelocationID(621611, 2200261) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(621611, 2200261) };  // VR: tested
 			return func(this);
 		}
 
@@ -2582,7 +2582,7 @@ namespace RE
 		void Detach(bool a_unk1, bool a_unk2)
 		{
 			using func_t = decltype(&TESObjectCELL::Detach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1226169, 2200400) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1226169, 2200400) };  // VR: tested
 			return func(this, a_unk1, a_unk2);
 		}
 
@@ -2592,7 +2592,7 @@ namespace RE
 		void Load3D()
 		{
 			using func_t = decltype(&TESObjectCELL::Load3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1116612, 2200233) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1116612, 2200233) };  // VR: tested
 			return func(this);
 		}
 
@@ -2702,7 +2702,7 @@ namespace RE
 		void IncQueuedDistantRefCount(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESObjectCELL::IncQueuedDistantRefCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(519873, 2200423) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(519873, 2200423) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -2712,7 +2712,7 @@ namespace RE
 		void LoadAndAttachVisibilityData()
 		{
 			using func_t = decltype(&TESObjectCELL::LoadAndAttachVisibilityData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(558001, 2200383) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(558001, 2200383) };  // VR: tested
 			return func(this);
 		}
 
@@ -2722,7 +2722,7 @@ namespace RE
 		static bhkWorld* CreateWorld(const NiPoint3& a_center, TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESObjectCELL::CreateWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(21152, 2200459) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(21152, 2200459) };  // VR: tested
 			return func(a_center, a_cell);
 		}
 
@@ -2732,7 +2732,7 @@ namespace RE
 		static void MoveExteriorWorld(const NiPoint3& a_point)
 		{
 			using func_t = decltype(&TESObjectCELL::MoveExteriorWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1123706, 2200460) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1123706, 2200460) };  // VR: tested
 			return func(a_point);
 		}
 
@@ -2853,7 +2853,7 @@ namespace RE
 		void Attach3D(bool a_unk)
 		{
 			using func_t = decltype(&TESObjectLAND::Attach3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(40873, 2200047) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(40873, 2200047) };  // VR: tested
 			return func(this, a_unk);
 		}
 
@@ -2863,7 +2863,7 @@ namespace RE
 		void InitDistantTextureBlending()
 		{
 			using func_t = decltype(&TESObjectLAND::InitDistantTextureBlending);
-			static REL::Relocation<func_t> func{ REL::RelocationID(622331, 2200080) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(622331, 2200080) };  // VR: tested
 			return func(this);
 		}
 
@@ -3096,7 +3096,7 @@ namespace RE
 		bool GetAudioFullPath(char* a_buffer, BGSVoiceType* a_voiceType, TESTopic* a_topic, TESTopicInfo* a_info)
 		{
 			using func_t = decltype(&TESResponse::GetAudioFullPath);
-			static REL::Relocation<func_t> func{ REL::RelocationID(506618, 2208307) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(506618, 2208307) };  // VR: tested
 			return func(this, a_buffer, a_voiceType, a_topic, a_info);
 		}
 
@@ -4291,7 +4291,7 @@ namespace RE
 		void AddNewSpecialRef(TESObjectREFR* a_ref, BGSLocationRefType* a_refType)
 		{
 			using func_t = decltype(&BGSLocation::AddNewSpecialRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1454942, 2199648) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1454942, 2199648) };  // VR: tested
 			return func(this, a_ref, a_refType);
 		}
 
@@ -4301,7 +4301,7 @@ namespace RE
 		void SetLocationCleared(bool a_cleared)
 		{
 			using func_t = decltype(&BGSLocation::SetLocationCleared);
-			static REL::Relocation<func_t> func{ REL::RelocationID(106472, 2199628) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(106472, 2199628) };  // VR: tested
 			return func(this, a_cleared);
 		}
 
@@ -4749,7 +4749,7 @@ namespace RE
 		bool EndPhase(BGSScene* a_scene, std::uint32_t a_index, bool a_force)
 		{
 			using func_t = decltype(&BGSScenePhase::EndPhase);
-			static REL::Relocation<func_t> func{ REL::RelocationID(957325, 2207056) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(957325, 2207056) };  // VR: tested
 			return func(this, a_scene, a_index, a_force);
 		}
 
@@ -4944,7 +4944,7 @@ namespace RE
 		void SetCurrentActionComplete(TESObjectREFR* a_ref, std::uint32_t a_actionType)
 		{
 			using func_t = decltype(&BGSScene::SetCurrentActionComplete);
-			static REL::Relocation<func_t> func{ REL::RelocationID(523816, 2206849) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(523816, 2206849) };  // VR: tested
 			return func(this, a_ref, a_actionType);
 		}
 		/**

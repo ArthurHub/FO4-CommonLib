@@ -651,7 +651,7 @@ namespace RE
 			VertexBuffer* CreateVertexBuffer(std::uint32_t& a_size, void* a_data, std::uint32_t a_stride, std::uint64_t a_vertexDesc)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateVertexBuffer);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1379034, 2276868) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1379034, 2276868) };  // VR: tested
 				return func(this, a_size, a_data, a_stride, a_vertexDesc);
 			}
 
@@ -670,7 +670,7 @@ namespace RE
 			std::uint32_t CreateRenderTarget(std::int32_t a_target, const wchar_t* a_name, RenderTargetProperties& a_properties)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateRenderTarget);
-				static REL::Relocation<func_t> func{ REL::RelocationID(425575, 2276996) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(425575, 2276996) };  // VR: tested
 				return func(this, a_target, a_name, a_properties);
 			}
 
@@ -678,7 +678,7 @@ namespace RE
 			std::uint32_t CreateDepthStencilTarget(std::int32_t a_target, const wchar_t* a_name, DepthStencilTargetProperties& a_properties)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateDepthStencilTarget);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1355019, 2276997) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1355019, 2276997) };  // VR: tested
 				return func(this, a_target, a_name, a_properties);
 			}
 
@@ -686,28 +686,28 @@ namespace RE
 			std::uint32_t CreateCubeMapRenderTarget(std::int32_t a_target, const wchar_t* a_name, CubeMapRenderTargetProperties& a_properties)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateCubeMapRenderTarget);
-				static REL::Relocation<func_t> func{ REL::VariantID(1313877, 2276998, 0x1D99C00) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1313877, 2276998, 0x1D99C00) };  // VR: tested
 				return func(this, a_target, a_name, a_properties);
 			}
 
 			void DestroyRenderTarget(std::uint32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::DestroyRenderTarget);
-				static REL::Relocation<func_t> func{ REL::RelocationID(940922, 2276999) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(940922, 2276999) };  // VR: tested
 				return func(this, a_target);
 			}
 
 			void DestroyDepthStencilTarget(std::uint32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::DestroyDepthStencilTarget);
-				static REL::Relocation<func_t> func{ REL::RelocationID(927136, 2277000) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(927136, 2277000) };  // VR: tested
 				return func(this, a_target);
 			}
 
 			void DestroyCubeMapRenderTarget(std::uint32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::DestroyCubeMapRenderTarget);
-				static REL::Relocation<func_t> func{ REL::RelocationID(913441, 2277001) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(913441, 2277001) };  // VR: tested
 				return func(this, a_target);
 			}
 
@@ -733,7 +733,7 @@ namespace RE
 			std::uint32_t GetTextureFormat(Texture* a_texture)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::GetTextureFormat);
-				static REL::Relocation<func_t> func{ REL::RelocationID(9074, 2276929) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(9074, 2276929) };  // VR: tested
 				return func(this, a_texture);
 			}
 
@@ -750,7 +750,7 @@ namespace RE
 			[[nodiscard]] Texture* CreateTextureFromBuffer(std::uint32_t a_width, std::uint32_t a_height, char* a_data, bool a_unk4, bool a_unk5, Usage a_usage, Format a_format, bool a_unk8)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateTextureFromBuffer);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1249629, 2276917) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1249629, 2276917) };  // VR: tested
 				return func(this, a_width, a_height, a_data, a_unk4, a_unk5, a_usage, a_format, a_unk8);
 			}
 
@@ -760,7 +760,7 @@ namespace RE
 			[[nodiscard]] Texture* CreateTextureFromStream(BSResourceNiBinaryStream* a_stream, bool a_unk2, bool a_unk3, bool a_unk4)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateTextureFromStream);
-				static REL::Relocation<func_t> func{ REL::RelocationID(39969, 2276913) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(39969, 2276913) };  // VR: tested
 				return func(this, a_stream, a_unk2, a_unk3, a_unk4);
 			}
 
@@ -770,7 +770,7 @@ namespace RE
 			[[nodiscard]] Texture* CreateTextureArrayEmpty(TextureHeader& a_header, std::uint32_t a_count)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateTextureArrayEmpty);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1308995, 2276936) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1308995, 2276936) };  // VR: tested
 				return func(this, a_header, a_count);
 			}
 
@@ -781,7 +781,7 @@ namespace RE
 			void AddTextureToArray(Texture* a_texture, Texture* a_array, std::uint32_t a_index)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::AddTextureToArray);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1122439, 2276938) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1122439, 2276938) };  // VR: tested
 				return func(this, a_texture, a_array, a_index);
 			}
 
@@ -821,7 +821,7 @@ namespace RE
 			[[nodiscard]] bool CanTextureDegrade(Texture* a_texture)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CanTextureDegrade);
-				static REL::Relocation<func_t> func{ REL::RelocationID(674041, 2277274) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(674041, 2277274) };  // VR: tested
 				return func(this, a_texture);
 			}
 
@@ -842,7 +842,7 @@ namespace RE
 			void SetTextureLoadLevel(std::uint32_t a_level)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::SetTextureLoadLevel);
-				static REL::Relocation<func_t> func{ REL::RelocationID(79052, 2277268) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(79052, 2277268) };  // VR: tested
 				return func(this, a_level);
 			}
 
@@ -885,7 +885,7 @@ namespace RE
 			[[nodiscard]] Texture* Create3DTextureFrom2D(BSResourceNiBinaryStream& a_stream)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::Create3DTextureFrom2D);
-				static REL::Relocation<func_t> func{ REL::RelocationID(942664, 2277270) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(942664, 2277270) };  // VR: tested
 				return func(this, a_stream);
 			}
 

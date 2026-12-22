@@ -138,7 +138,7 @@ namespace RE
 		void UpdateMultiBoundVisibility(BSCullingProcess* a_cullingProcess)
 		{
 			using func_t = decltype(&TES::UpdateMultiBoundVisibility);
-			static REL::Relocation<func_t> func{ REL::VariantID(1281872, 2192134, 0xFE100) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1281872, 2192134, 0xFE100) };  // VR: tested
 			return func(this, a_cullingProcess);
 		}
 
@@ -211,7 +211,7 @@ namespace RE
 		void SetWorldSpace(TESWorldSpace* a_world, bool a_unk)
 		{
 			using func_t = decltype(&TES::SetWorldSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1217659, 2192046) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1217659, 2192046) };  // VR: tested
 			return func(this, a_world, a_unk);
 		}
 

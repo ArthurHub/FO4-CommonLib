@@ -308,7 +308,7 @@ namespace RE
 		void DoRightAttack()
 		{
 			using func_t = decltype(&AttackBlockHandler::DoRightAttack);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1085820, 2234874) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1085820, 2234874) };  // VR: tested
 			return func(this);
 		}
 

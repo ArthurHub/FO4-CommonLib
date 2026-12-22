@@ -96,7 +96,7 @@ namespace RE
 		static void RegisterLoader(const char* a_className, NiObject* (*a_create)())
 		{
 			using func_t = decltype(&NiStream::RegisterLoader);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1436888, 2270597) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1436888, 2270597) };  // VR: tested
 			return func(a_className, a_create);
 		}
 
@@ -106,7 +106,7 @@ namespace RE
 		static void UnregisterLoader(const char* a_className)
 		{
 			using func_t = decltype(&NiStream::UnregisterLoader);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1171041, 2270598) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1171041, 2270598) };  // VR: tested
 			return func(a_className);
 		}
 
@@ -159,7 +159,7 @@ namespace RE
 		void RemoveAllObjects()
 		{
 			using func_t = decltype(&NiStream::RemoveAllObjects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(299449, 2270572) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(299449, 2270572) };  // VR: tested
 			return func(this);
 		}
 

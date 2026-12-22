@@ -262,7 +262,7 @@ namespace RE
 		bool CreateInstance(bhkWorld& a_world, hkTransformf& a_transform)
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*, bhkWorld&, hkTransformf&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1245299, 2278009) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1245299, 2278009) };  // VR: tested
 			return func(this, a_world, a_transform);
 		}
 
@@ -289,7 +289,7 @@ namespace RE
 		void GetBodyId(hknpBodyId* a_outBodyId, std::int32_t a_index)
 		{
 			using func_t = void (*)(bhkPhysicsSystem*, hknpBodyId*, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(526734, 2278013) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(526734, 2278013) };  // VR: tested
 			func(this, a_outBodyId, a_index);
 		}
 

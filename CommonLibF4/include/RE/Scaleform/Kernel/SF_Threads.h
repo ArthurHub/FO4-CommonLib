@@ -82,14 +82,14 @@ namespace RE::Scaleform
 		void DoLock()
 		{
 			using func_t = decltype(&Mutex::DoLock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1335414, 2284662) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1335414, 2284662) };  // VR: tested
 			return func(this);
 		}
 
 		void Unlock()
 		{
 			using func_t = decltype(&Mutex::Unlock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1436411, 2284703) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1436411, 2284703) };  // VR: tested
 			return func(this);
 		}
 

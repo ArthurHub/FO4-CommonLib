@@ -31,14 +31,14 @@ namespace RE::BSResource
 	inline void RegisterArchiveStreamOpenedEventSink(BSTEventSink<Archive2::StreamOpenedEvent>* a_sink)
 	{
 		using func_t = decltype(&RegisterArchiveStreamOpenedEventSink);
-		static REL::Relocation<func_t> func{ REL::RelocationID(317011, 2269297) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(317011, 2269297) };  // VR: tested
 		return func(a_sink);
 	}
 
 	inline void UnregisterArchiveStreamOpenedEventSink(BSTEventSink<Archive2::StreamOpenedEvent>* a_sink)
 	{
 		using func_t = decltype(&UnregisterArchiveStreamOpenedEventSink);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1194613, 2269298) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1194613, 2269298) };  // VR: tested
 		return func(a_sink);
 	}
 }
@@ -114,7 +114,7 @@ namespace RE::BSResource::Archive2
 		BSEventNotifyControl ProcessEvent(const ClearRegistryEvent& a_event, BSTEventSource<ClearRegistryEvent>* a_source) override;  // 01 of the table at 08
 
 		// The ID of ProcessEvent(ClearRegistryEvent), which empties the index: Daytripper hooks it for its extended archive limit.
-		static constexpr REL::RelocationID ProcessClearRegistryEventID{ 366360, 2269413 };  // VR: checked
+		static constexpr REL::RelocationID ProcessClearRegistryEventID{ 366360, 2269413 };  // VR: tested
 
 		/**
 		 * The index of the archive a_name names in dataFiles, or the count when it isn't there.
@@ -122,7 +122,7 @@ namespace RE::BSResource::Archive2
 		[[nodiscard]] std::uint32_t GetDataFileIndex(const ID& a_name)
 		{
 			using func_t = decltype(&Index::GetDataFileIndex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(721459, 2269403) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(721459, 2269403) };  // VR: tested
 			return func(this, a_name);
 		}
 
@@ -325,7 +325,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode DoPrefetchAll(std::uint32_t a_priority) const override  // 0E
 		{
 			using func_t = decltype(&ReaderStream::DoPrefetchAll);
-			static REL::Relocation<func_t> func{ REL::VariantID(1518821, 2269284, 0x1BEFD10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1518821, 2269284, 0x1BEFD10) };  // VR: tested
 			return func(this, a_priority);
 		}
 

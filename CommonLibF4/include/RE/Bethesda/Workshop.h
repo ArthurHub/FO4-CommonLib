@@ -345,7 +345,7 @@ namespace RE
 			[[nodiscard]] std::uint32_t GetBuildCount(std::uint32_t& a_storedCount) const
 			{
 				using func_t = decltype(&WorkshopMenuNode::GetBuildCount);
-				static REL::Relocation<func_t> func{ REL::VariantID(1457076, 2195115, 0x216590) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1457076, 2195115, 0x216590) };  // VR: tested
 				return func(this, a_storedCount);
 			}
 
@@ -388,7 +388,7 @@ namespace RE
 		inline void CollectScrapRewards(TESObjectREFR& a_ref, BSScrapArray<BSTTuple<TESBoundObject*, std::uint32_t>>& a_rewards)
 		{
 			using func_t = decltype(&Workshop::CollectScrapRewards);
-			static REL::Relocation<func_t> func{ REL::VariantID(1583041, 2194960, 0x2044C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1583041, 2194960, 0x2044C0) };  // VR: tested
 			return func(a_ref, a_rewards);
 		}
 

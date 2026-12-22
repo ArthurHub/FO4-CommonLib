@@ -237,7 +237,7 @@ namespace RE
 		void ClearBodyProperty(hknpBodyId a_bodyId, std::uint16_t a_key)
 		{
 			using func_t = decltype(&hknpBSWorld::ClearBodyProperty);
-			static REL::Relocation<func_t> func{ REL::RelocationID(634156, 2277678) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(634156, 2277678) };  // VR: tested
 			return func(this, a_bodyId, a_key);
 		}
 

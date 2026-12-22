@@ -145,7 +145,7 @@ namespace RE
 			void RegisterPostFlushNotify(PostFlushNotify* a_notify, std::uint32_t a_priority)
 			{
 				using func_t = decltype(&IEntryDB::RegisterPostFlushNotify);
-				static REL::Relocation<func_t> func{ REL::VariantID(1314977, 2269446, 0x1BEC5D0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1314977, 2269446, 0x1BEC5D0) };  // VR: tested
 				return func(this, a_notify, a_priority);
 			}
 
@@ -155,7 +155,7 @@ namespace RE
 			void FlushPostFlushNotify(std::uint32_t a_priority)
 			{
 				using func_t = decltype(&IEntryDB::FlushPostFlushNotify);
-				static REL::Relocation<func_t> func{ REL::RelocationID(942017, 2269450) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(942017, 2269450) };  // VR: tested
 				return func(this, a_priority);
 			}
 
@@ -166,7 +166,7 @@ namespace RE
 			std::uint32_t FlushLoads(NotifyLoadDone* a_notify, std::uint32_t a_maxPriority)
 			{
 				using func_t = decltype(&IEntryDB::FlushLoads);
-				static REL::Relocation<func_t> func{ REL::RelocationID(144037, 2269451) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(144037, 2269451) };  // VR: tested
 				return func(this, a_notify, a_maxPriority);
 			}
 

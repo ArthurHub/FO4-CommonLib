@@ -94,7 +94,7 @@ namespace RE
 		void DoSetAnimationDriven()
 		{
 			using func_t = decltype(&MovementControllerNPC::DoSetAnimationDriven);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1323993, 2234414) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1323993, 2234414) };  // VR: tested
 			return func(this);
 		}
 
@@ -102,7 +102,7 @@ namespace RE
 		void DoSetPlannerDirectControl()
 		{
 			using func_t = decltype(&MovementControllerNPC::DoSetPlannerDirectControl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(232795, 2234422) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(232795, 2234422) };  // VR: tested
 			return func(this);
 		}
 

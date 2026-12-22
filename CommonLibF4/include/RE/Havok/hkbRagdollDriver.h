@@ -112,7 +112,7 @@ namespace RE
 		void DriveToPose(float a_deltaTime, const hkbContext& a_context, hkbGeneratorOutput& a_inOut)
 		{
 			using func_t = decltype(&hkbRagdollDriver::DriveToPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(993992, 2258034) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(993992, 2258034) };  // VR: tested
 			return func(this, a_deltaTime, a_context, a_inOut);
 		}
 
@@ -122,7 +122,7 @@ namespace RE
 		void PostPhysics(const hkbContext& a_context, float a_deltaTime, hkbGeneratorOutput& a_inOut)
 		{
 			using func_t = decltype(&hkbRagdollDriver::PostPhysics);
-			static REL::Relocation<func_t> func{ REL::RelocationID(560275, 2258035) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(560275, 2258035) };  // VR: tested
 			return func(this, a_context, a_deltaTime, a_inOut);
 		}
 
@@ -153,7 +153,7 @@ namespace RE
 		void UpdateRagdollPoseWS(const hkbContext& a_context, float a_timeOffset)
 		{
 			using func_t = decltype(&hkbRagdollDriver::UpdateRagdollPoseWS);
-			static REL::Relocation<func_t> func{ REL::RelocationID(724141, 2258046) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(724141, 2258046) };  // VR: tested
 			return func(this, a_context, a_timeOffset);
 		}
 
@@ -228,7 +228,7 @@ namespace RE
 		inline void MapRagdollPoseUsingPartialLocalPose(const hkQsTransformf* a_ragdollPoseLocal, hkbGeneratorOutput& a_output, const hkaSkeletonMapper* a_mapper, hkQsTransformf* a_poseLocalOut)
 		{
 			using func_t = decltype(&MapRagdollPoseUsingPartialLocalPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(4969, 2261019) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(4969, 2261019) };  // VR: tested
 			return func(a_ragdollPoseLocal, a_output, a_mapper, a_poseLocalOut);
 		}
 	}

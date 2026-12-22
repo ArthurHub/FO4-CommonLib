@@ -249,7 +249,7 @@ namespace RE
 		void AddPhysicsStepListener(bhkIWorldStepListener& a_listener)
 		{
 			using func_t = decltype(&bhkWorld::AddPhysicsStepListener);
-			static REL::Relocation<func_t> func{ REL::RelocationID(137330, 2277747) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(137330, 2277747) };  // VR: tested
 			return func(this, a_listener);
 		}
 
@@ -262,7 +262,7 @@ namespace RE
 		static void SetDeltaTime(float a_deltaTime, bool a_param2, bool a_param3)
 		{
 			using func_t = decltype(&bhkWorld::SetDeltaTime);
-			static REL::Relocation<func_t> func{ REL::RelocationID(12890, 2277709) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(12890, 2277709) };  // VR: tested
 			return func(a_deltaTime, a_param2, a_param3);
 		}
 
@@ -378,7 +378,7 @@ namespace RE
 		/// The time left over after the last whole step.
 		[[nodiscard]] static float GetRemainderDeltaTime()
 		{
-			static REL::Relocation<float*> value{ REL::RelocationID(725279, 2704760) };  // VR: checked
+			static REL::Relocation<float*> value{ REL::RelocationID(725279, 2704760) };  // VR: tested
 			return *value;
 		}
 
@@ -423,7 +423,7 @@ namespace RE
 		static bool SetMotion(NiAVObject* a_object, hknpMotionPropertiesId::Preset a_type, bool a_param3, bool a_param4, bool a_param5)
 		{
 			using func_t = decltype(&bhkWorld::SetMotion);
-			static REL::Relocation<func_t> func{ REL::RelocationID(357289, 2277723) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(357289, 2277723) };  // VR: tested
 			return func(a_object, a_type, a_param3, a_param4, a_param5);
 		}
 
@@ -530,7 +530,7 @@ namespace RE
 		inline void MoveFirstCollisionObjectToRoot(NiAVObject& a_root, NiAVObject* a_child)
 		{
 			using func_t = decltype(&MoveFirstCollisionObjectToRoot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(270518, 2278114) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(270518, 2278114) };  // VR: tested
 			return func(a_root, a_child);
 		}
 
@@ -546,7 +546,7 @@ namespace RE
 		inline void SetLayer(NiAVObject* a_object, COL_LAYER a_layer)
 		{
 			using func_t = decltype(&SetLayer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(715635, 2278105) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(715635, 2278105) };  // VR: tested
 			return func(a_object, a_layer);
 		}
 	}

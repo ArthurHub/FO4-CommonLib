@@ -499,7 +499,7 @@ namespace RE
 		void PlayHoloTapeSound(bool a_play)
 		{
 			using func_t = decltype(&PlayerCharacter::PlayHoloTapeSound);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1539797, 2233210) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1539797, 2233210) };  // VR: tested
 			return func(this, a_play);
 		}
 
@@ -654,7 +654,7 @@ namespace RE
 		void DestroyHandMouseSprings(std::uint32_t a_hand, bool a_unk = false)
 		{
 			using func_t = decltype(&PlayerCharacter::DestroyHandMouseSprings);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF1AB90) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF1AB90) };  // VR: tested
 			return func(this, a_hand, a_unk);
 		}
 
@@ -921,7 +921,7 @@ namespace RE
 		void AttachMeleeCollision(NiAVObject* a_node)
 		{
 			using func_t = decltype(&PlayerCharacter::AttachMeleeCollision);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF0AC60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF0AC60) };  // VR: tested
 			return func(this, a_node);
 		}
 
@@ -932,7 +932,7 @@ namespace RE
 		void DetachMeleeCollision(NiAVObject* a_node, bhkWorld* a_world = nullptr)
 		{
 			using func_t = decltype(&PlayerCharacter::DetachMeleeCollision);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF0AD90) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF0AD90) };  // VR: tested
 			return func(this, a_node, a_world);
 		}
 #endif

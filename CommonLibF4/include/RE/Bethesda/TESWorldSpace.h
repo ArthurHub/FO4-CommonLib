@@ -157,7 +157,7 @@ namespace RE
 		[[nodiscard]] TESObjectCELL* GetSkyCell()
 		{
 			using func_t = decltype(&TESWorldSpace::GetSkyCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(903020, 2202924) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(903020, 2202924) };  // VR: tested
 			return func(this);
 		}
 
@@ -307,7 +307,7 @@ namespace RE
 		bool AddCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESWorldSpace::AddCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(707641, 2202891) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(707641, 2202891) };  // VR: tested
 			return func(this, a_cell);
 		}
 
@@ -317,7 +317,7 @@ namespace RE
 		void AddPersistentRef(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESWorldSpace::AddPersistentRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(736662, 2202911) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(736662, 2202911) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -327,7 +327,7 @@ namespace RE
 		void AddToSky(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESWorldSpace::AddToSky);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1023611, 2202922) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1023611, 2202922) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -337,7 +337,7 @@ namespace RE
 		void ClearPortalGraph()
 		{
 			using func_t = decltype(&TESWorldSpace::ClearPortalGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(621725, 2202900) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(621725, 2202900) };  // VR: tested
 			return func(this);
 		}
 
@@ -347,7 +347,7 @@ namespace RE
 		void CreatePortalGraph()
 		{
 			using func_t = decltype(&TESWorldSpace::CreatePortalGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1367344, 2202899) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367344, 2202899) };  // VR: tested
 			return func(this);
 		}
 
@@ -387,7 +387,7 @@ namespace RE
 		void ReleaseCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESWorldSpace::ReleaseCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(773166, 2202892) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(773166, 2202892) };  // VR: tested
 			return func(this, a_cell);
 		}
 
@@ -397,7 +397,7 @@ namespace RE
 		void RemoveFromSky(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESWorldSpace::RemoveFromSky);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1089454, 2202923) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1089454, 2202923) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -407,7 +407,7 @@ namespace RE
 		void RemovePersistentRef(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESWorldSpace::RemovePersistentRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(204472, 2202912) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(204472, 2202912) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -612,7 +612,7 @@ namespace RE
 		TESObjectCELL* CreatePersistentCell()
 		{
 			using func_t = decltype(&TESWorldSpace::CreatePersistentCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1520805, 2202914) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520805, 2202914) };  // VR: tested
 			return func(this);
 		}
 
@@ -623,7 +623,7 @@ namespace RE
 		void AddToPersistentRefData(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESWorldSpace::AddToPersistentRefData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1005175, 2202905) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1005175, 2202905) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -633,7 +633,7 @@ namespace RE
 		void RemoveFromPersistentRefData(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESWorldSpace::RemoveFromPersistentRefData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(539297, 2202906) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(539297, 2202906) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -683,7 +683,7 @@ namespace RE
 		void AttachMultiBoundNodes()
 		{
 			using func_t = decltype(&TESWorldSpace::AttachMultiBoundNodes);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1112348, 2202903) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112348, 2202903) };  // VR: tested
 			return func(this);
 		}
 
@@ -734,7 +734,7 @@ namespace RE
 		void LoadLowResMaxHeightData()
 		{
 			using func_t = decltype(&TESWorldSpace::LoadLowResMaxHeightData);
-			static REL::Relocation<func_t> func{ REL::VariantID(181666, 2202929, 0x480290) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(181666, 2202929, 0x480290) };  // VR: tested
 			return func(this);
 		}
 

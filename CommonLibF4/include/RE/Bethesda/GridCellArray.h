@@ -135,7 +135,7 @@ namespace RE
 		void AttachToWorld(NiNode* a_root, std::uint32_t a_x, std::uint32_t a_y)
 		{
 			using func_t = decltype(&GridCellArray::AttachToWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1154471, 2194581) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1154471, 2194581) };  // VR: tested
 			return func(this, a_root, a_x, a_y);
 		}
 
@@ -146,7 +146,7 @@ namespace RE
 		void EnableQueuedCellAttachDetach(bool a_enable)
 		{
 			using func_t = decltype(&GridCellArray::EnableQueuedCellAttachDetach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(661044, 2194586) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(661044, 2194586) };  // VR: tested
 			return func(this, a_enable);
 		}
 
@@ -156,7 +156,7 @@ namespace RE
 		void PerformQueuedCellAttachDetach(bool a_all)
 		{
 			using func_t = decltype(&GridCellArray::PerformQueuedCellAttachDetach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(833533, 2194587) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(833533, 2194587) };  // VR: tested
 			return func(this, a_all);
 		}
 
@@ -208,7 +208,7 @@ namespace RE
 		void AttachAllLand3D()
 		{
 			using func_t = decltype(&GridCellArray::AttachAllLand3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1354567, 2194578) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1354567, 2194578) };  // VR: tested
 			return func(this);
 		}
 

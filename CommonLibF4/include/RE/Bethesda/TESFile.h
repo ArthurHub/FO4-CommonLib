@@ -65,7 +65,7 @@ namespace RE
 		void Close()
 		{
 			using func_t = decltype(&BSFile::Close);
-			static REL::Relocation<func_t> func{ REL::RelocationID(940676, 2268937) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(940676, 2268937) };  // VR: tested
 			return func(this);
 		}
 
@@ -75,7 +75,7 @@ namespace RE
 		[[nodiscard]] bool ChangeBufferSize(std::uint64_t a_size)
 		{
 			using func_t = decltype(&BSFile::ChangeBufferSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(581658, 2268938) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(581658, 2268938) };  // VR: tested
 			return func(this, a_size);
 		}
 
@@ -85,7 +85,7 @@ namespace RE
 		[[nodiscard]] bool Prefetch(std::uint64_t a_offset, std::uint64_t a_size, std::uint32_t a_priority)
 		{
 			using func_t = decltype(&BSFile::Prefetch);
-			static REL::Relocation<func_t> func{ REL::RelocationID(710441, 2268954) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(710441, 2268954) };  // VR: tested
 			return func(this, a_offset, a_size, a_priority);
 		}
 
@@ -96,7 +96,7 @@ namespace RE
 		void SetPageCache(BSTSmartPointer<PageCache>& a_pageCache, std::uint8_t a_compileIndex)
 		{
 			using func_t = decltype(&BSFile::SetPageCache);
-			static REL::Relocation<func_t> func{ REL::VariantID(1228290, 2268955, 0x1BD5530) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1228290, 2268955, 0x1BD5530) };  // VR: tested
 			return func(this, a_pageCache, a_compileIndex);
 		}
 
@@ -251,13 +251,13 @@ namespace RE
 		}
 
 		// Address Library IDs of the loader's functions ESL and plugin-limit mods hook (FalloutVRESL, Daytripper).
-		static constexpr REL::RelocationID AddToDataHandlerID{ 63159, 2714705 };              // VR: checked
+		static constexpr REL::RelocationID AddToDataHandlerID{ 63159, 2714705 };              // VR: tested
 		static constexpr REL::RelocationID GetThreadSafeFileForThreadID{ 1004882, 2192565 };  // VR: tested
 		static constexpr REL::RelocationID LoadTESInfoID{ 883999, 2192494 };                  // VR: tested
 		static constexpr REL::RelocationID ReadFormHeaderID{ 1583129, 2192562 };              // VR: tested
 		static constexpr REL::RelocationID RemoveFromOwnedIDMapID{ 722648, 2192574 };         // VR: checked
 		static constexpr REL::VariantID    SetCompileIndexID{ 861150, 2192513, 0x1371A0 };    // VR: tested
-		static constexpr REL::RelocationID SetDependenciesCheckedID{ 702680, 2192511 };       // VR: checked
+		static constexpr REL::RelocationID SetDependenciesCheckedID{ 702680, 2192511 };       // VR: tested
 
 		/**
 		 * Adds the file to TESDataHandler's file lists. It runs while the game loads its data files: called later, it breaks the loaded data.
@@ -276,7 +276,7 @@ namespace RE
 		void ClearThreadSafeFiles()
 		{
 			using func_t = decltype(&TESFile::ClearThreadSafeFiles);
-			static REL::Relocation<func_t> func{ REL::RelocationID(742356, 2192559) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(742356, 2192559) };  // VR: tested
 			return func(this);
 		}
 
@@ -554,7 +554,7 @@ namespace RE
 			return func(this, a_files, a_unk2);
 		}
 
-		static constexpr REL::RelocationID GenIndexTableID{ 1371515, 2192502 };  // VR: checked
+		static constexpr REL::RelocationID GenIndexTableID{ 1371515, 2192502 };  // VR: tested
 
 		/**
 		 * Moves to the next record (past a group's header, or past the current record), reads its header and gives
@@ -605,7 +605,7 @@ namespace RE
 		TES_RETURN_CODE EasyWrite(const void* a_data, std::uint32_t a_size)
 		{
 			using func_t = decltype(&TESFile::EasyWrite);
-			static REL::Relocation<func_t> func{ REL::RelocationID(445237, 2192566) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(445237, 2192566) };  // VR: tested
 			return func(this, a_data, a_size);
 		}
 
@@ -616,7 +616,7 @@ namespace RE
 		void EndGroup()
 		{
 			using func_t = decltype(&TESFile::EndGroup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(128940, 2192518) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(128940, 2192518) };  // VR: tested
 			return func(this);
 		}
 
@@ -626,7 +626,7 @@ namespace RE
 		void CloseGroup()
 		{
 			using func_t = decltype(&TESFile::CloseGroup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(194999, 2192520) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(194999, 2192520) };  // VR: tested
 			return func(this);
 		}
 

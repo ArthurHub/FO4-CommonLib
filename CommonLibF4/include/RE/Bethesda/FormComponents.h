@@ -672,7 +672,7 @@ namespace RE
 		void SetTextureName(const char* a_name)
 		{
 			using func_t = decltype(&TESTexture::SetTextureName);
-			static REL::Relocation<func_t> func{ REL::RelocationID(512042, 2193429) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(512042, 2193429) };  // VR: tested
 			return func(this, a_name);
 		}
 
@@ -689,7 +689,7 @@ namespace RE
 
 		// Reads the texture's name from the record's current chunk, as its form loads: a hook target. It runs while
 		// the game loads its data files: called later, it breaks the loaded data.
-		static constexpr REL::RelocationID LoadTextureChunkID{ 954557, 2193423 };  // VR: checked
+		static constexpr REL::RelocationID LoadTextureChunkID{ 954557, 2193423 };  // VR: tested
 
 		/**
 		 * True when a_other isn't a TESTexture or names another texture, false for the same name.
@@ -1979,8 +1979,8 @@ namespace RE
 			return func(a_form, a_ref);
 		}
 
-		static constexpr REL::RelocationID LoadModelMaterialSwapChunkID{ 231508, 2189264 };    // VR: checked
-		static constexpr REL::RelocationID LoadColorRemappingIndexChunkID{ 576980, 2189265 };  // VR: checked
+		static constexpr REL::RelocationID LoadModelMaterialSwapChunkID{ 231508, 2189264 };    // VR: tested
+		static constexpr REL::RelocationID LoadColorRemappingIndexChunkID{ 576980, 2189265 };  // VR: tested
 
 		// members
 		BGSMaterialSwap* swapForm;             // 30

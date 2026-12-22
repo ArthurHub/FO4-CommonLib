@@ -52,7 +52,7 @@ namespace RE::Scaleform
 		[[nodiscard]] std::size_t GetLength() const
 		{
 			using func_t = decltype(&String::GetLength);
-			static REL::Relocation<func_t> func{ REL::RelocationID(197345, 2287799) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(197345, 2287799) };  // VR: tested
 			return func(this);
 		}
 

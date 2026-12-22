@@ -44,7 +44,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t DoOpen(const char* a_path, std::uint32_t a_accessMode, std::uint32_t a_openMode, std::uint64_t a_unk4)
 		{
 			using func_t = decltype(&BSSystemFile::DoOpen);
-			static REL::Relocation<func_t> func{ REL::RelocationID(165043, 2268775) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(165043, 2268775) };  // VR: tested
 			return func(this, a_path, a_accessMode, a_openMode, a_unk4);
 		}
 
@@ -64,7 +64,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t DoFlush()
 		{
 			using func_t = decltype(&BSSystemFile::DoFlush);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1160236, 2268783) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1160236, 2268783) };  // VR: tested
 			return func(this);
 		}
 
@@ -184,7 +184,7 @@ namespace RE
 		void Invalidate()
 		{
 			using func_t = decltype(&BSSystemFile::Invalidate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(765915, 2268760) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(765915, 2268760) };  // VR: tested
 			return func(this);
 		}
 

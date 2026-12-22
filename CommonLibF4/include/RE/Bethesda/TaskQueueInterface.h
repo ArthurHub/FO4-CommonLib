@@ -54,7 +54,7 @@ namespace RE
 		void QueueBiped3DDetach(const ObjectRefHandle& a_ref, NiAVObject* a_node, bool a_unk3)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueBiped3DDetach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1076851, 2229191) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1076851, 2229191) };  // VR: tested
 			return func(this, a_ref, a_node, a_unk3);
 		}
 
@@ -62,7 +62,7 @@ namespace RE
 		void QueueWaterSplashEffects(float a_scale, const NiPoint3& a_position)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueWaterSplashEffects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(60360, 2229241) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(60360, 2229241) };  // VR: tested
 			return func(this, a_scale, a_position);
 		}
 
@@ -86,7 +86,7 @@ namespace RE
 		void QueueAddRipple(float a_size, const NiPoint3& a_position)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueAddRipple);
-			static REL::Relocation<func_t> func{ REL::RelocationID(312656, 2229242) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(312656, 2229242) };  // VR: tested
 			return func(this, a_size, a_position);
 		}
 
@@ -96,7 +96,7 @@ namespace RE
 		void QueueHavokCollisionLayerGroupChange(NiAVObject* a_node, COL_LAYER a_layer, std::uint32_t a_group)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueHavokCollisionLayerGroupChange);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1040211, 2229217) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1040211, 2229217) };  // VR: tested
 			return func(this, a_node, a_layer, a_group);
 		}
 
@@ -106,7 +106,7 @@ namespace RE
 		void QueueInventoryItemStackUpdated(const ObjectRefHandle& a_ref, TESBoundObject* a_object)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueInventoryItemStackUpdated);
-			static REL::Relocation<func_t> func{ REL::RelocationID(178578, 2229319) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(178578, 2229319) };  // VR: tested
 			return func(this, a_ref, a_object);
 		}
 
@@ -127,7 +127,7 @@ namespace RE
 		void QueueShow1stPerson(bool a_show1stPerson)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueShow1stPerson);
-			static REL::Relocation<func_t> func{ REL::VariantID(994377, 2229268, 0xDADDB0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(994377, 2229268, 0xDADDB0) };  // VR: tested
 			return func(this, a_show1stPerson);
 		}
 
@@ -141,7 +141,7 @@ namespace RE
 		void QueueUpdateDestructibleObject(TESObjectREFR* a_ref, float a_damage, ActorValueInfo* a_actorValue, bool a_unk)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueUpdateDestructibleObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1353443, 2229197) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1353443, 2229197) };  // VR: tested
 			return func(this, a_ref, a_damage, a_actorValue, a_unk);
 		}
 

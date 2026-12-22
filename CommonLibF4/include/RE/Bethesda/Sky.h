@@ -111,7 +111,7 @@ namespace RE
 		{
 			if (REL::Module::IsVR()) {
 				using func_t = decltype(&Sky::ReleaseWeatherOverride);
-				static REL::Relocation<func_t> func{ REL::RelocationID(338757, 2208862) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(338757, 2208862) };  // VR: tested
 				return func(this);
 			}
 			if (overrideWeather) {
@@ -160,7 +160,7 @@ namespace RE
 		void ClearSounds(bool a_unk)
 		{
 			using func_t = decltype(&Sky::ClearSounds);
-			static REL::Relocation<func_t> func{ REL::RelocationID(618919, 2208894) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(618919, 2208894) };  // VR: tested
 			return func(this, a_unk);
 		}
 
@@ -170,7 +170,7 @@ namespace RE
 		void SetCurrentClimate(TESClimate* a_climate, bool a_unk)
 		{
 			using func_t = decltype(&Sky::SetCurrentClimate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(434824, 2208856) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(434824, 2208856) };  // VR: tested
 			return func(this, a_climate, a_unk);
 		}
 

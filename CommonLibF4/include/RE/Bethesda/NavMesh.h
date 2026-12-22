@@ -969,7 +969,7 @@ namespace RE
 		[[nodiscard]] bool IsTriangleOverlapped(std::uint16_t a_triangle, const NiPointer<BSNavmeshObstacleData>& a_obstacle, const NiPoint3& a_padding) const
 		{
 			using func_t = decltype(&BSNavmesh::IsTriangleOverlapped);
-			static REL::Relocation<func_t> func{ REL::RelocationID(706466, 2301071) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(706466, 2301071) };  // VR: tested
 			return func(this, a_triangle, a_obstacle, a_padding);
 		}
 
@@ -979,7 +979,7 @@ namespace RE
 		void GetOverlappedTriangleList(const NiPointer<BSNavmeshObstacleData>& a_obstacle, const NiPoint3& a_padding, BSTArray<std::uint16_t>& a_triangles) const
 		{
 			using func_t = void (*)(const BSNavmesh*, const NiPointer<BSNavmeshObstacleData>&, const NiPoint3&, BSTArray<std::uint16_t>&);
-			static REL::Relocation<func_t> func{ REL::VariantID(609856, 2301072, 0x25401E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(609856, 2301072, 0x25401E0) };  // VR: tested
 			return func(this, a_obstacle, a_padding, a_triangles);
 		}
 
@@ -989,7 +989,7 @@ namespace RE
 		void GetOverlappedTriangleList(const NiPointer<BSNavmeshObstacleData>& a_obstacle, const NiPoint3& a_padding, BSScrapArray<std::uint16_t>& a_triangles) const
 		{
 			using func_t = void (*)(const BSNavmesh*, const NiPointer<BSNavmeshObstacleData>&, const NiPoint3&, BSScrapArray<std::uint16_t>&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(19462, 2301115) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(19462, 2301115) };  // VR: tested
 			return func(this, a_obstacle, a_padding, a_triangles);
 		}
 

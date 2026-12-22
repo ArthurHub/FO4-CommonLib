@@ -27,7 +27,7 @@ namespace RE
 		void AddButtonEvent(INPUT_DEVICE a_device, std::int32_t a_deviceID, std::int32_t a_idCode, float a_value, float a_heldDownSecs)
 		{
 			using func_t = decltype(&BSInputEventQueue::AddButtonEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(535126, 2268423) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(535126, 2268423) };  // VR: tested
 			return func(this, a_device, a_deviceID, a_idCode, a_value, a_heldDownSecs);
 		}
 
@@ -37,7 +37,7 @@ namespace RE
 		void AddCharEvent(std::uint32_t a_charCode)
 		{
 			using func_t = decltype(&BSInputEventQueue::AddCharEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(175935, 2268424, 0x1BBA390) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(175935, 2268424, 0x1BBA390) };  // VR: tested
 			return func(this, a_charCode);
 		}
 
@@ -47,7 +47,7 @@ namespace RE
 		void AddMouseMoveEvent(std::int32_t a_deviceID, std::int32_t a_x, std::int32_t a_y)
 		{
 			using func_t = decltype(&BSInputEventQueue::AddMouseMoveEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(787450, 2268425, 0x1BBA3E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(787450, 2268425, 0x1BBA3E0) };  // VR: tested
 			return func(this, a_deviceID, a_x, a_y);
 		}
 
@@ -69,7 +69,7 @@ namespace RE
 		void AddThumbstickEvent(std::int32_t a_deviceID, std::int32_t a_idCode, float a_x, float a_y, DIRECTION_VAL a_prevDir, DIRECTION_VAL a_currDir)
 		{
 			using func_t = decltype(&BSInputEventQueue::AddThumbstickEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(1478538, 2268427, 0x1BBA4F0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1478538, 2268427, 0x1BBA4F0) };  // VR: tested
 			return func(this, a_deviceID, a_idCode, a_x, a_y, a_prevDir, a_currDir);
 		}
 	};

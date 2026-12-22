@@ -71,7 +71,7 @@ namespace RE
 		hknpMaterial(const hknpMaterial& a_rhs)
 		{
 			using func_t = hknpMaterial* (*)(hknpMaterial*, const hknpMaterial&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(862311, 2255589) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(862311, 2255589) };  // VR: tested
 			func(this, a_rhs);
 		}
 

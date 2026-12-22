@@ -43,7 +43,7 @@ namespace RE
 		[[nodiscard]] inline bool IsActorUsingMelee(Actor* a_actor)
 		{
 			using func_t = decltype(&IsActorUsingMelee);
-			static REL::Relocation<func_t> func{ REL::RelocationID(858050, 2240626) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(858050, 2240626) };  // VR: tested
 			return func(a_actor);
 		}
 

@@ -161,7 +161,7 @@ namespace RE
 		static bool SetOriginAndDirection(ProjectileLaunchData& a_data)
 		{
 			using func_t = decltype(&Projectile::SetOriginAndDirection);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1314608, 2236960) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1314608, 2236960) };  // VR: tested
 			return func(a_data);
 		}
 
@@ -169,7 +169,7 @@ namespace RE
 		void ApplyImpactForce(const NiPoint3& a_location, const NiPoint3& a_direction, hknpBodyId a_body)
 		{
 			using func_t = decltype(&Projectile::ApplyImpactForce);
-			static REL::Relocation<func_t> func{ REL::RelocationID(962090, 2237074) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(962090, 2237074) };  // VR: tested
 			return func(this, a_location, a_direction, a_body);
 		}
 
@@ -179,7 +179,7 @@ namespace RE
 		void Kill()
 		{
 			using func_t = decltype(&Projectile::Kill);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1564187, 2236961) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1564187, 2236961) };  // VR: tested
 			return func(this);
 		}
 

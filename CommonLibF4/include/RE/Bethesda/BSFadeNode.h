@@ -146,7 +146,7 @@ namespace RE
 		void OnVisibleFrameOnly()
 		{
 			using func_t = decltype(&BSFadeNode::OnVisibleFrameOnly);
-			static REL::Relocation<func_t> func{ REL::RelocationID(583377, 2316461) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(583377, 2316461) };  // VR: tested
 			return func(this);
 		}
 
@@ -156,7 +156,7 @@ namespace RE
 		void OnVisibleFadeInOnly()
 		{
 			using func_t = decltype(&BSFadeNode::OnVisibleFadeInOnly);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1460815, 2316462) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1460815, 2316462) };  // VR: tested
 			return func(this);
 		}
 
@@ -167,7 +167,7 @@ namespace RE
 		void DetermineMeshLODLevel(float a_distance)
 		{
 			using func_t = decltype(&BSFadeNode::DetermineMeshLODLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(980443, 2316464) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(980443, 2316464) };  // VR: tested
 			return func(this, a_distance);
 		}
 
@@ -178,7 +178,7 @@ namespace RE
 		[[nodiscard]] bool ShouldUpdate(NiCamera* a_camera, float a_scale)
 		{
 			using func_t = decltype(&BSFadeNode::ShouldUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(207285, 2316470) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(207285, 2316470) };  // VR: tested
 			return func(this, a_camera, a_scale);
 		}
 

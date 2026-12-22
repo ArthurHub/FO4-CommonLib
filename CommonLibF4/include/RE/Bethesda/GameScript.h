@@ -196,7 +196,7 @@ namespace RE
 		inline void SayTopic(TESObjectREFR* a_speaker, TESTopic* a_topic, TESTopicInfo* a_topicInfo, Actor* a_speakAs, TESObjectREFR* a_target, bool a_speakInPlayersHead)
 		{
 			using func_t = decltype(&SayTopic);
-			static REL::Relocation<func_t> func{ REL::RelocationID(500225, 2254291) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(500225, 2254291) };  // VR: tested
 			return func(a_speaker, a_topic, a_topicInfo, a_speakAs, a_target, a_speakInPlayersHead);
 		}
 

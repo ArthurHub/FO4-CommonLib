@@ -40,7 +40,7 @@ namespace RE
 		hkResult AddAction(void* a_action)
 		{
 			using func_t = hkResult* (*)(hknpActionManager*, hkResult*, void*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(411727, 2255882) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(411727, 2255882) };  // VR: tested
 			hkResult                       result{ hkResultEnum::kFailure };
 			func(this, &result, a_action);
 			return result;
@@ -54,7 +54,7 @@ namespace RE
 		hkResult RemoveAction(void* a_action)
 		{
 			using func_t = hkResult* (*)(hknpActionManager*, hkResult*, void*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(104709, 2255883) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(104709, 2255883) };  // VR: tested
 			hkResult                       result{ hkResultEnum::kFailure };
 			func(this, &result, a_action);
 			return result;

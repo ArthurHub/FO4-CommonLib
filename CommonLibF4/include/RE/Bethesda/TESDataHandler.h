@@ -503,7 +503,7 @@ namespace RE
 		TESObjectCELL* NewCell(char* a_name, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world)
 		{
 			using func_t = decltype(&TESDataHandler::NewCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1386786, 2192287) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1386786, 2192287) };  // VR: tested
 			return func(this, a_name, a_x, a_y, a_world);
 		}
 
@@ -514,7 +514,7 @@ namespace RE
 		void ReleaseForm(TESForm* a_form)
 		{
 			using func_t = decltype(&TESDataHandler::ReleaseForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(654802, 2192272) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(654802, 2192272) };  // VR: tested
 			return func(this, a_form);
 		}
 
@@ -524,7 +524,7 @@ namespace RE
 		void RemoveIDFromDataHandler(std::uint32_t a_formID)
 		{
 			using func_t = decltype(&TESDataHandler::RemoveIDFromDataHandler);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1023157, 2192310) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1023157, 2192310) };  // VR: tested
 			return func(this, a_formID);
 		}
 
@@ -535,7 +535,7 @@ namespace RE
 			return func(this, a_formID);
 		}
 
-		// VR: checked, after loadedMods: the binary reaches each field 0x7D0 past flat's, and the game shows it there.
+		// VR: tested, after loadedMods: the binary reaches each field 0x7D0 past flat's, and the game shows it there.
 		// 1.10.984 and 1.11.x keep them 8 bytes further on (the destructor, NG/AE 2192267, empties +0xFF8)
 		[[nodiscard]] inline RUNTIME_DATA& GetRuntimeData() noexcept
 		{

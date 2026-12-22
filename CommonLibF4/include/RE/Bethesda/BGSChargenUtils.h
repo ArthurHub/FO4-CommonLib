@@ -140,7 +140,7 @@ namespace RE
 		void CopyFromCharacterPreset(std::uint32_t a_presetIndex)
 		{
 			using func_t = decltype(&BGSChargenUtils::CopyFromCharacterPreset);
-			static REL::Relocation<func_t> func{ REL::RelocationID(257228, 2227269) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(257228, 2227269) };  // VR: tested
 			return func(this, a_presetIndex);
 		}
 
