@@ -286,6 +286,164 @@ namespace RE
 				return func(this, a_state, a_name, a_function, a_validOnly);
 			}
 
+			// a_validOnly set: these find nothing on a type that isn't linked valid; clear: a type linked invalid is
+			// searched too
+
+			/**
+			 * The type of the variable a_name (its VariableInfo's), or an empty TypeInfo when the type has none of that
+			 * name. Searches this type's own variables only.
+			 */
+			[[nodiscard]] TypeInfo GetVariable(const BSFixedString& a_name, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetVariable);
+				static REL::Relocation<func_t> func{ REL::RelocationID(49514, 2314519) };  // VR: tested
+				return func(this, a_name, a_validOnly);
+			}
+
+			/**
+			 * Variable a_index, counting the parents' variables first (the index GetVariableIndex gives), or null.
+			 */
+			[[nodiscard]] const VariableInfo* GetVariableFromIndex(std::uint32_t a_index) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetVariableFromIndex);
+				static REL::Relocation<func_t> func{ REL::RelocationID(260814, 2314549) };  // VR: tested
+				return func(this, a_index);
+			}
+
+			/**
+			 * Fills a_names with the names of every variable, the parents' first, in index order.
+			 */
+			void GetVariableNameArray(BSScrapArray<BSFixedString>& a_names) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetVariableNameArray);
+				static REL::Relocation<func_t> func{ REL::RelocationID(295636, 2314538) };  // VR: tested
+				return func(this, a_names);
+			}
+
+			/**
+			 * The initial value of the variable a_name into a_value; false when the type has no such variable.
+			 */
+			bool GetVariableInitialValue(const BSFixedString& a_name, Variable& a_value, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetVariableInitialValue);
+				static REL::Relocation<func_t> func{ REL::VariantID(1058519, 2314524, 0x26C1E80) };  // VR: tested
+				return func(this, a_name, a_value, a_validOnly);
+			}
+
+			/**
+			 * The user flags of the variable a_name (a mask of GetUserFlagValue's), 0 when it has none or there is no
+			 * such variable. Own variables only.
+			 */
+			[[nodiscard]] std::uint32_t GetVariableUserFlags(const BSFixedString& a_name, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetVariableUserFlags);
+				static REL::Relocation<func_t> func{ REL::RelocationID(395040, 2314520) };  // VR: tested
+				return func(this, a_name, a_validOnly);
+			}
+
+			/**
+			 * Whether the type declares a variable a_name itself (not its parents).
+			 */
+			[[nodiscard]] bool HasVariable(const BSFixedString& a_name, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::HasVariable);
+				static REL::Relocation<func_t> func{ REL::VariantID(63372, 2314517, 0x26C19A0) };  // VR: tested
+				return func(this, a_name, a_validOnly);
+			}
+
+			/**
+			 * Whether the type or one of its parents declares a variable a_name.
+			 */
+			[[nodiscard]] bool HasVariableRecurse(const BSFixedString& a_name, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::HasVariableRecurse);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1552543, 2314518) };  // VR: tested
+				return func(this, a_name, a_validOnly);
+			}
+
+			/**
+			 * Whether the type declares a property a_name itself.
+			 */
+			[[nodiscard]] bool HasProperty(const BSFixedString& a_name, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::HasProperty);
+				static REL::Relocation<func_t> func{ REL::RelocationID(340065, 2314526) };  // VR: tested
+				return func(this, a_name, a_validOnly);
+			}
+
+			/**
+			 * Whether the type has a global function a_name.
+			 */
+			[[nodiscard]] bool HasStaticFunction(const BSFixedString& a_name, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::HasStaticFunction);
+				static REL::Relocation<func_t> func{ REL::VariantID(1190143, 2314529, 0x26C2220) };  // VR: tested
+				return func(this, a_name, a_validOnly);
+			}
+
+			/**
+			 * Whether the type has a named state a_name.
+			 */
+			[[nodiscard]] bool HasState(const BSFixedString& a_name, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::HasState);
+				static REL::Relocation<func_t> func{ REL::VariantID(975962, 2314532, 0x26C2540) };  // VR: tested
+				return func(this, a_name, a_validOnly);
+			}
+
+			/**
+			 * Whether state a_state has a member function a_name; the empty state is BSFixedString{ "" } (the pooled
+			 * empty string). A null a_state is looked up as a named state: on a type with named states the game's
+			 * _stricmp(nullptr) then fails fast.
+			 */
+			[[nodiscard]] bool HasStateFunction(const BSFixedString& a_state, const BSFixedString& a_name, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::HasStateFunction);
+				static REL::Relocation<func_t> func{ REL::VariantID(882801, 2314533, 0x26C25B0) };  // VR: tested
+				return func(this, a_state, a_name, a_validOnly);
+			}
+
+			/**
+			 * Whether the property a_property carries the user flag a_flag.
+			 */
+			[[nodiscard]] bool PropertyHasUserFlag(const BSFixedString& a_property, const BSFixedString& a_flag, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::PropertyHasUserFlag);
+				static REL::Relocation<func_t> func{ REL::VariantID(937803, 2314528, 0x26C2130) };  // VR: tested
+				return func(this, a_property, a_flag, a_validOnly);
+			}
+
+			/**
+			 * Whether the property group a_group carries the user flag a_flag; a group the type lacks is looked for in
+			 * its parents.
+			 */
+			[[nodiscard]] bool PropertyGroupHasUserFlag(const BSFixedString& a_group, const BSFixedString& a_flag, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::PropertyGroupHasUserFlag);
+				static REL::Relocation<func_t> func{ REL::RelocationID(666035, 2314543) };  // VR: tested
+				return func(this, a_group, a_flag, a_validOnly);
+			}
+
+			/**
+			 * Whether the variable a_variable carries the user flag a_flag.
+			 */
+			[[nodiscard]] bool VariableHasUserFlag(const BSFixedString& a_variable, const BSFixedString& a_flag, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::VariableHasUserFlag);
+				static REL::Relocation<func_t> func{ REL::VariantID(979020, 2314523, 0x26C1DD0) };  // VR: tested
+				return func(this, a_variable, a_flag, a_validOnly);
+			}
+
+			/**
+			 * Whether the member function a_name of state a_state (GetStateFunction's) carries the user flag a_flag.
+			 */
+			[[nodiscard]] bool StateFunctionHasUserFlag(const BSFixedString& a_state, const BSFixedString& a_name, const BSFixedString& a_flag, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::StateFunctionHasUserFlag);
+				static REL::Relocation<func_t> func{ REL::VariantID(669055, 2314535, 0x26C28D0) };  // VR: tested
+				return func(this, a_state, a_name, a_flag, a_validOnly);
+			}
+
 			// members
 			BSFixedString                                name;                               // 10
 			BSTSmartPointer<ObjectTypeInfo>              parentTypeInfo;                     // 18

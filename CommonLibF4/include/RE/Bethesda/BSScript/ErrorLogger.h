@@ -62,6 +62,76 @@ namespace RE
 				return func(this, a_message, a_severity);
 			}
 
+			/**
+			 * The fatal errors posted on this thread since the last Reset.
+			 */
+			[[nodiscard]] std::uint32_t GetThreadFatalCount()
+			{
+				using func_t = decltype(&ErrorLogger::GetThreadFatalCount);
+				static REL::Relocation<func_t> func{ REL::RelocationID(578444, 2314732) };  // VR: tested
+				return func(this);
+			}
+
+			/**
+			 * The errors posted on this thread since the last Reset.
+			 */
+			[[nodiscard]] std::uint32_t GetThreadErrorCount()
+			{
+				using func_t = decltype(&ErrorLogger::GetThreadErrorCount);
+				static REL::Relocation<func_t> func{ REL::RelocationID(391734, 2314733) };  // VR: tested
+				return func(this);
+			}
+
+			/**
+			 * The warnings posted on this thread since the last Reset.
+			 */
+			[[nodiscard]] std::uint32_t GetThreadWarningCount()
+			{
+				using func_t = decltype(&ErrorLogger::GetThreadWarningCount);
+				static REL::Relocation<func_t> func{ REL::VariantID(644276, 2314734, 0x26D8B20) };  // VR: tested
+				return func(this);
+			}
+
+			/**
+			 * The fatal errors posted on every thread since the last Reset.
+			 */
+			[[nodiscard]] std::uint32_t GetGlobalFatalCount()
+			{
+				using func_t = decltype(&ErrorLogger::GetGlobalFatalCount);
+				static REL::Relocation<func_t> func{ REL::VariantID(457265, 2314735, 0x26D8C00) };  // VR: tested
+				return func(this);
+			}
+
+			/**
+			 * The errors posted on every thread since the last Reset.
+			 */
+			[[nodiscard]] std::uint32_t GetGlobalErrorCount()
+			{
+				using func_t = decltype(&ErrorLogger::GetGlobalErrorCount);
+				static REL::Relocation<func_t> func{ REL::VariantID(1414351, 2314736, 0x26D8CD0) };  // VR: tested
+				return func(this);
+			}
+
+			/**
+			 * The warnings posted on every thread since the last Reset.
+			 */
+			[[nodiscard]] std::uint32_t GetGlobalWarningCount()
+			{
+				using func_t = decltype(&ErrorLogger::GetGlobalWarningCount);
+				static REL::Relocation<func_t> func{ REL::VariantID(789549, 2314737, 0x26D8DA0) };  // VR: tested
+				return func(this);
+			}
+
+			/**
+			 * Drops every thread's counts (threadErrors), then calls ResetImpl.
+			 */
+			void Reset()
+			{
+				using func_t = decltype(&ErrorLogger::Reset);
+				static REL::Relocation<func_t> func{ REL::VariantID(164151, 2314738, 0x26D8E70) };  // VR: tested
+				return func(this);
+			}
+
 			// members
 			const BSFixedString                                          logName;       // 60
 			BSSpinLock                                                   dataLock;      // 68
