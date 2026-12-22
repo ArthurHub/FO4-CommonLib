@@ -4053,6 +4053,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraActorCause };
 		static constexpr auto VTABLE{ VTABLE::ExtraActorCause };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActorCause };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -4116,6 +4117,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraAnimSounds };
 		static constexpr auto VTABLE{ VTABLE::ExtraAnimSounds };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAnimSounds };
 
 		// members
 		std::uint8_t unk18[0x30];  // 18
@@ -4131,6 +4133,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraAttachedArrows3D };
 		static constexpr auto VTABLE{ VTABLE::ExtraAttachedArrows3D };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAttachArrows3D };
 
 		// members
 		std::uint8_t unk18[0x20];  // 18
@@ -4178,6 +4181,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraCachedScale };
 		static constexpr auto VTABLE{ VTABLE::ExtraCachedScale };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCachedScale };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -4334,6 +4338,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraCombatStyle };
 		static constexpr auto VTABLE{ VTABLE::ExtraCombatStyle };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCombatStyle };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -4349,6 +4354,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraCombinedRefs };
 		static constexpr auto VTABLE{ VTABLE::ExtraCombinedRefs };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellCombinedRefs };
 
 		// members
 		std::uint8_t unk18[0x78];  // 18
@@ -4492,6 +4498,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraEnchantment };
 		static constexpr auto VTABLE{ VTABLE::ExtraEnchantment };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEnchantment };
 
 		// members
 		std::uint8_t unk18[0x10];  // 18
@@ -4507,6 +4514,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraEssentialProtected };
 		static constexpr auto VTABLE{ VTABLE::ExtraEssentialProtected };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEssentialProtected };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -4554,6 +4562,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraFlags };
 		static constexpr auto VTABLE{ VTABLE::ExtraFlags };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFlags };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -4585,6 +4594,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraForcedLandingMarker };
 		static constexpr auto VTABLE{ VTABLE::ExtraForcedLandingMarker };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kForcedLandingMarker };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -4600,6 +4610,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraForcedTarget };
 		static constexpr auto VTABLE{ VTABLE::ExtraForcedTarget };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kForcedTarget };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -4631,6 +4642,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraFromAlias };
 		static constexpr auto VTABLE{ VTABLE::ExtraFromAlias };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFromAlias };
 
 		// members
 		std::uint8_t unk18[0x10];  // 18
@@ -4646,6 +4658,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraGlobal };
 		static constexpr auto VTABLE{ VTABLE::ExtraGlobal };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kGlobal };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -4693,6 +4706,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraHasNoRumors };
 		static constexpr auto VTABLE{ VTABLE::ExtraHasNoRumors };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kNoRumors };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -4769,6 +4783,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraInitActions };
 		static constexpr auto VTABLE{ VTABLE::ExtraInitActions };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kInitActions };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -4816,6 +4831,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraInteriorLODWorldspace };
 		static constexpr auto VTABLE{ VTABLE::ExtraInteriorLODWorldspace };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kInteriorLODWorldspace };
 
 		// members
 		std::uint8_t unk18[0x18];  // 18
@@ -4831,6 +4847,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraInvestedGold };
 		static constexpr auto VTABLE{ VTABLE::ExtraInvestedGold };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRefInvestedGold };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -4894,6 +4911,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraLitWaterRefs };
 		static constexpr auto VTABLE{ VTABLE::ExtraLitWaterRefs };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLitWaterRefs };
 
 		// members
 		std::uint8_t unk18[0x10];  // 18
@@ -4957,6 +4975,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraModelSwap };
 		static constexpr auto VTABLE{ VTABLE::ExtraModelSwap };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kModelSwap };
 
 		// members
 		std::uint8_t unk18[0x10];  // 18
@@ -5004,6 +5023,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraNavMeshPortal };
 		static constexpr auto VTABLE{ VTABLE::ExtraNavMeshPortal };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kNavmeshPortal };
 
 		// members
 		std::uint8_t unk18[0x10];  // 18
@@ -5035,6 +5055,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraObjectBreakable };
 		static constexpr auto VTABLE{ VTABLE::ExtraObjectBreakable };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kObjectBreakable };
 
 		// members
 		std::uint8_t unk18[0x18];  // 18
@@ -5114,6 +5135,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraOpenCloseActivateRef };
 		static constexpr auto VTABLE{ VTABLE::ExtraOpenCloseActivateRef };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kOpenCloseActivateRef };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -5145,6 +5167,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraPackageData };
 		static constexpr auto VTABLE{ VTABLE::ExtraPackageData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPackageData };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -5224,6 +5247,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraPortalRefData };
 		static constexpr auto VTABLE{ VTABLE::ExtraPortalRefData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPortalRefData };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -5255,6 +5279,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraPrimitive };
 		static constexpr auto VTABLE{ VTABLE::ExtraPrimitive };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPrimitive };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -5286,6 +5311,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraProjectedDecalData };
 		static constexpr auto VTABLE{ VTABLE::ExtraProjectedDecalData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kProjectedDecalRef };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -5349,6 +5375,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraRangedDistOverride };
 		static constexpr auto VTABLE{ VTABLE::ExtraRangedDistOverride };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRangeDistOverride };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -5364,6 +5391,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraRank };
 		static constexpr auto VTABLE{ VTABLE::ExtraRank };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRank };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -5555,6 +5583,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraScale };
 		static constexpr auto VTABLE{ VTABLE::ExtraScale };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kScale };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -5570,6 +5599,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraSceneData };
 		static constexpr auto VTABLE{ VTABLE::ExtraSceneData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kScene };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -5742,6 +5772,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraVoiceType };
 		static constexpr auto VTABLE{ VTABLE::ExtraVoiceType };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kVoiceType };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -5789,6 +5820,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraWaterLightRefs };
 		static constexpr auto VTABLE{ VTABLE::ExtraWaterLightRefs };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kWaterLightRefs };
 
 		// members
 		std::uint8_t unk18[0x10];  // 18
