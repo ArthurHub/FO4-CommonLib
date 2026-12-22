@@ -27,6 +27,10 @@ namespace RE
 		}
 	}
 
+	/**
+	 * The engine's defaults (its constructor, OG 477218): no bench, the player as the inventory source, no item,
+	 * showFeaturedItemMessage set and the other flags clear.
+	 */
 	WorkbenchMenuBase::InitParams::InitParams()
 	{
 		workbenchFurniture.reset();

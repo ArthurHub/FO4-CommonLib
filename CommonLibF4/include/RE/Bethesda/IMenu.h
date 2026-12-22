@@ -2516,17 +2516,17 @@ namespace RE
 		public:
 			InitParams();
 
-			// members
-			ObjectRefHandle            workbenchFurniture;                // 00
-			ObjectRefHandle            inventorySource;                   // 04
-			InventoryInterface::Handle item{ 0xFFFFFFFF };                // 08
-			NiPointer<Actor>           actor{ nullptr };                  // 10
-			std::uint32_t              stack{ 0 };                        // 18
-			bool                       inspectMode{ true };               // 1C
-			bool                       inspectingSingleItem{ false };     // 1D
-			bool                       inspectingFeaturedItem{ false };   // 1E
-			bool                       showFeaturedItemMessage{ false };  // 1F
-			bool                       botCompanion{ false };             // 20
+			// members; CHANGED: inspectMode false and showFeaturedItemMessage true, the engine constructor's defaults
+			ObjectRefHandle            workbenchFurniture;               // 00
+			ObjectRefHandle            inventorySource;                  // 04
+			InventoryInterface::Handle item{ 0xFFFFFFFF };               // 08
+			NiPointer<Actor>           actor{ nullptr };                 // 10
+			std::uint32_t              stack{ 0 };                       // 18
+			bool                       inspectMode{ false };             // 1C
+			bool                       inspectingSingleItem{ false };    // 1D
+			bool                       inspectingFeaturedItem{ false };  // 1E
+			bool                       showFeaturedItemMessage{ true };  // 1F
+			bool                       botCompanion{ false };            // 20
 		};
 		static_assert(sizeof(InitParams) == 0x28);
 
