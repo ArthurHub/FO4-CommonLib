@@ -106,6 +106,7 @@ namespace RE
 	class hknpPhysicsSystem;
 	class hknpWorld;
 	class hkTaskGraph;
+	class hknpSolverData;
 	class hkTaskQueue;
 	class TESObjectREFR;
 	enum class COL_LAYER : std::uint32_t;
@@ -123,16 +124,16 @@ namespace RE
 		virtual ~bhkIWorldStepListener();  // 00
 
 		// add
-		virtual void BeforeWholePhysicsUpdate_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph);  // 01
-		virtual void BeforeWholePhysicsUpdate_FinishImpl();                                                        // 02
-		virtual void Unk_03();                                                                                     // 03
-		virtual void Unk_04();                                                                                     // 04
-		virtual void Unk_05();                                                                                     // 05
-		virtual void Unk_06();                                                                                     // 06 - the rigid body manager's BetweenPhysicsCollideAndSolve_FinishImpl
-		virtual void Unk_07();                                                                                     // 07
-		virtual void Unk_08();                                                                                     // 08
-		virtual void AfterWholePhysicsUpdate_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph);   // 09
-		virtual void Unk_0A();                                                                                     // 0A
+		virtual void BeforeWholePhysicsUpdate_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph);         // 01
+		virtual void BeforeWholePhysicsUpdate_FinishImpl();                                                               // 02
+		virtual void Unk_03();                                                                                            // 03
+		virtual void Unk_04();                                                                                            // 04
+		virtual void Unk_05();                                                                                            // 05
+		virtual void BetweenPhysicsCollideAndSolve_FinishImpl(hknpSolverData* a_solverData, float a_unk2, float a_unk3);  // 06 - RENAMED: was Unk_06(); the PDB's name and arguments (bhkCharRigidBodyManager's)
+		virtual void Unk_07();                                                                                            // 07
+		virtual void Unk_08();                                                                                            // 08
+		virtual void AfterWholePhysicsUpdate_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph);          // 09
+		virtual void Unk_0A();                                                                                            // 0A
 
 		// members
 		BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>>>* deferredReleaseColObjs;  // 08
