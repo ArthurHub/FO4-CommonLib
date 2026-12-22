@@ -2143,7 +2143,7 @@ namespace RE
 		bool ClearFavorite()
 		{
 			using func_t = decltype(&ExtraDataList::ClearFavorite);
-			static REL::Relocation<func_t> func{ REL::VariantID(254434, 2190191, 0x8B340) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(254434, 2190191, 0x8B340) };  // VR: tested
 			return func(this);
 		}
 
