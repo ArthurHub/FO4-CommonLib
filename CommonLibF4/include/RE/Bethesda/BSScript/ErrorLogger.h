@@ -51,6 +51,17 @@ namespace RE
 			virtual void PostErrorImpl(const ICachedErrorMessage* a_errMsg, Severity a_severity) = 0;  // 01
 			virtual void ResetImpl() { return; }                                                       // 02
 
+			/**
+			 * Posts a_message at a_severity: counts warnings and worse for this thread, writes the message through
+			 * PostErrorImpl and sends a LogEvent (the message, a_severity, logName) to the logger's sinks.
+			 */
+			void PostCachedError(const ICachedErrorMessage& a_message, Severity a_severity)
+			{
+				using func_t = decltype(&ErrorLogger::PostCachedError);
+				static REL::Relocation<func_t> func{ REL::RelocationID(761984, 2314739) };  // VR: tested
+				return func(this, a_message, a_severity);
+			}
+
 			// members
 			const BSFixedString                                          logName;       // 60
 			BSSpinLock                                                   dataLock;      // 68

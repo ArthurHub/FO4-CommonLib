@@ -70,6 +70,19 @@ namespace RE
 				return func(this, a_obj);
 			}
 
+			static constexpr REL::RelocationID LoadFromBoundInfoBufferID{ 294775, 2314375 };  // VR: checked
+
+			/**
+			 * Reads the scripts bound to a_objHandle from a save through a_handleReaderWriter and a_storage. It runs
+			 * only while a save loads: call it from a hook of LoadFromBoundInfoBufferID.
+			 */
+			void LoadFromBoundInfoBuffer(std::size_t a_objHandle, IHandleReaderWriter& a_handleReaderWriter, BSStorage& a_storage)
+			{
+				using func_t = decltype(&ObjectBindPolicy::LoadFromBoundInfoBuffer);
+				static REL::Relocation<func_t> func{ REL::RelocationID(294775, 2314375) };  // VR: checked
+				return func(this, a_objHandle, a_handleReaderWriter, a_storage);
+			}
+
 			// members
 			IVirtualMachine*                                                           vm;                   // 10
 			IVMObjectBindInterface*                                                    bindInterface;        // 18

@@ -79,6 +79,7 @@ namespace RE
 	struct BGSOnPlayerUseWorkBenchEvent;
 	struct BGSOnSpeechChallengeAvailable;
 	struct BGSRadiationDamageEvent;
+	struct HolotapeChatterEvent;
 	struct PositionPlayerEvent;
 	struct TESActivateEvent;
 	struct TESActiveEffectApplyRemoveEvent;
@@ -168,10 +169,10 @@ namespace RE
 				return;
 			}
 
-			using handle_t = ObjectRefHandle*(TESObjectREFR*, ObjectRefHandle*);  // TESObjectREFR::GetHandle
+			using handle_t = ObjectRefHandle*(TESObjectREFR*, ObjectRefHandle*);                 // TESObjectREFR::GetHandle
 			static REL::Relocation<handle_t*> getHandle{ REL::RelocationID(1573130, 2201196) };  // VR: tested
-			using add_t = void(ObjectRefHandle&);                                       // DeferredDeleter::Add
-			static REL::Relocation<add_t*> add{ REL::RelocationID(1008116, 2228656) };  // VR: tested
+			using add_t = void(ObjectRefHandle&);                                                // DeferredDeleter::Add
+			static REL::Relocation<add_t*> add{ REL::RelocationID(1008116, 2228656) };           // VR: tested
 			ObjectRefHandle                handle;
 			add(*getHandle(a_ref, std::addressof(handle)));
 		}
@@ -208,6 +209,39 @@ namespace RE
 			using func_t = decltype(&DetectionLOSToTarget);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1239758, 2251038) };  // VR: tested
 			return func(a_actor, a_target, a_pickPerformed);
+		}
+
+		/**
+		 * ObjectReference.PlaceAtMe's native: places a_count new references of a_form at a_target and returns the last
+		 * one. A null a_form logs a Papyrus error on the stack and gives null; a null a_target gives null.
+		 */
+		inline TESObjectREFR* PlaceAtMe(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_target, TESForm* a_form, std::int32_t a_count, bool a_forcePersist, bool a_initiallyDisabled, bool a_deleteWhenAble)
+		{
+			if (!a_target) {
+				return nullptr;
+			}
+
+			struct Self  // the native's self, a RefrOrInventoryObj: a reference, else the container of an inventory item
+			{
+				TESObjectREFR* ref;
+				TESObjectREFR* container;
+				std::uint16_t  uniqueID;
+			} self{ a_target, nullptr, 0 };
+			using func_t = TESObjectREFR*(BSScript::IVirtualMachine*, std::uint32_t, Self*, TESForm*, std::int32_t, bool, bool, bool);
+			static REL::Relocation<func_t*> func{ REL::RelocationID(984532, 2253499) };  // VR: tested
+			return func(a_vm, a_stackID, std::addressof(self), a_form, a_count, a_forcePersist, a_initiallyDisabled, a_deleteWhenAble);
+		}
+
+		/**
+		 * The worker of ObjectReference.AttachModToInventoryItem (a_attach set), RemoveModFromInventoryItem and
+		 * RemoveAllModsFromInventoryItem (a_mod null): changes a_mod on the one a_item a_ref holds. False, with a Papyrus
+		 * error on the stack, when a_item isn't a bound object or a_ref holds none or more than one.
+		 */
+		inline bool ModifyInventoryItemMod(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_ref, TESForm* a_item, BGSMod::Attachment::Mod* a_mod, bool a_attach)
+		{
+			using func_t = decltype(&ModifyInventoryItemMod);
+			static REL::Relocation<func_t> func{ REL::RelocationID(608383, 2254249) };  // VR: tested
+			return func(a_vm, a_stackID, a_ref, a_item, a_mod, a_attach);
 		}
 
 		// What ObjectReference.GetWorkshopResourceObjects walks the workshop's linked references with: collects the ones with the
@@ -792,6 +826,61 @@ namespace RE
 			BSTHashMap<std::uint64_t, BSTSmartPointer<Internal::RadiationDamageRegistrationList>>  radiationDamageEvents;   // A0
 		};
 		static_assert(sizeof(CombatEventHandler) == 0xD0);
+
+		class __declspec(novtable) FragmentEventHandler :
+			public BSTEventSink<TerminalMenuItemRunEvent>,  // 00
+			public BSTEventSink<TESPackageEvent>,           // 08
+			public BSTEventSink<TESPerkEntryRunEvent>,      // 10
+			public BSTEventSink<TESQuestStageEvent>,        // 18
+			public BSTEventSink<TESSceneActionEvent>,       // 20
+			public BSTEventSink<TESSceneEvent>,             // 28
+			public BSTEventSink<TESScenePhaseEvent>,        // 30
+			public BSTEventSink<TESTopicInfoEvent>,         // 38
+			public BSTSingletonSDM<FragmentEventHandler>    // 40
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript__FragmentEventHandler };
+			static constexpr auto VTABLE{ VTABLE::GameScript__FragmentEventHandler };
+
+			[[nodiscard]] static FragmentEventHandler* GetSingleton()
+			{
+				static REL::Relocation<FragmentEventHandler**> singleton{ REL::RelocationID(1417043, 2701848) };  // VR: checked
+				return *singleton;
+			}
+
+			// members
+			GameVM*                                    gameVM;          // 48
+			FragmentSystem*                            fragmentSystem;  // 50
+			HandlePolicy*                              handlePolicy;    // 58
+			BSTSmartPointer<BSScript::IVirtualMachine> vm;              // 60
+		};
+		static_assert(sizeof(FragmentEventHandler) == 0x68);
+
+		class __declspec(novtable) InventoryEventHandler :
+			public BSTEventSink<HolotapeChatterEvent>,      // 00
+			public BSTEventSink<HolotapePlayEvent>,         // 08
+			public BSTEventSink<TESContainerChangedEvent>,  // 10
+			public BSTEventSink<TESEquipEvent>,             // 18
+			public BSTSingletonSDM<InventoryEventHandler>   // 20
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript__InventoryEventHandler };
+			static constexpr auto VTABLE{ VTABLE::GameScript__InventoryEventHandler };
+
+			[[nodiscard]] static InventoryEventHandler* GetSingleton()
+			{
+				static REL::Relocation<InventoryEventHandler**> singleton{ REL::RelocationID(1576434, 2701878) };  // VR: checked
+				return *singleton;
+			}
+
+			// members
+			GameVM*                                    gameVM;               // 28
+			HandlePolicy*                              handlePolicy;         // 30
+			BSTSmartPointer<BSScript::IVirtualMachine> vm;                   // 38
+			BSSpinLock                                 inventoryFilterLock;  // 40
+			BSTHashMap<BSScript::Object*, void*>       inventoryFilters;     // 48 - each script object's filter list, a reference-counted object
+		};
+		static_assert(sizeof(InventoryEventHandler) == 0x78);
 
 		class RefrOrInventoryObj
 		{

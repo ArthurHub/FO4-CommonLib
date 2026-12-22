@@ -200,6 +200,92 @@ namespace RE
 			std::uint32_t                      GetPropertyIndex(const BSFixedString& a_name) const;
 			[[nodiscard]] constexpr bool       HasPropertyGroups() const;
 
+			// Variable indices below count the parents' variables first, as an object's variables array holds them.
+			// a_validOnly: true answers only for a type linked valid, false for one linked with errors too.
+
+			/**
+			 * The name of variable a_index into a_name; false when there is no such variable.
+			 */
+			bool GetNameForVariable(BSFixedString& a_name, std::uint32_t a_index) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetNameForVariable);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1239215, 2314539) };  // VR: tested
+				return func(this, a_name, a_index);
+			}
+
+			/**
+			 * The index of the variable a_name, or 0xFFFFFFFF when the type has none of that name.
+			 */
+			[[nodiscard]] std::uint32_t GetVariableIndex(const BSFixedString& a_name) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetVariableIndex);
+				static REL::Relocation<func_t> func{ REL::RelocationID(600208, 2314541) };  // VR: tested
+				return func(this, a_name);
+			}
+
+			/**
+			 * Whether variable a_index is const (a const property's backing variable).
+			 */
+			[[nodiscard]] bool GetVariableIsConst(std::uint32_t a_index, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetVariableIsConst);
+				static REL::Relocation<func_t> func{ REL::RelocationID(806593, 2314522) };  // VR: tested
+				return func(this, a_index, a_validOnly);
+			}
+
+			/**
+			 * Fills a_map with each variable's name and index: the parents' too when a_includeParents is set. One entry
+			 * per name: a script may declare a variable named like an ancestor's, and then only one of the two is in it.
+			 */
+			void GetVariableHash(BSTScrapHashMap<BSFixedString, std::uint32_t>& a_map, bool a_includeParents) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetVariableHash);
+				static REL::Relocation<func_t> func{ REL::RelocationID(920988, 2314537) };  // VR: tested
+				return func(this, a_map, a_includeParents);
+			}
+
+			/**
+			 * The mask of the user flag a_flag (1 << its position in the type's flags), 0 when the type has none.
+			 */
+			[[nodiscard]] std::uint32_t GetUserFlagValue(const BSFixedString& a_flag, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetUserFlagValue);
+				static REL::Relocation<func_t> func{ REL::RelocationID(156806, 2314516) };  // VR: tested
+				return func(this, a_flag, a_validOnly);
+			}
+
+			/**
+			 * The named state a_name of a linked type (the name compared without case), or null.
+			 */
+			[[nodiscard]] const NamedStateInfo* FindLinkedState(const char* a_name) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::FindLinkedState);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1286858, 2314582) };  // VR: tested
+				return func(this, a_name);
+			}
+
+			/**
+			 * The global function a_name into a_function; false when the type has none. With a_validOnly clear, an
+			 * unlinked type's native functions are searched too.
+			 */
+			bool GetStaticFunction(const BSFixedString& a_name, BSTSmartPointer<IFunction>& a_function, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetStaticFunction);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1442352, 2314530) };  // VR: tested
+				return func(this, a_name, a_function, a_validOnly);
+			}
+
+			/**
+			 * The member function a_name of state a_state (empty: the empty state) into a_function; false when there
+			 * is none.
+			 */
+			bool GetStateFunction(const BSFixedString& a_state, const BSFixedString& a_name, BSTSmartPointer<IFunction>& a_function, bool a_validOnly) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::GetStateFunction);
+				static REL::Relocation<func_t> func{ REL::RelocationID(603174, 2314534) };  // VR: tested
+				return func(this, a_state, a_name, a_function, a_validOnly);
+			}
+
 			// members
 			BSFixedString                                name;                               // 10
 			BSTSmartPointer<ObjectTypeInfo>              parentTypeInfo;                     // 18

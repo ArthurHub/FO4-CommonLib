@@ -198,6 +198,17 @@ namespace RE
 
 			void reset();
 
+			/**
+			 * Releases the object, struct or array the variable holds: its value becomes null and it keeps its type
+			 * (Variable::Cleanup writes only the value). A variable of another type is left alone.
+			 */
+			void ClearRefVariables()
+			{
+				using func_t = decltype(&Variable::ClearRefVariables);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1543179, 2314484) };  // VR: tested
+				return func(this);
+			}
+
 		private:
 			friend detail::variable_raw_accessor;
 
