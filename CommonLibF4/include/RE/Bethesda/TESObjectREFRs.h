@@ -10,6 +10,7 @@
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/Bethesda/TESForms.h"
+#include "RE/Bethesda/UserEvents.h"
 #include "RE/Havok/hknpBodyId.h"
 #include "RE/Havok/hknpClosestUniqueBodyIdHitCollector.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -1733,6 +1734,277 @@ namespace RE
 		{
 			using func_t = decltype(&TESObjectREFR::GetCarryWeight);
 			static REL::Relocation<func_t> func{ REL::RelocationID(362323, 2229868) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Disables a_userEvents for the player through the reference's own input layer (its ExtraInputEnableLayer, made
+		 * on first use with a_debugName). ReenableInputForPlayer lifts it.
+		 */
+		void DisableInputForPlayer(const char* a_debugName, UEFlag a_userEvents)
+		{
+			using func_t = decltype(&TESObjectREFR::DisableInputForPlayer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(53346, 2200872) };  // VR: tested
+			return func(this, a_debugName, a_userEvents);
+		}
+
+		/**
+		 * Releases the input layer DisableInputForPlayer gave the reference, and its ExtraInputEnableLayer.
+		 */
+		void ReenableInputForPlayer()
+		{
+			using func_t = decltype(&TESObjectREFR::ReenableInputForPlayer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(478350, 2200873) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Adds a_count of the item a_item stands for to the inventory: its base object with a copy of its extra data (a
+		 * weapon's loaded ammo too). Needs a container; a_item stays in the world (MarkAsPickedUp takes it out).
+		 */
+		void AddReferenceItem(TESObjectREFR* a_item, std::int32_t a_count)
+		{
+			using func_t = decltype(&TESObjectREFR::AddReferenceItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1264370, 2200917) };  // VR: tested
+			return func(this, a_item, a_count);
+		}
+
+		/**
+		 * Sends the reference's TESInitScriptEvent, which initializes its scripts; nothing for a deleted reference.
+		 */
+		void InitScripts()
+		{
+			using func_t = decltype(&TESObjectREFR::InitScripts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(929696, 2200962) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Gives a movable reference that isn't an actor an ExtraStartingPosition (SetStartingPosition) when it has none.
+		 */
+		void EnsureStartingPosition()
+		{
+			using func_t = decltype(&TESObjectREFR::EnsureStartingPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1042536, 2200897) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The index, in its inventory item, of the stack whose instance data is a_object's; -1 when the inventory list
+		 * has no such stack.
+		 */
+		[[nodiscard]] std::uint32_t GetInventoryItemStack(const BGSObjectInstance& a_object) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetInventoryItemStack);
+			static REL::Relocation<func_t> func{ REL::RelocationID(156363, 2200972) };  // VR: tested
+			return func(this, a_object);
+		}
+
+		/**
+		 * Whether the inventory holds a_object: a stack of it (GetInventoryItemStack), or without an inventory list, an
+		 * entry of the base container (only for an object without instance data).
+		 */
+		[[nodiscard]] bool HasInventoryItem(const BGSObjectInstance& a_object) const
+		{
+			using func_t = decltype(&TESObjectREFR::HasInventoryItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(501661, 2200973) };  // VR: tested
+			return func(this, a_object);
+		}
+
+		/**
+		 * The instance data of the stack at a_stackIndex of a_object's inventory item, null without one.
+		 */
+		[[nodiscard]] TBO_InstanceData* GetInventoryItemInstanceData(TESBoundObject* a_object, std::uint32_t a_stackIndex) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetInventoryItemInstanceData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(142432, 2200974) };  // VR: tested
+			return func(this, a_object, a_stackIndex);
+		}
+
+		/**
+		 * Sets the owner of the stack at a_stackIndex of a_object's inventory item. A stack of several items gives one
+		 * up: the owner goes to a new stack of one, linked after it.
+		 */
+		void SetItemOwnership(TESBoundObject* a_object, std::uint32_t a_stackIndex, TESForm* a_owner)
+		{
+			using func_t = decltype(&TESObjectREFR::SetItemOwnership);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1486548, 2200967) };  // VR: tested
+			return func(this, a_object, a_stackIndex, a_owner);
+		}
+
+		/**
+		 * Copies the inventory into a_target's (made from its base container when it has none; emptied first with
+		 * a_clearTarget), equipped stacks only with a_includeEquipped. Without a list, the base container's entries go.
+		 */
+		void CopyInventoryList(TESObjectREFR* a_target, bool a_clearTarget, bool a_includeEquipped) const
+		{
+			using func_t = decltype(&TESObjectREFR::CopyInventoryList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(58209, 2200955) };  // VR: tested
+			return func(this, a_target, a_clearTarget, a_includeEquipped);
+		}
+
+		/**
+		 * When the base container has leveled or templated entries: makes the inventory list if there is none, adds the
+		 * leveled items (InitLeveledItems), applies ExtraContainer's changes unless a_skipContainerExtra, and inits the
+		 * scripts. True when the base needed it; an actor's power armor is seen to as well.
+		 */
+		bool InitInventoryIfRequired(bool a_skipContainerExtra)
+		{
+			using func_t = decltype(&TESObjectREFR::InitInventoryIfRequired);
+			static REL::Relocation<func_t> func{ REL::RelocationID(957249, 2200961) };  // VR: tested
+			return func(this, a_skipContainerExtra);
+		}
+
+		/**
+		 * Adds what the base container's leveled lists give at the reference's level (GetCalcLevel), and an actor's
+		 * outfit items, to the inventory. Each call rolls and adds again.
+		 */
+		void InitLeveledItems()
+		{
+			using func_t = decltype(&TESObjectREFR::InitLeveledItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(69131, 2200959) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The reference's level: an actor's base actor data level (TESActorBaseData::GetLevel), the level the engine
+		 * calculates for any other reference.
+		 */
+		[[nodiscard]] std::uint16_t GetCalcLevel() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetCalcLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(902237, 2200965) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The radio the reference receives: its ExtraRadioReceiver's data, else a radio activator base's. False, and
+		 * a_data untouched, for neither.
+		 */
+		bool GetCurrentReceiverData(TESObjectACTIDefs::RadioReceiverData& a_data) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetCurrentReceiverData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1546850, 2202588) };  // VR: tested
+			return func(this, a_data);
+		}
+
+		/**
+		 * Takes a picked-up item out of the world: off its dropper's dropped-item list, then deleted (SetDelete),
+		 * altered and without 3D. AddReferenceItem is what puts it in the inventory.
+		 */
+		void MarkAsPickedUp()
+		{
+			using func_t = decltype(&TESObjectREFR::MarkAsPickedUp);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1349337, 2201155) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Records the transform of the reference's attach node, composed up its 3D's parents, with
+		 * ExtraDataList::SetAttachNodeInitialTransform; only for a reference flagged for it (inGameFormFlags bit 2).
+		 */
+		void StoreRefAttachNodeInitialPosition()
+		{
+			using func_t = decltype(&TESObjectREFR::StoreRefAttachNodeInitialPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1192424, 2202701) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Puts a_data (or, when null, the reference's ExtraRagDollData) on the loaded 3D's ragdoll; without 3D, keeps a
+		 * copy of a_data in the extra data for later.
+		 */
+		void RestoreRagDollData(RagDollData* a_data)
+		{
+			using func_t = decltype(&TESObjectREFR::RestoreRagDollData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1341982, 2200875) };  // VR: tested
+			return func(this, a_data);
+		}
+
+		/**
+		 * The half extents of the reference's primitive (ExtraPrimitive), else of its multibound data, else a zero
+		 * point; never null.
+		 */
+		[[nodiscard]] const NiPoint3* GetMultiBoundHalfExtent()
+		{
+			using func_t = decltype(&TESObjectREFR::GetMultiBoundHalfExtent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(648171, 2202666) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Frees loadedData and its hold on the 3D, without taking the 3D out of the scene: the engine calls it once the
+		 * 3D is unloaded.
+		 */
+		void FreeLoadedData()
+		{
+			using func_t = decltype(&TESObjectREFR::FreeLoadedData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1487638, 2201211) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Ends the reference's current actions of a type (a BGSSceneAction::SCENE_ACTION_TYPE) in its current scene, if
+		 * it is in one (BGSScene::SetCurrentActionComplete).
+		 */
+		void SetCurrentSceneActionComplete(std::uint32_t a_actionType)
+		{
+			using func_t = decltype(&TESObjectREFR::SetCurrentSceneActionComplete);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1221698, 2200883) };  // VR: tested
+			return func(this, a_actionType);
+		}
+
+		/**
+		 * On an actor, attaches a_weapon's embedded weapon model to the node of a_3D its equip slot's body part names,
+		 * unless it is there already. Does nothing for another reference.
+		 */
+		void AttachEmbeddedWeapon(TESObjectWEAP* a_weapon, NiAVObject* a_3D)
+		{
+			using func_t = decltype(&TESObjectREFR::AttachEmbeddedWeapon);
+			static REL::Relocation<func_t> func{ REL::RelocationID(61752, 2201052) };  // VR: tested
+			return func(this, a_weapon, a_3D);
+		}
+
+		/**
+		 * For a reference made in game that has a location ref type and an ExtraLocation, registers it again as that
+		 * location's special reference (BGSLocation::AddNewSpecialRef); nothing while the data loads.
+		 */
+		static void CleanUpNewSpecialRef(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&TESObjectREFR::CleanUpNewSpecialRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(220059, 2202678) };  // VR: tested
+			return func(a_ref);
+		}
+
+		/**
+		 * The height of the base object's bound (its bound max z less its min z), a default without a base.
+		 */
+		[[nodiscard]] float GetModelBoundHeight() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetModelBoundHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1578647, 2201079) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the engine's rules make the reference persist: its base object's type (a teleport or random door, ...)
+		 * or its extra data. The engine's bool argument is unused on every runtime.
+		 */
+		[[nodiscard]] bool MustRefPersist() const
+		{
+			using func_t = decltype(&TESObjectREFR::MustRefPersist);
+			static REL::Relocation<func_t> func{ REL::RelocationID(521148, 2200817) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the reference was open when its record was loaded: its open state (ExtraDataList::GetAction(8)),
+		 * inverted when the save records it changed (change flag 0x400000).
+		 */
+		[[nodiscard]] bool GetOriginalOpenByDefaultState() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetOriginalOpenByDefaultState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1493784, 2200851) };  // VR: tested
 			return func(this);
 		}
 

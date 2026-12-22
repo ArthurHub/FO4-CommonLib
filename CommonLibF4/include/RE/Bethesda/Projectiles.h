@@ -182,6 +182,50 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Spawns the projectile's explosion when it is due this update (a_delta seconds) and returns it; null when none
+		 * goes off.
+		 */
+		Explosion* CheckExplosion(float a_delta)
+		{
+			using func_t = decltype(&Projectile::CheckExplosion);
+			static REL::Relocation<func_t> func{ REL::RelocationID(920817, 2237075) };  // VR: tested
+			return func(this, a_delta);
+		}
+
+		/**
+		 * Moves the projectile from a_from to a_to: casts its collision along the way, handles what it hits
+		 * (HandleHits, which may kill it) and sets its position. A kind that dies outside the loaded area (a missile)
+		 * is killed instead of moved when a_to is outside it.
+		 */
+		void Move(const NiPoint3& a_from, const NiPoint3& a_to)
+		{
+			using func_t = decltype(&Projectile::Move);
+			static REL::Relocation<func_t> func{ REL::RelocationID(627398, 2237050) };  // VR: tested
+			return func(this, a_from, a_to);
+		}
+
+		/**
+		 * Sets data.angle's z and x (radians) from a_rotation's Euler angles, x clamped to the engine's pitch limit.
+		 */
+		void SetProjectileOrientation(const NiMatrix3& a_rotation)
+		{
+			using func_t = decltype(&Projectile::SetProjectileOrientation);
+			static REL::Relocation<func_t> func{ REL::VariantID(1106951, 2236993, 0x1052910) };  // VR: tested
+			return func(this, a_rotation);
+		}
+
+		/**
+		 * Puts the reference's position into a_3D's local translate (a_3D null: its own 3D), and with a_rotate its
+		 * angles into the local rotation; a_tilt tilts it along the movement for a projectile flagged for it.
+		 */
+		void Sync3DWithReference(bool a_rotate, bool a_tilt, NiAVObject* a_3D)
+		{
+			using func_t = decltype(&Projectile::Sync3DWithReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(954496, 2237070) };  // VR: tested
+			return func(this, a_rotate, a_tilt, a_3D);
+		}
+
 		// members
 		BSTArray<ImpactData>                                   impacts;              // 110
 		NiTransform                                            followOffset;         // 130
@@ -243,6 +287,17 @@ namespace RE
 
 		// add
 		virtual bool ShouldReorient() const;  // EA
+
+		/**
+		 * Sticks the missile to what its last impact hit (an actor: its closest bone), or kills it when that impact has
+		 * no body; nothing without 3D or an impact.
+		 */
+		void ProcessStick()
+		{
+			using func_t = decltype(&MissileProjectile::ProcessStick);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1389073, 2236899) };  // VR: tested
+			return func(this);
+		}
 
 		// members
 		NiMatrix3                                dismemberedLimbRotation;  // 270, VR 280
