@@ -36,28 +36,28 @@ namespace RE
 		virtual ~NiStream();  // 00
 
 		// add
-		bool          Load(NiBinaryStream* a_istr);                         // 01
-		bool          Load(char* a_buffer, std::uint64_t a_bufferSize);     // 02
-		bool          Load(const char* a_fileName);                         // 03
-		bool          Save(NiBinaryStream* a_ostr);                         // 04
-		bool          Save(char*& a_buffer, std::uint64_t& a_bufferSize);   // 05
-		bool          Save(const char* a_fileName);                         // 06
-		bool          RegisterFixedString(const BSFixedString& a_string);   // 07
-		bool          RegisterSaveObject(NiObject* a_object);               // 08
-		void          ChangeObject(NiObject* a_newObject);                  // 09
-		std::uint32_t GetLinkIDFromObject(const NiObject* a_object) const;  // 0A
-		void          SaveLinkID(const NiObject* a_object);                 // 0B
-		bool          LoadHeader();                                         // 0C
-		void          SaveHeader();                                         // 0D
-		bool          LoadStream();                                         // 0E
-		bool          SaveStream();                                         // 0F
-		void          RegisterObjects();                                    // 10
-		void          LoadTopLevelObjects();                                // 11
-		void          SaveTopLevelObjects();                                // 12
-		bool          LoadObject();                                         // 13
-		std::uint64_t PreSaveObjectSizeTable();                             // 14
-		bool          SaveObjectSizeTable(std::uint64_t a_startOffset);     // 15
-		bool          LoadObjectSizeTable();                                // 16
+		virtual bool          Load(NiBinaryStream* a_istr);                         // 01
+		virtual bool          Load(char* a_buffer, std::uint64_t a_bufferSize);     // 02
+		virtual bool          Load(const char* a_fileName);                         // 03
+		virtual bool          Save(NiBinaryStream* a_ostr);                         // 04
+		virtual bool          Save(char*& a_buffer, std::uint64_t& a_bufferSize);   // 05
+		virtual bool          Save(const char* a_fileName);                         // 06
+		virtual bool          RegisterFixedString(const BSFixedString& a_string);   // 07
+		virtual bool          RegisterSaveObject(NiObject* a_object);               // 08
+		virtual void          ChangeObject(NiObject* a_newObject);                  // 09
+		virtual std::uint32_t GetLinkIDFromObject(const NiObject* a_object) const;  // 0A
+		virtual void          SaveLinkID(const NiObject* a_object);                 // 0B
+		virtual bool          LoadHeader();                                         // 0C
+		virtual void          SaveHeader();                                         // 0D
+		virtual bool          LoadStream();                                         // 0E
+		virtual bool          SaveStream();                                         // 0F
+		virtual void          RegisterObjects();                                    // 10
+		virtual void          LoadTopLevelObjects();                                // 11
+		virtual void          SaveTopLevelObjects();                                // 12
+		virtual bool          LoadObject();                                         // 13
+		virtual std::uint64_t PreSaveObjectSizeTable();                             // 14
+		virtual bool          SaveObjectSizeTable(std::uint64_t a_startOffset);     // 15
+		virtual bool          LoadObjectSizeTable();                                // 16
 
 		[[nodiscard]] std::string_view GetFileName() const { return fileName; }
 
