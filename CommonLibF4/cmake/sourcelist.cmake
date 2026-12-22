@@ -47,6 +47,7 @@ set(SOURCES
 	include/RE/Bethesda/BGSSynchronizedAnimationManager.h
 	include/RE/Bethesda/BGSTerrainManager.h
 	include/RE/Bethesda/BGSTextureSet.h
+	include/RE/Bethesda/BSAnimNote.h
 	include/RE/Bethesda/BSAnimationGraph.h
 	include/RE/Bethesda/BSAnimationGraphChannel.h
 	include/RE/Bethesda/BSAttachTechniques.h
@@ -456,6 +457,7 @@ set(SOURCES
 	include/RE/NetImmerse/NiFrustum.h
 	include/RE/NetImmerse/NiFrustumPlanes.h
 	include/RE/NetImmerse/NiGeometry.h
+	include/RE/NetImmerse/NiInterpolator.h
 	include/RE/NetImmerse/NiLight.h
 	include/RE/NetImmerse/NiMatrix3.h
 	include/RE/NetImmerse/NiMemStream.h

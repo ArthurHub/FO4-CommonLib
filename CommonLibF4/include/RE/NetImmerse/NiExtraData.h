@@ -163,4 +163,417 @@ namespace RE
 		std::uint32_t size;   // 20
 	};
 	static_assert(sizeof(NiBinaryExtraData) == 0x28);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSClothExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSClothExtraData };
+		static constexpr auto VTABLE{ VTABLE::BSClothExtraData };
+
+		// members
+		std::uint8_t unk18[0x68];  // 18
+	};
+	static_assert(sizeof(BSClothExtraData) == 0x80);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSFaceGenAnimationData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSFaceGenAnimationData };
+		static constexpr auto VTABLE{ VTABLE::BSFaceGenAnimationData };
+
+		// members
+		std::uint8_t unk18[0x2D0];  // 18
+	};
+	static_assert(sizeof(BSFaceGenAnimationData) == 0x2E8);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiTextKeyExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiTextKeyExtraData };
+		static constexpr auto VTABLE{ VTABLE::NiTextKeyExtraData };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::NiTextKeyExtraData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(NiTextKeyExtraData) == 0x28);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSBoneLODExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSBoneLODExtraData };
+		static constexpr auto VTABLE{ VTABLE::BSBoneLODExtraData };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(BSBoneLODExtraData) == 0x30);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSBoneMap :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSBoneMap };
+		static constexpr auto VTABLE{ VTABLE::BSBoneMap };
+
+		// members
+		std::uint8_t unk18[0x30];  // 18
+	};
+	static_assert(sizeof(BSBoneMap) == 0x48);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSDismembermentExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDismembermentExtraData };
+		static constexpr auto VTABLE{ VTABLE::BSDismembermentExtraData };
+
+		// members
+		std::uint8_t unk18[0x180];  // 18
+	};
+	static_assert(sizeof(BSDismembermentExtraData) == 0x198);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSDismembermentLimbExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDismembermentLimbExtraData };
+		static constexpr auto VTABLE{ VTABLE::BSDismembermentLimbExtraData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(BSDismembermentLimbExtraData) == 0x20);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSDynPosData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDynPosData };
+		static constexpr auto VTABLE{ VTABLE::BSDynPosData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(BSDynPosData) == 0x20);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiFloatsExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiFloatsExtraData };
+		static constexpr auto VTABLE{ VTABLE::NiFloatsExtraData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(NiFloatsExtraData) == 0x28);
+
+	/**
+	 * A NiFloatsExtraData of the engine's. It adds no fields to NiFloatsExtraData.
+	 */
+	class __declspec(novtable) BSEyeCenterExtraData :
+		public NiFloatsExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSEyeCenterExtraData };
+		static constexpr auto VTABLE{ VTABLE::BSEyeCenterExtraData };
+	};
+	static_assert(sizeof(BSEyeCenterExtraData) == 0x28);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSFaceGenBaseMorphExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSFaceGenBaseMorphExtraData };
+		static constexpr auto VTABLE{ VTABLE::BSFaceGenBaseMorphExtraData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(BSFaceGenBaseMorphExtraData) == 0x28);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSFaceGenModelExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSFaceGenModelExtraData };
+		static constexpr auto VTABLE{ VTABLE::BSFaceGenModelExtraData };
+
+		// members
+		std::uint8_t unk18[0x408];  // 18
+	};
+	static_assert(sizeof(BSFaceGenModelExtraData) == 0x420);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSFurnitureMarkerNode :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSFurnitureMarkerNode };
+		static constexpr auto VTABLE{ VTABLE::BSFurnitureMarkerNode };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(BSFurnitureMarkerNode) == 0x30);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSInvMarker :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSInvMarker };
+		static constexpr auto VTABLE{ VTABLE::BSInvMarker };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(BSInvMarker) == 0x28);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSNonUniformScaleExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSNonUniformScaleExtraData };
+		static constexpr auto VTABLE{ VTABLE::BSNonUniformScaleExtraData };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSNonUniformScaleExtraData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(BSNonUniformScaleExtraData) == 0x28);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPackedCombinedGeomDataExtra :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPackedCombinedGeomDataExtra };
+		static constexpr auto VTABLE{ VTABLE::BSPackedCombinedGeomDataExtra };
+
+		// members
+		std::uint8_t unk18[0x98];  // 18
+	};
+	static_assert(sizeof(BSPackedCombinedGeomDataExtra) == 0xB0);
+
+	/**
+	 * A BSPackedCombinedGeomDataExtra of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPackedCombinedSharedGeomDataExtra :
+		public BSPackedCombinedGeomDataExtra  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPackedCombinedSharedGeomDataExtra };
+		static constexpr auto VTABLE{ VTABLE::BSPackedCombinedSharedGeomDataExtra };
+
+		// members
+		std::uint8_t unkB0[0x8];  // B0
+	};
+	static_assert(sizeof(BSPackedCombinedSharedGeomDataExtra) == 0xB8);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPositionData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPositionData };
+		static constexpr auto VTABLE{ VTABLE::BSPositionData };
+
+		// members
+		std::uint8_t unk18[0x20];  // 18
+	};
+	static_assert(sizeof(BSPositionData) == 0x38);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSSegmentDataStorage :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSegmentDataStorage };
+		static constexpr auto VTABLE{ VTABLE::BSSegmentDataStorage };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(BSSegmentDataStorage) == 0x20);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSShaderMaterialExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSShaderMaterialExtraData };
+		static constexpr auto VTABLE{ VTABLE::BSShaderMaterialExtraData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(BSShaderMaterialExtraData) == 0x20);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSSplatterExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSplatterExtraData };
+		static constexpr auto VTABLE{ VTABLE::BSSplatterExtraData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(BSSplatterExtraData) == 0x28);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSTransformExtra :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSTransformExtra };
+		static constexpr auto VTABLE{ VTABLE::BSTransformExtra };
+
+		// members
+		std::uint8_t unk18[0x48];  // 18
+	};
+	static_assert(sizeof(BSTransformExtra) == 0x60);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiIntegersExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiIntegersExtraData };
+		static constexpr auto VTABLE{ VTABLE::NiIntegersExtraData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(NiIntegersExtraData) == 0x28);
+
+	/**
+	 * A NiIntegersExtraData of the engine's. It adds no fields to NiIntegersExtraData.
+	 */
+	class __declspec(novtable) BSWArray :
+		public NiIntegersExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSWArray };
+		static constexpr auto VTABLE{ VTABLE::BSWArray };
+	};
+	static_assert(sizeof(BSWArray) == 0x28);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiStringsExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiStringsExtraData };
+		static constexpr auto VTABLE{ VTABLE::NiStringsExtraData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(NiStringsExtraData) == 0x28);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiSwitchStringExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiSwitchStringExtraData };
+		static constexpr auto VTABLE{ VTABLE::NiSwitchStringExtraData };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(NiSwitchStringExtraData) == 0x30);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiVectorExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiVectorExtraData };
+		static constexpr auto VTABLE{ VTABLE::NiVectorExtraData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(NiVectorExtraData) == 0x28);
+
+	/**
+	 * A NiExtraData of the engine's. It adds no fields to NiExtraData.
+	 */
+	class __declspec(novtable) PArrayPoint :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PArrayPoint };
+		static constexpr auto VTABLE{ VTABLE::PArrayPoint };
+	};
+	static_assert(sizeof(PArrayPoint) == 0x18);
 }
