@@ -264,6 +264,16 @@ namespace RE::Scaleform::Render
 			using ChangeBuffer = ContextImpl::ChangeBuffer;
 			using RenderNotify = ContextImpl::RenderNotify;
 
+			/**
+			 * Takes a_notify off the context's capture notifications, if it is this context's.
+			 */
+			void RemoveCaptureNotify(ContextCaptureNotify* a_notify)
+			{
+				using func_t = decltype(&Context::RemoveCaptureNotify);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1186292, 2288256) };  // VR: checked
+				return func(this, a_notify);
+			}
+
 			// members
 			MemoryHeap*                heap;                      // 000
 			ThreadId                   createThreadID;            // 008

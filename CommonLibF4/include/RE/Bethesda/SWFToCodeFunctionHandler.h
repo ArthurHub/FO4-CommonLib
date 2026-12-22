@@ -33,6 +33,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(67637, 2287415) };
 			return func(this, a_movie, a_menuObj);
 		}
+
+		/**
+		 * Undoes RegisterCodeObject on a_menuObj: calls its onCodeObjDestruction, if it has one, and clears its BGSCodeObj.
+		 */
+		void UnregisterCodeObject(Scaleform::GFx::Value& a_menuObj)
+		{
+			using func_t = decltype(&SWFToCodeFunctionHandler::UnregisterCodeObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(665544, 2287416) };  // VR: tested
+			return func(this, a_menuObj);
+		}
 	};
 	static_assert(sizeof(SWFToCodeFunctionHandler) == 0x10);
 }

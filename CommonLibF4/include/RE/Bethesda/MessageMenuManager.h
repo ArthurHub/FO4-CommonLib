@@ -123,6 +123,35 @@ namespace RE
 		}
 
 		/**
+		 * Shows a message box with one button, "$OK"; the callback gets 0 when it is pressed.
+		 */
+		void CreateOKMessage(const char* a_headerText, const char* a_bodyText, IMessageBoxCallback* a_callback, WARNING_TYPES a_warningContext, bool a_ensureUnique = false)
+		{
+			using func_t = decltype(&MessageMenuManager::CreateOKMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1216502, 2249458, 1216502, 4486572) };  // VR: tested
+			return func(this, a_headerText, a_bodyText, a_callback, a_warningContext, a_ensureUnique);
+		}
+
+		/**
+		 * Shows a message box with "$Yes" as button 0 and "$No" as button 1, the other way round when a_noFirst is set.
+		 * a_cancelButtonIndex is 1.11.x's: the button the cancel key presses, -1 for none; the other runtimes' function
+		 * has no such argument and never reads it.
+		 */
+		void CreateYesNoMessage(
+			const char*          a_headerText,
+			const char*          a_bodyText,
+			IMessageBoxCallback* a_callback,
+			WARNING_TYPES        a_warningContext,
+			bool                 a_noFirst = false,
+			bool                 a_ensureUnique = false,
+			std::int32_t         a_cancelButtonIndex = -1)
+		{
+			using func_t = decltype(&MessageMenuManager::CreateYesNoMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(245555, 2249459, 245555, 4486573) };  // VR: tested
+			return func(this, a_headerText, a_bodyText, a_callback, a_warningContext, a_noFirst, a_ensureUnique, a_cancelButtonIndex);
+		}
+
+		/**
 		 * Shows a message box with any number of buttons. The callback gets the index of the one pressed; the queue keeps a
 		 * reference to it. a_cancelButtonIndex is 1.11.x's: the button the cancel key presses, -1 for none.
 		 */

@@ -416,6 +416,17 @@ namespace RE
 			uiMovie->Advance(a_timeDelta);
 		}
 
+		/**
+		 * Captures the movie's latest frame for the Scaleform renderer and draws it when a_draw is set and the menu
+		 * system is visible. The UI's render pass calls it, between BSScaleformRenderer::BeginScene and EndScene.
+		 */
+		void DisplayMenu(bool a_draw)
+		{
+			using func_t = decltype(&IMenu::DisplayMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(218939, 2287380) };  // VR: checked
+			return func(this, a_draw);
+		}
+
 		void OnSetSafeRect()
 		{
 			using func_t = decltype(&IMenu::OnSetSafeRect);
@@ -442,6 +453,26 @@ namespace RE
 		[[nodiscard]] bool RendersUnderPauseMenu() const noexcept { return menuFlags.all(UI_MENU_FLAGS::kRendersUnderPauseMenu); }
 
 		[[nodiscard]] constexpr bool IsMenuDisplayEnabled() const noexcept { return passesTopMenuTest && menuCanBeVisible; }
+
+		/**
+		 * Makes the calling thread the one that captures the movie's frames (Movie::SetCaptureThread).
+		 */
+		void SetCaptureThreadID()
+		{
+			using func_t = decltype(&IMenu::SetCaptureThreadID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1469556, 2287378) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets whether the menu may be shown; a change calls OnMenuDisplayStateChanged.
+		 */
+		void SetMenuCanBeVisible(bool a_canBeVisible)
+		{
+			using func_t = decltype(&IMenu::SetMenuCanBeVisible);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1507913, 2287390) };  // VR: checked
+			return func(this, a_canBeVisible);
+		}
 
 		void SetMenuCodeObject(Scaleform::GFx::Movie& a_movie, stl::zstring a_menuObjPath)
 		{
@@ -576,6 +607,81 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(1065592, 2287015, 0x217B3A0) };
 			return func(this, a_parentMovie, a_absolutePathToMember);
 		}
+
+		/**
+		 * The member a_name as a bool.
+		 */
+		[[nodiscard]] bool GetMemberBool(const char* a_name) const
+		{
+			using func_t = decltype(&BSGFxObject::GetMemberBool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(443200, 2287003) };  // VR: tested
+			return func(this, a_name);
+		}
+
+		/**
+		 * The member a_name as a float: an Int, UInt or Number is converted; another type gives no meaningful value.
+		 */
+		[[nodiscard]] float GetMemberFloat(const char* a_name) const
+		{
+			using func_t = decltype(&BSGFxObject::GetMemberFloat);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1480326, 2287006) };  // VR: tested
+			return func(this, a_name);
+		}
+
+		/**
+		 * The text of the string member a_name, valid while the member keeps that string. Meaningless for a member of
+		 * another type.
+		 */
+		[[nodiscard]] const char* GetMemberString(const char* a_name) const
+		{
+			using func_t = decltype(&BSGFxObject::GetMemberString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(536907, 2287002) };  // VR: tested
+			return func(this, a_name);
+		}
+
+		/**
+		 * The member a_name as a uint: a Number is truncated, an Int or UInt taken as it is.
+		 */
+		[[nodiscard]] std::uint32_t GetMemberUInt(const char* a_name) const
+		{
+			using func_t = decltype(&BSGFxObject::GetMemberUInt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(696075, 2287005) };  // VR: tested
+			return func(this, a_name);
+		}
+
+		void SetMemberBool(const char* a_name, bool a_value)
+		{
+			using func_t = decltype(&BSGFxObject::SetMemberBool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1027273, 2287008) };  // VR: tested
+			return func(this, a_name, a_value);
+		}
+
+		/**
+		 * Sets the member a_name to a Number of a_value.
+		 */
+		void SetMemberFloat(const char* a_name, float a_value)
+		{
+			using func_t = decltype(&BSGFxObject::SetMemberFloat);
+			static REL::Relocation<func_t> func{ REL::RelocationID(747945, 2287011) };  // VR: tested
+			return func(this, a_name, a_value);
+		}
+
+		/**
+		 * Sets the member a_name to a string of a_value: Scaleform keeps a copy.
+		 */
+		void SetMemberString(const char* a_name, const char* a_value)
+		{
+			using func_t = decltype(&BSGFxObject::SetMemberString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1120588, 2287007) };  // VR: tested
+			return func(this, a_name, a_value);
+		}
+
+		void SetMemberUInt(const char* a_name, std::uint32_t a_value)
+		{
+			using func_t = decltype(&BSGFxObject::SetMemberUInt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(840966, 2287010) };  // VR: tested
+			return func(this, a_name, a_value);
+		}
 	};
 	static_assert(sizeof(BSGFxObject) == 0x38);
 
@@ -624,6 +730,18 @@ namespace RE
 		{
 			Scaleform::GFx::Value self{ *this };
 			self.Invoke("removeChild", nullptr, &a_child, 1);
+		}
+
+		/**
+		 * This object's bounds in pixels in the coordinate space of its member a_targetSpace, as AS3's getBounds of that
+		 * member ("parent", "root"). a_targetSpace must name another display object: for this object itself, or a
+		 * missing member, the engine transforms by a matrix it never set.
+		 */
+		[[nodiscard]] NiRect<float> GetBounds(const char* a_targetSpace) const
+		{
+			using func_t = decltype(&BSGFxDisplayObject::GetBounds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1533653, 2287334) };  // VR: tested
+			return func(this, a_targetSpace);
 		}
 
 		// members
@@ -965,6 +1083,17 @@ namespace RE
 			using func_t = decltype(&GameMenuBase::SetUpButtonBar);
 			static REL::Relocation<func_t> func{ REL::RelocationID(531584, 2223197) };
 			func(this, a_parentObject, a_buttonBarPath, a_colorType);
+		}
+
+		/**
+		 * Sets the HUD mode the menu pushes while it is on the stack. A menu on the stack already pushes it at once,
+		 * without popping the one it had.
+		 */
+		void SetMenuHUDMode(const HUDModeType& a_mode)
+		{
+			using func_t = decltype(&GameMenuBase::SetMenuHUDMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(783883, 2223198) };  // VR: checked
+			return func(this, a_mode);
 		}
 
 		// members
@@ -2124,6 +2253,17 @@ namespace RE
 		virtual void               Call(const Params&) override;         // 01
 		virtual void               MapCodeObjectFunctions() override;    // 02
 		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage&) override;  // 03
+
+		/**
+		 * Presses button a_button of the box on screen, as a click in the movie does: shows the next queued box, then
+		 * calls the pressed box's callback with the button.
+		 */
+		void OnButtonPress(std::uint32_t a_button)
+		{
+			using func_t = decltype(&MessageBoxMenu::OnButtonPress);
+			static REL::Relocation<func_t> func{ REL::VariantID(466970, 2249470, 0x132ADE0, 4486575) };  // VR: tested
+			return func(this, a_button);
+		}
 
 		void ShowMessage()
 		{

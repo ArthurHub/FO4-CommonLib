@@ -76,6 +76,23 @@ namespace RE::Scaleform
 		public AcquireInterface  // 18
 	{
 	public:
+		/**
+		 * Locks the mutex, waiting until it is free.
+		 */
+		void DoLock()
+		{
+			using func_t = decltype(&Mutex::DoLock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1335414, 2284662) };  // VR: checked
+			return func(this);
+		}
+
+		void Unlock()
+		{
+			using func_t = decltype(&Mutex::Unlock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1436411, 2284703) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		MutexImpl* impl;  // 20
 	};
@@ -85,6 +102,17 @@ namespace RE::Scaleform
 	{
 	public:
 		~WaitCondition() noexcept {}  // NOLINT(modernize-use-equals-default)
+
+		/**
+		 * Waits for the condition with a_mutex locked by the caller, at most a_delay ms (UINT32_MAX: no limit); false
+		 * when the time ran out.
+		 */
+		bool Wait(Mutex* a_mutex, std::uint32_t a_delay = UINT32_MAX)
+		{
+			using func_t = decltype(&WaitCondition::Wait);
+			static REL::Relocation<func_t> func{ REL::RelocationID(451792, 2284705) };  // VR: checked
+			return func(this, a_mutex, a_delay);
+		}
 
 		// members
 		WaitConditionImpl* impl;  // 00
@@ -96,6 +124,16 @@ namespace RE::Scaleform
 		public AcquireInterface  // 18
 	{
 	public:
+		/**
+		 * Waits until the event is set, at most a_delay ms (UINT32_MAX: no limit); whether it is set.
+		 */
+		bool Wait(std::uint32_t a_delay = UINT32_MAX)
+		{
+			using func_t = decltype(&Event::Wait);
+			static REL::Relocation<func_t> func{ REL::RelocationID(771663, 2284633) };  // VR: checked
+			return func(this, a_delay);
+		}
+
 		// members
 		volatile bool state;               // 20
 		volatile bool temporary;           // 21

@@ -37,6 +37,16 @@ namespace RE
 			return func(this, a_menu, a_type, a_data);
 		}
 
+		/**
+		 * Whether a message of a_type for a_menu waits in the queue.
+		 */
+		[[nodiscard]] bool HasMessage(const BSFixedString& a_menu, UI_MESSAGE_TYPE a_type)
+		{
+			using func_t = decltype(&UIMessageQueue::HasMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(290538, 2284930) };  // VR: tested
+			return func(this, a_menu, a_type);
+		}
+
 		// members
 		BSTSmallArray<msvc::unique_ptr<UIMessage>, 64> messages;        // 008
 		BSSpinLock                                     uiMessagesLock;  // 218

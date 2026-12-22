@@ -53,6 +53,28 @@ namespace RE
 		// add
 		virtual ~UI() = default;  // 01
 
+		/**
+		 * Advances the open menus' movies, as the main loop does once a frame. Hook it rather than call it: a second
+		 * call advances the menus twice.
+		 */
+		void AdvanceMenus()
+		{
+			using func_t = decltype(&UI::AdvanceMenus);
+			static REL::Relocation<func_t> func{ REL::VariantID(910928, 2284755, 0x20CC210) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Starts the UI's render pass: begins the Scaleform renderer's frame and readies the menus that render this
+		 * frame (PreDisplay). The render loop calls it once a frame.
+		 */
+		void BeginRender()
+		{
+			using func_t = decltype(&UI::BeginRender);
+			static REL::Relocation<func_t> func{ REL::VariantID(1056045, 2284756, 0x20CC490) };  // VR: checked
+			return func(this);
+		}
+
 		[[nodiscard]] bool CustomRendererHasQuads(const BSFixedString& a_customRendererName)
 		{
 			using func_t = decltype(&UI::CustomRendererHasQuads);

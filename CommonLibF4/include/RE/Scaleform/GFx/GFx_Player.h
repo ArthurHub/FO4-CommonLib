@@ -697,6 +697,37 @@ namespace RE::Scaleform::GFx
 				return func(this, a_data, a_movieClip, a_instanceName, a_depth);
 			}
 
+			/**
+			 * Sends a sprite to the frame labelled a_frame and plays on from there, or stops there when a_stop is
+			 * set. False for a display object that isn't a sprite, or a label the sprite lacks.
+			 */
+			bool GotoAndPlay(void* a_data, const char* a_frame, bool a_stop)
+			{
+				using func_t = decltype(&ObjectInterface::GotoAndPlay);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1562220, 2286058) };  // VR: tested
+				return func(this, a_data, a_frame, a_stop);
+			}
+
+			/**
+			 * Reads a display object's text into a_val: its htmlText when a_isHtml is set, else its text.
+			 */
+			bool GetText(void* a_data, Value* a_val, bool a_isHtml) const
+			{
+				using func_t = decltype(&ObjectInterface::GetText);
+				static REL::Relocation<func_t> func{ REL::VariantID(523891, 2286025, 0x2137730) };  // VR: tested
+				return func(this, a_data, a_val, a_isHtml);
+			}
+
+			/**
+			 * Sets a display object's text to a_text: its htmlText when a_isHtml is set, else its text.
+			 */
+			bool SetText(void* a_data, const char* a_text, bool a_isHtml)
+			{
+				using func_t = decltype(&ObjectInterface::SetText);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1114418, 2286623) };  // VR: tested
+				return func(this, a_data, a_text, a_isHtml);
+			}
+
 			// members
 			MovieImpl* movieRoot;  // 08
 		};
@@ -1102,6 +1133,42 @@ namespace RE::Scaleform::GFx
 		{
 			assert(IsDisplayObject());
 			return _objectInterface->CreateEmptyMovieClip(_value.data, a_movieClip, a_instanceName, a_depth);
+		}
+
+		bool GotoAndPlay(const char* a_frame)
+		{
+			assert(IsDisplayObject());
+			return _objectInterface->GotoAndPlay(_value.data, a_frame, false);
+		}
+
+		bool GotoAndStop(const char* a_frame)
+		{
+			assert(IsDisplayObject());
+			return _objectInterface->GotoAndPlay(_value.data, a_frame, true);
+		}
+
+		bool GetText(Value* a_val) const
+		{
+			assert(IsDisplayObject());
+			return _objectInterface->GetText(_value.data, a_val, false);
+		}
+
+		bool GetTextHTML(Value* a_val) const
+		{
+			assert(IsDisplayObject());
+			return _objectInterface->GetText(_value.data, a_val, true);
+		}
+
+		bool SetText(const char* a_text)
+		{
+			assert(IsDisplayObject());
+			return _objectInterface->SetText(_value.data, a_text, false);
+		}
+
+		bool SetTextHTML(const char* a_text)
+		{
+			assert(IsDisplayObject());
+			return _objectInterface->SetText(_value.data, a_text, true);
 		}
 
 		[[nodiscard]] Movie* GetMovie() const

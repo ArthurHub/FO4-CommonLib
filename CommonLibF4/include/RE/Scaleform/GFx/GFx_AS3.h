@@ -36,9 +36,24 @@ namespace RE::Scaleform
 			return (const char*)((heapTypeBits & 0xFFFFFFFFFFFFFFFC) + 12);
 		}
 
+		/**
+		 * Whether the string has no bytes: the size, DataDesc's first member, without its top bit (the cached "length is
+		 * size" flag).
+		 */
 		bool empty()
 		{
-			return (((heapTypeBits & 0xFFFFFFFFFFFFFFFC) & 0x7FFFFFFFFFFFFFFF) == 0);
+			// CHANGED: tested the data pointer, which is never null, so it was false for every string.
+			return (reinterpret_cast<const DataDesc*>(heapTypeBits & 0xFFFFFFFFFFFFFFFC)->size & 0x7FFFFFFFFFFFFFFF) == 0;
+		}
+
+		/**
+		 * The string's length in characters, UTF-8 decoded; caches whether that equals its size in bytes.
+		 */
+		[[nodiscard]] std::size_t GetLength() const
+		{
+			using func_t = decltype(&String::GetLength);
+			static REL::Relocation<func_t> func{ REL::RelocationID(197345, 2287799) };  // VR: checked
+			return func(this);
 		}
 
 		// members

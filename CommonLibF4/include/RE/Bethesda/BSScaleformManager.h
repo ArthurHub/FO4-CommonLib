@@ -42,6 +42,23 @@ namespace RE
 		public BSTEventSource<SFRendererInitializedEvent>  // 000
 	{
 	public:
+		/**
+		 * Starts a scene of the Scaleform renderer: resets its render state and begins the HAL's scene. Pair it with EndScene.
+		 */
+		void BeginScene()
+		{
+			using func_t = decltype(&BSScaleformRenderer::BeginScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1016804, 2284941) };  // VR: checked
+			return func(this);
+		}
+
+		void EndScene()
+		{
+			using func_t = decltype(&BSScaleformRenderer::EndScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1362130, 2284942) };  // VR: checked
+			return func(this);
+		}
+
 		void Initialize()
 		{
 			using func_t = decltype(&BSScaleformRenderer::Initialize);

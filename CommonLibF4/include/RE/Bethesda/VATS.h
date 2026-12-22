@@ -116,6 +116,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The multiplier on the player's update time: from the player's and the world's time slowdowns and, on flat
+		 * during playback, the VATS camera's own.
+		 */
+		[[nodiscard]] float GetPlayerUpdateMult()
+		{
+			using func_t = decltype(&VATS::GetPlayerUpdateMult);
+			static REL::Relocation<func_t> func{ REL::RelocationID(767429, 2237202) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		// FO4VR has no kill camera, and keeps the body part aimed at
