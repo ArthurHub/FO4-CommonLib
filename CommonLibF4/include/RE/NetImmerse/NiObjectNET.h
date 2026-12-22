@@ -57,6 +57,17 @@ namespace RE
 			return func(this, a_key);
 		}
 
+		/**
+		 * RemoveExtra by place: releases the entry at a_index under the lock, and the last entry takes its place. False
+		 * when there is no such entry.
+		 */
+		bool Remove(std::uint32_t a_index)
+		{
+			using func_t = decltype(&NiExtraDataContainer::Remove);
+			static REL::Relocation<func_t> func{ REL::VariantID(1110989, 2269896, 0x1C15D90) };  // VR: tested
+			return func(this, a_index);
+		}
+
 		// members
 		mutable BSReadWriteLock lock;  // 18
 	};
@@ -146,6 +157,17 @@ namespace RE
 			using func_t = decltype(&NiObjectNET::RemoveAllExtraData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1250347, 2269924) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * With no extra data of its own, the object takes a_source's container whole. With some, the engine's merge
+		 * copies the wrong way: the object keeps only its own and a_source's are released, lost. a_source has none after.
+		 */
+		void MoveExtraDataFrom(NiObjectNET& a_source)
+		{
+			using func_t = decltype(&NiObjectNET::MoveExtraDataFrom);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1554569, 2269933) };  // VR: tested
+			return func(this, a_source);
 		}
 
 		// members

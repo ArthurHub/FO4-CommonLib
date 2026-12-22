@@ -190,6 +190,28 @@ namespace RE
 		}
 
 		/**
+		 * Whether a controller of the object (controllers and its next ones) has bit 8 of its flags (byte 0x11, bit 0)
+		 * set.
+		 */
+		[[nodiscard]] bool ShouldMandatoryUpdate() const
+		{
+			using func_t = decltype(&NiAVObject::ShouldMandatoryUpdate);
+			static REL::Relocation<func_t> func{ REL::VariantID(235902, 2270125, 0x1C23E60) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether a controller of the object (controllers and its next ones) is a transform controller
+		 * (NiTimeController::IsTransformController).
+		 */
+		[[nodiscard]] bool HasTransformController() const
+		{
+			using func_t = decltype(&NiAVObject::HasTransformController);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1272325, 2270128) };  // VR: tested
+			return func(this);
+		}
+
+		/**
 		 * Copies a_source's local and world transforms (0x30 to 0xAF) into this object.
 		 */
 		void CopyTransforms(const NiAVObject* a_source)

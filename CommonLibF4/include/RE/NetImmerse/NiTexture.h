@@ -63,6 +63,47 @@ namespace RE
 			return REL::RelocateVirtual<decltype(&NiTexture::IsBSTextureArray)>(0x28, 0x2A, this);
 		}
 
+		/**
+		 * The lowest mip level the renderer's texture loads (byte 0x3C of rendererTexture); 0 without one.
+		 */
+		[[nodiscard]] std::uint32_t GetMinLOD() const
+		{
+			using func_t = decltype(&NiTexture::GetMinLOD);
+			static REL::Relocation<func_t> func{ REL::RelocationID(602808, 2270145) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The bytes the renderer's texture takes, from the renderer's texture manager; 0 without one.
+		 */
+		[[nodiscard]] std::uint32_t GetMemorySize() const
+		{
+			using func_t = decltype(&NiTexture::GetMemorySize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1508017, 2270140) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The texture's total size from the renderer's texture manager (on VR the same function as GetMemorySize's);
+		 * 0 without a renderer texture.
+		 */
+		[[nodiscard]] std::uint32_t GetTotalSize() const
+		{
+			using func_t = decltype(&NiTexture::GetTotalSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(803181, 2270141) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The name of the texture's pixel format, from a table of the game's.
+		 */
+		[[nodiscard]] const char* GetFormatString() const
+		{
+			using func_t = decltype(&NiTexture::GetFormatString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(98191, 2270142) };  // VR: tested
+			return func(this);
+		}
+
 		static void SetAllowDegrade(bool a_allow)
 		{
 			using func_t = decltype(&NiTexture::SetAllowDegrade);

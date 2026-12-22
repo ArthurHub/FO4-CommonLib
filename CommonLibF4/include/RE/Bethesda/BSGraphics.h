@@ -438,6 +438,7 @@ namespace RE
 		struct CubeMapRenderTargetProperties;
 
 		struct TriShape;
+		struct DynamicTriShape;
 		struct TriShapeDataAccess;
 
 		class Renderer
@@ -499,6 +500,38 @@ namespace RE
 				using func_t = decltype(&Renderer::GetTriShapeDataAccess);
 				static REL::Relocation<func_t> func{ REL::RelocationID(751226, 2276893) };  // VR: tested
 				return func(this, a_indexBuffer, a_unk);
+			}
+
+			/**
+			 * Gives a_triShape a_vertexBuffer, with a reference of its own, and releases the one it had.
+			 */
+			void SetVertexBuffer(TriShape* a_triShape, VertexBuffer* a_vertexBuffer)
+			{
+				using func_t = decltype(&Renderer::SetVertexBuffer);
+				static REL::Relocation<func_t> func{ REL::RelocationID(652469, 2277261) };  // VR: checked
+				return func(this, a_triShape, a_vertexBuffer);
+			}
+
+			/**
+			 * Renderer data of a dynamic shape from a_vertexData (a_vertexDataSize bytes, layout a_vertexDesc) and
+			 * 16-bit indices. For the render thread.
+			 */
+			[[nodiscard]] DynamicTriShape* CreateDynamicTriShape(void* a_vertexData, std::uint32_t a_vertexDataSize, std::uint64_t a_vertexDesc, std::uint32_t a_arg4, std::uint16_t* a_indices, std::uint32_t a_arg6)
+			{
+				using func_t = decltype(&Renderer::CreateDynamicTriShape);
+				static REL::Relocation<func_t> func{ REL::RelocationID(946526, 2276852) };  // VR: checked
+				return func(this, a_vertexData, a_vertexDataSize, a_vertexDesc, a_arg4, a_indices, a_arg6);
+			}
+
+			/**
+			 * Draws a_numTriangles of the particle shader's triangles from a_vertices (0x30 bytes a triangle) through
+			 * the shared dynamic vertex buffer. For the render thread.
+			 */
+			void DrawParticleShaderTriShape(const void* a_vertices, std::uint32_t a_numTriangles)
+			{
+				using func_t = decltype(&Renderer::DrawParticleShaderTriShape);
+				static REL::Relocation<func_t> func{ REL::VariantID(611952, 2276858, 0x1D8F4B0) };  // VR: checked
+				return func(this, a_vertices, a_numTriangles);
 			}
 
 			void ReleaseTriShapeDataAccess(TriShapeDataAccess* a_access)

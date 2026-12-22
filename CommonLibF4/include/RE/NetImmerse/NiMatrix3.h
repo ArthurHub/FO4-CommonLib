@@ -87,6 +87,16 @@ namespace RE
 			return func(a_rotate, a_translate, a_count, a_in, a_out);
 		}
 
+		/**
+		 * The rotation this matrix holds as an angle in radians and a unit axis (a_x, a_y, a_z).
+		 */
+		void ExtractAngleAndAxis(float& a_angle, float& a_x, float& a_y, float& a_z) const
+		{
+			using func_t = decltype(&NiMatrix3::ExtractAngleAndAxis);
+			static REL::Relocation<func_t> func{ REL::RelocationID(514430, 2269805) };  // VR: tested
+			return func(this, a_angle, a_x, a_y, a_z);
+		}
+
 		// members
 		NiPoint4 entry[3];  // 00
 	};

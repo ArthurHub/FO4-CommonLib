@@ -71,6 +71,16 @@ namespace RE
 			return func(this, a_sequence, a_partner);
 		}
 
+		/**
+		 * Deactivates every active sequence (NiControllerSequence::Deactivate with a_easeOutTime, no transition).
+		 */
+		void DeactivateAll(float a_easeOutTime)
+		{
+			using func_t = decltype(&NiControllerManager::DeactivateAll);
+			static REL::Relocation<func_t> func{ REL::RelocationID(597628, 2201391) };  // VR: checked
+			return func(this, a_easeOutTime);
+		}
+
 		// members
 		NiTObjectArray<NiPointer<NiControllerSequence>>  sequenceArray;                 // 48
 		std::byte                                        activeSequences[0x70 - 0x60];  // 60 - TODO
@@ -131,6 +141,27 @@ namespace RE
 			using func_t = decltype(&NiControllerSequence::ClearTargets);
 			static REL::Relocation<func_t> func{ REL::RelocationID(44632, 2271860) };  // VR: checked
 			return func(this);
+		}
+
+		// add
+		/**
+		 * Stops an animating sequence: at once with a_easeOutTime 0, else it eases out over that time (a_transition
+		 * marks it a transition's source). False when it isn't animating.
+		 */
+		bool Deactivate(float a_easeOutTime, bool a_transition)  // 28
+		{
+			return REL::RelocateVirtual<decltype(&NiControllerSequence::Deactivate)>(0x28, 0x2A, this, a_easeOutTime, a_transition);
+		}
+
+		/**
+		 * Moves the sequence to a_time: its state (easing, transitions) and, with a_updateInterpolators, its
+		 * interpolators' values.
+		 */
+		void Update(float a_time, bool a_updateInterpolators)
+		{
+			using func_t = decltype(&NiControllerSequence::Update);
+			static REL::Relocation<func_t> func{ REL::RelocationID(687157, 2271858) };  // VR: checked
+			return func(this, a_time, a_updateInterpolators);
 		}
 
 		// members

@@ -13,6 +13,7 @@ namespace RE
 	class BSShader;
 	class NiAlphaProperty;
 	class NiAVObject;
+	class NiNode;
 	class BSRenderPass;
 	class BSShaderAccumulator;
 	class BSShaderMaterial;
@@ -138,6 +139,27 @@ namespace RE
 				using func_t = decltype(&RenderPassArray::Replace);
 				static REL::Relocation<func_t> func{ REL::VariantID(111126, 2316274, 0x278E610) };  // VR: checked
 				return func(this, a_pass, a_shader, a_property, a_geometry, a_technique);
+			}
+
+			/**
+			 * Frees every pass of the list and empties it. For the code that builds the render passes.
+			 */
+			void Clear()
+			{
+				using func_t = decltype(&RenderPassArray::Clear);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1016072, 2316270) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Frees the passes after a_pass and ends the list at it; with a_pass null, Clear. For the code that builds
+			 * the render passes.
+			 */
+			void ClearAfter(BSRenderPass* a_pass)
+			{
+				using func_t = decltype(&RenderPassArray::ClearAfter);
+				static REL::Relocation<func_t> func{ REL::VariantID(922785, 2316271, 0x278E450) };  // VR: checked
+				return func(this, a_pass);
 			}
 
 			// members
@@ -294,6 +316,60 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Sets alpha; when it crosses 1 (to or from opaque) lastRenderPassState becomes 0x7FFFFFFF, so the passes are
+		 * made again.
+		 */
+		void SetAlpha(float a_alpha)
+		{
+			using func_t = decltype(&BSShaderProperty::SetAlpha);
+			static REL::Relocation<func_t> func{ REL::VariantID(280821, 2316282, 0x278EDF0) };  // VR: tested
+			return func(this, a_alpha);
+		}
+
+		/**
+		 * Puts a_material in material with a reference of its own, releasing the old one through the material
+		 * manager, without registering it as SetMaterial does: for a material that is registered already.
+		 */
+		void SetPreRegisteredMaterial(BSShaderMaterial* a_material)
+		{
+			using func_t = decltype(&BSShaderProperty::SetPreRegisteredMaterial);
+			static REL::Relocation<func_t> func{ REL::VariantID(1224336, 2316286, 0x278EFE0) };  // VR: checked
+			return func(this, a_material);
+		}
+
+		/**
+		 * The silhouette render pass for a_geometry, made in debugRenderPassList on first use. For the render thread.
+		 */
+		[[nodiscard]] BSRenderPass* GetSilhouetteRenderPass(BSGeometry* a_geometry)
+		{
+			using func_t = decltype(&BSShaderProperty::GetSilhouetteRenderPass);
+			static REL::Relocation<func_t> func{ REL::VariantID(1265447, 2316279, 0x278EC80) };  // VR: checked
+			return func(this, a_geometry);
+		}
+
+		/**
+		 * Walks a_object and the nodes under it and changes nothing: the retail body returns at each geometry, the
+		 * motion blur flip it is named for is compiled out on every runtime.
+		 */
+		static void ToggleMotionBlurRecurse(NiAVObject* a_object)
+		{
+			using func_t = decltype(&BSShaderProperty::ToggleMotionBlurRecurse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(253414, 2316287) };  // VR: tested
+			return func(a_object);
+		}
+
+		/**
+		 * A fade by distance: false and a_fade 0 when a_distance is beyond a_end; else true, with a_fade 1 up to a_start
+		 * and (a_distance - a_end) / (a_start - a_end), kept in [0, 1], between them.
+		 */
+		static bool ProcessFadingLODFeature(float a_distance, float a_start, float a_end, float& a_fade)
+		{
+			using func_t = decltype(&BSShaderProperty::ProcessFadingLODFeature);
+			static REL::Relocation<func_t> func{ REL::VariantID(1542169, 2316290, 0x278F340, 4505317) };  // VR: tested
+			return func(a_distance, a_start, a_end, a_fade);
+		}
+
 		// members
 		float                                            alpha;                  // 28
 		std::int32_t                                     lastRenderPassState;    // 2C
@@ -348,6 +424,27 @@ namespace RE
 			using func_t = decltype(&BSLightingShaderProperty::MakeValidForRendering);
 			static REL::Relocation<func_t> func{ REL::RelocationID(226872, 2316421) };  // VR: checked
 			return func(this, a_geometry);
+		}
+
+		/**
+		 * The lighting property under a_node that lights it per pixel: its geometry children are looked at from the
+		 * last one, then FindPerPixelLighting_Recurse goes further down. Null when there is none.
+		 */
+		[[nodiscard]] static BSLightingShaderProperty* FindPerPixelLighting(NiNode* a_node)
+		{
+			using func_t = decltype(&BSLightingShaderProperty::FindPerPixelLighting);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1287682, 2316426) };  // VR: tested
+			return func(a_node);
+		}
+
+		/**
+		 * FindPerPixelLighting's search through the node's children and the nodes under them.
+		 */
+		[[nodiscard]] static BSLightingShaderProperty* FindPerPixelLighting_Recurse(NiNode* a_node)
+		{
+			using func_t = decltype(&BSLightingShaderProperty::FindPerPixelLighting_Recurse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1101284, 2316427) };  // VR: checked
+			return func(a_node);
 		}
 
 	private:

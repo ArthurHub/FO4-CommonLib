@@ -68,6 +68,17 @@ namespace RE
 		virtual void              ReceiveValuesFromRootMaterial(BSShaderProperty* a_property);  // 07
 		virtual bool              DoIsCopy(const BSShaderMaterial* a_other);                    // 08
 
+		/**
+		 * Whether a_other has this material's type and UV offsets and scales (to a small epsilon), and DoIsCopy says the
+		 * rest match.
+		 */
+		[[nodiscard]] bool IsCopy(const BSShaderMaterial* a_other) const
+		{
+			using func_t = decltype(&BSShaderMaterial::IsCopy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(240430, 2318087) };  // VR: tested
+			return func(this, a_other);
+		}
+
 		// hashKey of a material outside the shared material cache (acquired with SetMaterial(material, true))
 		static constexpr std::uint32_t UNIQUE_HASH_KEY{ 0xFFFFFFFF };
 

@@ -182,6 +182,57 @@ namespace RE
 			return func(this, a_camera, a_scale);
 		}
 
+		/**
+		 * Sets the node's fade distances to their largest and its mesh LOD state from the game's fade settings.
+		 */
+		void Init()
+		{
+			using func_t = decltype(&BSFadeNode::Init);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1211707, 2316458) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets the node's near and far fade distances from a_near and a_far, bounded by the game's fade settings.
+		 */
+		void SetRange(float a_near, float a_far)
+		{
+			using func_t = decltype(&BSFadeNode::SetRange);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1164193, 2316471) };  // VR: checked
+			return func(this, a_near, a_far);
+		}
+
+		/**
+		 * The distances at which the node's mesh LOD fades, from its bound radius and the fade settings.
+		 */
+		void GetMeshLODFadeDistances(float& a_near, float& a_far)
+		{
+			using func_t = decltype(&BSFadeNode::GetMeshLODFadeDistances);
+			static REL::Relocation<func_t> func{ REL::VariantID(1219417, 2316465, 0x27A8B60) };  // VR: checked
+			return func(this, a_near, a_far);
+		}
+
+		/**
+		 * The culler's distance test: whether the node is within its fade radius of a_camera.
+		 */
+		[[nodiscard]] bool CheckFadeRadius(NiCamera* a_camera)
+		{
+			using func_t = decltype(&BSFadeNode::CheckFadeRadius);
+			static REL::Relocation<func_t> func{ REL::RelocationID(632323, 2316473) };  // VR: checked
+			return func(this, a_camera);
+		}
+
+		/**
+		 * The culler's work on a fade node a_camera sees: its fade and mesh LOD state for this frame. The engine's
+		 * BSFadeNode::OnVisible(NiCamera&, bool), named apart from NiAVObject's virtual OnVisible(NiCullingProcess&).
+		 */
+		void OnVisibleCamera(NiCamera& a_camera, bool a_arg2)
+		{
+			using func_t = decltype(&BSFadeNode::OnVisibleCamera);
+			static REL::Relocation<func_t> func{ REL::RelocationID(531348, 2316460) };  // VR: checked
+			return func(this, a_camera, a_arg2);
+		}
+
 		[[nodiscard]] inline RUNTIME_DATA& GetFadeNodeRuntimeData() noexcept
 		{
 			return REL::RelocateMember<RUNTIME_DATA>(this, 0x140, 0x180);
