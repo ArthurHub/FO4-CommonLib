@@ -9501,7 +9501,7 @@ namespace RE
 		inline constexpr REL::RelocationID PowerArmorGeometry{ 317044, 2779165, 317044, 4854530 };
 		inline constexpr REL::RelocationID PowerArmorHUDCompass{ 610678, 2770075, 610678, 4845356 };
 		inline constexpr REL::RelocationID PowerArmorHUDMenu{ 242922, 2779179, 242922, 4854544 };
-		inline constexpr REL::RelocationID PowerArmorHUDUtils__MainStatusHandler{ 14683, 2779163, 14683, 4854528 };
+		inline constexpr REL::RelocationID PowerArmorHUDUtils__MainStatusHandler{ 14683, 2779163, 0, 4854528 };
 		inline constexpr REL::RelocationID PowerArmorModMenu{ 1348353, 2772191, 1348353, 4847502 };
 		inline constexpr REL::RelocationID PowerArmor__EventHandler{ 666989, 2769649, 666989, 4844930 };
 		inline constexpr REL::RelocationID Precipitation{ 86922, 2767219, 86922, 4842500 };

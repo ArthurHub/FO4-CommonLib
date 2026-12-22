@@ -39,25 +39,21 @@ namespace RE
 
 		/**
 		 * Reads the next token into a_token: it skips the characters of a_delimiters, then takes the text up to the
-		 * next one. False when the stream has none left. The engine has it only for char, and reads readPosition
-		 * first: a parser the constructor above made starts at its empty readBuffer here.
+		 * next one. False when the stream has none left. The engine has it only for char.
 		 */
 		bool GetToken(BSStringT<char>& a_token, const char* a_delimiters)
 			requires(std::is_same_v<T, char>)
 		{
-			if (!readPosition) {
-				readPosition = readBuffer;
-			}
 			using func_t = bool (*)(BSStreamParser<char>*, BSStringT<char>&, const char*);
 			static REL::Relocation<func_t> func{ REL::RelocationID(167333, 2287457) };  // VR: tested
 			return func(this, a_token, a_delimiters);
 		}
 
 		// members
-		T                   readBuffer[256]{};        // 000
-		T*                  readPosition{ nullptr };  // 100, wchar_t 200
-		BSStreamParserData* data;                     // 108, wchar_t 208
-		std::uint64_t       streamSizeInBytes{ 0 };   // 110, wchar_t 210
+		T                   readBuffer[256]{};           // 000
+		T*                  readPosition{ readBuffer };  // 100, wchar_t 200 - the engine's users start it at readBuffer, GetToken reads through it
+		BSStreamParserData* data;                        // 108, wchar_t 208
+		std::uint64_t       streamSizeInBytes{ 0 };      // 110, wchar_t 210
 	};
 	static_assert(sizeof(BSStreamParser<char>) == 0x118);
 	static_assert(sizeof(BSStreamParser<wchar_t>) == 0x218);

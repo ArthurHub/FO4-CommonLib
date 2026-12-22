@@ -17,8 +17,8 @@ namespace RE
 	class __declspec(novtable) BGSBaseAlias
 	{
 	public:
-		static constexpr auto RTTI{ RTTI::ExtraReferenceHandles };
-		static constexpr auto VTABLE{ VTABLE::ExtraReferenceHandles };
+		static constexpr auto RTTI{ RTTI::BGSBaseAlias };
+		static constexpr auto VTABLE{ VTABLE::BGSBaseAlias };
 		static constexpr auto TYPE_ID{ BSScript::ENUM_TYPE_ID::kAlias };
 
 		enum class FLAGS : unsigned
