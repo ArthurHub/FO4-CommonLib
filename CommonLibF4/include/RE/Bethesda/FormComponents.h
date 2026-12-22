@@ -854,6 +854,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSBipedObjectForm };
 		static constexpr auto VTABLE{ VTABLE::BGSBipedObjectForm };
 
+		/**
+		 * The biped object component of an armor or an armor addon, null for any other form.
+		 */
+		[[nodiscard]] static BGSBipedObjectForm* GetFormAsBipedObject(TESForm* a_form)
+		{
+			using func_t = decltype(&BGSBipedObjectForm::GetFormAsBipedObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(979255, 2192639) };  // VR: tested
+			return func(a_form);
+		}
+
 		[[nodiscard]] std::uint32_t GetFilledSlots() const noexcept { return bipedModelData.bipedObjectSlots; }
 
 		// f4sevr-port: slot-mask mutators (f4sevr Forms.h: GetSlotMask/SetSlotMask/AddSlotToMask/RemoveSlotFromMask).
@@ -1476,6 +1486,16 @@ namespace RE
 			return true;
 		}
 
+		/**
+		 * Whether a form can be an entry of a container; a form list is checked through its forms.
+		 */
+		[[nodiscard]] static bool ContainerCanHoldForm(const TESForm* a_form)
+		{
+			using func_t = decltype(&TESContainer::ContainerCanHoldForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(713551, 2193008) };  // VR: tested
+			return func(a_form);
+		}
+
 		// members
 		ContainerObject** containerObjects;     // 08
 		std::uint32_t     numContainerObjects;  // 10
@@ -1815,6 +1835,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Sets or clears flags of actorData.actorBaseFlags (a mask: kFemale is 1). With a_markChanged the form records the
+		 * change for the save; a female flag change also tells the face generator.
+		 */
+		void SetFlagBit(std::uint32_t a_flags, bool a_set, bool a_markChanged)
+		{
+			using func_t = decltype(&TESActorBaseData::SetFlagBit);
+			static REL::Relocation<func_t> func{ REL::RelocationID(777246, 2192890) };  // VR: tested
+			return func(this, a_flags, a_set, a_markChanged);
+		}
+
 		// members
 		ACTOR_BASE_DATA        actorData;         // 08
 		std::int32_t           changeFlags;       // 1C
@@ -1858,6 +1889,26 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::TESAIForm };
 		static constexpr auto VTABLE{ VTABLE::TESAIForm };
+
+		/**
+		 * Whether the aggression radius behavior is on (aiData's flags).
+		 */
+		[[nodiscard]] bool HasAnAggroRadius() const
+		{
+			using func_t = decltype(&TESAIForm::HasAnAggroRadius);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1419049, 2192957) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * One of the three aggression radii: 0 warn, 1 warn or attack, 2 attack.
+		 */
+		[[nodiscard]] std::uint16_t GetAggroRadius(std::uint32_t a_index) const
+		{
+			using func_t = decltype(&TESAIForm::GetAggroRadius);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1325792, 2192959) };  // VR: tested
+			return func(this, a_index);
+		}
 
 		// members
 		AIDATA_GAME aiData;      // 08

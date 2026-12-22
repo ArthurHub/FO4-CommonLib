@@ -989,6 +989,16 @@ namespace RE
 			}
 		}
 
+		/**
+		 * Whether a form ID is this form's but for the file index (the top byte).
+		 */
+		[[nodiscard]] bool FormIDMatchesWithoutIndex(TESFormID a_formID) const
+		{
+			using func_t = decltype(&TESForm::FormIDMatchesWithoutIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1077181, 2193150) };  // VR: tested
+			return func(this, a_formID);
+		}
+
 		void SetTemporary()
 		{
 			using func_t = decltype(&TESForm::SetTemporary);
@@ -2008,6 +2018,56 @@ namespace RE
 
 		[[nodiscard]] bool IsExterior() const noexcept { return !IsInterior(); }
 		[[nodiscard]] bool IsInterior() const noexcept { return cellFlags.all(Flag::kInterior); }
+
+		/**
+		 * The cell's land record (TESObjectLAND), or null.
+		 */
+		[[nodiscard]] TESObjectLAND* GetLand()
+		{
+			using func_t = decltype(&TESObjectCELL::GetLand);
+			static REL::Relocation<func_t> func{ REL::RelocationID(297052, 2200223) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The water height of an exterior cell with water: its own (waterHeight) when set, else its world's default.
+		 */
+		[[nodiscard]] float GetExteriorWaterHeight() const
+		{
+			using func_t = decltype(&TESObjectCELL::GetExteriorWaterHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1457825, 2200267) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether a reference of the cell is part of the cell's precombined geometry.
+		 */
+		[[nodiscard]] bool IsCombinedObjectRef(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&TESObjectCELL::IsCombinedObjectRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(350700, 2200244) };  // VR: tested
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Whether the precombined geometry of the cell is attached.
+		 */
+		[[nodiscard]] bool HasAttachedCombinedObjects() const
+		{
+			using func_t = decltype(&TESObjectCELL::HasAttachedCombinedObjects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(920984, 2200248) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The encounter zone that applies to the cell, or null.
+		 */
+		[[nodiscard]] BGSEncounterZone* CalculateEncounterZone() const
+		{
+			using func_t = decltype(&TESObjectCELL::CalculateEncounterZone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(710612, 2200243) };  // VR: tested
+			return func(this);
+		}
 
 		// members
 		BSSpinLock                             grassCreateLock;  // 30
@@ -3265,6 +3325,16 @@ namespace RE
 
 		bool IsChild(const BGSLocation* a_possibleChild) const;
 		bool IsParent(const BGSLocation* a_possibleParent) const;
+
+		/**
+		 * This location when it has the keyword, else the nearest parent that has it; null when none does.
+		 */
+		[[nodiscard]] BGSLocation* FindLocationWithKeyword(BGSKeyword* a_keyword) const
+		{
+			using func_t = decltype(&BGSLocation::FindLocationWithKeyword);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1342993, 2199627) };  // VR: tested
+			return func(this, a_keyword);
+		}
 
 		// members
 		BGSLocation*                                           parentLoc;               // 050

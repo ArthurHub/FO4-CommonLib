@@ -177,6 +177,48 @@ namespace RE
 		}
 	};
 
+	class BSHandleRefObject;
+
+	/**
+	 * The game's table of reference handles, which BSPointerHandleManagerInterface reads: a handle's low 21 bits are its
+	 * entry's index. An entry's control word repeats the handle's age bits (21-25) and has bit 26 set while it is used;
+	 * its object is the reference's BSHandleRefObject (TESObjectREFR + 0x20).
+	 */
+	class HandleManager
+	{
+	public:
+		struct Entry
+		{
+		public:
+			[[nodiscard]] bool IsInUse() const noexcept { return (controlBits & kInUseBit) != 0; }
+
+			// members
+			std::uint32_t      controlBits;  // 00
+			std::uint32_t      pad04;        // 04
+			BSHandleRefObject* pointer;      // 08
+		};
+		static_assert(sizeof(Entry) == 0x10);
+
+		static constexpr std::uint32_t kInUseBit{ 1u << 26 };
+		static constexpr std::uint32_t kIndexMask{ 0x1FFFFF };
+		static constexpr std::size_t   kEntryCount{ 0x200000 };
+
+		/**
+		 * The whole table. Read it on the game's thread: the engine changes entries without a lock a mod can take.
+		 * 1.10.163 and VR hold the table in place; 1.10.984 and later hold a pointer to it there (their code adds it to
+		 * the entry's offset).
+		 */
+		[[nodiscard]] static std::span<Entry, kEntryCount> GetEntries()
+		{
+			if (REL::Module::IsNG()) {
+				static REL::Relocation<Entry**> table{ REL::RelocationID(1103816, 2688744, 1103816, 4796008) };
+				return std::span<Entry, kEntryCount>{ *table, kEntryCount };
+			}
+			static REL::Relocation<Entry(*)[kEntryCount]> entries{ REL::RelocationID(1103816, 2688744, 1103816, 4796008) };  // VR: tested
+			return { *entries };
+		}
+	};
+
 	template <class T, class Manager>
 	class BSPointerHandleManagerInterface
 	{

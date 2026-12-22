@@ -108,6 +108,9 @@ namespace RE
 		// override (BSTEventSink<PositionPlayerEvent>)
 		BSEventNotifyControl ProcessEvent(const PositionPlayerEvent& a_event, BSTEventSource<PositionPlayerEvent>* a_source) override;  // 01
 
+		// Address Library ID of TES's constructor, which FalloutVRESL hooks (VR 0xF4740). It runs once, at start.
+		static constexpr REL::RelocationID CtorID{ 1227, 2192014 };
+
 		[[nodiscard]] static TES* GetSingleton()
 		{
 			static REL::Relocation<TES**> singleton{ REL::RelocationID(1194835, 2698044) };  // VR: tested
@@ -169,6 +172,26 @@ namespace RE
 		BSContainer::ForEachResult ForEachReferenceInRange(const TESObjectREFR* a_ref, float a_radius, const std::function<BSContainer::ForEachResult(TESObjectREFR*)>& a_callback)
 		{
 			return ForEachReferenceInRange(a_ref->GetPosition(), a_radius, a_callback);
+		}
+
+		/**
+		 * Whether a cell is loaded: attaching or attached, or with a_attachedOnly false also loading, loaded or detaching.
+		 */
+		[[nodiscard]] bool IsCellLoaded(const TESObjectCELL* a_cell, bool a_attachedOnly) const
+		{
+			using func_t = decltype(&TES::IsCellLoaded);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1566182, 2192040) };  // VR: tested
+			return func(this, a_cell, a_attachedOnly);
+		}
+
+		/**
+		 * The engine's exterior cell buffer size: a count it sets at startup.
+		 */
+		[[nodiscard]] static std::uint32_t GetExteriorBufferSize()
+		{
+			using func_t = decltype(&TES::GetExteriorBufferSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(185983, 2192113) };  // VR: tested
+			return func();
 		}
 
 		// members

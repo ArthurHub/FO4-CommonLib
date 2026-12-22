@@ -111,6 +111,17 @@ namespace RE
 		};
 		static_assert(sizeof(UndoData) == 0x70);
 
+		/**
+		 * Copies a character preset (characterPresets' index) onto the edited NPC and sets lastCharacterPreset; the
+		 * change shows at the next update (needsFullUpdate).
+		 */
+		void CopyFromCharacterPreset(std::uint32_t a_presetIndex)
+		{
+			using func_t = decltype(&BGSChargenUtils::CopyFromCharacterPreset);
+			static REL::Relocation<func_t> func{ REL::RelocationID(257228, 2227269) };  // VR: checked
+			return func(this, a_presetIndex);
+		}
+
 		// members
 		Actor*                                                                            targetActor;                                                // 058
 		TESNPC*                                                                           targetNPC;                                                  // 060

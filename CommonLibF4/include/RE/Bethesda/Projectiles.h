@@ -172,6 +172,16 @@ namespace RE
 			return func(this, a_location, a_direction, a_body);
 		}
 
+		/**
+		 * Ends the projectile, as the engine does when its lifetime runs out.
+		 */
+		void Kill()
+		{
+			using func_t = decltype(&Projectile::Kill);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1564187, 2236961) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<ImpactData>                                   impacts;              // 110
 		NiTransform                                            followOffset;         // 130

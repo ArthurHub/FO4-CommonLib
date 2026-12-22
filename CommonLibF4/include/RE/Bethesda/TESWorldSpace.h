@@ -190,6 +190,93 @@ namespace RE
 			return func(this, a_file);
 		}
 
+		/**
+		 * The loaded cell of a cellMap key ((x << 16) | (y & 0xFFFF)), or null. 1.10.984 and later have no function of the
+		 * key: theirs (2192445) takes the cell's x and y and makes the key itself.
+		 */
+		[[nodiscard]] TESObjectCELL* GetCellFromKey(std::uint32_t a_key)
+		{
+			if (REL::Module::IsNG()) {
+				using place_t = TESObjectCELL* (*)(TESWorldSpace*, std::int32_t, std::int16_t);
+				static REL::Relocation<place_t> byPlace{ REL::RelocationID(62736, 2192445) };
+				return byPlace(this, static_cast<std::int16_t>(a_key >> 16), static_cast<std::int16_t>(a_key & 0xFFFF));
+			}
+			using func_t = decltype(&TESWorldSpace::GetCellFromKey);
+			static REL::Relocation<func_t> func{ REL::RelocationID(62736, 2192445) };  // VR: tested
+			return func(this, a_key);
+		}
+
+		/**
+		 * The cellMap key of the cell that holds a point.
+		 */
+		[[nodiscard]] static std::uint32_t GetKeyForWorldCoord(const NiPoint3& a_point)
+		{
+			using func_t = decltype(&TESWorldSpace::GetKeyForWorldCoord);
+			static REL::Relocation<func_t> func{ REL::RelocationID(375444, 2202887) };  // VR: tested
+			return func(a_point);
+		}
+
+		/**
+		 * The loaded cell that holds a point, or null.
+		 */
+		[[nodiscard]] TESObjectCELL* GetCellFromWorldCoord(const NiPoint3& a_point)
+		{
+			using func_t = decltype(&TESWorldSpace::GetCellFromWorldCoord);
+			static REL::Relocation<func_t> func{ REL::RelocationID(282116, 2202888) };  // VR: tested
+			return func(this, a_point);
+		}
+
+		/**
+		 * The location of the cell that holds a point, or null.
+		 */
+		[[nodiscard]] BGSLocation* GetLocationForWorldCoord(const NiPoint3& a_point)
+		{
+			using func_t = decltype(&TESWorldSpace::GetLocationForWorldCoord);
+			static REL::Relocation<func_t> func{ REL::RelocationID(439526, 2202920) };  // VR: tested
+			return func(this, a_point);
+		}
+
+		/**
+		 * The default land height (defaultLandHeight), the parent world's while the world uses its parent's land data.
+		 */
+		[[nodiscard]] float GetDefaultLandHeight() const
+		{
+			using func_t = decltype(&TESWorldSpace::GetDefaultLandHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1110738, 2202871) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The default water height of the world's cells.
+		 */
+		[[nodiscard]] float GetDefaultWaterHeight() const
+		{
+			using func_t = decltype(&TESWorldSpace::GetDefaultWaterHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(139930, 2202872) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool CantTravelFrom() const
+		{
+			using func_t = decltype(&TESWorldSpace::CantTravelFrom);
+			static REL::Relocation<func_t> func{ REL::RelocationID(699981, 2202862) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool PlayerFollowersCantWarpHere() const
+		{
+			using func_t = decltype(&TESWorldSpace::PlayerFollowersCantWarpHere);
+			static REL::Relocation<func_t> func{ REL::RelocationID(606355, 2202864) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool GetHasBorderRegion() const
+		{
+			using func_t = decltype(&TESWorldSpace::GetHasBorderRegion);
+			static REL::Relocation<func_t> func{ REL::RelocationID(340181, 2202865) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BSTHashMap<std::int32_t, TESObjectCELL*>                       cellMap;                  // 040
 		TESObjectCELL*                                                 persistentCell;           // 070

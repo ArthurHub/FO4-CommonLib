@@ -140,6 +140,26 @@ namespace RE
 			return func(this, a_dest, a_extra);
 		}
 
+		/**
+		 * The size of the object's bound (boundData), in units.
+		 */
+		[[nodiscard]] float GetBoundSize() const
+		{
+			using func_t = decltype(&TESBoundObject::GetBoundSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(480545, 2198333) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The size of the object's bound on the ground plane, in units.
+		 */
+		[[nodiscard]] float GetBoundXYSize() const
+		{
+			using func_t = decltype(&TESBoundObject::GetBoundXYSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1092084, 2198334) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BOUND_DATA              boundData;          // 20
 		BGSMod::Template::Items objectTemplate;     // 30

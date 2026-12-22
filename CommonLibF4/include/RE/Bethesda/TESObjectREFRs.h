@@ -776,6 +776,26 @@ namespace RE
 	};
 	static_assert(sizeof(REFR_LOCK) == 0x18);
 
+	namespace TESObjectREFRDef
+	{
+		/**
+		 * Visits the reference aliases that hold a reference (TESObjectREFR::ForEachAlias). Visit returns 1 to go on to the
+		 * next alias and anything else to stop; the engine compares the whole 32-bit value, so it is not a bool.
+		 */
+		class IAliasFunctor
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::TESObjectREFRDef__IAliasFunctor };
+			static constexpr auto VTABLE{ VTABLE::TESObjectREFRDef__IAliasFunctor };
+
+			virtual ~IAliasFunctor() = default;  // 00
+
+			// add
+			virtual std::uint32_t Visit(BGSRefAlias* a_alias) = 0;  // 01
+		};
+		static_assert(sizeof(IAliasFunctor) == 0x8);
+	}
+
 	class __declspec(novtable) TESObjectREFR :
 		public TESForm,                                                  // 000
 		public BSHandleRefObject,                                        // 020
@@ -1472,6 +1492,248 @@ namespace RE
 			using func_t = decltype(&RE::TESObjectREFR::UpdateDynamicNavmesh);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1518094, 2201206) };
 			return func(this, a_active);
+		}
+
+		/**
+		 * Takes every item out of the inventory: into a_target's, or gone when a_target is null (a reason other than
+		 * kStoreContainer then empties the list at once). Does nothing when a_target is the reference itself.
+		 */
+		void RemoveAllItems(TESObjectREFR* a_target, ITEM_REMOVE_REASON a_reason)
+		{
+			using func_t = decltype(&TESObjectREFR::RemoveAllItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(685531, 2200985) };  // VR: tested
+			return func(this, a_target, a_reason);
+		}
+
+		/**
+		 * Calls a_functor for each reference alias of a quest that holds the reference (its ExtraAliasInstanceArray).
+		 */
+		void ForEachAlias(TESObjectREFRDef::IAliasFunctor& a_functor)
+		{
+			using func_t = decltype(&TESObjectREFR::ForEachAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1407688, 2200880) };  // VR: tested
+			return func(this, a_functor);
+		}
+
+		/**
+		 * Whether any quest alias holds the reference.
+		 */
+		[[nodiscard]] bool HasAlias() const
+		{
+			using func_t = decltype(&TESObjectREFR::HasAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(91684, 2200879) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsFurniture() const
+		{
+			using func_t = decltype(&TESObjectREFR::IsFurniture);
+			static REL::Relocation<func_t> func{ REL::RelocationID(527147, 2202576) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the reference is a bendable spline (a workshop wire).
+		 */
+		[[nodiscard]] bool IsSpline() const
+		{
+			using func_t = decltype(&TESObjectREFR::IsSpline);
+			static REL::Relocation<func_t> func{ REL::RelocationID(433608, 2200790) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Writes the reference's rotation (data.angle) as a matrix, Z * Y * X of its angles. An actor's is its heading only
+		 * (data.angle.z), unless bit 9 of its form flags is set or OG 1200091 says so (VR 0x3F0AA0). The 3D's world rotation
+		 * can differ.
+		 */
+		void GetOrientation(NiMatrix3& a_out) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetOrientation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1005080, 2201085) };  // VR: tested
+			return func(this, a_out);
+		}
+
+		/**
+		 * The object the reference was placed with: ExtraOriginalReference's when it has one, else its base object.
+		 */
+		[[nodiscard]] TESBoundObject* GetOriginalObjectReference() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetOriginalObjectReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(797758, 2201131) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets one angle of data.angle (radians), as SetAngleOnReference does for all three.
+		 */
+		void SetAngleOnReferenceX(float a_angle)
+		{
+			using func_t = decltype(&TESObjectREFR::SetAngleOnReferenceX);
+			static REL::Relocation<func_t> func{ REL::RelocationID(158656, 2201135) };  // VR: tested
+			return func(this, a_angle);
+		}
+
+		/**
+		 * Sets one angle of data.angle (radians), as SetAngleOnReference does for all three.
+		 */
+		void SetAngleOnReferenceZ(float a_angle)
+		{
+			using func_t = decltype(&TESObjectREFR::SetAngleOnReferenceZ);
+			static REL::Relocation<func_t> func{ REL::RelocationID(144721, 2201137) };  // VR: tested
+			return func(this, a_angle);
+		}
+
+		/**
+		 * The base object's bound size (TESBoundObject::GetBoundSize), a default when the reference has no base.
+		 */
+		[[nodiscard]] float GetModelBoundSize() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetModelBoundSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1405580, 2201077) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The base object's bound size on the ground plane (TESBoundObject::GetBoundXYSize).
+		 */
+		[[nodiscard]] float GetModelBoundXYSize() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetModelBoundXYSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(701478, 2201078) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The reference's radius, in units.
+		 */
+		[[nodiscard]] float GetRadius()
+		{
+			using func_t = decltype(&TESObjectREFR::GetRadius);
+			static REL::Relocation<func_t> func{ REL::RelocationID(794892, 2202606) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the reference comes back when its cell resets.
+		 */
+		[[nodiscard]] bool GetRefRespawns() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetRefRespawns);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1442807, 2201154) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Makes the reference's inventory list (inventoryList) when it has none yet; true when it has one after.
+		 */
+		[[nodiscard]] bool MakeInventoryChanges()
+		{
+			using func_t = decltype(&TESObjectREFR::MakeInventoryChanges);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1042757, 2200952) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the reference persists for good (the record's persistent flag).
+		 */
+		[[nodiscard]] bool GetPermanentlyPersistent() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetPermanentlyPersistent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(268956, 2200815) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Makes the reference persist, or not (the engine's change for a script's SetPersist).
+		 */
+		void SetRefPersists(bool a_persists)
+		{
+			using func_t = decltype(&TESObjectREFR::SetRefPersists);
+			static REL::Relocation<func_t> func{ REL::RelocationID(708055, 2200816) };  // VR: tested
+			return func(this, a_persists);
+		}
+
+		/**
+		 * The location ref type of the reference's ExtraLocationRefType, null without one.
+		 */
+		[[nodiscard]] BGSLocationRefType* GetBaseLocationRefType() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetBaseLocationRefType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1470705, 2202674) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether a limb of the actor or corpse is cut off (its ExtraDismemberedLimbs).
+		 */
+		[[nodiscard]] bool GetDismembered(BGSBodyPartDefs::LIMB_ENUM a_limb) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetDismembered);
+			static REL::Relocation<func_t> func{ REL::RelocationID(957917, 2201105) };  // VR: checked
+			return func(this, a_limb);
+		}
+
+		/**
+		 * Marks a limb cut off or whole again in ExtraDismemberedLimbs; the 3D is not changed. Does nothing when the reference
+		 * has no ExtraDismemberedLimbs: it doesn't make one.
+		 */
+		void SetLimbRemoved(BGSBodyPartDefs::LIMB_ENUM a_limb, bool a_removed)
+		{
+			using func_t = decltype(&TESObjectREFR::SetLimbRemoved);
+			static REL::Relocation<func_t> func{ REL::RelocationID(785412, 2201104) };  // VR: checked
+			return func(this, a_limb, a_removed);
+		}
+
+		/**
+		 * Whether the reference's animation must be updated even when it isn't seen.
+		 */
+		[[nodiscard]] bool GetHasMandatoryAnimUpdate() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetHasMandatoryAnimUpdate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1326090, 2201074) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The inventory item at an index of inventoryList, or null past its end or without a list. Hold the list's lock
+		 * while the pointer is used.
+		 */
+		[[nodiscard]] BGSInventoryItem* GetInventoryItemAt(std::uint32_t a_index) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetInventoryItemAt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1392712, 2200970) };  // VR: tested
+			return func(this, a_index);
+		}
+
+		/**
+		 * The owner (GetOwner) when it is an NPC, else null.
+		 */
+		[[nodiscard]] TESNPC* GetOwnerAsNPC() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetOwnerAsNPC);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1496731, 2202617) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The owner (GetOwner) when it is a faction, else null.
+		 */
+		[[nodiscard]] TESFaction* GetOwnerAsFaction() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetOwnerAsFaction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(791856, 2202618) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The carry weight: the CarryWeight actor value through the perk entry point that modifies it.
+		 */
+		[[nodiscard]] float GetCarryWeight()
+		{
+			using func_t = decltype(&TESObjectREFR::GetCarryWeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(362323, 2229868) };  // VR: tested
+			return func(this);
 		}
 
 		// members

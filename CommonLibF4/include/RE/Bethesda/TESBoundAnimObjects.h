@@ -363,6 +363,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether the furniture is a bed.
+		 */
+		[[nodiscard]] bool CanSleepOn() const
+		{
+			using func_t = decltype(&TESFurniture::CanSleepOn);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1329538, 2198038) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BSTArray<EntryPointData>    entryPointDataArray;  // 148
 		BGSAttachParentArray        attachParents;        // 160
@@ -602,6 +612,53 @@ namespace RE
 			using func_t = decltype(&TESNPC::SetHairColor);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1201742, 2207426) };  // VR: tested
 			return func(this, a_color);
+		}
+
+		/**
+		 * Puts a head part on the NPC.
+		 */
+		void ChangeHeadPart(BGSHeadPart* a_headPart)
+		{
+			using func_t = decltype(&TESNPC::ChangeHeadPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(466269, 2207463) };  // VR: tested
+			return func(this, a_headPart);
+		}
+
+		/**
+		 * Takes a head part off the NPC, and its extra parts with a_removeExtraParts.
+		 */
+		void ChangeHeadPartRemovePart(BGSHeadPart* a_headPart, bool a_removeExtraParts)
+		{
+			using func_t = decltype(&TESNPC::ChangeHeadPartRemovePart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(880456, 2207431) };  // VR: tested
+			return func(this, a_headPart, a_removeExtraParts);
+		}
+
+		/**
+		 * Whether the NPC has overlay head parts (in its head data).
+		 */
+		[[nodiscard]] bool HasOverlays()
+		{
+			using func_t = decltype(&TESNPC::HasOverlays);
+			static REL::Relocation<func_t> func{ REL::RelocationID(451311, 2207500) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The overlay head parts, GetNumOverlayHeadParts of them; null without any.
+		 */
+		[[nodiscard]] BGSHeadPart** GetOverlayHeadParts()
+		{
+			using func_t = decltype(&TESNPC::GetOverlayHeadParts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(437572, 2207501) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] std::int32_t GetNumOverlayHeadParts()
+		{
+			using func_t = decltype(&TESNPC::GetNumOverlayHeadParts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(517331, 2207502) };  // VR: tested
+			return func(this);
 		}
 
 		// members

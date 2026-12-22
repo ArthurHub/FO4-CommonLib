@@ -49,6 +49,18 @@ namespace RE
 	};
 	static_assert(sizeof(NEW_REFR_DATA) == 0x70);
 
+	/**
+	 * The forms each loaded file makes, which the data load fills in. Not laid out: it is here for the IDs of its two
+	 * AddReference overloads, which FalloutVRESL hooks. Both run only during the data load.
+	 */
+	class BGSConstructFormsInAllFilesMap
+	{
+	public:
+		// Address Library IDs of the two AddReference overloads (VR 0x17F4D0 and 0x17F700), for hooking.
+		static constexpr REL::RelocationID AddReferenceID{ 706698, 2193595 };
+		static constexpr REL::RelocationID AddReferenceOtherID{ 505969, 2193596 };
+	};
+
 	struct TESFileCollection
 	{
 	public:
@@ -144,6 +156,145 @@ namespace RE
 			using func_t = decltype(&TESDataHandler::CreateReferenceAtLocation);
 			static REL::Relocation<func_t> func{ REL::RelocationID(500304, 2192301) };
 			return func(this, a_data);
+		}
+
+		/**
+		 * The form at an index of one type's form array (formArrays), or null past its end.
+		 */
+		[[nodiscard]] TESForm* GetFormOfTypeAtIndex(ENUM_FORM_ID a_type, std::uint32_t a_index)
+		{
+			using func_t = decltype(&TESDataHandler::GetFormOfTypeAtIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(18347, 2192280) };  // VR: tested
+			return func(this, a_type, a_index);
+		}
+
+		/**
+		 * The loaded file of a compile index, or null past the end: flat reads its compiled file list, VR its loadedMods
+		 * (the full plugins; VR has no light ones). FalloutVRESL replaces it on VR to add its light files.
+		 */
+		[[nodiscard]] TESFile* GetCompiledFile(std::int32_t a_index)
+		{
+			using func_t = decltype(&TESDataHandler::GetCompiledFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(827983, 2192340) };  // VR: tested
+			return func(this, a_index);
+		}
+
+		/**
+		 * The cell at a grid place of a world (exterior cells; a cell is 4096 units). With a_create, a cell that isn't
+		 * there yet is made (the engine refuses while it loads a save); without, null.
+		 */
+		[[nodiscard]] TESObjectCELL* GetCellFromCellCoord(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world, bool a_create)
+		{
+			using func_t = decltype(&TESDataHandler::GetCellFromCellCoord);
+			static REL::Relocation<func_t> func{ REL::RelocationID(385617, 2192295) };  // VR: tested
+			return func(this, a_x, a_y, a_world, a_create);
+		}
+
+		/**
+		 * The exterior cell of a world that holds a point, as GetCellFromCellCoord.
+		 */
+		[[nodiscard]] TESObjectCELL* GetCellFromWorldCoord(float a_x, float a_y, TESWorldSpace* a_world, bool a_create)
+		{
+			using func_t = decltype(&TESDataHandler::GetCellFromWorldCoord);
+			static REL::Relocation<func_t> func{ REL::RelocationID(917641, 2192294) };  // VR: tested
+			return func(this, a_x, a_y, a_world, a_create);
+		}
+
+		// The data load's own functions, which FalloutVRESL and RobCo PALM hook. Each runs only while the game loads
+		// its plugins: calling one after the load breaks the loaded data. The <Name>ID constants are their Address
+		// Library IDs, for hooking.
+		static constexpr REL::RelocationID CompileFilesID{ 57137, 2192321 };
+		static constexpr REL::RelocationID ConstructObjectID{ 1333622, 2192328 };
+		static constexpr REL::RelocationID RegisterBaseArchivesForFileID{ 1279060, 2192347 };
+		static constexpr REL::RelocationID SortAndLoadPluginsFromPluginsFileID{ 196618, 2192324, 196618, 4476763 };
+		static constexpr REL::RelocationID GetExtCellDataFromFileByEditorIDID{ 1411233, 2192293 };
+		static constexpr REL::RelocationID ClearDataID{ 440700, 2192322 };
+		static constexpr REL::RelocationID AddCompiledFileID{ 118217, 2192312 };
+		static constexpr REL::RelocationID FindAndInsertFilesID{ 1258854, 2192315 };
+
+		/**
+		 * Data load only (see CompileFilesID): opens and compiles the plugin files in load order, then constructs their
+		 * forms. Both of the engine's callers pass false; false also clears one of TES's pointers (+0xD8).
+		 */
+		bool CompileFiles(bool a_unk)
+		{
+			using func_t = decltype(&TESDataHandler::CompileFiles);
+			static REL::Relocation<func_t> func{ REL::RelocationID(57137, 2192321) };  // VR: checked
+			return func(this, a_unk);
+		}
+
+		/**
+		 * Data load only (see CompileFilesID): makes or loads the form of a_file's current record. a_form is the form
+		 * to load into; null finds or makes it by the record's ID. False when the record is skipped.
+		 */
+		bool ConstructObject(TESFile* a_file, bool a_unk3, TESForm* a_form, bool a_unk5)
+		{
+			using func_t = decltype(&TESDataHandler::ConstructObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1333622, 2192328) };  // VR: checked
+			return func(this, a_file, a_unk3, a_form, a_unk5);
+		}
+
+		/**
+		 * Data load only (see CompileFilesID): opens the archives (BA2) that belong to a plugin, by its file name.
+		 */
+		static void RegisterBaseArchivesForFile(const char* a_fileName)
+		{
+			using func_t = decltype(&TESDataHandler::RegisterBaseArchivesForFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1279060, 2192347) };  // VR: checked
+			return func(a_fileName);
+		}
+
+		/**
+		 * Data load only (see CompileFilesID): reads the plugins file and orders the plugin files by it. Both of the
+		 * engine's callers pass true.
+		 */
+		void SortAndLoadPluginsFromPluginsFile(bool a_unk)
+		{
+			using func_t = decltype(&TESDataHandler::SortAndLoadPluginsFromPluginsFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(196618, 2192324, 196618, 4476763) };  // VR: checked
+			return func(this, a_unk);
+		}
+
+		/**
+		 * Data load only (see CompileFilesID): finds an exterior cell by editor ID in the plugin files (the console's
+		 * coc), gives its grid place in a_cellX / a_cellY and returns its world, or null.
+		 */
+		TESWorldSpace* GetExtCellDataFromFileByEditorID(const char* a_editorID, std::int32_t& a_cellX, std::int32_t& a_cellY)
+		{
+			using func_t = decltype(&TESDataHandler::GetExtCellDataFromFileByEditorID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1411233, 2192293) };  // VR: checked
+			return func(this, a_editorID, a_cellX, a_cellY);
+		}
+
+		/**
+		 * Data load only (see CompileFilesID): frees every loaded form, before the data loads again. Returns true.
+		 */
+		bool ClearData()
+		{
+			using func_t = decltype(&TESDataHandler::ClearData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(440700, 2192322) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Data load only (see CompileFilesID): adds a file to the compiled files and gives it its compile index (VR:
+		 * to loadedMods). A file already there is left alone. FalloutVRESL replaces it on VR.
+		 */
+		void AddCompiledFile(TESFile* a_file)
+		{
+			using func_t = decltype(&TESDataHandler::AddCompiledFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(118217, 2192312) };  // VR: checked
+			return func(this, a_file);
+		}
+
+		/**
+		 * Data load only (see CompileFilesID): adds the plugin files of a folder to the file list.
+		 */
+		void FindAndInsertFiles(const char* a_folder)
+		{
+			using func_t = decltype(&TESDataHandler::FindAndInsertFiles);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1258854, 2192315) };  // VR: checked
+			return func(this, a_folder);
 		}
 
 		template <class T>
