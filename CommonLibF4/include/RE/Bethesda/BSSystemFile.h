@@ -68,6 +68,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Deletes the file at a_path (a path the OS takes); 0 on success, the engine's error code 6 otherwise. Named as
+		 * the engine's symbol is: Windows' DeleteFile macro renames DeleteFile.
+		 */
+		static std::uint32_t DeleteFileA(const char* a_path)
+		{
+			using func_t = decltype(&BSSystemFile::DeleteFileA);
+			static REL::Relocation<func_t> func{ REL::RelocationID(976525, 2268771) };  // VR: tested
+			return func(a_path);
+		}
+
 		// members
 		std::uint32_t flags;  // 00
 		void*         file;   // 08

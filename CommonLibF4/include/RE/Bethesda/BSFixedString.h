@@ -274,7 +274,7 @@ namespace RE
 				std::vector<char> buf(PREFIX_LENGTH + a_rhs.length() + 1, '\0');
 				strncpy_s(buf.data(), buf.size(), self.data(), PREFIX_LENGTH);
 				strcpy_s(buf.data() + PREFIX_LENGTH, buf.size() - PREFIX_LENGTH, (a_rhs.empty() ? "" : a_rhs.data()));
-				_data = std::string_view{ buf.data(), buf.size() };
+				_data = std::string_view{ buf.data(), buf.size() - 1 };
 			} else {
 				_data = a_rhs;
 			}
@@ -291,6 +291,46 @@ namespace RE
 
 		[[nodiscard]] size_type size() const noexcept { return _data.size(); }
 		[[nodiscard]] size_type length() const noexcept { return _data.length(); }
+
+		/**
+		 * The text as the engine shows it: without the "<ID=XXXXXXXX>" prefix (13 characters) a string can carry.
+		 * c_str() and data() keep the prefix.
+		 */
+		[[nodiscard]] const_pointer QString() const noexcept
+		{
+			const auto text = c_str();
+			return std::strncmp(text, "<ID=", 4) == 0 ? text + PREFIX_LENGTH : text;
+		}
+
+		/**
+		 * The length of QString(): length() less the prefix.
+		 */
+		[[nodiscard]] size_type QLength() const noexcept
+		{
+			const auto size = length();
+			return std::strncmp(c_str(), "<ID=", 4) == 0 ? size - PREFIX_LENGTH : size;
+		}
+
+		[[nodiscard]] bool QEmpty() const noexcept { return QLength() == 0; }
+
+		/**
+		 * Whether QString() is a_string (case-sensitive); false for null.
+		 */
+		[[nodiscard]] bool GetEquals(const char* a_string) const noexcept
+		{
+			return a_string && std::strcmp(QString(), a_string) == 0;
+		}
+
+		/**
+		 * Reads the current chunk of a_file (positioned by ReadChunkHeader) into the string: the text of a delocalized
+		 * file, the string ID looked up in the file's string tables otherwise.
+		 */
+		void LoadChunk(TESFile& a_file)
+		{
+			using func_t = decltype(&BGSLocalizedString::LoadChunk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(952518, 2194235) };  // VR: tested
+			return func(this, a_file);
+		}
 
 	protected:
 		template <class>

@@ -433,6 +433,151 @@ namespace RE
 			return file != nullptr;
 		}
 
+		/**
+		 * Gives a_formID, a form ID local to this file (its top byte the master index), this file's load order index:
+		 * 0xFE, the light file's index and the low 12 bits for a light file; the compile index in the top byte otherwise.
+		 */
+		void AdjustFormIDFileIndex(TESFormID& a_formID) const noexcept
+		{
+			a_formID &= 0x00FFFFFF;
+			if (IsLight()) {
+				a_formID = 0xFE000000 | (static_cast<TESFormID>(smallFileCompileIndex) << 12) | (a_formID & 0xFFF);
+			} else {
+				a_formID |= static_cast<TESFormID>(compileIndex) << 24;
+			}
+		}
+
+		/**
+		 * The file a_index names in this file's own list: 0 is the file itself, 1 to masterCount its masters (from
+		 * masterPtrs, null before the masters are resolved); null past the last master.
+		 */
+		[[nodiscard]] TESFile* GetIndexFile(std::uint32_t a_index) const noexcept
+		{
+			if (a_index > masterCount) {
+				return nullptr;
+			}
+			if (a_index == 0) {
+				return const_cast<TESFile*>(this);
+			}
+			return masterPtrs ? masterPtrs[a_index - 1] : nullptr;
+		}
+
+		/**
+		 * The file a thread-safe copy was made from, following the parents to the first: null for a file that is no copy.
+		 */
+		[[nodiscard]] TESFile* GetThreadSafeParent() const noexcept
+		{
+			auto* parent = threadSafeParent;
+			while (parent && parent->threadSafeParent) {
+				parent = parent->threadSafeParent;
+			}
+			return parent;
+		}
+
+		[[nodiscard]] bool IsChecked() const noexcept { return flags.all(RecordFlag::kChecked); }
+		[[nodiscard]] bool IsDelocalized() const noexcept { return flags.all(RecordFlag::kDelocalized); }
+		[[nodiscard]] bool IsOptimizedFile() const noexcept { return flags.all(RecordFlag::kOptimizedFile); }
+
+		/**
+		 * Marks the file checked, as the load order's check box does; unchecking also clears kActive.
+		 */
+		void SetChecked(bool a_checked) noexcept
+		{
+			if (a_checked) {
+				flags.set(RecordFlag::kChecked);
+			} else {
+				flags.reset(RecordFlag::kChecked, RecordFlag::kActive);
+			}
+		}
+
+		/**
+		 * Fills masterPtrs from a_files, the loaded files, by the names in masters; false when a master isn't among them.
+		 * It runs while the game loads its data files and makes a thread's copy of a file: called later on a loaded
+		 * file, it replaces the list the loaded data was read with. Hook GenIndexTableID instead.
+		 */
+		bool GenIndexTable(BSSimpleList<TESFile*>* a_files, bool a_unk2)
+		{
+			using func_t = decltype(&TESFile::GenIndexTable);
+			static REL::Relocation<func_t> func{ GenIndexTableID };
+			return func(this, a_files, a_unk2);
+		}
+
+		static constexpr REL::RelocationID GenIndexTableID{ 1371515, 2192502 };  // VR: checked
+
+		/**
+		 * Moves to the next record (past a group's header, or past the current record), reads its header and gives
+		 * true; false at the end of the file.
+		 */
+		bool GetNextForm()
+		{
+			using func_t = decltype(&TESFile::GetNextForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(975757, 2192528) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Moves to the chunk at a_offset (an offset in the file, inside the current record) and reads its header; false
+		 * when it is past the record (the current form is cleared then), for a compressed record, or on a read error.
+		 */
+		bool SetOffsetChunk(std::uint32_t a_offset)
+		{
+			using func_t = decltype(&TESFile::SetOffsetChunk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(668866, 2192533) };  // VR: tested
+			return func(this, a_offset);
+		}
+
+		/**
+		 * Goes back to the start of the file and clears the current form; with a_readHeader it reads the header record
+		 * (TES4) and its first chunk.
+		 */
+		void TESRewind(bool a_readHeader)
+		{
+			using func_t = decltype(&TESFile::TESRewind);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1096742, 2192525) };  // VR: tested
+			return func(this, a_readHeader);
+		}
+
+		/**
+		 * Goes back to the current record's first chunk and reads its header; false when there is none.
+		 */
+		bool TESRewindChunk()
+		{
+			using func_t = decltype(&TESFile::TESRewindChunk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(737725, 2192526) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Writes a_size bytes to a file open for writing; kWriteFailure (also in lastError) when fewer were written.
+		 */
+		TES_RETURN_CODE EasyWrite(const void* a_data, std::uint32_t a_size)
+		{
+			using func_t = decltype(&TESFile::EasyWrite);
+			static REL::Relocation<func_t> func{ REL::RelocationID(445237, 2192566) };  // VR: checked
+			return func(this, a_data, a_size);
+		}
+
+		/**
+		 * Closes the innermost open group of a file open for writing: writes the group's size into its header, then
+		 * CloseGroup.
+		 */
+		void EndGroup()
+		{
+			using func_t = decltype(&TESFile::EndGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(128940, 2192518) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Drops the innermost group from the file's list of open groups (groups), without writing anything.
+		 */
+		void CloseGroup()
+		{
+			using func_t = decltype(&TESFile::CloseGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(194999, 2192520) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		REX::EnumSet<TES_RETURN_CODE, std::int32_t> lastError;                        // 000
 		TESFile*                                    threadSafeParent;                 // 008

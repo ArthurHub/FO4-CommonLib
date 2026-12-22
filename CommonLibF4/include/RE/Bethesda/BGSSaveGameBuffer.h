@@ -4,6 +4,7 @@ namespace RE
 {
 	class Actor;
 	class BGSSaveLoadFile;
+	class NiPoint3A;
 	class TESForm;
 	class TESObjectREFR;
 
@@ -97,9 +98,53 @@ namespace RE
 		 */
 		void SaveVariableSizedValue(std::uint32_t a_value)
 		{
-			using func_t = decltype(&BGSSaveGameBuffer::SaveVariableSizedValue);
+			using func_t = void (BGSSaveGameBuffer::*)(std::uint32_t);
 			static REL::Relocation<func_t> func{ REL::RelocationID(621671, 2228317) };  // VR: tested
 			return func(this, a_value);
+		}
+
+		/**
+		 * Reserves one byte at the write position for a variable-size value written later with
+		 * SaveVariableSizedValue(value, offset), and gives its offset.
+		 */
+		std::uint32_t StartVariableSizedValue()
+		{
+			using func_t = decltype(&BGSSaveGameBuffer::StartVariableSizedValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1153501, 2228316) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Writes a_value in the save's variable size at a_offset, the byte StartVariableSizedValue reserved: what
+		 * follows it moves up when the value needs 2 or 4 bytes.
+		 */
+		void SaveVariableSizedValue(std::uint32_t a_value, std::uint32_t a_offset)
+		{
+			using func_t = void (BGSSaveGameBuffer::*)(std::uint32_t, std::uint32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(169271, 2228318) };  // VR: tested
+			return func(this, a_value, a_offset);
+		}
+
+		/**
+		 * Writes a_size bytes of points (a_size / 16 of them) as 12 bytes each, the fourth float left out.
+		 * a_valueSize isn't read.
+		 */
+		void SaveData(const NiPoint3A* a_points, std::uint32_t a_size, std::uint32_t a_valueSize)
+		{
+			using func_t = void (BGSSaveGameBuffer::*)(const NiPoint3A*, std::uint32_t, std::uint32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(580436, 2228321) };  // VR: tested
+			return func(this, a_points, a_size, a_valueSize);
+		}
+
+		/**
+		 * Copies a_size bytes to a_offset in the buffer, not at the write position, which moves up to its end when it
+		 * is past it. a_unk4 isn't read.
+		 */
+		void SaveDataToBuffer(const void* a_data, std::uint32_t a_size, std::uint32_t a_offset, bool a_unk4)
+		{
+			using func_t = decltype(&BGSSaveGameBuffer::SaveDataToBuffer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1098639, 2228322) };  // VR: tested
+			return func(this, a_data, a_size, a_offset, a_unk4);
 		}
 
 		// members

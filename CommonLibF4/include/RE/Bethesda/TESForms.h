@@ -687,6 +687,16 @@ namespace RE
 		public BSStaticArray<TESFile*>  // 00
 	{
 	public:
+		/**
+		 * The engine's shared list of the a_count files at a_files, for a form's sourceFiles: the one it made for the
+		 * same files before, or a new one it keeps. Don't change or free it.
+		 */
+		[[nodiscard]] static const TESFileArray* GetOrCreate(TESFile** a_files, std::uint32_t a_count)
+		{
+			using func_t = decltype(&TESFileArray::GetOrCreate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(687524, 2193047) };  // VR: tested
+			return func(a_files, a_count);
+		}
 	};
 	static_assert(sizeof(TESFileArray) == 0x10);
 

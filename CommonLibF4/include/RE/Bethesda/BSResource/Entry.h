@@ -107,6 +107,58 @@ namespace RE
 			virtual void          DoMergeLoadsFromTo(std::uint32_t a_from, std::uint32_t a_to) = 0;      // 04
 			virtual std::uint32_t UserFlush(NotifyLoadDone* a_notify, std::uint32_t a_maxPriority) = 0;  // 05
 
+			/**
+			 * Whether a_id names a file in the resource directory the entry databases load from. It reads no database:
+			 * the engine's member ignores its object.
+			 */
+			[[nodiscard]] static bool ExistsIn(const ID& a_id)
+			{
+				using func_t = bool(IEntryDB*, const ID&);
+				static REL::Relocation<func_t*> func{ REL::RelocationID(596797, 2269448) };  // VR: tested
+				return func(nullptr, a_id);
+			}
+
+			/**
+			 * Whether a thread may wait for a load: a primary loading thread is set and the calling thread isn't it.
+			 */
+			[[nodiscard]] static bool QCanRequestWait()
+			{
+				using func_t = decltype(&IEntryDB::QCanRequestWait);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1339336, 2269456) };  // VR: tested
+				return func();
+			}
+
+			/**
+			 * Queues a_notify (its state reset) to run after the database's next flush at a_priority (0 to 7).
+			 */
+			void RegisterPostFlushNotify(PostFlushNotify* a_notify, std::uint32_t a_priority)
+			{
+				using func_t = decltype(&IEntryDB::RegisterPostFlushNotify);
+				static REL::Relocation<func_t> func{ REL::VariantID(1314977, 2269446, 0x1BEC5D0) };  // VR: checked
+				return func(this, a_notify, a_priority);
+			}
+
+			/**
+			 * Runs the notifications queued at a_priority (0 to 7).
+			 */
+			void FlushPostFlushNotify(std::uint32_t a_priority)
+			{
+				using func_t = decltype(&IEntryDB::FlushPostFlushNotify);
+				static REL::Relocation<func_t> func{ REL::RelocationID(942017, 2269450) };  // VR: checked
+				return func(this, a_priority);
+			}
+
+			/**
+			 * Finishes the database's queued loads up to a_maxPriority through UserFlush, calling a_notify when they are
+			 * done, then its post-flush notifications.
+			 */
+			std::uint32_t FlushLoads(NotifyLoadDone* a_notify, std::uint32_t a_maxPriority)
+			{
+				using func_t = decltype(&IEntryDB::FlushLoads);
+				static REL::Relocation<func_t> func{ REL::RelocationID(144037, 2269451) };  // VR: checked
+				return func(this, a_notify, a_maxPriority);
+			}
+
 			// members
 			EntryBucketQueue<PostFlushNotify, 8> postFlushNotifyQueue;
 		};
