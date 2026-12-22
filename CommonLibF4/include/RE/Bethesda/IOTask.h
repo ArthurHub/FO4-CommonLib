@@ -1,0 +1,110 @@
+#pragma once
+
+namespace RE
+{
+	enum class BS_TASK_STATE;
+	enum class IO_TASK_PRIORITY;
+
+	/**
+	 * A task of the game's IO manager (IOManager), which its background threads run: file and model loads. It is
+	 * reference counted (refCount); the last release calls the deleting destructor. The constructor counts the tasks
+	 * that exist in a global.
+	 */
+	class __declspec(novtable) IOTask
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IOTask };
+		static constexpr auto VTABLE{ VTABLE::IOTask };
+
+		virtual ~IOTask();  // 00
+
+		// add
+		virtual bool GetDescription(char* a_buffer, std::uint32_t a_size);  // 01
+		virtual void Unk_02();                                              // 02
+		virtual void Unk_03() = 0;                                          // 03
+		virtual void Cancel(BS_TASK_STATE a_state, void* a_unk2);           // 04
+		virtual void Unk_05();                                              // 05
+		virtual void Unk_06();                                              // 06
+		virtual void Requeue(IO_TASK_PRIORITY a_priority);                  // 07
+		virtual void Unk_08();                                              // 08
+		virtual bool TryCompleteTask();                                     // 09
+
+		// members
+		std::uint64_t unk08;     // 08 - the constructor's priority in the top byte
+		std::uint64_t unk10;     // 10
+		std::uint64_t unk18;     // 18
+		std::uint64_t unk20;     // 20
+		std::uint64_t unk28;     // 28
+		std::uint32_t refCount;  // 30
+		std::uint32_t unk34;     // 34
+		bool          unk38;     // 38
+	};
+	static_assert(sizeof(IOTask) == 0x40);
+
+	/**
+	 * An IOTask that loads files (models, animations, textures) for a form or reference; the base of the game's
+	 * loading tasks (SimpleAnimationGraphManagerLoadingTask and others).
+	 */
+	class __declspec(novtable) QueuedFile :
+		public IOTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedFile };
+		static constexpr auto VTABLE{ VTABLE::QueuedFile };
+
+		~QueuedFile() override;  // 00
+
+		// override (IOTask)
+		void Unk_02() override;                                     // 02
+		void Unk_03() override;                                     // 03
+		void Cancel(BS_TASK_STATE a_state, void* a_unk2) override;  // 04
+		void Requeue(IO_TASK_PRIORITY a_priority) override;         // 07
+
+		// add
+		virtual void Unk_0A();  // 0A
+		virtual void Unk_0B();  // 0B
+		virtual void Unk_0C();  // 0C
+
+		// members
+		std::uint32_t unk40;  // 40 - a value of the constructing thread's (its thread-local block at 0x9C0)
+		IOTask*       unk48;  // 48 - the task the constructor takes, which it holds a reference on
+		std::uint64_t unk50;  // 50
+		std::uint32_t unk58;  // 58
+	};
+	static_assert(sizeof(QueuedFile) == 0x60);
+
+	/**
+	 * The game's IO manager: the queues of IOTasks its background threads run. Its layout (0x1480 bytes on 1.10.163)
+	 * isn't mapped.
+	 */
+	class IOManager
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IOManager };
+		static constexpr auto VTABLE{ VTABLE::IOManager };
+
+		[[nodiscard]] static IOManager* GetSingleton()
+		{
+			static REL::Relocation<IOManager**> singleton{ REL::RelocationID(510460, 2704140) };  // VR: checked
+			return *singleton;
+		}
+
+		/**
+		 * Pauses the IO manager as the game does around a load: it signals its threads and sets its paused flag.
+		 * Resume undoes it.
+		 */
+		void Pause()
+		{
+			using func_t = decltype(&IOManager::Pause);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1494589, 2275046) };  // VR: checked
+			return func(this);
+		}
+
+		void Resume()
+		{
+			using func_t = decltype(&IOManager::Resume);
+			static REL::Relocation<func_t> func{ REL::RelocationID(962150, 2275047) };  // VR: checked
+			return func(this);
+		}
+	};
+}

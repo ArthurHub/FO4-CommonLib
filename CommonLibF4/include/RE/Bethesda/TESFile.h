@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSSystemFile.h"
 #include "RE/Bethesda/BSTArray.h"
@@ -30,6 +31,7 @@ namespace RE
 		kCreateFailure = 0xD
 	};
 
+	class TESForm;
 	class TESObjectCELL;
 
 	struct FORM_GROUP;
@@ -45,6 +47,58 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSFile };
 
 		class PageCache;
+
+		// add
+		virtual bool          Open(bool a_unk1, bool a_unk2);                                        // 09
+		virtual bool          OpenByFilePointer(BSSystemFile* a_file);                               // 0A
+		virtual std::uint64_t GetSize();                                                             // 0B
+		virtual std::uint32_t ReadString(BSStringT<char>& a_string, std::uint64_t a_maxLength);      // 0C
+		virtual std::uint32_t ReadString(BSStringT<wchar_t>& a_string, std::uint64_t a_maxLength);   // 0D
+		virtual std::uint64_t GetLine(char* a_buffer, std::uint64_t a_bufferSize, wchar_t a_delim);  // 0E
+		virtual std::uint32_t WriteString(const BSStringT<char>& a_string, bool a_binary);           // 0F
+		virtual std::uint32_t WriteString(const BSStringT<wchar_t>& a_string, bool a_binary);        // 10
+		virtual bool          Exist();                                                               // 11
+
+		/**
+		 * Closes the file and frees its buffer.
+		 */
+		void Close()
+		{
+			using func_t = decltype(&BSFile::Close);
+			static REL::Relocation<func_t> func{ REL::RelocationID(940676, 2268937) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Gives the file a read buffer of a_size bytes; false when it can't.
+		 */
+		[[nodiscard]] bool ChangeBufferSize(std::uint64_t a_size)
+		{
+			using func_t = decltype(&BSFile::ChangeBufferSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(581658, 2268938) };  // VR: checked
+			return func(this, a_size);
+		}
+
+		/**
+		 * Asks the streamer to read a_size bytes at a_offset ahead; false when the file isn't read through it.
+		 */
+		[[nodiscard]] bool Prefetch(std::uint64_t a_offset, std::uint64_t a_size, std::uint32_t a_priority)
+		{
+			using func_t = decltype(&BSFile::Prefetch);
+			static REL::Relocation<func_t> func{ REL::RelocationID(710441, 2268954) };  // VR: checked
+			return func(this, a_offset, a_size, a_priority);
+		}
+
+		/**
+		 * Sets the page cache the file reads through and the file's load-order index in it (basePageOffset).
+		 * TESFile::SetCompileIndex calls it with the game's plugin page cache.
+		 */
+		void SetPageCache(BSTSmartPointer<PageCache>& a_pageCache, std::uint8_t a_compileIndex)
+		{
+			using func_t = decltype(&BSFile::SetPageCache);
+			static REL::Relocation<func_t> func{ REL::VariantID(1228290, 2268955, 0x1BD5530) };  // VR: checked
+			return func(this, a_pageCache, a_compileIndex);
+		}
 
 		// members
 		bool                       useAuxBuffer;         // 050
@@ -183,6 +237,189 @@ namespace RE
 		[[nodiscard]] bool OpenTES(NiFile::OpenMode a_accessMode, bool a_lock)
 		{
 			return OpenTES(path, filename, a_accessMode, a_lock);
+		}
+
+		// Address Library IDs of the loader's functions ESL and plugin-limit mods hook (FalloutVRESL, Daytripper).
+		static constexpr REL::RelocationID AddToDataHandlerID{ 63159, 2714705 };              // VR: checked
+		static constexpr REL::RelocationID GetThreadSafeFileForThreadID{ 1004882, 2192565 };  // VR: tested
+		static constexpr REL::RelocationID LoadTESInfoID{ 883999, 2192494 };                  // VR: tested
+		static constexpr REL::RelocationID ReadFormHeaderID{ 1583129, 2192562 };              // VR: tested
+		static constexpr REL::RelocationID RemoveFromOwnedIDMapID{ 722648, 2192574 };         // VR: checked
+		static constexpr REL::VariantID    SetCompileIndexID{ 861150, 2192513, 0x1371A0 };    // VR: tested
+		static constexpr REL::RelocationID SetDependenciesCheckedID{ 702680, 2192511 };       // VR: checked
+
+		/**
+		 * Adds the file to TESDataHandler's file lists. It runs while the game loads its data files: called later, it breaks the loaded data.
+		 */
+		void AddToDataHandler()
+		{
+			using func_t = decltype(&TESFile::AddToDataHandler);
+			static REL::Relocation<func_t> func{ REL::RelocationID(63159, 2714705) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Frees the copies GetThreadSafeFileForThread made of this file. Only safe while no other thread reads one:
+		 * the loader's background threads read cells through them.
+		 */
+		void ClearThreadSafeFiles()
+		{
+			using func_t = decltype(&TESFile::ClearThreadSafeFiles);
+			static REL::Relocation<func_t> func{ REL::RelocationID(742356, 2192559) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Moves the read position to a_form's record in this file; false when the file has no record for it.
+		 */
+		[[nodiscard]] bool FindForm(TESForm* a_form)
+		{
+			using func_t = decltype(&TESFile::FindForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1324254, 2192521) };  // VR: tested
+			return func(this, a_form);
+		}
+
+		/**
+		 * Reads the current chunk's data as a string into a_string; false when there is no chunk.
+		 */
+		[[nodiscard]] bool GetChunkString(BSFixedString& a_string)
+		{
+			using func_t = decltype(&TESFile::GetChunkString);
+			static REL::Relocation<func_t> func{ REL::VariantID(1477692, 2192540, 0x1386E0) };  // VR: tested
+			return func(this, a_string);
+		}
+
+		/**
+		 * The offset of an interior cell's record in this file, from the file's offset table; 0 when it has none.
+		 */
+		[[nodiscard]] std::uint32_t GetInteriorOffsetForCell(TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&TESFile::GetInteriorOffsetForCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(442045, 2192496) };  // VR: tested
+			return func(this, a_cell);
+		}
+
+		/**
+		 * The current record's form type (ENUM_FORM_ID), from the record's signature. It reads the record's header
+		 * first when none is read yet.
+		 */
+		[[nodiscard]] std::uint32_t GetTESForm()
+		{
+			using func_t = decltype(&TESFile::GetTESForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(868686, 2192530) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The file to read this plugin through on the calling thread: the file itself (its root, for a copy) on the
+		 * main thread, otherwise that thread's copy, made with a buffer of a_bufferSize bytes when it has none. It
+		 * opens the file first when it is closed.
+		 */
+		[[nodiscard]] TESFile* GetThreadSafeFile(std::uint32_t a_bufferSize)
+		{
+			using func_t = decltype(&TESFile::GetThreadSafeFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1287817, 2192556) };  // VR: tested
+			return func(this, a_bufferSize);
+		}
+
+		/**
+		 * The copy of this file thread a_threadID reads through, made (with a buffer of a_bufferSize bytes) when it
+		 * has none. The copy's threadSafeParent is this file; ClearThreadSafeFiles frees the copies.
+		 */
+		[[nodiscard]] TESFile* GetThreadSafeFileForThread(std::uint32_t a_threadID, std::uint32_t a_bufferSize)
+		{
+			using func_t = decltype(&TESFile::GetThreadSafeFileForThread);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1004882, 2192565) };  // VR: tested
+			return func(this, a_threadID, a_bufferSize);
+		}
+
+		/**
+		 * Reads the file's header record (TES4: version, masters, flags) into this file; a_unk may be null (the
+		 * engine reads its interiorCellOffsetData). It runs while the game loads its data files: called later, it breaks the loaded data. FalloutVRESL hooks it to read the ESL flag on VR.
+		 */
+		[[nodiscard]] TES_RETURN_CODE LoadTESInfo(TESFile* a_unk)
+		{
+			using func_t = decltype(&TESFile::LoadTESInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(883999, 2192494) };  // VR: checked
+			return func(this, a_unk);
+		}
+
+		/**
+		 * Reads the header of the chunk at the read position into currentchunkID and actualChunkSize; false at the
+		 * end of the record.
+		 */
+		[[nodiscard]] bool ReadChunkHeader()
+		{
+			using func_t = decltype(&TESFile::ReadChunkHeader);
+			static REL::Relocation<func_t> func{ REL::RelocationID(780539, 2192563) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Reads the header of the record at the read position into currentform; false at the end of the file.
+		 */
+		[[nodiscard]] bool ReadFormHeader()
+		{
+			using func_t = decltype(&TESFile::ReadFormHeader);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1583129, 2192562) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Takes the file's forms out of the map of form IDs the files own. It runs while the game loads its data files: called later, it breaks the loaded data.
+		 */
+		void RemoveFromOwnedIDMap()
+		{
+			using func_t = decltype(&TESFile::RemoveFromOwnedIDMap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(722648, 2192574) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Gives the file its load-order index: compileIndex and the top byte of the next form ID. It runs while the game loads its data files: called later, it breaks the loaded data.
+		 */
+		void SetCompileIndex(std::uint8_t a_index)
+		{
+			using func_t = decltype(&TESFile::SetCompileIndex);
+			static REL::Relocation<func_t> func{ REL::VariantID(861150, 2192513, 0x1371A0) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		 * Checks the file's masters against the loaded files and marks it checked; false when one is missing. It runs while the game loads its data files: called later, it breaks the loaded data.
+		 */
+		[[nodiscard]] bool SetDependenciesChecked()
+		{
+			using func_t = decltype(&TESFile::SetDependenciesChecked);
+			static REL::Relocation<func_t> func{ REL::RelocationID(702680, 2192511) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Moves the read position to a_offset (a record's offset in the file) and reads that record's header;
+		 * false when there is no record there.
+		 */
+		[[nodiscard]] bool SetOffset(std::uint32_t a_offset)
+		{
+			using func_t = decltype(&TESFile::SetOffset);
+			static REL::Relocation<func_t> func{ REL::RelocationID(71020, 2192532) };  // VR: tested
+			return func(this, a_offset);
+		}
+
+		/**
+		 * True for a master file (the header's master flag): .esm and .esl files, and plugins flagged as masters.
+		 */
+		[[nodiscard]] bool IsMaster() const noexcept
+		{
+			return flags.all(RecordFlag::kMaster);
+		}
+
+		/**
+		 * True while the file has a file on disk open: the engine's TESFile::IsOpen.
+		 */
+		[[nodiscard]] bool IsOpen() const noexcept
+		{
+			return file != nullptr;
 		}
 
 		// members

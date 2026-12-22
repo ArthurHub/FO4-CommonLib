@@ -121,6 +121,24 @@ namespace RE
 		void*       AllocateAlignImpl(std::size_t a_size, std::uint32_t a_alignment) override { return Allocate(a_size, a_alignment); }     // 04
 		void        DeallocateAlignImpl(void*& a_block) override { Deallocate(a_block), a_block = nullptr; }                                // 05
 
+		ScrapHeap() = default;
+
+		/**
+		 * A scrap heap that reserves a_reserveSize bytes of address space (rounded up to 64 KB) and commits a_minCommit
+		 * (at least 64 KB) to begin with, through the engine's constructor. The destructor gives the space back.
+		 */
+		ScrapHeap(std::size_t a_reserveSize, std::size_t a_minCommit) { ctor(a_reserveSize, a_minCommit); }
+
+		/**
+		 * Frees what the heap keeps free and decommits its unused pages, unless SetKeepPages asked to keep them.
+		 */
+		void Clean()
+		{
+			using func_t = decltype(&ScrapHeap::Clean);
+			static REL::Relocation<func_t> func{ REL::RelocationID(550677, 2267990) };  // VR: checked
+			return func(this);
+		}
+
 		void* Allocate(std::size_t a_size, std::size_t a_alignment)
 		{
 			using func_t = decltype(&ScrapHeap::Allocate);
@@ -150,6 +168,14 @@ namespace RE
 		std::uint32_t freeSmallBlocks{ 0 };       // 80
 		std::uint32_t totalAllocatedBlocks{ 0 };  // 84
 		std::uint32_t pmpBarrier{ 0 };            // 88
+
+	private:
+		ScrapHeap* ctor(std::size_t a_reserveSize, std::size_t a_minCommit)
+		{
+			using func_t = decltype(&ScrapHeap::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(48809, 2267981) };  // VR: checked
+			return func(this, a_reserveSize, a_minCommit);
+		}
 	};
 	static_assert(sizeof(ScrapHeap) == 0x90);
 
@@ -227,6 +253,16 @@ namespace RE
 			using func_t = decltype(&MemoryManager::Reallocate);
 			const REL::Relocation<func_t> func{ REL::RelocationID(1502917, 2267873) };
 			return func(this, a_oldMem, a_newSize, a_alignment, a_alignmentRequired);
+		}
+
+		/**
+		 * Gives back the small-block pools' unused pages.
+		 */
+		void CleanPools()
+		{
+			using func_t = decltype(&MemoryManager::CleanPools);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1069766, 2267846) };  // VR: checked
+			return func(this);
 		}
 
 		void RegisterMemoryManager()

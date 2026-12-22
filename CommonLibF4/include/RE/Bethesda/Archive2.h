@@ -109,6 +109,23 @@ namespace RE::BSResource::Archive2
 		class Pager;
 		struct NameIDAccess;
 
+		// override (BSTEventSink<RegisteredEvent>, BSTEventSink<ClearRegistryEvent>)
+		BSEventNotifyControl ProcessEvent(const RegisteredEvent& a_event, BSTEventSource<RegisteredEvent>* a_source) override;        // 01
+		BSEventNotifyControl ProcessEvent(const ClearRegistryEvent& a_event, BSTEventSource<ClearRegistryEvent>* a_source) override;  // 01 of the table at 08
+
+		// The ID of ProcessEvent(ClearRegistryEvent), which empties the index: Daytripper hooks it for its extended archive limit.
+		static constexpr REL::RelocationID ProcessClearRegistryEventID{ 366360, 2269413 };  // VR: checked
+
+		/**
+		 * The index of the archive a_name names in dataFiles, or the count when it isn't there.
+		 */
+		[[nodiscard]] std::uint32_t GetDataFileIndex(const ID& a_name)
+		{
+			using func_t = decltype(&Index::GetDataFileIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(721459, 2269403) };  // VR: checked
+			return func(this, a_name);
+		}
+
 		struct Chunk
 		{
 		public:

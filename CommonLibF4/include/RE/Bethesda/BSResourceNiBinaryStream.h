@@ -46,6 +46,17 @@ namespace RE
 
 		bool good() { return static_cast<bool>(stream); };
 
+		/**
+		 * Reads up to a_delim (left out) or a_size - 1 characters into a_buffer, which it ends with a terminator.
+		 * Returns the characters read; f4se's ReadLine.
+		 */
+		[[nodiscard]] std::uint32_t GetLine(char* a_buffer, std::uint32_t a_size, std::int32_t a_delim)
+		{
+			using func_t = decltype(&BSResourceNiBinaryStream::GetLine);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1488712, 2269837) };  // VR: tested
+			return func(this, a_buffer, a_size, a_delim);
+		}
+
 		[[nodiscard]] static BSResourceNiBinaryStream* BinaryStreamWithRescan(const char* a_fileName);
 
 		// the constructor installs the game's vtable, whose deleting destructor frees with the game's heap

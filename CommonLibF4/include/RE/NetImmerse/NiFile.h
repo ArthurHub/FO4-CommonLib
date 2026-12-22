@@ -20,6 +20,12 @@ namespace RE
 			kReadWrite,
 		};
 
+		using NiBinaryStream::Seek;
+
+		// add
+		virtual void          Seek(std::int64_t a_offset, std::int32_t a_origin);  // 07
+		virtual std::uint64_t GetFileSize();                                       // 08
+
 		// members
 		std::size_t                          bufferAllocSize;  // 10
 		std::size_t                          bufferReadSize;   // 18

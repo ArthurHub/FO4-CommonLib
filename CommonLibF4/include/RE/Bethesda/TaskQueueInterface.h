@@ -2,6 +2,7 @@
 
 namespace RE
 {
+	enum class COL_LAYER : std::uint32_t;
 	enum class DEFAULT_OBJECT;
 
 	class BSPackedTask;
@@ -9,6 +10,7 @@ namespace RE
 	class NiAVObject;
 	class TESAmmo;
 	class TESObjectREFR;
+	class TESBoundObject;
 	class TESObjectWEAP;
 
 	class TaskQueueInterface
@@ -60,6 +62,39 @@ namespace RE
 			using func_t = decltype(&TaskQueueInterface::QueueWaterSplashEffects);
 			static REL::Relocation<func_t> func{ REL::RelocationID(60360, 2229241) };  // VR: checked
 			return func(this, a_scale, a_position);
+		}
+
+		// The ID of the function that runs the queued tasks each frame: F4SE and devbench hook it (it is no call for mods).
+		static constexpr REL::RelocationID ProcessQueuesID{ 882638, 2229181 };  // VR: checked
+
+		/**
+		 * Queues a water ripple of a_size at a_position.
+		 */
+		void QueueAddRipple(float a_size, const NiPoint3& a_position)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueAddRipple);
+			static REL::Relocation<func_t> func{ REL::RelocationID(312656, 2229242) };  // VR: checked
+			return func(this, a_size, a_position);
+		}
+
+		/**
+		 * Queues moving a_node's collision to a_layer, with a_group as its collision group.
+		 */
+		void QueueHavokCollisionLayerGroupChange(NiAVObject* a_node, COL_LAYER a_layer, std::uint32_t a_group)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueHavokCollisionLayerGroupChange);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1040211, 2229217) };  // VR: checked
+			return func(this, a_node, a_layer, a_group);
+		}
+
+		/**
+		 * Queues telling the inventory UI that a_ref's stack of a_object changed.
+		 */
+		void QueueInventoryItemStackUpdated(const ObjectRefHandle& a_ref, TESBoundObject* a_object)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueInventoryItemStackUpdated);
+			static REL::Relocation<func_t> func{ REL::RelocationID(178578, 2229319) };  // VR: checked
+			return func(this, a_ref, a_object);
 		}
 
 		void QueueClosePipboy()

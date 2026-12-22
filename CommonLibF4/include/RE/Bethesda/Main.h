@@ -118,6 +118,9 @@ namespace RE
 			return func(this, a_unk1);
 		}
 
+		// The ID of the game's Windows message loop (the main loop): mods hook it to run once a frame on the main thread.
+		static constexpr REL::RelocationID RunWindowsMessageLoopID{ 847266, 2228915 };  // VR: checked
+
 		[[nodiscard]] static bool QGameSystemsShouldUpdate()
 		{
 			static REL::Relocation<bool*> singleton{ REL::RelocationID(779552, 2698031) };

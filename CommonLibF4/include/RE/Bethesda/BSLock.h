@@ -103,6 +103,14 @@ namespace RE
 			--lock;
 		}
 
+		/**
+		 * True when the calling thread holds the write lock (the engine's IsWritingThread).
+		 */
+		[[nodiscard]] bool IsWritingThread() const noexcept
+		{
+			return _writerThread == REX::W32::GetCurrentThreadId();
+		}
+
 		void unlock_write()
 		{
 			stl::atomic_ref lock{ _lock };

@@ -20,4 +20,38 @@ namespace RE::BSResource
 		static REL::Relocation<func_t> func{ REL::RelocationID(918408, 2269481) };
 		return func(a_location, a_priority);
 	}
+
+	/**
+	 * True when a_path (relative to Data) is in a registered location, loose or in an archive: the search starts at
+	 * a_start, or at the root location for null.
+	 */
+	[[nodiscard]] inline bool Exists(const char* a_path, Location* a_start = nullptr)
+	{
+		using func_t = decltype(&Exists);
+		static REL::Relocation<func_t> func{ REL::VariantID(1381517, 2269495, 0x1BFCA60) };  // VR: tested
+		return func(a_path, a_start);
+	}
+
+	/**
+	 * A file's info (size, times) and the location that has it, for a_path relative to Data; the search starts at
+	 * a_start, or at the root for null. Returns kNone when found. It searches the location tree only: a file that
+	 * is only in an archive (BA2) isn't found, unlike Exists, which asks the archive directory first.
+	 */
+	[[nodiscard]] inline ErrorCode GetInfoAndLocation(const char* a_path, Info& a_info, Location*& a_location, Location* a_start = nullptr)
+	{
+		using func_t = decltype(&GetInfoAndLocation);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1049953, 2269493) };  // VR: tested
+		return func(a_path, a_info, a_location, a_start);
+	}
+
+	/**
+	 * Opens the file an ID names (ID::GenerateFromPath) through the archive index, for reading. Returns kNone
+	 * when a_result holds a stream; loose files aren't looked at.
+	 */
+	[[nodiscard]] inline ErrorCode GetStream(const ID& a_id, BSTSmartPointer<Stream>& a_result)
+	{
+		using func_t = decltype(&GetStream);
+		static REL::Relocation<func_t> func{ REL::RelocationID(531897, 2269489) };  // VR: tested
+		return func(a_id, a_result);
+	}
 }

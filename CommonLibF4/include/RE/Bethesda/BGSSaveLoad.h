@@ -15,6 +15,88 @@ namespace RE
 		enum class RESULT;
 	}
 
+	class BGSSaveLoadFile;
+	class TESForm;
+
+	/**
+	 * The game's save and load of form changes, and the plugin list a save carries. Its layout isn't mapped; the IDs
+	 * are the hook targets of plugin-limit mods (Daytripper, FalloutVRESL). The save and load functions run inside a
+	 * save or a load only.
+	 */
+	class BGSSaveLoadGame
+	{
+	public:
+		[[nodiscard]] static BGSSaveLoadGame* GetSingleton()
+		{
+			static REL::Relocation<BGSSaveLoadGame**> singleton{ REL::RelocationID(177947, 2697789) };  // VR: checked
+			return *singleton;
+		}
+
+		static constexpr REL::RelocationID ConstructorID{ 337678, 2227883 };                // VR: checked
+		static constexpr REL::VariantID    DestructorID{ 230846, 2227884, 0xD25420 };       // VR: checked
+		static constexpr REL::RelocationID SaveGameID{ 1037908, 2227919 };                  // VR: checked - (this, ?, bool): f4se's save hook
+		static constexpr REL::VariantID    LoadGameID{ 1328347, 2227920, 0xD28280 };        // VR: checked - f4se's load hook
+		static constexpr REL::VariantID    SavePluginListID{ 1363393, 2227921, 0xD28E70 };  // VR: checked
+		static constexpr REL::VariantID    LoadPluginListID{ 1522958, 2227922, 0xD28F30 };  // VR: checked
+
+		/**
+		 * Forgets the changes recorded for the form a_formID, so the next save doesn't carry them.
+		 */
+		void ClearChanges(std::uint32_t a_formID)
+		{
+			using func_t = decltype(&BGSSaveLoadGame::ClearChanges);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1364817, 2227903) };  // VR: checked
+			return func(this, a_formID);
+		}
+
+		/**
+		 * Forgets every change recorded for a_form and takes it out of the change lists.
+		 */
+		void RemoveChanges(TESForm* a_form)
+		{
+			using func_t = decltype(&BGSSaveLoadGame::RemoveChanges);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112868, 2227902) };  // VR: checked
+			return func(this, a_form);
+		}
+	};
+
+	/**
+	 * The map of a save's plugin indices to the loaded files'. Its layout isn't mapped.
+	 */
+	class BGSSaveLoadFormIDMap
+	{
+	public:
+		static constexpr REL::VariantID LoadID{ 220073, 2227880, 0xD24DA0 };         // VR: checked
+		static constexpr REL::VariantID DestructorID{ 1038153, 2227937, 0xD2BC10 };  // VR: checked
+
+		/**
+		 * Adds a_formID's plugin to the map; returns the ID with the save's index for that plugin.
+		 */
+		[[nodiscard]] std::uint32_t AddFormID(std::uint32_t a_formID)
+		{
+			using func_t = decltype(&BGSSaveLoadFormIDMap::AddFormID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1404634, 2227877) };  // VR: checked
+			return func(this, a_formID);
+		}
+
+		/**
+		 * A form ID with the save's plugin index turned into the loaded plugin's.
+		 */
+		[[nodiscard]] std::uint32_t GetFormID(std::uint32_t a_formID)
+		{
+			using func_t = decltype(&BGSSaveLoadFormIDMap::GetFormID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(593231, 2227878) };  // VR: checked
+			return func(this, a_formID);
+		}
+	};
+
+	// The statistics a save carries. FalloutVRESL hooks BuildStatsMap.
+	class BGSSaveLoadStatsMap
+	{
+	public:
+		static constexpr REL::RelocationID BuildStatsMapID{ 830509, 2228213 };  // VR: checked
+	};
+
 	// What the game reads from a save's file name (the player, the save's number, the playtime), not from the file.
 	class SavefileMetadata
 	{
@@ -254,6 +336,67 @@ namespace RE
 		}
 
 		// Builds saveGameList: the saves of the player with this ID (the Load menu's choice), or of all players.
+		/**
+		 * The save format's major version, which the game writes into each save.
+		 */
+		[[nodiscard]] static std::uint32_t GetMajorVersion()
+		{
+			using func_t = decltype(&BGSSaveLoadManager::GetMajorVersion);
+			static REL::Relocation<func_t> func{ REL::RelocationID(479357, 2228050) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The save format's minor version, which the game writes into each save.
+		 */
+		[[nodiscard]] static std::uint32_t GetMinorVersion()
+		{
+			using func_t = decltype(&BGSSaveLoadManager::GetMinorVersion);
+			static REL::Relocation<func_t> func{ REL::RelocationID(918120, 2228051) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * Writes a line of the game's and the save format's versions into a_buffer (a_size bytes).
+		 */
+		void GetVersionInfo(char* a_buffer, std::uint32_t a_size)
+		{
+			using func_t = decltype(&BGSSaveLoadManager::GetVersionInfo);
+			static REL::Relocation<func_t> func{ REL::VariantID(1356646, 2228052, 0xD38160) };  // VR: tested
+			return func(this, a_buffer, a_size);
+		}
+
+		/**
+		 * True when the save folder holds a save.
+		 */
+		[[nodiscard]] static bool HasSaveGames()
+		{
+			using func_t = decltype(&BGSSaveLoadManager::HasSaveGames);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1433156, 2228055) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * True when the game can load a save now (no load running, not in a menu that forbids it).
+		 */
+		[[nodiscard]] bool IsLoadingAllowed()
+		{
+			using func_t = decltype(&BGSSaveLoadManager::IsLoadingAllowed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(361558, 2228047) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * True when the game can save now: savingAllowed is set and the player is in a state that may save
+		 * (not in combat, not falling, not in dialogue...).
+		 */
+		[[nodiscard]] bool IsSavingAllowed()
+		{
+			using func_t = decltype(&BGSSaveLoadManager::IsSavingAllowed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(735045, 2228045) };  // VR: tested
+			return func(this);
+		}
+
 		void BuildSaveGameList(std::uint64_t a_playerID)
 		{
 			using func_t = decltype(&BGSSaveLoadManager::BuildSaveGameList);
