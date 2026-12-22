@@ -154,7 +154,7 @@ namespace RE
 		}
 
 		/**
-		 * Empties objects and fixedStrings, the tables a load fills.
+		 * Empties topObjects and fixedStrings and zeroes objectSizes, under the streams' global lock.
 		 */
 		void RemoveAllObjects()
 		{

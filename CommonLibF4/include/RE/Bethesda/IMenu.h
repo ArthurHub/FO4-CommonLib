@@ -3570,7 +3570,8 @@ namespace RE
 		// override (BSInputEventUser)
 		virtual void OnButtonEvent(const ButtonEvent* a_event) override;  // 08
 
-		// Ends the scope view once the fade out is done: stops the scope's imagespace modifier and closes the menu.
+		// Ends the scope view once the fade out is done: stops the scope's imagespace modifier and hides the menu
+		// (SetMenuCanBeVisible(false)); it stays open.
 		void OnExitingFade()
 		{
 			using func_t = decltype(&ScopeMenu::OnExitingFade);

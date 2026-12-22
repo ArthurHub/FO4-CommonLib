@@ -3089,8 +3089,9 @@ namespace RE
 		}
 
 		/**
-		 * The voice file's path for this response of a_info spoken in a_voiceType, into a_buffer (MAX_PATH chars); false
-		 * when a_topic or a_info is null. FalloutVRESL hooks it on VR for light plugins' voice files.
+		 * The voice file's path for this response of a_info spoken in a_voiceType, into a_buffer (MAX_PATH chars):
+		 * Data\Sound\Voice\<plugin>\<voice type's editor ID>\<name>.<ext>. False without a_voiceType, the info's file
+		 * or the voice type's editor ID; a null a_info crashes. FalloutVRESL hooks it on VR for light plugins' voice files.
 		 */
 		bool GetAudioFullPath(char* a_buffer, BGSVoiceType* a_voiceType, TESTopic* a_topic, TESTopicInfo* a_info)
 		{

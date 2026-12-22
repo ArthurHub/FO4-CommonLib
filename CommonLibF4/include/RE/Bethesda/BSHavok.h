@@ -256,8 +256,8 @@ namespace RE
 		/// Set the physics simulation timestep.
 		///
 		/// @param a_deltaTime  Time step in seconds (typically 1/60 or 1/90 for VR)
-		/// @param a_param2     Purpose not fully RE'd (typically false)
-		/// @param a_param3     Purpose not fully RE'd (typically false)
+		/// @param a_param2     Unused by the game
+		/// @param a_param3     Unused by the game
 		/// Static in the game: the time is the first argument, and all worlds share it.
 		static void SetDeltaTime(float a_deltaTime, bool a_param2, bool a_param3)
 		{

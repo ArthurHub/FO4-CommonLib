@@ -242,7 +242,8 @@ namespace RE
 		}
 
 		/**
-		 * Activates a body now, or once it is added when it still waits to be.
+		 * Wakes a body once it is added, when it still waits to be; does nothing for a body in the world already (the
+		 * setters above call it first).
 		 */
 		void DeferActivationForPendingBody(hknpBodyId a_bodyId)
 		{

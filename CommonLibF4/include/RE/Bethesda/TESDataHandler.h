@@ -497,8 +497,8 @@ namespace RE
 		}
 
 		/**
-		 * Makes a new cell at a_x, a_y of a_world (an interior where a_world is null), with its data and a temporary
-		 * form ID, and adds it to the world.
+		 * Makes a new exterior cell at a_x, a_y of a_world, with its data and a temporary form ID, and adds it to the
+		 * world; null when a_world is null or the world refuses it.
 		 */
 		TESObjectCELL* NewCell(char* a_name, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world)
 		{

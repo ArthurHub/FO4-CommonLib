@@ -261,14 +261,14 @@ namespace RE
 		/// post-filter as a simpler alternative for spatial proximity detection.
 		///
 		/// @param a_query              Shape cast query (~0x78 bytes, partially RE'd)
-		/// @param a_queryShapeInfo     Shape info for the query shape
+		/// @param a_queryOrientation   The query shape's rotation (a hkRotationf, three hkVector4f columns)
 		/// @param a_collector          Receives hit results
 		/// @param a_startPointCollector Optional: collects hits at the start position (can be nullptr)
-		void CastShape(void* a_query, void* a_queryShapeInfo, hknpCollisionQueryCollector* a_collector, hknpCollisionQueryCollector* a_startPointCollector)
+		void CastShape(void* a_query, void* a_queryOrientation, hknpCollisionQueryCollector* a_collector, hknpCollisionQueryCollector* a_startPointCollector)
 		{
 			using func_t = decltype(&hknpWorld::CastShape);
 			static REL::Relocation<func_t> func{ REL::RelocationID(110287, 2256243) };  // VR: checked
-			return func(this, a_query, a_queryShapeInfo, a_collector, a_startPointCollector);
+			return func(this, a_query, a_queryOrientation, a_collector, a_startPointCollector);
 		}
 
 		/// Find the closest points between a shape and the world geometry.
@@ -276,7 +276,8 @@ namespace RE
 		/// Self-locking: acquires read lock at world+0x690 internally.
 		/// Callers do NOT need to manage locking.
 		///
-		/// @param a_query     Point query struct
+		/// @param a_query     A hknpClosestPointsQuery: the hknpCollisionQuery (00-1F), the query shape at 20, the greatest
+		///                    distance (float) at 28, a qword 0 at 30 (as DecalCaster::GetPenetrations fills it)
 		/// @param a_transform Transform for the query shape
 		/// @param a_collector Receives closest point results
 		void GetClosestPoints(void* a_query, hkTransformf& a_transform, hknpCollisionQueryCollector* a_collector)

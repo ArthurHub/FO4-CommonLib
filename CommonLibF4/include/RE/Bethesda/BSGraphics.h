@@ -729,7 +729,7 @@ namespace RE
 				return func(this, a_texture);
 			}
 
-			// The DXGI_FORMAT of the texture's resource, 0 without one.
+			// The DXGI_FORMAT of the texture's resource, 0 without a shader resource view.
 			std::uint32_t GetTextureFormat(Texture* a_texture)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::GetTextureFormat);

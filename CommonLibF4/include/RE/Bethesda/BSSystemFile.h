@@ -37,7 +37,9 @@ namespace RE
 
 		/**
 		 * Opens a_path (a path the OS takes) with the access and open modes the engine's BSSystemFile uses. Returns
-		 * the engine's error code, 0 when the file is open. Disk Cache Enable hooks it.
+		 * the engine's error code, 0 when the file is open. Disk Cache Enable hooks it. a_accessMode 0 read, 1 read-write,
+		 * 2 write; a_openMode 0 or 1 an existing file (1 creates it when missing and appends), 2 create always, 3
+		 * truncate, 4 create new. a_unk4 is unused.
 		 */
 		[[nodiscard]] std::uint32_t DoOpen(const char* a_path, std::uint32_t a_accessMode, std::uint32_t a_openMode, std::uint64_t a_unk4)
 		{
@@ -176,7 +178,8 @@ namespace RE
 		}
 
 		/**
-		 * Closes the file's handle and resets the object.
+		 * Marks the object invalid (flags 1, file -1) without closing its handle: a caller that owns the handle closes it
+		 * first.
 		 */
 		void Invalidate()
 		{

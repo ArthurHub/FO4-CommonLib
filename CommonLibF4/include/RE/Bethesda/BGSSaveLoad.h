@@ -61,7 +61,8 @@ namespace RE
 	};
 
 	/**
-	 * The map of a save's plugin indices to the loaded files'. Its layout isn't mapped.
+	 * The save's table of form IDs: each form ID a save refers to gets a running index (BGSNumericIDIndex stores it in
+	 * three bytes). Its layout isn't mapped.
 	 */
 	class BGSSaveLoadFormIDMap
 	{
@@ -70,7 +71,8 @@ namespace RE
 		static constexpr REL::VariantID DestructorID{ 1038153, 2227937, 0xD2BC10 };  // VR: checked
 
 		/**
-		 * Adds a_formID's plugin to the map; returns the ID with the save's index for that plugin.
+		 * The save's index for a_formID, added with the next free index when the map doesn't have it; a created ID
+		 * (0xFF......) comes back as it is.
 		 */
 		[[nodiscard]] std::uint32_t AddFormID(std::uint32_t a_formID)
 		{
@@ -80,7 +82,7 @@ namespace RE
 		}
 
 		/**
-		 * A form ID with the save's plugin index turned into the loaded plugin's.
+		 * The form ID the save's index a_formID stands for, 0 when the map doesn't have it.
 		 */
 		[[nodiscard]] std::uint32_t GetFormID(std::uint32_t a_formID)
 		{

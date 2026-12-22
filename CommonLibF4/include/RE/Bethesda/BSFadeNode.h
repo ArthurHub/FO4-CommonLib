@@ -172,8 +172,8 @@ namespace RE
 		}
 
 		/**
-		 * Whether the node is near enough to a_camera to be updated, its bound radius against the distance scaled by
-		 * the LOD multiplier of its multType; a_scale multiplies the radius.
+		 * Whether the node is near enough to a_camera to be updated: farDistSqr times a global against the distance
+		 * times a_scale and the camera's LOD multiplier for its multType; always with flag bit 15.
 		 */
 		[[nodiscard]] bool ShouldUpdate(NiCamera* a_camera, float a_scale)
 		{

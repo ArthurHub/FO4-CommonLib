@@ -559,8 +559,8 @@ namespace RE
 		}
 
 		/**
-		 * Stores a reference's handle in an alias (by its ID): replaces the first handle of a reference alias (and counts
-		 * it in totalRefsAliased when it had none), adds it to a collection alias. Takes no lock.
+		 * Stores a reference's handle in an alias (by its ID): replaces the first handle of a reference alias (and, on
+		 * 1.10.163 and VR, counts it in totalRefsAliased when it had none), adds it to a collection alias. Takes no lock.
 		 */
 		void StoreRefHandleInAlias(std::uint32_t a_aliasID, const BSPointerHandle<TESObjectREFR>& a_ref)
 		{
