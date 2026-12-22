@@ -408,6 +408,27 @@ namespace RE
 	};
 	static_assert(sizeof(INIPrefSettingCollection) == 0x128);
 
+	/**
+	 * The game's registry settings (sBasePath is one of them).
+	 */
+	class __declspec(novtable) RegSettingCollection :
+		public SettingCollectionList<Setting>  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::RegSettingCollection };
+		static constexpr auto VTABLE{ VTABLE::RegSettingCollection };
+
+		/**
+		 * The collection, null until the game makes it at startup.
+		 */
+		[[nodiscard]] static RegSettingCollection* GetSingleton()
+		{
+			static REL::Relocation<RegSettingCollection**> singleton{ REL::VariantID(25619, 2704402, 0x60F3AD0) };  // VR: tested
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(RegSettingCollection) == 0x128);
+
 	class SettingHandlerMap
 	{
 	public:

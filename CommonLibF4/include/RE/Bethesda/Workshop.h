@@ -314,6 +314,18 @@ namespace RE
 				return func(this, a_row, a_crc, a_outRow);
 			}
 
+			/**
+			 * How many of the node's item can be built at the current workshop: what its recipe's components allow plus
+			 * the copies of its form the workshop holds, which also go to a_storedCount. 999, with a_storedCount left
+			 * alone, in god mode, for the menu's root node and (flat only) under FreeBuild().
+			 */
+			[[nodiscard]] std::uint32_t GetBuildCount(std::uint32_t& a_storedCount) const
+			{
+				using func_t = decltype(&WorkshopMenuNode::GetBuildCount);
+				static REL::Relocation<func_t> func{ REL::VariantID(1457076, 2195115, 0x216590) };  // VR: checked
+				return func(this, a_storedCount);
+			}
+
 			F4_HEAP_REDEFINE_NEW(WorkshopMenuNode);
 
 			// members
@@ -345,6 +357,17 @@ namespace RE
 			bool                     start;     // 08
 		};
 		static_assert(sizeof(WorkshopModeEvent) == 0x10);
+
+		/**
+		 * Adds to a_rewards the items, with their counts, that scrapping a_ref gives. On flat it adds nothing under
+		 * FreeBuild().
+		 */
+		inline void CollectScrapRewards(TESObjectREFR& a_ref, BSScrapArray<BSTTuple<TESBoundObject*, std::uint32_t>>& a_rewards)
+		{
+			using func_t = decltype(&Workshop::CollectScrapRewards);
+			static REL::Relocation<func_t> func{ REL::VariantID(1583041, 2194960, 0x2044C0) };  // VR: checked
+			return func(a_ref, a_rewards);
+		}
 
 		// The workshop the player is in the build area of, null without one; a_status says whether it can be entered.
 		[[nodiscard]] inline TESObjectREFR* FindNearbyWorkshop(StartWorkshopStatus& a_status)

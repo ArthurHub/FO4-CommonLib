@@ -297,6 +297,17 @@ namespace RE
 			return func(this, a_folder);
 		}
 
+		/**
+		 * Loads a plugin (a_filename, as "MyMod.esp") into the running game: the work of the console command
+		 * HotLoadPlugin, which then closes the data files again (CloseTES on each of files).
+		 */
+		void HotLoadPlugin(const char* a_filename)
+		{
+			using func_t = decltype(&TESDataHandler::HotLoadPlugin);
+			static REL::Relocation<func_t> func{ REL::VariantID(1581792, 2192345, 0x123490) };  // VR: checked
+			return func(this, a_filename);
+		}
+
 		template <class T>
 		[[nodiscard]] BSTArray<T*>& GetFormArray() noexcept  //
 			requires(std::derived_from<T, TESForm> &&

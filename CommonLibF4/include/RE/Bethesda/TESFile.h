@@ -199,6 +199,17 @@ namespace RE
 			return false;
 		}
 
+		/**
+		 * The file that owns a form ID, from the engine's map of owned form IDs (RemoveFromOwnedIDMap takes a file's
+		 * out of it); null when no file owns it.
+		 */
+		[[nodiscard]] static TESFile* GetFileForTempID(TESFormID a_formID)
+		{
+			using func_t = decltype(&TESFile::GetFileForTempID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520500, 2192573) };  // VR: tested
+			return func(a_formID);
+		}
+
 		[[nodiscard]] std::uint32_t GetTESChunk()
 		{
 			using func_t = decltype(&TESFile::GetTESChunk);
