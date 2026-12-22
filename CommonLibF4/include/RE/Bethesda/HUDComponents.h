@@ -606,4 +606,328 @@ namespace RE
 		};
 		static_assert(sizeof(NotificationInfo) == 0x70);
 	}
+
+	/**
+	 * A HUDComponentBase of the engine's. It adds no fields to HUDComponentBase.
+	 */
+	class __declspec(novtable) FlashStealth :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FlashStealth };
+		static constexpr auto VTABLE{ VTABLE::FlashStealth };
+	};
+	static_assert(sizeof(FlashStealth) == 0xF8);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) FlashVaultBoyCondition :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FlashVaultBoyCondition };
+		static constexpr auto VTABLE{ VTABLE::FlashVaultBoyCondition };
+
+		// members
+		std::uint8_t unkF8[0x70];  // F8
+	};
+	static_assert(sizeof(FlashVaultBoyCondition) == 0x168);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDActiveEffectsDisplay :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDActiveEffectsDisplay };
+		static constexpr auto VTABLE{ VTABLE::HUDActiveEffectsDisplay };
+
+		// members
+		std::uint8_t unkF8[0x120];  // F8
+	};
+	static_assert(sizeof(HUDActiveEffectsDisplay) == 0x218);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDCompassBase :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDCompassBase };
+		static constexpr auto VTABLE{ VTABLE::HUDCompassBase };
+
+		// members
+		std::uint8_t unkF8[0x470];  // F8
+	};
+	static_assert(sizeof(HUDCompassBase) == 0x568);
+
+	/**
+	 * A HUDCompassBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDCompass :
+		public HUDCompassBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDCompass };
+		static constexpr auto VTABLE{ VTABLE::HUDCompass };
+
+		// members
+		std::uint8_t unk568[0x20];  // 568
+	};
+	static_assert(sizeof(HUDCompass) == 0x588);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDCrosshair :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDCrosshair };
+		static constexpr auto VTABLE{ VTABLE::HUDCrosshair };
+
+		// members
+		std::uint8_t unkF8[0x538];  // F8
+	};
+	static_assert(sizeof(HUDCrosshair) == 0x630);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDExperienceMeter :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDExperienceMeter };
+		static constexpr auto VTABLE{ VTABLE::HUDExperienceMeter };
+
+		// members
+		std::uint8_t unkF8[0x2F0];  // F8
+	};
+	static_assert(sizeof(HUDExperienceMeter) == 0x3E8);
+
+	struct HUDExplosiveAmmoCounterData;
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDExplosiveAmmoCounter :
+		public HUDComponentBase,                          // 00
+		public BSTEventSink<HUDExplosiveAmmoCounterData>  // F8
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDExplosiveAmmoCounter };
+		static constexpr auto VTABLE{ VTABLE::HUDExplosiveAmmoCounter };
+
+		// members
+		std::uint8_t unk100[0xB0];  // 100
+	};
+	static_assert(sizeof(HUDExplosiveAmmoCounter) == 0x1B0);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDFatigueWarning :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDFatigueWarning };
+		static constexpr auto VTABLE{ VTABLE::HUDFatigueWarning };
+
+		// members
+		std::uint8_t unkF8[0x190];  // F8
+	};
+	static_assert(sizeof(HUDFatigueWarning) == 0x288);
+
+	struct ClearHUDMessagesEvent;
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDMessages :
+		public HUDComponentBase,                    // 00
+		public BSTEventSink<ClearHUDMessagesEvent>  // F8
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDMessages };
+		static constexpr auto VTABLE{ VTABLE::HUDMessages };
+
+		// members
+		std::uint8_t unk100[0xE0];  // 100
+	};
+	static_assert(sizeof(HUDMessages) == 0x1E0);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDObjectiveUpdates :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDObjectiveUpdates };
+		static constexpr auto VTABLE{ VTABLE::HUDObjectiveUpdates };
+
+		// members
+		std::uint8_t unkF8[0x178];  // F8
+	};
+	static_assert(sizeof(HUDObjectiveUpdates) == 0x270);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDPowerArmorLowBatterWarningText :
+		public HUDComponentBase,                  // 00
+		public BSTEventSink<PowerArmorLightData>  // F8
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDPowerArmorLowBatterWarningText };
+		static constexpr auto VTABLE{ VTABLE::HUDPowerArmorLowBatterWarningText };
+
+		// members
+		std::uint8_t unk100[0x58];  // 100
+	};
+	static_assert(sizeof(HUDPowerArmorLowBatterWarningText) == 0x158);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDQuestUpdates :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDQuestUpdates };
+		static constexpr auto VTABLE{ VTABLE::HUDQuestUpdates };
+
+		// members
+		std::uint8_t unkF8[0x190];  // F8
+	};
+	static_assert(sizeof(HUDQuestUpdates) == 0x288);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDQuestVaultBoy :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDQuestVaultBoy };
+		static constexpr auto VTABLE{ VTABLE::HUDQuestVaultBoy };
+
+		// members
+		std::uint8_t unkF8[0x30];  // F8
+	};
+	static_assert(sizeof(HUDQuestVaultBoy) == 0x128);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDRadiationMeter :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDRadiationMeter };
+		static constexpr auto VTABLE{ VTABLE::HUDRadiationMeter };
+
+		// members
+		std::uint8_t unkF8[0x268];  // F8
+	};
+	static_assert(sizeof(HUDRadiationMeter) == 0x360);
+
+	/**
+	 * A FlashStealth of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDStealthMeter :
+		public FlashStealth  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDStealthMeter };
+		static constexpr auto VTABLE{ VTABLE::HUDStealthMeter };
+
+		// members
+		std::uint8_t unkF8[0x8];  // F8
+	};
+	static_assert(sizeof(HUDStealthMeter) == 0x100);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDSubtitleText :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDSubtitleText };
+		static constexpr auto VTABLE{ VTABLE::HUDSubtitleText };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unkF8[0x1E0];  // VR F8
+#else
+		std::uint8_t unkF8[0x1D8];  // F8
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDSubtitleText) == 0x2D8);
+#else
+	static_assert(sizeof(HUDSubtitleText) == 0x2D0);
+#endif
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDTutorialText :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDTutorialText };
+		static constexpr auto VTABLE{ VTABLE::HUDTutorialText };
+
+		// members
+		std::uint8_t unkF8[0x28];  // F8
+	};
+	static_assert(sizeof(HUDTutorialText) == 0x120);
+
+	/**
+	 * A HUDCompassBase of the engine's. It adds no fields to HUDCompassBase.
+	 */
+	class __declspec(novtable) PowerArmorHUDCompass :
+		public HUDCompassBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PowerArmorHUDCompass };
+		static constexpr auto VTABLE{ VTABLE::PowerArmorHUDCompass };
+	};
+	static_assert(sizeof(PowerArmorHUDCompass) == 0x568);
+
+	/**
+	 * A HUDCompassMarkerBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDCompassDirectionMarker :
+		public HUDCompassMarkerBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDCompassDirectionMarker };
+		static constexpr auto VTABLE{ VTABLE::HUDCompassDirectionMarker };
+
+		// members
+		std::uint8_t unkB8[0x58];  // B8
+	};
+	static_assert(sizeof(HUDCompassDirectionMarker) == 0x110);
+
+	/**
+	 * A HUDCompassMarkerBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDCompassMarker :
+		public HUDCompassMarkerBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDCompassMarker };
+		static constexpr auto VTABLE{ VTABLE::HUDCompassMarker };
+
+		// members
+		std::uint8_t unkB8[0x60];  // B8
+	};
+	static_assert(sizeof(HUDCompassMarker) == 0x118);
 }

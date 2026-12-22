@@ -95,4 +95,19 @@ namespace RE
 		std::uint32_t markerID;  // 28 - as PipboyMapData::GetTravelLocationRefr takes it
 	};
 	static_assert(sizeof(FastTravelCommand) == 0x30);
+
+	/**
+	 * A PipboyCommandResult of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) FastTravelCommandResult :
+		public PipboyCommandResult  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FastTravelCommandResult };
+		static constexpr auto VTABLE{ VTABLE::FastTravelCommandResult };
+
+		// members
+		std::uint8_t unk10[0x18];  // 10
+	};
+	static_assert(sizeof(FastTravelCommandResult) == 0x28);
 }

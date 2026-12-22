@@ -585,4 +585,95 @@ namespace RE
 #else
 	static_assert(sizeof(PlayerControls) == 0x260);
 #endif
+
+	/**
+	 * A HeldStateHandler of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) GrabRotationHandler :
+		public HeldStateHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::GrabRotationHandler };
+		static constexpr auto VTABLE{ VTABLE::GrabRotationHandler };
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(GrabRotationHandler) == 0x30);
+
+	/**
+	 * A HeldStateHandler of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) RunHandler :
+		public HeldStateHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::RunHandler };
+		static constexpr auto VTABLE{ VTABLE::RunHandler };
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(RunHandler) == 0x30);
+
+	/**
+	 * A HeldStateHandler of the engine's. It adds no fields to HeldStateHandler.
+	 */
+	struct __declspec(novtable) SprintHandler :
+		public HeldStateHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SprintHandler };
+		static constexpr auto VTABLE{ VTABLE::SprintHandler };
+	};
+	static_assert(sizeof(SprintHandler) == 0x28);
+
+	/**
+	 * A HeldStateHandler of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) TogglePOVHandler :
+		public HeldStateHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TogglePOVHandler };
+		static constexpr auto VTABLE{ VTABLE::TogglePOVHandler };
+
+		// members
+		std::uint8_t unk28[0x10];  // 28
+	};
+	static_assert(sizeof(TogglePOVHandler) == 0x38);
+
+	/**
+	 * A PlayerInputHandler of the engine's. It adds no fields to PlayerInputHandler.
+	 */
+	struct __declspec(novtable) MovementHandler :
+		public PlayerInputHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementHandler };
+		static constexpr auto VTABLE{ VTABLE::MovementHandler };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk20[0x8];  // VR 20
+#else
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(MovementHandler) == 0x28);
+#else
+	static_assert(sizeof(MovementHandler) == 0x20);
+#endif
+
+	/**
+	 * A PlayerInputHandler of the engine's. It adds no fields to PlayerInputHandler.
+	 */
+	struct __declspec(novtable) ToggleRunHandler :
+		public PlayerInputHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ToggleRunHandler };
+		static constexpr auto VTABLE{ VTABLE::ToggleRunHandler };
+	};
+	static_assert(sizeof(ToggleRunHandler) == 0x20);
 }

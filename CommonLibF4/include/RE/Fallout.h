@@ -222,6 +222,7 @@
 #include "RE/Bethesda/IMenu.h"
 #include "RE/Bethesda/IMovementInterface.h"
 #include "RE/Bethesda/IOTask.h"
+#include "RE/Bethesda/IPromptMenuRequest.h"
 #include "RE/Bethesda/ImageSpaceData.h"
 #include "RE/Bethesda/ImageSpaceEffect.h"
 #include "RE/Bethesda/ImageSpaceManager.h"

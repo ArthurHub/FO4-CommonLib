@@ -139,4 +139,53 @@ namespace RE
 #else
 	static_assert(sizeof(BSInputDeviceManager) == 0x38);
 #endif
+
+	/**
+	 * A BSInputDevice of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSGamepadDevice :
+		public BSInputDevice  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSGamepadDevice };
+		static constexpr auto VTABLE{ VTABLE::BSGamepadDevice };
+
+		// add
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A
+		virtual void Unk_0B();  // 0B
+		virtual void Unk_0C();  // 0C
+		virtual void Unk_0D();  // 0D
+
+		// members
+		std::uint8_t unk70[0x98];  // 70
+	};
+	static_assert(sizeof(BSGamepadDevice) == 0x108);
+
+	/**
+	 * A BSGamepadDevice of the engine's. It adds no fields to BSGamepadDevice.
+	 */
+	class __declspec(novtable) BSPCGamepadDeviceDelegate :
+		public BSGamepadDevice  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPCGamepadDeviceDelegate };
+		static constexpr auto VTABLE{ VTABLE::BSPCGamepadDeviceDelegate };
+	};
+	static_assert(sizeof(BSPCGamepadDeviceDelegate) == 0x108);
+
+	/**
+	 * A BSPCGamepadDeviceDelegate of the engine's. It adds no fields to BSPCGamepadDeviceDelegate.
+	 */
+	class __declspec(novtable) BSPCGamepadDevice :
+		public BSPCGamepadDeviceDelegate  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPCGamepadDevice };
+		static constexpr auto VTABLE{ VTABLE::BSPCGamepadDevice };
+	};
+	static_assert(sizeof(BSPCGamepadDevice) == 0x108);
 }

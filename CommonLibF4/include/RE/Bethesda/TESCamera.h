@@ -490,4 +490,124 @@ namespace RE
 	static_assert(offsetof(PlayerCamera, cameraBodyID) == 0x148);
 	static_assert(sizeof(PlayerCamera) == 0x1B0);
 #endif
+
+	/**
+	 * A ThirdPersonState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BleedoutCameraState :
+		public ThirdPersonState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BleedoutCameraState };
+		static constexpr auto VTABLE{ VTABLE::BleedoutCameraState };
+
+		// members
+		std::uint8_t unk138[0x68];  // 138
+	};
+	static_assert(sizeof(BleedoutCameraState) == 0x1A0);
+
+	/**
+	 * A ThirdPersonState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) FurnitureCameraState :
+		public ThirdPersonState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FurnitureCameraState };
+		static constexpr auto VTABLE{ VTABLE::FurnitureCameraState };
+
+		// members
+		std::uint8_t unk138[0x20];  // 138
+	};
+	static_assert(sizeof(FurnitureCameraState) == 0x158);
+
+	/**
+	 * A ThirdPersonState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HorseCameraState :
+		public ThirdPersonState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HorseCameraState };
+		static constexpr auto VTABLE{ VTABLE::HorseCameraState };
+
+		// members
+		std::uint8_t unk138[0x10];  // 138
+	};
+	static_assert(sizeof(HorseCameraState) == 0x148);
+
+	/**
+	 * A TESCameraState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) AutoVanityState :
+		public TESCameraState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AutoVanityState };
+		static constexpr auto VTABLE{ VTABLE::AutoVanityState };
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(AutoVanityState) == 0x30);
+
+	/**
+	 * A TESCameraState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) IronSightsState :
+		public TESCameraState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IronSightsState };
+		static constexpr auto VTABLE{ VTABLE::IronSightsState };
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(IronSightsState) == 0x30);
+
+	/**
+	 * A TESCameraState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PlayerCameraTransitionState :
+		public TESCameraState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PlayerCameraTransitionState };
+		static constexpr auto VTABLE{ VTABLE::PlayerCameraTransitionState };
+
+		// members
+		std::uint8_t unk28[0x28];  // 28
+	};
+	static_assert(sizeof(PlayerCameraTransitionState) == 0x50);
+
+	/**
+	 * A TESCameraState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TweenMenuCameraState :
+		public TESCameraState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TweenMenuCameraState };
+		static constexpr auto VTABLE{ VTABLE::TweenMenuCameraState };
+
+		// members
+		std::uint8_t unk28[0x30];  // 28
+	};
+	static_assert(sizeof(TweenMenuCameraState) == 0x58);
+
+	/**
+	 * A TESCameraState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) VATSCameraState :
+		public TESCameraState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::VATSCameraState };
+		static constexpr auto VTABLE{ VTABLE::VATSCameraState };
+
+		// members
+		std::uint8_t unk28[0x38];  // 28
+	};
+	static_assert(sizeof(VATSCameraState) == 0x60);
 }

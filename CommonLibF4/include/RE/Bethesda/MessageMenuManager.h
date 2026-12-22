@@ -177,4 +177,22 @@ namespace RE
 		bool                                       disabledWarnings[34];   // 2C
 	};
 	static_assert(sizeof(MessageMenuManager) == 0x50);
+
+	namespace Workshop
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) RequestRepairCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::Workshop__RequestRepairCallback };
+			static constexpr auto VTABLE{ VTABLE::Workshop__RequestRepairCallback };
+
+			// members
+			std::uint8_t unk10[0x10];  // 10
+		};
+		static_assert(sizeof(RequestRepairCallback) == 0x20);
+	}
 }

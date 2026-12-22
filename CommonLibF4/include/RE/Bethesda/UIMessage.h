@@ -145,4 +145,154 @@ namespace RE
 		Scaleform::GFx::Event* scaleformEvent{ nullptr };  // 18
 	};
 	static_assert(sizeof(BSUIScaleformData) == 0x20);
+
+	/**
+	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ConsoleData :
+		public IUIMessageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ConsoleData };
+		static constexpr auto VTABLE{ VTABLE::ConsoleData };
+
+		// members
+		std::uint8_t unk18[0x20];  // 18
+	};
+	static_assert(sizeof(ConsoleData) == 0x38);
+
+	/**
+	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) FaderData :
+		public IUIMessageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FaderData };
+		static constexpr auto VTABLE{ VTABLE::FaderData };
+
+		// members
+		std::uint8_t unk18[0x20];  // 18
+	};
+	static_assert(sizeof(FaderData) == 0x38);
+
+	/**
+	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDDataBase :
+		public IUIMessageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDDataBase };
+		static constexpr auto VTABLE{ VTABLE::HUDDataBase };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(HUDDataBase) == 0x28);
+
+	/**
+	 * A HUDDataBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDActionPointData :
+		public HUDDataBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDActionPointData };
+		static constexpr auto VTABLE{ VTABLE::HUDActionPointData };
+
+		// members
+		std::uint8_t unk28[0x50];  // 28
+	};
+	static_assert(sizeof(HUDActionPointData) == 0x78);
+
+	/**
+	 * A HUDDataBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDData :
+		public HUDDataBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDData };
+		static constexpr auto VTABLE{ VTABLE::HUDData };
+
+		// members
+		std::uint8_t unk28[0x28];  // 28
+	};
+	static_assert(sizeof(HUDData) == 0x50);
+
+	/**
+	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) OpenBarterMenuMessage :
+		public IUIMessageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::OpenBarterMenuMessage };
+		static constexpr auto VTABLE{ VTABLE::OpenBarterMenuMessage };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(OpenBarterMenuMessage) == 0x20);
+
+	/**
+	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) OpenContainerMenuMessage :
+		public IUIMessageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::OpenContainerMenuMessage };
+		static constexpr auto VTABLE{ VTABLE::OpenContainerMenuMessage };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(OpenContainerMenuMessage) == 0x28);
+
+	/**
+	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PromptMenuData :
+		public IUIMessageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PromptMenuData };
+		static constexpr auto VTABLE{ VTABLE::PromptMenuData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(PromptMenuData) == 0x20);
+
+	/**
+	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) RefHandleUIData :
+		public IUIMessageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::RefHandleUIData };
+		static constexpr auto VTABLE{ VTABLE::RefHandleUIData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(RefHandleUIData) == 0x20);
+
+	/**
+	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESFormUIData :
+		public IUIMessageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESFormUIData };
+		static constexpr auto VTABLE{ VTABLE::TESFormUIData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(TESFormUIData) == 0x20);
 }

@@ -78,4 +78,28 @@ namespace RE
 		bool multiScreenshotQueued;  // 11
 	};
 	static_assert(sizeof(ScreenshotHandler) == 0x18);
+
+	/**
+	 * A BSInputEventUser of the engine's. It adds no fields to BSInputEventUser.
+	 */
+	struct __declspec(novtable) GFxConvertHandler :
+		public BSInputEventUser  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::GFxConvertHandler };
+		static constexpr auto VTABLE{ VTABLE::GFxConvertHandler };
+	};
+	static_assert(sizeof(GFxConvertHandler) == 0x10);
+
+	/**
+	 * A BSInputEventUser of the engine's. It adds no fields to BSInputEventUser.
+	 */
+	struct __declspec(novtable) QuickSaveLoadHandler :
+		public BSInputEventUser  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QuickSaveLoadHandler };
+		static constexpr auto VTABLE{ VTABLE::QuickSaveLoadHandler };
+	};
+	static_assert(sizeof(QuickSaveLoadHandler) == 0x10);
 }
