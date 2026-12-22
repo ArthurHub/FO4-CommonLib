@@ -2264,10 +2264,14 @@ namespace RE
 			return func(a_container, a_mode, a_unk);
 		}
 
+		/**
+		 * Takes the container's items into the player's inventory and closes the menu. VR does it over the next frames, as a
+		 * queued job (PreProcessPosesJobs), and ignores a call while one runs.
+		 */
 		void TakeAllItems()
 		{
 			using func_t = decltype(&ContainerMenu::TakeAllItems);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1323703, 2248619) };  // VR: broken (no VR function matches it by code, callers or call graph)
+			static REL::Relocation<func_t> func{ REL::VariantID(1323703, 2248619, 0x12E71E0) };  // VR: tested
 			return func(this);
 		}
 
@@ -3238,17 +3242,25 @@ namespace RE
 		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                                              // 03
 		virtual void               OnMenuStackChanged(const BSFixedString& a_topMenuName, bool a_passesTopMenuTest) override;  // 09
 
-		static void OnEnterFurniture(ObjectRefHandle a_handle)
+		/**
+		 * Shows SitWaitMenu for a sittable furniture (no workbench, not a bed) and remembers it; nothing for another
+		 * reference or the one it shows already.
+		 */
+		static void OnEnterFurniture(const ObjectRefHandle& a_handle)
 		{
 			using func_t = decltype(&SitWaitMenu::OnEnterFurniture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(562238, 2249503) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(562238, 2249503) };  // VR: tested
 			return func(a_handle);
 		}
 
+		/**
+		 * Hides SitWaitMenu and forgets the furniture OnEnterFurniture showed it for; nothing without one. VR first deals
+		 * with an open SleepWaitMenu and its own seated state.
+		 */
 		static void OnExitFurniture()
 		{
 			using func_t = decltype(&SitWaitMenu::OnExitFurniture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(454795, 2249504) };  // VR: broken (no VR function matches it by code, callers or call graph)
+			static REL::Relocation<func_t> func{ REL::VariantID(454795, 2249504, 0x132CC10) };  // VR: tested
 			return func();
 		}
 

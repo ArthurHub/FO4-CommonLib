@@ -238,7 +238,7 @@ namespace RE
 		void RefreshPipboyRenderSurface()
 		{
 			using func_t = decltype(&PipboyManager::RefreshPipboyRenderSurface);
-			static REL::Relocation<func_t> func{ REL::RelocationID(81339, 2225478) };  // VR: broken (inlined into EnablePipboyShader on VR, no function of its own)
+			static REL::Relocation<func_t> func{ REL::RelocationID(81339, 2225478) };  // VR: broken (inlined into EnablePipboyShader on VR; VR's other caller drops it)
 			return func(this);
 		}
 

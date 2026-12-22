@@ -493,7 +493,7 @@ namespace RE
 		// VR has one per wand instead, and no such pointer.
 		[[nodiscard]] static MultiActivateManager* GetSingleton()
 		{
-			static REL::Relocation<MultiActivateManager**> singleton{ REL::RelocationID(186439, 2696083, 0, 4803374) };  // VR: broken (VR has one manager per wand: PrimaryMultiActivateManager...)
+			static REL::Relocation<MultiActivateManager**> singleton{ REL::RelocationID(186439, 2696083, 0, 4803374) };  // VR: broken (VR has none: Primary-, Secondary- and SeatedMultiActivateManager::GetSingleton)
 			return *singleton;
 		}
 

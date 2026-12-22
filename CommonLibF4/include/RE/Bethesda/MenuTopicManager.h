@@ -87,7 +87,7 @@ namespace RE
 			return manager && manager->menuOpen;
 		}
 		using func_t = decltype(&IsPlayerInDialogue);
-		static REL::Relocation<func_t> func{ REL::RelocationID(60126, 2188686) };  // VR: broken (inlined on VR; the menuOpen read above stands in)
+		static REL::Relocation<func_t> func{ REL::RelocationID(60126, 2188686) };  // VR: broken (inlined on VR as the menuOpen read alone; the read above stands in)
 		return func();
 	}
 }
