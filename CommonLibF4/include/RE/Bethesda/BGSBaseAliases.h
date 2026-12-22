@@ -12,6 +12,7 @@ namespace RE
 	class BGSLocationRefType;
 	class TESCondition;
 	class TESFile;
+	class TESForm;
 	class TESObjectREFR;
 	class TESQuest;
 
@@ -53,8 +54,12 @@ namespace RE
 		virtual ~BGSBaseAlias();  // 00
 
 		// add
-		virtual bool                               Load(TESFile* a_file) = 0;            // 01
-		virtual void                               InitItem() = 0;                       // 02
+		virtual bool Load(TESFile* a_file) = 0;  // 01
+		/**
+		 * Slot 02: turns the form IDs the alias loaded into forms through a_owner's file; the quest that holds the
+		 * alias passes itself.
+		 */
+		virtual void                               InitItem(TESForm* a_owner) = 0;       // 02
 		[[nodiscard]] virtual const BSFixedString& QType() const = 0;                    // 03
 		[[nodiscard]] virtual TESQuest*            QExternalQuest() const = 0;           // 04
 		virtual void                               ClearExternalQuest() = 0;             // 05
