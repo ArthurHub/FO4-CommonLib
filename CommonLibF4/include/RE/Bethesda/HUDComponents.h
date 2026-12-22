@@ -241,6 +241,26 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Shows the activate button with the text. On VR it shows the center button instead when the game uses it.
+		 */
+		void ShowActivateButton(const char* a_text)
+		{
+			using func_t = decltype(&HUDRollover::ShowActivateButton);
+			static REL::Relocation<func_t> func{ REL::VariantID(1170991, 2221996, 0xAB7610) };  // VR: checked
+			return func(this, a_text);
+		}
+
+		/**
+		 * Shows the second button, the one a holotape's "play" prompt uses, with the text.
+		 */
+		void ShowPlayHolotapeButton(const char* a_text)
+		{
+			using func_t = decltype(&HUDRollover::ShowPlayHolotapeButton);
+			static REL::Relocation<func_t> func{ REL::VariantID(1516712, 2221997, 0xAB7700) };  // VR: checked
+			return func(this, a_text);
+		}
+
 		// members
 		BSGFxShaderFXTarget rolloverName;         // 0F8 - RolloverName_tf
 		ButtonHintBar       buttonHintBar;        // 1A8 - ButtonHintBar_mc

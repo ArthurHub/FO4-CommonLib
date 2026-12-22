@@ -98,6 +98,32 @@ namespace RE
 	};
 	static_assert(sizeof(BGSHackTerminal) == 0x08);
 
+	/**
+	 * The story event of a pickpocket attempt: the victim and whether it succeeded.
+	 */
+	struct BGSPickPocketEvent
+	{
+	public:
+		BGSPickPocketEvent(TESObjectREFR* a_target, std::uint32_t a_success) :
+			success(a_success)
+		{
+			if (a_target) {
+				target = a_target->GetHandle();
+			}
+		}
+
+		[[nodiscard]] static std::uint32_t EVENT_INDEX()
+		{
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(505459, 2663435) };  // VR: tested
+			return *eventIdx;
+		}
+
+		// members
+		ObjectRefHandle target;   // 00
+		std::uint32_t   success;  // 04
+	};
+	static_assert(sizeof(BGSPickPocketEvent) == 0x08);
+
 	struct BGSPickLockEvent
 	{
 	public:

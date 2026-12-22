@@ -236,6 +236,17 @@ namespace RE
 	struct ConditionCheckParams
 	{
 	public:
+		/**
+		 * Sets the scope a condition owned by the form runs in: scopeQuest (the quest itself, or the quest of a topic
+		 * info, package or scene), runningPackageData for a package, and scopeEvent from that quest.
+		 */
+		void InitFromForm(const TESForm* a_form)
+		{
+			using func_t = decltype(&ConditionCheckParams::InitFromForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(135216, 2211975) };  // VR: tested
+			return func(this, a_form);
+		}
+
 		// members
 		TESObjectREFR*            actionRef{ nullptr };           // 00
 		TESObjectREFR*            targetRef{ nullptr };           // 08

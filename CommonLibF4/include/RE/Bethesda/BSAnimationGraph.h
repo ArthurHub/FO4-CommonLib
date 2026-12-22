@@ -18,6 +18,7 @@ namespace RE
 	enum class IO_TASK_PRIORITY;
 
 	struct SubgraphHandle;
+	struct SubgraphIdentifier;
 
 	/**
 	 * The functors the engine runs over a manager's graphs (BSAnimationGraphManager::ForEachAnimationGraph). Each calls one
@@ -421,6 +422,65 @@ namespace RE
 			using func_t = decltype(&BSBehaviorGraphSwapSingleton::IsSubGraphLoaded);
 			static REL::Relocation<func_t> func{ REL::RelocationID(10120, 2257934) };  // VR: tested
 			return func(this, a_graph, a_handle, a_priority);
+		}
+	};
+
+	/**
+	 * The behavior projects' and sub-graphs' animation file lists, as the game read them from its animation data.
+	 * The engine keeps the lists; the arrays these return are never null, empty when nothing is known.
+	 */
+	class AnimationFileLookupSingleton
+	{
+	public:
+		AnimationFileLookupSingleton() = delete;
+
+		/**
+		 * The animation files of a sub-graph (a weapon's or furniture's animations).
+		 */
+		[[nodiscard]] static const BSTArray<BSFixedString>* GetSubgraphFilenames(const SubgraphIdentifier& a_subgraph)
+		{
+			using func_t = decltype(&AnimationFileLookupSingleton::GetSubgraphFilenames);
+			static REL::Relocation<func_t> func{ REL::RelocationID(522222, 2257796) };  // VR: tested
+			return func(a_subgraph);
+		}
+
+		/**
+		 * The animation files of a behavior project, by its project file name.
+		 */
+		[[nodiscard]] static const BSTArray<BSFixedString>* GetBehaviorProjectFilenames(const BSFixedString& a_project)
+		{
+			using func_t = decltype(&AnimationFileLookupSingleton::GetBehaviorProjectFilenames);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1227139, 2257795) };  // VR: tested
+			return func(a_project);
+		}
+
+		/**
+		 * Sets a_rootBehavior to the project's first file, its root behavior; false, leaving it, when the project has none.
+		 */
+		static bool GetProjectRootBehavior(const BSFixedString& a_project, BSFixedString& a_rootBehavior)
+		{
+			using func_t = decltype(&AnimationFileLookupSingleton::GetProjectRootBehavior);
+			static REL::Relocation<func_t> func{ REL::RelocationID(349285, 2257794) };  // VR: tested
+			return func(a_project, a_rootBehavior);
+		}
+	};
+
+	/**
+	 * The behavior file names the game remaps to others.
+	 */
+	class BehaviorNameRemappingSingleton
+	{
+	public:
+		BehaviorNameRemappingSingleton() = delete;
+
+		/**
+		 * Replaces a_name with the behavior name the game uses in its place; false when it has none.
+		 */
+		static bool GetRemappedBehaviorName(BSFixedString& a_name)
+		{
+			using func_t = decltype(&BehaviorNameRemappingSingleton::GetRemappedBehaviorName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(478319, 2188800) };  // VR: tested
+			return func(a_name);
 		}
 	};
 }

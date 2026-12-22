@@ -654,6 +654,58 @@ namespace RE
 	};
 	static_assert(sizeof(BSGFxDisplayObject) == 0x50);
 
+	/**
+	 * Changes a display object's display info: reads it when made, and writes the changes made through it back
+	 * to the object when destroyed.
+	 */
+	class BSGFxDisplayObjectScopedUpdate
+	{
+	public:
+		explicit BSGFxDisplayObjectScopedUpdate(BSGFxDisplayObject& a_target)
+		{
+			ctor(a_target);
+		}
+
+		BSGFxDisplayObjectScopedUpdate(const BSGFxDisplayObjectScopedUpdate&) = delete;
+		BSGFxDisplayObjectScopedUpdate& operator=(const BSGFxDisplayObjectScopedUpdate&) = delete;
+
+		~BSGFxDisplayObjectScopedUpdate()
+		{
+			dtor();
+		}
+
+		/**
+		 * Sets the object's alpha in DisplayInfo's 0 to 100 (the Flash property's 0 to 1): shown above 0, hidden at 0.
+		 */
+		void SetAlpha(float a_alpha)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetAlpha);
+			static REL::Relocation<func_t> func{ REL::RelocationID(480147, 2287345) };  // VR: tested
+			return func(this, a_alpha);
+		}
+
+		// members
+		BSGFxDisplayObject*                target;        // 00
+		Scaleform::GFx::Value::DisplayInfo originalInfo;  // 10
+		Scaleform::GFx::Value::DisplayInfo newInfo;       // F0
+
+	private:
+		BSGFxDisplayObjectScopedUpdate* ctor(BSGFxDisplayObject& a_target)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1132908, 2287338) };  // VR: tested
+			return func(this, a_target);
+		}
+
+		void dtor()
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::dtor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1025809, 2287339) };  // VR: tested
+			return func(this);
+		}
+	};
+	static_assert(sizeof(BSGFxDisplayObjectScopedUpdate) == 0x1D0);
+
 	class BSGFxShaderFXTarget :
 		public BSGFxDisplayObject,                  // 00
 		public BSTEventSink<ApplyColorUpdateEvent>  // 50
@@ -746,6 +798,26 @@ namespace RE
 		{
 			auto colorType = (a_useWarningColor) ? HUDColorTypes::kWarningColor : HUDColorTypes::kGameplayHUDColor;
 			CreateAndSetFiltersToHUD(colorType, 1.0);
+		}
+
+		/**
+		 * Sets shaderFX's background colors to the ones backgroundColorType names. It doesn't redraw the filters.
+		 */
+		void ApplyBackgroundColorFromType()
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::ApplyBackgroundColorFromType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(85881, 2287040) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The color HUDColorType names (the player's HUD color, the warning color, ...); black for an unknown type.
+		 */
+		[[nodiscard]] NiColor GetColorMultipliersFromType() const
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::GetColorMultipliersFromType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(165455, 2287041) };  // VR: tested
+			return func(this);
 		}
 
 		// members

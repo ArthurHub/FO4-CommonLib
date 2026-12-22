@@ -105,4 +105,32 @@ namespace RE
 		NiPoint3                angularVelocity;         // 21C
 	};
 	static_assert(sizeof(TESWaterForm) == 0x228);
+
+	/**
+	 * The water in the loaded cells, their displacement and ripples. Its members aren't mapped.
+	 */
+	class TESWaterSystem
+	{
+	public:
+		TESWaterSystem() = delete;
+		TESWaterSystem(const TESWaterSystem&) = delete;
+		TESWaterSystem& operator=(const TESWaterSystem&) = delete;
+
+		[[nodiscard]] static TESWaterSystem* GetSingleton()
+		{
+			static REL::Relocation<TESWaterSystem**> singleton{ REL::RelocationID(1006049, 2689094, 1006049, 4796380) };  // VR: tested
+			return *singleton;
+		}
+
+		/**
+		 * Adds a ripple of the given strength to the water displacement at a_position. Nothing happens unless the
+		 * INI setting bUseBulletWaterDisplacements:Water is on, or when the position is too far from the player.
+		 */
+		void AddRipple(const NiPoint3& a_position, float a_value)
+		{
+			using func_t = decltype(&TESWaterSystem::AddRipple);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1143423, 2213953) };  // VR: tested
+			return func(this, a_position, a_value);
+		}
+	};
 }

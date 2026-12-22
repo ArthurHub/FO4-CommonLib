@@ -58,4 +58,22 @@ namespace RE
 #elif !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(NiParticleSystem) == 0x1F0);
 #endif
+
+	/**
+	 * A particle system drawn as strips. It adds no members to NiParticleSystem; the engine's factory sets
+	 * BSGeometry::type to 2.
+	 */
+	class __declspec(novtable) BSStripParticleSystem :
+		public NiParticleSystem  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSStripParticleSystem };
+		static constexpr auto VTABLE{ VTABLE::BSStripParticleSystem };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSStripParticleSystem };
+	};
+#if !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSStripParticleSystem) == 0x1A0);
+#elif !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSStripParticleSystem) == 0x1F0);
+#endif
 }

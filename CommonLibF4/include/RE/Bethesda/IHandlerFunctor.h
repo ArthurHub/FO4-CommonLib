@@ -93,6 +93,20 @@ namespace RE
 	};
 	static_assert(sizeof(RagdollStartHandler) == 0x10);
 
+	class __declspec(novtable) ReloadCompleteHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ReloadCompleteHandler };
+		static constexpr auto VTABLE{ VTABLE::ReloadCompleteHandler };
+
+		~ReloadCompleteHandler() override;  // 00
+
+		// override (IHandlerFunctor)
+		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
+	};
+	static_assert(sizeof(ReloadCompleteHandler) == 0x10);
+
 	class __declspec(novtable) ReloadStateChangeHandler :
 		public IHandlerFunctor<Actor, BSFixedString>  // 00
 	{
@@ -120,6 +134,20 @@ namespace RE
 		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
 	};
 	static_assert(sizeof(StaggeredStopHandler) == 0x10);
+
+	class __declspec(novtable) WeaponFireHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::WeaponFireHandler };
+		static constexpr auto VTABLE{ VTABLE::WeaponFireHandler };
+
+		~WeaponFireHandler() override;  // 00
+
+		// override (IHandlerFunctor)
+		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
+	};
+	static_assert(sizeof(WeaponFireHandler) == 0x10);
 
 	class __declspec(novtable) WeaponSwingHandler :
 		public IHandlerFunctor<Actor, BSFixedString>  // 00
