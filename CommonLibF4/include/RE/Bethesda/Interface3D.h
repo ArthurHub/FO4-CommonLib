@@ -404,63 +404,74 @@ namespace RE
 			}
 
 			// members
-			BSTAlignedArray<UIShaderFXInfo>                    colorFXInfos;                 // 000
-			BSTAlignedArray<UIShaderFXInfo>                    backgroundFXInfos;            // 018
-			BSReadWriteLock                                    cachedQuadsLock;              // 030
-			NiColorA                                           clearColor;                   // 038
-			float                                              opacityAlpha;                 // 048
-			bool                                               enabled;                      // 04C
-			bool                                               offscreen3DEnabled;           // 04D
-			bool                                               hideScreenWhenDisabled;       // 04E
-			bool                                               usePremultAlpha;              // 04F
-			bool                                               clearRenderTarget;            // 050
-			bool                                               clearDepthStencilMainScreen;  // 051
-			bool                                               clearDepthStencilOffscreen;   // 052
-			bool                                               postAA;                       // 053
-			bool                                               useFullPremultAlpha;          // 054
-			bool                                               alwaysRenderWhenEnabled;      // 055
-			bool                                               defRenderMainScreen;          // 056
-			bool                                               enableAO;                     // 057
-			bool                                               useLongRangeCamera;           // 058
-			bool                                               needsLightSetup;              // 059
-			bool                                               needsLightSetupOffscreen;     // 05A
-			REX::EnumSet<BackgroundMode, std::int32_t>         bgmode;                       // 05C
-			REX::EnumSet<PostEffect, std::int32_t>             postfx;                       // 060
-			REX::EnumSet<HighlightEffect, std::int32_t>        highlightfx;                  // 064
-			REX::EnumSet<OffscreenMenuSize, std::int32_t>      omsize;                       // 068
-			REX::EnumSet<ScreenMode, std::int32_t>             screenmode;                   // 06C
-			REX::EnumSet<OffscreenMenuBlendMode, std::int32_t> menuBlend;                    // 070
-			REX::EnumSet<UI_DEPTH_PRIORITY, std::int32_t>      depth;                        // 074
-			NiPointer<NiAVObject>                              worldAttachedElementRoot;     // 078
-			NiPointer<NiAVObject>                              screenAttachedElementRoot;    // 080
-			NiPointer<NiAVObject>                              offscreenElement;             // 088
-			BSTArray<NiPointer<BSGeometry>>                    displayGeometry;              // 090
-			NiAVObject*                                        elementRequiringFullVieport;  // 0A8
-			NiAVObject*                                        highlightedElement;           // 0B0
-			bool                                               highlightOffscreen;           // 0B8
-			OldScreenEffectControl                             pipfx;                        // 0BC
-			OldScreenEffectControl                             vatsfx;                       // 12C
-			NiPointer<BSShaderAccumulator>                     accum;                        // 1A0
-			NiPointer<NiCamera>                                pipboyAspect;                 // 1A8
-			NiPointer<NiCamera>                                nativeAspect;                 // 1B0
-			NiPointer<NiCamera>                                nativeAspectLongRange;        // 1B8
-			std::int32_t                                       customRenderTarget;           // 1C0
-			std::int32_t                                       customSwapTarget;             // 1C4
-			BSTArray<LightParams>                              mainLights;                   // 1C8
-			BSTArray<LightParams>                              offscreenLights;              // 1E0
-			float                                              menuDiffuseIntensity;         // 1F8
-			float                                              menuEmitIntensity;            // 1FC
-			float                                              menuDiffuseIntensityWA;       // 200
-			float                                              menuEmitIntensityWA;          // 204
-			BSFixedString                                      name;                         // 208
-			BSFixedString                                      screenGeomName;               // 210
-			BSFixedString                                      screenMaterialName;           // 218
-			BSFixedString                                      maskedGeomName;               // 220
-			BSFixedString                                      maskedMaterialName;           // 228
-			NiDirectionalLight*                                directionalLight;             // 230
-			NiPointer<ShadowSceneNode>                         screenSSN;                    // 238
-			NiPointer<ShadowSceneNode>                         offscreenSSN;                 // 240
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			BSFixedString unk000;  // VR 000
+			std::uint64_t unk008;  // VR 008
+#endif
+			BSTAlignedArray<UIShaderFXInfo>                    colorFXInfos;                 // 000, VR 010
+			BSTAlignedArray<UIShaderFXInfo>                    backgroundFXInfos;            // 018, VR 028
+			BSReadWriteLock                                    cachedQuadsLock;              // 030, VR 040
+			NiColorA                                           clearColor;                   // 038, VR 048
+			float                                              opacityAlpha;                 // 048, VR 058
+			bool                                               enabled;                      // 04C, VR 05C
+			bool                                               offscreen3DEnabled;           // 04D, VR 05D
+			bool                                               hideScreenWhenDisabled;       // 04E, VR 05E
+			bool                                               usePremultAlpha;              // 04F, VR 05F
+			bool                                               clearRenderTarget;            // 050, VR 060
+			bool                                               clearDepthStencilMainScreen;  // 051, VR 061
+			bool                                               clearDepthStencilOffscreen;   // 052, VR 062
+			bool                                               postAA;                       // 053, VR 063
+			bool                                               useFullPremultAlpha;          // 054, VR 064
+			bool                                               alwaysRenderWhenEnabled;      // 055, VR 065
+			bool                                               defRenderMainScreen;          // 056, VR 066
+			bool                                               enableAO;                     // 057, VR 067
+			bool                                               useLongRangeCamera;           // 058, VR 068
+			bool                                               needsLightSetup;              // 059, VR 069
+			bool                                               needsLightSetupOffscreen;     // 05A, VR 06A
+			REX::EnumSet<BackgroundMode, std::int32_t>         bgmode;                       // 05C, VR 06C
+			REX::EnumSet<PostEffect, std::int32_t>             postfx;                       // 060, VR 070
+			REX::EnumSet<HighlightEffect, std::int32_t>        highlightfx;                  // 064, VR 074
+			REX::EnumSet<OffscreenMenuSize, std::int32_t>      omsize;                       // 068, VR 078
+			REX::EnumSet<ScreenMode, std::int32_t>             screenmode;                   // 06C, VR 07C
+			REX::EnumSet<OffscreenMenuBlendMode, std::int32_t> menuBlend;                    // 070, VR 080
+			REX::EnumSet<UI_DEPTH_PRIORITY, std::int32_t>      depth;                        // 074, VR 084
+			NiPointer<NiAVObject>                              worldAttachedElementRoot;     // 078, VR 088
+			NiPointer<NiAVObject>                              screenAttachedElementRoot;    // 080, VR 090
+			NiPointer<NiAVObject>                              offscreenElement;             // 088, VR 098
+			BSTArray<NiPointer<BSGeometry>>                    displayGeometry;              // 090, VR 0A0
+			NiAVObject*                                        elementRequiringFullVieport;  // 0A8, VR 0B8
+			NiAVObject*                                        highlightedElement;           // 0B0, VR 0C0
+			bool                                               highlightOffscreen;           // 0B8, VR 0C8
+			OldScreenEffectControl                             pipfx;                        // 0BC, VR 0CC
+			OldScreenEffectControl                             vatsfx;                       // 12C, VR 13C
+			NiPointer<BSShaderAccumulator>                     accum;                        // 1A0, VR 1B0
+			NiPointer<NiCamera>                                pipboyAspect;                 // 1A8, VR 1B8
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			NiPointer<NiCamera> worldSpaceUICamera;  // VR 1C0 - "UI Camera (World Space UI)"
+#endif
+			NiPointer<NiCamera>        nativeAspect;            // 1B0, VR 1C8
+			NiPointer<NiCamera>        nativeAspectLongRange;   // 1B8, VR 1D0
+			std::int32_t               customRenderTarget;      // 1C0, VR 1D8
+			std::int32_t               customSwapTarget;        // 1C4, VR 1DC
+			BSTArray<LightParams>      mainLights;              // 1C8, VR 1E0
+			BSTArray<LightParams>      offscreenLights;         // 1E0, VR 1F8
+			float                      menuDiffuseIntensity;    // 1F8, VR 210
+			float                      menuEmitIntensity;       // 1FC, VR 214
+			float                      menuDiffuseIntensityWA;  // 200, VR 218
+			float                      menuEmitIntensityWA;     // 204, VR 21C
+			BSFixedString              name;                    // 208, VR 220
+			BSFixedString              screenGeomName;          // 210, VR 228
+			BSFixedString              screenMaterialName;      // 218, VR 230
+			BSFixedString              maskedGeomName;          // 220, VR 238
+			BSFixedString              maskedMaterialName;      // 228, VR 240
+			NiDirectionalLight*        directionalLight;        // 230, VR 248
+			NiPointer<ShadowSceneNode> screenSSN;               // 238, VR 250
+			NiPointer<ShadowSceneNode> offscreenSSN;            // 240, VR 258
 		};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(sizeof(Renderer) == 0x260);
+#else
 		static_assert(sizeof(Renderer) == 0x248);
+#endif
 	}
 }
