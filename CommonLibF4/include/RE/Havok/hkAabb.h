@@ -7,6 +7,16 @@ namespace RE
 	class hkAabb
 	{
 	public:
+		/**
+		 * Whether min and max have no NaN in x, y, z and min is at most max on each of them.
+		 */
+		[[nodiscard]] bool IsValid() const
+		{
+			using func_t = decltype(&hkAabb::IsValid);
+			static REL::Relocation<func_t> func{ REL::RelocationID(181024, 2257192) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		hkVector4f min;  // 00
 		hkVector4f max;  // 10

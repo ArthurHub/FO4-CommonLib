@@ -63,6 +63,15 @@ namespace RE
 			return func(a_allocator, a_memory);
 		}
 
+		/**
+		 * The size an EasyAlloc block was asked for: EasyAlloc keeps it 8 bytes before the block, after the
+		 * allocator. a_allocator isn't read, as in the game's function.
+		 */
+		[[nodiscard]] static std::int32_t GetEasyAllocSize([[maybe_unused]] const hkMemoryAllocator& a_allocator, const void* a_memory) noexcept
+		{
+			return *reinterpret_cast<const std::int32_t*>(static_cast<const std::byte*>(a_memory) - 8);
+		}
+
 		void                 SetDebug(Allocator* a_val) noexcept { debug = a_val; }
 		void                 SetHeap(Allocator* a_val) noexcept { heap = a_val; }
 		void                 SetSolver(Allocator* a_val) noexcept { solver = a_val; }

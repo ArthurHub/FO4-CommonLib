@@ -699,6 +699,17 @@ namespace RE
 			func(this, a_bodyId, a_velocityOut);
 		}
 
+		/**
+		 * A body's linear velocity and its angular velocity in world space (its motion keeps it in its own space), read
+		 * under Havok's thread check.
+		 */
+		void GetBodyVelocity(hknpBodyId a_bodyId, hkVector4f& a_linearOut, hkVector4f& a_angularOut) const
+		{
+			using func_t = decltype(&hknpWorld::GetBodyVelocity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1535361, 2255615) };  // VR: tested
+			func(this, a_bodyId, a_linearOut, a_angularOut);
+		}
+
 		/// Apply a linear impulse to a body's center of mass.
 		/// Immediately changes the body's velocity: dv = impulse * inverseMass.
 		/// @param a_impulse  Impulse vector in Havok space
