@@ -17,6 +17,8 @@ namespace RE
 	}
 
 	class ActiveEffect;
+	class BGSLoadFormBuffer;
+	class BGSSaveFormBuffer;
 	class Actor;
 	struct BSAnimationGraphEvent;
 	class MagicItem;
@@ -34,15 +36,15 @@ namespace RE
 		virtual ~MagicCaster();  // 00
 
 		// add
-		virtual void                       Unk01();                                                                                                                                                                                         // 01
+		virtual void                       Update(float a_delta);                                                                                                                                                                           // 01 RENAMED: was Unk01
 		virtual void                       CastSpellImmediate(MagicItem* a_spell, bool a_noHitEffectArt, TESObjectREFR* a_target, float a_effectiveness, bool a_hostileEffectivenessOnly, float a_magnitudeOverride, Actor* a_blameActor);  // 02
 		virtual void                       Unk03();                                                                                                                                                                                         // 03
-		virtual void                       Unk04();                                                                                                                                                                                         // 04
-		virtual void                       Unk05();                                                                                                                                                                                         // 05
-		virtual void                       Unk06();                                                                                                                                                                                         // 06
-		virtual void                       Unk07();                                                                                                                                                                                         // 07
-		virtual void                       Unk08();                                                                                                                                                                                         // 08
-		virtual void                       Unk09();                                                                                                                                                                                         // 09
+		virtual void                       RequestCastImpl();                                                                                                                                                                               // 04 RENAMED: was Unk04
+		virtual bool                       StartChargeImpl();                                                                                                                                                                               // 05 RENAMED: was Unk05
+		virtual void                       StartReadyImpl();                                                                                                                                                                                // 06 RENAMED: was Unk06
+		virtual void                       StartCastImpl();                                                                                                                                                                                 // 07 RENAMED: was Unk07
+		virtual void                       FinishCastImpl();                                                                                                                                                                                // 08 RENAMED: was Unk08
+		virtual void                       InterruptCastImpl(bool a_refund);                                                                                                                                                                // 09 RENAMED: was Unk09
 		virtual void                       Unk0A();                                                                                                                                                                                         // 0A
 		virtual bool                       CheckCast(MagicItem* a_spell, bool a_dualCast, float* a_effectiveness, MagicSystem::CannotCastReason* a_reason, bool a_arg5);                                                                    // 0B
 		virtual TESObjectREFR*             GetCasterStatsObject() const;                                                                                                                                                                    // 0C
@@ -50,18 +52,18 @@ namespace RE
 		virtual TESObjectREFR*             GetCasterObjectReference(Actor** a_outCaster) const;                                                                                                                                             // 0E
 		virtual NiNode*                    GetMagicNode();                                                                                                                                                                                  // 0F
 		virtual void                       ClearMagicNode();                                                                                                                                                                                // 10
-		virtual void                       Unk11();                                                                                                                                                                                         // 11
-		virtual void                       Unk12();                                                                                                                                                                                         // 12
-		virtual void                       Unk13();                                                                                                                                                                                         // 13
+		virtual void                       SetCurrentSpellImpl(MagicItem* a_spell);                                                                                                                                                         // 11 RENAMED: was Unk11
+		virtual void                       SelectSpellImpl();                                                                                                                                                                               // 12 RENAMED: was Unk12
+		virtual void                       DeselectSpellImpl();                                                                                                                                                                             // 13 RENAMED: was Unk13
 		virtual void                       Unk14();                                                                                                                                                                                         // 14
-		virtual void                       Unk15();                                                                                                                                                                                         // 15
+		virtual void                       SetCastingTimerForCharge();                                                                                                                                                                      // 15 RENAMED: was Unk15
 		virtual MagicSystem::CastingSource GetCastingSource() const;                                                                                                                                                                        // 16
 		virtual bool                       GetIsDualCasting() const;                                                                                                                                                                        // 17
 		virtual void                       SetDualCasting(bool a_dualCasting);                                                                                                                                                              // 18
-		virtual void                       Unk19();                                                                                                                                                                                         // 19
-		virtual void                       Unk1A();                                                                                                                                                                                         // 1A
-		virtual void                       Unk1B();                                                                                                                                                                                         // 1B
-		virtual void                       Unk1C();                                                                                                                                                                                         // 1C
+		virtual void                       SaveGame(BGSSaveFormBuffer* a_buffer);                                                                                                                                                           // 19 RENAMED: was Unk19
+		virtual void                       LoadGame(BGSLoadFormBuffer* a_buffer);                                                                                                                                                           // 1A RENAMED: was Unk1A
+		virtual void                       FinishLoadGame(BGSLoadFormBuffer* a_buffer);                                                                                                                                                     // 1B RENAMED: was Unk1B
+		virtual void                       PrepareSound(MagicSystem::SoundID a_id, MagicItem* a_spell);                                                                                                                                     // 1C RENAMED: was Unk1C
 		virtual void                       AdjustActiveEffect(ActiveEffect* a_effect, float a_power, bool a_hostileEffectivenessOnly);                                                                                                      // 1D
 
 		// Delivers currentSpell: finds its targets (aimed, area, touch), fires its projectiles or explosions, applies it,
