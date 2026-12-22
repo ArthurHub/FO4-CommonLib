@@ -76,4 +76,47 @@ namespace RE
 #elif !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSStripParticleSystem) == 0x1F0);
 #endif
+
+	/**
+	 * A NiParticleSystem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiMeshParticleSystem :
+		public NiParticleSystem  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiMeshParticleSystem };
+		static constexpr auto VTABLE{ VTABLE::NiMeshParticleSystem };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::NiMeshParticleSystem };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk1A0[0x10];  // 1A0 (VR 1F0)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(NiMeshParticleSystem) == 0x200);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(NiMeshParticleSystem) == 0x1B0);
+#endif
+
+	/**
+	 * A NiParticles of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiParticleMeshes :
+		public NiParticles  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiParticleMeshes };
+		static constexpr auto VTABLE{ VTABLE::NiParticleMeshes };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk170[0x10];  // 170 (VR 1C0)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(NiParticleMeshes) == 0x1D0);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(NiParticleMeshes) == 0x180);
+#endif
 }

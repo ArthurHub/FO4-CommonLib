@@ -166,5 +166,78 @@ namespace RE
 	// All flags enabled ("all" configuration): same layout as non-VR at compile time
 	static_assert(sizeof(NiNode) == 0x140);
 #endif
+
+	/**
+	 * A NiNode of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSClearZNode :
+		public NiNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSClearZNode };
+		static constexpr auto VTABLE{ VTABLE::BSClearZNode };
+
+		// members
+		std::uint8_t unk140[0x10];  // 140 (VR 180)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSClearZNode) == 0x190);
+#else
+	static_assert(sizeof(BSClearZNode) == 0x150);
+#endif
+
+	/**
+	 * A NiNode of the engine's. It adds no fields to NiNode.
+	 */
+	class __declspec(novtable) BSCombinedNode :
+		public NiNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSCombinedNode };
+		static constexpr auto VTABLE{ VTABLE::BSCombinedNode };
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSCombinedNode) == 0x180);
+#else
+	static_assert(sizeof(BSCombinedNode) == 0x140);
+#endif
+
+	/**
+	 * A NiNode of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSParticleSystemManager :
+		public NiNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSParticleSystemManager };
+		static constexpr auto VTABLE{ VTABLE::BSParticleSystemManager };
+
+		// members
+		std::uint8_t unk140[0x20];  // 140 (VR 180)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSParticleSystemManager) == 0x1A0);
+#else
+	static_assert(sizeof(BSParticleSystemManager) == 0x160);
+#endif
+
+	/**
+	 * A NiNode of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiBSPNode :
+		public NiNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiBSPNode };
+		static constexpr auto VTABLE{ VTABLE::NiBSPNode };
+
+		// members
+		std::uint8_t unk140[0x20];  // 140 (VR 180)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(NiBSPNode) == 0x1A0);
+#else
+	static_assert(sizeof(NiBSPNode) == 0x160);
+#endif
 }
 #undef RUNTIME_DATA_CONTENT

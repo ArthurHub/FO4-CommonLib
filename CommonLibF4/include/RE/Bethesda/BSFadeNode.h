@@ -211,5 +211,49 @@ namespace RE
 #elif (!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4))
 	static_assert(sizeof(BSFadeNode) == 0x200);
 #endif
+
+	/**
+	 * A BSFadeNode of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLeafAnimNode :
+		public BSFadeNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLeafAnimNode };
+		static constexpr auto VTABLE{ VTABLE::BSLeafAnimNode };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSLeafAnimNode };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk1C0[0x20];  // 1C0 (VR 200)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLeafAnimNode) == 0x220);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSLeafAnimNode) == 0x1E0);
+#endif
+
+	/**
+	 * A BSLeafAnimNode of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSTreeNode :
+		public BSLeafAnimNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSTreeNode };
+		static constexpr auto VTABLE{ VTABLE::BSTreeNode };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSTreeNode };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk1E0[0x40];  // 1E0 (VR 220)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSTreeNode) == 0x260);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSTreeNode) == 0x220);
+#endif
 }
 #undef RUNTIME_DATA_CONTENT

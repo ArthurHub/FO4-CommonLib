@@ -26,4 +26,34 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(NiProperty) == 0x28);
+
+	/**
+	 * A NiProperty of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiFogProperty :
+		public NiProperty  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiFogProperty };
+		static constexpr auto VTABLE{ VTABLE::NiFogProperty };
+
+		// members
+		std::uint8_t unk28[0x20];  // 28
+	};
+	static_assert(sizeof(NiFogProperty) == 0x48);
+
+	/**
+	 * A NiFogProperty of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSFogProperty :
+		public NiFogProperty  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSFogProperty };
+		static constexpr auto VTABLE{ VTABLE::BSFogProperty };
+
+		// members
+		std::uint8_t unk48[0x40];  // 48
+	};
+	static_assert(sizeof(BSFogProperty) == 0x88);
 }

@@ -484,4 +484,35 @@ namespace RE
 #else
 	static_assert(sizeof(BSSkyShaderProperty) == 0xB0);
 #endif
+
+	/**
+	 * A BSShaderProperty of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSBloodSplatterShaderProperty :
+		public BSShaderProperty  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSBloodSplatterShaderProperty };
+		static constexpr auto VTABLE{ VTABLE::BSBloodSplatterShaderProperty };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSBloodSplatterShaderProperty };
+
+		// members
+		std::uint8_t unk70[0x28];  // 70
+	};
+	static_assert(sizeof(BSBloodSplatterShaderProperty) == 0x98);
+
+	/**
+	 * A BSShaderProperty of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSDistantTreeShaderProperty :
+		public BSShaderProperty  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDistantTreeShaderProperty };
+		static constexpr auto VTABLE{ VTABLE::BSDistantTreeShaderProperty };
+
+		// members
+		std::uint8_t unk70[0x18];  // 70
+	};
+	static_assert(sizeof(BSDistantTreeShaderProperty) == 0x88);
 }

@@ -40,4 +40,41 @@ namespace RE
 #else
 	static_assert(sizeof(NiLight) == 0x170);
 #endif
+
+	/**
+	 * A NiLight of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiDirectionalLight :
+		public NiLight  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiDirectionalLight };
+		static constexpr auto VTABLE{ VTABLE::NiDirectionalLight };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::NiDirectionalLight };
+
+		// members
+		std::uint8_t unk170[0x20];  // 170 (VR 1B0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(NiDirectionalLight) == 0x1D0);
+#else
+	static_assert(sizeof(NiDirectionalLight) == 0x190);
+#endif
+
+	/**
+	 * A NiLight of the engine's. It adds no fields to NiLight.
+	 */
+	class __declspec(novtable) NiAmbientLight :
+		public NiLight  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiAmbientLight };
+		static constexpr auto VTABLE{ VTABLE::NiAmbientLight };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::NiAmbientLight };
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(NiAmbientLight) == 0x1B0);
+#else
+	static_assert(sizeof(NiAmbientLight) == 0x170);
+#endif
 }

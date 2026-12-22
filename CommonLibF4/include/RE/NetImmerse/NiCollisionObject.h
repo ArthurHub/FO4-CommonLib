@@ -46,4 +46,35 @@ namespace RE
 		NiAVObject* sceneObject;  // 10
 	};
 	static_assert(sizeof(NiCollisionObject) == 0x18);
+
+	/**
+	 * A NiCollisionObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiCollisionData :
+		public NiCollisionObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiCollisionData };
+		static constexpr auto VTABLE{ VTABLE::NiCollisionData };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::NiCollisionData };
+
+		// members
+		std::uint8_t unk18[0x60];  // 18
+	};
+	static_assert(sizeof(NiCollisionData) == 0x78);
+
+	/**
+	 * A NiCollisionObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPistonController :
+		public NiCollisionObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPistonController };
+		static constexpr auto VTABLE{ VTABLE::BSPistonController };
+
+		// members
+		std::uint8_t unk18[0x20];  // 18
+	};
+	static_assert(sizeof(BSPistonController) == 0x38);
 }

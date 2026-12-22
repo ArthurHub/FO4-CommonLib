@@ -59,4 +59,74 @@ namespace RE
 #else
 	static_assert(sizeof(BSOrderedNode) == 0x160);
 #endif
+
+	/**
+	 * A BSNiNode of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSRangeNode :
+		public BSNiNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSRangeNode };
+		static constexpr auto VTABLE{ VTABLE::BSRangeNode };
+
+		// members
+		std::uint8_t unk140[0x10];  // 140 (VR 180)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSRangeNode) == 0x190);
+#else
+	static_assert(sizeof(BSRangeNode) == 0x150);
+#endif
+
+	/**
+	 * A BSRangeNode of the engine's. It adds no fields to BSRangeNode.
+	 */
+	class __declspec(novtable) BSBlastNode :
+		public BSRangeNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSBlastNode };
+		static constexpr auto VTABLE{ VTABLE::BSBlastNode };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSBlastNode };
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSBlastNode) == 0x190);
+#else
+	static_assert(sizeof(BSBlastNode) == 0x150);
+#endif
+
+	/**
+	 * A BSRangeNode of the engine's. It adds no fields to BSRangeNode.
+	 */
+	class __declspec(novtable) BSDamageStage :
+		public BSRangeNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDamageStage };
+		static constexpr auto VTABLE{ VTABLE::BSDamageStage };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSDamageStage };
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSDamageStage) == 0x190);
+#else
+	static_assert(sizeof(BSDamageStage) == 0x150);
+#endif
+
+	/**
+	 * A BSRangeNode of the engine's. It adds no fields to BSRangeNode.
+	 */
+	class __declspec(novtable) BSDebrisNode :
+		public BSRangeNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDebrisNode };
+		static constexpr auto VTABLE{ VTABLE::BSDebrisNode };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSDebrisNode };
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSDebrisNode) == 0x190);
+#else
+	static_assert(sizeof(BSDebrisNode) == 0x150);
+#endif
 }

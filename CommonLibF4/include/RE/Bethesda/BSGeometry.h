@@ -347,6 +347,216 @@ namespace RE
 #elif !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSSubIndexTriShape) == 0x1D0);
 #endif
+
+	/**
+	 * A BSTriShape of the engine's. It adds no fields to BSTriShape.
+	 */
+	class __declspec(novtable) BSInstanceTriShape :
+		public BSTriShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSInstanceTriShape };
+		static constexpr auto VTABLE{ VTABLE::BSInstanceTriShape };
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSInstanceTriShape) == 0x1B0);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSInstanceTriShape) == 0x170);
+#endif
+
+	/**
+	 * A BSInstanceTriShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSMultiStreamInstanceTriShape :
+		public BSInstanceTriShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSMultiStreamInstanceTriShape };
+		static constexpr auto VTABLE{ VTABLE::BSMultiStreamInstanceTriShape };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk170[0x40];  // 170 (VR 1B0)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSMultiStreamInstanceTriShape) == 0x1F0);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSMultiStreamInstanceTriShape) == 0x1B0);
+#endif
+
+	/**
+	 * A BSTriShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSCombinedTriShape :
+		public BSTriShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSCombinedTriShape };
+		static constexpr auto VTABLE{ VTABLE::BSCombinedTriShape };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk170[0xB0];  // 170 (VR 1B0)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSCombinedTriShape) == 0x260);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSCombinedTriShape) == 0x220);
+#endif
+
+	/**
+	 * A BSGeometry of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLines :
+		public BSGeometry  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLines };
+		static constexpr auto VTABLE{ VTABLE::BSLines };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk160[0x10];  // 160 (VR 1A0)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLines) == 0x1B0);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSLines) == 0x170);
+#endif
+
+	/**
+	 * A BSLines of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSDynamicLines :
+		public BSLines  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDynamicLines };
+		static constexpr auto VTABLE{ VTABLE::BSDynamicLines };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk170[0x20];  // 170 (VR 1B0)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSDynamicLines) == 0x1D0);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSDynamicLines) == 0x190);
+#endif
+
+	/**
+	 * A BSTriShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSMergeInstancedTriShape :
+		public BSTriShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSMergeInstancedTriShape };
+		static constexpr auto VTABLE{ VTABLE::BSMergeInstancedTriShape };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk170[0x40];  // 170 (VR 1B0)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSMergeInstancedTriShape) == 0x1F0);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSMergeInstancedTriShape) == 0x1B0);
+#endif
+
+	/**
+	 * A BSTriShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSMeshLODTriShape :
+		public BSTriShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSMeshLODTriShape };
+		static constexpr auto VTABLE{ VTABLE::BSMeshLODTriShape };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSMeshLODTriShape };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk170[0x10];  // 170 (VR 1B0)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSMeshLODTriShape) == 0x1C0);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSMeshLODTriShape) == 0x180);
+#endif
+
+	/**
+	 * A BSTriShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSMultiIndexTriShape :
+		public BSTriShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSMultiIndexTriShape };
+		static constexpr auto VTABLE{ VTABLE::BSMultiIndexTriShape };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSMultiIndexTriShape };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk170[0x80];  // 170 (VR 1B0)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSMultiIndexTriShape) == 0x230);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSMultiIndexTriShape) == 0x1F0);
+#endif
+
+	/**
+	 * A BSGeometry of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSInstanceGroup :
+		public BSGeometry  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSInstanceGroup };
+		static constexpr auto VTABLE{ VTABLE::BSInstanceGroup };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk1A0[0x3870];  // VR 1A0
+#elif !defined(ENABLE_FALLOUT_VR)
+		std::uint8_t unk160[0x5490];  // 160
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSInstanceGroup) == 0x3A10);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSInstanceGroup) == 0x55F0);
+#endif
+
+	/**
+	 * A BSMultiIndexTriShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLODMultiIndexTriShape :
+		public BSMultiIndexTriShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLODMultiIndexTriShape };
+		static constexpr auto VTABLE{ VTABLE::BSLODMultiIndexTriShape };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSLODMultiIndexTriShape };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk1F0[0x20];  // 1F0 (VR 230)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLODMultiIndexTriShape) == 0x250);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSLODMultiIndexTriShape) == 0x210);
+#endif
 }
 
 #undef BSGEOMETRY_RUNTIME_DATA_CONTENT

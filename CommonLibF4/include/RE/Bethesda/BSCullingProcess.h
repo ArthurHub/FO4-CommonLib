@@ -146,4 +146,19 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(BSCullingProcess) == 0x1A0);
+
+	/**
+	 * A BSCullingProcess of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSParabolicCullingProcess :
+		public BSCullingProcess  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSParabolicCullingProcess };
+		static constexpr auto VTABLE{ VTABLE::BSParabolicCullingProcess };
+
+		// members
+		std::uint8_t unk1A0[0x40];  // 1A0
+	};
+	static_assert(sizeof(BSParabolicCullingProcess) == 0x1E0);
 }

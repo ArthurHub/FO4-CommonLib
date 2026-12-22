@@ -279,4 +279,175 @@ namespace RE
 #else
 	static_assert(sizeof(BSLightingShaderMaterialSkinTint) == 0xD0);
 #endif
+
+	/**
+	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLightingShaderMaterialDismemberment :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialDismemberment };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialDismemberment };
+
+		// members
+		std::uint8_t unkC0[0x8];  // C0 (VR B0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLightingShaderMaterialDismemberment) == 0xB8);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialDismemberment) == 0xC8);
+#endif
+
+	/**
+	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLightingShaderMaterialEye :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialEye };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialEye };
+
+		// members
+		std::uint8_t unkC0[0x30];  // C0 (VR B0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLightingShaderMaterialEye) == 0xE0);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialEye) == 0xF0);
+#endif
+
+	/**
+	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLightingShaderMaterialHairTint :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialHairTint };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialHairTint };
+
+		// members
+		std::uint8_t unkC0[0x10];  // C0 (VR B0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLightingShaderMaterialHairTint) == 0xC0);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialHairTint) == 0xD0);
+#endif
+
+	/**
+	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLightingShaderMaterialLODLandscape :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialLODLandscape };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialLODLandscape };
+
+		// members
+		std::uint8_t unkC0[0x30];  // C0 (VR B0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLightingShaderMaterialLODLandscape) == 0xE0);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialLODLandscape) == 0xF0);
+#endif
+
+	/**
+	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLightingShaderMaterialLandscape :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialLandscape };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialLandscape };
+
+		// members
+		std::uint8_t unkC0[0xD0];  // C0 (VR B0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLightingShaderMaterialLandscape) == 0x180);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialLandscape) == 0x190);
+#endif
+
+	/**
+	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLightingShaderMaterialMultiLayerParallax :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialMultiLayerParallax };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialMultiLayerParallax };
+
+		// members
+		std::uint8_t unkC0[0x30];  // C0 (VR B0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLightingShaderMaterialMultiLayerParallax) == 0xE0);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialMultiLayerParallax) == 0xF0);
+#endif
+
+	/**
+	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLightingShaderMaterialParallax :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialParallax };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialParallax };
+
+		// members
+		std::uint8_t unkC0[0x8];  // C0 (VR B0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLightingShaderMaterialParallax) == 0xB8);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialParallax) == 0xC8);
+#endif
+
+	/**
+	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLightingShaderMaterialParallaxOcc :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialParallaxOcc };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialParallaxOcc };
+
+		// members
+		std::uint8_t unkC0[0x10];  // C0 (VR B0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLightingShaderMaterialParallaxOcc) == 0xC0);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialParallaxOcc) == 0xD0);
+#endif
+
+	/**
+	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLightingShaderMaterialSnow :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialSnow };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialSnow };
+
+		// members
+		std::uint8_t unkC0[0x10];  // C0 (VR B0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLightingShaderMaterialSnow) == 0xC0);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialSnow) == 0xD0);
+#endif
 }
