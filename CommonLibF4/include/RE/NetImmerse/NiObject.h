@@ -181,9 +181,19 @@ namespace RE
 		// a_cloning; a NiNode clone comes back with no parent.
 		[[nodiscard]] NiObject* Clone(NiCloningProcess& a_cloning)
 		{
-			using func_t = decltype(&NiObject::Clone);
+			using func_t = NiObject* (NiObject::*)(NiCloningProcess&);
 			static REL::Relocation<func_t> func{ REL::RelocationID(418201, 2269855) };  // VR: tested
 			return func(this, a_cloning);
+		}
+
+		/**
+		 * Clone with a cloning process of the game's default settings, made and freed on the stack.
+		 */
+		[[nodiscard]] NiObject* Clone()
+		{
+			using func_t = NiObject* (NiObject::*)();
+			static REL::Relocation<func_t> func{ REL::RelocationID(604942, 2269854) };  // VR: tested
+			return func(this);
 		}
 
 		F4_HEAP_REDEFINE_NEW(NiObject);

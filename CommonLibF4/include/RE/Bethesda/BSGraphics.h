@@ -415,6 +415,9 @@ namespace RE
 		struct DepthStencilTargetProperties;
 		struct CubeMapRenderTargetProperties;
 
+		struct TriShape;
+		struct TriShapeDataAccess;
+
 		class Renderer
 		{
 		public:
@@ -431,6 +434,56 @@ namespace RE
 				using func_t = decltype(&BSGraphics::Renderer::DecRef);
 				static REL::Relocation<func_t> func{ REL::RelocationID(194808, 2276870) };
 				return func(this, a_vertexBuffer);
+			}
+
+			/**
+			 * Renderer data for a shape from a vertex buffer and 16-bit indices: a new index buffer of a_indexCount
+			 * indices, a reference on a_vertexBuffer, and a reference count of 1.
+			 */
+			[[nodiscard]] TriShape* CreateTriShape(VertexBuffer* a_vertexBuffer, std::uint64_t a_vertexDesc, const std::uint16_t* a_indices, std::uint32_t a_indexCount)
+			{
+				using func_t = TriShape* (Renderer::*)(VertexBuffer*, std::uint64_t, const std::uint16_t*, std::uint32_t);
+				static REL::Relocation<func_t> func{ REL::VariantID(431090, 2276844, 0x1D8E620) };  // VR: tested
+				return func(this, a_vertexBuffer, a_vertexDesc, a_indices, a_indexCount);
+			}
+
+			/**
+			 * Renderer data for a shape from vertex data and an index buffer: a new vertex buffer (its stride from
+			 * a_vertexDesc; a_vertexDataSize goes to the buffer's maker), a reference on a_indexBuffer, a count of 1.
+			 */
+			[[nodiscard]] TriShape* CreateTriShape(std::uint32_t& a_vertexDataSize, const void* a_vertices, std::uint64_t a_vertexDesc, IndexBuffer* a_indexBuffer)
+			{
+				using func_t = TriShape* (Renderer::*)(std::uint32_t&, const void*, std::uint64_t, IndexBuffer*);
+				static REL::Relocation<func_t> func{ REL::RelocationID(351724, 2276843) };  // VR: tested
+				return func(this, a_vertexDataSize, a_vertices, a_vertexDesc, a_indexBuffer);
+			}
+
+			/**
+			 * The CPU copy of a shape's vertices and indices (a_triShape's vertex and index buffers): the buffers' own
+			 * copies when they keep them, else copies through a buffer it makes. Give it back with ReleaseTriShapeDataAccess.
+			 */
+			[[nodiscard]] TriShapeDataAccess* GetDynamicTriShapeStaticDataAccess(TriShape* a_triShape, bool a_unk)
+			{
+				using func_t = decltype(&Renderer::GetDynamicTriShapeStaticDataAccess);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1455837, 2276892) };  // VR: tested
+				return func(this, a_triShape, a_unk);
+			}
+
+			/**
+			 * The same as GetDynamicTriShapeStaticDataAccess for an index buffer alone: only indexData is set.
+			 */
+			[[nodiscard]] TriShapeDataAccess* GetTriShapeDataAccess(IndexBuffer* a_indexBuffer, bool a_unk)
+			{
+				using func_t = decltype(&Renderer::GetTriShapeDataAccess);
+				static REL::Relocation<func_t> func{ REL::RelocationID(751226, 2276893) };  // VR: tested
+				return func(this, a_indexBuffer, a_unk);
+			}
+
+			void ReleaseTriShapeDataAccess(TriShapeDataAccess* a_access)
+			{
+				using func_t = decltype(&Renderer::ReleaseTriShapeDataAccess);
+				static REL::Relocation<func_t> func{ REL::RelocationID(471004, 2276895) };  // VR: tested
+				return func(this, a_access);
 			}
 
 			// Enters rendererLock, which the thread that draws holds while it does.
@@ -806,6 +859,22 @@ namespace RE
 			std::uint32_t uiRefCount;    // 18
 		};
 		static_assert(sizeof(TriShape) == 0x20);
+
+		/**
+		 * What Renderer::GetDynamicTriShapeStaticDataAccess and GetTriShapeDataAccess return: the CPU copies of a shape's
+		 * vertices and indices. The renderer makes it and frees it (ReleaseTriShapeDataAccess); its size isn't known.
+		 */
+		struct TriShapeDataAccess
+		{
+			void*         unk00;         // 00 - null when vertexData and indexData are the buffers' own copies (Buffer::data)
+			std::uint64_t unk08;         // 08
+			VertexBuffer* vertexBuffer;  // 10
+			IndexBuffer*  indexBuffer;   // 18
+			std::uint32_t unk20;         // 20
+			void*         vertexData;    // 28
+			void*         indexData;     // 30
+		};
+		static_assert(offsetof(TriShapeDataAccess, indexData) == 0x30);
 
 		class DynamicTriShapeData
 		{

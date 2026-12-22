@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiNode.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
@@ -58,6 +59,15 @@ namespace RE
 		};
 		static_assert(sizeof(RUNTIME_DATA) == 0x80);
 
+		/**
+		 * Makes a fade node as the game does, with no children: keep it in a NiPointer.
+		 */
+		[[nodiscard]] static BSFadeNode* Create()
+		{
+			auto* node = static_cast<BSFadeNode*>(aligned_alloc(0x10, REL::Module::IsVR() ? 0x200 : 0x1C0));
+			return node ? node->ctor() : nullptr;
+		}
+
 		// Merges the bounds of the geometry under the node into its world bound, for culling.
 		void MergeWorldBounds()
 		{
@@ -85,6 +95,15 @@ namespace RE
 			return REL::RelocateMember<RUNTIME_DATA>(this, 0x140, 0x180);
 		}
 
+	private:
+		BSFadeNode* ctor()
+		{
+			using func_t = decltype(&BSFadeNode::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(668955, 2316455) };  // VR: tested
+			return func(this);
+		}
+
+	public:
 		// members
 #if !defined(ENABLE_FALLOUT_VR) || ((!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)))
 		RUNTIME_DATA_CONTENT

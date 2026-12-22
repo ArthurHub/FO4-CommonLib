@@ -152,6 +152,21 @@ namespace RE
 			REL::RelocateVirtual<decltype(&NiAVObject::OnVisible)>(0x39, 0x3C, this, a_culler);
 		}
 
+		/**
+		 * Sets bit 29 of flags on the object and on its parents, up to the first that has it already.
+		 */
+		void SetScenegraphChange()
+		{
+			using func_t = decltype(&NiAVObject::SetScenegraphChange);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1206718, 2270124) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Clears parent and nothing else (the parent keeps the object as a child), as the game's DetachParent does.
+		 */
+		void DetachParent() noexcept { parent = nullptr; }
+
 		F4_HEAP_REDEFINE_ALIGNED_NEW(NiAVObject);
 
 		[[nodiscard]] bool          GetAppCulled() const noexcept { return flags.flags & 1; }

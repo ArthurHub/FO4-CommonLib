@@ -42,6 +42,15 @@ namespace RE
 			reinterpret_cast<std::uintptr_t&>(GetRuntimeData().children) = childrenVTable.address();
 		}
 
+		/**
+		 * Makes a node as the game does, with room for a_numChildren children: keep it in a NiPointer.
+		 */
+		[[nodiscard]] static NiNode* Create(std::uint32_t a_numChildren = 0)
+		{
+			auto* node = static_cast<NiNode*>(aligned_alloc(0x10, REL::Module::IsVR() ? 0x180 : 0x140));
+			return node ? node->ctor(a_numChildren) : nullptr;
+		}
+
 		// add
 		// Flat slot in each comment; the FO4VR slot is three higher (see NiAVObject). Of two
 		// overloads, the one that returns the removed child comes first in the vtable.
@@ -96,6 +105,15 @@ namespace RE
 			REL::RelocateVirtual<decltype(&NiNode::UpdateUpwardPass)>(0x42, 0x45, this, a_data);
 		}
 
+	private:
+		NiNode* ctor(std::uint32_t a_numChildren)
+		{
+			using func_t = decltype(&NiNode::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(20633, 2269948) };  // VR: tested
+			return func(this, a_numChildren);
+		}
+
+	public:
 		F4_HEAP_REDEFINE_ALIGNED_NEW(NiNode);
 
 		struct RUNTIME_DATA

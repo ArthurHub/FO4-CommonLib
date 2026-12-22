@@ -212,6 +212,16 @@ namespace RE
 		static_assert(sizeof(State) == 0x3F0);
 #endif
 
+		/**
+		 * Sets State's shadowSceneNode[a_scene], the scene's ShadowSceneNode. It takes no reference.
+		 */
+		static void SetShadowSceneNode(eSceneGraphEnum a_scene, ShadowSceneNode* a_node)
+		{
+			using func_t = decltype(&BSShaderManager::SetShadowSceneNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(325018, 2316546) };  // VR: tested
+			return func(a_scene, a_node);
+		}
+
 		// The texture at a path such as "Data\Textures\Effects\Gobos\FlashlightGobo01.DDS", loaded or taken from
 		// the game's texture cache, which is keyed by the path: a texture loaded here is the one the game finds
 		// later under that path. Called as (path, true, texture, false, false, false).

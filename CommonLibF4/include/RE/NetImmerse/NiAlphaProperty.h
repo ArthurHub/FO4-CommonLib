@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiFlags.h"
 #include "RE/NetImmerse/NiProperty.h"
 
@@ -78,6 +79,15 @@ namespace RE
 		}
 
 		/**
+		 * Makes an alpha property as the game does: keep it in a NiPointer.
+		 */
+		[[nodiscard]] static NiAlphaProperty* Create()
+		{
+			auto* property = static_cast<NiAlphaProperty*>(aligned_alloc(0x10, sizeof(NiAlphaProperty)));
+			return property ? property->ctor() : nullptr;
+		}
+
+		/**
 		 * Turns alpha blending, bit 0 of flags, on or off (the game's 1.10.163 645586, inlined on later runtimes).
 		 */
 		void SetAlphaBlending(bool b)
@@ -93,6 +103,15 @@ namespace RE
 			flags.flags = static_cast<std::uint16_t>(b ? flags.flags | 0x0200 : flags.flags & 0xFDFF);
 		}
 
+	private:
+		NiAlphaProperty* ctor()
+		{
+			using func_t = decltype(&NiAlphaProperty::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1487963, 2316365) };  // VR: tested
+			return func(this);
+		}
+
+	public:
 		// members
 		NiTFlags<std::uint16_t, NiProperty> flags;         // 28
 		std::int8_t                         alphaTestRef;  // 2A

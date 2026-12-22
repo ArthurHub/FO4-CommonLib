@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiObject.h"
 #include "RE/NetImmerse/NiShadeProperty.h"
@@ -8,6 +9,10 @@
 namespace RE
 {
 	class BSEffectShaderData;
+	class BSLight;
+	class BSShader;
+	class NiAlphaProperty;
+	class NiAVObject;
 	class BSRenderPass;
 	class BSShaderAccumulator;
 	class BSShaderMaterial;
@@ -113,6 +118,27 @@ namespace RE
 		{
 		public:
 			constexpr RenderPassArray() noexcept {}  // NOLINT(modernize-use-equals-default)
+
+			/**
+			 * Makes a render pass for a_geometry with up to four lights and puts it in the list. For the code that
+			 * builds the render passes (GetRenderPasses); not for other threads.
+			 */
+			BSRenderPass* Add(BSShader* a_shader, BSShaderProperty* a_property, BSGeometry* a_geometry, std::uint32_t a_technique, std::uint8_t a_numLights, BSLight* a_light0, BSLight* a_light1, BSLight* a_light2, BSLight* a_light3)
+			{
+				using func_t = decltype(&RenderPassArray::Add);
+				static REL::Relocation<func_t> func{ REL::VariantID(563779, 2316273, 0x278E4F0) };  // VR: checked
+				return func(this, a_shader, a_property, a_geometry, a_technique, a_numLights, a_light0, a_light1, a_light2, a_light3);
+			}
+
+			/**
+			 * Gives a_pass a new shader, property, geometry and technique. Like Add, for the code that builds the passes.
+			 */
+			void Replace(BSRenderPass* a_pass, BSShader* a_shader, BSShaderProperty* a_property, BSGeometry* a_geometry, std::uint32_t a_technique)
+			{
+				using func_t = decltype(&RenderPassArray::Replace);
+				static REL::Relocation<func_t> func{ REL::VariantID(111126, 2316274, 0x278E610) };  // VR: checked
+				return func(this, a_pass, a_shader, a_property, a_geometry, a_technique);
+			}
 
 			// members
 			BSRenderPass* passList{ nullptr };  // 0
@@ -235,6 +261,17 @@ namespace RE
 			return func(this, a_material, a_unique);
 		}
 
+		/**
+		 * Sets or clears one flag, given by its bit (kZBufferTest is bit 31). When the flag changes it sets
+		 * lastRenderPassState to 0x7FFFFFFF.
+		 */
+		void SetFlag(std::uint32_t a_bit, bool a_set)
+		{
+			using func_t = decltype(&BSShaderProperty::SetFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1251793, 2316281) };  // VR: tested
+			return func(this, a_bit, a_set);
+		}
+
 		// members
 		float                                            alpha;                  // 28
 		std::int32_t                                     lastRenderPassState;    // 2C
@@ -271,6 +308,35 @@ namespace RE
 		static_assert(sizeof(DepthMapRenderPasses) == 0x20);
 
 #endif
+		/**
+		 * Makes a lighting property as the game does: keep it in a NiPointer.
+		 */
+		[[nodiscard]] static BSLightingShaderProperty* Create()
+		{
+			auto* property = static_cast<BSLightingShaderProperty*>(aligned_alloc(0x10, REL::Module::IsVR() ? 0x1D0 : 0xE8));
+			return property ? property->ctor() : nullptr;
+		}
+
+		/**
+		 * Sets the flags that depend on a_geometry's vertex layout (it reads GetVertexDesc and calls SetFlag), as the
+		 * game does after it gives the property a material.
+		 */
+		void MakeValidForRendering(BSGeometry* a_geometry)
+		{
+			using func_t = decltype(&BSLightingShaderProperty::MakeValidForRendering);
+			static REL::Relocation<func_t> func{ REL::RelocationID(226872, 2316421) };  // VR: checked
+			return func(this, a_geometry);
+		}
+
+	private:
+		BSLightingShaderProperty* ctor()
+		{
+			using func_t = decltype(&BSLightingShaderProperty::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(174980, 2316416) };  // VR: tested
+			return func(this);
+		}
+
+	public:
 		// members
 		NiColorA projectedUVParams;  // 70
 		NiColorA projectedUVColor;   // 80
@@ -296,5 +362,104 @@ namespace RE
 	static_assert(sizeof(BSLightingShaderProperty) == 0x1D0);
 #else
 	static_assert(sizeof(BSLightingShaderProperty) == 0xE8);
+#endif
+
+	/**
+	 * The property of effect shaders (BSEffectShaderMaterial): glows, fades, screens. Its own fields are not mapped.
+	 */
+	class __declspec(novtable) BSEffectShaderProperty :
+		public BSShaderProperty  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSEffectShaderProperty };
+		static constexpr auto VTABLE{ VTABLE::BSEffectShaderProperty };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSEffectShaderProperty };
+
+		/**
+		 * Makes an effect property as the game does: the default effect material (shared), with kZBufferTest and
+		 * kZBufferWrite set. Keep it in a NiPointer.
+		 */
+		[[nodiscard]] static BSEffectShaderProperty* Create()
+		{
+			auto* property = static_cast<BSEffectShaderProperty*>(aligned_alloc(0x10, sizeof(BSEffectShaderProperty)));
+			return property ? property->ctor() : nullptr;
+		}
+
+		/**
+		 * Gives every effect shader under a_object the base color a_color.
+		 */
+		static void SetBaseColorRecurse(NiAVObject* a_object, const NiColorA& a_color)
+		{
+			using func_t = decltype(&BSEffectShaderProperty::SetBaseColorRecurse);
+			static REL::Relocation<func_t> func{ REL::VariantID(1258652, 2316391, 0x279F320) };  // VR: tested
+			return func(a_object, a_color);
+		}
+
+		/**
+		 * Gives every effect shader under a_object the base color alpha a_alpha.
+		 */
+		static void SetBaseColorAlphaRecurse(NiAVObject* a_object, float a_alpha)
+		{
+			using func_t = decltype(&BSEffectShaderProperty::SetBaseColorAlphaRecurse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(554030, 2316392) };  // VR: tested
+			return func(a_object, a_alpha);
+		}
+
+		/**
+		 * The shader technique the property draws a_geometry with, from its flags, material and a_alpha.
+		 */
+		[[nodiscard]] std::uint32_t DetermineTechniqueID(BSGeometry* a_geometry, NiAlphaProperty* a_alpha)
+		{
+			using func_t = decltype(&BSEffectShaderProperty::DetermineTechniqueID);
+			static REL::Relocation<func_t> func{ REL::VariantID(1431082, 2316393, 0x279F360) };  // VR: checked
+			return func(this, a_geometry, a_alpha);
+		}
+
+	private:
+		BSEffectShaderProperty* ctor()
+		{
+			using func_t = decltype(&BSEffectShaderProperty::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(187126, 2316383) };  // VR: tested
+			return func(this);
+		}
+
+	public:
+		// members
+		std::uint64_t unk70;  // 70 - the constructor clears it
+		std::uint64_t unk78;  // 78 - the constructor clears it
+		std::uint64_t unk80;  // 80
+	};
+	static_assert(sizeof(BSEffectShaderProperty) == 0x88);
+
+	/**
+	 * The sky's shader property. Its own fields are not mapped; FO4VR has 8 more bytes at 80.
+	 */
+	class __declspec(novtable) BSSkyShaderProperty :
+		public BSShaderProperty  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSkyShaderProperty };
+		static constexpr auto VTABLE{ VTABLE::BSSkyShaderProperty };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSSkyShaderProperty };
+
+		// members (flat offsets; FO4VR's are 8 higher from 80 on)
+		std::uint32_t unk70[4];  // 70
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint64_t unk80VR;  // VR 80 - FO4VR only
+#endif
+		std::uint64_t unk80;  // 80
+		std::uint64_t unk88;  // 88
+		std::uint64_t unk90;  // 90
+		std::uint64_t unk98;  // 98
+		std::uint32_t unkA0;  // A0
+		std::uint16_t unkA4;  // A4
+		std::uint8_t  unkA6;  // A6
+		std::uint8_t  unkA7;  // A7
+		std::uint32_t unkA8;  // A8
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSSkyShaderProperty) == 0xB8);
+#else
+	static_assert(sizeof(BSSkyShaderProperty) == 0xB0);
 #endif
 }

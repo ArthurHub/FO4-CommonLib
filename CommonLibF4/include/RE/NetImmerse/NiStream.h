@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTArray.h"
 #include "RE/NetImmerse/NiTLargeArray.h"
@@ -60,6 +61,34 @@ namespace RE
 
 		[[nodiscard]] std::string_view GetFileName() const { return fileName; }
 
+		/**
+		 * Makes an empty stream as the game does. Destroy frees it again.
+		 */
+		[[nodiscard]] static NiStream* Create()
+		{
+			auto* stream = static_cast<NiStream*>(aligned_alloc(0x8, sizeof(NiStream)));
+			return stream ? stream->ctor() : nullptr;
+		}
+
+		/**
+		 * Runs the game's destructor and frees a stream that Create made.
+		 */
+		void Destroy()
+		{
+			dtor();
+			free(this);
+		}
+
+		/**
+		 * Adds a_object to topObjects, the objects Save writes.
+		 */
+		void InsertObject(NiObject* a_object)
+		{
+			using func_t = decltype(&NiStream::InsertObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(233983, 2270570) };  // VR: tested
+			return func(this, a_object);
+		}
+
 		// members
 		BSStreamHeader                                bsStreamHeader;             // 008
 		BSTSmallArray<NiObjectGroup*, 4>              groups;                     // 1D0
@@ -89,6 +118,21 @@ namespace RE
 		std::uint32_t                                 lastError;                  // 4E8
 		char                                          lastErrorMessage[260];      // 4EC
 		char                                          filePath[260];              // 5F0
+
+	private:
+		NiStream* ctor()
+		{
+			using func_t = decltype(&NiStream::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(275127, 2270568) };  // VR: tested
+			return func(this);
+		}
+
+		void dtor()
+		{
+			using func_t = decltype(&NiStream::dtor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1390885, 2270569) };  // VR: tested
+			return func(this);
+		}
 	};
 	static_assert(sizeof(NiStream) == 0x6F8);
 }

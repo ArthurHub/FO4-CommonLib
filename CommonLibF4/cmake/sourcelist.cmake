@@ -268,6 +268,7 @@ set(SOURCES
 	include/RE/Bethesda/SendHUDMessage.h
 	include/RE/Bethesda/SendPapyrusEvent.h
 	include/RE/Bethesda/Settings.h
+	include/RE/Bethesda/ShadowSceneNode.h
 	include/RE/Bethesda/Sky.h
 	include/RE/Bethesda/SkyObject.h
 	include/RE/Bethesda/SplineUtils.h
@@ -424,6 +425,7 @@ set(SOURCES
 	include/RE/NetImmerse/NiFlags.h
 	include/RE/NetImmerse/NiFrustum.h
 	include/RE/NetImmerse/NiFrustumPlanes.h
+	include/RE/NetImmerse/NiGeometry.h
 	include/RE/NetImmerse/NiLight.h
 	include/RE/NetImmerse/NiMatrix3.h
 	include/RE/NetImmerse/NiMemStream.h
@@ -432,6 +434,7 @@ set(SOURCES
 	include/RE/NetImmerse/NiObject.h
 	include/RE/NetImmerse/NiObjectNET.h
 	include/RE/NetImmerse/NiParticleInfo.h
+	include/RE/NetImmerse/NiParticleSystem.h
 	include/RE/NetImmerse/NiPlane.h
 	include/RE/NetImmerse/NiPoint.h
 	include/RE/NetImmerse/NiPointLight.h
@@ -444,6 +447,7 @@ set(SOURCES
 	include/RE/NetImmerse/NiSmartPointer.h
 	include/RE/NetImmerse/NiStream.h
 	include/RE/NetImmerse/NiStringExtraData.h
+	include/RE/NetImmerse/NiSwitchNode.h
 	include/RE/NetImmerse/NiTArray.h
 	include/RE/NetImmerse/NiTCollection.h
 	include/RE/NetImmerse/NiTDefaultAllocator.h

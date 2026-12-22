@@ -209,4 +209,74 @@ namespace RE
 #else
 	static_assert(sizeof(BSLightingShaderMaterial) == 0xC0);
 #endif
+
+	// The lighting materials below add to the base; their members are 0x10 lower on FO4VR, after its smaller base.
+
+	class __declspec(novtable) BSLightingShaderMaterialEnvmap :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialEnvmap };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialEnvmap };
+
+		// members
+		NiPointer<NiTexture> unkC0;  // C0 - GetTextures and ClearTextures take it and unkC8 as textures
+		NiPointer<NiTexture> unkC8;  // C8
+		std::uint32_t        unkD0;  // D0
+		std::uint16_t        unkD4;  // D4
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
+	static_assert(sizeof(BSLightingShaderMaterialEnvmap) == 0xC8);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialEnvmap) == 0xD8);
+#endif
+
+	class __declspec(novtable) BSLightingShaderMaterialFace :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialFace };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialFace };
+
+		// members
+		NiPointer<NiTexture> unkC0;  // C0 - GetTextures and ClearTextures take it as a texture
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
+	static_assert(sizeof(BSLightingShaderMaterialFace) == 0xB8);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialFace) == 0xC8);
+#endif
+
+	class __declspec(novtable) BSLightingShaderMaterialGlowmap :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialGlowmap };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialGlowmap };
+
+		// members
+		NiPointer<NiTexture> unkC0;  // C0 - GetTextures and ClearTextures take it as a texture
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
+	static_assert(sizeof(BSLightingShaderMaterialGlowmap) == 0xB8);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialGlowmap) == 0xC8);
+#endif
+
+	class __declspec(novtable) BSLightingShaderMaterialSkinTint :
+		public BSLightingShaderMaterialBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShaderMaterialSkinTint };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialSkinTint };
+
+		// members
+		std::uint64_t unkC0;  // C0
+		std::uint64_t unkC8;  // C8
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
+	static_assert(sizeof(BSLightingShaderMaterialSkinTint) == 0xC0);
+#else
+	static_assert(sizeof(BSLightingShaderMaterialSkinTint) == 0xD0);
+#endif
 }

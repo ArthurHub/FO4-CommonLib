@@ -1,6 +1,8 @@
 #pragma once
 
 #include "RE/Bethesda/BSGraphics.h"
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiAVObject.h"
 #include "RE/NetImmerse/NiProperty.h"
 
@@ -83,6 +85,41 @@ namespace RE
 		std::uint32_t GetRenderableTris(std::uint32_t a_LODMode)  // 41
 		{
 			return REL::RelocateVirtual<decltype(&BSGeometry::GetRenderableTris)>(0x41, 0x44, this, a_LODMode);
+		}
+
+		/**
+		 * The shape's vertex layout: its renderer data's when it has renderer data, else its own vertexDesc.
+		 */
+		[[nodiscard]] BSGraphics::VertexDesc GetVertexDesc() const
+		{
+			using func_t = std::uint64_t (*)(const BSGeometry*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(617238, 2270416) };  // VR: tested
+			BSGraphics::VertexDesc         desc;
+			desc.desc = func(this);
+			return desc;
+		}
+
+		/**
+		 * Sets the skin instance: a reference on the new one, the old one's dropped.
+		 */
+		void SetSkinInstance(BSSkin::Instance* a_skin)
+		{
+			using func_t = decltype(&BSGeometry::SetSkinInstance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(457872, 2270413) };  // VR: tested
+			return func(this, a_skin);
+		}
+
+		/**
+		 * Sets the renderer data and copies its vertex layout into vertexDesc, as the game's setter (1.10.163 444114,
+		 * inlined on later runtimes) does. It takes no reference on a_data.
+		 */
+		void SetRendererData(BSGraphics::TriShape* a_data) noexcept
+		{
+			auto& data = GetRuntimeData();
+			data.rendererData = a_data;
+			if (a_data) {
+				data.vertexDesc = a_data->vertexDesc;
+			}
 		}
 
 		struct RUNTIME_DATA
@@ -173,7 +210,147 @@ namespace RE
 #elif (!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4))
 	static_assert(sizeof(BSTriShape) == 0x1B0);
 #endif
+
+	/**
+	 * A shape whose vertices are kept on the CPU too (dynamicData), behind its lock.
+	 */
+	class __declspec(novtable) BSDynamicTriShape :
+		public BSTriShape  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDynamicTriShape };
+		static constexpr auto VTABLE{ VTABLE::BSDynamicTriShape };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSDynamicTriShape };
+
+		/**
+		 * Takes the shape's lock and returns dynamicData (dynamicDataSize bytes). UnlockDynamicData gives the lock back.
+		 */
+		[[nodiscard]] void* LockDynamicData()
+		{
+			using func_t = decltype(&BSDynamicTriShape::LockDynamicData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(899442, 2270749) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * LockDynamicData for reading: on FO4VR the two are the same code.
+		 */
+		[[nodiscard]] const void* LockDynamicDataForRead()
+		{
+			using func_t = decltype(&BSDynamicTriShape::LockDynamicDataForRead);
+			static REL::Relocation<func_t> func{ REL::RelocationID(633609, 2270750) };  // VR: tested
+			return func(this);
+		}
+
+		void UnlockDynamicData()
+		{
+			using func_t = decltype(&BSDynamicTriShape::UnlockDynamicData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(367321, 2270751) };  // VR: tested
+			return func(this);
+		}
+
+		struct DYNAMIC_RUNTIME_DATA
+		{
+#define BSDYNAMICTRISHAPE_RUNTIME_DATA_CONTENT                 \
+	std::uint32_t dynamicDataSize; /* 170 (flat) / 1B0 (VR) */ \
+	std::uint32_t unk174;          /* 174 (flat) / 1B4 (VR) */ \
+	BSSpinLock    lock;            /* 178 (flat) / 1B8 (VR) */ \
+	void*         dynamicData;     /* 180 (flat) / 1C0 (VR) */ \
+	std::uint64_t unk188;          /* 188 (flat) / 1C8 (VR) */ \
+	std::uint64_t unk190;          /* 190 (flat) / 1D0 (VR) */ \
+	std::uint32_t unk198;          /* 198 (flat) / 1D8 (VR) */ \
+	std::uint64_t unk1A0;          /* 1A0 (flat) / 1E0 (VR) */ \
+	std::uint32_t unk1A8;          /* 1A8 (flat) / 1E8 (VR) */
+			BSDYNAMICTRISHAPE_RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(DYNAMIC_RUNTIME_DATA) == 0x40);
+
+		[[nodiscard]] DYNAMIC_RUNTIME_DATA& GetDynamicRuntimeData() noexcept
+		{
+			return REL::RelocateMember<DYNAMIC_RUNTIME_DATA>(this, 0x170, 0x1B0);
+		}
+
+		[[nodiscard]] const DYNAMIC_RUNTIME_DATA& GetDynamicRuntimeData() const noexcept
+		{
+			return REL::RelocateMember<DYNAMIC_RUNTIME_DATA>(this, 0x170, 0x1B0);
+		}
+
+		// members (none in the cross build, where BSGeometry declares none either)
+#if !defined(FALLOUT_CROSS_VR)
+		BSDYNAMICTRISHAPE_RUNTIME_DATA_CONTENT
+#endif
+	};
+#if !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSDynamicTriShape) == 0x1B0);
+#elif !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSDynamicTriShape) == 0x1F0);
+#endif
+
+	/**
+	 * A shape whose triangles are split into segments (segmentData), which can draw from its own index buffer.
+	 */
+	class __declspec(novtable) BSSubIndexTriShape :
+		public BSTriShape  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSubIndexTriShape };
+		static constexpr auto VTABLE{ VTABLE::BSSubIndexTriShape };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSSubIndexTriShape };
+
+		/**
+		 * Makes a shape as the game does: a_rendererData becomes its renderer data, and a segment table for
+		 * a_numSegments segments of a_numTriangles triangles is made. Keep it in a NiPointer.
+		 */
+		[[nodiscard]] static BSSubIndexTriShape* Create(BSGraphics::TriShape* a_rendererData, std::uint64_t a_vertexDesc, std::uint16_t a_numVertices, std::uint32_t a_numTriangles, std::uint32_t a_numSegments)
+		{
+			auto* shape = static_cast<BSSubIndexTriShape*>(aligned_alloc(0x10, REL::Module::IsVR() ? 0x1D0 : 0x190));
+			return shape ? shape->ctor(a_rendererData, a_vertexDesc, a_numVertices, a_numTriangles, a_numSegments) : nullptr;
+		}
+
+		struct SUBINDEX_RUNTIME_DATA
+		{
+#define BSSUBINDEXTRISHAPE_RUNTIME_DATA_CONTENT                                                           \
+	NiPointer<BSGeometrySegmentData> segmentData;       /* 170 (flat) / 1B0 (VR): GetSegmentData */       \
+	BSGraphics::IndexBuffer*         customIndexBuffer; /* 178 (flat) / 1B8 (VR): GetCustomIndexBuffer */ \
+	std::uint32_t                    unk180;            /* 180 (flat) / 1C0 (VR) */                       \
+	std::uint32_t                    unk184;            /* 184 (flat) / 1C4 (VR) */                       \
+	std::uint64_t                    unk188;            /* 188 (flat) / 1C8 (VR) */
+            BSSUBINDEXTRISHAPE_RUNTIME_DATA_CONTENT
+		};
+		static_assert(sizeof(SUBINDEX_RUNTIME_DATA) == 0x20);
+
+		[[nodiscard]] SUBINDEX_RUNTIME_DATA& GetSubIndexRuntimeData() noexcept
+		{
+			return REL::RelocateMember<SUBINDEX_RUNTIME_DATA>(this, 0x170, 0x1B0);
+		}
+
+		[[nodiscard]] const SUBINDEX_RUNTIME_DATA& GetSubIndexRuntimeData() const noexcept
+		{
+			return REL::RelocateMember<SUBINDEX_RUNTIME_DATA>(this, 0x170, 0x1B0);
+		}
+
+	private:
+		BSSubIndexTriShape* ctor(BSGraphics::TriShape* a_rendererData, std::uint64_t a_vertexDesc, std::uint16_t a_numVertices, std::uint32_t a_numTriangles, std::uint32_t a_numSegments)
+		{
+			using func_t = decltype(&BSSubIndexTriShape::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1068780, 2275989) };  // VR: tested
+			return func(this, a_rendererData, a_vertexDesc, a_numVertices, a_numTriangles, a_numSegments);
+		}
+
+	public:
+		// members (none in the cross build, where BSGeometry declares none either)
+#if !defined(FALLOUT_CROSS_VR)
+		BSSUBINDEXTRISHAPE_RUNTIME_DATA_CONTENT
+#endif
+	};
+#if !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BSSubIndexTriShape) == 0x190);
+#elif !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSSubIndexTriShape) == 0x1D0);
+#endif
 }
 
 #undef BSGEOMETRY_RUNTIME_DATA_CONTENT
 #undef BSTRISHAPE_RUNTIME_DATA_CONTENT
+#undef BSDYNAMICTRISHAPE_RUNTIME_DATA_CONTENT
+#undef BSSUBINDEXTRISHAPE_RUNTIME_DATA_CONTENT

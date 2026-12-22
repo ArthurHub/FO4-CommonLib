@@ -10,6 +10,8 @@ namespace RE
 	// The node the game puts at the top of an actor's skeleton (the first child of its 3D root): it keeps every
 	// bone's local and world transform in one flat array, which is what skinning reads, so moving a bone's node
 	// takes effect once UpdateBoneArray copies the nodes into the array.
+	struct BSFlattenedBoneRef;
+
 	class __declspec(novtable) BSFlattenedBoneTree :
 		public NiNode  // 000
 	{
@@ -61,6 +63,29 @@ namespace RE
 			RUNTIME_DATA_CONTENT
 		};
 		static_assert(sizeof(RUNTIME_DATA) == 0x40);
+
+		/**
+		 * Finds the named bone under a_root, and in the trees its bones lead to: a node of that name, or the bone's node
+		 * in a bone tree (index -1), or the tree and the bone's index when the bone has no node. False, and an empty
+		 * a_ref, when there is none.
+		 */
+		static bool GetBoneByName(NiAVObject* a_root, const BSFixedString& a_name, BSFlattenedBoneRef& a_ref)
+		{
+			using func_t = decltype(&BSFlattenedBoneTree::GetBoneByName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1134414, 2270065) };  // VR: tested
+			return func(a_root, a_name, a_ref);
+		}
+
+		/**
+		 * The node of the bone at a_index in transforms; when it has none, makes it (and its parents' first) and
+		 * sets a_created.
+		 */
+		NiNode* GetOrCreateBoneNode(std::int32_t a_index, bool& a_created)
+		{
+			using func_t = decltype(&BSFlattenedBoneTree::GetOrCreateBoneNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(986026, 2270070) };  // VR: tested
+			return func(this, a_index, a_created);
+		}
 
 		// The index of the named bone in transforms, or -1.
 		[[nodiscard]] std::int32_t GetBoneIndex(const BSFixedString& a_name)
@@ -114,6 +139,19 @@ namespace RE
 #elif (!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4))
 	static_assert(sizeof(BSFlattenedBoneTree) == 0x1C0);
 #endif
+
+	/**
+	 * A bone that BSFlattenedBoneTree::GetBoneByName found: its node, or the bone tree that holds a bone without one
+	 * and the bone's index in its transforms.
+	 */
+	struct BSFlattenedBoneRef
+	{
+	public:
+		// members
+		NiPointer<NiAVObject> object;           // 00 - the node, or the BSFlattenedBoneTree when boneIndex isn't -1
+		std::int32_t          boneIndex{ -1 };  // 08
+	};
+	static_assert(sizeof(BSFlattenedBoneRef) == 0x10);
 
 	// The bone names of the human skeleton (skeleton.nif), power armor's included, as BSFlattenedBoneTree and
 	// NiAVObject::GetObjectByName take them.
