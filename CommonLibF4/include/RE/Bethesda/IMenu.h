@@ -22,6 +22,7 @@
 #include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/Events.h"
 #include "RE/Bethesda/GamePlayFormulas.h"
+#include "RE/Bethesda/HUDMenuUtils.h"
 #include "RE/Bethesda/ImageSpaceData.h"
 #include "RE/Bethesda/InventoryUserUIUtils.h"
 #include "RE/Bethesda/SWFToCodeFunctionHandler.h"
@@ -509,6 +510,24 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Asks the movie to stop rendering, without waiting (Movie::ShutdownRendering(false)); nothing without a movie.
+		 */
+		void ShutdownRendering()
+		{
+			if (uiMovie) {
+				uiMovie->ShutdownRendering(false);
+			}
+		}
+
+		/**
+		 * Whether the movie's rendering has stopped (Movie::IsShutdownRenderingComplete); true without a movie.
+		 */
+		[[nodiscard]] bool IsShutdownRenderingComplete() const
+		{
+			return uiMovie ? uiMovie->IsShutdownRenderingComplete() : true;
+		}
+
 		[[nodiscard]] bool UsesCursor() const noexcept { return menuFlags.all(UI_MENU_FLAGS::kUsesCursor); }
 
 		// members
@@ -721,6 +740,19 @@ namespace RE
 			using func_t = decltype(&BSGFxObject::SetMemberUInt);
 			static REL::Relocation<func_t> func{ REL::RelocationID(840966, 2287010) };  // VR: tested
 			return func(this, a_name, a_value);
+		}
+
+		/**
+		 * Element a_index of an array value; for another object, its member named by the index in decimal ("3").
+		 * Undefined when there is none.
+		 */
+		[[nodiscard]] Scaleform::GFx::Value GetElement(std::uint32_t a_index) const
+		{
+			using func_t = Scaleform::GFx::Value* (*)(const BSGFxObject*, Scaleform::GFx::Value*, std::uint32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1093177, 2287012) };  // VR: tested
+			Scaleform::GFx::Value          result;
+			func(this, std::addressof(result), a_index);
+			return result;
 		}
 	};
 	static_assert(sizeof(BSGFxObject) == 0x38);
@@ -1051,6 +1083,17 @@ namespace RE
 			using func_t = decltype(&BSGFxShaderFXTarget::GetScreenSpaceBounds);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1352934, 2287036) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Keeps a_colors as the game's UI colors and sends ApplyColorUpdateEvent, which every shader-FX target takes
+		 * to recolor itself.
+		 */
+		static void SetGameColors(const GameColorData& a_colors)
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::SetGameColors);
+			static REL::Relocation<func_t> func{ REL::RelocationID(64326, 2287032) };  // VR: checked
+			return func(a_colors);
 		}
 
 		/**

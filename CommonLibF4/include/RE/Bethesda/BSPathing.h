@@ -315,6 +315,27 @@ namespace RE
 			return func(this, a_radius);
 		}
 
+		/**
+		 * True when flags has bit 1 or the location's pathing cell says it is valid (BSPathingCell::QValid).
+		 */
+		[[nodiscard]] bool QValid() const
+		{
+			using func_t = decltype(&BSPathingLocation::QValid);
+			static REL::Relocation<func_t> func{ REL::VariantID(1319566, 2300662, 0x25147F0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Writes the location as text into a_buffer of a_size chars: "<navmesh ID>, Tri <triangle>, x y z" with a
+		 * triangle, else the navmesh ID (or the navmeshes' IDs) and x y z.
+		 */
+		void PrintDebugText(char* a_buffer, std::int32_t a_size) const
+		{
+			using func_t = decltype(&BSPathingLocation::PrintDebugText);
+			static REL::Relocation<func_t> func{ REL::RelocationID(681163, 2300665) };  // VR: tested
+			return func(this, a_buffer, a_size);
+		}
+
 		// members
 		NiPoint3                              location;              // 00
 		const BSNavmeshInfo*                  navMesh{ nullptr };    // 10

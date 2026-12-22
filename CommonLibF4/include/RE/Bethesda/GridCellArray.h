@@ -172,6 +172,17 @@ namespace RE
 		}
 
 		/**
+		 * Whether the place at a_x and a_y holds a cell that is attached (TESObjectCELL::IsAttached). Each must be
+		 * below dimension: the engine reads through a null pointer past the grid.
+		 */
+		[[nodiscard]] bool GetAttached(std::uint32_t a_x, std::uint32_t a_y) const
+		{
+			using func_t = decltype(&GridCellArray::GetAttached);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1409547, 2194568) };  // VR: tested
+			return func(this, a_x, a_y);
+		}
+
+		/**
 		 * Whether every place of the grid holds a cell that is loaded (state kLoaded).
 		 */
 		[[nodiscard]] bool HasAllCellsLoaded() const

@@ -321,6 +321,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Finishes the missile once its 3D has loaded, by impactResult: impales or sticks it in what it hit, or turns a
+		 * bounced or stuck missile into clutter (MakeClutter); nothing for a missile still in flight.
+		 */
+		void Initialize3D()
+		{
+			using func_t = decltype(&MissileProjectile::Initialize3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(65380, 2236896) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		NiMatrix3                                dismemberedLimbRotation;  // 270, VR 280
 		NiPoint3                                 dismemberedLimbOffset;    // 2A0, VR 2B0

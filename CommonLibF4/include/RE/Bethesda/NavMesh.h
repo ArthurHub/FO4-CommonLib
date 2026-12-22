@@ -49,6 +49,7 @@ namespace RE
 	class BSPathingDoor;
 	class BSPathingNumericIDVisitor;
 	class BSPathingStreamRead;
+	class BSPathingStreamWrite;
 	class FindTriangleForLocationFilter;
 
 	struct FORM;
@@ -56,6 +57,16 @@ namespace RE
 	struct BSNavmeshVertex
 	{
 	public:
+		/**
+		 * Writes location to a_dst, x, y and z as floats.
+		 */
+		void Write(BSPathingStreamWrite& a_dst) const
+		{
+			using func_t = decltype(&BSNavmeshVertex::Write);
+			static REL::Relocation<func_t> func{ REL::RelocationID(186429, 2303448) };  // VR: tested
+			return func(this, a_dst);
+		}
+
 		// members
 		NiPoint3 location;  // 0
 	};
@@ -64,6 +75,17 @@ namespace RE
 	struct BSNavmeshTriangle
 	{
 	public:
+		/**
+		 * Writes the triangle to a_dst: its three vertices and three triangles (u16 each), height, traversalFlags (u8)
+		 * and triangleFlags.
+		 */
+		void Write(BSPathingStreamWrite& a_dst) const
+		{
+			using func_t = decltype(&BSNavmeshTriangle::Write);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1541169, 2302251) };  // VR: tested
+			return func(this, a_dst);
+		}
+
 		// members
 		std::uint16_t vertices[3];     // 00
 		std::uint16_t triangles[3];    // 06
@@ -86,6 +108,26 @@ namespace RE
 	struct BSNavmeshEdgeExtraInfo
 	{
 	public:
+		/**
+		 * Writes type, then the portal: its other navmesh's ID, triangle and edge index.
+		 */
+		void Write(BSPathingStreamWrite& a_dst) const
+		{
+			using func_t = decltype(&BSNavmeshEdgeExtraInfo::Write);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1408903, 2303450) };  // VR: tested
+			return func(this, a_dst);
+		}
+
+		/**
+		 * Turns the portal's numeric navmesh ID, as read, into its navmesh through a_visitor.
+		 */
+		void FixupNumericID(BSPathingNumericIDVisitor& a_visitor)
+		{
+			using func_t = decltype(&BSNavmeshEdgeExtraInfo::FixupNumericID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(611284, 2303452) };  // VR: checked
+			return func(this, a_visitor);
+		}
+
 		// members
 		REX::EnumSet<EDGE_EXTRA_INFO_TYPE, std::int32_t> type;    // 0
 		BSNavmeshTriangleEdgePortal                      portal;  // 4
@@ -95,6 +137,26 @@ namespace RE
 	struct BSNavmeshTriangleDoorPortal
 	{
 	public:
+		/**
+		 * Writes owningTriangleIndex, then the door's type and the door itself (type 0 without a door).
+		 */
+		void Write(BSPathingStreamWrite& a_dst) const
+		{
+			using func_t = decltype(&BSNavmeshTriangleDoorPortal::Write);
+			static REL::Relocation<func_t> func{ REL::RelocationID(170055, 2302257) };  // VR: tested
+			return func(this, a_dst);
+		}
+
+		/**
+		 * Lets the door turn the numeric IDs it was read with into its objects through a_visitor.
+		 */
+		void FixupNumericID(BSPathingNumericIDVisitor& a_visitor)
+		{
+			using func_t = decltype(&BSNavmeshTriangleDoorPortal::FixupNumericID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(249362, 2302259) };  // VR: checked
+			return func(this, a_visitor);
+		}
+
 		// members
 		BSTSmartPointer<BSPathingDoor> door;                 // 00
 		std::uint16_t                  owningTriangleIndex;  // 08
@@ -120,6 +182,16 @@ namespace RE
 		public BSNavmeshCoverEdgeBase  // 0
 	{
 	public:
+		/**
+		 * Writes the edge's two vertices (u16 each), then data.
+		 */
+		void Write(BSPathingStreamWrite& a_dst) const
+		{
+			using func_t = decltype(&BSNavmeshCoverEdge::Write);
+			static REL::Relocation<func_t> func{ REL::RelocationID(101346, 2301865) };  // VR: tested
+			return func(this, a_dst);
+		}
+
 		// members
 		std::uint16_t vertexArray[2];  // 0
 		std::uint32_t data;            // 4
@@ -301,6 +373,16 @@ namespace RE
 			using func_t = decltype(&BSNavmeshWaypoint::Read);
 			static REL::Relocation<func_t> func{ REL::VariantID(659915, 2300973, 0x25366D0) };  // VR: checked
 			return func(this, a_src);
+		}
+
+		/**
+		 * Writes position, triangleIndex and flags to a_dst.
+		 */
+		void Write(BSPathingStreamWrite& a_dst) const
+		{
+			using func_t = decltype(&BSNavmeshWaypoint::Write);
+			static REL::Relocation<func_t> func{ REL::VariantID(753152, 2300972, 0x2536660) };  // VR: tested
+			return func(this, a_dst);
 		}
 
 		// members
@@ -1151,6 +1233,17 @@ namespace RE
 			using func_t = decltype(&BSNavmesh::FixupNumericIDs);
 			static REL::Relocation<func_t> func{ REL::VariantID(265480, 2301022, 0x2539CA0) };  // VR: checked
 			return func(this, a_visitor);
+		}
+
+		/**
+		 * Writes the navmesh to a_dst, as Read reads it: the version, the parent cell, its arrays (each count first),
+		 * cover, waypoints and grid.
+		 */
+		void Write(BSPathingStreamWrite& a_dst) const
+		{
+			using func_t = decltype(&BSNavmesh::Write);
+			static REL::Relocation<func_t> func{ REL::VariantID(240943, 2301020, 0x2539770) };  // VR: tested
+			return func(this, a_dst);
 		}
 
 		// members

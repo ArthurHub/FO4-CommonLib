@@ -277,6 +277,18 @@ namespace RE
 		}
 
 		/**
+		 * A new instance text for a_quest's instance a_instanceID, from the engine's heap: the names of its kStoreName
+		 * aliases' references and its textGlobal values now. Null when the quest has none of those and no journal entry.
+		 * The caller owns it: the engine adds it to the quest's instanceData.
+		 */
+		[[nodiscard]] static BGSQuestInstanceText* CreateInstanceData(TESQuest* a_quest, std::uint32_t a_instanceID)
+		{
+			using func_t = decltype(&BGSQuestInstanceText::CreateInstanceData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(331266, 2206621) };  // VR: tested
+			return func(a_quest, a_instanceID);
+		}
+
+		/**
 		 * The instance's journal text: the log entry of its journal stage item (TESQuest::GetJournalTextForStageItem) with
 		 * its aliases' tokens filled in (ParseString). Leaves a_text as it is when a_quest is null.
 		 */
@@ -672,6 +684,16 @@ namespace RE
 			using func_t = decltype(&TESQuest::GetAllMatchingInfos);
 			static REL::Relocation<func_t> func{ REL::VariantID(1255851, 2207827, 0x5C8540) };  // VR: tested
 			return func(this, a_type, a_subtype, a_speaker, a_target, a_infos, a_arg6, a_topic, a_branch, a_keyword);
+		}
+
+		/**
+		 * The instance in instanceData whose id is a_instanceID (the first such); null when there is none. Takes no lock.
+		 */
+		[[nodiscard]] BGSQuestInstanceText* GetInstanceData(std::uint32_t a_instanceID) const
+		{
+			using func_t = decltype(&TESQuest::GetInstanceData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(871932, 2207820) };  // VR: tested
+			return func(this, a_instanceID);
 		}
 
 		// members

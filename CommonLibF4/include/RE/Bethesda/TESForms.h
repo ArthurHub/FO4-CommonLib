@@ -2265,6 +2265,28 @@ namespace RE
 			return func(this, a_point, a_height, a_waterRef);
 		}
 
+		/**
+		 * Puts a_ref in the cell: sets its parent cell and adds it to the cell's reference list (and, for a loaded
+		 * cell, its 3D). Does nothing for a null reference or one without a base object. a_unk goes on to
+		 * AttachReference3D; its meaning isn't proven.
+		 */
+		void AddReference(TESObjectREFR* a_ref, bool a_unk)
+		{
+			using func_t = void (TESObjectCELL::*)(TESObjectREFR*, bool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(128520, 2200618) };  // VR: tested
+			return func(this, a_ref, a_unk);
+		}
+
+		/**
+		 * AddReference with the reference behind a_ref; nothing for a handle that no longer resolves.
+		 */
+		void AddReference(const ObjectRefHandle& a_ref, bool a_unk)
+		{
+			using func_t = void (TESObjectCELL::*)(const ObjectRefHandle&, bool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(923409, 2200619) };  // VR: tested
+			return func(this, a_ref, a_unk);
+		}
+
 		// Takes the reference out of the cell's list, and its 3D out of the cell's.
 		void RemoveReference(TESObjectREFR* a_ref)
 		{

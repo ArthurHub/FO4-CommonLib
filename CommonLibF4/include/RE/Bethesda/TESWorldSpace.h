@@ -239,6 +239,17 @@ namespace RE
 		}
 
 		/**
+		 * The height of the water at a_point, into a_height, from the loaded cell that holds it
+		 * (TESObjectCELL::GetWaterHeight). False, a_height untouched, where no cell is loaded there.
+		 */
+		bool GetWaterHeight(const NiPoint3& a_point, float& a_height)
+		{
+			using func_t = decltype(&TESWorldSpace::GetWaterHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(924104, 2202874) };  // VR: tested
+			return func(this, a_point, a_height);
+		}
+
+		/**
 		 * The location of the cell that holds a point, or null.
 		 */
 		[[nodiscard]] BGSLocation* GetLocationForWorldCoord(const NiPoint3& a_point)

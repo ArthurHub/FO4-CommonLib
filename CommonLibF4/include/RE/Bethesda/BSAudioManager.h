@@ -175,6 +175,60 @@ namespace RE
 			return func(this, a_soundID, a_attenuation, a_milliseconds, a_unk4);
 		}
 
+		/**
+		 * Queues a message that plays the sound a_soundID once a_delay milliseconds (at most 10000) have passed, as Play
+		 * does. BSSoundHandle::PlayAfter sends it.
+		 */
+		void PlayAfter(std::uint32_t a_soundID, std::uint64_t a_delay)
+		{
+			using func_t = decltype(&BSAudioManager::PlayAfter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1108952, 2267116) };  // VR: tested
+			return func(this, a_soundID, a_delay);
+		}
+
+		/**
+		 * Queues a message that pauses the sound a_soundID, as Play does; UnPause resumes it.
+		 */
+		void Pause(std::uint32_t a_soundID)
+		{
+			using func_t = decltype(&BSAudioManager::Pause);
+			static REL::Relocation<func_t> func{ REL::RelocationID(483658, 2267117) };  // VR: tested
+			return func(this, a_soundID);
+		}
+
+		/**
+		 * Queues the messages that fade the sound a_soundID in: a message of type 6, Play's, then FadeTo to attenuation 0
+		 * over a_milliseconds. BSSoundHandle::FadeInPlay sends them.
+		 */
+		void FadeInPlay(std::uint32_t a_soundID, std::uint16_t a_milliseconds)
+		{
+			using func_t = decltype(&BSAudioManager::FadeInPlay);
+			static REL::Relocation<func_t> func{ REL::RelocationID(615316, 2267121) };  // VR: tested
+			return func(this, a_soundID, a_milliseconds);
+		}
+
+		/**
+		 * Queues a message that makes the sound a_soundID follow a_object (movingRefrMap holds it once the audio thread
+		 * has run it). BSSoundHandle::SetObjectToFollow sends it.
+		 */
+		void SetObjectToFollow(std::uint32_t a_soundID, const NiAVObject* a_object)
+		{
+			using func_t = decltype(&BSAudioManager::SetObjectToFollow);
+			static REL::Relocation<func_t> func{ REL::RelocationID(581772, 2267144) };  // VR: tested
+			return func(this, a_soundID, a_object);
+		}
+
+		/**
+		 * While a category change crossfades the sound's category (the sound's +0x90), writes its current attenuation
+		 * to a_attenuation and returns true; false, a_attenuation untouched, otherwise. Reads no member of the manager.
+		 */
+		bool CategoryAttenOverride(BSGameSound& a_sound, std::uint16_t& a_attenuation)
+		{
+			using func_t = decltype(&BSAudioManager::CategoryAttenOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(293963, 2267126) };  // VR: tested
+			return func(this, a_sound, a_attenuation);
+		}
+
 		// members
 		std::int32_t                                              messageListIndex;            // 000
 		std::int32_t                                              messageProcessingListIndex;  // 004

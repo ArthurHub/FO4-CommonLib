@@ -42,6 +42,7 @@ namespace RE
 	class BSFaceGenNiNode;
 	class BShkbAnimationGraph;
 	class DialogueResponse;
+	class Hazard;
 	class hkVector4f;
 	class MagicCaster;
 	class MagicTarget;
@@ -2455,6 +2456,64 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(210811, 2202600, 0x4674A0) };  // VR: tested
 			return func(this);
 		}
+
+		/**
+		 * The value of everything the reference holds: its inventory list's items (BGSInventoryItem::GetInventoryValue),
+		 * or without a list, its base container's entries.
+		 */
+		[[nodiscard]] std::int32_t GetInventoryValue() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetInventoryValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1192768, 2200975) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Replaces the reference's model: for an NPC with a biped, TESNPC::ReplaceRefModel and true; otherwise the
+		 * base's TESObject::ReplaceModel (slot 52) and its answer.
+		 */
+		bool ReplaceModel()
+		{
+			using func_t = decltype(&TESObjectREFR::ReplaceModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1419301, 2201073) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The enchantment charge left: ExtraCharge's, or the base's full charge (TESEnchantableForm::GetFormBaseCharge)
+		 * without one.
+		 */
+		[[nodiscard]] float GetCurrentCharge() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetCurrentCharge);
+			static REL::Relocation<func_t> func{ REL::VariantID(994715, 2202601, 0x467530) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets the enchantment charge left in ExtraCharge, removing the extra when a_charge is the base's full charge;
+		 * nothing when the base isn't a TESEnchantableForm.
+		 */
+		void SetCurrentCharge(float a_charge)
+		{
+			using func_t = decltype(&TESObjectREFR::SetCurrentCharge);
+			static REL::Relocation<func_t> func{ REL::VariantID(23739, 2202602, 0x467580) };  // VR: tested
+			return func(this, a_charge);
+		}
+
+		/**
+		 * Adds the reference to the cell TESDataHandler::SelectCell gives for data.location, when that cell isn't
+		 * parentCell; nothing when no cell is found there. SelectCell uses TES's worldspace, which stays the last
+		 * exterior's while the player is in an interior: an interior reference then moves to that worldspace's cell.
+		 */
+		void UpdateParentCell()
+		{
+			using func_t = decltype(&TESObjectREFR::UpdateParentCell);
+			static REL::Relocation<func_t> func{ REL::VariantID(1080481, 2201170, 0x3F7780) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] Hazard* IsHazard();
 
 		// members
 		TESObjectCELL*                 parentCell;     // 0B8

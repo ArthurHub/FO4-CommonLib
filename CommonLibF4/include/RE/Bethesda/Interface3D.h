@@ -392,6 +392,17 @@ namespace RE
 				return func(this, a_ui, a_renderArea);
 			}
 
+			/**
+			 * Appends a_colorFXInfos and a_backgroundFXInfos to the renderer's cached quads (colorFXInfos,
+			 * backgroundFXInfos), under cachedQuadsLock. A menu's TransferCachedShaderFXQuadsForRenderer calls it.
+			 */
+			void TransferCachedShaderFXQuadsForRenderer(const BSTAlignedArray<UIShaderFXInfo>& a_colorFXInfos, const BSTAlignedArray<UIShaderFXInfo>& a_backgroundFXInfos)
+			{
+				using func_t = decltype(&Renderer::TransferCachedShaderFXQuadsForRenderer);
+				static REL::Relocation<func_t> func{ REL::RelocationID(65596, 2222556) };  // VR: checked
+				return func(this, a_colorFXInfos, a_backgroundFXInfos);
+			}
+
 			// members
 			BSTAlignedArray<UIShaderFXInfo>                    colorFXInfos;                 // 000
 			BSTAlignedArray<UIShaderFXInfo>                    backgroundFXInfos;            // 018
