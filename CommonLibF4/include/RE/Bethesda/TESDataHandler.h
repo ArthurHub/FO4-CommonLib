@@ -485,6 +485,38 @@ namespace RE
 			return mod ? std::make_optional(mod->smallFileCompileIndex) : std::nullopt;
 		}
 
+		/**
+		 * Makes a new cell at a_x, a_y of a_world (an interior where a_world is null), with its data and a temporary
+		 * form ID, and adds it to the world.
+		 */
+		TESObjectCELL* NewCell(char* a_name, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world)
+		{
+			using func_t = decltype(&TESDataHandler::NewCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1386786, 2192287) };  // VR: checked
+			return func(this, a_name, a_x, a_y, a_world);
+		}
+
+		/**
+		 * Takes a_form out of the data handler's lists for its type (a cell out of its world too). The form itself
+		 * is not freed.
+		 */
+		void ReleaseForm(TESForm* a_form)
+		{
+			using func_t = decltype(&TESDataHandler::ReleaseForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(654802, 2192272) };  // VR: checked
+			return func(this, a_form);
+		}
+
+		/**
+		 * Adds a_formID to the data handler's list of removed form IDs, under its lock.
+		 */
+		void RemoveIDFromDataHandler(std::uint32_t a_formID)
+		{
+			using func_t = decltype(&TESDataHandler::RemoveIDFromDataHandler);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1023157, 2192310) };  // VR: checked
+			return func(this, a_formID);
+		}
+
 		bool IsFormIDInUse(std::uint32_t a_formID)
 		{
 			using func_t = decltype(&TESDataHandler::IsFormIDInUse);

@@ -105,6 +105,8 @@ namespace RE
 	class TESBoundObject;
 	class TESFaction;
 	class TESFile;
+
+	enum class SEX : std::uint32_t;
 	class TESForm;
 	class TESGlobal;
 	class TESIdleForm;
@@ -1178,6 +1180,20 @@ namespace RE
 		[[nodiscard]] const BSFixedString& GetMessageIconTextureName() const noexcept { return icon.textureName; }
 		void                               SetMessageIconTextureName(BSFixedString a_texture) { icon.textureName = std::move(a_texture); }
 
+		// Address Library ID of LoadMessageIcon, to hook: it runs only while a record loads.
+		static constexpr REL::RelocationID LoadMessageIconID{ 1367951, 2192785 };
+
+		/**
+		 * Reads a_icon's texture from the record a_file is on. Runs only at load: call it from a hook of a form's
+		 * Load, never after.
+		 */
+		static void LoadMessageIcon(BGSMessageIcon* a_icon, TESFile* a_file)
+		{
+			using func_t = decltype(&BGSMessageIcon::LoadMessageIcon);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367951, 2192785) };  // VR: checked
+			return func(a_icon, a_file);
+		}
+
 		// members
 		TESIcon icon;  // 08
 	};
@@ -1641,6 +1657,17 @@ namespace RE
 
 		static void SetFullName(TESForm& a_form, std::string_view a_fullName);
 
+		/**
+		 * Gives a_form a_name in the sparse full name map, the names of forms without a TESFullName; an empty name
+		 * takes it out.
+		 */
+		static void SetSparseFullName(TESForm* a_form, BGSLocalizedString& a_name)
+		{
+			using func_t = decltype(&TESFullName::SetSparseFullName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1548495, 2193219) };  // VR: tested
+			return func(a_form, a_name);
+		}
+
 		// members
 		BGSLocalizedString fullName;  // 08
 	};
@@ -1686,6 +1713,30 @@ namespace RE
 		virtual const char*           GetModel() const { return model.c_str(); }          // 07
 		virtual void                  SetModel(const char* a_model) { model = a_model; }  // 08
 		virtual BGSModelMaterialSwap* GetAsModelMaterialSwap() { return nullptr; }        // 09
+
+		// Address Library ID of LoadModelChildDataChunk, to hook: it runs only while a record loads.
+		static constexpr REL::RelocationID LoadModelChildDataChunkID{ 1440069, 2193300 };
+
+		/**
+		 * Reads a_model's texture, material and addon arrays from the record a_file is on. Runs only at load: call it
+		 * from a hook of a form's Load, never after.
+		 */
+		static void LoadModelChildDataChunk(TESModel* a_model, TESFile* a_file)
+		{
+			using func_t = decltype(&TESModel::LoadModelChildDataChunk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1440069, 2193300) };  // VR: checked
+			return func(a_model, a_file);
+		}
+
+		/**
+		 * Queues the models of the model's addon nodes, and their textures, under a_parent at a_priority.
+		 */
+		void QueueAddons(QueuedFile* a_parent, std::uint32_t a_priority)
+		{
+			using func_t = decltype(&TESModel::QueueAddons);
+			static REL::Relocation<func_t> func{ REL::RelocationID(573534, 2193307) };  // VR: checked
+			return func(this, a_parent, a_priority);
+		}
 
 		// members
 		BSFixedString   model;            // 08
@@ -1953,6 +2004,16 @@ namespace RE
 			return func(this, a_index);
 		}
 
+		/**
+		 * The confidence of the AI data (aiData.confidence, 0 to 4: cowardly to foolhardy).
+		 */
+		[[nodiscard]] std::uint8_t GetConfidence() const
+		{
+			using func_t = decltype(&TESAIForm::GetConfidence);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1274077, 2192951) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		AIDATA_GAME aiData;      // 08
 		PackageList aiPackList;  // 18
@@ -1965,6 +2026,17 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::TESBipedModelForm };
 		static constexpr auto VTABLE{ VTABLE::TESBipedModelForm };
+
+		/**
+		 * The world model for a_sex: worldModel[0] male, worldModel[1] female; the female one falls back to the male one
+		 * when its model path is empty.
+		 */
+		[[nodiscard]] TESModel* GetWorldTESModel(SEX a_sex)
+		{
+			using func_t = decltype(&TESBipedModelForm::GetWorldTESModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(204095, 2192980) };  // VR: tested
+			return func(this, a_sex);
+		}
 
 		// members
 		BGSModelMaterialSwap worldModel[2];       // 008

@@ -18,6 +18,11 @@ namespace RE
 	enum class CREATURE_SOUND;
 	enum class LOCK_LEVEL;
 
+	namespace TESObjectACTIDefs
+	{
+		struct RadioReceiverData;
+	}
+
 	enum class TES_LIGHT_FLAGS
 	{
 		kNone = 0,
@@ -117,6 +122,16 @@ namespace RE
 			kIsLODWater = 1 << 3,
 			kIsRadio = 1 << 4
 		};
+
+		/**
+		 * Copies the activator's radio receiver data into a_data, when it has one; a_data is left as it is otherwise.
+		 */
+		void QReceiverData(TESObjectACTIDefs::RadioReceiverData& a_data)
+		{
+			using func_t = decltype(&TESObjectACTI::QReceiverData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(373780, 2198391) };  // VR: tested
+			return func(this, a_data);
+		}
 
 		// members
 		BGSSoundDescriptorForm* soundLoop;      // 128

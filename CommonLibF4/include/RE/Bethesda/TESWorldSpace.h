@@ -277,6 +277,117 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Adds a_cell to the world's cell map by its grid place; false when it can't (a persistent cell, or the place
+		 * is taken).
+		 */
+		bool AddCell(TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&TESWorldSpace::AddCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(707641, 2202891) };  // VR: checked
+			return func(this, a_cell);
+		}
+
+		/**
+		 * Moves a persistent reference into the world's persistent cell, which it makes when there is none.
+		 */
+		void AddPersistentRef(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESWorldSpace::AddPersistentRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(736662, 2202911) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Moves a_ref into the world's sky cell, as for a large reference seen from everywhere.
+		 */
+		void AddToSky(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESWorldSpace::AddToSky);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1023611, 2202922) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Takes the world's portal graph out of the scene and frees the references' multibounds.
+		 */
+		void ClearPortalGraph()
+		{
+			using func_t = decltype(&TESWorldSpace::ClearPortalGraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(621725, 2202900) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes the world's portal graph and its root node.
+		 */
+		void CreatePortalGraph()
+		{
+			using func_t = decltype(&TESWorldSpace::CreatePortalGraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367344, 2202899) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the world has no sky (flags bit 5).
+		 */
+		[[nodiscard]] bool GetNoSky() const
+		{
+			using func_t = decltype(&TESWorldSpace::GetNoSky);
+			static REL::Relocation<func_t> func{ REL::RelocationID(765446, 2202869) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The world map data: the parent world's where the world uses its parent's map, else its own.
+		 */
+		[[nodiscard]] WORLD_MAP_DATA* GetWorldMapData()
+		{
+			using func_t = decltype(&TESWorldSpace::GetWorldMapData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(378446, 2202877) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether a_ref's base object is of a type that stays where it is placed (a static, a tree, furniture, ...).
+		 */
+		[[nodiscard]] static bool IsFixedRef(const TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESWorldSpace::IsFixedRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(660127, 2202904) };  // VR: tested
+			return func(a_ref);
+		}
+
+		/**
+		 * Takes a_cell out of the world's cell map.
+		 */
+		void ReleaseCell(TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&TESWorldSpace::ReleaseCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(773166, 2202892) };  // VR: checked
+			return func(this, a_cell);
+		}
+
+		/**
+		 * Moves a_ref out of the world's sky cell, into the cell at its place.
+		 */
+		void RemoveFromSky(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESWorldSpace::RemoveFromSky);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1089454, 2202923) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Takes a_ref out of the world's persistent cell.
+		 */
+		void RemovePersistentRef(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESWorldSpace::RemovePersistentRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(204472, 2202912) };  // VR: checked
+			return func(this, a_ref);
+		}
+
 		// members
 		BSTHashMap<std::int32_t, TESObjectCELL*>                       cellMap;                  // 040
 		TESObjectCELL*                                                 persistentCell;           // 070

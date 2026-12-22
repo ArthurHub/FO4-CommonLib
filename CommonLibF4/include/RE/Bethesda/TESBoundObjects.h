@@ -813,6 +813,17 @@ namespace RE
 			return func(a_weapon, a_shooter, a_equipIndex, a_ammo, a_poison);
 		}
 
+		/**
+		 * The weapon's attack damage: a_data's attackDamage plus a_ammo's damage. With no ammo it is attackDamage, but
+		 * a gun's (type kGun) secondaryDamage.
+		 */
+		[[nodiscard]] static float CalculateAttackDamage(InstanceData& a_data, TESAmmo* a_ammo)
+		{
+			using func_t = decltype(&TESObjectWEAP::CalculateAttackDamage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(579254, 2198955) };  // VR: tested
+			return func(a_data, a_ammo);
+		}
+
 		// The node shots leave from, in a_attached3D or, where that is null, in the weapon's 3D. With a_useRoot, that root itself
 		// for a grenade or a mine.
 		[[nodiscard]] NiAVObject* GetFireNode(NiAVObject* a_weapon3D, NiAVObject* a_attached3D, bool a_useRoot)

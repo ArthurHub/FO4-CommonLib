@@ -9,6 +9,11 @@ namespace RE
 {
 	class TESObjectREFR;
 
+	namespace Workshop
+	{
+		class ExtraData;
+	}
+
 	namespace PowerUtils
 	{
 		struct GridConnection
@@ -85,6 +90,17 @@ namespace RE
 			using func_t = decltype(&PowerUtils::ItemIsPowerReceiver);
 			static REL::Relocation<func_t> func{ REL::RelocationID(210626, 2195060) };  // VR: tested
 			return func(a_refr);
+		}
+
+		/**
+		 * Updates a_item's wireless connections in a_workshop after it moved: to the radiators now in its range, and
+		 * its own when it is a radiator. f4sevr's LinkPower2_Internal.
+		 */
+		inline void UpdateMovingWirelessItem(TESObjectREFR& a_item, Workshop::ExtraData& a_workshop)
+		{
+			using func_t = decltype(&PowerUtils::UpdateMovingWirelessItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(958345, 2195088) };  // VR: checked
+			return func(a_item, a_workshop);
 		}
 	}
 }

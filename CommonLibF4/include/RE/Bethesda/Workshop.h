@@ -16,6 +16,7 @@ namespace RE
 
 	class BGSConstructibleObject;
 	class BGSKeyword;
+	class bhkWorld;
 	class TESBoundObject;
 	class TESForm;
 	class TESObjectCELL;
@@ -99,7 +100,7 @@ namespace RE
 				// lookDir.y = 1.0f;
 				zAngle = a_actor->data.angle.z;
 				parentCell = a_actor->parentCell;
-				worldSpace = a_actor->parentCell->worldSpace;
+				worldSpace = a_actor->GetWorldSpace();
 				a_actor->GetEyeVector(lookPos, lookDir, false);
 			}
 
@@ -130,6 +131,28 @@ namespace RE
 			static constexpr auto RTTI{ RTTI::Workshop__ExtraData };
 			static constexpr auto VTABLE{ VTABLE::Workshop__ExtraData };
 			static constexpr auto TYPE{ EXTRA_DATA_TYPE::kWorkshop };
+
+			/**
+			 * Connects a_item1 and a_item2 in the workshop's power grids, through a_wire when it isn't null (a wire's
+			 * two ends), else directly (a snapped connection). f4sevr's LinkPower_Internal.
+			 */
+			void AddConnection(TESObjectREFR& a_item1, TESObjectREFR& a_item2, TESObjectREFR* a_wire)
+			{
+				using func_t = decltype(&ExtraData::AddConnection);
+				static REL::Relocation<func_t> func{ REL::RelocationID(523652, 2194998) };  // VR: checked
+				return func(this, a_item1, a_item2, a_wire);
+			}
+
+			/**
+			 * Adds a_item to the workshop's power grids: its wireless connection, and when it is a power radiator, a
+			 * connection to each item in its range. f4sevr's LinkPower3_Internal.
+			 */
+			void AddItem(TESObjectREFR& a_item)
+			{
+				using func_t = decltype(&ExtraData::AddItem);
+				static REL::Relocation<func_t> func{ REL::VariantID(1030944, 2194996, 0x2061A0) };  // VR: checked
+				return func(this, a_item);
+			}
 
 			// members
 			PowerUtils::PowerGrid*               currentPowerGrid;  // 18
@@ -547,8 +570,47 @@ namespace RE
 			return func(a_context);
 		}
 
+		/**
+		 * The workshop item whose connect point is at a_point, near a_ref, found in a_world; null without one. a_distance
+		 * is passed on to the engine's search (f4sevr's GetObjectAtConnectPoint passes 8). Only 1.10.163 and VR have
+		 * it as a function of its own: 1.10.984 and 1.11.x inline it into its callers.
+		 */
+		[[nodiscard]] inline TESObjectREFR* GetSnappedReference(TESObjectREFR& a_ref, NiPoint3& a_point, bhkWorld& a_world, float a_distance)
+		{
+			using func_t = decltype(&Workshop::GetSnappedReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(828312, 0) };  // VR: checked
+			return func(a_ref, a_point, a_world, a_distance);
+		}
+
 		inline REL::Relocation<PlacementItemData*> CurrentPlacementItemData{ REL::RelocationID(1279207, 2689973, 1279207, 4797261) };
 		inline REL::Relocation<std::uint16_t*>     CurrentRow{ REL::RelocationID(833923, 2689868, 833923, 4797160) };
 		inline REL::Relocation<ObjectRefHandle*>   PlacementItem{ REL::RelocationID(526727, 2689906, 526727, 4797235) };
+	}
+
+	namespace SplineUtils
+	{
+		/**
+		 * Shapes a_wire as the spline between a_endpoint1 and a_endpoint2 (each with its link type, 0 for a wire) in
+		 * the workshop of a_context; false when it can't. f4sevr's FinalizeWireLink.
+		 */
+		inline bool UpdateSpline(Workshop::ContextData* a_context, TESObjectREFR& a_wire, TESObjectREFR& a_endpoint1, std::uint32_t a_linkType1, TESObjectREFR& a_endpoint2, std::uint32_t a_linkType2)
+		{
+			using func_t = decltype(&SplineUtils::UpdateSpline);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1150803, 2195071) };  // VR: checked
+			return func(a_context, a_wire, a_endpoint1, a_linkType1, a_endpoint2, a_linkType2);
+		}
+	}
+
+	namespace TerminalUtils
+	{
+		/**
+		 * Links a_ref to the terminals it is wired to, so they can control it. f4sevr's LinkPower4_Internal.
+		 */
+		inline void EstablishTerminalLinks(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&TerminalUtils::EstablishTerminalLinks);
+			static REL::Relocation<func_t> func{ REL::RelocationID(608512, 2195102) };  // VR: checked
+			return func(a_ref);
+		}
 	}
 }

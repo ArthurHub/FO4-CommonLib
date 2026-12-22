@@ -194,6 +194,27 @@ namespace RE
 			return func();
 		}
 
+		/**
+		 * Frees what the memory manager can of the released objects and the compacting store, as between cell loads.
+		 */
+		void PurgeBufferedCells()
+		{
+			using func_t = decltype(&TES::PurgeBufferedCells);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1075115, 2192036) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes a_world the loaded world: unloads the old one's cells, makes the new one's portal graph and attaches
+		 * its sky cell.
+		 */
+		void SetWorldSpace(TESWorldSpace* a_world, bool a_unk)
+		{
+			using func_t = decltype(&TES::SetWorldSpace);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1217659, 2192046) };  // VR: checked
+			return func(this, a_world, a_unk);
+		}
+
 		// members
 		GridDistantArray*                                   gridDistant;                    // 010
 		GridCellArray*                                      gridCells;                      // 018

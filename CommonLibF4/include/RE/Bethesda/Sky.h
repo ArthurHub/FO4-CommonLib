@@ -144,6 +144,46 @@ namespace RE
 			return func(this, a_weather, a_override, a_accelerate);
 		}
 
+		/**
+		 * Stops the sky's reference effects.
+		 */
+		void ClearReferenceEffects()
+		{
+			using func_t = decltype(&Sky::ClearReferenceEffects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1392092, 2208889) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Releases the sky's sounds and frees their list.
+		 */
+		void ClearSounds(bool a_unk)
+		{
+			using func_t = decltype(&Sky::ClearSounds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(618919, 2208894) };  // VR: checked
+			return func(this, a_unk);
+		}
+
+		/**
+		 * Makes a_climate the current climate; a new one resets the weather.
+		 */
+		void SetCurrentClimate(TESClimate* a_climate, bool a_unk)
+		{
+			using func_t = decltype(&Sky::SetCurrentClimate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(434824, 2208856) };  // VR: checked
+			return func(this, a_climate, a_unk);
+		}
+
+		/**
+		 * Recomputes the HDR and image space values of the current weathers and time of day.
+		 */
+		void UpdateHDRValues()
+		{
+			using func_t = decltype(&Sky::UpdateHDRValues);
+			static REL::Relocation<func_t> func{ REL::RelocationID(684671, 2208864) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		NiPointer<BSMultiBoundNode> root;                     // 008
 		NiPointer<NiNode>           moonsRoot;                // 010

@@ -1039,6 +1039,149 @@ namespace RE
 						std::is_volatile<T>>>>>
 		[[nodiscard]] const T* As() const noexcept;
 
+		/**
+		 * Copies a_source's form components into this form's, component by component.
+		 */
+		void CopyAllComponents(TESForm* a_source)
+		{
+			using func_t = decltype(&TESForm::CopyAllComponents);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1011340, 2193143) };  // VR: checked
+			return func(this, a_source);
+		}
+
+		/**
+		 * The form's component of a_type, a GetFormComponentType code ('APPA', 'TJBO', ...); null where the form's
+		 * type has no such component.
+		 */
+		[[nodiscard]] BaseFormComponent* GetFormComponent(std::uint32_t a_type)
+		{
+			using func_t = decltype(&TESForm::GetFormComponent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1035838, 2193154) };  // VR: tested
+			return func(this, a_type);
+		}
+
+		/**
+		 * Takes the form out of the form map by ID, drops its save game changes and gives its ID back to the data
+		 * handler. The form itself is not freed.
+		 */
+		void RemoveFromDataStructures()
+		{
+			using func_t = decltype(&TESForm::RemoveFromDataStructures);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1256105, 2193111) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes a_file the form's file: added to its files, or, for a file that isn't a master, in place of the
+		 * others that aren't.
+		 */
+		void SetFile(TESFile* a_file)
+		{
+			using func_t = decltype(&TESForm::SetFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(140014, 2193106) };  // VR: checked
+			return func(this, a_file);
+		}
+
+		/**
+		 * Sets or clears formFlags bit 22; when it changes, a reference is marked changed.
+		 */
+		void SetFormRetainsID(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetFormRetainsID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1041952, 2193117) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears the disabled flag (formFlags bit 11) and marks the form changed when it changes.
+		 */
+		void SetDisabled(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetDisabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1519249, 2193129) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears formFlags bit 16 and marks the form changed when it changes.
+		 */
+		void SetHavokDeath(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetHavokDeath);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1494890, 2193114) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears formFlags bit 6 (the known flag GetKnown reads) and marks the form changed when it changes.
+		 */
+		void SetHasSpokenFlag(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetHasSpokenFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(882981, 2193113) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears the known flag (formFlags bit 6, GetKnown) and marks the form changed when it changes.
+		 */
+		void SetKnownFlag(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetKnownFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1373544, 2193123) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears formFlags bit 24; the form isn't marked changed.
+		 */
+		void SetDestructible(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetDestructible);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1332316, 2193133) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears formFlags bit 20; the form isn't marked changed.
+		 */
+		void SetIgnoreFriendlyHits(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetIgnoreFriendlyHits);
+			static REL::Relocation<func_t> func{ REL::RelocationID(828067, 2193126) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears formFlags bit 17 (GetDangerous's); the form isn't marked changed.
+		 */
+		void SetNeedToChangeProcess(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetNeedToChangeProcess);
+			static REL::Relocation<func_t> func{ REL::RelocationID(4924, 2193112) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears formFlags bit 7; the form isn't marked changed.
+		 */
+		void SetFireOff(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetFireOff);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1187311, 2193124) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears the obstacle flag (formFlags bit 25, GetObstacle); the form isn't marked changed.
+		 */
+		void SetObstacle(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetObstacle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(123283, 2193127) };  // VR: tested
+			return func(this, a_set);
+		}
+
 		// members
 		TESFileContainer                         sourceFiles;      // 08
 		std::uint32_t                            formFlags;        // 10
@@ -2080,6 +2223,158 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Attaches the cell to the loaded world under a_root: its 3D, collision, portal graph and combined objects,
+		 * and sends the cell attach event.
+		 */
+		void AttachToWorld(NiNode* a_root)
+		{
+			using func_t = decltype(&TESObjectCELL::AttachToWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1105920, 2200231) };  // VR: checked
+			return func(this, a_root);
+		}
+
+		/**
+		 * Makes the cell's data, exterior or interior as the cell is, in place of what it had.
+		 */
+		void CreateCellData()
+		{
+			using func_t = decltype(&TESObjectCELL::CreateCellData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(917757, 2200190) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Counts down the cell's queued critical references (its loaded data's), not below 0.
+		 */
+		void DecCriticalQueuedRefCount()
+		{
+			using func_t = decltype(&TESObjectCELL::DecCriticalQueuedRefCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(174569, 2200422) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Counts down the queued distant references of the cell a_ref stands in.
+		 */
+		void DecQueuedDistantRefCount(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESObjectCELL::DecQueuedDistantRefCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(865141, 2200424) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Counts down the cell's queued references (its loaded data's), not below 0.
+		 */
+		void DecQueuedRefCount()
+		{
+			using func_t = decltype(&TESObjectCELL::DecQueuedRefCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(533740, 2200419) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether a_actor is on the cell's lock list.
+		 */
+		[[nodiscard]] bool GetActorInLockList(Actor& a_actor)
+		{
+			using func_t = decltype(&TESObjectCELL::GetActorInLockList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(388987, 2200250) };  // VR: tested
+			return func(this, a_actor);
+		}
+
+		/**
+		 * When the cell was detached (its ExtraDetachTime), 0 without one.
+		 */
+		[[nodiscard]] std::int32_t GetDetachTime()
+		{
+			using func_t = decltype(&TESObjectCELL::GetDetachTime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(551379, 2200239) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The key of the plugin group block the cell is in (by its grid place for an exterior).
+		 */
+		[[nodiscard]] std::uint32_t GetGroupBlockKey()
+		{
+			using func_t = decltype(&TESObjectCELL::GetGroupBlockKey);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1299873, 2200168) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The key of the plugin group sub-block the cell is in (by its grid place for an exterior).
+		 */
+		[[nodiscard]] std::uint32_t GetGroupSubBlockKey()
+		{
+			using func_t = decltype(&TESObjectCELL::GetGroupSubBlockKey);
+			static REL::Relocation<func_t> func{ REL::RelocationID(501879, 2200169) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the cell is a persistent cell (its form's persistent flag, formFlags bit 10).
+		 */
+		[[nodiscard]] bool GetPersistentCell() const
+		{
+			using func_t = decltype(&TESObjectCELL::GetPersistentCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1134779, 2200177) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Tears down the engine's static state: the island activation listener leaves the physics world and the
+		 * combined cell geometry database is freed. Static: no cell is involved.
+		 */
+		static void KillStatics()
+		{
+			using func_t = decltype(&TESObjectCELL::KillStatics);
+			static REL::Relocation<func_t> func{ REL::RelocationID(647083, 2200458) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Puts the cell's references that want 3D on the load queue, by their priority.
+		 */
+		void QueueReferences(bool a_unk)
+		{
+			using func_t = decltype(&TESObjectCELL::QueueReferences);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1465588, 2200293) };  // VR: checked
+			return func(this, a_unk);
+		}
+
+		/**
+		 * Adds back to the cell the references its combined objects stand for.
+		 */
+		void ReAddCombinedObjectRefs()
+		{
+			using func_t = decltype(&TESObjectCELL::ReAddCombinedObjectRefs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1214859, 2200246) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets or clears the cell's kHasTempData flag (cellFlags bit 4).
+		 */
+		void SetHasTempData(bool a_set)
+		{
+			using func_t = decltype(&TESObjectCELL::SetHasTempData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1103589, 2200380) };  // VR: checked
+			return func(this, a_set);
+		}
+
+		/**
+		 * Adds the cell's land collision to its physics world.
+		 */
+		void SetupCellHfCollision()
+		{
+			using func_t = decltype(&TESObjectCELL::SetupCellHfCollision);
+			static REL::Relocation<func_t> func{ REL::RelocationID(621611, 2200261) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSSpinLock                             grassCreateLock;  // 30
 		BSSpinLock                             grassTaskLock;    // 38
@@ -2190,6 +2485,26 @@ namespace RE
 			LoadedLandData*                     next;                       // 6570
 		};
 		static_assert(sizeof(LoadedLandData) == 0x6578);
+
+		/**
+		 * Attaches the land's 3D to its cell's: geometry, textures and visibility.
+		 */
+		void Attach3D(bool a_unk)
+		{
+			using func_t = decltype(&TESObjectLAND::Attach3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(40873, 2200047) };  // VR: checked
+			return func(this, a_unk);
+		}
+
+		/**
+		 * Sets up the blend of the land's textures with the world's distant terrain textures.
+		 */
+		void InitDistantTextureBlending()
+		{
+			using func_t = decltype(&TESObjectLAND::InitDistantTextureBlending);
+			static REL::Relocation<func_t> func{ REL::RelocationID(622331, 2200080) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		OBJ_LAND              data;            // 28
@@ -3593,6 +3908,27 @@ namespace RE
 			using func_t = decltype(&BGSLocation::FindLocationWithKeyword);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1342993, 2199627) };  // VR: tested
 			return func(this, a_keyword);
+		}
+
+		/**
+		 * Makes a_ref a special reference of the location with a_refType, as a created reference: in the location's
+		 * new special references, and the location and type in the reference's extra data.
+		 */
+		void AddNewSpecialRef(TESObjectREFR* a_ref, BGSLocationRefType* a_refType)
+		{
+			using func_t = decltype(&BGSLocation::AddNewSpecialRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1454942, 2199648) };  // VR: checked
+			return func(this, a_ref, a_refType);
+		}
+
+		/**
+		 * Marks the location cleared or not; clearing it sends the story manager's clear location event.
+		 */
+		void SetLocationCleared(bool a_cleared)
+		{
+			using func_t = decltype(&BGSLocation::SetLocationCleared);
+			static REL::Relocation<func_t> func{ REL::RelocationID(106472, 2199628) };  // VR: checked
+			return func(this, a_cleared);
 		}
 
 		// members
