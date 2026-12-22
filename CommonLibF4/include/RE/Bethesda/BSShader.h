@@ -293,4 +293,137 @@ namespace RE
 #else
 	static_assert(sizeof(BSDFLightShader) == 0x140);
 #endif
+
+	/**
+	 * A BSShader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSBloodSplatterShader :
+		public BSShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSBloodSplatterShader };
+		static constexpr auto VTABLE{ VTABLE::BSBloodSplatterShader };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+#else
+		std::uint8_t unk118[0x8];  // 118
+#endif
+	};
+	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSBloodSplatterShader) == 0x118);
+#else
+	static_assert(sizeof(BSBloodSplatterShader) == 0x120);
+#endif
+
+	/**
+	 * A BSShader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSDFCompositeShader :
+		public BSShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDFCompositeShader };
+		static constexpr auto VTABLE{ VTABLE::BSDFCompositeShader };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk118[0x8];  // VR 118
+#else
+		std::uint8_t unk118[0x10];  // 118
+#endif
+	};
+	// 0x128 on 1.10.163, 0x1A0 on 1.10.984 and later: BSShader is larger there
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSDFCompositeShader) == 0x120);
+#else
+	static_assert(sizeof(BSDFCompositeShader) == 0x128);
+#endif
+
+	/**
+	 * A BSShader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSDFPrePassShader :
+		public BSShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDFPrePassShader };
+		static constexpr auto VTABLE{ VTABLE::BSDFPrePassShader };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+#else
+		std::uint8_t unk118[0x8];  // 118
+#endif
+	};
+	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSDFPrePassShader) == 0x118);
+#else
+	static_assert(sizeof(BSDFPrePassShader) == 0x120);
+#endif
+
+	/**
+	 * A BSShader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSDistantTreeShader :
+		public BSShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDistantTreeShader };
+		static constexpr auto VTABLE{ VTABLE::BSDistantTreeShader };
+
+		// members
+		std::uint8_t unk118[0x8];  // 118
+	};
+	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
+	static_assert(sizeof(BSDistantTreeShader) == 0x120);
+
+	/**
+	 * A BSShader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSFaceCustomizationShader :
+		public BSShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSFaceCustomizationShader };
+		static constexpr auto VTABLE{ VTABLE::BSFaceCustomizationShader };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk118[0x8];  // VR 118
+#else
+		std::uint8_t unk118[0x10];  // 118
+#endif
+	};
+	// 0x128 on 1.10.163, 0x1A0 on 1.10.984 and later: BSShader is larger there
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSFaceCustomizationShader) == 0x120);
+#else
+	static_assert(sizeof(BSFaceCustomizationShader) == 0x128);
+#endif
+
+	/**
+	 * A BSShader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSParticleShader :
+		public BSShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSParticleShader };
+		static constexpr auto VTABLE{ VTABLE::BSParticleShader };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+#else
+		std::uint8_t unk118[0x8];  // 118
+#endif
+	};
+	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSParticleShader) == 0x118);
+#else
+	static_assert(sizeof(BSParticleShader) == 0x120);
+#endif
 }

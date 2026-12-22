@@ -311,4 +311,274 @@ namespace RE
 		float previousDynamicHeightRatio;  // BC
 	};
 	static_assert(sizeof(ImageSpaceEffectTemporalAA) == 0xC0);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectBlurCS :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectBlurCS };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectBlurCS };
+
+		// add
+		virtual void Unk_0C();  // 0C
+		virtual void Unk_0D();  // 0D
+		virtual void Unk_0E();  // 0E
+		virtual void Unk_0F();  // 0F
+		virtual void Unk_10();  // 10
+
+		// members
+		std::uint8_t unkB0[0x10];  // B0
+	};
+	static_assert(sizeof(ImageSpaceEffectBlurCS) == 0xC0);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectBlur :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectBlur };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectBlur };
+
+		// add
+		virtual void Unk_0C();  // 0C
+		virtual void Unk_0D();  // 0D
+		virtual void Unk_0E();  // 0E
+		virtual void Unk_0F();  // 0F
+
+		// members
+		std::uint8_t unkB0[0x8];  // B0
+	};
+	static_assert(sizeof(ImageSpaceEffectBlur) == 0xB8);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. It adds no fields to ImageSpaceEffect.
+	 */
+	class __declspec(novtable) ImageSpaceEffectAmbientOcclusion :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectAmbientOcclusion };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectAmbientOcclusion };
+	};
+	static_assert(sizeof(ImageSpaceEffectAmbientOcclusion) == 0xB0);
+
+	/**
+	 * A ImageSpaceEffectOption of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectDepthOfFieldSplitScreen :
+		public ImageSpaceEffectOption  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectDepthOfFieldSplitScreen };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectDepthOfFieldSplitScreen };
+
+		// members
+		std::uint8_t unkC8[0xF0];  // C8
+	};
+	static_assert(sizeof(ImageSpaceEffectDepthOfFieldSplitScreen) == 0x1B8);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. It adds no fields to ImageSpaceEffect.
+	 */
+	class __declspec(novtable) ImageSpaceEffectFullScreenColor :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectFullScreenColor };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectFullScreenColor };
+	};
+	static_assert(sizeof(ImageSpaceEffectFullScreenColor) == 0xB0);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. It adds no fields to ImageSpaceEffect.
+	 */
+	class __declspec(novtable) ImageSpaceEffectHDRCS :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectHDRCS };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectHDRCS };
+	};
+	static_assert(sizeof(ImageSpaceEffectHDRCS) == 0xB0);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectHUDGlass :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectHUDGlass };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectHUDGlass };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unkB0[0x228];  // VR B0
+#else
+		std::uint8_t unkB0[0x68];  // B0
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(ImageSpaceEffectHUDGlass) == 0x2D8);
+#else
+	static_assert(sizeof(ImageSpaceEffectHUDGlass) == 0x118);
+#endif
+
+	/**
+	 * A ImageSpaceEffect of the engine's. It adds no fields to ImageSpaceEffect.
+	 */
+	class __declspec(novtable) ImageSpaceEffectMap :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectMap };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectMap };
+	};
+	static_assert(sizeof(ImageSpaceEffectMap) == 0xB0);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectNoise :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectNoise };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectNoise };
+
+		// members
+		std::uint8_t unkB0[0x2C8];  // B0
+	};
+	static_assert(sizeof(ImageSpaceEffectNoise) == 0x378);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectRefraction :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectRefraction };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectRefraction };
+
+		// members
+		std::uint8_t unkB0[0x28];  // B0
+	};
+	static_assert(sizeof(ImageSpaceEffectRefraction) == 0xD8);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectScalableAmbientObscurance :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectScalableAmbientObscurance };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectScalableAmbientObscurance };
+
+		// members
+		std::uint8_t unkB0[0x8];  // B0
+	};
+	static_assert(sizeof(ImageSpaceEffectScalableAmbientObscurance) == 0xB8);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectScalableAmbientObscuranceCS :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectScalableAmbientObscuranceCS };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectScalableAmbientObscuranceCS };
+
+		// members
+		std::uint8_t unkB0[0x78];  // B0
+	};
+	static_assert(sizeof(ImageSpaceEffectScalableAmbientObscuranceCS) == 0x128);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. It adds no fields to ImageSpaceEffect.
+	 */
+	class __declspec(novtable) ImageSpaceEffectSunbeams :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectSunbeams };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectSunbeams };
+	};
+	static_assert(sizeof(ImageSpaceEffectSunbeams) == 0xB0);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. It adds no fields to ImageSpaceEffect.
+	 */
+	class __declspec(novtable) ImageSpaceEffectUpsampleDynamicResolution :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectUpsampleDynamicResolution };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectUpsampleDynamicResolution };
+	};
+	static_assert(sizeof(ImageSpaceEffectUpsampleDynamicResolution) == 0xB0);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. It adds no fields to ImageSpaceEffect.
+	 */
+	class __declspec(novtable) ImageSpaceEffectVLS :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectVLS };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectVLS };
+	};
+	static_assert(sizeof(ImageSpaceEffectVLS) == 0xB0);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectVLSLight :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectVLSLight };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectVLSLight };
+
+		// members
+		std::uint8_t unkB0[0x140];  // B0
+	};
+	static_assert(sizeof(ImageSpaceEffectVLSLight) == 0x1F0);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectVatsTarget :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectVatsTarget };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectVatsTarget };
+
+		// members
+		std::uint8_t unkB0[0x10];  // B0
+	};
+	static_assert(sizeof(ImageSpaceEffectVatsTarget) == 0xC0);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectWaterDisplacement :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectWaterDisplacement };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectWaterDisplacement };
+
+		// members
+		std::uint8_t unkB0[0x20];  // B0
+	};
+	static_assert(sizeof(ImageSpaceEffectWaterDisplacement) == 0xD0);
 }
