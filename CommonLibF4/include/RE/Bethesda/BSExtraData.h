@@ -3,13 +3,16 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTList.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/FormComponents.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
@@ -253,8 +256,15 @@ namespace RE
 		kTotal
 	};
 
+	class Actor;
 	class BGSAttachParentArray;
+	class BGSAwakeSoundData;
+	class BGSDecalGroup;
+	class BGSEncounterZone;
 	class BGSLocation;
+	class BGSLocationRefType;
+	class Crime;
+	class TESObjectREFR;
 	class BGSMaterialSwap;
 	class BGSMessage;
 	class BGSRefAlias;
@@ -949,8 +959,20 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraKeywords };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kKeywords };
 
-		BSTArray<RE::BGSKeyword*> keywordArray_maybe;  // 18
-		BSReadWriteLock           extraRWLock;         // 28
+		// A keyword the reference has or lacks whatever its base says. ExtraDataList::AddKeywordOverride adds one.
+		struct KeywordOverride
+		{
+		public:
+			// members
+			BGSKeyword* keyword;  // 00
+			bool        removed;  // 08 - true when the reference lacks it
+		};
+		static_assert(sizeof(KeywordOverride) == 0x10);
+
+		// members
+		// RENAMED, RETYPED: was BSTArray<BGSKeyword*> keywordArray_maybe; the engine keeps pairs, sorted by the keyword's form ID.
+		BSTArray<KeywordOverride> keywordOverrides;  // 18
+		BSReadWriteLock           extraRWLock;       // 30
 	};
 	static_assert(sizeof(ExtraKeywords) == 0x38);
 
@@ -1144,8 +1166,9 @@ namespace RE
 		ObjectRefHandle frame;  // 18 - the power armor frame the actor wears, its reference disabled meanwhile
 		std::int32_t    unk1C;  // 1C - -1 as constructed
 		void*           unk20;  // 20
-		bool            unk28;  // 28
-		bool            unk29;  // 29 - true as constructed
+		// RENAMED, RETYPED: was bool unk28; ExtraDataList::GetPowerArmorState and SetPowerArmorState read and write it.
+		std::int8_t state;  // 28
+		bool        unk29;  // 29 - true as constructed
 	};
 	static_assert(sizeof(ExtraPowerArmor) == 0x30);
 
@@ -1296,6 +1319,375 @@ namespace RE
 	};
 	static_assert(sizeof(ExtraRadioRepeater) == 0x28);
 
+	// The constructor's type byte, the allocation's size and the fields below were read on all four runtimes (the constructors,
+	// ExtraDataList's setters that allocate each one, and the getters that read them): VR and 1.10.163 alike, 1.10.984 and
+	// 1.11.x alike. A field without a getter that proves its meaning is unkNN.
+
+	class __declspec(novtable) ExtraAction :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraAction };
+		static constexpr auto VTABLE{ VTABLE::ExtraAction };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAction };
+
+		// members
+		std::uint8_t actionFlags;  // 18 - what ExtraDataList::GetAction tests; 1 as constructed without an argument
+		void*        unk20;        // 20
+	};
+	static_assert(sizeof(ExtraAction) == 0x28);
+
+	// The ash pile a disintegrated actor left.
+	class __declspec(novtable) ExtraAshPileRef :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraAshPileRef };
+		static constexpr auto VTABLE{ VTABLE::ExtraAshPileRef };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAshpileRef };
+
+		// members
+		ObjectRefHandle ashPileRef;  // 18
+	};
+	static_assert(sizeof(ExtraAshPileRef) == 0x20);
+
+	// The reference this one is attached to.
+	class __declspec(novtable) ExtraAttachRef :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraAttachRef };
+		static constexpr auto VTABLE{ VTABLE::ExtraAttachRef };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAttachRef };
+
+		// members
+		ObjectRefHandle attachRef;  // 18
+	};
+	static_assert(sizeof(ExtraAttachRef) == 0x20);
+
+	// The references attached to this one, and the transform of the node they attach to.
+	class __declspec(novtable) ExtraAttachRefChildren :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraAttachRefChildren };
+		static constexpr auto VTABLE{ VTABLE::ExtraAttachRefChildren };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAttachRefChildren };
+
+		// members
+		std::uint64_t unk18;             // 18
+		NiTransform   initialTransform;  // 20 - its scale is -1 as constructed, until SetAttachNodeInitialTransform
+		std::uint64_t unk60;             // 60 - what ExtraDataList::GetAttachRefChildren returns the address of
+		std::uint64_t unk68;             // 68
+	};
+	static_assert(offsetof(ExtraAttachRefChildren, initialTransform) == 0x20);
+	static_assert(sizeof(ExtraAttachRefChildren) == 0x70);
+
+	// A mark the engine puts on a reference it found in a bad place; no data.
+	class __declspec(novtable) ExtraBadPosition :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraBadPosition };
+		static constexpr auto VTABLE{ VTABLE::ExtraBadPosition };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kBadPosition };
+	};
+	static_assert(sizeof(ExtraBadPosition) == 0x18);
+
+	// The count of a stack in an inventory or of a dropped reference. ExtraDataList::SetCount sets it, and removes it for 1.
+	class __declspec(novtable) ExtraCount :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCount };
+		static constexpr auto VTABLE{ VTABLE::ExtraCount };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCount };
+
+		// members
+		std::int16_t count;  // 18
+	};
+	static_assert(sizeof(ExtraCount) == 0x20);
+
+	// The sound a creature makes while it is awake: BGSAwakeSoundData's fields, which ExtraDataList::GetCreatureAwakeSound
+	// copies out.
+	class __declspec(novtable) ExtraCreatureAwakeSound :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCreatureAwakeSound };
+		static constexpr auto VTABLE{ VTABLE::ExtraCreatureAwakeSound };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCreatureAwakeSound };
+
+		// members
+		BSSoundHandle sound;        // 18
+		std::uint32_t soundFormID;  // 20
+		float         volume;       // 24
+		std::uint32_t state;        // 28 - BGSAwakeSoundData::State
+	};
+	static_assert(sizeof(ExtraCreatureAwakeSound) == 0x30);
+
+	// The decal group of a reference. The extra owns it: setting another frees this one.
+	class __declspec(novtable) ExtraDecalGroup :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraDecalGroup };
+		static constexpr auto VTABLE{ VTABLE::ExtraDecalGroup };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kDecalGroup };
+
+		// members
+		BGSDecalGroup* decalGroup;  // 18
+	};
+	static_assert(sizeof(ExtraDecalGroup) == 0x20);
+
+	class __declspec(novtable) ExtraDetachTime :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraDetachTime };
+		static constexpr auto VTABLE{ VTABLE::ExtraDetachTime };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellDetachTime };
+
+		// members
+		std::int32_t detachTime;  // 18
+	};
+	static_assert(sizeof(ExtraDetachTime) == 0x20);
+
+	// The references an actor dropped.
+	class __declspec(novtable) ExtraDroppedItemList :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraDroppedItemList };
+		static constexpr auto VTABLE{ VTABLE::ExtraDroppedItemList };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kDroppedItemList };
+
+		// members
+		BSSimpleList<ObjectRefHandle> droppedItems;  // 18
+	};
+	static_assert(sizeof(ExtraDroppedItemList) == 0x28);
+
+	class __declspec(novtable) ExtraEncounterZone :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraEncounterZone };
+		static constexpr auto VTABLE{ VTABLE::ExtraEncounterZone };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEncounterZone };
+
+		// members
+		BGSEncounterZone* encounterZone;  // 18
+	};
+	static_assert(sizeof(ExtraEncounterZone) == 0x20);
+
+	// The actors following this one, by handle.
+	class __declspec(novtable) ExtraFollower :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraFollower };
+		static constexpr auto VTABLE{ VTABLE::ExtraFollower };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFollower };
+
+		struct FollowerData
+		{
+		public:
+			// members
+			ActorHandle actor;  // 0
+			float       unk4;   // 4 - ExtraDataList::AddFollower's float
+		};
+		static_assert(sizeof(FollowerData) == 0x8);
+
+		// members
+		BSTArray<FollowerData> followers;  // 18
+	};
+	static_assert(sizeof(ExtraFollower) == 0x30);
+
+	// The head-tracking target of an actor.
+	class __declspec(novtable) ExtraHeadingTarget :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraHeadingTarget };
+		static constexpr auto VTABLE{ VTABLE::ExtraHeadingTarget };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kHeadTrackTarget };
+
+		// members
+		ObjectRefHandle target;  // 18
+	};
+	static_assert(sizeof(ExtraHeadingTarget) == 0x20);
+
+	// The actor that dropped this reference.
+	class __declspec(novtable) ExtraItemDropper :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraItemDropper };
+		static constexpr auto VTABLE{ VTABLE::ExtraItemDropper };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kItemDropper };
+
+		// members
+		ObjectRefHandle dropper;  // 18
+	};
+	static_assert(sizeof(ExtraItemDropper) == 0x20);
+
+	class __declspec(novtable) ExtraLevCreaModifier :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraLevCreaModifier };
+		static constexpr auto VTABLE{ VTABLE::ExtraLevCreaModifier };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLevCreaMod };
+
+		// members
+		std::int32_t modifier;  // 18
+	};
+	static_assert(sizeof(ExtraLevCreaModifier) == 0x20);
+
+	class __declspec(novtable) ExtraModRank :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraModRank };
+		static constexpr auto VTABLE{ VTABLE::ExtraModRank };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kModRank };
+
+		// members
+		std::int32_t rank;  // 18
+	};
+	static_assert(sizeof(ExtraModRank) == 0x20);
+
+	class __declspec(novtable) ExtraMultiBoundRef :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraMultiBoundRef };
+		static constexpr auto VTABLE{ VTABLE::ExtraMultiBoundRef };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kMultiboundRef };
+
+		// members
+		TESObjectREFR* multiBoundRef;  // 18
+	};
+	static_assert(sizeof(ExtraMultiBoundRef) == 0x20);
+
+	class __declspec(novtable) ExtraObjectHealth :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraObjectHealth };
+		static constexpr auto VTABLE{ VTABLE::ExtraObjectHealth };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kObjectHealth };
+
+		// members
+		float health;  // 18
+	};
+	static_assert(sizeof(ExtraObjectHealth) == 0x20);
+
+	// Who owns a reference or an item: a form (an NPC or a faction), or an actor reference by form ID.
+	class __declspec(novtable) ExtraOwnership :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraOwnership };
+		static constexpr auto VTABLE{ VTABLE::ExtraOwnership };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kOwnership };
+
+		// members
+		TESForm*  owner;       // 18 - ExtraDataList::GetOwner's answer when ownerRefID names no actor
+		TESFormID ownerRefID;  // 20 - an actor reference's form ID, 0 for none
+		bool      noCrime;     // 24 - taking it is no crime (ExtraDataList::GetOwnedNoCrime)
+	};
+	static_assert(sizeof(ExtraOwnership) == 0x28);
+
+	// The package an actor runs, kept on its reference.
+	class __declspec(novtable) ExtraPackage :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPackage };
+		static constexpr auto VTABLE{ VTABLE::ExtraPackage };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPackage };
+
+		// members
+		TESPackage*     package;  // 18
+		std::int32_t    index;    // 20 - -1 as constructed
+		ObjectRefHandle target;   // 24
+		bool            unk28;    // 28
+		bool            unk29;    // 29
+		bool            unk2A;    // 2A
+	};
+	static_assert(sizeof(ExtraPackage) == 0x30);
+
+	class __declspec(novtable) ExtraPersistentCell :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPersistentCell };
+		static constexpr auto VTABLE{ VTABLE::ExtraPersistentCell };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPersistentCell };
+
+		// members
+		TESObjectCELL* persistentCell;  // 18
+	};
+	static_assert(sizeof(ExtraPersistentCell) == 0x20);
+
+	// The player's crimes against a reference: a list the extra allocates with one empty node.
+	class __declspec(novtable) ExtraPlayerCrimeList :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPlayerCrimeList };
+		static constexpr auto VTABLE{ VTABLE::ExtraPlayerCrimeList };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPlayerCrimeList };
+
+		// members
+		BSSimpleList<Crime*>* crimes;  // 18
+	};
+	static_assert(sizeof(ExtraPlayerCrimeList) == 0x20);
+
+	// The sound a reference plays (a radio, a loop).
+	class __declspec(novtable) ExtraSound :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraSound };
+		static constexpr auto VTABLE{ VTABLE::ExtraSound };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSound };
+
+		// members
+		BSSoundHandle sound;  // 18
+	};
+	static_assert(sizeof(ExtraSound) == 0x20);
+
+	// Where a reference started: its constructor copies the reference's position, angle and location.
+	class __declspec(novtable) ExtraStartingPosition :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraStartingPosition };
+		static constexpr auto VTABLE{ VTABLE::ExtraStartingPosition };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kStartingPosition };
+
+		// members
+		NiPoint3     position;  // 18 - the reference's data.location
+		NiPoint3     angle;     // 24 - its data.angle
+		BGSLocation* location;  // 30 - its GetCurrentLocation()
+	};
+	static_assert(sizeof(ExtraStartingPosition) == 0x38);
+
+	class __declspec(novtable) ExtraTimeLeft :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraTimeLeft };
+		static constexpr auto VTABLE{ VTABLE::ExtraTimeLeft };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kTimeLeft };
+
+		// members
+		float timeLeft;  // 18
+	};
+	static_assert(sizeof(ExtraTimeLeft) == 0x20);
+
 	class BaseExtraList
 	{
 	public:
@@ -1357,9 +1749,11 @@ namespace RE
 							_head = iter->next;
 						}
 
-						if (!_tail || *_tail == iter) {
+						// the last one: the tail goes back to the link before it, as the engine's unlink does
+						if (!_tail || _tail == std::addressof(iter->next)) {
 							_tail = std::addressof(prev ? prev->next : _head);
 						}
+						iter->next = nullptr;
 
 						MarkType(a_type, false);
 						return std::unique_ptr<BSExtraData>{ iter };
@@ -1693,6 +2087,404 @@ namespace RE
 			using func_t = decltype(&ExtraDataList::SetCurrentCharge);
 			static REL::Relocation<func_t> func{ REL::RelocationID(648722, 2190127) };  // VR: tested
 			return func(this, a_charge);
+		}
+
+		// The engine's ExtraDataList functions below find their extra through GetByType, which holds the read lock only for
+		// the lookup, and read or write it after; adding or removing one takes the write lock. Those that say so hold the
+		// write lock for the whole call.
+
+		// Adds ExtraBadPosition, a mark without data, if it isn't there.
+		void AddBadPositionExtra()
+		{
+			using func_t = decltype(&ExtraDataList::AddBadPositionExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(539201, 2190344) };  // VR: tested
+			return func(this);
+		}
+
+		// Adds an actor to ExtraFollower's list with the float, adding the extra; the player's handle does nothing. Holds the write
+		// lock.
+		void AddFollower(const ActorHandle& a_follower, float a_unk)
+		{
+			using func_t = decltype(&ExtraDataList::AddFollower);
+			static REL::Relocation<func_t> func{ REL::RelocationID(384117, 2190158) };  // VR: tested
+			return func(this, a_follower, a_unk);
+		}
+
+		// Makes the reference have (a_has) or lack the keyword, whatever its base says, in ExtraKeywords. Holds the write lock.
+		void AddKeywordOverride(BGSKeyword& a_keyword, bool a_has)
+		{
+			using func_t = decltype(&ExtraDataList::AddKeywordOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(153571, 2190174) };  // VR: tested
+			return func(this, a_keyword, a_has);
+		}
+
+		// Adds a location ref type to ExtraLocationRefType, adding the extra; null does nothing.
+		void AddLocationRefType(BGSLocationRefType* a_type)
+		{
+			using func_t = decltype(&ExtraDataList::AddLocationRefType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1351900, 2190294) };  // VR: tested
+			return func(this, a_type);
+		}
+
+		// Appends a link to a_ref (by form ID) to ExtraPowerLinks, adding the extra.
+		void AddPowerLink(TESObjectREFR& a_ref, std::uint32_t a_linkType)
+		{
+			using func_t = decltype(&ExtraDataList::AddPowerLink);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1345883, 2190312) };  // VR: tested
+			return func(this, a_ref, a_linkType);
+		}
+
+		// Adds a crime to ExtraPlayerCrimeList, adding the extra; a crime already listed is not added again. The float is not read. Only the pointer is kept: nothing here or in the extra's destructor reads the crime.
+		void AddToPlayerCrimeList(Crime* a_crime, float a_unused)
+		{
+			using func_t = decltype(&ExtraDataList::AddToPlayerCrimeList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(801672, 2190145) };  // VR: tested
+			return func(this, a_crime, a_unused);
+		}
+
+		// Whether ExtraAction's flags have any of a_actionFlags; without one the flags are 1.
+		[[nodiscard]] bool GetAction(std::uint32_t a_actionFlags)
+		{
+			using func_t = decltype(&ExtraDataList::GetAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(935256, 2190510) };  // VR: tested
+			return func(this, a_actionFlags);
+		}
+
+		// The ash pile a disintegrated actor left (ExtraAshPileRef), an empty handle without one.
+		[[nodiscard]] ObjectRefHandle GetAshPileRef()
+		{
+			using func_t = decltype(&ExtraDataList::GetAshPileRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1376367, 2190301) };  // VR: tested
+			return func(this);
+		}
+
+		// The reference this one is attached to (ExtraAttachRef); null without one.
+		void GetAttachRef(NiPointer<TESObjectREFR>& a_ref)
+		{
+			using func_t = decltype(&ExtraDataList::GetAttachRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(335466, 2190273) };  // VR: tested
+			return func(this, a_ref);
+		}
+
+		// Reads ExtraBendableSplineParams into the non-null pointers, defaults without one; true when there is one.
+		[[nodiscard]] bool GetBendableSplineInfo(float* a_thickness, float* a_slack, NiPoint3* a_halfExtents = nullptr, bool* a_detachedEnd = nullptr)
+		{
+			using func_t = decltype(&ExtraDataList::GetBendableSplineInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(376013, 2190622) };  // VR: tested
+			return func(this, a_thickness, a_slack, a_halfExtents, a_detachedEnd);
+		}
+
+		// The container this item reference came from (ExtraReferenceHandles), an empty handle without one.
+		[[nodiscard]] ObjectRefHandle GetContainerReferenceHandle()
+		{
+			using func_t = decltype(&ExtraDataList::GetContainerReferenceHandle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(859728, 2190241) };  // VR: tested
+			return func(this);
+		}
+
+		// Copies ExtraCreatureAwakeSound's data; false, a_data untouched, without one.
+		[[nodiscard]] bool GetCreatureAwakeSound(BGSAwakeSoundData& a_data)
+		{
+			using func_t = decltype(&ExtraDataList::GetCreatureAwakeSound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(262009, 2190235) };  // VR: tested
+			return func(this, a_data);
+		}
+
+		// ExtraDetachTime's time, 0 without one.
+		[[nodiscard]] std::int32_t GetDetachTime()
+		{
+			using func_t = decltype(&ExtraDataList::GetDetachTime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1005064, 2190340) };  // VR: tested
+			return func(this);
+		}
+
+		// The references an actor dropped (ExtraDroppedItemList), null without one.
+		[[nodiscard]] BSSimpleList<ObjectRefHandle>* GetDroppedItemList()
+		{
+			using func_t = decltype(&ExtraDataList::GetDroppedItemList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(943902, 2190282) };  // VR: checked
+			return func(this);
+		}
+
+		// The actor that dropped this reference (ExtraItemDropper), an empty handle without one. The game records none when
+		// the player drops it (TESObjectREFR::SetDroppedItemData skips the player).
+		[[nodiscard]] ObjectRefHandle GetItemDropper()
+		{
+			using func_t = decltype(&ExtraDataList::GetItemDropper);
+			static REL::Relocation<func_t> func{ REL::RelocationID(785167, 2190280) };  // VR: tested
+			return func(this);
+		}
+
+		// Copies ExtraLight's light; false, a_light untouched, without one.
+		[[nodiscard]] bool GetLight(REFR_LIGHT& a_light)
+		{
+			using func_t = decltype(&ExtraDataList::GetLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(783539, 2190206) };  // VR: tested
+			return func(this, a_light);
+		}
+
+		// ExtraModRank's rank, -1 without one.
+		[[nodiscard]] std::int32_t GetModRank()
+		{
+			using func_t = decltype(&ExtraDataList::GetModRank);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1431179, 2190169) };  // VR: tested
+			return func(this);
+		}
+
+		// ExtraMultiBoundRef's reference, null without one.
+		[[nodiscard]] TESObjectREFR* GetMultiBoundRef()
+		{
+			using func_t = decltype(&ExtraDataList::GetMultiBoundRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1106154, 2190364) };  // VR: tested
+			return func(this);
+		}
+
+		// ExtraObjectHealth's health, -1 without one.
+		[[nodiscard]] float GetObjectHealth()
+		{
+			using func_t = decltype(&ExtraDataList::GetObjectHealth);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1025343, 2190518) };  // VR: tested
+			return func(this);
+		}
+
+		// The reference this one was made from (ExtraReferenceHandles), an empty handle without one.
+		[[nodiscard]] ObjectRefHandle GetOriginalReferenceHandle()
+		{
+			using func_t = decltype(&ExtraDataList::GetOriginalReferenceHandle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(687344, 2190240) };  // VR: tested
+			return func(this);
+		}
+
+		// Whether ExtraOwnership marks taking it as no crime; false without one.
+		[[nodiscard]] bool GetOwnedNoCrime()
+		{
+			using func_t = decltype(&ExtraDataList::GetOwnedNoCrime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1101391, 2190217) };  // VR: tested
+			return func(this);
+		}
+
+		// The owner: an owning actor reference's owner, else ExtraOwnership's form; null without one.
+		[[nodiscard]] TESForm* GetOwner()
+		{
+			using func_t = decltype(&ExtraDataList::GetOwner);
+			static REL::Relocation<func_t> func{ REL::RelocationID(942243, 2190213) };  // VR: tested
+			return func(this);
+		}
+
+		// The actor reference that owns it (ExtraOwnership's ownerRefID), null when the owner is a form or none.
+		[[nodiscard]] Actor* GetOwnerAsRef()
+		{
+			using func_t = decltype(&ExtraDataList::GetOwnerAsRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1194634, 2190215) };  // VR: tested
+			return func(this);
+		}
+
+		// ExtraPackage's package, null without one.
+		[[nodiscard]] TESPackage* GetPackageExtra()
+		{
+			using func_t = decltype(&ExtraDataList::GetPackageExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1032396, 2190242) };  // VR: tested
+			return func(this);
+		}
+
+		// ExtraPackage's target, an empty handle without one.
+		[[nodiscard]] ObjectRefHandle GetPackageExtraTarget()
+		{
+			using func_t = decltype(&ExtraDataList::GetPackageExtraTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1284782, 2190247) };  // VR: tested
+			return func(this);
+		}
+
+		// ExtraPersistentCell's cell, null without one.
+		[[nodiscard]] TESObjectCELL* GetPersistentCell()
+		{
+			using func_t = decltype(&ExtraDataList::GetPersistentCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(925437, 2190250) };  // VR: tested
+			return func(this);
+		}
+
+		// The player's crimes against this reference (ExtraPlayerCrimeList), null without one.
+		[[nodiscard]] BSSimpleList<Crime*>* GetPlayerCrimeList()
+		{
+			using func_t = decltype(&ExtraDataList::GetPlayerCrimeList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1457598, 2190248) };  // VR: tested
+			return func(this);
+		}
+
+		// ExtraPowerArmor's state byte at +28, 7 without one.
+		[[nodiscard]] std::int8_t GetPowerArmorState()
+		{
+			using func_t = decltype(&ExtraDataList::GetPowerArmorState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1297723, 2190605) };  // VR: tested
+			return func(this);
+		}
+
+		// ExtraFavorite's slot in the favorites menu: -1 for none, -2 when the item isn't a favorite.
+		[[nodiscard]] std::int8_t GetQuickkeyIndex()
+		{
+			using func_t = decltype(&ExtraDataList::GetQuickkeyIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(520381, 2190190) };  // VR: tested
+			return func(this);
+		}
+
+		// Gives ExtraSound's handle; false and an invalid handle without one.
+		[[nodiscard]] bool GetSound(BSSoundHandle& a_sound)
+		{
+			using func_t = decltype(&ExtraDataList::GetSound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1232892, 2190234) };  // VR: tested
+			return func(this, a_sound);
+		}
+
+		// ExtraTeleport's data, null without one.
+		[[nodiscard]] DoorTeleportData* GetTeleport()
+		{
+			using func_t = decltype(&ExtraDataList::GetTeleport);
+			static REL::Relocation<func_t> func{ REL::RelocationID(423918, 2190209) };  // VR: tested
+			return func(this);
+		}
+
+		// ExtraTresPassPackage's package, null without one.
+		[[nodiscard]] TrespassPackage* GetTrespassPackage()
+		{
+			using func_t = decltype(&ExtraDataList::GetTrespassPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(234662, 2190245) };  // VR: tested
+			return func(this);
+		}
+
+		// Whether ExtraOwnership names an owner reference (ownerRefID not 0).
+		[[nodiscard]] bool HasOwnerRef()
+		{
+			using func_t = decltype(&ExtraDataList::HasOwnerRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367010, 2190216) };  // VR: tested
+			return func(this);
+		}
+
+		// Whether a quest alias holds the item: through the original reference's aliases first, then its own.
+		[[nodiscard]] bool HasQuestObjectAlias()
+		{
+			using func_t = decltype(&ExtraDataList::HasQuestObjectAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1265713, 2190568) };  // VR: tested
+			return func(this);
+		}
+
+		// Takes an actor off ExtraFollower's list; the extra stays. Holds the write lock.
+		void RemoveFollower(const ActorHandle& a_follower)
+		{
+			using func_t = decltype(&ExtraDataList::RemoveFollower);
+			static REL::Relocation<func_t> func{ REL::RelocationID(515654, 2190163) };  // VR: tested
+			return func(this, a_follower);
+		}
+
+		// Drops the keyword's override from ExtraKeywords, and the extra when it is left empty. Holds the write lock.
+		void RemoveKeywordOverride(BGSKeyword& a_keyword)
+		{
+			using func_t = decltype(&ExtraDataList::RemoveKeywordOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(139574, 2190175) };  // VR: tested
+			return func(this, a_keyword);
+		}
+
+		// Sets ExtraAttachRefChildren's initial transform, adding the extra.
+		void SetAttachNodeInitialTransform(const NiTransform& a_transform)
+		{
+			using func_t = decltype(&ExtraDataList::SetAttachNodeInitialTransform);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1531135, 2190277) };  // VR: tested
+			return func(this, a_transform);
+		}
+
+		// Copies a_data into ExtraCreatureAwakeSound, adding it; null, or data with no sound, the default volume and state 0, removes it.
+		void SetCreatureAwakeSound(const BGSAwakeSoundData* a_data)
+		{
+			using func_t = decltype(&ExtraDataList::SetCreatureAwakeSound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1032172, 2190132) };  // VR: tested
+			return func(this, a_data);
+		}
+
+		// Sets ExtraDecalGroup, adding it; null removes it. The extra owns the group: it frees the one it replaces, so give it one from the game's heap.
+		void SetDecalGroup(BGSDecalGroup* a_group)
+		{
+			using func_t = decltype(&ExtraDataList::SetDecalGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1020290, 2190292) };  // VR: tested
+			return func(this, a_group);
+		}
+
+		// Sets ExtraEncounterZone, adding it; null removes it. Holds the write lock.
+		void SetEncounterZone(BGSEncounterZone* a_zone)
+		{
+			using func_t = decltype(&ExtraDataList::SetEncounterZone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1254509, 2190357) };  // VR: tested
+			return func(this, a_zone);
+		}
+
+		// Sets ExtraHeadingTarget to a_target, adding it; a handle that names no reference removes it.
+		void SetHeadTrackTargetExtra(const ObjectRefHandle& a_target)
+		{
+			using func_t = decltype(&ExtraDataList::SetHeadTrackTargetExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1370082, 2190197) };  // VR: tested
+			return func(this, a_target);
+		}
+
+		// Sets ExtraLevCreaModifier, adding it; 4 removes it.
+		void SetLevCreaModifier(std::int32_t a_modifier)
+		{
+			using func_t = decltype(&ExtraDataList::SetLevCreaModifier);
+			static REL::Relocation<func_t> func{ REL::RelocationID(780729, 2190333) };  // VR: tested
+			return func(this, a_modifier);
+		}
+
+		// Sets ExtraLocation's location, adding the extra; null removes it.
+		void SetLocation(BGSLocation* a_location)
+		{
+			using func_t = decltype(&ExtraDataList::SetLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(3318, 2190359) };  // VR: tested
+			return func(this, a_location);
+		}
+
+		// Sets ExtraModRank, adding it; -1 removes it.
+		void SetModRank(std::int32_t a_rank)
+		{
+			using func_t = decltype(&ExtraDataList::SetModRank);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1165459, 2190170) };  // VR: tested
+			return func(this, a_rank);
+		}
+
+		// Sets ExtraPowerArmor's state byte at +28; does nothing without one.
+		void SetPowerArmorState(std::int8_t a_state)
+		{
+			using func_t = decltype(&ExtraDataList::SetPowerArmorState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1031639, 2190606) };  // VR: tested
+			return func(this, a_state);
+		}
+
+		// Fills ExtraRagDollData from a_ref's ragdoll, adding the extra; null removes it.
+		void SetRagDollData(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&ExtraDataList::SetRagDollData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(121210, 2190149) };  // VR: tested
+			return func(this, a_ref);
+		}
+
+		// Sets ExtraSound's handle, adding the extra; a handle with soundID -1 removes it. It neither plays nor stops the sound.
+		void SetSound(const BSSoundHandle& a_sound)
+		{
+			using func_t = decltype(&ExtraDataList::SetSound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1219092, 2190131) };  // VR: tested
+			return func(this, a_sound);
+		}
+
+		// Adds ExtraStartingPosition from a_ref's position, angle and location if there is none; returns the extra. Holds the write lock.
+		ExtraStartingPosition* SetStartingPositionPtr(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&ExtraDataList::SetStartingPositionPtr);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1507957, 2190105) };  // VR: tested
+			return func(this, a_ref);
+		}
+
+		// Sets ExtraTimeLeft, adding it.
+		void SetTimeLeft(float a_time)
+		{
+			using func_t = decltype(&ExtraDataList::SetTimeLeft);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1273893, 2190126) };  // VR: tested
+			return func(this, a_time);
 		}
 
 		// members

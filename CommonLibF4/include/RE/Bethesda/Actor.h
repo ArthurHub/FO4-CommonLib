@@ -1018,6 +1018,15 @@ namespace RE
 			return func(this, a_speed);
 		}
 
+		// Brings the actor's equipped 3D up to date with its equipment; a_flags adds to the updates the process has
+		// pending (0 for none). F4SE's MiddleProcess::UpdateEquipment.
+		void UpdateEquipment(Actor* a_actor, std::uint16_t a_flags)
+		{
+			using func_t = decltype(&AIProcess::UpdateEquipment);
+			static REL::Relocation<func_t> func{ REL::RelocationID(114457, 2232144) };  // VR: tested
+			return func(this, a_actor, a_flags);
+		}
+
 		// Sets the heading of MiddleHighProcessData::rotation, in radians.
 		void SetDirection(float a_angle)
 		{
@@ -1161,7 +1170,7 @@ namespace RE
 		void DoUpdate3dModel(Actor* a_actor, std::uint16_t a_flags)
 		{
 			using func_t = decltype(&AIProcess::DoUpdate3dModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(114457, 2232144) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(114457, 2232144) };  // VR: tested
 			return func(this, a_actor, a_flags);
 		}
 

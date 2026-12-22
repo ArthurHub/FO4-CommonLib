@@ -104,6 +104,15 @@ namespace RE
 		virtual std::size_t              GetDataSize() const = 0;                                                                               // 82
 		virtual void                     InitFromChunk(TESFile* a_file) = 0;                                                                    // 83
 
+		// The cost: the record's when it overrides the effects', else the sum of its effects' costs, then the caster's perks
+		// (a_caster may be null). Never below 0.
+		[[nodiscard]] float GetCost(Actor* a_caster)
+		{
+			using func_t = decltype(&MagicItem::GetCost);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1499699, 2189851) };  // VR: tested
+			return func(this, a_caster);
+		}
+
 		// members
 		BSTArray<EffectItem*>                                        listOfEffects;    // 98
 		std::int32_t                                                 hostileCount;     // B0

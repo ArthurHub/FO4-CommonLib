@@ -13,6 +13,7 @@ namespace RE
 		}
 	}
 
+	class AlchemyItem;
 	class TESBoundObject;
 
 	class BGSInventoryItem
@@ -173,6 +174,16 @@ namespace RE
 			// add
 			virtual void WriteDataImpl(TESBoundObject& a_baseObj, BGSInventoryItem::Stack& a_stack) = 0;  // 01
 
+			/**
+			 * Runs WriteDataImpl inside the engine's global lock for stack writes, as WriteStackData does.
+			 */
+			void WriteData(TESBoundObject& a_baseObj, BGSInventoryItem::Stack& a_stack)
+			{
+				using func_t = decltype(&StackDataWriteFunctor::WriteData);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1170479, 2194116) };  // VR: tested
+				return func(this, a_baseObj, a_stack);
+			}
+
 			// members
 			bool shouldSplitStacks{ true };              // 08
 			bool transferEquippedToSplitStack{ false };  // 09
@@ -326,6 +337,56 @@ namespace RE
 			using func_t = decltype(&BGSInventoryItem::FindAndWriteStackData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(770140, 2194123) };
 			return func(this, a_compareFunc, a_writeFunc, a_manualMerge, a_owner);
+		}
+
+		/**
+		 * The favorites slot of a stack; for a_stackID -1 the first stack's that has one. -2 when none is a favorite.
+		 */
+		[[nodiscard]] std::int8_t GetQuickkeyIndex(std::uint32_t a_stackID)
+		{
+			using func_t = decltype(&BGSInventoryItem::GetQuickkeyIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1003632, 2194095) };  // VR: tested
+			return func(this, a_stackID);
+		}
+
+		/**
+		 * This thread's scratch item: one item with an empty extra data list, made on first use and kept.
+		 */
+		[[nodiscard]] static BGSInventoryItem* GetScratchItem()
+		{
+			using func_t = decltype(&BGSInventoryItem::GetScratchItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(785366, 2194067) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * Whether any stack's extra data has the type; takes each list's read lock in turn.
+		 */
+		[[nodiscard]] bool HasExtra(EXTRA_DATA_TYPE a_type)
+		{
+			using func_t = decltype(&BGSInventoryItem::HasExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1497955, 2194090) };  // VR: tested
+			return func(this, a_type);
+		}
+
+		/**
+		 * Whether any stack has the flag whose bit NUMBER is a_flagBit (3 for kEquipStateLocked), not a Stack::Flag mask.
+		 */
+		[[nodiscard]] bool IsAnyStackFlagged(std::uint32_t a_flagBit)
+		{
+			using func_t = decltype(&BGSInventoryItem::IsAnyStackFlagged);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1491862, 2194106) };  // VR: tested
+			return func(this, a_flagBit);
+		}
+
+		/**
+		 * Poisons the first stack with a_count doses (a SetPoisonFunctor through WriteStackData), merges the stacks and sends the change event.
+		 */
+		void Poison(AlchemyItem* a_poison, std::uint32_t a_count)
+		{
+			using func_t = decltype(&BGSInventoryItem::Poison);
+			static REL::Relocation<func_t> func{ REL::RelocationID(762504, 2194102) };  // VR: tested
+			return func(this, a_poison, a_count);
 		}
 
 		[[nodiscard]] std::uint32_t GetCount() const noexcept;
