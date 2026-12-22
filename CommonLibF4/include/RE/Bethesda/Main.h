@@ -118,6 +118,17 @@ namespace RE
 			return func(this, a_unk1);
 		}
 
+		/**
+		 * The game window's procedure (Main::hwnd's WNDPROC). A mod that subclasses the window passes it what it does not
+		 * take; it returns the message's LRESULT.
+		 */
+		static std::intptr_t WindowProc(REX::W32::HWND a_window, std::uint32_t a_message, std::uintptr_t a_wParam, std::intptr_t a_lParam)
+		{
+			using func_t = decltype(&Main::WindowProc);
+			static REL::Relocation<func_t> func{ REL::VariantID(719782, 2228990, 0xD8BCA0) };  // VR: tested
+			return func(a_window, a_message, a_wParam, a_lParam);
+		}
+
 		// The ID of the game's Windows message loop (the main loop): mods hook it to run once a frame on the main thread.
 		static constexpr REL::RelocationID RunWindowsMessageLoopID{ 847266, 2228915 };  // VR: checked
 

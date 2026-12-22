@@ -50,6 +50,7 @@ namespace RE
 	};
 
 	class BGSQuestObjective;
+	class bhkWorld;
 	class BipedAnim;
 	class BSLight;
 	class BSPathingSolution;
@@ -899,6 +900,29 @@ namespace RE
 			using func_t = decltype(&PlayerCharacter::SetWeaponShown);
 			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF9E80) };  // VR: tested
 			return func(this, a_shown);
+		}
+
+		/**
+		 * Fallout 4 VR only, no ID. Makes the collision bodies under a_node the player's melee weapons: each gets the VR
+		 * melee impact callback, and the subtree is enabled, collidable and keyframed in the cell's bhkWorld. The game does
+		 * this for its melee nodes; a node with no collision or a player without a cell is left alone.
+		 */
+		void AttachMeleeCollision(NiAVObject* a_node)
+		{
+			using func_t = decltype(&PlayerCharacter::AttachMeleeCollision);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF0AC60) };  // VR: checked
+			return func(this, a_node);
+		}
+
+		/**
+		 * Fallout 4 VR only, no ID. Undoes AttachMeleeCollision for the bodies under a_node, in a_world, or the cell's
+		 * bhkWorld when it is null.
+		 */
+		void DetachMeleeCollision(NiAVObject* a_node, bhkWorld* a_world = nullptr)
+		{
+			using func_t = decltype(&PlayerCharacter::DetachMeleeCollision);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF0AD90) };  // VR: checked
+			return func(this, a_node, a_world);
 		}
 #endif
 

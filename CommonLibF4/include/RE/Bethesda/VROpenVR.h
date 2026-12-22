@@ -96,5 +96,27 @@ namespace RE::VROpenVR
 		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BA6ED0) };  // VR: tested
 		return func(a_deviceIndex);
 	}
+
+	/**
+	 * Queues a vibration on a hand's controller (0 left, 1 right) for a_seconds. Each frame the game plays the strongest
+	 * queued strength (clamped to 0..1, times 3999 us of pulse) and counts each pulse down; zero or less is ignored.
+	 */
+	inline void QueueHapticPulse(std::uint32_t a_hand, float a_strength, float a_seconds)
+	{
+		using func_t = void (*)(std::uint32_t, float, float);
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BA9BF0) };  // VR: tested
+		func(a_hand, a_strength, a_seconds);
+	}
+
+	/**
+	 * Queues a shaped vibration on a hand's controller: a_shape 1, 2 or 3 varies the strength over each period of
+	 * a_periodMs (0: the whole length), any other value keeps it constant. The game ends it after a_seconds.
+	 */
+	inline void QueueHapticPattern(std::uint32_t a_hand, float a_strength, float a_seconds, std::uint32_t a_shape, std::uint32_t a_periodMs)
+	{
+		using func_t = void (*)(std::uint32_t, float, float, std::uint32_t, std::uint32_t);
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BA9D20) };  // VR: tested
+		func(a_hand, a_strength, a_seconds, a_shape, a_periodMs);
+	}
 }
 #endif

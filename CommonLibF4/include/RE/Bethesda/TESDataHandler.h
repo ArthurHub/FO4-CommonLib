@@ -137,6 +137,17 @@ namespace RE
 			return *singleton;
 		}
 
+		/**
+		 * The number of forms the loaded plugins declare in their headers. CompileFiles zeroes it and adds each file's
+		 * formCount as it opens it, which happens only while the game loads its plugins: a mod that opens files of its
+		 * own there (light plugins on VR) adds theirs.
+		 */
+		[[nodiscard]] static std::uint32_t& GetTotalFormCount()
+		{
+			static REL::Relocation<std::uint32_t*> count{ REL::VariantID(1117101, 2689124, 0x5935170, 4796410) };  // VR: tested
+			return *count;
+		}
+
 		[[nodiscard]] bool AddFormToDataHandler(TESForm* a_form)
 		{
 			using func_t = decltype(&TESDataHandler::AddFormToDataHandler);

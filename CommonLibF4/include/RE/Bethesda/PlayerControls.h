@@ -301,6 +301,17 @@ namespace RE
 			return func();
 		}
 
+		/**
+		 * Starts the player's attack with the right hand's weapon, as pressing the attack button does once its timer
+		 * has run out: it does nothing while attackTimer is above zero or an attack started on the last frame.
+		 */
+		void DoRightAttack()
+		{
+			using func_t = decltype(&AttackBlockHandler::DoRightAttack);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1085820, 2234874) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint64_t                                   dualAttackStartTime;         // 28
 		BSFixedString                                   debounceEvent;               // 30

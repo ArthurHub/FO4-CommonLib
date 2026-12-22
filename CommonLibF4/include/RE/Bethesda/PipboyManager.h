@@ -186,6 +186,19 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(477096, 2225446) };
 			return func(this, a_holotape, a_noAnim);
 		}
+#ifdef ENABLE_FALLOUT_VR
+
+		/**
+		 * Fallout 4 VR only, no ID. Loads a terminal holotape, where PlayPipboyLoadHolotapeAnim sends one: on the Pip-Boy's
+		 * screen when the game allows it there (power armor and two settings decide), otherwise as the terminal menu.
+		 */
+		void LoadTerminalHolotape(BGSTerminal* a_terminal)
+		{
+			using func_t = decltype(&PipboyManager::LoadTerminalHolotape);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC33C60) };  // VR: checked
+			return func(this, a_terminal);
+		}
+#endif
 
 		void PlayPipboyOpenAnim(const RE::BSFixedString& a_menuName)
 		{

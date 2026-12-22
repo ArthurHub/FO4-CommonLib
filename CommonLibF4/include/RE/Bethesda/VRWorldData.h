@@ -45,6 +45,26 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantOffset(0, 0, 0x1BA7780) };  // VR: tested
 			func(this, &a_yaw);
 		}
+
+		/**
+		 * The kind of motion controllers, from the tracking system that reported the last controller to connect:
+		 * 1 Oculus, 2 Windows Mixed Reality ("holographic"), 0 Lighthouse (Vive, Index) and anything else.
+		 */
+		[[nodiscard]] std::uint32_t GetControllerKind() const noexcept
+		{
+			return *reinterpret_cast<const std::uint32_t*>(reinterpret_cast<std::uintptr_t>(this) + 0x260);
+		}
+
+		/**
+		 * Turns the headset's tracked position into the room's frame (less the room's origin, by its rotation and the
+		 * world scale) and keeps it. Main::OnIdle calls it once a frame on the main thread, after the poses are read.
+		 */
+		void UpdateHmdOffset()
+		{
+			using func_t = void (*)(VRWorldData*);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BA7A80) };  // VR: checked
+			func(this);
+		}
 	};
 }
 #endif
