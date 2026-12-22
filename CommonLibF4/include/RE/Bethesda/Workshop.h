@@ -415,10 +415,17 @@ namespace RE
 			return func(a_refr);
 		}
 
+		/**
+		 * Whether the current workshop builds for free (its WorkshopAllowFreeBuild_DO keyword). VR has no such default
+		 * object and its callers never ask: false there.
+		 */
 		[[nodiscard]] inline bool FreeBuild()
 		{
+			if (REL::Module::IsVR()) {
+				return false;
+			}
 			using func_t = decltype(&Workshop::FreeBuild);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1583365, 2194924) };  // VR: broken (no VR function has its code; the look-alikes call WorkshopCanSelectRef, CanStoreRef or IsValidMultiSelectItem instead)
+			static REL::Relocation<func_t> func{ REL::RelocationID(1583365, 2194924) };  // VR: broken (VR has no WorkshopAllowFreeBuild_DO, its callers skip the check: the false above stands in)
 			return func();
 		}
 
