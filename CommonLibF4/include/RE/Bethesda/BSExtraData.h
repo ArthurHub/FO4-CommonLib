@@ -2126,10 +2126,14 @@ namespace RE
 			return func(this, a_uniqueID, a_baseID);
 		}
 
+		/**
+		 * Removes ExtraFavorite: true when the list had one. It takes no argument on any runtime (it passes the type to the
+		 * list's remove by type in dl itself).
+		 */
 		bool ClearFavorite()
 		{
 			using func_t = decltype(&ExtraDataList::ClearFavorite);
-			static REL::Relocation<func_t> func{ REL::VariantID(254434, 2190191, 0x8B340) };
+			static REL::Relocation<func_t> func{ REL::VariantID(254434, 2190191, 0x8B340) };  // VR: checked
 			return func(this);
 		}
 
