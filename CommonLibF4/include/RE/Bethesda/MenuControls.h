@@ -60,12 +60,34 @@ namespace RE
 			return *singleton;
 		}
 
+		/**
+		 * Pauses the game: presses the pause button, or while a menu-mode menu is open closes PauseMenu or opens it. On
+		 * 1.10.984 and later it passes what the game's own callers do (false, the function's name).
+		 */
 		void ForcePauseGame()
 		{
-			using func_t = decltype(&MenuControls::ForcePauseGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1307560, 2249384) };  // VR: checked
-			return func(this);
+#if !defined(ENABLE_FALLOUT_VR) || defined(ENABLE_FALLOUT_NG) || defined(ENABLE_FALLOUT_F4)
+			ForcePauseGame(false);
+#else
+			using func_t = void (*)(MenuControls*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1307560, 2249384) };  // VR: tested
+			func(this);
+#endif
 		}
+
+#if !defined(ENABLE_FALLOUT_VR) || defined(ENABLE_FALLOUT_NG) || defined(ENABLE_FALLOUT_F4)
+		/**
+		 * ForcePauseGame with 1.10.984's argument (a_ignoreBlocks) and 1.11.x's (a_caller), read only while a menu-mode menu
+		 * is open and PauseMenu isn't: a_ignoreBlocks opens PauseMenu where the game's own checks refuse it, unless MainMenu
+		 * is open; a_caller names the caller (1.11.240 ignores it). 1.10.163 and VR read neither.
+		 */
+		void ForcePauseGame(bool a_ignoreBlocks, const char* a_caller = "MenuControls::ForcePauseGame")
+		{
+			using func_t = void (*)(MenuControls*, bool, const char*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1307560, 2249384) };  // VR: tested
+			func(this, a_ignoreBlocks, a_caller);
+		}
+#endif
 
 		// Ends what ForcePauseGame() began.
 		void ForceResumeGame()
