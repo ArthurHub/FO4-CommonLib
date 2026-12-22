@@ -1070,4 +1070,304 @@ namespace RE
 		bool                      worldMapOnly{ false };  // 48
 	};
 	static_assert(sizeof(TeleportPath) == 0x50);
+
+	/**
+	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MovementMessageActorCollision :
+		public MovementMessage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessageActorCollision };
+		static constexpr auto VTABLE{ VTABLE::MovementMessageActorCollision };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(MovementMessageActorCollision) == 0x18);
+
+	/**
+	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MovementMessagePathEvent :
+		public MovementMessage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessagePathEvent };
+		static constexpr auto VTABLE{ VTABLE::MovementMessagePathEvent };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(MovementMessagePathEvent) == 0x20);
+
+	/**
+	 * A MovementMessagePathEvent of the engine's. It adds no fields to MovementMessagePathEvent.
+	 */
+	class __declspec(novtable) MovementMessageNewPath :
+		public MovementMessagePathEvent  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessageNewPath };
+		static constexpr auto VTABLE{ VTABLE::MovementMessageNewPath };
+	};
+	static_assert(sizeof(MovementMessageNewPath) == 0x20);
+
+	/**
+	 * A BSPathingDoor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathingDoor :
+		public BSPathingDoor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingDoor };
+		static constexpr auto VTABLE{ VTABLE::PathingDoor };
+
+		// members
+		std::uint8_t unk10[0x68];  // 10
+	};
+	static_assert(sizeof(PathingDoor) == 0x78);
+
+	/**
+	 * A BSPathingCell of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathingCell :
+		public BSPathingCell  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingCell };
+		static constexpr auto VTABLE{ VTABLE::PathingCell };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(PathingCell) == 0x18);
+
+	/**
+	 * A BSPathingLockData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathingLockData :
+		public BSPathingLockData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingLockData };
+		static constexpr auto VTABLE{ VTABLE::PathingLockData };
+
+		// add
+		virtual void Unk_07();  // 07 - PathingLockData::Copy
+
+		// members
+		std::uint8_t unk10[0x38];  // 10
+	};
+	static_assert(sizeof(PathingLockData) == 0x48);
+
+	/**
+	 * A PathingRequest of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathingRequestClosestGoal :
+		public PathingRequest  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestClosestGoal };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestClosestGoal };
+
+		// members
+		std::uint8_t unk140[0x20];  // 140
+	};
+	static_assert(sizeof(PathingRequestClosestGoal) == 0x160);
+
+	/**
+	 * A PathingRequest of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathingRequestLOS :
+		public PathingRequest  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestLOS };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestLOS };
+
+		// members
+		std::uint8_t unk140[0x38];  // 140
+	};
+	static_assert(sizeof(PathingRequestLOS) == 0x178);
+
+	/**
+	 * A BSPathingRequest of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) QuestPathingRequest :
+		public BSPathingRequest  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QuestPathingRequest };
+		static constexpr auto VTABLE{ VTABLE::QuestPathingRequest };
+
+		// members
+		std::uint8_t unk140[0x50];  // 140
+	};
+	static_assert(sizeof(QuestPathingRequest) == 0x190);
+
+	/**
+	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MovementMessageDoor :
+		public MovementMessage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessageDoor };
+		static constexpr auto VTABLE{ VTABLE::MovementMessageDoor };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(MovementMessageDoor) == 0x18);
+
+	/**
+	 * A MovementMessageDoor of the engine's. It adds no fields to MovementMessageDoor.
+	 */
+	class __declspec(novtable) MovementMessageApproachingDoor :
+		public MovementMessageDoor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessageApproachingDoor };
+		static constexpr auto VTABLE{ VTABLE::MovementMessageApproachingDoor };
+	};
+	static_assert(sizeof(MovementMessageApproachingDoor) == 0x18);
+
+	/**
+	 * A MovementMessage of the engine's. It adds no fields to MovementMessage.
+	 */
+	class __declspec(novtable) MovementMessageBlocked :
+		public MovementMessage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessageBlocked };
+		static constexpr auto VTABLE{ VTABLE::MovementMessageBlocked };
+	};
+	static_assert(sizeof(MovementMessageBlocked) == 0x10);
+
+	/**
+	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MovementMessageFreezeDirection :
+		public MovementMessage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessageFreezeDirection };
+		static constexpr auto VTABLE{ VTABLE::MovementMessageFreezeDirection };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(MovementMessageFreezeDirection) == 0x18);
+
+	/**
+	 * A MovementMessagePathEvent of the engine's. It adds no fields to MovementMessagePathEvent.
+	 */
+	class __declspec(novtable) MovementMessagePathCleared :
+		public MovementMessagePathEvent  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessagePathCleared };
+		static constexpr auto VTABLE{ VTABLE::MovementMessagePathCleared };
+	};
+	static_assert(sizeof(MovementMessagePathCleared) == 0x20);
+
+	/**
+	 * A MovementMessagePathEvent of the engine's. It adds no fields to MovementMessagePathEvent.
+	 */
+	class __declspec(novtable) MovementMessagePathComplete :
+		public MovementMessagePathEvent  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessagePathComplete };
+		static constexpr auto VTABLE{ VTABLE::MovementMessagePathComplete };
+	};
+	static_assert(sizeof(MovementMessagePathComplete) == 0x20);
+
+	/**
+	 * A MovementMessagePathEvent of the engine's. It adds no fields to MovementMessagePathEvent.
+	 */
+	class __declspec(novtable) MovementMessagePathFailed :
+		public MovementMessagePathEvent  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessagePathFailed };
+		static constexpr auto VTABLE{ VTABLE::MovementMessagePathFailed };
+	};
+	static_assert(sizeof(MovementMessagePathFailed) == 0x20);
+
+	/**
+	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MovementMessagePlayIdle :
+		public MovementMessage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessagePlayIdle };
+		static constexpr auto VTABLE{ VTABLE::MovementMessagePlayIdle };
+
+		// members
+		std::uint8_t unk10[0xA8];  // 10
+	};
+	static_assert(sizeof(MovementMessagePlayIdle) == 0xB8);
+
+	/**
+	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MovementMessageSetStaticPath :
+		public MovementMessage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessageSetStaticPath };
+		static constexpr auto VTABLE{ VTABLE::MovementMessageSetStaticPath };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(MovementMessageSetStaticPath) == 0x18);
+
+	/**
+	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MovementMessageWarpToLocation :
+		public MovementMessage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessageWarpToLocation };
+		static constexpr auto VTABLE{ VTABLE::MovementMessageWarpToLocation };
+
+		// members
+		std::uint8_t unk10[0x40];  // 10
+	};
+	static_assert(sizeof(MovementMessageWarpToLocation) == 0x50);
+
+	/**
+	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MovementMessageWarpToMultiple :
+		public MovementMessage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessageWarpToMultiple };
+		static constexpr auto VTABLE{ VTABLE::MovementMessageWarpToMultiple };
+
+		// members
+		std::uint8_t unk10[0x18];  // 10
+	};
+	static_assert(sizeof(MovementMessageWarpToMultiple) == 0x28);
+
+	/**
+	 * A BSPathingSpace of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathingSpace :
+		public BSPathingSpace  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingSpace };
+		static constexpr auto VTABLE{ VTABLE::PathingSpace };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(PathingSpace) == 0x20);
 }

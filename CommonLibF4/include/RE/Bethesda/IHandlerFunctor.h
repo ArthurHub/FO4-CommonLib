@@ -162,4 +162,64 @@ namespace RE
 		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
 	};
 	static_assert(sizeof(WeaponSwingHandler) == 0x10);
+
+	/**
+	 * A AttackStateChangeHandler of the engine's. It adds no fields to AttackStateChangeHandler.
+	 */
+	class __declspec(novtable) AttackStateChangeHandler0 :
+		public AttackStateChangeHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AttackStateChangeHandler0 };
+		static constexpr auto VTABLE{ VTABLE::AttackStateChangeHandler0 };
+	};
+	static_assert(sizeof(AttackStateChangeHandler0) == 0x10);
+
+	/**
+	 * A AttackStateChangeHandler of the engine's. It adds no fields to AttackStateChangeHandler.
+	 */
+	class __declspec(novtable) AttackStateChangeHandler1 :
+		public AttackStateChangeHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AttackStateChangeHandler1 };
+		static constexpr auto VTABLE{ VTABLE::AttackStateChangeHandler1 };
+	};
+	static_assert(sizeof(AttackStateChangeHandler1) == 0x10);
+
+	/**
+	 * A AttackStateChangeHandler of the engine's. It adds no fields to AttackStateChangeHandler.
+	 */
+	class __declspec(novtable) AttackStateChangeHandler2 :
+		public AttackStateChangeHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AttackStateChangeHandler2 };
+		static constexpr auto VTABLE{ VTABLE::AttackStateChangeHandler2 };
+	};
+	static_assert(sizeof(AttackStateChangeHandler2) == 0x10);
+
+	/**
+	 * A AttackStateChangeHandler of the engine's. It adds no fields to AttackStateChangeHandler.
+	 */
+	class __declspec(novtable) AttackStateChangeHandler3 :
+		public AttackStateChangeHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AttackStateChangeHandler3 };
+		static constexpr auto VTABLE{ VTABLE::AttackStateChangeHandler3 };
+	};
+	static_assert(sizeof(AttackStateChangeHandler3) == 0x10);
+
+	/**
+	 * A AttackStateChangeHandler of the engine's. It adds no fields to AttackStateChangeHandler.
+	 */
+	class __declspec(novtable) AttackStateChangeHandler4 :
+		public AttackStateChangeHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AttackStateChangeHandler4 };
+		static constexpr auto VTABLE{ VTABLE::AttackStateChangeHandler4 };
+	};
+	static_assert(sizeof(AttackStateChangeHandler4) == 0x10);
 }

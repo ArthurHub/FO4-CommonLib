@@ -5139,6 +5139,96 @@ namespace RE
 		GodRaysData data;  // 20
 	};
 	static_assert(sizeof(BGSGodRays) == 0x60);
+
+	/**
+	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESRegionDataLandscape :
+		public TESRegionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESRegionDataLandscape };
+		static constexpr auto VTABLE{ VTABLE::TESRegionDataLandscape };
+
+		// add
+		virtual void Unk_08();  // 08 - TESRegionDataLandscape::LoadRegionDataLandscape
+		virtual void Unk_09();  // 09 - TESRegionDataLandscape::GetCanopyShadowTexture
+		virtual void Unk_0A();  // 0A - TESRegionDataLandscape::SetCanopyShadowTexture
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(TESRegionDataLandscape) == 0x18);
+
+	/**
+	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESRegionDataGrass :
+		public TESRegionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESRegionDataGrass };
+		static constexpr auto VTABLE{ VTABLE::TESRegionDataGrass };
+
+		// add
+		virtual void Unk_08();  // 08 - TESRegionDataGrass::LoadRegionDataGrass
+		virtual void Unk_09();  // 09
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(TESRegionDataGrass) == 0x18);
+
+	/**
+	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESRegionDataSound :
+		public TESRegionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESRegionDataSound };
+		static constexpr auto VTABLE{ VTABLE::TESRegionDataSound };
+
+		// add
+		virtual void Unk_08();  // 08 - TESRegionDataSound::LoadRegionDataSound
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(TESRegionDataSound) == 0x30);
+
+	/**
+	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESRegionDataWeather :
+		public TESRegionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESRegionDataWeather };
+		static constexpr auto VTABLE{ VTABLE::TESRegionDataWeather };
+
+		// add
+		virtual void Unk_08();  // 08
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(TESRegionDataWeather) == 0x20);
+
+	/**
+	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESRegionDataMap :
+		public TESRegionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESRegionDataMap };
+		static constexpr auto VTABLE{ VTABLE::TESRegionDataMap };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(TESRegionDataMap) == 0x18);
 }
 
 namespace std

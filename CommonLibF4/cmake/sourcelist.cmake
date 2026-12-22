@@ -22,6 +22,7 @@ set(SOURCES
 	include/RE/Bethesda/ActorValueInfo.h
 	include/RE/Bethesda/AnimationFileManagerSingleton.h
 	include/RE/Bethesda/AnimationObject.h
+	include/RE/Bethesda/AnimationSpeedContour.h
 	include/RE/Bethesda/Archive2.h
 	include/RE/Bethesda/Atomic.h
 	include/RE/Bethesda/BGSBaseAliases.h
@@ -268,6 +269,8 @@ set(SOURCES
 	include/RE/Bethesda/Misc.h
 	include/RE/Bethesda/MiscStatManager.h
 	include/RE/Bethesda/Movement.h
+	include/RE/Bethesda/MovementAgent.h
+	include/RE/Bethesda/MovementArbiter.h
 	include/RE/Bethesda/MovementController.h
 	include/RE/Bethesda/NavMesh.h
 	include/RE/Bethesda/NavMeshInfoMap.h

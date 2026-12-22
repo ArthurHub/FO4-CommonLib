@@ -107,4 +107,49 @@ namespace RE
 			return func(this);
 		}
 	};
+
+	/**
+	 * A IOTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) QueuedPromoteReferencesTask :
+		public IOTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedPromoteReferencesTask };
+		static constexpr auto VTABLE{ VTABLE::QueuedPromoteReferencesTask };
+
+		// members
+		std::uint8_t unk40[0x38];  // 40
+	};
+	static_assert(sizeof(QueuedPromoteReferencesTask) == 0x78);
+
+	/**
+	 * A QueuedPromoteReferencesTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) QueuedPromoteLocationReferencesTask :
+		public QueuedPromoteReferencesTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedPromoteLocationReferencesTask };
+		static constexpr auto VTABLE{ VTABLE::QueuedPromoteLocationReferencesTask };
+
+		// members
+		std::uint8_t unk78[0x8];  // 78
+	};
+	static_assert(sizeof(QueuedPromoteLocationReferencesTask) == 0x80);
+
+	/**
+	 * A QueuedPromoteReferencesTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) QueuedPromoteQuestTask :
+		public QueuedPromoteReferencesTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedPromoteQuestTask };
+		static constexpr auto VTABLE{ VTABLE::QueuedPromoteQuestTask };
+
+		// members
+		std::uint8_t unk78[0x20];  // 78
+	};
+	static_assert(sizeof(QueuedPromoteQuestTask) == 0x98);
 }

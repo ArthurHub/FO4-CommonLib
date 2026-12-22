@@ -3247,4 +3247,82 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(ActorEquipManager) == 0x60);
+
+	/**
+	 * A ActorPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) UseWeaponActorPackageData :
+		public ActorPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::UseWeaponActorPackageData };
+		static constexpr auto VTABLE{ VTABLE::UseWeaponActorPackageData };
+
+		// add
+		virtual void Unk_09();  // 09
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(UseWeaponActorPackageData) == 0x10);
+
+	/**
+	 * A ActorPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CustomActorPackageData :
+		public ActorPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CustomActorPackageData };
+		static constexpr auto VTABLE{ VTABLE::CustomActorPackageData };
+
+		// members
+		std::uint8_t unk08[0x20];  // 08
+	};
+	static_assert(sizeof(CustomActorPackageData) == 0x28);
+
+	/**
+	 * A ActorPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) EscortActorPackageData :
+		public ActorPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::EscortActorPackageData };
+		static constexpr auto VTABLE{ VTABLE::EscortActorPackageData };
+
+		// members
+		std::uint8_t unk08[0x28];  // 08
+	};
+	static_assert(sizeof(EscortActorPackageData) == 0x30);
+
+	/**
+	 * A ActorPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) GuardActorPackageData :
+		public ActorPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::GuardActorPackageData };
+		static constexpr auto VTABLE{ VTABLE::GuardActorPackageData };
+
+		// members
+		std::uint8_t unk08[0x40];  // 08
+	};
+	static_assert(sizeof(GuardActorPackageData) == 0x48);
+
+	/**
+	 * A ActorPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PatrolActorPackageData :
+		public ActorPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PatrolActorPackageData };
+		static constexpr auto VTABLE{ VTABLE::PatrolActorPackageData };
+
+		// members
+		std::uint8_t unk08[0x38];  // 08
+	};
+	static_assert(sizeof(PatrolActorPackageData) == 0x40);
 }

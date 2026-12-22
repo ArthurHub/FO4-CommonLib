@@ -260,4 +260,410 @@ namespace RE
 		virtual float GetNormalizedAngleAccelerationMultiplier() const = 0;                                                                     // 09
 	};
 	static_assert(sizeof(IMovementPlayerControlsFilter) == 0x8);
+
+	/**
+	 * A IMovementState of the engine's. It adds no fields to IMovementState.
+	 */
+	struct __declspec(novtable) MovementStateTransformOverride :
+		public IMovementState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementStateTransformOverride };
+		static constexpr auto VTABLE{ VTABLE::MovementStateTransformOverride };
+
+		// add
+		virtual void Unk_21();  // 21 (VR 22)
+	};
+	static_assert(sizeof(MovementStateTransformOverride) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementQueryPathFollowing :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryPathFollowing };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryPathFollowing };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A
+		virtual void Unk_0B();  // 0B
+		virtual void Unk_0C();  // 0C
+		virtual void Unk_0D();  // 0D
+		virtual void Unk_0E();  // 0E
+		virtual void Unk_0F();  // 0F
+		virtual void Unk_10();  // 10
+		virtual void Unk_11();  // 11
+		virtual void Unk_12();  // 12
+		virtual void Unk_13();  // 13
+		virtual void Unk_14();  // 14
+		virtual void Unk_15();  // 15
+		virtual void Unk_16();  // 16
+		virtual void Unk_17();  // 17
+		virtual void Unk_18();  // 18
+		virtual void Unk_19();  // 19
+		virtual void Unk_1A();  // 1A
+		virtual void Unk_1B();  // 1B
+		virtual void Unk_1C();  // 1C
+	};
+	static_assert(sizeof(IMovementQueryPathFollowing) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementSetGoal :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementSetGoal };
+		static constexpr auto VTABLE{ VTABLE::IMovementSetGoal };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+	};
+	static_assert(sizeof(IMovementSetGoal) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementQueryPathingState :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryPathingState };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryPathingState };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A
+		virtual void Unk_0B();  // 0B
+		virtual void Unk_0C();  // 0C
+		virtual void Unk_0D();  // 0D
+	};
+	static_assert(sizeof(IMovementQueryPathingState) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementQueryDeltas :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryDeltas };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryDeltas };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+	};
+	static_assert(sizeof(IMovementQueryDeltas) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementDeltaStore :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementDeltaStore };
+		static constexpr auto VTABLE{ VTABLE::IMovementDeltaStore };
+
+		// add
+		virtual void Unk_01();  // 01
+	};
+	static_assert(sizeof(IMovementDeltaStore) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementSetTweener :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementSetTweener };
+		static constexpr auto VTABLE{ VTABLE::IMovementSetTweener };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+	};
+	static_assert(sizeof(IMovementSetTweener) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementQueryTweener :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryTweener };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryTweener };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+	};
+	static_assert(sizeof(IMovementQueryTweener) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	struct __declspec(novtable) IMovementSetPlayerControls :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementSetPlayerControls };
+		static constexpr auto VTABLE{ VTABLE::IMovementSetPlayerControls };
+
+		// add
+		virtual void Unk_01();  // 01
+	};
+	static_assert(sizeof(IMovementSetPlayerControls) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementQueryDesiredDeltas :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryDesiredDeltas };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryDesiredDeltas };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+	};
+	static_assert(sizeof(IMovementQueryDesiredDeltas) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementSetSprinting :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementSetSprinting };
+		static constexpr auto VTABLE{ VTABLE::IMovementSetSprinting };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+	};
+	static_assert(sizeof(IMovementSetSprinting) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementQueryStaticAvoider :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryStaticAvoider };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryStaticAvoider };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+	};
+	static_assert(sizeof(IMovementQueryStaticAvoider) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementSetStaticAvoider :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementSetStaticAvoider };
+		static constexpr auto VTABLE{ VTABLE::IMovementSetStaticAvoider };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+	};
+	static_assert(sizeof(IMovementSetStaticAvoider) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementQueryState :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryState };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryState };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+	};
+	static_assert(sizeof(IMovementQueryState) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	struct __declspec(novtable) IMovementSetWarp :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementSetWarp };
+		static constexpr auto VTABLE{ VTABLE::IMovementSetWarp };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+	};
+	static_assert(sizeof(IMovementSetWarp) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	struct __declspec(novtable) IMovementSetCorrectionData :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementSetCorrectionData };
+		static constexpr auto VTABLE{ VTABLE::IMovementSetCorrectionData };
+
+		// add
+		virtual void Unk_01();  // 01
+	};
+	static_assert(sizeof(IMovementSetCorrectionData) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	struct __declspec(novtable) IMovementQueryTweenerState :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryTweenerState };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryTweenerState };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+	};
+	static_assert(sizeof(IMovementQueryTweenerState) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) ITweenerNodeFollowerSetup :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ITweenerNodeFollowerSetup };
+		static constexpr auto VTABLE{ VTABLE::ITweenerNodeFollowerSetup };
+
+		// add
+		virtual void Unk_01();  // 01
+	};
+	static_assert(sizeof(ITweenerNodeFollowerSetup) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementPlannerSetArbitration :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementPlannerSetArbitration };
+		static constexpr auto VTABLE{ VTABLE::IMovementPlannerSetArbitration };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+	};
+	static_assert(sizeof(IMovementPlannerSetArbitration) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementQueryActorAvoidance :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryActorAvoidance };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryActorAvoidance };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+	};
+	static_assert(sizeof(IMovementQueryActorAvoidance) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementSetState :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementSetState };
+		static constexpr auto VTABLE{ VTABLE::IMovementSetState };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+	};
+	static_assert(sizeof(IMovementSetState) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementSetPathFollowing :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementSetPathFollowing };
+		static constexpr auto VTABLE{ VTABLE::IMovementSetPathFollowing };
+
+		// add
+		virtual void Unk_01();  // 01
+	};
+	static_assert(sizeof(IMovementSetPathFollowing) == 0x8);
 }
