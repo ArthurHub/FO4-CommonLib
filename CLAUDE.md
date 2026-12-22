@@ -30,8 +30,9 @@ carries it as a submodule, and the mods build on that. It keeps upstream's names
   adds or verifies it; the meanings are in [VRAddressCheck](VRAddressCheck/README.md). Run VRAddressCheck before
   committing a change to an address: exit 1 is a failure. An ID has to be in the VR address library release
   `IDDB::MINIMUM_VR_ADDRESS_LIBRARY` names, which `F4SE::Init` requires of the player.
-- A call or patch site mods hook goes in `RE/Bethesda/VRHookSites.h` (flat's in `FlatHookSites.h`), with the bytes the
-  unpatched game has there. A VR-only engine piece with no ID goes in `RE/Bethesda/VR*.h`.
+- A call site mods hook goes in `RE/Bethesda/HookSites.h`: one declaration holding every runtime's function, offset and
+  callee (a runtime without the site has function ID 0). `VRHookSites.h` and `FlatHookSites.h` keep their sites and the
+  patch sites, with the bytes the unpatched game has there. A VR-only engine piece with no ID goes in `RE/Bethesda/VR*.h`.
 
 ## Layouts
 

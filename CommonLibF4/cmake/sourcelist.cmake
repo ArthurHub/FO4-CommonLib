@@ -224,6 +224,7 @@ set(SOURCES
 	include/RE/Bethesda/HUDMenuUtils.h
 	include/RE/Bethesda/HUDModes.h
 	include/RE/Bethesda/HighProcessData.h
+	include/RE/Bethesda/HookSites.h
 	include/RE/Bethesda/IHandlerFunctor.h
 	include/RE/Bethesda/IMenu.h
 	include/RE/Bethesda/IMovementInterface.h

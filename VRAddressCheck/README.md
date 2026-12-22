@@ -28,8 +28,9 @@ offset of a `VariantID` or `VariantOffset` as is. Then:
 | `ok`, `ok (leaf)` | a function at a `.pdata` entry, or a frameless leaf function right after `int3` / `ret` padding. |
 | `ok (data)`, `ok (code)` | anything else that resolves inside the image. |
 
-The call sites in `VRHookSites.h` must still be `call rel32` to their callee, and the Setting objects in
-`VRSettings.h` must carry the name they are declared for.
+The call sites in `VRHookSites.h`, and those in `HookSites.h` that VR has (its function plus its offset), must still
+be `call rel32` to their callee, and the Setting objects in `VRSettings.h` must carry the name they are declared for.
+`HookSites.h`'s `VariantOffset`s are offsets into a function, not addresses: they are not checked as relocations.
 
 The exit code is 1 when a tagged relocation, a hook site or a setting fails, so the check can gate a change.
 

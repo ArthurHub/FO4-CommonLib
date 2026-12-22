@@ -7,8 +7,8 @@ against a decrypted Fallout4VR.exe:
 
 - an ID the VR address library has no row for resolves to 0: calling it crashes;
 - a function must be at a function start (an entry of .pdata, or a leaf function after int3 / ret padding);
-- the VRHookSites call sites must still be `call rel32` to their callee, and VRSettings' Setting objects must
-  carry the name they are declared for.
+- the VRHookSites call sites, and the HookSites ones on VR (function + offset), must still be `call rel32` to their
+  callee, and VRSettings' Setting objects must carry the name they are declared for.
 
 It also reads the `// VR: tested` / `// VR: checked` marker on each relocation's line and reports what the tags
 cover. Usage:
@@ -42,6 +42,13 @@ RE_FUNC_NAME = re.compile(r"decltype\(\s*&\s*([\w:]+)\s*\)")
 # a relocation of a callable: Relocation<func_t>, Relocation<decltype(&...)> or Relocation<R (*)(...)>
 RE_FUNCTION_RELOCATION = re.compile(r"Relocation<\s*(?:func_t\s*>|decltype\s*\(\s*&|[^>;{]*\(\s*\*\s*\)\s*\()")
 RE_CALL_SITE = re.compile(r"CallSite\s+(\w+)\s*\{\s*(0x[0-9A-Fa-f]+)\s*,\s*(0x[0-9A-Fa-f]+)\s*\}")
+# HookSites: a function, the offset into it and the callee, each per runtime; VR is the third value of each
+RE_VARIANT_CALL_SITE = re.compile(
+    r"CallSite\s+(\w+)\s*\{\s*REL::VariantID\(\s*\w+\s*,\s*\w+\s*,\s*(\w+)[^)]*\)\s*,[^\n]*\n"
+    r"\s*REL::VariantOffset\(\s*\w+\s*,\s*\w+\s*,\s*(\w+)[^)]*\)\s*,\s*\n"
+    r"\s*REL::VariantID\(\s*\w+\s*,\s*\w+\s*,\s*(\w+)[^)]*\)")
+# a header whose VariantOffsets are offsets into a function, not addresses
+OFFSET_FILES = {"RE/Bethesda/HookSites.h"}
 RE_SETTING = re.compile(r"inline Setting\*\s*(\w+)\(\)\s*\{\s*return detail::At\((0x[0-9A-Fa-f]+)\);\s*\}\s*//\s*([\w:]+)")
 
 
@@ -169,7 +176,7 @@ def scan_headers(include_dir):
                     entries.append(("id", int(vr)))
                 for m in RE_VARIANT_ID.finditer(line):
                     entries.append(("offset", int(m.group(3), 0)))
-                for m in RE_VARIANT_OFFSET.finditer(line):
+                for m in RE_VARIANT_OFFSET.finditer(line) if rel not in OFFSET_FILES else ():
                     entries.append(("offset", int(m.group(3), 16)))
                 for m in RE_OFFSET.finditer(line):
                     entries.append(("offset", int(m.group(1), 16)))
@@ -257,6 +264,15 @@ def main():
         actual = pe.call_target(site)
         ok = actual == target
         special.append((f"VRHookSites::{m.group(1)}", site, "ok" if ok else f"call target {actual and hex(actual)} != {target:#x}"))
+    sites_path = os.path.join(args.include, "RE", "Bethesda", "HookSites.h")
+    if os.path.exists(sites_path):
+        for m in RE_VARIANT_CALL_SITE.finditer(open(sites_path, encoding="utf-8").read()):
+            function, offset, target = (int(m.group(i), 0) for i in (2, 3, 4))
+            if not function:
+                continue  # not on VR
+            site = function + offset
+            actual = pe.call_target(site)
+            special.append((f"HookSites::{m.group(1)}", site, "ok" if actual == target else f"call target {actual and hex(actual)} != {target:#x}"))
     settings_path = os.path.join(args.include, "RE", "Bethesda", "VRSettings.h")
     for m in RE_SETTING.finditer(open(settings_path, encoding="utf-8").read()):
         rva, expected = int(m.group(2), 16), m.group(3)
