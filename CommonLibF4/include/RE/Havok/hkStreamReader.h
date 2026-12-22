@@ -67,4 +67,64 @@ namespace RE
 		virtual std::int32_t Tell() const = 0;                                      // 0A
 	};
 	static_assert(sizeof(hkSeekableStreamReader) == 0x10);
+
+	/**
+	 * A hkSeekableStreamReader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkBufferedStreamReader :
+		public hkSeekableStreamReader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkBufferedStreamReader };
+		static constexpr auto VTABLE{ VTABLE::hkBufferedStreamReader };
+
+		// members
+		std::uint8_t unk10[0x28];  // 10
+	};
+	static_assert(sizeof(hkBufferedStreamReader) == 0x38);
+
+	/**
+	 * A hkSeekableStreamReader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkStdioStreamReader :
+		public hkSeekableStreamReader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkStdioStreamReader };
+		static constexpr auto VTABLE{ VTABLE::hkStdioStreamReader };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(hkStdioStreamReader) == 0x20);
+
+	/**
+	 * A hkStreamReader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkMemoryTrackStreamReader :
+		public hkStreamReader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkMemoryTrackStreamReader };
+		static constexpr auto VTABLE{ VTABLE::hkMemoryTrackStreamReader };
+
+		// members
+		std::uint8_t unk10[0x18];  // 10
+	};
+	static_assert(sizeof(hkMemoryTrackStreamReader) == 0x28);
+
+	/**
+	 * A hkStreamReader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkReplayStreamReader :
+		public hkStreamReader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkReplayStreamReader };
+		static constexpr auto VTABLE{ VTABLE::hkReplayStreamReader };
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(hkReplayStreamReader) == 0x30);
 }

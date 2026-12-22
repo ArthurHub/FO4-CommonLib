@@ -21,4 +21,68 @@ namespace RE
 	};
 	static_assert(offsetof(hknpCompositeShape, edgeWeldingMap) == 0x30);
 	static_assert(sizeof(hknpCompositeShape) == 0x60);
+
+	/**
+	 * A hknpCompositeShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpHeightFieldShape :
+		public hknpCompositeShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpHeightFieldShape };
+		static constexpr auto VTABLE{ VTABLE::hknpHeightFieldShape };
+
+		// add
+		virtual void Unk_1E();  // 1E
+		virtual void Unk_1F();  // 1F - hknpHeightFieldShape::getCoarseMinMax
+
+		// members
+		std::uint8_t unk60[0x90];  // 60
+	};
+	static_assert(sizeof(hknpHeightFieldShape) == 0xF0);
+
+	/**
+	 * A hknpHeightFieldShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpCompressedHeightFieldShape :
+		public hknpHeightFieldShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpCompressedHeightFieldShape };
+		static constexpr auto VTABLE{ VTABLE::hknpCompressedHeightFieldShape };
+
+		// members
+		std::uint8_t unkF0[0x30];  // F0
+	};
+	static_assert(sizeof(hknpCompressedHeightFieldShape) == 0x120);
+
+	/**
+	 * A hknpCompositeShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpExternMeshShape :
+		public hknpCompositeShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpExternMeshShape };
+		static constexpr auto VTABLE{ VTABLE::hknpExternMeshShape };
+
+		// members
+		std::uint8_t unk60[0x10];  // 60
+	};
+	static_assert(sizeof(hknpExternMeshShape) == 0x70);
+
+	/**
+	 * A hknpCompositeShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpLodShape :
+		public hknpCompositeShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpLodShape };
+		static constexpr auto VTABLE{ VTABLE::hknpLodShape };
+
+		// members
+		std::uint8_t unk60[0xE0];  // 60
+	};
+	static_assert(sizeof(hknpLodShape) == 0x140);
 }

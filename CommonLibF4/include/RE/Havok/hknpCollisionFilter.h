@@ -157,4 +157,16 @@ namespace RE
 		hknpWorld* subscribedWorld;  // 30 - whose constraint signals it follows
 	};
 	static_assert(sizeof(hknpConstraintCollisionFilter) == 0x38);
+
+	/**
+	 * A hknpCollisionFilter of the engine's. It adds no fields to hknpCollisionFilter.
+	 */
+	class __declspec(novtable) hknpDisableCollisionFilter :
+		public hknpCollisionFilter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpDisableCollisionFilter };
+		static constexpr auto VTABLE{ VTABLE::hknpDisableCollisionFilter };
+	};
+	static_assert(sizeof(hknpDisableCollisionFilter) == 0x18);
 }

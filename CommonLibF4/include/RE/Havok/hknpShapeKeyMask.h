@@ -22,4 +22,46 @@ namespace RE
 		virtual std::int32_t CalcSize() const = 0;                                         // 05 - the mask's size in bytes
 	};
 	static_assert(sizeof(hknpShapeKeyMask) == 0x8);
+
+	/**
+	 * A hknpShapeKeyMask of the engine's. It adds no fields to hknpShapeKeyMask.
+	 */
+	struct __declspec(novtable) hknpCompoundShapeKeyMask :
+		public hknpShapeKeyMask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpCompoundShapeKeyMask };
+		static constexpr auto VTABLE{ VTABLE::hknpCompoundShapeKeyMask };
+
+		// add
+		virtual void Unk_06();  // 06
+	};
+	static_assert(sizeof(hknpCompoundShapeKeyMask) == 0x8);
+
+	/**
+	 * A hknpCompoundShapeKeyMask of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) hknpCompoundShapeInternalsKeyMask :
+		public hknpCompoundShapeKeyMask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpCompoundShapeInternalsKeyMask };
+		static constexpr auto VTABLE{ VTABLE::hknpCompoundShapeInternalsKeyMask };
+
+		// members
+		std::uint8_t unk08[0x28];  // 08
+	};
+	static_assert(sizeof(hknpCompoundShapeInternalsKeyMask) == 0x30);
+
+	/**
+	 * A hknpCompoundShapeInternalsKeyMask of the engine's. It adds no fields to hknpCompoundShapeInternalsKeyMask.
+	 */
+	struct __declspec(novtable) hknpStaticCompoundShapeKeyMask :
+		public hknpCompoundShapeInternalsKeyMask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpStaticCompoundShapeKeyMask };
+		static constexpr auto VTABLE{ VTABLE::hknpStaticCompoundShapeKeyMask };
+	};
+	static_assert(sizeof(hknpStaticCompoundShapeKeyMask) == 0x30);
 }

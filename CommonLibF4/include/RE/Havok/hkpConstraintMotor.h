@@ -70,4 +70,49 @@ namespace RE
 		float constantRecoveryVelocity;      // 2C
 	};
 	static_assert(sizeof(hkpPositionConstraintMotor) == 0x30);
+
+	/**
+	 * A hkpLimitedForceConstraintMotor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpCallbackConstraintMotor :
+		public hkpLimitedForceConstraintMotor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpCallbackConstraintMotor };
+		static constexpr auto VTABLE{ VTABLE::hkpCallbackConstraintMotor };
+
+		// members
+		std::uint8_t unk20[0x28];  // 20
+	};
+	static_assert(sizeof(hkpCallbackConstraintMotor) == 0x48);
+
+	/**
+	 * A hkpLimitedForceConstraintMotor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpSpringDamperConstraintMotor :
+		public hkpLimitedForceConstraintMotor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpSpringDamperConstraintMotor };
+		static constexpr auto VTABLE{ VTABLE::hkpSpringDamperConstraintMotor };
+
+		// members
+		std::uint8_t unk20[0x8];  // 20
+	};
+	static_assert(sizeof(hkpSpringDamperConstraintMotor) == 0x28);
+
+	/**
+	 * A hkpLimitedForceConstraintMotor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpVelocityConstraintMotor :
+		public hkpLimitedForceConstraintMotor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpVelocityConstraintMotor };
+		static constexpr auto VTABLE{ VTABLE::hkpVelocityConstraintMotor };
+
+		// members
+		std::uint8_t unk20[0x10];  // 20
+	};
+	static_assert(sizeof(hkpVelocityConstraintMotor) == 0x30);
 }

@@ -172,4 +172,16 @@ namespace RE
 		hknpRagdollMotorController* motorController;  // 10 - made by the constructor for the interface's ragdoll
 	};
 	static_assert(sizeof(hkbnpRagdollPoweredConstraintController) == 0x18);
+
+	/**
+	 * A hkbPhysicsInterface of the engine's. It adds no fields to hkbPhysicsInterface.
+	 */
+	class __declspec(novtable) hkbNullPhysicsInterface :
+		public hkbPhysicsInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbNullPhysicsInterface };
+		static constexpr auto VTABLE{ VTABLE::hkbNullPhysicsInterface };
+	};
+	static_assert(sizeof(hkbNullPhysicsInterface) == 0x18);
 }

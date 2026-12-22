@@ -20,4 +20,34 @@ namespace RE
 		virtual void Unk_06();  // 06
 	};
 	static_assert(sizeof(hknpBroadPhaseConfig) == 0x10);
+
+	/**
+	 * A hknpBroadPhaseConfig of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpBSBroadPhaseConfig :
+		public hknpBroadPhaseConfig  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpBSBroadPhaseConfig };
+		static constexpr auto VTABLE{ VTABLE::hknpBSBroadPhaseConfig };
+
+		// members
+		std::uint8_t unk10[0x38];  // 10
+	};
+	static_assert(sizeof(hknpBSBroadPhaseConfig) == 0x48);
+
+	/**
+	 * A hknpBroadPhaseConfig of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpDefaultBroadPhaseConfig :
+		public hknpBroadPhaseConfig  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpDefaultBroadPhaseConfig };
+		static constexpr auto VTABLE{ VTABLE::hknpDefaultBroadPhaseConfig };
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(hknpDefaultBroadPhaseConfig) == 0x30);
 }

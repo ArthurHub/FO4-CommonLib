@@ -37,4 +37,19 @@ namespace RE
 		virtual void                     GetDescendants(hkArrayBase<hkLocalFrame*>& a_descendants, hkMemoryAllocator& a_allocator) const;                 // 0F - every frame below this one
 	};
 	static_assert(sizeof(hkLocalFrame) == 0x10);
+
+	/**
+	 * A hkLocalFrame of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkSimpleLocalFrame :
+		public hkLocalFrame  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkSimpleLocalFrame };
+		static constexpr auto VTABLE{ VTABLE::hkSimpleLocalFrame };
+
+		// members
+		std::uint8_t unk10[0x70];  // 10
+	};
+	static_assert(sizeof(hkSimpleLocalFrame) == 0x80);
 }

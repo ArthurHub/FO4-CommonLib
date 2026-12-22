@@ -859,4 +859,20 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiRollController };
 	};
 	static_assert(sizeof(NiRollController) == 0x58);
+
+	/**
+	 * A NiTimeController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSDoorHavokController :
+		public NiTimeController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDoorHavokController };
+		static constexpr auto VTABLE{ VTABLE::BSDoorHavokController };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSDoorHavokController };
+
+		// members
+		std::uint8_t unk48[0x8];  // 48
+	};
+	static_assert(sizeof(BSDoorHavokController) == 0x50);
 }

@@ -49,4 +49,23 @@ namespace RE
 		hknpShapeSignals mutationSignals;  // 60
 	};
 	static_assert(sizeof(hknpScaledConvexShape) == 0x70);
+
+	/**
+	 * A hknpDecoratorShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpMaskedShape :
+		public hknpDecoratorShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpMaskedShape };
+		static constexpr auto VTABLE{ VTABLE::hknpMaskedShape };
+
+		// add
+		virtual void Unk_1E();  // 1E - hknpMaskedShape::resetMask
+		virtual void Unk_1F();  // 1F - hknpMaskedShape::commitChanges
+
+		// members
+		std::uint8_t unk40[0x30];  // 40
+	};
+	static_assert(sizeof(hknpMaskedShape) == 0x70);
 }

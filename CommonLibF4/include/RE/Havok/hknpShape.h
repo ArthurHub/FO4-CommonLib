@@ -222,4 +222,19 @@ namespace RE
 		std::uint64_t                                         pad28;            // 28 — the compiler would start a derived class here
 	};
 	static_assert(sizeof(hknpShape) == 0x30);
+
+	/**
+	 * A hknpShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpDummyShape :
+		public hknpShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpDummyShape };
+		static constexpr auto VTABLE{ VTABLE::hknpDummyShape };
+
+		// members
+		std::uint8_t unk30[0x30];  // 30
+	};
+	static_assert(sizeof(hknpDummyShape) == 0x60);
 }

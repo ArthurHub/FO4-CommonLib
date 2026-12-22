@@ -113,4 +113,19 @@ namespace RE
 		bool unk40;  // 40 - true from the constructor
 	};
 	static_assert(sizeof(hknpRagdollMotorController) == 0x48);
+
+	/**
+	 * A hknpRagdollController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpRagdollKeyFrameHierarchyController :
+		public hknpRagdollController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpRagdollKeyFrameHierarchyController };
+		static constexpr auto VTABLE{ VTABLE::hknpRagdollKeyFrameHierarchyController };
+
+		// members
+		std::uint8_t unk40[0xA0];  // 40
+	};
+	static_assert(sizeof(hknpRagdollKeyFrameHierarchyController) == 0xE0);
 }

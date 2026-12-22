@@ -139,4 +139,19 @@ namespace RE
 		std::uint8_t                         unk120[0x10];  // 120
 	};
 	static_assert(sizeof(hknpCharacterProxy) == 0x130);
+
+	/**
+	 * A hknpCharacterProxy of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpBSCharacterProxy :
+		public hknpCharacterProxy  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpBSCharacterProxy };
+		static constexpr auto VTABLE{ VTABLE::hknpBSCharacterProxy };
+
+		// members
+		std::uint8_t unk130[0x10];  // 130
+	};
+	static_assert(sizeof(hknpBSCharacterProxy) == 0x140);
 }

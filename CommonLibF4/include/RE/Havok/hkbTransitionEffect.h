@@ -87,4 +87,64 @@ namespace RE
 		bool                  alignmentFinished;                     // 13B
 	};
 	static_assert(sizeof(hkbBlendingTransitionEffect) == 0x140);
+
+	/**
+	 * A hkbBlendingTransitionEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbExtrapolatingTransitionEffect :
+		public hkbBlendingTransitionEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbExtrapolatingTransitionEffect };
+		static constexpr auto VTABLE{ VTABLE::hkbExtrapolatingTransitionEffect };
+
+		// members
+		std::uint8_t unk140[0x170];  // 140
+	};
+	static_assert(sizeof(hkbExtrapolatingTransitionEffect) == 0x2B0);
+
+	/**
+	 * A hkbBlendingTransitionEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbHoldFromBlendingTransitionEffect :
+		public hkbBlendingTransitionEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbHoldFromBlendingTransitionEffect };
+		static constexpr auto VTABLE{ VTABLE::hkbHoldFromBlendingTransitionEffect };
+
+		// members
+		std::uint8_t unk140[0x50];  // 140
+	};
+	static_assert(sizeof(hkbHoldFromBlendingTransitionEffect) == 0x190);
+
+	/**
+	 * A hkbTransitionEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbGeneratorTransitionEffect :
+		public hkbTransitionEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbGeneratorTransitionEffect };
+		static constexpr auto VTABLE{ VTABLE::hkbGeneratorTransitionEffect };
+
+		// members
+		std::uint8_t unkA8[0x30];  // A8
+	};
+	static_assert(sizeof(hkbGeneratorTransitionEffect) == 0xD8);
+
+	/**
+	 * A hkbTransitionEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbManualSelectorTransitionEffect :
+		public hkbTransitionEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbManualSelectorTransitionEffect };
+		static constexpr auto VTABLE{ VTABLE::hkbManualSelectorTransitionEffect };
+
+		// members
+		std::uint8_t unkA8[0x40];  // A8
+	};
+	static_assert(sizeof(hkbManualSelectorTransitionEffect) == 0xE8);
 }

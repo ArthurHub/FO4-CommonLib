@@ -648,4 +648,19 @@ namespace RE
 		};
 		static_assert(sizeof(BSShaderDismembermentExtraData) == 0x38);
 	}
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSBehaviorGraphExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSBehaviorGraphExtraData };
+		static constexpr auto VTABLE{ VTABLE::BSBehaviorGraphExtraData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(BSBehaviorGraphExtraData) == 0x28);
 }

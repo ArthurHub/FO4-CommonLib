@@ -408,4 +408,17 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(bhkPhysicsSystem) == 0x28);
+
+	/**
+	 * A bhkPhysicsSystem of the engine's. It adds no fields to bhkPhysicsSystem.
+	 */
+	class __declspec(novtable) bhkRagdollSystem :
+		public bhkPhysicsSystem  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::bhkRagdollSystem };
+		static constexpr auto VTABLE{ VTABLE::bhkRagdollSystem };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::bhkRagdollSystem };
+	};
+	static_assert(sizeof(bhkRagdollSystem) == 0x28);
 }

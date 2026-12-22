@@ -1,0 +1,143 @@
+#pragma once
+
+#include "RE/Havok/hkReferencedObject.h"
+
+namespace RE
+{
+	/**
+	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
+	 */
+	class __declspec(novtable) hkTask :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkTask };
+		static constexpr auto VTABLE{ VTABLE::hkTask };
+
+		// add
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06 - hkTask::getName
+	};
+	static_assert(sizeof(hkTask) == 0x10);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpBuildConstraintJacobiansTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpBuildConstraintJacobiansTask };
+		static constexpr auto VTABLE{ VTABLE::hknpBuildConstraintJacobiansTask };
+
+		// members
+		std::uint8_t unk10[0x30];  // 10
+	};
+	static_assert(sizeof(hknpBuildConstraintJacobiansTask) == 0x40);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpHBPFinishUpdateTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpHBPFinishUpdateTask };
+		static constexpr auto VTABLE{ VTABLE::hknpHBPFinishUpdateTask };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(hknpHBPFinishUpdateTask) == 0x20);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpHBPUpdateDirtyBodiesTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpHBPUpdateDirtyBodiesTask };
+		static constexpr auto VTABLE{ VTABLE::hknpHBPUpdateDirtyBodiesTask };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(hknpHBPUpdateDirtyBodiesTask) == 0x20);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpNarrowPhaseTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpNarrowPhaseTask };
+		static constexpr auto VTABLE{ VTABLE::hknpNarrowPhaseTask };
+
+		// members
+		std::uint8_t unk10[0x150];  // 10
+	};
+	static_assert(sizeof(hknpNarrowPhaseTask) == 0x160);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpPrepare2ndRoundNarrowPhaseTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpPrepare2ndRoundNarrowPhaseTask };
+		static constexpr auto VTABLE{ VTABLE::hknpPrepare2ndRoundNarrowPhaseTask };
+
+		// members
+		std::uint8_t unk10[0x50];  // 10
+	};
+	static_assert(sizeof(hknpPrepare2ndRoundNarrowPhaseTask) == 0x60);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpPrepareConstraintsTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpPrepareConstraintsTask };
+		static constexpr auto VTABLE{ VTABLE::hknpPrepareConstraintsTask };
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(hknpPrepareConstraintsTask) == 0x30);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpPrepareNarrowPhaseTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpPrepareNarrowPhaseTask };
+		static constexpr auto VTABLE{ VTABLE::hknpPrepareNarrowPhaseTask };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(hknpPrepareNarrowPhaseTask) == 0x20);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpSolverTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpSolverTask };
+		static constexpr auto VTABLE{ VTABLE::hknpSolverTask };
+
+		// members
+		std::uint8_t unk10[0xB0];  // 10
+	};
+	static_assert(sizeof(hknpSolverTask) == 0xC0);
+}

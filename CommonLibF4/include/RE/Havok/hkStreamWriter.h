@@ -30,4 +30,67 @@ namespace RE
 		virtual hkBool       IsBuffered() const { return false; }                                                                                       // 0A
 	};
 	static_assert(sizeof(hkStreamWriter) == 0x10);
+
+	/**
+	 * A hkStreamWriter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkMemoryTrackStreamWriter :
+		public hkStreamWriter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkMemoryTrackStreamWriter };
+		static constexpr auto VTABLE{ VTABLE::hkMemoryTrackStreamWriter };
+
+		// add
+		virtual void Unk_0B();  // 0B
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(hkMemoryTrackStreamWriter) == 0x20);
+
+	/**
+	 * A hkStreamWriter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HavokFileStreambufWriter :
+		public hkStreamWriter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HavokFileStreambufWriter };
+		static constexpr auto VTABLE{ VTABLE::HavokFileStreambufWriter };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(HavokFileStreambufWriter) == 0x20);
+
+	/**
+	 * A hkStreamWriter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkBufferedStreamWriter :
+		public hkStreamWriter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkBufferedStreamWriter };
+		static constexpr auto VTABLE{ VTABLE::hkBufferedStreamWriter };
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(hkBufferedStreamWriter) == 0x30);
+
+	/**
+	 * A hkStreamWriter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkWin32StreamWriter :
+		public hkStreamWriter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkWin32StreamWriter };
+		static constexpr auto VTABLE{ VTABLE::hkWin32StreamWriter };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(hkWin32StreamWriter) == 0x18);
 }

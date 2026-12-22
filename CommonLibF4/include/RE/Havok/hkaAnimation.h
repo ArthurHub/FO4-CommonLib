@@ -138,4 +138,49 @@ namespace RE
 		BlendHint              blendHint;                     // 50
 	};
 	static_assert(sizeof(hkaAnimationBinding) == 0x58);
+
+	/**
+	 * A hkaAnimation of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkaLosslessCompressedAnimation :
+		public hkaAnimation  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkaLosslessCompressedAnimation };
+		static constexpr auto VTABLE{ VTABLE::hkaLosslessCompressedAnimation };
+
+		// members
+		std::uint8_t unk38[0xA8];  // 38
+	};
+	static_assert(sizeof(hkaLosslessCompressedAnimation) == 0xE0);
+
+	/**
+	 * A hkaAnimation of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkaPredictiveCompressedAnimation :
+		public hkaAnimation  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkaPredictiveCompressedAnimation };
+		static constexpr auto VTABLE{ VTABLE::hkaPredictiveCompressedAnimation };
+
+		// members
+		std::uint8_t unk38[0x88];  // 38
+	};
+	static_assert(sizeof(hkaPredictiveCompressedAnimation) == 0xC0);
+
+	/**
+	 * A hkaAnimation of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkaReferencePoseAnimation :
+		public hkaAnimation  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkaReferencePoseAnimation };
+		static constexpr auto VTABLE{ VTABLE::hkaReferencePoseAnimation };
+
+		// members
+		std::uint8_t unk38[0x8];  // 38
+	};
+	static_assert(sizeof(hkaReferencePoseAnimation) == 0x40);
 }

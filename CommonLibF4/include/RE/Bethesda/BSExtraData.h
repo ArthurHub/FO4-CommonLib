@@ -4682,4 +4682,36 @@ namespace RE
 		std::uint8_t unk18[0x10];  // 18
 	};
 	static_assert(sizeof(ExtraWaterLightRefs) == 0x28);
+
+	/**
+	 * The `kHavok` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraHavok :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraHavok };
+		static constexpr auto VTABLE{ VTABLE::ExtraHavok };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kHavok };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraHavok) == 0x28);
+
+	/**
+	 * The `kSavedHavokData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraSavedHavokData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraSavedHavokData };
+		static constexpr auto VTABLE{ VTABLE::ExtraSavedHavokData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSavedHavokData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraSavedHavokData) == 0x20);
 }

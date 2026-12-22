@@ -89,4 +89,19 @@ namespace RE
 		hkArray<std::uint32_t> unk40;  // 40 - element type unproven
 	};
 	static_assert(sizeof(hknpEaseConstraintsAction) == 0x50);
+
+	/**
+	 * A hknpEaseConstraintsAction of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpSafeEaseConstraintsAction :
+		public hknpEaseConstraintsAction  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpSafeEaseConstraintsAction };
+		static constexpr auto VTABLE{ VTABLE::hknpSafeEaseConstraintsAction };
+
+		// members
+		std::uint8_t unk50[0x8];  // 50
+	};
+	static_assert(sizeof(hknpSafeEaseConstraintsAction) == 0x58);
 }

@@ -232,4 +232,34 @@ namespace RE
 			return func(a_ragdollPoseLocal, a_output, a_mapper, a_poseLocalOut);
 		}
 	}
+
+	/**
+	 * A hkbRagdollInterface of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbnpSerializedRagdollInterface :
+		public hkbRagdollInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbnpSerializedRagdollInterface };
+		static constexpr auto VTABLE{ VTABLE::hkbnpSerializedRagdollInterface };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(hkbnpSerializedRagdollInterface) == 0x18);
+
+	/**
+	 * A hkbRagdollController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbnpRagdollRigidBodyController :
+		public hkbRagdollController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbnpRagdollRigidBodyController };
+		static constexpr auto VTABLE{ VTABLE::hkbnpRagdollRigidBodyController };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(hkbnpRagdollRigidBodyController) == 0x18);
 }

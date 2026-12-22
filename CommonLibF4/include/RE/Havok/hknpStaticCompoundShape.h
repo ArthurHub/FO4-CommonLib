@@ -27,4 +27,16 @@ namespace RE
 		hkReferencedObject* boundingVolumeData;  // C0 - counted, a hknpStaticCompoundShapeData
 	};
 	static_assert(sizeof(hknpStaticCompoundShape) == 0xD0);
+
+	/**
+	 * A hknpStaticCompoundShape of the engine's. It adds no fields to hknpStaticCompoundShape.
+	 */
+	class __declspec(novtable) hknpStaticCompoundShapeInternals :
+		public hknpStaticCompoundShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpStaticCompoundShapeInternals };
+		static constexpr auto VTABLE{ VTABLE::hknpStaticCompoundShapeInternals };
+	};
+	static_assert(sizeof(hknpStaticCompoundShapeInternals) == 0xD0);
 }

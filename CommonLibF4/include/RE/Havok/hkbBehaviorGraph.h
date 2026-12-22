@@ -22,6 +22,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkbBehaviorGraph };
 		static constexpr auto VTABLE{ VTABLE::hkbBehaviorGraph };
+		class GlobalTransitionData;
 
 		~hkbBehaviorGraph() override;  // 00
 
@@ -91,4 +92,19 @@ namespace RE
 		hkRefPtr<hkbBehaviorGraph> behavior;      // 90
 	};
 	static_assert(sizeof(hkbBehaviorReferenceGenerator) == 0x98);
+
+	/**
+	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbBehaviorGraph::GlobalTransitionData :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbBehaviorGraph__GlobalTransitionData };
+		static constexpr auto VTABLE{ VTABLE::hkbBehaviorGraph__GlobalTransitionData };
+
+		// members
+		std::uint8_t unk10[0x50];  // 10
+	};
+	static_assert(sizeof(hkbBehaviorGraph::GlobalTransitionData) == 0x60);
 }

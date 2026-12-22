@@ -139,4 +139,357 @@ namespace RE
 		std::int8_t               pad[4];         // 80
 	};
 	static_assert(sizeof(hkbGenerator) == 0x88);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbProceduralBlenderGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbProceduralBlenderGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbProceduralBlenderGenerator };
+
+		// add
+		virtual void Unk_1E();  // 1E
+		virtual void Unk_1F();  // 1F
+		virtual void Unk_20();  // 20
+		virtual void Unk_21();  // 21 - hkbProceduralBlenderGenerator::cleanup
+
+		// members
+		std::uint8_t unk88[0x8];  // 88
+	};
+	static_assert(sizeof(hkbProceduralBlenderGenerator) == 0x90);
+
+	/**
+	 * A hkbProceduralBlenderGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbParametricMotionGenerator :
+		public hkbProceduralBlenderGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbParametricMotionGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbParametricMotionGenerator };
+
+		// members
+		std::uint8_t unk90[0x60];  // 90
+	};
+	static_assert(sizeof(hkbParametricMotionGenerator) == 0xF0);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSBehaviorGraphSwapGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSBehaviorGraphSwapGenerator };
+		static constexpr auto VTABLE{ VTABLE::BSBehaviorGraphSwapGenerator };
+
+		// members
+		std::uint8_t unk88[0x18];  // 88
+	};
+	static_assert(sizeof(BSBehaviorGraphSwapGenerator) == 0xA0);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSCyclicBlendTransitionGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSCyclicBlendTransitionGenerator };
+		static constexpr auto VTABLE{ VTABLE::BSCyclicBlendTransitionGenerator };
+
+		// members
+		std::uint8_t unk88[0x98];  // 88
+	};
+	static_assert(sizeof(BSCyclicBlendTransitionGenerator) == 0x120);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSOffsetAnimationGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSOffsetAnimationGenerator };
+		static constexpr auto VTABLE{ VTABLE::BSOffsetAnimationGenerator };
+
+		// members
+		std::uint8_t unk88[0x68];  // 88
+	};
+	static_assert(sizeof(BSOffsetAnimationGenerator) == 0xF0);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSiStateTaggingGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSiStateTaggingGenerator };
+		static constexpr auto VTABLE{ VTABLE::BSiStateTaggingGenerator };
+
+		// members
+		std::uint8_t unk88[0x18];  // 88
+	};
+	static_assert(sizeof(BSiStateTaggingGenerator) == 0xA0);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbAnimatedSkeletonGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbAnimatedSkeletonGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbAnimatedSkeletonGenerator };
+
+		// members
+		std::uint8_t unk88[0x8];  // 88
+	};
+	static_assert(sizeof(hkbAnimatedSkeletonGenerator) == 0x90);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbBlenderGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbBlenderGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbBlenderGenerator };
+
+		// members
+		std::uint8_t unk88[0x58];  // 88
+	};
+	static_assert(sizeof(hkbBlenderGenerator) == 0xE0);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbDockingGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbDockingGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbDockingGenerator };
+
+		// members
+		std::uint8_t unk88[0x58];  // 88
+	};
+	static_assert(sizeof(hkbDockingGenerator) == 0xE0);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbLayerGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbLayerGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbLayerGenerator };
+
+		// members
+		std::uint8_t unk88[0x30];  // 88
+	};
+	static_assert(sizeof(hkbLayerGenerator) == 0xB8);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbManualSelectorGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbManualSelectorGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbManualSelectorGenerator };
+
+		// members
+		std::uint8_t unk88[0x48];  // 88
+	};
+	static_assert(sizeof(hkbManualSelectorGenerator) == 0xD0);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbModifierGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbModifierGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbModifierGenerator };
+
+		// members
+		std::uint8_t unk88[0x10];  // 88
+	};
+	static_assert(sizeof(hkbModifierGenerator) == 0x98);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbPinBonesGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbPinBonesGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbPinBonesGenerator };
+
+		// members
+		std::uint8_t unk88[0x20];  // 88
+	};
+	static_assert(sizeof(hkbPinBonesGenerator) == 0xA8);
+
+	/**
+	 * A hkbBlenderGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbPoseMatchingGenerator :
+		public hkbBlenderGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbPoseMatchingGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbPoseMatchingGenerator };
+
+		// members
+		std::uint8_t unkE0[0x50];  // E0
+	};
+	static_assert(sizeof(hkbPoseMatchingGenerator) == 0x130);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbRadialSelectorGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbRadialSelectorGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbRadialSelectorGenerator };
+
+		// members
+		std::uint8_t unk88[0x30];  // 88
+	};
+	static_assert(sizeof(hkbRadialSelectorGenerator) == 0xB8);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbScriptGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbScriptGenerator };
+		static constexpr auto VTABLE{ VTABLE::hkbScriptGenerator };
+
+		// members
+		std::uint8_t unk88[0x48];  // 88
+	};
+	static_assert(sizeof(hkbScriptGenerator) == 0xD0);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbStateMachine :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbStateMachine };
+		static constexpr auto VTABLE{ VTABLE::hkbStateMachine };
+
+		class StateInfo;
+
+		// members
+		std::uint8_t unk88[0xC0];  // 88
+	};
+	static_assert(sizeof(hkbStateMachine) == 0x148);
+
+	/**
+	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbBlenderGeneratorChild :
+		public hkbBindable  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbBlenderGeneratorChild };
+		static constexpr auto VTABLE{ VTABLE::hkbBlenderGeneratorChild };
+
+		// members
+		std::uint8_t unk30[0x20];  // 30
+	};
+	static_assert(sizeof(hkbBlenderGeneratorChild) == 0x50);
+
+	/**
+	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbBoneIndexArray :
+		public hkbBindable  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbBoneIndexArray };
+		static constexpr auto VTABLE{ VTABLE::hkbBoneIndexArray };
+
+		// members
+		std::uint8_t unk30[0x10];  // 30
+	};
+	static_assert(sizeof(hkbBoneIndexArray) == 0x40);
+
+	/**
+	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbBoneWeightArray :
+		public hkbBindable  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbBoneWeightArray };
+		static constexpr auto VTABLE{ VTABLE::hkbBoneWeightArray };
+
+		// members
+		std::uint8_t unk30[0x10];  // 30
+	};
+	static_assert(sizeof(hkbBoneWeightArray) == 0x40);
+
+	/**
+	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbJigglerGroup :
+		public hkbBindable  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbJigglerGroup };
+		static constexpr auto VTABLE{ VTABLE::hkbJigglerGroup };
+
+		// members
+		std::uint8_t unk30[0x28];  // 30
+	};
+	static_assert(sizeof(hkbJigglerGroup) == 0x58);
+
+	/**
+	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbLayer :
+		public hkbBindable  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbLayer };
+		static constexpr auto VTABLE{ VTABLE::hkbLayer };
+
+		// members
+		std::uint8_t unk30[0x30];  // 30
+	};
+	static_assert(sizeof(hkbLayer) == 0x60);
+
+	/**
+	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbStateMachine::StateInfo :
+		public hkbBindable  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbStateMachine__StateInfo };
+		static constexpr auto VTABLE{ VTABLE::hkbStateMachine__StateInfo };
+
+		// members
+		std::uint8_t unk30[0x48];  // 30
+	};
+	static_assert(sizeof(hkbStateMachine::StateInfo) == 0x78);
 }

@@ -76,4 +76,22 @@ namespace RE
 		std::uint8_t unk08[0x8];  // 08
 	};
 	static_assert(sizeof(SubgraphAndOffsetDBData) == 0x10);
+
+	namespace BShkbHkxDB
+	{
+		/**
+		 * A BShkbHkxDB::hkxDBData of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) ProjectDBData :
+			public BShkbHkxDB::hkxDBData  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BShkbHkxDB__ProjectDBData };
+			static constexpr auto VTABLE{ VTABLE::BShkbHkxDB__ProjectDBData };
+
+			// members
+			std::uint8_t unk30[0x168];  // 30
+		};
+		static_assert(sizeof(ProjectDBData) == 0x198);
+	}
 }

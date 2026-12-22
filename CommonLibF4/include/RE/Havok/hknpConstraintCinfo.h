@@ -537,4 +537,184 @@ namespace RE
 	static_assert(offsetof(hkpRagdollConstraintData, motors) == 0x100);
 	static_assert(offsetof(hkpRagdollConstraintData, coneMaxAngle) == 0x15C);
 	static_assert(offsetof(hkpRagdollConstraintData, inertiaStabilizationFactor) == 0x19C);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpCogWheelConstraintData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpCogWheelConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpCogWheelConstraintData };
+
+		// members
+		std::uint8_t unk18[0xA8];  // 18
+	};
+	static_assert(sizeof(hkpCogWheelConstraintData) == 0xC0);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpDeformableFixedConstraintData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpDeformableFixedConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpDeformableFixedConstraintData };
+
+		// members
+		std::uint8_t unk18[0x158];  // 18
+	};
+	static_assert(sizeof(hkpDeformableFixedConstraintData) == 0x170);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpHingeLimitsData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpHingeLimitsData };
+		static constexpr auto VTABLE{ VTABLE::hkpHingeLimitsData };
+
+		// members
+		std::uint8_t unk18[0x98];  // 18
+	};
+	static_assert(sizeof(hkpHingeLimitsData) == 0xB0);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpLinearClearanceConstraintData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpLinearClearanceConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpLinearClearanceConstraintData };
+
+		// members
+		std::uint8_t unk18[0x128];  // 18
+	};
+	static_assert(sizeof(hkpLinearClearanceConstraintData) == 0x140);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpPointToPathConstraintData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpPointToPathConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpPointToPathConstraintData };
+
+		// members
+		std::uint8_t unk18[0xB8];  // 18
+	};
+	static_assert(sizeof(hkpPointToPathConstraintData) == 0xD0);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpPointToPlaneConstraintData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpPointToPlaneConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpPointToPlaneConstraintData };
+
+		// members
+		std::uint8_t unk18[0xA8];  // 18
+	};
+	static_assert(sizeof(hkpPointToPlaneConstraintData) == 0xC0);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpPulleyConstraintData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpPulleyConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpPulleyConstraintData };
+
+		// members
+		std::uint8_t unk18[0x78];  // 18
+	};
+	static_assert(sizeof(hkpPulleyConstraintData) == 0x90);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpRackAndPinionConstraintData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpRackAndPinionConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpRackAndPinionConstraintData };
+
+		// members
+		std::uint8_t unk18[0xA8];  // 18
+	};
+	static_assert(sizeof(hkpRackAndPinionConstraintData) == 0xC0);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpRagdollLimitsData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpRagdollLimitsData };
+		static constexpr auto VTABLE{ VTABLE::hkpRagdollLimitsData };
+
+		// members
+		std::uint8_t unk18[0xD8];  // 18
+	};
+	static_assert(sizeof(hkpRagdollLimitsData) == 0xF0);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpRotationalConstraintData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpRotationalConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpRotationalConstraintData };
+
+		// members
+		std::uint8_t unk18[0x88];  // 18
+	};
+	static_assert(sizeof(hkpRotationalConstraintData) == 0xA0);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpWheelConstraintData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpWheelConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpWheelConstraintData };
+
+		// members
+		std::uint8_t unk18[0x178];  // 18
+	};
+	static_assert(sizeof(hkpWheelConstraintData) == 0x190);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpWheelFrictionConstraintData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpWheelFrictionConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpWheelFrictionConstraintData };
+
+		// members
+		std::uint8_t unk18[0xC8];  // 18
+	};
+	static_assert(sizeof(hkpWheelFrictionConstraintData) == 0xE0);
 }

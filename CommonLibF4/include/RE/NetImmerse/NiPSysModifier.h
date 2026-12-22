@@ -438,4 +438,38 @@ namespace RE
 		std::uint8_t unk50[0x10];  // 50
 	};
 	static_assert(sizeof(NiPSysVortexFieldModifier) == 0x60);
+
+	/**
+	 * A NiPSysMeshUpdateModifier of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPSysHavokUpdateModifier :
+		public NiPSysMeshUpdateModifier  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPSysHavokUpdateModifier };
+		static constexpr auto VTABLE{ VTABLE::BSPSysHavokUpdateModifier };
+
+		class ICollisionObjectHandler;
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSPSysHavokUpdateModifier };
+
+		// members
+		std::uint8_t unk48[0x10];  // 48
+	};
+	static_assert(sizeof(BSPSysHavokUpdateModifier) == 0x58);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) BSPSysHavokUpdateModifier::ICollisionObjectHandler
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPSysHavokUpdateModifier__ICollisionObjectHandler };
+		static constexpr auto VTABLE{ VTABLE::BSPSysHavokUpdateModifier__ICollisionObjectHandler };
+
+		// add
+		virtual ~ICollisionObjectHandler();  // 00
+		virtual void Unk_01();               // 01
+		virtual void Unk_02();               // 02
+	};
+	static_assert(sizeof(BSPSysHavokUpdateModifier::ICollisionObjectHandler) == 0x8);
 }
