@@ -124,23 +124,54 @@ namespace RE
 			 * Makes a render pass for a_geometry with up to four lights and puts it in the list. For the code that
 			 * builds the render passes (GetRenderPasses); not for other threads.
 			 */
+#ifdef ENABLE_FALLOUT_VR
+			// CHANGED: VR's arguments in VR builds. a_group is VR's pass group (+0x4C, a small constant per kind of pass);
+			// flat has none and the cross build drops it there.
+			BSRenderPass* Add(BSShader* a_shader, BSShaderProperty* a_property, std::uint32_t a_technique, std::uint8_t a_group, BSGeometry* a_geometry, std::uint8_t a_numLights, BSLight* a_light0, BSLight* a_light1, BSLight* a_light2, BSLight* a_light3)
+			{
+				if FALLOUT_REL_CONSTEXPR (!REL::Module::IsVR()) {
+					using flat_t = BSRenderPass* (*)(RenderPassArray*, BSShader*, BSShaderProperty*, BSGeometry*, std::uint32_t, std::uint8_t, BSLight*, BSLight*, BSLight*, BSLight*);
+					static REL::Relocation<flat_t> flat{ REL::RelocationID(563779, 2316273) };
+					return flat(this, a_shader, a_property, a_geometry, a_technique, a_numLights, a_light0, a_light1, a_light2, a_light3);
+				}
+				using func_t = BSRenderPass* (*)(RenderPassArray*, BSShader*, BSShaderProperty*, std::uint32_t, std::uint8_t, BSGeometry*, std::uint8_t, BSLight*, BSLight*, BSLight*, BSLight*);
+				static REL::Relocation<func_t> func{ REL::VariantID(563779, 2316273, 0x278E4F0) };  // VR: checked
+				return func(this, a_shader, a_property, a_technique, a_group, a_geometry, a_numLights, a_light0, a_light1, a_light2, a_light3);
+			}
+#else
 			BSRenderPass* Add(BSShader* a_shader, BSShaderProperty* a_property, BSGeometry* a_geometry, std::uint32_t a_technique, std::uint8_t a_numLights, BSLight* a_light0, BSLight* a_light1, BSLight* a_light2, BSLight* a_light3)
 			{
 				using func_t = decltype(&RenderPassArray::Add);
-				static REL::Relocation<func_t> func{ REL::VariantID(563779, 2316273, 0x278E4F0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(563779, 2316273) };
 				return func(this, a_shader, a_property, a_geometry, a_technique, a_numLights, a_light0, a_light1, a_light2, a_light3);
 			}
+#endif
 
 			/**
 			 * Gives a_pass a new shader, property, geometry and technique and returns it; a null a_pass is a new pass with
 			 * no lights, as Add makes. Like Add, for the code that builds the passes.
 			 */
+#ifdef ENABLE_FALLOUT_VR
+			// CHANGED: VR's arguments in VR builds (the property before the shader, a_group as Add's).
+			BSRenderPass* Replace(BSRenderPass* a_pass, BSShaderProperty* a_property, BSShader* a_shader, std::uint32_t a_technique, std::uint8_t a_group, BSGeometry* a_geometry)
+			{
+				if FALLOUT_REL_CONSTEXPR (!REL::Module::IsVR()) {
+					using flat_t = BSRenderPass* (*)(RenderPassArray*, BSRenderPass*, BSShader*, BSShaderProperty*, BSGeometry*, std::uint32_t);
+					static REL::Relocation<flat_t> flat{ REL::RelocationID(111126, 2316274) };
+					return flat(this, a_pass, a_shader, a_property, a_geometry, a_technique);
+				}
+				using func_t = BSRenderPass* (*)(RenderPassArray*, BSRenderPass*, BSShaderProperty*, BSShader*, std::uint32_t, std::uint8_t, BSGeometry*);
+				static REL::Relocation<func_t> func{ REL::VariantID(111126, 2316274, 0x278E610) };  // VR: checked
+				return func(this, a_pass, a_property, a_shader, a_technique, a_group, a_geometry);
+			}
+#else
 			BSRenderPass* Replace(BSRenderPass* a_pass, BSShader* a_shader, BSShaderProperty* a_property, BSGeometry* a_geometry, std::uint32_t a_technique)
 			{
 				using func_t = decltype(&RenderPassArray::Replace);
-				static REL::Relocation<func_t> func{ REL::VariantID(111126, 2316274, 0x278E610) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(111126, 2316274) };
 				return func(this, a_pass, a_shader, a_property, a_geometry, a_technique);
 			}
+#endif
 
 			/**
 			 * Frees every pass of the list and empties it. For the code that builds the render passes.
