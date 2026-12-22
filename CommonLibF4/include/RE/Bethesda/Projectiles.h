@@ -226,6 +226,17 @@ namespace RE
 			return func(this, a_rotate, a_tilt, a_3D);
 		}
 
+		/**
+		 * Whether the projectile's havok body is missing from its cell's havok world; false without a collision object,
+		 * a cell or a cell world.
+		 */
+		[[nodiscard]] bool HavokDetached()
+		{
+			using func_t = decltype(&Projectile::HavokDetached);
+			static REL::Relocation<func_t> func{ REL::VariantID(1332888, 2236976, 0x1050830) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BSTArray<ImpactData>                                   impacts;              // 110
 		NiTransform                                            followOffset;         // 130
@@ -296,6 +307,17 @@ namespace RE
 		{
 			using func_t = decltype(&MissileProjectile::ProcessStick);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1389073, 2236899) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * When the missile's impact hit an actor's limb that is dismembered, impales the missile in the severed limb;
+		 * nothing without an impact or 3D.
+		 */
+		void ProcessImpale()
+		{
+			using func_t = decltype(&MissileProjectile::ProcessImpale);
+			static REL::Relocation<func_t> func{ REL::RelocationID(860254, 2236898) };  // VR: tested
 			return func(this);
 		}
 

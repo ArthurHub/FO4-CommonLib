@@ -808,6 +808,82 @@ namespace RE
 				return func(this, a_level);
 			}
 
+			/**
+			 * Runs a_shader with a_x * a_y * a_z thread groups on the current context: sets the compute shader and its
+			 * constant buffer, then dispatches. For the thread that draws.
+			 */
+			void RunComputeShader(ComputeShader* a_shader, std::uint32_t a_x, std::uint32_t a_y, std::uint32_t a_z)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::RunComputeShader);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1108829, 2276940) };  // VR: checked
+				return func(this, a_shader, a_x, a_y, a_z);
+			}
+
+			/**
+			 * Sets the current context's scissor rectangle: a_width x a_height from (a_left, a_top). For the thread that
+			 * draws.
+			 */
+			void RasterStateSetScissorRect(std::uint32_t a_left, std::uint32_t a_top, std::uint32_t a_width, std::uint32_t a_height)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::RasterStateSetScissorRect);
+				static REL::Relocation<func_t> func{ REL::RelocationID(339884, 2276960) };  // VR: checked
+				return func(this, a_left, a_top, a_width, a_height);
+			}
+
+			/**
+			 * The bytes of a_texture's data, 0 for null: a streamed texture's chunks from its loaded level on, any other
+			 * texture's mips (from its header) times its array size.
+			 */
+			[[nodiscard]] std::uint32_t GetTextureDataSize(Texture* a_texture)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::GetTextureDataSize);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1059794, 2276930) };  // VR: tested
+				return func(this, a_texture);
+			}
+
+			/**
+			 * A new 3D texture made from the 2D DDS image a_stream reads.
+			 */
+			[[nodiscard]] Texture* Create3DTextureFrom2D(BSResourceNiBinaryStream& a_stream)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::Create3DTextureFrom2D);
+				static REL::Relocation<func_t> func{ REL::RelocationID(942664, 2277270) };  // VR: checked
+				return func(this, a_stream);
+			}
+
+			/**
+			 * A new texture (reference count 1) from the image file a_path in a_format (BMP, JPG and PNG through WIC, TGA,
+			 * DDS); a_unorderedAccess also makes an unordered access view in unk10. Null when the file doesn't load.
+			 */
+			[[nodiscard]] Texture* CreateTextureFromFile(const char* a_path, TextureFileFormat a_format, bool a_unorderedAccess)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreateTextureFromFile);
+				static REL::Relocation<func_t> func{ REL::VariantID(344293, 2276918, 0x1D918E0) };  // VR: tested
+				return func(this, a_path, a_format, a_unorderedAccess);
+			}
+
+			/**
+			 * A new texture (reference count 1) with a shader resource view and an unordered access view of the texture
+			 * of data.renderTargets[a_target], a platform target.
+			 */
+			[[nodiscard]] Texture* CreateTextureFromRenderTarget(std::uint32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreateTextureFromRenderTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(292216, 2276916, 0x1D915F0) };  // VR: tested
+				return func(this, a_target);
+			}
+
+			/**
+			 * Copies the texture of platform render target a_source into the texture a_destination's shader resource
+			 * view shows, on the current context. For the thread that draws.
+			 */
+			void CopyRenderTargetToRenderTargetCopy(std::uint32_t a_source, std::uint32_t a_destination)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CopyRenderTargetToRenderTargetCopy);
+				static REL::Relocation<func_t> func{ REL::VariantID(792928, 2277004, 0x1D9A2B0) };  // VR: checked
+				return func(this, a_source, a_destination);
+			}
+
 			// members
 			bool skipNextPresent;  // 00
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -1447,6 +1523,81 @@ namespace RE
 				using func_t = decltype(&BSGraphics::RenderTargetManager::InitializeTargets);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1199591, 2277232) };  // VR: checked
 				return func(this);
+			}
+
+			// Binds the cube map render target's texture to the pixel shader's texture slot a_slot. For the thread that draws.
+			void SetTextureCubeMap(std::uint32_t a_slot, std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetTextureCubeMap);
+				static REL::Relocation<func_t> func{ REL::VariantID(673807, 2277204, 0x1DBA730) };  // VR: checked
+				return func(this, a_slot, a_target);
+			}
+
+			/**
+			 * Binds the render target's texture (its copy with a_copy) to the vertex shader's texture slot a_slot, with
+			 * a_addressMode. For the thread that draws.
+			 */
+			void SetVSTextureRenderTarget(std::uint32_t a_slot, std::int32_t a_target, TextureAddressMode a_addressMode, bool a_copy)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetVSTextureRenderTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(1457821, 2277205, 0x1DBA7B0) };  // VR: checked
+				return func(this, a_slot, a_target, a_addressMode, a_copy);
+			}
+
+			// Binds the depth of the depth stencil target to the vertex shader's texture slot a_slot, with a_addressMode.
+			void SetVSTextureDepthStencil(std::uint32_t a_slot, std::int32_t a_target, TextureAddressMode a_addressMode)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetVSTextureDepthStencil);
+				static REL::Relocation<func_t> func{ REL::VariantID(127698, 2277206, 0x1DBA890) };  // VR: checked
+				return func(this, a_slot, a_target, a_addressMode);
+			}
+
+			// Binds the render target's texture (its copy with a_copy) to the compute shader's texture slot a_slot.
+			void SetCSTextureRenderTarget(std::uint32_t a_slot, std::int32_t a_target, bool a_copy)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetCSTextureRenderTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(1243900, 2277209, 0x1DBAA80) };  // VR: checked
+				return func(this, a_slot, a_target, a_copy);
+			}
+
+			// Binds the depth of the depth stencil target to the compute shader's texture slot a_slot.
+			void SetCSTextureDepthStencil(std::uint32_t a_slot, std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetCSTextureDepthStencil);
+				static REL::Relocation<func_t> func{ REL::VariantID(1323047, 2277210, 0x1DBAB10) };  // VR: checked
+				return func(this, a_slot, a_target);
+			}
+
+			// Binds the render target's unordered access view to the compute shader's slot a_slot; a negative target unbinds it.
+			void SetCSUnorderedAccessTarget(std::uint32_t a_slot, std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetCSUnorderedAccessTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(963898, 2277211, 0x1DBAB90) };  // VR: checked
+				return func(this, a_slot, a_target);
+			}
+
+			// Copies the render target's image to the clipboard, through the renderer.
+			void CopyRenderTargetToClipboard(std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::CopyRenderTargetToClipboard);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1295596, 2277217) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			// Takes the cube map render target for the caller, making its texture when it has none; ReleaseCubemap gives it
+			// back. As AcquireRenderTarget.
+			void AcquireCubemap(std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::AcquireCubemap);
+				static REL::Relocation<func_t> func{ REL::VariantID(563587, 2277223, 0x1DBAFB0) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			void ReleaseCubemap(std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::ReleaseCubemap);
+				static REL::Relocation<func_t> func{ REL::VariantID(469959, 2277224, 0x1DBB020) };  // VR: checked
+				return func(this, a_target);
 			}
 
 			/**

@@ -239,6 +239,31 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(PrimaryPlayerActivatePickRefEvent) == 0x08);
+
+	/**
+	 * VR only: the reference the secondary wand's activation points at, sent when it changes; no value while it points
+	 * at none. HUDRolloverModelSecondary keeps the current value. Null off VR.
+	 */
+	class SecondaryPlayerActivatePickRefEvent :
+		public BSTValueEvent<ObjectRefHandle>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<SecondaryPlayerActivatePickRefEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC7FD0) };  // VR: checked
+			if (!singleton.address()) {
+				return nullptr;
+			}
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(SecondaryPlayerActivatePickRefEvent) == 0x08);
 #endif
 
 	/**
@@ -281,5 +306,51 @@ namespace RE
 	static_assert(sizeof(ViewCasterUpdateEvent) == 0x48);
 #else
 	static_assert(sizeof(ViewCasterUpdateEvent) == 0x40);
+#endif
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * VR only: the primary wand caster's update, sent when what it points at changes. The wand's BSTValueEventSource
+	 * keeps the current value (ViewCasterPrimaryWand::updateEventSource). Not in the cross build, whose
+	 * ViewCasterUpdateData has flat's size.
+	 */
+	class PrimaryWandViewCasterUpdateEvent :
+		public BSTValueEvent<ViewCasterUpdateData>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<PrimaryWandViewCasterUpdateEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC0430) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(PrimaryWandViewCasterUpdateEvent) == 0x48);
+
+	/**
+	 * VR only: the secondary wand caster's update, as PrimaryWandViewCasterUpdateEvent is the primary's.
+	 */
+	class SecondaryWandViewCasterUpdateEvent :
+		public BSTValueEvent<ViewCasterUpdateData>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<SecondaryWandViewCasterUpdateEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC0428) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(SecondaryWandViewCasterUpdateEvent) == 0x48);
 #endif
 }

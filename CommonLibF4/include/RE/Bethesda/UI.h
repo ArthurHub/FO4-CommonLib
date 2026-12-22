@@ -82,6 +82,52 @@ namespace RE
 			return func(this, a_customRendererName);
 		}
 
+		/**
+		 * Hands the cached shader-FX quads of every menu on the stack that copies quads to the custom renderer
+		 * a_customRendererName (PassesRenderConditionText) to it; whether any menu did. A step of that renderer's pass.
+		 */
+		bool CopyQuadsToCustomRenderer(const BSFixedString& a_customRendererName)
+		{
+			using func_t = decltype(&UI::CopyQuadsToCustomRenderer);
+			static REL::Relocation<func_t> func{ REL::VariantID(164973, 2284759, 0x20CC590) };  // VR: checked
+			return func(this, a_customRendererName);
+		}
+
+		/**
+		 * Whether a menu on the stack renders through the custom renderer a_customRendererName (PassesRenderConditionText
+		 * in image space) and is shown now (IsMenuDisplayEnabled).
+		 */
+		[[nodiscard]] bool CustomRenderHasMenus(const BSFixedString& a_customRendererName)
+		{
+			using func_t = decltype(&UI::CustomRenderHasMenus);
+			static REL::Relocation<func_t> func{ REL::VariantID(1574554, 2284758, 0x20CC550) };  // VR: tested
+			return func(this, a_customRendererName);
+		}
+
+		/**
+		 * The topmost menu on the stack whose depthPriority is below a_belowDepth; null when there is none.
+		 */
+		[[nodiscard]] Scaleform::Ptr<IMenu> GetTopMenu(UI_DEPTH_PRIORITY a_belowDepth)
+		{
+			using func_t = void (*)(UI*, Scaleform::Ptr<IMenu>&, UI_DEPTH_PRIORITY);
+			static REL::Relocation<func_t> func{ REL::VariantID(1569932, 2284753, 0x20CAF10) };  // VR: tested
+			Scaleform::Ptr<IMenu>          menu;
+			func(this, menu, a_belowDepth);
+			return menu;
+		}
+
+		/**
+		 * Renders, each in a Scaleform scene of its own, the menus on the stack that render through the custom renderer
+		 * a_customRendererName in image space, into the current render target: drawn when a_draw is set and the menu is
+		 * shown, captured only otherwise. Whether one was shown. A render-thread step of that renderer's pass.
+		 */
+		bool ImageSpace_RenderMenus(const BSFixedString& a_customRendererName, bool a_draw)
+		{
+			using func_t = decltype(&UI::ImageSpace_RenderMenus);
+			static REL::Relocation<func_t> func{ REL::VariantID(337550, 2284760, 0x20CC5D0) };  // VR: checked
+			return func(this, a_customRendererName, a_draw);
+		}
+
 		template <class T>
 		[[nodiscard]] BSTEventSource<T>* GetEventSource()
 		{

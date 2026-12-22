@@ -247,6 +247,17 @@ namespace RE
 
 		~BSTerrainEffect() override;
 
+		/**
+		 * Sets the effect up on a_target with the model a_modelPath, at its place and in its physics world, in
+		 * a_physGroup. Returns whether the effect is initialized; nothing again once it is.
+		 */
+		bool SetupTerrainEffect(const char* a_modelPath, const ObjectRefHandle& a_target, std::uint32_t a_physGroup)
+		{
+			using func_t = decltype(&BSTerrainEffect::SetupTerrainEffect);
+			static REL::Relocation<func_t> func{ REL::VariantID(39644, 2212180, 0x729580) };  // VR: checked
+			return func(this, a_modelPath, a_target, a_physGroup);
+		}
+
 		// members
 		NiQuaternion                              orientation;         // 38
 		NiPoint3                                  position;            // 48

@@ -170,6 +170,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(781358, 2196825) };  // VR: tested
 			return func(this, a_parentScene, a_target, a_type);
 		}
+
+		/**
+		 * Resets the speech challenge state of each of the action's four response topics.
+		 */
+		void ResetSpeechChallengeInfo()
+		{
+			using func_t = decltype(&BGSSceneActionPlayerDialogue::ResetSpeechChallengeInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1102187, 2196818) };  // VR: tested
+			return func(this);
+		}
 	};
 	static_assert(sizeof(BGSSceneActionPlayerDialogue) == 0xE8);
 

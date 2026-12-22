@@ -676,6 +676,47 @@ namespace RE
 		// the game loads its data files: called later, it breaks the loaded data.
 		static constexpr REL::RelocationID LoadTextureChunkID{ 954557, 2193423 };  // VR: checked
 
+		/**
+		 * True when a_other isn't a TESTexture or names another texture, false for the same name.
+		 */
+		[[nodiscard]] bool CompareComponent(BaseFormComponent* a_other) const
+		{
+			using func_t = decltype(&TESTexture::CompareComponent);
+			static REL::Relocation<func_t> func{ REL::VariantID(290883, 2193417, 0x16FE80) };  // VR: tested
+			return func(this, a_other);
+		}
+
+		/**
+		 * a_form's texture name when it is a TESTexture, else the name another getter finds for it (a_ref may help
+		 * there); "" when neither has one.
+		 */
+		[[nodiscard]] static const char* GetTextureName(TESForm* a_form, TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESTexture::GetTextureName);
+			static REL::Relocation<func_t> func{ REL::VariantID(63246, 2193425, 0x1702C0) };  // VR: tested
+			return func(a_form, a_ref);
+		}
+
+		/**
+		 * The same for a_form's message icon (BGSMessageIcon).
+		 */
+		[[nodiscard]] static const char* GetMessageIconName(TESForm* a_form, TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESTexture::GetMessageIconName);
+			static REL::Relocation<func_t> func{ REL::VariantID(408656, 2193426, 0x170340) };  // VR: tested
+			return func(a_form, a_ref);
+		}
+
+		/**
+		 * The length of a_form's texture name when it is a TESTexture, else 0.
+		 */
+		[[nodiscard]] static std::uint32_t GetTextureNameLength(TESForm* a_form)
+		{
+			using func_t = decltype(&TESTexture::GetTextureNameLength);
+			static REL::Relocation<func_t> func{ REL::VariantID(1473045, 2193424, 0x170280) };  // VR: tested
+			return func(a_form);
+		}
+
 		// members
 		BSFixedString textureName;  // 08
 	};
@@ -1382,6 +1423,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSSkinForm };
 		static constexpr auto VTABLE{ VTABLE::BGSSkinForm };
 
+		/**
+		 * The skin of a_form's BGSSkinForm (formSkin); null when a_form has none.
+		 */
+		[[nodiscard]] static TESObjectARMO* QFormSkin(TESForm* a_form)
+		{
+			using func_t = decltype(&BGSSkinForm::QFormSkin);
+			static REL::Relocation<func_t> func{ REL::VariantID(1217417, 2192856, 0x14DF50) };  // VR: tested
+			return func(a_form);
+		}
+
+		/**
+		 * The editor ID of a_form's skin (QFormSkin), "" without one.
+		 */
+		[[nodiscard]] static const char* GetFormSkinEditorID(TESForm* a_form)
+		{
+			using func_t = decltype(&BGSSkinForm::GetFormSkinEditorID);
+			static REL::Relocation<func_t> func{ REL::VariantID(1389646, 2192857, 0x14DF90) };  // VR: tested
+			return func(a_form);
+		}
+
 		// members
 		TESObjectARMO* formSkin;  // 08
 	};
@@ -1602,6 +1663,17 @@ namespace RE
 			return func(this, a_outString, a_form);
 		}
 
+		/**
+		 * Reads the description's text, unformatted, from the file of a_owner (the form this description is part of)
+		 * into a_out; a_out stays empty without an owner or its file.
+		 */
+		void LoadDescriptionFromFile(BSStringT<char>& a_out, TESForm* a_owner)
+		{
+			using func_t = decltype(&TESDescription::LoadDescriptionFromFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(150665, 2193022) };  // VR: tested
+			return func(this, a_out, a_owner);
+		}
+
 		// members
 		std::uint32_t        fileOffset;       // 08
 		std::uint32_t        chunkOffset;      // 0C
@@ -1684,6 +1756,18 @@ namespace RE
 			return func(a_form, a_name);
 		}
 
+		/**
+		 * Whether a_other differs from this name: true when its form isn't a TESFullName or its GetFullName isn't the
+		 * same text, false when they are equal. The engine casts a_other's complete object, so another component of
+		 * the same form compares equal.
+		 */
+		[[nodiscard]] bool CompareComponent(BaseFormComponent* a_other) const
+		{
+			using func_t = decltype(&TESFullName::CompareComponent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(712589, 2193214) };  // VR: tested
+			return func(this, a_other);
+		}
+
 		// members
 		BGSLocalizedString fullName;  // 08
 	};
@@ -1752,6 +1836,28 @@ namespace RE
 			using func_t = decltype(&TESModel::QueueAddons);
 			static REL::Relocation<func_t> func{ REL::RelocationID(573534, 2193307) };  // VR: checked
 			return func(this, a_parent, a_priority);
+		}
+
+		/**
+		 * The length of a_form's model path: its TESModel's, or a biped object's world model (GetWorldTESModel); 0
+		 * without one.
+		 */
+		[[nodiscard]] static std::uint32_t GetModelLength(TESForm* a_form)
+		{
+			using func_t = decltype(&TESModel::GetModelLength);
+			static REL::Relocation<func_t> func{ REL::VariantID(694547, 2193303, 0x1671B0) };  // VR: tested
+			return func(a_form);
+		}
+
+		/**
+		 * Writes a_form's model path with its extension replaced by "_far.NIF" into a_out (0x104 characters); a_out
+		 * stays as it was when a_form has no TESModel.
+		 */
+		static void GetDistantModelName(char* a_out, TESForm* a_form)
+		{
+			using func_t = decltype(&TESModel::GetDistantModelName);
+			static REL::Relocation<func_t> func{ REL::VariantID(680869, 2193305, 0x1672D0) };  // VR: tested
+			return func(a_out, a_form);
 		}
 
 		// members
@@ -2064,6 +2170,107 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The aggression of the AI data (aiData.aggression, 0 to 3: unaggressive to frenzied).
+		 */
+		[[nodiscard]] std::uint8_t GetAggression() const
+		{
+			using func_t = decltype(&TESAIForm::GetAggression);
+			static REL::Relocation<func_t> func{ REL::RelocationID(237587, 2192945) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets aiData.aggression (2 bits). a_markChanged marks the TESActorBase this component is part of changed
+		 * (AddChange(8)): only for an actor base's TESAIForm, which the engine finds at this - 0xF8.
+		 */
+		void SetAggression(std::uint8_t a_aggression, bool a_markChanged)
+		{
+			using func_t = decltype(&TESAIForm::SetAggression);
+			static REL::Relocation<func_t> func{ REL::RelocationID(676585, 2192946) };  // VR: tested
+			return func(this, a_aggression, a_markChanged);
+		}
+
+		/**
+		 * The assistance of the AI data (aiData.assistance, 0 to 2: helps nobody, allies, friends and allies).
+		 */
+		[[nodiscard]] std::uint8_t GetAssistance() const
+		{
+			using func_t = decltype(&TESAIForm::GetAssistance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(410077, 2192947) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The value of the game setting a confidence level (0 to 4) stands for; 0 for a higher level.
+		 */
+		[[nodiscard]] static float GetConfidenceLevel(std::uint8_t a_confidence)
+		{
+			using func_t = decltype(&TESAIForm::GetConfidenceLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(316987, 2192949) };  // VR: tested
+			return func(a_confidence);
+		}
+
+		/**
+		 * Sets aiData.confidence (3 bits); a_markChanged as SetAggression's.
+		 */
+		void SetConfidence(std::uint8_t a_confidence, bool a_markChanged)
+		{
+			using func_t = decltype(&TESAIForm::SetConfidence);
+			static REL::Relocation<func_t> func{ REL::RelocationID(130489, 2192952) };  // VR: tested
+			return func(this, a_confidence, a_markChanged);
+		}
+
+		/**
+		 * The energy of the AI data (aiData.energy).
+		 */
+		[[nodiscard]] std::uint8_t GetEnergy() const
+		{
+			using func_t = decltype(&TESAIForm::GetEnergy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(303150, 2192953) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets aiData.energy (8 bits); a_markChanged as SetAggression's.
+		 */
+		void SetEnergy(std::uint8_t a_energy, bool a_markChanged)
+		{
+			using func_t = decltype(&TESAIForm::SetEnergy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(742280, 2192954) };  // VR: tested
+			return func(this, a_energy, a_markChanged);
+		}
+
+		/**
+		 * aiData.noSlowApproach: whether the actor skips the slow approach inside its aggression radius.
+		 */
+		[[nodiscard]] bool GetNoSlowApproachAggroRadius() const
+		{
+			using func_t = decltype(&TESAIForm::GetNoSlowApproachAggroRadius);
+			static REL::Relocation<func_t> func{ REL::RelocationID(9208, 2192958) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Makes aiPackList a copy of a_source's: the list is cleared, then a_source's packages are appended in order.
+		 */
+		void CopyAIPackageList(const TESAIForm* a_source)
+		{
+			using func_t = decltype(&TESAIForm::CopyAIPackageList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(942198, 2192944) };  // VR: tested
+			return func(this, a_source);
+		}
+
+		/**
+		 * Appends a_package to aiPackList; nothing for null.
+		 */
+		void AddPackage(TESPackage* a_package)
+		{
+			using func_t = decltype(&TESAIForm::AddPackage);
+			static REL::Relocation<func_t> func{ REL::VariantID(794229, 2192960, 0x153B70) };  // VR: tested
+			return func(this, a_package);
+		}
+
 		// members
 		AIDATA_GAME aiData;      // 08
 		PackageList aiPackList;  // 18
@@ -2086,6 +2293,59 @@ namespace RE
 			using func_t = decltype(&TESBipedModelForm::GetWorldTESModel);
 			static REL::Relocation<func_t> func{ REL::RelocationID(204095, 2192980) };  // VR: tested
 			return func(this, a_sex);
+		}
+
+		/**
+		 * An armor's TESBipedModelForm; null for null or any other form type.
+		 */
+		[[nodiscard]] static TESBipedModelForm* GetFormAsBipedModel(TESForm* a_form)
+		{
+			using func_t = decltype(&TESBipedModelForm::GetFormAsBipedModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(684298, 2192975) };  // VR: tested
+			return func(a_form);
+		}
+
+		/**
+		 * a_form's inventory icon for the sex of a_ref's actor base (the male one without a ref, or when the female one
+		 * is empty); null when a_form isn't a TESBipedModelForm.
+		 */
+		[[nodiscard]] static const char* GetIcon(TESForm* a_form, TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESBipedModelForm::GetIcon);
+			static REL::Relocation<func_t> func{ REL::VariantID(1561721, 2192976, 0x154490) };  // VR: tested
+			return func(a_form, a_ref);
+		}
+
+		/**
+		 * a_form's message icon, chosen by sex as GetIcon does; null when a_form isn't a TESBipedModelForm.
+		 */
+		[[nodiscard]] static const char* GetMessageIcon(TESForm* a_form, TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESBipedModelForm::GetMessageIcon);
+			static REL::Relocation<func_t> func{ REL::VariantID(936160, 2192977, 0x154560) };  // VR: tested
+			return func(a_form, a_ref);
+		}
+
+		/**
+		 * a_form's world model path (worldModel's GetModel), chosen by sex as GetIcon does; null when a_form isn't a
+		 * TESBipedModelForm.
+		 */
+		[[nodiscard]] static const char* GetWorldModel(TESForm* a_form, TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESBipedModelForm::GetWorldModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(749981, 2192978) };  // VR: tested
+			return func(a_form, a_ref);
+		}
+
+		/**
+		 * a_out = a_maleName with its first "\M\" folder turned into "\F\"; empty when the name
+		 * is null, empty or has no such folder.
+		 */
+		static void CalcFemaleFilename(const char* a_maleName, BSStringT<char>& a_out)
+		{
+			using func_t = decltype(&TESBipedModelForm::CalcFemaleFilename);
+			static REL::Relocation<func_t> func{ REL::VariantID(1240610, 2192984, 0x154940) };  // VR: tested
+			return func(a_maleName, a_out);
 		}
 
 		// members

@@ -66,14 +66,85 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Starts the renderer's frame: the HAL's BeginFrame. The UI's render pass calls it once a frame, before its scenes.
+		 */
+		void BeginFrame()
+		{
+			using func_t = decltype(&BSScaleformRenderer::BeginFrame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(671681, 2284939) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Captures a movie's latest snapshot through its display handle and, when one was captured and a_draw is set,
+		 * draws it with the Renderer2D; whether a snapshot was captured.
+		 */
+		bool DisplayMovie(Scaleform::Render::DisplayHandle<Scaleform::Render::TreeRoot>& a_handle, bool a_draw)
+		{
+			using func_t = decltype(&BSScaleformRenderer::DisplayMovie);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1096456, 2284943) };  // VR: checked
+			return func(this, a_handle, a_draw);
+		}
+
+		/**
+		 * Ends the renderer's frame: clears the contexts' per-frame capture flags (RenderNotify::EndFrameContextNotify)
+		 * and calls the HAL's EndFrame.
+		 */
+		void EndFrame()
+		{
+			using func_t = decltype(&BSScaleformRenderer::EndFrame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1282872, 2284940) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether Initialize has run and the device wasn't lost since. Reads the flag where each runtime has it:
+		 * initialized below is 1.10.163's place.
+		 */
+		[[nodiscard]] bool IsInitialized() const noexcept
+		{
+			return REL::RelocateMember<const bool>(this, REL::Module::IsVR() ? 0x4F0 : (REL::Module::IsNG() ? 0x398 : 0x390));
+		}
+
+		/**
+		 * Tells the HAL its device is lost and marks the renderer uninitialized, so Initialize runs again.
+		 */
+		void LostDevice()
+		{
+			using func_t = decltype(&BSScaleformRenderer::LostDevice);
+			static REL::Relocation<func_t> func{ REL::VariantID(975466, 2284946, 0x20D7AD0, 4494017) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Points the HAL at the render target BSGraphics renders to now, making the Scaleform target for it on first use.
+		 * Nothing before Initialize.
+		 */
+		void SetCurrentRenderTarget()
+		{
+			using func_t = decltype(&BSScaleformRenderer::SetCurrentRenderTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1175949, 2284944) };  // VR: checked
+			return func(this);
+		}
+
 		// members
-		Scaleform::Ptr<Scaleform::Render::Renderer2D>     renderer;            // 058
-		Scaleform::Ptr<Scaleform::Render::HAL>            renderConfig;        // 060
-		Scaleform::Ptr<Scaleform::Render::TextureManager> textureManager;      // 068
-		Scaleform::Render::RenderTarget*                  renderTargets[100];  // 070
-		bool                                              initialized;         // 390
+		Scaleform::Ptr<Scaleform::Render::Renderer2D>     renderer;        // 058
+		Scaleform::Ptr<Scaleform::Render::HAL>            renderConfig;    // 060
+		Scaleform::Ptr<Scaleform::Render::TextureManager> textureManager;  // 068
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		Scaleform::Render::RenderTarget* renderTargets[144];  // 070
+		bool                             initialized;         // 4F0
+#else
+		Scaleform::Render::RenderTarget* renderTargets[100];  // 070
+		bool                             initialized;         // 390 - 1.10.163's: 1.10.984 and later have it at 398, see IsInitialized()
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSScaleformRenderer) == 0x4F8);
+#else
 	static_assert(sizeof(BSScaleformRenderer) == 0x398);
+#endif
 
 	struct BSTranslator
 	{
@@ -157,6 +228,51 @@ namespace RE
 			stl::zstring  a_menuObjPath = ""sv,
 			ScaleModeType a_scaleMode = ScaleModeType::kShowAll,
 			float         a_backgroundAlpha = 0.0F);
+
+		/**
+		 * Whether every character of a_name is one of validNameChars, byte by byte; false for an empty name.
+		 */
+		[[nodiscard]] bool IsNameValidANSI(const char* a_name)
+		{
+			using func_t = decltype(&BSScaleformManager::IsNameValidANSI);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1333255, 2287433) };  // VR: tested
+			return func(this, a_name);
+		}
+
+		/**
+		 * Whether every character of a_name is one of validNameChars, both read as UTF-8; false for an empty name.
+		 */
+		[[nodiscard]] bool IsNameValidUTF8(const char* a_name)
+		{
+			using func_t = decltype(&BSScaleformManager::IsNameValidUTF8);
+			static REL::Relocation<func_t> func{ REL::RelocationID(708697, 2287434) };  // VR: tested
+			return func(this, a_name);
+		}
+
+		/**
+		 * Reads the game's font configuration and loads the font libraries and font maps it names. It runs once while
+		 * the game starts, from BSScaleformManager's constructor: hook ParseFontConfigID to add fonts; called again, it
+		 * loads them again.
+		 */
+		void ParseFontConfig()
+		{
+			using func_t = decltype(&BSScaleformManager::ParseFontConfig);
+			static REL::Relocation<func_t> func{ REL::RelocationID(272576, 2287431) };  // VR: checked
+			return func(this);
+		}
+
+		static constexpr REL::RelocationID ParseFontConfigID{ 272576, 2287431 };  // VR: checked
+
+		/**
+		 * Makes textManager, the text drawn outside movies, from a_movieDef's fonts with the default text format, unless
+		 * there is one already. ParseFontConfig calls it with the font library's movie.
+		 */
+		void SetupTextManager(Scaleform::GFx::MovieDef* a_movieDef)
+		{
+			using func_t = decltype(&BSScaleformManager::SetupTextManager);
+			static REL::Relocation<func_t> func{ REL::RelocationID(908515, 2287432) };  // VR: checked
+			return func(this, a_movieDef);
+		}
 
 		// members
 		Scaleform::GFx::Loader*                         loader;          // 10

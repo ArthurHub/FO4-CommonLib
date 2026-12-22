@@ -536,6 +536,7 @@ namespace RE
 	class BGSPreviewTransform;
 	class BGSSaveFormBuffer;
 	class BGSSceneAction;
+	class BGSSceneActionStartScene;
 	class BGSSoundDescriptor;
 	class BSGeometry;
 	class BSMultiBoundNode;
@@ -1180,6 +1181,148 @@ namespace RE
 			using func_t = decltype(&TESForm::SetObstacle);
 			static REL::Relocation<func_t> func{ REL::RelocationID(123283, 2193127) };  // VR: tested
 			return func(this, a_set);
+		}
+
+		/**
+		 * Initializes the form from what its record loaded (InitItemImpl) unless it is initialized already (formFlags
+		 * bit 3), then sets that bit.
+		 */
+		void InitItem()
+		{
+			using func_t = decltype(&TESForm::InitItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1420843, 2193090) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets or clears formFlags bit 0 (the master-file flag of a form's record); the form isn't marked changed.
+		 */
+		void SetMaster(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetMaster);
+			static REL::Relocation<func_t> func{ REL::RelocationID(683163, 2193119) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears the persistent flag (formFlags bit 10, kFormFlag_Persistent); the form isn't marked changed.
+		 */
+		void SetPersistentFlag(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetPersistentFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(641759, 2193128) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears formFlags bit 13; the form isn't marked changed.
+		 */
+		void SetEmpty(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetEmpty);
+			static REL::Relocation<func_t> func{ REL::RelocationID(548496, 2193130) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears formFlags bit 13, the bit SetEmpty sets (the engine has both); the form isn't marked changed.
+		 */
+		void SetResetDestruct(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetResetDestruct);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1425560, 2193131) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * Sets or clears formFlags bit 26; when it changes, the form is marked changed (AddChange(1)).
+		 */
+		void SetVATSTargetOverride(bool a_set)
+		{
+			using func_t = decltype(&TESForm::SetVATSTargetOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(627997, 2193134) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		/**
+		 * GetFormComponent for a form taken as a form of a_formType (an ENUM_FORM_ID): a_form's component of a_type,
+		 * null where that form type has no such component.
+		 */
+		[[nodiscard]] static BaseFormComponent* GetFormComponentFromForm(TESForm* a_form, std::uint32_t a_formType, std::uint32_t a_type)
+		{
+			using func_t = decltype(&TESForm::GetFormComponentFromForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(27983, 2193075) };  // VR: tested
+			return func(a_form, a_formType, a_type);
+		}
+
+		/**
+		 * The form type of a form ID: the loaded form's, else the type the engine keeps for an unloaded ID.
+		 */
+		[[nodiscard]] static ENUM_FORM_ID GetFormTypeByNumericID(TESFormID a_formID)
+		{
+			using func_t = std::uint8_t (*)(TESFormID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1061807, 2193091) };  // VR: tested
+			return static_cast<ENUM_FORM_ID>(func(a_formID));
+		}
+
+		/**
+		 * Whether a_formID is in the engine's set of reserved unloaded form IDs (ReserveUnloadedFormID).
+		 */
+		[[nodiscard]] static bool IsUnloadedFormID(TESFormID a_formID)
+		{
+			using func_t = decltype(&TESForm::IsUnloadedFormID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(395229, 2193098) };  // VR: tested
+			return func(a_formID);
+		}
+
+		/**
+		 * Adds a_formID to the set of unloaded form IDs, under its lock.
+		 */
+		static void ReserveUnloadedFormID(TESFormID a_formID)
+		{
+			using func_t = decltype(&TESForm::ReserveUnloadedFormID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(63564, 2193096) };  // VR: tested
+			return func(a_formID);
+		}
+
+		/**
+		 * Takes a_formID out of the set of unloaded form IDs, under its lock.
+		 */
+		static void ReleaseUnloadedFormID(TESFormID a_formID)
+		{
+			using func_t = decltype(&TESForm::ReleaseUnloadedFormID);
+			static REL::Relocation<func_t> func{ REL::VariantID(582008, 2193097, 0x159BE0) };  // VR: tested
+			return func(a_formID);
+		}
+
+		/**
+		 * The first file of the form's sourceFiles: the file that owns it.
+		 */
+		[[nodiscard]] TESFile* GetOwnerMaster() const
+		{
+			using func_t = decltype(&TESForm::GetOwnerMaster);
+			static REL::Relocation<func_t> func{ REL::RelocationID(844793, 2193105) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Writes a chunk ID's four characters, low byte first, and a NUL into a_buffer; nothing when a_size is below 5.
+		 */
+		static void ChunkIDToString(CHUNK_ID a_chunkID, char* a_buffer, std::uint32_t a_size)
+		{
+			using func_t = decltype(&TESForm::ChunkIDToString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(910603, 2193109) };  // VR: tested
+			return func(a_chunkID, a_buffer, a_size);
+		}
+
+		/**
+		 * formFlags bit 30 for a weapon or an armor addon (WEAP, ARMA); false for any other form type.
+		 */
+		[[nodiscard]] bool GetHiResFirstPerson() const
+		{
+			using func_t = decltype(&TESForm::GetHiResFirstPerson);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1135193, 2193115) };  // VR: tested
+			return func(this);
 		}
 
 		// members
@@ -2088,6 +2231,16 @@ namespace RE
 			return func(this, a_createIfMissing);
 		}
 
+		/**
+		 * The worldspace of an exterior cell; null for an interior.
+		 */
+		[[nodiscard]] TESWorldSpace* GetWorldSpace() const
+		{
+			using func_t = decltype(&TESObjectCELL::GetWorldSpace);
+			static REL::Relocation<func_t> func{ REL::RelocationID(968674, 2199522) };  // VR: tested
+			return func(this);
+		}
+
 		[[nodiscard]] NiAVObject* Pick(bhkPickData& pd)
 		{
 			using func_t = decltype(&TESObjectCELL::Pick);
@@ -2376,6 +2529,167 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Takes the cell out of the loaded world: its references' 3D, land, physics and combined objects, back to the
+		 * loaded state. Does nothing unless the cell is attached or attaching.
+		 */
+		void Detach(bool a_unk1, bool a_unk2)
+		{
+			using func_t = decltype(&TESObjectCELL::Detach);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1226169, 2200400) };  // VR: checked
+			return func(this, a_unk1, a_unk2);
+		}
+
+		/**
+		 * Makes the cell's 3D, its root node and child nodes, unless it has it already.
+		 */
+		void Load3D()
+		{
+			using func_t = decltype(&TESObjectCELL::Load3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1116612, 2200233) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The cell's root node (its loaded data's cell3D), null while the cell has no loaded data.
+		 */
+		[[nodiscard]] NiNode* Get3D() const
+		{
+			using func_t = decltype(&TESObjectCELL::Get3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(485340, 2200234) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The node of the cell's light markers (its loaded data's lightMarkerNode), null without loaded data.
+		 */
+		[[nodiscard]] NiNode* LightMarkerNode()
+		{
+			using func_t = decltype(&TESObjectCELL::LightMarkerNode);
+			static REL::Relocation<func_t> func{ REL::VariantID(203398, 2200396, 0x3A6290) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The node of the cell's sound markers (its loaded data's soundMarkerNode), null without loaded data.
+		 */
+		[[nodiscard]] NiNode* SoundMarkerNode()
+		{
+			using func_t = decltype(&TESObjectCELL::SoundMarkerNode);
+			static REL::Relocation<func_t> func{ REL::VariantID(282683, 2200397, 0x3A6340) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Adds the handles of the cell's map marker references to a_markers, under the cell's reference lock.
+		 */
+		void AddMapMarkersToList(BSTArray<ObjectRefHandle>& a_markers)
+		{
+			using func_t = decltype(&TESObjectCELL::AddMapMarkersToList);
+			static REL::Relocation<func_t> func{ REL::VariantID(352576, 2200328, 0x39F8E0) };  // VR: tested
+			return func(this, a_markers);
+		}
+
+		/**
+		 * Sets or clears the cell's persistent flag (formFlags bit 10, GetPersistentCell).
+		 */
+		void SetPersistentCell(bool a_persistent)
+		{
+			using func_t = decltype(&TESObjectCELL::SetPersistentCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1573838, 2200178) };  // VR: tested
+			return func(this, a_persistent);
+		}
+
+		/**
+		 * Whether the cell's precombined geometry is loaded: its loaded data has some, or the cell has none to load.
+		 */
+		[[nodiscard]] bool HasLoadedCombinedObjects() const
+		{
+			using func_t = decltype(&TESObjectCELL::HasLoadedCombinedObjects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(309573, 2200247) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the cell's lock list applies: it has a lock list, and that list isn't an empty form list.
+		 */
+		[[nodiscard]] bool GetHasLockList()
+		{
+			using func_t = decltype(&TESObjectCELL::GetHasLockList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(216447, 2200249) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The count of the cell's queued critical references (its loaded data's), 0 without loaded data.
+		 */
+		[[nodiscard]] std::int32_t GetCriticalQueuedRefCount()
+		{
+			using func_t = decltype(&TESObjectCELL::GetCriticalQueuedRefCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(706793, 2200420) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Counts up the cell's queued critical references (its loaded data's, which it must have).
+		 */
+		void IncCriticalQueuedRefCount()
+		{
+			using func_t = decltype(&TESObjectCELL::IncCriticalQueuedRefCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(878972, 2200421) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Counts up the cell's queued references (its loaded data's, which it must have).
+		 */
+		void IncQueuedRefCount()
+		{
+			using func_t = decltype(&TESObjectCELL::IncQueuedRefCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1238484, 2200418) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Counts up the queued distant references of the cell a_ref stands in, as DecQueuedDistantRefCount counts down.
+		 */
+		void IncQueuedDistantRefCount(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESObjectCELL::IncQueuedDistantRefCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(519873, 2200423) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Loads the cell's precombined visibility data from its file in the plugin's folder, and attaches it.
+		 */
+		void LoadAndAttachVisibilityData()
+		{
+			using func_t = decltype(&TESObjectCELL::LoadAndAttachVisibilityData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(558001, 2200383) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes a physics world centred on a_center, for a_cell's interior (null for the exterior one). Static.
+		 */
+		static bhkWorld* CreateWorld(const NiPoint3& a_center, TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&TESObjectCELL::CreateWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(21152, 2200459) };  // VR: checked
+			return func(a_center, a_cell);
+		}
+
+		/**
+		 * Moves the origin of the exterior physics world (ExteriorCellSingleton) to a_point. Static.
+		 */
+		static void MoveExteriorWorld(const NiPoint3& a_point)
+		{
+			using func_t = decltype(&TESObjectCELL::MoveExteriorWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1123706, 2200460) };  // VR: checked
+			return func(a_point);
+		}
+
 		// members
 		BSSpinLock                             grassCreateLock;  // 30
 		BSSpinLock                             grassTaskLock;    // 38
@@ -2624,6 +2938,18 @@ namespace RE
 			using func_t = decltype(&TESTopic::InitDialogueItem);
 			static REL::Relocation<func_t> func{ REL::RelocationID(49777, 2208360) };  // VR: tested
 			return func(this, a_outItem, a_speaker, a_target, a_info, a_previousTopic, a_conversationList);
+		}
+
+		/**
+		 * Appends to a_infos the topic's infos a_speaker may say to a_target now (their conditions pass). False, with
+		 * nothing added, for a deleted topic, one without infos, or when its quest's conditions (QConditions) fail for
+		 * a_speaker, which the player skips. The engine sets a_flag (false first).
+		 */
+		bool GetAllMatchingInfos(BSTArray<TESTopicInfo*>* a_infos, bool& a_flag, TESObjectREFR* a_speaker, TESObjectREFR* a_target, bool a_arg5, TESTopic* a_previousTopic)
+		{
+			using func_t = decltype(&TESTopic::GetAllMatchingInfos);
+			static REL::Relocation<func_t> func{ REL::RelocationID(765603, 2208364) };  // VR: tested
+			return func(this, a_infos, a_flag, a_speaker, a_target, a_arg5, a_previousTopic);
 		}
 
 		// members
@@ -3932,6 +4258,16 @@ namespace RE
 			return func(this, a_cleared);
 		}
 
+		/**
+		 * The location's encounter zone; without one and with a_checkParents, the nearest parent's. Null when none has one.
+		 */
+		[[nodiscard]] BGSEncounterZone* GetEncounterZone(bool a_checkParents) const
+		{
+			using func_t = decltype(&BGSLocation::GetEncounterZone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(26501, 2199626) };  // VR: tested
+			return func(this, a_checkParents);
+		}
+
 		// members
 		BGSLocation*                                           parentLoc;               // 050
 		TESFaction*                                            unreportedCrimeFaction;  // 058
@@ -4338,6 +4674,38 @@ namespace RE
 	struct BGSScenePhase
 	{
 	public:
+		/**
+		 * Whether the phase's start conditions hold, run on the player with the scene's parent quest.
+		 */
+		[[nodiscard]] bool CheckStartConditions(BGSScene* a_scene)
+		{
+			using func_t = decltype(&BGSScenePhase::CheckStartConditions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(943546, 2207058) };  // VR: tested
+			return func(this, a_scene);
+		}
+
+		/**
+		 * Starts phase a_index of a_scene unless it is active: when its start conditions hold and its start fragment
+		 * isn't queued (scriptEndRun), queues it and returns false; once runEnd is set, makes it active and returns true.
+		 */
+		bool StartPhase(BGSScene* a_scene, std::uint32_t a_index)
+		{
+			using func_t = decltype(&BGSScenePhase::StartPhase);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1330164, 2207055) };  // VR: tested
+			return func(this, a_scene, a_index);
+		}
+
+		/**
+		 * Ends active phase a_index of a_scene: when its completion conditions hold (or it has none and a_force) and its
+		 * end fragment isn't queued, queues it and returns false; once runEnd is set, clears active and returns true.
+		 */
+		bool EndPhase(BGSScene* a_scene, std::uint32_t a_index, bool a_force)
+		{
+			using func_t = decltype(&BGSScenePhase::EndPhase);
+			static REL::Relocation<func_t> func{ REL::RelocationID(957325, 2207056) };  // VR: checked
+			return func(this, a_scene, a_index, a_force);
+		}
+
 		// members
 		TESCondition  startConditions;       // 00
 		TESCondition  completionConditions;  // 08
@@ -4532,6 +4900,230 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(523816, 2206849) };  // VR: checked
 			return func(this, a_ref, a_actionType);
 		}
+		/**
+		 * The scene's actor flags (SCENE_ACTOR_FLAG, two bits each): those of the last scene of its template chain.
+		 */
+		[[nodiscard]] BSTArray<std::uint32_t>* GetActorFlags()
+		{
+			using func_t = decltype(&BGSScene::GetActorFlags);
+			static REL::Relocation<func_t> func{ REL::RelocationID(121642, 2206832) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The scene's actor progression flags: those of the last scene of its template chain.
+		 */
+		[[nodiscard]] BSTArray<std::uint32_t>* GetActorProgressionFlags()
+		{
+			using func_t = decltype(&BGSScene::GetActorProgressionFlags);
+			static REL::Relocation<func_t> func{ REL::VariantID(998893, 2206833, 0x5776F0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The first action whose uniqueID (its low 30 bits) is a_id, null when none.
+		 */
+		[[nodiscard]] BGSSceneAction* GetActionFromID(std::uint32_t a_id)
+		{
+			using func_t = decltype(&BGSScene::GetActionFromID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(853833, 2206827) };  // VR: tested
+			return func(this, a_id);
+		}
+
+		/**
+		 * Whether the action a_id (GetActionFromID) has completed: its status's kComplete bit; false without the action.
+		 */
+		[[nodiscard]] bool GetSceneActionComplete(std::uint32_t a_id)
+		{
+			using func_t = decltype(&BGSScene::GetSceneActionComplete);
+			static REL::Relocation<func_t> func{ REL::RelocationID(430242, 2206850) };  // VR: tested
+			return func(this, a_id);
+		}
+
+		/**
+		 * How far the action a_id (GetActionFromID) has got, as the action's own slot 11 gives it; 0 without the action.
+		 */
+		[[nodiscard]] float GetSceneActionPercent(std::uint32_t a_id)
+		{
+			using func_t = decltype(&BGSScene::GetSceneActionPercent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(164600, 2206851) };  // VR: tested
+			return func(this, a_id);
+		}
+
+		/**
+		 * The two quest stages the engine keeps for the scene in a map of its own (not in the form); both are the
+		 * engine's default stage value while it keeps none.
+		 */
+		void GetQuestStages(std::uint16_t& a_first, std::uint16_t& a_second) const
+		{
+			using func_t = decltype(&BGSScene::GetQuestStages);
+			static REL::Relocation<func_t> func{ REL::RelocationID(294166, 2206834) };  // VR: tested
+			return func(this, a_first, a_second);
+		}
+
+		/**
+		 * Sets the two quest stages GetQuestStages reads; both at the default stage value remove the scene's entry.
+		 */
+		void SetQuestStages(std::uint16_t a_first, std::uint16_t a_second)
+		{
+			using func_t = decltype(&BGSScene::SetQuestStages);
+			static REL::Relocation<func_t> func{ REL::RelocationID(812742, 2206835) };  // VR: tested
+			return func(this, a_first, a_second);
+		}
+
+		/**
+		 * Changes the scene's state for a progression event: a_type 1 is a pause by a_actionType (1 combat, 2 dialogue,
+		 * 3 observing combat; BOOL_BITS::kCombatPause, kDialoguePause, kObserveCombatPause), set while !a_clear and
+		 * lifted with a_clear on an active scene, which runs again once no pause is left; a_type 2 with !a_clear sets
+		 * BOOL_BITS::kQueueActive.
+		 */
+		void EvaluateProgressionFlag(std::uint32_t a_type, bool a_clear, std::uint32_t a_actionType)
+		{
+			using func_t = decltype(&BGSScene::EvaluateProgressionFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1365738, 2206844) };  // VR: tested
+			return func(this, a_type, a_clear, a_actionType);
+		}
+
+		/**
+		 * Ends (EndAction) each running action that a_ref plays.
+		 */
+		void CompleteActionforRef(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&BGSScene::CompleteActionforRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(408888, 2206842) };  // VR: tested
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Ends every running action (EndAction; marked complete first when its actor is gone and it doesn't loop), then
+		 * calls each action's slot 0F with the scene.
+		 */
+		void StopAllActions()
+		{
+			using func_t = decltype(&BGSScene::StopAllActions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1471900, 2206879) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Marks every action whose endPhase is below a_phase as no longer running (and complete unless it loops), then
+		 * sets currentActivePhase to 0xFFFFFFFF.
+		 */
+		void CompleteAllActions(std::uint32_t a_phase)
+		{
+			using func_t = decltype(&BGSScene::CompleteAllActions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(825008, 2206865) };  // VR: tested
+			return func(this, a_phase);
+		}
+
+		/**
+		 * Resets the speech challenge state of each player dialogue action's response topics
+		 * (BGSSceneActionPlayerDialogue::ResetSpeechChallengeInfo).
+		 */
+		void ResetSpeechChallengeInfos()
+		{
+			using func_t = decltype(&BGSScene::ResetSpeechChallengeInfos);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1450292, 2206863) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the scene's actors can run it now (each actor alias's reference checked; for a player dialogue scene,
+		 * also the game's dialogue state). Calls SetSceneRandomDialoguePack first.
+		 */
+		[[nodiscard]] bool CanActorsRunScene()
+		{
+			using func_t = decltype(&BGSScene::CanActorsRunScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(796086, 2206838) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Moves currentActivePhase forward to the first phase from it whose phaseFlags has bit 0 (the phase count when
+		 * none has): where the scene goes when the player walks away.
+		 */
+		void StartWalkAway()
+		{
+			using func_t = decltype(&BGSScene::StartWalkAway);
+			static REL::Relocation<func_t> func{ REL::VariantID(838743, 2206862, 0x5799A0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Gives each running radio action that a_ref plays the sound a_sound with the sound ID a_soundID
+		 * (BGSSceneActionRadio::topicSound and soundID).
+		 */
+		void SetSoundForRadioAction(TESObjectREFR* a_ref, BGSSoundDescriptorForm* a_sound, std::uint32_t a_soundID)
+		{
+			using func_t = decltype(&BGSScene::SetSoundForRadioAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1156723, 2206867) };  // VR: tested
+			return func(this, a_ref, a_sound, a_soundID);
+		}
+
+		/**
+		 * On an active scene: each actor alias's reference whose GetCurrentScene is this one gets
+		 * StopCurrentDialogue(false), then the engine's dialogue for the scene's form ID is ended.
+		 */
+		void EndAllSceneDialogue()
+		{
+			using func_t = decltype(&BGSScene::EndAllSceneDialogue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(904456, 2206866) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The player's field of view the running dialogue actions ask for: written to a_out and returned (0 when none).
+		 */
+		float GetDialogueActionPlayerFOV(float& a_out)
+		{
+			using func_t = decltype(&BGSScene::GetDialogueActionPlayerFOV);
+			static REL::Relocation<func_t> func{ REL::VariantID(329568, 2206841, 0x578290) };  // VR: tested
+			return func(this, a_out);
+		}
+
+		/**
+		 * Whether a_action is the only action that can't end on its own (slot 09 false) and isn't complete among those
+		 * of the scene with its endPhase.
+		 */
+		[[nodiscard]] bool GetOnlyStartSceneActionActiveInPhase(BGSSceneActionStartScene* a_action)
+		{
+			using func_t = decltype(&BGSScene::GetOnlyStartSceneActionActiveInPhase);
+			static REL::Relocation<func_t> func{ REL::RelocationID(265520, 2206868) };  // VR: tested
+			return func(this, a_action);
+		}
+
+		/**
+		 * Whether a running action of the scene runs a_package on a_actor (BGSSceneAction::IsPackageActive of each).
+		 */
+		[[nodiscard]] bool IsScenePackageActionActive(TESPackage* a_package, Actor* a_actor)
+		{
+			using func_t = decltype(&BGSScene::IsScenePackageActionActive);
+			static REL::Relocation<func_t> func{ REL::RelocationID(762459, 2206856) };  // VR: tested
+			return func(this, a_package, a_actor);
+		}
+
+		/**
+		 * For a random scene (BOOL_BITS::kRandom) only: with the actors of its first two actor aliases loaded and free,
+		 * may start them talking and set BOOL_BITS::kQueueActive.
+		 */
+		void SetSceneRandomDialoguePack()
+		{
+			using func_t = decltype(&BGSScene::SetSceneRandomDialoguePack);
+			static REL::Relocation<func_t> func{ REL::RelocationID(924157, 2206847) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Hands a_actor's running package action (the first running action a_actor plays that is a package action) its
+		 * package again; nothing when it has none.
+		 */
+		void CheckforScenePackage(Actor* a_actor)
+		{
+			using func_t = decltype(&BGSScene::CheckforScenePackage);
+			static REL::Relocation<func_t> func{ REL::VariantID(595788, 2206840, 0x578260) };  // VR: tested
+			return func(this, a_actor);
+		}
+
 		// members
 		NiTFlags<std::uint32_t, BGSScene> niFlags;                 // 28 BOOL_BITS
 		BSTArray<BGSScenePhase*>          phases;                  // 30

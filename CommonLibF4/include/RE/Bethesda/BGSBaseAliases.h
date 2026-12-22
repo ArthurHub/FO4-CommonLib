@@ -9,6 +9,7 @@ namespace RE
 	class Actor;
 	class BGSKeyword;
 	class BGSLocation;
+	class BGSLocationRefType;
 	class TESCondition;
 	class TESObjectREFR;
 	class TESQuest;
@@ -113,6 +114,49 @@ namespace RE
 			using func_t = decltype(&BGSRefAlias::ApplyToRef);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1380083, 2206685) };  // VR: checked
 			return func(this, a_ref, a_flag);
+		}
+
+		/**
+		 * For a created alias (FILL_TYPE::kCreated), the ID of the alias whose reference it is created at or in
+		 * (QCreateInFlag); 0xFFFFFFFF for another fill type.
+		 */
+		[[nodiscard]] std::uint32_t QCreateAtAlias() const
+		{
+			using func_t = decltype(&BGSRefAlias::QCreateAtAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1153109, 2208005) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * For a created alias, whether the reference is created in (true) rather than at its QCreateAtAlias alias's
+		 * reference; false for another fill type.
+		 */
+		[[nodiscard]] bool QCreateInFlag() const
+		{
+			using func_t = decltype(&BGSRefAlias::QCreateInFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(63057, 2208006) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * For a created alias, its level modifier (fillData's third dword); 0 for another fill type.
+		 */
+		[[nodiscard]] std::uint32_t QCreateLevelMod() const
+		{
+			using func_t = decltype(&BGSRefAlias::QCreateLevelMod);
+			static REL::Relocation<func_t> func{ REL::RelocationID(448168, 2208007) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * For an alias filled from another alias (FILL_TYPE::kFromAlias), the location ref type the fill gives its
+		 * reference; null for another fill type.
+		 */
+		[[nodiscard]] BGSLocationRefType* QForcedRefType() const
+		{
+			using func_t = decltype(&BGSRefAlias::QForcedRefType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(408474, 2208012) };  // VR: tested
+			return func(this);
 		}
 
 		// members

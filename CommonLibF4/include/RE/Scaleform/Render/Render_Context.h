@@ -186,6 +186,16 @@ namespace RE::Scaleform::Render
 			virtual void EntryDestroy(Entry*) {}
 			virtual void EntryFlush(Entry*) {}
 
+			/**
+			 * Clears nextCaptureCalledInFrame of every context in activeContextSet, as the renderer's EndFrame does.
+			 */
+			void EndFrameContextNotify()
+			{
+				using func_t = decltype(&RenderNotify::EndFrameContextNotify);
+				static REL::Relocation<func_t> func{ REL::RelocationID(476718, 2288235) };  // VR: checked
+				return func(this);
+			}
+
 			// members
 			List<ContextNode>   activeContextSet;        // 08
 			ThreadCommandQueue* rtCommandQueue;          // 18

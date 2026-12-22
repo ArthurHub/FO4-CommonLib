@@ -46,6 +46,8 @@ namespace RE
 	class BSNavmeshObstacleUndoData;
 	class BSPathingCell;
 	class BSPathingDoor;
+	class BSPathingNumericIDVisitor;
+	class BSPathingStreamRead;
 	class FindTriangleForLocationFilter;
 
 	struct FORM;
@@ -214,6 +216,15 @@ namespace RE
 	};
 	static_assert(sizeof(BGSLOSData) == 0x28);
 
+	// An edge as its two vertices (indices into BSNavmesh::vertices).
+	struct BSNavmeshEdge
+	{
+	public:
+		// members
+		std::uint16_t vertices[2];  // 0
+	};
+	static_assert(sizeof(BSNavmeshEdge) == 0x4);
+
 	struct BSNavmeshGrid
 	{
 	public:
@@ -224,6 +235,48 @@ namespace RE
 			using func_t = decltype(&BSNavmeshGrid::GetTriangleData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(819382, 2302213) };  // VR: tested
 			return func(this, a_location, a_triangles);
+		}
+
+		/**
+		 * Frees gridData, each cell's triangle list with it.
+		 */
+		void Clear()
+		{
+			using func_t = decltype(&BSNavmeshGrid::Clear);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1444536, 2302212) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The low corner of cell a_column, a_row: gridBoundsMin moved by a_column section lengths in x and a_row in y.
+		 */
+		[[nodiscard]] NiPoint3 GetGridPosition(std::uint32_t a_column, std::uint32_t a_row) const
+		{
+			using func_t = decltype(&BSNavmeshGrid::GetGridPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1109796, 2302216) };  // VR: tested
+			return func(this, a_column, a_row);
+		}
+
+		/**
+		 * Sets the bounds and a new, empty gridData: gridSize is 1 for up to 16 triangles (a_triangleCount), else
+		 * a_triangleCount / 50 + 2 kept within 2 to 12, and the section lengths split the bounds by it. It doesn't free
+		 * the cells it replaces: Clear first.
+		 */
+		void SetBoundingExtents(const NiPoint3& a_min, const NiPoint3& a_max, std::uint32_t a_triangleCount)
+		{
+			using func_t = decltype(&BSNavmeshGrid::SetBoundingExtents);
+			static REL::Relocation<func_t> func{ REL::RelocationID(138993, 2302217) };  // VR: tested
+			return func(this, a_min, a_max, a_triangleCount);
+		}
+
+		/**
+		 * Reads the grid from a_src (BSNavmesh::Read's part), replacing gridData.
+		 */
+		void Read(BSPathingStreamRead& a_src)
+		{
+			using func_t = decltype(&BSNavmeshGrid::Read);
+			static REL::Relocation<func_t> func{ REL::RelocationID(456726, 2302219) };  // VR: checked
+			return func(this, a_src);
 		}
 
 		// members
@@ -239,6 +292,16 @@ namespace RE
 	struct BSNavmeshWaypoint
 	{
 	public:
+		/**
+		 * Reads position, triangleIndex and flags from a_src.
+		 */
+		void Read(BSPathingStreamRead& a_src)
+		{
+			using func_t = decltype(&BSNavmeshWaypoint::Read);
+			static REL::Relocation<func_t> func{ REL::VariantID(659915, 2300973, 0x25366D0) };  // VR: checked
+			return func(this, a_src);
+		}
+
 		// members
 		NiPoint3      position;       // 00
 		std::uint16_t triangleIndex;  // 0C
@@ -541,6 +604,552 @@ namespace RE
 			using func_t = decltype(&BSNavmesh::SetPortalSwap);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1112798, 2301098) };  // VR: checked
 			return func(this, a_triangle, a_edge, a_otherTriangle, a_otherEdge);
+		}
+
+		/**
+		 * The triangle a_handle names, null when its navmesh isn't loaded or the index is past its triangles.
+		 */
+		[[nodiscard]] static BSNavmeshTriangle* GetTriangle(const BSNavmeshTriHandle& a_handle)
+		{
+			using func_t = decltype(&BSNavmesh::GetTriangle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1426860, 2300979) };  // VR: tested
+			return func(a_handle);
+		}
+
+		/**
+		 * The two vertices of a_triangle's edge a_edge (0 to 2): corner a_edge and the next one.
+		 */
+		[[nodiscard]] BSNavmeshEdge GetEdge(std::uint16_t a_triangle, std::int32_t a_edge) const
+		{
+			// a member function returns even a 4-byte struct through a place the caller gives (VR 0x2538C70 writes [rdx]),
+			// which REL's call of a trivial 4-byte result doesn't pass
+			BSNavmeshEdge result;
+			using func_t = BSNavmeshEdge* (*)(const BSNavmesh*, BSNavmeshEdge*, std::uint16_t, std::int32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(551500, 2301003) };  // VR: tested
+			func(this, &result, a_triangle, a_edge);
+			return result;
+		}
+
+		/**
+		 * The three corners of a_triangle, as pointers into vertices.
+		 */
+		void GetTriangleVertices(std::uint16_t a_triangle, BSNavmeshVertex*& a_first, BSNavmeshVertex*& a_second, BSNavmeshVertex*& a_third)
+		{
+			using func_t = decltype(&BSNavmesh::GetTriangleVertices);
+			static REL::Relocation<func_t> func{ REL::RelocationID(4860, 2301006) };  // VR: tested
+			return func(this, a_triangle, a_first, a_second, a_third);
+		}
+
+		/**
+		 * The index into doorPortals of the first portal a_triangle owns; -1 when it owns none.
+		 */
+		[[nodiscard]] std::int32_t GetDoorPortalArrayIndex(std::uint16_t a_triangle) const
+		{
+			using func_t = decltype(&BSNavmesh::GetDoorPortalArrayIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(68249, 2301019) };  // VR: tested
+			return func(this, a_triangle);
+		}
+
+		/**
+		 * meshGrid.gridSize squared.
+		 */
+		[[nodiscard]] std::uint32_t GetGridCellCount() const
+		{
+			using func_t = decltype(&BSNavmesh::GetGridCellCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(976517, 2301082) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether a triangle is under a_location, through BSPathing's default filter.
+		 */
+		[[nodiscard]] bool IsPointInsideNavmesh(const NiPoint3& a_location) const
+		{
+			using func_t = decltype(&BSNavmesh::IsPointInsideNavmesh);
+			static REL::Relocation<func_t> func{ REL::RelocationID(510199, 2301046) };  // VR: tested
+			return func(this, a_location);
+		}
+
+		/**
+		 * The height of the navmesh at a_location in a_z: the plane of the first triangle of a_location's grid cell that
+		 * a_location is over and a_filter takes. False when none is.
+		 */
+		bool ComputeNavMeshZForLocation(const NiPoint3& a_location, FindTriangleForLocationFilter& a_filter, float& a_z) const
+		{
+			using func_t = bool (*)(const BSNavmesh*, const NiPoint3&, FindTriangleForLocationFilter&, float&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1253277, 2301052) };  // VR: tested
+			return func(this, a_location, a_filter, a_z);
+		}
+
+		/**
+		 * The same through a FindTriangleForLocationFilterCheckDeltaZ of a_maxAbove and a_maxBelow.
+		 */
+		bool ComputeNavMeshZForLocation(const NiPoint3& a_location, float a_maxAbove, float a_maxBelow, float& a_z) const
+		{
+			using func_t = bool (*)(const BSNavmesh*, const NiPoint3&, float, float, float&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1080364, 2301051) };  // VR: tested
+			return func(this, a_location, a_maxAbove, a_maxBelow, a_z);
+		}
+
+		/**
+		 * Up to 8 tries at a random point within a_radius of a_center in x and y that a triangle is under (BSPathing's
+		 * default filter); the one found, moved off the edges by MoveAwayFromEdge, goes in a_point. False when all miss.
+		 */
+		bool FindRandomPointWithinRadius(const NiPoint3& a_center, float a_radius, NiPoint3* a_point) const
+		{
+			using func_t = decltype(&BSNavmesh::FindRandomPointWithinRadius);
+			static REL::Relocation<func_t> func{ REL::RelocationID(413685, 2301054) };  // VR: tested
+			return func(this, a_center, a_radius, a_point);
+		}
+
+		/**
+		 * The same with the tries on the circle of a_radius around a_center.
+		 */
+		bool FindRandomPointAroundRadius(const NiPoint3& a_center, float a_radius, NiPoint3* a_point) const
+		{
+			using func_t = decltype(&BSNavmesh::FindRandomPointAroundRadius);
+			static REL::Relocation<func_t> func{ REL::VariantID(1492009, 2301053, 0x253D680) };  // VR: tested
+			return func(this, a_center, a_radius, a_point);
+		}
+
+		/**
+		 * The engine's MoveAwayFromEdge: a_location moved off the edges of the triangle under it (BSPathing's default
+		 * filter) by a_distance; how it picks the direction is not mapped.
+		 */
+		[[nodiscard]] NiPoint3 MoveAwayFromEdge(const NiPoint3& a_location, float a_distance) const
+		{
+			using func_t = decltype(&BSNavmesh::MoveAwayFromEdge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1184433, 2301055) };  // VR: tested
+			return func(this, a_location, a_distance);
+		}
+
+		/**
+		 * The first edge of a_triangle other than a_skipEdge that the segment a_start to a_end crosses in x and y, with
+		 * the crossing in a_crossing; -1 when none does.
+		 */
+		[[nodiscard]] std::int32_t FindInterectingEdge(std::uint16_t a_triangle, std::int32_t a_skipEdge, const NiPoint2& a_start, const NiPoint2& a_end, NiPoint2* a_crossing) const
+		{
+			using func_t = decltype(&BSNavmesh::FindInterectingEdge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(528690, 2301059) };  // VR: tested
+			return func(this, a_triangle, a_skipEdge, a_start, a_end, a_crossing);
+		}
+
+		/**
+		 * The engine's FindIntersectingEdgeFast: an edge of a_triangle other than a_skipEdge that the segment a_start to
+		 * a_end crosses; -1 when none does.
+		 */
+		[[nodiscard]] std::int32_t FindIntersectingEdgeFast(std::uint16_t a_triangle, std::int32_t a_skipEdge, const NiPoint3& a_start, const NiPoint3& a_end) const
+		{
+			using func_t = decltype(&BSNavmesh::FindIntersectingEdgeFast);
+			static REL::Relocation<func_t> func{ REL::VariantID(1323377, 2301062, 0x253EB70) };  // VR: tested
+			return func(this, a_triangle, a_skipEdge, a_start, a_end);
+		}
+
+		/**
+		 * Whether the segment a_start to a_end crosses a_triangle's edge a_edge in x and y.
+		 */
+		[[nodiscard]] bool DoesSegmentCrossEdge(std::uint16_t a_triangle, std::int32_t a_edge, const NiPoint2& a_start, const NiPoint2& a_end) const
+		{
+			using func_t = decltype(&BSNavmesh::DoesSegmentCrossEdge);
+			static REL::Relocation<func_t> func{ REL::VariantID(695653, 2301065, 0x253F3B0) };  // VR: tested
+			return func(this, a_triangle, a_edge, a_start, a_end);
+		}
+
+		/**
+		 * The centre of the circle through a_triangle's corners, in x and y.
+		 */
+		[[nodiscard]] NiPoint3 GetCircumCenter(std::uint16_t a_triangle) const
+		{
+			using func_t = decltype(&BSNavmesh::GetCircumCenter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(650972, 2301036) };  // VR: tested
+			return func(this, a_triangle);
+		}
+
+		/**
+		 * The same in a_center, with its z 0.
+		 */
+		void GetCircumCenter2D(std::uint16_t a_triangle, NiPoint3& a_center) const
+		{
+			using func_t = decltype(&BSNavmesh::GetCircumCenter2D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(982300, 2301037) };  // VR: tested
+			return func(this, a_triangle, a_center);
+		}
+
+		/**
+		 * The engine's GetClosestVertex: a point of a_triangle measured against a_otherTriangle's circumcentre; the
+		 * rule it picks by is not mapped.
+		 */
+		[[nodiscard]] NiPoint3 GetClosestVertex(std::uint16_t a_triangle, std::uint16_t a_otherTriangle) const
+		{
+			using func_t = decltype(&BSNavmesh::GetClosestVertex);
+			static REL::Relocation<func_t> func{ REL::VariantID(703242, 2301038, 0x253C0C0) };  // VR: tested
+			return func(this, a_triangle, a_otherTriangle);
+		}
+
+		/**
+		 * The box of the triangles' corners; false for a navmesh without triangles.
+		 */
+		bool ComputeGeometricBounds(NiPoint3& a_min, NiPoint3& a_max) const
+		{
+			using func_t = decltype(&BSNavmesh::ComputeGeometricBounds);
+			static REL::Relocation<func_t> func{ REL::VariantID(1098695, 2301030, 0x253A790) };  // VR: tested
+			return func(this, a_min, a_max);
+		}
+
+		/**
+		 * The engine's logical box of the triangles, which reads their heights as well as their corners; false for a
+		 * navmesh without triangles.
+		 */
+		bool ComputeLogicalBounds(NiPoint3& a_min, NiPoint3& a_max) const
+		{
+			using func_t = decltype(&BSNavmesh::ComputeLogicalBounds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(62085, 2301029) };  // VR: tested
+			return func(this, a_min, a_max);
+		}
+
+		/**
+		 * Fills a_vertices with the vertices a_triangles' corners use, each once.
+		 */
+		void GetVerticesForTriangles(const BSScrapArray<std::uint16_t>& a_triangles, BSScrapArray<std::uint16_t>& a_vertices) const
+		{
+			using func_t = decltype(&BSNavmesh::GetVerticesForTriangles);
+			static REL::Relocation<func_t> func{ REL::VariantID(1367350, 2301025, 0x2539FF0) };  // VR: tested
+			return func(this, a_triangles, a_vertices);
+		}
+
+		/**
+		 * Fills a_extraInfos with the extraEdgeInfo indices a_triangles' edges use, each once.
+		 */
+		void GetExtraEdgeInfoForTriangles(const BSScrapArray<std::uint16_t>& a_triangles, BSScrapArray<std::uint16_t>& a_extraInfos) const
+		{
+			using func_t = decltype(&BSNavmesh::GetExtraEdgeInfoForTriangles);
+			static REL::Relocation<func_t> func{ REL::VariantID(1087839, 2301026, 0x253A140) };  // VR: tested
+			return func(this, a_triangles, a_extraInfos);
+		}
+
+		/**
+		 * Appends to a_edges each triangle edge (as its two vertices) that isn't there yet in either direction.
+		 */
+		void BuildEdgeList(BSTArray<BSNavmeshEdge>* a_edges) const
+		{
+			using func_t = decltype(&BSNavmesh::BuildEdgeList);
+			static REL::Relocation<func_t> func{ REL::VariantID(317636, 2301056, 0x253E040) };  // VR: tested
+			return func(this, a_edges);
+		}
+
+		/**
+		 * Fills a_triangles (emptied first) with the triangles that have an edge whose portal leads into a_info's
+		 * navmesh; false when there are none.
+		 */
+		bool FindPortalTriangles(const BSNavmeshInfo* a_info, BSScrapArray<std::int32_t>& a_triangles) const
+		{
+			using func_t = decltype(&BSNavmesh::FindPortalTriangles);
+			static REL::Relocation<func_t> func{ REL::RelocationID(344816, 2301023) };  // VR: tested
+			return func(this, a_info, a_triangles);
+		}
+
+		/**
+		 * Whether a triangle edge has a portal that leads into a_info's navmesh.
+		 */
+		[[nodiscard]] bool HasPortalTriangles(const BSNavmeshInfo& a_info) const
+		{
+			using func_t = decltype(&BSNavmesh::HasPortalTriangles);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1381171, 2301024) };  // VR: tested
+			return func(this, a_info);
+		}
+
+		/**
+		 * Fills a_doors (emptied on the first find) with the doors of closedDoors on a_triangle, each once; false when
+		 * there are none.
+		 */
+		bool GetClosedDoorInfoForTriangle(std::uint16_t a_triangle, BSScrapArray<BSTSmartPointer<BSPathingDoor>>& a_doors) const
+		{
+			using func_t = decltype(&BSNavmesh::GetClosedDoorInfoForTriangle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1550036, 2301080) };  // VR: tested
+			return func(this, a_triangle, a_doors);
+		}
+
+		/**
+		 * The closed door whose triangle's centre is nearest a_location in x and y within a_radius (and close enough
+		 * in z), in a_door, with that centre in a_center; false when there is none.
+		 */
+		bool GetClosedDoorClosestToPoint(const NiPoint3A& a_location, float a_radius, BSTSmartPointer<BSPathingDoor>& a_door, NiPoint3& a_center) const
+		{
+			using func_t = decltype(&BSNavmesh::GetClosedDoorClosestToPoint);
+			static REL::Relocation<func_t> func{ REL::RelocationID(910991, 2301081) };  // VR: tested
+			return func(this, a_location, a_radius, a_door, a_center);
+		}
+
+		/**
+		 * Whether the obstacle's box, widened by a_padding in x and y, overlaps a_triangle.
+		 */
+		[[nodiscard]] bool IsTriangleOverlapped(std::uint16_t a_triangle, const NiPointer<BSNavmeshObstacleData>& a_obstacle, const NiPoint3& a_padding) const
+		{
+			using func_t = decltype(&BSNavmesh::IsTriangleOverlapped);
+			static REL::Relocation<func_t> func{ REL::RelocationID(706466, 2301071) };  // VR: checked
+			return func(this, a_triangle, a_obstacle, a_padding);
+		}
+
+		/**
+		 * Fills a_triangles with the triangles the obstacle overlaps (its box widened by a_padding).
+		 */
+		void GetOverlappedTriangleList(const NiPointer<BSNavmeshObstacleData>& a_obstacle, const NiPoint3& a_padding, BSTArray<std::uint16_t>& a_triangles) const
+		{
+			using func_t = void (*)(const BSNavmesh*, const NiPointer<BSNavmeshObstacleData>&, const NiPoint3&, BSTArray<std::uint16_t>&);
+			static REL::Relocation<func_t> func{ REL::VariantID(609856, 2301072, 0x25401E0) };  // VR: checked
+			return func(this, a_obstacle, a_padding, a_triangles);
+		}
+
+		/**
+		 * The same into a scrap array.
+		 */
+		void GetOverlappedTriangleList(const NiPointer<BSNavmeshObstacleData>& a_obstacle, const NiPoint3& a_padding, BSScrapArray<std::uint16_t>& a_triangles) const
+		{
+			using func_t = void (*)(const BSNavmesh*, const NiPointer<BSNavmeshObstacleData>&, const NiPoint3&, BSScrapArray<std::uint16_t>&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(19462, 2301115) };  // VR: checked
+			return func(this, a_obstacle, a_padding, a_triangles);
+		}
+
+		/**
+		 * The index into obstacles of the undo data of a_obstacle; -1 when it has none. Not on 1.10.163.
+		 */
+		[[nodiscard]] std::int32_t GetUndoDataIndexForObstacle(const NiPointer<BSNavmeshObstacleData>& a_obstacle) const
+		{
+			using func_t = decltype(&BSNavmesh::GetUndoDataIndexForObstacle);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 2301075, 0x2540380) };  // VR: tested
+			return func(this, a_obstacle);
+		}
+
+		/**
+		 * Empties the navmesh: its arrays, maps, grid and precuts.
+		 */
+		void DoClearNavMesh()
+		{
+			using func_t = decltype(&BSNavmesh::DoClearNavMesh);
+			static REL::Relocation<func_t> func{ REL::RelocationID(843169, 2300978) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Removes vertices[a_vertex], moving the later ones down and renumbering the triangles' corners.
+		 */
+		void DeleteVertex(std::uint16_t a_vertex)
+		{
+			using func_t = decltype(&BSNavmesh::DeleteVertex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(190623, 2300980) };  // VR: checked
+			return func(this, a_vertex);
+		}
+
+		/**
+		 * Makes a_triangle's edge a_edge a portal to a_otherTriangle's edge a_otherEdge in a_other (an extraEdgeInfo
+		 * entry the edge points at).
+		 */
+		void CreatePortal(std::uint16_t a_triangle, std::uint32_t a_edge, BSNavmesh* a_other, std::uint16_t a_otherTriangle, std::uint32_t a_otherEdge)
+		{
+			using func_t = decltype(&BSNavmesh::CreatePortal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(162956, 2300982) };  // VR: checked
+			return func(this, a_triangle, a_edge, a_other, a_otherTriangle, a_otherEdge);
+		}
+
+		/**
+		 * Appends a_info to extraEdgeInfo; its index, -1 when the array can't grow.
+		 */
+		std::uint32_t AddExtraEdgeInfo(const BSNavmeshEdgeExtraInfo& a_info)
+		{
+			using func_t = decltype(&BSNavmesh::AddExtraEdgeInfo);
+			static REL::Relocation<func_t> func{ REL::VariantID(747092, 2300985, 0x2537540) };  // VR: checked
+			return func(this, a_info);
+		}
+
+		/**
+		 * Appends a_portal to doorPortals; its index, -1 when the array can't grow.
+		 */
+		std::uint32_t AddDoorPortal(const BSNavmeshTriangleDoorPortal& a_portal)
+		{
+			using func_t = decltype(&BSNavmesh::AddDoorPortal);
+			static REL::Relocation<func_t> func{ REL::VariantID(1358086, 2300986, 0x2537590) };  // VR: checked
+			return func(this, a_portal);
+		}
+
+		/**
+		 * The last vertex within a_tolerance of a_location, else a new one there; its index.
+		 */
+		std::uint16_t GetOrCreateVertexAt(const NiPoint3& a_location, float a_tolerance)
+		{
+			using func_t = decltype(&BSNavmesh::GetOrCreateVertexAt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(387531, 2300987) };  // VR: checked
+			return func(this, a_location, a_tolerance);
+		}
+
+		/**
+		 * Restores the links between neighbouring triangles that disabledLinks holds, and empties it.
+		 */
+		void ClearDisabledTriangleLinks()
+		{
+			using func_t = decltype(&BSNavmesh::ClearDisabledTriangleLinks);
+			static REL::Relocation<func_t> func{ REL::RelocationID(222665, 2300990) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The engine's LinkAdjacentTriangleEdges: sets each triangle's neighbours from the edges the triangles share.
+		 */
+		void LinkAdjacentTriangleEdges()
+		{
+			using func_t = decltype(&BSNavmesh::LinkAdjacentTriangleEdges);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1179501, 2300991) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Appends a_edge to coverArray.
+		 */
+		void AddCoverEdge(const BSNavmeshCoverEdge& a_edge)
+		{
+			using func_t = decltype(&BSNavmesh::AddCoverEdge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(274545, 2300992) };  // VR: checked
+			return func(this, a_edge);
+		}
+
+		/**
+		 * Takes the cover off a_triangle's edge a_edge: its cover flag in the triangle and its coverMap entry.
+		 */
+		void RemoveCoverFromEdge(std::uint16_t a_triangle, std::int32_t a_edge)
+		{
+			using func_t = decltype(&BSNavmesh::RemoveCoverFromEdge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1577173, 2300994) };  // VR: checked
+			return func(this, a_triangle, a_edge);
+		}
+
+		/**
+		 * The same for all three edges of a_triangle.
+		 */
+		void RemoveCoverFromTriangle(std::uint16_t a_triangle)
+		{
+			using func_t = decltype(&BSNavmesh::RemoveCoverFromTriangle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1563520, 2300995) };  // VR: checked
+			return func(this, a_triangle);
+		}
+
+		/**
+		 * The engine's FlipTriangle: reverses a_triangle's winding, with its neighbours and edge data.
+		 */
+		void FlipTriangle(std::uint16_t a_triangle)
+		{
+			using func_t = decltype(&BSNavmesh::FlipTriangle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1513167, 2301027) };  // VR: checked
+			return func(this, a_triangle);
+		}
+
+		/**
+		 * Adds triangles a_first to a_last to the grid cells they cover; false when a_first is past a_last.
+		 */
+		bool AddTrianglesToGrid(std::uint16_t a_first, std::uint16_t a_last)
+		{
+			using func_t = decltype(&BSNavmesh::AddTrianglesToGrid);
+			static REL::Relocation<func_t> func{ REL::RelocationID(774800, 2301032) };  // VR: checked
+			return func(this, a_first, a_last);
+		}
+
+		/**
+		 * Takes triangles a_first to a_last out of the grid cells' lists.
+		 */
+		bool RemoveTrianglesFromGrid(std::uint16_t a_first, std::uint16_t a_last)
+		{
+			using func_t = decltype(&BSNavmesh::RemoveTrianglesFromGrid);
+			static REL::Relocation<func_t> func{ REL::RelocationID(985334, 2301033) };  // VR: checked
+			return func(this, a_first, a_last);
+		}
+
+		/**
+		 * Gives a_triangle's edge a_edge an extraEdgeInfo entry (its own, else a new one) with its portal cleared
+		 * (mesh 0, triangle 0xFFFF, edge 3); the entry.
+		 */
+		BSNavmeshEdgeExtraInfo* SetEmptyEdgeExtraInfo(std::uint16_t a_triangle, std::int32_t a_edge)
+		{
+			using func_t = decltype(&BSNavmesh::SetEmptyEdgeExtraInfo);
+			static REL::Relocation<func_t> func{ REL::VariantID(476499, 2301057, 0x253E1A0) };  // VR: checked
+			return func(this, a_triangle, a_edge);
+		}
+
+		/**
+		 * Cuts the obstacle into the navmesh (BSNavmeshObstacleCutter); false when it can't.
+		 */
+		bool AddObstacle(NiPointer<BSNavmeshObstacleData>& a_obstacle)
+		{
+			using func_t = decltype(&BSNavmesh::AddObstacle);
+			static REL::Relocation<func_t> func{ REL::VariantID(1213820, 2301066, 0x253F470) };  // VR: checked
+			return func(this, a_obstacle);
+		}
+
+		/**
+		 * Undoes the cut of obstacles[a_index] and drops its undo data; the engine's a_flag is not mapped.
+		 */
+		bool RemoveObstacle(std::uint32_t a_index, bool a_flag)
+		{
+			using func_t = decltype(&BSNavmesh::RemoveObstacle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(494868, 2301068) };  // VR: checked
+			return func(this, a_index, a_flag);
+		}
+
+		/**
+		 * RemoveObstacle for every obstacle, with a_flag.
+		 */
+		void ClearAllObstacles(bool a_flag)
+		{
+			using func_t = decltype(&BSNavmesh::ClearAllObstacles);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1424299, 2301069) };  // VR: checked
+			return func(this, a_flag);
+		}
+
+		/**
+		 * Appends a_undoData to obstacles.
+		 */
+		void AddObstacleUndoData(BSNavmeshObstacleUndoData* a_undoData)
+		{
+			using func_t = decltype(&BSNavmesh::AddObstacleUndoData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1048479, 2301073) };  // VR: checked
+			return func(this, a_undoData);
+		}
+
+		/**
+		 * Adds a_door to closedDoors on each triangle the door's obstacle overlaps.
+		 */
+		bool AddClosedDoor(const BSTSmartPointer<BSPathingDoor>& a_door, const NiPointer<BSNavmeshObstacleData>& a_obstacle)
+		{
+			using func_t = decltype(&BSNavmesh::AddClosedDoor);
+			static REL::Relocation<func_t> func{ REL::VariantID(1007085, 2301078, 0x2540550) };  // VR: checked
+			return func(this, a_door, a_obstacle);
+		}
+
+		/**
+		 * Empties closedDoors, releasing its doors.
+		 */
+		void ClearAllClosedDoors()
+		{
+			using func_t = decltype(&BSNavmesh::ClearAllClosedDoors);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1065184, 2301070) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Reads the navmesh from a_src: its arrays, cover, grid, parent cell and waypoints.
+		 */
+		void Read(BSPathingStreamRead& a_src)
+		{
+			using func_t = decltype(&BSNavmesh::Read);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1011272, 2301021) };  // VR: checked
+			return func(this, a_src);
+		}
+
+		/**
+		 * Turns the numeric IDs read into pointers through a_visitor: the edge portals' and the door portals'.
+		 */
+		void FixupNumericIDs(BSPathingNumericIDVisitor& a_visitor)
+		{
+			using func_t = decltype(&BSNavmesh::FixupNumericIDs);
+			static REL::Relocation<func_t> func{ REL::VariantID(265480, 2301022, 0x2539CA0) };  // VR: checked
+			return func(this, a_visitor);
 		}
 
 		// members

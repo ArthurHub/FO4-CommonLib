@@ -229,6 +229,92 @@ namespace RE
 			return func(this, a_filter);
 		}
 
+		/**
+		 * Fills a_infos (emptied first) with navMesh, else with navMeshes' entries; false when it stays empty.
+		 */
+		bool GetNavMeshInfos(BSScrapArray<BSNavmeshInfo*>& a_infos) const
+		{
+			using func_t = decltype(&BSPathingLocation::GetNavMeshInfos);
+			static REL::Relocation<func_t> func{ REL::RelocationID(648692, 2300646) };  // VR: tested
+			return func(this, a_infos);
+		}
+
+		/**
+		 * True with a navMesh, false with neither navMesh nor navMeshes; with only navMeshes, whether its navmeshes all
+		 * connect to each other.
+		 */
+		[[nodiscard]] bool AreAllMeshesReachable() const
+		{
+			using func_t = decltype(&BSPathingLocation::AreAllMeshesReachable);
+			static REL::Relocation<func_t> func{ REL::RelocationID(104445, 2300675) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ResolveNavMeshInfo through BSPathing's default filter, then how far location is above its triangle's plane.
+		 * FLT_MAX without a loaded navmesh and a triangle.
+		 */
+		float GetNavMeshHeightOffset()
+		{
+			using func_t = decltype(&BSPathingLocation::GetNavMeshHeightOffset);
+			static REL::Relocation<func_t> func{ REL::RelocationID(984709, 2300667) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the location's triangle is water. Without a navmesh and a triangle, a_resolve first resolves them
+		 * through a FindTriangleForLocationFilterCheckDeltaZ of FLT_MAX both ways; false otherwise.
+		 */
+		bool IsWaterLocation(bool a_resolve)
+		{
+			using func_t = decltype(&BSPathingLocation::IsWaterLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1143873, 2300669) };  // VR: tested
+			return func(this, a_resolve);
+		}
+
+		/**
+		 * Forgets the triangle and resolves again through a_filter (ResolveNavMeshInfo).
+		 */
+		bool ForceResolveNavMeshInfo(FindTriangleForLocationFilter& a_filter)
+		{
+			using func_t = decltype(&BSPathingLocation::ForceResolveNavMeshInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(552508, 2300656) };  // VR: tested
+			return func(this, a_filter);
+		}
+
+		/**
+		 * Whether an actor of a_traversal (BSPathingActorAttributes::TRAVERSAL_TYPE bits) can cross the location's
+		 * triangle, resolved through BSPathing's default filter when it has none; false without one.
+		 */
+		bool IsTraversable(std::uint8_t a_traversal)
+		{
+			using func_t = decltype(&BSPathingLocation::IsTraversable);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1223671, 2300670) };  // VR: tested
+			return func(this, a_traversal);
+		}
+
+		/**
+		 * Whether the cell is valid (not checked with flags bit 2) and location is over its triangle in x and y, the
+		 * triangle not flagged 0x20; false without a navmesh and a triangle.
+		 */
+		[[nodiscard]] bool GetIsValid() const
+		{
+			using func_t = decltype(&BSPathingLocation::GetIsValid);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492779, 2300663) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ResolveNavMeshInfo through BSPathing's default filter, then whether BSPathing sees a clear line from location
+		 * to each of 8 points a_radius around it. False without a loaded navmesh and a triangle, or a_radius 0.
+		 */
+		bool IsValidLocation(float a_radius)
+		{
+			using func_t = decltype(&BSPathingLocation::IsValidLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(387165, 2300666) };  // VR: tested
+			return func(this, a_radius);
+		}
+
 		// members
 		NiPoint3                              location;              // 00
 		const BSNavmeshInfo*                  navMesh{ nullptr };    // 10

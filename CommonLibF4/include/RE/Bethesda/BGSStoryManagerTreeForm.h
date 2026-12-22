@@ -156,6 +156,16 @@ namespace RE
 	public:
 		[[nodiscard]] bool IsDone() const noexcept { return (data.flags & static_cast<std::uint8_t>(QUEST_STAGE_DATA::Flag::kDone)) != 0; }
 
+		/**
+		 * Whether one of the stage's items has a log entry (TESQuestStageItem::hasLogEntry).
+		 */
+		[[nodiscard]] bool HasJournalEntry() const
+		{
+			using func_t = decltype(&TESQuestStage::HasJournalEntry);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1263502, 2208062) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BSTArray<TESQuestStageItem*> items;  // 00
 		QUEST_STAGE_DATA             data;   // 18
@@ -264,6 +274,38 @@ namespace RE
 			using func_t = decltype(&BGSQuestInstanceText::ParseString);
 			static REL::Relocation<func_t> func{ REL::RelocationID(141681, 2206630) };  // VR: tested
 			return func(a_inOutText, a_quest, a_instanceID);
+		}
+
+		/**
+		 * The instance's journal text: the log entry of its journal stage item (TESQuest::GetJournalTextForStageItem) with
+		 * its aliases' tokens filled in (ParseString). Leaves a_text as it is when a_quest is null.
+		 */
+		void GetJournalText(TESQuest* a_quest, BSStringT<char>& a_text) const
+		{
+			using func_t = decltype(&BGSQuestInstanceText::GetJournalText);
+			static REL::Relocation<func_t> func{ REL::RelocationID(674050, 2206629) };  // VR: tested
+			return func(this, a_quest, a_text);
+		}
+
+		/**
+		 * Sets the stage and stage item whose log entry is the instance's journal text (journalStage, journalStageItem).
+		 */
+		void SetJournalText(std::uint16_t a_stage, std::uint8_t a_item)
+		{
+			using func_t = decltype(&BGSQuestInstanceText::SetJournalText);
+			static REL::Relocation<func_t> func{ REL::RelocationID(235105, 2206628) };  // VR: tested
+			return func(this, a_stage, a_item);
+		}
+
+		/**
+		 * For an alias with BGSBaseAlias::FLAGS::kStoreName, stores the name its reference has now into the instance's
+		 * stringData entry for that alias, adding the entry when there is none. Nothing for other aliases or a null quest.
+		 */
+		void UpdateValueForAlias(BGSBaseAlias* a_alias, TESQuest* a_quest)
+		{
+			using func_t = decltype(&BGSQuestInstanceText::UpdateValueForAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1032857, 2206627) };  // VR: tested
+			return func(this, a_alias, a_quest);
 		}
 
 		// Members
@@ -490,6 +532,146 @@ namespace RE
 			using func_t = decltype(&TESQuest::LoadAllChildDataForAllQuests);
 			static REL::Relocation<func_t> func{ LoadAllChildDataForAllQuestsID };  // VR: checked
 			return func();
+		}
+
+		/**
+		 * Puts a reference in one of the quest's reference aliases the way an alias fill does, all but storing its handle
+		 * (StoreRefHandleInAlias): adds it to promotedRefsArray, applies the alias's data to it (BGSRefAlias::ApplyToRef),
+		 * reserves it for FLAGS::kReserves, stores its name for kStoreName and tells the quest's running scenes.
+		 */
+		void AddAliasToRef(BGSRefAlias& a_alias, TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&TESQuest::AddAliasToRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(414927, 2207844) };  // VR: checked
+			return func(this, a_alias, a_ref);
+		}
+
+		/**
+		 * Stores a reference's handle in an alias (by its ID): replaces the first handle of a reference alias (and counts
+		 * it in totalRefsAliased when it had none), adds it to a collection alias. Takes no lock.
+		 */
+		void StoreRefHandleInAlias(std::uint32_t a_aliasID, const BSPointerHandle<TESObjectREFR>& a_ref)
+		{
+			using func_t = decltype(&TESQuest::StoreRefHandleInAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1073700, 2207790) };  // VR: checked
+			return func(this, a_aliasID, a_ref);
+		}
+
+		/**
+		 * Replaces a_old with a_new in the handles of the alias at a_aliasIndex (an index into aliases, not an ID); nothing
+		 * when the alias doesn't hold a_old. Only the handle changes: no alias data is applied or taken off. Takes no lock.
+		 */
+		void SwapAliasedRefsAt(std::uint32_t a_aliasIndex, const BSPointerHandle<TESObjectREFR>& a_old, const BSPointerHandle<TESObjectREFR>& a_new)
+		{
+			using func_t = decltype(&TESQuest::SwapAliasedRefsAt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(126031, 2208039) };  // VR: checked
+			return func(this, a_aliasIndex, a_old, a_new);
+		}
+
+		/**
+		 * SwapAliasedRefsAt for one of the quest's aliases; nothing when the quest doesn't have it.
+		 */
+		void SwapAliasedRefs(BGSRefAlias& a_alias, const BSPointerHandle<TESObjectREFR>& a_old, const BSPointerHandle<TESObjectREFR>& a_new)
+		{
+			using func_t = decltype(&TESQuest::SwapAliasedRefs);
+			static REL::Relocation<func_t> func{ REL::VariantID(1220863, 2207809, 0x5C79C0) };  // VR: checked
+			return func(this, a_alias, a_old, a_new);
+		}
+
+		/**
+		 * The ID of the alias that holds the reference with form ID a_formID (its first such alias); 0xFFFFFFFF when none
+		 * does or the form isn't a reference. Takes no lock.
+		 */
+		[[nodiscard]] std::uint32_t GetFormIDAliasID(std::uint32_t a_formID)
+		{
+			using func_t = decltype(&TESQuest::GetFormIDAliasID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(488243, 2207813) };  // VR: tested
+			return func(this, a_formID);
+		}
+
+		/**
+		 * Whether one of the quest's stages has a log entry (TESQuestStage::HasJournalEntry).
+		 */
+		[[nodiscard]] bool HasJournalEntry() const
+		{
+			using func_t = decltype(&TESQuest::HasJournalEntry);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1483930, 2207821) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets the journal stage and item of the current instance (currentInstanceID) through
+		 * BGSQuestInstanceText::SetJournalText; nothing when instanceData has no such instance.
+		 */
+		void SetCurrentJournalText(std::uint16_t a_stage, std::uint8_t a_item)
+		{
+			using func_t = decltype(&TESQuest::SetCurrentJournalText);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1563363, 2207822) };  // VR: checked
+			return func(this, a_stage, a_item);
+		}
+
+		/**
+		 * The current instance's journal text (BGSQuestInstanceText::GetJournalText) into a_text; a_text is left as it
+		 * is when instanceData has no such instance.
+		 */
+		void GetCurrentJournalText(BSStringT<char>& a_text)
+		{
+			using func_t = decltype(&TESQuest::GetCurrentJournalText);
+			static REL::Relocation<func_t> func{ REL::RelocationID(326268, 2207823) };  // VR: tested
+			return func(this, a_text);
+		}
+
+		/**
+		 * GetCurrentJournalText for the instance with ID a_instanceID.
+		 */
+		void GetJournalTextForInstance(BSStringT<char>& a_text, std::uint32_t a_instanceID)
+		{
+			using func_t = decltype(&TESQuest::GetJournalTextForInstance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(233172, 2207824) };  // VR: tested
+			return func(this, a_text, a_instanceID);
+		}
+
+		/**
+		 * The XP completing the quest gives: questCompleteXPGlobal's value, 0 without one.
+		 */
+		[[nodiscard]] float QCompletionXP() const
+		{
+			using func_t = decltype(&TESQuest::QCompletionXP);
+			static REL::Relocation<func_t> func{ REL::RelocationID(802088, 2207842) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The quest's first topic of a subtype, in branchedDialogues then topics; with a_branch, only a topic of that
+		 * branch (TESTopic::ownerBranch). Null when there is none.
+		 */
+		[[nodiscard]] TESTopic* GetContainsDialogueOfSubtype(DIALOGUE_SUBTYPE a_subtype, BGSDialogueBranch* a_branch)
+		{
+			using func_t = decltype(&TESQuest::GetContainsDialogueOfSubtype);
+			static REL::Relocation<func_t> func{ REL::VariantID(456115, 2207840, 0x5CA9F0) };  // VR: tested
+			return func(this, a_subtype, a_branch);
+		}
+
+		/**
+		 * The quest's first kPlayerDialogue_Custom topic whose subtypeKeyword is a_keyword (with a null a_keyword, a
+		 * kPlayerDialogue_Player_Rumor topic too), searched as GetContainsDialogueOfSubtype searches. Null when none is.
+		 */
+		[[nodiscard]] TESTopic* GetContainsKeywordDialogue(BGSKeyword* a_keyword, BGSDialogueBranch* a_branch)
+		{
+			using func_t = decltype(&TESQuest::GetContainsKeywordDialogue);
+			static REL::Relocation<func_t> func{ REL::VariantID(629385, 2207841, 0x5CAA30) };  // VR: tested
+			return func(this, a_keyword, a_branch);
+		}
+
+		/**
+		 * Appends to a_infos the infos of the quest's topics of a type and subtype that a_speaker may say to a_target
+		 * now (their conditions pass), narrowed by a_topic, a_branch and a_keyword where they aren't null.
+		 */
+		void GetAllMatchingInfos(DIALOGUE_TYPE a_type, DIALOGUE_SUBTYPE a_subtype, TESObjectREFR* a_speaker, TESObjectREFR* a_target, BSTArray<TESTopicInfo*>* a_infos, bool a_arg6, TESTopic* a_topic, BGSDialogueBranch* a_branch, BGSKeyword* a_keyword)
+		{
+			using func_t = decltype(&TESQuest::GetAllMatchingInfos);
+			static REL::Relocation<func_t> func{ REL::VariantID(1255851, 2207827, 0x5C8540) };  // VR: tested
+			return func(this, a_type, a_subtype, a_speaker, a_target, a_infos, a_arg6, a_topic, a_branch, a_keyword);
 		}
 
 		// members

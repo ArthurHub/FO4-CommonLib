@@ -1212,6 +1212,47 @@ namespace RE
 			return func(this, a_index);
 		}
 
+		/**
+		 * Clears the package the process runs (its currentPackage) for a_actor, the process's owner.
+		 */
+		void ClearCurrentPackage(Actor& a_actor)
+		{
+			using func_t = decltype(&AIProcess::ClearCurrentPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(241540, 2231582) };  // VR: tested
+			return func(this, a_actor);
+		}
+
+		/**
+		 * The actor's fade state, kept in the high process data; kNormal without it.
+		 */
+		[[nodiscard]] FADE_STATE GetFadeState() const
+		{
+			using func_t = decltype(&AIProcess::GetFadeState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(375977, 2231935) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The actor's fade alpha, kept in the high process data; 1.0 without it.
+		 */
+		[[nodiscard]] float GetFadeAlpha() const
+		{
+			using func_t = decltype(&AIProcess::GetFadeAlpha);
+			static REL::Relocation<func_t> func{ REL::RelocationID(652936, 2231942) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Ends any fade: alpha 1.0 and kNormal in the high process data, then a_actor's UpdateAlpha. Does nothing without
+		 * high process data; a_actor, the process's owner, must not be null otherwise.
+		 */
+		void ForceFadeToNormal(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::ForceFadeToNormal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(997955, 2231944) };  // VR: tested
+			return func(this, a_actor);
+		}
+
 		// members
 		MiddleLowProcessData*           middleLow;                   // 00
 		MiddleHighProcessData*          middleHigh;                  // 08

@@ -174,6 +174,39 @@ namespace RE
 			return func(this, a_headerText, a_bodyText, a_callback, a_warningContext, a_buttonText, a_modal, a_ensureUnique, a_cancelButtonIndex);
 		}
 
+		/**
+		 * Whether a box of a_warningType may be shown. Always while TES runs no cell tests (runningCellTests,
+		 * runningCellTests2); otherwise not for a type disabledWarnings turns off, nor while 20 boxes or more wait
+		 * (kInGameMessage excepted).
+		 */
+		[[nodiscard]] bool CanShowMessage(WARNING_TYPES a_warningType)
+		{
+			using func_t = decltype(&MessageMenuManager::CanShowMessage);
+			static REL::Relocation<func_t> func{ REL::VariantID(152385, 2249460, 0x13299D0) };  // VR: tested
+			return func(this, a_warningType);
+		}
+
+		/**
+		 * Takes the newest box off messages and returns it, deleting on the way the newer ones disabledWarnings turns
+		 * off; null when none is left. The caller owns the box: MessageBoxMenu shows it.
+		 */
+		[[nodiscard]] MessageBoxData* GetNextMessage()
+		{
+			using func_t = decltype(&MessageMenuManager::GetNextMessage);
+			static REL::Relocation<func_t> func{ REL::VariantID(311206, 2249462, 0x1329B30) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Queues a show message for MessageBoxMenu when boxes wait in messages and the menu isn't open.
+		 */
+		void ShowMessages()
+		{
+			using func_t = decltype(&MessageMenuManager::ShowMessages);
+			static REL::Relocation<func_t> func{ REL::VariantID(843289, 2249461, 0x1329AD0) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BSReadWriteLock                            messageRWLock;          // 04
 		BSTArray<MessageBoxData*>                  messages;               // 10

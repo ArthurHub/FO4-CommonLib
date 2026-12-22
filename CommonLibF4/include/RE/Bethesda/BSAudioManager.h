@@ -133,6 +133,48 @@ namespace RE
 			return func(this, a_handle, a_soundName, a_distance, a_usageFlags, a_data);
 		}
 
+		/**
+		 * Queues a message for the audio thread that plays the sound a_soundID (BSSoundHandle::soundID); nothing while
+		 * the manager isn't initialized. BSSoundHandle::Play sends it.
+		 */
+		void Play(std::uint32_t a_soundID)
+		{
+			using func_t = decltype(&BSAudioManager::Play);
+			static REL::Relocation<func_t> func{ REL::RelocationID(590936, 2267115) };  // VR: tested
+			return func(this, a_soundID);
+		}
+
+		/**
+		 * Queues a message that stops the sound a_soundID, as Play does.
+		 */
+		void Stop(std::uint32_t a_soundID)
+		{
+			using func_t = decltype(&BSAudioManager::Stop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520436, 2267119) };  // VR: tested
+			return func(this, a_soundID);
+		}
+
+		/**
+		 * Queues a message that resumes the paused sound a_soundID, as Play does.
+		 */
+		void UnPause(std::uint32_t a_soundID)
+		{
+			using func_t = decltype(&BSAudioManager::UnPause);
+			static REL::Relocation<func_t> func{ REL::VariantID(1001784, 2267118, 0x1B4DBE0) };  // VR: tested
+			return func(this, a_soundID);
+		}
+
+		/**
+		 * Queues a message that fades the sound a_soundID to a_attenuation over a_milliseconds. BSSoundHandle::FadeTo
+		 * sends it with a_unk4 0.
+		 */
+		void FadeTo(std::uint32_t a_soundID, std::uint16_t a_attenuation, std::uint16_t a_milliseconds, std::uint32_t a_unk4)
+		{
+			using func_t = decltype(&BSAudioManager::FadeTo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(455914, 2267120) };  // VR: tested
+			return func(this, a_soundID, a_attenuation, a_milliseconds, a_unk4);
+		}
+
 		// members
 		std::int32_t                                              messageListIndex;            // 000
 		std::int32_t                                              messageProcessingListIndex;  // 004

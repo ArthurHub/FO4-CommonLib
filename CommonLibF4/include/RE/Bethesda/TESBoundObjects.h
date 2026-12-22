@@ -160,6 +160,26 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The bound's lower corner: boundData.boundMin as floats.
+		 */
+		[[nodiscard]] NiPoint3 GetBoundMin() const
+		{
+			using func_t = decltype(&TESBoundObject::GetBoundMin);
+			static REL::Relocation<func_t> func{ REL::RelocationID(135107, 2198331) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The bound's upper corner: boundData.boundMax as floats.
+		 */
+		[[nodiscard]] NiPoint3 GetBoundMax() const
+		{
+			using func_t = decltype(&TESBoundObject::GetBoundMax);
+			static REL::Relocation<func_t> func{ REL::RelocationID(307823, 2198332) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BOUND_DATA              boundData;          // 20
 		BGSMod::Template::Items objectTemplate;     // 30

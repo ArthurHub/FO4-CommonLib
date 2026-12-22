@@ -486,6 +486,17 @@ namespace RE
 		}
 
 		/**
+		 * The cell of a_world (the loaded world when null) that holds a_point, made with NewCell when there is none;
+		 * a_created, when not null, is set when it was made.
+		 */
+		TESObjectCELL* SelectCell(NiPoint3 a_point, bool* a_created, TESWorldSpace* a_world)
+		{
+			using func_t = decltype(&TESDataHandler::SelectCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(376601, 2192302) };  // VR: tested
+			return func(this, a_point, a_created, a_world);
+		}
+
+		/**
 		 * Makes a new cell at a_x, a_y of a_world (an interior where a_world is null), with its data and a temporary
 		 * form ID, and adds it to the world.
 		 */

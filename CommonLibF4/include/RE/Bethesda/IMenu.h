@@ -489,6 +489,26 @@ namespace RE
 			}
 		}
 
+		/**
+		 * Caches the menu's shader-FX quads for its custom renderer (CacheShaderFXQuadsForRenderer_Impl) and keeps
+		 * whether it has any in hasQuadsForCumstomRenderer, as the engine's function does.
+		 */
+		void CacheShaderFXQuadsForRenderer()
+		{
+			hasQuadsForCumstomRenderer = CacheShaderFXQuadsForRenderer_Impl();
+		}
+
+		/**
+		 * Unregisters menuObj as the menu's code object (UnregisterCodeObject) and releases it: menuObj is undefined
+		 * after. A menu's destruction does this; the movie's code can't call the menu any more.
+		 */
+		void ReleaseMenuCodeObject()
+		{
+			using func_t = decltype(&IMenu::ReleaseMenuCodeObject);
+			static REL::Relocation<func_t> func{ REL::VariantID(857853, 2287377, 0x2199110) };  // VR: checked
+			return func(this);
+		}
+
 		[[nodiscard]] bool UsesCursor() const noexcept { return menuFlags.all(UI_MENU_FLAGS::kUsesCursor); }
 
 		// members
@@ -629,6 +649,16 @@ namespace RE
 		}
 
 		/**
+		 * The member a_name as an int: a Number is truncated, an Int or UInt taken as it is.
+		 */
+		[[nodiscard]] std::int32_t GetMemberInt(const char* a_name) const
+		{
+			using func_t = decltype(&BSGFxObject::GetMemberInt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(350031, 2287004) };  // VR: tested
+			return func(this, a_name);
+		}
+
+		/**
 		 * The text of the string member a_name, valid while the member keeps that string. Meaningless for a member of
 		 * another type.
 		 */
@@ -663,6 +693,16 @@ namespace RE
 		{
 			using func_t = decltype(&BSGFxObject::SetMemberFloat);
 			static REL::Relocation<func_t> func{ REL::RelocationID(747945, 2287011) };  // VR: tested
+			return func(this, a_name, a_value);
+		}
+
+		/**
+		 * Sets the member a_name to an Int of a_value.
+		 */
+		void SetMemberInt(const char* a_name, std::int32_t a_value)
+		{
+			using func_t = decltype(&BSGFxObject::SetMemberInt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(934153, 2287009) };  // VR: tested
 			return func(this, a_name, a_value);
 		}
 
@@ -742,6 +782,16 @@ namespace RE
 			using func_t = decltype(&BSGFxDisplayObject::GetBounds);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1533653, 2287334) };  // VR: tested
 			return func(this, a_targetSpace);
+		}
+
+		/**
+		 * The alpha the object is drawn with: its own alpha multiplier times every parent's up the display list.
+		 */
+		[[nodiscard]] float GetBlendedAlpha() const
+		{
+			using func_t = decltype(&BSGFxDisplayObject::GetBlendedAlpha);
+			static REL::Relocation<func_t> func{ REL::RelocationID(521513, 2287337) };  // VR: tested
+			return func(this);
 		}
 
 		// members
@@ -959,6 +1009,62 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Turns on the shaded background's vertical gradient (shaderFX's kVerticalGradient), then applies the background
+		 * color of backgroundColorType unless that is 4 (kPowerArmorColorOnly).
+		 */
+		void EnableVerticalGradient()
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::EnableVerticalGradient);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1235532, 2287024) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Appends to a_infos the quads of the shaded background of this target when it is on (kBackgroundQuad) and
+		 * ShouldProvideQuads: what AppendShaderFXInfos gives as its background infos.
+		 */
+		void GetBackgroundQuads(BSTAlignedArray<UIShaderFXInfo>& a_infos)
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::GetBackgroundQuads);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1550461, 2287038, 1550461, 8522523) };  // VR: tested
+			return func(this, a_infos);
+		}
+
+		/**
+		 * Appends to a_infos the color-multiplier quads of this target when they are on (kColorMultiplier) and
+		 * ShouldProvideQuads: what AppendShaderFXInfos gives as its color infos.
+		 */
+		void GetColorQuads(BSTAlignedArray<UIShaderFXInfo>& a_infos)
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::GetColorQuads);
+			static REL::Relocation<func_t> func{ REL::RelocationID(541571, 2287037) };  // VR: tested
+			return func(this, a_infos);
+		}
+
+		/**
+		 * The target's bounds (GetBounds of "root") mapped through its movie's viewport into screen space, as fractions
+		 * of the screen.
+		 */
+		[[nodiscard]] NiRect<float> GetScreenSpaceBounds() const
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::GetScreenSpaceBounds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1352934, 2287036) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets or clears shaderFX's kUseAlphaForDropshadow, as the engine's setter does; it doesn't redraw the filters.
+		 */
+		void SetUseAlphaForDropshadow(bool a_use) noexcept
+		{
+			if (a_use) {
+				shaderFX.enabledStates.set(UIShaderColors::Flags::kUseAlphaForDropshadow);
+			} else {
+				shaderFX.enabledStates.reset(UIShaderColors::Flags::kUseAlphaForDropshadow);
+			}
+		}
+
 		// members
 		UIShaderColors                             shaderFX{};           // 58
 		BSTArray<BSGFxShaderFXTarget*>             shaderFXObjects;      // 90
@@ -994,6 +1100,17 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ButtonHintBar };
 		static constexpr auto VTABLE{ VTABLE::ButtonHintBar };
+
+		/**
+		 * Marks the bar as the top one (isTopButtonBar). A bar that redirects to ButtonBarMenu (redirectToButtonBarMenu)
+		 * shows its buttons there when it becomes the top one and hides them otherwise.
+		 */
+		void SetIsTopButtonBar(bool a_isTopButtonBar)
+		{
+			using func_t = decltype(&ButtonHintBar::SetIsTopButtonBar);
+			static REL::Relocation<func_t> func{ REL::RelocationID(620224, 2219851) };  // VR: tested
+			return func(this, a_isTopButtonBar);
+		}
 
 		// members
 		Scaleform::GFx::Value sourceButtons;            // B0
@@ -1094,6 +1211,27 @@ namespace RE
 			using func_t = decltype(&GameMenuBase::SetMenuHUDMode);
 			static REL::Relocation<func_t> func{ REL::RelocationID(783883, 2223198) };  // VR: checked
 			return func(this, a_mode);
+		}
+
+		/**
+		 * Drops the menu's HUD mode (menuHUDMode); a menu on the stack pops it first.
+		 */
+		void ClearMenuHUDMode()
+		{
+			using func_t = decltype(&GameMenuBase::ClearMenuHUDMode);
+			static REL::Relocation<func_t> func{ REL::VariantID(251751, 2223199, 0xB54190) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Makes the button bar the top one (ButtonHintBar::SetIsTopButtonBar) when the menu has kIsTopButtonBar, is on
+		 * the stack and is shown (IsMenuDisplayEnabled), and not the top one otherwise. Nothing without a bar.
+		 */
+		void UpdateButtonBarVisibility()
+		{
+			using func_t = decltype(&GameMenuBase::UpdateButtonBarVisibility);
+			static REL::Relocation<func_t> func{ REL::VariantID(742645, 2223206, 0xB54490) };  // VR: tested
+			return func(this);
 		}
 
 		// members

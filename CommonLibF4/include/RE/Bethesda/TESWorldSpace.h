@@ -4,6 +4,8 @@
 #include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTHashMap.h"
+#include "RE/Bethesda/BSTList.h"
+#include "RE/Bethesda/BSTObjectArena.h"
 #include "RE/Bethesda/FormComponents.h"
 #include "RE/Bethesda/TESForms.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -53,6 +55,16 @@ namespace RE
 			std::uint32_t parentCellKey;  // 4
 		};
 		static_assert(sizeof(REF_CELL_DATA) == 0x8);
+
+		/**
+		 * Frees the lists of overlapping large references and empties the map that holds them.
+		 */
+		void ClearAllOverlapData()
+		{
+			using func_t = decltype(&BGSLargeRefData::ClearAllOverlapData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(798592, 2199503) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		BSTHashMap<std::uint32_t, BSTArray<REF_CELL_DATA>*>                    cellOverlappingRefMap;  // 00
@@ -386,6 +398,416 @@ namespace RE
 			using func_t = decltype(&TESWorldSpace::RemovePersistentRef);
 			static REL::Relocation<func_t> func{ REL::RelocationID(204472, 2202912) };  // VR: checked
 			return func(this, a_ref);
+		}
+
+		/**
+		 * Whether the world has no land (flags bit 4).
+		 */
+		[[nodiscard]] bool GetNoLand() const
+		{
+			using func_t = decltype(&TESWorldSpace::GetNoLand);
+			static REL::Relocation<func_t> func{ REL::RelocationID(592693, 2202868) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the world has no grass (flags bit 7).
+		 */
+		[[nodiscard]] bool GetNoGrass() const
+		{
+			using func_t = decltype(&TESWorldSpace::GetNoGrass);
+			static REL::Relocation<func_t> func{ REL::VariantID(937904, 2202870, 0x47C4B0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the world has no LOD water (flags bit 3).
+		 */
+		[[nodiscard]] bool GetNoLODWater() const
+		{
+			using func_t = decltype(&TESWorldSpace::GetNoLODWater);
+			static REL::Relocation<func_t> func{ REL::RelocationID(419577, 2202867) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the player can't wait in the world (its form flag 0x80000).
+		 */
+		[[nodiscard]] bool GetCantWaitHere() const
+		{
+			using func_t = decltype(&TESWorldSpace::GetCantWaitHere);
+			static REL::Relocation<func_t> func{ REL::RelocationID(872094, 2202863) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets or clears the world's has-border-region flag (flags bit 2, GetHasBorderRegion).
+		 */
+		void SetHasBorderRegion(bool a_set)
+		{
+			using func_t = decltype(&TESWorldSpace::SetHasBorderRegion);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1218032, 2202866) };  // VR: tested
+			return func(this, a_set);
+		}
+
+		// The engine's setters of the flags below have no Address Library ID on any runtime; these write the same bits.
+
+		/**
+		 * Sets or clears the world's can't-travel-from flag (flags bit 1, CantTravelFrom).
+		 */
+		void SetCantTravelFrom(bool a_set) noexcept { flags = static_cast<std::int8_t>(a_set ? (flags | (1 << 1)) : (flags & ~(1 << 1))); }
+
+		/**
+		 * Sets or clears the world's no-LOD-water flag (flags bit 3, GetNoLODWater).
+		 */
+		void SetNoLODWater(bool a_set) noexcept { flags = static_cast<std::int8_t>(a_set ? (flags | (1 << 3)) : (flags & ~(1 << 3))); }
+
+		/**
+		 * Sets or clears the world's no-land flag (flags bit 4, GetNoLand).
+		 */
+		void SetNoLand(bool a_set) noexcept { flags = static_cast<std::int8_t>(a_set ? (flags | (1 << 4)) : (flags & ~(1 << 4))); }
+
+		/**
+		 * Sets or clears the world's no-sky flag (flags bit 5, GetNoSky).
+		 */
+		void SetNoSky(bool a_set) noexcept { flags = static_cast<std::int8_t>(a_set ? (flags | (1 << 5)) : (flags & ~(1 << 5))); }
+
+		/**
+		 * Sets or clears the world's no-grass flag (flags bit 7, GetNoGrass).
+		 */
+		void SetNoGrass(bool a_set) noexcept { flags = static_cast<std::int8_t>(a_set ? (flags | (1 << 7)) : (flags & ~(1 << 7))); }
+
+		/**
+		 * Sets or clears the world's flag that followers can't warp to the player in it (worldFlags bit 0,
+		 * PlayerFollowersCantWarpHere).
+		 */
+		void SetPlayerFollowersCantWarpHere(bool a_set) noexcept { worldFlags = static_cast<std::int8_t>(a_set ? (worldFlags | 1) : (worldFlags & ~1)); }
+
+		/**
+		 * Sets or clears the world's can't-wait-here flag (form flag 0x80000, GetCantWaitHere).
+		 */
+		void SetCantWaitHere(bool a_set) noexcept { formFlags = a_set ? (formFlags | 0x80000u) : (formFlags & ~0x80000u); }
+
+		/**
+		 * Sets the world's own default land height (defaultLandHeight).
+		 */
+		void SetDefaultLandHeight(float a_height) noexcept { defaultLandHeight = a_height; }
+
+		/**
+		 * Whether the world's map hides the map markers: its map offsets are all 0 and its map scale the default.
+		 */
+		[[nodiscard]] bool GetHideMapMarkers() const
+		{
+			using func_t = decltype(&TESWorldSpace::GetHideMapMarkers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(551491, 2202878) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The world's encounter zone (encounterZone), else its location's, with the location's parents.
+		 */
+		[[nodiscard]] BGSEncounterZone* GetEncounterZone()
+		{
+			using func_t = decltype(&TESWorldSpace::GetEncounterZone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(751723, 2202873) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The world's location (location), else its encounter zone's.
+		 */
+		[[nodiscard]] BGSLocation* GetLocation()
+		{
+			using func_t = decltype(&TESWorldSpace::GetLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(523769, 2202882) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The world's music type (musicType).
+		 */
+		[[nodiscard]] BGSMusicType* GetMusicType() const
+		{
+			using func_t = decltype(&TESWorldSpace::GetMusicType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1387255, 2202885) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The water of the world's LOD: lodWater of the world, or of its parent while it uses its parent's LOD, else the
+		 * default water.
+		 */
+		[[nodiscard]] TESWaterForm* GetLODWaterType()
+		{
+			using func_t = decltype(&TESWorldSpace::GetLODWaterType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(337183, 2202884) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The texture path of the world's map, the parent world's while it uses its parent's map.
+		 */
+		[[nodiscard]] const char* GetWorldMapTextureName()
+		{
+			using func_t = decltype(&TESWorldSpace::GetWorldMapTextureName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(724327, 2202879) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The name the map gives a point of the world: that of the map region holding it, else the world's own name. The
+		 * result is the engine's static string, which the next call changes.
+		 */
+		[[nodiscard]] const BGSLocalizedString& GetMapNameForLocation(const NiPoint3& a_point)
+		{
+			using func_t = decltype(&TESWorldSpace::GetMapNameForLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(683097, 2202886) };  // VR: tested
+			return func(this, a_point);
+		}
+
+		/**
+		 * The number of cells in the world's cell map.
+		 */
+		[[nodiscard]] std::uint32_t GetCellCount() const
+		{
+			using func_t = decltype(&TESWorldSpace::GetCellCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(268536, 2202890) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Empties the world's cell map; the cells themselves aren't freed.
+		 */
+		void ClearCellMap()
+		{
+			using func_t = decltype(&TESWorldSpace::ClearCellMap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1370412, 2202893) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Resets the data the world may share with its parent (its map data and offsets) to the defaults.
+		 */
+		void ClearSharableData()
+		{
+			using func_t = decltype(&TESWorldSpace::ClearSharableData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(882907, 2202881) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes the world's persistent cell, adds it to the world and returns it (persistentCell).
+		 */
+		TESObjectCELL* CreatePersistentCell()
+		{
+			using func_t = decltype(&TESWorldSpace::CreatePersistentCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520805, 2202914) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Records a persistent reference in the world's persistent reference data: a fixed one under the key of the cell at
+		 * its place (fixedPersistentRefMap), any other in mobilePersistentRefs.
+		 */
+		void AddToPersistentRefData(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESWorldSpace::AddToPersistentRefData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1005175, 2202905) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Takes a reference out of the world's persistent reference data (AddToPersistentRefData's lists).
+		 */
+		void RemoveFromPersistentRefData(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESWorldSpace::RemoveFromPersistentRefData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(539297, 2202906) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Frees the world's persistent reference data: the fixed references' lists and mobilePersistentRefs.
+		 */
+		void ClearPersistentRefData()
+		{
+			using func_t = decltype(&TESWorldSpace::ClearPersistentRefData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(857072, 2202907) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Moves the fixed persistent references recorded for a_cell's place into a_cell (AddPersistentRef).
+		 */
+		void AssignPersistentRefsToCell(TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&TESWorldSpace::AssignPersistentRefsToCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(190856, 2202915) };  // VR: checked
+			return func(this, a_cell);
+		}
+
+		/**
+		 * Adds the world's multibound node and portal shared node to the scene.
+		 */
+		void AttachPortalGraph()
+		{
+			using func_t = decltype(&TESWorldSpace::AttachPortalGraph);
+			static REL::Relocation<func_t> func{ REL::VariantID(594338, 2202901, 0x47E0D0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Takes the world's multibound node and portal shared node out of the scene.
+		 */
+		void DetachPortalGraph()
+		{
+			using func_t = decltype(&TESWorldSpace::DetachPortalGraph);
+			static REL::Relocation<func_t> func{ REL::VariantID(62076, 2202902, 0x47E130) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Attaches under the world's multibound node each multibound of its references that has no parent yet.
+		 */
+		void AttachMultiBoundNodes()
+		{
+			using func_t = decltype(&TESWorldSpace::AttachMultiBoundNodes);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112348, 2202903) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes a multibound for a reference with a multibound extent, in the world's multibound maps, and lists the
+		 * reference for each cell it overlaps.
+		 */
+		void AddMultiBoundRef(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESWorldSpace::AddMultiBoundRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(292696, 2202896) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * The multibound references that overlap a_cell (overlappedMultiboundMap), null when none does.
+		 */
+		[[nodiscard]] BSSimpleList<TESObjectREFR*>* GetOverlappedMultiBoundRefs(TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&TESWorldSpace::GetOverlappedMultiBoundRefs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(918102, 2202895) };  // VR: tested
+			return func(this, a_cell);
+		}
+
+		/**
+		 * Frees the world's lists of multibound references that overlap cells, and empties their map.
+		 */
+		void ClearMultiBoundRefs()
+		{
+			using func_t = decltype(&TESWorldSpace::ClearMultiBoundRefs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(237958, 2202897) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Rebuilds the world's large reference data: clears the overlap data, then goes through the cells' references.
+		 */
+		void UpdateLargeRefData()
+		{
+			using func_t = decltype(&TESWorldSpace::UpdateLargeRefData);
+			static REL::Relocation<func_t> func{ REL::VariantID(306585, 2202894, 0x47D460) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Reads the world's low-resolution max height data (maxHeightData) from its plugin.
+		 */
+		void LoadLowResMaxHeightData()
+		{
+			using func_t = decltype(&TESWorldSpace::LoadLowResMaxHeightData);
+			static REL::Relocation<func_t> func{ REL::VariantID(181666, 2202929, 0x480290) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Frees the world's low-resolution max height data and nulls maxHeightData.
+		 */
+		void ReleaseLowResMaxHeightData()
+		{
+			using func_t = decltype(&TESWorldSpace::ReleaseLowResMaxHeightData);
+			static REL::Relocation<func_t> func{ REL::VariantID(1484325, 2202930, 0x4803E0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets the location of the cell with a cellMap key (locationMap); a null a_location only looks the key up.
+		 */
+		void SetLocationForCellKey(std::uint32_t a_cellKey, BGSLocation* a_location)
+		{
+			using func_t = decltype(&TESWorldSpace::SetLocationForCellKey);
+			static REL::Relocation<func_t> func{ REL::RelocationID(692337, 2202921) };  // VR: checked
+			return func(this, a_cellKey, a_location);
+		}
+
+		/**
+		 * Adds the handles of the map markers of the world's persistent cell to a_markers; with a_includeLoaded also
+		 * those of the loaded cells.
+		 */
+		void BuildMapMarkerList(BSScrapArray<ObjectRefHandle>& a_markers, bool a_includeLoaded)
+		{
+			using func_t = decltype(&TESWorldSpace::BuildMapMarkerList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1158315, 2202919) };  // VR: tested
+			return func(this, a_markers, a_includeLoaded);
+		}
+
+		/**
+		 * Adds the world's teleport doors (teleportDoorCache) to a_doors.
+		 */
+		void BuildTeleportDoorList(BSTObjectArena<TESObjectREFR*>& a_doors)
+		{
+			using func_t = decltype(&TESWorldSpace::BuildTeleportDoorList);
+			static REL::Relocation<func_t> func{ REL::VariantID(401362, 2202916, 0x47F090) };  // VR: tested
+			return func(this, a_doors);
+		}
+
+		/**
+		 * Adds to a_doors the world's teleport doors within a_radius of a_point.
+		 */
+		void FindTeleportDoorsForLocation(const NiPoint3& a_point, float a_radius, BSTObjectArena<TESObjectREFR*>& a_doors)
+		{
+			using func_t = decltype(&TESWorldSpace::FindTeleportDoorsForLocation);
+			static REL::Relocation<func_t> func{ REL::VariantID(1531460, 2202917, 0x47F1A0) };  // VR: tested
+			return func(this, a_point, a_radius, a_doors);
+		}
+
+		/**
+		 * The closest landing zone markers to a_point of the two kinds the engine keeps among the world's persistent
+		 * references, each null when there is none.
+		 */
+		void FindClosestLandingZones(const NiPoint3& a_point, TESObjectREFR*& a_first, TESObjectREFR*& a_second)
+		{
+			using func_t = decltype(&TESWorldSpace::FindClosestLandingZones);
+			static REL::Relocation<func_t> func{ REL::RelocationID(922706, 2202909) };  // VR: tested
+			return func(this, a_point, a_first, a_second);
+		}
+
+		/**
+		 * FindClosestLandingZones' first (a_first only), second (a_second only), or nearer of the two (both); with
+		 * neither, the first.
+		 */
+		[[nodiscard]] TESObjectREFR* FindClosestLandingZone(const NiPoint3& a_point, bool a_first, bool a_second)
+		{
+			using func_t = decltype(&TESWorldSpace::FindClosestLandingZone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(843364, 2202908) };  // VR: tested
+			return func(this, a_point, a_first, a_second);
+		}
+
+		/**
+		 * The closest perch marker to a_point among the world's persistent references, null when there is none.
+		 */
+		[[nodiscard]] TESObjectREFR* FindClosestPerch(const NiPoint3& a_point)
+		{
+			using func_t = decltype(&TESWorldSpace::FindClosestPerch);
+			static REL::Relocation<func_t> func{ REL::VariantID(1268398, 2202910, 0x47EA60) };  // VR: tested
+			return func(this, a_point);
 		}
 
 		// members

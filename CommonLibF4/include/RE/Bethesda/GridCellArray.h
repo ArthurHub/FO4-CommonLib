@@ -27,6 +27,16 @@ namespace RE
 		virtual void MoveItem(std::uint32_t a_fromX, std::uint32_t a_fromY, std::uint32_t a_toX, std::uint32_t a_toY) = 0;  // 07
 		virtual void SwapItem(std::uint32_t a_fromX, std::uint32_t a_fromY, std::uint32_t a_toX, std::uint32_t a_toY) = 0;  // 08
 
+		/**
+		 * Puts the grid's center nowhere (both -10000), so the next SetCenter moves it.
+		 */
+		void Init()
+		{
+			using func_t = decltype(&GridArray::Init);
+			static REL::Relocation<func_t> func{ REL::RelocationID(960320, 2194558) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::int32_t  centerX;    // 08
 		std::int32_t  centerY;    // 0C
@@ -148,6 +158,57 @@ namespace RE
 			using func_t = decltype(&GridCellArray::PerformQueuedCellAttachDetach);
 			static REL::Relocation<func_t> func{ REL::RelocationID(833533, 2194587) };  // VR: checked
 			return func(this, a_all);
+		}
+
+		/**
+		 * Puts a_cell at a_x, a_y. A null cell goes to ClearItem(a_x, a_y) (slot 06) instead, which empties the place; a
+		 * place past the grid writes through a null pointer (VR 0x1DCB20).
+		 */
+		void Set(std::uint32_t a_x, std::uint32_t a_y, TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&GridCellArray::Set);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1237183, 2194567) };  // VR: tested
+			return func(this, a_x, a_y, a_cell);
+		}
+
+		/**
+		 * Whether every place of the grid holds a cell that is loaded (state kLoaded).
+		 */
+		[[nodiscard]] bool HasAllCellsLoaded() const
+		{
+			using func_t = decltype(&GridCellArray::HasAllCellsLoaded);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1582726, 2194569) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether a cell attach or detach is queued (queuedAttach or queuedDetach isn't empty).
+		 */
+		[[nodiscard]] bool HasPendingAttachDetach() const
+		{
+			using func_t = decltype(&GridCellArray::HasPendingAttachDetach);
+			static REL::Relocation<func_t> func{ REL::VariantID(611946, 2194570, 0x1DCBF0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Attaches the land 3D and the land collision of each cell of the grid.
+		 */
+		void AttachAllLand3D()
+		{
+			using func_t = decltype(&GridCellArray::AttachAllLand3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1354567, 2194578) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Starts the distant texture blending of the land of each cell of the grid.
+		 */
+		void UpdateDistantLandBlending()
+		{
+			using func_t = decltype(&GridCellArray::UpdateDistantLandBlending);
+			static REL::Relocation<func_t> func{ REL::VariantID(24329, 2194579, 0x1DD0D0) };  // VR: checked
+			return func(this);
 		}
 
 		// members

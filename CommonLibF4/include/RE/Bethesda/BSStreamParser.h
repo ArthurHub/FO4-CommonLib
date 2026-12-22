@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSResourceNiBinaryStream.h"
+#include "RE/Bethesda/BSStringT.h"
 #include "RE/NetImmerse/NiBinaryStream.h"
 
 namespace RE
@@ -34,6 +35,22 @@ namespace RE
 				stream->GetBufferInfo(info);
 				streamSizeInBytes = info.fileSize;
 			}
+		}
+
+		/**
+		 * Reads the next token into a_token: it skips the characters of a_delimiters, then takes the text up to the
+		 * next one. False when the stream has none left. The engine has it only for char, and reads readPosition
+		 * first: a parser the constructor above made starts at its empty readBuffer here.
+		 */
+		bool GetToken(BSStringT<char>& a_token, const char* a_delimiters)
+			requires(std::is_same_v<T, char>)
+		{
+			if (!readPosition) {
+				readPosition = readBuffer;
+			}
+			using func_t = bool (*)(BSStreamParser<char>*, BSStringT<char>&, const char*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(167333, 2287457) };  // VR: tested
+			return func(this, a_token, a_delimiters);
 		}
 
 		// members

@@ -44,6 +44,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1483200, 2274888) };  // VR: checked
 			return func(a_all);
 		}
+
+		/**
+		 * Empties the texture database's release queue, as the memory manager does when memory runs short; a_unk is a
+		 * thread-local flag the release steps see.
+		 */
+		static void CacheClear(bool a_unk)
+		{
+			using func_t = decltype(&BSTextureDB::CacheClear);
+			static REL::Relocation<func_t> func{ REL::RelocationID(778317, 2274889) };  // VR: checked
+			return func(a_unk);
+		}
 	};
 
 	using TextureDBHandle = BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>;

@@ -1646,6 +1646,16 @@ namespace RE
 		}
 
 		/**
+		 * Whether the reference persists: its form flag kPersistent (0x400).
+		 */
+		[[nodiscard]] bool GetRefPersists() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetRefPersists);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1239795, 2200812) };  // VR: tested
+			return func(this);
+		}
+
+		/**
 		 * Makes the reference persist, or not (the engine's change for a script's SetPersist).
 		 */
 		void SetRefPersists(bool a_persists)
@@ -2005,6 +2015,444 @@ namespace RE
 		{
 			using func_t = decltype(&TESObjectREFR::GetOriginalOpenByDefaultState);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1493784, 2200851) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The model path of the reference's model (GetTESModel), null without one.
+		 */
+		[[nodiscard]] const char* GetModel() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(89545, 2201076) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The length of the reference's model path (GetTESModel), 0 without a model.
+		 */
+		[[nodiscard]] std::uint32_t GetModelLength() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetModelLength);
+			static REL::Relocation<func_t> func{ REL::VariantID(355381, 2201075, 0x3F0640) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The reference's scale: refScale / 100, times the NPC's height for its race (TESNPC::GetHeight) when the base
+		 * is an NPC.
+		 */
+		[[nodiscard]] float GetScale() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetScale);
+			static REL::Relocation<func_t> func{ REL::RelocationID(911188, 2200892) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The reference's transform from its data, not its 3D: GetOrientation, data.location and GetScale.
+		 */
+		void GetTransform(NiTransform& a_out) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetTransform);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1523726, 2201086) };  // VR: tested
+			return func(this, a_out);
+		}
+
+		/**
+		 * Sets data.angle (radians) from a_rotation's Euler angles, in an actor's order for an actor. The 3D isn't moved.
+		 */
+		void SetOrientation(const NiMatrix3& a_rotation)
+		{
+			using func_t = decltype(&TESObjectREFR::SetOrientation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(221097, 2201084) };  // VR: tested
+			return func(this, a_rotation);
+		}
+
+		/**
+		 * The middle of the reference's bound, (GetBoundMin + GetBoundMax) / 2, in a_out.
+		 */
+		void GetBoundCenter(NiPoint3& a_out) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetBoundCenter);
+			static REL::Relocation<func_t> func{ REL::VariantID(1575693, 2201091, 0x3F0E50) };  // VR: tested
+			return func(this, a_out);
+		}
+
+		/**
+		 * Whether a_location (world space) is inside the reference's primitive (ExtraPrimitive), placed by its
+		 * transform; false without one.
+		 */
+		[[nodiscard]] bool IsLocationInsidePrimitive(const NiPoint3& a_location) const
+		{
+			using func_t = decltype(&TESObjectREFR::IsLocationInsidePrimitive);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1015897, 2201094) };  // VR: tested
+			return func(this, a_location);
+		}
+
+		/**
+		 * The space the reference is in: its interior cell, or its exterior cell's worldspace. Without a parent cell,
+		 * the worldspace of its ExtraPersistentCell when that cell is exterior; null otherwise.
+		 */
+		[[nodiscard]] TESForm* GetSpace() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetSpace);
+			static REL::Relocation<func_t> func{ REL::RelocationID(57718, 2201165) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Copies ExtraStartingPosition's location into a_out; a_out is left alone when the reference has none.
+		 */
+		void GetStartingPosition(NiPoint3& a_out) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetStartingPosition);
+			static REL::Relocation<func_t> func{ REL::VariantID(1228912, 2201162, 0x3F7290) };  // VR: tested
+			return func(this, a_out);
+		}
+
+		/**
+		 * The reference's encounter zone: its ExtraEncounterZone's, else its cell's, else the one of the worldspace
+		 * location at its position, else the worldspace's.
+		 */
+		[[nodiscard]] BGSEncounterZone* GetEncounterZone() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetEncounterZone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1413642, 2202627) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * An actor's Health actor value (a fixed 100 in one life state); for another reference, the health its extra
+		 * data gives its base object.
+		 */
+		[[nodiscard]] float GetHealth() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetHealth);
+			static REL::Relocation<func_t> func{ REL::RelocationID(715584, 2202603) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets the health the reference's extra data holds for its base object (the item health GetHealth reads for a
+		 * reference that isn't an actor).
+		 */
+		void SetHealth(float a_health)
+		{
+			using func_t = decltype(&TESObjectREFR::SetHealth);
+			static REL::Relocation<func_t> func{ REL::RelocationID(621992, 2202604) };  // VR: tested
+			return func(this, a_health);
+		}
+
+		/**
+		 * A light reference's shadow depth bias from its extra light data; 0 for a reference whose base isn't a light.
+		 */
+		[[nodiscard]] float GetShadowDepthBias() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetShadowDepthBias);
+			static REL::Relocation<func_t> func{ REL::VariantID(1444351, 2202611, 0x467B90) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets a light reference's shadow depth bias in its extra light data; nothing for a base that isn't a light.
+		 */
+		void SetShadowDepthBias(float a_bias)
+		{
+			using func_t = decltype(&TESObjectREFR::SetShadowDepthBias);
+			static REL::Relocation<func_t> func{ REL::VariantID(1178414, 2202612, 0x467BC0) };  // VR: tested
+			return func(this, a_bias);
+		}
+
+		/**
+		 * A light reference's spot near clip: its extra light data's, or the base light's when that is 0; 0 for a base
+		 * that isn't a light.
+		 */
+		[[nodiscard]] float GetLightSpotNearClip() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetLightSpotNearClip);
+			static REL::Relocation<func_t> func{ REL::VariantID(912397, 2202613, 0x467BF0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * A light reference's end distance cap: its extra light data's, or its radius when that is 0; 0 for a base that
+		 * isn't a light.
+		 */
+		[[nodiscard]] float GetEndDistanceCap() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetEndDistanceCap);
+			static REL::Relocation<func_t> func{ REL::VariantID(660433, 2202610, 0x467B00) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * A light reference's time left: ExtraTimeLeft's, else the base light's time; -1 for a base that isn't a light.
+		 */
+		[[nodiscard]] float GetTimeLeft() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetTimeLeft);
+			static REL::Relocation<func_t> func{ REL::VariantID(1164710, 2202614, 0x467CE0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets a light reference's time left in ExtraTimeLeft, which goes when a_time is the base light's time again;
+		 * nothing for a base that isn't a light.
+		 */
+		void SetTimeLeft(float a_time)
+		{
+			using func_t = decltype(&TESObjectREFR::SetTimeLeft);
+			static REL::Relocation<func_t> func{ REL::VariantID(366551, 2202615, 0x467D70) };  // VR: tested
+			return func(this, a_time);
+		}
+
+		/**
+		 * The volume of the radio the reference receives (GetCurrentReceiverData); 0 when it receives none.
+		 */
+		[[nodiscard]] float GetReceiverVolume() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetReceiverVolume);
+			static REL::Relocation<func_t> func{ REL::VariantID(1582102, 2202596, 0x467050) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the form's persistent flag (kFormFlag_Persistent) is set.
+		 */
+		[[nodiscard]] bool GetPersistFlagValue() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetPersistFlagValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(96063, 2200813) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the reference persists only for now: the persistent flag set, without inGameFormFlags bit 6.
+		 */
+		[[nodiscard]] bool GetTemporarilyPersistent() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetTemporarilyPersistent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(535025, 2200814) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the reference can move: with 3D, an actor, a door that isn't a teleport, a reference with a primitive,
+		 * or a 3D whose havok body is neither fixed nor keyframed. False without 3D.
+		 */
+		[[nodiscard]] bool IsDynamic() const
+		{
+			using func_t = decltype(&TESObjectREFR::IsDynamic);
+			static REL::Relocation<func_t> func{ REL::VariantID(1201738, 2200899, 0x3E0CA0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The index of a_object's item in the inventory list (BGSInventoryList::FindItemIndex); -1 without a list.
+		 */
+		[[nodiscard]] std::uint32_t FindInventoryItemIndex(TESBoundObject* a_object) const
+		{
+			using func_t = decltype(&TESObjectREFR::FindInventoryItemIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(515457, 2200969) };  // VR: tested
+			return func(this, a_object);
+		}
+
+		/**
+		 * Sets a_originalRef as the original reference of a_object's inventory stacks (every item's when null): only of
+		 * stacks without one, or of all of them with a_overwrite. Nothing without an inventory list.
+		 */
+		void SetItemOriginalReference(const ObjectRefHandle& a_originalRef, bool a_overwrite, TESForm* a_object)
+		{
+			using func_t = decltype(&TESObjectREFR::SetItemOriginalReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(781701, 2200968) };  // VR: tested
+			return func(this, a_originalRef, a_overwrite, a_object);
+		}
+
+		/**
+		 * Adds the base container's entries that carry their own extra data (ContainerItemExtra: owner, condition, ...)
+		 * to the inventory, each with that data. Each call adds them again.
+		 */
+		void InitFromContainerExtra()
+		{
+			using func_t = decltype(&TESObjectREFR::InitFromContainerExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1074954, 2200966) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Removes from the inventory the items that came from the leveled item list a_leveledItem.
+		 */
+		void RemoveAllFromLeveledItem(TESForm* a_leveledItem)
+		{
+			using func_t = decltype(&TESObjectREFR::RemoveAllFromLeveledItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(279984, 2200960) };  // VR: tested
+			return func(this, a_leveledItem);
+		}
+
+		/**
+		 * Records a_alias of a_quest (with its alias packages, may be null) in the reference's alias instances
+		 * (ExtraDataList::AddAliasToExtraInstanceArray) and marks the reference changed. It doesn't fill the alias.
+		 */
+		void AddQuestAlias(TESQuest* a_quest, BGSRefAlias* a_alias, BSTArray<TESPackage*>* a_packages)
+		{
+			using func_t = decltype(&TESObjectREFR::AddQuestAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(982718, 2200876) };  // VR: checked
+			return func(this, a_quest, a_alias, a_packages);
+		}
+
+		/**
+		 * Takes a_alias out of the reference's alias instances, and off its inventory items; nothing for null.
+		 */
+		void RemoveQuestAlias(BGSRefAlias* a_alias)
+		{
+			using func_t = decltype(&TESObjectREFR::RemoveQuestAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(450620, 2200877) };  // VR: tested
+			return func(this, a_alias);
+		}
+
+		/**
+		 * Whether a_limb's dismemberment has been applied to the 3D (the reference's dismembered-limbs extra data).
+		 */
+		[[nodiscard]] bool GetDismembermentAppliedTo3D(BGSBodyPartDefs::LIMB_ENUM a_limb) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetDismembermentAppliedTo3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(160069, 2201107) };  // VR: tested
+			return func(this, a_limb);
+		}
+
+		/**
+		 * Marks a_limb's dismemberment as applied to the 3D, when the reference has dismembered-limbs extra data.
+		 */
+		void SetDismembermentAppliedTo3D(BGSBodyPartDefs::LIMB_ENUM a_limb)
+		{
+			using func_t = decltype(&TESObjectREFR::SetDismembermentAppliedTo3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1569670, 2201106) };  // VR: tested
+			return func(this, a_limb);
+		}
+
+		/**
+		 * The cause of death the reference's dismembered-limbs extra data records; kCauseOfDeathNone without it.
+		 */
+		[[nodiscard]] BGSBodyPartDefs::CAUSE_OF_DEATH GetCauseofDeath() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetCauseofDeath);
+			static REL::Relocation<func_t> func{ REL::VariantID(771611, 2201108, 0x3F1DC0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * With 3D, keeps the 3D's ragdoll state in ExtraRagDollData (ExtraDataList::SetRagDollData); RestoreRagDollData
+		 * puts it back.
+		 */
+		void SaveRagDollData()
+		{
+			using func_t = decltype(&TESObjectREFR::SaveRagDollData);
+			static REL::Relocation<func_t> func{ REL::VariantID(1169449, 2200874, 0x3DF9F0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the lights of a_3D's reference (FindReferenceFor3D) can be attached now: true when it has 3D and its
+		 * cell is attached; otherwise flags its loaded data to attach them later. False without a reference or 3D.
+		 */
+		static bool ShouldAttachLightsFor3D(NiAVObject* a_3D)
+		{
+			using func_t = decltype(&TESObjectREFR::ShouldAttachLightsFor3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(580392, 2201083) };  // VR: tested
+			return func(a_3D);
+		}
+
+		/**
+		 * For a talking activator (base TACT), starts the "Talking" controller sequence of its 3D.
+		 */
+		void TalkingSequenceStart()
+		{
+			using func_t = decltype(&TESObjectREFR::TalkingSequenceStart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(55861, 2201097) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Moves a talking activator's running "Talking" sequence along with the lip-sync phonemes of the voice it plays.
+		 */
+		void TalkingSequenceUpdate()
+		{
+			using func_t = decltype(&TESObjectREFR::TalkingSequenceUpdate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(42019, 2201098) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Stops a talking activator's "Talking" sequence and updates its 3D.
+		 */
+		void TalkingSequenceStop()
+		{
+			using func_t = decltype(&TESObjectREFR::TalkingSequenceStop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(280651, 2201099) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Reapplies the stencil setting to the 3D's nodes, when the 3D's BSXFlags ask for it (flag 2).
+		 */
+		void UpdateReference3DStencilRef()
+		{
+			using func_t = decltype(&TESObjectREFR::UpdateReference3DStencilRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(196758, 2201072) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * On an actor with 3D, takes a_weapon's embedded weapon model off its 3D (AttachEmbeddedWeapon's undo); nothing
+		 * for a weapon without an embedded model.
+		 */
+		void DetachEmbeddedWeapon(TESObjectWEAP* a_weapon)
+		{
+			using func_t = decltype(&TESObjectREFR::DetachEmbeddedWeapon);
+			static REL::Relocation<func_t> func{ REL::VariantID(912970, 2200977, 0x3E6590) };  // VR: tested
+			return func(this, a_weapon);
+		}
+
+		/**
+		 * Records an animation sound under a_key in ExtraAnimSounds (made on first use), so StartSavedAnimSounds can
+		 * start it again; a_unk is handed back to the sound manager with it.
+		 */
+		void AddAnimSound(const BSFixedString& a_key, const BSFixedString& a_sound, std::uint32_t a_unk)
+		{
+			using func_t = decltype(&TESObjectREFR::AddAnimSound);
+			static REL::Relocation<func_t> func{ REL::VariantID(1049923, 2202597, 0x4670B0) };  // VR: tested
+			return func(this, a_key, a_sound, a_unk);
+		}
+
+		/**
+		 * Removes the animation sound under a_key from ExtraAnimSounds, and the extra once it is empty.
+		 */
+		void RemoveAnimSound(const BSFixedString& a_key)
+		{
+			using func_t = decltype(&TESObjectREFR::RemoveAnimSound);
+			static REL::Relocation<func_t> func{ REL::VariantID(1461326, 2202598, 0x467300) };  // VR: tested
+			return func(this, a_key);
+		}
+
+		/**
+		 * Starts again every animation sound ExtraAnimSounds records (BGSAnimSoundStateManager::StartSavedSound).
+		 */
+		void StartSavedAnimSounds()
+		{
+			using func_t = decltype(&TESObjectREFR::StartSavedAnimSounds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1540779, 2202599) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Plays a weapon reference's fire sounds at its 3D (TESAudio::PlayWeaponFireSounds), setting up its
+		 * ExtraWeaponAttackSound from the base weapon on first use; nothing without 3D.
+		 */
+		void PlayWeaponFireSounds()
+		{
+			using func_t = decltype(&TESObjectREFR::PlayWeaponFireSounds);
+			static REL::Relocation<func_t> func{ REL::VariantID(210811, 2202600, 0x4674A0) };  // VR: tested
 			return func(this);
 		}
 

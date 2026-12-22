@@ -215,6 +215,77 @@ namespace RE
 			return func(this, a_world, a_unk);
 		}
 
+		/**
+		 * The world the loaded cells are in (worldSpace), null in an interior.
+		 */
+		[[nodiscard]] TESWorldSpace* GetWorldSpace() const
+		{
+			using func_t = decltype(&TES::GetWorldSpace);
+			static REL::Relocation<func_t> func{ REL::RelocationID(778800, 2192045) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The engine's interior cell buffer size: a count it sets at startup.
+		 */
+		[[nodiscard]] static std::uint32_t GetInteriorBufferSize()
+		{
+			using func_t = decltype(&TES::GetInteriorBufferSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(624672, 2192114) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The engine's static array of transition cells, whose references QueueReferencesForAttachedCells queues as well.
+		 */
+		[[nodiscard]] static BSTArray<TESObjectCELL*>* QTransitionCellA()
+		{
+			using func_t = decltype(&TES::QTransitionCellA);
+			static REL::Relocation<func_t> func{ REL::VariantID(1063195, 2192115, 0xFCEF0) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * Unloads the buffered cell that was used longest ago; false when none can go.
+		 */
+		bool ClearOldestBufferedCell()
+		{
+			using func_t = decltype(&TES::ClearOldestBufferedCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(13727, 2192031) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Detaches the cells of the grid (gridCells), with the queues of cells to attach and detach off meanwhile.
+		 */
+		void DetachGridCells()
+		{
+			using func_t = decltype(&TES::DetachGridCells);
+			static REL::Relocation<func_t> func{ REL::VariantID(98738, 2192160, 0x100110) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Puts the references of the attached cells (the interior, or the grid's and the world's sky cell) and of the
+		 * transition cells (QTransitionCellA) on the load queue.
+		 */
+		void QueueReferencesForAttachedCells()
+		{
+			using func_t = decltype(&TES::QueueReferencesForAttachedCells);
+			static REL::Relocation<func_t> func{ REL::RelocationID(358322, 2192116) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Frees the textures nothing uses any more (BSTextureDB's purge).
+		 */
+		void CleanUpUnusedTextures(bool a_unk)
+		{
+			using func_t = decltype(&TES::CleanUpUnusedTextures);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1185243, 2192028) };  // VR: checked
+			return func(this, a_unk);
+		}
+
 		// members
 		GridDistantArray*                                   gridDistant;                    // 010
 		GridCellArray*                                      gridCells;                      // 018

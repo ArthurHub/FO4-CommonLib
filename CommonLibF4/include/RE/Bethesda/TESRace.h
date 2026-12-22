@@ -139,6 +139,16 @@ namespace RE
 		};
 		static_assert(sizeof(BodyMorphData) == 0x60);
 
+		/**
+		 * Whether validEquipTypes has any of bits 1 to 6: the engine's test for melee weapons.
+		 */
+		[[nodiscard]] bool QCanUseMeleeWeapons() const
+		{
+			using func_t = decltype(&TESRace::QCanUseMeleeWeapons);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1404539, 2208165) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		TESModel                                              skeletonModel[2];             // 0C0
 		TESModel                                              skeletonChargenModel[2];      // 120
