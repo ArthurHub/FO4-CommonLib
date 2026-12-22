@@ -139,7 +139,9 @@ namespace RE
 			return func(this, a_otherEventFlags);
 		}
 
-		// TODO: in VR this affects the other input events instead!
+		/**
+		 * Sets or clears a_userEventFlags' bits in forceEnableInputUserEventsFlags (0x120), the forced user events.
+		 */
 		void ForceUserEventEnabled(UEFlag a_userEventFlags, bool a_enable)
 		{
 			BSAutoLock locker(cacheLock);
@@ -150,6 +152,10 @@ namespace RE
 			}
 		}
 
+		/**
+		 * Sets or clears a_otherEventFlags' bits in forceOtherInputEventsFlags (0x124), which OtherEventEnabled reads as
+		 * enabled whatever the cached flags say; the engine's own ForceOtherEventEnabled does the same.
+		 */
 		void ForceOtherEventEnabled(OEFlag a_otherEventFlags, bool a_enable)
 		{
 			BSAutoLock locker(cacheLock);
@@ -165,7 +171,6 @@ namespace RE
 		 * runtime. VR keeps flat's offsets here: its own ForceOtherEventEnabled (VR 0x1BACF20) writes 0x124, which
 		 * OtherEventEnabled reads, as ForceOtherEventEnabled does.
 		 */
-		void ForceOtherEventEnabledVR(OEFlag a_otherEventFlags, bool a_enable)
 		{
 			BSAutoLock locker(cacheLock);
 			if (a_enable) {
@@ -176,7 +181,7 @@ namespace RE
 		}
 
 		// members
-		BSSpinLock                                    cacheLock;                        // 110
+		alignas(8) BSSpinLock cacheLock;                                                // 110 - not 10C, after BSTSingletonSDM's byte
 		REX::EnumSet<UEFlag, std::uint32_t>           cachedInputUserEventsFlags;       // 118
 		REX::EnumSet<OEFlag, std::uint32_t>           cachedOtherInputEventsFlags;      // 11C
 		REX::EnumSet<UEFlag, std::uint32_t>           forceEnableInputUserEventsFlags;  // 120
@@ -187,6 +192,9 @@ namespace RE
 		BSTArray<BSFixedString>                       debugNames;                       // 160
 		bool                                          isCurrentlyInSaveLoad;            // 178
 	};
+	static_assert(offsetof(BSInputEnableManager, cacheLock) == 0x110);
+	static_assert(offsetof(BSInputEnableManager, forceOtherInputEventsFlags) == 0x124);
+	static_assert(offsetof(BSInputEnableManager, layerLock) == 0x128);
 	static_assert(sizeof(BSInputEnableManager) == 0x180);
 
 	/**
