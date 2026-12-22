@@ -97,6 +97,7 @@ set(SOURCES
 	include/RE/Bethesda/BSResource/Stream.h
 	include/RE/Bethesda/BSResource/StreamBase.h
 	include/RE/Bethesda/BSResourceNiBinaryStream.h
+	include/RE/Bethesda/BSScaleformImageLoader.h
 	include/RE/Bethesda/BSScaleformManager.h
 	include/RE/Bethesda/BSSceneGraph.h
 	include/RE/Bethesda/BSScript.h
@@ -298,6 +299,7 @@ set(SOURCES
 	include/RE/Bethesda/TESWorldSpace.h
 	include/RE/Bethesda/TaskQueueInterface.h
 	include/RE/Bethesda/UI.h
+	include/RE/Bethesda/UIBlurManager.h
 	include/RE/Bethesda/UIMessage.h
 	include/RE/Bethesda/UIMessageQueue.h
 	include/RE/Bethesda/UIShaderFXInfo.h

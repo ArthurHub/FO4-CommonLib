@@ -250,6 +250,34 @@ namespace RE
 	};
 	static_assert(sizeof(HeldStateHandler) == 0x28);
 
+	// The activate button: activates what the player looks at, and holds it for the long press.
+	struct __declspec(novtable) ActivateHandler :
+		public HeldStateHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ActivateHandler };
+		static constexpr auto VTABLE{ VTABLE::ActivateHandler };
+
+		// members
+		std::uint64_t unk28;  // 28
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint64_t unk30;  // VR 30
+		std::uint64_t unk38;  // VR 38
+		std::uint16_t unk40;  // VR 40
+		std::uint32_t unk44;  // VR 44
+		std::uint32_t unk48;  // VR 48
+		bool          unk4C;  // VR 4C
+#else
+		std::uint32_t unk30;  // 30
+		bool          unk34;  // 34
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(ActivateHandler) == 0x50);
+#else
+	static_assert(sizeof(ActivateHandler) == 0x38);
+#endif
+
 	struct AttackBlockHandler :
 		public HeldStateHandler  // 00
 	{

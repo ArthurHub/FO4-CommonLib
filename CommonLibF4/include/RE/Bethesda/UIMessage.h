@@ -105,6 +105,14 @@ namespace RE
 			return func(a_menuName, a_type, a_fixedString, a_data);
 		}
 
+		// Queues a message to a menu that carries a number (data.u).
+		static void SendUIUIntMessage(const BSFixedString& a_menuName, UI_MESSAGE_TYPE a_type, std::uint32_t a_data)
+		{
+			using func_t = decltype(&BSUIMessageData::SendUIUIntMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(141019, 2284976) };  // VR: tested
+			return func(a_menuName, a_type, a_data);
+		}
+
 		// members
 		BSStringT<char>* string{ nullptr };  // 18
 		BSFixedString    fixedString;        // 20

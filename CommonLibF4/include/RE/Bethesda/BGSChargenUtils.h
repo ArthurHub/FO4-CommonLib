@@ -160,6 +160,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::LooksMenu };
 		static constexpr auto MENU_NAME{ "LooksMenu"sv };
 
+		// Sets up the menu's bone regions from its movie.
+		void InitializeBoneRegions()
+		{
+			using func_t = decltype(&LooksMenu::InitializeBoneRegions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(513878, 2223356) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		bool unkE8;  // VR 0E8 - false when made

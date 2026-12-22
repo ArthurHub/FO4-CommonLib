@@ -603,25 +603,29 @@ namespace RE
 	static_assert(sizeof(QuickContainerStateEvent) == 0xC0);
 #endif
 
-#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	/**
-	 * VR only: the activation text of what the primary hand points at.
+	 * What the activation prompt shows: the name of what the player looks at and the labels of its two buttons.
+	 * VR's PrimaryHUDRolloverStateData is this.
 	 */
-	struct PrimaryHUDRolloverStateData
+	struct ShowRolloverParameters
 	{
 	public:
 		// members
-		BSFixedString unk00;  // 00
-		BSFixedString unk08;  // 08
-		BSFixedString unk10;  // 10
-		bool          unk18;  // 18
-		bool          unk19;  // 19
-		bool          unk1A;  // 1A
-		bool          unk1B;  // 1B
-		bool          unk1C;  // 1C
-		std::uint32_t unk20;  // 20
+		BSFixedString rolloverName;        // 00 - RolloverName_tf's text; empty hides it
+		BSFixedString activateButtonText;  // 08 - ActivateButton's label; empty hides the button
+		BSFixedString secondButtonText;    // 10 - PlayHolotapeButton's label (Transfer, Play...); empty hides it
+		bool          unk18;               // 18 - read with both buttons
+		bool          unk19;               // 19 - read with secondButtonText
+		bool          unk1A;               // 1A - with no secondButtonText: shows the second button with the game's own label
+		bool          showLegendaryIcon;   // 1B - LegendaryIcon_mc
+		bool          showTaggedIcon;      // 1C - TaggedForSearchIcon_mc
+		std::uint32_t unk20;               // 20
 	};
-	static_assert(sizeof(PrimaryHUDRolloverStateData) == 0x28);
+	static_assert(sizeof(ShowRolloverParameters) == 0x28);
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	// VR only: the activation text of what the primary hand points at. RENAMED: its members were unk00..unk20.
+	using PrimaryHUDRolloverStateData = ShowRolloverParameters;
 
 	class PrimaryHUDRolloverStateEvent :
 		public BSTValueEvent<PrimaryHUDRolloverStateData>  // 00

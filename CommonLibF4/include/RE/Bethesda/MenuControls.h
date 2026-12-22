@@ -7,8 +7,6 @@
 
 namespace RE
 {
-	class PipboyHandler;
-
 	struct CameraZoomHandler;
 	struct ClickHandler;
 	struct GFxConvertHandler;
@@ -31,6 +29,25 @@ namespace RE
 #else
 	static_assert(sizeof(MenuOpenHandler) == 0x10);
 #endif
+
+	// Opens and closes the Pip-Boy with its button.
+	struct __declspec(novtable) PipboyHandler :
+		public BSInputEventUser  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PipboyHandler };
+		static constexpr auto VTABLE{ VTABLE::PipboyHandler };
+
+		// members
+		bool unk10;  // 10
+		bool unk11;  // 11
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool          unk12;  // VR 12
+		std::uint32_t unk14;  // VR 14
+#endif
+		alignas(8) std::byte unk18[0x18];  // 18 - a BSTValueEventSink<BlockPipboyOpeningEvent>
+	};
+	static_assert(sizeof(PipboyHandler) == 0x30);
 
 	class MenuControls :
 		public BSInputEventReceiver,          // 00

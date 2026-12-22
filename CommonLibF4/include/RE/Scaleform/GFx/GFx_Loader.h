@@ -5,6 +5,13 @@
 #include "RE/Scaleform/Kernel/SF_System.h"
 #include "RE/Scaleform/Kernel/SF_Types.h"
 
+namespace RE::Scaleform::Render
+{
+	class Image;
+	class ImageSource;
+	class TextureManager;
+}
+
 namespace RE::Scaleform::GFx
 {
 	class LoaderImpl;
@@ -16,6 +23,8 @@ namespace RE::Scaleform::GFx
 		public RefCountBase<State, 2>  // 00
 	{
 	public:
+		// CHANGED: numbered as the game has them from kFileOpener on (12, not 9): the game's Scaleform has three more
+		// states before it, one before kZlibSupport and one before kAS2Support, whose names aren't known.
 		enum class StateType : std::int32_t
 		{
 			kNone,
@@ -29,7 +38,7 @@ namespace RE::Scaleform::GFx
 			kMultitouchInterface,
 			kVirtualKeyboardInterface,
 
-			kFileOpener,
+			kFileOpener = 12,
 			kURLBuilder,
 			kImageCreator,
 			kImageFileHandlerRegistry,
@@ -45,7 +54,7 @@ namespace RE::Scaleform::GFx
 			kTextKeyMap,
 			kIMEManager,
 			kXMLSupport,
-			kZlibSupport,
+			kZlibSupport = 29,
 			kFontCompactorParams,
 			kImagePackerParams,
 			kAudio,
@@ -54,7 +63,7 @@ namespace RE::Scaleform::GFx
 			kSharedObject,
 			kLocSupport,
 
-			kAS2Support,
+			kAS2Support = 38,
 			kAS3Support
 		};
 
@@ -143,6 +152,29 @@ namespace RE::Scaleform::GFx
 		virtual void HandleEvent(class Movie* pmovie, const class Event& event) = 0;
 	};
 	static_assert(sizeof(FSCommandHandler) == 0x18);
+
+	struct ImageCreateInfo;
+
+	/**
+	 * Makes the images movies load. The game's instances carry state type 14, which isn't StateType's kImageCreator.
+	 */
+	class __declspec(novtable) ImageCreator :
+		public State  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Scaleform__GFx__ImageCreator };
+
+		// add
+		virtual void           Unk_01();                                                                   // 01
+		virtual void           Unk_02();                                                                   // 02
+		virtual void           Unk_03();                                                                   // 03
+		virtual Render::Image* CreateImage(const ImageCreateInfo& a_info, Render::ImageSource* a_source);  // 04
+		virtual void           Unk_05();                                                                   // 05
+
+		// members
+		Ptr<Render::TextureManager> textureManager;  // 18
+	};
+	static_assert(sizeof(ImageCreator) == 0x20);
 
 	class __declspec(novtable) StateBag :
 		public FileTypeConstants  // 00

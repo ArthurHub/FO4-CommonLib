@@ -29,6 +29,17 @@ namespace RE
 		BSTArray<HUDModeType>                                        validHUDModes;                // 00
 		REX::EnumSet<POWER_ARMOR_HUD_VISIBILITY_RULE, std::uint32_t> powerArmorHUDVisibilityRule;  // 18
 		bool                                                         canBeVisible;                 // 1C
+
+		/**
+		 * Sets canBeVisible from the HUD's current modes: one of validHUDModes must be among them (no modes count as
+		 * "All"), and powerArmorHUDVisibilityRule must hold for the power armor HUD.
+		 */
+		void OnHUDModesChanged(const BSTArray<HUDModeType>& a_currentModes)
+		{
+			using func_t = decltype(&HUDModes::OnHUDModesChanged);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1202424, 2220834) };  // VR: checked
+			return func(this, a_currentModes);
+		}
 	};
 	static_assert(sizeof(HUDModes) == 0x20);
 }

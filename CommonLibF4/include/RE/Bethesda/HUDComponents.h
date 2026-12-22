@@ -2,10 +2,12 @@
 
 #include "RE/Bethesda/BSExtraData.h"
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSInputEventReceiver.h"
 #include "RE/Bethesda/BSInputEventUser.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTOptional.h"
+#include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTimer.h"
 #include "RE/Bethesda/Events.h"
 #include "RE/Bethesda/HUDModes.h"
@@ -14,7 +16,16 @@
 
 namespace RE
 {
+	class MenuOpenCloseEvent;
 	class TESQuest;
+
+	struct PickRefUpdateEvent;
+	struct TESCommandModeEnterEvent;
+	struct TESCommandModeExitEvent;
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	struct PrimaryPickRefUpdateEvent;
+	struct SecondaryPickRefUpdateEvent;
+#endif
 
 	enum class MapMarkerSubCategories : std::int32_t;
 
@@ -151,6 +162,387 @@ namespace RE
 			return func(this, a_state);
 		}
 	};
+
+	// The ammo count of the HUD. Its own data isn't mapped.
+	class __declspec(novtable) HUDAmmoCounter :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDAmmoCounter };
+		static constexpr auto VTABLE{ VTABLE::HUDAmmoCounter };
+
+		// members
+		std::byte unkF8[0x138];  // F8
+	};
+	static_assert(sizeof(HUDAmmoCounter) == 0x230);
+
+	// The quick loot panel's widget: the rows HUDQuickContainerDataModel fills in. Its own data isn't mapped.
+	class __declspec(novtable) HUDQuickContainer :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDQuickContainer };
+		static constexpr auto VTABLE{ VTABLE::HUDQuickContainer };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::byte unkF8[0x760];  // VR F8
+#else
+		std::byte unkF8[0x700];  // F8
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDQuickContainer) == 0x858);
+#else
+	static_assert(sizeof(HUDQuickContainer) == 0x7F8);
+#endif
+
+	class HUDRolloverStateEvent :
+		public BSTValueEvent<ShowRolloverParameters>  // 00
+	{
+	public:
+	};
+	static_assert(sizeof(HUDRolloverStateEvent) == 0x30);
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	// VR only: the activation text of what the secondary hand points at.
+	class SecondaryHUDRolloverStateEvent :
+		public BSTValueEvent<PrimaryHUDRolloverStateData>  // 00
+	{
+	public:
+	};
+	static_assert(sizeof(SecondaryHUDRolloverStateEvent) == 0x30);
+#endif
+
+	/**
+	 * The activation prompt: the name of what the player looks at and its buttons. On VR each wand has its own,
+	 * HUDPrimaryWandRollover and HUDSecondaryWandRollover, which hold what to show; flat's holds it in rolloverState.
+	 */
+	class __declspec(novtable) HUDRollover :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDRollover };
+		static constexpr auto VTABLE{ VTABLE::HUDRollover };
+
+		// Shows the name and the buttons as the parameters say, at once; the HUD's own update may change them again.
+		void ShowRollover(const ShowRolloverParameters& a_parameters)
+		{
+			using func_t = decltype(&HUDRollover::ShowRollover);
+			static REL::Relocation<func_t> func{ REL::RelocationID(414044, 2221994) };  // VR: checked
+			return func(this, a_parameters);
+		}
+
+		// Hides the name and both buttons, and the widget with them.
+		void HideRollover()
+		{
+			using func_t = decltype(&HUDRollover::HideRollover);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1264318, 2221995) };  // VR: checked
+			return func(this);
+		}
+
+		// members
+		BSGFxShaderFXTarget rolloverName;         // 0F8 - RolloverName_tf
+		ButtonHintBar       buttonHintBar;        // 1A8 - ButtonHintBar_mc
+		BSGFxShaderFXTarget legendaryIcon;        // 280 - LegendaryIcon_mc
+		BSGFxShaderFXTarget taggedForSearchIcon;  // 330 - TaggedForSearchIcon_mc
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::byte activateButton[0xB0];        // VR 3E0 - ActivateButton's flash data (no class of its own in RTTI)
+		std::byte playHolotapeButton[0xB0];    // VR 490 - PlayHolotapeButton's
+		std::byte unk540[0x18];                // VR 540
+		std::byte activateCenterButton[0xB0];  // VR 558 - ActivateCenterButton's
+#else
+		std::byte                                activateButton[0x98];      // 3E0 - ActivateButton's flash data (no class of its own in RTTI)
+		std::byte                                playHolotapeButton[0x98];  // 478 - PlayHolotapeButton's
+		BSTValueEventSink<HUDRolloverStateEvent> rolloverState;             // 510 - what to show: UpdateDisplayObject takes it under dataLock
+		std::byte                                unk558[0x18];              // 558 - a BSTValueEventSink<HUDRolloverIsCrime>
+		std::byte                                unk570[0x18];              // 570 - a BSTValueEventSink<ControlsRemappedEvent>
+		std::byte                                unk588[0x20];              // 588 - a BSTValueEventSink<MultiActivateUseRolloverEvent>
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(HUDRollover, activateButton) == 0x3E0);
+	static_assert(sizeof(HUDRollover) == 0x608);
+#else
+	static_assert(offsetof(HUDRollover, rolloverState) == 0x510);
+	static_assert(sizeof(HUDRollover) == 0x5A8);
+#endif
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	// VR only: the primary wand's activation prompt.
+	class __declspec(novtable) HUDPrimaryWandRollover :
+		public HUDRollover  // 000
+	{
+	public:
+		// members
+		BSTValueEventSink<PrimaryHUDRolloverStateEvent> rolloverState;  // 608 - what to show: UpdateDisplayObject takes it under dataLock
+		std::byte                                       unk650[0x18];   // 650 - a BSTValueEventSink<PrimaryHUDRolloverIsCrime>
+	};
+	static_assert(offsetof(HUDPrimaryWandRollover, rolloverState) == 0x608);
+	static_assert(sizeof(HUDPrimaryWandRollover) == 0x668);
+
+	// VR only: the secondary wand's activation prompt.
+	class __declspec(novtable) HUDSecondaryWandRollover :
+		public HUDRollover  // 000
+	{
+	public:
+		// members
+		BSTValueEventSink<SecondaryHUDRolloverStateEvent> rolloverState;  // 608 - what to show: UpdateDisplayObject takes it under dataLock
+		std::byte                                         unk650[0x18];   // 650 - a BSTValueEventSink<SecondaryHUDRolloverIsCrime>
+	};
+	static_assert(sizeof(HUDSecondaryWandRollover) == 0x668);
+#endif
+
+	/**
+	 * The data behind the activation prompt: what the player looks at and what activating it does. A member of
+	 * HUDDataModel: flat has one, VR one per wand and one for the seated mode, from HUDRolloverModelPrimary,
+	 * HUDRolloverModelSecondary and HUDRolloverModelSeated. Its data isn't mapped.
+	 */
+	class __declspec(novtable) HUDRolloverModel :
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		public BSInputEventUser  // 00
+#else
+		public BSTEventSink<TESCommandModeEnterEvent>,  // 00
+		public BSTEventSink<TESCommandModeExitEvent>,   // 08
+		public BSInputEventUser                         // 10
+#endif
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDRolloverModel };
+		static constexpr auto VTABLE{ VTABLE::HUDRolloverModel };
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// add
+		virtual void Unk_0C();      // 0C
+		virtual void Unk_0D() = 0;  // 0D
+		virtual void Unk_0E() = 0;  // 0E
+		virtual void Unk_0F() = 0;  // 0F
+		virtual bool Unk_10() = 0;  // 10 - the primary wand's model answers true, the secondary's false
+		virtual void Unk_11() = 0;  // 11
+		virtual void Unk_12() = 0;  // 12
+		virtual void Unk_13() = 0;  // 13
+		virtual void Unk_14() = 0;  // 14
+		virtual void Unk_15() = 0;  // 15
+		virtual void Unk_16() = 0;  // 16
+		virtual void Unk_17() = 0;  // 17
+		virtual void Unk_18() = 0;  // 18
+		virtual void Unk_19() = 0;  // 19
+		virtual void Unk_1A() = 0;  // 1A
+		virtual void Unk_1B() = 0;  // 1B
+		virtual void Unk_1C() = 0;  // 1C
+		virtual void Unk_1D() = 0;  // 1D
+		virtual void Unk_1E() = 0;  // 1E
+		virtual void Unk_1F() = 0;  // 1F
+		virtual void Unk_20() = 0;  // 20
+		virtual void Unk_21() = 0;  // 21
+		virtual void Unk_22() = 0;  // 22
+		virtual void Unk_23();      // 23
+
+		// members
+		std::byte unk10[0x210];  // 10
+#else
+		// members
+		std::byte unk20[0x588];  // 20
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDRolloverModel) == 0x220);
+
+	// VR only: the primary wand's rollover data.
+	class __declspec(novtable) HUDRolloverModelPrimary :
+		public HUDRolloverModel,                        // 000
+		public BSTEventSink<TESCommandModeEnterEvent>,  // 220
+		public BSTEventSink<TESCommandModeExitEvent>    // 228
+	{
+	public:
+		// members
+		std::byte unk230[0xE0];  // 230
+		std::byte unk310[0x18];  // 310 - a BSTValueEventSource<PrimaryPlayerActivatePickRefEvent>: the handle the wand points at
+		std::byte unk328[0x18];  // 328
+	};
+	static_assert(sizeof(HUDRolloverModelPrimary) == 0x340);
+
+	// VR only: the secondary wand's rollover data.
+	class __declspec(novtable) HUDRolloverModelSecondary :
+		public HUDRolloverModel  // 000
+	{
+	public:
+		// members
+		std::byte unk220[0xF8];  // 220
+	};
+	static_assert(sizeof(HUDRolloverModelSecondary) == 0x318);
+
+	// VR only: the rollover data of the seated mode.
+	class __declspec(novtable) HUDRolloverModelSeated :
+		public HUDRolloverModel,                        // 000
+		public BSTEventSink<TESCommandModeEnterEvent>,  // 220
+		public BSTEventSink<TESCommandModeExitEvent>    // 228
+	{
+	public:
+		// members
+		std::byte unk230[0x110];  // 230
+	};
+	static_assert(sizeof(HUDRolloverModelSeated) == 0x340);
+#else
+	static_assert(sizeof(HUDRolloverModel) == 0x5A8);
+#endif
+
+	/**
+	 * The models behind the HUD's widgets, one object made at startup. Only the rollover models are reached here; the
+	 * others (the quick container's, the ammo count's...) follow them and aren't mapped.
+	 */
+	class __declspec(novtable) HUDDataModel :
+		public BSInputEventReceiver,          // 00
+		public BSTSingletonSDM<HUDDataModel>  // 10
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDDataModel };
+		static constexpr auto VTABLE{ VTABLE::HUDDataModel };
+
+		virtual ~HUDDataModel();  // 01
+
+		[[nodiscard]] static HUDDataModel* GetSingleton()
+		{
+			static REL::Relocation<HUDDataModel**> singleton{ REL::RelocationID(910584, 2694613, 910584, 4801904) };  // VR: checked
+			return *singleton;
+		}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		[[nodiscard]] HUDRolloverModelPrimary* GetPrimaryRolloverModel() noexcept
+		{
+			return reinterpret_cast<HUDRolloverModelPrimary*>(reinterpret_cast<std::uintptr_t>(this) + 0x18);
+		}
+
+		[[nodiscard]] HUDRolloverModelSecondary* GetSecondaryRolloverModel() noexcept
+		{
+			return reinterpret_cast<HUDRolloverModelSecondary*>(reinterpret_cast<std::uintptr_t>(this) + 0x358);
+		}
+
+		[[nodiscard]] HUDRolloverModelSeated* GetSeatedRolloverModel() noexcept
+		{
+			return reinterpret_cast<HUDRolloverModelSeated*>(reinterpret_cast<std::uintptr_t>(this) + 0x670);
+		}
+#else
+		[[nodiscard]] HUDRolloverModel* GetRolloverModel() noexcept
+		{
+			return reinterpret_cast<HUDRolloverModel*>(reinterpret_cast<std::uintptr_t>(this) + 0x18);
+		}
+#endif
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		alignas(8) std::byte unk18[0x1AF0];  // VR 18
+#else
+		alignas(8) std::byte unk18[0x1388];  // 18
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDDataModel) == 0x1B08);
+#else
+	static_assert(sizeof(HUDDataModel) == 0x13A0);
+#endif
+
+	/**
+	 * Picks the activation choices of what the player looks at (the buttons a companion, a workbench or a terminal
+	 * offers) and sends them to the rollover. Flat has one; VR one per wand and one for the seated mode
+	 * (PrimaryMultiActivateManager, SecondaryMultiActivateManager, SeatedMultiActivateManager). Its data isn't mapped.
+	 */
+	class __declspec(novtable) MultiActivateManager :
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		public BSTEventSink<MenuOpenCloseEvent>  // 00
+#else
+		public BSTEventSink<MenuOpenCloseEvent>,      // 00
+		public BSTEventSink<PickRefUpdateEvent>,      // 08
+		public BSTSingletonSDM<MultiActivateManager>  // 10
+#endif
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MultiActivateManager };
+		static constexpr auto VTABLE{ VTABLE::MultiActivateManager };
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// add
+		virtual void Unk_02();      // 02
+		virtual void Unk_03() = 0;  // 03
+		virtual void Unk_04() = 0;  // 04
+		virtual void Unk_05();      // 05
+
+		// members
+		std::byte unk08[0xC0];  // 08
+#else
+		// VR has one per wand instead, and no such pointer.
+		[[nodiscard]] static MultiActivateManager* GetSingleton()
+		{
+			static REL::Relocation<MultiActivateManager**> singleton{ REL::RelocationID(186439, 2696083, 0, 4803374) };  // VR: broken (VR has one manager per wand: PrimaryMultiActivateManager...)
+			return *singleton;
+		}
+
+		// members
+		std::uint32_t unk14;        // 14 - the code reads 4 bytes here
+		std::byte     unk18[0xB0];  // 18
+		std::byte     unkC8[0x18];  // C8 - a BSTValueEventSource<MultiActivateUseRolloverEvent>
+		std::byte     unkE0[0x8];   // E0
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(MultiActivateManager) == 0xC8);
+
+	// VR only: the primary wand's multi-activate choices.
+	class __declspec(novtable) PrimaryMultiActivateManager :
+		public MultiActivateManager,                         // 00
+		public BSTEventSink<PrimaryPickRefUpdateEvent>,      // C8
+		public BSTSingletonSDM<PrimaryMultiActivateManager>  // D0
+	{
+	public:
+		[[nodiscard]] static PrimaryMultiActivateManager* GetSingleton()
+		{
+			static REL::Relocation<PrimaryMultiActivateManager**> singleton{ REL::VariantOffset(0, 0, 0x5AC72C0) };  // VR: checked
+			return *singleton;
+		}
+
+		// members
+		alignas(8) std::byte unkD8[0x18];  // D8 - a BSTValueEventSource<PrimaryMultiActivateUseRolloverEvent>
+	};
+	static_assert(sizeof(PrimaryMultiActivateManager) == 0xF0);
+
+	// VR only: the secondary wand's multi-activate choices.
+	class __declspec(novtable) SecondaryMultiActivateManager :
+		public MultiActivateManager,                           // 00
+		public BSTEventSink<SecondaryPickRefUpdateEvent>,      // C8
+		public BSTSingletonSDM<SecondaryMultiActivateManager>  // D0
+	{
+	public:
+		[[nodiscard]] static SecondaryMultiActivateManager* GetSingleton()
+		{
+			static REL::Relocation<SecondaryMultiActivateManager**> singleton{ REL::VariantOffset(0, 0, 0x5AC7F18) };  // VR: checked
+			return *singleton;
+		}
+
+		// members
+		alignas(8) std::byte unkD8[0x18];  // D8 - a BSTValueEventSource<SecondaryMultiActivateUseRolloverEvent>
+	};
+	static_assert(sizeof(SecondaryMultiActivateManager) == 0xF0);
+
+	// VR only: the multi-activate choices of the seated mode.
+	class __declspec(novtable) SeatedMultiActivateManager :
+		public MultiActivateManager,                        // 00
+		public BSTEventSink<PickRefUpdateEvent>,            // C8
+		public BSTSingletonSDM<SeatedMultiActivateManager>  // D0
+	{
+	public:
+		[[nodiscard]] static SeatedMultiActivateManager* GetSingleton()
+		{
+			static REL::Relocation<SeatedMultiActivateManager**> singleton{ REL::VariantOffset(0, 0, 0x5AC72C8) };  // VR: checked
+			return *singleton;
+		}
+
+		// members
+		alignas(8) std::byte unkD8[0x18];  // D8
+	};
+	static_assert(sizeof(SeatedMultiActivateManager) == 0xF0);
+#else
+	static_assert(sizeof(MultiActivateManager) == 0xE8);
+#endif
 
 	namespace nsHUDTypes
 	{

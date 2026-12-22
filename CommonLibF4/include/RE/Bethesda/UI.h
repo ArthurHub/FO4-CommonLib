@@ -106,6 +106,17 @@ namespace RE
 			return GetMenuOpen(T::MENU_NAME);
 		}
 
+		/**
+		 * Hands the queued UI messages to their menus: opens and closes menus, as the game does once a frame. Call it on
+		 * the game's main thread only.
+		 */
+		void ProcessMessages()
+		{
+			using func_t = decltype(&UI::ProcessMessages);
+			static REL::Relocation<func_t> func{ REL::RelocationID(239710, 2284754) };  // VR: tested
+			return func(this);
+		}
+
 		void RefreshCursor()
 		{
 			using func_t = decltype(&UI::RefreshCursor);

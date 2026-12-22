@@ -20,9 +20,21 @@ namespace RE
 
 		void AddMessage(const BSFixedString& a_menu, UI_MESSAGE_TYPE a_type)
 		{
-			using func_t = decltype(&UIMessageQueue::AddMessage);
+			using func_t = void (UIMessageQueue::*)(const BSFixedString&, UI_MESSAGE_TYPE);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1182019, 2284929) };  // VR: tested
 			return func(this, a_menu, a_type);
+		}
+
+		/**
+		 * Queues a message that carries its own data: the queue sets the data's menu and type and takes it over, leaving
+		 * a_data empty. The data must come from the game's heap. The game's AddMessage<FaderData>, whose code doesn't
+		 * depend on the data's type.
+		 */
+		void AddMessage(const BSFixedString& a_menu, UI_MESSAGE_TYPE a_type, msvc::unique_ptr<IUIMessageData>& a_data)
+		{
+			using func_t = void (UIMessageQueue::*)(const BSFixedString&, UI_MESSAGE_TYPE, msvc::unique_ptr<IUIMessageData>&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(958593, 2249666) };  // VR: tested
+			return func(this, a_menu, a_type, a_data);
 		}
 
 		// members

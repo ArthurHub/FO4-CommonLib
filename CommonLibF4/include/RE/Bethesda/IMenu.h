@@ -5,6 +5,7 @@
 #include "RE/Bethesda/BGSInventoryInterface.h"
 #include "RE/Bethesda/BGSInventoryItem.h"
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSInputEventSingleUser.h"
 #include "RE/Bethesda/BSInputEventUser.h"
 #include "RE/Bethesda/BSModelDB.h"
 #include "RE/Bethesda/BSPointerHandle.h"
@@ -731,6 +732,16 @@ namespace RE
 			func(this, a_colorType, a_scale);
 		}
 
+		/**
+		 * Tints the target: sets shaderFX's color multipliers to the color and its brightness, and turns them on.
+		 */
+		void EnableColorMultipliers(const NiColor& a_color, float a_brightness)
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::EnableColorMultipliers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1256920, 2287039) };  // VR: tested
+			func(this, a_color, a_brightness);
+		}
+
 		void SetToHUDColor(bool a_useWarningColor)
 		{
 			auto colorType = (a_useWarningColor) ? HUDColorTypes::kWarningColor : HUDColorTypes::kGameplayHUDColor;
@@ -787,6 +798,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::GameMenuBase };
 		static constexpr auto VTABLE{ VTABLE::GameMenuBase };
 
+		// Renders through FlatScreenModel on every runtime. The game's own constructor differs on VR (0xB53E20): it
+		// leaves the name empty, so the game's VR menus don't draw through the flat-screen model as a mod's menu does.
 		GameMenuBase()
 		{
 			customRendererName = "FlatScreenModel";
@@ -2012,6 +2025,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MessageBoxMenu };
 		static constexpr auto MENU_NAME{ "MessageBoxMenu"sv };
 
+		class FXMessageBoxMenu;
+
 		// override
 		virtual void               Call(const Params&) override;         // 01
 		virtual void               MapCodeObjectFunctions() override;    // 02
@@ -3079,6 +3094,251 @@ namespace RE
 #endif
 
 	// What the main menu and the pause menu share: saves, settings, downloadable content and help.
+	class ImageSpaceModifierInstanceForm;
+	struct ActorCPMEvent;
+
+	// The game's switches for Automatron's robot workbench.
+	namespace BuildABot
+	{
+		// The game's BuildABot switch, a global bool.
+		[[nodiscard]] inline bool QEnabled()
+		{
+			using func_t = decltype(&BuildABot::QEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1045095, 2219607) };  // VR: checked
+			return func();
+		}
+
+		// The robot the robot workbench works on, or an empty handle.
+		[[nodiscard]] inline ObjectRefHandle QBuildRobot()
+		{
+			using func_t = decltype(&BuildABot::QBuildRobot);
+			static REL::Relocation<func_t> func{ REL::RelocationID(641861, 2219610) };  // VR: checked
+			return func();
+		}
+
+		// BuildABot's update of the robot it works on; RobotModMenu's constructor calls it.
+		inline void Update()
+		{
+			using func_t = decltype(&BuildABot::Update);
+			static REL::Relocation<func_t> func{ REL::VariantID(1519352, 2219611, 0x9E6CE0) };  // VR: checked
+			return func();
+		}
+	}
+
+	class __declspec(novtable) ScopeMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ScopeMenu };
+		static constexpr auto VTABLE{ VTABLE::ScopeMenu };
+		static constexpr auto MENU_NAME{ "ScopeMenu"sv };
+
+		virtual ~ScopeMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                   // 03
+		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
+
+		// override (BSInputEventUser)
+		virtual void OnButtonEvent(const ButtonEvent* a_event) override;  // 08
+
+		// Ends the scope view once the fade out is done: stops the scope's imagespace modifier and closes the menu.
+		void OnExitingFade()
+		{
+			using func_t = decltype(&ScopeMenu::OnExitingFade);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112032, 2224475) };  // VR: checked
+			return func(this);
+		}
+
+		// members
+		void*                                     fadeCallback;        // E0 - ref-counted ScopeMenuUtil::FadeCallback, made when the menu fades out
+		BSTSmartPointer<BSInputEnableLayer>       inputLayer;          // E8 - "Scope Menu Input Layer"
+		NiPointer<ImageSpaceModifierInstanceForm> imageSpaceModifier;  // F0 - triggered from the weapon's zoom data
+		bool                                      unkF8;               // F8
+	};
+	static_assert(sizeof(ScopeMenu) == 0x100);
+
+	class __declspec(novtable) LevelUpMenu :
+		public GameMenuBase,                   // 000
+		public BSTEventSink<PerkAdded::Event>  // 0E0
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LevelUpMenu };
+		static constexpr auto VTABLE{ VTABLE::LevelUpMenu };
+		static constexpr auto MENU_NAME{ "LevelUpMenu"sv };
+
+		virtual ~LevelUpMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void               Call(const Params&) override;                                    // 01
+		virtual void               MapCodeObjectFunctions() override;                               // 02
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                   // 03
+		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
+
+		// members
+		Scaleform::GFx::Value unkE8;  // 0E8
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		msvc::unique_ptr<BSGFxShaderFXTarget> gridView;  // VR 108 - root1.Menu_mc.GridView_mc
+#endif
+		msvc::unique_ptr<BSGFxShaderFXTarget> perkInfo;       // 108, VR 110 - root1.Menu_mc.PerkInfo_mc
+		msvc::unique_ptr<BSGFxShaderFXTarget> selectionRect;  // 110, VR 118 - root1.Menu_mc.GridView_mc.SelectionRect_mc
+		msvc::unique_ptr<BSGFxShaderFXTarget> xpMeter;        // 118, VR 120 - root1.Menu_mc.XPMeterHolder_mc
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		msvc::unique_ptr<BSGFxShaderFXTarget> topScroller;     // VR 128 - root1.Menu_mc.topScroller_mc
+		msvc::unique_ptr<BSGFxShaderFXTarget> bottomScroller;  // VR 130 - root1.Menu_mc.bottomScroller_mc
+#endif
+		BSScaleformExternalTexture unk120[4];  // 120, VR 138
+		BSSoundHandle              sound;      // 180, VR 198
+		bool                       unk188;     // 188, VR 1A0
+		bool                       unk189;     // 189, VR 1A1
+		bool                       unk18A;     // 18A, VR 1A2
+		std::uint32_t              unk18C;     // 18C, VR 1A4
+		std::uint32_t              unk190;     // 190, VR 1A8
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint16_t unk1AC;  // VR 1AC
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(LevelUpMenu, unk120) == 0x138);
+	static_assert(offsetof(LevelUpMenu, sound) == 0x198);
+	static_assert(sizeof(LevelUpMenu) == 0x1B0);
+#else
+	static_assert(offsetof(LevelUpMenu, sound) == 0x180);
+	static_assert(sizeof(LevelUpMenu) == 0x198);
+#endif
+
+	class __declspec(novtable) FavoritesMenu :
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		public GameMenuBase,           // 000
+		public BSInputEventSingleUser  // 0E0
+#else
+		public GameMenuBase  // 000
+#endif
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FavoritesMenu };
+		static constexpr auto VTABLE{ VTABLE::FavoritesMenu };
+		static constexpr auto MENU_NAME{ "FavoritesMenu"sv };
+
+		virtual ~FavoritesMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void               Call(const Params&) override;                   // 01
+		virtual void               MapCodeObjectFunctions() override;              // 02
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
+
+		// members
+		msvc::unique_ptr<BSGFxShaderFXTarget> entryClips[12];  // 0E0, VR 100 - Cross_mc.GetEntryClip(i), made when the menu is shown
+		bool                                  unk140;          // 140, VR 160
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint32_t unk164;  // VR 164 - 12 at first
+		std::uint32_t unk168;  // VR 168 - 12 at first
+		bool          unk16C;  // VR 16C
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(FavoritesMenu, entryClips) == 0x100);
+	static_assert(sizeof(FavoritesMenu) == 0x170);
+#else
+	static_assert(sizeof(FavoritesMenu) == 0x148);
+#endif
+
+	class __declspec(novtable) FaderMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FaderMenu };
+		static constexpr auto VTABLE{ VTABLE::FaderMenu };
+		static constexpr auto MENU_NAME{ "FaderMenu"sv };
+
+		virtual ~FaderMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void               Call(const Params&) override;                                    // 01
+		virtual void               MapCodeObjectFunctions() override;                               // 02
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                   // 03
+		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
+
+		// members
+		msvc::unique_ptr<BSGFxShaderFXTarget> fadeRect;     // E0 - FadeRect_mc
+		msvc::unique_ptr<BSGFxShaderFXTarget> spinnerIcon;  // E8 - SpinnerIcon_mc
+		void*                                 unkF0;        // F0 - ref-counted
+		std::byte                             unkF8[0x28];  // F8 - BSTValueEventSource<FaderMenuDisplayState>
+		bool                                  unk120;       // 120
+		bool                                  unk121;       // 121
+		std::uint16_t                         unk122;       // 122
+		bool                                  unk124;       // 124
+	};
+	static_assert(offsetof(FaderMenu, unk124) == 0x124);
+	static_assert(sizeof(FaderMenu) == 0x128);
+
+	class __declspec(novtable) PowerArmorHUDMenu :
+		public GameMenuBase,               // 00
+		public BSTEventSink<HUDModeEvent>  // E0
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PowerArmorHUDMenu };
+		static constexpr auto VTABLE{ VTABLE::PowerArmorHUDMenu };
+		static constexpr auto MENU_NAME{ "PowerArmorHUDMenu"sv };
+
+		virtual ~PowerArmorHUDMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
+
+		// members
+		msvc::unique_ptr<BSGFxShaderFXTarget> compass;  // E8 - a PowerArmorHUDCompass, from CompassWidget_mc
+	};
+	static_assert(sizeof(PowerArmorHUDMenu) == 0xF0);
+
+	class __declspec(novtable) CookingMenu :
+		public ExamineMenu  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CookingMenu };
+		static constexpr auto VTABLE{ VTABLE::CookingMenu };
+		static constexpr auto MENU_NAME{ "CookingMenu"sv };
+
+		virtual ~CookingMenu();  // 00
+
+		// members
+		BSTArray<void*> unk810;  // 810, VR 890 - element type not known
+		bool            unk828;  // 828, VR 8A8
+		bool            unk829;  // 829, VR 8A9
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(CookingMenu) == 0x8B0);
+#else
+	static_assert(sizeof(CookingMenu) == 0x830);
+#endif
+
+	class __declspec(novtable) RobotModMenu :
+		public ExamineMenu,                 // 000
+		public BSTEventSink<ActorCPMEvent>  // 810, VR 890
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::RobotModMenu };
+		static constexpr auto VTABLE{ VTABLE::RobotModMenu };
+		static constexpr auto MENU_NAME{ "RobotModMenu"sv };
+
+		virtual ~RobotModMenu();  // 00
+
+		// members
+		std::byte       unk818[0x30];  // 818, VR 898 - a BSTHashMap (capacity 824, sentinel 830, entries 840), types not known
+		BSTArray<void*> unk848;        // 848, VR 8C8 - element type not known
+		std::uint64_t   unk860;        // 860, VR 8E0
+		bool            unk868;        // 868, VR 8E8
+		bool            unk869;        // 869, VR 8E9
+		bool            unk86A;        // 86A, VR 8EA
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(RobotModMenu, unk848) == 0x8C8);
+	static_assert(sizeof(RobotModMenu) == 0x8F0);
+#else
+	static_assert(offsetof(RobotModMenu, unk848) == 0x848);
+	static_assert(sizeof(RobotModMenu) == 0x870);
+#endif
+
 	class __declspec(novtable) StartMenuBase :
 		public GameMenuBase  // 000
 	{
@@ -3353,4 +3613,481 @@ namespace RE
 	static_assert(offsetof(MainMenu, gamerIconTexture) == 0x280);
 	static_assert(sizeof(MainMenu) == 0x3E8);
 #endif
+
+	struct BGSAppPausedEvent;
+	struct BinkMovieStoppedPlayingEvent;
+	class ButtonBarMenuUpdateEvent;
+
+	// A book's or a note's text, on the book's 3D.
+	class __declspec(novtable) BookMenu :
+		public GameMenuBase,                        // 00
+		public SimpleAnimationGraphManagerHolder,   // E0
+		public BSTEventSink<BSAnimationGraphEvent>  // F8
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BookMenu };
+		static constexpr auto VTABLE{ VTABLE::BookMenu };
+		static constexpr auto MENU_NAME{ "BookMenu"sv };
+
+		virtual ~BookMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void               Call(const Params&) override;                                     // 01
+		virtual void               MapCodeObjectFunctions() override;                                // 02
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                    // 03
+		virtual bool               OnButtonEventRelease(const BSFixedString& a_eventName) override;  // 0F
+
+		// members
+		BSTArray<void*> unk100;  // 100
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint64_t unk118;  // 118
+		std::uint32_t unk120;  // 120
+		bool          unk124;  // 124
+		std::uint64_t unk128;  // 128
+#else
+		std::uint64_t unk118;  // 118
+		std::uint64_t unk120;  // 120
+		std::uint32_t unk128;  // 128
+		bool          unk12C;  // 12C
+		std::uint64_t unk130;  // 130
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BookMenu) == 0x130);
+#else
+	static_assert(sizeof(BookMenu) == 0x138);
+#endif
+
+	// A Pip-Boy screen menu: its movie, shown on the Pip-Boy, comes from the message that opens it.
+	class __declspec(novtable) GenericMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::GenericMenu };
+		static constexpr auto VTABLE{ VTABLE::GenericMenu };
+		static constexpr auto MENU_NAME{ "GenericMenu"sv };
+
+		virtual ~GenericMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void               Call(const Params&) override;                   // 01
+		virtual void               MapCodeObjectFunctions() override;              // 02
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
+		virtual void               PreDisplay() override;                          // 05
+
+		// add
+		virtual void HideGenericMenu();  // 14
+
+		/**
+		 * Shows PipboyOpeningSequenceMenu, the Pip-Boy's boot screen (movie "pipboybootsequence"), with the given text.
+		 */
+		static void ShowPipboyBootSequence(const BSFixedString& a_text)
+		{
+			using func_t = decltype(&GenericMenu::ShowPipboyBootSequence);
+			static REL::Relocation<func_t> func{ REL::RelocationID(722966, 2223225) };  // VR: tested
+			return func(a_text);
+		}
+
+		// members
+		void* unkE0;  // E0 - an object the menu allocates and frees
+		bool  unkE8;  // E8
+	};
+	static_assert(sizeof(GenericMenu) == 0xF0);
+
+	// The Pip-Boy's boot screen (GenericMenu::ShowPipboyBootSequence).
+	class __declspec(novtable) PipboyOpeningSequenceMenu :
+		public GenericMenu  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PipboyOpeningSequenceMenu };
+		static constexpr auto VTABLE{ VTABLE::PipboyOpeningSequenceMenu };
+		static constexpr auto MENU_NAME{ "PipboyOpeningSequenceMenu"sv };
+
+		virtual ~PipboyOpeningSequenceMenu();  // 00
+
+		// override (GenericMenu)
+		virtual void HideGenericMenu() override;  // 14
+	};
+	static_assert(sizeof(PipboyOpeningSequenceMenu) == 0xF0);
+
+	class __declspec(novtable) MultiActivateMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MultiActivateMenu };
+		static constexpr auto VTABLE{ VTABLE::MultiActivateMenu };
+		static constexpr auto MENU_NAME{ "MultiActivateMenu"sv };
+
+		virtual ~MultiActivateMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void               Call(const Params&) override;                   // 01
+		virtual void               MapCodeObjectFunctions() override;              // 02
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// members
+		std::uint32_t unkE0;  // E0
+		bool          unkE4;  // E4
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(MultiActivateMenu) == 0xE8);
+#else
+	static_assert(sizeof(MultiActivateMenu) == 0xE0);
+#endif
+
+	class __declspec(novtable) SleepWaitMenu :
+		public GameMenuBase,                    // 00
+		public BSTEventSink<BGSAppPausedEvent>  // E0
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SleepWaitMenu };
+		static constexpr auto VTABLE{ VTABLE::SleepWaitMenu };
+		static constexpr auto MENU_NAME{ "SleepWaitMenu"sv };
+
+		virtual ~SleepWaitMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void               Call(const Params&) override;                                     // 01
+		virtual void               MapCodeObjectFunctions() override;                                // 02
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                    // 03
+		virtual bool               OnButtonEventRelease(const BSFixedString& a_eventName) override;  // 0F
+
+		// members
+		std::uint32_t unkE8;   // E8
+		std::uint64_t unkF0;   // F0
+		std::uint64_t unkF8;   // F8
+		std::uint32_t unk100;  // 100
+		std::uint16_t unk104;  // 104
+		std::uint8_t  unk106;  // 106
+	};
+	static_assert(sizeof(SleepWaitMenu) == 0x108);
+
+	class __declspec(novtable) VignetteMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::VignetteMenu };
+		static constexpr auto VTABLE{ VTABLE::VignetteMenu };
+		static constexpr auto MENU_NAME{ "VignetteMenu"sv };
+
+		virtual ~VignetteMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void               Call(const Params&) override;                   // 01
+		virtual void               MapCodeObjectFunctions() override;              // 02
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
+
+		// members
+		bool unkE0;  // E0
+	};
+	static_assert(sizeof(VignetteMenu) == 0xE8);
+
+	class __declspec(novtable) VATSMenu :
+		public GameMenuBase,                     // 00
+		public BSTEventSink<MenuOpenCloseEvent>  // E0
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::VATSMenu };
+		static constexpr auto VTABLE{ VTABLE::VATSMenu };
+		static constexpr auto MENU_NAME{ "VATSMenu"sv };
+
+		virtual ~VATSMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                   // 03
+		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
+		virtual void               PreDisplay() override;                                           // 05
+
+		// members
+		std::uint64_t unkE8;  // E8
+	};
+	static_assert(sizeof(VATSMenu) == 0xF0);
+
+	class __declspec(novtable) VertibirdMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::VertibirdMenu };
+		static constexpr auto VTABLE{ VTABLE::VertibirdMenu };
+		static constexpr auto MENU_NAME{ "VertibirdMenu"sv };
+
+		virtual ~VertibirdMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void Call(const Params&) override;       // 01
+		virtual void MapCodeObjectFunctions() override;  // 02
+	};
+	static_assert(sizeof(VertibirdMenu) == 0xE0);
+
+	class __declspec(novtable) ButtonBarMenu :
+		public GameMenuBase,                           // 00
+		public BSTEventSink<ButtonBarMenuUpdateEvent>  // E0
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ButtonBarMenu };
+		static constexpr auto VTABLE{ VTABLE::ButtonBarMenu };
+		static constexpr auto MENU_NAME{ "ButtonBarMenu"sv };
+
+		virtual ~ButtonBarMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                   // 03
+		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
+
+		// members
+		void*                                 unkE8;      // E8 - an owned ButtonHintDataVector
+		msvc::unique_ptr<BSGFxShaderFXTarget> unkF0;      // F0
+		msvc::unique_ptr<BSGFxDisplayObject>  unkF8;      // F8
+		std::uint64_t                         unk100[6];  // 100 - BSTValueEventSink<SaveLoadMessageStringEvent>
+		bool                                  unk130;     // 130
+	};
+	static_assert(sizeof(ButtonBarMenu) == 0x138);
+
+	class __declspec(novtable) ConsoleNativeUIMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ConsoleNativeUIMenu };
+		static constexpr auto VTABLE{ VTABLE::ConsoleNativeUIMenu };
+		static constexpr auto MENU_NAME{ "ConsoleNativeUIMenu"sv };
+
+		virtual ~ConsoleNativeUIMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
+
+		// members
+		bool unkE0;  // E0
+	};
+	static_assert(sizeof(ConsoleNativeUIMenu) == 0xE8);
+
+	class __declspec(novtable) CreditsMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CreditsMenu };
+		static constexpr auto VTABLE{ VTABLE::CreditsMenu };
+		static constexpr auto MENU_NAME{ "CreditsMenu"sv };
+
+		virtual ~CreditsMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void               Call(const Params&) override;                   // 01
+		virtual void               MapCodeObjectFunctions() override;              // 02
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
+
+		// members
+		msvc::unique_ptr<BSGFxShaderFXTarget> unkE0;  // E0
+		msvc::unique_ptr<BSGFxShaderFXTarget> unkE8;  // E8
+	};
+	static_assert(sizeof(CreditsMenu) == 0xF0);
+
+	class __declspec(novtable) PlayBinkMenu :
+		public GameMenuBase,                               // 00
+		public BSTEventSink<BinkMovieStoppedPlayingEvent>  // E0
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PlayBinkMenu };
+		static constexpr auto VTABLE{ VTABLE::PlayBinkMenu };
+		static constexpr auto MENU_NAME{ "PlayBinkMenu"sv };
+
+		virtual ~PlayBinkMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                   // 03
+		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
+
+		// members
+		std::uint64_t unkE8;   // E8
+		std::uint64_t unkF0;   // F0
+		BSFixedString unkF8;   // F8
+		std::uint32_t unk100;  // 100
+	};
+	static_assert(sizeof(PlayBinkMenu) == 0x108);
+
+	class __declspec(novtable) PromptMenu :
+		public GameMenuBase,                     // 00
+		public BSTEventSink<MenuOpenCloseEvent>  // E0
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PromptMenu };
+		static constexpr auto VTABLE{ VTABLE::PromptMenu };
+		static constexpr auto MENU_NAME{ "PromptMenu"sv };
+
+		virtual ~PromptMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void               Call(const Params&) override;                                    // 01
+		virtual void               MapCodeObjectFunctions() override;                               // 02
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                   // 03
+		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
+
+		// members
+		BSTArray<BSFixedString> unkE8;      // E8 - menu names the constructor fills (BarterMenu, BookMenu, ContainerMenu, ...)
+		std::uint64_t           unk100;     // 100
+		std::uint64_t           unk108;     // 108
+		bool                    unk110;     // 110
+		std::uint64_t           unk118[6];  // 118 - BSTValueEventSink<SaveLoadMessageStringEvent>
+	};
+	static_assert(sizeof(PromptMenu) == 0x148);
+
+	class __declspec(novtable) SPECIALMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SPECIALMenu };
+		static constexpr auto VTABLE{ VTABLE::SPECIALMenu };
+		static constexpr auto MENU_NAME{ "SPECIALMenu"sv };
+
+		virtual ~SPECIALMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void Call(const Params&) override;                                     // 01
+		virtual void MapCodeObjectFunctions() override;                                // 02
+		virtual void AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;   // 04
+		virtual bool OnButtonEventRelease(const BSFixedString& a_eventName) override;  // 0F
+
+		// members
+		bool          unkE0;   // E0
+		std::uint64_t unkE8;   // E8
+		std::uint32_t unkF0;   // F0
+		std::uint32_t unkF4;   // F4
+		std::uint64_t unkF8;   // F8
+		std::uint64_t unk100;  // 100
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint64_t vrUnk108[0xE];  // VR 108 - VR only: objects made at 108 and 170
+		std::uint8_t  vrUnk178;       // VR 178
+		bool          vrUnk179;       // VR 179
+#endif
+		std::uint32_t unk108;  // 108, VR 17C
+		std::uint16_t unk10C;  // 10C, VR 180
+		std::uint64_t unk110;  // 110, VR 188
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(SPECIALMenu) == 0x190);
+#else
+	static_assert(sizeof(SPECIALMenu) == 0x118);
+#endif
+
+	class __declspec(novtable) SafeZoneMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SafeZoneMenu };
+		static constexpr auto VTABLE{ VTABLE::SafeZoneMenu };
+		static constexpr auto MENU_NAME{ "SafeZoneMenu"sv };
+
+		virtual ~SafeZoneMenu();  // 00
+	};
+	static_assert(sizeof(SafeZoneMenu) == 0xE0);
+
+	class __declspec(novtable) StreamingInstallMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::StreamingInstallMenu };
+		static constexpr auto VTABLE{ VTABLE::StreamingInstallMenu };
+		static constexpr auto MENU_NAME{ "StreamingInstallMenu"sv };
+
+		virtual ~StreamingInstallMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual void               Call(const Params&) override;                                    // 01
+		virtual void               MapCodeObjectFunctions() override;                               // 02
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                   // 03
+		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
+
+		// members
+		bool                                  unkE0;   // E0
+		msvc::unique_ptr<BSGFxShaderFXTarget> unkE8;   // E8
+		msvc::unique_ptr<BSGFxShaderFXTarget> unkF0;   // F0
+		msvc::unique_ptr<BSGFxShaderFXTarget> unkF8;   // F8
+		msvc::unique_ptr<BSGFxShaderFXTarget> unk100;  // 100
+		msvc::unique_ptr<BSGFxShaderFXTarget> unk108;  // 108
+		msvc::unique_ptr<BSGFxShaderFXTarget> unk110;  // 110
+		std::uint16_t                         unk118;  // 118
+		float                                 unk11C;  // 11C
+		std::uint16_t                         unk120;  // 120
+		float                                 unk124;  // 124
+		BSTArray<void*>                       unk128;  // 128
+	};
+	static_assert(sizeof(StreamingInstallMenu) == 0x140);
+
+	class __declspec(novtable) TitleSequenceMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TitleSequenceMenu };
+		static constexpr auto VTABLE{ VTABLE::TitleSequenceMenu };
+		static constexpr auto MENU_NAME{ "TitleSequenceMenu"sv };
+
+		virtual ~TitleSequenceMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
+	};
+	static_assert(sizeof(TitleSequenceMenu) == 0xE0);
+
+	class __declspec(novtable) TutorialMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TutorialMenu };
+		static constexpr auto VTABLE{ VTABLE::TutorialMenu };
+		static constexpr auto MENU_NAME{ "TutorialMenu"sv };
+
+		virtual ~TutorialMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
+	};
+	static_assert(sizeof(TutorialMenu) == 0xE0);
+
+	// MessageBoxMenu's movie: its own shader target and the two background rectangles.
+	class __declspec(novtable) MessageBoxMenu::FXMessageBoxMenu :
+		public BSGFxShaderFXTarget  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MessageBoxMenu__FXMessageBoxMenu };
+		static constexpr auto VTABLE{ VTABLE::MessageBoxMenu__FXMessageBoxMenu };
+
+		// members
+		BSGFxShaderFXTarget bgRect;       // B0 - "BGRect_mc"
+		BSGFxShaderFXTarget bgRectBlack;  // 160 - "BGRectBlack_mc"
+	};
+	static_assert(sizeof(MessageBoxMenu::FXMessageBoxMenu) == 0x210);
+
+	// Bethesda.net's "download all" menu: 1.10.984 and later only (not in 1.10.163 or VR).
+	class __declspec(novtable) DownloadAllMenu :
+		public GameMenuBase  // 00
+	{
+	public:
+		static constexpr auto VTABLE{ VTABLE::DownloadAllMenu };
+		static constexpr auto MENU_NAME{ "DownloadAllMenu"sv };
+
+		virtual ~DownloadAllMenu();  // 00
+
+		// override (GameMenuBase)
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
+	};
+	static_assert(sizeof(DownloadAllMenu) == 0xE0);
+
+	// Bethesda.net's login menu: 1.11.x only.
+	class __declspec(novtable) LoginMenu :
+		public GameMenuBase,                     // 00
+		public BSTEventSink<MenuOpenCloseEvent>  // E0
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LoginMenu };
+		static constexpr auto VTABLE{ VTABLE::LoginMenu };
+		static constexpr auto MENU_NAME{ "LoginMenu"sv };
+
+		virtual ~LoginMenu();  // 00
+
+		// members
+		std::uint64_t unkE8;  // E8
+	};
+	static_assert(sizeof(LoginMenu) == 0xF0);
 }
