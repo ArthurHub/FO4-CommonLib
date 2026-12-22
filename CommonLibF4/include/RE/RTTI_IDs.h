@@ -10610,7 +10610,7 @@ namespace RE
 		inline constexpr REL::RelocationID bhkIAddToWorld{ 848620, 2773035, 848620, 4848400 };
 		inline constexpr REL::RelocationID bhkICharOrientationController{ 1398813, 2784207, 1398813, 4859809 };
 		inline constexpr REL::RelocationID bhkIWorldStepListener{ 913750, 2781799, 913750, 4857397 };
-		inline constexpr REL::RelocationID bhkMemorySystem{ 599793, 2784321, 599793, 4859923 };
+		inline constexpr REL::VariantID    bhkMemorySystem{ 599793, 2784321, 0x38B2338, 4859923 };  // VR: the CSV's 599793 is hkMemorySystem's
 		inline constexpr REL::RelocationID bhkNPCollisionObject{ 757986, 2784165, 757986, 4859767 };
 		inline constexpr REL::RelocationID bhkNPCollisionObjectBase{ 491588, 2784167, 491588, 4859769 };
 		inline constexpr REL::RelocationID bhkNPCollisionObjectUnlinked{ 225862, 2784169, 225862, 4859771 };
@@ -11718,7 +11718,7 @@ namespace RE
 		inline constexpr REL::RelocationID hkbStringCondition{ 1024710, 2784537, 1024710, 4860139 };
 		inline constexpr REL::RelocationID hkbStringEventPayload{ 329819, 2781813, 329819, 4857411 };
 		inline constexpr REL::RelocationID hkbSymbolIdMap{ 583852, 2781951, 583852, 4857549 };
-		inline constexpr REL::RelocationID hkbTestIdSelector{ 595658, 2784605, 595658, 4860207 };
+		inline constexpr REL::VariantID    hkbTestIdSelector{ 595658, 2784605, 0x38BB528, 4860207 };  // VR: the CSV's 595658 is hkbCustomIdSelector's
 		inline constexpr REL::RelocationID hkbTimerModifier{ 670280, 2784971, 670280, 4860573 };
 		inline constexpr REL::RelocationID hkbTimerModifierInternalState{ 884993, 2784539, 884993, 4860141 };
 		inline constexpr REL::RelocationID hkbTransformVectorModifier{ 184886, 2784973, 184886, 4860575 };
@@ -11757,7 +11757,7 @@ namespace RE
 		inline constexpr REL::RelocationID hkcdPlanarGeometryPolygonCollection{ 1366066, 2784825, 1366066, 4860427 };
 		inline constexpr REL::RelocationID hkcdPlanarGeometryPrimitives__Collection_28_{ 374418, 2784355, 374418, 4859957 };
 		inline constexpr REL::RelocationID hkcdPlanarGeometry__VertexStorage{ 455737, 2784817, 455737, 4860419 };
-		inline constexpr REL::RelocationID hkcdPlanarSolid{ 1539238, 2784827, 1539238, 4860429 };
+		inline constexpr REL::VariantID    hkcdPlanarSolid{ 1539238, 2784827, 0x38C14B8, 4860429 };  // VR: the CSV's 1539238 is hkcdPlanarEntity's
 		inline constexpr REL::RelocationID hkcdPlanarSolid__ArrayMgr{ 1520240, 2784809, 1520240, 4860411 };
 		inline constexpr REL::RelocationID hkcdPlanarSolid__NodeStorage{ 1065353, 2784357, 1065353, 4859959 };
 		inline constexpr REL::RelocationID hkcdShape{ 1053729, 2784829, 1053729, 4860431 };
