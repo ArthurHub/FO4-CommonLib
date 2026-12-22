@@ -535,15 +535,16 @@ namespace RE
 			return func(this, a_formID);
 		}
 
-		// VR: checked, after loadedMods: the binary reaches each field 0x7D0 past flat's, and the game shows it there
+		// VR: checked, after loadedMods: the binary reaches each field 0x7D0 past flat's, and the game shows it there.
+		// 1.10.984 and 1.11.x keep them 8 bytes further on (the destructor, NG/AE 2192267, empties +0xFF8)
 		[[nodiscard]] inline RUNTIME_DATA& GetRuntimeData() noexcept
 		{
-			return REL::RelocateMember<RUNTIME_DATA>(this, 0x0FF0, 0x17C0);
+			return REL::RelocateMember<RUNTIME_DATA>(this, REL::Module::IsNG() ? 0x0FF8 : 0x0FF0, 0x17C0);
 		}
 
 		[[nodiscard]] inline const RUNTIME_DATA& GetRuntimeData() const noexcept
 		{
-			return REL::RelocateMember<RUNTIME_DATA>(this, 0x0FF0, 0x17C0);
+			return REL::RelocateMember<RUNTIME_DATA>(this, REL::Module::IsNG() ? 0x0FF8 : 0x0FF0, 0x17C0);
 		}
 
 		[[nodiscard]] inline VR_MOD_DATA* GetVRModData() noexcept
@@ -579,14 +580,15 @@ namespace RE
 			}
 		}
 
+		// 1.10.984 and 1.11.x: +0x1020 (the destructor, NG/AE 2192267, releases it there)
 		[[nodiscard]] inline TESRegionDataManager* GetRegionDataManager() noexcept
 		{
-			return REL::RelocateMember<TESRegionDataManager*>(this, 0x1018, 0x17E8);
+			return REL::RelocateMember<TESRegionDataManager*>(this, REL::Module::IsNG() ? 0x1020 : 0x1018, 0x17E8);
 		}
 
 		[[nodiscard]] inline const TESRegionDataManager* GetRegionDataManager() const noexcept
 		{
-			return REL::RelocateMember<TESRegionDataManager*>(this, 0x1018, 0x17E8);
+			return REL::RelocateMember<TESRegionDataManager*>(this, REL::Module::IsNG() ? 0x1020 : 0x1018, 0x17E8);
 		}
 
 		// members
@@ -601,6 +603,8 @@ namespace RE
 		BSSimpleList<TESFile*>            files;                                                 // 0FB0
 #if !defined(ENABLE_FALLOUT_VR)
 		TESFileCollection compiledFileCollection;  // 0FC0
+		// 1.10.163's offsets: 1.10.984 and later keep the runtime data and regionDataManager 8 bytes further on, read
+		// them through GetRuntimeData() and GetRegionDataManager()
 		RUNTIME_DATA_CONTENT
 		TESRegionDataManager* regionDataManager;  // 1018, VR 17E8
 #elif !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
