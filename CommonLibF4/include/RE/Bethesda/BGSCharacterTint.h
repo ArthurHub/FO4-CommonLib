@@ -143,9 +143,13 @@ namespace RE
 
 			virtual ~Entry();  // 00
 
-			virtual bool                        GetIsIdentical(const Entry* entry);                                         // 08
-			virtual bool                        CopyData(const Entry entry);                                                // 10
-			virtual bool                        SetFromTemplateDefault(const BGSCharacterTint::Template::Entry* entry);     // 18
+			virtual bool GetIsIdentical(const Entry* entry);  // 08
+			/**
+			 * Copies a_entry into this entry: a palette entry takes a palette source's value, color and swatch, and only
+			 * the tinting value of another kind of entry.
+			 */
+			virtual void                        CopyData(const Entry* a_entry);                                             // 10
+			virtual void                        SetFromTemplateDefault(const BGSCharacterTint::Template::Entry* a_entry);   // 18
 			virtual bool                        GetMatchesTemplateDefault(const BGSCharacterTint::Template::Entry* entry);  // 20
 			virtual BGSCharacterTint::EntryType GetType();                                                                  // 28
 
