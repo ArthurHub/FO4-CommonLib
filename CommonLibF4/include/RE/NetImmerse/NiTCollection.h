@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/MemoryManager.h"
+
 namespace RE
 {
 	inline void* NiMalloc(std::size_t a_num)
@@ -24,11 +26,46 @@ namespace RE
 		static void             deallocate(T* a_ptr) { NiFree(a_ptr); }
 	};
 
+	// The engine's NiNew[] / NiDelete[]: the game's heap (MemoryManager), and for a type with a destructor the element
+	// count in the 8 bytes before the elements, as MSVC's new[] lays it out. The engine's arrays grow and free their
+	// storage this way, so storage a mod gives an engine array has to come from here.
 	template <class T>
 	class NiTNewInterface
 	{
 	public:
-		[[nodiscard]] static T* allocate(std::size_t a_num) { return new T[a_num]; }
-		static void             deallocate(T* a_ptr) { delete[] a_ptr; }
+		[[nodiscard]] static T* allocate(std::size_t a_num)
+		{
+			constexpr std::size_t header = cookie ? sizeof(std::size_t) : 0;
+			auto* const           mem = static_cast<std::byte*>(RE::malloc(header + sizeof(T) * a_num));
+			if (!mem) {
+				return nullptr;
+			}
+			if constexpr (cookie) {
+				*reinterpret_cast<std::size_t*>(mem) = a_num;
+			}
+			auto* const data = reinterpret_cast<T*>(mem + header);
+			std::uninitialized_value_construct_n(data, a_num);
+			return data;
+		}
+
+		static void deallocate(T* a_ptr)
+		{
+			if (!a_ptr) {
+				return;
+			}
+			if constexpr (cookie) {
+				auto* const mem = reinterpret_cast<std::byte*>(a_ptr) - sizeof(std::size_t);
+				const auto  num = *reinterpret_cast<std::size_t*>(mem);
+				for (auto i = num; i > 0; --i) {
+					std::destroy_at(a_ptr + (i - 1));
+				}
+				RE::free(mem);
+			} else {
+				RE::free(a_ptr);
+			}
+		}
+
+	private:
+		static constexpr bool cookie = !std::is_trivially_destructible_v<T>;
 	};
 }

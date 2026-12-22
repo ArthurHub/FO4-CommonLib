@@ -35,7 +35,9 @@ namespace RE
 		explicit NiNode(std::uint32_t a_numChildren)
 		{
 			stl::emplace_vtable(this);
-			GetRuntimeData().children = NiTObjectArray<NiPointer<NiAVObject>>(a_numChildren);
+			// Built in place over the empty default one (it owns nothing), as the engine's constructor does: a
+			// temporary assigned here would free the storage the node keeps.
+			std::construct_at(&GetRuntimeData().children, a_numChildren);
 			static REL::Relocation<std::uintptr_t> childrenVTable{ REL::ID(390064) };
 			reinterpret_cast<std::uintptr_t&>(GetRuntimeData().children) = childrenVTable.address();
 		}
