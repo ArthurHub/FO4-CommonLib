@@ -27,8 +27,8 @@
 //
 // See also: E:\fo4dev\plans\stalone\ghidra_mapping\ghidra_findings_native_interaction.md
 
-#include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkVector4.h"
+#include "RE/Havok/hknpAction.h"
 #include "RE/Havok/hknpBodyId.h"
 
 namespace RE
@@ -50,9 +50,17 @@ namespace RE
 	///   +0xA30  Secondary hand grab data
 	///   +0xA80  Primary hand spring array (BSTArray<hkRefPtr<hknpBSMouseSpringAction>>)
 	///   +0xA98  Secondary hand spring array
-	class hknpBSMouseSpringAction
+	class __declspec(novtable) hknpBSMouseSpringAction :
+		public hknpUnaryAction  // 00
 	{
 	public:
+		static constexpr auto RTTI{ RTTI::hknpBSMouseSpringAction };
+		static constexpr auto VTABLE{ VTABLE::hknpBSMouseSpringAction };
+
+		// override (hknpAction): slot 00, the destructor, and 06, ApplyAction(a_world, a_deltaTime), which runs the
+		// non-virtual ApplyAction below with a_param3 true and returns 0. That one hides the virtual's name here: reach
+		// the virtual through an hknpAction*. Slots 04 and 05 are hknpUnaryAction's, 07 to 09 hknpAction's.
+
 		// Construction — use the game's allocator + constructor, not new
 		// Constructor: VR 0x141e4a850 (takes Cinfo struct)
 		// Destructor:  VR 0x141e4afc0
@@ -103,13 +111,7 @@ namespace RE
 			func(this, a_world, a_deltaTime, a_param3);
 		}
 
-		// members — 0xE0 bytes total
-		void*         vtable;                  // 00 — vtable (VR 0x142e88f28)
-		std::uint32_t refcountFlags;           // 08 — 0xFFFF0001 initial (refcount=1, memSizeAndFlags=0xFFFF)
-		std::uint32_t pad0C;                   // 0C
-		std::uint64_t reserved10;              // 10
-		hknpBodyId    bodyId;                  // 18 — the grabbed body
-		std::uint8_t  pad1C[0x04];             // 1C
+		// members — 0xE0 bytes total; the constructor sets memSizeAndRefCount to 0xFFFF0001, unk10 to 0, bodyId to the grabbed body
 		std::uint8_t  initialTransform[0x30];  // 20 — initial body transform (3x4 matrix, from Cinfo)
 		std::uint8_t  pad50[0x10];             // 50
 		std::uint8_t  goalRotation[0x30];      // 60 — goal rotation matrix (set by SetGoalRotation)
@@ -124,5 +126,7 @@ namespace RE
 		std::uint32_t padD4;                   // D4
 		std::uint64_t padD8;                   // D8
 	};
+	static_assert(offsetof(hknpBSMouseSpringAction, bodyId) == 0x18);
+	static_assert(offsetof(hknpBSMouseSpringAction, initialTransform) == 0x20);
 	static_assert(sizeof(hknpBSMouseSpringAction) == 0xE0);
 }

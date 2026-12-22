@@ -51,6 +51,25 @@ namespace RE
 	static_assert(sizeof(hknpArrayAction) == 0x28);
 
 	/**
+	 * An action on one body; the game's hknpBSMouseSpringAction derives from it.
+	 */
+	class __declspec(novtable) hknpUnaryAction :
+		public hknpAction  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpUnaryAction };
+		static constexpr auto VTABLE{ VTABLE::hknpUnaryAction };
+
+		// override (hknpAction)
+		void GetBodies(const hknpBodyId*& a_bodies, std::int32_t& a_numBodies) const override;  // 04 - its one body
+		void Unk_05(std::uint32_t a_bodyId) override;                                           // 05 - makes the body invalid when it is a_bodyId
+
+		// members
+		hknpBodyId bodyId;  // 18
+	};
+	static_assert(sizeof(hknpUnaryAction) == 0x20);
+
+	/**
 	 * Eases constrained bodies apart; the game's hknpSafeEaseConstraintsAction (0x58) derives from it.
 	 */
 	class __declspec(novtable) hknpEaseConstraintsAction :
