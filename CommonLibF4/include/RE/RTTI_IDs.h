@@ -7189,7 +7189,7 @@ namespace RE
 		inline constexpr REL::RelocationID CombatCoverSearchResult{ 842353, 2775221, 842353, 4850586 };
 		inline constexpr REL::RelocationID CombatCoveredPath{ 550221, 2769061, 550221, 4844466 };
 		inline constexpr REL::RelocationID CombatCoveredPathDebugData{ 838619, 2769491, 838619, 4844772 };
-		inline constexpr REL::RelocationID CombatDisableActionController{ 1460083, 2777427, 1460083, 4852792 };
+		inline constexpr REL::VariantID    CombatDisableActionController{ 1460083, 2777427, 0x381BD68, 4852792 };  // VR: the CSV's 1460083 is CombatDisableAimController's
 		inline constexpr REL::RelocationID CombatDisableAimController{ 846015, 2775117, 846015, 4850482 };
 		inline constexpr REL::RelocationID CombatEnterCoverPathController{ 1360250, 2775349, 1360250, 4850714 };
 		inline constexpr REL::RelocationID CombatFindCoverPathSpeedController{ 621492, 2778037, 621492, 4853402 };
