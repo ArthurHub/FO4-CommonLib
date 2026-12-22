@@ -145,20 +145,44 @@ namespace RE::BSResource::Archive2
 		};
 		static_assert(sizeof(Loose) == 0x10);
 
+		/**
+		 * An entry's fixed part. 1.11.x widens dataFileIndex to 2 bytes for its 1024 data files, which moves every field
+		 * after it (Entry::operator=, 1.10.984 and 1.11.x 2269351): the members are 1.10.x's and VR's, the Get functions
+		 * read the running game's.
+		 */
 		struct EntryHeader
 		{
 		public:
-			[[nodiscard]] bool IsChunk() const noexcept { return this->chunkOffsetOrType != 0; }
-			[[nodiscard]] bool IsLoose() const noexcept { return this->chunkOffsetOrType == 0; }
+			[[nodiscard]] bool IsChunk() const noexcept { return GetChunkOffsetOrType() != 0; }
+			[[nodiscard]] bool IsLoose() const noexcept { return GetChunkOffsetOrType() == 0; }
 
-			// members
+			[[nodiscard]] std::uint16_t GetDataFileIndex() const noexcept
+			{
+				return REL::Module::IsAE() ? REL::RelocateMember<const std::uint16_t>(this, 0xC) : dataFileIndex;
+			}
+
+			[[nodiscard]] std::uint8_t GetChunkCount() const noexcept
+			{
+				return REL::RelocateMemberIf<const std::uint8_t>(REL::Module::IsAE(), this, 0xE, 0xD);
+			}
+
+			[[nodiscard]] std::uint16_t GetChunkOffsetOrType() const noexcept
+			{
+				return REL::RelocateMemberIf<const std::uint16_t>(REL::Module::IsAE(), this, 0x10, 0xE);
+			}
+
+			// members, 1.10.x's and VR's
 			ID            nameID;                 // 00
-			std::uint8_t  dataFileIndex = 0;      // 0C
-			std::uint8_t  chunkCount = 0;         // 0D
-			std::uint16_t chunkOffsetOrType = 0;  // 0E
+			std::uint8_t  dataFileIndex = 0;      // 0C - 1.11.x: a std::uint16_t
+			std::uint8_t  chunkCount = 0;         // 0D - 1.11.x: 0E
+			std::uint16_t chunkOffsetOrType = 0;  // 0E - 1.11.x: 10
 		};
 		static_assert(sizeof(EntryHeader) == 0x10);
 
+		/**
+		 * An entry of the index: its chunk or loose file and its name. 1.11.x's is 0x30, with the union at 18 and
+		 * stringName at 28: GetChunk, GetLoose and GetStringName read the running game's.
+		 */
 		class Entry :
 			public EntryHeader  // 00
 		{
@@ -166,13 +190,20 @@ namespace RE::BSResource::Archive2
 			~Entry()
 			{
 				if (this->IsLoose()) {
-					this->loose.~Loose();
+					GetLoose().~Loose();
 				} else {
-					this->chunk.~Chunk();
+					GetChunk().~Chunk();
 				}
 			}
 
-			// members
+			[[nodiscard]] Chunk&               GetChunk() noexcept { return REL::RelocateMemberIf<Chunk>(REL::Module::IsAE(), this, 0x18, 0x10); }
+			[[nodiscard]] const Chunk&         GetChunk() const noexcept { return REL::RelocateMemberIf<const Chunk>(REL::Module::IsAE(), this, 0x18, 0x10); }
+			[[nodiscard]] Loose&               GetLoose() noexcept { return REL::RelocateMemberIf<Loose>(REL::Module::IsAE(), this, 0x18, 0x10); }
+			[[nodiscard]] const Loose&         GetLoose() const noexcept { return REL::RelocateMemberIf<const Loose>(REL::Module::IsAE(), this, 0x18, 0x10); }
+			[[nodiscard]] BSFixedString&       GetStringName() noexcept { return REL::RelocateMemberIf<BSFixedString>(REL::Module::IsAE(), this, 0x28, 0x20); }
+			[[nodiscard]] const BSFixedString& GetStringName() const noexcept { return REL::RelocateMemberIf<const BSFixedString>(REL::Module::IsAE(), this, 0x28, 0x20); }
+
+			// members, 1.10.x's and VR's
 			union
 			{
 				Chunk     chunk;
