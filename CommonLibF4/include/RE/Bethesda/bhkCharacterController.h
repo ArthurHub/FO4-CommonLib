@@ -578,7 +578,10 @@ namespace RE
 			return func(this, &result)->filter;
 		}
 
-		void GetCenterOfMassInWorld(hkVector4f& a_centerOut)
+		/**
+		 * The center of mass of its body's motion, in Havok's units: true, or false without a world (a_centerOut untouched).
+		 */
+		bool GetCenterOfMassInWorld(hkVector4f& a_centerOut)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::GetCenterOfMassInWorld);
 			static REL::Relocation<func_t> func{ REL::RelocationID(122876, 2277951) };  // VR: checked

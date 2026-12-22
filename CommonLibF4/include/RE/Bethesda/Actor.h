@@ -846,7 +846,8 @@ namespace RE
 			return func(this);
 		}
 
-		void CreateMuzzleFlash(Projectile* a_projectile, TESObjectREFR* a_shooter)
+		// Makes the muzzle flash of a_projectile on the EquippedWeaponData of its equip index, or gives the one there.
+		MuzzleFlash* CreateMuzzleFlash(Projectile* a_projectile, TESObjectREFR* a_shooter)
 		{
 			using func_t = decltype(&AIProcess::CreateMuzzleFlash);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1303576, 2232454) };  // VR: checked

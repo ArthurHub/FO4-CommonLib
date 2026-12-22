@@ -132,9 +132,10 @@ namespace RE
 			}
 
 			/**
-			 * Gives a_pass a new shader, property, geometry and technique. Like Add, for the code that builds the passes.
+			 * Gives a_pass a new shader, property, geometry and technique and returns it; a null a_pass is a new pass with
+			 * no lights, as Add makes. Like Add, for the code that builds the passes.
 			 */
-			void Replace(BSRenderPass* a_pass, BSShader* a_shader, BSShaderProperty* a_property, BSGeometry* a_geometry, std::uint32_t a_technique)
+			BSRenderPass* Replace(BSRenderPass* a_pass, BSShader* a_shader, BSShaderProperty* a_property, BSGeometry* a_geometry, std::uint32_t a_technique)
 			{
 				using func_t = decltype(&RenderPassArray::Replace);
 				static REL::Relocation<func_t> func{ REL::VariantID(111126, 2316274, 0x278E610) };  // VR: checked

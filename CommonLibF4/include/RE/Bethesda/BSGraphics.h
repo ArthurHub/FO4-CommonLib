@@ -663,22 +663,27 @@ namespace RE
 				return func(this, a_count, a_indices);
 			}
 
-			// Makes the texture of the render target slot a_target in RendererData::renderTargets.
-			void CreateRenderTarget(std::int32_t a_target, const wchar_t* a_name, RenderTargetProperties& a_properties)
+			/**
+			 * Makes a render target in a free slot of RendererData::renderTargets and returns the slot's index. The game's
+			 * callers pass -1 as a_target: flat doesn't read it, VR only compares it with 4 (its UAV bind flags).
+			 */
+			std::uint32_t CreateRenderTarget(std::int32_t a_target, const wchar_t* a_name, RenderTargetProperties& a_properties)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateRenderTarget);
 				static REL::Relocation<func_t> func{ REL::RelocationID(425575, 2276996) };  // VR: checked
 				return func(this, a_target, a_name, a_properties);
 			}
 
-			void CreateDepthStencilTarget(std::int32_t a_target, const wchar_t* a_name, DepthStencilTargetProperties& a_properties)
+			// Makes a depth-stencil target in a free slot and returns its index, as CreateRenderTarget.
+			std::uint32_t CreateDepthStencilTarget(std::int32_t a_target, const wchar_t* a_name, DepthStencilTargetProperties& a_properties)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateDepthStencilTarget);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1355019, 2276997) };  // VR: checked
 				return func(this, a_target, a_name, a_properties);
 			}
 
-			void CreateCubeMapRenderTarget(std::int32_t a_target, const wchar_t* a_name, CubeMapRenderTargetProperties& a_properties)
+			// Makes a cube map target in a free slot and returns its index, as CreateRenderTarget.
+			std::uint32_t CreateCubeMapRenderTarget(std::int32_t a_target, const wchar_t* a_name, CubeMapRenderTargetProperties& a_properties)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateCubeMapRenderTarget);
 				static REL::Relocation<func_t> func{ REL::VariantID(1313877, 2276998, 0x1D99C00) };  // VR: checked

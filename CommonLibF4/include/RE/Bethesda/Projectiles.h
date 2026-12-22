@@ -157,7 +157,8 @@ namespace RE
 		}
 
 		// Fills in where a shot of a_data's shooter starts and which way it goes: from the weapon's fire node to the aim.
-		static void SetOriginAndDirection(ProjectileLaunchData& a_data)
+		// False when it finds no aim for the shooter.
+		static bool SetOriginAndDirection(ProjectileLaunchData& a_data)
 		{
 			using func_t = decltype(&Projectile::SetOriginAndDirection);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1314608, 2236960) };  // VR: checked
