@@ -11,6 +11,7 @@ namespace RE
 	class BGSLocation;
 	class BGSLocationRefType;
 	class TESCondition;
+	class TESFile;
 	class TESObjectREFR;
 	class TESQuest;
 
@@ -52,7 +53,7 @@ namespace RE
 		virtual ~BGSBaseAlias();  // 00
 
 		// add
-		virtual bool                               Load() = 0;                           // 01
+		virtual bool                               Load(TESFile* a_file) = 0;            // 01
 		virtual void                               InitItem() = 0;                       // 02
 		[[nodiscard]] virtual const BSFixedString& QType() const = 0;                    // 03
 		[[nodiscard]] virtual TESQuest*            QExternalQuest() const = 0;           // 04
