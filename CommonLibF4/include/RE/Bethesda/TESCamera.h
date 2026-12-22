@@ -95,6 +95,40 @@ namespace RE
 	static_assert(sizeof(VrCameraState) == 0x28);
 #endif
 
+	/**
+	 * The first person camera state, PlayerCamera::cameraStates[kFirstPerson]. It adds no virtual functions; 0x88 on
+	 * every runtime (PlayerCamera's constructor: 1.10.163 610027, VR 0x12CAC90), with the defaults noted.
+	 */
+	class __declspec(novtable) FirstPersonState :
+		public TESCameraState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FirstPersonState };
+		static constexpr auto VTABLE{ VTABLE::FirstPersonState };
+		static constexpr auto STATE{ CameraStates::kFirstPerson };
+
+		// members
+		NiPoint3      unk28;        // 28 - FLT_MAX each
+		std::uint32_t unk34;        // 34
+		std::uint64_t unk38;        // 38
+		std::byte     unk40[0x10];  // 40 - the constructor leaves it
+		std::uint64_t unk50;        // 50
+		std::uint64_t unk58;        // 58
+		std::uint64_t unk60;        // 60
+		float         unk68;        // 68 - 1.0
+		float         unk6C;        // 6C - 1.0
+		float         unk70;        // 70
+		float         unk74;        // 74
+		float         unk78;        // 78
+		float         unk7C;        // 7C - 1.0
+		bool          unk80;        // 80
+		bool          unk81;        // 81
+		bool          unk82;        // 82 - true
+		bool          unk83;        // 83
+		bool          unk84;        // 84
+	};
+	static_assert(sizeof(FirstPersonState) == 0x88);
+
 	class __declspec(novtable) FreeCameraState :
 		public TESCameraState
 	{

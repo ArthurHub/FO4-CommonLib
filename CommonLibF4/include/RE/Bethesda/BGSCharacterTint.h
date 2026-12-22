@@ -149,6 +149,17 @@ namespace RE
 			virtual bool                        GetMatchesTemplateDefault(const BGSCharacterTint::Template::Entry* entry);  // 20
 			virtual BGSCharacterTint::EntryType GetType();                                                                  // 28
 
+			/**
+			 * Makes an entry of a_type (kMask, kPalette or kTexture; null for another) for the template entry a_templateID,
+			 * on the game's heap. A palette entry starts with color 0xFFFFFFFF and swatch 0xFFFF.
+			 */
+			[[nodiscard]] static Entry* Create(EntryType a_type, std::uint16_t a_templateID)
+			{
+				using func_t = Entry* (*)(std::uint32_t);
+				static REL::Relocation<func_t> func{ REL::VariantID(1539229, 2196524, 0x28BAD0) };  // VR: tested
+				return func((static_cast<std::uint32_t>(a_templateID) << 16) | (static_cast<std::uint32_t>(a_type) & 0xFFFF));
+			}
+
 			// Members
 			BGSCharacterTint::Template::Entry* templateEntry;  // 08
 			const std::uint16_t                idLink;         // 10
@@ -190,6 +201,27 @@ namespace RE
 		class Entries
 		{
 		public:
+			/**
+			 * Empties this list and copies each of a_src's entries into it.
+			 */
+			void CopyFrom(const Entries& a_src)
+			{
+				using func_t = decltype(&Entries::CopyFrom);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1120072, 2196507) };  // VR: tested
+				return func(this, a_src);
+			}
+
+			/**
+			 * Deletes the entries and empties the list.
+			 */
+			void Clear()
+			{
+				using func_t = decltype(&Entries::Clear);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1146439, 2196606) };  // VR: tested
+				return func(this);
+			}
+
+			// members
 			BSTArray<BGSCharacterTint::Entry*> entriesA;
 		};
 		static_assert(sizeof(Entries) == 0x18);

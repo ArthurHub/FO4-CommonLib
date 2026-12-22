@@ -127,6 +127,17 @@ namespace RE
 			return func(this, a_layerID, a_otherEventFlags, a_enable, a_senderID);
 		}
 
+		/**
+		 * Whether every one of a_otherEventFlags is enabled: forced on, or enabled in the cached flags of all layers.
+		 * Takes cacheLock.
+		 */
+		[[nodiscard]] bool OtherEventEnabled(OEFlag a_otherEventFlags)
+		{
+			using func_t = decltype(&BSInputEnableManager::OtherEventEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1027893, 2268249) };  // VR: tested
+			return func(this, a_otherEventFlags);
+		}
+
 		// TODO: in VR this affects the other input events instead!
 		void ForceUserEventEnabled(UEFlag a_userEventFlags, bool a_enable)
 		{
@@ -148,7 +159,11 @@ namespace RE
 			}
 		}
 
-		// TODO: in VR this is actually updates the other input events flags and "ForceOtherEventEnabled" doesn't do anything, probably wrong alignment
+		/**
+		 * Sets or clears a_otherEventFlags' bits in forceEnableInputUserEventsFlags (0x120), the forced user events, on every
+		 * runtime. VR keeps flat's offsets here: its own ForceOtherEventEnabled (VR 0x1BACF20) writes 0x124, which
+		 * OtherEventEnabled reads, as ForceOtherEventEnabled does.
+		 */
 		void ForceOtherEventEnabledVR(OEFlag a_otherEventFlags, bool a_enable)
 		{
 			BSAutoLock locker(cacheLock);

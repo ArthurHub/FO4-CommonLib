@@ -113,6 +113,16 @@ namespace RE
 			return gamepad && gamepad->IsConnected();
 		}
 
+		/**
+		 * Whether the game plays with the gamepad: it is connected (IsGamepadConnected); on VR also unk46 is clear.
+		 */
+		[[nodiscard]] bool QUsingGamepad() const
+		{
+			using func_t = decltype(&BSInputDeviceManager::QUsingGamepad);
+			static REL::Relocation<func_t> func{ REL::RelocationID(875683, 2268386) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BSInputDevice* devices[std::to_underlying(BS_DEVICES::kTotal)];  // 08
 		bool           deviceLightStates[3];                             // 30, VR 40

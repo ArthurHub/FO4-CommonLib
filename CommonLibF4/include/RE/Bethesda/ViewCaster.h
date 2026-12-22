@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -19,7 +20,22 @@ namespace RE
 	public:
 		// members
 		ObjectRefHandle activatePickRef;  // 00 - what QActivatePickRef returns
+		ObjectRefHandle unk04;            // 04 - a null handle by default
+		ObjectRefHandle unk08;            // 08 - a null handle by default
+		ObjectRefHandle unk0C;            // 0C - a null handle by default
+		std::uint64_t   unk10;            // 10
+		std::uint64_t   unk18;            // 18
+		std::uint32_t   unk20;            // 20
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint32_t unk24;  // 24
+		bool          unk28;  // 28
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(ViewCasterData) == 0x30);
+#else
+	static_assert(sizeof(ViewCasterData) == 0x28);
+#endif
 
 	/**
 	 * The activation ray's caster: which reference the player's look (flat) or a wand (VR) points at. Flat has no vtable;
@@ -198,5 +214,72 @@ namespace RE
 #	ifndef FALLOUT_CROSS_VR
 	static_assert(sizeof(ViewCasterSecondaryWand) == 0xE0);
 #	endif
+
+	/**
+	 * VR only: the reference the primary wand's activation points at, sent when it changes; no value while it points
+	 * at none. HUDRolloverModelPrimary keeps the current value. Null off VR.
+	 */
+	class PrimaryPlayerActivatePickRefEvent :
+		public BSTValueEvent<ObjectRefHandle>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<PrimaryPlayerActivatePickRefEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC7FC0) };  // VR: checked
+			if (!singleton.address()) {
+				return nullptr;
+			}
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(PrimaryPlayerActivatePickRefEvent) == 0x08);
+#endif
+
+	/**
+	 * What ViewCasterUpdateEvent carries: the caster's ViewCasterData and 0x10 bytes more that aren't mapped.
+	 */
+	struct ViewCasterUpdateData
+	{
+	public:
+		// members
+		ViewCasterData data;         // 00
+		std::byte      unk28[0x10];  // 28, VR 30
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(ViewCasterUpdateData) == 0x40);
+#else
+	static_assert(sizeof(ViewCasterUpdateData) == 0x38);
+#endif
+
+	/**
+	 * The look caster's update, sent when what it points at changes. The caster's BSTValueEventSource keeps the
+	 * current value (ViewCasterBase::updateEventSource).
+	 */
+	class ViewCasterUpdateEvent :
+		public BSTValueEvent<ViewCasterUpdateData>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<ViewCasterUpdateEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantID(1536643, 2694310, 0x5AC0420, 4801601) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(ViewCasterUpdateEvent) == 0x48);
+#else
+	static_assert(sizeof(ViewCasterUpdateEvent) == 0x40);
 #endif
 }

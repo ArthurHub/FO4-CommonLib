@@ -42,6 +42,28 @@ namespace RE
 			std::uint32_t        stamp;                           // 234
 		};
 		static_assert(sizeof(FaceGenData) == 0x238);
+
+		/**
+		 * Builds a_npc's face customization textures from a_tints into a_data (a new FaceGenData when null) and gives
+		 * what the build returned. What a_unk does isn't known.
+		 */
+		inline bool GenerateFaceCustomizationForNPC(TESNPC& a_npc, BSTArray<BGSCharacterTint::Entry*>& a_tints, FaceGenData* a_data, bool a_unk)
+		{
+			using func_t = decltype(&GenerateFaceCustomizationForNPC);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1198179, 2209523) };  // VR: checked
+			return func(a_npc, a_tints, a_data, a_unk);
+		}
+
+		/**
+		 * Starts building a_npc's face customization textures from a_tints into a_data and says whether it did. What the
+		 * last three arguments do isn't known.
+		 */
+		inline bool StartFaceCustomizationGenerationForNPC(TESNPC& a_npc, BSTArray<BGSCharacterTint::Entry*>& a_tints, FaceGenData& a_data, void* a_unk4, std::uint32_t a_unk5, bool a_unk6)
+		{
+			using func_t = decltype(&StartFaceCustomizationGenerationForNPC);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1436335, 2209525) };  // VR: checked
+			return func(a_npc, a_tints, a_data, a_unk4, a_unk5, a_unk6);
+		}
 	}
 
 	namespace NonMorphFaceManagement
@@ -120,6 +142,17 @@ namespace RE
 			using func_t = decltype(&BGSChargenUtils::CopyFromCharacterPreset);
 			static REL::Relocation<func_t> func{ REL::RelocationID(257228, 2227269) };  // VR: checked
 			return func(this, a_presetIndex);
+		}
+
+		/**
+		 * The editor of the character the LooksMenu edits now: the game keeps two (VR and flat alike) and an index into
+		 * them, which every LooksMenu function reads. Null before a LooksMenu has made one.
+		 */
+		[[nodiscard]] static BGSChargenUtils* GetCurrent()
+		{
+			static REL::Relocation<BGSChargenUtils**> editors{ REL::RelocationID(933771, 2696603, 933771, 4803944) };  // VR: checked
+			static REL::Relocation<std::uint32_t*>    index{ REL::RelocationID(229165, 2696597, 229165, 4803938) };    // VR: checked
+			return editors.get()[*index];
 		}
 
 		// members
