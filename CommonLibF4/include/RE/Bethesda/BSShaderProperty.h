@@ -272,6 +272,28 @@ namespace RE
 			return func(this, a_bit, a_set);
 		}
 
+		/**
+		 * SetFlag(a_bit, a_set) on the shader property of a_object and of each geometry under it. With a_lightingOnly
+		 * only BSLightingShaderProperty is changed; a property that has flag bit a_skipBit (64: none) is left alone.
+		 * True when it reached a property.
+		 */
+		static bool SetFlagRecurse(NiAVObject* a_object, std::uint32_t a_bit, bool a_set, bool a_lightingOnly, std::uint32_t a_skipBit)
+		{
+			using func_t = decltype(&BSShaderProperty::SetFlagRecurse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(239621, 2316289) };  // VR: tested
+			return func(a_object, a_bit, a_set, a_lightingOnly, a_skipBit);
+		}
+
+		/**
+		 * Frees the render passes of renderPassList and debugRenderPassList under clearRenderPassesLock.
+		 */
+		void ClearRenderPasses()
+		{
+			using func_t = decltype(&BSShaderProperty::ClearRenderPasses);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1065016, 2316284) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		float                                            alpha;                  // 28
 		std::int32_t                                     lastRenderPassState;    // 2C

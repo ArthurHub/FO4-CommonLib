@@ -32,6 +32,9 @@ namespace RE
 	class NiTriShape;
 	class NiTriStrips;
 
+	template <class T>
+	class NiPointer;
+
 	struct NiRTTI;
 
 	class __declspec(novtable) NiObject :
@@ -194,6 +197,18 @@ namespace RE
 			using func_t = NiObject* (NiObject::*)();
 			static REL::Relocation<func_t> func{ REL::RelocationID(604942, 2269854) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * A copy of the object and everything it links to, made by saving it to a stream in memory and loading it back:
+		 * a_copy gets the loaded top object (it keeps the reference). The copy shares nothing with the original. Its
+		 * class is the stream loader's: a BSFadeNode comes back a NiNode (RegisterBSFadeNode gives it NiNode's loader).
+		 */
+		void CreateDeepCopy(NiPointer<NiObject>& a_copy)
+		{
+			using func_t = decltype(&NiObject::CreateDeepCopy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(750380, 2269858) };  // VR: tested
+			return func(this, a_copy);
 		}
 
 		F4_HEAP_REDEFINE_NEW(NiObject);

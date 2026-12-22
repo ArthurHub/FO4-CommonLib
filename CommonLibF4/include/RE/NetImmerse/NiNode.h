@@ -105,6 +105,17 @@ namespace RE
 			REL::RelocateVirtual<decltype(&NiNode::UpdateUpwardPass)>(0x42, 0x45, this, a_data);
 		}
 
+		/**
+		 * Detaches every child: each one's parent is cleared, the node's scenegraph change is set and the node's
+		 * references are dropped.
+		 */
+		void DetachAllChildren()
+		{
+			using func_t = decltype(&NiNode::DetachAllChildren);
+			static REL::Relocation<func_t> func{ REL::RelocationID(577676, 2269956) };  // VR: tested
+			return func(this);
+		}
+
 	private:
 		NiNode* ctor(std::uint32_t a_numChildren)
 		{

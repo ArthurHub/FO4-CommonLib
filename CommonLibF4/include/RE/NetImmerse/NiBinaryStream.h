@@ -42,6 +42,28 @@ namespace RE
 		std::size_t binary_read(void* a_buffer, std::size_t a_totalBytes);
 		std::size_t binary_write(const void* a_buffer, std::size_t a_totalBytes);
 
+		/**
+		 * Writes a_string without its terminator, one character at a time, until DoWrite fails; returns the characters
+		 * written.
+		 */
+		std::size_t PutS(const char* a_string)
+		{
+			using func_t = decltype(&NiBinaryStream::PutS);
+			static REL::Relocation<func_t> func{ REL::RelocationID(18795, 2268582) };  // VR: tested
+			return func(this, a_string);
+		}
+
+		/**
+		 * Reads a line into a_buffer (at most a_size - 1 characters, then a terminator): it stops after a '\n', skips
+		 * '\r' and returns the bytes read, the line's end included.
+		 */
+		std::size_t GetLine(char* a_buffer, std::size_t a_size)
+		{
+			using func_t = decltype(&NiBinaryStream::GetLine);
+			static REL::Relocation<func_t> func{ REL::RelocationID(378461, 2268581) };  // VR: tested
+			return func(this, a_buffer, a_size);
+		}
+
 		// members
 		std::size_t absoluteCurrentPos;  // 08
 	};

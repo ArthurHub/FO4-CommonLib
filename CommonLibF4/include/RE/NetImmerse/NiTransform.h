@@ -61,6 +61,16 @@ namespace RE
 			return *this;
 		}
 
+		/**
+		 * Whether the rotation rows are exactly the identity's (w included), the translation 0 and the scale 1.
+		 */
+		[[nodiscard]] bool IsIdentity() const
+		{
+			using func_t = decltype(&NiTransform::IsIdentity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(835466, 2269799) };  // VR: tested
+			return func(this);
+		}
+
 		void MakeIdentity() noexcept
 		{
 			rotate.MakeIdentity();

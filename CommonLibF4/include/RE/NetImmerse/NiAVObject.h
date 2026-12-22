@@ -167,6 +167,59 @@ namespace RE
 		 */
 		void DetachParent() noexcept { parent = nullptr; }
 
+		/**
+		 * Detaches the object from its parent (the parent's DetachChild) and sets parent to a_parent. It doesn't add the
+		 * object to a_parent's children: NiNode::AttachChild does both.
+		 */
+		void AttachParent(NiNode* a_parent)
+		{
+			using func_t = decltype(&NiAVObject::AttachParent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(954282, 2270119) };  // VR: tested
+			return func(this, a_parent);
+		}
+
+		/**
+		 * Takes the object out of its parent's children (the parent's DetachChild), which clears parent. The parent's
+		 * reference is dropped: hold one to keep the object.
+		 */
+		void DetachFromScenegraph()
+		{
+			using func_t = decltype(&NiAVObject::DetachFromScenegraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1566081, 2270120) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Copies a_source's local and world transforms (0x30 to 0xAF) into this object.
+		 */
+		void CopyTransforms(const NiAVObject* a_source)
+		{
+			using func_t = decltype(&NiAVObject::CopyTransforms);
+			static REL::Relocation<func_t> func{ REL::RelocationID(104325, 2270114) };  // VR: tested
+			return func(this, a_source);
+		}
+
+		/**
+		 * Hands the object to a_culler's process function, unless it is app-culled (flags bit 0).
+		 */
+		void Cull(NiCullingProcess& a_culler)
+		{
+			using func_t = decltype(&NiAVObject::Cull);
+			static REL::Relocation<func_t> func{ REL::RelocationID(860960, 2270121) };  // VR: checked
+			return func(this, a_culler);
+		}
+
+		/**
+		 * The selective update: UpdateSelectedDownwardPass from this object, then the parent's UpdateUpwardPass unless
+		 * a_data's flags have bit 9.
+		 */
+		void UpdateSelected(NiUpdateData& a_data)
+		{
+			using func_t = decltype(&NiAVObject::UpdateSelected);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1171324, 2270102) };  // VR: checked
+			return func(this, a_data);
+		}
+
 		F4_HEAP_REDEFINE_ALIGNED_NEW(NiAVObject);
 
 		[[nodiscard]] bool          GetAppCulled() const noexcept { return flags.flags & 1; }

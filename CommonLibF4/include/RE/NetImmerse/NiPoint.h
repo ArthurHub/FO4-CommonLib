@@ -87,6 +87,27 @@ namespace RE
 		[[nodiscard]] float    GetDistance(const NiPoint3& a_point) const noexcept;
 		[[nodiscard]] float    GetSquaredDistance(const NiPoint3& a_point) const noexcept;
 		[[nodiscard]] float    GetZAngleFromVector() const;
+
+		/**
+		 * The heading of the vector in radians, atan(x / y) with pi added when y is negative: from -pi/2 to 3pi/2, where
+		 * GetZAngleFromVector gives the same angle from 0 to 2pi.
+		 */
+		[[nodiscard]] float GetUnclampedZAngleFromVector() const
+		{
+			using func_t = decltype(&NiPoint3::GetUnclampedZAngleFromVector);
+			static REL::Relocation<func_t> func{ REL::RelocationID(479134, 2269789) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * False when x, y or z is a NaN or infinite.
+		 */
+		[[nodiscard]] bool IsOk() const
+		{
+			using func_t = decltype(&NiPoint3::IsOk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1370219, 2269787) };  // VR: tested
+			return func(this);
+		}
 		[[nodiscard]] float    Length() const noexcept;
 		[[nodiscard]] float    SqrLength() const noexcept;
 		[[nodiscard]] NiPoint3 UnitCross(const NiPoint3& a_point) const noexcept;

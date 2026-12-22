@@ -26,6 +26,17 @@ namespace RE
 		virtual void          Seek(std::int64_t a_offset, std::int32_t a_origin);  // 07
 		virtual std::uint64_t GetFileSize();                                       // 08
 
+		/**
+		 * Reads up to a_bytes from the file into a_buffer, past the stream's buffer, and moves currentFilePos on;
+		 * returns the bytes read.
+		 */
+		std::size_t DiskRead(void* a_buffer, std::size_t a_bytes)
+		{
+			using func_t = decltype(&NiFile::DiskRead);
+			static REL::Relocation<func_t> func{ REL::RelocationID(274551, 2268565) };  // VR: checked
+			return func(this, a_buffer, a_bytes);
+		}
+
 		// members
 		std::size_t                          bufferAllocSize;  // 10
 		std::size_t                          bufferReadSize;   // 18

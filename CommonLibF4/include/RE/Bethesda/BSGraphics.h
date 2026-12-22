@@ -658,6 +658,17 @@ namespace RE
 				return func(this, a_texture, a_width, a_height);
 			}
 
+			/**
+			 * Whether a_texture's renderer texture is viewed as a cube map (its view dimension is TEXTURECUBE); false
+			 * for null or a texture without one.
+			 */
+			[[nodiscard]] bool IsTextureCubeMap(NiTexture* a_texture)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::IsTextureCubeMap);
+				static REL::Relocation<func_t> func{ REL::VariantID(514116, 2276931, 0x1D92050) };  // VR: tested
+				return func(this, a_texture);
+			}
+
 			// The DXGI_FORMAT of the texture's resource, 0 without one.
 			std::uint32_t GetTextureFormat(Texture* a_texture)
 			{

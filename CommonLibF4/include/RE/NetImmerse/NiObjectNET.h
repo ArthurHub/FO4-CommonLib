@@ -128,6 +128,26 @@ namespace RE
 			return func(this, a_key);
 		}
 
+		/**
+		 * The first controller in the chain whose class is a_rtti or derives from it, null when there is none.
+		 */
+		[[nodiscard]] NiTimeController* GetController(const NiRTTI* a_rtti) const
+		{
+			using func_t = decltype(&NiObjectNET::GetController);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1036016, 2269930) };  // VR: tested
+			return func(this, a_rtti);
+		}
+
+		/**
+		 * Releases every extra data and frees the container; extra is null after.
+		 */
+		void RemoveAllExtraData()
+		{
+			using func_t = decltype(&NiObjectNET::RemoveAllExtraData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1250347, 2269924) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BSFixedString               name{ "" };        // 10
 		NiPointer<NiTimeController> controllers;       // 18

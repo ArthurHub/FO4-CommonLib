@@ -67,6 +67,48 @@ namespace RE
 			return func(a_allow);
 		}
 
+		/**
+		 * A texture named a_name with no renderer texture, its sRGB bit from a_isSRGB; the third argument is not read
+		 * on VR. Its reference count is 0: keep it in a NiPointer.
+		 */
+		[[nodiscard]] static NiTexture* CreateEmpty(const BSFixedString& a_name, bool a_isSRGB, bool a_unused)
+		{
+			using func_t = decltype(&NiTexture::CreateEmpty);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1255534, 2270138) };  // VR: tested
+			return func(a_name, a_isSRGB, a_unused);
+		}
+
+		/**
+		 * The renderer texture's width, height, mip levels and array size (6 for a cube map), from its
+		 * D3D11_TEXTURE2D_DESC; all 0 without a renderer texture.
+		 */
+		void GetDimensions(std::uint32_t& a_width, std::uint32_t& a_height, std::uint32_t& a_mipLevels, std::uint32_t& a_arraySize) const
+		{
+			using func_t = decltype(&NiTexture::GetDimensions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1573679, 2270144) };  // VR: tested
+			return func(this, a_width, a_height, a_mipLevels, a_arraySize);
+		}
+
+		/**
+		 * The calling thread's texture load level, which the loaders read.
+		 */
+		[[nodiscard]] static std::uint32_t QLoadLevel()
+		{
+			using func_t = decltype(&NiTexture::QLoadLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1214492, 2270147) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * Sets the calling thread's texture load level.
+		 */
+		static void SetLoadLevel(std::uint32_t a_level)
+		{
+			using func_t = decltype(&NiTexture::SetLoadLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1480582, 2270146) };  // VR: tested
+			return func(a_level);
+		}
+
 		[[nodiscard]] std::string_view GetName() const { return name; }
 
 		// members

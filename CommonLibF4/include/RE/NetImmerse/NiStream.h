@@ -89,6 +89,138 @@ namespace RE
 			return func(this, a_object);
 		}
 
+		/**
+		 * Adds a loader for the class a_className, the function streams call to make an object of it. The class name
+		 * is the one the file stores; the string isn't copied.
+		 */
+		static void RegisterLoader(const char* a_className, NiObject* (*a_create)())
+		{
+			using func_t = decltype(&NiStream::RegisterLoader);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1436888, 2270597) };  // VR: checked
+			return func(a_className, a_create);
+		}
+
+		/**
+		 * Removes the loader RegisterLoader added for a_className.
+		 */
+		static void UnregisterLoader(const char* a_className)
+		{
+			using func_t = decltype(&NiStream::UnregisterLoader);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1171041, 2270598) };  // VR: checked
+			return func(a_className);
+		}
+
+		/**
+		 * Empties objects and fixedStrings, the tables a load fills.
+		 */
+		void RemoveAllObjects()
+		{
+			using func_t = decltype(&NiStream::RemoveAllObjects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(299449, 2270572) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * In LoadBinary: reads one link ID from istr and keeps it for LinkObject.
+		 */
+		void ReadLinkID()
+		{
+			using func_t = decltype(&NiStream::ReadLinkID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(866624, 2270590) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * In LoadBinary: reads a count from istr, keeps it, then reads that many link IDs (ReadLinkID).
+		 */
+		void ReadMultipleLinkIDs()
+		{
+			using func_t = decltype(&NiStream::ReadMultipleLinkIDs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(68884, 2270591) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * In LoadBinary: reads a link ID from istr and gives its object at once, null for -1.
+		 */
+		[[nodiscard]] NiObject* ResolveLinkID()
+		{
+			using func_t = decltype(&NiStream::ResolveLinkID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(587257, 2270592) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * In LinkObject: the object of the next link ID ReadLinkID kept (linkIndex counts them), null for -1.
+		 */
+		[[nodiscard]] NiObject* GetObjectFromLinkID()
+		{
+			using func_t = decltype(&NiStream::GetObjectFromLinkID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(493636, 2270593) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * In LinkObject: the next count ReadMultipleLinkIDs kept (linkBlockIndex counts them).
+		 */
+		[[nodiscard]] std::uint32_t GetNumberOfLinkIDs()
+		{
+			using func_t = decltype(&NiStream::GetNumberOfLinkIDs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1544142, 2270594) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * In LoadBinary: reads a string's index from istr and sets a_string to that entry of fixedStrings (empty for -1).
+		 */
+		void LoadFixedString(BSFixedString& a_string)
+		{
+			using func_t = decltype(&NiStream::LoadFixedString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1374106, 2270583) };  // VR: checked
+			return func(this, a_string);
+		}
+
+		/**
+		 * In SaveBinary: writes a_string's index in fixedStrings to ostr (-1 for an empty string).
+		 */
+		void SaveFixedString(const BSFixedString& a_string)
+		{
+			using func_t = decltype(&NiStream::SaveFixedString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1014994, 2270584) };  // VR: checked
+			return func(this, a_string);
+		}
+
+		/**
+		 * In LoadBinary: reads a length and that many characters from istr into a string the game allocates (null for
+		 * length 0); the caller frees it.
+		 */
+		void LoadCString(char*& a_string)
+		{
+			using func_t = decltype(&NiStream::LoadCString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(949310, 2270581) };  // VR: checked
+			return func(this, a_string);
+		}
+
+		/**
+		 * In LoadBinary: reads a string as LoadCString does, into a_string.
+		 */
+		void LoadCStringAsFixedString(BSFixedString& a_string)
+		{
+			using func_t = decltype(&NiStream::LoadCStringAsFixedString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(217160, 2270585) };  // VR: checked
+			return func(this, a_string);
+		}
+
+		/**
+		 * In SaveBinary: writes a_string's length and characters to ostr (length 0 for null).
+		 */
+		void SaveCString(const char* a_string)
+		{
+			using func_t = decltype(&NiStream::SaveCString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(590316, 2270582) };  // VR: checked
+			return func(this, a_string);
+		}
+
 		// members
 		BSStreamHeader                                bsStreamHeader;             // 008
 		BSTSmallArray<NiObjectGroup*, 4>              groups;                     // 1D0

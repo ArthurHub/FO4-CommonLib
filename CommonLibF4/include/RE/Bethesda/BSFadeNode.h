@@ -9,6 +9,8 @@ namespace RE
 {
 	class BSGeometry;
 	class BSLight;
+	class NiCamera;
+	class ShadowSceneNode;
 
 	class BSShaderPropertyLightData
 	{
@@ -18,6 +20,17 @@ namespace RE
 		std::uint32_t      shadowAccumFlags;  // 04
 		std::uint32_t      lightListChanged;  // 08
 		BSTArray<BSLight*> lightList;         // 10
+
+		/**
+		 * Fills a_lights (room for a_size) with the shadow scene's sun or other light first (a_useSun picks), then the
+		 * lights of lightList whose NiLight isn't app-culled; returns how many it wrote.
+		 */
+		std::uint32_t CreateActiveLightList(BSLight** a_lights, std::uint32_t a_size, ShadowSceneNode* a_scene, bool a_useSun)
+		{
+			using func_t = decltype(&BSShaderPropertyLightData::CreateActiveLightList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1312870, 2319067) };  // VR: tested
+			return func(this, a_lights, a_size, a_scene, a_useSun);
+		}
 	};
 	static_assert(sizeof(BSShaderPropertyLightData) == 0x28);
 
@@ -83,6 +96,90 @@ namespace RE
 			using func_t = decltype(&BSFadeNode::UpdateGeomArray);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1572609, 2316480) };  // VR: tested
 			return func(this, a_unk);
+		}
+
+		/**
+		 * The nearest of a_object and its parents that has flags bit 14 and is a fade node; null when there is none.
+		 */
+		[[nodiscard]] static BSFadeNode* FindParentFadeNode(NiAVObject* a_object)
+		{
+			using func_t = decltype(&BSFadeNode::FindParentFadeNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(709113, 2316478) };  // VR: tested
+			return func(a_object);
+		}
+
+		/**
+		 * Rebuilds geomArray from the geometry under the node (ClearGeomArray first), clears the scenegraph change
+		 * bit (29) and merges the world bounds.
+		 */
+		void ComputeGeomArray()
+		{
+			using func_t = decltype(&BSFadeNode::ComputeGeomArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1465474, 2316482) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Releases the geometry of geomArray and empties it.
+		 */
+		void ClearGeomArray()
+		{
+			using func_t = decltype(&BSFadeNode::ClearGeomArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(667542, 2316483) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ComputeGeomArray when the scenegraph change bit (29) is set. True when this call rebuilt the array; false when
+		 * the bit is clear or another thread was rebuilding it (it waits for that one). a_unused is not read.
+		 */
+		bool AtomicUpdateGeomArray(bool a_unused)
+		{
+			using func_t = decltype(&BSFadeNode::AtomicUpdateGeomArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1054059, 2316479) };  // VR: tested
+			return func(this, a_unused);
+		}
+
+		/**
+		 * The culler's step for a node seen this frame: frameCounter takes the renderer's frame count.
+		 */
+		void OnVisibleFrameOnly()
+		{
+			using func_t = decltype(&BSFadeNode::OnVisibleFrameOnly);
+			static REL::Relocation<func_t> func{ REL::RelocationID(583377, 2316461) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The culler's step for a node that fades in: one not seen for 20 frames starts its fade again.
+		 */
+		void OnVisibleFadeInOnly()
+		{
+			using func_t = decltype(&BSFadeNode::OnVisibleFadeInOnly);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1460815, 2316462) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Moves the node's mesh LOD state (NiAVObject's meshLODFadingLevel, currentMeshLODLevel) on for a camera
+		 * distance a_distance.
+		 */
+		void DetermineMeshLODLevel(float a_distance)
+		{
+			using func_t = decltype(&BSFadeNode::DetermineMeshLODLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(980443, 2316464) };  // VR: checked
+			return func(this, a_distance);
+		}
+
+		/**
+		 * Whether the node is near enough to a_camera to be updated, its bound radius against the distance scaled by
+		 * the LOD multiplier of its multType; a_scale multiplies the radius.
+		 */
+		[[nodiscard]] bool ShouldUpdate(NiCamera* a_camera, float a_scale)
+		{
+			using func_t = decltype(&BSFadeNode::ShouldUpdate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(207285, 2316470) };  // VR: checked
+			return func(this, a_camera, a_scale);
 		}
 
 		[[nodiscard]] inline RUNTIME_DATA& GetFadeNodeRuntimeData() noexcept

@@ -45,6 +45,48 @@ namespace RE
 		void FromEulerAnglesZYX(float a_z, float a_y, float a_x);
 		void FromEulerAnglesZXY(float a_z, float a_x, float a_y);
 
+		/**
+		 * The determinant of the 3x3 part (the rows' w is not read), as the game's Inverse works it out.
+		 */
+		[[nodiscard]] float Determinant() const noexcept
+		{
+			return entry[0].x * (entry[1].y * entry[2].z - entry[1].z * entry[2].y) +
+			       entry[0].y * (entry[1].z * entry[2].x - entry[1].x * entry[2].z) +
+			       entry[0].z * (entry[1].x * entry[2].y - entry[1].y * entry[2].x);
+		}
+
+		/**
+		 * Writes the inverse into a_inverse (the rows' w set to 0). False, and a_inverse holds the adjugate, when the
+		 * determinant is too close to 0.
+		 */
+		bool Inverse(NiMatrix3& a_inverse) const
+		{
+			using func_t = decltype(&NiMatrix3::Inverse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(549485, 2195582) };  // VR: tested
+			return func(this, a_inverse);
+		}
+
+		/**
+		 * a_rhs * Transpose(): element [i][j] is the dot product of a_rhs's row i with this matrix's row j.
+		 */
+		[[nodiscard]] NiMatrix3 TransposeTimes(const NiMatrix3& a_rhs) const
+		{
+			using func_t = decltype(&NiMatrix3::TransposeTimes);
+			static REL::Relocation<func_t> func{ REL::RelocationID(716725, 2269818) };  // VR: tested
+			return func(this, a_rhs);
+		}
+
+		/**
+		 * a_out[i] = a_rotate.Transpose() * a_in[i] + a_translate for a_count points: NiTransform's point operator
+		 * without the scale. a_in and a_out may be the same array.
+		 */
+		static void TransformVertices(const NiMatrix3& a_rotate, const NiPoint3& a_translate, std::uint32_t a_count, const NiPoint3* a_in, NiPoint3* a_out)
+		{
+			using func_t = decltype(&NiMatrix3::TransformVertices);
+			static REL::Relocation<func_t> func{ REL::RelocationID(689123, 2269819) };  // VR: tested
+			return func(a_rotate, a_translate, a_count, a_in, a_out);
+		}
+
 		// members
 		NiPoint4 entry[3];  // 00
 	};

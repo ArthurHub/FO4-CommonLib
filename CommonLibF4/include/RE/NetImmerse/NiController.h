@@ -50,6 +50,27 @@ namespace RE
 			return sequenceArray.size();
 		}
 
+		/**
+		 * Adds a_sequence (owned by no other manager) under a_name, or under its own name when a_name is empty; with
+		 * a_storeTargets it binds the sequence's targets under the manager's target. False when it can't be added.
+		 */
+		bool AddSequence(NiControllerSequence* a_sequence, const BSFixedString& a_name, bool a_storeTargets)
+		{
+			using func_t = decltype(&NiControllerManager::AddSequence);
+			static REL::Relocation<func_t> func{ REL::RelocationID(403471, 2271765) };  // VR: checked
+			return func(this, a_sequence, a_name, a_storeTargets);
+		}
+
+		/**
+		 * A temporary sequence that blends from a_sequence's current pose to a_partner, kept in tempBlendSeqs.
+		 */
+		NiControllerSequence* CreateTempBlendSequence(NiControllerSequence* a_sequence, NiControllerSequence* a_partner)
+		{
+			using func_t = decltype(&NiControllerManager::CreateTempBlendSequence);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1345233, 2271801) };  // VR: checked
+			return func(this, a_sequence, a_partner);
+		}
+
 		// members
 		NiTObjectArray<NiPointer<NiControllerSequence>>  sequenceArray;                 // 48
 		std::byte                                        activeSequences[0x70 - 0x60];  // 60 - TODO
@@ -100,6 +121,16 @@ namespace RE
 			using func_t = decltype(&NiControllerSequence::Activate);
 			static REL::Relocation<func_t> func{ REL::RelocationID(829033, 2271861) };
 			return func(this, a_priority, a_startOver, a_weight, a_easeInTime, a_timeSyncSeq, a_transition);
+		}
+
+		/**
+		 * Deactivates the sequence if it is animating, then releases the targets its interpolators drive.
+		 */
+		void ClearTargets()
+		{
+			using func_t = decltype(&NiControllerSequence::ClearTargets);
+			static REL::Relocation<func_t> func{ REL::RelocationID(44632, 2271860) };  // VR: checked
+			return func(this);
 		}
 
 		// members

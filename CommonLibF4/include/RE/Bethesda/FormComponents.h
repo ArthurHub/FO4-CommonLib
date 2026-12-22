@@ -1767,6 +1767,40 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSModelMaterialSwap };
 		static constexpr auto VTABLE{ VTABLE::BGSModelMaterialSwap };
 
+		/**
+		 * Applies a_swap (or a_component's swap form) to the materials under a_object, with the color remapping index of
+		 * a_instance or a_component. a_queuedHandles is a BSTextureDB::QueuedHandles*, which isn't declared here.
+		 */
+		static void SwapMaterials(NiAVObject* a_object, BGSModelMaterialSwap* a_component, BGSMaterialSwap* a_swap, TBO_InstanceData* a_instance, void* a_queuedHandles)
+		{
+			using func_t = decltype(&BGSModelMaterialSwap::SwapMaterials);
+			static REL::Relocation<func_t> func{ REL::RelocationID(283363, 2189270) };  // VR: checked
+			return func(a_object, a_component, a_swap, a_instance, a_queuedHandles);
+		}
+
+		/**
+		 * Reads the current MODS chunk of a_file into a_component's swapForm. It runs while the game loads its data files: call it from a hook of a form's Load.
+		 */
+		static void LoadModelMaterialSwapChunk(BGSModelMaterialSwap* a_component, TESFile* a_file)
+		{
+			using func_t = decltype(&BGSModelMaterialSwap::LoadModelMaterialSwapChunk);
+			static REL::Relocation<func_t> func{ LoadModelMaterialSwapChunkID };
+			return func(a_component, a_file);
+		}
+
+		/**
+		 * Reads the current MODC chunk of a_file into a_component's colorRemappingIndex. It runs while the game loads its data files: call it from a hook of a form's Load.
+		 */
+		static void LoadColorRemappingIndexChunk(BGSModelMaterialSwap* a_component, TESFile* a_file)
+		{
+			using func_t = decltype(&BGSModelMaterialSwap::LoadColorRemappingIndexChunk);
+			static REL::Relocation<func_t> func{ LoadColorRemappingIndexChunkID };
+			return func(a_component, a_file);
+		}
+
+		static constexpr REL::RelocationID LoadModelMaterialSwapChunkID{ 231508, 2189264 };    // VR: checked
+		static constexpr REL::RelocationID LoadColorRemappingIndexChunkID{ 576980, 2189265 };  // VR: checked
+
 		// members
 		BGSMaterialSwap* swapForm;             // 30
 		float            colorRemappingIndex;  // 38
