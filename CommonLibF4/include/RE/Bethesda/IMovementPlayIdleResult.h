@@ -18,4 +18,16 @@ namespace RE
 		virtual void Unk_03();               // 03
 	};
 	static_assert(sizeof(IMovementPlayIdleResult) == 0x8);
+
+	/**
+	 * A IMovementPlayIdleResult of the engine's. It adds no fields to IMovementPlayIdleResult.
+	 */
+	class __declspec(novtable) NullMovementSelectIdleResult :
+		public IMovementPlayIdleResult  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NullMovementSelectIdleResult };
+		static constexpr auto VTABLE{ VTABLE::NullMovementSelectIdleResult };
+	};
+	static_assert(sizeof(NullMovementSelectIdleResult) == 0x8);
 }

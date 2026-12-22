@@ -16,6 +16,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ProcessLists };
 		static constexpr auto VTABLE{ VTABLE::ProcessLists };
+		class GetActorsFilter;
 
 		virtual ~ProcessLists();  // 00
 
@@ -183,4 +184,19 @@ namespace RE
 		static REL::Relocation<bool*> flag{ REL::RelocationID(1052575, 2663489) };  // VR: tested
 		return *flag;
 	}
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) ProcessLists::GetActorsFilter
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessLists__GetActorsFilter };
+		static constexpr auto VTABLE{ VTABLE::ProcessLists__GetActorsFilter };
+
+		// add
+		virtual ~GetActorsFilter();  // 00
+		virtual void Unk_01();       // 01
+	};
+	static_assert(sizeof(ProcessLists::GetActorsFilter) == 0x8);
 }

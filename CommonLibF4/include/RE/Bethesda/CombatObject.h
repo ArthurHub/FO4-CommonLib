@@ -1342,4 +1342,19 @@ namespace RE
 		std::uint8_t unk10[0x10];  // 10
 	};
 	static_assert(sizeof(CombatTargetLocationSearchResult) == 0x20);
+
+	/**
+	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) DiveBombPathController :
+		public CombatPathController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DiveBombPathController };
+		static constexpr auto VTABLE{ VTABLE::DiveBombPathController };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(DiveBombPathController) == 0x20);
 }

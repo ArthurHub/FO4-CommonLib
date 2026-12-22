@@ -4553,4 +4553,19 @@ namespace RE
 		virtual void Unk_00();  // 00
 	};
 	static_assert(sizeof(ContainerMenuBase::IValidFunc) == 0x8);
+
+	/**
+	 * A REFREventCallbacks::IEventCallback of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TerminalRunResultsCallback :
+		public REFREventCallbacks::IEventCallback  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TerminalRunResultsCallback };
+		static constexpr auto VTABLE{ VTABLE::TerminalRunResultsCallback };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(TerminalRunResultsCallback) == 0x20);
 }

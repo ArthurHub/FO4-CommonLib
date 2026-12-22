@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSInputEventSingleUser.h"
 #include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/DetectionListener.h"
 #include "RE/Bethesda/ReferenceEffectController.h"
 #include "RE/Bethesda/TESForms.h"
 
@@ -439,6 +440,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::DisguiseEffect };
 		static constexpr auto VTABLE{ VTABLE::DisguiseEffect };
+		class DetectionChecker;
 
 		// members
 		std::uint32_t unk98;  // 98
@@ -610,4 +612,19 @@ namespace RE
 		virtual void Unk_01();               // 01
 	};
 	static_assert(sizeof(ActiveEffect::ForEachHitEffectVisitor) == 0x8);
+
+	/**
+	 * A DetectionCollector of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) DisguiseEffect::DetectionChecker :
+		public DetectionCollector  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DisguiseEffect__DetectionChecker };
+		static constexpr auto VTABLE{ VTABLE::DisguiseEffect__DetectionChecker };
+
+		// members
+		std::uint8_t unk30[0x10];  // 30
+	};
+	static_assert(sizeof(DisguiseEffect::DetectionChecker) == 0x40);
 }

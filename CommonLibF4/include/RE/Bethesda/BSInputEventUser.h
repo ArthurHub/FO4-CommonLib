@@ -102,4 +102,31 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::QuickSaveLoadHandler };
 	};
 	static_assert(sizeof(QuickSaveLoadHandler) == 0x10);
+
+	/**
+	 * A BSInputEventUser of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) CameraZoomHandler :
+		public BSInputEventUser  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CameraZoomHandler };
+		static constexpr auto VTABLE{ VTABLE::CameraZoomHandler };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(CameraZoomHandler) == 0x20);
+
+	/**
+	 * A BSInputEventUser of the engine's. It adds no fields to BSInputEventUser.
+	 */
+	struct __declspec(novtable) ClickHandler :
+		public BSInputEventUser  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ClickHandler };
+		static constexpr auto VTABLE{ VTABLE::ClickHandler };
+	};
+	static_assert(sizeof(ClickHandler) == 0x10);
 }

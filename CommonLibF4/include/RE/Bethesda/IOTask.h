@@ -182,4 +182,49 @@ namespace RE
 		std::uint8_t unk40[0x30];  // 40
 	};
 	static_assert(sizeof(CellLoaderTask) == 0x70);
+
+	/**
+	 * A QueuedFile of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSFaceGenPendingHeadData :
+		public QueuedFile  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSFaceGenPendingHeadData };
+		static constexpr auto VTABLE{ VTABLE::BSFaceGenPendingHeadData };
+
+		// members
+		std::uint8_t unk60[0x28];  // 60
+	};
+	static_assert(sizeof(BSFaceGenPendingHeadData) == 0x88);
+
+	/**
+	 * A BSFaceGenPendingHeadData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) QueuedHead :
+		public BSFaceGenPendingHeadData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedHead };
+		static constexpr auto VTABLE{ VTABLE::QueuedHead };
+
+		// members
+		std::uint8_t unk88[0x8];  // 88
+	};
+	static_assert(sizeof(QueuedHead) == 0x90);
+
+	/**
+	 * A IOTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) AttachDistant3DTask :
+		public IOTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AttachDistant3DTask };
+		static constexpr auto VTABLE{ VTABLE::AttachDistant3DTask };
+
+		// members
+		std::uint8_t unk40[0x10];  // 40
+	};
+	static_assert(sizeof(AttachDistant3DTask) == 0x50);
 }

@@ -9,6 +9,7 @@ namespace RE
 			struct PackedInstructionStream
 			{
 			public:
+				class InstructionFunctor;
 				PackedInstructionStream();
 				PackedInstructionStream(
 					void*         a_instructions,
@@ -27,4 +28,20 @@ namespace RE
 			static_assert(sizeof(PackedInstructionStream) == 0x10);
 		}
 	}
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) BSScript::ByteCode::PackedInstructionStream::InstructionFunctor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSScript__ByteCode__PackedInstructionStream__InstructionFunctor };
+		static constexpr auto VTABLE{ VTABLE::BSScript__ByteCode__PackedInstructionStream__InstructionFunctor };
+
+		// add
+		virtual ~InstructionFunctor();  // 00
+		virtual void Unk_01();          // 01
+		virtual void Unk_02();          // 02
+	};
+	static_assert(sizeof(BSScript::ByteCode::PackedInstructionStream::InstructionFunctor) == 0x8);
 }

@@ -2132,6 +2132,7 @@ namespace RE
 	class PackageList
 	{
 	public:
+		struct IPackageVisitor;
 		// members
 		BSSimpleList<TESPackage*> listPackages;
 	};
@@ -2837,4 +2838,18 @@ namespace RE
 		virtual void Unk_03();                     // 03
 	};
 	static_assert(sizeof(BSISoundOutputModel::BSIAttenuationCharacteristics) == 0x8);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) PackageList::IPackageVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PackageList__IPackageVisitor };
+		static constexpr auto VTABLE{ VTABLE::PackageList__IPackageVisitor };
+
+		// add
+		virtual void Unk_00();  // 00
+	};
+	static_assert(sizeof(PackageList::IPackageVisitor) == 0x8);
 }

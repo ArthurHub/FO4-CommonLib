@@ -76,4 +76,20 @@ namespace RE::BSResource
 		ErrorCode     SetEndOfStream();                                                                                                                                                                // 141B8C9F0
 	};
 	static_assert(sizeof(Stream) == 0x10);
+
+	/**
+	 * A BSResource::Stream of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MemoryFileStream :
+		public BSResource::Stream  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSResource__MemoryFileStream };
+		static constexpr auto VTABLE{ VTABLE::BSResource__MemoryFileStream };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	// 0x20 on 1.10.163, 0x20 on 1.10.984 and later: BSResource::Stream is larger there
+	static_assert(sizeof(MemoryFileStream) == 0x20);
 }

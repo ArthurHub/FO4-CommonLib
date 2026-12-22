@@ -555,4 +555,22 @@ namespace RE
 		std::int8_t                    favoriteIndex;     // 2B
 	};
 	static_assert(sizeof(ApplyChangesFunctor) == 0x30);
+
+#ifdef ENABLE_FALLOUT_VR
+	namespace PowerArmorHelpers
+	{
+		/**
+		 * VR only: the stack functor that removes a stack's kLevelItem extra data, built on the stack by VR's power
+		 * armor code. Its VR vtable has no Address Library ID, so the class has no RTTI/VTABLE statics.
+		 */
+		class __declspec(novtable) RemoveLeveledExtraFunctor :
+			public BGSInventoryItem::StackDataWriteFunctor  // 00
+		{
+		public:
+			// override (StackDataWriteFunctor)
+			void WriteDataImpl(TESBoundObject& a_baseObj, BGSInventoryItem::Stack& a_stack) override;  // 00
+		};
+		static_assert(sizeof(RemoveLeveledExtraFunctor) == 0x10);
+	}
+#endif
 }

@@ -46,4 +46,34 @@ namespace RE
 			return func(a_data);
 		}
 	}
+
+	/**
+	 * A BSAnimationDBData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) AnimationStanceDataSingletonDBData :
+		public BSAnimationDBData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AnimationStanceDataSingletonDBData };
+		static constexpr auto VTABLE{ VTABLE::AnimationStanceDataSingletonDBData };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(AnimationStanceDataSingletonDBData) == 0x10);
+
+	/**
+	 * A BSAnimationDBData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) SubgraphAndOffsetDBData :
+		public BSAnimationDBData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SubgraphAndOffsetDBData };
+		static constexpr auto VTABLE{ VTABLE::SubgraphAndOffsetDBData };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(SubgraphAndOffsetDBData) == 0x10);
 }

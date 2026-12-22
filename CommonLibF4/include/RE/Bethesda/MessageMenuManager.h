@@ -385,4 +385,19 @@ namespace RE
 		};
 		static_assert(sizeof(ConfirmResetPointsCallback) == 0x18);
 	}
+
+	/**
+	 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) DefaultMessageBoxCallback :
+		public IMessageBoxCallback  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DefaultMessageBoxCallback };
+		static constexpr auto VTABLE{ VTABLE::DefaultMessageBoxCallback };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(DefaultMessageBoxCallback) == 0x18);
 }

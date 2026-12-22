@@ -38,4 +38,22 @@ namespace RE
 		std::uint8_t unk10[0x8];  // 10
 	};
 	static_assert(sizeof(CombatGroupDetectionListener) == 0x18);
+
+	/**
+	 * A DetectionListener of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) DetectionCollector :
+		public DetectionListener  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DetectionCollector };
+		static constexpr auto VTABLE{ VTABLE::DetectionCollector };
+
+		// add
+		virtual void Unk_05();  // 05
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(DetectionCollector) == 0x30);
 }

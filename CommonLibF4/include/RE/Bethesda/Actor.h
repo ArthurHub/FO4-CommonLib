@@ -15,6 +15,7 @@
 #include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/Detection.h"
 #include "RE/Bethesda/IMovementInterface.h"
+#include "RE/Bethesda/IOTask.h"
 #include "RE/Bethesda/TESBoundObjects.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/NetImmerse/NiFlags.h"
@@ -427,6 +428,7 @@ namespace RE
 	class __declspec(novtable) AimModel
 	{
 	public:
+		class Component;
 		BGSAimModel::Data               aimModelData;          // 00
 		BSSpring::SpringState<NiPoint2> recoilSpring;          // 40
 		BSSpring::SpringState<NiPoint2> recoilDiminishSpring;  // 54
@@ -797,6 +799,7 @@ namespace RE
 	class AIProcess
 	{
 	public:
+		class PendingActorHeadData;
 		enum class FADE_STATE : std::uint32_t
 		{
 			kNormal = 0,
@@ -3398,4 +3401,35 @@ namespace RE
 		virtual void Unk_01();                 // 01
 	};
 	static_assert(sizeof(MagicTarget::IPostCreationModification) == 0x8);
+
+	/**
+	 * A BSFaceGenPendingHeadData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) AIProcess::PendingActorHeadData :
+		public BSFaceGenPendingHeadData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AIProcess__PendingActorHeadData };
+		static constexpr auto VTABLE{ VTABLE::AIProcess__PendingActorHeadData };
+
+		// members
+		std::uint8_t unk88[0x8];  // 88
+	};
+	static_assert(sizeof(AIProcess::PendingActorHeadData) == 0x90);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) AimModel::Component
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AimModel__Component };
+		static constexpr auto VTABLE{ VTABLE::AimModel__Component };
+
+		// add
+		virtual ~Component();   // 00
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+	};
+	static_assert(sizeof(AimModel::Component) == 0x8);
 }

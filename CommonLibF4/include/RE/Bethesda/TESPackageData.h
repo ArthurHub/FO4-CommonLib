@@ -20,4 +20,94 @@ namespace RE
 		virtual void Unk_05();      // 05
 	};
 	static_assert(sizeof(TESPackageData) == 0x8);
+
+	/**
+	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESCustomPackageData :
+		public TESPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESCustomPackageData };
+		static constexpr auto VTABLE{ VTABLE::TESCustomPackageData };
+
+		// members
+		std::uint8_t unk08[0x38];  // 08
+	};
+	static_assert(sizeof(TESCustomPackageData) == 0x40);
+
+	/**
+	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESDialoguePackageData :
+		public TESPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESDialoguePackageData };
+		static constexpr auto VTABLE{ VTABLE::TESDialoguePackageData };
+
+		// members
+		std::uint8_t unk08[0x28];  // 08
+	};
+	static_assert(sizeof(TESDialoguePackageData) == 0x30);
+
+	/**
+	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESEscortPackageData :
+		public TESPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESEscortPackageData };
+		static constexpr auto VTABLE{ VTABLE::TESEscortPackageData };
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(TESEscortPackageData) == 0x18);
+
+	/**
+	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESFollowPackageData :
+		public TESPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESFollowPackageData };
+		static constexpr auto VTABLE{ VTABLE::TESFollowPackageData };
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(TESFollowPackageData) == 0x18);
+
+	/**
+	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESPatrolPackageData :
+		public TESPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESPatrolPackageData };
+		static constexpr auto VTABLE{ VTABLE::TESPatrolPackageData };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(TESPatrolPackageData) == 0x10);
+
+	/**
+	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESUseWeaponPackageData :
+		public TESPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESUseWeaponPackageData };
+		static constexpr auto VTABLE{ VTABLE::TESUseWeaponPackageData };
+
+		// members
+		std::uint8_t unk08[0x30];  // 08
+	};
+	static_assert(sizeof(TESUseWeaponPackageData) == 0x38);
 }

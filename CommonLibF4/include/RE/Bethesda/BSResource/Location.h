@@ -108,4 +108,19 @@ namespace RE::BSResource
 		std::uint8_t unk54[0x44];  // 54
 	};
 	static_assert(sizeof(CacheDrive::Impl) == 0x98);
+
+	/**
+	 * A BSResource::Location of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) LooseFileLocation :
+		public BSResource::Location  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSResource__LooseFileLocation };
+		static constexpr auto VTABLE{ VTABLE::BSResource__LooseFileLocation };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(LooseFileLocation) == 0x20);
 }

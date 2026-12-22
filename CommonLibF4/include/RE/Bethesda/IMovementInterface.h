@@ -285,6 +285,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::IMovementQueryPathFollowing };
 		static constexpr auto VTABLE{ VTABLE::IMovementQueryPathFollowing };
+		struct INodeVisitor;
 
 		// add
 		virtual void Unk_01();  // 01
@@ -666,4 +667,19 @@ namespace RE
 		virtual void Unk_01();  // 01
 	};
 	static_assert(sizeof(IMovementSetPathFollowing) == 0x8);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) IMovementQueryPathFollowing::INodeVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryPathFollowing__INodeVisitor };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryPathFollowing__INodeVisitor };
+
+		// add
+		virtual ~INodeVisitor();  // 00
+		virtual void Unk_01();    // 01
+	};
+	static_assert(sizeof(IMovementQueryPathFollowing::INodeVisitor) == 0x8);
 }

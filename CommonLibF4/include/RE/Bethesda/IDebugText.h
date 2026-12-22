@@ -30,4 +30,19 @@ namespace RE
 		virtual void Unk_0F();  // 0F
 	};
 	static_assert(sizeof(IDebugText) == 0x8);
+
+	/**
+	 * A IDebugText of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) DebugText :
+		public IDebugText  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DebugText };
+		static constexpr auto VTABLE{ VTABLE::DebugText };
+
+		// members
+		std::uint8_t unk08[0x58];  // 08
+	};
+	static_assert(sizeof(DebugText) == 0x60);
 }

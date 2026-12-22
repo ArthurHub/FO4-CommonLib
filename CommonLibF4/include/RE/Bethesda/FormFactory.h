@@ -20,6 +20,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::IFormFactory };
 		static constexpr auto VTABLE{ VTABLE::IFormFactory };
+		class IFactoryVisitor;
 
 		virtual ~IFormFactory();  // 00
 
@@ -120,4 +121,19 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(DefaultObjectFormFactory) == 0x08);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) IFormFactory::IFactoryVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IFormFactory__IFactoryVisitor };
+		static constexpr auto VTABLE{ VTABLE::IFormFactory__IFactoryVisitor };
+
+		// add
+		virtual ~IFactoryVisitor();  // 00
+		virtual void Unk_01();       // 01
+	};
+	static_assert(sizeof(IFormFactory::IFactoryVisitor) == 0x8);
 }
