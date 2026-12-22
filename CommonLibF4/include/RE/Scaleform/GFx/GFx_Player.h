@@ -16,6 +16,7 @@ namespace RE::Scaleform::GFx
 	class EventId;
 	class FunctionHandler;
 	class InteractiveObject;
+	class MemberValueSet;
 	class MemoryContext;
 	class Movie;
 	class MovieDef;
@@ -632,6 +633,70 @@ namespace RE::Scaleform::GFx
 				return func(this, a_data, a_info);
 			}
 
+			bool SetDisplayInfo(void* a_data, const DisplayInfo& a_info)
+			{
+				using func_t = decltype(&ObjectInterface::SetDisplayInfo);
+				static REL::Relocation<func_t> func{ REL::RelocationID(146578, 2286572) };  // VR: tested
+				return func(this, a_data, a_info);
+			}
+
+			bool SetArraySize(void* a_data, std::uint32_t a_size)
+			{
+				using func_t = decltype(&ObjectInterface::SetArraySize);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1479924, 2286563) };  // VR: tested
+				return func(this, a_data, a_size);
+			}
+
+			/**
+			 * Calls a_visitor for a_count elements of the array from a_idx on (a negative a_count: to the end).
+			 */
+			void VisitElements(void* a_data, ArrVisitor* a_visitor, std::uint32_t a_idx, std::int32_t a_count) const
+			{
+				using func_t = decltype(&ObjectInterface::VisitElements);
+				static REL::Relocation<func_t> func{ REL::RelocationID(851872, 2286785) };  // VR: tested
+				return func(this, a_data, a_visitor, a_idx, a_count);
+			}
+
+			/**
+			 * Removes the array's last element into a_val (when given); false, and a_val undefined, for an empty
+			 * array. The engine's PopBack exists only on 1.10.163 and VR, so this does its steps on every runtime.
+			 */
+			bool PopBack(void* a_data, Value* a_val)
+			{
+				const auto size = GetArraySize(a_data);
+				if (size == 0) {
+					if (a_val) {
+						*a_val = Value();
+					}
+					return false;
+				}
+				if (a_val) {
+					GetElement(a_data, size - 1, a_val);
+				}
+				return SetArraySize(a_data, size - 1);
+			}
+
+			/**
+			 * Attaches a new instance of the library symbol a_symbolName to the display object as a_instanceName at
+			 * a_depth, its members set from a_initArgs (may be null); a_movieClip gets the new clip.
+			 */
+			bool AttachMovie(void* a_data, Value* a_movieClip, const char* a_symbolName, const char* a_instanceName, std::int32_t a_depth, const MemberValueSet* a_initArgs)
+			{
+				using func_t = decltype(&ObjectInterface::AttachMovie);
+				static REL::Relocation<func_t> func{ REL::RelocationID(373078, 2285459) };  // VR: tested
+				return func(this, a_data, a_movieClip, a_symbolName, a_instanceName, a_depth, a_initArgs);
+			}
+
+			/**
+			 * Creates an empty movie clip in the display object as a_instanceName at a_depth; a_movieClip gets it.
+			 */
+			bool CreateEmptyMovieClip(void* a_data, Value* a_movieClip, const char* a_instanceName, std::int32_t a_depth)
+			{
+				using func_t = decltype(&ObjectInterface::CreateEmptyMovieClip);
+				static REL::Relocation<func_t> func{ REL::VariantID(1579893, 2285573, 0x2113F20) };  // VR: tested
+				return func(this, a_data, a_movieClip, a_instanceName, a_depth);
+			}
+
 			// members
 			MovieImpl* movieRoot;  // 08
 		};
@@ -1001,6 +1066,42 @@ namespace RE::Scaleform::GFx
 		{
 			assert(IsDisplayObject());
 			return _objectInterface->GetDisplayInfo(_value.data, a_info);
+		}
+
+		bool SetDisplayInfo(const DisplayInfo& a_info)
+		{
+			assert(IsDisplayObject());
+			return _objectInterface->SetDisplayInfo(_value.data, a_info);
+		}
+
+		bool SetArraySize(std::uint32_t a_size)
+		{
+			assert(IsArray());
+			return _objectInterface->SetArraySize(_value.data, a_size);
+		}
+
+		void VisitElements(ArrayVisitor* a_visitor, std::uint32_t a_idx = 0, std::int32_t a_count = -1) const
+		{
+			assert(IsArray());
+			return _objectInterface->VisitElements(_value.data, a_visitor, a_idx, a_count);
+		}
+
+		bool PopBack(Value* a_val = nullptr)
+		{
+			assert(IsArray());
+			return _objectInterface->PopBack(_value.data, a_val);
+		}
+
+		bool AttachMovie(Value* a_movieClip, const char* a_symbolName, const char* a_instanceName, std::int32_t a_depth = -1, const MemberValueSet* a_initArgs = nullptr)
+		{
+			assert(IsDisplayObject());
+			return _objectInterface->AttachMovie(_value.data, a_movieClip, a_symbolName, a_instanceName, a_depth, a_initArgs);
+		}
+
+		bool CreateEmptyMovieClip(Value* a_movieClip, const char* a_instanceName, std::int32_t a_depth = -1)
+		{
+			assert(IsDisplayObject());
+			return _objectInterface->CreateEmptyMovieClip(_value.data, a_movieClip, a_instanceName, a_depth);
 		}
 
 		[[nodiscard]] Movie* GetMovie() const

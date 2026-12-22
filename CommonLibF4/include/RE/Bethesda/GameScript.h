@@ -55,12 +55,15 @@ namespace RE
 
 	enum class ENUM_FORM_ID;
 
+	class Actor;
 	class BSLog;
 	class BSStorage;
 	class InputEnableLayerDestroyedEvent;
 	class TESForm;
 	class TESHitEvent;
 	class TESObjectREFR;
+	class TESTopic;
+	class TESTopicInfo;
 
 	struct BGSLocationLoadedEvent;
 	struct BGSOnPlayerCompanionDismiss;
@@ -146,6 +149,65 @@ namespace RE
 			using func_t = decltype(&LogFormError);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1081933, 2251028) };
 			return func(a_obj, a_error, a_vm, a_stackID, a_severity);
+		}
+
+		/**
+		 * Deletes a reference the way RemoveItem's worker drops the one it took: a reference that isn't persistent goes
+		 * to the deferred deleter by its handle, a persistent one stays. The engine's DeleteRefr exists only on
+		 * 1.10.163 and VR (1.10.984 and later inline it), so this does its two steps on every runtime.
+		 */
+		inline void DeleteRefr(TESObjectREFR* a_ref)
+		{
+			if (!a_ref) {
+				return;
+			}
+
+			using persists_t = bool(TESObjectREFR*);                                                    // TESObjectREFR::GetRefPersists
+			static REL::Relocation<persists_t*> getRefPersists{ REL::RelocationID(1239795, 2200812) };  // VR: tested
+			if (getRefPersists(a_ref)) {
+				return;
+			}
+
+			using handle_t = ObjectRefHandle*(TESObjectREFR*, ObjectRefHandle*);  // TESObjectREFR::GetHandle
+			static REL::Relocation<handle_t*> getHandle{ REL::RelocationID(1573130, 2201196) };  // VR: tested
+			using add_t = void(ObjectRefHandle&);                                       // DeferredDeleter::Add
+			static REL::Relocation<add_t*> add{ REL::RelocationID(1008116, 2228656) };  // VR: tested
+			ObjectRefHandle                handle;
+			add(*getHandle(a_ref, std::addressof(handle)));
+		}
+
+		/**
+		 * ObjectReference.GetItemCount's worker: the count of a_item in a_ref's inventory (of the components when
+		 * a_countComponents is set, GetComponentCount's way). A reference without a container logs a Papyrus error on
+		 * the stack and gives 0.
+		 */
+		inline std::uint32_t GetItemCount(TESObjectREFR* a_ref, TESForm* a_item, bool a_countComponents, BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID)
+		{
+			using func_t = decltype(&GetItemCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1578713, 2254017) };  // VR: tested
+			return func(a_ref, a_item, a_countComponents, a_vm, a_stackID);
+		}
+
+		/**
+		 * ObjectReference.Say / SayCustom's worker: a_speaker says a_topicInfo of a_topic (as a_speakAs when set),
+		 * to a_target, in the player's head when a_speakInPlayersHead is set.
+		 */
+		inline void SayTopic(TESObjectREFR* a_speaker, TESTopic* a_topic, TESTopicInfo* a_topicInfo, Actor* a_speakAs, TESObjectREFR* a_target, bool a_speakInPlayersHead)
+		{
+			using func_t = decltype(&SayTopic);
+			static REL::Relocation<func_t> func{ REL::RelocationID(500225, 2254291) };  // VR: checked
+			return func(a_speaker, a_topic, a_topicInfo, a_speakAs, a_target, a_speakInPlayersHead);
+		}
+
+		/**
+		 * Actor.HasDetectionLOS's worker: whether a_actor has line of sight to a_target. For the player it asks
+		 * PlayerCharacter::HasLOSToTarget, for another actor Actor::RequestLOS; a_pickPerformed says whether a check ran.
+		 */
+		inline bool DetectionLOSToTarget(Actor* a_actor, TESObjectREFR* a_target, bool& a_pickPerformed)
+		{
+			using func_t = decltype(&DetectionLOSToTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1239758, 2251038) };  // VR: tested
+			return func(a_actor, a_target, a_pickPerformed);
 		}
 
 		// What ObjectReference.GetWorkshopResourceObjects walks the workshop's linked references with: collects the ones with the
