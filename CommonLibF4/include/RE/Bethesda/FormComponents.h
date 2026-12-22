@@ -2132,6 +2132,47 @@ namespace RE
 	class PackageList
 	{
 	public:
+		/**
+		 * Appends a_package at the end of the list; nothing for null.
+		 */
+		void AddPackage(TESPackage* a_package)
+		{
+			using func_t = decltype(&PackageList::AddPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(196336, 2211899) };  // VR: tested
+			return func(this, a_package);
+		}
+
+		/**
+		 * Empties the list, then adds a_source's packages in their order.
+		 */
+		void Copy(const PackageList* a_source)
+		{
+			using func_t = decltype(&PackageList::Copy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1322623, 2211905) };  // VR: tested
+			return func(this, a_source);
+		}
+
+		/**
+		 * Moves a_package one place: toward the end with a_down, else toward the front. False when the list doesn't
+		 * hold it.
+		 */
+		bool MovePackage(TESPackage* a_package, bool a_down)
+		{
+			using func_t = decltype(&PackageList::MovePackage);
+			static REL::Relocation<func_t> func{ REL::VariantID(714780, 2211900, 0x713710) };  // VR: tested
+			return func(this, a_package, a_down);
+		}
+
+		/**
+		 * Removes the first entry that is a_package.
+		 */
+		void RemovePackage(TESPackage* a_package)
+		{
+			using func_t = decltype(&PackageList::RemovePackage);
+			static REL::Relocation<func_t> func{ REL::VariantID(925198, 2211902, 0x713B60) };  // VR: tested
+			return func(this, a_package);
+		}
+
 		struct IPackageVisitor;
 		// members
 		BSSimpleList<TESPackage*> listPackages;

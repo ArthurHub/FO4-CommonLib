@@ -80,6 +80,16 @@ namespace RE
 		// FO4VR only. ActorState returns its extra movement bit (ActorState::vrMoveModeFlag).
 		virtual bool DoGetVRMoveModeFlag() const = 0;  // VR 21
 #endif
+
+		/**
+		 * Whether a movement is asked for: DoGetMovementSpeed() is 5 or more.
+		 */
+		[[nodiscard]] bool RequestedMoving() const
+		{
+			using func_t = decltype(&IMovementState::RequestedMoving);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1147436, 2301279) };  // VR: tested
+			return func(this);
+		}
 	};
 	static_assert(sizeof(IMovementState) == 0x8);
 

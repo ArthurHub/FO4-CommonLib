@@ -19,6 +19,7 @@ namespace RE
 	class BGSScene;
 	class BGSSaveFormBuffer;
 	class hknpBSWorld;
+	struct hknpBody;
 	class hknpShape;
 	class NiAVObject;
 	class NiNode;
@@ -438,6 +439,144 @@ namespace RE
 		{
 			using func_t = decltype(&PlayerCamera::StopAutoVanityMode);
 			static REL::Relocation<func_t> func{ REL::RelocationID(760254, 2248418) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the player can activate things from the current camera state: first person (and, on VR, the VR
+		 * state), third person while not mounted, and the mount's camera.
+		 */
+		[[nodiscard]] bool CanActivateObjects() const
+		{
+			using func_t = decltype(&PlayerCamera::CanActivateObjects);
+			static REL::Relocation<func_t> func{ REL::VariantID(1180376, 2248404, 0x12CEB30) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the player character may turn with the camera in the current camera state.
+		 */
+		[[nodiscard]] bool AllowCharacterRotation()
+		{
+			using func_t = decltype(&PlayerCamera::AllowCharacterRotation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(535441, 2248414) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The first person FOV with the FOV adjustment added while adjustFOV is set:
+		 * firstPersonFOV + fovAnimatorAdjust + fovAdjustCurrent.
+		 */
+		[[nodiscard]] float GetAdjusted1stPersonFOV() const
+		{
+			using func_t = decltype(&PlayerCamera::GetAdjusted1stPersonFOV);
+			static REL::Relocation<func_t> func{ REL::RelocationID(50495, 2248399) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The third person camera's eye height: its camera node's local z times the player's scale
+		 * (TESObjectREFR::GetScale), or 120 without the node.
+		 */
+		[[nodiscard]] float Get3rdPersonCameraEyeHeight() const
+		{
+			using func_t = decltype(&PlayerCamera::Get3rdPersonCameraEyeHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(749356, 2248337) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The camera's physics body in physicsWorld (cameraBodyID's), read under the world's lock; null without one.
+		 */
+		[[nodiscard]] hknpBody* GetBody() const
+		{
+			using func_t = decltype(&PlayerCamera::GetBody);
+			static REL::Relocation<func_t> func{ REL::VariantID(412716, 2248394, 0x12CE210) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Passes a_drawn to the third person camera state's ProcessWeaponDrawnChange, or to the mount's camera
+		 * state's while the player rides.
+		 */
+		void ProcessWeaponDrawnChange(bool a_drawn)
+		{
+			using func_t = decltype(&PlayerCamera::ProcessWeaponDrawnChange);
+			static REL::Relocation<func_t> func{ REL::VariantID(368524, 2248406, 0x12CECF0) };  // VR: tested
+			return func(this, a_drawn);
+		}
+
+		/**
+		 * When savedCollidedActor resolves: fades that actor back in (Actor::FadeIn) if savedFadeOutCloseActors is
+		 * set, clears the handle and sets curPlayerVisible to 1.
+		 */
+		void RestoreCollidedActorFade()
+		{
+			using func_t = decltype(&PlayerCamera::RestoreCollidedActorFade);
+			static REL::Relocation<func_t> func{ REL::RelocationID(527688, 2248410) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Makes the first person state current (SetState) when the player is the camera target (a mount as target goes
+		 * back to the player), the state isn't current, the POV may change and the dialogue camera doesn't keep it.
+		 */
+		void Set1stPerson()
+		{
+			using func_t = decltype(&PlayerCamera::Set1stPerson);
+			static REL::Relocation<func_t> func{ REL::VariantID(469078, 2248339, 0x12CC060) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets the first person state's pitch override flag (FirstPersonState +0x81).
+		 */
+		void Set1stPersonCameraPitchOverride(bool a_override)
+		{
+			using func_t = decltype(&PlayerCamera::Set1stPersonCameraPitchOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(447852, 2248408) };  // VR: tested
+			return func(this, a_override);
+		}
+
+		/**
+		 * Sets zeroOutPitch; setting it also restarts the pitch's return to zero from the camera target's looking
+		 * angle (timeInPitchZero 0, originalPitchToZero).
+		 */
+		void SetZeroOutPitch(bool a_zeroOut)
+		{
+			using func_t = decltype(&PlayerCamera::SetZeroOutPitch);
+			static REL::Relocation<func_t> func{ REL::VariantID(1325381, 2248409, 0x12CEDC0) };  // VR: tested
+			return func(this, a_zeroOut);
+		}
+
+		/**
+		 * Pushes the auto vanity state (PushState) unless it is current or the POV can't change.
+		 */
+		void StartAutoVanityMode()
+		{
+			using func_t = decltype(&PlayerCamera::StartAutoVanityMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(853233, 2248417) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Starts the dialogue camera while the player is the camera target: VR pushes the dialogue state, the flat
+		 * games set it. a_arg goes negated to the dialogue camera; its meaning isn't known.
+		 */
+		void StartDialogueMode(bool a_arg)
+		{
+			using func_t = decltype(&PlayerCamera::StartDialogueMode);
+			static REL::Relocation<func_t> func{ REL::VariantID(424877, 2248366, 0x12CCAA0) };  // VR: checked
+			return func(this, a_arg);
+		}
+
+		/**
+		 * Sets heading from the camera target and the current state.
+		 */
+		void UpdateCameraHeading()
+		{
+			using func_t = decltype(&PlayerCamera::UpdateCameraHeading);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1360289, 2248338) };  // VR: tested
 			return func(this);
 		}
 

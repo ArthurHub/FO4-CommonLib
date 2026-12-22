@@ -533,6 +533,28 @@ namespace RE
 		void RegisterHandler(PlayerInputHandler* a_handler) { DoRegisterHandler(a_handler, false); }
 		void RegisterHandler(HeldStateHandler* a_handler) { DoRegisterHandler(a_handler, true); }
 
+		/**
+		 * attackHandler's rightAttackHeldSeconds: how long the right attack button has been held; -1 without the
+		 * handler.
+		 */
+		[[nodiscard]] float GetRightAttackHeldSeconds() const
+		{
+			using func_t = decltype(&PlayerControls::GetRightAttackHeldSeconds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(932637, 2234803) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * attackHandler's rightAttackLastHeldSeconds: how long the right attack button was held the last time; -1
+		 * without the handler.
+		 */
+		[[nodiscard]] float GetRightAttackLastHeldSeconds() const
+		{
+			using func_t = decltype(&PlayerControls::GetRightAttackLastHeldSeconds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(666947, 2234804) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		PlayerControlsData            data;                    // 044, VR 050
 		BSTArray<PlayerInputHandler*> handlers;                // 090, VR 150
