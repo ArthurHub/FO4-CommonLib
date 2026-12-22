@@ -2843,4 +2843,1833 @@ namespace RE
 			return func.get();
 		}
 	}
+
+	/**
+	 * The `kAcousticParent` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraAcousticParent :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraAcousticParent };
+		static constexpr auto VTABLE{ VTABLE::ExtraAcousticParent };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAcousticParent };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraAcousticParent) == 0x20);
+
+	/**
+	 * The `kActivateLoopSound` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraActivateLoopSound :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraActivateLoopSound };
+		static constexpr auto VTABLE{ VTABLE::ExtraActivateLoopSound };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActivateLoopSound };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraActivateLoopSound) == 0x20);
+
+	/**
+	 * The `kActivateRef` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraActivateRef :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraActivateRef };
+		static constexpr auto VTABLE{ VTABLE::ExtraActivateRef };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActivateRef };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraActivateRef) == 0x30);
+
+	/**
+	 * The `kActivateRefChildren` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraActivateRefChildren :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraActivateRefChildren };
+		static constexpr auto VTABLE{ VTABLE::ExtraActivateRefChildren };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActivateRefChildren };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraActivateRefChildren) == 0x30);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraActivateText :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraActivateText };
+		static constexpr auto VTABLE{ VTABLE::ExtraActivateText };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraActivateText) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraActorCause :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraActorCause };
+		static constexpr auto VTABLE{ VTABLE::ExtraActorCause };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraActorCause) == 0x20);
+
+	/**
+	 * The `kActorValueStorage` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraActorValueStorage :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraActorValueStorage };
+		static constexpr auto VTABLE{ VTABLE::ExtraActorValueStorage };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActorValueStorage };
+
+		// members
+		std::uint8_t unk18[0x38];  // 18
+	};
+	static_assert(sizeof(ExtraActorValueStorage) == 0x50);
+
+	/**
+	 * The `kAlphaCutoff` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraAlphaCutoff :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraAlphaCutoff };
+		static constexpr auto VTABLE{ VTABLE::ExtraAlphaCutoff };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAlphaCutoff };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraAlphaCutoff) == 0x20);
+
+	/**
+	 * The `kHavokAnim` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraAnimGraphManager :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraAnimGraphManager };
+		static constexpr auto VTABLE{ VTABLE::ExtraAnimGraphManager };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kHavokAnim };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraAnimGraphManager) == 0x28);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraAnimSounds :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraAnimSounds };
+		static constexpr auto VTABLE{ VTABLE::ExtraAnimSounds };
+
+		// members
+		std::uint8_t unk18[0x30];  // 18
+	};
+	static_assert(sizeof(ExtraAnimSounds) == 0x48);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraAttachedArrows3D :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraAttachedArrows3D };
+		static constexpr auto VTABLE{ VTABLE::ExtraAttachedArrows3D };
+
+		// members
+		std::uint8_t unk18[0x20];  // 18
+	};
+	static_assert(sizeof(ExtraAttachedArrows3D) == 0x38);
+
+	/**
+	 * The `kBiped` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraBiped :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraBiped };
+		static constexpr auto VTABLE{ VTABLE::ExtraBiped };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kBiped };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraBiped) == 0x20);
+
+	/**
+	 * The `kActorBoneScaleMap` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraBoneScaleMap :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraBoneScaleMap };
+		static constexpr auto VTABLE{ VTABLE::ExtraBoneScaleMap };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActorBoneScaleMap };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraBoneScaleMap) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCachedScale :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCachedScale };
+		static constexpr auto VTABLE{ VTABLE::ExtraCachedScale };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraCachedScale) == 0x20);
+
+	/**
+	 * The `kTalkToPlayer` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCanTalkToPlayer :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCanTalkToPlayer };
+		static constexpr auto VTABLE{ VTABLE::ExtraCanTalkToPlayer };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kTalkToPlayer };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraCanTalkToPlayer) == 0x20);
+
+	/**
+	 * The `kCannotWear` extra data. It adds no fields to BSExtraData.
+	 */
+	class __declspec(novtable) ExtraCannotWear :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCannotWear };
+		static constexpr auto VTABLE{ VTABLE::ExtraCannotWear };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCannotWear };
+	};
+	static_assert(sizeof(ExtraCannotWear) == 0x18);
+
+	/**
+	 * The `kCell3D` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCell3D :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCell3D };
+		static constexpr auto VTABLE{ VTABLE::ExtraCell3D };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCell3D };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraCell3D) == 0x20);
+
+	/**
+	 * The `kCellAcousticSpace` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCellAcousticSpace :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCellAcousticSpace };
+		static constexpr auto VTABLE{ VTABLE::ExtraCellAcousticSpace };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellAcousticSpace };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraCellAcousticSpace) == 0x20);
+
+	/**
+	 * The `kGodRays` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCellGodRays :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCellGodRays };
+		static constexpr auto VTABLE{ VTABLE::ExtraCellGodRays };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kGodRays };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraCellGodRays) == 0x20);
+
+	/**
+	 * The `kCellGrassData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCellGrassData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCellGrassData };
+		static constexpr auto VTABLE{ VTABLE::ExtraCellGrassData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellGrassData };
+
+		// members
+		std::uint8_t unk18[0x20];  // 18
+	};
+	static_assert(sizeof(ExtraCellGrassData) == 0x38);
+
+	/**
+	 * The `kImageSpace` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCellImageSpace :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCellImageSpace };
+		static constexpr auto VTABLE{ VTABLE::ExtraCellImageSpace };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kImageSpace };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraCellImageSpace) == 0x20);
+
+	/**
+	 * The `kCellMusicType` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCellMusicType :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCellMusicType };
+		static constexpr auto VTABLE{ VTABLE::ExtraCellMusicType };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellMusicType };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraCellMusicType) == 0x20);
+
+	/**
+	 * The `kCollisionData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCollisionData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCollisionData };
+		static constexpr auto VTABLE{ VTABLE::ExtraCollisionData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCollisionData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraCollisionData) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCombatStyle :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCombatStyle };
+		static constexpr auto VTABLE{ VTABLE::ExtraCombatStyle };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraCombatStyle) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCombinedRefs :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCombinedRefs };
+		static constexpr auto VTABLE{ VTABLE::ExtraCombinedRefs };
+
+		// members
+		std::uint8_t unk18[0x78];  // 18
+	};
+	static_assert(sizeof(ExtraCombinedRefs) == 0x90);
+
+	/**
+	 * The `kCreatureMovementSound` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCreatureMovementSound :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCreatureMovementSound };
+		static constexpr auto VTABLE{ VTABLE::ExtraCreatureMovementSound };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCreatureMovementSound };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraCreatureMovementSound) == 0x20);
+
+	/**
+	 * The `kCulledBone` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCulledBone :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCulledBone };
+		static constexpr auto VTABLE{ VTABLE::ExtraCulledBone };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCulledBone };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraCulledBone) == 0x30);
+
+	/**
+	 * The `kDirectAtTarget` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraDirectAtTarget :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraDirectAtTarget };
+		static constexpr auto VTABLE{ VTABLE::ExtraDirectAtTarget };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kDirectAtTarget };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraDirectAtTarget) == 0x20);
+
+	/**
+	 * The `kDismemberedLimbs` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraDismemberedLimbs :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraDismemberedLimbs };
+		static constexpr auto VTABLE{ VTABLE::ExtraDismemberedLimbs };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kDismemberedLimbs };
+
+		// members
+		std::uint8_t unk18[0x30];  // 18
+	};
+	static_assert(sizeof(ExtraDismemberedLimbs) == 0x48);
+
+	/**
+	 * The `kDistantData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraDistantData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraDistantData };
+		static constexpr auto VTABLE{ VTABLE::ExtraDistantData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kDistantData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraDistantData) == 0x28);
+
+	/**
+	 * The `kEmittanceSource` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraEmittanceSource :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraEmittanceSource };
+		static constexpr auto VTABLE{ VTABLE::ExtraEmittanceSource };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEmittanceSource };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraEmittanceSource) == 0x20);
+
+	/**
+	 * The `kEnableStateChildren` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraEnableStateChildren :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraEnableStateChildren };
+		static constexpr auto VTABLE{ VTABLE::ExtraEnableStateChildren };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEnableStateChildren };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraEnableStateChildren) == 0x28);
+
+	/**
+	 * The `kEnableStateParent` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraEnableStateParent :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraEnableStateParent };
+		static constexpr auto VTABLE{ VTABLE::ExtraEnableStateParent };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEnableStateParent };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraEnableStateParent) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraEnchantment :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraEnchantment };
+		static constexpr auto VTABLE{ VTABLE::ExtraEnchantment };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraEnchantment) == 0x28);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraEssentialProtected :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraEssentialProtected };
+		static constexpr auto VTABLE{ VTABLE::ExtraEssentialProtected };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraEssentialProtected) == 0x20);
+
+	/**
+	 * The `kActorFXPickNodes` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraFXPickNodes :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraFXPickNodes };
+		static constexpr auto VTABLE{ VTABLE::ExtraFXPickNodes };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActorFXPickNodes };
+
+		// members
+		std::uint8_t unk18[0x60];  // 18
+	};
+	static_assert(sizeof(ExtraFXPickNodes) == 0x78);
+
+	/**
+	 * The `kFavorCost` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraFavorCost :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraFavorCost };
+		static constexpr auto VTABLE{ VTABLE::ExtraFavorCost };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFavorCost };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraFavorCost) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraFlags :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraFlags };
+		static constexpr auto VTABLE{ VTABLE::ExtraFlags };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraFlags) == 0x20);
+
+	/**
+	 * The `kFollowerSwimBreadcrumbs` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraFollowerSwimBreadcrumbs :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraFollowerSwimBreadcrumbs };
+		static constexpr auto VTABLE{ VTABLE::ExtraFollowerSwimBreadcrumbs };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFollowerSwimBreadcrumbs };
+
+		// members
+		std::uint8_t unk18[0x28];  // 18
+	};
+	static_assert(sizeof(ExtraFollowerSwimBreadcrumbs) == 0x40);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraForcedLandingMarker :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraForcedLandingMarker };
+		static constexpr auto VTABLE{ VTABLE::ExtraForcedLandingMarker };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraForcedLandingMarker) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraForcedTarget :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraForcedTarget };
+		static constexpr auto VTABLE{ VTABLE::ExtraForcedTarget };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraForcedTarget) == 0x20);
+
+	/**
+	 * The `kFriendHits` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraFriendHits :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraFriendHits };
+		static constexpr auto VTABLE{ VTABLE::ExtraFriendHits };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFriendHits };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraFriendHits) == 0x30);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraFromAlias :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraFromAlias };
+		static constexpr auto VTABLE{ VTABLE::ExtraFromAlias };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraFromAlias) == 0x28);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraGlobal :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraGlobal };
+		static constexpr auto VTABLE{ VTABLE::ExtraGlobal };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraGlobal) == 0x20);
+
+	/**
+	 * The `kGroupConstraint` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraGroupConstraint :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraGroupConstraint };
+		static constexpr auto VTABLE{ VTABLE::ExtraGroupConstraint };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kGroupConstraint };
+
+		// members
+		std::uint8_t unk18[0x38];  // 18
+	};
+	static_assert(sizeof(ExtraGroupConstraint) == 0x50);
+
+	/**
+	 * The `kGuardedRefData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraGuardedRefData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraGuardedRefData };
+		static constexpr auto VTABLE{ VTABLE::ExtraGuardedRefData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kGuardedRefData };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraGuardedRefData) == 0x30);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraHasNoRumors :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraHasNoRumors };
+		static constexpr auto VTABLE{ VTABLE::ExtraHasNoRumors };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraHasNoRumors) == 0x20);
+
+	/**
+	 * The `kHeadTrackingWeight` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraHeadTrackingWeight :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraHeadTrackingWeight };
+		static constexpr auto VTABLE{ VTABLE::ExtraHeadTrackingWeight };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kHeadTrackingWeight };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraHeadTrackingWeight) == 0x20);
+
+	/**
+	 * The `kHorse` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraHorse :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraHorse };
+		static constexpr auto VTABLE{ VTABLE::ExtraHorse };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kHorse };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraHorse) == 0x20);
+
+	/**
+	 * The `kIgnoredAttractKeywords` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraIgnoredAttractKeywords :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraIgnoredAttractKeywords };
+		static constexpr auto VTABLE{ VTABLE::ExtraIgnoredAttractKeywords };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kIgnoredAttractKeywords };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraIgnoredAttractKeywords) == 0x30);
+
+	/**
+	 * The `kIgnoredBySandbox` extra data. It adds no fields to BSExtraData.
+	 */
+	class __declspec(novtable) ExtraIgnoredBySandbox :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraIgnoredBySandbox };
+		static constexpr auto VTABLE{ VTABLE::ExtraIgnoredBySandbox };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kIgnoredBySandbox };
+	};
+	static_assert(sizeof(ExtraIgnoredBySandbox) == 0x18);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraInitActions :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraInitActions };
+		static constexpr auto VTABLE{ VTABLE::ExtraInitActions };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraInitActions) == 0x20);
+
+	/**
+	 * The `kInputEnableLayer` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraInputEnableLayer :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraInputEnableLayer };
+		static constexpr auto VTABLE{ VTABLE::ExtraInputEnableLayer };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kInputEnableLayer };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraInputEnableLayer) == 0x20);
+
+	/**
+	 * The `kActorInteraction` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraInteraction :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraInteraction };
+		static constexpr auto VTABLE{ VTABLE::ExtraInteraction };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActorInteraction };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraInteraction) == 0x30);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraInteriorLODWorldspace :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraInteriorLODWorldspace };
+		static constexpr auto VTABLE{ VTABLE::ExtraInteriorLODWorldspace };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraInteriorLODWorldspace) == 0x30);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraInvestedGold :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraInvestedGold };
+		static constexpr auto VTABLE{ VTABLE::ExtraInvestedGold };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraInvestedGold) == 0x20);
+
+	/**
+	 * The `kLargeRefOwnerCells` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraLargeRefOwnerCells :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraLargeRefOwnerCells };
+		static constexpr auto VTABLE{ VTABLE::ExtraLargeRefOwnerCells };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLargeRefOwnerCells };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraLargeRefOwnerCells) == 0x30);
+
+	/**
+	 * The `kLastFinishedSequence` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraLastFinishedSequence :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraLastFinishedSequence };
+		static constexpr auto VTABLE{ VTABLE::ExtraLastFinishedSequence };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLastFinishedSequence };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraLastFinishedSequence) == 0x20);
+
+	/**
+	 * The `kLeveledItemBase` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraLeveledItemBase :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraLeveledItemBase };
+		static constexpr auto VTABLE{ VTABLE::ExtraLeveledItemBase };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLeveledItemBase };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraLeveledItemBase) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraLitWaterRefs :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraLitWaterRefs };
+		static constexpr auto VTABLE{ VTABLE::ExtraLitWaterRefs };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraLitWaterRefs) == 0x28);
+
+	/**
+	 * The `kLocationRefType` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraLocationRefType :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraLocationRefType };
+		static constexpr auto VTABLE{ VTABLE::ExtraLocationRefType };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLocationRefType };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraLocationRefType) == 0x30);
+
+	/**
+	 * The `kLockList` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraLockList :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraLockList };
+		static constexpr auto VTABLE{ VTABLE::ExtraLockList };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLockList };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraLockList) == 0x20);
+
+	/**
+	 * The `kMissingRefIDs` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraMissingRefIDs :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraMissingRefIDs };
+		static constexpr auto VTABLE{ VTABLE::ExtraMissingRefIDs };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kMissingRefIDs };
+
+		// members
+		std::uint8_t unk18[0x20];  // 18
+	};
+	static_assert(sizeof(ExtraMissingRefIDs) == 0x38);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraModelSwap :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraModelSwap };
+		static constexpr auto VTABLE{ VTABLE::ExtraModelSwap };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraModelSwap) == 0x28);
+
+	/**
+	 * The `kMultibound` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraMultiBound :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraMultiBound };
+		static constexpr auto VTABLE{ VTABLE::ExtraMultiBound };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kMultibound };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraMultiBound) == 0x20);
+
+	/**
+	 * The `kMultiboundData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraMultiBoundData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraMultiBoundData };
+		static constexpr auto VTABLE{ VTABLE::ExtraMultiBoundData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kMultiboundData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraMultiBoundData) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraNavMeshPortal :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraNavMeshPortal };
+		static constexpr auto VTABLE{ VTABLE::ExtraNavMeshPortal };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraNavMeshPortal) == 0x28);
+
+	/**
+	 * The `kNorthRotation` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraNorthRotation :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraNorthRotation };
+		static constexpr auto VTABLE{ VTABLE::ExtraNorthRotation };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kNorthRotation };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraNorthRotation) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraObjectBreakable :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraObjectBreakable };
+		static constexpr auto VTABLE{ VTABLE::ExtraObjectBreakable };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraObjectBreakable) == 0x30);
+
+	/**
+	 * The `kSavedDynamicIdles` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraObjectSavedDynamicIdles :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraObjectSavedDynamicIdles };
+		static constexpr auto VTABLE{ VTABLE::ExtraObjectSavedDynamicIdles };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSavedDynamicIdles };
+
+		// members
+		std::uint8_t unk18[0x20];  // 18
+	};
+	static_assert(sizeof(ExtraObjectSavedDynamicIdles) == 0x38);
+
+	/**
+	 * The `kSavedUnrecoverableSubgraphs` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraObjectSavedUnrecoverableSubgraphs :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraObjectSavedUnrecoverableSubgraphs };
+		static constexpr auto VTABLE{ VTABLE::ExtraObjectSavedUnrecoverableSubgraphs };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSavedUnrecoverableSubgraphs };
+
+		// members
+		std::uint8_t unk18[0x118];  // 18
+	};
+	static_assert(sizeof(ExtraObjectSavedUnrecoverableSubgraphs) == 0x130);
+
+	/**
+	 * The `kOcclusionPlaneRefData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraOcclusionPlaneRefData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraOcclusionPlaneRefData };
+		static constexpr auto VTABLE{ VTABLE::ExtraOcclusionPlaneRefData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kOcclusionPlaneRefData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraOcclusionPlaneRefData) == 0x20);
+
+	/**
+	 * The `kOcclusionShape` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraOcclusionShape :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraOcclusionShape };
+		static constexpr auto VTABLE{ VTABLE::ExtraOcclusionShape };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kOcclusionShape };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraOcclusionShape) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraOpenCloseActivateRef :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraOpenCloseActivateRef };
+		static constexpr auto VTABLE{ VTABLE::ExtraOpenCloseActivateRef };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraOpenCloseActivateRef) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraOriginalReference :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraOriginalReference };
+		static constexpr auto VTABLE{ VTABLE::ExtraOriginalReference };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraOriginalReference) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraPackageData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPackageData };
+		static constexpr auto VTABLE{ VTABLE::ExtraPackageData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraPackageData) == 0x20);
+
+	/**
+	 * The `kPackagesStartLoc` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraPackageStartLocation :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPackageStartLocation };
+		static constexpr auto VTABLE{ VTABLE::ExtraPackageStartLocation };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPackagesStartLoc };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraPackageStartLocation) == 0x30);
+
+	/**
+	 * The `kPatrolRefData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraPatrolRefData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPatrolRefData };
+		static constexpr auto VTABLE{ VTABLE::ExtraPatrolRefData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPatrolRefData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraPatrolRefData) == 0x20);
+
+	/**
+	 * The `kPatrolRefInUseData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraPatrolRefInUseData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPatrolRefInUseData };
+		static constexpr auto VTABLE{ VTABLE::ExtraPatrolRefInUseData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPatrolRefInUseData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraPatrolRefInUseData) == 0x20);
+
+	/**
+	 * The `kPortal` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraPortal :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPortal };
+		static constexpr auto VTABLE{ VTABLE::ExtraPortal };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPortal };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraPortal) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraPortalRefData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPortalRefData };
+		static constexpr auto VTABLE{ VTABLE::ExtraPortalRefData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraPortalRefData) == 0x20);
+
+	/**
+	 * The `kPowerArmorPreload` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraPowerArmorPreload :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPowerArmorPreload };
+		static constexpr auto VTABLE{ VTABLE::ExtraPowerArmorPreload };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPowerArmorPreload };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraPowerArmorPreload) == 0x28);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraPrimitive :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPrimitive };
+		static constexpr auto VTABLE{ VTABLE::ExtraPrimitive };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraPrimitive) == 0x20);
+
+	/**
+	 * The `kCellMidLowProcess` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraProcessMiddleLow :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraProcessMiddleLow };
+		static constexpr auto VTABLE{ VTABLE::ExtraProcessMiddleLow };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellMidLowProcess };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraProcessMiddleLow) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraProjectedDecalData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraProjectedDecalData };
+		static constexpr auto VTABLE{ VTABLE::ExtraProjectedDecalData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraProjectedDecalData) == 0x20);
+
+	/**
+	 * The `kPromotedRef` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraPromotedRef :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPromotedRef };
+		static constexpr auto VTABLE{ VTABLE::ExtraPromotedRef };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPromotedRef };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraPromotedRef) == 0x30);
+
+	/**
+	 * The `kRaceData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraRaceData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRaceData };
+		static constexpr auto VTABLE{ VTABLE::ExtraRaceData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRaceData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraRaceData) == 0x20);
+
+	/**
+	 * The `kTeleportMarker` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraRandomTeleportMarker :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRandomTeleportMarker };
+		static constexpr auto VTABLE{ VTABLE::ExtraRandomTeleportMarker };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kTeleportMarker };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraRandomTeleportMarker) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraRangedDistOverride :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRangedDistOverride };
+		static constexpr auto VTABLE{ VTABLE::ExtraRangedDistOverride };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraRangedDistOverride) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraRank :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRank };
+		static constexpr auto VTABLE{ VTABLE::ExtraRank };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraRank) == 0x20);
+
+	/**
+	 * The `kReflectedRefs` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraReflectedRefs :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraReflectedRefs };
+		static constexpr auto VTABLE{ VTABLE::ExtraReflectedRefs };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kReflectedRefs };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraReflectedRefs) == 0x30);
+
+	/**
+	 * The `kReflectorRefs` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraReflectorRefs :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraReflectorRefs };
+		static constexpr auto VTABLE{ VTABLE::ExtraReflectorRefs };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kReflectorRefs };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraReflectorRefs) == 0x30);
+
+	/**
+	 * The `kRefrPath` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraRefrPath :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRefrPath };
+		static constexpr auto VTABLE{ VTABLE::ExtraRefrPath };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRefrPath };
+
+		// members
+		std::uint8_t unk18[0x58];  // 18
+	};
+	static_assert(sizeof(ExtraRefrPath) == 0x70);
+
+	/**
+	 * The `kRefractionProperty` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraRefractionProperty :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRefractionProperty };
+		static constexpr auto VTABLE{ VTABLE::ExtraRefractionProperty };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRefractionProperty };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraRefractionProperty) == 0x20);
+
+	/**
+	 * The `kRegionList` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraRegionList :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRegionList };
+		static constexpr auto VTABLE{ VTABLE::ExtraRegionList };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRegionList };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraRegionList) == 0x20);
+
+	/**
+	 * The `kReservedMarkers` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraReservedMarkers :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraReservedMarkers };
+		static constexpr auto VTABLE{ VTABLE::ExtraReservedMarkers };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kReservedMarkers };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraReservedMarkers) == 0x30);
+
+	/**
+	 * The `kRoom` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraRoom :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRoom };
+		static constexpr auto VTABLE{ VTABLE::ExtraRoom };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRoom };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraRoom) == 0x20);
+
+	/**
+	 * The `kRunOncePackages` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraRunOncePacks :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRunOncePacks };
+		static constexpr auto VTABLE{ VTABLE::ExtraRunOncePacks };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRunOncePackages };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraRunOncePacks) == 0x20);
+
+	/**
+	 * The `kSavedAnimation` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraSavedAnimation :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraSavedAnimation };
+		static constexpr auto VTABLE{ VTABLE::ExtraSavedAnimation };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSavedAnimation };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraSavedAnimation) == 0x20);
+
+	/**
+	 * The `kSayToTopicInfo` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraSayToTopicInfo :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraSayToTopicInfo };
+		static constexpr auto VTABLE{ VTABLE::ExtraSayToTopicInfo };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSayToTopicInfo };
+
+		// members
+		std::uint8_t unk18[0x50];  // 18
+	};
+	static_assert(sizeof(ExtraSayToTopicInfo) == 0x68);
+
+	/**
+	 * The `kSayOnceADayTopicInfo` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraSayTopicInfoOnceADay :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraSayTopicInfoOnceADay };
+		static constexpr auto VTABLE{ VTABLE::ExtraSayTopicInfoOnceADay };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSayOnceADayTopicInfo };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraSayTopicInfoOnceADay) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraScale :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraScale };
+		static constexpr auto VTABLE{ VTABLE::ExtraScale };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraScale) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraSceneData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraSceneData };
+		static constexpr auto VTABLE{ VTABLE::ExtraSceneData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraSceneData) == 0x20);
+
+	/**
+	 * The `kScriptedAnimDependence` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraScriptedAnimDependence :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraScriptedAnimDependence };
+		static constexpr auto VTABLE{ VTABLE::ExtraScriptedAnimDependence };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kScriptedAnimDependence };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraScriptedAnimDependence) == 0x30);
+
+	/**
+	 * The `kSeed` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraSeed :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraSeed };
+		static constexpr auto VTABLE{ VTABLE::ExtraSeed };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSeed };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraSeed) == 0x20);
+
+	/**
+	 * The `kSeenData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraSeenData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraSeenData };
+		static constexpr auto VTABLE{ VTABLE::ExtraSeenData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSeenData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraSeenData) == 0x20);
+
+	/**
+	 * The `kShouldWear` extra data. It adds no fields to BSExtraData.
+	 */
+	class __declspec(novtable) ExtraShouldWear :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraShouldWear };
+		static constexpr auto VTABLE{ VTABLE::ExtraShouldWear };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kShouldWear };
+	};
+	static_assert(sizeof(ExtraShouldWear) == 0x18);
+
+	/**
+	 * The `kSoul` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraSoul :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraSoul };
+		static constexpr auto VTABLE{ VTABLE::ExtraSoul };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSoul };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraSoul) == 0x20);
+
+	/**
+	 * The `kSoundOutput` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraSoundOutputOverride :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraSoundOutputOverride };
+		static constexpr auto VTABLE{ VTABLE::ExtraSoundOutputOverride };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSoundOutput };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraSoundOutputOverride) == 0x20);
+
+	/**
+	 * The `kSpawnCount` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraSpawnContainer :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraSpawnContainer };
+		static constexpr auto VTABLE{ VTABLE::ExtraSpawnContainer };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSpawnCount };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraSpawnContainer) == 0x20);
+
+	/**
+	 * The `kTeleportName` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraTeleportName :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraTeleportName };
+		static constexpr auto VTABLE{ VTABLE::ExtraTeleportName };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kTeleportName };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraTeleportName) == 0x20);
+
+	/**
+	 * The `kCellTransCount` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraTransitionCellCount :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraTransitionCellCount };
+		static constexpr auto VTABLE{ VTABLE::ExtraTransitionCellCount };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellTransCount };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraTransitionCellCount) == 0x20);
+
+	/**
+	 * The `kUsedMarkers` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraUsedMarkers :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraUsedMarkers };
+		static constexpr auto VTABLE{ VTABLE::ExtraUsedMarkers };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kUsedMarkers };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraUsedMarkers) == 0x30);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraVoiceType :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraVoiceType };
+		static constexpr auto VTABLE{ VTABLE::ExtraVoiceType };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraVoiceType) == 0x20);
+
+	/**
+	 * The `kWaterCurrentZoneData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraWaterCurrentZoneData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraWaterCurrentZoneData };
+		static constexpr auto VTABLE{ VTABLE::ExtraWaterCurrentZoneData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kWaterCurrentZoneData };
+
+		// members
+		std::uint8_t unk18[0x58];  // 18
+	};
+	static_assert(sizeof(ExtraWaterCurrentZoneData) == 0x70);
+
+	/**
+	 * The `kWaterData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraWaterData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraWaterData };
+		static constexpr auto VTABLE{ VTABLE::ExtraWaterData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kWaterData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraWaterData) == 0x28);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraWaterLightRefs :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraWaterLightRefs };
+		static constexpr auto VTABLE{ VTABLE::ExtraWaterLightRefs };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraWaterLightRefs) == 0x28);
 }
