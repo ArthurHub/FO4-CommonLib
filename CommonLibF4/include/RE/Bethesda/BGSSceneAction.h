@@ -152,7 +152,7 @@ namespace RE
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::BGSSceneActionPlayerDialogue };
-		static constexpr auto VTABlE{ VTABLE::BGSSceneActionPlayerDialogue };
+		static constexpr auto VTABLE{ VTABLE::BGSSceneActionPlayerDialogue };  // RENAMED: was VTABlE
 
 		std::uint64_t                     dialogueTarget;                  // 90
 		TESTopic*                         pNPCResponseTopics[4];           // 98
@@ -197,7 +197,7 @@ namespace RE
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::BGSSceneActionStartScene };
-		static constexpr auto VTABlE{ VTABLE::BGSSceneActionStartScene };
+		static constexpr auto VTABLE{ VTABLE::BGSSceneActionStartScene };  // RENAMED: was VTABlE
 
 		BSTArray<STARTSCENEACTIONDATA*> scenesA;              // 20
 		BGSScene*                       scene;                // 38
@@ -211,7 +211,7 @@ namespace RE
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::BGSSceneActionTimer };
-		static constexpr auto VTABlE{ VTABLE::BGSSceneActionTimer };
+		static constexpr auto VTABLE{ VTABLE::BGSSceneActionTimer };  // RENAMED: was VTABlE
 
 		float seconds;         // 20
 		float minSeconds;      // 24
@@ -227,7 +227,7 @@ namespace RE
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::BGSSceneActionRadio };
-		static constexpr auto VTABlE{ VTABLE::BGSSceneActionRadio };
+		static constexpr auto VTABLE{ VTABLE::BGSSceneActionRadio };  // RENAMED: was VTABlE
 
 		TESTopic*               topic;           // 20
 		BGSSoundDescriptorForm* sound;           // 28
@@ -247,7 +247,7 @@ namespace RE
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::BGSSceneActionPackage };
-		static constexpr auto VTABlE{ VTABLE::BGSSceneActionPackage };
+		static constexpr auto VTABLE{ VTABLE::BGSSceneActionPackage };  // RENAMED: was VTABlE
 
 		std::uint32_t         currentPackIndex;  // 20
 		BSTArray<TESPackage*> packages;          // 28
