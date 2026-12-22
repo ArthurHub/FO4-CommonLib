@@ -146,6 +146,19 @@ namespace RE
 			kMalleable = 0xD,    ///< Soft/malleable wrapper (compound type)
 		};
 
+		/**
+		 * Sums what the solver needs for a run of atoms into a_infoOut, a 0x20-byte hkpConstraintData::ConstraintInfo
+		 * (a_atoms at +10, a_sizeOfAllAtoms at +18): a getConstraintInfo override calls it on its own atoms, as the
+		 * ball-and-socket's does with (this + 0x20, 0x50). Unavailable on 1.10.984 and 1.11.x: they keep the function, but
+		 * the Address Library has no ID for it, so the call stops with the missing-ID box.
+		 */
+		static void GetConstraintInfoUtils(const void* a_atoms, std::int32_t a_sizeOfAllAtoms, void* a_infoOut)
+		{
+			using func_t = decltype(&hkpConstraintData::GetConstraintInfoUtils);
+			static REL::Relocation<func_t> func{ REL::VariantID(1108443, 0, 0x1A4AD20) };  // VR: tested
+			return func(a_atoms, a_sizeOfAllAtoms, a_infoOut);
+		}
+
 		// members (hkReferencedObject base)
 		void*         vtable;            // 00
 		std::uint32_t refCountAndFlags;  // 08 — lower 16 bits = ref count
@@ -154,6 +167,24 @@ namespace RE
 		std::uint64_t userData;          // 10 — constraint user data (often 0)
 	};
 	static_assert(sizeof(hkpConstraintData) == 0x18);
+
+	/**
+	 * Havok's helpers over constraint datas.
+	 */
+	struct hkpConstraintDataUtils
+	{
+	public:
+		/**
+		 * Copies a constraint's two pivots, each in its body's space, for a ball-and-socket, hinge, limited hinge,
+		 * ragdoll, fixed or deformable fixed data; any other type fails and gives zeros.
+		 */
+		static hkResult GetConstraintPivots(const hkpConstraintData* a_data, hkVector4f& a_pivotA, hkVector4f& a_pivotB)
+		{
+			using func_t = decltype(&hkpConstraintDataUtils::GetConstraintPivots);
+			static REL::Relocation<func_t> func{ REL::VariantID(873308, 2259185, 0x18428A0) };  // VR: tested
+			return func(a_data, a_pivotA, a_pivotB);
+		}
+	};
 
 	/// hkpBallAndSocketConstraintData — simple ball-and-socket (spherical) joint.
 	///

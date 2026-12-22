@@ -1209,7 +1209,7 @@ namespace RE
 		BSBound                                                                collisionBound;             // 1F0
 		BSBound                                                                bumperCollisionBound;       // 220
 		NiPoint3                                                               cachedLinearVelocity;       // 250
-		NiPoint3                                                               remainderDeltaWS;           // 24C
+		NiPoint3                                                               remainderDeltaWS;           // 25C
 		bhkICharOrientationController*                                         orientationCtrl;            // 268
 		hknpCharacterSurfaceInfo                                               surfaceInfo;                // 270
 		hknpCharacterContext                                                   context;                    // 2A0

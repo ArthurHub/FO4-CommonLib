@@ -646,6 +646,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * VR: lets go of what one hand's mouse springs hold (a_hand 0 left, 1 right, as primaryWandHand). a_unk set
+		 * also starts a timer of the player's (VR +0x908, +0x914). Not on flat: the call stops with the missing-ID box.
+		 */
+		void DestroyHandMouseSprings(std::uint32_t a_hand, bool a_unk = false)
+		{
+			using func_t = decltype(&PlayerCharacter::DestroyHandMouseSprings);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF1AB90) };  // VR: checked
+			return func(this, a_hand, a_unk);
+		}
+
 		// False turns the radio off if it plays, and true on again if that did it (disabledRadio).
 		void EnableRadio(bool a_enable)
 		{

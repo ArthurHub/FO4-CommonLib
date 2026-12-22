@@ -394,6 +394,7 @@ set(SOURCES
 	include/RE/Havok/hknpCollisionResult.h
 	include/RE/Havok/hknpCompositeShape.h
 	include/RE/Havok/hknpCompoundShape.h
+	include/RE/Havok/hknpCompressedMeshShape.h
 	include/RE/Havok/hknpConstraintCinfo.h
 	include/RE/Havok/hknpConstraintId.h
 	include/RE/Havok/hknpConstraintManager.h

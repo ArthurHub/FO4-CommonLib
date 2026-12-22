@@ -486,6 +486,17 @@ namespace RE
 				return func(this, a_access);
 			}
 
+			/**
+			 * Binds a shape's vertex and index buffers on the calling thread's render context and draws a_numTriangles
+			 * triangles from index a_startIndex; 0 triangles only binds. Call it while a pass draws, on the thread that draws.
+			 */
+			void DrawTriShape(TriShape* a_shape, std::uint32_t a_startIndex, std::uint32_t a_numTriangles)
+			{
+				using func_t = decltype(&Renderer::DrawTriShape);
+				static REL::Relocation<func_t> func{ REL::VariantID(763320, 2276846, 0x1D8E7C0) };  // VR: checked
+				return func(this, a_shape, a_startIndex, a_numTriangles);
+			}
+
 			// Enters rendererLock, which the thread that draws holds while it does.
 			void Lock()
 			{

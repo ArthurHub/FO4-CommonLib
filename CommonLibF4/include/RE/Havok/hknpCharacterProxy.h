@@ -35,6 +35,28 @@ namespace RE
 	static_assert(sizeof(hknpCharacterProxyContact) == 0x40);
 
 	/**
+	 * What hkSimplexSolverSolve moves a character proxy through: the surfaces the proxy's manifold became, one
+	 * 0x40-byte hkSurfaceConstraintInfo each. FireConstraintsProcessed hands it to the listeners before the solve.
+	 */
+	struct hkSimplexSolverInput
+	{
+	public:
+		// members
+		hkVector4f    unk00;           // 00 - the solve starts its output's +00 from it
+		hkVector4f    unk10;           // 10 - and its output's +10
+		hkVector4f    unk20;           // 20
+		hkVector4f    unk30;           // 30
+		float         unk40;           // 40
+		float         unk44;           // 44
+		void*         constraints;     // 48 - hkSurfaceConstraintInfo[numConstraints]
+		std::int32_t  numConstraints;  // 50
+		std::uint32_t pad54;           // 54
+		std::uint64_t pad58;           // 58
+	};
+	static_assert(offsetof(hkSimplexSolverInput, constraints) == 0x48);
+	static_assert(sizeof(hkSimplexSolverInput) == 0x60);
+
+	/**
 	 * Told what a character proxy runs into. A mod's own listener derives from it, sets memSizeAndRefCount to 1 (a
 	 * memory size of 0 keeps the proxy from counting references to it) and goes in with hknpCharacterProxy::AddListener.
 	 */

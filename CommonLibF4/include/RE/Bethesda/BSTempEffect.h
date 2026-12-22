@@ -394,6 +394,17 @@ namespace RE
 
 		~BSTempEffectDebris() override;
 
+		/**
+		 * Adds the debris' collision to its cell's world under the world's lock and, when a_sourceRef is an actor, gives
+		 * it the actor's collision group. The constructor runs it.
+		 */
+		void InitHavok(TESObjectREFR* a_sourceRef)
+		{
+			using func_t = decltype(&BSTempEffectDebris::InitHavok);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1459473, 2212061) };  // VR: checked
+			return func(this, a_sourceRef);
+		}
+
 		// members
 		NiPointer<NiAVObject> debris3D;          // 30
 		const char*           debrisFilename;    // 38
