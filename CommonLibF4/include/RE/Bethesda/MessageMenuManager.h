@@ -49,7 +49,11 @@ namespace RE
 		kWorkshop,
 	};
 
-	class alignas(0x10) IMessageBoxCallback :
+	/**
+	 * A message box's button callback. 8-byte aligned, as the engine's are: its subclasses need not be multiples of
+	 * 0x10 (the engine allocates Workshop::RequestStoreCallback with 0x48 on every runtime).
+	 */
+	class IMessageBoxCallback :
 		public BSIntrusiveRefCounted  // 00
 	{
 	public:
