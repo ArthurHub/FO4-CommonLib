@@ -417,25 +417,35 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraLinkedRef };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLinkedRef };
 
+		/**
+		 * One link. The engine keeps the target's form ID in refID (the upper 4 bytes zero) while the extra's transientRefs
+		 * is set or the keyword is the WorkshopStackedItemParentObject or WorkshopAcousticSpaceKeyword_DO default object's,
+		 * and the TESObjectREFR* in ref otherwise. GetLinkedRef resolves either.
+		 */
 		struct LinkedRef
 		{
 		public:
 			// members
-			BGSKeyword*    keyword;  // 00 - null for a link without one
-			TESObjectREFR* ref;      // 08
+			BGSKeyword* keyword;  // 00 - null for a link without one
+			// CHANGED: ref shares its place with refID; it holds a form ID for a link kept by ID.
+			union
+			{
+				TESObjectREFR* ref;    // 08 - a link kept by pointer
+				std::uint32_t  refID;  // 08 - a link kept by form ID
+			};
 		};
 		static_assert(sizeof(LinkedRef) == 0x10);
 
 		/**
 		 * Sets a_keyword's link (null: the link without a keyword) to a_ref, adding an entry when there is none; a null a_ref
-		 * leaves the entry linking nothing. Unless a_transient or transientRefs is set, the entry keeps a_ref's form ID where
-		 * ref is (GetLinkedRef looks it up). ExtraDataList::SetLinkedRefData adds the extra and calls this.
+		 * leaves the entry linking nothing. The entry keeps a_ref's form ID or the pointer as LinkedRef says; a_asPointer
+		 * keeps the pointer whatever it says. ExtraDataList::SetLinkedRefData adds the extra and calls this.
 		 */
-		void SetLinkedRef(BGSKeyword* a_keyword, TESObjectREFR* a_ref, bool a_transient)
+		void SetLinkedRef(BGSKeyword* a_keyword, TESObjectREFR* a_ref, bool a_asPointer)
 		{
 			using func_t = decltype(&ExtraLinkedRef::SetLinkedRef);
 			static REL::Relocation<func_t> func{ REL::RelocationID(529173, 2191122) };  // VR: tested
-			return func(this, a_keyword, a_ref, a_transient);
+			return func(this, a_keyword, a_ref, a_asPointer);
 		}
 
 		// members
@@ -2785,13 +2795,13 @@ namespace RE
 
 		/**
 		 * Links a_ref under a_keyword in ExtraLinkedRef, adding the extra; a null a_ref unlinks the keyword's reference.
-		 * ExtraLinkedRef::SetLinkedRef takes the rest, a_transient against the extra's transientRefs.
+		 * ExtraLinkedRef::SetLinkedRef takes the rest: a_asPointer keeps a_ref as a pointer even where the link is kept by ID.
 		 */
-		void SetLinkedRefData(TESObjectREFR* a_ref, BGSKeyword* a_keyword, bool a_transient)
+		void SetLinkedRefData(TESObjectREFR* a_ref, BGSKeyword* a_keyword, bool a_asPointer)
 		{
 			using func_t = decltype(&ExtraDataList::SetLinkedRefData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1307757, 2190307) };  // VR: tested
-			return func(this, a_ref, a_keyword, a_transient);
+			return func(this, a_ref, a_keyword, a_asPointer);
 		}
 
 		// Sets ExtraLockList's form, adding it; null removes it.
@@ -3730,7 +3740,8 @@ namespace RE
 		}
 
 		/**
-		 * Marks ExtraLinkedRef's links as transient (not saved), adding the extra when a_transient is set.
+		 * Sets or clears ExtraLinkedRef's transientRefs, adding the extra when a_transient is set: while it is set, the extra
+		 * keeps new links by form ID and reads every entry as one. The entries already there are not converted.
 		 */
 		void SetLinkedRefsTransient(bool a_transient)
 		{
