@@ -453,6 +453,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSISoundDescriptor };
 		static constexpr auto VTABLE{ VTABLE::BSISoundDescriptor };
+		struct BSIPlaybackCharacteristics;
 
 		struct ExtraResolutionData;
 		struct Resolution;
@@ -472,6 +473,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSISoundOutputModel };
 		static constexpr auto VTABLE{ VTABLE::BSISoundOutputModel };
+		struct BSIAttenuationCharacteristics;
 
 		struct BSIAttenuationCharacteristics;
 
@@ -2535,4 +2537,40 @@ namespace RE
 		float weight;  // 08
 	};
 	static_assert(sizeof(TESWeightForm) == 0x10);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) BSISoundDescriptor::BSIPlaybackCharacteristics
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSISoundDescriptor__BSIPlaybackCharacteristics };
+		static constexpr auto VTABLE{ VTABLE::BSISoundDescriptor__BSIPlaybackCharacteristics };
+
+		// add
+		virtual ~BSIPlaybackCharacteristics();  // 00
+		virtual void Unk_01();                  // 01
+		virtual void Unk_02();                  // 02
+		virtual void Unk_03();                  // 03
+		virtual void Unk_04();                  // 04
+		virtual void Unk_05();                  // 05
+	};
+	static_assert(sizeof(BSISoundDescriptor::BSIPlaybackCharacteristics) == 0x8);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) BSISoundOutputModel::BSIAttenuationCharacteristics
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSISoundOutputModel__BSIAttenuationCharacteristics };
+		static constexpr auto VTABLE{ VTABLE::BSISoundOutputModel__BSIAttenuationCharacteristics };
+
+		// add
+		virtual ~BSIAttenuationCharacteristics();  // 00
+		virtual void Unk_01();                     // 01
+		virtual void Unk_02();                     // 02
+		virtual void Unk_03();                     // 03
+	};
+	static_assert(sizeof(BSISoundOutputModel::BSIAttenuationCharacteristics) == 0x8);
 }

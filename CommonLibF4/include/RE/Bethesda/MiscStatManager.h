@@ -9,6 +9,7 @@ namespace RE
 	class MiscStatManager
 	{
 	public:
+		struct IMiscStatVisitor;
 		// A misc stat's value by its name, as Papyrus Game.QueryStat reads it; false where the game has no stat of that
 		// name.
 		[[nodiscard]] static bool QueryStat(const BSFixedString& a_name, std::int32_t& a_value)
@@ -26,4 +27,18 @@ namespace RE
 			return func(a_name, a_delta, a_arg);
 		}
 	};
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) MiscStatManager::IMiscStatVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MiscStatManager__IMiscStatVisitor };
+		static constexpr auto VTABLE{ VTABLE::MiscStatManager__IMiscStatVisitor };
+
+		// add
+		virtual void Unk_00();  // 00
+	};
+	static_assert(sizeof(MiscStatManager::IMiscStatVisitor) == 0x8);
 }

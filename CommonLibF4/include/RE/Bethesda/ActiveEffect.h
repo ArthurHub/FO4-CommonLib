@@ -34,6 +34,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ActiveEffect };
 		static constexpr auto VTABLE{ VTABLE::ActiveEffect };
+		class ForEachHitEffectVisitor;
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kActiveEffect };
 
 		enum class Flags : std::uint32_t
@@ -566,4 +567,19 @@ namespace RE
 		std::uint16_t unkA8;  // A8
 	};
 	static_assert(sizeof(TelekinesisEffect) == 0xB0);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) ActiveEffect::ForEachHitEffectVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ActiveEffect__ForEachHitEffectVisitor };
+		static constexpr auto VTABLE{ VTABLE::ActiveEffect__ForEachHitEffectVisitor };
+
+		// add
+		virtual ~ForEachHitEffectVisitor();  // 00
+		virtual void Unk_01();               // 01
+	};
+	static_assert(sizeof(ActiveEffect::ForEachHitEffectVisitor) == 0x8);
 }

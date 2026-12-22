@@ -581,4 +581,19 @@ namespace RE
 		std::uint8_t unkB0[0x20];  // B0
 	};
 	static_assert(sizeof(ImageSpaceEffectWaterDisplacement) == 0xD0);
+
+	/**
+	 * A ImageSpaceEffectParam of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceShaderParam :
+		public ImageSpaceEffectParam  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceShaderParam };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceShaderParam };
+
+		// members
+		std::uint8_t unk08[0x88];  // 08
+	};
+	static_assert(sizeof(ImageSpaceShaderParam) == 0x90);
 }

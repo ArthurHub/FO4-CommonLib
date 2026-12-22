@@ -1536,6 +1536,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::TESWeather };
 		static constexpr auto VTABLE{ VTABLE::TESWeather };
+		struct SkyStaticFunctor;
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kWTHR };
 
 		// The second index of the color data
@@ -4685,6 +4686,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BGSSoundOutput };
 		static constexpr auto VTABLE{ VTABLE::BGSSoundOutput };
+		struct DynamicAttenuationCharacteristics;
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kSOPM };
 
 		enum class SPEAKER_OUTPUT_MODE;
@@ -5229,6 +5231,35 @@ namespace RE
 		std::uint8_t unk10[0x8];  // 10
 	};
 	static_assert(sizeof(TESRegionDataMap) == 0x18);
+
+	/**
+	 * A BSISoundOutputModel::BSIAttenuationCharacteristics of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) BGSSoundOutput::DynamicAttenuationCharacteristics :
+		public BSISoundOutputModel::BSIAttenuationCharacteristics  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSSoundOutput__DynamicAttenuationCharacteristics };
+		static constexpr auto VTABLE{ VTABLE::BGSSoundOutput__DynamicAttenuationCharacteristics };
+
+		// members
+		std::uint8_t unk08[0x18];  // 08
+	};
+	static_assert(sizeof(BGSSoundOutput::DynamicAttenuationCharacteristics) == 0x20);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) TESWeather::SkyStaticFunctor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESWeather__SkyStaticFunctor };
+		static constexpr auto VTABLE{ VTABLE::TESWeather__SkyStaticFunctor };
+
+		// add
+		virtual void Unk_00();  // 00
+	};
+	static_assert(sizeof(TESWeather::SkyStaticFunctor) == 0x8);
 }
 
 namespace std

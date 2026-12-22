@@ -508,6 +508,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSPathing };
 		static constexpr auto VTABLE{ VTABLE::BSPathing };
+		struct CheckLineOfSightFilter;
+		struct EdgeFoundVisitor;
 
 		virtual ~BSPathing();  // 00
 
@@ -1370,4 +1372,34 @@ namespace RE
 		std::uint8_t unk10[0x10];  // 10
 	};
 	static_assert(sizeof(PathingSpace) == 0x20);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) BSPathing::CheckLineOfSightFilter
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathing__CheckLineOfSightFilter };
+		static constexpr auto VTABLE{ VTABLE::BSPathing__CheckLineOfSightFilter };
+
+		// add
+		virtual ~CheckLineOfSightFilter();  // 00
+		virtual void Unk_01();              // 01
+	};
+	static_assert(sizeof(BSPathing::CheckLineOfSightFilter) == 0x8);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) BSPathing::EdgeFoundVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathing__EdgeFoundVisitor };
+		static constexpr auto VTABLE{ VTABLE::BSPathing__EdgeFoundVisitor };
+
+		// add
+		virtual ~EdgeFoundVisitor();  // 00
+		virtual void Unk_01();        // 01
+	};
+	static_assert(sizeof(BSPathing::EdgeFoundVisitor) == 0x8);
 }

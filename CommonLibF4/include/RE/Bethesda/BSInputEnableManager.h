@@ -83,6 +83,7 @@ namespace RE
 		public BSTSingletonSDM<BSInputEnableManager>            // 108
 	{
 	public:
+		class IDebugNameFunctor;
 		struct EnableLayer
 		{
 		public:
@@ -187,4 +188,18 @@ namespace RE
 		bool                                          isCurrentlyInSaveLoad;            // 178
 	};
 	static_assert(sizeof(BSInputEnableManager) == 0x180);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) BSInputEnableManager::IDebugNameFunctor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSInputEnableManager__IDebugNameFunctor };
+		static constexpr auto VTABLE{ VTABLE::BSInputEnableManager__IDebugNameFunctor };
+
+		// add
+		virtual void Unk_00();  // 00
+	};
+	static_assert(sizeof(BSInputEnableManager::IDebugNameFunctor) == 0x8);
 }

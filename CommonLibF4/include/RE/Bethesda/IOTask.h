@@ -152,4 +152,34 @@ namespace RE
 		std::uint8_t unk78[0x20];  // 78
 	};
 	static_assert(sizeof(QueuedPromoteQuestTask) == 0x98);
+
+	/**
+	 * A QueuedFile of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) AddCellGrassTask :
+		public QueuedFile  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AddCellGrassTask };
+		static constexpr auto VTABLE{ VTABLE::AddCellGrassTask };
+
+		// members
+		std::uint8_t unk60[0x18];  // 60
+	};
+	static_assert(sizeof(AddCellGrassTask) == 0x78);
+
+	/**
+	 * A IOTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CellLoaderTask :
+		public IOTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CellLoaderTask };
+		static constexpr auto VTABLE{ VTABLE::CellLoaderTask };
+
+		// members
+		std::uint8_t unk40[0x30];  // 40
+	};
+	static_assert(sizeof(CellLoaderTask) == 0x70);
 }

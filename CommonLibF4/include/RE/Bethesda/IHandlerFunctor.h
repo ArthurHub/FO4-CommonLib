@@ -222,4 +222,52 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::AttackStateChangeHandler4 };
 	};
 	static_assert(sizeof(AttackStateChangeHandler4) == 0x10);
+
+	/**
+	 * A IHandlerFunctor of the engine's. It adds no fields to IHandlerFunctor<Actor, BSFixedString>.
+	 */
+	class __declspec(novtable) BedEnterHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BedEnterHandler };
+		static constexpr auto VTABLE{ VTABLE::BedEnterHandler };
+	};
+	static_assert(sizeof(BedEnterHandler) == 0x10);
+
+	/**
+	 * A BedEnterHandler of the engine's. It adds no fields to BedEnterHandler.
+	 */
+	class __declspec(novtable) PlayerBedEnterHandler :
+		public BedEnterHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PlayerBedEnterHandler };
+		static constexpr auto VTABLE{ VTABLE::PlayerBedEnterHandler };
+	};
+	static_assert(sizeof(PlayerBedEnterHandler) == 0x10);
+
+	/**
+	 * A IHandlerFunctor of the engine's. It adds no fields to IHandlerFunctor<Actor, BSFixedString>.
+	 */
+	class __declspec(novtable) ChairEnterHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ChairEnterHandler };
+		static constexpr auto VTABLE{ VTABLE::ChairEnterHandler };
+	};
+	static_assert(sizeof(ChairEnterHandler) == 0x10);
+
+	/**
+	 * A ChairEnterHandler of the engine's. It adds no fields to ChairEnterHandler.
+	 */
+	class __declspec(novtable) PlayerChairEnterHandler :
+		public ChairEnterHandler  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PlayerChairEnterHandler };
+		static constexpr auto VTABLE{ VTABLE::PlayerChairEnterHandler };
+	};
+	static_assert(sizeof(PlayerChairEnterHandler) == 0x10);
 }

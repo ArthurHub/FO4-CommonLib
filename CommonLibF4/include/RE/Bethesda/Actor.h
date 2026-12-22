@@ -1257,6 +1257,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::MagicTarget };
 		static constexpr auto VTABLE{ VTABLE::MagicTarget };
+		struct IPostCreationModification;
 
 		struct AddTargetData;
 		struct SpellDispelData;
@@ -1506,6 +1507,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::Actor };
 		static constexpr auto VTABLE{ VTABLE::Actor };
+		class ForEachSpellVisitor;
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kACHR };
 
 		enum class BOOL_FLAGS
@@ -3325,4 +3327,34 @@ namespace RE
 		std::uint8_t unk08[0x38];  // 08
 	};
 	static_assert(sizeof(PatrolActorPackageData) == 0x40);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) Actor::ForEachSpellVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Actor__ForEachSpellVisitor };
+		static constexpr auto VTABLE{ VTABLE::Actor__ForEachSpellVisitor };
+
+		// add
+		virtual ~ForEachSpellVisitor();  // 00
+		virtual void Unk_01();           // 01
+	};
+	static_assert(sizeof(Actor::ForEachSpellVisitor) == 0x8);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) MagicTarget::IPostCreationModification
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MagicTarget__IPostCreationModification };
+		static constexpr auto VTABLE{ VTABLE::MagicTarget__IPostCreationModification };
+
+		// add
+		virtual ~IPostCreationModification();  // 00
+		virtual void Unk_01();                 // 01
+	};
+	static_assert(sizeof(MagicTarget::IPostCreationModification) == 0x8);
 }

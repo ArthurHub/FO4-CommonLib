@@ -17,6 +17,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSNavmeshInfoMap };
 		static constexpr auto VTABLE{ VTABLE::BSNavmeshInfoMap };
+		struct IRecursiveVisitor;
+		struct IVisitor;
 
 		struct IVisitor;
 
@@ -36,6 +38,7 @@ namespace RE
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::BSPrecomputedNavmeshInfoPathMap };
+		struct INavmeshInfoVisitor;
 
 		// members
 		BSTArray<BSTArray<const BSNavmeshInfo*>*>       allPaths;        // 00
@@ -70,4 +73,50 @@ namespace RE
 		bool                                               init;               // 100
 	};
 	static_assert(sizeof(NavMeshInfoMap) == 0x108);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) BSNavmeshInfoMap::IRecursiveVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSNavmeshInfoMap__IRecursiveVisitor };
+		static constexpr auto VTABLE{ VTABLE::BSNavmeshInfoMap__IRecursiveVisitor };
+
+		// add
+		virtual ~IRecursiveVisitor();  // 00
+		virtual void Unk_01();         // 01
+		virtual void Unk_02();         // 02
+	};
+	static_assert(sizeof(BSNavmeshInfoMap::IRecursiveVisitor) == 0x8);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) BSNavmeshInfoMap::IVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSNavmeshInfoMap__IVisitor };
+		static constexpr auto VTABLE{ VTABLE::BSNavmeshInfoMap__IVisitor };
+
+		// add
+		virtual ~IVisitor();    // 00
+		virtual void Unk_01();  // 01
+	};
+	static_assert(sizeof(BSNavmeshInfoMap::IVisitor) == 0x8);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) BSPrecomputedNavmeshInfoPathMap::INavmeshInfoVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPrecomputedNavmeshInfoPathMap__INavmeshInfoVisitor };
+		static constexpr auto VTABLE{ VTABLE::BSPrecomputedNavmeshInfoPathMap__INavmeshInfoVisitor };
+
+		// add
+		virtual ~INavmeshInfoVisitor();  // 00
+		virtual void Unk_01();           // 01
+	};
+	static_assert(sizeof(BSPrecomputedNavmeshInfoPathMap::INavmeshInfoVisitor) == 0x8);
 }

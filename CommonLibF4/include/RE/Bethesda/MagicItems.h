@@ -87,6 +87,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::MagicItem };
 		static constexpr auto VTABLE{ VTABLE::MagicItem };
+		class PreloadableVisitor;
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kNONE };
 
 		struct SkillUsageData
@@ -314,4 +315,19 @@ namespace RE
 		TESIcon messageIcon;  // 1D0
 	};
 	static_assert(sizeof(AlchemyItem) == 0x1E0);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) MagicItem::PreloadableVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MagicItem__PreloadableVisitor };
+		static constexpr auto VTABLE{ VTABLE::MagicItem__PreloadableVisitor };
+
+		// add
+		virtual void Unk_00();  // 00
+		virtual void Unk_01();  // 01
+	};
+	static_assert(sizeof(MagicItem::PreloadableVisitor) == 0x8);
 }

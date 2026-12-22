@@ -278,4 +278,52 @@ namespace RE::Scaleform::GFx
 	public:
 	};
 	static_assert(std::is_empty_v<System>);
+
+	/**
+	 * A Scaleform::GFx::State of the engine's. It adds no fields to Scaleform::GFx::State.
+	 */
+	class __declspec(novtable) FileOpenerBase :
+		public Scaleform::GFx::State  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Scaleform__GFx__FileOpenerBase };
+		static constexpr auto VTABLE{ VTABLE::Scaleform__GFx__FileOpenerBase };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+	};
+	static_assert(sizeof(FileOpenerBase) == 0x18);
+
+	/**
+	 * A Scaleform::GFx::State of the engine's. It adds no fields to Scaleform::GFx::State.
+	 */
+	class __declspec(novtable) ZlibSupportBase :
+		public Scaleform::GFx::State  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Scaleform__GFx__ZlibSupportBase };
+		static constexpr auto VTABLE{ VTABLE::Scaleform__GFx__ZlibSupportBase };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+	};
+	static_assert(sizeof(ZlibSupportBase) == 0x18);
+
+	/**
+	 * A Scaleform::GFx::ZlibSupportBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ZlibSupport :
+		public Scaleform::GFx::ZlibSupportBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Scaleform__GFx__ZlibSupport };
+		static constexpr auto VTABLE{ VTABLE::Scaleform__GFx__ZlibSupport };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ZlibSupport) == 0x20);
 }

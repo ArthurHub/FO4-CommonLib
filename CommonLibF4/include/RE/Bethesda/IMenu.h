@@ -1948,6 +1948,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ContainerMenuBase };
 		static constexpr auto VTABLE{ VTABLE::ContainerMenuBase };
+		class IValidFunc;
 
 		class __declspec(novtable) FXQuantityMenu :
 			public BSGFxShaderFXTarget  // 000
@@ -2428,6 +2429,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExamineConfirmMenu };
 		static constexpr auto VTABLE{ VTABLE::ExamineConfirmMenu };
+		struct InitDataBuild;
 		static constexpr auto MENU_NAME{ "ExamineConfirmMenu"sv };
 
 		enum class CONFIRM_TYPE
@@ -4323,4 +4325,51 @@ namespace RE
 		std::uint64_t unkE8;  // E8
 	};
 	static_assert(sizeof(LoginMenu) == 0xF0);
+
+	namespace Workshop
+	{
+		/**
+		 * A ExamineConfirmMenu::ICallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) RequestScrapCallback :
+			public ExamineConfirmMenu::ICallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::Workshop__RequestScrapCallback };
+			static constexpr auto VTABLE{ VTABLE::Workshop__RequestScrapCallback };
+
+			// members
+			std::uint8_t unk10[0x40];  // 10
+		};
+		static_assert(sizeof(RequestScrapCallback) == 0x50);
+	}
+
+	/**
+	 * A ExamineConfirmMenu::InitData of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) ExamineConfirmMenu::InitDataBuild :
+		public ExamineConfirmMenu::InitData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExamineConfirmMenu__InitDataBuild };
+		static constexpr auto VTABLE{ VTABLE::ExamineConfirmMenu__InitDataBuild };
+
+		// members
+		std::uint8_t unk20[0x20];  // 20
+	};
+	static_assert(sizeof(ExamineConfirmMenu::InitDataBuild) == 0x40);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) ContainerMenuBase::IValidFunc
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ContainerMenuBase__IValidFunc };
+		static constexpr auto VTABLE{ VTABLE::ContainerMenuBase__IValidFunc };
+
+		// add
+		virtual void Unk_00();  // 00
+	};
+	static_assert(sizeof(ContainerMenuBase::IValidFunc) == 0x8);
 }
