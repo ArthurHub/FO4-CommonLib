@@ -1,0 +1,137 @@
+#pragma once
+
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
+
+namespace RE
+{
+	class Actor;
+
+	/**
+	 * Handles one animation event (a BSAnimationGraphEvent's tag) for a reference; the engine makes one of each kind by
+	 * the tag's name from a factory and calls ExecuteHandler with the event's payload.
+	 */
+	template <class T, class Key>
+	class __declspec(novtable) IHandlerFunctor :
+		public BSIntrusiveRefCounted  // 08
+	{
+	public:
+		virtual ~IHandlerFunctor();  // 00
+
+		// add
+		virtual bool ExecuteHandler(T& a_ref, const Key& a_payload) = 0;  // 01
+	};
+	static_assert(sizeof(IHandlerFunctor<Actor, BSFixedString>) == 0x10);
+
+	class __declspec(novtable) AddRagdollHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AddRagdollHandler };
+		static constexpr auto VTABLE{ VTABLE::AddRagdollHandler };
+
+		~AddRagdollHandler() override;  // 00
+
+		// override (IHandlerFunctor)
+		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
+	};
+	static_assert(sizeof(AddRagdollHandler) == 0x10);
+
+	class __declspec(novtable) AttackStateChangeHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AttackStateChangeHandler };
+		static constexpr auto VTABLE{ VTABLE::AttackStateChangeHandler };
+
+		~AttackStateChangeHandler() override;  // 00
+
+		// override (IHandlerFunctor)
+		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
+	};
+	static_assert(sizeof(AttackStateChangeHandler) == 0x10);
+
+	class __declspec(novtable) HitFrameHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HitFrameHandler };
+		static constexpr auto VTABLE{ VTABLE::HitFrameHandler };
+
+		~HitFrameHandler() override;  // 00
+
+		// override (IHandlerFunctor)
+		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
+	};
+	static_assert(sizeof(HitFrameHandler) == 0x10);
+
+	class __declspec(novtable) PlayerFastEquipSoundHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PlayerFastEquipSoundHandler };
+		static constexpr auto VTABLE{ VTABLE::PlayerFastEquipSoundHandler };
+
+		~PlayerFastEquipSoundHandler() override;  // 00
+
+		// override (IHandlerFunctor)
+		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
+	};
+	static_assert(sizeof(PlayerFastEquipSoundHandler) == 0x10);
+
+	class __declspec(novtable) RagdollStartHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::RagdollStartHandler };
+		static constexpr auto VTABLE{ VTABLE::RagdollStartHandler };
+
+		~RagdollStartHandler() override;  // 00
+
+		// override (IHandlerFunctor)
+		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
+	};
+	static_assert(sizeof(RagdollStartHandler) == 0x10);
+
+	class __declspec(novtable) ReloadStateChangeHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ReloadStateChangeHandler };
+		static constexpr auto VTABLE{ VTABLE::ReloadStateChangeHandler };
+
+		~ReloadStateChangeHandler() override;  // 00
+
+		// override (IHandlerFunctor)
+		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
+	};
+	static_assert(sizeof(ReloadStateChangeHandler) == 0x10);
+
+	class __declspec(novtable) StaggeredStopHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::StaggeredStopHandler };
+		static constexpr auto VTABLE{ VTABLE::StaggeredStopHandler };
+
+		~StaggeredStopHandler() override;  // 00
+
+		// override (IHandlerFunctor)
+		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
+	};
+	static_assert(sizeof(StaggeredStopHandler) == 0x10);
+
+	class __declspec(novtable) WeaponSwingHandler :
+		public IHandlerFunctor<Actor, BSFixedString>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::WeaponSwingHandler };
+		static constexpr auto VTABLE{ VTABLE::WeaponSwingHandler };
+
+		~WeaponSwingHandler() override;  // 00
+
+		// override (IHandlerFunctor)
+		bool ExecuteHandler(Actor& a_ref, const BSFixedString& a_payload) override;  // 01
+	};
+	static_assert(sizeof(WeaponSwingHandler) == 0x10);
+}

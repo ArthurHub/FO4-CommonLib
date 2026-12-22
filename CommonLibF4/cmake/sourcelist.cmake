@@ -46,6 +46,7 @@ set(SOURCES
 	include/RE/Bethesda/BGSTerrainManager.h
 	include/RE/Bethesda/BGSTextureSet.h
 	include/RE/Bethesda/BSAnimationGraph.h
+	include/RE/Bethesda/BSAnimationGraphChannel.h
 	include/RE/Bethesda/BSAttachTechniques.h
 	include/RE/Bethesda/BSAudio.h
 	include/RE/Bethesda/BSAudioManager.h
@@ -197,6 +198,7 @@ set(SOURCES
 	include/RE/Bethesda/BSUtilities.h
 	include/RE/Bethesda/BSVisit.h
 	include/RE/Bethesda/BSXFlags.h
+	include/RE/Bethesda/BShkbAnimationGraph.h
 	include/RE/Bethesda/BShkbHkxDB.h
 	include/RE/Bethesda/CELLJobs.h
 	include/RE/Bethesda/CRC.h
@@ -221,6 +223,7 @@ set(SOURCES
 	include/RE/Bethesda/HUDMenuUtils.h
 	include/RE/Bethesda/HUDModes.h
 	include/RE/Bethesda/HighProcessData.h
+	include/RE/Bethesda/IHandlerFunctor.h
 	include/RE/Bethesda/IMenu.h
 	include/RE/Bethesda/IMovementInterface.h
 	include/RE/Bethesda/ImageSpaceData.h
@@ -315,6 +318,7 @@ set(SOURCES
 	include/RE/Bethesda/bhkCollisionFilter.h
 	include/RE/Bethesda/bhkPhysicsSystem.h
 	include/RE/Bethesda/bhkPickData.h
+	include/RE/Bethesda/bhkRagdollPenetrationUtil.h
 	include/RE/Fallout.h
 	include/RE/Havok/hclTriangleBuffer.h
 	include/RE/Havok/hclVectorBuffer.h
@@ -353,7 +357,15 @@ set(SOURCES
 	include/RE/Havok/hkVector4.h
 	include/RE/Havok/hkVisualDebugger.h
 	include/RE/Havok/hkVtableClassRegistry.h
+	include/RE/Havok/hkaAnimation.h
+	include/RE/Havok/hkaSkeleton.h
+	include/RE/Havok/hkbBehaviorGraph.h
+	include/RE/Havok/hkbCharacter.h
 	include/RE/Havok/hkbClipGenerator.h
+	include/RE/Havok/hkbNode.h
+	include/RE/Havok/hkbRagdollDriver.h
+	include/RE/Havok/hkbTransitionEffect.h
+	include/RE/Havok/hkbnpPhysicsInterface.h
 	include/RE/Havok/hkcdVertex.h
 	include/RE/Havok/hknpAabbQuery.h
 	include/RE/Havok/hknpActionManager.h
@@ -394,6 +406,7 @@ set(SOURCES
 	include/RE/Havok/hknpMotionManager.h
 	include/RE/Havok/hknpMotionProperties.h
 	include/RE/Havok/hknpPhysicsSystem.h
+	include/RE/Havok/hknpRagdoll.h
 	include/RE/Havok/hknpRayCastQuery.h
 	include/RE/Havok/hknpScaledConvexShape.h
 	include/RE/Havok/hknpShape.h

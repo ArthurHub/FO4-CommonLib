@@ -1,0 +1,226 @@
+#pragma once
+
+#include "RE/Bethesda/BSAnimationGraph.h"
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSFlattenedBoneTree.h"
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/Bethesda/BSTTuple.h"
+#include "RE/Havok/hkbCharacter.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
+
+namespace RE
+{
+	class bhkWorld;
+	class hkaAnimationBinding;
+	class hkaSkeleton;
+	class hkAabb;
+	class hknpBSWorld;
+	class hkRootLevelContainer;
+	class NiAVObject;
+	class TESObjectREFR;
+
+	struct BSActiveGraphIfInactiveEvent;
+	struct BSAnimationUpdateData;
+	struct BSMovementDataChangedEvent;
+	struct BSSubGraphActivationUpdate;
+	struct BSTransformDeltaEvent;
+
+	/**
+	 * The ragdoll side of an animation graph. Every function is pure here; BShkbAnimationGraph implements them, and the
+	 * RagdollSystemUtils functors call them through BSAnimationGraphManager::ForEachAnimationGraph. The names the 1.11.221
+	 * PDB doesn't give are the functors' that call them.
+	 */
+	class __declspec(novtable) BSIRagdollDriver
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSIRagdollDriver };
+		static constexpr auto VTABLE{ VTABLE::BSIRagdollDriver };
+
+		virtual ~BSIRagdollDriver();  // 00
+
+		// add
+		virtual bool HasRagdollImpl() = 0;                                                          // 01 - the graph's character has a ragdoll interface
+		virtual bool Unk_02() = 0;                                                                  // 02
+		virtual bool AddRagdollToPhysicsWorldImpl() = 0;                                            // 03
+		virtual bool RemoveRagdollFromPhysicsWorldImpl() = 0;                                       // 04
+		virtual void SetPhysicsWorldImpl(bhkWorld* a_world) = 0;                                    // 05
+		virtual void ResetDriversImpl() = 0;                                                        // 06 - hkbRagdollDriver::reset
+		virtual void InitRagdollImpl() = 0;                                                         // 07
+		virtual void UpdateRagdollConstraintsImpl() = 0;                                            // 08 - nothing in BShkbAnimationGraph
+		virtual void Unk_09() = 0;                                                                  // 09
+		virtual void RemoveAttachmentsFromWorldImpl() = 0;                                          // 0A - nothing in BShkbAnimationGraph
+		virtual void RestoreOriginalMassInRagdollImpl() = 0;                                        // 0B
+		virtual void Unk_0C() = 0;                                                                  // 0C
+		virtual void EaseInConstraintsImpl(float a_time) = 0;                                       // 0D
+		virtual void Unk_0E() = 0;                                                                  // 0E
+		virtual void Unk_0F() = 0;                                                                  // 0F
+		virtual bool GetRagdollPoseAABBImpl(hkAabb& a_aabb) = 0;                                    // 10
+		virtual void GetRagdollPhysicsWorldImpl(hknpBSWorld*& a_world, bhkWorld*& a_bhkWorld) = 0;  // 11
+		virtual void RagdollInstanceCreatedImpl(hknpBSWorld* a_world) = 0;                          // 12
+		virtual bool IsPhysicsDrivenImpl() = 0;                                                     // 13
+		virtual void ReleaseRagdollImpl() = 0;                                                      // 14
+		virtual void SetRagdollInWorldCacheValueImpl(bool a_inWorld) = 0;                           // 15
+	};
+	static_assert(sizeof(BSIRagdollDriver) == 0x8);
+
+	/**
+	 * The engine's animation graph: one Havok Behavior character (character, inline), the 3D it animates (target), its
+	 * bones in that 3D, and the ragdoll it drives. The same layout on every runtime. A BSAnimationGraphManager holds its
+	 * graphs in graph[]; Havok's objects are reached through character.
+	 */
+	class __declspec(novtable) BShkbAnimationGraph :
+		public BSIRagdollDriver,                              // 000
+		public BSIntrusiveRefCounted,                         // 008
+		public BSTEventSource<BSActiveGraphIfInactiveEvent>,  // 010
+		public BSTEventSource<BSAnimationGraphEvent>,         // 068
+		public BSTEventSource<BSMovementDataChangedEvent>,    // 0C0
+		public BSTEventSource<BSSubGraphActivationUpdate>,    // 118
+		public BSTEventSource<BSTransformDeltaEvent>          // 170
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BShkbAnimationGraph };
+		static constexpr auto VTABLE{ VTABLE::BShkbAnimationGraph };
+
+		struct DeferredMove;
+
+		~BShkbAnimationGraph() override;  // 00
+
+		// override (BSIRagdollDriver)
+		bool HasRagdollImpl() override;                                                          // 01
+		bool Unk_02() override;                                                                  // 02
+		bool AddRagdollToPhysicsWorldImpl() override;                                            // 03
+		bool RemoveRagdollFromPhysicsWorldImpl() override;                                       // 04
+		void SetPhysicsWorldImpl(bhkWorld* a_world) override;                                    // 05
+		void ResetDriversImpl() override;                                                        // 06
+		void InitRagdollImpl() override;                                                         // 07
+		void UpdateRagdollConstraintsImpl() override;                                            // 08
+		void Unk_09() override;                                                                  // 09
+		void RemoveAttachmentsFromWorldImpl() override;                                          // 0A
+		void RestoreOriginalMassInRagdollImpl() override;                                        // 0B
+		void Unk_0C() override;                                                                  // 0C
+		void EaseInConstraintsImpl(float a_time) override;                                       // 0D
+		void Unk_0E() override;                                                                  // 0E
+		void Unk_0F() override;                                                                  // 0F
+		bool GetRagdollPoseAABBImpl(hkAabb& a_aabb) override;                                    // 10
+		void GetRagdollPhysicsWorldImpl(hknpBSWorld*& a_world, bhkWorld*& a_bhkWorld) override;  // 11
+		void RagdollInstanceCreatedImpl(hknpBSWorld* a_world) override;                          // 12
+		bool IsPhysicsDrivenImpl() override;                                                     // 13
+		void ReleaseRagdollImpl() override;                                                      // 14
+		void SetRagdollInWorldCacheValueImpl(bool a_inWorld) override;                           // 15
+
+		/**
+		 * The physics step listener's part before the step: drives the ragdoll toward the graph's pose
+		 * (hkbRagdollDriver::driveToPose) when the graph has a physics world.
+		 */
+		void BeforeWholePhysicsUpdate(void* a_buffer)
+		{
+			using func_t = decltype(&BShkbAnimationGraph::BeforeWholePhysicsUpdate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1348502, 2256836) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * The physics step listener's part after the step: maps the ragdoll's pose back onto the graph's
+		 * (hkbRagdollDriver::postPhysics).
+		 */
+		void AfterWholePhysicsUpdate(void* a_buffer, DeferredMove* a_move)
+		{
+			using func_t = decltype(&BShkbAnimationGraph::AfterWholePhysicsUpdate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1414229, 2256837) };  // VR: checked
+			return func(this, a_buffer, a_move);
+		}
+
+		/**
+		 * Writes the graph's pose to its bones when no ragdoll drives it; runs the foot IK only when the INI setting
+		 * bFootIK:Animation is set.
+		 */
+		void InterpPose(std::uint16_t a_bones, DeferredMove* a_move)
+		{
+			using func_t = decltype(&BShkbAnimationGraph::InterpPose);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1273937, 2256850) };  // VR: checked
+			return func(this, a_bones, a_move);
+		}
+
+		/**
+		 * Takes the events that Havok queued in a_context's event queue during an update; a_events may be null.
+		 */
+		void UseContextEventQueue(hkbContext& a_context, BSScrapArray<BSTTuple<BSFixedString, BSFixedString>>* a_events)
+		{
+			using func_t = decltype(&BShkbAnimationGraph::UseContextEventQueue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(777324, 2256852) };  // VR: checked
+			return func(this, a_context, a_events);
+		}
+
+		/**
+		 * Updates the graph by the update data's time step (its first float).
+		 */
+		void UpdateImpl(BSAnimationUpdateData& a_data)
+		{
+			using func_t = decltype(&BShkbAnimationGraph::UpdateImpl);
+			static REL::Relocation<func_t> func{ REL::RelocationID(800317, 2256858) };  // VR: checked
+			return func(this, a_data);
+		}
+
+		// members
+		hkbCharacter                 character;     // 1C8
+		BSTArray<BSFlattenedBoneRef> boneNodes;     // 2A0 - the character's animation skeleton's bones in target (BShkbUtils::CreateBoneMapping)
+		BSTArray<void*>              unk2B8;        // 2B8
+		BSTArray<void*>              unk2D0;        // 2D0
+		BSTSmallArray<void*, 1>      unk2E8;        // 2E8
+		BSTSmallArray<void*, 3>      unk300;        // 300
+		BSTSmallArray<void*, 3>      unk328;        // 328
+		float                        unk350;        // 350 - -FLT_MAX at first, counts down by UpdateImpl's step
+		float                        unk354;        // 354 - as unk350
+		BSSpinLock                   unk358;        // 358
+		BSFixedString                unk360;        // 360
+		std::uint64_t                unk368;        // 368
+		std::uint64_t                unk370;        // 370
+		std::uint64_t                unk378;        // 378
+		TESObjectREFR*               holder;        // 380 - the reference whose graph it is; null for a SimpleAnimationGraphManagerHolder's
+		NiAVObject*                  target;        // 388 - the 3D it animates (SetTargetImpl / GetTargetImpl)
+		std::uint64_t                unk390;        // 390
+		std::uint64_t                unk398;        // 398
+		std::uint64_t                unk3A0;        // 3A0
+		std::uint32_t                unk3A8;        // 3A8
+		float                        unk3AC;        // 3AC
+		std::uint32_t                unk3B0;        // 3B0
+		bhkWorld*                    physicsWorld;  // 3B8 - SetPhysicsWorldImpl's
+		std::uint32_t                unk3C0;        // 3C0
+		std::uint16_t                unk3C4;        // 3C4
+		std::uint8_t                 unk3C6;        // 3C6
+		bool                         unk3C7;        // 3C7 - the constructor's third argument
+		std::uint16_t                unk3C8;        // 3C8
+		std::uint8_t                 unk3CA;        // 3CA
+	};
+	static_assert(offsetof(BShkbAnimationGraph, character) == 0x1C8);
+	static_assert(sizeof(BShkbAnimationGraph) == 0x3D0);
+
+	namespace BShkbUtils
+	{
+		/**
+		 * Finds the bones of a_skeleton by name in a_root (as BShkbAnimationGraph::boneNodes): a_bones gets one entry per
+		 * bone, in the skeleton's order, with a null node for a bone a_root doesn't have. a_projectName isn't read.
+		 */
+		inline void CreateBoneMapping(const BSFixedString& a_projectName, const hkaSkeleton& a_skeleton, NiAVObject& a_root, BSTArray<BSFlattenedBoneRef>& a_bones)
+		{
+			using func_t = decltype(&CreateBoneMapping);
+			static REL::Relocation<func_t> func{ REL::RelocationID(167752, 2258068) };  // VR: tested
+			return func(a_projectName, a_skeleton, a_root, a_bones);
+		}
+
+		/**
+		 * The first animation binding of the hkaAnimationContainer in a loaded .hkx's container (BShkbHkxDB::hkxDBData::
+		 * rootLevelContainer), in a_binding (null when there is none). Returns the container's number of bindings, 0
+		 * without an animation container. a_name isn't read.
+		 */
+		inline std::int32_t RetrieveBindingFromContainer(hkRootLevelContainer& a_container, hkaAnimationBinding*& a_binding, const char* a_name)
+		{
+			using func_t = decltype(&RetrieveBindingFromContainer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(517701, 2258079) };  // VR: checked
+			return func(a_container, a_binding, a_name);
+		}
+	}
+}

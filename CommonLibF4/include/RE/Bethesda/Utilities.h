@@ -125,12 +125,24 @@ namespace RE
 			return func(a_graphHolder, a_infoOut);
 		}
 
+		/**
+		 * RequestAnimationSubGraph for a_race's sub-graph data instead of the actor's visuals race (that overload calls
+		 * this one with GetVisualsRace and a null a_arena). a_arena is where the engine keeps what it asked for by name;
+		 * pass null.
+		 */
+		inline bool RequestAnimationSubGraph(Actor& a_actor, TESRace& a_race, BSAnimationGraphManager& a_manager, std::int32_t& a_role, BSScrapArray<IKeywordFormBase*>& a_targetKeywords, IO_TASK_PRIORITY& a_priority, BSTSmallArray<SubgraphHandle, 2>& a_handles, BSTSmallArray<SubgraphIdentifier, 2>& a_identifiers, void* a_arena)
+		{
+			using func_t = bool (*)(Actor&, TESRace&, BSAnimationGraphManager&, std::int32_t&, BSScrapArray<IKeywordFormBase*>&, IO_TASK_PRIORITY&, BSTSmallArray<SubgraphHandle, 2>&, BSTSmallArray<SubgraphIdentifier, 2>&, void*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(969017, 2236383) };  // VR: checked
+			return func(a_actor, a_race, a_manager, a_role, a_targetKeywords, a_priority, a_handles, a_identifiers, a_arena);
+		}
+
 		// Asks for the sub-graphs that the target keywords pick for the actor's visuals race in a_role (an index of the
 		// race's sub-graph data), one handle and identifier per graph of a_manager. Load them with
 		// AnimationSystemUtils::IsAnimationSubGraphLoaded, free them with ReleaseSubGraph. False when the actor has no race.
 		inline bool RequestAnimationSubGraph(Actor& a_actor, BSAnimationGraphManager& a_manager, std::int32_t& a_role, BSScrapArray<IKeywordFormBase*>& a_targetKeywords, IO_TASK_PRIORITY& a_priority, BSTSmallArray<SubgraphHandle, 2>& a_handles, BSTSmallArray<SubgraphIdentifier, 2>& a_identifiers)
 		{
-			using func_t = decltype(&RequestAnimationSubGraph);
+			using func_t = bool (*)(Actor&, BSAnimationGraphManager&, std::int32_t&, BSScrapArray<IKeywordFormBase*>&, IO_TASK_PRIORITY&, BSTSmallArray<SubgraphHandle, 2>&, BSTSmallArray<SubgraphIdentifier, 2>&);
 			static REL::Relocation<func_t> func{ REL::RelocationID(185117, 2236382) };  // VR: tested
 			return func(a_actor, a_manager, a_role, a_targetKeywords, a_priority, a_handles, a_identifiers);
 		}

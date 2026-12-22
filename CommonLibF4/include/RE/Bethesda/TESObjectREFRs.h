@@ -225,6 +225,8 @@ namespace RE
 			return func(this, a_performModifyInitialAnimationStateC);
 		}
 
+		[[nodiscard]] bool HasAnimationGraphManager() const;
+
 		// Updates the holder's graph manager by a_delta seconds, between the Pre- and PostUpdateAnimationGraphManager
 		// virtuals. False when ShouldUpdateAnimation says no or there is no manager.
 		bool UpdateAnimationGraphManager(float a_delta)

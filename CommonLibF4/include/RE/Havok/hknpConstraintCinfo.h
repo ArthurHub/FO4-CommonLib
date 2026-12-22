@@ -40,12 +40,14 @@
 //   // Later: destroy it
 //   world->DestroyConstraints(&constraintId, 1);
 
+#include "RE/Havok/hkMemoryRouter.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpBodyId.h"
 
 namespace RE
 {
 	class hkpConstraintData;
+	class hkpConstraintMotor;
 	class hkTransformf;
 
 	/// hknpConstraintCinfo — parameters for creating a constraint between two bodies.
@@ -373,11 +375,10 @@ namespace RE
 	///   +0x30..+0x5F = body A reference frame (3x hkVector4f: twist, plane, normal)
 	///   +0x60..+0x6F = zero padding
 	///   +0x70..+0x9F = body B reference frame (3x hkVector4f)
-	///   +0xC2 = cone limit angle flag
-	///   +0xC4 = limit config (packed)
+	///   +0xC0 = the motor atom: +0xC2 enabled, +0xD0 target_bRca (3x hkVector4f), +0x100 the motors of twist, plane, cone
 	///   +0x138..+0x13B = twist limit min angle
 	///   +0x13C..+0x13F = twist limit max angle
-	///   +0x15C = motor strength (float, 1.0 = full)
+	///   +0x158 / +0x15C = cone limit min / max angle (-100 and 1 from the constructor)
 	///
 	/// VR addresses:
 	///   Constructor: 0x1419b1d50
@@ -385,7 +386,124 @@ namespace RE
 	struct hkpRagdollConstraintData : public hkpConstraintData
 	{
 	public:
-		std::uint8_t data[0x188];  // 18 — full ragdoll atom data (complex)
+		enum class MotorIndex : std::int32_t
+		{
+			kTwist = 0,
+			kPlane = 1,
+			kCone = 2
+		};
+
+		/**
+		 * Makes one with the engine's constructor (identity frames, its default limits, no motors) from Havok's heap,
+		 * with one reference, the caller's. The world takes its own when hknpWorld::CreateConstraint gets it.
+		 */
+		[[nodiscard]] static hkpRagdollConstraintData* Create()
+		{
+			void* memory = hkMemoryRouter::GetInstance().heap->BlockAlloc(0x1A0);
+			return memory ? static_cast<hkpRagdollConstraintData*>(memory)->ctor() : nullptr;
+		}
+
+		/**
+		 * Sets both bodies' frames, each in its own body's space: the pivot, and the twist and plane axes (normalized
+		 * here; the third axis is their cross product). Also sets the motor's target to body B's frame.
+		 */
+		void SetInBodySpace(const hkVector4f& a_pivotA, const hkVector4f& a_pivotB, const hkVector4f& a_planeAxisA, const hkVector4f& a_planeAxisB, const hkVector4f& a_twistAxisA, const hkVector4f& a_twistAxisB)
+		{
+			using func_t = decltype(&hkpRagdollConstraintData::SetInBodySpace);
+			static REL::Relocation<func_t> func{ REL::RelocationID(227284, 2262016) };  // VR: tested
+			return func(this, a_pivotA, a_pivotB, a_planeAxisA, a_planeAxisB, a_twistAxisA, a_twistAxisB);
+		}
+
+		/**
+		 * Gives the motor of one axis a_motor, which it holds a reference to, and gives back the old one's. Null takes
+		 * the motor away.
+		 */
+		void SetMotor(MotorIndex a_index, hkpConstraintMotor* a_motor)
+		{
+			using func_t = decltype(&hkpRagdollConstraintData::SetMotor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1329208, 2262019) };  // VR: tested
+			return func(this, a_index, a_motor);
+		}
+
+		// members: Havok's atoms from 0x20, each beginning with its 16-bit hkpConstraintAtom::AtomType
+		// RENAMED: data[0x188] (0x18) is these members now.
+		std::uint64_t       pad18;                         // 018
+		std::uint16_t       transformsType;                // 020 - 2, SET_LOCAL_TRANSFORMS
+		std::uint8_t        pad022[0xE];                   // 022
+		hkVector4f          transformA[4];                 // 030 - body A's frame: twist axis, plane axis, their cross product, pivot
+		hkVector4f          transformB[4];                 // 070 - body B's
+		std::uint16_t       setupStabilizationType;        // 0B0
+		bool                setupStabilizationEnabled;     // 0B2
+		std::uint8_t        pad0B3;                        // 0B3
+		float               maxLinImpulse;                 // 0B4
+		float               maxAngImpulse;                 // 0B8
+		float               maxAngle;                      // 0BC
+		std::uint16_t       ragdollMotorsType;             // 0C0
+		bool                ragdollMotorsEnabled;          // 0C2 - false from the constructor
+		std::uint8_t        pad0C3;                        // 0C3
+		std::int16_t        initializedOffset;             // 0C4 - places in the constraint's runtime: 0x90
+		std::int16_t        previousTargetAnglesOffset;    // 0C6 - 0x94
+		std::uint64_t       pad0C8;                        // 0C8
+		hkVector4f          target_bRca[3];                // 0D0 - the motors' target, as SetInBodySpace leaves it: body B's rotation
+		hkpConstraintMotor* motors[3];                     // 100 - by MotorIndex; SetMotor sets them
+		std::uint64_t       pad118;                        // 118
+		std::uint16_t       angFrictionType;               // 120
+		bool                angFrictionEnabled;            // 122
+		std::uint8_t        firstFrictionAxis;             // 123 - 0 from the constructor
+		std::uint8_t        numFrictionAxes;               // 124 - 3
+		std::uint8_t        pad125[3];                     // 125
+		float               maxFrictionTorque;             // 128
+		std::uint32_t       pad12C;                        // 12C
+		std::uint16_t       twistLimitType;                // 130
+		bool                twistLimitEnabled;             // 132
+		std::uint8_t        twistAxis;                     // 133
+		std::uint8_t        refAxis;                       // 134
+		std::uint8_t        pad135[3];                     // 135
+		float               twistMinAngle;                 // 138 - radians
+		float               twistMaxAngle;                 // 13C
+		float               twistAngularLimitsTauFactor;   // 140
+		std::uint8_t        pad144[0xC];                   // 144
+		std::uint16_t       coneLimitType;                 // 150
+		bool                coneLimitEnabled;              // 152
+		std::uint8_t        coneTwistAxisInA;              // 153
+		std::uint8_t        coneRefAxisInB;                // 154
+		std::uint8_t        coneAngleMeasurementMode;      // 155
+		std::uint8_t        coneMemOffsetToAngleOffset;    // 156
+		std::uint8_t        pad157;                        // 157
+		float               coneMinAngle;                  // 158
+		float               coneMaxAngle;                  // 15C
+		float               coneAngularLimitsTauFactor;    // 160
+		std::uint8_t        pad164[0xC];                   // 164
+		std::uint16_t       planesLimitType;               // 170
+		bool                planesLimitEnabled;            // 172
+		std::uint8_t        planesTwistAxisInA;            // 173
+		std::uint8_t        planesRefAxisInB;              // 174
+		std::uint8_t        planesAngleMeasurementMode;    // 175 - 1 from the constructor
+		std::uint8_t        planesMemOffsetToAngleOffset;  // 176
+		std::uint8_t        pad177;                        // 177
+		float               planesMinAngle;                // 178
+		float               planesMaxAngle;                // 17C
+		float               planesAngularLimitsTauFactor;  // 180
+		std::uint8_t        pad184[0xC];                   // 184
+		std::uint16_t       ballSocketType;                // 190
+		std::uint8_t        solvingMethod;                 // 192
+		std::uint8_t        bodiesToNotify;                // 193
+		std::uint8_t        velocityStabilizationFactor;   // 194
+		bool                enableLinearImpulseLimit;      // 195
+		std::uint16_t       pad196;                        // 196
+		float               breachImpulse;                 // 198
+		float               inertiaStabilizationFactor;    // 19C
+
+	private:
+		hkpRagdollConstraintData* ctor()
+		{
+			using func_t = decltype(&hkpRagdollConstraintData::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(282104, 2262013) };  // VR: tested
+			return func(this);
+		}
 	};
 	static_assert(sizeof(hkpRagdollConstraintData) == 0x1A0);
+	static_assert(offsetof(hkpRagdollConstraintData, motors) == 0x100);
+	static_assert(offsetof(hkpRagdollConstraintData, coneMaxAngle) == 0x15C);
+	static_assert(offsetof(hkpRagdollConstraintData, inertiaStabilizationFactor) == 0x19C);
 }

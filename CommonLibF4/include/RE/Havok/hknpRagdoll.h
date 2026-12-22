@@ -1,0 +1,116 @@
+#pragma once
+
+#include "RE/Bethesda/bhkPhysicsSystem.h"
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkMatrix3.h"
+#include "RE/Havok/hkMemoryRouter.h"
+#include "RE/Havok/hkRefPtr.h"
+#include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hknpPhysicsSystem.h"
+#include "RE/Havok/hknpWorld.h"
+
+namespace RE
+{
+	class hkaSkeleton;
+	class hkTransformf;
+
+	/**
+	 * A ragdoll's template: the physics system's bodies and constraints, its skeleton, and the body of each bone.
+	 * Offsets from Havok's reflection data in the four exes.
+	 */
+	struct __declspec(novtable) hknpRagdollData :
+		public hknpPhysicsSystemData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpRagdollData };
+		static constexpr auto VTABLE{ VTABLE::hknpRagdollData };
+
+		// members
+		hkRefPtr<const hkaSkeleton> skeleton;       // 78
+		hkArray<std::int32_t>       boneToBodyMap;  // 80 - an index of the system's bodies, -1 for a bone without one
+	};
+	static_assert(sizeof(hknpRagdollData) == 0x90);
+
+	/**
+	 * A ragdoll in a world: the physics system's bodies and constraints (constraint i joins body i + 1 to its parent),
+	 * with the skeleton and the body of each bone. hkbnpRagdollInterface::ragdoll holds a character's.
+	 */
+	class __declspec(novtable) hknpRagdoll :
+		public hknpPhysicsSystem  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpRagdoll };
+		static constexpr auto VTABLE{ VTABLE::hknpRagdoll };
+
+		/**
+		 * Makes one from a_data's bodies and constraints in a_world, placed by a_transform, from Havok's heap, with one
+		 * reference, the caller's. a_additionFlags and a_flags are those of hknpWorld::AddBodies and hknpPhysicsSystem.
+		 */
+		[[nodiscard]] static hknpRagdoll* Create(const hknpRagdollData* a_data, hknpWorld* a_world, const hkTransformf& a_transform, hknpWorld::AdditionMode a_additionMode = hknpWorld::AdditionMode::kAddBodyNow, std::uint8_t a_additionFlags = 0, Flags a_flags = Flags::kDefaultFlags)
+		{
+			void* memory = hkMemoryRouter::GetInstance().heap->BlockAlloc(0x58);
+			return memory ? static_cast<hknpRagdoll*>(memory)->ctor(a_data, a_world, a_transform, a_additionMode, a_additionFlags, a_flags) : nullptr;
+		}
+
+		// members
+		hkRefPtr<const hkaSkeleton> skeleton;       // 40 - the data's
+		hkArray<std::int32_t>       boneToBodyMap;  // 48 - a copy of the data's
+
+	private:
+		hknpRagdoll* ctor(const hknpRagdollData* a_data, hknpWorld* a_world, const hkTransformf& a_transform, hknpWorld::AdditionMode a_additionMode, std::uint8_t a_additionFlags, Flags a_flags)
+		{
+			using func_t = decltype(&hknpRagdoll::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(921077, 2261461) };  // VR: tested
+			return func(this, a_data, a_world, a_transform, a_additionMode, a_additionFlags, a_flags);
+		}
+	};
+	static_assert(sizeof(hknpRagdoll) == 0x58);
+
+	/**
+	 * Drives a ragdoll's bodies toward a pose: the base of the motor and keyframe-hierarchy controllers.
+	 */
+	class __declspec(novtable) hknpRagdollController :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpRagdollController };
+		static constexpr auto VTABLE{ VTABLE::hknpRagdollController };
+
+		// add
+		virtual void Unk_04();  // 04 - none in the base
+
+		// members
+		hkRefPtr<hknpRagdoll>   ragdoll;  // 10
+		float                   unk18;    // 18 - 1.0 from the constructor
+		std::uint32_t           pad1C;    // 1C
+		hkArray<hkQsTransformf> unk20;    // 20 - one per bone of the ragdoll's skeleton
+		hkArray<void*>          unk30;    // 30
+	};
+	static_assert(sizeof(hknpRagdollController) == 0x40);
+
+	/**
+	 * Drives a ragdoll through its constraints' motors: the one hkbnpRagdollPoweredConstraintController makes.
+	 */
+	class __declspec(novtable) hknpRagdollMotorController :
+		public hknpRagdollController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpRagdollMotorController };
+		static constexpr auto VTABLE{ VTABLE::hknpRagdollMotorController };
+
+		/**
+		 * Gives the motors of the ragdoll's limited-hinge and ragdoll constraints their targets in the world (the
+		 * constraint of each bone with a body). Does nothing when unk18 isn't above 0 and unk40 is off.
+		 */
+		void UpdateMotors()
+		{
+			using func_t = decltype(&hknpRagdollMotorController::UpdateMotors);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1327219, 2266071) };  // VR: tested
+			return func(this);
+		}
+
+		// members
+		bool unk40;  // 40 - true from the constructor
+	};
+	static_assert(sizeof(hknpRagdollMotorController) == 0x48);
+}

@@ -1,0 +1,175 @@
+#pragma once
+
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkRefPtr.h"
+#include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkbRagdollDriver.h"
+#include "RE/Havok/hknpBodyId.h"
+#include "RE/Havok/hknpRagdoll.h"
+
+namespace RE
+{
+	class hkbCharacterSetup;
+	class hkbnpPhysicsInterface;
+	class hknpWorld;
+	class hkRootLevelContainer;
+	struct hkbConstraintInstanceSetup;
+	struct hkbConstraintSetup;
+
+	/**
+	 * Ray casts for Havok Animation: the second base of hkbPhysicsInterface, at 0x10.
+	 */
+	class __declspec(novtable) hkaRaycastInterface
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkaRaycastInterface };
+		static constexpr auto VTABLE{ VTABLE::hkaRaycastInterface };
+
+		virtual ~hkaRaycastInterface();  // 00
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+	};
+	static_assert(sizeof(hkaRaycastInterface) == 0x8);
+
+	class __declspec(novtable) hkbSpatialQueryInterface :
+		public hkaRaycastInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbSpatialQueryInterface };
+		static constexpr auto VTABLE{ VTABLE::hkbSpatialQueryInterface };
+
+		// add
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+	};
+	static_assert(sizeof(hkbSpatialQueryInterface) == 0x8);
+
+	/**
+	 * Havok Behavior's view of a physics world: makes ragdoll interfaces and controllers, and moves bodies.
+	 * The engine's is an hkbnpPhysicsInterface (bhkWorld::behaviorInterface).
+	 */
+	class __declspec(novtable) hkbPhysicsInterface :
+		public hkReferencedObject,       // 00
+		public hkbSpatialQueryInterface  // 10
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbPhysicsInterface };
+		static constexpr auto VTABLE{ VTABLE::hkbPhysicsInterface };
+
+		// add
+		virtual hkbRagdollInterface*  CreateRagdollInterface(hkbCharacterSetup* a_setup, hkRootLevelContainer& a_container);                            // 04
+		virtual void                  Unk_05();                                                                                                         // 05
+		virtual hkbRagdollController* CreateRagdollController(hkbRagdollControllerSetup& a_setup, hkbRagdollControllerInstanceSetup& a_instanceSetup);  // 06
+		virtual void                  Unk_07();                                                                                                         // 07
+		virtual bool                  IsCollisionEnabled(std::uint32_t a_filterInfoA, std::uint32_t a_filterInfoB);                                     // 08
+		virtual void                  GetGravity(hkVector4f& a_gravity);                                                                                // 09
+		virtual void                  Step(float a_deltaTime);                                                                                          // 0A
+		virtual void                  EndFrame();                                                                                                       // 0B
+		virtual void                  GetRigidBodyCenterOfMassImpl(hkReferencedObject* a_body, hkVector4f& a_centerOfMass);                             // 0C
+		virtual void                  SetRigidBodyTransformImpl(hkReferencedObject* a_body, const hkQsTransformf& a_transform);                         // 0D
+		virtual void                  GetRigidBodyTransformImpl(hkReferencedObject* a_body, hkQsTransformf& a_transform);                               // 0E
+		virtual void                  GetRigidBodyFutureTransformImpl(hkReferencedObject* a_body, float a_time, hkQsTransformf& a_transform);           // 0F
+		virtual void                  GetRigidBodyLocalFrameImpl(hkReferencedObject* a_body);                                                           // 10
+		virtual void                  SetRigidBodyLinearVelocityImpl(hkReferencedObject* a_body, const hkVector4f& a_velocity);                         // 11
+		virtual void                  GetRigidBodyLinearVelocityImpl(hkReferencedObject* a_body, hkVector4f& a_velocity);                               // 12
+		virtual void                  SetRigidBodyAngularVelocityImpl(hkReferencedObject* a_body, const hkVector4f& a_velocity);                        // 13
+		virtual void                  GetRigidBodyAngularVelocityImpl(hkReferencedObject* a_body, hkVector4f& a_velocity);                              // 14
+		virtual void                  GetRigidBodyTypeImpl(hkReferencedObject* a_body);                                                                 // 15
+		virtual void                  SetRigidBodyTypeImpl(hkReferencedObject* a_body, std::int32_t a_type, hkbRagdollInterface* a_ragdoll);            // 16
+		virtual std::uint32_t         GetRigidBodyCollisionFilterInfoImpl(hkReferencedObject* a_body);                                                  // 17
+		virtual void                  SetRigidBodyCollisionFilterInfoImpl(hkReferencedObject* a_body, std::uint32_t a_filterInfo);                      // 18
+		virtual void                  DisableRigidBodyCollisionImpl(hkReferencedObject* a_bodyA, hkReferencedObject* a_bodyB, std::int32_t a_disable);  // 19
+		virtual void                  Unk_1A();                                                                                                         // 1A
+		virtual void                  Unk_1B();                                                                                                         // 1B
+		virtual void                  CreateConstraintImpl(hkbConstraintSetup& a_setup, hkbConstraintInstanceSetup& a_instanceSetup);                   // 1C
+		virtual void                  RemoveConstraintImpl(hkReferencedObject* a_constraint);                                                           // 1D
+	};
+	static_assert(sizeof(hkbPhysicsInterface) == 0x18);
+
+	/**
+	 * Havok Behavior's interface to an hknpWorld: bhkWorld::behaviorInterface.
+	 */
+	class __declspec(novtable) hkbnpPhysicsInterface :
+		public hkbPhysicsInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbnpPhysicsInterface };
+		static constexpr auto VTABLE{ VTABLE::hkbnpPhysicsInterface };
+
+		// add
+		virtual void AddEntity(hkReferencedObject* a_entity);      // 1E
+		virtual void RemoveEntity(hkReferencedObject* a_entity);   // 1F
+		virtual void DestroyEntity(hkReferencedObject* a_entity);  // 20
+
+		// members
+		hkRefPtr<hknpWorld>          world;  // 18
+		hkRefPtr<hkReferencedObject> unk20;  // 20
+		hkRefPtr<hkReferencedObject> unk28;  // 28
+		std::uint64_t                unk30;  // 30
+		std::int32_t                 unk38;  // 38 - -15 from the constructor
+		std::uint32_t                pad3C;  // 3C
+		std::uint16_t                unk40;  // 40 - 0x8000 from the constructor
+		std::uint16_t                pad42;  // 42
+		std::uint32_t                pad44;  // 44
+		void*                        unk48;  // 48
+		hkArray<void*>               unk50;  // 50
+		hkArray<void*>               unk60;  // 60
+		hkArray<void*>               unk70;  // 70
+		hkArray<void*>               unk80;  // 80
+		hkArray<void*>               unk90;  // 90
+	};
+	static_assert(sizeof(hkbnpPhysicsInterface) == 0xA0);
+
+	/**
+	 * A character's ragdoll in an hknpWorld: hkbCharacter::ragdollInterface and hkbRagdollDriver::ragdollInterface.
+	 */
+	class __declspec(novtable) hkbnpRagdollInterface :
+		public hkbRagdollInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbnpRagdollInterface };
+		static constexpr auto VTABLE{ VTABLE::hkbnpRagdollInterface };
+
+		/**
+		 * Marks the bone of a_body disabled (or enabled again), for UpdateConstraints, which leaves the constraints of a
+		 * disabled bone as they are. Does nothing for a body that isn't one of the ragdoll's bones.
+		 */
+		void SetRigidBodyDisabled(hknpBodyId a_body, bool a_disabled)
+		{
+			using func_t = decltype(&hkbnpRagdollInterface::SetRigidBodyDisabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(742339, 2258496) };  // VR: tested
+			return func(this, a_body, a_disabled);
+		}
+
+		// members
+		hkRefPtr<hkbnpPhysicsInterface> physicsInterface;  // 10 - the constructor's
+		hkRefPtr<hknpRagdoll>           ragdoll;           // 18 - made by the constructor from the ragdoll data
+		hkArray<void*>                  unk20;             // 20
+		hkArray<void*>                  unk30;             // 30
+		hkArray<std::uint32_t>          disabledBones;     // 40 - a bit per bone of the ragdoll's skeleton: SetRigidBodyDisabled
+		std::uint32_t                   unk50;             // 50
+		std::uint32_t                   pad54;             // 54
+		bool                            unk58;             // 58
+	};
+	static_assert(sizeof(hkbnpRagdollInterface) == 0x60);
+	static_assert(offsetof(hkbnpRagdollInterface, ragdoll) == 0x18);
+
+	/**
+	 * The ragdoll driver's powered controller (hkbRagdollDriver::ragdollPoweredController): moves the ragdoll through
+	 * its constraints' motors, with its motor controller.
+	 */
+	class __declspec(novtable) hkbnpRagdollPoweredConstraintController :
+		public hkbRagdollController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbnpRagdollPoweredConstraintController };
+		static constexpr auto VTABLE{ VTABLE::hkbnpRagdollPoweredConstraintController };
+
+		// members
+		hknpRagdollMotorController* motorController;  // 10 - made by the constructor for the interface's ragdoll
+	};
+	static_assert(sizeof(hkbnpRagdollPoweredConstraintController) == 0x18);
+}

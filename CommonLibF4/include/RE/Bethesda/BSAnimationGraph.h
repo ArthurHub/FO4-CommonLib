@@ -10,6 +10,7 @@ namespace RE
 	class AnimVariableCacheInfo;
 	class BSAnimationGraphChannel;
 	class BShkbAnimationGraph;
+	class bhkWorld;
 	class hkbVariableValue;
 	class hkbAnimationBindingWithTriggers;
 	class NiAVObject;
@@ -17,6 +18,182 @@ namespace RE
 	enum class IO_TASK_PRIORITY;
 
 	struct SubgraphHandle;
+
+	/**
+	 * The functors the engine runs over a manager's graphs (BSAnimationGraphManager::ForEachAnimationGraph). Each calls one
+	 * BSIRagdollDriver function of a graph. The doc of each says which.
+	 */
+	namespace RagdollSystemUtils
+	{
+		/**
+		 * Sets hasRagdoll when a graph has a ragdoll (HasRagdollImpl) and stops there.
+		 */
+		struct HasRagdollFunctor
+		{
+		public:
+			/**
+			 * Runs on one graph (a null one is skipped). Returns true to go on to the next graph.
+			 */
+			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
+			{
+				using func_t = bool (*)(HasRagdollFunctor*, BSTSmartPointer<BShkbAnimationGraph>&);
+				static REL::Relocation<func_t> func{ REL::VariantID(1399095, 2214608, 0x8118A0) };  // VR: tested
+				return func(this, a_graph);
+			}
+
+			// members
+			bool hasRagdoll{ false };  // 0
+		};
+		static_assert(sizeof(HasRagdollFunctor) == 0x1);
+
+		/**
+		 * Adds each graph's ragdoll to its physics world (AddRagdollToPhysicsWorldImpl); added is set once any call returns true.
+		 */
+		struct AddRagdollToWorldFunctor
+		{
+		public:
+			/**
+			 * Runs on one graph (a null one is skipped). Returns true to go on to the next graph.
+			 */
+			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
+			{
+				using func_t = bool (*)(AddRagdollToWorldFunctor*, BSTSmartPointer<BShkbAnimationGraph>&);
+				static REL::Relocation<func_t> func{ REL::VariantID(1039942, 2214610, 0x811940) };  // VR: tested
+				return func(this, a_graph);
+			}
+
+			// members
+			bool added{ false };  // 0
+		};
+		static_assert(sizeof(AddRagdollToWorldFunctor) == 0x1);
+
+		/**
+		 * Takes each graph's ragdoll out of its physics world (RemoveRagdollFromPhysicsWorldImpl); removed is set once any call returns true.
+		 */
+		struct RemoveRagdollFromWorldFunctor
+		{
+		public:
+			/**
+			 * Runs on one graph (a null one is skipped). Returns true to go on to the next graph.
+			 */
+			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
+			{
+				using func_t = bool (*)(RemoveRagdollFromWorldFunctor*, BSTSmartPointer<BShkbAnimationGraph>&);
+				static REL::Relocation<func_t> func{ REL::VariantID(428366, 2214609, 0x8118F0) };  // VR: tested
+				return func(this, a_graph);
+			}
+
+			// members
+			bool removed{ false };  // 0
+		};
+		static_assert(sizeof(RemoveRagdollFromWorldFunctor) == 0x1);
+
+		/**
+		 * Gives each graph the physics world `world` (SetPhysicsWorldImpl) and sets done. A graph without a world can't take its ragdoll out of one.
+		 */
+		struct SetPhysicsWorldFunctor
+		{
+		public:
+			/**
+			 * Runs on one graph (a null one is skipped). Returns true to go on to the next graph.
+			 */
+			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
+			{
+				using func_t = bool (*)(SetPhysicsWorldFunctor*, BSTSmartPointer<BShkbAnimationGraph>&);
+				static REL::Relocation<func_t> func{ REL::VariantID(69396, 2214611, 0x811990) };  // VR: tested
+				return func(this, a_graph);
+			}
+
+			// members
+			bhkWorld* world{ nullptr };  // 0
+			bool      done{ false };     // 8
+		};
+		static_assert(sizeof(SetPhysicsWorldFunctor) == 0x10);
+
+		/**
+		 * Resets each graph's ragdoll driver (ResetDriversImpl) and sets done.
+		 */
+		struct ResetDriversFunctor
+		{
+		public:
+			/**
+			 * Runs on one graph (a null one is skipped). Returns true to go on to the next graph.
+			 */
+			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
+			{
+				using func_t = bool (*)(ResetDriversFunctor*, BSTSmartPointer<BShkbAnimationGraph>&);
+				static REL::Relocation<func_t> func{ REL::VariantID(1385332, 2214612, 0x8119C0) };  // VR: tested
+				return func(this, a_graph);
+			}
+
+			// members
+			bool done{ false };  // 0
+		};
+		static_assert(sizeof(ResetDriversFunctor) == 0x1);
+
+		/**
+		 * Calls each graph's UpdateRagdollConstraintsImpl and sets done.
+		 */
+		struct UpdateRagdollConstraints
+		{
+		public:
+			/**
+			 * Runs on one graph (a null one is skipped). Returns true to go on to the next graph.
+			 */
+			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
+			{
+				using func_t = bool (*)(UpdateRagdollConstraints*, BSTSmartPointer<BShkbAnimationGraph>&);
+				static REL::Relocation<func_t> func{ REL::VariantID(853503, 2214614, 0x811A20) };  // VR: tested
+				return func(this, a_graph);
+			}
+
+			// members
+			bool done{ false };  // 0
+		};
+		static_assert(sizeof(UpdateRagdollConstraints) == 0x1);
+
+		/**
+		 * Calls each graph's RemoveAttachmentsFromWorldImpl and sets done.
+		 */
+		struct RemoveAttachmentsFromWorldFunctor
+		{
+		public:
+			/**
+			 * Runs on one graph (a null one is skipped). Returns true to go on to the next graph.
+			 */
+			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
+			{
+				using func_t = bool (*)(RemoveAttachmentsFromWorldFunctor*, BSTSmartPointer<BShkbAnimationGraph>&);
+				static REL::Relocation<func_t> func{ REL::VariantID(55454, 2214617, 0x811AB0) };  // VR: tested
+				return func(this, a_graph);
+			}
+
+			// members
+			bool done{ false };  // 0
+		};
+		static_assert(sizeof(RemoveAttachmentsFromWorldFunctor) == 0x1);
+
+		/**
+		 * Calls each graph's RestoreOriginalMassInRagdollImpl and sets done.
+		 */
+		struct RestoreOriginalMassInRagdollFunctor
+		{
+		public:
+			/**
+			 * Runs on one graph (a null one is skipped). Returns true to go on to the next graph.
+			 */
+			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
+			{
+				using func_t = bool (*)(RestoreOriginalMassInRagdollFunctor*, BSTSmartPointer<BShkbAnimationGraph>&);
+				static REL::Relocation<func_t> func{ REL::VariantID(1371542, 2214618, 0x811AE0) };  // VR: tested
+				return func(this, a_graph);
+			}
+
+			// members
+			bool done{ false };  // 0
+		};
+		static_assert(sizeof(RestoreOriginalMassInRagdollFunctor) == 0x1);
+	}
 
 	struct BSAnimationGraphEvent
 	{
@@ -98,6 +275,115 @@ namespace RE
 			using func_t = decltype(&BSAnimationGraphManager::SetTargets);
 			static REL::Relocation<func_t> func{ REL::RelocationID(231694, 2256659) };  // VR: tested
 			return func(this, a_targets, a_flag);
+		}
+
+		/**
+		 * Runs a_functor on each graph, under updateLock, until it returns false. a_functor takes a
+		 * BSTSmartPointer<BShkbAnimationGraph>& (null for an empty slot) and returns bool. The engine's own instances,
+		 * the overloads below, are the same loop; 1.10.984 and later have them only inlined into their callers, so there
+		 * the overloads run this one. ResetDriversFunctor and the "is any graph physics driven" test (IsPhysicsDrivenImpl)
+		 * have no instance of their own on any runtime.
+		 */
+		template <class F>
+		void ForEachAnimationGraph(F&& a_functor)
+		{
+			const BSAutoLock locker(updateLock);
+			for (auto& entry : graph) {
+				if (!a_functor(entry)) {
+					break;
+				}
+			}
+		}
+
+		/**
+		 * The engine's ForEachAnimationGraph with RagdollSystemUtils::HasRagdollFunctor.
+		 */
+		void ForEachAnimationGraph(RagdollSystemUtils::HasRagdollFunctor& a_functor)
+		{
+			if (REL::Module::IsNG()) {
+				return ForEachAnimationGraph<RagdollSystemUtils::HasRagdollFunctor&>(a_functor);
+			}
+			using func_t = void (*)(BSAnimationGraphManager*, RagdollSystemUtils::HasRagdollFunctor&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(378824, 0) };  // VR: tested
+			return func(this, a_functor);
+		}
+
+		/**
+		 * The engine's ForEachAnimationGraph with RagdollSystemUtils::AddRagdollToWorldFunctor.
+		 */
+		void ForEachAnimationGraph(RagdollSystemUtils::AddRagdollToWorldFunctor& a_functor)
+		{
+			if (REL::Module::IsNG()) {
+				return ForEachAnimationGraph<RagdollSystemUtils::AddRagdollToWorldFunctor&>(a_functor);
+			}
+			using func_t = void (*)(BSAnimationGraphManager*, RagdollSystemUtils::AddRagdollToWorldFunctor&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(258136, 0) };  // VR: tested
+			return func(this, a_functor);
+		}
+
+		/**
+		 * The engine's ForEachAnimationGraph with RagdollSystemUtils::RemoveRagdollFromWorldFunctor.
+		 */
+		void ForEachAnimationGraph(RagdollSystemUtils::RemoveRagdollFromWorldFunctor& a_functor)
+		{
+			if (REL::Module::IsNG()) {
+				return ForEachAnimationGraph<RagdollSystemUtils::RemoveRagdollFromWorldFunctor&>(a_functor);
+			}
+			using func_t = void (*)(BSAnimationGraphManager*, RagdollSystemUtils::RemoveRagdollFromWorldFunctor&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(385024, 0) };  // VR: tested
+			return func(this, a_functor);
+		}
+
+		/**
+		 * The engine's ForEachAnimationGraph with RagdollSystemUtils::SetPhysicsWorldFunctor.
+		 */
+		void ForEachAnimationGraph(RagdollSystemUtils::SetPhysicsWorldFunctor& a_functor)
+		{
+			if (REL::Module::IsNG()) {
+				return ForEachAnimationGraph<RagdollSystemUtils::SetPhysicsWorldFunctor&>(a_functor);
+			}
+			using func_t = void (*)(BSAnimationGraphManager*, RagdollSystemUtils::SetPhysicsWorldFunctor&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(683498, 0) };  // VR: tested
+			return func(this, a_functor);
+		}
+
+		/**
+		 * The engine's ForEachAnimationGraph with RagdollSystemUtils::UpdateRagdollConstraints.
+		 */
+		void ForEachAnimationGraph(RagdollSystemUtils::UpdateRagdollConstraints& a_functor)
+		{
+			if (REL::Module::IsNG()) {
+				return ForEachAnimationGraph<RagdollSystemUtils::UpdateRagdollConstraints&>(a_functor);
+			}
+			using func_t = void (*)(BSAnimationGraphManager*, RagdollSystemUtils::UpdateRagdollConstraints&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(502807, 0) };  // VR: tested
+			return func(this, a_functor);
+		}
+
+		/**
+		 * The engine's ForEachAnimationGraph with RagdollSystemUtils::RemoveAttachmentsFromWorldFunctor.
+		 */
+		void ForEachAnimationGraph(RagdollSystemUtils::RemoveAttachmentsFromWorldFunctor& a_functor)
+		{
+			if (REL::Module::IsNG()) {
+				return ForEachAnimationGraph<RagdollSystemUtils::RemoveAttachmentsFromWorldFunctor&>(a_functor);
+			}
+			using func_t = void (*)(BSAnimationGraphManager*, RagdollSystemUtils::RemoveAttachmentsFromWorldFunctor&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1542452, 0) };  // VR: tested
+			return func(this, a_functor);
+		}
+
+		/**
+		 * The engine's ForEachAnimationGraph with RagdollSystemUtils::RestoreOriginalMassInRagdollFunctor.
+		 */
+		void ForEachAnimationGraph(RagdollSystemUtils::RestoreOriginalMassInRagdollFunctor& a_functor)
+		{
+			if (REL::Module::IsNG()) {
+				return ForEachAnimationGraph<RagdollSystemUtils::RestoreOriginalMassInRagdollFunctor&>(a_functor);
+			}
+			using func_t = void (*)(BSAnimationGraphManager*, RagdollSystemUtils::RestoreOriginalMassInRagdollFunctor&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1053928, 0) };  // VR: tested
+			return func(this, a_functor);
 		}
 	};
 	static_assert(sizeof(BSAnimationGraphManager) == 0xE0);
