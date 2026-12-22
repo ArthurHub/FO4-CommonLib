@@ -94,6 +94,7 @@ namespace RE
 	class BGSVoiceType;
 	class BSIAudioEffectVisitorBase;
 	class EnchantmentItem;
+	class ExtraDataList;
 	class NavMesh;
 	class NiAVObject;
 	class NiProperty;
@@ -1271,6 +1272,27 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSPickupPutdownSounds };
 		static constexpr auto VTABLE{ VTABLE::BGSPickupPutdownSounds };
 
+		/**
+		 * The pickup sound of a form's BGSPickupPutdownSounds; with a_useDefault, when it has none, the default object of
+		 * its form type (a generic one for the rest). Null when neither.
+		 */
+		[[nodiscard]] static BGSSoundDescriptorForm* GetPickupSound(TESForm* a_form, bool a_useDefault)
+		{
+			using func_t = decltype(&BGSPickupPutdownSounds::GetPickupSound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(912916, 2192847) };  // VR: tested
+			return func(a_form, a_useDefault);
+		}
+
+		/**
+		 * The putdown sound, as GetPickupSound.
+		 */
+		[[nodiscard]] static BGSSoundDescriptorForm* GetPutdownSound(TESForm* a_form, bool a_useDefault)
+		{
+			using func_t = decltype(&BGSPickupPutdownSounds::GetPutdownSound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(460044, 2192848) };  // VR: tested
+			return func(a_form, a_useDefault);
+		}
+
 		// members
 		BGSSoundDescriptorForm* pickupSound;   // 08
 		BGSSoundDescriptorForm* putdownSound;  // 10
@@ -1568,6 +1590,27 @@ namespace RE
 		[[nodiscard]] EnchantmentItem* GetBaseEnchanting() const noexcept { return formEnchanting; }
 		void                           SetBaseCharge(std::uint16_t a_amount) noexcept { amountOfEnchantment = a_amount; }
 		void                           SetBaseEnchanting(EnchantmentItem* a_ench) noexcept { formEnchanting = a_ench; }
+
+		/**
+		 * The enchantment of an object: its TESEnchantableForm's formEnchanting, else the one a_extra adds (an instance's
+		 * enchantment).
+		 */
+		[[nodiscard]] static EnchantmentItem* GetFormEnchanting(TESForm* a_form, ExtraDataList* a_extra)
+		{
+			using func_t = decltype(&TESEnchantableForm::GetFormEnchanting);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1184062, 2193031) };  // VR: tested
+			return func(a_form, a_extra);
+		}
+
+		/**
+		 * The enchantment charge of an object: its amountOfEnchantment when not 0, else the one a_extra holds.
+		 */
+		[[nodiscard]] static std::uint16_t GetFormBaseCharge(TESForm* a_form, ExtraDataList* a_extra)
+		{
+			using func_t = decltype(&TESEnchantableForm::GetFormBaseCharge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1090692, 2193032) };  // VR: tested
+			return func(a_form, a_extra);
+		}
 
 		// members
 		EnchantmentItem*                                      formEnchanting;       // 08

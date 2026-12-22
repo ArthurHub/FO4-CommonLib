@@ -1,6 +1,8 @@
 #pragma once
 
+#include "RE/Bethesda/BSInputEventSingleUser.h"
 #include "RE/Bethesda/BSSoundHandle.h"
+#include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/ReferenceEffectController.h"
 #include "RE/Bethesda/TESForms.h"
 
@@ -8,12 +10,18 @@ namespace RE
 {
 	class Actor;
 	class ActiveEffect;
+	class ActorCause;
+	class ActorValueInfo;
 	class EffectItem;
 	class MagicItem;
 	class MagicTarget;
+	class MenuModeChangeEvent;
+	class MenuOpenCloseEvent;
 	class ReferenceEffect;
 	class TESForm;
 	class TESObjectREFR;
+
+	struct ActorInventoryEvent;
 
 	namespace MagicSystem
 	{
@@ -86,4 +94,476 @@ namespace RE
 	static_assert(sizeof(ActiveEffect) == 0x98);
 	// where ActiveEffectReferenceEffectController::GetElapsedTime reads it on every runtime (VR 0xCC44B0, 1.10.163 0xC7D800)
 	static_assert(offsetof(ActiveEffect, elapsedSeconds) == 0x78);
+
+	/**
+	 * An effect that changes an actor value (actorValue) by its magnitude.
+	 */
+	class __declspec(novtable) ValueModifierEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ValueModifierEffect };
+		static constexpr auto VTABLE{ VTABLE::ValueModifierEffect };
+
+		// members
+		ActorValueInfo* actorValue;  // 98 - the effect's primary actor value (EffectSetting data.primaryAV)
+		std::uint32_t   unkA0;       // A0
+	};
+	static_assert(sizeof(ValueModifierEffect) == 0xA8);
+
+	class __declspec(novtable) AbsorbEffect :
+		public ValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AbsorbEffect };
+		static constexpr auto VTABLE{ VTABLE::AbsorbEffect };
+	};
+	static_assert(sizeof(AbsorbEffect) == 0xA8);
+
+	class __declspec(novtable) AccumulatingValueModifierEffect :
+		public ValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AccumulatingValueModifierEffect };
+		static constexpr auto VTABLE{ VTABLE::AccumulatingValueModifierEffect };
+
+		// members
+		std::uint32_t unkA8;  // A8
+		float         unkAC;  // AC - the effect item's magnitude
+		std::uint32_t unkB0;  // B0
+	};
+	static_assert(sizeof(AccumulatingValueModifierEffect) == 0xB8);
+
+	class __declspec(novtable) DamageEffect :
+		public ValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DamageEffect };
+		static constexpr auto VTABLE{ VTABLE::DamageEffect };
+	};
+	static_assert(sizeof(DamageEffect) == 0xA8);
+
+	class __declspec(novtable) DarknessEffect :
+		public ValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DarknessEffect };
+		static constexpr auto VTABLE{ VTABLE::DarknessEffect };
+	};
+	static_assert(sizeof(DarknessEffect) == 0xA8);
+
+	class __declspec(novtable) ImmunityEffect :
+		public ValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImmunityEffect };
+		static constexpr auto VTABLE{ VTABLE::ImmunityEffect };
+	};
+	static_assert(sizeof(ImmunityEffect) == 0xA8);
+
+	class __declspec(novtable) InvisibilityEffect :
+		public ValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::InvisibilityEffect };
+		static constexpr auto VTABLE{ VTABLE::InvisibilityEffect };
+	};
+	static_assert(sizeof(InvisibilityEffect) == 0xA8);
+
+	class __declspec(novtable) NightEyeEffect :
+		public ValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NightEyeEffect };
+		static constexpr auto VTABLE{ VTABLE::NightEyeEffect };
+	};
+	static_assert(sizeof(NightEyeEffect) == 0xA8);
+
+	class __declspec(novtable) ParalysisEffect :
+		public ValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ParalysisEffect };
+		static constexpr auto VTABLE{ VTABLE::ParalysisEffect };
+	};
+	static_assert(sizeof(ParalysisEffect) == 0xA8);
+
+	class __declspec(novtable) PeakValueModifierEffect :
+		public ValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PeakValueModifierEffect };
+		static constexpr auto VTABLE{ VTABLE::PeakValueModifierEffect };
+
+		// members
+		std::uint64_t unkA8;  // A8
+	};
+	static_assert(sizeof(PeakValueModifierEffect) == 0xB0);
+
+	/**
+	 * A value modifier that also changes a second actor value (secondaryAV), weighted by secondaryAVWeight.
+	 */
+	class __declspec(novtable) DualValueModifierEffect :
+		public ValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DualValueModifierEffect };
+		static constexpr auto VTABLE{ VTABLE::DualValueModifierEffect };
+
+		// members
+		ActorValueInfo* secondaryAV;        // A8 - EffectSetting data.secondaryAV
+		float           secondaryAVWeight;  // B0 - EffectSetting data.secondaryAVWeight, 0 without a secondary AV
+	};
+	static_assert(sizeof(DualValueModifierEffect) == 0xB8);
+
+	class __declspec(novtable) EnhanceWeaponEffect :
+		public DualValueModifierEffect,           // 00
+		public BSTEventSink<ActorInventoryEvent>  // B8
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::EnhanceWeaponEffect };
+		static constexpr auto VTABLE{ VTABLE::EnhanceWeaponEffect };
+
+		// members
+		std::uint64_t unkC0;  // C0
+	};
+	static_assert(sizeof(EnhanceWeaponEffect) == 0xC8);
+
+	class __declspec(novtable) StimpakEffect :
+		public DualValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::StimpakEffect };
+		static constexpr auto VTABLE{ VTABLE::StimpakEffect };
+
+		// members
+		bool unkB8;  // B8
+	};
+	static_assert(sizeof(StimpakEffect) == 0xC0);
+
+	class __declspec(novtable) JetpackEffect :
+		public ValueModifierEffect,               // 00
+		public BSInputEventSingleUser,            // A8
+		public BSTEventSink<MenuModeChangeEvent>  // C8
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::JetpackEffect };
+		static constexpr auto VTABLE{ VTABLE::JetpackEffect };
+
+		// members
+		std::uint64_t unkD0;  // D0
+		std::uint8_t  unkD8;  // D8
+		std::uint32_t unkDC;  // DC
+		std::uint32_t unkE0;  // E0
+	};
+	static_assert(sizeof(JetpackEffect) == 0xE8);
+
+	class __declspec(novtable) TargetValueModifierEffect :
+		public ValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TargetValueModifierEffect };
+		static constexpr auto VTABLE{ VTABLE::TargetValueModifierEffect };
+	};
+	static_assert(sizeof(TargetValueModifierEffect) == 0xA8);
+
+	class __declspec(novtable) CalmEffect :
+		public TargetValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CalmEffect };
+		static constexpr auto VTABLE{ VTABLE::CalmEffect };
+	};
+	static_assert(sizeof(CalmEffect) == 0xA8);
+
+	class __declspec(novtable) DemoralizeEffect :
+		public TargetValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DemoralizeEffect };
+		static constexpr auto VTABLE{ VTABLE::DemoralizeEffect };
+	};
+	static_assert(sizeof(DemoralizeEffect) == 0xA8);
+
+	class __declspec(novtable) BanishEffect :
+		public DemoralizeEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BanishEffect };
+		static constexpr auto VTABLE{ VTABLE::BanishEffect };
+	};
+	static_assert(sizeof(BanishEffect) == 0xA8);
+
+	class __declspec(novtable) TurnUndeadEffect :
+		public DemoralizeEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TurnUndeadEffect };
+		static constexpr auto VTABLE{ VTABLE::TurnUndeadEffect };
+	};
+	static_assert(sizeof(TurnUndeadEffect) == 0xA8);
+
+	class __declspec(novtable) FrenzyEffect :
+		public TargetValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FrenzyEffect };
+		static constexpr auto VTABLE{ VTABLE::FrenzyEffect };
+	};
+	static_assert(sizeof(FrenzyEffect) == 0xA8);
+
+	class __declspec(novtable) RallyEffect :
+		public TargetValueModifierEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::RallyEffect };
+		static constexpr auto VTABLE{ VTABLE::RallyEffect };
+	};
+	static_assert(sizeof(RallyEffect) == 0xA8);
+
+	class __declspec(novtable) CloakEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CloakEffect };
+		static constexpr auto VTABLE{ VTABLE::CloakEffect };
+
+		// members
+		std::uint64_t unk98;  // 98
+	};
+	static_assert(sizeof(CloakEffect) == 0xA0);
+
+	class __declspec(novtable) CommandEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CommandEffect };
+		static constexpr auto VTABLE{ VTABLE::CommandEffect };
+
+		// members
+		std::uint32_t unk98;  // 98
+		std::uint64_t unkA0;  // A0
+	};
+	static_assert(sizeof(CommandEffect) == 0xA8);
+
+	class __declspec(novtable) ReanimateEffect :
+		public CommandEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ReanimateEffect };
+		static constexpr auto VTABLE{ VTABLE::ReanimateEffect };
+	};
+	static_assert(sizeof(ReanimateEffect) == 0xA8);
+
+	class __declspec(novtable) CommandSummonedEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CommandSummonedEffect };
+		static constexpr auto VTABLE{ VTABLE::CommandSummonedEffect };
+	};
+	static_assert(sizeof(CommandSummonedEffect) == 0x98);
+
+	class __declspec(novtable) CureEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CureEffect };
+		static constexpr auto VTABLE{ VTABLE::CureEffect };
+
+		// members
+		std::uint32_t unk98;  // 98
+		std::uint32_t unk9C;  // 9C
+	};
+	static_assert(sizeof(CureEffect) == 0xA0);
+
+	class __declspec(novtable) DetectLifeEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DetectLifeEffect };
+		static constexpr auto VTABLE{ VTABLE::DetectLifeEffect };
+	};
+	static_assert(sizeof(DetectLifeEffect) == 0x98);
+
+	class __declspec(novtable) StaggerEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::StaggerEffect };
+		static constexpr auto VTABLE{ VTABLE::StaggerEffect };
+	};
+	static_assert(sizeof(StaggerEffect) == 0x98);
+
+	class __declspec(novtable) DisarmEffect :
+		public StaggerEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DisarmEffect };
+		static constexpr auto VTABLE{ VTABLE::DisarmEffect };
+	};
+	static_assert(sizeof(DisarmEffect) == 0x98);
+
+	class __declspec(novtable) DisguiseEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DisguiseEffect };
+		static constexpr auto VTABLE{ VTABLE::DisguiseEffect };
+
+		// members
+		std::uint32_t unk98;  // 98
+	};
+	static_assert(sizeof(DisguiseEffect) == 0xA0);
+
+	class __declspec(novtable) DispelEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DispelEffect };
+		static constexpr auto VTABLE{ VTABLE::DispelEffect };
+	};
+	static_assert(sizeof(DispelEffect) == 0x98);
+
+	class __declspec(novtable) EtherealizationEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::EtherealizationEffect };
+		static constexpr auto VTABLE{ VTABLE::EtherealizationEffect };
+	};
+	static_assert(sizeof(EtherealizationEffect) == 0x98);
+
+	class __declspec(novtable) GuideEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::GuideEffect };
+		static constexpr auto VTABLE{ VTABLE::GuideEffect };
+
+		// members
+		std::uint64_t unk98[3];  // 98 - a BSTArray, its element not known
+		std::uint64_t unkB0[3];  // B0
+	};
+	static_assert(sizeof(GuideEffect) == 0xC8);
+
+	class __declspec(novtable) LightEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LightEffect };
+		static constexpr auto VTABLE{ VTABLE::LightEffect };
+
+		// members
+		std::uint64_t unk98;  // 98
+	};
+	static_assert(sizeof(LightEffect) == 0xA0);
+
+	class __declspec(novtable) LockEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LockEffect };
+		static constexpr auto VTABLE{ VTABLE::LockEffect };
+	};
+	static_assert(sizeof(LockEffect) == 0x98);
+
+	class __declspec(novtable) OpenEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::OpenEffect };
+		static constexpr auto VTABLE{ VTABLE::OpenEffect };
+	};
+	static_assert(sizeof(OpenEffect) == 0x98);
+
+	class __declspec(novtable) ScriptEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ScriptEffect };
+		static constexpr auto VTABLE{ VTABLE::ScriptEffect };
+
+		// members
+		std::uint64_t unk98;  // 98 - from EffectItem::GetScript
+		std::uint64_t unkA0;  // A0
+	};
+	static_assert(sizeof(ScriptEffect) == 0xA8);
+
+	class __declspec(novtable) ScriptedRefEffect :
+		public ScriptEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ScriptedRefEffect };
+		static constexpr auto VTABLE{ VTABLE::ScriptedRefEffect };
+	};
+	static_assert(sizeof(ScriptedRefEffect) == 0xA8);
+
+	class __declspec(novtable) SlowTimeEffect :
+		public ScriptEffect,                     // 00
+		public BSTEventSink<MenuOpenCloseEvent>  // A8
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SlowTimeEffect };
+		static constexpr auto VTABLE{ VTABLE::SlowTimeEffect };
+
+		// members
+		std::uint32_t unkB0;  // B0
+		std::uint16_t unkB4;  // B4
+		std::uint32_t unkB8;  // B8
+		std::uint8_t  unkBC;  // BC
+	};
+	static_assert(sizeof(SlowTimeEffect) == 0xC0);
+
+	class __declspec(novtable) SoulTrapEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SoulTrapEffect };
+		static constexpr auto VTABLE{ VTABLE::SoulTrapEffect };
+	};
+	static_assert(sizeof(SoulTrapEffect) == 0x98);
+
+	class __declspec(novtable) SpawnHazardEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SpawnHazardEffect };
+		static constexpr auto VTABLE{ VTABLE::SpawnHazardEffect };
+
+		// members
+		ActorCause*   actorCause;  // 98 - made for the caster when the hazard is placed
+		std::uint32_t unkA0;       // A0
+	};
+	static_assert(sizeof(SpawnHazardEffect) == 0xA8);
+
+	class __declspec(novtable) SummonCreatureEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SummonCreatureEffect };
+		static constexpr auto VTABLE{ VTABLE::SummonCreatureEffect };
+
+		// members
+		float         unk98[6];  // 98
+		std::uint32_t unkB0;     // B0
+		std::uint64_t unkB8;     // B8
+		std::uint16_t unkC0;     // C0
+		std::uint8_t  unkC2;     // C2
+	};
+	static_assert(sizeof(SummonCreatureEffect) == 0xC8);
+
+	class __declspec(novtable) TelekinesisEffect :
+		public ActiveEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TelekinesisEffect };
+		static constexpr auto VTABLE{ VTABLE::TelekinesisEffect };
+
+		// members
+		std::uint64_t unk98;  // 98
+		std::uint64_t unkA0;  // A0
+		std::uint16_t unkA8;  // A8
+	};
+	static_assert(sizeof(TelekinesisEffect) == 0xB0);
 }

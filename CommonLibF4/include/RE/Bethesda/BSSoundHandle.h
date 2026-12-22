@@ -93,6 +93,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The sound's playback position as the audio manager keeps it; 0 for an empty handle.
+		 */
+		[[nodiscard]] std::uint32_t GetPlaybackPosition() const
+		{
+			using func_t = decltype(&BSSoundHandle::GetPlaybackPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(115053, 2267069) };  // VR: tested
+			return func(this);
+		}
+
 		// Whether the engine still has the sound.
 		[[nodiscard]] bool IsValid() const
 		{

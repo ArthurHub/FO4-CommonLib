@@ -101,6 +101,16 @@ namespace RE
 			return func(this, a_position);
 		}
 
+		/**
+		 * The square of a point's distance from the listener (BSAudio::GetListenerPosition of the audio singleton).
+		 */
+		[[nodiscard]] float GetListenerDistanceSq(const NiPoint3& a_position)
+		{
+			using func_t = decltype(&BSAudioManager::GetListenerDistanceSq);
+			static REL::Relocation<func_t> func{ REL::RelocationID(910376, 2267160) };  // VR: tested
+			return func(this, a_position);
+		}
+
 		// Gives a handle of a new sound, which Play starts. False, with an empty handle, when the descriptor has nothing to play.
 		bool GetSoundHandle(BSSoundHandle& a_handle, const BSISoundDescriptor* a_descriptor, float a_distance, std::uint32_t a_usageFlags, BSISoundDescriptor::ExtraResolutionData* a_data = nullptr)
 		{

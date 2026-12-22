@@ -42,6 +42,116 @@ namespace RE
 			return func();
 		}
 
+		/**
+		 * The sound category of PipboyRadio, from the default objects; null until the game's data is loaded.
+		 */
+		[[nodiscard]] static BGSSoundCategory* GetPipboyRadioSoundCategory()
+		{
+			using func_t = decltype(&BGSAudio::GetPipboyRadioSoundCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(638988, 2214773) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The sound category of WorldRadio, from the default objects; null until the game's data is loaded.
+		 */
+		[[nodiscard]] static BGSSoundCategory* GetWorldRadioSoundCategory()
+		{
+			using func_t = decltype(&BGSAudio::GetWorldRadioSoundCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1516545, 2214774) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The sound category of DialogVoice, from the default objects; null until the game's data is loaded.
+		 */
+		[[nodiscard]] static BGSSoundCategory* GetDialogVoiceSoundCategory()
+		{
+			using func_t = decltype(&BGSAudio::GetDialogVoiceSoundCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(106860, 2214776) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The sound category of NonDialogVoice, from the default objects; null until the game's data is loaded.
+		 */
+		[[nodiscard]] static BGSSoundCategory* GetNonDialogVoiceSoundCategory()
+		{
+			using func_t = decltype(&BGSAudio::GetNonDialogVoiceSoundCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1422801, 2214777) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The sound category of FadeFXDuringDialogue, from the default objects; null until the game's data is loaded.
+		 */
+		[[nodiscard]] static BGSSoundCategory* GetFadeFXDuringDialogueSoundCategory()
+		{
+			using func_t = decltype(&BGSAudio::GetFadeFXDuringDialogueSoundCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1157085, 2214778) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The sound category of Master, from the default objects; null until the game's data is loaded.
+		 */
+		[[nodiscard]] static BGSSoundCategory* GetMasterSoundCategory()
+		{
+			using func_t = decltype(&BGSAudio::GetMasterSoundCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(891095, 2214779) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The sound category of Holotape, from the default objects; null until the game's data is loaded.
+		 */
+		[[nodiscard]] static BGSSoundCategory* GetHolotapeSoundCategory()
+		{
+			using func_t = decltype(&BGSAudio::GetHolotapeSoundCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(625215, 2214780) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The sound category of PauseDuringLoadingMenu, from the default objects; null until the game's data is loaded.
+		 */
+		[[nodiscard]] static BGSSoundCategory* GetPauseDuringLoadingMenuCategory()
+		{
+			using func_t = decltype(&BGSAudio::GetPauseDuringLoadingMenuCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1502933, 2214781) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The sound category of Music, from the default objects; null until the game's data is loaded.
+		 */
+		[[nodiscard]] static BGSSoundCategory* GetMusicCategory()
+		{
+			using func_t = decltype(&BGSAudio::GetMusicCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1236688, 2214782) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The sound category of MainMenu, from the default objects; null until the game's data is loaded.
+		 */
+		[[nodiscard]] static BGSSoundCategory* GetMainMenuSoundCategory()
+		{
+			using func_t = decltype(&BGSAudio::GetMainMenuSoundCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(970412, 2214783) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The sound category of Weather, from the default objects; null until the game's data is loaded.
+		 */
+		[[nodiscard]] static BGSSoundCategory* GetWeatherSoundCategory()
+		{
+			using func_t = decltype(&BGSAudio::GetWeatherSoundCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(265845, 2214784) };  // VR: tested
+			return func();
+		}
+
 		// Plays a sound once. It follows a_objectToFollow, or stays at a_position when that is null; with neither, it is nowhere.
 		static void PlaySoundDescriptor(BGSSoundDescriptorForm* a_descriptor, std::uint32_t a_usageFlags, const NiPoint3* a_position, NiAVObject* a_objectToFollow)
 		{

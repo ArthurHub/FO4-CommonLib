@@ -50,6 +50,28 @@ namespace RE
 			return *rwLock;
 		}
 
+		/**
+		 * Queues a subtitle for a speaker, as a spoken line does: kHigh when a_highPriority, else kNormal, unless a_info's
+		 * priority is kLow or kForce. A line above kLow drops the queued kLow ones. While the dialogue menu is open only its
+		 * speaker's and its scene's lines are taken; otherwise a subtitle setting decides. Takes GetRWLock().
+		 */
+		void ShowSubtitle(TESObjectREFR* a_speaker, const BSFixedStringCS& a_text, TESTopicInfo* a_info, bool a_highPriority)
+		{
+			using func_t = decltype(&SubtitleManager::ShowSubtitle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(875508, 2249542) };  // VR: tested
+			return func(this, a_speaker, a_text, a_info, a_highPriority);
+		}
+
+		/**
+		 * Drops a speaker's subtitles from the queue and, when it is on the screen, takes it off. Takes GetRWLock().
+		 */
+		void HideSubtitle(TESObjectREFR* a_speaker)
+		{
+			using func_t = decltype(&SubtitleManager::HideSubtitle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(755147, 2249543) };  // VR: tested
+			return func(this, a_speaker);
+		}
+
 		// members
 		BSTArray<SubtitleInfo>                       subtitlePriorityArray;  // 08
 		ObjectRefHandle                              currentSpeaker;         // 20

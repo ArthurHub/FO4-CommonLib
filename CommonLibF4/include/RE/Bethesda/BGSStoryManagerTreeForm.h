@@ -16,6 +16,7 @@ namespace RE
 {
 	class BGSBaseAlias;
 	class BGSKeyword;
+	class BGSRefAlias;
 	class BGSRegisteredStoryEvent;
 	class BGSStoryEvent;
 	class BGSStoryManagerTreeForm;
@@ -378,6 +379,119 @@ namespace RE
 			return func(this, a_result, a_aiAliasID);
 		}
 
+		/**
+		 * GetAliasedRef without taking aliasAccessLock, for a caller that holds it: the alias's first reference. ID
+		 * 0xFFFFFFFE stands for the player and gives the player's handle.
+		 */
+		BSPointerHandle<TESObjectREFR>* DoGetAliasedRef(BSPointerHandle<TESObjectREFR>* a_result, std::uint32_t a_aliasID)
+		{
+			using func_t = decltype(&TESQuest::DoGetAliasedRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(847223, 2207980) };  // VR: tested
+			return func(this, a_result, a_aliasID);
+		}
+
+		/**
+		 * The handle at a_index of a reference collection alias (by its ID); an empty handle past its end or when the
+		 * quest has no such alias. Takes no lock: call it under aliasAccessLock.
+		 */
+		BSPointerHandle<TESObjectREFR>* GetAliasCollectionRef(BSPointerHandle<TESObjectREFR>* a_result, std::uint32_t a_aliasID, std::uint32_t a_index)
+		{
+			using func_t = decltype(&TESQuest::GetAliasCollectionRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(436103, 2207808) };  // VR: tested
+			return func(this, a_result, a_aliasID, a_index);
+		}
+
+		/**
+		 * The index in aliases of the alias with an ID (BGSBaseAlias::aliasID), found through aliasesTable;
+		 * 0xFFFFFFFF when the quest has none.
+		 */
+		[[nodiscard]] std::uint32_t GetAliasIndex(std::uint32_t a_aliasID) const
+		{
+			using func_t = decltype(&TESQuest::GetAliasIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1142899, 2207854) };  // VR: tested
+			return func(this, a_aliasID);
+		}
+
+		/**
+		 * The alias with an ID, or null. 0xFFFFFFFE stands for the player and answers the engine's own player alias,
+		 * not one of the quest's.
+		 */
+		[[nodiscard]] BGSBaseAlias* GetAlias(std::uint32_t a_aliasID) const
+		{
+			using func_t = decltype(&TESQuest::GetAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1003151, 2207778) };  // VR: tested
+			return func(this, a_aliasID);
+		}
+
+		/**
+		 * The location a location alias (by its ID) holds, or null. Takes aliasAccessLock for reading.
+		 */
+		[[nodiscard]] BGSLocation* GetAliasedLoc(std::uint32_t a_aliasID)
+		{
+			using func_t = decltype(&TESQuest::GetAliasedLoc);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1552479, 2207812) };  // VR: tested
+			return func(this, a_aliasID);
+		}
+
+		/**
+		 * Whether a reference or collection alias (by its ID) holds a reference. Takes aliasAccessLock for reading.
+		 */
+		[[nodiscard]] bool IsAliasedRef(std::uint32_t a_aliasID, const BSPointerHandle<TESObjectREFR>& a_ref)
+		{
+			using func_t = decltype(&TESQuest::IsAliasedRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(595565, 2207811) };  // VR: tested
+			return func(this, a_aliasID, a_ref);
+		}
+
+		/**
+		 * The quest's topics of a dialogue type: for the first two types the branch's array in branchedDialogues
+		 * (null when the branch has none there), for the others topics[type - 2].
+		 */
+		[[nodiscard]] BSTArray<TESTopic*>* GetTopicArray(DIALOGUE_TYPE a_type, BGSDialogueBranch* a_branch)
+		{
+			using func_t = decltype(&TESQuest::GetTopicArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520647, 2207839) };  // VR: tested
+			return func(this, a_type, a_branch);
+		}
+
+		/**
+		 * Takes a reference out of one of the quest's reference aliases: ends the scene action it plays for that alias,
+		 * takes the alias's data off it and, for an alias with FLAGS::kReserves, releases its reservation.
+		 */
+		void ClearAliasFromRef(BGSRefAlias& a_alias, TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&TESQuest::ClearAliasFromRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(97125, 2207843) };  // VR: checked
+			return func(this, a_alias, a_ref);
+		}
+
+		/**
+		 * Whether quests hold a reservation on a form ID (a count above 0 in the engine's reserved-forms map), which keeps
+		 * the reference from other aliases' fills (CanRefBeAlias asks it). Always false for the player (0x14).
+		 */
+		[[nodiscard]] static bool IsFormReserved(std::uint32_t a_formID)
+		{
+			using func_t = decltype(&TESQuest::IsFormReserved);
+			static REL::Relocation<func_t> func{ REL::RelocationID(642907, 2207803) };  // VR: tested
+			return func(a_formID);
+		}
+
+		/**
+		 * The address of LoadAllChildDataForAllQuests, for a hook (FalloutVRESL hooks it on VR).
+		 */
+		static constexpr REL::RelocationID LoadAllChildDataForAllQuestsID{ 1214813, 2207829 };
+
+		/**
+		 * Loads the child data (dialogue) of every quest from the plugins. The engine calls it while it loads the data;
+		 * it is bound for hooking (LoadAllChildDataForAllQuestsID), not for a call afterwards.
+		 */
+		static void LoadAllChildDataForAllQuests()
+		{
+			using func_t = decltype(&TESQuest::LoadAllChildDataForAllQuests);
+			static REL::Relocation<func_t> func{ LoadAllChildDataForAllQuestsID };  // VR: checked
+			return func();
+		}
+
 		// members
 		BSTArray<BGSQuestInstanceText*>                                               instanceData;            // 038
 		std::uint32_t                                                                 currentInstanceID;       // 050
@@ -500,6 +614,17 @@ namespace RE
 		{
 			using func_t = decltype(&BGSStoryTeller::BeginShutDownQuest);
 			static REL::Relocation<func_t> func{ REL::RelocationID(900296, 2214210) };  // VR: tested
+			return func(this, a_quest);
+		}
+
+		/**
+		 * Whether the story teller lists the quest in any of its three quest arrays (the quests it runs or is starting
+		 * up or shutting down).
+		 */
+		[[nodiscard]] bool GetIsQuestStarted(TESQuest* a_quest) const
+		{
+			using func_t = decltype(&BGSStoryTeller::GetIsQuestStarted);
+			static REL::Relocation<func_t> func{ REL::RelocationID(174864, 2207986) };  // VR: tested
 			return func(this, a_quest);
 		}
 	};

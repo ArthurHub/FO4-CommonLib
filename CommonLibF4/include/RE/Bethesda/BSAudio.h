@@ -106,6 +106,16 @@ namespace RE
 		virtual BSAudioMonitor::Receiver GetReceiver(std::uint32_t a_monitorID) = 0;                                     // 0B
 		virtual void                     GetDeviceInfo() { return; }                                                     // 0C
 
+		/**
+		 * The listener's position (listener->position), a zero point while there is no listener.
+		 */
+		[[nodiscard]] const NiPoint3& GetListenerPosition() const
+		{
+			using func_t = decltype(&BSAudio::GetListenerPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1078748, 2267425) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		BSAudioListener* listener;        // 08
 		std::uint32_t    outputChannels;  // 10

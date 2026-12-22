@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/Atomic.h"
 #include "RE/Bethesda/BGSBodyPartDefs.h"
+#include "RE/Bethesda/BGSEntryPoint.h"
 #include "RE/Bethesda/BSContainer.h"
 #include "RE/Bethesda/BSCoreTypes.h"
 #include "RE/Bethesda/BSFixedString.h"
@@ -2389,6 +2390,17 @@ namespace RE
 			return func(this, a_buffer, a_topic, a_info, a_withTopicName);
 		}
 
+		/**
+		 * The voice file's path for this response of a_info spoken in a_voiceType, into a_buffer (MAX_PATH chars); false
+		 * when a_topic or a_info is null. FalloutVRESL hooks it on VR for light plugins' voice files.
+		 */
+		bool GetAudioFullPath(char* a_buffer, BGSVoiceType* a_voiceType, TESTopic* a_topic, TESTopicInfo* a_info)
+		{
+			using func_t = decltype(&TESResponse::GetAudioFullPath);
+			static REL::Relocation<func_t> func{ REL::RelocationID(506618, 2208307) };  // VR: checked
+			return func(this, a_buffer, a_voiceType, a_topic, a_info);
+		}
+
 		// Members
 		BGSLocalizedString                                    responseText;
 		TESResponse*                                          pNext;
@@ -2893,6 +2905,243 @@ namespace RE
 		BSFixedStringCS         swfFile;         // 90
 	};
 	static_assert(sizeof(BGSPerk) == 0x98);
+
+	/**
+	 * The ENTRY_POINT_FUNCTION_DATA of a BGSEntryPointFunctionData (its GetType), as CreateFunctionDataOfType takes it.
+	 */
+	enum class ENTRY_POINT_FUNCTION_DATA
+	{
+		kNone = 0,
+		kOneValue = 1,
+		kTwoValue = 2,
+		kLeveledList = 3,
+		kActivateChoice = 4,
+		kSpellItem = 5,
+		kBooleanGraphVariable = 6,
+		kText = 7,
+		kAVAndValue = 8,
+	};
+
+	/**
+	 * The data an entry point perk entry passes to its function, by ENTRY_POINT_FUNCTION_DATA. The perk's loader makes it
+	 * (CreateFunctionDataOfType), so a mod reads it and never makes one.
+	 */
+	class __declspec(novtable) BGSEntryPointFunctionData
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSEntryPointFunctionData };
+		static constexpr auto VTABLE{ VTABLE::BGSEntryPointFunctionData };
+
+		virtual ~BGSEntryPointFunctionData();  // 00
+
+		// add
+		virtual ENTRY_POINT_FUNCTION_DATA GetType() const = 0;                                  // 01
+		virtual void                      InitItem(TESForm* a_form);                            // 02 - resolves the form IDs the record held
+		virtual void                      ApplyOnAdd(TESForm* a_actor, BGSPerkEntry* a_entry);  // 03
+		virtual bool                      CheckConvert(std::uint8_t a_function);                // 04
+		virtual bool                      LoadImpl(TESFile* a_file) = 0;                        // 05
+
+		// members
+		BGSPerk*      perk;   // 08
+		std::uint16_t unk10;  // 10 - 0xFFFF from the loader
+	};
+	static_assert(sizeof(BGSEntryPointFunctionData) == 0x18);
+
+	class __declspec(novtable) BGSEntryPointFunctionDataOneValue :
+		public BGSEntryPointFunctionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSEntryPointFunctionDataOneValue };
+		static constexpr auto VTABLE{ VTABLE::BGSEntryPointFunctionDataOneValue };
+
+		// members
+		std::uint32_t unk18;  // 18 - the record's 4 bytes, as loaded
+	};
+	static_assert(sizeof(BGSEntryPointFunctionDataOneValue) == 0x20);
+
+	class __declspec(novtable) BGSEntryPointFunctionDataTwoValue :
+		public BGSEntryPointFunctionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSEntryPointFunctionDataTwoValue };
+		static constexpr auto VTABLE{ VTABLE::BGSEntryPointFunctionDataTwoValue };
+
+		// members
+		float data[2];  // 18
+	};
+	static_assert(sizeof(BGSEntryPointFunctionDataTwoValue) == 0x20);
+
+	class __declspec(novtable) BGSEntryPointFunctionDataLeveledList :
+		public BGSEntryPointFunctionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSEntryPointFunctionDataLeveledList };
+		static constexpr auto VTABLE{ VTABLE::BGSEntryPointFunctionDataLeveledList };
+
+		// members
+		TESLevItem* leveledList;  // 18
+	};
+	static_assert(sizeof(BGSEntryPointFunctionDataLeveledList) == 0x20);
+
+	class __declspec(novtable) BGSEntryPointFunctionDataActivateChoice :
+		public BGSEntryPointFunctionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSEntryPointFunctionDataActivateChoice };
+		static constexpr auto VTABLE{ VTABLE::BGSEntryPointFunctionDataActivateChoice };
+
+		// members
+		BGSLocalizedString unk18;  // 18
+		SpellItem*         spell;  // 20
+		std::uint16_t      unk28;  // 28
+	};
+	static_assert(sizeof(BGSEntryPointFunctionDataActivateChoice) == 0x30);
+
+	class __declspec(novtable) BGSEntryPointFunctionDataSpellItem :
+		public BGSEntryPointFunctionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSEntryPointFunctionDataSpellItem };
+		static constexpr auto VTABLE{ VTABLE::BGSEntryPointFunctionDataSpellItem };
+
+		// members
+		SpellItem* spell;  // 18
+	};
+	static_assert(sizeof(BGSEntryPointFunctionDataSpellItem) == 0x20);
+
+	class __declspec(novtable) BGSEntryPointFunctionDataBooleanGraphVariable :
+		public BGSEntryPointFunctionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSEntryPointFunctionDataBooleanGraphVariable };
+		static constexpr auto VTABLE{ VTABLE::BGSEntryPointFunctionDataBooleanGraphVariable };
+
+		// members
+		BSStringT<char> variableName;  // 18 - the animation graph variable ApplyOnAdd sets on the actor
+	};
+	static_assert(sizeof(BGSEntryPointFunctionDataBooleanGraphVariable) == 0x28);
+
+	class __declspec(novtable) BGSEntryPointFunctionDataText :
+		public BGSEntryPointFunctionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSEntryPointFunctionDataText };
+		static constexpr auto VTABLE{ VTABLE::BGSEntryPointFunctionDataText };
+
+		// members
+		BGSLocalizedString text;  // 18
+	};
+	static_assert(sizeof(BGSEntryPointFunctionDataText) == 0x20);
+
+	class __declspec(novtable) BGSEntryPointFunctionDataAVAndValue :
+		public BGSEntryPointFunctionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSEntryPointFunctionDataAVAndValue };
+		static constexpr auto VTABLE{ VTABLE::BGSEntryPointFunctionDataAVAndValue };
+
+		// members
+		ActorValueInfo* actorValue;  // 18 - the record's form ID until InitItem resolves it
+		float           value;       // 20
+	};
+	static_assert(sizeof(BGSEntryPointFunctionDataAVAndValue) == 0x28);
+
+	/**
+	 * One entry of a perk (BGSPerk::perkEntries): ApplyPerkEntry gives an actor what it adds, RemovePerkEntry takes it
+	 * back. The perk's loader makes it from the record (rank and priority from PRKE), so a mod reads it, never makes one.
+	 */
+	class __declspec(novtable) BGSPerkEntry
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPerkEntry };
+		static constexpr auto VTABLE{ VTABLE::BGSPerkEntry };
+
+		// add
+		virtual bool                       EvaluateConditions(std::uint32_t a_numArgs, void* a_args);  // 00
+		virtual std::uint8_t               GetFunction();                                              // 01
+		virtual BGSEntryPointFunctionData* GetFunctionData() const;                                    // 02
+		virtual ~BGSPerkEntry();                                                                       // 03
+		virtual PERK_ENTRY_TYPE GetType() const = 0;                                                   // 04
+		virtual void            ClearData();                                                           // 05
+		virtual void            InitItem(TESForm* a_form);                                             // 06
+		virtual bool            Load(TESFile* a_file);                                                 // 07
+		virtual void            Unk_08();                                                              // 08
+		virtual void            SetParent(BGSPerk* a_perk);                                            // 09
+		virtual std::uint16_t   Unk_0A();                                                              // 0A - the function data's unk10, 0xFFFF without one
+		virtual void            ApplyPerkEntry(Actor* a_actor) = 0;                                    // 0B
+		virtual void            RemovePerkEntry(Actor* a_actor) = 0;                                   // 0C
+
+		// members
+		std::uint8_t rank;      // 08
+		std::uint8_t priority;  // 09
+	};
+	static_assert(sizeof(BGSPerkEntry) == 0x10);
+
+	/**
+	 * Starts a quest and sets its stage when applied.
+	 */
+	class __declspec(novtable) BGSQuestPerkEntry :
+		public BGSPerkEntry  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSQuestPerkEntry };
+		static constexpr auto VTABLE{ VTABLE::BGSQuestPerkEntry };
+
+		// members
+		TESQuest*     quest;  // 10
+		std::uint16_t stage;  // 18
+	};
+	static_assert(sizeof(BGSQuestPerkEntry) == 0x20);
+
+	/**
+	 * Adds an ability (a spell) to the actor when applied.
+	 */
+	class __declspec(novtable) BGSAbilityPerkEntry :
+		public BGSPerkEntry  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSAbilityPerkEntry };
+		static constexpr auto VTABLE{ VTABLE::BGSAbilityPerkEntry };
+
+		// members
+		SpellItem* ability;  // 10
+	};
+	static_assert(sizeof(BGSAbilityPerkEntry) == 0x18);
+
+	/**
+	 * Runs a function at an entry point (Actor::ForEachPerkEntry finds the actor's entries by entry point) when its
+	 * conditions hold: one TESCondition per condition argument the entry point takes (numArgs).
+	 */
+	class __declspec(novtable) BGSEntryPointPerkEntry :
+		public BGSPerkEntry  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSEntryPointPerkEntry };
+		static constexpr auto VTABLE{ VTABLE::BGSEntryPointPerkEntry };
+
+		// members
+		REX::EnumSet<BGSEntryPoint::ENTRY_POINT, std::uint8_t> entryPoint;    // 10
+		std::uint8_t                                           function;      // 11 - GetFunction
+		std::uint8_t                                           numArgs;       // 12
+		BGSEntryPointFunctionData*                             functionData;  // 18
+		TESCondition*                                          conditions;    // 20 - numArgs of them
+		BGSPerk*                                               perk;          // 28
+	};
+	static_assert(sizeof(BGSEntryPointPerkEntry) == 0x30);
+
+	/**
+	 * Visits an actor's perk entries of one entry point (Actor::ForEachPerkEntry). Visit returns 1 to go on and anything
+	 * else to stop; the engine compares the whole 32-bit value, so it is not a bool.
+	 */
+	class PerkEntryVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PerkEntryVisitor };
+		static constexpr auto VTABLE{ VTABLE::PerkEntryVisitor };
+
+		virtual std::uint32_t Visit(BGSPerkEntry* a_entry) = 0;  // 00
+	};
+	static_assert(sizeof(PerkEntryVisitor) == 0x8);
 
 	struct PART_DATA
 	{
@@ -3831,6 +4080,111 @@ namespace RE
 			return func(this, a_active);
 		}
 
+		/**
+		 * The scene's actor alias IDs: those of the last scene in its template chain (templateScene), else actors.
+		 */
+		[[nodiscard]] BSTArray<std::uint32_t>* GetActors()
+		{
+			using func_t = decltype(&BGSScene::GetActors);
+			static REL::Relocation<func_t> func{ REL::RelocationID(215023, 2206830) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The number of the scene's actor alias IDs (GetActors).
+		 */
+		[[nodiscard]] std::uint32_t GetActorCount()
+		{
+			using func_t = decltype(&BGSScene::GetActorCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1092339, 2206831) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The reference of the alias that spoke last (speakerID): the player's handle for 0xFFFFFFFE, else the parent
+		 * quest's aliased reference (TESQuest::GetAliasedRef).
+		 */
+		BSPointerHandle<TESObjectREFR>* GetLastSpeaker(BSPointerHandle<TESObjectREFR>* a_result)
+		{
+			using func_t = decltype(&BGSScene::GetLastSpeaker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(71349, 2206853) };  // VR: tested
+			return func(this, a_result);
+		}
+
+		/**
+		 * The scene's target reference (targetRef).
+		 */
+		BSPointerHandle<TESObjectREFR>* GetLastTarget(BSPointerHandle<TESObjectREFR>* a_result) const
+		{
+			using func_t = decltype(&BGSScene::GetLastTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1467139, 2206855) };  // VR: tested
+			return func(this, a_result);
+		}
+
+		/**
+		 * Sets speakerID, the alias that spoke last, but only in a player dialogue scene or one that allows the
+		 * dialogue camera (QAllowDialogueCamera).
+		 */
+		void SetLastSpeakerID(std::uint32_t a_aliasID)
+		{
+			using func_t = decltype(&BGSScene::SetLastSpeakerID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(683136, 2206854) };  // VR: tested
+			return func(this, a_aliasID);
+		}
+
+		/**
+		 * Whether the scene is a player dialogue scene (FLAG::kPlayerDialogue of the last scene of its template chain).
+		 */
+		[[nodiscard]] bool QPlayerDialogueScene() const
+		{
+			using func_t = decltype(&BGSScene::QPlayerDialogueScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1206086, 2196793) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the dialogue camera may run in the scene: FLAG::kAllowDialogueCamera, read inverted in a player dialogue
+		 * scene.
+		 */
+		[[nodiscard]] bool QAllowDialogueCamera() const
+		{
+			using func_t = decltype(&BGSScene::QAllowDialogueCamera);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1565420, 2206931) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The actor alias ID under which a reference plays in the scene (the parent quest's alias that holds it),
+		 * 0xFFFFFFFF when it plays in none.
+		 */
+		[[nodiscard]] std::uint32_t GetReferencesSceneID(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&BGSScene::GetReferencesSceneID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(396844, 2206871) };  // VR: tested
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Sets or clears BOOL_BITS::kPlayerWalkedAway, unless the scene (or its template) has FLAG::kNoPlayerExitDialogue;
+		 * the dialogue menu calls it when the player leaves a conversation.
+		 */
+		void SetPlayerWalkAway(bool a_walkedAway)
+		{
+			using func_t = decltype(&BGSScene::SetPlayerWalkAway);
+			static REL::Relocation<func_t> func{ REL::RelocationID(586676, 2206861) };  // VR: tested
+			return func(this, a_walkedAway);
+		}
+
+		/**
+		 * Ends the current actions of a type (a BGSSceneAction::SCENE_ACTION_TYPE) that a reference plays in the scene,
+		 * as TESObjectREFR::SetCurrentSceneActionComplete does.
+		 */
+		void SetCurrentActionComplete(TESObjectREFR* a_ref, std::uint32_t a_actionType)
+		{
+			using func_t = decltype(&BGSScene::SetCurrentActionComplete);
+			static REL::Relocation<func_t> func{ REL::RelocationID(523816, 2206849) };  // VR: checked
+			return func(this, a_ref, a_actionType);
+		}
 		// members
 		NiTFlags<std::uint32_t, BGSScene> niFlags;                 // 28 BOOL_BITS
 		BSTArray<BGSScenePhase*>          phases;                  // 30

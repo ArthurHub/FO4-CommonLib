@@ -28,6 +28,27 @@ namespace RE
 	class EffectItem
 	{
 	public:
+		/**
+		 * Makes an effect item on the game's heap through the engine's constructor: the setting, magnitude, duration and
+		 * area given, no conditions, rawCost computed from the setting. Free it with Destroy; null when the heap has no room.
+		 */
+		[[nodiscard]] static EffectItem* Create(EffectSetting* a_effect, float a_magnitude, std::int32_t a_duration, std::int32_t a_area)
+		{
+			auto* item = malloc<EffectItem>();
+			return item ? item->ctor(a_effect, a_magnitude, a_duration, a_area) : nullptr;
+		}
+
+		/**
+		 * Runs the engine's destructor on an item from Create or the engine's heap (it clears the conditions), then frees it.
+		 */
+		static void Destroy(EffectItem* a_item)
+		{
+			if (a_item) {
+				a_item->dtor();
+				free(a_item);
+			}
+		}
+
 		void GetDescription(BSStringT<char>* a_buffer, const char* a_beginTagFormat, const char* a_endTagFormat, float a_magnitude, float a_duration)
 		{
 			using func_t = decltype(&EffectItem::GetDescription);
@@ -40,6 +61,21 @@ namespace RE
 		EffectSetting* effectSetting;  // 10
 		float          rawCost;        // 18
 		TESCondition   conditions;     // 20
+
+	private:
+		EffectItem* ctor(EffectSetting* a_effect, float a_magnitude, std::int32_t a_duration, std::int32_t a_area)
+		{
+			using func_t = decltype(&EffectItem::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1219158, 2189591) };  // VR: tested
+			return func(this, a_effect, a_magnitude, a_duration, a_area);
+		}
+
+		void dtor()
+		{
+			using func_t = decltype(&EffectItem::dtor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(155056, 2189593) };  // VR: tested
+			return func(this);
+		}
 	};
 	static_assert(sizeof(EffectItem) == 0x28);
 

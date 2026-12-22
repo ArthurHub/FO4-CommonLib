@@ -2,6 +2,9 @@
 
 namespace RE
 {
+	class BGSScene;
+	class TESObjectREFR;
+
 	class __declspec(novtable) MenuTopicManager :
 		public BSTEventSink<MenuOpenCloseEvent>,   // 00
 		public BSTEventSink<PositionPlayerEvent>,  // 08
@@ -21,6 +24,28 @@ namespace RE
 		 * Whether the dialogue menu is open with a_handle's reference as the one who speaks.
 		 */
 		[[nodiscard]] bool IsCurrentSpeaker(const BSPointerHandle<TESObjectREFR>& a_handle) const noexcept { return menuOpen && speaker == a_handle; }
+
+		/**
+		 * Resets the conversation's state: lets go of inputLayer, clears menuOpen and shutMenu and resets the timers. It
+		 * doesn't close the dialogue menu.
+		 */
+		void ClearData()
+		{
+			using func_t = decltype(&MenuTopicManager::ClearData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(337600, 2227138) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Ends the conversation of the dialogue menu: does nothing unless the menu is open, or when the player plays in a
+		 * scene other than a non-null a_scene. a_speaker, or else the speaker, is the actor whose talk stops.
+		 */
+		void SpeakerShutMenu(TESObjectREFR* a_speaker, BGSScene* a_scene, bool a_arg3)
+		{
+			using func_t = decltype(&MenuTopicManager::SpeakerShutMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(674395, 2227155) };  // VR: tested
+			return func(this, a_speaker, a_scene, a_arg3);
+		}
 
 		// members
 		BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> speaker;                       // 14
