@@ -87,12 +87,17 @@ namespace RE
 			func(this, &a_data);
 		}
 
-#if !defined(ENABLE_FALLOUT_VR)
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
 		// The event value, or a static default while the caster has none. A virtual function on VR.
 		[[nodiscard]] const ViewCasterData& GetViewCasterDataRef()
 		{
+			if (REL::Module::IsVR()) {
+				// slot 2 of VR's vtable; the cross build lays the class out as flat's, which has none
+				using vfunc_t = const ViewCasterData& (*)(ViewCasterBase*);
+				return (*reinterpret_cast<vfunc_t* const*>(this))[2](this);
+			}
 			using func_t = decltype(&ViewCasterBase::GetViewCasterDataRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1448339, 2219551) };  // VR: broken (virtual on VR, slot 2)
+			static REL::Relocation<func_t> func{ REL::RelocationID(1448339, 2219551) };  // VR: broken (a virtual on VR, slot 2: the vtable call above stands in)
 			return func(this);
 		}
 #endif
