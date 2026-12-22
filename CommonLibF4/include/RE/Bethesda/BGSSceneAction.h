@@ -8,7 +8,10 @@
 namespace RE
 {
 	class Actor;
+	class BGSLoadFormBuffer;
+	class BGSSaveFormBuffer;
 	class BGSScene;
+	class TESFile;
 	class BGSKeyword;
 	class BGSSoundDescriptorForm;
 	class BGSSoundOutput;
@@ -76,23 +79,23 @@ namespace RE
 		virtual ~BGSSceneAction();  // 00
 
 		// add
-		virtual void              Unk_01(void);                                                         // 01
-		virtual void              Unk_02(void);                                                         // 02
-		virtual void              Unk_03(void);                                                         // 03
-		virtual void              Unk_04(void);                                                         // 04
-		virtual void              Unk_05(void);                                                         // 05
+		virtual bool              Load(TESFile* a_file);                                                // 01 RENAMED: was Unk_01
+		virtual void              InitItem(BGSScene* a_scene);                                          // 02 RENAMED: was Unk_02
+		virtual void              OnDelete();                                                           // 03 RENAMED: was Unk_03
+		virtual void              ClearData();                                                          // 04 RENAMED: was Unk_04
+		virtual void              Copy(BGSSceneAction* a_source);                                       // 05 RENAMED: was Unk_05
 		virtual bool              QIsLooping(void);                                                     // 06
 		virtual bool              QFaceHeadTrackTarget(const BGSScene* scene);                          // 07
 		virtual SCENE_ACTION_TYPE GetActionType() const = 0;                                            // 08
 		virtual bool              QActionCanEnd();                                                      // 09
 		virtual bool              IsPackageActive(BGSScene* scene, TESPackage* package, Actor* actor);  // 0A
-		virtual void              Unk_0B(void);                                                         // 0B
-		virtual void              Unk_0C(void);                                                         // 0C
-		virtual void              Unk_0D(void);                                                         // 0D
-		virtual void              Unk_0E(void);                                                         // 0E
+		virtual void              LoadGame(BGSScene* a_scene, BGSLoadFormBuffer* a_buffer);             // 0B RENAMED: was Unk_0B
+		virtual void              SaveGame(BGSSaveFormBuffer* a_buffer);                                // 0C RENAMED: was Unk_0C
+		virtual void              Revert(BGSLoadFormBuffer* a_buffer);                                  // 0D RENAMED: was Unk_0D
+		virtual void              InitLoadGame(BGSScene* a_scene, BGSLoadFormBuffer* a_buffer);         // 0E RENAMED: was Unk_0E
 		virtual void              Unk_0F(void);                                                         // 0F
 		virtual void              Unk_10(void);                                                         // 10
-		virtual void              Unk_11(void);                                                         // 11
+		virtual float             GetActionPercentDone(BGSScene* a_scene);                              // 11 RENAMED: was Unk_11
 		virtual void              StartAction(BGSScene* scene);                                         // 12
 		virtual void              EndAction(BGSScene* scene);                                           // 13
 		virtual void              CleanUpActionActor(void);                                             // 14
