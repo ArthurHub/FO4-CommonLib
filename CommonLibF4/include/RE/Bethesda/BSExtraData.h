@@ -4022,6 +4022,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraActivateText };
 		static constexpr auto VTABLE{ VTABLE::ExtraActivateText };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActivateText };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
@@ -5113,6 +5114,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExtraOriginalReference };
 		static constexpr auto VTABLE{ VTABLE::ExtraOriginalReference };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kOriginalReference };
 
 		// members
 		std::uint8_t unk18[0x8];  // 18
