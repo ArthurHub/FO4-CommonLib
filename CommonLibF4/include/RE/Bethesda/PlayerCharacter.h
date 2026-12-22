@@ -729,6 +729,17 @@ namespace RE
 			return func(this, a_level, a_force, a_updateHardcoreSettings);
 		}
 
+		/**
+		 * Updates the player's first-person rotation offset blend-out flag and zeroes the offset's timer; does nothing
+		 * while the player is on a mount.
+		 */
+		void SetBlendingOutFirstPersonRotationOffset(bool a_blendingOut)
+		{
+			using func_t = decltype(&PlayerCharacter::SetBlendingOutFirstPersonRotationOffset);
+			static REL::Relocation<func_t> func{ REL::RelocationID(766372, 2233220) };  // VR: checked
+			return func(this, a_blendingOut);
+		}
+
 		void SetEscaping(bool a_flag, bool a_escaped)
 		{
 			using func_t = decltype(&PlayerCharacter::SetEscaping);

@@ -1256,6 +1256,71 @@ namespace RE
 			return func(this, a_actor);
 		}
 
+		/**
+		 * Forgets the process's combat target: MiddleHighProcessData's through ClearTarget_MiddleHigh when the process
+		 * has one, else the low process's target handle.
+		 */
+		void ClearTarget()
+		{
+			using func_t = decltype(&AIProcess::ClearTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(282719, 2231569) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * True when any of a_flags is among the 3D updates Set3DUpdateFlag queued; false without middle-high process data.
+		 */
+		[[nodiscard]] bool Get3DUpdateFlag(RESET_3D_FLAGS a_flags) const
+		{
+			using func_t = decltype(&AIProcess::Get3DUpdateFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1286688, 2232392) };  // VR: tested
+			return func(this, a_flags);
+		}
+
+		/**
+		 * True when the greeting the actor is saying (HighProcessData::greetTopic) is to skip the rest of its lines;
+		 * false without high process data or a greeting.
+		 */
+		[[nodiscard]] bool GetSkippingRestofGreeting() const
+		{
+			using func_t = decltype(&AIProcess::GetSkippingRestofGreeting);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1531323, 2231818) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether a_actor, the process's owner, may start a conversation with a_target: false without high process data,
+		 * when the two are one actor or a_target is the player, and on the engine's further checks of both. a_unk adds
+		 * one more check.
+		 */
+		[[nodiscard]] bool ComputeCanInitiateDialogueWithNPC(Actor* a_actor, Actor* a_target, bool a_unk)
+		{
+			using func_t = decltype(&AIProcess::ComputeCanInitiateDialogueWithNPC);
+			static REL::Relocation<func_t> func{ REL::RelocationID(169184, 2231788) };  // VR: tested
+			return func(this, a_actor, a_target, a_unk);
+		}
+
+		/**
+		 * The form currentSpeakingTopicID names (TESForm::GetFormByNumericID), or null when it is 0.
+		 */
+		[[nodiscard]] TESForm* GetSpeakingTopic() const
+		{
+			using func_t = decltype(&AIProcess::GetSpeakingTopic);
+			static REL::Relocation<func_t> func{ REL::RelocationID(380617, 2231606) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Queues an equip (a_equip true) or unequip of a_object for a_actor, the process's owner, which the process
+		 * carries out on a later update; Actor::QueueEquipObject and QueueUnequipObject call it.
+		 */
+		void AddQueuedItem(Actor* a_actor, bool a_equip, TESBoundObject* a_object, ObjectEquipParams& a_params)
+		{
+			using func_t = decltype(&AIProcess::AddQueuedItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1338223, 2232307) };  // VR: checked
+			return func(this, a_actor, a_equip, a_object, a_params);
+		}
+
 		// members
 		MiddleLowProcessData*           middleLow;                   // 00
 		MiddleHighProcessData*          middleHigh;                  // 08
@@ -3068,6 +3133,154 @@ namespace RE
 		{
 			using func_t = decltype(&Actor::UsesLargeActorPathing);
 			static REL::Relocation<func_t> func{ REL::RelocationID(156583, 2229612) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * True when the actor's original base (GetOriginalObjectReference) has actor flag 0x20, the unique flag.
+		 */
+		[[nodiscard]] bool IsUnique() const
+		{
+			using func_t = decltype(&Actor::IsUnique);
+			static REL::Relocation<func_t> func{ REL::RelocationID(651675, 2230108) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * True when the actor is in combat (IsInCombat) or runs an alarm package (package type 0x15).
+		 */
+		[[nodiscard]] bool IsFightingOrAlarmed() const
+		{
+			using func_t = decltype(&Actor::IsFightingOrAlarmed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(910208, 2229633) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Equips a_object, queued on the process (AIProcess::AddQueuedItem) when ShouldQueueEquipObject says so, else
+		 * at once.
+		 */
+		void QueueEquipObject(TESBoundObject* a_object, ObjectEquipParams& a_params)
+		{
+			using func_t = decltype(&Actor::QueueEquipObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1342285, 2230110) };  // VR: tested
+			return func(this, a_object, a_params);
+		}
+
+		/**
+		 * Unequips a_object, queued on the process (AIProcess::AddQueuedItem) when ShouldQueueEquipObject says so, else
+		 * at once through UnequipObject.
+		 */
+		void QueueUnequipObject(TESBoundObject* a_object, ObjectEquipParams& a_params)
+		{
+			using func_t = decltype(&Actor::QueueUnequipObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(889982, 2230111) };  // VR: tested
+			return func(this, a_object, a_params);
+		}
+
+		/**
+		 * True when the actor tells no rumors: the value of its extra data 0x4D when it has one, else its base's actor
+		 * flag 0x2000.
+		 */
+		[[nodiscard]] bool HasNoRumors() const
+		{
+			using func_t = decltype(&Actor::HasNoRumors);
+			static REL::Relocation<func_t> func{ REL::RelocationID(740723, 2229620) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Asks the actor's worldspace (GetWorldSpace) whether flying actors may fly there; false without one.
+		 */
+		[[nodiscard]] bool CanFlyHere() const
+		{
+			using func_t = decltype(&Actor::CanFlyHere);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1365365, 2229616) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets the actor's injured state, a bool variable of its animation graph (SetGraphVariableBool).
+		 */
+		void SetInjured(bool a_injured)
+		{
+			using func_t = decltype(&Actor::SetInjured);
+			static REL::Relocation<func_t> func{ REL::VariantID(1272484, 2229618, 0xDC26A0) };  // VR: tested
+			return func(this, a_injured);
+		}
+
+		/**
+		 * Turns the actor by a_delta radians: SetHeading(GetHeading(false) + a_delta).
+		 */
+		void ModHeading(float a_delta)
+		{
+			using func_t = decltype(&Actor::ModHeading);
+			static REL::Relocation<func_t> func{ REL::VariantID(1217715, 2229627, 0xDC2B20) };  // VR: tested
+			return func(this, a_delta);
+		}
+
+		/**
+		 * True while the actor eats: AIProcess::GetEating, or a package of type 3 whose running procedure is of type 5.
+		 * False without a process.
+		 */
+		[[nodiscard]] bool IsEating() const
+		{
+			using func_t = decltype(&Actor::IsEating);
+			static REL::Relocation<func_t> func{ REL::RelocationID(257431, 2229639) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the actor's animation graph drives its movement, from the graph's state and the high process data's
+		 * last graph motion values (AIProcess::GetLastGraphMotionVariables).
+		 */
+		[[nodiscard]] bool IsGraphSetGraphDriven() const
+		{
+			using func_t = decltype(&Actor::IsGraphSetGraphDriven);
+			static REL::Relocation<func_t> func{ REL::RelocationID(664857, 2229764) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * True when the package the actor's process runs is of type 0x1D; false without a process.
+		 */
+		[[nodiscard]] bool IsSurfacing() const
+		{
+			using func_t = decltype(&Actor::IsSurfacing);
+			static REL::Relocation<func_t> func{ REL::VariantID(1200761, 2229642, 0xDC3390) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * True when the actor has either of two keywords: a default object's (BGSDefaultObjectManager) or the engine's
+		 * own swim-at-surface keyword.
+		 */
+		[[nodiscard]] bool ShouldSwimAtSurface() const
+		{
+			using func_t = decltype(&Actor::ShouldSwimAtSurface);
+			static REL::Relocation<func_t> func{ REL::VariantID(1508182, 2229635, 0xDC3000) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * True when the package the actor runs (or, failing that, the one its extra data names) has flag 0x80000 set;
+		 * false without a process.
+		 */
+		[[nodiscard]] bool IsAllowedToFall() const
+		{
+			using func_t = decltype(&Actor::IsAllowedToFall);
+			static REL::Relocation<func_t> func{ REL::VariantID(710389, 2229637, 0xDC3090) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * True when the actor's state flags (ActorState +0x08, bits 0x481) say it falls with double gravity; false
+		 * without a process.
+		 */
+		[[nodiscard]] bool QDoubleGravity() const
+		{
+			using func_t = decltype(&Actor::QDoubleGravity);
+			static REL::Relocation<func_t> func{ REL::VariantID(1389910, 2229628, 0xDC2B60) };  // VR: tested
 			return func(this);
 		}
 

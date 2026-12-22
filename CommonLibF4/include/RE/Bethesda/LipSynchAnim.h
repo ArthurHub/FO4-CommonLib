@@ -5,6 +5,8 @@
 
 namespace RE
 {
+	enum class SEX : std::uint32_t;
+
 	namespace BSExternalAudioIO
 	{
 		// The sound data of a file the engine reads for the audio manager: a voice file's, which follows its lip data.
@@ -48,6 +50,17 @@ namespace RE
 	class LipSynchAnim
 	{
 	public:
+		/**
+		 * Fills a_phonemes (at most a_count values, up to 54) with the phoneme weights at a_time seconds of the lip
+		 * data, blended between the two nearest frames.
+		 */
+		bool GetPhonemesForTime(float a_time, float* a_phonemes, std::uint32_t a_count, SEX a_sex) const
+		{
+			using func_t = decltype(&LipSynchAnim::GetPhonemesForTime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1111855, 2194621) };  // VR: checked
+			return func(this, a_time, a_phonemes, a_count, a_sex);
+		}
+
 		// members
 		std::uint32_t                   numFrames;          // 00
 		std::int32_t                    startingFrame;      // 04

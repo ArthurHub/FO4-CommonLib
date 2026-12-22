@@ -304,6 +304,10 @@ namespace RE
 
 		virtual ~WeaponAnimationGraphManagerHolder() = default;  // 00
 
+		// add
+		virtual void SetManagerAsDependent(IAnimationGraphManagerHolder& a_holder);    // 1A
+		virtual void DetachWeaponManagerImpl(IAnimationGraphManagerHolder& a_holder);  // 1B
+
 		// members
 		BSTSmartPointer<BSAnimationGraphManager> animationGraphManager;  // 18
 		ObjectRefHandle                          owner;                  // 20
