@@ -398,11 +398,13 @@ namespace RE
 			return func(this);
 		}
 
-		void RestoreReferenceCollisionGroup(TESObjectREFR& a_ref, std::uint32_t a_group)
+		// CHANGED: static, as the engine's function takes no camera. Gives a_ref's collision a_group again (queued),
+		// keeping its layer.
+		static void RestoreReferenceCollisionGroup(TESObjectREFR& a_ref, std::uint32_t a_group)
 		{
 			using func_t = decltype(&PlayerCamera::RestoreReferenceCollisionGroup);
 			static REL::Relocation<func_t> func{ REL::RelocationID(946472, 2248416) };  // VR: checked
-			return func(this, a_ref, a_group);
+			return func(a_ref, a_group);
 		}
 
 		void SetCameraOverride(bool a_override)
@@ -428,11 +430,13 @@ namespace RE
 			return func(this, a_target, a_seconds);
 		}
 
-		std::uint32_t SetReferenceCollisionGroupToCamera(TESObjectREFR& a_ref)
+		// CHANGED: static, as the engine's function takes no camera. Moves a_ref's collision into the camera caster's
+		// collision group (queued) and returns the group it had, 0xFFFFFFFF when it has no 3D.
+		static std::uint32_t SetReferenceCollisionGroupToCamera(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&PlayerCamera::SetReferenceCollisionGroupToCamera);
 			static REL::Relocation<func_t> func{ REL::RelocationID(601180, 2248415) };  // VR: checked
-			return func(this, a_ref);
+			return func(a_ref);
 		}
 
 		void StopAutoVanityMode()
