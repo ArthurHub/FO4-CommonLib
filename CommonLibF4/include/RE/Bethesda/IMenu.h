@@ -243,7 +243,7 @@ namespace RE
 
 	class __declspec(novtable) GameUIModel :
 		public BSTSingletonSDM<GameUIModel>,                   // 28
-		public BSTEventSink<ApplyColorUpdateEvent>,            // 00
+		public BSTEventSink<ColorUpdateEvent>,                 // 00 CHANGED: was BSTEventSink<ApplyColorUpdateEvent>
 		public BSTEventSink<RevertPlayerCharacterEvent>,       // 08
 		public BSTEventSink<DoBeforeNewOrLoadCompletedEvent>,  // 10
 		public BSTEventSink<SaveLoadMessageTypeEvent>,         // 18
