@@ -313,7 +313,7 @@ namespace RE
 		BSTArray<BGSQuestInstanceText::StringData>      stringData;        // 08
 		BSTArray<BGSQuestInstanceText::GlobabValueData> valueData;         // 20
 		std::uint16_t                                   journalStage;      // 38
-		std::uint16_t                                   journalStageItem;  // 3A
+		std::uint8_t                                    journalStageItem;  // 3A
 	};
 	static_assert(sizeof(BGSQuestInstanceText) == 0x40);
 
