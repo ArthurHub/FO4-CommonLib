@@ -46,6 +46,7 @@
 #include "RE/Bethesda/BSCoreTypes.h"
 #include "RE/Bethesda/BSCubeMapCamera.h"
 #include "RE/Bethesda/BSCullingProcess.h"
+#include "RE/Bethesda/BSD3DResourceCreator.h"
 #include "RE/Bethesda/BSExtraData.h"
 #include "RE/Bethesda/BSFadeNode.h"
 #include "RE/Bethesda/BSFixedString.h"

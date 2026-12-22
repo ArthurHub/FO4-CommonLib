@@ -660,6 +660,20 @@ namespace RE
 		virtual const char*   GetAsNormalFile(BSStringT<char>& a_outFilename) const;  // 08
 		virtual const char*   GetDefaultPath() const { return "Textures\\"; }         // 09
 
+		/**
+		 * Sets textureName to a_name.
+		 */
+		void SetTextureName(const char* a_name)
+		{
+			using func_t = decltype(&TESTexture::SetTextureName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(512042, 2193429) };  // VR: checked
+			return func(this, a_name);
+		}
+
+		// Reads the texture's name from the record's current chunk, as its form loads: a hook target. It runs while
+		// the game loads its data files: called later, it breaks the loaded data.
+		static constexpr REL::RelocationID LoadTextureChunkID{ 954557, 2193423 };  // VR: checked
+
 		// members
 		BSFixedString textureName;  // 08
 	};

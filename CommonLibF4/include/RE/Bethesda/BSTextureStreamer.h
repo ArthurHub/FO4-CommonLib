@@ -36,6 +36,14 @@ namespace RE
 		struct TextureDescHeader
 		{
 		public:
+			/**
+			 * The first chunk's description, chunkOffset bytes after the header.
+			 */
+			[[nodiscard]] ChunkDesc* QChunkA() noexcept
+			{
+				return reinterpret_cast<ChunkDesc*>(reinterpret_cast<std::byte*>(this) + chunkOffset);
+			}
+
 			// members
 			BSResource::ID id;             // 00
 			std::uint8_t   dataFileIndex;  // 0C

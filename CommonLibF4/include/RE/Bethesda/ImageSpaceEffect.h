@@ -16,6 +16,19 @@ namespace RE
 	class ImageSpaceTexture;
 	class NiTexture;
 
+	/**
+	 * The base of an image space effect's parameters (ImageSpaceShaderParam's): only its virtual destructor.
+	 */
+	class __declspec(novtable) ImageSpaceEffectParam
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectParam };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectParam };
+
+		virtual ~ImageSpaceEffectParam();  // 00
+	};
+	static_assert(sizeof(ImageSpaceEffectParam) == 0x8);
+
 	class __declspec(novtable) ImageSpaceEffect
 	{
 	public:

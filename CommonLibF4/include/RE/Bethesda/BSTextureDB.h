@@ -34,6 +34,16 @@ namespace RE
 			}
 		};
 		static_assert(std::is_empty_v<DBTraits>);
+
+		/**
+		 * Releases the texture database's textures no one holds; a_all runs every pass of it, else one.
+		 */
+		static void PurgeUnusedTextures(bool a_all)
+		{
+			using func_t = decltype(&BSTextureDB::PurgeUnusedTextures);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1483200, 2274888) };  // VR: checked
+			return func(a_all);
+		}
 	};
 
 	using TextureDBHandle = BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>;

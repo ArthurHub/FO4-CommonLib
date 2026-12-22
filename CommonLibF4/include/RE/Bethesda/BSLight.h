@@ -145,4 +145,65 @@ namespace RE
 	static_assert(offsetof(BSLight, goboTexture) == 0x158);
 	static_assert(offsetof(BSLight, shape) == 0x180);
 	static_assert(sizeof(BSLight) == 0x190);
+
+	/**
+	 * A light that casts shadows: its shadow maps and the state to render them.
+	 */
+	class __declspec(novtable) BSShadowLight :
+		public BSLight  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSShadowLight };
+		static constexpr auto VTABLE{ VTABLE::BSShadowLight };
+
+		// members (OG 162780 / VR 0x2931240, the constructor)
+		std::uint32_t unk190;        // 190 - VR Shadow Boost reads it as the count of unk198's entries
+		std::uint32_t pad194;        // 194
+		std::byte     unk198[0x18];  // 198 - a BSTArray; VR Shadow Boost reads 0x110-byte entries (the shadow maps at 50/58)
+		std::uint32_t unk1B0;        // 1B0 - 0xFF
+		std::uint32_t unk1B4;        // 1B4
+		std::byte     unk1B8[0x18];  // 1B8 - a BSTArray
+		float         unk1D0;        // 1D0 - a setting's value
+		bool          unk1D4;        // 1D4
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint64_t unk1D8;  // 1D8
+		std::uint64_t unk1E0;  // 1E0
+		std::uint32_t unk1E8;  // 1E8
+		std::uint32_t pad1EC;  // 1EC
+#else
+		std::uint32_t unk1D8;     // 1D8
+		bool          unk1DC;     // 1DC
+		float         unk1E0;     // 1E0 - 1.0
+		float         unk1E4;     // 1E4 - -1.0
+		std::uint32_t unk1E8;     // 1E8 - 1
+		std::uint32_t unk1EC[4];  // 1EC
+		std::uint32_t pad1FC;     // 1FC
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSShadowLight) == 0x1F0);
+#else
+	static_assert(sizeof(BSShadowLight) == 0x200);
+#endif
+
+	/**
+	 * A shadow light with one frustum: a spot light's shadows.
+	 */
+	class __declspec(novtable) BSShadowFrustumLight :
+		public BSShadowLight  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSShadowFrustumLight };
+		static constexpr auto VTABLE{ VTABLE::BSShadowFrustumLight };
+
+		// members (OG 191363 / VR 0x29120E0, the constructor; 0x210 allocated, VR 0x200)
+		float         unk200;  // 200 (VR 1F0)
+		std::uint32_t unk204;  // 204 (VR 1F4)
+		std::uint64_t unk208;  // 208 (VR 1F8)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSShadowFrustumLight) == 0x200);
+#else
+	static_assert(sizeof(BSShadowFrustumLight) == 0x210);
+#endif
 }

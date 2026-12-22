@@ -130,4 +130,167 @@ namespace RE
 #else
 	static_assert(sizeof(BSUtilityShader) == 0x120);
 #endif
+
+	class __declspec(novtable) BSLightingShader :
+		public BSShader  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLightingShader };
+		static constexpr auto VTABLE{ VTABLE::BSLightingShader };
+
+		[[nodiscard]] static BSLightingShader* GetSingleton()
+		{
+			static REL::Relocation<BSLightingShader**> singleton{ REL::RelocationID(482744, 2713251) };  // VR: checked
+			return *singleton;
+		}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// members, VR's: it has none of flat's 8 bytes at 118, so the others are 8 bytes lower
+		std::byte     unk120[0x30];  // 118 - a hash map of 8-byte entries, 0x100 buckets
+		std::uint32_t unk150;        // 148
+#else
+		using BSShader::GetMember;
+
+		/**
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSLightingShader::unk118).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSLightingShader::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSLightingShader::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.163's offsets
+		std::uint64_t unk118;        // 118
+		std::byte     unk120[0x30];  // 120 - a hash map of 8-byte entries, 0x100 buckets
+		std::uint32_t unk150;        // 150
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
+		}
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSLightingShader) == 0x150);
+#else
+	static_assert(sizeof(BSLightingShader) == 0x158);
+#endif
+
+	class __declspec(novtable) BSSkyShader :
+		public BSShader  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSkyShader };
+		static constexpr auto VTABLE{ VTABLE::BSSkyShader };
+
+		[[nodiscard]] static BSSkyShader* GetSingleton()
+		{
+			static REL::Relocation<BSSkyShader**> singleton{ REL::VariantID(219912, 2713079, 0x689B8B0) };  // VR: checked
+			return *singleton;
+		}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// members, VR's: it has none of flat's 8 bytes at 118, so the others are 8 bytes lower
+#else
+		using BSShader::GetMember;
+
+		/**
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSSkyShader::unk118).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSSkyShader::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSSkyShader::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.163's offsets
+		std::uint32_t unk118;  // 118
+		std::uint32_t unk11C;  // 11C
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
+		}
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSSkyShader) == 0x118);
+#else
+	static_assert(sizeof(BSSkyShader) == 0x120);
+#endif
+
+	class __declspec(novtable) BSDFLightShader :
+		public BSShader  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDFLightShader };
+		static constexpr auto VTABLE{ VTABLE::BSDFLightShader };
+
+		[[nodiscard]] static BSDFLightShader* GetSingleton()
+		{
+			static REL::Relocation<BSDFLightShader**> singleton{ REL::RelocationID(954428, 2713265) };  // VR: checked
+			return *singleton;
+		}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// members, VR's: it has none of flat's 8 bytes at 118, so the others are 8 bytes lower
+		void* unk120;  // 118
+		void* unk128;  // 120
+		void* unk130;  // 128
+		void* unk138;  // 130
+#else
+		using BSShader::GetMember;
+
+		/**
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSDFLightShader::unk118).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSDFLightShader::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSDFLightShader::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.163's offsets
+		std::uint64_t unk118;  // 118
+		void*         unk120;  // 120
+		void*         unk128;  // 128
+		void*         unk130;  // 130
+		void*         unk138;  // 138
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
+		}
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSDFLightShader) == 0x138);
+#else
+	static_assert(sizeof(BSDFLightShader) == 0x140);
+#endif
 }

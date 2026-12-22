@@ -31,7 +31,9 @@ namespace RE
 	};
 
 	class BSD3DResourceCreator;
+	class BSResourceNiBinaryStream;
 	class NiCamera;
+	class NiFrustum;
 
 	struct DXGI_RATIONAL
 	{
@@ -207,6 +209,14 @@ namespace RE
 		};
 		static_assert(sizeof(ConstantGroup) == 0x18);
 
+		// Which of a shader's three constant groups: set per technique, per material, per geometry.
+		enum class ConstantGroupLevel : std::uint32_t
+		{
+			kTechnique = 0x0,
+			kMaterial = 0x1,
+			kGeometry = 0x2
+		};
+
 		class ComputeShader
 		{
 		public:
@@ -335,6 +345,8 @@ namespace RE
 			return *window;
 		}
 
+		struct ViewData;
+
 		class alignas(0x10) RendererShadowState
 		{
 		public:
@@ -344,6 +356,16 @@ namespace RE
 				using func_t = decltype(&BSGraphics::RendererShadowState::Invalidate);
 				static REL::Relocation<func_t> func{ REL::VariantID(1244391, 2277078, 0x1DA6170) };  // VR: checked
 				return func(this);
+			}
+
+			/**
+			 * The camera's view data the next draw uses. Flat keeps it inline (6D0); VR keeps a pointer (6F0) to the
+			 * two eyes' view data, one after the other (UpdateViewPort, OG 689998 / VR 0x1D8D480, reads it there).
+			 */
+			[[nodiscard]] ViewData* GetViewData() noexcept
+			{
+				const auto base = reinterpret_cast<std::uintptr_t>(this);
+				return REL::Module::IsVR() ? *reinterpret_cast<ViewData**>(base + 0x6F0) : reinterpret_cast<ViewData*>(base + 0x6D0);
 			}
 
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -684,6 +706,108 @@ namespace RE
 				return func(this, a_state, a_width, a_height, a_dynamicResolution);
 			}
 
+			/**
+			 * A new texture of a_width x a_height from a_data, with a_usage and a_format; a_sRGB picks the sRGB variant.
+			 */
+			[[nodiscard]] Texture* CreateTextureFromBuffer(std::uint32_t a_width, std::uint32_t a_height, char* a_data, bool a_unk4, bool a_unk5, Usage a_usage, Format a_format, bool a_unk8)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreateTextureFromBuffer);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1249629, 2276917) };  // VR: checked
+				return func(this, a_width, a_height, a_data, a_unk4, a_unk5, a_usage, a_format, a_unk8);
+			}
+
+			/**
+			 * A new texture read from a_stream (a DDS file). a_unk2 is unused; the other two go to the loader.
+			 */
+			[[nodiscard]] Texture* CreateTextureFromStream(BSResourceNiBinaryStream* a_stream, bool a_unk2, bool a_unk3, bool a_unk4)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreateTextureFromStream);
+				static REL::Relocation<func_t> func{ REL::RelocationID(39969, 2276913) };  // VR: checked
+				return func(this, a_stream, a_unk2, a_unk3, a_unk4);
+			}
+
+			/**
+			 * A new empty texture array of a_count textures of a_header's size, format and mip count.
+			 */
+			[[nodiscard]] Texture* CreateTextureArrayEmpty(TextureHeader& a_header, std::uint32_t a_count)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreateTextureArrayEmpty);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1308995, 2276936) };  // VR: checked
+				return func(this, a_header, a_count);
+			}
+
+			/**
+			 * Copies a_texture's mips into slice a_index of a_array (all six faces of a cube array), under the renderer's
+			 * lock.
+			 */
+			void AddTextureToArray(Texture* a_texture, Texture* a_array, std::uint32_t a_index)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::AddTextureToArray);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1122439, 2276938) };  // VR: checked
+				return func(this, a_texture, a_array, a_index);
+			}
+
+			/**
+			 * Maps subresource 0 of a_texture on the current context's D3D11 context; true when Map succeeded.
+			 * UnmapTexture gives it back.
+			 */
+			bool MapTexture(Texture* a_texture, REX::W32::D3D11_MAP a_map, REX::W32::D3D11_MAPPED_SUBRESOURCE& a_access)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::MapTexture);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1366848, 2276920) };  // VR: checked
+				return func(this, a_texture, a_map, a_access);
+			}
+
+			void UnmapTexture(Texture* a_texture)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::UnmapTexture);
+				static REL::Relocation<func_t> func{ REL::RelocationID(835184, 2276921) };  // VR: checked
+				return func(this, a_texture);
+			}
+
+			/**
+			 * Sets the vertex, hull, domain and pixel shaders on the current context's D3D11 context at once (null unbinds
+			 * one), and records them in the context's shadow state.
+			 */
+			void SetShaders(VertexShader* a_vertexShader, HullShader* a_hullShader, DomainShader* a_domainShader, PixelShader* a_pixelShader)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::SetShaders);
+				static REL::Relocation<func_t> func{ REL::VariantID(894905, 2276942, 0x1D92C00) };  // VR: checked
+				return func(this, a_vertexShader, a_hullShader, a_domainShader, a_pixelShader);
+			}
+
+			/**
+			 * Whether a_texture may drop mips: degradable (flags3 bit 0), texture degrading on, at least 512 wide or high,
+			 * more than one mip, and not a cube map.
+			 */
+			[[nodiscard]] bool CanTextureDegrade(Texture* a_texture)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CanTextureDegrade);
+				static REL::Relocation<func_t> func{ REL::RelocationID(674041, 2277274) };  // VR: checked
+				return func(this, a_texture);
+			}
+
+			/**
+			 * Has the resource creator drop a degradable a_texture to mip a_mipLevel when it targets a lower one; returns
+			 * a_texture. a_unused isn't read on any runtime.
+			 */
+			Texture* TextureDegrade(Texture* a_texture, std::uint32_t a_mipLevel, bool a_unused)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::TextureDegrade);
+				static REL::Relocation<func_t> func{ REL::RelocationID(34422, 2277278) };  // VR: checked
+				return func(this, a_texture, a_mipLevel, a_unused);
+			}
+
+			/**
+			 * Sets the texture load level of the calling thread (a thread-local value the texture loaders read).
+			 */
+			void SetTextureLoadLevel(std::uint32_t a_level)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::SetTextureLoadLevel);
+				static REL::Relocation<func_t> func{ REL::RelocationID(79052, 2277268) };  // VR: checked
+				return func(this, a_level);
+			}
+
 			// members
 			bool skipNextPresent;  // 00
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -702,6 +826,17 @@ namespace RE
 		class Context
 		{
 		public:
+			/**
+			 * The context's constant group of a_level for a_shader: its buffer is the context's buffer the shader's group
+			 * names, or none with the thread's scratch data when the shader has no such group.
+			 */
+			ConstantGroup& GetConstantBuffer(PixelShader* a_shader, ConstantGroupLevel a_level)
+			{
+				using func_t = decltype(&BSGraphics::Context::GetConstantBuffer);
+				static REL::Relocation<func_t> func{ REL::VariantID(339438, 2276809, 0x1D8BE10) };  // VR: checked
+				return func(this, a_shader, a_level);
+			}
+
 			REX::W32::ID3D11DeviceContext* deferredContext;  // 0000 - null for a context that draws with the immediate one (VR's main)
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 			// VR's constant buffers take 0x370 more bytes, in a layout not mapped yet; from shadowState on the members are
@@ -981,6 +1116,17 @@ namespace RE
 			{
 				static REL::Relocation<State*> singleton{ REL::RelocationID(600795, 2704621) };
 				return singleton.get();
+			}
+
+			/**
+			 * A camera's matrices, row-vector: the view (rotation only, its columns a_right, a_up and a_dir), the
+			 * projection from a_frustum (orthographic when it says so), and a_viewProj = a_view * a_proj.
+			 */
+			void CalculateCameraViewProj(__m128 (&a_view)[4], __m128 (&a_proj)[4], __m128 (&a_viewProj)[4], NiPoint3& a_dir, NiPoint3& a_up, NiPoint3& a_right, NiFrustum& a_frustum)
+			{
+				using func_t = decltype(&BSGraphics::State::CalculateCameraViewProj);
+				static REL::Relocation<func_t> func{ REL::VariantID(610009, 2277090, 0x1DA8E60) };  // VR: tested
+				return func(this, a_view, a_proj, a_viewProj, a_dir, a_up, a_right, a_frustum);
 			}
 
 			/**
@@ -1266,6 +1412,24 @@ namespace RE
 				using func_t = decltype(&BSGraphics::RenderTargetManager::GenerateMipsForRenderTarget);
 				static REL::Relocation<func_t> func{ REL::VariantID(591200, 2277218, 0x1DBAD70) };  // VR: checked
 				return func(this, a_target);
+			}
+
+			// Binds the stencil of the depth stencil target to the pixel shader's texture slot a_slot. For the thread that draws.
+			void SetTextureStencil(std::uint32_t a_slot, std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetTextureStencil);
+				static REL::Relocation<func_t> func{ REL::VariantID(1219526, 2277202, 0x1DBA5D0) };  // VR: checked
+				return func(this, a_slot, a_target);
+			}
+
+			/**
+			 * Writes the render target's texture to the file a_path in a_format, under the renderer's lock.
+			 */
+			void SaveRenderTargetToFile(std::int32_t a_target, char* a_path, TextureFileFormat a_format, bool a_unk4)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SaveRenderTargetToFile);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1216468, 2277214) };  // VR: checked
+				return func(this, a_target, a_path, a_format, a_unk4);
 			}
 
 			// Destroys every target the manager made; the game does it as the renderer shuts down or resizes.

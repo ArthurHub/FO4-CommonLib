@@ -820,6 +820,27 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Turns the shaded background on or off; turning it on applies the background color of backgroundColorType
+		 * (unless it is kMenuNoColorBackground).
+		 */
+		void SetBackgroundEnabled(bool a_enabled)
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::SetBackgroundEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(530788, 2287025) };  // VR: checked
+			return func(this, a_enabled);
+		}
+
+		/**
+		 * Whether the target's display object and every parent up the chain are visible with a non-zero alpha.
+		 */
+		[[nodiscard]] bool ShouldProvideQuads()
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::ShouldProvideQuads);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1567406, 2287031) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		UIShaderColors                             shaderFX{};           // 58
 		BSTArray<BSGFxShaderFXTarget*>             shaderFXObjects;      // 90

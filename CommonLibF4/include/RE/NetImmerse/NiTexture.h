@@ -19,6 +19,8 @@ namespace RE
 
 	struct BSTextureArray
 	{
+		class StaticTexture;
+		class StaticTextureIndexed;
 		class Texture;
 	};
 	static_assert(std::is_empty_v<BSTextureArray>);
@@ -124,4 +126,57 @@ namespace RE
 		bool                                isSRGB: 1;            // 42:1
 	};
 	static_assert(sizeof(NiTexture) == 0x48);
+
+	class __declspec(novtable) BSTextureArray::StaticTexture :
+		public NiTexture  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSTextureArray__StaticTexture };
+		static constexpr auto VTABLE{ VTABLE::BSTextureArray__StaticTexture };
+
+		// members
+		std::uint32_t unk48;  // 48 - the constructor's first argument
+		std::uint32_t unk4C;  // 4C - the constructor's second argument
+		std::uint32_t unk50;  // 50
+		std::uint32_t unk54;  // 54
+		std::uint64_t unk58;  // 58
+	};
+	static_assert(sizeof(BSTextureArray::StaticTexture) == 0x60);
+
+	class __declspec(novtable) BSTextureArray::StaticTextureIndexed :
+		public BSTextureArray::StaticTexture  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSTextureArray__StaticTextureIndexed };
+		static constexpr auto VTABLE{ VTABLE::BSTextureArray__StaticTextureIndexed };
+
+		/**
+		 * A new texture array of a_count textures, as the face generator makes one (a_unk 1): keep it in a NiPointer.
+		 */
+		[[nodiscard]] static StaticTextureIndexed* Create(std::uint32_t a_count, std::uint32_t a_unk, bool a_isSRGB)
+		{
+			auto* texture = static_cast<StaticTextureIndexed*>(malloc(sizeof(StaticTextureIndexed)));
+			return texture ? texture->ctor(a_count, a_unk, a_isSRGB) : nullptr;
+		}
+
+		// members
+		std::byte unk60[0x18];  // 60 - a BSTArray of a_count 0xC-byte entries
+
+	private:
+		/**
+		 * The engine's constructor. 1.10.984 and later take the array's size as an argument of its own, after the count
+		 * (their callers pass the count twice); 1.10.163 and VR size the array by the count.
+		 */
+		StaticTextureIndexed* ctor(std::uint32_t a_count, std::uint32_t a_unk, bool a_isSRGB)
+		{
+			static REL::Relocation<std::uintptr_t> func{ REL::RelocationID(262675, 2276281) };  // VR: tested
+			if (REL::Module::IsNG()) {
+				using func_t = StaticTextureIndexed* (*)(StaticTextureIndexed*, std::uint32_t, std::uint32_t, std::uint32_t, bool);
+				return reinterpret_cast<func_t>(func.address())(this, a_count, a_count, a_unk, a_isSRGB);
+			}
+			using func_t = StaticTextureIndexed* (*)(StaticTextureIndexed*, std::uint32_t, std::uint32_t, bool);
+			return reinterpret_cast<func_t>(func.address())(this, a_count, a_unk, a_isSRGB);
+		}
+	};
+	static_assert(sizeof(BSTextureArray::StaticTextureIndexed) == 0x78);
 }

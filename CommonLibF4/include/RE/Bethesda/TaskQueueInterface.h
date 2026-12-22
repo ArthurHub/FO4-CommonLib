@@ -5,6 +5,8 @@ namespace RE
 	enum class COL_LAYER : std::uint32_t;
 	enum class DEFAULT_OBJECT;
 
+	class BGSTextureSet;
+	class BSGeometry;
 	class BSPackedTask;
 	class BSPackedTaskQueue;
 	class NiAVObject;
@@ -62,6 +64,17 @@ namespace RE
 			using func_t = decltype(&TaskQueueInterface::QueueWaterSplashEffects);
 			static REL::Relocation<func_t> func{ REL::RelocationID(60360, 2229241) };  // VR: checked
 			return func(this, a_scale, a_position);
+		}
+
+		/**
+		 * Applies a_textureSet to a_geometry: at once on the main thread, else queued for it. Takes a reference on
+		 * a_geometry until then.
+		 */
+		void QueueSwapTextures(BSGeometry* a_geometry, BGSTextureSet* a_textureSet)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueSwapTextures);
+			static REL::Relocation<func_t> func{ REL::RelocationID(591271, 2229281) };  // VR: checked
+			return func(this, a_geometry, a_textureSet);
 		}
 
 		// The ID of the function that runs the queued tasks each frame: F4SE and devbench hook it (it is no call for mods).
