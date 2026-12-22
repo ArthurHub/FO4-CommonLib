@@ -1393,12 +1393,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAttachRefChildren };
 
 		// members
-		std::uint64_t unk18;             // 18
-		NiTransform   initialTransform;  // 20 - its scale is -1 as constructed, until SetAttachNodeInitialTransform
-		std::uint64_t unk60;             // 60 - what ExtraDataList::GetAttachRefChildren returns the address of
-		std::uint64_t unk68;             // 68
+		std::uint64_t                 unk18;             // 18
+		NiTransform                   initialTransform;  // 20 - its scale is -1 as constructed, until SetAttachNodeInitialTransform
+		BSSimpleList<ObjectRefHandle> children;          // 60 - newest first; what ExtraDataList::GetAttachRefChildren returns the address of
 	};
 	static_assert(offsetof(ExtraAttachRefChildren, initialTransform) == 0x20);
+	static_assert(offsetof(ExtraAttachRefChildren, children) == 0x60);
 	static_assert(sizeof(ExtraAttachRefChildren) == 0x70);
 
 	// A mark the engine puts on a reference it found in a bad place; no data.
@@ -2559,6 +2559,16 @@ namespace RE
 			using func_t = decltype(&ExtraDataList::GetAttachNodeInitialTransform);
 			static REL::Relocation<func_t> func{ REL::RelocationID(574099, 2190276) };  // VR: tested
 			return func(this, a_transform);
+		}
+
+		/**
+		 * The references attached to this one (ExtraAttachRefChildren's list), newest first; null without the extra.
+		 */
+		[[nodiscard]] BSSimpleList<ObjectRefHandle>* GetAttachRefChildren()
+		{
+			using func_t = decltype(&ExtraDataList::GetAttachRefChildren);
+			static REL::Relocation<func_t> func{ REL::RelocationID(839976, 2190275) };  // VR: tested
+			return func(this);
 		}
 
 		/**
