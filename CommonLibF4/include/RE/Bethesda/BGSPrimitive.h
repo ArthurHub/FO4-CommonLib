@@ -48,4 +48,71 @@ namespace RE
 		NiPointer<BSFadeNode>                      node;   // 18
 	};
 	static_assert(sizeof(BGSPrimitive) == 0x20);
+
+	/**
+	 * A BGSPrimitive of the engine's. It adds no fields to BGSPrimitive.
+	 */
+	class __declspec(novtable) BGSPrimitivePlane :
+		public BGSPrimitive  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPrimitivePlane };
+		static constexpr auto VTABLE{ VTABLE::BGSPrimitivePlane };
+
+		// add
+		virtual void Unk_05();  // 05 - BGSPrimitivePlane::MakeOcclusionPlane
+		virtual void Unk_06();  // 06 - BGSPrimitivePlane::MakePortal
+	};
+	static_assert(sizeof(BGSPrimitivePlane) == 0x20);
+
+	/**
+	 * A BGSPrimitive of the engine's. It adds no fields to BGSPrimitive.
+	 */
+	class __declspec(novtable) BGSPrimitiveBox :
+		public BGSPrimitive  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPrimitiveBox };
+		static constexpr auto VTABLE{ VTABLE::BGSPrimitiveBox };
+
+		// add
+		virtual void Unk_05();  // 05 - BGSPrimitiveBox::MakeOcclusionBox
+	};
+	static_assert(sizeof(BGSPrimitiveBox) == 0x20);
+
+	/**
+	 * A BGSPrimitiveBox of the engine's. It adds no fields to BGSPrimitiveBox.
+	 */
+	class __declspec(novtable) BGSPrimitiveLine :
+		public BGSPrimitiveBox  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPrimitiveLine };
+		static constexpr auto VTABLE{ VTABLE::BGSPrimitiveLine };
+	};
+	static_assert(sizeof(BGSPrimitiveLine) == 0x20);
+
+	/**
+	 * A BGSPrimitive of the engine's. It adds no fields to BGSPrimitive.
+	 */
+	class __declspec(novtable) BGSPrimitiveSphere :
+		public BGSPrimitive  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPrimitiveSphere };
+		static constexpr auto VTABLE{ VTABLE::BGSPrimitiveSphere };
+	};
+	static_assert(sizeof(BGSPrimitiveSphere) == 0x20);
+
+	/**
+	 * A BGSPrimitiveSphere of the engine's. It adds no fields to BGSPrimitiveSphere.
+	 */
+	class __declspec(novtable) BGSPrimitiveEllipsoid :
+		public BGSPrimitiveSphere  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPrimitiveEllipsoid };
+		static constexpr auto VTABLE{ VTABLE::BGSPrimitiveEllipsoid };
+	};
+	static_assert(sizeof(BGSPrimitiveEllipsoid) == 0x20);
 }

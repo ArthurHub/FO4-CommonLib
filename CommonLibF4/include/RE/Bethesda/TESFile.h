@@ -627,4 +627,34 @@ namespace RE
 		BSTArray<InteriorCellOffsetDataStruct>*     interiorCellOffsetData;           // 3B8
 	};
 	static_assert(sizeof(TESFile) == 0x3C0);
+
+	/**
+	 * A BSFile of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ArchiveFile :
+		public BSFile  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ArchiveFile };
+		static constexpr auto VTABLE{ VTABLE::ArchiveFile };
+
+		// members
+		std::uint8_t unk1B0[0x10];  // 1B0
+	};
+	static_assert(sizeof(ArchiveFile) == 0x1C0);
+
+	/**
+	 * A ArchiveFile of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CompressedArchiveFile :
+		public ArchiveFile  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CompressedArchiveFile };
+		static constexpr auto VTABLE{ VTABLE::CompressedArchiveFile };
+
+		// members
+		std::uint8_t unk1C0[0x30];  // 1C0
+	};
+	static_assert(sizeof(CompressedArchiveFile) == 0x1F0);
 }

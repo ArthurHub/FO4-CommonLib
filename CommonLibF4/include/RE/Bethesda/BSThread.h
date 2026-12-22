@@ -118,4 +118,19 @@ namespace RE
 		bool          unk6E;  // 6E
 	};
 	static_assert(sizeof(JobListManager::ServingThread) == 0x70);
+
+	/**
+	 * A BSThread of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSDirectoryMonitorThread :
+		public BSThread  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDirectoryMonitorThread };
+		static constexpr auto VTABLE{ VTABLE::BSDirectoryMonitorThread };
+
+		// members
+		std::uint8_t unk50[0x28];  // 50
+	};
+	static_assert(sizeof(BSDirectoryMonitorThread) == 0x78);
 }

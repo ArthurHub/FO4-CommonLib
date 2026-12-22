@@ -117,4 +117,34 @@ namespace RE
 		bool             EffectRotatesWithCamera() override;                      // 1B
 	};
 	static_assert(sizeof(SkyEffectController) == 0x8);
+
+	/**
+	 * A ReferenceEffectController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) OwnedController :
+		public ReferenceEffectController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::OwnedController };
+		static constexpr auto VTABLE{ VTABLE::OwnedController };
+
+		// members
+		std::uint8_t unk08[0x20];  // 08
+	};
+	static_assert(sizeof(OwnedController) == 0x28);
+
+	/**
+	 * A OwnedController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) OwnedCameraEffectController :
+		public OwnedController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::OwnedCameraEffectController };
+		static constexpr auto VTABLE{ VTABLE::OwnedCameraEffectController };
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(OwnedCameraEffectController) == 0x30);
 }

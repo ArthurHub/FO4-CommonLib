@@ -80,4 +80,58 @@ namespace RE
 		};
 		static_assert(sizeof(IFunction) == 0x10);
 	}
+
+	namespace BSScript::Internal
+	{
+		/**
+		 * A BSScript::IFunction of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) AutoPropGetFunction :
+			public BSScript::IFunction  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSScript__Internal__AutoPropGetFunction };
+			static constexpr auto VTABLE{ VTABLE::BSScript__Internal__AutoPropGetFunction };
+
+			// members
+			std::uint8_t unk10[0x20];  // 10
+		};
+		static_assert(sizeof(AutoPropGetFunction) == 0x30);
+	}
+
+	namespace BSScript::Internal
+	{
+		/**
+		 * A BSScript::IFunction of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) AutoPropSetFunction :
+			public BSScript::IFunction  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSScript__Internal__AutoPropSetFunction };
+			static constexpr auto VTABLE{ VTABLE::BSScript__Internal__AutoPropSetFunction };
+
+			// members
+			std::uint8_t unk10[0x20];  // 10
+		};
+		static_assert(sizeof(AutoPropSetFunction) == 0x30);
+	}
+
+	namespace BSScript::Internal
+	{
+		/**
+		 * A BSScript::IFunction of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) NativeFunctionStub :
+			public BSScript::IFunction  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSScript__Internal__NativeFunctionStub };
+			static constexpr auto VTABLE{ VTABLE::BSScript__Internal__NativeFunctionStub };
+
+			// members
+			std::uint8_t unk10[0x40];  // 10
+		};
+		static_assert(sizeof(NativeFunctionStub) == 0x50);
+	}
 }

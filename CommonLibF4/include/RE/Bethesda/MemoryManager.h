@@ -361,6 +361,21 @@ namespace RE
 		auto& mem = MemoryManager::GetSingleton();
 		return mem.Deallocate(a_ptr, true);
 	}
+
+	/**
+	 * A IMemoryHeap of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ZeroOverheadHeap :
+		public IMemoryHeap  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ZeroOverheadHeap };
+		static constexpr auto VTABLE{ VTABLE::ZeroOverheadHeap };
+
+		// members
+		std::uint8_t unk08[0x30];  // 08
+	};
+	static_assert(sizeof(ZeroOverheadHeap) == 0x38);
 }
 
 #define F4_HEAP_REDEFINE_HELPER(...)                                                                          \

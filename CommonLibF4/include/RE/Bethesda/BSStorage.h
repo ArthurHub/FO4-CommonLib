@@ -41,4 +41,27 @@ namespace RE
 		bool                         usingStreambuffer;  //18
 	};
 	static_assert(sizeof(BSStorage) == 0x20);
+
+	namespace BSScript
+	{
+		/**
+		 * A BSStorage of the engine's. It adds no fields to BSStorage.
+		 */
+		class __declspec(novtable) IStore :
+			public BSStorage  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSScript__IStore };
+			static constexpr auto VTABLE{ VTABLE::BSScript__IStore };
+
+			// add
+			virtual void Unk_06();  // 06
+			virtual void Unk_07();  // 07
+			virtual void Unk_08();  // 08
+			virtual void Unk_09();  // 09
+			virtual void Unk_0A();  // 0A
+			virtual void Unk_0B();  // 0B
+		};
+		static_assert(sizeof(IStore) == 0x20);
+	}
 }
