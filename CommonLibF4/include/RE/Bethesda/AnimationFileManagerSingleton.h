@@ -53,7 +53,7 @@ namespace RE
 		 */
 		[[nodiscard]] static AnimationFileManagerSingleton* GetSingleton()
 		{
-			static REL::Relocation<AnimationFileManagerSingleton**> singleton{ REL::RelocationID(908588, 2692245, 908588, 4799537) };  // VR: checked
+			static REL::Relocation<AnimationFileManagerSingleton**> singleton{ REL::RelocationID(908588, 2692245, 908588, 4799537) };  // VR: tested
 			return *singleton;
 		}
 	};

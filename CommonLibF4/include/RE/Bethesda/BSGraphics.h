@@ -709,7 +709,7 @@ namespace RE
 			void GetTextureDimensions(Texture* a_texture, std::uint32_t& a_width, std::uint32_t& a_height)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::GetTextureDimensions);
-				static REL::Relocation<func_t> func{ REL::RelocationID(289187, 2276926) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(289187, 2276926) };  // VR: tested
 				return func(this, a_texture, a_width, a_height);
 			}
 

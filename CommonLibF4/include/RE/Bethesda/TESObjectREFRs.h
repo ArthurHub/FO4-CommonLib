@@ -858,14 +858,14 @@ namespace RE
 		[[nodiscard]] LOCK_LEVEL GetLockLevel(TESObjectREFR* a_owner)
 		{
 			using func_t = decltype(&REFR_LOCK::GetLockLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(782953, 2191018) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(782953, 2191018) };  // VR: tested
 			return func(this, a_owner);
 		}
 
 		void SetLocked(bool a_locked)
 		{
 			using func_t = decltype(&REFR_LOCK::SetLocked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(157617, 2191020) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(157617, 2191020) };  // VR: tested
 			return func(this, a_locked);
 		}
 

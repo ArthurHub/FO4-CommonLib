@@ -56,7 +56,7 @@ namespace RE
 	public:
 		[[nodiscard]] static MenuControls* GetSingleton()
 		{
-			static REL::Relocation<MenuControls**> singleton{ REL::RelocationID(520890, 2689089, 520890, 4796375) };  // VR: checked
+			static REL::Relocation<MenuControls**> singleton{ REL::RelocationID(520890, 2689089, 520890, 4796375) };  // VR: tested
 			return *singleton;
 		}
 

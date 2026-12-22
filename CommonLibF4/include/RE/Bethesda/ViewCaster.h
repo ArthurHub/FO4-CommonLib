@@ -233,7 +233,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC7FC0) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC7FC0) };  // VR: tested
 			if (!singleton.address()) {
 				return nullptr;
 			}
@@ -258,7 +258,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC7FD0) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC7FD0) };  // VR: tested
 			if (!singleton.address()) {
 				return nullptr;
 			}
@@ -300,7 +300,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::VariantID(1536643, 2694310, 0x5AC0420, 4801601) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantID(1536643, 2694310, 0x5AC0420, 4801601) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -328,7 +328,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC0430) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC0430) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -349,7 +349,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC0428) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5AC0428) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}

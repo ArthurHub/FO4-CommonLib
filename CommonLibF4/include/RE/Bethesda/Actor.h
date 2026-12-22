@@ -1097,7 +1097,7 @@ namespace RE
 		TESPackage* GetPackageThatIsRunning()
 		{
 			using func_t = decltype(&AIProcess::GetPackageThatIsRunning);
-			static REL::Relocation<func_t> func{ REL::VariantID(148295, 2231586, 0xE7E9B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(148295, 2231586, 0xE7E9B0) };  // VR: tested
 			return func(this);
 		}
 
@@ -1864,7 +1864,7 @@ namespace RE
 		ActorHandle GetActorHandle()
 		{
 			using func_t = decltype(&Actor::GetActorHandle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1145222, 2229894) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1145222, 2229894) };  // VR: tested
 			return func(this);
 		}
 
@@ -2028,7 +2028,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetCurrentAmmoCount(BGSEquipIndex a_equipIndex)
 		{
 			using func_t = decltype(&Actor::GetCurrentAmmoCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(33890, 2229950) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(33890, 2229950) };  // VR: tested
 			return func(this, a_equipIndex);
 		}
 
@@ -2174,7 +2174,7 @@ namespace RE
 		float GetHealthPercent()
 		{
 			using func_t = decltype(&Actor::GetHealthPercent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(260817, 2229740) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(260817, 2229740) };  // VR: tested
 			return func(this);
 		}
 
@@ -2559,7 +2559,7 @@ namespace RE
 		void SetCurrentAmmoCount(BGSEquipIndex a_equipIndex, std::uint32_t a_count)
 		{
 			using func_t = decltype(&Actor::SetCurrentAmmoCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(725546, 2229952) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(725546, 2229952) };  // VR: tested
 			return func(this, a_equipIndex, a_count);
 		}
 
@@ -2621,7 +2621,7 @@ namespace RE
 		void SetPathfindingGoal(const BSTSmartPointer<BSPathingRequest>& a_request)
 		{
 			using func_t = void (*)(Actor*, const BSTSmartPointer<BSPathingRequest>&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1158070, 2230244) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1158070, 2230244) };  // VR: tested
 			return func(this, a_request);
 		}
 

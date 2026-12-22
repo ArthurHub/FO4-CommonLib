@@ -29,7 +29,7 @@ namespace RE
 
 			static BSResource::EntryDB<BSTextureDB::DBTraits>* GetSingleton()
 			{
-				static REL::Relocation<BSResource::EntryDB<BSTextureDB::DBTraits>**> singleton{ REL::RelocationID(1126862, 2689016, 1126862, 4796306) };  // VR: checked
+				static REL::Relocation<BSResource::EntryDB<BSTextureDB::DBTraits>**> singleton{ REL::RelocationID(1126862, 2689016, 1126862, 4796306) };  // VR: tested
 				return *singleton;
 			}
 		};

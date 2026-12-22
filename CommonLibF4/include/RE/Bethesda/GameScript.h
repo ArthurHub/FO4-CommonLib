@@ -844,7 +844,7 @@ namespace RE
 
 			[[nodiscard]] static FragmentEventHandler* GetSingleton()
 			{
-				static REL::Relocation<FragmentEventHandler**> singleton{ REL::RelocationID(1417043, 2701848) };  // VR: checked
+				static REL::Relocation<FragmentEventHandler**> singleton{ REL::RelocationID(1417043, 2701848) };  // VR: tested
 				return *singleton;
 			}
 
@@ -869,7 +869,7 @@ namespace RE
 
 			[[nodiscard]] static InventoryEventHandler* GetSingleton()
 			{
-				static REL::Relocation<InventoryEventHandler**> singleton{ REL::RelocationID(1576434, 2701878) };  // VR: checked
+				static REL::Relocation<InventoryEventHandler**> singleton{ REL::RelocationID(1576434, 2701878) };  // VR: tested
 				return *singleton;
 			}
 

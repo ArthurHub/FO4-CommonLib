@@ -11,14 +11,14 @@ namespace RE
 	public:
 		[[nodiscard]] static ConsoleLog* GetSingleton()
 		{
-			static REL::Relocation<ConsoleLog**> singleton{ REL::RelocationID(689441, 2690148, 689441, 4797437) };  // VR: checked
+			static REL::Relocation<ConsoleLog**> singleton{ REL::RelocationID(689441, 2690148, 689441, 4797437) };  // VR: tested
 			return *singleton;
 		}
 
 		void AddString(char const* a_string)
 		{
 			using func_t = decltype(&ConsoleLog::AddString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(764, 2248593) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(764, 2248593) };  // VR: tested
 			return func(this, a_string);
 		}
 

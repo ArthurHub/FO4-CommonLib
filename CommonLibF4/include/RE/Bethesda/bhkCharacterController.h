@@ -478,14 +478,14 @@ namespace RE
 		static bhkNPCollisionObject* Getbhk(bhkWorld* world, hknpBodyId& bodyId)
 		{
 			using func_t = bhkNPCollisionObject* (*)(bhkWorld*, hknpBodyId&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(730034, 2277920) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(730034, 2277920) };  // VR: tested
 			return func(world, bodyId);
 		}
 
 		static bhkNPCollisionObject* Getbhk(hknpBSWorld* a_world, const hknpBodyId& a_bodyId)
 		{
 			using func_t = bhkNPCollisionObject* (*)(hknpBSWorld*, const hknpBodyId&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(823017, 2277919) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(823017, 2277919) };  // VR: tested
 			return func(a_world, a_bodyId);
 		}
 
@@ -573,7 +573,7 @@ namespace RE
 		std::uint32_t GetCollisionFilterInfo() const
 		{
 			using func_t = CFilter* (*)(const bhkNPCollisionObject*, CFilter*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(229984, 2277949) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(229984, 2277949) };  // VR: tested
 			CFilter                        result{};
 			return func(this, &result)->filter;
 		}

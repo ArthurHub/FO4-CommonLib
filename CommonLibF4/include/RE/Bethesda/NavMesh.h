@@ -666,7 +666,7 @@ namespace RE
 		bool GetEdgeForCoverEdge(std::uint16_t a_coverIndex, std::uint16_t& a_triangle, std::int32_t& a_edge) const
 		{
 			using func_t = decltype(&BSNavmesh::GetEdgeForCoverEdge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(565124, 2300998) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(565124, 2300998) };  // VR: tested
 			return func(this, a_coverIndex, a_triangle, a_edge);
 		}
 
@@ -677,7 +677,7 @@ namespace RE
 		bool GetObstacleForTriangle(std::uint16_t a_triangle, NiPointer<BSNavmeshObstacleData>& a_obstacle) const
 		{
 			using func_t = decltype(&BSNavmesh::GetObstacleForTriangle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1539333, 2301077) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1539333, 2301077) };  // VR: tested
 			return func(this, a_triangle, a_obstacle);
 		}
 

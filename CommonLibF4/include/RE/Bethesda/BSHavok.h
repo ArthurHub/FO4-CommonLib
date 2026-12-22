@@ -271,7 +271,7 @@ namespace RE
 		const hkVector4f& GetGravity()
 		{
 			using func_t = decltype(&bhkWorld::GetGravity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(386279, 2277707) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(386279, 2277707) };  // VR: tested
 			return func(this);
 		}
 
@@ -365,13 +365,13 @@ namespace RE
 		// The physics clock: what SetDeltaTime made of the last frame's time, in seconds.
 		[[nodiscard]] static float GetRawDeltaTime()
 		{
-			static REL::Relocation<float*> value{ REL::RelocationID(1187008, 2704757) };  // VR: checked
+			static REL::Relocation<float*> value{ REL::RelocationID(1187008, 2704757) };  // VR: tested
 			return *value;
 		}
 
 		[[nodiscard]] static float GetSubstepDeltaTime()
 		{
-			static REL::Relocation<float*> value{ REL::RelocationID(505537, 2704758) };  // VR: checked
+			static REL::Relocation<float*> value{ REL::RelocationID(505537, 2704758) };  // VR: tested
 			return *value;
 		}
 

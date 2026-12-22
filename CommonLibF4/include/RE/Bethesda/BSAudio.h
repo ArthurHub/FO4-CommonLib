@@ -133,7 +133,7 @@ namespace RE
 		// Null until it has started, and for good when XAudio 2 doesn't start.
 		[[nodiscard]] static BSXAudio2Audio* GetSingleton()
 		{
-			static REL::Relocation<BSXAudio2Audio**> singleton{ REL::RelocationID(1345596, 2703146) };  // VR: checked
+			static REL::Relocation<BSXAudio2Audio**> singleton{ REL::RelocationID(1345596, 2703146) };  // VR: tested
 			return *singleton;
 		}
 

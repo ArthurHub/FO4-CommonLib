@@ -681,7 +681,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&TravelMarkerStateChange::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1289495, 2233752) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1289495, 2233752) };  // VR: tested
 			return func();
 		}
 
@@ -2088,7 +2088,7 @@ namespace RE
 		void SetAmmoCount(std::uint32_t a_count)
 		{
 			using func_t = decltype(&ExtraDataList::SetAmmoCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(290026, 2190538) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(290026, 2190538) };  // VR: tested
 			return func(this, a_count);
 		}
 

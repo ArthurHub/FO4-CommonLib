@@ -423,7 +423,7 @@ namespace RE
 
 		[[nodiscard]] static HUDDataModel* GetSingleton()
 		{
-			static REL::Relocation<HUDDataModel**> singleton{ REL::RelocationID(910584, 2694613, 910584, 4801904) };  // VR: checked
+			static REL::Relocation<HUDDataModel**> singleton{ REL::RelocationID(910584, 2694613, 910584, 4801904) };  // VR: tested
 			return *singleton;
 		}
 
@@ -516,7 +516,7 @@ namespace RE
 	public:
 		[[nodiscard]] static PrimaryMultiActivateManager* GetSingleton()
 		{
-			static REL::Relocation<PrimaryMultiActivateManager**> singleton{ REL::VariantOffset(0, 0, 0x5AC72C0) };  // VR: checked
+			static REL::Relocation<PrimaryMultiActivateManager**> singleton{ REL::VariantOffset(0, 0, 0x5AC72C0) };  // VR: tested
 			return *singleton;
 		}
 
@@ -534,7 +534,7 @@ namespace RE
 	public:
 		[[nodiscard]] static SecondaryMultiActivateManager* GetSingleton()
 		{
-			static REL::Relocation<SecondaryMultiActivateManager**> singleton{ REL::VariantOffset(0, 0, 0x5AC7F18) };  // VR: checked
+			static REL::Relocation<SecondaryMultiActivateManager**> singleton{ REL::VariantOffset(0, 0, 0x5AC7F18) };  // VR: tested
 			return *singleton;
 		}
 

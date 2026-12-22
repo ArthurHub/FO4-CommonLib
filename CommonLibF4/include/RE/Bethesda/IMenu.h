@@ -225,7 +225,7 @@ namespace RE
 
 		[[nodiscard]] static FlatScreenModel* GetSingleton()
 		{
-			static REL::Relocation<FlatScreenModel**> singleton{ REL::VariantID(847741, 2694427, 0x5AC0EB0, 4801718) };  // VR: checked
+			static REL::Relocation<FlatScreenModel**> singleton{ REL::VariantID(847741, 2694427, 0x5AC0EB0, 4801718) };  // VR: tested
 			return *singleton;
 		}
 
@@ -1027,7 +1027,7 @@ namespace RE
 		void SetBackgroundEnabled(bool a_enabled)
 		{
 			using func_t = decltype(&BSGFxShaderFXTarget::SetBackgroundEnabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(530788, 2287025) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(530788, 2287025) };  // VR: tested
 			return func(this, a_enabled);
 		}
 
@@ -1037,7 +1037,7 @@ namespace RE
 		[[nodiscard]] bool ShouldProvideQuads()
 		{
 			using func_t = decltype(&BSGFxShaderFXTarget::ShouldProvideQuads);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1567406, 2287031) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1567406, 2287031) };  // VR: tested
 			return func(this);
 		}
 
@@ -1252,7 +1252,7 @@ namespace RE
 		void SetMenuHUDMode(const HUDModeType& a_mode)
 		{
 			using func_t = decltype(&GameMenuBase::SetMenuHUDMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(783883, 2223198) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(783883, 2223198) };  // VR: tested
 			return func(this, a_mode);
 		}
 

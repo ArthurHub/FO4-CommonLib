@@ -105,7 +105,7 @@ namespace RE
 
 		[[nodiscard]] static ServingThread* GetSingleton()
 		{
-			static REL::Relocation<ServingThread**> singleton{ REL::RelocationID(431572, 2697723) };  // VR: checked
+			static REL::Relocation<ServingThread**> singleton{ REL::RelocationID(431572, 2697723) };  // VR: tested
 			return *singleton;
 		}
 

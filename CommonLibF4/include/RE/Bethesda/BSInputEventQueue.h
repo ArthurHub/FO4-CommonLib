@@ -16,7 +16,7 @@ namespace RE
 	public:
 		[[nodiscard]] static BSInputEventQueue* GetSingleton()
 		{
-			static REL::Relocation<BSInputEventQueue**> singleton{ REL::RelocationID(664562, 2694386, 664562, 4801677) };  // VR: checked
+			static REL::Relocation<BSInputEventQueue**> singleton{ REL::RelocationID(664562, 2694386, 664562, 4801677) };  // VR: tested
 			return *singleton;
 		}
 

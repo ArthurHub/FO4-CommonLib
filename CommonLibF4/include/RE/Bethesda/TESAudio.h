@@ -38,7 +38,7 @@ namespace RE
 		[[nodiscard]] static BGSSoundCategory* GetPlayerVoiceSoundCategory()
 		{
 			using func_t = decltype(&BGSAudio::GetPlayerVoiceSoundCategory);
-			static REL::Relocation<func_t> func{ REL::RelocationID(811707, 2214775) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(811707, 2214775) };  // VR: tested
 			return func();
 		}
 

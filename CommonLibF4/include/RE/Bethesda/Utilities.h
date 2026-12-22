@@ -133,7 +133,7 @@ namespace RE
 		inline bool RequestAnimationSubGraph(Actor& a_actor, TESRace& a_race, BSAnimationGraphManager& a_manager, std::int32_t& a_role, BSScrapArray<IKeywordFormBase*>& a_targetKeywords, IO_TASK_PRIORITY& a_priority, BSTSmallArray<SubgraphHandle, 2>& a_handles, BSTSmallArray<SubgraphIdentifier, 2>& a_identifiers, void* a_arena)
 		{
 			using func_t = bool (*)(Actor&, TESRace&, BSAnimationGraphManager&, std::int32_t&, BSScrapArray<IKeywordFormBase*>&, IO_TASK_PRIORITY&, BSTSmallArray<SubgraphHandle, 2>&, BSTSmallArray<SubgraphIdentifier, 2>&, void*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(969017, 2236383) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(969017, 2236383) };  // VR: tested
 			return func(a_actor, a_race, a_manager, a_role, a_targetKeywords, a_priority, a_handles, a_identifiers, a_arena);
 		}
 

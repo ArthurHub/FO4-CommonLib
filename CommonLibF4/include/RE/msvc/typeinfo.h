@@ -19,7 +19,7 @@ namespace RE::msvc
 			}
 			// the import slot of MSVCR110's type_info::_name_internal_method
 			using func_t = const char* (*)(const type_info*, __type_info_node*) noexcept;
-			static REL::Relocation<func_t*> func{ REL::VariantID(1419793, 0, 0x2C4C760) };  // VR: checked
+			static REL::Relocation<func_t*> func{ REL::VariantID(1419793, 0, 0x2C4C760) };  // VR: tested
 			return (*func)(this, std::addressof(get_root_node()));
 		}
 
@@ -28,7 +28,7 @@ namespace RE::msvc
 	private:
 		[[nodiscard]] static __type_info_node& get_root_node() noexcept
 		{
-			static REL::Relocation<__type_info_node*> root{ REL::VariantID(161235, 2713441, 0x689CAD0) };  // VR: checked
+			static REL::Relocation<__type_info_node*> root{ REL::VariantID(161235, 2713441, 0x689CAD0) };  // VR: tested
 			return *root;
 		}
 

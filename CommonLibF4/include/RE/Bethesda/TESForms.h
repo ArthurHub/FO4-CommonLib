@@ -2315,7 +2315,7 @@ namespace RE
 		void RemoveReference(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESObjectCELL::RemoveReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(650855, 2200299) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(650855, 2200299) };  // VR: tested
 			return func(this, a_ref);
 		}
 

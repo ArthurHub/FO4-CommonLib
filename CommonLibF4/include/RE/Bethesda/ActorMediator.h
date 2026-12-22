@@ -28,7 +28,7 @@ namespace RE
 
 		[[nodiscard]] static ActorMediator* GetSingleton()
 		{
-			static REL::Relocation<ActorMediator**> singleton{ REL::RelocationID(1358858, 2698109) };  // VR: checked
+			static REL::Relocation<ActorMediator**> singleton{ REL::RelocationID(1358858, 2698109) };  // VR: tested
 			return *singleton;
 		}
 

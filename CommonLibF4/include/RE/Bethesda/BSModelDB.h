@@ -47,7 +47,7 @@ namespace RE
 
 			static BSResource::EntryDB<BSModelDB::DBTraits>* GetSingleton()
 			{
-				static REL::Relocation<BSResource::EntryDB<BSModelDB::DBTraits>**> singleton{ REL::RelocationID(45807, 2688962, 45807, 4796252) };  // VR: checked
+				static REL::Relocation<BSResource::EntryDB<BSModelDB::DBTraits>**> singleton{ REL::RelocationID(45807, 2688962, 45807, 4796252) };  // VR: tested
 				return *singleton;
 			}
 		};
@@ -86,7 +86,7 @@ namespace RE
 		private:
 			static BSModelProcessor** GetSingletonPtr()
 			{
-				static REL::Relocation<BSModelProcessor**> singleton{ REL::RelocationID(684147, 2689142, 684147, 4796429) };  // VR: checked
+				static REL::Relocation<BSModelProcessor**> singleton{ REL::RelocationID(684147, 2689142, 684147, 4796429) };  // VR: tested
 				return singleton.get();
 			}
 		};

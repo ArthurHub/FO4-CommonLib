@@ -48,7 +48,7 @@ namespace RE
 		void Load(BGSSaveLoadFile* a_file)
 		{
 			using func_t = decltype(&BGSLoadGameBuffer::Load);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1413062, 2228260) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1413062, 2228260) };  // VR: tested
 			return func(this, a_file);
 		}
 

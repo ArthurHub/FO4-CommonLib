@@ -922,7 +922,7 @@ namespace RE
 		void InitializeHitData(Actor* a_aggressor, Actor* a_target, Projectile* a_projectile)
 		{
 			using func_t = void (*)(HitData*, Actor*, Actor*, Projectile*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1327603, 2236846) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1327603, 2236846) };  // VR: tested
 			return func(this, a_aggressor, a_target, a_projectile);
 		}
 
@@ -1177,7 +1177,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&ActorItemEquipped::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(378134, 2230879) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(378134, 2230879) };  // VR: tested
 			return func();
 		}
 	}
@@ -1196,7 +1196,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&ActorKill::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(191995, 2230880) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(191995, 2230880) };  // VR: tested
 			return func();
 		}
 	}
@@ -1215,7 +1215,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&Bleedout::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1052896, 2231216) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1052896, 2231216) };  // VR: tested
 			return func();
 		}
 	}
@@ -1229,7 +1229,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&BobbleheadCollected::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(486756, 2233716, 0xF31D30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(486756, 2233716, 0xF31D30) };  // VR: tested
 			return func();
 		}
 	}
@@ -1249,7 +1249,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&BooksRead::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(642340, 2198633) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(642340, 2198633) };  // VR: tested
 			return func();
 		}
 	}
@@ -1264,7 +1264,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&CustomMarkerUpdate::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(632277, 2233721) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(632277, 2233721) };  // VR: tested
 			return func();
 		}
 	}
@@ -1282,7 +1282,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&FatmanDeaths::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(1496150, 2233723, 0xF320F0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1496150, 2233723, 0xF320F0) };  // VR: tested
 			return func();
 		}
 	}
@@ -1297,7 +1297,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&HolotapeStateChanged::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(58711, 2233728) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(58711, 2233728) };  // VR: tested
 			return func();
 		}
 	}
@@ -1312,7 +1312,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&HourPassed::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1151601, 2228591) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1151601, 2228591) };  // VR: tested
 			return func();
 		}
 	}
@@ -1349,7 +1349,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&LoadingStatusChanged::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(199922, 2192179) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(199922, 2192179) };  // VR: tested
 			return func();
 		}
 	}
@@ -1363,7 +1363,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&LocalMapCameraUpdate::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(516248, 2224130) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(516248, 2224130) };  // VR: tested
 			return func();
 		}
 	}
@@ -1381,7 +1381,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&LocationMarkerArrayUpdate::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1572555, 2233737) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1572555, 2233737) };  // VR: tested
 			return func();
 		}
 	}
@@ -1427,7 +1427,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&PlayerActiveEffectChanged::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(304936, 2233740) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(304936, 2233740) };  // VR: tested
 			return func();
 		}
 	}
@@ -1445,7 +1445,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&PlayerAddicted::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(494381, 2233741, 0xF32AF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(494381, 2233741, 0xF32AF0) };  // VR: tested
 			return func();
 		}
 	}
@@ -1473,7 +1473,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&PlayerCharacterQuestEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(755328, 2233742) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(755328, 2233742) };  // VR: tested
 			return func();
 		}
 	}
@@ -1492,7 +1492,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&PlayerDifficultySettingChanged::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(135270, 2233743) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(135270, 2233743) };  // VR: tested
 			return func();
 		}
 	}
@@ -1510,7 +1510,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&PlayerInDialogueChanged::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(1358031, 2233744, 0xF32C30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1358031, 2233744, 0xF32C30) };  // VR: tested
 			return func();
 		}
 	}
@@ -1528,7 +1528,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&PlayerLifeStateChanged::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(998799, 2233745) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(998799, 2233745) };  // VR: tested
 			return func();
 		}
 	}
@@ -1575,7 +1575,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&TESQuestEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(476335, 2208010) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(476335, 2208010) };  // VR: tested
 			return func();
 		}
 	}
@@ -1630,7 +1630,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESTrackedStatsEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESTrackedStatsEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(257918, 2201876) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(257918, 2201876) };  // VR: tested
 			return func();
 		}
 
@@ -1695,7 +1695,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(587138, 2697300, 587138, 4804675) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(587138, 2697300, 587138, 4804675) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -1732,7 +1732,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::VariantID(53894, 2696413, 0x5AC89F8, 4803704) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantID(53894, 2696413, 0x5AC89F8, 4803704) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -1765,7 +1765,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(457958, 2695746, 457958, 4803037) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(457958, 2695746, 457958, 4803037) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}

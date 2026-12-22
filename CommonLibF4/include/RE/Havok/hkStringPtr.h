@@ -25,7 +25,7 @@ namespace RE
 		~hkStringPtr()
 		{
 			using func_t = void (*)(hkStringPtr*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(693019, 2255577) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(693019, 2255577) };  // VR: tested
 			func(this);
 		}
 

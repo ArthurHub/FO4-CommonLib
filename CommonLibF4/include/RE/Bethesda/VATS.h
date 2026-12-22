@@ -215,7 +215,7 @@ namespace RE
 			[[nodiscard]] static BSTEventSource<ModeChange>* GetEventSource()
 			{
 				using func_t = decltype(&ModeChange::GetEventSource);
-				static REL::Relocation<func_t> func{ REL::VariantID(1489320, 2237290, 0x106ABD0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1489320, 2237290, 0x106ABD0) };  // VR: tested
 				return func();
 			}
 

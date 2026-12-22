@@ -59,7 +59,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&BGSInventoryItemEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1364360, 2194144) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1364360, 2194144) };  // VR: tested
 			return func();
 		}
 	}

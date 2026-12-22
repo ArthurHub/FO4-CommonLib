@@ -140,7 +140,7 @@ namespace RE
 
 		[[nodiscard]] static BSLightingShader* GetSingleton()
 		{
-			static REL::Relocation<BSLightingShader**> singleton{ REL::RelocationID(482744, 2713251) };  // VR: checked
+			static REL::Relocation<BSLightingShader**> singleton{ REL::RelocationID(482744, 2713251) };  // VR: tested
 			return *singleton;
 		}
 
@@ -194,7 +194,7 @@ namespace RE
 
 		[[nodiscard]] static BSSkyShader* GetSingleton()
 		{
-			static REL::Relocation<BSSkyShader**> singleton{ REL::VariantID(219912, 2713079, 0x689B8B0) };  // VR: checked
+			static REL::Relocation<BSSkyShader**> singleton{ REL::VariantID(219912, 2713079, 0x689B8B0) };  // VR: tested
 			return *singleton;
 		}
 
@@ -245,7 +245,7 @@ namespace RE
 
 		[[nodiscard]] static BSDFLightShader* GetSingleton()
 		{
-			static REL::Relocation<BSDFLightShader**> singleton{ REL::RelocationID(954428, 2713265) };  // VR: checked
+			static REL::Relocation<BSDFLightShader**> singleton{ REL::RelocationID(954428, 2713265) };  // VR: tested
 			return *singleton;
 		}
 
