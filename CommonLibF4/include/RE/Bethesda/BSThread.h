@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSTSingleton.h"
+
 namespace RE
 {
 	class BSThread
@@ -10,6 +12,16 @@ namespace RE
 		// add
 		virtual std::uint32_t ThreadProc();  // 01
 
+		/**
+		 * Sets the thread's Windows priority (a THREAD_PRIORITY_ value); does nothing while the thread isn't started.
+		 */
+		void SetThreadPriority(std::int32_t a_priority)
+		{
+			using func_t = decltype(&BSThread::SetThreadPriority);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1180326, 2268007) };  // VR: tested
+			return func(this, a_priority);
+		}
+
 		// members
 		REX::W32::CRITICAL_SECTION criticalSection;  // 08
 		void*                      threadHandle;     // 30
@@ -19,4 +31,91 @@ namespace RE
 		volatile bool              threadIsActive;   // 48
 	};
 	static_assert(sizeof(BSThread) == 0x50);
+
+	/**
+	 * A thread that runs queued tasks; ThreadProc is the derived class's. The constructor (1.10.163 1081305, VR
+	 * 0x1D22040) sets only the members named here; 50-7F is left as it is.
+	 */
+	class __declspec(novtable) BSTaskThread :
+		public BSThread  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSTaskThread };
+		static constexpr auto VTABLE{ VTABLE::BSTaskThread };
+
+		// members
+		std::byte     unk50[0x30];  // 50
+		std::uint64_t unk80;        // 80
+		void*         unk88;        // 88 - an event (CreateEvent)
+		bool          unk90;        // 90
+	};
+	static_assert(sizeof(BSTaskThread) == 0x98);
+
+	/**
+	 * The model loader's background thread: ModelLoader's constructor allocates it (0x1400, VR 0x1280) and keeps it at
+	 * ModelLoader+0x1300 (VR +0x1200). Past BSTaskThread it holds a message queue at 100 (VR C0: VR pads it to 0x40,
+	 * flat to 0x80), then an event and a counter.
+	 */
+	class __declspec(novtable) BackgroundProcessThread :
+		public BSTaskThread  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BackgroundProcessThread };
+		static constexpr auto VTABLE{ VTABLE::BackgroundProcessThread };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::byte     unk0098[0x1240 - 0x98];    // 0098 - the queue at C0
+		void*         unk1240;                   // 1240 - an event (CreateEvent)
+		std::uint32_t unk1248;                   // 1248
+		std::byte     unk124C[0x1280 - 0x124C];  // 124C
+#else
+		std::byte     unk0098[0x1380 - 0x98];    // 0098 - the queue at 100
+		void*         unk1380;                   // 1380 - an event (CreateEvent)
+		std::uint32_t unk1388;                   // 1388
+		std::byte     unk138C[0x1400 - 0x138C];  // 138C
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BackgroundProcessThread) == 0x1280);
+#else
+	static_assert(sizeof(BackgroundProcessThread) == 0x1400);
+#endif
+
+	/**
+	 * The job list manager; only its serving thread is declared.
+	 */
+	struct JobListManager
+	{
+	public:
+		class ServingThread;
+	};
+
+	/**
+	 * The job list manager's serving thread, the one that keeps the loading screen going. A static object on every
+	 * runtime (its constructor: 1.10.163 56352, VR 0xD06AA0; 1.10.984 and later build it inline).
+	 */
+	class __declspec(novtable) JobListManager::ServingThread :
+		public BSThread,                       // 00
+		public BSTSingletonSDM<ServingThread>  // 50
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::JobListManager__ServingThread };
+		static constexpr auto VTABLE{ VTABLE::JobListManager__ServingThread };
+
+		[[nodiscard]] static ServingThread* GetSingleton()
+		{
+			static REL::Relocation<ServingThread**> singleton{ REL::RelocationID(431572, 2697723) };  // VR: checked
+			return *singleton;
+		}
+
+		// members
+		void*         unk58;  // 58 - an event (CreateEvent)
+		void*         unk60;  // 60 - an event (CreateEvent)
+		std::uint32_t unk68;  // 68
+		bool          unk6C;  // 6C
+		bool          unk6D;  // 6D
+		bool          unk6E;  // 6E
+	};
+	static_assert(sizeof(JobListManager::ServingThread) == 0x70);
 }

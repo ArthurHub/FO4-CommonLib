@@ -94,11 +94,36 @@ namespace RE
 			return *this;
 		}
 
+		/**
+		 * Copies apString in (at most auiMaxLen characters; 0 for all of it), growing the heap buffer as needed. The engine's
+		 * is BSString's alone (data at +0, capacity at +0xA, grown by DynamicMemoryManagementPol), so a BSStaticStringT has none.
+		 */
 		bool Set(const char* apString, std::uint64_t auiMaxLen)
+			requires(std::is_same_v<CharT, char> && std::is_same_v<allocator_type, DynamicMemoryManagementPol<CharT, N>>)
 		{
 			using func_t = decltype(&BSStringT::Set);
 			static REL::Relocation<func_t> func{ REL::RelocationID(407804, 2189084, 407804, 4471693) };  // VR: tested
 			return func(this, apString, auiMaxLen);
+		}
+
+		/**
+		 * Formats like printf into the string and returns what vsprintf_s gave (the length, or -1). The engine formats
+		 * into a 4096-character buffer and cuts a longer a_format in place, so a_format must be writable past that.
+		 * Only BSString (BSStringT<char>) and BSStaticStringT<260> have it.
+		 */
+		template <class... Args>
+		int SPrintF(const char* a_format, Args... a_args)
+		{
+			using func_t = int (*)(BSStringT*, const char*, ...);
+			if constexpr (std::is_same_v<allocator_type, FixedLengthMemoryManagementPol<char, 260>>) {
+				static REL::Relocation<func_t> func{ REL::RelocationID(1374015, 2189113, 1374015, 4476147) };  // VR: tested
+				return func(this, a_format, a_args...);
+			} else {
+				static_assert(std::is_same_v<allocator_type, DynamicMemoryManagementPol<char, static_cast<std::uint16_t>(-1)>>,
+					"the engine has SPrintF only for BSStringT<char> and BSStaticStringT<260>");
+				static REL::Relocation<func_t> func{ REL::RelocationID(1368501, 2189620, 1368501, 4472894) };  // VR: tested
+				return func(this, a_format, a_args...);
+			}
 		}
 
 		[[nodiscard]] const_pointer data() const noexcept { return _data; }

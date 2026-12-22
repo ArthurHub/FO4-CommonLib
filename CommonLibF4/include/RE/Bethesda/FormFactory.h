@@ -39,6 +39,27 @@ namespace RE
 			static REL::Relocation<IFormFactory*(*)[len]> factories{ REL::RelocationID(228366, 2689177, 228366, 4796464) };
 			return { *factories };
 		}
+
+		/**
+		 * Puts a_factory in the factory table at a_formID, replacing the one there; a type past the table's end
+		 * (ENUM_FORM_ID::kTotal) is ignored.
+		 */
+		static void RegisterFormFactory(ENUM_FORM_ID a_formID, IFormFactory* a_factory)
+		{
+			using func_t = void (*)(std::uint8_t, IFormFactory*);
+			static REL::Relocation<func_t> func{ REL::VariantID(297236, 2193060, 0x158800) };  // VR: tested
+			return func(static_cast<std::uint8_t>(std::to_underlying(a_formID)), a_factory);
+		}
+
+		/**
+		 * Empties the factory table's slot of a_formID.
+		 */
+		static void UnregisterFormFactory(ENUM_FORM_ID a_formID)
+		{
+			using func_t = void (*)(std::uint8_t);
+			static REL::Relocation<func_t> func{ REL::VariantID(1347480, 2193061, 0x158860) };  // VR: tested
+			return func(static_cast<std::uint8_t>(std::to_underlying(a_formID)));
+		}
 	};
 	static_assert(sizeof(IFormFactory) == 0x8);
 

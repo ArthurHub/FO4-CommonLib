@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSResource.h"
+#include "RE/Bethesda/BSTSingleton.h"
 #include "RE/NetImmerse/NiNode.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
@@ -51,6 +52,45 @@ namespace RE
 			}
 		};
 		static_assert(std::is_empty_v<DBTraits>);
+
+		/**
+		 * Post-processes the models the database loads: DBTraits::Create calls the singleton's PostCreate for each model
+		 * whose ArgsType has performProcess. The game's is TESModelDB's TESProcessor; a mod that sets its own should keep
+		 * the one it replaces and call it.
+		 */
+		class BSModelProcessor :
+			public BSTSingletonExplicit<BSModelProcessor>  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSModelDB__BSModelProcessor };
+			static constexpr auto VTABLE{ VTABLE::BSModelDB__BSModelProcessor };
+
+			virtual ~BSModelProcessor() = default;  // 00
+
+			// add
+			virtual void PostCreate([[maybe_unused]] DBTraits::ArgsType& a_args, [[maybe_unused]] const char* a_filename, [[maybe_unused]] NiPointer<NiNode>& a_model, std::uint32_t& a_typeOut) { a_typeOut = 0; }  // 01
+
+			[[nodiscard]] static BSModelProcessor* GetSingleton()
+			{
+				return *GetSingletonPtr();
+			}
+
+			/**
+			 * Makes a_processor the one DBTraits::Create calls; returns the one it replaces.
+			 */
+			static BSModelProcessor* SetSingleton(BSModelProcessor* a_processor)
+			{
+				return std::exchange(*GetSingletonPtr(), a_processor);
+			}
+
+		private:
+			static BSModelProcessor** GetSingletonPtr()
+			{
+				static REL::Relocation<BSModelProcessor**> singleton{ REL::RelocationID(684147, 2689142, 684147, 4796429) };  // VR: checked
+				return singleton.get();
+			}
+		};
+		static_assert(sizeof(BSModelProcessor) == 0x8);
 
 		struct HandleListHead;
 
