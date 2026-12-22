@@ -1057,15 +1057,9 @@ namespace RE
 		virtual bool                   ShouldSaveAnimationOnSaving() const;                                                                                                                                                                                             // 9D
 		virtual bool                   ShouldPerformRevert() const { return true; }                                                                                                                                                                                     // 9E
 		virtual void                   UpdateAnimation(float a_delta);                                                                                                                                                                                                  // 9F
-		// f4sevr-port: vtable slot A0 was previously declared `CollectPickNodes() → void` here.
-		// f4sevr SDK GameReferences.h:151 declares this slot as
-		// `ActorEquipData** GetEquipData(bool bFirstPerson)`. Replacing per user direction
-		// (f4sevr is the authoritative interpretation for VR). The return is a pointer to the
-		// 8-byte BSTSmartPointer<BipedAnim> field on Actor (or PlayerCharacter::firstPersonBipedAnim
-		// when bFirstPerson=true) — bit-equivalent to f4sevr's ActorEquipData** but typed via
-		// FO4-CommonLib's BipedAnim. CollectPickNodes had zero callers in FO4-CommonLib, so the
-		// rename is safe.
-		virtual BSTSmartPointer<BipedAnim>*       GetEquipData(bool a_firstPerson);                                                                                                                                                // A0
+		// CHANGED: was GetEquipData(bool) returning BSTSmartPointer<BipedAnim>*. The slot takes no argument and returns
+		// nothing: Actor's collects the pick nodes from its 3D, TESObjectREFR's is empty. GetBiped (A1, A2) gives the biped.
+		virtual void                              CollectPickNodes();                                                                                                                                                              // A0
 		virtual const BSTSmartPointer<BipedAnim>& GetBiped() const;                                                                                                                                                                // A2
 		virtual const BSTSmartPointer<BipedAnim>& GetBiped(bool a_firstPerson) const;                                                                                                                                              // A1
 		virtual const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const { return GetBiped(); }                                                                                                                                   // A3
