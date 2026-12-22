@@ -14,6 +14,15 @@ namespace RE
 
 		enum class OpenMode;
 
+		/**
+		 * Hands the stream's buffer out: bufferTaken is set, so the destructor leaves the buffer to the caller.
+		 */
+		[[nodiscard]] void* Str() noexcept
+		{
+			bufferTaken = true;
+			return buffer;
+		}
+
 		// members
 		void*       buffer;           // 10
 		std::size_t pos;              // 18

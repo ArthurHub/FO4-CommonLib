@@ -302,6 +302,7 @@ namespace RE
 
 		/**
 		 * The offset of an interior cell's record in this file, from the file's offset table; 0 when it has none.
+		 * The table holds the interior cells this file overrides: a cell's own file keeps the offset in the cell.
 		 */
 		[[nodiscard]] std::uint32_t GetInteriorOffsetForCell(TESObjectCELL* a_cell)
 		{
@@ -415,6 +416,57 @@ namespace RE
 			using func_t = decltype(&TESFile::SetOffset);
 			static REL::Relocation<func_t> func{ REL::RelocationID(71020, 2192532) };  // VR: tested
 			return func(this, a_offset);
+		}
+
+		/**
+		 * Whether the header's active flag (kActive) is set: the engine's GetActive. IsActive() says whether the file
+		 * has a load-order index.
+		 */
+		[[nodiscard]] bool GetActive() const noexcept
+		{
+			return flags.all(RecordFlag::kActive);
+		}
+
+		/**
+		 * The current chunk's offset in the file: the record's (fileoffset), past its 0x18-byte header, plus formoffset.
+		 * SetOffsetChunk takes it to come back to the chunk.
+		 */
+		[[nodiscard]] std::uint32_t GetOffsetChunk() const noexcept
+		{
+			return fileoffset + static_cast<std::uint32_t>(sizeof(FORM)) + formoffset;
+		}
+
+		/**
+		 * The current record's data decompressed (decompressedFormBuffer), decompressing it first when the buffer is
+		 * empty.
+		 */
+		[[nodiscard]] char* GetDecompressedBuffer()
+		{
+			using func_t = decltype(&TESFile::GetDecompressedBuffer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(210219, 2192560) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Sets a_cell's record offset in the file's interior cell offset table (interiorCellOffsetData, which must
+		 * exist), adding an entry for the cell's form ID when it has none. GetInteriorOffsetForCell reads it.
+		 */
+		void SetInteriorOffsetForCell(TESObjectCELL* a_cell, std::uint32_t a_offset)
+		{
+			using func_t = decltype(&TESFile::SetInteriorOffsetForCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(867076, 2192498) };  // VR: tested
+			return func(this, a_cell, a_offset);
+		}
+
+		/**
+		 * Sets a_cell's temporary-references offset in the file's interior cell offset table (interiorCellOffsetData,
+		 * which must exist), adding an entry for the cell's form ID when it has none.
+		 */
+		void SetTempOffsetForCell(TESObjectCELL* a_cell, std::uint32_t a_offset)
+		{
+			using func_t = decltype(&TESFile::SetTempOffsetForCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492843, 2192497) };  // VR: tested
+			return func(this, a_cell, a_offset);
 		}
 
 		/**

@@ -261,6 +261,7 @@ namespace RE
 	};
 
 	class GameSettingCollection;
+	class TESFile;
 	class INIPrefSettingCollection;
 	class INISettingCollection;
 	class LipSynchroSettingCollection;
@@ -341,6 +342,11 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::GameSettingCollection };
 		static constexpr auto VTABLE{ VTABLE::GameSettingCollection };
+
+		using SettingCollectionMap<Setting>::ReadSetting;
+
+		// add
+		virtual bool ReadSetting(TESFile* a_file, const char* a_name);  // 0A
 
 		[[nodiscard]] static void InitCollection()
 		{

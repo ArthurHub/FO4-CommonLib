@@ -698,12 +698,36 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(687524, 2193047) };  // VR: tested
 			return func(a_files, a_count);
 		}
+
+		/**
+		 * The index of a_file in the list; size() when it isn't in it.
+		 */
+		[[nodiscard]] std::uint32_t IndexInArray(const TESFile* a_file) const noexcept
+		{
+			const auto count = size();
+			for (std::uint32_t i = 0; i < count; ++i) {
+				if (data()[i] == a_file) {
+					return i;
+				}
+			}
+			return count;
+		}
 	};
 	static_assert(sizeof(TESFileArray) == 0x10);
 
 	struct TESFileContainer
 	{
 	public:
+		/**
+		 * The first (a_first) or the last of the files that is a master (TESFile::IsMaster); null when none is.
+		 */
+		[[nodiscard]] TESFile* GetMaster(bool a_first) const
+		{
+			using func_t = decltype(&TESFileContainer::GetMaster);
+			static REL::Relocation<func_t> func{ REL::RelocationID(127675, 2193049) };  // VR: tested
+			return func(this, a_first);
+		}
+
 		// members
 		const TESFileArray* array;  // 0
 	};

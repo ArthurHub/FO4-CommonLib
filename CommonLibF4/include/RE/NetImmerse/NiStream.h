@@ -111,6 +111,49 @@ namespace RE
 		}
 
 		/**
+		 * Makes a new object of the class a_className names through the loader RegisterLoader added for it; null for a
+		 * class without one.
+		 */
+		[[nodiscard]] static NiObject* CreateObjectByRTTI(const char* a_className)
+		{
+			using func_t = decltype(&NiStream::CreateObjectByRTTI);
+			static REL::Relocation<func_t> func{ REL::VariantID(705252, 2270603, 0x1C3AD30) };  // VR: tested
+			return func(a_className);
+		}
+
+		/**
+		 * Adds a_function to NiStream's global list of post-process functions; UnregisterPostProcessFunction takes it
+		 * out again.
+		 */
+		static void RegisterPostProcessFunction(void (*a_function)(NiStream&, NiObject*))
+		{
+			using func_t = decltype(&NiStream::RegisterPostProcessFunction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(466016, 2270599) };  // VR: checked
+			return func(a_function);
+		}
+
+		/**
+		 * Takes a_function out of NiStream's global list of post-process functions; nothing when it isn't there.
+		 */
+		static void UnregisterPostProcessFunction(void (*a_function)(NiStream&, NiObject*))
+		{
+			using func_t = decltype(&NiStream::UnregisterPostProcessFunction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(200468, 2270600) };  // VR: checked
+			return func(a_function);
+		}
+
+		/**
+		 * The NIF version a_version names: up to four dot-separated numbers, one byte each from the top
+		 * ("20.2.0.7" is 0x14020007).
+		 */
+		[[nodiscard]] static std::uint32_t GetVersionFromString(const char* a_version)
+		{
+			using func_t = decltype(&NiStream::GetVersionFromString);
+			static REL::Relocation<func_t> func{ REL::VariantID(165215, 2270579, 0x1C39FD0, 4491754) };  // VR: tested
+			return func(a_version);
+		}
+
+		/**
 		 * Empties objects and fixedStrings, the tables a load fills.
 		 */
 		void RemoveAllObjects()

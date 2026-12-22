@@ -119,6 +119,17 @@ namespace RE
 			}
 
 			/**
+			 * Whether the calling thread is the primary loading thread (the one the engine named with
+			 * SetPrimaryLoadingThreadID).
+			 */
+			[[nodiscard]] static bool QIsPrimaryLoadingThread()
+			{
+				using func_t = decltype(&IEntryDB::QIsPrimaryLoadingThread);
+				static REL::Relocation<func_t> func{ REL::RelocationID(22851, 2269454) };  // VR: tested
+				return func();
+			}
+
+			/**
 			 * Whether a thread may wait for a load: a primary loading thread is set and the calling thread isn't it.
 			 */
 			[[nodiscard]] static bool QCanRequestWait()

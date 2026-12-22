@@ -1642,6 +1642,17 @@ namespace RE
 			return func(this, a_out, a_form);
 		}
 
+		/**
+		 * Reads the current chunk of a_file (positioned by ReadChunkHeader) into id: the chunk's 4-byte string ID
+		 * when the file's strings are in string tables (TESFile::IsDelocalized); id stays as it is otherwise.
+		 */
+		void LoadChunk(TESFile& a_file)
+		{
+			using func_t = decltype(&BGSLocalizedStringDL::LoadChunk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(126979, 2194237) };  // VR: tested
+			return func(this, a_file);
+		}
+
 		[[nodiscard]] BGSLocalizedStrings::ScrapStringBuffer GetText(TESFile& a_file) const
 		{
 			using func_t = decltype(&BGSLocalizedStringDL::GetText);

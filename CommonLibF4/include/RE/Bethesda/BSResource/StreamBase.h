@@ -58,6 +58,17 @@ namespace RE::BSResource
 		[[nodiscard]] std::uint32_t&       GetFlags() noexcept { return REL::RelocateMember<std::uint32_t>(this, REL::Module::IsAE() ? 0x10 : 0x0C); }
 		[[nodiscard]] const std::uint32_t& GetFlags() const noexcept { return REL::RelocateMember<const std::uint32_t>(this, REL::Module::IsAE() ? 0x10 : 0x0C); }
 
+		/**
+		 * Clears the buffered, full-read-hint and fourth flags (bits 1 to 3) and closes the stream through DoClose;
+		 * the writable flag and the reference count stay. The engine's Close, written here: the flags move on 1.11.x.
+		 */
+		void Close()
+		{
+			std::atomic_ref flagsRef{ GetFlags() };
+			flagsRef.fetch_and(~std::uint32_t{ 0xE });
+			DoClose();
+		}
+
 		// members, at 1.10.x's and VR's offsets
 		std::uint32_t totalSize;  // 08
 		std::uint32_t flags;      // 0C

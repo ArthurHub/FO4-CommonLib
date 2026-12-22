@@ -53,6 +53,16 @@ namespace RE
 		}
 
 		/**
+		 * The first factory in the factory table whose GetObjectType() is a_type; null when none is.
+		 */
+		[[nodiscard]] static IFormFactory* FindObjectTypeFactory(OBJECT_TYPE a_type)
+		{
+			using func_t = decltype(&IFormFactory::FindObjectTypeFactory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1067779, 2193064) };  // VR: tested
+			return func(a_type);
+		}
+
+		/**
 		 * Empties the factory table's slot of a_formID.
 		 */
 		static void UnregisterFormFactory(ENUM_FORM_ID a_formID)
