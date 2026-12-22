@@ -417,6 +417,132 @@ namespace RE
 			return func(this, a_cell);
 		}
 
+		// The engine's AddVertex: appends a_vertex to vertices.
+		void AddVertex(const BSNavmeshVertex& a_vertex)
+		{
+			using func_t = decltype(&BSNavmesh::AddVertex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1106046, 2300983) };  // VR: checked
+			return func(this, a_vertex);
+		}
+
+		// The engine's AddTriangle: appends a_triangle to triangles.
+		void AddTriangle(const BSNavmeshTriangle& a_triangle)
+		{
+			using func_t = decltype(&BSNavmesh::AddTriangle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(135319, 2300984) };  // VR: checked
+			return func(this, a_triangle);
+		}
+
+		/**
+		 * Puts cover a_coverIndex on a_triangle's edge a_edge: sets the edge's cover flag in the triangle and maps
+		 * the edge (a_triangle << 2 | a_edge) to it in coverMap. Does nothing for a triangle index of 0x4000 or more.
+		 */
+		void AddCoverToEdge(std::uint16_t a_triangle, std::int32_t a_edge, std::uint16_t a_coverIndex)
+		{
+			using func_t = decltype(&BSNavmesh::AddCoverToEdge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(181443, 2300993) };  // VR: checked
+			return func(this, a_triangle, a_edge, a_coverIndex);
+		}
+
+		// The engine's BreakTriangleOnEdge; the arguments' meaning beyond their types is unproven. Gives 2.
+		std::int32_t BreakTriangleOnEdge(std::uint16_t a_triangle, std::int32_t a_edge, std::uint16_t a_unk)
+		{
+			using func_t = decltype(&BSNavmesh::BreakTriangleOnEdge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(719764, 2300988) };  // VR: checked
+			return func(this, a_triangle, a_edge, a_unk);
+		}
+
+		// Empties precuts, freeing each precut's triangle array.
+		void ClearPrecuts()
+		{
+			using func_t = decltype(&BSNavmesh::ClearPrecuts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1582257, 2301093) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Gives a_target a_source's settings: its flags but bit 11 are cleared, then a_source's flags, traversal and
+		 * height are copied over.
+		 */
+		void CloneTriangleSettings(std::uint16_t a_source, std::uint16_t a_target)
+		{
+			using func_t = decltype(&BSNavmesh::CloneTriangleSettings);
+			static REL::Relocation<func_t> func{ REL::RelocationID(780845, 2301028) };  // VR: checked
+			return func(this, a_source, a_target);
+		}
+
+		// The engine's CreateGrid: builds meshGrid from the vertices and triangles.
+		void CreateGrid()
+		{
+			using func_t = decltype(&BSNavmesh::CreateGrid);
+			static REL::Relocation<func_t> func{ REL::RelocationID(725967, 2301031) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Removes extraEdgeInfo[a_index]: the triangle edges that used it lose their extra-info flag, and those that
+		 * used the entry moved into its place are pointed at a_index.
+		 */
+		void DeleteExtraEdgeInfo(std::uint16_t a_index)
+		{
+			using func_t = decltype(&BSNavmesh::DeleteExtraEdgeInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(881234, 2300981) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		 * The open edge (one without a neighbouring triangle) whose midpoint is nearest a_location across, within
+		 * a_maxDistance and a height window around a_location.z (a_flag swaps the window's spans above and below), in
+		 * a_triangle and a_edge. False when there is none.
+		 */
+		bool FindClosestOpenEdgeForLocation(const NiPoint3& a_location, float a_maxDistance, std::uint16_t* a_triangle, std::int32_t* a_edge, bool a_flag) const
+		{
+			using func_t = decltype(&BSNavmesh::FindClosestOpenEdgeForLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1349217, 2301044) };  // VR: tested
+			return func(this, a_location, a_maxDistance, a_triangle, a_edge, a_flag);
+		}
+
+		/**
+		 * The edge (0 to 2) of a_triangle through which the segment from a_start to a_end leaves it, with the crossing
+		 * in a_exit; -1 when a_end is inside the triangle. When no edge crosses, the nearest corner stands in.
+		 */
+		[[nodiscard]] std::int32_t FindExitEdge(std::uint16_t a_triangle, const NiPoint3& a_start, const NiPoint3& a_end, NiPoint3& a_exit) const
+		{
+			using func_t = decltype(&BSNavmesh::FindExitEdge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(155729, 2301060) };  // VR: tested
+			return func(this, a_triangle, a_start, a_end, a_exit);
+		}
+
+		/**
+		 * The triangle (key >> 2) and edge of the coverMap key that maps to cover a_coverIndex; false when none does.
+		 * The engine takes the edge as key & 2, so edge 1 comes back as 0.
+		 */
+		bool GetEdgeForCoverEdge(std::uint16_t a_coverIndex, std::uint16_t& a_triangle, std::int32_t& a_edge) const
+		{
+			using func_t = decltype(&BSNavmesh::GetEdgeForCoverEdge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(565124, 2300998) };  // VR: checked
+			return func(this, a_coverIndex, a_triangle, a_edge);
+		}
+
+		/**
+		 * The obstacle triangleToObstacleMap gives a_triangle, in a_obstacle; false when there is none. Only for a
+		 * navmesh with obstacles: the engine reads the map without checking it is there.
+		 */
+		bool GetObstacleForTriangle(std::uint16_t a_triangle, NiPointer<BSNavmeshObstacleData>& a_obstacle) const
+		{
+			using func_t = decltype(&BSNavmesh::GetObstacleForTriangle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1539333, 2301077) };  // VR: checked
+			return func(this, a_triangle, a_obstacle);
+		}
+
+		// Maps a_triangle's edge a_edge to a_otherTriangle's edge a_otherEdge in portalSwaps (keys triangle << 2 | edge).
+		void SetPortalSwap(std::uint16_t a_triangle, std::int32_t a_edge, std::uint16_t a_otherTriangle, std::int32_t a_otherEdge)
+		{
+			using func_t = decltype(&BSNavmesh::SetPortalSwap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112798, 2301098) };  // VR: checked
+			return func(this, a_triangle, a_edge, a_otherTriangle, a_otherEdge);
+		}
+
 		// members
 		BSTArray<BSNavmeshVertex>                                    vertices;               // 010
 		BSTArray<BSNavmeshTriangle>                                  triangles;              // 028

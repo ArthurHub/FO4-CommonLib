@@ -210,6 +210,25 @@ namespace RE
 			return func(this, a_src);
 		}
 
+		/**
+		 * ResolveNavMeshInfo through BSPathing's default filter, then puts location.z on the triangle's plane (not on a
+		 * water triangle). False without a loaded navmesh and a triangle, or when the plane has no height there.
+		 */
+		bool ResolveNavMeshLocation()
+		{
+			using func_t = bool (*)(BSPathingLocation*);
+			static REL::Relocation<func_t> func{ REL::VariantID(96679, 2300660, 0x2514750) };  // VR: checked
+			return func(this);
+		}
+
+		// The same through a_filter.
+		bool ResolveNavMeshLocation(FindTriangleForLocationFilter& a_filter)
+		{
+			using func_t = bool (*)(BSPathingLocation*, FindTriangleForLocationFilter&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(974028, 2300661) };  // VR: tested
+			return func(this, a_filter);
+		}
+
 		// members
 		NiPoint3                              location;              // 00
 		const BSNavmeshInfo*                  navMesh{ nullptr };    // 10

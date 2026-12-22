@@ -42,6 +42,17 @@ namespace RE
 			[[nodiscard]] std::uint32_t GetCount() const noexcept { return count; }
 			[[nodiscard]] bool          IsEquipped() const noexcept { return flags.any(Flag::kSlotMask); }
 
+			/**
+			 * Copies this stack and the ones after it into a_copy: new stacks with the same count and flags, each sharing
+			 * the extra data list of the one it copies.
+			 */
+			void MakeDeepCopy(BSTSmartPointer<Stack>& a_copy) const
+			{
+				using func_t = decltype(&Stack::MakeDeepCopy);
+				static REL::Relocation<func_t> func{ REL::RelocationID(709198, 2194054) };  // VR: tested
+				return func(this, a_copy);
+			}
+
 			// members
 			BSTSmartPointer<Stack>            nextStack;  // 10
 			BSTSmartPointer<ExtraDataList>    extra;      // 18
@@ -455,6 +466,14 @@ namespace RE
 			using func_t = decltype(&BGSInventoryItem::GetTotalWeight);
 			static REL::Relocation<func_t> func{ REL::VariantID(571297, 2194074, 0x1AE300) };  // VR: tested
 			return func(this);
+		}
+
+		// The index of the first stack whose extra data has a_data as instance data, -1 for none.
+		[[nodiscard]] std::uint32_t GetInstanceDataStack(const TBO_InstanceData* a_data) const
+		{
+			using func_t = decltype(&BGSInventoryItem::GetInstanceDataStack);
+			static REL::Relocation<func_t> func{ REL::RelocationID(664604, 2194073) };  // VR: tested
+			return func(this, a_data);
 		}
 
 		std::uint32_t GetStackCount()

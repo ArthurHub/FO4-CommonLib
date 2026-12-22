@@ -958,6 +958,18 @@ namespace RE
 			return func(this, a_projectile);
 		}
 
+		/**
+		 * The damage one attack of a_weapon with a_ammo by a_aggressor on a_target would do: the healthDamage of a HitData
+		 * set up with kPredictBaseDamage, scaled for a kChargingReload weapon, plus the damage of the explosion its
+		 * projectile carries. Nothing is applied.
+		 */
+		[[nodiscard]] static float PredictBaseDamage(Actor* a_aggressor, Actor* a_target, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, TESAmmo* a_ammo)
+		{
+			using func_t = decltype(&HitData::PredictBaseDamage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(233343, 2236853) };  // VR: tested
+			return func(a_aggressor, a_target, a_weapon, a_ammo);
+		}
+
 		// members
 		DamageImpactData                                                impactData;              // 00
 		ActorHandle                                                     aggressor;               // 40

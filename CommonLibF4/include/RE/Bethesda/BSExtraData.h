@@ -35,6 +35,13 @@ namespace RE
 	class ExtraTextDisplayData;
 	class ExtraUniqueID;
 	class TrespassPackage;
+	class BGSLightingTemplate;
+	class BGSScene;
+	class BSInputEnableLayer;
+	class BSMultiBound;
+	class BSMultiBoundRoom;
+	class MultiBoundMarkerData;
+	class TESWaterForm;
 
 	enum EXTRA_DATA_TYPE : std::uint32_t
 	{
@@ -924,6 +931,17 @@ namespace RE
 		// members
 		std::uint32_t count;   // 18 - the doses left
 		AlchemyItem*  poison;  // 20
+
+		/**
+		 * Sets the poison. A created poison (one the player made) is counted in BGSCreatedObjectManager: the old one
+		 * is released and the new one held.
+		 */
+		void SetPoison(AlchemyItem* a_poison)
+		{
+			using func_t = decltype(&ExtraPoison::SetPoison);
+			static REL::Relocation<func_t> func{ REL::RelocationID(527763, 2191175) };  // VR: tested
+			return func(this, a_poison);
+		}
 	};
 	static_assert(sizeof(ExtraPoison) == 0x28);
 
@@ -1688,6 +1706,16 @@ namespace RE
 	};
 	static_assert(sizeof(ExtraTimeLeft) == 0x20);
 
+	// A reference that activates this one when it is activated (ExtraActivateRef's list).
+	struct REF_ACTIVATE_DATA
+	{
+	public:
+		// members
+		ObjectRefHandle parent;  // 0
+		float           unk04;   // 4 - libxse and Skyrim's: delay
+	};
+	static_assert(sizeof(REF_ACTIVATE_DATA) == 0x8);
+
 	class BaseExtraList
 	{
 	public:
@@ -1762,6 +1790,17 @@ namespace RE
 			}
 
 			return nullptr;
+		}
+
+		/**
+		 * Unlinks every extra data, deleting each one when a_delete is set, and frees the type flags. Takes no lock: on
+		 * an ExtraDataList's extraData, hold its write lock.
+		 */
+		void RemoveAllDefault(bool a_delete)
+		{
+			using func_t = decltype(&BaseExtraList::RemoveAllDefault);
+			static REL::Relocation<func_t> func{ REL::RelocationID(787543, 2190078) };  // VR: tested
+			return func(this, a_delete);
 		}
 
 	private:
@@ -2485,6 +2524,291 @@ namespace RE
 			using func_t = decltype(&ExtraDataList::SetTimeLeft);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1273893, 2190126) };  // VR: tested
 			return func(this, a_time);
+		}
+
+		// Adds a_child to ExtraAttachRefChildren's list if it isn't there, adding the extra; an empty handle does nothing.
+		void AddAttachRefChild(const ObjectRefHandle& a_child)
+		{
+			using func_t = decltype(&ExtraDataList::AddAttachRefChild);
+			static REL::Relocation<func_t> func{ REL::RelocationID(546704, 2190278) };  // VR: tested
+			return func(this, a_child);
+		}
+
+		/**
+		 * a_parent's entry in ExtraActivateRef, null without one. When there is none but ExtraMissingRefIDs keeps
+		 * a_parent's form ID, the entry is made from it (and the extra with it).
+		 */
+		REF_ACTIVATE_DATA* GetActivateData(TESObjectREFR* a_parent)
+		{
+			using func_t = decltype(&ExtraDataList::GetActivateData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(427143, 2190316) };  // VR: tested
+			return func(this, a_parent);
+		}
+
+		// The references that activate this one (ExtraActivateRef's list), null without one.
+		[[nodiscard]] BSSimpleList<REF_ACTIVATE_DATA*>* GetActivateParentList()
+		{
+			using func_t = decltype(&ExtraDataList::GetActivateParentList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(693672, 2190315) };  // VR: tested
+			return func(this);
+		}
+
+		// Copies ExtraAttachRefChildren's initial transform; false, a_transform untouched, without one or before it is set.
+		[[nodiscard]] bool GetAttachNodeInitialTransform(NiTransform& a_transform)
+		{
+			using func_t = decltype(&ExtraDataList::GetAttachNodeInitialTransform);
+			static REL::Relocation<func_t> func{ REL::RelocationID(574099, 2190276) };  // VR: tested
+			return func(this, a_transform);
+		}
+
+		/**
+		 * The first playable weapon an actor dropped (ExtraDroppedItemList), other than a staff, and of a_object when
+		 * given; null without one. Entries whose reference is gone are taken off the list on the way.
+		 */
+		void GetDroppedWeapon(NiPointer<TESObjectREFR>& a_weapon, TESBoundObject* a_object)
+		{
+			using func_t = decltype(&ExtraDataList::GetDroppedWeapon);
+			static REL::Relocation<func_t> func{ REL::RelocationID(557351, 2190286) };  // VR: tested
+			return func(this, a_weapon, a_object);
+		}
+
+		/**
+		 * ExtraEnableStateParent's parent, an empty handle without one. A parent that has no handle yet is looked up by
+		 * the form ID ExtraMissingRefIDs keeps, and its handle kept in the extra.
+		 */
+		[[nodiscard]] ObjectRefHandle GetEnableStateParent()
+		{
+			using func_t = decltype(&ExtraDataList::GetEnableStateParent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(843058, 2190261) };  // VR: tested
+			return func(this);
+		}
+
+		// Gives ExtraInputEnableLayer's layer, an empty pointer without one.
+		void GetInputEnableLayer(BSTSmartPointer<BSInputEnableLayer>& a_layer)
+		{
+			using func_t = decltype(&ExtraDataList::GetInputEnableLayer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(134448, 2190628) };  // VR: tested
+			return func(this, a_layer);
+		}
+
+		/**
+		 * Whether ExtraKeywords overrides a_keyword; a_has then says whether the override gives it (true) or takes it
+		 * away. Holds the read lock.
+		 */
+		[[nodiscard]] bool GetKeywordOverride(BGSKeyword& a_keyword, bool& a_has)
+		{
+			using func_t = decltype(&ExtraDataList::GetKeywordOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(658181, 2190176) };  // VR: tested
+			return func(this, a_keyword, a_has);
+		}
+
+		// ExtraLastFinishedSequence's sequence name, null without one.
+		[[nodiscard]] const char* GetLastFinishedSequence()
+		{
+			using func_t = decltype(&ExtraDataList::GetLastFinishedSequence);
+			static REL::Relocation<func_t> func{ REL::RelocationID(393386, 2190252) };  // VR: tested
+			return func(this);
+		}
+
+		// The master room of a room reference, followed through the rooms ExtraRoomRefData links; an empty handle without one.
+		[[nodiscard]] ObjectRefHandle GetMasterRoom()
+		{
+			using func_t = decltype(&ExtraDataList::GetMasterRoom);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1577275, 2190391) };  // VR: tested
+			return func(this);
+		}
+
+		// ExtraPackage's index (at +20), 0 without one.
+		[[nodiscard]] std::int32_t GetPackageExtraIndex()
+		{
+			using func_t = decltype(&ExtraDataList::GetPackageExtraIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1550893, 2190246) };  // VR: tested
+			return func(this);
+		}
+
+		// ExtraRagDollData's data, null without one.
+		[[nodiscard]] RagDollData* GetRagDollData()
+		{
+			using func_t = decltype(&ExtraDataList::GetRagDollData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(659793, 2190251) };  // VR: tested
+			return func(this);
+		}
+
+		// The lighting template of the room data ExtraRoomRefData points to, null without one.
+		[[nodiscard]] BGSLightingTemplate* GetRoomLightingTemplate()
+		{
+			using func_t = decltype(&ExtraDataList::GetRoomLightingTemplate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(74405, 2190392) };  // VR: tested
+			return func(this);
+		}
+
+		// Copies the light of a spell effect (ExtraMagicLight); false, a_light untouched, without one.
+		[[nodiscard]] bool GetSpellEffectLight(REFR_LIGHT& a_light)
+		{
+			using func_t = decltype(&ExtraDataList::GetSpellEffectLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1388758, 2190350) };  // VR: tested
+			return func(this, a_light);
+		}
+
+		// The name (at +28) of the form ExtraTeleportName holds; an empty string without one.
+		[[nodiscard]] const BSFixedString& GetTeleportName()
+		{
+			using func_t = decltype(&ExtraDataList::GetTeleportName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(127509, 2190253) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether a quest alias holding the item has a_keyword: the aliases on the original reference's list
+		 * (ExtraReferenceHandles) when that reference has form flag 0x20, else on its own.
+		 */
+		[[nodiscard]] bool HasKeyWordOnAlias(BGSKeyword* a_keyword)
+		{
+			using func_t = decltype(&ExtraDataList::HasKeyWordOnAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1452227, 2190567) };  // VR: tested
+			return func(this, a_keyword);
+		}
+
+		// Whether a copy of a list carries a_extra, by its type (a table of the engine's); true for null.
+		[[nodiscard]] static bool IsCopyableExtra(const BSExtraData* a_extra)
+		{
+			using func_t = decltype(&ExtraDataList::IsCopyableExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(798256, 2190090) };  // VR: tested
+			return func(a_extra);
+		}
+
+		// Takes a_parent's entry out of ExtraActivateRef, and the extra when its list is left empty.
+		void RemoveActivateParent(TESObjectREFR* a_parent)
+		{
+			using func_t = decltype(&ExtraDataList::RemoveActivateParent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(904315, 2190318) };  // VR: tested
+			return func(this, a_parent);
+		}
+
+		/**
+		 * Takes a_item off ExtraDroppedItemList, and the extra when its list is left empty (under the write lock). Does
+		 * nothing when the handle names no reference.
+		 */
+		void RemoveDroppedItem(const ObjectRefHandle& a_item)
+		{
+			using func_t = decltype(&ExtraDataList::RemoveDroppedItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(132132, 2190285) };  // VR: tested
+			return func(this, a_item);
+		}
+
+		// Sets ExtraAcousticParent's parent, adding it; an empty handle removes it.
+		void SetAcousticParent(const ObjectRefHandle& a_parent)
+		{
+			using func_t = decltype(&ExtraDataList::SetAcousticParent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1268274, 2190355) };  // VR: tested
+			return func(this, a_parent);
+		}
+
+		// Sets ExtraAttachRef's reference, adding it; an empty handle removes it.
+		void SetAttachRef(const ObjectRefHandle& a_ref)
+		{
+			using func_t = decltype(&ExtraDataList::SetAttachRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(149016, 2190274) };  // VR: tested
+			return func(this, a_ref);
+		}
+
+		// Sets ExtraEnableStateParent's parent, adding it; an empty handle removes it.
+		void SetEnableStateParent(const ObjectRefHandle& a_parent)
+		{
+			using func_t = decltype(&ExtraDataList::SetEnableStateParent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(483705, 2190262) };  // VR: tested
+			return func(this, a_parent);
+		}
+
+		// Sets ExtraLastFinishedSequence's name, adding it; null removes it.
+		void SetLastFinishedSequence(const char* a_sequence)
+		{
+			using func_t = decltype(&ExtraDataList::SetLastFinishedSequence);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1196039, 2190156) };  // VR: tested
+			return func(this, a_sequence);
+		}
+
+		// Sets ExtraLeveledItem's leveled list, adding it.
+		void SetLevelItemExtra(TESFormID a_levItem)
+		{
+			using func_t = decltype(&ExtraDataList::SetLevelItemExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(960483, 2190146) };  // VR: tested
+			return func(this, a_levItem);
+		}
+
+		/**
+		 * Links a_ref under a_keyword in ExtraLinkedRef, adding the extra; a null a_ref unlinks the keyword's reference.
+		 * ExtraLinkedRef::SetLinkedRef takes the rest, a_transient against the extra's transientRefs.
+		 */
+		void SetLinkedRefData(TESObjectREFR* a_ref, BGSKeyword* a_keyword, bool a_transient)
+		{
+			using func_t = decltype(&ExtraDataList::SetLinkedRefData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1307757, 2190307) };  // VR: tested
+			return func(this, a_ref, a_keyword, a_transient);
+		}
+
+		// Sets ExtraLockList's form, adding it; null removes it.
+		void SetLockList(TESForm* a_list)
+		{
+			using func_t = decltype(&ExtraDataList::SetLockList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1466736, 2190184) };  // VR: tested
+			return func(this, a_list);
+		}
+
+		// Sets ExtraMultiBound's multibound, which it holds a reference to, adding it; null removes it.
+		void SetMultiBound(BSMultiBound* a_multiBound)
+		{
+			using func_t = decltype(&ExtraDataList::SetMultiBound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1158198, 2190369) };  // VR: tested
+			return func(this, a_multiBound);
+		}
+
+		// Sets ExtraMultiBoundData's data, adding it; null removes it. The extra owns the data: it deletes the one it replaces.
+		void SetMultiBoundData(MultiBoundMarkerData* a_data)
+		{
+			using func_t = decltype(&ExtraDataList::SetMultiBoundData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(387629, 2190367) };  // VR: tested
+			return func(this, a_data);
+		}
+
+		// Sets ExtraPoison's poison and doses (0 counts as 1), adding it.
+		void SetPoison(AlchemyItem* a_poison, std::uint32_t a_count)
+		{
+			using func_t = decltype(&ExtraDataList::SetPoison);
+			static REL::Relocation<func_t> func{ REL::RelocationID(525246, 2190348) };  // VR: tested
+			return func(this, a_poison, a_count);
+		}
+
+		// Sets ExtraRandomTeleportMarker's reference, adding it; null removes it.
+		void SetRandomTeleportMarker(TESObjectREFR* a_marker)
+		{
+			using func_t = decltype(&ExtraDataList::SetRandomTeleportMarker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1324420, 2190297) };  // VR: tested
+			return func(this, a_marker);
+		}
+
+		// Sets ExtraRoom's room, which it holds a reference to, adding it; null removes it.
+		void SetRoom(BSMultiBoundRoom* a_room)
+		{
+			using func_t = decltype(&ExtraDataList::SetRoom);
+			static REL::Relocation<func_t> func{ REL::RelocationID(477817, 2190375) };  // VR: tested
+			return func(this, a_room);
+		}
+
+		// Sets ExtraSceneData's scene, adding it; null removes it.
+		void SetSceneExtra(BGSScene* a_scene)
+		{
+			using func_t = decltype(&ExtraDataList::SetSceneExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(552957, 2190342) };  // VR: tested
+			return func(this, a_scene);
+		}
+
+		// Sets ExtraCellWaterType's water, adding it; null removes it.
+		void SetWaterType(TESWaterForm* a_water)
+		{
+			using func_t = decltype(&ExtraDataList::SetWaterType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1473148, 2190290) };  // VR: tested
+			return func(this, a_water);
 		}
 
 		// members
