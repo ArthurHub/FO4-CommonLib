@@ -57,7 +57,8 @@ namespace RE
 
 		/**
 		 * Turns the headset's tracked position into the room's frame (less the room's origin, by its rotation and the
-		 * world scale) and keeps it. Main::OnIdle calls it once a frame on the main thread, after the poses are read.
+		 * world scale) and keeps it. The main thread calls it twice a frame, after the poses are read: from Main::OnIdle
+		 * and from a second per-frame VR update at 0xD8D5B0.
 		 */
 		void UpdateHmdOffset()
 		{
