@@ -75,6 +75,7 @@ namespace RE::VRHookSites
 		inline constexpr std::uint8_t HANDLE_ENTRY_POINT_START[]{ 0x48, 0x8B, 0xC4, 0x48, 0x89, 0x50, 0x10, 0x4C, 0x89, 0x40, 0x18, 0x4C, 0x89, 0x48, 0x20 };
 		inline constexpr std::uint8_t EQUIP_ITEM_GET_SLOT[]{ 0x49, 0x8B, 0x06, 0x48, 0x8B, 0xD3, 0x49, 0x8B, 0xCE, 0xFF, 0x50, 0x38 };
 		inline constexpr std::uint8_t PLAYER_WEAPON_ALPHA[]{ 0x0F, 0x2E, 0xB7, 0x10, 0x09, 0x00, 0x00, 0x0F, 0x84, 0x7D, 0x00, 0x00, 0x00 };
+		inline constexpr std::uint8_t APPEND_NAVMESH_LOOP_END[]{ 0x41, 0xBC, 0xFF, 0xFF, 0x00, 0x00 };
 	}
 
 	// Main loop, Main::OnIdle and the update it runs. VR: checked, unless marked.
@@ -174,5 +175,10 @@ namespace RE::VRHookSites
 	// over them. 16 int3 bytes come before it (0x54B7D0), room for a hot patch's long jump at the start minus 5, which a
 	// short jump over the first 2 bytes (EB F9) reaches. Cheats and Tools FO4 VR detours it.  // VR: tested
 	inline constexpr PatchSite HandleEntryPointStart{ 0x54B7E0, detail::HANDLE_ENTRY_POINT_START, 5 };
+	// In DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh (at 0x25672E0, +0x384), the `mov r12d, 0FFFFh` (6 bytes)
+	// before a loop whose 16-bit triangle index runs up to the navmesh's 32-bit triangle count: past 0xFFFF triangles
+	// it never ends. FRIK jumps from here to code that also masks the count (edi) to 16 bits. Flat has the same code
+	// (FlatHookSites::AppendNavmeshLoopEnd).  // VR: checked
+	inline constexpr PatchSite AppendNavmeshLoopEnd{ 0x2567664, detail::APPEND_NAVMESH_LOOP_END };
 }
 #endif

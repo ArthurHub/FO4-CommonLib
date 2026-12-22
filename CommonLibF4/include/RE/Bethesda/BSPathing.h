@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -9,6 +10,7 @@
 namespace RE
 {
 	class bhkWorld;
+	class BSNavmesh;
 	class BSNavmeshInfo;
 	class BSPathingDoor;
 	class BSPathingNumericIDVisitor;
@@ -25,6 +27,10 @@ namespace RE
 	class TESObjectCELL;
 	class TESObjectREFR;
 	class TESWorldSpace;
+
+	class FindTriangleForLocationFilter;
+
+	struct BSFastNavmeshTriLocation;
 
 	enum class PATHING_MESSAGE_TYPE : std::int32_t
 	{
@@ -62,6 +68,148 @@ namespace RE
 	class BSPathingLocation
 	{
 	public:
+		// Finds the navmesh and triangle under location, through BSPathing's default filter: false when none is.
+		bool ResolveNavMeshInfo()
+		{
+			using func_t = bool (*)(BSPathingLocation*);
+			static REL::Relocation<func_t> func{ REL::VariantID(1139212, 2300654, 0x25139F0) };  // VR: tested
+			return func(this);
+		}
+
+		// The same through a_filter.
+		bool ResolveNavMeshInfo(FindTriangleForLocationFilter& a_filter)
+		{
+			using func_t = bool (*)(BSPathingLocation*, FindTriangleForLocationFilter&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(434235, 2300655) };  // VR: tested
+			return func(this, a_filter);
+		}
+
+		// Finds the navmesh under location without its triangle.
+		bool ResolveNavMeshInfoOnly()
+		{
+			using func_t = decltype(&BSPathingLocation::ResolveNavMeshInfoOnly);
+			static REL::Relocation<func_t> func{ REL::RelocationID(124266, 2300659) };  // VR: tested
+			return func(this);
+		}
+
+		// As ResolveNavMeshInfo, and when no triangle is under location, takes the nearest one.
+		bool ResolveToClosestNavmeshAndTriangle()
+		{
+			using func_t = bool (*)(BSPathingLocation*);
+			static REL::Relocation<func_t> func{ REL::VariantID(1429542, 2300657, 0x2513EF0) };  // VR: tested
+			return func(this);
+		}
+
+		bool ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter& a_filter)
+		{
+			using func_t = bool (*)(BSPathingLocation*, FindTriangleForLocationFilter&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(725364, 2300658) };  // VR: tested
+			return func(this, a_filter);
+		}
+
+		// Whether the location has a navmesh that is loaded and a triangle on it.
+		[[nodiscard]] bool HasNavMeshData() const
+		{
+			using func_t = decltype(&BSPathingLocation::HasNavMeshData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1405120, 2300653) };  // VR: tested
+			return func(this);
+		}
+
+		// The loaded navmesh of navMesh, or null.
+		[[nodiscard]] BSNavmesh* GetNavMesh() const
+		{
+			using func_t = BSNavmesh* (*)(const BSPathingLocation*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(89074, 2300651) };  // VR: tested
+			return func(this);
+		}
+
+		// The same as a reference of its own; false when there is none.
+		bool GetNavMesh(BSTSmartPointer<BSNavmesh>& a_navmesh) const
+		{
+			using func_t = bool (*)(const BSPathingLocation*, BSTSmartPointer<BSNavmesh>&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(289092, 2300647) };  // VR: tested
+			return func(this, a_navmesh);
+		}
+
+		// The loaded navmesh and the triangle; false when either is missing.
+		bool GetNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& a_navmesh, std::uint16_t& a_triangle) const
+		{
+			using func_t = bool (*)(const BSPathingLocation*, BSTSmartPointer<BSNavmesh>&, std::uint16_t&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(807716, 2300649) };  // VR: tested
+			return func(this, a_navmesh, a_triangle);
+		}
+
+		// The navmesh, triangle and location as a fast handle; false when either is missing.
+		bool GetFastNavMeshTriLocation(BSFastNavmeshTriLocation& a_location) const
+		{
+			using func_t = decltype(&BSPathingLocation::GetFastNavMeshTriLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(448031, 2300650) };  // VR: tested
+			return func(this, a_location);
+		}
+
+		// navMesh, else the first of navMeshes when flags says it holds them; null without either.
+		[[nodiscard]] const BSNavmeshInfo* GetBestNavMeshInfo() const
+		{
+			using func_t = decltype(&BSPathingLocation::GetBestNavMeshInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(914517, 2300645) };  // VR: tested
+			return func(this);
+		}
+
+		// The heights a_range.x to a_range.y the location's triangle covers at it; both location.z, and false, without a
+		// loaded navmesh and triangle.
+		bool GetNavMeshZRange(NiPoint2& a_range) const
+		{
+			using func_t = decltype(&BSPathingLocation::GetNavMeshZRange);
+			static REL::Relocation<func_t> func{ REL::RelocationID(157949, 2300644) };  // VR: tested
+			return func(this, a_range);
+		}
+
+		// Whether a_other is within a_distance of this one, in the same space, as the pathing cell manager measures it.
+		[[nodiscard]] bool IsCloseTo(const BSPathingLocation& a_other, float a_distance) const
+		{
+			using func_t = decltype(&BSPathingLocation::IsCloseTo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(971051, 2300668) };  // VR: tested
+			return func(this, a_other, a_distance);
+		}
+
+		// Moves the location, forgets its triangle, and takes the pathing cell the point is in.
+		void SetLocation(const NiPoint3& a_location)
+		{
+			using func_t = decltype(&BSPathingLocation::SetLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(969443, 2300641) };  // VR: tested
+			return func(this, a_location);
+		}
+
+		// Moves the location into a_cell, forgets its triangle, and takes the cell's navmeshes (navMesh when it has one).
+		void SetLocationAndCell(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_cell)
+		{
+			using func_t = decltype(&BSPathingLocation::SetLocationAndCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1222067, 2300643) };  // VR: tested
+			return func(this, a_location, a_cell);
+		}
+
+		// Puts the location on a_info's navmesh and in its cell, and forgets its triangle.
+		void SetNavMeshInfo(const BSNavmeshInfo* a_info)
+		{
+			using func_t = decltype(&BSPathingLocation::SetNavMeshInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1501949, 2300640) };  // VR: tested
+			return func(this, a_info);
+		}
+
+		void SetupData(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_cell)
+		{
+			using func_t = decltype(&BSPathingLocation::SetupData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1102709, 2300673) };  // VR: tested
+			return func(this, a_location, a_cell);
+		}
+
+		void Read(BSPathingStreamRead& a_src)
+		{
+			using func_t = decltype(&BSPathingLocation::Read);
+			static REL::Relocation<func_t> func{ REL::RelocationID(159579, 2300671) };  // VR: checked
+			return func(this, a_src);
+		}
+
 		// members
 		NiPoint3                              location;              // 00
 		const BSNavmeshInfo*                  navMesh{ nullptr };    // 10
@@ -138,6 +286,235 @@ namespace RE
 		REX::EnumSet<TRAVERSAL_TYPE, std::uint8_t> traversalFlags;  // 1C
 	};
 	static_assert(sizeof(BSPathingActorAttributes) == 0x20);
+
+	// What a pathing location, a navmesh or a request reads itself from: a save, the master file or a buffer.
+	class __declspec(novtable) BSPathingStreamRead
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathingStreamRead };
+		static constexpr auto VTABLE{ VTABLE::BSPathingStreamRead };
+
+		virtual void Unk_00() = 0;       // 00
+		virtual void Unk_01() = 0;       // 01
+		virtual void Unk_02() = 0;       // 02
+		virtual void Unk_03() = 0;       // 03
+		virtual void Unk_04() = 0;       // 04
+		virtual void Unk_05() = 0;       // 05
+		virtual void Unk_06() = 0;       // 06
+		virtual void Unk_07() = 0;       // 07
+		virtual void Unk_08() = 0;       // 08
+		virtual void Unk_09() = 0;       // 09
+		virtual void Unk_0A() = 0;       // 0A
+		virtual void Unk_0B() = 0;       // 0B
+		virtual void Unk_0C() = 0;       // 0C
+		virtual void Unk_0D();           // 0D
+		virtual void Unk_0E();           // 0E
+		virtual void Unk_0F();           // 0F
+		virtual ~BSPathingStreamRead();  // 10
+		virtual void Unk_11() = 0;       // 11
+		virtual void Unk_12() = 0;       // 12
+		virtual void Unk_13() = 0;       // 13
+	};
+	static_assert(sizeof(BSPathingStreamRead) == 0x8);
+
+	// What a pathing location, a navmesh or a request writes itself to.
+	class __declspec(novtable) BSPathingStreamWrite
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathingStreamWrite };
+		static constexpr auto VTABLE{ VTABLE::BSPathingStreamWrite };
+
+		virtual void Unk_00() = 0;        // 00
+		virtual void Unk_01() = 0;        // 01
+		virtual void Unk_02() = 0;        // 02
+		virtual void Unk_03() = 0;        // 03
+		virtual void Unk_04() = 0;        // 04
+		virtual void Unk_05() = 0;        // 05
+		virtual void Unk_06() = 0;        // 06
+		virtual void Unk_07() = 0;        // 07
+		virtual void Unk_08() = 0;        // 08
+		virtual void Unk_09() = 0;        // 09
+		virtual void Unk_0A() = 0;        // 0A
+		virtual void Unk_0B() = 0;        // 0B
+		virtual void Unk_0C();            // 0C
+		virtual void Unk_0D();            // 0D
+		virtual void Unk_0E();            // 0E
+		virtual ~BSPathingStreamWrite();  // 0F
+		virtual void Unk_10() = 0;        // 10
+	};
+	static_assert(sizeof(BSPathingStreamWrite) == 0x8);
+
+	// A door a path goes through; the game's is PathingDoor.
+	class __declspec(novtable) BSPathingDoor :
+		public BSIntrusiveRefCounted  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathingDoor };
+		static constexpr auto VTABLE{ VTABLE::BSPathingDoor };
+
+		virtual ~BSPathingDoor();  // 00
+
+		// add
+		virtual void Unk_01() = 0;  // 01
+		virtual void Unk_02() = 0;  // 02
+		virtual void Unk_03() = 0;  // 03
+		virtual void Unk_04() = 0;  // 04
+		virtual void Unk_05() = 0;  // 05
+		virtual void Unk_06() = 0;  // 06
+		virtual void Unk_07() = 0;  // 07
+		virtual void Unk_08() = 0;  // 08
+		virtual void Unk_09() = 0;  // 09
+		virtual void Unk_0A() = 0;  // 0A
+		virtual void Unk_0B() = 0;  // 0B
+		virtual void Unk_0C() = 0;  // 0C
+		virtual void Unk_0D() = 0;  // 0D
+		virtual void Unk_0E() = 0;  // 0E
+		virtual void Unk_0F() = 0;  // 0F
+		virtual void Unk_10() = 0;  // 10
+		virtual void Unk_11() = 0;  // 11
+		virtual void Unk_12() = 0;  // 12
+	};
+	static_assert(sizeof(BSPathingDoor) == 0x10);
+
+	// A worldspace or an interior as pathing sees it; the game's is PathingSpace.
+	class __declspec(novtable) BSPathingSpace :
+		public BSIntrusiveRefCounted  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathingSpace };
+		static constexpr auto VTABLE{ VTABLE::BSPathingSpace };
+
+		virtual void Unk_00() = 0;  // 00
+		virtual void Unk_01() = 0;  // 01
+		virtual void Unk_02() = 0;  // 02
+		virtual ~BSPathingSpace();  // 03
+	};
+	static_assert(sizeof(BSPathingSpace) == 0x10);
+
+	// Which navmesh triangles a search for the triangle under a point takes. The navmesh queries call CheckTriangle
+	// for each triangle a point is over in x and y.
+	class __declspec(novtable) FindTriangleForLocationFilter
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FindTriangleForLocationFilter };
+		static constexpr auto VTABLE{ VTABLE::FindTriangleForLocationFilter };
+
+		virtual ~FindTriangleForLocationFilter() = default;  // 00
+
+		// add
+		// a_onTriangle is a_location moved in z onto the triangle's plane and height band; true takes the triangle
+		virtual bool CheckTriangle(const NiPoint3& a_location, const BSNavmesh* a_navmesh, std::uint16_t a_triangle, const NiPoint3& a_onTriangle) const = 0;  // 01
+	};
+	static_assert(sizeof(FindTriangleForLocationFilter) == 0x8);
+
+	// Takes a triangle when a_location is at most maxAbove over it (the triangle's own height, if larger) and at most
+	// maxBelow under it.
+	class __declspec(novtable) FindTriangleForLocationFilterCheckDeltaZ :
+		public FindTriangleForLocationFilter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FindTriangleForLocationFilterCheckDeltaZ };
+		static constexpr auto VTABLE{ VTABLE::FindTriangleForLocationFilterCheckDeltaZ };
+
+		// override (FindTriangleForLocationFilter)
+		bool CheckTriangle(const NiPoint3& a_location, const BSNavmesh* a_navmesh, std::uint16_t a_triangle, const NiPoint3& a_onTriangle) const override;  // 01
+
+		// members
+		float maxAbove;  // 08
+		float maxBelow;  // 0C
+	};
+	static_assert(sizeof(FindTriangleForLocationFilterCheckDeltaZ) == 0x10);
+
+	// The same, and a triangle's traversal flags (BSNavmeshTriangle +14) must suit an actor's.
+	class __declspec(novtable) FindTriangleForLocationTraversableFilter :
+		public FindTriangleForLocationFilterCheckDeltaZ  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FindTriangleForLocationTraversableFilter };
+		static constexpr auto VTABLE{ VTABLE::FindTriangleForLocationTraversableFilter };
+
+		// The engine's constructor: a_traversal is an actor's (BSPathingActorAttributes::traversalFlags); one that can
+		// float takes any height above.
+		FindTriangleForLocationTraversableFilter(REX::EnumSet<BSPathingActorAttributes::TRAVERSAL_TYPE, std::uint8_t> a_traversal, float a_maxAbove, float a_maxBelow)
+		{
+			using func_t = FindTriangleForLocationTraversableFilter* (*)(FindTriangleForLocationTraversableFilter*, std::uint8_t, float, float);
+			static REL::Relocation<func_t> func{ REL::RelocationID(523393, 2300685) };  // VR: tested
+			func(this, a_traversal.underlying(), a_maxAbove, a_maxBelow);
+		}
+
+		// override (FindTriangleForLocationFilterCheckDeltaZ)
+		bool CheckTriangle(const NiPoint3& a_location, const BSNavmesh* a_navmesh, std::uint16_t a_triangle, const NiPoint3& a_onTriangle) const override;  // 01
+
+		// members
+		REX::EnumSet<BSPathingActorAttributes::TRAVERSAL_TYPE, std::uint8_t> traversalFlags;  // 10
+
+	protected:
+		// For a derived filter whose engine constructor builds the whole object itself.
+		struct Uninitialized
+		{};
+
+		explicit FindTriangleForLocationTraversableFilter(Uninitialized) {}
+	};
+	static_assert(sizeof(FindTriangleForLocationTraversableFilter) == 0x18);
+
+	class __declspec(novtable) FindTriangleForLocationWaterFilter :
+		public FindTriangleForLocationTraversableFilter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FindTriangleForLocationWaterFilter };
+		static constexpr auto VTABLE{ VTABLE::FindTriangleForLocationWaterFilter };
+
+		// The engine's constructor; unk1C is whether a_traversal has kCanFloat.
+		FindTriangleForLocationWaterFilter(float a_unk18, REX::EnumSet<BSPathingActorAttributes::TRAVERSAL_TYPE, std::uint8_t> a_traversal, float a_maxAbove, float a_maxBelow) :
+			FindTriangleForLocationTraversableFilter(Uninitialized{})
+		{
+			using func_t = FindTriangleForLocationWaterFilter* (*)(FindTriangleForLocationWaterFilter*, float, std::uint8_t, float, float);
+			static REL::Relocation<func_t> func{ REL::RelocationID(509587, 2300687) };  // VR: tested
+			func(this, a_unk18, a_traversal.underlying(), a_maxAbove, a_maxBelow);
+		}
+
+		// override (FindTriangleForLocationTraversableFilter)
+		bool CheckTriangle(const NiPoint3& a_location, const BSNavmesh* a_navmesh, std::uint16_t a_triangle, const NiPoint3& a_onTriangle) const override;  // 01
+
+		// members
+		float unk18;  // 18
+		bool  unk1C;  // 1C
+	};
+	static_assert(sizeof(FindTriangleForLocationWaterFilter) == 0x20);
+
+	// The pathing system: the navmesh queries' default filter, and the game's singleton (a Pathing) through GetSingleton.
+	class __declspec(novtable) BSPathing :
+		public BSTSingletonExplicit<BSPathing>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathing };
+		static constexpr auto VTABLE{ VTABLE::BSPathing };
+
+		virtual ~BSPathing();  // 00
+
+		// add
+		virtual void Unk_01() = 0;  // 01
+		virtual void Unk_02() = 0;  // 02
+		virtual void Unk_03() = 0;  // 03
+		virtual void Unk_04() = 0;  // 04
+		virtual void Unk_05() = 0;  // 05
+		virtual void Unk_06() = 0;  // 06
+		virtual void Unk_07() = 0;  // 07
+		virtual void Unk_08() = 0;  // 08
+		virtual void Unk_09() = 0;  // 09
+
+		[[nodiscard]] static BSPathing* GetSingleton()
+		{
+			static REL::Relocation<BSPathing**> singleton{ REL::RelocationID(733606, 2688799, 733606, 4796063) };  // VR: tested
+			return *singleton;
+		}
+
+		// members
+		FindTriangleForLocationFilterCheckDeltaZ defaultFilter;  // 08 - 180 above, 64 below
+		std::byte                                unk18[0x18];    // 18 - a BSTArray, its element type unknown
+		std::uint64_t                            unk30;          // 30 - a lock, cleared by the constructor
+	};
+	static_assert(sizeof(BSPathing) == 0x38);
 
 	// A place a path keeps away from.
 	class BSPathingAvoidNode
@@ -359,6 +736,187 @@ namespace RE
 		bool                                 disablePathEndIdle;            // 13A
 	};
 	static_assert(sizeof(BSPathingRequest) == 0x140);
+
+	// The request an actor's own pathing makes (ActorMover's SetPathfindingGoal); the other kinds derive from it.
+	class __declspec(novtable) PathingRequest :
+		public BSPathingRequest  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequest };
+		static constexpr auto VTABLE{ VTABLE::PathingRequest };
+
+		// A request with the engine's defaults (its constructor's): an actor 35 wide and 128 high that walks and swims,
+		// goal radius 35. The caller holds its one reference; Actor::BuildRequest fills it in.
+		[[nodiscard]] static BSTSmartPointer<PathingRequest> Create()
+		{
+			using func_t = PathingRequest* (*)(void*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(233037, 2212803) };  // VR: tested
+			void*                          memory = RE::malloc(sizeof(PathingRequest));
+			return BSTSmartPointer<PathingRequest>{ memory ? func(memory) : nullptr };
+		}
+	};
+	static_assert(sizeof(PathingRequest) == 0x140);
+
+	// The kinds of request the game's AI makes. Sizes from their allocations; their own members are not mapped.
+
+	class __declspec(novtable) PathingRequestClosePoint :
+		public PathingRequest  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestClosePoint };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestClosePoint };
+
+		// members
+		std::byte unk140[0x48];  // 140
+	};
+	static_assert(sizeof(PathingRequestClosePoint) == 0x188);
+
+	class __declspec(novtable) PathingRequestSafeStraightLine :
+		public PathingRequestClosePoint  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestSafeStraightLine };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestSafeStraightLine };
+
+		// members
+		std::byte unk188[0x8];  // 188
+	};
+	static_assert(sizeof(PathingRequestSafeStraightLine) == 0x190);
+
+	class __declspec(novtable) PathingRequestCover :
+		public PathingRequest  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestCover };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestCover };
+
+		// members
+		std::byte unk140[0x40];  // 140
+	};
+	static_assert(sizeof(PathingRequestCover) == 0x180);
+
+	class __declspec(novtable) PathingRequestFlee :
+		public PathingRequest  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestFlee };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestFlee };
+
+		// members
+		std::byte unk140[0x8];  // 140
+	};
+	static_assert(sizeof(PathingRequestFlee) == 0x148);
+
+	class __declspec(novtable) PathingRequestFly :
+		public PathingRequest  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestFly };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestFly };
+
+		// members
+		std::byte unk140[0x20];  // 140
+	};
+	static_assert(sizeof(PathingRequestFly) == 0x160);
+
+	class __declspec(novtable) PathingRequestFlyAction :
+		public PathingRequestFly  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestFlyAction };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestFlyAction };
+
+		// members
+		std::byte unk160[0x38];  // 160
+	};
+	static_assert(sizeof(PathingRequestFlyAction) == 0x198);
+
+	class __declspec(novtable) PathingRequestFlyHover :
+		public PathingRequestFly  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestFlyHover };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestFlyHover };
+
+		// members
+		std::byte unk160[0x28];  // 160
+	};
+	static_assert(sizeof(PathingRequestFlyHover) == 0x188);
+
+	class __declspec(novtable) PathingRequestFlyLand :
+		public PathingRequestFly  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestFlyLand };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestFlyLand };
+
+		// members
+		std::byte unk160[0x20];  // 160
+	};
+	static_assert(sizeof(PathingRequestFlyLand) == 0x180);
+
+	class __declspec(novtable) PathingRequestFlyOrbit :
+		public PathingRequestFly  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestFlyOrbit };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestFlyOrbit };
+
+		// members
+		std::byte unk160[0x8];  // 160
+	};
+	static_assert(sizeof(PathingRequestFlyOrbit) == 0x168);
+
+	class __declspec(novtable) PathingRequestFlyTakeOff :
+		public PathingRequestFly  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestFlyTakeOff };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestFlyTakeOff };
+	};
+	static_assert(sizeof(PathingRequestFlyTakeOff) == 0x160);
+
+	class __declspec(novtable) PathingRequestHide :
+		public PathingRequest  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestHide };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestHide };
+
+		// members
+		std::byte unk140[0x38];  // 140
+	};
+	static_assert(sizeof(PathingRequestHide) == 0x178);
+
+	class __declspec(novtable) PathingRequestOptimalLocation :
+		public PathingRequest  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestOptimalLocation };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestOptimalLocation };
+
+		// members
+		std::byte unk140[0x10];  // 140
+	};
+	static_assert(sizeof(PathingRequestOptimalLocation) == 0x150);
+
+	class __declspec(novtable) PathingRequestRotate :
+		public PathingRequest  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestRotate };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestRotate };
+	};
+	static_assert(sizeof(PathingRequestRotate) == 0x140);
+
+	class __declspec(novtable) PathingRequestStopMoving :
+		public PathingRequest  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingRequestStopMoving };
+		static constexpr auto VTABLE{ VTABLE::PathingRequestStopMoving };
+	};
+	static_assert(sizeof(PathingRequestStopMoving) == 0x140);
 
 	// An order to what moves an actor, such as a new path, or an action at a path's node.
 	class __declspec(novtable) MovementMessage :

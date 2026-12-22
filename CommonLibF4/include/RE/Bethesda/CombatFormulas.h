@@ -92,6 +92,15 @@ namespace RE
 			return func(a_actor);
 		}
 
+		// The force that throws a body killed by a_damage: from the fDeathForce(Ranged)ForceMin to ...ForceMax setting as
+		// the damage's size goes from fDeathForce(Ranged)DamageMin to ...DamageMax, the Ranged ones for a_ranged.
+		[[nodiscard]] inline float GetDeathForce(float a_damage, bool a_ranged)
+		{
+			using func_t = decltype(&CombatFormulas::GetDeathForce);
+			static REL::Relocation<func_t> func{ REL::RelocationID(708559, 2209023) };  // VR: tested
+			return func(a_damage, a_ranged);
+		}
+
 		[[nodiscard]] inline float CalculateAimModelWobble(Actor* a_actor)
 		{
 			using func_t = decltype(&CombatFormulas::CalculateAimModelWobble);

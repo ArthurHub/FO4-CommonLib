@@ -89,6 +89,7 @@ namespace RE::FlatHookSites
 	namespace detail
 	{
 		inline constexpr std::uint8_t HANDLE_ENTRY_POINT_START[]{ 0x48, 0x8B, 0xC4, 0x48, 0x89, 0x50, 0x10, 0x4C, 0x89, 0x40, 0x18, 0x4C, 0x89, 0x48, 0x20 };
+		inline constexpr std::uint8_t APPEND_NAVMESH_LOOP_END[]{ 0x41, 0xBC, 0xFF, 0xFF, 0x00, 0x00 };
 	}
 
 	// Main loop.
@@ -114,6 +115,15 @@ namespace RE::FlatHookSites
 		REL::VariantOffset(0, 0, 0),
 		detail::HANDLE_ENTRY_POINT_START,
 		5
+	};
+
+	// The `mov r12d, 0FFFFh` (6 bytes) before the loop of DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh whose
+	// 16-bit triangle index runs up to the navmesh's 32-bit triangle count, endless past 0xFFFF triangles: the place
+	// FRIK patches on VR (VRHookSites::AppendNavmeshLoopEnd).
+	inline constexpr PatchSite AppendNavmeshLoopEnd{
+		REL::RelocationID(1512556, 2301453),  // DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh
+		REL::VariantOffset(0x384, 0x3A0, 0),
+		detail::APPEND_NAVMESH_LOOP_END
 	};
 }
 #endif
