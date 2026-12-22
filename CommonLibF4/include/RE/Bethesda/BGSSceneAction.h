@@ -98,7 +98,7 @@ namespace RE
 		virtual float             GetActionPercentDone(BGSScene* a_scene);                              // 11 RENAMED: was Unk_11
 		virtual void              StartAction(BGSScene* scene);                                         // 12
 		virtual void              EndAction(BGSScene* scene);                                           // 13
-		virtual void              CleanUpActionActor(void);                                             // 14
+		virtual void              CleanUpActionActor(BGSScene* a_scene);                                // 14 CHANGED: took no argument
 		virtual void              UpdateAction(BGSScene* scene);                                        // 15
 
 		// members
