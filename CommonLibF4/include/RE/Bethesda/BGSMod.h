@@ -317,7 +317,7 @@ namespace RE::BGSMod
 			std::uint32_t GetFormComponentType() const override { return 'TJBO'; }  // 01
 			void          InitializeDataComponent() override { return; }            // 02
 			void          ClearDataComponent() override;                            // 03
-			void          InitComponent() override;                                 // 04
+			void          InitComponent(TESForm* a_owner) override;                 // 04
 			void          CopyComponent(BaseFormComponent*) override { return; }    // 06
 			void          CopyComponent(BaseFormComponent*, TESForm*) override;     // 05
 

@@ -636,12 +636,16 @@ namespace RE
 		F4_HEAP_REDEFINE_NEW(BaseFormComponent);
 
 		// add
-		virtual std::uint32_t GetFormComponentType() const { return 0; }                                                                // 01
-		virtual void          InitializeDataComponent() = 0;                                                                            // 02
-		virtual void          ClearDataComponent() = 0;                                                                                 // 03
-		virtual void          InitComponent() { return; }                                                                               // 04
-		virtual void          CopyComponent([[maybe_unused]] BaseFormComponent* a_copy) { return; }                                     // 06
-		virtual void          CopyComponent([[maybe_unused]] BaseFormComponent* a_copy, [[maybe_unused]] TESForm* a_owner) { return; }  // 05
+		virtual std::uint32_t GetFormComponentType() const { return 0; }  // 01
+		virtual void          InitializeDataComponent() = 0;              // 02
+		virtual void          ClearDataComponent() = 0;                   // 03
+		/**
+		 * Slot 04, called once the owning form is loaded: an override turns the form IDs the component loaded into
+		 * forms through a_owner's file (the form that holds the component), and leaves them alone for a null owner.
+		 */
+		virtual void InitComponent([[maybe_unused]] TESForm* a_owner) { return; }                                              // 04
+		virtual void CopyComponent([[maybe_unused]] BaseFormComponent* a_copy) { return; }                                     // 06
+		virtual void CopyComponent([[maybe_unused]] BaseFormComponent* a_copy, [[maybe_unused]] TESForm* a_owner) { return; }  // 05
 	};
 	static_assert(sizeof(BaseFormComponent) == 0x8);
 
@@ -1127,10 +1131,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSKeywordForm };
 
 		// override (BaseFormComponent)
-		void InitializeDataComponent() override { return; }  // 02
-		void ClearDataComponent() override;                  // 03
-		void InitComponent() override { return; }            // 04
-		void CopyComponent(BaseFormComponent*) override;     // 06
+		void InitializeDataComponent() override { return; }                         // 02
+		void ClearDataComponent() override;                                         // 03
+		void InitComponent([[maybe_unused]] TESForm* a_owner) override { return; }  // 04
+		void CopyComponent(BaseFormComponent*) override;                            // 06
 
 		// override (IKeywordFormBase)
 		bool HasKeyword(const BGSKeyword* a_keyword, const TBO_InstanceData* a_data = nullptr) const override;  // 01
@@ -1315,7 +1319,7 @@ namespace RE
 		// override
 		virtual void InitializeDataComponent() override;                 // 02
 		virtual void ClearDataComponent() override;                      // 03
-		virtual void InitComponent() override;                           // 04
+		virtual void InitComponent(TESForm* a_owner) override;           // 04
 		virtual void CopyComponent(BaseFormComponent* a_copy) override;  // 06
 
 		void AllocatePerkRankArray(std::uint32_t a_count)
@@ -1395,7 +1399,7 @@ namespace RE
 		std::uint32_t GetFormComponentType() const override { return 'NRTP'; }     // 01
 		void          InitializeDataComponent() override { transform = nullptr; }  // 02
 		void          ClearDataComponent() override { return; }                    // 03
-		void          InitComponent() override;                                    // 04
+		void          InitComponent(TESForm* a_owner) override;                    // 04
 		void          CopyComponent(BaseFormComponent*) override { return; }       // 06
 		void          CopyComponent(BaseFormComponent*, TESForm*) override;        // 05
 
@@ -1459,7 +1463,7 @@ namespace RE
 		std::uint32_t GetFormComponentType() const override { return 'CTAC'; }  // 01
 		void          InitializeDataComponent() override { return; }            // 02
 		void          ClearDataComponent() override;                            // 03
-		void          InitComponent() override;                                 // 04
+		void          InitComponent(TESForm* a_owner) override;                 // 04
 		void          CopyComponent(BaseFormComponent*) override { return; }    // 06
 		void          CopyComponent(BaseFormComponent*, TESForm*) override;     // 05
 	};
