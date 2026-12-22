@@ -1,11 +1,11 @@
 #pragma once
 
-// Places in the game that mods redirect, the same instruction on every runtime that has it, each with what the
-// unpatched game has there, so a mod can check it before writing and leave the game alone when the bytes differ
-// (another mod already there). One declaration per site: its function, the offset into it and the function it calls,
-// for every runtime. A runtime without the site has no ID for its function, and the site's address is 0 there (the
-// sites only VR has are 0 on flat). VRHookSites and FlatHookSites keep the sites they had. The 1.11.x offsets are
-// 1.11.240's.
+// Places in the game that mods redirect or patch, the same instruction on every runtime that has it, each with what
+// the unpatched game has there, so a mod can check it before writing and leave the game alone when the bytes differ
+// (another mod already there). One declaration per site, for every runtime: its function and the offset into it, then
+// the function a call site calls or the bytes a patch site holds. A runtime without the site has no ID for its
+// function, and the site's address is 0 there (the sites only VR has are 0 on flat). VRHookSites and FlatHookSites
+// keep the sites they had. The 1.11.x offsets and bytes are 1.11.240's.
 namespace RE::HookSites
 {
 	// A `call rel32` (E8, 5 bytes) at an offset into a function, which a mod redirects with write_call<5>, and the
@@ -39,6 +39,31 @@ namespace RE::HookSites
 		REL::VariantID     function;  // the function the call is in
 		REL::VariantOffset offset;    // the call instruction's offset into it
 		REL::VariantID     target;    // the function it calls
+	};
+
+	// Bytes at an offset into a function that a mod overwrites (a jump to its own code, NOPs, an operand), with what the
+	// unpatched game has there on each runtime, so a mod checks them before it writes and leaves the game alone when
+	// they differ: another mod got there first, or the game is another build. The offset is that of the first byte the
+	// mod writes, also inside an instruction; size() is how many bytes it may write there.
+	struct PatchSite
+	{
+	public:
+		[[nodiscard]] std::uintptr_t address() const
+		{
+			const auto start = function.address();
+			return start ? start + offset.offset() : 0;
+		}
+
+		[[nodiscard]] std::size_t size() const noexcept { return expected.size(); }
+
+		// Whether the bytes are still the game's own: false where the runtime has no site, or once something patched
+		// them.
+		[[nodiscard]] bool Verify() const { return expected.Matches(address()); }
+
+		// members
+		REL::VariantID     function;  // the function the bytes are in
+		REL::VariantOffset offset;    // the first byte's offset into it
+		REL::VariantBytes  expected;  // what the unpatched game has there
 	};
 
 	// Main loop.
@@ -151,12 +176,11 @@ namespace RE::HookSites
 		REL::VariantOffset(0x1CAB, 0x2050, 0x1CA6),
 		REL::VariantID(1007554, 2230117, 0xDF56F0)  // OG 1007554, VR: tested
 	};
-	// A native melee hit's call of Actor::CombatHit. SCISSORS hooks it. Not found on 1.10.984 and 1.11.x yet (address 0
-	// there).
+	// A native melee hit's call of Actor::CombatHit. SCISSORS hooks it.
 	inline constexpr CallSite MeleeCombatHit1{
-		REL::VariantID(216550, 0, 0xE547D0),  // OG 216550, VR: tested
-		REL::VariantOffset(0x3AD, 0x0, 0x3C1),
-		REL::VariantID(401356, 0, 0xE57EB0)  // Actor::CombatHit, VR: tested
+		REL::VariantID(216550, 2231149, 0xE547D0),  // OG 216550, VR: tested
+		REL::VariantOffset(0x3AD, 0x497, 0x3C1),
+		REL::VariantID(401356, 2231181, 0xE57EB0)  // Actor::CombatHit, VR: tested
 	};
 	// Actor::DoWeaponKillForce's call of CombatFormulas::GetDeathForce. SCISSORS hooks it.
 	inline constexpr CallSite WeaponKillDeathForce{
@@ -509,6 +533,27 @@ namespace RE::HookSites
 		REL::VariantOffset(0x44, 0x44, 0x44),
 		REL::VariantID(818081, 2234796, 0xFC07E0)  // PlayerControls::DoAction, VR: tested
 	};
+	// PipboyManager::InitPipboy's call of AIProcess::SetWeaponBonesCulled, which hides the weapon for the Pip-Boy. ROCK
+	// compares a return address with the call's (address() + 5).
+	inline constexpr CallSite InitPipboyHideWeapon{
+		REL::VariantID(1477369, 2225479, 0xC34780),  // PipboyManager::InitPipboy, VR: tested
+		REL::VariantOffset(0xA1, 0xA7, 0xA1),
+		REL::VariantID(397172, 2232535, 0xECEB90)  // AIProcess::SetWeaponBonesCulled, VR: tested
+	};
+	// WeaponHandlerHelper::WeaponSheatheHandler's call of AIProcess::SetWeaponBonesCulled, which hides the weapon put
+	// away. ROCK compares a return address with the call's (address() + 5).
+	inline constexpr CallSite SheatheHideWeapon{
+		REL::VariantID(1085650, 2229546, 0xDBE6D0),  // WeaponHandlerHelper::WeaponSheatheHandler, VR: tested
+		REL::VariantOffset(0x3A, 0x38, 0x3B),
+		REL::VariantID(397172, 2232535, 0xECEB90)  // AIProcess::SetWeaponBonesCulled, VR: tested
+	};
+	// Actor::HandleItemEquip's call of AIProcess::SetWeaponBonesCulled, which hides the weapon on equipping. ROCK
+	// compares a return address with the call's (address() + 5).
+	inline constexpr CallSite HandleItemEquipHideWeapon{
+		REL::VariantID(164912, 2229781, 0xDCF5E0),  // Actor::HandleItemEquip, VR: tested
+		REL::VariantOffset(0x84, 0x84, 0x84),
+		REL::VariantID(397172, 2232535, 0xECEB90)  // AIProcess::SetWeaponBonesCulled, VR: tested
+	};
 
 	// Pip-Boy, menus and Scaleform.
 
@@ -816,6 +861,12 @@ namespace RE::HookSites
 		REL::VariantOffset(0, 0, 0x2ED),
 		REL::VariantID(0, 0, 0xFC1C40)  // 0xFC1C40, VR: tested
 	};
+	// A quick-loot panel update's call of BSSpinLock::Lock. ROCK hooks it to give the panel to the left wand. VR only.
+	inline constexpr CallSite QuickLootPanelLock{
+		REL::VariantID(0, 0, 0xA92290),  // 0xA92290, VR: tested
+		REL::VariantOffset(0, 0, 0x187),
+		REL::VariantID(0, 0, 0x24E10)  // BSSpinLock::Lock, VR: tested
+	};
 
 	// World, references and decals, VR only.
 
@@ -945,5 +996,599 @@ namespace RE::HookSites
 		REL::VariantID(0, 0, 0x28D31F0),  // 0x28D31F0, VR: checked
 		REL::VariantOffset(0, 0, 0x4A),
 		REL::VariantID(0, 0, 0x2813560)  // 0x2813560, VR: checked
+	};
+
+	// Patch sites.
+
+	// Load order and files.
+
+	// The master-file test's jump in the cell lookup by file offset (je). Cell Offset Generator NOPs it so plugins that
+	// are not masters keep their cell offsets. 1.10.984 and 1.11.x have a 6-byte jump.
+	inline constexpr PatchSite CellFindInFileFastMasterGate{
+		REL::VariantID(577761, 2200375, 0x3A3CC0),  // OG 577761, VR: tested
+		REL::VariantOffset(0x1F, 0x23, 0x1F),
+		REL::VariantBytes("74 72", "0F 84 B7 00 00 00", "74 72")
+	};
+	// The master-file test's jump before TESObjectCELL's file offset is read (je). Cell Offset Generator NOPs it.
+	inline constexpr PatchSite CellLoadFileOffsetMasterGate{
+		REL::VariantID(701354, 2202844, 0x479E90),  // OG 701354, VR: tested
+		REL::VariantOffset(0x5E, 0x5E, 0x5E),
+		REL::VariantBytes("74 15", "74 15", "74 15")
+	};
+	// The master-file test's jump before the world's minimum cell coordinates are read (je rel32). Cell Offset
+	// Generator NOPs it.
+	inline constexpr PatchSite CellLoadOffsetMinMasterGate{
+		REL::VariantID(701354, 2202844, 0x479E90),  // OG 701354, VR: tested
+		REL::VariantOffset(0x1B6, 0x1A4, 0x1B6),
+		REL::VariantBytes("0F 84 81 07 00 00", "0F 84 A6 00 00 00", "0F 84 81 07 00 00")
+	};
+	// The master-file test's jump before the world's maximum cell coordinates are read (je rel32). Cell Offset
+	// Generator NOPs it.
+	inline constexpr PatchSite CellLoadOffsetMaxMasterGate{
+		REL::VariantID(701354, 2202844, 0x479E90),  // OG 701354, VR: tested
+		REL::VariantOffset(0x2D4, 0x351, 0x2D4),
+		REL::VariantBytes("0F 84 63 06 00 00", "0F 84 F9 FE FF FF", "0F 84 63 06 00 00")
+	};
+	// The master-file test's jump in the partial load, maximum coordinates (je rel32). Cell Offset Generator NOPs it.
+	// 1.10.984 and 1.11.x have a 2-byte jump.
+	inline constexpr PatchSite CellLoadPartialMaxMasterGate{
+		REL::VariantID(1015763, 2202845, 0x47A8C0),  // OG 1015763, VR: tested
+		REL::VariantOffset(0xBF, 0xAB, 0xBF),
+		REL::VariantBytes("0F 84 85 00 00 00", "74 79", "0F 84 85 00 00 00")
+	};
+	// The master-file test's jump in the partial load, minimum coordinates (je). Cell Offset Generator NOPs it.
+	inline constexpr PatchSite CellLoadPartialMinMasterGate{
+		REL::VariantID(1015763, 2202845, 0x47A8C0),  // OG 1015763, VR: tested
+		REL::VariantOffset(0x134, 0x10E, 0x134),
+		REL::VariantBytes("74 14", "74 16", "74 14")
+	};
+	// TESWorldSpace::FindCellInFile's master-file test jump (je). Cell Offset Generator NOPs it.
+	inline constexpr PatchSite WorldSpaceFindCellMasterGate{
+		REL::VariantID(1012650, 2202847, 0x47B030),  // TESWorldSpace::FindCellInFile, VR: tested
+		REL::VariantOffset(0x26, 0x26, 0x26),
+		REL::VariantBytes("74 63", "74 63", "74 63")
+	};
+	// The master-file test's jump in the world's fast cell lookup (je). Cell Offset Generator NOPs it.
+	inline constexpr PatchSite WorldSpaceFindInFileFastMasterGate{
+		REL::VariantID(1116717, 2202851, 0x47B610),  // OG 1116717, VR: tested
+		REL::VariantOffset(0x2C, 0x2C, 0x2C),
+		REL::VariantBytes("74 48", "74 48", "74 48")
+	};
+	// BSSystemFile::DoOpen's CreateFile flags for a plain read (mov esi, FILE_FLAG_SEQUENTIAL_SCAN). Disk Cache Enable
+	// writes FILE_FLAG_RANDOM_ACCESS. 1.10.984 and 1.11.x have `mov edi, 0x8000000`.
+	inline constexpr PatchSite SystemFileOpenFlagsRead{
+		REL::VariantID(165043, 2268775, 0x1BC6F80),  // BSSystemFile::DoOpen, VR: tested
+		REL::VariantOffset(0x80, 0x84, 0x80),
+		REL::VariantBytes("BE 00 00 00 08", "BF 00 00 00 08", "BE 00 00 00 08")
+	};
+	// BSSystemFile::DoOpen's CreateFile flags for an overlapped read (mov esi, OVERLAPPED | NO_BUFFERING |
+	// SEQUENTIAL_SCAN). Disk Cache Enable drops NO_BUFFERING so Windows caches the archives. 1.10.984 and 1.11.x have
+	// `mov edi, 0x68000000`.
+	inline constexpr PatchSite SystemFileOpenFlagsOverlapped{
+		REL::VariantID(165043, 2268775, 0x1BC6F80),  // BSSystemFile::DoOpen, VR: tested
+		REL::VariantOffset(0x89, 0x8D, 0x89),
+		REL::VariantBytes("BE 00 00 00 68", "BF 00 00 00 68", "BE 00 00 00 68")
+	};
+	// BSSystemFile::DoOpen's CreateFile flags for an unbuffered read (mov eax, NO_BUFFERING | SEQUENTIAL_SCAN). Disk
+	// Cache Enable drops NO_BUFFERING.
+	inline constexpr PatchSite SystemFileOpenFlagsUnbuffered{
+		REL::VariantID(165043, 2268775, 0x1BC6F80),  // BSSystemFile::DoOpen, VR: tested
+		REL::VariantOffset(0x94, 0x98, 0x94),
+		REL::VariantBytes("B8 00 00 00 28", "B8 00 00 00 28", "B8 00 00 00 28")
+	};
+
+	// Main loop and timing.
+
+	// The loading screen loop's exit test and jump back (cmp dword ptr [rsi+68h], 2; je, 10 bytes). Faster Loadscreens
+	// NOPs them. 1.10.163 has `cmp dword ptr [rdi + 0x68], 2; je`. Not found on 1.10.984 and 1.11.x yet (address 0
+	// there).
+	inline constexpr PatchSite LoadingScreenLoopExit{
+		REL::VariantID(132841, 0, 0xD072C0),  // JobListManager::ServingThread::DisplayLoadingScreen, VR: tested
+		REL::VariantOffset(0x19D, 0, 0x2B3),
+		REL::VariantBytes("83 7F 68 02 0F 84 A9 FE FF FF", "", "83 7E 68 02 0F 84 F3 FD FF FF")
+	};
+	// BSReadWriteLock::LockForRead's first instruction after the fast path (mov ecx, 1). FRIK jumps to code that also
+	// masks the lock word.
+	inline constexpr PatchSite LockForReadSpin{
+		REL::VariantID(1573164, 2267897, 0x1B932B0),  // BSReadWriteLock::LockForRead, VR: checked
+		REL::VariantOffset(0x48, 0x48, 0x48),
+		REL::VariantBytes("B9 01 00 00 00", "B9 01 00 00 00", "B9 01 00 00 00")
+	};
+	// The displacement of BSTimer::Update's read of the frame-rate clamp (movss xmm2, [rcx+8]: the 08). Faster
+	// Loadscreens points it at a field that is 0.
+	inline constexpr PatchSite TimerFrameClampRead{
+		REL::VariantID(462873, 2267969, 0x1B96250),  // BSTimer::Update, VR: tested
+		REL::VariantOffset(0x18, 0x18, 0x18, 0x1A),
+		REL::VariantBytes("08", "08", "08")
+	};
+	// The low byte of BSTimer::Update's minimum frame time (mov edx, 8: the 08). Faster Loadscreens writes 0. 1.11.x
+	// has `mov r10d, 8`.
+	inline constexpr PatchSite TimerMinFrameTime{
+		REL::VariantID(462873, 2267969, 0x1B96250),  // BSTimer::Update, VR: tested
+		REL::VariantOffset(0x6B, 0x5F, 0x6B, 0x61),
+		REL::VariantBytes("08", "08", "08")
+	};
+
+	// Biped, equipping and weapons.
+
+	// BipedAnim::RunBiped3DDetach after its null test, its first 5 instructions (push rbx ... movzx r14d, r8b). ROCK
+	// puts a 14-byte absolute jump there. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite Biped3DDetachBody{
+		REL::VariantID(589483, 0, 0x1C5E90),  // BipedAnim::RunBiped3DDetach, VR: tested
+		REL::VariantOffset(0x9, 0, 0x9),
+		REL::VariantBytes("53 57 41 56 48 83 EC 30 48 8B FA 45 0F B6 F0", "", "53 57 41 56 48 83 EC 30 48 8B FA 45 0F B6 F0")
+	};
+	// TaskQueueInterface::QueueBiped3DDetach after its null test, its first 3 instructions (rbx, rbp and rsi saved).
+	// ROCK puts a 14-byte absolute jump there.
+	inline constexpr PatchSite QueueBiped3DDetachBody{
+		REL::VariantID(1076851, 2229191, 0xDA94A0),  // TaskQueueInterface::QueueBiped3DDetach, VR: tested
+		REL::VariantOffset(0x9, 0x9, 0x9),
+		REL::VariantBytes(
+			"48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18",
+			"48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18",
+			"48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18")
+	};
+	// Actor::InitiateCommandModeTravelPackage's virtual call that sends the weapon-ready animation event (call
+	// [r8+48h]). Companions Voice Commands NOPs it. 1.10.984 and 1.11.x have `call qword ptr [rax + 0x48]`.
+	inline constexpr PatchSite CommandTravelAnimEvent{
+		REL::VariantID(8493, 2229825, 0xDD2D90),  // Actor::InitiateCommandModeTravelPackage, VR: tested
+		REL::VariantOffset(0x154, 0x156, 0x154),
+		REL::VariantBytes("41 FF 50 48", "FF 50 48", "41 FF 50 48")
+	};
+
+	// Melee, scopes and the wands.
+
+	// The has-scope bit taken from the weapon flags for the scope menu (shr eax, 15h; and al, 1). ROCK jumps to code
+	// that adds its own scope test. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite ScopeMenuHasScope{
+		REL::VariantID(655233, 0, 0xF30020),  // OG 655233, VR: tested
+		REL::VariantOffset(0xD1, 0, 0xAA),
+		REL::VariantBytes("C1 E8 15 24 01", "", "C1 E8 15 24 01")
+	};
+
+	// The body and the first person view.
+
+	// The first person body test on a new game (jne). FRIK turns it into je. Not found on 1.10.984 and 1.11.x yet
+	// (address 0 there).
+	inline constexpr PatchSite NewGameBodyTest{
+		REL::VariantID(569151, 0, 0xF087A0),  // OG 569151, VR: checked
+		REL::VariantOffset(0x3E9, 0, 0x5BB),
+		REL::VariantBytes("75", "", "75")
+	};
+	// PlayerCharacter::DoShow1stPerson's argument for showing the third person body (movzx edx, r14b). FRIK writes xor
+	// edx, edx. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite Show1stPersonArgument{
+		REL::VariantID(601228, 0, 0xF299D0),  // PlayerCharacter::DoShow1stPerson, VR: checked
+		REL::VariantOffset(0xF8, 0, 0xF8),
+		REL::VariantBytes("41 0F B6 D6", "", "41 0F B6 D6")
+	};
+
+	// Actor movement and actions.
+
+	// The early movement route's virtual call that moves the actor (call [rax+568h]). SCISSORS writes a 6-byte call to
+	// its own move.
+	inline constexpr PatchSite ActorMoveEarlyCall{
+		REL::VariantID(1479787, 2229759, 0xDCD970),  // OG 1479787, VR: tested
+		REL::VariantOffset(0x624, 0x732, 0x624),
+		REL::VariantBytes("FF 90 68 05 00 00", "FF 90 68 05 00 00", "FF 90 68 05 00 00")
+	};
+	// The late movement route's virtual call that moves the actor (call [rax+568h]). SCISSORS writes a 6-byte call that
+	// defers the move.
+	inline constexpr PatchSite ActorMoveLateCall{
+		REL::VariantID(633183, 2230473, 0xE0E5F0),  // OG 633183, VR: tested
+		REL::VariantOffset(0x930, 0x918, 0x930),
+		REL::VariantBytes("FF 90 68 05 00 00", "FF 90 68 05 00 00", "FF 90 68 05 00 00")
+	};
+	// TESActionData::DoIt's tail jump to the action processor (jmp rel32). SCISSORS jumps to its own filter of a
+	// steered actor's attacks.
+	inline constexpr PatchSite PerformActionTailJump{
+		REL::VariantID(390914, 2234273, 0xF9BEF0),  // TESActionData::DoIt, VR: tested
+		REL::VariantOffset(0xA, 0xA, 0xA),
+		REL::VariantBytes("E9 21 27 F0 FF", "E9 B1 95 F2 FF", "E9 01 93 ED FF", "E9 41 95 F2 FF")
+	};
+
+	// Workshop.
+
+	// The immediate of VatsEffectControl::Enable's flag store (mov byte ptr [rip+...], 1: the 01). Place in Red writes
+	// 0 to turn the object outlines off.
+	inline constexpr PatchSite VatsOutlineFlag{
+		REL::VariantID(499745, 2194803, 0x1F5C70),  // VatsEffectControl::Enable, VR: tested
+		REL::VariantOffset(0x16, 0x16, 0x16),
+		REL::VariantBytes("01", "01", "01")
+	};
+	// VatsEffectControl::Enable's jump that follows it (jbe). Place in Red writes jmp.
+	inline constexpr PatchSite VatsOutlineJump{
+		REL::VariantID(499745, 2194803, 0x1F5C70),  // VatsEffectControl::Enable, VR: tested
+		REL::VariantOffset(0x1D, 0x1D, 0x1D),
+		REL::VariantBytes("76", "76", "76")
+	};
+	// The condition of Workshop::Update's store of the placement's validity (setne: the 95). Place in Red writes sets.
+	// Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite WorkshopPlacementValidSet{
+		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantOffset(0x215D, 0, 0x230F),
+		REL::VariantBytes("95", "", "95")
+	};
+	// The immediate of Workshop::Update's red-placement argument (mov dl, 1: the 01). Place in Red writes 0.
+	inline constexpr PatchSite WorkshopPlacementRedArgument{
+		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantOffset(0x2227, 0x2473, 0x23D9),
+		REL::VariantBytes("01", "01", "01")
+	};
+	// Workshop::Update's read of the placement validity byte (movzx eax, byte ptr [rip+...]). Place in Red writes xor
+	// eax, eax. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite WorkshopValidityRead1{
+		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantOffset(0x3212, 0, 0x33A2),
+		REL::VariantBytes("0F B6 05 F0 CE 6E 05", "", "0F B6 05 2E F5 73 05")
+	};
+	// The jump on that validity (jne rel32). Place in Red writes a short jmp past the result store. Not found on
+	// 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite WorkshopValidityJump{
+		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantOffset(0x3222, 0, 0x33B2),
+		REL::VariantBytes("0F 85 D2 00 00 00", "", "0F 85 CB 00 00 00")
+	};
+	// The immediate of the validity result (mov al, 1: the 01). Place in Red writes 0.
+	inline constexpr PatchSite WorkshopValidResult{
+		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantOffset(0x3233, 0x34E8, 0x33C3),
+		REL::VariantBytes("01", "01", "01")
+	};
+	// The immediate of Workshop::Update's red flag store (mov byte ptr [rip+...], 1: the 01). Place in Red writes 0.
+	inline constexpr PatchSite WorkshopRedFlag{
+		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantOffset(0x3319, 0x35DE, 0x34A1),
+		REL::VariantBytes("01", "01", "01")
+	};
+	// The immediate of the highlight color argument that follows (mov cl, 2: the 02). Place in Red writes 1.
+	inline constexpr PatchSite WorkshopRedColor{
+		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantOffset(0x331F, 0x35E4, 0x34A7),
+		REL::VariantBytes("02", "02", "02")
+	};
+	// Workshop::Update's store of the validity byte (mov byte ptr [rip+...], al). Place in Red NOPs it.
+	inline constexpr PatchSite WorkshopValidityStore{
+		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantOffset(0x3529, 0x3795, 0x36EA),
+		REL::VariantBytes("88 05 DB CB 6E 05", "88 05 8E 72 B4 02", "88 05 E8 F1 73 05", "88 05 A7 50 D7 02")
+	};
+	// A second read of the placement validity byte (movzx eax, byte ptr [rip+...]). Place in Red writes mov al, 1. Not
+	// found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite WorkshopValidityRead2{
+		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantOffset(0x3645, 0, 0x3838),
+		REL::VariantBytes("0F B6 05 C2 CA 6E 05", "", "0F B6 05 A2 F0 73 05")
+	};
+	// Workshop::WorkshopCanSelectRef's read of the reference's flags (mov ebx, [rax+14h]). Place in Red NOPs it to
+	// allow the yellow override.
+	inline constexpr PatchSite WorkshopCanSelectFlags{
+		REL::VariantID(1229851, 2194958, 0x204300),  // Workshop::WorkshopCanSelectRef, VR: checked
+		REL::VariantOffset(0x23, 0x23, 0x23),
+		REL::VariantBytes("8B 58 14", "8B 58 14", "8B 58 14")
+	};
+	// Workshop::ExtraData::RemoveConnection's test jump (je). Place in Red writes jmp.
+	inline constexpr PatchSite WorkshopRemoveConnectionTest{
+		REL::VariantID(800489, 2194999, 0x206D50),  // Workshop::ExtraData::RemoveConnection, VR: checked
+		REL::VariantOffset(0xDB, 0x1CF, 0xDB),
+		REL::VariantBytes("74", "74", "74")
+	};
+	// Workshop::IsSplineValid's length test jump (jbe). Place in Red writes jmp so any wire length is valid.
+	inline constexpr PatchSite WorkshopSplineLengthTest{
+		REL::VariantID(238047, 2195059, 0x20B810),  // Workshop::IsSplineValid, VR: checked
+		REL::VariantOffset(0x13C, 0x137, 0x13C),
+		REL::VariantBytes("76", "76", "76")
+	};
+	// A placement test jump (je). Place in Red writes a jmp to a later instruction. Not found on 1.10.984 and 1.11.x
+	// yet (address 0 there).
+	inline constexpr PatchSite WorkshopPlacementTest{
+		REL::VariantID(978467, 0, 0x2185E0),  // OG 978467, VR: checked
+		REL::VariantOffset(0x7AC, 0, 0x7AC),
+		REL::VariantBytes("74 2E", "", "74 2E")
+	};
+	// The workshop timer's test jump (je rel32). Place in Red writes a jmp to the epilogue. Not found on 1.10.984 and
+	// 1.11.x yet (address 0 there).
+	inline constexpr PatchSite WorkshopTimerTest{
+		REL::VariantID(525394, 0, 0x226DD0),  // OG 525394, VR: checked
+		REL::VariantOffset(0xA, 0, 0xA),
+		REL::VariantBytes("0F 84 E5 00 00 00", "", "0F 84 E5 00 00 00")
+	};
+	// The condition of the ground snap test's jump (jbe rel32: the 86). Place in Red writes jne to turn ground snapping
+	// off.
+	inline constexpr PatchSite WorkshopGroundSnapJump{
+		REL::VariantID(184868, 2195738, 0x263090),  // OG 184868, VR: tested
+		REL::VariantOffset(0xDE, 0xDE, 0xDE),
+		REL::VariantBytes("86", "86", "86")
+	};
+	// The immediate of ImageSpaceEffectVatsTarget::SetOverrideColor's flag store (mov byte ptr [rip+...], 1: the 01).
+	// Place in Red writes 0. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite VatsTargetOverrideColorFlag{
+		REL::VariantID(403512, 0, 0x282D660),  // ImageSpaceEffectVatsTarget::SetOverrideColor, VR: checked
+		REL::VariantOffset(0x6E, 0, 0x6E),
+		REL::VariantBytes("01", "", "01")
+	};
+
+	// Rendering and shadows.
+
+	// The shadow cascade pointer's null test and jump (test r14, r14; je rel32). VR Shadow Boost jumps to code that
+	// also range-checks it. 1.10.984 and 1.11.x have `test rsi, rsi; je`.
+	inline constexpr PatchSite ShadowCascadePointerTest{
+		REL::VariantID(757582, 2316434, 0x27A48B0),  // OG 757582, VR: tested
+		REL::VariantOffset(0x122, 0x11E, 0x12A),
+		REL::VariantBytes("4D 85 F6 0F 84 A3 00 00 00", "48 85 F6 0F 84 A0 00 00 00", "4D 85 F6 0F 84 8A 00 00 00")
+	};
+	// The low byte of the shadow shader's texture array size (mov edx, 2: the 02). VR Shadow Boost writes 4. Not found
+	// on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite ShadowShaderArraySize{
+		REL::VariantID(362866, 0, 0x27C33D0),  // OG 362866, VR: tested
+		REL::VariantOffset(0x3C, 0, 0x3C),
+		REL::VariantBytes("02", "", "02")
+	};
+	// The low byte of the shadow shader's stored cascade count (mov dword ptr [rbx+1D8h], 2: the 02). VR Shadow Boost
+	// writes 4. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite ShadowShaderCascadeCount{
+		REL::VariantID(362866, 0, 0x27C33D0),  // OG 362866, VR: tested
+		REL::VariantOffset(0x108, 0, 0x108),
+		REL::VariantBytes("02", "", "02")
+	};
+	// A read of the shadow cascade count (mov ebp, [rip+...]). VR Shadow Boost writes mov ebp, 4.
+	inline constexpr PatchSite ShadowCascadeCountRead1{
+		REL::VariantID(1274530, 2317452, 0x27E8F50),  // OG 1274530, VR: tested
+		REL::VariantOffset(0x33D, 0x335, 0x34A),
+		REL::VariantBytes("8B 2D B5 B0 0B 01", "8B 2D CD B4 CC 00", "8B 2D 78 B5 13 01", "8B 2D CD FE DD 00")
+	};
+	// A pass's tail jump to the geometry draw (jmp rel32). SCISSORS jumps to code that paints hair and items after the
+	// draw.
+	inline constexpr PatchSite PassDrawTailJump1{
+		REL::VariantID(717552, 2318307, 0x2845820),  // OG 717552, VR: tested
+		REL::VariantOffset(0x4F, 0x4F, 0x6A),
+		REL::VariantBytes("E9 2C D6 02 00", "E9 EC AC 02 00", "E9 31 B1 04 00")
+	};
+	// The tiled lighting setup's tile size test jump (je). Tiled Lighting NOPs it.
+	inline constexpr PatchSite TiledLightingDimensionGate{
+		REL::VariantID(186923, 2318543, 0x2889A80),  // OG 186923, VR: tested
+		REL::VariantOffset(0x4F, 0x25, 0x4F),
+		REL::VariantBytes("74 2B", "74 2B", "74 2B")
+	};
+	// The tiled lighting setup's structured buffer test jump (je rel32). Tiled Lighting NOPs it.
+	inline constexpr PatchSite TiledLightingBufferGate{
+		REL::VariantID(186923, 2318543, 0x2889A80),  // OG 186923, VR: tested
+		REL::VariantOffset(0xE2, 0xB8, 0xE2),
+		REL::VariantBytes("0F 84 FA 00 00 00", "0F 84 FA 00 00 00", "0F 84 FA 00 00 00")
+	};
+
+	// Load order and files, VR only.
+
+	// TESDataHandler::ClearData's store of the loaded-file count (mov [r14+0FC0h], edi). FalloutVRESL NOPs it so its
+	// own file count survives.
+	inline constexpr PatchSite ClearDataLoadedFileCount{
+		REL::VariantID(0, 0, 0x11EDE0),  // TESDataHandler::ClearData, VR: tested
+		REL::VariantOffset(0, 0, 0x996),
+		REL::VariantBytes("", "", "41 89 BE C0 0F 00 00")
+	};
+	// The loop that adds the loaded plugins to the data handler's file list (63 bytes, to +0x9F4). FalloutVRESL fills
+	// it with its own call and a jump past it.
+	inline constexpr PatchSite AddFileLoop{
+		REL::VariantID(0, 0, 0x123490),  // 0x123490, VR: checked
+		REL::VariantOffset(0, 0, 0x9B5),
+		REL::VariantBytes(
+			"",
+			"",
+			"44 8B 86 C0 0F 00 00 41 8B CE 45 85 C0 74 13 8B C1 4C 39 AC C6 C8 0F 00 "
+			"00 74 24 FF C1 41 3B C8 72 ED 4E 89 AC C6 C8 0F 00 00 0F B6 96 C0 0F 00 "
+			"00 49 8B CD E8 22 33 01 00 FF 86 C0 0F 00 00")
+	};
+
+	// Biped, equipping and weapons, VR only.
+
+	// A test in BipedAnim::LoadAndAttachAddOn's second weapon model setup (test al, al; je; cmp r12d, 20h). ROCK jumps
+	// from there to its own choice of model.
+	inline constexpr PatchSite AddOnSecondWeaponTest1{
+		REL::VariantID(0, 0, 0x1C9F70),  // BipedAnim::LoadAndAttachAddOn, VR: tested
+		REL::VariantOffset(0, 0, 0x22D),
+		REL::VariantBytes("", "", "84 C0 74 1E 41 83 FC 20")
+	};
+	// The second test in BipedAnim::LoadAndAttachAddOn's second weapon model setup (test al, al; je; cmp r12d, 20h).
+	// ROCK jumps from there to its own choice of model.
+	inline constexpr PatchSite AddOnSecondWeaponTest2{
+		REL::VariantID(0, 0, 0x1C9F70),  // BipedAnim::LoadAndAttachAddOn, VR: tested
+		REL::VariantOffset(0, 0, 0x307),
+		REL::VariantBytes("", "", "84 C0 74 0A 41 83 FC 20")
+	};
+	// The third test in BipedAnim::LoadAndAttachAddOn's second weapon model setup (test al, al; je; cmp r12d, 20h).
+	// ROCK jumps from there to its own choice of model.
+	inline constexpr PatchSite AddOnSecondWeaponTest3{
+		REL::VariantID(0, 0, 0x1C9F70),  // BipedAnim::LoadAndAttachAddOn, VR: tested
+		REL::VariantOffset(0, 0, 0x337),
+		REL::VariantBytes("", "", "84 C0 74 16 41 83 FC 20")
+	};
+
+	// Melee, scopes and the wands, VR only.
+
+	// The has-scope bit taken from the weapon flags in the player's weapon update (shr ebx, 15h; and bl, 1). ROCK jumps
+	// to code that adds its own scope test.
+	inline constexpr PatchSite ScopeGeometryHasScope{
+		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: tested
+		REL::VariantOffset(0, 0, 0x88E),
+		REL::VariantBytes("", "", "C1 EB 15 80 E3 01")
+	};
+	// The player weapon update's test of the scope decision (test bl, bl). ROCK writes test al, al.
+	inline constexpr PatchSite ScopeConeFadeTest{
+		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: tested
+		REL::VariantOffset(0, 0, 0xA28),
+		REL::VariantBytes("", "", "84 DB")
+	};
+	// The melee velocity check's load of the primary wand node (mov rax, [rip+...]). ROCK calls its own wand choice
+	// there.
+	inline constexpr PatchSite MeleeVelocityWandLoad{
+		REL::VariantID(0, 0, 0xEFE880),  // 0xEFE880, VR: tested
+		REL::VariantOffset(0, 0, 0x4E3),
+		REL::VariantBytes("", "", "48 8B 05 46 A1 BC 04")
+	};
+	// The melee contact's load of the primary wand node for the gun bash speed (mov rax, [rip+...]). ROCK calls its own
+	// wand choice there.
+	inline constexpr PatchSite MeleeBashWandLoad{
+		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: tested
+		REL::VariantOffset(0, 0, 0x333),
+		REL::VariantBytes("", "", "48 8B 05 76 9B BC 04")
+	};
+	// The melee contact's load of the primary wand node for the hit (mov r14, [rip+...]). ROCK calls its own wand
+	// choice there.
+	inline constexpr PatchSite MeleeHitWandLoad{
+		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: tested
+		REL::VariantOffset(0, 0, 0x50A),
+		REL::VariantBytes("", "", "4C 8B 35 9F 99 BC 04")
+	};
+	// The melee contact's load of the primary wand node for the hit velocity (mov rax, [rip+...]). ROCK calls its own
+	// wand choice there.
+	inline constexpr PatchSite MeleeHitVelocityWandLoad{
+		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: tested
+		REL::VariantOffset(0, 0, 0x6F8),
+		REL::VariantBytes("", "", "48 8B 05 B1 97 BC 04")
+	};
+	// ReadyWeaponHandler's grip result (sete dil). VR Controls Config writes xor edi, edi so the grip no longer draws
+	// or sheathes the weapon.
+	inline constexpr PatchSite ReadyWeaponGripCheck{
+		REL::VariantID(0, 0, 0xFC9220),  // 0xFC9220, VR: tested
+		REL::VariantOffset(0, 0, 0x81),
+		REL::VariantBytes("", "", "40 0F 94 C7")
+	};
+
+	// Terminals, VR only.
+
+	// A jump in BGSTerminal::Show's Pip-Boy display decision (je). Heisenberg writes jmp.
+	inline constexpr PatchSite TerminalPipboyTest2{
+		REL::VariantID(0, 0, 0x2EDE20),  // BGSTerminal::Show, VR: tested
+		REL::VariantOffset(0, 0, 0x3E),
+		REL::VariantBytes("", "", "74")
+	};
+	// A jump in the terminal's Pip-Boy display decision (jne). Heisenberg writes jmp so terminals show on the Pip-Boy.
+	inline constexpr PatchSite TerminalPipboyTest1{
+		REL::VariantID(0, 0, 0xC33C60),  // 0xC33C60, VR: tested
+		REL::VariantOffset(0, 0, 0xA0),
+		REL::VariantBytes("", "", "75")
+	};
+
+	// Workshop, VR only.
+
+	// Workshop::Update's load of the object snap distance (movss xmm6, [rip+...]). Place in Red writes xorps xmm6, xmm6
+	// to turn snapping off.
+	inline constexpr PatchSite WorkshopSnapDistance{
+		REL::VariantID(0, 0, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantOffset(0, 0, 0x1176),
+		REL::VariantBytes("", "", "F3 0F 10 35 5A 33 50 03")
+	};
+
+	// Rendering and shadows, VR only.
+
+	// A store in the geometry record pass (mov [rsp+60h], rbx). Buffout 4 jumps to code that skips a null glow map.
+	inline constexpr PatchSite GeometryRecordStore{
+		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: checked
+		REL::VariantOffset(0, 0, 0x2E4),
+		REL::VariantBytes("", "", "48 89 5C 24 60")
+	};
+	// A shadow cascade entry's store (mov [rax+r10+90h], rdx). VR Shadow Boost jumps to code that also clears the
+	// entry.
+	inline constexpr PatchSite ShadowCascadeEntryStore{
+		REL::VariantID(0, 0, 0x27A51E0),  // 0x27A51E0, VR: tested
+		REL::VariantOffset(0, 0, 0xC0),
+		REL::VariantBytes("", "", "4A 89 94 10 90 00 00 00")
+	};
+	// ShadowSceneNode::UpdateLightList's jump past the tiled light dispatch on VR (jne). Tiled Lighting NOPs it.
+	inline constexpr PatchSite UpdateLightListVRSkip{
+		REL::VariantID(0, 0, 0x27EE2F0),  // ShadowSceneNode::UpdateLightList, VR: tested
+		REL::VariantOffset(0, 0, 0x2DC),
+		REL::VariantBytes("", "", "75 16")
+	};
+	// A shadow load through r10 (mov rbp, [r10+180h]). VR Shadow Boost jumps to code that checks r10 and rbp first.
+	inline constexpr PatchSite ShadowNodeLoad{
+		REL::VariantID(0, 0, 0x2813740),  // 0x2813740, VR: tested
+		REL::VariantOffset(0, 0, 0x3F),
+		REL::VariantBytes("", "", "49 8B AA 80 01 00 00")
+	};
+	// The right eye's far shadow dispatch test (je). VR Shadow Boost writes jmp.
+	inline constexpr PatchSite ShadowStereoDispatchTest{
+		REL::VariantID(0, 0, 0x281BD40),  // 0x281BD40, VR: tested
+		REL::VariantOffset(0, 0, 0xDC),
+		REL::VariantBytes("", "", "74")
+	};
+	// A second pass's tail jump to the geometry draw (jmp rel32). SCISSORS jumps to the same code.
+	inline constexpr PatchSite PassDrawTailJump2{
+		REL::VariantID(0, 0, 0x28458A0),  // 0x28458A0, VR: tested
+		REL::VariantOffset(0, 0, 0x32),
+		REL::VariantBytes("", "", "E9 E9 B0 04 00")
+	};
+	// The low byte of the initial shadow cascade mask (mov dword ptr [rip+...], 0Fh: the 0F). VR Shadow Boost rewrites
+	// it.
+	inline constexpr PatchSite ShadowCascadeMaskInitial{
+		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: tested
+		REL::VariantOffset(0, 0, 0x1B),
+		REL::VariantBytes("", "", "0F")
+	};
+	// The low byte of the fallback shadow cascade mask (mov dword ptr [rip+...], 0Fh: the 0F). VR Shadow Boost rewrites
+	// it.
+	inline constexpr PatchSite ShadowCascadeMaskFallback{
+		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: tested
+		REL::VariantOffset(0, 0, 0x58),
+		REL::VariantBytes("", "", "0F")
+	};
+	// The low byte of the cascade mask rotation's second entry (mov dword ptr [rsp+64h], 5: the 05). VR Shadow Boost
+	// rewrites it.
+	inline constexpr PatchSite ShadowCascadeMaskRotation1{
+		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: tested
+		REL::VariantOffset(0, 0, 0x6C),
+		REL::VariantBytes("", "", "05")
+	};
+	// The low byte of the cascade mask rotation's fourth entry (mov dword ptr [rsp+6Ch], 9: the 09). VR Shadow Boost
+	// rewrites it.
+	inline constexpr PatchSite ShadowCascadeMaskRotation3{
+		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: tested
+		REL::VariantOffset(0, 0, 0x7F),
+		REL::VariantBytes("", "", "09")
+	};
+	// A read of the shadow cascade count in the render setup (mov eax, [rip+...]). VR Shadow Boost writes mov eax, 4.
+	inline constexpr PatchSite ShadowCascadeCountRead2{
+		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: tested
+		REL::VariantOffset(0, 0, 0xD40),
+		REL::VariantBytes("", "", "8B 05 72 F0 07 01")
+	};
+	// The render target setup's jump past the VR tiled targets (je). Tiled Lighting NOPs it.
+	inline constexpr PatchSite TiledLightingTargetGate1{
+		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: tested
+		REL::VariantOffset(0, 0, 0x1026),
+		REL::VariantBytes("", "", "74 3A")
+	};
+	// The render target setup's jump past the tiled targets (je). Tiled Lighting NOPs it.
+	inline constexpr PatchSite TiledLightingTargetGate2{
+		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: tested
+		REL::VariantOffset(0, 0, 0x116C),
+		REL::VariantBytes("", "", "74 3A")
+	};
+	// A second read of the shadow cascade count in the render setup (mov eax, [rip+...]). VR Shadow Boost writes mov
+	// eax, 4.
+	inline constexpr PatchSite ShadowCascadeCountRead3{
+		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: tested
+		REL::VariantOffset(0, 0, 0x11DC),
+		REL::VariantBytes("", "", "8B 05 D6 EB 07 01")
+	};
+	// The displacement of the right eye's shadow map read for activation (mov rcx, [r15+58h]: the 58). VR Shadow Boost
+	// writes 50h, the left eye's.
+	inline constexpr PatchSite ShadowMapActivateEye{
+		REL::VariantID(0, 0, 0x290D640),  // 0x290D640, VR: tested
+		REL::VariantOffset(0, 0, 0x390),
+		REL::VariantBytes("", "", "58")
+	};
+	// The displacement of the right eye's shadow map read for the dispatch (mov rdx, [r15+58h]: the 58). VR Shadow
+	// Boost writes 50h.
+	inline constexpr PatchSite ShadowMapDispatchEye{
+		REL::VariantID(0, 0, 0x290D640),  // 0x290D640, VR: tested
+		REL::VariantOffset(0, 0, 0x399),
+		REL::VariantBytes("", "", "58")
+	};
+	// The immediate of the setup's cascade count test (cmp dword ptr [rip+...], 2: the 02). VR Shadow Boost writes 4.
+	inline constexpr PatchSite ShadowCascadeCountCompare{
+		REL::VariantID(0, 0, 0x290DBD0),  // 0x290DBD0, VR: tested
+		REL::VariantOffset(0, 0, 0x39),
+		REL::VariantBytes("", "", "02")
 	};
 }

@@ -4,11 +4,13 @@ set(TESTS
 	tests/RE/Bethesda/CRCTests.cpp
 	tests/RE/Bethesda/CollisionFilterTests.cpp
 	tests/RE/Bethesda/FormsTests.cpp
+	tests/RE/Bethesda/HookSitesTests.cpp
 	tests/RE/Bethesda/InputEventTests.cpp
 	tests/RE/Bethesda/InventoryTests.cpp
 	tests/RE/Havok/hkRefPtrTests.cpp
 	tests/RE/NetImmerse/NiTransformTests.cpp
 	tests/REL/NoGameTests.cpp
+	tests/REL/OffsetTests.cpp
 	tests/REL/RelocationTests.cpp
 	tests/REL/VersionTests.cpp
 )
