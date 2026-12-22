@@ -180,7 +180,7 @@ namespace RE
 	// AI processing is On" for true). A global, not part of ProcessLists; runDetection is ToggleDetection's.
 	[[nodiscard]] inline bool& GetCombatAIEnabled()
 	{
-		static REL::Relocation<bool*> flag{ REL::RelocationID(1052575, 2663489) };  // VR: checked
+		static REL::Relocation<bool*> flag{ REL::RelocationID(1052575, 2663489) };  // VR: tested
 		return *flag;
 	}
 }
