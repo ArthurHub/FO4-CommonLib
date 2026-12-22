@@ -135,68 +135,86 @@ namespace REL
 		template <class F>
 		using member_function_non_pod_type_t = typename member_function_non_pod_type<F>::type;
 
-		// https://docs.microsoft.com/en-us/cpp/build/x64-calling-convention
+		template <class>
+		struct function_result;
 
-		template <class T>
-		struct meets_length_req :
-			std::disjunction<
-				std::bool_constant<sizeof(T) == 1>,
-				std::bool_constant<sizeof(T) == 2>,
-				std::bool_constant<sizeof(T) == 4>,
-				std::bool_constant<sizeof(T) == 8>>
+		template <class R, class... Args>
+		struct function_result<R(Args...)>
 		{
+			using type = R;
 		};
 
-		template <class T>
-		struct meets_function_req :
-			std::conjunction<
-				std::is_trivially_constructible<T>,
-				std::is_trivially_destructible<T>,
-				std::is_trivially_copy_assignable<T>,
-				std::negation<
-					std::is_polymorphic<T>>>
+		template <class R, class... Args>
+		struct function_result<R(Args...) noexcept>
 		{
+			using type = R;
 		};
 
-		template <class T>
-		struct meets_member_req :
-			std::is_standard_layout<T>
+		template <class R, class... Args>
+		struct function_result<R(Args..., ...)>
 		{
+			using type = R;
 		};
 
-		template <class T, class = void>
-		struct is_x64_pod :
-			std::true_type
+		template <class R, class... Args>
+		struct function_result<R(Args..., ...) noexcept>
 		{
+			using type = R;
 		};
 
-		template <class T>
-		struct is_x64_pod<
-			T,
-			std::enable_if_t<
-				std::is_union_v<T>>> :
+		/**
+		 * Whether a non-static member function returning R writes it to a place the caller passes after `this` (rdx) and
+		 * returns that place: MSVC x64 does so for every class or union, whatever its size or triviality. Scalars, enums,
+		 * pointers and references come back in rax. https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention
+		 */
+		template <class R>
+		inline constexpr bool member_returns_through_place_v = std::is_class_v<R> || std::is_union_v<R>;
+
+		template <class F, class = void>
+		struct invokes_with_result_place :
 			std::false_type
 		{
 		};
 
-		template <class T>
-		struct is_x64_pod<
-			T,
-			std::enable_if_t<
-				std::is_class_v<T>>> :
-			std::conjunction<
-				meets_length_req<T>,
-				meets_function_req<T>,
-				meets_member_req<T>>
+		template <class F>
+		struct invokes_with_result_place<F, std::enable_if_t<std::is_member_function_pointer_v<F>>> :
+			std::bool_constant<member_returns_through_place_v<typename function_result<member_function_pod_type_t<F>>::type>>
 		{
 		};
 
-		template <class T>
-		inline constexpr bool is_x64_pod_v = is_x64_pod<T>::value;
+		/**
+		 * Whether REL::invoke calls F with a place for its result after `this`: F is a member function pointer whose result
+		 * is a class or union. Any other F, a free or static function among them, is called as declared, so the compiler's
+		 * own rule for it holds (a trivial 1/2/4/8-byte struct in rax, any other class through a place in rcx).
+		 */
+		template <class F>
+		inline constexpr bool invokes_with_result_place_v = invokes_with_result_place<std::remove_cvref_t<F>>::value;
 
 		/**
-		 * Calls a member function that writes its result to a place the caller gives, and returns that result. What the
-		 * function wrote is moved out and destroyed here, as it would be for a call the compiler made.
+		 * Calls a_func, which takes the object, then the place for its R result, then the arguments, and returns that
+		 * result. What the function wrote is moved out and destroyed here, as it would be for a call the compiler made.
+		 */
+		template <
+			class R,
+			class Func,
+			class First,
+			class... Rest>
+		R call_with_result_place(Func* a_func, First&& a_first, Rest&&... a_rest)
+		{
+			alignas(R) std::byte result[sizeof(R)]{};
+
+			struct destroyer
+			{
+				~destroyer() { std::destroy_at(std::addressof(object)); }
+
+				R& object;
+			};
+			const destroyer written{ a_func(std::forward<First>(a_first), std::addressof(result), std::forward<Rest>(a_rest)...) };
+			return std::move(written.object);
+		}
+
+		/**
+		 * Calls a member function that writes its result to a place the caller gives, and returns that result.
 		 */
 		template <
 			class F,
@@ -205,20 +223,9 @@ namespace REL
 		std::invoke_result_t<F, First, Rest...> invoke_member_function_non_pod(F&& a_func, First&& a_first, Rest&&... a_rest)  //
 			noexcept(std::is_nothrow_invocable_v<F, First, Rest...>)
 		{
-			using result_t = std::invoke_result_t<F, First, Rest...>;
-			alignas(result_t) std::byte result[sizeof(result_t)]{};
-
-			using func_t = member_function_non_pod_type_t<F>;
+			using func_t = member_function_non_pod_type_t<std::remove_cvref_t<F>>;
 			auto func = stl::unrestricted_cast<func_t*>(std::forward<F>(a_func));
-
-			struct destroyer
-			{
-				~destroyer() { std::destroy_at(std::addressof(object)); }
-
-				result_t& object;
-			};
-			const destroyer written{ func(std::forward<First>(a_first), std::addressof(result), std::forward<Rest>(a_rest)...) };
-			return std::move(written.object);
+			return call_with_result_place<std::invoke_result_t<F, First, Rest...>>(func, std::forward<First>(a_first), std::forward<Rest>(a_rest)...);
 		}
 
 		std::optional<std::string> sha512(std::span<const std::byte> a_data);
@@ -228,18 +235,23 @@ namespace REL
 	inline constexpr std::uint8_t RET = 0xC3;
 	inline constexpr std::uint8_t INT3 = 0xCC;
 
+	/**
+	 * Calls a_func at its address as the game's compiled code expects: a member function pointer as a free function
+	 * taking the object first, with the place for a class or union result after it (detail::invokes_with_result_place_v);
+	 * anything else as declared.
+	 */
 	template <class F, class... Args>
 	std::invoke_result_t<F, Args...> invoke(F&& a_func, Args&&... a_args)  //
 		noexcept(std::is_nothrow_invocable_v<F, Args...>)                  //
 		requires(std::invocable<F, Args...>)
 	{
 		if constexpr (std::is_member_function_pointer_v<std::decay_t<F>>) {
-			if constexpr (detail::is_x64_pod_v<std::invoke_result_t<F, Args...>>) {  // member functions == free functions in x64
+			if constexpr (detail::invokes_with_result_place_v<F>) {
+				return detail::invoke_member_function_non_pod(std::forward<F>(a_func), std::forward<Args>(a_args)...);
+			} else {  // a scalar, enum, pointer or reference result comes back in rax, as from a free function
 				using func_t = detail::member_function_pod_type_t<std::decay_t<F>>;
 				auto func = stl::unrestricted_cast<func_t*>(std::forward<F>(a_func));
 				return func(std::forward<Args>(a_args)...);
-			} else {  // shift args to insert result
-				return detail::invoke_member_function_non_pod(std::forward<F>(a_func), std::forward<Args>(a_args)...);
 			}
 		} else {
 			return std::forward<F>(a_func)(std::forward<Args>(a_args)...);
@@ -571,6 +583,7 @@ namespace REL
 			using this_type = This;
 			using return_type = Ret;
 			using function_type = Ret(This*);
+			using place_function_type = std::add_lvalue_reference_t<Ret>(This*, void*);
 		};
 
 		template <class Ret, class This, class... Args>
@@ -579,6 +592,7 @@ namespace REL
 			using this_type = This;
 			using return_type = Ret;
 			using function_type = Ret(This*, Args...);
+			using place_function_type = std::add_lvalue_reference_t<Ret>(This*, void*, Args...);
 		};
 
 		template <class Ret, class This>
@@ -587,6 +601,7 @@ namespace REL
 			using this_type = This;
 			using return_type = Ret;
 			using function_type = Ret(This*);
+			using place_function_type = std::add_lvalue_reference_t<Ret>(This*, void*);
 		};
 
 		template <class Ret, class This, class... Args>
@@ -595,6 +610,7 @@ namespace REL
 			using this_type = This;
 			using return_type = Ret;
 			using function_type = Ret(This*, Args...);
+			using place_function_type = std::add_lvalue_reference_t<Ret>(This*, void*, Args...);
 		};
 
 		template <class Ret, class This>
@@ -603,6 +619,7 @@ namespace REL
 			using this_type = const This;
 			using return_type = Ret;
 			using function_type = Ret(const This*);
+			using place_function_type = std::add_lvalue_reference_t<Ret>(const This*, void*);
 		};
 
 		template <class Ret, class This, class... Args>
@@ -611,6 +628,7 @@ namespace REL
 			using this_type = const This;
 			using return_type = Ret;
 			using function_type = Ret(const This*, Args...);
+			using place_function_type = std::add_lvalue_reference_t<Ret>(const This*, void*, Args...);
 		};
 	}
 
@@ -632,7 +650,8 @@ namespace REL
 	 * @param a_vrVtableIndex the index of the function in the class' vtable in VR.
 	 * @param a_self the <code>this</code> argument for the call.
 	 * @param a_args the remaining arguments for the call, if any.
-	 * @return The result of the function call.
+	 * @return The result of the function call; a class or union result comes through a place passed after <code>this</code>,
+	 * as MSVC returns it from any member function.
 	 */
 	template <class Fn, class... Args>
 	[[nodiscard]] inline typename detail::RelocateVirtualHelper<Fn>::return_type RelocateVirtual(
@@ -642,19 +661,25 @@ namespace REL
 		[[maybe_unused]] std::ptrdiff_t                        a_vrVtableIndex,
 		typename detail::RelocateVirtualHelper<Fn>::this_type* a_self, Args&&... a_args)
 	{
-		return (*reinterpret_cast<typename detail::RelocateVirtualHelper<Fn>::function_type**>(
-			*reinterpret_cast<const uintptr_t*>(reinterpret_cast<uintptr_t>(a_self) +
 #ifndef ENABLE_FALLOUT_VR
-												a_f4AndNGVtableOffset) +
-			a_f4AndNGVtableIndex
+		const auto offset = a_f4AndNGVtableOffset;
+		const auto index = a_f4AndNGVtableIndex;
 #elif !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
-												a_vrVtableOffset) +
-			a_vrVtableIndex
+		const auto offset = a_vrVtableOffset;
+		const auto index = a_vrVtableIndex;
 #else
-												(Module::IsVR() ? a_vrVtableOffset : a_f4AndNGVtableOffset)) +
-			(Module::IsVR() ? a_vrVtableIndex : a_f4AndNGVtableIndex)
+		const auto offset = Module::IsVR() ? a_vrVtableOffset : a_f4AndNGVtableOffset;
+		const auto index = Module::IsVR() ? a_vrVtableIndex : a_f4AndNGVtableIndex;
 #endif
-				* sizeof(uintptr_t)))(a_self, std::forward<Args>(a_args)...);
+		using helper_t = detail::RelocateVirtualHelper<Fn>;
+		const auto vtable = *reinterpret_cast<const std::uintptr_t*>(reinterpret_cast<std::uintptr_t>(a_self) + offset);
+		const auto slot = *reinterpret_cast<const std::uintptr_t*>(vtable + index * sizeof(std::uintptr_t));
+		if constexpr (detail::member_returns_through_place_v<typename helper_t::return_type>) {  // a virtual is a member function
+			return detail::call_with_result_place<typename helper_t::return_type>(
+				reinterpret_cast<typename helper_t::place_function_type*>(slot), a_self, std::forward<Args>(a_args)...);
+		} else {
+			return reinterpret_cast<typename helper_t::function_type*>(slot)(a_self, std::forward<Args>(a_args)...);
+		}
 	}
 
 	/**
