@@ -64,4 +64,22 @@ namespace RE
 		};
 		static_assert(sizeof(IStore) == 0x20);
 	}
+
+	namespace GameScript
+	{
+		/**
+		 * A BSScript::IStore of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) Store :
+			public BSScript::IStore  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript__Store };
+			static constexpr auto VTABLE{ VTABLE::GameScript__Store };
+
+			// members
+			std::uint8_t unk20[0x20];  // 20
+		};
+		static_assert(sizeof(Store) == 0x40);
+	}
 }

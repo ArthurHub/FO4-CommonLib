@@ -1488,4 +1488,115 @@ namespace RE
 		virtual void Unk_01();        // 01
 	};
 	static_assert(sizeof(BSPathing::EdgeFoundVisitor) == 0x8);
+
+	/**
+	 * A BSPathingRequest of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatPathingRequest :
+		public BSPathingRequest  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathingRequest };
+		static constexpr auto VTABLE{ VTABLE::CombatPathingRequest };
+
+		// add
+		virtual void Unk_08();  // 08 - CombatPathingRequest::SetupSearch
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A
+		virtual void Unk_0B();  // 0B - CombatPathingRequest::FinishedPath
+		virtual void Unk_0C();  // 0C
+		virtual void Unk_0D();  // 0D - CombatPathingRequest::FinishedBuilding
+		virtual void Unk_0E();  // 0E
+		virtual void Unk_0F();  // 0F
+		virtual void Unk_10();  // 10 - CombatPathingRequest::SaveGame
+		virtual void Unk_11();  // 11 - CombatPathingRequest::LoadGame
+
+		// members
+		std::uint8_t unk140[0x28];  // 140
+	};
+	static_assert(sizeof(CombatPathingRequest) == 0x168);
+
+	/**
+	 * A CombatPathingRequest of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatPathingRequestAdapter :
+		public CombatPathingRequest  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathingRequestAdapter };
+		static constexpr auto VTABLE{ VTABLE::CombatPathingRequestAdapter };
+
+		// members
+		std::uint8_t unk168[0x8];  // 168
+	};
+	static_assert(sizeof(CombatPathingRequestAdapter) == 0x170);
+
+	/**
+	 * A CombatPathingRequest of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatPathingRequestCovered :
+		public CombatPathingRequest  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathingRequestCovered };
+		static constexpr auto VTABLE{ VTABLE::CombatPathingRequestCovered };
+
+		// members
+		std::uint8_t unk168[0x28];  // 168
+	};
+	static_assert(sizeof(CombatPathingRequestCovered) == 0x190);
+
+	/**
+	 * A CombatPathingRequest of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatPathingRequestMultiGoal :
+		public CombatPathingRequest  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathingRequestMultiGoal };
+		static constexpr auto VTABLE{ VTABLE::CombatPathingRequestMultiGoal };
+
+		// members
+		std::uint8_t unk168[0x38];  // 168
+	};
+	static_assert(sizeof(CombatPathingRequestMultiGoal) == 0x1A0);
+
+	/**
+	 * A CombatPathingRequest of the engine's. It adds no fields to CombatPathingRequest.
+	 */
+	class __declspec(novtable) CombatPathingRequestStandard :
+		public CombatPathingRequest  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathingRequestStandard };
+		static constexpr auto VTABLE{ VTABLE::CombatPathingRequestStandard };
+	};
+	static_assert(sizeof(CombatPathingRequestStandard) == 0x168);
+
+	/**
+	 * A MovementMessage of the engine's. It adds no fields to MovementMessage.
+	 */
+	class __declspec(novtable) CombatPathMovementMessage :
+		public MovementMessage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathMovementMessage };
+		static constexpr auto VTABLE{ VTABLE::CombatPathMovementMessage };
+
+		// add
+		virtual void Unk_07();  // 07
+	};
+	static_assert(sizeof(CombatPathMovementMessage) == 0x10);
+
+	/**
+	 * A PathingLockData of the engine's. It adds no fields to PathingLockData.
+	 */
+	class __declspec(novtable) CombatSearchLockData :
+		public PathingLockData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatSearchLockData };
+		static constexpr auto VTABLE{ VTABLE::CombatSearchLockData };
+	};
+	static_assert(sizeof(CombatSearchLockData) == 0x48);
 }

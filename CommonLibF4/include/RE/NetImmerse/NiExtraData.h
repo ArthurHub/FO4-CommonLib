@@ -576,4 +576,76 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PArrayPoint };
 	};
 	static_assert(sizeof(PArrayPoint) == 0x18);
+
+	namespace BSConnectPoint
+	{
+		/**
+		 * A NiExtraData of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) ChildOrigin :
+			public NiExtraData  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSConnectPoint__ChildOrigin };
+			static constexpr auto VTABLE{ VTABLE::BSConnectPoint__ChildOrigin };
+
+			// members
+			std::uint8_t unk18[0x18];  // 18
+		};
+		static_assert(sizeof(ChildOrigin) == 0x30);
+	}
+
+	namespace BSConnectPoint
+	{
+		/**
+		 * A NiExtraData of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) Children :
+			public NiExtraData  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSConnectPoint__Children };
+			static constexpr auto VTABLE{ VTABLE::BSConnectPoint__Children };
+
+			// members
+			std::uint8_t unk18[0x20];  // 18
+		};
+		static_assert(sizeof(Children) == 0x38);
+	}
+
+	namespace BSConnectPoint
+	{
+		/**
+		 * A NiExtraData of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) Parents :
+			public NiExtraData  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSConnectPoint__Parents };
+			static constexpr auto VTABLE{ VTABLE::BSConnectPoint__Parents };
+
+			// members
+			std::uint8_t unk18[0x18];  // 18
+		};
+		static_assert(sizeof(Parents) == 0x30);
+	}
+
+	namespace BSDismember
+	{
+		/**
+		 * A NiExtraData of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) BSShaderDismembermentExtraData :
+			public NiExtraData  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSDismember__BSShaderDismembermentExtraData };
+			static constexpr auto VTABLE{ VTABLE::BSDismember__BSShaderDismembermentExtraData };
+
+			// members
+			std::uint8_t unk18[0x20];  // 18
+		};
+		static_assert(sizeof(BSShaderDismembermentExtraData) == 0x38);
+	}
 }

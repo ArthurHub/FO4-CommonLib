@@ -1,0 +1,1345 @@
+#pragma once
+
+#include "RE/NetImmerse/NiRefObject.h"
+
+namespace RE
+{
+	class BGSLoadFormBuffer;
+	class BGSLoadGameBuffer;
+	class BGSSaveFormBuffer;
+	class BGSSaveGameBuffer;
+	class CombatObjectSaveLoadManager;
+	class CombatObjectSharedSaveLoadManager;
+
+	/**
+	 * The root of the engine's combat objects (paths, aim and path controllers, threats, inventory items, ...).
+	 * Its fields are not mapped; it adds none to NiRefObject.
+	 */
+	class __declspec(novtable) CombatObjectBase :
+		public NiRefObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatObjectBase };
+		static constexpr auto VTABLE{ VTABLE::CombatObjectBase };
+
+		// add
+		virtual void Unk_02() = 0;  // 02
+	};
+	static_assert(sizeof(CombatObjectBase) == 0x10);
+
+	/**
+	 * The engine's save/load layer of a combat object: T is the class built on it, Manager the save/load manager
+	 * that tracks it, SaveBuffer/LoadBuffer the buffers its SaveGame/LoadGame take. Both functions are pure here.
+	 * Its RTTI and vtable are RTTI::/VTABLE::CombatObjectT_<T>_<Manager>_<SaveBuffer>_<LoadBuffer>_.
+	 */
+	template <class T, class Manager, class SaveBuffer, class LoadBuffer>
+	class __declspec(novtable) CombatObjectT :
+		public CombatObjectBase  // 00
+	{
+	public:
+		// add
+		virtual void Unk_03() = 0;  // 03 - SaveGame(SaveBuffer*)
+		virtual void Unk_04() = 0;  // 04 - LoadGame(LoadBuffer*)
+	};
+
+	/**
+	 * A CombatObjectT of the engine's. It adds no fields to CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>.
+	 */
+	class __declspec(novtable) CombatObject :
+		public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatObject };
+		static constexpr auto VTABLE{ VTABLE::CombatObject };
+	};
+	static_assert(sizeof(CombatObject) == 0x10);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatCoverLocation :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatCoverLocation };
+		static constexpr auto VTABLE{ VTABLE::CombatCoverLocation };
+
+		// members
+		std::uint8_t unk10[0xB0];  // 10
+	};
+	static_assert(sizeof(CombatCoverLocation) == 0xC0);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatPath :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPath };
+		static constexpr auto VTABLE{ VTABLE::CombatPath };
+
+		// add
+		virtual void Unk_05();  // 05 - CombatPath::Update
+		virtual void Unk_06();  // 06 - CombatPath::Queue
+		virtual void Unk_07();  // 07 - CombatPath::Start
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09 - CombatPath::GetPathDestination
+		virtual void Unk_0A();  // 0A - CombatPath::GetPathDistance
+		virtual void Unk_0B();  // 0B - CombatPath::CheckFinalPathSegment
+		virtual void Unk_0C();  // 0C - CombatPath::CalculatePathLocation
+		virtual void Unk_0D();  // 0D - CombatPath::SetSpeed
+		virtual void Unk_0E();  // 0E - CombatPath::SetSpeed
+		virtual void Unk_0F();  // 0F - CombatPath::SetAccelerationDecelerationMult
+		virtual void Unk_10();  // 10
+		virtual void Unk_11();  // 11
+		virtual void Unk_12();  // 12
+		virtual void Unk_13();  // 13
+		virtual void Unk_14();  // 14
+		virtual void Unk_15();  // 15 - CombatPath::BuildRequest
+		virtual void Unk_16();  // 16
+		virtual void Unk_17();  // 17
+		virtual void Unk_18();  // 18
+		virtual void Unk_19();  // 19
+		virtual void Unk_1A();  // 1A
+		virtual void Unk_1B();  // 1B
+		virtual void Unk_1C();  // 1C
+		virtual void Unk_1D();  // 1D
+
+		// members
+		std::uint8_t unk10[0x30];  // 10
+	};
+	static_assert(sizeof(CombatPath) == 0x40);
+
+	/**
+	 * A CombatPath of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatAnimatedPath :
+		public CombatPath  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatAnimatedPath };
+		static constexpr auto VTABLE{ VTABLE::CombatAnimatedPath };
+
+		// members
+		std::uint8_t unk40[0x10];  // 40
+	};
+	static_assert(sizeof(CombatAnimatedPath) == 0x50);
+
+	/**
+	 * A CombatPath of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatCoveredPath :
+		public CombatPath  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatCoveredPath };
+		static constexpr auto VTABLE{ VTABLE::CombatCoveredPath };
+
+		// members
+		std::uint8_t unk40[0x38];  // 40
+	};
+	static_assert(sizeof(CombatCoveredPath) == 0x78);
+
+	/**
+	 * A CombatObjectT of the engine's. It adds no fields to CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>.
+	 */
+	class __declspec(novtable) CombatFormObject :
+		public CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatFormObject };
+		static constexpr auto VTABLE{ VTABLE::CombatFormObject };
+	};
+	static_assert(sizeof(CombatFormObject) == 0x10);
+
+	/**
+	 * A CombatFormObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatInventoryItem :
+		public CombatFormObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItem };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItem };
+
+		// add
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A
+		virtual void Unk_0B();  // 0B
+		virtual void Unk_0C();  // 0C - CombatInventoryItem::CheckShouldEquip
+		virtual void Unk_0D();  // 0D
+		virtual void Unk_0E();  // 0E
+		virtual void Unk_0F();  // 0F
+		virtual void Unk_10();  // 10
+		virtual void Unk_11();  // 11 - CombatInventoryItem::GetDescription
+		virtual void Unk_12();  // 12
+		virtual void Unk_13();  // 13
+		virtual void Unk_14();  // 14
+
+		// members
+		std::uint8_t unk10[0x28];  // 10
+	};
+	static_assert(sizeof(CombatInventoryItem) == 0x38);
+
+	/**
+	 * A CombatInventoryItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatInventoryItemMagic :
+		public CombatInventoryItem  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemMagic };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemMagic };
+
+		// add
+		virtual void Unk_15();  // 15
+		virtual void Unk_16();  // 16 - CombatInventoryItemMagic::GetMagic
+
+		// members
+		std::uint8_t unk38[0x20];  // 38
+	};
+	static_assert(sizeof(CombatInventoryItemMagic) == 0x58);
+
+	/**
+	 * A CombatInventoryItemMagic of the engine's. It adds no fields to CombatInventoryItemMagic.
+	 */
+	class __declspec(novtable) CombatInventoryItemPotion :
+		public CombatInventoryItemMagic  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemPotion };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemPotion };
+	};
+	static_assert(sizeof(CombatInventoryItemPotion) == 0x58);
+
+	/**
+	 * A CombatInventoryItemMagic of the engine's. It adds no fields to CombatInventoryItemMagic.
+	 */
+	class __declspec(novtable) CombatInventoryItemScroll :
+		public CombatInventoryItemMagic  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemScroll };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemScroll };
+	};
+	static_assert(sizeof(CombatInventoryItemScroll) == 0x58);
+
+	/**
+	 * A CombatInventoryItemMagic of the engine's. It adds no fields to CombatInventoryItemMagic.
+	 */
+	class __declspec(novtable) CombatInventoryItemStaff :
+		public CombatInventoryItemMagic  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemStaff };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemStaff };
+	};
+	static_assert(sizeof(CombatInventoryItemStaff) == 0x58);
+
+	/**
+	 * A CombatInventoryItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatInventoryItemComposite :
+		public CombatInventoryItem  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemComposite };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemComposite };
+
+		// members
+		std::uint8_t unk38[0x8];  // 38
+	};
+	static_assert(sizeof(CombatInventoryItemComposite) == 0x40);
+
+	/**
+	 * A CombatInventoryItemComposite of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatInventoryItemRanged :
+		public CombatInventoryItemComposite  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemRanged };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemRanged };
+
+		// members
+		std::uint8_t unk40[0x10];  // 40
+	};
+	static_assert(sizeof(CombatInventoryItemRanged) == 0x50);
+
+	/**
+	 * A CombatInventoryItemRanged of the engine's. It adds no fields to CombatInventoryItemRanged.
+	 */
+	class __declspec(novtable) CombatInventoryItemThrown :
+		public CombatInventoryItemRanged  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemThrown };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemThrown };
+	};
+	static_assert(sizeof(CombatInventoryItemThrown) == 0x50);
+
+	/**
+	 * A CombatInventoryItemThrown of the engine's. It adds no fields to CombatInventoryItemThrown.
+	 */
+	class __declspec(novtable) CombatInventoryItemGrenade :
+		public CombatInventoryItemThrown  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemGrenade };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemGrenade };
+	};
+	static_assert(sizeof(CombatInventoryItemGrenade) == 0x50);
+
+	/**
+	 * A CombatInventoryItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatInventoryItemMelee :
+		public CombatInventoryItem  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemMelee };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemMelee };
+
+		// members
+		std::uint8_t unk38[0x8];  // 38
+	};
+	static_assert(sizeof(CombatInventoryItemMelee) == 0x40);
+
+	/**
+	 * A CombatInventoryItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatInventoryItemShield :
+		public CombatInventoryItem  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemShield };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemShield };
+
+		// members
+		std::uint8_t unk38[0x8];  // 38
+	};
+	static_assert(sizeof(CombatInventoryItemShield) == 0x40);
+
+	/**
+	 * A CombatInventoryItemShield of the engine's. It adds no fields to CombatInventoryItemShield.
+	 */
+	class __declspec(novtable) CombatInventoryItemOneHandedBlock :
+		public CombatInventoryItemShield  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemOneHandedBlock };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemOneHandedBlock };
+	};
+	static_assert(sizeof(CombatInventoryItemOneHandedBlock) == 0x40);
+
+	/**
+	 * A CombatInventoryItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatInventoryItemTorch :
+		public CombatInventoryItem  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatInventoryItemTorch };
+		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemTorch };
+
+		// members
+		std::uint8_t unk38[0x8];  // 38
+	};
+	static_assert(sizeof(CombatInventoryItemTorch) == 0x40);
+
+	/**
+	 * A CombatObject of the engine's. It adds no fields to CombatObject.
+	 */
+	class __declspec(novtable) CombatAimControllerBase :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatAimControllerBase };
+		static constexpr auto VTABLE{ VTABLE::CombatAimControllerBase };
+	};
+	static_assert(sizeof(CombatAimControllerBase) == 0x10);
+
+	/**
+	 * A CombatAimControllerBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatAimController :
+		public CombatAimControllerBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatAimController };
+		static constexpr auto VTABLE{ VTABLE::CombatAimController };
+
+		// add
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A - CombatAimController::CheckAim
+		virtual void Unk_0B();  // 0B
+		virtual void Unk_0C();  // 0C
+		virtual void Unk_0D();  // 0D
+		virtual void Unk_0E();  // 0E
+		virtual void Unk_0F();  // 0F - CombatAimController::Clone
+		virtual void Unk_10();  // 10
+
+		// members
+		std::uint8_t unk10[0x30];  // 10
+	};
+	static_assert(sizeof(CombatAimController) == 0x40);
+
+	/**
+	 * A CombatAimController of the engine's. It adds no fields to CombatAimController.
+	 */
+	class __declspec(novtable) CombatDisableAimController :
+		public CombatAimController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatDisableAimController };
+		static constexpr auto VTABLE{ VTABLE::CombatDisableAimController };
+	};
+	static_assert(sizeof(CombatDisableAimController) == 0x40);
+
+	/**
+	 * A CombatAimController of the engine's. It adds no fields to CombatAimController.
+	 */
+	class __declspec(novtable) CombatMatchTargetAimController :
+		public CombatAimController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMatchTargetAimController };
+		static constexpr auto VTABLE{ VTABLE::CombatMatchTargetAimController };
+	};
+	static_assert(sizeof(CombatMatchTargetAimController) == 0x40);
+
+	/**
+	 * A CombatAimController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatTrackTargetAimController :
+		public CombatAimController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatTrackTargetAimController };
+		static constexpr auto VTABLE{ VTABLE::CombatTrackTargetAimController };
+
+		// members
+		std::uint8_t unk40[0x8];  // 40
+	};
+	static_assert(sizeof(CombatTrackTargetAimController) == 0x48);
+
+	/**
+	 * A CombatTrackTargetAimController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatMeleeAimController :
+		public CombatTrackTargetAimController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMeleeAimController };
+		static constexpr auto VTABLE{ VTABLE::CombatMeleeAimController };
+
+		// members
+		std::uint8_t unk48[0x8];  // 48
+	};
+	static_assert(sizeof(CombatMeleeAimController) == 0x50);
+
+	/**
+	 * A CombatAimController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatProjectileAimController :
+		public CombatAimController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatProjectileAimController };
+		static constexpr auto VTABLE{ VTABLE::CombatProjectileAimController };
+
+		// members
+		std::uint8_t unk40[0x90];  // 40
+	};
+	static_assert(sizeof(CombatProjectileAimController) == 0xD0);
+
+	/**
+	 * A CombatObject of the engine's. It adds no fields to CombatObject.
+	 */
+	class __declspec(novtable) CombatArea :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatArea };
+		static constexpr auto VTABLE{ VTABLE::CombatArea };
+
+		// add
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A
+		virtual void Unk_0B();  // 0B
+		virtual void Unk_0C();  // 0C
+		virtual void Unk_0D();  // 0D
+		virtual void Unk_0E();  // 0E
+	};
+	static_assert(sizeof(CombatArea) == 0x10);
+
+	/**
+	 * A CombatArea of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatAreaShape :
+		public CombatArea  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatAreaShape };
+		static constexpr auto VTABLE{ VTABLE::CombatAreaShape };
+
+		// members
+		std::uint8_t unk10[0xC8];  // 10
+	};
+	static_assert(sizeof(CombatAreaShape) == 0xD8);
+
+	/**
+	 * A CombatAreaShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatAreaReference :
+		public CombatAreaShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatAreaReference };
+		static constexpr auto VTABLE{ VTABLE::CombatAreaReference };
+
+		// members
+		std::uint8_t unkD8[0x10];  // D8
+	};
+	static_assert(sizeof(CombatAreaReference) == 0xE8);
+
+	/**
+	 * A CombatAreaReference of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatAreaHoldPosition :
+		public CombatAreaReference  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatAreaHoldPosition };
+		static constexpr auto VTABLE{ VTABLE::CombatAreaHoldPosition };
+
+		// members
+		std::uint8_t unkE8[0x28];  // E8
+	};
+	static_assert(sizeof(CombatAreaHoldPosition) == 0x110);
+
+	/**
+	 * A CombatAreaShape of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatAreaStandard :
+		public CombatAreaShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatAreaStandard };
+		static constexpr auto VTABLE{ VTABLE::CombatAreaStandard };
+
+		// members
+		std::uint8_t unkD8[0x8];  // D8
+	};
+	static_assert(sizeof(CombatAreaStandard) == 0xE0);
+
+	/**
+	 * A CombatFormObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatMagicCaster :
+		public CombatFormObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCaster };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCaster };
+
+		// add
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A - CombatMagicCaster::GetMagicTarget
+		virtual void Unk_0B();  // 0B
+		virtual void Unk_0C();  // 0C
+		virtual void Unk_0D();  // 0D
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(CombatMagicCaster) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterArmor :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterArmor };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterArmor };
+	};
+	static_assert(sizeof(CombatMagicCasterArmor) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterBoundItem :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterBoundItem };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterBoundItem };
+	};
+	static_assert(sizeof(CombatMagicCasterBoundItem) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterChameleon :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterChameleon };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterChameleon };
+	};
+	static_assert(sizeof(CombatMagicCasterChameleon) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterCloak :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterCloak };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterCloak };
+	};
+	static_assert(sizeof(CombatMagicCasterCloak) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterDisarm :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterDisarm };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterDisarm };
+	};
+	static_assert(sizeof(CombatMagicCasterDisarm) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterInvisibility :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterInvisibility };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterInvisibility };
+	};
+	static_assert(sizeof(CombatMagicCasterInvisibility) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterLight :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterLight };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterLight };
+	};
+	static_assert(sizeof(CombatMagicCasterLight) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatMagicCasterOffensive :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterOffensive };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterOffensive };
+
+		// members
+		std::uint8_t unk20[0x10];  // 20
+	};
+	static_assert(sizeof(CombatMagicCasterOffensive) == 0x30);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterParalyze :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterParalyze };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterParalyze };
+	};
+	static_assert(sizeof(CombatMagicCasterParalyze) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatMagicCasterReanimate :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterReanimate };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterReanimate };
+
+		// members
+		std::uint8_t unk20[0x10];  // 20
+	};
+	static_assert(sizeof(CombatMagicCasterReanimate) == 0x30);
+
+	/**
+	 * A CombatMagicCaster of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatMagicCasterRestore :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterRestore };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterRestore };
+
+		// members
+		std::uint8_t unk20[0x10];  // 20
+	};
+	static_assert(sizeof(CombatMagicCasterRestore) == 0x30);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterScript :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterScript };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterScript };
+	};
+	static_assert(sizeof(CombatMagicCasterScript) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterStagger :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterStagger };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterStagger };
+	};
+	static_assert(sizeof(CombatMagicCasterStagger) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterSummon :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterSummon };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterSummon };
+	};
+	static_assert(sizeof(CombatMagicCasterSummon) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. It adds no fields to CombatMagicCaster.
+	 */
+	class __declspec(novtable) CombatMagicCasterTargetEffect :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterTargetEffect };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterTargetEffect };
+	};
+	static_assert(sizeof(CombatMagicCasterTargetEffect) == 0x20);
+
+	/**
+	 * A CombatMagicCaster of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatMagicCasterWard :
+		public CombatMagicCaster  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicCasterWard };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterWard };
+
+		// members
+		std::uint8_t unk20[0x8];  // 20
+	};
+	static_assert(sizeof(CombatMagicCasterWard) == 0x28);
+
+	/**
+	 * A CombatObject of the engine's. It adds no fields to CombatObject.
+	 */
+	class __declspec(novtable) CombatPathController :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathController };
+		static constexpr auto VTABLE{ VTABLE::CombatPathController };
+
+		// add
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A
+	};
+	static_assert(sizeof(CombatPathController) == 0x10);
+
+	/**
+	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatApproachTargetPathController :
+		public CombatPathController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatApproachTargetPathController };
+		static constexpr auto VTABLE{ VTABLE::CombatApproachTargetPathController };
+
+		// members
+		std::uint8_t unk10[0x28];  // 10
+	};
+	static_assert(sizeof(CombatApproachTargetPathController) == 0x38);
+
+	/**
+	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatChangePositionPathController :
+		public CombatPathController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatChangePositionPathController };
+		static constexpr auto VTABLE{ VTABLE::CombatChangePositionPathController };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(CombatChangePositionPathController) == 0x20);
+
+	/**
+	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatEnterCoverPathController :
+		public CombatPathController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatEnterCoverPathController };
+		static constexpr auto VTABLE{ VTABLE::CombatEnterCoverPathController };
+
+		// members
+		std::uint8_t unk10[0x30];  // 10
+	};
+	static_assert(sizeof(CombatEnterCoverPathController) == 0x40);
+
+	/**
+	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatFindCoverPathSpeedController :
+		public CombatPathController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatFindCoverPathSpeedController };
+		static constexpr auto VTABLE{ VTABLE::CombatFindCoverPathSpeedController };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(CombatFindCoverPathSpeedController) == 0x18);
+
+	/**
+	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatFollowTargetPathController :
+		public CombatPathController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatFollowTargetPathController };
+		static constexpr auto VTABLE{ VTABLE::CombatFollowTargetPathController };
+
+		// members
+		std::uint8_t unk10[0x28];  // 10
+	};
+	static_assert(sizeof(CombatFollowTargetPathController) == 0x38);
+
+	/**
+	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatMantlePathController :
+		public CombatPathController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMantlePathController };
+		static constexpr auto VTABLE{ VTABLE::CombatMantlePathController };
+
+		// members
+		std::uint8_t unk10[0x28];  // 10
+	};
+	static_assert(sizeof(CombatMantlePathController) == 0x38);
+
+	/**
+	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatTunnelPathController :
+		public CombatPathController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatTunnelPathController };
+		static constexpr auto VTABLE{ VTABLE::CombatTunnelPathController };
+
+		// members
+		std::uint8_t unk10[0x38];  // 10
+	};
+	static_assert(sizeof(CombatTunnelPathController) == 0x48);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatTargetSelector :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatTargetSelector };
+		static constexpr auto VTABLE{ VTABLE::CombatTargetSelector };
+
+		// add
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+
+		// members
+		std::uint8_t unk10[0x18];  // 10
+	};
+	static_assert(sizeof(CombatTargetSelector) == 0x28);
+
+	/**
+	 * A CombatTargetSelector of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatTargetSelectorStandard :
+		public CombatTargetSelector  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatTargetSelectorStandard };
+		static constexpr auto VTABLE{ VTABLE::CombatTargetSelectorStandard };
+
+		// add
+		virtual void Unk_09();  // 09 - CombatTargetSelectorStandard::CalculateTargetScore
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(CombatTargetSelectorStandard) == 0x30);
+
+	/**
+	 * A CombatTargetSelectorStandard of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatTargetSelectorPreferred :
+		public CombatTargetSelectorStandard  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatTargetSelectorPreferred };
+		static constexpr auto VTABLE{ VTABLE::CombatTargetSelectorPreferred };
+
+		// members
+		std::uint8_t unk30[0x8];  // 30
+	};
+	static_assert(sizeof(CombatTargetSelectorPreferred) == 0x38);
+
+	/**
+	 * A CombatTargetSelector of the engine's. It adds no fields to CombatTargetSelector.
+	 */
+	class __declspec(novtable) CombatTargetSelectorFixed :
+		public CombatTargetSelector  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatTargetSelectorFixed };
+		static constexpr auto VTABLE{ VTABLE::CombatTargetSelectorFixed };
+	};
+	static_assert(sizeof(CombatTargetSelectorFixed) == 0x28);
+
+	/**
+	 * A CombatTargetSelector of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatTargetSelectorRandom :
+		public CombatTargetSelector  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatTargetSelectorRandom };
+		static constexpr auto VTABLE{ VTABLE::CombatTargetSelectorRandom };
+
+		// members
+		std::uint8_t unk28[0x10];  // 28
+	};
+	static_assert(sizeof(CombatTargetSelectorRandom) == 0x38);
+
+	/**
+	 * A CombatObjectT of the engine's. It adds no fields to CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>.
+	 */
+	class __declspec(novtable) CombatSharedObject :
+		public CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatSharedObject };
+		static constexpr auto VTABLE{ VTABLE::CombatSharedObject };
+	};
+	static_assert(sizeof(CombatSharedObject) == 0x10);
+
+	/**
+	 * A CombatSharedObject of the engine's. It adds no fields to CombatSharedObject.
+	 */
+	class __declspec(novtable) CombatMovementRequest :
+		public CombatSharedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMovementRequest };
+		static constexpr auto VTABLE{ VTABLE::CombatMovementRequest };
+
+		// add
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+	};
+	static_assert(sizeof(CombatMovementRequest) == 0x10);
+
+	/**
+	 * A CombatMovementRequest of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatMovementRequestFollowActor :
+		public CombatMovementRequest  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMovementRequestFollowActor };
+		static constexpr auto VTABLE{ VTABLE::CombatMovementRequestFollowActor };
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(CombatMovementRequestFollowActor) == 0x30);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatViewController :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatViewController };
+		static constexpr auto VTABLE{ VTABLE::CombatViewController };
+
+		// add
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(CombatViewController) == 0x30);
+
+	/**
+	 * A CombatViewController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatViewControllerGlance :
+		public CombatViewController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatViewControllerGlance };
+		static constexpr auto VTABLE{ VTABLE::CombatViewControllerGlance };
+
+		// members
+		std::uint8_t unk30[0x10];  // 30
+	};
+	static_assert(sizeof(CombatViewControllerGlance) == 0x40);
+
+	/**
+	 * A CombatViewController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatViewControllerPath :
+		public CombatViewController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatViewControllerPath };
+		static constexpr auto VTABLE{ VTABLE::CombatViewControllerPath };
+
+		// members
+		std::uint8_t unk30[0x8];  // 30
+	};
+	static_assert(sizeof(CombatViewControllerPath) == 0x38);
+
+	/**
+	 * A CombatViewController of the engine's. It adds no fields to CombatViewController.
+	 */
+	class __declspec(novtable) CombatViewControllerStandard :
+		public CombatViewController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatViewControllerStandard };
+		static constexpr auto VTABLE{ VTABLE::CombatViewControllerStandard };
+	};
+	static_assert(sizeof(CombatViewControllerStandard) == 0x30);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatAcquireSearchDebugData :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatAcquireSearchDebugData };
+		static constexpr auto VTABLE{ VTABLE::CombatAcquireSearchDebugData };
+
+		// members
+		std::uint8_t unk10[0x38];  // 10
+	};
+	static_assert(sizeof(CombatAcquireSearchDebugData) == 0x48);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatChargingSearchData :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatChargingSearchData };
+		static constexpr auto VTABLE{ VTABLE::CombatChargingSearchData };
+
+		// members
+		std::uint8_t unk10[0x50];  // 10
+	};
+	static_assert(sizeof(CombatChargingSearchData) == 0x60);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatCluster :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatCluster };
+		static constexpr auto VTABLE{ VTABLE::CombatCluster };
+
+		// members
+		std::uint8_t unk10[0x90];  // 10
+	};
+	static_assert(sizeof(CombatCluster) == 0xA0);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatCoverSearch :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatCoverSearch };
+		static constexpr auto VTABLE{ VTABLE::CombatCoverSearch };
+
+		// members
+		std::uint8_t unk10[0x168];  // 10
+	};
+	static_assert(sizeof(CombatCoverSearch) == 0x178);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatCoverSearchDebugData :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatCoverSearchDebugData };
+		static constexpr auto VTABLE{ VTABLE::CombatCoverSearchDebugData };
+
+		// members
+		std::uint8_t unk10[0x48];  // 10
+	};
+	static_assert(sizeof(CombatCoverSearchDebugData) == 0x58);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatCoverSearchResult :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatCoverSearchResult };
+		static constexpr auto VTABLE{ VTABLE::CombatCoverSearchResult };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(CombatCoverSearchResult) == 0x20);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatCoveredPathDebugData :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatCoveredPathDebugData };
+		static constexpr auto VTABLE{ VTABLE::CombatCoveredPathDebugData };
+
+		// members
+		std::uint8_t unk10[0x28];  // 10
+	};
+	static_assert(sizeof(CombatCoveredPathDebugData) == 0x38);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatFlankingSearchData :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatFlankingSearchData };
+		static constexpr auto VTABLE{ VTABLE::CombatFlankingSearchData };
+
+		// members
+		std::uint8_t unk10[0x50];  // 10
+	};
+	static_assert(sizeof(CombatFlankingSearchData) == 0x60);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatMeleeDebugData :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMeleeDebugData };
+		static constexpr auto VTABLE{ VTABLE::CombatMeleeDebugData };
+
+		// members
+		std::uint8_t unk10[0x40];  // 10
+	};
+	static_assert(sizeof(CombatMeleeDebugData) == 0x50);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatPathingDebugData :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathingDebugData };
+		static constexpr auto VTABLE{ VTABLE::CombatPathingDebugData };
+
+		// members
+		std::uint8_t unk10[0x30];  // 10
+	};
+	static_assert(sizeof(CombatPathingDebugData) == 0x40);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatPathingTweener :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathingTweener };
+		static constexpr auto VTABLE{ VTABLE::CombatPathingTweener };
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(CombatPathingTweener) == 0x30);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatPositionTracker :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPositionTracker };
+		static constexpr auto VTABLE{ VTABLE::CombatPositionTracker };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(CombatPositionTracker) == 0x18);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatProjectileDebugData :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatProjectileDebugData };
+		static constexpr auto VTABLE{ VTABLE::CombatProjectileDebugData };
+
+		// members
+		std::uint8_t unk10[0xE8];  // 10
+	};
+	static_assert(sizeof(CombatProjectileDebugData) == 0xF8);
+
+	/**
+	 * A CombatSharedObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatSuppressiveFireBehavior :
+		public CombatSharedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatSuppressiveFireBehavior };
+		static constexpr auto VTABLE{ VTABLE::CombatSuppressiveFireBehavior };
+
+		// members
+		std::uint8_t unk10[0x28];  // 10
+	};
+	static_assert(sizeof(CombatSuppressiveFireBehavior) == 0x38);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatTargetLocation :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatTargetLocation };
+		static constexpr auto VTABLE{ VTABLE::CombatTargetLocation };
+
+		// members
+		std::uint8_t unk10[0x28];  // 10
+	};
+	static_assert(sizeof(CombatTargetLocation) == 0x38);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatTargetLocationSearch :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatTargetLocationSearch };
+		static constexpr auto VTABLE{ VTABLE::CombatTargetLocationSearch };
+
+		// members
+		std::uint8_t unk10[0x68];  // 10
+	};
+	static_assert(sizeof(CombatTargetLocationSearch) == 0x78);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatTargetLocationSearchResult :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatTargetLocationSearchResult };
+		static constexpr auto VTABLE{ VTABLE::CombatTargetLocationSearchResult };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(CombatTargetLocationSearchResult) == 0x20);
+}

@@ -17,4 +17,52 @@ namespace RE
 		virtual void Unk_02();    // 02
 	};
 	static_assert(sizeof(IPathBuilder) == 0x8);
+
+	/**
+	 * A IPathBuilder of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatPathBuilder :
+		public IPathBuilder  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathBuilder };
+		static constexpr auto VTABLE{ VTABLE::CombatPathBuilder };
+
+		// add
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05 - CombatPathBuilder::FinishPath
+		virtual void Unk_06();  // 06
+
+		// members
+		std::uint8_t unk08[0x78];  // 08
+	};
+	static_assert(sizeof(CombatPathBuilder) == 0x80);
+
+	/**
+	 * A CombatPathBuilder of the engine's. It adds no fields to CombatPathBuilder.
+	 */
+	class __declspec(novtable) CombatPathBuilderCovered :
+		public CombatPathBuilder  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathBuilderCovered };
+		static constexpr auto VTABLE{ VTABLE::CombatPathBuilderCovered };
+	};
+	static_assert(sizeof(CombatPathBuilderCovered) == 0x80);
+
+	/**
+	 * A CombatPathBuilder of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatPathBuilderOpen :
+		public CombatPathBuilder  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathBuilderOpen };
+		static constexpr auto VTABLE{ VTABLE::CombatPathBuilderOpen };
+
+		// members
+		std::uint8_t unk80[0x98];  // 80
+	};
+	static_assert(sizeof(CombatPathBuilderOpen) == 0x118);
 }

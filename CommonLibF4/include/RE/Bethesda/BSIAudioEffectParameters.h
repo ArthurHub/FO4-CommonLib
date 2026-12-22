@@ -22,4 +22,58 @@ namespace RE
 		virtual void Unk_07();                // 07
 	};
 	static_assert(sizeof(BSIAudioEffectParameters) == 0x8);
+
+	namespace BSAudioEffects
+	{
+		/**
+		 * A BSIAudioEffectParameters of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) BSDelayEffectParams :
+			public BSIAudioEffectParameters  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSAudioEffects__BSDelayEffectParams };
+			static constexpr auto VTABLE{ VTABLE::BSAudioEffects__BSDelayEffectParams };
+
+			// members
+			std::uint8_t unk08[0x10];  // 08
+		};
+		static_assert(sizeof(BSDelayEffectParams) == 0x18);
+	}
+
+	namespace BSAudioEffects
+	{
+		/**
+		 * A BSIAudioEffectParameters of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) BSOverdriveParams :
+			public BSIAudioEffectParameters  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSAudioEffects__BSOverdriveParams };
+			static constexpr auto VTABLE{ VTABLE::BSAudioEffects__BSOverdriveParams };
+
+			// members
+			std::uint8_t unk08[0x10];  // 08
+		};
+		static_assert(sizeof(BSOverdriveParams) == 0x18);
+	}
+
+	namespace BSAudioEffects
+	{
+		/**
+		 * A BSIAudioEffectParameters of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) BSStateVariableFilterParams :
+			public BSIAudioEffectParameters  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSAudioEffects__BSStateVariableFilterParams };
+			static constexpr auto VTABLE{ VTABLE::BSAudioEffects__BSStateVariableFilterParams };
+
+			// members
+			std::uint8_t unk08[0x10];  // 08
+		};
+		static_assert(sizeof(BSStateVariableFilterParams) == 0x18);
+	}
 }

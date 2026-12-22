@@ -1,0 +1,62 @@
+#pragma once
+
+namespace RE
+{
+	namespace VATSCamera
+	{
+		/**
+		 * A class of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) BaseState
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::VATSCamera__BaseState };
+			static constexpr auto VTABLE{ VTABLE::VATSCamera__BaseState };
+
+			// add
+			virtual ~BaseState();   // 00
+			virtual void Unk_01();  // 01
+			virtual void Unk_02();  // 02
+			virtual void Unk_03();  // 03
+
+			// members
+			std::uint8_t unk08[0x18];  // 08
+		};
+		static_assert(sizeof(BaseState) == 0x20);
+	}
+
+	namespace VATSCamera
+	{
+		/**
+		 * A VATSCamera::BaseState of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) LookAtCameraState :
+			public VATSCamera::BaseState  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::VATSCamera__LookAtCameraState };
+			static constexpr auto VTABLE{ VTABLE::VATSCamera__LookAtCameraState };
+
+			// members
+			std::uint8_t unk20[0x230];  // 20
+		};
+		static_assert(sizeof(LookAtCameraState) == 0x250);
+	}
+
+	namespace VATSCamera
+	{
+		/**
+		 * A class of the engine's.
+		 */
+		class __declspec(novtable) ModifierBase
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::VATSCamera__ModifierBase };
+			static constexpr auto VTABLE{ VTABLE::VATSCamera__ModifierBase };
+
+			// add
+			virtual void Unk_00();  // 00
+		};
+		static_assert(sizeof(ModifierBase) == 0x8);
+	}
+}

@@ -295,4 +295,40 @@ namespace RE
 		std::uint8_t unk18[0x8];  // 18
 	};
 	static_assert(sizeof(TESFormUIData) == 0x20);
+
+	namespace nsPlayBinkMenu
+	{
+		/**
+		 * A IUIMessageData of the engine's. Its fields are not mapped.
+		 */
+		struct __declspec(novtable) InitDataMessage :
+			public IUIMessageData  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsPlayBinkMenu__InitDataMessage };
+			static constexpr auto VTABLE{ VTABLE::nsPlayBinkMenu__InitDataMessage };
+
+			// members
+			std::uint8_t unk18[0x10];  // 18
+		};
+		static_assert(sizeof(InitDataMessage) == 0x28);
+	}
+
+	namespace nsWS_Caravan
+	{
+		/**
+		 * A IUIMessageData of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) MessageData :
+			public IUIMessageData  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsWS_Caravan__MessageData };
+			static constexpr auto VTABLE{ VTABLE::nsWS_Caravan__MessageData };
+
+			// members
+			std::uint8_t unk18[0x50];  // 18
+		};
+		static_assert(sizeof(MessageData) == 0x68);
+	}
 }

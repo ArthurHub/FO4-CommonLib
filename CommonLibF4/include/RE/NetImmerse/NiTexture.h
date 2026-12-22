@@ -19,6 +19,7 @@ namespace RE
 
 	struct BSTextureArray
 	{
+		class MasterTexture;
 		class StaticTexture;
 		class StaticTextureIndexed;
 		class Texture;
@@ -179,4 +180,34 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(BSTextureArray::StaticTextureIndexed) == 0x78);
+
+	/**
+	 * A NiTexture of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSTextureArray::Texture :
+		public NiTexture  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSTextureArray__Texture };
+		static constexpr auto VTABLE{ VTABLE::BSTextureArray__Texture };
+
+		// members
+		std::uint8_t unk48[0x18];  // 48
+	};
+	static_assert(sizeof(BSTextureArray::Texture) == 0x60);
+
+	/**
+	 * A BSTextureArray::Texture of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSTextureArray::MasterTexture :
+		public BSTextureArray::Texture  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSTextureArray__MasterTexture };
+		static constexpr auto VTABLE{ VTABLE::BSTextureArray__MasterTexture };
+
+		// members
+		std::uint8_t unk60[0x148];  // 60
+	};
+	static_assert(sizeof(BSTextureArray::MasterTexture) == 0x1A8);
 }

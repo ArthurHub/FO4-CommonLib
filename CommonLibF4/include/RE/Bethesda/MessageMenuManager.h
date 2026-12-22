@@ -232,4 +232,157 @@ namespace RE
 		};
 		static_assert(sizeof(RequestRepairCallback) == 0x20);
 	}
+
+	namespace TerminalMenuUtils
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) HolotapeSelectionCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::TerminalMenuUtils__HolotapeSelectionCallback };
+			static constexpr auto VTABLE{ VTABLE::TerminalMenuUtils__HolotapeSelectionCallback };
+
+			// members
+			std::uint8_t unk10[0x18];  // 10
+		};
+		static_assert(sizeof(HolotapeSelectionCallback) == 0x28);
+	}
+
+	namespace Workshop
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) RequestStoreCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::Workshop__RequestStoreCallback };
+			static constexpr auto VTABLE{ VTABLE::Workshop__RequestStoreCallback };
+
+			// members
+			std::uint8_t unk10[0x38];  // 10
+		};
+		static_assert(sizeof(RequestStoreCallback) == 0x48);
+	}
+
+	namespace nsBarterMenu
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) ConfirmInvestmentCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsBarterMenu__ConfirmInvestmentCallback };
+			static constexpr auto VTABLE{ VTABLE::nsBarterMenu__ConfirmInvestmentCallback };
+
+			// members
+			std::uint8_t unk10[0x10];  // 10
+		};
+		static_assert(sizeof(ConfirmInvestmentCallback) == 0x20);
+	}
+
+	namespace nsBarterMenu
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) HideMenuCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsBarterMenu__HideMenuCallback };
+			static constexpr auto VTABLE{ VTABLE::nsBarterMenu__HideMenuCallback };
+
+			// members
+			std::uint8_t unk10[0x8];  // 10
+		};
+		static_assert(sizeof(HideMenuCallback) == 0x18);
+	}
+
+	namespace nsContainerMenu
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) ConfirmTakeAllTheThingsCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsContainerMenu__ConfirmTakeAllTheThingsCallback };
+			static constexpr auto VTABLE{ VTABLE::nsContainerMenu__ConfirmTakeAllTheThingsCallback };
+
+			// members
+			std::uint8_t unk10[0x8];  // 10
+		};
+		static_assert(sizeof(ConfirmTakeAllTheThingsCallback) == 0x18);
+	}
+
+	namespace nsMainMenu
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. It adds no fields to IMessageBoxCallback.
+		 */
+		class __declspec(novtable) DeviceSelectCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsMainMenu__DeviceSelectCallback };
+			static constexpr auto VTABLE{ VTABLE::nsMainMenu__DeviceSelectCallback };
+		};
+		static_assert(sizeof(DeviceSelectCallback) == 0x10);
+	}
+
+	namespace nsMainMenu
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. It adds no fields to IMessageBoxCallback.
+		 */
+		class __declspec(novtable) NoDurangoUserSignedInCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsMainMenu__NoDurangoUserSignedInCallback };
+			static constexpr auto VTABLE{ VTABLE::nsMainMenu__NoDurangoUserSignedInCallback };
+		};
+		static_assert(sizeof(NoDurangoUserSignedInCallback) == 0x10);
+	}
+
+	namespace nsPauseMenu
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. It adds no fields to IMessageBoxCallback.
+		 */
+		class __declspec(novtable) UserDisengagedCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsPauseMenu__UserDisengagedCallback };
+			static constexpr auto VTABLE{ VTABLE::nsPauseMenu__UserDisengagedCallback };
+		};
+		static_assert(sizeof(UserDisengagedCallback) == 0x10);
+	}
+
+	namespace nsSPECIALMenu
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) ConfirmResetPointsCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsSPECIALMenu__ConfirmResetPointsCallback };
+			static constexpr auto VTABLE{ VTABLE::nsSPECIALMenu__ConfirmResetPointsCallback };
+
+			// members
+			std::uint8_t unk10[0x8];  // 10
+		};
+		static_assert(sizeof(ConfirmResetPointsCallback) == 0x18);
+	}
 }

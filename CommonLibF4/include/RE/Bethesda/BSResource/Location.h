@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSResource/BSResourceEnums.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/Bethesda/BSThread.h"
 
 namespace RE::BSResource
 {
@@ -48,4 +49,63 @@ namespace RE::BSResource
 		bool mounted;  // 08
 	};
 	static_assert(sizeof(Location) == 0x10);
+
+	/**
+	 * A BSResource::Location of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CacheDrive :
+		public BSResource::Location  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSResource__CacheDrive };
+		static constexpr auto VTABLE{ VTABLE::BSResource__CacheDrive };
+
+		class Impl;
+		class Task;
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(CacheDrive) == 0x30);
+
+	/**
+	 * A BSIntrusiveRefCounted of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CacheDrive::Task :
+		public BSIntrusiveRefCounted  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSResource__CacheDrive__Task };
+		static constexpr auto VTABLE{ VTABLE::BSResource__CacheDrive__Task };
+
+		// add
+		virtual ~Task();        // 00
+		virtual void Unk_01();  // 01 - BSResource::CacheDrive::Task::OnBeginInitial
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+
+		// members
+		std::uint8_t unk0C[0x34];  // 0C
+	};
+	static_assert(sizeof(CacheDrive::Task) == 0x40);
+
+	/**
+	 * A BSThread of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CacheDrive::Impl :
+		public BSThread,              // 00
+		public BSIntrusiveRefCounted  // 50
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSResource__CacheDrive__Impl };
+		static constexpr auto VTABLE{ VTABLE::BSResource__CacheDrive__Impl };
+
+		// members
+		std::uint8_t unk54[0x44];  // 54
+	};
+	static_assert(sizeof(CacheDrive::Impl) == 0x98);
 }

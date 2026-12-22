@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/Bethesda/BSThread.h"
 #include "RE/Bethesda/FormComponents.h"
 #include "RE/Bethesda/TESForms.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -1195,6 +1196,7 @@ namespace RE
 	class DynamicNavmesh
 	{
 	public:
+		class BuildThread;
 		static DynamicNavmesh* GetSingleton()
 		{
 			REL::Relocation<DynamicNavmesh**> singleton{ REL::RelocationID(908540, 2690147, 908540, 4797436) };
@@ -1208,4 +1210,19 @@ namespace RE
 			return func(this);
 		}
 	};
+
+	/**
+	 * A BSThread of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) DynamicNavmesh::BuildThread :
+		public BSThread  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DynamicNavmesh__BuildThread };
+		static constexpr auto VTABLE{ VTABLE::DynamicNavmesh__BuildThread };
+
+		// members
+		std::uint8_t unk50[0x68];  // 50
+	};
+	static_assert(sizeof(DynamicNavmesh::BuildThread) == 0xB8);
 }

@@ -1,0 +1,41 @@
+#pragma once
+
+#include "RE/NetImmerse/NiRefObject.h"
+
+namespace RE
+{
+	/**
+	 * A NiRefObject of the engine's. It adds no fields to NiRefObject.
+	 */
+	class __declspec(novtable) DetectionListener :
+		public NiRefObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DetectionListener };
+		static constexpr auto VTABLE{ VTABLE::DetectionListener };
+
+		// add
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+	};
+	static_assert(sizeof(DetectionListener) == 0x10);
+
+	/**
+	 * A DetectionListener of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatGroupDetectionListener :
+		public DetectionListener  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatGroupDetectionListener };
+		static constexpr auto VTABLE{ VTABLE::CombatGroupDetectionListener };
+
+		// add
+		virtual void Unk_05();  // 05
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(CombatGroupDetectionListener) == 0x18);
+}

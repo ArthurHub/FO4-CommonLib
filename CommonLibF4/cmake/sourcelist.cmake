@@ -20,6 +20,7 @@ set(SOURCES
 	include/RE/Bethesda/ActorMediator.h
 	include/RE/Bethesda/ActorUtils.h
 	include/RE/Bethesda/ActorValueInfo.h
+	include/RE/Bethesda/AnimationCallbacks.h
 	include/RE/Bethesda/AnimationFileManagerSingleton.h
 	include/RE/Bethesda/AnimationObject.h
 	include/RE/Bethesda/AnimationSpeedContour.h
@@ -191,6 +192,7 @@ set(SOURCES
 	include/RE/Bethesda/BSSkin.h
 	include/RE/Bethesda/BSSoundHandle.h
 	include/RE/Bethesda/BSSpring.h
+	include/RE/Bethesda/BSStaticTriShapeDB.h
 	include/RE/Bethesda/BSStorage.h
 	include/RE/Bethesda/BSStreamParser.h
 	include/RE/Bethesda/BSStringPool.h
@@ -232,10 +234,16 @@ set(SOURCES
 	include/RE/Bethesda/CellHfCollision.h
 	include/RE/Bethesda/CollisionLayers.h
 	include/RE/Bethesda/CombatBehavior.h
+	include/RE/Bethesda/CombatBehaviorResource.h
+	include/RE/Bethesda/CombatBehaviorTreeNode.h
+	include/RE/Bethesda/CombatBlackboardMemberBase.h
 	include/RE/Bethesda/CombatFormulas.h
+	include/RE/Bethesda/CombatObject.h
+	include/RE/Bethesda/CombatQueuedEvent.h
 	include/RE/Bethesda/Console.h
 	include/RE/Bethesda/ControlMap.h
 	include/RE/Bethesda/Detection.h
+	include/RE/Bethesda/DetectionListener.h
 	include/RE/Bethesda/Events.h
 	include/RE/Bethesda/FavoritesManager.h
 	include/RE/Bethesda/FlatHookSites.h
@@ -252,6 +260,7 @@ set(SOURCES
 	include/RE/Bethesda/HighProcessData.h
 	include/RE/Bethesda/HookSites.h
 	include/RE/Bethesda/IAIWorldLocationHandle.h
+	include/RE/Bethesda/IAnimationEventDataForEachFunctor.h
 	include/RE/Bethesda/IDebugText.h
 	include/RE/Bethesda/IExplosionFactory.h
 	include/RE/Bethesda/IFadeDoneCallback.h
@@ -276,6 +285,7 @@ set(SOURCES
 	include/RE/Bethesda/Interface3D.h
 	include/RE/Bethesda/InventoryUserUIUtils.h
 	include/RE/Bethesda/ItemCrafted.h
+	include/RE/Bethesda/LOSEventData.h
 	include/RE/Bethesda/LipSynchAnim.h
 	include/RE/Bethesda/MagicCaster.h
 	include/RE/Bethesda/MagicItemTraversalFunctor.h
@@ -354,6 +364,8 @@ set(SOURCES
 	include/RE/Bethesda/UserEvents.h
 	include/RE/Bethesda/Utilities.h
 	include/RE/Bethesda/VATS.h
+	include/RE/Bethesda/VATSCamera.h
+	include/RE/Bethesda/VATSMenuPrivate.h
 	include/RE/Bethesda/VRHookSites.h
 	include/RE/Bethesda/VROpenVR.h
 	include/RE/Bethesda/VRRenderCamera.h
