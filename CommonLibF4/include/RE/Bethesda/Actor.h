@@ -949,9 +949,18 @@ namespace RE
 
 		bool ProcessGreet(Actor* a_actor, DIALOGUE_TYPE a_type, DIALOGUE_SUBTYPE a_subType, TESObjectREFR* a_target, BGSDialogueBranch* a_branch, bool a_forceSub, bool a_stop, bool a_que, bool a_sayCallback)
 		{
-			using func_t = decltype(&AIProcess::ProcessGreet);
+			using func_t = bool(AIProcess*, Actor*, DIALOGUE_TYPE, DIALOGUE_SUBTYPE, TESObjectREFR*, BGSDialogueBranch*, bool, bool, bool, bool);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1174935, 2231808) };
 			return func(this, a_actor, a_type, a_subType, a_target, a_branch, a_forceSub, a_stop, a_que, a_sayCallback);
+		}
+
+		// The topic overload: says a_info of a_topic. The dialogue-type one above is 1.10.163 ID 1174935.
+		// CHANGED: a second ProcessGreet, so `decltype(&AIProcess::ProcessGreet)` is ambiguous: name the overload's type.
+		bool ProcessGreet(Actor* a_actor, TESTopic* a_topic, TESTopicInfo* a_info, bool a_forceSub, bool a_stop, bool a_queue, bool a_sayCallback)
+		{
+			using func_t = bool(AIProcess*, Actor*, TESTopic*, TESTopicInfo*, bool, bool, bool, bool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1157296, 2231595) };  // VR: checked
+			return func(this, a_actor, a_topic, a_info, a_forceSub, a_stop, a_queue, a_sayCallback);
 		}
 
 		bool RequestLoadAnimationsForWeaponChange(Actor& a_actor)
@@ -1117,6 +1126,89 @@ namespace RE
 			using func_t = decltype(&AIProcess::Update3dModel);
 			static REL::Relocation<func_t> func{ REL::RelocationID(986782, 2231882) };  // VR: tested
 			return func(this, a_actor, a_queue);
+		}
+
+		void ClearDialogHeadTrackTarget(Actor* a_actor, bool a_resetTimer)
+		{
+			using func_t = decltype(&AIProcess::ClearDialogHeadTrackTarget);
+			static REL::Relocation<func_t> func{ REL::VariantID(65678, 2231957, 0xE998B0) };  // VR: tested
+			return func(this, a_actor, a_resetTimer);
+		}
+
+		void ClearDefaultHeadTrackTarget(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::ClearDefaultHeadTrackTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(172925, 2231953) };  // VR: tested
+			return func(this, a_actor);
+		}
+
+		// Clears the script head-track target (high process data); nothing without high process data.
+		void ClearScriptHeadTrackTarget(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::ClearScriptHeadTrackTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(691250, 2231955) };  // VR: tested
+			return func(this, a_actor);
+		}
+
+		void ClearTarget_MiddleHigh()
+		{
+			using func_t = decltype(&AIProcess::ClearTarget_MiddleHigh);
+			static REL::Relocation<func_t> func{ REL::RelocationID(477623, 2232298) };  // VR: checked
+			return func(this);
+		}
+
+		// The 3D update Update3dModel runs; a_flags as the engine passes them.
+		void DoUpdate3dModel(Actor* a_actor, std::uint16_t a_flags)
+		{
+			using func_t = decltype(&AIProcess::DoUpdate3dModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(114457, 2232144) };  // VR: checked
+			return func(this, a_actor, a_flags);
+		}
+
+		// High process data +0x575; false without high process data.
+		[[nodiscard]] bool GetCommandState() const
+		{
+			using func_t = decltype(&AIProcess::GetCommandState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1037243, 2231821) };  // VR: tested
+			return func(this);
+		}
+
+		// Middle-high process data +0x4B3; false without it.
+		[[nodiscard]] bool GetEating() const
+		{
+			using func_t = decltype(&AIProcess::GetEating);
+			static REL::Relocation<func_t> func{ REL::RelocationID(840255, 2232380) };  // VR: tested
+			return func(this);
+		}
+
+		// High process data +0x58E and +0x58F; both false without high process data.
+		void GetLastGraphMotionVariables(bool& a_first, bool& a_second) const
+		{
+			using func_t = decltype(&AIProcess::GetLastGraphMotionVariables);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1366462, 2232026) };  // VR: tested
+			return func(this, a_first, a_second);
+		}
+
+		void InitActorAnimPose(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::InitActorAnimPose);
+			static REL::Relocation<func_t> func{ REL::RelocationID(903402, 2231537) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		void PackageDone(Actor* a_actor, TESPackage* a_package)
+		{
+			using func_t = decltype(&AIProcess::PackageDone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(568686, 2231917) };  // VR: checked
+			return func(this, a_actor, a_package);
+		}
+
+		// Sets the running procedure: the run-once package's when there is one, else the current package's.
+		void SetProcedureIndexRunning(std::int32_t a_index)
+		{
+			using func_t = decltype(&AIProcess::SetProcedureIndexRunning);
+			static REL::Relocation<func_t> func{ REL::RelocationID(932449, 2231589) };  // VR: checked
+			return func(this, a_index);
 		}
 
 		// members
@@ -2539,6 +2631,397 @@ namespace RE
 			using func_t = decltype(&Actor::TrespassAlarm);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1109888, 2229834) };
 			return func(this, a_refr, a_owner, a_crime);
+		}
+
+		[[nodiscard]] bool CanKillMe(Actor* a_attacker)
+		{
+			using func_t = decltype(&Actor::CanKillMe);
+			static REL::Relocation<func_t> func{ REL::RelocationID(101434, 2229623) };  // VR: tested
+			return func(this, a_attacker);
+		}
+
+		[[nodiscard]] bool CanFly() const
+		{
+			using func_t = decltype(&Actor::CanFly);
+			static REL::Relocation<func_t> func{ REL::RelocationID(142647, 2229615) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool CanRun() const
+		{
+			using func_t = decltype(&Actor::CanRun);
+			static REL::Relocation<func_t> func{ REL::RelocationID(671915, 2229630) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool CanWarpOnPathFailure() const
+		{
+			using func_t = decltype(&Actor::CanWarpOnPathFailure);
+			static REL::Relocation<func_t> func{ REL::RelocationID(975724, 2229636) };  // VR: tested
+			return func(this);
+		}
+
+		// Recomputes the eye level GetEyeLevel returns.
+		void CalculateCachedEyeLevel()
+		{
+			using func_t = decltype(&Actor::CalculateCachedEyeLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(901370, 2230315) };  // VR: tested
+			return func(this);
+		}
+
+		// Recomputes the essential and protected flags GetEssential reads.
+		void CalculateEssentialProtected()
+		{
+			using func_t = decltype(&Actor::CalculateEssentialProtected);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1085880, 2229621) };  // VR: tested
+			return func(this);
+		}
+
+		// Clears the actor's path through its ActorMover.
+		void ClearPath()
+		{
+			using func_t = decltype(&Actor::ClearPath);
+			static REL::Relocation<func_t> func{ REL::RelocationID(927158, 2230263) };  // VR: tested
+			return func(this);
+		}
+
+		// True when the race has flag 0x80 (TESRace +0x1A0) set.
+		[[nodiscard]] bool DoesFly() const
+		{
+			using func_t = decltype(&Actor::DoesFly);
+			static REL::Relocation<func_t> func{ REL::RelocationID(609044, 2229607) };  // VR: tested
+			return func(this);
+		}
+
+		// Fades the actor in through its process; nothing without one.
+		void FadeIn()
+		{
+			using func_t = decltype(&Actor::FadeIn);
+			static REL::Relocation<func_t> func{ REL::RelocationID(511619, 2230006) };  // VR: tested
+			return func(this);
+		}
+
+		// True when the race has flag 0x40 and not 0x800 (TESRace +0x1A0).
+		[[nodiscard]] bool FightsInWater() const
+		{
+			using func_t = decltype(&Actor::FightsInWater);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1392947, 2229609) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] float GetAimHeading() const
+		{
+			using func_t = decltype(&Actor::GetAimHeading);
+			static REL::Relocation<func_t> func{ REL::RelocationID(768850, 2230376) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] float GetAimLooking() const
+		{
+			using func_t = decltype(&Actor::GetAimLooking);
+			static REL::Relocation<func_t> func{ REL::RelocationID(488827, 2230377) };  // VR: tested
+			return func(this);
+		}
+
+		// The pathing location the actor's ActorMover keeps.
+		void GetCachedPathingLocation(BSPathingLocation& a_location) const
+		{
+			using func_t = decltype(&Actor::GetCachedPathingLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(205818, 2230272) };  // VR: checked
+			return func(this, a_location);
+		}
+
+		// The actor that controls this one's movement, in a_actor: the actor itself when no other does (VR 0xE63A00).
+		bool GetControllingActor(NiPointer<Actor>& a_actor)
+		{
+			using func_t = decltype(&Actor::GetControllingActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1108337, 2231238) };  // VR: tested
+			return func(this, a_actor);
+		}
+
+		// The actor's ActorMover, or null.
+		[[nodiscard]] ActorMover* GetCurrentActorMover() const
+		{
+			using func_t = decltype(&Actor::GetCurrentActorMover);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1199471, 2230241) };  // VR: tested
+			return func(this);
+		}
+
+		// The pathing request of the actor's ActorMover, in a_request.
+		void GetCurrentPathingRequest(BSTSmartPointer<BSPathingRequest>& a_request) const
+		{
+			using func_t = decltype(&Actor::GetCurrentPathingRequest);
+			static REL::Relocation<func_t> func{ REL::RelocationID(823315, 2230254) };  // VR: tested
+			return func(this, a_request);
+		}
+
+		// The essential flag (Actor +0x43C bit 18); with a_orProtected, the protected flag (bit 19) where it isn't essential.
+		[[nodiscard]] bool GetEssential(bool a_orProtected) const
+		{
+			using func_t = decltype(&Actor::GetEssential);
+			static REL::Relocation<func_t> func{ REL::RelocationID(367326, 2229622) };  // VR: tested
+			return func(this, a_orProtected);
+		}
+
+		[[nodiscard]] float GetEyeLevel() const
+		{
+			using func_t = decltype(&Actor::GetEyeLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(174787, 2229895) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool GetHeadingFixed() const
+		{
+			using func_t = decltype(&Actor::GetHeadingFixed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(446602, 2229624) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool GetInjured() const
+		{
+			using func_t = decltype(&Actor::GetInjured);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1099763, 2229617) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] float GetLooking() const
+		{
+			using func_t = decltype(&Actor::GetLooking);
+			static REL::Relocation<func_t> func{ REL::RelocationID(637234, 2230028) };  // VR: tested
+			return func(this);
+		}
+
+		// The CarryWeight actor value, after the actor's perks' kGetMaxCarryWeight entry point.
+		[[nodiscard]] float GetMaxCarryWeight() const
+		{
+			using func_t = decltype(&Actor::GetMaxCarryWeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(362323, 2229868) };  // VR: tested
+			return func(this);
+		}
+
+		// The reach of GetUnarmedWeapon's weapon: its instance data's, else the form's.
+		[[nodiscard]] float GetReach() const
+		{
+			using func_t = decltype(&Actor::GetReach);
+			static REL::Relocation<func_t> func{ REL::RelocationID(399181, 2229898) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool GetRequiresIdleStop() const
+		{
+			using func_t = decltype(&Actor::GetRequiresIdleStop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(567828, 2229619) };  // VR: tested
+			return func(this);
+		}
+
+		// The unarmed weapon the actor fights with, as an instance.
+		[[nodiscard]] BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon() const
+		{
+			using func_t = decltype(&Actor::GetUnarmedWeapon);
+			static REL::Relocation<func_t> func{ REL::RelocationID(40229, 2231094) };  // VR: tested
+			return func(this);
+		}
+
+		// True when the race has flag 0x80 (TESRace +0x1A0) or bit 2 of its flags at +0x1D8.
+		[[nodiscard]] bool GoesOverWater() const
+		{
+			using func_t = decltype(&Actor::GoesOverWater);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1127046, 2229610) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool HasRequestedFlight() const
+		{
+			using func_t = decltype(&Actor::HasRequestedFlight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(185901, 2230221) };  // VR: tested
+			return func(this);
+		}
+
+		// Sets up the lighting properties of the geometry below a_root; nothing without a process.
+		void InitLightingPropertyPtr(NiAVObject* a_root)
+		{
+			using func_t = decltype(&Actor::InitLightingPropertyPtr);
+			static REL::Relocation<func_t> func{ REL::RelocationID(563153, 2229585) };  // VR: checked
+			return func(this, a_root);
+		}
+
+		[[nodiscard]] bool IsAllowedToSwim() const
+		{
+			using func_t = decltype(&Actor::IsAllowedToSwim);
+			static REL::Relocation<func_t> func{ REL::RelocationID(817007, 2229634) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsBlindFiring() const
+		{
+			using func_t = decltype(&Actor::IsBlindFiring);
+			static REL::Relocation<func_t> func{ REL::RelocationID(991074, 2231127) };  // VR: tested
+			return func(this);
+		}
+
+		// True when the race has flag 0x200 (TESRace +0x1A0).
+		[[nodiscard]] bool IsImmobile() const
+		{
+			using func_t = decltype(&Actor::IsImmobile);
+			static REL::Relocation<func_t> func{ REL::VariantID(298336, 2230150, 0xDF8290) };  // VR: tested
+			return func(this);
+		}
+
+		// True when the package the actor runs is of type 0x1C (dialogue).
+		[[nodiscard]] bool IsinDialogue() const
+		{
+			using func_t = decltype(&Actor::IsinDialogue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(873284, 2230165) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsFalling() const
+		{
+			using func_t = decltype(&Actor::IsFalling);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1560076, 2229641) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsOnMount() const
+		{
+			using func_t = decltype(&Actor::IsOnMount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1266917, 2198759) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsOnMovingObject(bool a_unk) const
+		{
+			using func_t = decltype(&Actor::IsOnMovingObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(229980, 2229643) };  // VR: tested
+			return func(this, a_unk);
+		}
+
+		// True when the actor's speed is at least a blend of its walk and run speeds (from its movement state).
+		[[nodiscard]] bool IsRunning() const
+		{
+			using func_t = decltype(&Actor::IsRunning);
+			static REL::Relocation<func_t> func{ REL::RelocationID(419247, 2229629) };  // VR: tested
+			return func(this);
+		}
+
+		// Asks the actor's ActorMover.
+		[[nodiscard]] bool IsStopping() const
+		{
+			using func_t = decltype(&Actor::IsStopping);
+			static REL::Relocation<func_t> func{ REL::RelocationID(285112, 2230277) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsWaiting() const
+		{
+			using func_t = decltype(&Actor::IsWaiting);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1494466, 2229638) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsOverEncumbered() const
+		{
+			using func_t = decltype(&Actor::IsOverEncumbered);
+			static REL::Relocation<func_t> func{ REL::RelocationID(973774, 2229869) };  // VR: tested
+			return func(this);
+		}
+
+		bool RecalcLeveledActor(std::uint32_t a_flags)
+		{
+			using func_t = decltype(&Actor::RecalcLeveledActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(107972, 2229724) };  // VR: checked
+			return func(this, a_flags);
+		}
+
+		void RemoveFarSkinObject()
+		{
+			using func_t = decltype(&Actor::RemoveFarSkinObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(974314, 2229681) };  // VR: checked
+			return func(this);
+		}
+
+		// Asks the actor's ActorMover to turn to face a_point (a world position). False when its heading is already within
+		// a_tolerance radians of it; FLT_MIN takes the race's. True, without a request, when the actor's state rules it out.
+		bool RequestRotate(NiPoint3 a_point, float a_tolerance)
+		{
+			using func_t = decltype(&Actor::RequestRotate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(291076, 2230256) };  // VR: checked
+			return func(this, a_point, a_tolerance);
+		}
+
+		void SetFaceToArchetypeExpression()
+		{
+			using func_t = decltype(&Actor::SetFaceToArchetypeExpression);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1444499, 2230435) };  // VR: checked
+			return func(this);
+		}
+
+		// Sets the pitch GetLooking returns.
+		void SetLooking(float a_pitch)
+		{
+			using func_t = decltype(&Actor::SetLooking);
+			static REL::Relocation<func_t> func{ REL::RelocationID(982341, 2230029) };  // VR: tested
+			return func(this, a_pitch);
+		}
+
+		[[nodiscard]] bool ShouldBeRagdolled() const
+		{
+			using func_t = decltype(&Actor::ShouldBeRagdolled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1101101, 2229912) };  // VR: tested
+			return func(this);
+		}
+
+		[[nodiscard]] bool ShouldQueueEquipObject(TESBoundObject* a_object) const
+		{
+			using func_t = decltype(&Actor::ShouldQueueEquipObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(385387, 2230109) };  // VR: tested
+			return func(this, a_object);
+		}
+
+		// a_behavior is an index of the engine's FALLOUT_BEHAVIORS.
+		[[nodiscard]] bool ShouldSkipFallOutBehavior(std::uint32_t a_behavior) const
+		{
+			using func_t = decltype(&Actor::ShouldSkipFallOutBehavior);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1000182, 2229644) };  // VR: tested
+			return func(this, a_behavior);
+		}
+
+		// a_flyState is the engine's FLY_STATE.
+		void StartFlight(std::uint32_t a_flyState)
+		{
+			using func_t = decltype(&Actor::StartFlight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(265212, 2230222) };  // VR: checked
+			return func(this, a_flyState);
+		}
+
+		// When the actor sneaks, performs the action of default object 0x30 on it (VR 0xE56040).
+		void StopSneaking()
+		{
+			using func_t = decltype(&Actor::StopSneaking);
+			static REL::Relocation<func_t> func{ REL::RelocationID(564788, 2229631) };  // VR: checked
+			return func(this);
+		}
+
+		void StopSprinting()
+		{
+			using func_t = decltype(&Actor::StopSprinting);
+			static REL::Relocation<func_t> func{ REL::RelocationID(298499, 2229632) };  // VR: checked
+			return func(this);
+		}
+
+		[[nodiscard]] bool UseScreenSpaceMovement() const
+		{
+			using func_t = decltype(&Actor::UseScreenSpaceMovement);
+			static REL::Relocation<func_t> func{ REL::RelocationID(161564, 2230295) };  // VR: checked
+			return func(this);
+		}
+
+		// True when bit 11 of the race's flags at +0x1D8 is set.
+		[[nodiscard]] bool UsesLargeActorPathing() const
+		{
+			using func_t = decltype(&Actor::UsesLargeActorPathing);
+			static REL::Relocation<func_t> func{ REL::RelocationID(156583, 2229612) };  // VR: tested
+			return func(this);
 		}
 
 		// members

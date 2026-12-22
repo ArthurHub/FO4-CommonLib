@@ -90,6 +90,13 @@ namespace RE
 			return func(this, a_animType);
 		}
 
+		void QueueUpdateDestructibleObject(TESObjectREFR* a_ref, float a_damage, ActorValueInfo* a_actorValue, bool a_unk)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueUpdateDestructibleObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1353443, 2229197) };  // VR: checked
+			return func(this, a_ref, a_damage, a_actorValue, a_unk);
+		}
+
 		void QueueUpdate3D(TESObjectREFR* a_ref, std::uint32_t a_flags)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueUpdate3D);

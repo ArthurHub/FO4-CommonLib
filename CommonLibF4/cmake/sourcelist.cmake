@@ -244,6 +244,7 @@ set(SOURCES
 	include/RE/Bethesda/Misc.h
 	include/RE/Bethesda/MiscStatManager.h
 	include/RE/Bethesda/Movement.h
+	include/RE/Bethesda/MovementController.h
 	include/RE/Bethesda/NavMesh.h
 	include/RE/Bethesda/NavMeshInfoMap.h
 	include/RE/Bethesda/PipboyCommand.h

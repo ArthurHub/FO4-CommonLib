@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/NetImmerse/NiPoint.h"
 
@@ -81,6 +82,133 @@ namespace RE
 #endif
 	};
 	static_assert(sizeof(IMovementState) == 0x8);
+
+	// The interface registry of a movement controller: its parts find each other's IMovementInterface by name.
+	class __declspec(novtable) IMovementControllerRegisterInterface
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementControllerRegisterInterface };
+		static constexpr auto VTABLE{ VTABLE::IMovementControllerRegisterInterface };
+
+		virtual ~IMovementControllerRegisterInterface() = default;  // 00
+
+		// add
+		virtual bool RegisterInterface(const BSFixedString& a_name, IMovementInterface& a_interface) = 0;  // 01
+		// The engine's two GetInterface slots do the same lookup; which of them is the const one isn't known. MSVC
+		// puts overloads in the vtable in reverse order, so these are slots 03 and 02.
+		virtual const IMovementInterface* GetInterface(const BSFixedString& a_name) const = 0;   // 03
+		virtual IMovementInterface*       GetInterface(const BSFixedString& a_name) = 0;         // 02
+		virtual void                      UnregisterInterface(const BSFixedString& a_name) = 0;  // 04
+	};
+	static_assert(sizeof(IMovementControllerRegisterInterface) == 0x8);
+
+	// Turns, moves and speeds an actor directly, without its path planner. Slot names are a lead (DearModdingUI's
+	// CommonLibF4); the arguments are proven by MovementControllerNPC's implementations on VR.
+	class __declspec(novtable) IMovementDirectControl :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementDirectControl };
+		static constexpr auto VTABLE{ VTABLE::IMovementDirectControl };
+
+		// add
+		virtual void SetDirectControl() = 0;                                                  // 01
+		virtual void SetMovementDirection(const NiPoint3& a_direction) = 0;                   // 02
+		virtual void SetMovementSpeed(float a_speed) = 0;                                     // 03
+		virtual void SetMovementRotationSpeed(const NiPoint3& a_rotationSpeed) = 0;           // 04
+		virtual void RampToMovementDirection(const NiPoint3& a_direction, float a_time) = 0;  // 05
+		virtual void RampToMovementSpeed(float a_speed, float a_time) = 0;                    // 06
+		virtual void RampToRotationSpeed(const NiPoint3& a_rotationSpeed, float a_time) = 0;  // 07
+		virtual void ClearDirectControl() = 0;                                                // 08
+	};
+	static_assert(sizeof(IMovementDirectControl) == 0x8);
+
+	// Gives the path planner a direction, speed and angle to aim for. Slot names as IMovementDirectControl's.
+	class __declspec(novtable) IMovementPlannerDirectControl :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementPlannerDirectControl };
+		static constexpr auto VTABLE{ VTABLE::IMovementPlannerDirectControl };
+
+		// add
+		virtual void SetPlannerDirectControl() = 0;                        // 01
+		virtual void SetTargetDirection(const NiPoint3& a_direction) = 0;  // 02
+		virtual void SetTargetSpeed(float a_speed) = 0;                    // 03
+		virtual void SetTargetAngle(const NiPoint3& a_angle) = 0;          // 04
+		virtual void ClearPlannerDirectControl() = 0;                      // 05
+	};
+	static_assert(sizeof(IMovementPlannerDirectControl) == 0x8);
+
+	// The interfaces below are bases of MovementControllerNPC. Their slots have no names and their arguments aren't
+	// known: they are declared so the class has its layout, not to be called.
+	class __declspec(novtable) IMovementMessageInterface :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementMessageInterface };
+		static constexpr auto VTABLE{ VTABLE::IMovementMessageInterface };
+
+		// add
+		virtual void Unk_01() = 0;  // 01
+		virtual void Unk_02() = 0;  // 02
+		virtual void Unk_03() = 0;  // 03
+	};
+	static_assert(sizeof(IMovementMessageInterface) == 0x8);
+
+	class __declspec(novtable) IMovementMotionDrivenControl :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementMotionDrivenControl };
+		static constexpr auto VTABLE{ VTABLE::IMovementMotionDrivenControl };
+
+		// add
+		virtual void Unk_01() = 0;  // 01
+		virtual void Unk_02() = 0;  // 02
+		virtual void Unk_03() = 0;  // 03
+		virtual void Unk_04() = 0;  // 04
+		virtual void Unk_05() = 0;  // 05
+		virtual void Unk_06() = 0;  // 06
+		virtual void Unk_07() = 0;  // 07
+		virtual void Unk_08() = 0;  // 08
+		virtual void Unk_09() = 0;  // 09
+	};
+	static_assert(sizeof(IMovementMotionDrivenControl) == 0x8);
+
+	class __declspec(novtable) IMovementSelectIdle :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementSelectIdle };
+		static constexpr auto VTABLE{ VTABLE::IMovementSelectIdle };
+
+		// add
+		virtual void Unk_01() = 0;  // 01
+		virtual void Unk_02() = 0;  // 02
+		virtual void Unk_03() = 0;  // 03
+		virtual void Unk_04() = 0;  // 04
+		virtual void Unk_05() = 0;  // 05
+		virtual void Unk_06() = 0;  // 06
+		virtual void Unk_07() = 0;  // 07
+		virtual void Unk_08() = 0;  // 08
+	};
+	static_assert(sizeof(IMovementSelectIdle) == 0x8);
+
+	class __declspec(novtable) IMovementQueryAnimDeltas :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryAnimDeltas };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryAnimDeltas };
+
+		// add
+		virtual void Unk_01() = 0;  // 01
+		virtual void Unk_02() = 0;  // 02
+		virtual void Unk_03() = 0;  // 03
+		virtual void Unk_04() = 0;  // 04
+	};
+	static_assert(sizeof(IMovementQueryAnimDeltas) == 0x8);
 
 	struct MovementData
 	{

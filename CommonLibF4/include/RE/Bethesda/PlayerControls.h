@@ -470,6 +470,13 @@ namespace RE
 			return *singleton;
 		}
 
+		[[nodiscard]] static bool QAllowChangePOV()
+		{
+			using func_t = decltype(&PlayerControls::QAllowChangePOV);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1498649, 2234790) };  // VR: tested
+			return func();
+		}
+
 		bool CanPerformAction(DEFAULT_OBJECT a_action)
 		{
 			using func_t = decltype(&PlayerControls::CanPerformAction);

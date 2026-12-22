@@ -355,6 +355,65 @@ namespace RE
 			return -1;
 		}
 
+		// The first-person FOV setting while the first-person state is current, else the world FOV setting.
+		[[nodiscard]] float GetDefaultFOV() const
+		{
+			using func_t = decltype(&PlayerCamera::GetDefaultFOV);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1287375, 2248397) };  // VR: tested
+			return func(this);
+		}
+
+		void RestoreReferenceCollisionGroup(TESObjectREFR& a_ref, std::uint32_t a_group)
+		{
+			using func_t = decltype(&PlayerCamera::RestoreReferenceCollisionGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(946472, 2248416) };  // VR: checked
+			return func(this, a_ref, a_group);
+		}
+
+		void SetCameraOverride(bool a_override)
+		{
+			using func_t = decltype(&PlayerCamera::SetCameraOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1418633, 2248407) };  // VR: checked
+			return func(this, a_override);
+		}
+
+		// Sets cameraTarget to a_actor's handle; null changes nothing.
+		void SetCameraTarget(Actor* a_actor)
+		{
+			using func_t = decltype(&PlayerCamera::SetCameraTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(569026, 2248403) };  // VR: tested
+			return func(this, a_actor);
+		}
+
+		// Sets fovAdjustTarget; with a_seconds above 0 the rate fovAdjustPerSec that reaches it then, else fovAdjustCurrent at once.
+		void SetFOVAdjust(float a_target, float a_seconds)
+		{
+			using func_t = decltype(&PlayerCamera::SetFOVAdjust);
+			static REL::Relocation<func_t> func{ REL::VariantID(1100956, 2248401, 0x12CEA80) };  // VR: tested
+			return func(this, a_target, a_seconds);
+		}
+
+		std::uint32_t SetReferenceCollisionGroupToCamera(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&PlayerCamera::SetReferenceCollisionGroupToCamera);
+			static REL::Relocation<func_t> func{ REL::RelocationID(601180, 2248415) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		void StopAutoVanityMode()
+		{
+			using func_t = decltype(&PlayerCamera::StopAutoVanityMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(760254, 2248418) };  // VR: tested
+			return func(this);
+		}
+
+		void UpdateTargetLooking()
+		{
+			using func_t = decltype(&PlayerCamera::UpdateTargetLooking);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1087085, 2248405) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		ActorHandle                                                          cameraTarget;                        // 064
 		BSTSmallArray<BSTSmartPointer<TESCameraState>, CameraStates::kTotal> tempReturnStates;                    // 068

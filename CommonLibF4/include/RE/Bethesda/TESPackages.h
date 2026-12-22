@@ -91,6 +91,14 @@ namespace RE
 	class PackageSchedule
 	{
 	public:
+		// psData.hour plus psData.min times a constant (1/60).
+		[[nodiscard]] float GetPackageStartTime() const
+		{
+			using func_t = decltype(&PackageSchedule::GetPackageStartTime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(969687, 2211945) };  // VR: tested
+			return func(this);
+		}
+
 		// members
 		PACK_SCHED_DATA psData;  // 0
 	};

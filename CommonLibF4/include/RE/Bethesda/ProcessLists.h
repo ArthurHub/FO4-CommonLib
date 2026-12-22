@@ -54,6 +54,13 @@ namespace RE
 			return func(this, a_actor, a_keepAlarm);
 		}
 
+		void UpdateFollowersPackages()
+		{
+			using func_t = decltype(&ProcessLists::UpdateFollowersPackages);
+			static REL::Relocation<func_t> func{ REL::VariantID(1042604, 2234058, 0xF87800) };  // VR: tested
+			return func(this);
+		}
+
 		bool GetClosestActorWithinRangeOfPoint(const NiPoint3& a_point, float a_radius, NiPointer<Actor>& a_outActor)
 		{
 			using func_t = decltype(&ProcessLists::GetClosestActorWithinRangeOfPoint);
@@ -168,4 +175,12 @@ namespace RE
 		bool                                    updateActorsInPlayerCell;       // 217
 	};
 	static_assert(sizeof(ProcessLists) == 0x218);
+
+	// The switch the console's ToggleCombatAI (tcai) flips: true while combat AI runs (the command prints "All Combat
+	// AI processing is On" for true). A global, not part of ProcessLists; runDetection is ToggleDetection's.
+	[[nodiscard]] inline bool& GetCombatAIEnabled()
+	{
+		static REL::Relocation<bool*> flag{ REL::RelocationID(1052575, 2663489) };  // VR: checked
+		return *flag;
+	}
 }

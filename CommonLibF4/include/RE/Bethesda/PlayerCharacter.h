@@ -488,6 +488,36 @@ namespace RE
 			return singleton->get();
 		}
 
+		[[nodiscard]] bool IsActorFollowingPlayer(Actor* a_actor)
+		{
+			using func_t = decltype(&PlayerCharacter::IsActorFollowingPlayer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1428088, 2232973) };  // VR: tested
+			return func(this, a_actor);
+		}
+
+		void PlayHoloTapeSound(bool a_play)
+		{
+			using func_t = decltype(&PlayerCharacter::PlayHoloTapeSound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1539797, 2233210) };  // VR: checked
+			return func(this, a_play);
+		}
+
+		// The scene of currHolotape when it is a scene holotape (BGSNote::kScene), else null.
+		[[nodiscard]] BGSScene* QHoloTapeScene() const
+		{
+			using func_t = decltype(&PlayerCharacter::QHoloTapeScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1235574, 2233205) };  // VR: tested
+			return func(this);
+		}
+
+		// Fallout 4 VR's is a stub that returns false.
+		bool TryDialogueCamera(bool a_unk1, bool a_unk2)
+		{
+			using func_t = decltype(&PlayerCharacter::TryDialogueCamera);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1169982, 2232980) };  // VR: tested
+			return func(this, a_unk1, a_unk2);
+		}
+
 		[[nodiscard]] static ActorHandle GetPlayerHandle()
 		{
 			static REL::Relocation<ActorHandle*> singleton{ REL::RelocationID(522947, 2698072) };
