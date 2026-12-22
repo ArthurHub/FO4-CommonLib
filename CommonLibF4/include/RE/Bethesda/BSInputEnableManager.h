@@ -169,8 +169,9 @@ namespace RE
 		/**
 		 * Sets or clears a_otherEventFlags' bits in forceEnableInputUserEventsFlags (0x120), the forced user events, on every
 		 * runtime. VR keeps flat's offsets here: its own ForceOtherEventEnabled (VR 0x1BACF20) writes 0x124, which
-		 * OtherEventEnabled reads, as ForceOtherEventEnabled does.
+		 * OtherEventEnabled reads, as ForceOtherEventEnabled does. Deprecated: it forces user events, not other events.
 		 */
+		[[deprecated("Use ForceOtherEventEnabled: VR keeps flat's layout here, and this forces user events (0x120), not other events (0x124)")]] void ForceOtherEventEnabledVR(OEFlag a_otherEventFlags, bool a_enable)
 		{
 			BSAutoLock locker(cacheLock);
 			if (a_enable) {
