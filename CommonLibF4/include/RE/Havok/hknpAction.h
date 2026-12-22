@@ -1,0 +1,73 @@
+#pragma once
+
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hknpBodyId.h"
+
+namespace RE
+{
+	class hknpWorld;
+
+	/**
+	 * Something hknpActionManager runs on its bodies every physics step.
+	 */
+	class __declspec(novtable) hknpAction :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpAction };
+		static constexpr auto VTABLE{ VTABLE::hknpAction };
+
+		// add
+		virtual void         GetBodies(const hknpBodyId*& a_bodies, std::int32_t& a_numBodies) const = 0;  // 04
+		virtual void         Unk_05(std::uint32_t);                                                        // 05 - does nothing here
+		virtual std::int32_t ApplyAction(hknpWorld* a_world, float a_deltaTime) = 0;                       // 06
+		virtual void         Unk_07();                                                                     // 07 - does nothing here
+		virtual void         Unk_08();                                                                     // 08 - does nothing here
+		virtual void         Unk_09();                                                                     // 09 - does nothing here
+
+		// members
+		std::uint64_t unk10;  // 10 - 0 from the constructor
+	};
+	static_assert(sizeof(hknpAction) == 0x18);
+
+	/**
+	 * An action on a list of bodies.
+	 */
+	class __declspec(novtable) hknpArrayAction :
+		public hknpAction  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpArrayAction };
+		static constexpr auto VTABLE{ VTABLE::hknpArrayAction };
+
+		// override (hknpAction)
+		void GetBodies(const hknpBodyId*& a_bodies, std::int32_t& a_numBodies) const override;  // 04 - bodies' data and size
+		void Unk_05(std::uint32_t a_bodyId) override;                                           // 05 - marks that body's entries invalid
+
+		// members
+		hkArray<hknpBodyId> bodies;  // 18
+	};
+	static_assert(sizeof(hknpArrayAction) == 0x28);
+
+	/**
+	 * Eases constrained bodies apart; the game's hknpSafeEaseConstraintsAction (0x58) derives from it.
+	 */
+	class __declspec(novtable) hknpEaseConstraintsAction :
+		public hknpArrayAction  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpEaseConstraintsAction };
+		static constexpr auto VTABLE{ VTABLE::hknpEaseConstraintsAction };
+
+		// override (hknpAction)
+		std::int32_t ApplyAction(hknpWorld* a_world, float a_deltaTime) override;  // 06 - 1 when fewer than two bodies are left, else 0
+
+		// members
+		float                  unk28;  // 28 - -1.0 from the constructor
+		std::uint32_t          unk2C;  // 2C
+		hkArray<std::uint32_t> unk30;  // 30 - sized to the constructor's count; element type unproven
+		hkArray<std::uint32_t> unk40;  // 40 - element type unproven
+	};
+	static_assert(sizeof(hknpEaseConstraintsAction) == 0x50);
+}

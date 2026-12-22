@@ -19,6 +19,7 @@ set(SOURCES
 	include/RE/Bethesda/ActorMediator.h
 	include/RE/Bethesda/ActorUtils.h
 	include/RE/Bethesda/ActorValueInfo.h
+	include/RE/Bethesda/AnimationFileManagerSingleton.h
 	include/RE/Bethesda/Archive2.h
 	include/RE/Bethesda/Atomic.h
 	include/RE/Bethesda/BGSBaseAliases.h
@@ -342,6 +343,7 @@ set(SOURCES
 	include/RE/Havok/hkIArchive.h
 	include/RE/Havok/hkLifoAllocator.h
 	include/RE/Havok/hkLoader.h
+	include/RE/Havok/hkLocalFrame.h
 	include/RE/Havok/hkMap.h
 	include/RE/Havok/hkMatrix3.h
 	include/RE/Havok/hkMemoryAllocator.h
@@ -349,6 +351,7 @@ set(SOURCES
 	include/RE/Havok/hkMemorySystem.h
 	include/RE/Havok/hkMonitorStream.h
 	include/RE/Havok/hkOArchive.h
+	include/RE/Havok/hkOstream.h
 	include/RE/Havok/hkProcess.h
 	include/RE/Havok/hkRefPtr.h
 	include/RE/Havok/hkReferencedObject.h
@@ -360,6 +363,7 @@ set(SOURCES
 	include/RE/Havok/hkStreamWriter.h
 	include/RE/Havok/hkStridedVertices.h
 	include/RE/Havok/hkStringPtr.h
+	include/RE/Havok/hkTaskQueue.h
 	include/RE/Havok/hkVector4.h
 	include/RE/Havok/hkVisualDebugger.h
 	include/RE/Havok/hkVtableClassRegistry.h
@@ -373,9 +377,12 @@ set(SOURCES
 	include/RE/Havok/hkbTransitionEffect.h
 	include/RE/Havok/hkbnpPhysicsInterface.h
 	include/RE/Havok/hkcdVertex.h
+	include/RE/Havok/hkgpConvexHull.h
 	include/RE/Havok/hknpAabbQuery.h
+	include/RE/Havok/hknpAction.h
 	include/RE/Havok/hknpActionManager.h
 	include/RE/Havok/hknpAllHitsCollector.h
+	include/RE/Havok/hknpBSMaterialProperties.h
 	include/RE/Havok/hknpBSMouseSpringAction.h
 	include/RE/Havok/hknpBSWorld.h
 	include/RE/Havok/hknpBody.h
@@ -418,6 +425,7 @@ set(SOURCES
 	include/RE/Havok/hknpScaledConvexShape.h
 	include/RE/Havok/hknpShape.h
 	include/RE/Havok/hknpShapeInstance.h
+	include/RE/Havok/hknpShapeKeyMask.h
 	include/RE/Havok/hknpShapeManager.h
 	include/RE/Havok/hknpShapeSignals.h
 	include/RE/Havok/hknpSolverInfo.h
@@ -429,6 +437,7 @@ set(SOURCES
 	include/RE/Havok/hknpWorld.h
 	include/RE/Havok/hknpWorldCinfo.h
 	include/RE/Havok/hknpWorldSignals.h
+	include/RE/Havok/hkpConstraintMotor.h
 	include/RE/NetImmerse/NiAVObject.h
 	include/RE/NetImmerse/NiAccumulator.h
 	include/RE/NetImmerse/NiAlphaProperty.h
