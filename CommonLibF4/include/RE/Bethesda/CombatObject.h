@@ -10,6 +10,7 @@ namespace RE
 	class BGSSaveGameBuffer;
 	class CombatObjectSaveLoadManager;
 	class CombatObjectSharedSaveLoadManager;
+	class TESForm;
 
 	/**
 	 * The root of the engine's combat objects (paths, aim and path controllers, threats, inventory items, ...).
@@ -463,7 +464,8 @@ namespace RE
 	static_assert(sizeof(CombatProjectileAimController) == 0xD0);
 
 	/**
-	 * A CombatObject of the engine's. It adds no fields to CombatObject.
+	 * A CombatObject of the engine's: an area combat uses. Its own SaveGame and LoadGame write and read the fields
+	 * from 0x10 to 0x2D: a form, an AITimer, an int and two flags among them.
 	 */
 	class __declspec(novtable) CombatArea :
 		public CombatObject  // 00
@@ -483,8 +485,16 @@ namespace RE
 		virtual void Unk_0C();  // 0C
 		virtual void Unk_0D();  // 0D
 		virtual void Unk_0E();  // 0E
+
+		// members
+		std::uint64_t unk10;     // 10
+		TESForm*      unk18;     // 18 saved as a form ID
+		std::uint8_t  unk20[8];  // 20 an AITimer (start and target time)
+		std::uint32_t unk28;     // 28
+		bool          unk2C;     // 2C
+		bool          unk2D;     // 2D
 	};
-	static_assert(sizeof(CombatArea) == 0x10);
+	static_assert(sizeof(CombatArea) == 0x30);
 
 	/**
 	 * A CombatArea of the engine's. Its fields are not mapped.
@@ -497,7 +507,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatAreaShape };
 
 		// members
-		std::uint8_t unk10[0xC8];  // 10
+		std::uint8_t unk30[0xA8];  // 30
 	};
 	static_assert(sizeof(CombatAreaShape) == 0xD8);
 
@@ -777,7 +787,8 @@ namespace RE
 	static_assert(sizeof(CombatMagicCasterWard) == 0x28);
 
 	/**
-	 * A CombatObject of the engine's. It adds no fields to CombatObject.
+	 * A CombatObject of the engine's: what steers an actor along a combat path. Its own SaveGame and LoadGame write
+	 * and read one reference-counted object at 0x10 (LoadGame releases the one it replaces).
 	 */
 	class __declspec(novtable) CombatPathController :
 		public CombatObject  // 00
@@ -793,8 +804,11 @@ namespace RE
 		virtual void Unk_08();  // 08
 		virtual void Unk_09();  // 09
 		virtual void Unk_0A();  // 0A
+
+		// members
+		void* unk10;  // 10 reference-counted
 	};
-	static_assert(sizeof(CombatPathController) == 0x10);
+	static_assert(sizeof(CombatPathController) == 0x18);
 
 	/**
 	 * A CombatPathController of the engine's. Its fields are not mapped.
@@ -807,7 +821,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatApproachTargetPathController };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		std::uint8_t unk18[0x20];  // 18
 	};
 	static_assert(sizeof(CombatApproachTargetPathController) == 0x38);
 
@@ -822,7 +836,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatChangePositionPathController };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		std::uint8_t unk18[0x8];  // 18
 	};
 	static_assert(sizeof(CombatChangePositionPathController) == 0x20);
 
@@ -837,12 +851,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatEnterCoverPathController };
 
 		// members
-		std::uint8_t unk10[0x30];  // 10
+		std::uint8_t unk18[0x28];  // 18
 	};
 	static_assert(sizeof(CombatEnterCoverPathController) == 0x40);
 
 	/**
-	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 * A CombatPathController of the engine's. It adds no fields to CombatPathController.
 	 */
 	class __declspec(novtable) CombatFindCoverPathSpeedController :
 		public CombatPathController  // 00
@@ -850,9 +864,6 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::CombatFindCoverPathSpeedController };
 		static constexpr auto VTABLE{ VTABLE::CombatFindCoverPathSpeedController };
-
-		// members
-		std::uint8_t unk10[0x8];  // 10
 	};
 	static_assert(sizeof(CombatFindCoverPathSpeedController) == 0x18);
 
@@ -867,7 +878,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatFollowTargetPathController };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		std::uint8_t unk18[0x20];  // 18
 	};
 	static_assert(sizeof(CombatFollowTargetPathController) == 0x38);
 
@@ -882,7 +893,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMantlePathController };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		std::uint8_t unk18[0x20];  // 18
 	};
 	static_assert(sizeof(CombatMantlePathController) == 0x38);
 
@@ -897,7 +908,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatTunnelPathController };
 
 		// members
-		std::uint8_t unk10[0x38];  // 10
+		std::uint8_t unk18[0x30];  // 18
 	};
 	static_assert(sizeof(CombatTunnelPathController) == 0x48);
 
@@ -995,7 +1006,8 @@ namespace RE
 	static_assert(sizeof(CombatSharedObject) == 0x10);
 
 	/**
-	 * A CombatSharedObject of the engine's. It adds no fields to CombatSharedObject.
+	 * A CombatSharedObject of the engine's: a movement a combat actor asks for. Its own SaveGame and LoadGame write
+	 * and read its flags at 0x10 (a CombatFlagsT<int>).
 	 */
 	class __declspec(novtable) CombatMovementRequest :
 		public CombatSharedObject  // 00
@@ -1008,8 +1020,11 @@ namespace RE
 		virtual void Unk_05();  // 05
 		virtual void Unk_06();  // 06
 		virtual void Unk_07();  // 07
+
+		// members
+		std::uint32_t unk10;  // 10 flags
 	};
-	static_assert(sizeof(CombatMovementRequest) == 0x10);
+	static_assert(sizeof(CombatMovementRequest) == 0x18);
 
 	/**
 	 * A CombatMovementRequest of the engine's. Its fields are not mapped.
@@ -1022,7 +1037,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMovementRequestFollowActor };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		std::uint8_t unk18[0x18];  // 18
 	};
 	static_assert(sizeof(CombatMovementRequestFollowActor) == 0x30);
 
@@ -1354,7 +1369,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::DiveBombPathController };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		std::uint8_t unk18[0x8];  // 18
 	};
 	static_assert(sizeof(DiveBombPathController) == 0x20);
 }
