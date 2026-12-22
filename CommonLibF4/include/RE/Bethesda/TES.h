@@ -200,7 +200,7 @@ namespace RE
 		void PurgeBufferedCells()
 		{
 			using func_t = decltype(&TES::PurgeBufferedCells);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1075115, 2192036) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1075115, 2192036) };  // VR: tested
 			return func(this);
 		}
 

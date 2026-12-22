@@ -78,7 +78,7 @@ namespace RE
 		}
 
 		// The ID of the function that runs the queued tasks each frame: F4SE and devbench hook it (it is no call for mods).
-		static constexpr REL::RelocationID ProcessQueuesID{ 882638, 2229181 };  // VR: checked
+		static constexpr REL::RelocationID ProcessQueuesID{ 882638, 2229181 };  // VR: tested
 
 		/**
 		 * Queues a water ripple of a_size at a_position.

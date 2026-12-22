@@ -68,7 +68,7 @@ namespace RE
 	{
 	public:
 		static constexpr REL::VariantID LoadID{ 220073, 2227880, 0xD24DA0 };         // VR: tested
-		static constexpr REL::VariantID DestructorID{ 1038153, 2227937, 0xD2BC10 };  // VR: checked
+		static constexpr REL::VariantID DestructorID{ 1038153, 2227937, 0xD2BC10 };  // VR: tested
 
 		/**
 		 * The save's index for a_formID, added with the next free index when the map doesn't have it; a created ID

@@ -255,7 +255,7 @@ namespace RE
 		static constexpr REL::RelocationID GetThreadSafeFileForThreadID{ 1004882, 2192565 };  // VR: tested
 		static constexpr REL::RelocationID LoadTESInfoID{ 883999, 2192494 };                  // VR: tested
 		static constexpr REL::RelocationID ReadFormHeaderID{ 1583129, 2192562 };              // VR: tested
-		static constexpr REL::RelocationID RemoveFromOwnedIDMapID{ 722648, 2192574 };         // VR: checked
+		static constexpr REL::RelocationID RemoveFromOwnedIDMapID{ 722648, 2192574 };         // VR: tested
 		static constexpr REL::VariantID    SetCompileIndexID{ 861150, 2192513, 0x1371A0 };    // VR: tested
 		static constexpr REL::RelocationID SetDependenciesCheckedID{ 702680, 2192511 };       // VR: tested
 
