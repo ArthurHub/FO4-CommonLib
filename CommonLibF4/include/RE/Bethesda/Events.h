@@ -1089,6 +1089,17 @@ namespace RE
 			return func();
 		}
 
+		/**
+		 * Sends the event for a reference to every sink (TESObjectREFR_Events::SendObjectLoaded). The game sends one
+		 * itself only for a reference that tracks load events (form flag 0x400000, or in a quest alias).
+		 */
+		static void Send(TESFormID a_formID, bool a_loaded)
+		{
+			using func_t = decltype(&TESObjectLoadedEvent::Send);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1022934, 2201668) };  // VR: tested
+			return func(a_formID, a_loaded);
+		}
+
 		// members
 		TESFormID formID;  // 00
 		bool      loaded;  // 04
