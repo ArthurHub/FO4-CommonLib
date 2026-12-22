@@ -284,6 +284,17 @@ namespace RE
 	class TESQuest;
 	class TESWaterForm;
 
+	class BGSOutfit;
+	class BipedAnim;
+	class BSAnimationGraphManager;
+	class BSOcclusionShape;
+	class BSPortal;
+	class ExtraDismemberedLimbs;
+	class TESGlobal;
+	class TESImageSpace;
+	class TESLevItem;
+	class TESNPC;
+
 	struct INSTANCE_FILTER;
 	struct REFR_LOCK;
 
@@ -414,6 +425,18 @@ namespace RE
 			TESObjectREFR* ref;      // 08
 		};
 		static_assert(sizeof(LinkedRef) == 0x10);
+
+		/**
+		 * Sets a_keyword's link (null: the link without a keyword) to a_ref, adding an entry when there is none; a null a_ref
+		 * leaves the entry linking nothing. Unless a_transient or transientRefs is set, the entry keeps a_ref's form ID where
+		 * ref is (GetLinkedRef looks it up). ExtraDataList::SetLinkedRefData adds the extra and calls this.
+		 */
+		void SetLinkedRef(BGSKeyword* a_keyword, TESObjectREFR* a_ref, bool a_transient)
+		{
+			using func_t = decltype(&ExtraLinkedRef::SetLinkedRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(529173, 2191122) };  // VR: tested
+			return func(this, a_keyword, a_ref, a_transient);
+		}
 
 		// members
 		BSTSmallArray<LinkedRef, 1> linkedRefs;     // 18
@@ -986,6 +1009,16 @@ namespace RE
 			bool        removed;  // 08 - true when the reference lacks it
 		};
 		static_assert(sizeof(KeywordOverride) == 0x10);
+
+		/**
+		 * Whether the extra overrides a_keyword, under its lock; when it does, a_has says whether the reference has it.
+		 */
+		[[nodiscard]] bool GetOverride(BGSKeyword& a_keyword, bool& a_has)
+		{
+			using func_t = decltype(&ExtraKeywords::GetOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1254363, 2191399) };  // VR: tested
+			return func(this, a_keyword, a_has);
+		}
 
 		// members
 		// RENAMED, RETYPED: was BSTArray<BGSKeyword*> keywordArray_maybe; the engine keeps pairs, sorted by the keyword's form ID.
@@ -2819,6 +2852,1068 @@ namespace RE
 			using func_t = decltype(&ExtraDataList::SetWaterType);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1473148, 2190290) };  // VR: tested
 			return func(this, a_water);
+		}
+
+		/**
+		 * Adds a_parent to ExtraActivateRef's activate parents, adding the extra; nothing for null or one it has.
+		 */
+		void AddActivateParent(TESObjectREFR* a_parent)
+		{
+			using func_t = decltype(&ExtraDataList::AddActivateParent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(666034, 2190317) };  // VR: checked
+			return func(this, a_parent);
+		}
+
+		/**
+		 * Adds a_quest's a_alias, with its packages, to ExtraAliasInstanceArray, adding the extra.
+		 */
+		void AddAliasToExtraInstanceArray(TESQuest* a_quest, BGSRefAlias* a_alias, BSTArray<TESPackage*>* a_packages)
+		{
+			using func_t = decltype(&ExtraDataList::AddAliasToExtraInstanceArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1399976, 2190563) };  // VR: checked
+			return func(this, a_quest, a_alias, a_packages);
+		}
+
+		/**
+		 * ExtraDismemberedLimbs, added first when the list has none.
+		 */
+		ExtraDismemberedLimbs* AddDismembermentExtra()
+		{
+			using func_t = decltype(&ExtraDataList::AddDismembermentExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(863330, 2190530) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Adds a_item to ExtraDroppedItemList, adding the extra; nothing for null.
+		 */
+		void AddDroppedItem(TESObjectREFR* a_item)
+		{
+			using func_t = decltype(&ExtraDataList::AddDroppedItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1116615, 2190284) };  // VR: tested
+			return func(this, a_item);
+		}
+
+		/**
+		 * Adds a_child to ExtraEnableStateChildren, adding the extra; nothing for an empty handle.
+		 */
+		void AddEnableStateChild(const ObjectRefHandle& a_child)
+		{
+			using func_t = decltype(&ExtraDataList::AddEnableStateChild);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1506805, 2190271) };  // VR: tested
+			return func(this, a_child);
+		}
+
+		/**
+		 * Adds the followers of a_followers to this list's ExtraFollower, adding the extra; no check for ones it lists already.
+		 */
+		void AddFollowersUnchecked(ExtraFollower* a_followers)
+		{
+			using func_t = decltype(&ExtraDataList::AddFollowersUnchecked);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1154655, 2190159) };  // VR: checked
+			return func(this, a_followers);
+		}
+
+		/**
+		 * Counts a hit from a friend in ExtraFriendHits, adding the extra.
+		 */
+		void AddFriendHit()
+		{
+			using func_t = decltype(&ExtraDataList::AddFriendHit);
+			static REL::Relocation<func_t> func{ REL::RelocationID(240588, 2190194) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Adds a_portal to the portals ExtraRoomRefData links this room marker to.
+		 */
+		void AddRoomLinkedPortalRef(const ObjectRefHandle& a_portal)
+		{
+			using func_t = decltype(&ExtraDataList::AddRoomLinkedPortalRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1352130, 2190385) };  // VR: checked
+			return func(this, a_portal);
+		}
+
+		/**
+		 * Adds a_room to the rooms ExtraRoomRefData links this room marker to.
+		 */
+		void AddRoomLinkedRoomRef(const ObjectRefHandle& a_room)
+		{
+			using func_t = decltype(&ExtraDataList::AddRoomLinkedRoomRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1193445, 2190383) };  // VR: checked
+			return func(this, a_room);
+		}
+
+		/**
+		 * Whether the reference has a_keyword once ExtraKeywords' override for it is applied to a_has, its base's answer.
+		 */
+		[[nodiscard]] bool ApplyKeywordOverrides(BGSKeyword& a_keyword, bool a_has)
+		{
+			using func_t = bool (ExtraDataList::*)(BGSKeyword&, bool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(737695, 2190177) };  // VR: tested
+			return func(this, a_keyword, a_has);
+		}
+
+		/**
+		 * Applies ExtraKeywords' overrides to a_keywords, the base's keywords: adds and removes as they say.
+		 */
+		void ApplyKeywordOverrides(BSScrapArray<BGSKeyword*>& a_keywords)
+		{
+			using func_t = void (ExtraDataList::*)(BSScrapArray<BGSKeyword*>&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1255690, 2190178) };  // VR: tested
+			return func(this, a_keywords);
+		}
+
+		/**
+		 * Runs ExtraRunOncePacks' day check for a_day, which takes packages off the list.
+		 */
+		void CheckRemoveRunOnceDayPackage(std::int8_t a_day)
+		{
+			using func_t = decltype(&ExtraDataList::CheckRemoveRunOnceDayPackage);
+			static REL::Relocation<func_t> func{ REL::VariantID(86279, 2190258, 0x8C830) };  // VR: checked
+			return func(this, a_day);
+		}
+
+		/**
+		 * Clears ExtraTextDisplayData when its message and owner quest are a_message and a_quest; a_object is the item it names.
+		 */
+		void ClearMatchingTextData(BGSMessage* a_message, TESQuest* a_quest, TESBoundObject* a_object)
+		{
+			using func_t = decltype(&ExtraDataList::ClearMatchingTextData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(301522, 2190168) };  // VR: checked
+			return func(this, a_message, a_quest, a_object);
+		}
+
+		/**
+		 * ExtraAcousticParent's reference; an empty handle without the extra.
+		 */
+		[[nodiscard]] ObjectRefHandle GetAcousticParent()
+		{
+			using func_t = decltype(&ExtraDataList::GetAcousticParent);
+			static REL::Relocation<func_t> func{ REL::VariantID(656982, 2190354, 0x90C90) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The delay of the activate parent a_parent in ExtraActivateRef, 0 when it isn't one.
+		 */
+		[[nodiscard]] float GetActivateDelay(TESObjectREFR* a_parent)
+		{
+			using func_t = decltype(&ExtraDataList::GetActivateDelay);
+			static REL::Relocation<func_t> func{ REL::RelocationID(718193, 2190319) };  // VR: checked
+			return func(this, a_parent);
+		}
+
+		/**
+		 * ExtraActivateLoopSound's sound handle into a_sound; an empty handle without the extra.
+		 */
+		void GetActivateLoopSound(BSSoundHandle& a_sound)
+		{
+			using func_t = decltype(&ExtraDataList::GetActivateLoopSound);
+			static REL::Relocation<func_t> func{ REL::VariantID(1046280, 2190237, 0x8C190) };  // VR: checked
+			return func(this, a_sound);
+		}
+
+		/**
+		 * ExtraHavokAnim's animation graph manager into a_manager; whether a_manager holds one after.
+		 */
+		[[nodiscard]] bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& a_manager)
+		{
+			using func_t = decltype(&ExtraDataList::GetAnimationGraphManager);
+			static REL::Relocation<func_t> func{ REL::VariantID(1502204, 2190203, 0x8B910) };  // VR: checked
+			return func(this, a_manager);
+		}
+
+		/**
+		 * ExtraBiped's biped, or an empty pointer without the extra.
+		 */
+		[[nodiscard]] const BSTSmartPointer<BipedAnim>& GetBiped()
+		{
+			using func_t = decltype(&ExtraDataList::GetBiped);
+			static REL::Relocation<func_t> func{ REL::VariantID(1315203, 2190205, 0x8B9F0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraCachedScale's 3D scale, 1 without the extra.
+		 */
+		[[nodiscard]] float GetCached3DScale()
+		{
+			using func_t = decltype(&ExtraDataList::GetCached3DScale);
+			static REL::Relocation<func_t> func{ REL::VariantID(448287, 2190231, 0x8C020) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraCachedScale's reference scale, 1 without the extra.
+		 */
+		[[nodiscard]] float GetCachedRefScale()
+		{
+			using func_t = decltype(&ExtraDataList::GetCachedRefScale);
+			static REL::Relocation<func_t> func{ REL::VariantID(182724, 2190232, 0x8C050) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraCount's count: how many items the stack holds; 1 without the extra.
+		 */
+		[[nodiscard]] std::int16_t GetCount()
+		{
+			using func_t = decltype(&ExtraDataList::GetCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1512810, 2190227) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ExtraDecalGroup's decal group, null without the extra (og's GetDecalGroup is this; VR inlines it).
+		 */
+		[[nodiscard]] BGSDecalGroup* GetDecalGroup() const
+		{
+			const auto extra = GetByType<ExtraDecalGroup>();
+			return extra ? extra->decalGroup : nullptr;
+		}
+
+		/**
+		 * The first shield, torch or staff on ExtraDroppedItemList, into a_item; entries whose reference is gone are taken off.
+		 */
+		void GetDroppedShieldTorchStaff(NiPointer<TESObjectREFR>& a_item)
+		{
+			using func_t = decltype(&ExtraDataList::GetDroppedShieldTorchStaff);
+			static REL::Relocation<func_t> func{ REL::RelocationID(968325, 2190288) };  // VR: tested
+			return func(this, a_item);
+		}
+
+		/**
+		 * ExtraStartingPosition's location, null without the extra.
+		 */
+		[[nodiscard]] BGSLocation* GetEditorLocation()
+		{
+			using func_t = decltype(&ExtraDataList::GetEditorLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1399509, 2190360) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ExtraEmittanceSource's light or region, null without the extra.
+		 */
+		[[nodiscard]] TESForm* GetEmittanceSource()
+		{
+			using func_t = decltype(&ExtraDataList::GetEmittanceSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1558875, 2190362) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The references whose enable state follows this one (ExtraEnableStateChildren's list); null without the extra.
+		 */
+		[[nodiscard]] BSSimpleList<ObjectRefHandle>* GetEnableStateChildren()
+		{
+			using func_t = decltype(&ExtraDataList::GetEnableStateChildren);
+			static REL::Relocation<func_t> func{ REL::RelocationID(190522, 2190270) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ExtraEncounterZone's zone, null without the extra (the reference's own, not its cell's).
+		 */
+		[[nodiscard]] BGSEncounterZone* GetEncounterZone()
+		{
+			using func_t = decltype(&ExtraDataList::GetEncounterZone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520699, 2190356) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether ExtraEssentialProtected overrides the essential flag; its value into a_essential when it does.
+		 */
+		[[nodiscard]] bool GetEssentialOverridden(bool& a_essential)
+		{
+			using func_t = decltype(&ExtraDataList::GetEssentialOverridden);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1565696, 2190651) };  // VR: checked
+			return func(this, a_essential);
+		}
+
+		/**
+		 * ExtraRefInvestedGold's gold, 0 without the extra.
+		 */
+		[[nodiscard]] std::uint32_t GetExtraInvestedGold()
+		{
+			using func_t = decltype(&ExtraDataList::GetExtraInvestedGold);
+			static REL::Relocation<func_t> func{ REL::RelocationID(487554, 2190655) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The day ExtraRunOncePacks recorded for a_package; -1 when it has none.
+		 */
+		[[nodiscard]] std::int8_t GetExtraRunOnceDay(TESPackage* a_package)
+		{
+			using func_t = decltype(&ExtraDataList::GetExtraRunOnceDay);
+			static REL::Relocation<func_t> func{ REL::VariantID(286379, 2190256, 0x8C630) };  // VR: checked
+			return func(this, a_package);
+		}
+
+		/**
+		 * How many hits from friends ExtraFriendHits counts (it updates its list first); 0 without the extra.
+		 */
+		[[nodiscard]] std::uint32_t GetFriendHitCount()
+		{
+			using func_t = decltype(&ExtraDataList::GetFriendHitCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1197762, 2190195) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraGlobal's global (the owner's rank or a quest global), null without the extra.
+		 */
+		[[nodiscard]] TESGlobal* GetGlobal()
+		{
+			using func_t = decltype(&ExtraDataList::GetGlobal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(569442, 2190219) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraHeadTrackTarget's target; an empty handle without the extra.
+		 */
+		[[nodiscard]] ObjectRefHandle GetHeadTrackTargetExtra()
+		{
+			using func_t = decltype(&ExtraDataList::GetHeadTrackTargetExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(213209, 2190198) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether a_ref is a playable weapon: its base is a weapon whose type isn't 8, and its instance data (or the base's
+		 * data) lacks the non-playable flag.
+		 */
+		[[nodiscard]] static bool GetIsPlayableDroppedWeapon(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&ExtraDataList::GetIsPlayableDroppedWeapon);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1500857, 2190287) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * ExtraLeveledItemBase's leveled list, null without the extra.
+		 */
+		[[nodiscard]] TESLevItem* GetLeveledItemBase()
+		{
+			using func_t = decltype(&ExtraDataList::GetLeveledItemBase);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1138077, 2190298) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ExtraLightData's end distance cap, 0 without the extra.
+		 */
+		[[nodiscard]] float GetLightEndDistanceCap()
+		{
+			using func_t = decltype(&ExtraDataList::GetLightEndDistanceCap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(254865, 2190409) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The occlusion plane linked on side a_index of ExtraOcclusionPlaneRefData; an empty handle without one.
+		 */
+		[[nodiscard]] ObjectRefHandle GetLinkedPlaneRef(std::int32_t a_index)
+		{
+			using func_t = decltype(&ExtraDataList::GetLinkedPlaneRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(1341439, 2190376, 0x91C70) };  // VR: tested
+			return func(this, a_index);
+		}
+
+		/**
+		 * The reference linked by a_keyword (null: the link without a keyword): a quest alias's linked-reference override
+		 * (ExtraAliasInstanceArray) first, else ExtraLinkedRef's link. No build reads a_unused.
+		 */
+		[[nodiscard]] TESObjectREFR* GetLinkedRef(BGSKeyword* a_keyword, bool a_unused = false)
+		{
+			using func_t = decltype(&ExtraDataList::GetLinkedRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1096928, 2190303) };  // VR: tested
+			return func(this, a_keyword, a_unused);
+		}
+
+		/**
+		 * ExtraLocation's location, null without the extra.
+		 */
+		[[nodiscard]] BGSLocation* GetLocation()
+		{
+			using func_t = decltype(&ExtraDataList::GetLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(270059, 2190358) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ExtraLock's lock, null without the extra.
+		 */
+		[[nodiscard]] REFR_LOCK* GetLock()
+		{
+			using func_t = decltype(&ExtraDataList::GetLock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(956108, 2190207) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ExtraLockList's form list, null without the extra.
+		 */
+		[[nodiscard]] TESForm* GetLockList()
+		{
+			using func_t = decltype(&ExtraDataList::GetLockList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(835330, 2190218) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ExtraMapMarker's data, null without the extra.
+		 */
+		[[nodiscard]] MapMarkerData* GetMapMarkerData()
+		{
+			using func_t = decltype(&ExtraDataList::GetMapMarkerData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(158211, 2190210) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraMultiBound's multibound, null without the extra.
+		 */
+		[[nodiscard]] BSMultiBound* GetMultiBound()
+		{
+			using func_t = decltype(&ExtraDataList::GetMultiBound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1078632, 2190368) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraMultiBoundData's data, null without the extra.
+		 */
+		[[nodiscard]] MultiBoundMarkerData* GetMultiBoundData()
+		{
+			using func_t = decltype(&ExtraDataList::GetMultiBoundData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(653989, 2190366) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The owner as an NPC: the owning actor reference's base (ExtraOwnership's reference), else its owner form when that
+		 * is an NPC; null otherwise.
+		 */
+		[[nodiscard]] TESNPC* GetOwnerAsNPC()
+		{
+			using func_t = decltype(&ExtraDataList::GetOwnerAsNPC);
+			static REL::Relocation<func_t> func{ REL::RelocationID(849018, 2190214) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraPackage's byte 0x29 (an activate flag of the package's action); false without the extra.
+		 */
+		[[nodiscard]] bool GetPackageExtraActivate()
+		{
+			using func_t = decltype(&ExtraDataList::GetPackageExtraActivate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(500444, 2190244) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether ExtraPackage's package action is complete (its byte 0x28); false without the extra.
+		 */
+		[[nodiscard]] bool GetPackageExtraComplete()
+		{
+			using func_t = decltype(&ExtraDataList::GetPackageExtraComplete);
+			static REL::Relocation<func_t> func{ REL::RelocationID(766740, 2190243) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraPackage's byte 0x2A (set once the package has run); false without the extra.
+		 */
+		[[nodiscard]] bool GetPackageExtraDoneOnce()
+		{
+			using func_t = decltype(&ExtraDataList::GetPackageExtraDoneOnce);
+			static REL::Relocation<func_t> func{ REL::RelocationID(80027, 2190152) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraPoison's poison, null without the extra.
+		 */
+		[[nodiscard]] AlchemyItem* GetPoison()
+		{
+			using func_t = decltype(&ExtraDataList::GetPoison);
+			static REL::Relocation<func_t> func{ REL::RelocationID(791442, 2190347) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ExtraPoison's doses left, 0 without the extra (og and VR inline it).
+		 */
+		[[nodiscard]] std::uint32_t GetPoisonDoses() const
+		{
+			const auto extra = GetByType<ExtraPoison>();
+			return extra ? extra->count : 0;
+		}
+
+		/**
+		 * The room on side a_index (0 or 1) of a portal marker (ExtraPortalRefData); an empty handle without the extra.
+		 */
+		[[nodiscard]] ObjectRefHandle GetPortalLinkedRoomRef(std::int32_t a_index)
+		{
+			using func_t = decltype(&ExtraDataList::GetPortalLinkedRoomRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(516101, 2190380) };  // VR: tested
+			return func(this, a_index);
+		}
+
+		/**
+		 * Whether ExtraEssentialProtected overrides the protected flag; its value into a_protected when it does.
+		 */
+		[[nodiscard]] bool GetProtectedOverridden(bool& a_protected)
+		{
+			using func_t = decltype(&ExtraDataList::GetProtectedOverridden);
+			static REL::Relocation<func_t> func{ REL::RelocationID(156065, 2190652) };  // VR: checked
+			return func(this, a_protected);
+		}
+
+		/**
+		 * ExtraRadius's radius, 0 without the extra.
+		 */
+		[[nodiscard]] float GetRadius()
+		{
+			using func_t = decltype(&ExtraDataList::GetRadius);
+			static REL::Relocation<func_t> func{ REL::RelocationID(510073, 2190403) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ExtraTeleportMarker's random teleport marker, null without the extra.
+		 */
+		[[nodiscard]] TESObjectREFR* GetRandomTeleportMarker()
+		{
+			using func_t = decltype(&ExtraDataList::GetRandomTeleportMarker);
+			static REL::Relocation<func_t> func{ REL::VariantID(7842, 2190296, 0x8E420) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The image space of the room marker's room data (ExtraRoomRefData); null without it.
+		 */
+		[[nodiscard]] TESImageSpace* GetRoomImageSpace()
+		{
+			using func_t = decltype(&ExtraDataList::GetRoomImageSpace);
+			static REL::Relocation<func_t> func{ REL::VariantID(1390369, 2190393, 0x926D0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether ExtraRoomRefData links this room marker to a_room.
+		 */
+		[[nodiscard]] bool GetRoomIsLinked(const ObjectRefHandle& a_room)
+		{
+			using func_t = decltype(&ExtraDataList::GetRoomIsLinked);
+			static REL::Relocation<func_t> func{ REL::VariantID(1058739, 2190388, 0x92530) };  // VR: checked
+			return func(this, a_room);
+		}
+
+		/**
+		 * Whether the room marker's room data (ExtraRoomRefData) makes it a master room; true without the extra.
+		 */
+		[[nodiscard]] bool GetRoomIsMaster()
+		{
+			using func_t = decltype(&ExtraDataList::GetRoomIsMaster);
+			static REL::Relocation<func_t> func{ REL::RelocationID(88156, 2190389) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraScene's scene, null without the extra.
+		 */
+		[[nodiscard]] BGSScene* GetSceneExtra()
+		{
+			using func_t = decltype(&ExtraDataList::GetSceneExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(805203, 2190343) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ExtraTimeLeft's time, -1 without the extra.
+		 */
+		[[nodiscard]] float GetTimeLeft()
+		{
+			using func_t = decltype(&ExtraDataList::GetTimeLeft);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1246721, 2190228) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * ExtraCellWaterType's water, null without the extra.
+		 */
+		[[nodiscard]] TESWaterForm* GetWaterType()
+		{
+			using func_t = decltype(&ExtraDataList::GetWaterType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(156803, 2190289) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether ExtraFollower lists a_follower, under the read lock.
+		 */
+		[[nodiscard]] bool HasFollower(const ActorHandle& a_follower)
+		{
+			using func_t = decltype(&ExtraDataList::HasFollower);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1579808, 2190160) };  // VR: checked
+			return func(this, a_follower);
+		}
+
+		/**
+		 * Whether ExtraLocationRefType lists a_type; false for null or without the extra.
+		 */
+		[[nodiscard]] bool HasLocationRefType(BGSLocationRefType* a_type)
+		{
+			using func_t = decltype(&ExtraDataList::HasLocationRefType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1445395, 2190293) };  // VR: checked
+			return func(this, a_type);
+		}
+
+		/**
+		 * Whether ExtraActivateRef's flag makes the reference activatable only through its activate parents.
+		 */
+		[[nodiscard]] bool IsActivateParentOnly()
+		{
+			using func_t = decltype(&ExtraDataList::IsActivateParentOnly);
+			static REL::Relocation<func_t> func{ REL::RelocationID(956326, 2190321) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether ExtraEnableStateParent's flags make the reference's enable state the opposite of its parent's.
+		 */
+		[[nodiscard]] bool IsEnableStateInverse()
+		{
+			using func_t = decltype(&ExtraDataList::IsEnableStateInverse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(736312, 2190263) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether a quest alias the reference fills (ExtraAliasInstanceArray) makes it essential.
+		 */
+		[[nodiscard]] bool IsEssentialFromAlias()
+		{
+			using func_t = decltype(&ExtraDataList::IsEssentialFromAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(14628, 2190570) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether ExtraRunOncePacks lists a_package.
+		 */
+		[[nodiscard]] bool IsInRunOnceDayPackageList(TESPackage* a_package)
+		{
+			using func_t = decltype(&ExtraDataList::IsInRunOnceDayPackageList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1202413, 2190259) };  // VR: checked
+			return func(this, a_package);
+		}
+
+		/**
+		 * Whether ExtraPowerLinks has a link to the reference of form ID a_formID.
+		 */
+		[[nodiscard]] bool IsPowerLink(TESFormID a_formID)
+		{
+			using func_t = decltype(&ExtraDataList::IsPowerLink);
+			static REL::Relocation<func_t> func{ REL::RelocationID(786788, 2190314) };  // VR: checked
+			return func(this, a_formID);
+		}
+
+		/**
+		 * Whether a quest alias the reference fills (ExtraAliasInstanceArray) makes it protected.
+		 */
+		[[nodiscard]] bool IsProtectedFromAlias()
+		{
+			using func_t = decltype(&ExtraDataList::IsProtectedFromAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1331205, 2190571) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Takes a_child off ExtraEnableStateChildren.
+		 */
+		void RemoveEnableStateChild(const ObjectRefHandle& a_child)
+		{
+			using func_t = decltype(&ExtraDataList::RemoveEnableStateChild);
+			static REL::Relocation<func_t> func{ REL::RelocationID(83283, 2190272) };  // VR: tested
+			return func(this, a_child);
+		}
+
+		/**
+		 * Takes the link to a_ref off ExtraPowerLinks.
+		 */
+		void RemovePowerLink(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&ExtraDataList::RemovePowerLink);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1066211, 2190313) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Takes a_room off the rooms ExtraRoomRefData links this room marker to.
+		 */
+		void RemoveRoomLinkedRoomRef(const ObjectRefHandle& a_room)
+		{
+			using func_t = decltype(&ExtraDataList::RemoveRoomLinkedRoomRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(1245503, 2190387, 0x92450) };  // VR: checked
+			return func(this, a_room);
+		}
+
+		/**
+		 * Takes a_package off ExtraRunOncePacks.
+		 */
+		void RemoveRunOnceDayPackage(TESPackage* a_package)
+		{
+			using func_t = decltype(&ExtraDataList::RemoveRunOnceDayPackage);
+			static REL::Relocation<func_t> func{ REL::VariantID(898057, 2190257, 0x8C680) };  // VR: checked
+			return func(this, a_package);
+		}
+
+		/**
+		 * Sets ExtraActivateRef's activate-parents-only flag, adding the extra when a_only is set.
+		 */
+		void SetActivateParentOnly(bool a_only)
+		{
+			using func_t = decltype(&ExtraDataList::SetActivateParentOnly);
+			static REL::Relocation<func_t> func{ REL::VariantID(690589, 2190322, 0x8FB70) };  // VR: tested
+			return func(this, a_only);
+		}
+
+		/**
+		 * Sets ExtraActivateText's message, adding the extra; null removes it.
+		 */
+		void SetActivateText(BGSMessage* a_message)
+		{
+			using func_t = decltype(&ExtraDataList::SetActivateText);
+			static REL::Relocation<func_t> func{ REL::VariantID(101427, 2190171, 0x8A300) };  // VR: tested
+			return func(this, a_message);
+		}
+
+		/**
+		 * Sets ExtraAshPileRef's reference, adding the extra; a handle that names no live reference removes it.
+		 */
+		void SetAshPileRef(const ObjectRefHandle& a_ref)
+		{
+			using func_t = decltype(&ExtraDataList::SetAshPileRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1110623, 2190302) };  // VR: tested
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Sets ExtraDetachTime's time, adding the extra; 0 removes it.
+		 */
+		void SetDetachTime(std::uint32_t a_time)
+		{
+			using func_t = decltype(&ExtraDataList::SetDetachTime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(739572, 2190341) };  // VR: tested
+			return func(this, a_time);
+		}
+
+		/**
+		 * Sets ExtraStartingPosition's location; adds the extra only for a location.
+		 */
+		void SetEditorLocation(BGSLocation* a_location)
+		{
+			using func_t = decltype(&ExtraDataList::SetEditorLocation);
+			static REL::Relocation<func_t> func{ REL::VariantID(1133608, 2190361, 0x910B0) };  // VR: tested
+			return func(this, a_location);
+		}
+
+		/**
+		 * Sets ExtraEmittanceSource's light or region, adding the extra; null removes it.
+		 */
+		void SetEmittanceSource(TESForm* a_source)
+		{
+			using func_t = decltype(&ExtraDataList::SetEmittanceSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1292660, 2190363) };  // VR: tested
+			return func(this, a_source);
+		}
+
+		/**
+		 * Sets ExtraFromAlias's quest and alias, adding the extra; a null quest removes it.
+		 */
+		void SetFromAlias(TESQuest* a_quest, std::uint32_t a_aliasID)
+		{
+			using func_t = decltype(&ExtraDataList::SetFromAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1131726, 2190193) };  // VR: checked
+			return func(this, a_quest, a_aliasID);
+		}
+
+		/**
+		 * Sets ExtraInputEnableLayer's layer, adding the extra; an empty pointer removes it.
+		 */
+		void SetInputEnableLayer(const BSTSmartPointer<BSInputEnableLayer>& a_layer)
+		{
+			using func_t = decltype(&ExtraDataList::SetInputEnableLayer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1464630, 2190627) };  // VR: checked
+			return func(this, a_layer);
+		}
+
+		/**
+		 * Sets ExtraInstanceData's data for a_object under the write lock, adding the extra.
+		 */
+		void SetInstanceData(TBO_InstanceData* a_data, TESBoundObject* a_object)
+		{
+			using func_t = decltype(&ExtraDataList::SetInstanceData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(548112, 2190187) };  // VR: checked
+			return func(this, a_data, a_object);
+		}
+
+		/**
+		 * Sets ExtraItemDropper's reference, adding the extra; a handle that names no live reference removes it.
+		 */
+		void SetItemDropper(const ObjectRefHandle& a_dropper)
+		{
+			using func_t = decltype(&ExtraDataList::SetItemDropper);
+			static REL::Relocation<func_t> func{ REL::RelocationID(518989, 2190281) };  // VR: tested
+			return func(this, a_dropper);
+		}
+
+		/**
+		 * Sets ExtraLeveledItemBase's leveled list, adding the extra; null removes it.
+		 */
+		void SetLeveledItemBase(TESLevItem* a_list)
+		{
+			using func_t = decltype(&ExtraDataList::SetLeveledItemBase);
+			static REL::Relocation<func_t> func{ REL::RelocationID(871974, 2190299) };  // VR: tested
+			return func(this, a_list);
+		}
+
+		/**
+		 * Sets ExtraLightData to a_data, adding it; data equal to the defaults removes it.
+		 */
+		void SetLightData(const ExtraLightDataStruct& a_data)
+		{
+			using func_t = decltype(&ExtraDataList::SetLightData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(148775, 2190148) };  // VR: tested
+			return func(this, a_data);
+		}
+
+		/**
+		 * Sets ExtraLightData's field of view, adding the extra; the extra goes when all its values are the defaults.
+		 */
+		void SetLightFOV(float a_fov)
+		{
+			using func_t = decltype(&ExtraDataList::SetLightFOV);
+			static REL::Relocation<func_t> func{ REL::RelocationID(244080, 2190404) };  // VR: tested
+			return func(this, a_fov);
+		}
+
+		/**
+		 * Sets ExtraLightData's shadow depth bias, adding the extra; the extra goes when all its values are the defaults.
+		 */
+		void SetLightShadowDepthBias(float a_bias)
+		{
+			using func_t = decltype(&ExtraDataList::SetLightShadowDepthBias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1571321, 2190410) };  // VR: tested
+			return func(this, a_bias);
+		}
+
+		/**
+		 * Sets ExtraLightData's volumetric intensity, adding the extra; the extra goes when all its values are the defaults.
+		 */
+		void SetLightVolumetricIntensity(float a_intensity)
+		{
+			using func_t = decltype(&ExtraDataList::SetLightVolumetricIntensity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(638712, 2190414) };  // VR: tested
+			return func(this, a_intensity);
+		}
+
+		/**
+		 * Marks ExtraLinkedRef's links as transient (not saved), adding the extra when a_transient is set.
+		 */
+		void SetLinkedRefsTransient(bool a_transient)
+		{
+			using func_t = decltype(&ExtraDataList::SetLinkedRefsTransient);
+			static REL::Relocation<func_t> func{ REL::RelocationID(416382, 2190308) };  // VR: tested
+			return func(this, a_transient);
+		}
+
+		/**
+		 * Sets ExtraOcclusionShape's shape (holding a reference), adding the extra; null removes it.
+		 */
+		void SetOcclusionShape(BSOcclusionShape* a_shape)
+		{
+			using func_t = decltype(&ExtraDataList::SetOcclusionShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(173914, 2190371) };  // VR: checked
+			return func(this, a_shape);
+		}
+
+		/**
+		 * Sets ExtraOriginalReference's handle, adding the extra.
+		 */
+		void SetOriginalReferenceExtra(const ObjectRefHandle& a_ref)
+		{
+			using func_t = decltype(&ExtraDataList::SetOriginalReferenceExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1076786, 2190201) };  // VR: tested
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Sets ExtraOutfitItem's outfit, adding the extra.
+		 */
+		void SetOutfitItemExtra(BGSOutfit* a_outfit)
+		{
+			using func_t = decltype(&ExtraDataList::SetOutfitItemExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1009278, 2190157) };  // VR: tested
+			return func(this, a_outfit);
+		}
+
+		/**
+		 * Sets ExtraPackage's action-complete byte (unk28, what GetPackageExtraComplete reads); nothing without the extra
+		 * (og and VR inline it).
+		 */
+		void SetPackageExtraActionComplete(bool a_complete)
+		{
+			if (const auto extra = GetByType<ExtraPackage>()) {
+				extra->unk28 = a_complete;
+			}
+		}
+
+		/**
+		 * Sets ExtraPackage's index; nothing without the extra (og and VR inline it).
+		 */
+		void SetPackageExtraIndex(std::int32_t a_index)
+		{
+			if (const auto extra = GetByType<ExtraPackage>()) {
+				extra->index = a_index;
+			}
+		}
+
+		/**
+		 * Sets ExtraPackage's target; nothing without the extra (og and VR inline it).
+		 */
+		void SetPackageExtraTarget(const ObjectRefHandle& a_target)
+		{
+			if (const auto extra = GetByType<ExtraPackage>()) {
+				extra->target = a_target;
+			}
+		}
+
+		/**
+		 * Sets ExtraPortal's portal (holding a reference), adding the extra; null removes it.
+		 */
+		void SetPortal(BSPortal* a_portal)
+		{
+			using func_t = decltype(&ExtraDataList::SetPortal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1116830, 2190373) };  // VR: checked
+			return func(this, a_portal);
+		}
+
+		/**
+		 * Sets ExtraRagDollData to a copy of a_data, adding the extra; null removes it.
+		 */
+		void SetRagDollDataFromCopy(RagDollData* a_data)
+		{
+			using func_t = decltype(&ExtraDataList::SetRagDollDataFromCopy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(984752, 2190150) };  // VR: checked
+			return func(this, a_data);
+		}
+
+		/**
+		 * Sets ExtraRefractionProperty's amount, adding the extra; a_enable false removes it.
+		 */
+		void SetRefractionPropertyExtra(bool a_enable, float a_amount)
+		{
+			using func_t = decltype(&ExtraDataList::SetRefractionPropertyExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(385757, 2190199) };  // VR: tested
+			return func(this, a_enable, a_amount);
+		}
+
+		/**
+		 * Sets the lighting template of the room marker's room data (ExtraRoomRefData), adding it.
+		 */
+		void SetRoomLightingTemplate(BGSLightingTemplate* a_template)
+		{
+			using func_t = decltype(&ExtraDataList::SetRoomLightingTemplate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1124471, 2190394) };  // VR: checked
+			return func(this, a_template);
+		}
+
+		/**
+		 * Records a_package as run once on day a_day in ExtraRunOncePacks, adding the extra.
+		 */
+		void SetRunOnceExtraPackage(TESPackage* a_package, std::int8_t a_day)
+		{
+			using func_t = decltype(&ExtraDataList::SetRunOnceExtraPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(266544, 2190151) };  // VR: checked
+			return func(this, a_package, a_day);
+		}
+
+		/**
+		 * Copies a_light into ExtraMagicLight, adding the extra.
+		 */
+		void SetSpellEffectLight(const REFR_LIGHT& a_light)
+		{
+			using func_t = decltype(&ExtraDataList::SetSpellEffectLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1561989, 2190351) };  // VR: checked
+			return func(this, a_light);
+		}
+
+		/**
+		 * Sets ExtraStartingPosition (SetStartingPositionPtr for a_ref) to a_position, a_angle (radians) and a_location.
+		 */
+		void SetStartingLocation(TESObjectREFR* a_ref, const NiPoint3& a_position, const NiPoint3& a_angle, BGSLocation* a_location)
+		{
+			using func_t = decltype(&ExtraDataList::SetStartingLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(962704, 2190505) };  // VR: checked
+			return func(this, a_ref, a_position, a_angle, a_location);
+		}
+
+		/**
+		 * Sets ExtraTeleportName's message, adding the extra; null removes it.
+		 */
+		void SetTeleportNameMessage(BGSMessage* a_message)
+		{
+			using func_t = decltype(&ExtraDataList::SetTeleportNameMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1350321, 2190255) };  // VR: tested
+			return func(this, a_message);
+		}
+
+		/**
+		 * Sets ExtraTextDisplayData's message and owner quest (with its instance), adding the extra.
+		 */
+		void SetTextData(BGSMessage* a_message, TESQuest* a_quest, std::uint32_t a_instance)
+		{
+			using func_t = decltype(&ExtraDataList::SetTextData);
+			static REL::Relocation<func_t> func{ REL::VariantID(940618, 2190166, 0x89F10) };  // VR: checked
+			return func(this, a_message, a_quest, a_instance);
+		}
+
+		/**
+		 * Sets ExtraTresPassPackage's package, deleting the one it had; adds the extra.
+		 */
+		void SetTrespassPackageExtra(TrespassPackage* a_package)
+		{
+			using func_t = decltype(&ExtraDataList::SetTrespassPackageExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(987783, 2190144) };  // VR: checked
+			return func(this, a_package);
+		}
+
+		/**
+		 * Whether ExtraEnableStateParent's flags make the reference pop in, not fade, when its parent enables it.
+		 */
+		[[nodiscard]] bool ShouldPopInWhenEnabledByParent()
+		{
+			using func_t = decltype(&ExtraDataList::ShouldPopInWhenEnabledByParent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(642961, 2190265) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether ExtraEnableStateParent's flags make the reference pop out, not fade, when its parent disables it.
+		 */
+		[[nodiscard]] bool ShouldPopOutWhenDisabledByParent()
+		{
+			using func_t = decltype(&ExtraDataList::ShouldPopOutWhenDisabledByParent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(549709, 2190267) };  // VR: checked
+			return func(this);
 		}
 
 		// members
