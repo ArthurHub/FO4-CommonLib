@@ -535,6 +535,134 @@ namespace RE
 			return func(this, a_container);
 		}
 
+		/**
+		 * The display name of stack a_stackID of a_object's first item that gives one, null when none does. Takes the
+		 * list's read lock.
+		 */
+		[[nodiscard]] const char* GetDisplayFullName(TESBoundObject* a_object, std::uint32_t a_stackID)
+		{
+			using func_t = decltype(&BGSInventoryList::GetDisplayFullName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(849679, 2194176) };  // VR: tested
+			return func(this, a_object, a_stackID);
+		}
+
+		/**
+		 * The time left (ExtraTimeLeft) of the first equipped light after adding a_delta to it; -1 when no light is
+		 * equipped.
+		 */
+		float ModTorchTimer(float a_delta)
+		{
+			using func_t = decltype(&BGSInventoryList::ModTorchTimer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1315876, 2194174) };  // VR: tested
+			return func(this, a_delta);
+		}
+
+		/**
+		 * Clears kInvShouldEquip on every stack and appends (item index, stack index) to a_toEquip for each of those
+		 * stacks that isn't equipped.
+		 */
+		void ProcessShouldEquipItems(BSScrapArray<BSTTuple<std::uint32_t, std::uint32_t>>& a_toEquip)
+		{
+			using func_t = decltype(&BGSInventoryList::ProcessShouldEquipItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1118634, 2194168) };  // VR: tested
+			return func(this, a_toEquip);
+		}
+
+		/**
+		 * The enchantment and poison a strike with a_weapon applies, from its stacks (a ProcessWeaponStrikeMagicFunctor);
+		 * each null when there is none.
+		 */
+		void ProcessWeaponStrikeMagic(TESBoundObject* a_weapon, EnchantmentItem*& a_enchantment, AlchemyItem*& a_poison)
+		{
+			using func_t = decltype(&BGSInventoryList::ProcessWeaponStrikeMagic);
+			static REL::Relocation<func_t> func{ REL::VariantID(158844, 2194175, 0x1B4570) };  // VR: tested
+			return func(this, a_weapon, a_enchantment, a_poison);
+		}
+
+		/**
+		 * Drops every stack whose extra data has kLevelItem (a leveled list's item), and an item with all its stacks.
+		 */
+		void RemoveDefaultLeveledItems()
+		{
+			using func_t = decltype(&BGSInventoryList::RemoveDefaultLeveledItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(13019, 2194171) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Drops the item at a_index of data, sends the kRemoveItem event and updates BGSInventoryInterface's handles.
+		 * Takes the list's write lock.
+		 */
+		void RemoveItem(std::uint32_t a_index)
+		{
+			using func_t = decltype(&BGSInventoryList::RemoveItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1189168, 2194190) };  // VR: tested
+			return func(this, a_index);
+		}
+
+		/**
+		 * Drops every stack that didn't come from a quest alias (no kFromAlias, and no original reference with an
+		 * ExtraAliasInstanceArray), and an item with all its stacks.
+		 */
+		void RemoveNonAliasItems()
+		{
+			using func_t = decltype(&BGSInventoryList::RemoveNonAliasItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(891020, 2194172) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Takes a_alias off the stacks whose original reference is a_ref (the first item that has one).
+		 */
+		void RemoveQuestAlias(const ObjectRefHandle& a_ref, BGSRefAlias& a_alias)
+		{
+			using func_t = decltype(&BGSInventoryList::RemoveQuestAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(232222, 2194189) };  // VR: checked
+			return func(this, a_ref, a_alias);
+		}
+
+		/**
+		 * Drops every stack flagged kTemporary, and an item with all its stacks. Not on 1.10.984 and later: the
+		 * function is there but has no Address Library ID.
+		 */
+		void RemoveTemporaryItems()
+		{
+			using func_t = decltype(&BGSInventoryList::RemoveTemporaryItems);
+			static REL::Relocation<func_t> func{ REL::VariantID(718611, 0, 0x1B42D0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * BGSInventoryItem::SetEquipStateLocked on a_object's item. Takes the list's read lock.
+		 */
+		void SetEquipStateLocked(TESBoundObject* a_object, bool a_locked)
+		{
+			using func_t = decltype(&BGSInventoryList::SetEquipStateLocked);
+			static REL::Relocation<func_t> func{ REL::VariantID(334496, 2194167, 0x1B3E40) };  // VR: tested
+			return func(this, a_object, a_locked);
+		}
+
+		/**
+		 * Makes a_ref the original reference (ExtraDataList::SetOriginalReferenceExtra) of the stacks of a_object's items
+		 * (every item's for null) that have none, or of all of them with a_overwrite. Takes the list's read lock.
+		 */
+		void SetItemOriginalReference(const ObjectRefHandle& a_ref, bool a_overwrite, TESForm* a_object)
+		{
+			using func_t = decltype(&BGSInventoryList::SetItemOriginalReference);
+			static REL::Relocation<func_t> func{ REL::VariantID(1233504, 2194184, 0x1B4B00) };  // VR: tested
+			return func(this, a_ref, a_overwrite, a_object);
+		}
+
+		/**
+		 * Gives stack a_stackID of a_object's item the owner a_owner (a SetItemOwnershipFunctor, which splits stacks).
+		 */
+		void SetItemOwnership(TESBoundObject* a_object, std::uint32_t a_stackID, TESForm* a_owner)
+		{
+			using func_t = decltype(&BGSInventoryList::SetItemOwnership);
+			static REL::Relocation<func_t> func{ REL::VariantID(448891, 2194183, 0x1B4A70) };  // VR: tested
+			return func(this, a_object, a_stackID, a_owner);
+		}
+
 		// members
 		BSTArray<BGSInventoryItem> data;          // 58
 		float                      cachedWeight;  // 70

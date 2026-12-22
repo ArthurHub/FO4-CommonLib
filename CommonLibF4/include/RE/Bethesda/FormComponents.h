@@ -676,6 +676,17 @@ namespace RE
 			return func(this, a_name);
 		}
 
+		/**
+		 * Copies a_path into a_out (MAX_PATH characters) with "_sk.dds" from its last '.' on; a path without a '.' is
+		 * copied as it is.
+		 */
+		static void GetAsSkinFile(const char* a_path, char* a_out)
+		{
+			using func_t = decltype(&TESTexture::GetAsSkinFile);
+			static REL::Relocation<func_t> func{ REL::VariantID(1047813, 2193422, 0x170150) };  // VR: tested
+			return func(a_path, a_out);
+		}
+
 		// Reads the texture's name from the record's current chunk, as its form loads: a hook target. It runs while
 		// the game loads its data files: called later, it breaks the loaded data.
 		static constexpr REL::RelocationID LoadTextureChunkID{ 954557, 2193423 };  // VR: checked
@@ -1922,6 +1933,38 @@ namespace RE
 			using func_t = decltype(&BGSModelMaterialSwap::LoadColorRemappingIndexChunk);
 			static REL::Relocation<func_t> func{ LoadColorRemappingIndexChunkID };
 			return func(a_component, a_file);
+		}
+
+		/**
+		 * Applies a_swap and the color remapping indexes to the materials under a_object (FLT_MAX: no index); nothing
+		 * for a null object, or with no swap and no index. a_queuedHandles is a BSTextureDB::QueuedHandles*.
+		 */
+		static void Apply(NiAVObject* a_object, BGSMaterialSwap* a_swap, float a_componentColorIndex, float a_instanceColorIndex, void* a_queuedHandles)
+		{
+			using func_t = decltype(&BGSModelMaterialSwap::Apply);
+			static REL::Relocation<func_t> func{ REL::RelocationID(708895, 2189271) };  // VR: checked
+			return func(a_object, a_swap, a_componentColorIndex, a_instanceColorIndex, a_queuedHandles);
+		}
+
+		/**
+		 * How many materials the geometry under a_object has, counted by a scene graph visit.
+		 */
+		[[nodiscard]] static std::uint32_t CountMaterials(NiAVObject* a_object)
+		{
+			using func_t = decltype(&BGSModelMaterialSwap::CountMaterials);
+			static REL::Relocation<func_t> func{ REL::VariantID(1492955, 2189272, 0x53E90) };  // VR: tested
+			return func(a_object);
+		}
+
+		/**
+		 * Whether a_form's world model for a_ref (TESBipedModelForm::GetWorldTESModel), or else its own
+		 * BGSModelMaterialSwap, has a material swap form.
+		 */
+		[[nodiscard]] static bool HasMaterialSwap(TESForm* a_form, TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&BGSModelMaterialSwap::HasMaterialSwap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(376644, 2189269) };  // VR: tested
+			return func(a_form, a_ref);
 		}
 
 		static constexpr REL::RelocationID LoadModelMaterialSwapChunkID{ 231508, 2189264 };    // VR: checked

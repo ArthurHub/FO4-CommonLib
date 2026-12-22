@@ -14,6 +14,11 @@ namespace RE
 	}
 
 	class AlchemyItem;
+	class BGSEquipSlot;
+	class BGSKeyword;
+	class BGSKeywordForm;
+	class EnchantmentItem;
+	class TESForm;
 	class TESBoundObject;
 
 	class BGSInventoryItem
@@ -51,6 +56,29 @@ namespace RE
 				using func_t = decltype(&Stack::MakeDeepCopy);
 				static REL::Relocation<func_t> func{ REL::RelocationID(709198, 2194054) };  // VR: tested
 				return func(this, a_copy);
+			}
+
+			/**
+			 * Whether a quest alias holding the stack has a_keyword (ExtraDataList::HasKeyWordOnAlias), else whether
+			 * a_keywordForm has it for the stack's instance data; a null a_keywordForm asks the aliases alone. The stack
+			 * must have its extra data list.
+			 */
+			[[nodiscard]] bool HasKeyword(BGSKeyword* a_keyword, BGSKeywordForm* a_keywordForm) const
+			{
+				using func_t = decltype(&Stack::HasKeyword);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1385696, 2194057) };  // VR: tested
+				return func(this, a_keyword, a_keywordForm);
+			}
+
+			/**
+			 * Whether a menu shows a_other as one with this stack: the same flags apart from the equip slots and
+			 * kInvShouldEquip, and extra data in which ExtraDataList::CompareListForUI finds no difference.
+			 */
+			[[nodiscard]] bool IsUIEqual(const Stack& a_other) const
+			{
+				using func_t = decltype(&Stack::IsUIEqual);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1213434, 2194056) };  // VR: tested
+				return func(this, a_other);
 			}
 
 			// members
@@ -293,7 +321,7 @@ namespace RE
 			void WriteDataImpl(TESBoundObject&, BGSInventoryItem::Stack&) override;  // 00
 
 			// members
-			std::int32_t count;  // 10 - after a write, what is left to take where the stack had too few
+			std::int32_t count;  // 10 - after a write, the change applied: unchanged, or -(the stack's count) where it had too few
 		};
 		static_assert(sizeof(ModCountFunctor) == 0x18);
 
@@ -511,6 +539,147 @@ namespace RE
 			using func_t = decltype(&BGSInventoryItem::WriteStackData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(224388, 2194126) };  // VR: tested
 			return func(this, a_stack, a_writeFunc);
+		}
+
+		/**
+		 * Enchants the first stack with a_enchantment (a SetEnchantmentFunctor through WriteStackData), merges the stacks
+		 * and sends the change event.
+		 */
+		void Enchant(EnchantmentItem* a_enchantment)
+		{
+			using func_t = decltype(&BGSInventoryItem::Enchant);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1014412, 2194103) };  // VR: tested
+			return func(this, a_enchantment);
+		}
+
+		/**
+		 * How many equip slots the stacks hold: each stack's set Stack::Flag slot bits, added up.
+		 */
+		[[nodiscard]] std::uint32_t GetEquippedCount() const
+		{
+			using func_t = decltype(&BGSInventoryItem::GetEquippedCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(979200, 2194087) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Appends the equip slot (BGSEquipType::GetEquipSlot) of each slot bit of each equipped stack to a_slots, and
+		 * gives a_slots' size after.
+		 */
+		std::uint32_t GetEquippedSlots(BSScrapArray<BGSEquipSlot*>& a_slots) const
+		{
+			using func_t = decltype(&BGSInventoryItem::GetEquippedSlots);
+			static REL::Relocation<func_t> func{ REL::VariantID(1152019, 2194088, 0x1AED00) };  // VR: tested
+			return func(this, a_slots);
+		}
+
+		/**
+		 * The owner of the first stack whose extra data names one (ExtraDataList::GetOwner), null when none does.
+		 */
+		[[nodiscard]] TESForm* GetOwnerForm() const
+		{
+			using func_t = decltype(&BGSInventoryItem::GetOwnerForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(337265, 2194100) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * The value of the first a_count items, stack by stack, whose stack a_owner owns (or nobody owns, with
+		 * a_countUnowned), at the unit value of stack a_stackID; with a_countUnowned, a_count more units are added.
+		 */
+		[[nodiscard]] std::int32_t GetStealValue(TESForm* a_owner, std::uint32_t a_stackID, std::int32_t a_count, bool a_countUnowned) const
+		{
+			using func_t = decltype(&BGSInventoryItem::GetStealValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(510049, 2194101) };  // VR: tested
+			return func(this, a_owner, a_stackID, a_count, a_countUnowned);
+		}
+
+		/**
+		 * Lets a_writeFunc write to every stack a_compareFunc matches; nothing when a_writeFunc splits stacks
+		 * (shouldSplitStacks). Then merges and sends the change event for a valid a_owner, unless a_manualMerge.
+		 */
+		void MassWriteStackData(StackDataCompareFunctor& a_compareFunc, StackDataWriteFunctor& a_writeFunc, bool a_manualMerge, const ObjectRefHandle& a_owner)
+		{
+			using func_t = decltype(&BGSInventoryItem::MassWriteStackData);
+			static REL::Relocation<func_t> func{ REL::VariantID(144685, 2194125, 0x1B05E0) };  // VR: tested
+			return func(this, a_compareFunc, a_writeFunc, a_manualMerge, a_owner);
+		}
+
+		/**
+		 * Takes a_count off stack a_stackID (a ModCountFunctor, which stops at 0), then merges and sends the change event
+		 * for a valid a_owner, unless a_manualMerge. Gives how many it took: a_count, or the stack's count when it had
+		 * fewer; a_count too when no stack has a_stackID (nothing is taken then).
+		 */
+		std::uint32_t RemoveFromStack(std::uint32_t a_stackID, std::uint32_t a_count, bool a_manualMerge, const ObjectRefHandle& a_owner)
+		{
+			using func_t = decltype(&BGSInventoryItem::RemoveFromStack);
+			static REL::Relocation<func_t> func{ REL::RelocationID(361620, 2194105) };  // VR: tested
+			return func(this, a_stackID, a_count, a_manualMerge, a_owner);
+		}
+
+		/**
+		 * Unlinks a_stack from the item, first handing its equip and favorite state to a stack a menu shows as one with it.
+		 * False for a null stack, one the item doesn't have, or its only stack.
+		 */
+		bool RemoveStack(Stack* a_stack)
+		{
+			using func_t = decltype(&BGSInventoryItem::RemoveStack);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1266839, 2194104) };  // VR: tested
+			return func(this, a_stack);
+		}
+
+		/**
+		 * Sets or clears the slot bit of a_slot (BGSEquipType::GetEquipSlotIndex) and the lock on the stack whose extra
+		 * data matches a_extra (the first for null), skipping a locked one unless a_force. Equipping splits what is past
+		 * a_count off into a new last stack. Then merges the stacks.
+		 */
+		void SetEquipState(bool a_equipped, ExtraDataList* a_extra, BGSEquipSlot* a_slot, std::uint32_t a_count, bool a_locked, bool a_force)
+		{
+			using func_t = decltype(&BGSInventoryItem::SetEquipState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1376573, 2194094) };  // VR: tested
+			return func(this, a_equipped, a_extra, a_slot, a_count, a_locked, a_force);
+		}
+
+		/**
+		 * Sets or clears kEquipStateLocked on the equipped stack (the first stack when none is), merges the stacks and
+		 * sends the change event.
+		 */
+		void SetEquipStateLocked(bool a_locked)
+		{
+			using func_t = decltype(&BGSInventoryItem::SetEquipStateLocked);
+			static REL::Relocation<func_t> func{ REL::RelocationID(513077, 2194093) };  // VR: tested
+			return func(this, a_locked);
+		}
+
+		/**
+		 * Makes stack a_stackID a favorite in quickkey slot a_index (-1 for none); for a_stackID -1 every stack. Then
+		 * merges the stacks and sends the change event.
+		 */
+		void SetQuickkeyIndex(std::uint32_t a_stackID, std::int8_t a_index)
+		{
+			using func_t = decltype(&BGSInventoryItem::SetQuickkeyIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1349090, 2194096) };  // VR: tested
+			return func(this, a_stackID, a_index);
+		}
+
+		/**
+		 * Gives a_other this item's object and stacks: the two then share the same stack chain.
+		 */
+		void ShareWith(BGSInventoryItem& a_other) const
+		{
+			a_other.object = object;
+			a_other.stackData = stackData;
+		}
+
+		/**
+		 * Takes the favorite off when a stack of the item is one, else makes stack a_stackID a favorite without a
+		 * quickkey slot. Then merges the stacks and sends the change event.
+		 */
+		void ToggleFavorite(std::uint32_t a_stackID)
+		{
+			using func_t = decltype(&BGSInventoryItem::ToggleFavorite);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1508612, 2194097) };  // VR: tested
+			return func(this, a_stackID);
 		}
 
 		// members
