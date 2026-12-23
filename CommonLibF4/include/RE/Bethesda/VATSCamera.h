@@ -28,7 +28,8 @@ namespace RE
 	namespace VATSCamera
 	{
 		/**
-		 * A VATSCamera::BaseState of the engine's. Its fields are not mapped.
+		 * A VATSCamera::BaseState of the engine's. Its fields are not mapped. The engine allocates it together with
+		 * another object (0x250, that one at +0x140).
 		 */
 		class __declspec(novtable) LookAtCameraState :
 			public VATSCamera::BaseState  // 00
@@ -38,9 +39,9 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::VATSCamera__LookAtCameraState };
 
 			// members
-			std::uint8_t unk20[0x230];  // 20
+			std::uint8_t unk20[0x120];  // 20
 		};
-		static_assert(sizeof(LookAtCameraState) == 0x250);
+		static_assert(sizeof(LookAtCameraState) == 0x140);
 	}
 
 	namespace VATSCamera
