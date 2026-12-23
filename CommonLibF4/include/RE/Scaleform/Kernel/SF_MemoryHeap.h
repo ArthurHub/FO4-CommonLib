@@ -114,20 +114,21 @@ namespace RE::Scaleform
 		virtual ~MemoryHeap() = default;  // 00
 
 		// add
-		virtual void        CreateArena(std::size_t a_arena, SysAllocPaged* a_sysAlloc) = 0;                                                       // 01
-		virtual void        DestroyArena(std::size_t a_arena) = 0;                                                                                 // 02
-		virtual bool        ArenaIsEmpty(std::size_t a_arena) = 0;                                                                                 // 03
-		virtual MemoryHeap* CreateHeap(const char* a_name, const HeapDesc& a_desc) = 0;                                                            // 04
-		virtual void        SetLimitHandler(LimitHandler* a_handler) = 0;                                                                          // 05
-		virtual void        SetLimit(std::size_t a_newLimit) = 0;                                                                                  // 06
-		virtual void        AddRef() = 0;                                                                                                          // 07
-		virtual void        Release() = 0;                                                                                                         // 08
-		virtual void*       Alloc(std::size_t a_size, const AllocInfo* a_info = nullptr) = 0;                                                      // 09
-		virtual void*       Alloc(std::size_t a_size, std::size_t a_align, const AllocInfo* a_info = nullptr) = 0;                                 // 0A
+		virtual void        CreateArena(std::size_t a_arena, SysAllocPaged* a_sysAlloc) = 0;  // 01
+		virtual void        DestroyArena(std::size_t a_arena) = 0;                            // 02
+		virtual bool        ArenaIsEmpty(std::size_t a_arena) = 0;                            // 03
+		virtual MemoryHeap* CreateHeap(const char* a_name, const HeapDesc& a_desc) = 0;       // 04
+		virtual void        SetLimitHandler(LimitHandler* a_handler) = 0;                     // 05
+		virtual void        SetLimit(std::size_t a_newLimit) = 0;                             // 06
+		virtual void        AddRef() = 0;                                                     // 07
+		virtual void        Release() = 0;                                                    // 08
+		// the SDK's order: MSVC lays overloads out in the reverse of it, as the game has them
+		virtual void*       Alloc(std::size_t a_size, const AllocInfo* a_info = nullptr) = 0;                                                      // 0A
+		virtual void*       Alloc(std::size_t a_size, std::size_t a_align, const AllocInfo* a_info = nullptr) = 0;                                 // 09
 		virtual void*       Realloc(void* a_oldPtr, std::size_t a_newSize) = 0;                                                                    // 0B
 		virtual void        Free(void* a_ptr) = 0;                                                                                                 // 0C
-		virtual void*       AllocAutoHeap(const void* a_thisPtr, std::size_t a_size, const AllocInfo* a_info = nullptr) = 0;                       // 0D
-		virtual void*       AllocAutoHeap(const void* a_thisPtr, std::size_t a_size, std::size_t a_align, const AllocInfo* a_info = nullptr) = 0;  // 0E
+		virtual void*       AllocAutoHeap(const void* a_thisPtr, std::size_t a_size, const AllocInfo* a_info = nullptr) = 0;                       // 0E
+		virtual void*       AllocAutoHeap(const void* a_thisPtr, std::size_t a_size, std::size_t a_align, const AllocInfo* a_info = nullptr) = 0;  // 0D
 		virtual MemoryHeap* GetAllocHeap(const void* a_thisPtr) = 0;                                                                               // 0F
 		virtual std::size_t GetUsableSize(const void* a_ptr) = 0;                                                                                  // 10
 		virtual void*       AllocSysDirect(std::size_t a_size) = 0;                                                                                // 11
