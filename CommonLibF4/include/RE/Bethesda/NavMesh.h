@@ -148,7 +148,8 @@ namespace RE
 		}
 
 		/**
-		 * Lets the door turn the numeric IDs it was read with into its objects through a_visitor.
+		 * Lets the door turn the numeric IDs it was read with into its objects through a_visitor. It calls the door
+		 * at once: a portal without a door crashes.
 		 */
 		void FixupNumericID(BSPathingNumericIDVisitor& a_visitor)
 		{
@@ -1226,7 +1227,8 @@ namespace RE
 		}
 
 		/**
-		 * Turns the numeric IDs read into pointers through a_visitor: the edge portals' and the door portals'.
+		 * Turns the numeric IDs read into pointers through a_visitor: parentCell's first (its FixupNumericID), then the
+		 * edge portals' and the door portals'. The navmesh needs a parentCell, and each door portal a door.
 		 */
 		void FixupNumericIDs(BSPathingNumericIDVisitor& a_visitor)
 		{

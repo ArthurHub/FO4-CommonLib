@@ -587,7 +587,8 @@ namespace RE
 		}
 
 		/**
-		 * Empties the world's cell map; the cells themselves aren't freed.
+		 * Empties the world's cell map and destroys each cell in it (its deleting destructor, OG 1370412), so no
+		 * pointer to one of them stays valid. Does nothing for a world with form flag 0x4000.
 		 */
 		void ClearCellMap()
 		{

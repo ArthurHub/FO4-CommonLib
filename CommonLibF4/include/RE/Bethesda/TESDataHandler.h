@@ -267,8 +267,8 @@ namespace RE
 		}
 
 		/**
-		 * Data load only (see CompileFilesID): finds an exterior cell by editor ID in the plugin files (the console's
-		 * coc), gives its grid place in a_cellX / a_cellY and returns its world, or null.
+		 * Finds an exterior cell by editor ID in the plugin files, gives its grid place in a_cellX / a_cellY and returns
+		 * its world, or null. Not data load only: VR's console coc calls it in play (1.11.240's coc takes another path).
 		 */
 		TESWorldSpace* GetExtCellDataFromFileByEditorID(const char* a_editorID, std::int32_t& a_cellX, std::int32_t& a_cellY)
 		{

@@ -1414,7 +1414,8 @@ namespace RE
 				return func(this, a_target, a_mode, a_slice);
 			}
 
-			// Binds the targets set with the two above now, not at the next draw.
+			// Sets the viewport from the current targets' size (scaled by dynamic resolution unless it is off) and marks it
+			// changed (OG 158420 -> 689998). The targets themselves reach D3D11 with the next draw.
 			void ApplyRenderTargets()
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::ApplyRenderTargets);
