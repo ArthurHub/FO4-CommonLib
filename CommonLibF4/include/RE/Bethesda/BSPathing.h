@@ -1196,7 +1196,8 @@ namespace RE
 	static_assert(sizeof(MovementMessageActorCollision) == 0x18);
 
 	/**
-	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 * A MovementMessage about a path. Its one field, a reference-counted pointer at 10 its constructor copies and its
+	 * destructor releases, is not mapped; each of its messages adds a field at 18.
 	 */
 	class __declspec(novtable) MovementMessagePathEvent :
 		public MovementMessage  // 00
@@ -1206,12 +1207,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessagePathEvent };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		std::uint64_t unk10;  // 10
 	};
-	static_assert(sizeof(MovementMessagePathEvent) == 0x20);
+	static_assert(sizeof(MovementMessagePathEvent) == 0x18);
 
 	/**
-	 * A MovementMessagePathEvent of the engine's. It adds no fields to MovementMessagePathEvent.
+	 * A MovementMessagePathEvent of the engine's. Its own field at 18 is not mapped.
 	 */
 	class __declspec(novtable) MovementMessageNewPath :
 		public MovementMessagePathEvent  // 00
@@ -1219,6 +1220,9 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::MovementMessageNewPath };
 		static constexpr auto VTABLE{ VTABLE::MovementMessageNewPath };
+
+		// members
+		std::uint64_t unk18;  // 18
 	};
 	static_assert(sizeof(MovementMessageNewPath) == 0x20);
 
@@ -1370,7 +1374,7 @@ namespace RE
 	static_assert(sizeof(MovementMessageFreezeDirection) == 0x18);
 
 	/**
-	 * A MovementMessagePathEvent of the engine's. It adds no fields to MovementMessagePathEvent.
+	 * A MovementMessagePathEvent of the engine's. Its own field at 18 is not mapped.
 	 */
 	class __declspec(novtable) MovementMessagePathCleared :
 		public MovementMessagePathEvent  // 00
@@ -1378,11 +1382,14 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::MovementMessagePathCleared };
 		static constexpr auto VTABLE{ VTABLE::MovementMessagePathCleared };
+
+		// members
+		std::uint64_t unk18;  // 18
 	};
 	static_assert(sizeof(MovementMessagePathCleared) == 0x20);
 
 	/**
-	 * A MovementMessagePathEvent of the engine's. It adds no fields to MovementMessagePathEvent.
+	 * A MovementMessagePathEvent of the engine's. Its own field at 18 is not mapped.
 	 */
 	class __declspec(novtable) MovementMessagePathComplete :
 		public MovementMessagePathEvent  // 00
@@ -1390,11 +1397,14 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::MovementMessagePathComplete };
 		static constexpr auto VTABLE{ VTABLE::MovementMessagePathComplete };
+
+		// members
+		std::uint64_t unk18;  // 18
 	};
 	static_assert(sizeof(MovementMessagePathComplete) == 0x20);
 
 	/**
-	 * A MovementMessagePathEvent of the engine's. It adds no fields to MovementMessagePathEvent.
+	 * A MovementMessagePathEvent of the engine's. Its own field at 18 is not mapped.
 	 */
 	class __declspec(novtable) MovementMessagePathFailed :
 		public MovementMessagePathEvent  // 00
@@ -1402,6 +1412,9 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::MovementMessagePathFailed };
 		static constexpr auto VTABLE{ VTABLE::MovementMessagePathFailed };
+
+		// members
+		std::uint64_t unk18;  // 18
 	};
 	static_assert(sizeof(MovementMessagePathFailed) == 0x20);
 
