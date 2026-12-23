@@ -34,19 +34,20 @@ namespace RE
 		virtual ~hkMemorySystem() = default;  // 00
 
 		// add
-		virtual hkMemoryRouter*    MainInit(const FrameInfo& a_info, hkFlags<FlagBits, std::int32_t> a_flags) = 0;                         // 01
-		virtual hkResult           MainQuit(hkFlags<FlagBits, std::int32_t> a_flags) = 0;                                                  // 02
-		virtual void               ThreadInit(hkMemoryRouter& a_router, const char* a_name, hkFlags<FlagBits, std::int32_t> a_flags) = 0;  // 03
-		virtual void               ThreadQuit(hkMemoryRouter& a_router, hkFlags<FlagBits, std::int32_t> a_flags) = 0;                      // 04
-		virtual hkResult           GetHeapSoftLimit([[maybe_unused]] std::int32_t a_numBytes) { return { hkResultEnum::kFailure }; }       // 05
-		virtual std::int32_t       GetHeapSoftLimit() const { return -1; }                                                                 // 06
-		virtual bool               SolverCanAllocSingleBlock([[maybe_unused]] std::int32_t a_numBytes) { return true; }                    // 07
-		virtual bool               HeapCanAllocTotal([[maybe_unused]] std::int32_t a_numBytes) { return true; }                            // 08
-		virtual void               PrintStatistics(hkOstream& a_ostr) const = 0;                                                           // 09
-		virtual void               GetMemoryStatistics(MemoryStatistics&) = 0;                                                             // 0A
-		virtual hkMemoryAllocator* GetUncachedLockedHeapAllocator() = 0;                                                                   // 0B
-		virtual void               GarbageCollectThread([[maybe_unused]] hkMemoryRouter& a_router) { return; }                             // 0C
-		virtual void               GarbageCollectShared() { return; }                                                                      // 0D
+		virtual hkMemoryRouter* MainInit(const FrameInfo& a_info, hkFlags<FlagBits, std::int32_t> a_flags) = 0;                         // 01
+		virtual hkResult        MainQuit(hkFlags<FlagBits, std::int32_t> a_flags) = 0;                                                  // 02
+		virtual void            ThreadInit(hkMemoryRouter& a_router, const char* a_name, hkFlags<FlagBits, std::int32_t> a_flags) = 0;  // 03
+		virtual void            ThreadQuit(hkMemoryRouter& a_router, hkFlags<FlagBits, std::int32_t> a_flags) = 0;                      // 04
+		// MSVC lays overloads out in the reverse of their order here, which is the game's
+		virtual std::int32_t       GetHeapSoftLimit() const { return -1; }                                                            // 06
+		virtual hkResult           GetHeapSoftLimit([[maybe_unused]] std::int32_t a_numBytes) { return { hkResultEnum::kFailure }; }  // 05
+		virtual bool               SolverCanAllocSingleBlock([[maybe_unused]] std::int32_t a_numBytes) { return true; }               // 07
+		virtual bool               HeapCanAllocTotal([[maybe_unused]] std::int32_t a_numBytes) { return true; }                       // 08
+		virtual void               PrintStatistics(hkOstream& a_ostr) const = 0;                                                      // 09
+		virtual void               GetMemoryStatistics(MemoryStatistics&) = 0;                                                        // 0A
+		virtual hkMemoryAllocator* GetUncachedLockedHeapAllocator() = 0;                                                              // 0B
+		virtual void               GarbageCollectThread([[maybe_unused]] hkMemoryRouter& a_router) { return; }                        // 0C
+		virtual void               GarbageCollectShared() { return; }                                                                 // 0D
 
 		virtual void GarbageCollect()  // 0E
 		{
