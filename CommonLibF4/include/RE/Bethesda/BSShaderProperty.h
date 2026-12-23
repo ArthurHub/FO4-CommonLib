@@ -190,7 +190,7 @@ namespace RE
 			void ClearAfter(BSRenderPass* a_pass)
 			{
 				using func_t = decltype(&RenderPassArray::ClearAfter);
-				static REL::Relocation<func_t> func{ REL::VariantID(922785, 2316271, 0x278E450) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(922785, 2316271, 0x278E450) };  // VR: tested
 				return func(this, a_pass);
 			}
 
@@ -366,7 +366,7 @@ namespace RE
 		void SetPreRegisteredMaterial(BSShaderMaterial* a_material)
 		{
 			using func_t = decltype(&BSShaderProperty::SetPreRegisteredMaterial);
-			static REL::Relocation<func_t> func{ REL::VariantID(1224336, 2316286, 0x278EFE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1224336, 2316286, 0x278EFE0) };  // VR: tested
 			return func(this, a_material);
 		}
 
@@ -477,7 +477,7 @@ namespace RE
 		[[nodiscard]] static BSLightingShaderProperty* FindPerPixelLighting_Recurse(NiNode* a_node)
 		{
 			using func_t = decltype(&BSLightingShaderProperty::FindPerPixelLighting_Recurse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1101284, 2316427) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1101284, 2316427) };  // VR: tested
 			return func(a_node);
 		}
 

@@ -1954,7 +1954,7 @@ namespace RE
 		static void Apply(NiAVObject* a_object, BGSMaterialSwap* a_swap, float a_componentColorIndex, float a_instanceColorIndex, void* a_queuedHandles)
 		{
 			using func_t = decltype(&BGSModelMaterialSwap::Apply);
-			static REL::Relocation<func_t> func{ REL::RelocationID(708895, 2189271) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(708895, 2189271) };  // VR: tested
 			return func(a_object, a_swap, a_componentColorIndex, a_instanceColorIndex, a_queuedHandles);
 		}
 

@@ -617,7 +617,7 @@ namespace RE
 		void RemoveQuestAlias(const ObjectRefHandle& a_ref, BGSRefAlias& a_alias)
 		{
 			using func_t = decltype(&BGSInventoryList::RemoveQuestAlias);
-			static REL::Relocation<func_t> func{ REL::RelocationID(232222, 2194189) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(232222, 2194189) };  // VR: tested
 			return func(this, a_ref, a_alias);
 		}
 

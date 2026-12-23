@@ -188,7 +188,7 @@ namespace RE
 		void Init()
 		{
 			using func_t = decltype(&BSFadeNode::Init);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1211707, 2316458) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1211707, 2316458) };  // VR: tested
 			return func(this);
 		}
 
@@ -198,7 +198,7 @@ namespace RE
 		void SetRange(float a_near, float a_far)
 		{
 			using func_t = decltype(&BSFadeNode::SetRange);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1164193, 2316471) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1164193, 2316471) };  // VR: tested
 			return func(this, a_near, a_far);
 		}
 

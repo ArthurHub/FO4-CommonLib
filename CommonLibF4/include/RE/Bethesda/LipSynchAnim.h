@@ -57,7 +57,7 @@ namespace RE
 		bool GetPhonemesForTime(float a_time, float* a_phonemes, std::uint32_t a_count, SEX a_sex) const
 		{
 			using func_t = decltype(&LipSynchAnim::GetPhonemesForTime);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1111855, 2194621) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1111855, 2194621) };  // VR: tested
 			return func(this, a_time, a_phonemes, a_count, a_sex);
 		}
 

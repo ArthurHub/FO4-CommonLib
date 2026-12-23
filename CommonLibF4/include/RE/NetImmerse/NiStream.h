@@ -128,7 +128,7 @@ namespace RE
 		static void RegisterPostProcessFunction(void (*a_function)(NiStream&, NiObject*))
 		{
 			using func_t = decltype(&NiStream::RegisterPostProcessFunction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(466016, 2270599) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(466016, 2270599) };  // VR: tested
 			return func(a_function);
 		}
 
@@ -138,7 +138,7 @@ namespace RE
 		static void UnregisterPostProcessFunction(void (*a_function)(NiStream&, NiObject*))
 		{
 			using func_t = decltype(&NiStream::UnregisterPostProcessFunction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(200468, 2270600) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(200468, 2270600) };  // VR: tested
 			return func(a_function);
 		}
 

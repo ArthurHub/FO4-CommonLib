@@ -1318,7 +1318,7 @@ namespace RE
 		void AddQueuedItem(Actor* a_actor, bool a_equip, TESBoundObject* a_object, ObjectEquipParams& a_params)
 		{
 			using func_t = decltype(&AIProcess::AddQueuedItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1338223, 2232307) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1338223, 2232307) };  // VR: tested
 			return func(this, a_actor, a_equip, a_object, a_params);
 		}
 

@@ -511,7 +511,7 @@ namespace RE
 			void SetVertexBuffer(TriShape* a_triShape, VertexBuffer* a_vertexBuffer)
 			{
 				using func_t = decltype(&Renderer::SetVertexBuffer);
-				static REL::Relocation<func_t> func{ REL::RelocationID(652469, 2277261) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(652469, 2277261) };  // VR: tested
 				return func(this, a_triShape, a_vertexBuffer);
 			}
 
@@ -522,7 +522,7 @@ namespace RE
 			[[nodiscard]] DynamicTriShape* CreateDynamicTriShape(void* a_vertexData, std::uint32_t a_vertexDataSize, std::uint64_t a_vertexDesc, std::uint32_t a_arg4, std::uint16_t* a_indices, std::uint32_t a_arg6)
 			{
 				using func_t = decltype(&Renderer::CreateDynamicTriShape);
-				static REL::Relocation<func_t> func{ REL::RelocationID(946526, 2276852) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(946526, 2276852) };  // VR: tested
 				return func(this, a_vertexData, a_vertexDataSize, a_vertexDesc, a_arg4, a_indices, a_arg6);
 			}
 

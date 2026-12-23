@@ -77,7 +77,7 @@ namespace RE
 		void DeactivateAll(float a_easeOutTime)
 		{
 			using func_t = decltype(&NiControllerManager::DeactivateAll);
-			static REL::Relocation<func_t> func{ REL::RelocationID(597628, 2201391) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(597628, 2201391) };  // VR: tested
 			return func(this, a_easeOutTime);
 		}
 
@@ -160,7 +160,7 @@ namespace RE
 		void Update(float a_time, bool a_updateInterpolators)
 		{
 			using func_t = decltype(&NiControllerSequence::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(687157, 2271858) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(687157, 2271858) };  // VR: tested
 			return func(this, a_time, a_updateInterpolators);
 		}
 
