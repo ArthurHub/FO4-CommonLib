@@ -239,5 +239,45 @@ namespace RE
 #else
 	static_assert(sizeof(NiBSPNode) == 0x160);
 #endif
+
+	/**
+	 * A NiNode of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSFaceGenNiNode :
+		public NiNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSFaceGenNiNode };
+		static constexpr auto VTABLE{ VTABLE::BSFaceGenNiNode };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSFaceGenNiNode };
+
+		// members
+		std::uint8_t unk140[0x50];  // 140 (VR 180)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSFaceGenNiNode) == 0x1D0);
+#else
+	static_assert(sizeof(BSFaceGenNiNode) == 0x190);
+#endif
+
+	/**
+	 * A NiNode of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSMasterParticleSystem :
+		public NiNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSMasterParticleSystem };
+		static constexpr auto VTABLE{ VTABLE::BSMasterParticleSystem };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSMasterParticleSystem };
+
+		// members
+		std::uint8_t unk140[0x40];  // 140 (VR 180)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSMasterParticleSystem) == 0x1C0);
+#else
+	static_assert(sizeof(BSMasterParticleSystem) == 0x180);
+#endif
 }
 #undef RUNTIME_DATA_CONTENT

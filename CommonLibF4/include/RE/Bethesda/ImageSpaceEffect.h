@@ -596,4 +596,19 @@ namespace RE
 		std::uint8_t unk08[0x88];  // 08
 	};
 	static_assert(sizeof(ImageSpaceShaderParam) == 0x90);
+
+	/**
+	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ImageSpaceEffectModMenu :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectModMenu };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectModMenu };
+
+		// members
+		std::uint8_t unkB0[0x10];  // B0
+	};
+	static_assert(sizeof(ImageSpaceEffectModMenu) == 0xC0);
 }

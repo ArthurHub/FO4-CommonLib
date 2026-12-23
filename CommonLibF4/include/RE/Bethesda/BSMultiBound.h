@@ -220,4 +220,20 @@ namespace RE
 #else
 	static_assert(sizeof(BSMultiBoundRoom) == 0x1B0);
 #endif
+
+	/**
+	 * A BSMultiBoundAABB of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSMultiBoundOBB :
+		public BSMultiBoundAABB  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSMultiBoundOBB };
+		static constexpr auto VTABLE{ VTABLE::BSMultiBoundOBB };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSMultiBoundOBB };
+
+		// members
+		std::uint8_t unk40[0x30];  // 40
+	};
+	static_assert(sizeof(BSMultiBoundOBB) == 0x70);
 }

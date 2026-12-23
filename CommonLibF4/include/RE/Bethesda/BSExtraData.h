@@ -5925,4 +5925,20 @@ namespace RE
 		std::uint8_t unk18[0x8];  // 18
 	};
 	static_assert(sizeof(ExtraSavedHavokData) == 0x20);
+
+	/**
+	 * The `kGhost` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraGhost :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraGhost };
+		static constexpr auto VTABLE{ VTABLE::ExtraGhost };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kGhost };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraGhost) == 0x20);
 }

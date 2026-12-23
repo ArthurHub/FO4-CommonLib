@@ -2847,6 +2847,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ExamineMenu };
 		static constexpr auto VTABLE{ VTABLE::ExamineMenu };
+		class FXExamineMenu;
 		static constexpr auto MENU_NAME{ "ExamineMenu"sv };
 
 		enum class INSPECT_MODE_STATE
@@ -4614,4 +4615,19 @@ namespace RE
 		std::uint8_t unkB0[0x2C0];  // 0B0
 	};
 	static_assert(sizeof(Workshop_CaravanMenu::FXWorkshopCaravanMenu) == 0x370);
+
+	/**
+	 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExamineMenu::FXExamineMenu :
+		public BSGFxShaderFXTarget  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExamineMenu__FXExamineMenu };
+		static constexpr auto VTABLE{ VTABLE::ExamineMenu__FXExamineMenu };
+
+		// members
+		std::uint8_t unkB0[0x880];  // B0
+	};
+	static_assert(sizeof(ExamineMenu::FXExamineMenu) == 0x930);
 }

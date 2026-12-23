@@ -58,4 +58,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpMxContactSolver };
 	};
 	static_assert(sizeof(hknpMxContactSolver) == 0x10);
+
+	/**
+	 * A hknpConstraintSolver of the engine's. It adds no fields to hknpConstraintSolver.
+	 */
+	class __declspec(novtable) hknpConstraintAtomSolver :
+		public hknpConstraintSolver  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpConstraintAtomSolver };
+		static constexpr auto VTABLE{ VTABLE::hknpConstraintAtomSolver };
+	};
+	static_assert(sizeof(hknpConstraintAtomSolver) == 0x10);
 }

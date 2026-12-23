@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BGSMod.h"
+#include "RE/Bethesda/BSFadeNode.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSStringT.h"
@@ -438,6 +439,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BGSStaticCollection };
 		static constexpr auto VTABLE{ VTABLE::BGSStaticCollection };
+		class RootFacade;
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kSCOL };
 
 		struct REF_COL_DATA
@@ -1481,4 +1483,26 @@ namespace RE
 		BGSDualCastDataDEF data;  // 68
 	};
 	static_assert(sizeof(BGSDualCastData) == 0x98);
+
+	/**
+	 * A BSFadeNode of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSStaticCollection::RootFacade :
+		public BSFadeNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSStaticCollection__RootFacade };
+		static constexpr auto VTABLE{ VTABLE::BGSStaticCollection__RootFacade };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BGSStaticCollection__RootFacade };
+
+		// members
+#if !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk1C0[0x10];  // 1C0 (VR 200)
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BGSStaticCollection::RootFacade) == 0x210);
+#elif !defined(ENABLE_FALLOUT_VR)
+	static_assert(sizeof(BGSStaticCollection::RootFacade) == 0x1D0);
+#endif
 }

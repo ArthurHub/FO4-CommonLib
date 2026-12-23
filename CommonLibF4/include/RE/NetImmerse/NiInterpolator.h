@@ -458,4 +458,20 @@ namespace RE
 		std::uint8_t unk18[0x50];  // 18
 	};
 	static_assert(sizeof(NiLookAtInterpolator) == 0x68);
+
+	/**
+	 * A NiKeyBasedInterpolator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiFloatInterpolator :
+		public NiKeyBasedInterpolator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiFloatInterpolator };
+		static constexpr auto VTABLE{ VTABLE::NiFloatInterpolator };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::NiFloatInterpolator };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(NiFloatInterpolator) == 0x30);
 }

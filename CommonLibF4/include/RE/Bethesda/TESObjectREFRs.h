@@ -2872,4 +2872,22 @@ namespace RE
 		std::uint32_t      flags;           // 148
 	};
 	static_assert(sizeof(Hazard) == 0x150);
+
+	struct BeamProjectileImpactEvent;
+
+	/**
+	 * A Explosion of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ChainExplosion :
+		public Explosion,                               // 00
+		public BSTEventSink<BeamProjectileImpactEvent>  // 600
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ChainExplosion };
+		static constexpr auto VTABLE{ VTABLE::ChainExplosion };
+
+		// members
+		std::uint8_t unk608[0x68];  // 608
+	};
+	static_assert(sizeof(ChainExplosion) == 0x670);
 }

@@ -104,4 +104,27 @@ namespace RE
 		std::uint8_t unk50[0x8];  // 50
 	};
 	static_assert(sizeof(hknpSafeEaseConstraintsAction) == 0x58);
+
+	/**
+	 * A hknpUnaryAction of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpVehicleInstance :
+		public hknpUnaryAction  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpVehicleInstance };
+		static constexpr auto VTABLE{ VTABLE::hknpVehicleInstance };
+
+		// add
+		virtual void Unk_0A();  // 0A - hknpVehicleInstance::init
+		virtual void Unk_0B();  // 0B - hknpVehicleInstance::calcCurrentPositionAndRotation
+		virtual void Unk_0C();  // 0C
+		virtual void Unk_0D();  // 0D - hknpVehicleInstance::calcKMPH
+		virtual void Unk_0E();  // 0E - hknpVehicleInstance::calcMPH
+		virtual void Unk_0F();  // 0F
+
+		// members
+		std::uint8_t unk20[0x100];  // 20
+	};
+	static_assert(sizeof(hknpVehicleInstance) == 0x120);
 }

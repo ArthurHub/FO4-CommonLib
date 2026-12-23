@@ -5906,6 +5906,40 @@ namespace RE
 		virtual void Unk_00();  // 00
 	};
 	static_assert(sizeof(TESWeather::SkyStaticFunctor) == 0x8);
+
+	/**
+	 * A TESForm of the engine's. It adds no fields to TESForm.
+	 */
+	class __declspec(novtable) BGSReferenceGroup :
+		public TESForm  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSReferenceGroup };
+		static constexpr auto VTABLE{ VTABLE::BGSReferenceGroup };
+	};
+	static_assert(sizeof(BGSReferenceGroup) == 0x20);
+
+	/**
+	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESRegionDataObjects :
+		public TESRegionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESRegionDataObjects };
+		static constexpr auto VTABLE{ VTABLE::TESRegionDataObjects };
+
+		// add
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A
+		virtual void Unk_0B();  // 0B
+		virtual void Unk_0C();  // 0C
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(TESRegionDataObjects) == 0x20);
 }
 
 namespace std

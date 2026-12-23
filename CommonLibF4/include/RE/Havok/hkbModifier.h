@@ -939,4 +939,139 @@ namespace RE
 		std::uint8_t unk58[0x48];  // 58
 	};
 	static_assert(sizeof(hkbTwistModifier) == 0xA0);
+
+	/**
+	 * A hkbModifier of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSAlignBoneModifier :
+		public hkbModifier  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSAlignBoneModifier };
+		static constexpr auto VTABLE{ VTABLE::BSAlignBoneModifier };
+
+		// members
+		std::uint8_t unk58[0x88];  // 58
+	};
+	static_assert(sizeof(BSAlignBoneModifier) == 0xE0);
+
+	/**
+	 * A hkbModifier of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSAssignVariablesModifier :
+		public hkbModifier  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSAssignVariablesModifier };
+		static constexpr auto VTABLE{ VTABLE::BSAssignVariablesModifier };
+
+		// members
+		std::uint8_t unk58[0xC0];  // 58
+	};
+	static_assert(sizeof(BSAssignVariablesModifier) == 0x118);
+
+	/**
+	 * A hkbModifier of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSDirectAtCapturePoseModifier :
+		public hkbModifier  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSDirectAtCapturePoseModifier };
+		static constexpr auto VTABLE{ VTABLE::BSDirectAtCapturePoseModifier };
+
+		// members
+		std::uint8_t unk58[0x8];  // 58
+	};
+	static_assert(sizeof(BSDirectAtCapturePoseModifier) == 0x60);
+
+	/**
+	 * A hkbModifier of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLimbCycleModifier :
+		public hkbModifier  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLimbCycleModifier };
+		static constexpr auto VTABLE{ VTABLE::BSLimbCycleModifier };
+
+		// members
+		std::uint8_t unk58[0x50];  // 58
+	};
+	static_assert(sizeof(BSLimbCycleModifier) == 0xA8);
+
+	/**
+	 * A hkbModifier of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLimbIKModifier :
+		public hkbModifier  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLimbIKModifier };
+		static constexpr auto VTABLE{ VTABLE::BSLimbIKModifier };
+
+		// members
+		std::uint8_t unk58[0x28];  // 58
+	};
+	static_assert(sizeof(BSLimbIKModifier) == 0x80);
+
+	/**
+	 * A hkbModifier of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSLookAtCapturePoseModifier :
+		public hkbModifier  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLookAtCapturePoseModifier };
+		static constexpr auto VTABLE{ VTABLE::BSLookAtCapturePoseModifier };
+
+		// members
+		std::uint8_t unk58[0x8];  // 58
+	};
+	static_assert(sizeof(BSLookAtCapturePoseModifier) == 0x60);
+
+	/**
+	 * A hkbModifier of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSRandomAlarmModifier :
+		public hkbModifier  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSRandomAlarmModifier };
+		static constexpr auto VTABLE{ VTABLE::BSRandomAlarmModifier };
+
+		// members
+		std::uint8_t unk58[0x20];  // 58
+	};
+	static_assert(sizeof(BSRandomAlarmModifier) == 0x78);
+
+	/**
+	 * A hkbModifier of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSReverseSpineTwistModifier :
+		public hkbModifier  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSReverseSpineTwistModifier };
+		static constexpr auto VTABLE{ VTABLE::BSReverseSpineTwistModifier };
+
+		// members
+		std::uint8_t unk58[0xA8];  // 58
+	};
+	static_assert(sizeof(BSReverseSpineTwistModifier) == 0x100);
+
+	/**
+	 * A hkbModifier of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSRootTwistModifier :
+		public hkbModifier  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSRootTwistModifier };
+		static constexpr auto VTABLE{ VTABLE::BSRootTwistModifier };
+
+		// members
+		std::uint8_t unk58[0x38];  // 58
+	};
+	static_assert(sizeof(BSRootTwistModifier) == 0x90);
 }

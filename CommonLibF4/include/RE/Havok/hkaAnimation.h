@@ -183,4 +183,19 @@ namespace RE
 		std::uint8_t unk38[0x8];  // 38
 	};
 	static_assert(sizeof(hkaReferencePoseAnimation) == 0x40);
+
+	/**
+	 * A hkaAnimation of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkaQuantizedAnimation :
+		public hkaAnimation  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkaQuantizedAnimation };
+		static constexpr auto VTABLE{ VTABLE::hkaQuantizedAnimation };
+
+		// members
+		std::uint8_t unk38[0x20];  // 38
+	};
+	static_assert(sizeof(hkaQuantizedAnimation) == 0x58);
 }

@@ -94,4 +94,19 @@ namespace RE
 		std::uint8_t unk10[0x8];  // 10
 	};
 	static_assert(sizeof(hknpApiCommandProcessor) == 0x18);
+
+	/**
+	 * A hkSecondaryCommandDispatcher of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpInternalCommandProcessor :
+		public hkSecondaryCommandDispatcher  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpInternalCommandProcessor };
+		static constexpr auto VTABLE{ VTABLE::hknpInternalCommandProcessor };
+
+		// members
+		std::uint8_t unk10[0x18];  // 10
+	};
+	static_assert(sizeof(hknpInternalCommandProcessor) == 0x28);
 }

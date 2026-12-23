@@ -644,4 +644,55 @@ namespace RE
 		std::uint8_t unk70[0x18];  // 70
 	};
 	static_assert(sizeof(BSDistantTreeShaderProperty) == 0x88);
+
+	/**
+	 * A BSLightingShaderProperty of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSGrassShaderProperty :
+		public BSLightingShaderProperty  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSGrassShaderProperty };
+		static constexpr auto VTABLE{ VTABLE::BSGrassShaderProperty };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSGrassShaderProperty };
+
+		// members
+		std::uint8_t unkE8[0x50];  // E8 (VR 1D0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSGrassShaderProperty) == 0x220);
+#else
+	static_assert(sizeof(BSGrassShaderProperty) == 0x138);
+#endif
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) BSShaderProperty::ForEachVisitor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSShaderProperty__ForEachVisitor };
+		static constexpr auto VTABLE{ VTABLE::BSShaderProperty__ForEachVisitor };
+
+		// add
+		virtual ~ForEachVisitor();  // 00
+		virtual void Unk_01();      // 01
+	};
+	static_assert(sizeof(BSShaderProperty::ForEachVisitor) == 0x8);
+
+	/**
+	 * A BSShaderProperty of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSWaterShaderProperty :
+		public BSShaderProperty  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSWaterShaderProperty };
+		static constexpr auto VTABLE{ VTABLE::BSWaterShaderProperty };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSWaterShaderProperty };
+
+		// members
+		std::uint8_t unk70[0x50];  // 70
+	};
+	static_assert(sizeof(BSWaterShaderProperty) == 0xC0);
 }

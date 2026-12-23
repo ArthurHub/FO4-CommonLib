@@ -492,4 +492,79 @@ namespace RE
 		std::uint8_t unk30[0x48];  // 30
 	};
 	static_assert(sizeof(hkbStateMachine::StateInfo) == 0x78);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSGamebryoSequenceGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSGamebryoSequenceGenerator };
+		static constexpr auto VTABLE{ VTABLE::BGSGamebryoSequenceGenerator };
+
+		// members
+		std::uint8_t unk88[0x30];  // 88
+	};
+	static_assert(sizeof(BGSGamebryoSequenceGenerator) == 0xB8);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSBoneSwitchGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSBoneSwitchGenerator };
+		static constexpr auto VTABLE{ VTABLE::BSBoneSwitchGenerator };
+
+		// members
+		std::uint8_t unk88[0x28];  // 88
+	};
+	static_assert(sizeof(BSBoneSwitchGenerator) == 0xB0);
+
+	/**
+	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSBoneSwitchGeneratorBoneData :
+		public hkbBindable  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSBoneSwitchGeneratorBoneData };
+		static constexpr auto VTABLE{ VTABLE::BSBoneSwitchGeneratorBoneData };
+
+		// members
+		std::uint8_t unk30[0x10];  // 30
+	};
+	static_assert(sizeof(BSBoneSwitchGeneratorBoneData) == 0x40);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSRetargetBodyBlend :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSRetargetBodyBlend };
+		static constexpr auto VTABLE{ VTABLE::BSRetargetBodyBlend };
+
+		// members
+		std::uint8_t unk88[0x28];  // 88
+	};
+	static_assert(sizeof(BSRetargetBodyBlend) == 0xB0);
+
+	/**
+	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) DynamicAnimationTaggingGenerator :
+		public hkbGenerator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DynamicAnimationTaggingGenerator };
+		static constexpr auto VTABLE{ VTABLE::DynamicAnimationTaggingGenerator };
+
+		// members
+		std::uint8_t unk88[0x18];  // 88
+	};
+	static_assert(sizeof(DynamicAnimationTaggingGenerator) == 0xA0);
 }

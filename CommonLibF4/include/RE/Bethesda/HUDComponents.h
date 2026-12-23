@@ -930,4 +930,19 @@ namespace RE
 		std::uint8_t unkB8[0x60];  // B8
 	};
 	static_assert(sizeof(HUDCompassMarker) == 0x118);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDPerkVaultBoy :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDPerkVaultBoy };
+		static constexpr auto VTABLE{ VTABLE::HUDPerkVaultBoy };
+
+		// members
+		std::uint8_t unkF8[0x58];  // F8
+	};
+	static_assert(sizeof(HUDPerkVaultBoy) == 0x150);
 }

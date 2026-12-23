@@ -233,4 +233,16 @@ namespace RE
 		float         decayTime;    // 3C
 	};
 	static_assert(sizeof(MonitorAPO) == 0x40);
+
+	/**
+	 * A BSAudioListener of the engine's. It adds no fields to BSAudioListener.
+	 */
+	class __declspec(novtable) BSNullImplAudioListener :
+		public BSAudioListener  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSNullImplAudioListener };
+		static constexpr auto VTABLE{ VTABLE::BSNullImplAudioListener };
+	};
+	static_assert(sizeof(BSNullImplAudioListener) == 0x48);
 }

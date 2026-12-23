@@ -68,4 +68,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclStaticShadowBuffer };
 	};
 	static_assert(sizeof(hclStaticShadowBuffer) == 0x110);
+
+	namespace BSClothUtils
+	{
+		/**
+		 * A hclBuffer of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) BSTriShapeBuffer :
+			public hclBuffer  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSClothUtils__BSTriShapeBuffer };
+			static constexpr auto VTABLE{ VTABLE::BSClothUtils__BSTriShapeBuffer };
+
+			// members
+			std::uint8_t unk110[0x30];  // 110
+		};
+		static_assert(sizeof(BSTriShapeBuffer) == 0x140);
+	}
 }

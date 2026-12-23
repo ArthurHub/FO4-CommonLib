@@ -140,4 +140,34 @@ namespace RE
 		std::uint8_t unk10[0xB0];  // 10
 	};
 	static_assert(sizeof(hknpSolverTask) == 0xC0);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpPostCollideTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpPostCollideTask };
+		static constexpr auto VTABLE{ VTABLE::hknpPostCollideTask };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(hknpPostCollideTask) == 0x20);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpPostSolveTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpPostSolveTask };
+		static constexpr auto VTABLE{ VTABLE::hknpPostSolveTask };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(hknpPostSolveTask) == 0x20);
 }

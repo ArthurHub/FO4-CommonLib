@@ -133,4 +133,34 @@ namespace RE
 		std::uint8_t unk50[0x28];  // 50
 	};
 	static_assert(sizeof(BSDirectoryMonitorThread) == 0x78);
+
+	/**
+	 * A BSThread of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSAudioManagerThread :
+		public BSThread  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSAudioManagerThread };
+		static constexpr auto VTABLE{ VTABLE::BSAudioManagerThread };
+
+		// members
+		std::uint8_t unk50[0x18];  // 50
+	};
+	static_assert(sizeof(BSAudioManagerThread) == 0x68);
+
+	/**
+	 * A BSTaskThread of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) IOManagerThread :
+		public BSTaskThread  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IOManagerThread };
+		static constexpr auto VTABLE{ VTABLE::IOManagerThread };
+
+		// members
+		std::uint8_t unk98[0x68];  // 98
+	};
+	static_assert(sizeof(IOManagerThread) == 0x100);
 }

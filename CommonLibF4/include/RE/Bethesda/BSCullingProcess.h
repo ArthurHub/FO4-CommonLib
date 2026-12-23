@@ -161,4 +161,27 @@ namespace RE
 		std::uint8_t unk1A0[0x40];  // 1A0
 	};
 	static_assert(sizeof(BSParabolicCullingProcess) == 0x1E0);
+
+	/**
+	 * A BSCullingProcess of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSGeometryListCullingProcess :
+		public BSCullingProcess  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSGeometryListCullingProcess };
+		static constexpr auto VTABLE{ VTABLE::BSGeometryListCullingProcess };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk1A0[0x70];  // VR 1A0
+#else
+		std::uint8_t unk1A0[0x88];  // 1A0
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSGeometryListCullingProcess) == 0x210);
+#else
+	static_assert(sizeof(BSGeometryListCullingProcess) == 0x228);
+#endif
 }

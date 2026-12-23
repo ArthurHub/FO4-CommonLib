@@ -327,4 +327,37 @@ namespace RE
 		};
 		static_assert(sizeof(MessageData) == 0x68);
 	}
+
+	namespace DialogueMenuUtils
+	{
+		/**
+		 * A IUIMessageData of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) DialogueMessageData :
+			public IUIMessageData  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::DialogueMenuUtils__DialogueMessageData };
+			static constexpr auto VTABLE{ VTABLE::DialogueMenuUtils__DialogueMessageData };
+
+			// members
+			std::uint8_t unk18[0x28];  // 18
+		};
+		static_assert(sizeof(DialogueMessageData) == 0x40);
+	}
+
+	/**
+	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) InventoryUpdateData :
+		public IUIMessageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::InventoryUpdateData };
+		static constexpr auto VTABLE{ VTABLE::InventoryUpdateData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(InventoryUpdateData) == 0x28);
 }

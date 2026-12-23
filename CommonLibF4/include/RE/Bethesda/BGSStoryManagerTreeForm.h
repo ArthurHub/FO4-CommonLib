@@ -832,4 +832,19 @@ namespace RE
 			return func(this, a_quest);
 		}
 	};
+
+	/**
+	 * A BGSStoryManagerTreeVisitor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSStoryManagerQuestFinder :
+		public BGSStoryManagerTreeVisitor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSStoryManagerQuestFinder };
+		static constexpr auto VTABLE{ VTABLE::BGSStoryManagerQuestFinder };
+
+		// members
+		std::uint8_t unk40[0x80];  // 40
+	};
+	static_assert(sizeof(BGSStoryManagerQuestFinder) == 0xC0);
 }

@@ -100,4 +100,49 @@ namespace RE
 		UpdateStatus               updateMoonTexture;     // D0
 	};
 	static_assert(sizeof(Moon) == 0xD8);
+
+	/**
+	 * A SkyObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) Atmosphere :
+		public SkyObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Atmosphere };
+		static constexpr auto VTABLE{ VTABLE::Atmosphere };
+
+		// members
+		std::uint8_t unk10[0x28];  // 10
+	};
+	static_assert(sizeof(Atmosphere) == 0x38);
+
+	/**
+	 * A SkyObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) Clouds :
+		public SkyObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Clouds };
+		static constexpr auto VTABLE{ VTABLE::Clouds };
+
+		// members
+		std::uint8_t unk10[0x508];  // 10
+	};
+	static_assert(sizeof(Clouds) == 0x518);
+
+	/**
+	 * A SkyObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) Stars :
+		public SkyObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Stars };
+		static constexpr auto VTABLE{ VTABLE::Stars };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(Stars) == 0x20);
 }

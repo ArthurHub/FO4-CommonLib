@@ -875,4 +875,16 @@ namespace RE
 		std::uint8_t unk48[0x8];  // 48
 	};
 	static_assert(sizeof(BSDoorHavokController) == 0x50);
+
+	/**
+	 * A NiFloatInterpController of the engine's. It adds no fields to NiFloatInterpController.
+	 */
+	class __declspec(novtable) BSNiAlphaPropertyTestRefController :
+		public NiFloatInterpController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSNiAlphaPropertyTestRefController };
+		static constexpr auto VTABLE{ VTABLE::BSNiAlphaPropertyTestRefController };
+	};
+	static_assert(sizeof(BSNiAlphaPropertyTestRefController) == 0x50);
 }

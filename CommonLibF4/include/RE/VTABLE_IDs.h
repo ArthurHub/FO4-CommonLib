@@ -92,7 +92,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  ArrowDetachHandler{ REL::RelocationID(1337396, 1337396) };
 		inline constexpr std::array<REL::ID, 8>            ArrowProjectile{ REL::ID(1479747), REL::ID(1037470), REL::ID(113416), REL::ID(771781), REL::ID(1429498), REL::ID(505593), REL::ID(99733), REL::ID(1196702) };
 		inline constexpr std::array<REL::RelocationID, 1>  ArrowScroller{ REL::RelocationID(0, 0, 0, 4829970) };
-		inline constexpr std::array<REL::ID, 1>            Atmosphere{ REL::ID(627676) };
+		inline constexpr std::array<REL::RelocationID, 1>  Atmosphere{ REL::RelocationID(627676, 627676) };
 		inline constexpr std::array<REL::RelocationID, 1>  AttachDistant3DTask{ REL::RelocationID(178426, 178426) };
 		inline constexpr std::array<REL::RelocationID, 1>  AttachReferenceHandler{ REL::RelocationID(1255153, 1255153) };
 		inline constexpr std::array<REL::ID, 1>            AttackBlockHandler{ REL::ID(1001789) };
@@ -1921,7 +1921,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BGSFootstepSet{ REL::ID(224420) };
 		inline constexpr std::array<REL::ID, 1>            BGSForcedLocRefType{ REL::ID(768015) };
 		inline constexpr std::array<REL::ID, 1>            BGSGameWarningsHandler__GameWarningsSink{ REL::ID(493858) };
-		inline constexpr std::array<REL::ID, 1>            BGSGamebryoSequenceGenerator{ REL::ID(1305058) };
+		inline constexpr std::array<REL::RelocationID, 1>  BGSGamebryoSequenceGenerator{ REL::RelocationID(1305058, 1305058) };
 		inline constexpr std::array<REL::ID, 1>            BGSGamebryoSequenceGeneratorHolderSingleton{ REL::ID(482173) };
 		inline constexpr std::array<REL::ID, 1>            BGSGodRays{ REL::ID(1049102) };
 		inline constexpr std::array<REL::ID, 1>            BGSHavokGeometryAttach{ REL::ID(1416637) };
@@ -2191,9 +2191,9 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BGSRefAlias{ REL::ID(125571) };
 		inline constexpr std::array<REL::ID, 1>            BGSRefCollectionAlias{ REL::ID(978860) };
 		inline constexpr std::array<REL::ID, 1>            BGSReferenceEffect{ REL::ID(324436) };
-		inline constexpr std::array<REL::ID, 1>            BGSReferenceGroup{ REL::ID(1254066) };
+		inline constexpr std::array<REL::RelocationID, 1>  BGSReferenceGroup{ REL::RelocationID(1254066, 1254066) };
 		inline constexpr std::array<REL::ID, 1>            BGSRelationship{ REL::ID(191584) };
-		inline constexpr std::array<REL::ID, 1>            BGSRetargetOnDeleteExtraData{ REL::ID(318401) };
+		inline constexpr std::array<REL::RelocationID, 1>  BGSRetargetOnDeleteExtraData{ REL::RelocationID(318401, 318401) };
 		inline constexpr std::array<REL::ID, 2>            BGSReverbParameters{ REL::ID(1231948), REL::ID(499475) };
 		inline constexpr std::array<REL::ID, 1>            BGSSaveFormBuffer{ REL::ID(13786) };
 		inline constexpr std::array<REL::ID, 1>            BGSSaveGameBuffer{ REL::ID(1111111) };
@@ -2224,17 +2224,17 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BGSStandardSoundDef{ REL::ID(1450588) };
 		inline constexpr std::array<REL::ID, 1>            BGSStandardSoundDef__SoundPlaybackCharacteristics{ REL::ID(1497495) };
 		inline constexpr std::array<REL::ID, 2>            BGSStaticCollection{ REL::ID(1525387), REL::ID(606532) };
-		inline constexpr std::array<REL::ID, 1>            BGSStaticCollection__RootFacade{ REL::ID(60594) };
+		inline constexpr std::array<REL::RelocationID, 1>  BGSStaticCollection__RootFacade{ REL::RelocationID(60594, 60594) };
 		inline constexpr std::array<REL::ID, 1>            BGSStoryManager{ REL::ID(1226829) };
 		inline constexpr std::array<REL::ID, 1>            BGSStoryManagerBranchNode{ REL::ID(1510184) };
 		inline constexpr std::array<REL::ID, 1>            BGSStoryManagerEventNode{ REL::ID(1390753) };
 		inline constexpr std::array<REL::ID, 1>            BGSStoryManagerNodeBase{ REL::ID(1364297) };
-		inline constexpr std::array<REL::ID, 1>            BGSStoryManagerQuestFinder{ REL::ID(83201) };
+		inline constexpr std::array<REL::RelocationID, 1>  BGSStoryManagerQuestFinder{ REL::RelocationID(83201, 83201) };
 		inline constexpr std::array<REL::ID, 1>            BGSStoryManagerQuestNode{ REL::ID(1335742) };
 		inline constexpr std::array<REL::ID, 1>            BGSStoryManagerTreeForm{ REL::ID(1219654) };
 		inline constexpr std::array<REL::ID, 1>            BGSStoryManagerTreeVisitor{ REL::ID(1492950) };
 		inline constexpr std::array<REL::ID, 1>            BGSStoryTeller{ REL::ID(10822) };
-		inline constexpr std::array<REL::ID, 1>            BGSSynchronizedAnimationInstance{ REL::ID(109295) };
+		inline constexpr std::array<REL::RelocationID, 1>  BGSSynchronizedAnimationInstance{ REL::RelocationID(109295, 109295) };
 		inline constexpr std::array<REL::RelocationID, 2>  BGSSynchronizedAnimationManager{ REL::RelocationID(767543, 767543), REL::RelocationID(1425268, 1425268, 1425268, 4824228) };
 		inline constexpr std::array<REL::ID, 10>           BGSTalkingActivator{ REL::ID(178572), REL::ID(1280636), REL::ID(309872), REL::ID(1359856), REL::ID(1533002), REL::ID(1266935), REL::ID(76800), REL::ID(1173648), REL::ID(1346161), REL::ID(1519361) };
 		inline constexpr std::array<REL::RelocationID, 10> BGSTerminal{ REL::RelocationID(1052852, 1052852), REL::RelocationID(134058, 134058), REL::RelocationID(745827, 745827), REL::RelocationID(213764, 213764), REL::RelocationID(386275, 386275), REL::RelocationID(120296, 120296), REL::RelocationID(512443, 512443), REL::RelocationID(26665, 26665), REL::RelocationID(200044, 200044), REL::RelocationID(372554, 2730352) };
@@ -2299,7 +2299,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BGShkMatFadeController{ REL::ID(212918) };
 		inline constexpr std::array<REL::ID, 1>            BGShkPhonemeController{ REL::ID(1056220) };
 		inline constexpr std::array<REL::RelocationID, 1>  BNETSystem__ConfirmResetCallback{ REL::RelocationID(0, 0, 0, 8697123) };
-		inline constexpr std::array<REL::ID, 1>            BSAlignBoneModifier{ REL::ID(207861) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSAlignBoneModifier{ REL::RelocationID(207861, 207861) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSAlignBoneModifierInterface{ REL::RelocationID(544493, 544493, 544493, 4824232) };
 		inline constexpr std::array<REL::ID, 1>            BSAnimGraphVisit__BShkbVisitor{ REL::ID(1245292) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSAnimNote{ REL::RelocationID(426792, 0) };
@@ -2309,7 +2309,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSAnimationGraphLoadScrapper{ REL::RelocationID(616400, 616400) };
 		inline constexpr std::array<REL::ID, 1>            BSAnimationGraphManager{ REL::ID(232653) };
 		inline constexpr std::array<REL::ID, 1>            BSArrowConstructor{ REL::ID(870132) };
-		inline constexpr std::array<REL::ID, 1>            BSAssignVariablesModifier{ REL::ID(539634) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSAssignVariablesModifier{ REL::RelocationID(539634, 539634) };
 		inline constexpr std::array<REL::ID, 1>            BSAttachRefController{ REL::ID(372837) };
 		inline constexpr std::array<REL::ID, 1>            BSAttachTechniques__AttachTechniqueInput{ REL::ID(1299207) };
 		inline constexpr std::array<REL::ID, 1>            BSAttachTechniques__BSAttachTechnique{ REL::ID(1085030) };
@@ -2320,7 +2320,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSAudioEffects__BSOverdriveParams{ REL::RelocationID(1494370, 1494370) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSAudioEffects__BSStateVariableFilterParams{ REL::RelocationID(523357, 523357) };
 		inline constexpr std::array<REL::ID, 1>            BSAudioListener{ REL::ID(646599) };
-		inline constexpr std::array<REL::ID, 1>            BSAudioManagerThread{ REL::ID(537229) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSAudioManagerThread{ REL::RelocationID(537229, 537229) };
 		inline constexpr std::array<REL::ID, 1>            BSAutoQueuedResourceCollection_AnimationSystemUtils__TESModelAndAnimationHandles_{ REL::ID(921614) };
 		inline constexpr std::array<REL::ID, 1>            BSAutoQueuedResourceCollection_BSFaceGenDB__TRI__QueuedHandles_{ REL::ID(882776) };
 		inline constexpr std::array<REL::ID, 1>            BSAutoQueuedResourceCollection_BSMaterialDB__QueuedHandles_{ REL::ID(1462680) };
@@ -2341,8 +2341,8 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSBloodSplatterShaderProperty{ REL::RelocationID(1539330, 1539330) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSBoneLODExtraData{ REL::RelocationID(752148, 752148) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSBoneMap{ REL::RelocationID(1413529, 1413529) };
-		inline constexpr std::array<REL::ID, 1>            BSBoneSwitchGenerator{ REL::ID(1216951) };
-		inline constexpr std::array<REL::ID, 1>            BSBoneSwitchGeneratorBoneData{ REL::ID(829940) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSBoneSwitchGenerator{ REL::RelocationID(1216951, 1216951) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSBoneSwitchGeneratorBoneData{ REL::RelocationID(829940, 829940) };
 		inline constexpr std::array<REL::ID, 1>            BSBound{ REL::ID(352651) };
 		inline constexpr std::array<REL::ID, 1>            BSBoxConstructor{ REL::ID(1229676) };
 		inline constexpr std::array<REL::ID, 1>            BSByteBuffer{ REL::ID(3724) };
@@ -2355,7 +2355,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSClothExtraData{ REL::RelocationID(852013, 852013) };
 		inline constexpr std::array<REL::ID, 1>            BSClothUtils__BSInstantiationUtil{ REL::ID(558742) };
 		inline constexpr std::array<REL::ID, 1>            BSClothUtils__BSTransformSet{ REL::ID(465032) };
-		inline constexpr std::array<REL::ID, 1>            BSClothUtils__BSTriShapeBuffer{ REL::ID(1502214) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSClothUtils__BSTriShapeBuffer{ REL::RelocationID(1502214, 1502214) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSCombinedNode{ REL::RelocationID(648322, 648322) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSCombinedTriShape{ REL::RelocationID(358895, 358895) };
 		inline constexpr std::array<REL::ID, 1>            BSCompanionAutodiscover{ REL::ID(50887) };
@@ -2384,7 +2384,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSDebrisNode{ REL::RelocationID(592887, 592887) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSDecomposeVectorModifier{ REL::RelocationID(1213950, 1213950) };
 		inline constexpr std::array<REL::ID, 1>            BSDeferredDecal__BSDFDecal{ REL::ID(1350847) };
-		inline constexpr std::array<REL::ID, 1>            BSDirectAtCapturePoseModifier{ REL::ID(1026978) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSDirectAtCapturePoseModifier{ REL::RelocationID(1026978, 1026978) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSDirectAtModifier{ REL::RelocationID(840699, 840699) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSDirectAtModifierInterface{ REL::RelocationID(1202797, 1202797, 1202797, 4826551) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSDirectoryMonitorThread{ REL::RelocationID(13600, 13600) };
@@ -2394,7 +2394,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSDismembermentExtraData{ REL::RelocationID(1096775, 1096775) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSDismembermentLimbExtraData{ REL::RelocationID(498877, 498877) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSDistTriggerModifier{ REL::RelocationID(999433, 999433) };
-		inline constexpr std::array<REL::ID, 1>            BSDistantObjectInstanceDataBlock{ REL::ID(1475330) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSDistantObjectInstanceDataBlock{ REL::RelocationID(1475330, 1475330) };
 		inline constexpr std::array<REL::RelocationID, 2>  BSDistantTreeShader{ REL::RelocationID(1507568, 1507568), REL::RelocationID(1413769, 1413769) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSDistantTreeShaderProperty{ REL::RelocationID(1534930, 1534930) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSDoorHavokController{ REL::RelocationID(767852, 767852) };
@@ -2422,7 +2422,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSFaceGenMorphData{ REL::RelocationID(981235, 0) };
 		inline constexpr std::array<REL::ID, 1>            BSFaceGenMorphDataHair{ REL::ID(608539) };
 		inline constexpr std::array<REL::ID, 1>            BSFaceGenMorphDataHead{ REL::ID(795179) };
-		inline constexpr std::array<REL::ID, 1>            BSFaceGenNiNode{ REL::ID(539845) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSFaceGenNiNode{ REL::RelocationID(539845, 539845) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSFaceGenPendingHeadData{ REL::RelocationID(798201, 798201) };
 		inline constexpr std::array<REL::ID, 1>            BSFadeNode{ REL::ID(93613) };
 		inline constexpr std::array<REL::ID, 1>            BSFadeNodeCuller{ REL::ID(1334420) };
@@ -2442,11 +2442,11 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSGameStreamUtility{ REL::ID(873930) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSGamepadDevice{ REL::RelocationID(268351, 268351) };
 		inline constexpr std::array<REL::ID, 1>            BSGeometry{ REL::ID(1436492) };
-		inline constexpr std::array<REL::ID, 1>            BSGeometryListCullingProcess{ REL::ID(1398386) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSGeometryListCullingProcess{ REL::RelocationID(1398386, 1398386) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSGeometrySegmentData{ REL::RelocationID(661755, 661755) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSGetTimeStepModifier{ REL::RelocationID(1023944, 1023944) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSGrabIKNote{ REL::RelocationID(147232, 147232) };
-		inline constexpr std::array<REL::ID, 1>            BSGrassShaderProperty{ REL::ID(256570) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSGrassShaderProperty{ REL::RelocationID(256570, 256570) };
 		inline constexpr std::array<REL::ID, 1>            BSHandleRefObject{ REL::ID(632206) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSIAlignBoneModifierSingleton{ REL::RelocationID(7480, 7480) };
 		inline constexpr std::array<REL::ID, 1>            BSIAudioEffectChain{ REL::ID(1085223) };
@@ -2680,8 +2680,8 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSLightingShaderPropertyColorController{ REL::RelocationID(263059, 263059) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSLightingShaderPropertyFloatController{ REL::RelocationID(757082, 757082) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSLightingShaderPropertyUShortController{ REL::RelocationID(1168069, 1168069) };
-		inline constexpr std::array<REL::ID, 1>            BSLimbCycleModifier{ REL::ID(1407632) };
-		inline constexpr std::array<REL::ID, 1>            BSLimbIKModifier{ REL::ID(675937) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSLimbCycleModifier{ REL::RelocationID(1407632, 1407632) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSLimbIKModifier{ REL::RelocationID(675937, 675937) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSLimbIKModifierCastInfo{ REL::RelocationID(320591, 320591) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSLimbIKModifierUtility{ REL::RelocationID(1258192, 1258192, 1258192, 4824230) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSLimbIKModifierUtilityCastInfo{ REL::RelocationID(819421, 819421) };
@@ -2689,11 +2689,11 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSListBase_BSTempEffectDebris_{ REL::ID(1367395) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSList_BSTempEffectDebris_{ REL::RelocationID(1540542, 1540542, 1540542, 4824219) };
 		inline constexpr std::array<REL::ID, 1>            BSListenSocket{ REL::ID(889074) };
-		inline constexpr std::array<REL::ID, 1>            BSLookAtCapturePoseModifier{ REL::ID(302474) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSLookAtCapturePoseModifier{ REL::RelocationID(302474, 302474) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSLookAtModifier{ REL::RelocationID(116040, 116040) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSLookAtModifierInterface{ REL::RelocationID(264554, 264554, 264554, 4824233) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSLookIKNote{ REL::RelocationID(306101, 306101) };
-		inline constexpr std::array<REL::ID, 1>            BSMasterParticleSystem{ REL::ID(112872) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSMasterParticleSystem{ REL::RelocationID(112872, 112872) };
 		inline constexpr std::array<REL::ID, 2>            BSMaterialDB__QueuedHandles{ REL::ID(428841), REL::ID(728258) };
 		inline constexpr std::array<REL::ID, 1>            BSMaterialObject{ REL::ID(1515584) };
 		inline constexpr std::array<REL::ID, 1>            BSMemStorage{ REL::ID(745900) };
@@ -2710,7 +2710,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSMultiBoundAABB{ REL::ID(736911) };
 		inline constexpr std::array<REL::ID, 1>            BSMultiBoundCapsule{ REL::ID(735435) };
 		inline constexpr std::array<REL::ID, 1>            BSMultiBoundNode{ REL::ID(218331) };
-		inline constexpr std::array<REL::ID, 1>            BSMultiBoundOBB{ REL::ID(1068188) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSMultiBoundOBB{ REL::RelocationID(1068188, 1068188) };
 		inline constexpr std::array<REL::ID, 1>            BSMultiBoundRoom{ REL::ID(173986) };
 		inline constexpr std::array<REL::ID, 1>            BSMultiBoundShape{ REL::ID(496280) };
 		inline constexpr std::array<REL::ID, 1>            BSMultiBoundSphere{ REL::ID(389564) };
@@ -2731,12 +2731,12 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSNavmeshSearchHideFilter{ REL::ID(1527777) };
 		inline constexpr std::array<REL::ID, 1>            BSNavmeshSearchMaxCostFilters{ REL::ID(463274) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSNiAllocator{ REL::RelocationID(698349, 698349) };
-		inline constexpr std::array<REL::ID, 1>            BSNiAlphaPropertyTestRefController{ REL::ID(712960) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSNiAlphaPropertyTestRefController{ REL::RelocationID(712960, 712960) };
 		inline constexpr std::array<REL::ID, 1>            BSNiNode{ REL::ID(276310) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSNodeReferences{ REL::RelocationID(346567, 346567) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSNonUniformScaleExtraData{ REL::RelocationID(465795, 465795) };
 		inline constexpr std::array<REL::ID, 1>            BSNullImplAudio{ REL::ID(32177) };
-		inline constexpr std::array<REL::ID, 1>            BSNullImplAudioListener{ REL::ID(1524113) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSNullImplAudioListener{ REL::RelocationID(1524113, 1524113) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSNullImplGameSound{ REL::RelocationID(1038396, 1038396) };
 		inline constexpr std::array<REL::ID, 1>            BSOStream{ REL::ID(899262) };
 		inline constexpr std::array<REL::ID, 1>            BSOcclusionBox{ REL::ID(292884) };
@@ -2861,7 +2861,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 2>            BSQueuedResourceCollection_BSResource__EntryDB_BShkbHkxDB__DBTraits__2_{ REL::ID(1255817), REL::ID(1554832) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSRagdollContactListenerModifier{ REL::RelocationID(603880, 603880) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSRagdollContactListenerModifierInterface{ REL::RelocationID(1347706, 1347706, 1347706, 4826553) };
-		inline constexpr std::array<REL::ID, 1>            BSRandomAlarmModifier{ REL::ID(1294685) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSRandomAlarmModifier{ REL::RelocationID(1294685, 1294685) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSRangeNode{ REL::RelocationID(647848, 647848) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSReference{ REL::RelocationID(1331072, 1331072) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSReloadShaderI{ REL::RelocationID(453698, 0) };
@@ -2922,10 +2922,10 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSResource____LooseFileStreamBase{ REL::RelocationID(0, 2732048) };
 		inline constexpr std::array<REL::ID, 1>            BSResource____RegisterFoundStreamTraverser{ REL::ID(582895) };
 		inline constexpr std::array<REL::ID, 1>            BSResponse_BSFixedString_Actor_BSFixedString_DoNothingUnhandledPolicy_{ REL::ID(276688) };
-		inline constexpr std::array<REL::ID, 1>            BSRetargetBodyBlend{ REL::ID(1360237) };
-		inline constexpr std::array<REL::ID, 1>            BSReverseSpineTwistModifier{ REL::ID(96242) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSRetargetBodyBlend{ REL::RelocationID(1360237, 1360237) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSReverseSpineTwistModifier{ REL::RelocationID(96242, 96242) };
 		inline constexpr std::array<REL::ID, 1>            BSRingConstructor{ REL::ID(1043004) };
-		inline constexpr std::array<REL::ID, 1>            BSRootTwistModifier{ REL::ID(1557919) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSRootTwistModifier{ REL::RelocationID(1557919, 1557919) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSRotAccumTransfInterpolator{ REL::RelocationID(1342485, 1342485) };
 		inline constexpr std::array<REL::ID, 1>            BSSaveDataSystemUtility{ REL::ID(1307346) };
 		inline constexpr std::array<REL::ID, 1>            BSScaleformFileOpener{ REL::ID(31930) };
@@ -3739,7 +3739,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSShaderMaterial{ REL::ID(1373927) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSShaderMaterialExtraData{ REL::RelocationID(606075, 606075) };
 		inline constexpr std::array<REL::ID, 1>            BSShaderProperty{ REL::ID(920439) };
-		inline constexpr std::array<REL::ID, 1>            BSShaderProperty__ForEachVisitor{ REL::ID(48799) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSShaderProperty__ForEachVisitor{ REL::RelocationID(48799, 48799) };
 		inline constexpr std::array<REL::ID, 1>            BSShaderResourceManager{ REL::ID(187043) };
 		inline constexpr std::array<REL::ID, 1>            BSShaderTextureSet{ REL::ID(279449) };
 		inline constexpr std::array<REL::ID, 1>            BSShaderUtil__SetTexturesCanDegrade__2__functor{ REL::ID(1142344) };
@@ -5181,7 +5181,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSWArray{ REL::RelocationID(137329, 137329) };
 		inline constexpr std::array<REL::ID, 2>            BSWaterShader{ REL::ID(149827), REL::ID(56422) };
 		inline constexpr std::array<REL::ID, 1>            BSWaterShaderMaterial{ REL::ID(443019) };
-		inline constexpr std::array<REL::ID, 1>            BSWaterShaderProperty{ REL::ID(1567010) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSWaterShaderProperty{ REL::RelocationID(1567010, 1567010) };
 		inline constexpr std::array<REL::ID, 1>            BSWin32GameDataSystemUtility{ REL::ID(495536) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSWin32TaskletGroupData{ REL::RelocationID(544740, 544740) };
 		inline constexpr std::array<REL::ID, 1>            BSWin32TaskletManager{ REL::ID(950374) };
@@ -5282,7 +5282,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  ClientBIMetrics__HeartBeat__EventSink{ REL::RelocationID(0, 0, 0, 4824034) };
 		inline constexpr std::array<REL::RelocationID, 1>  ClientBIPrebuiltHTTPSPostPrivate__CurlHTTPSPost{ REL::RelocationID(0, 0, 0, 4824038) };
 		inline constexpr std::array<REL::ID, 1>            CloakEffect{ REL::ID(492709) };
-		inline constexpr std::array<REL::ID, 1>            Clouds{ REL::ID(800360) };
+		inline constexpr std::array<REL::RelocationID, 1>  Clouds{ REL::RelocationID(800360, 800360) };
 		inline constexpr std::array<REL::RelocationID, 1>  CollectionAnimationSpeedContour{ REL::RelocationID(1544492, 1544492) };
 		inline constexpr std::array<REL::RelocationID, 1>  CombatAcquireSearchDebugData{ REL::RelocationID(221664, 221664) };
 		inline constexpr std::array<REL::RelocationID, 1>  CombatAimController{ REL::RelocationID(702092, 702092) };
@@ -6509,7 +6509,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            DeviceConnectEvent{ REL::ID(702084) };
 		inline constexpr std::array<REL::ID, 1>            DialogueCameraState{ REL::ID(1246139) };
 		inline constexpr std::array<REL::ID, 2>            DialogueMenu{ REL::ID(1268320), REL::ID(1347567) };
-		inline constexpr std::array<REL::ID, 1>            DialogueMenuUtils__DialogueMessageData{ REL::ID(334570) };
+		inline constexpr std::array<REL::RelocationID, 1>  DialogueMenuUtils__DialogueMessageData{ REL::RelocationID(334570, 334570) };
 		inline constexpr std::array<REL::ID, 1>            DialoguePackage{ REL::ID(499201) };
 		inline constexpr std::array<REL::ID, 2>            DirectionalHitIndicators{ REL::ID(157099), REL::ID(768595) };
 		inline constexpr std::array<REL::RelocationID, 1>  DisableCharacterBumperHandler{ REL::RelocationID(778354, 778354) };
@@ -6531,7 +6531,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  DownloadingPopUp{ REL::RelocationID(0, 0, 0, 4830082) };
 		inline constexpr std::array<REL::ID, 1>            DropItemCommand{ REL::ID(1245168) };
 		inline constexpr std::array<REL::ID, 1>            DualValueModifierEffect{ REL::ID(58687) };
-		inline constexpr std::array<REL::ID, 1>            DynamicAnimationTaggingGenerator{ REL::ID(705208) };
+		inline constexpr std::array<REL::RelocationID, 1>  DynamicAnimationTaggingGenerator{ REL::RelocationID(705208, 705208) };
 		inline constexpr std::array<REL::RelocationID, 2>  DynamicIdleDataSingletonHelper{ REL::RelocationID(776483, 776483), REL::RelocationID(1434154, 1434154, 1434154, 4823983) };
 		inline constexpr std::array<REL::RelocationID, 1>  DynamicNavmesh__BuildThread{ REL::RelocationID(337200, 337200) };
 		inline constexpr std::array<REL::ID, 1>            EffectArchetypes__MainStatusHandler{ REL::ID(961280) };
@@ -6556,7 +6556,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            ExamineConfirmMenu__InitDataRepairFailure{ REL::ID(1214487) };
 		inline constexpr std::array<REL::ID, 1>            ExamineConfirmMenu__InitDataScrap{ REL::ID(775704) };
 		inline constexpr std::array<REL::ID, 2>            ExamineMenu{ REL::ID(1032946), REL::ID(1005382) };
-		inline constexpr std::array<REL::ID, 2>            ExamineMenu__FXExamineMenu{ REL::ID(1299016), REL::ID(374914) };
+		inline constexpr std::array<REL::RelocationID, 2>  ExamineMenu__FXExamineMenu{ REL::RelocationID(1299016, 1299016), REL::RelocationID(374914, 374914) };
 		inline constexpr std::array<REL::ID, 2>            ExamineMenu__FXExamineMenu__FXExamineSubMenu{ REL::ID(248890), REL::ID(906977) };
 		inline constexpr std::array<REL::ID, 8>            Explosion{ REL::ID(1408942), REL::ID(1419675), REL::ID(495653), REL::ID(1153845), REL::ID(229897), REL::ID(887923), REL::ID(481971), REL::ID(1579038) };
 		inline constexpr std::array<REL::ID, 1>            ExplosionClosestHitCollector{ REL::ID(953700) };
@@ -6573,7 +6573,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  ExtraAlphaCutoff{ REL::RelocationID(207305, 207305) };
 		inline constexpr std::array<REL::ID, 1>            ExtraAmmo{ REL::ID(939371) };
 		inline constexpr std::array<REL::RelocationID, 1>  ExtraAnimGraphManager{ REL::RelocationID(489143, 489143) };
-		inline constexpr std::array<REL::ID, 2>            ExtraAnimGraphPreload{ REL::ID(697626), REL::ID(211947) };
+		inline constexpr std::array<REL::RelocationID, 2>  ExtraAnimGraphPreload{ REL::RelocationID(697626, 697626), REL::RelocationID(211947, 211947) };
 		inline constexpr std::array<REL::RelocationID, 1>  ExtraAnimSounds{ REL::RelocationID(6300, 6300) };
 		inline constexpr std::array<REL::ID, 1>            ExtraAnimationSequencer{ REL::ID(911288) };
 		inline constexpr std::array<REL::ID, 1>            ExtraAshPileRef{ REL::ID(1325250) };
@@ -6632,7 +6632,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  ExtraFromAlias{ REL::RelocationID(821721, 821721) };
 		inline constexpr std::array<REL::ID, 1>            ExtraFurnitureEntryData{ REL::ID(24866) };
 		inline constexpr std::array<REL::ID, 1>            ExtraGIDBuffer{ REL::ID(476087) };
-		inline constexpr std::array<REL::ID, 1>            ExtraGhost{ REL::ID(1180237) };
+		inline constexpr std::array<REL::RelocationID, 1>  ExtraGhost{ REL::RelocationID(1180237, 1180237) };
 		inline constexpr std::array<REL::RelocationID, 1>  ExtraGlobal{ REL::RelocationID(635394, 635394) };
 		inline constexpr std::array<REL::RelocationID, 1>  ExtraGroupConstraint{ REL::RelocationID(1429259, 1429259) };
 		inline constexpr std::array<REL::RelocationID, 1>  ExtraGuardedRefData{ REL::RelocationID(1097780, 1097780) };
@@ -6977,7 +6977,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 2>            HUDMeterBase{ REL::ID(1107646), REL::ID(136904) };
 		inline constexpr std::array<REL::ID, 3>            HUDNotificationsModel{ REL::ID(1142816), REL::ID(218821), REL::ID(876733) };
 		inline constexpr std::array<REL::RelocationID, 2>  HUDObjectiveUpdates{ REL::RelocationID(753377, 753377), REL::RelocationID(1364252, 1364252) };
-		inline constexpr std::array<REL::ID, 2>            HUDPerkVaultBoy{ REL::ID(1087814), REL::ID(117042) };
+		inline constexpr std::array<REL::RelocationID, 2>  HUDPerkVaultBoy{ REL::RelocationID(1087814, 1087814), REL::RelocationID(117042, 117042) };
 		inline constexpr std::array<REL::ID, 1>            HUDPerkVaultBoyModel{ REL::ID(9558) };
 		inline constexpr std::array<REL::ID, 2>            HUDPlayerHealthMeter{ REL::ID(514595), REL::ID(1079422) };
 		inline constexpr std::array<REL::RelocationID, 3>  HUDPowerArmorLowBatterWarningText{ REL::RelocationID(623296, 623296), REL::RelocationID(1234808, 1234808), REL::RelocationID(310568, 310568) };
@@ -7128,7 +7128,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            INISettingCollection{ REL::ID(897757) };
 		inline constexpr std::array<REL::ID, 1>            INavmeshSearchFilterSet{ REL::ID(1199723) };
 		inline constexpr std::array<REL::ID, 1>            IOManager{ REL::ID(196152) };
-		inline constexpr std::array<REL::ID, 1>            IOManagerThread{ REL::ID(760960) };
+		inline constexpr std::array<REL::RelocationID, 1>  IOManagerThread{ REL::RelocationID(760960, 760960) };
 		inline constexpr std::array<REL::ID, 1>            IOSystemTask{ REL::ID(102662) };
 		inline constexpr std::array<REL::ID, 1>            IOTask{ REL::ID(853996) };
 		inline constexpr std::array<REL::RelocationID, 1>  IPackageData{ REL::RelocationID(1080925, 1080925) };
@@ -7183,7 +7183,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  ImageSpaceEffectHDRCS{ REL::RelocationID(1358946, 1358946) };
 		inline constexpr std::array<REL::RelocationID, 1>  ImageSpaceEffectHUDGlass{ REL::RelocationID(1518400, 1518400) };
 		inline constexpr std::array<REL::RelocationID, 1>  ImageSpaceEffectMap{ REL::RelocationID(1266025, 1266025) };
-		inline constexpr std::array<REL::ID, 1>            ImageSpaceEffectModMenu{ REL::ID(42572) };
+		inline constexpr std::array<REL::RelocationID, 1>  ImageSpaceEffectModMenu{ REL::RelocationID(42572, 42572) };
 		inline constexpr std::array<REL::ID, 1>            ImageSpaceEffectMotionBlur{ REL::ID(1181622) };
 		inline constexpr std::array<REL::RelocationID, 1>  ImageSpaceEffectNoise{ REL::RelocationID(1172706, 1172706) };
 		inline constexpr std::array<REL::RelocationID, 1>  ImageSpaceEffectOption{ REL::RelocationID(888071, 0) };
@@ -7220,7 +7220,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  InterruptCastHandler{ REL::RelocationID(147572, 147572) };
 		inline constexpr std::array<REL::ID, 1>            Inventory3DManager{ REL::ID(589854) };
 		inline constexpr std::array<REL::ID, 1>            InventoryScoringFunctor{ REL::ID(1459243) };
-		inline constexpr std::array<REL::ID, 1>            InventoryUpdateData{ REL::ID(803853) };
+		inline constexpr std::array<REL::RelocationID, 1>  InventoryUpdateData{ REL::RelocationID(803853, 803853) };
 		inline constexpr std::array<REL::ID, 1>            InvisibilityEffect{ REL::ID(41799) };
 		inline constexpr std::array<REL::RelocationID, 1>  IronSightsState{ REL::RelocationID(806631, 806631) };
 		inline constexpr std::array<REL::ID, 1>            IsFavoriteFunctor{ REL::ID(406331) };
@@ -7264,7 +7264,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  LoadOrderEntry_CC{ REL::RelocationID(0, 0, 0, 4830165) };
 		inline constexpr std::array<REL::RelocationID, 1>  LoadOrder_SSB{ REL::RelocationID(0, 0, 0, 4830134) };
 		inline constexpr std::array<REL::ID, 1>            LoadStorageWrapper{ REL::ID(579237) };
-		inline constexpr std::array<REL::ID, 1>            LoadedAreaBound{ REL::ID(1367820) };
+		inline constexpr std::array<REL::RelocationID, 1>  LoadedAreaBound{ REL::RelocationID(1367820, 1367820) };
 		inline constexpr std::array<REL::ID, 2>            LoadingMenu{ REL::ID(172552), REL::ID(251895) };
 		inline constexpr std::array<REL::ID, 1>            LoadingMenuData{ REL::ID(1039191) };
 		inline constexpr std::array<REL::ID, 1>            LocalMapCamera{ REL::ID(67299) };
@@ -7531,7 +7531,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            NiFloatExtraData{ REL::ID(694269) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiFloatExtraDataController{ REL::RelocationID(705329, 705329) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiFloatInterpController{ REL::RelocationID(1495934, 1495934) };
-		inline constexpr std::array<REL::ID, 1>            NiFloatInterpolator{ REL::ID(807383) };
+		inline constexpr std::array<REL::RelocationID, 1>  NiFloatInterpolator{ REL::RelocationID(807383, 807383) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiFloatsExtraData{ REL::RelocationID(1291641, 1291641) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiFloatsExtraDataController{ REL::RelocationID(1067219, 1067219) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiFloatsExtraDataPoint3Controller{ REL::RelocationID(162480, 162480) };
@@ -7643,7 +7643,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            NiShadeProperty{ REL::ID(220019) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiSingleInterpController{ REL::RelocationID(1190946, 1190946) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiSkinData{ REL::RelocationID(261199, 261199) };
-		inline constexpr std::array<REL::ID, 1>            NiSkinInstance{ REL::ID(499606) };
+		inline constexpr std::array<REL::RelocationID, 1>  NiSkinInstance{ REL::RelocationID(499606, 499606) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiSkinPartition{ REL::RelocationID(1245884, 1245884) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiSphereBV{ REL::RelocationID(892842, 892842) };
 		inline constexpr std::array<REL::ID, 1>            NiSphereTriIntersector{ REL::ID(160674) };
@@ -7769,7 +7769,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            NightEyeEffect{ REL::ID(87955) };
 		inline constexpr std::array<REL::ID, 1>            NoInitializationPolicy_BSTSmartPointer_IHandlerFunctor_Actor_BSFixedString__BSTSmartPointerIntrusiveRefCount__BSFixedString_{ REL::ID(791620) };
 		inline constexpr std::array<REL::ID, 2>            NonActorMagicCaster{ REL::ID(338560), REL::ID(1216380) };
-		inline constexpr std::array<REL::ID, 2>            NonActorMagicTarget{ REL::ID(937836), REL::ID(233260) };
+		inline constexpr std::array<REL::RelocationID, 2>  NonActorMagicTarget{ REL::RelocationID(937836, 937836), REL::RelocationID(233260, 233260) };
 		inline constexpr std::array<REL::RelocationID, 1>  NullMovementSelectIdleResult{ REL::RelocationID(368614, 368614) };
 		inline constexpr std::array<REL::ID, 1>            NullMovementState{ REL::ID(1074818) };
 		inline constexpr std::array<REL::ID, 1>            NullPathBuilderTracker{ REL::ID(957121) };
@@ -7911,7 +7911,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            PowerArmorHUDUtils__MainStatusHandler{ REL::ID(74449) };
 		inline constexpr std::array<REL::ID, 2>            PowerArmorModMenu{ REL::ID(781497), REL::ID(754051) };
 		inline constexpr std::array<REL::RelocationID, 3>  PowerArmor__EventHandler{ REL::RelocationID(1550050, 2730860), REL::RelocationID(626023, 2730861, 626023, 4824236), REL::RelocationID(1283934, 2730862, 1283934, 4824237) };
-		inline constexpr std::array<REL::ID, 1>            Precipitation{ REL::ID(1011018) };
+		inline constexpr std::array<REL::RelocationID, 1>  Precipitation{ REL::RelocationID(1011018, 1011018) };
 		inline constexpr std::array<REL::ID, 1>            PreloadResponsesInitializationPolicy_BSTSmartPointer_BSResponse_BSFixedString_Actor_BSFixedString_DoNothingUnhandledPolicy__BSTSmartPointerIntrusiveRefCount__BSFixedString_{ REL::ID(964101) };
 		inline constexpr std::array<REL::ID, 1>            ProcessListMovementInterface{ REL::ID(921435) };
 		inline constexpr std::array<REL::ID, 1>            ProcessLists{ REL::ID(1042219) };
@@ -8096,7 +8096,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  SprintHandler{ REL::RelocationID(1095200, 1095200) };
 		inline constexpr std::array<REL::ID, 1>            StaggerEffect{ REL::ID(182986) };
 		inline constexpr std::array<REL::ID, 1>            StaggeredStopHandler{ REL::ID(581064) };
-		inline constexpr std::array<REL::ID, 1>            Stars{ REL::ID(868031) };
+		inline constexpr std::array<REL::RelocationID, 1>  Stars{ REL::RelocationID(868031, 868031) };
 		inline constexpr std::array<REL::RelocationID, 1>  StartFloatingHandler{ REL::RelocationID(1170262, 1170262) };
 		inline constexpr std::array<REL::ID, 2>            StartMenuBase{ REL::ID(985986), REL::ID(360794) };
 		inline constexpr std::array<REL::RelocationID, 1>  StartMenuBase__BNetParentalControlCallback{ REL::RelocationID(0, 0, 0, 11935451) };
@@ -8216,9 +8216,9 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            TESRegionData{ REL::ID(1143977) };
 		inline constexpr std::array<REL::RelocationID, 1>  TESRegionDataGrass{ REL::RelocationID(173530, 173530) };
 		inline constexpr std::array<REL::RelocationID, 1>  TESRegionDataLandscape{ REL::RelocationID(1223766, 1223766) };
-		inline constexpr std::array<REL::ID, 1>            TESRegionDataManager{ REL::ID(1569273) };
+		inline constexpr std::array<REL::RelocationID, 1>  TESRegionDataManager{ REL::RelocationID(1569273, 1569273) };
 		inline constexpr std::array<REL::RelocationID, 1>  TESRegionDataMap{ REL::RelocationID(1036902, 1036902) };
-		inline constexpr std::array<REL::ID, 1>            TESRegionDataObjects{ REL::ID(505032) };
+		inline constexpr std::array<REL::RelocationID, 1>  TESRegionDataObjects{ REL::RelocationID(505032, 505032) };
 		inline constexpr std::array<REL::RelocationID, 1>  TESRegionDataSound{ REL::RelocationID(850500, 850500) };
 		inline constexpr std::array<REL::RelocationID, 1>  TESRegionDataWeather{ REL::RelocationID(1462168, 1462168) };
 		inline constexpr std::array<REL::RelocationID, 1>  TESRegionGrassObject{ REL::RelocationID(225402, 225402) };
@@ -8367,7 +8367,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            WeightedModifierVisitor_NiPoint3_{ REL::ID(112008) };
 		inline constexpr std::array<REL::ID, 2>            WorkbenchMenuBase{ REL::ID(740534), REL::ID(992211) };
 		inline constexpr std::array<REL::ID, 6>            WorkshopMenu{ REL::ID(1162253), REL::ID(1241857), REL::ID(271056), REL::ID(929002), REL::ID(4324), REL::ID(663294) };
-		inline constexpr std::array<REL::ID, 1>            WorkshopMenuGeometry{ REL::ID(1321023) };
+		inline constexpr std::array<REL::RelocationID, 1>  WorkshopMenuGeometry{ REL::RelocationID(1321023, 1321023) };
 		inline constexpr std::array<REL::ID, 2>            WorkshopMenu__FXWorkshopMenu{ REL::ID(1427987), REL::ID(504054) };
 		inline constexpr std::array<REL::RelocationID, 2>  Workshop_CaravanMenu{ REL::RelocationID(531024, 531024), REL::RelocationID(610505, 610505) };
 		inline constexpr std::array<REL::RelocationID, 2>  Workshop_CaravanMenu__FXWorkshopCaravanMenu{ REL::RelocationID(797130, 797130), REL::RelocationID(1455098, 1455098) };
@@ -9417,7 +9417,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  hkaParameterizedAnimationReferenceFrame{ REL::RelocationID(449894, 449894) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkaParameterizedReferenceFrame{ REL::RelocationID(499935, 499935) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkaPredictiveCompressedAnimation{ REL::RelocationID(818097, 818097) };
-		inline constexpr std::array<REL::ID, 1>            hkaQuantizedAnimation{ REL::ID(499057) };
+		inline constexpr std::array<REL::RelocationID, 1>  hkaQuantizedAnimation{ REL::RelocationID(499057, 499057) };
 		inline constexpr std::array<REL::ID, 1>            hkaRaycastInterface{ REL::ID(103892) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkaReferencePoseAnimation{ REL::RelocationID(831619, 831619) };
 		inline constexpr std::array<REL::ID, 1>            hkaSkeleton{ REL::ID(676994) };
@@ -9796,7 +9796,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            hknpCompressedMeshShapeInternals__AabbOverlaps_hkArray_unsignedint_hkContainerHeapAllocator__{ REL::ID(1359703) };
 		inline constexpr std::array<REL::ID, 1>            hknpCompressedMeshShapeInternals__AabbOverlaps_hknpCollisionQueryCollector_{ REL::ID(435552) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpCompressedMeshShapeInternals__KeyMask{ REL::RelocationID(1406379, 1406379) };
-		inline constexpr std::array<REL::ID, 1>            hknpConstraintAtomSolver{ REL::ID(1485537) };
+		inline constexpr std::array<REL::RelocationID, 1>  hknpConstraintAtomSolver{ REL::RelocationID(1485537, 1485537) };
 		inline constexpr std::array<REL::ID, 1>            hknpConstraintCollisionFilter{ REL::ID(785753) };
 		inline constexpr std::array<REL::ID, 1>            hknpConstraintForceEventCreator{ REL::ID(1499309) };
 		inline constexpr std::array<REL::ID, 1>            hknpConstraintForceExceededEventCreator{ REL::ID(262138) };
@@ -9818,7 +9818,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  hknpDisableCollisionFilter{ REL::RelocationID(853245, 853245) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpDummyShape{ REL::RelocationID(1523737, 1523737) };
 		inline constexpr std::array<REL::ID, 1>            hknpDynamicCompoundShape{ REL::ID(1282057) };
-		inline constexpr std::array<REL::ID, 1>            hknpDynamicCompoundShapeData{ REL::ID(1456352) };
+		inline constexpr std::array<REL::RelocationID, 1>  hknpDynamicCompoundShapeData{ REL::RelocationID(1456352, 1456352) };
 		inline constexpr std::array<REL::ID, 1>            hknpDynamicSpaceSplitter{ REL::ID(335341) };
 		inline constexpr std::array<REL::ID, 1>            hknpEaseConstraintsAction{ REL::ID(1570460) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpEventDispatcher{ REL::RelocationID(63921, 63921) };
@@ -9842,7 +9842,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            hknpHBPUpdateTreeTask{ REL::ID(1183942) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpHeightFieldShape{ REL::RelocationID(905854, 905854) };
 		inline constexpr std::array<REL::ID, 1>            hknpHybridBroadPhase{ REL::ID(1387702) };
-		inline constexpr std::array<REL::ID, 1>            hknpInternalCommandProcessor{ REL::ID(1521291) };
+		inline constexpr std::array<REL::RelocationID, 1>  hknpInternalCommandProcessor{ REL::RelocationID(1521291, 1521291) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpLinearSurfaceVelocity{ REL::RelocationID(917897, 917897) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpLodShape{ REL::RelocationID(1526011, 1526011) };
 		inline constexpr std::array<REL::ID, 1>            hknpMalleableConstraintData{ REL::ID(634760) };
@@ -9859,13 +9859,13 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  hknpMxContactSolver{ REL::RelocationID(75737, 75737) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpNarrowPhaseTask{ REL::RelocationID(288538, 288538) };
 		inline constexpr std::array<REL::ID, 1>            hknpNeighborWeldingModifier{ REL::ID(196651) };
-		inline constexpr std::array<REL::ID, 1>            hknpNullShapeTagCodec{ REL::ID(612875) };
+		inline constexpr std::array<REL::RelocationID, 1>  hknpNullShapeTagCodec{ REL::RelocationID(612875, 612875) };
 		inline constexpr std::array<REL::ID, 1>            hknpPairCollisionFilter{ REL::ID(1069101) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpPhysicsSceneData{ REL::RelocationID(447788, 447788) };
 		inline constexpr std::array<REL::ID, 1>            hknpPhysicsSystem{ REL::ID(288776) };
 		inline constexpr std::array<REL::ID, 1>            hknpPhysicsSystemData{ REL::ID(490308) };
-		inline constexpr std::array<REL::ID, 1>            hknpPostCollideTask{ REL::ID(1457724) };
-		inline constexpr std::array<REL::ID, 1>            hknpPostSolveTask{ REL::ID(486817) };
+		inline constexpr std::array<REL::RelocationID, 1>  hknpPostCollideTask{ REL::RelocationID(1457724, 1457724) };
+		inline constexpr std::array<REL::RelocationID, 1>  hknpPostSolveTask{ REL::RelocationID(486817, 486817) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpPrepare2ndRoundNarrowPhaseTask{ REL::RelocationID(216290, 216290) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpPrepareConstraintsTask{ REL::RelocationID(202570, 202570) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpPrepareNarrowPhaseTask{ REL::RelocationID(1373181, 1373181) };
@@ -9899,7 +9899,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            hknpSpaceSplitter{ REL::ID(867136) };
 		inline constexpr std::array<REL::ID, 1>            hknpSphereShape{ REL::ID(157397) };
 		inline constexpr std::array<REL::ID, 1>            hknpStaticCompoundShape{ REL::ID(1069298) };
-		inline constexpr std::array<REL::ID, 1>            hknpStaticCompoundShapeData{ REL::ID(364635) };
+		inline constexpr std::array<REL::RelocationID, 1>  hknpStaticCompoundShapeData{ REL::RelocationID(364635, 364635) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpStaticCompoundShapeInternals{ REL::RelocationID(286402, 286402) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpStaticCompoundShapeKeyMask{ REL::RelocationID(271607, 271607) };
 		inline constexpr std::array<REL::ID, 1>            hknpStreamContactSolver{ REL::ID(1377929) };
@@ -9929,7 +9929,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  hknpVehicleDriverInputAnalogStatus{ REL::RelocationID(56132, 56132) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpVehicleDriverInputStatus{ REL::RelocationID(588439, 0) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpVehicleEngine{ REL::RelocationID(1303581, 0) };
-		inline constexpr std::array<REL::ID, 1>            hknpVehicleInstance{ REL::ID(21479) };
+		inline constexpr std::array<REL::RelocationID, 1>  hknpVehicleInstance{ REL::RelocationID(21479, 21479) };
 		inline constexpr std::array<REL::ID, 1>            hknpVehicleLinearCastWheelCollide{ REL::ID(512657) };
 		inline constexpr std::array<REL::ID, 1>            hknpVehicleRayCastWheelCollide{ REL::ID(937591) };
 		inline constexpr std::array<REL::RelocationID, 1>  hknpVehicleSteering{ REL::RelocationID(99825, 0) };
@@ -9946,8 +9946,8 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            hkpConstraintData{ REL::ID(583328) };
 		inline constexpr std::array<REL::ID, 1>            hkpConstraintMotor{ REL::ID(649195) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkpDeformableFixedConstraintData{ REL::RelocationID(434555, 434555) };
-		inline constexpr std::array<REL::ID, 1>            hkpFixedConstraintData{ REL::ID(196591) };
-		inline constexpr std::array<REL::ID, 1>            hkpHingeConstraintData{ REL::ID(283484) };
+		inline constexpr std::array<REL::RelocationID, 1>  hkpFixedConstraintData{ REL::RelocationID(196591, 196591) };
+		inline constexpr std::array<REL::RelocationID, 1>  hkpHingeConstraintData{ REL::RelocationID(283484, 283484) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkpHingeLimitsData{ REL::RelocationID(911868, 911868) };
 		inline constexpr std::array<REL::ID, 1>            hkpLimitedForceConstraintMotor{ REL::ID(382924) };
 		inline constexpr std::array<REL::ID, 1>            hkpLimitedHingeConstraintData{ REL::ID(1540231) };
@@ -9964,7 +9964,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  hkpRagdollLimitsData{ REL::RelocationID(673618, 673618) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkpRotationalConstraintData{ REL::RelocationID(693760, 693760) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkpSpringDamperConstraintMotor{ REL::RelocationID(950689, 950689) };
-		inline constexpr std::array<REL::ID, 1>            hkpStiffSpringConstraintData{ REL::ID(1150192) };
+		inline constexpr std::array<REL::RelocationID, 1>  hkpStiffSpringConstraintData{ REL::RelocationID(1150192, 1150192) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkpVehicleFrictionDescription{ REL::RelocationID(1545611, 1545611) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkpVelocityConstraintMotor{ REL::RelocationID(1129562, 1129562) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkpWheelConstraintData{ REL::RelocationID(44883, 44883) };

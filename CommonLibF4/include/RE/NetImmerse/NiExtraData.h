@@ -663,4 +663,19 @@ namespace RE
 		std::uint8_t unk18[0x10];  // 18
 	};
 	static_assert(sizeof(BSBehaviorGraphExtraData) == 0x28);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSRetargetOnDeleteExtraData :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSRetargetOnDeleteExtraData };
+		static constexpr auto VTABLE{ VTABLE::BGSRetargetOnDeleteExtraData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(BGSRetargetOnDeleteExtraData) == 0x20);
 }
