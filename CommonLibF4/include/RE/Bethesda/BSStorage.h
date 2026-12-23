@@ -82,4 +82,49 @@ namespace RE
 		};
 		static_assert(sizeof(Store) == 0x40);
 	}
+
+	/**
+	 * A BSStorage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSCounterStorage :
+		public BSStorage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSCounterStorage };
+		static constexpr auto VTABLE{ VTABLE::BSCounterStorage };
+
+		// members
+		std::uint8_t unk20[0x10];  // 20
+	};
+	static_assert(sizeof(BSCounterStorage) == 0x30);
+
+	/**
+	 * A BSStorage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) LoadStorageWrapper :
+		public BSStorage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LoadStorageWrapper };
+		static constexpr auto VTABLE{ VTABLE::LoadStorageWrapper };
+
+		// members
+		std::uint8_t unk20[0x10];  // 20
+	};
+	static_assert(sizeof(LoadStorageWrapper) == 0x30);
+
+	/**
+	 * A BSStorage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) SaveStorageWrapper :
+		public BSStorage  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SaveStorageWrapper };
+		static constexpr auto VTABLE{ VTABLE::SaveStorageWrapper };
+
+		// members
+		std::uint8_t unk20[0x10];  // 20
+	};
+	static_assert(sizeof(SaveStorageWrapper) == 0x30);
 }

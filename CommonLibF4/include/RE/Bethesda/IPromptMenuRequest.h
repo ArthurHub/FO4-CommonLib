@@ -23,4 +23,22 @@ namespace RE
 		std::uint8_t unk0C[0x1C];  // 0C
 	};
 	static_assert(sizeof(IPromptMenuRequest) == 0x28);
+
+	namespace nsLevelUpMenu
+	{
+		/**
+		 * A IPromptMenuRequest of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) LevelUpPromptRequest :
+			public IPromptMenuRequest  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsLevelUpMenu__LevelUpPromptRequest };
+			static constexpr auto VTABLE{ VTABLE::nsLevelUpMenu__LevelUpPromptRequest };
+
+			// members
+			std::uint8_t unk28[0x8];  // 28
+		};
+		static_assert(sizeof(LevelUpPromptRequest) == 0x30);
+	}
 }

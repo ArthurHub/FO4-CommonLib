@@ -887,4 +887,20 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSNiAlphaPropertyTestRefController };
 	};
 	static_assert(sizeof(BSNiAlphaPropertyTestRefController) == 0x50);
+
+	/**
+	 * A NiTimeController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSAttachRefController :
+		public NiTimeController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSAttachRefController };
+		static constexpr auto VTABLE{ VTABLE::BSAttachRefController };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSAttachRefController };
+
+		// members
+		std::uint8_t unk48[0x58];  // 48
+	};
+	static_assert(sizeof(BSAttachRefController) == 0xA0);
 }

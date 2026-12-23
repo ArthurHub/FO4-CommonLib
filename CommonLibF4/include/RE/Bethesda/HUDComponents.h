@@ -945,4 +945,36 @@ namespace RE
 		std::uint8_t unkF8[0x58];  // F8
 	};
 	static_assert(sizeof(HUDPerkVaultBoy) == 0x150);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDFloatingQuestMarkers :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDFloatingQuestMarkers };
+		static constexpr auto VTABLE{ VTABLE::HUDFloatingQuestMarkers };
+
+		class QuestMarker;
+
+		// members
+		std::uint8_t unkF8[0x20];  // F8
+	};
+	static_assert(sizeof(HUDFloatingQuestMarkers) == 0x118);
+
+	/**
+	 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDFloatingQuestMarkers::QuestMarker :
+		public BSGFxShaderFXTarget  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDFloatingQuestMarkers__QuestMarker };
+		static constexpr auto VTABLE{ VTABLE::HUDFloatingQuestMarkers__QuestMarker };
+
+		// members
+		std::uint8_t unkB0[0x48];  // B0
+	};
+	static_assert(sizeof(HUDFloatingQuestMarkers::QuestMarker) == 0xF8);
 }

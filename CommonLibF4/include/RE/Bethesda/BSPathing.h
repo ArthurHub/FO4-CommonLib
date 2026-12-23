@@ -1620,4 +1620,84 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatSearchLockData };
 	};
 	static_assert(sizeof(CombatSearchLockData) == 0x48);
+
+	/**
+	 * A IPathFollowerState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathFollowerStateFollowPathToParameter :
+		public IPathFollowerState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathFollowerStateFollowPathToParameter };
+		static constexpr auto VTABLE{ VTABLE::PathFollowerStateFollowPathToParameter };
+
+		// members
+		std::uint8_t unk08[0x38];  // 08
+	};
+	static_assert(sizeof(PathFollowerStateFollowPathToParameter) == 0x40);
+
+	/**
+	 * A IPathFollowerState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathFollowerStateKeepLastDirection :
+		public IPathFollowerState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathFollowerStateKeepLastDirection };
+		static constexpr auto VTABLE{ VTABLE::PathFollowerStateKeepLastDirection };
+
+		// members
+		std::uint8_t unk08[0x28];  // 08
+	};
+	static_assert(sizeof(PathFollowerStateKeepLastDirection) == 0x30);
+
+	/**
+	 * A IPathFollowerState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathFollowerStatePlayIdle :
+		public IPathFollowerState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathFollowerStatePlayIdle };
+		static constexpr auto VTABLE{ VTABLE::PathFollowerStatePlayIdle };
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(PathFollowerStatePlayIdle) == 0x18);
+
+	/**
+	 * A IPathFollowerState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathFollowerStateShortcut :
+		public IPathFollowerState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathFollowerStateShortcut };
+		static constexpr auto VTABLE{ VTABLE::PathFollowerStateShortcut };
+
+		// members
+		std::uint8_t unk08[0x20];  // 08
+	};
+	static_assert(sizeof(PathFollowerStateShortcut) == 0x28);
+
+	/**
+	 * A BSPathingLocation of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathingCoverLocation :
+		public BSPathingLocation  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingCoverLocation };
+		static constexpr auto VTABLE{ VTABLE::PathingCoverLocation };
+
+		// add
+		virtual ~PathingCoverLocation();  // 00
+		virtual void Unk_01();            // 01 - PathingCoverLocation::Read
+		virtual void Unk_02();            // 02 - PathingCoverLocation::Write
+
+		// members
+		std::uint8_t unk38[0x30];  // 38
+	};
+	static_assert(sizeof(PathingCoverLocation) == 0x68);
 }

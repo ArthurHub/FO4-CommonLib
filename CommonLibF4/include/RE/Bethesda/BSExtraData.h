@@ -5941,4 +5941,67 @@ namespace RE
 		std::uint8_t unk18[0x8];  // 18
 	};
 	static_assert(sizeof(ExtraGhost) == 0x20);
+
+	/**
+	 * The `kCellWaterEnvMap` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraCellWaterEnvMap :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraCellWaterEnvMap };
+		static constexpr auto VTABLE{ VTABLE::ExtraCellWaterEnvMap };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellWaterEnvMap };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraCellWaterEnvMap) == 0x28);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraEditorRef3DData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraEditorRef3DData };
+		static constexpr auto VTABLE{ VTABLE::ExtraEditorRef3DData };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraEditorRef3DData) == 0x28);
+
+	/**
+	 * The `kRefFurnitureEntryData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraFurnitureEntryData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraFurnitureEntryData };
+		static constexpr auto VTABLE{ VTABLE::ExtraFurnitureEntryData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRefFurnitureEntryData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraFurnitureEntryData) == 0x20);
+
+	/**
+	 * The `kRoomRefData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraRoomRefData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRoomRefData };
+		static constexpr auto VTABLE{ VTABLE::ExtraRoomRefData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRoomRefData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraRoomRefData) == 0x20);
 }

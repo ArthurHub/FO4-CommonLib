@@ -230,4 +230,40 @@ namespace RE
 		};
 		static_assert(sizeof(Entries) == 0x18);
 	}
+
+	namespace BGSCharacterTint::Template
+	{
+		/**
+		 * A BGSCharacterTint::Template::Entry of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) Mask :
+			public BGSCharacterTint::Template::Entry  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSCharacterTint__Template__Mask };
+			static constexpr auto VTABLE{ VTABLE::BGSCharacterTint__Template__Mask };
+
+			// members
+			std::uint8_t unk20[0x10];  // 20
+		};
+		static_assert(sizeof(Mask) == 0x30);
+	}
+
+	namespace BGSCharacterTint::Template
+	{
+		/**
+		 * A BGSCharacterTint::Template::Entry of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) TextureSet :
+			public BGSCharacterTint::Template::Entry  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSCharacterTint__Template__TextureSet };
+			static constexpr auto VTABLE{ VTABLE::BGSCharacterTint__Template__TextureSet };
+
+			// members
+			std::uint8_t unk20[0x20];  // 20
+		};
+		static_assert(sizeof(TextureSet) == 0x40);
+	}
 }

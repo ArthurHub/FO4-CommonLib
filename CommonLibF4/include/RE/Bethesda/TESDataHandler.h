@@ -75,6 +75,7 @@ namespace RE
 		public BSTSingletonSDM<TESDataHandler>            // 0058
 	{
 	public:
+		struct PSGRegistrationListener;
 		struct RUNTIME_DATA
 		{
 #define RUNTIME_DATA_CONTENT                                           \
@@ -626,6 +627,23 @@ namespace RE
 #else
 	static_assert(sizeof(TESDataHandler) == 0xFC0);
 #endif
+
+	namespace BSStaticTriShapeDB
+	{
+		struct PSGRegisteredEvent;
+	}
+
+	/**
+	 * A BSTEventSink of the engine's. It adds no fields to BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>.
+	 */
+	struct __declspec(novtable) TESDataHandler::PSGRegistrationListener :
+		public BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESDataHandler__PSGRegistrationListener };
+		static constexpr auto VTABLE{ VTABLE::TESDataHandler__PSGRegistrationListener };
+	};
+	static_assert(sizeof(TESDataHandler::PSGRegistrationListener) == 0x8);
 }
 #undef RUNTIME_DATA_CONTENT
 #undef VR_MOD_DATA_CONTENT

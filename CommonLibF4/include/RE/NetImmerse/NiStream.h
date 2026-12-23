@@ -310,4 +310,19 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(NiStream) == 0x6F8);
+
+	/**
+	 * A NiStream of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSStream :
+		public NiStream  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSStream };
+		static constexpr auto VTABLE{ VTABLE::BSStream };
+
+		// members
+		std::uint8_t unk6F8[0x10];  // 6F8
+	};
+	static_assert(sizeof(BSStream) == 0x708);
 }

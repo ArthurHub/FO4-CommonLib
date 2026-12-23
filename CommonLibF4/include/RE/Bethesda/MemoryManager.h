@@ -376,6 +376,24 @@ namespace RE
 		std::uint8_t unk08[0x30];  // 08
 	};
 	static_assert(sizeof(ZeroOverheadHeap) == 0x38);
+
+	namespace CompactingStore
+	{
+		/**
+		 * A IMemoryStoreBase of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) Store :
+			public IMemoryStoreBase  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::CompactingStore__Store };
+			static constexpr auto VTABLE{ VTABLE::CompactingStore__Store };
+
+			// members
+			std::uint8_t unk08[0x298];  // 08
+		};
+		static_assert(sizeof(Store) == 0x2A0);
+	}
 }
 
 #define F4_HEAP_REDEFINE_HELPER(...)                                                                          \

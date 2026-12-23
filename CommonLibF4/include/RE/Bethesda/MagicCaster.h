@@ -32,6 +32,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::MagicCaster };
 		static constexpr auto VTABLE{ VTABLE::MagicCaster };
+		struct PostCreationCallback;
 
 		virtual ~MagicCaster();  // 00
 
@@ -162,4 +163,19 @@ namespace RE
 		ActorHandle    blameActor;  // 68
 	};
 	static_assert(sizeof(NonActorMagicCaster) == 0x70);
+
+	/**
+	 * A MagicTarget::IPostCreationModification of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) MagicCaster::PostCreationCallback :
+		public MagicTarget::IPostCreationModification  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MagicCaster__PostCreationCallback };
+		static constexpr auto VTABLE{ VTABLE::MagicCaster__PostCreationCallback };
+
+		// members
+		std::uint8_t unk08[0x40];  // 08
+	};
+	static_assert(sizeof(MagicCaster::PostCreationCallback) == 0x48);
 }

@@ -17,4 +17,16 @@ namespace RE
 		virtual void Unk_02();              // 02
 	};
 	static_assert(sizeof(ISmoothingRayValidator) == 0x8);
+
+	/**
+	 * A ISmoothingRayValidator of the engine's. It adds no fields to ISmoothingRayValidator.
+	 */
+	struct __declspec(novtable) WaterPathRayValidator :
+		public ISmoothingRayValidator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::WaterPathRayValidator };
+		static constexpr auto VTABLE{ VTABLE::WaterPathRayValidator };
+	};
+	static_assert(sizeof(WaterPathRayValidator) == 0x8);
 }

@@ -30,4 +30,19 @@ namespace RE
 		virtual void Unk_0F();            // 0F
 	};
 	static_assert(sizeof(IAnimationStreamRead) == 0x8);
+
+	/**
+	 * A IAnimationStreamRead of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) AnimationStreamLoadGame :
+		public IAnimationStreamRead  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AnimationStreamLoadGame };
+		static constexpr auto VTABLE{ VTABLE::AnimationStreamLoadGame };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(AnimationStreamLoadGame) == 0x10);
 }

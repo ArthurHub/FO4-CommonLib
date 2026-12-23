@@ -227,4 +227,61 @@ namespace RE
 		std::uint8_t unk40[0x10];  // 40
 	};
 	static_assert(sizeof(AttachDistant3DTask) == 0x50);
+
+	/**
+	 * A IOTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSSubBehaviorGraphSingletonData :
+		public IOTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSubBehaviorGraphSingletonData };
+		static constexpr auto VTABLE{ VTABLE::BSSubBehaviorGraphSingletonData };
+
+		// members
+		std::uint8_t unk40[0x168];  // 40
+	};
+	static_assert(sizeof(BSSubBehaviorGraphSingletonData) == 0x1A8);
+
+	/**
+	 * A IOTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask :
+		public IOTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask };
+		static constexpr auto VTABLE{ VTABLE::BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask };
+
+		// members
+		std::uint8_t unk40[0x8];  // 40
+	};
+	static_assert(sizeof(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask) == 0x48);
+
+	/**
+	 * A IOTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSVMLoadTask :
+		public IOTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSVMLoadTask };
+		static constexpr auto VTABLE{ VTABLE::BSVMLoadTask };
+
+		// members
+		std::uint8_t unk40[0x20];  // 40
+	};
+	static_assert(sizeof(BSVMLoadTask) == 0x60);
+
+	/**
+	 * A QueuedPromoteReferencesTask of the engine's. It adds no fields to QueuedPromoteReferencesTask.
+	 */
+	class __declspec(novtable) QueuedPromoteLargeReferencesTask :
+		public QueuedPromoteReferencesTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedPromoteLargeReferencesTask };
+		static constexpr auto VTABLE{ VTABLE::QueuedPromoteLargeReferencesTask };
+	};
+	static_assert(sizeof(QueuedPromoteLargeReferencesTask) == 0x78);
 }

@@ -110,4 +110,64 @@ namespace RE
 		std::uint8_t unk08[0x30];  // 08
 	};
 	static_assert(sizeof(TESUseWeaponPackageData) == 0x38);
+
+	/**
+	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) GuardPackageData :
+		public TESPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::GuardPackageData };
+		static constexpr auto VTABLE{ VTABLE::GuardPackageData };
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(GuardPackageData) == 0x18);
+
+	/**
+	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESAmbushPackageData :
+		public TESPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESAmbushPackageData };
+		static constexpr auto VTABLE{ VTABLE::TESAmbushPackageData };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(TESAmbushPackageData) == 0x10);
+
+	/**
+	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESEatPackageData :
+		public TESPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESEatPackageData };
+		static constexpr auto VTABLE{ VTABLE::TESEatPackageData };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(TESEatPackageData) == 0x10);
+
+	/**
+	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESUseItemPackageData :
+		public TESPackageData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESUseItemPackageData };
+		static constexpr auto VTABLE{ VTABLE::TESUseItemPackageData };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(TESUseItemPackageData) == 0x10);
 }

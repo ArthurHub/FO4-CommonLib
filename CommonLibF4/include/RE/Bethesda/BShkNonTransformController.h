@@ -1,0 +1,78 @@
+#pragma once
+
+namespace RE
+{
+	/**
+	 * A class of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BShkNonTransformController
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BShkNonTransformController };
+		static constexpr auto VTABLE{ VTABLE::BShkNonTransformController };
+
+		// add
+		virtual void Unk_00();  // 00
+		virtual void Unk_01();  // 01 - BShkNonTransformController::Init
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03 - BShkNonTransformController::FindTarget
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(BShkNonTransformController) == 0x18);
+
+	/**
+	 * A BShkNonTransformController of the engine's. It adds no fields to BShkNonTransformController.
+	 */
+	class __declspec(novtable) BShkFloatController :
+		public BShkNonTransformController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BShkFloatController };
+		static constexpr auto VTABLE{ VTABLE::BShkFloatController };
+	};
+	static_assert(sizeof(BShkFloatController) == 0x18);
+
+	/**
+	 * A BShkFloatController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGShkMatFadeController :
+		public BShkFloatController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGShkMatFadeController };
+		static constexpr auto VTABLE{ VTABLE::BGShkMatFadeController };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(BGShkMatFadeController) == 0x20);
+
+	/**
+	 * A BShkFloatController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGShkPhonemeController :
+		public BShkFloatController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGShkPhonemeController };
+		static constexpr auto VTABLE{ VTABLE::BGShkPhonemeController };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(BGShkPhonemeController) == 0x28);
+
+	/**
+	 * A BShkFloatController of the engine's. It adds no fields to BShkFloatController.
+	 */
+	class __declspec(novtable) BShkVisibilityController :
+		public BShkFloatController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BShkVisibilityController };
+		static constexpr auto VTABLE{ VTABLE::BShkVisibilityController };
+	};
+	static_assert(sizeof(BShkVisibilityController) == 0x18);
+}

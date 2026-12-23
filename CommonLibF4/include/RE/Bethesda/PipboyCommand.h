@@ -110,4 +110,139 @@ namespace RE
 		std::uint8_t unk10[0x18];  // 10
 	};
 	static_assert(sizeof(FastTravelCommandResult) == 0x28);
+
+	/**
+	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CheckHardcoreFastTravelCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CheckHardcoreFastTravelCommand };
+		static constexpr auto VTABLE{ VTABLE::CheckHardcoreFastTravelCommand };
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(CheckHardcoreFastTravelCommand) == 0x30);
+
+	/**
+	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) DropItemCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DropItemCommand };
+		static constexpr auto VTABLE{ VTABLE::DropItemCommand };
+
+		// members
+		std::uint8_t unk28[0x28];  // 28
+	};
+	static_assert(sizeof(DropItemCommand) == 0x50);
+
+	/**
+	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) SetCustomMapMarkerCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SetCustomMapMarkerCommand };
+		static constexpr auto VTABLE{ VTABLE::SetCustomMapMarkerCommand };
+
+		// members
+		std::uint8_t unk28[0x10];  // 28
+	};
+	static_assert(sizeof(SetCustomMapMarkerCommand) == 0x38);
+
+	/**
+	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) SetQuickkeyCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SetQuickkeyCommand };
+		static constexpr auto VTABLE{ VTABLE::SetQuickkeyCommand };
+
+		// members
+		std::uint8_t unk28[0x28];  // 28
+	};
+	static_assert(sizeof(SetQuickkeyCommand) == 0x50);
+
+	/**
+	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) SortInventoryCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SortInventoryCommand };
+		static constexpr auto VTABLE{ VTABLE::SortInventoryCommand };
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(SortInventoryCommand) == 0x30);
+
+	/**
+	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ToggleComponentFavoriteCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ToggleComponentFavoriteCommand };
+		static constexpr auto VTABLE{ VTABLE::ToggleComponentFavoriteCommand };
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(ToggleComponentFavoriteCommand) == 0x30);
+
+	/**
+	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ToggleQuestActiveStatusCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ToggleQuestActiveStatusCommand };
+		static constexpr auto VTABLE{ VTABLE::ToggleQuestActiveStatusCommand };
+
+		// members
+		std::uint8_t unk28[0x10];  // 28
+	};
+	static_assert(sizeof(ToggleQuestActiveStatusCommand) == 0x38);
+
+	/**
+	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ToggleRadioStationCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ToggleRadioStationCommand };
+		static constexpr auto VTABLE{ VTABLE::ToggleRadioStationCommand };
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(ToggleRadioStationCommand) == 0x30);
+
+	/**
+	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) UseItemCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::UseItemCommand };
+		static constexpr auto VTABLE{ VTABLE::UseItemCommand };
+
+		// members
+		std::uint8_t unk28[0x10];  // 28
+	};
+	static_assert(sizeof(UseItemCommand) == 0x38);
 }

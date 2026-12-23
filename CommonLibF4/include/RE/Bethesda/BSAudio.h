@@ -245,4 +245,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSNullImplAudioListener };
 	};
 	static_assert(sizeof(BSNullImplAudioListener) == 0x48);
+
+	/**
+	 * A BSAudio of the engine's. It adds no fields to BSAudio.
+	 */
+	class __declspec(novtable) BSNullImplAudio :
+		public BSAudio  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSNullImplAudio };
+		static constexpr auto VTABLE{ VTABLE::BSNullImplAudio };
+	};
+	static_assert(sizeof(BSNullImplAudio) == 0x18);
 }

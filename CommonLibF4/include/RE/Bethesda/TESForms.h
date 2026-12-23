@@ -2101,6 +2101,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::TESObjectCELL };
 		static constexpr auto VTABLE{ VTABLE::TESObjectCELL };
+		struct IDecalRefFunctor;
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kCELL };
 
 		enum class CELL_STATE
@@ -5940,6 +5941,21 @@ namespace RE
 		std::uint8_t unk10[0x10];  // 10
 	};
 	static_assert(sizeof(TESRegionDataObjects) == 0x20);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) TESObjectCELL::IDecalRefFunctor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESObjectCELL__IDecalRefFunctor };
+		static constexpr auto VTABLE{ VTABLE::TESObjectCELL__IDecalRefFunctor };
+
+		// add
+		virtual void Unk_00();  // 00
+		virtual void Unk_01();  // 01
+	};
+	static_assert(sizeof(TESObjectCELL::IDecalRefFunctor) == 0x8);
 }
 
 namespace std

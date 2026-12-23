@@ -472,4 +472,113 @@ namespace RE
 		virtual void Unk_02();               // 02
 	};
 	static_assert(sizeof(BSPSysHavokUpdateModifier::ICollisionObjectHandler) == 0x8);
+
+	/**
+	 * A NiPSysModifier of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiPSysEmitter :
+		public NiPSysModifier  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiPSysEmitter };
+		static constexpr auto VTABLE{ VTABLE::NiPSysEmitter };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::NiPSysEmitter };
+
+		// members
+		std::uint8_t unk30[0x40];  // 30
+	};
+	static_assert(sizeof(NiPSysEmitter) == 0x70);
+
+	/**
+	 * A NiPSysEmitter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiPSysVolumeEmitter :
+		public NiPSysEmitter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiPSysVolumeEmitter };
+		static constexpr auto VTABLE{ VTABLE::NiPSysVolumeEmitter };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::NiPSysVolumeEmitter };
+
+		// members
+		std::uint8_t unk70[0x8];  // 70
+	};
+	static_assert(sizeof(NiPSysVolumeEmitter) == 0x78);
+
+	/**
+	 * A NiPSysVolumeEmitter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPSysArrayEmitter :
+		public NiPSysVolumeEmitter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPSysArrayEmitter };
+		static constexpr auto VTABLE{ VTABLE::BSPSysArrayEmitter };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSPSysArrayEmitter };
+
+		// members
+		std::uint8_t unk78[0x20];  // 78
+	};
+	static_assert(sizeof(BSPSysArrayEmitter) == 0x98);
+
+	/**
+	 * A NiPSysVolumeEmitter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiPSysBoxEmitter :
+		public NiPSysVolumeEmitter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiPSysBoxEmitter };
+		static constexpr auto VTABLE{ VTABLE::NiPSysBoxEmitter };
+
+		// members
+		std::uint8_t unk78[0x10];  // 78
+	};
+	static_assert(sizeof(NiPSysBoxEmitter) == 0x88);
+
+	/**
+	 * A NiPSysVolumeEmitter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiPSysCylinderEmitter :
+		public NiPSysVolumeEmitter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiPSysCylinderEmitter };
+		static constexpr auto VTABLE{ VTABLE::NiPSysCylinderEmitter };
+
+		// members
+		std::uint8_t unk78[0x8];  // 78
+	};
+	static_assert(sizeof(NiPSysCylinderEmitter) == 0x80);
+
+	/**
+	 * A NiPSysEmitter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiPSysMeshEmitter :
+		public NiPSysEmitter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiPSysMeshEmitter };
+		static constexpr auto VTABLE{ VTABLE::NiPSysMeshEmitter };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::NiPSysMeshEmitter };
+
+		// members
+		std::uint8_t unk70[0x90];  // 70
+	};
+	static_assert(sizeof(NiPSysMeshEmitter) == 0x100);
+
+	/**
+	 * A NiPSysVolumeEmitter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiPSysSphereEmitter :
+		public NiPSysVolumeEmitter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiPSysSphereEmitter };
+		static constexpr auto VTABLE{ VTABLE::NiPSysSphereEmitter };
+
+		// members
+		std::uint8_t unk78[0x8];  // 78
+	};
+	static_assert(sizeof(NiPSysSphereEmitter) == 0x80);
 }

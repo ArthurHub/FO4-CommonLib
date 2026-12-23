@@ -146,4 +146,16 @@ namespace RE
 		virtual void Unk_01();       // 01
 	};
 	static_assert(sizeof(IFormFactory::IFactoryVisitor) == 0x8);
+
+	/**
+	 * A IFormFactory of the engine's. It adds no fields to IFormFactory.
+	 */
+	class __declspec(novtable) PackageCreator :
+		public IFormFactory  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PackageCreator };
+		static constexpr auto VTABLE{ VTABLE::PackageCreator };
+	};
+	static_assert(sizeof(PackageCreator) == 0x8);
 }

@@ -37,12 +37,15 @@ set(SOURCES
 	include/RE/Bethesda/BGSDefaultObjectManager.h
 	include/RE/Bethesda/BGSDynamicPersistenceManager.h
 	include/RE/Bethesda/BGSEntryPoint.h
+	include/RE/Bethesda/BGSFootIkRaycastInterfaceDB.h
+	include/RE/Bethesda/BGSGamebryoSequenceGeneratorHolderSingleton.h
 	include/RE/Bethesda/BGSHeadPart.h
 	include/RE/Bethesda/BGSImpactManager.h
 	include/RE/Bethesda/BGSInventoryInterface.h
 	include/RE/Bethesda/BGSInventoryItem.h
 	include/RE/Bethesda/BGSLoadGameBuffer.h
 	include/RE/Bethesda/BGSMod.h
+	include/RE/Bethesda/BGSPlayerMusicChanger.h
 	include/RE/Bethesda/BGSPrimitive.h
 	include/RE/Bethesda/BGSProcedure.h
 	include/RE/Bethesda/BGSQueuedTerrainUpdate.h
@@ -56,18 +59,22 @@ set(SOURCES
 	include/RE/Bethesda/BGSTerrainManager.h
 	include/RE/Bethesda/BGSTextureSet.h
 	include/RE/Bethesda/BGSTypedItem.h
+	include/RE/Bethesda/BGSWaterUpdateI.h
 	include/RE/Bethesda/BGSZoneTargetListener.h
+	include/RE/Bethesda/BSAlignBoneModifierInterface.h
 	include/RE/Bethesda/BSAnimNote.h
 	include/RE/Bethesda/BSAnimNotes.h
 	include/RE/Bethesda/BSAnimationGraph.h
 	include/RE/Bethesda/BSAnimationGraphChannel.h
 	include/RE/Bethesda/BSAnimationGraphLoadScrapper.h
+	include/RE/Bethesda/BSAttachTechnique.h
 	include/RE/Bethesda/BSAttachTechniques.h
 	include/RE/Bethesda/BSAudio.h
 	include/RE/Bethesda/BSAudioManager.h
 	include/RE/Bethesda/BSAudioUtil.h
 	include/RE/Bethesda/BSBTreeFile.h
 	include/RE/Bethesda/BSBound.h
+	include/RE/Bethesda/BSCloneReserver.h
 	include/RE/Bethesda/BSCompanionIListener.h
 	include/RE/Bethesda/BSComputeShader.h
 	include/RE/Bethesda/BSContainer.h
@@ -75,6 +82,7 @@ set(SOURCES
 	include/RE/Bethesda/BSCubeMapCamera.h
 	include/RE/Bethesda/BSCullingProcess.h
 	include/RE/Bethesda/BSD3DResourceCreator.h
+	include/RE/Bethesda/BSDirectAtModifierInterface.h
 	include/RE/Bethesda/BSDistantObjectInstanceDataBlock.h
 	include/RE/Bethesda/BSExtraData.h
 	include/RE/Bethesda/BSFaceGenModel.h
@@ -107,8 +115,10 @@ set(SOURCES
 	include/RE/Bethesda/BSInputEventUser.h
 	include/RE/Bethesda/BSLight.h
 	include/RE/Bethesda/BSLimbIKModifierCastInfo.h
+	include/RE/Bethesda/BSLimbIKModifierUtility.h
 	include/RE/Bethesda/BSLock.h
 	include/RE/Bethesda/BSLog.h
+	include/RE/Bethesda/BSLookAtModifierInterface.h
 	include/RE/Bethesda/BSMTAManager.h
 	include/RE/Bethesda/BSMemStorage.h
 	include/RE/Bethesda/BSModelDB.h
@@ -118,14 +128,17 @@ set(SOURCES
 	include/RE/Bethesda/BSNiNode.h
 	include/RE/Bethesda/BSNodeReferences.h
 	include/RE/Bethesda/BSOcclusionShape.h
+	include/RE/Bethesda/BSPassByTargetTriggerModifierInterface.h
 	include/RE/Bethesda/BSPathing.h
 	include/RE/Bethesda/BSPathingLOSGrid.h
+	include/RE/Bethesda/BSPathingLOSGridCell.h
 	include/RE/Bethesda/BSPathingLOSGridMap.h
 	include/RE/Bethesda/BSPathingNumericIDVisitor.h
 	include/RE/Bethesda/BSPointerHandle.h
 	include/RE/Bethesda/BSPortalGraph.h
 	include/RE/Bethesda/BSPreCulledObjects.h
 	include/RE/Bethesda/BSQueuedResourceCollectionBase.h
+	include/RE/Bethesda/BSRagdollContactListenerModifierInterface.h
 	include/RE/Bethesda/BSRandom.h
 	include/RE/Bethesda/BSReference.h
 	include/RE/Bethesda/BSResource.h
@@ -210,10 +223,12 @@ set(SOURCES
 	include/RE/Bethesda/BSShaderProperty.h
 	include/RE/Bethesda/BSShaderResourceManager.h
 	include/RE/Bethesda/BSShaderUtil.h
+	include/RE/Bethesda/BSShapeConstructor.h
 	include/RE/Bethesda/BSSkin.h
 	include/RE/Bethesda/BSSocket.h
 	include/RE/Bethesda/BSSoundHandle.h
 	include/RE/Bethesda/BSSpring.h
+	include/RE/Bethesda/BSStateMachineCallbackSingleton.h
 	include/RE/Bethesda/BSStaticTriShapeDB.h
 	include/RE/Bethesda/BSStorage.h
 	include/RE/Bethesda/BSStreamParser.h
@@ -250,14 +265,17 @@ set(SOURCES
 	include/RE/Bethesda/BSUtilities.h
 	include/RE/Bethesda/BSVisit.h
 	include/RE/Bethesda/BSXFlags.h
+	include/RE/Bethesda/BShkNonTransformController.h
 	include/RE/Bethesda/BShkbAnimationGraph.h
 	include/RE/Bethesda/BShkbHkxDB.h
+	include/RE/Bethesda/BSiStateTaggingListenerSingleton.h
 	include/RE/Bethesda/BridgeI.h
 	include/RE/Bethesda/CCallbackBase.h
 	include/RE/Bethesda/CELLJobs.h
 	include/RE/Bethesda/CRC.h
 	include/RE/Bethesda/Calendar.h
 	include/RE/Bethesda/CellHfCollision.h
+	include/RE/Bethesda/CharacterCollisionMessagePlayerAdapter.h
 	include/RE/Bethesda/CollisionLayers.h
 	include/RE/Bethesda/CombatBehavior.h
 	include/RE/Bethesda/CombatBehaviorResource.h
@@ -272,6 +290,7 @@ set(SOURCES
 	include/RE/Bethesda/Detection.h
 	include/RE/Bethesda/DetectionListener.h
 	include/RE/Bethesda/DetectionState.h
+	include/RE/Bethesda/DoorObstacleAdapter.h
 	include/RE/Bethesda/Events.h
 	include/RE/Bethesda/ExtraAnimGraphPreload.h
 	include/RE/Bethesda/FavoritesManager.h
@@ -282,12 +301,15 @@ set(SOURCES
 	include/RE/Bethesda/FunctionArgs.h
 	include/RE/Bethesda/GamePlayFormulas.h
 	include/RE/Bethesda/GameScript.h
+	include/RE/Bethesda/GraphInspectionFunctor.h
 	include/RE/Bethesda/GridCellArray.h
 	include/RE/Bethesda/HUDComponents.h
+	include/RE/Bethesda/HUDDirectionalHitIndicatorDataModel.h
 	include/RE/Bethesda/HUDMenuUtils.h
 	include/RE/Bethesda/HUDModes.h
 	include/RE/Bethesda/HighProcessData.h
 	include/RE/Bethesda/HookSites.h
+	include/RE/Bethesda/IAIWorldLocation.h
 	include/RE/Bethesda/IAIWorldLocationHandle.h
 	include/RE/Bethesda/IAnimationEventDataForEachFunctor.h
 	include/RE/Bethesda/IAnimationStreamRead.h
@@ -295,6 +317,7 @@ set(SOURCES
 	include/RE/Bethesda/IBehaviorGraphSwapSingleton.h
 	include/RE/Bethesda/IBehaviorGraphSymbolSwapSingleton.h
 	include/RE/Bethesda/ICheckEndReachedFunctor.h
+	include/RE/Bethesda/ICheckEndReachedFunctorMapper.h
 	include/RE/Bethesda/IDebugText.h
 	include/RE/Bethesda/IEnumVisitor.h
 	include/RE/Bethesda/IEventCallbackFactory.h
@@ -304,11 +327,14 @@ set(SOURCES
 	include/RE/Bethesda/IGCQueue.h
 	include/RE/Bethesda/IGamebryoSequenceGeneratorHolderSingleton.h
 	include/RE/Bethesda/IHandlerFunctor.h
+	include/RE/Bethesda/IMemoryManagerFile.h
 	include/RE/Bethesda/IMenu.h
 	include/RE/Bethesda/IMovementControllerDataTracker.h
+	include/RE/Bethesda/IMovementControllerNPCFunctor.h
 	include/RE/Bethesda/IMovementInterface.h
 	include/RE/Bethesda/IMovementPlayIdleResult.h
 	include/RE/Bethesda/IMultiActivateUser.h
+	include/RE/Bethesda/INavmeshSearchFilterSet.h
 	include/RE/Bethesda/IOTask.h
 	include/RE/Bethesda/IPackageData.h
 	include/RE/Bethesda/IPackageDataAIWorldLocationHandle.h
@@ -316,10 +342,17 @@ set(SOURCES
 	include/RE/Bethesda/IPathBuilder.h
 	include/RE/Bethesda/IPathBuilderFactoryBase.h
 	include/RE/Bethesda/IPathBuilderTracker.h
+	include/RE/Bethesda/IPathFollowerAction.h
+	include/RE/Bethesda/IPathSmootherRayCast.h
+	include/RE/Bethesda/IPathingNodeGenerator.h
 	include/RE/Bethesda/IPipelineStageInterface.h
+	include/RE/Bethesda/IProcedure.h
+	include/RE/Bethesda/IProcedureTreeExecState.h
+	include/RE/Bethesda/IProcedureTreeItem.h
 	include/RE/Bethesda/IProfileCallQuery.h
 	include/RE/Bethesda/IPromptMenuRequest.h
 	include/RE/Bethesda/IRaceSubGraphDataFunctor.h
+	include/RE/Bethesda/ISelectIdleFilter.h
 	include/RE/Bethesda/ISmoothingRayValidator.h
 	include/RE/Bethesda/IStateMachineCallbackSingleton.h
 	include/RE/Bethesda/IStringForwarder.h
@@ -333,6 +366,7 @@ set(SOURCES
 	include/RE/Bethesda/ImageSpaceEffect.h
 	include/RE/Bethesda/ImageSpaceManager.h
 	include/RE/Bethesda/ImageSpaceModifier.h
+	include/RE/Bethesda/InitActionI.h
 	include/RE/Bethesda/InputDevice.h
 	include/RE/Bethesda/InputEvent.h
 	include/RE/Bethesda/Interface3D.h
@@ -355,12 +389,21 @@ set(SOURCES
 	include/RE/Bethesda/MobIterOperator.h
 	include/RE/Bethesda/Movement.h
 	include/RE/Bethesda/MovementAgent.h
+	include/RE/Bethesda/MovementAgentActorAvoider.h
+	include/RE/Bethesda/MovementAgentActorState.h
+	include/RE/Bethesda/MovementAgentPathFollowerFlight.h
+	include/RE/Bethesda/MovementAgentPathFollowerStandard.h
+	include/RE/Bethesda/MovementAgentPathFollowerVirtual.h
 	include/RE/Bethesda/MovementArbiter.h
+	include/RE/Bethesda/MovementAvoidBoxEventAdapter.h
 	include/RE/Bethesda/MovementController.h
+	include/RE/Bethesda/MovementMessageActivateDoor.h
+	include/RE/Bethesda/MovementMessageJump.h
 	include/RE/Bethesda/MoviePlayer.h
 	include/RE/Bethesda/NavMesh.h
 	include/RE/Bethesda/NavMeshInfoMap.h
 	include/RE/Bethesda/NonActorMagicTarget.h
+	include/RE/Bethesda/PathManagerPositionPlayerAdapter.h
 	include/RE/Bethesda/PerkRankVisitor.h
 	include/RE/Bethesda/PipboyCommand.h
 	include/RE/Bethesda/PipboyDataGroup.h
@@ -370,6 +413,8 @@ set(SOURCES
 	include/RE/Bethesda/PipboyValue.h
 	include/RE/Bethesda/PlayerCharacter.h
 	include/RE/Bethesda/PlayerControls.h
+	include/RE/Bethesda/PlayerRegionState.h
+	include/RE/Bethesda/PlayerSleepWaitMovementControllerAdapter.h
 	include/RE/Bethesda/PowerArmor.h
 	include/RE/Bethesda/PowerUtils.h
 	include/RE/Bethesda/Precipitation.h
@@ -392,6 +437,7 @@ set(SOURCES
 	include/RE/Bethesda/SkyObject.h
 	include/RE/Bethesda/SplineUtils.h
 	include/RE/Bethesda/SubtitleManager.h
+	include/RE/Bethesda/SynchronizedAnimationSingleton.h
 	include/RE/Bethesda/TES.h
 	include/RE/Bethesda/TESAudio.h
 	include/RE/Bethesda/TESBoundAnimObjects.h
@@ -437,9 +483,11 @@ set(SOURCES
 	include/RE/Bethesda/Workshop.h
 	include/RE/Bethesda/WorkshopMenuGeometry.h
 	include/RE/Bethesda/bhkCharacterController.h
+	include/RE/Bethesda/bhkCharacterRigidBody.h
 	include/RE/Bethesda/bhkCharacterState.h
 	include/RE/Bethesda/bhkCollisionFilter.h
 	include/RE/Bethesda/bhkIAddToWorld.h
+	include/RE/Bethesda/bhkICharOrientationController.h
 	include/RE/Bethesda/bhkPhysicsSystem.h
 	include/RE/Bethesda/bhkPickData.h
 	include/RE/Bethesda/bhkRagdollPenetrationUtil.h
@@ -462,6 +510,7 @@ set(SOURCES
 	include/RE/Havok/hclVectorBuffer.h
 	include/RE/Havok/hclVolumeConstraintInstanceData.h
 	include/RE/Havok/hclVolumeConstraintMxInstanceData.h
+	include/RE/Havok/hclWorldListener.h
 	include/RE/Havok/hkAabb.h
 	include/RE/Havok/hkArray.h
 	include/RE/Havok/hkBaseObject.h
@@ -472,6 +521,8 @@ set(SOURCES
 	include/RE/Havok/hkClassNameRegistry.h
 	include/RE/Havok/hkContainerHeapAllocator.h
 	include/RE/Havok/hkCriticalSection.h
+	include/RE/Havok/hkDebugDisplayHandler.h
+	include/RE/Havok/hkDebugDisplayProcess.h
 	include/RE/Havok/hkFreeListArray.h
 	include/RE/Havok/hkHandle.h
 	include/RE/Havok/hkHardwareInfo.h
@@ -509,6 +560,7 @@ set(SOURCES
 	include/RE/Havok/hkResource.h
 	include/RE/Havok/hkResourceBase.h
 	include/RE/Havok/hkSecondaryCommandDispatcher.h
+	include/RE/Havok/hkServerDebugDisplayHandler.h
 	include/RE/Havok/hkServerProcessHandler.h
 	include/RE/Havok/hkSignal.h
 	include/RE/Havok/hkSimdFloat.h
@@ -796,6 +848,7 @@ set(SOURCES
 	include/RE/NetImmerse/NiFrustum.h
 	include/RE/NetImmerse/NiFrustumPlanes.h
 	include/RE/NetImmerse/NiGeometry.h
+	include/RE/NetImmerse/NiGeometryData.h
 	include/RE/NetImmerse/NiInterpolator.h
 	include/RE/NetImmerse/NiIntersector.h
 	include/RE/NetImmerse/NiLight.h
@@ -845,6 +898,7 @@ set(SOURCES
 	include/RE/NetImmerse/NiTPointerList.h
 	include/RE/NetImmerse/NiTPointerListBase.h
 	include/RE/NetImmerse/NiTPointerMap.h
+	include/RE/NetImmerse/NiTextKeyMatch.h
 	include/RE/NetImmerse/NiTexture.h
 	include/RE/NetImmerse/NiTimeController.h
 	include/RE/NetImmerse/NiTransform.h

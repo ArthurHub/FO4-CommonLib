@@ -1,0 +1,37 @@
+#pragma once
+
+namespace RE
+{
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) IMemoryManagerFile
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMemoryManagerFile };
+		static constexpr auto VTABLE{ VTABLE::IMemoryManagerFile };
+
+		// add
+		virtual void Unk_00();  // 00
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+	};
+	static_assert(sizeof(IMemoryManagerFile) == 0x8);
+
+	/**
+	 * A IMemoryManagerFile of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MemoryManagerFile :
+		public IMemoryManagerFile  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MemoryManagerFile };
+		static constexpr auto VTABLE{ VTABLE::MemoryManagerFile };
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(MemoryManagerFile) == 0x18);
+}

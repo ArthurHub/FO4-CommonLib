@@ -1,0 +1,193 @@
+#pragma once
+
+namespace RE
+{
+	namespace BSAttachTechniques
+	{
+		/**
+		 * A class of the engine's.
+		 */
+		class __declspec(novtable) BSAttachTechnique
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSAttachTechniques__BSAttachTechnique };
+			static constexpr auto VTABLE{ VTABLE::BSAttachTechniques__BSAttachTechnique };
+
+			// add
+			virtual ~BSAttachTechnique();  // 00
+			virtual void Unk_01();         // 01
+			virtual void Unk_02();         // 02
+			virtual void Unk_03();         // 03 - BSAttachTechniques::BSAttachTechnique::Init
+		};
+		static_assert(sizeof(BSAttachTechnique) == 0x8);
+	}
+
+	/**
+	 * A BSAttachTechniques::BSAttachTechnique of the engine's. It adds no fields to BSAttachTechniques::BSAttachTechnique.
+	 */
+	class __declspec(novtable) BGSHavokGeometryAttach :
+		public BSAttachTechniques::BSAttachTechnique  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSHavokGeometryAttach };
+		static constexpr auto VTABLE{ VTABLE::BGSHavokGeometryAttach };
+
+		class ActionPolicy;
+		class AttachPolicy;
+		class DetachPolicy;
+	};
+	static_assert(sizeof(BGSHavokGeometryAttach) == 0x8);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) BGSHavokGeometryAttach::ActionPolicy
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSHavokGeometryAttach__ActionPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSHavokGeometryAttach__ActionPolicy };
+
+		// add
+		virtual ~ActionPolicy();  // 00
+		virtual void Unk_01();    // 01
+	};
+	static_assert(sizeof(BGSHavokGeometryAttach::ActionPolicy) == 0x8);
+
+	/**
+	 * A BGSHavokGeometryAttach::ActionPolicy of the engine's. It adds no fields to BGSHavokGeometryAttach::ActionPolicy.
+	 */
+	class __declspec(novtable) BGSHavokGeometryAttach::AttachPolicy :
+		public BGSHavokGeometryAttach::ActionPolicy  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSHavokGeometryAttach__AttachPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSHavokGeometryAttach__AttachPolicy };
+	};
+	static_assert(sizeof(BGSHavokGeometryAttach::AttachPolicy) == 0x8);
+
+	/**
+	 * A BGSHavokGeometryAttach::ActionPolicy of the engine's. It adds no fields to BGSHavokGeometryAttach::ActionPolicy.
+	 */
+	class __declspec(novtable) BGSHavokGeometryAttach::DetachPolicy :
+		public BGSHavokGeometryAttach::ActionPolicy  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSHavokGeometryAttach__DetachPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSHavokGeometryAttach__DetachPolicy };
+	};
+	static_assert(sizeof(BGSHavokGeometryAttach::DetachPolicy) == 0x8);
+
+	/**
+	 * A BSAttachTechniques::BSAttachTechnique of the engine's. It adds no fields to BSAttachTechniques::BSAttachTechnique.
+	 */
+	class __declspec(novtable) BGSNamedNodeAttach :
+		public BSAttachTechniques::BSAttachTechnique  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSNamedNodeAttach };
+		static constexpr auto VTABLE{ VTABLE::BGSNamedNodeAttach };
+
+		class ActionPolicy;
+		class AttachPolicy;
+		class DetachPolicy;
+	};
+	static_assert(sizeof(BGSNamedNodeAttach) == 0x8);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) BGSNamedNodeAttach::ActionPolicy
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSNamedNodeAttach__ActionPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSNamedNodeAttach__ActionPolicy };
+
+		// add
+		virtual ~ActionPolicy();  // 00
+		virtual void Unk_01();    // 01
+	};
+	static_assert(sizeof(BGSNamedNodeAttach::ActionPolicy) == 0x8);
+
+	/**
+	 * A BGSNamedNodeAttach::ActionPolicy of the engine's. It adds no fields to BGSNamedNodeAttach::ActionPolicy.
+	 */
+	class __declspec(novtable) BGSNamedNodeAttach::AttachPolicy :
+		public BGSNamedNodeAttach::ActionPolicy  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSNamedNodeAttach__AttachPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSNamedNodeAttach__AttachPolicy };
+	};
+	static_assert(sizeof(BGSNamedNodeAttach::AttachPolicy) == 0x8);
+
+	/**
+	 * A BGSNamedNodeAttach::ActionPolicy of the engine's. It adds no fields to BGSNamedNodeAttach::ActionPolicy.
+	 */
+	class __declspec(novtable) BGSNamedNodeAttach::DetachPolicy :
+		public BGSNamedNodeAttach::ActionPolicy  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSNamedNodeAttach__DetachPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSNamedNodeAttach__DetachPolicy };
+	};
+	static_assert(sizeof(BGSNamedNodeAttach::DetachPolicy) == 0x8);
+
+	/**
+	 * A BSAttachTechniques::BSAttachTechnique of the engine's. It adds no fields to BSAttachTechniques::BSAttachTechnique.
+	 */
+	class __declspec(novtable) BGSParticleArrayAttach :
+		public BSAttachTechniques::BSAttachTechnique  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSParticleArrayAttach };
+		static constexpr auto VTABLE{ VTABLE::BGSParticleArrayAttach };
+
+		class ClearEmitterPolicy;
+		class CollectEmitterPolicy;
+		class EmitterPolicy;
+	};
+	static_assert(sizeof(BGSParticleArrayAttach) == 0x8);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) BGSParticleArrayAttach::EmitterPolicy
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSParticleArrayAttach__EmitterPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSParticleArrayAttach__EmitterPolicy };
+
+		// add
+		virtual ~EmitterPolicy();  // 00
+		virtual void Unk_01();     // 01
+		virtual void Unk_02();     // 02
+	};
+	static_assert(sizeof(BGSParticleArrayAttach::EmitterPolicy) == 0x8);
+
+	/**
+	 * A BGSParticleArrayAttach::EmitterPolicy of the engine's. It adds no fields to BGSParticleArrayAttach::EmitterPolicy.
+	 */
+	class __declspec(novtable) BGSParticleArrayAttach::ClearEmitterPolicy :
+		public BGSParticleArrayAttach::EmitterPolicy  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSParticleArrayAttach__ClearEmitterPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSParticleArrayAttach__ClearEmitterPolicy };
+	};
+	static_assert(sizeof(BGSParticleArrayAttach::ClearEmitterPolicy) == 0x8);
+
+	/**
+	 * A BGSParticleArrayAttach::EmitterPolicy of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSParticleArrayAttach::CollectEmitterPolicy :
+		public BGSParticleArrayAttach::EmitterPolicy  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSParticleArrayAttach__CollectEmitterPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSParticleArrayAttach__CollectEmitterPolicy };
+
+		// members
+		std::uint8_t unk08[0x18];  // 08
+	};
+	static_assert(sizeof(BGSParticleArrayAttach::CollectEmitterPolicy) == 0x20);
+}

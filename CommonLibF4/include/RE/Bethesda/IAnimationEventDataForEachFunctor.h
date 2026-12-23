@@ -16,4 +16,19 @@ namespace RE
 		virtual void Unk_01();                         // 01
 	};
 	static_assert(sizeof(IAnimationEventDataForEachFunctor) == 0x8);
+
+	/**
+	 * A IAnimationEventDataForEachFunctor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) InteractionCombatDataCollectFunctor :
+		public IAnimationEventDataForEachFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::InteractionCombatDataCollectFunctor };
+		static constexpr auto VTABLE{ VTABLE::InteractionCombatDataCollectFunctor };
+
+		// members
+		std::uint8_t unk08[0x18];  // 08
+	};
+	static_assert(sizeof(InteractionCombatDataCollectFunctor) == 0x20);
 }

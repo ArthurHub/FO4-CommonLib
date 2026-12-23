@@ -29,4 +29,19 @@ namespace RE
 		virtual void Unk_0E();             // 0E
 	};
 	static_assert(sizeof(IAnimationStreamWrite) == 0x8);
+
+	/**
+	 * A IAnimationStreamWrite of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) AnimationStreamSaveGame :
+		public IAnimationStreamWrite  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AnimationStreamSaveGame };
+		static constexpr auto VTABLE{ VTABLE::AnimationStreamSaveGame };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(AnimationStreamSaveGame) == 0x10);
 }

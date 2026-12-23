@@ -400,4 +400,94 @@ namespace RE
 		std::uint8_t unk10[0x8];  // 10
 	};
 	static_assert(sizeof(DefaultMessageBoxCallback) == 0x18);
+
+	namespace LooksMenuUtils
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) ExitConfirmCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::LooksMenuUtils__ExitConfirmCallback };
+			static constexpr auto VTABLE{ VTABLE::LooksMenuUtils__ExitConfirmCallback };
+
+			// members
+			std::uint8_t unk10[0x8];  // 10
+		};
+		static_assert(sizeof(ExitConfirmCallback) == 0x18);
+	}
+
+	namespace nsBarterMenu
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) CancelTradeInProgressCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsBarterMenu__CancelTradeInProgressCallback };
+			static constexpr auto VTABLE{ VTABLE::nsBarterMenu__CancelTradeInProgressCallback };
+
+			// members
+			std::uint8_t unk10[0x8];  // 10
+		};
+		static_assert(sizeof(CancelTradeInProgressCallback) == 0x18);
+	}
+
+	namespace nsBarterMenu
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) ConfirmTradeCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsBarterMenu__ConfirmTradeCallback };
+			static constexpr auto VTABLE{ VTABLE::nsBarterMenu__ConfirmTradeCallback };
+
+			// members
+			std::uint8_t unk10[0x8];  // 10
+		};
+		static_assert(sizeof(ConfirmTradeCallback) == 0x18);
+	}
+
+	namespace nsBarterMenu
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) VendorCapsTooLowCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsBarterMenu__VendorCapsTooLowCallback };
+			static constexpr auto VTABLE{ VTABLE::nsBarterMenu__VendorCapsTooLowCallback };
+
+			// members
+			std::uint8_t unk10[0x8];  // 10
+		};
+		static_assert(sizeof(VendorCapsTooLowCallback) == 0x18);
+	}
+
+	namespace nsMainMenu
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		struct __declspec(novtable) DLCChanged_ConfirmResetCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsMainMenu__DLCChanged_ConfirmResetCallback };
+			static constexpr auto VTABLE{ VTABLE::nsMainMenu__DLCChanged_ConfirmResetCallback };
+
+			// members
+			std::uint8_t unk10[0x8];  // 10
+		};
+		static_assert(sizeof(DLCChanged_ConfirmResetCallback) == 0x18);
+	}
 }

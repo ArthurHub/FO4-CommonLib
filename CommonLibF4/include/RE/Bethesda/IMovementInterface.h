@@ -692,4 +692,16 @@ namespace RE
 		virtual void Unk_01();    // 01
 	};
 	static_assert(sizeof(IMovementQueryPathFollowing::INodeVisitor) == 0x8);
+
+	/**
+	 * A IMovementInterface of the engine's. It adds no fields to IMovementInterface.
+	 */
+	class __declspec(novtable) IMovementQueryFlight :
+		public IMovementInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementQueryFlight };
+		static constexpr auto VTABLE{ VTABLE::IMovementQueryFlight };
+	};
+	static_assert(sizeof(IMovementQueryFlight) == 0x8);
 }

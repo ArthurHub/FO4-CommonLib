@@ -2948,4 +2948,68 @@ namespace RE
 		virtual void Unk_00();  // 00
 	};
 	static_assert(sizeof(PackageList::IPackageVisitor) == 0x8);
+
+	/**
+	 * A BSIMusicTrack of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSMusicTrack :
+		public BSIMusicTrack  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSMusicTrack };
+		static constexpr auto VTABLE{ VTABLE::BGSMusicTrack };
+
+		// add
+		virtual void Unk_0B();  // 0B - BGSMusicTrack::InitItem
+		virtual void Unk_0C();  // 0C
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(BGSMusicTrack) == 0x18);
+
+	/**
+	 * A BGSMusicTrack of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSMusicPaletteTrack :
+		public BGSMusicTrack  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSMusicPaletteTrack };
+		static constexpr auto VTABLE{ VTABLE::BGSMusicPaletteTrack };
+
+		// members
+		std::uint8_t unk18[0x70];  // 18
+	};
+	static_assert(sizeof(BGSMusicPaletteTrack) == 0x88);
+
+	/**
+	 * A BGSMusicTrack of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSMusicSilenceTrack :
+		public BGSMusicTrack  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSMusicSilenceTrack };
+		static constexpr auto VTABLE{ VTABLE::BGSMusicSilenceTrack };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(BGSMusicSilenceTrack) == 0x30);
+
+	/**
+	 * A BaseFormComponent of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESAttackDamageForm :
+		public BaseFormComponent  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESAttackDamageForm };
+		static constexpr auto VTABLE{ VTABLE::TESAttackDamageForm };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(TESAttackDamageForm) == 0x10);
 }

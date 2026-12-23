@@ -147,4 +147,19 @@ namespace RE
 		std::uint8_t unk28[0x8];  // 28
 	};
 	static_assert(sizeof(OwnedCameraEffectController) == 0x30);
+
+	/**
+	 * A ReferenceEffectController of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) WeaponEnchantmentController :
+		public ReferenceEffectController  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::WeaponEnchantmentController };
+		static constexpr auto VTABLE{ VTABLE::WeaponEnchantmentController };
+
+		// members
+		std::uint8_t unk08[0x38];  // 08
+	};
+	static_assert(sizeof(WeaponEnchantmentController) == 0x40);
 }

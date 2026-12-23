@@ -1372,4 +1372,75 @@ namespace RE
 		std::uint8_t unk18[0x8];  // 18
 	};
 	static_assert(sizeof(DiveBombPathController) == 0x20);
+
+	/**
+	 * A CombatObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatThreat :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatThreat };
+		static constexpr auto VTABLE{ VTABLE::CombatThreat };
+
+		// add
+		virtual void Unk_05();  // 05 - CombatThreat::Initialize
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08 - CombatThreat::CheckDetection
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A
+
+		// members
+		std::uint8_t unk10[0x60];  // 10
+	};
+	static_assert(sizeof(CombatThreat) == 0x70);
+
+	/**
+	 * A CombatThreat of the engine's. It adds no fields to CombatThreat.
+	 */
+	class __declspec(novtable) CombatThreatExplosion :
+		public CombatThreat  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatThreatExplosion };
+		static constexpr auto VTABLE{ VTABLE::CombatThreatExplosion };
+	};
+	static_assert(sizeof(CombatThreatExplosion) == 0x70);
+
+	/**
+	 * A CombatThreat of the engine's. It adds no fields to CombatThreat.
+	 */
+	class __declspec(novtable) CombatThreatLOF :
+		public CombatThreat  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatThreatLOF };
+		static constexpr auto VTABLE{ VTABLE::CombatThreatLOF };
+	};
+	static_assert(sizeof(CombatThreatLOF) == 0x70);
+
+	/**
+	 * A CombatThreat of the engine's. It adds no fields to CombatThreat.
+	 */
+	class __declspec(novtable) CombatThreatMelee :
+		public CombatThreat  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatThreatMelee };
+		static constexpr auto VTABLE{ VTABLE::CombatThreatMelee };
+	};
+	static_assert(sizeof(CombatThreatMelee) == 0x70);
+
+	/**
+	 * A CombatThreat of the engine's. It adds no fields to CombatThreat.
+	 */
+	class __declspec(novtable) CombatThreatProjectile :
+		public CombatThreat  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatThreatProjectile };
+		static constexpr auto VTABLE{ VTABLE::CombatThreatProjectile };
+	};
+	static_assert(sizeof(CombatThreatProjectile) == 0x70);
 }
