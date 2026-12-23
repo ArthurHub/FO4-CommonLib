@@ -44,6 +44,7 @@ set(SOURCES
 	include/RE/Bethesda/BGSLoadGameBuffer.h
 	include/RE/Bethesda/BGSMod.h
 	include/RE/Bethesda/BGSPrimitive.h
+	include/RE/Bethesda/BGSProcedure.h
 	include/RE/Bethesda/BGSQueuedTerrainUpdate.h
 	include/RE/Bethesda/BGSSaveGameBuffer.h
 	include/RE/Bethesda/BGSSaveLoad.h
@@ -53,6 +54,7 @@ set(SOURCES
 	include/RE/Bethesda/BGSSynchronizedAnimationManager.h
 	include/RE/Bethesda/BGSTerrainManager.h
 	include/RE/Bethesda/BGSTextureSet.h
+	include/RE/Bethesda/BGSTypedItem.h
 	include/RE/Bethesda/BGSZoneTargetListener.h
 	include/RE/Bethesda/BSAnimNote.h
 	include/RE/Bethesda/BSAnimNotes.h
@@ -501,6 +503,7 @@ set(SOURCES
 	include/RE/Havok/hkServerProcessHandler.h
 	include/RE/Havok/hkSignal.h
 	include/RE/Havok/hkSimdFloat.h
+	include/RE/Havok/hkSingleton.h
 	include/RE/Havok/hkSocket.h
 	include/RE/Havok/hkStatisticsProcess.h
 	include/RE/Havok/hkStopwatch.h
