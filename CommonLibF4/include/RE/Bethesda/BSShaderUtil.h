@@ -16,7 +16,7 @@ namespace RE::BSShaderUtil
 	inline void AccumulateScene(NiCamera* a_camera, NiAVObject* a_scene, BSCullingProcess& a_process, bool a_unk)
 	{
 		using func_t = decltype(&AccumulateScene);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1551978, 2317574) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1551978, 2317574) };  // VR: tested
 		return func(a_camera, a_scene, a_process, a_unk);
 	}
 
@@ -24,7 +24,7 @@ namespace RE::BSShaderUtil
 	inline void AccumulateSceneArray(NiCamera* a_camera, BSTArray<NiPointer<NiAVObject>>& a_scenes, BSCullingProcess& a_process, bool a_unk)
 	{
 		using func_t = decltype(&AccumulateSceneArray);
-		static REL::Relocation<func_t> func{ REL::RelocationID(899120, 2317575) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(899120, 2317575) };  // VR: tested
 		return func(a_camera, a_scenes, a_process, a_unk);
 	}
 

@@ -445,7 +445,7 @@ namespace RE
 		void SetOrigin(NiPoint3& a_origin)
 		{
 			using func_t = void (*)(bhkWorld*, const hkVector4f&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1450435, 2277706) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1450435, 2277706) };  // VR: tested
 			return func(this, NI_TO_HK<hkVector4f>(a_origin));
 		}
 

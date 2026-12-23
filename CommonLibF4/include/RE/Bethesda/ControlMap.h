@@ -112,7 +112,7 @@ namespace RE
 		void SaveRemappings()
 		{
 			using func_t = decltype(&ControlMap::SaveRemappings);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1141541, 2268331) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1141541, 2268331) };  // VR: tested
 			return func(this);
 		}
 

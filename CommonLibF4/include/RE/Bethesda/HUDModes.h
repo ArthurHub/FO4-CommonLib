@@ -37,7 +37,7 @@ namespace RE
 		void OnHUDModesChanged(const BSTArray<HUDModeType>& a_currentModes)
 		{
 			using func_t = decltype(&HUDModes::OnHUDModesChanged);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1202424, 2220834) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1202424, 2220834) };  // VR: tested
 			return func(this, a_currentModes);
 		}
 	};

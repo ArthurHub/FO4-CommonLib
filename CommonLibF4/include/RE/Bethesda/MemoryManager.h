@@ -135,7 +135,7 @@ namespace RE
 		void Clean()
 		{
 			using func_t = decltype(&ScrapHeap::Clean);
-			static REL::Relocation<func_t> func{ REL::RelocationID(550677, 2267990) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(550677, 2267990) };  // VR: tested
 			return func(this);
 		}
 
@@ -173,7 +173,7 @@ namespace RE
 		ScrapHeap* ctor(std::size_t a_reserveSize, std::size_t a_minCommit)
 		{
 			using func_t = decltype(&ScrapHeap::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(48809, 2267981) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(48809, 2267981) };  // VR: tested
 			return func(this, a_reserveSize, a_minCommit);
 		}
 	};

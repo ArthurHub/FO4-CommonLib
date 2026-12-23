@@ -229,7 +229,7 @@ namespace RE
 		void ShowRollover(const ShowRolloverParameters& a_parameters)
 		{
 			using func_t = decltype(&HUDRollover::ShowRollover);
-			static REL::Relocation<func_t> func{ REL::RelocationID(414044, 2221994) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(414044, 2221994) };  // VR: tested
 			return func(this, a_parameters);
 		}
 
@@ -237,7 +237,7 @@ namespace RE
 		void HideRollover()
 		{
 			using func_t = decltype(&HUDRollover::HideRollover);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1264318, 2221995) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1264318, 2221995) };  // VR: tested
 			return func(this);
 		}
 
@@ -552,7 +552,7 @@ namespace RE
 	public:
 		[[nodiscard]] static SeatedMultiActivateManager* GetSingleton()
 		{
-			static REL::Relocation<SeatedMultiActivateManager**> singleton{ REL::VariantOffset(0, 0, 0x5AC72C8) };  // VR: checked
+			static REL::Relocation<SeatedMultiActivateManager**> singleton{ REL::VariantOffset(0, 0, 0x5AC72C8) };  // VR: tested
 			return *singleton;
 		}
 

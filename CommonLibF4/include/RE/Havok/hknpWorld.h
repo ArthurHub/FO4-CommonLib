@@ -918,7 +918,7 @@ namespace RE
 		void ShiftBroadPhase(hkVector4f& a_offset, hkVector4f& a_offset2, void* a_bodyIdArray)
 		{
 			typedef void                   func_t(hknpWorld*, hkVector4f&, hkVector4f&, void*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(218299, 2255711) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(218299, 2255711) };  // VR: tested
 			func(this, a_offset, a_offset2, a_bodyIdArray);
 		}
 

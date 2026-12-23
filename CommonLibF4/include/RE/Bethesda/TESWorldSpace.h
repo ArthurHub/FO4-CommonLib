@@ -593,7 +593,7 @@ namespace RE
 		void ClearCellMap()
 		{
 			using func_t = decltype(&TESWorldSpace::ClearCellMap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1370412, 2202893) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1370412, 2202893) };  // VR: tested
 			return func(this);
 		}
 

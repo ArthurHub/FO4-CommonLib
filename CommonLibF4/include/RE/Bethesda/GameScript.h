@@ -620,7 +620,7 @@ namespace RE
 		void Update(float a_budget)
 		{
 			using func_t = decltype(&GameVM::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(759508, 2251303) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(759508, 2251303) };  // VR: tested
 			return func(this, a_budget);
 		}
 

@@ -293,7 +293,7 @@ namespace RE
 		static void ProcessDeferredCommands()
 		{
 			using func_t = decltype(&hknpBSWorld::ProcessDeferredCommands);
-			static REL::Relocation<func_t> func{ REL::RelocationID(425828, 2277667) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(425828, 2277667) };  // VR: tested
 			return func();
 		}
 		// members

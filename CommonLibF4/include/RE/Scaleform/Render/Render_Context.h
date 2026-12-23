@@ -192,7 +192,7 @@ namespace RE::Scaleform::Render
 			void EndFrameContextNotify()
 			{
 				using func_t = decltype(&RenderNotify::EndFrameContextNotify);
-				static REL::Relocation<func_t> func{ REL::RelocationID(476718, 2288235) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(476718, 2288235) };  // VR: tested
 				return func(this);
 			}
 

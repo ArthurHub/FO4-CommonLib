@@ -60,7 +60,7 @@ namespace RE
 		void AdvanceMenus()
 		{
 			using func_t = decltype(&UI::AdvanceMenus);
-			static REL::Relocation<func_t> func{ REL::VariantID(910928, 2284755, 0x20CC210) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(910928, 2284755, 0x20CC210) };  // VR: tested
 			return func(this);
 		}
 
@@ -71,7 +71,7 @@ namespace RE
 		void BeginRender()
 		{
 			using func_t = decltype(&UI::BeginRender);
-			static REL::Relocation<func_t> func{ REL::VariantID(1056045, 2284756, 0x20CC490) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1056045, 2284756, 0x20CC490) };  // VR: tested
 			return func(this);
 		}
 
@@ -89,7 +89,7 @@ namespace RE
 		bool CopyQuadsToCustomRenderer(const BSFixedString& a_customRendererName)
 		{
 			using func_t = decltype(&UI::CopyQuadsToCustomRenderer);
-			static REL::Relocation<func_t> func{ REL::VariantID(164973, 2284759, 0x20CC590) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(164973, 2284759, 0x20CC590) };  // VR: tested
 			return func(this, a_customRendererName);
 		}
 
@@ -124,7 +124,7 @@ namespace RE
 		bool ImageSpace_RenderMenus(const BSFixedString& a_customRendererName, bool a_draw)
 		{
 			using func_t = decltype(&UI::ImageSpace_RenderMenus);
-			static REL::Relocation<func_t> func{ REL::VariantID(337550, 2284760, 0x20CC5D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(337550, 2284760, 0x20CC5D0) };  // VR: tested
 			return func(this, a_customRendererName, a_draw);
 		}
 

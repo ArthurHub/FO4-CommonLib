@@ -230,7 +230,7 @@ namespace RE
 		bool CompileFiles(bool a_unk)
 		{
 			using func_t = decltype(&TESDataHandler::CompileFiles);
-			static REL::Relocation<func_t> func{ REL::RelocationID(57137, 2192321) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(57137, 2192321) };  // VR: tested
 			return func(this, a_unk);
 		}
 
@@ -241,7 +241,7 @@ namespace RE
 		bool ConstructObject(TESFile* a_file, bool a_unk3, TESForm* a_form, bool a_unk5)
 		{
 			using func_t = decltype(&TESDataHandler::ConstructObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1333622, 2192328) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1333622, 2192328) };  // VR: tested
 			return func(this, a_file, a_unk3, a_form, a_unk5);
 		}
 
@@ -251,7 +251,7 @@ namespace RE
 		static void RegisterBaseArchivesForFile(const char* a_fileName)
 		{
 			using func_t = decltype(&TESDataHandler::RegisterBaseArchivesForFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1279060, 2192347) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1279060, 2192347) };  // VR: tested
 			return func(a_fileName);
 		}
 
@@ -262,7 +262,7 @@ namespace RE
 		void SortAndLoadPluginsFromPluginsFile(bool a_unk)
 		{
 			using func_t = decltype(&TESDataHandler::SortAndLoadPluginsFromPluginsFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(196618, 2192324, 196618, 4476763) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(196618, 2192324, 196618, 4476763) };  // VR: tested
 			return func(this, a_unk);
 		}
 
@@ -273,7 +273,7 @@ namespace RE
 		TESWorldSpace* GetExtCellDataFromFileByEditorID(const char* a_editorID, std::int32_t& a_cellX, std::int32_t& a_cellY)
 		{
 			using func_t = decltype(&TESDataHandler::GetExtCellDataFromFileByEditorID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1411233, 2192293) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1411233, 2192293) };  // VR: tested
 			return func(this, a_editorID, a_cellX, a_cellY);
 		}
 
@@ -304,7 +304,7 @@ namespace RE
 		void FindAndInsertFiles(const char* a_folder)
 		{
 			using func_t = decltype(&TESDataHandler::FindAndInsertFiles);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1258854, 2192315) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1258854, 2192315) };  // VR: tested
 			return func(this, a_folder);
 		}
 

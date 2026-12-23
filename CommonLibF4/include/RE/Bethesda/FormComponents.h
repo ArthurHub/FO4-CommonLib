@@ -1851,7 +1851,7 @@ namespace RE
 		static void LoadModelChildDataChunk(TESModel* a_model, TESFile* a_file)
 		{
 			using func_t = decltype(&TESModel::LoadModelChildDataChunk);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1440069, 2193300) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1440069, 2193300) };  // VR: tested
 			return func(a_model, a_file);
 		}
 

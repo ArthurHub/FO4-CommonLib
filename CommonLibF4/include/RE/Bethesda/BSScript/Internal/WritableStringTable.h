@@ -22,7 +22,7 @@ namespace RE
 				void AddToStringTable(const BSFixedString& a_string)
 				{
 					using func_t = decltype(&WritableStringTable::AddToStringTable);
-					static REL::Relocation<func_t> func{ REL::RelocationID(178219, 2314802) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(178219, 2314802) };  // VR: tested
 					return func(this, a_string);
 				}
 

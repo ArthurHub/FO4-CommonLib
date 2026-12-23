@@ -48,14 +48,14 @@ namespace RE
 		void BeginScene()
 		{
 			using func_t = decltype(&BSScaleformRenderer::BeginScene);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1016804, 2284941) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1016804, 2284941) };  // VR: tested
 			return func(this);
 		}
 
 		void EndScene()
 		{
 			using func_t = decltype(&BSScaleformRenderer::EndScene);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1362130, 2284942) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1362130, 2284942) };  // VR: tested
 			return func(this);
 		}
 
@@ -72,7 +72,7 @@ namespace RE
 		void BeginFrame()
 		{
 			using func_t = decltype(&BSScaleformRenderer::BeginFrame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(671681, 2284939) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(671681, 2284939) };  // VR: tested
 			return func(this);
 		}
 
@@ -83,7 +83,7 @@ namespace RE
 		bool DisplayMovie(Scaleform::Render::DisplayHandle<Scaleform::Render::TreeRoot>& a_handle, bool a_draw)
 		{
 			using func_t = decltype(&BSScaleformRenderer::DisplayMovie);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1096456, 2284943) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1096456, 2284943) };  // VR: tested
 			return func(this, a_handle, a_draw);
 		}
 
@@ -94,7 +94,7 @@ namespace RE
 		void EndFrame()
 		{
 			using func_t = decltype(&BSScaleformRenderer::EndFrame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1282872, 2284940) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1282872, 2284940) };  // VR: tested
 			return func(this);
 		}
 
@@ -124,7 +124,7 @@ namespace RE
 		void SetCurrentRenderTarget()
 		{
 			using func_t = decltype(&BSScaleformRenderer::SetCurrentRenderTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1175949, 2284944) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1175949, 2284944) };  // VR: tested
 			return func(this);
 		}
 
@@ -257,7 +257,7 @@ namespace RE
 		void ParseFontConfig()
 		{
 			using func_t = decltype(&BSScaleformManager::ParseFontConfig);
-			static REL::Relocation<func_t> func{ REL::RelocationID(272576, 2287431) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(272576, 2287431) };  // VR: tested
 			return func(this);
 		}
 
@@ -270,7 +270,7 @@ namespace RE
 		void SetupTextManager(Scaleform::GFx::MovieDef* a_movieDef)
 		{
 			using func_t = decltype(&BSScaleformManager::SetupTextManager);
-			static REL::Relocation<func_t> func{ REL::RelocationID(908515, 2287432) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(908515, 2287432) };  // VR: tested
 			return func(this, a_movieDef);
 		}
 

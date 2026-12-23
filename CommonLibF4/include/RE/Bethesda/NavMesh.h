@@ -124,7 +124,7 @@ namespace RE
 		void FixupNumericID(BSPathingNumericIDVisitor& a_visitor)
 		{
 			using func_t = decltype(&BSNavmeshEdgeExtraInfo::FixupNumericID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(611284, 2303452) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(611284, 2303452) };  // VR: tested
 			return func(this, a_visitor);
 		}
 
@@ -154,7 +154,7 @@ namespace RE
 		void FixupNumericID(BSPathingNumericIDVisitor& a_visitor)
 		{
 			using func_t = decltype(&BSNavmeshTriangleDoorPortal::FixupNumericID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(249362, 2302259) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(249362, 2302259) };  // VR: tested
 			return func(this, a_visitor);
 		}
 
@@ -372,7 +372,7 @@ namespace RE
 		void Read(BSPathingStreamRead& a_src)
 		{
 			using func_t = decltype(&BSNavmeshWaypoint::Read);
-			static REL::Relocation<func_t> func{ REL::VariantID(659915, 2300973, 0x25366D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(659915, 2300973, 0x25366D0) };  // VR: tested
 			return func(this, a_src);
 		}
 
@@ -568,7 +568,7 @@ namespace RE
 		void AddVertex(const BSNavmeshVertex& a_vertex)
 		{
 			using func_t = decltype(&BSNavmesh::AddVertex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1106046, 2300983) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1106046, 2300983) };  // VR: tested
 			return func(this, a_vertex);
 		}
 
@@ -576,7 +576,7 @@ namespace RE
 		void AddTriangle(const BSNavmeshTriangle& a_triangle)
 		{
 			using func_t = decltype(&BSNavmesh::AddTriangle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(135319, 2300984) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(135319, 2300984) };  // VR: tested
 			return func(this, a_triangle);
 		}
 
@@ -587,7 +587,7 @@ namespace RE
 		void AddCoverToEdge(std::uint16_t a_triangle, std::int32_t a_edge, std::uint16_t a_coverIndex)
 		{
 			using func_t = decltype(&BSNavmesh::AddCoverToEdge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(181443, 2300993) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(181443, 2300993) };  // VR: tested
 			return func(this, a_triangle, a_edge, a_coverIndex);
 		}
 
@@ -595,7 +595,7 @@ namespace RE
 		std::int32_t BreakTriangleOnEdge(std::uint16_t a_triangle, std::int32_t a_edge, std::uint16_t a_unk)
 		{
 			using func_t = decltype(&BSNavmesh::BreakTriangleOnEdge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(719764, 2300988) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(719764, 2300988) };  // VR: tested
 			return func(this, a_triangle, a_edge, a_unk);
 		}
 
@@ -622,7 +622,7 @@ namespace RE
 		void CreateGrid()
 		{
 			using func_t = decltype(&BSNavmesh::CreateGrid);
-			static REL::Relocation<func_t> func{ REL::RelocationID(725967, 2301031) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(725967, 2301031) };  // VR: tested
 			return func(this);
 		}
 
@@ -633,7 +633,7 @@ namespace RE
 		void DeleteExtraEdgeInfo(std::uint16_t a_index)
 		{
 			using func_t = decltype(&BSNavmesh::DeleteExtraEdgeInfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(881234, 2300981) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(881234, 2300981) };  // VR: tested
 			return func(this, a_index);
 		}
 
@@ -686,7 +686,7 @@ namespace RE
 		void SetPortalSwap(std::uint16_t a_triangle, std::int32_t a_edge, std::uint16_t a_otherTriangle, std::int32_t a_otherEdge)
 		{
 			using func_t = decltype(&BSNavmesh::SetPortalSwap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1112798, 2301098) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112798, 2301098) };  // VR: tested
 			return func(this, a_triangle, a_edge, a_otherTriangle, a_otherEdge);
 		}
 
@@ -1010,7 +1010,7 @@ namespace RE
 		void DoClearNavMesh()
 		{
 			using func_t = decltype(&BSNavmesh::DoClearNavMesh);
-			static REL::Relocation<func_t> func{ REL::RelocationID(843169, 2300978) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(843169, 2300978) };  // VR: tested
 			return func(this);
 		}
 
@@ -1020,7 +1020,7 @@ namespace RE
 		void DeleteVertex(std::uint16_t a_vertex)
 		{
 			using func_t = decltype(&BSNavmesh::DeleteVertex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(190623, 2300980) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(190623, 2300980) };  // VR: tested
 			return func(this, a_vertex);
 		}
 
@@ -1041,7 +1041,7 @@ namespace RE
 		std::uint32_t AddExtraEdgeInfo(const BSNavmeshEdgeExtraInfo& a_info)
 		{
 			using func_t = decltype(&BSNavmesh::AddExtraEdgeInfo);
-			static REL::Relocation<func_t> func{ REL::VariantID(747092, 2300985, 0x2537540) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(747092, 2300985, 0x2537540) };  // VR: tested
 			return func(this, a_info);
 		}
 
@@ -1051,7 +1051,7 @@ namespace RE
 		std::uint32_t AddDoorPortal(const BSNavmeshTriangleDoorPortal& a_portal)
 		{
 			using func_t = decltype(&BSNavmesh::AddDoorPortal);
-			static REL::Relocation<func_t> func{ REL::VariantID(1358086, 2300986, 0x2537590) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1358086, 2300986, 0x2537590) };  // VR: tested
 			return func(this, a_portal);
 		}
 
@@ -1061,7 +1061,7 @@ namespace RE
 		std::uint16_t GetOrCreateVertexAt(const NiPoint3& a_location, float a_tolerance)
 		{
 			using func_t = decltype(&BSNavmesh::GetOrCreateVertexAt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(387531, 2300987) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(387531, 2300987) };  // VR: tested
 			return func(this, a_location, a_tolerance);
 		}
 
@@ -1091,7 +1091,7 @@ namespace RE
 		void AddCoverEdge(const BSNavmeshCoverEdge& a_edge)
 		{
 			using func_t = decltype(&BSNavmesh::AddCoverEdge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(274545, 2300992) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(274545, 2300992) };  // VR: tested
 			return func(this, a_edge);
 		}
 
@@ -1101,7 +1101,7 @@ namespace RE
 		void RemoveCoverFromEdge(std::uint16_t a_triangle, std::int32_t a_edge)
 		{
 			using func_t = decltype(&BSNavmesh::RemoveCoverFromEdge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1577173, 2300994) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1577173, 2300994) };  // VR: tested
 			return func(this, a_triangle, a_edge);
 		}
 
@@ -1111,7 +1111,7 @@ namespace RE
 		void RemoveCoverFromTriangle(std::uint16_t a_triangle)
 		{
 			using func_t = decltype(&BSNavmesh::RemoveCoverFromTriangle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1563520, 2300995) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1563520, 2300995) };  // VR: tested
 			return func(this, a_triangle);
 		}
 
@@ -1121,7 +1121,7 @@ namespace RE
 		void FlipTriangle(std::uint16_t a_triangle)
 		{
 			using func_t = decltype(&BSNavmesh::FlipTriangle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1513167, 2301027) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1513167, 2301027) };  // VR: tested
 			return func(this, a_triangle);
 		}
 
@@ -1131,7 +1131,7 @@ namespace RE
 		bool AddTrianglesToGrid(std::uint16_t a_first, std::uint16_t a_last)
 		{
 			using func_t = decltype(&BSNavmesh::AddTrianglesToGrid);
-			static REL::Relocation<func_t> func{ REL::RelocationID(774800, 2301032) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(774800, 2301032) };  // VR: tested
 			return func(this, a_first, a_last);
 		}
 
@@ -1141,7 +1141,7 @@ namespace RE
 		bool RemoveTrianglesFromGrid(std::uint16_t a_first, std::uint16_t a_last)
 		{
 			using func_t = decltype(&BSNavmesh::RemoveTrianglesFromGrid);
-			static REL::Relocation<func_t> func{ REL::RelocationID(985334, 2301033) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(985334, 2301033) };  // VR: tested
 			return func(this, a_first, a_last);
 		}
 
@@ -1152,7 +1152,7 @@ namespace RE
 		BSNavmeshEdgeExtraInfo* SetEmptyEdgeExtraInfo(std::uint16_t a_triangle, std::int32_t a_edge)
 		{
 			using func_t = decltype(&BSNavmesh::SetEmptyEdgeExtraInfo);
-			static REL::Relocation<func_t> func{ REL::VariantID(476499, 2301057, 0x253E1A0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(476499, 2301057, 0x253E1A0) };  // VR: tested
 			return func(this, a_triangle, a_edge);
 		}
 
@@ -1233,7 +1233,7 @@ namespace RE
 		void FixupNumericIDs(BSPathingNumericIDVisitor& a_visitor)
 		{
 			using func_t = decltype(&BSNavmesh::FixupNumericIDs);
-			static REL::Relocation<func_t> func{ REL::VariantID(265480, 2301022, 0x2539CA0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(265480, 2301022, 0x2539CA0) };  // VR: tested
 			return func(this, a_visitor);
 		}
 

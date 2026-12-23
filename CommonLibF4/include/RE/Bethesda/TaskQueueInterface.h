@@ -163,7 +163,7 @@ namespace RE
 		static void TaskUnpackFunc(BSPackedTask& a_task)
 		{
 			using func_t = decltype(&TaskQueueInterface::TaskUnpackFunc);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1546751, 2229323) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1546751, 2229323) };  // VR: tested
 			return func(a_task);
 		}
 

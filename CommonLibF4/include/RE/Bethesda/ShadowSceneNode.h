@@ -41,7 +41,7 @@ namespace RE
 		void UpdateLightList(BSTArray<NiPointer<BSLight>>& a_lights, BSCullingProcess* a_culler)
 		{
 			using func_t = decltype(&ShadowSceneNode::UpdateLightList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1479977, 2317500) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1479977, 2317500) };  // VR: tested
 			return func(this, a_lights, a_culler);
 		}
 

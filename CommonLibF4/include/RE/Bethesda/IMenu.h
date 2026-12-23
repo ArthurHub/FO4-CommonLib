@@ -424,7 +424,7 @@ namespace RE
 		void DisplayMenu(bool a_draw)
 		{
 			using func_t = decltype(&IMenu::DisplayMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(218939, 2287380) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(218939, 2287380) };  // VR: tested
 			return func(this, a_draw);
 		}
 
@@ -3078,7 +3078,7 @@ namespace RE
 		void PopulateLoadScreens()
 		{
 			using func_t = decltype(&LoadingMenu::PopulateLoadScreens);
-			static REL::Relocation<func_t> func{ REL::VariantID(316170, 2249232, 0x1315C00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(316170, 2249232, 0x1315C00) };  // VR: tested
 			return func(this);
 		}
 
@@ -3086,7 +3086,7 @@ namespace RE
 		static void StartTestingLoadMenu()
 		{
 			using func_t = decltype(&LoadingMenu::StartTestingLoadMenu);
-			static REL::Relocation<func_t> func{ REL::VariantID(933696, 2249224, 0x1314AE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(933696, 2249224, 0x1314AE0) };  // VR: tested
 			return func();
 		}
 

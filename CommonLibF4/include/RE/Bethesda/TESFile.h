@@ -352,7 +352,7 @@ namespace RE
 		[[nodiscard]] TES_RETURN_CODE LoadTESInfo(TESFile* a_unk)
 		{
 			using func_t = decltype(&TESFile::LoadTESInfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(883999, 2192494) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(883999, 2192494) };  // VR: tested
 			return func(this, a_unk);
 		}
 
@@ -373,7 +373,7 @@ namespace RE
 		[[nodiscard]] bool ReadFormHeader()
 		{
 			using func_t = decltype(&TESFile::ReadFormHeader);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1583129, 2192562) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1583129, 2192562) };  // VR: tested
 			return func(this);
 		}
 
@@ -403,7 +403,7 @@ namespace RE
 		[[nodiscard]] bool SetDependenciesChecked()
 		{
 			using func_t = decltype(&TESFile::SetDependenciesChecked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(702680, 2192511) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(702680, 2192511) };  // VR: tested
 			return func(this);
 		}
 

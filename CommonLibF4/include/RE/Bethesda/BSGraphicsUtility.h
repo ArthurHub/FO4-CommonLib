@@ -77,7 +77,7 @@ namespace RE::BSGraphics::Utility
 	inline void CalcBoneMatrices(BSSubIndexTriShape* a_shape, std::uint64_t a_frameCounter)
 	{
 		using func_t = decltype(&CalcBoneMatrices);
-		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1DABC60) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1DABC60) };  // VR: tested
 		func(a_shape, a_frameCounter);
 	}
 #endif

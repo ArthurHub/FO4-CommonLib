@@ -165,7 +165,7 @@ namespace RE
 	public:
 		[[nodiscard]] static WSHMDHUDStatusSeatedModel* GetSingleton()
 		{
-			static REL::Relocation<WSHMDHUDStatusSeatedModel**> singleton{ REL::VariantOffset(0, 0, 0x5ACBE58) };  // VR: checked
+			static REL::Relocation<WSHMDHUDStatusSeatedModel**> singleton{ REL::VariantOffset(0, 0, 0x5ACBE58) };  // VR: tested
 			return *singleton;
 		}
 	};
@@ -189,7 +189,7 @@ namespace RE
 	public:
 		[[nodiscard]] static WSInteractRolloverSeatedModel* GetSingleton()
 		{
-			static REL::Relocation<WSInteractRolloverSeatedModel**> singleton{ REL::VariantOffset(0, 0, 0x5ACBE90) };  // VR: checked
+			static REL::Relocation<WSInteractRolloverSeatedModel**> singleton{ REL::VariantOffset(0, 0, 0x5ACBE90) };  // VR: tested
 			return *singleton;
 		}
 	};

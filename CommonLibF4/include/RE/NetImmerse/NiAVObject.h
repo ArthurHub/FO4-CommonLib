@@ -227,7 +227,7 @@ namespace RE
 		void Cull(NiCullingProcess& a_culler)
 		{
 			using func_t = decltype(&NiAVObject::Cull);
-			static REL::Relocation<func_t> func{ REL::RelocationID(860960, 2270121) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(860960, 2270121) };  // VR: tested
 			return func(this, a_culler);
 		}
 
@@ -238,7 +238,7 @@ namespace RE
 		void UpdateSelected(NiUpdateData& a_data)
 		{
 			using func_t = decltype(&NiAVObject::UpdateSelected);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1171324, 2270102) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1171324, 2270102) };  // VR: tested
 			return func(this, a_data);
 		}
 

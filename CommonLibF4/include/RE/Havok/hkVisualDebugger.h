@@ -71,7 +71,7 @@ namespace RE
 		void Serve(std::int32_t a_port = kDefaultPort)
 		{
 			using func_t = decltype(&hkVisualDebugger::Serve);
-			static REL::Relocation<func_t> func{ REL::VariantID(1036317, 2263296, 0x1A47980) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1036317, 2263296, 0x1A47980) };  // VR: tested
 			func(this, a_port);
 		}
 
