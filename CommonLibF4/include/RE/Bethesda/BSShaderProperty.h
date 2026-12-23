@@ -371,7 +371,9 @@ namespace RE
 		}
 
 		/**
-		 * The silhouette render pass for a_geometry, made in debugRenderPassList on first use. For the render thread.
+		 * Makes the silhouette render pass for a_geometry at the head of debugRenderPassList on first use (it reuses it
+		 * after). It returns the address of debugRenderPassList, not the pass, whatever the declared type says: the pass is
+		 * that list's passList. For the render thread.
 		 */
 		[[nodiscard]] BSRenderPass* GetSilhouetteRenderPass(BSGeometry* a_geometry)
 		{
