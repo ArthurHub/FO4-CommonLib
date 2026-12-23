@@ -177,7 +177,7 @@ namespace RE
 		void ObjectTypeInfo::Dtor()
 		{
 			using func_t = decltype(&ObjectTypeInfo::Dtor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1047917, 2314513) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1047917, 2314513) };  // VR: tested
 			return func(this);
 		}
 	}
