@@ -8369,8 +8369,8 @@ namespace RE
 		inline constexpr std::array<REL::ID, 6>            WorkshopMenu{ REL::ID(1162253), REL::ID(1241857), REL::ID(271056), REL::ID(929002), REL::ID(4324), REL::ID(663294) };
 		inline constexpr std::array<REL::ID, 1>            WorkshopMenuGeometry{ REL::ID(1321023) };
 		inline constexpr std::array<REL::ID, 2>            WorkshopMenu__FXWorkshopMenu{ REL::ID(1427987), REL::ID(504054) };
-		inline constexpr std::array<REL::ID, 2>            Workshop_CaravanMenu{ REL::ID(531024), REL::ID(610505) };
-		inline constexpr std::array<REL::ID, 2>            Workshop_CaravanMenu__FXWorkshopCaravanMenu{ REL::ID(797130), REL::ID(1455098) };
+		inline constexpr std::array<REL::RelocationID, 2>  Workshop_CaravanMenu{ REL::RelocationID(531024, 531024), REL::RelocationID(610505, 610505) };
+		inline constexpr std::array<REL::RelocationID, 2>  Workshop_CaravanMenu__FXWorkshopCaravanMenu{ REL::RelocationID(797130, 797130), REL::RelocationID(1455098, 1455098) };
 		inline constexpr std::array<REL::ID, 1>            Workshop__CheckBuildRadiusCollector{ REL::ID(1544457) };
 		inline constexpr std::array<REL::ID, 1>            Workshop__ExtraData{ REL::ID(1043322) };
 		inline constexpr std::array<REL::ID, 1>            Workshop__ForwardCastCollector{ REL::ID(425155) };
@@ -9711,7 +9711,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            hkcdSimdTreeUtils__Build__Task{ REL::ID(87312) };
 		inline constexpr std::array<REL::ID, 1>            hkcdSimdTree__BuildContext{ REL::ID(1520827) };
 		inline constexpr std::array<REL::ID, 1>            hkcdSimdTree__IParallelBuild__IRunnable{ REL::ID(1057914) };
-		inline constexpr std::array<REL::ID, 1>            hkcdSimdTree__LeafCollector{ REL::ID(356180) };
+		inline constexpr std::array<REL::RelocationID, 1>  hkcdSimdTree__LeafCollector{ REL::RelocationID(356180, 356180) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkcdStaticAabbTree{ REL::RelocationID(1187597, 1187597) };
 		inline constexpr std::array<REL::ID, 1>            hkcdStaticMeshTree_hkcdStaticMeshTreeCommonConfig_unsignedint_unsigned__int64_11_21__hknpCompressedMeshShapeTreeDataRun___BuildGeometryProvider_hknpCompressedMeshShapeInternals__GeometryProvider_{ REL::ID(328804) };
 		inline constexpr std::array<REL::ID, 1>            hkcdStaticMeshTree_hkcdStaticMeshTreeCommonConfig_unsignedint_unsigned__int64_11_21__hknpCompressedMeshShapeTreeDataRun___CustomGeometryConverter{ REL::ID(1220336) };
@@ -9795,7 +9795,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  hknpCompressedMeshShapeData{ REL::RelocationID(309695, 309695) };
 		inline constexpr std::array<REL::ID, 1>            hknpCompressedMeshShapeInternals__AabbOverlaps_hkArray_unsignedint_hkContainerHeapAllocator__{ REL::ID(1359703) };
 		inline constexpr std::array<REL::ID, 1>            hknpCompressedMeshShapeInternals__AabbOverlaps_hknpCollisionQueryCollector_{ REL::ID(435552) };
-		inline constexpr std::array<REL::ID, 1>            hknpCompressedMeshShapeInternals__KeyMask{ REL::ID(1406379) };
+		inline constexpr std::array<REL::RelocationID, 1>  hknpCompressedMeshShapeInternals__KeyMask{ REL::RelocationID(1406379, 1406379) };
 		inline constexpr std::array<REL::ID, 1>            hknpConstraintAtomSolver{ REL::ID(1485537) };
 		inline constexpr std::array<REL::ID, 1>            hknpConstraintCollisionFilter{ REL::ID(785753) };
 		inline constexpr std::array<REL::ID, 1>            hknpConstraintForceEventCreator{ REL::ID(1499309) };

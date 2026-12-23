@@ -4581,4 +4581,37 @@ namespace RE
 		std::uint8_t unk10[0x10];  // 10
 	};
 	static_assert(sizeof(TerminalRunResultsCallback) == 0x20);
+
+	/**
+	 * The caravan (supply line) menu of the workshop. Its fields are not mapped; FXWorkshopCaravanMenu is the shader
+	 * target of its movie.
+	 */
+	class __declspec(novtable) Workshop_CaravanMenu :
+		public GameMenuBase  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Workshop_CaravanMenu };
+		static constexpr auto VTABLE{ VTABLE::Workshop_CaravanMenu };
+
+		class FXWorkshopCaravanMenu;
+
+		// members
+		std::uint8_t unkE0[0x68];  // 0E0
+	};
+	static_assert(sizeof(Workshop_CaravanMenu) == 0x148);
+
+	/**
+	 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) Workshop_CaravanMenu::FXWorkshopCaravanMenu :
+		public BSGFxShaderFXTarget  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Workshop_CaravanMenu__FXWorkshopCaravanMenu };
+		static constexpr auto VTABLE{ VTABLE::Workshop_CaravanMenu__FXWorkshopCaravanMenu };
+
+		// members
+		std::uint8_t unkB0[0x2C0];  // 0B0
+	};
+	static_assert(sizeof(Workshop_CaravanMenu::FXWorkshopCaravanMenu) == 0x370);
 }

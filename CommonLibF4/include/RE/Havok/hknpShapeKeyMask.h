@@ -64,4 +64,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpStaticCompoundShapeKeyMask };
 	};
 	static_assert(sizeof(hknpStaticCompoundShapeKeyMask) == 0x30);
+
+	namespace hknpCompressedMeshShapeInternals
+	{
+		/**
+		 * A hknpShapeKeyMask of the engine's: a compressed mesh shape's. Its fields are not mapped.
+		 */
+		struct __declspec(novtable) KeyMask :
+			public hknpShapeKeyMask  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::hknpCompressedMeshShapeInternals__KeyMask };
+			static constexpr auto VTABLE{ VTABLE::hknpCompressedMeshShapeInternals__KeyMask };
+
+			// members
+			std::uint8_t unk08[0x18];  // 08
+		};
+		static_assert(sizeof(KeyMask) == 0x20);
+	}
 }

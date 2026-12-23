@@ -83,6 +83,9 @@ namespace RE::Scaleform::GFx
 		public State
 	{
 	public:
+		class TranslateInfo;
+		struct LineFormatDesc;
+
 		enum class WordWrappingType : std::uint32_t
 		{
 			kDefault = 0,
@@ -100,6 +103,45 @@ namespace RE::Scaleform::GFx
 		explicit Translator(Flags<WordWrappingType> a_wwMode) :
 			State(StateType::kTranslator), wwMode(a_wwMode)
 		{}
+
+		// The game's Translator adds four virtual functions (slots 01-04, the same on VR). They are not declared as
+		// virtual here: these call the object's own, through its vtable.
+
+		/**
+		 * The translator's capability bits (Scaleform's name); the game's Translator and BSScaleformTranslator answer 0.
+		 */
+		[[nodiscard]] std::uint32_t GetCaps() const
+		{
+			return REL::RelocateVirtual<decltype(&Translator::GetCaps)>(0x01, 0x01, this);
+		}
+
+		/**
+		 * Translates the text a_info holds (slot 02). The game's Translator does nothing; BSScaleformTranslator looks
+		 * the key up in its translation map.
+		 */
+		void Translate(TranslateInfo* a_info)
+		{
+			REL::RelocateVirtual<decltype(&Translator::Translate)>(0x02, 0x02, this, a_info);
+		}
+
+		/**
+		 * Scaleform's default word wrapping (slot 03), for the line a_desc describes, by wwMode. True when it chose
+		 * where to wrap.
+		 */
+		bool OnWordWrapping(LineFormatDesc* a_desc)
+		{
+			return REL::RelocateVirtual<decltype(&Translator::OnWordWrapping)>(0x03, 0x03, this, a_desc);
+		}
+
+		/**
+		 * Slot 04, unnamed in the 1.11.221 PDB: reads a_length characters of a_text and writes a_length characters to
+		 * a_out (on some paths brackets ( ) [ ] < > { } swapped), each one's index in a_text to a_sourceIndex and a byte
+		 * to a_flags. Returns a flag the body sets on its way.
+		 */
+		bool Unk_04(const wchar_t* a_text, std::size_t a_length, wchar_t* a_out, std::uint32_t* a_sourceIndex, std::uint8_t* a_flags)
+		{
+			return REL::RelocateVirtual<decltype(&Translator::Unk_04)>(0x04, 0x04, this, a_text, a_length, a_out, a_sourceIndex, a_flags);
+		}
 
 		// members
 		Flags<WordWrappingType> wwMode;  // 18

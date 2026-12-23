@@ -1,11 +1,25 @@
 #include "RE/Bethesda/TESForms.h"
 
+#include "RE/Bethesda/BGSDefaultObjectManager.h"
 #include "RE/Bethesda/BSExtraData.h"
+#include "RE/Bethesda/FormFactory.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/Bethesda/TESWorldSpace.h"
 
 namespace RE
 {
+	/**
+	 * The name the form type's factory gives (IFormFactory::GetFormName), or "UNKNOWN" for a type without a factory. This
+	 * is the game's body: its own function takes the type on 1.10.163 and VR, the form on 1.10.984 and later.
+	 */
+	const char* TESForm::GetFormTypeName(ENUM_FORM_ID a_formType)
+	{
+		const auto factories = IFormFactory::GetFormFactories();
+		const auto index = static_cast<std::size_t>(std::to_underlying(a_formType));
+		const auto factory = index < factories.size() ? factories[index] : nullptr;
+		return factory ? factory->GetFormName() : "UNKNOWN";
+	}
+
 	bool BGSLocation::IsChild(const BGSLocation* a_possibleChild) const
 	{
 		if (a_possibleChild) {

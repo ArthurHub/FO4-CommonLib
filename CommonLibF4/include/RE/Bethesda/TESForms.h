@@ -958,6 +958,13 @@ namespace RE
 			return GetFormTypeString(GetFormType());
 		}
 
+		[[nodiscard]] static const char* GetFormTypeName(ENUM_FORM_ID a_formType);
+
+		[[nodiscard]] const char* GetFormTypeName() const
+		{
+			return GetFormTypeName(GetFormType());
+		}
+
 		[[nodiscard]] std::uint32_t GetFormFlags() const noexcept { return formFlags; }
 		[[nodiscard]] std::uint32_t GetFormCode() const { return GetFormCode(GetFormType()); }
 		[[nodiscard]] TESFormID     GetFormID() const noexcept { return formID; }
