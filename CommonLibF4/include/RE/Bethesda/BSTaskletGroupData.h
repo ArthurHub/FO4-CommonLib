@@ -3,7 +3,8 @@
 namespace RE
 {
 	/**
-	 * A class of the engine's.
+	 * A class of the engine's. 0x8 on 1.10.163 and VR; 0x10 on 1.10.984 and later (its sized delete), so a class a mod
+	 * derives from it must not put its own fields at 08 there.
 	 */
 	class __declspec(novtable) BSTaskletGroupData
 	{
