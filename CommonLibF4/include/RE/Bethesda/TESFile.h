@@ -49,15 +49,17 @@ namespace RE
 		class PageCache;
 
 		// add
-		virtual bool          Open(bool a_unk1, bool a_unk2);                                        // 09
-		virtual bool          OpenByFilePointer(BSSystemFile* a_file);                               // 0A
-		virtual std::uint64_t GetSize();                                                             // 0B
-		virtual std::uint32_t ReadString(BSStringT<char>& a_string, std::uint64_t a_maxLength);      // 0C
+		virtual bool          Open(bool a_unk1, bool a_unk2);           // 09
+		virtual bool          OpenByFilePointer(BSSystemFile* a_file);  // 0A
+		virtual std::uint64_t GetSize();                                // 0B
+		// MSVC lays overloads out in the reverse of their order here, which is the game's
 		virtual std::uint32_t ReadString(BSStringT<wchar_t>& a_string, std::uint64_t a_maxLength);   // 0D
+		virtual std::uint32_t ReadString(BSStringT<char>& a_string, std::uint64_t a_maxLength);      // 0C
 		virtual std::uint64_t GetLine(char* a_buffer, std::uint64_t a_bufferSize, wchar_t a_delim);  // 0E
-		virtual std::uint32_t WriteString(const BSStringT<char>& a_string, bool a_binary);           // 0F
-		virtual std::uint32_t WriteString(const BSStringT<wchar_t>& a_string, bool a_binary);        // 10
-		virtual bool          Exist();                                                               // 11
+		// MSVC lays overloads out in the reverse of their order here, which is the game's
+		virtual std::uint32_t WriteString(const BSStringT<wchar_t>& a_string, bool a_binary);  // 10
+		virtual std::uint32_t WriteString(const BSStringT<char>& a_string, bool a_binary);     // 0F
+		virtual bool          Exist();                                                         // 11
 
 		/**
 		 * Closes the file and frees its buffer.
