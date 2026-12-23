@@ -211,17 +211,18 @@ namespace RE
 
 				// TODO: CommonLibSSE doesn't have these, figure out why
 				// override (IVMSaveLoadInterface) 14307D938
-				virtual bool                                           SaveGame(BSStorage& a_storage, BSScript::IHandleReaderWriter const& a_HandleReaderWriter, bool a_flag) override;                                                                   //14307D940 	// 01
-				virtual bool                                           LoadGame(BSStorage const& a_storage, BSScript::IHandleReaderWriter const& a_HandleReaderWriter, bool& a_flag, bool& b_flag) override;                                              //14307D948 	// 02
-				virtual void                                           MarkSaveInvalid(BSStorage& a_storage) override;                                                                                                                                    //14307D950 	// 03
-				virtual unsigned short                                 GetSaveGameVersion() const override;                                                                                                                                               //14307D958 	// 04
-				virtual void                                           CleanupSave() override;                                                                                                                                                            //14307D960 	// 05
-				virtual void                                           CleanupLoad() override;                                                                                                                                                            //14307D968 	// 06
-				virtual void                                           DropAllRunningData() override;                                                                                                                                                     //14307D970 	// 07
-				virtual std::uint64_t                                  GetSaveHandleForObject(const BSScript::Object* a_Object) const override;                                                                                                           //14307D978 	// 08
-				virtual void                                           SetSaveHandleForObject(const BSScript::Object* a_Object, std::uint64_t) override;                                                                                                  //14307D980 	// 09
-				virtual bool                                           GetObjectBySaveHandle(std::uint64_t, const BSScript::TypeInfo& a_TypeInfo, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& a_object_pointer) const override;  //14307D988 	// 0A
+				virtual bool           SaveGame(BSStorage& a_storage, BSScript::IHandleReaderWriter const& a_HandleReaderWriter, bool a_flag) override;                       //14307D940 	// 01
+				virtual bool           LoadGame(BSStorage const& a_storage, BSScript::IHandleReaderWriter const& a_HandleReaderWriter, bool& a_flag, bool& b_flag) override;  //14307D948 	// 02
+				virtual void           MarkSaveInvalid(BSStorage& a_storage) override;                                                                                        //14307D950 	// 03
+				virtual unsigned short GetSaveGameVersion() const override;                                                                                                   //14307D958 	// 04
+				virtual void           CleanupSave() override;                                                                                                                //14307D960 	// 05
+				virtual void           CleanupLoad() override;                                                                                                                //14307D968 	// 06
+				virtual void           DropAllRunningData() override;                                                                                                         //14307D970 	// 07
+				virtual std::uint64_t  GetSaveHandleForObject(const BSScript::Object* a_Object) const override;                                                               //14307D978 	// 08
+				virtual void           SetSaveHandleForObject(const BSScript::Object* a_Object, std::uint64_t) override;                                                      //14307D980 	// 09
+				// MSVC lays overloads out in the reverse of their order here, which is the game's
 				virtual bool                                           GetObjectBySaveHandle(std::uint64_t, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& a_object_pointer) const override;                                        //14307D990 	// 0B
+				virtual bool                                           GetObjectBySaveHandle(std::uint64_t, const BSScript::TypeInfo& a_TypeInfo, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& a_object_pointer) const override;  //14307D988 	// 0A
 				virtual std::uint64_t                                  GetSaveHandleForStruct(const BSScript::Struct* a_Struct) const override;                                                                                                           //14307D998 	// 0C
 				virtual void                                           SetSaveHandleForStruct(const BSScript::Struct* a_Struct, std::uint64_t) override;                                                                                                  //14307D9A0 	// 0D
 				virtual bool                                           GetStructBySaveHandle(std::uint64_t, BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>& a_object_pointer) const override;                                        //14307D9A8 	// 0E
