@@ -38,9 +38,9 @@ namespace RE
 		virtual hkResult        MainQuit(hkFlags<FlagBits, std::int32_t> a_flags) = 0;                                                  // 02
 		virtual void            ThreadInit(hkMemoryRouter& a_router, const char* a_name, hkFlags<FlagBits, std::int32_t> a_flags) = 0;  // 03
 		virtual void            ThreadQuit(hkMemoryRouter& a_router, hkFlags<FlagBits, std::int32_t> a_flags) = 0;                      // 04
-		// MSVC lays overloads out in the reverse of their order here, which is the game's
+		// RENAMED: was GetHeapSoftLimit(std::int32_t); Havok's setHeapSoftLimit
+		virtual hkResult           SetHeapSoftLimit([[maybe_unused]] std::int32_t a_numBytes) { return { hkResultEnum::kFailure }; }  // 05
 		virtual std::int32_t       GetHeapSoftLimit() const { return -1; }                                                            // 06
-		virtual hkResult           GetHeapSoftLimit([[maybe_unused]] std::int32_t a_numBytes) { return { hkResultEnum::kFailure }; }  // 05
 		virtual bool               SolverCanAllocSingleBlock([[maybe_unused]] std::int32_t a_numBytes) { return true; }               // 07
 		virtual bool               HeapCanAllocTotal([[maybe_unused]] std::int32_t a_numBytes) { return true; }                       // 08
 		virtual void               PrintStatistics(hkOstream& a_ostr) const = 0;                                                      // 09
