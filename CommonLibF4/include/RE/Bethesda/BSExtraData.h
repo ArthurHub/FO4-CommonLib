@@ -1896,11 +1896,17 @@ namespace RE
 
 	namespace detail
 	{
+		/**
+		 * An extra the typed ExtraDataList calls (GetByType<T>, HasType<T>, RemoveExtra<T>) can take. T must declare its
+		 * own TYPE: one inherited from BSExtraData is kNone, so the call would ask the list for no extra at all and act on
+		 * the wrong one or none. A class without its TYPE is a compile error here instead.
+		 */
 		template <class T>
 		concept ExtraDataListConstraint =
 			std::derived_from<T, BSExtraData> &&
 			!std::is_pointer_v<T> &&
-			!std::is_reference_v<T>;
+			!std::is_reference_v<T> &&
+			(T::TYPE != EXTRA_DATA_TYPE::kNone);
 	}
 
 	class ExtraDataList :
