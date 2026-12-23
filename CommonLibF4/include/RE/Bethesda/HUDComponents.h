@@ -145,7 +145,7 @@ namespace RE
 	/**
 	 * What the quick loot panel shows. Its six event sinks (MenuOpenCloseEvent at 10, then HUDModeEvent,
 	 * OpenContainerMenuEventData, TESContainerChangedEvent, ClearQuickContainerEvent, MenuModeChangeEvent) and the data
-	 * behind them aren't declared: it is larger than this class.
+	 * behind them aren't mapped. 0x288 on flat (the same on 1.10.984+, its sized delete), 0x370 on VR.
 	 */
 	class __declspec(novtable) HUDQuickContainerDataModel :
 		public BSInputEventUser  // 00
@@ -161,7 +161,19 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(793418, 2221647, 0xA948D0) };  // VR: checked
 			return func(this, a_state);
 		}
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::byte unk10[0x360];  // 010
+#else
+		std::byte unk10[0x278];  // 010
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDQuickContainerDataModel) == 0x370);
+#else
+	static_assert(sizeof(HUDQuickContainerDataModel) == 0x288);
+#endif
 
 	// The ammo count of the HUD. Its own data isn't mapped.
 	class __declspec(novtable) HUDAmmoCounter :
