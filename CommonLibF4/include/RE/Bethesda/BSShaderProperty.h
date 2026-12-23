@@ -372,13 +372,13 @@ namespace RE
 
 		/**
 		 * Makes the silhouette render pass for a_geometry at the head of debugRenderPassList on first use (it reuses it
-		 * after). It returns the address of debugRenderPassList, not the pass, whatever the declared type says: the pass is
-		 * that list's passList. For the render thread.
+		 * after) and returns debugRenderPassList: the pass is its passList. For the render thread.
 		 */
-		[[nodiscard]] BSRenderPass* GetSilhouetteRenderPass(BSGeometry* a_geometry)
+		// RETYPED: was BSRenderPass*; the game's body returns debugRenderPassList's address (lea rax, [this+0x40]).
+		[[nodiscard]] RenderPassArray* GetSilhouetteRenderPass(BSGeometry* a_geometry)
 		{
 			using func_t = decltype(&BSShaderProperty::GetSilhouetteRenderPass);
-			static REL::Relocation<func_t> func{ REL::VariantID(1265447, 2316279, 0x278EC80) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1265447, 2316279, 0x278EC80) };  // VR: tested
 			return func(this, a_geometry);
 		}
 
