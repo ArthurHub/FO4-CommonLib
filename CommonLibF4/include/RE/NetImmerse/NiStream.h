@@ -36,12 +36,13 @@ namespace RE
 		virtual ~NiStream();  // 00
 
 		// add
-		virtual bool          Load(NiBinaryStream* a_istr);                         // 01
-		virtual bool          Load(char* a_buffer, std::uint64_t a_bufferSize);     // 02
+		// MSVC lays overloads out in the reverse of their order here, which is the game's
 		virtual bool          Load(const char* a_fileName);                         // 03
-		virtual bool          Save(NiBinaryStream* a_ostr);                         // 04
-		virtual bool          Save(char*& a_buffer, std::uint64_t& a_bufferSize);   // 05
+		virtual bool          Load(char* a_buffer, std::uint64_t a_bufferSize);     // 02
+		virtual bool          Load(NiBinaryStream* a_istr);                         // 01
 		virtual bool          Save(const char* a_fileName);                         // 06
+		virtual bool          Save(char*& a_buffer, std::uint64_t& a_bufferSize);   // 05
+		virtual bool          Save(NiBinaryStream* a_ostr);                         // 04
 		virtual bool          RegisterFixedString(const BSFixedString& a_string);   // 07
 		virtual bool          RegisterSaveObject(NiObject* a_object);               // 08
 		virtual void          ChangeObject(NiObject* a_newObject);                  // 09
