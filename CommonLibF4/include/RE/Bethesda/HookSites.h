@@ -70,9 +70,9 @@ namespace RE::HookSites
 
 	// Main::Run's call of Main::Run_WindowsMessageLoop. Print Scene Graph and Virtual Holsters hook it.
 	inline constexpr CallSite MainRunMessageLoop{
-		REL::VariantID(1125396, 2718225, 0xD81860, 4484191),  // Main::Run, VR: checked
+		REL::VariantID(1125396, 2718225, 0xD81860, 4484191),  // Main::Run, VR: tested
 		REL::VariantOffset(0x1E, 0x4E, 0x1E, 0x2E),
-		REL::VariantID(847266, 2228915, 0xD83AC0)  // Main::Run_WindowsMessageLoop, VR: checked
+		REL::VariantID(847266, 2228915, 0xD83AC0)  // Main::Run_WindowsMessageLoop, VR: tested
 	};
 	// Main::OnIdle's call of BSResourceReloadManager::Update. Virtual Reloads hooks it.
 	inline constexpr CallSite OnIdleResourceReload{
@@ -687,15 +687,15 @@ namespace RE::HookSites
 	};
 	// Workshop::Update's call of the red (invalid placement) state function; Place in Red NOPs it. Place in Red hooks it.
 	inline constexpr CallSite WorkshopUpdateRedState{
-		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: tested
 		REL::VariantOffset(0x349E, 0x3715, 0x3660),
-		REL::VariantID(1565251, 2195650, 0x20BE90)  // OG 1565251, VR: checked
+		REL::VariantID(1565251, 2195650, 0x20BE90)  // OG 1565251, VR: tested
 	};
 	// Workshop::CreateNewReference's call of ImageSpaceEffectVatsTarget::SetOverrideColor. Place in Red hooks it.
 	inline constexpr CallSite WorkshopNewReferenceOverrideColor{
-		REL::VariantID(1042671, 2195118, 0x216AB0),  // Workshop::CreateNewReference, VR: checked
+		REL::VariantID(1042671, 2195118, 0x216AB0),  // Workshop::CreateNewReference, VR: tested
 		REL::VariantOffset(0x479, 0x676, 0x450),
-		REL::VariantID(403512, 2317986, 0x282D660)  // ImageSpaceEffectVatsTarget::SetOverrideColor, VR: checked
+		REL::VariantID(403512, 2317986, 0x282D660)  // ImageSpaceEffectVatsTarget::SetOverrideColor, VR: tested
 	};
 	// BSTempEffectGeometryDecal::BSTempEffectGeometryDecal's call of BSRandom::FloatTwoPi. SCISSORS hooks it.
 	inline constexpr CallSite GeometryDecalRandomRotation{
@@ -708,15 +708,15 @@ namespace RE::HookSites
 
 	// The inventory 3D renderer's per-renderer render call (OG callee 1189309). Inventory 3D Fix hooks it.
 	inline constexpr CallSite Inventory3DRendererRender{
-		REL::VariantID(1030129, 2222565, 0xB02C20),  // OG 1030129, VR: checked
+		REL::VariantID(1030129, 2222565, 0xB02C20),  // OG 1030129, VR: tested
 		REL::VariantOffset(0x92, 0x145, 0xD7),
-		REL::VariantID(1189309, 2222566, 0xB02E30)  // OG 1189309, VR: checked
+		REL::VariantID(1189309, 2222566, 0xB02E30)  // OG 1189309, VR: tested
 	};
 	// The inventory 3D scene step's call of BSShaderUtil::AccumulateScene. Inventory 3D Fix hooks it.
 	inline constexpr CallSite Inventory3DAccumulateScene{
-		REL::VariantID(917134, 2222570, 0xB03D60),  // OG 917134, VR: checked
+		REL::VariantID(917134, 2222570, 0xB03D60),  // OG 917134, VR: tested
 		REL::VariantOffset(0x3A8, 0x3D3, 0x335),
-		REL::VariantID(1551978, 2317574, 0x27FF370)  // BSShaderUtil::AccumulateScene, VR: checked
+		REL::VariantID(1551978, 2317574, 0x27FF370)  // BSShaderUtil::AccumulateScene, VR: tested
 	};
 	// The deferred resolve's decal group 5 draw (non-skinned; OG 163409). True Scopes hooks it.
 	inline constexpr CallSite ResolveDecalGroup5{
@@ -769,9 +769,9 @@ namespace RE::HookSites
 
 	// Main::OnIdle's call of a VR update step (0x1BA7A80). Better Scopes hooks it.
 	inline constexpr CallSite OnIdleVRUpdate{
-		REL::VariantID(0, 0, 0xD83DE0),  // Main::OnIdle, VR: checked
+		REL::VariantID(0, 0, 0xD83DE0),  // Main::OnIdle, VR: tested
 		REL::VariantOffset(0, 0, 0xDC),
-		REL::VariantID(0, 0, 0x1BA7A80)  // 0x1BA7A80, VR: checked
+		REL::VariantID(0, 0, 0x1BA7A80)  // 0x1BA7A80, VR: tested
 	};
 	// Main::OnIdle's call that runs the scope eye gate (0xEF19F0), right after the arm update. True Scopes hooks it.
 	inline constexpr CallSite OnIdleScopeEyeGate{
@@ -950,9 +950,9 @@ namespace RE::HookSites
 	};
 	// BSShaderUtil::RenderScene's forward render pass (0x281CC90). Inventory 3D Fix hooks it.
 	inline constexpr CallSite RenderSceneForwardPass{
-		REL::VariantID(0, 0, 0x27FF820),  // BSShaderUtil::RenderScene, VR: checked
+		REL::VariantID(0, 0, 0x27FF820),  // BSShaderUtil::RenderScene, VR: tested
 		REL::VariantOffset(0, 0, 0x56),
-		REL::VariantID(0, 0, 0x281CC90)  // 0x281CC90, VR: checked
+		REL::VariantID(0, 0, 0x281CC90)  // 0x281CC90, VR: tested
 	};
 	// The deferred resolve's light-accumulation bind of slot 0 (BSGraphics::RenderTargetManager::SetCurrentRenderTarget).
 	// True Scopes hooks it.
@@ -1151,14 +1151,14 @@ namespace RE::HookSites
 	// The first person body test on a new game (jne). FRIK turns it into je. Not found on 1.10.984 and 1.11.x yet
 	// (address 0 there).
 	inline constexpr PatchSite NewGameBodyTest{
-		REL::VariantID(569151, 0, 0xF087A0),  // OG 569151, VR: checked
+		REL::VariantID(569151, 0, 0xF087A0),  // OG 569151, VR: tested
 		REL::VariantOffset(0x3E9, 0, 0x5BB),
 		REL::VariantBytes("75", "", "75")
 	};
 	// PlayerCharacter::DoShow1stPerson's argument for showing the third person body (movzx edx, r14b). FRIK writes xor
 	// edx, edx. Not found on 1.10.984 and 1.11.x yet (address 0 there).
 	inline constexpr PatchSite Show1stPersonArgument{
-		REL::VariantID(601228, 0, 0xF299D0),  // PlayerCharacter::DoShow1stPerson, VR: checked
+		REL::VariantID(601228, 0, 0xF299D0),  // PlayerCharacter::DoShow1stPerson, VR: tested
 		REL::VariantOffset(0xF8, 0, 0xF8),
 		REL::VariantBytes("41 0F B6 D6", "", "41 0F B6 D6")
 	};
@@ -1205,91 +1205,91 @@ namespace RE::HookSites
 	// The condition of Workshop::Update's store of the placement's validity (setne: the 95). Place in Red writes sets.
 	// Not found on 1.10.984 and 1.11.x yet (address 0 there).
 	inline constexpr PatchSite WorkshopPlacementValidSet{
-		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: tested
 		REL::VariantOffset(0x215D, 0, 0x230F),
 		REL::VariantBytes("95", "", "95")
 	};
 	// The immediate of Workshop::Update's red-placement argument (mov dl, 1: the 01). Place in Red writes 0.
 	inline constexpr PatchSite WorkshopPlacementRedArgument{
-		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: tested
 		REL::VariantOffset(0x2227, 0x2473, 0x23D9),
 		REL::VariantBytes("01", "01", "01")
 	};
 	// Workshop::Update's read of the placement validity byte (movzx eax, byte ptr [rip+...]). Place in Red writes xor
 	// eax, eax. Not found on 1.10.984 and 1.11.x yet (address 0 there).
 	inline constexpr PatchSite WorkshopValidityRead1{
-		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: tested
 		REL::VariantOffset(0x3212, 0, 0x33A2),
 		REL::VariantBytes("0F B6 05 F0 CE 6E 05", "", "0F B6 05 2E F5 73 05")
 	};
 	// The jump on that validity (jne rel32). Place in Red writes a short jmp past the result store. Not found on
 	// 1.10.984 and 1.11.x yet (address 0 there).
 	inline constexpr PatchSite WorkshopValidityJump{
-		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: tested
 		REL::VariantOffset(0x3222, 0, 0x33B2),
 		REL::VariantBytes("0F 85 D2 00 00 00", "", "0F 85 CB 00 00 00")
 	};
 	// The immediate of the validity result (mov al, 1: the 01). Place in Red writes 0.
 	inline constexpr PatchSite WorkshopValidResult{
-		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: tested
 		REL::VariantOffset(0x3233, 0x34E8, 0x33C3),
 		REL::VariantBytes("01", "01", "01")
 	};
 	// The immediate of Workshop::Update's red flag store (mov byte ptr [rip+...], 1: the 01). Place in Red writes 0.
 	inline constexpr PatchSite WorkshopRedFlag{
-		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: tested
 		REL::VariantOffset(0x3319, 0x35DE, 0x34A1),
 		REL::VariantBytes("01", "01", "01")
 	};
 	// The immediate of the highlight color argument that follows (mov cl, 2: the 02). Place in Red writes 1.
 	inline constexpr PatchSite WorkshopRedColor{
-		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: tested
 		REL::VariantOffset(0x331F, 0x35E4, 0x34A7),
 		REL::VariantBytes("02", "02", "02")
 	};
 	// Workshop::Update's store of the validity byte (mov byte ptr [rip+...], al). Place in Red NOPs it.
 	inline constexpr PatchSite WorkshopValidityStore{
-		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantID(679561, 2194908, 0x1FEC10),  // Workshop::Update, VR: tested
 		REL::VariantOffset(0x3529, 0x3795, 0x36EA),
 		REL::VariantBytes("88 05 DB CB 6E 05", "88 05 8E 72 B4 02", "88 05 E8 F1 73 05", "88 05 A7 50 D7 02")
 	};
 	// A second read of the placement validity byte (movzx eax, byte ptr [rip+...]). Place in Red writes mov al, 1. Not
 	// found on 1.10.984 and 1.11.x yet (address 0 there).
 	inline constexpr PatchSite WorkshopValidityRead2{
-		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantID(679561, 0, 0x1FEC10),  // Workshop::Update, VR: tested
 		REL::VariantOffset(0x3645, 0, 0x3838),
 		REL::VariantBytes("0F B6 05 C2 CA 6E 05", "", "0F B6 05 A2 F0 73 05")
 	};
 	// Workshop::WorkshopCanSelectRef's read of the reference's flags (mov ebx, [rax+14h]). Place in Red NOPs it to
 	// allow the yellow override.
 	inline constexpr PatchSite WorkshopCanSelectFlags{
-		REL::VariantID(1229851, 2194958, 0x204300),  // Workshop::WorkshopCanSelectRef, VR: checked
+		REL::VariantID(1229851, 2194958, 0x204300),  // Workshop::WorkshopCanSelectRef, VR: tested
 		REL::VariantOffset(0x23, 0x23, 0x23),
 		REL::VariantBytes("8B 58 14", "8B 58 14", "8B 58 14")
 	};
 	// Workshop::ExtraData::RemoveConnection's test jump (je). Place in Red writes jmp.
 	inline constexpr PatchSite WorkshopRemoveConnectionTest{
-		REL::VariantID(800489, 2194999, 0x206D50),  // Workshop::ExtraData::RemoveConnection, VR: checked
+		REL::VariantID(800489, 2194999, 0x206D50),  // Workshop::ExtraData::RemoveConnection, VR: tested
 		REL::VariantOffset(0xDB, 0x1CF, 0xDB),
 		REL::VariantBytes("74", "74", "74")
 	};
 	// Workshop::IsSplineValid's length test jump (jbe). Place in Red writes jmp so any wire length is valid.
 	inline constexpr PatchSite WorkshopSplineLengthTest{
-		REL::VariantID(238047, 2195059, 0x20B810),  // Workshop::IsSplineValid, VR: checked
+		REL::VariantID(238047, 2195059, 0x20B810),  // Workshop::IsSplineValid, VR: tested
 		REL::VariantOffset(0x13C, 0x137, 0x13C),
 		REL::VariantBytes("76", "76", "76")
 	};
 	// A placement test jump (je). Place in Red writes a jmp to a later instruction. Not found on 1.10.984 and 1.11.x
 	// yet (address 0 there).
 	inline constexpr PatchSite WorkshopPlacementTest{
-		REL::VariantID(978467, 0, 0x2185E0),  // OG 978467, VR: checked
+		REL::VariantID(978467, 0, 0x2185E0),  // OG 978467, VR: tested
 		REL::VariantOffset(0x7AC, 0, 0x7AC),
 		REL::VariantBytes("74 2E", "", "74 2E")
 	};
 	// The workshop timer's test jump (je rel32). Place in Red writes a jmp to the epilogue. Not found on 1.10.984 and
 	// 1.11.x yet (address 0 there).
 	inline constexpr PatchSite WorkshopTimerTest{
-		REL::VariantID(525394, 0, 0x226DD0),  // OG 525394, VR: checked
+		REL::VariantID(525394, 0, 0x226DD0),  // OG 525394, VR: tested
 		REL::VariantOffset(0xA, 0, 0xA),
 		REL::VariantBytes("0F 84 E5 00 00 00", "", "0F 84 E5 00 00 00")
 	};
@@ -1303,7 +1303,7 @@ namespace RE::HookSites
 	// The immediate of ImageSpaceEffectVatsTarget::SetOverrideColor's flag store (mov byte ptr [rip+...], 1: the 01).
 	// Place in Red writes 0. Not found on 1.10.984 and 1.11.x yet (address 0 there).
 	inline constexpr PatchSite VatsTargetOverrideColorFlag{
-		REL::VariantID(403512, 0, 0x282D660),  // ImageSpaceEffectVatsTarget::SetOverrideColor, VR: checked
+		REL::VariantID(403512, 0, 0x282D660),  // ImageSpaceEffectVatsTarget::SetOverrideColor, VR: tested
 		REL::VariantOffset(0x6E, 0, 0x6E),
 		REL::VariantBytes("01", "", "01")
 	};
@@ -1474,7 +1474,7 @@ namespace RE::HookSites
 	// Workshop::Update's load of the object snap distance (movss xmm6, [rip+...]). Place in Red writes xorps xmm6, xmm6
 	// to turn snapping off.
 	inline constexpr PatchSite WorkshopSnapDistance{
-		REL::VariantID(0, 0, 0x1FEC10),  // Workshop::Update, VR: checked
+		REL::VariantID(0, 0, 0x1FEC10),  // Workshop::Update, VR: tested
 		REL::VariantOffset(0, 0, 0x1176),
 		REL::VariantBytes("", "", "F3 0F 10 35 5A 33 50 03")
 	};
