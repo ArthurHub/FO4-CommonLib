@@ -63,6 +63,11 @@ namespace RE
 
 		virtual ~ActionInput();  // 00
 
+		// add
+		virtual void Unk_01();  // 01 - the game's answers 0
+		virtual void Unk_02();  // 02 - the game's answers 0
+		virtual void Unk_03();  // 03 - the game's answers 0
+
 		// members
 		NiPointer<TESObjectREFR>                    ref;         // 08
 		NiPointer<TESObjectREFR>                    targetRef;   // 10
@@ -99,6 +104,10 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSActionData };
 		static constexpr auto VTABLE{ VTABLE::BGSActionData };
 
+		// add
+		virtual BGSActionData* CreateCopy();  // 04 - a new object of the same class, with this one's input and output
+		virtual bool           DoIt();        // 05 - BGSActionData's answers false
+
 		// members
 		std::uint32_t unk58;  // 58
 	};
@@ -111,8 +120,12 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESActionData };
 		static constexpr auto VTABLE{ VTABLE::TESActionData };
 
+		// override (BGSActionData)
+		BGSActionData* CreateCopy() override;  // 04
+
 		// Plays the idle the action leads to for its reference. False when no idle's conditions hold or the graph refuses it.
-		bool DoIt()
+		// CHANGED: virtual (slot 05, as the game's vtable has it); a call through a BGSActionData* now dispatches.
+		bool DoIt() override  // 05
 		{
 			using func_t = decltype(&TESActionData::DoIt);
 			static REL::Relocation<func_t> func{ REL::RelocationID(390914, 2234273) };  // VR: tested
