@@ -842,6 +842,7 @@ set(SOURCES
 	include/RE/Scaleform/GFx/GFx_AS3.h
 	include/RE/Scaleform/GFx/GFx_ASMovieRootBase.h
 	include/RE/Scaleform/GFx/GFx_ASString.h
+	include/RE/Scaleform/GFx/GFx_Event.h
 	include/RE/Scaleform/GFx/GFx_Loader.h
 	include/RE/Scaleform/GFx/GFx_Log.h
 	include/RE/Scaleform/GFx/GFx_Player.h

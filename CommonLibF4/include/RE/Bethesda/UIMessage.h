@@ -3,14 +3,10 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/MemoryManager.h"
+#include "RE/Scaleform/GFx/GFx_Event.h"
 
 namespace RE
 {
-	namespace Scaleform::GFx
-	{
-		class Event;
-	}
-
 	enum class UI_MESSAGE_RESULTS
 	{
 		kHandled,
