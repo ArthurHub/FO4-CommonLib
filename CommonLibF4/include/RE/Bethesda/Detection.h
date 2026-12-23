@@ -8,6 +8,8 @@ namespace RE
 {
 	enum class ACTOR_LOS_LOCATION;
 
+	class Actor;
+
 	// What a DetectionData's result came from.
 	enum class DETECTION_TYPE : std::int32_t
 	{
@@ -106,4 +108,15 @@ namespace RE
 		DETECTION_TYPE  detectionType{};     // 84
 	};
 	static_assert(sizeof(DetectionData) == 0x88);
+
+	/**
+	 * Fills a_data with what a_actor's detection of a_target goes by: the whole formula's inputs (kFormula, as
+	 * Actor::CalculateDetectionFormula asks) or one of its ranges. False when there is nothing to detect by.
+	 */
+	inline bool GatherDetectionFormulaData(Actor* a_actor, Actor* a_target, DetectionFormulaData* a_data, DETECTION_FORMULA_TYPE a_type)
+	{
+		using func_t = decltype(&GatherDetectionFormulaData);
+		static REL::Relocation<func_t> func{ REL::RelocationID(421115, 2230824) };  // VR: tested
+		return func(a_actor, a_target, a_data, a_type);
+	}
 }

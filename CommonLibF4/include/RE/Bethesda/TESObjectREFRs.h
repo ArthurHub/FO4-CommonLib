@@ -928,6 +928,23 @@ namespace RE
 			virtual std::uint32_t Visit(BGSRefAlias* a_alias) = 0;  // 01
 		};
 		static_assert(sizeof(IAliasFunctor) == 0x8);
+
+		/**
+		 * Visits the references linked to one (ExtraDataList::ForEachLinkedRefChild) with the link's keyword. The game's
+		 * functors return 1 to go on, but every runtime's walk visits all children whatever Visit returns.
+		 */
+		class ILinkedReferenceFunctor
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::TESObjectREFRDef__ILinkedReferenceFunctor };
+			static constexpr auto VTABLE{ VTABLE::TESObjectREFRDef__ILinkedReferenceFunctor };
+
+			virtual ~ILinkedReferenceFunctor() = default;  // 00
+
+			// add
+			virtual std::uint32_t Visit(BGSKeyword* a_keyword, TESObjectREFR* a_child) = 0;  // 01
+		};
+		static_assert(sizeof(ILinkedReferenceFunctor) == 0x8);
 	}
 
 	class __declspec(novtable) TESObjectREFR :

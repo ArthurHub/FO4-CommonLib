@@ -43,6 +43,14 @@ namespace RE
 	class MultiBoundMarkerData;
 	class TESWaterForm;
 
+	class OcclusionPlaneLinkedRefData;
+
+	namespace TESObjectREFRDef
+	{
+		class IAliasFunctor;
+		class ILinkedReferenceFunctor;
+	}
+
 	enum EXTRA_DATA_TYPE : std::uint32_t
 	{
 		kNone,  // BSExtraData
@@ -995,6 +1003,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ExtraAliasInstanceArray };
 		static constexpr auto VTABLE{ VTABLE::ExtraAliasInstanceArray };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAliasInstanceArray };
+
+		/**
+		 * Calls a_functor for each entry's alias, under aliasArray's lock, while it returns 1.
+		 */
+		void ForEachAlias(TESObjectREFRDef::IAliasFunctor& a_functor)
+		{
+			using func_t = decltype(&ExtraAliasInstanceArray::ForEachAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1186769, 2191289) };  // VR: tested
+			return func(this, a_functor);
+		}
 
 		// members
 		BSTArray<BGSRefAliasInstanceData> aliasArray;      // 18
@@ -3242,6 +3260,49 @@ namespace RE
 			using func_t = decltype(&ExtraDataList::GetLinkedPlaneRef);
 			static REL::Relocation<func_t> func{ REL::VariantID(1341439, 2190376, 0x91C70) };  // VR: tested
 			return func(this, a_index);
+		}
+
+		/**
+		 * ExtraOcclusionPlaneRefData's data (GetLinkedPlaneRef reads it), null without the extra.
+		 */
+		[[nodiscard]] OcclusionPlaneLinkedRefData* GetOcclusionPlaneLinkedRefData()
+		{
+			using func_t = decltype(&ExtraDataList::GetOcclusionPlaneLinkedRefData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1234764, 2190378) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Gives ExtraOcclusionPlaneRefData a_data, adding the extra when there is none; the extra owns it and frees the
+		 * data it held with the game's heap (MemoryManager), so a_data must come from there. Null removes the extra.
+		 */
+		void SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* a_data)
+		{
+			using func_t = decltype(&ExtraDataList::SetOcclusionPlaneLinkedRefData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(968566, 2190379) };  // VR: tested
+			return func(this, a_data);
+		}
+
+		/**
+		 * Calls a_functor for each reference ExtraLinkedRefChildren lists (the references linked to this one), with the
+		 * link's keyword. Every child is visited, whatever Visit returns.
+		 */
+		void ForEachLinkedRefChild(TESObjectREFRDef::ILinkedReferenceFunctor& a_functor)
+		{
+			using func_t = decltype(&ExtraDataList::ForEachLinkedRefChild);
+			static REL::Relocation<func_t> func{ REL::RelocationID(123095, 2190310) };  // VR: tested
+			return func(this, a_functor);
+		}
+
+		/**
+		 * ExtraAliasInstanceArray::ForEachAlias on this list, or on the list of the reference ExtraReferenceHandles names
+		 * when that reference's form flag 0x20 is set.
+		 */
+		void ForEachAliasInExtraInstanceArray(TESObjectREFRDef::IAliasFunctor& a_functor)
+		{
+			using func_t = decltype(&ExtraDataList::ForEachAliasInExtraInstanceArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(494990, 2190566) };  // VR: tested
+			return func(this, a_functor);
 		}
 
 		/**

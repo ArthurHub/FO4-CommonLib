@@ -2387,6 +2387,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The point the engine measures the actor's depth in water from: the centre of the box of its pose bounds where
+		 * it has them (AIProcess::GetPoseBound), else its position.
+		 */
+		[[nodiscard]] NiPoint3A GetUnderWaterLocationOnReference()
+		{
+			using func_t = decltype(&Actor::GetUnderWaterLocationOnReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(444999, 2229578) };  // VR: tested
+			return func(this);
+		}
+
 		// Swimming, on the surface or under it: the character controller's state is kSwimming
 		// (hknpCharacterState::hknpCharacterStateType, 5).
 		[[nodiscard]] bool IsSwimming() const

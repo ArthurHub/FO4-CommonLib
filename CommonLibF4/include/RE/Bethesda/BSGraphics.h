@@ -31,6 +31,7 @@ namespace RE
 	};
 
 	class BSD3DResourceCreator;
+	class BSDynamicTriShape;
 	class BSResourceNiBinaryStream;
 	class NiCamera;
 	class NiFrustum;
@@ -439,6 +440,8 @@ namespace RE
 
 		struct TriShape;
 		struct DynamicTriShape;
+		struct DynamicLineShape;
+		class DynamicTriShapeDrawData;
 		struct TriShapeDataAccess;
 
 		class Renderer
@@ -550,6 +553,72 @@ namespace RE
 				using func_t = decltype(&Renderer::DrawTriShape);
 				static REL::Relocation<func_t> func{ REL::VariantID(763320, 2276846, 0x1D8E7C0) };  // VR: tested
 				return func(this, a_shape, a_startIndex, a_numTriangles);
+			}
+
+			/**
+			 * Maps this frame's part of a dynamic shape's vertex buffer for writing: a_geometry's renderer data when given,
+			 * else a_shape's (a_size bytes; 0 for the shape's own size). Fills a_drawData (buffer, offset) for
+			 * DrawDynamicTriShape and returns where to write. For the render thread; UnmapDynamicTriShapeDynamicData after.
+			 */
+			[[nodiscard]] void* MapDynamicTriShapeDynamicData(BSDynamicTriShape* a_geometry, DynamicTriShape* a_shape, DynamicTriShapeDrawData& a_drawData, std::uint32_t a_size)
+			{
+				using func_t = decltype(&Renderer::MapDynamicTriShapeDynamicData);
+				static REL::Relocation<func_t> func{ REL::VariantID(732935, 2276855, 0x1D8F220) };  // VR: checked
+				return func(this, a_geometry, a_shape, a_drawData, a_size);
+			}
+
+			/**
+			 * Unmaps the vertex buffer MapDynamicTriShapeDynamicData mapped into a_drawData. For the render thread.
+			 */
+			void UnmapDynamicTriShapeDynamicData(DynamicTriShape* a_shape, DynamicTriShapeDrawData& a_drawData)
+			{
+				using func_t = decltype(&Renderer::UnmapDynamicTriShapeDynamicData);
+				static REL::Relocation<func_t> func{ REL::VariantID(719235, 2276856, 0x1D8F310) };  // VR: checked
+				return func(this, a_shape, a_drawData);
+			}
+
+			/**
+			 * Binds a dynamic shape's vertex data from a_drawData and its index buffer (a_indexBuffer, or the shape's own
+			 * when null) and draws a_numTriangles triangles from index a_startIndex (VR: two instances, one an eye). Call
+			 * it while a pass draws, on the thread that draws.
+			 */
+			void DrawDynamicTriShape(DynamicTriShape* a_shape, DynamicTriShapeDrawData& a_drawData, std::uint32_t a_startIndex, std::uint32_t a_numTriangles, IndexBuffer* a_indexBuffer = nullptr)
+			{
+				using func_t = decltype(&Renderer::DrawDynamicTriShape);
+				static REL::Relocation<func_t> func{ REL::VariantID(891634, 2276857, 0x1D8F330) };  // VR: checked
+				return func(this, a_shape, a_drawData, a_startIndex, a_numTriangles, a_indexBuffer);
+			}
+
+			/**
+			 * Maps this frame's part of a dynamic line shape's vertex buffer for writing (a_size bytes; 0 for the shape's
+			 * own size) and returns where to write. For the render thread; UnmapDynamicLineShapeDynamicData after.
+			 */
+			[[nodiscard]] void* MapDynamicLineShapeDynamicData(DynamicLineShape* a_shape, std::uint32_t a_size)
+			{
+				using func_t = decltype(&Renderer::MapDynamicLineShapeDynamicData);
+				static REL::Relocation<func_t> func{ REL::VariantID(356376, 2276864, 0x1D8FBA0) };  // VR: checked
+				return func(this, a_shape, a_size);
+			}
+
+			/**
+			 * Unmaps the vertex buffer MapDynamicLineShapeDynamicData mapped. For the render thread.
+			 */
+			void UnmapDynamicLineShapeDynamicData(DynamicLineShape* a_shape)
+			{
+				using func_t = decltype(&Renderer::UnmapDynamicLineShapeDynamicData);
+				static REL::Relocation<func_t> func{ REL::VariantID(529380, 2276865, 0x1D8FBD0) };  // VR: checked
+				return func(this, a_shape);
+			}
+
+			/**
+			 * Binds a dynamic line shape's buffers and draws a_numLines lines from index a_startIndex (VR: two instances).
+			 * Call it while a pass draws, on the thread that draws.
+			 */
+			void DrawDynamicLineShape(DynamicLineShape* a_shape, std::uint32_t a_startIndex, std::uint32_t a_numLines)
+			{
+				using func_t = decltype(&Renderer::DrawDynamicLineShape);
+				static REL::Relocation<func_t> func{ REL::VariantID(1140761, 2276866, 0x1D8FC00) };  // VR: checked
+				return func(this, a_shape, a_startIndex, a_numLines);
 			}
 
 			// Enters rendererLock, which the thread that draws holds while it does.
