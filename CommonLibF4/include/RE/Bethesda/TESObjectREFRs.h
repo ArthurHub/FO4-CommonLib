@@ -988,10 +988,11 @@ namespace RE
 		F4_HEAP_REDEFINE_NEW(TESObjectREFR);
 
 		// add
-		virtual void                   Predestroy();                                                                                                                                                                                                                    // 4A
-		virtual void                   PreModelLoaderQueueing() { return; }                                                                                                                                                                                             // 4B
-		virtual BGSLocation*           GetEditorLocation() const;                                                                                                                                                                                                       // 4C
+		virtual void Predestroy();                         // 4A
+		virtual void PreModelLoaderQueueing() { return; }  // 4B
+		// MSVC lays overloads out in the reverse of their order here, which is the game's
 		virtual bool                   GetEditorLocation(NiPoint3& a_originalLocation, NiPoint3& a_originalAngle, TESForm*& a_locationFormOut, TESForm* a_locationForm);                                                                                                // 4D
+		virtual BGSLocation*           GetEditorLocation() const;                                                                                                                                                                                                       // 4C
 		virtual bool                   IsTalking() const;                                                                                                                                                                                                               // 4E
 		virtual void                   ForceEditorLocation(BGSLocation* a_location);                                                                                                                                                                                    // 4F
 		virtual void                   Update3DPosition(bool a_warp);                                                                                                                                                                                                   // 50
