@@ -372,9 +372,8 @@ namespace RE
 
 		// members
 		std::uint32_t unk98;  // 98
-		std::uint64_t unkA0;  // A0
 	};
-	static_assert(sizeof(CommandEffect) == 0xA8);
+	static_assert(sizeof(CommandEffect) == 0xA0);
 
 	class __declspec(novtable) ReanimateEffect :
 		public CommandEffect  // 00
@@ -382,6 +381,10 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ReanimateEffect };
 		static constexpr auto VTABLE{ VTABLE::ReanimateEffect };
+
+		// members
+		std::uint8_t unkA0;  // A0 (the constructor sets 1)
+		std::uint8_t unkA1;  // A1 (the constructor's bool argument)
 	};
 	static_assert(sizeof(ReanimateEffect) == 0xA8);
 
