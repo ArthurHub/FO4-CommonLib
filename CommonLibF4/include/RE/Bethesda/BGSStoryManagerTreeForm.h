@@ -793,7 +793,7 @@ namespace RE
 	};
 	static_assert(sizeof(BGSStoryManagerEventNode) == 0x68);
 
-	// The story manager's quest starter. Only its functions are known, so it is reached through GetSingleton, never made.
+	// The story manager's quest starter (0x108 bytes; its fields aren't mapped). Reached through GetSingleton, never made.
 	class BGSStoryTeller
 	{
 	public:
@@ -831,7 +831,11 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(174864, 2207986) };  // VR: tested
 			return func(this, a_quest);
 		}
+
+		// members
+		alignas(8) std::byte unk000[0x108];  // 000 (its vtable pointer at 000)
 	};
+	static_assert(sizeof(BGSStoryTeller) == 0x108);
 
 	/**
 	 * A BGSStoryManagerTreeVisitor of the engine's. Its fields are not mapped.

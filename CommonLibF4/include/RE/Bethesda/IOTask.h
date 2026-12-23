@@ -74,8 +74,8 @@ namespace RE
 	static_assert(sizeof(QueuedFile) == 0x60);
 
 	/**
-	 * The game's IO manager: the queues of IOTasks its background threads run. Its layout (0x1480 bytes on 1.10.163)
-	 * isn't mapped.
+	 * The game's IO manager: the queues of IOTasks its background threads run. Its layout isn't mapped: 0x1480 bytes
+	 * on 1.10.163 (the flat size here), 0x1500 on 1.10.984 and later, 0x1300 on VR, as the game allocates it.
 	 */
 	class IOManager
 	{
@@ -106,7 +106,19 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(962150, 2275047) };  // VR: tested
 			return func(this);
 		}
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		alignas(8) std::byte unk0000[0x1300];  // 0000 (its vtable pointer at 0000)
+#else
+		alignas(8) std::byte unk0000[0x1480];  // 0000 (1.10.x's 1.10.163 size; 0x1500 on 1.10.984 and later)
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(IOManager) == 0x1300);
+#else
+	static_assert(sizeof(IOManager) == 0x1480);
+#endif
 
 	/**
 	 * A IOTask of the engine's. Its fields are not mapped.
