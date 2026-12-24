@@ -62,7 +62,7 @@ namespace RE
 		void ClearAllOverlapData()
 		{
 			using func_t = decltype(&BGSLargeRefData::ClearAllOverlapData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(798592, 2199503) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(798592, 2199503) };  // VR: tested
 			return func(this);
 		}
 
@@ -598,12 +598,13 @@ namespace RE
 		}
 
 		/**
-		 * Resets the data the world may share with its parent (its map data and offsets) to the defaults.
+		 * Resets the data the world may share with its parent: no climate or water forms, water heights 0, land height
+		 * -2048, an empty texture name and zero worldMapData. worldMapOffsetData stays.
 		 */
 		void ClearSharableData()
 		{
 			using func_t = decltype(&TESWorldSpace::ClearSharableData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(882907, 2202881) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(882907, 2202881) };  // VR: tested
 			return func(this);
 		}
 
@@ -644,17 +645,18 @@ namespace RE
 		void ClearPersistentRefData()
 		{
 			using func_t = decltype(&TESWorldSpace::ClearPersistentRefData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(857072, 2202907) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(857072, 2202907) };  // VR: tested
 			return func(this);
 		}
 
 		/**
-		 * Moves the fixed persistent references recorded for a_cell's place into a_cell (AddPersistentRef).
+		 * Adds to a_cell (TESObjectCELL::AddReference) the fixed persistent references recorded for its place that aren't
+		 * in it, except full-LOD ones and those whose parent cell has form flag 0x2000.
 		 */
 		void AssignPersistentRefsToCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESWorldSpace::AssignPersistentRefsToCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(190856, 2202915) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(190856, 2202915) };  // VR: tested
 			return func(this, a_cell);
 		}
 
@@ -689,13 +691,14 @@ namespace RE
 		}
 
 		/**
-		 * Makes a multibound for a reference with a multibound extent, in the world's multibound maps, and lists the
-		 * reference for each cell it overlaps.
+		 * Lists a multibound or room marker (base form 0x15 or 0x1F) in overlappedMultiboundMap for each cell its
+		 * primitive's box reaches, its own cell left out; one without a primitive counts as a 100-unit cube. Other
+		 * references add nothing.
 		 */
 		void AddMultiBoundRef(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESWorldSpace::AddMultiBoundRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(292696, 2202896) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(292696, 2202896) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -715,7 +718,7 @@ namespace RE
 		void ClearMultiBoundRefs()
 		{
 			using func_t = decltype(&TESWorldSpace::ClearMultiBoundRefs);
-			static REL::Relocation<func_t> func{ REL::RelocationID(237958, 2202897) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(237958, 2202897) };  // VR: tested
 			return func(this);
 		}
 
@@ -725,7 +728,7 @@ namespace RE
 		void UpdateLargeRefData()
 		{
 			using func_t = decltype(&TESWorldSpace::UpdateLargeRefData);
-			static REL::Relocation<func_t> func{ REL::VariantID(306585, 2202894, 0x47D460) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(306585, 2202894, 0x47D460) };  // VR: tested
 			return func(this);
 		}
 
@@ -745,17 +748,17 @@ namespace RE
 		void ReleaseLowResMaxHeightData()
 		{
 			using func_t = decltype(&TESWorldSpace::ReleaseLowResMaxHeightData);
-			static REL::Relocation<func_t> func{ REL::VariantID(1484325, 2202930, 0x4803E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1484325, 2202930, 0x4803E0) };  // VR: tested
 			return func(this);
 		}
 
 		/**
-		 * Sets the location of the cell with a cellMap key (locationMap); a null a_location only looks the key up.
+		 * Sets the location of the cell with a cellMap key (locationMap); a null a_location takes the key's entry out.
 		 */
 		void SetLocationForCellKey(std::uint32_t a_cellKey, BGSLocation* a_location)
 		{
 			using func_t = decltype(&TESWorldSpace::SetLocationForCellKey);
-			static REL::Relocation<func_t> func{ REL::RelocationID(692337, 2202921) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(692337, 2202921) };  // VR: tested
 			return func(this, a_cellKey, a_location);
 		}
 

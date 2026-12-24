@@ -251,7 +251,7 @@ namespace RE
 		bool ClearOldestBufferedCell()
 		{
 			using func_t = decltype(&TES::ClearOldestBufferedCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(13727, 2192031) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(13727, 2192031) };  // VR: tested
 			return func(this);
 		}
 
@@ -261,7 +261,7 @@ namespace RE
 		void DetachGridCells()
 		{
 			using func_t = decltype(&TES::DetachGridCells);
-			static REL::Relocation<func_t> func{ REL::VariantID(98738, 2192160, 0x100110) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(98738, 2192160, 0x100110) };  // VR: tested
 			return func(this);
 		}
 

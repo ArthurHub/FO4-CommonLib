@@ -211,6 +211,17 @@ namespace RE
 		}
 
 		/**
+		 * Writes x, y, z, the cell's type and the cell's own Write (type 0 without a cell), the navmesh's ID (0 without),
+		 * the triangle, flags and clientData: what Read reads back.
+		 */
+		void Write(BSPathingStreamWrite& a_dst) const
+		{
+			using func_t = decltype(&BSPathingLocation::Write);
+			static REL::Relocation<func_t> func{ REL::RelocationID(584649, 2300672) };  // VR: checked
+			return func(this, a_dst);
+		}
+
+		/**
 		 * ResolveNavMeshInfo through BSPathing's default filter, then puts location.z on the triangle's plane (not on a
 		 * water triangle). False without a loaded navmesh and a triangle, or when the plane has no height there.
 		 */

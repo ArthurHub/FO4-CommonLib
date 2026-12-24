@@ -33,7 +33,7 @@ namespace RE
 		void Init()
 		{
 			using func_t = decltype(&GridArray::Init);
-			static REL::Relocation<func_t> func{ REL::RelocationID(960320, 2194558) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(960320, 2194558) };  // VR: tested
 			return func(this);
 		}
 
@@ -218,7 +218,7 @@ namespace RE
 		void UpdateDistantLandBlending()
 		{
 			using func_t = decltype(&GridCellArray::UpdateDistantLandBlending);
-			static REL::Relocation<func_t> func{ REL::VariantID(24329, 2194579, 0x1DD0D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(24329, 2194579, 0x1DD0D0) };  // VR: tested
 			return func(this);
 		}
 

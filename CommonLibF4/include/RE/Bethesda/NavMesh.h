@@ -349,7 +349,7 @@ namespace RE
 		void Read(BSPathingStreamRead& a_src)
 		{
 			using func_t = decltype(&BSNavmeshGrid::Read);
-			static REL::Relocation<func_t> func{ REL::RelocationID(456726, 2302219) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(456726, 2302219) };  // VR: tested
 			return func(this, a_src);
 		}
 
@@ -599,22 +599,23 @@ namespace RE
 			return func(this, a_triangle, a_edge, a_unk);
 		}
 
-		// Empties precuts, freeing each precut's triangle array.
+		// Empties precuts (activePrecuts stays). 1.10.984 and later also free each precut's triangle array; 1.10.163 and VR
+		// leave the arrays allocated.
 		void ClearPrecuts()
 		{
 			using func_t = decltype(&BSNavmesh::ClearPrecuts);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1582257, 2301093) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1582257, 2301093) };  // VR: tested
 			return func(this);
 		}
 
 		/**
-		 * Gives a_target a_source's settings: its flags but bit 11 are cleared, then a_source's flags, traversal and
-		 * height are copied over.
+		 * Gives a_target a_source's settings: a_target's flags keep only bit 11 and take a_source's bits 13-15; height and
+		 * traversalFlags are copied, and a_target joins every precut a_source is in.
 		 */
 		void CloneTriangleSettings(std::uint16_t a_source, std::uint16_t a_target)
 		{
 			using func_t = decltype(&BSNavmesh::CloneTriangleSettings);
-			static REL::Relocation<func_t> func{ REL::RelocationID(780845, 2301028) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(780845, 2301028) };  // VR: tested
 			return func(this, a_source, a_target);
 		}
 
@@ -1025,13 +1026,13 @@ namespace RE
 		}
 
 		/**
-		 * Makes a_triangle's edge a_edge a portal to a_otherTriangle's edge a_otherEdge in a_other (an extraEdgeInfo
-		 * entry the edge points at).
+		 * Makes a_triangle's edge a_edge a portal to a_otherTriangle's edge a_otherEdge in a_other, and that edge one back:
+		 * an extraEdgeInfo entry on each side the edge points at. Does nothing when a_other is null or this navmesh.
 		 */
 		void CreatePortal(std::uint16_t a_triangle, std::uint32_t a_edge, BSNavmesh* a_other, std::uint16_t a_otherTriangle, std::uint32_t a_otherEdge)
 		{
 			using func_t = decltype(&BSNavmesh::CreatePortal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(162956, 2300982) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(162956, 2300982) };  // VR: tested
 			return func(this, a_triangle, a_edge, a_other, a_otherTriangle, a_otherEdge);
 		}
 
@@ -1066,12 +1067,13 @@ namespace RE
 		}
 
 		/**
-		 * Restores the links between neighbouring triangles that disabledLinks holds, and empties it.
+		 * Opens each edge of a triangle that leads to a disabled one (triangleFlags 0x20), except portal edges and the
+		 * disabled triangles' own edges. disabledLinks isn't used.
 		 */
 		void ClearDisabledTriangleLinks()
 		{
 			using func_t = decltype(&BSNavmesh::ClearDisabledTriangleLinks);
-			static REL::Relocation<func_t> func{ REL::RelocationID(222665, 2300990) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(222665, 2300990) };  // VR: tested
 			return func(this);
 		}
 
@@ -1081,7 +1083,7 @@ namespace RE
 		void LinkAdjacentTriangleEdges()
 		{
 			using func_t = decltype(&BSNavmesh::LinkAdjacentTriangleEdges);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1179501, 2300991) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1179501, 2300991) };  // VR: tested
 			return func(this);
 		}
 
@@ -1162,7 +1164,7 @@ namespace RE
 		bool AddObstacle(NiPointer<BSNavmeshObstacleData>& a_obstacle)
 		{
 			using func_t = decltype(&BSNavmesh::AddObstacle);
-			static REL::Relocation<func_t> func{ REL::VariantID(1213820, 2301066, 0x253F470) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1213820, 2301066, 0x253F470) };  // VR: tested
 			return func(this, a_obstacle);
 		}
 
@@ -1172,7 +1174,7 @@ namespace RE
 		bool RemoveObstacle(std::uint32_t a_index, bool a_flag)
 		{
 			using func_t = decltype(&BSNavmesh::RemoveObstacle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(494868, 2301068) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(494868, 2301068) };  // VR: tested
 			return func(this, a_index, a_flag);
 		}
 
@@ -1182,7 +1184,7 @@ namespace RE
 		void ClearAllObstacles(bool a_flag)
 		{
 			using func_t = decltype(&BSNavmesh::ClearAllObstacles);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1424299, 2301069) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1424299, 2301069) };  // VR: tested
 			return func(this, a_flag);
 		}
 
@@ -1192,27 +1194,28 @@ namespace RE
 		void AddObstacleUndoData(BSNavmeshObstacleUndoData* a_undoData)
 		{
 			using func_t = decltype(&BSNavmesh::AddObstacleUndoData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1048479, 2301073) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1048479, 2301073) };  // VR: tested
 			return func(this, a_undoData);
 		}
 
 		/**
-		 * Adds a_door to closedDoors on each triangle the door's obstacle overlaps.
+		 * Adds a_door to closedDoors on each triangle a_obstacle overlaps (once per triangle) and sets bit 3 of those
+		 * triangles' traversalFlags. a_obstacle is read at once: it must not be null.
 		 */
 		bool AddClosedDoor(const BSTSmartPointer<BSPathingDoor>& a_door, const NiPointer<BSNavmeshObstacleData>& a_obstacle)
 		{
 			using func_t = decltype(&BSNavmesh::AddClosedDoor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1007085, 2301078, 0x2540550) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1007085, 2301078, 0x2540550) };  // VR: tested
 			return func(this, a_door, a_obstacle);
 		}
 
 		/**
-		 * Empties closedDoors, releasing its doors.
+		 * Empties closedDoors, releasing its doors, and clears bit 3 of every triangle's traversalFlags.
 		 */
 		void ClearAllClosedDoors()
 		{
 			using func_t = decltype(&BSNavmesh::ClearAllClosedDoors);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1065184, 2301070) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1065184, 2301070) };  // VR: tested
 			return func(this);
 		}
 
@@ -1222,7 +1225,7 @@ namespace RE
 		void Read(BSPathingStreamRead& a_src)
 		{
 			using func_t = decltype(&BSNavmesh::Read);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1011272, 2301021) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1011272, 2301021) };  // VR: tested
 			return func(this, a_src);
 		}
 
