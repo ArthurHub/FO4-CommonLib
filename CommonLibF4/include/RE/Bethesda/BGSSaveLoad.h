@@ -449,9 +449,10 @@ namespace RE
 		}
 
 		/**
-		 * Moves each XBoxSaves\*.fos (relative to the process's current folder, the game's) into the saves folder (My
-		 * Games plus sLocalSavePath), overwriting a save of the same name there: a copy, then the old file is deleted.
-		 * BuildSaveGameList runs it before it lists the saves; calling it touches the user's save files.
+		 * Converts each XBoxSaves\*.fos (relative to the process's current folder, the game's) into the saves folder (My
+		 * Games plus sLocalSavePath), overwriting a save of the same name: it skips a 0xD000-byte header and copies chunks
+		 * of 0xA9000 then 0xAA000 bytes, skipping the 0x4000 / 0x2000 gap after each; a file of any other layout never
+		 * ends its loop (the game hangs). BuildSaveGameList runs it first; calling it touches the user's save files.
 		 */
 		void ConvertSaveGames()
 		{

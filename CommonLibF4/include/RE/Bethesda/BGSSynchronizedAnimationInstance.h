@@ -17,7 +17,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSSynchronizedAnimationInstance };
 
 		/**
-		 * Whether a_ref is one of the characters of this synchronized animation (the handle is passed by address).
+		 * Whether a_ref is one of the characters of this synchronized animation (the handle is passed by address). With
+		 * a_arg2, a character found is also flagged to leave the animation and reverted.
 		 */
 		[[nodiscard]] bool ContainsCharacterRefr(const ObjectRefHandle& a_ref, bool a_arg2)
 		{

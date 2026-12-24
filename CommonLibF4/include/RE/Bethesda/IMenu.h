@@ -998,6 +998,7 @@ namespace RE
 
 		/**
 		 * Moves the object up or down so the edge a_alignment names of its bounds in "parent" space is at a_position.
+		 * The object must have that member: the engine's GetBounds reads it unchecked, and the game crashes without it.
 		 */
 		void AlignVertical(VERTICAL_ALIGNMENT a_alignment, float a_position)
 		{
@@ -1008,7 +1009,8 @@ namespace RE
 
 		/**
 		 * Moves the object sideways so the edge a_alignment names of its bounds in "_parent" space is at a_position
-		 * (the engine asks for the ActionScript 2 name here, "parent" in AlignVertical).
+		 * (the engine asks for the ActionScript 2 name here, "parent" in AlignVertical). The object must have that
+		 * member: the engine's GetBounds reads it unchecked, and the game crashes without it (VR's PauseMenu panel).
 		 */
 		void AlignHorizontal(HORIZONTAL_ALIGNMENT a_alignment, float a_position)
 		{

@@ -1045,7 +1045,8 @@ namespace RE
 			return func(a_form, a_data);
 		}
 
-		// The slot an item takes for the bit a_index of BGSInventoryItem::Stack::Flag::kSlotMask.
+		// The a_index-th base slot (one with no parents) under the item's equip slot, depth first: the slot bit a_index
+		// of BGSInventoryItem::Stack::Flag::kSlotMask stands for.
 		[[nodiscard]] static BGSEquipSlot* GetEquipSlot(const BGSObjectInstance& a_item, std::uint32_t a_index)
 		{
 			using func_t = BGSEquipSlot* (*)(const BGSObjectInstance&, std::uint32_t);

@@ -868,7 +868,8 @@ namespace RE
 
 		/**
 		 * Attaches a skinned model (a_objectRoot) under a_parent for a_bipedObject's slot, binding its skin to this
-		 * biped's skeleton (the first-person one when a_firstPerson), as F4SE's skin attach does.
+		 * biped's skeleton (the first-person one when a_firstPerson), as F4SE's skin attach does. a_parent may be null:
+		 * the engine passes null when it attaches a fade node root's children.
 		 */
 		NiNode* AttachSkinnedObject(NiNode* a_objectRoot, NiNode* a_parent, BIPED_OBJECT a_bipedObject, bool a_firstPerson)
 		{
