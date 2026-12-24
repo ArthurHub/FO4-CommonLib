@@ -163,4 +163,27 @@ namespace RE
 		std::uint8_t unk98[0x68];  // 98
 	};
 	static_assert(sizeof(IOManagerThread) == 0x100);
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * VR only: the thread that submits the renderer's work (0xB0, made once at VR 0x28BBA10, kept in the global at
+	 * VR 0x689B418). Its members are the VS2012 std::mutex, queue and condition variables it waits on; not mapped.
+	 */
+	class __declspec(novtable) RenderSubmissionThread :
+		public BSThread  // 00
+	{
+	public:
+		// members
+		void*         unk50;        // 50 - a _Mtx_t (_Mtx_init)
+		std::byte     unk58[0x28];  // 58
+		void*         unk80;        // 80 - a _Cnd_t (_Cnd_init)
+		void*         unk88;        // 88 - a _Cnd_t
+		std::uint64_t unk90;        // 90
+		std::uint64_t unk98;        // 98
+		bool          unkA0;        // A0
+		std::byte     unkA1[0xB];   // A1
+		std::uint32_t unkAC;        // AC - the others spin on it (lock cmpxchg)
+	};
+	static_assert(sizeof(RenderSubmissionThread) == 0xB0);
+#endif
 }

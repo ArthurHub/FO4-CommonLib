@@ -323,6 +323,18 @@ namespace RE
 		std::byte                                         unk650[0x18];   // 650 - a BSTValueEventSink<SecondaryHUDRolloverIsCrime>
 	};
 	static_assert(sizeof(HUDSecondaryWandRollover) == 0x668);
+
+	// VR only: the activation prompt of the seated mode.
+	class __declspec(novtable) HUDSeatedRollover :
+		public HUDRollover  // 000
+	{
+	public:
+		// members
+		BSTValueEventSink<HUDRolloverStateEvent> rolloverState;  // 608 - what to show: UpdateDisplayObject takes it under dataLock
+		std::byte                                unk650[0x18];   // 650 - a BSTValueEventSink<HUDRolloverIsCrime>
+	};
+	static_assert(offsetof(HUDSeatedRollover, rolloverState) == 0x608);
+	static_assert(sizeof(HUDSeatedRollover) == 0x668);
 #endif
 
 	/**
@@ -661,6 +673,23 @@ namespace RE
 	};
 	static_assert(sizeof(HUDActiveEffectsDisplay) == 0x218);
 
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * VR only: the HUD's critical-hit meter (its two clips) and the perk Vault Boy it plays.
+	 */
+	class __declspec(novtable) HUDApplyCritical :
+		public HUDComponentBase  // 000
+	{
+	public:
+		// members
+		BSGFxShaderFXTarget                               applyCriticalInstance;  // 0F8 - ApplyCriticalInstance
+		BSGFxShaderFXTarget                               fourLeafInstance;       // 1A8 - FourLeafInstance
+		BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent> perkVaultBoy;           // 258 - UpdateDisplayObject reads it
+	};
+	static_assert(offsetof(HUDApplyCritical, perkVaultBoy) == 0x258);
+	static_assert(sizeof(HUDApplyCritical) == 0x290);
+#endif
+
 	/**
 	 * A HUDComponentBase of the engine's. Its fields are not mapped.
 	 */
@@ -802,6 +831,39 @@ namespace RE
 		std::uint8_t unk100[0x58];  // 100
 	};
 	static_assert(sizeof(HUDPowerArmorLowBatterWarningText) == 0x158);
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * VR only: the power armor's HUD panels (health, rads, fusion cores, AP, the doll, the spotlight), shown with its
+	 * own copies of the ammo, rads and Pip-Boy light values.
+	 */
+	class __declspec(novtable) HUDPowerArmorOverlay :
+		public HUDComponentBase  // 000
+	{
+	public:
+		// members
+		BSGFxShaderFXTarget                            healthPanel;           // 0F8 - panel_HEALTH_mc
+		BSGFxShaderFXTarget                            radsPanel;             // 1A8 - panel_RADS_mc
+		BSGFxShaderFXTarget                            coresPanel;            // 258 - panel_CORES_mc
+		BSGFxShaderFXTarget                            apPanel;               // 308 - panel_AP_mc
+		BSGFxShaderFXTarget                            dollPanel;             // 3B8 - panel_DOLL_mc
+		BSGFxShaderFXTarget                            spotPanel;             // 468 - panel_SPOT_mc
+		BSGFxShaderFXTarget                            compassBackground;     // 518 - compassBackground_mc
+		char                                           countText[8];          // 5C8 - _itoa's buffer for the counts' text
+		BSGFxDisplayObject                             ammoCount;             // 5D0 - panel_AP_mc.ammoCount_tf
+		BSGFxDisplayObject                             clipCount;             // 620 - panel_AP_mc.clipCount_tf
+		BSGFxDisplayObject                             coreCount;             // 670 - panel_CORES_mc.coreCount_tf
+		BSGFxDisplayObject                             spotText;              // 6C0 - panel_SPOT_mc.spot_tf
+		float                                          unk710;                // 710 - 0.25 from the constructor
+		BSTValueEventSink<PlayerAmmoCountEvent>        ammoCounts;            // 718
+		BSTValueEventSink<CurrentRadsDisplayMagnitude> radsDisplayMagnitude;  // 738
+		BSTValueEventSink<CurrentRadiationSourceCount> radiationSourceCount;  // 758
+		BSTValueEventSink<PipboyLightEvent>            pipboyLight;           // 778
+	};
+	static_assert(offsetof(HUDPowerArmorOverlay, unk710) == 0x710);
+	static_assert(offsetof(HUDPowerArmorOverlay, pipboyLight) == 0x778);
+	static_assert(sizeof(HUDPowerArmorOverlay) == 0x790);
+#endif
 
 	/**
 	 * A HUDComponentBase of the engine's. Its fields are not mapped.

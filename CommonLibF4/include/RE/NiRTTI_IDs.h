@@ -151,10 +151,10 @@ namespace RE
 		inline constexpr REL::RelocationID BSWaterShaderProperty{ 454105, 2712798 };
 		inline constexpr REL::VariantID    BSWindModifier{ 1163350, 2704217, 0x60F0900 };
 		inline constexpr REL::VariantID    BSXFlags{ 1560953, 2704203, 0x6057200 };
-		inline constexpr REL::RelocationID DebrisInstanceDataOwner{ 194951, 2713363 };
-		inline constexpr REL::RelocationID DebrisInstanceGroup{ 580676, 2712814 };
-		inline constexpr REL::RelocationID DebrisInstanceNode{ 141724, 2712813 };
-		inline constexpr REL::RelocationID DebrisNode{ 653517, 2690323, 653517, 4797612 };
+		inline constexpr REL::RelocationID DebrisInstanceDataOwner{ 194951, 2713363, 0, 2713363 };
+		inline constexpr REL::RelocationID DebrisInstanceGroup{ 580676, 2712814, 0, 2712814 };
+		inline constexpr REL::RelocationID DebrisInstanceNode{ 141724, 2712813, 0, 2712813 };
+		inline constexpr REL::RelocationID DebrisNode{ 653517, 2690323, 0, 4797612 };
 		inline constexpr REL::RelocationID DebugTextExtraData{ 316995, 2707394 };
 		inline constexpr REL::RelocationID ModelReferenceEffect{ 1057724, 2697494, 1057724, 4804869 };
 		inline constexpr REL::RelocationID NiAVObject{ 317000, 2703485 };

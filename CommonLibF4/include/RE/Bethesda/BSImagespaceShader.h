@@ -671,6 +671,19 @@ namespace RE
 	/**
 	 * A BSImagespaceShader of the engine's. It adds no fields to BSImagespaceShader.
 	 */
+	class __declspec(novtable) BSImagespaceShaderCopyShadowMapToArray :
+		public BSImagespaceShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSImagespaceShaderCopyShadowMapToArray };
+		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderCopyShadowMapToArray };
+	};
+	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSImagespaceShader is larger there
+	static_assert(sizeof(BSImagespaceShaderCopyShadowMapToArray) == 0x240);
+
+	/**
+	 * A BSImagespaceShader of the engine's. It adds no fields to BSImagespaceShader.
+	 */
 	class __declspec(novtable) BSImagespaceShaderCopyStencil :
 		public BSImagespaceShader  // 00
 	{
@@ -826,6 +839,18 @@ namespace RE
 	};
 	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderFullScreenColor) == 0x240);
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * VR only: the shader of ImageSpaceEffectFullScreenVR. It adds no fields to BSImagespaceShader.
+	 */
+	class __declspec(novtable) BSImagespaceShaderFullScreenVR :
+		public BSImagespaceShader  // 00
+	{
+	public:
+	};
+	static_assert(sizeof(BSImagespaceShaderFullScreenVR) == 0x240);
+#endif
 
 	/**
 	 * A BSImagespaceShader of the engine's. It adds no fields to BSImagespaceShader.
@@ -1223,6 +1248,18 @@ namespace RE
 	// 0x260 on 1.10.163, 0x2D8 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderHUDGlassMarkers) == 0x260);
 
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * VR only: a HUD glass shader. It adds no fields to BSImagespaceShader.
+	 */
+	class __declspec(novtable) BSImagespaceShaderHUDGlassMaskRects :
+		public BSImagespaceShader  // 00
+	{
+	public:
+	};
+	static_assert(sizeof(BSImagespaceShaderHUDGlassMaskRects) == 0x240);
+#endif
+
 	/**
 	 * A BSImagespaceShader of the engine's. Its fields are not mapped.
 	 */
@@ -1290,6 +1327,19 @@ namespace RE
 	};
 	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderMap) == 0x240);
+
+	/**
+	 * A BSImagespaceShader of the engine's. It adds no fields to BSImagespaceShader.
+	 */
+	class __declspec(novtable) BSImagespaceShaderModMenuEffect :
+		public BSImagespaceShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSImagespaceShaderModMenuEffect };
+		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderModMenuEffect };
+	};
+	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSImagespaceShader is larger there
+	static_assert(sizeof(BSImagespaceShaderModMenuEffect) == 0x240);
 
 	/**
 	 * A BSImagespaceShader of the engine's. It adds no fields to BSImagespaceShader.
@@ -1485,6 +1535,48 @@ namespace RE
 	};
 	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderRadialBlurMedium) == 0x240);
+
+	/**
+	 * A BSImagespaceShader of the engine's. It adds no fields to BSImagespaceShader. Fallout 4 VR has no such class:
+	 * its RTTI and VTABLE entries are 0 there.
+	 */
+	class __declspec(novtable) BSImagespaceShaderRainSplash :
+		public BSImagespaceShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSImagespaceShaderRainSplash };
+		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderRainSplash };
+	};
+	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSImagespaceShader is larger there
+	static_assert(sizeof(BSImagespaceShaderRainSplash) == 0x240);
+
+	/**
+	 * A BSImagespaceShader of the engine's. It adds no fields to BSImagespaceShader. Fallout 4 VR has no such class:
+	 * its RTTI and VTABLE entries are 0 there.
+	 */
+	class __declspec(novtable) BSImagespaceShaderRainSplashDraw :
+		public BSImagespaceShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSImagespaceShaderRainSplashDraw };
+		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderRainSplashDraw };
+	};
+	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSImagespaceShader is larger there
+	static_assert(sizeof(BSImagespaceShaderRainSplashDraw) == 0x240);
+
+	/**
+	 * A BSImagespaceShader of the engine's. It adds no fields to BSImagespaceShader. Fallout 4 VR has no such class:
+	 * its RTTI and VTABLE entries are 0 there.
+	 */
+	class __declspec(novtable) BSImagespaceShaderRainSplashUpdate :
+		public BSImagespaceShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSImagespaceShaderRainSplashUpdate };
+		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderRainSplashUpdate };
+	};
+	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSImagespaceShader is larger there
+	static_assert(sizeof(BSImagespaceShaderRainSplashUpdate) == 0x240);
 
 	/**
 	 * A BSImagespaceShader of the engine's. It adds no fields to BSImagespaceShader.
@@ -1719,6 +1811,19 @@ namespace RE
 	};
 	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderSSLRRaytracing) == 0x240);
+
+	/**
+	 * A BSImagespaceShader of the engine's. It adds no fields to BSImagespaceShader.
+	 */
+	class __declspec(novtable) BSImagespaceShaderSunbeams :
+		public BSImagespaceShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSImagespaceShaderSunbeams };
+		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderSunbeams };
+	};
+	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSImagespaceShader is larger there
+	static_assert(sizeof(BSImagespaceShaderSunbeams) == 0x240);
 
 	/**
 	 * A BSImagespaceShader of the engine's. It adds no fields to BSImagespaceShader.

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/NetImmerse/NiRefObject.h"
 
 namespace RE
@@ -1443,4 +1444,20 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatThreatProjectile };
 	};
 	static_assert(sizeof(CombatThreatProjectile) == 0x70);
+
+	/**
+	 * Keeps an actor's actions disabled while it lives: the constructor (1.10.163 844089) takes the actor's handle and
+	 * sets bits 0x300000 of its flags at 0x43C, the destructor (312018) clears them. 0x18 on every runtime (allocation).
+	 */
+	class __declspec(novtable) CombatDisableActionController :
+		public CombatObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatDisableActionController };
+		static constexpr auto VTABLE{ VTABLE::CombatDisableActionController };
+
+		// members
+		ActorHandle actor;  // 10
+	};
+	static_assert(sizeof(CombatDisableActionController) == 0x18);
 }

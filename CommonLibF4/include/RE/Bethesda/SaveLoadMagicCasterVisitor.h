@@ -17,4 +17,36 @@ namespace RE
 		virtual void Unk_01();                  // 01
 	};
 	static_assert(sizeof(SaveLoadMagicCasterVisitor) == 0x8);
+
+	/**
+	 * A SaveLoadMagicCasterVisitor of the engine's, 0x20 with the same offsets and size on all four runtimes. Its fields are not
+	 * mapped.
+	 */
+	class __declspec(novtable) LoadGameMagicCasterVisitor :
+		public SaveLoadMagicCasterVisitor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LoadGameMagicCasterVisitor };
+		static constexpr auto VTABLE{ VTABLE::LoadGameMagicCasterVisitor };
+
+		// members
+		std::uint8_t unk08[0x18];  // 08
+	};
+	static_assert(sizeof(LoadGameMagicCasterVisitor) == 0x20);
+
+	/**
+	 * A SaveLoadMagicCasterVisitor of the engine's, 0x28 with the same offsets and size on all four runtimes. Its fields are not
+	 * mapped.
+	 */
+	class __declspec(novtable) SaveGameMagicCasterVisitor :
+		public SaveLoadMagicCasterVisitor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SaveGameMagicCasterVisitor };
+		static constexpr auto VTABLE{ VTABLE::SaveGameMagicCasterVisitor };
+
+		// members
+		std::uint8_t unk08[0x20];  // 08
+	};
+	static_assert(sizeof(SaveGameMagicCasterVisitor) == 0x28);
 }

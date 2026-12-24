@@ -235,6 +235,7 @@ set(SOURCES
 	include/RE/Bethesda/BSStringPool.h
 	include/RE/Bethesda/BSStringT.h
 	include/RE/Bethesda/BSSystemFile.h
+	include/RE/Bethesda/BSSystemFileStorage.h
 	include/RE/Bethesda/BSSystemFileStreamer.h
 	include/RE/Bethesda/BSSystemUtility.h
 	include/RE/Bethesda/BSTArray.h
@@ -299,6 +300,7 @@ set(SOURCES
 	include/RE/Bethesda/FormFactory.h
 	include/RE/Bethesda/FormUtil.h
 	include/RE/Bethesda/FunctionArgs.h
+	include/RE/Bethesda/FutBinaryFileC.h
 	include/RE/Bethesda/GamePlayFormulas.h
 	include/RE/Bethesda/GameScript.h
 	include/RE/Bethesda/GraphInspectionFunctor.h
@@ -355,6 +357,7 @@ set(SOURCES
 	include/RE/Bethesda/ISelectIdleFilter.h
 	include/RE/Bethesda/ISmoothingRayValidator.h
 	include/RE/Bethesda/IStateMachineCallbackSingleton.h
+	include/RE/Bethesda/IStaticAvoidNodeManager.h
 	include/RE/Bethesda/IStringForwarder.h
 	include/RE/Bethesda/ISynchronizedAnimationSingleton.h
 	include/RE/Bethesda/ITempEffectFactory.h
@@ -375,6 +378,7 @@ set(SOURCES
 	include/RE/Bethesda/LOSEventData.h
 	include/RE/Bethesda/LipSynchAnim.h
 	include/RE/Bethesda/LoadedAreaBound.h
+	include/RE/Bethesda/LocalMapCamera.h
 	include/RE/Bethesda/MagicCaster.h
 	include/RE/Bethesda/MagicItemTraversalFunctor.h
 	include/RE/Bethesda/MagicItems.h
@@ -400,6 +404,7 @@ set(SOURCES
 	include/RE/Bethesda/MovementMessageActivateDoor.h
 	include/RE/Bethesda/MovementMessageJump.h
 	include/RE/Bethesda/MoviePlayer.h
+	include/RE/Bethesda/NVFlexDebris.h
 	include/RE/Bethesda/NavMesh.h
 	include/RE/Bethesda/NavMeshInfoMap.h
 	include/RE/Bethesda/NonActorMagicTarget.h

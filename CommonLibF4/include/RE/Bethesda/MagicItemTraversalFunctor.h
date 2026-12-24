@@ -39,4 +39,134 @@ namespace RE
 		std::uint32_t unk14;  // 14
 	};
 	static_assert(sizeof(MagicItemFindFunctor) == 0x18);
+
+	/**
+	 * A MagicItemTraversalFunctor of the engine's, 0x50 with the same offsets and size on all four runtimes. Its fields are not
+	 * mapped.
+	 */
+	class __declspec(novtable) CombatMagicItemData :
+		public MagicItemTraversalFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicItemData };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicItemData };
+
+		// members
+		std::uint8_t unk08[0x48];  // 08
+	};
+	static_assert(sizeof(CombatMagicItemData) == 0x50);
+
+	/**
+	 * A MagicItemTraversalFunctor of the engine's, 0x28 with the same offsets and size on all four runtimes. Its fields are not
+	 * mapped.
+	 */
+	class __declspec(novtable) CombatMagicItemSkillChecker :
+		public MagicItemTraversalFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatMagicItemSkillChecker };
+		static constexpr auto VTABLE{ VTABLE::CombatMagicItemSkillChecker };
+
+		// members
+		std::uint8_t unk08[0x20];  // 08
+	};
+	static_assert(sizeof(CombatMagicItemSkillChecker) == 0x28);
+
+	/**
+	 * A MagicItemTraversalFunctor of the engine's, 0x28 with the same offsets and size on all four runtimes. Its fields are not
+	 * mapped.
+	 */
+	class __declspec(novtable) GetCostliestEffectFunctor :
+		public MagicItemTraversalFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::GetCostliestEffectFunctor };
+		static constexpr auto VTABLE{ VTABLE::GetCostliestEffectFunctor };
+
+		// members
+		std::uint8_t unk08[0x20];  // 08
+	};
+	static_assert(sizeof(GetCostliestEffectFunctor) == 0x28);
+
+	/**
+	 * A MagicItemTraversalFunctor of the engine's, 0x30 with the same offsets and size on all four runtimes. Its fields are not
+	 * mapped.
+	 */
+	class __declspec(novtable) GetMagicItemDescriptionFunctor :
+		public MagicItemTraversalFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::GetMagicItemDescriptionFunctor };
+		static constexpr auto VTABLE{ VTABLE::GetMagicItemDescriptionFunctor };
+
+		// members
+		std::uint8_t unk08[0x28];  // 08
+	};
+	static_assert(sizeof(GetMagicItemDescriptionFunctor) == 0x30);
+
+	/**
+	 * A MagicItemTraversalFunctor of the engine's, 0x20 with the same offsets and size on all four runtimes. Its fields are not
+	 * mapped.
+	 */
+	class __declspec(novtable) HealthDamageFunctor :
+		public MagicItemTraversalFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HealthDamageFunctor };
+		static constexpr auto VTABLE{ VTABLE::HealthDamageFunctor };
+
+		// members
+		std::uint8_t unk08[0x18];  // 08
+	};
+	static_assert(sizeof(HealthDamageFunctor) == 0x20);
+
+	/**
+	 * A MagicItemTraversalFunctor that finds the largest area of a magic item's effects, with
+	 * the same offsets and size on all four runtimes.
+	 */
+	class __declspec(novtable) LargestAreaFunctor :
+		public MagicItemTraversalFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LargestAreaFunctor };
+		static constexpr auto VTABLE{ VTABLE::LargestAreaFunctor };
+
+		// members
+		std::uint32_t largestArea;  // 08 - slot 01 keeps the largest EffectItem::GetArea of the items
+		std::uint32_t pad0C;        // 0C
+	};
+	static_assert(sizeof(LargestAreaFunctor) == 0x10);
+
+	/**
+	 * A MagicItemTraversalFunctor that finds the longest duration of a magic item's effects, with
+	 * the same offsets and size on all four runtimes.
+	 */
+	class __declspec(novtable) LongestDurationFunctor :
+		public MagicItemTraversalFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LongestDurationFunctor };
+		static constexpr auto VTABLE{ VTABLE::LongestDurationFunctor };
+
+		// members
+		std::uint32_t longestDuration;  // 08 - slot 01 keeps the longest EffectItem::GetDuration of the items
+		std::uint32_t pad0C;            // 0C
+	};
+	static_assert(sizeof(LongestDurationFunctor) == 0x10);
+
+	/**
+	 * A MagicItemTraversalFunctor of the engine's, 0x50 with the same offsets and size on all four runtimes. Its fields are not
+	 * mapped.
+	 */
+	class __declspec(novtable) MagicItemDataCollector :
+		public MagicItemTraversalFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MagicItemDataCollector };
+		static constexpr auto VTABLE{ VTABLE::MagicItemDataCollector };
+
+		// members
+		std::uint8_t unk08[0x48];  // 08
+	};
+	static_assert(sizeof(MagicItemDataCollector) == 0x50);
 }

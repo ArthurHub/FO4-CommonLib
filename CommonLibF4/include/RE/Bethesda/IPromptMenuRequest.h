@@ -41,4 +41,20 @@ namespace RE
 		};
 		static_assert(sizeof(LevelUpPromptRequest) == 0x30);
 	}
+
+	namespace nsWorkshopMenu
+	{
+		/**
+		 * A IPromptMenuRequest of the workshop menu. It adds no fields. Fallout 4 VR has no such class: its RTTI and
+		 * VTABLE entries are 0 there.
+		 */
+		class __declspec(novtable) WorkshopMenuPromptRequest :
+			public IPromptMenuRequest  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsWorkshopMenu__WorkshopMenuPromptRequest };
+			static constexpr auto VTABLE{ VTABLE::nsWorkshopMenu__WorkshopMenuPromptRequest };
+		};
+		static_assert(sizeof(WorkshopMenuPromptRequest) == 0x28);
+	}
 }

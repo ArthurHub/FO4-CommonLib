@@ -394,6 +394,18 @@ namespace RE
 	};
 	static_assert(sizeof(ImageSpaceEffectFullScreenColor) == 0xB0);
 
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * VR only: a full-screen image space effect (its constructor clears isActive). It adds no fields to ImageSpaceEffect.
+	 */
+	class __declspec(novtable) ImageSpaceEffectFullScreenVR :
+		public ImageSpaceEffect  // 00
+	{
+	public:
+	};
+	static_assert(sizeof(ImageSpaceEffectFullScreenVR) == 0xB0);
+#endif
+
 	/**
 	 * A ImageSpaceEffect of the engine's. It adds no fields to ImageSpaceEffect.
 	 */
@@ -611,4 +623,20 @@ namespace RE
 		std::uint8_t unkB0[0x10];  // B0
 	};
 	static_assert(sizeof(ImageSpaceEffectModMenu) == 0xC0);
+
+	/**
+	 * The rain splashes image space effect. Its fields are not mapped. Fallout 4 VR has no such class: its RTTI and
+	 * VTABLE entries are 0 there.
+	 */
+	class __declspec(novtable) ImageSpaceEffectRainSplash :
+		public ImageSpaceEffectOption  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ImageSpaceEffectRainSplash };
+		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectRainSplash };
+
+		// members
+		std::byte unkC8[0x38];  // C8
+	};
+	static_assert(sizeof(ImageSpaceEffectRainSplash) == 0x100);
 }

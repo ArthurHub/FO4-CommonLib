@@ -296,4 +296,45 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::QueuedPromoteLargeReferencesTask };
 	};
 	static_assert(sizeof(QueuedPromoteLargeReferencesTask) == 0x78);
+
+	/**
+	 * A QueuedFile that loads a sound's data, the base of AudioLoadForPlaybackTask and AudioLoadToCacheTask. The
+	 * engine's is in an anonymous namespace (RTTI ?A0x...::AudioLoadTask). Both subclasses are allocated 0x68 on every
+	 * runtime (1.10.163 942412 / 273229, VR 0x1B50BE0 / 0x1B55830) and freed with 0x68 on 1.10.984/1.11.240.
+	 */
+	class __declspec(novtable) AudioLoadTask :
+		public QueuedFile  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::__AudioLoadTask };
+		static constexpr auto VTABLE{ VTABLE::__AudioLoadTask };
+
+		// members
+		void* unk60;  // 60 - the object the constructor takes; its byte at 0xBE picks the task's priority
+	};
+	static_assert(sizeof(AudioLoadTask) == 0x68);
+
+	/**
+	 * The AudioLoadTask that loads a sound to play it. It adds no fields.
+	 */
+	class __declspec(novtable) AudioLoadForPlaybackTask :
+		public AudioLoadTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AudioLoadForPlaybackTask };
+		static constexpr auto VTABLE{ VTABLE::AudioLoadForPlaybackTask };
+	};
+	static_assert(sizeof(AudioLoadForPlaybackTask) == 0x68);
+
+	/**
+	 * The AudioLoadTask that loads a sound into the cache. It adds no fields.
+	 */
+	class __declspec(novtable) AudioLoadToCacheTask :
+		public AudioLoadTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AudioLoadToCacheTask };
+		static constexpr auto VTABLE{ VTABLE::AudioLoadToCacheTask };
+	};
+	static_assert(sizeof(AudioLoadToCacheTask) == 0x68);
 }

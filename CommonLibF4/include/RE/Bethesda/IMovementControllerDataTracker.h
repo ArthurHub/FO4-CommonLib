@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSTSingleton.h"
+
 namespace RE
 {
 	/**
@@ -16,4 +18,17 @@ namespace RE
 		virtual void Unk_01();                      // 01
 	};
 	static_assert(sizeof(IMovementControllerDataTracker) == 0x8);
+
+	/**
+	 * An IMovementControllerDataTracker that tracks nothing: a static singleton. It adds no fields.
+	 */
+	class __declspec(novtable) MovementControllerNullDataTracker :
+		public IMovementControllerDataTracker,                          // 00
+		public BSTSingletonImplicit<MovementControllerNullDataTracker>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementControllerNullDataTracker };
+		static constexpr auto VTABLE{ VTABLE::MovementControllerNullDataTracker };
+	};
+	static_assert(sizeof(MovementControllerNullDataTracker) == 0x8);
 }

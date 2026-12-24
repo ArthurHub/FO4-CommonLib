@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSTSingleton.h"
+
 namespace RE
 {
 	/**
@@ -34,4 +36,23 @@ namespace RE
 		std::uint8_t unk08[0x10];  // 08
 	};
 	static_assert(sizeof(MemoryManagerFile) == 0x18);
+
+	/**
+	 * A singleton interface: by its name, the factory of IMemoryManagerFile. Its functions are not mapped.
+	 */
+	class __declspec(novtable) IMemoryManagerFileFactory :
+		public BSTSingletonExplicit<IMemoryManagerFileFactory>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMemoryManagerFileFactory };
+		static constexpr auto VTABLE{ VTABLE::IMemoryManagerFileFactory };
+
+		virtual ~IMemoryManagerFileFactory();  // 00
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+	};
+	static_assert(sizeof(IMemoryManagerFileFactory) == 0x8);
 }

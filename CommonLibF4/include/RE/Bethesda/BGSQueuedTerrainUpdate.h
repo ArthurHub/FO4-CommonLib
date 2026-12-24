@@ -65,4 +65,52 @@ namespace RE
 		std::uint8_t unk08[0x30];  // 08
 	};
 	static_assert(sizeof(BGSQueuedTerrainUpgrade) == 0x38);
+
+	/**
+	 * A BGSQueuedTerrainUpdate of the engine's, 0x20 with the same offsets and size on all four runtimes. Its fields are not mapped;
+	 * its destructor releases the reference at 18.
+	 */
+	class __declspec(novtable) BGSQueuedObjectInitialLoad :
+		public BGSQueuedTerrainUpdate  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSQueuedObjectInitialLoad };
+		static constexpr auto VTABLE{ VTABLE::BGSQueuedObjectInitialLoad };
+
+		// members
+		std::uint8_t unk08[0x18];  // 08
+	};
+	static_assert(sizeof(BGSQueuedObjectInitialLoad) == 0x20);
+
+	/**
+	 * A BGSQueuedTerrainUpdate of the engine's, 0x40 with the same offsets and size on all four runtimes. Its fields are not mapped;
+	 * its destructor releases the reference at 18.
+	 */
+	class __declspec(novtable) BGSQueuedObjectUpgrade :
+		public BGSQueuedTerrainUpdate  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSQueuedObjectUpgrade };
+		static constexpr auto VTABLE{ VTABLE::BGSQueuedObjectUpgrade };
+
+		// members
+		std::uint8_t unk08[0x38];  // 08
+	};
+	static_assert(sizeof(BGSQueuedObjectUpgrade) == 0x40);
+
+	/**
+	 * A BGSQueuedTerrainUpdate of the engine's, 0x20 with the same offsets and size on all four runtimes. Its fields are not mapped;
+	 * its destructor releases the reference at 18.
+	 */
+	class __declspec(novtable) BGSQueuedTerrainInitialLoad :
+		public BGSQueuedTerrainUpdate  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSQueuedTerrainInitialLoad };
+		static constexpr auto VTABLE{ VTABLE::BGSQueuedTerrainInitialLoad };
+
+		// members
+		std::uint8_t unk08[0x18];  // 08
+	};
+	static_assert(sizeof(BGSQueuedTerrainInitialLoad) == 0x20);
 }

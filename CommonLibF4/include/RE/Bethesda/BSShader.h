@@ -383,6 +383,29 @@ namespace RE
 	/**
 	 * A BSShader of the engine's. Its fields are not mapped.
 	 */
+	class __declspec(novtable) BSEffectShader :
+		public BSShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSEffectShader };
+		static constexpr auto VTABLE{ VTABLE::BSEffectShader };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+#else
+		std::uint8_t unk118[0x8];  // 118
+#endif
+	};
+	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSEffectShader) == 0x118);
+#else
+	static_assert(sizeof(BSEffectShader) == 0x120);
+#endif
+
+	/**
+	 * A BSShader of the engine's. Its fields are not mapped.
+	 */
 	class __declspec(novtable) BSFaceCustomizationShader :
 		public BSShader  // 00
 	{
@@ -425,5 +448,28 @@ namespace RE
 	static_assert(sizeof(BSParticleShader) == 0x118);
 #else
 	static_assert(sizeof(BSParticleShader) == 0x120);
+#endif
+
+	/**
+	 * A BSShader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSWaterShader :
+		public BSShader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSWaterShader };
+		static constexpr auto VTABLE{ VTABLE::BSWaterShader };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+#else
+		std::uint8_t unk118[0x8];  // 118
+#endif
+	};
+	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSWaterShader) == 0x118);
+#else
+	static_assert(sizeof(BSWaterShader) == 0x120);
 #endif
 }

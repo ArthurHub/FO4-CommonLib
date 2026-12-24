@@ -131,6 +131,42 @@ namespace RE
 	};
 	static_assert(sizeof(BSMultiBoundAABB) == 0x40);
 
+	/**
+	 * A sphere volume: 0x28 on all four runtimes (CreateObject's allocation).
+	 */
+	class __declspec(novtable) BSMultiBoundSphere :
+		public BSMultiBoundShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSMultiBoundSphere };
+		static constexpr auto VTABLE{ VTABLE::BSMultiBoundSphere };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSMultiBoundSphere };
+
+		// members
+		NiPoint3 center;  // 18 - SetCenter writes it, GetNiBound reads it
+		float    radius;  // 24 - QMultiBoundRadius returns it
+	};
+	static_assert(sizeof(BSMultiBoundSphere) == 0x28);
+
+	/**
+	 * A capsule volume: 0x38 on all four runtimes (CreateObject's allocation). Most of its shape
+	 * virtuals are stubs.
+	 */
+	class __declspec(novtable) BSMultiBoundCapsule :
+		public BSMultiBoundShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSMultiBoundCapsule };
+		static constexpr auto VTABLE{ VTABLE::BSMultiBoundCapsule };
+		static constexpr auto Ni_RTTI{ Ni_RTTI::BSMultiBoundCapsule };
+
+		// members
+		std::uint8_t  unk18[0x18];  // 18
+		float         radius;       // 30 - QMultiBoundRadius returns it
+		std::uint32_t unk34;        // 34
+	};
+	static_assert(sizeof(BSMultiBoundCapsule) == 0x38);
+
 	// A volume with a shape, shared by the nodes and rooms in it.
 	class __declspec(novtable) BSMultiBound :
 		public NiObject  // 00

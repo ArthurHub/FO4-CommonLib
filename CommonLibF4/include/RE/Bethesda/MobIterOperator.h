@@ -17,4 +17,19 @@ namespace RE
 		virtual void Unk_01();       // 01
 	};
 	static_assert(sizeof(MobIterOperator) == 0x8);
+
+	/**
+	 * A MobIterOperator of the engine's, 0x148 with the same offsets and size on all four runtimes. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HighActorCuller :
+		public MobIterOperator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HighActorCuller };
+		static constexpr auto VTABLE{ VTABLE::HighActorCuller };
+
+		// members
+		std::uint8_t unk08[0x140];  // 08
+	};
+	static_assert(sizeof(HighActorCuller) == 0x148);
 }
