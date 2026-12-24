@@ -274,4 +274,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSPCMouseDevice };
 	};
 	static_assert(sizeof(BSPCMouseDevice) == 0x88);
+
+	/**
+	 * A BSGamepadDevice of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPCGamepadDeviceHandler :
+		public BSGamepadDevice  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPCGamepadDeviceHandler };
+		static constexpr auto VTABLE{ VTABLE::BSPCGamepadDeviceHandler };
+
+		// add
+		virtual void FindConnectedGamepadID();  // 0E - PDB: BSPCGamepadDeviceHandler::FindConnectedGamepadID(void)
+
+		// members
+		BSPCGamepadDevice* device;  // B0 - the connected pad's device: FindConnectedGamepadID makes it, Poll forwards to it
+	};
+	static_assert(sizeof(BSPCGamepadDeviceHandler) == 0xB8);
 }

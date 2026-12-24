@@ -2747,7 +2747,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSOrientedBoxConstructor{ REL::RelocationID(524852, 524852) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPCGamepadDevice{ REL::RelocationID(1194768, 1194768) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPCGamepadDeviceDelegate{ REL::RelocationID(849164, 0) };
-		inline constexpr std::array<REL::ID, 1>            BSPCGamepadDeviceHandler{ REL::ID(503682) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSPCGamepadDeviceHandler{ REL::RelocationID(503682, 503682) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPCKeyboardDevice{ REL::RelocationID(553595, 553595) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPCMouseDevice{ REL::RelocationID(506722, 506722) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPCVirtualKeyboardDevice{ REL::RelocationID(1474760, 1474760) };
@@ -3793,8 +3793,8 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSSystemFileStreamer__Streamer__ControlThread{ REL::ID(1347443) };
 		inline constexpr std::array<REL::ID, 1>            BSSystemFileStreamer__Streamer__PhysicalReadThread{ REL::ID(423328) };
 		inline constexpr std::array<REL::ID, 1>            BSSystemFileStreamer__Streamer__StreamerThread{ REL::ID(689836) };
-		inline constexpr std::array<REL::ID, 1>            BSSystemMonitor__MemOpsThread{ REL::ID(1288298) };
-		inline constexpr std::array<REL::ID, 1>            BSSystemMonitor__SocketThread{ REL::ID(630466) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSSystemMonitor__MemOpsThread{ REL::RelocationID(1288298, 1288298) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSSystemMonitor__SocketThread{ REL::RelocationID(630466, 630466) };
 		inline constexpr std::array<REL::ID, 1>            BSSystemUtilitiesStrings{ REL::ID(1392052) };
 		inline constexpr std::array<REL::ID, 1>            BSSystemUtility{ REL::ID(1559894) };
 		inline constexpr std::array<REL::ID, 1>            BSTAlignedHeapArrayAllocator_16___AllocatorFunctor{ REL::ID(984119) };
@@ -5168,7 +5168,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSTimerModifier{ REL::RelocationID(479932, 479932) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSTransformExtra{ REL::RelocationID(899310, 899310) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSTreadTransfInterpolator{ REL::RelocationID(1315054, 1315054) };
-		inline constexpr std::array<REL::ID, 1>            BSTreeManager__IQueryCullingCamera{ REL::ID(1578413) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSTreeManager__IQueryCullingCamera{ REL::RelocationID(1578413, 1578413) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSTreeNode{ REL::RelocationID(888571, 888571) };
 		inline constexpr std::array<REL::ID, 1>            BSTriShape{ REL::ID(183326) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSTweenerModifier{ REL::RelocationID(732593, 732593) };
@@ -7433,7 +7433,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 2>  MovementPathManagerAgentLoadedAreaMonitor{ REL::RelocationID(1162311, 1162311), REL::RelocationID(1508041, 1508041) };
 		inline constexpr std::array<REL::RelocationID, 4>  MovementPathManagerAgentStaticAvoider{ REL::RelocationID(825926, 825926), REL::RelocationID(1171363, 1171363), REL::RelocationID(1343921, 1343921), REL::RelocationID(858694, 858694) };
 		inline constexpr std::array<REL::RelocationID, 3>  MovementPathManagerArbiter{ REL::RelocationID(1266080, 1266080), REL::RelocationID(906789, 906789), REL::RelocationID(1079456, 1079456) };
-		inline constexpr std::array<REL::ID, 1>            MovementPathManagerNullTracker{ REL::ID(360858) };
+		inline constexpr std::array<REL::RelocationID, 1>  MovementPathManagerNullTracker{ REL::RelocationID(360858, 360858) };
 		inline constexpr std::array<REL::RelocationID, 2>  MovementPlannerAgent{ REL::RelocationID(1110269, 1110269), REL::RelocationID(1236543, 1236543) };
 		inline constexpr std::array<REL::RelocationID, 3>  MovementPlannerAgentDirectControl{ REL::RelocationID(372006, 372006), REL::RelocationID(498101, 498101), REL::RelocationID(12311, 12311) };
 		inline constexpr std::array<REL::RelocationID, 3>  MovementPlannerAgentNavmeshBounds{ REL::RelocationID(1553841, 1553841), REL::RelocationID(97529, 97529), REL::RelocationID(1194516, 1194516) };
@@ -9700,7 +9700,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            hkcdConvexCellsTree_hkcdPlanarGeometryPolygonCollection__Polygon_hkHandle_unsignedint_0_hkcdPlanarGeometryPolygonCollection__PolygonIdDiscriminant__hkcdPlanarGeometry_{ REL::ID(818334) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkcdDynamicAabbTree{ REL::RelocationID(323722, 323722) };
 		inline constexpr std::array<REL::ID, 1>            hkcdGskBase__RayCastShapeInterface_hkcdGsk_Vector4Shape_{ REL::ID(666871) };
-		inline constexpr std::array<REL::ID, 1>            hkcdGskBase__ShapeInterface{ REL::ID(713723) };
+		inline constexpr std::array<REL::RelocationID, 1>  hkcdGskBase__ShapeInterface{ REL::RelocationID(713723, 713723) };
 		inline constexpr std::array<REL::ID, 1>            hkcdGsk_Vector4ShapeInterface{ REL::ID(1371137) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkcdPlanarCsgOperand{ REL::RelocationID(195644, 195644) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkcdPlanarEntity{ REL::RelocationID(533712, 533712) };
@@ -9715,7 +9715,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  hkcdShape{ REL::RelocationID(1009262, 1009262) };
 		inline constexpr std::array<REL::RelocationID, 1>  hkcdSimdTree{ REL::RelocationID(1014343, 1014343) };
 		inline constexpr std::array<REL::ID, 1>            hkcdSimdTreeUtils__Build__EmptyRunnable{ REL::ID(133853) };
-		inline constexpr std::array<REL::ID, 1>            hkcdSimdTreeUtils__Build__IRefit{ REL::ID(792229) };
+		inline constexpr std::array<REL::RelocationID, 1>  hkcdSimdTreeUtils__Build__IRefit{ REL::RelocationID(792229, 792229) };
 		inline constexpr std::array<REL::ID, 1>            hkcdSimdTreeUtils__Build__RefitT_hkcdSimdTreeUtils__Build__GetLeafAabbFromAabbs16_{ REL::ID(166940) };
 		inline constexpr std::array<REL::ID, 1>            hkcdSimdTreeUtils__Build__RefitT_hkcdSimdTreeUtils__Build__GetLeafAabbFromAabbs_{ REL::ID(871358) };
 		inline constexpr std::array<REL::ID, 1>            hkcdSimdTreeUtils__Build__RefitT_hkcdSimdTreeUtils__Build__GetLeafAabbFromICustomRefit_{ REL::ID(339437) };

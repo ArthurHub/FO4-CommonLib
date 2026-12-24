@@ -284,6 +284,7 @@ set(SOURCES
 	include/RE/Bethesda/BSTextureStreamer.h
 	include/RE/Bethesda/BSThread.h
 	include/RE/Bethesda/BSTimer.h
+	include/RE/Bethesda/BSTreeManager.h
 	include/RE/Bethesda/BSUtilities.h
 	include/RE/Bethesda/BSVisit.h
 	include/RE/Bethesda/BSXFlags.h
@@ -438,6 +439,7 @@ set(SOURCES
 	include/RE/Bethesda/MovementMessageActivateDoor.h
 	include/RE/Bethesda/MovementMessageJump.h
 	include/RE/Bethesda/MovementParameters.h
+	include/RE/Bethesda/MovementPathManagerNullTracker.h
 	include/RE/Bethesda/MovementPlannerArbiter.h
 	include/RE/Bethesda/MoviePlayer.h
 	include/RE/Bethesda/NVFlexDebris.h
@@ -805,11 +807,13 @@ set(SOURCES
 	include/RE/Havok/hkbnpRagdollScaledSkeleton.h
 	include/RE/Havok/hkbnpRagdollSkeletonRemapData.h
 	include/RE/Havok/hkcdDynamicAabbTree.h
+	include/RE/Havok/hkcdGskBase.h
 	include/RE/Havok/hkcdPlanarCsgOperand.h
 	include/RE/Havok/hkcdPlanarEntity.h
 	include/RE/Havok/hkcdPlanarGeometryPlanesCollection.h
 	include/RE/Havok/hkcdShape.h
 	include/RE/Havok/hkcdSimdTree.h
+	include/RE/Havok/hkcdSimdTreeUtils.h
 	include/RE/Havok/hkcdStaticAabbTree.h
 	include/RE/Havok/hkcdVertex.h
 	include/RE/Havok/hkgpAbstractMesh.h

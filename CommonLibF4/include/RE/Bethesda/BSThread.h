@@ -281,4 +281,40 @@ namespace RE
 		std::uint8_t unk50[0x10];  // 50
 	};
 	static_assert(sizeof(BSCompanionThread) == 0x60);
+
+	namespace BSSystemMonitor
+	{
+		/**
+		 * A BSThread of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) MemOpsThread :
+			public BSThread  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSSystemMonitor__MemOpsThread };
+			static constexpr auto VTABLE{ VTABLE::BSSystemMonitor__MemOpsThread };
+
+			// members
+			std::uint8_t unk50[0x8];  // 50
+		};
+		static_assert(sizeof(MemOpsThread) == 0x58);
+	}
+
+	namespace BSSystemMonitor
+	{
+		/**
+		 * A BSThread of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) SocketThread :
+			public BSThread  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSSystemMonitor__SocketThread };
+			static constexpr auto VTABLE{ VTABLE::BSSystemMonitor__SocketThread };
+
+			// members
+			std::uint8_t unk50[0x8];  // 50
+		};
+		static_assert(sizeof(SocketThread) == 0x58);
+	}
 }
