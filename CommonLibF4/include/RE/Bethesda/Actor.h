@@ -2970,6 +2970,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Queues the actor's kill, by a_attacker or by none, unless one is queued: the actor dies a frame later, one that
+		 * is essential goes down. A script's Kill gives a_damage 0, a_sendEvent true and a_ragdollInstant false.
+		 */
+		void Kill(Actor* a_attacker, float a_damage, bool a_sendEvent, bool a_ragdollInstant)
+		{
+			using func_t = decltype(&Actor::Kill);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1523716, 2229715) };  // VR: checked
+			return func(this, a_attacker, a_damage, a_sendEvent, a_ragdollInstant);
+		}
+
 		// Health back to its maximum and every crippled limb healed, as the console's resethealth does.
 		void RestoreFullHealthAndConditions()
 		{
@@ -2990,6 +3001,17 @@ namespace RE
 			if (currentProcess) {
 				currentProcess->SetCurrentAmmo(a_equipIndex, a_ammo);
 			}
+		}
+
+		/**
+		 * Makes the actor a ghost, which can't be hit, or not, whatever its record says (ExtraGhost), as a script's
+		 * SetGhost. The game saves it.
+		 */
+		void SetGhost(bool a_ghost)
+		{
+			using func_t = decltype(&Actor::SetGhost);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1377793, 2229669) };  // VR: checked
+			return func(this, a_ghost);
 		}
 
 		void SetGunState(GUN_STATE a_gunState, bool a_val = true)

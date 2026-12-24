@@ -2746,6 +2746,17 @@ namespace RE
 			return func(this, a_group);
 		}
 
+		/**
+		 * Makes a_owner (a TESNPC, a TESFaction or an Actor) the owner, null for none, a_noCrime when taking it is no
+		 * crime (ExtraOwnership). A form made in the game is refused, but for a reference.
+		 */
+		void SetOwnership(TESForm* a_owner, bool a_noCrime)
+		{
+			using func_t = decltype(&ExtraDataList::SetOwnership);
+			static REL::Relocation<func_t> func{ REL::RelocationID(772604, 2190115) };  // VR: checked
+			return func(this, a_owner, a_noCrime);
+		}
+
 		// Sets ExtraEncounterZone, adding it; null removes it. Holds the write lock.
 		void SetEncounterZone(BGSEncounterZone* a_zone)
 		{
@@ -3391,6 +3402,17 @@ namespace RE
 		}
 
 		/**
+		 * Overrides the essential flag of an actor's record (ExtraEssentialProtected), as a script's SetEssential. The actor
+		 * follows it from Actor::CalculateEssentialProtected on.
+		 */
+		void SetEssentialOverridden(bool a_essential)
+		{
+			using func_t = decltype(&ExtraDataList::SetEssentialOverridden);
+			static REL::Relocation<func_t> func{ REL::VariantID(328650, 2190653, 0x9C590) };  // VR: checked
+			return func(this, a_essential);
+		}
+
+		/**
 		 * Whether ExtraEssentialProtected overrides the essential flag; its value into a_essential when it does.
 		 */
 		[[nodiscard]] bool GetEssentialOverridden(bool& a_essential)
@@ -3936,6 +3958,17 @@ namespace RE
 			using func_t = decltype(&ExtraDataList::GetPortalLinkedRoomRef);
 			static REL::Relocation<func_t> func{ REL::RelocationID(516101, 2190380) };  // VR: tested
 			return func(this, a_index);
+		}
+
+		/**
+		 * Overrides the protected flag of an actor's record (ExtraEssentialProtected), as a script's SetProtected. The actor
+		 * follows it from Actor::CalculateEssentialProtected on.
+		 */
+		void SetProtectedOverridden(bool a_protected)
+		{
+			using func_t = decltype(&ExtraDataList::SetProtectedOverridden);
+			static REL::Relocation<func_t> func{ REL::VariantID(408037, 2190654, 0x9C640) };  // VR: checked
+			return func(this, a_protected);
 		}
 
 		/**
