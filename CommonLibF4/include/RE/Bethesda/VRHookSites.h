@@ -44,15 +44,23 @@ namespace RE::VRHookSites
 			return at && std::memcmp(reinterpret_cast<const void*>(at), expected.data(), expected.size()) == 0;  // NOLINT(performance-no-int-to-ptr)
 		}
 
-		// Whether the `padding` bytes right before the site are int3 (CC), where a hot patch writes its long jump and
-		// the site's first 2 bytes jump back to it: false where the site has none, off VR, or once something wrote there.
-		[[nodiscard]] bool HasPadding() const
+		// Where the int3 bytes a hot patch writes its long jump in start: right before the site. 0 where the site has
+		// none, and off VR.
+		[[nodiscard]] std::uintptr_t PaddingAddress() const
 		{
 			const auto at = address();
-			if (!at || padding == 0) {
+			return at && padding != 0 ? at - padding : 0;
+		}
+
+		// Whether the `padding` bytes at PaddingAddress() are int3 (CC), where a hot patch writes its long jump and the
+		// site's first 2 bytes jump back to it: false where the site has none, off VR, or once something wrote there.
+		[[nodiscard]] bool HasPadding() const
+		{
+			const auto at = PaddingAddress();
+			if (!at) {
 				return false;
 			}
-			const auto bytes = reinterpret_cast<const std::uint8_t*>(at - padding);  // NOLINT(performance-no-int-to-ptr)
+			const auto bytes = reinterpret_cast<const std::uint8_t*>(at);  // NOLINT(performance-no-int-to-ptr)
 			for (std::size_t i = 0; i < padding; ++i) {
 				if (bytes[i] != 0xCC) {
 					return false;
