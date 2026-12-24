@@ -2753,7 +2753,7 @@ namespace RE
 		void SetOwnership(TESForm* a_owner, bool a_noCrime)
 		{
 			using func_t = decltype(&ExtraDataList::SetOwnership);
-			static REL::Relocation<func_t> func{ REL::RelocationID(772604, 2190115) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(772604, 2190115) };  // VR: tested
 			return func(this, a_owner, a_noCrime);
 		}
 
@@ -3408,7 +3408,7 @@ namespace RE
 		void SetEssentialOverridden(bool a_essential)
 		{
 			using func_t = decltype(&ExtraDataList::SetEssentialOverridden);
-			static REL::Relocation<func_t> func{ REL::VariantID(328650, 2190653, 0x9C590) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(328650, 2190653, 0x9C590) };  // VR: tested
 			return func(this, a_essential);
 		}
 
@@ -3967,7 +3967,7 @@ namespace RE
 		void SetProtectedOverridden(bool a_protected)
 		{
 			using func_t = decltype(&ExtraDataList::SetProtectedOverridden);
-			static REL::Relocation<func_t> func{ REL::VariantID(408037, 2190654, 0x9C640) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(408037, 2190654, 0x9C640) };  // VR: tested
 			return func(this, a_protected);
 		}
 

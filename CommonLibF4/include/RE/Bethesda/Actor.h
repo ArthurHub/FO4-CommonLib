@@ -2972,12 +2972,13 @@ namespace RE
 
 		/**
 		 * Queues the actor's kill, by a_attacker or by none, unless one is queued: the actor dies a frame later, one that
-		 * is essential goes down. A script's Kill gives a_damage 0, a_sendEvent true and a_ragdollInstant false.
+		 * is essential or protected goes down. A script's Kill gives a_damage 0, a_sendEvent true and a_ragdollInstant
+		 * false; TESDeathEvent is sent with a_sendEvent false too.
 		 */
 		void Kill(Actor* a_attacker, float a_damage, bool a_sendEvent, bool a_ragdollInstant)
 		{
 			using func_t = decltype(&Actor::Kill);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1523716, 2229715) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1523716, 2229715) };  // VR: tested
 			return func(this, a_attacker, a_damage, a_sendEvent, a_ragdollInstant);
 		}
 
@@ -3010,7 +3011,7 @@ namespace RE
 		void SetGhost(bool a_ghost)
 		{
 			using func_t = decltype(&Actor::SetGhost);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1377793, 2229669) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1377793, 2229669) };  // VR: tested
 			return func(this, a_ghost);
 		}
 

@@ -55,7 +55,7 @@ namespace RE
 			static void Create(BSTSmartPointer<BSResource::Stream>& a_stream, const char* a_name, ArgsType& a_args, NiPointer<NiNode>& a_result, std::uint32_t& a_typeOut)
 			{
 				using func_t = decltype(&DBTraits::Create);
-				static REL::Relocation<func_t> func{ REL::RelocationID(817372, 2275145) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(817372, 2275145) };  // VR: tested
 				return func(a_stream, a_name, a_args, a_result, a_typeOut);
 			}
 
