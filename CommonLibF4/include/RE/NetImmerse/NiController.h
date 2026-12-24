@@ -10,7 +10,9 @@ namespace RE
 	class BSAnimNote;
 	class BSAnimNoteListener;
 	class NiAVObjectPalette;
+	class NiBlendInterpolator;
 	class NiControllerSequence;
+	class NiInterpolator;
 	class NiTextKeyExtraData;
 	class NiStringPalette;
 
@@ -82,6 +84,19 @@ namespace RE
 			return func(this, a_easeOutTime);
 		}
 
+		/**
+		 * The temporary sequences CreateTempBlendSequence made: size of capacity entries in use, each owning a reference.
+		 */
+		struct TempBlendSequences
+		{
+		public:
+			// members
+			NiPointer<NiControllerSequence>* data;      // 00
+			std::uint32_t                    capacity;  // 08
+			std::uint32_t                    size;      // 0C
+		};
+		static_assert(sizeof(TempBlendSequences) == 0x10);
+
 		// members
 		NiTObjectArray<NiPointer<NiControllerSequence>>  sequenceArray;                 // 48
 		std::byte                                        activeSequences[0x70 - 0x60];  // 60 - TODO
@@ -89,8 +104,9 @@ namespace RE
 		BSAnimNoteListener*                              listener;                      // A0
 		bool                                             cumulative;                    // A8
 		std::byte                                        padA9[0xB0 - 0xA9];            // A9
-		std::byte                                        tempBlendSeqs[0xC0 - 0xB0];    // B0 - TODO
-		NiPointer<NiAVObjectPalette>                     objectPalette;                 // C0
+		// RETYPED: was std::byte[0x10].
+		TempBlendSequences           tempBlendSeqs;  // B0
+		NiPointer<NiAVObjectPalette> objectPalette;  // C0
 	};
 	static_assert(sizeof(NiControllerManager) == 0xC8);
 
@@ -125,7 +141,20 @@ namespace RE
 		};
 		static_assert(sizeof(IDTag) == 0x28);
 
-		class InterpArrayItem;
+		/**
+		 * One of the sequence's interpolators, the controller it drives and the blend interpolator between them.
+		 */
+		class InterpArrayItem
+		{
+		public:
+			// members
+			NiPointer<NiInterpolator>     interpolator;      // 00
+			NiPointer<NiInterpController> interpController;  // 08 - ClearTargets releases it
+			NiBlendInterpolator*          blendInterp;       // 10 - ClearTargets drops it
+			std::uint8_t                  unk18;             // 18 - ClearValues sets the global OG 1299508
+			std::uint8_t                  unk19;             // 19 - ClearValues sets 0xFF
+		};
+		static_assert(sizeof(InterpArrayItem) == 0x20);
 
 		bool Activate(std::uint8_t a_priority, bool a_startOver, float a_weight, float a_easeInTime, NiControllerSequence* a_timeSyncSeq, bool a_transition)
 		{

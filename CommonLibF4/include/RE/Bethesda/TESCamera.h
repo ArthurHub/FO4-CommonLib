@@ -26,6 +26,7 @@ namespace RE
 	class OtherEventEnabledEvent;
 	class TESCamera;
 	class TESCameraState;
+	class TESObjectREFR;
 	class UserEventEnabledEvent;
 	struct IdleInputEvent;
 
@@ -210,7 +211,7 @@ namespace RE
 	static_assert(sizeof(ThirdPersonState) == 0x138);
 
 	// The camera of a conversation: a third person camera that frames the scene's speaker and target. Its constructor
-	// (1.10.163 1282866, VR 0x829820) zeroes all but the defaults noted; the meaning of its members isn't known.
+	// (1.10.163 1282866, VR 0x829820) zeroes all but the defaults noted; the meaning of its unk members isn't known.
 	class __declspec(novtable) DialogueCameraState :
 		public ThirdPersonState  // 000
 	{
@@ -234,20 +235,25 @@ namespace RE
 		std::uint64_t unk140;        // 140
 		std::uint64_t unk148;        // 148
 		std::byte     unk150[0x20];  // 150 - the constructor leaves it
-		std::uint64_t unk170[13];    // 170
-		std::uint32_t unk1D8;        // 1D8
-		std::uint64_t unk1E0;        // 1E0
-		std::uint32_t unk1E8;        // 1E8
-		std::uint32_t unk1EC;        // 1EC
-		std::uint32_t unk1F0;        // 1F0
-		float         unk1F4[9];     // 1F4 - three times the same three settings' values
-		bool          unk218;        // 218
-		bool          unk219;        // 219 - a setting's value
-		bool          unk21A;        // 21A
-		bool          unk21B;        // 21B
-		bool          unk21C;        // 21C - true
-		bool          unk21D;        // 21D
+		std::uint64_t unk170[3];     // 170
+		// RENAMED: speaker and target were unk170[3] and [4]; unk198 is unk170[5] to [12].
+		NiPointer<TESObjectREFR> speaker;    // 188 - the scene's last speaker (UpdateActorsAndAction)
+		NiPointer<TESObjectREFR> target;     // 190 - the one it speaks to
+		std::uint64_t            unk198[8];  // 198
+		std::uint32_t            unk1D8;     // 1D8
+		std::uint64_t            unk1E0;     // 1E0
+		std::uint32_t            unk1E8;     // 1E8
+		std::uint32_t            unk1EC;     // 1EC
+		std::uint32_t            unk1F0;     // 1F0
+		float                    unk1F4[9];  // 1F4 - three times the same three settings' values
+		bool                     unk218;     // 218
+		bool                     unk219;     // 219 - a setting's value
+		bool                     unk21A;     // 21A
+		bool                     unk21B;     // 21B
+		bool                     unk21C;     // 21C - true
+		bool                     unk21D;     // 21D
 	};
+	static_assert(offsetof(DialogueCameraState, speaker) == 0x188);
 	static_assert(sizeof(DialogueCameraState) == 0x220);
 
 	class __declspec(novtable) TESCamera

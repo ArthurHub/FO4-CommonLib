@@ -6,8 +6,10 @@
 
 namespace RE
 {
+	class NiAVObject;
 	class NiObjectNET;
 	class NiUpdateData;
+	class TESObjectREFR;
 
 	class __declspec(novtable) NiTimeController :
 		public NiObject  // 00
@@ -889,7 +891,7 @@ namespace RE
 	static_assert(sizeof(BSNiAlphaPropertyTestRefController) == 0x50);
 
 	/**
-	 * A NiTimeController of the engine's. Its fields are not mapped.
+	 * The controller that keeps an attached reference's 3D on its parent's node (TESObjectREFR::AttachToParentRef3D).
 	 */
 	class __declspec(novtable) BSAttachRefController :
 		public NiTimeController  // 00
@@ -900,8 +902,12 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSAttachRefController };
 
 		// members
-		std::uint8_t unk48[0x58];  // 48
+		// RENAMED: parentRef and parentNode were unk48's last 0x10 bytes.
+		std::uint8_t             unk48[0x48];  // 48
+		NiPointer<TESObjectREFR> parentRef;    // 90
+		NiPointer<NiAVObject>    parentNode;   // 98
 	};
+	static_assert(offsetof(BSAttachRefController, parentRef) == 0x90);
 	static_assert(sizeof(BSAttachRefController) == 0xA0);
 
 	namespace TESObjectREFRSync
