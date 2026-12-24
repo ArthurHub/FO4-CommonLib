@@ -836,7 +836,7 @@ namespace RE
 		void HktoNiTransform()
 		{
 			using func_t = decltype(&bhkNPCollisionObject::HktoNiTransform);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1061402, 2721660) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1061402, 2721660) };  // VR: tested
 			return func(this);
 		}
 

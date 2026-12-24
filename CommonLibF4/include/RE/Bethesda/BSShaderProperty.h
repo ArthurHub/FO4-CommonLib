@@ -201,7 +201,7 @@ namespace RE
 			void AddHead(BSRenderPass* a_pass)
 			{
 				using func_t = decltype(&RenderPassArray::AddHead);
-				static REL::Relocation<func_t> func{ REL::VariantID(829660, 2316272, 0x278E4C0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(829660, 2316272, 0x278E4C0) };  // VR: tested
 				return func(this, a_pass);
 			}
 
@@ -212,7 +212,7 @@ namespace RE
 			BSRenderPass* MoveHeadToOtherArray(RenderPassArray* a_other)
 			{
 				using func_t = decltype(&RenderPassArray::MoveHeadToOtherArray);
-				static REL::Relocation<func_t> func{ REL::VariantID(456352, 2316275, 0x278E6B0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(456352, 2316275, 0x278E6B0) };  // VR: tested
 				return func(this, a_other);
 			}
 
@@ -422,7 +422,7 @@ namespace RE
 		static void SetMotionBlurRecurse(NiAVObject* a_object, bool a_set)
 		{
 			using func_t = decltype(&BSShaderProperty::SetMotionBlurRecurse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1037472, 2316288) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1037472, 2316288) };  // VR: tested
 			return func(a_object, a_set);
 		}
 
@@ -444,7 +444,7 @@ namespace RE
 		static bool ProcessFadingLODFeature(float a_distance, float a_lastDistance, float a_start, float a_end, float& a_fade, std::int32_t& a_crossed)
 		{
 			using func_t = bool (*)(float, float, float, float, float&, std::int32_t&);
-			static REL::Relocation<func_t> func{ REL::VariantID(1009923, 2316291, 0x278F3A0, 4505318) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1009923, 2316291, 0x278F3A0, 4505318) };  // VR: tested
 			return func(a_distance, a_lastDistance, a_start, a_end, a_fade, a_crossed);
 		}
 

@@ -77,7 +77,7 @@ namespace RE
 		void DoLoadControlMapFile(const char* a_text)
 		{
 			using func_t = decltype(&ControlMap::DoLoadControlMapFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1499827, 2268353) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1499827, 2268353) };  // VR: tested
 			return func(this, a_text);
 		}
 

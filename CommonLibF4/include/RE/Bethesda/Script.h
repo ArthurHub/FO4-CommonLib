@@ -374,7 +374,7 @@ namespace RE
 		static bool StartWorkshop(const SCRIPT_PARAMETER* a_parameters, const char* a_compiledParams, TESObjectREFR* a_refObject, TESObjectREFR* a_container, Script* a_script, ScriptLocals* a_scriptLocals, float& a_returnValue, std::uint32_t& a_offset)
 		{
 			using func_t = decltype(&Script::StartWorkshop);
-			static REL::Relocation<func_t> func{ REL::VariantID(1189842, 2205727, 0x51A900) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1189842, 2205727, 0x51A900) };  // VR: tested
 			return func(a_parameters, a_compiledParams, a_refObject, a_container, a_script, a_scriptLocals, a_returnValue, a_offset);
 		}
 
@@ -410,7 +410,7 @@ namespace RE
 		static void RemoveDelayedScriptActionReference(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&Script::RemoveDelayedScriptActionReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(314166, 2204307) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(314166, 2204307) };  // VR: tested
 			return func(a_ref);
 		}
 

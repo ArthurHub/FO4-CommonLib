@@ -66,7 +66,7 @@ namespace RE::BSResource::Archive2
 			ErrorCode GetData(BSTSmartPointer<Stream>& a_stream, void* a_buffer, std::uint64_t a_size)
 			{
 				using func_t = decltype(&DataLoader::GetData);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1266849, 2269402) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1266849, 2269402) };  // VR: tested
 				return func(this, a_stream, a_buffer, a_size);
 			}
 		};
@@ -88,7 +88,7 @@ namespace RE::BSResource::Archive2
 			ErrorCode NextString(BSTSmartPointer<Stream>& a_stream)
 			{
 				using func_t = decltype(&StringLoader::NextString);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1101812, 2269409) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1101812, 2269409) };  // VR: tested
 				return func(this, a_stream);
 			}
 		};
@@ -106,7 +106,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode Reset()
 		{
 			using func_t = decltype(&DataReader::Reset);
-			static REL::Relocation<func_t> func{ REL::RelocationID(609032, 2269267) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(609032, 2269267) };  // VR: tested
 			return func(this);
 		}
 
@@ -116,7 +116,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode GetData(void* a_buffer, std::uint64_t a_size)
 		{
 			using func_t = decltype(&DataReader::GetData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1220664, 2269268) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1220664, 2269268) };  // VR: tested
 			return func(this, a_buffer, a_size);
 		}
 
@@ -126,7 +126,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode NextString()
 		{
 			using func_t = decltype(&DataReader::NextString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(515639, 2269269) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(515639, 2269269) };  // VR: tested
 			return func(this);
 		}
 
@@ -136,7 +136,7 @@ namespace RE::BSResource::Archive2
 		[[nodiscard]] const char* QCurrentString()
 		{
 			using func_t = decltype(&DataReader::QCurrentString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1392933, 2269270) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1392933, 2269270) };  // VR: tested
 			return func(this);
 		}
 
@@ -146,7 +146,7 @@ namespace RE::BSResource::Archive2
 		[[nodiscard]] std::uint16_t QCurrentStringLength()
 		{
 			using func_t = decltype(&DataReader::QCurrentStringLength);
-			static REL::Relocation<func_t> func{ REL::VariantID(688727, 2269271, 0x1BEEAB0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(688727, 2269271, 0x1BEEAB0) };  // VR: tested
 			return func(this);
 		}
 	};
@@ -205,7 +205,7 @@ namespace RE::BSResource::Archive2
 		void AddDataFile(BSTSmartPointer<Stream>& a_stream, const ID& a_name, std::uint32_t a_index)
 		{
 			using func_t = decltype(&Index::AddDataFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(270048, 2269366) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(270048, 2269366) };  // VR: tested
 			return func(this, a_stream, a_name, a_index);
 		}
 
@@ -216,7 +216,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode AddDataFromReader(DataReader& a_reader, std::uint32_t a_index)
 		{
 			using func_t = decltype(&Index::AddDataFromReader);
-			static REL::Relocation<func_t> func{ REL::RelocationID(960903, 2269367) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(960903, 2269367) };  // VR: tested
 			return func(this, a_reader, a_index);
 		}
 
@@ -452,7 +452,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode CreatePlatformContext()
 		{
 			using func_t = decltype(&ReaderStream::CreatePlatformContext);
-			static REL::Relocation<func_t> func{ REL::VariantID(1160929, 2269739, 0x1C0C280) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1160929, 2269739, 0x1C0C280) };  // VR: tested
 			return func(this);
 		}
 
@@ -463,7 +463,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode CreateStandardContext()
 		{
 			using func_t = decltype(&ReaderStream::CreateStandardContext);
-			static REL::Relocation<func_t> func{ REL::VariantID(945273, 2269290, 0x1BF00D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(945273, 2269290, 0x1BF00D0) };  // VR: tested
 			return func(this);
 		}
 
@@ -473,7 +473,7 @@ namespace RE::BSResource::Archive2
 		void DestroyPlatformContext()
 		{
 			using func_t = decltype(&ReaderStream::DestroyPlatformContext);
-			static REL::Relocation<func_t> func{ REL::RelocationID(190441, 2721101) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(190441, 2721101) };  // VR: tested
 			return func(this);
 		}
 
@@ -483,7 +483,7 @@ namespace RE::BSResource::Archive2
 		void DestroyStandardContext()
 		{
 			using func_t = decltype(&ReaderStream::DestroyStandardContext);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1249784, 2269293) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1249784, 2269293) };  // VR: tested
 			return func(this);
 		}
 
@@ -494,7 +494,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode StandardRead(void* a_buffer, std::uint64_t a_bytes, std::uint64_t& a_read)
 		{
 			using func_t = decltype(&ReaderStream::StandardRead);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1183873, 2269291) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1183873, 2269291) };  // VR: tested
 			return func(this, a_buffer, a_bytes, a_read);
 		}
 
@@ -506,7 +506,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode StandardSeek(std::uint64_t a_bytes, std::uint64_t& a_pos)
 		{
 			using func_t = decltype(&ReaderStream::StandardSeek);
-			static REL::Relocation<func_t> func{ REL::VariantID(199515, 2269292, 0x1BF0450) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(199515, 2269292, 0x1BF0450) };  // VR: tested
 			return func(this, a_bytes, a_pos);
 		}
 

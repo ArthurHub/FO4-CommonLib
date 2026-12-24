@@ -709,7 +709,7 @@ namespace RE
 		[[nodiscard]] const TESFileArray* Add(TESFile* a_file) const
 		{
 			using func_t = decltype(&TESFileArray::Add);
-			static REL::Relocation<func_t> func{ REL::RelocationID(517502, 2193036) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(517502, 2193036) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -719,7 +719,7 @@ namespace RE
 		[[nodiscard]] static const TESFileArray* AddNew(TESFile* a_file)
 		{
 			using func_t = decltype(&TESFileArray::AddNew);
-			static REL::Relocation<func_t> func{ REL::RelocationID(369138, 2193039) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(369138, 2193039) };  // VR: tested
 			return func(a_file);
 		}
 
@@ -730,7 +730,7 @@ namespace RE
 		[[nodiscard]] const TESFileArray* Remove(TESFile* a_file) const
 		{
 			using func_t = decltype(&TESFileArray::Remove);
-			static REL::Relocation<func_t> func{ REL::RelocationID(849206, 2193037) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(849206, 2193037) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -741,7 +741,7 @@ namespace RE
 		[[nodiscard]] const TESFileArray* RemoveNonMasters() const
 		{
 			using func_t = decltype(&TESFileArray::RemoveNonMasters);
-			static REL::Relocation<func_t> func{ REL::RelocationID(555915, 2193038) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(555915, 2193038) };  // VR: tested
 			return func(this);
 		}
 
@@ -751,7 +751,7 @@ namespace RE
 		[[nodiscard]] bool WouldEqual(const TESFileArray& a_array, const TESFile* a_file) const
 		{
 			using func_t = decltype(&TESFileArray::WouldEqual);
-			static REL::Relocation<func_t> func{ REL::VariantID(169176, 2193045, 0x157CF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(169176, 2193045, 0x157CF0) };  // VR: tested
 			return func(this, a_array, a_file);
 		}
 
@@ -1430,7 +1430,7 @@ namespace RE
 		void InitializeDataAllComponents()
 		{
 			using func_t = decltype(&TESForm::InitializeDataAllComponents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(933335, 2193071) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(933335, 2193071) };  // VR: tested
 			return func(this);
 		}
 
@@ -1441,7 +1441,7 @@ namespace RE
 		void ClearDataAllComponents()
 		{
 			using func_t = decltype(&TESForm::ClearDataAllComponents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(41964, 2193074) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(41964, 2193074) };  // VR: tested
 			return func(this);
 		}
 
@@ -1452,7 +1452,7 @@ namespace RE
 		void LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
 		{
 			using func_t = decltype(&TESForm::LoadData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1344469, 2193076) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1344469, 2193076) };  // VR: tested
 			return func(this, a_file, a_data, a_size);
 		}
 
@@ -1463,7 +1463,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetDataSizeAdded() const
 		{
 			using func_t = decltype(&TESForm::GetDataSizeAdded);
-			static REL::Relocation<func_t> func{ REL::VariantID(799100, 2193077, 0x159150) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(799100, 2193077, 0x159150) };  // VR: tested
 			return func(this);
 		}
 
@@ -1474,7 +1474,7 @@ namespace RE
 		static void SaveGameUnloadedFormData(BGSSaveGameBuffer* a_buffer)
 		{
 			using func_t = decltype(&TESForm::SaveGameUnloadedFormData);
-			static REL::Relocation<func_t> func{ REL::VariantID(1179587, 2193099, 0x159D50) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1179587, 2193099, 0x159D50) };  // VR: tested
 			return func(a_buffer);
 		}
 
@@ -1484,7 +1484,7 @@ namespace RE
 		static void InitializeFormDataStructures()
 		{
 			using func_t = decltype(&TESForm::InitializeFormDataStructures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1208907, 2193156) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1208907, 2193156) };  // VR: tested
 			return func();
 		}
 
@@ -2552,7 +2552,7 @@ namespace RE
 		static void InitQueuedAttachSystem()
 		{
 			using func_t = decltype(&TESObjectCELL::InitQueuedAttachSystem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(194828, 2200660) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(194828, 2200660) };  // VR: tested
 			return func();
 		}
 
@@ -2563,7 +2563,7 @@ namespace RE
 		static void LoadRenderFailureData(BSFile* a_file, BSSimpleList<RENDER_FAILURE_DATA*>* a_list)
 		{
 			using func_t = decltype(&TESObjectCELL::LoadRenderFailureData);
-			static REL::Relocation<func_t> func{ REL::VariantID(337701, 2200394, 0x3A5EC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(337701, 2200394, 0x3A5EC0) };  // VR: tested
 			return func(a_file, a_list);
 		}
 
@@ -2574,7 +2574,7 @@ namespace RE
 		void RunAnimations(RunAnimationsParams& a_params)
 		{
 			using func_t = decltype(&TESObjectCELL::RunAnimations);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1362341, 2200174) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1362341, 2200174) };  // VR: tested
 			return func(this, a_params);
 		}
 
@@ -2585,7 +2585,7 @@ namespace RE
 		void RunReferenceMovement(BSScrapArray<NiPointer<TESObjectREFR>>& a_moved)
 		{
 			using func_t = decltype(&TESObjectCELL::RunReferenceMovement);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1203820, 2200173) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1203820, 2200173) };  // VR: tested
 			return func(this, a_moved);
 		}
 
@@ -3051,7 +3051,7 @@ namespace RE
 			[[nodiscard]] static LoadedLandData* Request()
 			{
 				using func_t = decltype(&LoadedLandData::Request);
-				static REL::Relocation<func_t> func{ REL::RelocationID(426482, 2200090) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(426482, 2200090) };  // VR: tested
 				return func();
 			}
 
@@ -3062,7 +3062,7 @@ namespace RE
 			static void Release(LoadedLandData* a_data)
 			{
 				using func_t = decltype(&LoadedLandData::Release);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1556561, 2200091) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1556561, 2200091) };  // VR: tested
 				return func(a_data);
 			}
 
@@ -3111,7 +3111,7 @@ namespace RE
 		static void ClearLandShaderBuffers()
 		{
 			using func_t = decltype(&TESObjectLAND::ClearLandShaderBuffers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(889889, 2715537) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(889889, 2715537) };  // VR: tested
 			return func();
 		}
 
@@ -3121,7 +3121,7 @@ namespace RE
 		static void RemoveFromLandShaderBuffers(TESObjectLAND* a_land)
 		{
 			using func_t = decltype(&TESObjectLAND::RemoveFromLandShaderBuffers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(11899, 2715536, 11899, 4809833) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(11899, 2715536, 11899, 4809833) };  // VR: tested
 			return func(a_land);
 		}
 
@@ -5018,7 +5018,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&BGSScenePhase::SaveGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(1022926, 2207060, 0x58A2B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1022926, 2207060, 0x58A2B0) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -5028,7 +5028,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&BGSScenePhase::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1555270, 2207059) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1555270, 2207059) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -5038,7 +5038,7 @@ namespace RE
 		void Revert(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&BGSScenePhase::Revert);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1102605, 2207061) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1102605, 2207061) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -5049,7 +5049,7 @@ namespace RE
 		static void ScriptCallback(std::uint32_t a_sceneID, std::uint32_t a_phaseIndex)
 		{
 			using func_t = decltype(&BGSScenePhase::ScriptCallback);
-			static REL::Relocation<func_t> func{ REL::VariantID(771011, 2207057, 0x58A1C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(771011, 2207057, 0x58A1C0) };  // VR: tested
 			return func(a_sceneID, a_phaseIndex);
 		}
 
@@ -5478,7 +5478,7 @@ namespace RE
 		static void ScriptCallback(std::uint32_t a_sceneID)
 		{
 			using func_t = decltype(&BGSScene::ScriptCallback);
-			static REL::Relocation<func_t> func{ REL::VariantID(337217, 2206852, 0x579050) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(337217, 2206852, 0x579050) };  // VR: tested
 			return func(a_sceneID);
 		}
 

@@ -360,7 +360,7 @@ namespace RE
 		void SaveGame(BGSSaveGameBuffer* a_buffer, TESObjectREFR* a_owner, bool a_unk) const
 		{
 			using func_t = void (BGSObjectInstance::*)(BGSSaveGameBuffer*, TESObjectREFR*, bool) const;
-			static REL::Relocation<func_t> func{ REL::RelocationID(191013, 2197568) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(191013, 2197568) };  // VR: tested
 			return func(this, a_buffer, a_owner, a_unk);
 		}
 
@@ -370,7 +370,7 @@ namespace RE
 		void SaveGame(BGSSaveGameBuffer* a_buffer, const ObjectRefHandle& a_owner) const
 		{
 			using func_t = void (BGSObjectInstance::*)(BGSSaveGameBuffer*, const ObjectRefHandle&) const;
-			static REL::Relocation<func_t> func{ REL::RelocationID(1081914, 2197566) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1081914, 2197566) };  // VR: tested
 			return func(this, a_buffer, a_owner);
 		}
 
@@ -380,7 +380,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer) const
 		{
 			using func_t = void (BGSObjectInstance::*)(BGSSaveFormBuffer*) const;
-			static REL::Relocation<func_t> func{ REL::RelocationID(1292918, 2197570) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1292918, 2197570) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -391,7 +391,7 @@ namespace RE
 		void LoadGame(BGSLoadGameBuffer* a_buffer, TESObjectREFR* a_owner)
 		{
 			using func_t = void (BGSObjectInstance::*)(BGSLoadGameBuffer*, TESObjectREFR*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(83780, 2197569) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(83780, 2197569) };  // VR: tested
 			return func(this, a_buffer, a_owner);
 		}
 
@@ -401,7 +401,7 @@ namespace RE
 		void LoadGame(BGSLoadGameBuffer* a_buffer, const ObjectRefHandle& a_owner)
 		{
 			using func_t = void (BGSObjectInstance::*)(BGSLoadGameBuffer*, const ObjectRefHandle&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1427217, 2197567) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1427217, 2197567) };  // VR: tested
 			return func(this, a_buffer, a_owner);
 		}
 
@@ -864,7 +864,7 @@ namespace RE
 		static NiAVObject* LoadAndAttachAddOn(TESModel* a_model, BIPED_OBJECT a_bipedObject, TESObjectREFR* a_ref, BSTSmartPointer<BipedAnim>& a_biped, NiAVObject* a_parent)
 		{
 			using func_t = decltype(&BipedAnim::LoadAndAttachAddOn);
-			static REL::Relocation<func_t> func{ REL::RelocationID(243985, 2194371) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(243985, 2194371) };  // VR: tested
 			return func(a_model, a_bipedObject, a_ref, a_biped, a_parent);
 		}
 
@@ -2748,7 +2748,7 @@ namespace RE
 		[[nodiscard]] bool IsEditorMarker() const
 		{
 			using func_t = decltype(&TESObjectREFR::IsEditorMarker);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1199609, 2201096) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1199609, 2201096) };  // VR: tested
 			return func(this);
 		}
 

@@ -78,7 +78,7 @@ namespace RE
 		void TransformPoints(std::uint16_t a_count, const NiPoint3* a_in, NiPoint3* a_out) const
 		{
 			using func_t = decltype(&NiTransform::TransformPoints);
-			static REL::Relocation<func_t> func{ REL::VariantID(649110, 2269800, 0x1C0F390) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(649110, 2269800, 0x1C0F390) };  // VR: tested
 			return func(this, a_count, a_in, a_out);
 		}
 

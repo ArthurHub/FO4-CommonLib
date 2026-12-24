@@ -94,7 +94,7 @@ namespace RE
 			void SaveGame(BGSSaveFormBuffer* a_buffer) const
 			{
 				using func_t = decltype(&Stack::SaveGame);
-				static REL::Relocation<func_t> func{ REL::RelocationID(149217, 2194058) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(149217, 2194058) };  // VR: tested
 				return func(this, a_buffer);
 			}
 
@@ -513,7 +513,7 @@ namespace RE
 		void ForEachStack(GetEquippedStackFunctor& a_functor) const
 		{
 			using func_t = void (*)(const BGSInventoryItem*, GetEquippedStackFunctor&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(283854, 2227211) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(283854, 2227211) };  // VR: tested
 			return func(this, a_functor);
 		}
 
@@ -524,7 +524,7 @@ namespace RE
 		void ForEachStack(FindEquippedExtraDataFunctor& a_functor) const
 		{
 			using func_t = void (*)(const BGSInventoryItem*, FindEquippedExtraDataFunctor&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1118561, 2194399) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1118561, 2194399) };  // VR: tested
 			return func(this, a_functor);
 		}
 
@@ -539,7 +539,7 @@ namespace RE
 				return;
 			}
 			using func_t = void (*)(const BGSInventoryItem*, GetCurrentWeaponHealthPctFunctor&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(849818, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(849818, 0) };  // VR: tested
 			return func(this, a_functor);
 		}
 
@@ -551,7 +551,7 @@ namespace RE
 		void Unequip(UnequipObjectFunctor& a_functor)
 		{
 			using func_t = void (*)(BGSInventoryItem*, UnequipObjectFunctor&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1108706, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1108706, 0) };  // VR: tested
 			return func(this, a_functor);
 		}
 
@@ -564,7 +564,7 @@ namespace RE
 		void Unequip(CompletelyRemoveWornFunctor& a_functor)
 		{
 			using func_t = void (*)(BGSInventoryItem*, CompletelyRemoveWornFunctor&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1555758, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1555758, 0) };  // VR: tested
 			return func(this, a_functor);
 		}
 
@@ -791,7 +791,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer) const
 		{
 			using func_t = decltype(&BGSInventoryItem::SaveGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1234736, 2194081) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1234736, 2194081) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -802,7 +802,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&BGSInventoryItem::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(343255, 2194082) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(343255, 2194082) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -813,7 +813,7 @@ namespace RE
 		void InitLoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&BGSInventoryItem::InitLoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(222749, 2194083) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(222749, 2194083) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -823,7 +823,7 @@ namespace RE
 		void FinishLoadGame()
 		{
 			using func_t = decltype(&BGSInventoryItem::FinishLoadGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(820395, 2194084, 0x1AEB60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(820395, 2194084, 0x1AEB60) };  // VR: tested
 			return func(this);
 		}
 

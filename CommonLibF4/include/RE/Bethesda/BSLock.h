@@ -104,7 +104,7 @@ namespace RE
 		void LockForReadAndWrite()
 		{
 			using func_t = decltype(&BSReadWriteLock::LockForReadAndWrite);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1120313, 2267899) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1120313, 2267899) };  // VR: tested
 			return func(this);
 		}
 
@@ -115,7 +115,7 @@ namespace RE
 		void StartWriteLock()
 		{
 			using func_t = decltype(&BSReadWriteLock::StartWriteLock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1026995, 2267900) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1026995, 2267900) };  // VR: tested
 			return func(this);
 		}
 

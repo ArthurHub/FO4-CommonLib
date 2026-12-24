@@ -236,7 +236,7 @@ namespace RE
 		void RunReferenceMovement(BSScrapArray<NiPointer<TESObjectREFR>>& a_moved)
 		{
 			using func_t = decltype(&GridCellArray::RunReferenceMovement);
-			static REL::Relocation<func_t> func{ REL::RelocationID(370190, 2194580) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(370190, 2194580) };  // VR: tested
 			return func(this, a_moved);
 		}
 
@@ -247,7 +247,7 @@ namespace RE
 		void UpdateManagedNodes(float a_delta, BSJobs::JobList* a_jobs)
 		{
 			using func_t = decltype(&GridCellArray::UpdateManagedNodes);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1486594, 2194582) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1486594, 2194582) };  // VR: tested
 			return func(this, a_delta, a_jobs);
 		}
 

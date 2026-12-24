@@ -319,7 +319,7 @@ namespace RE
 		static void DoObjectRec(NiAVObject* a_object, bhkWorldNS::ObjectRecData& a_data, void (*a_function)(bhkNPCollisionObject*, bhkWorldNS::ObjectRecData&))
 		{
 			using func_t = decltype(&bhkWorld::DoObjectRec);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1428953, 2277733) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1428953, 2277733) };  // VR: tested
 			return func(a_object, a_data, a_function);
 		}
 

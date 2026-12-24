@@ -75,7 +75,7 @@ namespace RE
 		void Initialize(const hknpBodyQualityLibraryCinfo& a_cinfo)
 		{
 			using func_t = decltype(&hknpBodyQualityLibrary::Initialize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(959194, 2258930) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(959194, 2258930) };  // VR: tested
 			func(this, a_cinfo);
 		}
 

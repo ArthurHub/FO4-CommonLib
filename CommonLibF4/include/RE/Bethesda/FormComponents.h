@@ -1669,7 +1669,7 @@ namespace RE
 		[[nodiscard]] BGSLocalizedStrings::ScrapStringBuffer ResolveID(TESFile& a_file) const
 		{
 			using func_t = decltype(&BGSLocalizedStringDL::ResolveID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(458400, 2194239) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(458400, 2194239) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -1884,7 +1884,7 @@ namespace RE
 		static void LoadFlags(TESModel* a_model, TESFile* a_file)
 		{
 			using func_t = decltype(&TESModel::LoadFlags);
-			static REL::Relocation<func_t> func{ REL::VariantID(1201840, 2193296, 0x166C20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1201840, 2193296, 0x166C20) };  // VR: tested
 			return func(a_model, a_file);
 		}
 
@@ -1897,7 +1897,7 @@ namespace RE
 			std::uint32_t*& a_addons, std::int8_t& a_numAddons, BSResource::ID*& a_materials, std::int8_t& a_numMaterials, TESFile* a_file)
 		{
 			using func_t = decltype(&TESModel::LoadModelChildDataChunkIntoArrays);
-			static REL::Relocation<func_t> func{ REL::RelocationID(908241, 2193302) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(908241, 2193302) };  // VR: tested
 			return func(a_textures, a_numTextures, a_numTexturesSRGB, a_addons, a_numAddons, a_materials, a_numMaterials, a_file);
 		}
 
@@ -2282,7 +2282,7 @@ namespace RE
 		[[nodiscard]] static bool GetIsValidPackage(TESPackage* a_package, BSStringT<char>& a_error, TESForm* a_form)
 		{
 			using func_t = decltype(&PackageList::GetIsValidPackage);
-			static REL::Relocation<func_t> func{ REL::VariantID(351896, 2211906, 0x713F20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(351896, 2211906, 0x713F20) };  // VR: tested
 			return func(a_package, a_error, a_form);
 		}
 
@@ -2326,7 +2326,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer) const
 		{
 			using func_t = decltype(&TESAIForm::SaveGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(261971, 2192961) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(261971, 2192961) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -2337,7 +2337,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&TESAIForm::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(780477, 2192962) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(780477, 2192962) };  // VR: tested
 			return func(this, a_buffer);
 		}
 

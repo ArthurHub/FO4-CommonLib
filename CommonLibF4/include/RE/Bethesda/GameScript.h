@@ -957,7 +957,7 @@ namespace RE
 		inline bool AddItem(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_ref, FormOrInventoryObj a_item, std::uint32_t a_count, bool a_silent)
 		{
 			using func_t = decltype(&AddItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1212351, 2253375) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1212351, 2253375) };  // VR: tested
 			return func(a_vm, a_stackID, a_ref, a_item, a_count, a_silent);
 		}
 
@@ -968,7 +968,7 @@ namespace RE
 		inline bool DropFirstObject(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_ref, bool a_initiallyDisabled)
 		{
 			using func_t = decltype(&DropFirstObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1262754, 2253408) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1262754, 2253408) };  // VR: tested
 			return func(a_vm, a_stackID, a_ref, a_initiallyDisabled);
 		}
 
@@ -979,7 +979,7 @@ namespace RE
 		[[nodiscard]] inline TESForm* GetBaseObject(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, const RefrOrInventoryObj* a_self)
 		{
 			using func_t = decltype(&GetBaseObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(123860, 2253428) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(123860, 2253428) };  // VR: tested
 			return func(a_vm, a_stackID, a_self);
 		}
 
@@ -990,7 +990,7 @@ namespace RE
 		[[nodiscard]] inline std::int32_t ObjectReferenceGetItemCount(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_ref, TESForm* a_item)
 		{
 			using func_t = decltype(&ObjectReferenceGetItemCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(68900, 2253435) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(68900, 2253435) };  // VR: tested
 			return func(a_vm, a_stackID, a_ref, a_item);
 		}
 
@@ -1001,7 +1001,7 @@ namespace RE
 		inline void SetINIBool(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, void* a_self, const BSFixedString& a_name, bool a_value)
 		{
 			using func_t = decltype(&SetINIBool);
-			static REL::Relocation<func_t> func{ REL::RelocationID(123418, 2254508) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(123418, 2254508) };  // VR: tested
 			return func(a_vm, a_stackID, a_self, a_name, a_value);
 		}
 
@@ -1011,7 +1011,7 @@ namespace RE
 		inline void SetINIInt(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, void* a_self, const BSFixedString& a_name, std::int32_t a_value)
 		{
 			using func_t = decltype(&SetINIInt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(268747, 2254510) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(268747, 2254510) };  // VR: tested
 			return func(a_vm, a_stackID, a_self, a_name, a_value);
 		}
 
@@ -1022,7 +1022,7 @@ namespace RE
 		[[nodiscard]] inline TESForm* GetFormFromFile(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, void* a_self, std::uint32_t a_formID, const BSFixedString& a_fileName)
 		{
 			using func_t = decltype(&GetFormFromFile);
-			static REL::Relocation<func_t> func{ REL::VariantID(696739, 2252434, 0x1445D20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(696739, 2252434, 0x1445D20) };  // VR: tested
 			return func(a_vm, a_stackID, a_self, a_formID, a_fileName);
 		}
 

@@ -182,7 +182,7 @@ namespace RE
 		void PopulatePoseSequence(NiControllerSequence* a_pose, std::uint32_t a_numInterpolators, NiControllerSequence* a_partner, bool a_reset)
 		{
 			using func_t = decltype(&NiControllerSequence::PopulatePoseSequence);
-			static REL::Relocation<func_t> func{ REL::RelocationID(853472, 2271866) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(853472, 2271866) };  // VR: tested
 			return func(this, a_pose, a_numInterpolators, a_partner, a_reset);
 		}
 

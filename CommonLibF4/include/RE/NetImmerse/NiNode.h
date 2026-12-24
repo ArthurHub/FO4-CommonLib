@@ -123,7 +123,7 @@ namespace RE
 		[[nodiscard]] static bool SameTopology(NiAVObject* a_lhs, NiAVObject* a_rhs)
 		{
 			using func_t = decltype(&NiNode::SameTopology);
-			static REL::Relocation<func_t> func{ REL::RelocationID(944470, 2269970) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(944470, 2269970) };  // VR: tested
 			return func(a_lhs, a_rhs);
 		}
 

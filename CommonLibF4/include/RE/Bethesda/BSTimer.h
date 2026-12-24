@@ -36,7 +36,7 @@ namespace RE
 		static void UpdateGlobalTimeMultiplier()
 		{
 			using func_t = decltype(&BSTimer::UpdateGlobalTimeMultiplier);
-			static REL::Relocation<func_t> func{ REL::RelocationID(183659, 2267971) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(183659, 2267971) };  // VR: tested
 			return func();
 		}
 

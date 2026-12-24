@@ -79,7 +79,7 @@ namespace RE
 		static void VisitFormFactories(IFactoryVisitor& a_visitor)
 		{
 			using func_t = decltype(&IFormFactory::VisitFormFactories);
-			static REL::Relocation<func_t> func{ REL::VariantID(815795, 2193062, 0x1588C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(815795, 2193062, 0x1588C0) };  // VR: tested
 			return func(a_visitor);
 		}
 
@@ -89,7 +89,7 @@ namespace RE
 		static void VisitObjectFactories(IFactoryVisitor& a_visitor)
 		{
 			using func_t = decltype(&IFormFactory::VisitObjectFactories);
-			static REL::Relocation<func_t> func{ REL::VariantID(722797, 2193063, 0x158930) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(722797, 2193063, 0x158930) };  // VR: tested
 			return func(a_visitor);
 		}
 	};

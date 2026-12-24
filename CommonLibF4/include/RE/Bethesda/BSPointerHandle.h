@@ -259,7 +259,7 @@ namespace RE
 		static void Destroy(BSPointerHandle<T>& a_handle)
 		{
 			using func_t = decltype(&BSPointerHandleManagerInterface<T, Manager>::Destroy);
-			static REL::Relocation<func_t> func{ REL::RelocationID(290360, 2192436) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(290360, 2192436) };  // VR: tested
 			return func(a_handle);
 		}
 	};

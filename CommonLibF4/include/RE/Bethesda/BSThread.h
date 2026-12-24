@@ -29,7 +29,7 @@ namespace RE
 		bool Initialize(std::int32_t a_stackSize, const char* a_name)
 		{
 			using func_t = decltype(&BSThread::Initialize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(582748, 2268003) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(582748, 2268003) };  // VR: tested
 			return func(this, a_stackSize, a_name);
 		}
 
@@ -39,7 +39,7 @@ namespace RE
 		std::uint32_t CallThreadProc()
 		{
 			using func_t = decltype(&BSThread::CallThreadProc);
-			static REL::Relocation<func_t> func{ REL::VariantID(1079791, 2268179, 0x1B9F910) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1079791, 2268179, 0x1B9F910) };  // VR: tested
 			return func(this);
 		}
 
@@ -49,7 +49,7 @@ namespace RE
 		void Close()
 		{
 			using func_t = decltype(&BSThread::Close);
-			static REL::Relocation<func_t> func{ REL::RelocationID(834860, 2268004) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(834860, 2268004) };  // VR: tested
 			return func(this);
 		}
 
@@ -59,7 +59,7 @@ namespace RE
 		[[noreturn]] void Exit(std::uint64_t a_exitCode)
 		{
 			using func_t = decltype(&BSThread::Exit);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1446316, 2268005) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1446316, 2268005) };  // VR: tested
 			func(this, a_exitCode);
 			std::abort();
 		}
@@ -70,7 +70,7 @@ namespace RE
 		void SetName(const char* a_name)
 		{
 			using func_t = decltype(&BSThread::SetName);
-			static REL::Relocation<func_t> func{ REL::RelocationID(475488, 2720934) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(475488, 2720934) };  // VR: tested
 			return func(this, a_name);
 		}
 
@@ -80,7 +80,7 @@ namespace RE
 		void SetThreadProcessor(std::uint32_t a_processor)
 		{
 			using func_t = decltype(&BSThread::SetThreadProcessor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(741847, 2720933) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(741847, 2720933) };  // VR: tested
 			return func(this, a_processor);
 		}
 

@@ -3661,7 +3661,7 @@ namespace RE
 		[[nodiscard]] inline const BSFixedString& QFavoritesMenu()
 		{
 			using func_t = decltype(&QFavoritesMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1139013, 2284859) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1139013, 2284859) };  // VR: tested
 			return func();
 		}
 	}

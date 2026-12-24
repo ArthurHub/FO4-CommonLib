@@ -46,7 +46,7 @@ namespace RE
 			void AsString(hkStringPtr& a_result) const
 			{
 				using func_t = void (*)(const Type*, hkStringPtr*);
-				static REL::Relocation<func_t> func{ REL::VariantID(933712, 2262145, 0x19B7F00) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(933712, 2262145, 0x19B7F00) };  // VR: tested
 				func(this, std::addressof(a_result));
 			}
 
@@ -76,7 +76,7 @@ namespace RE
 			[[nodiscard]] std::uint32_t CalcHash() const
 			{
 				using func_t = std::uint32_t (Type::*)() const;
-				static REL::Relocation<func_t> func{ REL::RelocationID(1199914, 2262143) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1199914, 2262143) };  // VR: tested
 				return func(this);
 			}
 
@@ -87,7 +87,7 @@ namespace RE
 			[[nodiscard]] static std::uint32_t CalcHash(const Type* a_type)
 			{
 				using func_t = std::uint32_t (*)(const Type*);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1424287, 2262149) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1424287, 2262149) };  // VR: tested
 				return func(a_type);
 			}
 
@@ -99,7 +99,7 @@ namespace RE
 			[[nodiscard]] hkBool Equals(const Type& a_other) const
 			{
 				using func_t = hkBool (Type::*)(const Type&) const;
-				static REL::Relocation<func_t> func{ REL::RelocationID(453471, 2262150) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(453471, 2262150) };  // VR: tested
 				return func(this, a_other);
 			}
 
@@ -109,7 +109,7 @@ namespace RE
 			[[nodiscard]] Type* FindTerminal()
 			{
 				using func_t = decltype(&Type::FindTerminal);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1292990, 2262140) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1292990, 2262140) };  // VR: tested
 				return func(this);
 			}
 
@@ -117,7 +117,7 @@ namespace RE
 			[[nodiscard]] std::int32_t GetTupleSize() const
 			{
 				using func_t = decltype(&Type::GetTupleSize);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1026834, 2262141) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1026834, 2262141) };  // VR: tested
 				return func(this);
 			}
 
@@ -125,7 +125,7 @@ namespace RE
 			[[nodiscard]] const char* GetTypeName() const
 			{
 				using func_t = decltype(&Type::GetTypeName);
-				static REL::Relocation<func_t> func{ REL::RelocationID(322208, 2262142) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(322208, 2262142) };  // VR: tested
 				return func(this);
 			}
 

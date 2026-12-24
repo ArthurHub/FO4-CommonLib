@@ -192,7 +192,7 @@ namespace RE
 		HUDAmmoCounter* Ctor(const Scaleform::GFx::Value& a_parentObject, const char* a_relativePathToMember)
 		{
 			using func_t = decltype(&HUDAmmoCounter::Ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1240168, 2220031, 0xA0DB70) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1240168, 2220031, 0xA0DB70) };  // VR: tested
 			return func(this, a_parentObject, a_relativePathToMember);
 		}
 

@@ -53,7 +53,7 @@ namespace RE
 		[[nodiscard]] static NiExtraData* CreateObject()
 		{
 			using func_t = decltype(&NiExtraData::CreateObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(460910, 2269904, 0x1C15930) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(460910, 2269904, 0x1C15930) };  // VR: tested
 			return func();
 		}
 

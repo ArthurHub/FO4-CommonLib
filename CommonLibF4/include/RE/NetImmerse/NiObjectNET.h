@@ -74,7 +74,7 @@ namespace RE
 		void CheckLargeSize()
 		{
 			using func_t = decltype(&NiExtraDataContainer::CheckLargeSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1401312, 2721114) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1401312, 2721114) };  // VR: tested
 			return func(this);
 		}
 
@@ -85,7 +85,7 @@ namespace RE
 		[[nodiscard]] NiExtraDataContainer* Clone(NiCloningProcess& a_cloning) const
 		{
 			using func_t = decltype(&NiExtraDataContainer::Clone);
-			static REL::Relocation<func_t> func{ REL::RelocationID(965670, 2269894) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(965670, 2269894) };  // VR: tested
 			return func(this, a_cloning);
 		}
 
@@ -96,7 +96,7 @@ namespace RE
 		void MoveExtras(NiExtraDataContainer& a_source)
 		{
 			using func_t = decltype(&NiExtraDataContainer::MoveExtras);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1003786, 2269899) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1003786, 2269899) };  // VR: tested
 			return func(this, a_source);
 		}
 

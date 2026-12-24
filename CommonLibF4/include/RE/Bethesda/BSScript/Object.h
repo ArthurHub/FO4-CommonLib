@@ -120,7 +120,7 @@ namespace RE
 			void Construct()
 			{
 				using func_t = decltype(&Object::Construct);
-				static REL::Relocation<func_t> func{ REL::RelocationID(952854, 2314444) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(952854, 2314444) };  // VR: tested
 				return func(this);
 			}
 
@@ -142,7 +142,7 @@ namespace RE
 			void DestructVariables()
 			{
 				using func_t = decltype(&Object::DestructVariables);
-				static REL::Relocation<func_t> func{ REL::VariantID(579919, 2314446, 0x26BBD10) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(579919, 2314446, 0x26BBD10) };  // VR: tested
 				return func(this);
 			}
 
@@ -153,7 +153,7 @@ namespace RE
 			void DumpVarsPointingAtObjToLog(const char* a_prefix, std::uint64_t a_handle, ErrorLogger& a_log)
 			{
 				using func_t = decltype(&Object::DumpVarsPointingAtObjToLog);
-				static REL::Relocation<func_t> func{ REL::RelocationID(552545, 2314450) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(552545, 2314450) };  // VR: tested
 				return func(this, a_prefix, a_handle, a_log);
 			}
 
@@ -163,7 +163,7 @@ namespace RE
 			void LockForReset()
 			{
 				using func_t = decltype(&Object::LockForReset);
-				static REL::Relocation<func_t> func{ REL::VariantID(1485195, 2314442, 0x26BBAF0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1485195, 2314442, 0x26BBAF0) };  // VR: tested
 				return func(this);
 			}
 
@@ -174,7 +174,7 @@ namespace RE
 			void PreSave(IVMSaveLoadInterface& a_saveLoad)
 			{
 				using func_t = decltype(&Object::PreSave);
-				static REL::Relocation<func_t> func{ REL::RelocationID(216040, 2314432) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(216040, 2314432) };  // VR: tested
 				return func(this, a_saveLoad);
 			}
 
@@ -185,7 +185,7 @@ namespace RE
 			void Reset(std::uint32_t a_remainingProps)
 			{
 				using func_t = decltype(&Object::Reset);
-				static REL::Relocation<func_t> func{ REL::RelocationID(234434, 2314445) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(234434, 2314445) };  // VR: tested
 				return func(this, a_remainingProps);
 			}
 
@@ -196,7 +196,7 @@ namespace RE
 			bool SaveObject(BSStorage& a_storage, IVMSaveLoadInterface& a_saveLoad, IVirtualMachine& a_vm)
 			{
 				using func_t = decltype(&Object::SaveObject);
-				static REL::Relocation<func_t> func{ REL::RelocationID(999940, 2314433) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(999940, 2314433) };  // VR: tested
 				return func(this, a_storage, a_saveLoad, a_vm);
 			}
 
@@ -206,7 +206,7 @@ namespace RE
 			void UnlockForReset()
 			{
 				using func_t = decltype(&Object::UnlockForReset);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1219094, 2314443) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1219094, 2314443) };  // VR: tested
 				return func(this);
 			}
 
@@ -217,7 +217,7 @@ namespace RE
 			static bool LoadObject(Object* a_object, BSStorage& a_storage, IVMSaveLoadInterface& a_saveLoad, IVirtualMachine& a_vm, bool& a_unk5, std::uint32_t& a_unk6)
 			{
 				using func_t = decltype(&Object::LoadObject);
-				static REL::Relocation<func_t> func{ REL::RelocationID(745082, 2314435) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(745082, 2314435) };  // VR: tested
 				return func(a_object, a_storage, a_saveLoad, a_vm, a_unk5, a_unk6);
 			}
 

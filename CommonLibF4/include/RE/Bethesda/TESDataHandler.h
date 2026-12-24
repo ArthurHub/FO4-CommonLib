@@ -319,7 +319,7 @@ namespace RE
 		bool ConstructObjectList(TESFile* a_file, bool a_firstFile)
 		{
 			using func_t = decltype(&TESDataHandler::ConstructObjectList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1043280, 2192326) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1043280, 2192326) };  // VR: tested
 			return func(this, a_file, a_firstFile);
 		}
 

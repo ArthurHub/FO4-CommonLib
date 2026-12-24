@@ -170,7 +170,7 @@ namespace RE
 		[[nodiscard]] NiObjectGroup* GetGroupFromID(std::uint32_t a_id) const
 		{
 			using func_t = decltype(&NiStream::GetGroupFromID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(479977, 2270596) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(479977, 2270596) };  // VR: tested
 			return func(this, a_id);
 		}
 
@@ -181,7 +181,7 @@ namespace RE
 		bool GetNextSearchPath(char* a_path, std::uint32_t a_size)
 		{
 			using func_t = decltype(&NiStream::GetNextSearchPath);
-			static REL::Relocation<func_t> func{ REL::VariantID(957024, 2270605, 0x1C3AE20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(957024, 2270605, 0x1C3AE20) };  // VR: tested
 			return func(this, a_path, a_size);
 		}
 
@@ -191,7 +191,7 @@ namespace RE
 		void RemoveObject(NiObject* a_object)
 		{
 			using func_t = decltype(&NiStream::RemoveObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(1190872, 2270571, 0x1C39B00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1190872, 2270571, 0x1C39B00) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -201,7 +201,7 @@ namespace RE
 		void SetFilePath(const char* a_path)
 		{
 			using func_t = decltype(&NiStream::SetFilePath);
-			static REL::Relocation<func_t> func{ REL::VariantID(1489350, 2270604, 0x1C3ADC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1489350, 2270604, 0x1C3ADC0) };  // VR: tested
 			return func(this, a_path);
 		}
 

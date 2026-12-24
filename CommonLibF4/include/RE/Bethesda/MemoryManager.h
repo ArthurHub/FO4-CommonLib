@@ -364,7 +364,7 @@ namespace RE
 		void CleanCompactingStore(bool a_arg)
 		{
 			using func_t = decltype(&MemoryManager::CleanCompactingStore);
-			static REL::Relocation<func_t> func{ REL::RelocationID(364987, 2267847) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(364987, 2267847) };  // VR: tested
 			return func(this, a_arg);
 		}
 
@@ -419,7 +419,7 @@ namespace RE
 		static void UpdateInitState(MemoryManager* a_storage, std::uint32_t* a_state)
 		{
 			using func_t = decltype(&MemoryManager::UpdateInitState);
-			static REL::Relocation<func_t> func{ REL::RelocationID(597736, 2267875) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(597736, 2267875) };  // VR: tested
 			return func(a_storage, a_state);
 		}
 

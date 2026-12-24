@@ -76,7 +76,7 @@ namespace RE
 		std::uint64_t GetActualFilePosition()
 		{
 			using func_t = decltype(&NiFile::GetActualFilePosition);
-			static REL::Relocation<func_t> func{ REL::VariantID(886012, 2268566, 0x1BA4410) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(886012, 2268566, 0x1BA4410) };  // VR: tested
 			return func(this);
 		}
 
@@ -86,7 +86,7 @@ namespace RE
 		static bool DefaultCreateDirectoryFunc(const char* a_path)
 		{
 			using func_t = decltype(&NiFile::DefaultCreateDirectoryFunc);
-			static REL::Relocation<func_t> func{ REL::VariantID(1044940, 2721003, 0x1BA4570) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1044940, 2721003, 0x1BA4570) };  // VR: tested
 			return func(a_path);
 		}
 
@@ -96,7 +96,7 @@ namespace RE
 		static bool DefaultDirectoryExistsFunc(const char* a_path)
 		{
 			using func_t = decltype(&NiFile::DefaultDirectoryExistsFunc);
-			static REL::Relocation<func_t> func{ REL::VariantID(340202, 2268571, 0x1BA4590) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(340202, 2268571, 0x1BA4590) };  // VR: tested
 			return func(a_path);
 		}
 
@@ -107,7 +107,7 @@ namespace RE
 		static bool DefaultFileAccessFunc(const char* a_path, OpenMode a_mode)
 		{
 			using func_t = decltype(&NiFile::DefaultFileAccessFunc);
-			static REL::Relocation<func_t> func{ REL::VariantID(9587, 2268638, 0x1BA5D50) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(9587, 2268638, 0x1BA5D50) };  // VR: tested
 			return func(a_path, a_mode);
 		}
 
@@ -118,7 +118,7 @@ namespace RE
 		[[nodiscard]] static NiFile* DefaultFileCreateFunc(const char* a_path, OpenMode a_mode, std::uint32_t a_bufferSize)
 		{
 			using func_t = decltype(&NiFile::DefaultFileCreateFunc);
-			static REL::Relocation<func_t> func{ REL::RelocationID(808322, 2268637) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(808322, 2268637) };  // VR: tested
 			return func(a_path, a_mode, a_bufferSize);
 		}
 
@@ -128,7 +128,7 @@ namespace RE
 		static void SetFileAccessFunc(bool (*a_func)(const char*, OpenMode))
 		{
 			using func_t = decltype(&NiFile::SetFileAccessFunc);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1101724, 2268631) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1101724, 2268631) };  // VR: tested
 			return func(a_func);
 		}
 
@@ -138,7 +138,7 @@ namespace RE
 		static void SetFileCreateFunc(NiFile* (*a_func)(const char*, OpenMode, std::uint32_t))
 		{
 			using func_t = decltype(&NiFile::SetFileCreateFunc);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1367358, 2268630) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367358, 2268630) };  // VR: tested
 			return func(a_func);
 		}
 

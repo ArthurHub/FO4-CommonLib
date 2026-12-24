@@ -683,7 +683,7 @@ namespace RE
 		void ReplaceRefModel(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESNPC::ReplaceRefModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(203719, 2207456) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(203719, 2207456) };  // VR: tested
 			return func(this, a_ref);
 		}
 

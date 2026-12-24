@@ -41,7 +41,7 @@ namespace RE
 			void Enable(bool a_enable)
 			{
 				using func_t = decltype(&Streamer::Enable);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1577815, 2268829) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1577815, 2268829) };  // VR: tested
 				return func(this, a_enable);
 			}
 
@@ -51,7 +51,7 @@ namespace RE
 			void RegisterPath(ID& a_id, const BSFixedString& a_path)
 			{
 				using func_t = decltype(&Streamer::RegisterPath);
-				static REL::Relocation<func_t> func{ REL::RelocationID(238598, 2268837) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(238598, 2268837) };  // VR: tested
 				return func(this, a_id, a_path);
 			}
 
@@ -65,7 +65,7 @@ namespace RE
 				std::uint32_t* a_signal, std::uint32_t& a_blocks, std::uint64_t* a_read, bool a_unk10, BSEventFlag* a_event)
 			{
 				using func_t = bool (Streamer::*)(BSSystemFile*, ID&, void*, std::uint64_t, std::uint64_t, std::uint32_t, std::uint32_t*, std::uint32_t&, std::uint64_t*, bool, BSEventFlag*);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1472527, 2268842) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1472527, 2268842) };  // VR: tested
 				return func(this, a_file, a_id, a_buffer, a_size, a_offset, a_priority, a_signal, a_blocks, a_read, a_unk10, a_event);
 			}
 
@@ -77,7 +77,7 @@ namespace RE
 				std::uint32_t* a_signal, std::uint64_t* a_read, bool a_unk9, BSEventFlag* a_event)
 			{
 				using func_t = bool (Streamer::*)(BSSystemFile*, ID&, void*, std::uint64_t, std::uint64_t, std::uint32_t, std::uint32_t*, std::uint64_t*, bool, BSEventFlag*);
-				static REL::Relocation<func_t> func{ REL::RelocationID(646993, 2268843) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(646993, 2268843) };  // VR: tested
 				return func(this, a_file, a_id, a_buffer, a_size, a_offset, a_priority, a_signal, a_read, a_unk9, a_event);
 			}
 
@@ -88,7 +88,7 @@ namespace RE
 			bool RequestAt(BSSystemFile* a_file, ID& a_id, std::uint64_t a_offset, std::uint64_t a_size, std::uint32_t a_priority, BSEventFlag* a_event)
 			{
 				using func_t = decltype(&Streamer::RequestAt);
-				static REL::Relocation<func_t> func{ REL::RelocationID(366945, 0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(366945, 0) };  // VR: tested
 				return func(this, a_file, a_id, a_offset, a_size, a_priority, a_event);
 			}
 
@@ -98,7 +98,7 @@ namespace RE
 			void WaitOnSignalCount(std::uint32_t* a_signal, std::uint32_t a_count, bool a_unk3, BSEventFlag* a_event)
 			{
 				using func_t = decltype(&Streamer::WaitOnSignalCount);
-				static REL::Relocation<func_t> func{ REL::RelocationID(316643, 2268849) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(316643, 2268849) };  // VR: tested
 				return func(this, a_signal, a_count, a_unk3, a_event);
 			}
 		};
@@ -297,7 +297,7 @@ namespace RE
 		static std::uint32_t CopyFileA(const char* a_from, const char* a_to, bool a_failIfExists)
 		{
 			using func_t = decltype(&BSSystemFile::CopyFileA);
-			static REL::Relocation<func_t> func{ REL::VariantID(711174, 2268772, 0x1BC6E00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(711174, 2268772, 0x1BC6E00) };  // VR: tested
 			return func(a_from, a_to, a_failIfExists);
 		}
 
@@ -308,7 +308,7 @@ namespace RE
 		bool DoClose()
 		{
 			using func_t = decltype(&BSSystemFile::DoClose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1398401, 2268787) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1398401, 2268787) };  // VR: tested
 			return func(this);
 		}
 
@@ -319,7 +319,7 @@ namespace RE
 		static bool InvokeErrorCallback(const char* a_path, std::uint32_t a_operation, std::int32_t a_error)
 		{
 			using func_t = decltype(&BSSystemFile::InvokeErrorCallback);
-			static REL::Relocation<func_t> func{ REL::VariantID(686522, 2268758, 0x1BC68D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(686522, 2268758, 0x1BC68D0) };  // VR: tested
 			return func(a_path, a_operation, a_error);
 		}
 

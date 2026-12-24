@@ -319,7 +319,7 @@ namespace RE::BGSMod
 			void Load(TESFile* a_file)
 			{
 				using func_t = decltype(&Items::Load);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1159322, 2189241) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1159322, 2189241) };  // VR: tested
 				return func(this, a_file);
 			}
 

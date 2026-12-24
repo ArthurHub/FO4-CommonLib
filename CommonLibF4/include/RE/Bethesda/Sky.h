@@ -165,7 +165,7 @@ namespace RE
 		void SetColor(NiColor& a_color, COLOR_BLEND* a_blend, float a_add)
 		{
 			using func_t = decltype(&Sky::SetColor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1447162, 2208855) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1447162, 2208855) };  // VR: tested
 			return func(this, a_color, a_blend, a_add);
 		}
 

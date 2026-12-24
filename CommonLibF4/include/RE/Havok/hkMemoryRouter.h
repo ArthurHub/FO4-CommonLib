@@ -78,7 +78,7 @@ namespace RE
 		void ResetPeakMemoryStatistics()
 		{
 			using func_t = decltype(&hkMemoryRouter::ResetPeakMemoryStatistics);
-			static REL::Relocation<func_t> func{ REL::VariantID(290373, 2255549, 0x1534D50) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(290373, 2255549, 0x1534D50) };  // VR: tested
 			func(this);
 		}
 

@@ -52,7 +52,7 @@ namespace RE
 		void ReferDestructorNullOut(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&ProcessLists::ReferDestructorNullOut);
-			static REL::Relocation<func_t> func{ REL::RelocationID(401853, 2234045) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(401853, 2234045) };  // VR: tested
 			return func(this, a_ref);
 		}
 

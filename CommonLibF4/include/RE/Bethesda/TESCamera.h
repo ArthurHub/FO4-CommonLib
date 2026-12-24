@@ -618,7 +618,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&PlayerCamera::SaveGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(168565, 2248411, 0x12CEEF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(168565, 2248411, 0x12CEEF0) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -629,7 +629,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&PlayerCamera::LoadGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(617926, 2248412, 0x12CF4E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(617926, 2248412, 0x12CF4E0) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -640,7 +640,7 @@ namespace RE
 		void Revert(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&PlayerCamera::Revert);
-			static REL::Relocation<func_t> func{ REL::VariantID(44384, 2248413, 0x12CF910) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(44384, 2248413, 0x12CF910) };  // VR: tested
 			return func(this, a_buffer);
 		}
 

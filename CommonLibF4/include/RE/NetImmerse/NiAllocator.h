@@ -72,7 +72,7 @@ namespace RE
 		void Init(std::size_t a_blockSize, std::uint8_t a_blocks)
 		{
 			using func_t = decltype(&Chunk::Init);
-			static REL::Relocation<func_t> func{ REL::VariantID(777837, 2268650, 0x1BA6670) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(777837, 2268650, 0x1BA6670) };  // VR: tested
 			return func(this, a_blockSize, a_blocks);
 		}
 

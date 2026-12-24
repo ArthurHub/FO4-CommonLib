@@ -26,7 +26,7 @@ namespace RE
 		void Snap()
 		{
 			using func_t = decltype(&NiQuaternion::Snap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(948403, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(948403, 0) };  // VR: tested
 			return func(this);
 		}
 

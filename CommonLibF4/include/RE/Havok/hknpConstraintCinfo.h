@@ -97,7 +97,7 @@ namespace RE
 		void Init(const hknpConstraintCinfo& a_cinfo, hknpConstraintId a_id)
 		{
 			using func_t = decltype(&hknpConstraint::Init);
-			static REL::Relocation<func_t> func{ REL::RelocationID(269044, 2258787) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(269044, 2258787) };  // VR: tested
 			func(this, a_cinfo, a_id);
 		}
 
@@ -108,7 +108,7 @@ namespace RE
 		void Destroy(std::uint32_t a_flags)
 		{
 			using func_t = decltype(&hknpConstraint::Destroy);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1273873, 2255806) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1273873, 2255806) };  // VR: tested
 			func(this, a_flags);
 		}
 

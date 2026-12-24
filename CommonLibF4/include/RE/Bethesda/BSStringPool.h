@@ -128,7 +128,7 @@ namespace RE
 		static void Iterate(IterationCallback& a_callback)
 		{
 			using func_t = decltype(&BSStringPool::Iterate);
-			static REL::Relocation<func_t> func{ REL::VariantID(761003, 2268663, 0x1BC13A0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(761003, 2268663, 0x1BC13A0) };  // VR: tested
 			return func(a_callback);
 		}
 	};

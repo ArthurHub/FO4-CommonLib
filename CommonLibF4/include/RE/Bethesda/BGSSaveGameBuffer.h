@@ -154,7 +154,7 @@ namespace RE
 		void ShiftBuffer(std::uint32_t a_offset, std::int32_t a_shift)
 		{
 			using func_t = decltype(&BGSSaveGameBuffer::ShiftBuffer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(991251, 2228324) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(991251, 2228324) };  // VR: tested
 			return func(this, a_offset, a_shift);
 		}
 

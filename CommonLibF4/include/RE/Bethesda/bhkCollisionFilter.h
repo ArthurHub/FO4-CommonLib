@@ -31,7 +31,7 @@ namespace RE
 		bhkCollisionFilter* ctor()
 		{
 			using func_t = decltype(&bhkCollisionFilter::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(427367, 2278060) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(427367, 2278060) };  // VR: tested
 			return func(this);
 		}
 

@@ -107,7 +107,7 @@ namespace RE::Scaleform::Render
 			void AddToPropagateImpl()
 			{
 				using func_t = decltype(&Entry::AddToPropagateImpl);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1463104, 2288262) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1463104, 2288262) };  // VR: tested
 				return func(this);
 			}
 
@@ -118,7 +118,7 @@ namespace RE::Scaleform::Render
 			EntryData* GetWritableData(std::uint32_t a_changeBits)
 			{
 				using func_t = decltype(&Entry::GetWritableData);
-				static REL::Relocation<func_t> func{ REL::RelocationID(143615, 2288269) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(143615, 2288269) };  // VR: tested
 				return func(this, a_changeBits);
 			}
 		};
@@ -313,7 +313,7 @@ namespace RE::Scaleform::Render
 			void Shutdown(bool a_wait)
 			{
 				using func_t = decltype(&Context::Shutdown);
-				static REL::Relocation<func_t> func{ REL::RelocationID(81001, 2288260) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(81001, 2288260) };  // VR: tested
 				return func(this, a_wait);
 			}
 
@@ -323,7 +323,7 @@ namespace RE::Scaleform::Render
 			void DestroySnapshot(Snapshot* a_snapshot)
 			{
 				using func_t = decltype(&Context::DestroySnapshot);
-				static REL::Relocation<func_t> func{ REL::RelocationID(264493, 2288268) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(264493, 2288268) };  // VR: tested
 				return func(this, a_snapshot);
 			}
 
@@ -334,7 +334,7 @@ namespace RE::Scaleform::Render
 			void HandleFinalizingSnapshot()
 			{
 				using func_t = decltype(&Context::HandleFinalizingSnapshot);
-				static REL::Relocation<func_t> func{ REL::RelocationID(302562, 2288270) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(302562, 2288270) };  // VR: tested
 				return func(this);
 			}
 
@@ -345,7 +345,7 @@ namespace RE::Scaleform::Render
 			void ShutdownRenderingNoLock()
 			{
 				using func_t = decltype(&Context::ShutdownRenderingNoLock);
-				static REL::Relocation<func_t> func{ REL::RelocationID(247655, 2288273) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(247655, 2288273) };  // VR: tested
 				return func(this);
 			}
 

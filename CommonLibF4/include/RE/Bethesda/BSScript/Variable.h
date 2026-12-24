@@ -217,7 +217,7 @@ namespace RE
 			void PreSave(IVMSaveLoadInterface& a_saveLoad)
 			{
 				using func_t = decltype(&Variable::PreSave);
-				static REL::Relocation<func_t> func{ REL::RelocationID(287744, 2314479) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(287744, 2314479) };  // VR: tested
 				return func(this, a_saveLoad);
 			}
 

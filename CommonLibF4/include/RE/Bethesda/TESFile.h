@@ -112,7 +112,7 @@ namespace RE
 		void AllocateBuffer(std::uint64_t a_size)
 		{
 			using func_t = decltype(&BSFile::AllocateBuffer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1014032, 2268959) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1014032, 2268959) };  // VR: tested
 			return func(this, a_size);
 		}
 
@@ -124,7 +124,7 @@ namespace RE
 		void CheckIsGood()
 		{
 			using func_t = decltype(&BSFile::CheckIsGood);
-			static REL::Relocation<func_t> func{ REL::RelocationID(762126, 2268958) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(762126, 2268958) };  // VR: tested
 			return func(this);
 		}
 
@@ -135,7 +135,7 @@ namespace RE
 		void EnableReadThroughStreamer(bool a_enable, std::uint32_t a_priority)
 		{
 			using func_t = decltype(&BSFile::EnableReadThroughStreamer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(515710, 2268935) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(515710, 2268935) };  // VR: tested
 			return func(this, a_enable, a_priority);
 		}
 
@@ -147,7 +147,7 @@ namespace RE
 		std::uint64_t ReadUsingExtraFeatures(void* a_buffer, std::uint64_t a_size)
 		{
 			using func_t = decltype(&BSFile::ReadUsingExtraFeatures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(696568, 2268956) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(696568, 2268956) };  // VR: tested
 			return func(this, a_buffer, a_size);
 		}
 
@@ -157,7 +157,7 @@ namespace RE
 		std::uint64_t WriteString(const BSFixedStringCS& a_string, bool a_withNull)
 		{
 			using func_t = std::uint64_t (BSFile::*)(const BSFixedStringCS&, bool);
-			static REL::Relocation<func_t> func{ REL::VariantID(1535595, 2268948, 0x1BD51A0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1535595, 2268948, 0x1BD51A0) };  // VR: tested
 			return func(this, a_string, a_withNull);
 		}
 
@@ -167,7 +167,7 @@ namespace RE
 		std::uint64_t WriteString(const BSFixedStringWCS& a_string, bool a_withNull)
 		{
 			using func_t = std::uint64_t (BSFile::*)(const BSFixedStringWCS&, bool);
-			static REL::Relocation<func_t> func{ REL::VariantID(46290, 2268947, 0x1BD5130) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(46290, 2268947, 0x1BD5130) };  // VR: tested
 			return func(this, a_string, a_withNull);
 		}
 
@@ -728,7 +728,7 @@ namespace RE
 		TES_RETURN_CODE AddChunk(CHUNK_ID a_chunkID, const void* a_data, std::uint32_t a_size)
 		{
 			using func_t = decltype(&TESFile::AddChunk);
-			static REL::Relocation<func_t> func{ REL::VariantID(824665, 2192545, 0x1389F0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(824665, 2192545, 0x1389F0) };  // VR: tested
 			return func(this, a_chunkID, a_data, a_size);
 		}
 
@@ -751,7 +751,7 @@ namespace RE
 		bool ChangeBufferSize(std::int32_t a_size)
 		{
 			using func_t = decltype(&TESFile::ChangeBufferSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(352143, 2192567) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(352143, 2192567) };  // VR: tested
 			return func(this, a_size);
 		}
 
@@ -761,7 +761,7 @@ namespace RE
 		void ClearMasterLists()
 		{
 			using func_t = decltype(&TESFile::ClearMasterLists);
-			static REL::Relocation<func_t> func{ REL::VariantID(1471546, 2192564, 0x139570) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1471546, 2192564, 0x139570) };  // VR: tested
 			return func(this);
 		}
 
@@ -772,7 +772,7 @@ namespace RE
 		TES_RETURN_CODE CloseForm()
 		{
 			using func_t = decltype(&TESFile::CloseForm);
-			static REL::Relocation<func_t> func{ REL::VariantID(1249821, 2192546, 0x138B20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1249821, 2192546, 0x138B20) };  // VR: tested
 			return func(this);
 		}
 
@@ -784,7 +784,7 @@ namespace RE
 		std::uint32_t CopyCurrentFormToBuffer(void* a_buffer, std::uint32_t a_size)
 		{
 			using func_t = decltype(&TESFile::CopyCurrentFormToBuffer);
-			static REL::Relocation<func_t> func{ REL::VariantID(388792, 2192535, 0x138270) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(388792, 2192535, 0x138270) };  // VR: tested
 			return func(this, a_buffer, a_size);
 		}
 
@@ -795,7 +795,7 @@ namespace RE
 		void DecompressCurrentForm()
 		{
 			using func_t = decltype(&TESFile::DecompressCurrentForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(116758, 2192561) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(116758, 2192561) };  // VR: tested
 			return func(this);
 		}
 
@@ -815,7 +815,7 @@ namespace RE
 		bool DeleteTES()
 		{
 			using func_t = decltype(&TESFile::DeleteTES);
-			static REL::Relocation<func_t> func{ REL::VariantID(739156, 2192492, 0x135800) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(739156, 2192492, 0x135800) };  // VR: tested
 			return func(this);
 		}
 
@@ -825,7 +825,7 @@ namespace RE
 		bool GetCreateTime(::_SYSTEMTIME* a_time)
 		{
 			using func_t = decltype(&TESFile::GetCreateTime);
-			static REL::Relocation<func_t> func{ REL::VariantID(1119444, 2192499, 0x1363B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1119444, 2192499, 0x1363B0) };  // VR: tested
 			return func(this, a_time);
 		}
 
@@ -836,7 +836,7 @@ namespace RE
 		ENUM_FORM_ID GetFormAtOffset(std::uint32_t a_offset)
 		{
 			using func_t = decltype(&TESFile::GetFormAtOffset);
-			static REL::Relocation<func_t> func{ REL::VariantID(1359382, 2192534, 0x138220) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1359382, 2192534, 0x138220) };  // VR: tested
 			return func(this, a_offset);
 		}
 
@@ -846,7 +846,7 @@ namespace RE
 		bool GetLastWriteTime(::_SYSTEMTIME* a_time)
 		{
 			using func_t = decltype(&TESFile::GetLastWriteTime);
-			static REL::Relocation<func_t> func{ REL::VariantID(1292259, 2192500, 0x1363F0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1292259, 2192500, 0x1363F0) };  // VR: tested
 			return func(this, a_time);
 		}
 
@@ -857,7 +857,7 @@ namespace RE
 		void GetTESFormNoRet()
 		{
 			using func_t = decltype(&TESFile::GetTESFormNoRet);
-			static REL::Relocation<func_t> func{ REL::VariantID(696543, 2192529, 0x137EE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(696543, 2192529, 0x137EE0) };  // VR: tested
 			return func(this);
 		}
 
@@ -878,7 +878,7 @@ namespace RE
 		void LoadForm(TESForm* a_form)
 		{
 			using func_t = decltype(&TESFile::LoadForm);
-			static REL::Relocation<func_t> func{ REL::VariantID(1183915, 2192544, 0x138950) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1183915, 2192544, 0x138950) };  // VR: tested
 			return func(this, a_form);
 		}
 
@@ -889,7 +889,7 @@ namespace RE
 		bool MastersChecked(BSSimpleList<TESFile*>* a_files)
 		{
 			using func_t = decltype(&TESFile::MastersChecked);
-			static REL::Relocation<func_t> func{ REL::VariantID(1465159, 2192501, 0x136430) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1465159, 2192501, 0x136430) };  // VR: tested
 			return func(this, a_files);
 		}
 
@@ -900,7 +900,7 @@ namespace RE
 		void OpenGroup(FORM* a_group)
 		{
 			using func_t = decltype(&TESFile::OpenGroup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(913214, 2192519) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(913214, 2192519) };  // VR: tested
 			return func(this, a_group);
 		}
 
@@ -910,7 +910,7 @@ namespace RE
 		void SetFile(BSFile* a_file)
 		{
 			using func_t = decltype(&TESFile::SetFile);
-			static REL::Relocation<func_t> func{ REL::VariantID(396485, 2192558, 0x138FB0, 4476853) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(396485, 2192558, 0x138FB0, 4476853) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -920,7 +920,7 @@ namespace RE
 		bool SetFilename(const char* a_name)
 		{
 			using func_t = decltype(&TESFile::SetFilename);
-			static REL::Relocation<func_t> func{ REL::VariantID(240622, 2192541, 0x138760) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(240622, 2192541, 0x138760) };  // VR: tested
 			return func(this, a_name);
 		}
 
@@ -931,7 +931,7 @@ namespace RE
 		void StartAndEndGroupsForForm(TESForm* a_form)
 		{
 			using func_t = decltype(&TESFile::StartAndEndGroupsForForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(73993, 2192523) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(73993, 2192523) };  // VR: tested
 			return func(this, a_form);
 		}
 
@@ -942,7 +942,7 @@ namespace RE
 		TES_RETURN_CODE StartForm(TESForm* a_form)
 		{
 			using func_t = decltype(&TESFile::StartForm);
-			static REL::Relocation<func_t> func{ REL::VariantID(931577, 2192543, 0x138860) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(931577, 2192543, 0x138860) };  // VR: tested
 			return func(this, a_form);
 		}
 

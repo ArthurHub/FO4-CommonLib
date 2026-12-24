@@ -105,7 +105,7 @@ namespace RE
 		bool SlowToEulerAngleXYZ(NiPoint3& a_angles) const
 		{
 			using func_t = decltype(&NiMatrix3::SlowToEulerAngleXYZ);
-			static REL::Relocation<func_t> func{ REL::VariantID(1202538, 2269811, 0x1C0FFD0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1202538, 2269811, 0x1C0FFD0) };  // VR: tested
 			return func(this, a_angles);
 		}
 
@@ -116,7 +116,7 @@ namespace RE
 		bool SlowToEulerAngleZXY(NiPoint3& a_angles) const
 		{
 			using func_t = decltype(&NiMatrix3::SlowToEulerAngleZXY);
-			static REL::Relocation<func_t> func{ REL::VariantID(1454738, 2269812, 0x1C100C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1454738, 2269812, 0x1C100C0) };  // VR: tested
 			return func(this, a_angles);
 		}
 
@@ -127,7 +127,7 @@ namespace RE
 		static void TransformVerticesAndNormals(const NiMatrix3& a_rotate, const NiPoint3& a_translate, std::uint32_t a_count, const NiPoint3* a_inVertices, NiPoint3* a_outVertices, const NiPoint3* a_inNormals, NiPoint3* a_outNormals)
 		{
 			using func_t = decltype(&NiMatrix3::TransformVerticesAndNormals);
-			static REL::Relocation<func_t> func{ REL::VariantID(1072478, 2269821, 0x1C118D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1072478, 2269821, 0x1C118D0) };  // VR: tested
 			return func(a_rotate, a_translate, a_count, a_inVertices, a_outVertices, a_inNormals, a_outNormals);
 		}
 
@@ -138,7 +138,7 @@ namespace RE
 		bool Tridiagonal(float* a_diagonal, float* a_subdiagonal)
 		{
 			using func_t = decltype(&NiMatrix3::Tridiagonal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(789966, 2269828) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(789966, 2269828) };  // VR: tested
 			return func(this, a_diagonal, a_subdiagonal);
 		}
 
@@ -149,7 +149,7 @@ namespace RE
 		void EigenSolveSymmetric(float* a_diagonal, NiPoint3* a_axes) const
 		{
 			using func_t = decltype(&NiMatrix3::EigenSolveSymmetric);
-			static REL::Relocation<func_t> func{ REL::RelocationID(793017, 2269823) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(793017, 2269823) };  // VR: tested
 			return func(this, a_diagonal, a_axes);
 		}
 

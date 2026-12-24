@@ -280,7 +280,7 @@ namespace RE
 	inline void PauseUnpauseSFXCategories(bool a_pause, std::uint16_t a_fadeTime)
 	{
 		using func_t = decltype(&PauseUnpauseSFXCategories);
-		static REL::Relocation<func_t> func{ REL::RelocationID(524693, 0) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(524693, 0) };  // VR: tested
 		return func(a_pause, a_fadeTime);
 	}
 }

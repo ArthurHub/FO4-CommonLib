@@ -114,7 +114,7 @@ namespace RE
 		static void AddMovingSoundCallback(NiAVObject* a_object)
 		{
 			using func_t = decltype(&BSFadeNode::AddMovingSoundCallback);
-			static REL::Relocation<func_t> func{ REL::VariantID(1575565, 2316474, 0x27A9280) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1575565, 2316474, 0x27A9280) };  // VR: tested
 			return func(a_object);
 		}
 

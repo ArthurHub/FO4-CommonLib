@@ -29,7 +29,7 @@ namespace RE::BSResource::SDirectory2
 		static void ReleaseReader(Cursor* a_cursor)
 		{
 			using func_t = decltype(&HandlePolicy::ReleaseReader);
-			static REL::Relocation<func_t> func{ REL::RelocationID(130524, 2269302) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(130524, 2269302) };  // VR: tested
 			return func(a_cursor);
 		}
 
@@ -39,7 +39,7 @@ namespace RE::BSResource::SDirectory2
 		static void ReleaseWriter(Cursor* a_cursor)
 		{
 			using func_t = decltype(&HandlePolicy::ReleaseWriter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1180816, 2269303) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1180816, 2269303) };  // VR: tested
 			return func(a_cursor);
 		}
 	};

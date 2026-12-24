@@ -56,7 +56,7 @@ namespace RE
 			std::uint32_t RequestEntryAction(EntryBase* a_entry, RequestAction& a_action, std::uint32_t a_priority)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::RequestEntryAction);
-				static REL::Relocation<func_t> func{ REL::RelocationID(807736, 2269457) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(807736, 2269457) };  // VR: tested
 				return func(this, a_entry, a_action, a_priority);
 			}
 
@@ -67,7 +67,7 @@ namespace RE
 			bool DemandEntryAction(const char* a_name, EntryBase* a_entry, BSTSmartPointer<Stream>& a_stream, RequestAction& a_action, bool a_unk5)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::DemandEntryAction);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1125456, 2269458) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1125456, 2269458) };  // VR: tested
 				return func(this, a_name, a_entry, a_stream, a_action, a_unk5);
 			}
 
@@ -77,7 +77,7 @@ namespace RE
 			static void PostDemandEntryAction(EntryBase* a_entry)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::PostDemandEntryAction);
-				static REL::Relocation<func_t> func{ REL::RelocationID(127278, 2269459) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(127278, 2269459) };  // VR: tested
 				return func(a_entry);
 			}
 
@@ -88,7 +88,7 @@ namespace RE
 			[[nodiscard]] static ErrorCode GetOrCreateEntryStream(EntryBase* a_entry, const char* a_name, Location* a_location, BSTSmartPointer<Stream>& a_stream)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::GetOrCreateEntryStream);
-				static REL::Relocation<func_t> func{ REL::RelocationID(33727, 2269460) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(33727, 2269460) };  // VR: tested
 				return func(a_entry, a_name, a_location, a_stream);
 			}
 
@@ -99,7 +99,7 @@ namespace RE
 			std::uint32_t LoadEntryFromQueueAction(const char* a_name, EntryBase* a_entry, BSTSmartPointer<Stream>& a_stream, bool a_unk4)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::LoadEntryFromQueueAction);
-				static REL::Relocation<func_t> func{ REL::RelocationID(990737, 2269461) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(990737, 2269461) };  // VR: tested
 				return func(this, a_name, a_entry, a_stream, a_unk4);
 			}
 
@@ -110,7 +110,7 @@ namespace RE
 			static bool PostLoadEntryFromQueueAction(EntryBase* a_entry)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::PostLoadEntryFromQueueAction);
-				static REL::Relocation<func_t> func{ REL::RelocationID(431227, 2269462) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(431227, 2269462) };  // VR: tested
 				return func(a_entry);
 			}
 
@@ -121,7 +121,7 @@ namespace RE
 			static std::uint32_t RequestUserCreateAction(EntryBase* a_entry)
 			{
 				using func_t = std::uint32_t (*)(EntryBase*);
-				static REL::Relocation<func_t> func{ REL::RelocationID(684115, 2269464) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(684115, 2269464) };  // VR: tested
 				return func(a_entry);
 			}
 
@@ -132,7 +132,7 @@ namespace RE
 			static bool DemandUserCreateAction(EntryBase* a_entry)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::DemandUserCreateAction);
-				static REL::Relocation<func_t> func{ REL::RelocationID(670273, 2269466) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(670273, 2269466) };  // VR: tested
 				return func(a_entry);
 			}
 
@@ -143,7 +143,7 @@ namespace RE
 			static bool TryFailEntryAction(EntryBase* a_entry)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::TryFailEntryAction);
-				static REL::Relocation<func_t> func{ REL::RelocationID(483469, 2269467) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(483469, 2269467) };  // VR: tested
 				return func(a_entry);
 			}
 
@@ -154,7 +154,7 @@ namespace RE
 			static bool ForceWaitAction(EntryBase* a_entry, IEntryDB& a_db)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::ForceWaitAction);
-				static REL::Relocation<func_t> func{ REL::RelocationID(30639, 2269468) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(30639, 2269468) };  // VR: tested
 				return func(a_entry, a_db);
 			}
 
@@ -165,7 +165,7 @@ namespace RE
 			static bool WaitForEntry(EntryBase* a_entry, bool a_flush, std::uint32_t a_maxPriority, IEntryDB& a_db)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::WaitForEntry);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1067358, 2269469) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1067358, 2269469) };  // VR: tested
 				return func(a_entry, a_flush, a_maxPriority, a_db);
 			}
 
@@ -225,7 +225,7 @@ namespace RE
 				bool TryAbort()
 				{
 					using func_t = decltype(&PostFlushNotify::TryAbort);
-					static REL::Relocation<func_t> func{ REL::RelocationID(185584, 2269442) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(185584, 2269442) };  // VR: tested
 					return func(this);
 				}
 
@@ -235,7 +235,7 @@ namespace RE
 				void Aborted()
 				{
 					using func_t = decltype(&PostFlushNotify::Aborted);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1062797, 2269443) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1062797, 2269443) };  // VR: tested
 					return func(this);
 				}
 
@@ -324,7 +324,7 @@ namespace RE
 			bool LoadIfSameOrBetter(std::uint32_t a_priority, bool a_flushNotifies)
 			{
 				using func_t = decltype(&IEntryDB::LoadIfSameOrBetter);
-				static REL::Relocation<func_t> func{ REL::RelocationID(742090, 2269452) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(742090, 2269452) };  // VR: tested
 				return func(this, a_priority, a_flushNotifies);
 			}
 
@@ -335,7 +335,7 @@ namespace RE
 			void MergePrioritiesFromTo(std::uint32_t a_from, std::uint32_t a_to)
 			{
 				using func_t = decltype(&IEntryDB::MergePrioritiesFromTo);
-				static REL::Relocation<func_t> func{ REL::RelocationID(769488, 2269449) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(769488, 2269449) };  // VR: tested
 				return func(this, a_from, a_to);
 			}
 
@@ -347,7 +347,7 @@ namespace RE
 			[[nodiscard]] static ErrorCode GetOrCreateStream(const char* a_name, Location& a_location, BSTSmartPointer<Stream>& a_result)
 			{
 				using func_t = ErrorCode(IEntryDB*, const char*, Location&, BSTSmartPointer<Stream>&);
-				static REL::Relocation<func_t*> func{ REL::VariantID(1488112, 2269447, 0x1BEC610) };  // VR: checked
+				static REL::Relocation<func_t*> func{ REL::VariantID(1488112, 2269447, 0x1BEC610) };  // VR: tested
 				return func(nullptr, a_name, a_location, a_result);
 			}
 
@@ -358,7 +358,7 @@ namespace RE
 			static void SetPrimaryLoadingThreadID(std::uint32_t a_threadID)
 			{
 				using func_t = decltype(&IEntryDB::SetPrimaryLoadingThreadID);
-				static REL::Relocation<func_t> func{ REL::RelocationID(900836, 2269455) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(900836, 2269455) };  // VR: tested
 				return func(a_threadID);
 			}
 
@@ -370,7 +370,7 @@ namespace RE
 			 */
 			[[nodiscard]] static RequestQueuedCB GetRequestQueuedCB()
 			{
-				static REL::Relocation<RequestQueuedCB*> callback{ REL::RelocationID(557457, 2661445) };  // VR: checked
+				static REL::Relocation<RequestQueuedCB*> callback{ REL::RelocationID(557457, 2661445) };  // VR: tested
 				return *callback;
 			}
 
@@ -380,7 +380,7 @@ namespace RE
 			static RequestQueuedCB SetRequestQueuedCB(RequestQueuedCB a_callback)
 			{
 				using func_t = decltype(&IEntryDB::SetRequestQueuedCB);
-				static REL::Relocation<func_t> func{ REL::RelocationID(993825, 2269453) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(993825, 2269453) };  // VR: tested
 				return func(a_callback);
 			}
 

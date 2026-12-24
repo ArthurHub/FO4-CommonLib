@@ -63,7 +63,7 @@ namespace RE::Scaleform
 		[[nodiscard]] DataDesc* AllocDataCopy1(MemoryHeap* a_heap, std::size_t a_size, std::size_t a_lengthIsSize, const char* a_data, std::size_t a_copySize)
 		{
 			using func_t = decltype(&String::AllocDataCopy1);
-			static REL::Relocation<func_t> func{ REL::RelocationID(842266, 2287776) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(842266, 2287776) };  // VR: tested
 			return func(this, a_heap, a_size, a_lengthIsSize, a_data, a_copySize);
 		}
 

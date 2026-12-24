@@ -444,7 +444,7 @@ namespace RE
 		[[nodiscard]] bool CanSave(std::int32_t a_unk) const
 		{
 			using func_t = decltype(&BGSSaveLoadManager::CanSave);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1505554, 2228046) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1505554, 2228046) };  // VR: tested
 			return func(this, a_unk);
 		}
 
@@ -465,7 +465,7 @@ namespace RE
 		[[nodiscard]] bool IsAutosaveTimerUp() const
 		{
 			using func_t = decltype(&BGSSaveLoadManager::IsAutosaveTimerUp);
-			static REL::Relocation<func_t> func{ REL::VariantID(707655, 2228048, 0xD37D00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(707655, 2228048, 0xD37D00) };  // VR: tested
 			return func(this);
 		}
 

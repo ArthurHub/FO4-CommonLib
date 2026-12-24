@@ -32,7 +32,7 @@ namespace RE::BSFaceGenDB::FG
 		static void Destroy(BSTSmartPointer<CoordData>& a_data)
 		{
 			using func_t = decltype(&DBTraits::Destroy);
-			static REL::Relocation<func_t> func{ REL::VariantID(1443986, 2209180, 0x65A420) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1443986, 2209180, 0x65A420) };  // VR: tested
 			return func(a_data);
 		}
 
@@ -42,7 +42,7 @@ namespace RE::BSFaceGenDB::FG
 		[[nodiscard]] static bool IsReleasable(BSResource::ID& a_id, BSTSmartPointer<CoordData>& a_data)
 		{
 			using func_t = decltype(&DBTraits::IsReleasable);
-			static REL::Relocation<func_t> func{ REL::VariantID(1350577, 2209181, 0x65A490) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1350577, 2209181, 0x65A490) };  // VR: tested
 			return func(a_id, a_data);
 		}
 	};

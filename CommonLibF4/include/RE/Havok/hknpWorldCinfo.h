@@ -72,7 +72,7 @@ namespace RE
 		void SetBroadPhaseSize(float a_size)
 		{
 			using func_t = decltype(&hknpWorldCinfo::SetBroadPhaseSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(62806, 2257395) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(62806, 2257395) };  // VR: tested
 			func(this, a_size);
 		}
 
@@ -82,7 +82,7 @@ namespace RE
 		void SetSolverType(SolverType a_type)
 		{
 			using func_t = decltype(&hknpWorldCinfo::SetSolverType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1113097, 2257396) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1113097, 2257396) };  // VR: tested
 			func(this, a_type);
 		}
 

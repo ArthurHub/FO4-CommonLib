@@ -139,7 +139,7 @@ namespace RE
 		void Clear()
 		{
 			using func_t = decltype(&HandleListHead::Clear);
-			static REL::Relocation<func_t> func{ REL::RelocationID(826837, 2201315) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(826837, 2201315) };  // VR: tested
 			return func(this);
 		}
 

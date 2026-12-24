@@ -63,7 +63,7 @@ namespace RE
 	inline bool PlayCollisionSound(BGSMaterialType& a_material, BGSMaterialType& a_other, BGSCollisionSoundEvent& a_event)
 	{
 		using func_t = decltype(&PlayCollisionSound);
-		static REL::Relocation<func_t> func{ REL::RelocationID(704064, 2228530) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(704064, 2228530) };  // VR: tested
 		return func(a_material, a_other, a_event);
 	}
 }

@@ -298,7 +298,7 @@ namespace RE
 		void UpdateCellAnimations(BSJobs::JobList* a_jobs)
 		{
 			using func_t = decltype(&TES::UpdateCellAnimations);
-			static REL::Relocation<func_t> func{ REL::VariantID(480366, 2192029, 0xF6860) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(480366, 2192029, 0xF6860) };  // VR: tested
 			return func(this, a_jobs);
 		}
 
