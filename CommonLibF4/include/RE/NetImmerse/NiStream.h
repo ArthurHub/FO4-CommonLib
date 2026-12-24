@@ -218,7 +218,8 @@ namespace RE
 
 		/**
 		 * NiStream's static data's start-up (the engine's _SDMInit): its loader and post-process tables. The engine runs it
-		 * once at start-up; a second run drops the loaders registered since.
+		 * once at start-up; a second run drops the loaders registered since. The name is FO4-CommonLib's: _SDMInit is
+		 * reserved in C++.
 		 */
 		static void SDMInit()
 		{
@@ -228,7 +229,8 @@ namespace RE
 		}
 
 		/**
-		 * NiStream's static data's shut-down (the engine's _SDMShutdown): frees what SDMInit made.
+		 * NiStream's static data's shut-down (the engine's _SDMShutdown): frees what SDMInit made. The name is
+		 * FO4-CommonLib's: _SDMShutdown is reserved in C++.
 		 */
 		static void SDMShutdown()
 		{

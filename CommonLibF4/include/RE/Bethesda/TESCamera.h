@@ -341,7 +341,7 @@ namespace RE
 
 		/**
 		 * Whether the console's tfxc (ToggleFXCam) has the FX camera on. The console's tfc refuses to toggle the free
-		 * camera while it is.
+		 * camera while it is. The name is FO4-CommonLib's: the engine has only the global k_FXCamIsActive.
 		 */
 		[[nodiscard]] static bool IsFXCameraActive()
 		{

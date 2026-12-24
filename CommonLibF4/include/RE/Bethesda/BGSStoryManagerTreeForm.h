@@ -503,7 +503,8 @@ namespace RE
 
 		/**
 		 * Forces a_ref into the reference alias a_aliasID, as Papyrus ReferenceAlias.ForceRefTo does for a running quest;
-		 * does nothing when the quest has no alias of that ID.
+		 * does nothing when the quest has no alias of that ID. The name is FO4-CommonLib's (the address-library database's);
+		 * F4SE calls it ForceRefTo.
 		 */
 		void ForceRefIntoAlias(std::uint32_t a_aliasID, TESObjectREFR* a_ref)
 		{

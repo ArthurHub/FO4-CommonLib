@@ -2310,7 +2310,7 @@ namespace RE
 
 		/**
 		* What Actor::EquipObject does for an equipped weapon's enchantment: makes it the actor's selected spell of the
-		* right hand, with the charge of the equipped stack. Nothing for an item that isn't a weapon. The name is ours.
+		* right hand, with the charge of the equipped stack. Nothing for an item that isn't a weapon. The name is FO4-CommonLib's.
 		*/
 		void SetupWeaponEnchantment(const BGSObjectInstance& a_item, BGSEquipIndex a_equipIndex)
 		{

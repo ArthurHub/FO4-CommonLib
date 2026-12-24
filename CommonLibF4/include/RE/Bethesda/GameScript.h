@@ -984,8 +984,8 @@ namespace RE
 		}
 
 		/**
-		 * ObjectReference.GetItemCount's native: GetItemCount(a_ref, a_item, false, a_vm, a_stackID). Its own name, since
-		 * GetItemCount names the worker.
+		 * ObjectReference.GetItemCount's native: GetItemCount(a_ref, a_item, false, a_vm, a_stackID). The name is
+		 * FO4-CommonLib's, since GetItemCount names the worker.
 		 */
 		[[nodiscard]] inline std::int32_t ObjectReferenceGetItemCount(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_ref, TESForm* a_item)
 		{
