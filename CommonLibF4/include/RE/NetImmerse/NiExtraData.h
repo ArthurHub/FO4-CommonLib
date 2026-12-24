@@ -317,7 +317,8 @@ namespace RE
 	static_assert(sizeof(BSDismembermentLimbExtraData) == 0x20);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * The vertex positions a BSTriShape was loaded with, kept on it as the extra data "DynPosData" until
+	 * BSGraphics::Utility::ConvertBSTriShapeToBSDynamicTriShape copies them into a dynamic shape and removes it.
 	 */
 	class __declspec(novtable) BSDynPosData :
 		public NiExtraData  // 00
@@ -327,7 +328,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSDynPosData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		void* positions;  // 18 - 12 bytes a vertex (three floats)
 	};
 	static_assert(sizeof(BSDynPosData) == 0x20);
 
