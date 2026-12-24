@@ -24,7 +24,7 @@ namespace RE
 		[[nodiscard]] static bool QEnabled()
 		{
 			using func_t = decltype(&BSPreCulledObjects::QEnabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(652211, 2317323) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(652211, 2317323) };  // VR: tested
 			return func();
 		}
 
@@ -47,7 +47,7 @@ namespace RE
 		[[nodiscard]] static bool QUseShadowSplits()
 		{
 			using func_t = decltype(&BSPreCulledObjects::QUseShadowSplits);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27E0DC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27E0DC0) };  // VR: tested
 			return func();
 		}
 

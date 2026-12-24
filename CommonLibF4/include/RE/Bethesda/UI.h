@@ -146,7 +146,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSReadWriteLock& GetMenuStackRWLock()
 		{
-			static REL::Relocation<BSReadWriteLock*> menuStackRWLock{ REL::RelocationID(358824, 2707104) };  // VR: checked
+			static REL::Relocation<BSReadWriteLock*> menuStackRWLock{ REL::RelocationID(358824, 2707104) };  // VR: tested
 			return *menuStackRWLock;
 		}
 

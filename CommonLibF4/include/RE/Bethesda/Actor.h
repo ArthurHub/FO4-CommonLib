@@ -1354,21 +1354,21 @@ namespace RE
 		void ClearCurrentDataforProcess(Actor* a_actor)
 		{
 			using func_t = decltype(&AIProcess::ClearCurrentDataforProcess);
-			static REL::Relocation<func_t> func{ REL::RelocationID(577581, 2232435) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(577581, 2232435) };  // VR: tested
 			return func(this, a_actor);
 		}
 
 		[[nodiscard]] bool GetIgnoringCombat() const
 		{
 			using func_t = decltype(&AIProcess::GetIgnoringCombat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(151433, 2231553) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(151433, 2231553) };  // VR: tested
 			return func(this);
 		}
 
 		void SetIgnoringCombat(bool a_ignore)
 		{
 			using func_t = decltype(&AIProcess::SetIgnoringCombat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(590281, 2231554) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(590281, 2231554) };  // VR: tested
 			return func(this, a_ignore);
 		}
 
@@ -1673,7 +1673,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(88091, 2694519, 88091, 4801810) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(88091, 2694519, 88091, 4801810) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -2309,7 +2309,7 @@ namespace RE
 		void DisableCollision()
 		{
 			using func_t = decltype(&Actor::DisableCollision);
-			static REL::Relocation<func_t> func{ REL::RelocationID(475952, 2229653) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(475952, 2229653) };  // VR: tested
 			return func(this);
 		}
 
@@ -2327,7 +2327,7 @@ namespace RE
 		void EnableCollision()
 		{
 			using func_t = decltype(&Actor::EnableCollision);
-			static REL::Relocation<func_t> func{ REL::VariantID(1274117, 2229652, 0xDC4300) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1274117, 2229652, 0xDC4300) };  // VR: tested
 			return func(this);
 		}
 

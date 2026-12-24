@@ -1779,7 +1779,7 @@ namespace RE
 		void SetNoCollision(bool a_set)
 		{
 			using func_t = decltype(&TESObjectREFR::SetNoCollision);
-			static REL::Relocation<func_t> func{ REL::RelocationID(660095, 2200734) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(660095, 2200734) };  // VR: tested
 			return func(this, a_set);
 		}
 
@@ -1796,7 +1796,7 @@ namespace RE
 		[[nodiscard]] bool WornHasKeyword(BGSKeyword* a_keyword)
 		{
 			using func_t = decltype(&TESObjectREFR::WornHasKeyword);
-			static REL::Relocation<func_t> func{ REL::RelocationID(900857, 2200995) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(900857, 2200995) };  // VR: tested
 			return func(this, a_keyword);
 		}
 

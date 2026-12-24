@@ -2469,7 +2469,7 @@ namespace RE
 		void GetDataXandY(std::int32_t& a_x, std::int32_t& a_y)
 		{
 			using func_t = decltype(&TESObjectCELL::GetDataXandY);
-			static REL::Relocation<func_t> func{ REL::RelocationID(618356, 2200215) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(618356, 2200215) };  // VR: tested
 			return func(this, a_x, a_y);
 		}
 

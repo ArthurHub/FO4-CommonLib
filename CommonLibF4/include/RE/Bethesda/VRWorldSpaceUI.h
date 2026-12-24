@@ -381,7 +381,7 @@ namespace RE
 		void ConfigureHousing(std::uint32_t a_overlay)
 		{
 			using func_t = decltype(&WSScopeModel::ConfigureHousing);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC8DC60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC8DC60) };  // VR: tested
 			return func(this, a_overlay);
 		}
 
@@ -392,7 +392,7 @@ namespace RE
 		void SetScopeVisibility(bool a_visible)
 		{
 			using func_t = decltype(&WSScopeModel::SetScopeVisibility);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC8E340) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC8E340) };  // VR: tested
 			return func(this, a_visible);
 		}
 

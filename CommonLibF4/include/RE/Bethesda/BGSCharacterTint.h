@@ -232,7 +232,7 @@ namespace RE
 			void MakeContiguous(Template::Groups* a_groups)
 			{
 				using func_t = decltype(&Entries::MakeContiguous);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1452043, 2196510) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1452043, 2196510) };  // VR: tested
 				return func(this, a_groups);
 			}
 

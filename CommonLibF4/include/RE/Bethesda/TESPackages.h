@@ -168,7 +168,7 @@ namespace RE
 		*/
 		[[nodiscard]] static const std::int32_t* const* GetProcedureLists()
 		{
-			static REL::Relocation<const std::int32_t* const*> lists{ REL::RelocationID(476717, 2664288) };  // VR: checked
+			static REL::Relocation<const std::int32_t* const*> lists{ REL::RelocationID(476717, 2664288) };  // VR: tested
 			return lists.get();
 		}
 

@@ -470,7 +470,7 @@ namespace RE
 		 */
 		[[nodiscard]] static void* GetHelper()
 		{
-			static REL::Relocation<void**> singleton{ REL::RelocationID(296332, 2702780) };  // VR: checked
+			static REL::Relocation<void**> singleton{ REL::RelocationID(296332, 2702780) };  // VR: tested
 			return *singleton;
 		}
 	};

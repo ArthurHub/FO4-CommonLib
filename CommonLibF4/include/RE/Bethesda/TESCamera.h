@@ -345,7 +345,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bool IsFXCameraActive()
 		{
-			static REL::Relocation<bool*> active{ REL::RelocationID(511737, 2691986, 511737, 4799279) };  // VR: checked
+			static REL::Relocation<bool*> active{ REL::RelocationID(511737, 2691986, 511737, 4799279) };  // VR: tested
 			return *active;
 		}
 

@@ -134,7 +134,8 @@ namespace RE::VRHookSites
 	inline constexpr CallSite EquipItemRestoreOneHand{ 0xE732AA, 0xE714A0 };
 	inline constexpr CallSite UnequipSpellRestoreOneHand{ 0xE7453D, 0xE714A0 };
 	inline constexpr CallSite UnequipItemRestoreOneHand{ 0xE7486D, 0xE714A0 };
-	// BGSEquipType::GetEquipSlot for one bit of a stack being unequipped. No engine code reaches the functor (.pdata only).
+	// BGSEquipType::GetEquipSlot for one bit of a stack being unequipped: the bit's base slot (a slot with no parents under
+	// the item's slot), the slot the functor then unequips from. No engine code reaches the functor (.pdata only).
 	inline constexpr CallSite UnequipStackGetSlot{ 0xE202ED, 0x1462E0 };
 	// The search for the worn copy's extra data as an equipped item's model is put together.
 	inline constexpr CallSite EquippedModelFindExtra{ 0x1CCFB8, 0x1CE8A0 };  // VR: tested

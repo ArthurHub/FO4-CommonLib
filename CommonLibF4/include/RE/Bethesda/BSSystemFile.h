@@ -30,7 +30,7 @@ namespace RE
 			[[nodiscard]] static Streamer* GetSingleton()
 			{
 				using func_t = decltype(&Streamer::GetSingleton);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1357335, 2268836) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1357335, 2268836) };  // VR: tested
 				return func();
 			}
 

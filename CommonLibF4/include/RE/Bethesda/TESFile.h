@@ -867,7 +867,7 @@ namespace RE
 		[[nodiscard]] static ENUM_FORM_ID GetTypeForTransientFormID(std::uint32_t a_formID)
 		{
 			using func_t = decltype(&TESFile::GetTypeForTransientFormID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(338460, 2192569) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(338460, 2192569) };  // VR: tested
 			return func(a_formID);
 		}
 

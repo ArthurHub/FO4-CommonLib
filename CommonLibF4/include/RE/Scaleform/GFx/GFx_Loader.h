@@ -325,7 +325,7 @@ namespace RE::Scaleform::GFx
 		static void Destroy()
 		{
 			using func_t = decltype(&System::Destroy);
-			static REL::Relocation<func_t> func{ REL::VariantID(20550, 2722366, 0x20C9BF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(20550, 2722366, 0x20C9BF0) };  // VR: tested
 			return func();
 		}
 	};

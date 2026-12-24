@@ -397,7 +397,7 @@ namespace RE
 		void SpecifyMemoryLayout()
 		{
 			using func_t = decltype(&MemoryManager::SpecifyMemoryLayout);
-			static REL::Relocation<func_t> func{ REL::RelocationID(433356, 2228360) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(433356, 2228360) };  // VR: tested
 			return func(this);
 		}
 

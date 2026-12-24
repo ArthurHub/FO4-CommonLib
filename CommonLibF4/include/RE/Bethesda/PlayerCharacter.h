@@ -845,7 +845,7 @@ namespace RE
 		void UpdatePlayer3D()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdatePlayer3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(894747, 2232941) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(894747, 2232941) };  // VR: tested
 			return func(this);
 		}
 

@@ -3480,7 +3480,7 @@ namespace RE
 		void GetTextReplaceFormID(const char* a_textReplacement, Scaleform::GFx::Value& a_value)
 		{
 			using func_t = decltype(&HolotapeMenu::GetTextReplaceFormID);
-			static REL::Relocation<func_t> func{ REL::VariantID(1399409, 2224036, 0xB8F150) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1399409, 2224036, 0xB8F150) };  // VR: tested
 			return func(this, a_textReplacement, a_value);
 		}
 

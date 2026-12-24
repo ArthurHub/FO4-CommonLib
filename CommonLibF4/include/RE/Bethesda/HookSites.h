@@ -1606,25 +1606,25 @@ namespace RE::HookSites
 	inline constexpr CallSite WorkshopRepairIsGodMode{
 		REL::VariantID(1436892, 2195500, 0x24D640),  // Workshop::RequestRepairCallback slot 1, VR: tested
 		REL::VariantOffset(0x93, 0x10E, 0x93),
-		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: checked
+		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: tested
 	};
 	// A workshop menu function's call of IsGodMode (OG 407686).
 	inline constexpr CallSite WorkshopMenuIsGodMode{
 		REL::VariantID(407686, 2225061, 0xC0B390),  // OG 407686, VR: tested
 		REL::VariantOffset(0x86, 0x86, 0x86),
-		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: checked
+		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: tested
 	};
 	// VR's copy of a workshop count's call of IsGodMode (0x21AF50; 1.10.163's twin, OG 1583310, calls OG 1583245 there).
 	inline constexpr CallSite WorkshopCountIsGodMode{
 		REL::VariantID(0, 0, 0x21AF50),  // 0x21AF50, VR: tested
 		REL::VariantOffset(0, 0, 0x118),
-		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: checked
+		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: tested
 	};
 	// A VR-only workshop menu function's call of IsGodMode (0xC0BAF0).
 	inline constexpr CallSite WorkshopMenuIsGodModeVR{
 		REL::VariantID(0, 0, 0xC0BAF0),  // 0xC0BAF0, VR: tested
 		REL::VariantOffset(0, 0, 0x85),
-		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: checked
+		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: tested
 	};
 	// VR's workshop menu node file lookup: shr edx, 18h; call TESDataHandler::GetCompiledFile, a form's file by the ID's
 	// top byte. Daytripper4 replaces both with its light-file lookup; the flat games' twin (OG 787103) has one already.
@@ -1638,7 +1638,7 @@ namespace RE::HookSites
 	inline constexpr CallSite UIProcessEventQueue{
 		REL::VariantID(239710, 2284754, 0x20CB000),  // UI::ProcessMessages, VR: tested
 		REL::VariantOffset(0xE90, 0xFA5, 0xF00, 0xFAC),
-		REL::VariantID(967097, 2287625, 0x219DC00)  // OG 967097, VR: checked
+		REL::VariantID(967097, 2287625, 0x219DC00)  // OG 967097, VR: tested
 	};
 
 	// Papyrus arrays.
@@ -1646,14 +1646,14 @@ namespace RE::HookSites
 	// The array add opcode's test of the grown size against Papyrus's 128-element limit (cmp ecx, 80h). LL_fourPlay
 	// writes a larger limit into its immediate (its SetMinimalMaxArraySize).
 	inline constexpr PatchSite PapyrusArrayAddLimit{
-		REL::VariantID(1553607, 2315695, 0x2743EF0),  // BSScript::Internal::CodeTasklet::HandleArrayAddElements, VR: checked
+		REL::VariantID(1553607, 2315695, 0x2743EF0),  // BSScript::Internal::CodeTasklet::HandleArrayAddElements, VR: tested
 		REL::VariantOffset(0x234, 0x26D, 0x234),
 		REL::VariantBytes("81 F9 80 00 00 00", "81 F9 80 00 00 00", "81 F9 80 00 00 00")
 	};
 	// The array insert opcode's test of the size against Papyrus's 128-element limit (cmp eax, 80h). LL_fourPlay writes
 	// a larger limit into its immediate.
 	inline constexpr PatchSite PapyrusArrayInsertLimit{
-		REL::VariantID(1311834, 2315696, 0x2744450),  // BSScript::Internal::CodeTasklet::HandleArrayInsertElement, VR: checked
+		REL::VariantID(1311834, 2315696, 0x2744450),  // BSScript::Internal::CodeTasklet::HandleArrayInsertElement, VR: tested
 		REL::VariantOffset(0x279, 0x2B5, 0x279),
 		REL::VariantBytes("3D 80 00 00 00", "3D 80 00 00 00", "3D 80 00 00 00")
 	};
