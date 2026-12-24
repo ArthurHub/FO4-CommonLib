@@ -10,12 +10,23 @@ namespace RE
 	class HitData;
 
 	class Actor;
+	class BGSAttackData;
 	class BGSBodyPart;
 
 	class Actor;
 
 	namespace CombatFormulas
 	{
+		/**
+		 * The action points an attack of a_attackData with a_weapon costs a_owner.
+		 */
+		[[nodiscard]] inline float CalcAttackActionPointsDrain(ActorValueOwner* a_owner, BGSAttackData* a_attackData, BGSObjectInstanceT<TESObjectWEAP>& a_weapon)
+		{
+			using func_t = decltype(&CombatFormulas::CalcAttackActionPointsDrain);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1294986, 2209015) };  // VR: checked
+			return func(a_owner, a_attackData, a_weapon);
+		}
+
 		[[nodiscard]] inline float GetWeaponDisplayAccuracy(const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, Actor* a_actor)
 		{
 			using func_t = decltype(&CombatFormulas::GetWeaponDisplayAccuracy);

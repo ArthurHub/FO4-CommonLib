@@ -574,6 +574,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ImageSpaceEffectVatsTarget };
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectVatsTarget };
 
+		/**
+		 * Switches off the override colour of the VATS target highlight (clears its global flag).
+		 */
+		static void ClearOverrideColor()
+		{
+			using func_t = decltype(&ImageSpaceEffectVatsTarget::ClearOverrideColor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1187937, 2317987) };  // VR: checked
+			return func();
+		}
+
 		// members
 		std::uint8_t unkB0[0x10];  // B0
 	};

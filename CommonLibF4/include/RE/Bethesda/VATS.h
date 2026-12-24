@@ -45,6 +45,16 @@ namespace RE
 			kSightedEnter = 0xB,
 			kTotal = 0xC
 		};
+
+		/**
+		 * The action points a_action costs, a_cost before the player's perks adjust it (NGVR passes true, false).
+		 */
+		[[nodiscard]] static float AdjustActionPoints(Action a_action, float a_cost, bool a_arg3, bool a_arg4)
+		{
+			using func_t = decltype(&ActionPoints::AdjustActionPoints);
+			static REL::Relocation<func_t> func{ REL::RelocationID(604271, 2209662) };  // VR: checked
+			return func(a_action, a_cost, a_arg3, a_arg4);
+		}
 	};
 	static_assert(std::is_empty_v<ActionPoints>);
 

@@ -60,6 +60,7 @@ namespace RE
 	class AIProcess;
 	class AlchemyItem;
 	class BGSAction;
+	class BGSAttackData;
 	class BSPathingAvoidNodeArray;
 	class EnchantmentItem;
 	class BGSSaveFormBuffer;
@@ -853,6 +854,16 @@ namespace RE
 			using func_t = decltype(&AIProcess::ComputeLastTimeProcessed);
 			static REL::Relocation<func_t> func{ REL::RelocationID(941571, 2231541) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Steps a_actor's knock state (down, getting up) as the AI update does; a standing actor is left as it is.
+		 */
+		void UpdateKnockState(Actor& a_actor)
+		{
+			using func_t = decltype(&AIProcess::UpdateKnockState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(706171, 2232385) };  // VR: checked
+			return func(this, a_actor);
 		}
 
 		void ClearMuzzleFlashes()
@@ -2098,6 +2109,16 @@ namespace RE
 			return func(this, a_hitData);
 		}
 
+		/**
+		 * Queues a_hitData for the actor on the task queue (TaskQueueInterface::QueueActorHitMe); DoHitMe applies it now.
+		 */
+		void HitMe(HitData& a_hitData)
+		{
+			using func_t = decltype(&Actor::HitMe);
+			static REL::Relocation<func_t> func{ REL::RelocationID(103180, 2231111) };  // VR: checked
+			return func(this, a_hitData);
+		}
+
 		void EndInterruptPackage(bool a_notRunOnceDialogue)
 		{
 			using func_t = decltype(&Actor::EndInterruptPackage);
@@ -2389,6 +2410,16 @@ namespace RE
 		}
 
 		// The loaded ammo count through the actor's process; 0 without one.
+		/**
+		 * The attack the actor's AI process runs; without a process, a static empty pointer.
+		 */
+		[[nodiscard]] NiPointer<BGSAttackData>& GetCurrentAttackData()
+		{
+			using func_t = decltype(&Actor::GetCurrentAttackData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(769817, 2231102) };  // VR: checked
+			return func(this);
+		}
+
 		[[nodiscard]] std::uint32_t GetCurrentAmmoCount(BGSEquipIndex a_equipIndex)
 		{
 			using func_t = decltype(&Actor::GetCurrentAmmoCount);

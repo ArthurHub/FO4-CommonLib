@@ -16,6 +16,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSSynchronizedAnimationInstance };
 		static constexpr auto VTABLE{ VTABLE::BGSSynchronizedAnimationInstance };
 
+		/**
+		 * Whether a_ref is one of the characters of this synchronized animation (the handle is passed by address).
+		 */
+		[[nodiscard]] bool ContainsCharacterRefr(const ObjectRefHandle& a_ref, bool a_arg2)
+		{
+			using func_t = decltype(&BGSSynchronizedAnimationInstance::ContainsCharacterRefr);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1291193, 2214404) };  // VR: checked
+			return func(this, a_ref, a_arg2);
+		}
+
 		// members
 		std::uint8_t unk0C[0xB4];  // 0C
 	};

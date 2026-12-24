@@ -1188,6 +1188,16 @@ namespace RE
 		}
 
 		/**
+		 * The character's position in game units: GetPositionImpl with the centre offset applied, scaled out of Havok's.
+		 */
+		void GetPosition(NiPoint3& a_position) const
+		{
+			using func_t = decltype(&bhkCharacterController::GetPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1258370, 2226260) };  // VR: checked
+			return func(this, a_position);
+		}
+
+		/**
 		 * Switches the part of the shape that pushes other characters away.
 		 */
 		void SetBumperEnabled(bool a_enabled)

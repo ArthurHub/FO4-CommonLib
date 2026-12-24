@@ -1421,6 +1421,16 @@ namespace RE
 			return func(this, a_marker, a_ignoreReserved);
 		}
 
+		/**
+		 * Opens the reference's lock, if it has one (REFR_LOCK::SetLocked(false) on it).
+		 */
+		void UnLock()
+		{
+			using func_t = decltype(&TESObjectREFR::UnLock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(39358, 2202651) };  // VR: checked
+			return func(this);
+		}
+
 		// The reference's lock, which it gets if it has none: open and of level 0 until REFR_LOCK says otherwise.
 		REFR_LOCK* AddLock()
 		{

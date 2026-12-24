@@ -47,6 +47,16 @@ namespace RE
 			return func(this, a_speaker, a_scene, a_arg3);
 		}
 
+		/**
+		 * The dialogue's step for its speaker: the camera facing them and the choices shown, once a frame while it runs.
+		 */
+		void UpdateSpeaker()
+		{
+			using func_t = decltype(&MenuTopicManager::UpdateSpeaker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(386558, 2227151) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> speaker;                       // 14
 		BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> lastSpeaker;                   // 18

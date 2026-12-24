@@ -129,6 +129,26 @@ namespace RE
 			return func(a_window, a_message, a_wParam, a_lParam);
 		}
 
+		/**
+		 * The engine's start-up, which WinMain runs once before the main loop (it takes no `this`).
+		 */
+		static void StartUp()
+		{
+			using func_t = decltype(&Main::StartUp);
+			static REL::Relocation<func_t> func{ REL::RelocationID(665510, 2228907) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The main loop's frame step, once a frame on the main thread; the HUD markers' camera copy is called from it.
+		 */
+		void Swap()
+		{
+			using func_t = decltype(&Main::Swap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1075087, 2228913) };  // VR: checked
+			return func(this);
+		}
+
 		// The ID of the game's Windows message loop (the main loop): mods hook it to run once a frame on the main thread.
 		static constexpr REL::RelocationID RunWindowsMessageLoopID{ 847266, 2228915 };  // VR: tested
 

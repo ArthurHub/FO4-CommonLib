@@ -3236,6 +3236,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Turns the pick by a_delta (subtracted from pickAngle, clamped to the lock's range) and plays its animation.
+		 */
+		void RotateLockpick(float a_delta)
+		{
+			using func_t = decltype(&LockpickingMenu::RotateLockpick);
+			static REL::Relocation<func_t> func{ REL::RelocationID(811970, 2249276) };  // VR: checked
+			return func(this, a_delta);
+		}
+
 		// members
 		NiMatrix3             origPickRotate;           // 0E0
 		NiPoint3              origPickTranslate;        // 110

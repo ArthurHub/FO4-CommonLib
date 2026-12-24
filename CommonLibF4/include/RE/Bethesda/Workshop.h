@@ -569,6 +569,26 @@ namespace RE
 			return func(a_sink);
 		}
 
+		/**
+		 * Moves the held item by a_amount (a_away: away from the player, else nearer), as the push and pull input does.
+		 */
+		inline void UpdateItemHoldDistance(const ContextData& a_context, bool a_away, float a_amount)
+		{
+			using func_t = decltype(&Workshop::UpdateItemHoldDistance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(604282, 2195139) };  // VR: checked
+			return func(a_context, a_away, a_amount);
+		}
+
+		/**
+		 * Moves the held item sideways by a_amount (the sign by a_positive), as the move mode's stick does.
+		 */
+		inline void UpdateItemPanDistance(const ContextData& a_context, bool a_positive, float a_amount)
+		{
+			using func_t = decltype(&Workshop::UpdateItemPanDistance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(949689, 2195140) };  // VR: checked
+			return func(a_context, a_positive, a_amount);
+		}
+
 		inline void UpdateActiveEdit(const ContextData& a_context, bool a_multiselect = false)
 		{
 			using func_t = decltype(&Workshop::UpdateActiveEdit);

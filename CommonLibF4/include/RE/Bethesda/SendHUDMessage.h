@@ -2,8 +2,20 @@
 
 namespace RE
 {
+	class ActorValueInfo;
+
 	namespace SendHUDMessage
 	{
+		/**
+		 * Flashes the HUD meter of a_actorValue (the action point bar's warning, for one).
+		 */
+		inline void SendFlashMeterMessage(ActorValueInfo& a_actorValue)
+		{
+			using func_t = decltype(&SendHUDMessage::SendFlashMeterMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(244187, 2222449) };  // VR: checked
+			return func(a_actorValue);
+		}
+
 		inline void PopHUDMode(const HUDModeType& a_hudMode)
 		{
 			using func_t = decltype(&SendHUDMessage::PopHUDMode);
