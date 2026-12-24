@@ -748,7 +748,7 @@ namespace RE
 		/**
 		 * Resets the two static blocks of state the conditional alias fills share (their arrays freed). The engine runs it
 		 * from TESDataHandler::ClearData and, on 1.10.163 and VR, from TESQuest::ClearPartialQuestData as a save loads;
-		 * 1.10.984 and later inline it there, so a load doesn't call it.
+		 * 1.10.984 and later inline it into its callers (the load's among them), so a load doesn't call it.
 		 */
 		static void ClearConditionalAliasStateData()
 		{
