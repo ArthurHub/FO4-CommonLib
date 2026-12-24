@@ -5524,7 +5524,8 @@ namespace RE
 		}
 
 		/**
-		* Restarts every action of the current phase that is running (EndAction, then StartAction).
+		* Calls StartAction again on each running action (status bit 0 set, bit 1 clear) that isn't a dialogue, player
+		* dialogue or NPC response action; no EndAction comes before it.
 		*/
 		void RestartAllCurrentPhaseActions()
 		{

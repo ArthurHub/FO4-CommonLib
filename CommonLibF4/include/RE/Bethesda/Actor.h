@@ -2282,8 +2282,8 @@ namespace RE
 		}
 
 		/**
-		 * The inventory removal's step for a worn item of a_handle (one caller). The integer arguments are as the
-		 * removal passes them, unnamed here.
+		 * Actor::UnequipObject's step for the worn item a_handle (its only caller, once per form-type branch). a_arg3 is
+		 * the stack index (it reads that stack's extra data and instance); a_arg2 and a_arg5 are as the unequip passes them.
 		 */
 		void RemoveActorWornItem(InventoryInterface::Handle& a_handle, std::int32_t a_arg2, std::uint32_t a_arg3, BGSEquipIndex a_equipIndex, bool a_arg5)
 		{
@@ -3267,8 +3267,10 @@ namespace RE
 		}
 
 		/**
-		* Builds a pathing request for the actor (og 1108337) and hands it, with a_request, a_location, a_radius and
-		* a_avoidNodes, to the pathing setup (og 317800), for analysis only: no movement follows.
+		* Fills a_request for the actor that controls this one (GetControllingActor, og 1108337) through the pathing
+		* setup (og 317800), for analysis only: no movement follows. The request gets the actor's GetTraversalFlags, its
+		* place as the start, a_location as the goal and a_radius when above 0. a_request must hold a request already
+		* (PathingRequest::Create): a null one crashes.
 		*/
 		void BuildRequestForAnalysisOnly(BSTSmartPointer<BSPathingRequest>& a_request, BSPathingLocation& a_location, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
 		{
@@ -4217,7 +4219,9 @@ namespace RE
 		}
 
 		/**
-		* Makes the patrol point at a_index the current one.
+		* Makes the patrol point at a_index (clamped to the last) the current one and releases the one left. With the
+		* patrol's flag at +0x34 set, a_arg2 first reserves the new point for the actor (ExtraPatrolRefInUseData); a
+		* point another actor holds leaves the current one as it is.
 		*/
 		void SetCurrentReference(std::uint32_t a_index, bool a_arg2)
 		{
