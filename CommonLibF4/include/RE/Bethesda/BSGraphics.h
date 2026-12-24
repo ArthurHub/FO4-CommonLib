@@ -527,14 +527,25 @@ namespace RE
 			}
 
 			/**
-			 * Draws a_numTriangles of the particle shader's triangles from a_vertices (0x30 bytes a triangle) through
-			 * the shared dynamic vertex buffer. For the render thread.
+			 * Renderer data of a dynamic line shape: a vertex buffer from a_vertexData (a_vertexDataSize bytes, layout
+			 * a_vertexDesc), a_numIndices 16-bit indices, and room for a_numVertices dynamic vertices a frame. For the render thread.
 			 */
-			void DrawParticleShaderTriShape(const void* a_vertices, std::uint32_t a_numTriangles)
+			[[nodiscard]] DynamicLineShape* CreateDynamicLineShape(void* a_vertexData, std::uint32_t a_vertexDataSize, std::uint64_t a_vertexDesc, std::uint32_t a_numVertices, std::uint16_t* a_indices, std::uint32_t a_numIndices)
+			{
+				using func_t = decltype(&Renderer::CreateDynamicLineShape);
+				static REL::Relocation<func_t> func{ REL::RelocationID(809190, 2276863) };  // VR: checked
+				return func(this, a_vertexData, a_vertexDataSize, a_vertexDesc, a_numVertices, a_indices, a_numIndices);
+			}
+
+			/**
+			 * Draws a_numVertices particle vertices from a_vertices (0x30 bytes each, four a quad) through the shared dynamic
+			 * vertex ring as quads. It reads the current vertex shader for its input layout: SetShaders first. For the render thread.
+			 */
+			void DrawParticleShaderTriShape(const void* a_vertices, std::uint32_t a_numVertices)
 			{
 				using func_t = decltype(&Renderer::DrawParticleShaderTriShape);
-				static REL::Relocation<func_t> func{ REL::VariantID(611952, 2276858, 0x1D8F4B0) };  // VR: checked
-				return func(this, a_vertices, a_numTriangles);
+				static REL::Relocation<func_t> func{ REL::VariantID(611952, 2276858, 0x1D8F4B0) };  // VR: tested
+				return func(this, a_vertices, a_numVertices);
 			}
 
 			void ReleaseTriShapeDataAccess(TriShapeDataAccess* a_access)
@@ -556,14 +567,14 @@ namespace RE
 			}
 
 			/**
-			 * Maps this frame's part of a dynamic shape's vertex buffer for writing: a_geometry's renderer data when given,
-			 * else a_shape's (a_size bytes; 0 for the shape's own size). Fills a_drawData (buffer, offset) for
+			 * Maps a dynamic shape's vertices for writing: a_geometry's own buffer at this frame's slice when given (a_shape and
+			 * a_size unread), else a_size bytes (0: a_shape's own size) of the shared dynamic ring. Fills a_drawData (buffer, offset) for
 			 * DrawDynamicTriShape and returns where to write. For the render thread; UnmapDynamicTriShapeDynamicData after.
 			 */
 			[[nodiscard]] void* MapDynamicTriShapeDynamicData(BSDynamicTriShape* a_geometry, DynamicTriShape* a_shape, DynamicTriShapeDrawData& a_drawData, std::uint32_t a_size)
 			{
 				using func_t = decltype(&Renderer::MapDynamicTriShapeDynamicData);
-				static REL::Relocation<func_t> func{ REL::VariantID(732935, 2276855, 0x1D8F220) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(732935, 2276855, 0x1D8F220) };  // VR: tested
 				return func(this, a_geometry, a_shape, a_drawData, a_size);
 			}
 
@@ -573,7 +584,7 @@ namespace RE
 			void UnmapDynamicTriShapeDynamicData(DynamicTriShape* a_shape, DynamicTriShapeDrawData& a_drawData)
 			{
 				using func_t = decltype(&Renderer::UnmapDynamicTriShapeDynamicData);
-				static REL::Relocation<func_t> func{ REL::VariantID(719235, 2276856, 0x1D8F310) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(719235, 2276856, 0x1D8F310) };  // VR: tested
 				return func(this, a_shape, a_drawData);
 			}
 
@@ -585,7 +596,7 @@ namespace RE
 			void DrawDynamicTriShape(DynamicTriShape* a_shape, DynamicTriShapeDrawData& a_drawData, std::uint32_t a_startIndex, std::uint32_t a_numTriangles, IndexBuffer* a_indexBuffer = nullptr)
 			{
 				using func_t = decltype(&Renderer::DrawDynamicTriShape);
-				static REL::Relocation<func_t> func{ REL::VariantID(891634, 2276857, 0x1D8F330) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(891634, 2276857, 0x1D8F330) };  // VR: tested
 				return func(this, a_shape, a_drawData, a_startIndex, a_numTriangles, a_indexBuffer);
 			}
 
@@ -596,7 +607,7 @@ namespace RE
 			[[nodiscard]] void* MapDynamicLineShapeDynamicData(DynamicLineShape* a_shape, std::uint32_t a_size)
 			{
 				using func_t = decltype(&Renderer::MapDynamicLineShapeDynamicData);
-				static REL::Relocation<func_t> func{ REL::VariantID(356376, 2276864, 0x1D8FBA0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(356376, 2276864, 0x1D8FBA0) };  // VR: tested
 				return func(this, a_shape, a_size);
 			}
 
@@ -606,7 +617,7 @@ namespace RE
 			void UnmapDynamicLineShapeDynamicData(DynamicLineShape* a_shape)
 			{
 				using func_t = decltype(&Renderer::UnmapDynamicLineShapeDynamicData);
-				static REL::Relocation<func_t> func{ REL::VariantID(529380, 2276865, 0x1D8FBD0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(529380, 2276865, 0x1D8FBD0) };  // VR: tested
 				return func(this, a_shape);
 			}
 
@@ -617,7 +628,7 @@ namespace RE
 			void DrawDynamicLineShape(DynamicLineShape* a_shape, std::uint32_t a_startIndex, std::uint32_t a_numLines)
 			{
 				using func_t = decltype(&Renderer::DrawDynamicLineShape);
-				static REL::Relocation<func_t> func{ REL::VariantID(1140761, 2276866, 0x1D8FC00) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1140761, 2276866, 0x1D8FC00) };  // VR: tested
 				return func(this, a_shape, a_startIndex, a_numLines);
 			}
 
@@ -682,15 +693,16 @@ namespace RE
 			void SetClearStencil(std::uint8_t a_value)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::SetClearStencil);
-				static REL::Relocation<func_t> func{ REL::VariantID(500036, 2276838, 0x1D8DD60) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(500036, 2276838, 0x1D8DD60) };  // VR: tested
 				return func(this, a_value);
 			}
 
-			// Clears the depth stencil target, the depth to 1: a_flags is D3D11_CLEAR_DEPTH (1), D3D11_CLEAR_STENCIL (2) or both.
+			// Clears the current depth stencil target (SetCurrentDepthStencilTarget's, bound to D3D11 or not), the depth to 1:
+			// a_flags is D3D11_CLEAR_DEPTH (1), D3D11_CLEAR_STENCIL (2) or both.
 			void ClearDepthStencil(std::uint32_t a_flags)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::ClearDepthStencil);
-				static REL::Relocation<func_t> func{ REL::VariantID(1191155, 2276840, 0x1D8DE10) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1191155, 2276840, 0x1D8DE10) };  // VR: tested
 				return func(this, a_flags);
 			}
 
@@ -705,7 +717,7 @@ namespace RE
 			void ResetZPrePass()
 			{
 				using func_t = decltype(&BSGraphics::Renderer::ResetZPrePass);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1359409, 2276968) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1359409, 2276968) };  // VR: tested
 				return func(this);
 			}
 
@@ -901,7 +913,7 @@ namespace RE
 			Texture* TextureDegrade(Texture* a_texture, std::uint32_t a_mipLevel, bool a_unused)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::TextureDegrade);
-				static REL::Relocation<func_t> func{ REL::RelocationID(34422, 2277278) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(34422, 2277278) };  // VR: tested
 				return func(this, a_texture, a_mipLevel, a_unused);
 			}
 
@@ -922,7 +934,7 @@ namespace RE
 			void RunComputeShader(ComputeShader* a_shader, std::uint32_t a_x, std::uint32_t a_y, std::uint32_t a_z)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::RunComputeShader);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1108829, 2276940) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1108829, 2276940) };  // VR: tested
 				return func(this, a_shader, a_x, a_y, a_z);
 			}
 
@@ -982,12 +994,13 @@ namespace RE
 
 			/**
 			 * Copies the texture of platform render target a_source into the texture a_destination's shader resource
-			 * view shows, on the current context. For the thread that draws.
+			 * view shows, on the current context. For the thread that draws. The reference GetResource adds to that texture
+			 * is never given back, so it outlives DestroyRenderTarget.
 			 */
 			void CopyRenderTargetToRenderTargetCopy(std::uint32_t a_source, std::uint32_t a_destination)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CopyRenderTargetToRenderTargetCopy);
-				static REL::Relocation<func_t> func{ REL::VariantID(792928, 2277004, 0x1D9A2B0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(792928, 2277004, 0x1D9A2B0) };  // VR: tested
 				return func(this, a_source, a_destination);
 			}
 
@@ -1199,6 +1212,20 @@ namespace RE
 			std::uint32_t uiRefCount;    // 18
 		};
 		static_assert(sizeof(TriShape) == 0x20);
+
+		/**
+		 * What Renderer::CreateDynamicLineShape makes: a TriShape and this frame's part of the shared dynamic vertex ring,
+		 * which MapDynamicLineShapeDynamicData takes and DrawDynamicLineShape gives back (offset -1 outside them).
+		 */
+		struct DynamicLineShape :
+			public TriShape  // 00
+		{
+			// members
+			std::uint32_t dynamicDataOffset;   // 20 - into the ring buffer, -1 while not mapped
+			std::uint32_t dynamicDataSize;     // 24 - the dynamic vertices' bytes: their stride times the vertex count
+			std::uint32_t dynamicBufferIndex;  // 28 - the ring buffer Map took, -1 before the first
+		};
+		static_assert(sizeof(DynamicLineShape) == 0x30);
 
 		/**
 		 * What Renderer::GetDynamicTriShapeStaticDataAccess and GetTriShapeDataAccess return: the CPU copies of a shape's
@@ -1445,6 +1472,66 @@ namespace RE
 				return singleton.get();
 			}
 
+			/**
+			 * The persistency word of each logical render target: the low byte how Acquire makes its target (0 pooled, 1
+			 * dedicated: made with the slot, Acquire and Release do nothing; 2 on demand: Acquire makes, Release destroys); a high byte set keeps it on Release.
+			 */
+			[[nodiscard]] static std::uint16_t* GetRenderTargetPersistency()
+			{
+				static REL::Relocation<std::uint16_t*> table{ REL::RelocationID(1433638, 2704708) };  // VR: checked
+				return table.get();
+			}
+
+			/**
+			 * The handle of each logical render target: a pooled target's {int platform; int references; int owner slot}, -1 for a
+			 * dedicated slot, null while it has none.
+			 */
+			[[nodiscard]] static std::uintptr_t* GetRenderTargetHandles()
+			{
+				static REL::Relocation<std::uintptr_t*> table{ REL::RelocationID(597836, 2704695) };  // VR: checked
+				return table.get();
+			}
+
+			/**
+			 * The persistency word of each logical depth stencil target: the low byte how Acquire makes its target (0 pooled, 1
+			 * dedicated: made with the slot, Acquire and Release do nothing; 2 on demand: Acquire makes, Release destroys); a high byte set keeps it on Release.
+			 */
+			[[nodiscard]] static std::uint16_t* GetDepthStencilTargetPersistency()
+			{
+				static REL::Relocation<std::uint16_t*> table{ REL::RelocationID(589459, 2704711) };  // VR: checked
+				return table.get();
+			}
+
+			/**
+			 * The handle of each logical depth stencil target: a pooled target's {int platform; int references; int owner slot}, -1 for a
+			 * dedicated slot, null while it has none.
+			 */
+			[[nodiscard]] static std::uintptr_t* GetDepthStencilTargetHandles()
+			{
+				static REL::Relocation<std::uintptr_t*> table{ REL::RelocationID(383514, 2704696) };  // VR: checked
+				return table.get();
+			}
+
+			/**
+			 * The persistency word of each logical cube map target: the low byte how Acquire makes its target (0 pooled, 1
+			 * dedicated: made with the slot, Acquire and Release do nothing; 2 on demand: Acquire makes, Release destroys); a high byte set keeps it on Release.
+			 */
+			[[nodiscard]] static std::uint16_t* GetCubeMapRenderTargetPersistency()
+			{
+				static REL::Relocation<std::uint16_t*> table{ REL::RelocationID(1247572, 2704723) };  // VR: checked
+				return table.get();
+			}
+
+			/**
+			 * The handle of each logical cube map target: a pooled target's {int platform; int references; int owner slot}, null
+			 * while it has none. Unlike colour and depth (-1), a dedicated cube keeps a null handle: its CreateX writes only the ID.
+			 */
+			[[nodiscard]] static std::uintptr_t* GetCubeMapRenderTargetHandles()
+			{
+				static REL::Relocation<std::uintptr_t*> table{ REL::VariantID(378223, 2704694, 0x65A3AD8) };  // VR: checked
+				return table.get();
+			}
+
 			void SetEnableDynamicResolution(bool a_enableDynamicResolution)
 			{
 				using func_t = decltype(&RenderTargetManager::SetEnableDynamicResolution);
@@ -1476,10 +1563,14 @@ namespace RE
 				return func(this, a_slot, a_target, a_mode);
 			}
 
+			/**
+			 * Makes logical depth target a_target the current one, its views of slice a_slice; the next draw binds it (read-only
+			 * views after SetTextureDepth / SetTextureStencil). There is no "none": -1 reads the word before the ID table.
+			 */
 			void SetCurrentDepthStencilTarget(std::int32_t a_target, SetRenderTargetMode a_mode, std::uint32_t a_slice)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::SetCurrentDepthStencilTarget);
-				static REL::Relocation<func_t> func{ REL::VariantID(704517, 2277189, 0x1DB9E40) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(704517, 2277189, 0x1DB9E40) };  // VR: tested
 				return func(this, a_target, a_mode, a_slice);
 			}
 
@@ -1511,14 +1602,14 @@ namespace RE
 			void AcquireDepthStencil(std::int32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::AcquireDepthStencil);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1015879, 2277221) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1015879, 2277221) };  // VR: tested
 				return func(this, a_target);
 			}
 
 			void ReleaseDepthStencil(std::int32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::ReleaseDepthStencil);
-				static REL::Relocation<func_t> func{ REL::RelocationID(922599, 2277222) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(922599, 2277222) };  // VR: tested
 				return func(this, a_target);
 			}
 
@@ -1533,7 +1624,7 @@ namespace RE
 			[[nodiscard]] bool QIsAcquiredDepthStencil(std::int32_t a_target) const
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::QIsAcquiredDepthStencil);
-				static REL::Relocation<func_t> func{ REL::RelocationID(988205, 2277226) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(988205, 2277226) };  // VR: tested
 				return func(this, a_target);
 			}
 
@@ -1594,7 +1685,7 @@ namespace RE
 			void GenerateMipsForRenderTarget(std::int32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::GenerateMipsForRenderTarget);
-				static REL::Relocation<func_t> func{ REL::VariantID(591200, 2277218, 0x1DBAD70) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(591200, 2277218, 0x1DBAD70) };  // VR: tested
 				return func(this, a_target);
 			}
 
@@ -1602,7 +1693,7 @@ namespace RE
 			void SetTextureStencil(std::uint32_t a_slot, std::int32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::SetTextureStencil);
-				static REL::Relocation<func_t> func{ REL::VariantID(1219526, 2277202, 0x1DBA5D0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1219526, 2277202, 0x1DBA5D0) };  // VR: tested
 				return func(this, a_slot, a_target);
 			}
 
@@ -1664,7 +1755,7 @@ namespace RE
 			void SetCSTextureRenderTarget(std::uint32_t a_slot, std::int32_t a_target, bool a_copy)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::SetCSTextureRenderTarget);
-				static REL::Relocation<func_t> func{ REL::VariantID(1243900, 2277209, 0x1DBAA80) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1243900, 2277209, 0x1DBAA80) };  // VR: tested
 				return func(this, a_slot, a_target, a_copy);
 			}
 
@@ -1672,15 +1763,16 @@ namespace RE
 			void SetCSTextureDepthStencil(std::uint32_t a_slot, std::int32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::SetCSTextureDepthStencil);
-				static REL::Relocation<func_t> func{ REL::VariantID(1323047, 2277210, 0x1DBAB10) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1323047, 2277210, 0x1DBAB10) };  // VR: tested
 				return func(this, a_slot, a_target);
 			}
 
-			// Binds the render target's unordered access view to the compute shader's slot a_slot; a negative target unbinds it.
+			// Binds the render target's unordered access view to the compute shader's slot a_slot; -1, or a slot not acquired,
+			// unbinds it. The view reaches D3D11 at the next dispatch.
 			void SetCSUnorderedAccessTarget(std::uint32_t a_slot, std::int32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::SetCSUnorderedAccessTarget);
-				static REL::Relocation<func_t> func{ REL::VariantID(963898, 2277211, 0x1DBAB90) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(963898, 2277211, 0x1DBAB90) };  // VR: tested
 				return func(this, a_slot, a_target);
 			}
 
@@ -1688,23 +1780,24 @@ namespace RE
 			void CopyRenderTargetToClipboard(std::int32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::CopyRenderTargetToClipboard);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1295596, 2277217) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1295596, 2277217) };  // VR: tested
 				return func(this, a_target);
 			}
 
 			// Takes the cube map render target for the caller, making its texture when it has none; ReleaseCubemap gives it
-			// back. As AcquireRenderTarget.
+			// back. As AcquireRenderTarget, but on a dedicated cube (persistency 1, as the engine makes logical cube 0) both
+			// count a reference in its null handle and crash: give the slot a handle first.
 			void AcquireCubemap(std::int32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::AcquireCubemap);
-				static REL::Relocation<func_t> func{ REL::VariantID(563587, 2277223, 0x1DBAFB0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(563587, 2277223, 0x1DBAFB0) };  // VR: tested
 				return func(this, a_target);
 			}
 
 			void ReleaseCubemap(std::int32_t a_target)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::ReleaseCubemap);
-				static REL::Relocation<func_t> func{ REL::VariantID(469959, 2277224, 0x1DBB020) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(469959, 2277224, 0x1DBB020) };  // VR: tested
 				return func(this, a_target);
 			}
 

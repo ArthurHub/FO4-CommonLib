@@ -30,7 +30,7 @@ namespace RE
 		void ProcessQueuedLights(BSCullingProcess* a_culler)
 		{
 			using func_t = decltype(&ShadowSceneNode::ProcessQueuedLights);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1369106, 2317467) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1369106, 2317467) };  // VR: tested
 			return func(this, a_culler);
 		}
 

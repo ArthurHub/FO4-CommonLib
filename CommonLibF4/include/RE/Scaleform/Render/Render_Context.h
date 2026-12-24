@@ -280,7 +280,7 @@ namespace RE::Scaleform::Render
 			void RemoveCaptureNotify(ContextCaptureNotify* a_notify)
 			{
 				using func_t = decltype(&Context::RemoveCaptureNotify);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1186292, 2288256) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1186292, 2288256) };  // VR: tested
 				return func(this, a_notify);
 			}
 

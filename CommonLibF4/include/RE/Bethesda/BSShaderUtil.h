@@ -33,7 +33,7 @@ namespace RE::BSShaderUtil
 	inline void ClearRenderPasses(NiAVObject* a_object)
 	{
 		using func_t = decltype(&ClearRenderPasses);
-		static REL::Relocation<func_t> func{ REL::RelocationID(613616, 2317600) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(613616, 2317600) };  // VR: tested
 		return func(a_object);
 	}
 

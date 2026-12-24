@@ -208,7 +208,7 @@ namespace RE
 		void GetMeshLODFadeDistances(float& a_near, float& a_far)
 		{
 			using func_t = decltype(&BSFadeNode::GetMeshLODFadeDistances);
-			static REL::Relocation<func_t> func{ REL::VariantID(1219417, 2316465, 0x27A8B60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1219417, 2316465, 0x27A8B60) };  // VR: tested
 			return func(this, a_near, a_far);
 		}
 
@@ -218,7 +218,7 @@ namespace RE
 		[[nodiscard]] bool CheckFadeRadius(NiCamera* a_camera)
 		{
 			using func_t = decltype(&BSFadeNode::CheckFadeRadius);
-			static REL::Relocation<func_t> func{ REL::RelocationID(632323, 2316473) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(632323, 2316473) };  // VR: tested
 			return func(this, a_camera);
 		}
 
@@ -229,7 +229,7 @@ namespace RE
 		void OnVisibleCamera(NiCamera& a_camera, bool a_arg2)
 		{
 			using func_t = decltype(&BSFadeNode::OnVisibleCamera);
-			static REL::Relocation<func_t> func{ REL::RelocationID(531348, 2316460) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(531348, 2316460) };  // VR: tested
 			return func(this, a_camera, a_arg2);
 		}
 

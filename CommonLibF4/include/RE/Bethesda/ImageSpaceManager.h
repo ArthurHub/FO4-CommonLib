@@ -279,7 +279,7 @@ namespace RE
 		static void Copy(std::int32_t a_sourceTarget, std::int32_t a_target)
 		{
 			using func_t = decltype(&ImageSpaceManager::Copy);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1386071, 2316602) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1386071, 2316602) };  // VR: tested
 			return func(a_sourceTarget, a_target);
 		}
 

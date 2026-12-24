@@ -21,7 +21,7 @@ namespace RE::Scaleform::Render
 		[[nodiscard]] bool IsBatchingDisabled() const
 		{
 			using func_t = decltype(&TreeNode::IsBatchingDisabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(368430, 2290667) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(368430, 2290667) };  // VR: tested
 			return func(this);
 		}
 

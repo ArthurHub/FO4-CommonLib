@@ -170,7 +170,7 @@ namespace RE
 		// Whether the Pip-Boy's screen is masked out of the effect.
 		[[nodiscard]] static bool& UsePipboyScreenMask()
 		{
-			static REL::Relocation<bool*> value{ REL::VariantID(405286, 2678029, 0x3924704, 4784697) };  // VR: checked
+			static REL::Relocation<bool*> value{ REL::VariantID(405286, 2678029, 0x3924704, 4784697) };  // VR: tested
 			return *value;
 		}
 	};

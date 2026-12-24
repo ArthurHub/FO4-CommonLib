@@ -261,7 +261,7 @@ namespace RE
 		void CleanPools()
 		{
 			using func_t = decltype(&MemoryManager::CleanPools);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1069766, 2267846) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1069766, 2267846) };  // VR: tested
 			return func(this);
 		}
 

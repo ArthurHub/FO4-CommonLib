@@ -277,13 +277,13 @@ namespace RE
 		}
 
 		/**
-		 * Frees the textures nothing uses any more (BSTextureDB's purge).
+		 * One pass of BSTextureDB::PurgeUnusedTextures(false) when a_force or TES's byte at 0xCA is set; else nothing.
 		 */
-		void CleanUpUnusedTextures(bool a_unk)
+		void CleanUpUnusedTextures(bool a_force)
 		{
 			using func_t = decltype(&TES::CleanUpUnusedTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1185243, 2192028) };  // VR: checked
-			return func(this, a_unk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1185243, 2192028) };  // VR: tested
+			return func(this, a_force);
 		}
 
 		// members

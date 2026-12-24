@@ -35,11 +35,11 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiTexture };
 
 		// The game's own function makes a texture with no stream and hands it to the shader resource manager, whose loader
-		// reads that stream: on VR it crashes for any path (no caller in the game). Load through a stream overload instead.
+		// reads that stream: it crashes for any path on every runtime (no caller in the game). Load through a stream overload instead.
 		static NiTexture* Create(RE::BSFixedString& texturePath, bool isSRGB, bool allowDegrade)
 		{
 			using func_t = NiTexture* (*)(RE::BSFixedString& texturePath, bool isSRGB, bool allowDegrade);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1071950, 2270134) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1071950, 2270134) };  // VR: tested
 			return func(texturePath, isSRGB, allowDegrade);
 		}
 

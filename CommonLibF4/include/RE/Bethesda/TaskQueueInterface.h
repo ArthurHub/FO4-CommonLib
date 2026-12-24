@@ -73,7 +73,7 @@ namespace RE
 		void QueueSwapTextures(BSGeometry* a_geometry, BGSTextureSet* a_textureSet)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueSwapTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(591271, 2229281) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(591271, 2229281) };  // VR: tested
 			return func(this, a_geometry, a_textureSet);
 		}
 

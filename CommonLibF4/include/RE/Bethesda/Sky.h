@@ -150,7 +150,7 @@ namespace RE
 		void ClearReferenceEffects()
 		{
 			using func_t = decltype(&Sky::ClearReferenceEffects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1392092, 2208889) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1392092, 2208889) };  // VR: tested
 			return func(this);
 		}
 
@@ -180,7 +180,7 @@ namespace RE
 		void UpdateHDRValues()
 		{
 			using func_t = decltype(&Sky::UpdateHDRValues);
-			static REL::Relocation<func_t> func{ REL::RelocationID(684671, 2208864) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(684671, 2208864) };  // VR: tested
 			return func(this);
 		}
 

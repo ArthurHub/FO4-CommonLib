@@ -44,7 +44,7 @@ namespace RE
 		static void PurgeUnusedTextures(bool a_all)
 		{
 			using func_t = decltype(&BSTextureDB::PurgeUnusedTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1483200, 2274888) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1483200, 2274888) };  // VR: tested
 			return func(a_all);
 		}
 
@@ -55,7 +55,7 @@ namespace RE
 		static void CacheClear(bool a_unk)
 		{
 			using func_t = decltype(&BSTextureDB::CacheClear);
-			static REL::Relocation<func_t> func{ REL::RelocationID(778317, 2274889) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(778317, 2274889) };  // VR: tested
 			return func(a_unk);
 		}
 	};
