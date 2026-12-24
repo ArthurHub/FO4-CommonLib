@@ -375,7 +375,7 @@ namespace RE
 		BSFaceGenBaseMorphExtraData* ctor(BSGeometry* a_geometry)
 		{
 			using func_t = decltype(&BSFaceGenBaseMorphExtraData::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1538752, 2209430) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1538752, 2209430) };  // VR: tested
 			return func(this, a_geometry);
 		}
 

@@ -56,7 +56,7 @@ namespace RE
 		BSShaderData* ctor()
 		{
 			using func_t = decltype(&BSShaderData::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(60728, 2316334) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(60728, 2316334) };  // VR: tested
 			return func(this);
 		}
 
@@ -64,7 +64,7 @@ namespace RE
 		void dtor()
 		{
 			using func_t = decltype(&BSShaderData::dtor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(287580, 2203699) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(287580, 2203699) };  // VR: tested
 			return func(this);
 		}
 

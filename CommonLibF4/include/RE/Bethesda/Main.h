@@ -135,7 +135,7 @@ namespace RE
 		static void StartUp()
 		{
 			using func_t = decltype(&Main::StartUp);
-			static REL::Relocation<func_t> func{ REL::RelocationID(665510, 2228907) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(665510, 2228907) };  // VR: tested
 			return func();
 		}
 
@@ -145,7 +145,7 @@ namespace RE
 		void Swap()
 		{
 			using func_t = decltype(&Main::Swap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1075087, 2228913) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1075087, 2228913) };  // VR: tested
 			return func(this);
 		}
 

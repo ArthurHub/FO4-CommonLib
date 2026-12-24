@@ -95,7 +95,7 @@ namespace RE
 		[[nodiscard]] static float AdjustActionPoints(Action a_action, float a_cost, bool a_arg3, bool a_arg4)
 		{
 			using func_t = decltype(&ActionPoints::AdjustActionPoints);
-			static REL::Relocation<func_t> func{ REL::RelocationID(604271, 2209662) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(604271, 2209662) };  // VR: tested
 			return func(a_action, a_cost, a_arg3, a_arg4);
 		}
 	};

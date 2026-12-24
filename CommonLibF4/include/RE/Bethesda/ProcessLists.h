@@ -143,7 +143,7 @@ namespace RE
 		[[nodiscard]] float GetSystemTimeClock() const
 		{
 			using func_t = decltype(&ProcessLists::GetSystemTimeClock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(689807, 2234046) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(689807, 2234046) };  // VR: tested
 			return func(this);
 		}
 

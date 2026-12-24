@@ -873,7 +873,7 @@ namespace RE
 		NiNode* AttachSkinnedObject(NiNode* a_objectRoot, NiNode* a_parent, BIPED_OBJECT a_bipedObject, bool a_firstPerson)
 		{
 			using func_t = decltype(&BipedAnim::AttachSkinnedObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1575810, 2194388) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1575810, 2194388) };  // VR: tested
 			return func(this, a_objectRoot, a_parent, a_bipedObject, a_firstPerson);
 		}
 
@@ -1427,7 +1427,7 @@ namespace RE
 		void UnLock()
 		{
 			using func_t = decltype(&TESObjectREFR::UnLock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(39358, 2202651) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(39358, 2202651) };  // VR: tested
 			return func(this);
 		}
 

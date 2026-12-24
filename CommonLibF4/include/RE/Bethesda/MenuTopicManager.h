@@ -53,7 +53,7 @@ namespace RE
 		void UpdateSpeaker()
 		{
 			using func_t = decltype(&MenuTopicManager::UpdateSpeaker);
-			static REL::Relocation<func_t> func{ REL::RelocationID(386558, 2227151) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(386558, 2227151) };  // VR: tested
 			return func(this);
 		}
 

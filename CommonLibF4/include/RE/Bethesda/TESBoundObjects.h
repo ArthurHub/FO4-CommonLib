@@ -892,7 +892,7 @@ namespace RE
 		[[nodiscard]] static float GetZoomedFieldOfView(const TESObjectWEAP* a_weapon, float a_fov, const InstanceData* a_instanceData)
 		{
 			using func_t = decltype(&TESObjectWEAP::GetZoomedFieldOfView);
-			static REL::Relocation<func_t> func{ REL::VariantID(1273199, 2198938, 0x332CB0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1273199, 2198938, 0x332CB0) };  // VR: tested
 			return func(a_weapon, a_fov, a_instanceData);
 		}
 

@@ -1193,7 +1193,7 @@ namespace RE
 		void GetPosition(NiPoint3& a_position) const
 		{
 			using func_t = decltype(&bhkCharacterController::GetPosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1258370, 2226260) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1258370, 2226260) };  // VR: tested
 			return func(this, a_position);
 		}
 

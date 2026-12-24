@@ -195,7 +195,7 @@ namespace RE
 		[[nodiscard]] inline bool ExistsIn(const char* a_path)
 		{
 			using func_t = decltype(&ExistsIn);
-			static REL::Relocation<func_t> func{ REL::RelocationID(629469, 2192609) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(629469, 2192609) };  // VR: tested
 			return func(a_path);
 		}
 	}

@@ -422,7 +422,7 @@ namespace RE
 		[[nodiscard]] float GetAdjustedWorldFOV()
 		{
 			using func_t = decltype(&PlayerCamera::GetAdjustedWorldFOV);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1021253, 2248398) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1021253, 2248398) };  // VR: tested
 			return func(this);
 		}
 

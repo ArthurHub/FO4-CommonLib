@@ -3242,7 +3242,7 @@ namespace RE
 		void RotateLockpick(float a_delta)
 		{
 			using func_t = decltype(&LockpickingMenu::RotateLockpick);
-			static REL::Relocation<func_t> func{ REL::RelocationID(811970, 2249276) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(811970, 2249276) };  // VR: tested
 			return func(this, a_delta);
 		}
 

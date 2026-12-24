@@ -809,7 +809,7 @@ namespace RE
 		[[nodiscard]] bool IsSafeToFreeInfos()
 		{
 			using func_t = decltype(&TESQuest::IsSafeToFreeInfos);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1523655, 2207834) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1523655, 2207834) };  // VR: tested
 			return func(this);
 		}
 
@@ -820,7 +820,7 @@ namespace RE
 		void FreeAllChildData(bool a_force)
 		{
 			using func_t = decltype(&TESQuest::FreeAllChildData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1024852, 2207832) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1024852, 2207832) };  // VR: tested
 			return func(this, a_force);
 		}
 
@@ -831,7 +831,7 @@ namespace RE
 		void LoadAllChildData()
 		{
 			using func_t = decltype(&TESQuest::LoadAllChildData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(109323, 2207830) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(109323, 2207830) };  // VR: tested
 			return func(this);
 		}
 
@@ -853,7 +853,7 @@ namespace RE
 		static void DestroyAliasTestCharacter()
 		{
 			using func_t = decltype(&TESQuest::DestroyAliasTestCharacter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1072278, 2207817) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1072278, 2207817) };  // VR: tested
 			return func();
 		}
 
@@ -961,7 +961,7 @@ namespace RE
 		[[nodiscard]] bool IsRunning() const
 		{
 			using func_t = decltype(&TESQuest::IsRunning);
-			static REL::Relocation<func_t> func{ REL::VariantID(217396, 2192471, 0x131EB0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(217396, 2192471, 0x131EB0) };  // VR: tested
 			return func(this);
 		}
 

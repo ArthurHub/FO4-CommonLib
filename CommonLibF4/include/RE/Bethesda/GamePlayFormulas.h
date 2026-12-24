@@ -51,7 +51,7 @@ namespace RE
 		inline float GetRequiredExperiencePoints(std::uint32_t a_level)
 		{
 			using func_t = decltype(&GamePlayFormulas::GetRequiredExperiencePoints);
-			static REL::Relocation<func_t> func{ REL::RelocationID(242078, 2209075) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(242078, 2209075) };  // VR: tested
 			return func(a_level);
 		}
 
@@ -150,7 +150,7 @@ namespace RE
 		[[nodiscard]] inline float CalculateItemHealthArmorBonus(float a_health, TESObjectARMO* a_armor, TBO_InstanceData* a_data)
 		{
 			using func_t = decltype(&CalculateItemHealthArmorBonus);
-			static REL::Relocation<func_t> func{ REL::RelocationID(518806, 2209088) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(518806, 2209088) };  // VR: tested
 			return func(a_health, a_armor, a_data);
 		}
 
@@ -160,7 +160,7 @@ namespace RE
 		[[nodiscard]] inline float GetHavokMovementMult(float a_weight)
 		{
 			using func_t = decltype(&GetHavokMovementMult);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1046117, 2209053) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1046117, 2209053) };  // VR: tested
 			return func(a_weight);
 		}
 	}

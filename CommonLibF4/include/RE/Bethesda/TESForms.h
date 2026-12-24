@@ -1022,7 +1022,7 @@ namespace RE
 		[[nodiscard]] static ENUM_FORM_ID GetFormTypeFromFormString(std::uint32_t a_code)
 		{
 			using func_t = decltype(&TESForm::GetFormTypeFromFormString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1535959, 2193107) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1535959, 2193107) };  // VR: tested
 			return func(a_code);
 		}
 
@@ -1033,7 +1033,7 @@ namespace RE
 		[[nodiscard]] static TESForm* GetFormByString(const char* a_string, char a_separator)
 		{
 			using func_t = decltype(&TESForm::GetFormByString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1484174, 2193102) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1484174, 2193102) };  // VR: tested
 			return func(a_string, a_separator);
 		}
 
@@ -1362,7 +1362,7 @@ namespace RE
 		void SetDestroyed(bool a_destroyed)
 		{
 			using func_t = decltype(&TESForm::SetDestroyed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(721430, 2193132) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(721430, 2193132) };  // VR: tested
 			return func(this, a_destroyed);
 		}
 
@@ -1372,7 +1372,7 @@ namespace RE
 		void SetInitialized(bool a_initialized)
 		{
 			using func_t = decltype(&TESForm::SetInitialized);
-			static REL::Relocation<func_t> func{ REL::RelocationID(589757, 2193121) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(589757, 2193121) };  // VR: tested
 			return func(this, a_initialized);
 		}
 
@@ -1549,7 +1549,7 @@ namespace RE
 		void LoadForm(TESFile* a_file)
 		{
 			using func_t = decltype(&TESForm::LoadForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(759477, 2193140) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(759477, 2193140) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -1559,7 +1559,7 @@ namespace RE
 		void LoadSoundTagComponent(TESFile* a_file)
 		{
 			using func_t = decltype(&TESForm::LoadSoundTagComponent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(147778, 2193138) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(147778, 2193138) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -1569,7 +1569,7 @@ namespace RE
 		void LoadVMData(TESFile* a_file)
 		{
 			using func_t = decltype(&TESForm::LoadVMData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(707714, 2193137) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(707714, 2193137) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -3033,7 +3033,7 @@ namespace RE
 		[[nodiscard]] BGSMusicType* GetMusicType() const
 		{
 			using func_t = decltype(&TESObjectCELL::GetMusicType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(445431, 2200270) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(445431, 2200270) };  // VR: tested
 			return func(this);
 		}
 
@@ -3216,7 +3216,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetGrassParameters(std::int32_t a_x, std::int32_t a_y, TESGrassAreaParam* a_params, std::uint32_t a_count) const
 		{
 			using func_t = decltype(&TESObjectLAND::GetGrassParameters);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1348019, 2200055) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1348019, 2200055) };  // VR: tested
 			return func(this, a_x, a_y, a_params, a_count);
 		}
 
@@ -3684,7 +3684,7 @@ namespace RE
 		[[nodiscard]] bool CanDisplay() const
 		{
 			using func_t = decltype(&TESLoadScreen::CanDisplay);
-			static REL::Relocation<func_t> func{ REL::RelocationID(78520, 2204239) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(78520, 2204239) };  // VR: tested
 			return func(this);
 		}
 
@@ -5486,7 +5486,7 @@ namespace RE
 		void RunScene()
 		{
 			using func_t = decltype(&BGSScene::RunScene);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1103094, 2206837) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1103094, 2206837) };  // VR: tested
 			return func(this);
 		}
 
@@ -5497,7 +5497,7 @@ namespace RE
 		void StartOrEndScene()
 		{
 			using func_t = decltype(&BGSScene::StartOrEndScene);
-			static REL::Relocation<func_t> func{ REL::RelocationID(264, 2206836) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(264, 2206836) };  // VR: tested
 			return func(this);
 		}
 
@@ -5508,7 +5508,7 @@ namespace RE
 		void AddorRemoveSceneOnActors(bool a_add)
 		{
 			using func_t = decltype(&BGSScene::AddorRemoveSceneOnActors);
-			static REL::Relocation<func_t> func{ REL::RelocationID(314420, 2206880) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(314420, 2206880) };  // VR: tested
 			return func(this, a_add);
 		}
 

@@ -62,7 +62,7 @@ namespace RE
 		[[nodiscard]] float GetCost(Actor* a_caster) const
 		{
 			using func_t = decltype(&EffectItem::GetCost);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1575288, 2189610) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1575288, 2189610) };  // VR: tested
 			return func(this, a_caster);
 		}
 

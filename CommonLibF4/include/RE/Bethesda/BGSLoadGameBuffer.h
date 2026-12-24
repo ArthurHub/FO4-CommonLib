@@ -123,7 +123,7 @@ namespace RE
 		[[nodiscard]] TESObjectREFR* GetReference()
 		{
 			using func_t = decltype(&BGSLoadFormData::GetReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1482394, 2228253) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1482394, 2228253) };  // VR: tested
 			return func(this);
 		}
 
@@ -133,7 +133,7 @@ namespace RE
 		[[nodiscard]] Actor* GetActor()
 		{
 			using func_t = decltype(&BGSLoadFormData::GetActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(511293, 2228254) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(511293, 2228254) };  // VR: tested
 			return func(this);
 		}
 

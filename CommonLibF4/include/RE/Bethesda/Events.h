@@ -705,7 +705,7 @@ namespace RE
 		static void NotifyOfTerminalHacked(const ObjectRefHandle& a_terminal)
 		{
 			using func_t = decltype(&TerminalHacked::NotifyOfTerminalHacked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1449174, 2232866) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1449174, 2232866) };  // VR: tested
 			return func(a_terminal);
 		}
 	};

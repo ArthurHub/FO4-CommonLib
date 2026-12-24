@@ -86,7 +86,7 @@ namespace RE
 		inline void CalculateDamageTypeResistances(Actor& a_actor)
 		{
 			using func_t = decltype(&CalculateDamageTypeResistances);
-			static REL::Relocation<func_t> func{ REL::RelocationID(886654, 2227187) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(886654, 2227187) };  // VR: tested
 			return func(a_actor);
 		}
 
@@ -96,7 +96,7 @@ namespace RE
 		[[nodiscard]] inline float GetDrawnWeaponWeight(Actor& a_actor)
 		{
 			using func_t = decltype(&GetDrawnWeaponWeight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(976736, 2227193) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(976736, 2227193) };  // VR: tested
 			return func(a_actor);
 		}
 	}

@@ -575,7 +575,7 @@ namespace RE
 		inline void UpdateItemHoldDistance(const ContextData& a_context, bool a_away, float a_amount)
 		{
 			using func_t = decltype(&Workshop::UpdateItemHoldDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(604282, 2195139) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(604282, 2195139) };  // VR: tested
 			return func(a_context, a_away, a_amount);
 		}
 
@@ -585,7 +585,7 @@ namespace RE
 		inline void UpdateItemPanDistance(const ContextData& a_context, bool a_positive, float a_amount)
 		{
 			using func_t = decltype(&Workshop::UpdateItemPanDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(949689, 2195140) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(949689, 2195140) };  // VR: tested
 			return func(a_context, a_positive, a_amount);
 		}
 

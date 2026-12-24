@@ -63,7 +63,7 @@ namespace RE
 		[[nodiscard]] BSLight* GetNonShadowLight(std::uint32_t a_index) const
 		{
 			using func_t = decltype(&ShadowSceneNode::GetNonShadowLight);
-			static REL::Relocation<func_t> func{ REL::VariantID(749020, 2317482, 0x27EC150) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(749020, 2317482, 0x27EC150) };  // VR: tested
 			return func(this, a_index);
 		}
 

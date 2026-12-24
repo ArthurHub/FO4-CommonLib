@@ -524,9 +524,9 @@ namespace RE::HookSites
 	// TESObjectREFR::RemoveItem's call of the drop factory (DropCreateReference's function) that puts the removed item
 	// into the world. Mentats' Drop Many Items Fix hooks it on 1.10.163.
 	inline constexpr CallSite RemoveItemDropIntoWorld{
-		REL::VariantID(943233, 2200919, 0x3E1A90),  // TESObjectREFR::RemoveItem, VR: checked
+		REL::VariantID(943233, 2200919, 0x3E1A90),  // TESObjectREFR::RemoveItem, VR: tested
 		REL::VariantOffset(0x3BB, 0x541, 0x42A),
-		REL::VariantID(1044135, 2200922, 0x3E2850)  // OG 1044135, VR: checked
+		REL::VariantID(1044135, 2200922, 0x3E2850)  // OG 1044135, VR: tested
 	};
 	// BSTempEffectDebris::InitHavok's call of bhkWorld::AddObjectsAndMoveController. ROCK hooks it.
 	inline constexpr CallSite DebrisInitHavokAttach{
@@ -1663,91 +1663,91 @@ namespace RE::HookSites
 	// BGSSaveLoadManager::EndSaveGame's call of GameVM::EndSaveLoad. Buffout 4's BakaMaxPapyrusOps hooks it to restore
 	// its Papyrus op budget after a save.
 	inline constexpr CallSite SaveGameEndSaveLoad{
-		REL::VariantID(1321787, 2228095, 0xD3B6A0),  // BGSSaveLoadManager::EndSaveGame, VR: checked
+		REL::VariantID(1321787, 2228095, 0xD3B6A0),  // BGSSaveLoadManager::EndSaveGame, VR: tested
 		REL::VariantOffset(0x5A, 0x30, 0x5A),
-		REL::VariantID(17473, 2251329, 0x13F8610)  // GameVM::EndSaveLoad, VR: checked
+		REL::VariantID(17473, 2251329, 0x13F8610)  // GameVM::EndSaveLoad, VR: tested
 	};
 
 	// BGSSaveLoadManager::EndLoadGame's call of GameVM::EndSaveLoad. Buffout 4's BakaMaxPapyrusOps hooks it.
 	inline constexpr CallSite LoadGameEndSaveLoad{
-		REL::VariantID(1014572, 2228097, 0xD3BA40),  // BGSSaveLoadManager::EndLoadGame, VR: checked
+		REL::VariantID(1014572, 2228097, 0xD3BA40),  // BGSSaveLoadManager::EndLoadGame, VR: tested
 		REL::VariantOffset(0x5CF, 0x69E, 0x5CF, 0x6A3),
-		REL::VariantID(17473, 2251329, 0x13F8610)  // GameVM::EndSaveLoad, VR: checked
+		REL::VariantID(17473, 2251329, 0x13F8610)  // GameVM::EndSaveLoad, VR: tested
 	};
 
 	// GameVM::DumpPersistenceInformationToLog's call of GameVM::Freeze. Buffout 4's BakaMaxPapyrusOps hooks it.
 	inline constexpr CallSite DumpPersistenceFreeze{
-		REL::VariantID(1238017, 2251336, 0x13F8E20),  // GameVM::DumpPersistenceInformationToLog, VR: checked
+		REL::VariantID(1238017, 2251336, 0x13F8E20),  // GameVM::DumpPersistenceInformationToLog, VR: tested
 		REL::VariantOffset(0x370, 0x370, 0x370),
-		REL::VariantID(553153, 2251315, 0x13F7E40)  // GameVM::Freeze, VR: checked
+		REL::VariantID(553153, 2251315, 0x13F7E40)  // GameVM::Freeze, VR: tested
 	};
 
 	// BSGraphics::CreateD3DAndSwapChain's patch place. Its virtual call that creates the swap chain (call qword ptr
 	// [r10+40h]). Buffout 4's CreateD3DAndSwapChainFix redirects it.
 	inline constexpr PatchSite CreateSwapChainCall{
-		REL::VariantID(224250, 2277018, 0x1D9BC60, 4492363),  // BSGraphics::CreateD3DAndSwapChain, VR: checked
+		REL::VariantID(224250, 2277018, 0x1D9BC60, 4492363),  // BSGraphics::CreateD3DAndSwapChain, VR: tested
 		REL::VariantOffset(0x114, 0x114, 0x11F, 0x10B),
 		REL::VariantBytes("41 FF 52 40 45 32 F6", "41 FF 52 40 45 32 F6", "41 FF 52 40 45 32 F6")
 	};
 
 	// Actor::SetCommandState's call of PlayerCharacter::SayCommand. Buffout 4's FollowerStrayBulletFix hooks it.
 	inline constexpr CallSite EnterCommandStateSayCommand{
-		REL::VariantID(1512511, 2229916, 0xDDAF20),  // Actor::SetCommandState, VR: checked
+		REL::VariantID(1512511, 2229916, 0xDDAF20),  // Actor::SetCommandState, VR: tested
 		REL::VariantOffset(0x118, 0x11E, 0x118),
-		REL::VariantID(354559, 2233152, 0xF24360)  // PlayerCharacter::SayCommand, VR: checked
+		REL::VariantID(354559, 2233152, 0xF24360)  // PlayerCharacter::SayCommand, VR: tested
 	};
 
 	// CombatController::SetTarget's call of CombatDialogueManager::StartDialogue. Buffout 4's FollowerStrayBulletFix
 	// hooks it.
 	inline constexpr CallSite CombatSetTargetStartDialogue{
-		REL::VariantID(369646, 2216401, 0x891140),  // CombatController::SetTarget, VR: checked
+		REL::VariantID(369646, 2216401, 0x891140),  // CombatController::SetTarget, VR: tested
 		REL::VariantOffset(0x1B8, 0x257, 0x1B8),
-		REL::VariantID(1512408, 2238049, 0x10A4A10)  // CombatDialogueManager::StartDialogue, VR: checked
+		REL::VariantID(1512408, 2238049, 0x10A4A10)  // CombatDialogueManager::StartDialogue, VR: tested
 	};
 
 	// MovementPlannerAgentWarp::Init's call of Actor::CanWarpOnPathFailure. Buffout 4's MovementPlannerFix hooks it (a
 	// null actor).
 	inline constexpr CallSite WarpAgentInitCanWarp{
-		REL::VariantID(1403049, 2234683, 0xFBA2C0),  // MovementPlannerAgentWarp::Init, VR: checked
+		REL::VariantID(1403049, 2234683, 0xFBA2C0),  // MovementPlannerAgentWarp::Init, VR: tested
 		REL::VariantOffset(0x30, 0x30, 0x30),
-		REL::VariantID(975724, 2229636, 0xDC3060)  // Actor::CanWarpOnPathFailure, VR: checked
+		REL::VariantID(975724, 2229636, 0xDC3060)  // Actor::CanWarpOnPathFailure, VR: tested
 	};
 
 	// PackageLocation::AllocateLocation's call of ExtraDataList::GetPrimitive. Buffout 4's PackageAllocateLocationFix
 	// hooks it (a null extra list).
 	inline constexpr CallSite PackageLocationGetPrimitive{
-		REL::VariantID(1248203, 2211931, 0x715350),  // PackageLocation::AllocateLocation, VR: checked
+		REL::VariantID(1248203, 2211931, 0x715350),  // PackageLocation::AllocateLocation, VR: tested
 		REL::VariantOffset(0x141, 0x144, 0x141),
-		REL::VariantID(1271508, 2190427, 0x94620)  // ExtraDataList::GetPrimitive, VR: checked
+		REL::VariantID(1271508, 2190427, 0x94620)  // ExtraDataList::GetPrimitive, VR: tested
 	};
 
 	// BSGraphics::Utility::ApplySkinningToGeometry's patch place. Its mov r8d, 8 before the aligned bone copy. Buffout
 	// 4's UnalignedLoadFix replaces it.
 	inline constexpr PatchSite ApplySkinningBoneCount{
-		REL::VariantID(44611, 2277131, 0x1DB2BE0),  // BSGraphics::Utility::ApplySkinningToGeometry, VR: checked
+		REL::VariantID(44611, 2277131, 0x1DB2BE0),  // BSGraphics::Utility::ApplySkinningToGeometry, VR: tested
 		REL::VariantOffset(0x172, 0x190, 0x179),
 		REL::VariantBytes("41 B8 08 00 00 00", "41 B8 08 00 00 00", "41 B8 08 00 00 00")
 	};
 
 	// BSMTAManager::EndAccumulation's call of BSJobs::JobList::Submit. Buffout 4's BSMTAManagerPatch hooks it.
 	inline constexpr CallSite MTAEndAccumulationSubmit{
-		REL::VariantID(485563, 2318474, 0x2875600),  // BSMTAManager::EndAccumulation, VR: checked
+		REL::VariantID(485563, 2318474, 0x2875600),  // BSMTAManager::EndAccumulation, VR: tested
 		REL::VariantOffset(0x8E, 0x9F, 0x7E),
-		REL::VariantID(970923, 2268878, 0x1BCFE60)  // BSJobs::JobList::Submit, VR: checked
+		REL::VariantID(970923, 2268878, 0x1BCFE60)  // BSJobs::JobList::Submit, VR: tested
 	};
 
 	// bhkWorld::InitSystem's call of bhkMemorySystem::bhkMemorySystem. Buffout 4's HavokMemorySystemPatch replaces the
 	// memory system it builds.
 	inline constexpr CallSite HavokInitMemorySystem{
-		REL::VariantID(204659, 2277714, 0x1DF8570),  // bhkWorld::InitSystem, VR: checked
+		REL::VariantID(204659, 2277714, 0x1DF8570),  // bhkWorld::InitSystem, VR: tested
 		REL::VariantOffset(0x68, 0x68, 0x68),
-		REL::VariantID(1144148, 2278852, 0x1E5F0F0)  // bhkMemorySystem::bhkMemorySystem, VR: checked
+		REL::VariantID(1144148, 2278852, 0x1E5F0F0)  // bhkMemorySystem::bhkMemorySystem, VR: tested
 	};
 
 	// OG 405150 (Pip-Boy input handler destructor)'s patch place. The second instruction of the function (mov
 	// [rsp+18h], rsi). Buffout 4's InputSwitchPatch detours it.
 	inline constexpr PatchSite InputSwitchDtorEntry{
-		REL::VariantID(405150, 2224180, 0xB9FC10),  // OG 405150 (Pip-Boy input handler destructor), VR: checked
+		REL::VariantID(405150, 2224180, 0xB9FC10),  // OG 405150 (Pip-Boy input handler destructor), VR: tested
 		REL::VariantOffset(0xA, 0xA, 0xA),
 		REL::VariantBytes("48 89 74 24 18", "48 89 74 24 18", "48 89 74 24 18")
 	};
@@ -1755,31 +1755,31 @@ namespace RE::HookSites
 	// LevelUpMenu::ZoomGrid (OG 1349441)'s call of BSInputDeviceManager::QUsingGamepad. Buffout 4's InputSwitchPatch
 	// redirects it.
 	inline constexpr CallSite LevelUpZoomGridUsingGamepad{
-		REL::VariantID(1349441, 2223308, 0xB5BAB0),  // LevelUpMenu::ZoomGrid (OG 1349441), VR: checked
+		REL::VariantID(1349441, 2223308, 0xB5BAB0),  // LevelUpMenu::ZoomGrid (OG 1349441), VR: tested
 		REL::VariantOffset(0x58, 0x58, 0x58),
-		REL::VariantID(875683, 2268386, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: checked
+		REL::VariantID(875683, 2268386, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: tested
 	};
 
 	// PlayerControls::ProcessLookInput's call of BSInputDeviceManager::QUsingGamepad. Buffout 4's InputSwitchPatch
 	// redirects it.
 	inline constexpr CallSite ProcessLookInputUsingGamepad{
-		REL::VariantID(455462, 2234801, 0xFC1150),  // PlayerControls::ProcessLookInput, VR: checked
+		REL::VariantID(455462, 2234801, 0xFC1150),  // PlayerControls::ProcessLookInput, VR: tested
 		REL::VariantOffset(0x43, 0x3C, 0x43),
-		REL::VariantID(875683, 2268386, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: checked
+		REL::VariantID(875683, 2268386, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: tested
 	};
 
 	// PlayerControlsUtils::ProcessLookControls (OG 53721)'s call of BSInputDeviceManager::QUsingGamepad. Buffout 4's
 	// InputSwitchPatch redirects it.
 	inline constexpr CallSite ProcessLookControlsUsingGamepad{
-		REL::VariantID(53721, 2234829, 0xFC43E0),  // PlayerControlsUtils::ProcessLookControls (OG 53721), VR: checked
+		REL::VariantID(53721, 2234829, 0xFC43E0),  // PlayerControlsUtils::ProcessLookControls (OG 53721), VR: tested
 		REL::VariantOffset(0x56, 0x56, 0x56),
-		REL::VariantID(875683, 2268386, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: checked
+		REL::VariantID(875683, 2268386, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: tested
 	};
 
 	// MemoryManager::AutoScrapBuffer::AutoScrapBuffer(size, alignment)'s patch place. Its read of the thread's scrap
 	// heap (mov reg, [rip+...]). Buffout 4's MemoryManagerPatch replaces the allocation there.
 	inline constexpr PatchSite AutoScrapBufferSizedFreeTop{
-		REL::VariantID(1305199, 2267866, 0x1B91640),  // MemoryManager::AutoScrapBuffer::AutoScrapBuffer(size, alignment), VR: checked
+		REL::VariantID(1305199, 2267866, 0x1B91640),  // MemoryManager::AutoScrapBuffer::AutoScrapBuffer(size, alignment), VR: tested
 		REL::VariantOffset(0x1D, 0x1D, 0x1D),
 		REL::VariantBytes("48 8B 05 7C AB 04 04", "48 8B 15 4C FD BA 01", "48 8B 05 7C 8B 02 04", "48 8B 15 CC 5A D4 01")
 	};
@@ -1787,23 +1787,23 @@ namespace RE::HookSites
 	// BSD3DResourceCreator::CreateDeferredTextureCopyRequested's patch place. The argument setup of its
 	// CreateTexture2D call (lea rdx, [rsp+38h]). Buffout 4's CreateTexture2DWarning hooks it.
 	inline constexpr PatchSite CreateDeferredTextureCopyCall{
-		REL::VariantID(367479, 2277445, 0x1DD4640),  // BSD3DResourceCreator::CreateDeferredTextureCopyRequested, VR: checked
+		REL::VariantID(367479, 2277445, 0x1DD4640),  // BSD3DResourceCreator::CreateDeferredTextureCopyRequested, VR: tested
 		REL::VariantOffset(0xAA, 0xA7, 0xBF),
 		REL::VariantBytes("48 8D 54 24 38", "48 8D 54 24 38", "48 8D 54 24 38")
 	};
 
 	// TESImageSpaceModifier::Load's call of OG 360105. Buffout 4's ImageSpaceAdapterWarning hooks it.
 	inline constexpr CallSite ImageSpaceModifierLoadAdapter{
-		REL::VariantID(231868, 2199987, 0x381310),  // TESImageSpaceModifier::Load, VR: checked
+		REL::VariantID(231868, 2199987, 0x381310),  // TESImageSpaceModifier::Load, VR: tested
 		REL::VariantOffset(0x57F, 0x573, 0x57F),
-		REL::VariantID(360105, 2199996, 0x381EE0)  // OG 360105, VR: checked
+		REL::VariantID(360105, 2199996, 0x381EE0)  // OG 360105, VR: tested
 	};
 
 	// OG 934716 (a WorkshopMenuNode visitor)'s call of Workshop::WorkshopMenuNode::CheckForValidChildren. Buffout 4's
 	// FasterWorkshopPatch redirects it.
 	inline constexpr CallSite WorkshopMenuCheckForValidChildren{
-		REL::VariantID(934716, 2195480, 0x2212B0),  // OG 934716 (a WorkshopMenuNode visitor), VR: checked
+		REL::VariantID(934716, 2195480, 0x2212B0),  // OG 934716 (a WorkshopMenuNode visitor), VR: tested
 		REL::VariantOffset(0x51, 0x4F, 0x51),
-		REL::VariantID(1496301, 2195021, 0x208380)  // Workshop::WorkshopMenuNode::CheckForValidChildren, VR: checked
+		REL::VariantID(1496301, 2195021, 0x208380)  // Workshop::WorkshopMenuNode::CheckForValidChildren, VR: tested
 	};
 }

@@ -204,7 +204,7 @@ namespace RE
 		[[nodiscard]] static BGSMusicType* QBattleMusic()
 		{
 			using func_t = decltype(&BGSAudio::QBattleMusic);
-			static REL::Relocation<func_t> func{ REL::RelocationID(172779, 2214787) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(172779, 2214787) };  // VR: tested
 			return func();
 		}
 
@@ -214,7 +214,7 @@ namespace RE
 		[[nodiscard]] static BGSMusicType* QDeathMusic()
 		{
 			using func_t = decltype(&BGSAudio::QDeathMusic);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1489111, 2214788) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1489111, 2214788) };  // VR: tested
 			return func();
 		}
 
@@ -224,7 +224,7 @@ namespace RE
 		[[nodiscard]] static BGSMusicType* QDungeonClearedMusic()
 		{
 			using func_t = decltype(&BGSAudio::QDungeonClearedMusic);
-			static REL::Relocation<func_t> func{ REL::RelocationID(438275, 2214786) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(438275, 2214786) };  // VR: tested
 			return func();
 		}
 	};

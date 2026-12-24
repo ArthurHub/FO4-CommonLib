@@ -12,7 +12,7 @@ namespace RE
 		inline void SendFlashMeterMessage(ActorValueInfo& a_actorValue)
 		{
 			using func_t = decltype(&SendHUDMessage::SendFlashMeterMessage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(244187, 2222449) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(244187, 2222449) };  // VR: tested
 			return func(a_actorValue);
 		}
 

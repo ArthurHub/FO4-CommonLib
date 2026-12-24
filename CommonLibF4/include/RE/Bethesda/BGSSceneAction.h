@@ -107,7 +107,7 @@ namespace RE
 		[[nodiscard]] static BGSSceneAction* CreateAction(SCENE_ACTION_TYPE a_type)
 		{
 			using func_t = decltype(&BGSSceneAction::CreateAction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(172900, 2206939) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(172900, 2206939) };  // VR: tested
 			return func(a_type);
 		}
 

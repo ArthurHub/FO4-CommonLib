@@ -331,7 +331,7 @@ namespace RE::Scaleform::GFx::AS3
 		void SetSInt32(std::int32_t a_value)
 		{
 			using func_t = decltype(&Value::SetSInt32);
-			static REL::Relocation<func_t> func{ REL::RelocationID(577919, 2286610) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(577919, 2286610) };  // VR: tested
 			return func(this, a_value);
 		}
 

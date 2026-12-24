@@ -23,7 +23,7 @@ namespace RE
 		[[nodiscard]] inline float CalcAttackActionPointsDrain(ActorValueOwner* a_owner, BGSAttackData* a_attackData, BGSObjectInstanceT<TESObjectWEAP>& a_weapon)
 		{
 			using func_t = decltype(&CombatFormulas::CalcAttackActionPointsDrain);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1294986, 2209015) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1294986, 2209015) };  // VR: tested
 			return func(a_owner, a_attackData, a_weapon);
 		}
 

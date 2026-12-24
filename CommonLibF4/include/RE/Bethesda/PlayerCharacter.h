@@ -497,7 +497,7 @@ namespace RE
 		void SetForceActivateRef(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&PlayerCharacter::SetForceActivateRef);
-			static REL::Relocation<func_t> func{ REL::VariantID(1210217, 0, 0x32A200) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1210217, 0, 0x32A200) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -978,7 +978,7 @@ namespace RE
 		void SetLevel(std::uint16_t a_level)
 		{
 			using func_t = decltype(&PlayerCharacter::SetLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1165377, 2232966) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1165377, 2232966) };  // VR: tested
 			return func(this, a_level);
 		}
 
