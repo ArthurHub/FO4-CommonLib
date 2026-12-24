@@ -522,6 +522,12 @@ namespace RE
 			return *singleton;
 		}
 
+		/**
+		* The ID of CreatePlayerControlHandlers(PlayerControls*), which makes the player's input handlers once, as the
+		* controls are built. F4SE hooks its start to add its own handler; a second call would add a second set.
+		*/
+		static constexpr REL::VariantID CreatePlayerControlHandlersID{ 992114, 2234820, 0xFC2910 };  // VR: checked
+
 		[[nodiscard]] static bool QAllowChangePOV()
 		{
 			using func_t = decltype(&PlayerControls::QAllowChangePOV);

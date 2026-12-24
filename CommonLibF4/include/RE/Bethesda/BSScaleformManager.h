@@ -198,6 +198,9 @@ namespace RE
 			return *singleton;
 		}
 
+		// The ID of the constructor: the game makes the manager once, at startup. F4SE hooks it.
+		static constexpr REL::RelocationID ConstructorID{ 903830, 2287420 };  // VR: checked
+
 		// The translator of the game's movies; null before the loader has one.
 		[[nodiscard]] Scaleform::Ptr<BSScaleformTranslator> GetTranslator() const;
 

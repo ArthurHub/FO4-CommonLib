@@ -2262,6 +2262,17 @@ namespace RE
 			return func(this, a_equipIndex);
 		}
 
+		/**
+		* What Actor::EquipObject does for an equipped weapon's enchantment: makes it the actor's selected spell of the
+		* right hand, with the charge of the equipped stack. Nothing for an item that isn't a weapon. The name is ours.
+		*/
+		void SetupWeaponEnchantment(const BGSObjectInstance& a_item, BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&Actor::SetupWeaponEnchantment);
+			static REL::Relocation<func_t> func{ REL::VariantID(703865, 2231286, 0xE66960) };  // VR: checked
+			return func(this, a_item, a_equipIndex);
+		}
+
 		// Where the weapon at the equip index fires from: its projectile node, else the bone it hangs on.
 		[[nodiscard]] NiAVObject* GetFireNode(BGSEquipIndex a_equipIndex)
 		{
@@ -3631,6 +3642,28 @@ namespace RE
 			using func_t = decltype(&ActorEquipManager::UseObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(301794, 2231408) };  // VR: tested
 			return func(this, a_actor, a_object, a_params);
+		}
+
+		/**
+		* The equip EquipObject does under the manager's lock, after UseObject: the engine's Equip<BGSObjectInstanceT,
+		* ObjectEquipParams>. It takes a_object by value and frees it. True when the item was equipped.
+		*/
+		bool Equip(Actor* a_actor, BGSObjectInstanceT<TESBoundObject> a_object, ObjectEquipParams& a_params)
+		{
+			using func_t = decltype(&ActorEquipManager::Equip);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1474878, 2231415) };  // VR: checked
+			return func(this, a_actor, std::move(a_object), a_params);
+		}
+
+		/**
+		* The unequip UnequipObject does: the engine's Unequip<BGSObjectInstanceT, ObjectEquipParams>. It takes a_object
+		* by value and frees it.
+		*/
+		void Unequip(Actor* a_actor, BGSObjectInstanceT<TESBoundObject> a_object, ObjectEquipParams& a_params)
+		{
+			using func_t = decltype(&ActorEquipManager::Unequip);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1265292, 2231422) };  // VR: checked
+			return func(this, a_actor, std::move(a_object), a_params);
 		}
 	};
 	static_assert(sizeof(ActorEquipManager) == 0x60);

@@ -70,6 +70,17 @@ namespace RE
 			return *singleton;
 		}
 
+		/**
+		* Reads control map text, as the constructor passes it the game's built-in map. F4SE hooks its start to read
+		* Data\F4SE\CustomControlMap.txt after it.
+		*/
+		void DoLoadControlMapFile(const char* a_text)
+		{
+			using func_t = decltype(&ControlMap::DoLoadControlMapFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1499827, 2268353) };  // VR: checked
+			return func(this, a_text);
+		}
+
 		std::uint32_t GetMappedKey(std::string_view a_eventID, INPUT_DEVICE a_device, InputContextID a_context = InputContextID::kMainGameplay) const
 		{
 			assert(a_device < INPUT_DEVICE::kTotal);

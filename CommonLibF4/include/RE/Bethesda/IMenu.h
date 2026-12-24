@@ -3416,6 +3416,17 @@ namespace RE
 			return func(a_holotapePath);
 		}
 
+		/**
+		* Sets a_value to the form ID, less the file's index bits, of the form a text replacement tag names; leaves it as
+		* it is when the tag names none. Daytripper4 patches it for light files.
+		*/
+		void GetTextReplaceFormID(const char* a_textReplacement, Scaleform::GFx::Value& a_value)
+		{
+			using func_t = decltype(&HolotapeMenu::GetTextReplaceFormID);
+			static REL::Relocation<func_t> func{ REL::VariantID(1399409, 2224036, 0xB8F150) };  // VR: checked
+			return func(this, a_textReplacement, a_value);
+		}
+
 		// members
 		BSTArray<BSSoundHandle> registeredSounds;  // 0E8
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)

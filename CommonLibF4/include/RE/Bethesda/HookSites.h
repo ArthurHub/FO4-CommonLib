@@ -1592,4 +1592,45 @@ namespace RE::HookSites
 		REL::VariantOffset(0, 0, 0x39),
 		REL::VariantBytes("", "", "02")
 	};
+
+	// Daytripper4's free building: the workshop's IsGodMode calls, which it replaces with its own test.
+
+	// Workshop::RequestRepairCallback's (slot 1) call of IsGodMode.
+	inline constexpr CallSite WorkshopRepairIsGodMode{
+		REL::VariantID(1436892, 2195500, 0x24D640),  // Workshop::RequestRepairCallback slot 1, VR: checked
+		REL::VariantOffset(0x93, 0x10E, 0x93),
+		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: checked
+	};
+	// A workshop menu function's call of IsGodMode (OG 407686).
+	inline constexpr CallSite WorkshopMenuIsGodMode{
+		REL::VariantID(407686, 2225061, 0xC0B390),  // OG 407686, VR: checked
+		REL::VariantOffset(0x86, 0x86, 0x86),
+		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: checked
+	};
+	// VR's copy of a workshop count's call of IsGodMode (0x21AF50; 1.10.163's twin, OG 1583310, calls OG 1583245 there).
+	inline constexpr CallSite WorkshopCountIsGodMode{
+		REL::VariantID(0, 0, 0x21AF50),  // 0x21AF50, VR: checked
+		REL::VariantOffset(0, 0, 0x118),
+		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: checked
+	};
+	// A VR-only workshop menu function's call of IsGodMode (0xC0BAF0).
+	inline constexpr CallSite WorkshopMenuIsGodModeVR{
+		REL::VariantID(0, 0, 0xC0BAF0),  // 0xC0BAF0, VR: checked
+		REL::VariantOffset(0, 0, 0x85),
+		REL::VariantID(1032309, 2232986, 0xF0DB10)  // PlayerCharacter::IsGodMode, VR: checked
+	};
+	// VR's workshop menu node file lookup: shr edx, 18h; call TESDataHandler::GetCompiledFile, a form's file by the ID's
+	// top byte. Daytripper4 replaces both with its light-file lookup; the flat games' twin (OG 787103) has one already.
+	inline constexpr PatchSite WorkshopMenuNodeCompiledFile{
+		REL::VariantID(0, 0, 0xC09FF0),  // 0xC09FF0, VR: checked
+		REL::VariantOffset(0, 0, 0x1C),
+		REL::VariantBytes("", "", "C1 EA 18 E8 4C 8A 51 FF")
+	};
+
+	// UI::ProcessMessages' call of the reset of its event queue (OG 967097). F4SE hooks it to run its UI tasks first.
+	inline constexpr CallSite UIProcessEventQueue{
+		REL::VariantID(239710, 2284754, 0x20CB000),  // UI::ProcessMessages, VR: checked
+		REL::VariantOffset(0xE90, 0xFA5, 0xF00, 0xFAC),
+		REL::VariantID(967097, 2287625, 0x219DC00)  // OG 967097, VR: checked
+	};
 }

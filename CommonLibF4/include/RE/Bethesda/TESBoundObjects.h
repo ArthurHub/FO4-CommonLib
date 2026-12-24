@@ -442,6 +442,26 @@ namespace RE
 		class RootFacade;
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kSCOL };
 
+		// override (TESForm)
+		void InitItemImpl() override;  // 16
+
+		/**
+		* The ID of InitItemImpl, which names the collection's combined mesh as BuildCreatedNIFName does. Daytripper4
+		* patches that naming for light files.
+		*/
+		static constexpr REL::VariantID InitItemImplID{ 1048630, 2197656, 0x2E2C20 };  // VR: checked
+
+		/**
+		* Writes the name of a form's combined mesh into a_buffer of a_size bytes: "SCOL\<its file>\CM<its ID less the
+		* file's index bits, 8 hex digits>.NIF". Nothing in the game calls it.
+		*/
+		static void BuildCreatedNIFName(const TESForm* a_form, char* a_buffer, std::uint32_t a_size)
+		{
+			using func_t = decltype(&BGSStaticCollection::BuildCreatedNIFName);
+			static REL::Relocation<func_t> func{ REL::VariantID(465982, 2197667, 0x2E4620) };  // VR: checked
+			return func(a_form, a_buffer, a_size);
+		}
+
 		struct REF_COL_DATA
 		{
 		public:

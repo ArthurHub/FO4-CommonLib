@@ -160,6 +160,18 @@ namespace RE
 			return func(this, a_actor, a_secondLocation);
 		}
 
+		static constexpr std::size_t PROCEDURE_LIST_COUNT{ 52 };
+
+		/**
+		* PROCEDURE_LIST_COUNT lists, one per procedureType: the procedures a package of that type runs, in order, ended
+		* by 0x37. The running procedure is the running package's list at AIProcess::GetProcedureIndexRunning.
+		*/
+		[[nodiscard]] static const std::int32_t* const* GetProcedureLists()
+		{
+			static REL::Relocation<const std::int32_t* const*> lists{ REL::RelocationID(476717, 2664288) };  // VR: checked
+			return lists.get();
+		}
+
 		// members
 		PACKAGE_DATA                                       data;            // 20
 		TESPackageData*                                    packData;        // 30

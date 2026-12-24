@@ -22,6 +22,11 @@ namespace RE
 	class EnchantmentItem;
 	class TESForm;
 	class TESBoundObject;
+	class TESObjectREFR;
+	struct CompletelyRemoveWornFunctor;
+	struct FindEquippedExtraDataFunctor;
+	struct GetCurrentWeaponHealthPctFunctor;
+	struct UnequipObjectFunctor;
 
 	class BGSInventoryItem
 	{
@@ -251,6 +256,18 @@ namespace RE
 			bool transferEquippedToSplitStack{ false };  // 09
 		};
 		static_assert(sizeof(StackDataWriteFunctor) == 0x10);
+
+		// What ForEachStack(GetEquippedStackFunctor&) fills in, as GetEquippedStackID builds it. It has no vtable.
+		struct GetEquippedStackFunctor
+		{
+		public:
+			// members
+			Stack*              stack{ nullptr };   // 00 - out: the first equipped stack, null for none
+			std::uint16_t       stackIndex{ 0 };    // 08 - out: the stacks before it
+			TESBoundObject*     object{ nullptr };  // 10 - in: the item's object, for the slot's index
+			const BGSEquipSlot* slot{ nullptr };    // 18 - in: only a stack equipped in this slot; null for any
+		};
+		static_assert(sizeof(GetEquippedStackFunctor) == 0x20);
 
 		class __declspec(novtable) ModifyModDataFunctor :
 			public StackDataWriteFunctor  // 00
@@ -487,6 +504,68 @@ namespace RE
 			using func_t = decltype(&BGSInventoryItem::GetEquippedStackID);
 			static REL::Relocation<func_t> func{ REL::RelocationID(886081, 2194089) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		* The engine's ForEachStack with GetEquippedStackFunctor: finds the first equipped stack (equipped in a_functor.slot
+		* when it names one) and counts the stacks before it. GetEquippedStackID runs it.
+		*/
+		void ForEachStack(GetEquippedStackFunctor& a_functor) const
+		{
+			using func_t = void (*)(const BGSInventoryItem*, GetEquippedStackFunctor&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(283854, 2227211) };  // VR: checked
+			return func(this, a_functor);
+		}
+
+		/**
+		* The engine's ForEachStack with FindEquippedExtraDataFunctor: the extra of a_functor.type on the first equipped
+		* stack, read under its list's lock. An equipped stack always has an extra data list.
+		*/
+		void ForEachStack(FindEquippedExtraDataFunctor& a_functor) const
+		{
+			using func_t = void (*)(const BGSInventoryItem*, FindEquippedExtraDataFunctor&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1118561, 2194399) };  // VR: checked
+			return func(this, a_functor);
+		}
+
+		/**
+		* The engine's ForEachStack with GetCurrentWeaponHealthPctFunctor: the health of the first stack equipped in
+		* a_functor.slot. 1.10.163 and VR only: 1.10.984 and 1.11.x inline it into Actor::GetEquippedItemHealth, so there
+		* it does nothing and a_functor.notFound stays 1.
+		*/
+		void ForEachStack(GetCurrentWeaponHealthPctFunctor& a_functor) const
+		{
+			if (REL::Module::IsNG()) {
+				return;
+			}
+			using func_t = void (*)(const BGSInventoryItem*, GetCurrentWeaponHealthPctFunctor&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(849818, 0) };  // VR: checked
+			return func(this, a_functor);
+		}
+
+		/**
+		* The engine's Unequip with UnequipObjectFunctor: ActorEquipManager::UnequipObject of each slot of each equipped
+		* stack from a_functor.actor, then clears the stacks' equip flags and merges the stacks. Actor::UnequipAll runs it.
+		* 1.10.163 and VR only: 1.10.984 and 1.11.x inline it into Actor::UnequipAll, so a call there stops with the missing-ID box.
+		*/
+		void Unequip(UnequipObjectFunctor& a_functor)
+		{
+			using func_t = void (*)(BGSInventoryItem*, UnequipObjectFunctor&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1108706, 0) };  // VR: checked
+			return func(this, a_functor);
+		}
+
+		/**
+		* The engine's Unequip with CompletelyRemoveWornFunctor: a_functor.ref's PostRemoveWornObject for each slot of each
+		* equipped stack, then clears the stacks' equip flags and merges the stacks. TESObjectREFR::RemoveAllObjectsWorn runs it.
+		* 1.10.163 and VR only: 1.10.984 and 1.11.x inline it into the loop over the inventory, so a call there stops with the
+		* missing-ID box.
+		*/
+		void Unequip(CompletelyRemoveWornFunctor& a_functor)
+		{
+			using func_t = void (*)(BGSInventoryItem*, CompletelyRemoveWornFunctor&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1555758, 0) };  // VR: checked
+			return func(this, a_functor);
 		}
 
 		// The stack's own list, null past the last stack.
@@ -753,6 +832,38 @@ namespace RE
 		BSTSmartPointer<Stack> stackData;  // 08
 	};
 	static_assert(sizeof(BGSInventoryItem) == 0x10);
+
+	// What BGSInventoryItem::ForEachStack(FindEquippedExtraDataFunctor&) fills in. It has no vtable.
+	struct FindEquippedExtraDataFunctor
+	{
+	public:
+		// members
+		BSExtraData*                                extra{ nullptr };  // 00 - out: null when the stack has none of the type
+		std::uint32_t                               stackIndex{ 0 };   // 08 - out: the stacks before the equipped one
+		REX::EnumSet<EXTRA_DATA_TYPE, std::uint8_t> type;              // 0C - in
+	};
+	static_assert(sizeof(FindEquippedExtraDataFunctor) == 0x10);
+
+	// What BGSInventoryItem::Unequip(CompletelyRemoveWornFunctor&) takes the item off. It has no vtable.
+	struct CompletelyRemoveWornFunctor
+	{
+	public:
+		// members
+		TESObjectREFR* ref{ nullptr };  // 00
+	};
+	static_assert(sizeof(CompletelyRemoveWornFunctor) == 0x8);
+
+	// What BGSInventoryItem::ForEachStack(GetCurrentWeaponHealthPctFunctor&) fills in. It has no vtable.
+	struct GetCurrentWeaponHealthPctFunctor
+	{
+	public:
+		// members
+		TESBoundObject*     object{ nullptr };  // 00 - in: the item's object, for the slot's index
+		const BGSEquipSlot* slot{ nullptr };    // 08 - in
+		float               health{ 0.0F };     // 10 - out: 0 to 1, and 1 for a stack with no health
+		std::uint32_t       notFound{ 1 };      // 14 - in 1; out 0 once a stack in the slot was found
+	};
+	static_assert(sizeof(GetCurrentWeaponHealthPctFunctor) == 0x18);
 
 	namespace BGSInventoryItemUtils
 	{
