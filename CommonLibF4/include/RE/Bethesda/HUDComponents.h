@@ -158,7 +158,7 @@ namespace RE
 		void AddItemRows(QuickContainerStateData& a_state)
 		{
 			using func_t = decltype(&HUDQuickContainerDataModel::AddItemRows);
-			static REL::Relocation<func_t> func{ REL::VariantID(793418, 2221647, 0xA948D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(793418, 2221647, 0xA948D0) };  // VR: tested
 			return func(this, a_state);
 		}
 
@@ -259,7 +259,7 @@ namespace RE
 		void ShowActivateButton(const char* a_text)
 		{
 			using func_t = decltype(&HUDRollover::ShowActivateButton);
-			static REL::Relocation<func_t> func{ REL::VariantID(1170991, 2221996, 0xAB7610) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1170991, 2221996, 0xAB7610) };  // VR: tested
 			return func(this, a_text);
 		}
 
@@ -269,7 +269,7 @@ namespace RE
 		void ShowPlayHolotapeButton(const char* a_text)
 		{
 			using func_t = decltype(&HUDRollover::ShowPlayHolotapeButton);
-			static REL::Relocation<func_t> func{ REL::VariantID(1516712, 2221997, 0xAB7700) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1516712, 2221997, 0xAB7700) };  // VR: tested
 			return func(this, a_text);
 		}
 

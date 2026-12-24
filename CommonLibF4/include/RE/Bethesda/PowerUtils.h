@@ -21,6 +21,8 @@ namespace RE
 		public:
 			~GridConnection() noexcept {}  // NOLINT(modernize-use-equals-default)
 
+			[[nodiscard]] bool operator==(const GridConnection&) const = default;
+
 			// members
 			std::uint32_t connection{ 0 };  // 0 - the powered object
 			std::uint32_t connector{ 0 };   // 4 - how the object is connected

@@ -59,7 +59,7 @@ namespace RE
 			[[nodiscard]] static BSTEventSource<BuildableAreaEvent>* GetEventSource()
 			{
 				using func_t = decltype(&BuildableAreaEvent::GetEventSource);
-				static REL::Relocation<func_t> func{ REL::RelocationID(922238, 2195285) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(922238, 2195285) };  // VR: tested
 				return func();
 			}
 
@@ -74,7 +74,7 @@ namespace RE
 			[[nodiscard]] static BSTEventSource<PlacementStatusEvent>* GetEventSource()
 			{
 				using func_t = decltype(&PlacementStatusEvent::GetEventSource);
-				static REL::Relocation<func_t> func{ REL::VariantID(1213076, 2195293, 0x239FB0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1213076, 2195293, 0x239FB0) };  // VR: tested
 				return func();
 			}
 
@@ -439,7 +439,7 @@ namespace RE
 		inline void InitializePlacementReference(const ContextData& a_context, TESBoundObject& a_object)
 		{
 			using func_t = decltype(&Workshop::InitializePlacementReference);
-			static REL::Relocation<func_t> func{ REL::VariantID(1577199, 2195201, 0x224A20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1577199, 2195201, 0x224A20) };  // VR: tested
 			return func(a_context, a_object);
 		}
 
@@ -506,10 +506,14 @@ namespace RE
 			return func(a_context, a_scrapRef, a_rewards);
 		}
 
-		inline void SetSelectedEditItem(ObjectRefHandle a_refr)
+		/**
+		 * Makes a_refr the selected edit item (the placement item) and keeps its position and angle for a cancel. The
+		 * engine reads the handle through the address it is given.
+		 */
+		inline void SetSelectedEditItem(const ObjectRefHandle& a_refr)
 		{
 			using func_t = decltype(&Workshop::SetSelectedEditItem);
-			static REL::Relocation<func_t> func{ REL::VariantID(2562, 2195119, 0x2170A0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(2562, 2195119, 0x2170A0) };  // VR: tested
 			return func(a_refr);
 		}
 
@@ -523,7 +527,7 @@ namespace RE
 		inline void ToggleEditMode(const ContextData& a_context)
 		{
 			using func_t = decltype(&Workshop::ToggleEditMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1243386, 2195138) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1243386, 2195138) };  // VR: tested
 			return func(a_context);
 		}
 
@@ -558,7 +562,7 @@ namespace RE
 		inline void UpdateActiveEdit(const ContextData& a_context, bool a_multiselect = false)
 		{
 			using func_t = decltype(&Workshop::UpdateActiveEdit);
-			static REL::Relocation<func_t> func{ REL::VariantID(69261, 2195152, 0x21B430) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(69261, 2195152, 0x21B430) };  // VR: tested
 			return func(a_context, a_multiselect);
 		}
 
@@ -573,7 +577,7 @@ namespace RE
 		inline void RequestRepairItem(const ContextData& a_context)
 		{
 			using func_t = decltype(&Workshop::RequestRepairItem);
-			static REL::Relocation<func_t> func{ REL::VariantID(974466, 2195196, 0x223360) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(974466, 2195196, 0x223360) };  // VR: tested
 			return func(a_context);
 		}
 

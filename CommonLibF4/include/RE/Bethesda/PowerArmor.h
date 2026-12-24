@@ -40,7 +40,11 @@ namespace RE
 			return func(a_actor, a_furniture, a_unk);
 		}
 
-		// Takes the actor out of a loaded power armor frame; a_processType is the engine's PROCESS_TYPE.
+		/**
+		 * The frame's side of leaving a loaded power armor frame: moves the armor back into it. a_processType is the actor's
+		 * process level (4: the actor's own); above 1 it also runs the actor's side. It leaves ExtraPowerArmor to the caller,
+		 * so alone it doesn't take a high-process actor (the player) out: the player's exit is SwitchFromPowerArmorStart.
+		 */
 		inline void SwitchFromPowerArmorFurnitureLoaded(Actor& a_actor, std::uint32_t a_processType)
 		{
 			using func_t = decltype(&SwitchFromPowerArmorFurnitureLoaded);
@@ -132,7 +136,7 @@ namespace RE
 		void ShowPipboyPAGeometry()
 		{
 			using func_t = decltype(&PowerArmorGeometry::ShowPipboyPAGeometry);
-			static REL::Relocation<func_t> func{ REL::VariantID(19066, 2248876, 0x12FD820) };  // VR: checked (VR's own version: the image-space trigger moved into a helper)
+			static REL::Relocation<func_t> func{ REL::VariantID(19066, 2248876, 0x12FD820) };  // VR: tested (VR's own version: the image-space trigger moved into a helper)
 			return func(this);
 		}
 

@@ -134,7 +134,7 @@ namespace RE
 		void QueueShowPipboy(DEFAULT_OBJECT a_animType)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueShowPipboy);
-			static REL::Relocation<func_t> func{ REL::VariantID(1133684, 2229288, 0xDAEF10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1133684, 2229288, 0xDAEF10) };  // VR: tested
 			return func(this, a_animType);
 		}
 
