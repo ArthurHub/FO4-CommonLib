@@ -1749,7 +1749,7 @@ namespace RE
 	static_assert(sizeof(PathFollowerStateShortcut) == 0x28);
 
 	/**
-	 * A BSPathingLocation of the engine's. Its fields are not mapped.
+	 * A location behind cover. Its own fields are not mapped.
 	 */
 	class __declspec(novtable) PathingCoverLocation :
 		public BSPathingLocation  // 08
@@ -1760,8 +1760,13 @@ namespace RE
 
 		// add
 		virtual ~PathingCoverLocation();  // 00
-		virtual void Unk_01();            // 01 - PathingCoverLocation::Read
-		virtual void Unk_02();            // 02 - PathingCoverLocation::Write
+
+		/**
+		 * Read and Write hide BSPathingLocation's non-virtual ones: they call those for the base part, then read or
+		 * write the cover's own fields. Call BSPathingLocation::Read / Write by name for the base part alone.
+		 */
+		virtual void Read(BSPathingStreamRead& a_src);          // 01 - result unproven (void kept)
+		virtual void Write(BSPathingStreamWrite& a_dst) const;  // 02 - result unproven (void kept)
 
 		// members
 		std::uint8_t unk38[0x30];  // 38

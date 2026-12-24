@@ -11,6 +11,9 @@ namespace RE
 {
 	class hknpWorld;
 
+	struct hknpBody;
+	struct hknpQueryFilterData;
+
 	/**
 	 * What decides whether two bodies, or a query and a body, collide. A world has one: hknpWorld::GetCollisionFilter.
 	 */
@@ -30,12 +33,14 @@ namespace RE
 			kUser = 4   // bhkCollisionFilter
 		};
 
-		// add: the five filter functions, pure here; their arguments aren't declared
-		virtual void FilterBodyPairs() = 0;  // 04 - (world, body ID pairs, count) -> the count kept; bhkCollisionFilter's checks the layers - PDB: hknpBSCustomCollisionFilter::filterBodyPairs(hknpWorld&,hknpBodyIdPair*,int)
-		virtual void Unk_05() = 0;           // 05
-		virtual void Unk_06() = 0;           // 06
-		virtual void Unk_07() = 0;           // 07
-		virtual void Unk_08() = 0;           // 08
+		struct FilterInput;
+
+		// add: the five filter functions, pure here. The PDB names 05, 07 and 08; 06 is the overload MSVC groups with them
+		virtual void FilterBodyPairs() = 0;                                                                                                             // 04 - (world, body ID pairs, count) -> the count kept; bhkCollisionFilter's checks the layers - PDB: hknpBSCustomCollisionFilter::filterBodyPairs(hknpWorld&,hknpBodyIdPair*,int)
+		virtual bool IsCollisionEnabled(std::uint32_t a_queryType, std::uint8_t a_layer) = 0;                                                           // 08
+		virtual bool IsCollisionEnabled(std::uint32_t a_queryType, hknpQueryFilterData& a_filterData, hknpBody& a_body) = 0;                            // 07
+		virtual bool IsCollisionEnabled(std::uint32_t a_queryType, hknpBodyId a_bodyA, hknpBodyId a_bodyB) = 0;                                         // 06
+		virtual bool IsCollisionEnabled(std::uint32_t a_queryType, bool a_targetShapeIsB, FilterInput& a_shapeInputA, FilterInput& a_shapeInputB) = 0;  // 05
 
 		// members
 		FilterType    type;   // 10
