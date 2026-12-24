@@ -1696,7 +1696,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            AutoRegisterFactory_BSTDerivedCreator___MovementHandlerAgentTranslationControllerLoadScrapper_MovementAgent__BSTCreateFactoryManager_BSFixedString_MovementAgent_64__{ REL::ID(929769) };
 		inline constexpr std::array<REL::ID, 1>            AutoRegisterFactory_BSTDerivedCreator___MovementPlannerAgentHorseControlsLoadScrapper_MovementAgent__BSTCreateFactoryManager_BSFixedString_MovementAgent_64__{ REL::ID(1534030) };
 		inline constexpr std::array<REL::ID, 1>            AutoRegisterFactory_BSTDerivedCreator___MovementPlannerAgentKeepOffsetLoadScrapper_MovementAgent__BSTCreateFactoryManager_BSFixedString_MovementAgent_64__{ REL::ID(296935) };
-		inline constexpr std::array<REL::RelocationID, 1>  AutoRegisterFactory___BShkbAnimationGraphLoadScrapper_BSTFactoryManager_BSFixedString_BSAnimationGraphLoadScrapper_2_BSTSingletonImplicit__{ REL::RelocationID(1172769, 1172769, 1172769, 4828504) };
+		inline constexpr std::array<REL::RelocationID, 1>  AutoRegisterFactory___BShkbAnimationGraphLoadScrapper_BSTFactoryManager_BSFixedString_BSAnimationGraphLoadScrapper_2_BSTSingletonImplicit__{ REL::RelocationID(1172769, 1172769, 0, 4828504) };
 		inline constexpr std::array<REL::ID, 1>            AutoRegisterMovementAgentCreator_MovementAgentActorAvoider_{ REL::ID(1556889) };
 		inline constexpr std::array<REL::ID, 1>            AutoRegisterMovementAgentCreator_MovementAgentActorState_{ REL::ID(1556661) };
 		inline constexpr std::array<REL::ID, 1>            AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_{ REL::ID(701805) };
@@ -2331,7 +2331,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSAutoQueuedResourceCollection___QueuedBGSStaticCollection_{ REL::ID(943493) };
 		inline constexpr std::array<REL::ID, 1>            BSAutoQueuedResourceCollection___QueuedSubBehaviorHandles_{ REL::ID(529417) };
 		inline constexpr std::array<REL::ID, 1>            BSAwardsSystemUtility{ REL::ID(827475) };
-		inline constexpr std::array<REL::ID, 1>            BSBatchRenderer{ REL::ID(1263474) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSBatchRenderer{ REL::RelocationID(1263474, 1263474, 0, 1263474) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSBehaviorGraphExtraData{ REL::RelocationID(929014, 929014) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSBehaviorGraphSwapGenerator{ REL::RelocationID(1523092, 1523092) };
 		inline constexpr std::array<REL::ID, 2>            BSBehaviorGraphSwapSingleton{ REL::ID(233592), REL::ID(1110975) };
@@ -2807,15 +2807,15 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSPlatform__BNetStreamStatus_unsignedchar_unsigned__int64___{ REL::RelocationID(0, 0, 0, 4828903) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSPlatform__BSContentId___{ REL::RelocationID(0, 0, 0, 4829062) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSPlatform__BSUserContentCollectionconst___{ REL::RelocationID(0, 0, 0, 4829064) };
-		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSPlatform__BSUserContentconst___{ REL::RelocationID(507562, 507562, 507562, 507562) };
+		inline constexpr std::array<REL::VariantID, 1>     BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSPlatform__BSUserContentconst___{ REL::VariantID(507562, 507562, 0x30800A8, 507562) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSTArray_BSPlatform__BSEntitlement_BSTArrayHeapAllocator_const___{ REL::RelocationID(1268813, 1268813, 0, 1268813) };
-		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSTArray_BSPlatform__BSLegalDocument_BSTArrayHeapAllocator_const___{ REL::RelocationID(797368, 797368, 797368, 797368) };
+		inline constexpr std::array<REL::VariantID, 1>     BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSTArray_BSPlatform__BSLegalDocument_BSTArrayHeapAllocator_const___{ REL::VariantID(797368, 797368, 0x30851E0, 797368) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSTArray_BSPlatform__BSUserContentCollection_BSTArrayHeapAllocator_const___{ REL::RelocationID(0, 0, 0, 4829407) };
-		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSTArray_BSPlatform__BSUserContent_BSTArrayHeapAllocator_const___{ REL::RelocationID(872073, 872073, 872073, 872073) };
+		inline constexpr std::array<REL::VariantID, 1>     BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSTArray_BSPlatform__BSUserContent_BSTArrayHeapAllocator_const___{ REL::VariantID(872073, 872073, 0x3080260, 872073) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_BSTArray_BSPlatform__ContentIdResolution_BSTArrayHeapAllocator_const___{ REL::RelocationID(0, 0, 0, 4828860) };
-		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64___{ REL::RelocationID(269240, 269240, 269240, 269240) };
+		inline constexpr std::array<REL::VariantID, 1>     BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64___{ REL::VariantID(269240, 269240, 0x307FF28, 269240) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_bool___{ REL::RelocationID(0, 2733089, 0, 2733089) };
-		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_charconst___{ REL::RelocationID(708337, 708337, 708337, 708337) };
+		inline constexpr std::array<REL::VariantID, 1>     BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_charconst___{ REL::VariantID(708337, 708337, 0x3086478, 708337) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_charconst_charconst___{ REL::RelocationID(0, 2732740, 0, 2732740) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_int___{ REL::RelocationID(847650, 847650, 0, 847650) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPlatform__BSAsyncRequest_std__function_void_BSPlatform__BNetResult_unsigned__int64_std__shared_ptr_void__unsigned__int64___{ REL::RelocationID(0, 0, 0, 4829186) };
@@ -3837,7 +3837,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128__{ REL::ID(1391156) };
 		inline constexpr std::array<REL::ID, 1>            BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12__{ REL::ID(832179) };
 		inline constexpr std::array<REL::ID, 1>            BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160__{ REL::ID(1177805) };
-		inline constexpr std::array<REL::ID, 1>            BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168__{ REL::ID(1294305) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168__{ REL::RelocationID(1294305, 1294305, 0, 1294305) };
 		inline constexpr std::array<REL::ID, 1>            BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16__{ REL::ID(1048753) };
 		inline constexpr std::array<REL::ID, 1>            BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760__{ REL::ID(377117) };
 		inline constexpr std::array<REL::ID, 1>            BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176__{ REL::ID(1132105) };
@@ -3862,7 +3862,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896__{ REL::ID(197698) };
 		inline constexpr std::array<REL::ID, 1>            BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8__{ REL::ID(364892) };
 		inline constexpr std::array<REL::ID, 1>            BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96__{ REL::ID(1259108) };
-		inline constexpr std::array<REL::ID, 1>            BSTArrayAllocatorFunctor_NVFlex__PinnedArrayAllocator_{ REL::ID(586152) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSTArrayAllocatorFunctor_NVFlex__PinnedArrayAllocator_{ REL::RelocationID(586152, 586152, 0, 586152) };
 		inline constexpr std::array<REL::ID, 1>            BSTArrayBase__IAllocatorFunctor{ REL::ID(1276804) };
 		inline constexpr std::array<REL::ID, 1>            BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_{ REL::ID(1464997) };
 		inline constexpr std::array<REL::ID, 1>            BSTCommonLLMessageQueue_BSScript__Internal__FunctionMessage_{ REL::ID(973524) };
@@ -4746,7 +4746,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSTEventSink_PositionPlayerEvent_{ REL::ID(194625) };
 		inline constexpr std::array<REL::ID, 1>            BSTEventSink_PowerArmorLightData_{ REL::ID(1327774) };
 		inline constexpr std::array<REL::ID, 1>            BSTEventSink_PreloadPowerArmor__Event_{ REL::ID(777077) };
-		inline constexpr std::array<REL::ID, 1>            BSTEventSink_ProjectileBeginUpdateEvent_{ REL::ID(956928) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSTEventSink_ProjectileBeginUpdateEvent_{ REL::RelocationID(956928, 956928, 0, 956928) };
 		inline constexpr std::array<REL::ID, 1>            BSTEventSink_QuestStatus__Event_{ REL::ID(696733) };
 		inline constexpr std::array<REL::ID, 1>            BSTEventSink_QueueSurvivalBumpDownMessage_{ REL::ID(68227) };
 		inline constexpr std::array<REL::ID, 1>            BSTEventSink_QuickContainerStateEvent_{ REL::ID(539286) };
@@ -5262,20 +5262,20 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___Actor3DQueuePolicy_DoNothingCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(881846, 881846, 881846, 4826492) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___AnimationQueuePolicy_DoNothingCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(1068315, 1068315, 1068315, 4826489) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___BSSubBehaviorGraphSingletonDataQueuePolicy_DoNothingCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(1107900, 1107900, 1107900, 4828514) };
-		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___BaseObjectQueuePolicy_A0x02971ddc__FormPointerCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(1241365, 2731090, 1241365, 4826490) };
+		inline constexpr std::array<REL::VariantID, 1>     CleanupQueue___BaseObjectQueuePolicy_A0x02971ddc__FormPointerCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::VariantID(1241365, 2731090, 0x2D785C8, 4826490) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___BaseObjectQueuePolicy_A0x177a65d5__FormPointerCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(0, 2731090, 0, 4826490) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___BehaviorGraphQueuePolicy_DoNothingCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(1359908, 1359908, 1359908, 4828515) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___BipedAnimQueuePolicy_DoNothingCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(1054618, 1054618, 1054618, 4826493) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___CloneReserverQueuePolicy_DoNothingCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(867940, 867940, 867940, 4826496) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___GlobalTransitionDataQueuePolicy_DoNothingCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(658770, 658770, 658770, 4828513) };
-		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___MovieResourceQueuePolicy_A0x02971ddc__MovieResourceCleanupPolicy_DoNothingProcessPolicy_A0x02971ddc__QueuePostCleanupPolicy_{ REL::RelocationID(1213955, 2731094, 1213955, 4826498) };
+		inline constexpr std::array<REL::VariantID, 1>     CleanupQueue___MovieResourceQueuePolicy_A0x02971ddc__MovieResourceCleanupPolicy_DoNothingProcessPolicy_A0x02971ddc__QueuePostCleanupPolicy_{ REL::VariantID(1213955, 2731094, 0x2D78808, 4826498) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___MovieResourceQueuePolicy_A0x177a65d5__MovieResourceCleanupPolicy_DoNothingProcessPolicy_A0x177a65d5__QueuePostCleanupPolicy_{ REL::RelocationID(0, 2731094, 0, 4826498) };
-		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___MuzzleFlashQueuePolicy_A0x02971ddc__PointerCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(1040851, 2731093, 1040851, 4826497) };
+		inline constexpr std::array<REL::VariantID, 1>     CleanupQueue___MuzzleFlashQueuePolicy_A0x02971ddc__PointerCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::VariantID(1040851, 2731093, 0x2D787C8, 4826497) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___MuzzleFlashQueuePolicy_A0x177a65d5__PointerCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(0, 2731093, 0, 4826497) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___QueuedFileQueuePolicy_DoNothingCleanupPolicy_DoNothingProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(695790, 695790, 695790, 4826495) };
-		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___ReferenceQueuePolicy_A0x02971ddc__ReferenceHandleCleanupPolicy_A0x02971ddc__ReferenceHandleProcessPolicy_A0x02971ddc__QueuePostCleanupPolicy_{ REL::RelocationID(709688, 2731091, 709688, 4826491) };
+		inline constexpr std::array<REL::VariantID, 1>     CleanupQueue___ReferenceQueuePolicy_A0x02971ddc__ReferenceHandleCleanupPolicy_A0x02971ddc__ReferenceHandleProcessPolicy_A0x02971ddc__QueuePostCleanupPolicy_{ REL::VariantID(709688, 2731091, 0x2D78628, 4826491) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___ReferenceQueuePolicy_A0x177a65d5__ReferenceHandleCleanupPolicy_A0x177a65d5__ReferenceHandleProcessPolicy_A0x177a65d5__QueuePostCleanupPolicy_{ REL::RelocationID(0, 2731091, 0, 4826491) };
-		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___TempEffectQueuePolicy_DoNothingCleanupPolicy_A0x02971ddc__TempEffectProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(522721, 2731092, 522721, 4826494) };
+		inline constexpr std::array<REL::VariantID, 1>     CleanupQueue___TempEffectQueuePolicy_DoNothingCleanupPolicy_A0x02971ddc__TempEffectProcessPolicy_DoNothingPostCleanupPolicy_{ REL::VariantID(522721, 2731092, 0x2D78708, 4826494) };
 		inline constexpr std::array<REL::RelocationID, 1>  CleanupQueue___TempEffectQueuePolicy_DoNothingCleanupPolicy_A0x177a65d5__TempEffectProcessPolicy_DoNothingPostCleanupPolicy_{ REL::RelocationID(0, 2731092, 0, 4826494) };
 		inline constexpr std::array<REL::RelocationID, 1>  ClearIdleCommand{ REL::RelocationID(162026, 162026) };
 		inline constexpr std::array<REL::RelocationID, 1>  ClickHandler{ REL::RelocationID(1009997, 1009997) };
@@ -7482,7 +7482,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            NiAccumulator{ REL::ID(737123) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiAdditionalGeometryData{ REL::RelocationID(1282505, 1282505) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiAllocator{ REL::RelocationID(1229985, 1229985) };
-		inline constexpr std::array<REL::ID, 1>            NiAlphaAccumulator{ REL::ID(1256514) };
+		inline constexpr std::array<REL::RelocationID, 1>  NiAlphaAccumulator{ REL::RelocationID(1256514, 1256514, 0, 1256514) };
 		inline constexpr std::array<REL::ID, 1>            NiAlphaProperty{ REL::ID(1195453) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiAmbientLight{ REL::RelocationID(5319, 5319) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiBSPNode{ REL::RelocationID(1000977, 1000977) };
@@ -7497,7 +7497,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  NiBSplineInterpolator{ REL::RelocationID(1111874, 1111874) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiBSplinePoint3Interpolator{ REL::RelocationID(444847, 444847) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiBSplineTransformInterpolator{ REL::RelocationID(856359, 856359) };
-		inline constexpr std::array<REL::ID, 1>            NiBackToFrontAccumulator{ REL::ID(1507595) };
+		inline constexpr std::array<REL::RelocationID, 1>  NiBackToFrontAccumulator{ REL::RelocationID(1507595, 1507595, 0, 1507595) };
 		inline constexpr std::array<REL::ID, 1>            NiBillboardNode{ REL::ID(1145603) };
 		inline constexpr std::array<REL::ID, 1>            NiBinaryExtraData{ REL::ID(510446) };
 		inline constexpr std::array<REL::ID, 1>            NiBinaryStream{ REL::ID(1057037) };
@@ -8749,7 +8749,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  bnet__Callback_bnet__UniquePtr_bnet__impl__FixedVector_bnet__impl__FixedString_10_1_1_bnet__impl__StdAllocator_char___16_1_bnet__impl__StdAllocator_bnet__impl__FixedString_10_1_1_bnet__impl__StdAllocator_char______bnet__HttpResponseInfo_{ REL::RelocationID(0, 2732814) };
 		inline constexpr std::array<REL::RelocationID, 1>  bnet__Callback_bnet__UniquePtr_std__vector_bnet__Entitlements__Item_bnet__impl__StdAllocator_bnet__Entitlements__Item____bnet__HttpResponseInfo_{ REL::RelocationID(0, 2732752) };
 		inline constexpr std::array<REL::RelocationID, 1>  bnet__Callback_bnet__impl__FixedString_2048_1_1_bnet__impl__StdAllocator_char___bnet__HttpResponseInfo_{ REL::RelocationID(0, 0, 0, 4829145) };
-		inline constexpr std::array<REL::ID, 1>            bnet__Callback_bnet_std__void_t_bnet__HttpResponseInfo_{ REL::ID(35700) };
+		inline constexpr std::array<REL::RelocationID, 1>  bnet__Callback_bnet_std__void_t_bnet__HttpResponseInfo_{ REL::RelocationID(35700, 35700, 0, 35700) };
 		inline constexpr std::array<REL::ID, 1>            bnet__Callback_bool_bnet__HttpResponseInfo_{ REL::ID(1529555) };
 		inline constexpr std::array<REL::RelocationID, 1>  bnet__Callback_std__shared_ptr_bnet__ChunkUploadedResult__bnet__HttpResponseInfo_{ REL::RelocationID(0, 0, 0, 4829142) };
 		inline constexpr std::array<REL::RelocationID, 1>  bnet__Callback_std__shared_ptr_bnet__FileChunk__bnet__HttpResponseInfo_{ REL::RelocationID(0, 2732682) };
@@ -10489,10 +10489,10 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  std___Ref_count_resource_unsignedchar__lambda_407b4391a4cb964ac5cc57d63e7e618f__{ REL::RelocationID(0, 2732698) };
 		inline constexpr std::array<REL::RelocationID, 1>  std___Ref_count_resource_unsignedchar__lambda_d87e5165e8580a06382cfba18d28ca5f__{ REL::RelocationID(0, 0, 0, 4824546) };
 		inline constexpr std::array<REL::RelocationID, 1>  std___Ref_count_resource_unsignedchar__lambda_dc2c6e289b47090a5dc26099a3758499__{ REL::RelocationID(0, 0, 0, 4829188) };
-		inline constexpr std::array<REL::ID, 1>            std__basic_filebuf_char_std__char_traits_char__{ REL::ID(111972) };
+		inline constexpr std::array<REL::RelocationID, 1>  std__basic_filebuf_char_std__char_traits_char__{ REL::RelocationID(111972, 111972, 0, 111972) };
 		inline constexpr std::array<REL::RelocationID, 1>  std__basic_ifstream_char_std__char_traits_char__{ REL::RelocationID(0, 0, 0, 4826766) };
 		inline constexpr std::array<REL::RelocationID, 1>  std__basic_istringstream_char_std__char_traits_char__std__allocator_char__{ REL::RelocationID(0, 0, 0, 4828497) };
-		inline constexpr std::array<REL::ID, 1>            std__basic_ofstream_char_std__char_traits_char__{ REL::ID(457186) };
+		inline constexpr std::array<REL::RelocationID, 1>  std__basic_ofstream_char_std__char_traits_char__{ REL::RelocationID(457186, 457186, 0, 457186) };
 		inline constexpr std::array<REL::ID, 1>            std__basic_ostringstream_char_std__char_traits_char__std__allocator_char__{ REL::ID(749215) };
 		inline constexpr std::array<REL::ID, 1>            std__basic_stringbuf_char_std__char_traits_char__std__allocator_char__{ REL::ID(1296522) };
 		inline constexpr std::array<REL::ID, 1>            std__basic_stringstream_char_std__char_traits_char__std__allocator_char__{ REL::ID(901473) };
@@ -11432,7 +11432,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>           std___Ref_count_del_alloc__SECURITY_FUNCTION_TABLE_Aconst_bnet___impl__MemoryDeleter__SECURITY_FUNCTION_TABLE_Aconst__bnet___impl__StdAllocator_void__{ REL::ID(551652) };
 		inline constexpr std::array<REL::ID, 1>           std___Ref_count_obj_alloc_bnet__InternalUser_bnet___impl__StdAllocator_void__{ REL::ID(929824) };
 		inline constexpr std::array<REL::ID, 1>           std___System_error_category{ REL::ID(465747) };
-		inline constexpr std::array<REL::ID, 1>           std__bad_weak_ptr{ REL::ID(354074) };
+		inline constexpr std::array<REL::RelocationID, 1> std__bad_weak_ptr{ REL::RelocationID(354074, 0, 0, 0) };
 		inline constexpr std::array<REL::ID, 1>           std__error_category{ REL::ID(372582) };
 	}
 }
