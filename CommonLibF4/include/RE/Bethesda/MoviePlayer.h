@@ -1,7 +1,157 @@
 #pragma once
 
+#include "RE/Bethesda/BSAudioUtil.h"
+#include "RE/Bethesda/BSTEvent.h"
+
 namespace RE
 {
+	/**
+	 * The engine's Bink video player: the main menu's background loop, the Pip-Boy's S.P.E.C.I.A.L. videos and
+	 * Papyrus' Game.PlayBink. Its fields differ by runtime (0x38 bytes on 1.10.163 and VR, 0x58 on 1.10.984+), so it is
+	 * opaque: the engine makes and owns every Movie, and only its functions are bound.
+	 */
+	class __declspec(novtable) Movie :
+		public BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Movie };
+		static constexpr auto VTABLE{ VTABLE::Movie };
+
+		// What Play, PlayBackground, OpenBink and LoadBink are given: the file and how to play it (not mapped).
+		struct PlaybackSettings;
+
+		Movie() = delete;
+		Movie(const Movie&) = delete;
+		Movie& operator=(const Movie&) = delete;
+
+		// override (BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>)
+		BSEventNotifyControl ProcessEvent(const BSAudioUtil::MasterVolumeChangedEvent& a_event, BSTEventSource<BSAudioUtil::MasterVolumeChangedEvent>* a_source) override;  // 01
+
+		/**
+		 * Plays the movie to its end on the calling thread (OpenBink, then Update until it stops), then Stop; whether it
+		 * reached the last frame.
+		 */
+		bool Play(PlaybackSettings& a_settings)
+		{
+			using func_t = decltype(&Movie::Play);
+			static REL::Relocation<func_t> func{ REL::RelocationID(940123, 2300546) };  // VR: checked
+			return func(this, a_settings);
+		}
+
+		/**
+		 * Opens the movie to play in the background (the main menu's loop): LoadBink, then the playing state; whether it
+		 * opened.
+		 */
+		bool PlayBackground(PlaybackSettings& a_settings)
+		{
+			using func_t = decltype(&Movie::PlayBackground);
+			static REL::Relocation<func_t> func{ REL::VariantID(753981, 2300547, 0x250D9C0) };  // VR: checked
+			return func(this, a_settings);
+		}
+
+		/**
+		 * Closes the Bink handle, frees the frame buffer and resets the player to its stopped state.
+		 */
+		void Stop()
+		{
+			using func_t = decltype(&Movie::Stop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(221791, 2300548) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Opens the Bink file a_settings names; whether a handle came back.
+		 */
+		bool OpenBink(PlaybackSettings& a_settings)
+		{
+			using func_t = decltype(&Movie::OpenBink);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1435418, 2300583) };  // VR: checked
+			return func(this, a_settings);
+		}
+
+		/**
+		 * Opens the movie if it isn't open yet (OpenBink with a_settings) and makes its frame buffer; whether it is
+		 * ready.
+		 */
+		bool LoadBink(PlaybackSettings& a_settings)
+		{
+			using func_t = decltype(&Movie::LoadBink);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1235476, 2300584) };  // VR: checked
+			return func(this, a_settings);
+		}
+
+		/**
+		 * Advances and draws the movie by one frame; whether it is still playing.
+		 */
+		bool Update(bool a_arg1, bool a_arg2)
+		{
+			using func_t = decltype(&Movie::Update);
+			static REL::Relocation<func_t> func{ REL::RelocationID(783050, 2300585) };  // VR: checked
+			return func(this, a_arg1, a_arg2);
+		}
+
+		/**
+		 * Chooses the movie's sound track a_track, registers it for the master volume and sets the track's volume from
+		 * it.
+		 */
+		void SetupAudioHandler(std::uint32_t a_track)
+		{
+			using func_t = decltype(&Movie::SetupAudioHandler);
+			static REL::Relocation<func_t> func{ REL::RelocationID(633128, 2300553) };  // VR: checked
+			return func(this, a_track);
+		}
+
+		/**
+		 * Sets the volume of the movie's sound track, a_volume scaled as the master volume is.
+		 */
+		void SetSoundVolume(float a_volume)
+		{
+			using func_t = decltype(&Movie::SetSoundVolume);
+			static REL::Relocation<func_t> func{ REL::VariantID(100939, 2300554, 0x250DCD0) };  // VR: checked
+			return func(this, a_volume);
+		}
+
+		/**
+		 * The bytes Bink preloads of a movie: INI iPreloadSizeLimit:General, or iPreloadSizeLimitDefault:General while
+		 * the defaults are in use.
+		 */
+		[[nodiscard]] static std::uint32_t GetPreloadSizeLimit()
+		{
+			using func_t = decltype(&Movie::GetPreloadSizeLimit);
+			static REL::Relocation<func_t> func{ REL::RelocationID(726541, 2300551) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Asks Bink to open sound track a_track of the next movie (the track flag set in a_flags).
+		 */
+		static void SelectSoundTrack(std::uint32_t a_track, std::uint32_t& a_flags)
+		{
+			using func_t = decltype(&Movie::SelectSoundTrack);
+			static REL::Relocation<func_t> func{ REL::RelocationID(991905, 2300550) };  // VR: checked
+			return func(a_track, a_flags);
+		}
+
+		/**
+		 * Puts a_suffix before the extension of the file name in a_name (a buffer of a_size bytes).
+		 */
+		static void AppendSuffixToFilename(char* a_name, std::uint64_t a_size, const char* a_suffix)
+		{
+			using func_t = decltype(&Movie::AppendSuffixToFilename);
+			static REL::Relocation<func_t> func{ REL::RelocationID(34914, 2300549) };  // VR: checked
+			return func(a_name, a_size, a_suffix);
+		}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	private:
+		// members
+		std::byte unk08[0x30];  // 08
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(Movie) == 0x38);
+#endif
+
 	/**
 	 * A class of the engine's. Its fields are not mapped.
 	 */

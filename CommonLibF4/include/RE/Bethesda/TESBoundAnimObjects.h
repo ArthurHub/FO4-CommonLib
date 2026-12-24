@@ -687,6 +687,17 @@ namespace RE
 			return func(this, a_ref);
 		}
 
+		/**
+		 * Constructs an empty NPC_ form in place on sizeof(TESNPC) bytes (no form ID, not in the form map), as the
+		 * form factory's Create does. Returns this.
+		 */
+		TESNPC* Ctor()
+		{
+			using func_t = decltype(&TESNPC::Ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(459479, 2207351) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BGSAttachParentArray attachParents;    // 220
 		NPC_DATA             data;             // 238

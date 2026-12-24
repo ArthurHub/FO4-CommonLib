@@ -89,6 +89,17 @@ namespace RE
 		virtual bool CanBeVisible();                                      // 07
 		virtual bool CanBeVisibleInHUDMode();                             // 08 - { return hudModes.canBeVisible; }
 
+		/**
+		 * Constructs the widget's base in place on the member a_relativePathToMember of a_parentObject, with the HUD
+		 * modes of a_params, shown at once and not timed. Returns this; a derived widget's constructor runs it first.
+		 */
+		HUDComponentBase* Ctor(const Scaleform::GFx::Value& a_parentObject, const char* a_relativePathToMember, const HUDModeInitParams& a_params)
+		{
+			using func_t = decltype(&HUDComponentBase::Ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1306722, 2220240) };  // VR: checked
+			return func(this, a_parentObject, a_relativePathToMember, a_params);
+		}
+
 		// members
 		std::uint64_t                            displayStartTime;      // B0 - in the UI clock's milliseconds, of a timed display
 		std::uint64_t                            displayEndTime;        // B8
