@@ -161,12 +161,12 @@ namespace RE
 		virtual void Unk_0D();  // 0D
 
 		// members
-		std::uint8_t unk70[0x98];  // 70
+		std::uint8_t unk70[0x40];  // 70
 	};
-	static_assert(sizeof(BSGamepadDevice) == 0x108);
+	static_assert(sizeof(BSGamepadDevice) == 0xB0);
 
 	/**
-	 * A BSGamepadDevice of the engine's. It adds no fields to BSGamepadDevice.
+	 * A BSGamepadDevice of the engine's. Its fields are not mapped.
 	 */
 	class __declspec(novtable) BSPCGamepadDeviceDelegate :
 		public BSGamepadDevice  // 00
@@ -174,6 +174,9 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSPCGamepadDeviceDelegate };
 		static constexpr auto VTABLE{ VTABLE::BSPCGamepadDeviceDelegate };
+
+		// members
+		std::uint8_t unkB0[0x58];  // B0
 	};
 	static_assert(sizeof(BSPCGamepadDeviceDelegate) == 0x108);
 

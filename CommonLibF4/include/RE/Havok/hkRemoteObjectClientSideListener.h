@@ -14,6 +14,9 @@ namespace RE
 		// add
 		virtual ~hkRemoteObjectClientSideListener();  // 00
 		virtual void Unk_01();                        // 01
+
+		// members
+		std::uint64_t unk08;  // 08
 	};
-	static_assert(sizeof(hkRemoteObjectClientSideListener) == 0x8);
+	static_assert(sizeof(hkRemoteObjectClientSideListener) == 0x10);
 }

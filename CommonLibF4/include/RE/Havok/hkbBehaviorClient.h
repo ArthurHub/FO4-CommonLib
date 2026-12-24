@@ -17,7 +17,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbBehaviorClient };
 
 		// members
-		std::uint8_t unk18[0x70];  // 18
+		std::uint8_t unk20[0x68];  // 20
 	};
 	static_assert(sizeof(hkbBehaviorClient) == 0x88);
 }
