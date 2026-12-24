@@ -223,7 +223,7 @@ namespace RE
 
 			/**
 			 * Writes an empty object into a_storage: a zero flags byte, the empty string and a zero count. False when a
-			 * write fails.
+			 * write fails. Only while a save runs: the empty string goes through the save's string table.
 			 */
 			static bool SaveEmptyObject(BSStorage& a_storage, IVMSaveLoadInterface& a_saveLoad)
 			{

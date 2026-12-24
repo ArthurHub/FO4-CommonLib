@@ -402,8 +402,9 @@ namespace RE
 		}
 
 		/**
-		 * The manager's start-up step that makes its small-block pools (1 GB of address space, 4 MB pages). It runs
-		 * once, from the manager's construction.
+		 * The manager's start-up step that constructs the engine's one global BSSmallBlockAllocator in place (1 GB of
+		 * address space, 4 MB pages), not pools of this manager's own. It runs once, from the manager's construction; a
+		 * second call re-constructs the live allocator.
 		 */
 		void SpecifyPools()
 		{

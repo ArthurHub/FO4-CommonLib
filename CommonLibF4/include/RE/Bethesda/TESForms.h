@@ -787,7 +787,7 @@ namespace RE
 
 		/**
 		 * Frees every shared file list (TESFileArray::GetOrCreate's) and empties the engine's list of them: every form's
-		 * sourceFiles is left dangling. For the engine's teardown only.
+		 * sourceFiles is left dangling. No code in the game calls it.
 		 */
 		static void KillAll()
 		{
@@ -1533,7 +1533,8 @@ namespace RE
 		}
 
 		/**
-		 * Frees the form system's maps; TESForm's destructor calls it. Calling it while forms are alive breaks the game.
+		 * Frees the form system's maps; TESForm's destructor calls it when the last form is destroyed (the form count
+		 * reaches 0). Calling it while forms are alive breaks the game.
 		 */
 		static void ReleaseFormDataStructures()
 		{

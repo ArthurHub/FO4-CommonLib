@@ -142,7 +142,8 @@ namespace RE
 		static_assert(sizeof(ErrorLogger) == 0xA0);
 
 		/**
-		* Writes a Papyrus error as the log prints it: the text, then the stack's call trace.
+		* Writes a Papyrus error as the log prints it: the text, then the stack's call trace. a_stack may be null (one
+		* placeholder frame line).
 		*/
 		inline void FormatError(Stack* a_stack, const char* a_text, ErrorLogger::Severity a_severity, char* a_out, std::uint32_t a_outSize)
 		{

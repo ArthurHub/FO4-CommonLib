@@ -37,7 +37,8 @@ namespace RE
 			}
 
 			/**
-			* Writes the struct as Papyrus prints it.
+			* Writes the struct as Papyrus prints it. a_buffer must hold the whole text: the engine's secure CRT copy
+			* ends the game on a buffer too short for it.
 			*/
 			void CastToString(char* a_buffer, std::uint32_t a_bufferSize, bool a_handleOnly)
 			{

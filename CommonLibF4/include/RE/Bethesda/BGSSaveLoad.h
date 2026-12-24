@@ -449,8 +449,9 @@ namespace RE
 		}
 
 		/**
-		 * Moves the saves of an XBoxSaves folder in the saves folder into the saves folder (a copy, then the old file is
-		 * deleted). BuildSaveGameList runs it before it lists the saves; calling it touches the user's save files.
+		 * Moves each XBoxSaves\*.fos (relative to the process's current folder, the game's) into the saves folder (My
+		 * Games plus sLocalSavePath), overwriting a save of the same name there: a copy, then the old file is deleted.
+		 * BuildSaveGameList runs it before it lists the saves; calling it touches the user's save files.
 		 */
 		void ConvertSaveGames()
 		{
