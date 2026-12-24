@@ -4371,16 +4371,16 @@ namespace RE
 		// members
 		BSTArray<void*> unk100;  // 100
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		std::uint64_t unk118;  // 118
-		std::uint32_t unk120;  // 120
-		bool          unk124;  // 124
-		std::uint64_t unk128;  // 128
+		NiPointer<NiAVObject> bookModel;  // 118 - the book's 3D; the constructor clears it, the destructor releases it
+		std::uint32_t         unk120;     // 120
+		bool                  unk124;     // 124
+		std::uint64_t         unk128;     // 128
 #else
-		std::uint64_t unk118;  // 118
-		std::uint64_t unk120;  // 120
-		std::uint32_t unk128;  // 128
-		bool          unk12C;  // 12C
-		std::uint64_t unk130;  // 130
+		NiPointer<NiAVObject> bookModel;  // 118 - the book's 3D; the constructor clears it, the destructor releases it
+		std::uint64_t         unk120;     // 120
+		std::uint32_t         unk128;     // 128
+		bool                  unk12C;     // 12C
+		std::uint64_t         unk130;     // 130
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
