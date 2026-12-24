@@ -549,7 +549,7 @@ namespace RE
 		/**
 		 * The address of LoadAllChildDataForAllQuests, for a hook (FalloutVRESL hooks it on VR).
 		 */
-		static constexpr REL::RelocationID LoadAllChildDataForAllQuestsID{ 1214813, 2207829 };
+		static constexpr REL::RelocationID LoadAllChildDataForAllQuestsID{ 1214813, 2207829 };  // VR: checked
 
 		/**
 		 * Loads the child data (dialogue) of every quest from the plugins. The engine calls it while it loads the data;
