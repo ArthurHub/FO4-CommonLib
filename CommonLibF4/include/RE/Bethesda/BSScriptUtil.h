@@ -1520,20 +1520,19 @@ namespace RE::BSScript
 	 * Send a CustomEvent of a script, as its ScriptObject.SendCustomEvent does: each script that registered for it on
 	 * a_sender gets it, with the arguments packed in a_args (its Var[]). a_eventName is the name the Papyrus compiler
 	 * writes, the declaring script and the event joined by '_' ("MyMod:Sender_OnThing"), not the bare event name. It is
-	 * the game's own native function, which takes the arguments by value and releases them itself. OG and VR only: false
-	 * on NG, and with no sender.
+	 * the game's own native function, which takes the arguments by value and releases them itself. False with no sender.
 	 */
 	inline bool IVirtualMachine::SendCustomEventPacked(
 		const BSTSmartPointer<Object>& a_sender,
 		const BSFixedString&           a_eventName,
 		BSScrapArray<Variable>         a_args)
 	{
-		if (!a_sender || REL::Module::IsNG()) {
+		if (!a_sender) {
 			return false;
 		}
 		const ArrayWrapper<Variable> arguments{ a_args, *this };
 		using func_t = void (*)(IVirtualMachine*, std::uint32_t, Object*, const BSFixedString&, ArrayWrapper<Variable>);
-		static REL::Relocation<func_t> func{ REL::ID(1229796) };
+		static REL::Relocation<func_t> func{ REL::RelocationID(1229796, 2252812) };  // VR: checked
 		func(this, 0, a_sender.get(), a_eventName, arguments);
 		return true;
 	}
