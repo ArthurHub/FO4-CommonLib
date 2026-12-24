@@ -165,6 +165,79 @@ namespace RE
 		}
 
 		/**
+		 * The object group a_id names: groups[a_id], as the loaders read it (no bounds check).
+		 */
+		[[nodiscard]] NiObjectGroup* GetGroupFromID(std::uint32_t a_id) const
+		{
+			using func_t = decltype(&NiStream::GetGroupFromID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(479977, 2270596) };  // VR: checked
+			return func(this, a_id);
+		}
+
+		/**
+		 * Copies filePath into a_path (MAX_PATH characters, whatever a_size says) the first time it is asked after the
+		 * search path was reset (a global flag), and answers true; false after.
+		 */
+		bool GetNextSearchPath(char* a_path, std::uint32_t a_size)
+		{
+			using func_t = decltype(&NiStream::GetNextSearchPath);
+			static REL::Relocation<func_t> func{ REL::VariantID(957024, 2270605, 0x1C3AE20) };  // VR: checked
+			return func(this, a_path, a_size);
+		}
+
+		/**
+		 * Takes a_object out of topObjects (InsertObject's list), dropping its reference; nothing when it isn't there.
+		 */
+		void RemoveObject(NiObject* a_object)
+		{
+			using func_t = decltype(&NiStream::RemoveObject);
+			static REL::Relocation<func_t> func{ REL::VariantID(1190872, 2270571, 0x1C39B00) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		/**
+		 * Copies a_path into filePath, which it then makes a standard path (NiPath); null or empty clears it.
+		 */
+		void SetFilePath(const char* a_path)
+		{
+			using func_t = decltype(&NiStream::SetFilePath);
+			static REL::Relocation<func_t> func{ REL::VariantID(1489350, 2270604, 0x1C3ADC0) };  // VR: checked
+			return func(this, a_path);
+		}
+
+		/**
+		 * In LoadBinary: adds a_count, the number of link IDs the object reads, to the loading thread's list of link-ID
+		 * counts. It doesn't read the stream.
+		 */
+		void SetNumberOfLinkIDs(std::uint32_t a_count)
+		{
+			using func_t = decltype(&NiStream::SetNumberOfLinkIDs);
+			static REL::Relocation<func_t> func{ REL::VariantID(134524, 2270595, 0x1C3A980) };  // VR: checked
+			return func(this, a_count);
+		}
+
+		/**
+		 * NiStream's static data's start-up (the engine's _SDMInit): its loader and post-process tables. The engine runs it
+		 * once at start-up; a second run drops the loaders registered since.
+		 */
+		static void SDMInit()
+		{
+			using func_t = decltype(&NiStream::SDMInit);
+			static REL::Relocation<func_t> func{ REL::VariantID(107101, 2270601, 0x1C3ABC0) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * NiStream's static data's shut-down (the engine's _SDMShutdown): frees what SDMInit made.
+		 */
+		static void SDMShutdown()
+		{
+			using func_t = decltype(&NiStream::SDMShutdown);
+			static REL::Relocation<func_t> func{ REL::RelocationID(532175, 2270602) };  // VR: checked
+			return func();
+		}
+
+		/**
 		 * In LoadBinary: reads one link ID from istr and keeps it for LinkObject.
 		 */
 		void ReadLinkID()

@@ -223,6 +223,8 @@ namespace RE
 		static constexpr REL::RelocationID ClearDataID{ 440700, 2192322 };
 		static constexpr REL::RelocationID AddCompiledFileID{ 118217, 2192312 };
 		static constexpr REL::RelocationID FindAndInsertFilesID{ 1258854, 2192315 };
+		static constexpr REL::RelocationID ConstructObjectListID{ 1043280, 2192326 };
+		static constexpr REL::RelocationID RegisterAdditionalArchivesForFileID{ 280736, 2192348 };
 
 		/**
 		 * Data load only (see CompileFilesID): opens and compiles the plugin files in load order, then constructs their
@@ -308,6 +310,28 @@ namespace RE
 			using func_t = decltype(&TESDataHandler::FindAndInsertFiles);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1258854, 2192315) };  // VR: tested
 			return func(this, a_folder);
+		}
+
+		/**
+		 * Data load only (see CompileFilesID): constructs the forms of every record of a_file (its string tables first,
+		 * when it is localized). a_firstFile is true for the first file of the load. False when the file can't be read.
+		 */
+		bool ConstructObjectList(TESFile* a_file, bool a_firstFile)
+		{
+			using func_t = decltype(&TESDataHandler::ConstructObjectList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1043280, 2192326) };  // VR: checked
+			return func(this, a_file, a_firstFile);
+		}
+
+		/**
+		 * Data load only (see CompileFilesID): registers the extra archives of the .esp or .esm a_fileName, the file
+		 * of compile index a_compileIndex; index 0 (the game's master) does nothing.
+		 */
+		static void RegisterAdditionalArchivesForFile(const char* a_fileName, std::uint32_t a_compileIndex)
+		{
+			using func_t = decltype(&TESDataHandler::RegisterAdditionalArchivesForFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(280736, 2192348) };  // VR: checked
+			return func(a_fileName, a_compileIndex);
 		}
 
 		/**

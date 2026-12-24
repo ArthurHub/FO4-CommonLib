@@ -701,6 +701,58 @@ namespace RE
 		}
 
 		/**
+		 * The engine's shared list of these files and a_file at the end: this list when a_file is in it already.
+		 */
+		[[nodiscard]] const TESFileArray* Add(TESFile* a_file) const
+		{
+			using func_t = decltype(&TESFileArray::Add);
+			static REL::Relocation<func_t> func{ REL::RelocationID(517502, 2193036) };  // VR: checked
+			return func(this, a_file);
+		}
+
+		/**
+		 * The engine's shared list of a_file alone (GetOrCreate of one file).
+		 */
+		[[nodiscard]] static const TESFileArray* AddNew(TESFile* a_file)
+		{
+			using func_t = decltype(&TESFileArray::AddNew);
+			static REL::Relocation<func_t> func{ REL::RelocationID(369138, 2193039) };  // VR: checked
+			return func(a_file);
+		}
+
+		/**
+		 * The engine's shared list of these files without a_file: this list when a_file isn't in it, the shared empty list
+		 * (made when there is none) when it is the only one.
+		 */
+		[[nodiscard]] const TESFileArray* Remove(TESFile* a_file) const
+		{
+			using func_t = decltype(&TESFileArray::Remove);
+			static REL::Relocation<func_t> func{ REL::RelocationID(849206, 2193037) };  // VR: checked
+			return func(this, a_file);
+		}
+
+		/**
+		 * The engine's shared list of the masters among these files (TESFile::IsMaster), null when there is none; this
+		 * list when it is empty.
+		 */
+		[[nodiscard]] const TESFileArray* RemoveNonMasters() const
+		{
+			using func_t = decltype(&TESFileArray::RemoveNonMasters);
+			static REL::Relocation<func_t> func{ REL::RelocationID(555915, 2193038) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether this list is a_array's files followed by a_file, in that order.
+		 */
+		[[nodiscard]] bool WouldEqual(const TESFileArray& a_array, const TESFile* a_file) const
+		{
+			using func_t = decltype(&TESFileArray::WouldEqual);
+			static REL::Relocation<func_t> func{ REL::VariantID(169176, 2193045, 0x157CF0) };  // VR: checked
+			return func(this, a_array, a_file);
+		}
+
+		/**
 		 * The index of a_file in the list; size() when it isn't in it.
 		 */
 		[[nodiscard]] std::uint32_t IndexInArray(const TESFile* a_file) const noexcept
@@ -727,6 +779,17 @@ namespace RE
 			using func_t = decltype(&TESFileContainer::GetMaster);
 			static REL::Relocation<func_t> func{ REL::RelocationID(127675, 2193049) };  // VR: tested
 			return func(this, a_first);
+		}
+
+		/**
+		 * Frees every shared file list (TESFileArray::GetOrCreate's) and empties the engine's list of them: every form's
+		 * sourceFiles is left dangling. For the engine's teardown only.
+		 */
+		static void KillAll()
+		{
+			using func_t = decltype(&TESFileContainer::KillAll);
+			static REL::Relocation<func_t> func{ REL::VariantID(1457785, 2193048, 0x157F60) };  // VR: checked
+			return func();
 		}
 
 		// members

@@ -1,7 +1,12 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+
 namespace RE
 {
+	class BSEventFlag;
+	class BSSystemFile;
+
 	namespace BSSystemFileStreamer
 	{
 		struct ID
@@ -11,6 +16,92 @@ namespace RE
 			std::uint32_t id;  // 0
 		};
 		static_assert(sizeof(ID) == 0x4);
+
+		/**
+		 * The engine's I/O streamer: a thread pool that reads files a BSFile reads through it. Its members are not
+		 * mapped: only GetSingleton gives one.
+		 */
+		class Streamer
+		{
+		public:
+			/**
+			 * The streamer, made on the first call.
+			 */
+			[[nodiscard]] static Streamer* GetSingleton()
+			{
+				using func_t = decltype(&Streamer::GetSingleton);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1357335, 2268836) };  // VR: checked
+				return func();
+			}
+
+			/**
+			 * Starts the streamer's threads and buffers, or stops and frees them; nothing when it is so already. Main's
+			 * startup turns it on: off, a BSFile that reads through it can't read.
+			 */
+			void Enable(bool a_enable)
+			{
+				using func_t = decltype(&Streamer::Enable);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1577815, 2268829) };  // VR: checked
+				return func(this, a_enable);
+			}
+
+			/**
+			 * Gives a_path its ID in a_id: the one it has, or the next free one. Nothing while the streamer is off.
+			 */
+			void RegisterPath(ID& a_id, const BSFixedString& a_path)
+			{
+				using func_t = decltype(&Streamer::RegisterPath);
+				static REL::Relocation<func_t> func{ REL::RelocationID(238598, 2268837) };  // VR: checked
+				return func(this, a_id, a_path);
+			}
+
+			/**
+			 * Queues a read of a_size bytes at a_offset of a_file (its path a_id) into a_buffer at a_priority: with a_unk10 in
+			 * 64 KB blocks (1.10.163 and VR through the other Request, 1.10.984 and 1.11.x inline), without it whole, through the
+			 * other Request. a_signal counts the blocks done, a_blocks gets their number, a_read the bytes. False when nothing
+			 * was queued.
+			 */
+			bool Request(BSSystemFile* a_file, ID& a_id, void* a_buffer, std::uint64_t a_size, std::uint64_t a_offset, std::uint32_t a_priority,
+				std::uint32_t* a_signal, std::uint32_t& a_blocks, std::uint64_t* a_read, bool a_unk10, BSEventFlag* a_event)
+			{
+				using func_t = bool (Streamer::*)(BSSystemFile*, ID&, void*, std::uint64_t, std::uint64_t, std::uint32_t, std::uint32_t*, std::uint32_t&, std::uint64_t*, bool, BSEventFlag*);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1472527, 2268842) };  // VR: checked
+				return func(this, a_file, a_id, a_buffer, a_size, a_offset, a_priority, a_signal, a_blocks, a_read, a_unk10, a_event);
+			}
+
+			/**
+			 * Queues one block of the read the other Request splits: a_size bytes at a_offset of a_file into a_buffer;
+			 * a_signal counts it done, a_read gets the bytes. False when it wasn't queued.
+			 */
+			bool Request(BSSystemFile* a_file, ID& a_id, void* a_buffer, std::uint64_t a_size, std::uint64_t a_offset, std::uint32_t a_priority,
+				std::uint32_t* a_signal, std::uint64_t* a_read, bool a_unk9, BSEventFlag* a_event)
+			{
+				using func_t = bool (Streamer::*)(BSSystemFile*, ID&, void*, std::uint64_t, std::uint64_t, std::uint32_t, std::uint32_t*, std::uint64_t*, bool, BSEventFlag*);
+				static REL::Relocation<func_t> func{ REL::RelocationID(646993, 2268843) };  // VR: checked
+				return func(this, a_file, a_id, a_buffer, a_size, a_offset, a_priority, a_signal, a_read, a_unk9, a_event);
+			}
+
+			/**
+			 * Queues a prefetch of a_size bytes at a_offset of a_file (its path a_id) at a_priority. 1.10.984 and 1.11.x
+			 * have no function of their own: there BSSystemFileStreamer::RequestAt holds it.
+			 */
+			bool RequestAt(BSSystemFile* a_file, ID& a_id, std::uint64_t a_offset, std::uint64_t a_size, std::uint32_t a_priority, BSEventFlag* a_event)
+			{
+				using func_t = decltype(&Streamer::RequestAt);
+				static REL::Relocation<func_t> func{ REL::RelocationID(366945, 0) };  // VR: checked
+				return func(this, a_file, a_id, a_offset, a_size, a_priority, a_event);
+			}
+
+			/**
+			 * Waits until *a_signal reaches a_count (a Request's blocks), on a_event when given.
+			 */
+			void WaitOnSignalCount(std::uint32_t* a_signal, std::uint32_t a_count, bool a_unk3, BSEventFlag* a_event)
+			{
+				using func_t = decltype(&Streamer::WaitOnSignalCount);
+				static REL::Relocation<func_t> func{ REL::RelocationID(316643, 2268849) };  // VR: checked
+				return func(this, a_signal, a_count, a_unk3, a_event);
+			}
+		};
 	}
 
 	class BSSystemFile
@@ -197,6 +288,39 @@ namespace RE
 			using func_t = decltype(&BSSystemFile::DeleteFileA);
 			static REL::Relocation<func_t> func{ REL::RelocationID(976525, 2268771) };  // VR: tested
 			return func(a_path);
+		}
+
+		/**
+		 * Copies the file at a_from to a_to (paths the OS takes); with a_failIfExists it fails when a_to exists. 0 on
+		 * success, the engine's error code 6 otherwise. Named as the engine's symbol is (Windows' CopyFile macro).
+		 */
+		static std::uint32_t CopyFileA(const char* a_from, const char* a_to, bool a_failIfExists)
+		{
+			using func_t = decltype(&BSSystemFile::CopyFileA);
+			static REL::Relocation<func_t> func{ REL::VariantID(711174, 2268772, 0x1BC6E00) };  // VR: checked
+			return func(a_from, a_to, a_failIfExists);
+		}
+
+		/**
+		 * Closes the handle (CloseHandle) and leaves file and flags as they are; true when it closed. Invalidate resets
+		 * them after.
+		 */
+		bool DoClose()
+		{
+			using func_t = decltype(&BSSystemFile::DoClose);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1398401, 2268787) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Hands a failed file operation (a_operation, the engine's FileOperation; a_error its code) on a_path to the
+		 * file-error callback, under its lock; the callback's answer, true when none is set.
+		 */
+		static bool InvokeErrorCallback(const char* a_path, std::uint32_t a_operation, std::int32_t a_error)
+		{
+			using func_t = decltype(&BSSystemFile::InvokeErrorCallback);
+			static REL::Relocation<func_t> func{ REL::VariantID(686522, 2268758, 0x1BC68D0) };  // VR: checked
+			return func(a_path, a_operation, a_error);
 		}
 
 		// members

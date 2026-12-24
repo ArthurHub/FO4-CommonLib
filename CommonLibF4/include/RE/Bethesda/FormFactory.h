@@ -71,6 +71,27 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(1347480, 2193061, 0x158860) };  // VR: tested
 			return func(static_cast<std::uint8_t>(std::to_underlying(a_formID)));
 		}
+
+		/**
+		 * Calls a_visitor for each factory of the factory table, in form type order, until it answers kStop; nothing
+		 * before the table is filled.
+		 */
+		static void VisitFormFactories(IFactoryVisitor& a_visitor)
+		{
+			using func_t = decltype(&IFormFactory::VisitFormFactories);
+			static REL::Relocation<func_t> func{ REL::VariantID(815795, 2193062, 0x1588C0) };  // VR: checked
+			return func(a_visitor);
+		}
+
+		/**
+		 * As VisitFormFactories, for the factories of an object type only: GetObjectType() other than 0x7E.
+		 */
+		static void VisitObjectFactories(IFactoryVisitor& a_visitor)
+		{
+			using func_t = decltype(&IFormFactory::VisitObjectFactories);
+			static REL::Relocation<func_t> func{ REL::VariantID(722797, 2193063, 0x158930) };  // VR: checked
+			return func(a_visitor);
+		}
 	};
 	static_assert(sizeof(IFormFactory) == 0x8);
 

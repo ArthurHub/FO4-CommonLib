@@ -104,6 +104,33 @@ namespace RE
 			};  // 10
 		};
 		static_assert(sizeof(Entry) == 0x18);
+
+		/**
+		 * What Iterate calls for each string of the pool, with the string's bucket (0 to 0xFFFF), under the bucket's
+		 * lock: making or releasing a BSFixedString in it deadlocks.
+		 */
+		class __declspec(novtable) IterationCallback
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSStringPool__IterationCallback };
+			static constexpr auto VTABLE{ VTABLE::BSStringPool__IterationCallback };
+
+			virtual void VisitWide(std::uint16_t a_bucket, const wchar_t* a_string) = 0;  // 00
+			virtual void Visit(std::uint16_t a_bucket, const char* a_string) = 0;         // 01
+			virtual ~IterationCallback() = default;                                       // 02
+		};
+		static_assert(sizeof(IterationCallback) == 0x8);
+
+		/**
+		 * Calls a_callback for every string in the pool, bucket by bucket: wide strings through VisitWide, the others
+		 * through Visit.
+		 */
+		static void Iterate(IterationCallback& a_callback)
+		{
+			using func_t = decltype(&BSStringPool::Iterate);
+			static REL::Relocation<func_t> func{ REL::VariantID(761003, 2268663, 0x1BC13A0) };  // VR: checked
+			return func(a_callback);
+		}
 	};
 	static_assert(std::is_empty_v<BSStringPool>);
 

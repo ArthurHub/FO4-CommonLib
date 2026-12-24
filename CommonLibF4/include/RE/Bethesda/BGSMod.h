@@ -313,6 +313,16 @@ namespace RE::BGSMod
 				return func(a_object, a_extra, a_filter, a_useDefault);
 			}
 
+			/**
+			 * Reads the object templates (OBTE to STOP) of a_file's current record into items. A form's Load calls it.
+			 */
+			void Load(TESFile* a_file)
+			{
+				using func_t = decltype(&Items::Load);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1159322, 2189241) };  // VR: checked
+				return func(this, a_file);
+			}
+
 			// override (BaseFormComponent)
 			std::uint32_t GetFormComponentType() const override { return 'TJBO'; }  // 01
 			void          InitializeDataComponent() override { return; }            // 02

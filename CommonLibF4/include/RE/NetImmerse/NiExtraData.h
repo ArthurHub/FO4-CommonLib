@@ -46,6 +46,16 @@ namespace RE
 		[[nodiscard]] const BSFixedString& GetName() const noexcept { return name; }
 		void                               SetName(const BSFixedString& a_name) { name = a_name; }
 
+		/**
+		 * A new NiExtraData with no name and no reference on it: the factory NiStream registers for the class.
+		 */
+		[[nodiscard]] static NiExtraData* CreateObject()
+		{
+			using func_t = decltype(&NiExtraData::CreateObject);
+			static REL::Relocation<func_t> func{ REL::VariantID(460910, 2269904, 0x1C15930) };  // VR: checked
+			return func();
+		}
+
 		// members
 		BSFixedString name;  // 10
 	};

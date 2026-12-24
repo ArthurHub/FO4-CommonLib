@@ -1661,6 +1661,16 @@ namespace RE
 			return func(this, a_file);
 		}
 
+		/**
+		 * The text of id in a_file's string tables, in a scrap buffer; empty for id 0. GetText calls it.
+		 */
+		[[nodiscard]] BGSLocalizedStrings::ScrapStringBuffer ResolveID(TESFile& a_file) const
+		{
+			using func_t = decltype(&BGSLocalizedStringDL::ResolveID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(458400, 2194239) };  // VR: checked
+			return func(this, a_file);
+		}
+
 		// members
 		std::uint32_t id{ 0 };  // 0
 	};
@@ -1853,6 +1863,29 @@ namespace RE
 			using func_t = decltype(&TESModel::LoadModelChildDataChunk);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1440069, 2193300) };  // VR: tested
 			return func(a_model, a_file);
+		}
+
+		/**
+		 * Reads the current chunk of a_file (one byte) into a_model's flags. Runs only at load, as LoadModelChildDataChunk.
+		 */
+		static void LoadFlags(TESModel* a_model, TESFile* a_file)
+		{
+			using func_t = decltype(&TESModel::LoadFlags);
+			static REL::Relocation<func_t> func{ REL::VariantID(1201840, 2193296, 0x166C20) };  // VR: checked
+			return func(a_model, a_file);
+		}
+
+		/**
+		 * Parses the model's texture, material and addon chunks of a_file's record into new arrays and their counts:
+		 * LoadModelChildDataChunk passes a model's textures, numTextures, numTexturesSRGB, addons, numAddons,
+		 * materials and numMaterials. Runs only at load.
+		 */
+		static void LoadModelChildDataChunkIntoArrays(BSResource::ID*& a_textures, std::int8_t& a_numTextures, std::int8_t& a_numTexturesSRGB,
+			std::uint32_t*& a_addons, std::int8_t& a_numAddons, BSResource::ID*& a_materials, std::int8_t& a_numMaterials, TESFile* a_file)
+		{
+			using func_t = decltype(&TESModel::LoadModelChildDataChunkIntoArrays);
+			static REL::Relocation<func_t> func{ REL::RelocationID(908241, 2193302) };  // VR: checked
+			return func(a_textures, a_numTextures, a_numTexturesSRGB, a_addons, a_numAddons, a_materials, a_numMaterials, a_file);
 		}
 
 		/**

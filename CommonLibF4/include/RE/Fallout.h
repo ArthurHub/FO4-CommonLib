@@ -79,6 +79,7 @@
 #include "RE/Bethesda/BSDirectAtModifierInterface.h"
 #include "RE/Bethesda/BSDistantObjectInstanceDataBlock.h"
 #include "RE/Bethesda/BSExtraData.h"
+#include "RE/Bethesda/BSFaceGenDB.h"
 #include "RE/Bethesda/BSFaceGenModel.h"
 #include "RE/Bethesda/BSFadeNode.h"
 #include "RE/Bethesda/BSFixedString.h"

@@ -58,6 +58,17 @@ namespace RE::BSResource::Archive2
 			std::uint64_t                  position;         // 18
 			std::uint64_t                  ioBufferPos;      // 20
 			std::uint64_t                  ioBufferEnd;      // 28
+
+			/**
+			 * Copies a_size bytes from position on into a_buffer, refilling buffer from a_stream (1 MiB reads at position)
+			 * when it runs out. kUnsupported when the stream can't read at a position.
+			 */
+			ErrorCode GetData(BSTSmartPointer<Stream>& a_stream, void* a_buffer, std::uint64_t a_size)
+			{
+				using func_t = decltype(&DataLoader::GetData);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1266849, 2269402) };  // VR: checked
+				return func(this, a_stream, a_buffer, a_size);
+			}
 		};
 		static_assert(sizeof(DataLoader) == 0x30);
 
@@ -69,6 +80,17 @@ namespace RE::BSResource::Archive2
 			std::uint32_t totalStrings;         // 134
 			std::uint32_t nextStringIndex;      // 138
 			std::uint16_t currentStringLength;  // 13C
+
+			/**
+			 * Reads the next name (a 2-byte length, then its characters) into currentString while nextStringIndex is below
+			 * totalStrings.
+			 */
+			ErrorCode NextString(BSTSmartPointer<Stream>& a_stream)
+			{
+				using func_t = decltype(&StringLoader::NextString);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1101812, 2269409) };  // VR: checked
+				return func(this, a_stream);
+			}
 		};
 		static_assert(sizeof(StringLoader) == 0x140);
 
@@ -77,6 +99,56 @@ namespace RE::BSResource::Archive2
 		DataLoader*             dataLoader;    // 08
 		StringLoader*           stringLoader;  // 10
 		std::uint32_t           totalFiles;    // 18
+
+		/**
+		 * Puts both loaders back at their start (the string loader at string 0) and reads the first name.
+		 */
+		ErrorCode Reset()
+		{
+			using func_t = decltype(&DataReader::Reset);
+			static REL::Relocation<func_t> func{ REL::RelocationID(609032, 2269267) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Reads a_size bytes from the data loader through stream.
+		 */
+		ErrorCode GetData(void* a_buffer, std::uint64_t a_size)
+		{
+			using func_t = decltype(&DataReader::GetData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1220664, 2269268) };  // VR: checked
+			return func(this, a_buffer, a_size);
+		}
+
+		/**
+		 * Reads the next name through the string loader; kUnsupported when the reader has none.
+		 */
+		ErrorCode NextString()
+		{
+			using func_t = decltype(&DataReader::NextString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(515639, 2269269) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The string loader's current name (currentString, currentStringLength characters long); null without one.
+		 */
+		[[nodiscard]] const char* QCurrentString()
+		{
+			using func_t = decltype(&DataReader::QCurrentString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1392933, 2269270) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The current name's length; 0 without a string loader.
+		 */
+		[[nodiscard]] std::uint16_t QCurrentStringLength()
+		{
+			using func_t = decltype(&DataReader::QCurrentStringLength);
+			static REL::Relocation<func_t> func{ REL::VariantID(688727, 2269271, 0x1BEEAB0) };  // VR: checked
+			return func(this);
+		}
 	};
 	static_assert(sizeof(DataReader) == 0x20);
 
@@ -124,6 +196,28 @@ namespace RE::BSResource::Archive2
 			using func_t = decltype(&Index::GetDataFileIndex);
 			static REL::Relocation<func_t> func{ REL::RelocationID(721459, 2269403) };  // VR: tested
 			return func(this, a_name);
+		}
+
+		/**
+		 * Puts a_stream in dataFiles[a_index] and its async stream in asyncDataFiles; at the end of the list (a_index ==
+		 * dataFileCount) it also records a_name in dataFileNameIDs and nameTable and counts the file.
+		 */
+		void AddDataFile(BSTSmartPointer<Stream>& a_stream, const ID& a_name, std::uint32_t a_index)
+		{
+			using func_t = decltype(&Index::AddDataFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(270048, 2269366) };  // VR: checked
+			return func(this, a_stream, a_name, a_index);
+		}
+
+		/**
+		 * Adds the entries of an archive's a_reader (a_reader.totalFiles names and records) to the tree, as files of data
+		 * file a_index. It runs while an archive registers: called on a registered archive, it adds its entries again.
+		 */
+		ErrorCode AddDataFromReader(DataReader& a_reader, std::uint32_t a_index)
+		{
+			using func_t = decltype(&Index::AddDataFromReader);
+			static REL::Relocation<func_t> func{ REL::RelocationID(960903, 2269367) };  // VR: checked
+			return func(this, a_reader, a_index);
 		}
 
 		struct Chunk
@@ -353,6 +447,70 @@ namespace RE::BSResource::Archive2
 		[[nodiscard]] bool HasEmbeddedName() const noexcept { return HasFlags(0x2000); }
 
 		/**
+		 * The platform codec's context: kUnsupported on PC, where DoOpen falls back to the standard (zlib) one.
+		 */
+		ErrorCode CreatePlatformContext()
+		{
+			using func_t = decltype(&ReaderStream::CreatePlatformContext);
+			static REL::Relocation<func_t> func{ REL::VariantID(1160929, 2269739, 0x1C0C280) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes the standard (zlib) decompression context in standardCtx for a compressed file: on the scrap heap or the
+		 * heap, by the flags.
+		 */
+		ErrorCode CreateStandardContext()
+		{
+			using func_t = decltype(&ReaderStream::CreateStandardContext);
+			static REL::Relocation<func_t> func{ REL::VariantID(945273, 2269290, 0x1BF00D0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Does nothing on PC (no platform context is made).
+		 */
+		void DestroyPlatformContext()
+		{
+			using func_t = decltype(&ReaderStream::DestroyPlatformContext);
+			static REL::Relocation<func_t> func{ REL::RelocationID(190441, 2721101) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Ends and frees the standard decompression context and clears standardCtx.
+		 */
+		void DestroyStandardContext()
+		{
+			using func_t = decltype(&ReaderStream::DestroyStandardContext);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1249784, 2269293) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * DoRead's path for a standard-compressed file: decompresses a_bytes into a_buffer (null skips them), a_read the
+		 * bytes given.
+		 */
+		ErrorCode StandardRead(void* a_buffer, std::uint64_t a_bytes, std::uint64_t& a_read)
+		{
+			using func_t = decltype(&ReaderStream::StandardRead);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1183873, 2269291) };  // VR: checked
+			return func(this, a_buffer, a_bytes, a_read);
+		}
+
+		/**
+		 * Moves a standard-compressed file a_bytes forward by decompressing them (StandardRead into no buffer). a_pos is the
+		 * context's count of the bytes seeks skipped, which StandardRead doesn't move: the position in the file only when
+		 * nothing else read from it. DoSeek takes this for a forward seek from the current position.
+		 */
+		ErrorCode StandardSeek(std::uint64_t a_bytes, std::uint64_t& a_pos)
+		{
+			using func_t = decltype(&ReaderStream::StandardSeek);
+			static REL::Relocation<func_t> func{ REL::VariantID(199515, 2269292, 0x1BF0450) };  // VR: checked
+			return func(this, a_bytes, a_pos);
+		}
+
+		/**
 		 * A member on the running game, as GetMember(&ReaderStream::name). StreamBase is 8 larger on 1.11.x, so a member of this
 		 * class read directly is 1.10.x's and VR's only.
 		 */
@@ -506,4 +664,40 @@ namespace RE::BSResource::Archive2
 		}
 	};
 	static_assert(sizeof(AsyncReaderStream) == 0x38);
+}
+
+namespace RE::BSResource
+{
+	// Turns a resource ID into a name: 1.11.x only. The converters form a list (the global head's old value goes in
+	// previous when one is installed).
+	class __declspec(novtable) IDToStringConverter
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSResource__IDToStringConverter };
+
+		virtual ~IDToStringConverter();  // 00
+
+		// add
+		virtual bool Unk_01(const ID& a_id, void* a_name) = 0;  // 01
+
+		// members
+		IDToStringConverter* previous;  // 08
+	};
+	static_assert(sizeof(IDToStringConverter) == 0x10);
+
+	// The archives' ID converter: 1.11.x only, one static instance.
+	class __declspec(novtable) ArchiveIDConverter :
+		public IDToStringConverter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSResource__ArchiveIDConverter };
+		static constexpr auto VTABLE{ VTABLE::BSResource__ArchiveIDConverter };
+
+		virtual ~ArchiveIDConverter();  // 00
+
+		// override (IDToStringConverter): looks a_id up in the archives' index and writes the entry's name into a_name, a
+		// 260-character static string (not declared); false when the index lacks it
+		bool Unk_01(const ID& a_id, void* a_name) override;  // 01
+	};
+	static_assert(sizeof(ArchiveIDConverter) == 0x10);
 }

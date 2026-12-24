@@ -129,6 +129,17 @@ namespace RE
 			 */
 			[[nodiscard]] const BSStringPool::Entry* entry() const noexcept { return _data; }
 
+			/**
+			 * The engine's shared empty BSFixedString, made on first use. 1.10.984 and later only.
+			 */
+			[[nodiscard]] static const BSFixedString& QEmptyString()
+				requires(std::same_as<CharT, char> && !CS)
+			{
+				using func_t = const BSFixedString& (*)();
+				static REL::Relocation<func_t> func{ REL::RelocationID(0, 2193200) };  // VR: broken (VR has none)
+				return func();
+			}
+
 			template <class T>
 			[[nodiscard]] friend bool operator==(const T& a_lhs, const T& a_rhs) noexcept
 				requires(std::same_as<T, BSFixedString>)
@@ -367,6 +378,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(496859, 2194243) };  // VR: tested
 			return func(a_text, a_file, a_id);
 		}
+
+		/**
+		 * Reads the current chunk of a_file into a_text: the chunk's string ID looked up in the file's string tables
+		 * (LookupByID) when the file is localized, the chunk's text otherwise.
+		 */
+		static void LoadChunk(BSFixedStringCS& a_text, TESFile& a_file)
+		{
+			using func_t = decltype(&BGSLocalizedStringIL::LoadChunk);
+			static REL::Relocation<func_t> func{ REL::VariantID(604066, 2194240, 0x1BB800) };  // VR: checked
+			return func(a_text, a_file);
+		}
 	};
 	static_assert(std::is_empty_v<BGSLocalizedStringIL>);
 
@@ -382,6 +404,16 @@ namespace RE
 			std::size_t                    offset;  // 08
 		};
 		static_assert(sizeof(ScrapStringBuffer) == 0x10);
+
+		/**
+		 * Loads the string tables of the localized plugin a_file. ConstructObjectList runs it before the file's records.
+		 */
+		static void Precache(TESFile& a_file)
+		{
+			using func_t = decltype(&BGSLocalizedStrings::Precache);
+			static REL::Relocation<func_t> func{ REL::RelocationID(441693, 2194246) };  // VR: checked
+			return func(a_file);
+		}
 	};
 	static_assert(std::is_empty_v<BGSLocalizedStrings>);
 }

@@ -9,9 +9,12 @@
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/NetImmerse/NiFile.h"
 
+struct _SYSTEMTIME;  // NOLINT(bugprone-reserved-identifier)
+
 namespace RE
 {
 	enum class CHUNK_ID;
+	enum class ENUM_FORM_ID;
 	// What went wrong in a plugin file's last operation (TESFile::lastError).
 	enum class TES_RETURN_CODE
 	{
@@ -100,6 +103,72 @@ namespace RE
 			using func_t = decltype(&BSFile::SetPageCache);
 			static REL::Relocation<func_t> func{ REL::VariantID(1228290, 2268955, 0x1BD5530) };  // VR: tested
 			return func(this, a_pageCache, a_compileIndex);
+		}
+
+		/**
+		 * Frees the read buffer and allocates one of a_size bytes (bufferAllocSize), none for 0; the read state (pos,
+		 * bufferReadSize) is left as it is. ChangeBufferSize resets it.
+		 */
+		void AllocateBuffer(std::uint64_t a_size)
+		{
+			using func_t = decltype(&BSFile::AllocateBuffer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1014032, 2268959) };  // VR: checked
+			return func(this, a_size);
+		}
+
+		/**
+		 * Sets good from the system file's state (good after no error or error 3). A good file with a bufferAllocSize but no
+		 * buffer gets one; a size of -1 makes it the file's size and reads the whole file in. A BSFile made to read isn't
+		 * open until its first read (DoRead calls Open), so before that this sets good false.
+		 */
+		void CheckIsGood()
+		{
+			using func_t = decltype(&BSFile::CheckIsGood);
+			static REL::Relocation<func_t> func{ REL::RelocationID(762126, 2268958) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets streamerPriority, and reads the file through the I/O streamer (readThroughStreamer) from now on, or no more.
+		 * On: only a file opened to read, while the streamer is enabled; it registers the file's name (pathID).
+		 */
+		void EnableReadThroughStreamer(bool a_enable, std::uint32_t a_priority)
+		{
+			using func_t = decltype(&BSFile::EnableReadThroughStreamer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(515710, 2268935) };  // VR: checked
+			return func(this, a_enable, a_priority);
+		}
+
+		/**
+		 * The read DoRead takes for a file read through the streamer or a page cache: up to a_size bytes at the file's
+		 * position into a_buffer, through the read buffer. Returns the bytes read, 0 for a file that isn't good;
+		 * trueFilePos is the caller's to move on. The file must be open (Open): DoRead opens it before it calls this.
+		 */
+		std::uint64_t ReadUsingExtraFeatures(void* a_buffer, std::uint64_t a_size)
+		{
+			using func_t = decltype(&BSFile::ReadUsingExtraFeatures);
+			static REL::Relocation<func_t> func{ REL::RelocationID(696568, 2268956) };  // VR: checked
+			return func(this, a_buffer, a_size);
+		}
+
+		/**
+		 * Writes a_string's characters, with a_withNull its terminating null too. Returns the bytes written.
+		 */
+		std::uint64_t WriteString(const BSFixedStringCS& a_string, bool a_withNull)
+		{
+			using func_t = std::uint64_t (BSFile::*)(const BSFixedStringCS&, bool);
+			static REL::Relocation<func_t> func{ REL::VariantID(1535595, 2268948, 0x1BD51A0) };  // VR: checked
+			return func(this, a_string, a_withNull);
+		}
+
+		/**
+		 * Writes a_string's wide characters, with a_withNull its terminating null too. Returns the characters written.
+		 */
+		std::uint64_t WriteString(const BSFixedStringWCS& a_string, bool a_withNull)
+		{
+			using func_t = std::uint64_t (BSFile::*)(const BSFixedStringWCS&, bool);
+			static REL::Relocation<func_t> func{ REL::VariantID(46290, 2268947, 0x1BD5130) };  // VR: checked
+			return func(this, a_string, a_withNull);
 		}
 
 		// members
@@ -642,6 +711,239 @@ namespace RE
 			using func_t = decltype(&TESFile::CloseGroup);
 			static REL::Relocation<func_t> func{ REL::RelocationID(194999, 2192520) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Sets compileIndex to 0xFF, no load-order index (the engine's ClearCompileIndex, which VR inlines).
+		 */
+		void ClearCompileIndex() noexcept
+		{
+			compileIndex = 0xFF;
+		}
+
+		/**
+		 * Writes a chunk of a_size bytes of a_data to the form record a file open for writing has open (an XXXX chunk
+		 * first for more than 0xFFFF bytes). kWriteFailure (also in lastError) when not all were written.
+		 */
+		TES_RETURN_CODE AddChunk(CHUNK_ID a_chunkID, const void* a_data, std::uint32_t a_size)
+		{
+			using func_t = decltype(&TESFile::AddChunk);
+			static REL::Relocation<func_t> func{ REL::VariantID(824665, 2192545, 0x1389F0) };  // VR: checked
+			return func(this, a_chunkID, a_data, a_size);
+		}
+
+		/**
+		 * Writes a_form's saved record to a file open for writing: the groups it belongs in (StartAndEndGroupsForForm),
+		 * then the save buffer a form's save filled at the file's end, which it frees.
+		 */
+		TES_RETURN_CODE AddTESForm(TESForm* a_form)
+		{
+			using func_t = decltype(&TESFile::AddTESForm);
+			static REL::Relocation<func_t> func{ REL::VariantID(852041, 2192542, 0x1387B0) };  // VR: checked
+			return func(this, a_form);
+		}
+
+		/**
+		 * Gives the open file a read buffer of a_size bytes (bufferAllocSize): -3 the size a setting gives in MB, -2
+		 * 64 KB, -1 64 KB for most files. The BSFile caps its own buffer at the file's size (at least 0x2800 bytes) unless
+		 * it reads through the streamer or a page cache. False when the BSFile can't have it.
+		 */
+		bool ChangeBufferSize(std::int32_t a_size)
+		{
+			using func_t = decltype(&TESFile::ChangeBufferSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(352143, 2192567) };  // VR: checked
+			return func(this, a_size);
+		}
+
+		/**
+		 * Frees the master name lists (masters, mastersData) and their names.
+		 */
+		void ClearMasterLists()
+		{
+			using func_t = decltype(&TESFile::ClearMasterLists);
+			static REL::Relocation<func_t> func{ REL::VariantID(1471546, 2192564, 0x139570) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Ends the form record StartForm opened in a file open for writing: writes its header again with the data's
+		 * size (saveform), then moves to the file's end. kWriteFailure (also in lastError) on a short write.
+		 */
+		TES_RETURN_CODE CloseForm()
+		{
+			using func_t = decltype(&TESFile::CloseForm);
+			static REL::Relocation<func_t> func{ REL::VariantID(1249821, 2192546, 0x138B20) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Copies the current record into a_buffer of a_size bytes: its 0x18-byte header (currentform), then its data read
+		 * at fileoffset + 0x18. fileoffset is the record's offset, which the record seekers set and GetFormAtOffset
+		 * doesn't. Returns the bytes copied, 0 when it doesn't fit, nothing could be read or the read was short.
+		 */
+		std::uint32_t CopyCurrentFormToBuffer(void* a_buffer, std::uint32_t a_size)
+		{
+			using func_t = decltype(&TESFile::CopyCurrentFormToBuffer);
+			static REL::Relocation<func_t> func{ REL::VariantID(388792, 2192535, 0x138270) };  // VR: checked
+			return func(this, a_buffer, a_size);
+		}
+
+		/**
+		 * Reads and inflates the current record's data into decompressedFormBuffer, for a record flagged compressed
+		 * (0x40000); other records are left alone. The chunk readers call it.
+		 */
+		void DecompressCurrentForm()
+		{
+			using func_t = decltype(&TESFile::DecompressCurrentForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(116758, 2192561) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Destroys and frees every TESFile in a_files and empties the list (TESDataHandler's teardown).
+		 */
+		static void DeleteFileList(BSSimpleList<TESFile*>* a_files)
+		{
+			using func_t = decltype(&TESFile::DeleteFileList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(423950, 2192555) };  // VR: checked
+			return func(a_files);
+		}
+
+		/**
+		 * Closes the file (CloseTES(false)) and deletes it from disk (path, then filename); true when it was deleted.
+		 */
+		bool DeleteTES()
+		{
+			using func_t = decltype(&TESFile::DeleteTES);
+			static REL::Relocation<func_t> func{ REL::VariantID(739156, 2192492, 0x135800) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The file's creation time (fileInfo), as local time; false when it can't be converted.
+		 */
+		bool GetCreateTime(::_SYSTEMTIME* a_time)
+		{
+			using func_t = decltype(&TESFile::GetCreateTime);
+			static REL::Relocation<func_t> func{ REL::VariantID(1119444, 2192499, 0x1363B0) };  // VR: checked
+			return func(this, a_time);
+		}
+
+		/**
+		 * The form type of the record at a_offset (its signature's), reading its header there; kNONE when there is no
+		 * record. It gives no form.
+		 */
+		ENUM_FORM_ID GetFormAtOffset(std::uint32_t a_offset)
+		{
+			using func_t = decltype(&TESFile::GetFormAtOffset);
+			static REL::Relocation<func_t> func{ REL::VariantID(1359382, 2192534, 0x138220) };  // VR: checked
+			return func(this, a_offset);
+		}
+
+		/**
+		 * The file's last write time (fileInfo), as local time; false when it can't be converted.
+		 */
+		bool GetLastWriteTime(::_SYSTEMTIME* a_time)
+		{
+			using func_t = decltype(&TESFile::GetLastWriteTime);
+			static REL::Relocation<func_t> func{ REL::VariantID(1292259, 2192500, 0x1363F0) };  // VR: checked
+			return func(this, a_time);
+		}
+
+		/**
+		 * With no current record: reads the record header at the file's position (ReadFormHeader) and its first chunk's
+		 * header (ReadChunkHeader). A current record is left as it is.
+		 */
+		void GetTESFormNoRet()
+		{
+			using func_t = decltype(&TESFile::GetTESFormNoRet);
+			static REL::Relocation<func_t> func{ REL::VariantID(696543, 2192529, 0x137EE0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The form type the engine's map of transient form IDs holds for a_formID; kNONE when it has none.
+		 */
+		[[nodiscard]] static ENUM_FORM_ID GetTypeForTransientFormID(std::uint32_t a_formID)
+		{
+			using func_t = decltype(&TESFile::GetTypeForTransientFormID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(338460, 2192569) };  // VR: checked
+			return func(a_formID);
+		}
+
+		/**
+		 * Gives a_form the current record's form type, flags and form ID, and this file as its source (TESForm::SetFile);
+		 * it reads the record's header first when there is no current record. The form's own load reads the chunks.
+		 */
+		void LoadForm(TESForm* a_form)
+		{
+			using func_t = decltype(&TESFile::LoadForm);
+			static REL::Relocation<func_t> func{ REL::VariantID(1183915, 2192544, 0x138950) };  // VR: checked
+			return func(this, a_form);
+		}
+
+		/**
+		 * GenIndexTable on a_files, then whether every master in masterPtrs is checked (kChecked); false for a file
+		 * without masters. GenIndexTable's warning holds: run it on a loaded file only on a copy.
+		 */
+		bool MastersChecked(BSSimpleList<TESFile*>* a_files)
+		{
+			using func_t = decltype(&TESFile::MastersChecked);
+			static REL::Relocation<func_t> func{ REL::VariantID(1465159, 2192501, 0x136430) };  // VR: checked
+			return func(this, a_files);
+		}
+
+		/**
+		 * Puts a copy of the group header a_group first in groups, the open groups of a file open for writing; it
+		 * writes nothing. The group's file offset (past the header) is the caller's to set.
+		 */
+		void OpenGroup(FORM* a_group)
+		{
+			using func_t = decltype(&TESFile::OpenGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(913214, 2192519) };  // VR: checked
+			return func(this, a_group);
+		}
+
+		/**
+		 * Makes a_file the file's open BSFile (file), with fileoffset its position and filesize its size.
+		 */
+		void SetFile(BSFile* a_file)
+		{
+			using func_t = decltype(&TESFile::SetFile);
+			static REL::Relocation<func_t> func{ REL::VariantID(396485, 2192558, 0x138FB0, 4476853) };  // VR: checked
+			return func(this, a_file);
+		}
+
+		/**
+		 * Copies a_name into filename; false for null or a name of MAX_PATH characters or more.
+		 */
+		bool SetFilename(const char* a_name)
+		{
+			using func_t = decltype(&TESFile::SetFilename);
+			static REL::Relocation<func_t> func{ REL::VariantID(240622, 2192541, 0x138760) };  // VR: checked
+			return func(this, a_name);
+		}
+
+		/**
+		 * Closes the open groups of a file open for writing that a_form doesn't belong in (writing their sizes) and
+		 * writes the headers of the groups it belongs in that aren't open. Nothing for the header form (TES4).
+		 */
+		void StartAndEndGroupsForForm(TESForm* a_form)
+		{
+			using func_t = decltype(&TESFile::StartAndEndGroupsForForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(73993, 2192523) };  // VR: checked
+			return func(this, a_form);
+		}
+
+		/**
+		 * Starts a_form's record in a file open for writing: its groups (StartAndEndGroupsForForm), then a header with
+		 * its type, flags and form ID at the file's end (saveform). CloseForm ends it. kWriteFailure on a short write.
+		 */
+		TES_RETURN_CODE StartForm(TESForm* a_form)
+		{
+			using func_t = decltype(&TESFile::StartForm);
+			static REL::Relocation<func_t> func{ REL::VariantID(931577, 2192543, 0x138860) };  // VR: checked
+			return func(this, a_form);
 		}
 
 		// members

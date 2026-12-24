@@ -133,6 +133,16 @@ namespace RE
 		};
 		static_assert(sizeof(HandleList) == 0x10);
 
+		/**
+		 * Releases each node's model handle and frees the nodes (the game's heap), from head on; head ends null.
+		 */
+		void Clear()
+		{
+			using func_t = decltype(&HandleListHead::Clear);
+			static REL::Relocation<func_t> func{ REL::RelocationID(826837, 2201315) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		HandleList* head;  // 00
 	};
