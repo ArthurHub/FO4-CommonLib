@@ -251,8 +251,10 @@ def main():
             e["status"] = "ok (data)" if section != ".text" else "ok (code)"
         status_counts[e["status"]] += 1
 
-    # a relocation tagged broken is a known gap; one that now resolves wants its tag looked at
+    # a relocation tagged broken is a known gap; one that now resolves wants its tag looked at. A relocation with no VR
+    # address at all (VariantID(og, ng, 0), RelocationID(og, 0) of a function VR lacks) is the gap the tag names
     known = [e for e in problems if e["marker"] == "broken"]
+    known += [e for e in entries if e["marker"] == "broken" and e.get("status") == "no VR address"]
     problems = [e for e in problems if e["marker"] != "broken"]
     stale = [e for e in entries if e["marker"] == "broken" and e not in known]
 
