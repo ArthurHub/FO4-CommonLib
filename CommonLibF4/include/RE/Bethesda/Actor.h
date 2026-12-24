@@ -4291,4 +4291,19 @@ namespace RE
 		virtual void Unk_02();  // 02
 	};
 	static_assert(sizeof(AimModel::Component) == 0x8);
+
+	/**
+	 * A Actor::ForEachSpellVisitor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HasSpellVisitor :
+		public Actor::ForEachSpellVisitor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HasSpellVisitor };
+		static constexpr auto VTABLE{ VTABLE::HasSpellVisitor };
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(HasSpellVisitor) == 0x18);
 }

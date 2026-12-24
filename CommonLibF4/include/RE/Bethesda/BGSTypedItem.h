@@ -649,4 +649,19 @@ namespace RE
 		std::uint8_t unk10[0x50];  // 10
 	};
 	static_assert(sizeof(BGSProcedureUseMagicExecState) == 0x60);
+
+	/**
+	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSProcedureTreeProcedure :
+		public BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureTreeProcedure };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeProcedure };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(BGSProcedureTreeProcedure) == 0x18);
 }

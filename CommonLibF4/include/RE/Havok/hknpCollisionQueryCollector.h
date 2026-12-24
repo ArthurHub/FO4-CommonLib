@@ -102,4 +102,22 @@ namespace RE
 		std::uint8_t unk20[0x20];  // 20
 	};
 	static_assert(sizeof(hknpFlippedShapeCastQueryCollector) == 0x40);
+
+	namespace hknpCharacterProxyInternals
+	{
+		/**
+		 * A hknpCollisionQueryCollector of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) QueryCollector :
+			public hknpCollisionQueryCollector  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::hknpCharacterProxyInternals__QueryCollector };
+			static constexpr auto VTABLE{ VTABLE::hknpCharacterProxyInternals__QueryCollector };
+
+			// members
+			std::uint8_t unk20[0x70];  // 20
+		};
+		static_assert(sizeof(QueryCollector) == 0x90);
+	}
 }

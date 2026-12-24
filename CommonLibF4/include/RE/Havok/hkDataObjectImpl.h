@@ -182,6 +182,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ArrayOfTuplesImplementation };
 		static constexpr auto VTABLE{ VTABLE::ArrayOfTuplesImplementation };
+		struct View;
 
 		// members
 		std::uint8_t unk10[0x20];  // 10
@@ -447,4 +448,19 @@ namespace RE
 		std::int32_t               index;  // 18
 	};
 	static_assert(sizeof(StructArrayImplementation::Object) == 0x20);
+
+	/**
+	 * A hkDataArrayImpl of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) ArrayOfTuplesImplementation::View :
+		public hkDataArrayImpl  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ArrayOfTuplesImplementation__View };
+		static constexpr auto VTABLE{ VTABLE::ArrayOfTuplesImplementation__View };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(ArrayOfTuplesImplementation::View) == 0x20);
 }

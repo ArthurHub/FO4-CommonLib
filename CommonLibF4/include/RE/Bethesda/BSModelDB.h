@@ -262,4 +262,19 @@ namespace RE
 		};
 		static_assert(sizeof(NewInventoryMenuItemLoadTask) == 0xF8);
 	}
+
+	namespace nsInventory3DManager
+	{
+		/**
+		 * A nsInventory3DManager::NewInventoryMenuItemLoadTask of the engine's. It adds no fields to nsInventory3DManager::NewInventoryMenuItemLoadTask.
+		 */
+		class __declspec(novtable) WorkshopMenuItemLoadTask :
+			public nsInventory3DManager::NewInventoryMenuItemLoadTask  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsInventory3DManager__WorkshopMenuItemLoadTask };
+			static constexpr auto VTABLE{ VTABLE::nsInventory3DManager__WorkshopMenuItemLoadTask };
+		};
+		static_assert(sizeof(WorkshopMenuItemLoadTask) == 0xF8);
+	}
 }

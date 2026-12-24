@@ -642,6 +642,18 @@ namespace RE
 		std::uint8_t unk08[0x1260];  // 08
 	};
 	static_assert(sizeof(BSSmallBlockAllocator) == 0x1268);
+
+	/**
+	 * A MemoryHeap of the engine's. It adds no fields to MemoryHeap.
+	 */
+	class __declspec(novtable) UnitTestMemoryHeap :
+		public MemoryHeap  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::UnitTestMemoryHeap };
+		static constexpr auto VTABLE{ VTABLE::UnitTestMemoryHeap };
+	};
+	static_assert(sizeof(UnitTestMemoryHeap) == 0x2B0);
 }
 
 #define F4_HEAP_REDEFINE_HELPER(...)                                                                          \

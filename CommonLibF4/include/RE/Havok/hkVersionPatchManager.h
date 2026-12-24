@@ -37,4 +37,19 @@ namespace RE
 		virtual void Unk_04();  // 04
 	};
 	static_assert(sizeof(hkVersionPatchManager::ClassWrapper) == 0x10);
+
+	/**
+	 * A hkVersionPatchManager::ClassWrapper of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkDefaultClassWrapper :
+		public hkVersionPatchManager::ClassWrapper  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkDefaultClassWrapper };
+		static constexpr auto VTABLE{ VTABLE::hkDefaultClassWrapper };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(hkDefaultClassWrapper) == 0x18);
 }

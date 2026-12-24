@@ -33,6 +33,7 @@ set(SOURCES
 	include/RE/Bethesda/BGSCharacterMorph.h
 	include/RE/Bethesda/BGSCharacterTint.h
 	include/RE/Bethesda/BGSChargenUtils.h
+	include/RE/Bethesda/BGSCombinedCellGeometryDB.h
 	include/RE/Bethesda/BGSCreatedObjectManager.h
 	include/RE/Bethesda/BGSDecalManager.h
 	include/RE/Bethesda/BGSDefaultObjectManager.h
@@ -477,6 +478,7 @@ set(SOURCES
 	include/RE/Bethesda/SkyObject.h
 	include/RE/Bethesda/SleepEventHandler.h
 	include/RE/Bethesda/SplineUtils.h
+	include/RE/Bethesda/StaticAvoidNodeManager.h
 	include/RE/Bethesda/SubtitleManager.h
 	include/RE/Bethesda/SynchronizedAnimationSingleton.h
 	include/RE/Bethesda/TES.h
@@ -810,6 +812,7 @@ set(SOURCES
 	include/RE/Havok/hknpAllHitsCollector.h
 	include/RE/Havok/hknpBSMaterialProperties.h
 	include/RE/Havok/hknpBSMouseSpringAction.h
+	include/RE/Havok/hknpBSShapeCodec.h
 	include/RE/Havok/hknpBSWorld.h
 	include/RE/Havok/hknpBody.h
 	include/RE/Havok/hknpBodyCinfo.h

@@ -1980,4 +1980,64 @@ namespace RE
 		std::uint8_t unk08[0x20];  // 08
 	};
 	static_assert(sizeof(PathFollowerStateTurnToAngle) == 0x28);
+
+	/**
+	 * A BSPathing::CheckLineOfSightFilter of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) CheckLineOfSightFilterMisc :
+		public BSPathing::CheckLineOfSightFilter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CheckLineOfSightFilterMisc };
+		static constexpr auto VTABLE{ VTABLE::CheckLineOfSightFilterMisc };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(CheckLineOfSightFilterMisc) == 0x10);
+
+	/**
+	 * A BSNavmeshSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NavMeshSearchMaxCost :
+		public BSNavmeshSearch  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NavMeshSearchMaxCost };
+		static constexpr auto VTABLE{ VTABLE::NavMeshSearchMaxCost };
+
+		// members
+		std::uint8_t unk1B8[0x20];  // 1B8
+	};
+	static_assert(sizeof(NavMeshSearchMaxCost) == 0x1D8);
+
+	/**
+	 * A BSNavmeshSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NavMeshSearchMultipleGoals :
+		public BSNavmeshSearch  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NavMeshSearchMultipleGoals };
+		static constexpr auto VTABLE{ VTABLE::NavMeshSearchMultipleGoals };
+
+		// members
+		std::uint8_t unk1B8[0x28];  // 1B8
+	};
+	static_assert(sizeof(NavMeshSearchMultipleGoals) == 0x1E0);
+
+	/**
+	 * A BSNavmeshSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NavMeshSearchSLPoint :
+		public BSNavmeshSearch  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NavMeshSearchSLPoint };
+		static constexpr auto VTABLE{ VTABLE::NavMeshSearchSLPoint };
+
+		// members
+		std::uint8_t unk1B8[0x48];  // 1B8
+	};
+	static_assert(sizeof(NavMeshSearchSLPoint) == 0x200);
 }

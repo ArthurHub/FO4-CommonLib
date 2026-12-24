@@ -46,6 +46,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkgpMesh };
 		static constexpr auto VTABLE{ VTABLE::hkgpMesh };
+		struct ExternShape;
+		struct TriangleShape;
 
 		class IConvexOverlap;
 
@@ -93,6 +95,10 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkgpIndexedMesh };
 		static constexpr auto VTABLE{ VTABLE::hkgpIndexedMesh };
+		struct IVertexRemoval;
+		struct ITriangleRemoval;
+		struct IEdgeCollapse;
+		struct EdgeBarrier;
 
 		// members
 		std::uint8_t unk40[0x50];  // 40
@@ -115,4 +121,113 @@ namespace RE
 		virtual void Unk_03();    // 03
 	};
 	static_assert(sizeof(hkgpMesh::IConvexOverlap::IConvexShape) == 0x8);
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) hkgpIndexedMesh::IVertexRemoval
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkgpIndexedMesh__IVertexRemoval };
+		static constexpr auto VTABLE{ VTABLE::hkgpIndexedMesh__IVertexRemoval };
+
+		// add
+		virtual void Unk_00();  // 00
+		virtual void Unk_01();  // 01
+	};
+	static_assert(sizeof(hkgpIndexedMesh::IVertexRemoval) == 0x8);
+
+	/**
+	 * A hkgpIndexedMesh::IVertexRemoval of the engine's. It adds no fields to hkgpIndexedMesh::IVertexRemoval.
+	 */
+	struct __declspec(novtable) hkgpIndexedMesh::ITriangleRemoval :
+		public hkgpIndexedMesh::IVertexRemoval  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkgpIndexedMesh__ITriangleRemoval };
+		static constexpr auto VTABLE{ VTABLE::hkgpIndexedMesh__ITriangleRemoval };
+
+		// add
+		virtual void Unk_02();  // 02
+	};
+	static_assert(sizeof(hkgpIndexedMesh::ITriangleRemoval) == 0x8);
+
+	/**
+	 * A hkgpIndexedMesh::ITriangleRemoval of the engine's. It adds no fields to hkgpIndexedMesh::ITriangleRemoval.
+	 */
+	struct __declspec(novtable) hkgpIndexedMesh::IEdgeCollapse :
+		public hkgpIndexedMesh::ITriangleRemoval  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkgpIndexedMesh__IEdgeCollapse };
+		static constexpr auto VTABLE{ VTABLE::hkgpIndexedMesh__IEdgeCollapse };
+
+		// add
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+	};
+	static_assert(sizeof(hkgpIndexedMesh::IEdgeCollapse) == 0x8);
+
+	namespace hkgpCgoInternal
+	{
+		/**
+		 * A hkgpIndexedMesh::IEdgeCollapse of the engine's. Its fields are not mapped.
+		 */
+		struct __declspec(novtable) ICollapse :
+			public hkgpIndexedMesh::IEdgeCollapse  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::hkgpCgoInternal__ICollapse };
+			static constexpr auto VTABLE{ VTABLE::hkgpCgoInternal__ICollapse };
+
+			// members
+			std::uint8_t unk08[0x10];  // 08
+		};
+		static_assert(sizeof(ICollapse) == 0x18);
+	}
+
+	/**
+	 * A class of the engine's.
+	 */
+	struct __declspec(novtable) hkgpIndexedMesh::EdgeBarrier
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkgpIndexedMesh__EdgeBarrier };
+		static constexpr auto VTABLE{ VTABLE::hkgpIndexedMesh__EdgeBarrier };
+
+		// add
+		virtual ~EdgeBarrier();  // 00
+		virtual void Unk_01();   // 01
+	};
+	static_assert(sizeof(hkgpIndexedMesh::EdgeBarrier) == 0x8);
+
+	/**
+	 * A hkgpMesh::IConvexOverlap::IConvexShape of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) hkgpMesh::ExternShape :
+		public hkgpMesh::IConvexOverlap::IConvexShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkgpMesh__ExternShape };
+		static constexpr auto VTABLE{ VTABLE::hkgpMesh__ExternShape };
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(hkgpMesh::ExternShape) == 0x18);
+
+	/**
+	 * A hkgpMesh::IConvexOverlap::IConvexShape of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) hkgpMesh::TriangleShape :
+		public hkgpMesh::IConvexOverlap::IConvexShape  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkgpMesh__TriangleShape };
+		static constexpr auto VTABLE{ VTABLE::hkgpMesh__TriangleShape };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(hkgpMesh::TriangleShape) == 0x10);
 }

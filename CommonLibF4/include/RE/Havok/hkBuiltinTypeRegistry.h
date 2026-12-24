@@ -24,4 +24,16 @@ namespace RE
 		virtual void Unk_08();  // 08
 	};
 	static_assert(sizeof(hkBuiltinTypeRegistry) == 0x10);
+
+	/**
+	 * A hkBuiltinTypeRegistry of the engine's. It adds no fields to hkBuiltinTypeRegistry.
+	 */
+	class __declspec(novtable) hkDefaultBuiltinTypeRegistry :
+		public hkBuiltinTypeRegistry  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkDefaultBuiltinTypeRegistry };
+		static constexpr auto VTABLE{ VTABLE::hkDefaultBuiltinTypeRegistry };
+	};
+	static_assert(sizeof(hkDefaultBuiltinTypeRegistry) == 0x10);
 }

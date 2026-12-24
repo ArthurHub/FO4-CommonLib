@@ -107,4 +107,16 @@ namespace RE
 		std::uint8_t unk10[0x50];  // 10
 	};
 	static_assert(sizeof(hkbBehaviorGraph::GlobalTransitionData) == 0x60);
+
+	/**
+	 * A hkbBehaviorGraph::GlobalTransitionData of the engine's. It adds no fields to hkbBehaviorGraph::GlobalTransitionData.
+	 */
+	class __declspec(novtable) BShkbGlobalTransitionData :
+		public hkbBehaviorGraph::GlobalTransitionData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BShkbGlobalTransitionData };
+		static constexpr auto VTABLE{ VTABLE::BShkbGlobalTransitionData };
+	};
+	static_assert(sizeof(BShkbGlobalTransitionData) == 0x60);
 }

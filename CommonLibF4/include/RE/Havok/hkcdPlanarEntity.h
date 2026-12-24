@@ -69,6 +69,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkcdVertexGeometry };
 		static constexpr auto VTABLE{ VTABLE::hkcdVertexGeometry };
+		struct VPolygonCollection;
 		class VPolygonCollectionBase;
 
 		// members
@@ -225,4 +226,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkcdVertexGeometry__VPolygonCollectionBase };
 	};
 	static_assert(sizeof(hkcdVertexGeometry::VPolygonCollectionBase) == 0xD90);
+
+	/**
+	 * A hkcdVertexGeometry::VPolygonCollectionBase of the engine's. It adds no fields to hkcdVertexGeometry::VPolygonCollectionBase.
+	 */
+	struct __declspec(novtable) hkcdVertexGeometry::VPolygonCollection :
+		public hkcdVertexGeometry::VPolygonCollectionBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkcdVertexGeometry__VPolygonCollection };
+		static constexpr auto VTABLE{ VTABLE::hkcdVertexGeometry__VPolygonCollection };
+	};
+	static_assert(sizeof(hkcdVertexGeometry::VPolygonCollection) == 0xD90);
 }

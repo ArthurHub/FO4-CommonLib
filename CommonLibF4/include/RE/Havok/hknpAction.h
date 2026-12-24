@@ -127,4 +127,22 @@ namespace RE
 		std::uint8_t unk20[0x100];  // 20
 	};
 	static_assert(sizeof(hknpVehicleInstance) == 0x120);
+
+	namespace BGSMotorAction
+	{
+		/**
+		 * A hknpUnaryAction of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) Action :
+			public hknpUnaryAction  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSMotorAction__Action };
+			static constexpr auto VTABLE{ VTABLE::BGSMotorAction__Action };
+
+			// members
+			std::uint8_t unk20[0x20];  // 20
+		};
+		static_assert(sizeof(Action) == 0x40);
+	}
 }
