@@ -5925,7 +5925,7 @@ namespace RE
 	static_assert(sizeof(ExtraPatrolRefData) == 0x20);
 
 	/**
-	 * The `kPatrolRefInUseData` extra data. Its fields are not mapped.
+	 * The `kPatrolRefInUseData` extra data: a patrol point reserved for one actor.
 	 */
 	class __declspec(novtable) ExtraPatrolRefInUseData :
 		public BSExtraData  // 00
@@ -5936,7 +5936,8 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPatrolRefInUseData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::uint32_t userID;  // 18 - the form ID of the actor using the point; GetCanBeUsedBy compares and clears it
+		std::uint32_t pad1C;   // 1C
 	};
 	static_assert(sizeof(ExtraPatrolRefInUseData) == 0x20);
 
