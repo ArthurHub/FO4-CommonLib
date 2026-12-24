@@ -35,7 +35,7 @@ namespace RE
 		bool ToEulerAnglesYXZ(float& a_y, float& a_x, float& a_z) const;
 		bool ToEulerAnglesYZX(float& a_y, float& a_z, float& a_x) const;
 		bool ToEulerAnglesZYX(float& a_z, float& a_y, float& a_x) const;
-		bool ToEulerAnglesZXY(float& a_z, float& a_y, float& a_x) const;
+		bool ToEulerAnglesZXY(float& a_z, float& a_x, float& a_y) const;
 
 		void FromEulerAnglesXYZ(const NiPoint3& a_point);
 		void FromEulerAnglesXYZ(float a_x, float a_y, float a_z);
