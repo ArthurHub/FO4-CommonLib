@@ -62,7 +62,7 @@ namespace RE
 		bool DoActionRunEvent(BGSActionData& a_action)
 		{
 			using func_t = decltype(&ActorMediator::DoActionRunEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1445652, 2231432) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1445652, 2231432) };  // VR: tested
 			return func(this, a_action);
 		}
 

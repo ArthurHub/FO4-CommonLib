@@ -1197,14 +1197,14 @@ namespace RE
 		void InitActorAnimPose(Actor* a_actor)
 		{
 			using func_t = decltype(&AIProcess::InitActorAnimPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(903402, 2231537) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(903402, 2231537) };  // VR: tested
 			return func(this, a_actor);
 		}
 
 		void PackageDone(Actor* a_actor, TESPackage* a_package)
 		{
 			using func_t = decltype(&AIProcess::PackageDone);
-			static REL::Relocation<func_t> func{ REL::RelocationID(568686, 2231917) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(568686, 2231917) };  // VR: tested
 			return func(this, a_actor, a_package);
 		}
 
@@ -2680,7 +2680,7 @@ namespace RE
 		static void SPECIALModifiedCallback(Actor* a_actor, const ActorValueInfo& a_info, float a_originalValue, float a_delta, Actor* a_source)
 		{
 			using func_t = decltype(&Actor::SPECIALModifiedCallback);
-			static REL::Relocation<func_t> func{ REL::RelocationID(234305, 2231020) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(234305, 2231020) };  // VR: tested
 			return func(a_actor, a_info, a_originalValue, a_delta, a_source);
 		}
 
@@ -3053,14 +3053,14 @@ namespace RE
 		bool RecalcLeveledActor(std::uint32_t a_flags)
 		{
 			using func_t = decltype(&Actor::RecalcLeveledActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(107972, 2229724) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(107972, 2229724) };  // VR: tested
 			return func(this, a_flags);
 		}
 
 		void RemoveFarSkinObject()
 		{
 			using func_t = decltype(&Actor::RemoveFarSkinObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(974314, 2229681) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(974314, 2229681) };  // VR: tested
 			return func(this);
 		}
 
@@ -3076,7 +3076,7 @@ namespace RE
 		void SetFaceToArchetypeExpression()
 		{
 			using func_t = decltype(&Actor::SetFaceToArchetypeExpression);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1444499, 2230435) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1444499, 2230435) };  // VR: tested
 			return func(this);
 		}
 
@@ -3129,7 +3129,7 @@ namespace RE
 		void StopSprinting()
 		{
 			using func_t = decltype(&Actor::StopSprinting);
-			static REL::Relocation<func_t> func{ REL::RelocationID(298499, 2229632) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(298499, 2229632) };  // VR: tested
 			return func(this);
 		}
 

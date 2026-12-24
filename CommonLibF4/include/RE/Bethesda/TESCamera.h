@@ -225,7 +225,7 @@ namespace RE
 		void UpdateActorsAndAction(BGSScene* a_scene)
 		{
 			using func_t = decltype(&DialogueCameraState::UpdateActorsAndAction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(24497, 2214898) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(24497, 2214898) };  // VR: tested
 			return func(this, a_scene);
 		}
 
@@ -524,11 +524,12 @@ namespace RE
 		/**
 		 * Makes the first person state current (SetState) when the player is the camera target (a mount as target goes
 		 * back to the player), the state isn't current, the POV may change and the dialogue camera doesn't keep it.
+		 * VR returns at once while the game's IVRSystem pointer is set, as it is in VR play.
 		 */
 		void Set1stPerson()
 		{
 			using func_t = decltype(&PlayerCamera::Set1stPerson);
-			static REL::Relocation<func_t> func{ REL::VariantID(469078, 2248339, 0x12CC060) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(469078, 2248339, 0x12CC060) };  // VR: tested
 			return func(this);
 		}
 
@@ -554,23 +555,25 @@ namespace RE
 		}
 
 		/**
-		 * Pushes the auto vanity state (PushState) unless it is current or the POV can't change.
+		 * Pushes the auto vanity state (PushState) unless it is current or the POV can't change. VR's PushState does
+		 * nothing while the game's IVRSystem pointer is set, as it is in VR play.
 		 */
 		void StartAutoVanityMode()
 		{
 			using func_t = decltype(&PlayerCamera::StartAutoVanityMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(853233, 2248417) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(853233, 2248417) };  // VR: tested
 			return func(this);
 		}
 
 		/**
-		 * Starts the dialogue camera while the player is the camera target: VR pushes the dialogue state, the flat
-		 * games set it. a_arg goes negated to the dialogue camera; its meaning isn't known.
+		 * Starts the dialogue camera while the player is the camera target: pushes the dialogue state (PushState;
+		 * 1.10.163 inlines it). a_arg goes negated to the dialogue camera; its meaning isn't known. VR's PushState
+		 * does nothing while the game's IVRSystem pointer is set, as it is in VR play.
 		 */
 		void StartDialogueMode(bool a_arg)
 		{
 			using func_t = decltype(&PlayerCamera::StartDialogueMode);
-			static REL::Relocation<func_t> func{ REL::VariantID(424877, 2248366, 0x12CCAA0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(424877, 2248366, 0x12CCAA0) };  // VR: tested
 			return func(this, a_arg);
 		}
 

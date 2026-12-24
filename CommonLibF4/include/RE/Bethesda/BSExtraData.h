@@ -2312,7 +2312,7 @@ namespace RE
 		[[nodiscard]] BSSimpleList<ObjectRefHandle>* GetDroppedItemList()
 		{
 			using func_t = decltype(&ExtraDataList::GetDroppedItemList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(943902, 2190282) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(943902, 2190282) };  // VR: tested
 			return func(this);
 		}
 
@@ -2968,7 +2968,7 @@ namespace RE
 		void AddRoomLinkedPortalRef(const ObjectRefHandle& a_portal)
 		{
 			using func_t = decltype(&ExtraDataList::AddRoomLinkedPortalRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1352130, 2190385) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1352130, 2190385) };  // VR: tested
 			return func(this, a_portal);
 		}
 
@@ -3078,7 +3078,7 @@ namespace RE
 		[[nodiscard]] float GetCached3DScale()
 		{
 			using func_t = decltype(&ExtraDataList::GetCached3DScale);
-			static REL::Relocation<func_t> func{ REL::VariantID(448287, 2190231, 0x8C020) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(448287, 2190231, 0x8C020) };  // VR: tested
 			return func(this);
 		}
 
@@ -3088,7 +3088,7 @@ namespace RE
 		[[nodiscard]] float GetCachedRefScale()
 		{
 			using func_t = decltype(&ExtraDataList::GetCachedRefScale);
-			static REL::Relocation<func_t> func{ REL::VariantID(182724, 2190232, 0x8C050) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(182724, 2190232, 0x8C050) };  // VR: tested
 			return func(this);
 		}
 
@@ -3167,7 +3167,7 @@ namespace RE
 		[[nodiscard]] bool GetEssentialOverridden(bool& a_essential)
 		{
 			using func_t = decltype(&ExtraDataList::GetEssentialOverridden);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1565696, 2190651) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1565696, 2190651) };  // VR: tested
 			return func(this, a_essential);
 		}
 
@@ -3207,7 +3207,7 @@ namespace RE
 		[[nodiscard]] TESGlobal* GetGlobal()
 		{
 			using func_t = decltype(&ExtraDataList::GetGlobal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(569442, 2190219) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(569442, 2190219) };  // VR: tested
 			return func(this);
 		}
 
@@ -3393,7 +3393,7 @@ namespace RE
 		[[nodiscard]] bool GetPackageExtraActivate()
 		{
 			using func_t = decltype(&ExtraDataList::GetPackageExtraActivate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(500444, 2190244) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(500444, 2190244) };  // VR: tested
 			return func(this);
 		}
 
@@ -3403,7 +3403,7 @@ namespace RE
 		[[nodiscard]] bool GetPackageExtraComplete()
 		{
 			using func_t = decltype(&ExtraDataList::GetPackageExtraComplete);
-			static REL::Relocation<func_t> func{ REL::RelocationID(766740, 2190243) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(766740, 2190243) };  // VR: tested
 			return func(this);
 		}
 
@@ -3413,7 +3413,7 @@ namespace RE
 		[[nodiscard]] bool GetPackageExtraDoneOnce()
 		{
 			using func_t = decltype(&ExtraDataList::GetPackageExtraDoneOnce);
-			static REL::Relocation<func_t> func{ REL::RelocationID(80027, 2190152) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(80027, 2190152) };  // VR: tested
 			return func(this);
 		}
 
@@ -3452,7 +3452,7 @@ namespace RE
 		[[nodiscard]] bool GetProtectedOverridden(bool& a_protected)
 		{
 			using func_t = decltype(&ExtraDataList::GetProtectedOverridden);
-			static REL::Relocation<func_t> func{ REL::RelocationID(156065, 2190652) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(156065, 2190652) };  // VR: tested
 			return func(this, a_protected);
 		}
 
@@ -3482,7 +3482,7 @@ namespace RE
 		[[nodiscard]] TESImageSpace* GetRoomImageSpace()
 		{
 			using func_t = decltype(&ExtraDataList::GetRoomImageSpace);
-			static REL::Relocation<func_t> func{ REL::VariantID(1390369, 2190393, 0x926D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1390369, 2190393, 0x926D0) };  // VR: tested
 			return func(this);
 		}
 
@@ -3502,7 +3502,7 @@ namespace RE
 		[[nodiscard]] bool GetRoomIsMaster()
 		{
 			using func_t = decltype(&ExtraDataList::GetRoomIsMaster);
-			static REL::Relocation<func_t> func{ REL::RelocationID(88156, 2190389) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(88156, 2190389) };  // VR: tested
 			return func(this);
 		}
 
@@ -3572,7 +3572,7 @@ namespace RE
 		[[nodiscard]] bool IsEnableStateInverse()
 		{
 			using func_t = decltype(&ExtraDataList::IsEnableStateInverse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(736312, 2190263) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(736312, 2190263) };  // VR: tested
 			return func(this);
 		}
 
@@ -3722,7 +3722,7 @@ namespace RE
 		void SetFromAlias(TESQuest* a_quest, std::uint32_t a_aliasID)
 		{
 			using func_t = decltype(&ExtraDataList::SetFromAlias);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1131726, 2190193) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1131726, 2190193) };  // VR: tested
 			return func(this, a_quest, a_aliasID);
 		}
 
@@ -3984,7 +3984,7 @@ namespace RE
 		[[nodiscard]] bool ShouldPopInWhenEnabledByParent()
 		{
 			using func_t = decltype(&ExtraDataList::ShouldPopInWhenEnabledByParent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(642961, 2190265) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(642961, 2190265) };  // VR: tested
 			return func(this);
 		}
 

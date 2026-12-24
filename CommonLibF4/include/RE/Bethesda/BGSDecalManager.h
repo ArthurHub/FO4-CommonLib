@@ -88,7 +88,7 @@ namespace RE
 		void AddDecal(DECAL_CREATION_DATA& a_data, bool a_force, BGSDecalGroup* a_group)
 		{
 			using func_t = decltype(&BGSDecalManager::AddDecal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(550968, 2193648) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(550968, 2193648) };  // VR: tested
 			return func(this, a_data, a_force, a_group);
 		}
 

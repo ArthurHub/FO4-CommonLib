@@ -736,7 +736,7 @@ namespace RE
 		void SetBlendingOutFirstPersonRotationOffset(bool a_blendingOut)
 		{
 			using func_t = decltype(&PlayerCharacter::SetBlendingOutFirstPersonRotationOffset);
-			static REL::Relocation<func_t> func{ REL::RelocationID(766372, 2233220) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(766372, 2233220) };  // VR: tested
 			return func(this, a_blendingOut);
 		}
 
@@ -896,10 +896,12 @@ namespace RE
 		// The WS*Model menus' placement methods (slot 2 of WSHUDMenu, WSLootMenu, WSDialogueInputModel and ten
 		// more) do not place a menu: they write its node's local transform from per-menu [VRUI] settings that
 		// are all 0 (scale 1) for the dialogue menu, about three times a second on a worker thread.
+		//
+		// a_unk false only rebuilds and updates the UI roots from the current yaws; true also runs the yaw lag above.
 		void UpdateVRUI(float a_deltaSeconds, bool a_unk)
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateVRUI);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF7180) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF7180) };  // VR: tested
 			return func(this, a_deltaSeconds, a_unk);
 		}
 

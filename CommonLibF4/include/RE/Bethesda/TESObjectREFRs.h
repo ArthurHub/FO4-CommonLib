@@ -1133,19 +1133,26 @@ namespace RE
 			return func(this, a_object, a_extra, a_count, a_oldContainer, a_filter, a_overrideRef);
 		}
 
-		// Attaches the 3D of every reference linked to this one as a child.
+		/**
+		 * Attaches each child's 3D (ExtraAttachRefChildren) to this reference's REF_ATTACH_NODE, as
+		 * AttachToParentRef3D does; nothing without that node. A child already attached to it keeps its controller.
+		 */
 		void AttachAllChildRef3D()
 		{
 			using func_t = decltype(&TESObjectREFR::AttachAllChildRef3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1047133, 2202699) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1047133, 2202699) };  // VR: tested
 			return func(this);
 		}
 
-		// Attaches this reference's 3D to the reference it is linked to as a child.
+		/**
+		 * Attaches this reference's 3D to the REF_ATTACH_NODE of the reference ExtraAttachRef names: with the INI
+		 * setting bUseAttachRefController:Animation (on by default) through a BSAttachRefController on its 3D, else as
+		 * that node's child. Nothing without both 3Ds and the node.
+		 */
 		void AttachToParentRef3D()
 		{
 			using func_t = decltype(&TESObjectREFR::AttachToParentRef3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(145114, 2202697) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(145114, 2202697) };  // VR: tested
 			return func(this);
 		}
 
@@ -1191,10 +1198,14 @@ namespace RE
 			return func(this, a_art, a_time, a_facingRef, a_attachToCamera, a_inheritRotation, a_3D, a_interfaceEffect);
 		}
 
+		/**
+		 * Makes a_object, an actor's add-on fade node (NiAVObject flags bit 14), this reference's 3D in its parent
+		 * cell, with its world transform as its local one; nothing for any other object.
+		 */
 		void DropAddOn3DReplacement(NiAVObject* a_object)
 		{
 			using func_t = decltype(&TESObjectREFR::DropAddOn3DReplacement);
-			static REL::Relocation<func_t> func{ REL::RelocationID(66286, 2201030) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(66286, 2201030) };  // VR: tested
 			return func(this, a_object);
 		}
 

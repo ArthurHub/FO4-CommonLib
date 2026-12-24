@@ -44,24 +44,26 @@ namespace RE
 		static_assert(sizeof(FaceGenData) == 0x238);
 
 		/**
-		 * Builds a_npc's face customization textures from a_tints into a_data (a new FaceGenData when null) and gives
-		 * what the build returned. What a_unk does isn't known.
+		 * Builds a_npc's face customization textures from a_tints into a_data at once: it starts the build, waits for the
+		 * textures to load (a Sleep loop, no timeout) and renders them. With a null a_data it builds into a FaceGenData of
+		 * its own and releases it. a_unk goes on to StartFaceCustomizationGenerationForNPC's last argument.
 		 */
 		inline bool GenerateFaceCustomizationForNPC(TESNPC& a_npc, BSTArray<BGSCharacterTint::Entry*>& a_tints, FaceGenData* a_data, bool a_unk)
 		{
 			using func_t = decltype(&GenerateFaceCustomizationForNPC);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1198179, 2209523) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1198179, 2209523) };  // VR: tested
 			return func(a_npc, a_tints, a_data, a_unk);
 		}
 
 		/**
-		 * Starts building a_npc's face customization textures from a_tints into a_data and says whether it did. What the
-		 * last three arguments do isn't known.
+		 * Starts building a_npc's face customization textures from a_tints into a_data (its stamp goes up by one) and says
+		 * whether it did. a_unk4 is the build's scratch buffer (0x1400 bytes, 8-aligned) the render step reads; both callers
+		 * pass 0 for a_unk5; a_unk6's meaning isn't known (false from the asynchronous caller).
 		 */
 		inline bool StartFaceCustomizationGenerationForNPC(TESNPC& a_npc, BSTArray<BGSCharacterTint::Entry*>& a_tints, FaceGenData& a_data, void* a_unk4, std::uint32_t a_unk5, bool a_unk6)
 		{
 			using func_t = decltype(&StartFaceCustomizationGenerationForNPC);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1436335, 2209525) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1436335, 2209525) };  // VR: tested
 			return func(a_npc, a_tints, a_data, a_unk4, a_unk5, a_unk6);
 		}
 	}
@@ -208,7 +210,7 @@ namespace RE
 		void InitializeBoneRegions()
 		{
 			using func_t = decltype(&LooksMenu::InitializeBoneRegions);
-			static REL::Relocation<func_t> func{ REL::RelocationID(513878, 2223356) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(513878, 2223356) };  // VR: tested
 			return func(this);
 		}
 

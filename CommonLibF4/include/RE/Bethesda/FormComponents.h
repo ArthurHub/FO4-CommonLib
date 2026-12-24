@@ -1861,7 +1861,7 @@ namespace RE
 		void QueueAddons(QueuedFile* a_parent, std::uint32_t a_priority)
 		{
 			using func_t = decltype(&TESModel::QueueAddons);
-			static REL::Relocation<func_t> func{ REL::RelocationID(573534, 2193307) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(573534, 2193307) };  // VR: tested
 			return func(this, a_parent, a_priority);
 		}
 
@@ -1923,7 +1923,7 @@ namespace RE
 		static void SwapMaterials(NiAVObject* a_object, BGSModelMaterialSwap* a_component, BGSMaterialSwap* a_swap, TBO_InstanceData* a_instance, void* a_queuedHandles)
 		{
 			using func_t = decltype(&BGSModelMaterialSwap::SwapMaterials);
-			static REL::Relocation<func_t> func{ REL::RelocationID(283363, 2189270) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(283363, 2189270) };  // VR: tested
 			return func(a_object, a_component, a_swap, a_instance, a_queuedHandles);
 		}
 

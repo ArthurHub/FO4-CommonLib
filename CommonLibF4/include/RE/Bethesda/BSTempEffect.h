@@ -248,13 +248,14 @@ namespace RE
 		~BSTerrainEffect() override;
 
 		/**
-		 * Sets the effect up on a_target with the model a_modelPath, at its place and in its physics world, in
-		 * a_physGroup. Returns whether the effect is initialized; nothing again once it is.
+		 * Sets the effect up on a_target with the model a_modelPath, at its place and in its physics world. Returns whether
+		 * the effect is initialized; nothing again once it is. The model's body gets a system group of the world's choosing:
+		 * a_physGroup goes only to the collision handler of the model's particle colliders.
 		 */
 		bool SetupTerrainEffect(const char* a_modelPath, const ObjectRefHandle& a_target, std::uint32_t a_physGroup)
 		{
 			using func_t = decltype(&BSTerrainEffect::SetupTerrainEffect);
-			static REL::Relocation<func_t> func{ REL::VariantID(39644, 2212180, 0x729580) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(39644, 2212180, 0x729580) };  // VR: tested
 			return func(this, a_modelPath, a_target, a_physGroup);
 		}
 
@@ -412,7 +413,7 @@ namespace RE
 		void InitHavok(TESObjectREFR* a_sourceRef)
 		{
 			using func_t = decltype(&BSTempEffectDebris::InitHavok);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1459473, 2212061) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1459473, 2212061) };  // VR: tested
 			return func(this, a_sourceRef);
 		}
 

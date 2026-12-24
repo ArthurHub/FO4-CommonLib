@@ -57,17 +57,18 @@ namespace RE
 		bool AddSequence(NiControllerSequence* a_sequence, const BSFixedString& a_name, bool a_storeTargets)
 		{
 			using func_t = decltype(&NiControllerManager::AddSequence);
-			static REL::Relocation<func_t> func{ REL::RelocationID(403471, 2271765) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(403471, 2271765) };  // VR: tested
 			return func(this, a_sequence, a_name, a_storeTargets);
 		}
 
 		/**
-		 * A temporary sequence that blends from a_sequence's current pose to a_partner, kept in tempBlendSeqs.
+		 * A temporary sequence holding a_sequence's current pose, owned by the manager: an inactive one of
+		 * tempBlendSeqs again (its targets cleared), else a new one added there. a_partner isn't read.
 		 */
 		NiControllerSequence* CreateTempBlendSequence(NiControllerSequence* a_sequence, NiControllerSequence* a_partner)
 		{
 			using func_t = decltype(&NiControllerManager::CreateTempBlendSequence);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1345233, 2271801) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1345233, 2271801) };  // VR: tested
 			return func(this, a_sequence, a_partner);
 		}
 
@@ -134,12 +135,13 @@ namespace RE
 		}
 
 		/**
-		 * Deactivates the sequence if it is animating, then releases the targets its interpolators drive.
+		 * Deactivates the sequence if it is animating, then releases each item's interpolator controller and drops
+		 * its blend interpolator; the interpolators stay.
 		 */
 		void ClearTargets()
 		{
 			using func_t = decltype(&NiControllerSequence::ClearTargets);
-			static REL::Relocation<func_t> func{ REL::RelocationID(44632, 2271860) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(44632, 2271860) };  // VR: tested
 			return func(this);
 		}
 
