@@ -3723,6 +3723,66 @@ namespace RE
 		}
 
 		/**
+		 * The interned "CursorMenu", made once on the first call.
+		 */
+		[[nodiscard]] inline const BSFixedString& QCursorMenu()
+		{
+			using func_t = decltype(&QCursorMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(143796, 2284845) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The interned "HUDMenu", made once on the first call.
+		 */
+		[[nodiscard]] inline const BSFixedString& QHUDMenu()
+		{
+			using func_t = decltype(&QHUDMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(579695, 2284866) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The interned "LoadingMenu", made once on the first call.
+		 */
+		[[nodiscard]] inline const BSFixedString& QLoadingMenu()
+		{
+			using func_t = decltype(&QLoadingMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1084022, 2284871) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The interned "MessageBoxMenu", made once on the first call.
+		 */
+		[[nodiscard]] inline const BSFixedString& QMessageBoxMenu()
+		{
+			using func_t = decltype(&QMessageBoxMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(510800, 2284881) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The interned "PauseMenu", made once on the first call.
+		 */
+		[[nodiscard]] inline const BSFixedString& QPauseMenu()
+		{
+			using func_t = decltype(&QPauseMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1547395, 2284885) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The interned "PlayBinkMenu", made once on the first call.
+		 */
+		[[nodiscard]] inline const BSFixedString& QPlayBinkMenu()
+		{
+			using func_t = decltype(&QPlayBinkMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(469275, 2284890) };  // VR: checked
+			return func();
+		}
+
+		/**
 		 * The interned "PipboyMenu" (PipboyMenu::MENU_NAME), made once on the first call.
 		 */
 		[[nodiscard]] inline const BSFixedString& QPipboyMenu()

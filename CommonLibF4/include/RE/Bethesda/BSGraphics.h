@@ -124,6 +124,37 @@ namespace RE
 			return func();
 		}
 
+		/**
+		 * The bits a pixel of a_format takes (a block format's per pixel: BC1 4, BC3 8), 0 for a format it doesn't know.
+		 */
+		[[nodiscard]] inline std::uint32_t BitsPerPixel(REX::W32::DXGI_FORMAT a_format)
+		{
+			using func_t = decltype(&BSGraphics::BitsPerPixel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(646420, 2277279) };  // VR: checked
+			return func(a_format);
+		}
+
+		/**
+		 * The sRGB twin of a_format (R8G8B8A8_UNORM gives R8G8B8A8_UNORM_SRGB), a_format itself when it has none.
+		 */
+		[[nodiscard]] inline REX::W32::DXGI_FORMAT MakeSRGB(REX::W32::DXGI_FORMAT a_format)
+		{
+			using func_t = decltype(&BSGraphics::MakeSRGB);
+			static REL::Relocation<func_t> func{ REL::RelocationID(791646, 2277282) };  // VR: checked
+			return func(a_format);
+		}
+
+		/**
+		 * The size of one mip of a_width x a_height in a_format: a row's bytes (a row of 4x4 blocks for a block format)
+		 * into a_rowBytes and the whole surface's into a_numBytes.
+		 */
+		inline void GetSurfaceInfo(std::uint32_t a_width, std::uint32_t a_height, REX::W32::DXGI_FORMAT a_format, std::uint32_t* a_numBytes, std::uint32_t* a_rowBytes)
+		{
+			using func_t = decltype(&BSGraphics::GetSurfaceInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1361424, 2277284) };  // VR: checked
+			return func(a_width, a_height, a_format, a_numBytes, a_rowBytes);
+		}
+
 		enum class TextureFilterMode
 		{
 			kNearest = 0x0,

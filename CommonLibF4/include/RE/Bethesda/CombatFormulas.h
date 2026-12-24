@@ -130,6 +130,59 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(1015274, 2209016, 0x64E850) };  // VR: checked
 			return func(a_hit);
 		}
+
+		/**
+		 * A random float between the two values, in either order; the value itself when they are equal.
+		 */
+		[[nodiscard]] inline float GetRandomBetween(float a_min, float a_max)
+		{
+			using func_t = decltype(&CombatFormulas::GetRandomBetween);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520091, 2209019) };  // VR: checked
+			return func(a_min, a_max);
+		}
+
+		/**
+		 * A weapon's reach in game units: a_reach (the weapon's) times a game setting's factor.
+		 */
+		[[nodiscard]] inline float CalcWeaponReach(float a_reach)
+		{
+			using func_t = decltype(&CombatFormulas::CalcWeaponReach);
+			static REL::Relocation<func_t> func{ REL::RelocationID(458560, 2209011) };  // VR: checked
+			return func(a_reach);
+		}
+
+		/**
+		 * An explosion's power at a_distance: 1 inside a_innerRadius, 0 outside a_outerRadius, and
+		 * 1 - ((a_distance - a_innerRadius) / (a_outerRadius - a_innerRadius))^2 between.
+		 */
+		[[nodiscard]] inline float CalcExplosionPower(float a_innerRadius, float a_outerRadius, float a_distance)
+		{
+			using func_t = decltype(&CombatFormulas::CalcExplosionPower);
+			static REL::Relocation<func_t> func{ REL::RelocationID(148606, 2209027) };  // VR: checked
+			return func(a_innerRadius, a_outerRadius, a_distance);
+		}
+
+		/**
+		 * The distance at which an explosion has a_power, CalcExplosionPower's inverse: a_innerRadius +
+		 * sqrt(1 - a_power) * (a_outerRadius - a_innerRadius); 0 when a_power is above 1.
+		 */
+		[[nodiscard]] inline float CalcExplosionPowerDistance(float a_innerRadius, float a_outerRadius, float a_power)
+		{
+			using func_t = decltype(&CombatFormulas::CalcExplosionPowerDistance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(321239, 2209028) };  // VR: checked
+			return func(a_innerRadius, a_outerRadius, a_power);
+		}
+
+		/**
+		 * The distance at which an explosion does a_damage of a_fullDamage: CalcExplosionPowerDistance with the power
+		 * a_damage / a_fullDamage; 0 when that share is above 1.
+		 */
+		[[nodiscard]] inline float CalcExplosionDamageDistance(float a_innerRadius, float a_outerRadius, float a_fullDamage, float a_damage)
+		{
+			using func_t = decltype(&CombatFormulas::CalcExplosionDamageDistance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(55227, 2209029) };  // VR: checked
+			return func(a_innerRadius, a_outerRadius, a_fullDamage, a_damage);
+		}
 	}
 
 	namespace AiFormulas
