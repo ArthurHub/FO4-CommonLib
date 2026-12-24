@@ -219,7 +219,7 @@ namespace RE
 		static void AddToOwnedIDMap(TESFormID a_formID, TESFile* a_file)
 		{
 			using func_t = decltype(&TESFile::AddToOwnedIDMap);
-			static REL::Relocation<func_t> func{ REL::VariantID(843085, 2192571, 0x139DB0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(843085, 2192571, 0x139DB0) };  // VR: tested
 			return func(a_formID, a_file);
 		}
 

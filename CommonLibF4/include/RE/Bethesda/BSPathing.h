@@ -206,7 +206,7 @@ namespace RE
 		void Read(BSPathingStreamRead& a_src)
 		{
 			using func_t = decltype(&BSPathingLocation::Read);
-			static REL::Relocation<func_t> func{ REL::RelocationID(159579, 2300671) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(159579, 2300671) };  // VR: tested
 			return func(this, a_src);
 		}
 
@@ -217,7 +217,7 @@ namespace RE
 		void Write(BSPathingStreamWrite& a_dst) const
 		{
 			using func_t = decltype(&BSPathingLocation::Write);
-			static REL::Relocation<func_t> func{ REL::RelocationID(584649, 2300672) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(584649, 2300672) };  // VR: tested
 			return func(this, a_dst);
 		}
 
