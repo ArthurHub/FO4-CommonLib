@@ -108,6 +108,10 @@ namespace RE
 		static constexpr auto TYPE{ "Ref"sv };
 		static constexpr auto TYPE_ID{ BSScript::ENUM_TYPE_ID::kReferenceAlias };
 
+		/**
+		 * How the alias is filled. Loading the record (slot 01, at ALED) turns a kConditions alias without conditions into
+		 * a kForced one with no reference.
+		 */
 		enum class FILL_TYPE
 		{
 			kConditions,

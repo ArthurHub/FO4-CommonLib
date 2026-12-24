@@ -945,8 +945,9 @@ namespace RE
 		}
 
 		/**
-		 * The alias fill's search for a_alias (FillAliases runs it under a_timer's budget): the reference it found, or the
+		 * The alias fill's search for a_alias (under a_timer's budget): the reference it found, or the
 		 * invalid handle. With a_refs it collects every match there (a collection alias); a_timedOut says the budget ran out.
+		 * FillAliases runs it for every empty reference alias not taken from another alias, whatever its fill type.
 		 */
 		[[nodiscard]] ObjectRefHandle FindRefsForAlias(BGSRefAlias* a_alias, BSTSmallArray<ObjectRefHandle>* a_refs, BGSStoryEvent* a_event, PeriodicUpdateTimer* a_timer, bool& a_timedOut)
 		{
