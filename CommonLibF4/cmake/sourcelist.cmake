@@ -65,6 +65,9 @@ set(SOURCES
 	include/RE/Bethesda/BGSTypedItem.h
 	include/RE/Bethesda/BGSWaterUpdateI.h
 	include/RE/Bethesda/BGSZoneTargetListener.h
+	include/RE/Bethesda/BNETSystem.h
+	include/RE/Bethesda/BNet.h
+	include/RE/Bethesda/BPSClient.h
 	include/RE/Bethesda/BSAlignBoneModifierInterface.h
 	include/RE/Bethesda/BSAnimGraphVisit.h
 	include/RE/Bethesda/BSAnimNote.h
@@ -142,6 +145,7 @@ set(SOURCES
 	include/RE/Bethesda/BSPathingLOSGridCell.h
 	include/RE/Bethesda/BSPathingLOSGridMap.h
 	include/RE/Bethesda/BSPathingNumericIDVisitor.h
+	include/RE/Bethesda/BSPlatform.h
 	include/RE/Bethesda/BSPointerHandle.h
 	include/RE/Bethesda/BSPortalGraph.h
 	include/RE/Bethesda/BSPreCulledObjects.h
@@ -290,6 +294,7 @@ set(SOURCES
 	include/RE/Bethesda/Calendar.h
 	include/RE/Bethesda/CellHfCollision.h
 	include/RE/Bethesda/CharacterCollisionMessagePlayerAdapter.h
+	include/RE/Bethesda/ClientBIMetrics.h
 	include/RE/Bethesda/CollisionLayers.h
 	include/RE/Bethesda/CombatBehavior.h
 	include/RE/Bethesda/CombatBehaviorResource.h
@@ -301,6 +306,7 @@ set(SOURCES
 	include/RE/Bethesda/CombatQueuedEvent.h
 	include/RE/Bethesda/Console.h
 	include/RE/Bethesda/ControlMap.h
+	include/RE/Bethesda/DLCPurchased.h
 	include/RE/Bethesda/DelayFunctorFactory.h
 	include/RE/Bethesda/Detection.h
 	include/RE/Bethesda/DetectionListener.h
@@ -396,11 +402,13 @@ set(SOURCES
 	include/RE/Bethesda/LipSynchAnim.h
 	include/RE/Bethesda/LoadedAreaBound.h
 	include/RE/Bethesda/LocalMapCamera.h
+	include/RE/Bethesda/LoginPortal.h
 	include/RE/Bethesda/MagicCaster.h
 	include/RE/Bethesda/MagicItemTraversalFunctor.h
 	include/RE/Bethesda/MagicItems.h
 	include/RE/Bethesda/Main.h
 	include/RE/Bethesda/MainStatusHandler.h
+	include/RE/Bethesda/Marketplace.h
 	include/RE/Bethesda/MemoryManager.h
 	include/RE/Bethesda/MenuControls.h
 	include/RE/Bethesda/MenuCursor.h
@@ -409,6 +417,7 @@ set(SOURCES
 	include/RE/Bethesda/Misc.h
 	include/RE/Bethesda/MiscStatManager.h
 	include/RE/Bethesda/MobIterOperator.h
+	include/RE/Bethesda/ModManager.h
 	include/RE/Bethesda/Movement.h
 	include/RE/Bethesda/MovementAgent.h
 	include/RE/Bethesda/MovementAgentActorAvoider.h

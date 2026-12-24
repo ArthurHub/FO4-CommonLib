@@ -25,6 +25,7 @@
 #include "RE/Bethesda/HUDMenuUtils.h"
 #include "RE/Bethesda/ImageSpaceData.h"
 #include "RE/Bethesda/InventoryUserUIUtils.h"
+#include "RE/Bethesda/MessageMenuManager.h"
 #include "RE/Bethesda/SWFToCodeFunctionHandler.h"
 #include "RE/Bethesda/SendHUDMessage.h"
 #include "RE/Bethesda/Settings.h"
@@ -3793,6 +3794,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::StartMenuBase };
 		static constexpr auto VTABLE{ VTABLE::StartMenuBase };
 
+		class BNetParentalControlCallback;
+
 		virtual ~StartMenuBase();  // 00
 
 		// add; 1.11.x has one more at 17, which moves the last two by one
@@ -3894,6 +3897,24 @@ namespace RE
 	static_assert(offsetof(StartMenuBase, currentDisplayDifficultyLevel) == 0x1F8);
 	static_assert(sizeof(StartMenuBase) == 0x228);
 #endif
+
+	/**
+	 * The message box callback of the start menu's Bethesda.net parental control notice. Only 1.11.240 has it. It
+	 * adds no fields.
+	 */
+	class __declspec(novtable) StartMenuBase::BNetParentalControlCallback :
+		public IMessageBoxCallback  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::StartMenuBase__BNetParentalControlCallback };
+		static constexpr auto VTABLE{ VTABLE::StartMenuBase__BNetParentalControlCallback };
+
+		~BNetParentalControlCallback() override;  // 00
+
+		// override (IMessageBoxCallback)
+		void operator()(std::uint8_t a_buttonIdx) override;  // 01
+	};
+	static_assert(sizeof(StartMenuBase::BNetParentalControlCallback) == 0x10);
 
 	class __declspec(novtable) PauseMenu :
 		public StartMenuBase  // 000
