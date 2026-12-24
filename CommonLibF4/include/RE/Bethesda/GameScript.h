@@ -322,6 +322,31 @@ namespace RE
 		};
 		static_assert(sizeof(DelayFunctor) == 0x10);
 
+		// ObjectReference.SetMotionType's latent work (the game's class is in an anonymous namespace of GameScript).
+		class __declspec(novtable) SetMotionTypeFunctor :
+			public DelayFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript____SetMotionTypeFunctor };
+			static constexpr auto VTABLE{ VTABLE::GameScript____SetMotionTypeFunctor };
+
+			~SetMotionTypeFunctor() override;  // 00
+
+			// override (DelayFunctor)
+			[[nodiscard]] BSScript::Variable operator()() override;                                                                                // 01
+			[[nodiscard]] bool               IsLatent() const override;                                                                            // 02
+			[[nodiscard]] FunctorType        GetType() const override;                                                                             // 04
+			bool                             SaveImpl(BSStorage& a_storage) const override;                                                        // 05
+			bool                             LoadImpl(const BSStorage& a_storage, std::uint32_t a_scriptSaveVersion, bool& a_dataValid) override;  // 06
+
+			// members
+			ObjectRefHandle                            ref;            // 10
+			std::uint32_t                              motionType;     // 14 - SetMotionType's aeMotionType
+			BSTSmartPointer<BSScript::IVirtualMachine> vm;             // 18
+			bool                                       allowActivate;  // 20 - SetMotionType's abAllowActivate
+		};
+		static_assert(sizeof(SetMotionTypeFunctor) == 0x28);
+
 		class __declspec(novtable) Logger :
 			public BSScript::ErrorLogger  // 00
 		{
@@ -882,6 +907,16 @@ namespace RE
 		};
 		static_assert(sizeof(InventoryEventHandler) == 0x78);
 
+		// A native's form argument: a form, or an inventory item by its container (form) and uniqueID.
+		class FormOrInventoryObj
+		{
+		public:
+			// members
+			TESForm*      form{ nullptr };  // 00 - the container's reference when uniqueID isn't 0
+			std::uint16_t uniqueID{ 0 };    // 08
+		};
+		static_assert(sizeof(FormOrInventoryObj) == 0x10);
+
 		class RefrOrInventoryObj
 		{
 		public:
@@ -910,6 +945,85 @@ namespace RE
 			using func_t = decltype(&BindCObject);
 			static REL::Relocation<func_t> func{ REL::VariantID(81787, 2249771, 0x134BA10) };
 			return func(a_scriptObj, a_cobj, a_vm);
+		}
+
+		// Papyrus natives' bodies: (VM, stack ID, self, the Papyrus arguments). An error goes to the stack's log.
+
+		/**
+		 * ObjectReference.AddItem's latent native: queues the adding of a_count of a_item to a_ref (an AddItemFunctor
+		 * on GameVM, which returns to stack a_stackID when done). A bad item or reference logs an error and returns at
+		 * once. True when the call returned or was queued.
+		 */
+		inline bool AddItem(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_ref, FormOrInventoryObj a_item, std::uint32_t a_count, bool a_silent)
+		{
+			using func_t = decltype(&AddItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1212351, 2253375) };  // VR: checked
+			return func(a_vm, a_stackID, a_ref, a_item, a_count, a_silent);
+		}
+
+		/**
+		 * ObjectReference.DropFirstObject's latent native: drops the first item of a_ref's inventory (DropObject's work,
+		 * queued); the dropped reference goes back to stack a_stackID.
+		 */
+		inline bool DropFirstObject(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_ref, bool a_initiallyDisabled)
+		{
+			using func_t = decltype(&DropFirstObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1262754, 2253408) };  // VR: checked
+			return func(a_vm, a_stackID, a_ref, a_initiallyDisabled);
+		}
+
+		/**
+		 * ObjectReference.GetBaseObject's native: a reference's base (its leveled base when it has one), or the base of
+		 * the inventory item a_self names.
+		 */
+		[[nodiscard]] inline TESForm* GetBaseObject(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, const RefrOrInventoryObj* a_self)
+		{
+			using func_t = decltype(&GetBaseObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(123860, 2253428) };  // VR: checked
+			return func(a_vm, a_stackID, a_self);
+		}
+
+		/**
+		 * ObjectReference.GetItemCount's native: GetItemCount(a_ref, a_item, false, a_vm, a_stackID). Its own name, since
+		 * GetItemCount names the worker.
+		 */
+		[[nodiscard]] inline std::int32_t ObjectReferenceGetItemCount(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_ref, TESForm* a_item)
+		{
+			using func_t = decltype(&ObjectReferenceGetItemCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(68900, 2253435) };  // VR: checked
+			return func(a_vm, a_stackID, a_ref, a_item);
+		}
+
+		/**
+		 * Utility.SetINIBool's native: sets the bool setting a_name ("bName:Section") of INISettingCollection, else of
+		 * INIPrefSettingCollection. A missing setting or one of another type logs an error. a_self isn't read.
+		 */
+		inline void SetINIBool(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, void* a_self, const BSFixedString& a_name, bool a_value)
+		{
+			using func_t = decltype(&SetINIBool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(123418, 2254508) };  // VR: checked
+			return func(a_vm, a_stackID, a_self, a_name, a_value);
+		}
+
+		/**
+		 * Utility.SetINIInt's native: SetINIBool for an int setting ("iName:Section").
+		 */
+		inline void SetINIInt(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, void* a_self, const BSFixedString& a_name, std::int32_t a_value)
+		{
+			using func_t = decltype(&SetINIInt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(268747, 2254510) };  // VR: checked
+			return func(a_vm, a_stackID, a_self, a_name, a_value);
+		}
+
+		/**
+		 * Game.GetFormFromFile's native: the form a_formID (its file index replaced) of the loaded file a_fileName, or
+		 * null. VR's has no light-plugin step: the file's compile index takes the ID's top byte. a_self isn't read.
+		 */
+		[[nodiscard]] inline TESForm* GetFormFromFile(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, void* a_self, std::uint32_t a_formID, const BSFixedString& a_fileName)
+		{
+			using func_t = decltype(&GetFormFromFile);
+			static REL::Relocation<func_t> func{ REL::VariantID(696739, 2252434, 0x1445D20) };  // VR: checked
+			return func(a_vm, a_stackID, a_self, a_formID, a_fileName);
 		}
 
 		class __declspec(novtable) BaseHandleReaderWriter :

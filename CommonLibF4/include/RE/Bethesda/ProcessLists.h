@@ -45,6 +45,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Clears what the process lists hold of a_ref as it is destroyed (TESObjectREFR::Predestroy and
+		 * Actor::Predestroy call it on the singleton).
+		 */
+		void ReferDestructorNullOut(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&ProcessLists::ReferDestructorNullOut);
+			static REL::Relocation<func_t> func{ REL::RelocationID(401853, 2234045) };  // VR: checked
+			return func(this, a_ref);
+		}
+
 		// Ends a_actor's combat and the alarm it raised, as Papyrus Actor.StopCombatAlarm does first (with false, before
 		// Actor::StopCombat and SetAngryAtPlayer(false)): the combat manager's combat with it stopped, the player's
 		// teammates' too where it is the player, the guards arresting it dropped and, unless a_keepAlarm, its alarm ended.

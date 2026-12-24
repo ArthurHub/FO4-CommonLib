@@ -17,6 +17,8 @@ namespace RE
 	class BGSEquipSlot;
 	class BGSKeyword;
 	class BGSKeywordForm;
+	class BGSLoadFormBuffer;
+	class BGSSaveFormBuffer;
 	class EnchantmentItem;
 	class TESForm;
 	class TESBoundObject;
@@ -79,6 +81,27 @@ namespace RE
 				using func_t = decltype(&Stack::IsUIEqual);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1213434, 2194056) };  // VR: tested
 				return func(this, a_other);
+			}
+
+			/**
+			 * Writes the stack to a save: its extra data (ExtraDataList::SaveGame), its count (4 bytes) and flags (2 bytes).
+			 */
+			void SaveGame(BGSSaveFormBuffer* a_buffer) const
+			{
+				using func_t = decltype(&Stack::SaveGame);
+				static REL::Relocation<func_t> func{ REL::RelocationID(149217, 2194058) };  // VR: checked
+				return func(this, a_buffer);
+			}
+
+			/**
+			 * The stack's first load step: runs ExtraDataList::InitLoadGame on its extra data. Nothing in the game calls it
+			 * directly (BGSInventoryItem::InitLoadGame has the same step inlined).
+			 */
+			void InitLoadGame(BGSLoadFormBuffer* a_buffer)
+			{
+				using func_t = decltype(&Stack::InitLoadGame);
+				static REL::Relocation<func_t> func{ REL::VariantID(919557, 2194060, 0x1ADC10) };  // VR: checked
+				return func(this, a_buffer);
 			}
 
 			// members
@@ -680,6 +703,49 @@ namespace RE
 			using func_t = decltype(&BGSInventoryItem::ToggleFavorite);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1508612, 2194097) };  // VR: tested
 			return func(this, a_stackID);
+		}
+
+		/**
+		 * Writes the item to a save: its object's form ID, then its stacks (each as Stack::SaveGame writes it).
+		 * BGSInventoryList::SaveGame calls it for each item.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer) const
+		{
+			using func_t = decltype(&BGSInventoryItem::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1234736, 2194081) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Reads what SaveGame wrote: the object by its saved form ID, then the stacks, each made new with its count and
+		 * flags. BGSInventoryList::LoadGame calls it for each item.
+		 */
+		void LoadGame(BGSLoadFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&BGSInventoryItem::LoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(343255, 2194082) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * The item's first load step: runs ExtraDataList::InitLoadGame on each stack's extra data
+		 * (BGSInventoryList::InitLoadGame calls it for each item).
+		 */
+		void InitLoadGame(BGSLoadFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&BGSInventoryItem::InitLoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(222749, 2194083) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * The item's last load step: merges its stacks (a jump to MergeStacks).
+		 */
+		void FinishLoadGame()
+		{
+			using func_t = decltype(&BGSInventoryItem::FinishLoadGame);
+			static REL::Relocation<func_t> func{ REL::VariantID(820395, 2194084, 0x1AEB60) };  // VR: checked
+			return func(this);
 		}
 
 		// members

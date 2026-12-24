@@ -15,8 +15,13 @@
 
 namespace RE
 {
+	class BSStorage;
+
 	namespace BSScript
 	{
+		class ErrorLogger;
+		class IVirtualMachine;
+		class IVMSaveLoadInterface;
 		class ObjectTypeInfo;
 		class Stack;
 		class Variable;
@@ -106,6 +111,125 @@ namespace RE
 				using func_t = decltype(&Object::UnlockForRunning);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1311966, 2314441) };  // VR: tested
 				return func(this, a_stack);
+			}
+
+			/**
+			 * Sets valid when every type in the object's chain is linked valid, takes the first type's initial state as
+			 * currentState, and then builds the variables from the type's initial values (constructed set).
+			 */
+			void Construct()
+			{
+				using func_t = decltype(&Object::Construct);
+				static REL::Relocation<func_t> func{ REL::RelocationID(952854, 2314444) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * How many references to the object at address a_object the variables hold, following objects, structs and
+			 * arrays a_depth levels down; a_visited is the game's scrap set of what was walked (opaque here). 0 for an
+			 * object that isn't constructed, a depth of 0, or another bound object than a_object.
+			 */
+			[[nodiscard]] std::uint32_t CountRefsToRef(std::uint64_t a_object, void* a_visited, std::uint32_t a_depth)
+			{
+				using func_t = decltype(&Object::CountRefsToRef);
+				static REL::Relocation<func_t> func{ REL::RelocationID(47616, 2314447) };  // VR: checked
+				return func(this, a_object, a_visited, a_depth);
+			}
+
+			/**
+			 * Cleans up every variable of a constructed object (Variable::Cleanup) and clears constructed and initialized.
+			 */
+			void DestructVariables()
+			{
+				using func_t = decltype(&Object::DestructVariables);
+				static REL::Relocation<func_t> func{ REL::VariantID(579919, 2314446, 0x26BBD10) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Logs, through a_log, each variable that holds the object of handle a_handle (directly or inside an array or
+			 * struct), with a_prefix.
+			 */
+			void DumpVarsPointingAtObjToLog(const char* a_prefix, std::uint64_t a_handle, ErrorLogger& a_log)
+			{
+				using func_t = decltype(&Object::DumpVarsPointingAtObjToLog);
+				static REL::Relocation<func_t> func{ REL::RelocationID(552545, 2314450) };  // VR: checked
+				return func(this, a_prefix, a_handle, a_log);
+			}
+
+			/**
+			 * Sets the reset lock, bit 0 of lockStructure, atomically.
+			 */
+			void LockForReset()
+			{
+				using func_t = decltype(&Object::LockForReset);
+				static REL::Relocation<func_t> func{ REL::VariantID(1485195, 2314442, 0x26BBAF0) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * The save's first pass over the object: adds its state's name to the save's string table, its type to the
+			 * type table (WritableTypeTable::AddToTypeTable), and pre-saves each variable of a constructed object.
+			 */
+			void PreSave(IVMSaveLoadInterface& a_saveLoad)
+			{
+				using func_t = decltype(&Object::PreSave);
+				static REL::Relocation<func_t> func{ REL::RelocationID(216040, 2314432) };  // VR: checked
+				return func(this, a_saveLoad);
+			}
+
+			/**
+			 * Rebuilds the variables from the type (DestructVariables, then Construct) and sets remainingPropsToInit to
+			 * a_remainingProps.
+			 */
+			void Reset(std::uint32_t a_remainingProps)
+			{
+				using func_t = decltype(&Object::Reset);
+				static REL::Relocation<func_t> func{ REL::RelocationID(234434, 2314445) };  // VR: checked
+				return func(this, a_remainingProps);
+			}
+
+			/**
+			 * Writes the object into a_storage: a flags byte (constructed, initialized, valid, locks), its state and
+			 * variables. False when a write fails.
+			 */
+			bool SaveObject(BSStorage& a_storage, IVMSaveLoadInterface& a_saveLoad, IVirtualMachine& a_vm)
+			{
+				using func_t = decltype(&Object::SaveObject);
+				static REL::Relocation<func_t> func{ REL::RelocationID(999940, 2314433) };  // VR: checked
+				return func(this, a_storage, a_saveLoad, a_vm);
+			}
+
+			/**
+			 * Clears the reset lock, bit 0 of lockStructure, atomically.
+			 */
+			void UnlockForReset()
+			{
+				using func_t = decltype(&Object::UnlockForReset);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1219094, 2314443) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Reads an object SaveObject wrote from a_storage into a_object (null reads past it). False when a read fails.
+			 * The last two arguments' meaning isn't known.
+			 */
+			static bool LoadObject(Object* a_object, BSStorage& a_storage, IVMSaveLoadInterface& a_saveLoad, IVirtualMachine& a_vm, bool& a_unk5, std::uint32_t& a_unk6)
+			{
+				using func_t = decltype(&Object::LoadObject);
+				static REL::Relocation<func_t> func{ REL::RelocationID(745082, 2314435) };  // VR: checked
+				return func(a_object, a_storage, a_saveLoad, a_vm, a_unk5, a_unk6);
+			}
+
+			/**
+			 * Writes an empty object into a_storage: a zero flags byte, the empty string and a zero count. False when a
+			 * write fails.
+			 */
+			static bool SaveEmptyObject(BSStorage& a_storage, IVMSaveLoadInterface& a_saveLoad)
+			{
+				using func_t = decltype(&Object::SaveEmptyObject);
+				static REL::Relocation<func_t> func{ REL::RelocationID(240371, 2314434) };  // VR: checked
+				return func(a_storage, a_saveLoad);
 			}
 
 			Variable*                     GetProperty(const BSFixedString& a_name);

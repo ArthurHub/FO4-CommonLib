@@ -1583,6 +1583,17 @@ namespace RE
 			return func(this, a_info);
 		}
 
+		/**
+		 * Writes the storage to a save under avLock: the base values (a count, then each value's form ID and float),
+		 * then the modifiers (a count, then each form ID and its three floats). Counts are variable-size values.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ActorValueStorage::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(375837, 2231499) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
 		// members
 		BSTArray<BSTTuple<std::uint32_t, float>>     baseValues;  // 00
 		BSTArray<BSTTuple<std::uint32_t, Modifiers>> modifiers;   // 18

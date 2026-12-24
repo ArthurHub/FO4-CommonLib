@@ -427,6 +427,48 @@ namespace RE
 			return func(this, a_fileName, a_deviceID, a_skipSaveDataCheck);
 		}
 
+		/**
+		 * Builds the save list for a_playerID (BuildSaveGameList), so saveGameCount and the save numbers are counted,
+		 * then frees the list again. No caller in the game.
+		 */
+		void CalculateSaveGameNumbers(std::uint64_t a_playerID)
+		{
+			using func_t = decltype(&BGSSaveLoadManager::CalculateSaveGameNumbers);
+			static REL::Relocation<func_t> func{ REL::VariantID(117073, 2718126, 0xD38950) };  // VR: checked
+			return func(this, a_playerID);
+		}
+
+		/**
+		 * Always true on PC (`mov al, 1`); its one caller passes -1.
+		 */
+		[[nodiscard]] bool CanSave(std::int32_t a_unk) const
+		{
+			using func_t = decltype(&BGSSaveLoadManager::CanSave);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1505554, 2228046) };  // VR: checked
+			return func(this, a_unk);
+		}
+
+		/**
+		 * Moves the saves of an XBoxSaves folder in the saves folder into the saves folder (a copy, then the old file is
+		 * deleted). BuildSaveGameList runs it before it lists the saves; calling it touches the user's save files.
+		 */
+		void ConvertSaveGames()
+		{
+			using func_t = decltype(&BGSSaveLoadManager::ConvertSaveGames);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1318566, 2228049) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether more than fAutosaveEveryXMins:SaveGame minutes (times 60000) of the tick count passed since lastSaveTime.
+		 */
+		[[nodiscard]] bool IsAutosaveTimerUp() const
+		{
+			using func_t = decltype(&BGSSaveLoadManager::IsAutosaveTimerUp);
+			static REL::Relocation<func_t> func{ REL::VariantID(707655, 2228048, 0xD37D00) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<BGSSaveLoadFileEntry*>          saveGameList;                  // 008
 		bool                                     isSaveListBuilt;               // 020

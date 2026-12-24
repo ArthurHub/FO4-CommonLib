@@ -5,6 +5,7 @@
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTSmallIndexScatterTable.h"
 #include "RE/Bethesda/FormComponents.h"
@@ -14,6 +15,7 @@
 
 namespace RE
 {
+	class Actor;
 	class BGSBaseAlias;
 	class BGSKeyword;
 	class BGSRefAlias;
@@ -25,6 +27,8 @@ namespace RE
 	class QueuedPromoteQuestTask;
 	class TESFile;
 	class TESQuest;
+
+	struct TESQuestStageItemDoneEvent;
 
 	class __declspec(novtable) BGSStoryManagerTreeVisitor
 	{
@@ -499,7 +503,7 @@ namespace RE
 
 		/**
 		 * The quest's topics of a dialogue type: for the first two types the branch's array in branchedDialogues
-		 * (null when the branch has none there), for the others topics[type - 2].
+		 * (null when the branch isn't there or has no array yet, as AddBranch leaves it), for the others topics[type - 2].
 		 */
 		[[nodiscard]] BSTArray<TESTopic*>* GetTopicArray(DIALOGUE_TYPE a_type, BGSDialogueBranch* a_branch)
 		{
@@ -696,6 +700,183 @@ namespace RE
 			return func(this, a_instanceID);
 		}
 
+		/**
+		 * The engine's scratch actor for alias condition tests: an Actor (Actor's constructor, not Character's, despite the
+		 * name) it allocates and initializes on the first call, kept in a static and returned as it is after.
+		 */
+		[[nodiscard]] static Actor* GetAliasTestCharacter()
+		{
+			using func_t = decltype(&TESQuest::GetAliasTestCharacter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(394988, 2207814) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The handle of GetAliasTestCharacter's actor, kept in a static; makes the actor first while the handle is the
+		 * invalid one.
+		 */
+		[[nodiscard]] static ObjectRefHandle GetAliasTestCharacterHandle()
+		{
+			using func_t = decltype(&TESQuest::GetAliasTestCharacterHandle);
+			static REL::Relocation<func_t> func{ REL::VariantID(899614, 2207816, 0x5C7E70) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The engine's scratch reference for location alias tests (a plain TESObjectREFR, despite the name), made on the
+		 * first call like GetAliasTestCharacter's and kept in a static.
+		 */
+		[[nodiscard]] static NiPointer<TESObjectREFR> GetGoodLocationsTestCharacter()
+		{
+			using func_t = decltype(&TESQuest::GetGoodLocationsTestCharacter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(913337, 2207815) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Resets the two static blocks of state the conditional alias fills share (their arrays freed). The engine runs it
+		 * from TESDataHandler::ClearData and, on 1.10.163 and VR, from TESQuest::ClearPartialQuestData as a save loads;
+		 * 1.10.984 and later inline it there, so a load doesn't call it.
+		 */
+		static void ClearConditionalAliasStateData()
+		{
+			using func_t = decltype(&TESQuest::ClearConditionalAliasStateData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(713533, 2207818) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Puts a_branch in branchedDialogues[a_type] with no topic array yet (a null value; AddTopic makes the array), unless
+		 * the map has it already, and sets QuestFlag::kHasDialogueData; nothing for a null a_branch. a_type indexes the two
+		 * maps: kPlayerDialogue or kCommandDialogue.
+		 */
+		void AddBranch(DIALOGUE_TYPE a_type, BGSDialogueBranch* a_branch)
+		{
+			using func_t = decltype(&TESQuest::AddBranch);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1374912, 2207837) };  // VR: checked
+			return func(this, a_type, a_branch);
+		}
+
+		/**
+		 * Adds a_topic to the topic array of its type (GetTopicArray; for a branched type the array is made in
+		 * branchedDialogues on first use) and makes the quest its ownerQuest; nothing for a null topic.
+		 */
+		void AddTopic(TESTopic* a_topic)
+		{
+			using func_t = decltype(&TESQuest::AddTopic);
+			static REL::Relocation<func_t> func{ REL::RelocationID(712145, 2207835) };  // VR: checked
+			return func(this, a_topic);
+		}
+
+		/**
+		 * Takes a_topic out of the topic array of its type; a branched type's array that is left empty leaves
+		 * branchedDialogues. The topic's ownerQuest stays as it is.
+		 */
+		void RemoveTopic(TESTopic* a_topic)
+		{
+			using func_t = decltype(&TESQuest::RemoveTopic);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1216420, 2207836) };  // VR: checked
+			return func(this, a_topic);
+		}
+
+		/**
+		 * Inserts a_objective into objectives in index order (a binary search on BGSQuestObjective::index; an equal index
+		 * goes before) and makes the quest its ownerQuest.
+		 */
+		void AddObjectiveSorted(BGSQuestObjective* a_objective)
+		{
+			using func_t = decltype(&TESQuest::AddObjectiveSorted);
+			static REL::Relocation<func_t> func{ REL::VariantID(80409, 2207850, 0x5CB320) };  // VR: checked
+			return func(this, a_objective);
+		}
+
+		/**
+		 * Builds stageTable, objectiveTable and aliasesTable from stages, objectives and aliases (the lookups GetObjective,
+		 * IsStageDone and GetAlias read), then sizes aliasedHandles to the aliases.
+		 */
+		void InitSearchTables()
+		{
+			using func_t = decltype(&TESQuest::InitSearchTables);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1316993, 2207849) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Destroys and frees every objective (engine heap), empties objectives and resets objectiveTable.
+		 */
+		void ClearObjectiveList()
+		{
+			using func_t = decltype(&TESQuest::ClearObjectiveList);
+			static REL::Relocation<func_t> func{ REL::VariantID(201288, 2207846, 0x5CB070) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Destroys and frees every stage (engine heap), empties stages and resets stageTable.
+		 */
+		void ClearStageList()
+		{
+			using func_t = decltype(&TESQuest::ClearStageList);
+			static REL::Relocation<func_t> func{ REL::VariantID(733491, 2207845, 0x5CB010) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Deletes every alias (slot 05 first unless the form is kInitialized, then the deleting destructor), empties
+		 * aliases and resets aliasesTable. The engine runs it from TESQuest::ClearData.
+		 */
+		void ClearAliasArray()
+		{
+			using func_t = decltype(&TESQuest::ClearAliasArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1251549, 2207847) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Appends a new BGSQuestInstanceText for currentInstanceID + 1 to instanceData (BGSQuestInstanceText::
+		 * CreateInstanceData), makes that the current instance and marks the quest changed (AddChange 0x8000000). Does
+		 * nothing when CreateInstanceData gives null: a quest with no kStoreName alias, no textGlobal and no journal entry.
+		 */
+		void CollectInstanceData()
+		{
+			using func_t = decltype(&TESQuest::CollectInstanceData);
+			static REL::Relocation<func_t> func{ REL::VariantID(533002, 2207848, 0x5CB210) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Fixes up the quest's alias references once its promote task (promoteTask) is done: nothing without one. The
+		 * engine reaches it from the task's completion.
+		 */
+		void FinishedLoadingQuestReferences()
+		{
+			using func_t = decltype(&TESQuest::FinishedLoadingQuestReferences);
+			static REL::Relocation<func_t> func{ REL::VariantID(811172, 2207833, 0x5C9420) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Reads the quest's child records (dialogue) from a_file into a_forms, for LoadAllChildDataForAllQuests and
+		 * LoadAllChildData; nothing when the quest has no record in a_file.
+		 */
+		void LoadAllChildDataFromFile(TESFile* a_file, BSScrapArray<TESForm*>& a_forms)
+		{
+			using func_t = decltype(&TESQuest::LoadAllChildDataFromFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(520558, 2207831) };  // VR: checked
+			return func(this, a_file, a_forms);
+		}
+
+		/**
+		 * The alias fill's search for a_alias (FillAliases runs it under a_timer's budget): the reference it found, or the
+		 * invalid handle. With a_refs it collects every match there (a collection alias); a_timedOut says the budget ran out.
+		 */
+		[[nodiscard]] ObjectRefHandle FindRefsForAlias(BGSRefAlias* a_alias, BSTSmallArray<ObjectRefHandle>* a_refs, BGSStoryEvent* a_event, PeriodicUpdateTimer* a_timer, bool& a_timedOut)
+		{
+			using func_t = decltype(&TESQuest::FindRefsForAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(771548, 2207851) };  // VR: checked
+			return func(this, a_alias, a_refs, a_event, a_timer, a_timedOut);
+		}
+
 		// members
 		BSTArray<BGSQuestInstanceText*>                                               instanceData;            // 038
 		std::uint32_t                                                                 currentInstanceID;       // 050
@@ -830,6 +1011,17 @@ namespace RE
 			using func_t = decltype(&BGSStoryTeller::GetIsQuestStarted);
 			static REL::Relocation<func_t> func{ REL::RelocationID(174864, 2207986) };  // VR: tested
 			return func(this, a_quest);
+		}
+
+		/**
+		 * The story teller's TESQuestStageItemDoneEvent sink (slot 01 of its vtable at 000): hands the event's quest form
+		 * ID, stage and unk06 to the story teller's handler. Always continues.
+		 */
+		BSEventNotifyControl ProcessEvent(const TESQuestStageItemDoneEvent& a_event, BSTEventSource<TESQuestStageItemDoneEvent>* a_source)
+		{
+			using func_t = decltype(&BGSStoryTeller::ProcessEvent);
+			static REL::Relocation<func_t> func{ REL::VariantID(651290, 2214203, 0x7E94F0) };  // VR: checked
+			return func(this, a_event, a_source);
 		}
 
 		// members

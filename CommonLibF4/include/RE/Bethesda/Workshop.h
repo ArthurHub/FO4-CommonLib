@@ -133,6 +133,16 @@ namespace RE
 			static constexpr auto TYPE{ EXTRA_DATA_TYPE::kWorkshop };
 
 			/**
+			 * Writes the workshop's data into a save (ExtraDataList::SaveGame calls it, after the extra's type byte).
+			 */
+			void SaveGame(BGSSaveFormBuffer* a_buffer)
+			{
+				using func_t = decltype(&ExtraData::SaveGame);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1460918, 2195010) };  // VR: checked
+				return func(this, a_buffer);
+			}
+
+			/**
 			 * Connects a_item1 and a_item2 in the workshop's power grids, through a_wire when it isn't null (a wire's
 			 * two ends), else directly (a snapped connection). f4sevr's LinkPower_Internal.
 			 */

@@ -44,6 +44,13 @@ namespace RE
 	class TESWaterForm;
 
 	class OcclusionPlaneLinkedRefData;
+	class BGSLoadFormBuffer;
+	class BGSSaveFormBuffer;
+	class BGSSaveGameBuffer;
+	class ExtraMissingRefIDs;
+	class NiNode;
+	class TESFile;
+	class TESObjectLAND;
 
 	namespace TESObjectREFRDef
 	{
@@ -424,6 +431,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ExtraLinkedRef };
 		static constexpr auto VTABLE{ VTABLE::ExtraLinkedRef };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLinkedRef };
+
+		/**
+		 * Writes the links into a save: their count, then each link's keyword and target (its form ID when the link keeps
+		 * one, as LinkedRef says), each as a save form ID.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraLinkedRef::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1126706, 2191124) };  // VR: checked
+			return func(this, a_buffer);
+		}
 
 		/**
 		 * One link. The engine keeps the target's form ID in refID (the upper 4 bytes zero) while the extra's transientRefs
@@ -989,6 +1007,17 @@ namespace RE
 	struct BGSRefAliasInstanceData
 	{
 	public:
+		/**
+		 * Reads an entry of ExtraAliasInstanceArray from a save: its quest, alias and packages (the extra's LoadGame calls it
+		 * for each entry).
+		 */
+		void LoadGame(BGSLoadFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&BGSRefAliasInstanceData::LoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1414277, 2191283) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
 		// members
 		TESQuest*              quest;              // 00
 		BGSRefAlias*           alias;              // 08
@@ -1003,6 +1032,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ExtraAliasInstanceArray };
 		static constexpr auto VTABLE{ VTABLE::ExtraAliasInstanceArray };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAliasInstanceArray };
+
+		/**
+		 * Writes the alias entries into a save (ExtraDataList::SaveGame calls it, after the extra's type byte).
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraAliasInstanceArray::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1301296, 2191298) };  // VR: checked
+			return func(this, a_buffer);
+		}
 
 		/**
 		 * Calls a_functor for each entry's alias, under aliasArray's lock, while it returns 1.
@@ -1027,6 +1066,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ExtraKeywords };
 		static constexpr auto VTABLE{ VTABLE::ExtraKeywords };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kKeywords };
+
+		/**
+		 * Writes the keyword overrides into a save (ExtraDataList::SaveGame calls it, after the extra's type byte).
+		 */
+		void SaveGame(BGSSaveGameBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraKeywords::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1265117, 2191404) };  // VR: checked
+			return func(this, a_buffer);
+		}
 
 		// A keyword the reference has or lacks whatever its base says. ExtraDataList::AddKeywordOverride adds one.
 		struct KeywordOverride
@@ -1133,6 +1182,62 @@ namespace RE
 	struct RagDollData
 	{
 	public:
+		/**
+		 * Whether a_other DIFFERS from this pose: boneCount, bip01Rot or the bones' bytes; true for a null a_other, false
+		 * only when the two are equal.
+		 */
+		[[nodiscard]] bool Compare(RagDollData* a_other)
+		{
+			using func_t = decltype(&RagDollData::Compare);
+			static REL::Relocation<func_t> func{ REL::RelocationID(491783, 2194769) };  // VR: checked
+			return func(this, a_other);
+		}
+
+		/**
+		 * Makes this pose a copy of a_other: frees boneArray (the game's heap), copies boneCount and bip01Rot, and copies
+		 * the bones into a new array of the game's heap. A null a_other does nothing.
+		 */
+		void Copy(RagDollData* a_other)
+		{
+			using func_t = decltype(&RagDollData::Copy);
+			static REL::Relocation<func_t> func{ REL::VariantID(678862, 2194768, 0x1F0D60) };  // VR: checked
+			return func(this, a_other);
+		}
+
+		/**
+		 * Rebuilds the pose for a_ref's 3D: frees boneArray, counts the ragdoll bones, makes a new array of the game's heap
+		 * for them and records them (UpdateRagDollDataFromNode with a_assignIDs); boneCount 0 without 3D.
+		 */
+		void CreateRagDollBoneArray(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&RagDollData::CreateRagDollBoneArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1379903, 2194773) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Fills the pose from a_ref's 3D: an actor's bip01Rot, then the bones (CreateRagDollBoneArray first when there
+		 * are none, again when they don't match); false without 3D. ExtraDataList::SetRagDollData calls it.
+		 */
+		bool UpdateDataFromReference(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&RagDollData::UpdateDataFromReference);
+			static REL::Relocation<func_t> func{ REL::VariantID(398572, 2194770, 0x1F0EB0) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Walks a_node's tree and records each node with a collision object as bone a_index (which moves on): its local
+		 * translate and rotation (Euler angles), and with a_assignIDs its bone ID; without it a bone whose recorded ID
+		 * differs gives false. Stops at boneCount.
+		 */
+		bool UpdateRagDollDataFromNode(NiNode* a_node, std::uint32_t& a_index, bool a_assignIDs)
+		{
+			using func_t = decltype(&RagDollData::UpdateRagDollDataFromNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(50018, 2194774) };  // VR: checked
+			return func(this, a_node, a_index, a_assignIDs);
+		}
+
 		// members
 		std::uint8_t boneCount;  // 00
 		RagDollBone* boneArray;  // 08
@@ -1194,6 +1299,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraTextDisplayData };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kTextDisplayData };
 
+		/**
+		 * Writes the display name's data into a save (ExtraDataList::SaveGame calls it, after the extra's type byte).
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraTextDisplayData::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520345, 2191326) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
 		enum class DisplayDataType
 		{
 			kUninitialized = -1,
@@ -1241,6 +1356,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraPowerArmor };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPowerArmor };
 
+		/**
+		 * Writes frame's reference (a save form ID, null for an empty handle) and state's byte into a save.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraPowerArmor::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(771456, 2191411) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
 		// members
 		ObjectRefHandle frame;  // 18 - the power armor frame the actor wears, its reference disabled meanwhile
 		std::int32_t    unk1C;  // 1C - -1 as constructed
@@ -1258,6 +1383,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ExtraPowerLinks };
 		static constexpr auto VTABLE{ VTABLE::ExtraPowerLinks };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPowerLinks };
+
+		/**
+		 * Writes powerLinks into a save: the count (a variable-size value), then each element's form ID (a save form ID)
+		 * and its 4-byte linkType.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraPowerLinks::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(366971, 2191132) };  // VR: checked
+			return func(this, a_buffer);
+		}
 
 		struct Element
 		{
@@ -1280,6 +1416,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ExtraBendableSplineParams };
 		static constexpr auto VTABLE{ VTABLE::ExtraBendableSplineParams };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kBendableSplineParams };
+
+		/**
+		 * Writes params into a save as they are in memory: 0x18 bytes (BGSSaveGameBuffer::SaveDataEndian).
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraBendableSplineParams::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1388613, 2191395) };  // VR: checked
+			return func(this, a_buffer);
+		}
 
 		struct ParamData_Untilv13
 		{
@@ -1377,6 +1523,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraRadioReceiver };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRadioReceiver };
 
+		/**
+		 * Writes the receiver's data into a save: the two floats at +0x20 and +0x24, the byte at +0x28, then the form ID of
+		 * the form at +0x18 (0 without one) as a save form ID.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraRadioReceiver::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(449959, 2191426) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
 		// members
 		TESObjectACTIDefs::RadioReceiverData data;  // 18
 	};
@@ -1389,6 +1546,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ExtraRadioRepeater };
 		static constexpr auto VTABLE{ VTABLE::ExtraRadioRepeater };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRadioRepeater };
+
+		/**
+		 * Writes transmitterToRepeat's reference (a save form ID), innerRadius, outerRadius and unlimitedRange into a save.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraRadioRepeater::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(515965, 2191429) };  // VR: checked
+			return func(this, a_buffer);
+		}
 
 		// members
 		ObjectRefHandle transmitterToRepeat;  // 18
@@ -3996,6 +4163,155 @@ namespace RE
 			using func_t = decltype(&ExtraDataList::ShouldPopOutWhenDisabledByParent);
 			static REL::Relocation<func_t> func{ REL::RelocationID(549709, 2190267) };  // VR: checked
 			return func(this);
+		}
+
+		/**
+		 * Adds a_cell to ExtraLargeRefOwnerCells (adding the extra) under the large references' global lock; null does
+		 * nothing. BGSLargeRefData::PromoteLargeRefsForCell calls it.
+		 */
+		void AddLargeRefOwnerCell(TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&ExtraDataList::AddLargeRefOwnerCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(792634, 2190172) };  // VR: checked
+			return func(this, a_cell);
+		}
+
+		/**
+		 * Counts down ExtraTransitionCellCount (not below 0) and removes the extra when it reaches 0; gives the count after,
+		 * 0 without the extra. TESObjectDOOR::ReleaseTransitionCell calls it.
+		 */
+		std::uint32_t DecTransCellCount()
+		{
+			using func_t = decltype(&ExtraDataList::DecTransCellCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(775868, 2190182) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraDistantData's normal, (0, 0, 0.97) without the extra.
+		 */
+		[[nodiscard]] NiPoint3 GetDistantDataNormal()
+		{
+			using func_t = decltype(&ExtraDataList::GetDistantDataNormal);
+			static REL::Relocation<func_t> func{ REL::VariantID(231603, 2190260, 0x8CAB0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraMissingRefIDs, added (empty) when the list has none.
+		 */
+		ExtraMissingRefIDs* GetOrCreateMissingIDExtra()
+		{
+			using func_t = decltype(&ExtraDataList::GetOrCreateMissingIDExtra);
+			static REL::Relocation<func_t> func{ REL::RelocationID(685958, 2190300) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraTransitionCellCount's count (the transition cells held through this door), 0 without the extra.
+		 */
+		[[nodiscard]] std::uint32_t GetTransCellCount()
+		{
+			using func_t = decltype(&ExtraDataList::GetTransCellCount);
+			static REL::Relocation<func_t> func{ REL::VariantID(855089, 2190183, 0x8AD40) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Counts up ExtraTransitionCellCount, adding the extra at 0; gives the count before. TESObjectDOOR::RequestTransitionCell
+		 * calls it.
+		 */
+		std::uint32_t IncTransCellCount()
+		{
+			using func_t = decltype(&ExtraDataList::IncTransCellCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(84685, 2190181) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Reads a saved reference's extra data from a save (TESObjectREFR::InitLoadGame and BGSInventoryItem::InitLoadGame
+		 * call it): the counterpart of SaveGame.
+		 */
+		void InitLoadGame(BGSLoadFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraDataList::InitLoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1556712, 2190665) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Reads the extra data of a_form's record from a_file's open record into the list: TESObjectREFR::Load calls it on
+		 * the reference's list, the cell's record loader on the cell's.
+		 */
+		void Load(TESFile* a_file, TESForm* a_form)
+		{
+			using func_t = decltype(&ExtraDataList::Load);
+			static REL::Relocation<func_t> func{ REL::VariantID(39694, 2190101, 0x83500) };  // VR: checked
+			return func(this, a_file, a_form);
+		}
+
+		/**
+		 * Takes a_cell off ExtraLargeRefOwnerCells, and the extra when its list is left empty; null does nothing.
+		 * BGSLargeRefData::DemoteLargeRefsForCell calls it.
+		 */
+		void RemoveLargeRefOwnerCell(TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&ExtraDataList::RemoveLargeRefOwnerCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(778868, 2190173) };  // VR: checked
+			return func(this, a_cell);
+		}
+
+		/**
+		 * Restores the physics state ExtraSavedHavokData keeps onto a_ref as its 3D loads (TESObjectREFR::UpdateReference3D,
+		 * Actor::ResetHavokPhysics call it); the callers ignore the result.
+		 */
+		bool RestoreSavedHavokData(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&ExtraDataList::RestoreSavedHavokData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(219894, 2190495) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Writes the list's extra data into a save: a count, then each extra's type and its data (the extras' own SaveGame
+		 * for most). TESObjectREFR::SaveGame and BGSInventoryItem's SaveGame call it.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraDataList::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(605470, 2190663) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Sets ExtraDistantData's normal, adding the extra.
+		 */
+		void SetDistantDataNormal(NiPoint3& a_normal)
+		{
+			using func_t = decltype(&ExtraDataList::SetDistantDataNormal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1130094, 2190154) };  // VR: checked
+			return func(this, a_normal);
+		}
+
+		/**
+		 * Adds ExtraOcclusionPlaneRefData with an empty (zeroed) data when the list has none and a_ref isn't empty. On every
+		 * runtime it stores neither a_ref nor a_index: GetLinkedPlaneRef keeps giving empty handles.
+		 */
+		void SetLinkedPlaneRef(const ObjectRefHandle& a_ref, std::int32_t a_index)
+		{
+			using func_t = decltype(&ExtraDataList::SetLinkedPlaneRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(809807, 2190377, 0x91CD0) };  // VR: checked
+			return func(this, a_ref, a_index);
+		}
+
+		/**
+		 * Updates ExtraDistantData from a_land at a_point, adding the extra; a null a_land removes the extra.
+		 */
+		void UpdateDistantData(TESObjectLAND* a_land, NiPoint3& a_point)
+		{
+			using func_t = decltype(&ExtraDataList::UpdateDistantData);
+			static REL::Relocation<func_t> func{ REL::VariantID(943684, 2190155, 0x897A0) };  // VR: checked
+			return func(this, a_land, a_point);
 		}
 
 		// members

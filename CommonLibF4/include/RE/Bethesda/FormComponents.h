@@ -83,11 +83,13 @@ namespace RE
 	class BGSInstanceNamingRules;
 	class BGSKeyword;
 	class BGSListForm;
+	class BGSLoadFormBuffer;
 	class BGSLocationRefType;
 	class BGSMaterialSwap;
 	class BGSMaterialType;
 	class BGSMessage;
 	class BGSPerk;
+	class BGSSaveFormBuffer;
 	class BGSSoundDescriptorForm;
 	class BGSTerminal;
 	class BGSTransform;
@@ -1780,6 +1782,17 @@ namespace RE
 			return *sparseFullNameMap;
 		}
 
+		/**
+		 * Empties the sparse full name map (GetSparseFullNameMap); TESDataHandler::ClearData calls it. 1.10.984 and
+		 * later only: 1.10.163 and VR have no such step. In game it takes every sparse name away.
+		 */
+		static void ClearSparseFullNames()
+		{
+			using func_t = decltype(&TESFullName::ClearSparseFullNames);
+			static REL::Relocation<func_t> func{ REL::RelocationID(0, 2193218) };  // VR: broken (VR has none)
+			return func();
+		}
+
 		static void SetFullName(TESForm& a_form, std::string_view a_fullName);
 
 		/**
@@ -2261,6 +2274,18 @@ namespace RE
 			return func(this, a_package);
 		}
 
+		/**
+		 * Whether a_package may go in a package list: not null, its type isn't 0x13, its interrupt override type isn't 4
+		 * and it has no ownerQuest. When it may not, says why in a_error (the package's editor ID and form ID, then
+		 * a_form's GetFormDetailedString when a_form isn't null); a_error is left as it is otherwise.
+		 */
+		[[nodiscard]] static bool GetIsValidPackage(TESPackage* a_package, BSStringT<char>& a_error, TESForm* a_form)
+		{
+			using func_t = decltype(&PackageList::GetIsValidPackage);
+			static REL::Relocation<func_t> func{ REL::VariantID(351896, 2211906, 0x713F20) };  // VR: checked
+			return func(a_package, a_error, a_form);
+		}
+
 		struct IPackageVisitor;
 		// members
 		BSSimpleList<TESPackage*> listPackages;
@@ -2292,6 +2317,28 @@ namespace RE
 			using func_t = decltype(&TESAIForm::GetAggroRadius);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1325792, 2192959) };  // VR: tested
 			return func(this, a_index);
+		}
+
+		/**
+		 * Writes aiData to a save as 0x18 bytes (its bit fields one byte each, the three aggro radii as dwords) when
+		 * the form buffer's change flags have the AI data bit (8). TESActorBase::SaveGame calls it.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer) const
+		{
+			using func_t = decltype(&TESAIForm::SaveGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(261971, 2192961) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Reads what SaveGame wrote into aiData (SetAIData, which marks the actor base changed) when the load buffer's
+		 * change flags have the AI data bit (8). TESActorBase::LoadGame calls it.
+		 */
+		void LoadGame(BGSLoadFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&TESAIForm::LoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(780477, 2192962) };  // VR: checked
+			return func(this, a_buffer);
 		}
 
 		/**

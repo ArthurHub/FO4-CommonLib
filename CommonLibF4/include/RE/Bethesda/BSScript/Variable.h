@@ -17,6 +17,7 @@ namespace RE
 	namespace BSScript
 	{
 		class Array;
+		class IVMSaveLoadInterface;
 		class Object;
 		class Struct;
 		class TypeInfo;
@@ -207,6 +208,17 @@ namespace RE
 				using func_t = decltype(&Variable::ClearRefVariables);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1543179, 2314484) };  // VR: tested
 				return func(this);
+			}
+
+			/**
+			 * The save's first pass over the value: pre-saves the object, struct or array it holds, or adds a string to
+			 * the save's string table.
+			 */
+			void PreSave(IVMSaveLoadInterface& a_saveLoad)
+			{
+				using func_t = decltype(&Variable::PreSave);
+				static REL::Relocation<func_t> func{ REL::RelocationID(287744, 2314479) };  // VR: checked
+				return func(this, a_saveLoad);
 			}
 
 		private:

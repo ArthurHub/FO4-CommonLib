@@ -392,6 +392,17 @@ namespace RE
 			return func(a_processScripts);
 		}
 
+		/**
+		 * Drops a_ref from the delayed script actions' lists, under their lock; null does nothing.
+		 * TESObjectREFR::Predestroy calls it as the reference is destroyed.
+		 */
+		static void RemoveDelayedScriptActionReference(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&Script::RemoveDelayedScriptActionReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(314166, 2204307) };  // VR: checked
+			return func(a_ref);
+		}
+
 		void SetText(std::string_view a_text)
 		{
 			if (text) {

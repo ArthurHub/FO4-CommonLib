@@ -147,6 +147,17 @@ namespace RE
 			return func(this, a_data, a_size, a_offset, a_unk4);
 		}
 
+		/**
+		 * Moves the bytes from a_offset to the write position a_shift bytes up (the buffer grows to fit) and the write
+		 * position with them; in simulated mode only the position moves. SaveVariableSizedValue(value, offset) uses it.
+		 */
+		void ShiftBuffer(std::uint32_t a_offset, std::int32_t a_shift)
+		{
+			using func_t = decltype(&BGSSaveGameBuffer::ShiftBuffer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(991251, 2228324) };  // VR: checked
+			return func(this, a_offset, a_shift);
+		}
+
 		// members
 		void*         buffer;          // 08
 		std::uint32_t size;            // 10

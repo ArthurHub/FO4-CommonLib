@@ -536,6 +536,7 @@ namespace RE
 	class BGSPerkEntry;
 	class BGSPreviewTransform;
 	class BGSSaveFormBuffer;
+	class BGSSaveGameBuffer;
 	class BGSSceneAction;
 	class BGSSceneActionStartScene;
 	class BGSSoundDescriptor;
@@ -1418,6 +1419,91 @@ namespace RE
 			using func_t = decltype(&TESForm::GetHiResFirstPerson);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1135193, 2193115) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Runs InitializeDataComponent on each component the form's type has (a jump table by formType).
+		 * TESDataHandler::ConstructObject calls it on a form it makes.
+		 */
+		void InitializeDataAllComponents()
+		{
+			using func_t = decltype(&TESForm::InitializeDataAllComponents);
+			static REL::Relocation<func_t> func{ REL::RelocationID(933335, 2193071) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Runs ClearDataComponent on each component the form's type has, then drops its sparse full name. On a live form
+		 * it empties the form.
+		 */
+		void ClearDataAllComponents()
+		{
+			using func_t = decltype(&TESForm::ClearDataAllComponents);
+			static REL::Relocation<func_t> func{ REL::RelocationID(41964, 2193074) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Reads the open chunk of a_file (a record's DATA) and copies its first a_size bytes to a_data; what follows
+		 * fills the form's value, health, weight and attack damage components where it has them.
+		 */
+		void LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
+		{
+			using func_t = decltype(&TESForm::LoadData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1344469, 2193076) };  // VR: checked
+			return func(this, a_file, a_data, a_size);
+		}
+
+		/**
+		 * The bytes LoadData reads past its a_size: 4 for each of the value, health and weight components the form has
+		 * (found by RTTI), 2 more with an attack damage component.
+		 */
+		[[nodiscard]] std::uint32_t GetDataSizeAdded() const
+		{
+			using func_t = decltype(&TESForm::GetDataSizeAdded);
+			static REL::Relocation<func_t> func{ REL::VariantID(799100, 2193077, 0x159150) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Writes the set of unloaded form IDs (ReserveUnloadedFormID) to a save: its count (a variable-size value),
+		 * then the IDs. BGSSaveLoadGlobalData::SaveGlobalData calls it.
+		 */
+		static void SaveGameUnloadedFormData(BGSSaveGameBuffer* a_buffer)
+		{
+			using func_t = decltype(&TESForm::SaveGameUnloadedFormData);
+			static REL::Relocation<func_t> func{ REL::VariantID(1179587, 2193099, 0x159D50) };  // VR: checked
+			return func(a_buffer);
+		}
+
+		/**
+		 * Makes the form system's maps where they are missing; TESForm's constructor calls it.
+		 */
+		static void InitializeFormDataStructures()
+		{
+			using func_t = decltype(&TESForm::InitializeFormDataStructures);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1208907, 2193156) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Frees the form system's maps; TESForm's destructor calls it. Calling it while forms are alive breaks the game.
+		 */
+		static void ReleaseFormDataStructures()
+		{
+			using func_t = decltype(&TESForm::ReleaseFormDataStructures);
+			static REL::Relocation<func_t> func{ REL::RelocationID(783949, 2193153) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Frees the form system's shared form buffer and nulls it.
+		 */
+		static void FreeFormBuffer()
+		{
+			using func_t = decltype(&TESForm::FreeFormBuffer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(742714, 2193157) };  // VR: checked
+			return func();
 		}
 
 		// members
@@ -4825,6 +4911,48 @@ namespace RE
 			return func(this, a_scene, a_index, a_force);
 		}
 
+		/**
+		 * The save's writer of the phase: runEnd, scriptEndRun, then active, one byte each. It uses only the buffer's
+		 * BGSSaveGameBuffer part.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&BGSScenePhase::SaveGame);
+			static REL::Relocation<func_t> func{ REL::VariantID(1022926, 2207060, 0x58A2B0) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * The save's reader of the phase: the three bytes SaveGame wrote, in its order (BGSLoadGameBuffer::LoadDataEndian).
+		 */
+		void LoadGame(BGSLoadFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&BGSScenePhase::LoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1555270, 2207059) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Clears active, scriptEndRun and runEnd; a_buffer isn't read. BGSScene's revert and SetSceneActive run it.
+		 */
+		void Revert(BGSLoadFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&BGSScenePhase::Revert);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1102605, 2207061) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * The phase fragment's completion callback: sets runEnd of phase a_phaseIndex of the scene with form ID a_sceneID,
+		 * only while that scene is active (BGSScene::BOOL_BITS::kActive) and the index is in range.
+		 */
+		static void ScriptCallback(std::uint32_t a_sceneID, std::uint32_t a_phaseIndex)
+		{
+			using func_t = decltype(&BGSScenePhase::ScriptCallback);
+			static REL::Relocation<func_t> func{ REL::VariantID(771011, 2207057, 0x58A1C0) };  // VR: checked
+			return func(a_sceneID, a_phaseIndex);
+		}
+
 		// members
 		TESCondition  startConditions;       // 00
 		TESCondition  completionConditions;  // 08
@@ -5241,6 +5369,17 @@ namespace RE
 			using func_t = decltype(&BGSScene::CheckforScenePackage);
 			static REL::Relocation<func_t> func{ REL::VariantID(595788, 2206840, 0x578260) };  // VR: tested
 			return func(this, a_actor);
+		}
+
+		/**
+		 * The scene fragment's completion callback: sets BOOL_BITS::kSceneScriptFinished on the form with ID a_sceneID
+		 * while its kActive bit is set (the form's type isn't checked).
+		 */
+		static void ScriptCallback(std::uint32_t a_sceneID)
+		{
+			using func_t = decltype(&BGSScene::ScriptCallback);
+			static REL::Relocation<func_t> func{ REL::VariantID(337217, 2206852, 0x579050) };  // VR: checked
+			return func(a_sceneID);
 		}
 
 		// members

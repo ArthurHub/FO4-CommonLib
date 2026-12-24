@@ -123,6 +123,17 @@ namespace RE
 			return func(this, a_handleID);
 		}
 
+		/**
+		 * Keeps agentArray in step with a removed stack, under the agents' lock: drops the agent of (a_owner,
+		 * a_removedIndex) and gives the agent of (a_owner, a_lastIndex) the list index a_removedIndex.
+		 */
+		void HandleItemRemoval(const ObjectRefHandle& a_owner, std::uint32_t a_removedIndex, std::uint32_t a_lastIndex)
+		{
+			using func_t = decltype(&BGSInventoryInterface::HandleItemRemoval);
+			static REL::Relocation<func_t> func{ REL::RelocationID(199722, 2194034) };  // VR: checked
+			return func(this, a_owner, a_removedIndex, a_lastIndex);
+		}
+
 		// members
 		BSTArray<Agent> agentArray;  // B8
 	};

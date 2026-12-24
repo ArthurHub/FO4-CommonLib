@@ -352,6 +352,69 @@ namespace RE
 			ctor(a_object, a_instanceData);
 		}
 
+		/**
+		 * Writes the instance to a save: the object's form ID, then the index of instanceData's stack in a_owner's
+		 * inventory (4 bytes, -1 without instance data, owner or such a stack; a missing stack logs a save warning).
+		 * a_unk isn't read.
+		 */
+		void SaveGame(BGSSaveGameBuffer* a_buffer, TESObjectREFR* a_owner, bool a_unk) const
+		{
+			using func_t = void (BGSObjectInstance::*)(BGSSaveGameBuffer*, TESObjectREFR*, bool) const;
+			static REL::Relocation<func_t> func{ REL::RelocationID(191013, 2197568) };  // VR: checked
+			return func(this, a_buffer, a_owner, a_unk);
+		}
+
+		/**
+		 * SaveGame with the reference of a_owner (none when it doesn't resolve).
+		 */
+		void SaveGame(BGSSaveGameBuffer* a_buffer, const ObjectRefHandle& a_owner) const
+		{
+			using func_t = void (BGSObjectInstance::*)(BGSSaveGameBuffer*, const ObjectRefHandle&) const;
+			static REL::Relocation<func_t> func{ REL::RelocationID(1081914, 2197566) };  // VR: checked
+			return func(this, a_buffer, a_owner);
+		}
+
+		/**
+		 * SaveGame with the form buffer's reference (BGSSaveGameBuffer::GetReference) as the owner.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer) const
+		{
+			using func_t = void (BGSObjectInstance::*)(BGSSaveFormBuffer*) const;
+			static REL::Relocation<func_t> func{ REL::RelocationID(1292918, 2197570) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Reads what SaveGame wrote: object becomes the saved form (null when it is gone); with a stack index and
+		 * a_owner, instanceData becomes that stack's instance data in a_owner's inventory (a missing one logs a warning).
+		 */
+		void LoadGame(BGSLoadGameBuffer* a_buffer, TESObjectREFR* a_owner)
+		{
+			using func_t = void (BGSObjectInstance::*)(BGSLoadGameBuffer*, TESObjectREFR*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(83780, 2197569) };  // VR: checked
+			return func(this, a_buffer, a_owner);
+		}
+
+		/**
+		 * LoadGame with the reference of a_owner (none when it doesn't resolve).
+		 */
+		void LoadGame(BGSLoadGameBuffer* a_buffer, const ObjectRefHandle& a_owner)
+		{
+			using func_t = void (BGSObjectInstance::*)(BGSLoadGameBuffer*, const ObjectRefHandle&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1427217, 2197567) };  // VR: checked
+			return func(this, a_buffer, a_owner);
+		}
+
+		/**
+		 * LoadGame with the reference of the form being loaded (BGSLoadFormData::GetReference) as the owner.
+		 */
+		void LoadGame(BGSLoadFormBuffer* a_buffer)
+		{
+			using func_t = void (BGSObjectInstance::*)(BGSLoadFormBuffer*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1465849, 2197571) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
 		// members
 		TESForm*                          object{ nullptr };  // 00
 		BSTSmartPointer<TBO_InstanceData> instanceData;       // 08

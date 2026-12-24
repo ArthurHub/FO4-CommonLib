@@ -19,9 +19,15 @@ namespace RE
 {
 	namespace BSScript
 	{
+		class ErrorLogger;
 		class IFunction;
 		class IComplexType;
 		class PropertyGroupInfo;
+
+		namespace Internal
+		{
+			class LinkedType;
+		}
 
 		class __declspec(novtable) ObjectTypeInfo :
 			public IComplexType  // 00
@@ -36,6 +42,14 @@ namespace RE
 				kCurrentlyLinking,
 				kLinkedInvalid,
 				kLinkedValid
+			};
+
+			// Where MergePropertyGroupsImpl puts the parents' groups.
+			enum class ParentTraversalOrder : std::uint32_t
+			{
+				kParentsFirst = 0,
+				kThisOnly = 1,
+				kParentsLast = 2
 			};
 
 			[[nodiscard]] std::uint32_t GetVariableCount() const noexcept
@@ -442,6 +456,61 @@ namespace RE
 				using func_t = decltype(&ObjectTypeInfo::StateFunctionHasUserFlag);
 				static REL::Relocation<func_t> func{ REL::VariantID(669055, 2314535, 0x26C28D0) };  // VR: tested
 				return func(this, a_state, a_name, a_flag, a_validOnly);
+			}
+
+			/**
+			 * Releases a linked type's data (its variables, properties, functions and states); the linker runs it before
+			 * it loads the type again, the destructor at the end. With a_unk set, each function is first asked
+			 * IFunction::GetIsNative and treated by its answer.
+			 */
+			void Clear(bool a_unk)
+			{
+				using func_t = decltype(&ObjectTypeInfo::Clear);
+				static REL::Relocation<func_t> func{ REL::RelocationID(40343, 2314544) };  // VR: checked
+				return func(this, a_unk);
+			}
+
+			/**
+			 * Copies the initial values of a type linked valid, its parents' first, into a_variables, an object's
+			 * variables array (GetTotalNumVariables() of them).
+			 */
+			void ConstructObjectMemberVars(Variable* a_variables) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::ConstructObjectMemberVars);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1411566, 2314540) };  // VR: checked
+				return func(this, a_variables);
+			}
+
+			/**
+			 * The linker's last step: fills the type from a_linked. False, with an error in a_log, for a type that is
+			 * linked already.
+			 */
+			bool CopyFromLinkedData(Internal::LinkedType& a_linked, ErrorLogger& a_log)
+			{
+				using func_t = decltype(&ObjectTypeInfo::CopyFromLinkedData);
+				static REL::Relocation<func_t> func{ REL::RelocationID(210398, 2314545) };  // VR: checked
+				return func(this, a_linked, a_log);
+			}
+
+			/**
+			 * Empties a_groups, then merges the type's property groups into it in a_order (MergePropertyGroupsImpl).
+			 */
+			void MergePropertyGroups(BSTArray<BSTSmartPointer<PropertyGroupInfo>>& a_groups, ParentTraversalOrder a_order) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::MergePropertyGroups);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1463971, 2314542) };  // VR: checked
+				return func(this, a_groups, a_order);
+			}
+
+			/**
+			 * Merges the type's property groups into a_groups (groups of one name become one); the parent's go before
+			 * (kParentsFirst) or after (kParentsLast) them, or not at all (kThisOnly).
+			 */
+			void MergePropertyGroupsImpl(BSTArray<BSTSmartPointer<PropertyGroupInfo>>& a_groups, ParentTraversalOrder a_order) const
+			{
+				using func_t = decltype(&ObjectTypeInfo::MergePropertyGroupsImpl);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1100223, 2314547) };  // VR: checked
+				return func(this, a_groups, a_order);
 			}
 
 			// members

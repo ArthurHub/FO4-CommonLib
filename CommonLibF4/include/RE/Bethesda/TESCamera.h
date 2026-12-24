@@ -26,6 +26,7 @@ namespace RE
 	class OtherEventEnabledEvent;
 	class TESCamera;
 	class TESCameraState;
+	class TESObjectCELL;
 	class TESObjectREFR;
 	class UserEventEnabledEvent;
 	struct IdleInputEvent;
@@ -597,6 +598,62 @@ namespace RE
 		{
 			using func_t = decltype(&PlayerCamera::UpdateTargetLooking);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1087085, 2248405) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Writes the camera to a save (PlayerCharacter::SaveGame calls it): its own fields and state stack, then each
+		 * camera state's TESCameraState::SaveGame.
+		 */
+		void SaveGame(BGSSaveFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&PlayerCamera::SaveGame);
+			static REL::Relocation<func_t> func{ REL::VariantID(168565, 2248411, 0x12CEEF0) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Reads what SaveGame wrote: the camera's fields, each camera state's TESCameraState::LoadGame, then the
+		 * current state (SetState).
+		 */
+		void LoadGame(BGSLoadFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&PlayerCamera::LoadGame);
+			static REL::Relocation<func_t> func{ REL::VariantID(617926, 2248412, 0x12CF4E0) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Puts the camera back before a save loads: each camera state's TESCameraState::Revert, then the default
+		 * state (SetState).
+		 */
+		void Revert(BGSLoadFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&PlayerCamera::Revert);
+			static REL::Relocation<func_t> func{ REL::VariantID(44384, 2248413, 0x12CF910) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * When the player changes cells: moves the camera's physics body (cameraBodyID) from physicsWorld into
+		 * a_newCell's world, then places it (UpdateCameraRigidBodyPos). Nothing for a null a_newCell or the same world;
+		 * a_oldCell isn't read.
+		 */
+		void MovePhysicsBodyToWorld(TESObjectCELL* a_oldCell, TESObjectCELL* a_newCell)
+		{
+			using func_t = decltype(&PlayerCamera::MovePhysicsBodyToWorld);
+			static REL::Relocation<func_t> func{ REL::VariantID(758667, 2248395, 0x12CE290) };  // VR: checked
+			return func(this, a_oldCell, a_newCell);
+		}
+
+		/**
+		 * Moves the camera's physics body to the camera's position, under physicsWorld's lock; nothing without a body.
+		 * PlayerCharacter::PositionPlayer calls it.
+		 */
+		void UpdateCameraRigidBodyPos()
+		{
+			using func_t = decltype(&PlayerCamera::UpdateCameraRigidBodyPos);
+			static REL::Relocation<func_t> func{ REL::RelocationID(516861, 2248396) };  // VR: checked
 			return func(this);
 		}
 

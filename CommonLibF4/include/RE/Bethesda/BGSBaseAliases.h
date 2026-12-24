@@ -69,6 +69,17 @@ namespace RE
 		[[nodiscard]] VMTypeID GetVMTypeID() const;
 		[[nodiscard]] bool     IsQuestObject() const noexcept { return flags.all(FLAGS::kQuestObject); }
 
+		/**
+		 * Appends this alias to a_alias's list in the engine's map of linked aliases (keyed by a_alias, its list made on
+		 * first use), then runs UpdateFromExternalAlias (slot 06); nothing for a null a_alias.
+		 */
+		void LinkToAlias(BGSBaseAlias* a_alias)
+		{
+			using func_t = decltype(&BGSBaseAlias::LinkToAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(720914, 2207994) };  // VR: checked
+			return func(this, a_alias);
+		}
+
 		// mmebers
 		BSFixedString                      aliasName;    // 08
 		TESQuest*                          owningQuest;  // 10
