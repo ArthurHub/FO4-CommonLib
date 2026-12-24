@@ -86,7 +86,7 @@ namespace RE
 			std::uint8_t                        unk38[4];         // 38
 			std::uint8_t                        currentMipLevel;  // 3C
 			std::uint8_t                        targetMipLevel;   // 3D
-			std::uint8_t                        flags2;           // 3E
+			std::uint8_t                        flags2;           // 3E: a mip level (Renderer::TextureUpgrade stores it), not flags
 			std::uint8_t                        flags3;           // 3F
 		};
 		static_assert(sizeof(Texture) == 0x40);
