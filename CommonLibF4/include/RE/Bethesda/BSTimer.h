@@ -91,4 +91,30 @@ namespace RE
 		bool          isActive;   // 10
 	};
 	static_assert(sizeof(CountdownTimer) == 0x18);
+
+	/**
+	* The engine's precision timer: QueryPerformanceCounter ticks.
+	*/
+	class BSPrecisionTimer
+	{
+	public:
+		/**
+		* The performance counter now.
+		*/
+		[[nodiscard]] static std::uint64_t GetTimer()
+		{
+			using func_t = decltype(&BSPrecisionTimer::GetTimer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1300983, 2267999) };  // VR: checked
+			return func();
+		}
+
+		/**
+		* The performance counter's ticks per millisecond.
+		*/
+		[[nodiscard]] static float GetFrequencyMS()
+		{
+			static REL::Relocation<float*> frequency{ REL::RelocationID(711608, 2666309) };  // VR: checked
+			return *frequency;
+		}
+	};
 }

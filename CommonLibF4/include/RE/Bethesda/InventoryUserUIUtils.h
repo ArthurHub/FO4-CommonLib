@@ -125,4 +125,18 @@ namespace RE
 			return func(a_furniture);
 		}
 	}
+
+	namespace UIUtils
+	{
+		/**
+         * The health a_effect of a_item restores, as the item cards show it; 0 when a_effect is null or has no base
+         * effect. a_arg3 (a float) is not mapped.
+         */
+		inline float GetEffectHPGain(MagicItem* a_item, EffectItem* a_effect, float a_arg3)
+		{
+			using func_t = decltype(&GetEffectHPGain);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1406687, 2249725) };  // VR: checked
+			return func(a_item, a_effect, a_arg3);
+		}
+	}
 }

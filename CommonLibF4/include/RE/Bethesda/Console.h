@@ -24,24 +24,12 @@ namespace RE
 
 		/**
 		 * Adds a printf-style line and a newline to the console, as the game's print does: formatted into 4 KB, then
-		 * AddString. 1.10.984 and later have no function that takes a va_list (PrintLine formats inline with the CRT),
-		 * so there the line is formatted here.
+		 * AddString.
 		 */
 		void Print(const char* a_fmt, std::va_list a_args)
 		{
-			if (REL::Module::IsNG()) {
-				char       line[0x1000];
-				const auto length = std::vsnprintf(line, sizeof(line) - 1, a_fmt, a_args);
-				if (length >= 0) {
-					const auto end = (std::min)(static_cast<std::size_t>(length), sizeof(line) - 2);
-					line[end] = '\n';
-					line[end + 1] = '\0';
-					AddString(line);
-				}
-				return;
-			}
 			using func_t = decltype(&ConsoleLog::Print);
-			static REL::Relocation<func_t> func{ REL::RelocationID(799546, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(799546, 2248592) };  // VR: tested
 			func(this, a_fmt, a_args);
 		}
 

@@ -1650,6 +1650,22 @@ namespace RE::HookSites
 		REL::VariantOffset(0x234, 0x26D, 0x234),
 		REL::VariantBytes("81 F9 80 00 00 00", "81 F9 80 00 00 00", "81 F9 80 00 00 00")
 	};
+	// Archives.
+
+	// BSResource::Archive2::Register's test of the archive's version (cmp dword [rsp+74h], 1; ja reject): 1.10.163 and VR
+	// load version-1 BA2s only. Archive2 Backport writes 8 into its immediate. 1.10.984 and 1.11.x have no such test.
+	inline constexpr PatchSite Archive2RegisterVersionGate{
+		REL::VariantID(1566228, 2269272, 0x1BEEAD0),  // BSResource::Archive2::Register, VR: checked
+		REL::VariantOffset(0x3DB, 0, 0x3DB),
+		REL::VariantBytes("83 7C 24 74 01", "", "83 7C 24 74 01")
+	};
+	// The same test in BSResource::Archive2::IterateArchivePathStrings (cmp dword [rsp+34h], 1).
+	inline constexpr PatchSite Archive2IterateVersionGate{
+		REL::VariantID(624471, 2269294, 0x1BF0580),  // BSResource::Archive2::IterateArchivePathStrings, VR: checked
+		REL::VariantOffset(0xB6, 0, 0xB6),
+		REL::VariantBytes("83 7C 24 34 01", "", "83 7C 24 34 01")
+	};
+
 	// The array insert opcode's test of the size against Papyrus's 128-element limit (cmp eax, 80h). LL_fourPlay writes
 	// a larger limit into its immediate.
 	inline constexpr PatchSite PapyrusArrayInsertLimit{
@@ -1805,5 +1821,73 @@ namespace RE::HookSites
 		REL::VariantID(934716, 2195480, 0x2212B0),  // OG 934716 (a WorkshopMenuNode visitor), VR: tested
 		REL::VariantOffset(0x51, 0x4F, 0x51),
 		REL::VariantID(1496301, 2195021, 0x208380)  // Workshop::WorkshopMenuNode::CheckForValidChildren, VR: tested
+	};
+
+	// Buffout 4's sites with no place on 1.10.984 and 1.11.x.
+
+	// Main::PerformGameReset's call of GameVM::EndSaveLoad. Buffout 4's BakaMaxPapyrusOps hooks it. Not found on
+	// 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr CallSite GameResetEndSaveLoad{
+		REL::VariantID(124452, 0, 0xD86670),  // Main::PerformGameReset, VR: checked
+		REL::VariantOffset(0x32F, 0x0, 0x347),
+		REL::VariantID(17473, 0, 0x13F8610)  // GameVM::EndSaveLoad, VR: checked
+	};
+
+	// GameVM::ReloadScripts's call of GameVM::EndSaveLoad. Buffout 4's BakaMaxPapyrusOps hooks it. Not found on
+	// 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr CallSite ReloadScriptsEndSaveLoad{
+		REL::VariantID(371005, 0, 0x13F9450),  // GameVM::ReloadScripts, VR: checked
+		REL::VariantOffset(0x478, 0x0, 0x478),
+		REL::VariantID(17473, 0, 0x13F8610)  // GameVM::EndSaveLoad, VR: checked
+	};
+
+	// BSScript::Internal::CodeTasklet::Process's patch place. The op counter's step and its test against 100 ops a
+	// slice (inc r14d; cmp r14d, 64h). Buffout 4's BakaMaxPapyrusOps replaces it with its own budget. Not found on
+	// 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite CodeTaskletOpsLimit{
+		REL::VariantID(614585, 0, 0x273D0D0),  // BSScript::Internal::CodeTasklet::Process, VR: checked
+		REL::VariantOffset(0x4F0, 0x0, 0x4F0),
+		REL::VariantBytes("41 FF C6 41 83 FE 64", "", "41 FF C6 41 83 FE 64")
+	};
+
+	// FirstPersonState::CalculatePitchOffsetChaseValue's call of BSInputDeviceManager::QUsingGamepad. Buffout 4's
+	// InputSwitchPatch redirects it. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr CallSite PitchOffsetChaseUsingGamepad{
+		REL::VariantID(1262531, 0, 0x12C68D0),  // FirstPersonState::CalculatePitchOffsetChaseValue, VR: checked
+		REL::VariantOffset(0x1F, 0x0, 0x1F),
+		REL::VariantID(875683, 0, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: checked
+	};
+
+	// BSSmallBlockAllocatorUtil::UserPoolBase::UserPoolBase's call of BSSmallBlockAllocator::RegisterUserPool. Buffout
+	// 4's SmallBlockAllocatorPatch hooks it. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr CallSite UserPoolRegister{
+		REL::VariantID(329149, 0, 0x1B9E760),  // BSSmallBlockAllocatorUtil::UserPoolBase::UserPoolBase, VR: checked
+		REL::VariantOffset(0x48, 0x0, 0x48),
+		REL::VariantID(658154, 0, 0x1B9F070)  // BSSmallBlockAllocator::RegisterUserPool, VR: checked
+	};
+
+	// BSD3DResourceCreator::ThreadProc's patch place. Its CreateTexture2D call (lea r9, [rbp+8]; call [rax+28h]).
+	// Buffout 4's CreateTexture2DWarning hooks it; VR has no such call there. Not found on 1.10.984 and 1.11.x yet
+	// (address 0 there). VR has none (address 0 there).
+	inline constexpr PatchSite D3DResourceThreadCreateTexture{
+		REL::VariantID(678241, 0, 0),  // BSD3DResourceCreator::ThreadProc, VR: broken (VR has none)
+		REL::VariantOffset(0x147, 0x0, 0x0),
+		REL::VariantBytes("4C 8D 4D 08 FF 50 28", "", "")
+	};
+
+	// BSD3DResourceCreator::CreateTextureRequested's patch place. Its CreateTexture2D call (lea r9, [rdi+8]; call
+	// [rax+28h]). Buffout 4's CreateTexture2DWarning hooks it. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite CreateTextureRequestedCall{
+		REL::VariantID(1165600, 0, 0x1DD45A0),  // BSD3DResourceCreator::CreateTextureRequested, VR: checked
+		REL::VariantOffset(0x4C, 0x0, 0x5F),
+		REL::VariantBytes("4C 8D 4F 08 FF 50 28", "", "4C 8D 4F 08 FF 50 28")
+	};
+
+	// OG 934716 (a WorkshopMenuNode visitor)'s patch place. Its cmp rbx, rdi; je. Buffout 4's FasterWorkshopPatch
+	// jumps from there. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	inline constexpr PatchSite WorkshopMenuLeafNodeTest{
+		REL::VariantID(934716, 0, 0x2212B0),  // OG 934716 (a WorkshopMenuNode visitor), VR: checked
+		REL::VariantOffset(0x1EF, 0x0, 0x1EF),
+		REL::VariantBytes("48 3B DF 74 1E", "", "48 3B DF 74 1E")
 	};
 }

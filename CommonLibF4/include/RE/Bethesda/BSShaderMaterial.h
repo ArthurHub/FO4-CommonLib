@@ -174,6 +174,17 @@ namespace RE
 			return OnLoadTextureSet2(a_textureSet);
 		}
 
+		/**
+		 * A new lighting material of the class for a_feature (a BSShaderMaterial::Feature, 0 to 0x13), made on the
+		 * calling thread's scrap heap; null for any other value. F4SE copies a material into one before a swap.
+		 */
+		[[nodiscard]] static BSLightingShaderMaterialBase* CreateOnScrapHeap(std::uint32_t a_feature)
+		{
+			using func_t = decltype(&BSLightingShaderMaterialBase::CreateOnScrapHeap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(889063, 2317668) };  // VR: checked
+			return func(a_feature);
+		}
+
 		// members
 		NiColor                        specularColor;                  // 38 (VR 28)
 		NiPointer<NiTexture>           diffuseTexture;                 // 48 (VR 38)

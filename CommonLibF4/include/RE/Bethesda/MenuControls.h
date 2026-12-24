@@ -61,6 +61,17 @@ namespace RE
 		}
 
 		/**
+		 * Makes the menu input handlers and adds them to handlers. MenuControls' constructor calls it once; F4SE hooks it
+		 * to add its own handler. A second call adds every handler again.
+		 */
+		void RegisterHandlers()
+		{
+			using func_t = decltype(&MenuControls::RegisterHandlers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(548136, 2249389) };  // VR: checked
+			return func(this);
+		}
+
+		/**
 		 * Pauses the game: presses the pause button, or while a menu-mode menu is open closes PauseMenu or opens it. On
 		 * 1.10.984 and later it passes what the game's own callers do (false, the function's name).
 		 */

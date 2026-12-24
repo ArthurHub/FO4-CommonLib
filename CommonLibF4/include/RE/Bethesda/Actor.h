@@ -91,6 +91,7 @@ namespace RE
 	class MuzzleFlash;
 	class PackageLocation;
 	class PerkEntryVisitor;
+	class PerkRankVisitor;
 	class QueuedFile;
 	class QueuedItem;
 
@@ -2647,6 +2648,17 @@ namespace RE
 			using func_t = decltype(&Actor::GetPerkRank);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1368313, 2230125) };  // VR: tested
 			return func(this, a_perk);
+		}
+
+		/**
+		 * Hands a_visitor each perk the actor has with its rank, under the actor's perk lock. AIProcess::GetPerkRank
+		 * goes through it.
+		 */
+		void ForEachPerk(PerkRankVisitor& a_visitor)
+		{
+			using func_t = decltype(&Actor::ForEachPerk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1423413, 2230120) };  // VR: checked
+			return func(this, a_visitor);
 		}
 
 		[[nodiscard]] SEX GetSex()

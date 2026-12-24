@@ -248,6 +248,9 @@ namespace RE
 		public:
 			AutoScrapBuffer() { Ctor(); }
 
+			// A buffer of a_size bytes from the thread's scrap heap; a_size 0 leaves the empty sentinel, as Ctor() does.
+			AutoScrapBuffer(std::size_t a_size, std::size_t a_alignment) { CtorSized(a_size, a_alignment); }
+
 			AutoScrapBuffer(const AutoScrapBuffer&) = delete;
 
 			/**
@@ -284,6 +287,13 @@ namespace RE
 				using func_t = decltype(&AutoScrapBuffer::Ctor);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1571567, 2267865) };
 				return func(this);
+			}
+
+			AutoScrapBuffer* CtorSized(std::size_t a_size, std::size_t a_alignment)
+			{
+				using func_t = decltype(&AutoScrapBuffer::CtorSized);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1305199, 2267866) };  // VR: checked
+				return func(this, a_size, a_alignment);
 			}
 
 			void Dtor()

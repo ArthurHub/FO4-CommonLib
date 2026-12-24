@@ -203,6 +203,20 @@ namespace RE
 	static_assert(sizeof(BSShaderData) == 0x1E0);
 #endif
 
+	namespace BSMaterialDB
+	{
+		/**
+		 * Loads the material file at a_path (a .bgsm / .bgem under Materials\) through the material database and
+		 * copies its data into a_data. Returns 0 when it loaded, the database's error otherwise.
+		 */
+		inline std::uint32_t Demand(const char* a_path, BSShaderData& a_data, bool a_arg3)
+		{
+			using func_t = decltype(&BSMaterialDB::Demand);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1007580, 2274963) };  // VR: checked
+			return func(a_path, a_data, a_arg3);
+		}
+	}
+
 	class __declspec(novtable) BGSTextureSet :
 		public TESBoundObject,  // 000
 		public BSTextureSet     // 068

@@ -32,6 +32,8 @@ namespace RE
 
 	class BSD3DResourceCreator;
 	class BSDynamicTriShape;
+	class BSTriShape;
+	class NiDefaultAVObjectPalette;
 	class BSResourceNiBinaryStream;
 	class NiCamera;
 
@@ -2207,5 +2209,19 @@ namespace RE
 
 		template <class T>
 		using MapType = BSTSet<T, HashPolicy<T>, ComparePolicy<T>>;
+	}
+
+	namespace BSGraphics::Utility
+	{
+		/**
+         * A new BSDynamicTriShape with a_shape's geometry, whose vertices a caller can then change; null when a_shape
+         * has no geometry data. F4SE calls it on a face's BSTriShape.
+         */
+		inline BSDynamicTriShape* ConvertBSTriShapeToBSDynamicTriShape(BSTriShape* a_shape, NiDefaultAVObjectPalette* a_palette)
+		{
+			using func_t = decltype(&ConvertBSTriShapeToBSDynamicTriShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(540109, 2277120) };  // VR: checked
+			return func(a_shape, a_palette);
+		}
 	}
 }

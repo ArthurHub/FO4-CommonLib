@@ -317,6 +317,7 @@ set(SOURCES
 	include/RE/Bethesda/DetectionListener.h
 	include/RE/Bethesda/DetectionState.h
 	include/RE/Bethesda/DoorObstacleAdapter.h
+	include/RE/Bethesda/DrawWorld.h
 	include/RE/Bethesda/Events.h
 	include/RE/Bethesda/ExtraAnimGraphPreload.h
 	include/RE/Bethesda/FavoritesManager.h
