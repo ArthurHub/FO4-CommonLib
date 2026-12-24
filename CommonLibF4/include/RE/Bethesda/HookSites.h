@@ -767,7 +767,7 @@ namespace RE::HookSites
 
 	// Main loop, VR only.
 
-	// Main::OnIdle's call of a VR update step (0x1BA7A80). Better Scopes hooks it.
+	// Main::OnIdle's call of VRWorldData::UpdateHmdOffset (0x1BA7A80). Better Scopes and Comfort Swim hook it.
 	inline constexpr CallSite OnIdleVRUpdate{
 		REL::VariantID(0, 0, 0xD83DE0),  // Main::OnIdle, VR: tested
 		REL::VariantOffset(0, 0, 0xDC),
@@ -993,9 +993,9 @@ namespace RE::HookSites
 	};
 	// The effect shader's per-geometry setup call (0x2813560). FRIK hooks it.
 	inline constexpr CallSite EffectShaderSetup{
-		REL::VariantID(0, 0, 0x28D31F0),  // 0x28D31F0, VR: checked
+		REL::VariantID(0, 0, 0x28D31F0),  // 0x28D31F0, VR: tested
 		REL::VariantOffset(0, 0, 0x4A),
-		REL::VariantID(0, 0, 0x2813560)  // 0x2813560, VR: checked
+		REL::VariantID(0, 0, 0x2813560)  // 0x2813560, VR: tested
 	};
 
 	// Patch sites.
@@ -1087,10 +1087,10 @@ namespace RE::HookSites
 		REL::VariantOffset(0x19D, 0, 0x2B3),
 		REL::VariantBytes("83 7F 68 02 0F 84 A9 FE FF FF", "", "83 7E 68 02 0F 84 F3 FD FF FF")
 	};
-	// BSReadWriteLock::LockForRead's first instruction after the fast path (mov ecx, 1). FRIK jumps to code that also
-	// masks the lock word.
+	// BSReadWriteLock::LockForRead's first instruction after the fast path (mov ecx, 1). Buffout 4's WorkBench Swap fix
+	// jumps to code that also masks the lock word; FRIK writes the same patch when the bytes are still the game's.
 	inline constexpr PatchSite LockForReadSpin{
-		REL::VariantID(1573164, 2267897, 0x1B932B0),  // BSReadWriteLock::LockForRead, VR: checked
+		REL::VariantID(1573164, 2267897, 0x1B932B0),  // BSReadWriteLock::LockForRead, VR: tested
 		REL::VariantOffset(0x48, 0x48, 0x48),
 		REL::VariantBytes("B9 01 00 00 00", "B9 01 00 00 00", "B9 01 00 00 00")
 	};
@@ -1367,9 +1367,10 @@ namespace RE::HookSites
 		REL::VariantBytes("", "", "41 89 BE C0 0F 00 00")
 	};
 	// The loop that adds the loaded plugins to the data handler's file list (63 bytes, to +0x9F4). FalloutVRESL fills
-	// it with its own call and a jump past it.
+	// it with its own call and a jump past it; Daytripper 4's small file loader keeps its first 0x22 bytes and branches
+	// from there to its own call, which comes back at the site's end.
 	inline constexpr PatchSite AddFileLoop{
-		REL::VariantID(0, 0, 0x123490),  // 0x123490, VR: checked
+		REL::VariantID(0, 0, 0x123490),  // 0x123490, VR: tested
 		REL::VariantOffset(0, 0, 0x9B5),
 		REL::VariantBytes(
 			"",
@@ -1483,7 +1484,7 @@ namespace RE::HookSites
 
 	// A store in the geometry record pass (mov [rsp+60h], rbx). Buffout 4 jumps to code that skips a null glow map.
 	inline constexpr PatchSite GeometryRecordStore{
-		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: checked
+		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: tested
 		REL::VariantOffset(0, 0, 0x2E4),
 		REL::VariantBytes("", "", "48 89 5C 24 60")
 	};

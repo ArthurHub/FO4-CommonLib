@@ -78,7 +78,7 @@ namespace RE::VRHookSites
 		inline constexpr std::uint8_t APPEND_NAVMESH_LOOP_END[]{ 0x41, 0xBC, 0xFF, 0xFF, 0x00, 0x00 };
 	}
 
-	// Main loop, Main::OnIdle and the update it runs. VR: checked, unless marked.
+	// Main loop, Main::OnIdle and the update it runs. VR: tested
 
 	// Once a frame on the main thread, a call to a small lock helper; FO4-CommonFramework's frame tick.  // VR: tested
 	inline constexpr CallSite MainUpdateFrameTick{ 0xD8405E, 0xD3C820 };
@@ -113,21 +113,21 @@ namespace RE::VRHookSites
 	inline constexpr CallSite InitPipboyIsPipboyLightOn{ 0xC34AB1, 0xF27790 };
 
 	// The calls of BGSAudio::PlaySoundDescriptor that play an item's equip and unequip sounds; the last is in the player's
-	// fast equip sound handler. ROCK redirects them.  // VR: checked
+	// fast equip sound handler. ROCK redirects them.  // VR: checked, unless marked
 	inline constexpr CallSite EquipSound1{ 0xFF48D1, 0x81FBF0 };
 	inline constexpr CallSite EquipSound2{ 0xFF6046, 0x81FBF0 };
 	inline constexpr CallSite UnequipSound1{ 0xFF4961, 0x81FBF0 };
-	inline constexpr CallSite UnequipSound2{ 0xFF5EE6, 0x81FBF0 };
+	inline constexpr CallSite UnequipSound2{ 0xFF5EE6, 0x81FBF0 };  // VR: tested
 	inline constexpr CallSite FastEquipSound{ 0xFF4572, 0x81FBF0 };
-	// The call of Actor::GetItemSound for the player's pickup and putdown sound: null plays nothing.  // VR: checked
+	// The call of Actor::GetItemSound for the player's pickup and putdown sound: null plays nothing.  // VR: tested
 	inline constexpr CallSite PlayerItemSound{ 0xF2073A, 0xDC13D0 };
 
-	// Equipping; ROCK redirects these for a weapon in each hand.  // VR: checked
+	// Equipping; ROCK redirects these for a weapon in each hand. VR: checked, unless marked.
 
 	// ActorEquipManager::ToggleEquipItem's BGSEquipType::GetEquipSlotForForm, and its test whether the equip waits for the
 	// animation.
-	inline constexpr CallSite ToggleEquipItemGetSlot{ 0xE70A37, 0x146260 };
-	inline constexpr CallSite ToggleEquipItemQueues{ 0xE70A79, 0xDF5050 };
+	inline constexpr CallSite ToggleEquipItemGetSlot{ 0xE70A37, 0x146260 };  // VR: tested
+	inline constexpr CallSite ToggleEquipItemQueues{ 0xE70A79, 0xDF5050 };   // VR: tested
 	// ActorEquipManager::RestoreLastOneHandItem, at the end of each Equip and Unequip.
 	inline constexpr CallSite EquipSpellRestoreOneHand{ 0xE72CE9, 0xE714A0 };
 	inline constexpr CallSite EquipItemRestoreOneHand{ 0xE732AA, 0xE714A0 };
@@ -136,11 +136,11 @@ namespace RE::VRHookSites
 	// BGSEquipType::GetEquipSlot for one bit of a stack being unequipped.
 	inline constexpr CallSite UnequipStackGetSlot{ 0xE202ED, 0x1462E0 };
 	// The search for the worn copy's extra data as an equipped item's model is put together.
-	inline constexpr CallSite EquippedModelFindExtra{ 0x1CCFB8, 0x1CE8A0 };
+	inline constexpr CallSite EquippedModelFindExtra{ 0x1CCFB8, 0x1CE8A0 };  // VR: tested
 	// The player's recoil in TESObjectWEAP::Fire.
-	inline constexpr CallSite WeaponFireRecoil{ 0x333E26, 0xEF96B0 };
+	inline constexpr CallSite WeaponFireRecoil{ 0x333E26, 0xEF96B0 };  // VR: tested
 	// The inventory's 3D preview drawing its composite. Inventory 3D Fix redirects it.
-	inline constexpr CallSite Inventory3DComposite{ 0xB03497, 0x27B08C0 };
+	inline constexpr CallSite Inventory3DComposite{ 0xB03497, 0x27B08C0 };  // VR: tested
 
 	// Rendering.  // VR: tested
 
@@ -152,7 +152,7 @@ namespace RE::VRHookSites
 	// The console.
 
 	// ConsoleLog::Print (at 0x12E3E80) handing the line it formatted to ConsoleLog::AddString: a hook here sees every
-	// line the console prints, also before the console menu first opens. RPS UI Framework hooks it.  // VR: checked
+	// line the console prints, also before the console menu first opens. RPS UI Framework hooks it.  // VR: tested
 	inline constexpr CallSite ConsolePrintAddString{ 0x12E3EDF, 0x12E3F10 };
 
 	// Patch sites.
@@ -168,7 +168,7 @@ namespace RE::VRHookSites
 	// ROCK puts its own choice of hand there.  // VR: checked
 	inline constexpr PatchSite EquipItemGetSlot{ 0xE72E19, detail::EQUIP_ITEM_GET_SLOT };
 	// The player update's test whether the weapon's alpha changed (ucomiss xmm6, [rdi+910h]; je). ROCK keeps the alpha at 1
-	// there.  // VR: checked
+	// there.  // VR: tested
 	inline constexpr PatchSite PlayerWeaponAlpha{ 0xEF7EAA, detail::PLAYER_WEAPON_ALPHA };
 	// The start of BGSEntryPoint::HandleEntryPoint, its first 4 instructions (mov rax, rsp, then rdx, r8 and r9 stored
 	// to the shadow space): none is rip-relative, so a detour's thunk runs them as copied and a 5-byte branch fits
@@ -178,7 +178,7 @@ namespace RE::VRHookSites
 	// In DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh (at 0x25672E0, +0x384), the `mov r12d, 0FFFFh` (6 bytes)
 	// before a loop whose 16-bit triangle index runs up to the navmesh's 32-bit triangle count: past 0xFFFF triangles
 	// it never ends. FRIK jumps from here to code that also masks the count (edi) to 16 bits. Flat has the same code
-	// (FlatHookSites::AppendNavmeshLoopEnd).  // VR: checked
+	// (FlatHookSites::AppendNavmeshLoopEnd).  // VR: tested
 	inline constexpr PatchSite AppendNavmeshLoopEnd{ 0x2567664, detail::APPEND_NAVMESH_LOOP_END };
 }
 #endif
