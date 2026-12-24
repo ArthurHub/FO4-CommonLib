@@ -572,7 +572,8 @@ namespace RE
 
 		/**
 		 * Decommits the whole pages inside a free block (a_block, a HeapBlock: its size word at 00, 0x20 bytes of
-		 * header) and marks the block decommitted (bit 61 of its size word).
+		 * header) and marks the block decommitted (bit 61 of its size word). 1.10.163's and VR's build the page mask in 32 bits, so
+		 * for a block above 4 GB it decommits nothing (it still marks the block); 1.10.984+ use a 64-bit mask.
 		 */
 		void DecommitPages(void* a_block) override;  // 13
 
