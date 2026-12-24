@@ -404,6 +404,7 @@ namespace RE
 			std::size_t                    offset;  // 08
 		};
 		static_assert(sizeof(ScrapStringBuffer) == 0x10);
+		static_assert(!std::is_copy_constructible_v<ScrapStringBuffer> && std::is_nothrow_move_constructible_v<ScrapStringBuffer>);
 
 		/**
 		 * Loads the string tables of the localized plugin a_file. ConstructObjectList runs it before the file's records.

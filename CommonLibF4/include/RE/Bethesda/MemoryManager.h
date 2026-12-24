@@ -247,7 +247,31 @@ namespace RE
 		{
 		public:
 			AutoScrapBuffer() { Ctor(); }
+
+			AutoScrapBuffer(const AutoScrapBuffer&) = delete;
+
+			/**
+			 * Takes a_rhs's buffer and leaves a_rhs a fresh empty one (the engine's sentinel, which Dtor skips), as the
+			 * engine's own moves do. REL's class results rely on it: they move the result out, then destroy it.
+			 */
+			AutoScrapBuffer(AutoScrapBuffer&& a_rhs) noexcept
+			{
+				Ctor();
+				std::swap(ptr, a_rhs.ptr);
+			}
+
 			~AutoScrapBuffer() { Dtor(); }
+
+			AutoScrapBuffer& operator=(const AutoScrapBuffer&) = delete;
+
+			/**
+			 * Swaps the buffers: a_rhs frees this one's old buffer when it is destroyed.
+			 */
+			AutoScrapBuffer& operator=(AutoScrapBuffer&& a_rhs) noexcept
+			{
+				std::swap(ptr, a_rhs.ptr);
+				return *this;
+			}
 
 			[[nodiscard]] void* GetPtr() const noexcept { return ptr; }
 
