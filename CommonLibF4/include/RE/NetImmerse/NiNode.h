@@ -233,8 +233,8 @@ namespace RE
 		}
 
 		/**
-		 * The master particle system at a_index: the manager's child there, read under the manager's lock; null past
-		 * the last child.
+		 * The master particle system in child slot a_index, read under the manager's lock; null for a free slot and past
+		 * the last one. Each system sits at its own index, so walk children.capacity() slots, not size().
 		 */
 		[[nodiscard]] NiAVObject* GetMasterParticleSystem(std::uint32_t a_index)
 		{
