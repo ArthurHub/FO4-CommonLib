@@ -7995,7 +7995,7 @@ namespace RE
 		inline constexpr REL::RelocationID CreationClub__GetIntRequest{ 684478, 2771989, 0, 2771989 };
 		inline constexpr REL::RelocationID CreationClub__SavedGFxValueRequest{ 544499, 2771995, 0, 2771995 };
 		inline constexpr REL::RelocationID CreationClub__StringStringRequest{ 591115, 2771993, 0, 2771993 };
-		inline constexpr REL::ID           CreationClub__serverStatus__ServerStatusDialogCallback{ 2771977 };
+		inline constexpr REL::RelocationID CreationClub__serverStatus__ServerStatusDialogCallback{ 0, 2771977, 0, 0 };
 		inline constexpr REL::RelocationID CreditsMenu{ 939930, 2779133, 939930, 4854498 };
 		inline constexpr REL::RelocationID CstringArrayImplementation{ 203339, 2782199, 203339, 4857797 };
 		inline constexpr REL::RelocationID CullFurnitureBoneHandler{ 1172697, 2774051, 1172697, 4849416 };
@@ -12080,7 +12080,7 @@ namespace RE
 		inline constexpr REL::RelocationID nsContainerMenu__CanPickPocketAliasChecker{ 860425, 2779129, 860425, 4854494 };
 		inline constexpr REL::RelocationID nsContainerMenu__ConfirmTakeAllTheThingsCallback{ 249062, 2779127, 249062, 4854492 };
 		inline constexpr REL::RelocationID nsContainerMenu__ValidFunc{ 1033134, 2779131, 1033134, 4854496 };
-		inline constexpr REL::ID           nsCreationClubMenu__DeviceSelectCallback{ 2771975 };
+		inline constexpr REL::RelocationID nsCreationClubMenu__DeviceSelectCallback{ 0, 2771975, 0, 0 };
 		inline constexpr REL::ID           nsIncludedContentMessage__IncludedContentMessageDialogCallback{ 2779273 };
 		inline constexpr REL::RelocationID nsInventory3DManager__NewInventoryMenuItemLoadTask{ 1311839, 2772267, 1311839, 4847586 };
 		inline constexpr REL::RelocationID nsInventory3DManager__NewInventoryMenuItemMaterialSwapMaterialLoadTask{ 700560, 2779253, 700560, 4854618 };
