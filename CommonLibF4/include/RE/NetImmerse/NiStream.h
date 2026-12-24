@@ -190,7 +190,7 @@ namespace RE
 		[[nodiscard]] NiObject* ResolveLinkID()
 		{
 			using func_t = decltype(&NiStream::ResolveLinkID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(587257, 2270592) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(587257, 2270592) };  // VR: tested
 			return func(this);
 		}
 
@@ -241,7 +241,7 @@ namespace RE
 		void LoadCString(char*& a_string)
 		{
 			using func_t = decltype(&NiStream::LoadCString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(949310, 2270581) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(949310, 2270581) };  // VR: tested
 			return func(this, a_string);
 		}
 
@@ -251,7 +251,7 @@ namespace RE
 		void LoadCStringAsFixedString(BSFixedString& a_string)
 		{
 			using func_t = decltype(&NiStream::LoadCStringAsFixedString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(217160, 2270585) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(217160, 2270585) };  // VR: tested
 			return func(this, a_string);
 		}
 
@@ -261,7 +261,7 @@ namespace RE
 		void SaveCString(const char* a_string)
 		{
 			using func_t = decltype(&NiStream::SaveCString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(590316, 2270582) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(590316, 2270582) };  // VR: tested
 			return func(this, a_string);
 		}
 

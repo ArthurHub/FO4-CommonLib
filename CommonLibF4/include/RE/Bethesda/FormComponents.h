@@ -1262,7 +1262,7 @@ namespace RE
 		static void LoadMessageIcon(BGSMessageIcon* a_icon, TESFile* a_file)
 		{
 			using func_t = decltype(&BGSMessageIcon::LoadMessageIcon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1367951, 2192785) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367951, 2192785) };  // VR: tested
 			return func(a_icon, a_file);
 		}
 

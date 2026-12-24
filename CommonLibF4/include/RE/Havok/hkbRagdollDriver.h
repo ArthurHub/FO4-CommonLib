@@ -133,7 +133,7 @@ namespace RE
 		void MapHighResPoseLocalToLowResPoseLocal(const hkQsTransformf* a_highResPoseLocal, std::int32_t a_numHighRes, hkQsTransformf* a_lowResPoseLocal, std::int32_t a_numLowRes)
 		{
 			using func_t = decltype(&hkbRagdollDriver::MapHighResPoseLocalToLowResPoseLocal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1116532, 2258042) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1116532, 2258042) };  // VR: tested
 			return func(this, a_highResPoseLocal, a_numHighRes, a_lowResPoseLocal, a_numLowRes);
 		}
 
@@ -143,7 +143,7 @@ namespace RE
 		void InitRagdollPoseAndVelocity(const hkbContext& a_context, const hkbGeneratorOutput& a_output, float a_timestep)
 		{
 			using func_t = decltype(&hkbRagdollDriver::InitRagdollPoseAndVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(370522, 2258044) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(370522, 2258044) };  // VR: tested
 			return func(this, a_context, a_output, a_timestep);
 		}
 
@@ -201,7 +201,7 @@ namespace RE
 		inline void DriveControllerToPose(hkbPhysicsInterface* a_physicsInterface, hkbRagdollControllerSetup& a_setup, hkbRagdollControllerInstanceSetup& a_instanceSetup, hkbRagdollControllerData& a_data, bool a_isActive, float* a_boneWeights, std::int32_t a_numBones, float a_deltaTime, hkQsTransformf* a_poseLocal, std::int32_t a_numPoseLocal, hkQsTransformf& a_worldFromModel, hkbRagdollController*& a_controller)
 		{
 			using func_t = decltype(&DriveControllerToPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(660257, 2261030) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(660257, 2261030) };  // VR: tested
 			return func(a_physicsInterface, a_setup, a_instanceSetup, a_data, a_isActive, a_boneWeights, a_numBones, a_deltaTime, a_poseLocal, a_numPoseLocal, a_worldFromModel, a_controller);
 		}
 	}
@@ -209,13 +209,14 @@ namespace RE
 	namespace hkbPhysicsUtils
 	{
 		/**
-		 * Moves the keyframed body a_rigidBody to a_position and a_rotation in a_deltaTime, by velocities.
+		 * Moves the keyframed body a_rigidBody to a_position and a_rotation by velocities that reach them in
+		 * 1 / a_invDeltaTime seconds: the callers pass the inverse of the step's time.
 		 */
-		inline void ApplyHardKeyFrame(hkbPhysicsInterface* a_physicsInterface, const hkVector4f& a_position, const hkQuaternionf& a_rotation, float a_deltaTime, hkReferencedObject* a_rigidBody)
+		inline void ApplyHardKeyFrame(hkbPhysicsInterface* a_physicsInterface, const hkVector4f& a_position, const hkQuaternionf& a_rotation, float a_invDeltaTime, hkReferencedObject* a_rigidBody)
 		{
 			using func_t = decltype(&ApplyHardKeyFrame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(401475, 2261039) };  // VR: checked
-			return func(a_physicsInterface, a_position, a_rotation, a_deltaTime, a_rigidBody);
+			static REL::Relocation<func_t> func{ REL::RelocationID(401475, 2261039) };  // VR: tested
+			return func(a_physicsInterface, a_position, a_rotation, a_invDeltaTime, a_rigidBody);
 		}
 	}
 

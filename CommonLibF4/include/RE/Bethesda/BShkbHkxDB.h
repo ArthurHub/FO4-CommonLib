@@ -42,7 +42,7 @@ namespace RE
 		[[nodiscard]] inline bool IsHkxDerivativeDBData(BSAnimationDBData& a_data)
 		{
 			using func_t = decltype(&IsHkxDerivativeDBData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(866220, 2256545) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(866220, 2256545) };  // VR: tested
 			return func(a_data);
 		}
 	}

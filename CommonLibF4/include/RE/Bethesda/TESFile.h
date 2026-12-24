@@ -212,6 +212,17 @@ namespace RE
 			return func(a_formID);
 		}
 
+		/**
+		 * Makes a_file the owner of a_formID in the engine's map of owned form IDs (GetFileForTempID answers it) and sets
+		 * the file's kTempIDOwner flag; RemoveFromOwnedIDMap takes the file's IDs out again.
+		 */
+		static void AddToOwnedIDMap(TESFormID a_formID, TESFile* a_file)
+		{
+			using func_t = decltype(&TESFile::AddToOwnedIDMap);
+			static REL::Relocation<func_t> func{ REL::VariantID(843085, 2192571, 0x139DB0) };  // VR: checked
+			return func(a_formID, a_file);
+		}
+
 		[[nodiscard]] std::uint32_t GetTESChunk()
 		{
 			using func_t = decltype(&TESFile::GetTESChunk);
@@ -262,12 +273,13 @@ namespace RE
 		static constexpr REL::RelocationID SetDependenciesCheckedID{ 702680, 2192511 };       // VR: tested
 
 		/**
-		 * Adds the file to TESDataHandler's file lists. It runs while the game loads its data files: called later, it breaks the loaded data.
+		 * Adds the file to TESDataHandler's file lists, and a checked file to the compiled files (AddCompiledFile). It runs
+		 * while the game loads its data files: a file the handler lists already is left as it is.
 		 */
 		void AddToDataHandler()
 		{
 			using func_t = decltype(&TESFile::AddToDataHandler);
-			static REL::Relocation<func_t> func{ REL::RelocationID(63159, 2714705) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(63159, 2714705) };  // VR: tested
 			return func(this);
 		}
 
@@ -385,7 +397,7 @@ namespace RE
 		void RemoveFromOwnedIDMap()
 		{
 			using func_t = decltype(&TESFile::RemoveFromOwnedIDMap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(722648, 2192574) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(722648, 2192574) };  // VR: tested
 			return func(this);
 		}
 
@@ -395,7 +407,7 @@ namespace RE
 		void SetCompileIndex(std::uint8_t a_index)
 		{
 			using func_t = decltype(&TESFile::SetCompileIndex);
-			static REL::Relocation<func_t> func{ REL::VariantID(861150, 2192513, 0x1371A0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(861150, 2192513, 0x1371A0) };  // VR: tested
 			return func(this, a_index);
 		}
 

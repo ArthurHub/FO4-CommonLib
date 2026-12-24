@@ -196,7 +196,7 @@ namespace RE
 		hknpWorld(hknpWorldCinfo& a_cinfo)
 		{
 			typedef hknpWorld*             func_t(hknpWorld*, hknpWorldCinfo&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(864328, 2255669) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(864328, 2255669) };  // VR: tested
 			func(this, a_cinfo);
 		}
 
@@ -204,7 +204,7 @@ namespace RE
 		~hknpWorld()
 		{
 			typedef void                   func_t(hknpWorld*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(748654, 2255670) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(748654, 2255670) };  // VR: tested
 			func(this);
 		}
 
@@ -909,7 +909,7 @@ namespace RE
 		void StepCollide(hknpStepInput& a_input, void* a_taskQueue, void*& a_solverData)
 		{
 			typedef void                   func_t(hknpWorld*, hknpStepInput&, void*, void*&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(687604, 2255676) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(687604, 2255676) };  // VR: tested
 			func(this, a_input, a_taskQueue, a_solverData);
 		}
 

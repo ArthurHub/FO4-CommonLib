@@ -331,7 +331,7 @@ namespace RE
 		bool ChangeWorld(bhkWorld& a_newWorld, hkTransformf& a_transform)
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*, bhkWorld&, hkTransformf&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(153808, 2278021) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(153808, 2278021) };  // VR: tested
 			return func(this, a_newWorld, a_transform);
 		}
 
@@ -390,7 +390,7 @@ namespace RE
 		[[nodiscard]] hknpPhysicsSystemConstraintDesc* GetConstraintCinfo(std::uint32_t a_index)
 		{
 			using func_t = decltype(&bhkPhysicsSystem::GetConstraintCinfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1017277, 2278025) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1017277, 2278025) };  // VR: tested
 			return func(this, a_index);
 		}
 

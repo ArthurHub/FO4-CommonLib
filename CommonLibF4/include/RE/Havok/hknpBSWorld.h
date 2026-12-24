@@ -248,7 +248,7 @@ namespace RE
 		void DeferActivationForPendingBody(hknpBodyId a_bodyId)
 		{
 			using func_t = decltype(&hknpBSWorld::DeferActivationForPendingBody);
-			static REL::Relocation<func_t> func{ REL::RelocationID(565322, 2277696) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(565322, 2277696) };  // VR: tested
 			return func(this, a_bodyId);
 		}
 
@@ -258,7 +258,7 @@ namespace RE
 		void SetScaledConvexShapeScale(hknpBodyId a_bodyId, hknpScaledConvexShape* a_shape, const hkVector4f& a_scale, hknpShape::ScaleMode a_mode)
 		{
 			using func_t = decltype(&hknpBSWorld::SetScaledConvexShapeScale);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1045112, 2277686) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1045112, 2277686) };  // VR: tested
 			return func(this, a_bodyId, a_shape, a_scale, a_mode);
 		}
 

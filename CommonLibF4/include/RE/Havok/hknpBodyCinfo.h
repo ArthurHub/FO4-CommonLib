@@ -48,8 +48,8 @@ namespace RE
 	struct hknpBodyQualityIdDiscriminant;
 
 	/// Motion ID handle — indexes into the world's motion array.
-	/// 0x7FFFFFFF = auto-assign (not recommended — prefer explicit AllocateMotion).
-	/// 0 = shared static motion (for static bodies only).
+	/// 0 = the world's static motion: a static body's. 0x7FFFFFFF (the cinfo constructor's) is no motion and no
+	/// auto-assign: createBody hands any ID but 0 to addBodyToMotion unchecked, which crashes on it.
 	struct hknpMotionId :
 		public hkHandle<std::uint32_t, 0x7FFF'FFFF, hknpMotionIdBaseDiscriminant>
 	{
@@ -104,7 +104,7 @@ namespace RE
 		// members
 		const hknpShape* shape;     // 00 — collision shape (raw pointer, NOT ref-counted here)
 		hknpBodyId       bodyId;    // 08 — 0x7FFFFFFF = auto-assign (default)
-		hknpMotionId     motionId;  // 0C — motion slot index (MUST set for non-static bodies)
+		hknpMotionId     motionId;  // 0C — motion slot index: CreateMotion's for a moving body, 0 for a static one
 		// RENAMED: was motionPropertiesId. To make a body keyframed, set the preset in its motion's creation info (hknpMotionCinfo) or call
 		// hknpBSWorld::SetBodyKeyframed. MOVED: qualityId was the name of the byte at 0x50, which is spuFlags.
 		std::uint8_t       qualityId;                   // 10 — an index into the world's quality library, 0xFF = 0 for a static body, 3 for another

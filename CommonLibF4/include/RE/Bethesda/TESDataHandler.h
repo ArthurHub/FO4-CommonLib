@@ -290,12 +290,13 @@ namespace RE
 
 		/**
 		 * Data load only (see CompileFilesID): adds a file to the compiled files and gives it its compile index (VR:
-		 * to loadedMods). A file already there is left alone. FalloutVRESL replaces it on VR.
+		 * to loadedMods). A file already there is left alone. On VR an ESL loader replaces it: FalloutVRESL
+		 * branches from its start, Daytripper4's SmallFileLoader rewrites it past the first 6 bytes.
 		 */
 		void AddCompiledFile(TESFile* a_file)
 		{
 			using func_t = decltype(&TESDataHandler::AddCompiledFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(118217, 2192312) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(118217, 2192312) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -316,7 +317,7 @@ namespace RE
 		void HotLoadPlugin(const char* a_filename)
 		{
 			using func_t = decltype(&TESDataHandler::HotLoadPlugin);
-			static REL::Relocation<func_t> func{ REL::VariantID(1581792, 2192345, 0x123490) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1581792, 2192345, 0x123490) };  // VR: tested
 			return func(this, a_filename);
 		}
 
