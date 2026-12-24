@@ -24,6 +24,12 @@
 
 namespace RE
 {
+	class LipSynchAnim;
+	namespace MagicSystem
+	{
+		enum class CastingSource;
+	}
+
 	enum class ACTOR_CRITICAL_STAGE;
 	enum class ACTOR_LIFE_STATE;
 	enum class ATTACK_STATE_ENUM;
@@ -489,6 +495,16 @@ namespace RE
 			using func_t = decltype(&EquippedWeaponData::SetupFireSounds);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1468462, 2232275) };
 			return func(this, a_actor, a_weapon);
+		}
+
+		/**
+		* Stops the weapon's attack and reverb sounds when they loop.
+		*/
+		void StopLoopingFireSounds()
+		{
+			using func_t = decltype(&EquippedWeaponData::StopLoopingFireSounds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(815659, 2232277) };  // VR: checked
+			return func(this);
 		}
 
 		// members
@@ -1439,6 +1455,88 @@ namespace RE
 			using func_t = decltype(&AIProcess::AddQueuedItem);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1338223, 2232307) };  // VR: tested
 			return func(this, a_actor, a_equip, a_object, a_params);
+		}
+
+		/**
+		* The lip animation of the line the actor speaks; null until its lip file is loaded.
+		*/
+		[[nodiscard]] const LipSynchAnim* GetLipAnim() const
+		{
+			using func_t = decltype(&AIProcess::GetLipAnim);
+			static REL::Relocation<func_t> func{ REL::RelocationID(378523, 2231859) };  // VR: checked
+			return func(this);
+		}
+
+		void SetPitch(float a_pitch)
+		{
+			using func_t = decltype(&AIProcess::SetPitch);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1558929, 2232370) };  // VR: checked
+			return func(this, a_pitch);
+		}
+
+		void SetPitchRotationSpeed(float a_speed)
+		{
+			using func_t = decltype(&AIProcess::SetPitchRotationSpeed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(494583, 2232376) };  // VR: checked
+			return func(this, a_speed);
+		}
+
+		void SetRoll(float a_roll)
+		{
+			using func_t = decltype(&AIProcess::SetRoll);
+			static REL::Relocation<func_t> func{ REL::RelocationID(149300, 2232372) };  // VR: checked
+			return func(this, a_roll);
+		}
+
+		void SetRollRotationSpeed(float a_speed)
+		{
+			using func_t = decltype(&AIProcess::SetRollRotationSpeed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(667688, 2232378) };  // VR: checked
+			return func(this, a_speed);
+		}
+
+		void SetHeadingRotationSpeed(float a_speed)
+		{
+			using func_t = decltype(&AIProcess::SetHeadingRotationSpeed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(321930, 2232374) };  // VR: checked
+			return func(this, a_speed);
+		}
+
+		void SetStaggerMagnitude(float a_magnitude)
+		{
+			using func_t = decltype(&AIProcess::SetStaggerMagnitude);
+			static REL::Relocation<func_t> func{ REL::RelocationID(820386, 2231846) };  // VR: checked
+			return func(this, a_magnitude);
+		}
+
+		/**
+		* Collects the cloth extra data of the actor's 3D again.
+		*/
+		void RefreshClothExtraDataCache(const Actor& a_actor)
+		{
+			using func_t = decltype(&AIProcess::RefreshClothExtraDataCache);
+			static REL::Relocation<func_t> func{ REL::RelocationID(340568, 2232486) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		* The face animation data of the actor's head; null without one.
+		*/
+		[[nodiscard]] BSFaceGenAnimationData* GetFaceAnimationData(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::GetFaceAnimationData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(557396, 2232299) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		* The reference the actor's head tracks now; the null handle for none.
+		*/
+		[[nodiscard]] ObjectRefHandle GetCurrentHeadTrackTarget() const
+		{
+			using func_t = decltype(&AIProcess::GetCurrentHeadTrackTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(940055, 2231966) };  // VR: checked
+			return func(this);
 		}
 
 		// members
@@ -3627,6 +3725,138 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		* Restores the actor's health over time by the elapsed game time, as its update does.
+		*/
+		void RestoreHealth(float a_delta)
+		{
+			using func_t = decltype(&Actor::RestoreHealth);
+			static REL::Relocation<func_t> func{ REL::RelocationID(90360, 2230971) };  // VR: checked
+			return func(this, a_delta);
+		}
+
+		/**
+		* Updates the actor's magic: its casters, effects and magic item timers, for a_delta seconds.
+		*/
+		void UpdateMagic(float a_delta)
+		{
+			using func_t = decltype(&Actor::UpdateMagic);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1275301, 2231313) };  // VR: checked
+			return func(this, a_delta);
+		}
+
+		/**
+		* Takes the actor out of a_faction.
+		*/
+		void RemoveFaction(TESFaction* a_faction)
+		{
+			using func_t = decltype(&Actor::RemoveFaction);
+			static REL::Relocation<func_t> func{ REL::VariantID(862355, 2230115, 0xDF5470) };  // VR: checked
+			return func(this, a_faction);
+		}
+
+		/**
+		* Adds a_spell to the actor's spell list; false when it has it already.
+		*/
+		[[nodiscard]] bool AddSpell(SpellItem* a_spell)
+		{
+			using func_t = decltype(&Actor::AddSpell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1433810, 2231252) };  // VR: checked
+			return func(this, a_spell);
+		}
+
+		/**
+		* Removes a_spell from the actor's spell list; false when it didn't have it.
+		*/
+		[[nodiscard]] bool RemoveSpell(SpellItem* a_spell)
+		{
+			using func_t = decltype(&Actor::RemoveSpell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1500183, 2231253) };  // VR: checked
+			return func(this, a_spell);
+		}
+
+		/**
+		* Whether the actor trades now: a vendor faction within its hours, conditions and location, with
+		* something to buy or sell (the GetOffersServicesNow condition).
+		*/
+		[[nodiscard]] bool CalculateOffersServices()
+		{
+			using func_t = decltype(&Actor::CalculateOffersServices);
+			static REL::Relocation<func_t> func{ REL::VariantID(870693, 2230004, 0xDE7B60) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Whether the actor can be knocked down now (its knock state, race and graph allow it).
+		*/
+		[[nodiscard]] bool CanKnockDown(bool a_arg1)
+		{
+			using func_t = decltype(&Actor::CanKnockDown);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1408026, 2229906) };  // VR: checked
+			return func(this, a_arg1);
+		}
+
+		/**
+		* Whether the actor can fire the weapon at a_index now: no attack in progress and the attack is ready.
+		*/
+		[[nodiscard]] bool CanRangedAttack(BGSEquipIndex a_index) const
+		{
+			using func_t = decltype(&Actor::CanRangedAttack);
+			static REL::Relocation<func_t> func{ REL::RelocationID(525124, 2231131) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		* The weapon's fire location for a stance and aim angles, from the equipped weapon's fire location data;
+		* false and a zero offset without one.
+		*/
+		[[nodiscard]] bool GetFireLocationOffset(BGSEquipIndex a_index, const ActorStance& a_stance, const NiPoint2& a_aimAngles, NiPoint3& a_offset)
+		{
+			using func_t = decltype(&Actor::GetFireLocationOffset);
+			static REL::Relocation<func_t> func{ REL::RelocationID(210509, 2231168) };  // VR: checked
+			return func(this, a_index, a_stance, a_aimAngles, a_offset);
+		}
+
+		/**
+		* The casting source of an equip slot: always the right hand (1) in Fallout 4.
+		*/
+		[[nodiscard]] MagicSystem::CastingSource GetMagicCastingSource(const BGSEquipSlot* a_slot) const
+		{
+			using func_t = MagicSystem::CastingSource (Actor::*)(const BGSEquipSlot*) const;
+			static REL::Relocation<func_t> func{ REL::RelocationID(1255266, 2718366) };  // VR: checked
+			return func(this, a_slot);
+		}
+
+		/**
+		* The casting source of an equip index: always the right hand (1) in Fallout 4.
+		*/
+		[[nodiscard]] MagicSystem::CastingSource GetMagicCastingSource(BGSEquipIndex a_index) const
+		{
+			using func_t = MagicSystem::CastingSource (Actor::*)(BGSEquipIndex) const;
+			static REL::Relocation<func_t> func{ REL::RelocationID(111722, 2718367) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		* The equip slot spells of a casting source equip into: the default equip index's slot.
+		*/
+		[[nodiscard]] const BGSEquipSlot* GetMagicEquipSlot(MagicSystem::CastingSource a_source) const
+		{
+			using func_t = decltype(&Actor::GetMagicEquipSlot);
+			static REL::Relocation<func_t> func{ REL::RelocationID(377702, 2231265) };  // VR: checked
+			return func(this, a_source);
+		}
+
+		/**
+		* Whether the actor is in a bash attack.
+		*/
+		[[nodiscard]] bool IsBashing() const
+		{
+			using func_t = decltype(&Actor::IsBashing);
+			static REL::Relocation<func_t> func{ REL::RelocationID(113793, 2231126) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		NiTFlags<std::uint32_t, Actor>                   niFlags;                      // 2D0
 		float                                            updateTargetTimer;            // 2D4
@@ -3944,6 +4174,26 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::PatrolActorPackageData };
 		static constexpr auto VTABLE{ VTABLE::PatrolActorPackageData };
+
+		/**
+		* Starts the patrol at the patrol point nearest a_position.
+		*/
+		void StartAtNearestPoint(const NiPoint3& a_position, bool a_arg2, bool a_arg3)
+		{
+			using func_t = decltype(&PatrolActorPackageData::StartAtNearestPoint);
+			static REL::Relocation<func_t> func{ REL::RelocationID(720250, 2235059) };  // VR: checked
+			return func(this, a_position, a_arg2, a_arg3);
+		}
+
+		/**
+		* Makes the patrol point at a_index the current one.
+		*/
+		void SetCurrentReference(std::uint32_t a_index, bool a_arg2)
+		{
+			using func_t = decltype(&PatrolActorPackageData::SetCurrentReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1172305, 2235058) };  // VR: checked
+			return func(this, a_index, a_arg2);
+		}
 
 		// members
 		std::uint8_t unk08[0x38];  // 08

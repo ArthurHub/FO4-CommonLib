@@ -20,6 +20,8 @@
 
 namespace RE
 {
+	struct WeaponFiredEvent;
+
 	enum class CHUNK_ID;
 	enum class WEAPON_RUMBLE_PATTERN;
 
@@ -982,6 +984,16 @@ namespace RE
 		{
 			return weaponData.flags.all(
 				WEAPON_FLAGS::kEmbeddedWeapon);
+		}
+
+		/**
+		* Adds a sink to the weapon fired event source.
+		*/
+		static void RegisterWeaponFiredEvent(BSTEventSink<WeaponFiredEvent>* a_sink)
+		{
+			using func_t = decltype(&TESObjectWEAP::RegisterWeaponFiredEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(528622, 2198914) };  // VR: checked
+			return func(a_sink);
 		}
 
 		// members

@@ -26,6 +26,26 @@ namespace RE
 		public:
 			~Struct();
 
+			/**
+			* Builds the struct's variables from its type's defaults.
+			*/
+			void Construct()
+			{
+				using func_t = decltype(&Struct::Construct);
+				static REL::Relocation<func_t> func{ REL::RelocationID(459744, 2314964) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			* Writes the struct as Papyrus prints it.
+			*/
+			void CastToString(char* a_buffer, std::uint32_t a_bufferSize, bool a_handleOnly)
+			{
+				using func_t = decltype(&Struct::CastToString);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1223123, 2314958) };  // VR: checked
+				return func(this, a_buffer, a_bufferSize, a_handleOnly);
+			}
+
 			// members
 			BSSpinLock                      structLock;           // 04
 			BSTSmartPointer<StructTypeInfo> type;                 // 10

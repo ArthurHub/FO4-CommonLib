@@ -76,6 +76,70 @@ namespace RE
 			return func(this, a_effectiveness, a_targetCount, a_source, a_noHitEffectArt, a_hostileEffectivenessOnly);
 		}
 
+		/**
+		* Starts charging the current spell (its charge sounds and art).
+		*/
+		void StartCharge()
+		{
+			using func_t = decltype(&MagicCaster::StartCharge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(873891, 2226329) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Starts casting the current spell.
+		*/
+		void StartCast()
+		{
+			using func_t = decltype(&MagicCaster::StartCast);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1219769, 2226331) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Releases the charged spell; false when nothing was cast.
+		*/
+		[[nodiscard]] bool ReleaseCast(TESBoundObject* a_source, bool a_arg2)
+		{
+			using func_t = decltype(&MagicCaster::ReleaseCast);
+			static REL::Relocation<func_t> func{ REL::RelocationID(549963, 2226293) };  // VR: checked
+			return func(this, a_source, a_arg2);
+		}
+
+		/**
+		* Interrupts the spell being charged or cast.
+		*/
+		void InterruptCast(bool a_refund)
+		{
+			using func_t = decltype(&MagicCaster::InterruptCast);
+			static REL::Relocation<func_t> func{ REL::RelocationID(788485, 2226294) };  // VR: checked
+			return func(this, a_refund);
+		}
+
+		/**
+		* The reference the caster aims at; null clears it.
+		*/
+		void SetDesiredTarget(TESObjectREFR* a_target)
+		{
+			using func_t = decltype(&MagicCaster::SetDesiredTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1329374, 2226311) };  // VR: checked
+			return func(this, a_target);
+		}
+
+		void PrepareCastingSounds(MagicItem* a_spell)
+		{
+			using func_t = decltype(&MagicCaster::PrepareCastingSounds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1433285, 2226324) };  // VR: checked
+			return func(this, a_spell);
+		}
+
+		void PlayReleaseSound(MagicItem* a_spell)
+		{
+			using func_t = decltype(&MagicCaster::PlayReleaseSound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1013036, 2226340) };  // VR: checked
+			return func(this, a_spell);
+		}
+
 		// members
 		BSTArray<BSSoundHandle> sounds;             // 08
 		ObjectRefHandle         desiredTarget;      // 20

@@ -249,6 +249,46 @@ namespace RE
 
 				//bool StackExists(std::uint32_t stack_id);
 
+				/**
+				* Cleans every unneeded object, array and struct now, as a save does.
+				*/
+				void ForceFullGarbageCollection()
+				{
+					using func_t = decltype(&VirtualMachine::ForceFullGarbageCollection);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1202197, 2315243) };  // VR: checked
+					return func(this);
+				}
+
+				/**
+				* One frame's cleanup of objects nothing holds, within a_budget milliseconds.
+				*/
+				[[nodiscard]] std::uint64_t ProcessUnneededObjectCleanup(float a_budget)
+				{
+					using func_t = decltype(&VirtualMachine::ProcessUnneededObjectCleanup);
+					static REL::Relocation<func_t> func{ REL::RelocationID(925208, 2315242) };  // VR: checked
+					return func(this, a_budget);
+				}
+
+				/**
+				* One frame's cleanup of arrays nothing holds, within a_budget milliseconds.
+				*/
+				[[nodiscard]] bool ProcessArrayCleanup(float a_budget)
+				{
+					using func_t = decltype(&VirtualMachine::ProcessArrayCleanup);
+					static REL::Relocation<func_t> func{ REL::RelocationID(780305, 2315239) };  // VR: checked
+					return func(this, a_budget);
+				}
+
+				/**
+				* One frame's cleanup of structs nothing holds, within a_budget milliseconds.
+				*/
+				[[nodiscard]] bool ProcessStructCleanup(float a_budget)
+				{
+					using func_t = decltype(&VirtualMachine::ProcessStructCleanup);
+					static REL::Relocation<func_t> func{ REL::RelocationID(155003, 2315240) };  // VR: checked
+					return func(this, a_budget);
+				}
+
 				// members
 				ErrorLogger*                                               errorLogger;                 // 0080
 				IMemoryPagePolicy*                                         memoryPagePolicy;            // 0088

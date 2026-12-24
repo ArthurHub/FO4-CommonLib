@@ -137,6 +137,26 @@ namespace RE
 			return func(this, a_actor, a_LOSCount);
 		}
 
+		/**
+		* The process lists' system time clock, in seconds.
+		*/
+		[[nodiscard]] float GetSystemTimeClock() const
+		{
+			using func_t = decltype(&ProcessLists::GetSystemTimeClock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(689807, 2234046) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Updates the cloth simulation level of detail of one actor.
+		*/
+		void UpdateClothLOD(Actor& a_actor, float a_distanceSquared, float a_arg3, std::uint32_t& a_count, float& a_timing)
+		{
+			using func_t = decltype(&ProcessLists::UpdateClothLOD);
+			static REL::Relocation<func_t> func{ REL::RelocationID(440241, 2234079) };  // VR: checked
+			return func(this, a_actor, a_distanceSquared, a_arg3, a_count, a_timing);
+		}
+
 		// members
 		BSSemaphore                             movementSyncSema;               // 010
 		float                                   crimeUpdateTimer;               // 018

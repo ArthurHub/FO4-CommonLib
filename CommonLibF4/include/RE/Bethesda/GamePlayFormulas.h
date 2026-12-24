@@ -2,6 +2,9 @@
 
 namespace RE
 {
+	class TBO_InstanceData;
+	class TESObjectARMO;
+
 	class ActorValueInfo;
 
 	enum class LOCK_LEVEL;
@@ -139,6 +142,26 @@ namespace RE
 			using func_t = decltype(&GamePlayFormulas::GetLockXPReward);
 			static REL::Relocation<func_t> func{ REL::RelocationID(880926, 2209070) };
 			return func(a_lockLevel);
+		}
+
+		/**
+		* The armor rating bonus of an item's health.
+		*/
+		[[nodiscard]] inline float CalculateItemHealthArmorBonus(float a_health, TESObjectARMO* a_armor, TBO_InstanceData* a_data)
+		{
+			using func_t = decltype(&CalculateItemHealthArmorBonus);
+			static REL::Relocation<func_t> func{ REL::RelocationID(518806, 2209088) };  // VR: checked
+			return func(a_health, a_armor, a_data);
+		}
+
+		/**
+		* The movement speed multiplier of a carried weight.
+		*/
+		[[nodiscard]] inline float GetHavokMovementMult(float a_weight)
+		{
+			using func_t = decltype(&GetHavokMovementMult);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1046117, 2209053) };  // VR: checked
+			return func(a_weight);
 		}
 	}
 }

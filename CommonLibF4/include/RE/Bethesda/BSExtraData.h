@@ -327,6 +327,16 @@ namespace RE
 		{
 			class Item;
 		}
+
+		/**
+		* For each of the part's attach points, detaches the first node of that name under a_root.
+		*/
+		inline void DetachParentsAddedByNode(NiPointer<NiAVObject>& a_part, NiNode& a_root)
+		{
+			using func_t = decltype(&DetachParentsAddedByNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1548116, 2197536) };  // VR: checked
+			return func(a_part, a_root);
+		}
 	}
 
 	class __declspec(novtable) BSExtraData
@@ -4596,6 +4606,16 @@ namespace RE
 			using func_t = decltype(&ExtraDataList::UpdateDistantData);
 			static REL::Relocation<func_t> func{ REL::VariantID(943684, 2190155, 0x897A0) };  // VR: tested
 			return func(this, a_land, a_point);
+		}
+
+		/**
+		* Whether a_ref may use this patrol point.
+		*/
+		[[nodiscard]] bool GetPatrolRefCanBeUsedBy(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&ExtraDataList::GetPatrolRefCanBeUsedBy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(17487, 2190441) };  // VR: checked
+			return func(this, a_ref);
 		}
 
 		// members

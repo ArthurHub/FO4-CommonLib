@@ -11,6 +11,9 @@
 
 namespace RE::BSResource
 {
+	class ArchiveFoundStreamCB;
+	class Location;
+
 	namespace Archive2
 	{
 		// A file opened in an archive.
@@ -700,4 +703,14 @@ namespace RE::BSResource
 		bool Unk_01(const ID& a_id, void* a_name) override;  // 01
 	};
 	static_assert(sizeof(ArchiveIDConverter) == 0x10);
+
+	/**
+	* Opens an archive in a location and registers it with the index (RegisteredEvent).
+	*/
+	inline void Register(const char* a_name, Location* a_location, ArchiveFoundStreamCB* a_callback)
+	{
+		using func_t = decltype(&Register);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1566228, 2269272) };  // VR: checked
+		return func(a_name, a_location, a_callback);
+	}
 }

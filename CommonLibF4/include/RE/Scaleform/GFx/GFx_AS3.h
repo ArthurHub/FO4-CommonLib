@@ -325,6 +325,16 @@ namespace RE::Scaleform::GFx::AS3
 			VStruct     VS;
 		};
 
+		/**
+		* Makes the value an int.
+		*/
+		void SetSInt32(std::int32_t a_value)
+		{
+			using func_t = decltype(&Value::SetSInt32);
+			static REL::Relocation<func_t> func{ REL::RelocationID(577919, 2286610) };  // VR: checked
+			return func(this, a_value);
+		}
+
 		// members
 		std::uint32_t flags;  // 00
 		Extra         bonus;  // 08

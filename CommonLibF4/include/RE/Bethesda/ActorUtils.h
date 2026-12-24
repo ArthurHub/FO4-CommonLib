@@ -79,5 +79,25 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1037816, 2227168) };  // VR: tested
 			return func(a_ref);
 		}
+
+		/**
+		* Rebuilds the actor's typed resistances from its race, class and worn armor.
+		*/
+		inline void CalculateDamageTypeResistances(Actor& a_actor)
+		{
+			using func_t = decltype(&CalculateDamageTypeResistances);
+			static REL::Relocation<func_t> func{ REL::RelocationID(886654, 2227187) };  // VR: checked
+			return func(a_actor);
+		}
+
+		/**
+		* The weight of the actor's drawn weapon.
+		*/
+		[[nodiscard]] inline float GetDrawnWeaponWeight(Actor& a_actor)
+		{
+			using func_t = decltype(&GetDrawnWeaponWeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(976736, 2227193) };  // VR: checked
+			return func(a_actor);
+		}
 	}
 }

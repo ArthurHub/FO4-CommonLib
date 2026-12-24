@@ -727,6 +727,16 @@ namespace RE
 			return func(this, a_object, a_stackID, a_owner);
 		}
 
+		/**
+		* Adds a whole inventory item (its object and stacks) to the list.
+		*/
+		void AddItem(BGSInventoryItem& a_item)
+		{
+			using func_t = void (BGSInventoryList::*)(BGSInventoryItem&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(29892, 2194161) };  // VR: checked
+			return func(this, a_item);
+		}
+
 		// members
 		BSTArray<BGSInventoryItem> data;          // 58
 		float                      cachedWeight;  // 70
@@ -907,6 +917,16 @@ namespace RE
 			using func_t = decltype(&BipedAnim::SetObjectGraphVariableInt);
 			static REL::Relocation<func_t> func{ REL::RelocationID(831035, 2194367) };  // VR: tested
 			return func(this, a_bipedObject, a_variable, a_value);
+		}
+
+		/**
+		* Removes the weapon in a biped slot, with its buffered objects.
+		*/
+		void RemoveBipedWeapon(BIPED_OBJECT a_slot, bool a_queue3DTasks)
+		{
+			using func_t = decltype(&BipedAnim::RemoveBipedWeapon);
+			static REL::Relocation<func_t> func{ REL::RelocationID(919473, 2194354) };  // VR: checked
+			return func(this, a_slot, a_queue3DTasks);
 		}
 
 		// members
@@ -2959,6 +2979,16 @@ namespace RE
 		{
 			using func_t = decltype(&Explosion::ProcessTargets);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1146379, 2236664) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		* Starts the explosion's sounds and camera shake once its 3D is there.
+		*/
+		void CheckInit3D()
+		{
+			using func_t = decltype(&Explosion::CheckInit3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1166533, 2236681) };  // VR: checked
 			return func(this);
 		}
 

@@ -209,6 +209,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::HUDQuickContainer };
 		static constexpr auto VTABLE{ VTABLE::HUDQuickContainer };
 
+		/**
+		* Rebuilds the quick loot hints' keys from the control mappings.
+		*/
+		void RefreshRolloverIconsFromMappings()
+		{
+			using func_t = decltype(&HUDQuickContainer::RefreshRolloverIconsFromMappings);
+			static REL::Relocation<func_t> func{ REL::VariantID(1159721, 2221575, 0xA8C800) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::byte unkF8[0x760];  // VR F8

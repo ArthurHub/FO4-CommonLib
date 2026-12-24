@@ -197,6 +197,36 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(394098, 2201185, 0x3F8BB0) };  // VR: tested
 			return func(a_ref, a_descriptor);
 		}
+
+		/**
+		* The battle music default object.
+		*/
+		[[nodiscard]] static BGSMusicType* QBattleMusic()
+		{
+			using func_t = decltype(&BGSAudio::QBattleMusic);
+			static REL::Relocation<func_t> func{ REL::RelocationID(172779, 2214787) };  // VR: checked
+			return func();
+		}
+
+		/**
+		* The death music default object.
+		*/
+		[[nodiscard]] static BGSMusicType* QDeathMusic()
+		{
+			using func_t = decltype(&BGSAudio::QDeathMusic);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1489111, 2214788) };  // VR: checked
+			return func();
+		}
+
+		/**
+		* The dungeon cleared music default object.
+		*/
+		[[nodiscard]] static BGSMusicType* QDungeonClearedMusic()
+		{
+			using func_t = decltype(&BGSAudio::QDungeonClearedMusic);
+			static REL::Relocation<func_t> func{ REL::RelocationID(438275, 2214786) };  // VR: checked
+			return func();
+		}
 	};
 
 	// The sound a creature makes while it is awake, kept in its reference's ExtraCreatureAwakeSound.

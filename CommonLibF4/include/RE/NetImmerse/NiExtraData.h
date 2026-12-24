@@ -9,6 +9,8 @@ namespace RE
 {
 	class BSGeometry;
 
+	class hclBSWorld;
+
 	class __declspec(novtable) NiExtraData :
 		public NiObject  // 00
 	{
@@ -207,6 +209,16 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSClothExtraData };
 		static constexpr auto VTABLE{ VTABLE::BSClothExtraData };
+
+		/**
+		* Moves the cloth into a_world.
+		*/
+		void SetWorld(hclBSWorld* a_world)
+		{
+			using func_t = decltype(&BSClothExtraData::SetWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(19064, 2278307) };  // VR: checked
+			return func(this, a_world);
+		}
 
 		// members
 		std::uint8_t unk18[0x68];  // 18

@@ -56,6 +56,16 @@ namespace RE
 			return func(this, a_buffer, a_beginTagFormat, a_endTagFormat, a_magnitude, a_duration);
 		}
 
+		/**
+		* The effect's magicka cost for a_caster.
+		*/
+		[[nodiscard]] float GetCost(Actor* a_caster) const
+		{
+			using func_t = decltype(&EffectItem::GetCost);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1575288, 2189610) };  // VR: checked
+			return func(this, a_caster);
+		}
+
 		// members
 		EffectItemData data;           // 00
 		EffectSetting* effectSetting;  // 10

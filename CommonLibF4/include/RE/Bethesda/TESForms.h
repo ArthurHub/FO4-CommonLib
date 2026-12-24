@@ -31,6 +31,7 @@
 namespace RE
 {
 	struct TESRegionList;
+	class TESGrassAreaParam;
 	class TESForm;
 	class TESObject;
 	class TESBoundObject;
@@ -3026,6 +3027,16 @@ namespace RE
 			return func(a_point);
 		}
 
+		/**
+		* The music of the cell, or of its location or worldspace.
+		*/
+		[[nodiscard]] BGSMusicType* GetMusicType() const
+		{
+			using func_t = decltype(&TESObjectCELL::GetMusicType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(445431, 2200270) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSSpinLock                             grassCreateLock;  // 30
 		BSSpinLock                             grassTaskLock;    // 38
@@ -3197,6 +3208,16 @@ namespace RE
 			using func_t = decltype(&TESObjectLAND::RemoveFromLandShaderBuffers);
 			static REL::Relocation<func_t> func{ REL::RelocationID(11899, 2715536, 11899, 4809833) };  // VR: tested
 			return func(a_land);
+		}
+
+		/**
+		* Fills a_params with the grass of the land's quad at (a_x, a_y), at most a_count; the count filled.
+		*/
+		[[nodiscard]] std::int32_t GetGrassParameters(std::int32_t a_x, std::int32_t a_y, TESGrassAreaParam* a_params, std::uint32_t a_count) const
+		{
+			using func_t = decltype(&TESObjectLAND::GetGrassParameters);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1348019, 2200055) };  // VR: checked
+			return func(this, a_x, a_y, a_params, a_count);
 		}
 
 		// members
@@ -3656,6 +3677,16 @@ namespace RE
 			float           zoomConstraints[2];      // 48
 		};
 		static_assert(sizeof(LoadNIFData) == 0x50);
+
+		/**
+		* Whether the screen's conditions hold on the player.
+		*/
+		[[nodiscard]] bool CanDisplay() const
+		{
+			using func_t = decltype(&TESLoadScreen::CanDisplay);
+			static REL::Relocation<func_t> func{ REL::RelocationID(78520, 2204239) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		TESCondition       conditions;   // 20

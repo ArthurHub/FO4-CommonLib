@@ -955,6 +955,16 @@ namespace RE
 			return func(this, a_alias, a_refs, a_event, a_timer, a_timedOut);
 		}
 
+		/**
+		* Whether the quest runs: started, not stopping and with no pending start.
+		*/
+		[[nodiscard]] bool IsRunning() const
+		{
+			using func_t = decltype(&TESQuest::IsRunning);
+			static REL::Relocation<func_t> func{ REL::VariantID(217396, 2192471, 0x131EB0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<BGSQuestInstanceText*>                                               instanceData;            // 038
 		std::uint32_t                                                                 currentInstanceID;       // 050

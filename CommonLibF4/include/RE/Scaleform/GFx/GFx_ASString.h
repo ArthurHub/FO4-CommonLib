@@ -12,9 +12,19 @@ namespace RE::Scaleform::GFx
 	public:
 		[[nodiscard]] ASStringNode* CreateStringNode(const char* a_str)
 		{
-			using func_t = decltype(&ASStringManager::CreateStringNode);
+			using func_t = ASStringNode* (ASStringManager::*)(const char*);
 			static REL::Relocation<func_t> func{ REL::RelocationID(419974, 2290014) };
 			return func(this, a_str);
+		}
+
+		/**
+		* A node for the first a_length bytes of a_str.
+		*/
+		[[nodiscard]] ASStringNode* CreateStringNode(const char* a_str, std::size_t a_length)
+		{
+			using func_t = ASStringNode* (ASStringManager::*)(const char*, std::size_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1335615, 2290017) };  // VR: checked
+			return func(this, a_str, a_length);
 		}
 
 		// members
@@ -54,6 +64,36 @@ namespace RE::Scaleform::GFx
 		const char* ToCStr() const noexcept
 		{
 			return node->data;
+		}
+
+		/**
+		* The length in characters (UTF-8 decoded).
+		*/
+		[[nodiscard]] std::uint32_t GetLength() const
+		{
+			using func_t = decltype(&ASConstString::GetLength);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1121735, 2290022) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* The character at a_index.
+		*/
+		[[nodiscard]] std::uint32_t GetCharAt(std::uint32_t a_index) const
+		{
+			using func_t = decltype(&ASConstString::GetCharAt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1481440, 2290020) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		* A node for the characters from a_start to a_end.
+		*/
+		[[nodiscard]] ASStringNode* SubstringNode(std::int32_t a_start, std::int32_t a_end) const
+		{
+			using func_t = decltype(&ASConstString::SubstringNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(441318, 2290032) };  // VR: checked
+			return func(this, a_start, a_end);
 		}
 	};
 	static_assert(sizeof(ASConstString) == 0x08);

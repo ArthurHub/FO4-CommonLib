@@ -1397,6 +1397,16 @@ namespace RE
 			return func(this, a_refr);
 		}
 
+		/**
+		* Collects the references under the console's cursor, as a click in the console does.
+		*/
+		static void CalculateConsolePickRefs()
+		{
+			using func_t = decltype(&Console::CalculateConsolePickRefs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(46678, 2248549) };  // VR: checked
+			return func();
+		}
+
 		// members
 		Rumble::AutoRumblePause* rumbleLock;  // E0
 		bool                     minimized;   // E8
@@ -2426,6 +2436,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		* Stops the vendor's dialogue and queues the barter menu with it, as Actor.ShowBarterMenu does.
+		*/
+		static void OpenBarterMenu(Actor& a_vendor)
+		{
+			using func_t = decltype(&BarterMenu::OpenBarterMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1391806, 2222699) };  // VR: checked
+			return func(a_vendor);
+		}
+
 		// members
 		BSTHashMap<InventoryInterface::Handle*, ItemBarterData*> barteredItems;              // 430, VR 450
 		msvc::unique_ptr<BSGFxShaderFXTarget>                    capsTransferInfo_mc;        // 460, VR 480
@@ -2595,6 +2615,16 @@ namespace RE
 		{
 			using func_t = decltype(&WorkbenchMenuBase::UpdateOptimizedAutoBuildInv);
 			static REL::Relocation<func_t> func{ REL::RelocationID(769581, 2224955) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		* Collects the components the workbench can use.
+		*/
+		void BuildSharedContainer()
+		{
+			using func_t = decltype(&WorkbenchMenuBase::BuildSharedContainer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(589226, 2224943) };  // VR: checked
 			return func(this);
 		}
 

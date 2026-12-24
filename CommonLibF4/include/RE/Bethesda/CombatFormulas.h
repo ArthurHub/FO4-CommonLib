@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class HitData;
+
 	class Actor;
 	class BGSBodyPart;
 
@@ -106,6 +108,16 @@ namespace RE
 			using func_t = decltype(&CombatFormulas::CalculateAimModelWobble);
 			static REL::Relocation<func_t> func{ REL::RelocationID(211411, 2209037) };  // VR: tested
 			return func(a_actor);
+		}
+
+		/**
+		* The action points a block of the hit drains.
+		*/
+		[[nodiscard]] inline float CalcBlockActionPointsDrain(HitData& a_hit)
+		{
+			using func_t = decltype(&CalcBlockActionPointsDrain);
+			static REL::Relocation<func_t> func{ REL::VariantID(1015274, 2209016, 0x64E850) };  // VR: checked
+			return func(a_hit);
 		}
 	}
 

@@ -13,6 +13,8 @@
 
 namespace RE
 {
+	class hkbAnimationBindingWithTriggers;
+
 	class bhkWorld;
 	class hkaAnimationBinding;
 	class hkaSkeleton;
@@ -221,6 +223,16 @@ namespace RE
 			using func_t = decltype(&RetrieveBindingFromContainer);
 			static REL::Relocation<func_t> func{ REL::RelocationID(517701, 2258079) };  // VR: tested
 			return func(a_container, a_binding, a_name);
+		}
+
+		/**
+		* Turns the animation's annotation tracks into the binding's triggers ("Event.payload" split at the dot).
+		*/
+		inline void ConvertAnimationAnnotations(const BSTHashMap<BSFixedString, std::int32_t>& a_eventIDs, hkbAnimationBindingWithTriggers& a_binding, const char* a_clip, const char* a_graph)
+		{
+			using func_t = decltype(&ConvertAnimationAnnotations);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1225653, 2258077) };  // VR: checked
+			return func(a_eventIDs, a_binding, a_clip, a_graph);
 		}
 	}
 

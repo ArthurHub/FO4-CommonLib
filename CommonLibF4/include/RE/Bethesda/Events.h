@@ -978,6 +978,36 @@ namespace RE
 			return func(a_aggressor, a_target, a_weapon, a_ammo);
 		}
 
+		/**
+		* Rolls the critical hit and adds its damage; the hit's callers read healthDamage right after.
+		*/
+		[[nodiscard]] float DetermineCriticalDamage()
+		{
+			using func_t = decltype(&HitData::DetermineCriticalDamage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(470088, 2236866) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* The stagger the hit causes.
+		*/
+		[[nodiscard]] STAGGER_MAGNITUDE CalculateStagger(Actor* a_aggressor, Actor* a_target)
+		{
+			using func_t = decltype(&HitData::CalculateStagger);
+			static REL::Relocation<func_t> func{ REL::RelocationID(271587, 2236854) };  // VR: checked
+			return func(this, a_aggressor, a_target);
+		}
+
+		/**
+		* Copies a_other into this hit.
+		*/
+		void Copy(const HitData& a_other)
+		{
+			using func_t = decltype(&HitData::Copy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(123210, 2236860) };  // VR: checked
+			return func(this, a_other);
+		}
+
 		// members
 		DamageImpactData                                                impactData;              // 00
 		ActorHandle                                                     aggressor;               // 40

@@ -16,6 +16,8 @@ namespace RE
 {
 	namespace BSScript
 	{
+		class Stack;
+
 		class ICachedErrorMessage;
 
 		struct LogEvent;
@@ -138,5 +140,15 @@ namespace RE
 			BSTHashMap<std::uint32_t, ErrorLogger::PerThreadErrorCounts> threadErrors;  // 70
 		};
 		static_assert(sizeof(ErrorLogger) == 0xA0);
+
+		/**
+		* Writes a Papyrus error as the log prints it: the text, then the stack's call trace.
+		*/
+		inline void FormatError(Stack* a_stack, const char* a_text, ErrorLogger::Severity a_severity, char* a_out, std::uint32_t a_outSize)
+		{
+			using func_t = decltype(&FormatError);
+			static REL::Relocation<func_t> func{ REL::RelocationID(986321, 2314742) };  // VR: checked
+			return func(a_stack, a_text, a_severity, a_out, a_outSize);
+		}
 	}
 }

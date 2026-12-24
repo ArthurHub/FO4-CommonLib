@@ -972,6 +972,16 @@ namespace RE
 		}
 #endif
 
+		/**
+		* Sets the player's level.
+		*/
+		void SetLevel(std::uint16_t a_level)
+		{
+			using func_t = decltype(&PlayerCharacter::SetLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1165377, 2232966) };  // VR: checked
+			return func(this, a_level);
+		}
+
 		// members
 #ifdef ENABLE_FALLOUT_VR
 		// f4sevr-port: VR layout, read out of Fallout4VR.exe 1.2.72's PlayerCharacter ctor (0xEED4F0),

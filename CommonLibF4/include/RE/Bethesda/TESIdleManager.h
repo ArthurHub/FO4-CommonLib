@@ -4,6 +4,9 @@
 
 namespace RE
 {
+	class BGSAction;
+	class TESObjectREFR;
+
 	class IDLE_ANIM_ROOT;
 	class TESObjectREFR;
 
@@ -37,6 +40,16 @@ namespace RE
 			using func_t = decltype(&TESIdleManager::GetIdleAnimRootOverrides);
 			static REL::Relocation<func_t> func{ REL::RelocationID(124829, 2207271) };  // VR: tested
 			return func(this, a_ref, a_roots);
+		}
+
+		/**
+		* Whether the reference's idle tree has an idle for the action.
+		*/
+		[[nodiscard]] bool HasAction(const TESObjectREFR* a_ref, const BGSAction* a_action) const
+		{
+			using func_t = decltype(&TESIdleManager::HasAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(574403, 2207277) };  // VR: checked
+			return func(this, a_ref, a_action);
 		}
 	};
 }

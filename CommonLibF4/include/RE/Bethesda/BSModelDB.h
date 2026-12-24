@@ -188,6 +188,16 @@ namespace RE
 			~TESProcessor() override;  // 00
 		};
 		static_assert(sizeof(TESProcessor) == 0x8);
+
+		/**
+		* Whether the model database has a model of that path loaded.
+		*/
+		[[nodiscard]] inline bool ExistsIn(const char* a_path)
+		{
+			using func_t = decltype(&ExistsIn);
+			static REL::Relocation<func_t> func{ REL::RelocationID(629469, 2192609) };  // VR: checked
+			return func(a_path);
+		}
 	}
 
 	namespace AnimationSystemUtils

@@ -521,6 +521,13 @@ namespace RE::HookSites
 		REL::VariantOffset(0x271, 0x254, 0x271),
 		REL::VariantID(500304, 2192301, 0x11BD80)  // TESDataHandler::CreateReferenceAtLocation, VR: tested
 	};
+	// TESObjectREFR::RemoveItem's call of the drop factory (DropCreateReference's function) that puts the removed item
+	// into the world. Mentats' Drop Many Items Fix hooks it on 1.10.163.
+	inline constexpr CallSite RemoveItemDropIntoWorld{
+		REL::VariantID(943233, 2200919, 0x3E1A90),  // TESObjectREFR::RemoveItem, VR: checked
+		REL::VariantOffset(0x3BB, 0x541, 0x42A),
+		REL::VariantID(1044135, 2200922, 0x3E2850)  // OG 1044135, VR: checked
+	};
 	// BSTempEffectDebris::InitHavok's call of bhkWorld::AddObjectsAndMoveController. ROCK hooks it.
 	inline constexpr CallSite DebrisInitHavokAttach{
 		REL::VariantID(1459473, 2212061, 0x71D9B0),  // BSTempEffectDebris::InitHavok, VR: tested

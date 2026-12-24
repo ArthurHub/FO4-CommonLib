@@ -17,6 +17,9 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSPlayerMusicChanger };
 		static constexpr auto VTABLE{ VTABLE::BGSPlayerMusicChanger };
 
+		// override (BSTEventSink<BGSActorCellEvent>)
+		BSEventNotifyControl ProcessEvent(const BGSActorCellEvent& a_event, BSTEventSource<BGSActorCellEvent>* a_source) override;  // 01
+
 		// members
 		std::uint8_t unk11[0xF];  // 11
 	};
