@@ -242,6 +242,16 @@ namespace RE
 			return func(this, a_register, a_sink);
 		}
 
+		/**
+		* Sets the master volume (clamped) and sends it as a MasterVolumeChangedEvent to the master volume source.
+		*/
+		void SetMasterVolume(float a_volume)
+		{
+			using func_t = decltype(&BSAudioManager::SetMasterVolume);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1255857, 2267162) };  // VR: checked
+			return func(this, a_volume);
+		}
+
 		// members
 		std::int32_t                                              messageListIndex;            // 000
 		std::int32_t                                              messageProcessingListIndex;  // 004

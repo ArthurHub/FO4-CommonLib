@@ -996,6 +996,16 @@ namespace RE
 			return func(a_sink);
 		}
 
+		/**
+		* Removes a sink from the weapon fired event source.
+		*/
+		static void UnregisterWeaponFiredEvent(BSTEventSink<WeaponFiredEvent>* a_sink)
+		{
+			using func_t = decltype(&TESObjectWEAP::UnregisterWeaponFiredEvent);
+			static REL::Relocation<func_t> func{ REL::VariantID(1405846, 2198915, 0x330C40) };  // VR: checked
+			return func(a_sink);
+		}
+
 		// members
 		TESObjectWEAP::Data      weaponData;         // 198
 		BGSModelMaterialSwap*    firstPersonModel;   // 2D0
