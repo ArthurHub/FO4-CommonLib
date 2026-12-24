@@ -1489,6 +1489,28 @@ namespace RE
 		kSheathing
 	};
 
+	/**
+	* The player's weapon state, sent when it changes (the sender reads it from the player's actor state as
+	* ActorState::GetWeaponState does).
+	*/
+	class PlayerSetWeaponStateEvent :
+		public BSTValueEvent<WEAPON_STATE>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(88091, 2694519, 88091, 4801810) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(PlayerSetWeaponStateEvent) == 0x08);
+
 	enum class GUN_STATE : std::uint32_t
 	{
 		kDrawn,

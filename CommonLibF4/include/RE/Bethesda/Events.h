@@ -7,6 +7,7 @@
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/Bethesda/UserEvents.h"
 #include "RE/Havok/hkVector4.h"
+#include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/Scaleform/GFx/GFx_Player.h"
@@ -3325,4 +3326,662 @@ namespace RE
 	};
 	static_assert(sizeof(VATSAllowCriticalEvent) == 0x02);
 #endif
+
+	/**
+	* Sent when the animation data is cleaned up; the animation singletons' sinks drop their tables.
+	* Carries nothing: no sink reads the event.
+	*/
+	struct AnimationDataCleanupEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1111589, 2688822, 1111589, 4796086) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<AnimationDataCleanupEvent>);
+
+	/**
+	* Sent when the animation data is set up; the animation singletons' sinks rebuild their tables.
+	* Carries nothing: no sink reads the event.
+	*/
+	struct AnimationDataSetupEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<AnimationDataSetupEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(892296, 2688823, 892296, 4796087) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<AnimationDataSetupEvent>);
+
+	/**
+	* Sent when a Bink movie stops playing.
+	* Carries nothing: no sink reads the event.
+	*/
+	struct BinkMovieStoppedPlayingEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(447478, 2697007, 447478, 4804379) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<BinkMovieStoppedPlayingEvent>);
+
+	/**
+	* Clears the HUD's messages: HUDMessages and HUDMessagesModel sink it.
+	* Carries nothing: no sink reads the event.
+	*/
+	struct ClearHUDMessagesEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<ClearHUDMessagesEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1535238, 2695043, 1535238, 4802334) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<ClearHUDMessagesEvent>);
+
+	/**
+	* Clears the quick container (HUDQuickContainer's sink).
+	* Carries nothing: no sink reads the event.
+	*/
+	struct ClearQuickContainerEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<ClearQuickContainerEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1227570, 2690623, 1227570, 4797912) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<ClearQuickContainerEvent>);
+
+	/**
+	* Sent when a game finishes loading; the HUD's active-effect and radiation models refill on it.
+	* Carries nothing: no sink reads the event.
+	*/
+	struct EndLoadGameEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<EndLoadGameEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(979159, 2694499, 979159, 4801790) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<EndLoadGameEvent>);
+
+	/**
+	* Sent when the player releases a melee attack.
+	* Carries nothing: no sink reads the event.
+	*/
+	struct MeleeAttackJustReleasedEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(2545, 2694444, 2545, 4801735) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<MeleeAttackJustReleasedEvent>);
+
+	/**
+	* Queues the survival bump-down message.
+	* Carries nothing: no sink reads the event.
+	*/
+	struct QueueSurvivalBumpDownMessage
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1445773, 2695539, 1445773, 4802830) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<QueueSurvivalBumpDownMessage>);
+
+	/**
+	* Sent when the player character is reverted.
+	* Carries nothing: no sink reads the event.
+	*/
+	struct RevertPlayerCharacterEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1006899, 2695541, 1006899, 4802832) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<RevertPlayerCharacterEvent>);
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	* VR only: sent while the game is paused, for the player's update. Null off VR.
+	* Carries nothing: no sink reads the event.
+	*/
+	struct PausedPlayerUpdateEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<PausedPlayerUpdateEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5ACA030) };  // VR: checked
+			if (!singleton.address()) {
+				return nullptr;
+			}
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<PausedPlayerUpdateEvent>);
+
+	/**
+	* VR only: the HUD's opacity changed; each Interface3D renderer's sink rereads it. Null off VR.
+	* Carries nothing: no sink reads the event.
+	*/
+	struct UIHUDOpacityUpdateEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<UIHUDOpacityUpdateEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5ACC3C0) };  // VR: checked
+			if (!singleton.address()) {
+				return nullptr;
+			}
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(std::is_empty_v<UIHUDOpacityUpdateEvent>);
+
+#endif
+
+	/**
+	* What the enemy health meter shows. The name is ours; the members' meanings are unread (unkNN).
+	*/
+	struct HUDEnemyHealthDisplayData
+	{
+	public:
+		// members
+		BSFixedString unk00;  // 00
+		std::uint32_t unk08;  // 08
+		std::uint32_t unk0C;  // 0C
+		bool          unk10;  // 10
+		bool          unk11;  // 11
+		bool          unk12;  // 12
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint64_t unk18;  // VR 18
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDEnemyHealthDisplayData) == 0x20);
+#else
+	static_assert(sizeof(HUDEnemyHealthDisplayData) == 0x18);
+#endif
+
+	class HUDEnemyHealthDisplayEvent :
+		public BSTValueEvent<HUDEnemyHealthDisplayData>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1280504, 2694730, 1280504, 4802021) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDEnemyHealthDisplayEvent) == 0x28);
+#else
+	static_assert(sizeof(HUDEnemyHealthDisplayEvent) == 0x20);
+#endif
+
+	/**
+	* What the quest objective widget shows. The name is ours; the members' meanings are unread (unkNN).
+	*/
+	struct HUDObjectiveDisplayData
+	{
+	public:
+		// members
+		BSFixedStringCS unk00;  // 00
+		bool            unk08;  // 08
+		bool            unk09;  // 09
+	};
+	static_assert(sizeof(HUDObjectiveDisplayData) == 0x10);
+
+	class HUDObjectiveDisplayEvent :
+		public BSTValueEvent<HUDObjectiveDisplayData>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<HUDObjectiveDisplayEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(631241, 2695738, 631241, 4803029) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(HUDObjectiveDisplayEvent) == 0x18);
+
+	struct HUDNotificationDisplayData
+	{
+	public:
+		// members
+		BSFixedStringCS unk00;  // 00
+		BSFixedStringCS unk08;  // 08
+	};
+	static_assert(sizeof(HUDNotificationDisplayData) == 0x10);
+
+	class HUDNotificationDisplayEvent :
+		public BSTValueEvent<HUDNotificationDisplayData>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(850337, 2695737, 850337, 4803028) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(HUDNotificationDisplayEvent) == 0x18);
+
+	struct SaveLoadMessageStringData
+	{
+	public:
+		// members
+		BSFixedStringCS unk00;  // 00
+		BSFixedString   unk08;  // 08
+	};
+	static_assert(sizeof(SaveLoadMessageStringData) == 0x10);
+
+	class SaveLoadMessageStringEvent :
+		public BSTValueEvent<SaveLoadMessageStringData>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1352312, 2695538, 1352312, 4802829) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(SaveLoadMessageStringEvent) == 0x18);
+
+	/**
+	* A HUD message to show, as SendHUDMessage::ShowHUDMessage builds it. HUDMessagesModel copies it into its message
+	* arena; HUDMessageDisplayDataEvent carries one as its value.
+	*/
+	struct ShowHUDMessageEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<ShowHUDMessageEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(150161, 2695155, 150161, 4802446) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+
+		// members
+		BSFixedString message;   // 00
+		BSFixedString sound;     // 08
+		bool          throttle;  // 10
+		bool          warning;   // 11
+		bool          unk12;     // 12 - SendHUDMessage::ShowHUDMessage sends false
+	};
+	static_assert(sizeof(ShowHUDMessageEvent) == 0x18);
+
+	class HUDMessageDisplayDataEvent :
+		public BSTValueEvent<ShowHUDMessageEvent>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<HUDMessageDisplayDataEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1049682, 2695037, 1049682, 4802328) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(HUDMessageDisplayDataEvent) == 0x20);
+
+	/**
+	* What the experience meter shows. The name is ours; the members' meanings are unread (unkNN).
+	*/
+	struct ExperienceMeterDisplayData
+	{
+	public:
+		// members
+		std::uint32_t unk00;  // 00
+		std::uint32_t unk04;  // 04
+		std::uint32_t unk08;  // 08
+	};
+	static_assert(sizeof(ExperienceMeterDisplayData) == 0x0C);
+
+	class ExperienceMeterDisplayEvent :
+		public BSTValueEvent<ExperienceMeterDisplayData>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(123261, 2694754, 123261, 4802045) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(ExperienceMeterDisplayEvent) == 0x10);
+
+	/**
+	* The fader menu's colour.
+	*/
+	class FaderMenuDisplayState :
+		public BSTValueEvent<NiColorA>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<FaderMenuDisplayState>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(694784, 2695535, 694784, 4802826) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(FaderMenuDisplayState) == 0x14);
+
+	/**
+	* The auto-load door's rollover text. The name is ours; the members' meanings are unread (unkNN).
+	*/
+	struct AutoLoadDoorRolloverData
+	{
+	public:
+		// members
+		std::uint32_t   unk00;  // 00
+		BSFixedStringCS unk08;  // 08
+	};
+	static_assert(sizeof(AutoLoadDoorRolloverData) == 0x10);
+
+	struct AutoLoadDoorRolloverEvent :
+		public BSTValueEvent<AutoLoadDoorRolloverData>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1446795, 2690622, 1446795, 4797911) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(AutoLoadDoorRolloverEvent) == 0x18);
+
+	/**
+	* What the Pip-Boy's condition boy shows (PipboyStatsData reads both). The name is ours; the meanings are unread.
+	*/
+	struct ConditionBoyData
+	{
+	public:
+		// members
+		std::uint32_t unk00;  // 00
+		std::uint32_t unk04;  // 04
+	};
+	static_assert(sizeof(ConditionBoyData) == 0x08);
+
+	class ConditionBoyEvent :
+		public BSTValueEvent<ConditionBoyData>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<ConditionBoyEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1133084, 2695537, 1133084, 4802828) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(ConditionBoyEvent) == 0x0C);
+
+	struct HUDDirectionalHitIndicatorData
+	{
+	public:
+		// members
+		std::uint64_t unk00;  // 00
+		std::uint32_t unk08;  // 08
+		std::uint32_t pad0C;  // 0C - not copied by the array's CopyTo
+		std::uint32_t unk10;  // 10
+	};
+	static_assert(sizeof(HUDDirectionalHitIndicatorData) == 0x18);
+
+	class DirectionalHitIndicatorResultEvent :
+		public BSTValueEvent<BSTArray<HUDDirectionalHitIndicatorData>>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantID(1121379, 2694695, 0x5AC1E80, 4801986) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(DirectionalHitIndicatorResultEvent) == 0x20);
+
+	struct HUDExplosiveIndicatorData
+	{
+	public:
+		// members
+		std::uint32_t unk00;  // 00
+		std::uint32_t unk04;  // 04
+		std::uint32_t unk08;  // 08
+	};
+	static_assert(sizeof(HUDExplosiveIndicatorData) == 0x0C);
+
+	class ExplosiveIndicatorResultEvent :
+		public BSTValueEvent<BSTArray<HUDExplosiveIndicatorData>>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantID(767797, 2694776, 0x5AC2248, 4802067) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(ExplosiveIndicatorResultEvent) == 0x20);
+
+	/**
+	* The player's active-effect icons: 0x20 bytes the engine copies with memcpy_s, contents unread. 8-aligned: the
+	* sink's optional ends at 0x28.
+	*/
+	struct PlayerActiveEffectIcons
+	{
+	public:
+		// members
+		std::uint64_t unk00[4];  // 00
+	};
+	static_assert(sizeof(PlayerActiveEffectIcons) == 0x20);
+
+	struct PlayerActiveEffectIconsEvent :
+		public BSTValueEvent<PlayerActiveEffectIcons>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<PlayerActiveEffectIconsEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(773933, 2694477, 773933, 4801768) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(PlayerActiveEffectIconsEvent) == 0x28);
+
+	/**
+	* The target of the V.A.T.S. command being run (VATSCommand::target); no value while there is none.
+	*/
+	class VATSCommandTargetEvent :
+		public BSTValueEvent<ObjectRefHandle>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<VATSCommandTargetEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(302163, 2695526, 302163, 4802817) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(VATSCommandTargetEvent) == 0x08);
+
+	/**
+	* The health percentage V.A.T.S. forces the enemy meter to show (a fraction scaled by a constant); no value
+	* while none is forced.
+	*/
+	class VATSForcedEnemyHealthPercentEvent :
+		public BSTValueEvent<float>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1398922, 2695531, 1398922, 4802822) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(VATSForcedEnemyHealthPercentEvent) == 0x08);
 }

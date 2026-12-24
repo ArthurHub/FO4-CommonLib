@@ -25,7 +25,7 @@ namespace RE
 	class BGSPerk;
 	class MagicItem;
 
-	struct ConditionBoyEvent;
+	class ConditionBoyEvent;
 	struct PausedPlayerUpdateEvent;
 
 	namespace RadioManager
