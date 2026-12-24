@@ -644,20 +644,28 @@ namespace RE
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint64_t unk80VR;  // VR 80 - FO4VR only
 #endif
-		std::uint64_t unk80;  // 80
-		std::uint64_t unk88;  // 88
-		std::uint64_t unk90;  // 90
-		std::uint64_t unk98;  // 98
-		std::uint32_t unkA0;  // A0
-		std::uint16_t unkA4;  // A4
-		std::uint8_t  unkA6;  // A6
-		std::uint8_t  unkA7;  // A7
-		std::uint32_t unkA8;  // A8
+		NiPointer<NiTexture> baseTexture;    // 80 - PostLinkObject loads texturePath into it (not for clouds); ForEachTexture walks 80, 88, 90
+		std::uint64_t        unk88;          // 88
+		std::uint64_t        unk90;          // 90
+		BSFixedString        texturePath;    // 98 - LoadBinary's string
+		std::uint32_t        unkA0;          // A0
+		std::uint16_t        cloudLayer;     // A4 - for clouds, LoadBinary takes the next value of a global counter
+		std::uint8_t         unkA6;          // A6
+		std::uint8_t         unkA7;          // A7
+		std::uint32_t        skyObjectType;  // A8 - LoadBinary's; 3 is clouds (the only value the code tests)
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSSkyShaderProperty) == 0xB8);
+	static_assert(offsetof(BSSkyShaderProperty, baseTexture) == 0x88);
+	static_assert(offsetof(BSSkyShaderProperty, texturePath) == 0xA0);
+	static_assert(offsetof(BSSkyShaderProperty, cloudLayer) == 0xAC);
+	static_assert(offsetof(BSSkyShaderProperty, skyObjectType) == 0xB0);
 #else
 	static_assert(sizeof(BSSkyShaderProperty) == 0xB0);
+	static_assert(offsetof(BSSkyShaderProperty, baseTexture) == 0x80);
+	static_assert(offsetof(BSSkyShaderProperty, texturePath) == 0x98);
+	static_assert(offsetof(BSSkyShaderProperty, cloudLayer) == 0xA4);
+	static_assert(offsetof(BSSkyShaderProperty, skyObjectType) == 0xA8);
 #endif
 
 	/**

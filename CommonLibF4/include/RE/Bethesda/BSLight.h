@@ -157,33 +157,39 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSShadowLight };
 
 		// members (OG 162780 / VR 0x2931240, the constructor)
-		std::uint32_t unk190;        // 190 - VR Shadow Boost reads it as the count of unk198's entries
-		std::uint32_t pad194;        // 194
-		std::byte     unk198[0x18];  // 198 - a BSTArray; VR Shadow Boost reads 0x110-byte entries (the shadow maps at 50/58)
-		std::uint32_t unk1B0;        // 1B0 - 0xFF
-		std::uint32_t unk1B4;        // 1B4
-		std::byte     unk1B8[0x18];  // 1B8 - a BSTArray
-		float         unk1D0;        // 1D0 - a setting's value
-		bool          unk1D4;        // 1D4
+		std::uint32_t shadowMapCount;       // 190 - SetShadowMapCount's value; VR Shadow Boost reads it too
+		std::uint32_t pad194;               // 194
+		std::byte     shadowMapData[0x18];  // 198 - SetShadowMapCount grows it: 0xF0-byte entries (VR 0x110; the shadow maps at 50/58 on VR)
+		std::uint32_t unk1B0;               // 1B0 - 0xFF
+		std::uint32_t unk1B4;               // 1B4
+		std::byte     unk1B8[0x18];         // 1B8 - a BSTArray
+		float         shadowBiasScale;      // 1D0 - fShadowBiasScale:Display, read by the constructor
+		bool          unk1D4;               // 1D4
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint64_t unk1D8;  // 1D8
 		std::uint64_t unk1E0;  // 1E0
 		std::uint32_t unk1E8;  // 1E8
 		std::uint32_t pad1EC;  // 1EC
 #else
-		std::uint32_t unk1D8;     // 1D8
-		bool          unk1DC;     // 1DC
-		float         unk1E0;     // 1E0 - 1.0
-		float         unk1E4;     // 1E4 - -1.0
-		std::uint32_t unk1E8;     // 1E8 - 1
-		std::uint32_t unk1EC[4];  // 1EC
-		std::uint32_t pad1FC;     // 1FC
+		std::uint32_t unk1D8;                  // 1D8
+		bool          unk1DC;                  // 1DC
+		float         godrayIntensity;         // 1E0 - 1.0; QGodrayIntensity
+		float         godrayNearClipDistance;  // 1E4 - -1.0; QGodrayNearClipDistance
+		std::uint32_t godrayGridResolution;    // 1E8 - 1; QGodrayGridResolution
+		std::uint32_t unk1EC[4];               // 1EC
+		std::uint32_t pad1FC;                  // 1FC
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSShadowLight) == 0x1F0);
+	static_assert(offsetof(BSShadowLight, shadowMapCount) == 0x190);
+	static_assert(offsetof(BSShadowLight, shadowBiasScale) == 0x1D0);
 #else
 	static_assert(sizeof(BSShadowLight) == 0x200);
+	static_assert(offsetof(BSShadowLight, shadowMapCount) == 0x190);
+	static_assert(offsetof(BSShadowLight, shadowBiasScale) == 0x1D0);
+	static_assert(offsetof(BSShadowLight, godrayIntensity) == 0x1E0);
+	static_assert(offsetof(BSShadowLight, godrayGridResolution) == 0x1E8);
 #endif
 
 	/**
