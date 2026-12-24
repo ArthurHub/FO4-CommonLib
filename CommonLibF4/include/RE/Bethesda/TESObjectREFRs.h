@@ -1379,6 +1379,17 @@ namespace RE
 			return func(this, a_keyword);
 		}
 
+		/**
+		 * The reference that uses furniture marker a_marker of this furniture, an empty handle when none does or this is no
+		 * furniture. With a_ignoreReserved a marker only reserved for someone counts as free.
+		 */
+		[[nodiscard]] ObjectRefHandle GetMarkerUser(std::uint32_t a_marker, bool a_ignoreReserved)
+		{
+			using func_t = decltype(&TESObjectREFR::GetMarkerUser);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1289825, 2202566) };  // VR: checked
+			return func(this, a_marker, a_ignoreReserved);
+		}
+
 		// The reference's lock, which it gets if it has none: open and of level 0 until REFR_LOCK says otherwise.
 		REFR_LOCK* AddLock()
 		{
@@ -1720,11 +1731,32 @@ namespace RE
 			return func(this, scale);
 		}
 
+		/**
+		 * Sets or clears the loaded reference's no-collision flag (bit 0x800 of its loaded data's flags); does nothing while
+		 * the reference has no loaded data.
+		 */
+		void SetNoCollision(bool a_set)
+		{
+			using func_t = decltype(&TESObjectREFR::SetNoCollision);
+			static REL::Relocation<func_t> func{ REL::RelocationID(660095, 2200734) };  // VR: checked
+			return func(this, a_set);
+		}
+
 		void UpdateDynamicNavmesh(bool a_active)
 		{
 			using func_t = decltype(&RE::TESObjectREFR::UpdateDynamicNavmesh);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1518094, 2201206) };
 			return func(this, a_active);
+		}
+
+		/**
+		 * Whether an item the reference wears has a_keyword, as Papyrus ObjectReference.WornHasKeyword.
+		 */
+		[[nodiscard]] bool WornHasKeyword(BGSKeyword* a_keyword)
+		{
+			using func_t = decltype(&TESObjectREFR::WornHasKeyword);
+			static REL::Relocation<func_t> func{ REL::RelocationID(900857, 2200995) };  // VR: checked
+			return func(this, a_keyword);
 		}
 
 		/**

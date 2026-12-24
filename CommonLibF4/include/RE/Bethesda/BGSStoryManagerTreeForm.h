@@ -502,6 +502,17 @@ namespace RE
 		}
 
 		/**
+		 * Forces a_ref into the reference alias a_aliasID, as Papyrus ReferenceAlias.ForceRefTo does for a running quest;
+		 * does nothing when the quest has no alias of that ID.
+		 */
+		void ForceRefIntoAlias(std::uint32_t a_aliasID, TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESQuest::ForceRefIntoAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(448234, 2207791) };  // VR: checked
+			return func(this, a_aliasID, a_ref);
+		}
+
+		/**
 		 * The quest's topics of a dialogue type: for the first two types the branch's array in branchedDialogues
 		 * (null when the branch isn't there or has no array yet, as AddBranch leaves it), for the others topics[type - 2].
 		 */

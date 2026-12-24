@@ -1248,6 +1248,31 @@ namespace RE
 		}
 
 		/**
+		 * Drops what the running package left on the process for a_actor: its target, furniture and reservation, the idle,
+		 * the look-at and head-track targets, the objects to acquire.
+		 */
+		void ClearCurrentDataforProcess(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::ClearCurrentDataforProcess);
+			static REL::Relocation<func_t> func{ REL::RelocationID(577581, 2232435) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		[[nodiscard]] bool GetIgnoringCombat() const
+		{
+			using func_t = decltype(&AIProcess::GetIgnoringCombat);
+			static REL::Relocation<func_t> func{ REL::RelocationID(151433, 2231553) };  // VR: checked
+			return func(this);
+		}
+
+		void SetIgnoringCombat(bool a_ignore)
+		{
+			using func_t = decltype(&AIProcess::SetIgnoringCombat);
+			static REL::Relocation<func_t> func{ REL::RelocationID(590281, 2231554) };  // VR: checked
+			return func(this, a_ignore);
+		}
+
+		/**
 		 * The actor's fade state, kept in the high process data; kNormal without it.
 		 */
 		[[nodiscard]] FADE_STATE GetFadeState() const
@@ -2063,12 +2088,33 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Takes the actor's character controller out of the simulation (its kNoSim flag) and, on the controller's layer,
+		 * queues its collision filter with the no-collision bit. EnableCollision undoes it.
+		 */
+		void DisableCollision()
+		{
+			using func_t = decltype(&Actor::DisableCollision);
+			static REL::Relocation<func_t> func{ REL::RelocationID(475952, 2229653) };  // VR: checked
+			return func(this);
+		}
+
 		// Takes health from the actor, with the difficulty's factor when the player is in it. True when that killed it.
 		bool DoDamage(float a_damage, Actor* a_attacker)
 		{
 			using func_t = decltype(&Actor::DoDamage);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1539010, 2229735) };  // VR: tested
 			return func(this, a_damage, a_attacker);
+		}
+
+		/**
+		 * Puts the actor's character controller back into the simulation and clears the no-collision bit of its filter.
+		 */
+		void EnableCollision()
+		{
+			using func_t = decltype(&Actor::EnableCollision);
+			static REL::Relocation<func_t> func{ REL::VariantID(1274117, 2229652, 0xDC4300) };  // VR: checked
+			return func(this);
 		}
 
 		// Has the actor choose its package again, as the console's evp does.

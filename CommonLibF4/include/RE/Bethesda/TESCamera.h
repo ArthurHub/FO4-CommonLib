@@ -339,6 +339,16 @@ namespace RE
 			return func(this, a_freezeTime);
 		}
 
+		/**
+		 * Whether the console's tfxc (ToggleFXCam) has the FX camera on. The console's tfc refuses to toggle the free
+		 * camera while it is.
+		 */
+		[[nodiscard]] static bool IsFXCameraActive()
+		{
+			static REL::Relocation<bool*> active{ REL::RelocationID(511737, 2691986, 511737, 4799279) };  // VR: checked
+			return *active;
+		}
+
 		void SetState(TESCameraState* a_newstate) const
 		{
 			using func_t = decltype(&PlayerCamera::SetState);

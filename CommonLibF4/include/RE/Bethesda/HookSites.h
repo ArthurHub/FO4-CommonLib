@@ -1633,4 +1633,21 @@ namespace RE::HookSites
 		REL::VariantOffset(0xE90, 0xFA5, 0xF00, 0xFAC),
 		REL::VariantID(967097, 2287625, 0x219DC00)  // OG 967097, VR: checked
 	};
+
+	// Papyrus arrays.
+
+	// The array add opcode's test of the grown size against Papyrus's 128-element limit (cmp ecx, 80h). LL_fourPlay
+	// writes a larger limit into its immediate (its SetMinimalMaxArraySize).
+	inline constexpr PatchSite PapyrusArrayAddLimit{
+		REL::VariantID(1553607, 2315695, 0x2743EF0),  // BSScript::Internal::CodeTasklet::HandleArrayAddElements, VR: checked
+		REL::VariantOffset(0x234, 0x26D, 0x234),
+		REL::VariantBytes("81 F9 80 00 00 00", "81 F9 80 00 00 00", "81 F9 80 00 00 00")
+	};
+	// The array insert opcode's test of the size against Papyrus's 128-element limit (cmp eax, 80h). LL_fourPlay writes
+	// a larger limit into its immediate.
+	inline constexpr PatchSite PapyrusArrayInsertLimit{
+		REL::VariantID(1311834, 2315696, 0x2744450),  // BSScript::Internal::CodeTasklet::HandleArrayInsertElement, VR: checked
+		REL::VariantOffset(0x279, 0x2B5, 0x279),
+		REL::VariantBytes("3D 80 00 00 00", "3D 80 00 00 00", "3D 80 00 00 00")
+	};
 }

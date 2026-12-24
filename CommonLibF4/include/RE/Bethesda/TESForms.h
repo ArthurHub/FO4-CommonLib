@@ -2387,6 +2387,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The exterior cell's grid coordinates; 0 and 0 for an interior cell or one without its exterior data.
+		 */
+		void GetDataXandY(std::int32_t& a_x, std::int32_t& a_y)
+		{
+			using func_t = decltype(&TESObjectCELL::GetDataXandY);
+			static REL::Relocation<func_t> func{ REL::RelocationID(618356, 2200215) };  // VR: checked
+			return func(this, a_x, a_y);
+		}
+
 		[[nodiscard]] BGSEncounterZone* GetEncounterZone() const
 		{
 			using func_t = decltype(&TESObjectCELL::GetEncounterZone);

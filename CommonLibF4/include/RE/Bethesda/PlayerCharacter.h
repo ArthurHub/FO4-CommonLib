@@ -827,6 +827,16 @@ namespace RE
 			return func(this, a_unk);
 		}
 
+		/**
+		 * Has the player's process rebuild the player's 3D model (AIProcess::Update3dModel with the player, forced).
+		 */
+		void UpdatePlayer3D()
+		{
+			using func_t = decltype(&PlayerCharacter::UpdatePlayer3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(894747, 2232941) };  // VR: checked
+			return func(this);
+		}
+
 		// The skeleton's bone tree: the first child of the third-person 3D root.
 		[[nodiscard]] BSFlattenedBoneTree* GetBoneTree() const
 		{
