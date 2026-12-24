@@ -56,7 +56,7 @@ namespace RE
 
 		private:
 			/**
-			 * The engine's destructor (it resets the variables and the type). CL's ~Struct() is its own C++, so this
+			 * The engine's destructor (it releases what the variables hold, and the type). CL's ~Struct() is its own C++, so this
 			 * binding is not called by it.
 			 */
 			void dtor()

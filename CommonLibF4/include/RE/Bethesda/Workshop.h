@@ -870,7 +870,8 @@ namespace RE
 		inline REL::Relocation<WorkshopMenuNode*> MenuRootNode{ REL::RelocationID(1421138, 2690077, 1421138, 4797365) };  // VR: checked
 
 		/**
-		 * The menu node of the workshop's wire: its form is the bendable spline a wire is built from.
+		 * The menu node of the workshop's wire: BuildWorkShopMenuNodeTree gives it the recipe the workbench has for the
+		 * static SplineEndpointMarker, and that static as its form.
 		 */
 		inline REL::Relocation<WorkshopMenuNode*> WireNode{ REL::RelocationID(450339, 2690085, 450339, 4797373) };  // VR: checked
 
