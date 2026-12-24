@@ -35,11 +35,14 @@ namespace RE
 		});
 	}
 
+	/**
+	 * The engine's update: clears a_data's two counters (+0x12, +0x14), runs the downward pass, then the parent's upward
+	 * pass unless a_data's flag 0x200 is set.
+	 */
 	void NiAVObject::Update(NiUpdateData& a_data)
 	{
-		UpdateDownwardPass(a_data, 0);
-		if (parent && ((a_data.flags & 0x200) == 0)) {
-			parent->UpdateUpwardPass(a_data);
-		}
+		using func_t = decltype(&NiAVObject::Update);
+		static REL::Relocation<func_t> func{ REL::RelocationID(121052, 2270101) };  // VR: checked
+		return func(this, a_data);
 	}
 }
