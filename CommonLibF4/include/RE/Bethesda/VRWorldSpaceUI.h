@@ -410,6 +410,9 @@ namespace RE
 			static REL::Relocation<WSSecondaryTouchpadInputModel**> singleton{ REL::VariantOffset(0, 0, 0x5ACB3D0) };  // VR: tested
 			return *singleton;
 		}
+
+		// members
+		float unk34;  // 34
 	};
 
 	class WSSleepWaitModel :
