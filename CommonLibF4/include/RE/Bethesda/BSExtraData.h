@@ -3555,6 +3555,269 @@ namespace RE
 		}
 
 		/**
+		* ExtraOwnership's owner form when it is an NPC (TESNPC), null otherwise; an owning actor reference is not
+		* looked at (GetOwnerAsNPC follows it).
+		*/
+		[[nodiscard]] TESNPC* GetOwnerNPC()
+		{
+			using func_t = decltype(&ExtraDataList::GetOwnerNPC);
+			static REL::Relocation<func_t> func{ REL::VariantID(1474610, 2190211, 0x8BB50) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Adds a_child, linked with a_keyword, to ExtraLinkedRefChildren (the references linked to this one), adding
+		* the extra; ExtraLinkedRef's side is the caller's.
+		*/
+		void AddLinkedRefChild(const ObjectRefHandle& a_child, BGSKeyword* a_keyword)
+		{
+			using func_t = decltype(&ExtraDataList::AddLinkedRefChild);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1083073, 2190305) };  // VR: checked
+			return func(this, a_child, a_keyword);
+		}
+
+		/**
+		* Takes a_child, linked with a_keyword, off ExtraLinkedRefChildren.
+		*/
+		void RemoveLinkedRefChild(const ObjectRefHandle& a_child, BGSKeyword* a_keyword)
+		{
+			using func_t = decltype(&ExtraDataList::RemoveLinkedRefChild);
+			static REL::Relocation<func_t> func{ REL::RelocationID(271484, 2190306) };  // VR: checked
+			return func(this, a_child, a_keyword);
+		}
+
+		/**
+		* Unlinks the reference a_ref owns this list of from what ExtraLinkedRef links it to and from its
+		* ExtraLinkedRefChildren; a_flag is handed on to the unlinking (its role is not proven).
+		*/
+		void CleanUpLinkedRefs(TESObjectREFR* a_ref, bool a_flag)
+		{
+			using func_t = decltype(&ExtraDataList::CleanUpLinkedRefs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(669053, 2190309) };  // VR: checked
+			return func(this, a_ref, a_flag);
+		}
+
+		/**
+		* Whether ExtraLinkedRef links this reference to a_ref; the keyword of that link goes to a_keyword when it is
+		* not null. False without the extra.
+		*/
+		[[nodiscard]] bool GetIsLinkedTo(TESObjectREFR* a_ref, BGSKeyword** a_keyword)
+		{
+			using func_t = decltype(&ExtraDataList::GetIsLinkedTo);
+			static REL::Relocation<func_t> func{ REL::VariantID(737928, 2190304, 0x8E930) };  // VR: checked
+			return func(this, a_ref, a_keyword);
+		}
+
+		/**
+		* The first reference ExtraLinkedRefChildren links with a_keyword; with a_after, the first one after a_after
+		* (the engine's SearchLinkedRefChildrenFunctor). Null when there is none.
+		*/
+		[[nodiscard]] TESObjectREFR* GetLinkedRefChild(BGSKeyword* a_keyword, TESObjectREFR* a_after = nullptr)
+		{
+			using func_t = decltype(&ExtraDataList::GetLinkedRefChild);
+			static REL::Relocation<func_t> func{ REL::RelocationID(295632, 2190311) };  // VR: checked
+			return func(this, a_keyword, a_after);
+		}
+
+		/**
+		* Takes a_child off ExtraAttachRefChildren (the references attached to this one).
+		*/
+		void RemoveAttachRefChild(const ObjectRefHandle& a_child)
+		{
+			using func_t = decltype(&ExtraDataList::RemoveAttachRefChild);
+			static REL::Relocation<func_t> func{ REL::VariantID(439213, 2190279, 0x8D670) };  // VR: checked
+			return func(this, a_child);
+		}
+
+		/**
+		* The form ID ExtraLevelItem keeps (the leveled list the reference came from); 0 without the extra.
+		*/
+		[[nodiscard]] TESFormID GetExtraLevelItemFormID()
+		{
+			using func_t = decltype(&ExtraDataList::GetExtraLevelItemFormID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1191562, 2190249) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* ExtraOriginalReference's handle, an empty handle without one.
+		*/
+		[[nodiscard]] ObjectRefHandle GetOriginalReference()
+		{
+			using func_t = decltype(&ExtraDataList::GetOriginalReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1328876, 2190202) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* ExtraSoul's soul level (a signed byte, widened), 0 without the extra.
+		*/
+		[[nodiscard]] std::int32_t GetSoul()
+		{
+			using func_t = decltype(&ExtraDataList::GetSoul);
+			static REL::Relocation<func_t> func{ REL::VariantID(714983, 2190230, 0x8BFF0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* ExtraSeed's byte, 0xFF without the extra.
+		*/
+		[[nodiscard]] std::uint8_t GetSeedIndex()
+		{
+			using func_t = decltype(&ExtraDataList::GetSeedIndex);
+			static REL::Relocation<func_t> func{ REL::VariantID(1219313, 2190238, 0x8C1D0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* The message ExtraTeleportName holds (GetTeleportName gives its name), null without the extra.
+		*/
+		[[nodiscard]] BGSMessage* GetTeleportNameMessage()
+		{
+			using func_t = decltype(&ExtraDataList::GetTeleportNameMessage);
+			static REL::Relocation<func_t> func{ REL::VariantID(33963, 2190254, 0x8C540) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Copies ExtraCreatureMovementSound's sound handle to a_sound; without the extra a_sound becomes an empty handle
+		* (ID -1).
+		*/
+		void GetCreatureMovementSound(BSSoundHandle& a_sound)
+		{
+			using func_t = decltype(&ExtraDataList::GetCreatureMovementSound);
+			static REL::Relocation<func_t> func{ REL::VariantID(873431, 2190236, 0x8C150) };  // VR: checked
+			return func(this, a_sound);
+		}
+
+		/**
+		* Sets or clears bit 0 of ExtraEnableStateParent's flags (IsEnableStateInverse); nothing without the extra.
+		*/
+		void SetEnableStateInverse(bool a_inverse)
+		{
+			using func_t = decltype(&ExtraDataList::SetEnableStateInverse);
+			static REL::Relocation<func_t> func{ REL::VariantID(469728, 2190264, 0x8CCC0, 4476331) };  // VR: checked
+			return func(this, a_inverse);
+		}
+
+		/**
+		* Sets or clears bit 1 of ExtraEnableStateParent's flags (ShouldPopInWhenEnabledByParent); nothing without the
+		* extra.
+		*/
+		void SetPopInWhenEnabledByParent(bool a_popIn)
+		{
+			using func_t = decltype(&ExtraDataList::SetPopInWhenEnabledByParent);
+			static REL::Relocation<func_t> func{ REL::VariantID(376725, 2190266, 0x8CD30) };  // VR: checked
+			return func(this, a_popIn);
+		}
+
+		/**
+		* Sets or clears bit 2 of ExtraEnableStateParent's flags (ShouldPopOutWhenDisabledByParent); nothing without
+		* the extra.
+		*/
+		void SetPopOutWhenDisabledByParent(bool a_popOut)
+		{
+			using func_t = decltype(&ExtraDataList::SetPopOutWhenDisabledByParent);
+			static REL::Relocation<func_t> func{ REL::VariantID(283436, 2190268, 0x8CDA0) };  // VR: checked
+			return func(this, a_popOut);
+		}
+
+		/**
+		* Writes ExtraEnableStateParent's whole flags byte (bit 0 inverse, 1 pop in, 2 pop out); nothing without the
+		* extra.
+		*/
+		void SetEnableStateParentFlags(std::uint8_t a_flags)
+		{
+			using func_t = decltype(&ExtraDataList::SetEnableStateParentFlags);
+			static REL::Relocation<func_t> func{ REL::VariantID(455964, 2190269, 0x8CDE0) };  // VR: checked
+			return func(this, a_flags);
+		}
+
+		/**
+		* The rooms the room marker's room data (ExtraRoomRefData) links it to: the list at the data's +0x10, null
+		* without the extra or the data.
+		*/
+		[[nodiscard]] BSSimpleList<ObjectRefHandle>* GetRoomLinkedRoomRefList()
+		{
+			using func_t = decltype(&ExtraDataList::GetRoomLinkedRoomRefList);
+			static REL::Relocation<func_t> func{ REL::VariantID(1459461, 2190382, 0x92130) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* The portals the room marker's room data (ExtraRoomRefData) links it to: the list at the data's start, null
+		* without the extra.
+		*/
+		[[nodiscard]] BSSimpleList<ObjectRefHandle>* GetRoomLinkedPortalRefList()
+		{
+			using func_t = decltype(&ExtraDataList::GetRoomLinkedPortalRefList);
+			static REL::Relocation<func_t> func{ REL::VariantID(35850, 2190384, 0x92290) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Sets whether the room marker's room data (ExtraRoomRefData, byte +0x20) makes it a master room; nothing
+		* without the extra.
+		*/
+		void SetRoomIsMaster(bool a_master)
+		{
+			using func_t = decltype(&ExtraDataList::SetRoomIsMaster);
+			static REL::Relocation<func_t> func{ REL::VariantID(260812, 2190390, 0x925C0) };  // VR: checked
+			return func(this, a_master);
+		}
+
+		/**
+		* Takes a_portal off the portals the room marker's room data links it to.
+		*/
+		void RemoveRoomLinkedPortalRef(const ObjectRefHandle& a_portal)
+		{
+			using func_t = decltype(&ExtraDataList::RemoveRoomLinkedPortalRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(899887, 2190386, 0x923D0) };  // VR: checked
+			return func(this, a_portal);
+		}
+
+		/**
+		* Puts a_room at a_index of the portal's linked rooms (ExtraPortalRefData), adding the extra.
+		*/
+		void SetPortalLinkedRoomRef(std::int32_t a_index, const ObjectRefHandle& a_room)
+		{
+			using func_t = decltype(&ExtraDataList::SetPortalLinkedRoomRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1127479, 2190381) };  // VR: checked
+			return func(this, a_index, a_room);
+		}
+
+		/**
+		* ExtraOcclusionShape's shape, null without the extra; the extra keeps its reference.
+		*/
+		[[nodiscard]] BSOcclusionShape* GetOcclusionShape()
+		{
+			using func_t = decltype(&ExtraDataList::GetOcclusionShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(439430, 2190370) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* ExtraPortal's portal, null without the extra; the extra keeps its reference (the engine's temporary
+		* NiPointer is released before the return).
+		*/
+		[[nodiscard]] BSPortal* GetPortal()
+		{
+			using func_t = decltype(&ExtraDataList::GetPortal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1037284, 2190372) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* ExtraRoom's room, null without the extra; the extra keeps its reference.
+		*/
+		[[nodiscard]] BSMultiBoundRoom* GetRoom()
+		{
+			using func_t = decltype(&ExtraDataList::GetRoom);
+			static REL::Relocation<func_t> func{ REL::RelocationID(398288, 2190374) };  // VR: checked
+			return func(this);
+		}
+
+		/**
 		 * ExtraPackage's byte 0x29 (an activate flag of the package's action); false without the extra.
 		 */
 		[[nodiscard]] bool GetPackageExtraActivate()

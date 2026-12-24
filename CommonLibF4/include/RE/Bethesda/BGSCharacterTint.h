@@ -225,6 +225,17 @@ namespace RE
 				return func(this);
 			}
 
+			/**
+			* Fills this list from a_groups' template entries (f4se calls it FillTintTemplates); nothing when a_groups
+			* is null.
+			*/
+			void MakeContiguous(Template::Groups* a_groups)
+			{
+				using func_t = decltype(&Entries::MakeContiguous);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1452043, 2196510) };  // VR: checked
+				return func(this, a_groups);
+			}
+
 			// members
 			BSTArray<BGSCharacterTint::Entry*> entriesA;
 		};

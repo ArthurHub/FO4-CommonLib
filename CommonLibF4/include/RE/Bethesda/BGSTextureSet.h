@@ -23,6 +23,7 @@ namespace RE
 	class BSNiAlphaPropertyTestRefController;
 	class BSShaderTextureSet;
 	class DecalData;
+	class NiAVObject;
 
 	struct BSShaderData :
 		public BSIntrusiveRefCounted  // 000
@@ -36,6 +37,17 @@ namespace RE
 			kSky,
 			kTallGrass
 		};
+
+		/**
+		* Applies the material files of a_root's subtree to its geometry (the engine's material walk, with its flag
+		* false).
+		*/
+		static void ApplyMaterials(NiAVObject* a_root)
+		{
+			using func_t = decltype(&BSShaderData::ApplyMaterials);
+			static REL::Relocation<func_t> func{ REL::VariantID(294889, 2316350, 0x27983F0) };  // VR: checked
+			return func(a_root);
+		}
 
 		// members
 		REX::EnumSet<LightingShaderEnum, std::int32_t>             lightingShader;                                 // 004

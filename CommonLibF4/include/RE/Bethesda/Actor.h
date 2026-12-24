@@ -910,6 +910,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		* The package the actor runs: the middle-high process's running package (+0x60 there) while it has one, else
+		* the process's own (+0x18).
+		*/
+		[[nodiscard]] ActorPackage* GetActorPackageThatIsRunning()
+		{
+			using func_t = decltype(&AIProcess::GetActorPackageThatIsRunning);
+			static REL::Relocation<func_t> func{ REL::RelocationID(314318, 2232350) };  // VR: checked
+			return func(this);
+		}
+
 		COMMAND_TYPE GetCommandType()
 		{
 			using func_t = decltype(&AIProcess::GetCommandType);
@@ -3000,6 +3011,49 @@ namespace RE
 			using func_t = decltype(&Actor::DoesFly);
 			static REL::Relocation<func_t> func{ REL::RelocationID(609044, 2229607) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		* Whether the race avoids roads when pathing: bit 31 of its flags (TESRace +0x1A0).
+		*/
+		[[nodiscard]] bool AvoidsRoads() const
+		{
+			using func_t = decltype(&Actor::AvoidsRoads);
+			static REL::Relocation<func_t> func{ REL::RelocationID(861120, 2229611) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Whether the actor's behavior graph lets it strafe: asks the graph manager (through the graph holder at +0x48);
+		* false without a graph.
+		*/
+		[[nodiscard]] bool DoesStrafe() const
+		{
+			using func_t = decltype(&Actor::DoesStrafe);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1486751, 2229608) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* The pathing traversal flags the actor's race and state allow (bits 0x01 to 0x10, from the race's flags at
+		* +0x1A0 and +0x1D8 and the actor's own checks).
+		*/
+		[[nodiscard]] std::uint8_t GetTraversalFlags() const
+		{
+			using func_t = decltype(&Actor::GetTraversalFlags);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1033871, 2229613) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Builds a pathing request for the actor (og 1108337) and hands it, with a_request, a_location, a_radius and
+		* a_avoidNodes, to the pathing setup (og 317800), for analysis only: no movement follows.
+		*/
+		void BuildRequestForAnalysisOnly(BSTSmartPointer<BSPathingRequest>& a_request, BSPathingLocation& a_location, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
+		{
+			using func_t = decltype(&Actor::BuildRequestForAnalysisOnly);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1484073, 2230269) };  // VR: checked
+			return func(this, a_request, a_location, a_radius, a_avoidNodes);
 		}
 
 		// Fades the actor in through its process; nothing without one.

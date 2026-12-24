@@ -1014,6 +1014,28 @@ namespace RE
 			return func(a_formTypeString);
 		}
 
+		/**
+		* The form type whose record code is a_code ('WEAP' as a little-endian dword), from the form-type table; the
+		* last code asked is cached. kNONE when no type has it.
+		*/
+		[[nodiscard]] static ENUM_FORM_ID GetFormTypeFromFormString(std::uint32_t a_code)
+		{
+			using func_t = decltype(&TESForm::GetFormTypeFromFormString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1535959, 2193107) };  // VR: checked
+			return func(a_code);
+		}
+
+		/**
+		* A form named by a string: the engine copies it, cuts it at the last a_separator, and looks the rest up by
+		* editor ID, then as a hexadecimal form ID. Null when nothing matches or a_string is null.
+		*/
+		[[nodiscard]] static TESForm* GetFormByString(const char* a_string, char a_separator)
+		{
+			using func_t = decltype(&TESForm::GetFormByString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1484174, 2193102) };  // VR: checked
+			return func(a_string, a_separator);
+		}
+
 		[[nodiscard]] static const char* GetFormTypeString(ENUM_FORM_ID a_formType)
 		{
 			auto formEnumString = GetFormEnumString();
@@ -1330,6 +1352,27 @@ namespace RE
 			using func_t = decltype(&TESForm::SetResetDestruct);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1425560, 2193131) };  // VR: tested
 			return func(this, a_set);
+		}
+
+		/**
+		* Sets or clears formFlags bit 23 (destroyed); when that changes the bit, marks the form changed with
+		* AddChange(1).
+		*/
+		void SetDestroyed(bool a_destroyed)
+		{
+			using func_t = decltype(&TESForm::SetDestroyed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(721430, 2193132) };  // VR: checked
+			return func(this, a_destroyed);
+		}
+
+		/**
+		* Sets or clears formFlags bit 3 (initialized); the form isn't marked changed.
+		*/
+		void SetInitialized(bool a_initialized)
+		{
+			using func_t = decltype(&TESForm::SetInitialized);
+			static REL::Relocation<func_t> func{ REL::RelocationID(589757, 2193121) };  // VR: checked
+			return func(this, a_initialized);
 		}
 
 		/**
@@ -5149,6 +5192,17 @@ namespace RE
 		{
 			using func_t = decltype(&BGSScene::GetActors);
 			static REL::Relocation<func_t> func{ REL::RelocationID(215023, 2206830) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		* Copies the phases and actions of the scene's template (templateScene) into it, once: the engine sets flag
+		* 0x800 at +0x28 after; the record loader calls it.
+		*/
+		void CopyInheritedPhasesAndActions()
+		{
+			using func_t = decltype(&BGSScene::CopyInheritedPhasesAndActions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1106085, 2206829) };  // VR: checked
 			return func(this);
 		}
 

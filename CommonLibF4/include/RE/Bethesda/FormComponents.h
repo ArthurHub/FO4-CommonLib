@@ -1514,6 +1514,15 @@ namespace RE
 
 		F4_HEAP_REDEFINE_NEW(ContainerItemExtra);
 
+		/**
+		* Sets healthMult to a_health kept in [0, 2], as the engine's ContainerItemExtra::AdjustHealthPercent does
+		* (1.10.984+ 2190032: minss 2.0, maxss 0; og and VR inline it).
+		*/
+		void AdjustHealthPercent(float a_health) noexcept
+		{
+			healthMult = std::max(std::min(a_health, 2.0f), 0.0f);
+		}
+
 		// members
 		TESForm*    ownerForm;    // 00
 		Conditional conditional;  // 08

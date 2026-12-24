@@ -415,6 +415,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		* worldFOV, plus fovAdjustCurrent while adjustFOV is set and, unless the engine's check (og 373249) says so,
+		* fovAnimatorAdjust as well.
+		*/
+		[[nodiscard]] float GetAdjustedWorldFOV()
+		{
+			using func_t = decltype(&PlayerCamera::GetAdjustedWorldFOV);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1021253, 2248398) };  // VR: checked
+			return func(this);
+		}
+
 		// CHANGED: static, as the engine's function takes no camera. Gives a_ref's collision a_group again (queued),
 		// keeping its layer.
 		static void RestoreReferenceCollisionGroup(TESObjectREFR& a_ref, std::uint32_t a_group)
