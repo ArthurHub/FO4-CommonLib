@@ -2,6 +2,7 @@
 
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpShape.h"
+#include "RE/Havok/hknpShapeKeyMask.h"
 #include "RE/Havok/hknpShapeSignals.h"
 
 namespace RE
@@ -59,6 +60,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hknpMaskedShape };
 		static constexpr auto VTABLE{ VTABLE::hknpMaskedShape };
+		struct MaskWrapper;
 
 		// add
 		virtual void Unk_1E();  // 1E - hknpMaskedShape::resetMask
@@ -68,4 +70,19 @@ namespace RE
 		std::uint8_t unk40[0x30];  // 40
 	};
 	static_assert(sizeof(hknpMaskedShape) == 0x70);
+
+	/**
+	 * A hknpShapeKeyMask of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) hknpMaskedShape::MaskWrapper :
+		public hknpShapeKeyMask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpMaskedShape__MaskWrapper };
+		static constexpr auto VTABLE{ VTABLE::hknpMaskedShape__MaskWrapper };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(hknpMaskedShape::MaskWrapper) == 0x10);
 }

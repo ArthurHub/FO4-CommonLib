@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Havok/hkbNode.h"
+#include "RE/Havok/hkbStateListener.h"
 
 namespace RE
 {
@@ -154,6 +155,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSIStateManagerModifier };
 		static constexpr auto VTABLE{ VTABLE::BSIStateManagerModifier };
+		class BSIStateManagerStateListener;
 
 		// members
 		std::uint8_t unk58[0x30];  // 58
@@ -1074,4 +1076,19 @@ namespace RE
 		std::uint8_t unk58[0x38];  // 58
 	};
 	static_assert(sizeof(BSRootTwistModifier) == 0x90);
+
+	/**
+	 * A hkbStateListener of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSIStateManagerModifier::BSIStateManagerStateListener :
+		public hkbStateListener  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSIStateManagerModifier__BSIStateManagerStateListener };
+		static constexpr auto VTABLE{ VTABLE::BSIStateManagerModifier__BSIStateManagerStateListener };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(BSIStateManagerModifier::BSIStateManagerStateListener) == 0x18);
 }

@@ -490,4 +490,22 @@ namespace RE
 		};
 		static_assert(sizeof(DLCChanged_ConfirmResetCallback) == 0x18);
 	}
+
+	namespace LooksMenuUtils
+	{
+		/**
+		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) ChangePresetConfirmCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::LooksMenuUtils__ChangePresetConfirmCallback };
+			static constexpr auto VTABLE{ VTABLE::LooksMenuUtils__ChangePresetConfirmCallback };
+
+			// members
+			std::uint8_t unk10[0x10];  // 10
+		};
+		static_assert(sizeof(ChangePresetConfirmCallback) == 0x20);
+	}
 }

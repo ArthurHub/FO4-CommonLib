@@ -119,4 +119,67 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkCrc32StreamWriter };
 	};
 	static_assert(sizeof(hkCrc32StreamWriter) == 0x18);
+
+	/**
+	 * A hkStreamWriter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkArrayStreamWriter :
+		public hkStreamWriter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkArrayStreamWriter };
+		static constexpr auto VTABLE{ VTABLE::hkArrayStreamWriter };
+
+		// add
+		virtual void Unk_0B();  // 0B - hkArrayStreamWriter::clear
+
+		// members
+		std::uint8_t unk10[0x18];  // 10
+	};
+	static_assert(sizeof(hkArrayStreamWriter) == 0x28);
+
+	/**
+	 * A hkStreamWriter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkOffsetOnlyStreamWriter :
+		public hkStreamWriter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkOffsetOnlyStreamWriter };
+		static constexpr auto VTABLE{ VTABLE::hkOffsetOnlyStreamWriter };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(hkOffsetOnlyStreamWriter) == 0x18);
+
+	/**
+	 * A hkStreamWriter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkSubStreamWriter :
+		public hkStreamWriter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkSubStreamWriter };
+		static constexpr auto VTABLE{ VTABLE::hkSubStreamWriter };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(hkSubStreamWriter) == 0x20);
+
+	/**
+	 * A hkStreamWriter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkVdbCommandWriter :
+		public hkStreamWriter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkVdbCommandWriter };
+		static constexpr auto VTABLE{ VTABLE::hkVdbCommandWriter };
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(hkVdbCommandWriter) == 0x30);
 }

@@ -57,4 +57,49 @@ namespace RE
 		hkSimdFloat32 earlyOutThreshold;  // 10 — early-out distance (closest hit so far)
 	};
 	static_assert(sizeof(hknpCollisionQueryCollector) == 0x20);
+
+	/**
+	 * A hknpCollisionQueryCollector of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpFixedClosestHitCollector :
+		public hknpCollisionQueryCollector  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpFixedClosestHitCollector };
+		static constexpr auto VTABLE{ VTABLE::hknpFixedClosestHitCollector };
+
+		// members
+		std::uint8_t unk20[0x20];  // 20
+	};
+	static_assert(sizeof(hknpFixedClosestHitCollector) == 0x40);
+
+	/**
+	 * A hknpCollisionQueryCollector of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpFlippedGetClosestPointsQueryCollector :
+		public hknpCollisionQueryCollector  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpFlippedGetClosestPointsQueryCollector };
+		static constexpr auto VTABLE{ VTABLE::hknpFlippedGetClosestPointsQueryCollector };
+
+		// members
+		std::uint8_t unk20[0x10];  // 20
+	};
+	static_assert(sizeof(hknpFlippedGetClosestPointsQueryCollector) == 0x30);
+
+	/**
+	 * A hknpCollisionQueryCollector of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpFlippedShapeCastQueryCollector :
+		public hknpCollisionQueryCollector  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpFlippedShapeCastQueryCollector };
+		static constexpr auto VTABLE{ VTABLE::hknpFlippedShapeCastQueryCollector };
+
+		// members
+		std::uint8_t unk20[0x20];  // 20
+	};
+	static_assert(sizeof(hknpFlippedShapeCastQueryCollector) == 0x40);
 }

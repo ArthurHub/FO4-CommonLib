@@ -2892,4 +2892,22 @@ namespace RE
 		std::uint8_t unk608[0x68];  // 608
 	};
 	static_assert(sizeof(ChainExplosion) == 0x670);
+
+	namespace nsContainerMenu
+	{
+		/**
+		 * A TESObjectREFRDef::IAliasFunctor of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) CanPickPocketAliasChecker :
+			public TESObjectREFRDef::IAliasFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsContainerMenu__CanPickPocketAliasChecker };
+			static constexpr auto VTABLE{ VTABLE::nsContainerMenu__CanPickPocketAliasChecker };
+
+			// members
+			std::uint8_t unk08[0x8];  // 08
+		};
+		static_assert(sizeof(CanPickPocketAliasChecker) == 0x10);
+	}
 }

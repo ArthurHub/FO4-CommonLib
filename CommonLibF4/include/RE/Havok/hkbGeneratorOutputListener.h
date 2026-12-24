@@ -28,9 +28,25 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkbPoseStoringGeneratorOutputListener };
 		static constexpr auto VTABLE{ VTABLE::hkbPoseStoringGeneratorOutputListener };
+		class StoredPose;
 
 		// members
 		std::uint8_t unk10[0x20];  // 10
 	};
 	static_assert(sizeof(hkbPoseStoringGeneratorOutputListener) == 0x30);
+
+	/**
+	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbPoseStoringGeneratorOutputListener::StoredPose :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbPoseStoringGeneratorOutputListener__StoredPose };
+		static constexpr auto VTABLE{ VTABLE::hkbPoseStoringGeneratorOutputListener__StoredPose };
+
+		// members
+		std::uint8_t unk10[0x60];  // 10
+	};
+	static_assert(sizeof(hkbPoseStoringGeneratorOutputListener::StoredPose) == 0x70);
 }

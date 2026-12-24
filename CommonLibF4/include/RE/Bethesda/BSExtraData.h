@@ -6004,4 +6004,52 @@ namespace RE
 		std::uint8_t unk18[0x8];  // 18
 	};
 	static_assert(sizeof(ExtraRoomRefData) == 0x20);
+
+	/**
+	 * The `kAnimSequencer` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraAnimationSequencer :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraAnimationSequencer };
+		static constexpr auto VTABLE{ VTABLE::ExtraAnimationSequencer };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAnimSequencer };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraAnimationSequencer) == 0x20);
+
+	/**
+	 * The `kEditorRefMoveData` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraEditorRefMoveData :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraEditorRefMoveData };
+		static constexpr auto VTABLE{ VTABLE::ExtraEditorRefMoveData };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEditorRefMoveData };
+
+		// members
+		std::uint8_t unk18[0x28];  // 18
+	};
+	static_assert(sizeof(ExtraEditorRefMoveData) == 0x40);
+
+	/**
+	 * The `kRefWeaponSounds` extra data. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraRefWeaponSounds :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraRefWeaponSounds };
+		static constexpr auto VTABLE{ VTABLE::ExtraRefWeaponSounds };
+		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRefWeaponSounds };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(ExtraRefWeaponSounds) == 0x30);
 }

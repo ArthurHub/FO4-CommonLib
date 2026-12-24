@@ -201,4 +201,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpGroupCollisionFilter };
 	};
 	static_assert(sizeof(hknpGroupCollisionFilter) == 0xB0);
+
+	/**
+	 * A hknpCollisionFilter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpBSCustomCollisionFilter :
+		public hknpCollisionFilter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpBSCustomCollisionFilter };
+		static constexpr auto VTABLE{ VTABLE::hknpBSCustomCollisionFilter };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(hknpBSCustomCollisionFilter) == 0x28);
 }

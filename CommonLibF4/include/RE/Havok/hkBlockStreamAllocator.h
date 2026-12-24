@@ -24,4 +24,19 @@ namespace RE
 		virtual void Unk_0A();  // 0A
 	};
 	static_assert(sizeof(hkBlockStreamAllocator) == 0x10);
+
+	/**
+	 * A hkBlockStreamAllocator of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkFixedBlockStreamAllocator :
+		public hkBlockStreamAllocator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkFixedBlockStreamAllocator };
+		static constexpr auto VTABLE{ VTABLE::hkFixedBlockStreamAllocator };
+
+		// members
+		std::uint8_t unk10[0x60];  // 10
+	};
+	static_assert(sizeof(hkFixedBlockStreamAllocator) == 0x70);
 }

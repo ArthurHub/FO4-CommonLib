@@ -170,4 +170,49 @@ namespace RE
 		std::uint8_t unk10[0x10];  // 10
 	};
 	static_assert(sizeof(hknpPostSolveTask) == 0x20);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpHBPTreeVsTreeTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpHBPTreeVsTreeTask };
+		static constexpr auto VTABLE{ VTABLE::hknpHBPTreeVsTreeTask };
+
+		// members
+		std::uint8_t unk10[0x110];  // 10
+	};
+	static_assert(sizeof(hknpHBPTreeVsTreeTask) == 0x120);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpHBPUpdateTreeTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpHBPUpdateTreeTask };
+		static constexpr auto VTABLE{ VTABLE::hknpHBPUpdateTreeTask };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(hknpHBPUpdateTreeTask) == 0x20);
+
+	/**
+	 * A hkTask of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) hknpSolverSchedulerTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpSolverSchedulerTask };
+		static constexpr auto VTABLE{ VTABLE::hknpSolverSchedulerTask };
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(hknpSolverSchedulerTask) == 0x30);
 }

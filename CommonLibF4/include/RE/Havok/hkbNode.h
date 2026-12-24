@@ -4,6 +4,7 @@
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkStringPtr.h"
+#include "RE/Havok/hkbBindableCollector.h"
 
 namespace RE
 {
@@ -41,6 +42,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkbBindable };
 		static constexpr auto VTABLE{ VTABLE::hkbBindable };
+		class CacheBindablesCollector;
 
 		~hkbBindable() override;  // 00
 
@@ -67,6 +69,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkbNode };
 		static constexpr auto VTABLE{ VTABLE::hkbNode };
+		class BoundVariablesCollector;
 
 		~hkbNode() override;  // 00
 
@@ -395,6 +398,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkbStateMachine };
 		static constexpr auto VTABLE{ VTABLE::hkbStateMachine };
+		class EventPropertyArray;
+		class TransitionInfoArray;
 
 		class StateInfo;
 
@@ -567,4 +572,64 @@ namespace RE
 		std::uint8_t unk88[0x18];  // 88
 	};
 	static_assert(sizeof(DynamicAnimationTaggingGenerator) == 0xA0);
+
+	/**
+	 * A hkbBindableCollector of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbBindable::CacheBindablesCollector :
+		public hkbBindableCollector  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbBindable__CacheBindablesCollector };
+		static constexpr auto VTABLE{ VTABLE::hkbBindable__CacheBindablesCollector };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(hkbBindable::CacheBindablesCollector) == 0x10);
+
+	/**
+	 * A hkbBindableCollector of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbNode::BoundVariablesCollector :
+		public hkbBindableCollector  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbNode__BoundVariablesCollector };
+		static constexpr auto VTABLE{ VTABLE::hkbNode__BoundVariablesCollector };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(hkbNode::BoundVariablesCollector) == 0x10);
+
+	/**
+	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbStateMachine::EventPropertyArray :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbStateMachine__EventPropertyArray };
+		static constexpr auto VTABLE{ VTABLE::hkbStateMachine__EventPropertyArray };
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(hkbStateMachine::EventPropertyArray) == 0x20);
+
+	/**
+	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkbStateMachine::TransitionInfoArray :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkbStateMachine__TransitionInfoArray };
+		static constexpr auto VTABLE{ VTABLE::hkbStateMachine__TransitionInfoArray };
+
+		// members
+		std::uint8_t unk10[0x18];  // 10
+	};
+	static_assert(sizeof(hkbStateMachine::TransitionInfoArray) == 0x28);
 }

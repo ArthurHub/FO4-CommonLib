@@ -206,4 +206,39 @@ namespace RE
 #else
 	static_assert(sizeof(BSShadowFrustumLight) == 0x210);
 #endif
+
+	/**
+	 * A BSShadowLight of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSShadowDirectionalLight :
+		public BSShadowLight  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSShadowDirectionalLight };
+		static constexpr auto VTABLE{ VTABLE::BSShadowDirectionalLight };
+
+		// members
+		std::uint8_t unk200[0xE0];  // 200 (VR 1F0)
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSShadowDirectionalLight) == 0x2D0);
+#else
+	static_assert(sizeof(BSShadowDirectionalLight) == 0x2E0);
+#endif
+
+	/**
+	 * A BSShadowLight of the engine's. It adds no fields to BSShadowLight.
+	 */
+	class __declspec(novtable) BSShadowParabolicLight :
+		public BSShadowLight  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSShadowParabolicLight };
+		static constexpr auto VTABLE{ VTABLE::BSShadowParabolicLight };
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSShadowParabolicLight) == 0x1F0);
+#else
+	static_assert(sizeof(BSShadowParabolicLight) == 0x200);
+#endif
 }

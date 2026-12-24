@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
+	 * A hkReferencedObject of the engine's. Its fields are not mapped (0x20 by its sized delete on all four runtimes).
 	 */
 	class __declspec(novtable) hknpVehicleSuspension :
 		public hkReferencedObject  // 00
@@ -16,8 +16,11 @@ namespace RE
 
 		// add
 		virtual void Unk_04();  // 04
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
 	};
-	static_assert(sizeof(hknpVehicleSuspension) == 0x10);
+	static_assert(sizeof(hknpVehicleSuspension) == 0x20);
 
 	/**
 	 * A hknpVehicleSuspension of the engine's. Its fields are not mapped.
@@ -30,7 +33,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDefaultSuspension };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		std::uint8_t unk20[0x10];  // 20
 	};
 	static_assert(sizeof(hknpVehicleDefaultSuspension) == 0x30);
 }

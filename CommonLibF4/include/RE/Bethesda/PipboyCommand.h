@@ -245,4 +245,52 @@ namespace RE
 		std::uint8_t unk28[0x10];  // 28
 	};
 	static_assert(sizeof(UseItemCommand) == 0x38);
+
+	/**
+	 * A PipboyCommand of the engine's. It adds no fields to PipboyCommand.
+	 */
+	class __declspec(novtable) CheckFastTravelCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CheckFastTravelCommand };
+		static constexpr auto VTABLE{ VTABLE::CheckFastTravelCommand };
+	};
+	static_assert(sizeof(CheckFastTravelCommand) == 0x28);
+
+	/**
+	 * A PipboyCommand of the engine's. It adds no fields to PipboyCommand.
+	 */
+	class __declspec(novtable) ClearIdleCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ClearIdleCommand };
+		static constexpr auto VTABLE{ VTABLE::ClearIdleCommand };
+	};
+	static_assert(sizeof(ClearIdleCommand) == 0x28);
+
+	/**
+	 * A PipboyCommand of the engine's. It adds no fields to PipboyCommand.
+	 */
+	class __declspec(novtable) LocalMapSnapshotCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::LocalMapSnapshotCommand };
+		static constexpr auto VTABLE{ VTABLE::LocalMapSnapshotCommand };
+	};
+	static_assert(sizeof(LocalMapSnapshotCommand) == 0x28);
+
+	/**
+	 * A PipboyCommand of the engine's. It adds no fields to PipboyCommand.
+	 */
+	class __declspec(novtable) RemoveCustomMapMarkerCommand :
+		public PipboyCommand  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::RemoveCustomMapMarkerCommand };
+		static constexpr auto VTABLE{ VTABLE::RemoveCustomMapMarkerCommand };
+	};
+	static_assert(sizeof(RemoveCustomMapMarkerCommand) == 0x28);
 }

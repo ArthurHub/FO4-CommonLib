@@ -35,4 +35,28 @@ namespace RE
 		virtual void Unk_04();  // 04
 	};
 	static_assert(sizeof(hkTagfileWriter::AddDataObjectListener) == 0x10);
+
+	/**
+	 * A hkTagfileWriter of the engine's. It adds no fields to hkTagfileWriter.
+	 */
+	class __declspec(novtable) hkBinaryTagfileWriter :
+		public hkTagfileWriter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkBinaryTagfileWriter };
+		static constexpr auto VTABLE{ VTABLE::hkBinaryTagfileWriter };
+	};
+	static_assert(sizeof(hkBinaryTagfileWriter) == 0x10);
+
+	/**
+	 * A hkTagfileWriter of the engine's. It adds no fields to hkTagfileWriter.
+	 */
+	class __declspec(novtable) hkXmlTagfileWriter :
+		public hkTagfileWriter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkXmlTagfileWriter };
+		static constexpr auto VTABLE{ VTABLE::hkXmlTagfileWriter };
+	};
+	static_assert(sizeof(hkXmlTagfileWriter) == 0x10);
 }

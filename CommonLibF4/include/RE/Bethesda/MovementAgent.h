@@ -437,4 +437,19 @@ namespace RE
 		std::uint8_t unk30[0x70];  // 30
 	};
 	static_assert(sizeof(MovementTweenerAgentTargetPosAndVel) == 0xA0);
+
+	/**
+	 * A MovementHandlerAgent of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MovementHandlerAgentDirectControl :
+		public MovementHandlerAgent  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementHandlerAgentDirectControl };
+		static constexpr auto VTABLE{ VTABLE::MovementHandlerAgentDirectControl };
+
+		// members
+		std::uint8_t unk20[0x58];  // 20
+	};
+	static_assert(sizeof(MovementHandlerAgentDirectControl) == 0x78);
 }

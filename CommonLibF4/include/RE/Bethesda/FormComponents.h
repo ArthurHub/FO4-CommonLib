@@ -3012,4 +3012,19 @@ namespace RE
 		std::uint8_t unk08[0x8];  // 08
 	};
 	static_assert(sizeof(TESAttackDamageForm) == 0x10);
+
+	/**
+	 * A BGSMusicTrack of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSMusicSingleTrack :
+		public BGSMusicTrack  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSMusicSingleTrack };
+		static constexpr auto VTABLE{ VTABLE::BGSMusicSingleTrack };
+
+		// members
+		std::uint8_t unk18[0x58];  // 18
+	};
+	static_assert(sizeof(BGSMusicSingleTrack) == 0x70);
 }

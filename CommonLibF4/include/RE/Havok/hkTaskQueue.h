@@ -3,6 +3,7 @@
 #include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkCriticalSection.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkTask.h"
 
 namespace RE
 {
@@ -16,6 +17,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkTaskQueue };
 		static constexpr auto VTABLE{ VTABLE::hkTaskQueue };
+		class EmptyTask;
 
 		// members
 		hkArray<std::uint32_t> unk10;     // 10 - reserved to 8 by the constructor; element type unproven
@@ -35,4 +37,16 @@ namespace RE
 	};
 	static_assert(offsetof(hkTaskQueue, section) == 0x88);
 	static_assert(sizeof(hkTaskQueue) == 0xE0);
+
+	/**
+	 * A hkTask of the engine's. It adds no fields to hkTask.
+	 */
+	class __declspec(novtable) hkTaskQueue::EmptyTask :
+		public hkTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkTaskQueue__EmptyTask };
+		static constexpr auto VTABLE{ VTABLE::hkTaskQueue__EmptyTask };
+	};
+	static_assert(sizeof(hkTaskQueue::EmptyTask) == 0x10);
 }

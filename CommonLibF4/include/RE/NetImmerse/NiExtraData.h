@@ -678,4 +678,19 @@ namespace RE
 		std::uint8_t unk18[0x8];  // 18
 	};
 	static_assert(sizeof(BGSRetargetOnDeleteExtraData) == 0x20);
+
+	/**
+	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSAddonNodeSoundHandleExtra :
+		public NiExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSAddonNodeSoundHandleExtra };
+		static constexpr auto VTABLE{ VTABLE::BGSAddonNodeSoundHandleExtra };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(BGSAddonNodeSoundHandleExtra) == 0x20);
 }

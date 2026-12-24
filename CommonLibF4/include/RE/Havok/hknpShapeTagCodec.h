@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
+	 * A hkReferencedObject of the engine's. Its fields are not mapped (0x18 by its sized delete on all four runtimes).
 	 */
 	class __declspec(novtable) hknpShapeTagCodec :
 		public hkReferencedObject  // 00
@@ -17,11 +17,14 @@ namespace RE
 		// add
 		virtual void Unk_04();  // 04
 		virtual void Unk_05();  // 05
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
 	};
-	static_assert(sizeof(hknpShapeTagCodec) == 0x10);
+	static_assert(sizeof(hknpShapeTagCodec) == 0x18);
 
 	/**
-	 * A hknpShapeTagCodec of the engine's. Its fields are not mapped.
+	 * A hknpShapeTagCodec of the engine's. It adds no fields to hknpShapeTagCodec.
 	 */
 	class __declspec(novtable) hknpNullShapeTagCodec :
 		public hknpShapeTagCodec  // 00
@@ -29,9 +32,6 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hknpNullShapeTagCodec };
 		static constexpr auto VTABLE{ VTABLE::hknpNullShapeTagCodec };
-
-		// members
-		std::uint8_t unk10[0x8];  // 10
 	};
 	static_assert(sizeof(hknpNullShapeTagCodec) == 0x18);
 }

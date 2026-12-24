@@ -109,4 +109,16 @@ namespace RE
 		std::uint8_t unk10[0x18];  // 10
 	};
 	static_assert(sizeof(hknpInternalCommandProcessor) == 0x28);
+
+	/**
+	 * A hkSecondaryCommandDispatcher of the engine's. It adds no fields to hkSecondaryCommandDispatcher.
+	 */
+	class __declspec(novtable) ErrorCommandDispatcher :
+		public hkSecondaryCommandDispatcher  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ErrorCommandDispatcher };
+		static constexpr auto VTABLE{ VTABLE::ErrorCommandDispatcher };
+	};
+	static_assert(sizeof(ErrorCommandDispatcher) == 0x10);
 }

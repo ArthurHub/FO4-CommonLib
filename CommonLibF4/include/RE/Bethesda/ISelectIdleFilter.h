@@ -35,4 +35,22 @@ namespace RE
 		};
 		static_assert(sizeof(SelectClosestIdleToMovementSelectionData) == 0x28);
 	}
+
+	namespace MovementSelectIdleUtils
+	{
+		/**
+		 * A ISelectIdleFilter of the engine's. Its fields are not mapped.
+		 */
+		struct __declspec(novtable) SelectClosestIdleToPath :
+			public ISelectIdleFilter  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::MovementSelectIdleUtils__SelectClosestIdleToPath };
+			static constexpr auto VTABLE{ VTABLE::MovementSelectIdleUtils__SelectClosestIdleToPath };
+
+			// members
+			std::uint8_t unk08[0x20];  // 08
+		};
+		static_assert(sizeof(SelectClosestIdleToPath) == 0x28);
+	}
 }

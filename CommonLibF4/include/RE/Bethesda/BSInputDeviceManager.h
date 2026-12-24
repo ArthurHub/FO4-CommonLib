@@ -188,4 +188,60 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSPCGamepadDevice };
 	};
 	static_assert(sizeof(BSPCGamepadDevice) == 0x108);
+
+	/**
+	 * A BSInputDevice of the engine's. It adds no fields to BSInputDevice.
+	 */
+	class __declspec(novtable) BSKeyboardDevice :
+		public BSInputDevice  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSKeyboardDevice };
+		static constexpr auto VTABLE{ VTABLE::BSKeyboardDevice };
+	};
+	static_assert(sizeof(BSKeyboardDevice) == 0x70);
+
+	/**
+	 * A BSKeyboardDevice of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPCKeyboardDevice :
+		public BSKeyboardDevice  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPCKeyboardDevice };
+		static constexpr auto VTABLE{ VTABLE::BSPCKeyboardDevice };
+
+		// members
+		std::uint8_t unk70[0x200];  // 70
+	};
+	static_assert(sizeof(BSPCKeyboardDevice) == 0x270);
+
+	/**
+	 * A BSKeyboardDevice of the engine's. It adds no fields to BSKeyboardDevice.
+	 */
+	class __declspec(novtable) BSVirtualKeyboardDevice :
+		public BSKeyboardDevice  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSVirtualKeyboardDevice };
+		static constexpr auto VTABLE{ VTABLE::BSVirtualKeyboardDevice };
+
+		// add
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+	};
+	static_assert(sizeof(BSVirtualKeyboardDevice) == 0x70);
+
+	/**
+	 * A BSVirtualKeyboardDevice of the engine's. It adds no fields to BSVirtualKeyboardDevice.
+	 */
+	class __declspec(novtable) BSPCVirtualKeyboardDevice :
+		public BSVirtualKeyboardDevice  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPCVirtualKeyboardDevice };
+		static constexpr auto VTABLE{ VTABLE::BSPCVirtualKeyboardDevice };
+	};
+	static_assert(sizeof(BSPCVirtualKeyboardDevice) == 0x70);
 }

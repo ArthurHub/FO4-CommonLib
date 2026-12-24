@@ -16,4 +16,19 @@ namespace RE
 		virtual void Unk_01();  // 01
 	};
 	static_assert(sizeof(IPathSmootherRayCast) == 0x8);
+
+	/**
+	 * A IPathSmootherRayCast of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) PathSmootherRayCastUsePreferredTris :
+		public IPathSmootherRayCast  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathSmootherRayCastUsePreferredTris };
+		static constexpr auto VTABLE{ VTABLE::PathSmootherRayCastUsePreferredTris };
+
+		// members
+		std::uint8_t unk08[0x18];  // 08
+	};
+	static_assert(sizeof(PathSmootherRayCastUsePreferredTris) == 0x20);
 }

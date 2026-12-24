@@ -1902,4 +1902,19 @@ namespace RE
 		};
 		static_assert(sizeof(BuildOpenEdgeListsVisitor) == 0x30);
 	}
+
+	/**
+	 * A IPathFollowerState of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathFollowerStateTurnToAngle :
+		public IPathFollowerState  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathFollowerStateTurnToAngle };
+		static constexpr auto VTABLE{ VTABLE::PathFollowerStateTurnToAngle };
+
+		// members
+		std::uint8_t unk08[0x20];  // 08
+	};
+	static_assert(sizeof(PathFollowerStateTurnToAngle) == 0x28);
 }

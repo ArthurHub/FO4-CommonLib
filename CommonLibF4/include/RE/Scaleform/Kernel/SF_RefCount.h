@@ -303,4 +303,20 @@ namespace RE::Scaleform
 
 	template <class T>
 	Ptr(T*) -> Ptr<T>;
+
+	/**
+	 * A Scaleform::RefCountImplCore of the engine's. It adds no fields to Scaleform::RefCountImplCore.
+	 */
+	class __declspec(novtable) RefCountVImpl :
+		public Scaleform::RefCountImplCore  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Scaleform__RefCountVImpl };
+		static constexpr auto VTABLE{ VTABLE::Scaleform__RefCountVImpl };
+
+		// add
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+	};
+	static_assert(sizeof(RefCountVImpl) == 0x10);
 }

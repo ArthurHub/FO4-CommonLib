@@ -184,4 +184,34 @@ namespace RE
 		std::uint8_t unk18[0x8];  // 18
 	};
 	static_assert(sizeof(MagicItemFindKeywordFunctor) == 0x20);
+
+	/**
+	 * A MagicItemFindFunctor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) FindEqualsFunctor :
+		public MagicItemFindFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FindEqualsFunctor };
+		static constexpr auto VTABLE{ VTABLE::FindEqualsFunctor };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(FindEqualsFunctor) == 0x20);
+
+	/**
+	 * A MagicItemFindFunctor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) FindNonExcludedDeliveryFunctor :
+		public MagicItemFindFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FindNonExcludedDeliveryFunctor };
+		static constexpr auto VTABLE{ VTABLE::FindNonExcludedDeliveryFunctor };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(FindNonExcludedDeliveryFunctor) == 0x20);
 }

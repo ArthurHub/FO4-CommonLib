@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
+	 * A hkReferencedObject of the engine's. Its fields are not mapped (0x18 by its sized delete on all four runtimes).
 	 */
 	class __declspec(novtable) hclShape :
 		public hkReferencedObject  // 00
@@ -18,8 +18,11 @@ namespace RE
 		virtual void Unk_04();  // 04
 		virtual void Unk_05();  // 05
 		virtual void Unk_06();  // 06
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
 	};
-	static_assert(sizeof(hclShape) == 0x10);
+	static_assert(sizeof(hclShape) == 0x18);
 
 	/**
 	 * A hclShape of the engine's. Its fields are not mapped.
@@ -32,7 +35,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclCapsuleShape };
 
 		// members
-		std::uint8_t unk10[0x50];  // 10
+		std::uint8_t unk18[0x48];  // 18
 	};
 	static_assert(sizeof(hclCapsuleShape) == 0x60);
 
@@ -47,7 +50,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclConvexGeometryShape };
 
 		// members
-		std::uint8_t unk10[0x110];  // 10
+		std::uint8_t unk18[0x108];  // 18
 	};
 	static_assert(sizeof(hclConvexGeometryShape) == 0x120);
 
@@ -62,7 +65,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclConvexHeightFieldShape };
 
 		// members
-		std::uint8_t unk10[0xA0];  // 10
+		std::uint8_t unk18[0x98];  // 18
 	};
 	static_assert(sizeof(hclConvexHeightFieldShape) == 0xB0);
 
@@ -77,7 +80,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclConvexPlanesShape };
 
 		// members
-		std::uint8_t unk10[0xD0];  // 10
+		std::uint8_t unk18[0xC8];  // 18
 	};
 	static_assert(sizeof(hclConvexPlanesShape) == 0xE0);
 
@@ -92,7 +95,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclPlaneShape };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		std::uint8_t unk18[0x18];  // 18
 	};
 	static_assert(sizeof(hclPlaneShape) == 0x30);
 
@@ -107,7 +110,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclPointContactPlanesShape };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		std::uint8_t unk18[0x8];  // 18
 	};
 	static_assert(sizeof(hclPointContactPlanesShape) == 0x20);
 
@@ -122,7 +125,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclSphereShape };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		std::uint8_t unk18[0x18];  // 18
 	};
 	static_assert(sizeof(hclSphereShape) == 0x30);
 
@@ -137,7 +140,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclTaperedCapsuleShape };
 
 		// members
-		std::uint8_t unk10[0xA0];  // 10
+		std::uint8_t unk18[0x98];  // 18
 	};
 	static_assert(sizeof(hclTaperedCapsuleShape) == 0xB0);
 }

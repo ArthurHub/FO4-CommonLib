@@ -1250,4 +1250,16 @@ namespace RE
 		std::uint8_t unkB0[0x140];  // B0
 	};
 	static_assert(sizeof(FlashExplosiveIndicators::SingleExplosiveIndicator) == 0x1F0);
+
+	/**
+	 * A HUDComponentBase of the engine's. It adds no fields to HUDComponentBase.
+	 */
+	class __declspec(novtable) FlashHitIndicator :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FlashHitIndicator };
+		static constexpr auto VTABLE{ VTABLE::FlashHitIndicator };
+	};
+	static_assert(sizeof(FlashHitIndicator) == 0xF8);
 }

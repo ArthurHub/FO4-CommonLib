@@ -127,4 +127,63 @@ namespace RE
 		std::uint8_t unk10[0x20];  // 10
 	};
 	static_assert(sizeof(hkReplayStreamReader) == 0x30);
+
+	namespace BShkbHkxDB
+	{
+		/**
+		 * A hkStreamReader of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) StreamAdaptor :
+			public hkStreamReader  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BShkbHkxDB__StreamAdaptor };
+			static constexpr auto VTABLE{ VTABLE::BShkbHkxDB__StreamAdaptor };
+
+			// add
+			virtual void Unk_09();  // 09
+			virtual void Unk_0A();  // 0A
+			virtual void Unk_0B();  // 0B
+			virtual void Unk_0C();  // 0C
+
+			// members
+			std::uint8_t unk10[0x10];  // 10
+		};
+		static_assert(sizeof(StreamAdaptor) == 0x20);
+	}
+
+	/**
+	 * A hkStreamReader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HavokFileStreambufReader :
+		public hkStreamReader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HavokFileStreambufReader };
+		static constexpr auto VTABLE{ VTABLE::HavokFileStreambufReader };
+
+		// add
+		virtual void Unk_09();  // 09 - HavokFileStreambufReader::seek
+		virtual void Unk_0A();  // 0A
+		virtual void Unk_0B();  // 0B
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(HavokFileStreambufReader) == 0x20);
+
+	/**
+	 * A hkSeekableStreamReader of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkMemoryStreamReader :
+		public hkSeekableStreamReader  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkMemoryStreamReader };
+		static constexpr auto VTABLE{ VTABLE::hkMemoryStreamReader };
+
+		// members
+		std::uint8_t unk10[0x18];  // 10
+	};
+	static_assert(sizeof(hkMemoryStreamReader) == 0x28);
 }

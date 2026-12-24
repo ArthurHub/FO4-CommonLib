@@ -97,4 +97,19 @@ namespace RE
 		std::uint8_t unk40[0x38];  // 40
 	};
 	static_assert(sizeof(NiSphereTriIntersector) == 0x78);
+
+	/**
+	 * A NiIntersector of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NiBoxCapsuleIntersector :
+		public NiIntersector  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiBoxCapsuleIntersector };
+		static constexpr auto VTABLE{ VTABLE::NiBoxCapsuleIntersector };
+
+		// members
+		std::uint8_t unk40[0x20];  // 40
+	};
+	static_assert(sizeof(NiBoxCapsuleIntersector) == 0x60);
 }

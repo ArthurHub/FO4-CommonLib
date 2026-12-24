@@ -153,4 +153,19 @@ namespace RE
 		std::uint32_t bufferPosition;  // 14
 	};
 	static_assert(sizeof(BGSSaveGameBuffer) == 0x18);
+
+	/**
+	 * A BGSSaveGameBuffer of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSSaveFormBuffer :
+		public BGSSaveGameBuffer  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSSaveFormBuffer };
+		static constexpr auto VTABLE{ VTABLE::BGSSaveFormBuffer };
+
+		// members
+		std::uint8_t unk18[0x18];  // 18
+	};
+	static_assert(sizeof(BGSSaveFormBuffer) == 0x30);
 }

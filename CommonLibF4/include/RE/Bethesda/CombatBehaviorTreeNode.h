@@ -69,4 +69,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeRootNode };
 	};
 	static_assert(sizeof(CombatBehaviorTreeRootNode) == 0x28);
+
+	/**
+	 * A CombatBehaviorTreeNode of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeWrapperNode :
+		public CombatBehaviorTreeNode  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeWrapperNode };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeWrapperNode };
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(CombatBehaviorTreeWrapperNode) == 0x30);
 }

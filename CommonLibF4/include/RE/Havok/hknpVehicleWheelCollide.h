@@ -1,0 +1,68 @@
+#pragma once
+
+#include "RE/Havok/hkReferencedObject.h"
+
+namespace RE
+{
+	/**
+	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpVehicleWheelCollide :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpVehicleWheelCollide };
+		static constexpr auto VTABLE{ VTABLE::hknpVehicleWheelCollide };
+
+		// add
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(hknpVehicleWheelCollide) == 0x18);
+
+	/**
+	 * A hknpVehicleWheelCollide of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpVehicleLinearCastWheelCollide :
+		public hknpVehicleWheelCollide  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpVehicleLinearCastWheelCollide };
+		static constexpr auto VTABLE{ VTABLE::hknpVehicleLinearCastWheelCollide };
+
+		// add
+		virtual void Unk_0B();  // 0B - hknpVehicleLinearCastWheelCollide::castSingleWheel
+		virtual void Unk_0C();  // 0C - hknpVehicleLinearCastWheelCollide::getCollisionOutputFromCastResult
+		virtual void Unk_0D();  // 0D
+
+		// members
+		std::uint8_t unk18[0x20];  // 18
+	};
+	static_assert(sizeof(hknpVehicleLinearCastWheelCollide) == 0x38);
+
+	/**
+	 * A hknpVehicleWheelCollide of the engine's. It adds no fields to hknpVehicleWheelCollide.
+	 */
+	class __declspec(novtable) hknpVehicleRayCastWheelCollide :
+		public hknpVehicleWheelCollide  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpVehicleRayCastWheelCollide };
+		static constexpr auto VTABLE{ VTABLE::hknpVehicleRayCastWheelCollide };
+
+		// add
+		virtual void Unk_0B();  // 0B
+		virtual void Unk_0C();  // 0C - hknpVehicleRayCastWheelCollide::castSingleWheel
+		virtual void Unk_0D();  // 0D - hknpVehicleRayCastWheelCollide::getCollisionOutputFromCastResult
+		virtual void Unk_0E();  // 0E
+	};
+	static_assert(sizeof(hknpVehicleRayCastWheelCollide) == 0x18);
+}

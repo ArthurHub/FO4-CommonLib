@@ -137,4 +137,19 @@ namespace RE
 		std::uint8_t unk08[0x10];  // 08
 	};
 	static_assert(sizeof(BSRingConstructor) == 0x18);
+
+	/**
+	 * A BSShapeConstructor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSSphereConstructor :
+		public BSShapeConstructor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSphereConstructor };
+		static constexpr auto VTABLE{ VTABLE::BSSphereConstructor };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(BSSphereConstructor) == 0x10);
 }

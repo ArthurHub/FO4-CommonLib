@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
+	 * A hkReferencedObject of the engine's. Its fields are not mapped (0x18 by its sized delete on all four runtimes).
 	 */
 	class __declspec(novtable) hkaAnimatedReferenceFrame :
 		public hkReferencedObject  // 00
@@ -18,8 +18,11 @@ namespace RE
 		virtual void Unk_04();  // 04
 		virtual void Unk_05();  // 05
 		virtual void Unk_06();  // 06
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
 	};
-	static_assert(sizeof(hkaAnimatedReferenceFrame) == 0x10);
+	static_assert(sizeof(hkaAnimatedReferenceFrame) == 0x18);
 
 	/**
 	 * A hkaAnimatedReferenceFrame of the engine's. Its fields are not mapped.
@@ -32,7 +35,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkaDefaultAnimatedReferenceFrame };
 
 		// members
-		std::uint8_t unk10[0x50];  // 10
+		std::uint8_t unk18[0x48];  // 18
 	};
 	static_assert(sizeof(hkaDefaultAnimatedReferenceFrame) == 0x60);
 

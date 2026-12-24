@@ -762,4 +762,49 @@ namespace RE
 		std::uint8_t unk18[0x58];  // 18
 	};
 	static_assert(sizeof(hkpStiffSpringConstraintData) == 0x70);
+
+	/**
+	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkpWrappedConstraintData :
+		public hkpConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkpWrappedConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpWrappedConstraintData };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(hkpWrappedConstraintData) == 0x20);
+
+	/**
+	 * A hkpWrappedConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpBreakableConstraintData :
+		public hkpWrappedConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpBreakableConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hknpBreakableConstraintData };
+
+		// members
+		std::uint8_t unk20[0x8];  // 20
+	};
+	static_assert(sizeof(hknpBreakableConstraintData) == 0x28);
+
+	/**
+	 * A hkpWrappedConstraintData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpMalleableConstraintData :
+		public hkpWrappedConstraintData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpMalleableConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hknpMalleableConstraintData };
+
+		// members
+		std::uint8_t unk20[0x20];  // 20
+	};
+	static_assert(sizeof(hknpMalleableConstraintData) == 0x40);
 }

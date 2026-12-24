@@ -30,4 +30,52 @@ namespace RE
 		};
 		static_assert(sizeof(BGSWaterUpdateI) == 0x78);
 	}
+
+	namespace BGSWaterCollisionManager
+	{
+		/**
+		 * A BGSWaterCollisionManager::BGSWaterUpdateI of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) AutoWater :
+			public BGSWaterCollisionManager::BGSWaterUpdateI  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSWaterCollisionManager__AutoWater };
+			static constexpr auto VTABLE{ VTABLE::BGSWaterCollisionManager__AutoWater };
+
+			// members
+			std::uint8_t unk78[0x28];  // 78
+		};
+		static_assert(sizeof(AutoWater) == 0xA0);
+	}
+
+	namespace BGSWaterCollisionManager
+	{
+		/**
+		 * A BGSWaterCollisionManager::BGSWaterUpdateI of the engine's. It adds no fields to BGSWaterCollisionManager::BGSWaterUpdateI.
+		 */
+		class __declspec(novtable) bhkPlaceableWater :
+			public BGSWaterCollisionManager::BGSWaterUpdateI  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSWaterCollisionManager__bhkPlaceableWater };
+			static constexpr auto VTABLE{ VTABLE::BGSWaterCollisionManager__bhkPlaceableWater };
+		};
+		static_assert(sizeof(bhkPlaceableWater) == 0x78);
+	}
+
+	namespace BGSWaterCollisionManager
+	{
+		/**
+		 * A BGSWaterCollisionManager::BGSWaterUpdateI of the engine's. It adds no fields to BGSWaterCollisionManager::BGSWaterUpdateI.
+		 */
+		class __declspec(novtable) bhkWaterfall :
+			public BGSWaterCollisionManager::BGSWaterUpdateI  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSWaterCollisionManager__bhkWaterfall };
+			static constexpr auto VTABLE{ VTABLE::BGSWaterCollisionManager__bhkWaterfall };
+		};
+		static_assert(sizeof(bhkWaterfall) == 0x78);
+	}
 }

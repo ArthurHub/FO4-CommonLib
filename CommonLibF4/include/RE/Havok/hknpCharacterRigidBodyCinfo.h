@@ -18,4 +18,16 @@ namespace RE
 		std::uint8_t unk10[0x90];  // 10
 	};
 	static_assert(sizeof(hknpCharacterRigidBodyCinfo) == 0xA0);
+
+	/**
+	 * A hknpCharacterRigidBodyCinfo of the engine's. It adds no fields to hknpCharacterRigidBodyCinfo.
+	 */
+	struct __declspec(novtable) bhkCharacterRigidBodyCinfo :
+		public hknpCharacterRigidBodyCinfo  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::bhkCharacterRigidBodyCinfo };
+		static constexpr auto VTABLE{ VTABLE::bhkCharacterRigidBodyCinfo };
+	};
+	static_assert(sizeof(bhkCharacterRigidBodyCinfo) == 0xA0);
 }

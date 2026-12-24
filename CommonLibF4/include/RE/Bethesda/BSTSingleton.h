@@ -156,4 +156,82 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ProcessListMovementInterface };
 	};
 	static_assert(sizeof(ProcessListMovementInterface) == 0x8);
+
+	/**
+	 * A BSTSingletonSDM of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSStoryManager :
+		public BSTSingletonSDM<BGSStoryManager>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSStoryManager };
+		static constexpr auto VTABLE{ VTABLE::BGSStoryManager };
+
+		// add
+		virtual ~BGSStoryManager();  // 00
+
+		// members
+		std::uint8_t unk09[0x57];  // 09
+	};
+	static_assert(sizeof(BGSStoryManager) == 0x60);
+
+	/**
+	 * A BSTSingletonSDM of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) FOCollisionListener :
+		public BSTSingletonSDM<FOCollisionListener>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FOCollisionListener };
+		static constexpr auto VTABLE{ VTABLE::FOCollisionListener };
+
+		// add
+		virtual ~FOCollisionListener();  // 00
+
+		// members
+		std::uint8_t unk09[0x1F];  // 09
+	};
+	static_assert(sizeof(FOCollisionListener) == 0x28);
+
+	namespace GameScript
+	{
+		/**
+		 * A BSTSingletonSDM of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) CustomEventHandler :
+			public BSTSingletonSDM<GameScript::CustomEventHandler>  // 08
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript__CustomEventHandler };
+			static constexpr auto VTABLE{ VTABLE::GameScript__CustomEventHandler };
+
+			// add
+			virtual ~CustomEventHandler();  // 00
+
+			// members
+			std::uint8_t unk09[0x47];  // 09
+		};
+		static_assert(sizeof(CustomEventHandler) == 0x50);
+	}
+
+	namespace GameScript
+	{
+		/**
+		 * A BSTSingletonSDM of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) SoundCallbackMgr :
+			public BSTSingletonSDM<GameScript::SoundCallbackMgr>  // 08
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript__SoundCallbackMgr };
+			static constexpr auto VTABLE{ VTABLE::GameScript__SoundCallbackMgr };
+
+			// add
+			virtual ~SoundCallbackMgr();  // 00
+
+			// members
+			std::uint8_t unk09[0x3F];  // 09
+		};
+		static_assert(sizeof(SoundCallbackMgr) == 0x48);
+	}
 }

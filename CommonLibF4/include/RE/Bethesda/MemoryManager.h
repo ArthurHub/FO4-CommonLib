@@ -394,6 +394,21 @@ namespace RE
 		};
 		static_assert(sizeof(Store) == 0x2A0);
 	}
+
+	/**
+	 * A IMemoryStore of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSSmallBlockAllocator :
+		public IMemoryStore  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSmallBlockAllocator };
+		static constexpr auto VTABLE{ VTABLE::BSSmallBlockAllocator };
+
+		// members
+		std::uint8_t unk08[0x1260];  // 08
+	};
+	static_assert(sizeof(BSSmallBlockAllocator) == 0x1268);
 }
 
 #define F4_HEAP_REDEFINE_HELPER(...)                                                                          \

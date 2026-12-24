@@ -587,4 +587,66 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeStacked };
 	};
 	static_assert(sizeof(BGSProcedureTreeStacked) == 0x30);
+
+	/**
+	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSProcedureGuardExecState :
+		public BGSTypedItem<BGSProcedureGuardExecState, IProcedureTreeExecState>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureGuardExecState };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureGuardExecState };
+
+		// members
+		std::uint8_t unk08[0x28];  // 08
+	};
+	static_assert(sizeof(BGSProcedureGuardExecState) == 0x30);
+
+	/**
+	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSProcedureLockUnlockExecState :
+		public BGSTypedItem<BGSProcedureLockUnlockExecState, IProcedureTreeExecState>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureLockUnlockExecState };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureLockUnlockExecState };
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(BGSProcedureLockUnlockExecState) == 0x18);
+
+	/**
+	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSProcedureUseIdleMarkerExecState :
+		public BGSTypedItem<BGSProcedureUseIdleMarkerExecState, IProcedureTreeExecState>,  // 00
+		public BSTEventSink<TESPickNewIdleEvent>                                           // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureUseIdleMarkerExecState };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureUseIdleMarkerExecState };
+
+		// members
+		std::uint8_t unk10[0x38];  // 10
+	};
+	static_assert(sizeof(BGSProcedureUseIdleMarkerExecState) == 0x48);
+
+	/**
+	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSProcedureUseMagicExecState :
+		public BGSTypedItem<BGSProcedureUseMagicExecState, IProcedureTreeExecState>,  // 00
+		public BSTEventSink<TESSpellCastEvent>                                        // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureUseMagicExecState };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureUseMagicExecState };
+
+		// members
+		std::uint8_t unk10[0x50];  // 10
+	};
+	static_assert(sizeof(BGSProcedureUseMagicExecState) == 0x60);
 }

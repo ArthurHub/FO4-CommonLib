@@ -204,4 +204,19 @@ namespace RE
 		};
 		static_assert(sizeof(JobThread) == 0xA78);
 	}
+
+	/**
+	 * A BSThread of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSCompanionThread :
+		public BSThread  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSCompanionThread };
+		static constexpr auto VTABLE{ VTABLE::BSCompanionThread };
+
+		// members
+		std::uint8_t unk50[0x10];  // 50
+	};
+	static_assert(sizeof(BSCompanionThread) == 0x60);
 }

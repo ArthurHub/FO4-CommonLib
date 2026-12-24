@@ -29,4 +29,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::WaterPathRayValidator };
 	};
 	static_assert(sizeof(WaterPathRayValidator) == 0x8);
+
+	/**
+	 * A ISmoothingRayValidator of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) GroundPathRayValidator :
+		public ISmoothingRayValidator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::GroundPathRayValidator };
+		static constexpr auto VTABLE{ VTABLE::GroundPathRayValidator };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(GroundPathRayValidator) == 0x10);
 }
