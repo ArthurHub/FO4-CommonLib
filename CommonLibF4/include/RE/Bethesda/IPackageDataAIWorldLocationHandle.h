@@ -46,14 +46,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IAITarget };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
+		virtual void GetRefOrContainer();  // 04 - PDB: BGSPackageDataRef::GetRefOrContainer(AITargetContext&)
+		virtual void GetObjectA();         // 05 - PDB: BGSPackageDataRefOLD::GetObjectA(AITargetContext&)
+		virtual void AITargetUnk_06();     // 06
+		virtual void IsValidTarget();      // 07 - PDB: BGSPackageDataRefOLD::IsValidTarget(AITargetContext&,TESObjectREFR&)
+		virtual void AITargetUnk_08();     // 08
+		virtual void AITargetUnk_09();     // 09
+		virtual void AITargetUnk_0A();     // 0A
+		virtual void AITargetUnk_0B();     // 0B
 	};
 	static_assert(sizeof(IAITarget) == 0x10);
 
@@ -68,7 +68,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ObjectListItem };
 
 		// add
-		virtual void Unk_0C();  // 0C
+		virtual void ObjectListItemUnk_0C();  // 0C
 
 		// members
 		std::uint8_t unk10[0x20];  // 10
