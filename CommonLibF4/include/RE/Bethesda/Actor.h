@@ -997,11 +997,13 @@ namespace RE
 			return func(this, a_actor, a_type, a_subType, a_target, a_branch, a_forceSub, a_stop, a_que, a_sayCallback);
 		}
 
-		// The topic overload: says a_info of a_topic. The dialogue-type one above is 1.10.163 ID 1174935.
-		// CHANGED: a second ProcessGreet, so `decltype(&AIProcess::ProcessGreet)` is ambiguous: name the overload's type.
-		bool ProcessGreet(Actor* a_actor, TESTopic* a_topic, TESTopicInfo* a_info, bool a_forceSub, bool a_stop, bool a_queue, bool a_sayCallback)
+		/**
+		 * Has a_actor say a_info of a_topic (GameScript's SayTopic calls it for a high-process speaker). The engine names
+		 * it ProcessGreet, an overload of the dialogue-type one above; ProcessGreetTopic is our name, so each has its own.
+		 */
+		bool ProcessGreetTopic(Actor* a_actor, TESTopic* a_topic, TESTopicInfo* a_info, bool a_forceSub, bool a_stop, bool a_queue, bool a_sayCallback)
 		{
-			using func_t = bool(AIProcess*, Actor*, TESTopic*, TESTopicInfo*, bool, bool, bool, bool);
+			using func_t = decltype(&AIProcess::ProcessGreetTopic);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1157296, 2231595) };  // VR: tested
 			return func(this, a_actor, a_topic, a_info, a_forceSub, a_stop, a_queue, a_sayCallback);
 		}
