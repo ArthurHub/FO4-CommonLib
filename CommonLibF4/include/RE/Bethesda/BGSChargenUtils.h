@@ -15,10 +15,15 @@
 
 namespace RE
 {
-	namespace LooksMenuEvent
+	/**
+	 * The event the looks menu sends to its BSTEventSink<LooksMenuEvent> sinks (GameScript::MenuEventHandler). Only
+	 * its EventType enum is declared; its fields are not mapped.
+	 */
+	class LooksMenuEvent
 	{
+	public:
 		enum class EventType;
-	}
+	};
 
 	class Actor;
 	class BGSColorForm;

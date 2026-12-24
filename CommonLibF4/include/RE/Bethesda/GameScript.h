@@ -59,6 +59,7 @@ namespace RE
 	class BSLog;
 	class BSStorage;
 	class InputEnableLayerDestroyedEvent;
+	class LooksMenuEvent;
 	class TESForm;
 	class TESHitEvent;
 	class TESObjectREFR;
@@ -906,6 +907,25 @@ namespace RE
 			BSTHashMap<BSScript::Object*, void*>       inventoryFilters;     // 48 - each script object's filter list, a reference-counted object
 		};
 		static_assert(sizeof(InventoryEventHandler) == 0x78);
+
+		/**
+		 * Papyrus's handler of menu open/close, looks-menu and tutorial events, the singleton that forwards them to
+		 * the scripts registered for them. Its fields are not mapped.
+		 */
+		class __declspec(novtable) MenuEventHandler :
+			public BSTEventSink<MenuOpenCloseEvent>,  // 00
+			public BSTEventSink<LooksMenuEvent>,      // 08
+			public BSTEventSink<TutorialEvent>,       // 10
+			public BSTSingletonSDM<MenuEventHandler>  // 18
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript__MenuEventHandler };
+			static constexpr auto VTABLE{ VTABLE::GameScript__MenuEventHandler };
+
+			// members
+			std::uint8_t unk20[0x98];  // 20
+		};
+		static_assert(sizeof(MenuEventHandler) == 0xB8);
 
 		// A native's form argument: a form, or an inventory item by its container (form) and uniqueID.
 		class FormOrInventoryObj
