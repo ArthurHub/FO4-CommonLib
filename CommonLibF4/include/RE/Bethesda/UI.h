@@ -140,6 +140,16 @@ namespace RE
 			return *menuMapRWLock;
 		}
 
+		/**
+		 * The lock the engine holds (for write) while it walks or changes menuStack; the global just below the menu
+		 * map's lock.
+		 */
+		[[nodiscard]] static BSReadWriteLock& GetMenuStackRWLock()
+		{
+			static REL::Relocation<BSReadWriteLock*> menuStackRWLock{ REL::RelocationID(358824, 2707104) };  // VR: checked
+			return *menuStackRWLock;
+		}
+
 		[[nodiscard]] static UI* GetSingleton()
 		{
 			static REL::Relocation<UI**> singleton{ REL::RelocationID(548587, 2689028, 548587, 4796314) };  // VR: tested

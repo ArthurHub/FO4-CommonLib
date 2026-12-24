@@ -41,6 +41,17 @@ namespace RE
 			return func(a_lockLevel);
 		}
 
+		/**
+		 * The experience total a character needs to reach a_level: two game settings times (a_level - 1) and
+		 * (a_level - 1)(a_level - 2), so it grows quadratically.
+		 */
+		inline float GetRequiredExperiencePoints(std::uint32_t a_level)
+		{
+			using func_t = decltype(&GamePlayFormulas::GetRequiredExperiencePoints);
+			static REL::Relocation<func_t> func{ REL::RelocationID(242078, 2209075) };  // VR: checked
+			return func(a_level);
+		}
+
 		// What a difficulty multiplies a change of an actor value by: for Health the fDiffMultHPToPC* settings where
 		// the player takes the damage (a_toPlayer) and fDiffMultHPByPC* where the player deals it, for Experience
 		// fDiffMultXP*, for any other value 1. Actor::DoDamage asks it for Health, for damage the player takes or deals

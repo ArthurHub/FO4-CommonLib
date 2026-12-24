@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class BSGeometry;
+
 	class __declspec(novtable) NiExtraData :
 		public NiObject  // 00
 	{
@@ -353,6 +355,17 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSFaceGenBaseMorphExtraData };
 		static constexpr auto VTABLE{ VTABLE::BSFaceGenBaseMorphExtraData };
+
+		/**
+		 * Constructs in place the base-morph copy of a_geometry's vertices, the extra data face morphs start from; returns
+		 * this. The memory (0x28 bytes, MemoryManager) is the caller's.
+		 */
+		BSFaceGenBaseMorphExtraData* ctor(BSGeometry* a_geometry)
+		{
+			using func_t = decltype(&BSFaceGenBaseMorphExtraData::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1538752, 2209430) };  // VR: checked
+			return func(this, a_geometry);
+		}
 
 		// members
 		std::uint8_t unk18[0x10];  // 18

@@ -292,6 +292,7 @@ namespace RE
 	class BGSRefAlias;
 	class TBO_InstanceData;
 	class TESActorBase;
+	class EnchantmentItem;
 	class TESBoundObject;
 	class TESForm;
 	class TESObjectCELL;
@@ -2273,6 +2274,26 @@ namespace RE
 		{
 			using func_t = decltype(&ExtraDataList::GetHealthPercent);
 			static REL::Relocation<func_t> func{ REL::RelocationID(196530, 2190226) };
+			return func(this);
+		}
+
+		/**
+		 * a_object's full health scaled by the list's ExtraHealth (its kHealth extra) when it has one.
+		 */
+		float GetHealth(TESBoundObject* a_object)
+		{
+			using func_t = decltype(&ExtraDataList::GetHealth);
+			static REL::Relocation<func_t> func{ REL::RelocationID(289351, 2190225) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		/**
+		 * The enchantment of the list's ExtraEnchantment (the pointer at its 0x20), null without one.
+		 */
+		[[nodiscard]] EnchantmentItem* GetEnchantment()
+		{
+			using func_t = decltype(&ExtraDataList::GetEnchantment);
+			static REL::Relocation<func_t> func{ REL::RelocationID(398744, 2190580) };  // VR: checked
 			return func(this);
 		}
 

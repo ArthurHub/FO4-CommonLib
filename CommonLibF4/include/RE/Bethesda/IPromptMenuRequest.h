@@ -40,6 +40,17 @@ namespace RE
 			std::uint8_t unk28[0x8];  // 28
 		};
 		static_assert(sizeof(LevelUpPromptRequest) == 0x30);
+
+		/**
+		 * What the engine runs once the level-up message has shown: unless one of four menus is open it goes on to the
+		 * level-up prompt. F4SE (1.10.138) calls it to show the prompt.
+		 */
+		inline void OnLevelUpMessageDisplayed()
+		{
+			using func_t = decltype(&OnLevelUpMessageDisplayed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1516597, 2223319) };  // VR: checked
+			return func();
+		}
 	}
 
 	namespace nsWorkshopMenu

@@ -21,6 +21,7 @@ namespace RE
 	class BSLightingShaderPropertyFloatController;
 	class BSLightingShaderPropertyUShortController;
 	class BSNiAlphaPropertyTestRefController;
+	class BSGeometry;
 	class BSShaderTextureSet;
 	class DecalData;
 	class NiAVObject;
@@ -47,6 +48,34 @@ namespace RE
 			using func_t = decltype(&BSShaderData::ApplyMaterials);
 			static REL::Relocation<func_t> func{ REL::VariantID(294889, 2316350, 0x27983F0) };  // VR: checked
 			return func(a_root);
+		}
+
+		/**
+		 * Constructs the defaults in place; returns this.
+		 */
+		BSShaderData* ctor()
+		{
+			using func_t = decltype(&BSShaderData::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(60728, 2316334) };  // VR: checked
+			return func(this);
+		}
+
+		// Destroys the members in place (the texture set, the strings); the memory stays the caller's.
+		void dtor()
+		{
+			using func_t = decltype(&BSShaderData::dtor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(287580, 2203699) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Gives a_geometry's shader property a material made from this data, as F4SE's material swap does (a_arg2 false).
+		 */
+		void ApplyMaterialData(BSGeometry* a_geometry, bool a_arg2)
+		{
+			using func_t = decltype(&BSShaderData::ApplyMaterialData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(108626, 2316352) };  // VR: checked
+			return func(this, a_geometry, a_arg2);
 		}
 
 		// members

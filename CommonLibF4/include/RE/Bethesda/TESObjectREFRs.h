@@ -857,6 +857,17 @@ namespace RE
 		}
 
 		/**
+		 * Attaches a skinned model (a_objectRoot) under a_parent for a_bipedObject's slot, binding its skin to this
+		 * biped's skeleton (the first-person one when a_firstPerson), as F4SE's skin attach does.
+		 */
+		NiNode* AttachSkinnedObject(NiNode* a_objectRoot, NiNode* a_parent, BIPED_OBJECT a_bipedObject, bool a_firstPerson)
+		{
+			using func_t = decltype(&BipedAnim::AttachSkinnedObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1575810, 2194388) };  // VR: checked
+			return func(this, a_objectRoot, a_parent, a_bipedObject, a_firstPerson);
+		}
+
+		/**
 		 * Loads a_model for a_ref's a_bipedObject slot of a_biped and attaches it under a_parent: the add-on's root,
 		 * or null when a_model or a_ref is null or nothing loaded. AttachBipedWeapon's step; the callers keep the
 		 * result in a NiPointer.
