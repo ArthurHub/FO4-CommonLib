@@ -33,6 +33,27 @@ namespace RE::BSResource
 	}
 
 	/**
+	 * The separator BSResource's paths use: a backslash.
+	 */
+	[[nodiscard]] inline char QPathSeparator()
+	{
+		using func_t = decltype(&QPathSeparator);
+		static REL::Relocation<func_t> func{ REL::RelocationID(354840, 2269666) };  // VR: checked
+		return func();
+	}
+
+	/**
+	 * Copies the folder of the game's executable, with its trailing backslash, into a_buffer of a_size bytes (the
+	 * engine keeps it per thread after the first call).
+	 */
+	inline void GetModulePath(char* a_buffer, std::uint32_t a_size)
+	{
+		using func_t = decltype(&GetModulePath);
+		static REL::Relocation<func_t> func{ REL::RelocationID(102761, 2269665) };  // VR: checked
+		return func(a_buffer, a_size);
+	}
+
+	/**
 	 * A file's info (size, times) and the location that has it, for a_path relative to Data; the search starts at
 	 * a_start, or at the root for null. Returns kNone when found. It searches the location tree only: a file that
 	 * is only in an archive (BA2) isn't found, unlike Exists, which asks the archive directory first.

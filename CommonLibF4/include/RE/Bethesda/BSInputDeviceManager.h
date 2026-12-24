@@ -247,4 +247,31 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSPCVirtualKeyboardDevice };
 	};
 	static_assert(sizeof(BSPCVirtualKeyboardDevice) == 0x70);
+
+	/**
+	 * A BSInputDevice of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSMouseDevice :
+		public BSInputDevice  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSMouseDevice };
+		static constexpr auto VTABLE{ VTABLE::BSMouseDevice };
+
+		// members
+		std::uint8_t unk70[0x18];  // 70
+	};
+	static_assert(sizeof(BSMouseDevice) == 0x88);
+
+	/**
+	 * A BSMouseDevice of the engine's. It adds no fields to BSMouseDevice.
+	 */
+	class __declspec(novtable) BSPCMouseDevice :
+		public BSMouseDevice  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPCMouseDevice };
+		static constexpr auto VTABLE{ VTABLE::BSPCMouseDevice };
+	};
+	static_assert(sizeof(BSPCMouseDevice) == 0x88);
 }

@@ -163,5 +163,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1046117, 2209053) };  // VR: tested
 			return func(a_weight);
 		}
+
+		/**
+		 * An enchantment's cost: 0 when a_baseCost is 0, else a_baseCost + a_points x fEnchantmentPointsMult + a_effectPoints
+		 * x fEnchantmentEffectPointsMult. The parameter names are ours (the PDB gives the types only).
+		 */
+		[[nodiscard]] inline float CalculateEnchantmentCost(float a_baseCost, float a_points, float a_effectPoints)
+		{
+			using func_t = decltype(&CalculateEnchantmentCost);
+			static REL::Relocation<func_t> func{ REL::RelocationID(127341, 2209058) };  // VR: checked
+			return func(a_baseCost, a_points, a_effectPoints);
+		}
 	}
 }

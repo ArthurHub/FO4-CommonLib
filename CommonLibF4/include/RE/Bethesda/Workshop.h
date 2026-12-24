@@ -22,6 +22,8 @@ namespace RE
 	class TESObjectCELL;
 	class TESWorldSpace;
 
+	struct PickRefUpdateEvent;
+
 	template <class, class>
 	struct BSTTuple;
 
@@ -569,6 +571,122 @@ namespace RE
 			return func(a_sink);
 		}
 
+		// Each pair below adds a sink to the workshop's source of its event and removes it again. The PickRefUpdateEvent
+		// source is the workshop's own, not the player's; ItemScrappedEvent's payload isn't mapped.
+		struct ItemScrappedEvent;
+
+		inline void RegisterForItemRepaired(BSTEventSink<ItemRepairedEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForItemRepaired);
+			static REL::Relocation<func_t> func{ REL::VariantID(317013, 2194928, 0x2036D0) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterForItemRepaired(BSTEventSink<ItemRepairedEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterForItemRepaired);
+			static REL::Relocation<func_t> func{ REL::VariantID(50963, 2194929, 0x203700) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void RegisterForItemGrabbed(BSTEventSink<ItemGrabbedEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForItemGrabbed);
+			static REL::Relocation<func_t> func{ REL::VariantID(303180, 2194934, 0x2037F0) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterForItemGrabbed(BSTEventSink<ItemGrabbedEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterForItemGrabbed);
+			static REL::Relocation<func_t> func{ REL::VariantID(37072, 2194935, 0x203820) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void RegisterForPowerOn(BSTEventSink<PowerOnEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForPowerOn);
+			static REL::Relocation<func_t> func{ REL::VariantID(1353375, 2194936, 0x203850) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterForPowerOn(BSTEventSink<PowerOnEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterForPowerOn);
+			static REL::Relocation<func_t> func{ REL::VariantID(1087506, 2194937, 0x203880) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void RegisterForPowerOff(BSTEventSink<PowerOffEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForPowerOff);
+			static REL::Relocation<func_t> func{ REL::VariantID(821591, 2194938, 0x2038B0) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterForPowerOff(BSTEventSink<PowerOffEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterForPowerOff);
+			static REL::Relocation<func_t> func{ REL::VariantID(555723, 2194939, 0x2038E0) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void RegisterForBuildableAreaEvent(BSTEventSink<BuildableAreaEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForBuildableAreaEvent);
+			static REL::Relocation<func_t> func{ REL::VariantID(289340, 2194940, 0x203910) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterForBuildableAreaEvent(BSTEventSink<BuildableAreaEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterForBuildableAreaEvent);
+			static REL::Relocation<func_t> func{ REL::VariantID(23079, 2194941, 0x203940) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void RegisterForPickRefChangeEvent(BSTEventSink<PickRefUpdateEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForPickRefChangeEvent);
+			static REL::Relocation<func_t> func{ REL::VariantID(1339553, 2194942, 0x203A00) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterForPickRefChangeEvent(BSTEventSink<PickRefUpdateEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterForPickRefChangeEvent);
+			static REL::Relocation<func_t> func{ REL::VariantID(1073743, 2194943, 0x203A30) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void RegisterForItemScrappedEvent(BSTEventSink<ItemScrappedEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForItemScrappedEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(807964, 2194944) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterForItemScrappedEvent(BSTEventSink<ItemScrappedEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterForItemScrappedEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(542012, 2194945) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void RegisterForPlacementStatusEvent(BSTEventSink<PlacementStatusEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForPlacementStatusEvent);
+			static REL::Relocation<func_t> func{ REL::VariantID(1325826, 2194948, 0x203B20) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterForPlacementStatusEvent(BSTEventSink<PlacementStatusEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterForPlacementStatusEvent);
+			static REL::Relocation<func_t> func{ REL::VariantID(1059956, 2194949, 0x203B50) };  // VR: checked
+			return func(a_sink);
+		}
+
 		/**
 		 * Moves the held item by a_amount (a_away: away from the player, else nearer), as the push and pull input does.
 		 */
@@ -623,6 +741,111 @@ namespace RE
 			return func(a_ref, a_point, a_world, a_distance);
 		}
 
+		/**
+		 * The workshop a_ref belongs to: its linked reference by the WorkshopItemKeyword default object, none when it
+		 * has no such link.
+		 */
+		[[nodiscard]] inline TESObjectREFR* GetWorkshop(const TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&Workshop::GetWorkshop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(266741, 2194973) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * The handle of the workshop's selected item, the one Workshop::SetSelectedEditItem keeps.
+		 */
+		[[nodiscard]] inline ObjectRefHandle GetWorkshopPickRef()
+		{
+			using func_t = decltype(&Workshop::GetWorkshopPickRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(690365, 2194923, 0x203510) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The workshop recipe that makes the form with ID a_formID, from the map the engine fills at load (one recipe
+		 * per form); none when no workshop recipe makes it.
+		 */
+		[[nodiscard]] inline BGSConstructibleObject* GetRecipe(std::uint32_t a_formID)
+		{
+			using func_t = BGSConstructibleObject* (*)(std::uint32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(571109, 2194981) };  // VR: checked
+			return func(a_formID);
+		}
+
+		/**
+		 * The workshop recipe that makes a_ref's base object (an actor's original base), as GetRecipe(std::uint32_t).
+		 */
+		[[nodiscard]] inline BGSConstructibleObject* GetRecipe(const TESObjectREFR& a_ref)
+		{
+			using func_t = BGSConstructibleObject* (*)(const TESObjectREFR&);
+			static REL::Relocation<func_t> func{ REL::VariantID(398065, 2194980, 0x2054B0) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * The name the workshop menu shows for a_recipe: its created item's full name, sWireDisplayName for the wire.
+		 */
+		[[nodiscard]] inline const char* GetRecipeDisplayName(const BGSConstructibleObject& a_recipe)
+		{
+			using func_t = decltype(&Workshop::GetRecipeDisplayName);
+			static REL::Relocation<func_t> func{ REL::VariantID(1102942, 2194979, 0x205490) };  // VR: checked
+			return func(a_recipe);
+		}
+
+		/**
+		 * Whether a_ref's base object (an actor's original base) carries the flag the engine sets on the forms a
+		 * workshop recipe makes.
+		 */
+		[[nodiscard]] inline bool HasRecipe(const TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&Workshop::HasRecipe);
+			static REL::Relocation<func_t> func{ REL::RelocationID(818601, 2194955) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * Whether a_ref is a workshop item the power grid of its workshop powers; false for one linked to no workshop.
+		 */
+		[[nodiscard]] inline bool IsPowered(const TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&Workshop::IsPowered);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1546240, 2194916) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * Whether a_ref stands in a_workshop's buildable area: in its worldspace (or the same interior cell) and
+		 * inside the area, as IsLocationWithinBuildableArea at a_ref's position.
+		 */
+		[[nodiscard]] inline bool IsReferenceWithinBuildableArea(const TESObjectREFR& a_workshop, const TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&Workshop::IsReferenceWithinBuildableArea);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1322808, 2194957) };  // VR: checked
+			return func(a_workshop, a_ref);
+		}
+
+		/**
+		 * Whether a_ref has the keyword the engine's scrap-blocking default object holds, which keeps it from being
+		 * scrapped in workshop mode.
+		 */
+		[[nodiscard]] inline bool IsScrappingBlocked(const TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&Workshop::IsScrappingBlocked);
+			static REL::Relocation<func_t> func{ REL::VariantID(152128, 2194961, 0x2044E0) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * Whether a_ref is the workshop's selected item (GetWorkshopPickRef's).
+		 */
+		[[nodiscard]] inline bool IsSelectedWorkshopItem(const TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&Workshop::IsSelectedWorkshopItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(229967, 2194915) };  // VR: checked
+			return func(a_ref);
+		}
+
 		inline REL::Relocation<PlacementItemData*> CurrentPlacementItemData{ REL::RelocationID(1279207, 2689973, 1279207, 4797261) };
 		inline REL::Relocation<std::uint16_t*>     CurrentRow{ REL::RelocationID(833923, 2689868, 833923, 4797160) };
 		inline REL::Relocation<ObjectRefHandle*>   PlacementItem{ REL::RelocationID(526727, 2689906, 526727, 4797235) };
@@ -630,6 +853,18 @@ namespace RE
 
 	namespace SplineUtils
 	{
+		/**
+		 * The slack of a wire whose ends are sqrt(a_squaredLength) apart: fWorkshopSplineMinSlack, rising linearly to
+		 * fWorkshopSplineMaxSlack at fWorkshopWireMaxLength. The argument is squared (the code compares it with the
+		 * setting squared); its name is ours.
+		 */
+		[[nodiscard]] inline float GetSplineSlack(float a_squaredLength)
+		{
+			using func_t = decltype(&SplineUtils::GetSplineSlack);
+			static REL::Relocation<func_t> func{ REL::RelocationID(770387, 2195065) };  // VR: checked
+			return func(a_squaredLength);
+		}
+
 		/**
 		 * Shapes a_wire as the spline between a_endpoint1 and a_endpoint2 (each with its link type, 0 for a wire) in
 		 * the workshop of a_context; false when it can't. f4sevr's FinalizeWireLink.

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSResource/BSResourceEnums.h"
+#include "RE/Bethesda/BSResource/Stream.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSThread.h"
 
@@ -59,6 +60,7 @@ namespace RE::BSResource
 	public:
 		static constexpr auto RTTI{ RTTI::BSResource__CacheDrive };
 		static constexpr auto VTABLE{ VTABLE::BSResource__CacheDrive };
+		class Op;
 
 		class Impl;
 		class Task;
@@ -123,4 +125,19 @@ namespace RE::BSResource
 		std::uint8_t unk10[0x10];  // 10
 	};
 	static_assert(sizeof(LooseFileLocation) == 0x20);
+
+	/**
+	 * A BSResource::ICacheDriveOp of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CacheDrive::Op :
+		public BSResource::ICacheDriveOp  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSResource__CacheDrive__Op };
+		static constexpr auto VTABLE{ VTABLE::BSResource__CacheDrive__Op };
+
+		// members
+		std::uint8_t unk10[0x38];  // 10
+	};
+	static_assert(sizeof(CacheDrive::Op) == 0x48);
 }

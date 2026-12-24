@@ -1,0 +1,122 @@
+#pragma once
+
+#include "RE/Bethesda/BSShaderProperty.h"
+#include "RE/Bethesda/Main.h"
+
+namespace RE
+{
+	/**
+	 * A TextureUpdateStage of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ProcessObjects :
+		public TextureUpdateStage,               // 00
+		public BSShaderProperty::ForEachVisitor  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessObjects };
+		static constexpr auto VTABLE{ VTABLE::ProcessObjects };
+
+		// add
+		virtual void Unk_01();  // 01
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(ProcessObjects) == 0x30);
+
+	/**
+	 * A ProcessObjects of the engine's. It adds no fields to ProcessObjects.
+	 */
+	class __declspec(novtable) ProcessObjects1 :
+		public ProcessObjects  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessObjects1 };
+		static constexpr auto VTABLE{ VTABLE::ProcessObjects1 };
+	};
+	static_assert(sizeof(ProcessObjects1) == 0x30);
+
+	/**
+	 * A ProcessObjects of the engine's. It adds no fields to ProcessObjects.
+	 */
+	class __declspec(novtable) ProcessObjects2 :
+		public ProcessObjects  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessObjects2 };
+		static constexpr auto VTABLE{ VTABLE::ProcessObjects2 };
+	};
+	static_assert(sizeof(ProcessObjects2) == 0x30);
+
+	/**
+	 * A ProcessObjects of the engine's. It adds no fields to ProcessObjects.
+	 */
+	class __declspec(novtable) ProcessObjects3 :
+		public ProcessObjects  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessObjects3 };
+		static constexpr auto VTABLE{ VTABLE::ProcessObjects3 };
+	};
+	static_assert(sizeof(ProcessObjects3) == 0x30);
+
+	/**
+	 * A ProcessObjects of the engine's. It adds no fields to ProcessObjects.
+	 */
+	class __declspec(novtable) ProcessObjects4 :
+		public ProcessObjects  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessObjects4 };
+		static constexpr auto VTABLE{ VTABLE::ProcessObjects4 };
+	};
+	static_assert(sizeof(ProcessObjects4) == 0x30);
+
+	/**
+	 * A ProcessObjects of the engine's. It adds no fields to ProcessObjects.
+	 */
+	class __declspec(novtable) ProcessObjectsDecals :
+		public ProcessObjects  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessObjectsDecals };
+		static constexpr auto VTABLE{ VTABLE::ProcessObjectsDecals };
+	};
+	static_assert(sizeof(ProcessObjectsDecals) == 0x30);
+
+	/**
+	 * A ProcessObjects of the engine's. It adds no fields to ProcessObjects.
+	 */
+	class __declspec(novtable) ProcessObjectsDetached :
+		public ProcessObjects  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessObjectsDetached };
+		static constexpr auto VTABLE{ VTABLE::ProcessObjectsDetached };
+	};
+	static_assert(sizeof(ProcessObjectsDetached) == 0x30);
+
+	/**
+	 * A ProcessObjects of the engine's. It adds no fields to ProcessObjects.
+	 */
+	class __declspec(novtable) ProcessObjectsGrass :
+		public ProcessObjects  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessObjectsGrass };
+		static constexpr auto VTABLE{ VTABLE::ProcessObjectsGrass };
+	};
+	static_assert(sizeof(ProcessObjectsGrass) == 0x30);
+
+	/**
+	 * A ProcessObjects of the engine's. It adds no fields to ProcessObjects.
+	 */
+	class __declspec(novtable) ProcessObjectsLOD :
+		public ProcessObjects  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessObjectsLOD };
+		static constexpr auto VTABLE{ VTABLE::ProcessObjectsLOD };
+	};
+	static_assert(sizeof(ProcessObjectsLOD) == 0x30);
+}

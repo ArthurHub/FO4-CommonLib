@@ -138,4 +138,64 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeUseCover };
 	};
 	static_assert(sizeof(CombatBehaviorTreeUseCover) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields to CombatBehaviorTree.
+	 */
+	class __declspec(novtable) CombatBehaviorMoveInCover :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorMoveInCover };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorMoveInCover };
+	};
+	static_assert(sizeof(CombatBehaviorMoveInCover) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields to CombatBehaviorTree.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeAcquireObject :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeAcquireObject };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeAcquireObject };
+	};
+	static_assert(sizeof(CombatBehaviorTreeAcquireObject) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields to CombatBehaviorTree.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeChargingCloseMovement :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeChargingCloseMovement };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeChargingCloseMovement };
+	};
+	static_assert(sizeof(CombatBehaviorTreeChargingCloseMovement) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields to CombatBehaviorTree.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeFlankingMovement :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeFlankingMovement };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeFlankingMovement };
+	};
+	static_assert(sizeof(CombatBehaviorTreeFlankingMovement) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields to CombatBehaviorTree.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeFlight :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeFlight };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeFlight };
+	};
+	static_assert(sizeof(CombatBehaviorTreeFlight) == 0x18);
 }

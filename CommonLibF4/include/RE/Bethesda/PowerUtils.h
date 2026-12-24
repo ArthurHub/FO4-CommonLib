@@ -95,6 +95,17 @@ namespace RE
 		}
 
 		/**
+		 * Whether a_refr cuts the power it would pass on: false for a power receiver (ItemIsPowerReceiver); else by
+		 * its open state for the objects that have one, and by its two power actor values.
+		 */
+		[[nodiscard]] inline bool ItemInterruptsPower(const TESObjectREFR& a_refr)
+		{
+			using func_t = decltype(&PowerUtils::ItemInterruptsPower);
+			static REL::Relocation<func_t> func{ REL::RelocationID(887716, 2195063) };  // VR: checked
+			return func(a_refr);
+		}
+
+		/**
 		 * Updates a_item's wireless connections in a_workshop after it moved: to the radiators now in its range, and
 		 * its own when it is a radiator. f4sevr's LinkPower2_Internal.
 		 */

@@ -75,6 +75,7 @@ namespace RE
 		public BSTSingletonSDM<TESDataHandler>            // 0058
 	{
 	public:
+		struct ArchiveRegistrationListener;
 		struct PSGRegistrationListener;
 		struct RUNTIME_DATA
 		{
@@ -656,6 +657,20 @@ namespace RE
 	namespace BSStaticTriShapeDB
 	{
 		struct PSGRegisteredEvent;
+
+		inline void RegisterPSGRegisteredEvent(BSTEventSink<PSGRegisteredEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterPSGRegisteredEvent);
+			static REL::Relocation<func_t> func{ REL::VariantID(1156048, 2275303, 0x1D02270) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterPSGRegisteredEvent(BSTEventSink<PSGRegisteredEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterPSGRegisteredEvent);
+			static REL::Relocation<func_t> func{ REL::VariantID(451026, 2275304, 0x1D02290) };  // VR: checked
+			return func(a_sink);
+		}
 	}
 
 	/**
@@ -669,6 +684,23 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESDataHandler__PSGRegistrationListener };
 	};
 	static_assert(sizeof(TESDataHandler::PSGRegistrationListener) == 0x8);
+
+	namespace BSResource::Archive2
+	{
+		class RegisteredEvent;
+	}
+
+	/**
+	 * A BSTEventSink of the engine's. It adds no fields to BSTEventSink<BSResource::Archive2::RegisteredEvent>.
+	 */
+	struct __declspec(novtable) TESDataHandler::ArchiveRegistrationListener :
+		public BSTEventSink<BSResource::Archive2::RegisteredEvent>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESDataHandler__ArchiveRegistrationListener };
+		static constexpr auto VTABLE{ VTABLE::TESDataHandler__ArchiveRegistrationListener };
+	};
+	static_assert(sizeof(TESDataHandler::ArchiveRegistrationListener) == 0x8);
 }
 #undef RUNTIME_DATA_CONTENT
 #undef VR_MOD_DATA_CONTENT

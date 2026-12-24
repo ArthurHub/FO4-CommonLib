@@ -183,6 +183,109 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(55227, 2209029) };  // VR: tested
 			return func(a_innerRadius, a_outerRadius, a_fullDamage, a_damage);
 		}
+
+		/**
+		 * A bow's arrow speed multiplier for a_speedMult: 1 at fArrowBowSlowMult, falling linearly to fArrowMinBowVelocity
+		 * at fArrowBowFastMult (a_speedMult clamped between the two).
+		 */
+		[[nodiscard]] inline float GetArrowWeaponSpeedMult(float a_speedMult)
+		{
+			using func_t = decltype(&CombatFormulas::GetArrowWeaponSpeedMult);
+			static REL::Relocation<func_t> func{ REL::RelocationID(362444, 2209022) };  // VR: checked
+			return func(a_speedMult);
+		}
+
+		/**
+		 * An arrow's power after drawing for a_drawTime seconds: fArrowMinPower up to fArrowBowMinTime, rising linearly to
+		 * 1 at (fBowDrawTime - fArrowBowMinTime) / a_drawSpeed past it (a_drawSpeed of 0 or less counts as 1).
+		 */
+		[[nodiscard]] inline float CalcArrowPower(float a_drawTime, float a_drawSpeed)
+		{
+			using func_t = decltype(&CombatFormulas::CalcArrowPower);
+			static REL::Relocation<func_t> func{ REL::RelocationID(283038, 2209020) };  // VR: checked
+			return func(a_drawTime, a_drawSpeed);
+		}
+
+		/**
+		 * How many blood splatters a hit of a_damage puts on the screen: fBloodSplatterCountBase + fBloodSplatterCountDamageBase
+		 * + a_damage x fBloodSplatterCountDamageMult, plus a random value within fBloodSplatterCountRandomMargin; never below 0.
+		 */
+		[[nodiscard]] inline std::int32_t GetScreenSplatterCount(float a_damage)
+		{
+			using func_t = decltype(&CombatFormulas::GetScreenSplatterCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(41379, 2209032) };  // VR: checked
+			return func(a_damage);
+		}
+
+		/**
+		 * The block formula: m = fArmorRatingBase + (fArmorRatingMax - fArmorRatingBase) x a_ratingPercent / 100; with a
+		 * shield (both weapon flags false) (m + a_shieldBonus) x a_factor x fShieldScalingFactor + fShieldBaseFactor, else
+		 * m x a_factor x fBlockWeaponScaling + fBlockWeaponBase; times fBlockPowerAttackMult for a power attack.
+		 * The parameter names are ours (the PDB gives the types only).
+		 */
+		[[nodiscard]] inline float CalcBlock(float a_factor, float a_ratingPercent, float a_shieldBonus, bool a_weapon, bool a_weapon2, bool a_powerAttack)
+		{
+			using func_t = decltype(&CombatFormulas::CalcBlock);
+			static REL::Relocation<func_t> func{ REL::VariantID(113319, 2209010, 0x64E300) };  // VR: checked
+			return func(a_factor, a_ratingPercent, a_shieldBonus, a_weapon, a_weapon2, a_powerAttack);
+		}
+
+		/**
+		 * The armor rating factor of a_skill (0 to 100): base + (max - base) x a_skill / 100, with fArmorRatingPCBase/Max
+		 * when a_owner is the player's (GetIsPlayerOwner), fArmorRatingBase/Max otherwise or for null.
+		 */
+		[[nodiscard]] inline float CalcArmorSkillFactor(ActorValueOwner* a_owner, float a_skill)
+		{
+			using func_t = decltype(&CombatFormulas::CalcArmorSkillFactor);
+			static REL::Relocation<func_t> func{ REL::VariantID(1349891, 2209009, 0x64E280) };  // VR: checked
+			return func(a_owner, a_skill);
+		}
+
+		/**
+		 * The knockback speed of a_damage: (a_damage x fKnockbackDamageMult + fKnockbackDamageBase) x (fKnockbackAgilMult x 50
+		 * + fKnockbackAgilBase). The code never reads a_owner.
+		 */
+		[[nodiscard]] inline float GetKnockbackSpeed(ActorValueOwner* a_owner, std::int32_t a_damage)
+		{
+			using func_t = decltype(&CombatFormulas::GetKnockbackSpeed);
+			static REL::Relocation<func_t> func{ REL::VariantID(1346899, 2209018, 0x64E9F0) };  // VR: checked
+			return func(a_owner, a_damage);
+		}
+
+		/**
+		 * The time a grenade bounces before it goes off: halfway between fCombatGrenadeBounceTimeMin and Max. The code never
+		 * reads a_owner.
+		 */
+		[[nodiscard]] inline float GetGrenadeBounceTime(ActorValueOwner* a_owner)
+		{
+			using func_t = decltype(&CombatFormulas::GetGrenadeBounceTime);
+			static REL::Relocation<func_t> func{ REL::VariantID(228176, 2209030, 0x64EF30) };  // VR: checked
+			return func(a_owner);
+		}
+
+		/**
+		 * A combat target's starting value: powf(1 / (1 + max(a_distance - fCombatDistanceMin, 0) / 100), fCombatDamageScale)
+		 * x ((a_value - a_otherValue) x fCombatVulnerabilityMod + a_damage / a_otherDamage x fCombatRelativeDamageMod).
+		 * The parameter names are ours (the PDB gives the types only).
+		 */
+		[[nodiscard]] inline float GetInitialTargetValue(float a_value, float a_otherValue, float a_otherDamage, float a_damage, float a_distance)
+		{
+			using func_t = decltype(&CombatFormulas::GetInitialTargetValue);
+			static REL::Relocation<func_t> func{ REL::VariantID(348660, 2209024, 0x64EC80) };  // VR: checked
+			return func(a_value, a_otherValue, a_otherDamage, a_damage, a_distance);
+		}
+
+		/**
+		 * Whether a VATS kill gets the kill camera: true when a random value in 0..1 is at most fKillCamBaseOdds +
+		 * min(max(max(a_level x fKillCamLevelFactor, iKillCamLevelOffset) - (a_level - a_otherLevel), 0) x fKillCamLevelBias,
+		 * fKillCamLevelMaxBias). The parameter names are ours (the PDB gives the types only).
+		 */
+		[[nodiscard]] inline bool GetVATSKillCamera(std::uint16_t a_level, std::uint16_t a_otherLevel)
+		{
+			using func_t = decltype(&CombatFormulas::GetVATSKillCamera);
+			static REL::Relocation<func_t> func{ REL::VariantID(400654, 2209031, 0x64EF70) };  // VR: checked
+			return func(a_level, a_otherLevel);
+		}
 	}
 
 	namespace AiFormulas

@@ -1796,6 +1796,37 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraLevCreaModifier };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLevCreaMod };
 
+		/**
+		 * The leveled actor multiplier of a_modifier: the setting fLeveledActorMult Easy, Medium, Hard or VeryHard for 0
+		 * to 3, 1 for any other.
+		 */
+		[[nodiscard]] static float GetMultiplier(std::int32_t a_modifier)
+		{
+			using func_t = float (*)(std::int32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(541637, 2191169) };  // VR: checked
+			return func(a_modifier);
+		}
+
+		/**
+		 * GetMultiplier(modifier): this extra's own multiplier.
+		 */
+		[[nodiscard]] float GetMultiplier() const
+		{
+			using func_t = float (*)(const ExtraLevCreaModifier*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(275430, 2191170) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The engine's mapping of modifier for its "all below" leveled lists: 1 for 0, 2 for 3, 0 for 4, -1 for any other.
+		 */
+		[[nodiscard]] std::int32_t GetAllBelowForce() const
+		{
+			using func_t = decltype(&ExtraLevCreaModifier::GetAllBelowForce);
+			static REL::Relocation<func_t> func{ REL::RelocationID(8888, 2191171) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::int32_t modifier;  // 18
 	};

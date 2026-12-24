@@ -903,6 +903,131 @@ namespace RE
 			return func(this, a_alpha);
 		}
 
+		/**
+		 * Where AlignHorizontal puts the object: the left edge, the middle or the right edge of its bounds at the position.
+		 * The enumerator names are ours (the PDB gives the type only).
+		 */
+		enum class HORIZONTAL_ALIGNMENT : std::int32_t
+		{
+			kLeft = 0,
+			kCenter = 1,
+			kRight = 2
+		};
+
+		/**
+		 * Where AlignVertical puts the object: the bounds' bottom (their largest y), middle or top (their smallest y) at
+		 * the position. The enumerator names are ours (the PDB gives the type only).
+		 */
+		enum class VERTICAL_ALIGNMENT : std::int32_t
+		{
+			kBottom = 0,
+			kCenter = 1,
+			kTop = 2
+		};
+
+		/**
+		 * Sets the object's x when it differs from the one read when the update was made.
+		 */
+		void SetX(float a_value)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetX);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1198912, 2287340) };  // VR: checked
+			return func(this, a_value);
+		}
+
+		/**
+		 * Sets the object's y when it differs from the one read when the update was made.
+		 */
+		void SetY(float a_value)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetY);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1371212, 2287341) };  // VR: checked
+			return func(this, a_value);
+		}
+
+		/**
+		 * Sets the object's rotation (degrees) when it differs from the one read when the update was made.
+		 */
+		void SetRotation(float a_value)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetRotation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1544325, 2287342) };  // VR: checked
+			return func(this, a_value);
+		}
+
+		/**
+		 * Sets the object's x scale in percent (100 is the Flash property's 1) when it differs from the one read when the update was made.
+		 */
+		void SetXScale(float a_value)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetXScale);
+			static REL::Relocation<func_t> func{ REL::RelocationID(134701, 2287343) };  // VR: checked
+			return func(this, a_value);
+		}
+
+		/**
+		 * Sets the object's y scale in percent (100 is the Flash property's 1) when it differs from the one read when the update was made.
+		 */
+		void SetYScale(float a_value)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetYScale);
+			static REL::Relocation<func_t> func{ REL::RelocationID(307427, 2287344) };  // VR: checked
+			return func(this, a_value);
+		}
+
+		/**
+		 * Shows or hides the object when a_visible differs from its visibility when the update was made.
+		 */
+		void SetVisible(bool a_visible)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetVisible);
+			static REL::Relocation<func_t> func{ REL::RelocationID(998226, 2287346) };  // VR: checked
+			return func(this, a_visible);
+		}
+
+		/**
+		 * Scales the object evenly so it is a_height high: both scales to a_height / the target's original height, in
+		 * percent.
+		 */
+		void ScaleToHeight(float a_height)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::ScaleToHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(359317, 2287347) };  // VR: checked
+			return func(this, a_height);
+		}
+
+		/**
+		 * Moves the object up or down so the edge a_alignment names of its bounds in "parent" space is at a_position.
+		 */
+		void AlignVertical(VERTICAL_ALIGNMENT a_alignment, float a_position)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::AlignVertical);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1143651, 2287348) };  // VR: checked
+			return func(this, a_alignment, a_position);
+		}
+
+		/**
+		 * Moves the object sideways so the edge a_alignment names of its bounds in "_parent" space is at a_position
+		 * (the engine asks for the ActionScript 2 name here, "parent" in AlignVertical).
+		 */
+		void AlignHorizontal(HORIZONTAL_ALIGNMENT a_alignment, float a_position)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::AlignHorizontal);
+			static REL::Relocation<func_t> func{ REL::VariantID(79755, 2287349, 0x2198150) };  // VR: checked
+			return func(this, a_alignment, a_position);
+		}
+
+		/**
+		 * Adds a_delta to the alpha read when the update was made (DisplayInfo's 0 to 100), clamps it to 0..100, sets
+		 * it as SetAlpha does and returns it.
+		 */
+		float ModifyAlpha(float a_delta)
+		{
+			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::ModifyAlpha);
+			static REL::Relocation<func_t> func{ REL::RelocationID(598139, 2287350) };  // VR: checked
+			return func(this, a_delta);
+		}
+
 		// members
 		BSGFxDisplayObject*                target;        // 00
 		Scaleform::GFx::Value::DisplayInfo originalInfo;  // 10

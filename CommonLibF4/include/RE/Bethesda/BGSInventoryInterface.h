@@ -62,6 +62,20 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1364360, 2194144) };  // VR: tested
 			return func();
 		}
+
+		inline void RegisterSink(BSTEventSink<Event>* a_sink)
+		{
+			using func_t = decltype(&RegisterSink);
+			static REL::Relocation<func_t> func{ REL::RelocationID(89731, 2194129) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterSink(BSTEventSink<Event>* a_sink)
+		{
+			using func_t = decltype(&UnregisterSink);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1405777, 2194130) };  // VR: checked
+			return func(a_sink);
+		}
 	}
 
 	class BGSInventoryInterface :

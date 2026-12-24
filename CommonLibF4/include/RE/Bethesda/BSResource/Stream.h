@@ -14,6 +14,7 @@ namespace RE::BSResource
 	class __declspec(novtable) ICacheDriveOp :
 		public BSIntrusiveRefCounted
 	{
+	public:
 		virtual ~ICacheDriveOp() = default;
 		virtual void OnValid(BSResource::CacheDrive& p_cache_drive) = 0;                           // 142D39FA0
 		virtual void OnInit(BSResource::CacheDrive& p_cache_drive) = 0;                            // 142D39FA8

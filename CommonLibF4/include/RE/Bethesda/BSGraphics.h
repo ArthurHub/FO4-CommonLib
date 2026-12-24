@@ -155,6 +155,46 @@ namespace RE
 			return func(a_width, a_height, a_format, a_numBytes, a_rowBytes);
 		}
 
+		/**
+		 * A DDS file's pixel format block, as the DDS format defines it.
+		 */
+		struct DDS_PIXELFORMAT
+		{
+		public:
+			// members
+			std::uint32_t size;         // 00
+			std::uint32_t flags;        // 04
+			std::uint32_t fourCC;       // 08
+			std::uint32_t RGBBitCount;  // 0C
+			std::uint32_t RBitMask;     // 10
+			std::uint32_t GBitMask;     // 14
+			std::uint32_t BBitMask;     // 18
+			std::uint32_t ABitMask;     // 1C
+		};
+		static_assert(sizeof(DDS_PIXELFORMAT) == 0x20);
+
+		/**
+		 * The DXGI format of a DDS pixel format (its FourCC, or its bit count and masks), DXGI_FORMAT_UNKNOWN (0) for one
+		 * it doesn't know.
+		 */
+		[[nodiscard]] inline REX::W32::DXGI_FORMAT GetDXGIFormat(const DDS_PIXELFORMAT& a_format)
+		{
+			using func_t = decltype(&BSGraphics::GetDXGIFormat);
+			static REL::Relocation<func_t> func{ REL::RelocationID(166348, 2277283) };  // VR: checked
+			return func(a_format);
+		}
+
+		/**
+		 * Each mip's size in bytes for a_header (its width, height, mip count and format) into a_sizes, which must
+		 * hold mipCount values: GetSurfaceInfo's size, halving width and height down to 1 per mip.
+		 */
+		inline void GetMipSizes(std::uint32_t* a_sizes, const TextureHeader& a_header)
+		{
+			using func_t = decltype(&BSGraphics::GetMipSizes);
+			static REL::Relocation<func_t> func{ REL::RelocationID(898494, 2277280) };  // VR: checked
+			return func(a_sizes, a_header);
+		}
+
 		enum class TextureFilterMode
 		{
 			kNearest = 0x0,

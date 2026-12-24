@@ -65,4 +65,19 @@ namespace RE
 		std::uint8_t unk80[0x98];  // 80
 	};
 	static_assert(sizeof(CombatPathBuilderOpen) == 0x118);
+
+	/**
+	 * A IPathBuilder of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPathBuilder :
+		public IPathBuilder  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathBuilder };
+		static constexpr auto VTABLE{ VTABLE::BSPathBuilder };
+
+		// members
+		std::uint8_t unk08[0x50];  // 08
+	};
+	static_assert(sizeof(BSPathBuilder) == 0x58);
 }

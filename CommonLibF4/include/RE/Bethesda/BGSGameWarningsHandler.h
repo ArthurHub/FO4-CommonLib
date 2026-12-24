@@ -7,6 +7,22 @@ namespace RE
 	namespace BSCoreMessage
 	{
 		struct Event;
+
+		// The engine's message source (BSTSingletonImplicit<BSCoreMessage::MessageSource>), which the game's warnings
+		// handler listens to.
+		inline void RegisterSink(BSTEventSink<Event>* a_sink)
+		{
+			using func_t = decltype(&RegisterSink);
+			static REL::Relocation<func_t> func{ REL::VariantID(288873, 2268011, 0x1B98600, 4491259) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterSink(BSTEventSink<Event>* a_sink)
+		{
+			using func_t = decltype(&UnregisterSink);
+			static REL::Relocation<func_t> func{ REL::VariantID(22627, 2268012, 0x1B98630, 4491260) };  // VR: checked
+			return func(a_sink);
+		}
 	}
 
 	namespace BGSGameWarningsHandler

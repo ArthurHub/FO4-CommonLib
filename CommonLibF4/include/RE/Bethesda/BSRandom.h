@@ -4,6 +4,17 @@ namespace RE
 {
 	namespace BSRandom
 	{
+		/**
+		 * Seeds the game's generator (a Mersenne Twister) with a_seed, 1 for 0; the first call also fills the engine's table
+		 * of 512 random floats.
+		 */
+		inline void Init(std::uint32_t a_seed)
+		{
+			using func_t = decltype(&BSRandom::Init);
+			static REL::Relocation<func_t> func{ REL::VariantID(455270, 2267947, 0x1B95490) };  // VR: checked
+			return func(a_seed);
+		}
+
 		inline std::uint32_t UnsignedInt(std::uint32_t a_min, std::uint32_t a_max)
 		{
 			using func_t = std::uint32_t (*)(std::uint32_t, std::uint32_t);  // CHANGED: was decltype(&BSRandom::UnsignedInt), now overloaded

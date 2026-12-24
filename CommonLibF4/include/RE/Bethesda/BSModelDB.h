@@ -277,4 +277,113 @@ namespace RE
 		};
 		static_assert(sizeof(WorkshopMenuItemLoadTask) == 0xF8);
 	}
+
+	/**
+	 * A TESModelDB::TESQueuedHandles of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) QueuedModel :
+		public TESModelDB::TESQueuedHandles  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedModel };
+		static constexpr auto VTABLE{ VTABLE::QueuedModel };
+
+		// add
+		virtual void Unk_16();  // 16
+		virtual void Unk_17();  // 17
+
+		// members
+		std::uint8_t unkD0[0x8];  // D0
+	};
+	static_assert(sizeof(QueuedModel) == 0xD8);
+
+	/**
+	 * A QueuedModel of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) QueuedReference :
+		public QueuedModel  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedReference };
+		static constexpr auto VTABLE{ VTABLE::QueuedReference };
+
+		// add
+		virtual void Unk_18();  // 18
+		virtual void Unk_19();  // 19
+		virtual void Unk_1A();  // 1A
+		virtual void Unk_1B();  // 1B - QueuedReference::BackgroundClone
+
+		// members
+		std::uint8_t unkD8[0x250];  // D8
+	};
+	static_assert(sizeof(QueuedReference) == 0x328);
+
+	/**
+	 * A QueuedReference of the engine's. It adds no fields to QueuedReference.
+	 */
+	class __declspec(novtable) QueuedActor :
+		public QueuedReference  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedActor };
+		static constexpr auto VTABLE{ VTABLE::QueuedActor };
+	};
+	static_assert(sizeof(QueuedActor) == 0x328);
+
+	/**
+	 * A QueuedModel of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) QueuedAnimationObject :
+		public QueuedModel  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedAnimationObject };
+		static constexpr auto VTABLE{ VTABLE::QueuedAnimationObject };
+
+		// members
+		std::uint8_t unkD8[0x8];  // D8
+	};
+	static_assert(sizeof(QueuedAnimationObject) == 0xE0);
+
+	/**
+	 * A QueuedActor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) QueuedCharacter :
+		public QueuedActor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedCharacter };
+		static constexpr auto VTABLE{ VTABLE::QueuedCharacter };
+
+		// members
+		std::uint8_t unk328[0x8];  // 328
+	};
+	static_assert(sizeof(QueuedCharacter) == 0x330);
+
+	/**
+	 * A QueuedCharacter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) QueuedPlayer :
+		public QueuedCharacter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedPlayer };
+		static constexpr auto VTABLE{ VTABLE::QueuedPlayer };
+
+		// members
+		std::uint8_t unk330[0x8];  // 330
+	};
+	static_assert(sizeof(QueuedPlayer) == 0x338);
+
+	/**
+	 * A QueuedReference of the engine's. It adds no fields to QueuedReference.
+	 */
+	class __declspec(novtable) QueuedTree :
+		public QueuedReference  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedTree };
+		static constexpr auto VTABLE{ VTABLE::QueuedTree };
+	};
+	static_assert(sizeof(QueuedTree) == 0x328);
 }

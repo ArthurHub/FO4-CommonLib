@@ -84,6 +84,7 @@ set(SOURCES
 	include/RE/Bethesda/BSBTreeFile.h
 	include/RE/Bethesda/BSBound.h
 	include/RE/Bethesda/BSByteBuffer.h
+	include/RE/Bethesda/BSCacheDriveSystemUtility.h
 	include/RE/Bethesda/BSCloneReserver.h
 	include/RE/Bethesda/BSCompanionIListener.h
 	include/RE/Bethesda/BSComputeShader.h
@@ -93,6 +94,7 @@ set(SOURCES
 	include/RE/Bethesda/BSCullingProcess.h
 	include/RE/Bethesda/BSD3DResourceCreator.h
 	include/RE/Bethesda/BSDirectAtModifierInterface.h
+	include/RE/Bethesda/BSDiscBootSystemUtility.h
 	include/RE/Bethesda/BSDistantObjectInstanceDataBlock.h
 	include/RE/Bethesda/BSExtraData.h
 	include/RE/Bethesda/BSFaceGenDB.h
@@ -134,6 +136,7 @@ set(SOURCES
 	include/RE/Bethesda/BSMTAManager.h
 	include/RE/Bethesda/BSMemStorage.h
 	include/RE/Bethesda/BSModelDB.h
+	include/RE/Bethesda/BSMsgDialogSystemUtility.h
 	include/RE/Bethesda/BSMultiBound.h
 	include/RE/Bethesda/BSNavmeshObstacleData.h
 	include/RE/Bethesda/BSNavmeshReferenceObstacleArray.h
@@ -146,6 +149,7 @@ set(SOURCES
 	include/RE/Bethesda/BSPathingLOSGridCell.h
 	include/RE/Bethesda/BSPathingLOSGridMap.h
 	include/RE/Bethesda/BSPathingNumericIDVisitor.h
+	include/RE/Bethesda/BSPathingSearchRayCast.h
 	include/RE/Bethesda/BSPlatform.h
 	include/RE/Bethesda/BSPointerHandle.h
 	include/RE/Bethesda/BSPortalGraph.h
@@ -458,6 +462,7 @@ set(SOURCES
 	include/RE/Bethesda/PowerUtils.h
 	include/RE/Bethesda/Precipitation.h
 	include/RE/Bethesda/ProcessLists.h
+	include/RE/Bethesda/ProcessObjects.h
 	include/RE/Bethesda/Projectiles.h
 	include/RE/Bethesda/QuestCallbackMgr.h
 	include/RE/Bethesda/RadioManager.h
@@ -589,8 +594,10 @@ set(SOURCES
 	include/RE/Havok/hkDebugDisplayProcess.h
 	include/RE/Havok/hkDisplayGeometry.h
 	include/RE/Havok/hkDummySingleton.h
+	include/RE/Havok/hkError.h
 	include/RE/Havok/hkFileSystem.h
 	include/RE/Havok/hkFreeListArray.h
+	include/RE/Havok/hkGeometry.h
 	include/RE/Havok/hkGeometryUtils.h
 	include/RE/Havok/hkHandle.h
 	include/RE/Havok/hkHardwareInfo.h
@@ -749,6 +756,7 @@ set(SOURCES
 	include/RE/Havok/hkbGetWorldFromModelModifierInternalState.h
 	include/RE/Havok/hkbHandIkDriver.h
 	include/RE/Havok/hkbHandIkDriverInfo.h
+	include/RE/Havok/hkbHandle.h
 	include/RE/Havok/hkbInternal.h
 	include/RE/Havok/hkbJigglerModifierInternalState.h
 	include/RE/Havok/hkbLayerGeneratorInternalState.h
