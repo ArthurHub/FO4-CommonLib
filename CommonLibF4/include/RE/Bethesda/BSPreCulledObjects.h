@@ -29,6 +29,18 @@ namespace RE
 		}
 
 		/**
+		 * Turns the pre-culled objects on or off: the flag QEnabled reads. Unless they are now in use (on,
+		 * bUsePreCulledObjects:Display set and not switched off by SetTempDisabled), it then runs the update that
+		 * SetTempDisabled's a_update runs.
+		 */
+		static void SetWantEnabled(bool a_enabled)
+		{
+			using func_t = decltype(&BSPreCulledObjects::SetWantEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1090712, 2317324) };  // VR: checked
+			return func(a_enabled);
+		}
+
+		/**
 		* FO4VR's value of bUseShadowSplits:Umbra, read in the pre-culled objects' code; the flat games have no such
 		* function. The name is ours.
 		*/

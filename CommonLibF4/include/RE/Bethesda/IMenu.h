@@ -3721,6 +3721,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1139013, 2284859) };  // VR: tested
 			return func();
 		}
+
+		/**
+		 * The interned "PipboyMenu" (PipboyMenu::MENU_NAME), made once on the first call.
+		 */
+		[[nodiscard]] inline const BSFixedString& QPipboyMenu()
+		{
+			using func_t = decltype(&QPipboyMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1533690, 2284888) };  // VR: checked
+			return func();
+		}
 	}
 
 	class __declspec(novtable) FavoritesMenu :

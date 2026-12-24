@@ -574,6 +574,9 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ImageSpaceEffectVatsTarget };
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectVatsTarget };
 
+		// override (ImageSpaceEffect)
+		virtual bool UpdateParams(ImageSpaceEffectParam* a_param) override;  // 09
+
 		/**
 		 * Switches off the override colour of the VATS target highlight (clears its global flag).
 		 */
