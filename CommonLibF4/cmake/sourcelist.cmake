@@ -335,6 +335,7 @@ set(SOURCES
 	include/RE/Bethesda/IAIWorldLocation.h
 	include/RE/Bethesda/IAIWorldLocationHandle.h
 	include/RE/Bethesda/IAnimationEventDataForEachFunctor.h
+	include/RE/Bethesda/IAnimationStanceData.h
 	include/RE/Bethesda/IAnimationStreamRead.h
 	include/RE/Bethesda/IAnimationStreamWrite.h
 	include/RE/Bethesda/IBehaviorGraphSwapSingleton.h
@@ -430,6 +431,7 @@ set(SOURCES
 	include/RE/Bethesda/MovementController.h
 	include/RE/Bethesda/MovementMessageActivateDoor.h
 	include/RE/Bethesda/MovementMessageJump.h
+	include/RE/Bethesda/MovementParameters.h
 	include/RE/Bethesda/MovementPlannerArbiter.h
 	include/RE/Bethesda/MoviePlayer.h
 	include/RE/Bethesda/NVFlexDebris.h
@@ -459,6 +461,7 @@ set(SOURCES
 	include/RE/Bethesda/QuestCallbackMgr.h
 	include/RE/Bethesda/RadioManager.h
 	include/RE/Bethesda/ReferenceEffectController.h
+	include/RE/Bethesda/RefrInteraction.h
 	include/RE/Bethesda/SCRIPT_OUTPUT.h
 	include/RE/Bethesda/SDirectory2.h
 	include/RE/Bethesda/SWFToCodeFunctionHandler.h
@@ -924,6 +927,7 @@ set(SOURCES
 	include/RE/Havok/hkxVertexAnimation.h
 	include/RE/Havok/hkxVertexBuffer.h
 	include/RE/NetImmerse/NiAVObject.h
+	include/RE/NetImmerse/NiAVObjectPalette.h
 	include/RE/NetImmerse/NiAccumulator.h
 	include/RE/NetImmerse/NiAdditionalGeometryData.h
 	include/RE/NetImmerse/NiAllocator.h
@@ -938,6 +942,7 @@ set(SOURCES
 	include/RE/NetImmerse/NiCamera.h
 	include/RE/NetImmerse/NiCloningProcess.h
 	include/RE/NetImmerse/NiCollisionObject.h
+	include/RE/NetImmerse/NiCollisionTraversals.h
 	include/RE/NetImmerse/NiColor.h
 	include/RE/NetImmerse/NiColorData.h
 	include/RE/NetImmerse/NiController.h

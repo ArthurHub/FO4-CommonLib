@@ -655,6 +655,33 @@ namespace RE
 	};
 	static_assert(sizeof(BSPathing) == 0x38);
 
+	/**
+	 * The pathing system's cell manager, a singleton the engine's Pathing derives from (first base, with its
+	 * BSTEventSink<CellAttachDetachEvent> right after it at 08). Its vtable is ten pure slots and the destructor last.
+	 */
+	class __declspec(novtable) BSPathingCellManager :
+		public BSTSingletonExplicit<BSPathingCellManager>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathingCellManager };
+		static constexpr auto VTABLE{ VTABLE::BSPathingCellManager };
+
+		// add
+		virtual void Unk_00() = 0;  // 00
+		virtual void Unk_01() = 0;  // 01
+		virtual void Unk_02() = 0;  // 02
+		virtual void Unk_03() = 0;  // 03
+		virtual void Unk_04() = 0;  // 04
+		virtual void Unk_05() = 0;  // 05
+		virtual void Unk_06() = 0;  // 06
+		virtual void Unk_07() = 0;  // 07
+		virtual void Unk_08() = 0;  // 08
+		virtual void Unk_09() = 0;  // 09
+
+		virtual ~BSPathingCellManager();  // 0A
+	};
+	static_assert(sizeof(BSPathingCellManager) == 0x8);
+
 	// A place a path keeps away from.
 	class BSPathingAvoidNode
 	{
@@ -1238,6 +1265,19 @@ namespace RE
 	static_assert(sizeof(MovementMessageNewPath) == 0x20);
 
 	/**
+	 * A MovementMessageNewPath an actor sends to update its path request at once (Actor is its event source). It adds
+	 * no fields.
+	 */
+	class __declspec(novtable) MovementMessageUpdateRequestImmediate :
+		public MovementMessageNewPath  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementMessageUpdateRequestImmediate };
+		static constexpr auto VTABLE{ VTABLE::MovementMessageUpdateRequestImmediate };
+	};
+	static_assert(sizeof(MovementMessageUpdateRequestImmediate) == 0x20);
+
+	/**
 	 * A BSPathingDoor of the engine's. Its fields are not mapped.
 	 */
 	class __declspec(novtable) PathingDoor :
@@ -1781,6 +1821,18 @@ namespace RE
 		std::uint8_t unk200[0x40];  // 200
 	};
 	static_assert(sizeof(BSNavmeshInfoSearch) == 0x240);
+
+	/**
+	 * A BSNavmeshInfoSearch over the precomputed navmesh-info paths. It adds no fields.
+	 */
+	class __declspec(novtable) BSPrecomputedNavmeshInfoSearch :
+		public BSNavmeshInfoSearch  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPrecomputedNavmeshInfoSearch };
+		static constexpr auto VTABLE{ VTABLE::BSPrecomputedNavmeshInfoSearch };
+	};
+	static_assert(sizeof(BSPrecomputedNavmeshInfoSearch) == 0x240);
 
 	/**
 	 * A AStarSearch of the engine's. Its fields are not mapped.

@@ -10,6 +10,49 @@
 
 namespace RE
 {
+	class BSPathingLocation;
+
+	/**
+	 * Accepts or rejects a goal candidate of a path search: a reference-counted interface.
+	 */
+	class __declspec(novtable) IValidateGoalFunctor :
+		public BSIntrusiveRefCounted  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IValidateGoalFunctor };
+		static constexpr auto VTABLE{ VTABLE::IValidateGoalFunctor };
+
+		virtual ~IValidateGoalFunctor();  // 00
+
+		// add
+		virtual bool ValidateGoalCandidate(BSPathingLocation& a_arg1, BSPathingLocation& a_arg2) = 0;  // 01
+	};
+	static_assert(sizeof(IValidateGoalFunctor) == 0x10);
+
+	namespace VATSUtils
+	{
+		/**
+		 * The IValidateGoalFunctor VATS checks a stranger's line of sight to a goal's origin with. Its fields are not
+		 * mapped. Allocated 0x18 on all four runtimes.
+		 */
+		class __declspec(novtable) ValidateStrangerLineOfSightGoalToOriginFunctor :
+			public IValidateGoalFunctor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::VATSUtils__ValidateStrangerLineOfSightGoalToOriginFunctor };
+			static constexpr auto VTABLE{ VTABLE::VATSUtils__ValidateStrangerLineOfSightGoalToOriginFunctor };
+
+			~ValidateStrangerLineOfSightGoalToOriginFunctor() override;  // 00
+
+			// override (IValidateGoalFunctor)
+			bool ValidateGoalCandidate(BSPathingLocation& a_arg1, BSPathingLocation& a_arg2) override;  // 01
+
+			// members
+			std::uint64_t unk10;  // 10
+		};
+		static_assert(sizeof(ValidateStrangerLineOfSightGoalToOriginFunctor) == 0x18);
+	}
+
 	class Actor;
 	class BGSBodyPart;
 	class BSLight;

@@ -4,7 +4,10 @@
 
 namespace RE
 {
+	class Actor;
 	class BGSSaveLoadFile;
+	class TESForm;
+	class TESObjectREFR;
 	class ScrapHeap;
 
 	// A buffer of the save code's, taken from a scrap heap and grown as needed.
@@ -94,4 +97,69 @@ namespace RE
 		std::uint32_t bufferPosition;  // 24
 	};
 	static_assert(sizeof(BGSLoadGameBuffer) == 0x28);
+
+	/**
+	 * A BGSLoadGameBuffer of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) TempLoadGameBuffer :
+		public BGSLoadGameBuffer  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TempLoadGameBuffer };
+		static constexpr auto VTABLE{ VTABLE::TempLoadGameBuffer };
+	};
+	static_assert(sizeof(TempLoadGameBuffer) == 0x28);
+
+	/**
+	 * The form a change-form record is loaded into: its ID at 00 and, once resolved, the form at 10. Its own code
+	 * reaches the flags at 20, so it is 0x28 and BGSLoadFormBuffer (0x50) adds nothing after it.
+	 */
+	class BGSLoadFormData
+	{
+	public:
+		/**
+		 * The form as a reference, or null: resolves the form ID once when flag 2 at 20 is set and keeps the form at 10.
+		 */
+		[[nodiscard]] TESObjectREFR* GetReference()
+		{
+			using func_t = decltype(&BGSLoadFormData::GetReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1482394, 2228253) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The form as an actor (form type 0x41), or null; resolves it as GetReference does.
+		 */
+		[[nodiscard]] Actor* GetActor()
+		{
+			using func_t = decltype(&BGSLoadFormData::GetActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(511293, 2228254) };  // VR: checked
+			return func(this);
+		}
+
+		// members
+		std::uint32_t formID;    // 00
+		std::uint32_t unk04;     // 04
+		std::uint64_t unk08;     // 08
+		TESForm*      form;      // 10
+		std::uint64_t unk18;     // 18
+		std::uint8_t  unk20;     // 20 - bit 1: resolve formID when form is null
+		std::uint8_t  pad21[7];  // 21
+	};
+	static_assert(sizeof(BGSLoadFormData) == 0x28);
+	static_assert(offsetof(BGSLoadFormData, form) == 0x10);
+
+	/**
+	 * The buffer a form's change record is read from (TESForm::LoadGame and its kin take one): a BGSLoadGameBuffer
+	 * and the BGSLoadFormData at 28. Allocated 0x50 on all four runtimes; it adds no fields.
+	 */
+	class __declspec(novtable) BGSLoadFormBuffer :
+		public BGSLoadGameBuffer,  // 00
+		public BGSLoadFormData     // 28
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSLoadFormBuffer };
+		static constexpr auto VTABLE{ VTABLE::BGSLoadFormBuffer };
+	};
+	static_assert(sizeof(BGSLoadFormBuffer) == 0x50);
 }

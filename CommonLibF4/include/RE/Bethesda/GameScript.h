@@ -1063,6 +1063,24 @@ namespace RE
 		};
 		static_assert(sizeof(DataFileHandleReaderWriter) == 0x18);
 
+		/**
+		 * The BaseHandleReaderWriter of a save file: it overrides only the form ID's read and write and adds no fields.
+		 */
+		class __declspec(novtable) SaveFileHandleReaderWriter :
+			public BaseHandleReaderWriter  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript__SaveFileHandleReaderWriter };
+			static constexpr auto VTABLE{ VTABLE::GameScript__SaveFileHandleReaderWriter };
+
+			~SaveFileHandleReaderWriter() override;  // 00
+
+			// override (BaseHandleReaderWriter)
+			bool WriteFormID(BSStorage& a_storage, std::uint32_t a_formID) const override;        // 05
+			bool ReadFormID(const BSStorage& a_storage, std::uint32_t& a_formID) const override;  // 06
+		};
+		static_assert(sizeof(SaveFileHandleReaderWriter) == 0x10);
+
 	}
 
 }

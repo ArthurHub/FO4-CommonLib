@@ -597,6 +597,18 @@ namespace RE
 	};
 	static_assert(sizeof(ZeroOverheadHeap) == 0x38);
 
+	/**
+	 * The ZeroOverheadHeap of the engine's memory unit tests. It adds no fields.
+	 */
+	class __declspec(novtable) UnitTestZeroOverheadHeap :
+		public ZeroOverheadHeap  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::UnitTestZeroOverheadHeap };
+		static constexpr auto VTABLE{ VTABLE::UnitTestZeroOverheadHeap };
+	};
+	static_assert(sizeof(UnitTestZeroOverheadHeap) == 0x38);
+
 	namespace CompactingStore
 	{
 		/**

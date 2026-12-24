@@ -1883,7 +1883,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 2>            BGSColorForm{ REL::ID(736550), REL::ID(3320) };
 		inline constexpr std::array<REL::ID, 1>            BGSCombinedCellGeometryDB__CDX{ REL::ID(473350) };
 		inline constexpr std::array<REL::ID, 1>            BGSCombinedCellGeometryDB__CDX__PsgBatchIter{ REL::ID(34461) };
-		inline constexpr std::array<REL::ID, 2>            BGSCombinedCellGeometryDB__LoadTask{ REL::ID(426722), REL::ID(726108) };
+		inline constexpr std::array<REL::RelocationID, 2>  BGSCombinedCellGeometryDB__LoadTask{ REL::RelocationID(426722, 426722), REL::RelocationID(726108, 726108) };
 		inline constexpr std::array<REL::RelocationID, 2>  BGSCombinedCellGeometryDB__ModelDB__QueuedHandles{ REL::RelocationID(972470, 972470), REL::RelocationID(1271531, 1271531) };
 		inline constexpr std::array<REL::ID, 1>            BGSCombinedCellGeometryDB__PreloadTask{ REL::ID(758870) };
 		inline constexpr std::array<REL::ID, 1>            BGSCombinedCellGeometryDB__Unpacker__Thread{ REL::ID(884721) };
@@ -1959,7 +1959,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BGSLensFlareSprite{ REL::ID(893031) };
 		inline constexpr std::array<REL::ID, 1>            BGSLightingTemplate{ REL::ID(1353158) };
 		inline constexpr std::array<REL::ID, 1>            BGSListForm{ REL::ID(805434) };
-		inline constexpr std::array<REL::ID, 1>            BGSLoadFormBuffer{ REL::ID(950365) };
+		inline constexpr std::array<REL::RelocationID, 1>  BGSLoadFormBuffer{ REL::RelocationID(950365, 950365) };
 		inline constexpr std::array<REL::ID, 1>            BGSLoadGameBuffer{ REL::ID(447349) };
 		inline constexpr std::array<REL::ID, 1>            BGSLocAlias{ REL::ID(1011963) };
 		inline constexpr std::array<REL::ID, 4>            BGSLocation{ REL::ID(859507), REL::ID(127288), REL::ID(739121), REL::ID(1130820) };
@@ -2786,7 +2786,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSPathfindingTemporary_PathingRequest_{ REL::ID(1539163) };
 		inline constexpr std::array<REL::ID, 1>            BSPathing{ REL::ID(1132831) };
 		inline constexpr std::array<REL::ID, 1>            BSPathingCell{ REL::ID(36027) };
-		inline constexpr std::array<REL::ID, 1>            BSPathingCellManager{ REL::ID(1473534) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSPathingCellManager{ REL::RelocationID(1473534, 1473534) };
 		inline constexpr std::array<REL::ID, 1>            BSPathingDoor{ REL::ID(806976) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPathingLOSGrid{ REL::RelocationID(467087, 467087) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPathingLOSGridCell{ REL::RelocationID(1344633, 1344633) };
@@ -2844,7 +2844,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            BSPortalSharedNode{ REL::ID(517865) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPositionData{ REL::RelocationID(361786, 361786) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSPrecomputedNavmeshInfoPathMap__INavmeshInfoVisitor{ REL::RelocationID(382372, 382372) };
-		inline constexpr std::array<REL::ID, 1>            BSPrecomputedNavmeshInfoSearch{ REL::ID(854758) };
+		inline constexpr std::array<REL::RelocationID, 1>  BSPrecomputedNavmeshInfoSearch{ REL::RelocationID(854758, 854758) };
 		inline constexpr std::array<REL::ID, 1>            BSPrecomputedVisibility__MultiCellVisibilityData__TomeCollectionBuildTask{ REL::ID(1027370) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSProceduralLightningController{ REL::RelocationID(168141, 168141) };
 		inline constexpr std::array<REL::RelocationID, 1>  BSProceduralLightningTasklet{ REL::RelocationID(1549985, 1549985) };
@@ -6862,7 +6862,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  GameScript__PathingCallbackMgr{ REL::RelocationID(5444, 5444) };
 		inline constexpr std::array<REL::ID, 1>            GameScript__Profiler{ REL::ID(1056252) };
 		inline constexpr std::array<REL::RelocationID, 3>  GameScript__QuestCallbackMgr{ REL::RelocationID(1420673, 1420673), REL::RelocationID(496701, 496701, 496701, 4826621), REL::RelocationID(1154895, 1154895, 1154895, 4826622) };
-		inline constexpr std::array<REL::ID, 1>            GameScript__SaveFileHandleReaderWriter{ REL::ID(328469) };
+		inline constexpr std::array<REL::RelocationID, 1>  GameScript__SaveFileHandleReaderWriter{ REL::RelocationID(328469, 328469) };
 		inline constexpr std::array<REL::ID, 1>            GameScript__SavePatcher{ REL::ID(1108275) };
 		inline constexpr std::array<REL::RelocationID, 2>  GameScript__SleepEventHandler{ REL::RelocationID(1533444, 1533444), REL::RelocationID(609271, 609271, 609271, 4826623) };
 		inline constexpr std::array<REL::RelocationID, 1>  GameScript__SoundCallbackMgr{ REL::RelocationID(1300107, 1300107) };
@@ -7020,7 +7020,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  IAnimationEventDataForEachFunctor{ REL::RelocationID(332135, 332135) };
 		inline constexpr std::array<REL::ID, 1>            IAnimationGraphManagerHolder{ REL::ID(991808) };
 		inline constexpr std::array<REL::RelocationID, 2>  IAnimationGraphManagerLoadingTask{ REL::RelocationID(805802, 805802), REL::RelocationID(1543300, 1543300) };
-		inline constexpr std::array<REL::ID, 1>            IAnimationStanceData{ REL::ID(398424) };
+		inline constexpr std::array<REL::RelocationID, 1>  IAnimationStanceData{ REL::RelocationID(398424, 398424) };
 		inline constexpr std::array<REL::RelocationID, 1>  IAnimationStreamRead{ REL::RelocationID(540572, 540572) };
 		inline constexpr std::array<REL::RelocationID, 1>  IAnimationStreamWrite{ REL::RelocationID(1324423, 1324423) };
 		inline constexpr std::array<REL::ID, 1>            IBSTCreator_AnimationSpeedContour_{ REL::ID(1138435) };
@@ -7090,7 +7090,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            IMovementInterface{ REL::ID(916901) };
 		inline constexpr std::array<REL::ID, 1>            IMovementMessageInterface{ REL::ID(1315894) };
 		inline constexpr std::array<REL::ID, 1>            IMovementMotionDrivenControl{ REL::ID(644300) };
-		inline constexpr std::array<REL::ID, 1>            IMovementParameters{ REL::ID(1136103) };
+		inline constexpr std::array<REL::RelocationID, 1>  IMovementParameters{ REL::RelocationID(1136103, 1136103) };
 		inline constexpr std::array<REL::RelocationID, 1>  IMovementPathManagerAgent{ REL::RelocationID(56703, 0) };
 		inline constexpr std::array<REL::RelocationID, 1>  IMovementPathManagerDataTracker{ REL::RelocationID(846324, 0) };
 		inline constexpr std::array<REL::RelocationID, 1>  IMovementPlannerAgent{ REL::RelocationID(1402723, 0) };
@@ -7162,7 +7162,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  ITrianglePathSplitter{ REL::RelocationID(1445514, 1445514) };
 		inline constexpr std::array<REL::RelocationID, 1>  ITweenerNodeFollowerSetup{ REL::RelocationID(1260348, 1260348) };
 		inline constexpr std::array<REL::ID, 1>            IUIMessageData{ REL::ID(279203) };
-		inline constexpr std::array<REL::ID, 1>            IValidateGoalFunctor{ REL::ID(159063) };
+		inline constexpr std::array<REL::RelocationID, 1>  IValidateGoalFunctor{ REL::RelocationID(159063, 159063) };
 		inline constexpr std::array<REL::RelocationID, 1>  IVisitProcedures{ REL::RelocationID(328422, 328422) };
 		inline constexpr std::array<REL::RelocationID, 1>  IdleDialogueEnterHandler{ REL::RelocationID(1030230, 1030230) };
 		inline constexpr std::array<REL::RelocationID, 1>  IdleDialogueExitHandler{ REL::RelocationID(106297, 106297) };
@@ -7361,7 +7361,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            Moon{ REL::ID(48649) };
 		inline constexpr std::array<REL::RelocationID, 1>  MotionDrivenHandler{ REL::RelocationID(792106, 792106) };
 		inline constexpr std::array<REL::RelocationID, 1>  MountDismountEndHandler{ REL::RelocationID(1310032, 1310032) };
-		inline constexpr std::array<REL::ID, 1>            MountInteraction{ REL::ID(1189662) };
+		inline constexpr std::array<REL::RelocationID, 1>  MountInteraction{ REL::RelocationID(1189662, 1189662) };
 		inline constexpr std::array<REL::ID, 1>            MouseMoveEvent{ REL::ID(355980) };
 		inline constexpr std::array<REL::RelocationID, 1>  MovementAgent{ REL::RelocationID(729682, 729682) };
 		inline constexpr std::array<REL::RelocationID, 4>  MovementAgentActorAvoider{ REL::RelocationID(268058, 268058), REL::RelocationID(393987, 393987), REL::RelocationID(1491315, 1491315), REL::RelocationID(81481, 81481) };
@@ -7423,11 +7423,11 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  MovementMessagePathFailed{ REL::RelocationID(1440492, 1440492) };
 		inline constexpr std::array<REL::RelocationID, 1>  MovementMessagePlayIdle{ REL::RelocationID(1458885, 1458885) };
 		inline constexpr std::array<REL::RelocationID, 1>  MovementMessageSetStaticPath{ REL::RelocationID(1272354, 1272354) };
-		inline constexpr std::array<REL::ID, 1>            MovementMessageUpdateRequestImmediate{ REL::ID(15029) };
+		inline constexpr std::array<REL::RelocationID, 1>  MovementMessageUpdateRequestImmediate{ REL::RelocationID(15029, 15029) };
 		inline constexpr std::array<REL::RelocationID, 1>  MovementMessageWarpToLocation{ REL::RelocationID(263344, 263344) };
 		inline constexpr std::array<REL::RelocationID, 1>  MovementMessageWarpToMultiple{ REL::RelocationID(76868, 76868) };
-		inline constexpr std::array<REL::ID, 1>            MovementParameters{ REL::ID(828936) };
-		inline constexpr std::array<REL::ID, 1>            MovementParametersFixed{ REL::ID(190401) };
+		inline constexpr std::array<REL::RelocationID, 1>  MovementParameters{ REL::RelocationID(828936, 828936) };
+		inline constexpr std::array<REL::RelocationID, 1>  MovementParametersFixed{ REL::RelocationID(190401, 190401) };
 		inline constexpr std::array<REL::RelocationID, 2>  MovementPathManagerAgent{ REL::RelocationID(229619, 229619), REL::RelocationID(575126, 575126) };
 		inline constexpr std::array<REL::RelocationID, 2>  MovementPathManagerAgentAvoidBox{ REL::RelocationID(210068, 210068), REL::RelocationID(555596, 555596) };
 		inline constexpr std::array<REL::RelocationID, 2>  MovementPathManagerAgentLoadedAreaMonitor{ REL::RelocationID(1162311, 1162311), REL::RelocationID(1508041, 1508041) };
@@ -7525,7 +7525,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  NiCapsuleTriIntersector{ REL::RelocationID(207277, 207277) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiCollisionData{ REL::RelocationID(1545670, 1545670) };
 		inline constexpr std::array<REL::ID, 1>            NiCollisionObject{ REL::ID(662611) };
-		inline constexpr std::array<REL::ID, 1>            NiCollisionTraversals__IFindIntersections{ REL::ID(229382) };
+		inline constexpr std::array<REL::RelocationID, 1>  NiCollisionTraversals__IFindIntersections{ REL::RelocationID(229382, 229382) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiColorData{ REL::RelocationID(1137845, 1137845) };
 		inline constexpr std::array<REL::ID, 1>            NiColorExtraData{ REL::ID(96134) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiColorExtraDataController{ REL::RelocationID(828885, 828885) };
@@ -7533,7 +7533,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            NiControllerManager{ REL::ID(1556406) };
 		inline constexpr std::array<REL::ID, 1>            NiControllerSequence{ REL::ID(1355706) };
 		inline constexpr std::array<REL::ID, 1>            NiCullingProcess{ REL::ID(547317) };
-		inline constexpr std::array<REL::ID, 1>            NiDefaultAVObjectPalette{ REL::ID(1254852) };
+		inline constexpr std::array<REL::RelocationID, 1>  NiDefaultAVObjectPalette{ REL::RelocationID(1254852, 1254852) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiDirectionalLight{ REL::RelocationID(442823, 442823) };
 		inline constexpr std::array<REL::ID, 1>            NiExtraData{ REL::ID(823617) };
 		inline constexpr std::array<REL::RelocationID, 1>  NiExtraDataController{ REL::RelocationID(461789, 461789) };
@@ -7801,7 +7801,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  PairedAttackDialogueHandler{ REL::RelocationID(1507672, 1507672) };
 		inline constexpr std::array<REL::RelocationID, 1>  PairedStopHandler{ REL::RelocationID(7077, 7077) };
 		inline constexpr std::array<REL::ID, 1>            ParalysisEffect{ REL::ID(803565) };
-		inline constexpr std::array<REL::ID, 1>            PassengerInteraction{ REL::ID(960582) };
+		inline constexpr std::array<REL::RelocationID, 1>  PassengerInteraction{ REL::RelocationID(960582, 960582) };
 		inline constexpr std::array<REL::RelocationID, 1>  PathFollowerStateFollowPathToParameter{ REL::RelocationID(612178, 612178) };
 		inline constexpr std::array<REL::RelocationID, 1>  PathFollowerStateKeepLastDirection{ REL::RelocationID(252846, 252846) };
 		inline constexpr std::array<REL::RelocationID, 1>  PathFollowerStatePlayIdle{ REL::RelocationID(1582993, 1582993) };
@@ -7983,7 +7983,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            RefMatchFunctor{ REL::ID(1396133) };
 		inline constexpr std::array<REL::ID, 1>            ReferenceEffect{ REL::ID(562029) };
 		inline constexpr std::array<REL::ID, 1>            ReferenceEffectController{ REL::ID(946088) };
-		inline constexpr std::array<REL::ID, 1>            RefrInteraction{ REL::ID(768065) };
+		inline constexpr std::array<REL::RelocationID, 1>  RefrInteraction{ REL::RelocationID(768065, 768065) };
 		inline constexpr std::array<REL::ID, 1>            RegSettingCollection{ REL::ID(747680) };
 		inline constexpr std::array<REL::RelocationID, 1>  RelaxedStateChangeHandler{ REL::RelocationID(876602, 876602) };
 		inline constexpr std::array<REL::ID, 1>            ReloadCompleteHandler{ REL::ID(1282577) };
@@ -8128,7 +8128,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            Sun{ REL::ID(70374) };
 		inline constexpr std::array<REL::RelocationID, 1>  SyncDeferDeathHandler{ REL::RelocationID(443108, 443108) };
 		inline constexpr std::array<REL::RelocationID, 1>  SyncEarlyExitHandler{ REL::RelocationID(1101546, 1101546) };
-		inline constexpr std::array<REL::ID, 1>            SyncQueueObj{ REL::ID(1472898) };
+		inline constexpr std::array<REL::RelocationID, 1>  SyncQueueObj{ REL::RelocationID(1472898, 1472898) };
 		inline constexpr std::array<REL::RelocationID, 1>  SynchronizedAnimationSingleton{ REL::RelocationID(501293, 501293) };
 		inline constexpr std::array<REL::ID, 1>            TBO_InstanceData{ REL::ID(588669) };
 		inline constexpr std::array<REL::ID, 2>            TES{ REL::ID(852379), REL::ID(1510858) };
@@ -8267,7 +8267,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  TargetValueModifierEffect{ REL::RelocationID(763983, 0) };
 		inline constexpr std::array<REL::ID, 1>            TelekinesisEffect{ REL::ID(654020) };
 		inline constexpr std::array<REL::RelocationID, 1>  TeleportDoorSearch{ REL::RelocationID(943603, 943603) };
-		inline constexpr std::array<REL::ID, 1>            TempLoadGameBuffer{ REL::ID(1320632) };
+		inline constexpr std::array<REL::RelocationID, 1>  TempLoadGameBuffer{ REL::RelocationID(1320632, 1320632) };
 		inline constexpr std::array<REL::ID, 3>            TerminalHolotapeMenu{ REL::ID(1048689), REL::ID(1567215), REL::ID(596385) };
 		inline constexpr std::array<REL::ID, 2>            TerminalMenu{ REL::ID(458533), REL::ID(538561) };
 		inline constexpr std::array<REL::ID, 2>            TerminalMenuButtons{ REL::ID(1149704), REL::ID(1229452) };
@@ -8325,7 +8325,7 @@ namespace RE
 		inline constexpr std::array<REL::RelocationID, 1>  UncullFurnitureBoneHandler{ REL::RelocationID(1128868, 1128868) };
 		inline constexpr std::array<REL::RelocationID, 1>  UncullWeaponsHandler{ REL::RelocationID(862878, 862878) };
 		inline constexpr std::array<REL::ID, 1>            UnitTestMemoryHeap{ REL::ID(1136322) };
-		inline constexpr std::array<REL::ID, 1>            UnitTestZeroOverheadHeap{ REL::ID(324580) };
+		inline constexpr std::array<REL::RelocationID, 1>  UnitTestZeroOverheadHeap{ REL::RelocationID(324580, 324580) };
 		inline constexpr std::array<REL::RelocationID, 1>  UpdateSightedHandler{ REL::RelocationID(1493918, 1493918) };
 		inline constexpr std::array<REL::RelocationID, 1>  UseItemCommand{ REL::RelocationID(814083, 814083) };
 		inline constexpr std::array<REL::RelocationID, 1>  UseStealthBoyHandler{ REL::RelocationID(723504, 723504) };
@@ -8348,7 +8348,7 @@ namespace RE
 		inline constexpr std::array<REL::ID, 1>            VATSMenuPrivate__ASFunctionHandler{ REL::ID(924290) };
 		inline constexpr std::array<REL::RelocationID, 5>  VATSMenuPrivate__VatsMenuObj{ REL::RelocationID(1269934, 1269934), REL::RelocationID(345650, 345650), REL::RelocationID(1223506, 1223506), REL::RelocationID(252569, 252569), REL::RelocationID(910708, 910708) };
 		inline constexpr std::array<REL::RelocationID, 2>  VATSMenuPrivate__VatsMenuObj__FXPartInfo{ REL::RelocationID(219723, 219723, 0, 219723), REL::RelocationID(877679, 877679, 0, 877679) };
-		inline constexpr std::array<REL::ID, 1>            VATSUtils__ValidateStrangerLineOfSightGoalToOriginFunctor{ REL::ID(868799) };
+		inline constexpr std::array<REL::RelocationID, 1>  VATSUtils__ValidateStrangerLineOfSightGoalToOriginFunctor{ REL::RelocationID(868799, 868799) };
 		inline constexpr std::array<REL::ID, 1>            ValueModifierEffect{ REL::ID(453177) };
 		inline constexpr std::array<REL::RelocationID, 1>  VariableIntArrayImplementation{ REL::RelocationID(1161843, 1161843) };
 		inline constexpr std::array<REL::RelocationID, 1>  VecArrayImplementation{ REL::RelocationID(944682, 944682) };

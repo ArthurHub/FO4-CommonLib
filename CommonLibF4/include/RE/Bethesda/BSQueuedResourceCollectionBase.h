@@ -160,6 +160,25 @@ namespace RE
 		static_assert(sizeof(QueuedHandles) == 0xD0);
 	}
 
+	namespace BGSCombinedCellGeometryDB
+	{
+		/**
+		 * The task that loads a cell's combined geometry: a ModelDB::QueuedHandles whose own fields (D0 on) are not
+		 * mapped. Allocated 0x140 on all four runtimes.
+		 */
+		class __declspec(novtable) LoadTask :
+			public ModelDB::QueuedHandles  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSCombinedCellGeometryDB__LoadTask };
+			static constexpr auto VTABLE{ VTABLE::BGSCombinedCellGeometryDB__LoadTask };
+
+			// members
+			std::uint8_t unkD0[0x70];  // D0
+		};
+		static_assert(sizeof(LoadTask) == 0x140);
+	}
+
 	namespace BSFaceGenDB::TRI
 	{
 		/**
