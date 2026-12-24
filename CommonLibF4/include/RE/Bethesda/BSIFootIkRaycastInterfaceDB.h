@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~BSIFootIkRaycastInterfaceDB();  // 00
-		virtual void Unk_01();                   // 01
+		virtual void RequestImpl();              // 01 - PDB: BGSFootIkRaycastInterfaceDB::RequestImpl(hkbCharacter*)
 		virtual void Unk_02();                   // 02
 	};
 	static_assert(sizeof(BSIFootIkRaycastInterfaceDB) == 0x8);

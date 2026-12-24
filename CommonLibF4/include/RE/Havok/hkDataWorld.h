@@ -15,27 +15,27 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataWorld };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
-		virtual void Unk_0F();  // 0F
-		virtual void Unk_10();  // 10
-		virtual void Unk_11();  // 11
-		virtual void Unk_12();  // 12
-		virtual void Unk_13();  // 13
-		virtual void Unk_14();  // 14
-		virtual void Unk_15();  // 15
-		virtual void Unk_16();  // 16
-		virtual void Unk_17();  // 17
-		virtual void Unk_18();  // 18
+		virtual void NewClass();                 // 04 - PDB: hkDataWorldDict::newClass(hkDataClass::Cinfo&)
+		virtual void NewObject();                // 05 - PDB: hkDataWorldDict::newObject(hkDataClass&,bool)
+		virtual void NewArray();                 // 06 - PDB: hkDataWorldDict::newArray(hkDataObject&,_hkDataObject_MemberHandle*,hkDataClass_MemberInfo&)
+		virtual void Unk_07();                   // 07
+		virtual void GetContents();              // 08 - PDB: hkDataWorldDict::getContents(void)
+		virtual void FindAllClasses();           // 09 - PDB: hkDataWorldDict::findAllClasses(hkArray<hkDataClassImpl*,hkContainerTempAllocator>&)
+		virtual void FindClass();                // 0A - PDB: hkDataWorldDict::findClass(char*)
+		virtual void FindObject();               // 0B - PDB: hkDataWorldNative::findObject(hkDataObject_Handle&)
+		virtual void Unk_0C();                   // 0C
+		virtual void RenameClass();              // 0D - PDB: hkDataWorldDict::renameClass(hkDataClass&,char*)
+		virtual void RemoveClass();              // 0E - PDB: hkDataWorldDict::removeClass(hkDataClass&)
+		virtual void SetClassVersion();          // 0F - PDB: hkDataWorldDict::setClassVersion(hkDataClass&,int)
+		virtual void SetClassParent();           // 10 - PDB: hkDataWorldDict::setClassParent(hkDataClass&,hkDataClass&)
+		virtual void AddClassMember();           // 11 - PDB: hkDataWorldDict::addClassMember(hkDataClass&,char*,hkTypeManager::Type*,void*)
+		virtual void SetClassMemberDefault();    // 12 - PDB: hkDataWorldDict::setClassMemberDefault(hkDataClass&,char*,void*)
+		virtual void RenameClassMember();        // 13 - PDB: hkDataWorldDict::renameClassMember(hkDataClass&,char*,char*)
+		virtual void RemoveClassMember();        // 14 - PDB: hkDataWorldDict::removeClassMember(hkDataClass&,char*)
+		virtual void FindObjectsByBaseClass();   // 15 - PDB: hkDataWorldDict::findObjectsByBaseClass(char*,hkArray<hkDataObjectImpl*,hkContainerTempAllocator>&)
+		virtual void FindObjectsByExactClass();  // 16 - PDB: hkDataWorldDict::findObjectsByExactClass(char*,hkArray<hkDataObjectImpl*,hkContainerTempAllocator>&)
+		virtual void Unk_17();                   // 17
+		virtual void Unk_18();                   // 18
 	};
 	static_assert(sizeof(hkDataWorld) == 0x10);
 

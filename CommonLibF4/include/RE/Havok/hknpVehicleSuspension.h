@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleSuspension };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void CalcSuspension();  // 04 - PDB: hknpVehicleDefaultSuspension::calcSuspension(float,hknpVehicleInstance*,hknpVehicleWheelCollide::CollisionDetectionWheelOutput*,float*)
 
 		// members
 		std::uint8_t unk10[0x10];  // 10

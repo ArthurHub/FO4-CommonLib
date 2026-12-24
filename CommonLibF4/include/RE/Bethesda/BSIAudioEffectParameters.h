@@ -12,14 +12,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSIAudioEffectParameters };
 
 		// add
-		virtual ~BSIAudioEffectParameters();  // 00
-		virtual void Unk_01();                // 01
-		virtual void Unk_02();                // 02
-		virtual void Unk_03();                // 03
-		virtual void Unk_04();                // 04
-		virtual void Unk_05();                // 05
-		virtual void Unk_06();                // 06
-		virtual void Unk_07();                // 07
+		virtual ~BSIAudioEffectParameters();                                      // 00
+		virtual void GetKey();                                                    // 01 - PDB: BSAudioEffects::BSOverdriveParams::GetKey(void)
+		virtual void Unk_02();                                                    // 02
+		virtual void Clone();                                                     // 03 - PDB: BSAudioEffects::BSOverdriveParams::Clone(void)
+		virtual bool IsEqual(BSIAudioEffectParameters& a_audioEffectParameters);  // 04
+		virtual void QSerializationSize();                                        // 05 - PDB: BSAudioEffects::BSOverdriveParams::QSerializationSize(void)
+		virtual bool Serialize(BSStorage& a_storage);                             // 06
+		virtual bool Deserialize(BSStorage& a_storage);                           // 07
 	};
 	static_assert(sizeof(BSIAudioEffectParameters) == 0x8);
 

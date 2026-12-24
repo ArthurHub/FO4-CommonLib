@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01
+		virtual void Visit();   // 01 - PDB: BGSVisitProceduresInitActorLocation::Visit(IProcedure*,BGSProcessContext&)
 	};
 	static_assert(sizeof(IVisitProcedures) == 0x8);
 

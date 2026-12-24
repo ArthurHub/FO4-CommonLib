@@ -15,9 +15,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpBroadPhaseConfig };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void Unk_04();                                                                                              // 04
+		virtual void Unk_05();                                                                                              // 05
+		virtual void GetLayerIndices(hknpBodyId* a_bodyId, std::int32_t a_number, hknpBody* a_body, std::uint8_t* a_byte);  // 06
 	};
 	static_assert(sizeof(hknpBroadPhaseConfig) == 0x10);
 

@@ -12,10 +12,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ICheckEndReachedFunctor };
 
 		// add
-		virtual ~ICheckEndReachedFunctor();  // 00
-		virtual void Unk_01();               // 01
-		virtual void Unk_02();               // 02
-		virtual void Unk_03();               // 03
+		virtual ~ICheckEndReachedFunctor();                                                     // 00
+		virtual bool IsEndReached(PathFollowerStateUpdateData& a_pathFollowerStateUpdateData);  // 01
+		virtual void Unk_02();                                                                  // 02
+		virtual void Unk_03();                                                                  // 03
 	};
 	static_assert(sizeof(ICheckEndReachedFunctor) == 0x8);
 

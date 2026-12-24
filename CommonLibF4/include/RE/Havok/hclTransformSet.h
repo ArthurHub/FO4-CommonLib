@@ -15,9 +15,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclTransformSet };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void NotifyBeginAccess();  // 04 - PDB: BSClothUtils::BSTransformSet::notifyBeginAccess(hclTransformSetUsage&)
+		virtual void NotifyEndAccess();    // 05 - PDB: BSClothUtils::BSTransformSet::notifyEndAccess(void)
+		virtual void Unk_06();             // 06
 
 		// members
 		std::uint8_t unk10[0x20];  // 10

@@ -15,8 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbScriptAssetLoader };
 
 		// add
-		virtual void Unk_04();  // 04 - hkbScriptAssetLoader::loadScript
-		virtual void Unk_05();  // 05 - hkbScriptAssetLoader::clearEntries
+		virtual void LoadScript();    // 04 - PDB: hkbScriptAssetLoader::loadScript(char*,bool)
+		virtual void ClearEntries();  // 05 - PDB: hkbScriptAssetLoader::clearEntries(void)
 
 		// members
 		std::uint8_t unk10[0x20];  // 10

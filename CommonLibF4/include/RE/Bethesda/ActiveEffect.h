@@ -66,32 +66,32 @@ namespace RE
 		virtual ~ActiveEffect();  // 00
 
 		// add
-		virtual void AdjustForPerks(Actor* a_caster, MagicTarget* a_target);  // 01
-		virtual void OnAdd(MagicTarget* a_target);                            // 02
-		virtual void Unk_03();                                                // 03
-		virtual void Unk_04();                                                // 04
-		virtual void Unk_05();                                                // 05
-		virtual void EvaluateConditions(float a_arg1, bool a_arg2);           // 06
-		virtual void EvaluateActiveStatus(float a_arg1, bool a_arg2);         // 07
-		virtual void Unk_08();                                                // 08
-		virtual void Unk_09();                                                // 09
-		virtual void Unk_0A();                                                // 0A
-		virtual void SaveGame(BGSSaveFormBuffer* a_buffer);                   // 0B
-		virtual void LoadGame(BGSLoadFormBuffer* a_buffer);                   // 0C
-		virtual void FinishLoadGame(BGSLoadFormBuffer* a_buffer);             // 0D
-		virtual void Revert(BGSLoadFormBuffer* a_buffer);                     // 0E
-		virtual void Compare(ActiveEffect* a_other);                          // 0F
-		virtual void Unk_10();                                                // 10
-		virtual void Unk_11();                                                // 11
-		virtual void Unk_12();                                                // 12
-		virtual bool ShouldDispelOnDeath();                                   // 13 - !EffectSettingData::Flag::kNoDeathDispel
-		virtual void Unk_14();                                                // 14
-		virtual void ClearTargetImpl();                                       // 15
-		virtual void Unk_16();                                                // 16
-		virtual void Unk_17();                                                // 17
-		virtual bool CanFinish();                                             // 18
-		virtual void Unk_19();                                                // 19
-		virtual void Unk_1A();                                                // 1A
+		virtual void  AdjustForPerks(Actor* a_caster, MagicTarget* a_target);  // 01
+		virtual void  OnAdd(MagicTarget* a_target);                            // 02
+		virtual void  OnRemove();                                              // 03 - PDB: PeakValueModifierEffect::OnRemove(void)
+		virtual void  GetVisualsTarget();                                      // 04 - PDB: CommandEffect::GetVisualsTarget(void)
+		virtual void  Update();                                                // 05 - PDB: ValueModifierEffect::Update(float)
+		virtual void  EvaluateConditions(float a_arg1, bool a_arg2);           // 06
+		virtual void  EvaluateActiveStatus(float a_arg1, bool a_arg2);         // 07
+		virtual bool  IsCausingHealthDamage();                                 // 08
+		virtual bool  IsCausingRadDamage();                                    // 09
+		virtual void  Unk_0A();                                                // 0A
+		virtual void  SaveGame(BGSSaveFormBuffer* a_buffer);                   // 0B
+		virtual void  LoadGame(BGSLoadFormBuffer* a_buffer);                   // 0C
+		virtual void  FinishLoadGame(BGSLoadFormBuffer* a_buffer);             // 0D
+		virtual void  Revert(BGSLoadFormBuffer* a_buffer);                     // 0E
+		virtual void  Compare(ActiveEffect* a_other);                          // 0F
+		virtual void  Unk_10();                                                // 10
+		virtual void  SwitchAttachedRoot();                                    // 11 - PDB: LightEffect::SwitchAttachedRoot(NiNode*,NiNode*)
+		virtual void  Unk_12();                                                // 12
+		virtual bool  ShouldDispelOnDeath();                                   // 13 - !EffectSettingData::Flag::kNoDeathDispel
+		virtual void  Unk_14();                                                // 14
+		virtual void  ClearTargetImpl();                                       // 15
+		virtual void  Start();                                                 // 16 - PDB: ValueModifierEffect::Start(void)
+		virtual void  Finish();                                                // 17 - PDB: ValueModifierEffect::Finish(void)
+		virtual bool  CanFinish();                                             // 18
+		virtual void  CheckCustomSkillUseConditions();                         // 19 - PDB: ValueModifierEffect::CheckCustomSkillUseConditions(void)
+		virtual float GetCustomSkillUseMagnitudeMultiplier(float a_value);     // 1A
 
 		bool CheckDisplacementSpellOnTarget()
 		{

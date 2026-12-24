@@ -4305,7 +4305,7 @@ namespace RE
 
 		// add
 		virtual ~Component();   // 00
-		virtual void Unk_01();  // 01
+		virtual void Update();  // 01 - PDB: AimModelPlayerComponent::Update(float)
 		virtual void Unk_02();  // 02
 	};
 	static_assert(sizeof(AimModel::Component) == 0x8);

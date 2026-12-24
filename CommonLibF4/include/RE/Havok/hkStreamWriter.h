@@ -131,7 +131,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkArrayStreamWriter };
 
 		// add
-		virtual void Unk_0B();  // 0B - hkArrayStreamWriter::clear
+		virtual void Clear();  // 0B - PDB: hkArrayStreamWriter::clear(void)
 
 		// members
 		std::uint8_t unk10[0x18];  // 10

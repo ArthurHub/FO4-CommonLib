@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbSequencedData };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void Update();  // 04 - PDB: hkbEventSequencedData::update(hkbSequence*,hkbContext&,float,hkbEventQueue&,hkbSymbolIdMap*,hkbSymbolIdMap*,int&)
 	};
 	static_assert(sizeof(hkbSequencedData) == 0x10);
 

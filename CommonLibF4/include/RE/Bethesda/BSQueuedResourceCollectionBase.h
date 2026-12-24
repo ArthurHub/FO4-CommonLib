@@ -18,14 +18,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSQueuedResourceCollectionBase };
 
 		// add
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E - BSQueuedResourceCollectionBase::DoOnCollectionFinished
-		virtual void Unk_0F();  // 0F
-		virtual void Unk_10();  // 10
-		virtual void Unk_11();  // 11
-		virtual void Unk_12();  // 12
-		virtual void Unk_13();  // 13
-		virtual void Unk_14();  // 14
+		virtual void DoOnCanceled();            // 0D - PDB: BGSCombinedCellGeometryDB::LoadTask::DoOnCanceled(void)
+		virtual void DoOnCollectionFinished();  // 0E
+		virtual void DoRequestHandles();        // 0F - PDB: BGSArtObjectCloneTask::DoRequestHandles(void)
+		virtual void Unk_10();                  // 10
+		virtual void DoClearHandles();          // 11
+		virtual void Unk_12();                  // 12
+		virtual void Unk_13();                  // 13
+		virtual void DoForceLoad();             // 14 - PDB: BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::DoForceLoad(void)
 
 		// members
 		std::uint8_t unk78[0x10];  // 78
@@ -119,8 +119,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IAnimationGraphManagerLoadingTask };
 
 		// add
-		virtual void Unk_16();  // 16
-		virtual void Unk_17();  // 17
+		virtual void Unk_16();              // 16
+		virtual void ReportTaskFinished();  // 17 - PDB: SimpleAnimationGraphManagerLoadingTask::ReportTaskFinished(void)
 
 		// members
 		std::uint8_t unkE0[0x238];  // E0

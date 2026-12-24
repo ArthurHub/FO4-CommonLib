@@ -17,14 +17,14 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::GameScript__Internal__LOSEventData };
 
 			// add
-			virtual ~LOSEventData();  // 00
-			virtual void Unk_01();    // 01
-			virtual void Unk_02();    // 02
-			virtual void Unk_03();    // 03
-			virtual void Unk_04();    // 04 - GameScript::Internal::LOSEventData::Save
-			virtual void Unk_05();    // 05
-			virtual void Unk_06();    // 06
-			virtual void Unk_07();    // 07 - GameScript::Internal::LOSEventData::Load
+			virtual ~LOSEventData();                                                                                                                                                                                                    // 00
+			virtual void Update();                                                                                                                                                                                                      // 01 - PDB: GameScript::Internal::LOSDetectionEventData::Update(bool&,BSScript::IObjectHandlePolicy&,BSTThreadScrapFunction<void_(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>&,bool,TESObjectREFR*,TESObjectREFR*)>&)
+			virtual void Unk_02();                                                                                                                                                                                                      // 02
+			virtual void PreSave();                                                                                                                                                                                                     // 03 - PDB: GameScript::Internal::LOSDirectEventData::PreSave(BSScript::IVMSaveLoadInterface&)
+			virtual void Save();                                                                                                                                                                                                        // 04 - PDB: GameScript::Internal::LOSEventData::Save(BSStorage&,BSScript::IVMSaveLoadInterface&,BSScript::IHandleReaderWriter&)
+			virtual void ConvertToLogMessage();                                                                                                                                                                                         // 05 - PDB: GameScript::Internal::LOSDetectionEventData::ConvertToLogMessage(BSFixedString&,BSScript::IObjectHandlePolicy&)
+			virtual void DumpToLogIfMatches();                                                                                                                                                                                          // 06 - PDB: GameScript::Internal::LOSDetectionEventData::DumpToLogIfMatches(char*,unsigned___int64,BSFixedString&,BSScript::IObjectHandlePolicy&,BSScript::ErrorLogger&)
+			virtual bool Load(BSStorage& a_storage, BSScript::IVMSaveLoadInterface& a_ivmSaveLoadInterface, BSScript::IHandleReaderWriter& a_handleReaderWriter, std::uint16_t a_number, BSScript::IVirtualMachine& a_virtualMachine);  // 07
 
 			// members
 			std::uint8_t unk0C[0x24];  // 0C

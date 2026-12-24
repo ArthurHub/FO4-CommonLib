@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiTextKeyMatch };
 
 		// add
-		virtual void Unk_02();  // 02 - NiTextKeyMatch::IsKeyMatch
+		virtual bool IsKeyMatch(BSFixedString& a_fixedString);  // 02
 
 		// members
 		std::uint8_t unk10[0x10];  // 10

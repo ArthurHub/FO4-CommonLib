@@ -15,13 +15,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkBlockStreamAllocator };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
+		virtual void BlockAllocBatch();              // 04 - PDB: hkFixedBlockStreamAllocator::blockAllocBatch(hkBlockStreamBase::Block**,int)
+		virtual void Unk_05();                       // 05
+		virtual void Unk_06();                       // 06
+		virtual void Unk_07();                       // 07
+		virtual void Unk_08();                       // 08
+		virtual void FreeAllRemainingAllocations();  // 09 - PDB: bhkBlockStreamAllocator<2048>::freeAllRemainingAllocations(void)
+		virtual void GetMemoryStatistics();          // 0A - PDB: hkFixedBlockStreamAllocator::getMemoryStatistics(hkMemoryAllocator::MemoryStatistics&)
 	};
 	static_assert(sizeof(hkBlockStreamAllocator) == 0x10);
 

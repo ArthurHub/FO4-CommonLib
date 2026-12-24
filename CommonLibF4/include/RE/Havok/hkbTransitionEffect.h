@@ -20,11 +20,11 @@ namespace RE
 		~hkbTransitionEffect() override;  // 00
 
 		// add
-		virtual void Unk_1E();  // 1E
-		virtual void Unk_1F();  // 1F
-		virtual void Unk_20();  // 20
-		virtual void Unk_21();  // 21
-		virtual void Unk_22();  // 22 - computePatchedBindings
+		virtual void Unk_1E();                  // 1E
+		virtual void Unk_1F();                  // 1F
+		virtual void Unk_20();                  // 20
+		virtual void Unk_21();                  // 21
+		virtual void ComputePatchedBindings();  // 22 - PDB: hkbTransitionEffect::computePatchedBindings(hkbContext&,hkbBehaviorGraph&)
 
 		// members
 		std::int8_t   selfTransitionMode;  // 88
@@ -59,11 +59,11 @@ namespace RE
 		}
 
 		// add
-		virtual void Unk_23();  // 23 - isSyncable
-		virtual void Unk_24();  // 24
-		virtual void Unk_25();  // 25
-		virtual void Unk_26();  // 26 - getFromGeneratorSyncInfo
-		virtual void Unk_27();  // 27
+		virtual bool IsSyncable(hkbBehaviorGraph& a_behaviorGraph);  // 23
+		virtual void Unk_24();                                       // 24
+		virtual void Unk_25();                                       // 25
+		virtual void GetFromGeneratorSyncInfo();                     // 26 - PDB: hkbBlendingTransitionEffect::getFromGeneratorSyncInfo(hkbBehaviorGraph&)
+		virtual void Unk_27();                                       // 27
 
 		// members
 		float                 duration;                              // 0A8 - seconds

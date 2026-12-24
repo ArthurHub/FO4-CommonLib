@@ -16,7 +16,7 @@ namespace RE
 
 		// add
 		virtual ~IOSystemTask();  // 00
-		virtual void Unk_01();    // 01
+		virtual void Run();       // 01 - PDB: BGSCombinedCellGeometryDB::PreloadTask::Run(void)
 
 		// members
 		std::uint8_t unk0C[0x14];  // 0C

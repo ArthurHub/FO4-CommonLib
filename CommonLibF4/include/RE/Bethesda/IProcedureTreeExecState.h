@@ -12,15 +12,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IProcedureTreeExecState };
 
 		// add
-		virtual ~IProcedureTreeExecState();  // 00
-		virtual void Unk_01();               // 01
-		virtual void Unk_02();               // 02
-		virtual void Unk_03();               // 03
-		virtual void Unk_04();               // 04
-		virtual void Unk_05();               // 05
-		virtual void Unk_06();               // 06
-		virtual void Unk_07();               // 07
-		virtual void Unk_08();               // 08
+		virtual ~IProcedureTreeExecState();        // 00
+		virtual void CleanUp();                    // 01 - PDB: BGSProcedureHeadtrackExecState::CleanUp(BGSProcedureCleanUpContext&)
+		virtual void RecycleChildren();            // 02 - PDB: BGSProcedureRangeExecState::RecycleChildren(void)
+		virtual void GetDialogueTopicSelection();  // 03 - PDB: BGSProcedureTreeSimultaneousExecState::GetDialogueTopicSelection(void)
+		virtual void GetHoldPositionLocation();    // 04 - PDB: BGSProcedureTreeSimultaneousExecState::GetHoldPositionLocation(void)
+		virtual void Unk_05();                     // 05
+		virtual void SaveGame();                   // 06 - PDB: BGSProcedureHeadtrackExecState::SaveGame(BGSSaveFormBuffer*,CustomActorPackageData*)
+		virtual void LoadGame();                   // 07 - PDB: BGSProcedureHeadtrackExecState::LoadGame(BGSLoadFormBuffer*,CustomActorPackageData*)
+		virtual void InitLoadGame();               // 08 - PDB: BGSProcedureRangeExecState::InitLoadGame(BGSLoadFormBuffer*)
 	};
 	static_assert(sizeof(IProcedureTreeExecState) == 0x8);
 

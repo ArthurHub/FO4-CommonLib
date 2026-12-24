@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbWorld };
 
 		// add
-		virtual void Unk_04();  // 04 - hkbWorld::step
+		virtual void Step();  // 04 - PDB: hkbWorld::step(float,hkJobQueue*,hkThreadPool*)
 
 		// members
 		std::uint8_t unk10[0x130];  // 10

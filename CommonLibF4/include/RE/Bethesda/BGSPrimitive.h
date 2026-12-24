@@ -60,8 +60,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSPrimitivePlane };
 
 		// add
-		virtual void Unk_05();  // 05 - BGSPrimitivePlane::MakeOcclusionPlane
-		virtual void Unk_06();  // 06 - BGSPrimitivePlane::MakePortal
+		virtual void MakeOcclusionPlane();  // 05 - PDB: BGSPrimitivePlane::MakeOcclusionPlane(void)
+		virtual void MakePortal();          // 06 - PDB: BGSPrimitivePlane::MakePortal(void)
 	};
 	static_assert(sizeof(BGSPrimitivePlane) == 0x20);
 
@@ -76,7 +76,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSPrimitiveBox };
 
 		// add
-		virtual void Unk_05();  // 05 - BGSPrimitiveBox::MakeOcclusionBox
+		virtual void MakeOcclusionBox();  // 05 - PDB: BGSPrimitiveBox::MakeOcclusionBox(NiPoint3&)
 	};
 	static_assert(sizeof(BGSPrimitiveBox) == 0x20);
 

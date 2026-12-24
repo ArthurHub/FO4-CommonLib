@@ -17,7 +17,7 @@ namespace RE
 		struct LeafCollector;
 
 		// add
-		virtual void Unk_02();  // 02 - hkcdSimdTree::checkIntegrity
+		virtual void CheckIntegrity();  // 02 - PDB: hkcdSimdTree::checkIntegrity(void)
 
 		// members
 		std::uint8_t unk08[0x10];  // 08

@@ -12,8 +12,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IPathBuilderFactoryBase };
 
 		// add
-		virtual ~IPathBuilderFactoryBase();  // 00
-		virtual void Unk_01();               // 01
+		virtual ~IPathBuilderFactoryBase();                                                                                                 // 00
+		virtual bool BuildPath(BSTSmartPointer<BSPathingRequest>& a_pathingRequest, BSTSmartPointer<BSPathingSolution> a_pathingSolution);  // 01
 	};
 	static_assert(sizeof(IPathBuilderFactoryBase) == 0x8);
 }

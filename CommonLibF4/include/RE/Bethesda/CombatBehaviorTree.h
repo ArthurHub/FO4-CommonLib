@@ -12,7 +12,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTree };
 
 		// add
-		virtual void Unk_00();  // 00
+		virtual void Initialize();  // 00
 
 		// members
 		std::uint8_t unk08[0x10];  // 08

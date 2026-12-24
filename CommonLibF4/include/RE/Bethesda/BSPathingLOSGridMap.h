@@ -14,7 +14,7 @@ namespace RE
 		// add
 		virtual void Unk_00();  // 00
 		virtual void Unk_01();  // 01 - BSPathingLOSGridMap::Read
-		virtual void Unk_02();  // 02 - BSPathingLOSGridMap::Write
+		virtual void Write();   // 02 - PDB: BSPathingLOSGridMap::Write(BSPathingStreamWrite&)
 
 		// members
 		std::uint8_t unk08[0x80];  // 08

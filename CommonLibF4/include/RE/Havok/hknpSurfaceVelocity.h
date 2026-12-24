@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpSurfaceVelocity };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void CalcSurfaceVelocity();  // 04 - PDB: hknpLinearSurfaceVelocity::calcSurfaceVelocity(hkVector4f&,hkVector4f&,hkTransformf&,hkVector4f*,hkVector4f*)
 	};
 	static_assert(sizeof(hknpSurfaceVelocity) == 0x10);
 

@@ -9,6 +9,8 @@
 
 namespace RE
 {
+	class CombatNavmeshSearch;
+	class CombatPathBuilder;
 	class bhkWorld;
 	class BSNavmesh;
 	class BSNavmeshInfo;
@@ -431,26 +433,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSPathingStreamRead };
 		static constexpr auto VTABLE{ VTABLE::BSPathingStreamRead };
 
-		virtual void Unk_00() = 0;       // 00
-		virtual void Unk_01() = 0;       // 01
-		virtual void Unk_02() = 0;       // 02
-		virtual void Unk_03() = 0;       // 03
-		virtual void Unk_04() = 0;       // 04
-		virtual void Unk_05() = 0;       // 05
-		virtual void Unk_06() = 0;       // 06
-		virtual void Unk_07() = 0;       // 07
-		virtual void Unk_08() = 0;       // 08
-		virtual void Unk_09() = 0;       // 09
-		virtual void Unk_0A() = 0;       // 0A
-		virtual void Unk_0B() = 0;       // 0B
-		virtual void Unk_0C() = 0;       // 0C
-		virtual void Unk_0D();           // 0D
-		virtual void Unk_0E();           // 0E
-		virtual void Unk_0F();           // 0F
-		virtual ~BSPathingStreamRead();  // 10
-		virtual void Unk_11() = 0;       // 11
-		virtual void Unk_12() = 0;       // 12
-		virtual void Unk_13() = 0;       // 13
+		virtual void Unk_00() = 0;                                                // 00
+		virtual void Unk_01() = 0;                                                // 01
+		virtual void Unk_02() = 0;                                                // 02
+		virtual void Unk_03() = 0;                                                // 03
+		virtual void Unk_04() = 0;                                                // 04
+		virtual void Unk_05() = 0;                                                // 05
+		virtual void Unk_06() = 0;                                                // 06
+		virtual void Unk_07() = 0;                                                // 07
+		virtual void Unk_08() = 0;                                                // 08
+		virtual void Unk_09() = 0;                                                // 09
+		virtual void Unk_0A() = 0;                                                // 0A
+		virtual bool DoReadNumericID(std::uint32_t& a_number) = 0;                // 0C
+		virtual bool DoReadNumericID(std::uint32_t& a_number, bool& a_flag) = 0;  // 0B
+		virtual void Unk_0D();                                                    // 0D
+		virtual void Unk_0E();                                                    // 0E
+		virtual void Unk_0F();                                                    // 0F
+		virtual ~BSPathingStreamRead();                                           // 10
+		virtual void GetType() = 0;                                               // 11 - PDB: PathingStreamMasterFileRead::GetType(void)
+		virtual void Unk_12() = 0;                                                // 12
+		virtual bool GetDynamicDataVersionNumber() = 0;                           // 13
 	};
 	static_assert(sizeof(BSPathingStreamRead) == 0x8);
 
@@ -461,23 +463,23 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSPathingStreamWrite };
 		static constexpr auto VTABLE{ VTABLE::BSPathingStreamWrite };
 
-		virtual void Unk_00() = 0;        // 00
-		virtual void Unk_01() = 0;        // 01
-		virtual void Unk_02() = 0;        // 02
-		virtual void Unk_03() = 0;        // 03
-		virtual void Unk_04() = 0;        // 04
-		virtual void Unk_05() = 0;        // 05
-		virtual void Unk_06() = 0;        // 06
-		virtual void Unk_07() = 0;        // 07
-		virtual void Unk_08() = 0;        // 08
-		virtual void Unk_09() = 0;        // 09
-		virtual void Unk_0A() = 0;        // 0A
-		virtual void Unk_0B() = 0;        // 0B
-		virtual void Unk_0C();            // 0C
-		virtual void Unk_0D();            // 0D
-		virtual void Unk_0E();            // 0E
-		virtual ~BSPathingStreamWrite();  // 0F
-		virtual void Unk_10() = 0;        // 10
+		virtual void Unk_00() = 0;                                  // 00
+		virtual void Unk_01() = 0;                                  // 01
+		virtual void Unk_02() = 0;                                  // 02
+		virtual void Unk_03() = 0;                                  // 03
+		virtual void Unk_04() = 0;                                  // 04
+		virtual void Unk_05() = 0;                                  // 05
+		virtual void Unk_06() = 0;                                  // 06
+		virtual void Unk_07() = 0;                                  // 07
+		virtual void Unk_08() = 0;                                  // 08
+		virtual void Unk_09() = 0;                                  // 09
+		virtual void Unk_0A() = 0;                                  // 0A
+		virtual bool DoWriteNumericID(std::uint32_t a_number) = 0;  // 0B
+		virtual void Unk_0C();                                      // 0C
+		virtual void Unk_0D();                                      // 0D
+		virtual void Unk_0E();                                      // 0E
+		virtual ~BSPathingStreamWrite();                            // 0F
+		virtual void GetType() = 0;                                 // 10 - PDB: BSPathingStreamSimpleBufferWrite::GetType(void)
 	};
 	static_assert(sizeof(BSPathingStreamWrite) == 0x8);
 
@@ -492,24 +494,24 @@ namespace RE
 		virtual ~BSPathingDoor();  // 00
 
 		// add
-		virtual void Unk_01() = 0;  // 01
-		virtual void Unk_02() = 0;  // 02
-		virtual void Unk_03() = 0;  // 03
-		virtual void Unk_04() = 0;  // 04
-		virtual void Unk_05() = 0;  // 05
-		virtual void Unk_06() = 0;  // 06
-		virtual void Unk_07() = 0;  // 07
-		virtual void Unk_08() = 0;  // 08
-		virtual void Unk_09() = 0;  // 09
-		virtual void Unk_0A() = 0;  // 0A
-		virtual void Unk_0B() = 0;  // 0B
-		virtual void Unk_0C() = 0;  // 0C
-		virtual void Unk_0D() = 0;  // 0D
-		virtual void Unk_0E() = 0;  // 0E
-		virtual void Unk_0F() = 0;  // 0F
-		virtual void Unk_10() = 0;  // 10
-		virtual void Unk_11() = 0;  // 11
-		virtual void Unk_12() = 0;  // 12
+		virtual void  GetType() = 0;                                                  // 01 - PDB: PathingDoor::GetType(void)
+		virtual void  Unk_02() = 0;                                                   // 02
+		virtual void  Unk_03() = 0;                                                   // 03
+		virtual void  Read() = 0;                                                     // 04 - PDB: PathingDoor::Read(BSPathingStreamRead&)
+		virtual void  Unk_05() = 0;                                                   // 05
+		virtual bool  IsOpen() = 0;                                                   // 06
+		virtual bool  IsClosed() = 0;                                                 // 07
+		virtual bool  IsOpening() = 0;                                                // 08
+		virtual bool  IsClosing() = 0;                                                // 09
+		virtual void  Unk_0A() = 0;                                                   // 0A
+		virtual bool  GetOtherSideDoorLoc(BSPathingLocation& a_pathingLocation) = 0;  // 0B
+		virtual bool  GetThisSideHeading(float& a_value) = 0;                         // 0C
+		virtual void  Unk_0D() = 0;                                                   // 0D
+		virtual float GetApproachDistance() = 0;                                      // 0E
+		virtual float GetAdditionalPathingCost() = 0;                                 // 0F
+		virtual void  Unk_10() = 0;                                                   // 10
+		virtual bool  IsEqual(BSTSmartPointer<BSPathingDoor>& a_pathingDoor) = 0;     // 11
+		virtual void  Unk_12() = 0;                                                   // 12
 	};
 	static_assert(sizeof(BSPathingDoor) == 0x10);
 
@@ -521,10 +523,10 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSPathingSpace };
 		static constexpr auto VTABLE{ VTABLE::BSPathingSpace };
 
-		virtual void Unk_00() = 0;  // 00
-		virtual void Unk_01() = 0;  // 01
-		virtual void Unk_02() = 0;  // 02
-		virtual ~BSPathingSpace();  // 03
+		virtual void GetType() = 0;                                                                             // 00 - PDB: PathingSpace::GetType(void)
+		virtual bool IsEqual(BSTSmartPointer<BSPathingSpace>& a_pathingSpace) = 0;                              // 01
+		virtual bool GetFlightMaximumHeightAtPosition(NiPoint3& a_point, float a_value1, float& a_value2) = 0;  // 02
+		virtual ~BSPathingSpace();                                                                              // 03
 	};
 	static_assert(sizeof(BSPathingSpace) == 0x10);
 
@@ -632,15 +634,15 @@ namespace RE
 		virtual ~BSPathing();  // 00
 
 		// add
-		virtual void Unk_01() = 0;  // 01
-		virtual void Unk_02() = 0;  // 02
-		virtual void Unk_03() = 0;  // 03
-		virtual void Unk_04() = 0;  // 04
-		virtual void Unk_05() = 0;  // 05
-		virtual void Unk_06() = 0;  // 06
-		virtual void Unk_07() = 0;  // 07
-		virtual void Unk_08() = 0;  // 08
-		virtual void Unk_09() = 0;  // 09
+		virtual void GetPotentialNavMeshInfoForLocation() = 0;                                                              // 01 - PDB: Pathing::GetPotentialNavMeshInfoForLocation(BSPathingCell&)
+		virtual void Unk_02() = 0;                                                                                          // 02
+		virtual void Unk_03() = 0;                                                                                          // 03
+		virtual void Unk_04() = 0;                                                                                          // 04
+		virtual void Unk_05() = 0;                                                                                          // 05
+		virtual void Unk_06() = 0;                                                                                          // 06
+		virtual void GetSelectedDebugRef() = 0;                                                                             // 07 - PDB: Pathing::GetSelectedDebugRef(void)
+		virtual bool GetPathingDoorFromCollision(NiAVObject* a_object, BSTSmartPointer<BSPathingDoor>& a_pathingDoor) = 0;  // 08
+		virtual void GetPathingDoorRefrAngle() = 0;                                                                         // 09 - PDB: Pathing::GetPathingDoorRefrAngle(BSTSmartPointer<BSPathingDoor,BSTSmartPointerIntrusiveRefCount>&,NiPoint3A&)
 
 		[[nodiscard]] static BSPathing* GetSingleton()
 		{
@@ -1318,7 +1320,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingLockData };
 
 		// add
-		virtual void Unk_07();  // 07 - PathingLockData::Copy
+		virtual PathingLockData* Copy();  // 07
 
 		// members
 		std::uint8_t unk10[0x38];  // 10
@@ -1585,16 +1587,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatPathingRequest };
 
 		// add
-		virtual void Unk_08();  // 08 - CombatPathingRequest::SetupSearch
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B - CombatPathingRequest::FinishedPath
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D - CombatPathingRequest::FinishedBuilding
-		virtual void Unk_0E();  // 0E
-		virtual void Unk_0F();  // 0F
-		virtual void Unk_10();  // 10 - CombatPathingRequest::SaveGame
-		virtual void Unk_11();  // 11 - CombatPathingRequest::LoadGame
+		virtual bool SetupSearch(CombatNavmeshSearch* a_combatNavmeshSearch);              // 08
+		virtual void Unk_09();                                                             // 09
+		virtual void Unk_0A();                                                             // 0A
+		virtual void FinishedPath(BSTSmartPointer<BSPathingSolution>& a_pathingSolution);  // 0B
+		virtual void Unk_0C();                                                             // 0C
+		virtual void FinishedBuilding(CombatPathBuilder* a_combatPathBuilder);             // 0D
+		virtual void GetBuilderType();                                                     // 0E - PDB: CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge>::GetBuilderType(void)
+		virtual void CreateBuilder();                                                      // 0F - PDB: CombatPathingRequestCovered::CreateBuilder(BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&)
+		virtual void SaveGame(BGSSaveGameBuffer* a_buffer);                                // 10
+		virtual void LoadGame(BGSLoadGameBuffer* a_buffer);                                // 11
 
 		// members
 		std::uint8_t unk140[0x28];  // 140
@@ -1669,7 +1671,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatPathMovementMessage };
 
 		// add
-		virtual void Unk_07();  // 07
+		virtual void ProcessMessage();  // 07 - PDB: CombatPathMovementMessageEvent<CombatPathTeleportEvent>::ProcessMessage(Actor*)
 	};
 	static_assert(sizeof(CombatPathMovementMessage) == 0x10);
 
@@ -1875,13 +1877,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatNavmeshSearch };
 
 		// add
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
+		virtual void AddStartNode();     // 03 - PDB: CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,CombatPathingSearchPolicyWithdraw>::AddStartNode(BSFastNavmeshTriLocation&,float)
+		virtual void AddStartNodes();    // 04 - PDB: CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,CombatPathingSearchPolicyWithdraw>::AddStartNodes(BSScrapArray<BSFastNavmeshTriLocation>&)
+		virtual void AddNode();          // 05 - PDB: CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,CombatPathingSearchPolicyWithdraw>::AddNode(CombatNavmeshSearchNode&,BSFastNavmeshEdgeHandle&,AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>*,float)
+		virtual void AddGoalNode();      // 06 - PDB: CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyWithdraw>>::AddGoalNode(AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>&,NiPoint3&,ushort)
+		virtual void Search();           // 07 - PDB: CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,CombatPathingSearchPolicyWithdraw>::Search(void)
+		virtual void GetGoalPolicy();    // 08 - PDB: CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,CombatPathingSearchPolicyWithdraw>::GetGoalPolicy(uint)
+		virtual void GetSearchPolicy();  // 09 - PDB: CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,CombatPathingSearchPolicyWithdraw>::GetSearchPolicy(uint)
 
 		// members
 		std::uint8_t unk168[0x68];  // 168

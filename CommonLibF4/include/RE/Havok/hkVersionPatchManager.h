@@ -34,7 +34,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkVersionPatchManager__ClassWrapper };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void WrapClass();  // 04 - PDB: hkDefaultClassWrapper::wrapClass(hkDataWorld*,char*)
 	};
 	static_assert(sizeof(hkVersionPatchManager::ClassWrapper) == 0x10);
 

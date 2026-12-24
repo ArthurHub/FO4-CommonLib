@@ -15,8 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IFadeDoneCallback };
 
 		// add
-		virtual ~IFadeDoneCallback();  // 00
-		virtual void Unk_01();         // 01
+		virtual ~IFadeDoneCallback();   // 00
+		virtual void OnFadeComplete();  // 01 - PDB: ScopeMenuUtil::FadeCallback::OnFadeComplete(void)
 
 		// members
 		std::uint8_t unk0C[0x4];  // 0C

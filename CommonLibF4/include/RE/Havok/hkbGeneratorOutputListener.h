@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbGeneratorOutputListener };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void HandleOutput();  // 04 - PDB: hkbPoseStoringGeneratorOutputListener::handleOutput(hkbNode&,hkbGeneratorOutput&)
 	};
 	static_assert(sizeof(hkbGeneratorOutputListener) == 0x10);
 

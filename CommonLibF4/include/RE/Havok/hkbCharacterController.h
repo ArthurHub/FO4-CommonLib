@@ -15,14 +15,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbCharacterController };
 
 		// add
-		virtual void Unk_04();  // 04 - hkbCharacterController::applyVelocityModifiers
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
+		virtual void ApplyVelocityModifiers();  // 04 - PDB: hkbCharacterController::applyVelocityModifiers(hkbContext&,hkbGeneratorOutput&,hkVector4f&,hkBinaryReal,float,hkVector4f&)
+		virtual void Integrate();               // 05 - PDB: hkbnpCharacterProxyController::integrate(hkVector4f&,float)
+		virtual void Unk_06();                  // 06
+		virtual void GetPosition();             // 07 - PDB: hkbnpCharacterRigidBodyController::getPosition(hkVector4f&)
+		virtual void Unk_08();                  // 08
+		virtual void GetLinearVelocity();       // 09 - PDB: hkbnpCharacterRigidBodyController::getLinearVelocity(hkVector4f&)
+		virtual void CheckSupport();            // 0A - PDB: hkbnpCharacterProxyController::checkSupport(hkVector4f&,float,hkVector4f&)
+		virtual void SetCollisionFilterInfo();  // 0B - PDB: hkbnpCharacterController::setCollisionFilterInfo(uint)
 	};
 	static_assert(sizeof(hkbCharacterController) == 0x10);
 

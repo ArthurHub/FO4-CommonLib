@@ -12,10 +12,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSSocket };
 
 		// add
-		virtual void Unk_00();  // 00 - BSSocket::Send
-		virtual void Unk_01();  // 01 - BSSocket::Receive
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
+		virtual void Send();          // 00 - PDB: BSSocket::Send(uchar*,unsigned___int64)
+		virtual void Receive();       // 01 - PDB: BSSocket::Receive(uchar*,unsigned___int64,unsigned___int64&)
+		virtual void DoDisconnect();  // 02 - PDB: BSCompanionSocket::DoDisconnect(void)
+		virtual void DoClose();       // 03 - PDB: BSSocketServer::DoClose(void)
 
 		// members
 		std::uint8_t unk08[0x8];  // 08

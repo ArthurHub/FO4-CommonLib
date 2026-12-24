@@ -20,11 +20,11 @@ namespace RE
 
 		// add
 		virtual bool GetDescription(char* a_buffer, std::uint32_t a_size);  // 01
-		virtual void Unk_02();                                              // 02
-		virtual void Unk_03() = 0;                                          // 03
+		virtual void Run();                                                 // 02 - PDB: BSVMLoadTask::Run(void)
+		virtual void Finish() = 0;                                          // 03 - PDB: QueuedPromoteReferencesTask::Finish(void)
 		virtual void Cancel(BS_TASK_STATE a_state, void* a_unk2);           // 04
-		virtual void Unk_05();                                              // 05
-		virtual void Unk_06();                                              // 06
+		virtual void Process();                                             // 05 - PDB: BGSArtObjectCloneTask::Process(void)
+		virtual void PostProcess();                                         // 06 - PDB: BSFaceGenPendingHeadData::PostProcess(void)
 		virtual void Requeue(IO_TASK_PRIORITY a_priority);                  // 07
 		virtual void Unk_08();                                              // 08
 		virtual bool TryCompleteTask();                                     // 09
@@ -55,15 +55,15 @@ namespace RE
 		~QueuedFile() override;  // 00
 
 		// override (IOTask)
-		void Unk_02() override;                                     // 02
-		void Unk_03() override;                                     // 03
+		void Run() override;                                        // 02
+		void Finish() override;                                     // 03
 		void Cancel(BS_TASK_STATE a_state, void* a_unk2) override;  // 04
 		void Requeue(IO_TASK_PRIORITY a_priority) override;         // 07
 
 		// add
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
+		virtual void DoOnQueueMe();           // 0A - PDB: BSQueuedResourceCollectionBase::DoOnQueueMe(void)
+		virtual void DoOnChildrenFinished();  // 0B - PDB: BGSCombinedCellGeometryDB::ModelDB::QueuedHandles::DoOnChildrenFinished(void)
+		virtual void Unk_0C();                // 0C
 
 		// members
 		std::uint32_t unk40;  // 40 - a value of the constructing thread's (its thread-local block at 0x9C0)

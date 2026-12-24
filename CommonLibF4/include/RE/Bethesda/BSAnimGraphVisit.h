@@ -14,9 +14,9 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSAnimGraphVisit__BShkbVisitor };
 
 			// add
-			virtual ~BShkbVisitor();  // 00
-			virtual void Unk_01();    // 01 - BSAnimGraphVisit::BShkbVisitor::TraverseAnimationGraphNodes
-			virtual void Unk_02();    // 02
+			virtual ~BShkbVisitor();                     // 00
+			virtual void TraverseAnimationGraphNodes();  // 01 - PDB: BSAnimGraphVisit::BShkbVisitor::TraverseAnimationGraphNodes(hkbNode*)
+			virtual void Unk_02();                       // 02
 
 			// members
 			std::uint8_t unk08[0x10];  // 08

@@ -16,7 +16,7 @@ namespace RE
 
 		// add
 		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual void Decode();  // 05 - PDB: hknpBSShapeCodec::decode(ushort,hknpCollisionQueryType::Enum,hknpBody*,hknpShape*,hknpShape*,uint,hknpShape*,hknpQueryFilterData*)
 
 		// members
 		std::uint8_t unk10[0x8];  // 10

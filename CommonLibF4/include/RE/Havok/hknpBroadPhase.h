@@ -12,22 +12,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpBroadPhase };
 
 		// add
-		virtual ~hknpBroadPhase();  // 00
-		virtual void Unk_01();      // 01
-		virtual void Unk_02();      // 02
-		virtual void Unk_03();      // 03
-		virtual void Unk_04();      // 04
-		virtual void Unk_05();      // 05
-		virtual void Unk_06();      // 06
-		virtual void Unk_07();      // 07
-		virtual void Unk_08();      // 08
-		virtual void Unk_09();      // 09
-		virtual void Unk_0A();      // 0A
-		virtual void Unk_0B();      // 0B
-		virtual void Unk_0C();      // 0C
-		virtual void Unk_0D();      // 0D
-		virtual void Unk_0E();      // 0E
-		virtual void Unk_0F();      // 0F
+		virtual ~hknpBroadPhase();        // 00
+		virtual void AddBodies();         // 01 - PDB: hknpHybridBroadPhase::addBodies(hknpBodyId*,int,hknpBody*)
+		virtual void RemoveBodies();      // 02 - PDB: hknpHybridBroadPhase::removeBodies(hknpBodyId*,int,hknpBody*)
+		virtual void Unk_03();            // 03
+		virtual void Update();            // 04 - PDB: hknpHybridBroadPhase::update(hknpBody*,hknpBroadPhase::UpdateMode)
+		virtual void Optimize();          // 05 - PDB: hknpHybridBroadPhase::optimize(hknpBody*)
+		virtual void BuildTaskGraph();    // 06 - PDB: hknpHybridBroadPhase::buildTaskGraph(hknpWorld*,hknpSimulationContext*,hkBlockStream<hknpBodyIdPair>*,hkTaskGraph*)
+		virtual void Unk_07();            // 07
+		virtual void FindAllPairs();      // 08 - PDB: hknpHybridBroadPhase::findAllPairs(hknpSimulationThreadContext&,hkBlockStream<hknpBodyIdPair>::Writer*)
+		virtual void FindNewPairs();      // 09 - PDB: hknpHybridBroadPhase::findNewPairs(hknpSimulationThreadContext&,hknpBody*,hkAabb16*,hkBlockStream<hknpBodyIdPair>::Writer*)
+		virtual void QueryAabb();         // 0A - PDB: hknpHybridBroadPhase::queryAabb(hknpBroadPhase::AabbQuery&,hkArray<hknpBodyId,hkContainerHeapAllocator>&)
+		virtual void QueryAabbNmp();      // 0B - PDB: hknpHybridBroadPhase::queryAabbNmp(hknpBroadPhase::AabbQuery&,hkAabb16&,hkAabb*,hkArray<hknpBodyId,hkContainerHeapAllocator>&)
+		virtual void CastRay();           // 0C - PDB: hknpHybridBroadPhase::castRay(hknpRayCastQuery&,hknpBody*,hknpWorld&,hkIntSpaceUtil&,hknpCollisionQueryCollector*)
+		virtual void CastShape();         // 0D - PDB: hknpHybridBroadPhase::castShape(hknpShapeCastQuery&,hkRotationf&,hknpBody*,hknpWorld&,hkIntSpaceUtil&,hknpCollisionQueryCollector*,hknpCollisionQueryCollector*)
+		virtual void QueryPoint();        // 0E - PDB: hknpHybridBroadPhase::queryPoint(hknpPointQuery&,hknpBody*,hknpWorld&,hkIntSpaceUtil&,hknpCollisionQueryCollector*)
+		virtual void GetClosestPoints();  // 0F - PDB: hknpHybridBroadPhase::getClosestPoints(hknpClosestPointsQuery&,hkTransformf&,hknpBody*,hknpWorld&,hkIntSpaceUtil&,hknpCollisionQueryCollector*)
 	};
 	static_assert(sizeof(hknpBroadPhase) == 0x8);
 

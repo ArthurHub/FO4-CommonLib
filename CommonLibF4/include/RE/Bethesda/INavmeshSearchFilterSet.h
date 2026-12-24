@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~INavmeshSearchFilterSet();  // 00
-		virtual void Unk_01();               // 01
+		virtual void CanCrossEdge();         // 01 - PDB: BSNavmeshSearchFilters::CanCrossEdge(NavmeshSearchTraversalData&,float&)
 	};
 	static_assert(sizeof(INavmeshSearchFilterSet) == 0x8);
 }

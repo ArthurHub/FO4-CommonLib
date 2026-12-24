@@ -273,7 +273,7 @@ namespace RE
 		virtual ~BSAudioDataSrcBase();  // 00
 		virtual void Unk_01() = 0;      // 01
 		virtual void Unk_02() = 0;      // 02
-		virtual void Unk_03() = 0;      // 03
+		virtual void GetDecayMS() = 0;  // 03 - PDB: BSXAudio2DataSrc::GetDecayMS(void)
 	};
 	static_assert(sizeof(BSAudioDataSrcBase) == 0x10);
 

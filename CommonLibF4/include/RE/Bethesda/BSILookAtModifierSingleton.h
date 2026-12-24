@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~BSILookAtModifierSingleton();  // 00
-		virtual void Unk_01();                  // 01
+		virtual void GetTargetInfoImpl();       // 01 - PDB: BSLookAtModifierInterface::GetTargetInfoImpl(hkbContext&,hkBool&,hkVector4f&)
 		virtual void Unk_02();                  // 02
 	};
 	static_assert(sizeof(BSILookAtModifierSingleton) == 0x8);

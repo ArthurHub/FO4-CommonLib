@@ -12,10 +12,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BShkNonTransformController };
 
 		// add
-		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01 - BShkNonTransformController::Init
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03 - BShkNonTransformController::FindTarget
+		virtual void Unk_00();                                              // 00
+		virtual void Init();                                                // 01 - PDB: BShkNonTransformController::Init(BShkNonTransformController::ConstructionInfo&)
+		virtual void Sync();                                                // 02 - PDB: BGShkPhonemeController::Sync(hkbGeneratorOutput&)
+		virtual bool FindTarget(const char* a_name, NiAVObject* a_object);  // 03
 
 		// members
 		std::uint8_t unk08[0x10];  // 08

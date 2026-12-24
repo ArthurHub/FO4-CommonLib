@@ -63,8 +63,8 @@ namespace RE
 		struct MaskWrapper;
 
 		// add
-		virtual void Unk_1E();  // 1E - hknpMaskedShape::resetMask
-		virtual void Unk_1F();  // 1F - hknpMaskedShape::commitChanges
+		virtual void ResetMask();      // 1E - PDB: hknpMaskedShape::resetMask(void)
+		virtual bool CommitChanges();  // 1F
 
 		// members
 		std::uint8_t unk40[0x30];  // 40

@@ -15,8 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkTrackerLayoutHandler };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual void GetReferences();  // 04 - PDB: hkTrackerArrayLayoutHandler::getReferences(hkTrackerLayoutBlock*,void*,hkTrackerTypeTreeNode*,hkTrackerLayoutCalculator*,hkArray<hkTrackerLayoutBlock*,hkContainerTempAllocator>&)
+		virtual void GetSize();        // 05 - PDB: hkTrackerArrayLayoutHandler::getSize(hkTrackerTypeTreeNode*,hkTrackerLayoutCalculator*)
 	};
 	static_assert(sizeof(hkTrackerLayoutHandler) == 0x10);
 

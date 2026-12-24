@@ -15,24 +15,24 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkMeshMaterial };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
-		virtual void Unk_0F();  // 0F
-		virtual void Unk_10();  // 10
-		virtual void Unk_11();  // 11
-		virtual void Unk_12();  // 12
-		virtual void Unk_13();  // 13
-		virtual void Unk_14();  // 14
-		virtual void Unk_15();  // 15
+		virtual void CreateCompatibleVertexFormat();          // 04 - PDB: hkMemoryMeshMaterial::createCompatibleVertexFormat(hkVertexFormat&,hkVertexFormat&)
+		virtual void Unk_05();                                // 05
+		virtual void IsCompatible();                          // 06 - PDB: hkMemoryMeshMaterial::isCompatible(hkMeshVertexBuffer*)
+		virtual bool Equals(hkMeshMaterial* a_meshMaterial);  // 07
+		virtual void Unk_08();                                // 08
+		virtual void Unk_09();                                // 09
+		virtual void Unk_0A();                                // 0A
+		virtual void Unk_0B();                                // 0B
+		virtual void AddTexture();                            // 0C - PDB: hkMemoryMeshMaterial::addTexture(hkMeshTexture*)
+		virtual void SetTexture();                            // 0D - PDB: hkMemoryMeshMaterial::setTexture(int,hkMeshTexture*)
+		virtual void Unk_0E();                                // 0E
+		virtual void Unk_0F();                                // 0F
+		virtual void Unk_10();                                // 10
+		virtual void Unk_11();                                // 11
+		virtual void Unk_12();                                // 12
+		virtual void Unk_13();                                // 13
+		virtual void Unk_14();                                // 14
+		virtual void Unk_15();                                // 15
 	};
 	static_assert(sizeof(hkMeshMaterial) == 0x10);
 

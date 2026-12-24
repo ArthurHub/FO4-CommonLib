@@ -227,7 +227,7 @@ namespace RE
 
 		// add
 		virtual ~GetActorsFilter();  // 00
-		virtual void Unk_01();       // 01
+		virtual void IsValid();      // 01 - PDB: ActorTargetCheck::IsValid(Actor*)
 	};
 	static_assert(sizeof(ProcessLists::GetActorsFilter) == 0x8);
 

@@ -2,6 +2,7 @@
 
 namespace RE
 {
+	class RefAttachTechniqueInput;
 	namespace BSAttachTechniques
 	{
 		/**
@@ -15,9 +16,9 @@ namespace RE
 
 			// add
 			virtual ~BSAttachTechnique();  // 00
-			virtual void Unk_01();         // 01
-			virtual void Unk_02();         // 02
-			virtual void Unk_03();         // 03 - BSAttachTechniques::BSAttachTechnique::Init
+			virtual void Attach();         // 01 - PDB: BGSParticleArrayAttach::Attach(BSAttachTechniques::AttachTechniqueInput&)
+			virtual void Detach();         // 02 - PDB: BGSParticleArrayAttach::Detach(BSAttachTechniques::AttachTechniqueInput&)
+			virtual void Init();           // 03
 		};
 		static_assert(sizeof(BSAttachTechnique) == 0x8);
 	}
@@ -48,8 +49,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSHavokGeometryAttach__ActionPolicy };
 
 		// add
-		virtual ~ActionPolicy();  // 00
-		virtual void Unk_01();    // 01
+		virtual ~ActionPolicy();                                                   // 00
+		virtual bool Process(RefAttachTechniqueInput& a_refAttachTechniqueInput);  // 01
 	};
 	static_assert(sizeof(BGSHavokGeometryAttach::ActionPolicy) == 0x8);
 
@@ -104,7 +105,7 @@ namespace RE
 
 		// add
 		virtual ~ActionPolicy();  // 00
-		virtual void Unk_01();    // 01
+		virtual void Process();   // 01 - PDB: BGSNamedNodeAttach::AttachPolicy::Process(RefAttachTechniqueInput&)
 	};
 	static_assert(sizeof(BGSNamedNodeAttach::ActionPolicy) == 0x8);
 
@@ -159,8 +160,8 @@ namespace RE
 
 		// add
 		virtual ~EmitterPolicy();  // 00
-		virtual void Unk_01();     // 01
-		virtual void Unk_02();     // 02
+		virtual void Process();    // 01 - PDB: BGSParticleArrayAttach::CollectEmitterPolicy::Process(BSPSysArrayEmitter*)
+		virtual void Reset();      // 02 - PDB: BGSParticleArrayAttach::CollectEmitterPolicy::Reset(void)
 	};
 	static_assert(sizeof(BGSParticleArrayAttach::EmitterPolicy) == 0x8);
 
@@ -220,8 +221,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSMultiTechniqueAttach__ActionPolicy };
 
 		// add
-		virtual ~ActionPolicy();  // 00
-		virtual void Unk_01();    // 01
+		virtual ~ActionPolicy();                                                                                               // 00
+		virtual bool Process(BSTArray<NiPointer<NiAVObject>>*& a_object, RefAttachTechniqueInput& a_refAttachTechniqueInput);  // 01
 	};
 	static_assert(sizeof(BGSMultiTechniqueAttach::ActionPolicy) == 0x8);
 

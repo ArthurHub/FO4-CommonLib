@@ -16,7 +16,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSStaticTriShapeDB__IBatchRequestIter };
 
 			// add
-			virtual void Unk_00();  // 00
+			virtual bool Next(BSResource::ID& a_id);  // 00
 		};
 		static_assert(sizeof(IBatchRequestIter) == 0x8);
 	}

@@ -15,11 +15,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkMeshShape };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
+		virtual void Unk_04();         // 04
+		virtual void LockSection();    // 05 - PDB: hkMemoryMeshShape::lockSection(int,uchar,hkMeshSection&)
+		virtual void UnlockSection();  // 06 - PDB: hkMemoryMeshShape::unlockSection(hkMeshSection&)
+		virtual void Unk_07();         // 07
+		virtual void Unk_08();         // 08
 	};
 	static_assert(sizeof(hkMeshShape) == 0x10);
 

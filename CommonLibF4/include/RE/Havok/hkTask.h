@@ -15,9 +15,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkTask };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06 - hkTask::getName
+		virtual void Process();  // 04 - PDB: hknpNarrowPhaseTask::process(void)
+		virtual void Unk_05();   // 05
+		virtual void GetName();  // 06 - PDB: hkTask::getName(hkStringBuf&,hkStringBuf*)
 	};
 	static_assert(sizeof(hkTask) == 0x10);
 

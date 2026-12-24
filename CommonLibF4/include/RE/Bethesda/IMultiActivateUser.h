@@ -15,10 +15,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMultiActivateUser };
 
 		// add
-		virtual ~IMultiActivateUser();  // 00
-		virtual void Unk_01();          // 01
-		virtual void Unk_02();          // 02
-		virtual void Unk_03();          // 03
+		virtual ~IMultiActivateUser();                                         // 00
+		virtual void UpdatePickRef(PickRefUpdateEvent& a_pickRefUpdateEvent);  // 01
+		virtual void PopulateData();                                           // 02 - PDB: ActivateChoiceListener::PopulateData(MultiActivateManager::BUTTON_INDEX,MultiActivateManager::ButtonInfo&)
+		virtual void OnButtonRelease();                                        // 03 - PDB: CompanionListener::OnButtonRelease(MultiActivateManager::BUTTON_INDEX)
 
 		// members
 		std::uint8_t unk0C[0x4];  // 0C

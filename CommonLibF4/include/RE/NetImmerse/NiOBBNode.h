@@ -12,11 +12,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiOBBNode };
 
 		// add
-		virtual ~NiOBBNode();   // 00
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04 - NiOBBNode::FindIntersections
+		virtual ~NiOBBNode();                                                                                                                                                                              // 00
+		virtual void Unk_01();                                                                                                                                                                             // 01
+		virtual bool TestCollision(NiOBBNode* a_obbNode, NiAVObject* a_object1, NiAVObject* a_object2, std::int32_t a_number1, std::int32_t a_number2, std::uint32_t a_number3, std::uint32_t a_number4);  // 02
+		virtual void FindCollisions();                                                                                                                                                                     // 03 - PDB: NiOBBLeaf::FindCollisions(NiOBBNode*,NiAVObject*,NiAVObject*,NiAVObject*,NiAVObject*,int,int,uint,uint,bool&)
+		virtual void FindIntersections();                                                                                                                                                                  // 04 - PDB: NiOBBNode::FindIntersections(NiPoint3&,NiPoint3&,NiPick&,bool&,NiAVObject*,uint)
 
 		// members
 		std::uint8_t unk08[0x98];  // 08

@@ -15,7 +15,7 @@ namespace RE
 
 			// add
 			virtual ~LocationTraverser();  // 00
-			virtual void Unk_01();         // 01
+			virtual void ProcessName();    // 01 - PDB: _BSResource::ReplicateAt_::_9_::ReplicateFoundFunctor::ProcessName
 		};
 		static_assert(sizeof(LocationTraverser) == 0x8);
 	}

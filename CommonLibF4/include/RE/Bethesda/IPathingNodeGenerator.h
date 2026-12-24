@@ -12,10 +12,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IPathingNodeGenerator };
 
 		// add
-		virtual ~IPathingNodeGenerator();  // 00
-		virtual void Unk_01();             // 01 - IPathingNodeGenerator::AddPathingNode
-		virtual void Unk_02();             // 02
-		virtual void Unk_03();             // 03
+		virtual ~IPathingNodeGenerator();        // 00
+		virtual void AddPathingNode();           // 01 - PDB: IPathingNodeGenerator::AddPathingNode(BSFastNavmeshEdgeLocation&,NiPoint3&)
+		virtual void GenerateNodesForArc();      // 02 - PDB: GroundPathPathingNodeGenerator::GenerateNodesForArc(AngleSinCosArc&,BSPathSmootherPOV&,BSFastNavmeshEdgeLocation&,BSFastNavmeshEdgeLocation&)
+		virtual void GenerateNodesForSegment();  // 03 - PDB: GroundPathPathingNodeGenerator::GenerateNodesForSegment(BSFastNavmeshEdgeLocation&,BSFastNavmeshEdgeLocation&)
 
 		// members
 		std::uint8_t unk08[0x8];  // 08

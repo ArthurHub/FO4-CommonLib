@@ -12,10 +12,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpSimulation };
 
 		// add
-		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
+		virtual void Unk_00();   // 00
+		virtual void Collide();  // 01 - PDB: hknpSingleThreadedSimulation::collide(hknpSimulationContext&,hknpSolverData*&)
+		virtual void Solve();    // 02 - PDB: hknpSingleThreadedSimulation::solve(hknpSimulationContext&,hknpSolverData*)
+		virtual void Unk_03();   // 03
 	};
 	static_assert(sizeof(hknpSimulation) == 0x8);
 

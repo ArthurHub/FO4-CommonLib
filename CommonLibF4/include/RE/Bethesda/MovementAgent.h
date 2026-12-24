@@ -17,20 +17,20 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementAgent };
 
 		// add
-		virtual ~MovementAgent();  // 00
-		virtual void Unk_01();     // 01
-		virtual void Unk_02();     // 02
-		virtual void Unk_03();     // 03
-		virtual void Unk_04();     // 04
-		virtual void Unk_05();     // 05
-		virtual void Unk_06();     // 06
-		virtual void Unk_07();     // 07
-		virtual void Unk_08();     // 08
-		virtual void Unk_09();     // 09
-		virtual void Unk_0A();     // 0A
-		virtual void Unk_0B();     // 0B
-		virtual void Unk_0C();     // 0C
-		virtual void Unk_0D();     // 0D
+		virtual ~MovementAgent();                 // 00
+		virtual void GetAgentType();              // 01 - PDB: MovementHandlerAgentAnimationDriven::GetAgentType(void)
+		virtual void Unk_02();                    // 02
+		virtual void Unk_03();                    // 03
+		virtual void RegisterWithController();    // 04 - PDB: MovementHandlerAgentPlayerControls::RegisterWithController(IMovementControllerRegisterInterface&)
+		virtual void Unk_05();                    // 05
+		virtual void Activate();                  // 06 - PDB: MovementHandlerAgentAnimationDriven::Activate(void)
+		virtual void Init();                      // 07 - PDB: MovementHandlerAgentPlayerControls::Init(BSPathingStreamRead&)
+		virtual void Unk_08();                    // 08
+		virtual void Deactivate();                // 09 - PDB: MovementHandlerAgentAnimationDriven::Deactivate(void)
+		virtual void UnregisterWithController();  // 0A - PDB: MovementHandlerAgentPlayerControls::UnregisterWithController(void)
+		virtual void SaveGame();                  // 0B - PDB: MovementHandlerAgentAnimationDriven::SaveGame(BSPathingStreamWrite&)
+		virtual void LoadGame();                  // 0C - PDB: MovementHandlerAgentAnimationDriven::LoadGame(BSPathingStreamRead&)
+		virtual void FinishLoadGame();            // 0D
 
 		// members
 		std::uint8_t unk0C[0xC];  // 0C

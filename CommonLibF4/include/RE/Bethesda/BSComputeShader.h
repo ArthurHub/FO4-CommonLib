@@ -17,7 +17,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSComputeShader };
 
 		// add
-		virtual void Unk_02();  // 02 - BSComputeShader::Run
+		virtual void Run();  // 02 - PDB: BSComputeShader::Run(uint,uint,uint,uint)
 
 		// members
 		std::uint8_t unk18[0x38];  // 18

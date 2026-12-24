@@ -15,10 +15,10 @@ namespace RE
 
 		// add
 		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
+		virtual void Read();    // 01 - PDB: MemoryManagerFile::Read(void*,unsigned___int64)
+		virtual void Write();   // 02 - PDB: MemoryManagerFile::Write(void*,unsigned___int64)
+		virtual void Size();    // 03 - PDB: MemoryManagerFile::Size(void)
+		virtual void Seek();    // 04 - PDB: MemoryManagerFile::Seek(int)
 	};
 	static_assert(sizeof(IMemoryManagerFile) == 0x8);
 

@@ -14,7 +14,7 @@ namespace RE
 
 		// add
 		virtual ~MobIterOperator();  // 00
-		virtual void Unk_01();       // 01
+		virtual void Operate();      // 01 - PDB: _Script::ResetDialogueFlags_::_2_::MobDialogueFlagResetter::Operate
 	};
 	static_assert(sizeof(MobIterOperator) == 0x8);
 

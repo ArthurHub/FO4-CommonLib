@@ -17,24 +17,24 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementArbiter };
 
 		// add
-		virtual ~MovementArbiter();  // 00
-		virtual void Unk_01();       // 01
-		virtual void Unk_02();       // 02
-		virtual void Unk_03();       // 03
-		virtual void Unk_04();       // 04
-		virtual void Unk_05();       // 05
-		virtual void Unk_06();       // 06
-		virtual void Unk_07();       // 07
-		virtual void Unk_08();       // 08
-		virtual void Unk_09();       // 09
-		virtual void Unk_0A();       // 0A
-		virtual void Unk_0B();       // 0B
-		virtual void Unk_0C();       // 0C
-		virtual void Unk_0D();       // 0D
-		virtual void Unk_0E();       // 0E
-		virtual void Unk_0F();       // 0F
-		virtual void Unk_10();       // 10
-		virtual void Unk_11();       // 11
+		virtual ~MovementArbiter();                                              // 00
+		virtual void GetPipelineStage();                                         // 01 - PDB: MovementPostUpdateArbiter::GetPipelineStage(void)
+		virtual void GetArbiterType();                                           // 02 - PDB: MovementHandlerArbiter::GetArbiterType(void)
+		virtual void Unk_03();                                                   // 03
+		virtual void RegisterWithController();                                   // 04 - PDB: MovementTweenerArbiter::RegisterWithController(IMovementControllerRegisterInterface&)
+		virtual void Unk_05();                                                   // 05
+		virtual void Activate();                                                 // 06 - PDB: MovementHandlerArbiter::Activate(void)
+		virtual void Init();                                                     // 07 - PDB: MovementHandlerArbiter::Init(BSPathingStreamRead&)
+		virtual void UpdateSmallDelta();                                         // 08 - PDB: MovementPostUpdateArbiter::UpdateSmallDelta(MovementUpdateDataSmallDelta&)
+		virtual void UpdateLargeDelta();                                         // 09 - PDB: MovementPostUpdateArbiter::UpdateLargeDelta(MovementUpdateDataLargeDelta&)
+		virtual void Unk_0A();                                                   // 0A
+		virtual void Unk_0B();                                                   // 0B
+		virtual void UnregisterWithController();                                 // 0C - PDB: MovementTweenerArbiter::UnregisterWithController(void)
+		virtual void SaveGame();                                                 // 0D - PDB: MovementTweenerArbiter::SaveGame(BSPathingStreamWrite&)
+		virtual void LoadGame();                                                 // 0E - PDB: MovementTweenerArbiter::LoadGame(BSPathingStreamRead&)
+		virtual bool AddAgent(BSTSmartPointer<MovementAgent>& a_movementAgent);  // 0F
+		virtual void RemoveAgent();                                              // 10 - PDB: MovementHandlerArbiter::RemoveAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount>&)
+		virtual void RemoveAllAgents();                                          // 11 - PDB: MovementPathManagerArbiter::RemoveAllAgents(void)
 
 		// members
 		std::uint8_t unk0C[0xC];  // 0C

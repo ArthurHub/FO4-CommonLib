@@ -15,8 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpTyremarksInfo };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05 - hknpTyremarksInfo::getWheelTyremarksStrips
+		virtual void Unk_04();                   // 04
+		virtual void GetWheelTyremarksStrips();  // 05 - PDB: hknpTyremarksInfo::getWheelTyremarksStrips(hknpVehicleInstance*,int,hkVector4f*)
 
 		// members
 		std::uint8_t unk10[0x18];  // 10

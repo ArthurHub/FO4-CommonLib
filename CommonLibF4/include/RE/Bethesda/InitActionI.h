@@ -12,13 +12,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::InitActionI };
 
 		// add
-		virtual ~InitActionI();  // 00
-		virtual void Unk_01();   // 01
-		virtual void Unk_02();   // 02
-		virtual void Unk_03();   // 03 - InitActionI::SaveGame
-		virtual void Unk_04();   // 04
-		virtual void Unk_05();   // 05
-		virtual void Unk_06();   // 06
+		virtual ~InitActionI();                              // 00
+		virtual void OnInit();                               // 01 - PDB: BGSConveyorBelt::ConveyorBelt::OnInit(TESObjectREFR&)
+		virtual void OnDetach();                             // 02 - PDB: BGSConveyorBelt::ConveyorBelt::OnDetach(TESObjectREFR&)
+		virtual void SaveGame(BGSSaveFormBuffer* a_buffer);  // 03
+		virtual void LoadGame();                             // 04 - PDB: BGSMotorAction::FanMotor::LoadGame(BGSLoadFormBuffer*,ExtraInitActions&)
+		virtual void Unk_05();                               // 05
+		virtual void Unk_06();                               // 06
 
 		// members
 		std::uint8_t unk08[0x8];  // 08

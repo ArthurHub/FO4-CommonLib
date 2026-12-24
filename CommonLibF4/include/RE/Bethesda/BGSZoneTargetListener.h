@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~BGSZoneTargetListener();  // 00
-		virtual void Unk_01();             // 01
+		virtual void CreateZoneEntry();    // 01 - PDB: TESTrapListener::CreateZoneEntry(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,hknpBodyId)
 		virtual void Unk_02();             // 02
 
 		// members

@@ -17,7 +17,7 @@ namespace RE
 		class AddDataObjectListener;
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void Save();  // 04 - PDB: hkBinaryTagfileWriter::save(hkDataObject&,hkStreamWriter*,hkTagfileWriter::AddDataObjectListener*,hkTagfileWriter::Options&)
 	};
 	static_assert(sizeof(hkTagfileWriter) == 0x10);
 

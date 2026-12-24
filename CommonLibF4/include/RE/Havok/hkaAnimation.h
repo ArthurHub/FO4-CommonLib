@@ -36,13 +36,13 @@ namespace RE
 
 		// add
 		virtual void SampleTracks(float a_time, hkQsTransformf* a_transformTracksOut, float* a_floatTracksOut) const = 0;  // 04
-		virtual void Unk_05();                                                                                             // 05 - samplePartialTracks
-		virtual void Unk_06();                                                                                             // 06 - sampleIndividualTransformTracks
-		virtual void Unk_07();                                                                                             // 07 - sampleIndividualFloatTracks
+		virtual void SamplePartialTracks();                                                                                // 05 - PDB: hkaReferencePoseAnimation::samplePartialTracks(float,uint,hkQsTransformf*,uint,float*)
+		virtual void SampleIndividualTransformTracks();                                                                    // 06 - PDB: hkaInterleavedUncompressedAnimation::sampleIndividualTransformTracks(float,short*,uint,hkQsTransformf*)
+		virtual void SampleIndividualFloatTracks();                                                                        // 07 - PDB: hkaReferencePoseAnimation::sampleIndividualFloatTracks(float,short*,uint,float*)
 		virtual void Unk_08();                                                                                             // 08
 		virtual void Unk_09();                                                                                             // 09
 		virtual void Unk_0A();                                                                                             // 0A
-		virtual void Unk_0B();                                                                                             // 0B - getDataChunks
+		virtual void GetDataChunks();                                                                                      // 0B - PDB: hkaPredictiveCompressedAnimation::getDataChunks(uint,float,hkaAnimation::DataChunk*,int)
 		virtual void Unk_0C();                                                                                             // 0C
 		virtual void Unk_0D();                                                                                             // 0D
 		virtual void Unk_0E();                                                                                             // 0E
@@ -51,7 +51,7 @@ namespace RE
 		virtual void Unk_11();                                                                                             // 11
 		virtual void Unk_12();                                                                                             // 12
 		virtual void Unk_13();                                                                                             // 13
-		virtual void Unk_14();                                                                                             // 14 - setSkeleton
+		virtual void SetSkeleton();                                                                                        // 14 - PDB: hkaReferencePoseAnimation::setSkeleton(hkaSkeleton*)
 
 		// members
 		AnimationType                             type;                     // 10

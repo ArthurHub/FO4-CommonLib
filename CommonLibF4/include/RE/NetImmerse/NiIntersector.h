@@ -12,11 +12,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiIntersector };
 
 		// add
-		virtual ~NiIntersector();  // 00
-		virtual void Unk_01();     // 01 - NiIntersector::Test
-		virtual void Unk_02();     // 02 - NiIntersector::Find
-		virtual void Unk_03();     // 03
-		virtual void Unk_04();     // 04
+		virtual ~NiIntersector();                                                             // 00
+		virtual void  Test();                                                                 // 01 - PDB: NiIntersector::Test(NiPoint3&,NiPoint3&)
+		virtual void  Find();                                                                 // 02 - PDB: NiIntersector::Find(NiPoint3&,NiPoint3&)
+		virtual float Pseudodistance(NiPoint3& a_point1, NiPoint3& a_point2, float a_value);  // 03
+		virtual void  ComputeContactInformation();                                            // 04 - PDB: NiBoxSphereIntersector::ComputeContactInformation(NiPoint3&,NiPoint3&)
 
 		// members
 		std::uint8_t unk08[0x38];  // 08

@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbDockingTarget };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void GetDockedTransform();  // 04 - PDB: hkbLineDockingTarget::getDockedTransform(hkQsTransformf&,float,float,hkQsTransformf&)
 	};
 	static_assert(sizeof(hkbDockingTarget) == 0x10);
 

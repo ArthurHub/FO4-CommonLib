@@ -17,9 +17,9 @@ namespace RE
 		virtual ~IStaticAvoidNodeManager();  // 00
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
+		virtual void Unk_01();                                                                                      // 01
+		virtual bool RemoveAvoidNode(BSPathingLocation& a_pathingLocation, float a_value, std::uint32_t a_number);  // 02
+		virtual void GetAvoidNodesForNavmesh();                                                                     // 03 - PDB: StaticAvoidNodeManager::GetAvoidNodesForNavmesh(BSNavmeshInfo&,BSScrapArray<StaticAvoidNode>&)
 	};
 	static_assert(sizeof(IStaticAvoidNodeManager) == 0x8);
 }

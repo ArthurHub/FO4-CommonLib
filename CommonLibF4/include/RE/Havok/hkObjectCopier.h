@@ -15,9 +15,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkObjectCopier };
 
 		// add
-		virtual void Unk_04();  // 04 - hkObjectCopier::copyObject
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void CopyObject();  // 04 - PDB: hkObjectCopier::copyObject(void*,hkClass&,hkStreamWriter*,hkClass&,hkRelocationInfo&)
+		virtual void Unk_05();      // 05
+		virtual void Unk_06();      // 06
 
 		// members
 		std::uint8_t unk10[0x10];  // 10

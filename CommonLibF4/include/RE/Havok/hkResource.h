@@ -15,11 +15,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkResource };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
+		virtual void Unk_04();              // 04
+		virtual void CallDestructors();     // 05 - PDB: LOCALNAMESPACE::hkNativeResource::callDestructors(void)
+		virtual void GetImportsExports();   // 06 - PDB: hkPackfileData::getImportsExports(hkArray<hkResource::Import,hkContainerHeapAllocator>&,hkArray<hkResource::Export,hkContainerHeapAllocator>&)
+		virtual void GetContentsPointer();  // 07 - PDB: LOCALNAMESPACE::hkNativeResource::getContentsPointer(char*,hkTypeInfoRegistry*)
+		virtual void Unk_08();              // 08
 	};
 	static_assert(sizeof(hkResource) == 0x10);
 
@@ -34,7 +34,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkObjectResource };
 
 		// add
-		virtual void Unk_09();  // 09 - hkObjectResource::stealContentsPointer
+		virtual void StealContentsPointer();  // 09 - PDB: hkObjectResource::stealContentsPointer(char*,hkTypeInfoRegistry*)
 
 		// members
 		std::uint8_t unk10[0x20];  // 10

@@ -13,9 +13,9 @@ namespace RE
 
 		// add
 		virtual ~IAIWorldLocationHandle();  // 00
-		virtual void Unk_01();              // 01
+		virtual void AllocateLocation();    // 01 - PDB: BGSPackageDataObjectList::AllocateLocation(AIWorldLocationContext&)
 		virtual void Unk_02();              // 02
-		virtual void Unk_03();              // 03
+		virtual void IsRefAtLocation();     // 03 - PDB: BGSPackageDataLocation::IsRefAtLocation(AIWorldLocationContext&,TESObjectREFR*)
 	};
 	static_assert(sizeof(IAIWorldLocationHandle) == 0x8);
 

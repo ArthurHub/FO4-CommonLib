@@ -3059,10 +3059,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSISoundOutputModel__BSIAttenuationCharacteristics };
 
 		// add
-		virtual ~BSIAttenuationCharacteristics();  // 00
-		virtual void Unk_01();                     // 01
-		virtual void Unk_02();                     // 02
-		virtual void Unk_03();                     // 03
+		virtual ~BSIAttenuationCharacteristics();            // 00
+		virtual void  Unk_01();                              // 01
+		virtual void  GetAttenCurve();                       // 02 - PDB: BGSSoundOutput::DynamicAttenuationCharacteristics::GetAttenCurve(BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint,BSTObjectArenaScrapAlloc,32>&)
+		virtual float GetVolumeFromDistance(float a_value);  // 03
 	};
 	static_assert(sizeof(BSISoundOutputModel::BSIAttenuationCharacteristics) == 0x8);
 
@@ -3091,8 +3091,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSMusicTrack };
 
 		// add
-		virtual void Unk_0B();  // 0B - BGSMusicTrack::InitItem
-		virtual void Unk_0C();  // 0C
+		virtual void InitItem();  // 0B - PDB: BGSMusicTrack::InitItem(TESForm*)
+		virtual void Load();      // 0C - PDB: BGSMusicPaletteTrack::Load(TESFile*)
 
 		// members
 		std::uint8_t unk10[0x8];  // 10

@@ -68,9 +68,9 @@ namespace RE
 		class IConvexShape;
 
 		// add
-		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
+		virtual void Unk_00();                                                                                                                                     // 00
+		virtual void Distance();                                                                                                                                   // 01 - PDB: IConvexOverlapImpl::distance(hkgpMesh::IConvexOverlap::IConvexShape*,hkgpMesh::IConvexOverlap::IConvexShape*,bool)
+		virtual bool CheckOverlap(hkgpMesh::IConvexOverlap::IConvexShape* a_convexShape1, hkgpMesh::IConvexOverlap::IConvexShape* a_convexShape2, float a_value);  // 02
 	};
 	static_assert(sizeof(hkgpMesh::IConvexOverlap) == 0x8);
 
@@ -115,10 +115,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkgpMesh__IConvexOverlap__IConvexShape };
 
 		// add
-		virtual ~IConvexShape();  // 00
-		virtual void Unk_01();    // 01
-		virtual void Unk_02();    // 02
-		virtual void Unk_03();    // 03
+		virtual ~IConvexShape();        // 00
+		virtual void Unk_01();          // 01
+		virtual void Unk_02();          // 02
+		virtual void GetBoundingBox();  // 03 - PDB: hkgpMesh::TriangleShape::getBoundingBox(void)
 	};
 	static_assert(sizeof(hkgpMesh::IConvexOverlap::IConvexShape) == 0x8);
 
@@ -148,7 +148,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkgpIndexedMesh__ITriangleRemoval };
 
 		// add
-		virtual void Unk_02();  // 02
+		virtual void RemoveTriangle();  // 02 - PDB: hkgpCgoInternal::ICollapse::removeTriangle(hkgpIndexedMeshDefinitions::Triangle*)
 	};
 	static_assert(sizeof(hkgpIndexedMesh::ITriangleRemoval) == 0x8);
 
@@ -163,8 +163,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkgpIndexedMesh__IEdgeCollapse };
 
 		// add
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
+		virtual bool ValidTriangleSet(hkArrayBase<hkgpIndexedMeshDefinitions::Triangle*>& a_arrayBase, hkgpIndexedMeshDefinitions::Vertex* a_vertex1, hkgpIndexedMeshDefinitions::Vertex* a_vertex2);  // 03
+		virtual void Bind();                                                                                                                                                                           // 04 - PDB: hkgpCgoInternal::ICollapse::bind(hkgpIndexedMeshDefinitions::Edge,hkgpIndexedMeshDefinitions::Edge)
 	};
 	static_assert(sizeof(hkgpIndexedMesh::IEdgeCollapse) == 0x8);
 

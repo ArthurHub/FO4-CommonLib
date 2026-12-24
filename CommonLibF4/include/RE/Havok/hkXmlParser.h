@@ -20,9 +20,9 @@ namespace RE
 		struct StartElement;
 
 		// add
-		virtual void Unk_04();  // 04 - hkXmlParser::nextNode
-		virtual void Unk_05();  // 05 - hkXmlParser::putBack
-		virtual void Unk_06();  // 06
+		virtual void NextNode();  // 04 - PDB: hkXmlParser::nextNode(hkXmlParser::Node**,hkStreamReader*)
+		virtual void PutBack();   // 05 - PDB: hkXmlParser::putBack(hkXmlParser::Node*)
+		virtual void Unk_06();    // 06
 
 		// members
 		std::uint8_t unk10[0x18];  // 10

@@ -13,8 +13,8 @@ namespace RE
 
 		// add
 		virtual ~BSPathingLOSGrid();  // 00
-		virtual void Unk_01();        // 01 - BSPathingLOSGrid::Read
-		virtual void Unk_02();        // 02 - BSPathingLOSGrid::Write
+		virtual void Read();          // 01 - PDB: BSPathingLOSGrid::Read(BSPathingStreamRead&)
+		virtual void Write();         // 02 - PDB: BSPathingLOSGrid::Write(BSPathingStreamWrite&)
 
 		// members
 		std::uint8_t unk08[0x20];  // 08

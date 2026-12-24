@@ -17,14 +17,14 @@ namespace RE
 		class AddObjectListener;
 
 		// add
-		virtual void Unk_04();  // 04 - hkPackfileWriter::setContentsWithRegistry
-		virtual void Unk_05();  // 05 - hkPackfileWriter::setContents
-		virtual void Unk_06();  // 06 - hkPackfileWriter::addImport
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09 - hkPackfileWriter::addSection
-		virtual void Unk_0A();  // 0A - hkPackfileWriter::setSectionForPointer
-		virtual void Unk_0B();  // 0B - hkPackfileWriter::setSectionForClass
+		virtual void SetContentsWithRegistry();  // 04 - PDB: hkPackfileWriter::setContentsWithRegistry(void*,hkClass&,hkVtableClassRegistry*,hkPackfileWriter::AddObjectListener*)
+		virtual void SetContents();              // 05 - PDB: hkPackfileWriter::setContents(void*,hkClass&,hkPackfileWriter::AddObjectListener*)
+		virtual void AddImport();                // 06 - PDB: hkPackfileWriter::addImport(void*,char*)
+		virtual void Unk_07();                   // 07
+		virtual void Save();                     // 08 - PDB: hkBinaryPackfileWriter::save(hkStreamWriter*,hkPackfileWriter::Options&)
+		virtual void AddSection();               // 09 - PDB: hkPackfileWriter::addSection
+		virtual void SetSectionForPointer();     // 0A - PDB: hkPackfileWriter::setSectionForPointer(void*,char*)
+		virtual void SetSectionForClass();       // 0B - PDB: hkPackfileWriter::setSectionForClass(hkClass&,char*)
 
 		// members
 		std::uint8_t unk10[0x128];  // 10

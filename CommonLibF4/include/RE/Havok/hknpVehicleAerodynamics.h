@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleAerodynamics };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void CalcAerodynamics();  // 04 - PDB: hknpVehicleDefaultAerodynamics::calcAerodynamics(float,hknpVehicleInstance*,hknpVehicleAerodynamics::AerodynamicsDragOutput&)
 	};
 	static_assert(sizeof(hknpVehicleAerodynamics) == 0x10);
 

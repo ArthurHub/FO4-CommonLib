@@ -15,8 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpConstraintSolver };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual void AllocateTemps();  // 04 - PDB: hknpMxContactSolver::allocateTemps(hknpCsJacRange*,hknpCsUint8Writer**)
+		virtual void Unk_05();         // 05
 	};
 	static_assert(sizeof(hknpConstraintSolver) == 0x10);
 
@@ -31,19 +31,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpContactConstraintSolver };
 
 		// add
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
-		virtual void Unk_0F();  // 0F
-		virtual void Unk_10();  // 10
-		virtual void Unk_11();  // 11
-		virtual void Unk_12();  // 12
+		virtual void Unk_06();                  // 06
+		virtual void CreateInjectors();         // 07 - PDB: hknpMxContactSolver::createInjectors(int,hknpCsContactJacInjector**)
+		virtual void DestroyInjectors();        // 08 - PDB: hknpMxContactSolver::destroyInjectors(hknpCsContactJacInjector**,int)
+		virtual void Unk_09();                  // 09
+		virtual void Unk_0A();                  // 0A
+		virtual void InitInjector();            // 0B - PDB: hknpMxContactSolver::initInjector(hknpCsContactJacInjector*,hknpMotion*,hknpBody*,hknpMotion*,hknpBody*)
+		virtual void Unk_0C();                  // 0C
+		virtual void InjectJacobian();          // 0D - PDB: hknpMxContactSolver::injectJacobian(hknpCsContactJacInjector*,uint,hknpSimulationThreadContext*,hknpSolverInfo&,hknpManifoldCollisionCache*,hknpManifold*,hknpCdBodyBase&,hknpCdBodyBase&)
+		virtual void Unk_0E();                  // 0E
+		virtual void Unk_0F();                  // 0F
+		virtual void Unk_10();                  // 10
+		virtual void MoveCrossGridRanges();     // 11 - PDB: hknpMxContactSolver::moveCrossGridRanges(hknpSimulationThreadContext*,hkArrayBase<hknpCsContactJacRange*>&,hknpCsContactJacWriter*,hknpCsContactJacGrid*,hknpCsContactJacWriter*,hknpCsContactJacGrid*)
+		virtual void CopyCrossGridJacobians();  // 12 - PDB: hknpMxContactSolver::copyCrossGridJacobians(hknpSimulationThreadContext*,hkArrayBase<hkBlockStreamBase::Range*>&,hknpCsContactJacWriter*,hknpCsContactJacGrid*,hknpCsContactJacWriter*,hknpCsContactJacGrid*)
 	};
 	static_assert(sizeof(hknpContactConstraintSolver) == 0x10);
 

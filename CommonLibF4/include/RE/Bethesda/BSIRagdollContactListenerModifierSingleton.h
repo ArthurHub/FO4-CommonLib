@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~BSIRagdollContactListenerModifierSingleton();  // 00
-		virtual void Unk_01();                                  // 01
+		virtual void ModifyListenerAttachmentImpl();            // 01 - PDB: BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl(hkbContext&,BSRagdollContactListenerModifier&,bool)
 		virtual void Unk_02();                                  // 02
 	};
 	static_assert(sizeof(BSIRagdollContactListenerModifierSingleton) == 0x8);

@@ -15,12 +15,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpFirstPersonGun };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
+		virtual void Unk_04();                   // 04
+		virtual void Unk_05();                   // 05
+		virtual void StepGun();                  // 06 - PDB: hknpProjectileGun::stepGun(float,hknpWorld*,hknpBodyId,hkTransformf&,bool,bool)
+		virtual void Unk_07();                   // 07
+		virtual void Unk_08();                   // 08
+		virtual void Reset(hknpWorld* a_world);  // 09
 
 		// members
 		std::uint8_t unk10[0x30];  // 10
@@ -38,9 +38,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpProjectileGun };
 
 		// add
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B - hknpProjectileGun::onUpdate
-		virtual void Unk_0C();  // 0C - hknpProjectileGun::destroyAgedProjectiles
+		virtual void Unk_0A();                                                                                                                 // 0A
+		virtual void OnUpdate(float a_value, hknpWorld* a_world, hknpBodyId a_bodyId, hkTransformf& a_transform, bool a_flag1, bool a_flag2);  // 0B
+		virtual void DestroyAgedProjectiles();                                                                                                 // 0C - PDB: hknpProjectileGun::destroyAgedProjectiles(float)
 
 		// members
 		std::uint8_t unk40[0x28];  // 40

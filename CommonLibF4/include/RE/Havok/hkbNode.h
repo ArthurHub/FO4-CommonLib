@@ -47,8 +47,8 @@ namespace RE
 		~hkbBindable() override;  // 00
 
 		// add
-		virtual void Unk_04();                                                                                           // 04 - collectBindables
-		virtual void Unk_05();                                                                                           // 05 - copyVariablesToMembers
+		virtual void CollectBindables();                                                                                 // 04 - PDB: hkbStateMachine::collectBindables(hkbBindableCollector&)
+		virtual void CopyVariablesToMembers();                                                                           // 05 - PDB: hkbTransitionEffect::copyVariablesToMembers(hkbSyncVariableSetup&,hkbBehaviorGraph&,bool)
 		virtual void CopyVariableToEnable(hkbSyncVariableSetup& a_syncVariableSetup, hkbBehaviorGraph& a_rootBehavior);  // 06
 
 		// members
@@ -78,18 +78,18 @@ namespace RE
 		virtual void                Update(const hkbContext& a_context, float a_timestep);                       // 08
 		virtual void                HandleEvent(const hkbContext& a_context, const hkbEvent a_event);            // 09
 		virtual void                Deactivate(const hkbContext& a_context);                                     // 0A
-		virtual void                Unk_0B();                                                                    // 0B - getMaxNumChildren
+		virtual void                GetMaxNumChildren();                                                         // 0B - PDB: hkbStateDependentModifier::getMaxNumChildren(int)
 		virtual void                GetChildren(std::int32_t a_flags, void* a_childrenInfo);                     // 0C - a_childrenInfo is an hkbNode::ChildrenInfo
 		virtual bool                IsValid(const hkbCharacter* a_character, hkStringPtr& a_errorString) const;  // 0D
-		virtual void                Unk_0E();                                                                    // 0E - precompute
+		virtual void                Precompute();                                                                // 0E - PDB: hkbParametricMotionGenerator::precompute(hkbContext&)
 		virtual hkbNode*            CloneNode(hkbBehaviorGraph& a_rootBehavior) const;                           // 0F
 		virtual hkReferencedObject* CreateInternalState();                                                       // 10
 		virtual void                GetInternalState(hkReferencedObject& a_internalState) const;                 // 11
-		virtual void                Unk_12();                                                                    // 12 - getInternalStateUser
+		virtual void                GetInternalStateUser();                                                      // 12 - PDB: hkbStateMachine::getInternalStateUser(hkbBehaviorGraph&,hkReferencedObject&)
 		virtual void                SetInternalState(const hkReferencedObject& a_internalState);                 // 13
-		virtual void                Unk_14();                                                                    // 14 - setInternalStateUser
-		virtual void                Unk_15();                                                                    // 15 - getActiveEvents
-		virtual void                Unk_16();                                                                    // 16 - getActiveVariablesSpecial
+		virtual void                SetInternalStateUser();                                                      // 14 - PDB: hkbEvaluateExpressionModifier::setInternalStateUser(hkbContext&,hkReferencedObject&,hkPointerMap<short,hkbNodeInternalStateInfo*,hkContainerHeapAllocator>&)
+		virtual void                GetActiveEvents();                                                           // 15 - PDB: hkbStateMachine::getActiveEvents(hkPointerMap<int,bool,hkContainerHeapAllocator>&)
+		virtual void                GetActiveVariablesSpecial();                                                 // 16 - PDB: hkbEvaluateExpressionModifier::getActiveVariablesSpecial(hkPointerMap<int,bool,hkContainerHeapAllocator>&)
 
 		// members
 		std::uintptr_t userData;    // 30
@@ -154,10 +154,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbProceduralBlenderGenerator };
 
 		// add
-		virtual void Unk_1E();  // 1E
-		virtual void Unk_1F();  // 1F
-		virtual void Unk_20();  // 20
-		virtual void Unk_21();  // 21 - hkbProceduralBlenderGenerator::cleanup
+		virtual void Unk_1E();   // 1E
+		virtual void Unk_1F();   // 1F
+		virtual void Unk_20();   // 20
+		virtual void Cleanup();  // 21 - PDB: hkbProceduralBlenderGenerator::cleanup
 
 		// members
 		std::uint8_t unk88[0x8];  // 88

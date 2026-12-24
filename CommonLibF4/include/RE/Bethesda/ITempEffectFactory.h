@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~ITempEffectFactory();  // 00
-		virtual void Unk_01();          // 01
+		virtual void Create();          // 01 - PDB: ConcreteTempEffectFactory<BSTempEffect,7>::Create(void)
 	};
 	static_assert(sizeof(ITempEffectFactory) == 0x8);
 }

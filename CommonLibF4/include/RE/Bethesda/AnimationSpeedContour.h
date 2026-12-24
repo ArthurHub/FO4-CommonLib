@@ -15,12 +15,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::AnimationSpeedContour };
 
 		// add
-		virtual ~AnimationSpeedContour();  // 00
-		virtual void Unk_01();             // 01
-		virtual void Unk_02();             // 02
-		virtual void Unk_03();             // 03
-		virtual void Unk_04();             // 04
-		virtual void Unk_05();             // 05
+		virtual ~AnimationSpeedContour();                 // 00
+		virtual void Unk_01();                            // 01
+		virtual void GetOptimalSpeedsForDirectionImpl();  // 02 - PDB: IndividualClipAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl(float,BSScrapArray<AnimationSpeedInformationTypes::RequestedSpeed>&)
+		virtual void Unk_03();                            // 03
+		virtual void Unk_04();                            // 04
+		virtual void LoadBinaryImpl();                    // 05 - PDB: IndividualClipAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream&,uint)
 
 		// members
 		std::uint8_t unk0C[0x4C];  // 0C

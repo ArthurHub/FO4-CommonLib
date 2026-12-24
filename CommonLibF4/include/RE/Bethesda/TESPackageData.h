@@ -12,12 +12,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESPackageData };
 
 		// add
-		virtual ~TESPackageData();  // 00
-		virtual void Unk_01();      // 01
-		virtual void Unk_02();      // 02
-		virtual void Unk_03();      // 03
-		virtual void Unk_04();      // 04
-		virtual void Unk_05();      // 05
+		virtual ~TESPackageData();                            // 00
+		virtual void Copy();                                  // 01 - PDB: TESAmbushPackageData::Copy(TESPackageData*,TESForm*)
+		virtual bool Compare(TESPackageData* a_packageData);  // 02
+		virtual void InitItem();                              // 03 - PDB: TESCustomPackageData::InitItem(TESForm*)
+		virtual void SaveGame();                              // 04 - PDB: TESAmbushPackageData::SaveGame(BGSSaveFormBuffer*)
+		virtual void LoadGame();                              // 05 - PDB: TESAmbushPackageData::LoadGame(BGSLoadFormBuffer*)
 	};
 	static_assert(sizeof(TESPackageData) == 0x8);
 

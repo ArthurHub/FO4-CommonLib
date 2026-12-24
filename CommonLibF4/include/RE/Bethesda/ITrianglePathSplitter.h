@@ -12,9 +12,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ITrianglePathSplitter };
 
 		// add
-		virtual ~ITrianglePathSplitter();  // 00
-		virtual void Unk_01();             // 01
-		virtual void Unk_02();             // 02
+		virtual ~ITrianglePathSplitter();                          // 00
+		virtual void ShouldSplit();                                // 01 - PDB: TrianglePathWaterAndLedgeSplitter::ShouldSplit(BSFastNavmeshTriLocation&,BSFastNavmeshEdgeHandle&,BSFastNavmeshTriLocation&,TrianglePathSplitData&)
+		virtual void GetRayValidatorAndNodeGeneratorForSegment();  // 02 - PDB: TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegment(TrianglePathSegment&,BSScrapArray<BSPathingNode>&,ISmoothingRayValidator*&,IPathingNodeGenerator*&)
 	};
 	static_assert(sizeof(ITrianglePathSplitter) == 0x8);
 

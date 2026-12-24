@@ -15,9 +15,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclShape };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void CreateTransformedShapeVirtual();  // 04 - PDB: hclPlaneShape::createTransformedShapeVirtual(hkTransformf&,hclShape::hclShapeBufferStorage&)
+		virtual void GetClosestPointVirtual();         // 05 - PDB: hclCapsuleShape::getClosestPointVirtual(hkVector4f&,hkSimdFloat32&,ushort,hkVector4f&,hkVector4f&,hkSimdFloat32&)
+		virtual void GetClosestPoint4Virtual();        // 06 - PDB: hclConvexGeometryShape::getClosestPoint4Virtual(hkVector4f*,hkVector4f&,ushort*,hkVector4f*,hkVector4f*,hkVector4f&)
 
 		// members
 		std::uint8_t unk10[0x8];  // 10

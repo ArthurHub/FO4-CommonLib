@@ -12,16 +12,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESRegionDataManager };
 
 		// add
-		virtual ~TESRegionDataManager();  // 00
-		virtual void Unk_01();            // 01
-		virtual void Unk_02();            // 02 - TESRegionDataManager::ConstructRegionData
-		virtual void Unk_03();            // 03 - TESRegionDataManager::IsRegionDataObjects
-		virtual void Unk_04();            // 04 - TESRegionDataManager::IsRegionDataWeather
-		virtual void Unk_05();            // 05 - TESRegionDataManager::IsRegionDataMap
-		virtual void Unk_06();            // 06 - TESRegionDataManager::IsRegionDataLandscape
-		virtual void Unk_07();            // 07 - TESRegionDataManager::IsRegionDataGrass
-		virtual void Unk_08();            // 08 - TESRegionDataManager::IsRegionDataSound
-		virtual void Unk_09();            // 09 - TESRegionDataManager::LoadRegionData
+		virtual ~TESRegionDataManager();                                            // 00
+		virtual void           Unk_01();                                            // 01
+		virtual void           ConstructRegionData();                               // 02 - PDB: TESRegionDataManager::ConstructRegionData(REGION_DATA_ID)
+		virtual TESRegionData* IsRegionDataObjects(TESRegionData* a_regionData);    // 03
+		virtual TESRegionData* IsRegionDataWeather(TESRegionData* a_regionData);    // 04
+		virtual TESRegionData* IsRegionDataMap(TESRegionData* a_regionData);        // 05
+		virtual TESRegionData* IsRegionDataLandscape(TESRegionData* a_regionData);  // 06
+		virtual TESRegionData* IsRegionDataGrass(TESRegionData* a_regionData);      // 07
+		virtual TESRegionData* IsRegionDataSound(TESRegionData* a_regionData);      // 08
+		virtual void           LoadRegionData();                                    // 09 - PDB: TESRegionDataManager::LoadRegionData(TESFile*,TESRegion*)
 
 		// members
 		std::uint8_t unk08[0x8];  // 08

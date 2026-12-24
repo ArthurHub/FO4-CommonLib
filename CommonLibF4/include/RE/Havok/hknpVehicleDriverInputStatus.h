@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDriverInputStatus };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void Clone();  // 04 - PDB: hknpVehicleDriverInputAnalogStatus::clone(void)
 	};
 	static_assert(sizeof(hknpVehicleDriverInputStatus) == 0x10);
 

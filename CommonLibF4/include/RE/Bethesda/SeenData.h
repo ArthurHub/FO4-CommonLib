@@ -12,9 +12,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::SeenData };
 
 		// add
-		virtual ~SeenData();    // 00
-		virtual void Unk_01();  // 01 - SeenData::SaveGame
-		virtual void Unk_02();  // 02
+		virtual ~SeenData();                                 // 00
+		virtual void SaveGame(BGSSaveFormBuffer* a_buffer);  // 01
+		virtual void LoadGame();                             // 02 - PDB: IntSeenData::LoadGame(BGSLoadFormBuffer*)
 
 		// members
 		std::uint8_t unk08[0x20];  // 08

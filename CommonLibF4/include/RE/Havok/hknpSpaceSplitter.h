@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpSpaceSplitter };
 
 		// add
-		virtual void Unk_02();  // 02
+		virtual void OnShiftWorld();  // 02 - PDB: hknpGridSpaceSplitter::onShiftWorld(hkVector4f&)
 
 		// members
 		std::uint8_t unk08[0x20];  // 08

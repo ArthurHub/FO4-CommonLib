@@ -12,24 +12,24 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IProcedureTreeItem };
 
 		// add
-		virtual ~IProcedureTreeItem();  // 00
-		virtual void Unk_01();          // 01
-		virtual void Unk_02();          // 02
-		virtual void Unk_03();          // 03
-		virtual void Unk_04();          // 04
-		virtual void Unk_05();          // 05
-		virtual void Unk_06();          // 06
-		virtual void Unk_07();          // 07
-		virtual void Unk_08();          // 08
-		virtual void Unk_09();          // 09
-		virtual void Unk_0A();          // 0A
-		virtual void Unk_0B();          // 0B
-		virtual void Unk_0C();          // 0C
-		virtual void Unk_0D();          // 0D
-		virtual void Unk_0E();          // 0E
-		virtual void Unk_0F();          // 0F
-		virtual void Unk_10();          // 10
-		virtual void Unk_11();          // 11
+		virtual ~IProcedureTreeItem();                                                      // 00
+		virtual void Copy();                                                                // 01 - PDB: BGSProcedureTreeProcedure::Copy(IProcedureTreeItem*,TESForm*)
+		virtual void InitItem();                                                            // 02 - PDB: BGSProcedureTreeBranch::InitItem(TESForm*)
+		virtual void Load();                                                                // 03 - PDB: BGSProcedureTreeConditionalItem::Load(TESFile*)
+		virtual void Process();                                                             // 04 - PDB: BGSProcedureTreeSequence::Process(BGSProcessContext&)
+		virtual void SetParameterListToPointerMode();                                       // 05 - PDB: BGSProcedureTreeBranch::SetParameterListToPointerMode(BGSPackageDataList&,bool)
+		virtual void Unk_06();                                                              // 06
+		virtual void CreateExecState();                                                     // 07 - PDB: BGSProcedureTreeConditionalItem::CreateExecState(void)
+		virtual bool GetSuccessCompletesPackage();                                          // 08
+		virtual bool GetCombatProcedure();                                                  // 09
+		virtual void Unk_0A();                                                              // 0A
+		virtual void GetCanSucceed();                                                       // 0B - PDB: BGSProcedureTreeBranch::GetCanSucceed(void)
+		virtual bool GetAllowPreferredSpeed();                                              // 0C
+		virtual void ReceiveVisitor();                                                      // 0D - PDB: BGSProcedureTreeBranch::ReceiveVisitor(IProcedureTreeVisitor&)
+		virtual void Unk_0E();                                                              // 0E
+		virtual void SetFlagOverrides();                                                    // 0F - PDB: BGSProcedureTreeSimultaneous::SetFlagOverrides(BGSPackageFlagOverrides*)
+		virtual void Unk_10();                                                              // 10
+		virtual bool ValidateExecState(IProcedureTreeExecState& a_procedureTreeExecState);  // 11
 	};
 	static_assert(sizeof(IProcedureTreeItem) == 0x8);
 
@@ -59,7 +59,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeBranch };
 
 		// add
-		virtual void Unk_12();  // 12 - BGSProcedureTreeBranch::AddChild
+		virtual void AddChild();  // 12 - PDB: BGSProcedureTreeBranch::AddChild(IProcedureTreeItem*)
 
 		// members
 		std::uint8_t unk10[0x20];  // 10

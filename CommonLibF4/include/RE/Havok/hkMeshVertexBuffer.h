@@ -15,17 +15,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkMeshVertexBuffer };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
+		virtual void Clone();                  // 04 - PDB: hkMemoryMeshVertexBuffer::clone(void)
+		virtual void Unk_05();                 // 05
+		virtual void Unk_06();                 // 06
+		virtual void Unk_07();                 // 07
+		virtual void Lock();                   // 08 - PDB: hkMemoryMeshVertexBuffer::lock(hkMeshVertexBuffer::LockInput&,hkMeshVertexBuffer::LockedVertices&)
+		virtual void PartialLock();            // 09 - PDB: hkMemoryMeshVertexBuffer::partialLock(hkMeshVertexBuffer::LockInput&,hkMeshVertexBuffer::PartialLockInput&,hkMeshVertexBuffer::LockedVertices&)
+		virtual void GetElementVectorArray();  // 0A - PDB: hkMemoryMeshVertexBuffer::getElementVectorArray(hkMeshVertexBuffer::LockedVertices&,int,float*)
+		virtual void SetElementVectorArray();  // 0B - PDB: hkMemoryMeshVertexBuffer::setElementVectorArray(hkMeshVertexBuffer::LockedVertices&,int,float*)
+		virtual void GetElementIntArray();     // 0C - PDB: hkMemoryMeshVertexBuffer::getElementIntArray(hkMeshVertexBuffer::LockedVertices&,int,int*)
+		virtual void SetElementIntArray();     // 0D - PDB: hkMemoryMeshVertexBuffer::setElementIntArray(hkMeshVertexBuffer::LockedVertices&,int,int*)
+		virtual void Unlock();                 // 0E - PDB: hkMultipleVertexBuffer::unlock(hkMeshVertexBuffer::LockedVertices&)
 	};
 	static_assert(sizeof(hkMeshVertexBuffer) == 0x10);
 

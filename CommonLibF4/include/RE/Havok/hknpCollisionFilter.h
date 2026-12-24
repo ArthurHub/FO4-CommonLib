@@ -31,11 +31,11 @@ namespace RE
 		};
 
 		// add: the five filter functions, pure here; their arguments aren't declared
-		virtual void Unk_04() = 0;  // 04 - (world, body ID pairs, count) -> the count kept; bhkCollisionFilter's checks the layers
-		virtual void Unk_05() = 0;  // 05
-		virtual void Unk_06() = 0;  // 06
-		virtual void Unk_07() = 0;  // 07
-		virtual void Unk_08() = 0;  // 08
+		virtual void FilterBodyPairs() = 0;  // 04 - (world, body ID pairs, count) -> the count kept; bhkCollisionFilter's checks the layers - PDB: hknpBSCustomCollisionFilter::filterBodyPairs(hknpWorld&,hknpBodyIdPair*,int)
+		virtual void Unk_05() = 0;           // 05
+		virtual void Unk_06() = 0;           // 06
+		virtual void Unk_07() = 0;           // 07
+		virtual void Unk_08() = 0;           // 08
 
 		// members
 		FilterType    type;   // 10

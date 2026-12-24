@@ -12,8 +12,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IPathSmootherRayCast };
 
 		// add
-		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01
+		virtual void Unk_00();                      // 00
+		virtual void CheckSegmentAgainstNavMesh();  // 01 - PDB: PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(BSFastNavmeshEdgeLocation&,NiPoint3&,BSFastNavmeshEdgeLocation&,float&)
 	};
 	static_assert(sizeof(IPathSmootherRayCast) == 0x8);
 

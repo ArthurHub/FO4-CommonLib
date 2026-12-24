@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkTagfileReader };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void Load();  // 04 - PDB: hkXmlTagfileReader::load(hkStreamReader*,hkDataWorld&)
 	};
 	static_assert(sizeof(hkTagfileReader) == 0x10);
 

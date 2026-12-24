@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~IPackageDataTypeCheck();  // 00
-		virtual void Unk_01();             // 01
+		virtual void GetTypeName();        // 01 - PDB: BGSPackageDataTypeCheck<IAITarget,BGSPackageDataRef>::GetTypeName(void)
 		virtual void Unk_02();             // 02
 	};
 	static_assert(sizeof(IPackageDataTypeCheck) == 0x8);

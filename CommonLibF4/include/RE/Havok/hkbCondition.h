@@ -15,8 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbCondition };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual bool IsTrue(hkbContext& a_context);  // 04
+		virtual void Unk_05();                       // 05
 	};
 	static_assert(sizeof(hkbCondition) == 0x10);
 

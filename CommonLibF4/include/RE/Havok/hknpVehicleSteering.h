@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleSteering };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void CalcSteering();  // 04 - PDB: hknpVehicleDefaultSteering::calcSteering(float,hknpVehicleInstance*,hknpVehicleDriverInput::FilteredDriverInputOutput&,hknpVehicleSteering::SteeringAnglesOutput&)
 	};
 	static_assert(sizeof(hknpVehicleSteering) == 0x10);
 
@@ -30,7 +30,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDefaultSteering };
 
 		// add
-		virtual void Unk_05();  // 05 - hknpVehicleDefaultSteering::calcMainSteeringAngle
+		virtual void CalcMainSteeringAngle();  // 05 - PDB: hknpVehicleDefaultSteering::calcMainSteeringAngle(float,hknpVehicleInstance*,hknpVehicleDriverInput::FilteredDriverInputOutput&,hknpVehicleSteering::SteeringAnglesOutput&)
 
 		// members
 		std::uint8_t unk10[0x18];  // 10

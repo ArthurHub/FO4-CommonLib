@@ -34,7 +34,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TargetEntry };
 
 		// add
-		virtual void Unk_01();  // 01
+		virtual void Run();     // 01 - PDB: TrapTargetEntry::Run(bhkWorld&,ZoneEntry*,bool&)
 		virtual void Unk_02();  // 02
 
 		// members
@@ -53,8 +53,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ZoneEntry };
 
 		// add
-		virtual void Unk_01();  // 01 - ZoneEntry::AddTarget
-		virtual void Unk_02();  // 02
+		virtual void AddTarget();                              // 01 - PDB: ZoneEntry::AddTarget(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,hknpBodyId,uint,bool&)
+		virtual void Run(bhkWorld& a_bhkWorld, bool& a_flag);  // 02
 
 		// members
 		std::uint8_t unk20[0x8];  // 20

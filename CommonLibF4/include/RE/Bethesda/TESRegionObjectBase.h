@@ -31,10 +31,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESRegionGrassObject };
 
 		// add
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05 - TESRegionGrassObject::Copy
-		virtual void Unk_06();  // 06 - TESRegionGrassObject::GetGenerateChance
+		virtual void Unk_03();             // 03
+		virtual void Unk_04();             // 04
+		virtual void Copy();               // 05 - PDB: TESRegionGrassObject::Copy(TESRegionGrassObject*)
+		virtual void GetGenerateChance();  // 06 - PDB: TESRegionGrassObject::GetGenerateChance(NiPoint3&,TESWorldSpace*,bool)
 
 		// members
 		std::uint8_t unk08[0x10];  // 08

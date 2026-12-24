@@ -15,8 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkObjectWriter };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual void WriteObject();  // 04 - PDB: hkPlatformObjectWriter::writeObject(hkStreamWriter*,void*,hkClass&,hkRelocationInfo&)
+		virtual void WriteRaw();     // 05 - PDB: hkPlatformObjectWriter::writeRaw(hkStreamWriter*,void*,int)
 	};
 	static_assert(sizeof(hkObjectWriter) == 0x10);
 

@@ -12,9 +12,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSShapeConstructor };
 
 		// add
-		virtual ~BSShapeConstructor();  // 00
-		virtual void Unk_01();          // 01
-		virtual void Unk_02();          // 02 - BSShapeConstructor::CreateWireData
+		virtual ~BSShapeConstructor();      // 00
+		virtual void CreateTriangleData();  // 01 - PDB: BSBoxConstructor::CreateTriangleData(BSScrapArray<NiPoint3>&,BSScrapArray<NiColorA>&,BSScrapArray<ushort>&)
+		virtual void CreateWireData();      // 02 - PDB: BSShapeConstructor::CreateWireData(BSScrapArray<NiPoint3>&,BSScrapArray<NiColorA>&,BSScrapArray<uchar>&)
 	};
 	static_assert(sizeof(BSShapeConstructor) == 0x8);
 

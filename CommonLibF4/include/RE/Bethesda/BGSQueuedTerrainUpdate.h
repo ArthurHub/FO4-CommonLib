@@ -14,9 +14,9 @@ namespace RE
 		// add
 		virtual ~BGSQueuedTerrainUpdate();  // 00
 		virtual void Unk_01();              // 01
-		virtual void Unk_02();              // 02
+		virtual void Perform();             // 02 - PDB: BGSQueuedTerrainUpgrade::Perform(void)
 		virtual void Unk_03();              // 03
-		virtual void Unk_04();              // 04
+		virtual void Cancel();              // 04 - PDB: BGSQueuedTerrainUpgrade::Cancel(void)
 		virtual void Unk_05();              // 05
 	};
 	static_assert(sizeof(BGSQueuedTerrainUpdate) == 0x8);

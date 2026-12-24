@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkLocalFrameCollector };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void AddFrame();  // 04 - PDB: hkbClosestLocalFrameCollector::addFrame(hkLocalFrame*,float)
 	};
 	static_assert(sizeof(hkLocalFrameCollector) == 0x10);
 

@@ -17,13 +17,13 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BGSWaterCollisionManager__BGSWaterUpdateI };
 
 			// add
-			virtual ~BGSWaterUpdateI();  // 00
-			virtual void Unk_01();       // 01
-			virtual void Unk_02();       // 02
-			virtual void Unk_03();       // 03 - BGSWaterCollisionManager::BGSWaterUpdateI::IsEnabled
-			virtual void Unk_04();       // 04
-			virtual void Unk_05();       // 05 - BGSWaterCollisionManager::BGSWaterUpdateI::ResetAllWaterRefData
-			virtual void Unk_06();       // 06
+			virtual ~BGSWaterUpdateI();           // 00
+			virtual void GetWaterHeight();        // 01 - PDB: BGSWaterCollisionManager::bhkPlaceableWater::GetWaterHeight(void)
+			virtual void Unk_02();                // 02
+			virtual bool IsEnabled();             // 03
+			virtual void Unk_04();                // 04
+			virtual void ResetAllWaterRefData();  // 05 - PDB: BGSWaterCollisionManager::BGSWaterUpdateI::ResetAllWaterRefData(void)
+			virtual void Unk_06();                // 06
 
 			// members
 			std::uint8_t unk0C[0x6C];  // 0C

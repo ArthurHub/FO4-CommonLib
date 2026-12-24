@@ -15,8 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkSecondaryCommandDispatcher };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual void Exec();   // 04 - PDB: hknpInternalCommandProcessor::exec(hkCommand&)
+		virtual void Print();  // 05 - PDB: hkDebugCommandProcessor::print(hkCommand&,hkOstream&)
 	};
 	static_assert(sizeof(hkSecondaryCommandDispatcher) == 0x10);
 
@@ -31,7 +31,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpEventDispatcher };
 
 		// add
-		virtual void Unk_06();  // 06
+		virtual void FlushRemainingEvents();  // 06 - PDB: hknpEventMergeAndDispatcher::flushRemainingEvents(void)
 
 		// members
 		std::uint8_t unk10[0x48];  // 10

@@ -15,10 +15,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpSolverData };
 
 		// add
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04 - hknpSolverData::addImmediateContactConstraintUsingJacobian
-		virtual void Unk_05();  // 05 - hknpSolverData::addImmediateConstraint
+		virtual void Unk_02();                                      // 02
+		virtual void Unk_03();                                      // 03
+		virtual void AddImmediateContactConstraintUsingJacobian();  // 04 - PDB: hknpSolverData::addImmediateContactConstraintUsingJacobian(hknpContactJacobian*)
+		virtual void AddImmediateConstraint();                      // 05 - PDB: hknpSolverData::addImmediateConstraint(hknpBodyId,hknpBodyId,hkpConstraintData*,hkHandle<ushort,65535,hknpImmediateConstraintIdDiscriminant>,uchar)
 
 		// members
 		std::uint8_t unk08[0x158];  // 08

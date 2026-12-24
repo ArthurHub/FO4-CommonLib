@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclTransformSetDefinition };
 
 		// add
-		virtual void Unk_04();  // 04 - hclTransformSetDefinition::checkTransformSetValidity
+		virtual hkResult CheckTransformSetValidity(hclTransformSet* a_transformSet);  // 04
 
 		// members
 		std::uint8_t unk10[0x10];  // 10

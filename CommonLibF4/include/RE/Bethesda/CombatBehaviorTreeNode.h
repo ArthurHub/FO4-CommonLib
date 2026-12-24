@@ -12,16 +12,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeNode };
 
 		// add
-		virtual ~CombatBehaviorTreeNode();  // 00
-		virtual void Unk_01();              // 01
-		virtual void Unk_02();              // 02
-		virtual void Unk_03();              // 03
-		virtual void Unk_04();              // 04
-		virtual void Unk_05();              // 05
-		virtual void Unk_06();              // 06
-		virtual void Unk_07();              // 07
-		virtual void Unk_08();              // 08
-		virtual void Unk_09();              // 09
+		virtual ~CombatBehaviorTreeNode();                                        // 00
+		virtual void Unk_01();                                                    // 01
+		virtual void Unk_02();                                                    // 02
+		virtual void Exit();                                                      // 03 - PDB: CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>::Exit(CombatBehaviorThread*)
+		virtual void Unk_04();                                                    // 04
+		virtual void Abort();                                                     // 05 - PDB: CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorTrackTarget>>::Abort(CombatBehaviorThread*)
+		virtual void SaveGame();                                                  // 06 - PDB: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<NextChildSelector>>::SaveGame(CombatBehaviorThread*,BGSSaveFormBuffer*)
+		virtual void LoadGame();                                                  // 07 - PDB: CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>::LoadGame(CombatBehaviorThread*,BGSLoadFormBuffer*)
+		virtual bool Validate(CombatBehaviorTreeNode* a_combatBehaviorTreeNode);  // 08
+		virtual void Unk_09();                                                    // 09
 
 		// members
 		std::uint8_t unk08[0x20];  // 08
@@ -39,7 +39,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeCreateContextNodeBase };
 
 		// add
-		virtual void Unk_0A();  // 0A
+		virtual void UpdateContext();  // 0A - PDB: CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>::UpdateContext(CombatBehaviorThread*,CombatBehaviorContextBase*)
 	};
 	static_assert(sizeof(CombatBehaviorTreeCreateContextNodeBase) == 0x28);
 

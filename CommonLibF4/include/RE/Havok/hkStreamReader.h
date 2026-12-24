@@ -163,9 +163,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HavokFileStreambufReader };
 
 		// add
-		virtual void Unk_09();  // 09 - HavokFileStreambufReader::seek
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
+		virtual hkResult Seek(std::int32_t a_number, hkSeekableStreamReader::SeekWhence a_seekWhence);  // 09
+		virtual void     Unk_0A();                                                                      // 0A
+		virtual void     Unk_0B();                                                                      // 0B
 
 		// members
 		std::uint8_t unk10[0x10];  // 10

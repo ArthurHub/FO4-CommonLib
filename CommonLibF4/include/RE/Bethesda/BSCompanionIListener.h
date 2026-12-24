@@ -15,7 +15,7 @@ namespace RE
 
 		// add
 		virtual ~BSCompanionIListener();  // 00
-		virtual void Unk_01();            // 01
+		virtual void Accept();            // 01 - PDB: BSCompanionDirectListener::Accept(bool&)
 	};
 	static_assert(sizeof(BSCompanionIListener) == 0x8);
 

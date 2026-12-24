@@ -25,7 +25,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatObjectBase };
 
 		// add
-		virtual void Unk_02() = 0;  // 02
+		virtual void GetObjectType() = 0;  // 02 - PDB: CombatChargingSearchData::GetObjectType(void)
 	};
 	static_assert(sizeof(CombatObjectBase) == 0x10);
 
@@ -82,31 +82,31 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatPath };
 
 		// add
-		virtual void Unk_05();  // 05 - CombatPath::Update
-		virtual void Unk_06();  // 06 - CombatPath::Queue
-		virtual void Unk_07();  // 07 - CombatPath::Start
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09 - CombatPath::GetPathDestination
-		virtual void Unk_0A();  // 0A - CombatPath::GetPathDistance
-		virtual void Unk_0B();  // 0B - CombatPath::CheckFinalPathSegment
-		virtual void Unk_0C();  // 0C - CombatPath::CalculatePathLocation
-		virtual void Unk_0D();  // 0D - CombatPath::SetSpeed
-		virtual void Unk_0E();  // 0E - CombatPath::SetSpeed
-		virtual void Unk_0F();  // 0F - CombatPath::SetAccelerationDecelerationMult
-		virtual void Unk_10();  // 10
-		virtual void Unk_11();  // 11
-		virtual void Unk_12();  // 12
-		virtual void Unk_13();  // 13
-		virtual void Unk_14();  // 14
-		virtual void Unk_15();  // 15 - CombatPath::BuildRequest
-		virtual void Unk_16();  // 16
-		virtual void Unk_17();  // 17
-		virtual void Unk_18();  // 18
-		virtual void Unk_19();  // 19
-		virtual void Unk_1A();  // 1A
-		virtual void Unk_1B();  // 1B
-		virtual void Unk_1C();  // 1C
-		virtual void Unk_1D();  // 1D
+		virtual void Update();                                                  // 05
+		virtual void Queue();                                                   // 06 - PDB: CombatPath::Queue(void)
+		virtual void Start();                                                   // 07 - PDB: CombatPath::Start(void)
+		virtual void Unk_08();                                                  // 08
+		virtual bool GetPathDestination(BSPathingLocation& a_pathingLocation);  // 09
+		virtual bool GetPathDistance(float& a_value);                           // 0A
+		virtual bool CheckFinalPathSegment();                                   // 0B
+		virtual bool CalculatePathLocation(float a_value, NiPoint3& a_point);   // 0C
+		virtual void Unk_0D();                                                  // 0D - CombatPath::SetSpeed
+		virtual void Unk_0E();                                                  // 0E - CombatPath::SetSpeed
+		virtual void SetAccelerationDecelerationMult();                         // 0F - PDB: CombatPath::SetAccelerationDecelerationMult(float,float)
+		virtual void GetPathRequest();                                          // 10 - PDB: CombatPathT<CombatSharedPathT<CombatCoveredPath>,CombatPathRequestGeneric<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge>,CombatPathDestinationActor>::GetPathRequest(uint)
+		virtual void Unk_11();                                                  // 11
+		virtual void Unk_12();                                                  // 12
+		virtual void GetPathType();                                             // 13 - PDB: CombatPathT<CombatCoveredPath,CombatPathRequestGeneric<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge>,CombatPathDestinationActor>::GetPathType(void)
+		virtual void GetRequestType();                                          // 14 - PDB: CombatPathT<CombatPath,CombatPathRequestCovered,CombatPathDestinationNone>::GetRequestType(void)
+		virtual void BuildRequest();                                            // 15 - PDB: CombatPath::BuildRequest(CombatFlagsT<__int64>)
+		virtual void UpdateDestination();                                       // 16
+		virtual void Unk_17();                                                  // 17
+		virtual void Unk_18();                                                  // 18
+		virtual void Unk_19();                                                  // 19
+		virtual bool QueueRequest();                                            // 1A
+		virtual void Unk_1B();                                                  // 1B
+		virtual void Unk_1C();                                                  // 1C
+		virtual void CloneRequest();                                            // 1D - PDB: CombatPathT<CombatSharedPathT<CombatCoveredPath>,CombatPathRequestGeneric<CombatPathingGoalPolicyFollow,CombatPathingSearchPolicyStandard>,CombatPathDestinationFollowActor>::CloneRequest(void)
 
 		// members
 		std::uint8_t unk10[0x30];  // 10
@@ -166,22 +166,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatInventoryItem };
 
 		// add
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C - CombatInventoryItem::CheckShouldEquip
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
-		virtual void Unk_0F();  // 0F
-		virtual void Unk_10();  // 10
-		virtual void Unk_11();  // 11 - CombatInventoryItem::GetDescription
-		virtual void Unk_12();  // 12
-		virtual void Unk_13();  // 13
-		virtual void Unk_14();  // 14
+		virtual void  Unk_05();                                          // 05
+		virtual void  Unk_06();                                          // 06
+		virtual void  Unk_07();                                          // 07
+		virtual void  Unk_08();                                          // 08
+		virtual float CalculateScore(CombatController* a_controller);    // 09
+		virtual void  Clone();                                           // 0A - PDB: CombatInventoryItemMelee::Clone(void)
+		virtual bool  CheckBusy(CombatController* a_controller);         // 0B
+		virtual bool  CheckShouldEquip(CombatController* a_controller);  // 0C
+		virtual void  GetResource();                                     // 0D - PDB: CombatInventoryItemMagic::GetResource(CombatController*,CombatInventoryItemResource&)
+		virtual void  Unk_0E();                                          // 0E
+		virtual void  Unequip();                                         // 0F - PDB: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterRestore>::Unequip(CombatController*)
+		virtual void  Unk_10();                                          // 10
+		virtual void  GetDescription();                                  // 11 - PDB: CombatInventoryItem::GetDescription(char*,uint)
+		virtual void  Unk_12();                                          // 12
+		virtual void  GetEquipType();                                    // 13 - PDB: CombatInventoryItemMelee::GetEquipType(uint)
+		virtual void  GetCategory();                                     // 14 - PDB: CombatInventoryItemMelee::GetCategory(void)
 
 		// members
 		std::uint8_t unk10[0x28];  // 10
@@ -199,8 +199,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemMagic };
 
 		// add
-		virtual void Unk_15();  // 15
-		virtual void Unk_16();  // 16 - CombatInventoryItemMagic::GetMagic
+		virtual void CreateCaster();  // 15 - PDB: CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterScript>::CreateCaster(void)
+		virtual void GetMagic();      // 16 - PDB: CombatInventoryItemMagic::GetMagic(void)
 
 		// members
 		std::uint8_t unk38[0x20];  // 38
@@ -377,18 +377,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatAimController };
 
 		// add
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A - CombatAimController::CheckAim
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
-		virtual void Unk_0F();  // 0F - CombatAimController::Clone
-		virtual void Unk_10();  // 10
+		virtual void                 Unk_05();                                                                                               // 05
+		virtual void                 Unk_06();                                                                                               // 06
+		virtual void                 Unk_07();                                                                                               // 07
+		virtual void                 Unk_08();                                                                                               // 08
+		virtual void                 Unk_09();                                                                                               // 09
+		virtual void                 Unk_0A();                                                                                               // 0A - CombatAimController::CheckAim
+		virtual bool                 CheckExactAim(ActorStance& a_actorStance, NiPoint3& a_point1, NiPoint3& a_point2, NiPoint3& a_point3);  // 0B
+		virtual void                 Unk_0C();                                                                                               // 0C
+		virtual void                 Update();                                                                                               // 0D - PDB: CombatTrackTargetAimController::Update(void)
+		virtual void                 Unk_0E();                                                                                               // 0E
+		virtual CombatAimController* Clone();                                                                                                // 0F
+		virtual void                 Unk_10();                                                                                               // 10
 
 		// members
 		std::uint8_t unk10[0x30];  // 10
@@ -476,16 +476,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatArea };
 
 		// add
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
+		virtual void Unk_05();                                                   // 05
+		virtual void Unk_06();                                                   // 06
+		virtual void Unk_07();                                                   // 07
+		virtual bool CheckStraightLine(NiPoint3& a_point1, NiPoint3& a_point2);  // 08
+		virtual void GetWorldLocation();                                         // 09 - PDB: CombatAreaShape::GetWorldLocation(void)
+		virtual void SetupPathingRequest();                                      // 0A - PDB: CombatAreaShape::SetupPathingRequest(CombatPathingRequest*)
+		virtual void CalculateDistance();                                        // 0B - PDB: CombatAreaShape::CalculateDistance(NiPoint3&)
+		virtual void Update();                                                   // 0C - PDB: CombatAreaHoldPosition::Update(void)
+		virtual void ClearCombatController();                                    // 0D - PDB: CombatAreaHoldPosition::ClearCombatController(void)
+		virtual void FinishLoadGame();                                           // 0E - PDB: CombatAreaHoldPosition::FinishLoadGame(BGSLoadGameBuffer*)
 
 		// members
 		std::uint64_t unk10;     // 10
@@ -568,15 +568,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMagicCaster };
 
 		// add
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A - CombatMagicCaster::GetMagicTarget
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
+		virtual void  Unk_05();                                           // 05
+		virtual bool  CheckStartCast(CombatController* a_controller);     // 06
+		virtual bool  CheckStopCast(CombatController* a_controller);      // 07
+		virtual void  Unk_08();                                           // 08
+		virtual float CalcMagicHoldTime(CombatController* a_controller);  // 09
+		virtual void  GetMagicTarget();                                   // 0A - PDB: CombatMagicCaster::GetMagicTarget(CombatController*)
+		virtual void  NotifyStartCast();                                  // 0B - PDB: CombatMagicCasterOffensive::NotifyStartCast(CombatController*)
+		virtual void  NotifyStopCast();                                   // 0C - PDB: CombatMagicCasterOffensive::NotifyStopCast(CombatController*)
+		virtual void  SetupAimController();                               // 0D - PDB: CombatMagicCasterReanimate::SetupAimController(CombatProjectileAimController*)
 
 		// members
 		std::uint8_t unk10[0x10];  // 10
@@ -799,11 +799,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatPathController };
 
 		// add
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
+		virtual void Init();    // 05 - PDB: CombatTunnelPathController::Init(CombatPath*)
+		virtual void Start();   // 06 - PDB: CombatTunnelPathController::Start(CombatPath*)
+		virtual void Update();  // 07 - PDB: CombatChangePositionPathController::Update(CombatPath*)
+		virtual void Finish();  // 08 - PDB: CombatEnterCoverPathController::Finish(CombatPath*)
+		virtual void Fail();    // 09 - PDB: CombatEnterCoverPathController::Fail(CombatPath*)
 		virtual void Unk_0A();  // 0A
 
 		// members
@@ -924,10 +924,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatTargetSelector };
 
 		// add
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
+		virtual void Update();                 // 05 - PDB: CombatTargetSelectorFixed::Update(void)
+		virtual void Unk_06();                 // 06
+		virtual void ClearCombatController();  // 07 - PDB: CombatTargetSelectorStandard::ClearCombatController(void)
+		virtual void FinishLoadGame();         // 08 - PDB: CombatTargetSelectorStandard::FinishLoadGame(BGSLoadGameBuffer*)
 
 		// members
 		std::uint8_t unk10[0x18];  // 10
@@ -945,7 +945,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatTargetSelectorStandard };
 
 		// add
-		virtual void Unk_09();  // 09 - CombatTargetSelectorStandard::CalculateTargetScore
+		virtual void CalculateTargetScore();  // 09 - PDB: CombatTargetSelectorStandard::CalculateTargetScore(Actor*,CombatTarget*,CombatTargetSelectorData&)
 
 		// members
 		std::uint8_t unk28[0x8];  // 28
@@ -1019,7 +1019,7 @@ namespace RE
 
 		// add
 		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void Update();  // 06 - PDB: CombatMovementRequestFollowActor::Update(void)
 		virtual void Unk_07();  // 07
 
 		// members
@@ -1053,9 +1053,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatViewController };
 
 		// add
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
+		virtual void Update();                 // 05 - PDB: CombatViewControllerStandard::Update(void)
+		virtual void ClearCombatController();  // 06 - PDB: CombatViewControllerPath::ClearCombatController(void)
+		virtual void FinishLoadGame();         // 07 - PDB: CombatViewControllerPath::FinishLoadGame(BGSLoadGameBuffer*)
 
 		// members
 		std::uint8_t unk10[0x20];  // 10
@@ -1385,12 +1385,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatThreat };
 
 		// add
-		virtual void Unk_05();  // 05 - CombatThreat::Initialize
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08 - CombatThreat::CheckDetection
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
+		virtual void Initialize();                                      // 05 - PDB: CombatThreat::Initialize(CombatThreatData&)
+		virtual void Unk_06();                                          // 06
+		virtual void Unk_07();                                          // 07
+		virtual bool CheckDetection(NiPoint3& a_point, float a_value);  // 08
+		virtual void CalculateLocationData();                           // 09 - PDB: CombatThreatLOF::CalculateLocationData(TESObjectREFR*)
+		virtual void CalculateCachedLinearVelocity();                   // 0A - PDB: CombatThreatProjectile::CalculateCachedLinearVelocity(TESObjectREFR*)
 
 		// members
 		std::uint8_t unk10[0x60];  // 10

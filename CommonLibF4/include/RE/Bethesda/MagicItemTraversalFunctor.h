@@ -30,7 +30,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MagicItemFindFunctor };
 
 		// add
-		virtual void Unk_02();  // 02
+		virtual bool MatchCondition(EffectItem* a_effectItem);  // 02
 
 		// members
 		std::uint32_t unk08;  // 08

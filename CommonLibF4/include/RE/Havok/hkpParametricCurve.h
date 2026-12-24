@@ -15,17 +15,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkpParametricCurve };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
+		virtual void Unk_04();           // 04
+		virtual void GetNearestPoint();  // 05 - PDB: hkpLinearParametricCurve::getNearestPoint(float,hkVector4f&,hkVector4f&)
+		virtual void GetTangent();       // 06 - PDB: hkpLinearParametricCurve::getTangent(float,hkVector4f&)
+		virtual void Unk_07();           // 07
+		virtual void Unk_08();           // 08
+		virtual void Unk_09();           // 09
+		virtual void GetBinormal();      // 0A - PDB: hkpLinearParametricCurve::getBinormal(float,hkVector4f&)
+		virtual void Unk_0B();           // 0B
+		virtual void GetPointsToDraw();  // 0C - PDB: hkpLinearParametricCurve::getPointsToDraw(hkArray<hkVector4f,hkContainerHeapAllocator>&)
+		virtual void Unk_0D();           // 0D
+		virtual void Unk_0E();           // 0E
 	};
 	static_assert(sizeof(hkpParametricCurve) == 0x10);
 

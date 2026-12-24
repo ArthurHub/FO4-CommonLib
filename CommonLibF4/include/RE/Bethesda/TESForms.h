@@ -6275,9 +6275,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESRegionDataLandscape };
 
 		// add
-		virtual void Unk_08();  // 08 - TESRegionDataLandscape::LoadRegionDataLandscape
-		virtual void Unk_09();  // 09 - TESRegionDataLandscape::GetCanopyShadowTexture
-		virtual void Unk_0A();  // 0A - TESRegionDataLandscape::SetCanopyShadowTexture
+		virtual bool LoadRegionDataLandscape(TESFile* a_file);  // 08
+		virtual void GetCanopyShadowTexture();                  // 09 - PDB: TESRegionDataLandscape::GetCanopyShadowTexture(BSStringT<char,-1,DynamicMemoryManagementPol>&)
+		virtual void SetCanopyShadowTexture();                  // 0A - PDB: TESRegionDataLandscape::SetCanopyShadowTexture(BSStringT<char,-1,DynamicMemoryManagementPol>&)
 
 		// members
 		std::uint8_t unk10[0x8];  // 10
@@ -6295,8 +6295,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESRegionDataGrass };
 
 		// add
-		virtual void Unk_08();  // 08 - TESRegionDataGrass::LoadRegionDataGrass
-		virtual void Unk_09();  // 09
+		virtual bool LoadRegionDataGrass(TESFile* a_file);  // 08
+		virtual void Unk_09();                              // 09
 
 		// members
 		std::uint8_t unk10[0x8];  // 10
@@ -6314,7 +6314,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESRegionDataSound };
 
 		// add
-		virtual void Unk_08();  // 08 - TESRegionDataSound::LoadRegionDataSound
+		virtual bool LoadRegionDataSound(TESFile* a_file);  // 08
 
 		// members
 		std::uint8_t unk10[0x20];  // 10

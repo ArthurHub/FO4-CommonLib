@@ -12,9 +12,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IPathBuilder };
 
 		// add
-		virtual ~IPathBuilder();  // 00
-		virtual void Unk_01();    // 01
-		virtual void Unk_02();    // 02
+		virtual ~IPathBuilder();   // 00
+		virtual bool BuildPath();  // 01
+		virtual void Unk_02();     // 02
 	};
 	static_assert(sizeof(IPathBuilder) == 0x8);
 
@@ -29,10 +29,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatPathBuilder };
 
 		// add
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05 - CombatPathBuilder::FinishPath
-		virtual void Unk_06();  // 06
+		virtual void Unk_03();               // 03
+		virtual void BuildPathStep();        // 04 - PDB: CombatPathBuilderCovered::BuildPathStep(void)
+		virtual void FinishPath();           // 05 - PDB: CombatPathBuilder::FinishPath(void)
+		virtual void CreateNavmeshSearch();  // 06 - PDB: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge>::CreateNavmeshSearch(void)
 
 		// members
 		std::uint8_t unk08[0x78];  // 08

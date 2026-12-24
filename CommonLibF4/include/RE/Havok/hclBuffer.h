@@ -15,12 +15,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclBuffer };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
+		virtual void Unk_04();             // 04
+		virtual void Unk_05();             // 05
+		virtual void NotifyBeginAccess();  // 06 - PDB: BSClothUtils::BSTriShapeBuffer::notifyBeginAccess(hclBufferUsage&)
+		virtual void Unk_07();             // 07
+		virtual void Unk_08();             // 08
+		virtual void Unk_09();             // 09
 
 		// members
 		std::uint8_t unk10[0x100];  // 10

@@ -13,8 +13,8 @@ namespace RE
 
 		// add
 		virtual ~IBehaviorGraphSwapSingleton();  // 00
-		virtual void Unk_01();                   // 01
-		virtual void Unk_02();                   // 02
+		virtual void OnActivateImpl();           // 01 - PDB: BSBehaviorGraphSwapSingleton::OnActivateImpl(hkbContext&,BSBehaviorGraphSwapGenerator&)
+		virtual void OnDeactivateImpl();         // 02 - PDB: BSBehaviorGraphSwapSingleton::OnDeactivateImpl(hkbContext&,BSBehaviorGraphSwapGenerator&)
 	};
 	static_assert(sizeof(IBehaviorGraphSwapSingleton) == 0x8);
 }

@@ -15,10 +15,10 @@ namespace RE
 
 			// add
 			virtual ~IEventCallbackFactory();  // 00
-			virtual void Unk_01();             // 01
+			virtual void Create();             // 01 - PDB: REFREventCallbacks::ConcreteEventCallbackFactory<TerminalRunResultsCallback>::Create(BSTSmartPointer<REFREventCallbacks::IEventCallback,BSTSmartPointerIntrusiveRefCount>&)
 			virtual void Unk_02();             // 02
 			virtual void Unk_03();             // 03
-			virtual void Unk_04();             // 04
+			virtual void SetNext();            // 04 - PDB: REFREventCallbacks::ConcreteEventCallbackFactory<TerminalRunResultsCallback>::SetNext(REFREventCallbacks::IEventCallbackFactory*)
 		};
 		static_assert(sizeof(IEventCallbackFactory) == 0x8);
 	}

@@ -14,10 +14,10 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::VATSCamera__BaseState };
 
 			// add
-			virtual ~BaseState();   // 00
-			virtual void Unk_01();  // 01
-			virtual void Unk_02();  // 02
-			virtual void Unk_03();  // 03
+			virtual ~BaseState();      // 00
+			virtual void PreUpdate();  // 01 - PDB: VATSCamera::LookAtCameraState::PreUpdate(VATSCamera::StateOutput&,float)
+			virtual void Unk_02();     // 02
+			virtual void Unk_03();     // 03
 
 			// members
 			std::uint8_t unk08[0x18];  // 08

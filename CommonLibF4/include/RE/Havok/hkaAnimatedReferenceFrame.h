@@ -15,9 +15,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkaAnimatedReferenceFrame };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void Unk_04();                  // 04
+		virtual void GetDeltaReferenceFrame();  // 05 - PDB: hkaDefaultAnimatedReferenceFrame::getDeltaReferenceFrame(float,float,int,hkQsTransformf&,float,float)
+		virtual void Unk_06();                  // 06
 
 		// members
 		std::uint8_t unk10[0x8];  // 10
@@ -50,8 +50,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkaParameterizedReferenceFrame };
 
 		// add
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
+		virtual void GetParameters();  // 07 - PDB: hkaAngularReferenceFrame::getParameters(hkVector4f&)
+		virtual void Unk_08();         // 08
 	};
 	static_assert(sizeof(hkaParameterizedReferenceFrame) == 0x60);
 

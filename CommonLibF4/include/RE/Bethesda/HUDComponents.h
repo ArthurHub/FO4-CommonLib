@@ -81,7 +81,7 @@ namespace RE
 		virtual ~HUDComponentBase();  // 00
 
 		// add
-		virtual bool Unk_02(void);                                        // 02 - { return false; }
+		virtual bool ProcessHUDMessage(void);                             // 02 - { return false; } - PDB: HUDActionPointMeter::ProcessHUDMessage(HUDDataBase&)
 		virtual void Unk_03(void);                                        // 03 - { return; }
 		virtual void UpdateDisplayObject();                               // 04 - fades the widget, once a frame
 		virtual void UpdateHUDMode(const BSTArray<HUDModeType>& a_mode);  // 05 - shows or hides it at once for the HUD's modes
@@ -1112,9 +1112,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDMeter };
 
 		// add
-		virtual void Unk_09();  // 09 - HUDMeter::SetPercent
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
+		virtual void SetPercent();        // 09 - PDB: HUDMeter::SetPercent(bool)
+		virtual void Unk_0A();            // 0A
+		virtual void CalculatePercent();  // 0B - PDB: HUDActorValueMeterBase::CalculatePercent(void)
 
 		// members
 		std::uint8_t unk320[0x10];  // 320
@@ -1132,10 +1132,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDActorValueMeterBase };
 
 		// add
-		virtual void Unk_0C();  // 0C - HUDActorValueMeterBase::OnBeginFlashingMeter
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
-		virtual void Unk_0F();  // 0F
+		virtual void OnBeginFlashingMeter();  // 0C
+		virtual void Unk_0D();                // 0D
+		virtual void Unk_0E();                // 0E
+		virtual bool CanPlaySoundEffects();   // 0F
 
 		// members
 		std::uint8_t unk330[0xD8];  // 330

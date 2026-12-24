@@ -18,9 +18,9 @@ namespace RE
 		virtual void Unk_02();                  // 02
 		virtual void Unk_03();                  // 03
 		virtual void Unk_04();                  // 04
-		virtual void Unk_05();                  // 05
-		virtual void Unk_06();                  // 06
-		virtual void Unk_07();                  // 07
+		virtual void MergeObjects();            // 05 - PDB: CombatBlackboardMember<CombatBlackboardMemberBase,BSTSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,BSTScatterTableDefaultHashPolicy>>::MergeObjects(void*,void*)
+		virtual void SaveObject();              // 06 - PDB: CombatBlackboardMember<CombatBlackboardMemberBase,BSTSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,BSTScatterTableDefaultHashPolicy>>::SaveObject(BGSSaveGameBuffer*,void*)
+		virtual void LoadObject();              // 07 - PDB: CombatBlackboardMember<CombatBlackboardMemberBase,CombatSuppressiveFireBehavior*>::LoadObject(BGSLoadGameBuffer*,void*)
 	};
 	static_assert(sizeof(CombatBlackboardMemberBase) == 0x8);
 }

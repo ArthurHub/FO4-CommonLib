@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleData };
 
 		// add
-		virtual void Unk_04();  // 04 - hknpVehicleData::init
+		virtual void Init();  // 04 - PDB: hknpVehicleData::init(hkArray<hknpVehicleSuspension::SuspensionWheelParameters,hkContainerHeapAllocator>&,hkTransformf&,hknpMotion&)
 
 		// members
 		std::uint8_t unk10[0x1A0];  // 10

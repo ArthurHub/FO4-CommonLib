@@ -52,44 +52,44 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataArrayImpl };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
-		virtual void Unk_0F();  // 0F
-		virtual void Unk_10();  // 10
-		virtual void Unk_11();  // 11
-		virtual void Unk_12();  // 12
-		virtual void Unk_13();  // 13
-		virtual void Unk_14();  // 14
-		virtual void Unk_15();  // 15
-		virtual void Unk_16();  // 16
-		virtual void Unk_17();  // 17
-		virtual void Unk_18();  // 18
-		virtual void Unk_19();  // 19
-		virtual void Unk_1A();  // 1A
-		virtual void Unk_1B();  // 1B
-		virtual void Unk_1C();  // 1C
-		virtual void Unk_1D();  // 1D
-		virtual void Unk_1E();  // 1E
-		virtual void Unk_1F();  // 1F
-		virtual void Unk_20();  // 20
-		virtual void Unk_21();  // 21
-		virtual void Unk_22();  // 22
-		virtual void Unk_23();  // 23
-		virtual void Unk_24();  // 24
-		virtual void Unk_25();  // 25
-		virtual void Unk_26();  // 26
+		virtual void GetType();              // 01 - PDB: ArrayOfTuplesImplementation::View::getType(void)
+		virtual void Clear();                // 02 - PDB: VariableIntArrayImplementation::clear(void)
+		virtual void Reserve();              // 03 - PDB: VariableIntArrayImplementation::reserve(int)
+		virtual void SetSize();              // 04 - PDB: VariableIntArrayImplementation::setSize(int)
+		virtual void GetSize();              // 05 - PDB: ArrayOfTuplesImplementation::getSize(void)
+		virtual void GetClass();             // 06 - PDB: ArrayOfTuplesImplementation::View::getClass(void)
+		virtual void Unk_07();               // 07
+		virtual void AsStridedBasicArray();  // 08 - PDB: VecArrayImplementation::asStridedBasicArray(hkStridedBasicArray&)
+		virtual void Unk_09();               // 09
+		virtual void SwizzleObjectMember();  // 0A - PDB: ArrayOfTuplesImplementation::View::swizzleObjectMember(char*)
+		virtual void AsVec();                // 0B - PDB: VecArrayImplementation::asVec(int)
+		virtual void SetVec();               // 0C - PDB: VecArrayImplementation::setVec(int,float*)
+		virtual void Unk_0D();               // 0D
+		virtual void SetString();            // 0E - PDB: CstringArrayImplementation::setString(int,char*)
+		virtual void Unk_0F();               // 0F
+		virtual void Unk_10();               // 10
+		virtual void Unk_11();               // 11
+		virtual void SetInt();               // 12 - PDB: VariableIntArrayImplementation::setInt(int,int)
+		virtual void Unk_13();               // 13
+		virtual void Unk_14();               // 14
+		virtual void AsObject();             // 15 - PDB: StructArrayImplementation::asObject(int)
+		virtual void SetObject();            // 16 - PDB: PointerArrayImplementation::setObject(int,hkDataObjectImpl*)
+		virtual void AsArray();              // 17 - PDB: ArrayOfTuplesImplementation::asArray(int)
+		virtual void SetArray();             // 18 - PDB: ArrayOfTuplesImplementation::setArray(int,hkDataArrayImpl*)
+		virtual void Unk_19();               // 19
+		virtual void SetHalf();              // 1A - PDB: hkDataArrayNative::setHalf(int,hkHalf)
+		virtual void Unk_1B();               // 1B
+		virtual void Unk_1C();               // 1C
+		virtual void Unk_1D();               // 1D
+		virtual void Unk_1E();               // 1E
+		virtual void Unk_1F();               // 1F
+		virtual void Unk_20();               // 20
+		virtual void Unk_21();               // 21
+		virtual void Unk_22();               // 22
+		virtual void Unk_23();               // 23
+		virtual void Unk_24();               // 24
+		virtual void Unk_25();               // 25
+		virtual void Unk_26();               // 26
 	};
 	static_assert(sizeof(hkDataArrayImpl) == 0x10);
 
@@ -280,18 +280,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataClassImpl };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
+		virtual void Unk_01();                        // 01
+		virtual void Unk_02();                        // 02
+		virtual void Unk_03();                        // 03
+		virtual void GetParent();                     // 04 - PDB: hkDataClassNative::getParent(void)
+		virtual void IsSuperClass();                  // 05 - PDB: hkDataClassDict::isSuperClass(hkDataClassImpl*)
+		virtual void Unk_06();                        // 06
+		virtual void GetDeclaredMemberInfo();         // 07 - PDB: hkDataClassNative::getDeclaredMemberInfo(int,hkDataClass_MemberInfo&)
+		virtual void GetDeclaredMemberIndexByName();  // 08 - PDB: hkDataClassDict::getDeclaredMemberIndexByName(char*)
+		virtual void Unk_09();                        // 09
+		virtual void GetMemberInfo();                 // 0A - PDB: hkDataClassNative::getMemberInfo(int,hkDataClass_MemberInfo&)
+		virtual void Unk_0B();                        // 0B
+		virtual void Unk_0C();                        // 0C
 	};
 	static_assert(sizeof(hkDataClassImpl) == 0x10);
 
@@ -336,19 +336,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataObjectImpl };
 
 		// add
-		virtual void               Unk_01();                                                           // 01
-		virtual void               Unk_02();                                                           // 02
+		virtual void               GetHandle();                                                        // 01 - PDB: hkDataObjectNative::getHandle(void)
+		virtual void               GetClass();                                                         // 02 - PDB: hkDataObjectNative::getClass(void)
 		virtual hkDataObject_Value AccessByName(const char* a_name);                                   // 03
 		virtual hkBool32           HasMember(const char* a_name);                                      // 04
 		virtual void               Unk_05();                                                           // 05
-		virtual void               Unk_06();                                                           // 06
+		virtual void               IsValid();                                                          // 06 - PDB: hkDataObjectNative::isValid(int)
 		virtual void               Unk_07();                                                           // 07
-		virtual void               Unk_08();                                                           // 08
-		virtual void               Unk_09();                                                           // 09
+		virtual void               GetMemberName();                                                    // 08 - PDB: hkDataObjectNative::getMemberName(int)
+		virtual void               GetMemberValue();                                                   // 09 - PDB: hkDataObjectNative::getMemberValue(int)
 		virtual hkDataArrayImpl*   AsArray(_hkDataObject_MemberHandle* a_handle);                      // 0A
 		virtual const char*        AsString(_hkDataObject_MemberHandle* a_handle);                     // 0B
 		virtual std::int64_t       AsInt(_hkDataObject_MemberHandle* a_handle);                        // 0C
-		virtual void               Unk_0D();                                                           // 0D
+		virtual void               AsObject();                                                         // 0D - PDB: hkDataObjectDict::asObject(_hkDataObject_MemberHandle*)
 		virtual const float*       AsVec(_hkDataObject_MemberHandle* a_handle, std::int32_t a_count);  // 0E
 		virtual float              AsReal(_hkDataObject_MemberHandle* a_handle);                       // 0F
 		// MSVC lays a name's overloaded virtuals out in the reverse of their declared order: declared from the
@@ -363,11 +363,11 @@ namespace RE
 		virtual void Assign(_hkDataObject_MemberHandle* a_handle, std::int32_t a_value);                         // 11
 		virtual void Assign(_hkDataObject_MemberHandle* a_handle, std::int64_t a_value);                         // 10
 		virtual void Unk_19();                                                                                   // 19
-		virtual void Unk_1A();                                                                                   // 1A
+		virtual void IsSet();                                                                                    // 1A - PDB: hkDataObjectNative::isSet(_hkDataObject_MemberHandle*)
 		virtual void Unk_1B();                                                                                   // 1B
-		virtual void Unk_1C();                                                                                   // 1C
-		virtual void Unk_1D();                                                                                   // 1D
-		virtual void Unk_1E();                                                                                   // 1E
+		virtual void Destroy();                                                                                  // 1C - PDB: hkDataObjectDict::destroy(void)
+		virtual void DestroyMember();                                                                            // 1D - PDB: hkDataObjectDict::destroyMember(char*)
+		virtual void GetAllMemberHandles();                                                                      // 1E - PDB: hkDataObjectNative::getAllMemberHandles(hkArrayBase<_hkDataObject_MemberHandle*>&)
 	};
 	static_assert(sizeof(hkDataObjectImpl) == 0x10);
 

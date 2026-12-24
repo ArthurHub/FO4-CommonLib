@@ -13,18 +13,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::FutBinaryFileC };
 
 		// add
-		virtual ~FutBinaryFileC();  // 00
-		virtual void Unk_01();      // 01
-		virtual void Unk_02();      // 02
-		virtual void Unk_03();      // 03
-		virtual void Unk_04();      // 04
-		virtual void Unk_05();      // 05
-		virtual void Unk_06();      // 06
-		virtual void Unk_07();      // 07
-		virtual void Unk_08();      // 08
-		virtual void Unk_09();      // 09
-		virtual void Unk_0A();      // 0A
-		virtual void Unk_0B();      // 0B
+		virtual ~FutBinaryFileC();                                                                   // 00
+		virtual void OpenForRead();                                                                  // 01 - PDB: FutBinaryFileC::openForRead(std::string&)
+		virtual bool OpenForOverwrite(std::string& a_string);                                        // 02
+		virtual void OpenForUpdate();                                                                // 03 - PDB: FutBinaryFileC::openForUpdate(std::string&)
+		virtual void OpenForAppend();                                                                // 04 - PDB: FutBinaryFileC::openForAppend(std::string&)
+		virtual bool WriteHeader(void* a_object, std::uint32_t a_number1, std::uint32_t a_number2);  // 05
+		virtual bool ReadHeader(void* a_object, std::uint32_t a_number1, std::uint32_t a_number2);   // 06
+		virtual void Write();                                                                        // 07 - PDB: FutBinaryFileC::write(void*,uint,uint)
+		virtual bool Read(void* a_object, std::uint32_t a_number1, std::uint32_t a_number2);         // 08
+		virtual bool Seek(std::int32_t a_number);                                                    // 09
+		virtual void Close();                                                                        // 0A
+		virtual void Unk_0B();                                                                       // 0B
 
 		// members
 		std::uint8_t unk08[0x48];  // 08

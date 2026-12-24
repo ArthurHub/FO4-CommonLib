@@ -15,10 +15,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpCharacterRigidBody };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05 - hknpCharacterRigidBody::checkSupport
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
+		virtual void Unk_04();                  // 04
+		virtual void CheckSupport();            // 05 - PDB: hknpCharacterRigidBody::checkSupport(hkStepInfo&,hknpCharacterSurfaceInfo&)
+		virtual void FindSupportingContacts();  // 06 - PDB: hknpBSCharacterRigidBody::findSupportingContacts(hkStepInfo&,hkArray<int,hkContainerHeapAllocator>&)
+		virtual void GetGround();               // 07 - PDB: hknpBSCharacterRigidBody::getGround(hkArray<int,hkContainerHeapAllocator>&,hknpCharacterSurfaceInfo&)
 
 		// members
 		std::uint8_t unk10[0x70];  // 10

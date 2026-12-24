@@ -15,8 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclBufferDefinition };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05 - hclBufferDefinition::checkBufferValidity
+		virtual void     Unk_04();                                  // 04
+		virtual hkResult CheckBufferValidity(hclBuffer* a_buffer);  // 05
 
 		// members
 		std::uint8_t unk10[0x38];  // 10

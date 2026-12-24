@@ -15,8 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDisplayGeometry };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual void BuildGeometry();         // 04 - PDB: hkDisplaySphere::buildGeometry(void)
+		virtual void GetWireframeGeometry();  // 05 - PDB: hkDisplaySphere::getWireframeGeometry(hkArrayBase<hkVector4f>&,hkMemoryAllocator&)
 
 		// members
 		std::uint8_t unk10[0x60];  // 10

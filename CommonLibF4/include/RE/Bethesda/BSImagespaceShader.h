@@ -19,11 +19,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSImagespaceShader };
 
 		// add
-		virtual void Unk_0D();  // 0D - BSImagespaceShader::SetupComputeShaderResources
-		virtual void Unk_0E();  // 0E
-		virtual void Unk_0F();  // 0F
-		virtual void Unk_10();  // 10 - BSImagespaceShader::Initialize
-		virtual void Unk_11();  // 11
+		virtual void SetupComputeShaderResources();  // 0D - PDB: BSImagespaceShader::SetupComputeShaderResources(bool)
+		virtual void Unk_0E();                       // 0E
+		virtual void Unk_0F();                       // 0F
+		virtual void Initialize();                   // 10 - PDB: BSImagespaceShader::Initialize(void)
+		virtual void Unk_11();                       // 11
 
 		// members
 		std::uint8_t unk1C8[0x78];  // 1C8

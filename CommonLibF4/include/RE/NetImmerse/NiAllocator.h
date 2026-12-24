@@ -12,16 +12,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiAllocator };
 
 		// add
-		virtual ~NiAllocator();  // 00
-		virtual void Unk_01();   // 01
-		virtual void Unk_02();   // 02
-		virtual void Unk_03();   // 03
-		virtual void Unk_04();   // 04
-		virtual void Unk_05();   // 05
-		virtual void Unk_06();   // 06
-		virtual void Unk_07();   // 07
-		virtual void Unk_08();   // 08
-		virtual void Unk_09();   // 09
+		virtual ~NiAllocator();             // 00
+		virtual void Allocate();            // 01 - PDB: BSNiAllocator::Allocate(unsigned___int64&,unsigned___int64&,NiMemEventType,bool,char*,int,char*)
+		virtual void Deallocate();          // 02 - PDB: BSNiAllocator::Deallocate(void*,NiMemEventType,unsigned___int64)
+		virtual void Reallocate();          // 03 - PDB: BSNiAllocator::Reallocate(void*,unsigned___int64&,unsigned___int64&,NiMemEventType,bool,unsigned___int64,char*,int,char*)
+		virtual void AllocateExternal();    // 04 - PDB: BSNiAllocator::AllocateExternal(unsigned___int64&,unsigned___int64&,NiMemEventType,bool,char*,int,char*)
+		virtual void DeallocateExternal();  // 05 - PDB: BSNiAllocator::DeallocateExternal(void*,NiMemEventType,unsigned___int64)
+		virtual void ReallocateExternal();  // 06 - PDB: BSNiAllocator::ReallocateExternal(void*,unsigned___int64&,unsigned___int64&,NiMemEventType,bool,unsigned___int64,char*,int,char*)
+		virtual void Initialize();          // 07 - PDB: NiStandardAllocator::Initialize(void)
+		virtual void Shutdown();            // 08
+		virtual void Unk_09();              // 09
 	};
 	static_assert(sizeof(NiAllocator) == 0x8);
 

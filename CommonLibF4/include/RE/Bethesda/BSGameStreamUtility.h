@@ -12,12 +12,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSGameStreamUtility };
 
 		// add
-		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05 - BSGameStreamUtility::doGetAllGameDataAvailable
+		virtual void Unk_00();                     // 00
+		virtual void Unk_01();                     // 01
+		virtual void Unk_02();                     // 02
+		virtual void Unk_03();                     // 03
+		virtual void Unk_04();                     // 04
+		virtual bool DoGetAllGameDataAvailable();  // 05
 
 		// members
 		std::uint8_t unk08[0x10];  // 08

@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~IAnimationEventDataForEachFunctor();  // 00
-		virtual void Unk_01();                         // 01
+		virtual void AnimationEventDataOperator();     // 01 - PDB: InteractionCombatDataCollectFunctor::AnimationEventDataOperator(ImportantEventData&)
 	};
 	static_assert(sizeof(IAnimationEventDataForEachFunctor) == 0x8);
 

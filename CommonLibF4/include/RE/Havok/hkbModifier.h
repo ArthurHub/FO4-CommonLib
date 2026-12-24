@@ -16,10 +16,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbModifier };
 
 		// add
-		virtual void Unk_17();  // 17
-		virtual void Unk_18();  // 18
-		virtual void Unk_19();  // 19
-		virtual void Unk_1A();  // 1A
+		virtual void Modify();                                                                          // 17 - PDB: hkbCharacterControllerModifier::modify(hkbContext&,hkbGeneratorOutput&)
+		virtual void PredictiveModify();                                                                // 18 - PDB: hkbJigglerModifier::predictiveModify(hkbContext&,hkbGeneratorOutput&,float)
+		virtual void ModifySyncInfo(hkbContext& a_context, hkbGeneratorSyncInfo& a_generatorSyncInfo);  // 19
+		virtual void ModifyPartitionInfo();                                                             // 1A - PDB: hkbMirrorModifier::modifyPartitionInfo(hkbContext&,hkbGeneratorPartitionInfo&)
 
 		// members
 		std::uint8_t unk50[0x8];  // 50

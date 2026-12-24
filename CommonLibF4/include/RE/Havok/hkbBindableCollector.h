@@ -12,8 +12,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbBindableCollector };
 
 		// add
-		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01
+		virtual void CollectBindable();  // 00 - PDB: hkbBindable::CacheBindablesCollector::collectBindable(hkbBindable*)
+		virtual void Unk_01();           // 01
 	};
 	static_assert(sizeof(hkbBindableCollector) == 0x8);
 }

@@ -71,7 +71,7 @@ namespace RE
 
 		// add
 		virtual ~bhkCharacterCollisionHandler();  // 00
-		virtual void Unk_01();                    // 01
+		virtual void HandleCharacterCollision();  // 01 - PDB: CharacterCollisionHandler::HandleCharacterCollision(bhkCharacterController&,bhkCharacterController&)
 	};
 	static_assert(sizeof(bhkCharacterCollisionHandler) == 0x8);
 
@@ -102,11 +102,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementAvoidanceManager };
 
 		// add
-		virtual ~IMovementAvoidanceManager();  // 00
-		virtual void Unk_01();                 // 01
-		virtual void Unk_02();                 // 02
-		virtual void Unk_03();                 // 03
-		virtual void Unk_04();                 // 04
+		virtual ~IMovementAvoidanceManager();                                                            // 00
+		virtual void GetNClosestActorsWithinRangeOfPoint();                                              // 01 - PDB: MovementAvoidanceManager::GetNClosestActorsWithinRangeOfPoint(NiPoint3&,float,IMovementAvoidanceManager::AvoidanceData*,uint)
+		virtual void Unk_02();                                                                           // 02
+		virtual void Unk_03();                                                                           // 03
+		virtual bool CanActorDetectActorForAvoidance(std::uint32_t a_number1, std::uint32_t a_number2);  // 04
 	};
 	static_assert(sizeof(IMovementAvoidanceManager) == 0x8);
 
@@ -137,11 +137,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementFormIDManager };
 
 		// add
-		virtual ~IMovementFormIDManager();  // 00
-		virtual void Unk_01();              // 01
-		virtual void Unk_02();              // 02
-		virtual void Unk_03();              // 03
-		virtual void Unk_04();              // 04
+		virtual ~IMovementFormIDManager();         // 00
+		virtual void GetMovementState();           // 01 - PDB: ProcessListMovementInterface::GetMovementState(uint)
+		virtual void Unk_02();                     // 02
+		virtual void ForEachMovementController();  // 03 - PDB: ProcessListMovementInterface::ForEachMovementController(IMovementControllerFunctor&)
+		virtual void Unk_04();                     // 04
 	};
 	static_assert(sizeof(IMovementFormIDManager) == 0x8);
 

@@ -15,9 +15,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkClassNameRegistry };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void Unk_04();          // 04
+		virtual void GetClassByName();  // 05 - PDB: hkStaticClassNameRegistry::getClassByName(char*)
+		virtual void GetClasses();      // 06 - PDB: hkDynamicClassNameRegistry::getClasses(hkArray<hkClass*,hkContainerHeapAllocator>&)
 	};
 	static_assert(sizeof(hkClassNameRegistry) == 0x10);
 
@@ -32,11 +32,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDynamicClassNameRegistry };
 
 		// add
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08 - hkDynamicClassNameRegistry::registerClass
-		virtual void Unk_09();  // 09 - hkDynamicClassNameRegistry::registerList
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B - hkDynamicClassNameRegistry::merge
+		virtual void Unk_07();         // 07
+		virtual void RegisterClass();  // 08 - PDB: hkDynamicClassNameRegistry::registerClass(hkClass*,char*)
+		virtual void RegisterList();   // 09 - PDB: hkDynamicClassNameRegistry::registerList(hkClass**)
+		virtual void Unk_0A();         // 0A
+		virtual void Merge();          // 0B - PDB: hkDynamicClassNameRegistry::merge(hkStringMap<hkClass*,hkContainerHeapAllocator>&)
 
 		// members
 		std::uint8_t unk10[0x20];  // 10

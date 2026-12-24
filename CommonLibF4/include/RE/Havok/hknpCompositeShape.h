@@ -33,8 +33,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpHeightFieldShape };
 
 		// add
-		virtual void Unk_1E();  // 1E
-		virtual void Unk_1F();  // 1F - hknpHeightFieldShape::getCoarseMinMax
+		virtual void GetQuadInfoAt();    // 1E - PDB: hknpCompressedHeightFieldShape::getQuadInfoAt(int,int,hkVector4f*,ushort*,uint*)
+		virtual void GetCoarseMinMax();  // 1F - PDB: hknpHeightFieldShape::getCoarseMinMax(int,int,int,hkVector4f*,hkVector4f*)
 
 		// members
 		std::uint8_t unk60[0x90];  // 60

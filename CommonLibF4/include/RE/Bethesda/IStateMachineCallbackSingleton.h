@@ -13,8 +13,8 @@ namespace RE
 
 		// add
 		virtual ~IStateMachineCallbackSingleton();  // 00
-		virtual void Unk_01();                      // 01
-		virtual void Unk_02();                      // 02
+		virtual void OnActivateImpl();              // 01 - PDB: BSStateMachineCallbackSingleton::OnActivateImpl(hkbContext&,hkbStateMachine&)
+		virtual void OnDeactivateImpl();            // 02 - PDB: BSStateMachineCallbackSingleton::OnDeactivateImpl(hkbContext&,hkbStateMachine&)
 	};
 	static_assert(sizeof(IStateMachineCallbackSingleton) == 0x8);
 }

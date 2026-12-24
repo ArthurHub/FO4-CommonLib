@@ -17,11 +17,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkTypeInfoRegistry };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05 - hkTypeInfoRegistry::finishLoadedObject
-		virtual void Unk_06();  // 06 - hkTypeInfoRegistry::cleanupLoadedObject
-		virtual void Unk_07();  // 07 - hkTypeInfoRegistry::merge
-		virtual void Unk_08();  // 08
+		virtual void Unk_04();               // 04
+		virtual void FinishLoadedObject();   // 05 - PDB: hkTypeInfoRegistry::finishLoadedObject(void*,char*)
+		virtual void CleanupLoadedObject();  // 06 - PDB: hkTypeInfoRegistry::cleanupLoadedObject(void*,char*)
+		virtual void Merge();                // 07 - PDB: hkTypeInfoRegistry::merge(hkTypeInfoRegistry&)
+		virtual void Unk_08();               // 08
 
 		// members
 		std::uint8_t unk10[0x20];  // 10

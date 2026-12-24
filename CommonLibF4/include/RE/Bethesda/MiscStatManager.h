@@ -38,7 +38,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MiscStatManager__IMiscStatVisitor };
 
 		// add
-		virtual void Unk_00();  // 00
+		virtual void Visit();  // 00 - PDB: MiscStatManager::FindStatByCRC::Visit(BSFixedString&,BSFixedString&,MiscStatManager::MISC_STAT_TYPE,int,bool)
 	};
 	static_assert(sizeof(MiscStatManager::IMiscStatVisitor) == 0x8);
 }

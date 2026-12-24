@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleEngine };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void CalcEngineInfo();  // 04 - PDB: hknpVehicleDefaultEngine::calcEngineInfo(float,hknpVehicleInstance*,hknpVehicleDriverInput::FilteredDriverInputOutput&,hknpVehicleTransmission::TransmissionOutput&,hknpVehicleEngine::EngineOutput&)
 	};
 	static_assert(sizeof(hknpVehicleEngine) == 0x10);
 

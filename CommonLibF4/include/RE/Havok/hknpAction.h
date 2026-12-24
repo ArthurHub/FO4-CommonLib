@@ -116,12 +116,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleInstance };
 
 		// add
-		virtual void Unk_0A();  // 0A - hknpVehicleInstance::init
-		virtual void Unk_0B();  // 0B - hknpVehicleInstance::calcCurrentPositionAndRotation
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D - hknpVehicleInstance::calcKMPH
-		virtual void Unk_0E();  // 0E - hknpVehicleInstance::calcMPH
-		virtual void Unk_0F();  // 0F
+		virtual void  Init();                            // 0A - PDB: hknpVehicleInstance::init(void)
+		virtual void  CalcCurrentPositionAndRotation();  // 0B - PDB: hknpVehicleInstance::calcCurrentPositionAndRotation(hkTransformf&,hknpVehicleSuspension*,int,hkVector4f&,hkQuaternionf&)
+		virtual void  Unk_0C();                          // 0C
+		virtual float CalcKMPH();                        // 0D
+		virtual float CalcMPH();                         // 0E
+		virtual void  Unk_0F();                          // 0F
 
 		// members
 		std::uint8_t unk20[0x100];  // 20

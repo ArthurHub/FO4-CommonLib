@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbSceneModifier };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void Modify();  // 04 - PDB: hkbFootIkSceneModifier::modify(hkbSceneCharacters&,float)
 	};
 	static_assert(sizeof(hkbSceneModifier) == 0x10);
 

@@ -14,21 +14,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::bhkICharOrientationController };
 
 		// add
-		virtual ~bhkICharOrientationController();  // 00
-		virtual void Unk_01();                     // 01
-		virtual void Unk_02();                     // 02
-		virtual void Unk_03();                     // 03
-		virtual void Unk_04();                     // 04
-		virtual void Unk_05();                     // 05
-		virtual void Unk_06();                     // 06
-		virtual void Unk_07();                     // 07
-		virtual void Unk_08();                     // 08
-		virtual void Unk_09();                     // 09
-		virtual void Unk_0A();                     // 0A
-		virtual void Unk_0B();                     // 0B
-		virtual void Unk_0C();                     // 0C
-		virtual void Unk_0D();                     // 0D
-		virtual void Unk_0E();                     // 0E
+		virtual ~bhkICharOrientationController();            // 00
+		virtual void SetSizeImpl();                          // 01 - PDB: bhkBipedOrientationController::SetSizeImpl(bhkCharacterController&,float)
+		virtual void UpdateSupportQueryLocationsImpl();      // 02 - PDB: bhkQuadOrientationController::UpdateSupportQueryLocationsImpl(bhkCharacterController&)
+		virtual void AddToClosestSupportImpl();              // 03 - PDB: bhkQuadOrientationController::AddToClosestSupportImpl(hkVector4f&)
+		virtual void AdjustCastBasedOnSupportImpl();         // 04 - PDB: bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterController&,hkVector4f&,hkVector4f&)
+		virtual void AdjustMovingBumpedObjectImpl();         // 05 - PDB: bhkBipedOrientationController::AdjustMovingBumpedObjectImpl(bhkCharacterController&,hkVector4f&,float,hkVector4f&)
+		virtual void ApplyRotationForBumpedCharacterImpl();  // 06 - PDB: bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(bhkCharacterController&,hkContactPoint&,bhkCharacterController&)
+		virtual void Unk_07();                               // 07
+		virtual void CalculatePitchAndRollImpl();            // 08 - PDB: bhkBipedOrientationController::CalculatePitchAndRollImpl(bhkCharacterController&)
+		virtual void Unk_09();                               // 09
+		virtual void Unk_0A();                               // 0A
+		virtual void Unk_0B();                               // 0B
+		virtual void Unk_0C();                               // 0C
+		virtual void Unk_0D();                               // 0D
+		virtual void Unk_0E();                               // 0E
 	};
 	static_assert(sizeof(bhkICharOrientationController) == 0x8);
 

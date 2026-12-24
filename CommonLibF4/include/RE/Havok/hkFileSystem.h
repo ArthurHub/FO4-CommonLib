@@ -5,6 +5,7 @@
 
 namespace RE
 {
+	class hkStreamWriter;
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -17,12 +18,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkFileSystem };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
+		virtual void OpenReader();      // 04 - PDB: hkWin32FileSystem::openReader(char*,hkFileSystem::OpenFlags)
+		virtual void OpenWriter();      // 05 - PDB: hkWin32FileSystem::openWriter(char*,hkFileSystem::OpenFlags)
+		virtual void Unk_06();          // 06
+		virtual void Unk_07();          // 07
+		virtual void Stat();            // 08 - PDB: hkWin32FileSystem::stat(char*,hkFileSystem::Entry&)
+		virtual void CreateIterator();  // 09 - PDB: hkWin32FileSystem::createIterator(char*,char*)
 	};
 	static_assert(sizeof(hkFileSystem) == 0x10);
 
@@ -49,7 +50,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HavokStreambufFactory };
 
 		// add
-		virtual void Unk_0A();  // 0A - HavokStreambufFactory::openWriter
+		virtual hkStreamWriter* OpenWriter(const char* a_name);  // 0A
 	};
 	static_assert(sizeof(HavokStreambufFactory) == 0x10);
 }

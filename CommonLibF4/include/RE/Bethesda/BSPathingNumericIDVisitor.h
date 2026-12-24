@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~BSPathingNumericIDVisitor();  // 00
-		virtual void Unk_01();                 // 01
+		virtual void FixupNumericID();         // 01 - PDB: PathingNumericIDVisitor::FixupNumericID(uint&)
 	};
 	static_assert(sizeof(BSPathingNumericIDVisitor) == 0x8);
 

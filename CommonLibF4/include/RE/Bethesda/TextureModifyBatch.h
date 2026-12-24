@@ -16,7 +16,7 @@ namespace RE
 			// add
 			virtual ~TextureModifyBatch();  // 00
 			virtual void Unk_01();          // 01
-			virtual void Unk_02();          // 02
+			virtual void Cleanup();         // 02 - PDB: BSTextureStreamer::TextureModifyBatchNoLimit::Cleanup(void)
 
 			// members
 			std::uint8_t unk08[0x10];  // 08

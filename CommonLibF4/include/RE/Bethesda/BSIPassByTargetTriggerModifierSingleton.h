@@ -13,9 +13,9 @@ namespace RE
 
 		// add
 		virtual ~BSIPassByTargetTriggerModifierSingleton();  // 00
-		virtual void Unk_01();                               // 01
-		virtual void Unk_02();                               // 02
-		virtual void Unk_03();                               // 03
+		virtual bool GetEnabledImpl(hkbContext& a_context);  // 01
+		virtual void GetInfoImpl();                          // 02 - PDB: BSPassByTargetTriggerModifierInterface::GetInfoImpl(hkbContext&,hkVector4f&,hkVector4f&)
+		virtual void GetMovementDirectionImpl();             // 03 - PDB: BSPassByTargetTriggerModifierInterface::GetMovementDirectionImpl(hkbContext&,hkVector4f&)
 	};
 	static_assert(sizeof(BSIPassByTargetTriggerModifierSingleton) == 0x8);
 }

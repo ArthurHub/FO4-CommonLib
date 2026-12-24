@@ -17,11 +17,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkBuiltinTypeRegistry };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07 - hkBuiltinTypeRegistry::addType
-		virtual void Unk_08();  // 08
+		virtual void Unk_04();        // 04
+		virtual void Unk_05();        // 05
+		virtual void Unk_06();        // 06
+		virtual void AddType();       // 07 - PDB: hkBuiltinTypeRegistry::addType(hkTypeInfo*,hkClass*)
+		virtual void Reinitialize();  // 08 - PDB: hkDefaultBuiltinTypeRegistry::reinitialize(void)
 	};
 	static_assert(sizeof(hkBuiltinTypeRegistry) == 0x10);
 

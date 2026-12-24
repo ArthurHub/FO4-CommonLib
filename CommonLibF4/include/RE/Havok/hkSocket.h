@@ -19,16 +19,16 @@ namespace RE
 		class WriterAdapter;
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D - hkSocket::getAddress
+		virtual void Unk_04();            // 04
+		virtual void Close();             // 05 - PDB: hkBsdSocket::close(void)
+		virtual void Read();              // 06 - PDB: hkBsdSocket::read(void*,int)
+		virtual void Write();             // 07 - PDB: hkBsdSocket::write(void*,int)
+		virtual void Connect();           // 08 - PDB: hkBsdSocket::connect(char*,int)
+		virtual void Listen();            // 09 - PDB: hkBsdSocket::listen(int)
+		virtual void AsyncSelect();       // 0A - PDB: hkBsdSocket::asyncSelect(void*,uint,hkSocket::SOCKET_EVENTS)
+		virtual void Unk_0B();            // 0B
+		virtual void PollForNewClient();  // 0C - PDB: hkBsdSocket::pollForNewClient(void)
+		virtual void GetAddress();        // 0D - PDB: hkSocket::getAddress(hkStringBuf&,int&)
 
 		// members
 		std::uint8_t unk10[0x30];  // 10

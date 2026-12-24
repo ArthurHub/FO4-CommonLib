@@ -55,12 +55,12 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSScript__IStore };
 
 			// add
-			virtual void Unk_06();  // 06
-			virtual void Unk_07();  // 07
-			virtual void Unk_08();  // 08
-			virtual void Unk_09();  // 09
-			virtual void Unk_0A();  // 0A
-			virtual void Unk_0B();  // 0B
+			virtual void Unk_06();    // 06
+			virtual void Close();     // 07 - PDB: GameScript::Store::Close(void)
+			virtual void Unk_08();    // 08
+			virtual void Unk_09();    // 09
+			virtual void Unk_0A();    // 0A
+			virtual bool GetIsEOS();  // 0B
 		};
 		static_assert(sizeof(IStore) == 0x20);
 	}

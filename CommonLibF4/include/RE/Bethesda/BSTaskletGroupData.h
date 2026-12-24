@@ -13,11 +13,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSTaskletGroupData };
 
 		// add
-		virtual ~BSTaskletGroupData();  // 00
-		virtual void Unk_01();          // 01
-		virtual void Unk_02();          // 02
-		virtual void Unk_03();          // 03
-		virtual void Unk_04();          // 04
+		virtual ~BSTaskletGroupData();     // 00
+		virtual void WaitForCompletion();  // 01 - PDB: BSWin32TaskletGroupData::WaitForCompletion(bool)
+		virtual void Cancel();             // 02 - PDB: BSWin32TaskletGroupData::Cancel(void)
+		virtual void ForceProcess();       // 03 - PDB: BSWin32TaskletGroupData::ForceProcess(float)
+		virtual void Unk_04();             // 04
 	};
 	static_assert(sizeof(BSTaskletGroupData) == 0x8);
 

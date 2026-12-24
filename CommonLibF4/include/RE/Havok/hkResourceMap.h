@@ -12,8 +12,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkResourceMap };
 
 		// add
-		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01 - hkResourceMap::`vector_deleting_destructor'
+		virtual void FindObjectByName();  // 00 - PDB: hkContainerResourceMap::findObjectByName(char*,hkClass**)
+		virtual ~hkResourceMap();         // 01
 	};
 	static_assert(sizeof(hkResourceMap) == 0x8);
 

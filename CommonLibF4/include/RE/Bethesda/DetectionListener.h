@@ -15,9 +15,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::DetectionListener };
 
 		// add
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
+		virtual void DetectionUpdated();  // 02 - PDB: DetectionCollector::DetectionUpdated(ActorKnowledge*)
+		virtual void Unk_03();            // 03
+		virtual void Unk_04();            // 04
 	};
 	static_assert(sizeof(DetectionListener) == 0x10);
 
@@ -50,7 +50,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::DetectionCollector };
 
 		// add
-		virtual void Unk_05();  // 05
+		virtual void DetectionFinished();  // 05 - PDB: DisguiseEffect::DetectionChecker::DetectionFinished(void)
 
 		// members
 		std::uint8_t unk10[0x20];  // 10

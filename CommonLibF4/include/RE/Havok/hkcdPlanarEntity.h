@@ -18,7 +18,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkcdPlanarEntity };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void ExtractGeometry(hkGeometry& a_geometry);  // 04
 
 		// members
 		std::uint8_t unk10[0x8];  // 10
