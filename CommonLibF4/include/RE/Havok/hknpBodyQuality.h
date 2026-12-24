@@ -42,6 +42,21 @@ namespace RE
 	static_assert(sizeof(hknpBodyQuality) == 0x10);
 
 	/**
+	 * What hknpBodyQualityLibrary::Initialize sets the qualities from. The world's constructor fills it from its
+	 * hknpWorldCinfo: unitScale, the two welding flags, and enableContactCaching when the contact solver is kStream.
+	 */
+	struct hknpBodyQualityLibraryCinfo
+	{
+	public:
+		// members
+		float  unitScale;                        // 00
+		hkBool enableWeldingForDefaultObjects;   // 04
+		hkBool enableWeldingForCriticalObjects;  // 05
+		hkBool enableContactCaching;             // 06
+	};
+	static_assert(sizeof(hknpBodyQualityLibraryCinfo) == 0x8);
+
+	/**
 	 * A world's 32 body qualities, by hknpBodyQualityId.
 	 */
 	class __declspec(novtable) hknpBodyQualityLibrary :
@@ -50,6 +65,19 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hknpBodyQualityLibrary };
 		static constexpr auto VTABLE{ VTABLE::hknpBodyQualityLibrary };
+
+		/**
+		 * Resets the 32 qualities to Havok's presets, which the world's constructor does: quality i gets priority 10 i, and
+		 * fixed flags and thresholds (unitScale changes nothing). enableContactCaching adds kEnableContactCaching to the
+		 * supported flags of every quality but 5 and 8 to 11; the welding flags add neighbour welding to the requested flags
+		 * of quality 3 (default objects) and 7 (critical objects).
+		 */
+		void Initialize(const hknpBodyQualityLibraryCinfo& a_cinfo)
+		{
+			using func_t = decltype(&hknpBodyQualityLibrary::Initialize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(959194, 2258930) };  // VR: checked
+			func(this, a_cinfo);
+		}
 
 		// members
 		hkSignal1<hknpBodyQualityId> qualityModifiedSignal;  // 10

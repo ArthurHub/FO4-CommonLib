@@ -1,10 +1,27 @@
 #pragma once
 
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 
 namespace RE
 {
 	class hkDataObjectImpl;
+
+	// a member of a tagged-data object: the game passes a pointer to its member record
+	struct _hkDataObject_MemberHandle;
+
+	/**
+	 * One member of one tagged-data object, as hkDataObjectImpl::AccessByName gives it back: the object and the member.
+	 * 0x10: StructArrayImplementation::Object's AccessByName writes both qwords of it on all four runtimes.
+	 */
+	struct hkDataObject_Value
+	{
+	public:
+		// members
+		hkDataObjectImpl*           impl;    // 00
+		_hkDataObject_MemberHandle* handle;  // 08
+	};
+	static_assert(sizeof(hkDataObject_Value) == 0x10);
 
 	/**
 	 * The reference count Havok's tagged-data objects share: a vtable and the count. 0x10 on every runtime by its own
@@ -196,6 +213,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::StructArrayImplementation };
 		static constexpr auto VTABLE{ VTABLE::StructArrayImplementation };
 
+		class Object;
+
 		// members
 		std::uint8_t unk10[0x30];  // 10
 	};
@@ -316,36 +335,38 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataObjectImpl };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
-		virtual void Unk_0F();  // 0F
-		virtual void Unk_10();  // 10
-		virtual void Unk_11();  // 11
-		virtual void Unk_12();  // 12
-		virtual void Unk_13();  // 13
-		virtual void Unk_14();  // 14
-		virtual void Unk_15();  // 15
-		virtual void Unk_16();  // 16
-		virtual void Unk_17();  // 17
-		virtual void Unk_18();  // 18
-		virtual void Unk_19();  // 19
-		virtual void Unk_1A();  // 1A
-		virtual void Unk_1B();  // 1B
-		virtual void Unk_1C();  // 1C
-		virtual void Unk_1D();  // 1D
-		virtual void Unk_1E();  // 1E
+		virtual void               Unk_01();                                                           // 01
+		virtual void               Unk_02();                                                           // 02
+		virtual hkDataObject_Value AccessByName(const char* a_name);                                   // 03
+		virtual hkBool32           HasMember(const char* a_name);                                      // 04
+		virtual void               Unk_05();                                                           // 05
+		virtual void               Unk_06();                                                           // 06
+		virtual void               Unk_07();                                                           // 07
+		virtual void               Unk_08();                                                           // 08
+		virtual void               Unk_09();                                                           // 09
+		virtual hkDataArrayImpl*   AsArray(_hkDataObject_MemberHandle* a_handle);                      // 0A
+		virtual const char*        AsString(_hkDataObject_MemberHandle* a_handle);                     // 0B
+		virtual std::int64_t       AsInt(_hkDataObject_MemberHandle* a_handle);                        // 0C
+		virtual void               Unk_0D();                                                           // 0D
+		virtual const float*       AsVec(_hkDataObject_MemberHandle* a_handle, std::int32_t a_count);  // 0E
+		virtual float              AsReal(_hkDataObject_MemberHandle* a_handle);                       // 0F
+		// MSVC lays a name's overloaded virtuals out in the reverse of their declared order: declared from the
+		// highest slot down, each call reaches the game's slot
+		virtual void Assign(_hkDataObject_MemberHandle* a_handle, const hkDataObject_Value& a_value);            // 18
+		virtual void Assign(_hkDataObject_MemberHandle* a_handle, hkDataObjectImpl* a_value);                    // 17
+		virtual void Assign(_hkDataObject_MemberHandle* a_handle, hkDataArrayImpl* a_value);                     // 16
+		virtual void Assign(_hkDataObject_MemberHandle* a_handle, const char* a_value);                          // 15
+		virtual void Assign(_hkDataObject_MemberHandle* a_handle, float a_value);                                // 14
+		virtual void Assign(_hkDataObject_MemberHandle* a_handle, hkHalf a_value);                               // 13
+		virtual void Assign(_hkDataObject_MemberHandle* a_handle, const float* a_values, std::int32_t a_count);  // 12
+		virtual void Assign(_hkDataObject_MemberHandle* a_handle, std::int32_t a_value);                         // 11
+		virtual void Assign(_hkDataObject_MemberHandle* a_handle, std::int64_t a_value);                         // 10
+		virtual void Unk_19();                                                                                   // 19
+		virtual void Unk_1A();                                                                                   // 1A
+		virtual void Unk_1B();                                                                                   // 1B
+		virtual void Unk_1C();                                                                                   // 1C
+		virtual void Unk_1D();                                                                                   // 1D
+		virtual void Unk_1E();                                                                                   // 1E
 	};
 	static_assert(sizeof(hkDataObjectImpl) == 0x10);
 
@@ -379,4 +400,51 @@ namespace RE
 	};
 	static_assert(sizeof(hkDataObjectNative) == 0x30);
 
+	/**
+	 * One element of a StructArrayImplementation as a tagged-data object. The array's slot 15 makes one on the Havok heap
+	 * (0x20, with the array and the index); each member access goes to the array's column of that member at the index.
+	 */
+	class __declspec(novtable) StructArrayImplementation::Object :
+		public hkDataObjectImpl  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::StructArrayImplementation__Object };
+		static constexpr auto VTABLE{ VTABLE::StructArrayImplementation__Object };
+
+		// override (hkDataObjectImpl)
+		hkDataObject_Value AccessByName(const char* a_name) override;                                   // 03
+		hkBool32           HasMember(const char* a_name) override;                                      // 04
+		hkDataArrayImpl*   AsArray(_hkDataObject_MemberHandle* a_handle) override;                      // 0A
+		const char*        AsString(_hkDataObject_MemberHandle* a_handle) override;                     // 0B
+		std::int64_t       AsInt(_hkDataObject_MemberHandle* a_handle) override;                        // 0C
+		const float*       AsVec(_hkDataObject_MemberHandle* a_handle, std::int32_t a_count) override;  // 0E
+		float              AsReal(_hkDataObject_MemberHandle* a_handle) override;                       // 0F
+
+		// add
+		/**
+		 * The array's interned copy of a_name, written to a_result (the game returns it as a one-pointer class through
+		 * the hidden result place); HasMember compares member names with it.
+		 */
+		virtual const char** Intern(const char** a_result, const char* a_name);  // 1F
+		virtual void         Unk_20();                                           // 20
+		virtual hkHalf       AsHalf(_hkDataObject_MemberHandle* a_handle);       // 21
+
+		// MSVC groups a name's new virtuals at its first declaration in the class, in reverse declared order, so the
+		// two new Assigns come first, from the highest slot down; the overrides keep hkDataObjectImpl's slots
+		virtual void Assign(_hkDataObject_MemberHandle* a_handle, std::int8_t a_value);                                   // 23
+		virtual void Assign(_hkDataObject_MemberHandle* a_handle, std::int16_t a_value);                                  // 22
+		void         Assign(_hkDataObject_MemberHandle* a_handle, const hkDataObject_Value& a_value) override;            // 18
+		void         Assign(_hkDataObject_MemberHandle* a_handle, hkDataObjectImpl* a_value) override;                    // 17
+		void         Assign(_hkDataObject_MemberHandle* a_handle, hkDataArrayImpl* a_value) override;                     // 16
+		void         Assign(_hkDataObject_MemberHandle* a_handle, const char* a_value) override;                          // 15
+		void         Assign(_hkDataObject_MemberHandle* a_handle, float a_value) override;                                // 14
+		void         Assign(_hkDataObject_MemberHandle* a_handle, const float* a_values, std::int32_t a_count) override;  // 12
+		void         Assign(_hkDataObject_MemberHandle* a_handle, std::int32_t a_value) override;                         // 11
+		void         Assign(_hkDataObject_MemberHandle* a_handle, std::int64_t a_value) override;                         // 10
+
+		// members
+		StructArrayImplementation* owner;  // 10
+		std::int32_t               index;  // 18
+	};
+	static_assert(sizeof(StructArrayImplementation::Object) == 0x20);
 }

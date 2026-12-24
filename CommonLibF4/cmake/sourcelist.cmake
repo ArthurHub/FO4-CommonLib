@@ -562,7 +562,9 @@ set(SOURCES
 	include/RE/Havok/hkBuiltinTypeRegistry.h
 	include/RE/Havok/hkClassNameRegistry.h
 	include/RE/Havok/hkCommandRouter.h
+	include/RE/Havok/hkContainerDebugAllocator.h
 	include/RE/Havok/hkContainerHeapAllocator.h
+	include/RE/Havok/hkContainerTempAllocator.h
 	include/RE/Havok/hkCriticalSection.h
 	include/RE/Havok/hkDataObjectImpl.h
 	include/RE/Havok/hkDataWorld.h
@@ -731,6 +733,7 @@ set(SOURCES
 	include/RE/Havok/hkbGetWorldFromModelModifierInternalState.h
 	include/RE/Havok/hkbHandIkDriver.h
 	include/RE/Havok/hkbHandIkDriverInfo.h
+	include/RE/Havok/hkbInternal.h
 	include/RE/Havok/hkbJigglerModifierInternalState.h
 	include/RE/Havok/hkbLayerGeneratorInternalState.h
 	include/RE/Havok/hkbLinkedSymbolInfo.h

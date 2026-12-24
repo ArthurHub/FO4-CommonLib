@@ -51,6 +51,41 @@ namespace RE
 			kFreezeBody = 2
 		};
 
+		// SetSolverType's presets: 2, 4 or 8 solver iterations, each soft, medium or hard (solverTau and solverDamp)
+		enum class SolverType
+		{
+			kInvalid = 0,
+			k2ItersSoft = 1,
+			k2ItersMedium = 2,
+			k2ItersHard = 3,
+			k4ItersSoft = 4,
+			k4ItersMedium = 5,
+			k4ItersHard = 6,
+			k8ItersSoft = 7,
+			k8ItersMedium = 8,
+			k8ItersHard = 9
+		};
+
+		/**
+		 * Sets broadPhaseAabb to the cube of side a_size centred on the origin.
+		 */
+		void SetBroadPhaseSize(float a_size)
+		{
+			using func_t = decltype(&hknpWorldCinfo::SetBroadPhaseSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(62806, 2257395) };  // VR: checked
+			func(this, a_size);
+		}
+
+		/**
+		 * Sets solverIterations, solverTau and solverDamp to a preset; a value out of range changes nothing.
+		 */
+		void SetSolverType(SolverType a_type)
+		{
+			using func_t = decltype(&hknpWorldCinfo::SetSolverType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1113097, 2257396) };  // VR: checked
+			func(this, a_type);
+		}
+
 		// members
 		std::int32_t                                    bodyBufferCapacity;                    // 00
 		hknpBody*                                       userBodyBuffer;                        // 08

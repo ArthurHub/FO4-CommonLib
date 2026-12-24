@@ -43,6 +43,7 @@
 #include "RE/Havok/hkMemoryRouter.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpBodyId.h"
+#include "RE/Havok/hknpConstraintId.h"
 
 namespace RE
 {
@@ -88,6 +89,29 @@ namespace RE
 	struct hknpConstraint
 	{
 	public:
+		/**
+		 * Fills the constraint from a_cinfo, as hknpWorld::CreateConstraint does for its row: takes a reference to the
+		 * constraint data (releasing the one it held), copies the bodies and a_id, and allocates the solver's runtime
+		 * buffer from the thread's Havok heap when the data needs one.
+		 */
+		void Init(const hknpConstraintCinfo& a_cinfo, hknpConstraintId a_id)
+		{
+			using func_t = decltype(&hknpConstraint::Init);
+			static REL::Relocation<func_t> func{ REL::RelocationID(269044, 2258787) };  // VR: checked
+			func(this, a_cinfo, a_id);
+		}
+
+		/**
+		 * The game's deleting destructor: frees the runtime buffer to the thread's Havok heap, releases constraintData,
+		 * and frees the constraint itself (0x38 bytes, Havok heap) when bit 0 of a_flags is set.
+		 */
+		void Destroy(std::uint32_t a_flags)
+		{
+			using func_t = decltype(&hknpConstraint::Destroy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1273873, 2255806) };  // VR: checked
+			func(this, a_flags);
+		}
+
 		std::uint32_t      bodyIdA;         // 00 — first body
 		std::uint32_t      bodyIdB;         // 04 — second body
 		hkpConstraintData* constraintData;  // 08 — ref-counted constraint data

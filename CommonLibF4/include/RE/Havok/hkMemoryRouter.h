@@ -72,6 +72,16 @@ namespace RE
 			return *reinterpret_cast<const std::int32_t*>(static_cast<const std::byte*>(a_memory) - 8);
 		}
 
+		/**
+		 * Resets the peak statistics of the router's debug, heap, solver and temp allocators (each one's slot 0A).
+		 */
+		void ResetPeakMemoryStatistics()
+		{
+			using func_t = decltype(&hkMemoryRouter::ResetPeakMemoryStatistics);
+			static REL::Relocation<func_t> func{ REL::VariantID(290373, 2255549, 0x1534D50) };  // VR: checked
+			func(this);
+		}
+
 		void                 SetDebug(Allocator* a_val) noexcept { debug = a_val; }
 		void                 SetHeap(Allocator* a_val) noexcept { heap = a_val; }
 		void                 SetSolver(Allocator* a_val) noexcept { solver = a_val; }
