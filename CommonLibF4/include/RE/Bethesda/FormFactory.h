@@ -163,8 +163,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IFormFactory__IFactoryVisitor };
 
 		// add
-		virtual ~IFactoryVisitor();  // 00
-		virtual void Unk_01();       // 01
+		virtual ~IFactoryVisitor() = default;  // 00
+
+		/**
+		 * Called with each factory VisitFormFactories / VisitObjectFactories walks; they go on while it answers kContinue.
+		 */
+		virtual BSContainer::ForEachResult VisitFactory(IFormFactory& a_factory) = 0;  // 01
 	};
 	static_assert(sizeof(IFormFactory::IFactoryVisitor) == 0x8);
 
