@@ -501,7 +501,8 @@ namespace RE
 
 		/**
 		 * Unregisters menuObj as the menu's code object (UnregisterCodeObject) and releases it: menuObj is undefined
-		 * after. A menu's destruction does this; the movie's code can't call the menu any more.
+		 * after, and the movie's code can't call the menu any more. The engine never calls it: IMenu's destructor
+		 * only releases menuObj, without unregistering it.
 		 */
 		void ReleaseMenuCodeObject()
 		{

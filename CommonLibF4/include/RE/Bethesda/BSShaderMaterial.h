@@ -175,30 +175,30 @@ namespace RE
 		}
 
 		// members
-		NiColor                        specularColor;                  // 38
-		NiPointer<NiTexture>           diffuseTexture;                 // 40
-		NiPointer<NiTexture>           normalTexture;                  // 48
-		NiPointer<NiTexture>           rimSoftLightingTexture;         // 50
-		NiPointer<NiTexture>           smoothnessSpecMaskTexture;      // 58
-		NiPointer<NiTexture>           lookupTexture;                  // 60
-		BSGraphics::TextureAddressMode textureClampMode;               // 68
-		NiPointer<BSTextureSet>        textureSet;                     // 70
-		float                          materialAlpha;                  // 74
-		float                          refractionPower;                // 78
-		float                          smoothness;                     // 7C
-		float                          specularColorScale;             // 80
-		float                          fresnelPower;                   // 84
-		float                          wetnessControl_SpecScale;       // 88
-		float                          wetnessControl_SpecPowerScale;  // 8C
-		float                          wetnessControl_SpecMin;         // 90
-		float                          wetnessControl_EnvMapScale;     // 94
-		float                          wetnessControl_FresnelPower;    // 98
-		float                          wetnessControl_Metalness;       // 9C
-		float                          subSurfaceLightRolloff;         // A0
-		float                          rimLightPower;                  // A4
-		float                          backLightPower;                 // A8
-		float                          lookupScale;                    // AC
-		BSNonReentrantSpinLock         loadTextureSetLock;             // B0
+		NiColor                        specularColor;                  // 38 (VR 28)
+		NiPointer<NiTexture>           diffuseTexture;                 // 48 (VR 38)
+		NiPointer<NiTexture>           normalTexture;                  // 50 (VR 40)
+		NiPointer<NiTexture>           rimSoftLightingTexture;         // 58 (VR 48)
+		NiPointer<NiTexture>           smoothnessSpecMaskTexture;      // 60 (VR 50)
+		NiPointer<NiTexture>           lookupTexture;                  // 68 (VR 58)
+		BSGraphics::TextureAddressMode textureClampMode;               // 70 (VR 60)
+		NiPointer<BSTextureSet>        textureSet;                     // 78 (VR 68)
+		float                          materialAlpha;                  // 80 (VR 70)
+		float                          refractionPower;                // 84 (VR 74)
+		float                          smoothness;                     // 88 (VR 78)
+		float                          specularColorScale;             // 8C (VR 7C)
+		float                          fresnelPower;                   // 90 (VR 80)
+		float                          wetnessControl_SpecScale;       // 94 (VR 84)
+		float                          wetnessControl_SpecPowerScale;  // 98 (VR 88)
+		float                          wetnessControl_SpecMin;         // 9C (VR 8C)
+		float                          wetnessControl_EnvMapScale;     // A0 (VR 90)
+		float                          wetnessControl_FresnelPower;    // A4 (VR 94)
+		float                          wetnessControl_Metalness;       // A8 (VR 98)
+		float                          subSurfaceLightRolloff;         // AC (VR 9C)
+		float                          rimLightPower;                  // B0 (VR A0)
+		float                          backLightPower;                 // B4 (VR A4)
+		float                          lookupScale;                    // B8 (VR A8)
+		BSNonReentrantSpinLock         loadTextureSetLock;             // BC (VR AC)
 	};
 	// VR: the same members 0x10 lower, after the smaller base (Fallout4VR.exe: Create 0x280D140 allocates 0xB0,
 	// CopyMembers 0x280BB10 copies specularColor at 0x28 through lookupScale at 0xA8)
