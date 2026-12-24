@@ -113,7 +113,7 @@ namespace RE
 		*/
 		[[nodiscard]] static float GetFrequencyMS()
 		{
-			static REL::Relocation<float*> frequency{ REL::RelocationID(711608, 2666309) };  // VR: checked
+			static REL::Relocation<float*> frequency{ REL::RelocationID(711608, 2666309) };  // VR: tested
 			return *frequency;
 		}
 	};

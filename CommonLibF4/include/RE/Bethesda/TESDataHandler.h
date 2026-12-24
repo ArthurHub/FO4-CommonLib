@@ -661,14 +661,14 @@ namespace RE
 		inline void RegisterPSGRegisteredEvent(BSTEventSink<PSGRegisteredEvent>* a_sink)
 		{
 			using func_t = decltype(&RegisterPSGRegisteredEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(1156048, 2275303, 0x1D02270) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1156048, 2275303, 0x1D02270) };  // VR: tested
 			return func(a_sink);
 		}
 
 		inline void UnregisterPSGRegisteredEvent(BSTEventSink<PSGRegisteredEvent>* a_sink)
 		{
 			using func_t = decltype(&UnregisterPSGRegisteredEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(451026, 2275304, 0x1D02290) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(451026, 2275304, 0x1D02290) };  // VR: tested
 			return func(a_sink);
 		}
 	}

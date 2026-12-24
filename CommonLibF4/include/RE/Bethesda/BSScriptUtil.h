@@ -1532,7 +1532,7 @@ namespace RE::BSScript
 		}
 		const ArrayWrapper<Variable> arguments{ a_args, *this };
 		using func_t = void (*)(IVirtualMachine*, std::uint32_t, Object*, const BSFixedString&, ArrayWrapper<Variable>);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1229796, 2252812) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1229796, 2252812) };  // VR: tested
 		func(this, 0, a_sender.get(), a_eventName, arguments);
 		return true;
 	}

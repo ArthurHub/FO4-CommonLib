@@ -13,14 +13,14 @@ namespace RE
 		inline void RegisterSink(BSTEventSink<Event>* a_sink)
 		{
 			using func_t = decltype(&RegisterSink);
-			static REL::Relocation<func_t> func{ REL::VariantID(288873, 2268011, 0x1B98600, 4491259) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(288873, 2268011, 0x1B98600, 4491259) };  // VR: tested
 			return func(a_sink);
 		}
 
 		inline void UnregisterSink(BSTEventSink<Event>* a_sink)
 		{
 			using func_t = decltype(&UnregisterSink);
-			static REL::Relocation<func_t> func{ REL::VariantID(22627, 2268012, 0x1B98630, 4491260) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(22627, 2268012, 0x1B98630, 4491260) };  // VR: tested
 			return func(a_sink);
 		}
 	}

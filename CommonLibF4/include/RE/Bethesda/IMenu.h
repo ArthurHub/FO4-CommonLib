@@ -1015,7 +1015,7 @@ namespace RE
 		void AlignHorizontal(HORIZONTAL_ALIGNMENT a_alignment, float a_position)
 		{
 			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::AlignHorizontal);
-			static REL::Relocation<func_t> func{ REL::VariantID(79755, 2287349, 0x2198150) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(79755, 2287349, 0x2198150) };  // VR: tested
 			return func(this, a_alignment, a_position);
 		}
 

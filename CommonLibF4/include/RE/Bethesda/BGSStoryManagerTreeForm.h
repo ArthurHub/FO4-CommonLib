@@ -842,7 +842,7 @@ namespace RE
 		void ReserveAliasedForms(bool a_reserve)
 		{
 			using func_t = decltype(&TESQuest::ReserveAliasedForms);
-			static REL::Relocation<func_t> func{ REL::RelocationID(974259, 2207805) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(974259, 2207805) };  // VR: tested
 			return func(this, a_reserve);
 		}
 
@@ -929,7 +929,7 @@ namespace RE
 		void FinishedLoadingQuestReferences()
 		{
 			using func_t = decltype(&TESQuest::FinishedLoadingQuestReferences);
-			static REL::Relocation<func_t> func{ REL::VariantID(811172, 2207833, 0x5C9420) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(811172, 2207833, 0x5C9420) };  // VR: tested
 			return func(this);
 		}
 
@@ -952,7 +952,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle FindRefsForAlias(BGSRefAlias* a_alias, BSTSmallArray<ObjectRefHandle>* a_refs, BGSStoryEvent* a_event, PeriodicUpdateTimer* a_timer, bool& a_timedOut)
 		{
 			using func_t = decltype(&TESQuest::FindRefsForAlias);
-			static REL::Relocation<func_t> func{ REL::RelocationID(771548, 2207851) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(771548, 2207851) };  // VR: tested
 			return func(this, a_alias, a_refs, a_event, a_timer, a_timedOut);
 		}
 

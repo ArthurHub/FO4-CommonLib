@@ -2200,7 +2200,7 @@ namespace RE
 		[[nodiscard]] bool GetInterior() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetInterior);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1108031, 2201166) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1108031, 2201166) };  // VR: tested
 			return func(this);
 		}
 

@@ -2220,7 +2220,7 @@ namespace RE
 		inline BSDynamicTriShape* ConvertBSTriShapeToBSDynamicTriShape(BSTriShape* a_shape, NiDefaultAVObjectPalette* a_palette)
 		{
 			using func_t = decltype(&ConvertBSTriShapeToBSDynamicTriShape);
-			static REL::Relocation<func_t> func{ REL::RelocationID(540109, 2277120) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(540109, 2277120) };  // VR: tested
 			return func(a_shape, a_palette);
 		}
 	}

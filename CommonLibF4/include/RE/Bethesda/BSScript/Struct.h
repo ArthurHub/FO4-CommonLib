@@ -62,7 +62,7 @@ namespace RE
 			void dtor()
 			{
 				using func_t = decltype(&Struct::dtor);
-				static REL::Relocation<func_t> func{ REL::RelocationID(877265, 2314957) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(877265, 2314957) };  // VR: tested
 				return func(this);
 			}
 		};

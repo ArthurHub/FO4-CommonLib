@@ -19,7 +19,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline NiPointer<BSShaderAccumulator>& GetDrawWorldAccumulator()
 		{
-			static REL::Relocation<NiPointer<BSShaderAccumulator>*> data{ REL::RelocationID(1211381, 2712931) };  // VR: checked
+			static REL::Relocation<NiPointer<BSShaderAccumulator>*> data{ REL::RelocationID(1211381, 2712931) };  // VR: tested
 			return *data;
 		}
 
@@ -28,7 +28,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline NiCamera* GetFirstPersonCamera()
 		{
-			static REL::Relocation<NiCamera**> data{ REL::VariantID(380177, 2712915, 0x6885D80) };  // VR: checked
+			static REL::Relocation<NiCamera**> data{ REL::VariantID(380177, 2712915, 0x6885D80) };  // VR: tested
 			return *data;
 		}
 
@@ -37,7 +37,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline BSCullingProcess* GetCullingProcess()
 		{
-			static REL::Relocation<BSCullingProcess**> data{ REL::VariantID(520184, 2712880, 0x6885C98) };  // VR: checked
+			static REL::Relocation<BSCullingProcess**> data{ REL::VariantID(520184, 2712880, 0x6885C98) };  // VR: tested
 			return *data;
 		}
 
@@ -46,7 +46,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline BSGeometryListCullingProcess* GetGeometryListCullingProcess()
 		{
-			static REL::Relocation<BSGeometryListCullingProcess**> data{ REL::RelocationID(865470, 2712909) };  // VR: checked
+			static REL::Relocation<BSGeometryListCullingProcess**> data{ REL::RelocationID(865470, 2712909) };  // VR: tested
 			return *data;
 		}
 
@@ -55,7 +55,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline BSGeometryListCullingProcess* GetGeometryListCullingProcess2()
 		{
-			static REL::Relocation<BSGeometryListCullingProcess**> data{ REL::VariantID(1084947, 2712910, 0x6885D38) };  // VR: checked
+			static REL::Relocation<BSGeometryListCullingProcess**> data{ REL::VariantID(1084947, 2712910, 0x6885D38) };  // VR: tested
 			return *data;
 		}
 
@@ -64,7 +64,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline NiAVObject* GetFirstPersonRoot()
 		{
-			static REL::Relocation<NiAVObject**> data{ REL::VariantID(1491228, 2712870, 0x6885C28) };  // VR: checked
+			static REL::Relocation<NiAVObject**> data{ REL::VariantID(1491228, 2712870, 0x6885C28) };  // VR: tested
 			return *data;
 		}
 	}
