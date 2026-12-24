@@ -1,0 +1,40 @@
+#pragma once
+
+#include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkSingleton.h"
+
+namespace RE
+{
+	/**
+	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkVersionPatchManager :
+		public hkReferencedObject,                 // 00
+		public hkSingleton<hkVersionPatchManager>  // 10
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkVersionPatchManager };
+		static constexpr auto VTABLE{ VTABLE::hkVersionPatchManager };
+
+		class ClassWrapper;
+
+		// members
+		std::uint8_t unk10[0x50];  // 10
+	};
+	static_assert(sizeof(hkVersionPatchManager) == 0x60);
+
+	/**
+	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
+	 */
+	class __declspec(novtable) hkVersionPatchManager::ClassWrapper :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkVersionPatchManager__ClassWrapper };
+		static constexpr auto VTABLE{ VTABLE::hkVersionPatchManager__ClassWrapper };
+
+		// add
+		virtual void Unk_04();  // 04
+	};
+	static_assert(sizeof(hkVersionPatchManager::ClassWrapper) == 0x10);
+}

@@ -169,4 +169,19 @@ namespace RE
 		std::uint8_t unk08[0x48];  // 08
 	};
 	static_assert(sizeof(MagicItemDataCollector) == 0x50);
+
+	/**
+	 * A MagicItemFindFunctor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MagicItemFindKeywordFunctor :
+		public MagicItemFindFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MagicItemFindKeywordFunctor };
+		static constexpr auto VTABLE{ VTABLE::MagicItemFindKeywordFunctor };
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(MagicItemFindKeywordFunctor) == 0x20);
 }

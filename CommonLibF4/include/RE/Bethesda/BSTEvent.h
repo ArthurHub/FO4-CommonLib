@@ -16,6 +16,25 @@ namespace RE
 	template <class>
 	class BSTEventSource;
 
+	struct BGSFootstepEvent;
+	struct BSPathEvent;
+	class BSProceduralGeomEvent;
+
+	namespace AttachReference
+	{
+		struct Event;
+	}
+
+	namespace LocationLinked
+	{
+		struct Event;
+	}
+
+	namespace MainStatus
+	{
+		struct StageEvent;
+	}
+
 	template <class Event>
 	class __declspec(novtable) BSTEventSink
 	{

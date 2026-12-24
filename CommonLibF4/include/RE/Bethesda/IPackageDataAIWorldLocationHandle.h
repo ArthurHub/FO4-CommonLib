@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/IAIWorldLocationHandle.h"
 #include "RE/Bethesda/IPackageData.h"
 
@@ -72,4 +74,200 @@ namespace RE
 		std::uint8_t unk10[0x20];  // 10
 	};
 	static_assert(sizeof(ObjectListItem) == 0x30);
+
+	class PackageLocation;
+	class PackageTarget;
+	class TESFile;
+
+	/**
+	 * The engine's name and default globals that its package data templates take as arguments. Only declared: an
+	 * instantiation's name needs them, nothing reads them here.
+	 */
+	extern const BSFixedString kPackageDataFloatTypeName;
+	extern const BSFixedString kPackageDataIntTypeName;
+	extern const BSFixedString kPackageDataLocationTypeName;
+	extern const BSFixedString kPackageDataRefTypeName;
+	extern const BSFixedString kPackageDataRef2TypeName;
+	extern const BSFixedString kPackageDataTargetSelectorTypeName;
+	extern const float         fPackageDataFloatDefault;
+	extern const std::int32_t  iPackageDataIntDefault;
+
+	/**
+	 * A package data's interface T with the name its Load reads from the BNAM chunk. The name is a BSFixedString's
+	 * pool entry with flags in its two low bits (Load keeps them; BGSPackageDataBool keeps its value in bit 1).
+	 */
+	template <class T>
+	class __declspec(novtable) BGSNamedPackageData :
+		public T  // 00
+	{
+	public:
+		// members
+		std::uintptr_t nameAndFlags;  // 08 after IPackageData, 10 after IAITarget or IPackageDataAIWorldLocationHandle
+	};
+	static_assert(sizeof(BGSNamedPackageData<IPackageData>) == 0x10);
+	static_assert(sizeof(BGSNamedPackageData<IAITarget>) == 0x18);
+	static_assert(sizeof(BGSNamedPackageData<IPackageDataAIWorldLocationHandle>) == 0x18);
+
+	/**
+	 * A named package data that holds one value of type T, read by InternalLoad from its own chunk. Name and
+	 * Default are the engine's globals for the type's name and default value.
+	 */
+	template <class I, class T, const BSFixedString& Name, const T* Default>
+	class __declspec(novtable) BGSPackageDataBasicTemplate :
+		public BGSNamedPackageData<I>  // 00
+	{
+	public:
+		// add
+		virtual void InternalLoad(TESFile* a_file) = 0;  // the slot after I's
+
+		// members
+		T value;  // 10 after IPackageData, 18 after IAITarget
+	};
+	static_assert(sizeof(BGSPackageDataBasicTemplate<IPackageData, float, kPackageDataFloatTypeName, &fPackageDataFloatDefault>) == 0x18);
+	static_assert(sizeof(BGSPackageDataBasicTemplate<IPackageData, std::int32_t, kPackageDataIntTypeName, &iPackageDataIntDefault>) == 0x18);
+	static_assert(sizeof(BGSPackageDataBasicTemplate<IAITarget, ObjectRefHandle, kPackageDataRefTypeName, nullptr>) == 0x20);
+
+	/**
+	 * A basic package data whose InternalLoad the template itself gives. It adds no member.
+	 */
+	template <class I, class T, const BSFixedString& Name, const T* Default>
+	class __declspec(novtable) BGSPackageDataSaveableTemplate :
+		public BGSPackageDataBasicTemplate<I, T, Name, Default>  // 00
+	{
+	public:
+	};
+	static_assert(sizeof(BGSPackageDataSaveableTemplate<IPackageData, float, kPackageDataFloatTypeName, &fPackageDataFloatDefault>) == 0x18);
+	static_assert(sizeof(BGSPackageDataSaveableTemplate<IPackageData, std::int32_t, kPackageDataIntTypeName, &iPackageDataIntDefault>) == 0x18);
+
+	/**
+	 * A named package data that owns one T it allocates in its constructor, read by InternalLoad.
+	 */
+	template <class I, class T, const BSFixedString& Name>
+	class __declspec(novtable) BGSPackageDataPointerTemplate :
+		public BGSNamedPackageData<I>  // 00
+	{
+	public:
+		// add
+		virtual void InternalLoad(TESFile* a_file) = 0;  // the slot after I's
+
+		// members
+		T* value;  // 10 after IPackageData, 18 after IAITarget or IPackageDataAIWorldLocationHandle
+	};
+	static_assert(sizeof(BGSPackageDataPointerTemplate<IPackageData, PackageTarget, kPackageDataTargetSelectorTypeName>) == 0x18);
+	static_assert(sizeof(BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPackageDataRef2TypeName>) == 0x20);
+	static_assert(sizeof(BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLocation, kPackageDataLocationTypeName>) == 0x20);
+
+	/**
+	 * A BGSNamedPackageData of the engine's. It adds no fields to BGSNamedPackageData<IPackageData>.
+	 */
+	class __declspec(novtable) BGSPackageDataBool :
+		public BGSNamedPackageData<IPackageData>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPackageDataBool };
+		static constexpr auto VTABLE{ VTABLE::BGSPackageDataBool };
+	};
+	static_assert(sizeof(BGSPackageDataBool) == 0x10);
+
+	/**
+	 * A BGSPackageDataSaveableTemplate of the engine's. It adds no fields to BGSPackageDataSaveableTemplate<IPackageData, float, kPackageDataFloatTypeName, &fPackageDataFloatDefault>.
+	 */
+	class __declspec(novtable) BGSPackageDataFloat :
+		public BGSPackageDataSaveableTemplate<IPackageData, float, kPackageDataFloatTypeName, &fPackageDataFloatDefault>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPackageDataFloat };
+		static constexpr auto VTABLE{ VTABLE::BGSPackageDataFloat };
+	};
+	static_assert(sizeof(BGSPackageDataFloat) == 0x18);
+
+	/**
+	 * A BGSPackageDataSaveableTemplate of the engine's. It adds no fields to BGSPackageDataSaveableTemplate<IPackageData, std::int32_t, kPackageDataIntTypeName, &iPackageDataIntDefault>.
+	 */
+	class __declspec(novtable) BGSPackageDataInt :
+		public BGSPackageDataSaveableTemplate<IPackageData, std::int32_t, kPackageDataIntTypeName, &iPackageDataIntDefault>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPackageDataInt };
+		static constexpr auto VTABLE{ VTABLE::BGSPackageDataInt };
+	};
+	static_assert(sizeof(BGSPackageDataInt) == 0x18);
+
+	/**
+	 * A BGSPackageDataPointerTemplate of the engine's. It adds no fields to BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLocation, kPackageDataLocationTypeName>.
+	 */
+	class __declspec(novtable) BGSPackageDataLocation :
+		public BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLocation, kPackageDataLocationTypeName>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPackageDataLocation };
+		static constexpr auto VTABLE{ VTABLE::BGSPackageDataLocation };
+	};
+	static_assert(sizeof(BGSPackageDataLocation) == 0x20);
+
+	/**
+	 * A BGSNamedPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSPackageDataObjectList :
+		public BGSNamedPackageData<IAITarget>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPackageDataObjectList };
+		static constexpr auto VTABLE{ VTABLE::BGSPackageDataObjectList };
+
+		// members
+		std::uint8_t unk18[0x28];  // 18
+	};
+	static_assert(sizeof(BGSPackageDataObjectList) == 0x40);
+
+	/**
+	 * A BGSPackageDataPointerTemplate of the engine's. It adds no fields to BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPackageDataRef2TypeName>.
+	 */
+	class __declspec(novtable) BGSPackageDataRef :
+		public BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPackageDataRef2TypeName>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPackageDataRef };
+		static constexpr auto VTABLE{ VTABLE::BGSPackageDataRef };
+	};
+	static_assert(sizeof(BGSPackageDataRef) == 0x20);
+
+	/**
+	 * A BGSPackageDataBasicTemplate of the engine's. It adds no fields to BGSPackageDataBasicTemplate<IAITarget, ObjectRefHandle, kPackageDataRefTypeName, nullptr>.
+	 */
+	class __declspec(novtable) BGSPackageDataRefOLD :
+		public BGSPackageDataBasicTemplate<IAITarget, ObjectRefHandle, kPackageDataRefTypeName, nullptr>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPackageDataRefOLD };
+		static constexpr auto VTABLE{ VTABLE::BGSPackageDataRefOLD };
+	};
+	static_assert(sizeof(BGSPackageDataRefOLD) == 0x20);
+
+	/**
+	 * A BGSPackageDataPointerTemplate of the engine's. It adds no fields to BGSPackageDataPointerTemplate<IPackageData, PackageTarget, kPackageDataTargetSelectorTypeName>.
+	 */
+	class __declspec(novtable) BGSPackageDataTargetSelector :
+		public BGSPackageDataPointerTemplate<IPackageData, PackageTarget, kPackageDataTargetSelectorTypeName>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPackageDataTargetSelector };
+		static constexpr auto VTABLE{ VTABLE::BGSPackageDataTargetSelector };
+	};
+	static_assert(sizeof(BGSPackageDataTargetSelector) == 0x18);
+
+	/**
+	 * A BGSNamedPackageData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSPackageDataTopic :
+		public BGSNamedPackageData<IPackageData>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPackageDataTopic };
+		static constexpr auto VTABLE{ VTABLE::BGSPackageDataTopic };
+
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(BGSPackageDataTopic) == 0x18);
 }

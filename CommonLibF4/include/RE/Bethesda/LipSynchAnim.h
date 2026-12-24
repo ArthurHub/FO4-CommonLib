@@ -73,4 +73,19 @@ namespace RE
 		BSExternalAudioIO::ExternalLoad voiceData;          // 30
 	};
 	static_assert(sizeof(LipSynchAnim) == 0x48);
+
+	namespace LipSynchAnimDB
+	{
+		/**
+		 * A BSExternalAudioIO::ExternalIOInterface of the engine's. It adds no fields to BSExternalAudioIO::ExternalIOInterface.
+		 */
+		class __declspec(novtable) LipAudioInterface :
+			public BSExternalAudioIO::ExternalIOInterface  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::LipSynchAnimDB__LipAudioInterface };
+			static constexpr auto VTABLE{ VTABLE::LipSynchAnimDB__LipAudioInterface };
+		};
+		static_assert(sizeof(LipAudioInterface) == 0x8);
+	}
 }

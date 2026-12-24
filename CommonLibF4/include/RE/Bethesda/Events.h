@@ -46,6 +46,11 @@ namespace RE
 		class Mod;
 	}
 
+	namespace BSCoreMessage
+	{
+		struct Event;
+	}
+
 	namespace REFREventCallbacks
 	{
 		class IEventCallback;
@@ -117,6 +122,8 @@ namespace RE
 	struct BSThreadEvent
 	{
 	public:
+		struct ThreadEvent;
+
 		enum class Event
 		{
 			kOnStartup,

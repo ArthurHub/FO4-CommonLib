@@ -38,6 +38,8 @@ set(SOURCES
 	include/RE/Bethesda/BGSDynamicPersistenceManager.h
 	include/RE/Bethesda/BGSEntryPoint.h
 	include/RE/Bethesda/BGSFootIkRaycastInterfaceDB.h
+	include/RE/Bethesda/BGSFootstepManager.h
+	include/RE/Bethesda/BGSGameWarningsHandler.h
 	include/RE/Bethesda/BGSGamebryoSequenceGeneratorHolderSingleton.h
 	include/RE/Bethesda/BGSHeadPart.h
 	include/RE/Bethesda/BGSImpactManager.h
@@ -62,6 +64,7 @@ set(SOURCES
 	include/RE/Bethesda/BGSWaterUpdateI.h
 	include/RE/Bethesda/BGSZoneTargetListener.h
 	include/RE/Bethesda/BSAlignBoneModifierInterface.h
+	include/RE/Bethesda/BSAnimGraphVisit.h
 	include/RE/Bethesda/BSAnimNote.h
 	include/RE/Bethesda/BSAnimNotes.h
 	include/RE/Bethesda/BSAnimationGraph.h
@@ -137,6 +140,7 @@ set(SOURCES
 	include/RE/Bethesda/BSPointerHandle.h
 	include/RE/Bethesda/BSPortalGraph.h
 	include/RE/Bethesda/BSPreCulledObjects.h
+	include/RE/Bethesda/BSProceduralLightningController.h
 	include/RE/Bethesda/BSQueuedResourceCollectionBase.h
 	include/RE/Bethesda/BSRagdollContactListenerModifierInterface.h
 	include/RE/Bethesda/BSRandom.h
@@ -153,6 +157,7 @@ set(SOURCES
 	include/RE/Bethesda/BSResource/LooseFileStreamBase.h
 	include/RE/Bethesda/BSResource/Stream.h
 	include/RE/Bethesda/BSResource/StreamBase.h
+	include/RE/Bethesda/BSResource/ThreadCursor.h
 	include/RE/Bethesda/BSResourceNiBinaryStream.h
 	include/RE/Bethesda/BSScaleformImageLoader.h
 	include/RE/Bethesda/BSScaleformManager.h
@@ -255,6 +260,7 @@ set(SOURCES
 	include/RE/Bethesda/BSTSmartPointer.h
 	include/RE/Bethesda/BSTTuple.h
 	include/RE/Bethesda/BSTableCurve.h
+	include/RE/Bethesda/BSTaskJobber.h
 	include/RE/Bethesda/BSTaskletGroupData.h
 	include/RE/Bethesda/BSTaskletManagerCallback.h
 	include/RE/Bethesda/BSTempEffect.h
@@ -331,6 +337,7 @@ set(SOURCES
 	include/RE/Bethesda/IHandlerFunctor.h
 	include/RE/Bethesda/IMemoryManagerFile.h
 	include/RE/Bethesda/IMenu.h
+	include/RE/Bethesda/IMovementAgentDataTracker.h
 	include/RE/Bethesda/IMovementControllerDataTracker.h
 	include/RE/Bethesda/IMovementControllerNPCFunctor.h
 	include/RE/Bethesda/IMovementInterface.h
@@ -383,6 +390,7 @@ set(SOURCES
 	include/RE/Bethesda/MagicItemTraversalFunctor.h
 	include/RE/Bethesda/MagicItems.h
 	include/RE/Bethesda/Main.h
+	include/RE/Bethesda/MainStatusHandler.h
 	include/RE/Bethesda/MemoryManager.h
 	include/RE/Bethesda/MenuControls.h
 	include/RE/Bethesda/MenuCursor.h
@@ -408,6 +416,7 @@ set(SOURCES
 	include/RE/Bethesda/NavMesh.h
 	include/RE/Bethesda/NavMeshInfoMap.h
 	include/RE/Bethesda/NonActorMagicTarget.h
+	include/RE/Bethesda/NullMovementState.h
 	include/RE/Bethesda/PathManagerPositionPlayerAdapter.h
 	include/RE/Bethesda/PerkRankVisitor.h
 	include/RE/Bethesda/PipboyCommand.h
@@ -487,6 +496,7 @@ set(SOURCES
 	include/RE/Bethesda/ViewCaster.h
 	include/RE/Bethesda/Workshop.h
 	include/RE/Bethesda/WorkshopMenuGeometry.h
+	include/RE/Bethesda/WorkshopReferenceEventSink.h
 	include/RE/Bethesda/bhkCharacterController.h
 	include/RE/Bethesda/bhkCharacterRigidBody.h
 	include/RE/Bethesda/bhkCharacterState.h
@@ -496,7 +506,9 @@ set(SOURCES
 	include/RE/Bethesda/bhkPhysicsSystem.h
 	include/RE/Bethesda/bhkPickData.h
 	include/RE/Bethesda/bhkRagdollPenetrationUtil.h
+	include/RE/Bethesda/bhkTTNode.h
 	include/RE/Fallout.h
+	include/RE/Havok/hclAction.h
 	include/RE/Havok/hclAntiPinchConstraintInstanceData.h
 	include/RE/Havok/hclBuffer.h
 	include/RE/Havok/hclBufferDefinition.h
@@ -523,11 +535,16 @@ set(SOURCES
 	include/RE/Havok/hkBitField.h
 	include/RE/Havok/hkBlockStream.h
 	include/RE/Havok/hkBlockStreamAllocator.h
+	include/RE/Havok/hkBuiltinTypeRegistry.h
 	include/RE/Havok/hkClassNameRegistry.h
 	include/RE/Havok/hkContainerHeapAllocator.h
 	include/RE/Havok/hkCriticalSection.h
+	include/RE/Havok/hkDataObjectImpl.h
+	include/RE/Havok/hkDebugDisplay.h
 	include/RE/Havok/hkDebugDisplayHandler.h
 	include/RE/Havok/hkDebugDisplayProcess.h
+	include/RE/Havok/hkDummySingleton.h
+	include/RE/Havok/hkFileSystem.h
 	include/RE/Havok/hkFreeListArray.h
 	include/RE/Havok/hkHandle.h
 	include/RE/Havok/hkHardwareInfo.h
@@ -555,10 +572,12 @@ set(SOURCES
 	include/RE/Havok/hkObjectCopier.h
 	include/RE/Havok/hkObjectWriter.h
 	include/RE/Havok/hkOstream.h
+	include/RE/Havok/hkPackfileWriter.h
 	include/RE/Havok/hkProcess.h
 	include/RE/Havok/hkProcessHandler.h
 	include/RE/Havok/hkRefPtr.h
 	include/RE/Havok/hkReferencedObject.h
+	include/RE/Havok/hkReferencedObjectLock.h
 	include/RE/Havok/hkRelArray.h
 	include/RE/Havok/hkRemoteObjectClientSideListener.h
 	include/RE/Havok/hkRemoteObjectProcess.h
@@ -588,9 +607,13 @@ set(SOURCES
 	include/RE/Havok/hkTrackerScanSnapshot.h
 	include/RE/Havok/hkTrackerTypeLayout.h
 	include/RE/Havok/hkTrackerTypeTreeCache.h
+	include/RE/Havok/hkTypeInfoRegistry.h
+	include/RE/Havok/hkUuidPseudoRandomGenerator.h
 	include/RE/Havok/hkVector4.h
+	include/RE/Havok/hkVersionPatchManager.h
 	include/RE/Havok/hkVisualDebugger.h
 	include/RE/Havok/hkVtableClassRegistry.h
+	include/RE/Havok/hkXmlParser.h
 	include/RE/Havok/hkaAnimatedReferenceFrame.h
 	include/RE/Havok/hkaAnimation.h
 	include/RE/Havok/hkaAnimationContainer.h
@@ -716,6 +739,7 @@ set(SOURCES
 	include/RE/Havok/hkcdSimdTree.h
 	include/RE/Havok/hkcdStaticAabbTree.h
 	include/RE/Havok/hkcdVertex.h
+	include/RE/Havok/hkgpAbstractMesh.h
 	include/RE/Havok/hkgpConvexHull.h
 	include/RE/Havok/hknpAabbQuery.h
 	include/RE/Havok/hknpAction.h
@@ -764,6 +788,7 @@ set(SOURCES
 	include/RE/Havok/hknpExternMeshShapeData.h
 	include/RE/Havok/hknpExternMeshShapeGeometry.h
 	include/RE/Havok/hknpFirstPersonGun.h
+	include/RE/Havok/hknpGlobals.h
 	include/RE/Havok/hknpMaterial.h
 	include/RE/Havok/hknpMaterialId.h
 	include/RE/Havok/hknpMaterialPalette.h

@@ -58,4 +58,102 @@ namespace RE
 	};
 
 #endif
+
+	/**
+	 * A BSTSingletonExplicit of the engine's. It adds no fields to BSTSingletonExplicit<bhkCharacterCollisionHandler>.
+	 */
+	class __declspec(novtable) bhkCharacterCollisionHandler :
+		public BSTSingletonExplicit<bhkCharacterCollisionHandler>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::bhkCharacterCollisionHandler };
+		static constexpr auto VTABLE{ VTABLE::bhkCharacterCollisionHandler };
+
+		// add
+		virtual ~bhkCharacterCollisionHandler();  // 00
+		virtual void Unk_01();                    // 01
+	};
+	static_assert(sizeof(bhkCharacterCollisionHandler) == 0x8);
+
+	/**
+	 * A bhkCharacterCollisionHandler of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CharacterCollisionHandler :
+		public bhkCharacterCollisionHandler,               // 00
+		public BSTSingletonSDM<CharacterCollisionHandler>  // 09
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CharacterCollisionHandler };
+		static constexpr auto VTABLE{ VTABLE::CharacterCollisionHandler };
+
+		// members
+		std::uint8_t unk0A[0x6];  // 0A
+	};
+	static_assert(sizeof(CharacterCollisionHandler) == 0x10);
+
+	/**
+	 * A BSTSingletonExplicit of the engine's. It adds no fields to BSTSingletonExplicit<IMovementAvoidanceManager>.
+	 */
+	class __declspec(novtable) IMovementAvoidanceManager :
+		public BSTSingletonExplicit<IMovementAvoidanceManager>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementAvoidanceManager };
+		static constexpr auto VTABLE{ VTABLE::IMovementAvoidanceManager };
+
+		// add
+		virtual ~IMovementAvoidanceManager();  // 00
+		virtual void Unk_01();                 // 01
+		virtual void Unk_02();                 // 02
+		virtual void Unk_03();                 // 03
+		virtual void Unk_04();                 // 04
+	};
+	static_assert(sizeof(IMovementAvoidanceManager) == 0x8);
+
+	/**
+	 * A IMovementAvoidanceManager of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MovementAvoidanceManager :
+		public IMovementAvoidanceManager,                 // 00
+		public BSTSingletonSDM<MovementAvoidanceManager>  // 09
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementAvoidanceManager };
+		static constexpr auto VTABLE{ VTABLE::MovementAvoidanceManager };
+
+		// members
+		std::uint8_t unk0A[0x26];  // 0A
+	};
+	static_assert(sizeof(MovementAvoidanceManager) == 0x30);
+
+	/**
+	 * A BSTSingletonExplicit of the engine's. It adds no fields to BSTSingletonExplicit<IMovementFormIDManager>.
+	 */
+	class __declspec(novtable) IMovementFormIDManager :
+		public BSTSingletonExplicit<IMovementFormIDManager>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IMovementFormIDManager };
+		static constexpr auto VTABLE{ VTABLE::IMovementFormIDManager };
+
+		// add
+		virtual ~IMovementFormIDManager();  // 00
+		virtual void Unk_01();              // 01
+		virtual void Unk_02();              // 02
+		virtual void Unk_03();              // 03
+		virtual void Unk_04();              // 04
+	};
+	static_assert(sizeof(IMovementFormIDManager) == 0x8);
+
+	/**
+	 * A IMovementFormIDManager of the engine's. It adds no fields to IMovementFormIDManager.
+	 */
+	class __declspec(novtable) ProcessListMovementInterface :
+		public IMovementFormIDManager  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessListMovementInterface };
+		static constexpr auto VTABLE{ VTABLE::ProcessListMovementInterface };
+	};
+	static_assert(sizeof(ProcessListMovementInterface) == 0x8);
 }

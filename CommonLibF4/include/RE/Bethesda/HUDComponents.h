@@ -1051,4 +1051,203 @@ namespace RE
 		std::uint8_t unkB0[0x48];  // B0
 	};
 	static_assert(sizeof(HUDFloatingQuestMarkers::QuestMarker) == 0xF8);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDMeterBase :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDMeterBase };
+		static constexpr auto VTABLE{ VTABLE::HUDMeterBase };
+
+		// members
+		std::uint8_t unkF8[0x228];  // F8
+	};
+	static_assert(sizeof(HUDMeterBase) == 0x320);
+
+	/**
+	 * A HUDMeterBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDMeter :
+		public HUDMeterBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDMeter };
+		static constexpr auto VTABLE{ VTABLE::HUDMeter };
+
+		// add
+		virtual void Unk_09();  // 09 - HUDMeter::SetPercent
+		virtual void Unk_0A();  // 0A
+		virtual void Unk_0B();  // 0B
+
+		// members
+		std::uint8_t unk320[0x10];  // 320
+	};
+	static_assert(sizeof(HUDMeter) == 0x330);
+
+	/**
+	 * A HUDMeter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDActorValueMeterBase :
+		public HUDMeter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDActorValueMeterBase };
+		static constexpr auto VTABLE{ VTABLE::HUDActorValueMeterBase };
+
+		// add
+		virtual void Unk_0C();  // 0C - HUDActorValueMeterBase::OnBeginFlashingMeter
+		virtual void Unk_0D();  // 0D
+		virtual void Unk_0E();  // 0E
+		virtual void Unk_0F();  // 0F
+
+		// members
+		std::uint8_t unk330[0xD8];  // 330
+	};
+	static_assert(sizeof(HUDActorValueMeterBase) == 0x408);
+
+	struct MeleeAttackJustReleasedEvent;
+
+	/**
+	 * A HUDActorValueMeterBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDActionPointMeter :
+		public HUDActorValueMeterBase,                     // 00
+		public BSTEventSink<MeleeAttackJustReleasedEvent>  // 408
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDActionPointMeter };
+		static constexpr auto VTABLE{ VTABLE::HUDActionPointMeter };
+
+		// members
+		std::uint8_t unk410[0xD0];  // 410
+	};
+	static_assert(sizeof(HUDActionPointMeter) == 0x4E0);
+
+	/**
+	 * A HUDMeter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDCriticalMeter :
+		public HUDMeter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDCriticalMeter };
+		static constexpr auto VTABLE{ VTABLE::HUDCriticalMeter };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk330[0x180];  // VR 330
+#else
+		std::uint8_t unk330[0xB0];  // 330
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDCriticalMeter) == 0x4B0);
+#else
+	static_assert(sizeof(HUDCriticalMeter) == 0x3E0);
+#endif
+
+	/**
+	 * A HUDMeter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDEnemyHealthMeter :
+		public HUDMeter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDEnemyHealthMeter };
+		static constexpr auto VTABLE{ VTABLE::HUDEnemyHealthMeter };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unk330[0x1A8];  // VR 330
+#else
+		std::uint8_t unk330[0x1A0];  // 330
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDEnemyHealthMeter) == 0x4D8);
+#else
+	static_assert(sizeof(HUDEnemyHealthMeter) == 0x4D0);
+#endif
+
+	/**
+	 * A HUDActorValueMeterBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDPlayerHealthMeter :
+		public HUDActorValueMeterBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDPlayerHealthMeter };
+		static constexpr auto VTABLE{ VTABLE::HUDPlayerHealthMeter };
+
+		// members
+		std::uint8_t unk408[0xE8];  // 408
+	};
+	static_assert(sizeof(HUDPlayerHealthMeter) == 0x4F0);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) FlashDirectionalHitIndicators :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FlashDirectionalHitIndicators };
+		static constexpr auto VTABLE{ VTABLE::FlashDirectionalHitIndicators };
+
+		class SingleDirectionalHitIndicator;
+
+		// members
+		std::uint8_t unkF8[0x18];  // F8
+	};
+	static_assert(sizeof(FlashDirectionalHitIndicators) == 0x110);
+
+	/**
+	 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) FlashDirectionalHitIndicators::SingleDirectionalHitIndicator :
+		public BSGFxShaderFXTarget  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FlashDirectionalHitIndicators__SingleDirectionalHitIndicator };
+		static constexpr auto VTABLE{ VTABLE::FlashDirectionalHitIndicators__SingleDirectionalHitIndicator };
+
+		// members
+		std::uint8_t unkB0[0x50];  // B0
+	};
+	static_assert(sizeof(FlashDirectionalHitIndicators::SingleDirectionalHitIndicator) == 0x100);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) FlashExplosiveIndicators :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FlashExplosiveIndicators };
+		static constexpr auto VTABLE{ VTABLE::FlashExplosiveIndicators };
+
+		class SingleExplosiveIndicator;
+
+		// members
+		std::uint8_t unkF8[0x18];  // F8
+	};
+	static_assert(sizeof(FlashExplosiveIndicators) == 0x110);
+
+	/**
+	 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) FlashExplosiveIndicators::SingleExplosiveIndicator :
+		public BSGFxShaderFXTarget  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FlashExplosiveIndicators__SingleExplosiveIndicator };
+		static constexpr auto VTABLE{ VTABLE::FlashExplosiveIndicators__SingleExplosiveIndicator };
+
+		// members
+		std::uint8_t unkB0[0x140];  // B0
+	};
+	static_assert(sizeof(FlashExplosiveIndicators::SingleExplosiveIndicator) == 0x1F0);
 }

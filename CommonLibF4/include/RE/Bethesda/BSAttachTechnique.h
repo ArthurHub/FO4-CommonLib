@@ -190,4 +190,62 @@ namespace RE
 		std::uint8_t unk08[0x18];  // 08
 	};
 	static_assert(sizeof(BGSParticleArrayAttach::CollectEmitterPolicy) == 0x20);
+
+	/**
+	 * A BSAttachTechniques::BSAttachTechnique of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSMultiTechniqueAttach :
+		public BSAttachTechniques::BSAttachTechnique  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSMultiTechniqueAttach };
+		static constexpr auto VTABLE{ VTABLE::BGSMultiTechniqueAttach };
+
+		class ActionPolicy;
+		class AttachPolicy;
+		class DetachPolicy;
+
+		// members
+		std::uint8_t unk08[0x30];  // 08
+	};
+	static_assert(sizeof(BGSMultiTechniqueAttach) == 0x38);
+
+	/**
+	 * A class of the engine's.
+	 */
+	class __declspec(novtable) BGSMultiTechniqueAttach::ActionPolicy
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSMultiTechniqueAttach__ActionPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSMultiTechniqueAttach__ActionPolicy };
+
+		// add
+		virtual ~ActionPolicy();  // 00
+		virtual void Unk_01();    // 01
+	};
+	static_assert(sizeof(BGSMultiTechniqueAttach::ActionPolicy) == 0x8);
+
+	/**
+	 * A BGSMultiTechniqueAttach::ActionPolicy of the engine's. It adds no fields to BGSMultiTechniqueAttach::ActionPolicy.
+	 */
+	class __declspec(novtable) BGSMultiTechniqueAttach::AttachPolicy :
+		public BGSMultiTechniqueAttach::ActionPolicy  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSMultiTechniqueAttach__AttachPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSMultiTechniqueAttach__AttachPolicy };
+	};
+	static_assert(sizeof(BGSMultiTechniqueAttach::AttachPolicy) == 0x8);
+
+	/**
+	 * A BGSMultiTechniqueAttach::ActionPolicy of the engine's. It adds no fields to BGSMultiTechniqueAttach::ActionPolicy.
+	 */
+	class __declspec(novtable) BGSMultiTechniqueAttach::DetachPolicy :
+		public BGSMultiTechniqueAttach::ActionPolicy  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSMultiTechniqueAttach__DetachPolicy };
+		static constexpr auto VTABLE{ VTABLE::BGSMultiTechniqueAttach__DetachPolicy };
+	};
+	static_assert(sizeof(BGSMultiTechniqueAttach::DetachPolicy) == 0x8);
 }

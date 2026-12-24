@@ -32,4 +32,37 @@ namespace RE
 		virtual void Unk_11();          // 11
 	};
 	static_assert(sizeof(IProcedureTreeItem) == 0x8);
+
+	/**
+	 * A IProcedureTreeItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSProcedureTreeConditionalItem :
+		public IProcedureTreeItem  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureTreeConditionalItem };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeConditionalItem };
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(BGSProcedureTreeConditionalItem) == 0x10);
+
+	/**
+	 * A BGSProcedureTreeConditionalItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSProcedureTreeBranch :
+		public BGSProcedureTreeConditionalItem  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureTreeBranch };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeBranch };
+
+		// add
+		virtual void Unk_12();  // 12 - BGSProcedureTreeBranch::AddChild
+
+		// members
+		std::uint8_t unk10[0x20];  // 10
+	};
+	static_assert(sizeof(BGSProcedureTreeBranch) == 0x30);
 }

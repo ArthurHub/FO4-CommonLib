@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "REX/W32/X3DAUDIO.h"
 #include "REX/W32/XAPO.h"
@@ -257,4 +258,50 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSNullImplAudio };
 	};
 	static_assert(sizeof(BSNullImplAudio) == 0x18);
+
+	/**
+	 * The interface of a sound's data source, reference counted. Every function it adds is pure.
+	 */
+	class __declspec(novtable) BSAudioDataSrcBase :
+		public BSIntrusiveRefCounted  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSAudioDataSrcBase };
+		static constexpr auto VTABLE{ VTABLE::BSAudioDataSrcBase };
+
+		// add
+		virtual ~BSAudioDataSrcBase();  // 00
+		virtual void Unk_01() = 0;      // 01
+		virtual void Unk_02() = 0;      // 02
+		virtual void Unk_03() = 0;      // 03
+	};
+	static_assert(sizeof(BSAudioDataSrcBase) == 0x10);
+
+	/**
+	 * The data source base of the engine's source type T. Its two members are unmapped; T's own start after them.
+	 */
+	template <class T>
+	class __declspec(novtable) BSAudioDataSrc :
+		public BSAudioDataSrcBase  // 00
+	{
+	public:
+		// members
+		std::uint64_t unk10;  // 10
+		std::uint64_t unk18;  // 18
+	};
+
+	/**
+	 * A BSAudioDataSrc of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSXAudio2DataSrc :
+		public BSAudioDataSrc<BSXAudio2DataSrc>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSXAudio2DataSrc };
+		static constexpr auto VTABLE{ VTABLE::BSXAudio2DataSrc };
+
+		// members
+		std::uint8_t unk20[0xC0];  // 20
+	};
+	static_assert(sizeof(BSXAudio2DataSrc) == 0xE0);
 }

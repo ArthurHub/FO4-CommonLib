@@ -55,4 +55,22 @@ namespace RE
 		std::uint8_t unk10[0x98];  // 10
 	};
 	static_assert(sizeof(hkPackfileData) == 0xA8);
+
+	namespace LOCALNAMESPACE
+	{
+		/**
+		 * A hkResource of the engine's. Its fields are not mapped.
+		 */
+		struct __declspec(novtable) hkNativeResource :
+			public hkResource  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::LOCALNAMESPACE__hkNativeResource };
+			static constexpr auto VTABLE{ VTABLE::LOCALNAMESPACE__hkNativeResource };
+
+			// members
+			std::uint8_t unk10[0x20];  // 10
+		};
+		static_assert(sizeof(hkNativeResource) == 0x30);
+	}
 }

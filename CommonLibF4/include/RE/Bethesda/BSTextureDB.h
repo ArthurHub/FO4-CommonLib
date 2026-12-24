@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSQueuedResourceCollectionBase.h"
 #include "RE/Bethesda/BSResource.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTexture.h"
@@ -9,6 +10,8 @@ namespace RE
 	struct BSTextureDB
 	{
 	public:
+		class QueuedHandles;
+		class QueuedHandlesWithCallback;
 		struct DBTraits
 		{
 		public:
@@ -58,4 +61,49 @@ namespace RE
 	};
 
 	using TextureDBHandle = BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>;
+
+	/**
+	 * A BSQueuedResourceCollection of the engine's. It adds no fields to BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>.
+	 */
+	class __declspec(novtable) BSTextureDB::QueuedHandles :
+		public BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSTextureDB__QueuedHandles };
+		static constexpr auto VTABLE{ VTABLE::BSTextureDB__QueuedHandles };
+	};
+	static_assert(sizeof(BSTextureDB::QueuedHandles) == 0xD0);
+
+	/**
+	 * A BSTextureDB::QueuedHandles of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSTextureDB::QueuedHandlesWithCallback :
+		public BSTextureDB::QueuedHandles  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSTextureDB__QueuedHandlesWithCallback };
+		static constexpr auto VTABLE{ VTABLE::BSTextureDB__QueuedHandlesWithCallback };
+
+		// members
+		std::uint8_t unkD0[0x10];  // D0
+	};
+	static_assert(sizeof(BSTextureDB::QueuedHandlesWithCallback) == 0xE0);
+
+	namespace nsInventory3DManager
+	{
+		/**
+		 * A BSQueuedResourceCollection of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) NewInventoryMenuItemMaterialSwapTextureLoadTask :
+			public BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsInventory3DManager__NewInventoryMenuItemMaterialSwapTextureLoadTask };
+			static constexpr auto VTABLE{ VTABLE::nsInventory3DManager__NewInventoryMenuItemMaterialSwapTextureLoadTask };
+
+			// members
+			std::uint8_t unkB8[0x20];  // B8
+		};
+		static_assert(sizeof(NewInventoryMenuItemMaterialSwapTextureLoadTask) == 0xD8);
+	}
 }

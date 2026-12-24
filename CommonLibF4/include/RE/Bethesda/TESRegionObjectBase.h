@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSTList.h"
+
 namespace RE
 {
 	/**
@@ -53,4 +55,42 @@ namespace RE
 		std::uint8_t unk08[0x48];  // 08
 	};
 	static_assert(sizeof(TESRegionObject) == 0x50);
+
+	/**
+	 * A list of a region's objects. Its own fields after the list are unmapped.
+	 */
+	class __declspec(novtable) TESRegionObjectList :
+		public BSSimpleList<TESRegionObject*>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESRegionObjectList };
+		static constexpr auto VTABLE{ VTABLE::TESRegionObjectList };
+
+		// add
+		virtual ~TESRegionObjectList();  // 00
+
+		// members
+		std::uint8_t  unk18;  // 18
+		std::uint32_t unk1C;  // 1C
+	};
+	static_assert(sizeof(TESRegionObjectList) == 0x20);
+
+	/**
+	 * A list of a region's grass objects. Its own fields after the list are unmapped.
+	 */
+	class __declspec(novtable) TESRegionGrassObjectList :
+		public BSSimpleList<TESRegionGrassObject*>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESRegionGrassObjectList };
+		static constexpr auto VTABLE{ VTABLE::TESRegionGrassObjectList };
+
+		// add
+		virtual ~TESRegionGrassObjectList();  // 00
+
+		// members
+		std::uint8_t  unk18;  // 18
+		std::uint32_t unk1C;  // 1C
+	};
+	static_assert(sizeof(TESRegionGrassObjectList) == 0x20);
 }

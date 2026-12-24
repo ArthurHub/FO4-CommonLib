@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSQueuedResourceCollectionBase.h"
 #include "RE/Bethesda/BSResource.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/NetImmerse/NiNode.h"
@@ -25,6 +26,7 @@ namespace RE
 	struct BSModelDB
 	{
 	public:
+		class QueuedHandles;
 		struct DBTraits
 		{
 		public:
@@ -135,4 +137,94 @@ namespace RE
 		HandleList* head;  // 00
 	};
 	static_assert(sizeof(BSModelDB::HandleListHead) == 0x8);
+
+	/**
+	 * A BSQueuedResourceCollection of the engine's. It adds no fields to BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>.
+	 */
+	class __declspec(novtable) BSModelDB::QueuedHandles :
+		public BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSModelDB__QueuedHandles };
+		static constexpr auto VTABLE{ VTABLE::BSModelDB__QueuedHandles };
+	};
+	static_assert(sizeof(BSModelDB::QueuedHandles) == 0xD0);
+
+	namespace TESModelDB
+	{
+		/**
+		 * A BSModelDB::QueuedHandles of the engine's. It adds no fields to BSModelDB::QueuedHandles.
+		 */
+		class __declspec(novtable) TESQueuedHandles :
+			public BSModelDB::QueuedHandles  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::TESModelDB__TESQueuedHandles };
+			static constexpr auto VTABLE{ VTABLE::TESModelDB__TESQueuedHandles };
+		};
+		static_assert(sizeof(TESQueuedHandles) == 0xD0);
+	}
+
+	namespace AnimationSystemUtils
+	{
+		/**
+		 * A TESModelDB::TESQueuedHandles of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) TESModelAndAnimationHandles :
+			public TESModelDB::TESQueuedHandles  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::AnimationSystemUtils__TESModelAndAnimationHandles };
+			static constexpr auto VTABLE{ VTABLE::AnimationSystemUtils__TESModelAndAnimationHandles };
+
+			// members
+			std::uint8_t unkD0[0x10];  // D0
+		};
+		static_assert(sizeof(TESModelAndAnimationHandles) == 0xE0);
+	}
+
+	/**
+	 * A BSQueuedResourceCollection of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSArtObjectCloneTask :
+		public BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSArtObjectCloneTask };
+		static constexpr auto VTABLE{ VTABLE::BGSArtObjectCloneTask };
+
+		// members
+		std::uint8_t unkB8[0x18];  // B8
+	};
+	static_assert(sizeof(BGSArtObjectCloneTask) == 0xD0);
+
+	/**
+	 * A BSQueuedResourceCollection of the engine's. It adds no fields to BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>.
+	 */
+	class __declspec(novtable) BGSQueuedGrassModelHandles :
+		public BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSQueuedGrassModelHandles };
+		static constexpr auto VTABLE{ VTABLE::BGSQueuedGrassModelHandles };
+	};
+	static_assert(sizeof(BGSQueuedGrassModelHandles) == 0xD0);
+
+	namespace nsInventory3DManager
+	{
+		/**
+		 * A BSQueuedResourceCollection of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) NewInventoryMenuItemLoadTask :
+			public BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsInventory3DManager__NewInventoryMenuItemLoadTask };
+			static constexpr auto VTABLE{ VTABLE::nsInventory3DManager__NewInventoryMenuItemLoadTask };
+
+			// members
+			std::uint8_t unkB8[0x40];  // B8
+		};
+		static_assert(sizeof(NewInventoryMenuItemLoadTask) == 0xF8);
+	}
 }

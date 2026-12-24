@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/IMovementInterface.h"
+#include "RE/Bethesda/Movement.h"
 
 namespace RE
 {
@@ -105,4 +106,97 @@ namespace RE
 		std::uint8_t unk28[0xE8];  // 28
 	};
 	static_assert(sizeof(MovementTweenerArbiter) == 0x110);
+
+	template <class T>
+	class WeightedModifierVisitor;
+
+	/**
+	 * The engine's scheme that arbitrates the weighted values (T) of a movement modifier: a reference-counted
+	 * interface whose one pure function is Arbitrate(WeightedModifierVisitor<T>&, T&) by the 1.11.221 PDB.
+	 */
+	template <class T>
+	class __declspec(novtable) MovementArbitrationScheme :
+		public BSIntrusiveRefCounted  // 08
+	{
+	public:
+		// add
+		virtual ~MovementArbitrationScheme();  // 00
+		virtual void Unk_01() = 0;             // 01 - Arbitrate
+	};
+	static_assert(sizeof(MovementArbitrationScheme<float>) == 0x10);
+	static_assert(sizeof(MovementArbitrationScheme<NiPoint3>) == 0x10);
+	static_assert(sizeof(MovementArbitrationScheme<BSTSmartPointer<IMovementParameters>>) == 0x10);
+	static_assert(sizeof(MovementArbitrationScheme<MovementVector>) == 0x10);
+
+	/**
+	 * The scheme that averages the weighted values. It adds no member (its children are allocated 0x10 on every runtime).
+	 */
+	template <class T>
+	class __declspec(novtable) MovementArbitrationAverage :
+		public MovementArbitrationScheme<T>  // 00
+	{
+	public:
+	};
+	static_assert(sizeof(MovementArbitrationAverage<float>) == 0x10);
+
+	/**
+	 * The scheme that takes the value of the largest weight. It adds no member (its children are allocated 0x10 on
+	 * every runtime).
+	 */
+	template <class T>
+	class __declspec(novtable) MovementArbitrationMaxWeight :
+		public MovementArbitrationScheme<T>  // 00
+	{
+	public:
+	};
+	static_assert(sizeof(MovementArbitrationMaxWeight<NiPoint3>) == 0x10);
+	static_assert(sizeof(MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters>>) == 0x10);
+
+	/**
+	 * A MovementArbitrationAverage of the engine's. It adds no fields to MovementArbitrationAverage<float>.
+	 */
+	class __declspec(novtable) MovementArbitrationAverageFloat :
+		public MovementArbitrationAverage<float>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementArbitrationAverageFloat };
+		static constexpr auto VTABLE{ VTABLE::MovementArbitrationAverageFloat };
+	};
+	static_assert(sizeof(MovementArbitrationAverageFloat) == 0x10);
+
+	/**
+	 * A MovementArbitrationMaxWeight of the engine's. It adds no fields to MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters>>.
+	 */
+	class __declspec(novtable) MovementArbitrationMaxWeightParameters :
+		public MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters>>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementArbitrationMaxWeightParameters };
+		static constexpr auto VTABLE{ VTABLE::MovementArbitrationMaxWeightParameters };
+	};
+	static_assert(sizeof(MovementArbitrationMaxWeightParameters) == 0x10);
+
+	/**
+	 * A MovementArbitrationMaxWeight of the engine's. It adds no fields to MovementArbitrationMaxWeight<NiPoint3>.
+	 */
+	class __declspec(novtable) MovementArbitrationMaxWeightPoint :
+		public MovementArbitrationMaxWeight<NiPoint3>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementArbitrationMaxWeightPoint };
+		static constexpr auto VTABLE{ VTABLE::MovementArbitrationMaxWeightPoint };
+	};
+	static_assert(sizeof(MovementArbitrationMaxWeightPoint) == 0x10);
+
+	/**
+	 * A MovementArbitrationScheme of the engine's. It adds no fields to MovementArbitrationScheme<MovementVector>.
+	 */
+	class __declspec(novtable) MovementArbitrationVectorAdd :
+		public MovementArbitrationScheme<MovementVector>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementArbitrationVectorAdd };
+		static constexpr auto VTABLE{ VTABLE::MovementArbitrationVectorAdd };
+	};
+	static_assert(sizeof(MovementArbitrationVectorAdd) == 0x10);
 }

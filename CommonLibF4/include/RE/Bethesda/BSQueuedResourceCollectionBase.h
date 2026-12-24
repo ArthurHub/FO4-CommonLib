@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSResource/Entry.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/IOTask.h"
 
 namespace RE
@@ -30,4 +31,210 @@ namespace RE
 		std::uint8_t unk78[0x10];  // 78
 	};
 	static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x88);
+
+	// the DB traits of the resource databases that queue with BSQueuedResourceCollection
+	namespace BSMaterialDB
+	{
+		struct DBTraits;
+	}
+
+	namespace BSStaticTriShapeDB
+	{
+		struct DBTraits;
+	}
+
+	namespace BShkbHkxDB
+	{
+		struct DBTraits;
+	}
+
+	namespace BSFaceGenDB::TRI
+	{
+		struct DBTraits;
+	}
+
+	namespace BGSCombinedCellGeometryDB::ModelDB
+	{
+		struct DBTraits;
+	}
+
+	/**
+	 * A collection of up to N requests queued on one resource database (DB is BSResource::EntryDB<X::DBTraits>).
+	 * The requests sit in a small array (N inline, then the heap); the pending ones form a list through their indices.
+	 */
+	template <class DB, std::uint32_t N>
+	class __declspec(novtable) BSQueuedResourceCollection :
+		public BSQueuedResourceCollectionBase  // 00
+	{
+	public:
+		using db_type = DB;
+
+		struct QueuedEntry
+		{
+		public:
+			// members
+			void*         entry;  // 00 - the database's entry; its state is the EntryBase::ctrl at +0C
+			std::uint64_t unk08;  // 08
+			std::uint32_t next;   // 10 - the next pending request's index, -1 at the end
+			std::uint32_t pad14;  // 14
+		};
+		static_assert(sizeof(QueuedEntry) == 0x18);
+
+		// add
+		virtual void Unk_15();  // 15
+
+		// members
+		BSTSmallArray<QueuedEntry, N> entries;  // 88
+		std::uint32_t                 pending;  // B0 (N 1), C8 (N 2) - the first pending request's index, -1 if none
+	};
+	static_assert(sizeof(BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>) == 0xB8);
+	static_assert(sizeof(BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>) == 0xD0);
+
+	namespace BShkbHkxDB
+	{
+		/**
+		 * A BSQueuedResourceCollection of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) QueuedHandles :
+			public BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>, 2>  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BShkbHkxDB__QueuedHandles };
+			static constexpr auto VTABLE{ VTABLE::BShkbHkxDB__QueuedHandles };
+
+			// members
+			std::uint8_t unkD0[0x10];  // D0
+		};
+		static_assert(sizeof(QueuedHandles) == 0xE0);
+	}
+
+	/**
+	 * A BShkbHkxDB::QueuedHandles of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) IAnimationGraphManagerLoadingTask :
+		public BShkbHkxDB::QueuedHandles  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IAnimationGraphManagerLoadingTask };
+		static constexpr auto VTABLE{ VTABLE::IAnimationGraphManagerLoadingTask };
+
+		// add
+		virtual void Unk_16();  // 16
+		virtual void Unk_17();  // 17
+
+		// members
+		std::uint8_t unkE0[0x238];  // E0
+	};
+	static_assert(sizeof(IAnimationGraphManagerLoadingTask) == 0x318);
+
+	namespace AnimationSystemUtils
+	{
+		/**
+		 * A IAnimationGraphManagerLoadingTask of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) QueuedReferenceAnimationTask :
+			public IAnimationGraphManagerLoadingTask  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::AnimationSystemUtils__QueuedReferenceAnimationTask };
+			static constexpr auto VTABLE{ VTABLE::AnimationSystemUtils__QueuedReferenceAnimationTask };
+
+			// members
+			std::uint8_t unk318[0x8];  // 318
+		};
+		static_assert(sizeof(QueuedReferenceAnimationTask) == 0x320);
+	}
+
+	namespace BGSCombinedCellGeometryDB::ModelDB
+	{
+		/**
+		 * A BSQueuedResourceCollection of the engine's. It adds no fields to BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>, 2>.
+		 */
+		class __declspec(novtable) QueuedHandles :
+			public BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>, 2>  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSCombinedCellGeometryDB__ModelDB__QueuedHandles };
+			static constexpr auto VTABLE{ VTABLE::BGSCombinedCellGeometryDB__ModelDB__QueuedHandles };
+		};
+		static_assert(sizeof(QueuedHandles) == 0xD0);
+	}
+
+	namespace BSFaceGenDB::TRI
+	{
+		/**
+		 * A BSQueuedResourceCollection of the engine's. It adds no fields to BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>.
+		 */
+		class __declspec(novtable) QueuedHandles :
+			public BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSFaceGenDB__TRI__QueuedHandles };
+			static constexpr auto VTABLE{ VTABLE::BSFaceGenDB__TRI__QueuedHandles };
+		};
+		static_assert(sizeof(QueuedHandles) == 0xD0);
+	}
+
+	namespace BSMaterialDB
+	{
+		/**
+		 * A BSQueuedResourceCollection of the engine's. It adds no fields to BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>.
+		 */
+		class __declspec(novtable) QueuedHandles :
+			public BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSMaterialDB__QueuedHandles };
+			static constexpr auto VTABLE{ VTABLE::BSMaterialDB__QueuedHandles };
+		};
+		static_assert(sizeof(QueuedHandles) == 0xD0);
+	}
+
+	namespace BSStaticTriShapeDB
+	{
+		/**
+		 * A BSQueuedResourceCollection of the engine's. It adds no fields to BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2>.
+		 */
+		class __declspec(novtable) QueuedHandles :
+			public BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2>  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSStaticTriShapeDB__QueuedHandles };
+			static constexpr auto VTABLE{ VTABLE::BSStaticTriShapeDB__QueuedHandles };
+		};
+		static_assert(sizeof(QueuedHandles) == 0xD0);
+	}
+
+	/**
+	 * A IAnimationGraphManagerLoadingTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) SimpleAnimationGraphManagerLoadingTask :
+		public IAnimationGraphManagerLoadingTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SimpleAnimationGraphManagerLoadingTask };
+		static constexpr auto VTABLE{ VTABLE::SimpleAnimationGraphManagerLoadingTask };
+
+		// members
+		std::uint8_t unk318[0x8];  // 318
+	};
+	static_assert(sizeof(SimpleAnimationGraphManagerLoadingTask) == 0x320);
+
+	namespace nsInventory3DManager
+	{
+		/**
+		 * A BSQueuedResourceCollection of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) NewInventoryMenuItemMaterialSwapMaterialLoadTask :
+			public BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsInventory3DManager__NewInventoryMenuItemMaterialSwapMaterialLoadTask };
+			static constexpr auto VTABLE{ VTABLE::nsInventory3DManager__NewInventoryMenuItemMaterialSwapMaterialLoadTask };
+
+			// members
+			std::uint8_t unkB8[0x18];  // B8
+		};
+		static_assert(sizeof(NewInventoryMenuItemMaterialSwapMaterialLoadTask) == 0xD0);
+	}
 }

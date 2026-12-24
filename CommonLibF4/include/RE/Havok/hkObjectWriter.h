@@ -19,4 +19,36 @@ namespace RE
 		virtual void Unk_05();  // 05
 	};
 	static_assert(sizeof(hkObjectWriter) == 0x10);
+
+	/**
+	 * A hkObjectWriter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkPlatformObjectWriter :
+		public hkObjectWriter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkPlatformObjectWriter };
+		static constexpr auto VTABLE{ VTABLE::hkPlatformObjectWriter };
+
+		class Cache;
+
+		// members
+		std::uint8_t unk10[0x10];  // 10
+	};
+	static_assert(sizeof(hkPlatformObjectWriter) == 0x20);
+
+	/**
+	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkPlatformObjectWriter::Cache :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkPlatformObjectWriter__Cache };
+		static constexpr auto VTABLE{ VTABLE::hkPlatformObjectWriter__Cache };
+
+		// members
+		std::uint8_t unk10[0x30];  // 10
+	};
+	static_assert(sizeof(hkPlatformObjectWriter::Cache) == 0x40);
 }

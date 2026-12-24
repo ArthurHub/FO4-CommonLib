@@ -1,72 +1,8 @@
 #pragma once
 
 #include "RE/Bethesda/IAIWorldLocation.h"
-
-#include "RE/Bethesda/IAIWorldLocation.h"
-
-#include "RE/Bethesda/IAIWorldLocation.h"
-
-#include "RE/Bethesda/IAIWorldLocation.h"
-
 #include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
-
-#include "RE/Bethesda/IProcedureTreeExecState.h"
+#include "RE/Bethesda/IProcedureTreeItem.h"
 
 namespace RE
 {
@@ -595,4 +531,60 @@ namespace RE
 		std::uint8_t unk08[0x28];  // 08
 	};
 	static_assert(sizeof(BGSProcedureWanderExecState) == 0x30);
+
+	/**
+	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSProcedureActivateExecState :
+		public BGSTypedItem<BGSProcedureActivateExecState, IProcedureTreeExecState>,  // 00
+		public BSTEventSink<AttachReference::Event>,                                  // 08
+		public BSTEventSink<TESFurnitureEvent>                                        // 10
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureActivateExecState };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureActivateExecState };
+
+		// members
+		std::uint8_t unk18[0x50];  // 18
+	};
+	static_assert(sizeof(BGSProcedureActivateExecState) == 0x68);
+
+	/**
+	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSProcedureTreeRandom :
+		public BGSTypedItem<BGSProcedureTreeRandom, BGSProcedureTreeBranch>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureTreeRandom };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeRandom };
+
+		// members
+		std::uint8_t unk30[0x8];  // 30
+	};
+	static_assert(sizeof(BGSProcedureTreeRandom) == 0x38);
+
+	/**
+	 * A BGSTypedItem of the engine's. It adds no fields to BGSTypedItem<BGSProcedureTreeSequence, BGSProcedureTreeBranch>.
+	 */
+	class __declspec(novtable) BGSProcedureTreeSequence :
+		public BGSTypedItem<BGSProcedureTreeSequence, BGSProcedureTreeBranch>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureTreeSequence };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeSequence };
+	};
+	static_assert(sizeof(BGSProcedureTreeSequence) == 0x30);
+
+	/**
+	 * A BGSTypedItem of the engine's. It adds no fields to BGSTypedItem<BGSProcedureTreeStacked, BGSProcedureTreeBranch>.
+	 */
+	class __declspec(novtable) BGSProcedureTreeStacked :
+		public BGSTypedItem<BGSProcedureTreeStacked, BGSProcedureTreeBranch>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureTreeStacked };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeStacked };
+	};
+	static_assert(sizeof(BGSProcedureTreeStacked) == 0x30);
 }

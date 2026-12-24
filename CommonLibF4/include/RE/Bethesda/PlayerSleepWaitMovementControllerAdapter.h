@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/IMovementControllerNPCFunctor.h"
 
 namespace RE
 {
@@ -17,6 +18,19 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::PlayerSleepWaitMovementControllerAdapter };
 		static constexpr auto VTABLE{ VTABLE::PlayerSleepWaitMovementControllerAdapter };
+		struct SwitchToUnloadedSetControllerFunctor;
 	};
 	static_assert(sizeof(PlayerSleepWaitMovementControllerAdapter) == 0x28);
+
+	/**
+	 * A IMovementControllerNPCFunctor of the engine's. It adds no fields to IMovementControllerNPCFunctor.
+	 */
+	struct __declspec(novtable) PlayerSleepWaitMovementControllerAdapter::SwitchToUnloadedSetControllerFunctor :
+		public IMovementControllerNPCFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PlayerSleepWaitMovementControllerAdapter__SwitchToUnloadedSetControllerFunctor };
+		static constexpr auto VTABLE{ VTABLE::PlayerSleepWaitMovementControllerAdapter__SwitchToUnloadedSetControllerFunctor };
+	};
+	static_assert(sizeof(PlayerSleepWaitMovementControllerAdapter::SwitchToUnloadedSetControllerFunctor) == 0x8);
 }

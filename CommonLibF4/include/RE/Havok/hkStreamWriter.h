@@ -93,4 +93,30 @@ namespace RE
 		std::uint8_t unk10[0x8];  // 10
 	};
 	static_assert(sizeof(hkWin32StreamWriter) == 0x18);
+
+	/**
+	 * A stream writer that computes a CRC of type T with the polynomial Polynomial over what is written. It adds no
+	 * virtual function; hkCrcStreamWriter<std::uint32_t, 0xEDB88320> is 0x18 by its own Havok sized delete.
+	 */
+	template <class T, T Polynomial>
+	class __declspec(novtable) hkCrcStreamWriter :
+		public hkStreamWriter  // 00
+	{
+	public:
+		// members
+		std::uint8_t unk10[0x8];  // 10
+	};
+	static_assert(sizeof(hkCrcStreamWriter<std::uint32_t, 0xEDB88320>) == 0x18);
+
+	/**
+	 * A hkCrcStreamWriter of the engine's. It adds no fields to hkCrcStreamWriter<std::uint32_t, 0xEDB88320>.
+	 */
+	class __declspec(novtable) hkCrc32StreamWriter :
+		public hkCrcStreamWriter<std::uint32_t, 0xEDB88320>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkCrc32StreamWriter };
+		static constexpr auto VTABLE{ VTABLE::hkCrc32StreamWriter };
+	};
+	static_assert(sizeof(hkCrc32StreamWriter) == 0x18);
 }

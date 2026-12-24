@@ -903,4 +903,22 @@ namespace RE
 		std::uint8_t unk48[0x58];  // 48
 	};
 	static_assert(sizeof(BSAttachRefController) == 0xA0);
+
+	namespace TESObjectREFRSync
+	{
+		/**
+		 * A NiTimeController of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) REFRSyncController :
+			public NiTimeController  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::TESObjectREFRSync__REFRSyncController };
+			static constexpr auto VTABLE{ VTABLE::TESObjectREFRSync__REFRSyncController };
+
+			// members
+			std::uint8_t unk48[0x68];  // 48
+		};
+		static_assert(sizeof(REFRSyncController) == 0xB0);
+	}
 }

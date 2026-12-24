@@ -26,6 +26,7 @@
 #include "RE/NetImmerse/NiFlags.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
+#include "RE/NetImmerse/NiTLargeArray.h"
 
 namespace RE
 {
@@ -5956,6 +5957,19 @@ namespace RE
 		virtual void Unk_01();  // 01
 	};
 	static_assert(sizeof(TESObjectCELL::IDecalRefFunctor) == 0x8);
+
+	/**
+	 * A form's child forms (an idle's or a camera path's children), which CreateChildArray allocates. The engine
+	 * derives it from its own NiTLargePrimitiveArray<TESForm*> class, which adds nothing to NiTLargeArray.
+	 */
+	class __declspec(novtable) NiFormArray :
+		public NiTLargePrimitiveArray<TESForm*>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NiFormArray };
+		static constexpr auto VTABLE{ VTABLE::NiFormArray };
+	};
+	static_assert(sizeof(NiFormArray) == 0x20);
 }
 
 namespace std

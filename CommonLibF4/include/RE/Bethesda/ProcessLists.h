@@ -199,4 +199,19 @@ namespace RE
 		virtual void Unk_01();       // 01
 	};
 	static_assert(sizeof(ProcessLists::GetActorsFilter) == 0x8);
+
+	/**
+	 * A ProcessLists::GetActorsFilter of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ActorTargetCheck :
+		public ProcessLists::GetActorsFilter  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ActorTargetCheck };
+		static constexpr auto VTABLE{ VTABLE::ActorTargetCheck };
+
+		// members
+		std::uint8_t unk08[0x18];  // 08
+	};
+	static_assert(sizeof(ActorTargetCheck) == 0x20);
 }

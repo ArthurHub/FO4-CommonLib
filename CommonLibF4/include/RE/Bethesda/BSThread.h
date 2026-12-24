@@ -186,4 +186,22 @@ namespace RE
 	};
 	static_assert(sizeof(RenderSubmissionThread) == 0xB0);
 #endif
+
+	namespace BSJobs
+	{
+		/**
+		 * A BSThread of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) JobThread :
+			public BSThread  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSJobs__JobThread };
+			static constexpr auto VTABLE{ VTABLE::BSJobs__JobThread };
+
+			// members
+			std::uint8_t unk50[0xA28];  // 50
+		};
+		static_assert(sizeof(JobThread) == 0xA78);
+	}
 }

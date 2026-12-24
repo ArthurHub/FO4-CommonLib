@@ -1713,4 +1713,193 @@ namespace RE
 		std::uint8_t unk38[0x30];  // 38
 	};
 	static_assert(sizeof(PathingCoverLocation) == 0x68);
+
+	struct BSFastNavmeshEdgeHandle;
+	struct BSPathSmootherPOVLink;
+	struct BSPathSmootherPOVNode;
+	class CombatNavmeshSearchNode;
+
+	/**
+	 * The non-polymorphic base of every AStarSearch: its reference count. It has no function of its own in any exe.
+	 */
+	struct AStarSearchBase :
+		public BSIntrusiveRefCounted  // 00
+	{
+	public:
+	};
+	static_assert(sizeof(AStarSearchBase) == 0x4);
+
+	/**
+	 * The engine's A* search over nodes of type Node joined by links of type Link. N is the inline capacity of the
+	 * small array at 138 (N 8-byte entries; the constructor sets its local flag): the only part that depends on the
+	 * arguments, so the size is 0x150 + 8 * N on every runtime (constructors OG 1075637, 985005, 850553, 1206182).
+	 */
+	template <class Node, class Link, std::uint32_t N>
+	class __declspec(novtable) AStarSearch :
+		public AStarSearchBase  // 08
+	{
+	public:
+		// add
+		virtual ~AStarSearch();     // 00
+		virtual void Unk_01() = 0;  // 01
+		virtual void Unk_02() = 0;  // 02
+
+		// members
+		std::uint8_t            unk10[0x128];  // 010
+		BSTSmallArray<void*, N> unk138;        // 138
+		bool                    unk148;        // 148 + 8 * N
+	};
+	static_assert(sizeof(AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>) == 0x168);
+	static_assert(sizeof(AStarSearch<BSFastNavmeshTriLocation, void*, 3>) == 0x168);
+	static_assert(sizeof(AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>) == 0x168);
+	static_assert(sizeof(AStarSearch<const BSNavmeshInfo*, BSTSmartPointer<BSPathingDoor>, 22>) == 0x200);
+	static_assert(sizeof(AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>) == 0x1B0);
+	static_assert(sizeof(AStarSearch<ParentSpaceNode, TeleportLink, 1>) == 0x158);
+
+	/**
+	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSNavmeshInfoSearch :
+		public AStarSearch<const BSNavmeshInfo*, BSTSmartPointer<BSPathingDoor>, 22>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSNavmeshInfoSearch };
+		static constexpr auto VTABLE{ VTABLE::BSNavmeshInfoSearch };
+
+		// members
+		std::uint8_t unk200[0x40];  // 200
+	};
+	static_assert(sizeof(BSNavmeshInfoSearch) == 0x240);
+
+	/**
+	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSNavmeshSearch :
+		public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSNavmeshSearch };
+		static constexpr auto VTABLE{ VTABLE::BSNavmeshSearch };
+
+		// members
+		std::uint8_t unk168[0x50];  // 168
+	};
+	static_assert(sizeof(BSNavmeshSearch) == 0x1B8);
+
+	/**
+	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPathSmootherPOVSearch :
+		public AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathSmootherPOVSearch };
+		static constexpr auto VTABLE{ VTABLE::BSPathSmootherPOVSearch };
+
+		// members
+		std::uint8_t unk1B0[0x150];  // 1B0
+	};
+	static_assert(sizeof(BSPathSmootherPOVSearch) == 0x300);
+
+	/**
+	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatNavmeshSearch :
+		public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatNavmeshSearch };
+		static constexpr auto VTABLE{ VTABLE::CombatNavmeshSearch };
+
+		// add
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+
+		// members
+		std::uint8_t unk168[0x68];  // 168
+	};
+	static_assert(sizeof(CombatNavmeshSearch) == 0x1D0);
+
+	/**
+	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NavMeshSearchFitSphere :
+		public AStarSearch<BSFastNavmeshTriLocation, void*, 3>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NavMeshSearchFitSphere };
+		static constexpr auto VTABLE{ VTABLE::NavMeshSearchFitSphere };
+
+		// members
+		std::uint8_t unk168[0x40];  // 168
+	};
+	static_assert(sizeof(NavMeshSearchFitSphere) == 0x1A8);
+
+	/**
+	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NavMeshSearchFlee :
+		public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NavMeshSearchFlee };
+		static constexpr auto VTABLE{ VTABLE::NavMeshSearchFlee };
+
+		// members
+		std::uint8_t unk168[0x48];  // 168
+	};
+	static_assert(sizeof(NavMeshSearchFlee) == 0x1B0);
+
+	/**
+	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NavMeshSearchLOS :
+		public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NavMeshSearchLOS };
+		static constexpr auto VTABLE{ VTABLE::NavMeshSearchLOS };
+
+		// members
+		std::uint8_t unk168[0x80];  // 168
+	};
+	static_assert(sizeof(NavMeshSearchLOS) == 0x1E8);
+
+	/**
+	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TeleportDoorSearch :
+		public AStarSearch<ParentSpaceNode, TeleportLink, 1>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TeleportDoorSearch };
+		static constexpr auto VTABLE{ VTABLE::TeleportDoorSearch };
+
+		// members
+		std::uint8_t unk158[0x78];  // 158
+	};
+	static_assert(sizeof(TeleportDoorSearch) == 0x1D0);
+
+	namespace VelocityObstacle::Utilities
+	{
+		/**
+		 * A BSPathing::EdgeFoundVisitor of the engine's. Its fields are not mapped.
+		 */
+		struct __declspec(novtable) BuildOpenEdgeListsVisitor :
+			public BSPathing::EdgeFoundVisitor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor };
+			static constexpr auto VTABLE{ VTABLE::VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor };
+
+			// members
+			std::uint8_t unk08[0x28];  // 08
+		};
+		static_assert(sizeof(BuildOpenEdgeListsVisitor) == 0x30);
+	}
 }

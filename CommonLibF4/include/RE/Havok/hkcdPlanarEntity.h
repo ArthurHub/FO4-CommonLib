@@ -1,5 +1,8 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkContainerHeapAllocator.h"
+#include "RE/Havok/hkHandle.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
@@ -32,6 +35,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkcdPlanarGeometry };
 		static constexpr auto VTABLE{ VTABLE::hkcdPlanarGeometry };
 
+		struct VertexStorage;
+
 		// members
 		std::uint8_t unk18[0x18];  // 18
 	};
@@ -46,6 +51,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkcdPlanarSolid };
 		static constexpr auto VTABLE{ VTABLE::hkcdPlanarSolid };
+		struct ArrayMgr;
 
 		struct NodeStorage;
 
@@ -63,6 +69,7 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkcdVertexGeometry };
 		static constexpr auto VTABLE{ VTABLE::hkcdVertexGeometry };
+		class VPolygonCollectionBase;
 
 		// members
 		std::uint8_t unk18[0xDC8];  // 18
@@ -83,4 +90,139 @@ namespace RE
 		std::uint8_t unk10[0x18];  // 10
 	};
 	static_assert(sizeof(hkcdPlanarSolid::NodeStorage) == 0x28);
+
+	class hkVector4d;
+
+	namespace hkcdPlanarGeometryPrimitives
+	{
+		/**
+		 * The planar geometry's collection of polygons or cells. Only Collection<28> is in the game: 0xD90 by its own
+		 * Havok sized delete. It adds no virtual function.
+		 */
+		template <std::int32_t N>
+		class __declspec(novtable) Collection :
+			public hkReferencedObject  // 00
+		{
+		public:
+			// members
+			std::uint8_t unk10[0xD80];  // 10
+		};
+		static_assert(sizeof(Collection<28>) == 0xD90);
+	}
+
+	/**
+	 * The polygons of a planar geometry. It adds no fields to Collection<28> (0xD90 by its own Havok sized delete).
+	 */
+	class __declspec(novtable) hkcdPlanarGeometryPolygonCollection :
+		public hkcdPlanarGeometryPrimitives::Collection<28>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkcdPlanarGeometryPolygonCollection };
+		static constexpr auto VTABLE{ VTABLE::hkcdPlanarGeometryPolygonCollection };
+
+		struct Polygon;
+		struct PolygonIdDiscriminant;
+	};
+	static_assert(sizeof(hkcdPlanarGeometryPolygonCollection) == 0xD90);
+
+	/**
+	 * The cells of a planar solid. It adds no fields to Collection<28> (0xD90 by its own Havok sized delete).
+	 */
+	class __declspec(novtable) hkcdConvexCellsCollection :
+		public hkcdPlanarGeometryPrimitives::Collection<28>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkcdConvexCellsCollection };
+		static constexpr auto VTABLE{ VTABLE::hkcdConvexCellsCollection };
+
+		struct Cell;
+		struct CellIdDiscriminant;
+	};
+	static_assert(sizeof(hkcdConvexCellsCollection) == 0xD90);
+
+	/**
+	 * A tree of convex cells over Element (a polygon or a cell, named by ElementId) of Geometry. It adds no virtual
+	 * function; 0x28 for both instantiations the game has by its own Havok sized delete.
+	 */
+	template <class Element, class ElementId, class Geometry>
+	class __declspec(novtable) hkcdConvexCellsTree :
+		public hkcdPlanarEntity  // 00
+	{
+	public:
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon, hkHandle<std::uint32_t, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkcdPlanarGeometry>) == 0x28);
+	static_assert(sizeof(hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<std::uint32_t, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection>) == 0x28);
+
+	/**
+	 * A planar geometry's vertices, in double precision: a referenced object that is an hkArray (0x20 by its own Havok
+	 * sized delete).
+	 */
+	struct __declspec(novtable) hkcdPlanarGeometry::VertexStorage :
+		public hkReferencedObject,                            // 00
+		public hkArray<hkVector4d, hkContainerHeapAllocator>  // 10
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkcdPlanarGeometry__VertexStorage };
+		static constexpr auto VTABLE{ VTABLE::hkcdPlanarGeometry__VertexStorage };
+	};
+	static_assert(sizeof(hkcdPlanarGeometry::VertexStorage) == 0x20);
+
+	/**
+	 * A hkcdConvexCellsTree of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkcdConvexCellsTree2D :
+		public hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon, hkHandle<std::uint32_t, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkcdPlanarGeometry>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkcdConvexCellsTree2D };
+		static constexpr auto VTABLE{ VTABLE::hkcdConvexCellsTree2D };
+
+		// members
+		std::uint8_t unk28[0x8];  // 28
+	};
+	static_assert(sizeof(hkcdConvexCellsTree2D) == 0x30);
+
+	/**
+	 * A hkcdConvexCellsTree of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkcdConvexCellsTree3D :
+		public hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<std::uint32_t, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkcdConvexCellsTree3D };
+		static constexpr auto VTABLE{ VTABLE::hkcdConvexCellsTree3D };
+
+		// members
+		std::uint8_t unk28[0x20];  // 28
+	};
+	static_assert(sizeof(hkcdConvexCellsTree3D) == 0x48);
+
+	/**
+	 * A hkcdPlanarGeometryPrimitives::Collection of the engine's. Its fields are not mapped.
+	 */
+	struct __declspec(novtable) hkcdPlanarSolid::ArrayMgr :
+		public hkcdPlanarGeometryPrimitives::Collection<28>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkcdPlanarSolid__ArrayMgr };
+		static constexpr auto VTABLE{ VTABLE::hkcdPlanarSolid__ArrayMgr };
+
+		// members
+		std::uint8_t unkD90[0x18];  // D90
+	};
+	static_assert(sizeof(hkcdPlanarSolid::ArrayMgr) == 0xDA8);
+
+	/**
+	 * A hkcdPlanarGeometryPrimitives::Collection of the engine's. It adds no fields to hkcdPlanarGeometryPrimitives::Collection<28>.
+	 */
+	class __declspec(novtable) hkcdVertexGeometry::VPolygonCollectionBase :
+		public hkcdPlanarGeometryPrimitives::Collection<28>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkcdVertexGeometry__VPolygonCollectionBase };
+		static constexpr auto VTABLE{ VTABLE::hkcdVertexGeometry__VPolygonCollectionBase };
+	};
+	static_assert(sizeof(hkcdVertexGeometry::VPolygonCollectionBase) == 0xD90);
 }

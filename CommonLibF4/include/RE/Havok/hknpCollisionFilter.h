@@ -169,4 +169,36 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpDisableCollisionFilter };
 	};
 	static_assert(sizeof(hknpDisableCollisionFilter) == 0x18);
+
+	namespace hknpGroupCollisionFilterTypes
+	{
+		template <std::int32_t A, std::int32_t B, std::int32_t C, std::int32_t D>
+		struct Config;
+	}
+
+	/**
+	 * The group collision filter's base for a Config of its bit counts. It adds no virtual function; the game's one
+	 * instantiation, Config<5, 5, 5, 16>, is 0xB0 by its own Havok sized delete.
+	 */
+	template <class Config>
+	class __declspec(novtable) hknpGroupCollisionFilterBase :
+		public hknpCollisionFilter  // 00
+	{
+	public:
+		// members
+		std::uint8_t unk18[0x98];  // 18
+	};
+	static_assert(sizeof(hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>>) == 0xB0);
+
+	/**
+	 * A hknpGroupCollisionFilterBase of the engine's. It adds no fields to hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>>.
+	 */
+	class __declspec(novtable) hknpGroupCollisionFilter :
+		public hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpGroupCollisionFilter };
+		static constexpr auto VTABLE{ VTABLE::hknpGroupCollisionFilter };
+	};
+	static_assert(sizeof(hknpGroupCollisionFilter) == 0xB0);
 }
