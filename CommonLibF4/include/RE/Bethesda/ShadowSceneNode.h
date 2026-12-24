@@ -9,6 +9,7 @@ namespace RE
 {
 	class BSCullingProcess;
 	class BSLight;
+	class BSShadowLight;
 	class BSPortalGraph;
 
 	/**
@@ -53,6 +54,17 @@ namespace RE
 			using func_t = decltype(&ShadowSceneNode::SetPortalGraph);
 			static REL::Relocation<func_t> func{ REL::RelocationID(152805, 2317496) };  // VR: tested
 			return func(this, a_graph);
+		}
+
+		/**
+		* The light at an index of unk158 (no bounds check: the caller keeps the index below its size). ProcessQueuedLights
+		* files the lights that cast no shadow there and the shadow lights in unk170. The name is ours.
+		*/
+		[[nodiscard]] BSLight* GetNonShadowLight(std::uint32_t a_index) const
+		{
+			using func_t = decltype(&ShadowSceneNode::GetNonShadowLight);
+			static REL::Relocation<func_t> func{ REL::VariantID(749020, 2317482, 0x27EC150) };  // VR: checked
+			return func(this, a_index);
 		}
 
 		// members (flat offsets; FO4VR's are 0x40 higher, the constructor's stores up to 2F4 prove it)

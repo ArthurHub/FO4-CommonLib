@@ -490,6 +490,18 @@ namespace RE
 		}
 
 		/**
+		* Sets forceActivateRef to a_ref's handle, or to the null handle for null or a ref whose reference count (the
+		* low ten bits at +28) is 0. 1.10.984 and 1.11.x inline it and have no function: there the relocation has no
+		* address (call it on 1.10.163 and VR only). The name is ours.
+		*/
+		void SetForceActivateRef(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&PlayerCharacter::SetForceActivateRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(1210217, 0, 0x32A200) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
 		 * Where the player's travel command points: returns the handle the player keeps at VR +0xB3C once the search
 		 * is done. Both callers look the handle up at once.
 		 */

@@ -883,6 +883,17 @@ namespace RE
 			return func(this, a_instanceData);
 		}
 
+		/**
+		* The field of view through the weapon's scope, in degrees: 2 * atan(tan(a_fov / 2) / m) with m the zoom data's
+		* multiplier (GetIronSightFOV's); a_fov itself where m is not above 0. The name is ours.
+		*/
+		[[nodiscard]] static float GetZoomedFieldOfView(const TESObjectWEAP* a_weapon, float a_fov, const InstanceData* a_instanceData)
+		{
+			using func_t = decltype(&TESObjectWEAP::GetZoomedFieldOfView);
+			static REL::Relocation<func_t> func{ REL::VariantID(1273199, 2198938, 0x332CB0) };  // VR: checked
+			return func(a_weapon, a_fov, a_instanceData);
+		}
+
 		[[nodiscard]] MELEE_ATTACK_SPEED GetMeleeAttackSpeed()
 		{
 			using func_t = decltype(&TESObjectWEAP::GetMeleeAttackSpeed);

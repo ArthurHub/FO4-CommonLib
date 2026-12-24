@@ -373,6 +373,29 @@ namespace RE
 			return *singleton;
 		}
 
+		/**
+		* Picks the scope housing for a zoom data overlay (BGSZoomData::Overlay, 0 to 0x10): culls the current models
+		* (+38, +50, +68), then makes the rectangle overlay's (0x10: +48, +60, +70) or the round ones' (+40, +58)
+		* current. The equip path calls it for a scoped weapon. The name is ours.
+		*/
+		void ConfigureHousing(std::uint32_t a_overlay)
+		{
+			using func_t = decltype(&WSScopeModel::ConfigureHousing);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC8DC60) };  // VR: checked
+			return func(this, a_overlay);
+		}
+
+		/**
+		* Shows or culls the current lens layers (+50, +68); the scope state change calls it when the player looks
+		* through or away. The name is ours.
+		*/
+		void SetScopeVisibility(bool a_visible)
+		{
+			using func_t = decltype(&WSScopeModel::SetScopeVisibility);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC8E340) };  // VR: checked
+			return func(this, a_visible);
+		}
+
 		// members
 		std::uint64_t unk38[10];  // 38
 	};

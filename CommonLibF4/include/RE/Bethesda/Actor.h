@@ -2309,6 +2309,18 @@ namespace RE
 		}
 
 		/**
+		* What DrawWeaponMagicHands does once the draw action is accepted (it calls this with false): asks the actor's
+		* virtual at slot 0xFE (VR 0xFF), then with a_arg hands on to the equip refresh, else updates the held weapon's
+		* 3D when the actor's flag (VR +0x129F bit 4) is set. ROCK calls it to finish a draw; the name is ROCK's.
+		*/
+		void ApplyAcceptedWeaponDraw(bool a_arg)
+		{
+			using func_t = decltype(&Actor::ApplyAcceptedWeaponDraw);
+			static REL::Relocation<func_t> func{ REL::VariantID(441398, 2233094, 0xF203B0) };  // VR: checked
+			return func(this, a_arg);
+		}
+
+		/**
 		* What Actor::EquipObject does for an equipped weapon's enchantment: makes it the actor's selected spell of the
 		* right hand, with the charge of the equipped stack. Nothing for an item that isn't a weapon. The name is FO4-CommonLib's.
 		*/

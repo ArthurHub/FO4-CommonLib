@@ -17,6 +17,28 @@ namespace RE
 			return func(a_disabled, a_update);
 		}
 
+		/**
+		* Whether the pre-culled objects are on: the flag their SetEnabled writes (SetTempDisabled tests it), not the
+		* temporary switch. True Scopes' name.
+		*/
+		[[nodiscard]] static bool QEnabled()
+		{
+			using func_t = decltype(&BSPreCulledObjects::QEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(652211, 2317323) };  // VR: checked
+			return func();
+		}
+
+		/**
+		* FO4VR's value of bUseShadowSplits:Umbra, read in the pre-culled objects' code; the flat games have no such
+		* function. The name is ours.
+		*/
+		[[nodiscard]] static bool QUseShadowSplits()
+		{
+			using func_t = decltype(&BSPreCulledObjects::QUseShadowSplits);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27E0DC0) };  // VR: checked
+			return func();
+		}
+
 		struct ObjectRecord
 		{
 		public:
