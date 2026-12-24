@@ -80,6 +80,16 @@ namespace RE
 			return func(this, a_alias);
 		}
 
+		/**
+		* Runs UpdateFromExternalAlias (slot 06) on each alias linked to this one (LinkToAlias's map).
+		*/
+		void UpdateLinkedAliases()
+		{
+			using func_t = decltype(&BGSBaseAlias::UpdateLinkedAliases);
+			static REL::Relocation<func_t> func{ REL::RelocationID(429977, 2208042) };  // VR: checked
+			return func(this);
+		}
+
 		// mmebers
 		BSFixedString                      aliasName;    // 08
 		TESQuest*                          owningQuest;  // 10

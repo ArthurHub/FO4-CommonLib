@@ -792,6 +792,72 @@ namespace RE
 		}
 
 		/**
+		* Takes a_branch out of branchedDialogues[a_type] and frees the topic array it held; nothing for a null
+		* a_branch or a branch the map lacks.
+		*/
+		void RemoveBranch(DIALOGUE_TYPE a_type, BGSDialogueBranch* a_branch)
+		{
+			using func_t = decltype(&TESQuest::RemoveBranch);
+			static REL::Relocation<func_t> func{ REL::RelocationID(217992, 2207838) };  // VR: checked
+			return func(this, a_type, a_branch);
+		}
+
+		/**
+		* Whether no actor in the high process list is speaking one of this quest's infos now, so the quest's topic
+		* infos may be unloaded (FreeAllChildData).
+		*/
+		[[nodiscard]] bool IsSafeToFreeInfos()
+		{
+			using func_t = decltype(&TESQuest::IsSafeToFreeInfos);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1523655, 2207834) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Unloads the quest's dialogue (its topic infos and scenes go back to the save system's unloaded forms); the
+		* engine does it to dormant quests. LoadAllChildData reads them back from the quest's files.
+		*/
+		void FreeAllChildData(bool a_force)
+		{
+			using func_t = decltype(&TESQuest::FreeAllChildData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1024852, 2207832) };  // VR: checked
+			return func(this, a_force);
+		}
+
+		/**
+		* Reads the quest's dialogue (topic infos, scenes) back from each of its files with the IO manager paused, and
+		* initializes the forms and their saved state.
+		*/
+		void LoadAllChildData()
+		{
+			using func_t = decltype(&TESQuest::LoadAllChildData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(109323, 2207830) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Reserves (a_reserve true) or releases the references the quest's aliases hold, as the engine's name says; it
+		* walks them under the aliases' read lock.
+		*/
+		void ReserveAliasedForms(bool a_reserve)
+		{
+			using func_t = decltype(&TESQuest::ReserveAliasedForms);
+			static REL::Relocation<func_t> func{ REL::RelocationID(974259, 2207805) };  // VR: checked
+			return func(this, a_reserve);
+		}
+
+		/**
+		* Destroys GetAliasTestCharacter's actor and the location test reference, if made; the next GetAliasTestCharacter
+		* makes a new one. The engine runs it from TESDataHandler::ClearData.
+		*/
+		static void DestroyAliasTestCharacter()
+		{
+			using func_t = decltype(&TESQuest::DestroyAliasTestCharacter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1072278, 2207817) };  // VR: checked
+			return func();
+		}
+
+		/**
 		 * Inserts a_objective into objectives in index order (a binary search on BGSQuestObjective::index; an equal index
 		 * goes before) and makes the quest its ownerQuest.
 		 */

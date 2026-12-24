@@ -101,6 +101,16 @@ namespace RE
 		virtual void              CleanUpActionActor(BGSScene* a_scene);                                // 14 CHANGED: took no argument
 		virtual void              UpdateAction(BGSScene* scene);                                        // 15
 
+		/**
+		* A new action of a_type, made the way the scene record's loader makes one; the caller owns it.
+		*/
+		[[nodiscard]] static BGSSceneAction* CreateAction(SCENE_ACTION_TYPE a_type)
+		{
+			using func_t = decltype(&BGSSceneAction::CreateAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(172900, 2206939) };  // VR: checked
+			return func(a_type);
+		}
+
 		// members
 		std::uint32_t                      actorID;     // 08
 		std::uint16_t                      startPhase;  // 0C

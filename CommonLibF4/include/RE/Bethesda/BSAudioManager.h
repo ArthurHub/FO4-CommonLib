@@ -1,8 +1,10 @@
 #pragma once
 
+#include "RE/Bethesda/BSAudioUtil.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTList.h"
 #include "RE/Bethesda/FormComponents.h"
@@ -227,6 +229,17 @@ namespace RE
 			using func_t = decltype(&BSAudioManager::CategoryAttenOverride);
 			static REL::Relocation<func_t> func{ REL::RelocationID(293963, 2267126) };  // VR: tested
 			return func(this, a_sound, a_attenuation);
+		}
+
+		/**
+		* Registers a_sink with the audio system's master volume event source (a_register true) or unregisters it.
+		* The source is a static of its own; the manager's members aren't read.
+		*/
+		void MasterVolumeChangedSinkRegistrar(bool a_register, BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>* a_sink)
+		{
+			using func_t = decltype(&BSAudioManager::MasterVolumeChangedSinkRegistrar);
+			static REL::Relocation<func_t> func{ REL::RelocationID(724173, 2267163) };  // VR: checked
+			return func(this, a_register, a_sink);
 		}
 
 		// members

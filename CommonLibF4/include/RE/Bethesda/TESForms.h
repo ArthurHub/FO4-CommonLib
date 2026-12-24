@@ -1542,6 +1542,37 @@ namespace RE
 		}
 
 		/**
+		* TESFile::LoadForm with this form: its form type, flags and ID from a_file's current record, and a_file as
+		* its source. The form's chunks are read by its own load.
+		*/
+		void LoadForm(TESFile* a_file)
+		{
+			using func_t = decltype(&TESForm::LoadForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(759477, 2193140) };  // VR: checked
+			return func(this, a_file);
+		}
+
+		/**
+		* Reads the current chunk of a_file into the form's sound tag component (slot 46's), if it has one.
+		*/
+		void LoadSoundTagComponent(TESFile* a_file)
+		{
+			using func_t = decltype(&TESForm::LoadSoundTagComponent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(147778, 2193138) };  // VR: checked
+			return func(this, a_file);
+		}
+
+		/**
+		* Reads the form's script data from a_file's current chunk for the virtual machine.
+		*/
+		void LoadVMData(TESFile* a_file)
+		{
+			using func_t = decltype(&TESForm::LoadVMData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(707714, 2193137) };  // VR: checked
+			return func(this, a_file);
+		}
+
+		/**
 		 * Frees the form system's shared form buffer and nulls it.
 		 */
 		static void FreeFormBuffer()
@@ -5415,6 +5446,60 @@ namespace RE
 			using func_t = decltype(&BGSScene::CompleteAllActions);
 			static REL::Relocation<func_t> func{ REL::RelocationID(825008, 2206865) };  // VR: tested
 			return func(this, a_phase);
+		}
+
+		/**
+		* The scene's update while it runs (TESQuest::RunActiveScenes calls it): checks its conditions and actors,
+		* steps the current phase's actions, and ends or advances the scene.
+		*/
+		void RunScene()
+		{
+			using func_t = decltype(&BGSScene::RunScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1103094, 2206837) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Starts or ends the scene by its state: a start checks its actors can run it, gives them the scene, sets the
+		* quest stage, sends TESSceneEvent and restarts the current phase's actions.
+		*/
+		void StartOrEndScene()
+		{
+			using func_t = decltype(&BGSScene::StartOrEndScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(264, 2206836) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		* Gives every actor of the scene the scene as its current one (a_add true) or takes it away
+		* (TESObjectREFR::SetCurrentScene).
+		*/
+		void AddorRemoveSceneOnActors(bool a_add)
+		{
+			using func_t = decltype(&BGSScene::AddorRemoveSceneOnActors);
+			static REL::Relocation<func_t> func{ REL::RelocationID(314420, 2206880) };  // VR: checked
+			return func(this, a_add);
+		}
+
+		/**
+		* Restarts the running actions of the current phase that the actor in alias a_aliasID plays, after giving the
+		* alias's reference the scene again.
+		*/
+		void RestartActiveActionForAlias(std::uint32_t a_aliasID)
+		{
+			using func_t = decltype(&BGSScene::RestartActiveActionForAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(537704, 2206848) };  // VR: checked
+			return func(this, a_aliasID);
+		}
+
+		/**
+		* Restarts every action of the current phase that is running (EndAction, then StartAction).
+		*/
+		void RestartAllCurrentPhaseActions()
+		{
+			using func_t = decltype(&BGSScene::RestartAllCurrentPhaseActions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1312564, 2206877) };  // VR: checked
+			return func(this);
 		}
 
 		/**

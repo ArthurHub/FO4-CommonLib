@@ -1174,6 +1174,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		* Reads the keyword list from a_file's current chunk, keeping only the forms that are keywords.
+		*/
+		void Load(TESFile* a_file)
+		{
+			using func_t = decltype(&BGSKeywordForm::Load);
+			static REL::Relocation<func_t> func{ REL::RelocationID(924700, 2192758) };  // VR: checked
+			return func(this, a_file);
+		}
+
 		[[nodiscard]] bool ContainsKeywordString(std::string_view a_editorID) const;
 		[[nodiscard]] bool HasKeywordID(TESFormID a_formID) const;
 		[[nodiscard]] bool HasKeywordString(std::string_view a_editorID) const;
@@ -1722,6 +1732,17 @@ namespace RE
 			return func(this, a_out, a_owner);
 		}
 
+		/**
+		* Notes where a_file's current chunk is (fileOffset, chunkOffset) so the description's text can be read
+		* later; nothing when either pointer is null.
+		*/
+		static void LoadDescriptionData(TESDescription* a_description, TESFile* a_file)
+		{
+			using func_t = decltype(&TESDescription::LoadDescriptionData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(948516, 2193021) };  // VR: checked
+			return func(a_description, a_file);
+		}
+
 		// members
 		std::uint32_t        fileOffset;       // 08
 		std::uint32_t        chunkOffset;      // 0C
@@ -1825,6 +1846,16 @@ namespace RE
 			using func_t = decltype(&TESFullName::CompareComponent);
 			static REL::Relocation<func_t> func{ REL::RelocationID(712589, 2193214) };  // VR: tested
 			return func(this, a_other);
+		}
+
+		/**
+		* Reads fullName from a_file's current chunk when it is a FULL chunk; nothing otherwise or for a null pointer.
+		*/
+		static void LoadFullNameChunk(TESFullName* a_name, TESFile* a_file)
+		{
+			using func_t = decltype(&TESFullName::LoadFullNameChunk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(180349, 2193215) };  // VR: checked
+			return func(a_name, a_file);
 		}
 
 		// members
@@ -1940,6 +1971,17 @@ namespace RE
 			using func_t = decltype(&TESModel::GetDistantModelName);
 			static REL::Relocation<func_t> func{ REL::VariantID(680869, 2193305, 0x1672D0) };  // VR: tested
 			return func(a_out, a_form);
+		}
+
+		/**
+		* Reads one model chunk of a_file into a_model: MODL or PNAM the path (slot 08), MODT the texture data, MODS or
+		* MODD one byte into +0x2C; other chunks are left alone, as is a null pointer.
+		*/
+		static void LoadModelChunk(TESModel* a_model, TESFile* a_file)
+		{
+			using func_t = decltype(&TESModel::LoadModelChunk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1187988, 2193299) };  // VR: checked
+			return func(a_model, a_file);
 		}
 
 		// members

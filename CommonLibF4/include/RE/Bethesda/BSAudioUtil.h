@@ -4,6 +4,8 @@ namespace RE
 {
 	namespace BSAudioUtil
 	{
+		struct MasterVolumeChangedEvent;
+
 		inline std::uint16_t ClampFadeTimeSeconds(float a_seconds)
 		{
 			auto result = a_seconds * 1000;

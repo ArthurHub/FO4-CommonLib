@@ -65,6 +65,12 @@ namespace RE
 
 	class BGSTerminal;
 	class BSInputEnableLayer;
+
+	namespace Scaleform::GFx
+	{
+		class DisplayObject;
+	}
+
 	class BSGFxFunctionBase;
 	class BSGFxShaderFXTarget;
 	class ExamineMenu;
@@ -825,6 +831,17 @@ namespace RE
 		{
 			using func_t = decltype(&BSGFxDisplayObject::GetBlendedAlpha);
 			static REL::Relocation<func_t> func{ REL::RelocationID(521513, 2287337) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		* The GFx display object behind this object's Flash value (the value's object data, then its display object
+		* pointer); CL declares the class only forward.
+		*/
+		[[nodiscard]] Scaleform::GFx::DisplayObject* GetDisplayObject() const
+		{
+			using func_t = decltype(&BSGFxDisplayObject::GetDisplayObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(348565, 2287335) };  // VR: checked
 			return func(this);
 		}
 
