@@ -93,161 +93,161 @@ namespace RE
 		[[nodiscard]] inline BGSKeyword* GetLinkedFurnitureKeyword()
 		{
 			using func_t = decltype(&GetLinkedFurnitureKeyword);
-			static REL::Relocation<func_t> func{ REL::RelocationID(615862, 2194739) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(615862, 2194739) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSKeyword* GetFurnitureKeyword()
 		{
 			using func_t = decltype(&GetFurnitureKeyword);
-			static REL::Relocation<func_t> func{ REL::RelocationID(788741, 2194741) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(788741, 2194741) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSKeyword* GetPipboyLightOverrideKeyword()
 		{
 			using func_t = decltype(&GetPipboyLightOverrideKeyword);
-			static REL::Relocation<func_t> func{ REL::VariantID(83808, 2194742, 0x1F0480) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(83808, 2194742, 0x1F0480) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSKeyword* GetFrameKeyword()
 		{
 			using func_t = decltype(&GetFrameKeyword);
-			static REL::Relocation<func_t> func{ REL::RelocationID(256520, 2194744) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(256520, 2194744) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSKeyword* GetPreventCoreStealingKeyword()
 		{
 			using func_t = decltype(&GetPreventCoreStealingKeyword);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1133888, 2194745) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1133888, 2194745) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSKeyword* GetPreventArmorDamageKeyword()
 		{
 			using func_t = decltype(&GetPreventArmorDamageKeyword);
-			static REL::Relocation<func_t> func{ REL::VariantID(429019, 2194746, 0x1F0500) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(429019, 2194746, 0x1F0500) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSKeyword* GetPreventExitTriggerKeyword()
 		{
 			using func_t = decltype(&GetPreventExitTriggerKeyword);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1306647, 2194747) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1306647, 2194747) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSSoundDescriptorForm* GetBatteryCriticalSound()
 		{
 			using func_t = decltype(&GetBatteryCriticalSound);
-			static REL::Relocation<func_t> func{ REL::VariantID(947454, 2194748, 0x1F05C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(947454, 2194748, 0x1F05C0) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSSoundDescriptorForm* GetBatteryRechargeSound()
 		{
 			using func_t = decltype(&GetBatteryRechargeSound);
-			static REL::Relocation<func_t> func{ REL::VariantID(242724, 2194749, 0x1F05E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(242724, 2194749, 0x1F05E0) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSSoundDescriptorForm* GetBatteryDrainSound()
 		{
 			using func_t = decltype(&GetBatteryDrainSound);
-			static REL::Relocation<func_t> func{ REL::VariantID(1120106, 2194750, 0x1F0600) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1120106, 2194750, 0x1F0600) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSSoundDescriptorForm* GetBatteryMaximumSound()
 		{
 			using func_t = decltype(&GetBatteryMaximumSound);
-			static REL::Relocation<func_t> func{ REL::VariantID(415250, 2194751, 0x1F0620) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(415250, 2194751, 0x1F0620) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSSoundDescriptorForm* GetBatteryDepletedSound()
 		{
 			using func_t = decltype(&GetBatteryDepletedSound);
-			static REL::Relocation<func_t> func{ REL::VariantID(1292945, 2194752, 0x1F0640) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1292945, 2194752, 0x1F0640) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSSoundDescriptorForm* GetInteriorHumSound()
 		{
 			using func_t = decltype(&GetInteriorHumSound);
-			static REL::Relocation<func_t> func{ REL::RelocationID(588444, 2194753) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(588444, 2194753) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSSoundDescriptorForm* GetBatteryAutoLoadSound()
 		{
 			using func_t = decltype(&GetBatteryAutoLoadSound);
-			static REL::Relocation<func_t> func{ REL::VariantID(1465873, 2194754, 0x1F0680) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1465873, 2194754, 0x1F0680) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline TESRace* GetPowerArmorRace()
 		{
 			using func_t = decltype(&GetPowerArmorRace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(761167, 2194755) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(761167, 2194755) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline TESObjectLIGH* GetPipboyLightOverride()
 		{
 			using func_t = decltype(&GetPipboyLightOverride);
-			static REL::Relocation<func_t> func{ REL::VariantID(56135, 2194756, 0x1F06C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(56135, 2194756, 0x1F06C0) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline TESObjectARMO* GetDefaultFrame()
 		{
 			using func_t = decltype(&GetDefaultFrame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(933667, 2194757) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(933667, 2194757) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline TESFurniture* GetDefaultFrameFurniture()
 		{
 			using func_t = decltype(&GetDefaultFrameFurniture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(229072, 2194758) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(229072, 2194758) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline ActorValueInfo* GetBatteryDamageRateValue()
 		{
 			using func_t = decltype(&GetBatteryDamageRateValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1106443, 2194759) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1106443, 2194759) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline TESCombatStyle* GetCombatStyle()
 		{
 			using func_t = decltype(&GetCombatStyle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(401531, 2194760) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(401531, 2194760) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSSoundCategorySnapshot* GetInteriorSoundCategorySnapshot()
 		{
 			using func_t = decltype(&GetInteriorSoundCategorySnapshot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(574593, 2194762) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(574593, 2194762) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline BGSPerk* GetFusionCoreLaunchPerk()
 		{
 			using func_t = decltype(&GetFusionCoreLaunchPerk);
-			static REL::Relocation<func_t> func{ REL::VariantID(1452084, 2194763, 0x1F07A0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1452084, 2194763, 0x1F07A0) };  // VR: tested
 			return func();
 		}
 
 		[[nodiscard]] inline TESObjectWEAP* GetFusionCoreLaunchWeapon()
 		{
 			using func_t = decltype(&GetFusionCoreLaunchWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(747478, 2194764) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(747478, 2194764) };  // VR: tested
 			return func();
 		}
 

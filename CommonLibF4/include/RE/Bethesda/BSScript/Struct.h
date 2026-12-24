@@ -32,7 +32,7 @@ namespace RE
 			void Construct()
 			{
 				using func_t = decltype(&Struct::Construct);
-				static REL::Relocation<func_t> func{ REL::RelocationID(459744, 2314964) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(459744, 2314964) };  // VR: tested
 				return func(this);
 			}
 
@@ -43,7 +43,7 @@ namespace RE
 			void CastToString(char* a_buffer, std::uint32_t a_bufferSize, bool a_handleOnly)
 			{
 				using func_t = decltype(&Struct::CastToString);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1223123, 2314958) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1223123, 2314958) };  // VR: tested
 				return func(this, a_buffer, a_bufferSize, a_handleOnly);
 			}
 

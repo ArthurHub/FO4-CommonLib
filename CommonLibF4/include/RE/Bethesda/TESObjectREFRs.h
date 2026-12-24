@@ -411,7 +411,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = void (BGSObjectInstance::*)(BGSLoadFormBuffer*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1465849, 2197571) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1465849, 2197571) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -925,7 +925,7 @@ namespace RE
 		void RemoveBipedWeapon(BIPED_OBJECT a_slot, bool a_queue3DTasks)
 		{
 			using func_t = decltype(&BipedAnim::RemoveBipedWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(919473, 2194354) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(919473, 2194354) };  // VR: tested
 			return func(this, a_slot, a_queue3DTasks);
 		}
 
@@ -2998,7 +2998,7 @@ namespace RE
 		void CheckInit3D()
 		{
 			using func_t = decltype(&Explosion::CheckInit3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1166533, 2236681) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1166533, 2236681) };  // VR: tested
 			return func(this);
 		}
 

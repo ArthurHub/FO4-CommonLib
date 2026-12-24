@@ -255,7 +255,7 @@ namespace RE
 				void ForceFullGarbageCollection()
 				{
 					using func_t = decltype(&VirtualMachine::ForceFullGarbageCollection);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1202197, 2315243) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1202197, 2315243) };  // VR: tested
 					return func(this);
 				}
 
@@ -275,7 +275,7 @@ namespace RE
 				[[nodiscard]] bool ProcessArrayCleanup(float a_budget)
 				{
 					using func_t = decltype(&VirtualMachine::ProcessArrayCleanup);
-					static REL::Relocation<func_t> func{ REL::RelocationID(780305, 2315239) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(780305, 2315239) };  // VR: tested
 					return func(this, a_budget);
 				}
 

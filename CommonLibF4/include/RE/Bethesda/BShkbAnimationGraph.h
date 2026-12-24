@@ -231,7 +231,7 @@ namespace RE
 		inline void ConvertAnimationAnnotations(const BSTHashMap<BSFixedString, std::int32_t>& a_eventIDs, hkbAnimationBindingWithTriggers& a_binding, const char* a_clip, const char* a_graph)
 		{
 			using func_t = decltype(&ConvertAnimationAnnotations);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1225653, 2258077) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1225653, 2258077) };  // VR: tested
 			return func(a_eventIDs, a_binding, a_clip, a_graph);
 		}
 	}
@@ -243,7 +243,7 @@ namespace RE
 	inline void AddStateMachineTemplateToMap(BSTHashMap<std::uint16_t, hkbStateMachine*>& a_map, hkPointerMap<std::uint16_t, hkbStateMachine*>& a_templates)
 	{
 		using func_t = decltype(&AddStateMachineTemplateToMap);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1160523, 2257984) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1160523, 2257984) };  // VR: tested
 		return func(a_map, a_templates);
 	}
 
@@ -255,7 +255,7 @@ namespace RE
 	inline bool LoadIdle(const BSFixedString& a_name, void* a_handle)
 	{
 		using func_t = decltype(&LoadIdle);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1500522, 2257464) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1500522, 2257464) };  // VR: tested
 		return func(a_name, a_handle);
 	}
 }

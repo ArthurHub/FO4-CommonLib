@@ -46,7 +46,7 @@ namespace RE
 		static void ApplyMaterials(NiAVObject* a_root)
 		{
 			using func_t = decltype(&BSShaderData::ApplyMaterials);
-			static REL::Relocation<func_t> func{ REL::VariantID(294889, 2316350, 0x27983F0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(294889, 2316350, 0x27983F0) };  // VR: tested
 			return func(a_root);
 		}
 
@@ -74,7 +74,7 @@ namespace RE
 		void ApplyMaterialData(BSGeometry* a_geometry, bool a_arg2)
 		{
 			using func_t = decltype(&BSShaderData::ApplyMaterialData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(108626, 2316352) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(108626, 2316352) };  // VR: tested
 			return func(this, a_geometry, a_arg2);
 		}
 

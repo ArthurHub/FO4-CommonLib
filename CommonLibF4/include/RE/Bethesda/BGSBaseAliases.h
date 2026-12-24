@@ -76,7 +76,7 @@ namespace RE
 		void LinkToAlias(BGSBaseAlias* a_alias)
 		{
 			using func_t = decltype(&BGSBaseAlias::LinkToAlias);
-			static REL::Relocation<func_t> func{ REL::RelocationID(720914, 2207994) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(720914, 2207994) };  // VR: tested
 			return func(this, a_alias);
 		}
 
@@ -86,7 +86,7 @@ namespace RE
 		void UpdateLinkedAliases()
 		{
 			using func_t = decltype(&BGSBaseAlias::UpdateLinkedAliases);
-			static REL::Relocation<func_t> func{ REL::RelocationID(429977, 2208042) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(429977, 2208042) };  // VR: tested
 			return func(this);
 		}
 

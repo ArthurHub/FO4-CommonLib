@@ -22,7 +22,7 @@ namespace RE::BSFaceGenDB::FG
 		static void Create(BSTSmartPointer<BSResource::Stream>& a_stream, const char* a_name, bool a_unk3, BSTSmartPointer<CoordData>& a_result)
 		{
 			using func_t = decltype(&DBTraits::Create);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1191819, 2209179) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1191819, 2209179) };  // VR: tested
 			return func(a_stream, a_name, a_unk3, a_result);
 		}
 

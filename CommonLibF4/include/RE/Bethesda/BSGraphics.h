@@ -130,7 +130,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t BitsPerPixel(REX::W32::DXGI_FORMAT a_format)
 		{
 			using func_t = decltype(&BSGraphics::BitsPerPixel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(646420, 2277279) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(646420, 2277279) };  // VR: tested
 			return func(a_format);
 		}
 
@@ -140,7 +140,7 @@ namespace RE
 		[[nodiscard]] inline REX::W32::DXGI_FORMAT MakeSRGB(REX::W32::DXGI_FORMAT a_format)
 		{
 			using func_t = decltype(&BSGraphics::MakeSRGB);
-			static REL::Relocation<func_t> func{ REL::RelocationID(791646, 2277282) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(791646, 2277282) };  // VR: tested
 			return func(a_format);
 		}
 
@@ -151,7 +151,7 @@ namespace RE
 		inline void GetSurfaceInfo(std::uint32_t a_width, std::uint32_t a_height, REX::W32::DXGI_FORMAT a_format, std::uint32_t* a_numBytes, std::uint32_t* a_rowBytes)
 		{
 			using func_t = decltype(&BSGraphics::GetSurfaceInfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1361424, 2277284) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1361424, 2277284) };  // VR: tested
 			return func(a_width, a_height, a_format, a_numBytes, a_rowBytes);
 		}
 

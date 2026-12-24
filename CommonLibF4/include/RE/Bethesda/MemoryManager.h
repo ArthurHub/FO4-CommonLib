@@ -375,7 +375,7 @@ namespace RE
 		std::int32_t ProcessMemoryProblem(IMemoryHeap* a_heap, std::int32_t a_pass, bool* a_arg3, std::size_t a_size)
 		{
 			using func_t = decltype(&MemoryManager::ProcessMemoryProblem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(96031, 2267864) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(96031, 2267864) };  // VR: tested
 			return func(this, a_heap, a_pass, a_arg3, a_size);
 		}
 
@@ -386,7 +386,7 @@ namespace RE
 		std::int32_t ProcessMemoryProblemImpl(IMemoryHeap* a_heap, std::int32_t a_pass, bool* a_arg3)
 		{
 			using func_t = decltype(&MemoryManager::ProcessMemoryProblemImpl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(706180, 2228358) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(706180, 2228358) };  // VR: tested
 			return func(this, a_heap, a_pass, a_arg3);
 		}
 
@@ -409,7 +409,7 @@ namespace RE
 		void SpecifyPools()
 		{
 			using func_t = decltype(&MemoryManager::SpecifyPools);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1410259, 2228357) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1410259, 2228357) };  // VR: tested
 			return func(this);
 		}
 

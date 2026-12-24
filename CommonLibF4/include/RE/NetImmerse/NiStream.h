@@ -224,7 +224,7 @@ namespace RE
 		static void SDMInit()
 		{
 			using func_t = decltype(&NiStream::SDMInit);
-			static REL::Relocation<func_t> func{ REL::VariantID(107101, 2270601, 0x1C3ABC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(107101, 2270601, 0x1C3ABC0) };  // VR: tested
 			return func();
 		}
 
@@ -235,7 +235,7 @@ namespace RE
 		static void SDMShutdown()
 		{
 			using func_t = decltype(&NiStream::SDMShutdown);
-			static REL::Relocation<func_t> func{ REL::RelocationID(532175, 2270602) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(532175, 2270602) };  // VR: tested
 			return func();
 		}
 

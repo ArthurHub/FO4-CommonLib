@@ -48,7 +48,7 @@ namespace RE
 		[[nodiscard]] bool HasAction(const TESObjectREFR* a_ref, const BGSAction* a_action) const
 		{
 			using func_t = decltype(&TESIdleManager::HasAction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(574403, 2207277) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(574403, 2207277) };  // VR: tested
 			return func(this, a_ref, a_action);
 		}
 	};

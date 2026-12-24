@@ -504,7 +504,7 @@ namespace RE
 		void StopLoopingFireSounds()
 		{
 			using func_t = decltype(&EquippedWeaponData::StopLoopingFireSounds);
-			static REL::Relocation<func_t> func{ REL::RelocationID(815659, 2232277) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(815659, 2232277) };  // VR: tested
 			return func(this);
 		}
 
@@ -2256,7 +2256,7 @@ namespace RE
 		void DoWeaponKillForce(Actor* a_killer, float a_arg2, float a_arg3, NiPoint3& a_arg4, NiPoint3& a_arg5, bool a_arg6, HitData* a_hitData)
 		{
 			using func_t = decltype(&Actor::DoWeaponKillForce);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1481263, 2231184) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1481263, 2231184) };  // VR: tested
 			return func(this, a_killer, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_hitData);
 		}
 
@@ -3251,7 +3251,7 @@ namespace RE
 		[[nodiscard]] bool DoesStrafe() const
 		{
 			using func_t = decltype(&Actor::DoesStrafe);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1486751, 2229608) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1486751, 2229608) };  // VR: tested
 			return func(this);
 		}
 
@@ -3262,7 +3262,7 @@ namespace RE
 		[[nodiscard]] std::uint8_t GetTraversalFlags() const
 		{
 			using func_t = decltype(&Actor::GetTraversalFlags);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1033871, 2229613) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1033871, 2229613) };  // VR: tested
 			return func(this);
 		}
 
@@ -3275,7 +3275,7 @@ namespace RE
 		void BuildRequestForAnalysisOnly(BSTSmartPointer<BSPathingRequest>& a_request, BSPathingLocation& a_location, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
 		{
 			using func_t = decltype(&Actor::BuildRequestForAnalysisOnly);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1484073, 2230269) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1484073, 2230269) };  // VR: tested
 			return func(this, a_request, a_location, a_radius, a_avoidNodes);
 		}
 
@@ -3846,7 +3846,7 @@ namespace RE
 		[[nodiscard]] bool GetFireLocationOffset(BGSEquipIndex a_index, const ActorStance& a_stance, const NiPoint2& a_aimAngles, NiPoint3& a_offset)
 		{
 			using func_t = decltype(&Actor::GetFireLocationOffset);
-			static REL::Relocation<func_t> func{ REL::RelocationID(210509, 2231168) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(210509, 2231168) };  // VR: tested
 			return func(this, a_index, a_stance, a_aimAngles, a_offset);
 		}
 
@@ -4214,7 +4214,7 @@ namespace RE
 		void StartAtNearestPoint(const NiPoint3& a_position, bool a_arg2, bool a_arg3)
 		{
 			using func_t = decltype(&PatrolActorPackageData::StartAtNearestPoint);
-			static REL::Relocation<func_t> func{ REL::RelocationID(720250, 2235059) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(720250, 2235059) };  // VR: tested
 			return func(this, a_position, a_arg2, a_arg3);
 		}
 
@@ -4226,7 +4226,7 @@ namespace RE
 		void SetCurrentReference(std::uint32_t a_index, bool a_arg2)
 		{
 			using func_t = decltype(&PatrolActorPackageData::SetCurrentReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1172305, 2235058) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1172305, 2235058) };  // VR: tested
 			return func(this, a_index, a_arg2);
 		}
 

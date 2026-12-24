@@ -694,7 +694,7 @@ namespace RE
 		TESNPC* Ctor()
 		{
 			using func_t = decltype(&TESNPC::Ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(459479, 2207351) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(459479, 2207351) };  // VR: tested
 			return func(this);
 		}
 

@@ -739,7 +739,7 @@ namespace RE
 		TES_RETURN_CODE AddTESForm(TESForm* a_form)
 		{
 			using func_t = decltype(&TESFile::AddTESForm);
-			static REL::Relocation<func_t> func{ REL::VariantID(852041, 2192542, 0x1387B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(852041, 2192542, 0x1387B0) };  // VR: tested
 			return func(this, a_form);
 		}
 
@@ -805,7 +805,7 @@ namespace RE
 		static void DeleteFileList(BSSimpleList<TESFile*>* a_files)
 		{
 			using func_t = decltype(&TESFile::DeleteFileList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(423950, 2192555) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(423950, 2192555) };  // VR: tested
 			return func(a_files);
 		}
 

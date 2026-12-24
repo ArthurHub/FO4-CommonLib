@@ -82,7 +82,7 @@ namespace RE
 		void StartCharge()
 		{
 			using func_t = decltype(&MagicCaster::StartCharge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(873891, 2226329) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(873891, 2226329) };  // VR: tested
 			return func(this);
 		}
 
@@ -92,7 +92,7 @@ namespace RE
 		void StartCast()
 		{
 			using func_t = decltype(&MagicCaster::StartCast);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1219769, 2226331) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1219769, 2226331) };  // VR: tested
 			return func(this);
 		}
 
@@ -102,7 +102,7 @@ namespace RE
 		[[nodiscard]] bool ReleaseCast(TESBoundObject* a_source, bool a_arg2)
 		{
 			using func_t = decltype(&MagicCaster::ReleaseCast);
-			static REL::Relocation<func_t> func{ REL::RelocationID(549963, 2226293) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(549963, 2226293) };  // VR: tested
 			return func(this, a_source, a_arg2);
 		}
 
@@ -112,7 +112,7 @@ namespace RE
 		void InterruptCast(bool a_refund)
 		{
 			using func_t = decltype(&MagicCaster::InterruptCast);
-			static REL::Relocation<func_t> func{ REL::RelocationID(788485, 2226294) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(788485, 2226294) };  // VR: tested
 			return func(this, a_refund);
 		}
 
@@ -122,21 +122,21 @@ namespace RE
 		void SetDesiredTarget(TESObjectREFR* a_target)
 		{
 			using func_t = decltype(&MagicCaster::SetDesiredTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1329374, 2226311) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1329374, 2226311) };  // VR: tested
 			return func(this, a_target);
 		}
 
 		void PrepareCastingSounds(MagicItem* a_spell)
 		{
 			using func_t = decltype(&MagicCaster::PrepareCastingSounds);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1433285, 2226324) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1433285, 2226324) };  // VR: tested
 			return func(this, a_spell);
 		}
 
 		void PlayReleaseSound(MagicItem* a_spell)
 		{
 			using func_t = decltype(&MagicCaster::PlayReleaseSound);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1013036, 2226340) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1013036, 2226340) };  // VR: tested
 			return func(this, a_spell);
 		}
 

@@ -841,7 +841,7 @@ namespace RE
 		[[nodiscard]] Scaleform::GFx::DisplayObject* GetDisplayObject() const
 		{
 			using func_t = decltype(&BSGFxDisplayObject::GetDisplayObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(348565, 2287335) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(348565, 2287335) };  // VR: tested
 			return func(this);
 		}
 
@@ -1403,7 +1403,7 @@ namespace RE
 		static void CalculateConsolePickRefs()
 		{
 			using func_t = decltype(&Console::CalculateConsolePickRefs);
-			static REL::Relocation<func_t> func{ REL::RelocationID(46678, 2248549) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(46678, 2248549) };  // VR: tested
 			return func();
 		}
 
@@ -2442,7 +2442,7 @@ namespace RE
 		static void OpenBarterMenu(Actor& a_vendor)
 		{
 			using func_t = decltype(&BarterMenu::OpenBarterMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1391806, 2222699) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1391806, 2222699) };  // VR: tested
 			return func(a_vendor);
 		}
 
@@ -2624,7 +2624,7 @@ namespace RE
 		void BuildSharedContainer()
 		{
 			using func_t = decltype(&WorkbenchMenuBase::BuildSharedContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(589226, 2224943) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(589226, 2224943) };  // VR: tested
 			return func(this);
 		}
 
@@ -3728,7 +3728,7 @@ namespace RE
 		[[nodiscard]] inline const BSFixedString& QCursorMenu()
 		{
 			using func_t = decltype(&QCursorMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(143796, 2284845) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(143796, 2284845) };  // VR: tested
 			return func();
 		}
 
@@ -3738,7 +3738,7 @@ namespace RE
 		[[nodiscard]] inline const BSFixedString& QHUDMenu()
 		{
 			using func_t = decltype(&QHUDMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(579695, 2284866) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(579695, 2284866) };  // VR: tested
 			return func();
 		}
 
@@ -3748,7 +3748,7 @@ namespace RE
 		[[nodiscard]] inline const BSFixedString& QLoadingMenu()
 		{
 			using func_t = decltype(&QLoadingMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1084022, 2284871) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1084022, 2284871) };  // VR: tested
 			return func();
 		}
 
@@ -3758,7 +3758,7 @@ namespace RE
 		[[nodiscard]] inline const BSFixedString& QMessageBoxMenu()
 		{
 			using func_t = decltype(&QMessageBoxMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(510800, 2284881) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(510800, 2284881) };  // VR: tested
 			return func();
 		}
 
@@ -3768,7 +3768,7 @@ namespace RE
 		[[nodiscard]] inline const BSFixedString& QPauseMenu()
 		{
 			using func_t = decltype(&QPauseMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1547395, 2284885) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1547395, 2284885) };  // VR: tested
 			return func();
 		}
 
@@ -3778,7 +3778,7 @@ namespace RE
 		[[nodiscard]] inline const BSFixedString& QPlayBinkMenu()
 		{
 			using func_t = decltype(&QPlayBinkMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(469275, 2284890) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(469275, 2284890) };  // VR: tested
 			return func();
 		}
 
@@ -3788,7 +3788,7 @@ namespace RE
 		[[nodiscard]] inline const BSFixedString& QPipboyMenu()
 		{
 			using func_t = decltype(&QPipboyMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1533690, 2284888) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1533690, 2284888) };  // VR: tested
 			return func();
 		}
 	}

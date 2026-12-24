@@ -334,7 +334,7 @@ namespace RE
 		inline void DetachParentsAddedByNode(NiPointer<NiAVObject>& a_part, NiNode& a_root)
 		{
 			using func_t = decltype(&DetachParentsAddedByNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1548116, 2197536) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1548116, 2197536) };  // VR: tested
 			return func(a_part, a_root);
 		}
 	}
@@ -3624,7 +3624,7 @@ namespace RE
 		void CleanUpLinkedRefs(TESObjectREFR* a_ref, bool a_flag)
 		{
 			using func_t = decltype(&ExtraDataList::CleanUpLinkedRefs);
-			static REL::Relocation<func_t> func{ REL::RelocationID(669053, 2190309) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(669053, 2190309) };  // VR: tested
 			return func(this, a_ref, a_flag);
 		}
 
@@ -3793,7 +3793,7 @@ namespace RE
 		void SetRoomIsMaster(bool a_master)
 		{
 			using func_t = decltype(&ExtraDataList::SetRoomIsMaster);
-			static REL::Relocation<func_t> func{ REL::VariantID(260812, 2190390, 0x925C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(260812, 2190390, 0x925C0) };  // VR: tested
 			return func(this, a_master);
 		}
 
@@ -3803,7 +3803,7 @@ namespace RE
 		void RemoveRoomLinkedPortalRef(const ObjectRefHandle& a_portal)
 		{
 			using func_t = decltype(&ExtraDataList::RemoveRoomLinkedPortalRef);
-			static REL::Relocation<func_t> func{ REL::VariantID(899887, 2190386, 0x923D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(899887, 2190386, 0x923D0) };  // VR: tested
 			return func(this, a_portal);
 		}
 
@@ -3813,7 +3813,7 @@ namespace RE
 		void SetPortalLinkedRoomRef(std::int32_t a_index, const ObjectRefHandle& a_room)
 		{
 			using func_t = decltype(&ExtraDataList::SetPortalLinkedRoomRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1127479, 2190381) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1127479, 2190381) };  // VR: tested
 			return func(this, a_index, a_room);
 		}
 
@@ -4455,7 +4455,7 @@ namespace RE
 		[[nodiscard]] bool ShouldPopOutWhenDisabledByParent()
 		{
 			using func_t = decltype(&ExtraDataList::ShouldPopOutWhenDisabledByParent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(549709, 2190267) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(549709, 2190267) };  // VR: tested
 			return func(this);
 		}
 
@@ -4614,7 +4614,7 @@ namespace RE
 		[[nodiscard]] bool GetPatrolRefCanBeUsedBy(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&ExtraDataList::GetPatrolRefCanBeUsedBy);
-			static REL::Relocation<func_t> func{ REL::RelocationID(17487, 2190441) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(17487, 2190441) };  // VR: tested
 			return func(this, a_ref);
 		}
 

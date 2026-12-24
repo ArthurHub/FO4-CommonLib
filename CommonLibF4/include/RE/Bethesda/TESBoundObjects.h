@@ -992,7 +992,7 @@ namespace RE
 		static void RegisterWeaponFiredEvent(BSTEventSink<WeaponFiredEvent>* a_sink)
 		{
 			using func_t = decltype(&TESObjectWEAP::RegisterWeaponFiredEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(528622, 2198914) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(528622, 2198914) };  // VR: tested
 			return func(a_sink);
 		}
 
@@ -1002,7 +1002,7 @@ namespace RE
 		static void UnregisterWeaponFiredEvent(BSTEventSink<WeaponFiredEvent>* a_sink)
 		{
 			using func_t = decltype(&TESObjectWEAP::UnregisterWeaponFiredEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(1405846, 2198915, 0x330C40) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1405846, 2198915, 0x330C40) };  // VR: tested
 			return func(a_sink);
 		}
 

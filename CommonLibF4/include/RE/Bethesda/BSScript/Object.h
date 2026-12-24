@@ -132,7 +132,7 @@ namespace RE
 			[[nodiscard]] std::uint32_t CountRefsToRef(std::uint64_t a_object, void* a_visited, std::uint32_t a_depth)
 			{
 				using func_t = decltype(&Object::CountRefsToRef);
-				static REL::Relocation<func_t> func{ REL::RelocationID(47616, 2314447) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(47616, 2314447) };  // VR: tested
 				return func(this, a_object, a_visited, a_depth);
 			}
 
@@ -228,7 +228,7 @@ namespace RE
 			static bool SaveEmptyObject(BSStorage& a_storage, IVMSaveLoadInterface& a_saveLoad)
 			{
 				using func_t = decltype(&Object::SaveEmptyObject);
-				static REL::Relocation<func_t> func{ REL::RelocationID(240371, 2314434) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(240371, 2314434) };  // VR: tested
 				return func(a_storage, a_saveLoad);
 			}
 

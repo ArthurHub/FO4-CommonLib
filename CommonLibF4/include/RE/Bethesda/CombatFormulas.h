@@ -127,7 +127,7 @@ namespace RE
 		[[nodiscard]] inline float CalcBlockActionPointsDrain(HitData& a_hit)
 		{
 			using func_t = decltype(&CalcBlockActionPointsDrain);
-			static REL::Relocation<func_t> func{ REL::VariantID(1015274, 2209016, 0x64E850) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1015274, 2209016, 0x64E850) };  // VR: tested
 			return func(a_hit);
 		}
 
@@ -137,7 +137,7 @@ namespace RE
 		[[nodiscard]] inline float GetRandomBetween(float a_min, float a_max)
 		{
 			using func_t = decltype(&CombatFormulas::GetRandomBetween);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1520091, 2209019) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520091, 2209019) };  // VR: tested
 			return func(a_min, a_max);
 		}
 
@@ -147,7 +147,7 @@ namespace RE
 		[[nodiscard]] inline float CalcWeaponReach(float a_reach)
 		{
 			using func_t = decltype(&CombatFormulas::CalcWeaponReach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(458560, 2209011) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(458560, 2209011) };  // VR: tested
 			return func(a_reach);
 		}
 
@@ -158,7 +158,7 @@ namespace RE
 		[[nodiscard]] inline float CalcExplosionPower(float a_innerRadius, float a_outerRadius, float a_distance)
 		{
 			using func_t = decltype(&CombatFormulas::CalcExplosionPower);
-			static REL::Relocation<func_t> func{ REL::RelocationID(148606, 2209027) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(148606, 2209027) };  // VR: tested
 			return func(a_innerRadius, a_outerRadius, a_distance);
 		}
 
@@ -169,7 +169,7 @@ namespace RE
 		[[nodiscard]] inline float CalcExplosionPowerDistance(float a_innerRadius, float a_outerRadius, float a_power)
 		{
 			using func_t = decltype(&CombatFormulas::CalcExplosionPowerDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(321239, 2209028) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(321239, 2209028) };  // VR: tested
 			return func(a_innerRadius, a_outerRadius, a_power);
 		}
 
@@ -180,7 +180,7 @@ namespace RE
 		[[nodiscard]] inline float CalcExplosionDamageDistance(float a_innerRadius, float a_outerRadius, float a_fullDamage, float a_damage)
 		{
 			using func_t = decltype(&CombatFormulas::CalcExplosionDamageDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(55227, 2209029) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(55227, 2209029) };  // VR: tested
 			return func(a_innerRadius, a_outerRadius, a_fullDamage, a_damage);
 		}
 	}

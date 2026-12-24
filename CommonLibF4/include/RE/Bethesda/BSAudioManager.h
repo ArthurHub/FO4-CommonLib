@@ -238,7 +238,7 @@ namespace RE
 		void MasterVolumeChangedSinkRegistrar(bool a_register, BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>* a_sink)
 		{
 			using func_t = decltype(&BSAudioManager::MasterVolumeChangedSinkRegistrar);
-			static REL::Relocation<func_t> func{ REL::RelocationID(724173, 2267163) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(724173, 2267163) };  // VR: tested
 			return func(this, a_register, a_sink);
 		}
 
@@ -248,7 +248,7 @@ namespace RE
 		void SetMasterVolume(float a_volume)
 		{
 			using func_t = decltype(&BSAudioManager::SetMasterVolume);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1255857, 2267162) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1255857, 2267162) };  // VR: tested
 			return func(this, a_volume);
 		}
 

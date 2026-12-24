@@ -96,7 +96,7 @@ namespace RE
 		HUDComponentBase* Ctor(const Scaleform::GFx::Value& a_parentObject, const char* a_relativePathToMember, const HUDModeInitParams& a_params)
 		{
 			using func_t = decltype(&HUDComponentBase::Ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1306722, 2220240) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1306722, 2220240) };  // VR: tested
 			return func(this, a_parentObject, a_relativePathToMember, a_params);
 		}
 
@@ -226,7 +226,7 @@ namespace RE
 		void RefreshRolloverIconsFromMappings()
 		{
 			using func_t = decltype(&HUDQuickContainer::RefreshRolloverIconsFromMappings);
-			static REL::Relocation<func_t> func{ REL::VariantID(1159721, 2221575, 0xA8C800) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1159721, 2221575, 0xA8C800) };  // VR: tested
 			return func(this);
 		}
 

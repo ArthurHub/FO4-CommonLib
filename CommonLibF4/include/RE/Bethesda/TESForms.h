@@ -792,7 +792,7 @@ namespace RE
 		static void KillAll()
 		{
 			using func_t = decltype(&TESFileContainer::KillAll);
-			static REL::Relocation<func_t> func{ REL::VariantID(1457785, 2193048, 0x157F60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1457785, 2193048, 0x157F60) };  // VR: tested
 			return func();
 		}
 
@@ -1539,7 +1539,7 @@ namespace RE
 		static void ReleaseFormDataStructures()
 		{
 			using func_t = decltype(&TESForm::ReleaseFormDataStructures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(783949, 2193153) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(783949, 2193153) };  // VR: tested
 			return func();
 		}
 
@@ -1580,7 +1580,7 @@ namespace RE
 		static void FreeFormBuffer()
 		{
 			using func_t = decltype(&TESForm::FreeFormBuffer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(742714, 2193157) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(742714, 2193157) };  // VR: tested
 			return func();
 		}
 
@@ -2823,7 +2823,7 @@ namespace RE
 		static void KillStatics()
 		{
 			using func_t = decltype(&TESObjectCELL::KillStatics);
-			static REL::Relocation<func_t> func{ REL::RelocationID(647083, 2200458) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(647083, 2200458) };  // VR: tested
 			return func();
 		}
 
@@ -5265,7 +5265,7 @@ namespace RE
 		void CopyInheritedPhasesAndActions()
 		{
 			using func_t = decltype(&BGSScene::CopyInheritedPhasesAndActions);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1106085, 2206829) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1106085, 2206829) };  // VR: tested
 			return func(this);
 		}
 
@@ -5520,7 +5520,7 @@ namespace RE
 		void RestartActiveActionForAlias(std::uint32_t a_aliasID)
 		{
 			using func_t = decltype(&BGSScene::RestartActiveActionForAlias);
-			static REL::Relocation<func_t> func{ REL::RelocationID(537704, 2206848) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(537704, 2206848) };  // VR: tested
 			return func(this, a_aliasID);
 		}
 
@@ -5531,7 +5531,7 @@ namespace RE
 		void RestartAllCurrentPhaseActions()
 		{
 			using func_t = decltype(&BGSScene::RestartAllCurrentPhaseActions);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1312564, 2206877) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1312564, 2206877) };  // VR: tested
 			return func(this);
 		}
 

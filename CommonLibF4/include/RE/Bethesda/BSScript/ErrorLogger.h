@@ -148,7 +148,7 @@ namespace RE
 		inline void FormatError(Stack* a_stack, const char* a_text, ErrorLogger::Severity a_severity, char* a_out, std::uint32_t a_outSize)
 		{
 			using func_t = decltype(&FormatError);
-			static REL::Relocation<func_t> func{ REL::RelocationID(986321, 2314742) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(986321, 2314742) };  // VR: tested
 			return func(a_stack, a_text, a_severity, a_out, a_outSize);
 		}
 	}

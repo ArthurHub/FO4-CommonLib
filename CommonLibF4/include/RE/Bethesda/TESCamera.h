@@ -663,7 +663,7 @@ namespace RE
 		void MovePhysicsBodyToWorld(TESObjectCELL* a_oldCell, TESObjectCELL* a_newCell)
 		{
 			using func_t = decltype(&PlayerCamera::MovePhysicsBodyToWorld);
-			static REL::Relocation<func_t> func{ REL::VariantID(758667, 2248395, 0x12CE290) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(758667, 2248395, 0x12CE290) };  // VR: tested
 			return func(this, a_oldCell, a_newCell);
 		}
 
@@ -674,7 +674,7 @@ namespace RE
 		void UpdateCameraRigidBodyPos()
 		{
 			using func_t = decltype(&PlayerCamera::UpdateCameraRigidBodyPos);
-			static REL::Relocation<func_t> func{ REL::RelocationID(516861, 2248396) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(516861, 2248396) };  // VR: tested
 			return func(this);
 		}
 

@@ -994,7 +994,7 @@ namespace RE
 		[[nodiscard]] float DetermineCriticalDamage()
 		{
 			using func_t = decltype(&HitData::DetermineCriticalDamage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(470088, 2236866) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(470088, 2236866) };  // VR: tested
 			return func(this);
 		}
 
@@ -1004,7 +1004,7 @@ namespace RE
 		[[nodiscard]] STAGGER_MAGNITUDE CalculateStagger(Actor* a_aggressor, Actor* a_target)
 		{
 			using func_t = decltype(&HitData::CalculateStagger);
-			static REL::Relocation<func_t> func{ REL::RelocationID(271587, 2236854) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(271587, 2236854) };  // VR: tested
 			return func(this, a_aggressor, a_target);
 		}
 
@@ -1014,7 +1014,7 @@ namespace RE
 		void Copy(const HitData& a_other)
 		{
 			using func_t = decltype(&HitData::Copy);
-			static REL::Relocation<func_t> func{ REL::RelocationID(123210, 2236860) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(123210, 2236860) };  // VR: tested
 			return func(this, a_other);
 		}
 

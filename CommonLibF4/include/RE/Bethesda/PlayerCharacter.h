@@ -508,7 +508,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle FindTravelCommandLocation()
 		{
 			using func_t = decltype(&PlayerCharacter::FindTravelCommandLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(963074, 2233155) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(963074, 2233155) };  // VR: tested
 			return func(this);
 		}
 

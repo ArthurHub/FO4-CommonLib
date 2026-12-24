@@ -710,7 +710,7 @@ namespace RE::BSResource
 	inline void Register(const char* a_name, Location* a_location, ArchiveFoundStreamCB* a_callback)
 	{
 		using func_t = decltype(&Register);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1566228, 2269272) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1566228, 2269272) };  // VR: tested
 		return func(a_name, a_location, a_callback);
 	}
 }

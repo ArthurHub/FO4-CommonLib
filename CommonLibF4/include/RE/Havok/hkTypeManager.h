@@ -56,7 +56,7 @@ namespace RE
 			void AsText(hkOstream& a_stream) const
 			{
 				using func_t = void (Type::*)(hkOstream&) const;
-				static REL::Relocation<func_t> func{ REL::VariantID(494854, 2262144, 0x19B7EF0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(494854, 2262144, 0x19B7EF0) };  // VR: tested
 				func(this, a_stream);
 			}
 
@@ -66,7 +66,7 @@ namespace RE
 			static void AsText(const Type* a_type, hkOstream& a_stream)
 			{
 				using func_t = void (*)(const Type*, hkOstream&);
-				static REL::Relocation<func_t> func{ REL::RelocationID(919913, 2262147) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(919913, 2262147) };  // VR: tested
 				func(a_type, a_stream);
 			}
 

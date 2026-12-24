@@ -36,7 +36,7 @@ namespace RE
 		static void SetWantEnabled(bool a_enabled)
 		{
 			using func_t = decltype(&BSPreCulledObjects::SetWantEnabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1090712, 2317324) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1090712, 2317324) };  // VR: tested
 			return func(a_enabled);
 		}
 

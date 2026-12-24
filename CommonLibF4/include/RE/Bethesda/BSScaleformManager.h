@@ -113,7 +113,7 @@ namespace RE
 		void LostDevice()
 		{
 			using func_t = decltype(&BSScaleformRenderer::LostDevice);
-			static REL::Relocation<func_t> func{ REL::VariantID(975466, 2284946, 0x20D7AD0, 4494017) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(975466, 2284946, 0x20D7AD0, 4494017) };  // VR: tested
 			return func(this);
 		}
 

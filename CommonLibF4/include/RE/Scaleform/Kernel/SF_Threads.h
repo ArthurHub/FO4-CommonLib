@@ -110,7 +110,7 @@ namespace RE::Scaleform
 		bool Wait(Mutex* a_mutex, std::uint32_t a_delay = UINT32_MAX)
 		{
 			using func_t = decltype(&WaitCondition::Wait);
-			static REL::Relocation<func_t> func{ REL::RelocationID(451792, 2284705) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(451792, 2284705) };  // VR: tested
 			return func(this, a_mutex, a_delay);
 		}
 
@@ -130,7 +130,7 @@ namespace RE::Scaleform
 		bool Wait(std::uint32_t a_delay = UINT32_MAX)
 		{
 			using func_t = decltype(&Event::Wait);
-			static REL::Relocation<func_t> func{ REL::RelocationID(771663, 2284633) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(771663, 2284633) };  // VR: tested
 			return func(this, a_delay);
 		}
 
