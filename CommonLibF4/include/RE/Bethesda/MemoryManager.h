@@ -159,7 +159,7 @@ namespace RE
 		void SetKeepPages()
 		{
 			using func_t = decltype(&ScrapHeap::SetKeepPages);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1255203, 2267988) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1255203, 2267988) };  // VR: tested
 			return func(this);
 		}
 
@@ -169,7 +169,7 @@ namespace RE
 		void ClearKeepPages()
 		{
 			using func_t = decltype(&ScrapHeap::ClearKeepPages);
-			static REL::Relocation<func_t> func{ REL::RelocationID(111657, 2267989) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(111657, 2267989) };  // VR: tested
 			return func(this);
 		}
 
@@ -179,7 +179,7 @@ namespace RE
 		void SetMaxMemory(std::uint32_t a_maxMemory)
 		{
 			using func_t = decltype(&ScrapHeap::SetMaxMemory);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1507719, 2720931) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1507719, 2720931) };  // VR: tested
 			return func(this, a_maxMemory);
 		}
 
@@ -189,7 +189,7 @@ namespace RE
 		[[nodiscard]] Block* GetSuccessor(Block* a_block)
 		{
 			using func_t = decltype(&ScrapHeap::GetSuccessor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1241600, 2267992) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1241600, 2267992) };  // VR: tested
 			return func(this, a_block);
 		}
 
@@ -200,7 +200,7 @@ namespace RE
 		void InsertFreeBlock(FreeBlock* a_block)
 		{
 			using func_t = decltype(&ScrapHeap::InsertFreeBlock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(975239, 2267993) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(975239, 2267993) };  // VR: tested
 			return func(this, a_block);
 		}
 
@@ -210,7 +210,7 @@ namespace RE
 		void RemoveFreeBlock(FreeBlock* a_block)
 		{
 			using func_t = decltype(&ScrapHeap::RemoveFreeBlock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(84225, 2267994) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(84225, 2267994) };  // VR: tested
 			return func(this, a_block);
 		}
 
