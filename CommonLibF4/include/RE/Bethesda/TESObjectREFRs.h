@@ -733,7 +733,7 @@ namespace RE
 		void AddItem(BGSInventoryItem& a_item)
 		{
 			using func_t = void (BGSInventoryList::*)(BGSInventoryItem&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(29892, 2194161) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(29892, 2194161) };  // VR: tested
 			return func(this, a_item);
 		}
 
@@ -1418,7 +1418,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetMarkerUser(std::uint32_t a_marker, bool a_ignoreReserved)
 		{
 			using func_t = decltype(&TESObjectREFR::GetMarkerUser);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1289825, 2202566) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1289825, 2202566) };  // VR: tested
 			return func(this, a_marker, a_ignoreReserved);
 		}
 

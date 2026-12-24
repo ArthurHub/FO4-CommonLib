@@ -434,7 +434,7 @@ namespace RE
 		void CalculateSaveGameNumbers(std::uint64_t a_playerID)
 		{
 			using func_t = decltype(&BGSSaveLoadManager::CalculateSaveGameNumbers);
-			static REL::Relocation<func_t> func{ REL::VariantID(117073, 2718126, 0xD38950) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(117073, 2718126, 0xD38950) };  // VR: tested
 			return func(this, a_playerID);
 		}
 
@@ -457,7 +457,7 @@ namespace RE
 		void ConvertSaveGames()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::ConvertSaveGames);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1318566, 2228049) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1318566, 2228049) };  // VR: tested
 			return func(this);
 		}
 

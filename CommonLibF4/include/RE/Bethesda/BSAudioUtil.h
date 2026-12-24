@@ -18,7 +18,7 @@ namespace RE
 		[[nodiscard]] inline float AudioVolumeToSlider(float a_volume)
 		{
 			using func_t = decltype(&AudioVolumeToSlider);
-			static REL::Relocation<func_t> func{ REL::RelocationID(508531, 2267411) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(508531, 2267411) };  // VR: tested
 			return func(a_volume);
 		}
 	}

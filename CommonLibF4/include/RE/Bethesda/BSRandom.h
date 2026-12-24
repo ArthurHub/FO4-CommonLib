@@ -11,7 +11,7 @@ namespace RE
 		inline void Init(std::uint32_t a_seed)
 		{
 			using func_t = decltype(&BSRandom::Init);
-			static REL::Relocation<func_t> func{ REL::VariantID(455270, 2267947, 0x1B95490) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(455270, 2267947, 0x1B95490) };  // VR: tested
 			return func(a_seed);
 		}
 

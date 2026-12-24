@@ -3421,7 +3421,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(447478, 2697007, 447478, 4804379) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(447478, 2697007, 447478, 4804379) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -3505,7 +3505,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(2545, 2694444, 2545, 4801735) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(2545, 2694444, 2545, 4801735) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -3526,7 +3526,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1445773, 2695539, 1445773, 4802830) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1445773, 2695539, 1445773, 4802830) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -3569,7 +3569,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5ACA030) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantOffset(0, 0, 0x5ACA030) };  // VR: tested
 			if (!singleton.address()) {
 				return nullptr;
 			}
@@ -3856,7 +3856,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1446795, 2690622, 1446795, 4797911) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1446795, 2690622, 1446795, 4797911) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -3994,7 +3994,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(302163, 2695526, 302163, 4802817) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(302163, 2695526, 302163, 4802817) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -4016,7 +4016,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1398922, 2695531, 1398922, 4802822) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1398922, 2695531, 1398922, 4802822) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}

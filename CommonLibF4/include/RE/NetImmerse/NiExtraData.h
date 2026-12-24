@@ -216,7 +216,7 @@ namespace RE
 		void SetWorld(hclBSWorld* a_world)
 		{
 			using func_t = decltype(&BSClothExtraData::SetWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(19064, 2278307) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(19064, 2278307) };  // VR: tested
 			return func(this, a_world);
 		}
 

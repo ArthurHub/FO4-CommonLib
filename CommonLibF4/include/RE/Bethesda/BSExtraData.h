@@ -1803,7 +1803,7 @@ namespace RE
 		[[nodiscard]] static float GetMultiplier(std::int32_t a_modifier)
 		{
 			using func_t = float (*)(std::int32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(541637, 2191169) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(541637, 2191169) };  // VR: tested
 			return func(a_modifier);
 		}
 
@@ -1813,7 +1813,7 @@ namespace RE
 		[[nodiscard]] float GetMultiplier() const
 		{
 			using func_t = float (*)(const ExtraLevCreaModifier*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(275430, 2191170) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(275430, 2191170) };  // VR: tested
 			return func(this);
 		}
 
@@ -1823,7 +1823,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetAllBelowForce() const
 		{
 			using func_t = decltype(&ExtraLevCreaModifier::GetAllBelowForce);
-			static REL::Relocation<func_t> func{ REL::RelocationID(8888, 2191171) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(8888, 2191171) };  // VR: tested
 			return func(this);
 		}
 
@@ -4668,7 +4668,7 @@ namespace RE
 		void dtor()
 		{
 			using func_t = decltype(&ExtraDataList::dtor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1503170, 2190089) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1503170, 2190089) };  // VR: tested
 			return func(this);
 		}
 	};

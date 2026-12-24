@@ -23,7 +23,7 @@ namespace RE
 		[[nodiscard]] bool ContainsCharacterRefr(const ObjectRefHandle& a_ref, bool a_arg2)
 		{
 			using func_t = decltype(&BGSSynchronizedAnimationInstance::ContainsCharacterRefr);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1291193, 2214404) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1291193, 2214404) };  // VR: tested
 			return func(this, a_ref, a_arg2);
 		}
 

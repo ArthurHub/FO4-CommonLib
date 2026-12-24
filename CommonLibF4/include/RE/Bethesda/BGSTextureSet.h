@@ -212,7 +212,7 @@ namespace RE
 		inline std::uint32_t Demand(const char* a_path, BSShaderData& a_data, bool a_arg3)
 		{
 			using func_t = decltype(&BSMaterialDB::Demand);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1007580, 2274963) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1007580, 2274963) };  // VR: tested
 			return func(a_path, a_data, a_arg3);
 		}
 	}

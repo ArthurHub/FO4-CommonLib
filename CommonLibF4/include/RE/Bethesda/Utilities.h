@@ -209,7 +209,7 @@ namespace RE
 		inline void ComputeDirectionFromEulerAngles(const NiPoint3& a_angles, NiPoint3& a_direction)
 		{
 			using func_t = decltype(&ComputeDirectionFromEulerAngles);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1336929, 2301599) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1336929, 2301599) };  // VR: tested
 			return func(a_angles, a_direction);
 		}
 	}

@@ -182,7 +182,7 @@ namespace RE
 		[[nodiscard]] inline REX::W32::DXGI_FORMAT GetDXGIFormat(const DDS_PIXELFORMAT& a_format)
 		{
 			using func_t = decltype(&BSGraphics::GetDXGIFormat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(166348, 2277283) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(166348, 2277283) };  // VR: tested
 			return func(a_format);
 		}
 
@@ -193,7 +193,7 @@ namespace RE
 		inline void GetMipSizes(std::uint32_t* a_sizes, const TextureHeader& a_header)
 		{
 			using func_t = decltype(&BSGraphics::GetMipSizes);
-			static REL::Relocation<func_t> func{ REL::RelocationID(898494, 2277280) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(898494, 2277280) };  // VR: tested
 			return func(a_sizes, a_header);
 		}
 

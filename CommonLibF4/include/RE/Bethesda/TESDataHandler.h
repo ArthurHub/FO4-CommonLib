@@ -331,7 +331,7 @@ namespace RE
 		static void RegisterAdditionalArchivesForFile(const char* a_fileName, std::uint32_t a_compileIndex)
 		{
 			using func_t = decltype(&TESDataHandler::RegisterAdditionalArchivesForFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(280736, 2192348) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(280736, 2192348) };  // VR: tested
 			return func(a_fileName, a_compileIndex);
 		}
 

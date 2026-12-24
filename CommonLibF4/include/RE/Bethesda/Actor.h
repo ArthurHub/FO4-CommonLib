@@ -1208,7 +1208,7 @@ namespace RE
 		bool SetupSpecialIdle(Actor& a_actor, RE::DEFAULT_OBJECT a_defaultObject, TESIdleForm* a_idle, bool a_testConditions, TESObjectREFR* a_targetOverride)
 		{
 			using func_t = decltype(&AIProcess::SetupSpecialIdle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1446774, 2231704) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1446774, 2231704) };  // VR: tested
 			return func(this, a_actor, a_defaultObject, a_idle, a_testConditions, a_targetOverride);
 		}
 
@@ -2291,7 +2291,7 @@ namespace RE
 		void RemoveActorWornItem(InventoryInterface::Handle& a_handle, std::int32_t a_arg2, std::uint32_t a_arg3, BGSEquipIndex a_equipIndex, bool a_arg5)
 		{
 			using func_t = decltype(&Actor::RemoveActorWornItem);
-			static REL::Relocation<func_t> func{ REL::VariantID(1275286, 2230483, 0xE11E00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1275286, 2230483, 0xE11E00) };  // VR: tested
 			return func(this, a_handle, a_arg2, a_arg3, a_equipIndex, a_arg5);
 		}
 
@@ -2659,7 +2659,7 @@ namespace RE
 		void ForEachPerk(PerkRankVisitor& a_visitor)
 		{
 			using func_t = decltype(&Actor::ForEachPerk);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1423413, 2230120) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1423413, 2230120) };  // VR: tested
 			return func(this, a_visitor);
 		}
 

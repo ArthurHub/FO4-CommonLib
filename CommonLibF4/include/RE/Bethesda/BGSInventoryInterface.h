@@ -66,14 +66,14 @@ namespace RE
 		inline void RegisterSink(BSTEventSink<Event>* a_sink)
 		{
 			using func_t = decltype(&RegisterSink);
-			static REL::Relocation<func_t> func{ REL::RelocationID(89731, 2194129) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(89731, 2194129) };  // VR: tested
 			return func(a_sink);
 		}
 
 		inline void UnregisterSink(BSTEventSink<Event>* a_sink)
 		{
 			using func_t = decltype(&UnregisterSink);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1405777, 2194130) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1405777, 2194130) };  // VR: tested
 			return func(a_sink);
 		}
 	}
@@ -144,7 +144,7 @@ namespace RE
 		void HandleItemRemoval(const ObjectRefHandle& a_owner, std::uint32_t a_removedIndex, std::uint32_t a_lastIndex)
 		{
 			using func_t = decltype(&BGSInventoryInterface::HandleItemRemoval);
-			static REL::Relocation<func_t> func{ REL::RelocationID(199722, 2194034) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(199722, 2194034) };  // VR: tested
 			return func(this, a_owner, a_removedIndex, a_lastIndex);
 		}
 

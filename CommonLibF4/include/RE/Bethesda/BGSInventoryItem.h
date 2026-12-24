@@ -105,7 +105,7 @@ namespace RE
 			void InitLoadGame(BGSLoadFormBuffer* a_buffer)
 			{
 				using func_t = decltype(&Stack::InitLoadGame);
-				static REL::Relocation<func_t> func{ REL::VariantID(919557, 2194060, 0x1ADC10) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(919557, 2194060, 0x1ADC10) };  // VR: tested
 				return func(this, a_buffer);
 			}
 

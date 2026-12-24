@@ -181,7 +181,7 @@ namespace RE
 		[[nodiscard]] static BSLightingShaderMaterialBase* CreateOnScrapHeap(std::uint32_t a_feature)
 		{
 			using func_t = decltype(&BSLightingShaderMaterialBase::CreateOnScrapHeap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(889063, 2317668) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(889063, 2317668) };  // VR: tested
 			return func(a_feature);
 		}
 

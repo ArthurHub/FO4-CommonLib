@@ -722,56 +722,56 @@ namespace RE::BSResource
 	inline void RegisterArchive2RegisteredEvent(BSTEventSink<Archive2::RegisteredEvent>* a_sink)
 	{
 		using func_t = decltype(&RegisterArchive2RegisteredEvent);
-		static REL::Relocation<func_t> func{ REL::RelocationID(144263, 2269295) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(144263, 2269295) };  // VR: tested
 		return func(a_sink);
 	}
 
 	inline void UnregisterArchive2RegisteredEvent(BSTEventSink<Archive2::RegisteredEvent>* a_sink)
 	{
 		using func_t = decltype(&UnregisterArchive2RegisteredEvent);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1021660, 2269296) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1021660, 2269296) };  // VR: tested
 		return func(a_sink);
 	}
 
 	inline void RegisterArchiveRegisteredEventSink(BSTEventSink<ArchiveRegisteredEvent>* a_sink)
 	{
 		using func_t = decltype(&RegisterArchiveRegisteredEventSink);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1340985, 2269261) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1340985, 2269261) };  // VR: tested
 		return func(a_sink);
 	}
 
 	inline void UnregisterArchiveRegisteredEventSink(BSTEventSink<ArchiveRegisteredEvent>* a_sink)
 	{
 		using func_t = decltype(&UnregisterArchiveRegisteredEventSink);
-		static REL::Relocation<func_t> func{ REL::RelocationID(809334, 2269262) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(809334, 2269262) };  // VR: tested
 		return func(a_sink);
 	}
 
 	inline void RegisterClearArchiveRegistryEventSink(BSTEventSink<Archive2::ClearRegistryEvent>* a_sink)
 	{
 		using func_t = decltype(&RegisterClearArchiveRegistryEventSink);
-		static REL::Relocation<func_t> func{ REL::RelocationID(928494, 2269299) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(928494, 2269299) };  // VR: tested
 		return func(a_sink);
 	}
 
 	inline void UnregisterClearArchiveRegistryEventSink(BSTEventSink<Archive2::ClearRegistryEvent>* a_sink)
 	{
 		using func_t = decltype(&UnregisterClearArchiveRegistryEventSink);
-		static REL::Relocation<func_t> func{ REL::RelocationID(223944, 2269300) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(223944, 2269300) };  // VR: tested
 		return func(a_sink);
 	}
 
 	inline void RegisterNameFoundEventSink(BSTEventSink<NameFoundEvent>* a_sink)
 	{
 		using func_t = decltype(&RegisterNameFoundEventSink);
-		static REL::Relocation<func_t> func{ REL::RelocationID(103716, 2269502) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(103716, 2269502) };  // VR: tested
 		return func(a_sink);
 	}
 
 	inline void UnregisterNameFoundEventSink(BSTEventSink<NameFoundEvent>* a_sink)
 	{
 		using func_t = decltype(&UnregisterNameFoundEventSink);
-		static REL::Relocation<func_t> func{ REL::RelocationID(980997, 2269503) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(980997, 2269503) };  // VR: tested
 		return func(a_sink);
 	}
 }

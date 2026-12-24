@@ -113,7 +113,7 @@ namespace RE::VRHookSites
 	inline constexpr CallSite InitPipboyIsPipboyLightOn{ 0xC34AB1, 0xF27790 };
 
 	// The calls of BGSAudio::PlaySoundDescriptor that play an item's equip and unequip sounds; the last is in the player's
-	// fast equip sound handler. ROCK redirects them.  // VR: checked, unless marked
+	// fast equip sound handler. ROCK redirects them.  // VR: tested, unless marked
 	// No engine code reaches EquipSound1's and UnequipSound1's lambdas (.pdata only).
 	inline constexpr CallSite EquipSound1{ 0xFF48D1, 0x81FBF0 };
 	inline constexpr CallSite EquipSound2{ 0xFF6046, 0x81FBF0 };
@@ -123,7 +123,7 @@ namespace RE::VRHookSites
 	// The call of Actor::GetItemSound for the player's pickup and putdown sound: null plays nothing.  // VR: tested
 	inline constexpr CallSite PlayerItemSound{ 0xF2073A, 0xDC13D0 };
 
-	// Equipping; ROCK redirects these for a weapon in each hand. VR: checked, unless marked.
+	// Equipping; ROCK redirects these for a weapon in each hand. VR: tested, unless marked.
 
 	// ActorEquipManager::ToggleEquipItem's BGSEquipType::GetEquipSlotForForm, and its test whether the equip waits for the
 	// animation.
@@ -167,7 +167,7 @@ namespace RE::VRHookSites
 	// The primary wand's mesh path, a string the game loads it from.  // VR: tested
 	inline constexpr PatchSite PrimaryWandMeshPath{ 0x2D686D8, detail::PRIMARY_WAND_MESH };
 	// ActorEquipManager's Equip asking the item for its slot (mov rax, [r14]; mov rdx, rbx; mov rcx, r14; call [rax+38h]).
-	// ROCK puts its own choice of hand there.  // VR: checked
+	// ROCK puts its own choice of hand there.  // VR: tested
 	inline constexpr PatchSite EquipItemGetSlot{ 0xE72E19, detail::EQUIP_ITEM_GET_SLOT };
 	// The player update's test whether the weapon's alpha changed (ucomiss xmm6, [rdi+910h]; je). ROCK keeps the alpha at 1
 	// there.  // VR: tested

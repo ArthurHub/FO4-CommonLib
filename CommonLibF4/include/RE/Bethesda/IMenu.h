@@ -931,7 +931,7 @@ namespace RE
 		void SetX(float a_value)
 		{
 			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetX);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1198912, 2287340) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1198912, 2287340) };  // VR: tested
 			return func(this, a_value);
 		}
 
@@ -941,7 +941,7 @@ namespace RE
 		void SetY(float a_value)
 		{
 			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetY);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1371212, 2287341) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1371212, 2287341) };  // VR: tested
 			return func(this, a_value);
 		}
 
@@ -951,7 +951,7 @@ namespace RE
 		void SetRotation(float a_value)
 		{
 			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetRotation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1544325, 2287342) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1544325, 2287342) };  // VR: tested
 			return func(this, a_value);
 		}
 
@@ -961,7 +961,7 @@ namespace RE
 		void SetXScale(float a_value)
 		{
 			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetXScale);
-			static REL::Relocation<func_t> func{ REL::RelocationID(134701, 2287343) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(134701, 2287343) };  // VR: tested
 			return func(this, a_value);
 		}
 
@@ -971,7 +971,7 @@ namespace RE
 		void SetYScale(float a_value)
 		{
 			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetYScale);
-			static REL::Relocation<func_t> func{ REL::RelocationID(307427, 2287344) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(307427, 2287344) };  // VR: tested
 			return func(this, a_value);
 		}
 
@@ -981,7 +981,7 @@ namespace RE
 		void SetVisible(bool a_visible)
 		{
 			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::SetVisible);
-			static REL::Relocation<func_t> func{ REL::RelocationID(998226, 2287346) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(998226, 2287346) };  // VR: tested
 			return func(this, a_visible);
 		}
 
@@ -992,7 +992,7 @@ namespace RE
 		void ScaleToHeight(float a_height)
 		{
 			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::ScaleToHeight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(359317, 2287347) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(359317, 2287347) };  // VR: tested
 			return func(this, a_height);
 		}
 
@@ -1003,7 +1003,7 @@ namespace RE
 		void AlignVertical(VERTICAL_ALIGNMENT a_alignment, float a_position)
 		{
 			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::AlignVertical);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1143651, 2287348) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1143651, 2287348) };  // VR: tested
 			return func(this, a_alignment, a_position);
 		}
 
@@ -1026,7 +1026,7 @@ namespace RE
 		float ModifyAlpha(float a_delta)
 		{
 			using func_t = decltype(&BSGFxDisplayObjectScopedUpdate::ModifyAlpha);
-			static REL::Relocation<func_t> func{ REL::RelocationID(598139, 2287350) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(598139, 2287350) };  // VR: tested
 			return func(this, a_delta);
 		}
 

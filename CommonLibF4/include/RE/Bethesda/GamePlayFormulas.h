@@ -171,7 +171,7 @@ namespace RE
 		[[nodiscard]] inline float CalculateEnchantmentCost(float a_baseCost, float a_points, float a_effectPoints)
 		{
 			using func_t = decltype(&CalculateEnchantmentCost);
-			static REL::Relocation<func_t> func{ REL::RelocationID(127341, 2209058) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(127341, 2209058) };  // VR: tested
 			return func(a_baseCost, a_points, a_effectPoints);
 		}
 	}

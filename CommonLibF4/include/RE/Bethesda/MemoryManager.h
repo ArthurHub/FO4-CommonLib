@@ -292,7 +292,7 @@ namespace RE
 			AutoScrapBuffer* CtorSized(std::size_t a_size, std::size_t a_alignment)
 			{
 				using func_t = decltype(&AutoScrapBuffer::CtorSized);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1305199, 2267866) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1305199, 2267866) };  // VR: tested
 				return func(this, a_size, a_alignment);
 			}
 

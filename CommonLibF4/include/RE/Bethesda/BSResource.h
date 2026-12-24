@@ -38,7 +38,7 @@ namespace RE::BSResource
 	[[nodiscard]] inline char QPathSeparator()
 	{
 		using func_t = decltype(&QPathSeparator);
-		static REL::Relocation<func_t> func{ REL::RelocationID(354840, 2269666) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(354840, 2269666) };  // VR: tested
 		return func();
 	}
 
@@ -49,7 +49,7 @@ namespace RE::BSResource
 	inline void GetModulePath(char* a_buffer, std::uint32_t a_size)
 	{
 		using func_t = decltype(&GetModulePath);
-		static REL::Relocation<func_t> func{ REL::RelocationID(102761, 2269665) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(102761, 2269665) };  // VR: tested
 		return func(a_buffer, a_size);
 	}
 

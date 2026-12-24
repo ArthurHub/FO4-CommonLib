@@ -104,7 +104,7 @@ namespace RE
 		[[nodiscard]] static std::uint64_t GetTimer()
 		{
 			using func_t = decltype(&BSPrecisionTimer::GetTimer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1300983, 2267999) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1300983, 2267999) };  // VR: tested
 			return func();
 		}
 

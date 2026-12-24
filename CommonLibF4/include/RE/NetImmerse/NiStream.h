@@ -212,7 +212,7 @@ namespace RE
 		void SetNumberOfLinkIDs(std::uint32_t a_count)
 		{
 			using func_t = decltype(&NiStream::SetNumberOfLinkIDs);
-			static REL::Relocation<func_t> func{ REL::VariantID(134524, 2270595, 0x1C3A980) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(134524, 2270595, 0x1C3A980) };  // VR: tested
 			return func(this, a_count);
 		}
 

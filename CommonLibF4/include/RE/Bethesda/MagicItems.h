@@ -355,28 +355,28 @@ namespace RE
 		[[nodiscard]] inline const ActorValueInfo* GetAssociatedResource(const MagicItem* a_item, MagicSystem::CastingSource a_source)
 		{
 			using func_t = decltype(&GetAssociatedResource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(153312, 2226466) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(153312, 2226466) };  // VR: tested
 			return func(a_item, a_source);
 		}
 
 		[[nodiscard]] inline bool UsesResourceWhileCharging(const MagicItem* a_item, MagicSystem::CastingSource a_source)
 		{
 			using func_t = decltype(&UsesResourceWhileCharging);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1548990, 2226468) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1548990, 2226468) };  // VR: tested
 			return func(a_item, a_source);
 		}
 
 		[[nodiscard]] inline bool UsesResourceWhileCasting(const MagicItem* a_item, MagicSystem::CastingSource a_source)
 		{
 			using func_t = decltype(&UsesResourceWhileCasting);
-			static REL::Relocation<func_t> func{ REL::RelocationID(45965, 2226469) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(45965, 2226469) };  // VR: tested
 			return func(a_item, a_source);
 		}
 
 		[[nodiscard]] inline bool UsesResourceOnRelease(const MagicItem* a_item, MagicSystem::CastingSource a_source)
 		{
 			using func_t = decltype(&UsesResourceOnRelease);
-			static REL::Relocation<func_t> func{ REL::VariantID(1269169, 2226470, 0xCBA500) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1269169, 2226470, 0xCBA500) };  // VR: tested
 			return func(a_item, a_source);
 		}
 	}
@@ -389,7 +389,7 @@ namespace RE
 		[[nodiscard]] inline float AdjustMagicSpellCost(ActorValueOwner* a_caster, float a_cost, std::int32_t a_skill)
 		{
 			using func_t = decltype(&AdjustMagicSpellCost);
-			static REL::Relocation<func_t> func{ REL::RelocationID(899491, 2209092) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(899491, 2209092) };  // VR: tested
 			return func(a_caster, a_cost, a_skill);
 		}
 	}

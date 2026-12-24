@@ -101,7 +101,7 @@ namespace RE
 		[[nodiscard]] inline bool ItemInterruptsPower(const TESObjectREFR& a_refr)
 		{
 			using func_t = decltype(&PowerUtils::ItemInterruptsPower);
-			static REL::Relocation<func_t> func{ REL::RelocationID(887716, 2195063) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(887716, 2195063) };  // VR: tested
 			return func(a_refr);
 		}
 
@@ -112,7 +112,7 @@ namespace RE
 		inline void UpdateMovingWirelessItem(TESObjectREFR& a_item, Workshop::ExtraData& a_workshop)
 		{
 			using func_t = decltype(&PowerUtils::UpdateMovingWirelessItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(958345, 2195088) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(958345, 2195088) };  // VR: tested
 			return func(a_item, a_workshop);
 		}
 	}
