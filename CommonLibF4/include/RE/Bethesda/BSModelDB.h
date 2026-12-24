@@ -47,6 +47,18 @@ namespace RE
 			};
 			static_assert(sizeof(ArgsType) == 0x0C);
 
+			/**
+			 * Loads the model in a_stream into a_result, outside the database and its cache: a node of the caller's own.
+			 * a_name is for the processor, which a_args' performProcess calls and which writes a_typeOut. a_result keeps
+			 * what it had when the stream holds no model. Clears the shader resource manager's tri-shape stream flags.
+			 */
+			static void Create(BSTSmartPointer<BSResource::Stream>& a_stream, const char* a_name, ArgsType& a_args, NiPointer<NiNode>& a_result, std::uint32_t& a_typeOut)
+			{
+				using func_t = decltype(&DBTraits::Create);
+				static REL::Relocation<func_t> func{ REL::RelocationID(817372, 2275145) };  // VR: checked
+				return func(a_stream, a_name, a_args, a_result, a_typeOut);
+			}
+
 			static BSResource::EntryDB<BSModelDB::DBTraits>* GetSingleton()
 			{
 				static REL::Relocation<BSResource::EntryDB<BSModelDB::DBTraits>**> singleton{ REL::RelocationID(45807, 2688962, 45807, 4796252) };  // VR: tested
