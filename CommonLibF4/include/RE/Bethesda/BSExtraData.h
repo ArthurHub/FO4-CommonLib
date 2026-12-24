@@ -4660,6 +4660,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1329859, 2190088) };  // VR: tested
 			return func(this);
 		}
+
+		/**
+		 * The engine's destructor: frees every extra and the presence bits. Not called by any CL destructor (a mod's
+		 * list built on the stack keeps its extras at scope end, and a mod may have handed them to the engine).
+		 */
+		void dtor()
+		{
+			using func_t = decltype(&ExtraDataList::dtor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1503170, 2190089) };  // VR: checked
+			return func(this);
+		}
 	};
 	static_assert(sizeof(ExtraDataList) == 0x28);
 

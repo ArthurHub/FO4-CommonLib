@@ -53,6 +53,18 @@ namespace RE
 			bool                            constructed{ true };  // 18
 			bool                            valid{ false };       // 19
 			Variable                        variables[0];         // 20
+
+		private:
+			/**
+			 * The engine's destructor (it resets the variables and the type). CL's ~Struct() is its own C++, so this
+			 * binding is not called by it.
+			 */
+			void dtor()
+			{
+				using func_t = decltype(&Struct::dtor);
+				static REL::Relocation<func_t> func{ REL::RelocationID(877265, 2314957) };  // VR: checked
+				return func(this);
+			}
 		};
 		static_assert(sizeof(Struct) == 0x20);
 	}
