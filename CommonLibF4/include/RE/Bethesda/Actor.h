@@ -1069,6 +1069,68 @@ namespace RE
 			return func(this, a_type);
 		}
 
+		void SetCommandPackage(TESPackage* a_package)
+		{
+			using func_t = decltype(&AIProcess::SetCommandPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(505377, 2231824) };  // VR: checked
+			return func(this, a_package);
+		}
+
+		void SetDoingCommand(bool a_doing)
+		{
+			using func_t = decltype(&AIProcess::SetDoingCommand);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1422281, 2231768) };  // VR: checked
+			return func(this, a_doing);
+		}
+
+		void SetCommandState(bool a_commanded, bool a_doingCommand, Actor* a_commandingActor)
+		{
+			using func_t = decltype(&AIProcess::SetCommandState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(957860, 2231820) };  // VR: checked
+			return func(this, a_commanded, a_doingCommand, a_commandingActor);
+		}
+
+		// Has the actor's process look for a package to run again; true when it took a new one.
+		bool CheckForNewPackage(Actor* a_actor, bool a_force)
+		{
+			using func_t = decltype(&AIProcess::CheckForNewPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(609985, 2231539) };  // VR: checked
+			return func(this, a_actor, a_force);
+		}
+
+		// Sets the time to the next package evaluation, in seconds.
+		void SetEvalTimer(float a_seconds)
+		{
+			using func_t = decltype(&AIProcess::SetEvalTimer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(499227, 2231850) };  // VR: checked
+			return func(this, a_seconds);
+		}
+
+		// Sets the time to the next procedure evaluation, in seconds.
+		void SetProcedureEvalTimer(float a_seconds)
+		{
+			using func_t = decltype(&AIProcess::SetProcedureEvalTimer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1283531, 2231853) };  // VR: checked
+			return func(this, a_seconds);
+		}
+
+		// Sets ignoringCombat from the running package's flags, or from a_package's when none runs.
+		void CalculateIgnoreCombatState(Actor* a_actor, TESPackage* a_package = nullptr)
+		{
+			using func_t = decltype(&AIProcess::CalculateIgnoreCombatState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1416988, 2231614) };  // VR: checked
+			return func(this, a_actor, a_package);
+		}
+
+		// Puts a_actor's weapon on its drawn or sheathed node at once, with no animation. The engine's name has a
+		// biped slot argument after the actor; its code never reads it.
+		void ForceWeaponDrawnSheathed(BSTSmartPointer<BipedAnim>& a_biped, Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::ForceWeaponDrawnSheathed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(701511, 2232341) };  // VR: checked
+			return func(this, a_biped, a_actor);
+		}
+
 		void SetEquippedItem(Actor* a_actor, const BGSObjectInstance& a_instance, const BGSEquipSlot* a_slot)
 		{
 			using func_t = decltype(&AIProcess::SetEquippedItem);
@@ -2156,6 +2218,14 @@ namespace RE
 			using func_t = decltype(&Actor::EvaluatePackage);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1395257, 2229805) };  // VR: tested
 			return func(this, a_immediate, a_resetAI);
+		}
+
+		// Moves the actor's process to another level (the value AIProcess::processLevel holds).
+		void ChangeProcessLevel(std::int32_t a_level)
+		{
+			using func_t = decltype(&Actor::ChangeProcessLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(408476, 2229929) };  // VR: checked
+			return func(this, a_level);
 		}
 
 		void ForceUpdateCachedMovementType()

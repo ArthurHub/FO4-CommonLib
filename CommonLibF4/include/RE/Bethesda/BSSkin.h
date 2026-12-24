@@ -27,6 +27,7 @@
 // The skinInstance pointer in BSTriShape at VR offset +0x180 points to
 // BSSkin::Instance (vtable 0x142e59a48), NOT NiSkinInstance.
 
+#include "RE/NetImmerse/NiBound.h"
 #include "RE/NetImmerse/NiObject.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTransform.h"
@@ -90,6 +91,14 @@ namespace RE
 		class Instance : public NiObject
 		{
 		public:
+			// Fits a_bound around the skin's bones in their current world transforms.
+			void UpdateModelBound(NiBound& a_bound)
+			{
+				using func_t = decltype(&Instance::UpdateModelBound);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1084965, 2270467) };  // VR: checked
+				return func(this, a_bound);
+			}
+
 			// +0x10: Bone node array — simple {data_ptr(8), count(4)} struct
 			// Initialized by FUN_141b93950. Data pointer at +0x18 holds NiNode** array.
 			// GetSkinnedVertex reads: *(ptr*)(skinInst + 0x28) + boneIdx * 8
