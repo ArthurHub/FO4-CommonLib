@@ -2194,6 +2194,17 @@ namespace RE
 		}
 
 		/**
+		 * Whether the reference is in an interior: its parent cell's interior flag; without a parent cell, whether
+		 * GetSaveParentCell's cell is an interior or has no worldspace (true when there is no cell either).
+		 */
+		[[nodiscard]] bool GetInterior() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetInterior);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1108031, 2201166) };  // VR: checked
+			return func(this);
+		}
+
+		/**
 		 * The radio the reference receives: its ExtraRadioReceiver's data, else a radio activator base's. False, and
 		 * a_data untouched, for neither.
 		 */

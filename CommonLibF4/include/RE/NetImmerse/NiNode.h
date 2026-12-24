@@ -223,6 +223,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSParticleSystemManager };
 		static constexpr auto VTABLE{ VTABLE::BSParticleSystemManager };
 
+		/**
+		 * The game's particle system manager, which keeps the master particle systems as its children.
+		 */
+		[[nodiscard]] static BSParticleSystemManager* GetSingleton()
+		{
+			static REL::Relocation<BSParticleSystemManager**> singleton{ REL::RelocationID(1354247, 2704309) };  // VR: checked
+			return *singleton;
+		}
+
+		/**
+		 * The master particle system at a_index: the manager's child there, read under the manager's lock; null past
+		 * the last child.
+		 */
+		[[nodiscard]] NiAVObject* GetMasterParticleSystem(std::uint32_t a_index)
+		{
+			using func_t = decltype(&BSParticleSystemManager::GetMasterParticleSystem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(420620, 2276027) };  // VR: checked
+			return func(this, a_index);
+		}
+
 		// members
 		std::uint8_t unk140[0x20];  // 140 (VR 180)
 	};

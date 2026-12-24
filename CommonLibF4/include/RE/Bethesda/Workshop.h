@@ -15,11 +15,13 @@ namespace RE
 	class BSPointerHandleSmartPointer;
 
 	class BGSConstructibleObject;
+	class BGSDefaultObject;
 	class BGSKeyword;
 	class bhkWorld;
 	class TESBoundObject;
 	class TESForm;
 	class TESObjectCELL;
+	class TESObjectSTAT;
 	class TESWorldSpace;
 
 	struct PickRefUpdateEvent;
@@ -849,6 +851,49 @@ namespace RE
 		inline REL::Relocation<PlacementItemData*> CurrentPlacementItemData{ REL::RelocationID(1279207, 2689973, 1279207, 4797261) };
 		inline REL::Relocation<std::uint16_t*>     CurrentRow{ REL::RelocationID(833923, 2689868, 833923, 4797160) };
 		inline REL::Relocation<ObjectRefHandle*>   PlacementItem{ REL::RelocationID(526727, 2689906, 526727, 4797235) };
+
+		/**
+		 * The workshop of the current (or last) workshop mode: StartWorkshop sets it to the workbench it is given.
+		 */
+		inline REL::Relocation<ObjectRefHandle*> CurrentWorkshop{ REL::RelocationID(737927, 2689952, 737927, 4797241) };  // VR: checked
+
+		/**
+		 * A copy of CurrentWorkshop that StartWorkshop takes once the menu is built; ExtraData::Revert clears it.
+		 * The name is ours (Buffout 4 calls it the last workshop handle).
+		 */
+		inline REL::Relocation<ObjectRefHandle*> LastWorkshop{ REL::RelocationID(56095, 2689953, 56095, 4797242) };  // VR: checked
+
+		/**
+		 * The root of the workshop menu's node tree, which BuildWorkShopMenuNodeTree (StartWorkshop calls it) clears
+		 * and fills from the WorkshopMenuRootFormList_DO form list.
+		 */
+		inline REL::Relocation<WorkshopMenuNode*> MenuRootNode{ REL::RelocationID(1421138, 2690077, 1421138, 4797365) };  // VR: checked
+
+		/**
+		 * The menu node of the workshop's wire: its form is the bendable spline a wire is built from.
+		 */
+		inline REL::Relocation<WorkshopMenuNode*> WireNode{ REL::RelocationID(450339, 2690085, 450339, 4797373) };  // VR: checked
+
+		/**
+		 * The default object WorkshopAlwaysShowIcon: the keyword that shows a recipe's icon even when its conditions fail.
+		 */
+		inline REL::Relocation<BGSDefaultObject*> WorkshopAlwaysShowIcon{ REL::VariantID(1581182, 2689892, 0x59416C0, 4797182) };  // VR: checked
+
+		/**
+		 * The default object WorkshopMenuRootFormList_DO: the form list of keywords and lists the menu's tree is built from.
+		 */
+		inline REL::Relocation<BGSDefaultObject*> WorkshopMenuRootFormList{ REL::VariantID(1514918, 2690073, 0x5942700, 4797363) };  // VR: checked
+
+		/**
+		 * The default object WorkshopSplineObject: the bendable spline a workshop wire is made of.
+		 */
+		inline REL::Relocation<BGSDefaultObject*> WorkshopSplineObject{ REL::VariantID(678816, 2690037, 0x5942378, 4797325) };  // VR: checked
+
+		/**
+		 * The static with form ID 0xC2, which the data handler looks up at start (or makes when the data lacks it); the
+		 * wire code compares a reference's base with it. The name is ours (Buffout 4 calls it the spline endpoint marker).
+		 */
+		inline REL::Relocation<TESObjectSTAT**> SplineEndpointMarker{ REL::RelocationID(1116891, 2690913, 1116891, 4798206) };  // VR: checked
 	}
 
 	namespace SplineUtils
