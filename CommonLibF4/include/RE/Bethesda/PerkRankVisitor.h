@@ -12,7 +12,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PerkRankVisitor };
 
 		// add
-		virtual void Unk_00();  // 00
+		virtual BSContainer::ForEachResult operator()(PerkRankData* a_data);  // 00
 	};
 	static_assert(sizeof(PerkRankVisitor) == 0x8);
 }

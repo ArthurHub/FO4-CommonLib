@@ -13,8 +13,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MagicItemTraversalFunctor };
 
 		// add
-		virtual ~MagicItemTraversalFunctor();  // 00
-		virtual void Unk_01();                 // 01
+		virtual ~MagicItemTraversalFunctor();                                 // 00
+		virtual BSContainer::ForEachResult operator()(EffectItem* a_effect);  // 01
 	};
 	static_assert(sizeof(MagicItemTraversalFunctor) == 0x8);
 

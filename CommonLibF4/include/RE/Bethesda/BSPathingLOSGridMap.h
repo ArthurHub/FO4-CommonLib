@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01 - BSPathingLOSGridMap::Read
+		virtual void Read();    // 01 - PDB: BSPathingLOSGridMap::Read(BSPathingStreamRead&)
 		virtual void Write();   // 02 - PDB: BSPathingLOSGridMap::Write(BSPathingStreamWrite&)
 
 		// members

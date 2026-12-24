@@ -1,7 +1,19 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+
 namespace RE
 {
+	class hkQsTransformf;
+	class hkQuaternionf;
+	class hkVector4f;
+	struct SubgraphIdentifier;
+
+	namespace BSResource
+	{
+		struct ID;
+	}
+
 	/**
 	 * A class of the engine's.
 	 */
@@ -12,21 +24,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IAnimationStreamWrite };
 
 		// add
-		virtual ~IAnimationStreamWrite();  // 00
-		virtual void Unk_01();             // 01
-		virtual void Unk_02();             // 02
-		virtual void Unk_03();             // 03
-		virtual void Unk_04();             // 04
-		virtual void Unk_05();             // 05
-		virtual void Unk_06();             // 06
-		virtual void Unk_07();             // 07
-		virtual void Unk_08();             // 08
-		virtual void Unk_09();             // 09
-		virtual void Unk_0A();             // 0A
-		virtual void Unk_0B();             // 0B
-		virtual void Unk_0C();             // 0C
-		virtual void Unk_0D();             // 0D
-		virtual void Unk_0E();             // 0E
+		virtual ~IAnimationStreamWrite();                                  // 00
+		virtual bool WriteImpl(char*& a_name);                             // 0E
+		virtual bool WriteImpl(std::uint64_t& a_number);                   // 0D
+		virtual bool WriteImpl(std::uint32_t& a_number);                   // 0C
+		virtual bool WriteImpl(std::int32_t& a_number);                    // 0B
+		virtual bool WriteImpl(std::uint16_t& a_number);                   // 0A
+		virtual bool WriteImpl(std::int16_t& a_number);                    // 09
+		virtual bool WriteImpl(std::uint8_t& a_byte);                      // 08
+		virtual bool WriteImpl(bool& a_flag);                              // 07
+		virtual bool WriteImpl(float& a_value);                            // 06
+		virtual bool WriteImpl(BSResource::ID& a_id);                      // 05
+		virtual bool WriteImpl(hkVector4f& a_vector4f);                    // 04
+		virtual bool WriteImpl(hkQuaternionf& a_quaternionf);              // 03
+		virtual bool WriteImpl(hkQsTransformf& a_transform);               // 02
+		virtual bool WriteImpl(SubgraphIdentifier& a_subgraphIdentifier);  // 01
 	};
 	static_assert(sizeof(IAnimationStreamWrite) == 0x8);
 

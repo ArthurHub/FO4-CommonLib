@@ -12,17 +12,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiBoundingVolume };
 
 		// add
-		virtual void LoadBinary(NiStream& a_stream);  // 00
-		virtual void SaveBinary();                    // 01 - PDB: NiBoundingVolume::SaveBinary(NiStream&)
-		virtual ~NiBoundingVolume();                  // 02
-		virtual void Unk_03();                        // 03
-		virtual void Unk_04();                        // 04
-		virtual void UpdateWorldData();               // 05 - PDB: NiBoxBV::UpdateWorldData(NiBoundingVolume&,NiTransform&)
-		virtual void Create();                        // 06 - PDB: NiCapsuleBV::Create(void)
-		virtual void Clone();                         // 07 - PDB: NiBoxBV::Clone(void)
-		virtual void Unk_08();                        // 08
-		virtual void Unk_09();                        // 09
-		virtual void Unk_0A();                        // 0A
+		virtual void LoadBinary(NiStream& a_stream);                     // 00
+		virtual void SaveBinary();                                       // 01 - PDB: NiBoundingVolume::SaveBinary(NiStream&)
+		virtual ~NiBoundingVolume();                                     // 02
+		virtual void Unk_03();                                           // 03
+		virtual void Unk_04();                                           // 04
+		virtual void UpdateWorldData();                                  // 05 - PDB: NiBoxBV::UpdateWorldData(NiBoundingVolume&,NiTransform&)
+		virtual void Create();                                           // 06 - PDB: NiCapsuleBV::Create(void)
+		virtual void Clone();                                            // 07 - PDB: NiBoxBV::Clone(void)
+		virtual void Unk_08();                                           // 08
+		virtual bool operator==(const NiBoundingVolume& a_other) const;  // 09
+		virtual bool operator!=(const NiBoundingVolume& a_other) const;  // 0A
 	};
 	static_assert(sizeof(NiBoundingVolume) == 0x8);
 

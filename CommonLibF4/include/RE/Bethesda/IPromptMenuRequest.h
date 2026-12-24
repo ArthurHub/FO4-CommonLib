@@ -15,9 +15,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IPromptMenuRequest };
 
 		// add
-		virtual ~IPromptMenuRequest();  // 00
-		virtual void Unk_01();          // 01
-		virtual void Unk_02();          // 02
+		virtual ~IPromptMenuRequest();   // 00
+		virtual void OnPromptPressed();  // 01 - PDB: nsWorkshopMenu::WorkshopMenuPromptRequest::onPromptPressed(void)
+		virtual bool Continue();         // 02 - PDB: nsWorkshopMenu::WorkshopMenuPromptRequest::Continue(void)
 
 		// members
 		std::uint8_t unk0C[0x1C];  // 0C

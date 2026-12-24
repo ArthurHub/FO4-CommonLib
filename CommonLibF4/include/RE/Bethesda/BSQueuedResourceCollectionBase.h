@@ -23,7 +23,7 @@ namespace RE
 		virtual void DoRequestHandles();        // 0F - PDB: BGSArtObjectCloneTask::DoRequestHandles(void)
 		virtual void Unk_10();                  // 10
 		virtual void DoClearHandles();          // 11
-		virtual void Unk_12();                  // 12
+		virtual void DoOnRequeue();             // 12 - PDB: BSTextureDB::QueuedHandles::DoOnRequeue(IO_TASK_PRIORITY,IO_TASK_PRIORITY)
 		virtual void Unk_13();                  // 13
 		virtual void DoForceLoad();             // 14 - PDB: BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::DoForceLoad(void)
 

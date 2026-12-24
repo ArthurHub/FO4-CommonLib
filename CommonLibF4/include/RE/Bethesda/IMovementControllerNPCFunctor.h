@@ -12,8 +12,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementControllerNPCFunctor };
 
 		// add
-		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01
+		virtual void                       Unk_00();                                         // 00
+		virtual BSContainer::ForEachResult operator()(MovementControllerNPC& a_controller);  // 01
 	};
 	static_assert(sizeof(IMovementControllerNPCFunctor) == 0x8);
 }

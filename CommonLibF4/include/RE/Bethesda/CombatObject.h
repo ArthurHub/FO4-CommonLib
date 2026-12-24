@@ -90,8 +90,8 @@ namespace RE
 		virtual bool GetPathDistance(float& a_value);                           // 0A
 		virtual bool CheckFinalPathSegment();                                   // 0B
 		virtual bool CalculatePathLocation(float a_value, NiPoint3& a_point);   // 0C
-		virtual void Unk_0D();                                                  // 0D - CombatPath::SetSpeed
-		virtual void Unk_0E();                                                  // 0E - CombatPath::SetSpeed
+		virtual void SetSpeed(std::uint32_t a_speed);                           // 0E
+		virtual void SetSpeed(float a_speed);                                   // 0D
 		virtual void SetAccelerationDecelerationMult();                         // 0F - PDB: CombatPath::SetAccelerationDecelerationMult(float,float)
 		virtual void GetPathRequest();                                          // 10 - PDB: CombatPathT<CombatSharedPathT<CombatCoveredPath>,CombatPathRequestGeneric<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge>,CombatPathDestinationActor>::GetPathRequest(uint)
 		virtual void Unk_11();                                                  // 11
@@ -377,12 +377,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatAimController };
 
 		// add
-		virtual void                 Unk_05();                                                                                               // 05
-		virtual void                 Unk_06();                                                                                               // 06
-		virtual void                 Unk_07();                                                                                               // 07
-		virtual void                 Unk_08();                                                                                               // 08
-		virtual void                 Unk_09();                                                                                               // 09
-		virtual void                 Unk_0A();                                                                                               // 0A - CombatAimController::CheckAim
+		virtual bool                 CheckAim(float a_value);                                                                                // 0A
+		virtual bool                 CheckAim(NiPoint3& a_point);                                                                            // 09
+		virtual bool                 CheckAim(NiPoint3& a_point1, NiPoint3& a_point2);                                                       // 08
+		virtual bool                 CheckAim(ActorStance& a_actorStance, NiPoint3& a_point);                                                // 07
+		virtual bool                 CheckAim(ActorStance& a_actorStance, NiPoint3& a_point1, NiPoint3& a_point2);                           // 06
+		virtual bool                 CheckAim(ActorStance& a_actorStance, NiPoint3& a_point, TESObjectREFR& a_ref);                          // 05
 		virtual bool                 CheckExactAim(ActorStance& a_actorStance, NiPoint3& a_point1, NiPoint3& a_point2, NiPoint3& a_point3);  // 0B
 		virtual void                 Unk_0C();                                                                                               // 0C
 		virtual void                 Update();                                                                                               // 0D - PDB: CombatTrackTargetAimController::Update(void)

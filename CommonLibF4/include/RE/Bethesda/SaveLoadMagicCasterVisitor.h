@@ -13,8 +13,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::SaveLoadMagicCasterVisitor };
 
 		// add
-		virtual ~SaveLoadMagicCasterVisitor();  // 00
-		virtual void Unk_01();                  // 01
+		virtual ~SaveLoadMagicCasterVisitor();                         // 00
+		virtual bool operator()(MagicSystem::CastingSource a_source);  // 01
 	};
 	static_assert(sizeof(SaveLoadMagicCasterVisitor) == 0x8);
 

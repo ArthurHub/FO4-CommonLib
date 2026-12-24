@@ -28,8 +28,8 @@ namespace RE
 		virtual ~hkaRaycastInterface();  // 00
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
+		virtual hkBool CastRay(hkVector4f& a_from, hkVector4f& a_to, float& a_hitFraction, hkVector4f& a_normal);                              // 02
+		virtual hkBool CastRay(hkVector4f& a_from, hkVector4f& a_to, std::uint32_t a_filterInfo, float& a_hitFraction, hkVector4f& a_normal);  // 01
 	};
 	static_assert(sizeof(hkaRaycastInterface) == 0x8);
 

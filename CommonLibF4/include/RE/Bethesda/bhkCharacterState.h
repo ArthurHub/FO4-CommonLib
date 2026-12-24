@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class bhkCharacterController;
+
 	/**
 	 * A hknpCharacterState of the engine's. It adds no fields to hknpCharacterState.
 	 */
@@ -14,8 +16,10 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::bhkCharacterState };
 		static constexpr auto VTABLE{ VTABLE::bhkCharacterState };
 
+		using hknpCharacterState::Update;
+
 		// add
-		virtual void Unk_09();  // 09
+		virtual void Update(bhkCharacterController& a_controller);  // 09 - result unproven (void kept)
 	};
 	static_assert(sizeof(bhkCharacterState) == 0x10);
 

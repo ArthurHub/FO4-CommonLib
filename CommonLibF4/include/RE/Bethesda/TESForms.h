@@ -6379,7 +6379,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESWeather__SkyStaticFunctor };
 
 		// add
-		virtual void Unk_00();  // 00
+		virtual BSContainer::ForEachResult operator()(TESObjectSTAT* a_static);  // 00
 	};
 	static_assert(sizeof(TESWeather::SkyStaticFunctor) == 0x8);
 

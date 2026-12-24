@@ -14,14 +14,14 @@ namespace RE
 		// add
 		virtual ~CombatBehaviorTreeNode();                                        // 00
 		virtual void Unk_01();                                                    // 01
-		virtual void Unk_02();                                                    // 02
+		virtual void Enter();                                                     // 02 - PDB: CombatBehaviorTreeNodeObject<CombatBehaviorRepeat>::Enter(CombatBehaviorThread*)
 		virtual void Exit();                                                      // 03 - PDB: CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>::Exit(CombatBehaviorThread*)
-		virtual void Unk_04();                                                    // 04
+		virtual void Update();                                                    // 04 - PDB: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<NextChildSelector>>::Update(CombatBehaviorThread*)
 		virtual void Abort();                                                     // 05 - PDB: CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorTrackTarget>>::Abort(CombatBehaviorThread*)
 		virtual void SaveGame();                                                  // 06 - PDB: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<NextChildSelector>>::SaveGame(CombatBehaviorThread*,BGSSaveFormBuffer*)
 		virtual void LoadGame();                                                  // 07 - PDB: CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>::LoadGame(CombatBehaviorThread*,BGSLoadFormBuffer*)
 		virtual bool Validate(CombatBehaviorTreeNode* a_combatBehaviorTreeNode);  // 08
-		virtual void Unk_09();                                                    // 09
+		virtual void GetType();                                                   // 09 - PDB: CombatBehaviorTreeCreateContextNodeBase::GetType(void)
 
 		// members
 		std::uint8_t unk08[0x20];  // 08

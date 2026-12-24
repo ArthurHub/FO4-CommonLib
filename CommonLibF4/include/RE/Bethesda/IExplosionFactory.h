@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~IExplosionFactory();  // 00
-		virtual void Unk_01();         // 01
+		virtual void Create();         // 01 - PDB: ConcreteExplosionFactory<ChainExplosion,1>::Create(SpawnExplosionData&)
 	};
 	static_assert(sizeof(IExplosionFactory) == 0x8);
 }

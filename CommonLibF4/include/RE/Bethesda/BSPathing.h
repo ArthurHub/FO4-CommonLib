@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTObjectArena.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/MemoryManager.h"
@@ -433,17 +434,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSPathingStreamRead };
 		static constexpr auto VTABLE{ VTABLE::BSPathingStreamRead };
 
-		virtual void Unk_00() = 0;                                                // 00
-		virtual void Unk_01() = 0;                                                // 01
-		virtual void Unk_02() = 0;                                                // 02
-		virtual void Unk_03() = 0;                                                // 03
-		virtual void Unk_04() = 0;                                                // 04
-		virtual void Unk_05() = 0;                                                // 05
-		virtual void Unk_06() = 0;                                                // 06
-		virtual void Unk_07() = 0;                                                // 07
-		virtual void Unk_08() = 0;                                                // 08
-		virtual void Unk_09() = 0;                                                // 09
-		virtual void Unk_0A() = 0;                                                // 0A
+		virtual bool DoRead(bool& a_flag) = 0;                                    // 0A
+		virtual bool DoRead(char& a_name) = 0;                                    // 09
+		virtual bool DoRead(std::uint8_t& a_byte) = 0;                            // 08
+		virtual bool DoRead(std::int16_t& a_number) = 0;                          // 07
+		virtual bool DoRead(std::uint16_t& a_number) = 0;                         // 06
+		virtual bool DoRead(std::int32_t& a_number) = 0;                          // 05
+		virtual bool DoRead(std::uint32_t& a_number) = 0;                         // 04
+		virtual bool DoRead(std::int64_t& a_number) = 0;                          // 03
+		virtual bool DoRead(std::uint64_t& a_number) = 0;                         // 02
+		virtual bool DoRead(float& a_value) = 0;                                  // 01
+		virtual bool DoRead(BSFixedString& a_fixedString) = 0;                    // 00
 		virtual bool DoReadNumericID(std::uint32_t& a_number) = 0;                // 0C
 		virtual bool DoReadNumericID(std::uint32_t& a_number, bool& a_flag) = 0;  // 0B
 		virtual void Unk_0D();                                                    // 0D
@@ -463,17 +464,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSPathingStreamWrite };
 		static constexpr auto VTABLE{ VTABLE::BSPathingStreamWrite };
 
-		virtual void Unk_00() = 0;                                  // 00
-		virtual void Unk_01() = 0;                                  // 01
-		virtual void Unk_02() = 0;                                  // 02
-		virtual void Unk_03() = 0;                                  // 03
-		virtual void Unk_04() = 0;                                  // 04
-		virtual void Unk_05() = 0;                                  // 05
-		virtual void Unk_06() = 0;                                  // 06
-		virtual void Unk_07() = 0;                                  // 07
-		virtual void Unk_08() = 0;                                  // 08
-		virtual void Unk_09() = 0;                                  // 09
-		virtual void Unk_0A() = 0;                                  // 0A
+		virtual bool DoWrite(bool a_flag) = 0;                      // 0A
+		virtual bool DoWrite(char a_name) = 0;                      // 09
+		virtual bool DoWrite(std::uint8_t a_byte) = 0;              // 08
+		virtual bool DoWrite(std::int16_t a_number) = 0;            // 07
+		virtual bool DoWrite(std::uint16_t a_number) = 0;           // 06
+		virtual bool DoWrite(std::int32_t a_number) = 0;            // 05
+		virtual bool DoWrite(std::uint32_t a_number) = 0;           // 04
+		virtual bool DoWrite(std::int64_t a_number) = 0;            // 03
+		virtual bool DoWrite(std::uint64_t a_number) = 0;           // 02
+		virtual bool DoWrite(float a_value) = 0;                    // 01
+		virtual bool DoWrite(BSFixedString& a_fixedString) = 0;     // 00
 		virtual bool DoWriteNumericID(std::uint32_t a_number) = 0;  // 0B
 		virtual void Unk_0C();                                      // 0C
 		virtual void Unk_0D();                                      // 0D
@@ -634,15 +635,15 @@ namespace RE
 		virtual ~BSPathing();  // 00
 
 		// add
-		virtual void GetPotentialNavMeshInfoForLocation() = 0;                                                              // 01 - PDB: Pathing::GetPotentialNavMeshInfoForLocation(BSPathingCell&)
-		virtual void Unk_02() = 0;                                                                                          // 02
-		virtual void Unk_03() = 0;                                                                                          // 03
-		virtual void Unk_04() = 0;                                                                                          // 04
-		virtual void Unk_05() = 0;                                                                                          // 05
-		virtual void Unk_06() = 0;                                                                                          // 06
-		virtual void GetSelectedDebugRef() = 0;                                                                             // 07 - PDB: Pathing::GetSelectedDebugRef(void)
-		virtual bool GetPathingDoorFromCollision(NiAVObject* a_object, BSTSmartPointer<BSPathingDoor>& a_pathingDoor) = 0;  // 08
-		virtual void GetPathingDoorRefrAngle() = 0;                                                                         // 09 - PDB: Pathing::GetPathingDoorRefrAngle(BSTSmartPointer<BSPathingDoor,BSTSmartPointerIntrusiveRefCount>&,NiPoint3A&)
+		virtual void GetPotentialNavMeshInfoForLocation() = 0;                                                                             // 01 - PDB: Pathing::GetPotentialNavMeshInfoForLocation(BSPathingCell&)
+		virtual void Unk_02() = 0;                                                                                                         // 02
+		virtual bool GetAllLoadedNavmeshes(BSTArray<BSTSmartPointer<BSNavmesh>>& a_tSmartPointer) = 0;                                     // 06
+		virtual bool GetAllLoadedNavmeshes(BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc, 32>& a_tObjectArena) = 0;  // 05
+		virtual bool GetAllLoadedNavmeshes(BSTArray<BSNavmeshInfo*>& a_navmeshInfo) = 0;                                                   // 04
+		virtual bool GetAllLoadedNavmeshes(BSScrapArray<BSNavmeshInfo*>& a_navmeshInfo) = 0;                                               // 03
+		virtual void GetSelectedDebugRef() = 0;                                                                                            // 07 - PDB: Pathing::GetSelectedDebugRef(void)
+		virtual bool GetPathingDoorFromCollision(NiAVObject* a_object, BSTSmartPointer<BSPathingDoor>& a_pathingDoor) = 0;                 // 08
+		virtual void GetPathingDoorRefrAngle() = 0;                                                                                        // 09 - PDB: Pathing::GetPathingDoorRefrAngle(BSTSmartPointer<BSPathingDoor,BSTSmartPointerIntrusiveRefCount>&,NiPoint3A&)
 
 		[[nodiscard]] static BSPathing* GetSingleton()
 		{

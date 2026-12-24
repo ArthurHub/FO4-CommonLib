@@ -94,6 +94,8 @@ namespace RE
 	/**
 	 * A BSTSingletonExplicit of the engine's. It adds no fields to BSTSingletonExplicit<IMovementAvoidanceManager>.
 	 */
+	class MovementAvoidancePriority;
+
 	class __declspec(novtable) IMovementAvoidanceManager :
 		public BSTSingletonExplicit<IMovementAvoidanceManager>  // 08
 	{
@@ -102,11 +104,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementAvoidanceManager };
 
 		// add
-		virtual ~IMovementAvoidanceManager();                                                            // 00
-		virtual void GetNClosestActorsWithinRangeOfPoint();                                              // 01 - PDB: MovementAvoidanceManager::GetNClosestActorsWithinRangeOfPoint(NiPoint3&,float,IMovementAvoidanceManager::AvoidanceData*,uint)
-		virtual void Unk_02();                                                                           // 02
-		virtual void Unk_03();                                                                           // 03
-		virtual bool CanActorDetectActorForAvoidance(std::uint32_t a_number1, std::uint32_t a_number2);  // 04
+		virtual ~IMovementAvoidanceManager();                                                                                                               // 00
+		virtual void GetNClosestActorsWithinRangeOfPoint();                                                                                                 // 01 - PDB: MovementAvoidanceManager::GetNClosestActorsWithinRangeOfPoint(NiPoint3&,float,IMovementAvoidanceManager::AvoidanceData*,uint)
+		virtual void GetAvoidancePriority(std::uint32_t a_number, MovementAvoidancePriority& a_movementAvoidancePriority);                                  // 03 - result unproven (void kept)
+		virtual void GetAvoidancePriority(std::uint32_t a_number, float a_value1, float a_value2, MovementAvoidancePriority& a_movementAvoidancePriority);  // 02 - result unproven (void kept)
+		virtual bool CanActorDetectActorForAvoidance(std::uint32_t a_number1, std::uint32_t a_number2);                                                     // 04
 	};
 	static_assert(sizeof(IMovementAvoidanceManager) == 0x8);
 

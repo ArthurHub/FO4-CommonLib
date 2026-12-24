@@ -52,44 +52,44 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataArrayImpl };
 
 		// add
-		virtual void GetType();              // 01 - PDB: ArrayOfTuplesImplementation::View::getType(void)
-		virtual void Clear();                // 02 - PDB: VariableIntArrayImplementation::clear(void)
-		virtual void Reserve();              // 03 - PDB: VariableIntArrayImplementation::reserve(int)
-		virtual void SetSize();              // 04 - PDB: VariableIntArrayImplementation::setSize(int)
-		virtual void GetSize();              // 05 - PDB: ArrayOfTuplesImplementation::getSize(void)
-		virtual void GetClass();             // 06 - PDB: ArrayOfTuplesImplementation::View::getClass(void)
-		virtual void Unk_07();               // 07
-		virtual void AsStridedBasicArray();  // 08 - PDB: VecArrayImplementation::asStridedBasicArray(hkStridedBasicArray&)
-		virtual void Unk_09();               // 09
-		virtual void SwizzleObjectMember();  // 0A - PDB: ArrayOfTuplesImplementation::View::swizzleObjectMember(char*)
-		virtual void AsVec();                // 0B - PDB: VecArrayImplementation::asVec(int)
-		virtual void SetVec();               // 0C - PDB: VecArrayImplementation::setVec(int,float*)
-		virtual void Unk_0D();               // 0D
-		virtual void SetString();            // 0E - PDB: CstringArrayImplementation::setString(int,char*)
-		virtual void Unk_0F();               // 0F
-		virtual void Unk_10();               // 10
-		virtual void Unk_11();               // 11
-		virtual void SetInt();               // 12 - PDB: VariableIntArrayImplementation::setInt(int,int)
-		virtual void Unk_13();               // 13
-		virtual void Unk_14();               // 14
-		virtual void AsObject();             // 15 - PDB: StructArrayImplementation::asObject(int)
-		virtual void SetObject();            // 16 - PDB: PointerArrayImplementation::setObject(int,hkDataObjectImpl*)
-		virtual void AsArray();              // 17 - PDB: ArrayOfTuplesImplementation::asArray(int)
-		virtual void SetArray();             // 18 - PDB: ArrayOfTuplesImplementation::setArray(int,hkDataArrayImpl*)
-		virtual void Unk_19();               // 19
-		virtual void SetHalf();              // 1A - PDB: hkDataArrayNative::setHalf(int,hkHalf)
-		virtual void Unk_1B();               // 1B
-		virtual void Unk_1C();               // 1C
-		virtual void Unk_1D();               // 1D
-		virtual void Unk_1E();               // 1E
-		virtual void Unk_1F();               // 1F
-		virtual void Unk_20();               // 20
-		virtual void Unk_21();               // 21
-		virtual void Unk_22();               // 22
-		virtual void Unk_23();               // 23
-		virtual void Unk_24();               // 24
-		virtual void Unk_25();               // 25
-		virtual void Unk_26();               // 26
+		virtual void GetType();                                                 // 01 - PDB: ArrayOfTuplesImplementation::View::getType(void)
+		virtual void Clear();                                                   // 02 - PDB: VariableIntArrayImplementation::clear(void)
+		virtual void Reserve();                                                 // 03 - PDB: VariableIntArrayImplementation::reserve(int)
+		virtual void SetSize();                                                 // 04 - PDB: VariableIntArrayImplementation::setSize(int)
+		virtual void GetSize();                                                 // 05 - PDB: ArrayOfTuplesImplementation::getSize(void)
+		virtual void GetClass();                                                // 06 - PDB: ArrayOfTuplesImplementation::View::getClass(void)
+		virtual void Unk_07();                                                  // 07
+		virtual void AsStridedBasicArray();                                     // 08 - PDB: VecArrayImplementation::asStridedBasicArray(hkStridedBasicArray&)
+		virtual void Unk_09();                                                  // 09
+		virtual void SwizzleObjectMember();                                     // 0A - PDB: ArrayOfTuplesImplementation::View::swizzleObjectMember(char*)
+		virtual void AsVec();                                                   // 0B - PDB: VecArrayImplementation::asVec(int)
+		virtual void SetVec();                                                  // 0C - PDB: VecArrayImplementation::setVec(int,float*)
+		virtual void Unk_0D();                                                  // 0D
+		virtual void SetString();                                               // 0E - PDB: CstringArrayImplementation::setString(int,char*)
+		virtual void Unk_0F();                                                  // 0F
+		virtual void Unk_10();                                                  // 10
+		virtual void Unk_11();                                                  // 11
+		virtual void SetInt();                                                  // 12 - PDB: VariableIntArrayImplementation::setInt(int,int)
+		virtual void Unk_13();                                                  // 13
+		virtual void SetInt64();                                                // 14 - PDB: VariableIntArrayImplementation::setInt64(int,__int64)
+		virtual void AsObject();                                                // 15 - PDB: StructArrayImplementation::asObject(int)
+		virtual void SetObject();                                               // 16 - PDB: PointerArrayImplementation::setObject(int,hkDataObjectImpl*)
+		virtual void AsArray();                                                 // 17 - PDB: ArrayOfTuplesImplementation::asArray(int)
+		virtual void SetArray();                                                // 18 - PDB: ArrayOfTuplesImplementation::setArray(int,hkDataArrayImpl*)
+		virtual void Unk_19();                                                  // 19
+		virtual void SetHalf();                                                 // 1A - PDB: hkDataArrayNative::setHalf(int,hkHalf)
+		virtual void SetAll(hkBool* a_bool, std::int32_t a_number);             // 26 - result unproven (void kept)
+		virtual void SetAll(const char* a_name, std::int32_t a_number);         // 25 - result unproven (void kept)
+		virtual void SetAll(std::int8_t* a_int8_t, std::int32_t a_number);      // 24 - result unproven (void kept)
+		virtual void SetAll(std::uint8_t* a_byte, std::int32_t a_number);       // 23 - result unproven (void kept)
+		virtual void SetAll(std::int16_t* a_number1, std::int32_t a_number2);   // 22 - result unproven (void kept)
+		virtual void SetAll(std::uint16_t* a_number1, std::int32_t a_number2);  // 21 - result unproven (void kept)
+		virtual void SetAll(std::int32_t* a_number1, std::int32_t a_number2);   // 20 - result unproven (void kept)
+		virtual void SetAll(std::uint32_t* a_number1, std::int32_t a_number2);  // 1F - result unproven (void kept)
+		virtual void SetAll(std::int64_t* a_number1, std::int32_t a_number2);   // 1E - result unproven (void kept)
+		virtual void SetAll(std::uint64_t* a_number1, std::int32_t a_number2);  // 1D - result unproven (void kept)
+		virtual void SetAll(float* a_value, std::int32_t a_number);             // 1C - result unproven (void kept)
+		virtual void SetAll(hkHalf* a_half, std::int32_t a_number);             // 1B - result unproven (void kept)
 	};
 	static_assert(sizeof(hkDataArrayImpl) == 0x10);
 

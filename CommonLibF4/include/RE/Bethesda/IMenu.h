@@ -4867,7 +4867,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ContainerMenuBase__IValidFunc };
 
 		// add
-		virtual void Unk_00();  // 00
+		virtual bool operator()(BGSInventoryItem& a_item, std::uint32_t a_stackID);  // 00
 	};
 	static_assert(sizeof(ContainerMenuBase::IValidFunc) == 0x8);
 
