@@ -99,6 +99,28 @@ namespace RE::Scaleform::Render
 			TreeCacheNode* renderer;  // 18
 			Entry*         parent;    // 20
 			PropagateNode  node;      // 28
+
+			/**
+			 * Links node into its snapshot's list of entries to propagate. The caller checks it isn't linked yet: a
+			 * second link breaks the list.
+			 */
+			void AddToPropagateImpl()
+			{
+				using func_t = decltype(&Entry::AddToPropagateImpl);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1463104, 2288262) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * The entry's data in the active snapshot, copied there with a change record (change) the first time;
+			 * a_changeBits joins the change's bits. What every TreeNode setter writes through.
+			 */
+			EntryData* GetWritableData(std::uint32_t a_changeBits)
+			{
+				using func_t = decltype(&Entry::GetWritableData);
+				static REL::Relocation<func_t> func{ REL::RelocationID(143615, 2288269) };  // VR: checked
+				return func(this, a_changeBits);
+			}
 		};
 		static_assert(sizeof(Entry) == 0x38);
 
@@ -282,6 +304,49 @@ namespace RE::Scaleform::Render
 				using func_t = decltype(&Context::RemoveCaptureNotify);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1186292, 2288256) };  // VR: tested
 				return func(this, a_notify);
+			}
+
+			/**
+			 * Stops the context: tells its capture notifies, finalizes the pending snapshot and, with a_wait, shuts its
+			 * rendering down. The context's destructor calls it; called on a live movie's context it stops that movie.
+			 */
+			void Shutdown(bool a_wait)
+			{
+				using func_t = decltype(&Context::Shutdown);
+				static REL::Relocation<func_t> func{ REL::RelocationID(81001, 2288260) };  // VR: checked
+				return func(this, a_wait);
+			}
+
+			/**
+			 * Destroys a_snapshot (one of snapshots) and its pages; nothing for null. The context's destructor's step.
+			 */
+			void DestroySnapshot(Snapshot* a_snapshot)
+			{
+				using func_t = decltype(&Context::DestroySnapshot);
+				static REL::Relocation<func_t> func{ REL::RelocationID(264493, 2288268) };  // VR: checked
+				return func(this, a_snapshot);
+			}
+
+			/**
+			 * Finishes the snapshot the renderer is done with (the SDK's handleFinalizingSnaphot): Shutdown's and
+			 * Capture's step, with captureLock held.
+			 */
+			void HandleFinalizingSnapshot()
+			{
+				using func_t = decltype(&Context::HandleFinalizingSnapshot);
+				static REL::Relocation<func_t> func{ REL::RelocationID(302562, 2288270) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Releases the context's rendering (renderer's side) with its lock already held: Shutdown's step, or the
+			 * render thread's when the context is used from several threads.
+			 */
+			void ShutdownRenderingNoLock()
+			{
+				using func_t = decltype(&Context::ShutdownRenderingNoLock);
+				static REL::Relocation<func_t> func{ REL::RelocationID(247655, 2288273) };  // VR: checked
+				return func(this);
 			}
 
 			// members

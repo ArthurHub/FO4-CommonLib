@@ -33,22 +33,41 @@ namespace RE
 		};
 		static_assert(sizeof(ChunkDesc) == 0x18);
 
+		/**
+		 * A streamed texture's description header. 1.11.x widens dataFileIndex to 2 bytes, which moves every field after
+		 * it (1.11.x 2277293 and 2275461): the members are 1.10.x's and VR's, the Get functions read the running game's.
+		 */
 		struct TextureDescHeader
 		{
 		public:
 			/**
-			 * The first chunk's description, chunkOffset bytes after the header.
+			 * The first chunk's description, GetChunkOffset() bytes after the header.
 			 */
 			[[nodiscard]] ChunkDesc* QChunkA() noexcept
 			{
-				return reinterpret_cast<ChunkDesc*>(reinterpret_cast<std::byte*>(this) + chunkOffset);
+				return reinterpret_cast<ChunkDesc*>(reinterpret_cast<std::byte*>(this) + GetChunkOffset());
 			}
 
-			// members
+			[[nodiscard]] std::uint16_t GetDataFileIndex() const noexcept
+			{
+				return REL::Module::IsAE() ? REL::RelocateMember<const std::uint16_t>(this, 0xC) : dataFileIndex;
+			}
+
+			[[nodiscard]] std::uint8_t GetChunkCount() const noexcept
+			{
+				return REL::RelocateMemberIf<const std::uint8_t>(REL::Module::IsAE(), this, 0xE, 0xD);
+			}
+
+			[[nodiscard]] std::uint16_t GetChunkOffset() const noexcept
+			{
+				return REL::RelocateMemberIf<const std::uint16_t>(REL::Module::IsAE(), this, 0x10, 0xE);
+			}
+
+			// members, 1.10.x's and VR's
 			BSResource::ID id;             // 00
-			std::uint8_t   dataFileIndex;  // 0C
-			std::uint8_t   chunkCount;     // 0D
-			std::uint16_t  chunkOffset;    // 0E
+			std::uint8_t   dataFileIndex;  // 0C - 1.11.x: a std::uint16_t
+			std::uint8_t   chunkCount;     // 0D - 1.11.x: 0E
+			std::uint16_t  chunkOffset;    // 0E - 1.11.x: 10
 		};
 		static_assert(sizeof(TextureDescHeader) == 0x10);
 
@@ -57,8 +76,14 @@ namespace RE
 			public TextureDescHeader  // 00
 		{
 		public:
-			// members
-			T             info;        // 10
+			/**
+			 * The description's info: at 18 on 1.11.x, whose header is longer (1.11.x 2277293 reads the TextureHeader there).
+			 */
+			[[nodiscard]] T&       GetInfo() noexcept { return REL::RelocateMemberIf<T>(REL::Module::IsAE(), this, 0x18, 0x10); }
+			[[nodiscard]] const T& GetInfo() const noexcept { return REL::RelocateMemberIf<const T>(REL::Module::IsAE(), this, 0x18, 0x10); }
+
+			// members, 1.10.x's and VR's
+			T             info;        // 10 - 1.11.x: 18
 			ChunkDesc     chunks[4];   // ??
 			BSFixedString streamName;  // ??
 		};

@@ -368,6 +368,17 @@ namespace RE
 		}
 
 		/**
+		 * The StartWorkshop console command's execute function: Workshop::StartNearbyWorkshop, then the console line
+		 * for each status but success. It reads none of its arguments and returns true.
+		 */
+		static bool StartWorkshop(const SCRIPT_PARAMETER* a_parameters, const char* a_compiledParams, TESObjectREFR* a_refObject, TESObjectREFR* a_container, Script* a_script, ScriptLocals* a_scriptLocals, float& a_returnValue, std::uint32_t& a_offset)
+		{
+			using func_t = decltype(&Script::StartWorkshop);
+			static REL::Relocation<func_t> func{ REL::VariantID(1189842, 2205727, 0x51A900) };  // VR: checked
+			return func(a_parameters, a_compiledParams, a_refObject, a_container, a_script, a_scriptLocals, a_returnValue, a_offset);
+		}
+
+		/**
 		 * What ObjectReference.MoveTo does, at once: moves a_ref to a_target, offset by the given game units along the
 		 * world's axes (not a_target's). Game thread only.
 		 */

@@ -463,6 +463,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(349285, 2257794) };  // VR: tested
 			return func(a_project, a_rootBehavior);
 		}
+
+		/**
+		 * The engine's lookup object the three lookups read (kAnimationFileLookupSingleton): an anonymous-namespace
+		 * AnimationFileLookupSingletonHelper whose layout isn't mapped.
+		 */
+		[[nodiscard]] static void* GetHelper()
+		{
+			static REL::Relocation<void**> singleton{ REL::RelocationID(296332, 2702780) };  // VR: checked
+			return *singleton;
+		}
 	};
 
 	/**

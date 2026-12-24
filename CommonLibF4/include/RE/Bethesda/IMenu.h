@@ -3641,6 +3641,19 @@ namespace RE
 	static_assert(sizeof(LevelUpMenu) == 0x198);
 #endif
 
+	namespace InterfaceStrings
+	{
+		/**
+		 * The interned "FavoritesMenu" (FavoritesMenu::MENU_NAME), made once on the first call.
+		 */
+		[[nodiscard]] inline const BSFixedString& QFavoritesMenu()
+		{
+			using func_t = decltype(&QFavoritesMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1139013, 2284859) };  // VR: checked
+			return func();
+		}
+	}
+
 	class __declspec(novtable) FavoritesMenu :
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		public GameMenuBase,           // 000

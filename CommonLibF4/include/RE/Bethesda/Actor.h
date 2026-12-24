@@ -992,6 +992,27 @@ namespace RE
 			return func(this, a_level);
 		}
 
+		/**
+		 * Sets HighProcessData::detectionModifier to a_modifier and its timer to 1.2 seconds. Nothing but the save reads
+		 * the value (see Actor::RequestDetectionLevel). Does nothing without high process data.
+		 */
+		void SetDetectionModifier(float a_modifier)
+		{
+			using func_t = decltype(&AIProcess::SetDetectionModifier);
+			static REL::Relocation<func_t> func{ REL::VariantID(759482, 2231893, 0xE910D0) };  // VR: checked
+			return func(this, a_modifier);
+		}
+
+		/**
+		 * Takes the engine's frame time off HighProcessData::detectionModifierTimer. Does nothing without high process data.
+		 */
+		void ModDetectionModifierTimer()
+		{
+			using func_t = decltype(&AIProcess::ModDetectionModifierTimer);
+			static REL::Relocation<func_t> func{ REL::VariantID(397314, 2231961, 0xE99A50) };  // VR: checked
+			return func(this);
+		}
+
 		// Has the actor make a noise at a place, which others hear until it expires. The level is the sound's reach, as
 		// AiFormulas::GetSoundLevelValue gives it.
 		void SetActorsDetectionEvent(Actor* a_actor, const NiPoint3& a_location, std::int32_t a_soundLevel, TESObjectREFR* a_refr)
@@ -1956,6 +1977,90 @@ namespace RE
 			using func_t = decltype(&Actor::DismemberLimbs);
 			static REL::Relocation<func_t> func{ REL::RelocationID(348276, 2230058) };  // VR: tested
 			return func(this, a_hitData, a_weapon, a_causeOfDeath, a_bloodyMess, a_dismember, a_explode);
+		}
+
+		/**
+		 * Queues the actor's critical stage (TaskQueueInterface::QueueActorApplyCriticalStage) when it has a current
+		 * process; nothing without one.
+		 */
+		void ApplyCriticalStage()
+		{
+			using func_t = decltype(&Actor::ApplyCriticalStage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1376749, 2230035) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The dismemberment's step that creates the limbs the actor lost (one caller).
+		 */
+		void CreateDismemberedLimbs()
+		{
+			using func_t = decltype(&Actor::CreateDismemberedLimbs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1033243, 2230063) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * What dying runs once: the death's effects on the actor and its process.
+		 */
+		void DoDeathStuff()
+		{
+			using func_t = decltype(&Actor::DoDeathStuff);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1035287, 2230161) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The force a killing hit of a_killer's weapon puts on the body (CombatFormulas::GetDeathForce), when the
+		 * process allows a death force. The floats and points are as the actor's death passes them, unnamed here.
+		 */
+		void DoWeaponKillForce(Actor* a_killer, float a_arg2, float a_arg3, NiPoint3& a_arg4, NiPoint3& a_arg5, bool a_arg6, HitData* a_hitData)
+		{
+			using func_t = decltype(&Actor::DoWeaponKillForce);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1481263, 2231184) };  // VR: checked
+			return func(this, a_killer, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_hitData);
+		}
+
+		/**
+		 * Changes a_type, the movement type the actor's update picks, by the state of its animation graph. Once a frame.
+		 */
+		void ModifyMovementTypeBasedOnAnimationState(Movement::TypeData& a_type)
+		{
+			using func_t = decltype(&Actor::ModifyMovementTypeBasedOnAnimationState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(986686, 2230293) };  // VR: checked
+			return func(this, a_type);
+		}
+
+		/**
+		 * The actor update's check of the equips its process has queued (three callers, the actor update's); a_arg1
+		 * as they pass it.
+		 */
+		void PollItemEquip(bool a_arg1)
+		{
+			using func_t = decltype(&Actor::PollItemEquip);
+			static REL::Relocation<func_t> func{ REL::RelocationID(612104, 2230558) };  // VR: checked
+			return func(this, a_arg1);
+		}
+
+		/**
+		 * The inventory removal's step for a worn item of a_handle (one caller). The integer arguments are as the
+		 * removal passes them, unnamed here.
+		 */
+		void RemoveActorWornItem(InventoryInterface::Handle& a_handle, std::int32_t a_arg2, std::uint32_t a_arg3, BGSEquipIndex a_equipIndex, bool a_arg5)
+		{
+			using func_t = decltype(&Actor::RemoveActorWornItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(1275286, 2230483, 0xE11E00) };  // VR: checked
+			return func(this, a_handle, a_arg2, a_arg3, a_equipIndex, a_arg5);
+		}
+
+		/**
+		 * Moves the bodies of the actor's dismembered limbs with it: the actor update's step, once a frame.
+		 */
+		void UpdateDismemberedLimbVel()
+		{
+			using func_t = decltype(&Actor::UpdateDismemberedLimbVel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(23919, 2230061) };  // VR: checked
+			return func(this);
 		}
 
 		// Takes health from the actor, with the difficulty's factor when the player is in it. True when that killed it.

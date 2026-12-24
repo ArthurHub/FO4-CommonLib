@@ -19,6 +19,18 @@ namespace RE
 		}
 
 		/**
+		 * Sets each of x, y, z, w whose size is within the engine's float epsilon to 0, as SaveBinary does before it
+		 * writes. 1.10.163 and VR only: 1.10.984 and 1.11.x inline it into SaveBinary and keep a copy of the body
+		 * without an Address Library ID, so a call there stops with the missing-ID box.
+		 */
+		void Snap()
+		{
+			using func_t = decltype(&NiQuaternion::Snap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(948403, 0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
 		 * The spherical interpolation from a_from (a_t 0) to a_to (a_t 1), along the shorter arc.
 		 */
 		[[nodiscard]] static NiQuaternion Slerp(float a_t, const NiQuaternion& a_from, const NiQuaternion& a_to)

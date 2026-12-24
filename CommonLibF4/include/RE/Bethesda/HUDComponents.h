@@ -183,6 +183,19 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::HUDAmmoCounter };
 		static constexpr auto VTABLE{ VTABLE::HUDAmmoCounter };
 
+		/**
+		 * Constructs the counter in place on 0x230 bytes: a HUDComponentBase on the member a_relativePathToMember of
+		 * a_parentObject. The engine's: HUDMenu's root with "RightMeters_mc.AmmoCount_mc" on flat; on VR the root of
+		 * WSPrimaryWandHUD with "tacticalHUD_mc.AmmoCount_mc" and of WSHMDHUDStatusSeated with
+		 * "HMDWidget_status_mc.AmmoCount_mc". Returns this.
+		 */
+		HUDAmmoCounter* Ctor(const Scaleform::GFx::Value& a_parentObject, const char* a_relativePathToMember)
+		{
+			using func_t = decltype(&HUDAmmoCounter::Ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(1240168, 2220031, 0xA0DB70) };  // VR: checked
+			return func(this, a_parentObject, a_relativePathToMember);
+		}
+
 		// members
 		std::byte unkF8[0x138];  // F8
 	};

@@ -22,6 +22,19 @@ namespace RE
 			return *singleton;
 		}
 
+		/**
+		 * The engine's constructor, in place at this (sizeof(bhkCollisionFilter) bytes; the class is abstract): the layer
+		 * table the game starts with, names 0..46 and the 29 biped part names from its tables. The game's one instance differs
+		 * after the data load, whose BGSCollisionLayer forms rewrite its layers. It also points GetSingleton() at this: a
+		 * caller points it back.
+		 */
+		bhkCollisionFilter* ctor()
+		{
+			using func_t = decltype(&bhkCollisionFilter::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(427367, 2278060) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint32_t unk018;          // 018
 		std::uint32_t unk01C;          // 01C - 10 from the constructor

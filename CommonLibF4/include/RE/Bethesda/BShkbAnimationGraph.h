@@ -223,4 +223,27 @@ namespace RE
 			return func(a_container, a_binding, a_name);
 		}
 	}
+
+	/**
+	 * Adds every state machine of a_templates to a_map by its 16-bit ID: the behavior graph loader's step. The
+	 * engine's own is in an anonymous namespace.
+	 */
+	inline void AddStateMachineTemplateToMap(BSTHashMap<std::uint16_t, hkbStateMachine*>& a_map, hkPointerMap<std::uint16_t, hkbStateMachine*>& a_templates)
+	{
+		using func_t = decltype(&AddStateMachineTemplateToMap);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1160523, 2257984) };  // VR: checked
+		return func(a_map, a_templates);
+	}
+
+	/**
+	 * Loads the idle animation named a_name into a_handle, the address of a BSResource::RHandleType of BShkbHkxDB's
+	 * entries (a type FO4-CommonLib doesn't declare). False when it got none; the callers test it.
+	 * The engine's own is in an anonymous namespace.
+	 */
+	inline bool LoadIdle(const BSFixedString& a_name, void* a_handle)
+	{
+		using func_t = decltype(&LoadIdle);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1500522, 2257464) };  // VR: checked
+		return func(a_name, a_handle);
+	}
 }

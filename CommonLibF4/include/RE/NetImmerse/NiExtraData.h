@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiObject.h"
+#include "RE/NetImmerse/NiTCollection.h"
 
 namespace RE
 {
@@ -166,11 +167,32 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiBinaryExtraData };
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiBinaryExtraData };
 
+		NiBinaryExtraData() { stl::emplace_vtable(this); }
+
+		explicit NiBinaryExtraData(const BSFixedString& a_name) :
+			NiExtraData(a_name)
+		{
+			stl::emplace_vtable(this);
+		}
+
 		[[nodiscard]] std::span<const std::byte> GetValue() const noexcept { return { static_cast<const std::byte*>(value), size }; }
 
+		/**
+		 * Takes a_value, a buffer of NiMalloc's, and frees the one held before with NiFree: the destructor frees the
+		 * buffer with NiFree and LoadBinary makes it with NiMalloc, so the object owns it.
+		 */
+		void SetValue(void* a_value, std::uint32_t a_size)
+		{
+			if (value && value != a_value) {
+				NiFree(value);
+			}
+			value = a_value;
+			size = a_size;
+		}
+
 		// members
-		void*         value;  // 18
-		std::uint32_t size;   // 20
+		void*         value{ nullptr };  // 18
+		std::uint32_t size{ 0 };         // 20
 	};
 	static_assert(sizeof(NiBinaryExtraData) == 0x28);
 

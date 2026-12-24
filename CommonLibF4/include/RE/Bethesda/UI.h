@@ -271,4 +271,16 @@ namespace RE
 			return func(a_usingGamepad);
 		}
 	}
+
+	/**
+	 * Pauses (a_pause) or unpauses the sound categories a menu mode stops, over a_fadeTime (BSISoundCategory's
+	 * fade), and queues the matching task. The engine's MenuModeHandler, in an anonymous namespace, calls it; 1.10.984
+	 * and 1.11.x have it inlined into the handler.
+	 */
+	inline void PauseUnpauseSFXCategories(bool a_pause, std::uint16_t a_fadeTime)
+	{
+		using func_t = decltype(&PauseUnpauseSFXCategories);
+		static REL::Relocation<func_t> func{ REL::RelocationID(524693, 0) };  // VR: checked
+		return func(a_pause, a_fadeTime);
+	}
 }

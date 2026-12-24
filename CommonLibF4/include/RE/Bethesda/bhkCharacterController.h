@@ -830,6 +830,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The engine's copy of the body's transform to the object, empty on every runtime: it changes nothing.
+		 */
+		void HktoNiTransform()
+		{
+			using func_t = decltype(&bhkNPCollisionObject::HktoNiTransform);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1061402, 2721660) };  // VR: checked
+			return func(this);
+		}
+
 	private:
 		bhkNPCollisionObject* ctor(std::uint32_t a_bodyIndex, bhkPhysicsSystem* a_system)
 		{

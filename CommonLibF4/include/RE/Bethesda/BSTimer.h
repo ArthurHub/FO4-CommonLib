@@ -31,6 +31,16 @@ namespace RE
 		}
 
 		/**
+		 * Moves the global time multiplier one step toward its target: by 2% of itself, at least 0.02, never past it.
+		 */
+		static void UpdateGlobalTimeMultiplier()
+		{
+			using func_t = decltype(&BSTimer::UpdateGlobalTimeMultiplier);
+			static REL::Relocation<func_t> func{ REL::RelocationID(183659, 2267971) };  // VR: checked
+			return func();
+		}
+
+		/**
 		 * A member on the running game, as GetMember(&BSTimer::firstTime). 1.11.x has a member more ahead of lastTime and
 		 * one behind it, so from lastTime on a member read directly is 1.10.x's and VR's only.
 		 */

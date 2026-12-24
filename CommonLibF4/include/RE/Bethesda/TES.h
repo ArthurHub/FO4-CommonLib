@@ -39,6 +39,11 @@ namespace RE
 	class TESRegion;
 	class bhkWorld;
 
+	namespace BSJobs
+	{
+		class JobList;
+	}
+
 	struct PositionPlayerEvent;
 
 	// The game's world manager: the cells around the player and the world they are in.
@@ -284,6 +289,17 @@ namespace RE
 			using func_t = decltype(&TES::CleanUpUnusedTextures);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1185243, 2192028) };  // VR: tested
 			return func(this, a_force);
+		}
+
+		/**
+		 * The frame's update of the attached cells' managed nodes: the interior's, else the grid's
+		 * (GridCellArray::UpdateManagedNodes), on a_jobs when given. BSJobs::JobList isn't declared.
+		 */
+		void UpdateCellAnimations(BSJobs::JobList* a_jobs)
+		{
+			using func_t = decltype(&TES::UpdateCellAnimations);
+			static REL::Relocation<func_t> func{ REL::VariantID(480366, 2192029, 0xF6860) };  // VR: checked
+			return func(this, a_jobs);
 		}
 
 		// members

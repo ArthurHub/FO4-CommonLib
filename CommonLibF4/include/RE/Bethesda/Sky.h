@@ -91,6 +91,10 @@ namespace RE
 
 		virtual ~Sky();  // 00
 
+		// The four colours (bytes r, g, b, a at 00, 04, 08, 0C) and their four weights (floats at 10 .. 1C) SetColor
+		// blends. Its size isn't proven, so it is not laid out here.
+		struct COLOR_BLEND;
+
 		[[nodiscard]] static Sky* GetSingleton()
 		{
 			using func_t = decltype(&Sky::GetSingleton);
@@ -152,6 +156,17 @@ namespace RE
 			using func_t = decltype(&Sky::ClearReferenceEffects);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1392092, 2208889) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Writes into a_color the weighted blend of a_blend's four colours (each made 0..1, blended in another colour
+		 * space and brought back), clamped to 0..1. A positive a_add is added to each channel, at most the sky's bound.
+		 */
+		void SetColor(NiColor& a_color, COLOR_BLEND* a_blend, float a_add)
+		{
+			using func_t = decltype(&Sky::SetColor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1447162, 2208855) };  // VR: checked
+			return func(this, a_color, a_blend, a_add);
 		}
 
 		/**

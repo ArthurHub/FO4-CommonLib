@@ -2,11 +2,18 @@
 
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
 	class NiNode;
 	class TESObjectCELL;
+	class TESObjectREFR;
+
+	namespace BSJobs
+	{
+		class JobList;
+	}
 
 	// A square grid of dimension * dimension items around a center, which moves with the player.
 	class __declspec(novtable) GridArray
@@ -220,6 +227,28 @@ namespace RE
 			using func_t = decltype(&GridCellArray::UpdateDistantLandBlending);
 			static REL::Relocation<func_t> func{ REL::VariantID(24329, 2194579, 0x1DD0D0) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Runs TESObjectCELL::RunReferenceMovement on each cell of the grid, the references it moves going into
+		 * a_moved. The main loop's step in an exterior; TES runs the interior's cell itself.
+		 */
+		void RunReferenceMovement(BSScrapArray<NiPointer<TESObjectREFR>>& a_moved)
+		{
+			using func_t = decltype(&GridCellArray::RunReferenceMovement);
+			static REL::Relocation<func_t> func{ REL::RelocationID(370190, 2194580) };  // VR: checked
+			return func(this, a_moved);
+		}
+
+		/**
+		 * Updates each cell's managed nodes by a_delta seconds: one job of a_jobs per cell, or at once with no job
+		 * list. TES::UpdateCellAnimations' step in an exterior. BSJobs::JobList isn't declared.
+		 */
+		void UpdateManagedNodes(float a_delta, BSJobs::JobList* a_jobs)
+		{
+			using func_t = decltype(&GridCellArray::UpdateManagedNodes);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1486594, 2194582) };  // VR: checked
+			return func(this, a_delta, a_jobs);
 		}
 
 		// members

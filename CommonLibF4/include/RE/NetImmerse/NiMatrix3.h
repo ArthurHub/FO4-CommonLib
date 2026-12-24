@@ -97,6 +97,62 @@ namespace RE
 			return func(this, a_angle, a_x, a_y, a_z);
 		}
 
+		/**
+		 * ToEulerAnglesXYZ with the C library's asin and atan2 in place of the engine's fast ones: a_angles gets
+		 * (x, y, z) in radians. True at the gimbal lock too (|y| = pi/2): the engine's test excludes only |y| > pi/2,
+		 * which its clamped asin never gives, so its false branch (z 0) isn't reached. SlowToEulerAngleZXY's includes the ends.
+		 */
+		bool SlowToEulerAngleXYZ(NiPoint3& a_angles) const
+		{
+			using func_t = decltype(&NiMatrix3::SlowToEulerAngleXYZ);
+			static REL::Relocation<func_t> func{ REL::VariantID(1202538, 2269811, 0x1C0FFD0) };  // VR: checked
+			return func(this, a_angles);
+		}
+
+		/**
+		 * ToEulerAnglesZXY with the C library's asin and atan2: a_angles gets (x, y, z) in radians, x from row 1's z.
+		 * False at the gimbal lock (|x| = pi/2), where y is 0.
+		 */
+		bool SlowToEulerAngleZXY(NiPoint3& a_angles) const
+		{
+			using func_t = decltype(&NiMatrix3::SlowToEulerAngleZXY);
+			static REL::Relocation<func_t> func{ REL::VariantID(1454738, 2269812, 0x1C100C0) };  // VR: checked
+			return func(this, a_angles);
+		}
+
+		/**
+		 * TransformVertices for a_count vertices and their normals at once: a_outVertices[i] = a_rotate.Transpose() *
+		 * a_inVertices[i] + a_translate, a_outNormals[i] = a_rotate.Transpose() * a_inNormals[i].
+		 */
+		static void TransformVerticesAndNormals(const NiMatrix3& a_rotate, const NiPoint3& a_translate, std::uint32_t a_count, const NiPoint3* a_inVertices, NiPoint3* a_outVertices, const NiPoint3* a_inNormals, NiPoint3* a_outNormals)
+		{
+			using func_t = decltype(&NiMatrix3::TransformVerticesAndNormals);
+			static REL::Relocation<func_t> func{ REL::VariantID(1072478, 2269821, 0x1C118D0) };  // VR: checked
+			return func(a_rotate, a_translate, a_count, a_inVertices, a_outVertices, a_inNormals, a_outNormals);
+		}
+
+		/**
+		 * Tridiagonalizes this symmetric matrix in place by one Householder reflection: this becomes Q (Q^T A Q is
+		 * tridiagonal), a_diagonal[3] and a_subdiagonal[2] get T's. True when it reflected, false when A[0][2] was ~0 (Q = I).
+		 */
+		bool Tridiagonal(float* a_diagonal, float* a_subdiagonal)
+		{
+			using func_t = decltype(&NiMatrix3::Tridiagonal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(789966, 2269828) };  // VR: checked
+			return func(this, a_diagonal, a_subdiagonal);
+		}
+
+		/**
+		 * Tridiagonal on a copy of this symmetric matrix: a_diagonal[3] gets T's diagonal and a_axes[3] Q's columns,
+		 * the last one negated after a reflection so the axes are a rotation. It does no further iteration.
+		 */
+		void EigenSolveSymmetric(float* a_diagonal, NiPoint3* a_axes) const
+		{
+			using func_t = decltype(&NiMatrix3::EigenSolveSymmetric);
+			static REL::Relocation<func_t> func{ REL::RelocationID(793017, 2269823) };  // VR: checked
+			return func(this, a_diagonal, a_axes);
+		}
+
 		// members
 		NiPoint4 entry[3];  // 00
 	};

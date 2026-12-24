@@ -153,6 +153,67 @@ namespace RE
 			return func(this, a_mem);
 		}
 
+		/**
+		 * Asks Clean to keep the committed pages: counts the requests (keepPagesRequest), one ClearKeepPages each.
+		 */
+		void SetKeepPages()
+		{
+			using func_t = decltype(&ScrapHeap::SetKeepPages);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1255203, 2267988) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Takes back one SetKeepPages request, then runs Clean.
+		 */
+		void ClearKeepPages()
+		{
+			using func_t = decltype(&ScrapHeap::ClearKeepPages);
+			static REL::Relocation<func_t> func{ REL::RelocationID(111657, 2267989) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Does nothing on every runtime (an empty function of the engine's).
+		 */
+		void SetMaxMemory(std::uint32_t a_maxMemory)
+		{
+			using func_t = decltype(&ScrapHeap::SetMaxMemory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1507719, 2720931) };  // VR: checked
+			return func(this, a_maxMemory);
+		}
+
+		/**
+		 * The block after a_block in the heap's space (its header plus its size on), or null for the last block.
+		 */
+		[[nodiscard]] Block* GetSuccessor(Block* a_block)
+		{
+			using func_t = decltype(&ScrapHeap::GetSuccessor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1241600, 2267992) };  // VR: checked
+			return func(this, a_block);
+		}
+
+		/**
+		 * Puts a free block on its small-block list (sizes up to 0x30) or into the free tree, and counts it in
+		 * totalFreeBlocks (and freeSmallBlocks). The block's header must already say it is free.
+		 */
+		void InsertFreeBlock(FreeBlock* a_block)
+		{
+			using func_t = decltype(&ScrapHeap::InsertFreeBlock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(975239, 2267993) };  // VR: checked
+			return func(this, a_block);
+		}
+
+		/**
+		 * Takes a free block off its small-block list or out of the free tree, and uncounts it.
+		 */
+		void RemoveFreeBlock(FreeBlock* a_block)
+		{
+			using func_t = decltype(&ScrapHeap::RemoveFreeBlock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(84225, 2267994) };  // VR: checked
+			return func(this, a_block);
+		}
+
 		// members
 		FreeBlock*    smallBlocks[6]{ nullptr };  // 08
 		FreeTreeNode* freeList{ nullptr };        // 38
@@ -272,6 +333,72 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Cleans the compacting store, when there is one; it moves blocks only on a thread that allows it (a thread-local
+		 * flag), as the memory problem passes do.
+		 */
+		void CleanCompactingStore(bool a_arg)
+		{
+			using func_t = decltype(&MemoryManager::CleanCompactingStore);
+			static REL::Relocation<func_t> func{ REL::RelocationID(364987, 2267847) };  // VR: checked
+			return func(this, a_arg);
+		}
+
+		/**
+		 * The out-of-memory handler an allocation runs when a_heap couldn't give a_size bytes: runs memory problem pass
+		 * a_pass (ProcessMemoryProblemImpl) and returns the next pass to run. It frees the game's caches.
+		 */
+		std::int32_t ProcessMemoryProblem(IMemoryHeap* a_heap, std::int32_t a_pass, bool* a_arg3, std::size_t a_size)
+		{
+			using func_t = decltype(&MemoryManager::ProcessMemoryProblem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(96031, 2267864) };  // VR: checked
+			return func(this, a_heap, a_pass, a_arg3, a_size);
+		}
+
+		/**
+		 * Runs memory problem pass a_pass (0 to 7: purges, pool and compacting store cleanups) for a_heap; returns the
+		 * next pass.
+		 */
+		std::int32_t ProcessMemoryProblemImpl(IMemoryHeap* a_heap, std::int32_t a_pass, bool* a_arg3)
+		{
+			using func_t = decltype(&MemoryManager::ProcessMemoryProblemImpl);
+			static REL::Relocation<func_t> func{ REL::RelocationID(706180, 2228358) };  // VR: checked
+			return func(this, a_heap, a_pass, a_arg3);
+		}
+
+		/**
+		 * The manager's start-up step that makes its heaps (MemoryHeap allocations of 0x2B0 bytes). It runs once, from
+		 * the manager's construction: a second call makes a second set.
+		 */
+		void SpecifyMemoryLayout()
+		{
+			using func_t = decltype(&MemoryManager::SpecifyMemoryLayout);
+			static REL::Relocation<func_t> func{ REL::RelocationID(433356, 2228360) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The manager's start-up step that makes its small-block pools (1 GB of address space, 4 MB pages). It runs
+		 * once, from the manager's construction.
+		 */
+		void SpecifyPools()
+		{
+			using func_t = decltype(&MemoryManager::SpecifyPools);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1410259, 2228357) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The manager's lazy construction: the first thread to move a_state from 0 to 1 constructs the manager in
+		 * a_storage, sets a_state to 2; the others wait for 2. Returns at once on a thread that has run it.
+		 */
+		static void UpdateInitState(MemoryManager* a_storage, std::uint32_t* a_state)
+		{
+			using func_t = decltype(&MemoryManager::UpdateInitState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(597736, 2267875) };  // VR: checked
+			return func(a_storage, a_state);
+		}
+
 		// members
 		bool                    initialized{ false };                    // 000
 		std::uint16_t           numHeaps{ 0 };                           // 002
@@ -361,6 +488,75 @@ namespace RE
 		auto& mem = MemoryManager::GetSingleton();
 		return mem.Deallocate(a_ptr, true);
 	}
+
+	/**
+	 * The engine's page heap: blocks in address space it reserves and commits itself, its free blocks in 32 lists
+	 * (from 0A8) and 32 trees (from 1A8). The slots it adds are the page steps MemoryHeap implements.
+	 */
+	class __declspec(novtable) AbstractHeap :
+		public IMemoryHeap  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AbstractHeap };
+		static constexpr auto VTABLE{ VTABLE::AbstractHeap };
+
+		// add
+		virtual void*       DoHeapAllocation(std::size_t a_reserveSize, std::size_t a_commitSize) = 0;  // 0F
+		virtual void        Unk_10(void* a_base) = 0;                                                   // 10
+		virtual std::size_t CreateMorePages(void* a_base, std::size_t a_offset, std::size_t a_size);    // 11
+		virtual std::size_t CleanExtraPages(void* a_top, std::size_t a_offset, std::size_t a_size);     // 12
+		virtual void        DecommitPages(void* a_block);                                               // 13
+		virtual void        Unk_14();                                                                   // 14
+
+		// members
+		std::uint8_t unk008[0x2A0];  // 008
+	};
+	static_assert(sizeof(AbstractHeap) == 0x2A8);
+
+	/**
+	 * The engine's MemoryHeap: an AbstractHeap whose pages are VirtualAlloc's. MemoryManager::SpecifyMemoryLayout makes
+	 * its heaps of this class.
+	 */
+	class __declspec(novtable) MemoryHeap :
+		public AbstractHeap  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MemoryHeap };
+		static constexpr auto VTABLE{ VTABLE::MemoryHeap };
+
+		// override (AbstractHeap)
+		/**
+		 * Reserves a_reserveSize bytes of address space and commits the first a_commitSize; null when either fails.
+		 */
+		void* DoHeapAllocation(std::size_t a_reserveSize, std::size_t a_commitSize) override;  // 0F
+
+		/**
+		 * Releases the whole space DoHeapAllocation reserved at a_base.
+		 */
+		void Unk_10(void* a_base) override;  // 10
+
+		/**
+		 * Commits a_size bytes (rounded up to the page size) at a_base + a_offset; the bytes committed, or 0.
+		 */
+		std::size_t CreateMorePages(void* a_base, std::size_t a_offset, std::size_t a_size) override;  // 11
+
+		/**
+		 * Decommits a_size bytes (rounded down to the page size) ending at a_top + a_offset, when that is a page or more;
+		 * the bytes decommitted, or 0.
+		 */
+		std::size_t CleanExtraPages(void* a_top, std::size_t a_offset, std::size_t a_size) override;  // 12
+
+		/**
+		 * Decommits the whole pages inside a free block (a_block, a HeapBlock: its size word at 00, 0x20 bytes of
+		 * header) and marks the block decommitted (bit 61 of its size word).
+		 */
+		void DecommitPages(void* a_block) override;  // 13
+
+		// members
+		bool         unk2A8;     // 2A8
+		std::uint8_t pad2A9[7];  // 2A9
+	};
+	static_assert(sizeof(MemoryHeap) == 0x2B0);
 
 	/**
 	 * A IMemoryHeap of the engine's. Its fields are not mapped.

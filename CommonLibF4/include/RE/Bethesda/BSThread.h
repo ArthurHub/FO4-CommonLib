@@ -22,6 +22,68 @@ namespace RE
 			return func(this, a_priority);
 		}
 
+		/**
+		 * Starts the thread (CreateThread with a_stackSize bytes of stack, suspended, then resumed), unless it has a
+		 * handle already; true when it started one. a_name is unused on every runtime.
+		 */
+		bool Initialize(std::int32_t a_stackSize, const char* a_name)
+		{
+			using func_t = decltype(&BSThread::Initialize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(582748, 2268003) };  // VR: checked
+			return func(this, a_stackSize, a_name);
+		}
+
+		/**
+		 * The thread's entry: ThreadProc between the thread event source's start and end events; its result.
+		 */
+		std::uint32_t CallThreadProc()
+		{
+			using func_t = decltype(&BSThread::CallThreadProc);
+			static REL::Relocation<func_t> func{ REL::VariantID(1079791, 2268179, 0x1B9F910) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Closes the thread's handle and clears threadIsActive, under the critical section; the thread itself runs on.
+		 */
+		void Close()
+		{
+			using func_t = decltype(&BSThread::Close);
+			static REL::Relocation<func_t> func{ REL::RelocationID(834860, 2268004) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Ends the calling thread with a_exitCode (ExitThread): only for the thread's own ThreadProc.
+		 */
+		[[noreturn]] void Exit(std::uint64_t a_exitCode)
+		{
+			using func_t = decltype(&BSThread::Exit);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1446316, 2268005) };  // VR: checked
+			func(this, a_exitCode);
+			std::abort();
+		}
+
+		/**
+		 * Does nothing on every runtime (an empty function of the engine's).
+		 */
+		void SetName(const char* a_name)
+		{
+			using func_t = decltype(&BSThread::SetName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(475488, 2720934) };  // VR: checked
+			return func(this, a_name);
+		}
+
+		/**
+		 * Does nothing on every runtime (an empty function of the engine's).
+		 */
+		void SetThreadProcessor(std::uint32_t a_processor)
+		{
+			using func_t = decltype(&BSThread::SetThreadProcessor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(741847, 2720933) };  // VR: checked
+			return func(this, a_processor);
+		}
+
 		// members
 		REX::W32::CRITICAL_SECTION criticalSection;  // 08
 		void*                      threadHandle;     // 30

@@ -326,6 +326,15 @@ namespace RE
 
 		~BSTempEffectGeometryDecal() override;
 
+		// add
+		/**
+		 * The decal's compute-shader skinning step (the render thread's); whether it ran.
+		 */
+		bool SkinningCS()  // 3A
+		{
+			return REL::RelocateVirtual<decltype(&BSTempEffectGeometryDecal::SkinningCS)>(0x3A, 0x3C, this);
+		}
+
 		// members
 		SkinnedDecalCSData*   CSData;         // 30
 		TextureDBHandle       baseTexture;    // 38

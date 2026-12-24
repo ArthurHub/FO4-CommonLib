@@ -97,6 +97,28 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Takes the lock for a read that may become a write (BSAutoReadAndWriteLock's): the count from 0 to 1 without a
+		 * writer thread; on the writing thread a re-entry. StartWriteLock makes it the write lock.
+		 */
+		void LockForReadAndWrite()
+		{
+			using func_t = decltype(&BSReadWriteLock::LockForReadAndWrite);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1120313, 2267899) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Turns a LockForReadAndWrite into the write lock (the count from 1 to 0x80000001, the writer this thread);
+		 * nothing on the thread that already writes.
+		 */
+		void StartWriteLock()
+		{
+			using func_t = decltype(&BSReadWriteLock::StartWriteLock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1026995, 2267900) };  // VR: checked
+			return func(this);
+		}
+
 		void unlock_read()
 		{
 			stl::atomic_ref lock{ _lock };

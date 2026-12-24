@@ -250,6 +250,18 @@ namespace RE
 			GetSmartPointer(a_handle, result);
 			return result;
 		}
+
+		/**
+		 * Frees the manager's entry of a_handle when it is still current: the object loses its handle (every holder's
+		 * copy stops resolving), its reference from the entry is released, the entry goes on the free list. a_handle
+		 * keeps its value. The engine calls it when the object goes.
+		 */
+		static void Destroy(BSPointerHandle<T>& a_handle)
+		{
+			using func_t = decltype(&BSPointerHandleManagerInterface<T, Manager>::Destroy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(290360, 2192436) };  // VR: checked
+			return func(a_handle);
+		}
 	};
 
 	extern template class BSPointerHandleManagerInterface<Actor>;

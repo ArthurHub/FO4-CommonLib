@@ -109,6 +109,27 @@ namespace RE
 		}
 
 		/**
+		 * Gives a_object flags bit 49 when it is a fade node with flags bit 14; else nothing. Null is allowed.
+		 */
+		static void AddMovingSoundCallback(NiAVObject* a_object)
+		{
+			using func_t = decltype(&BSFadeNode::AddMovingSoundCallback);
+			static REL::Relocation<func_t> func{ REL::VariantID(1575565, 2316474, 0x27A9280) };  // VR: checked
+			return func(a_object);
+		}
+
+		/**
+		 * Recomputes the fade distance globals from the fMeshLOD* settings times fMeshLODFadeScalar, as the scalar's
+		 * setting handler does after a change.
+		 */
+		static void SetupSettings()
+		{
+			using func_t = decltype(&BSFadeNode::SetupSettings);
+			static REL::Relocation<func_t> func{ REL::RelocationID(483812, 2316477, 0) };  // VR: broken (VR has none: VR fills its fade settings from the INI at 0x288D5A0)
+			return func();
+		}
+
+		/**
 		 * Rebuilds geomArray from the geometry under the node (ClearGeomArray first), clears the scenegraph change
 		 * bit (29) and merges the world bounds.
 		 */

@@ -68,6 +68,38 @@ namespace RE
 			return func(this, a_index);
 		}
 
+		/**
+		 * The engine's size check of the container, empty on every runtime: it changes nothing.
+		 */
+		void CheckLargeSize()
+		{
+			using func_t = decltype(&NiExtraDataContainer::CheckLargeSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1401312, 2721114) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * A new container (the game's heap) holding a clone (CreateClone under a_cloning) of each entry that is
+		 * cloneable, under the read lock; null when none is. NiObjectNET's clone takes it as the clone's extra data.
+		 */
+		[[nodiscard]] NiExtraDataContainer* Clone(NiCloningProcess& a_cloning) const
+		{
+			using func_t = decltype(&NiExtraDataContainer::Clone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(965670, 2269894) };  // VR: checked
+			return func(this, a_cloning);
+		}
+
+		/**
+		 * Under both write locks, appends this container's entries to a_source, then releases every entry of
+		 * a_source and empties it: this one keeps its own, a_source ends empty (NiObjectNET::MoveExtraDataFrom's merge).
+		 */
+		void MoveExtras(NiExtraDataContainer& a_source)
+		{
+			using func_t = decltype(&NiExtraDataContainer::MoveExtras);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1003786, 2269899) };  // VR: checked
+			return func(this, a_source);
+		}
+
 		// members
 		mutable BSReadWriteLock lock;  // 18
 	};

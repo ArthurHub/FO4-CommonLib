@@ -116,6 +116,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether two trees have the same shape: the same object, or the same Ni class and, for nodes, as many children
+		 * with each pair (null or not alike) the same in turn. Names and transforms aren't compared.
+		 */
+		[[nodiscard]] static bool SameTopology(NiAVObject* a_lhs, NiAVObject* a_rhs)
+		{
+			using func_t = decltype(&NiNode::SameTopology);
+			static REL::Relocation<func_t> func{ REL::RelocationID(944470, 2269970) };  // VR: checked
+			return func(a_lhs, a_rhs);
+		}
+
 	private:
 		NiNode* ctor(std::uint32_t a_numChildren)
 		{

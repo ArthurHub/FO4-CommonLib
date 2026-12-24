@@ -676,6 +676,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Rebuilds a_ref's 3D for its new model: TESObjectREFR::ReplaceModel's step for an actor with a biped, on the
+		 * reference's base.
+		 */
+		void ReplaceRefModel(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESNPC::ReplaceRefModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(203719, 2207456) };  // VR: checked
+			return func(this, a_ref);
+		}
+
 		// members
 		BGSAttachParentArray attachParents;    // 220
 		NPC_DATA             data;             // 238

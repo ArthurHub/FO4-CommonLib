@@ -318,6 +318,16 @@ namespace RE::Scaleform::GFx
 		public Scaleform::System  // 0
 	{
 	public:
+		/**
+		 * Scaleform's teardown at exit (a jump to Scaleform::System::Destroy): it destroys the global heap, so it is
+		 * never called while the game runs.
+		 */
+		static void Destroy()
+		{
+			using func_t = decltype(&System::Destroy);
+			static REL::Relocation<func_t> func{ REL::VariantID(20550, 2722366, 0x20C9BF0) };  // VR: checked
+			return func();
+		}
 	};
 	static_assert(std::is_empty_v<System>);
 

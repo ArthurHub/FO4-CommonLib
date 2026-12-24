@@ -856,6 +856,18 @@ namespace RE
 			return func(a_ref, a_form, a_equipIndex);
 		}
 
+		/**
+		 * Loads a_model for a_ref's a_bipedObject slot of a_biped and attaches it under a_parent: the add-on's root,
+		 * or null when a_model or a_ref is null or nothing loaded. AttachBipedWeapon's step; the callers keep the
+		 * result in a NiPointer.
+		 */
+		static NiAVObject* LoadAndAttachAddOn(TESModel* a_model, BIPED_OBJECT a_bipedObject, TESObjectREFR* a_ref, BSTSmartPointer<BipedAnim>& a_biped, NiAVObject* a_parent)
+		{
+			using func_t = decltype(&BipedAnim::LoadAndAttachAddOn);
+			static REL::Relocation<func_t> func{ REL::RelocationID(243985, 2194371) };  // VR: checked
+			return func(a_model, a_bipedObject, a_ref, a_biped, a_parent);
+		}
+
 		// The reference whose biped this is.
 		[[nodiscard]] ObjectRefHandle GetRequester() const { return actorRef; }
 
@@ -2695,6 +2707,16 @@ namespace RE
 		{
 			using func_t = decltype(&TESObjectREFR::ReplaceModel);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1419301, 2201073) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * False on every runtime: the game's editor-marker test is compiled out, and the engine's one caller still asks.
+		 */
+		[[nodiscard]] bool IsEditorMarker() const
+		{
+			using func_t = decltype(&TESObjectREFR::IsEditorMarker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1199609, 2201096) };  // VR: checked
 			return func(this);
 		}
 

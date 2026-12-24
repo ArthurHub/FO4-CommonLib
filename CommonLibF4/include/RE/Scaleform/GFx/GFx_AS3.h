@@ -56,6 +56,17 @@ namespace RE::Scaleform
 			return func(this);
 		}
 
+		/**
+		 * A new DataDesc from a_heap with room for a_size bytes, its size word a_size | a_lengthIsSize, one reference,
+		 * a_copySize bytes of a_data copied in and a terminating zero; a_size 0 gives the shared empty one.
+		 */
+		[[nodiscard]] DataDesc* AllocDataCopy1(MemoryHeap* a_heap, std::size_t a_size, std::size_t a_lengthIsSize, const char* a_data, std::size_t a_copySize)
+		{
+			using func_t = decltype(&String::AllocDataCopy1);
+			static REL::Relocation<func_t> func{ REL::RelocationID(842266, 2287776) };  // VR: checked
+			return func(this, a_heap, a_size, a_lengthIsSize, a_data, a_copySize);
+		}
+
 		// members
 		union
 		{

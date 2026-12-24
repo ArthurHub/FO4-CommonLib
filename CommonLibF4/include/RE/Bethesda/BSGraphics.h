@@ -34,6 +34,15 @@ namespace RE
 	class BSDynamicTriShape;
 	class BSResourceNiBinaryStream;
 	class NiCamera;
+
+	namespace BSTextureStreamer
+	{
+		struct ChunkDesc;
+		struct ChunkReadDesc;
+		template <class T>
+		struct NativeDesc;
+		class Stream;
+	}
 	class NiFrustum;
 
 	struct DXGI_RATIONAL
@@ -102,6 +111,16 @@ namespace RE
 		{
 			using func_t = void (*)();
 			static REL::Relocation<func_t> func{ REL::RelocationID(690745, 2277494) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * The renderer's debug check of the calling thread: an empty function on every runtime.
+		 */
+		inline void CheckCurrentThread()
+		{
+			using func_t = void (*)();
+			static REL::Relocation<func_t> func{ REL::RelocationID(787313, 2721510) };  // VR: checked
 			return func();
 		}
 
@@ -441,6 +460,10 @@ namespace RE
 		struct TriShape;
 		struct DynamicTriShape;
 		struct DynamicLineShape;
+		struct LineShape;
+		struct RendererInitOSData;
+		struct ApplicationWindowProperties;
+		struct RendererInitReturn;
 		class DynamicTriShapeDrawData;
 		struct TriShapeDataAccess;
 
@@ -448,6 +471,17 @@ namespace RE
 		{
 		public:
 			using ResetRenderTargets_t = void (*)();
+
+			/**
+			 * The renderer's one-time start-up from the engine's start (window, device, swap chain, state objects). It has
+			 * run before a plugin's first frame; a second call would build them again.
+			 */
+			void Init(RendererInitOSData& a_osData, ApplicationWindowProperties& a_windowProperties, RendererInitReturn& a_return)
+			{
+				using func_t = decltype(&Renderer::Init);
+				static REL::Relocation<func_t> func{ REL::VariantID(564405, 2276814, 0x1D8C140) };  // VR: checked
+				return func(this, a_osData, a_windowProperties, a_return);
+			}
 
 			void IncRef(Buffer* a_vertexBuffer)
 			{
@@ -524,6 +558,18 @@ namespace RE
 				using func_t = decltype(&Renderer::CreateDynamicTriShape);
 				static REL::Relocation<func_t> func{ REL::RelocationID(946526, 2276852) };  // VR: tested
 				return func(this, a_vertexData, a_vertexDataSize, a_vertexDesc, a_arg4, a_indices, a_arg6);
+			}
+
+			/**
+			 * Renderer data of a line shape, laid out as TriShape from a pool of its own: a new vertex buffer of
+			 * a_vertexDataSize bytes from a_vertexData, an index buffer of a_numIndices indices, a count of 1.
+			 * a_numVertices isn't read.
+			 */
+			[[nodiscard]] LineShape* CreateLineShape(void* a_vertexData, std::uint32_t a_vertexDataSize, std::uint64_t a_vertexDesc, std::uint32_t a_numVertices, std::uint16_t* a_indices, std::uint32_t a_numIndices)
+			{
+				using func_t = decltype(&Renderer::CreateLineShape);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1368286, 2276860) };  // VR: checked
+				return func(this, a_vertexData, a_vertexDataSize, a_vertexDesc, a_numVertices, a_indices, a_numIndices);
 			}
 
 			/**
@@ -925,6 +971,111 @@ namespace RE
 				using func_t = decltype(&BSGraphics::Renderer::SetTextureLoadLevel);
 				static REL::Relocation<func_t> func{ REL::RelocationID(79052, 2277268) };  // VR: tested
 				return func(this, a_level);
+			}
+
+			/**
+			 * The texture streamer's texture from a_desc's header, with its stream data when the texture streams (Texture
+			 * flags3 bit 0). a_unused isn't read on VR.
+			 */
+			[[nodiscard]] Texture* CreateStreamingTexture(BSTextureStreamer::NativeDesc<TextureHeader>& a_desc, bool a_unused, bool a_arg3, BSTextureStreamer::ChunkReadDesc& a_readDesc, bool a_arg5)
+			{
+				using func_t = decltype(&Renderer::CreateStreamingTexture);
+				static REL::Relocation<func_t> func{ REL::RelocationID(917602, 2276914) };  // VR: checked
+				return func(this, a_desc, a_unused, a_arg3, a_readDesc, a_arg5);
+			}
+
+			/**
+			 * Fills a_readDesc for a slice of the array texture a_texture from a_desc's chunks; true. a_slice isn't read
+			 * on VR.
+			 */
+			bool CreateStreamingTextureArraySlice(Texture* a_texture, BSTextureStreamer::NativeDesc<TextureHeader>& a_desc, BSTextureStreamer::ChunkReadDesc& a_readDesc, std::uint32_t a_slice)
+			{
+				using func_t = decltype(&Renderer::CreateStreamingTextureArraySlice);
+				static REL::Relocation<func_t> func{ REL::RelocationID(165734, 2276937) };  // VR: checked
+				return func(this, a_texture, a_desc, a_readDesc, a_slice);
+			}
+
+			/**
+			 * A texture's stream data from the global heap: a count of 1, a_dataFileIndex, a_numChunks, then the
+			 * a_numChunks chunk descriptions and sizes (a_chunkSizes). Its layout isn't declared: the index and count are bytes
+			 * at 4 and 5 and the chunks start at 8, except on 1.11.x (a 2-byte index at 4, the count at 6, the chunks from 0xC).
+			 */
+			[[nodiscard]] void* CreateTextureStreamData(BSTextureStreamer::ChunkDesc* a_chunks, std::uint32_t* a_chunkSizes, std::uint32_t a_numChunks, std::uint32_t a_dataFileIndex)
+			{
+				using func_t = decltype(&Renderer::CreateTextureStreamData);
+				static REL::Relocation<func_t> func{ REL::RelocationID(279232, 2277265) };  // VR: checked
+				return func(this, a_chunks, a_chunkSizes, a_numChunks, a_dataFileIndex);
+			}
+
+			/**
+			 * A console step of the texture streamer: empty on every runtime.
+			 */
+			void FinishStreamingTexture(Texture* a_texture)
+			{
+				using func_t = decltype(&Renderer::FinishStreamingTexture);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1435741, 2721504) };  // VR: checked
+				return func(this, a_texture);
+			}
+
+			/**
+			 * A console step of the texture streamer: empty on every runtime.
+			 */
+			void FinishStreamingTextureUpgrade(Texture* a_texture)
+			{
+				using func_t = decltype(&Renderer::FinishStreamingTextureUpgrade);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1178229, 2721541) };  // VR: checked
+				return func(this, a_texture);
+			}
+
+			/**
+			 * The lowest mip a texture may degrade to: 3 for every texture on every runtime.
+			 */
+			[[nodiscard]] std::uint32_t GetTextureMaxDegradeLevel(Texture* a_texture)
+			{
+				using func_t = decltype(&Renderer::GetTextureMaxDegradeLevel);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1170498, 2277263) };  // VR: checked
+				return func(this, a_texture);
+			}
+
+			/**
+			 * Loads a_texture's next mips from a_stream when it streams, isn't upgrading and wants a higher mip
+			 * (targetMipLevel above byte 0x3E), within the streamer's memory budget.
+			 */
+			void LoadUpgradeTextureDataFromStream(Texture* a_texture, BSResourceNiBinaryStream* a_stream)
+			{
+				using func_t = decltype(&Renderer::LoadUpgradeTextureDataFromStream);
+				static REL::Relocation<func_t> func{ REL::RelocationID(23557, 2277271) };  // VR: checked
+				return func(this, a_texture, a_stream);
+			}
+
+			/**
+			 * Reads a slice of the array texture a_texture from a_stream; whether it did.
+			 */
+			bool ReadStreamingTextureDataToArraySlice(Texture* a_texture, BSTextureStreamer::Stream& a_stream, std::uint32_t a_slice)
+			{
+				using func_t = decltype(&Renderer::ReadStreamingTextureDataToArraySlice);
+				static REL::Relocation<func_t> func{ REL::VariantID(9669, 2277272, 0x1DBFCE0) };  // VR: checked
+				return func(this, a_texture, a_stream, a_slice);
+			}
+
+			/**
+			 * A console step of the texture streamer: empty on every runtime.
+			 */
+			void RemoveTextureArraySlice(Texture* a_texture, std::uint32_t a_slice)
+			{
+				using func_t = decltype(&Renderer::RemoveTextureArraySlice);
+				static REL::Relocation<func_t> func{ REL::RelocationID(670349, 2721507) };  // VR: checked
+				return func(this, a_texture, a_slice);
+			}
+
+			/**
+			 * Sets a_texture's byte 0x3E (flags2) to a_mipLevel and a_result to a_texture; true. a_arg3 isn't read.
+			 */
+			bool TextureUpgrade(Texture* a_texture, std::uint32_t a_mipLevel, bool a_arg3, Texture*& a_result)
+			{
+				using func_t = decltype(&Renderer::TextureUpgrade);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1285207, 2277275, 1285207, 4492438) };  // VR: checked
+				return func(this, a_texture, a_mipLevel, a_arg3, a_result);
 			}
 
 			/**
@@ -1799,6 +1950,46 @@ namespace RE
 				using func_t = decltype(&BSGraphics::RenderTargetManager::ReleaseCubemap);
 				static REL::Relocation<func_t> func{ REL::VariantID(469959, 2277224, 0x1DBB020) };  // VR: tested
 				return func(this, a_target);
+			}
+
+			/**
+			 * A console step for a depth stencil target: empty on every runtime.
+			 */
+			void DecompressDepthStencilTarget(std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::DecompressDepthStencilTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(338650, 2721522, 0x1DBAC80) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			/**
+			 * A console step for a depth stencil target: empty on every runtime.
+			 */
+			void ResummarizeHTileDepthStencilTarget(std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::ResummarizeHTileDepthStencilTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(777723, 2721523, 0x1DBAC90) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			/**
+			 * A console step for a depth stencil target: empty on every runtime.
+			 */
+			void SyncDepthTarget(std::int32_t a_target)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SyncDepthTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(17249, 2721525, 0x1DBB130) };  // VR: checked
+				return func(this, a_target);
+			}
+
+			/**
+			 * A console step for a render target: empty on every runtime.
+			 */
+			void SyncRenderTarget(std::int32_t a_target, std::uint32_t a_arg2)
+			{
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SyncRenderTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(1161223, 2721524, 0x1DBB120) };  // VR: checked
+				return func(this, a_target, a_arg2);
 			}
 
 			/**

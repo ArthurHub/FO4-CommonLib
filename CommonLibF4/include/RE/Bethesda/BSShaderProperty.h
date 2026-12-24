@@ -194,6 +194,28 @@ namespace RE
 				return func(this, a_pass);
 			}
 
+			/**
+			 * Puts a_pass at the head of the list: the old head goes after it (a_pass's own next with it). For the code
+			 * that builds the render passes.
+			 */
+			void AddHead(BSRenderPass* a_pass)
+			{
+				using func_t = decltype(&RenderPassArray::AddHead);
+				static REL::Relocation<func_t> func{ REL::VariantID(829660, 2316272, 0x278E4C0) };  // VR: checked
+				return func(this, a_pass);
+			}
+
+			/**
+			 * Takes the head pass off the list, puts it at the head of a_other and returns it; a_other's old head goes
+			 * after it. The list must not be empty.
+			 */
+			BSRenderPass* MoveHeadToOtherArray(RenderPassArray* a_other)
+			{
+				using func_t = decltype(&RenderPassArray::MoveHeadToOtherArray);
+				static REL::Relocation<func_t> func{ REL::VariantID(456352, 2316275, 0x278E6B0) };  // VR: checked
+				return func(this, a_other);
+			}
+
 			// members
 			BSRenderPass* passList{ nullptr };  // 0
 		};
@@ -394,14 +416,36 @@ namespace RE
 		}
 
 		/**
+		 * As ToggleMotionBlurRecurse: walks a_object and the nodes under it and changes nothing (a geometry ends the
+		 * walk; the flag a_set is for is compiled out on every runtime).
+		 */
+		static void SetMotionBlurRecurse(NiAVObject* a_object, bool a_set)
+		{
+			using func_t = decltype(&BSShaderProperty::SetMotionBlurRecurse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1037472, 2316288) };  // VR: checked
+			return func(a_object, a_set);
+		}
+
+		/**
 		 * A fade by distance: false and a_fade 0 when a_distance is beyond a_end; else true, with a_fade 1 up to a_start
 		 * and (a_distance - a_end) / (a_start - a_end), kept in [0, 1], between them.
 		 */
 		static bool ProcessFadingLODFeature(float a_distance, float a_start, float a_end, float& a_fade)
 		{
-			using func_t = decltype(&BSShaderProperty::ProcessFadingLODFeature);
+			using func_t = bool (*)(float, float, float, float&);
 			static REL::Relocation<func_t> func{ REL::VariantID(1542169, 2316290, 0x278F340, 4505317) };  // VR: tested
 			return func(a_distance, a_start, a_end, a_fade);
+		}
+
+		/**
+		 * As the four-argument form for a_distance against a_start and a_end, a_fade left alone beyond a_end. a_crossed
+		 * is set to 0x7FFFFFFF when a_lastDistance is on the other side of a_end, else left alone.
+		 */
+		static bool ProcessFadingLODFeature(float a_distance, float a_lastDistance, float a_start, float a_end, float& a_fade, std::int32_t& a_crossed)
+		{
+			using func_t = bool (*)(float, float, float, float, float&, std::int32_t&);
+			static REL::Relocation<func_t> func{ REL::VariantID(1009923, 2316291, 0x278F3A0, 4505318) };  // VR: checked
+			return func(a_distance, a_lastDistance, a_start, a_end, a_fade, a_crossed);
 		}
 
 		// members

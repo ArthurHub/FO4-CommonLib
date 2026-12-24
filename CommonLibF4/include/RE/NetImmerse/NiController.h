@@ -174,6 +174,18 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Fills a_pose with this sequence's current pose (CreateTempBlendSequence's step): with a_reset its items are
+		 * cleared first; it takes this one's frequency and key times, then each bound item's pose interpolator.
+		 * a_numInterpolators and a_partner aren't read.
+		 */
+		void PopulatePoseSequence(NiControllerSequence* a_pose, std::uint32_t a_numInterpolators, NiControllerSequence* a_partner, bool a_reset)
+		{
+			using func_t = decltype(&NiControllerSequence::PopulatePoseSequence);
+			static REL::Relocation<func_t> func{ REL::RelocationID(853472, 2271866) };  // VR: checked
+			return func(this, a_pose, a_numInterpolators, a_partner, a_reset);
+		}
+
 		// add
 		/**
 		 * Stops an animating sequence: at once with a_easeOutTime 0, else it eases out over that time (a_transition

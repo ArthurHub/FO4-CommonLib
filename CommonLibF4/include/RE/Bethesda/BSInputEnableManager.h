@@ -106,6 +106,17 @@ namespace RE
 			return func(this, a_layer, a_debugName);
 		}
 
+		/**
+		 * AllocateNewLayer's body: releases what a_layer holds, then gives it a new layer (under layerLock), its debug
+		 * name from a_debugName. False when no layer was free.
+		 */
+		bool AllocateNewLayerImpl(BSTSmartPointer<BSInputEnableLayer>& a_layer, IDebugNameFunctor& a_debugName)
+		{
+			using func_t = decltype(&BSInputEnableManager::AllocateNewLayerImpl);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1046474, 2268268) };  // VR: checked
+			return func(this, a_layer, a_debugName);
+		}
+
 		void ClearForcedState()
 		{
 			BSAutoLock locker(cacheLock);
@@ -137,6 +148,17 @@ namespace RE
 			using func_t = decltype(&BSInputEnableManager::OtherEventEnabled);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1027893, 2268249) };  // VR: tested
 			return func(this, a_otherEventFlags);
+		}
+
+		/**
+		 * Whether every one of a_userEventFlags is enabled: one of them forced on (forceEnableInputUserEventsFlags), or
+		 * all of them in cachedInputUserEventsFlags. Takes cacheLock.
+		 */
+		[[nodiscard]] bool UserEventEnabled(UEFlag a_userEventFlags)
+		{
+			using func_t = decltype(&BSInputEnableManager::UserEventEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(243830, 2268248) };  // VR: checked
+			return func(this, a_userEventFlags);
 		}
 
 		/**

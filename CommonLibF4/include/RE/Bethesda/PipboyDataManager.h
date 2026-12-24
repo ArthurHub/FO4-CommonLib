@@ -310,6 +310,17 @@ namespace RE
 			return func(this, a_item, a_stack, a_row);
 		}
 
+		/**
+		 * Fills a_row with a_stack of a_item, then its item card (PopulateItemCardInfo): the row builder's step.
+		 * a_arg4 and a_arg5 are as the builder passes them, unnamed here.
+		 */
+		void InitializeItem(BGSInventoryItem* a_item, BGSInventoryItem::Stack* a_stack, PipboyObject* a_row, std::uint32_t& a_arg4, std::uint32_t a_arg5)
+		{
+			using func_t = decltype(&PipboyInventoryData::InitializeItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(482276, 2225264) };  // VR: checked
+			return func(this, a_item, a_stack, a_row, a_arg4, a_arg5);
+		}
+
 		// Has the item cards of a form type made again on the next update.
 		void QueueItemCardRepopulate(ENUM_FORM_ID a_formType)
 		{

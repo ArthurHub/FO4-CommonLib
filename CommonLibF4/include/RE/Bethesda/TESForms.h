@@ -98,6 +98,8 @@ namespace RE
 	class TESRegion;
 	class NavMeshInfoMap;
 	class TESObjectCELL;
+	class BSFile;
+	struct RunAnimationsParams;
 	class Actor;
 	class PlayerCharacter;
 	class MissileProjectile;
@@ -2531,6 +2533,52 @@ namespace RE
 		[[nodiscard]] bool IsExterior() const noexcept { return !IsInterior(); }
 		[[nodiscard]] bool IsInterior() const noexcept { return cellFlags.all(Flag::kInterior); }
 
+		// One record of the render test's failure file: a 0x70-byte record of the engine's, not laid out here.
+		struct RENDER_FAILURE_DATA;
+
+		/**
+		 * Makes the queued attach system's arrays once; a later call finds them made and does nothing.
+		 */
+		static void InitQueuedAttachSystem()
+		{
+			using func_t = decltype(&TESObjectCELL::InitQueuedAttachSystem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(194828, 2200660) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Reads the render test's failure file: past its header line, one record per line (cell form ID, position,
+		 * angles in degrees, five numbers), each appended to a_list. Nothing for a null file or list.
+		 */
+		static void LoadRenderFailureData(BSFile* a_file, BSSimpleList<RENDER_FAILURE_DATA*>* a_list)
+		{
+			using func_t = decltype(&TESObjectCELL::LoadRenderFailureData);
+			static REL::Relocation<func_t> func{ REL::VariantID(337701, 2200394, 0x3A5EC0) };  // VR: checked
+			return func(a_file, a_list);
+		}
+
+		/**
+		 * The frame's step of the cell's animated references (its loaded data's), with the frame's parameters.
+		 * Nothing unless the cell is attached. RunAnimationsParams isn't declared.
+		 */
+		void RunAnimations(RunAnimationsParams& a_params)
+		{
+			using func_t = decltype(&TESObjectCELL::RunAnimations);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1362341, 2200174) };  // VR: checked
+			return func(this, a_params);
+		}
+
+		/**
+		 * The frame's step of the cell's moving references (its loaded data's movingRefs), the references it moves
+		 * going into a_moved. Nothing unless the cell is attached.
+		 */
+		void RunReferenceMovement(BSScrapArray<NiPointer<TESObjectREFR>>& a_moved)
+		{
+			using func_t = decltype(&TESObjectCELL::RunReferenceMovement);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1203820, 2200173) };  // VR: checked
+			return func(this, a_moved);
+		}
+
 		/**
 		 * The cell's land record (TESObjectLAND), or null.
 		 */
@@ -2986,6 +3034,28 @@ namespace RE
 		struct LoadedLandData
 		{
 		public:
+			/**
+			 * A land's loaded data from the engine's pool: its free list's head (linked by next), else a new one. The
+			 * pool counts it as in use.
+			 */
+			[[nodiscard]] static LoadedLandData* Request()
+			{
+				using func_t = decltype(&LoadedLandData::Request);
+				static REL::Relocation<func_t> func{ REL::RelocationID(426482, 2200090) };  // VR: checked
+				return func();
+			}
+
+			/**
+			 * Gives a_data back to the pool: reset and put at the head of the free list while the pool holds fewer
+			 * than 37, else destroyed and freed. Nothing for null.
+			 */
+			static void Release(LoadedLandData* a_data)
+			{
+				using func_t = decltype(&LoadedLandData::Release);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1556561, 2200091) };  // VR: checked
+				return func(a_data);
+			}
+
 			// members
 			NiNode*                             mesh[4];                    // 0000
 			float                               heights[4][289];            // 0020
@@ -3023,6 +3093,26 @@ namespace RE
 			using func_t = decltype(&TESObjectLAND::InitDistantTextureBlending);
 			static REL::Relocation<func_t> func{ REL::RelocationID(622331, 2200080) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Empty on PC (a console step): the engine still calls it when cells detach.
+		 */
+		static void ClearLandShaderBuffers()
+		{
+			using func_t = decltype(&TESObjectLAND::ClearLandShaderBuffers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(889889, 2715537) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Empty on PC (a console step): TESObjectCELL::Detach still calls it on the cell's land.
+		 */
+		static void RemoveFromLandShaderBuffers(TESObjectLAND* a_land)
+		{
+			using func_t = decltype(&TESObjectLAND::RemoveFromLandShaderBuffers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(11899, 2715536, 11899, 4809833) };  // VR: checked
+			return func(a_land);
 		}
 
 		// members

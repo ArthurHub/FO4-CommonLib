@@ -55,4 +55,15 @@ namespace RE
 	};
 	static_assert(offsetof(BGSImpactManager, collisionSoundHistory) == 0x20);
 	static_assert(sizeof(BGSImpactManager) == 0x58);
+
+	/**
+	 * Plays the sound of a_material against a_other for a_event; false when it played none. BGSImpactManager's
+	 * ProcessEvent tries each order of the pair. The engine's own is in an anonymous namespace.
+	 */
+	inline bool PlayCollisionSound(BGSMaterialType& a_material, BGSMaterialType& a_other, BGSCollisionSoundEvent& a_event)
+	{
+		using func_t = decltype(&PlayCollisionSound);
+		static REL::Relocation<func_t> func{ REL::RelocationID(704064, 2228530) };  // VR: checked
+		return func(a_material, a_other, a_event);
+	}
 }

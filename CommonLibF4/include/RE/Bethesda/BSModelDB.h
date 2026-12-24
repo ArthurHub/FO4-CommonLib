@@ -173,6 +173,21 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::TESModelDB__TESQueuedHandles };
 		};
 		static_assert(sizeof(TESQueuedHandles) == 0xD0);
+
+		/**
+		 * The game's BSModelDB::BSModelProcessor, the one BSModelProcessor::GetSingleton() gives. Its destructor (the
+		 * base's) clears that singleton.
+		 */
+		class __declspec(novtable) TESProcessor :
+			public BSModelDB::BSModelProcessor  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::TESModelDB____TESProcessor };
+			static constexpr auto VTABLE{ VTABLE::TESModelDB____TESProcessor };
+
+			~TESProcessor() override;  // 00
+		};
+		static_assert(sizeof(TESProcessor) == 0x8);
 	}
 
 	namespace AnimationSystemUtils

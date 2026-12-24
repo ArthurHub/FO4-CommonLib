@@ -100,6 +100,12 @@ namespace RE
 	class bhkCharRigidBodyController;
 	class bhkIAddToWorld;
 	class bhkNPCollisionObject;
+
+	namespace bhkWorldNS
+	{
+		// The request record bhkWorld's object wrappers build on the stack for DoObjectRec; its layout is unproven.
+		struct ObjectRecData;
+	}
 	class bhkTrapListener;
 	class hclBSWorld;
 	class hkbnpPhysicsInterface;
@@ -303,6 +309,18 @@ namespace RE
 			using func_t = decltype(&bhkWorld::SetCollisionGroup);
 			static REL::Relocation<func_t> func{ REL::RelocationID(717116, 2277722) };  // VR: tested
 			return func(a_object, a_group, a_recurse, a_force);
+		}
+
+		/**
+		 * The walker behind AddObjects, RemoveObjects, SetCollisionGroup and SetMotion: calls a_function with a_object's
+		 * collision object and a_data, then, while a_data's byte +0x38 is set, does the same for each child of a node.
+		 * A zero dword at a_data +0x08 also sets bits 0x2 and 0x4 and clears 0x10 of each object's flags.
+		 */
+		static void DoObjectRec(NiAVObject* a_object, bhkWorldNS::ObjectRecData& a_data, void (*a_function)(bhkNPCollisionObject*, bhkWorldNS::ObjectRecData&))
+		{
+			using func_t = decltype(&bhkWorld::DoObjectRec);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1428953, 2277733) };  // VR: checked
+			return func(a_object, a_data, a_function);
 		}
 
 		/// Does nothing to the bodies: what it calls for each collision object is an empty function on all four exes.

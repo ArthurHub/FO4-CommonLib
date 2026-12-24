@@ -26,6 +26,7 @@ set(SOURCES
 	include/RE/Bethesda/AnimationSpeedContour.h
 	include/RE/Bethesda/Archive2.h
 	include/RE/Bethesda/Atomic.h
+	include/RE/Bethesda/AttractionObjectLOSUtils.h
 	include/RE/Bethesda/BGSAttachTechniquesUtil.h
 	include/RE/Bethesda/BGSBaseAliases.h
 	include/RE/Bethesda/BGSBodyPartDefs.h

@@ -489,6 +489,17 @@ namespace RE
 			return singleton->get();
 		}
 
+		/**
+		 * Where the player's travel command points: returns the handle the player keeps at VR +0xB3C once the search
+		 * is done. Both callers look the handle up at once.
+		 */
+		[[nodiscard]] ObjectRefHandle FindTravelCommandLocation()
+		{
+			using func_t = decltype(&PlayerCharacter::FindTravelCommandLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(963074, 2233155) };  // VR: checked
+			return func(this);
+		}
+
 		[[nodiscard]] bool IsActorFollowingPlayer(Actor* a_actor)
 		{
 			using func_t = decltype(&PlayerCharacter::IsActorFollowingPlayer);
