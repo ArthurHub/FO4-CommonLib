@@ -284,8 +284,7 @@ namespace RE
 		 */
 		[[nodiscard]] std::span<ShadowMap> GetShadowMaps() noexcept
 		{
-			auto& maps = *reinterpret_cast<BSTArray<ShadowMap>*>(&shadowMapData);
-			return { maps.data(), maps.size() };
+			return { shadowMaps.data(), shadowMaps.size() };
 		}
 #endif
 
@@ -310,18 +309,22 @@ namespace RE
 		 */
 		[[nodiscard]] BSTArray<NiPointer<NiAVObject>>& GetShadowCasters() noexcept
 		{
-			return *reinterpret_cast<BSTArray<NiPointer<NiAVObject>>*>(&unk1B8);
+			return shadowCasters;
 		}
 
 		// members (OG 162780 / VR 0x2931240, the constructor)
-		std::uint32_t shadowMapCount;       // 190 - SetShadowMapCount's value; VR Shadow Boost reads it too
-		std::uint32_t pad194;               // 194
-		std::byte     shadowMapData[0x18];  // 198 - SetShadowMapCount grows it: 0xF0-byte entries (VR 0x110; the shadow maps at 50/58 on VR)
-		std::uint32_t unk1B0;               // 1B0 - 0xFF
-		std::uint32_t unk1B4;               // 1B4
-		std::byte     unk1B8[0x18];         // 1B8 - a BSTArray
-		float         shadowBiasScale;      // 1D0 - fShadowBiasScale:Display, read by the constructor
-		bool          unk1D4;               // 1D4
+		std::uint32_t shadowMapCount;  // 190 - SetShadowMapCount's value; VR Shadow Boost reads it too
+		std::uint32_t pad194;          // 194
+#if !defined(FALLOUT_CROSS_VR)
+		BSTArray<ShadowMap> shadowMaps;  // 198 - SetShadowMapCount grows it
+#else
+		std::byte     shadowMapData[0x18];     // 198 - a BSTArray of ShadowMap, whose size differs on FO4VR
+#endif
+		std::uint32_t                   unk1B0;           // 1B0 - 0xFF
+		std::uint32_t                   unk1B4;           // 1B4
+		BSTArray<NiPointer<NiAVObject>> shadowCasters;    // 1B8 - what the maps draw instead of the whole scene
+		float                           shadowBiasScale;  // 1D0 - fShadowBiasScale:Display, read by the constructor
+		bool                            unk1D4;           // 1D4
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint64_t unk1D8;  // 1D8
 		std::uint64_t unk1E0;  // 1E0
@@ -370,9 +373,9 @@ namespace RE
 		[[nodiscard]] float& GetFarClip() noexcept { return REL::RelocateMember<float>(this, 0x204, 0x1F4); }
 
 		// members (OG 191363 / VR 0x29120E0, the constructor; 0x210 allocated, VR 0x200)
-		float         unk200;  // 200 (VR 1F0)
-		std::uint32_t unk204;  // 204 (VR 1F4)
-		std::uint64_t unk208;  // 208 (VR 1F8)
+		float         nearClip;  // 200 (VR 1F0)
+		float         farClip;   // 204 (VR 1F4) - the light's radius is used while this is 0 or less
+		std::uint64_t unk208;    // 208 (VR 1F8)
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSShadowFrustumLight) == 0x200);
