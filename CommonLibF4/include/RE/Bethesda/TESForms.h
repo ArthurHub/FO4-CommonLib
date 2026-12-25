@@ -3164,7 +3164,7 @@ namespace RE
 		[[nodiscard]] bool CantTravelFrom() const
 		{
 			using func_t = decltype(&TESObjectCELL::CantTravelFrom);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1426962, 2200288) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1426962, 2200288) };  // VR: tested
 			return func(this);
 		}
 
@@ -3174,7 +3174,7 @@ namespace RE
 		[[nodiscard]] float GetNorthRotation() const
 		{
 			using func_t = decltype(&TESObjectCELL::GetNorthRotation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(915649, 2200402) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(915649, 2200402) };  // VR: tested
 			return func(this);
 		}
 
@@ -3752,7 +3752,7 @@ namespace RE
 		BGSScene* RunResult(TOPIC_INFO_RESULT_SCRIPT a_script, const ObjectRefHandle& a_speaker, bool a_skipScene)
 		{
 			using func_t = decltype(&TESTopicInfo::RunResult);
-			static REL::Relocation<func_t> func{ REL::RelocationID(935523, 2208465) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(935523, 2208465) };  // VR: tested
 			return func(this, a_script, a_speaker, a_skipScene);
 		}
 
@@ -4908,7 +4908,7 @@ namespace RE
 		static void GetLinkedLocations(const BGSKeyword& a_keyword, BSTArray<BSTTuple<std::uint32_t, std::uint32_t>>& a_links)
 		{
 			using func_t = decltype(&BGSLocation::GetLinkedLocations);
-			static REL::Relocation<func_t> func{ REL::RelocationID(63721, 2199665) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(63721, 2199665) };  // VR: tested
 			return func(a_keyword, a_links);
 		}
 
@@ -4919,7 +4919,7 @@ namespace RE
 		static void CollectLinkedLocations(const BGSLocation& a_location, const BGSKeyword& a_keyword, BSScrapArray<BGSLocation*>& a_locations)
 		{
 			using func_t = decltype(&BGSLocation::CollectLinkedLocations);
-			static REL::Relocation<func_t> func{ REL::RelocationID(357110, 2199664) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(357110, 2199664) };  // VR: tested
 			return func(a_location, a_keyword, a_locations);
 		}
 

@@ -98,7 +98,7 @@ namespace RE
 		void AddFadeNodeLocked(BSFadeNode* a_node)
 		{
 			using func_t = decltype(&BSLight::AddFadeNodeLocked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1210164, 2318420) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210164, 2318420) };  // VR: tested
 			return func(this, a_node);
 		}
 
@@ -108,7 +108,7 @@ namespace RE
 		void RemoveFadeNode(BSFadeNode* a_node)
 		{
 			using func_t = decltype(&BSLight::RemoveFadeNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1289423, 2318422) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1289423, 2318422) };  // VR: tested
 			return func(this, a_node);
 		}
 
@@ -118,7 +118,7 @@ namespace RE
 		void RemoveAllObjects()
 		{
 			using func_t = decltype(&BSLight::RemoveAllObjects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1368652, 2318423) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1368652, 2318423) };  // VR: tested
 			return func(this);
 		}
 
@@ -129,7 +129,7 @@ namespace RE
 		[[nodiscard]] bool BoundWithinLightRadius(const NiBound& a_bound, const NiLight* a_light, float a_scale)
 		{
 			using func_t = decltype(&BSLight::BoundWithinLightRadius);
-			static REL::Relocation<func_t> func{ REL::RelocationID(743908, 2318424) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(743908, 2318424) };  // VR: tested
 			return func(this, a_bound, a_light, a_scale);
 		}
 
@@ -140,7 +140,7 @@ namespace RE
 		void ComputeProjection(float (&a_matrix)[4][4], const NiCamera* a_camera, const NiFrustum& a_frustum, bool a_parabolic)
 		{
 			using func_t = decltype(&BSLight::ComputeProjection);
-			static REL::Relocation<func_t> func{ REL::VariantID(1204055, 2318435, 0x286F350) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1204055, 2318435, 0x286F350) };  // VR: tested
 			return func(this, a_matrix, a_camera, a_frustum, a_parabolic);
 		}
 

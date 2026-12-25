@@ -191,7 +191,7 @@ namespace RE
 		void LoadTextureSet(const char* a_path, BSTextureSet* a_textureSet, bool a_unk3)
 		{
 			using func_t = decltype(&BSLightingShaderMaterialBase::LoadTextureSet);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1330664, 2317661) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1330664, 2317661) };  // VR: tested
 			return func(this, a_path, a_textureSet, a_unk3);
 		}
 
@@ -510,7 +510,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSMaterialManager* GetSingleton()
 		{
-			static REL::Relocation<BSMaterialManager**> data{ REL::RelocationID(729144, 2691847, 729144, 4799140) };  // VR: checked
+			static REL::Relocation<BSMaterialManager**> data{ REL::RelocationID(729144, 2691847, 729144, 4799140) };  // VR: tested
 			return *data;
 		}
 
@@ -521,7 +521,7 @@ namespace RE
 		[[nodiscard]] BSShaderMaterial* RegisterMaterial(BSShaderMaterial* a_material, bool a_unique, bool a_unk3)
 		{
 			using func_t = decltype(&BSMaterialManager::RegisterMaterial);
-			static REL::Relocation<func_t> func{ REL::RelocationID(571316, 2318458) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(571316, 2318458) };  // VR: tested
 			return func(this, a_material, a_unique, a_unk3);
 		}
 
@@ -531,7 +531,7 @@ namespace RE
 		void UnregisterMaterial(BSShaderMaterial* a_material)
 		{
 			using func_t = decltype(&BSMaterialManager::UnregisterMaterial);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1393394, 2318459) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1393394, 2318459) };  // VR: tested
 			return func(this, a_material);
 		}
 	};

@@ -187,7 +187,7 @@ namespace RE
 			void ProcessTriShape(BSTriShape* a_shape)
 			{
 				using func_t = decltype(&LoadTask::ProcessTriShape);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1050164, 2199414) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1050164, 2199414) };  // VR: tested
 				return func(this, a_shape);
 			}
 

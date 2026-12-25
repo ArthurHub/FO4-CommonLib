@@ -175,7 +175,7 @@ namespace RE
 		void RunActorUpdates(float a_delta, bool a_unk)
 		{
 			using func_t = decltype(&ProcessLists::RunActorUpdates);
-			static REL::Relocation<func_t> func{ REL::RelocationID(578132, 2234075) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(578132, 2234075) };  // VR: tested
 			return func(this, a_delta, a_unk);
 		}
 
@@ -185,7 +185,7 @@ namespace RE
 		void QueueLowMovementMessage(Actor& a_actor)
 		{
 			using func_t = decltype(&ProcessLists::QueueLowMovementMessage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1251965, 2234001) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1251965, 2234001) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -196,7 +196,7 @@ namespace RE
 		void AddActorToTempChangeList(Actor* a_actor)
 		{
 			using func_t = decltype(&ProcessLists::AddActorToTempChangeList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(728064, 2234052) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(728064, 2234052) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -207,7 +207,7 @@ namespace RE
 		static void UpdateActorAnimScenegraph(const NiPointer<Actor>& a_actor)
 		{
 			using func_t = decltype(&ProcessLists::UpdateActorAnimScenegraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1249435, 2234082) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1249435, 2234082) };  // VR: tested
 			return func(a_actor);
 		}
 

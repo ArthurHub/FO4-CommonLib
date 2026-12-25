@@ -45,7 +45,7 @@ namespace RE
 			void ConstructHandle(const ObjectRefHandle& a_owner, std::uint32_t a_index)
 			{
 				using func_t = decltype(&Handle::ConstructHandle);
-				static REL::Relocation<func_t> func{ REL::RelocationID(948534, 2194008) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(948534, 2194008) };  // VR: tested
 				return func(this, a_owner, a_index);
 			}
 

@@ -85,7 +85,7 @@ namespace RE
 		static hknpMaskedShape* Construct(void* a_storage, const hknpShape* a_shape)
 		{
 			using func_t = decltype(&hknpMaskedShape::Construct);
-			static REL::Relocation<func_t> func{ REL::RelocationID(236588, 2280866) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(236588, 2280866) };  // VR: tested
 			return func(a_storage, a_shape);
 		}
 

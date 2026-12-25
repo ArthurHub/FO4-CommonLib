@@ -260,7 +260,7 @@ namespace RE::BGSMod
 			[[nodiscard]] bool CanBeUsedOnForm(TESForm* a_form, ExtraDataList& a_extra)
 			{
 				using func_t = decltype(&Mod::CanBeUsedOnForm);
-				static REL::Relocation<func_t> func{ REL::RelocationID(509890, 2197512) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(509890, 2197512) };  // VR: tested
 				return func(this, a_form, a_extra);
 			}
 
@@ -356,7 +356,7 @@ namespace RE::BGSMod
 			static bool CreateInstanceDataForReference(TESObjectREFR* a_ref, const INSTANCE_FILTER* a_filter, bool a_useDefault)
 			{
 				using func_t = decltype(&Items::CreateInstanceDataForReference);
-				static REL::Relocation<func_t> func{ REL::RelocationID(67834, 2189243) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(67834, 2189243) };  // VR: tested
 				return func(a_ref, a_filter, a_useDefault);
 			}
 

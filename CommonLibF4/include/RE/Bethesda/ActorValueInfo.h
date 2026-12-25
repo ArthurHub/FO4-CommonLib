@@ -258,7 +258,7 @@ namespace RE
 		[[nodiscard]] const char* QAbbreviation() const
 		{
 			using func_t = decltype(&ActorValueInfo::QAbbreviation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1573976, 2209719) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1573976, 2209719) };  // VR: tested
 			return func(this);
 		}
 

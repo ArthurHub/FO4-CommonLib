@@ -231,7 +231,7 @@ namespace RE
 		void CalculateProcedureType(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESPackage::CalculateProcedureType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(851375, 2211735) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(851375, 2211735) };  // VR: tested
 			return func(this, a_ref);
 		}
 

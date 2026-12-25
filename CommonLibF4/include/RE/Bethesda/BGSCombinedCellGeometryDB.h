@@ -130,7 +130,7 @@ namespace RE
 			 */
 			[[nodiscard]] static CDX* GetSingleton()
 			{
-				static REL::Relocation<CDX**> data{ REL::RelocationID(89311, 2690693, 89311, 4797982) };  // VR: checked
+				static REL::Relocation<CDX**> data{ REL::RelocationID(89311, 2690693, 89311, 4797982) };  // VR: tested
 				return *data;
 			}
 
@@ -151,7 +151,7 @@ namespace RE
 			void Register(const char* a_file, std::uint64_t a_pluginIndex)
 			{
 				using func_t = decltype(&CDX::Register);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1255135, 2199424) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1255135, 2199424) };  // VR: tested
 				return func(this, a_file, a_pluginIndex);
 			}
 
@@ -162,7 +162,7 @@ namespace RE
 			[[nodiscard]] bool BatchRequest(const CDXInfoKey& a_key, IO_TASK_PRIORITY a_priority, LoadTask* a_task)
 			{
 				using func_t = decltype(&CDX::BatchRequest);
-				static REL::Relocation<func_t> func{ REL::RelocationID(321633, 2199283) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(321633, 2199283) };  // VR: tested
 				return func(this, a_key, a_priority, a_task);
 			}
 
@@ -172,7 +172,7 @@ namespace RE
 			void PreloadGrid(std::uint32_t a_worldID, std::int32_t a_cellX, std::int32_t a_cellY, TESWorldSpace* a_world, IO_TASK_PRIORITY a_priority)
 			{
 				using func_t = decltype(&CDX::PreloadGrid);
-				static REL::Relocation<func_t> func{ REL::RelocationID(733297, 2199284) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(733297, 2199284) };  // VR: tested
 				return func(this, a_worldID, a_cellX, a_cellY, a_world, a_priority);
 			}
 
@@ -183,7 +183,7 @@ namespace RE
 			[[nodiscard]] bool GetHasDataForCell(const CDXInfoKey& a_key, CDXTree::Cursor& a_cursor)
 			{
 				using func_t = decltype(&CDX::GetHasDataForCell);
-				static REL::Relocation<func_t> func{ REL::RelocationID(478254, 2199380) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(478254, 2199380) };  // VR: tested
 				return func(this, a_key, a_cursor);
 			}
 

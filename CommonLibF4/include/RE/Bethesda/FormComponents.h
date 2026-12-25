@@ -186,7 +186,7 @@ namespace RE
 		inline void Clear(BSTArray<BSTTuple<TESForm*, SharedVal>>*& a_values)
 		{
 			using func_t = decltype(&Clear);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1364343, 2193169) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1364343, 2193169) };  // VR: tested
 			return func(a_values);
 		}
 
@@ -196,7 +196,7 @@ namespace RE
 		[[nodiscard]] inline std::int32_t FindIndexForForm(const TESForm* a_form, const BSTArray<BSTTuple<TESForm*, SharedVal>>* a_values)
 		{
 			using func_t = decltype(&FindIndexForForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(300539, 2193171) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(300539, 2193171) };  // VR: tested
 			return func(a_form, a_values);
 		}
 
@@ -206,7 +206,7 @@ namespace RE
 		[[nodiscard]] inline SharedVal GetFormValue(const BSTArray<BSTTuple<TESForm*, SharedVal>>* a_values, const TESForm* a_form)
 		{
 			using func_t = decltype(&GetFormValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1513241, 2193164) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1513241, 2193164) };  // VR: tested
 			return func(a_values, a_form);
 		}
 
@@ -216,7 +216,7 @@ namespace RE
 		inline void SetFormValue(BSTArray<BSTTuple<TESForm*, SharedVal>>*& a_values, TESForm* a_form, std::uint32_t a_value)
 		{
 			using func_t = decltype(&SetFormValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1153614, 2193165) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1153614, 2193165) };  // VR: tested
 			return func(a_values, a_form, a_value);
 		}
 
@@ -226,7 +226,7 @@ namespace RE
 		inline void SetFormValueFloat(BSTArray<BSTTuple<TESForm*, SharedVal>>*& a_values, TESForm* a_form, float a_value)
 		{
 			using func_t = decltype(&SetFormValueFloat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(434898, 2193166) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(434898, 2193166) };  // VR: tested
 			return func(a_values, a_form, a_value);
 		}
 
@@ -236,7 +236,7 @@ namespace RE
 		inline void RemoveForm(BSTArray<BSTTuple<TESForm*, SharedVal>>*& a_values, const TESForm* a_form)
 		{
 			using func_t = decltype(&RemoveForm);
-			static REL::Relocation<func_t> func{ REL::VariantID(1298877, 2193167, 0x15BEB0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1298877, 2193167, 0x15BEB0) };  // VR: tested
 			return func(a_values, a_form);
 		}
 	}
@@ -389,7 +389,7 @@ namespace RE
 		static void HandleActivate(TESObjectREFR* a_ref, TESObjectREFR* a_activator)
 		{
 			using func_t = decltype(&BGSOpenCloseForm::HandleActivate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(767629, 2192791) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(767629, 2192791) };  // VR: tested
 			return func(a_ref, a_activator);
 		}
 	};
@@ -924,7 +924,7 @@ namespace RE
 		void ClearAllParentGroups()
 		{
 			using func_t = decltype(&BGSAttachParentArray::ClearAllParentGroups);
-			static REL::Relocation<func_t> func{ REL::RelocationID(214135, 2189127) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(214135, 2189127) };  // VR: tested
 			return func(this);
 		}
 
@@ -934,7 +934,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetParentGroupNumber(BGSKeyword* a_parent) const
 		{
 			using func_t = decltype(&BGSAttachParentArray::GetParentGroupNumber);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1332771, 2189124) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1332771, 2189124) };  // VR: tested
 			return func(this, a_parent);
 		}
 	};
@@ -1134,7 +1134,7 @@ namespace RE
 		static void ClearDestruction(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&BGSDestructibleObjectForm::ClearDestruction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1163157, 2192700) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1163157, 2192700) };  // VR: tested
 			return func(a_ref);
 		}
 
@@ -2472,7 +2472,7 @@ namespace RE
 		void CalcTemplateForRef(TESObjectREFR* a_ref, bool a_unk2)
 		{
 			using func_t = decltype(&TESActorBaseData::CalcTemplateForRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(382446, 2192884) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(382446, 2192884) };  // VR: tested
 			return func(this, a_ref, a_unk2);
 		}
 
@@ -2947,7 +2947,7 @@ namespace RE
 		void FreeLeveledList()
 		{
 			using func_t = decltype(&TESLeveledList::FreeLeveledList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(645214, 2193257) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(645214, 2193257) };  // VR: tested
 			return func(this);
 		}
 
@@ -3209,7 +3209,7 @@ namespace RE
 		void RemoveSpell(SpellItem* a_spell, bool a_keepOrder)
 		{
 			using func_t = void (*)(TESSpellList*, SpellItem*, bool);
-			static REL::Relocation<func_t> func{ REL::RelocationID(420758, 2193396) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(420758, 2193396) };  // VR: tested
 			return func(this, a_spell, a_keepOrder);
 		}
 
@@ -3219,7 +3219,7 @@ namespace RE
 		void RemoveSpell(TESForm* a_form, bool a_keepOrder)
 		{
 			using func_t = void (*)(TESSpellList*, TESForm*, bool);
-			static REL::Relocation<func_t> func{ REL::VariantID(220751, 2193399, 0x16E780) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(220751, 2193399, 0x16E780) };  // VR: tested
 			return func(this, a_form, a_keepOrder);
 		}
 

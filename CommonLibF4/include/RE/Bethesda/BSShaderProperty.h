@@ -542,7 +542,7 @@ namespace RE
 		static void SetRefractionRecurse(NiAVObject* a_root, bool a_enable, float a_power, bool a_unk4)
 		{
 			using func_t = decltype(&BSLightingShaderProperty::SetRefractionRecurse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1353272, 2316429) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1353272, 2316429) };  // VR: tested
 			return func(a_root, a_enable, a_power, a_unk4);
 		}
 
@@ -552,7 +552,7 @@ namespace RE
 		void SetLandscapeTextureSet(std::uint32_t a_layer, BSTextureSet* a_textureSet, const BSShaderData& a_data)
 		{
 			using func_t = decltype(&BSLightingShaderProperty::SetLandscapeTextureSet);
-			static REL::Relocation<func_t> func{ REL::RelocationID(969591, 2316424) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(969591, 2316424) };  // VR: tested
 			return func(this, a_layer, a_textureSet, a_data);
 		}
 

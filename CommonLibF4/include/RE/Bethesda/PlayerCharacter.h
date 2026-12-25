@@ -1085,7 +1085,7 @@ namespace RE
 		void SwitchBehaviorGraph()
 		{
 			using func_t = decltype(&PlayerCharacter::SwitchBehaviorGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1209774, 2233239) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1209774, 2233239) };  // VR: tested
 			return func(this);
 		}
 
@@ -1096,7 +1096,7 @@ namespace RE
 		void FastTravel(TESObjectREFR* a_marker, PLAYER_TARGET_LOC& a_target)
 		{
 			using func_t = decltype(&PlayerCharacter::FastTravel);
-			static REL::Relocation<func_t> func{ REL::VariantID(746423, 2232917, 0xF05A20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(746423, 2232917, 0xF05A20) };  // VR: tested
 			return func(this, a_marker, a_target);
 		}
 
@@ -1106,7 +1106,7 @@ namespace RE
 		[[nodiscard]] bool GetCanTravelToDestByFlyingMount(const ObjectRefHandle& a_marker)
 		{
 			using func_t = decltype(&PlayerCharacter::GetCanTravelToDestByFlyingMount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(151746, 2233227) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(151746, 2233227) };  // VR: tested
 			return func(this, a_marker);
 		}
 
@@ -1118,7 +1118,7 @@ namespace RE
 		void AttemptYield(bool a_forDialogue)
 		{
 			using func_t = decltype(&PlayerCharacter::AttemptYield);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1311362, 2233093) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1311362, 2233093) };  // VR: tested
 			return func(this, a_forDialogue);
 		}
 
@@ -1129,7 +1129,7 @@ namespace RE
 		void WakeUp()
 		{
 			using func_t = decltype(&PlayerCharacter::WakeUp);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1551767, 2232890) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1551767, 2232890) };  // VR: tested
 			return func(this);
 		}
 
@@ -1139,7 +1139,7 @@ namespace RE
 		void ShowShield()
 		{
 			using func_t = decltype(&PlayerCharacter::ShowShield);
-			static REL::Relocation<func_t> func{ REL::VariantID(1416942, 2232893, 0xF02B00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1416942, 2232893, 0xF02B00) };  // VR: tested
 			return func(this);
 		}
 
@@ -1149,7 +1149,7 @@ namespace RE
 		void HideShield()
 		{
 			using func_t = decltype(&PlayerCharacter::HideShield);
-			static REL::Relocation<func_t> func{ REL::VariantID(380570, 2232892, 0xF02980) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(380570, 2232892, 0xF02980) };  // VR: tested
 			return func(this);
 		}
 
@@ -1159,7 +1159,7 @@ namespace RE
 		void SetTintingData(std::uint16_t a_tintID, float a_value, std::uint32_t a_color)
 		{
 			using func_t = decltype(&PlayerCharacter::SetTintingData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(802946, 2233185) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(802946, 2233185) };  // VR: tested
 			return func(this, a_tintID, a_value, a_color);
 		}
 
@@ -1169,7 +1169,7 @@ namespace RE
 		void AddQuestStageItem(TESQuestStageItem* a_item)
 		{
 			using func_t = decltype(&PlayerCharacter::AddQuestStageItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(272757, 2232994) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(272757, 2232994) };  // VR: tested
 			return func(this, a_item);
 		}
 
@@ -1179,7 +1179,7 @@ namespace RE
 		void OnQuestCompleted(TESQuest& a_quest)
 		{
 			using func_t = decltype(&PlayerCharacter::OnQuestCompleted);
-			static REL::Relocation<func_t> func{ REL::RelocationID(431359, 2232995) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(431359, 2232995) };  // VR: tested
 			return func(this, a_quest);
 		}
 
@@ -1189,7 +1189,7 @@ namespace RE
 		void AddRepeatableSpeechChallengeTopicInfo(TESTopicInfo* a_topicInfo)
 		{
 			using func_t = decltype(&PlayerCharacter::AddRepeatableSpeechChallengeTopicInfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(685352, 2233178) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(685352, 2233178) };  // VR: tested
 			return func(this, a_topicInfo);
 		}
 

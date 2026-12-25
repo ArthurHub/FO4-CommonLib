@@ -35,7 +35,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSFaceGenManager* GetSingleton()
 		{
-			static REL::Relocation<BSFaceGenManager**> data{ REL::RelocationID(1472720, 2689027, 1472720, 4796313) };  // VR: checked
+			static REL::Relocation<BSFaceGenManager**> data{ REL::RelocationID(1472720, 2689027, 1472720, 4796313) };  // VR: tested
 			return *data;
 		}
 
@@ -47,7 +47,7 @@ namespace RE
 		void UpdatePendingCustomizationTextures(bool a_loadingScreen)
 		{
 			using func_t = decltype(&BSFaceGenManager::UpdatePendingCustomizationTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1221878, 2209309) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1221878, 2209309) };  // VR: tested
 			return func(this, a_loadingScreen);
 		}
 
@@ -77,7 +77,7 @@ namespace RE
 		void OverrideHeadPartTextures(BGSTextureSet* a_textureSet, BSLightingShaderProperty* a_property, std::uint32_t a_slot, bool a_unk4)
 		{
 			using func_t = decltype(&BSFaceGenManager::OverrideHeadPartTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1158923, 2209306) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1158923, 2209306) };  // VR: tested
 			return func(this, a_textureSet, a_property, a_slot, a_unk4);
 		}
 	};

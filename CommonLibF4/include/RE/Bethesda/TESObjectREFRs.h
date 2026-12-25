@@ -777,7 +777,7 @@ namespace RE
 		void RemoveStacksIf(StackPredicate_t a_predicate)
 		{
 			using func_t = decltype(&BGSInventoryList::RemoveStacksIf);
-			static REL::Relocation<func_t> func{ REL::VariantID(652694, 2194170, 0x1B4100) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(652694, 2194170, 0x1B4100) };  // VR: tested
 			return func(this, a_predicate);
 		}
 
@@ -1020,7 +1020,7 @@ namespace RE
 		[[nodiscard]] BIPOBJECT* GetBodyObject()
 		{
 			using func_t = decltype(&BipedAnim::GetBodyObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(606377, 2194365, 0x1C9760) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(606377, 2194365, 0x1C9760) };  // VR: tested
 			return func(this);
 		}
 
@@ -1030,7 +1030,7 @@ namespace RE
 		void GetTorchObject(BGSEquipIndex a_equipIndex, NiPointer<NiAVObject>& a_object)
 		{
 			using func_t = decltype(&BipedAnim::GetTorchObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(367686, 2194363) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(367686, 2194363) };  // VR: tested
 			return func(this, a_equipIndex, a_object);
 		}
 
@@ -1040,7 +1040,7 @@ namespace RE
 		[[nodiscard]] static BGSEquipIndex GetBipedObjectEquipIndex(TESObjectREFR* a_ref, TESForm* a_form, BIPED_OBJECT a_bipedObject)
 		{
 			using func_t = decltype(&BipedAnim::GetBipedObjectEquipIndex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(51303, 2194380) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(51303, 2194380) };  // VR: tested
 			return func(a_ref, a_form, a_bipedObject);
 		}
 
@@ -3095,7 +3095,7 @@ namespace RE
 		[[nodiscard]] bool MustBeVisibleDistant()
 		{
 			using func_t = decltype(&TESObjectREFR::MustBeVisibleDistant);
-			static REL::Relocation<func_t> func{ REL::RelocationID(375876, 2200804) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(375876, 2200804) };  // VR: tested
 			return func(this);
 		}
 
@@ -3105,7 +3105,7 @@ namespace RE
 		[[nodiscard]] BGSWorldLocation GetWorldLocation()
 		{
 			using func_t = decltype(&TESObjectREFR::GetWorldLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(531693, 2201132) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(531693, 2201132) };  // VR: tested
 			return func(this);
 		}
 
@@ -3116,7 +3116,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetKeywordItemCount(BGSKeyword* a_keyword, ENUM_FORM_ID a_type, bool a_wornOnly, BSScrapArray<TESForm*>* a_items)
 		{
 			using func_t = decltype(&TESObjectREFR::GetKeywordItemCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(130321, 2200994) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(130321, 2200994) };  // VR: tested
 			return func(this, a_keyword, a_type, a_wornOnly, a_items);
 		}
 
@@ -3127,7 +3127,7 @@ namespace RE
 		bool SetSequencePosition(NiControllerManager* a_manager, const char* a_sequence, float a_time)
 		{
 			using func_t = decltype(&TESObjectREFR::SetSequencePosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(854236, 2200766) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(854236, 2200766) };  // VR: tested
 			return func(this, a_manager, a_sequence, a_time);
 		}
 
@@ -3137,7 +3137,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetShieldObject() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetShieldObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1378515, 2200837) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1378515, 2200837) };  // VR: tested
 			return func(this);
 		}
 
@@ -3147,7 +3147,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetBodyObject() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetBodyObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(846695, 2200839, 0x3DE200) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(846695, 2200839, 0x3DE200) };  // VR: tested
 			return func(this);
 		}
 
@@ -3157,7 +3157,7 @@ namespace RE
 		[[nodiscard]] float GetFade(float a_fade) const
 		{
 			using func_t = decltype(&TESObjectREFR::GetFade);
-			static REL::Relocation<func_t> func{ REL::RelocationID(141848, 2202609) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(141848, 2202609) };  // VR: tested
 			return func(this, a_fade);
 		}
 
@@ -3168,7 +3168,7 @@ namespace RE
 		void Set3DVerySimple(NiAVObject* a_object)
 		{
 			using func_t = decltype(&TESObjectREFR::Set3DVerySimple);
-			static REL::Relocation<func_t> func{ REL::RelocationID(678342, 2201057) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(678342, 2201057) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -3178,7 +3178,7 @@ namespace RE
 		void RemoveTemporaryInventoryItems()
 		{
 			using func_t = decltype(&TESObjectREFR::RemoveTemporaryInventoryItems);
-			static REL::Relocation<func_t> func{ REL::RelocationID(193158, 2200950) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(193158, 2200950) };  // VR: tested
 			return func(this);
 		}
 
@@ -3188,7 +3188,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetEnableStateParent()
 		{
 			using func_t = decltype(&TESObjectREFR::GetEnableStateParent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1025526, 2202691) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1025526, 2202691) };  // VR: tested
 			return func(this);
 		}
 
@@ -3198,7 +3198,7 @@ namespace RE
 		[[nodiscard]] bool IsCellAttached() const
 		{
 			using func_t = decltype(&TESObjectREFR::IsCellAttached);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1505959, 2200811) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1505959, 2200811) };  // VR: tested
 			return func(this);
 		}
 
@@ -3208,7 +3208,7 @@ namespace RE
 		[[nodiscard]] bool GetNeverFades() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetNeverFades);
-			static REL::Relocation<func_t> func{ REL::VariantID(689506, 2200779, 0x3DBC90) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(689506, 2200779, 0x3DBC90) };  // VR: tested
 			return func(this);
 		}
 
@@ -3219,7 +3219,7 @@ namespace RE
 		void AddCalcedObjectsToInventory(BSScrapArray<CALCED_OBJECT>& a_objects, bool a_suppressMessages, TESForm* a_leveledItem)
 		{
 			using func_t = decltype(&TESObjectREFR::AddCalcedObjectsToInventory);
-			static REL::Relocation<func_t> func{ REL::RelocationID(137743, 2200956) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(137743, 2200956) };  // VR: tested
 			return func(this, a_objects, a_suppressMessages, a_leveledItem);
 		}
 
@@ -3229,7 +3229,7 @@ namespace RE
 		void SetLastFinishedSequence(const char* a_sequence)
 		{
 			using func_t = decltype(&TESObjectREFR::SetLastFinishedSequence);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1032699, 2200732) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1032699, 2200732) };  // VR: tested
 			return func(this, a_sequence);
 		}
 

@@ -108,7 +108,7 @@ namespace RE
 		void RecalculateRawCost()
 		{
 			using func_t = decltype(&EffectItem::RecalculateRawCost);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1202255, 2189613) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1202255, 2189613) };  // VR: tested
 			return func(this);
 		}
 

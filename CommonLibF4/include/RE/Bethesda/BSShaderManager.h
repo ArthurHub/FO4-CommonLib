@@ -262,7 +262,7 @@ namespace RE
 		[[nodiscard]] static BSShader* GetShader(ShaderEnum a_shader)
 		{
 			using func_t = decltype(&BSShaderManager::GetShader);
-			static REL::Relocation<func_t> func{ REL::RelocationID(918107, 2316536) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(918107, 2316536) };  // VR: tested
 			return func(a_shader);
 		}
 
@@ -272,7 +272,7 @@ namespace RE
 		static void RecursiveSetForcedDarkness(NiAVObject* a_root, float a_darkness)
 		{
 			using func_t = decltype(&BSShaderManager::RecursiveSetForcedDarkness);
-			static REL::Relocation<func_t> func{ REL::RelocationID(850967, 2316565) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(850967, 2316565) };  // VR: tested
 			return func(a_root, a_darkness);
 		}
 

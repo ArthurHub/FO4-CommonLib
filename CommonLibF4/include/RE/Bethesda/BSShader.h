@@ -76,7 +76,7 @@ namespace RE
 		void SetBoneMatrices(BSGeometry* a_geometry)
 		{
 			using func_t = decltype(&BSShader::SetBoneMatrices);
-			static REL::Relocation<func_t> func{ REL::VariantID(595476, 2318868, 0x2813810) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(595476, 2318868, 0x2813810) };  // VR: tested
 			return func(this, a_geometry);
 		}
 
@@ -110,7 +110,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSUtilityShader* GetSingleton()
 		{
-			static REL::Relocation<BSUtilityShader**> data{ REL::VariantID(562442, 2713259, 0x689B4F0) };  // VR: checked
+			static REL::Relocation<BSUtilityShader**> data{ REL::VariantID(562442, 2713259, 0x689B4F0) };  // VR: tested
 			return *data;
 		}
 

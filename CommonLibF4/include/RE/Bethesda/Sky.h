@@ -233,7 +233,7 @@ namespace RE
 		void SetWetnessEnvMap(const BSFixedString& a_path)
 		{
 			using func_t = decltype(&Sky::SetWetnessEnvMap);
-			static REL::Relocation<func_t> func{ REL::VariantID(1529608, 2208837, 0x6399C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1529608, 2208837, 0x6399C0) };  // VR: tested
 			return func(this, a_path);
 		}
 
@@ -243,7 +243,7 @@ namespace RE
 		[[nodiscard]] TESWeather* FindWeatherOfType(std::uint32_t a_type)
 		{
 			using func_t = decltype(&Sky::FindWeatherOfType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(713933, 2208872) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(713933, 2208872) };  // VR: tested
 			return func(this, a_type);
 		}
 
@@ -253,7 +253,7 @@ namespace RE
 		[[nodiscard]] float GetCurrentWeatherDuration()
 		{
 			using func_t = decltype(&Sky::GetCurrentWeatherDuration);
-			static REL::Relocation<func_t> func{ REL::RelocationID(802470, 2208899) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(802470, 2208899) };  // VR: tested
 			return func(this);
 		}
 
@@ -263,7 +263,7 @@ namespace RE
 		[[nodiscard]] float GetCurrentWeatherTimeElapsed()
 		{
 			using func_t = decltype(&Sky::GetCurrentWeatherTimeElapsed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(3658, 2208900) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(3658, 2208900) };  // VR: tested
 			return func(this);
 		}
 
@@ -273,7 +273,7 @@ namespace RE
 		void UpdateFog()
 		{
 			using func_t = decltype(&Sky::UpdateFog);
-			static REL::Relocation<func_t> func{ REL::RelocationID(153929, 2208850) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(153929, 2208850) };  // VR: tested
 			return func(this);
 		}
 
@@ -283,7 +283,7 @@ namespace RE
 		void LoadGame(BGSLoadGameBuffer* a_buffer)
 		{
 			using func_t = decltype(&Sky::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(531797, 2208883) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(531797, 2208883) };  // VR: tested
 			return func(this, a_buffer);
 		}
 

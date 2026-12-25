@@ -65,7 +65,7 @@ namespace RE
 		[[nodiscard]] bool GetChange(const TESForm* a_form, std::uint32_t a_flags)
 		{
 			using func_t = decltype(&BGSSaveLoadGame::GetChange);
-			static REL::Relocation<func_t> func{ REL::RelocationID(688165, 2227898) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(688165, 2227898) };  // VR: tested
 			return func(this, a_form, a_flags);
 		}
 	};
@@ -488,7 +488,7 @@ namespace RE
 		void Autosave()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::Autosave);
-			static REL::Relocation<func_t> func{ REL::VariantID(1280471, 2228043, 0xD379A0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1280471, 2228043, 0xD379A0) };  // VR: tested
 			return func(this);
 		}
 
@@ -554,7 +554,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t CompressBuffer(const void* a_source, std::uint32_t a_sourceSize, void* a_dest, std::uint32_t a_destSize)
 		{
 			using func_t = decltype(&CompressBuffer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(104318, 2228204) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(104318, 2228204) };  // VR: tested
 			return func(a_source, a_sourceSize, a_dest, a_destSize);
 		}
 	}

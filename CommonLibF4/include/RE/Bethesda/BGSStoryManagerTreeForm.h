@@ -1031,7 +1031,7 @@ namespace RE
 		[[nodiscard]] BGSLocation* FindLocForAlias(const BGSLocAlias* a_alias, BGSStoryEvent* a_event)
 		{
 			using func_t = decltype(&TESQuest::FindLocForAlias);
-			static REL::Relocation<func_t> func{ REL::RelocationID(853625, 2207806) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(853625, 2207806) };  // VR: tested
 			return func(this, a_alias, a_event);
 		}
 

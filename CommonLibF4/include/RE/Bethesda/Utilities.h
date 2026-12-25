@@ -93,7 +93,7 @@ namespace RE
 		[[nodiscard]] inline bool FindValidNavmeshLocation(const BSPathingLocation& a_location, float a_radius, std::uint8_t a_traversal, BSPathingLocation& a_result)
 		{
 			using func_t = decltype(&FindValidNavmeshLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(783474, 2240643) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(783474, 2240643) };  // VR: tested
 			return func(a_location, a_radius, a_traversal, a_result);
 		}
 	};
@@ -188,7 +188,7 @@ namespace RE
 		[[nodiscard]] inline bool RunActionOnActorGetFile(Actor& a_actor, TESActionData& a_action, BSFixedString& a_file, bool a_unk4)
 		{
 			using func_t = decltype(&RunActionOnActorGetFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1073018, 2236389) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1073018, 2236389) };  // VR: tested
 			return func(a_actor, a_action, a_file, a_unk4);
 		}
 	};
@@ -253,7 +253,7 @@ namespace RE
 		[[nodiscard]] inline bool GetInDetectionExterior(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&GetInDetectionExterior);
-			static REL::Relocation<func_t> func{ REL::VariantID(856104, 2208961, 0x64A640) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(856104, 2208961, 0x64A640) };  // VR: tested
 			return func(a_ref);
 		}
 	}

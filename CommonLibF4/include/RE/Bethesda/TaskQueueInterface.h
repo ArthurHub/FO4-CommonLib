@@ -190,7 +190,7 @@ namespace RE
 		void QueueActorGreetPlayer(Actor& a_actor, TESTopicInfo* a_topicInfo)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueActorGreetPlayer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1509889, 2229206) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1509889, 2229206) };  // VR: tested
 			return func(this, a_actor, a_topicInfo);
 		}
 
@@ -200,7 +200,7 @@ namespace RE
 		void QueueSyncPowerArmorFurnitureVisuals(TESObjectREFR* a_furniture, bool a_force3DUpdate, BGSInventoryItem* a_tempItemToAdd, bool a_hideCore, bool a_unk5)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueSyncPowerArmorFurnitureVisuals);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1437924, 2229293) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1437924, 2229293) };  // VR: tested
 			return func(this, a_furniture, a_force3DUpdate, a_tempItemToAdd, a_hideCore, a_unk5);
 		}
 
@@ -210,7 +210,7 @@ namespace RE
 		void QueueReplaceHeadPart(const ActorHandle& a_actor, BGSHeadPart* a_old, BGSHeadPart* a_new)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueReplaceHeadPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(384624, 2229301) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(384624, 2229301) };  // VR: tested
 			return func(this, a_actor, a_old, a_new);
 		}
 
@@ -220,7 +220,7 @@ namespace RE
 		void QueueNodeAttach(NiAVObject* a_child, NiNode* a_parent, bool a_firstAvail, bool a_unk4)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueNodeAttach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(492756, 2229188) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(492756, 2229188) };  // VR: tested
 			return func(this, a_child, a_parent, a_firstAvail, a_unk4);
 		}
 
@@ -231,7 +231,7 @@ namespace RE
 		void QueueActorKill(Actor* a_actor, float a_damage, DISMEMBER_DATA* a_dismember, bool a_sendEvent, bool a_ragdollInstant)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueActorKill);
-			static REL::Relocation<func_t> func{ REL::RelocationID(275889, 2229199) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(275889, 2229199) };  // VR: tested
 			return func(this, a_actor, a_damage, a_dismember, a_sendEvent, a_ragdollInstant);
 		}
 

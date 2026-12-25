@@ -958,7 +958,7 @@ namespace RE
 		[[nodiscard]] static bool IsValidTarget(Actor* a_attacker, Actor* a_target)
 		{
 			using func_t = decltype(&CombatTargetSelector::IsValidTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(491731, 2240416) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(491731, 2240416) };  // VR: tested
 			return func(a_attacker, a_target);
 		}
 

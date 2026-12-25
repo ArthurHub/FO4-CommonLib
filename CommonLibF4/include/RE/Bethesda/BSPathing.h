@@ -2057,7 +2057,7 @@ namespace RE
 	public:
 		[[nodiscard]] static Pathing* GetSingleton()
 		{
-			static REL::Relocation<Pathing**> singleton{ REL::RelocationID(358426, 2688746, 358426, 4796010) };  // VR: checked
+			static REL::Relocation<Pathing**> singleton{ REL::RelocationID(358426, 2688746, 358426, 4796010) };  // VR: tested
 			return *singleton;
 		}
 
@@ -2067,7 +2067,7 @@ namespace RE
 		[[nodiscard]] BSPathingLocation MakePathingLocation(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&Pathing::MakePathingLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(689281, 2212578) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(689281, 2212578) };  // VR: tested
 			return func(this, a_ref);
 		}
 	};

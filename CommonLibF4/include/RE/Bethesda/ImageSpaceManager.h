@@ -359,7 +359,7 @@ namespace RE
 		void RenderEffectRange(std::int32_t a_first, std::int32_t a_last, std::int32_t a_sourceTarget, std::int32_t a_target)
 		{
 			using func_t = decltype(&ImageSpaceManager::RenderEffectRange);
-			static REL::Relocation<func_t> func{ REL::RelocationID(459505, 2316593) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(459505, 2316593) };  // VR: tested
 			return func(this, a_first, a_last, a_sourceTarget, a_target);
 		}
 
@@ -369,7 +369,7 @@ namespace RE
 		void SetOverrideBaseData(ImageSpaceBaseData* a_data)
 		{
 			using func_t = decltype(&ImageSpaceManager::SetOverrideBaseData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1279301, 2316607) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1279301, 2316607) };  // VR: tested
 			return func(this, a_data);
 		}
 
@@ -379,7 +379,7 @@ namespace RE
 		void SetUnderwaterBaseData(ImageSpaceBaseData* a_data)
 		{
 			using func_t = decltype(&ImageSpaceManager::SetUnderwaterBaseData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(135742, 2316608) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(135742, 2316608) };  // VR: tested
 			return func(this, a_data);
 		}
 

@@ -85,7 +85,7 @@ namespace RE
 		void SetWaterMaterial(BSWaterShaderMaterial* a_material)
 		{
 			using func_t = decltype(&TESWaterForm::SetWaterMaterial);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1044460, 2202769) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1044460, 2202769) };  // VR: tested
 			return func(this, a_material);
 		}
 
@@ -95,7 +95,7 @@ namespace RE
 		void UpdateWaterMaterial(BSWaterShaderMaterial* a_material)
 		{
 			using func_t = decltype(&TESWaterForm::UpdateWaterMaterial);
-			static REL::Relocation<func_t> func{ REL::VariantID(674876, 2202768, 0x473BF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(674876, 2202768, 0x473BF0) };  // VR: tested
 			return func(this, a_material);
 		}
 
@@ -105,7 +105,7 @@ namespace RE
 		[[nodiscard]] TESObjectACTI* GetProceduralWater()
 		{
 			using func_t = decltype(&TESWaterForm::GetProceduralWater);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1392813, 2202766) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1392813, 2202766) };  // VR: tested
 			return func(this);
 		}
 
@@ -115,7 +115,7 @@ namespace RE
 		[[nodiscard]] const char* GetNoiseTextureName(std::uint32_t a_index)
 		{
 			using func_t = decltype(&TESWaterForm::GetNoiseTextureName);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1154523, 2202764) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1154523, 2202764) };  // VR: tested
 			return func(this, a_index);
 		}
 
@@ -211,7 +211,7 @@ namespace RE
 		void AddLODWater(NiAVObject* a_object, TESWorldSpace* a_world, NiNode* a_parent, BSMultiBoundNode* a_multiBound, bool a_useWorldHeight)
 		{
 			using func_t = decltype(&TESWaterSystem::AddLODWater);
-			static REL::Relocation<func_t> func{ REL::RelocationID(759998, 2213947) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(759998, 2213947) };  // VR: tested
 			return func(this, a_object, a_world, a_parent, a_multiBound, a_useWorldHeight);
 		}
 
@@ -221,7 +221,7 @@ namespace RE
 		void RemoveLODWater(NiAVObject* a_object, NiNode* a_parent, BSMultiBoundNode* a_multiBound)
 		{
 			using func_t = decltype(&TESWaterSystem::RemoveLODWater);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1357255, 2213948) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1357255, 2213948) };  // VR: tested
 			return func(this, a_object, a_parent, a_multiBound);
 		}
 
@@ -231,7 +231,7 @@ namespace RE
 		void AddWaterRecurse(NiAVObject* a_object, TESWaterForm* a_form, float a_height, BSTArray<NiPointer<BSMultiBoundAABB>>* a_bounds, bool a_unk6, bool a_unk7)
 		{
 			using func_t = decltype(&TESWaterSystem::AddWaterRecurse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(558036, 2213933) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(558036, 2213933) };  // VR: tested
 			return func(this, a_object, a_form, a_height, a_bounds, a_unk6, a_unk7);
 		}
 
@@ -241,7 +241,7 @@ namespace RE
 		void RemoveWaterRecurse(NiAVObject* a_object)
 		{
 			using func_t = decltype(&TESWaterSystem::RemoveWaterRecurse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(406469, 2213936) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(406469, 2213936) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -261,7 +261,7 @@ namespace RE
 		[[nodiscard]] bool IsWaterObjectVisible(NiAVObject* a_object)
 		{
 			using func_t = decltype(&TESWaterSystem::IsWaterObjectVisible);
-			static REL::Relocation<func_t> func{ REL::RelocationID(151438, 2213943) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(151438, 2213943) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -271,7 +271,7 @@ namespace RE
 		void SetUnderwaterVariables(bool a_underwater, float a_height)
 		{
 			using func_t = decltype(&TESWaterSystem::SetUnderwaterVariables);
-			static REL::Relocation<func_t> func{ REL::RelocationID(359081, 2213951) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(359081, 2213951) };  // VR: tested
 			return func(this, a_underwater, a_height);
 		}
 
@@ -281,7 +281,7 @@ namespace RE
 		[[nodiscard]] bool EnableWaterSystem()
 		{
 			using func_t = decltype(&TESWaterSystem::EnableWaterSystem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(120736, 2213949) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(120736, 2213949) };  // VR: tested
 			return func(this);
 		}
 
@@ -291,7 +291,7 @@ namespace RE
 		void DisableWaterSystem(bool a_unk2, bool a_unk3)
 		{
 			using func_t = decltype(&TESWaterSystem::DisableWaterSystem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(465988, 2213950) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(465988, 2213950) };  // VR: tested
 			return func(this, a_unk2, a_unk3);
 		}
 
@@ -301,7 +301,7 @@ namespace RE
 		void UpdateWaterSystem(BSCullingProcess* a_culler)
 		{
 			using func_t = decltype(&TESWaterSystem::UpdateWaterSystem);
-			static REL::Relocation<func_t> func{ REL::VariantID(1496807, 2213929, 0x7CB790) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1496807, 2213929, 0x7CB790) };  // VR: tested
 			return func(this, a_culler);
 		}
 
@@ -311,7 +311,7 @@ namespace RE
 		void UpdateWaterDisplacementGeometry()
 		{
 			using func_t = decltype(&TESWaterSystem::UpdateWaterDisplacementGeometry);
-			static REL::Relocation<func_t> func{ REL::VariantID(281128, 2213930, 0x7CC480) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(281128, 2213930, 0x7CC480) };  // VR: tested
 			return func(this);
 		}
 

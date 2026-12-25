@@ -159,7 +159,7 @@ namespace RE
 		static void ActorAndCellUpdates(void* a_unk1)
 		{
 			using func_t = decltype(&JobListManager::ActorAndCellUpdates);
-			static REL::Relocation<func_t> func{ REL::RelocationID(556439, 2227608) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(556439, 2227608) };  // VR: tested
 			return func(a_unk1);
 		}
 	};

@@ -140,7 +140,7 @@ namespace RE
 		[[nodiscard]] static bool IsSwitch(TESForm* a_form)
 		{
 			using func_t = decltype(&TESObjectACTI::IsSwitch);
-			static REL::Relocation<func_t> func{ REL::RelocationID(750140, 2198378) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(750140, 2198378) };  // VR: tested
 			return func(a_form);
 		}
 
@@ -319,7 +319,7 @@ namespace RE
 		void Update(NiPointer<NiLight>& a_light, TESObjectREFR* a_ref, float a_delta)
 		{
 			using func_t = decltype(&TESObjectLIGH::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1022957, 2198261) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1022957, 2198261) };  // VR: tested
 			return func(this, a_light, a_ref, a_delta);
 		}
 
@@ -827,7 +827,7 @@ namespace RE
 		[[nodiscard]] BGSCharacterTint::Template::Groups* GetTintingTemplate()
 		{
 			using func_t = decltype(&TESNPC::GetTintingTemplate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1316627, 2207494) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1316627, 2207494) };  // VR: tested
 			return func(this);
 		}
 
@@ -838,7 +838,7 @@ namespace RE
 		void FreeTintingData(bool a_unk1)
 		{
 			using func_t = decltype(&TESNPC::FreeTintingData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1264833, 2207492) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1264833, 2207492) };  // VR: tested
 			return func(this, a_unk1);
 		}
 
@@ -848,7 +848,7 @@ namespace RE
 		void SetFaceDetails(BGSTextureSet* a_details)
 		{
 			using func_t = decltype(&TESNPC::SetFaceDetails);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1533486, 2207429) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1533486, 2207429) };  // VR: tested
 			return func(this, a_details);
 		}
 

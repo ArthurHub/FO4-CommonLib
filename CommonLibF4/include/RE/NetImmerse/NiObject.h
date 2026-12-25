@@ -227,7 +227,7 @@ namespace RE
 		[[nodiscard]] inline bool Add(NiPointer<NiRefObject>& a_object)
 		{
 			using func_t = decltype(&Add);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1093452, 2270153) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1093452, 2270153) };  // VR: tested
 			return func(a_object);
 		}
 	}

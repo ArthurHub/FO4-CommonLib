@@ -182,7 +182,7 @@ namespace RE
 		 */
 		[[nodiscard]] static MoviePlayer* GetSingleton()
 		{
-			static REL::Relocation<MoviePlayer**> singleton{ REL::RelocationID(1429717, 2710691) };  // VR: checked
+			static REL::Relocation<MoviePlayer**> singleton{ REL::RelocationID(1429717, 2710691) };  // VR: tested
 			return *singleton;
 		}
 
@@ -203,7 +203,7 @@ namespace RE
 		bool PlayBackground(Movie::PlaybackSettings& a_settings)
 		{
 			using func_t = decltype(&MoviePlayer::PlayBackground);
-			static REL::Relocation<func_t> func{ REL::RelocationID(59594, 2300559) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(59594, 2300559) };  // VR: tested
 			return func(this, a_settings);
 		}
 
@@ -213,7 +213,7 @@ namespace RE
 		bool Update()
 		{
 			using func_t = decltype(&MoviePlayer::Update);
-			static REL::Relocation<func_t> func{ REL::VariantID(830178, 2300560, 0x250E1F0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(830178, 2300560, 0x250E1F0) };  // VR: tested
 			return func(this);
 		}
 
@@ -223,7 +223,7 @@ namespace RE
 		void Stop()
 		{
 			using func_t = decltype(&MoviePlayer::Stop);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1082359, 2300561) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1082359, 2300561) };  // VR: tested
 			return func(this);
 		}
 

@@ -483,7 +483,7 @@ namespace RE
 		void AttachLight()
 		{
 			using func_t = decltype(&MuzzleFlash::AttachLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1163239, 2236920) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1163239, 2236920) };  // VR: tested
 			return func(this);
 		}
 
@@ -494,7 +494,7 @@ namespace RE
 		void UpdateLight(bool a_moveWithOrigin)
 		{
 			using func_t = decltype(&MuzzleFlash::UpdateLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(976501, 2236921) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(976501, 2236921) };  // VR: tested
 			return func(this, a_moveWithOrigin);
 		}
 
@@ -1662,7 +1662,7 @@ namespace RE
 		[[nodiscard]] bool IsInstantInteractionInProgress() const
 		{
 			using func_t = decltype(&AIProcess::IsInstantInteractionInProgress);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1656, 2231751) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1656, 2231751) };  // VR: tested
 			return func(this);
 		}
 
@@ -1672,7 +1672,7 @@ namespace RE
 		void Clear3DUpdateFlag(RESET_3D_FLAGS a_flags)
 		{
 			using func_t = decltype(&AIProcess::Clear3DUpdateFlag);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1113891, 2232390) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1113891, 2232390) };  // VR: tested
 			return func(this, a_flags);
 		}
 
@@ -1682,7 +1682,7 @@ namespace RE
 		void ClearAll3DUpdateFlags()
 		{
 			using func_t = decltype(&AIProcess::ClearAll3DUpdateFlags);
-			static REL::Relocation<func_t> func{ REL::RelocationID(409001, 2232391) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(409001, 2232391) };  // VR: tested
 			return func(this);
 		}
 
@@ -1692,7 +1692,7 @@ namespace RE
 		[[nodiscard]] std::uint16_t GetAll3DUpdateFlags() const
 		{
 			using func_t = decltype(&AIProcess::GetAll3DUpdateFlags);
-			static REL::Relocation<func_t> func{ REL::RelocationID(582098, 2232393) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(582098, 2232393) };  // VR: tested
 			return func(this);
 		}
 
@@ -1703,7 +1703,7 @@ namespace RE
 		[[nodiscard]] bool CurrentlyLoadingWeaponSet() const
 		{
 			using func_t = decltype(&AIProcess::CurrentlyLoadingWeaponSet);
-			static REL::Relocation<func_t> func{ REL::RelocationID(824807, 2231760) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(824807, 2231760) };  // VR: tested
 			return func(this);
 		}
 
@@ -1713,7 +1713,7 @@ namespace RE
 		[[nodiscard]] bool IsItemEquipQueued() const
 		{
 			using func_t = decltype(&AIProcess::IsItemEquipQueued);
-			static REL::Relocation<func_t> func{ REL::RelocationID(199713, 2231763) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(199713, 2231763) };  // VR: tested
 			return func(this);
 		}
 
@@ -1723,7 +1723,7 @@ namespace RE
 		[[nodiscard]] float GetDesiredSpeed() const
 		{
 			using func_t = decltype(&AIProcess::GetDesiredSpeed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(867517, 2232364) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(867517, 2232364) };  // VR: tested
 			return func(this);
 		}
 
@@ -1733,7 +1733,7 @@ namespace RE
 		[[nodiscard]] float GetBreathTimer() const
 		{
 			using func_t = decltype(&AIProcess::GetBreathTimer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1355138, 2231834) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1355138, 2231834) };  // VR: tested
 			return func(this);
 		}
 
@@ -1744,7 +1744,7 @@ namespace RE
 		void ClearKnockState(Actor& a_actor, bool a_checkCrippled)
 		{
 			using func_t = decltype(&AIProcess::ClearKnockState);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1355205, 2232386) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1355205, 2232386) };  // VR: tested
 			return func(this, a_actor, a_checkCrippled);
 		}
 
@@ -1755,7 +1755,7 @@ namespace RE
 		void RemoveHeadTrackTarget(Actor* a_actor, TESObjectREFR* a_target)
 		{
 			using func_t = decltype(&AIProcess::RemoveHeadTrackTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1579247, 2231964) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1579247, 2231964) };  // VR: tested
 			return func(this, a_actor, a_target);
 		}
 
@@ -1766,7 +1766,7 @@ namespace RE
 		bool FadeUpdate(Actor* a_actor, float a_time)
 		{
 			using func_t = decltype(&AIProcess::FadeUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(175926, 2231941) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(175926, 2231941) };  // VR: tested
 			return func(this, a_actor, a_time);
 		}
 
@@ -1777,7 +1777,7 @@ namespace RE
 		void StartCombatFleePackage(Actor* a_actor, Actor* a_threat)
 		{
 			using func_t = decltype(&AIProcess::StartCombatFleePackage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1566641, 2231841) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1566641, 2231841) };  // VR: tested
 			return func(this, a_actor, a_threat);
 		}
 
@@ -1788,7 +1788,7 @@ namespace RE
 		void ProcessFlee(Actor* a_actor)
 		{
 			using func_t = decltype(&AIProcess::ProcessFlee);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1250668, 2231594) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1250668, 2231594) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -1799,7 +1799,7 @@ namespace RE
 		bool SetCurrentPackageFromSchedule(Actor* a_actor)
 		{
 			using func_t = decltype(&AIProcess::SetCurrentPackageFromSchedule);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1325339, 2231643) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1325339, 2231643) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -1810,7 +1810,7 @@ namespace RE
 		void UpdateMissedPackages(Actor* a_actor, bool a_skipCurrent)
 		{
 			using func_t = decltype(&AIProcess::UpdateMissedPackages);
-			static REL::Relocation<func_t> func{ REL::RelocationID(415459, 2231535) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(415459, 2231535) };  // VR: tested
 			return func(this, a_actor, a_skipCurrent);
 		}
 
@@ -1821,7 +1821,7 @@ namespace RE
 		void Update(Actor* a_actor)
 		{
 			using func_t = decltype(&AIProcess::Update);
-			static REL::Relocation<func_t> func{ REL::VariantID(941936, 2232097, 0xE9FD90) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(941936, 2232097, 0xE9FD90) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -1832,7 +1832,7 @@ namespace RE
 		void UpdateDetection(Actor* a_actor)
 		{
 			using func_t = decltype(&AIProcess::UpdateDetection);
-			static REL::Relocation<func_t> func{ REL::VariantID(45687, 2231992, 0xE9A8B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(45687, 2231992, 0xE9A8B0) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -4542,7 +4542,7 @@ namespace RE
 		[[nodiscard]] bool GetShouldAttackActor(Actor* a_target, std::int8_t a_targetInCombat = -1)
 		{
 			using func_t = decltype(&Actor::GetShouldAttackActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(35540, 2229965) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(35540, 2229965) };  // VR: tested
 			return func(this, a_target, a_targetInCombat);
 		}
 
@@ -4552,7 +4552,7 @@ namespace RE
 		[[nodiscard]] bool GetShouldHelp(Actor* a_other)
 		{
 			using func_t = decltype(&Actor::GetShouldHelp);
-			static REL::Relocation<func_t> func{ REL::RelocationID(139735, 2229967) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(139735, 2229967) };  // VR: tested
 			return func(this, a_other);
 		}
 
@@ -4563,7 +4563,7 @@ namespace RE
 		[[nodiscard]] bool ShouldAttackKillActor(Actor* a_attacker)
 		{
 			using func_t = decltype(&Actor::ShouldAttackKillActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(885769, 2231076) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(885769, 2231076) };  // VR: tested
 			return func(this, a_attacker);
 		}
 
@@ -4573,7 +4573,7 @@ namespace RE
 		[[nodiscard]] FIGHT_REACTION CalculateFactionFightReaction(Actor* a_other, bool a_factionsOnly)
 		{
 			using func_t = decltype(&Actor::CalculateFactionFightReaction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(339469, 2230091) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(339469, 2230091) };  // VR: tested
 			return func(this, a_other, a_factionsOnly);
 		}
 
@@ -4583,7 +4583,7 @@ namespace RE
 		void UpdateCombatData()
 		{
 			using func_t = decltype(&Actor::UpdateCombatData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1219317, 2229666) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1219317, 2229666) };  // VR: tested
 			return func(this);
 		}
 
@@ -4594,7 +4594,7 @@ namespace RE
 		[[nodiscard]] bool IsMobile()
 		{
 			using func_t = decltype(&Actor::IsMobile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(292085, 2229900) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(292085, 2229900) };  // VR: tested
 			return func(this);
 		}
 
@@ -4604,7 +4604,7 @@ namespace RE
 		[[nodiscard]] bool IsPassengerOnMount()
 		{
 			using func_t = decltype(&Actor::IsPassengerOnMount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(946278, 2231245) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(946278, 2231245) };  // VR: tested
 			return func(this);
 		}
 
@@ -4614,7 +4614,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetProcessLevel() const
 		{
 			using func_t = decltype(&Actor::GetProcessLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(798055, 2230417) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(798055, 2230417) };  // VR: tested
 			return func(this);
 		}
 
@@ -4625,7 +4625,7 @@ namespace RE
 		bool ChangeGunState(GUN_STATE a_state)
 		{
 			using func_t = decltype(&Actor::ChangeGunState);
-			static REL::Relocation<func_t> func{ REL::RelocationID(777817, 2231179) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(777817, 2231179) };  // VR: tested
 			return func(this, a_state);
 		}
 
@@ -4636,7 +4636,7 @@ namespace RE
 		void Process(float a_delta)
 		{
 			using func_t = decltype(&Actor::Process);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1176621, 2229750) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1176621, 2229750) };  // VR: tested
 			return func(this, a_delta);
 		}
 
@@ -4646,7 +4646,7 @@ namespace RE
 		void UpdateLowMovement(float a_delta)
 		{
 			using func_t = decltype(&Actor::UpdateLowMovement);
-			static REL::Relocation<func_t> func{ REL::RelocationID(404578, 2229754) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(404578, 2229754) };  // VR: tested
 			return func(this, a_delta);
 		}
 
@@ -4657,7 +4657,7 @@ namespace RE
 		void CleanUpOtherMobileObjects()
 		{
 			using func_t = decltype(&Actor::CleanUpOtherMobileObjects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1367388, 2229994) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367388, 2229994) };  // VR: tested
 			return func(this);
 		}
 
@@ -4668,7 +4668,7 @@ namespace RE
 		void DoReset3D(bool a_reloadAll, std::uint32_t a_additionalFlags, std::uint32_t a_excludeFlags)
 		{
 			using func_t = decltype(&Actor::DoReset3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1063535, 2230341) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1063535, 2230341) };  // VR: tested
 			return func(this, a_reloadAll, a_additionalFlags, a_excludeFlags);
 		}
 
@@ -4679,7 +4679,7 @@ namespace RE
 		std::int32_t InitializeChairBedQuickPosition()
 		{
 			using func_t = decltype(&Actor::InitializeChairBedQuickPosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(916591, 2229727) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(916591, 2229727) };  // VR: tested
 			return func(this);
 		}
 
@@ -4689,7 +4689,7 @@ namespace RE
 		void AddCrimeTrackingFactionCrimeGold(Crime* a_crime)
 		{
 			using func_t = decltype(&Actor::AddCrimeTrackingFactionCrimeGold);
-			static REL::Relocation<func_t> func{ REL::RelocationID(893081, 2230103) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(893081, 2230103) };  // VR: tested
 			return func(this, a_crime);
 		}
 
@@ -4700,7 +4700,7 @@ namespace RE
 		bool StartGreetingPlayer(TESTopicInfo* a_topicInfo, bool a_force)
 		{
 			using func_t = decltype(&Actor::StartGreetingPlayer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(993108, 2229774) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(993108, 2229774) };  // VR: tested
 			return func(this, a_topicInfo, a_force);
 		}
 
@@ -4710,7 +4710,7 @@ namespace RE
 		void SetAllowWarpOnFailureInDialogue(bool a_allow)
 		{
 			using func_t = decltype(&Actor::SetAllowWarpOnFailureInDialogue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1060257, 2230317) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1060257, 2230317) };  // VR: tested
 			return func(this, a_allow);
 		}
 
@@ -4720,7 +4720,7 @@ namespace RE
 		bool UpdateQueuedScenegraph()
 		{
 			using func_t = decltype(&Actor::UpdateQueuedScenegraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1256380, 2229778) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1256380, 2229778) };  // VR: tested
 			return func(this);
 		}
 
@@ -4731,7 +4731,7 @@ namespace RE
 		static void CheckLimbExplodeOrDismember(Actor* a_actor, BGSBodyPart* a_part, HitData& a_hit, BGSObjectInstance& a_weapon, bool a_unk5, bool& a_explode, bool& a_dismember)
 		{
 			using func_t = decltype(&Actor::CheckLimbExplodeOrDismember);
-			static REL::Relocation<func_t> func{ REL::RelocationID(568068, 2230574) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(568068, 2230574) };  // VR: tested
 			return func(a_actor, a_part, a_hit, a_weapon, a_unk5, a_explode, a_dismember);
 		}
 

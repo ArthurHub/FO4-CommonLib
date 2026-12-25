@@ -1356,7 +1356,7 @@ namespace RE
 		static bool AddLevItemToActor(TESLevItem* a_item, Actor& a_actor)
 		{
 			using func_t = decltype(&TESLevItem::AddLevItemToActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1331946, 2230799) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1331946, 2230799) };  // VR: tested
 			return func(a_item, a_actor);
 		}
 	};

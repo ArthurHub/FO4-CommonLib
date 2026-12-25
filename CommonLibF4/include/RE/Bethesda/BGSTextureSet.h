@@ -87,7 +87,7 @@ namespace RE
 		static void LoadAndApplyMaterialData(BSGeometry* a_geometry)
 		{
 			using func_t = decltype(&BSShaderData::LoadAndApplyMaterialData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1172558, 2316351) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1172558, 2316351) };  // VR: tested
 			return func(a_geometry);
 		}
 
@@ -107,7 +107,7 @@ namespace RE
 		void SetupDataLightingShader(BSLightingShaderProperty* a_property)
 		{
 			using func_t = decltype(&BSShaderData::SetupDataLightingShader);
-			static REL::Relocation<func_t> func{ REL::RelocationID(559354, 2316342) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(559354, 2316342) };  // VR: tested
 			return func(this, a_property);
 		}
 
@@ -117,7 +117,7 @@ namespace RE
 		void SetupEffectShaderProperty(BSEffectShaderProperty* a_property)
 		{
 			using func_t = decltype(&BSShaderData::SetupEffectShaderProperty);
-			static REL::Relocation<func_t> func{ REL::RelocationID(583873, 2316343) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(583873, 2316343) };  // VR: tested
 			return func(this, a_property);
 		}
 
@@ -127,7 +127,7 @@ namespace RE
 		void SetupShaderFlags(BSShaderProperty* a_property, NiAVObject* a_object, bool a_unk3, bool a_unk4)
 		{
 			using func_t = decltype(&BSShaderData::SetupShaderFlags);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1253344, 2316339) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1253344, 2316339) };  // VR: tested
 			return func(this, a_property, a_object, a_unk3, a_unk4);
 		}
 
@@ -137,7 +137,7 @@ namespace RE
 		void CopyTemplateData(const BSShaderData& a_source)
 		{
 			using func_t = decltype(&BSShaderData::CopyTemplateData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1570304, 2316354) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1570304, 2316354) };  // VR: tested
 			return func(this, a_source);
 		}
 
@@ -147,7 +147,7 @@ namespace RE
 		[[nodiscard]] bool LoadFromJSONStream(const char* a_text, BSShaderManager::ShaderEnum a_shader)
 		{
 			using func_t = decltype(&BSShaderData::LoadFromJSONStream);
-			static REL::Relocation<func_t> func{ REL::RelocationID(656029, 2316348) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(656029, 2316348) };  // VR: tested
 			return func(this, a_text, a_shader);
 		}
 

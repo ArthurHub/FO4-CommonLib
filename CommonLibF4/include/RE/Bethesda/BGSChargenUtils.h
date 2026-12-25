@@ -52,7 +52,7 @@ namespace RE
 			void Reset()
 			{
 				using func_t = decltype(&FaceGenData::Reset);
-				static REL::Relocation<func_t> func{ REL::RelocationID(706094, 2209499) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(706094, 2209499) };  // VR: tested
 				return func(this);
 			}
 
@@ -126,7 +126,7 @@ namespace RE
 		inline void PrepareHeadPartForShaders(BSFaceGenNiNode* a_faceNode, BGSHeadPart* a_headPart, TESNPC* a_npc, void* a_pending)
 		{
 			using func_t = decltype(&PrepareHeadPartForShaders);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1434907, 2209538) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1434907, 2209538) };  // VR: tested
 			return func(a_faceNode, a_headPart, a_npc, a_pending);
 		}
 
@@ -136,7 +136,7 @@ namespace RE
 		inline void AddHeadPartOnActor(Actor* a_actor, BGSHeadPart* a_headPart)
 		{
 			using func_t = decltype(&AddHeadPartOnActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(913780, 2209545) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(913780, 2209545) };  // VR: tested
 			return func(a_actor, a_headPart);
 		}
 
@@ -146,7 +146,7 @@ namespace RE
 		inline void RemoveHeadPartOnActor(Actor* a_actor, BGSHeadPart* a_headPart)
 		{
 			using func_t = decltype(&RemoveHeadPartOnActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1511806, 2209546) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1511806, 2209546) };  // VR: tested
 			return func(a_actor, a_headPart);
 		}
 
@@ -156,7 +156,7 @@ namespace RE
 		inline void HighlightHair(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&HighlightHair);
-			static REL::Relocation<func_t> func{ REL::RelocationID(410768, 2209554) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(410768, 2209554) };  // VR: tested
 			return func(a_ref);
 		}
 
@@ -166,7 +166,7 @@ namespace RE
 		inline void RemoveHairHighlight(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&RemoveHairHighlight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(611347, 2209552) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(611347, 2209552) };  // VR: tested
 			return func(a_ref);
 		}
 
@@ -176,7 +176,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t QCustomizationBufferSize()
 		{
 			using func_t = decltype(&QCustomizationBufferSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(997515, 2209524) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(997515, 2209524) };  // VR: tested
 			return func();
 		}
 
@@ -186,7 +186,7 @@ namespace RE
 		[[nodiscard]] inline bool PollFaceCustomizationLoads(FaceGenData& a_data)
 		{
 			using func_t = decltype(&PollFaceCustomizationLoads);
-			static REL::Relocation<func_t> func{ REL::RelocationID(114103, 2209526) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(114103, 2209526) };  // VR: tested
 			return func(a_data);
 		}
 
@@ -197,7 +197,7 @@ namespace RE
 		inline void RenderFaceCustomizationTextures(FaceGenData& a_data, void* a_buffer)
 		{
 			using func_t = decltype(&RenderFaceCustomizationTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(459377, 2209527) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(459377, 2209527) };  // VR: tested
 			return func(a_data, a_buffer);
 		}
 	}

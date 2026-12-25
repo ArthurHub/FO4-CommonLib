@@ -19,7 +19,7 @@ namespace RE
 		[[nodiscard]] float GetDistanceSquared(const BGSWorldLocation& a_other) const
 		{
 			using func_t = decltype(&BGSWorldLocation::GetDistanceSquared);
-			static REL::Relocation<func_t> func{ REL::RelocationID(56882, 2199849) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(56882, 2199849) };  // VR: tested
 			return func(this, a_other);
 		}
 

@@ -23,7 +23,7 @@ namespace RE
 		void Add(NiAVObject* a_object, const NiBound& a_bound, std::uint32_t a_flags)
 		{
 			using func_t = decltype(&BSCullingGroup::Add);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1175493, 2275917) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1175493, 2275917) };  // VR: tested
 			return func(this, a_object, a_bound, a_flags);
 		}
 	};
@@ -108,7 +108,7 @@ namespace RE
 		 */
 		[[nodiscard]] static Setting* GetUsePreCulledObjects()
 		{
-			static REL::Relocation<Setting*> data{ REL::VariantID(1252712, 2677863, 0x391D828, 4784531) };  // VR: checked
+			static REL::Relocation<Setting*> data{ REL::VariantID(1252712, 2677863, 0x391D828, 4784531) };  // VR: tested
 			return data.get();
 		}
 
@@ -129,7 +129,7 @@ namespace RE
 		static void AddToRainCullingGroup(BSCullingGroup* a_group)
 		{
 			using func_t = decltype(&BSPreCulledObjects::AddToRainCullingGroup);
-			static REL::Relocation<func_t> func{ REL::VariantID(410310, 2317329, 0x27E12C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(410310, 2317329, 0x27E12C0) };  // VR: tested
 			return func(a_group);
 		}
 
@@ -142,7 +142,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSTArray<std::uint32_t>& GetVisibleObjects()
 		{
-			static REL::Relocation<BSTArray<std::uint32_t>*> data{ REL::RelocationID(1370583, 2712646) };  // VR: checked
+			static REL::Relocation<BSTArray<std::uint32_t>*> data{ REL::RelocationID(1370583, 2712646) };  // VR: tested
 			return *data;
 		}
 
@@ -163,7 +163,7 @@ namespace RE
 		static void UpdateIDto3DMap(std::uint32_t a_id, NiAVObject* a_object)
 		{
 			using func_t = decltype(&BSPreCulledObjects::UpdateIDto3DMap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1162647, 2317305) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1162647, 2317305) };  // VR: tested
 			return func(a_id, a_object);
 		}
 
@@ -173,7 +173,7 @@ namespace RE
 		static void AddVisibilityCallBackForID(std::uint32_t a_id, const VisibilityCallback& a_callback)
 		{
 			using func_t = decltype(&BSPreCulledObjects::AddVisibilityCallBackForID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(350676, 2317306) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(350676, 2317306) };  // VR: tested
 			return func(a_id, a_callback);
 		}
 
@@ -183,7 +183,7 @@ namespace RE
 		static void AddVisibilityCallBackForObj(NiAVObject* a_object, const VisibilityCallback& a_callback)
 		{
 			using func_t = decltype(&BSPreCulledObjects::AddVisibilityCallBackForObj);
-			static REL::Relocation<func_t> func{ REL::RelocationID(388959, 2317309) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(388959, 2317309) };  // VR: tested
 			return func(a_object, a_callback);
 		}
 
@@ -193,7 +193,7 @@ namespace RE
 		static void RemoveVisibilityCallBackForID(std::uint32_t a_id)
 		{
 			using func_t = decltype(&BSPreCulledObjects::RemoveVisibilityCallBackForID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(136788, 2317308) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(136788, 2317308) };  // VR: tested
 			return func(a_id);
 		}
 
@@ -203,7 +203,7 @@ namespace RE
 		static void RemoveVisibilityCallBackForObj(NiAVObject* a_object)
 		{
 			using func_t = decltype(&BSPreCulledObjects::RemoveVisibilityCallBackForObj);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1080001, 2317310) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1080001, 2317310) };  // VR: tested
 			return func(a_object);
 		}
 

@@ -4719,7 +4719,7 @@ namespace RE
 		[[nodiscard]] bool CompareListForUI(const ExtraDataList& a_other)
 		{
 			using func_t = decltype(&ExtraDataList::CompareListForUI);
-			static REL::Relocation<func_t> func{ REL::RelocationID(744864, 2190100) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(744864, 2190100) };  // VR: tested
 			return func(this, a_other);
 		}
 

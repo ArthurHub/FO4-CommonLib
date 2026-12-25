@@ -306,7 +306,7 @@ namespace RE
 		inline void DoActorToFurnitureSwap(Actor& a_actor, TESObjectREFR& a_furniture, std::uint32_t a_processType)
 		{
 			using func_t = decltype(&DoActorToFurnitureSwap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1050084, 2219466) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1050084, 2219466) };  // VR: tested
 			return func(a_actor, a_furniture, a_processType);
 		}
 
@@ -317,7 +317,7 @@ namespace RE
 		inline void SwitchFromPowerArmorStart(Actor& a_actor)
 		{
 			using func_t = decltype(&SwitchFromPowerArmorStart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(550299, 2219450) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(550299, 2219450) };  // VR: tested
 			return func(a_actor);
 		}
 
@@ -328,7 +328,7 @@ namespace RE
 		[[nodiscard]] inline TESObjectARMO* GetPowerArmorArmorObject(Actor& a_actor, bool a_byRace)
 		{
 			using func_t = decltype(&GetPowerArmorArmorObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(121828, 2219424) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(121828, 2219424) };  // VR: tested
 			return func(a_actor, a_byRace);
 		}
 

@@ -135,7 +135,7 @@ namespace RE
 				[[nodiscard]] Entry* GetFirstEntryForSlot(EntrySlot a_slot)
 				{
 					using func_t = decltype(&Groups::GetFirstEntryForSlot);
-					static REL::Relocation<func_t> func{ REL::RelocationID(672616, 2196538) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(672616, 2196538) };  // VR: tested
 					return func(this, a_slot);
 				}
 
@@ -252,7 +252,7 @@ namespace RE
 			[[nodiscard]] Entry* GetEntryByID(std::uint16_t a_templateID)
 			{
 				using func_t = decltype(&Entries::GetEntryByID);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1292903, 2196508) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1292903, 2196508) };  // VR: tested
 				return func(this, a_templateID);
 			}
 
@@ -267,7 +267,7 @@ namespace RE
 		[[nodiscard]] inline EntryType GetEntryType(EntrySlot a_slot)
 		{
 			using func_t = decltype(&GetEntryType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(615828, 2196504) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(615828, 2196504) };  // VR: tested
 			return func(a_slot);
 		}
 	}

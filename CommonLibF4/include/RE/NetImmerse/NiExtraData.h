@@ -253,7 +253,7 @@ namespace RE
 		[[nodiscard]] bool Update(float a_delta, bool a_blink)
 		{
 			using func_t = decltype(&BSFaceGenAnimationData::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(3139, 2209139) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(3139, 2209139) };  // VR: tested
 			return func(this, a_delta, a_blink);
 		}
 
@@ -263,7 +263,7 @@ namespace RE
 		void SetDead(bool a_dead, bool a_blend)
 		{
 			using func_t = decltype(&BSFaceGenAnimationData::SetDead);
-			static REL::Relocation<func_t> func{ REL::RelocationID(110770, 2209135) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(110770, 2209135) };  // VR: tested
 			return func(this, a_dead, a_blend);
 		}
 
@@ -522,7 +522,7 @@ namespace RE
 		 */
 		[[nodiscard]] static const BSFixedString& GetExtraDataName()
 		{
-			static REL::Relocation<BSFixedString*> name{ REL::RelocationID(1145300, 2712853) };  // VR: checked
+			static REL::Relocation<BSFixedString*> name{ REL::RelocationID(1145300, 2712853) };  // VR: tested
 			return *name;
 		}
 
@@ -539,7 +539,7 @@ namespace RE
 		void BuildTriShapeData(BSTriShape& a_shape, BSFadeNode* a_fadeNode)
 		{
 			using func_t = decltype(&BSPackedCombinedGeomDataExtra::BuildTriShapeData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(503821, 2318210) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(503821, 2318210) };  // VR: tested
 			return func(this, a_shape, a_fadeNode);
 		}
 
@@ -549,7 +549,7 @@ namespace RE
 		void BuildMergeInstancedTriShapeData(BSMergeInstancedTriShape& a_shape, BSFadeNode* a_fadeNode)
 		{
 			using func_t = decltype(&BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(657056, 2318211) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(657056, 2318211) };  // VR: tested
 			return func(this, a_shape, a_fadeNode);
 		}
 
@@ -560,7 +560,7 @@ namespace RE
 		[[nodiscard]] bool ShouldUseMergeInstancedTriShape() const
 		{
 			using func_t = decltype(&BSPackedCombinedGeomDataExtra::ShouldUseMergeInstancedTriShape);
-			static REL::Relocation<func_t> func{ REL::RelocationID(982241, 2318213) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(982241, 2318213) };  // VR: tested
 			return func(this);
 		}
 
