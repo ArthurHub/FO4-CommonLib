@@ -3,6 +3,7 @@
 #include "RE/Bethesda/AITimeStamp.h"
 #include "RE/Bethesda/BGSDefaultObjectManager.h"
 #include "RE/Bethesda/BGSInventoryItem.h"
+#include "RE/Bethesda/BSContainer.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
@@ -4164,6 +4165,16 @@ namespace RE
 		}
 
 		/**
+		 * Calls a_visitor with each spell the actor has: its own added ones, then its base's and its race's.
+		 */
+		void ForEachSpell(ForEachSpellVisitor& a_visitor)
+		{
+			using func_t = decltype(&Actor::ForEachSpell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(79844, 2231310) };  // VR: checked
+			return func(this, a_visitor);
+		}
+
+		/**
 		 * Whether the actor has the spell from its base, its race or its own added ones.
 		 */
 		[[nodiscard]] bool HasSpell(SpellItem* a_spell)
@@ -4653,8 +4664,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::Actor__ForEachSpellVisitor };
 
 		// add
-		virtual ~ForEachSpellVisitor();  // 00
-		virtual void Unk_01();           // 01
+		virtual ~ForEachSpellVisitor() = default;                               // 00
+		virtual BSContainer::ForEachResult operator()(SpellItem* a_spell) = 0;  // 01
 	};
 	static_assert(sizeof(Actor::ForEachSpellVisitor) == 0x8);
 
