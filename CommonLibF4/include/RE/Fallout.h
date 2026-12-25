@@ -32,6 +32,7 @@
 #include "RE/Bethesda/BGSFootstepManager.h"
 #include "RE/Bethesda/BGSGameWarningsHandler.h"
 #include "RE/Bethesda/BGSGamebryoSequenceGeneratorHolderSingleton.h"
+#include "RE/Bethesda/BGSGrassManager.h"
 #include "RE/Bethesda/BGSHeadPart.h"
 #include "RE/Bethesda/BGSImpactManager.h"
 #include "RE/Bethesda/BGSInventoryInterface.h"
