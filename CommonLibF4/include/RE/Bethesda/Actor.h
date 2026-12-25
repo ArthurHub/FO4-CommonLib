@@ -639,6 +639,11 @@ namespace RE
 		T nodeLocationArray[3];  // 00
 	};
 
+	/**
+	 * VR's offsets from clothExtraDataCache on are 8 above the flat ones in the comments. currentIdle is the running package's
+	 * pick from its idle collection, not the idle that plays: PlayIdle leaves it alone. During play nothing writes
+	 * lastIdlePlayed: a process starts with null, and a loaded save sets it.
+	 */
 	struct MiddleHighProcessData
 	{
 	public:
