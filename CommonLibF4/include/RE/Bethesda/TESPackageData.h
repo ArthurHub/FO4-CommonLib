@@ -39,12 +39,15 @@ namespace RE
 		 */
 		[[nodiscard]] TESPackage* GetParentTemplate() const
 		{
-			return *reinterpret_cast<TESPackage* const*>(unk08 + 0x28);
+			return parentTemplate;
 		}
 
 		// members
-		std::uint8_t unk08[0x38];  // 08
+		std::uint8_t unk08[0x28];     // 08
+		TESPackage*  parentTemplate;  // 30
+		std::uint8_t unk38[0x8];      // 38
 	};
+	static_assert(offsetof(TESCustomPackageData, parentTemplate) == 0x30);
 	static_assert(sizeof(TESCustomPackageData) == 0x40);
 
 	/**
