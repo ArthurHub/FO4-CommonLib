@@ -293,8 +293,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialSkinTint };
 
 		// members
-		std::uint64_t unkC0;  // C0
-		std::uint64_t unkC8;  // C8
+		NiColorA tintColor;  // C0 (VR B0) - RENAMED: unkC0 and unkC8 were its halves
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
 	static_assert(sizeof(BSLightingShaderMaterialSkinTint) == 0xC0);
@@ -303,7 +302,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 * A BSLightingShaderMaterialBase of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderMaterialDismemberment :
 		public BSLightingShaderMaterialBase  // 00
@@ -313,7 +312,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialDismemberment };
 
 		// members
-		std::uint8_t unkC0[0x8];  // C0 (VR B0)
+		NiPointer<NiTexture> texture;  // C0 (VR B0) - the texture set's kHeight; RENAMED: was unkC0
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSLightingShaderMaterialDismemberment) == 0xB8);
@@ -322,7 +321,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 * A BSLightingShaderMaterialBase of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderMaterialEye :
 		public BSLightingShaderMaterialBase  // 00
@@ -332,7 +331,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialEye };
 
 		// members
-		std::uint8_t unkC0[0x30];  // C0 (VR B0)
+		// RENAMED: unkC0 was all of them.
+		NiPointer<NiTexture> envTexture;      // C0 (VR B0) - the texture set's kEnv
+		NiPointer<NiTexture> envMaskTexture;  // C8 (VR B8)
+		NiPoint3             eyeCenter[2];    // D0 (VR C0) - left, right
+		float                envMapScale;     // E8 (VR D8)
+		std::uint32_t        padEC;           // EC (VR DC)
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSLightingShaderMaterialEye) == 0xE0);
@@ -341,7 +345,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 * A BSLightingShaderMaterialBase of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderMaterialHairTint :
 		public BSLightingShaderMaterialBase  // 00
@@ -351,7 +355,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialHairTint };
 
 		// members
-		std::uint8_t unkC0[0x10];  // C0 (VR B0)
+		NiColor       tintColor;  // C0 (VR B0) - RENAMED: unkC0 was this and the padding
+		std::uint32_t padCC;      // CC (VR BC)
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSLightingShaderMaterialHairTint) == 0xC0);
@@ -398,7 +403,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 * A BSLightingShaderMaterialBase of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderMaterialMultiLayerParallax :
 		public BSLightingShaderMaterialBase  // 00
@@ -408,7 +413,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialMultiLayerParallax };
 
 		// members
-		std::uint8_t unkC0[0x30];  // C0 (VR B0)
+		// RENAMED: unkC0 was all of them. The floats' names are the NIF format's.
+		NiPointer<NiTexture> layerTexture;         // C0 (VR B0) - the texture set's kMultilayer
+		NiPointer<NiTexture> envTexture;           // C8 (VR B8) - the texture set's kEnv
+		NiPointer<NiTexture> envMaskTexture;       // D0 (VR C0)
+		float                innerLayerThickness;  // D8 (VR C8)
+		float                refractionScale;      // DC (VR CC)
+		NiPoint2             innerLayerScale;      // E0 (VR D0)
+		float                envMapScale;          // E8 (VR D8)
+		std::uint32_t        padEC;                // EC (VR DC)
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSLightingShaderMaterialMultiLayerParallax) == 0xE0);
@@ -417,7 +430,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 * A BSLightingShaderMaterialBase of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderMaterialParallax :
 		public BSLightingShaderMaterialBase  // 00
@@ -427,7 +440,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialParallax };
 
 		// members
-		std::uint8_t unkC0[0x8];  // C0 (VR B0)
+		NiPointer<NiTexture> heightTexture;  // C0 (VR B0) - the texture set's kHeight; RENAMED: was unkC0
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSLightingShaderMaterialParallax) == 0xB8);
@@ -436,7 +449,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 * A BSLightingShaderMaterialBase of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderMaterialParallaxOcc :
 		public BSLightingShaderMaterialBase  // 00
@@ -446,7 +459,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialParallaxOcc };
 
 		// members
-		std::uint8_t unkC0[0x10];  // C0 (VR B0)
+		// RENAMED: unkC0 was all of them. The floats' names are the NIF format's.
+		NiPointer<NiTexture> heightTexture;  // C0 (VR B0) - the texture set's kHeight
+		float                maxPasses;      // C8 (VR B8)
+		float                scale;          // CC (VR BC)
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSLightingShaderMaterialParallaxOcc) == 0xC0);
@@ -455,7 +471,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 * A BSLightingShaderMaterialBase of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderMaterialSnow :
 		public BSLightingShaderMaterialBase  // 00
@@ -465,7 +481,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialSnow };
 
 		// members
-		std::uint8_t unkC0[0x10];  // C0 (VR B0)
+		NiColorA sparkleParams;  // C0 (VR B0) - four floats; RENAMED: was unkC0
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSLightingShaderMaterialSnow) == 0xC0);
