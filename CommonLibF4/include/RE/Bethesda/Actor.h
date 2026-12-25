@@ -3250,8 +3250,9 @@ namespace RE
 
 		// Starts combat with the target at once, on the calling thread; a_commandingActor is the actor commanding the
 		// attack, null for an actor attacking on its own account (Papyrus Actor.StartCombat). Does nothing to an
-		// actor already in combat with the target.
-		void StartCombat(Actor* a_target, Actor* a_commandingActor = nullptr)
+		// actor already in combat with the target. False when the actor refuses: the player, or one that is dead, down or
+		// ignores combat.
+		bool StartCombat(Actor* a_target, Actor* a_commandingActor = nullptr)
 		{
 			using func_t = decltype(&Actor::StartCombat);
 			static REL::Relocation<func_t> func{ REL::RelocationID(765218, 2231078) };  // VR: tested
