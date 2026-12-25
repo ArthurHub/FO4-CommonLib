@@ -95,14 +95,14 @@ namespace RE
 		{
 		public:
 			/**
-			 * The skin's bones: the array at bonesData. Null for a bone that only the flattened bone tree holds.
+			 * The skin's bones. Null for a bone that only the flattened bone tree holds.
 			 */
-			[[nodiscard]] BSTArray<NiAVObject*>& GetBones() noexcept { return *reinterpret_cast<BSTArray<NiAVObject*>*>(&bonesData); }
+			[[nodiscard]] BSTArray<NiAVObject*>& GetBones() noexcept { return bones; }
 
 			/**
-			 * The world transform of each bone: the array at boneWorldXformData.
+			 * The world transform of each bone.
 			 */
-			[[nodiscard]] BSTArray<NiTransform*>& GetBoneWorldTransforms() noexcept { return *reinterpret_cast<BSTArray<NiTransform*>*>(&boneWorldXformData); }
+			[[nodiscard]] BSTArray<NiTransform*>& GetBoneWorldTransforms() noexcept { return worldTransforms; }
 
 			/**
 			 * Copies a scale for each of the skin's bones into it.
@@ -142,23 +142,8 @@ namespace RE
 				return func(this, a_bound);
 			}
 
-			// +0x10: the bones, a BSTArray<NiAVObject*>: see GetBones
-			// GetSkinnedVertex reads: *(ptr*)(skinInst + 0x28) + boneIdx * 8
-			// Note: GetSkinnedVertex uses +0x28 which reads bones.data for bone lookups
-			void*         bonesData;   // 10 — pointer to bone NiNode* array
-			std::uint32_t bonesCount;  // 18 — the array's capacity, not the count
-			std::uint32_t pad1C;       // 1C
-
-			std::uint32_t bonesCapacity;  // 20 — the array's size: the number of bones
-			std::uint32_t pad24;          // 24
-
-			// +0x28: the bones' world transforms, a BSTArray<NiTransform*>: see GetBoneWorldTransforms
-			void*         boneWorldXformData;   // 28 — pointer to bone world transform array
-			std::uint32_t boneWorldXformCount;  // 30 — the array's capacity, not the count
-			std::uint32_t pad34;                // 34
-
-			std::uint32_t boneWorldXformCapacity;  // 38 — the array's size
-			std::uint32_t pad3C;                   // 3C
+			BSTArray<NiAVObject*>  bones;            // 10 - null for a bone that only the flattened bone tree holds
+			BSTArray<NiTransform*> worldTransforms;  // 28
 
 			// +0x40: Pointer to BSSkin::BoneData (shared skin-to-bone transforms)
 			// GetSkinnedVertex accesses: *(ptr*)(skinInst + 0x40) → boneData+0x10
