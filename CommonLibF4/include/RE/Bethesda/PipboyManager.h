@@ -263,6 +263,46 @@ namespace RE
 			return func(this, a_enable);
 		}
 
+		/**
+		 * A strong burst of static on the Pip-Boy's screen. Nothing without the Pip-Boy's renderer.
+		 */
+		void TriggerLargeBurst()
+		{
+			using func_t = decltype(&PipboyManager::TriggerLargeBurst);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1159120, 2225472) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * A weak burst of static, as TriggerLargeBurst.
+		 */
+		void TriggerSmallBurst()
+		{
+			using func_t = decltype(&PipboyManager::TriggerSmallBurst);
+			static REL::Relocation<func_t> func{ REL::RelocationID(627297, 2225473) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * A shudder of the Pip-Boy's picture. Nothing without the Pip-Boy's renderer.
+		 */
+		void TriggerShudder()
+		{
+			using func_t = decltype(&PipboyManager::TriggerShudder);
+			static REL::Relocation<func_t> func{ REL::RelocationID(95048, 2225474) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * A roll of the Pip-Boy's picture. Nothing without the Pip-Boy's renderer.
+		 */
+		void TriggerVHold()
+		{
+			using func_t = decltype(&PipboyManager::TriggerVHold);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1145232, 2225475) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSSoundHandle                            pipboyHumSound;          // 01C
 		BSTPoint2<float>                         inputVector;             // 024

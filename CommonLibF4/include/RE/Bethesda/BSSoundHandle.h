@@ -2,6 +2,7 @@
 
 namespace RE
 {
+	class BSISoundCategory;
 	class BSISoundOutputModel;
 	class NiAVObject;
 	class NiPoint3;
@@ -198,10 +199,61 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Moves the playback to a_milliseconds from the sound's start. Nothing for an empty handle.
+		 */
+		void Seek(std::uint64_t a_milliseconds)
+		{
+			using func_t = decltype(&BSSoundHandle::Seek);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1524823, 2267068) };  // VR: checked
+			return func(this, a_milliseconds);
+		}
+
+		/**
+		 * Moves the sound to another category, whose volume it follows then. Nothing for an empty handle.
+		 */
+		void SetSoundCategory(BSISoundCategory* a_category, std::uint16_t a_unk2)
+		{
+			using func_t = decltype(&BSSoundHandle::SetSoundCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1140884, 2267052) };  // VR: checked
+			return func(this, a_category, a_unk2);
+		}
+
 		// members
 		std::uint32_t soundID{ static_cast<std::uint32_t>(-1) };  // 0 - -1 for none
 		bool          assumeSuccess{ false };                     // 4
 		std::int8_t   state{ 0 };                                 // 5 - ASSUMED_STATE
 	};
 	static_assert(sizeof(BSSoundHandle) == 0x8);
+
+	/**
+	 * Changes a sound category together with the sounds that play in it, which BSISoundCategory's own setters leave as they are.
+	 */
+	class BSSoundCategoryHandle
+	{
+	public:
+		/**
+		 * Sets the category's playback speed, 1 the plain one.
+		 */
+		void SetFrequency(float a_frequency)
+		{
+			using func_t = decltype(&BSSoundCategoryHandle::SetFrequency);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1437963, 2267421) };  // VR: checked
+			return func(this, a_frequency);
+		}
+
+		/**
+		 * Sets the category's volume, 0 to 1.
+		 */
+		void SetVolume(float a_volume)
+		{
+			using func_t = decltype(&BSSoundCategoryHandle::SetVolume);
+			static REL::Relocation<func_t> func{ REL::VariantID(826593, 2267420, 0x1B70CA0) };  // VR: checked
+			return func(this, a_volume);
+		}
+
+		// members
+		BSISoundCategory* category{ nullptr };  // 0
+	};
+	static_assert(sizeof(BSSoundCategoryHandle) == 0x8);
 }

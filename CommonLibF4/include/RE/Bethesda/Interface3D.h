@@ -403,6 +403,16 @@ namespace RE
 				return func(this, a_colorFXInfos, a_backgroundFXInfos);
 			}
 
+			/**
+			 * The point a_depth in front of the renderer's camera, through a point of its screen.
+			 */
+			void GetWorldPointFromScreenPoint(NiPoint3& a_world, const NiPoint2& a_screen, float a_depth, bool a_unk4)
+			{
+				using func_t = decltype(&Renderer::GetWorldPointFromScreenPoint);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1329675, 2222554) };  // VR: checked
+				return func(this, a_world, a_screen, a_depth, a_unk4);
+			}
+
 			// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 			BSFixedString unk000;  // VR 000

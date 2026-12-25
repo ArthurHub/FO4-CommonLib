@@ -99,6 +99,7 @@ set(SOURCES
 	include/RE/Bethesda/BSDistantObjectInstanceDataBlock.h
 	include/RE/Bethesda/BSExtraData.h
 	include/RE/Bethesda/BSFaceGenDB.h
+	include/RE/Bethesda/BSFaceGenManager.h
 	include/RE/Bethesda/BSFaceGenModel.h
 	include/RE/Bethesda/BSFadeNode.h
 	include/RE/Bethesda/BSFixedString.h
@@ -155,6 +156,7 @@ set(SOURCES
 	include/RE/Bethesda/BSPointerHandle.h
 	include/RE/Bethesda/BSPortalGraph.h
 	include/RE/Bethesda/BSPreCulledObjects.h
+	include/RE/Bethesda/BSPrecomputedVisibility.h
 	include/RE/Bethesda/BSProceduralLightningController.h
 	include/RE/Bethesda/BSQueuedResourceCollectionBase.h
 	include/RE/Bethesda/BSRagdollContactListenerModifierInterface.h
@@ -427,6 +429,7 @@ set(SOURCES
 	include/RE/Bethesda/MiscStatManager.h
 	include/RE/Bethesda/MobIterOperator.h
 	include/RE/Bethesda/ModManager.h
+	include/RE/Bethesda/ModelLoader.h
 	include/RE/Bethesda/Movement.h
 	include/RE/Bethesda/MovementAgent.h
 	include/RE/Bethesda/MovementAgentActorAvoider.h
@@ -476,6 +479,7 @@ set(SOURCES
 	include/RE/Bethesda/SDirectory2.h
 	include/RE/Bethesda/SWFToCodeFunctionHandler.h
 	include/RE/Bethesda/SaveLoadMagicCasterVisitor.h
+	include/RE/Bethesda/ScreenShot.h
 	include/RE/Bethesda/ScreenSplatter.h
 	include/RE/Bethesda/Script.h
 	include/RE/Bethesda/SeenData.h

@@ -57,6 +57,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Makes a_speaker the one the dialogue menu's conversation is with. Nothing for a reference without 3D.
+		 */
+		void SetSpeaker(TESObjectREFR* a_speaker)
+		{
+			using func_t = decltype(&MenuTopicManager::SetSpeaker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(888070, 2227152) };  // VR: checked
+			return func(this, a_speaker);
+		}
+
 		// members
 		BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> speaker;                       // 14
 		BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> lastSpeaker;                   // 18

@@ -244,6 +244,16 @@ namespace RE
 			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
 		}
 
+		/**
+		 * Closes the open menus, as a load does.
+		 */
+		void CloseAllMenus()
+		{
+			using func_t = decltype(&UI::CloseAllMenus);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492152, 2284769) };  // VR: checked
+			return func(this);
+		}
+
 		// members, at 1.10.x's and VR's offsets
 		BSTArray<BSFixedString>                releasedMovies;              // 178
 		BSTArray<Scaleform::Ptr<IMenu>>        menuStack;                   // 190

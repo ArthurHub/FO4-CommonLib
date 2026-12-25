@@ -36,6 +36,7 @@ namespace RE
 	namespace InventoryInterface
 	{
 		struct FavoriteChangedEvent;
+		struct Handle;
 	}
 
 	class __declspec(novtable) FavoritesManager :
@@ -92,6 +93,37 @@ namespace RE
 			using func_t = decltype(&FavoritesManager::ClearCurrentAmmoCount);
 			static REL::Relocation<func_t> func{ REL::VariantID(541959, 2248745, 0x12F2060) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Whether an object can go on a favorite slot.
+		 */
+		[[nodiscard]] bool CanFavorite(const TESBoundObject* a_object)
+		{
+			using func_t = decltype(&FavoritesManager::CanFavorite);
+			static REL::Relocation<func_t> func{ REL::RelocationID(223895, 2248743) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		/**
+		 * Puts stacks of the player's a_item on a slot (a FAVORITE_SLOT), in place of what is there; slot -2 takes them off
+		 * theirs.
+		 */
+		void SetQuickkeyItem(InventoryInterface::Handle& a_item, BSTArray<std::uint32_t>& a_stackIDs, std::int32_t a_slot)
+		{
+			using func_t = decltype(&FavoritesManager::SetQuickkeyItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1405302, 2248747) };  // VR: checked
+			return func(this, a_item, a_stackIDs, a_slot);
+		}
+
+		/**
+		 * Tags a component for search, or takes its tag away.
+		 */
+		void ToggleComponentFavorite(TESBoundObject* a_component)
+		{
+			using func_t = decltype(&FavoritesManager::ToggleComponentFavorite);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1084401, 2248750) };  // VR: checked
+			return func(this, a_component);
 		}
 
 		// members

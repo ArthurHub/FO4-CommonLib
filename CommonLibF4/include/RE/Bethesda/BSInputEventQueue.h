@@ -5,6 +5,8 @@
 
 namespace RE
 {
+	class BSInputEventReceiver;
+
 	/**
 	 * The game's input event queue. Input devices add their events to it as they poll, and each BSInputEventReceiver is
 	 * handed the events newer than its own time code (currInputTimeCount), so an event added from the main thread
@@ -71,6 +73,26 @@ namespace RE
 			using func_t = decltype(&BSInputEventQueue::AddThumbstickEvent);
 			static REL::Relocation<func_t> func{ REL::VariantID(1478538, 2268427, 0x1BBA4F0) };  // VR: tested
 			return func(this, a_deviceID, a_idCode, a_x, a_y, a_prevDir, a_currDir);
+		}
+
+		/**
+		 * Links an event at the queue's end by its next pointer. The caller keeps owning it.
+		 */
+		void PushOntoInputQueue(InputEvent* a_event)
+		{
+			using func_t = decltype(&BSInputEventQueue::PushOntoInputQueue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1011775, 2268431) };  // VR: checked
+			return func(this, a_event);
+		}
+
+		/**
+		 * Hands a_receiver the queue's events, as the game does once a frame for each of its own receivers.
+		 */
+		void StartInputProcessing(BSInputEventReceiver& a_receiver)
+		{
+			using func_t = decltype(&BSInputEventQueue::StartInputProcessing);
+			static REL::Relocation<func_t> func{ REL::RelocationID(282649, 2268421) };  // VR: checked
+			return func(this, a_receiver);
 		}
 	};
 }

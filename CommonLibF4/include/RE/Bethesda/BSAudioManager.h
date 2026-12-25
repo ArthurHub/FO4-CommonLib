@@ -252,6 +252,58 @@ namespace RE
 			return func(this, a_volume);
 		}
 
+		/**
+		 * Stops every sound. The game passes false and 1000.
+		 */
+		void KillAll(bool a_unk1, std::uint64_t a_milliseconds)
+		{
+			using func_t = decltype(&BSAudioManager::KillAll);
+			static REL::Relocation<func_t> func{ REL::RelocationID(580105, 2267108) };  // VR: checked
+			return func(this, a_unk1, a_milliseconds);
+		}
+
+		/**
+		 * Turns the cache of loaded sounds on or off (State::kCacheEnabled). Off also empties it.
+		 */
+		void SetCacheEnabled(bool a_enabled)
+		{
+			using func_t = decltype(&BSAudioManager::SetCacheEnabled);
+			static REL::Relocation<func_t> func{ REL::VariantID(1069235, 2267165, 0x1B4FA50) };  // VR: checked
+			return func(this, a_enabled);
+		}
+
+		/**
+		 * Empties the cache of loaded sounds. 1.10.984 and later have this only as a part of SetCacheEnabled, which does it here.
+		 */
+		void ClearCache()
+		{
+			const bool enabled = stateFlags.any(State::kCacheEnabled);
+			SetCacheEnabled(false);
+			if (enabled) {
+				SetCacheEnabled(true);
+			}
+		}
+
+		/**
+		 * Stops the audio thread until ResumeAudioThread, and waits for it to stop.
+		 */
+		void SuspendAudioThread()
+		{
+			using func_t = decltype(&BSAudioManager::SuspendAudioThread);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1366970, 2267100) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Lets the audio thread run again.
+		 */
+		void ResumeAudioThread()
+		{
+			using func_t = decltype(&BSAudioManager::ResumeAudioThread);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1274072, 2267101) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::int32_t                                              messageListIndex;            // 000
 		std::int32_t                                              messageProcessingListIndex;  // 004

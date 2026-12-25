@@ -180,6 +180,56 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The first of the queued attacks, the one played now. False, with a_command empty, when none is queued.
+		 */
+		bool GetCurrentAction(BSTSmartPointer<VATSCommand>& a_command)
+		{
+			using func_t = decltype(&VATS::GetCurrentAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(711090, 2237193) };  // VR: checked
+			return func(this, a_command);
+		}
+
+		/**
+		 * How many different targets the queued attacks have.
+		 */
+		[[nodiscard]] std::uint32_t GetQueuedTargetCountUnique()
+		{
+			using func_t = decltype(&VATS::GetQueuedTargetCountUnique);
+			static REL::Relocation<func_t> func{ REL::RelocationID(80708, 2237185) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Ends the playback of the queued attacks. Without a_force it does nothing while the first one's action is 9.
+		 */
+		void QuitVATSPlayback(bool a_force, bool a_unk2, bool a_unk3)
+		{
+			using func_t = decltype(&VATS::QuitVATSPlayback);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1522578, 2237192) };  // VR: checked
+			return func(this, a_force, a_unk2, a_unk3);
+		}
+
+		/**
+		 * Slows time, as Jet does: the slowdown of the world and the player's own. 0 or less ends it.
+		 */
+		void SetMagicTimeSlowdown(float a_world, float a_player)
+		{
+			using func_t = decltype(&VATS::SetMagicTimeSlowdown);
+			static REL::Relocation<func_t> func{ REL::RelocationID(249054, 2237201) };  // VR: checked
+			return func(this, a_world, a_player);
+		}
+
+		/**
+		 * Enters or leaves the playback and sends VATSEvents::ModeChange. VR's also handles a mode 2, which nothing there sets.
+		 */
+		void SetMode(VATS_MODE_ENUM a_mode)
+		{
+			using func_t = decltype(&VATS::SetMode);
+			static REL::Relocation<func_t> func{ REL::VariantID(602086, 2237182, 0x1064F60) };  // VR: checked
+			return func(this, a_mode);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		// FO4VR has no kill camera, and keeps the body part aimed at

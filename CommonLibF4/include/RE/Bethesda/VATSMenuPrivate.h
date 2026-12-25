@@ -35,5 +35,25 @@ namespace RE
 #else
 		static_assert(sizeof(VatsMenuObj) == 0x15E0);
 #endif
+
+		/**
+		 * Whether V.A.T.S. can target the reference now; false for an empty handle or one without 3D.
+		 */
+		[[nodiscard]] inline bool IsValidVATSTarget(const ObjectRefHandle& a_ref, bool a_unk2)
+		{
+			using func_t = bool (*)(const ObjectRefHandle&, bool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(989489, 2224730) };  // VR: checked
+			return func(a_ref, a_unk2);
+		}
+
+		/**
+		 * Whether V.A.T.S. can target the actor now.
+		 */
+		[[nodiscard]] inline bool IsValidVATSTarget(const ActorHandle& a_actor, bool a_unk2)
+		{
+			using func_t = bool (*)(const ActorHandle&, bool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(391948, 2224729) };  // VR: checked
+			return func(a_actor, a_unk2);
+		}
 	}
 }

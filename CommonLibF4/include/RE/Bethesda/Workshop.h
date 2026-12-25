@@ -168,6 +168,46 @@ namespace RE
 				return func(this, a_item);
 			}
 
+			/**
+			 * Takes a_item, with its connections, out of the workshop's power grids.
+			 */
+			void RemoveItem(TESObjectREFR& a_item)
+			{
+				using func_t = decltype(&ExtraData::RemoveItem);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1456203, 2194997) };  // VR: checked
+				return func(this, a_item);
+			}
+
+			/**
+			 * Whether a power grid connects a_item1 and a_item2 with nothing between them.
+			 */
+			[[nodiscard]] bool AreDirectlyConnected(TESObjectREFR& a_item1, TESObjectREFR& a_item2)
+			{
+				using func_t = decltype(&ExtraData::AreDirectlyConnected);
+				static REL::Relocation<func_t> func{ REL::RelocationID(492898, 2195000) };  // VR: checked
+				return func(this, a_item1, a_item2);
+			}
+
+			/**
+			 * Deletes the power grids without items.
+			 */
+			void CleanUpEmptyPowerGrids()
+			{
+				using func_t = decltype(&ExtraData::CleanUpEmptyPowerGrids);
+				static REL::Relocation<func_t> func{ REL::RelocationID(327965, 2195016) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Connects a_item to a power radiator in its range, or ends the wireless connection it has moved out of.
+			 */
+			bool UpdateWirelessConnection(TESObjectREFR& a_item)
+			{
+				using func_t = decltype(&ExtraData::UpdateWirelessConnection);
+				static REL::Relocation<func_t> func{ REL::RelocationID(811213, 2195004) };  // VR: checked
+				return func(this, a_item);
+			}
+
 			// members
 			PowerUtils::PowerGrid*               currentPowerGrid;  // 18
 			BSTArray<PowerUtils::PowerGrid*>     powerGrid;         // 20
@@ -574,8 +614,21 @@ namespace RE
 		}
 
 		// Each pair below adds a sink to the workshop's source of its event and removes it again. The PickRefUpdateEvent
-		// source is the workshop's own, not the player's; ItemScrappedEvent's payload isn't mapped.
-		struct ItemScrappedEvent;
+		// source is the workshop's own, not the player's; ItemScrappedEvent has no fields.
+		struct ItemScrappedEvent
+		{
+		public:
+			/**
+			 * The workshop's source of its scrap event, which has no fields: it says only that something was scrapped.
+			 */
+			[[nodiscard]] static BSTEventSource<ItemScrappedEvent>* GetEventSource()
+			{
+				using func_t = decltype(&ItemScrappedEvent::GetEventSource);
+				static REL::Relocation<func_t> func{ REL::VariantID(348916, 2195291, 0x239E70) };  // VR: checked
+				return func();
+			}
+		};
+		static_assert(std::is_empty_v<ItemScrappedEvent>);
 
 		inline void RegisterForItemRepaired(BSTEventSink<ItemRepairedEvent>* a_sink)
 		{
@@ -895,6 +948,320 @@ namespace RE
 		 * wire code compares a reference's base with it. The name is ours (Buffout 4 calls it the spline endpoint marker).
 		 */
 		inline REL::Relocation<TESObjectSTAT**> SplineEndpointMarker{ REL::RelocationID(1116891, 2690913, 1116891, 4798206) };  // VR: tested
+
+		/**
+		 * The handles of the workbenches of all workshops, the player's or not. The engine's own array: read it on the main
+		 * thread and don't change it.
+		 */
+		[[nodiscard]] inline BSTArray<ObjectRefHandle>* QAllWorkshopsArray()
+		{
+			using func_t = decltype(&QAllWorkshopsArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1151810, 2194992) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * How many of the menu item at a_row and a_column the current workshop can build, to a_count: 999 for the wire. False
+		 * without a recipe there.
+		 */
+		[[nodiscard]] inline bool GetAvailableCount(std::uint32_t& a_count, std::uint32_t a_row, std::uint32_t a_column)
+		{
+			using func_t = decltype(&GetAvailableCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1583245, 2195156) };  // VR: checked
+			return func(a_count, a_row, a_column);
+		}
+
+		/**
+		 * The power the workshop's generators make.
+		 */
+		[[nodiscard]] inline std::int32_t GetGeneratedPower(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetGeneratedPower);
+			static REL::Relocation<func_t> func{ REL::RelocationID(751157, 2194882) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * The food the workshop makes.
+		 */
+		[[nodiscard]] inline std::int32_t GetFood(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetFood);
+			static REL::Relocation<func_t> func{ REL::RelocationID(923535, 2194883) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * The water the workshop makes.
+		 */
+		[[nodiscard]] inline std::int32_t GetWater(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetWater);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1096455, 2194884) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * The workshop's beds.
+		 */
+		[[nodiscard]] inline std::int32_t GetBeds(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetBeds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1269199, 2194885) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * The workshop's defense.
+		 */
+		[[nodiscard]] inline std::int32_t GetSafety(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetSafety);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1441850, 2194886) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * The settlers of the workshop.
+		 */
+		[[nodiscard]] inline std::int32_t GetPopulation(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetPopulation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(32011, 2194887) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * The workshop's happiness.
+		 */
+		[[nodiscard]] inline std::int32_t GetHappiness(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetHappiness);
+			static REL::Relocation<func_t> func{ REL::RelocationID(205300, 2194888) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * Where the workshop's happiness is heading: its target less the happiness now, not the target itself.
+		 */
+		[[nodiscard]] inline std::int32_t GetHappinessTarget(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetHappinessTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(550908, 2194890) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * Writes its ExtraData's offGridItems and powerRating: the grids' capacity less their load, summed up to the first grid
+		 * that leaves the sum at 0 or below.
+		 */
+		inline void CalculatePowerRating(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&CalculatePowerRating);
+			static REL::Relocation<func_t> func{ REL::RelocationID(63358, 2194985) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * Counts the workshop's resources again.
+		 */
+		inline void RecalculateResources(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&RecalculateResources);
+			static REL::Relocation<func_t> func{ REL::RelocationID(730242, 2194984) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * Whether the workshop item a_item can make its resource now.
+		 */
+		[[nodiscard]] inline bool CanProduce(TESObjectREFR& a_item)
+		{
+			using func_t = decltype(&CanProduce);
+			static REL::Relocation<func_t> func{ REL::RelocationID(49501, 2194986) };  // VR: checked
+			return func(a_item);
+		}
+
+		/**
+		 * Whether a_item, which workshop mode can select, is destroyed or a turret without health.
+		 */
+		[[nodiscard]] inline bool ItemNeedsRepair(TESObjectREFR* a_item)
+		{
+			using func_t = decltype(&ItemNeedsRepair);
+			static REL::Relocation<func_t> func{ REL::RelocationID(773277, 2195056) };  // VR: checked
+			return func(a_item);
+		}
+
+		/**
+		 * Whether workshop mode can scrap a_ref.
+		 */
+		[[nodiscard]] inline bool WorkshopCanScrapRef(TESObjectREFR& a_ref, bool a_unk2)
+		{
+			using func_t = decltype(&WorkshopCanScrapRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(431436, 2194959) };  // VR: checked
+			return func(a_ref, a_unk2);
+		}
+
+		/**
+		 * Whether workshop mode can put a_ref into the workshop's storage.
+		 */
+		[[nodiscard]] inline bool CanStoreRef(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&CanStoreRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(829383, 2195195) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * CanStoreRef for the selected item (PlacementItem).
+		 */
+		[[nodiscard]] inline bool CanStorePlacementItem()
+		{
+			using func_t = decltype(&CanStorePlacementItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(1188514, 2194963, 0x204660) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Whether PlacementItem can be picked up to be moved.
+		 */
+		[[nodiscard]] inline bool CanSelectPlacementRef()
+		{
+			using func_t = decltype(&CanSelectPlacementRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(1534132, 2194964, 0x2046E0) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Asks with a message box whether to store PlacementItem, and stores it then.
+		 */
+		inline void RequestStorePlacementItem(const ContextData& a_context)
+		{
+			using func_t = decltype(&RequestStorePlacementItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(494312, 2194967, 0x204CD0, 4477212) };  // VR: checked
+			return func(a_context);
+		}
+
+		/**
+		 * Asks with a message box whether to scrap a_ref, and scraps it then.
+		 */
+		inline void RequestScrapRef(TESObjectREFR& a_ref, const ContextData& a_context)
+		{
+			using func_t = decltype(&RequestScrapRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1402505, 2195194) };  // VR: checked
+			return func(a_ref, a_context);
+		}
+
+		/**
+		 * Deletes the workshop item a_item, which may be null.
+		 */
+		inline void DeleteWorkshopItem(TESObjectREFR* a_item)
+		{
+			using func_t = decltype(&DeleteWorkshopItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(853152, 2195121) };  // VR: checked
+			return func(a_item);
+		}
+
+		/**
+		 * Puts a_ref into the cell it stands in and its 3D into that cell's physics world, where it keeps still. Nothing for an
+		 * actor.
+		 */
+		inline void MakeReferenceStatic(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&MakeReferenceStatic);
+			static REL::Relocation<func_t> func{ REL::RelocationID(641794, 2195055) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * Whether a_ref has the keyword that keeps workshop mode off it (a default object's).
+		 */
+		[[nodiscard]] inline bool IsInteractionBlocked(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&IsInteractionBlocked);
+			static REL::Relocation<func_t> func{ REL::RelocationID(518905, 2195179) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * Marks every marker of a_furniture as used by the player, or free again.
+		 */
+		inline void SetFurnitureUsed(TESObjectREFR& a_furniture, bool a_used)
+		{
+			using func_t = decltype(&SetFurnitureUsed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1093518, 2195158) };  // VR: checked
+			return func(a_furniture, a_used);
+		}
+
+		/**
+		 * Links a_ref to a_workshop as its item, the link GetWorkshop reads, or takes the link away.
+		 */
+		inline void SetIsWorkshopItem(TESObjectREFR& a_ref, bool a_isItem, TESObjectREFR* a_workshop)
+		{
+			using func_t = decltype(&SetIsWorkshopItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(1064601, 2194972, 0x205080) };  // VR: checked
+			return func(a_ref, a_isItem, a_workshop);
+		}
+
+		/**
+		 * Whether an item is held to be placed or moved.
+		 */
+		[[nodiscard]] inline bool HasActiveEditItem()
+		{
+			using func_t = decltype(&HasActiveEditItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(549397, 2195149) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Lets go of the held item without placing it.
+		 */
+		inline void CancelActiveEdit(const ContextData& a_context)
+		{
+			using func_t = decltype(&CancelActiveEdit);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1160715, 2195151) };  // VR: checked
+			return func(a_context);
+		}
+
+		/**
+		 * Whether workshop mode places new items from the menu, not items picked up to be moved.
+		 */
+		[[nodiscard]] inline bool QNewItemMode()
+		{
+			using func_t = decltype(&QNewItemMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1206052, 2195218) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * How many of a_form are stored in the current workshop (CurrentWorkshop): its ExtraData's deletedItems.
+		 */
+		[[nodiscard]] inline std::uint32_t GetStoredItemCount(TESForm& a_form)
+		{
+			using func_t = decltype(&GetStoredItemCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(7829, 2194993) };  // VR: checked
+			return func(a_form);
+		}
+
+		/**
+		 * Adds the workbenches the current workshop shares its storage with to a_containers.
+		 */
+		inline void CollectLinkedWorkshopContainers(BSScrapArray<NiPointer<TESObjectREFR>>& a_containers, bool a_unk2)
+		{
+			using func_t = decltype(&CollectLinkedWorkshopContainers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(911327, 2195116) };  // VR: checked
+			return func(a_containers, a_unk2);
+		}
+
+		/**
+		 * The map marker of the workshop's settlement, an empty handle without one.
+		 */
+		[[nodiscard]] inline ObjectRefHandle GetMapMarkerFromWorkshop(const TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetMapMarkerFromWorkshop);
+			static REL::Relocation<func_t> func{ REL::VariantID(1316810, 2194975, 0x205170) };  // VR: checked
+			return func(a_workshop);
+		}
 	}
 
 	namespace SplineUtils

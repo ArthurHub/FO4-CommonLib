@@ -9,6 +9,8 @@
 
 namespace RE
 {
+	class TESObjectREFR;
+
 	enum class UI_DEPTH_PRIORITY;
 
 	enum class WARNING_TYPES
@@ -507,5 +509,15 @@ namespace RE
 			std::uint8_t unk10[0x10];  // 10
 		};
 		static_assert(sizeof(ChangePresetConfirmCallback) == 0x20);
+
+		/**
+		 * Opens the looks menu on a_ref, as Papyrus's Game.ShowRaceMenu does, with its arguments.
+		 */
+		inline void ShowLooksMenu(TESObjectREFR* a_ref, std::uint32_t a_mode, TESObjectREFR* a_unk3, TESObjectREFR* a_unk4, TESObjectREFR* a_unk5)
+		{
+			using func_t = decltype(&ShowLooksMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(411372, 2223366) };  // VR: checked
+			return func(a_ref, a_mode, a_unk3, a_unk4, a_unk5);
+		}
 	}
 }

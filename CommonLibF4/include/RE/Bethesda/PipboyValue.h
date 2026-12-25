@@ -140,6 +140,46 @@ namespace RE
 		virtual void                    SerializeChanges(BSBinarySerializer& a_serializer, bool a_fullSerialize) override;  // 03
 		virtual SERIALIZATION_DATA_TYPE GetType() override;                                                                 // 04
 
+		/**
+		 * A new, empty array with a_parent as its parent, which it isn't added to. Delete it, or give it to a value that owns it.
+		 */
+		[[nodiscard]] static PipboyArray* Create(PipboyValue* a_parent = nullptr)
+		{
+			using func_t = PipboyArray* (*)(void*, PipboyValue*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(918953, 2225124) };  // VR: checked
+			return func(RE::malloc(sizeof(PipboyArray)), a_parent);
+		}
+
+		/**
+		 * Adds an element at the end. The array owns it: it has to be made with new.
+		 */
+		void AddElement(PipboyValue* a_element)
+		{
+			using func_t = decltype(&PipboyArray::AddElement);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1569008, 2225132) };  // VR: checked
+			return func(this, a_element);
+		}
+
+		/**
+		 * Adds an element before the one at a_index, as AddElement does at the end.
+		 */
+		void InsertElement(PipboyValue* a_element, std::uint32_t a_index)
+		{
+			using func_t = decltype(&PipboyArray::InsertElement);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1195840, 2225133) };  // VR: checked
+			return func(this, a_element, a_index);
+		}
+
+		/**
+		 * Makes an empty object, adds it at the end and returns it.
+		 */
+		PipboyObject* CreateObjectElement()
+		{
+			using func_t = decltype(&PipboyArray::CreateObjectElement);
+			static REL::Relocation<func_t> func{ REL::RelocationID(475029, 2225291) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<PipboyValue*>  elements;           // 18
 		BSTSet<std::uint32_t>   addedElementIDs;    // 30
@@ -177,6 +217,39 @@ namespace RE
 			using func_t = decltype(&PipboyObject::AddMember);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1499797, 2225699) };  // VR: tested
 			return func(this, a_name, a_member);
+		}
+
+		/**
+		 * A new, empty object with a_parent as its parent, which it isn't added to. Delete it, or give it to a value that owns it.
+		 */
+		[[nodiscard]] static PipboyObject* Create(PipboyValue* a_parent = nullptr)
+		{
+			using func_t = PipboyObject* (*)(void*, PipboyValue*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(625100, 2225692) };  // VR: checked
+			return func(RE::malloc(sizeof(PipboyObject)), a_parent);
+		}
+
+		/**
+		 * Makes a member of a_value and adds it, in place of the one that has its name. The engine has this for these types.
+		 */
+		template <class T>
+		void CreateMember(const BSFixedString& a_name, const T& a_value)
+			requires(std::is_same_v<T, bool> || std::is_same_v<T, float> || std::is_same_v<T, std::uint32_t> || std::is_same_v<T, BSFixedStringCS>)
+		{
+			using func_t = void (*)(PipboyObject*, const BSFixedString&, const T&);
+			if constexpr (std::is_same_v<T, bool>) {
+				static REL::Relocation<func_t> func{ REL::RelocationID(1563865, 2225298) };  // VR: checked
+				return func(this, a_name, a_value);
+			} else if constexpr (std::is_same_v<T, float>) {
+				static REL::Relocation<func_t> func{ REL::RelocationID(965774, 2225296) };  // VR: checked
+				return func(this, a_name, a_value);
+			} else if constexpr (std::is_same_v<T, std::uint32_t>) {
+				static REL::Relocation<func_t> func{ REL::RelocationID(1324885, 2225295) };  // VR: checked
+				return func(this, a_name, a_value);
+			} else {
+				static REL::Relocation<func_t> func{ REL::RelocationID(1045281, 2225297) };  // VR: checked
+				return func(this, a_name, a_value);
+			}
 		}
 
 		// members

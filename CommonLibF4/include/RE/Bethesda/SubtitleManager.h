@@ -72,6 +72,16 @@ namespace RE
 			return func(this, a_speaker);
 		}
 
+		/**
+		 * Empties the queue and takes the subtitle off the screen.
+		 */
+		void KillSubtitles()
+		{
+			using func_t = decltype(&SubtitleManager::KillSubtitles);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1006982, 2249544) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<SubtitleInfo>                       subtitlePriorityArray;  // 08
 		ObjectRefHandle                              currentSpeaker;         // 20

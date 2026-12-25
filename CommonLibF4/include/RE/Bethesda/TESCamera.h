@@ -678,6 +678,66 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Switches to the first person state.
+		 */
+		void Force1stPerson()
+		{
+			using func_t = decltype(&PlayerCamera::Force1stPerson);
+			static REL::Relocation<func_t> func{ REL::RelocationID(110083, 2248340) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Switches to the third person state, or to the dialogue camera while that one can run.
+		 */
+		void Force3rdPerson()
+		{
+			using func_t = decltype(&PlayerCamera::Force3rdPerson);
+			static REL::Relocation<func_t> func{ REL::RelocationID(162201, 2248348) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Where the first person state has the camera, whichever state is current; (0, 0, 0) without that state.
+		 */
+		void Get1stPersonCameraPosition(NiPoint3& a_position)
+		{
+			using func_t = decltype(&PlayerCamera::Get1stPersonCameraPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1374115, 2248335) };  // VR: checked
+			return func(this, a_position);
+		}
+
+		/**
+		 * Switches to the bleedout camera, unless it is current.
+		 */
+		void StartBleedoutMode()
+		{
+			using func_t = decltype(&PlayerCamera::StartBleedoutMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(512200, 2248380) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Goes from the bleedout camera back to the state before it, at once or with a transition. Nothing in another state.
+		 */
+		void StopBleedoutMode(bool a_instant)
+		{
+			using func_t = decltype(&PlayerCamera::StopBleedoutMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(857699, 2248381) };  // VR: checked
+			return func(this, a_instant);
+		}
+
+		/**
+		 * Fades out the actor the camera at a_position is too near to; a_actor is the one faded, in and out.
+		 */
+		void CollideAndFadeOutActor(const NiPoint3& a_position, Actor*& a_actor, bool a_unk3)
+		{
+			using func_t = decltype(&PlayerCamera::CollideAndFadeOutActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(202079, 2248393) };  // VR: checked
+			return func(this, a_position, a_actor, a_unk3);
+		}
+
 		// members
 		ActorHandle                                                          cameraTarget;                        // 064
 		BSTSmallArray<BSTSmartPointer<TESCameraState>, CameraStates::kTotal> tempReturnStates;                    // 068
@@ -840,4 +900,30 @@ namespace RE
 		std::uint8_t unk28[0x38];  // 28
 	};
 	static_assert(sizeof(VATSCameraState) == 0x60);
+
+	class CameraCaster
+	{
+	public:
+		/**
+		 * Casts a sphere from a_start to a_end, as the third person camera does to stay out of walls. On a hit a_end moves to
+		 * where the sphere stops, and a_actor is the actor it hit, if any.
+		 */
+		[[nodiscard]] static bool Pick(bhkWorld* a_world, const NiPoint3& a_start, NiPoint3& a_end, Actor*& a_actor, float a_radius)
+		{
+			using func_t = decltype(&CameraCaster::Pick);
+			static REL::Relocation<func_t> func{ REL::RelocationID(295466, 2214659) };  // VR: checked
+			return func(a_world, a_start, a_end, a_actor, a_radius);
+		}
+	};
+	static_assert(std::is_empty_v<CameraCaster>);
+
+	/**
+	 * Shakes the player's camera, less the farther a_source is. VR's function is empty: nothing shakes there.
+	 */
+	inline void ShakeCamera(float a_strength, const NiPoint3& a_source, float a_duration, float a_unk4)
+	{
+		using func_t = decltype(&ShakeCamera);
+		static REL::Relocation<func_t> func{ REL::RelocationID(758209, 2214730) };  // VR: checked
+		return func(a_strength, a_source, a_duration, a_unk4);
+	}
 }

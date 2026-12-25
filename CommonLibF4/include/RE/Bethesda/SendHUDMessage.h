@@ -3,6 +3,8 @@
 namespace RE
 {
 	class ActorValueInfo;
+	class BGSSoundDescriptorForm;
+	class TESQuest;
 
 	namespace SendHUDMessage
 	{
@@ -42,6 +44,36 @@ namespace RE
 			using func_t = decltype(&SendHUDMessage::ShowHUDMessage);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1163005, 2222440) };
 			return func(a_message, a_sound, a_throttle, a_warning);
+		}
+
+		/**
+		 * Shows on the HUD that a_quest has started.
+		 */
+		inline void DisplayQuestStarted(TESQuest& a_quest)
+		{
+			using func_t = decltype(&DisplayQuestStarted);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1121562, 2222450) };  // VR: checked
+			return func(a_quest);
+		}
+
+		/**
+		 * Plays a perk's Vault Boy animation on the HUD: a_swf is its clip, a_sound the sound that goes with it.
+		 */
+		inline void ShowPerkVaultBoyOnHUD(const BSFixedString& a_swf, BGSSoundDescriptorForm* a_sound)
+		{
+			using func_t = decltype(&ShowPerkVaultBoyOnHUD);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1356846, 2222475) };  // VR: checked
+			return func(a_swf, a_sound);
+		}
+
+		/**
+		 * Shows a_message as the HUD's radio message, as when a station comes in range.
+		 */
+		inline void ShowRadioMessage(const char* a_message)
+		{
+			using func_t = decltype(&ShowRadioMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1011474, 2222474) };  // VR: checked
+			return func(a_message);
 		}
 	}
 }

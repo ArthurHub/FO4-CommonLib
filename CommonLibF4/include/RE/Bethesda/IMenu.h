@@ -44,6 +44,8 @@
 
 namespace RE
 {
+	class TESObjectBOOK;
+
 	enum class ContainerMenuMode;
 
 	// How a menu's list marks an item.
@@ -1663,6 +1665,36 @@ namespace RE
 			return func(this, a_position, a_screenCoords);
 		}
 
+		/**
+		 * Loads the 3D of an item, with what a_extra (which may be null) changes on it, and shows it.
+		 */
+		void LoadInventoryItem(TESForm* a_item, const ExtraDataList* a_extra, std::uint32_t a_count)
+		{
+			using func_t = decltype(&Inventory3DManager::LoadInventoryItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(75489, 2249088) };  // VR: checked
+			return func(this, a_item, a_extra, a_count);
+		}
+
+		/**
+		 * Takes the shown item's 3D away.
+		 */
+		void UnloadInventoryItem()
+		{
+			using func_t = decltype(&Inventory3DManager::UnloadInventoryItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(524897, 2249089) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Turns the shown model by a_input, as the mouse or the stick does.
+		 */
+		void RotateModel(const NiPoint2& a_input)
+		{
+			using func_t = decltype(&Inventory3DManager::RotateModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210026, 2249111) };  // VR: checked
+			return func(this, a_input);
+		}
+
 		// members
 		bool     useBoundForScale: 1;                                                     // 010:0
 		bool     startedZoomThisFrame: 1;                                                 // 010:1
@@ -2006,6 +2038,16 @@ namespace RE
 			using func_t = decltype(&PipboyInventoryMenu::DropItem);
 			static REL::Relocation<func_t> func{ REL::VariantID(311743, 2224163, 0xB9B9E0) };  // VR: tested
 			return func(a_handleID, a_stackIDs, a_count);
+		}
+
+		/**
+		 * Plays a holotape, as choosing it in the Pip-Boy does.
+		 */
+		static void PlayHolotape(TESBoundObject* a_holotape)
+		{
+			using func_t = decltype(&PipboyInventoryMenu::PlayHolotape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(634650, 2224169) };  // VR: checked
+			return func(a_holotape);
 		}
 
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -2501,6 +2543,27 @@ namespace RE
 		{
 			using func_t = decltype(&DialogueMenuUtils::ShowSpeechChallengeAnim);
 			static REL::Relocation<func_t> func{ REL::RelocationID(868159, 2249665) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * Sets the text of an answer of the dialogue menu, through the UI message queue. Nothing unless a_button is below 4 and
+		 * a_challenge, the speech challenge's level, below 8.
+		 */
+		inline void SetButtonText(std::uint8_t a_button, const BSStringT<char>& a_text, std::uint8_t a_challenge, bool a_unk4)
+		{
+			using func_t = decltype(&SetButtonText);
+			static REL::Relocation<func_t> func{ REL::RelocationID(643840, 2249662) };  // VR: checked
+			return func(a_button, a_text, a_challenge, a_unk4);
+		}
+
+		/**
+		 * Shows the dialogue menu's answers, through the UI message queue.
+		 */
+		inline void ShowButtons()
+		{
+			using func_t = decltype(&ShowButtons);
+			static REL::Relocation<func_t> func{ REL::VariantID(191452, 2249663, 0x13395E0) };  // VR: checked
 			return func();
 		}
 	}
@@ -3133,6 +3196,17 @@ namespace RE
 			using func_t = decltype(&ExamineMenu::ShowConfirmMenu);
 			static REL::Relocation<func_t> func{ REL::RelocationID(443081, 2223081) };
 			return func(this, a_data, a_callback);
+		}
+
+		/**
+		 * Opens the examine menu to look at a stack of a_owner's inventory. With the Pip-Boy open it closes that first, and the
+		 * Pip-Boy opens it then. The game passes true for the three flags when an item is added.
+		 */
+		static void ShowInspectMenu(const ObjectRefHandle& a_owner, const InventoryInterface::Handle& a_item, std::uint32_t a_stackID, bool a_unk4, bool a_unk5, bool a_unk6)
+		{
+			using func_t = decltype(&ExamineMenu::ShowInspectMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(453340, 2223010) };  // VR: checked
+			return func(a_owner, a_item, a_stackID, a_unk4, a_unk5, a_unk6);
 		}
 
 		// members
@@ -4370,6 +4444,17 @@ namespace RE
 		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                    // 03
 		virtual bool               OnButtonEventRelease(const BSFixedString& a_eventName) override;  // 0F
 
+		/**
+		 * Opens the book menu on a_book with a_text: on a_ref in the world, or with a_extra from the inventory. The book's
+		 * model starts at a_position with a_rotation and a_scale.
+		 */
+		static void OpenBookMenu(const BSStringT<char>& a_text, const ExtraDataList* a_extra, TESObjectREFR* a_ref, TESObjectBOOK* a_book, const NiPoint3& a_position, const NiMatrix3& a_rotation, float a_scale, bool a_unk8)
+		{
+			using func_t = decltype(&BookMenu::OpenBookMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(43450, 2248510) };  // VR: checked
+			return func(a_text, a_extra, a_ref, a_book, a_position, a_rotation, a_scale, a_unk8);
+		}
+
 		// members
 		BSTArray<void*> unk100;  // 100
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -4486,6 +4571,17 @@ namespace RE
 		virtual void               MapCodeObjectFunctions() override;                                // 02
 		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                    // 03
 		virtual bool               OnButtonEventRelease(const BSFixedString& a_eventName) override;  // 0F
+
+		/**
+		 * Opens the menu, to sleep in a_bed or to wait, when PlayerCharacter::CanPassTime lets it and no workshop menu is open;
+		 * closes it when it is open. The name is FO4-CommonLib's.
+		 */
+		static void ToggleSleepWaitMenu(const ObjectRefHandle& a_bed, bool a_sleep)
+		{
+			using func_t = decltype(&SleepWaitMenu::ToggleSleepWaitMenu);
+			static REL::Relocation<func_t> func{ REL::VariantID(846428, 2249519, 0x132E220) };  // VR: checked
+			return func(a_bed, a_sleep);
+		}
 
 		// members
 		std::uint32_t unkE8;   // E8
@@ -4933,4 +5029,18 @@ namespace RE
 		std::uint8_t unkB0[0x880];  // B0
 	};
 	static_assert(sizeof(ExamineMenu::FXExamineMenu) == 0x930);
+
+	namespace nsPipboyMenu
+	{
+		/**
+		 * Whether survival lets the player fast travel to a marker of the Pip-Boy's map: always true in the other difficulties
+		 * and for marker -1.
+		 */
+		[[nodiscard]] inline bool CheckHardcoreFastTravel(std::uint32_t a_markerID)
+		{
+			using func_t = decltype(&CheckHardcoreFastTravel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1327120, 2224206) };  // VR: checked
+			return func(a_markerID);
+		}
+	}
 }

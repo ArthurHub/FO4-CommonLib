@@ -100,6 +100,16 @@ namespace RE
 			return func(this, a_parentObject, a_relativePathToMember, a_params);
 		}
 
+		/**
+		 * Shows the widget for a_milliseconds from now: sets a timed display and clears widgetDisplayEnabled.
+		 */
+		void EnableWidgetDisplayMS(std::uint32_t a_milliseconds)
+		{
+			using func_t = decltype(&HUDComponentBase::EnableWidgetDisplayMS);
+			static REL::Relocation<func_t> func{ REL::RelocationID(308508, 2220246) };  // VR: checked
+			return func(this, a_milliseconds);
+		}
+
 		// members
 		std::uint64_t                            displayStartTime;      // B0 - in the UI clock's milliseconds, of a timed display
 		std::uint64_t                            displayEndTime;        // B8
@@ -1296,4 +1306,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::FlashHitIndicator };
 	};
 	static_assert(sizeof(FlashHitIndicator) == 0xF8);
+
+	namespace HUDMarkerUtils
+	{
+		/**
+		 * How far away an enemy still shows on the compass, in game units: it grows with the player's Perception, by other
+		 * settings in survival.
+		 */
+		[[nodiscard]] inline float GetHostileEnemyMaxDistance()
+		{
+			using func_t = decltype(&GetHostileEnemyMaxDistance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1475119, 2220612) };  // VR: checked
+			return func();
+		}
+	}
 }
