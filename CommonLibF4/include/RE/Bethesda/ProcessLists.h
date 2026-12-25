@@ -164,7 +164,7 @@ namespace RE
 		void FinishShaderEffect(TESObjectREFR* a_ref, TESEffectShader* a_shader)
 		{
 			using func_t = decltype(&ProcessLists::FinishShaderEffect);
-			static REL::Relocation<func_t> func{ REL::RelocationID(631860, 2234097) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(631860, 2234097) };  // VR: tested
 			return func(this, a_ref, a_shader);
 		}
 

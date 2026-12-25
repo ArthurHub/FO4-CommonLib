@@ -22,7 +22,7 @@ namespace RE
 		[[nodiscard]] static BGSObjectVisibilityManager* GetSingleton()
 		{
 			using func_t = decltype(&BGSObjectVisibilityManager::GetSingleton);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1229449, 2192469) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1229449, 2192469) };  // VR: tested
 			return func();
 		}
 
@@ -32,14 +32,14 @@ namespace RE
 		void AddReference(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&BGSObjectVisibilityManager::AddReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(10580, 2194272) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(10580, 2194272) };  // VR: tested
 			return func(this, a_ref);
 		}
 
 		void RemoveReference(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&BGSObjectVisibilityManager::RemoveReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1099652, 2194273) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1099652, 2194273) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -49,7 +49,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t CalculateVisibilityCount(const NiPoint3& a_start, const NiPoint3& a_end, std::uint32_t a_max)
 		{
 			using func_t = decltype(&BGSObjectVisibilityManager::CalculateVisibilityCount);
-			static REL::Relocation<func_t> func{ REL::VariantID(1445067, 2194274, 0x1C1160) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1445067, 2194274, 0x1C1160) };  // VR: tested
 			return func(this, a_start, a_end, a_max);
 		}
 

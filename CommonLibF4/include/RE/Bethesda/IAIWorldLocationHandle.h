@@ -75,7 +75,7 @@ namespace RE
 		void SetLocType(PACK_LOC_TYPE a_type)
 		{
 			using func_t = decltype(&PackageLocation::SetLocType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(414560, 2211916) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(414560, 2211916) };  // VR: tested
 			return func(this, a_type);
 		}
 
@@ -85,7 +85,7 @@ namespace RE
 		void SetLocReference(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&PackageLocation::SetLocReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1530938, 2211923) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1530938, 2211923) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -110,7 +110,7 @@ namespace RE
 		PackageLocation* ctor()
 		{
 			using func_t = decltype(&PackageLocation::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1572272, 2211912) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1572272, 2211912) };  // VR: tested
 			return func(this);
 		}
 	};
@@ -146,7 +146,7 @@ namespace RE
 		void SetTargType(PACK_TARG_TYPE a_type)
 		{
 			using func_t = decltype(&PackageTarget::SetTargType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(355158, 2211959) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(355158, 2211959) };  // VR: tested
 			return func(this, a_type);
 		}
 
@@ -156,7 +156,7 @@ namespace RE
 		void SetTargReference(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&PackageTarget::SetTargReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(701252, 2211960) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(701252, 2211960) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -166,7 +166,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetTargReference() const
 		{
 			using func_t = decltype(&PackageTarget::GetTargReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(297066, 2211971) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(297066, 2211971) };  // VR: tested
 			return func(this);
 		}
 

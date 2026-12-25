@@ -106,7 +106,7 @@ namespace RE
 		inline bool ChangeAnimArchetype(Actor& a_actor, BGSKeyword* a_archetype)
 		{
 			using func_t = decltype(&ChangeAnimArchetype);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1100772, 2227185) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1100772, 2227185) };  // VR: tested
 			return func(a_actor, a_archetype);
 		}
 
@@ -116,7 +116,7 @@ namespace RE
 		[[nodiscard]] inline NiAVObject* GetBodyPart3D(Actor& a_actor, NiAVObject& a_root, const BGSBodyPartDefs::LIMB_ENUM& a_limb, bool a_targetNode)
 		{
 			using func_t = decltype(&GetBodyPart3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(157573, 2227181) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(157573, 2227181) };  // VR: tested
 			return func(a_actor, a_root, a_limb, a_targetNode);
 		}
 
@@ -126,7 +126,7 @@ namespace RE
 		[[nodiscard]] inline Actor* GetSynchronizedAnimationPartner(Actor& a_actor)
 		{
 			using func_t = decltype(&GetSynchronizedAnimationPartner);
-			static REL::Relocation<func_t> func{ REL::RelocationID(217197, 2227199) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(217197, 2227199) };  // VR: tested
 			return func(a_actor);
 		}
 	}

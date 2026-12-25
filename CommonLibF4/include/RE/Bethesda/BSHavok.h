@@ -576,7 +576,7 @@ namespace RE
 		[[nodiscard]] inline hknpShape* ScaleShape(const hknpShape& a_shape, const hkVector4f& a_scale)
 		{
 			using func_t = decltype(&ScaleShape);
-			static REL::Relocation<func_t> func{ REL::RelocationID(401718, 2278116) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(401718, 2278116) };  // VR: tested
 			return func(a_shape, a_scale);
 		}
 	}

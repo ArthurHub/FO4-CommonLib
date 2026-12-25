@@ -20,7 +20,7 @@ namespace RE
 		static void RenderOcclusionMap()
 		{
 			using func_t = decltype(&Precipitation::RenderOcclusionMap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1114882, 2208812) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1114882, 2208812) };  // VR: tested
 			return func();
 		}
 
@@ -30,7 +30,7 @@ namespace RE
 		void FlushAll()
 		{
 			using func_t = decltype(&Precipitation::FlushAll);
-			static REL::Relocation<func_t> func{ REL::RelocationID(258883, 2208821) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(258883, 2208821) };  // VR: tested
 			return func(this);
 		}
 

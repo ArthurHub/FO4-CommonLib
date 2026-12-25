@@ -289,7 +289,7 @@ namespace RE
 		void ResetToBaseData()
 		{
 			using func_t = decltype(&ImageSpaceManager::ResetToBaseData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1438195, 2316610) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438195, 2316610) };  // VR: tested
 			return func(this);
 		}
 

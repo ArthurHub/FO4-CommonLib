@@ -110,7 +110,7 @@ namespace RE
 			void SetScales(const NiPoint3A* a_scales, std::uint32_t a_count)
 			{
 				using func_t = decltype(&Instance::SetScales);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1175284, 2270472) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1175284, 2270472) };  // VR: tested
 				return func(this, a_scales, a_count);
 			}
 
@@ -120,7 +120,7 @@ namespace RE
 			void MakeBonesReal()
 			{
 				using func_t = decltype(&Instance::MakeBonesReal);
-				static REL::Relocation<func_t> func{ REL::RelocationID(497936, 2270470) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(497936, 2270470) };  // VR: tested
 				return func(this);
 			}
 
@@ -130,7 +130,7 @@ namespace RE
 			[[nodiscard]] bool GetFlattenedBoneReference(std::uint32_t a_bone, BSFlattenedBoneRef& a_ref)
 			{
 				using func_t = decltype(&Instance::GetFlattenedBoneReference);
-				static REL::Relocation<func_t> func{ REL::RelocationID(73083, 2270469) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(73083, 2270469) };  // VR: tested
 				return func(this, a_bone, a_ref);
 			}
 

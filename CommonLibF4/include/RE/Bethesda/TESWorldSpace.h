@@ -845,7 +845,7 @@ namespace RE
 		[[nodiscard]] bool GetMaxHeightAtPoint(const NiPoint3& a_position, float& a_height)
 		{
 			using func_t = decltype(&TESWorldSpace::GetMaxHeightAtPoint);
-			static REL::Relocation<func_t> func{ REL::RelocationID(247237, 2202932) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(247237, 2202932) };  // VR: tested
 			return func(this, a_position, a_height);
 		}
 

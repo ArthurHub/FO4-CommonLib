@@ -106,7 +106,7 @@ namespace RE
 		void EnableWidgetDisplayMS(std::uint32_t a_milliseconds)
 		{
 			using func_t = decltype(&HUDComponentBase::EnableWidgetDisplayMS);
-			static REL::Relocation<func_t> func{ REL::RelocationID(308508, 2220246) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(308508, 2220246) };  // VR: tested
 			return func(this, a_milliseconds);
 		}
 
@@ -1316,7 +1316,7 @@ namespace RE
 		[[nodiscard]] inline float GetHostileEnemyMaxDistance()
 		{
 			using func_t = decltype(&GetHostileEnemyMaxDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1475119, 2220612) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1475119, 2220612) };  // VR: tested
 			return func();
 		}
 	}

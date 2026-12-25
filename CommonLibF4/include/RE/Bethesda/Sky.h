@@ -205,7 +205,7 @@ namespace RE
 		void Update(float a_delta)
 		{
 			using func_t = decltype(&Sky::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1322941, 2208846) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1322941, 2208846) };  // VR: tested
 			return func(this, a_delta);
 		}
 
@@ -215,14 +215,14 @@ namespace RE
 		void UpdateColors()
 		{
 			using func_t = decltype(&Sky::UpdateColors);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1037177, 2208849) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1037177, 2208849) };  // VR: tested
 			return func(this);
 		}
 
 		void PerformWeatherStateOp(WeatherStateOperation a_operation)
 		{
 			using func_t = decltype(&Sky::PerformWeatherStateOp);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1027820, 2208834) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1027820, 2208834) };  // VR: tested
 			return func(this, a_operation);
 		}
 

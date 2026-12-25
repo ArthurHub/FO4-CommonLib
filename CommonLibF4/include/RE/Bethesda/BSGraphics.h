@@ -782,7 +782,7 @@ namespace RE
 			void UpdateStructuredBuffer(Buffer* a_buffer, const void* a_data, std::uint32_t a_stride, std::uint32_t a_count)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::UpdateStructuredBuffer);
-				static REL::Relocation<func_t> func{ REL::RelocationID(402301, 2276904) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(402301, 2276904) };  // VR: tested
 				return func(this, a_buffer, a_data, a_stride, a_count);
 			}
 
@@ -792,7 +792,7 @@ namespace RE
 			void RestorePreviousClearColor()
 			{
 				using func_t = decltype(&BSGraphics::Renderer::RestorePreviousClearColor);
-				static REL::Relocation<func_t> func{ REL::RelocationID(593605, 2276837) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(593605, 2276837) };  // VR: tested
 				return func(this);
 			}
 
@@ -803,7 +803,7 @@ namespace RE
 			[[nodiscard]] VertexShader* CreateVertexShaderFromBuffer(const void* a_byteCode, std::size_t a_size, std::uint32_t a_id, std::uint64_t a_shaderDesc, const std::uint8_t* a_constantCounts, const std::int8_t* a_constantTable)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateVertexShaderFromBuffer);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1385342, 2276944) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1385342, 2276944) };  // VR: tested
 				return func(this, a_byteCode, a_size, a_id, a_shaderDesc, a_constantCounts, a_constantTable);
 			}
 
@@ -813,7 +813,7 @@ namespace RE
 			[[nodiscard]] PixelShader* CreatePixelShaderFromBuffer(const void* a_byteCode, std::size_t a_size, std::uint32_t a_id, const std::uint8_t* a_constantCounts, const std::int8_t* a_constantTable)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreatePixelShaderFromBuffer);
-				static REL::Relocation<func_t> func{ REL::RelocationID(798751, 2276950) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(798751, 2276950) };  // VR: tested
 				return func(this, a_byteCode, a_size, a_id, a_constantCounts, a_constantTable);
 			}
 

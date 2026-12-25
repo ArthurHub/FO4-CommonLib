@@ -2796,7 +2796,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESTriggerEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESTriggerEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(762621, 2201879, 0x42C910) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(762621, 2201879, 0x42C910) };  // VR: tested
 			return func();
 		}
 

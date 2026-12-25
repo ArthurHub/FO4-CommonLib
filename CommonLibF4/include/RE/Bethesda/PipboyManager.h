@@ -269,7 +269,7 @@ namespace RE
 		void TriggerLargeBurst()
 		{
 			using func_t = decltype(&PipboyManager::TriggerLargeBurst);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1159120, 2225472) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1159120, 2225472) };  // VR: tested
 			return func(this);
 		}
 
@@ -279,7 +279,7 @@ namespace RE
 		void TriggerSmallBurst()
 		{
 			using func_t = decltype(&PipboyManager::TriggerSmallBurst);
-			static REL::Relocation<func_t> func{ REL::RelocationID(627297, 2225473) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(627297, 2225473) };  // VR: tested
 			return func(this);
 		}
 
@@ -289,7 +289,7 @@ namespace RE
 		void TriggerShudder()
 		{
 			using func_t = decltype(&PipboyManager::TriggerShudder);
-			static REL::Relocation<func_t> func{ REL::RelocationID(95048, 2225474) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(95048, 2225474) };  // VR: tested
 			return func(this);
 		}
 
@@ -299,7 +299,7 @@ namespace RE
 		void TriggerVHold()
 		{
 			using func_t = decltype(&PipboyManager::TriggerVHold);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1145232, 2225475) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1145232, 2225475) };  // VR: tested
 			return func(this);
 		}
 

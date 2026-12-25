@@ -13,7 +13,7 @@ namespace RE
 		inline void TakeScreenShot(const char* a_path, BSGraphics::TextureFileFormat a_format, std::uint32_t a_renderTarget)
 		{
 			using func_t = decltype(&ScreenShot::TakeScreenShot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(919230, 2229158) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(919230, 2229158) };  // VR: tested
 			return func(a_path, a_format, a_renderTarget);
 		}
 	}

@@ -699,7 +699,7 @@ namespace RE
 		void Freeze(bool a_freeze)
 		{
 			using func_t = decltype(&GameVM::Freeze);
-			static REL::Relocation<func_t> func{ REL::RelocationID(553153, 2251315) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(553153, 2251315) };  // VR: tested
 			return func(this, a_freeze);
 		}
 
@@ -720,7 +720,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetCurrentVMTime()
 		{
 			using func_t = decltype(&GameVM::GetCurrentVMTime);
-			static REL::Relocation<func_t> func{ REL::RelocationID(647969, 2251341) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(647969, 2251341) };  // VR: tested
 			return func(this);
 		}
 
@@ -731,7 +731,7 @@ namespace RE
 		void DispatchRenderSafeCalls(float a_budget)
 		{
 			using func_t = decltype(&GameVM::DispatchRenderSafeCalls);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1343068, 2251305) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1343068, 2251305) };  // VR: tested
 			return func(this, a_budget);
 		}
 
@@ -741,7 +741,7 @@ namespace RE
 		void DispatchPostRenderCalls(float a_budget)
 		{
 			using func_t = decltype(&GameVM::DispatchPostRenderCalls);
-			static REL::Relocation<func_t> func{ REL::RelocationID(890788, 2251306) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(890788, 2251306) };  // VR: tested
 			return func(this, a_budget);
 		}
 
@@ -752,7 +752,7 @@ namespace RE
 		void ForceFullUpdate(float a_milliseconds)
 		{
 			using func_t = decltype(&GameVM::ForceFullUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(438003, 2251307) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(438003, 2251307) };  // VR: tested
 			return func(this, a_milliseconds);
 		}
 
@@ -762,7 +762,7 @@ namespace RE
 		void HandleOverflows()
 		{
 			using func_t = decltype(&GameVM::HandleOverflows);
-			static REL::Relocation<func_t> func{ REL::RelocationID(857394, 2251364) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(857394, 2251364) };  // VR: tested
 			return func(this);
 		}
 
@@ -782,7 +782,7 @@ namespace RE
 		void LoadGame(BSStorage& a_storage)
 		{
 			using func_t = decltype(&GameVM::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(428960, 2251331) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(428960, 2251331) };  // VR: tested
 			return func(this, a_storage);
 		}
 

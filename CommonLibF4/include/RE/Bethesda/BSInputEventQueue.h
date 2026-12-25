@@ -81,7 +81,7 @@ namespace RE
 		void PushOntoInputQueue(InputEvent* a_event)
 		{
 			using func_t = decltype(&BSInputEventQueue::PushOntoInputQueue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1011775, 2268431) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1011775, 2268431) };  // VR: tested
 			return func(this, a_event);
 		}
 
@@ -91,7 +91,7 @@ namespace RE
 		void StartInputProcessing(BSInputEventReceiver& a_receiver)
 		{
 			using func_t = decltype(&BSInputEventQueue::StartInputProcessing);
-			static REL::Relocation<func_t> func{ REL::RelocationID(282649, 2268421) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(282649, 2268421) };  // VR: tested
 			return func(this, a_receiver);
 		}
 	};

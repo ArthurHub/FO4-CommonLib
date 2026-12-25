@@ -347,7 +347,7 @@ namespace RE
 		[[nodiscard]] static SCRIPT_FUNCTION* GetFunctionDef(SCRIPT_OUTPUT a_output)
 		{
 			using func_t = decltype(&ScriptCompiler::GetFunctionDef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1159982, 2204350) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1159982, 2204350) };  // VR: tested
 			return func(a_output);
 		}
 	};
@@ -443,7 +443,7 @@ namespace RE
 		static void AddPendingDisabledReference(TESObjectREFR* a_ref, bool a_fade)
 		{
 			using func_t = decltype(&Script::AddPendingDisabledReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(994198, 2204302) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(994198, 2204302) };  // VR: tested
 			return func(a_ref, a_fade);
 		}
 
@@ -453,7 +453,7 @@ namespace RE
 		static void AddPendingEnabledReference(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&Script::AddPendingEnabledReference);
-			static REL::Relocation<func_t> func{ REL::VariantID(1405483, 2204303, 0x4CD710) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1405483, 2204303, 0x4CD710) };  // VR: tested
 			return func(a_ref);
 		}
 
@@ -463,7 +463,7 @@ namespace RE
 		static void ClearCachedValues()
 		{
 			using func_t = decltype(&Script::ClearCachedValues);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1524552, 2204189) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1524552, 2204189) };  // VR: tested
 			return func();
 		}
 

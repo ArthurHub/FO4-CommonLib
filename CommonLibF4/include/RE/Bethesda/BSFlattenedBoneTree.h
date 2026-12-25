@@ -135,7 +135,7 @@ namespace RE
 		[[nodiscard]] static BSFlattenedBoneTree* Find(NiAVObject* a_root, std::int32_t a_depth)
 		{
 			using func_t = decltype(&BSFlattenedBoneTree::Find);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1435518, 2270080) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1435518, 2270080) };  // VR: tested
 			return func(a_root, a_depth);
 		}
 

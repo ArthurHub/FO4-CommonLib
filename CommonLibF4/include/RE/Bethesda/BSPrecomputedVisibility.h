@@ -19,7 +19,7 @@ namespace RE::BSPrecomputedVisibility
 
 		[[nodiscard]] static MultiCellVisibilityData* GetSingleton()
 		{
-			static REL::Relocation<MultiCellVisibilityData**> singleton{ REL::RelocationID(787073, 2689095, 787073, 4796381) };  // VR: checked
+			static REL::Relocation<MultiCellVisibilityData**> singleton{ REL::RelocationID(787073, 2689095, 787073, 4796381) };  // VR: tested
 			return *singleton;
 		}
 
@@ -29,14 +29,14 @@ namespace RE::BSPrecomputedVisibility
 		void RegisterDynamicObject(NiAVObject* a_object)
 		{
 			using func_t = decltype(&MultiCellVisibilityData::RegisterDynamicObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(272586, 2317373) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(272586, 2317373) };  // VR: tested
 			return func(this, a_object);
 		}
 
 		void UnregisterDynamicObject(NiAVObject* a_object)
 		{
 			using func_t = decltype(&MultiCellVisibilityData::UnregisterDynamicObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(697930, 2317374) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(697930, 2317374) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -46,7 +46,7 @@ namespace RE::BSPrecomputedVisibility
 		[[nodiscard]] bool IsCellVisibilityActive(std::uint32_t a_cellID)
 		{
 			using func_t = decltype(&MultiCellVisibilityData::IsCellVisibilityActive);
-			static REL::Relocation<func_t> func{ REL::RelocationID(708710, 2317378) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(708710, 2317378) };  // VR: tested
 			return func(this, a_cellID);
 		}
 	};

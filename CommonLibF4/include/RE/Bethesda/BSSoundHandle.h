@@ -205,7 +205,7 @@ namespace RE
 		void Seek(std::uint64_t a_milliseconds)
 		{
 			using func_t = decltype(&BSSoundHandle::Seek);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1524823, 2267068) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1524823, 2267068) };  // VR: tested
 			return func(this, a_milliseconds);
 		}
 
@@ -215,7 +215,7 @@ namespace RE
 		void SetSoundCategory(BSISoundCategory* a_category, std::uint16_t a_unk2)
 		{
 			using func_t = decltype(&BSSoundHandle::SetSoundCategory);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1140884, 2267052) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1140884, 2267052) };  // VR: tested
 			return func(this, a_category, a_unk2);
 		}
 
@@ -238,7 +238,7 @@ namespace RE
 		void SetFrequency(float a_frequency)
 		{
 			using func_t = decltype(&BSSoundCategoryHandle::SetFrequency);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1437963, 2267421) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1437963, 2267421) };  // VR: tested
 			return func(this, a_frequency);
 		}
 
@@ -248,7 +248,7 @@ namespace RE
 		void SetVolume(float a_volume)
 		{
 			using func_t = decltype(&BSSoundCategoryHandle::SetVolume);
-			static REL::Relocation<func_t> func{ REL::VariantID(826593, 2267420, 0x1B70CA0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(826593, 2267420, 0x1B70CA0) };  // VR: tested
 			return func(this, a_volume);
 		}
 

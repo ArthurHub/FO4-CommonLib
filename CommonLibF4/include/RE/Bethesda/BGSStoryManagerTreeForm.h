@@ -974,7 +974,7 @@ namespace RE
 		void SetActive(bool a_active)
 		{
 			using func_t = decltype(&TESQuest::SetActive);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1567562, 2207734) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1567562, 2207734) };  // VR: tested
 			return func(this, a_active);
 		}
 
@@ -984,7 +984,7 @@ namespace RE
 		void SetFailed(bool a_failed)
 		{
 			using func_t = decltype(&TESQuest::SetFailed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(651761, 2207729) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(651761, 2207729) };  // VR: tested
 			return func(this, a_failed);
 		}
 
@@ -994,7 +994,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetRefCollectionCount(BGSRefCollectionAlias& a_alias)
 		{
 			using func_t = decltype(&TESQuest::GetRefCollectionCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(832205, 2207795) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(832205, 2207795) };  // VR: tested
 			return func(this, a_alias);
 		}
 
@@ -1004,21 +1004,21 @@ namespace RE
 		void GetAtRefCollection(BGSRefCollectionAlias& a_alias, std::uint32_t a_index, NiPointer<TESObjectREFR>& a_ref)
 		{
 			using func_t = decltype(&TESQuest::GetAtRefCollection);
-			static REL::Relocation<func_t> func{ REL::RelocationID(739302, 2207796) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(739302, 2207796) };  // VR: tested
 			return func(this, a_alias, a_index, a_ref);
 		}
 
 		void AddRefToRefCollection(BGSRefCollectionAlias& a_alias, TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESQuest::AddRefToRefCollection);
-			static REL::Relocation<func_t> func{ REL::VariantID(1377726, 2207793, 0x5C5E80) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1377726, 2207793, 0x5C5E80) };  // VR: tested
 			return func(this, a_alias, a_ref);
 		}
 
 		void ClearRefCollection(BGSRefCollectionAlias& a_alias)
 		{
 			using func_t = decltype(&TESQuest::ClearRefCollection);
-			static REL::Relocation<func_t> func{ REL::VariantID(168926, 2207792, 0x5C5CC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(168926, 2207792, 0x5C5CC0) };  // VR: tested
 			return func(this, a_alias);
 		}
 

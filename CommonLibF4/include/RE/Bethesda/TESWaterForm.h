@@ -152,7 +152,7 @@ namespace RE
 		[[nodiscard]] bool RemoveWater(NiAVObject* a_object)
 		{
 			using func_t = decltype(&TESWaterSystem::RemoveWater);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1284068, 2213937) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1284068, 2213937) };  // VR: tested
 			return func(this, a_object);
 		}
 	};

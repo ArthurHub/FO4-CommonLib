@@ -101,7 +101,7 @@ namespace RE
 		[[nodiscard]] bool CanFavorite(const TESBoundObject* a_object)
 		{
 			using func_t = decltype(&FavoritesManager::CanFavorite);
-			static REL::Relocation<func_t> func{ REL::RelocationID(223895, 2248743) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(223895, 2248743) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -112,7 +112,7 @@ namespace RE
 		void SetQuickkeyItem(InventoryInterface::Handle& a_item, BSTArray<std::uint32_t>& a_stackIDs, std::int32_t a_slot)
 		{
 			using func_t = decltype(&FavoritesManager::SetQuickkeyItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1405302, 2248747) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1405302, 2248747) };  // VR: tested
 			return func(this, a_item, a_stackIDs, a_slot);
 		}
 
@@ -122,7 +122,7 @@ namespace RE
 		void ToggleComponentFavorite(TESBoundObject* a_component)
 		{
 			using func_t = decltype(&FavoritesManager::ToggleComponentFavorite);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1084401, 2248750) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1084401, 2248750) };  // VR: tested
 			return func(this, a_component);
 		}
 

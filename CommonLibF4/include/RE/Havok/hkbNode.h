@@ -409,7 +409,7 @@ namespace RE
 		void setCurrentStateID(std::int32_t a_stateID)
 		{
 			using func_t = decltype(&hkbStateMachine::setCurrentStateID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(656742, 2260972) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(656742, 2260972) };  // VR: tested
 			return func(this, a_stateID);
 		}
 
@@ -419,7 +419,7 @@ namespace RE
 		[[nodiscard]] std::int32_t getStateIndex(std::int32_t a_stateID)
 		{
 			using func_t = decltype(&hkbStateMachine::getStateIndex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(648725, 2260936) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(648725, 2260936) };  // VR: tested
 			return func(this, a_stateID);
 		}
 

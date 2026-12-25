@@ -42,7 +42,7 @@ namespace RE::RadioManager
 	inline void TunePlayerRadio(float a_frequency, bool a_unk2)
 	{
 		using func_t = decltype(&TunePlayerRadio);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1025605, 2227669) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1025605, 2227669) };  // VR: tested
 		return func(a_frequency, a_unk2);
 	}
 
@@ -52,7 +52,7 @@ namespace RE::RadioManager
 	inline void RegisterRadioReceiver(TESObjectREFR& a_ref, const TESObjectACTIDefs::RadioReceiverData& a_data)
 	{
 		using func_t = decltype(&RegisterRadioReceiver);
-		static REL::Relocation<func_t> func{ REL::RelocationID(296379, 2227664) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(296379, 2227664) };  // VR: tested
 		return func(a_ref, a_data);
 	}
 

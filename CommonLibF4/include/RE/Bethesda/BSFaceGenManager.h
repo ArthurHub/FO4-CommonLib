@@ -20,7 +20,7 @@ namespace RE
 		[[nodiscard]] static bool CheckNPCUsesPreCalcFace(TESNPC* a_npc)
 		{
 			using func_t = decltype(&BSFaceGenManager::CheckNPCUsesPreCalcFace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(969238, 2209308) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(969238, 2209308) };  // VR: tested
 			return func(a_npc);
 		}
 	};

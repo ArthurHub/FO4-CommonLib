@@ -1227,7 +1227,7 @@ namespace RE
 		void SetPosition(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&bhkCharacterController::SetPosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(286114, 2278185) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(286114, 2278185) };  // VR: tested
 			return func(this, a_position);
 		}
 
@@ -1237,7 +1237,7 @@ namespace RE
 		void SetCollisionGroup(std::uint32_t a_group)
 		{
 			using func_t = decltype(&bhkCharacterController::SetCollisionGroup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(801609, 2278192) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(801609, 2278192) };  // VR: tested
 			return func(this, a_group);
 		}
 

@@ -245,7 +245,7 @@ namespace RE
 		[[nodiscard]] bool CreateAnimationGraphManager(const char* a_projectName)
 		{
 			using func_t = decltype(&IAnimationGraphManagerHolder::CreateAnimationGraphManager);
-			static REL::Relocation<func_t> func{ REL::RelocationID(532453, 2214553) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(532453, 2214553) };  // VR: tested
 			return func(this, a_projectName);
 		}
 
@@ -255,7 +255,7 @@ namespace RE
 		[[nodiscard]] bool SetAnimationGraphTargets(NiAVObject& a_root, bool a_unk2)
 		{
 			using func_t = decltype(&IAnimationGraphManagerHolder::SetAnimationGraphTargets);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1340816, 2214556) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1340816, 2214556) };  // VR: tested
 			return func(this, a_root, a_unk2);
 		}
 	};
@@ -956,7 +956,7 @@ namespace RE
 		void LoadBipedParts()
 		{
 			using func_t = decltype(&BipedAnim::LoadBipedParts);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1115125, 2194348) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1115125, 2194348) };  // VR: tested
 			return func(this);
 		}
 
@@ -986,7 +986,7 @@ namespace RE
 		[[nodiscard]] BIPOBJECT* GetShieldObject()
 		{
 			using func_t = decltype(&BipedAnim::GetShieldObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(965451, 2194364) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(965451, 2194364) };  // VR: tested
 			return func(this);
 		}
 
@@ -2910,7 +2910,7 @@ namespace RE
 		void SetOwner(TESForm* a_owner)
 		{
 			using func_t = decltype(&TESObjectREFR::SetOwner);
-			static REL::Relocation<func_t> func{ REL::RelocationID(750649, 2202623) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(750649, 2202623) };  // VR: tested
 			return func(this, a_owner);
 		}
 
@@ -2920,14 +2920,14 @@ namespace RE
 		void Lock()
 		{
 			using func_t = decltype(&TESObjectREFR::Lock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(212444, 2202652) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(212444, 2202652) };  // VR: tested
 			return func(this);
 		}
 
 		void RemoveLock()
 		{
 			using func_t = decltype(&TESObjectREFR::RemoveLock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(944514, 2202647) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(944514, 2202647) };  // VR: tested
 			return func(this);
 		}
 
@@ -2937,7 +2937,7 @@ namespace RE
 		void DamageObject(float a_damage, bool a_unk2)
 		{
 			using func_t = decltype(&TESObjectREFR::DamageObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(771685, 2200750) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(771685, 2200750) };  // VR: tested
 			return func(this, a_damage, a_unk2);
 		}
 
@@ -2947,7 +2947,7 @@ namespace RE
 		[[nodiscard]] bool WearingObject(TESBoundObject* a_object, std::uint32_t* a_stackID)
 		{
 			using func_t = decltype(&TESObjectREFR::WearingObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1079367, 2200933) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1079367, 2200933) };  // VR: tested
 			return func(this, a_object, a_stackID);
 		}
 
@@ -2957,7 +2957,7 @@ namespace RE
 		void GetActivateText(BSStringT<char>& a_text)
 		{
 			using func_t = decltype(&TESObjectREFR::GetActivateText);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1077221, 2201128) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1077221, 2201128) };  // VR: tested
 			return func(this, a_text);
 		}
 
@@ -2967,7 +2967,7 @@ namespace RE
 		[[nodiscard]] bool HasFreeMarker(bool a_unk1)
 		{
 			using func_t = decltype(&TESObjectREFR::HasFreeMarker);
-			static REL::Relocation<func_t> func{ REL::RelocationID(157232, 2202569) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(157232, 2202569) };  // VR: tested
 			return func(this, a_unk1);
 		}
 
@@ -2977,7 +2977,7 @@ namespace RE
 		void SetMarkerUsed(std::uint32_t a_marker, Actor& a_actor, bool a_used, bool a_unk4)
 		{
 			using func_t = decltype(&TESObjectREFR::SetMarkerUsed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(132520, 2202567) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(132520, 2202567) };  // VR: tested
 			return func(this, a_marker, a_actor, a_used, a_unk4);
 		}
 
@@ -2987,14 +2987,14 @@ namespace RE
 		[[nodiscard]] bool GetVisibleDistant() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetVisibleDistant);
-			static REL::Relocation<func_t> func{ REL::RelocationID(109874, 2200805) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(109874, 2200805) };  // VR: tested
 			return func(this);
 		}
 
 		void SetVisibleDistant(bool a_visible)
 		{
 			using func_t = decltype(&TESObjectREFR::SetVisibleDistant);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1425899, 2200806) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1425899, 2200806) };  // VR: tested
 			return func(this, a_visible);
 		}
 
@@ -3004,7 +3004,7 @@ namespace RE
 		void RemoveLight(bool a_spellEffectLight)
 		{
 			using func_t = decltype(&TESObjectREFR::RemoveLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(162205, 2200909) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(162205, 2200909) };  // VR: tested
 			return func(this, a_spellEffectLight);
 		}
 
@@ -3014,7 +3014,7 @@ namespace RE
 		void AddWaterRefToWaterSystem()
 		{
 			using func_t = decltype(&TESObjectREFR::AddWaterRefToWaterSystem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1524174, 2201187) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1524174, 2201187) };  // VR: tested
 			return func(this);
 		}
 
@@ -3031,7 +3031,7 @@ namespace RE
 		void SetAngleOnReferenceY(float a_angle)
 		{
 			using func_t = decltype(&TESObjectREFR::SetAngleOnReferenceY);
-			static REL::Relocation<func_t> func{ REL::RelocationID(942682, 2201136) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(942682, 2201136) };  // VR: tested
 			return func(this, a_angle);
 		}
 
@@ -3124,7 +3124,7 @@ namespace RE
 		[[nodiscard]] inline ObjectRefHandle PlaceAtMeAtDistance(TESObjectREFR* a_target, TESObject* a_form, std::int32_t a_count, std::int32_t a_distance, std::int32_t a_direction, float a_healthPercent, bool a_forcePersist)
 		{
 			using func_t = decltype(&PlaceAtMeAtDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1253853, 2205193) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1253853, 2205193) };  // VR: tested
 			return func(a_target, a_form, a_count, a_distance, a_direction, a_healthPercent, a_forcePersist);
 		}
 	}

@@ -38,7 +38,7 @@ namespace RE
 		inline void PlaySplashEffects(float a_strength, const NiPoint3& a_position)
 		{
 			using func_t = decltype(&PlaySplashEffects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(954961, 2213848) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(954961, 2213848) };  // VR: tested
 			return func(a_strength, a_position);
 		}
 	}

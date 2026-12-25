@@ -150,7 +150,7 @@ namespace RE
 		void getPointVelocity(const hkVector4f& a_point, hkVector4f& a_velocity) const
 		{
 			using func_t = decltype(&hknpMotion::getPointVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1517161, 2258598) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1517161, 2258598) };  // VR: tested
 			return func(this, a_point, a_velocity);
 		}
 	};

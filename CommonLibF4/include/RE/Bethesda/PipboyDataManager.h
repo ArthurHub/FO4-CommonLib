@@ -367,7 +367,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetItemIconID(TESForm* a_form, BGSInventoryItem::Stack* a_stack)
 		{
 			using func_t = decltype(&PipboyInventoryData::GetItemIconID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1423768, 2225248) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1423768, 2225248) };  // VR: tested
 			return func(a_form, a_stack);
 		}
 

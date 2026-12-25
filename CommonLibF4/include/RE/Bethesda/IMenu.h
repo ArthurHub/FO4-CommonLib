@@ -1671,7 +1671,7 @@ namespace RE
 		void LoadInventoryItem(TESForm* a_item, const ExtraDataList* a_extra, std::uint32_t a_count)
 		{
 			using func_t = decltype(&Inventory3DManager::LoadInventoryItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(75489, 2249088) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(75489, 2249088) };  // VR: tested
 			return func(this, a_item, a_extra, a_count);
 		}
 
@@ -1681,7 +1681,7 @@ namespace RE
 		void UnloadInventoryItem()
 		{
 			using func_t = decltype(&Inventory3DManager::UnloadInventoryItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(524897, 2249089) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(524897, 2249089) };  // VR: tested
 			return func(this);
 		}
 
@@ -1691,7 +1691,7 @@ namespace RE
 		void RotateModel(const NiPoint2& a_input)
 		{
 			using func_t = decltype(&Inventory3DManager::RotateModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1210026, 2249111) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210026, 2249111) };  // VR: tested
 			return func(this, a_input);
 		}
 
@@ -3205,7 +3205,7 @@ namespace RE
 		static void ShowInspectMenu(const ObjectRefHandle& a_owner, const InventoryInterface::Handle& a_item, std::uint32_t a_stackID, bool a_unk4, bool a_unk5, bool a_unk6)
 		{
 			using func_t = decltype(&ExamineMenu::ShowInspectMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(453340, 2223010) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(453340, 2223010) };  // VR: tested
 			return func(a_owner, a_item, a_stackID, a_unk4, a_unk5, a_unk6);
 		}
 
@@ -4451,7 +4451,7 @@ namespace RE
 		static void OpenBookMenu(const BSStringT<char>& a_text, const ExtraDataList* a_extra, TESObjectREFR* a_ref, TESObjectBOOK* a_book, const NiPoint3& a_position, const NiMatrix3& a_rotation, float a_scale, bool a_unk8)
 		{
 			using func_t = decltype(&BookMenu::OpenBookMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(43450, 2248510) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(43450, 2248510) };  // VR: tested
 			return func(a_text, a_extra, a_ref, a_book, a_position, a_rotation, a_scale, a_unk8);
 		}
 
@@ -4579,7 +4579,7 @@ namespace RE
 		static void ToggleSleepWaitMenu(const ObjectRefHandle& a_bed, bool a_sleep)
 		{
 			using func_t = decltype(&SleepWaitMenu::ToggleSleepWaitMenu);
-			static REL::Relocation<func_t> func{ REL::VariantID(846428, 2249519, 0x132E220) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(846428, 2249519, 0x132E220) };  // VR: tested
 			return func(a_bed, a_sleep);
 		}
 
@@ -5039,7 +5039,7 @@ namespace RE
 		[[nodiscard]] inline bool CheckHardcoreFastTravel(std::uint32_t a_markerID)
 		{
 			using func_t = decltype(&CheckHardcoreFastTravel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1327120, 2224206) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1327120, 2224206) };  // VR: tested
 			return func(a_markerID);
 		}
 	}

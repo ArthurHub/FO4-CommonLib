@@ -336,7 +336,7 @@ namespace RE
 		void ShowLoadingMenu(BGSLocation* a_location, bool a_unk2, bool a_unk3)
 		{
 			using func_t = decltype(&TES::ShowLoadingMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(370540, 2192090) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(370540, 2192090) };  // VR: tested
 			return func(this, a_location, a_unk2, a_unk3);
 		}
 
@@ -346,7 +346,7 @@ namespace RE
 		void HideLoadingMenu(BGSLocation* a_location, bool a_unk2, float a_unk3, bool a_unk4)
 		{
 			using func_t = decltype(&TES::HideLoadingMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(874976, 2192091) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(874976, 2192091) };  // VR: tested
 			return func(this, a_location, a_unk2, a_unk3, a_unk4);
 		}
 
@@ -356,7 +356,7 @@ namespace RE
 		[[nodiscard]] TESLandTexture* GetLandTexture(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&TES::GetLandTexture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(549652, 2192076) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(549652, 2192076) };  // VR: tested
 			return func(this, a_position);
 		}
 
@@ -366,7 +366,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetMaterialType(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&TES::GetMaterialType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(480596, 2192081) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(480596, 2192081) };  // VR: tested
 			return func(this, a_position);
 		}
 
@@ -376,7 +376,7 @@ namespace RE
 		[[nodiscard]] TESObjectCELL* GetCurrentCell() const
 		{
 			using func_t = decltype(&TES::GetCurrentCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1260112, 2192017) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1260112, 2192017) };  // VR: tested
 			return func(this);
 		}
 
@@ -387,7 +387,7 @@ namespace RE
 		[[nodiscard]] TESObjectCELL* GetGridCellCell(std::int32_t a_cellX, std::int32_t a_cellY) const
 		{
 			using func_t = decltype(&TES::GetGridCellCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1383837, 2192050) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1383837, 2192050) };  // VR: tested
 			return func(this, a_cellX, a_cellY);
 		}
 
@@ -398,7 +398,7 @@ namespace RE
 		[[nodiscard]] bool GetLandHeight(const NiPoint3& a_position, float& a_height) const
 		{
 			using func_t = decltype(&TES::GetLandHeight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(58595, 2192072) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(58595, 2192072) };  // VR: tested
 			return func(this, a_position, a_height);
 		}
 
@@ -409,7 +409,7 @@ namespace RE
 		[[nodiscard]] IO_TASK_PRIORITY GetCellPriority(const TESObjectCELL* a_cell, const NiPoint3* a_position) const
 		{
 			using func_t = decltype(&TES::GetCellPriority);
-			static REL::Relocation<func_t> func{ REL::RelocationID(665767, 2192052) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(665767, 2192052) };  // VR: tested
 			return func(this, a_cell, a_position);
 		}
 
@@ -430,7 +430,7 @@ namespace RE
 		void LeaveInterior(const NiPoint3* a_position)
 		{
 			using func_t = decltype(&TES::LeaveInterior);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1386854, 2192048) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1386854, 2192048) };  // VR: tested
 			return func(this, a_position);
 		}
 

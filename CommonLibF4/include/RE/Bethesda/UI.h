@@ -250,7 +250,7 @@ namespace RE
 		void CloseAllMenus()
 		{
 			using func_t = decltype(&UI::CloseAllMenus);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1492152, 2284769) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492152, 2284769) };  // VR: tested
 			return func(this);
 		}
 

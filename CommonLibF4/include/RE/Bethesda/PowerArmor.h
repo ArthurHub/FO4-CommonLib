@@ -273,7 +273,7 @@ namespace RE
 		[[nodiscard]] inline TESBoundObject* GetBatteryObject(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&GetBatteryObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(559520, 2219462) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(559520, 2219462) };  // VR: tested
 			return func(a_ref);
 		}
 
@@ -284,7 +284,7 @@ namespace RE
 		inline void ApplyDamageToBatteryItem(TESObjectREFR& a_ref, float a_health)
 		{
 			using func_t = decltype(&ApplyDamageToBatteryItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1043966, 2219473) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1043966, 2219473) };  // VR: tested
 			return func(a_ref, a_health);
 		}
 
@@ -350,7 +350,7 @@ namespace RE
 		void UpdatePowerArmorHUD()
 		{
 			using func_t = decltype(&PowerArmorGeometry::UpdatePowerArmorHUD);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1511766, 2248874) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1511766, 2248874) };  // VR: tested
 			return func(this);
 		}
 

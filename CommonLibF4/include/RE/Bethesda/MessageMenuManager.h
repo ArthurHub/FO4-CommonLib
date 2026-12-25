@@ -516,7 +516,7 @@ namespace RE
 		inline void ShowLooksMenu(TESObjectREFR* a_ref, std::uint32_t a_mode, TESObjectREFR* a_unk3, TESObjectREFR* a_unk4, TESObjectREFR* a_unk5)
 		{
 			using func_t = decltype(&ShowLooksMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(411372, 2223366) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(411372, 2223366) };  // VR: tested
 			return func(a_ref, a_mode, a_unk3, a_unk4, a_unk5);
 		}
 	}

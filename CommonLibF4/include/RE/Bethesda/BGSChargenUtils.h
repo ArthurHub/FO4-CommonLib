@@ -81,7 +81,7 @@ namespace RE
 		inline void UpdateBodyTintColorsOnScene(NiAVObject* a_root, NiColorA& a_color)
 		{
 			using func_t = decltype(&UpdateBodyTintColorsOnScene);
-			static REL::Relocation<func_t> func{ REL::RelocationID(49935, 2209540) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(49935, 2209540) };  // VR: tested
 			return func(a_root, a_color);
 		}
 
@@ -91,7 +91,7 @@ namespace RE
 		inline void UpdateFaceCustomizationTexturesOnScene(NiAVObject* a_root, TESNPC* a_npc, bool a_unk3, bool a_unk4)
 		{
 			using func_t = decltype(&UpdateFaceCustomizationTexturesOnScene);
-			static REL::Relocation<func_t> func{ REL::RelocationID(927505, 2209541) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(927505, 2209541) };  // VR: tested
 			return func(a_root, a_npc, a_unk3, a_unk4);
 		}
 
@@ -101,7 +101,7 @@ namespace RE
 		inline void ApplyBlendedSkinTintToObject(NiAVObject* a_root)
 		{
 			using func_t = decltype(&ApplyBlendedSkinTintToObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(724640, 2209549) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(724640, 2209549) };  // VR: tested
 			return func(a_root);
 		}
 	}

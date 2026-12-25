@@ -1852,9 +1852,9 @@ namespace RE::HookSites
 	// FirstPersonState::CalculatePitchOffsetChaseValue's call of BSInputDeviceManager::QUsingGamepad. Buffout 4's
 	// InputSwitchPatch redirects it.
 	inline constexpr CallSite PitchOffsetChaseUsingGamepad{
-		REL::VariantID(1262531, 2248276, 0x12C68D0),  // FirstPersonState::CalculatePitchOffsetChaseValue, VR: checked
+		REL::VariantID(1262531, 2248276, 0x12C68D0),  // FirstPersonState::CalculatePitchOffsetChaseValue, VR: tested
 		REL::VariantOffset(0x1F, 0x1F, 0x1F),
-		REL::VariantID(875683, 2268386, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: checked
+		REL::VariantID(875683, 2268386, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: tested
 	};
 
 	// BSSmallBlockAllocatorUtil::UserPoolBase::UserPoolBase's call of BSSmallBlockAllocator::RegisterUserPool. Buffout
@@ -1918,9 +1918,9 @@ namespace RE::HookSites
 
 	// MissileProjectile::UpdateImpl's call of Projectile::Move, which steps a flying missile. It has only this one.
 	inline constexpr CallSite MissileUpdateMove{
-		REL::VariantID(1470408, 2236880, 0x1047DD0),  // MissileProjectile::UpdateImpl, VR: checked
+		REL::VariantID(1470408, 2236880, 0x1047DD0),  // MissileProjectile::UpdateImpl, VR: tested
 		REL::VariantOffset(0x975, 0xCD9, 0x96E),
-		REL::VariantID(627398, 2237050, 0x1056DA0)  // Projectile::Move, VR: checked
+		REL::VariantID(627398, 2237050, 0x1056DA0)  // Projectile::Move, VR: tested
 	};
 
 	// WinMain's call of Main::Shutdown once the main loop is left: a mod that ends the process here skips the engine's
@@ -1934,15 +1934,15 @@ namespace RE::HookSites
 	// Main::StartUp's call of PluginsFile::SupportsBackup, before the plugin list is read and the data loads: an early
 	// hook that runs on the main thread, once.
 	inline constexpr CallSite StartUpSupportsBackup{
-		REL::VariantID(665510, 2228907, 0xD80B20),  // Main::StartUp, VR: checked
+		REL::VariantID(665510, 2228907, 0xD80B20),  // Main::StartUp, VR: tested
 		REL::VariantOffset(0x3BE, 0x4A7, 0x3F2, 0x538),
-		REL::VariantID(735538, 2189115, 0x479B0)  // PluginsFile::SupportsBackup, VR: checked
+		REL::VariantID(735538, 2189115, 0x479B0)  // PluginsFile::SupportsBackup, VR: tested
 	};
 
 	// IOManager::LoadQueuedPriority's wait between two looks at its queues, in milliseconds (lea r13d, [r14+32h], r14 0:
 	// 50). The byte at +3 is the count; a loading screen waits on this loop.
 	inline constexpr PatchSite LoadQueuedPriorityWait{
-		REL::VariantID(1310667, 2275043, 0x1D238A0),  // IOManager::LoadQueuedPriority, VR: checked
+		REL::VariantID(1310667, 2275043, 0x1D238A0),  // IOManager::LoadQueuedPriority, VR: tested
 		REL::VariantOffset(0x14F, 0x153, 0x14F),
 		REL::VariantBytes("45 8D 6E 32", "45 8D 6E 32", "45 8D 6E 32")
 	};
@@ -1950,7 +1950,7 @@ namespace RE::HookSites
 	// GameVM::Update's read of the script budget setting (fUpdateBudgetMS:Papyrus, movss xmm6, [rip+...]) for a call
 	// with no budget: where a mod loads its own.
 	inline constexpr PatchSite VMUpdateBudgetRead{
-		REL::VariantID(759508, 2251303, 0x13F6D60),  // GameVM::Update, VR: checked
+		REL::VariantID(759508, 2251303, 0x13F6D60),  // GameVM::Update, VR: tested
 		REL::VariantOffset(0x3C, 0x3C, 0x3C),
 		REL::VariantBytes(
 			"F3 0F 10 35 BC 2E 4A 02",
@@ -1961,7 +1961,7 @@ namespace RE::HookSites
 
 	// GameVM::DispatchRenderSafeCalls's read of the same setting (movss xmm6, [rip+...]) for a call with no budget.
 	inline constexpr PatchSite RenderSafeCallsBudgetRead{
-		REL::VariantID(1343068, 2251305, 0x13F6FF0),  // GameVM::DispatchRenderSafeCalls, VR: checked
+		REL::VariantID(1343068, 2251305, 0x13F6FF0),  // GameVM::DispatchRenderSafeCalls, VR: tested
 		REL::VariantOffset(0xB4, 0xB4, 0xB4),
 		REL::VariantBytes(
 			"F3 0F 10 35 B4 2B 4A 02",
@@ -1972,7 +1972,7 @@ namespace RE::HookSites
 
 	// GameVM::DispatchPostRenderCalls's read of the same setting (movss xmm6, [rip+...]) for a call with no budget.
 	inline constexpr PatchSite PostRenderCallsBudgetRead{
-		REL::VariantID(890788, 2251306, 0x13F7100),  // GameVM::DispatchPostRenderCalls, VR: checked
+		REL::VariantID(890788, 2251306, 0x13F7100),  // GameVM::DispatchPostRenderCalls, VR: tested
 		REL::VariantOffset(0xB4, 0xB4, 0xB4),
 		REL::VariantBytes(
 			"F3 0F 10 35 A4 2A 4A 02",
@@ -1984,14 +1984,14 @@ namespace RE::HookSites
 	// CreateHandle<TESObjectREFR> with no free reference handle left (mov dword [rdi or rbx], 0): it runs only then, and the
 	// reference gets a null handle.
 	inline constexpr PatchSite HandleTableFull{
-		REL::VariantID(224532, 2188375, 0xA8A0),  // BSPointerHandleManagerInterface<TESObjectREFR>::CreateHandle, VR: checked
+		REL::VariantID(224532, 2188375, 0xA8A0),  // BSPointerHandleManagerInterface<TESObjectREFR>::CreateHandle, VR: tested
 		REL::VariantOffset(0xA5, 0xA5, 0xA5),
 		REL::VariantBytes("C7 07 00 00 00 00", "C7 03 00 00 00 00", "C7 07 00 00 00 00")
 	};
 
 	// CreateHandle<Actor> with no free reference handle left, as HandleTableFull.
 	inline constexpr PatchSite HandleTableFullActor{
-		REL::VariantID(1317100, 2188675, 0x231C0),  // BSPointerHandleManagerInterface<Actor>::CreateHandle, VR: checked
+		REL::VariantID(1317100, 2188675, 0x231C0),  // BSPointerHandleManagerInterface<Actor>::CreateHandle, VR: tested
 		REL::VariantOffset(0xA5, 0xC6, 0xA5),
 		REL::VariantBytes("C7 07 00 00 00 00", "C7 03 00 00 00 00", "C7 07 00 00 00 00")
 	};
@@ -1999,7 +1999,7 @@ namespace RE::HookSites
 	// bhkWorld::SetDeltaTime's upper clamp of the physics step (minss xmm, [...]): 1.10.163 and VR compare with a stack
 	// value, 1.10.984 and 1.11.x with the constant 1/30.
 	inline constexpr PatchSite HavokTimeStepClamp{
-		REL::VariantID(12890, 2277709, 0x1DF7120),  // bhkWorld::SetDeltaTime, VR: checked
+		REL::VariantID(12890, 2277709, 0x1DF7120),  // bhkWorld::SetDeltaTime, VR: tested
 		REL::VariantOffset(0x145, 0x122, 0x145),
 		REL::VariantBytes(
 			"F3 0F 5D 54 24 20",
@@ -2011,7 +2011,7 @@ namespace RE::HookSites
 	// bhkWorld::SetDeltaTime's step count, the frame's time over the physics step cut to an integer (cvttss2si rcx, xmm3 or
 	// xmm5).
 	inline constexpr PatchSite HavokSubstepCount{
-		REL::VariantID(12890, 2277709, 0x1DF7120),  // bhkWorld::SetDeltaTime, VR: checked
+		REL::VariantID(12890, 2277709, 0x1DF7120),  // bhkWorld::SetDeltaTime, VR: tested
 		REL::VariantOffset(0x196, 0x169, 0x196),
 		REL::VariantBytes("F3 48 0F 2C CB", "F3 48 0F 2C CD", "F3 48 0F 2C CB")
 	};
@@ -2019,7 +2019,7 @@ namespace RE::HookSites
 	// The first of bhkWorld::InitializeClothJobs's three reads of the physics time step (bhkWorld's clock, movss xmm9,
 	// [rip+...]) for the cloth step: where a mod gives cloth the frame's real time.
 	inline constexpr PatchSite ClothTimeStepRead1{
-		REL::VariantID(1164603, 2277711, 0x1DF7ED0),  // bhkWorld::InitializeClothJobs, VR: checked
+		REL::VariantID(1164603, 2277711, 0x1DF7ED0),  // bhkWorld::InitializeClothJobs, VR: tested
 		REL::VariantOffset(0x9E, 0x115, 0x9E),
 		REL::VariantBytes(
 			"F3 44 0F 10 0D C5 33 7D 04",
@@ -2030,7 +2030,7 @@ namespace RE::HookSites
 
 	// The second of them.
 	inline constexpr PatchSite ClothTimeStepRead2{
-		REL::VariantID(1164603, 2277711, 0x1DF7ED0),  // bhkWorld::InitializeClothJobs, VR: checked
+		REL::VariantID(1164603, 2277711, 0x1DF7ED0),  // bhkWorld::InitializeClothJobs, VR: tested
 		REL::VariantOffset(0x147, 0x1B7, 0x147),
 		REL::VariantBytes(
 			"F3 44 0F 10 0D 1C 33 7D 04",
@@ -2041,7 +2041,7 @@ namespace RE::HookSites
 
 	// The third (movss xmm0, [rip+...]).
 	inline constexpr PatchSite ClothTimeStepRead3{
-		REL::VariantID(1164603, 2277711, 0x1DF7ED0),  // bhkWorld::InitializeClothJobs, VR: checked
+		REL::VariantID(1164603, 2277711, 0x1DF7ED0),  // bhkWorld::InitializeClothJobs, VR: tested
 		REL::VariantOffset(0x32B, 0x3BD, 0x32B),
 		REL::VariantBytes(
 			"F3 0F 10 05 39 31 7D 04",
@@ -2053,7 +2053,7 @@ namespace RE::HookSites
 	// The lockpicking menu's scale of a mouse move by the frame's real time (mulss xmm1, [realTimeDelta]), so the pick
 	// turns less per move at a higher frame rate.
 	inline constexpr PatchSite LockpickRotateTimeScale{
-		REL::VariantID(676000, 2249260, 0x131BB20),  // LockpickingMenu's mouse move handler, VR: checked
+		REL::VariantID(676000, 2249260, 0x131BB20),  // LockpickingMenu's mouse move handler, VR: tested
 		REL::VariantOffset(0x42, 0x42, 0x42),
 		REL::VariantBytes(
 			"F3 0F 59 0D 9A EC 8B 04",
@@ -2065,7 +2065,7 @@ namespace RE::HookSites
 	// Workshop placement's turn of the held object, degrees to radians (mulss xmm1 or xmm0, [pi/180]): the step isn't
 	// scaled by the frame's time.
 	inline constexpr PatchSite WorkshopRotateStep{
-		REL::VariantID(1144472, 2195211, 0x227CD0),  // Workshop's object rotation, VR: checked
+		REL::VariantID(1144472, 2195211, 0x227CD0),  // Workshop's object rotation, VR: tested
 		REL::VariantOffset(0xA2, 0x94, 0xA2),
 		REL::VariantBytes(
 			"F3 0F 59 0D D2 37 4C 03",
@@ -2077,7 +2077,7 @@ namespace RE::HookSites
 	// FirstPersonState's furniture view: the pitch input scaled by PlayerControlsData's speed (mulss xmm0, [rax+4Ch]; VR
 	// [rax+58h]), added to the state's pitch without the frame's time.
 	inline constexpr PatchSite ChaseRotationPitchStep{
-		REL::VariantID(533372, 2248271, 0x12C63C0),  // FirstPersonState's furniture view update, VR: checked
+		REL::VariantID(533372, 2248271, 0x12C63C0),  // FirstPersonState's furniture view update, VR: tested
 		REL::VariantOffset(0xC0, 0xC0, 0xC0),
 		REL::VariantBytes("F3 0F 59 40 4C", "F3 0F 59 40 4C", "F3 0F 59 40 58")
 	};

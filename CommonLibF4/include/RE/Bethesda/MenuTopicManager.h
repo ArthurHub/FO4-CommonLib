@@ -63,7 +63,7 @@ namespace RE
 		void SetSpeaker(TESObjectREFR* a_speaker)
 		{
 			using func_t = decltype(&MenuTopicManager::SetSpeaker);
-			static REL::Relocation<func_t> func{ REL::RelocationID(888070, 2227152) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(888070, 2227152) };  // VR: tested
 			return func(this, a_speaker);
 		}
 

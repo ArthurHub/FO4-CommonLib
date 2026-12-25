@@ -685,7 +685,7 @@ namespace RE
 		void SetLocationName(const char* a_name)
 		{
 			using func_t = decltype(&MapMarkerData::SetLocationName);
-			static REL::Relocation<func_t> func{ REL::RelocationID(489722, 2191792) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(489722, 2191792) };  // VR: tested
 			return func(this, a_name);
 		}
 
@@ -4698,7 +4698,7 @@ namespace RE
 		void SetObjectHealth(float a_health)
 		{
 			using func_t = decltype(&ExtraDataList::SetObjectHealth);
-			static REL::Relocation<func_t> func{ REL::RelocationID(759738, 2190519) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(759738, 2190519) };  // VR: tested
 			return func(this, a_health);
 		}
 
@@ -4708,7 +4708,7 @@ namespace RE
 		void SetMapMarkerPtr(MapMarkerData* a_data)
 		{
 			using func_t = decltype(&ExtraDataList::SetMapMarkerPtr);
-			static REL::Relocation<func_t> func{ REL::RelocationID(800062, 2190113) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(800062, 2190113) };  // VR: tested
 			return func(this, a_data);
 		}
 

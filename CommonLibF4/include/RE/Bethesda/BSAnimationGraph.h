@@ -236,7 +236,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t ProcessGraphEvent(const BSFixedString& a_event)
 		{
 			using func_t = decltype(&BSAnimationGraphManager::ProcessGraphEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1199489, 2256664) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1199489, 2256664) };  // VR: tested
 			return func(this, a_event);
 		}
 

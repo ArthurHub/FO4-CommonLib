@@ -52,7 +52,7 @@ namespace RE
 		inline void DisplayQuestStarted(TESQuest& a_quest)
 		{
 			using func_t = decltype(&DisplayQuestStarted);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1121562, 2222450) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1121562, 2222450) };  // VR: tested
 			return func(a_quest);
 		}
 
@@ -72,7 +72,7 @@ namespace RE
 		inline void ShowRadioMessage(const char* a_message)
 		{
 			using func_t = decltype(&ShowRadioMessage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1011474, 2222474) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1011474, 2222474) };  // VR: tested
 			return func(a_message);
 		}
 	}

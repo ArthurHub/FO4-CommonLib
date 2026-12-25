@@ -115,7 +115,7 @@ namespace RE
 		[[nodiscard]] BSLight* AddLight(NiLight* a_light, bool a_dynamic)
 		{
 			using func_t = decltype(&ShadowSceneNode::AddLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1029787, 2317456) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1029787, 2317456) };  // VR: tested
 			return func(this, a_light, a_dynamic);
 		}
 
@@ -125,7 +125,7 @@ namespace RE
 		void RemoveLight(NiLight* a_light)
 		{
 			using func_t = void (ShadowSceneNode::*)(NiLight*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1158402, 2317463) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1158402, 2317463) };  // VR: tested
 			return func(this, a_light);
 		}
 
@@ -135,7 +135,7 @@ namespace RE
 		void RemoveLight(const NiPointer<BSLight>& a_light)
 		{
 			using func_t = void (ShadowSceneNode::*)(const NiPointer<BSLight>&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1410391, 2317464) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1410391, 2317464) };  // VR: tested
 			return func(this, a_light);
 		}
 
@@ -145,7 +145,7 @@ namespace RE
 		void SetSunLight(NiDirectionalLight* a_light)
 		{
 			using func_t = decltype(&ShadowSceneNode::SetSunLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(803964, 2317477) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(803964, 2317477) };  // VR: tested
 			return func(this, a_light);
 		}
 
@@ -157,7 +157,7 @@ namespace RE
 		[[nodiscard]] float GetLuminanceAtPoint(const NiPoint3& a_point, std::uint32_t& a_count, float& a_ambient, float& a_directional, const NiLight* a_excluded, const void* a_shadowLights)
 		{
 			using func_t = decltype(&ShadowSceneNode::GetLuminanceAtPoint);
-			static REL::Relocation<func_t> func{ REL::VariantID(216861, 2317485, 0x27EC1B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(216861, 2317485, 0x27EC1B0) };  // VR: tested
 			return func(this, a_point, a_count, a_ambient, a_directional, a_excluded, a_shadowLights);
 		}
 	};

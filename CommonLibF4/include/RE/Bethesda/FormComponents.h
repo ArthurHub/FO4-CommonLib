@@ -990,7 +990,7 @@ namespace RE
 		[[nodiscard]] static BGSSoundDescriptorForm* GetCraftingUseSound(const TESForm* a_form)
 		{
 			using func_t = decltype(&BGSCraftingUseSound::GetCraftingUseSound);
-			static REL::Relocation<func_t> func{ REL::RelocationID(278311, 2189157) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(278311, 2189157) };  // VR: tested
 			return func(a_form);
 		}
 
@@ -1456,7 +1456,7 @@ namespace RE
 		[[nodiscard]] float GetPropertyValue(ActorValueInfo& a_info)
 		{
 			using func_t = decltype(&BGSPropertySheet::GetPropertyValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(896561, 2189303) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(896561, 2189303) };  // VR: tested
 			return func(this, a_info);
 		}
 
@@ -1676,7 +1676,7 @@ namespace RE
 		[[nodiscard]] static bool ContainerCanHoldType(ENUM_FORM_ID a_type)
 		{
 			using func_t = decltype(&TESContainer::ContainerCanHoldType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(633812, 2193007) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(633812, 2193007) };  // VR: tested
 			return func(a_type);
 		}
 
@@ -1686,7 +1686,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetObjectCount(const TESObject* a_object) const
 		{
 			using func_t = decltype(&TESContainer::GetObjectCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(820166, 2193006) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(820166, 2193006) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -1696,7 +1696,7 @@ namespace RE
 		[[nodiscard]] bool HasObject(const TESObject* a_object) const
 		{
 			using func_t = decltype(&TESContainer::HasObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(833879, 2193003) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(833879, 2193003) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -1707,7 +1707,7 @@ namespace RE
 		ContainerObject* AddObjectWithExtra(TESBoundObject* a_object, std::int32_t a_count, const ContainerItemExtra* a_extra)
 		{
 			using func_t = decltype(&TESContainer::AddObjectWithExtra);
-			static REL::Relocation<func_t> func{ REL::VariantID(557305, 2192999, 0x155600) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(557305, 2192999, 0x155600) };  // VR: tested
 			return func(this, a_object, a_count, a_extra);
 		}
 
@@ -1717,7 +1717,7 @@ namespace RE
 		void RemoveContainerObject(ContainerObject* a_entry)
 		{
 			using func_t = decltype(&TESContainer::RemoveContainerObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(1379368, 2193002, 0x155AA0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1379368, 2193002, 0x155AA0) };  // VR: tested
 			return func(this, a_entry);
 		}
 
@@ -1727,7 +1727,7 @@ namespace RE
 		void FreeObjectList()
 		{
 			using func_t = decltype(&TESContainer::FreeObjectList);
-			static REL::Relocation<func_t> func{ REL::VariantID(1275674, 2192998, 0x1554C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1275674, 2192998, 0x1554C0) };  // VR: tested
 			return func(this);
 		}
 
@@ -2074,7 +2074,7 @@ namespace RE
 		[[nodiscard]] static const char* GetFormModel(TESForm* a_form)
 		{
 			using func_t = decltype(&TESModel::GetFormModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1039522, 2193304) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1039522, 2193304) };  // VR: tested
 			return func(a_form);
 		}
 
@@ -2352,14 +2352,14 @@ namespace RE
 		[[nodiscard]] std::int8_t GetFactionRank(TESFaction* a_faction, bool a_isPlayer)
 		{
 			using func_t = decltype(&TESActorBaseData::GetFactionRank);
-			static REL::Relocation<func_t> func{ REL::RelocationID(736048, 2192898) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(736048, 2192898) };  // VR: tested
 			return func(this, a_faction, a_isPlayer);
 		}
 
 		void SetFactionRank(TESFaction* a_faction, std::int8_t a_rank)
 		{
 			using func_t = decltype(&TESActorBaseData::SetFactionRank);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1347036, 2192899) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1347036, 2192899) };  // VR: tested
 			return func(this, a_faction, a_rank);
 		}
 

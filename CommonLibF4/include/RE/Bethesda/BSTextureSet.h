@@ -51,7 +51,7 @@ namespace RE
 		[[nodiscard]] bool GetTextureFileID(BSShaderProperty::TextureTypeEnum a_type, BSResource::ID& a_id)
 		{
 			using func_t = decltype(&BSTextureSet::GetTextureFileID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(143275, 2316317) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(143275, 2316317) };  // VR: tested
 			return func(this, a_type, a_id);
 		}
 	};

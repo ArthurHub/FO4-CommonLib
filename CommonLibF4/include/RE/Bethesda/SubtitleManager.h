@@ -78,7 +78,7 @@ namespace RE
 		void KillSubtitles()
 		{
 			using func_t = decltype(&SubtitleManager::KillSubtitles);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1006982, 2249544) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1006982, 2249544) };  // VR: tested
 			return func(this);
 		}
 

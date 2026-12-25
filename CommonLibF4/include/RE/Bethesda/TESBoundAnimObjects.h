@@ -299,7 +299,7 @@ namespace RE
 		static void SwitchLight(TESObjectREFR& a_ref, bool a_off)
 		{
 			using func_t = decltype(&TESObjectLIGH::SwitchLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1360621, 2198253) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1360621, 2198253) };  // VR: tested
 			return func(a_ref, a_off);
 		}
 
@@ -406,7 +406,7 @@ namespace RE
 		[[nodiscard]] bool GetMarkerEnabled(std::uint32_t a_marker) const
 		{
 			using func_t = decltype(&TESFurniture::GetMarkerEnabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(797927, 2198041) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(797927, 2198041) };  // VR: tested
 			return func(this, a_marker);
 		}
 
@@ -737,7 +737,7 @@ namespace RE
 		[[nodiscard]] BGSColorForm* GetHairColor()
 		{
 			using func_t = decltype(&TESNPC::GetHairColor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1294745, 2207425) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1294745, 2207425) };  // VR: tested
 			return func(this);
 		}
 
@@ -747,7 +747,7 @@ namespace RE
 		[[nodiscard]] BGSHeadPart* GetHeadPart(BGSHeadPart::HeadPartType a_type)
 		{
 			using func_t = decltype(&TESNPC::GetHeadPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(946253, 2207432) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(946253, 2207432) };  // VR: tested
 			return func(this, a_type);
 		}
 
@@ -757,7 +757,7 @@ namespace RE
 		void SetTintingData(std::uint16_t a_tintID, float a_value, std::uint32_t a_color)
 		{
 			using func_t = decltype(&TESNPC::SetTintingData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(452734, 2207493) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(452734, 2207493) };  // VR: tested
 			return func(this, a_tintID, a_value, a_color);
 		}
 
@@ -767,7 +767,7 @@ namespace RE
 		void SetMorphSliderValue(std::uint32_t a_morphID, float a_value)
 		{
 			using func_t = decltype(&TESNPC::SetMorphSliderValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1432151, 2207410) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1432151, 2207410) };  // VR: tested
 			return func(this, a_morphID, a_value);
 		}
 
@@ -777,7 +777,7 @@ namespace RE
 		void SetFacialBoneRegionTransform(std::uint32_t a_regionID, const BGSCharacterMorph::Transform& a_transform)
 		{
 			using func_t = decltype(&TESNPC::SetFacialBoneRegionTransform);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1125036, 2207413) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1125036, 2207413) };  // VR: tested
 			return func(this, a_regionID, a_transform);
 		}
 
@@ -787,7 +787,7 @@ namespace RE
 		void SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION a_region, float a_value)
 		{
 			using func_t = decltype(&TESNPC::SetBodyMorphRegionValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(40147, 2207498) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(40147, 2207498) };  // VR: tested
 			return func(this, a_region, a_value);
 		}
 
@@ -797,7 +797,7 @@ namespace RE
 		[[nodiscard]] BGSTextureSet* GetBodyTextureSet()
 		{
 			using func_t = decltype(&TESNPC::GetBodyTextureSet);
-			static REL::Relocation<func_t> func{ REL::RelocationID(891341, 2207436) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(891341, 2207436) };  // VR: tested
 			return func(this);
 		}
 

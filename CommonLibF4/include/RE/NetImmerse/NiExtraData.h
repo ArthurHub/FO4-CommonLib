@@ -717,7 +717,7 @@ namespace RE
 		[[nodiscard]] inline std::int32_t FindSkinnedBoneIndex(BSSkin::Instance* a_skin, const BSFixedString& a_boneName)
 		{
 			using func_t = decltype(&FindSkinnedBoneIndex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1280152, 2196439) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1280152, 2196439) };  // VR: tested
 			return func(a_skin, a_boneName);
 		}
 	}

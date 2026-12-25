@@ -67,7 +67,7 @@ namespace RE
 		[[nodiscard]] static BSResource::ErrorCode Demand(const char* a_path, NiPointer<NiTexture>& a_texture, bool a_demand, bool a_isCubeMap, std::uint32_t a_loadLevel, bool a_replicateCubeMap, bool a_isSRGB, bool a_allowDegrade)
 		{
 			using func_t = decltype(&BSTextureDB::Demand);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1118864, 2274877) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1118864, 2274877) };  // VR: tested
 			return func(a_path, a_texture, a_demand, a_isCubeMap, a_loadLevel, a_replicateCubeMap, a_isSRGB, a_allowDegrade);
 		}
 
@@ -78,7 +78,7 @@ namespace RE
 		[[nodiscard]] static BSResource::ErrorCode Request(const char* a_path, Handle& a_handle, bool a_unk3, bool a_isCubeMap, std::uint32_t a_loadLevel, std::uint32_t a_priority, bool a_replicateCubeMap, bool a_isSRGB, bool a_allowDegrade)
 		{
 			using func_t = decltype(&BSTextureDB::Request);
-			static REL::Relocation<func_t> func{ REL::RelocationID(721878, 2274874) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(721878, 2274874) };  // VR: tested
 			return func(a_path, a_handle, a_unk3, a_isCubeMap, a_loadLevel, a_priority, a_replicateCubeMap, a_isSRGB, a_allowDegrade);
 		}
 
@@ -88,7 +88,7 @@ namespace RE
 		static void GetTextureFromHandle(NiPointer<NiTexture>& a_texture, Handle& a_handle)
 		{
 			using func_t = decltype(&BSTextureDB::GetTextureFromHandle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(937036, 2274892) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(937036, 2274892) };  // VR: tested
 			return func(a_texture, a_handle);
 		}
 	};

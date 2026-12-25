@@ -174,7 +174,7 @@ namespace RE
 		void QueueApplyMaterialSwap(NiAVObject* a_root, BGSMaterialSwap* a_swap, float a_colorRemap, bool a_unk4, bool a_unk5)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueApplyMaterialSwap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1311077, 2229312) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1311077, 2229312) };  // VR: tested
 			return func(this, a_root, a_swap, a_colorRemap, a_unk4, a_unk5);
 		}
 

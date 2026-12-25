@@ -186,7 +186,7 @@ namespace RE
 		bool GetCurrentAction(BSTSmartPointer<VATSCommand>& a_command)
 		{
 			using func_t = decltype(&VATS::GetCurrentAction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(711090, 2237193) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(711090, 2237193) };  // VR: tested
 			return func(this, a_command);
 		}
 
@@ -196,7 +196,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetQueuedTargetCountUnique()
 		{
 			using func_t = decltype(&VATS::GetQueuedTargetCountUnique);
-			static REL::Relocation<func_t> func{ REL::RelocationID(80708, 2237185) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(80708, 2237185) };  // VR: tested
 			return func(this);
 		}
 
@@ -216,7 +216,7 @@ namespace RE
 		void SetMagicTimeSlowdown(float a_world, float a_player)
 		{
 			using func_t = decltype(&VATS::SetMagicTimeSlowdown);
-			static REL::Relocation<func_t> func{ REL::RelocationID(249054, 2237201) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(249054, 2237201) };  // VR: tested
 			return func(this, a_world, a_player);
 		}
 
@@ -226,7 +226,7 @@ namespace RE
 		void SetMode(VATS_MODE_ENUM a_mode)
 		{
 			using func_t = decltype(&VATS::SetMode);
-			static REL::Relocation<func_t> func{ REL::VariantID(602086, 2237182, 0x1064F60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(602086, 2237182, 0x1064F60) };  // VR: tested
 			return func(this, a_mode);
 		}
 

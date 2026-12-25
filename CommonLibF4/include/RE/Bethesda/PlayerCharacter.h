@@ -989,7 +989,7 @@ namespace RE
 		[[nodiscard]] bool CanFastTravel(std::uint32_t a_travelLocationID, BSStringT<char>& a_reason)
 		{
 			using func_t = decltype(&PlayerCharacter::CanFastTravel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(82743, 2232916) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(82743, 2232916) };  // VR: tested
 			return func(this, a_travelLocationID, a_reason);
 		}
 
@@ -999,7 +999,7 @@ namespace RE
 		[[nodiscard]] bool GetUnderAIControl()
 		{
 			using func_t = decltype(&PlayerCharacter::GetUnderAIControl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(63719, 2233042) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(63719, 2233042) };  // VR: tested
 			return func(this);
 		}
 
@@ -1009,7 +1009,7 @@ namespace RE
 		[[nodiscard]] bool CanPassTime(TESObjectREFR* a_furniture, bool a_showMessage, bool a_unk3)
 		{
 			using func_t = decltype(&PlayerCharacter::CanPassTime);
-			static REL::Relocation<func_t> func{ REL::RelocationID(763175, 2232915) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(763175, 2232915) };  // VR: tested
 			return func(this, a_furniture, a_showMessage, a_unk3);
 		}
 
@@ -1019,21 +1019,21 @@ namespace RE
 		void RequestPositionPlayer(const PLAYER_TARGET_LOC& a_target)
 		{
 			using func_t = decltype(&PlayerCharacter::RequestPositionPlayer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(949456, 2232913) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(949456, 2232913) };  // VR: tested
 			return func(this, a_target);
 		}
 
 		[[nodiscard]] bool CanEnterIronSights()
 		{
 			using func_t = decltype(&PlayerCharacter::CanEnterIronSights);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1278889, 2233936) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1278889, 2233936) };  // VR: tested
 			return func(this);
 		}
 
 		[[nodiscard]] bool CloseEnoughForPlayerToActivate(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&PlayerCharacter::CloseEnoughForPlayerToActivate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(666830, 2233157) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(666830, 2233157) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -1043,7 +1043,7 @@ namespace RE
 		bool ActivateReference(NiPointer<TESObjectREFR>& a_ref)
 		{
 			using func_t = decltype(&PlayerCharacter::ActivateReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(785533, 2233039) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(785533, 2233039) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -1053,7 +1053,7 @@ namespace RE
 		void SetPlayerMapMarker(const NiPoint3& a_position, TESForm* a_place)
 		{
 			using func_t = decltype(&PlayerCharacter::SetPlayerMapMarker);
-			static REL::Relocation<func_t> func{ REL::RelocationID(718111, 2233021) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(718111, 2233021) };  // VR: tested
 			return func(this, a_position, a_place);
 		}
 
@@ -1063,7 +1063,7 @@ namespace RE
 		void RemovePlayerMapMarker()
 		{
 			using func_t = decltype(&PlayerCharacter::RemovePlayerMapMarker);
-			static REL::Relocation<func_t> func{ REL::RelocationID(451422, 2233022) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(451422, 2233022) };  // VR: tested
 			return func(this);
 		}
 
@@ -1073,7 +1073,7 @@ namespace RE
 		void GetMapMarkerArray(BSScrapArray<ObjectRefHandle>& a_markers)
 		{
 			using func_t = decltype(&PlayerCharacter::GetMapMarkerArray);
-			static REL::Relocation<func_t> func{ REL::RelocationID(584286, 2233164) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(584286, 2233164) };  // VR: tested
 			return func(this, a_markers);
 		}
 

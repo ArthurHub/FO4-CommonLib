@@ -122,7 +122,7 @@ namespace RE
 		[[nodiscard]] inline bool ItemGeneratesPower(TESObjectREFR& a_refr)
 		{
 			using func_t = decltype(&ItemGeneratesPower);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1068273, 2195079) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1068273, 2195079) };  // VR: tested
 			return func(a_refr);
 		}
 
@@ -132,7 +132,7 @@ namespace RE
 		[[nodiscard]] inline bool IsWithinRadiatorRange(TESObjectREFR& a_radiator, TESObjectREFR& a_item)
 		{
 			using func_t = decltype(&IsWithinRadiatorRange);
-			static REL::Relocation<func_t> func{ REL::RelocationID(453585, 2195085) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(453585, 2195085) };  // VR: tested
 			return func(a_radiator, a_item);
 		}
 
@@ -142,7 +142,7 @@ namespace RE
 		inline void ConnectToRadiator(TESObjectREFR& a_radiator, TESObjectREFR& a_item, Workshop::ExtraData& a_workshop)
 		{
 			using func_t = decltype(&ConnectToRadiator);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1516679, 2195090) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1516679, 2195090) };  // VR: tested
 			return func(a_radiator, a_item, a_workshop);
 		}
 	}

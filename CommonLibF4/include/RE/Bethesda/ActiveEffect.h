@@ -108,7 +108,7 @@ namespace RE
 		void Dispel(bool a_force)
 		{
 			using func_t = decltype(&ActiveEffect::Dispel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(178839, 2226002) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(178839, 2226002) };  // VR: tested
 			return func(this, a_force);
 		}
 
@@ -118,7 +118,7 @@ namespace RE
 		[[nodiscard]] float GetMagnitude()
 		{
 			using func_t = decltype(&ActiveEffect::GetMagnitude);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1349415, 2225998) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1349415, 2225998) };  // VR: tested
 			return func(this);
 		}
 

@@ -47,7 +47,7 @@ namespace RE
 		static void AddStat(MISC_STAT_TYPE a_type, const BSFixedString& a_name, const char* a_text, std::int32_t a_value, bool a_arg5)
 		{
 			using func_t = decltype(&MiscStatManager::AddStat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(784054, 2194724) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(784054, 2194724) };  // VR: tested
 			return func(a_type, a_name, a_text, a_value, a_arg5);
 		}
 
@@ -57,7 +57,7 @@ namespace RE
 		static void SetStat(MISC_STAT_TYPE a_type, const BSFixedString& a_name, const char* a_text, std::int32_t a_value, bool a_arg5)
 		{
 			using func_t = decltype(&MiscStatManager::SetStat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(517839, 2194725) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(517839, 2194725) };  // VR: tested
 			return func(a_type, a_name, a_text, a_value, a_arg5);
 		}
 	};

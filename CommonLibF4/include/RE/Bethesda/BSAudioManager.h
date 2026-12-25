@@ -258,7 +258,7 @@ namespace RE
 		void KillAll(bool a_unk1, std::uint64_t a_milliseconds)
 		{
 			using func_t = decltype(&BSAudioManager::KillAll);
-			static REL::Relocation<func_t> func{ REL::RelocationID(580105, 2267108) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(580105, 2267108) };  // VR: tested
 			return func(this, a_unk1, a_milliseconds);
 		}
 
@@ -268,7 +268,7 @@ namespace RE
 		void SetCacheEnabled(bool a_enabled)
 		{
 			using func_t = decltype(&BSAudioManager::SetCacheEnabled);
-			static REL::Relocation<func_t> func{ REL::VariantID(1069235, 2267165, 0x1B4FA50) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1069235, 2267165, 0x1B4FA50) };  // VR: tested
 			return func(this, a_enabled);
 		}
 
@@ -290,7 +290,7 @@ namespace RE
 		void SuspendAudioThread()
 		{
 			using func_t = decltype(&BSAudioManager::SuspendAudioThread);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1366970, 2267100) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1366970, 2267100) };  // VR: tested
 			return func(this);
 		}
 
@@ -300,7 +300,7 @@ namespace RE
 		void ResumeAudioThread()
 		{
 			using func_t = decltype(&BSAudioManager::ResumeAudioThread);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1274072, 2267101) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1274072, 2267101) };  // VR: tested
 			return func(this);
 		}
 

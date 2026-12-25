@@ -39,7 +39,7 @@ namespace RE::BSResource
 	inline const char* PrepareName(char* a_buffer, std::uint32_t a_size, const char* a_name, const char* a_prefix)
 	{
 		using func_t = decltype(&PrepareName);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1053009, 2269474) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1053009, 2269474) };  // VR: tested
 		return func(a_buffer, a_size, a_name, a_prefix);
 	}
 

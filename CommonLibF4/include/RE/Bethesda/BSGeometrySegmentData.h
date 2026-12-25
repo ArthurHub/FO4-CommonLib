@@ -38,7 +38,7 @@ namespace RE
 		void EnableAllSegments()
 		{
 			using func_t = decltype(&BSGeometrySegmentData::EnableAllSegments);
-			static REL::Relocation<func_t> func{ REL::RelocationID(246125, 2270009) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(246125, 2270009) };  // VR: tested
 			return func(this);
 		}
 
@@ -48,7 +48,7 @@ namespace RE
 		void EnableSegment(std::uint32_t a_segment, std::uint32_t a_subSegment, bool a_withSubSegments)
 		{
 			using func_t = decltype(&BSGeometrySegmentData::EnableSegment);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1134184, 2270017) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1134184, 2270017) };  // VR: tested
 			return func(this, a_segment, a_subSegment, a_withSubSegments);
 		}
 
@@ -59,14 +59,14 @@ namespace RE
 		void DisableSegment(std::uint32_t a_segment, std::uint32_t a_subSegment, bool a_withSubSegments)
 		{
 			using func_t = decltype(&BSGeometrySegmentData::DisableSegment);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1466142, 2270018) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1466142, 2270018) };  // VR: tested
 			return func(this, a_segment, a_subSegment, a_withSubSegments);
 		}
 
 		void SetSegmentDisableCount(std::uint32_t a_segment, std::uint32_t a_subSegment, std::uint8_t a_count)
 		{
 			using func_t = decltype(&BSGeometrySegmentData::SetSegmentDisableCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1227683, 2270016) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1227683, 2270016) };  // VR: tested
 			return func(this, a_segment, a_subSegment, a_count);
 		}
 
@@ -76,7 +76,7 @@ namespace RE
 		[[nodiscard]] bool GetSegmentEnabled(std::uint32_t a_segment, std::uint32_t a_subSegment) const
 		{
 			using func_t = decltype(&BSGeometrySegmentData::GetSegmentEnabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(747791, 2270019) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(747791, 2270019) };  // VR: tested
 			return func(this, a_segment, a_subSegment);
 		}
 
@@ -86,7 +86,7 @@ namespace RE
 		[[nodiscard]] bool GetSegmentEmpty(std::uint32_t a_segment, std::uint32_t a_subSegment) const
 		{
 			using func_t = decltype(&BSGeometrySegmentData::GetSegmentEmpty);
-			static REL::Relocation<func_t> func{ REL::RelocationID(654568, 2270020) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(654568, 2270020) };  // VR: tested
 			return func(this, a_segment, a_subSegment);
 		}
 
@@ -96,7 +96,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetSubSegmentCount(std::uint32_t a_segment) const
 		{
 			using func_t = decltype(&BSGeometrySegmentData::GetSubSegmentCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(374480, 2270023) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(374480, 2270023) };  // VR: tested
 			return func(this, a_segment);
 		}
 
@@ -106,7 +106,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetUserIndex(std::uint32_t a_segment, std::uint32_t a_subSegment) const
 		{
 			using func_t = decltype(&BSGeometrySegmentData::GetUserIndex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(985810, 2270024) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(985810, 2270024) };  // VR: tested
 			return func(this, a_segment, a_subSegment);
 		}
 
@@ -116,7 +116,7 @@ namespace RE
 		void UpdateDrawData()
 		{
 			using func_t = decltype(&BSGeometrySegmentData::UpdateDrawData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(305668, 2270032) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(305668, 2270032) };  // VR: tested
 			return func(this);
 		}
 

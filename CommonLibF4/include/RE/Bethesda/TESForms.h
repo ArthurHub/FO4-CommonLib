@@ -2236,7 +2236,7 @@ namespace RE
 		[[nodiscard]] TESRegionData* Find(REGION_DATA_ID a_id) const
 		{
 			using func_t = decltype(&TESRegionDataList::Find);
-			static REL::Relocation<func_t> func{ REL::RelocationID(657534, 2196228) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(657534, 2196228) };  // VR: tested
 			return func(this, a_id);
 		}
 
@@ -2258,7 +2258,7 @@ namespace RE
 		[[nodiscard]] bool IsInsideRegion(const TESRegionPoint* a_point) const
 		{
 			using func_t = decltype(&TESRegionPointList::IsInsideRegion);
-			static REL::Relocation<func_t> func{ REL::RelocationID(708775, 2196424) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(708775, 2196424) };  // VR: tested
 			return func(this, a_point);
 		}
 
@@ -3092,7 +3092,7 @@ namespace RE
 		void SetImageSpace(TESImageSpace* a_imageSpace)
 		{
 			using func_t = decltype(&TESObjectCELL::SetImageSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1482561, 2200274) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1482561, 2200274) };  // VR: tested
 			return func(this, a_imageSpace);
 		}
 
@@ -3102,7 +3102,7 @@ namespace RE
 		[[nodiscard]] bool HasPrecomputedVisibilityData() const
 		{
 			using func_t = decltype(&TESObjectCELL::HasPrecomputedVisibilityData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(475448, 2200436) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(475448, 2200436) };  // VR: tested
 			return func(this);
 		}
 
@@ -3112,7 +3112,7 @@ namespace RE
 		void QueueCombinedObjectArt()
 		{
 			using func_t = decltype(&TESObjectCELL::QueueCombinedObjectArt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1411559, 2200253) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1411559, 2200253) };  // VR: tested
 			return func(this);
 		}
 
@@ -3122,7 +3122,7 @@ namespace RE
 		void AttachCombinedObjectArt()
 		{
 			using func_t = decltype(&TESObjectCELL::AttachCombinedObjectArt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1491658, 2200254) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1491658, 2200254) };  // VR: tested
 			return func(this);
 		}
 
@@ -3132,7 +3132,7 @@ namespace RE
 		void DetachCombinedObjectArt()
 		{
 			using func_t = decltype(&TESObjectCELL::DetachCombinedObjectArt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1408530, 2200255) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1408530, 2200255) };  // VR: tested
 			return func(this);
 		}
 
@@ -3143,7 +3143,7 @@ namespace RE
 		void ClearPreCalcedData()
 		{
 			using func_t = decltype(&TESObjectCELL::ClearPreCalcedData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1444398, 2200368) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1444398, 2200368) };  // VR: tested
 			return func(this);
 		}
 
@@ -3154,7 +3154,7 @@ namespace RE
 		[[nodiscard]] bool LoadAllTempData()
 		{
 			using func_t = decltype(&TESObjectCELL::LoadAllTempData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(657440, 2200376) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(657440, 2200376) };  // VR: tested
 			return func(this);
 		}
 
@@ -3712,7 +3712,7 @@ namespace RE
 		[[nodiscard]] const char* GetPrompt()
 		{
 			using func_t = decltype(&TESTopicInfo::GetPrompt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1435199, 2208446) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1435199, 2208446) };  // VR: tested
 			return func(this);
 		}
 
@@ -4440,7 +4440,7 @@ namespace RE
 		[[nodiscard]] BGSBodyPart* GetBodyPart(BGSBodyPartDefs::LIMB_ENUM a_limb)
 		{
 			using func_t = decltype(&BGSBodyPartData::GetBodyPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(643681, 2206215) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(643681, 2206215) };  // VR: tested
 			return func(this, a_limb);
 		}
 
@@ -4727,7 +4727,7 @@ namespace RE
 		[[nodiscard]] std::uint16_t GetCalcedZoneLevel()
 		{
 			using func_t = decltype(&BGSEncounterZone::GetCalcedZoneLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(917456, 2199472) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(917456, 2199472) };  // VR: tested
 			return func(this);
 		}
 
@@ -4832,7 +4832,7 @@ namespace RE
 		[[nodiscard]] static bool AreLocationsLinked(BGSLocation& a_first, BGSLocation& a_second, BGSKeyword& a_keyword)
 		{
 			using func_t = decltype(&BGSLocation::AreLocationsLinked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1248762, 2199663) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1248762, 2199663) };  // VR: tested
 			return func(a_first, a_second, a_keyword);
 		}
 
@@ -4842,14 +4842,14 @@ namespace RE
 		static void AddLocationLink(BGSLocation& a_first, BGSLocation& a_second, BGSKeyword& a_keyword)
 		{
 			using func_t = decltype(&BGSLocation::AddLocationLink);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1303439, 2199661) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1303439, 2199661) };  // VR: tested
 			return func(a_first, a_second, a_keyword);
 		}
 
 		static void RemoveLocationLink(BGSLocation& a_first, BGSLocation& a_second, BGSKeyword& a_keyword)
 		{
 			using func_t = decltype(&BGSLocation::RemoveLocationLink);
-			static REL::Relocation<func_t> func{ REL::VariantID(1448873, 2199662, 0x367A20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1448873, 2199662, 0x367A20) };  // VR: tested
 			return func(a_first, a_second, a_keyword);
 		}
 

@@ -180,7 +180,7 @@ namespace RE
 		[[nodiscard]] static TESPackage* CreatePackage(PTYPE a_type)
 		{
 			using func_t = decltype(&TESPackage::CreatePackage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(884776, 2211661) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(884776, 2211661) };  // VR: tested
 			return func(a_type);
 		}
 
@@ -190,7 +190,7 @@ namespace RE
 		void SetPackType(PTYPE a_type)
 		{
 			using func_t = decltype(&TESPackage::SetPackType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(308433, 2211680) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(308433, 2211680) };  // VR: tested
 			return func(this, a_type);
 		}
 
@@ -200,7 +200,7 @@ namespace RE
 		void SetPackageLocation(PackageLocation* a_location)
 		{
 			using func_t = decltype(&TESPackage::SetPackageLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1210699, 2211681) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210699, 2211681) };  // VR: tested
 			return func(this, a_location);
 		}
 
@@ -210,7 +210,7 @@ namespace RE
 		void SetPackageTarget(PackageTarget* a_target)
 		{
 			using func_t = decltype(&TESPackage::SetPackageTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(464110, 2211683) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(464110, 2211683) };  // VR: tested
 			return func(this, a_target);
 		}
 
@@ -220,7 +220,7 @@ namespace RE
 		[[nodiscard]] bool QualifyAsCurrentPackage(Actor* a_actor)
 		{
 			using func_t = decltype(&TESPackage::QualifyAsCurrentPackage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(337771, 2211747) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(337771, 2211747) };  // VR: tested
 			return func(this, a_actor);
 		}
 

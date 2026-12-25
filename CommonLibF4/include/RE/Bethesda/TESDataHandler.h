@@ -626,7 +626,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetNextID()
 		{
 			using func_t = decltype(&TESDataHandler::GetNextID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(664265, 2192311) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(664265, 2192311) };  // VR: tested
 			return func(this);
 		}
 
@@ -636,7 +636,7 @@ namespace RE
 		[[nodiscard]] TESFile* GetListFile(const char* a_fileName)
 		{
 			using func_t = decltype(&TESDataHandler::GetListFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(93802, 2192308, 93802, 4476758) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(93802, 2192308, 93802, 4476758) };  // VR: tested
 			return func(this, a_fileName);
 		}
 
@@ -646,7 +646,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle CreateBarterContainer(TESObjectREFR* a_vendor)
 		{
 			using func_t = decltype(&TESDataHandler::CreateBarterContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1006600, 2192332) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1006600, 2192332) };  // VR: tested
 			return func(this, a_vendor);
 		}
 

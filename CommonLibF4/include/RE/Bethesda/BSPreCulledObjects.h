@@ -34,7 +34,7 @@ namespace RE
 		[[nodiscard]] static bool QTempDisabled()
 		{
 			using func_t = decltype(&BSPreCulledObjects::QTempDisabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(824819, 2317325) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(824819, 2317325) };  // VR: tested
 			return func();
 		}
 

@@ -88,14 +88,14 @@ namespace RE
 		inline void RegisterForStageEvents(BSTEventSink<StageEvent>* a_sink)
 		{
 			using func_t = decltype(&RegisterForStageEvents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(624645, 2228981) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(624645, 2228981) };  // VR: tested
 			return func(a_sink);
 		}
 
 		inline void UnregisterForStageEvents(BSTEventSink<StageEvent>* a_sink)
 		{
 			using func_t = decltype(&UnregisterForStageEvents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(358289, 2228982) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(358289, 2228982) };  // VR: tested
 			return func(a_sink);
 		}
 	}
@@ -220,7 +220,7 @@ namespace RE
 		static void ProcessWindowsMessages()
 		{
 			using func_t = decltype(&Main::ProcessWindowsMessages);
-			static REL::Relocation<func_t> func{ REL::RelocationID(287661, 2228916) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(287661, 2228916) };  // VR: tested
 			return func();
 		}
 
@@ -230,7 +230,7 @@ namespace RE
 		[[nodiscard]] static bool GetCanLoad()
 		{
 			using func_t = decltype(&Main::GetCanLoad);
-			static REL::Relocation<func_t> func{ REL::VariantID(1130242, 2228953, 0xD871D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1130242, 2228953, 0xD871D0) };  // VR: tested
 			return func();
 		}
 

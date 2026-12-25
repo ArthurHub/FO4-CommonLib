@@ -146,7 +146,7 @@ namespace RE
 		[[nodiscard]] static PipboyArray* Create(PipboyValue* a_parent = nullptr)
 		{
 			using func_t = PipboyArray* (*)(void*, PipboyValue*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(918953, 2225124) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(918953, 2225124) };  // VR: tested
 			return func(RE::malloc(sizeof(PipboyArray)), a_parent);
 		}
 
@@ -156,7 +156,7 @@ namespace RE
 		void AddElement(PipboyValue* a_element)
 		{
 			using func_t = decltype(&PipboyArray::AddElement);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1569008, 2225132) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1569008, 2225132) };  // VR: tested
 			return func(this, a_element);
 		}
 
@@ -166,7 +166,7 @@ namespace RE
 		void InsertElement(PipboyValue* a_element, std::uint32_t a_index)
 		{
 			using func_t = decltype(&PipboyArray::InsertElement);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1195840, 2225133) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1195840, 2225133) };  // VR: tested
 			return func(this, a_element, a_index);
 		}
 
@@ -176,7 +176,7 @@ namespace RE
 		PipboyObject* CreateObjectElement()
 		{
 			using func_t = decltype(&PipboyArray::CreateObjectElement);
-			static REL::Relocation<func_t> func{ REL::RelocationID(475029, 2225291) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(475029, 2225291) };  // VR: tested
 			return func(this);
 		}
 
@@ -225,7 +225,7 @@ namespace RE
 		[[nodiscard]] static PipboyObject* Create(PipboyValue* a_parent = nullptr)
 		{
 			using func_t = PipboyObject* (*)(void*, PipboyValue*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(625100, 2225692) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(625100, 2225692) };  // VR: tested
 			return func(RE::malloc(sizeof(PipboyObject)), a_parent);
 		}
 
@@ -238,16 +238,16 @@ namespace RE
 		{
 			using func_t = void (*)(PipboyObject*, const BSFixedString&, const T&);
 			if constexpr (std::is_same_v<T, bool>) {
-				static REL::Relocation<func_t> func{ REL::RelocationID(1563865, 2225298) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1563865, 2225298) };  // VR: tested
 				return func(this, a_name, a_value);
 			} else if constexpr (std::is_same_v<T, float>) {
-				static REL::Relocation<func_t> func{ REL::RelocationID(965774, 2225296) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(965774, 2225296) };  // VR: tested
 				return func(this, a_name, a_value);
 			} else if constexpr (std::is_same_v<T, std::uint32_t>) {
-				static REL::Relocation<func_t> func{ REL::RelocationID(1324885, 2225295) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1324885, 2225295) };  // VR: tested
 				return func(this, a_name, a_value);
 			} else {
-				static REL::Relocation<func_t> func{ REL::RelocationID(1045281, 2225297) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1045281, 2225297) };  // VR: tested
 				return func(this, a_name, a_value);
 			}
 		}

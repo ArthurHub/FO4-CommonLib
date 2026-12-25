@@ -684,7 +684,7 @@ namespace RE
 		void Force1stPerson()
 		{
 			using func_t = decltype(&PlayerCamera::Force1stPerson);
-			static REL::Relocation<func_t> func{ REL::RelocationID(110083, 2248340) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(110083, 2248340) };  // VR: tested
 			return func(this);
 		}
 
@@ -694,7 +694,7 @@ namespace RE
 		void Force3rdPerson()
 		{
 			using func_t = decltype(&PlayerCamera::Force3rdPerson);
-			static REL::Relocation<func_t> func{ REL::RelocationID(162201, 2248348) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(162201, 2248348) };  // VR: tested
 			return func(this);
 		}
 
@@ -704,7 +704,7 @@ namespace RE
 		void Get1stPersonCameraPosition(NiPoint3& a_position)
 		{
 			using func_t = decltype(&PlayerCamera::Get1stPersonCameraPosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1374115, 2248335) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1374115, 2248335) };  // VR: tested
 			return func(this, a_position);
 		}
 
@@ -911,7 +911,7 @@ namespace RE
 		[[nodiscard]] static bool Pick(bhkWorld* a_world, const NiPoint3& a_start, NiPoint3& a_end, Actor*& a_actor, float a_radius)
 		{
 			using func_t = decltype(&CameraCaster::Pick);
-			static REL::Relocation<func_t> func{ REL::RelocationID(295466, 2214659) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(295466, 2214659) };  // VR: tested
 			return func(a_world, a_start, a_end, a_actor, a_radius);
 		}
 	};
@@ -923,7 +923,7 @@ namespace RE
 	inline void ShakeCamera(float a_strength, const NiPoint3& a_source, float a_duration, float a_unk4)
 	{
 		using func_t = decltype(&ShakeCamera);
-		static REL::Relocation<func_t> func{ REL::RelocationID(758209, 2214730) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(758209, 2214730) };  // VR: tested
 		return func(a_strength, a_source, a_duration, a_unk4);
 	}
 }

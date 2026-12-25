@@ -293,7 +293,7 @@ namespace RE
 		[[nodiscard]] inline float CalcCombatWeaponDPS(TESForm* a_attacker, TESForm* a_target, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, TESAmmo* a_ammo, TESCombatStyle* a_style)
 		{
 			using func_t = decltype(&CalcCombatWeaponDPS);
-			static REL::Relocation<func_t> func{ REL::RelocationID(102673, 2209005) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(102673, 2209005) };  // VR: tested
 			return func(a_attacker, a_target, a_weapon, a_ammo, a_style);
 		}
 
@@ -304,7 +304,7 @@ namespace RE
 		[[nodiscard]] inline float CalcWeaponRangeDamageMult(Actor* a_attacker, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, float a_distance)
 		{
 			using func_t = decltype(&CalcWeaponRangeDamageMult);
-			static REL::Relocation<func_t> func{ REL::RelocationID(394672, 2209044) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(394672, 2209044) };  // VR: tested
 			return func(a_attacker, a_weapon, a_distance);
 		}
 
@@ -315,7 +315,7 @@ namespace RE
 		[[nodiscard]] inline float GetVATSChanceToHit(TESObjectREFR& a_target, BGSObjectInstanceT<TESObjectWEAP> a_weapon, BGSBodyPart* a_bodyPart, float a_unk4)
 		{
 			using func_t = decltype(&GetVATSChanceToHit);
-			static REL::Relocation<func_t> func{ REL::VariantID(984570, 2209034, 0x64F200) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(984570, 2209034, 0x64F200) };  // VR: tested
 			return func(a_target, a_weapon, a_bodyPart, a_unk4);
 		}
 	}

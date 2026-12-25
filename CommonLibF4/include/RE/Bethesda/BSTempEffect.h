@@ -374,7 +374,7 @@ namespace RE
 		[[nodiscard]] static BSTempEffectParticle* Spawn(TESObjectCELL* a_cell, float a_lifetime, const char* a_model, const NiPoint3& a_direction, const NiPoint3& a_position, float a_scale, std::uint32_t a_flags, NiAVObject* a_target)
 		{
 			using func_t = decltype(&BSTempEffectParticle::Spawn);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1201446, 2212101) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1201446, 2212101) };  // VR: tested
 			return func(a_cell, a_lifetime, a_model, a_direction, a_position, a_scale, a_flags, a_target);
 		}
 

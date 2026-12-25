@@ -46,7 +46,7 @@ namespace RE
 		void SetExtents(const NiPoint3& a_max, const NiPoint3& a_min)
 		{
 			using func_t = decltype(&LocalMapCamera::SetExtents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(600273, 2194681) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(600273, 2194681) };  // VR: tested
 			return func(this, a_max, a_min);
 		}
 
@@ -56,7 +56,7 @@ namespace RE
 		void SetInitialPosition(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&LocalMapCamera::SetInitialPosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1066266, 2194679) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1066266, 2194679) };  // VR: tested
 			return func(this, a_position);
 		}
 
@@ -66,7 +66,7 @@ namespace RE
 		void SetMinFrustum(float a_width, float a_height)
 		{
 			using func_t = decltype(&LocalMapCamera::SetMinFrustum);
-			static REL::Relocation<func_t> func{ REL::RelocationID(773115, 2194682) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(773115, 2194682) };  // VR: tested
 			return func(this, a_width, a_height);
 		}
 
@@ -76,7 +76,7 @@ namespace RE
 		void SetZRotation(float a_radians)
 		{
 			using func_t = decltype(&LocalMapCamera::SetZRotation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(972949, 2194680) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(972949, 2194680) };  // VR: tested
 			return func(this, a_radians);
 		}
 

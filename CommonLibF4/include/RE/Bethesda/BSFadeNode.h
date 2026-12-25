@@ -21,14 +21,14 @@ namespace RE
 		void AttachLight(BSLight* a_light, const NiBound* a_bound)
 		{
 			using func_t = decltype(&BSShaderPropertyLightData::AttachLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(37746, 2319060) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(37746, 2319060) };  // VR: tested
 			return func(this, a_light, a_bound);
 		}
 
 		void RemoveLight(BSLight* a_light)
 		{
 			using func_t = decltype(&BSShaderPropertyLightData::RemoveLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(981017, 2319061) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(981017, 2319061) };  // VR: tested
 			return func(this, a_light);
 		}
 

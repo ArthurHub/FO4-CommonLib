@@ -120,14 +120,14 @@ namespace RE
 		void SetControlsDriven()
 		{
 			using func_t = decltype(&MovementControllerNPC::SetControlsDriven);
-			static REL::Relocation<func_t> func{ REL::RelocationID(842620, 2234387) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(842620, 2234387) };  // VR: tested
 			return func(this);
 		}
 
 		[[nodiscard]] bool GetControlsDriven()
 		{
 			using func_t = decltype(&MovementControllerNPC::GetControlsDriven);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1360499, 2234389) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1360499, 2234389) };  // VR: tested
 			return func(this);
 		}
 
@@ -164,7 +164,7 @@ namespace RE
 		bool SetGoal(TESObjectREFR* a_goal, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
 		{
 			using func_t = bool (*)(ActorMover*, TESObjectREFR*, float, BSPathingAvoidNodeArray*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1438155, 2234291) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438155, 2234291) };  // VR: tested
 			return func(this, a_goal, a_radius, a_avoidNodes);
 		}
 
@@ -174,7 +174,7 @@ namespace RE
 		bool SetGoal(const NiPoint3& a_goal, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
 		{
 			using func_t = bool (*)(ActorMover*, const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, BSPathingAvoidNodeArray*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1026812, 2234290) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1026812, 2234290) };  // VR: tested
 			return func(this, a_goal, a_cell, a_worldSpace, a_radius, a_avoidNodes);
 		}
 
@@ -184,21 +184,21 @@ namespace RE
 		void ClearPath()
 		{
 			using func_t = decltype(&ActorMover::ClearPath);
-			static REL::Relocation<func_t> func{ REL::RelocationID(903222, 2234297) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(903222, 2234297) };  // VR: tested
 			return func(this);
 		}
 
 		[[nodiscard]] bool IsPathing()
 		{
 			using func_t = decltype(&ActorMover::IsPathing);
-			static REL::Relocation<func_t> func{ REL::RelocationID(203246, 2234312) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(203246, 2234312) };  // VR: tested
 			return func(this);
 		}
 
 		[[nodiscard]] bool IsPathValid()
 		{
 			using func_t = decltype(&ActorMover::IsPathValid);
-			static REL::Relocation<func_t> func{ REL::RelocationID(800997, 2234314) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(800997, 2234314) };  // VR: tested
 			return func(this);
 		}
 

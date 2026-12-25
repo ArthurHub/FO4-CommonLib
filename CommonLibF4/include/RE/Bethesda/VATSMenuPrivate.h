@@ -42,7 +42,7 @@ namespace RE
 		[[nodiscard]] inline bool IsValidVATSTarget(const ObjectRefHandle& a_ref, bool a_unk2)
 		{
 			using func_t = bool (*)(const ObjectRefHandle&, bool);
-			static REL::Relocation<func_t> func{ REL::RelocationID(989489, 2224730) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(989489, 2224730) };  // VR: tested
 			return func(a_ref, a_unk2);
 		}
 
@@ -52,7 +52,7 @@ namespace RE
 		[[nodiscard]] inline bool IsValidVATSTarget(const ActorHandle& a_actor, bool a_unk2)
 		{
 			using func_t = bool (*)(const ActorHandle&, bool);
-			static REL::Relocation<func_t> func{ REL::RelocationID(391948, 2224729) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(391948, 2224729) };  // VR: tested
 			return func(a_actor, a_unk2);
 		}
 	}

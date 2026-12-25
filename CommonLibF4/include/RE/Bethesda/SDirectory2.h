@@ -82,7 +82,7 @@ namespace RE::BSResource::SDirectory2
 	[[nodiscard]] inline Reader GetReader()
 	{
 		using func_t = decltype(&GetReader);
-		static REL::Relocation<func_t> func{ REL::RelocationID(116713, 2269306) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(116713, 2269306) };  // VR: tested
 		return func();
 	}
 
@@ -92,7 +92,7 @@ namespace RE::BSResource::SDirectory2
 	[[nodiscard]] inline Writer GetWriter()
 	{
 		using func_t = decltype(&GetWriter);
-		static REL::Relocation<func_t> func{ REL::RelocationID(728637, 2269307) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(728637, 2269307) };  // VR: tested
 		return func();
 	}
 
@@ -103,7 +103,7 @@ namespace RE::BSResource::SDirectory2
 	[[nodiscard]] inline bool Exists(Cursor& a_cursor, const ID& a_id)
 	{
 		using func_t = decltype(&Exists);
-		static REL::Relocation<func_t> func{ REL::RelocationID(6135, 2269317) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(6135, 2269317) };  // VR: tested
 		return func(a_cursor, a_id);
 	}
 
@@ -113,7 +113,7 @@ namespace RE::BSResource::SDirectory2
 	inline bool Retrieve(Cursor& a_cursor, BSTSmartPointer<Stream>& a_stream)
 	{
 		using func_t = bool (*)(Cursor&, BSTSmartPointer<Stream>&);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1298455, 2269311) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1298455, 2269311) };  // VR: tested
 		return func(a_cursor, a_stream);
 	}
 
@@ -123,7 +123,7 @@ namespace RE::BSResource::SDirectory2
 	inline bool Retrieve(Cursor& a_cursor, BSTSmartPointer<AsyncStream>& a_stream)
 	{
 		using func_t = bool (*)(Cursor&, BSTSmartPointer<AsyncStream>&);
-		static REL::Relocation<func_t> func{ REL::RelocationID(788223, 2269323) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(788223, 2269323) };  // VR: tested
 		return func(a_cursor, a_stream);
 	}
 }

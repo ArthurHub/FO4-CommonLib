@@ -18,7 +18,7 @@ namespace RE
 	public:
 		[[nodiscard]] static ModelLoader* GetSingleton()
 		{
-			static REL::Relocation<ModelLoader**> singleton{ REL::RelocationID(1349853, 2688870, 1349853, 4796161) };  // VR: checked
+			static REL::Relocation<ModelLoader**> singleton{ REL::RelocationID(1349853, 2688870, 1349853, 4796161) };  // VR: tested
 			return *singleton;
 		}
 
@@ -29,7 +29,7 @@ namespace RE
 		void QueueReference(TESObjectREFR* a_ref, IO_TASK_PRIORITY a_priority, bool a_arg3)
 		{
 			using func_t = decltype(&ModelLoader::QueueReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(83541, 2191867) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(83541, 2191867) };  // VR: tested
 			return func(this, a_ref, a_priority, a_arg3);
 		}
 
@@ -39,7 +39,7 @@ namespace RE
 		void QueueHead(const ObjectRefHandle& a_ref, NiPointer<QueuedHead>& a_task, IO_TASK_PRIORITY a_priority, QueuedFile* a_parent)
 		{
 			using func_t = decltype(&ModelLoader::QueueHead);
-			static REL::Relocation<func_t> func{ REL::RelocationID(283657, 2191866) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(283657, 2191866) };  // VR: tested
 			return func(this, a_ref, a_task, a_priority, a_parent);
 		}
 

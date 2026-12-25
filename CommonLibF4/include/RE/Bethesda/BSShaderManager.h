@@ -239,7 +239,7 @@ namespace RE
 		static void SetEmittanceRecurse(NiAVObject* a_root, const NiColor& a_color)
 		{
 			using func_t = decltype(&BSShaderManager::SetEmittanceRecurse);
-			static REL::Relocation<func_t> func{ REL::VariantID(857081, 2316544, 0x27F5460) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(857081, 2316544, 0x27F5460) };  // VR: tested
 			return func(a_root, a_color);
 		}
 
@@ -250,7 +250,7 @@ namespace RE
 		static void SetExternalEmittanceRecurse(NiAVObject* a_root, NiColor* a_color)
 		{
 			using func_t = decltype(&BSShaderManager::SetExternalEmittanceRecurse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(591313, 2316545) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(591313, 2316545) };  // VR: tested
 			return func(a_root, a_color);
 		}
 	};

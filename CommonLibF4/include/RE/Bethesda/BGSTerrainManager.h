@@ -51,7 +51,7 @@ namespace RE
 		void SetMapMode(bool a_mapMode)
 		{
 			using func_t = decltype(&BGSTerrainManager::SetMapMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(6961, 2213618) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(6961, 2213618) };  // VR: tested
 			return func(this, a_mapMode);
 		}
 

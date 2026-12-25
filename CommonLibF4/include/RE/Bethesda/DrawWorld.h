@@ -74,14 +74,14 @@ namespace RE
 		[[nodiscard]] inline bool QTiledLighting()
 		{
 			using func_t = decltype(&QTiledLighting);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1154650, 2318371) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1154650, 2318371) };  // VR: tested
 			return func();
 		}
 
 		inline void SetDoTiledLighting(bool a_enabled)
 		{
 			using func_t = decltype(&SetDoTiledLighting);
-			static REL::Relocation<func_t> func{ REL::VariantID(716351, 2318370, 0x284F270) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(716351, 2318370, 0x284F270) };  // VR: tested
 			return func(a_enabled);
 		}
 	}

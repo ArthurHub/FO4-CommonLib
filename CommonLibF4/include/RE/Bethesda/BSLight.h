@@ -146,7 +146,7 @@ namespace RE
 		void AddFadeNode(BSFadeNode* a_node)
 		{
 			using func_t = decltype(&BSLight::AddFadeNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(439201, 2318419) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(439201, 2318419) };  // VR: tested
 			return func(this, a_node);
 		}
 
@@ -157,7 +157,7 @@ namespace RE
 		[[nodiscard]] float CalculateLuminanceToBound(const NiBound* a_bound)
 		{
 			using func_t = decltype(&BSLight::CalculateLuminanceToBound);
-			static REL::Relocation<func_t> func{ REL::RelocationID(899660, 2318430) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(899660, 2318430) };  // VR: tested
 			return func(this, a_bound);
 		}
 	};
