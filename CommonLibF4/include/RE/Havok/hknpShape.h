@@ -179,7 +179,26 @@ namespace RE
 		};
 		static_assert(sizeof(MassConfig) == 0xC);
 
-		struct BuildSurfaceGeometryConfig;
+		/// What BuildSurfaceGeometry does with a convex shape's radius.
+		enum class ConvexRadiusDisplayMode : std::int32_t
+		{
+			kNone = 0,    ///< Leaves it out: the hull of the vertices
+			kPlanar = 1,  ///< Moves each face out by it, with sharp edges
+			kRounded = 2  ///< Rounds the edges by it
+		};
+
+		/// What BuildSurfaceGeometry builds. A sphere and a capsule always come with their radius.
+		struct BuildSurfaceGeometryConfig
+		{
+		public:
+			// members
+			ConvexRadiusDisplayMode radiusMode{ ConvexRadiusDisplayMode::kNone };  // 00
+			bool                    storeFaceIdsAsMaterials{ false };              // 04 - a compressed mesh's: the triangles' material
+			const hknpShapeKeyMask* mask{ nullptr };                               // 08 - of the shape's own kind (CreateShapeKeyMask): a compound leaves out the children it turns off
+			std::int32_t            levelOfDetail{ 0 };                            // 10 - an hknpLodShape's level, at most its last
+		};
+		static_assert(sizeof(BuildSurfaceGeometryConfig) == 0x18);
+
 		struct GetShapeKeysConfig;
 		struct SdfContactPoint;
 		struct SdfQuery;

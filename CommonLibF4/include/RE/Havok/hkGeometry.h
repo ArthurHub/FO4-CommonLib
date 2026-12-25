@@ -1,11 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A triangle mesh: hknpShape::BuildSurfaceGeometry fills one with a shape's surface, in Havok's units. A mod's own
+	 * can be on the stack; it frees its arrays when it goes. The calling thread needs a hkMemoryRouter.
 	 */
 	struct __declspec(novtable) hkGeometry :
 		public hkReferencedObject  // 00
@@ -14,8 +17,41 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkGeometry };
 		static constexpr auto VTABLE{ VTABLE::hkGeometry };
 
+		/**
+		 * Three indices into vertices, and the material.
+		 */
+		struct Triangle
+		{
+		public:
+			// members
+			std::int32_t a;         // 0
+			std::int32_t b;         // 4
+			std::int32_t c;         // 8
+			std::int32_t material;  // C - a convex shape has none (-1 or 0xFFFF)
+		};
+		static_assert(sizeof(Triangle) == 0x10);
+
+		hkGeometry()
+		{
+			stl::emplace_vtable(this);
+			memSizeAndRefCount = 0xFFFF0001;
+		}
+
+		hkGeometry(const hkGeometry&) = delete;
+
+		~hkGeometry() override
+		{
+			triangles.clear_and_deallocate();
+			vertices.clear_and_deallocate();
+		}
+
+		hkGeometry& operator=(const hkGeometry&) = delete;
+
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hkArray<hkVector4f> vertices;   // 10
+		hkArray<Triangle>   triangles;  // 20
 	};
+	static_assert(offsetof(hkGeometry, vertices) == 0x10);
+	static_assert(offsetof(hkGeometry, triangles) == 0x20);
 	static_assert(sizeof(hkGeometry) == 0x30);
 }
