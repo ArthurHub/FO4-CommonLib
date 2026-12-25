@@ -29,6 +29,63 @@ namespace RE
 			EFFECT_GETHIT = 11,
 			EFFECT_VATS_TARGET = 12,
 			EFFECT_FULLSCREEN_COLOR = 13,
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			EFFECT_FULLSCREEN_VR = 14,  // FO4VR's own; the ones after it move, and there is no rain splash
+			EFFECT_SHADER_GAMMA_CORRECT = 15,
+			EFFECT_SHADER_GAMMA_CORRECT_LUT = 16,
+			EFFECT_SHADER_GAMMA_CORRECT_RESIZE = 17,
+			EFFECT_SHADER_FXAA = 18,
+			EFFECT_TEMPORAL_AA = 19,
+			EFFECT_TEMPORAL_OLD_AA = 20,
+			EFFECT_BOKEH_DEPTH_OF_FIELD = 22,
+			EFFECT_UPSAMPLE_DYNAMIC_RESOLUTION = 21,
+			EFFECT_ENDOFFRAME_END = 23,
+			EFFECT_MAP = EFFECT_ENDOFFRAME_END,
+			EFFECT_BLUR_START = 24,
+			EFFECT_BLUR3 = EFFECT_BLUR_START,
+			EFFECT_BLUR5 = 25,
+			EFFECT_BLUR7 = 26,
+			EFFECT_BLUR9 = 27,
+			EFFECT_BLUR11 = 28,
+			EFFECT_BLUR13 = 29,
+			EFFECT_BLUR15 = 30,
+			EFFECT_BLUR_END = EFFECT_BLUR15,
+			EFFECT_NONHDR_BLUR3 = 31,
+			EFFECT_NONHDR_BLUR5 = 32,
+			EFFECT_NONHDR_BLUR7 = 33,
+			EFFECT_NONHDR_BLUR9 = 34,
+			EFFECT_NONHDR_BLUR11 = 35,
+			EFFECT_NONHDR_BLUR13 = 36,
+			EFFECT_NONHDR_BLUR15 = 37,
+			EFFECT_BRIGHTPASS_BLUR3 = 38,
+			EFFECT_BRIGHTPASS_BLUR5 = 39,
+			EFFECT_BRIGHTPASS_BLUR7 = 40,
+			EFFECT_BRIGHTPASS_BLUR9 = 41,
+			EFFECT_BRIGHTPASS_BLUR11 = 42,
+			EFFECT_BRIGHTPASS_BLUR13 = 43,
+			EFFECT_BRIGHTPASS_BLUR15 = 44,
+			EFFECT_BRIGHTPASS_HDR_BLUR15_320x180CS = 45,
+			EFFECT_BRIGHTPASS_HDR_BLUR15_480x270CS = 46,
+			EFFECT_BRIGHTPASS_HDR_BLUR15_1024x1024CS = 47,
+			EFFECT_BLUR_CS_START = 48,
+			EFFECT_BLUR3_480x270CS = EFFECT_BLUR_CS_START,
+			EFFECT_BLUR5_480x270CS = 49,
+			EFFECT_BLUR7_480x270CS = 50,
+			EFFECT_BLUR9_480x270CS = 51,
+			EFFECT_BLUR11_480x270CS = 52,
+			EFFECT_BLUR13_480x270CS = 53,
+			EFFECT_BLUR15_480x270CS = 54,
+			EFFECT_BLUR_CS_END = EFFECT_BLUR15_480x270CS,
+			EFFECT_BRIGHTPASS_BLUR3_480x270CS = 55,
+			EFFECT_BRIGHTPASS_BLUR5_480x270CS = 56,
+			EFFECT_BRIGHTPASS_BLUR7_480x270CS = 57,
+			EFFECT_BRIGHTPASS_BLUR9_480x270CS = 58,
+			EFFECT_BRIGHTPASS_BLUR11_480x270CS = 59,
+			EFFECT_BRIGHTPASS_BLUR13_480x270CS = 60,
+			EFFECT_BRIGHTPASS_BLUR15_480x270CS = 61,
+			EFFECT_WATER_DISPLACEMENT = 62,
+			EFFECT_NOISE = 63,
+#else
 			EFFECT_SHADER_GAMMA_CORRECT = 14,
 			EFFECT_SHADER_GAMMA_CORRECT_LUT = 15,
 			EFFECT_SHADER_GAMMA_CORRECT_RESIZE = 16,
@@ -84,6 +141,7 @@ namespace RE
 			EFFECT_WATER_DISPLACEMENT = 61,
 			EFFECT_NOISE = 62,
 			EFFECT_RAINSPLASH = 63,
+#endif
 			EFFECT_VLS_LIGHT = 64,
 			EFFECT_VLS = 65,
 			EFFECT_PIPBOY_SCREEN = 66,
@@ -145,6 +203,7 @@ namespace RE
 			EFFECT_SHADER_BLUR9 = 117,
 			EFFECT_SHADER_BLUR11 = 118,
 			EFFECT_SHADER_BLUR13 = 119,
+			// the flat games' numbers from here on: FO4VR's differ (EFFECT_SHADER_FULLSCREEN_COLOR is 202 there)
 			EFFECT_SHADER_BLUR15 = 120,
 			EFFECT_SHADER_BLUR_END = 120,
 			EFFECT_SHADER_HDR_BLURX15_320CS = 121,
@@ -325,22 +384,28 @@ namespace RE
 		}
 
 		/**
-		 * Where effectList has an effect, for RenderEffectRange too. FO4VR has one of its own at 14 (ImageSpaceEffectFullScreenVR),
-		 * so some others move. -1 for what it lacks (the rain splash) and, on FO4VR, for the shaders from the blurs' last on.
+		 * Where effectList has an effect, for RenderEffectRange too. A build for FO4VR alone has its numbers in the enum; one for
+		 * both games has the flat ones, which this moves on FO4VR. -1 there for the rain splash, which it lacks, and from
+		 * EFFECT_SHADER_BLUR15 on.
 		 */
 		[[nodiscard]] static std::int32_t GetEffectIndex(ImageSpaceEffectEnum a_effect)
 		{
 			const auto index = static_cast<std::int32_t>(a_effect);
-			if (!REL::Module::IsVR() || index < 14 || index == 21) {
+			if (!REL::Module::IsVR()) {
 				return index;
 			}
+#if defined(FALLOUT_CROSS_VR)
 			if (index == 20) {
 				return 22;
 			}
-			if (index < 63) {
+			if (index >= 14 && index < 63 && index != 21) {
 				return index + 1;
 			}
-			return index == 63 || index >= 120 ? -1 : index;
+			if (index == 63) {
+				return -1;
+			}
+#endif
+			return index >= 120 ? -1 : index;
 		}
 
 		/**
@@ -354,6 +419,33 @@ namespace RE
 		[[nodiscard]] const ImageSpaceBaseData* GetUnderwaterBaseData() const noexcept { return REL::RelocateMember<const ImageSpaceBaseData*>(this, 0x70, 0x98); }
 
 		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		NiRect<std::int32_t>                 scissorRect;               // 00
+		NiTPrimitiveArray<ImageSpaceEffect*> effectList;                // 10
+		NiPointer<BSTriShape>                screenTriShape;            // 28
+		NiPointer<BSTriShape>                screenTriShapeColors;      // 30
+		NiPointer<BSTriShape>                dynamicScreenTriShape;     // 38 - both eyes, as wide as the dynamic resolution makes them
+		NiPointer<BSTriShape>                unk40;                     // 40
+		NiPointer<BSTriShape>                unk48;                     // 48
+		NiPointer<BSTriShape>                unk50;                     // 50
+		NiPointer<BSTriShape>                partialScreenTriShape;     // 58 - what is drawn while enablePartialRender
+		bool                                 enablePartialRender;       // 60
+		std::uint32_t                        pad64;                     // 64
+		NiPointer<BSTriShape>                unk68;                     // 68 - the game puts it in partialScreenTriShape for a while
+		std::int32_t                         mainTarget;                // 70
+		NiColorA                             refractionTint;            // 74
+		const ImageSpaceBaseData*            baseData;                  // 88
+		const ImageSpaceBaseData*            overRideBaseData;          // 90
+		const ImageSpaceBaseData*            underwaterBaseData;        // 98
+		ImageSpaceBaseData*                  consoleBaseData;           // A0
+		ImageSpaceLUTData*                   overrideLUTData;           // A8
+		float                                motionBlurIntensity;       // B0
+		float                                motionBlurMaxBlur;         // B4
+		std::uint32_t                        forceNoBokehDepthOfField;  // B8
+		bool                                 isReady;                   // BC
+		bool                                 saveTarget;                // BD
+		bool                                 useBokehDepthOfField;      // BE
+#else
 		NiRect<std::int32_t>                 scissorRect;               // 000
 		NiTPrimitiveArray<ImageSpaceEffect*> effectList;                // 010
 		NiPointer<BSTriShape>                screenTriShape;            // 028
@@ -376,6 +468,12 @@ namespace RE
 		bool                                 isReady;                   // 1B4
 		bool                                 saveTarget;                // 1B5
 		bool                                 useBokehDepthOfField;      // 1B6
+#endif
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(ImageSpaceManager) == 0xC0);
+	static_assert(offsetof(ImageSpaceManager, baseData) == 0x88);
+#else
 	static_assert(sizeof(ImageSpaceManager) == 0x1B8);
+#endif
 }
