@@ -9,10 +9,12 @@
 
 namespace RE
 {
+	class hkbCharacterController;
 	class hkbCharacterSetup;
 	class hkbnpPhysicsInterface;
 	class hknpWorld;
 	class hkRootLevelContainer;
+	struct hkbCharacterControllerSetup;
 	struct hkbConstraintInstanceSetup;
 	struct hkbConstraintSetup;
 
@@ -49,7 +51,8 @@ namespace RE
 
 	/**
 	 * Havok Behavior's view of a physics world: makes ragdoll interfaces and controllers, and moves bodies.
-	 * The engine's is an hkbnpPhysicsInterface (bhkWorld::behaviorInterface).
+	 * The engine's is an hkbnpPhysicsInterface (bhkWorld::behaviorInterface). A virtual added here must not share its name
+	 * and parameters with one of hkbSpatialQueryInterface's: it would override that one and take no slot of its own.
 	 */
 	class __declspec(novtable) hkbPhysicsInterface :
 		public hkReferencedObject,       // 00
@@ -60,32 +63,32 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbPhysicsInterface };
 
 		// add
-		virtual hkbRagdollInterface*  CreateRagdollInterface(hkbCharacterSetup* a_setup, hkRootLevelContainer& a_container);                            // 04
-		virtual void                  Unk_05();                                                                                                         // 05
-		virtual hkbRagdollController* CreateRagdollController(hkbRagdollControllerSetup& a_setup, hkbRagdollControllerInstanceSetup& a_instanceSetup);  // 06
-		virtual void                  Unk_07();                                                                                                         // 07
-		virtual bool                  IsCollisionEnabled(std::uint32_t a_filterInfoA, std::uint32_t a_filterInfoB);                                     // 08
-		virtual void                  GetGravity(hkVector4f& a_gravity);                                                                                // 09
-		virtual void                  Step(float a_deltaTime);                                                                                          // 0A
-		virtual void                  EndFrame();                                                                                                       // 0B
-		virtual void                  GetRigidBodyCenterOfMassImpl(hkReferencedObject* a_body, hkVector4f& a_centerOfMass);                             // 0C
-		virtual void                  SetRigidBodyTransformImpl(hkReferencedObject* a_body, const hkQsTransformf& a_transform);                         // 0D
-		virtual void                  GetRigidBodyTransformImpl(hkReferencedObject* a_body, hkQsTransformf& a_transform);                               // 0E
-		virtual void                  GetRigidBodyFutureTransformImpl(hkReferencedObject* a_body, float a_time, hkQsTransformf& a_transform);           // 0F
-		virtual void                  GetRigidBodyLocalFrameImpl(hkReferencedObject* a_body);                                                           // 10
-		virtual void                  SetRigidBodyLinearVelocityImpl(hkReferencedObject* a_body, const hkVector4f& a_velocity);                         // 11
-		virtual void                  GetRigidBodyLinearVelocityImpl(hkReferencedObject* a_body, hkVector4f& a_velocity);                               // 12
-		virtual void                  SetRigidBodyAngularVelocityImpl(hkReferencedObject* a_body, const hkVector4f& a_velocity);                        // 13
-		virtual void                  GetRigidBodyAngularVelocityImpl(hkReferencedObject* a_body, hkVector4f& a_velocity);                              // 14
-		virtual void                  GetRigidBodyTypeImpl(hkReferencedObject* a_body);                                                                 // 15
-		virtual void                  SetRigidBodyTypeImpl(hkReferencedObject* a_body, std::int32_t a_type, hkbRagdollInterface* a_ragdoll);            // 16
-		virtual std::uint32_t         GetRigidBodyCollisionFilterInfoImpl(hkReferencedObject* a_body);                                                  // 17
-		virtual void                  SetRigidBodyCollisionFilterInfoImpl(hkReferencedObject* a_body, std::uint32_t a_filterInfo);                      // 18
-		virtual void                  DisableRigidBodyCollisionImpl(hkReferencedObject* a_bodyA, hkReferencedObject* a_bodyB, std::int32_t a_disable);  // 19
-		virtual void                  Unk_1A();                                                                                                         // 1A
-		virtual void                  Unk_1B();                                                                                                         // 1B
-		virtual void                  CreateConstraintImpl(hkbConstraintSetup& a_setup, hkbConstraintInstanceSetup& a_instanceSetup);                   // 1C
-		virtual void                  RemoveConstraintImpl(hkReferencedObject* a_constraint);                                                           // 1D
+		virtual hkbRagdollInterface*    CreateRagdollInterface(hkbCharacterSetup* a_setup, hkRootLevelContainer& a_container);                            // 04
+		virtual hkbCharacterController* CreateCharacterController(hkbCharacterControllerSetup& a_setup, void* a_instanceSetup);                           // 05 - a proxy or a rigid body one, as a_setup's cinfo says; a capsule where a_setup names no shape
+		virtual hkbRagdollController*   CreateRagdollController(hkbRagdollControllerSetup& a_setup, hkbRagdollControllerInstanceSetup& a_instanceSetup);  // 06
+		virtual void                    Unk_07();                                                                                                         // 07
+		virtual hkBool                  IsCollisionEnabled(std::uint32_t a_filterInfoA, std::uint32_t a_filterInfoB);                                     // 08
+		virtual void                    GetGravity(hkVector4f& a_gravity);                                                                                // 09
+		virtual void                    Step(float a_deltaTime);                                                                                          // 0A
+		virtual void                    EndFrame();                                                                                                       // 0B
+		virtual void                    GetRigidBodyCenterOfMassImpl(hkReferencedObject* a_body, hkVector4f& a_centerOfMass);                             // 0C
+		virtual void                    SetRigidBodyTransformImpl(hkReferencedObject* a_body, const hkQsTransformf& a_transform);                         // 0D
+		virtual void                    GetRigidBodyTransformImpl(hkReferencedObject* a_body, hkQsTransformf& a_transform);                               // 0E
+		virtual void                    GetRigidBodyFutureTransformImpl(hkReferencedObject* a_body, float a_time, hkQsTransformf& a_transform);           // 0F
+		virtual void                    GetRigidBodyLocalFrameImpl(hkReferencedObject* a_body);                                                           // 10
+		virtual void                    SetRigidBodyLinearVelocityImpl(hkReferencedObject* a_body, const hkVector4f& a_velocity);                         // 11
+		virtual void                    GetRigidBodyLinearVelocityImpl(hkReferencedObject* a_body, hkVector4f& a_velocity);                               // 12
+		virtual void                    SetRigidBodyAngularVelocityImpl(hkReferencedObject* a_body, const hkVector4f& a_velocity);                        // 13
+		virtual void                    GetRigidBodyAngularVelocityImpl(hkReferencedObject* a_body, hkVector4f& a_velocity);                              // 14
+		virtual void                    GetRigidBodyTypeImpl(hkReferencedObject* a_body);                                                                 // 15
+		virtual void                    SetRigidBodyTypeImpl(hkReferencedObject* a_body, std::int32_t a_type, hkbRagdollInterface* a_ragdoll);            // 16
+		virtual std::uint32_t           GetRigidBodyCollisionFilterInfoImpl(hkReferencedObject* a_body);                                                  // 17
+		virtual void                    SetRigidBodyCollisionFilterInfoImpl(hkReferencedObject* a_body, std::uint32_t a_filterInfo);                      // 18
+		virtual void                    DisableRigidBodyCollisionImpl(hkReferencedObject* a_bodyA, hkReferencedObject* a_bodyB, std::int32_t a_disable);  // 19
+		virtual void                    Unk_1A();                                                                                                         // 1A
+		virtual void                    Unk_1B();                                                                                                         // 1B
+		virtual void                    CreateConstraintImpl(hkbConstraintSetup& a_setup, hkbConstraintInstanceSetup& a_instanceSetup);                   // 1C
+		virtual void                    RemoveConstraintImpl(hkReferencedObject* a_constraint);                                                           // 1D
 	};
 	static_assert(sizeof(hkbPhysicsInterface) == 0x18);
 
