@@ -2109,4 +2109,182 @@ namespace RE::HookSites
 		REL::VariantOffset(0xD3, 0xB7, 0x127),
 		REL::VariantID(459505, 2316593, 0x27AFD70)  // ImageSpaceManager::RenderEffectRange, VR: checked
 	};
+
+	// The game's update, actors and packages.
+
+	// JobListManager::ActorAndCellUpdates' call of ProcessLists::RunActorUpdates: once a frame with a time of 0 and false, so it
+	// updates no actor itself. Before it only Main::StartOfFrameUpdate ran; after it the function queues the jobs that update the
+	// actors, the combat groups and the cloth, so a hook here runs ahead of the frame's actor updates, on the thread that runs
+	// the job list. The callee has other callers: only the calls of this site are the frame's.
+	inline constexpr CallSite ActorUpdatesRunActorUpdates{
+		REL::VariantID(556439, 2227608, 0xD05730),  // JobListManager::ActorAndCellUpdates, VR: checked
+		REL::VariantOffset(0x17, 0x17, 0x17),
+		REL::VariantID(578132, 2234075, 0xF896D0)  // ProcessLists::RunActorUpdates, VR: checked
+	};
+
+	// Main::OnIdle_UpdatePlayer's call of the player's scene graph update (it drives the ragdoll, updates the 3D and moves the
+	// equipped nodes): after the player's magic update, before its equipment queue and the camera. Once a frame on the main
+	// thread; not while the player sleeps.
+	inline constexpr CallSite OnIdlePlayerSceneGraph{
+		REL::VariantID(1318162, 2228929, 0xD84D30),  // Main::OnIdle_UpdatePlayer, VR: checked
+		REL::VariantOffset(0xD5, 0xD6, 0xED),
+		REL::VariantID(978934, 2233006, 0xF0FC60)  // the player's scene graph update, VR: checked
+	};
+
+	// ProcessLists::UpdateActorAnimScenegraph's call of Actor::UpdateQueuedScenegraph: an actor's 3D update that was put off, after
+	// its equipment queue and with its physics commands deferred. A job for each high-process actor, on the job threads.
+	inline constexpr CallSite ActorAnimSceneGraph{
+		REL::VariantID(1249435, 2234082, 0xF8A7C0),  // ProcessLists::UpdateActorAnimScenegraph, VR: checked
+		REL::VariantOffset(0xB6, 0x11A, 0xB6),
+		REL::VariantID(1256380, 2229778, 0xDCF2E0)  // Actor::UpdateQueuedScenegraph, VR: checked
+	};
+
+	// TESObjectREFR::SetSequencePosition's last call, NiAVObject::Update of the reference's 3D, once the sequence stands at the
+	// wanted time.
+	inline constexpr CallSite SequencePositionNodeUpdate{
+		REL::VariantID(854236, 2200766, 0x3DAF20),  // TESObjectREFR::SetSequencePosition, VR: checked
+		REL::VariantOffset(0x1D7, 0x1D7, 0x1D7),
+		REL::VariantID(121052, 2270101, 0x1C22FB0)  // NiAVObject::Update, VR: checked
+	};
+
+	// Papyrus Actor.PlayIdle's (and PlayIdleWithTarget's) call of AIProcess::SetupSpecialIdle, with its arguments checked.
+	inline constexpr CallSite PapyrusPlayIdleSetup{
+		REL::VariantID(760592, 2252022, 0x140B090),  // GameScript's PlayIdle, VR: checked
+		REL::VariantOffset(0x3C, 0x3C, 0x3C),
+		REL::VariantID(1446774, 2231704, 0xE897E0)  // AIProcess::SetupSpecialIdle, VR: checked
+	};
+
+	// AIProcess::UpdateMissedPackages' call of ActorPackage::Clear on the process's package, after the packages an actor missed
+	// while unloaded were caught up on and it was moved, before its current data is cleared.
+	inline constexpr CallSite MissedPackagesClearPackage{
+		REL::VariantID(415459, 2231535, 0xE7C570),  // AIProcess::UpdateMissedPackages, VR: checked
+		REL::VariantOffset(0x77B, 0x76C, 0x77B),
+		REL::VariantID(578998, 2231436, 0xE75A20)  // ActorPackage::Clear, VR: checked
+	};
+
+	// AIProcess::SetCurrentPackageFromSchedule's call of AIProcess::SetCurrentPackage with the package it picked, only when that
+	// is another one than the actor has; AIProcess::SetupNewPackage follows.
+	inline constexpr CallSite ScheduleSetCurrentPackage{
+		REL::VariantID(1325339, 2231643, 0xE81930),  // AIProcess::SetCurrentPackageFromSchedule, VR: checked
+		REL::VariantOffset(0x136, 0x13F, 0x12E),
+		REL::VariantID(1478598, 2231581, 0xE7E8C0)  // AIProcess::SetCurrentPackage, VR: checked
+	};
+
+	// Actor::Resurrect's last call, BGSAnimationSystemUtils::InitializeActorInstant: the actor is alive with a new process by
+	// then, and its 3D gets its graphs again.
+	inline constexpr CallSite ResurrectInitializeActor{
+		REL::VariantID(1399519, 2229722, 0xDC9630),  // Actor::Resurrect, VR: checked
+		REL::VariantOffset(0x3AB, 0x3AF, 0x3AB),
+		REL::VariantID(672857, 2236393, 0x1016D20)  // BGSAnimationSystemUtils::InitializeActorInstant, VR: checked
+	};
+
+	// Actor::AddCrimeTrackingFactionCrimeGold's call of Actor::CalculateCrimeGold: what the crime adds to the faction's bounty.
+	inline constexpr CallSite CrimeGoldAmount{
+		REL::VariantID(893081, 2230103, 0xDF4AC0),  // Actor::AddCrimeTrackingFactionCrimeGold, VR: checked
+		REL::VariantOffset(0x280, 0x279, 0x280),
+		REL::VariantID(147024, 2230104, 0xDF4E40)  // Actor::CalculateCrimeGold, VR: checked
+	};
+
+	// The same function's call of Crime::IsCrimeViolent, which has the gold counted as violent or not.
+	inline constexpr CallSite CrimeGoldIsViolent{
+		REL::VariantID(893081, 2230103, 0xDF4AC0),  // Actor::AddCrimeTrackingFactionCrimeGold, VR: checked
+		REL::VariantOffset(0x28B, 0x284, 0x28B),
+		REL::VariantID(1048076, 2234960, 0xFD3500)  // Crime::IsCrimeViolent, VR: checked
+	};
+
+	// The same function's call of TESFaction::SetPCAnEnemy.
+	inline constexpr CallSite CrimeGoldSetPCAnEnemy{
+		REL::VariantID(893081, 2230103, 0xDF4AC0),  // Actor::AddCrimeTrackingFactionCrimeGold, VR: checked
+		REL::VariantOffset(0x2B5, 0x2AE, 0x2B5),
+		REL::VariantID(665891, 2207181, 0x5900A0)  // TESFaction::SetPCAnEnemy, VR: checked
+	};
+
+	// PlayerCharacter::WakeUp's first call, ProcessLists::Update3DAfterResting: the time has passed, the actors aren't placed yet.
+	inline constexpr CallSite WakeUpUpdateActors{
+		REL::VariantID(1551767, 2232890, 0xF02730),  // PlayerCharacter::WakeUp, VR: checked
+		REL::VariantOffset(0x21, 0x21, 0x21),
+		REL::VariantID(436761, 2234010, 0xF82820)  // ProcessLists::Update3DAfterResting, VR: checked
+	};
+
+	// PlayerCharacter::WakeUp's send of the wait stop event, for a wait; a sleep sends its own event earlier in the function.
+	inline constexpr CallSite WakeUpWaitStopEvent{
+		REL::VariantID(1551767, 2232890, 0xF02730),  // PlayerCharacter::WakeUp, VR: checked
+		REL::VariantOffset(0x11B, 0x11D, 0x11B),
+		REL::VariantID(1372997, 2201749, 0x420490)  // TESObjectREFR_Events::SendWaitStopEvent, VR: checked
+	};
+
+	// TESLeveledList::CalculateCurrentForm's call of Actor::GetLevel on the player, whose level caps the wanted one when the
+	// caller asks for it.
+	inline constexpr CallSite LeveledFormPlayerLevel{
+		REL::VariantID(1351137, 2193273, 0x164320),  // TESLeveledList::CalculateCurrentForm, VR: checked
+		REL::VariantOffset(0x79, 0x8B, 0x79),
+		REL::VariantID(661617, 2229734, 0xDCA900)  // Actor::GetLevel, VR: checked
+	};
+
+	// TESObjectREFR::FixDisplayedHeadParts' call that shows or hides the hair by the biped slots the worn items cover: the
+	// node, the slot counted from 30 and whether to hide it. It runs as the 3D is made and on each equipment change.
+	inline constexpr CallSite HeadPartsHideHair{
+		REL::VariantID(789414, 2200988, 0x3E6FB0),  // TESObjectREFR::FixDisplayedHeadParts, VR: checked
+		REL::VariantOffset(0x3A8, 0x2D3, 0x3A8),
+		REL::VariantID(832800, 2207349, 0x599120)  // HeadPart::HideShowHair, VR: checked
+	};
+
+	// TESObjectREFR::FixDisplayedHeadParts' call that shows or hides the long hair by the biped slots the worn items cover.
+	inline constexpr CallSite HeadPartsHideHairLong{
+		REL::VariantID(789414, 2200988, 0x3E6FB0),  // TESObjectREFR::FixDisplayedHeadParts, VR: checked
+		REL::VariantOffset(0x41E, 0x343, 0x41E),
+		REL::VariantID(832800, 2207349, 0x599120)  // HeadPart::HideShowHair, VR: checked
+	};
+
+	// TESObjectREFR::FixDisplayedHeadParts' call that shows or hides the beard by the biped slots the worn items cover.
+	inline constexpr CallSite HeadPartsHideBeard{
+		REL::VariantID(789414, 2200988, 0x3E6FB0),  // TESObjectREFR::FixDisplayedHeadParts, VR: checked
+		REL::VariantOffset(0x4EA, 0x403, 0x4EA),
+		REL::VariantID(832800, 2207349, 0x599120)  // HeadPart::HideShowHair, VR: checked
+	};
+
+	// The same for the extra parts of the hair's head part.
+	inline constexpr CallSite HeadPartsHideHairExtras{
+		REL::VariantID(789414, 2200988, 0x3E6FB0),  // TESObjectREFR::FixDisplayedHeadParts, VR: checked
+		REL::VariantOffset(0x3E8, 0x308, 0x3E8),
+		REL::VariantID(1084981, 2207350, 0x599210)  // HeadPart::HideHeadPartFunctor::operator(), VR: checked
+	};
+
+	// The same for the extra parts of the long hair's head part.
+	inline constexpr CallSite HeadPartsHideHairLongExtras{
+		REL::VariantID(789414, 2200988, 0x3E6FB0),  // TESObjectREFR::FixDisplayedHeadParts, VR: checked
+		REL::VariantOffset(0x45B, 0x378, 0x45B),
+		REL::VariantID(1084981, 2207350, 0x599210)  // HeadPart::HideHeadPartFunctor::operator(), VR: checked
+	};
+
+	// The same for the extra parts of the beard's head part.
+	inline constexpr CallSite HeadPartsHideBeardExtras{
+		REL::VariantID(789414, 2200988, 0x3E6FB0),  // TESObjectREFR::FixDisplayedHeadParts, VR: checked
+		REL::VariantOffset(0x528, 0x438, 0x528),
+		REL::VariantID(1084981, 2207350, 0x599210)  // HeadPart::HideHeadPartFunctor::operator(), VR: checked
+	};
+
+	// AIProcess::SitOrSleep's furniture entry (PlayFurnitureAnimation), where it stores a part of the furniture's transform and
+	// reads the marker's offset, [rdi]: the place to put another offset than the furniture's.
+	inline constexpr PatchSite FurnitureAnimationMarker{
+		REL::VariantID(458731, 2232660, 0xED9E70),  // PlayFurnitureAnimation, VR: checked
+		REL::VariantOffset(0x1B6, 0x129, 0x1B6),
+		REL::VariantBytes("F3 0F 11 45 98", "F3 0F 11 4D 34", "F3 0F 11 45 98")
+	};
+
+	// Actor::InitializeChairBedQuickPosition's read of the marker's offset ([r14]) as it places an actor on its furniture without
+	// the animation.
+	inline constexpr PatchSite ChairBedQuickMarker{
+		REL::VariantID(916591, 2229727, 0xDCA0F0),  // Actor::InitializeChairBedQuickPosition, VR: checked
+		REL::VariantOffset(0x147, 0x121, 0x146),
+		REL::VariantBytes("F3 41 0F 10 06", "F3 41 0F 10 06", "F3 41 0F 10 06")
+	};
+
+	// Actor::Update's call of AIProcess::GetBreathTimer for an actor under water: the breath it has left, which costs health once
+	// it is used up.
+	inline constexpr CallSite ActorUpdateBreathTimer{
+		REL::VariantID(534717, 2229751, 0xDCBA90),  // Actor::Update, VR: checked
+		REL::VariantOffset(0xA0E, 0xAC2, 0xA41),
+		REL::VariantID(1355138, 2231834, 0xE8F5A0)  // AIProcess::GetBreathTimer, VR: checked
+	};
 }
