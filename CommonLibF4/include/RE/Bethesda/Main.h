@@ -73,7 +73,7 @@ namespace RE
 			{
 				kSystemsReady = 0,  // in Main::StartUp, before the plugins load
 				kFormsLoaded = 1,   // the plugins' records are read, before their InitItem
-				kDataLoaded = 2,    // the data is ready; also at the end of each game reset (a load, or back to the main menu)
+				kDataLoaded = 2,    // the data is ready; also at the end of a game reset
 				kShutdown = 3
 			};
 

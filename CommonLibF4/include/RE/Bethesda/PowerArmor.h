@@ -278,13 +278,14 @@ namespace RE
 		}
 
 		/**
-		 * Drains the fusion core of a frame or its wearer.
+		 * Sets the health of the fusion core of a frame or its wearer; 1 is full. The engine writes to the first
+		 * ammunition in the inventory, the core's or another's.
 		 */
-		inline void ApplyDamageToBatteryItem(TESObjectREFR& a_ref, float a_damage)
+		inline void ApplyDamageToBatteryItem(TESObjectREFR& a_ref, float a_health)
 		{
 			using func_t = decltype(&ApplyDamageToBatteryItem);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1043966, 2219473) };  // VR: checked
-			return func(a_ref, a_damage);
+			return func(a_ref, a_health);
 		}
 
 		/**

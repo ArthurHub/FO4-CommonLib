@@ -109,7 +109,8 @@ namespace RE
 		std::byte                                       unk2F8[0x38];             // 2F8 - FO4VR keeps other fields here (its 338..36F)
 
 		/**
-		 * Makes a scene light without shadows for a_light and queues it. RemoveLight takes it out again.
+		 * Makes a scene light without shadows for a_light and queues it. RemoveLight takes it out again. Keep a reference
+		 * to a_light: the scene drops a light that nothing else holds, and a second one around the same a_light.
 		 */
 		[[nodiscard]] BSLight* AddLight(NiLight* a_light, bool a_dynamic)
 		{

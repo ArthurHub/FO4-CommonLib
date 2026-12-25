@@ -36,7 +36,7 @@ namespace RE
 		/**
 		 * Queues the build of an NPC reference's head, a child of a_parent when given, and returns its task in a_task.
 		 */
-		void QueueHead(ObjectRefHandle a_ref, NiPointer<QueuedHead>& a_task, IO_TASK_PRIORITY a_priority, QueuedFile* a_parent)
+		void QueueHead(const ObjectRefHandle& a_ref, NiPointer<QueuedHead>& a_task, IO_TASK_PRIORITY a_priority, QueuedFile* a_parent)
 		{
 			using func_t = decltype(&ModelLoader::QueueHead);
 			static REL::Relocation<func_t> func{ REL::RelocationID(283657, 2191866) };  // VR: checked
