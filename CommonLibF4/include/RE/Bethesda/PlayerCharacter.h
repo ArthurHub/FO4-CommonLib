@@ -23,6 +23,8 @@
 
 namespace RE
 {
+	class TESTopicInfo;
+
 	enum class DEFAULT_OBJECT;
 	enum class DIFFICULTY_LEVEL;
 	enum class QUEST_OBJECTIVE_STATE;
@@ -1085,6 +1087,109 @@ namespace RE
 			using func_t = decltype(&PlayerCharacter::SwitchBehaviorGraph);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1209774, 2233239) };  // VR: checked
 			return func(this);
+		}
+
+		/**
+		 * Fast travels to a_marker, with the time it takes: a_target is where the player lands, its fastTravelDist FLT_MAX to have
+		 * none counted. An over-encumbered player stays unless a perk allows it. The game asks CanFastTravel first.
+		 */
+		void FastTravel(TESObjectREFR* a_marker, PLAYER_TARGET_LOC& a_target)
+		{
+			using func_t = decltype(&PlayerCharacter::FastTravel);
+			static REL::Relocation<func_t> func{ REL::VariantID(746423, 2232917, 0xF05A20) };  // VR: checked
+			return func(this, a_marker, a_target);
+		}
+
+		/**
+		 * Whether the player rides a mount that can fly to a_marker: in the player's own worldspace.
+		 */
+		[[nodiscard]] bool GetCanTravelToDestByFlyingMount(const ObjectRefHandle& a_marker)
+		{
+			using func_t = decltype(&PlayerCharacter::GetCanTravelToDestByFlyingMount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(151746, 2233227) };  // VR: checked
+			return func(this, a_marker);
+		}
+
+		/**
+		 * The player gives up its fight: the enemies who accept leave it, with their crimes and alarms settled, and the others go on in
+		 * their group. a_forDialogue, as a dialogue starts, has it done without the lines for it.
+		 */
+		void AttemptYield(bool a_forDialogue)
+		{
+			using func_t = decltype(&PlayerCharacter::AttemptYield);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1311362, 2233093) };  // VR: checked
+			return func(this, a_forDialogue);
+		}
+
+		/**
+		 * Ends the player's sleep or wait: places the actors, restores health after a sleep, sends the sleep or wait stop event and
+		 * queues the autosave the setting asks for.
+		 */
+		void WakeUp()
+		{
+			using func_t = decltype(&PlayerCharacter::WakeUp);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1551767, 2232890) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Shows the shield (or carried light) in the player's shield slot again, on the first and third person bodies.
+		 */
+		void ShowShield()
+		{
+			using func_t = decltype(&PlayerCharacter::ShowShield);
+			static REL::Relocation<func_t> func{ REL::VariantID(1416942, 2232893, 0xF02B00) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Hides the shield (or carried light) in the player's shield slot on both bodies, only while a weapon is out.
+		 */
+		void HideShield()
+		{
+			using func_t = decltype(&PlayerCharacter::HideShield);
+			static REL::Relocation<func_t> func{ REL::VariantID(380570, 2232892, 0xF02980) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets one of the player's face tints, as TESNPC::SetTintingData does an NPC's. Nothing before the player has tints.
+		 */
+		void SetTintingData(std::uint16_t a_tintID, float a_value, std::uint32_t a_color)
+		{
+			using func_t = decltype(&PlayerCharacter::SetTintingData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(802946, 2233185) };  // VR: checked
+			return func(this, a_tintID, a_value, a_color);
+		}
+
+		/**
+		 * Puts a quest stage's log entry on top of the player's journal; an entry it has already is left.
+		 */
+		void AddQuestStageItem(TESQuestStageItem* a_item)
+		{
+			using func_t = decltype(&PlayerCharacter::AddQuestStageItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(272757, 2232994) };  // VR: checked
+			return func(this, a_item);
+		}
+
+		/**
+		 * Gives the player the quest's completion XP, with the quest complete message when the quest is one the HUD shows.
+		 */
+		void OnQuestCompleted(TESQuest& a_quest)
+		{
+			using func_t = decltype(&PlayerCharacter::OnQuestCompleted);
+			static REL::Relocation<func_t> func{ REL::RelocationID(431359, 2232995) };  // VR: checked
+			return func(this, a_quest);
+		}
+
+		/**
+		 * Notes when the player last took a_topicInfo's speech challenge, for one that may be tried again after a while.
+		 */
+		void AddRepeatableSpeechChallengeTopicInfo(TESTopicInfo* a_topicInfo)
+		{
+			using func_t = decltype(&PlayerCharacter::AddRepeatableSpeechChallengeTopicInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(685352, 2233178) };  // VR: checked
+			return func(this, a_topicInfo);
 		}
 
 		// members

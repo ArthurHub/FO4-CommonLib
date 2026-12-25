@@ -168,6 +168,49 @@ namespace RE
 			return func(this, a_ref, a_shader);
 		}
 
+		/**
+		 * The lists' work of a frame: the detection budget, the high actors' targets and greetings and, for an a_delta above 0,
+		 * RunActorUpdate of each high actor. The frame's own call gives 0: the actors are updated by jobs after it.
+		 */
+		void RunActorUpdates(float a_delta, bool a_unk)
+		{
+			using func_t = decltype(&ProcessLists::RunActorUpdates);
+			static REL::Relocation<func_t> func{ REL::RelocationID(578132, 2234075) };  // VR: checked
+			return func(this, a_delta, a_unk);
+		}
+
+		/**
+		 * Has a_actor's movement controller process its messages later on, or at once when the queue is full. It takes no lock.
+		 */
+		void QueueLowMovementMessage(Actor& a_actor)
+		{
+			using func_t = decltype(&ProcessLists::QueueLowMovementMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1251965, 2234001) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Puts a_actor on the list of those whose process level is worked out again, with their boolBits telling so. An actor with
+		 * no process, or on the list already, is left. It takes the list's own spin lock.
+		 */
+		void AddActorToTempChangeList(Actor* a_actor)
+		{
+			using func_t = decltype(&ProcessLists::AddActorToTempChangeList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(728064, 2234052) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * The frame's 3D step of a high-process actor: its light level and equipment queue, then the scene graph update that was put
+		 * off (Actor::UpdateQueuedScenegraph). The engine runs it as a job of each actor, on the job threads.
+		 */
+		static void UpdateActorAnimScenegraph(const NiPointer<Actor>& a_actor)
+		{
+			using func_t = decltype(&ProcessLists::UpdateActorAnimScenegraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1249435, 2234082) };  // VR: checked
+			return func(a_actor);
+		}
+
 		// members
 		BSSemaphore                             movementSyncSema;               // 010
 		float                                   crimeUpdateTimer;               // 018

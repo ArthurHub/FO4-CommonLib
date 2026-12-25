@@ -224,6 +224,17 @@ namespace RE
 			return func(this, a_actor);
 		}
 
+		/**
+		 * Works out the package's procedure from its type, target and location for a_ref, which runs it. Needed once for a package a
+		 * mod makes, before an actor gets it.
+		 */
+		void CalculateProcedureType(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESPackage::CalculateProcedureType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(851375, 2211735) };  // VR: checked
+			return func(this, a_ref);
+		}
+
 		// members
 		PACKAGE_DATA                                       data;            // 20
 		TESPackageData*                                    packData;        // 30

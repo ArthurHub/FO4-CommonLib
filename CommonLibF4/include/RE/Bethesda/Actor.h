@@ -1655,6 +1655,187 @@ namespace RE
 			return func(this, a_actor, a_excludeOwnLight);
 		}
 
+		/**
+		 * Whether an interaction that skips its animation still waits for its pose (the middle-high data's
+		 * queuedInstantInteractionAnimation); false without that data.
+		 */
+		[[nodiscard]] bool IsInstantInteractionInProgress() const
+		{
+			using func_t = decltype(&AIProcess::IsInstantInteractionInProgress);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1656, 2231751) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Clears bits Set3DUpdateFlag set, so the process's next update leaves that part of the 3D alone.
+		 */
+		void Clear3DUpdateFlag(RESET_3D_FLAGS a_flags)
+		{
+			using func_t = decltype(&AIProcess::Clear3DUpdateFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1113891, 2232390) };  // VR: checked
+			return func(this, a_flags);
+		}
+
+		/**
+		 * Clears every 3D update flag.
+		 */
+		void ClearAll3DUpdateFlags()
+		{
+			using func_t = decltype(&AIProcess::ClearAll3DUpdateFlags);
+			static REL::Relocation<func_t> func{ REL::RelocationID(409001, 2232391) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The 3D update flags that wait, bits of RESET_3D_FLAGS; 0 without middle-high data.
+		 */
+		[[nodiscard]] std::uint16_t GetAll3DUpdateFlags() const
+		{
+			using func_t = decltype(&AIProcess::GetAll3DUpdateFlags);
+			static REL::Relocation<func_t> func{ REL::RelocationID(582098, 2232393) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the actor's animation sub-graphs for its weapon are requested and not in yet (requestedWeaponSubGraphID isn't
+		 * empty); false without middle-high data.
+		 */
+		[[nodiscard]] bool CurrentlyLoadingWeaponSet() const
+		{
+			using func_t = decltype(&AIProcess::CurrentlyLoadingWeaponSet);
+			static REL::Relocation<func_t> func{ REL::RelocationID(824807, 2231760) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether an equip waits for the weapon's animations to load; false without high process data.
+		 */
+		[[nodiscard]] bool IsItemEquipQueued() const
+		{
+			using func_t = decltype(&AIProcess::IsItemEquipQueued);
+			static REL::Relocation<func_t> func{ REL::RelocationID(199713, 2231763) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The speed the actor's AI wants, MiddleHighProcessData::desiredSpeed; 0 without that data.
+		 */
+		[[nodiscard]] float GetDesiredSpeed() const
+		{
+			using func_t = decltype(&AIProcess::GetDesiredSpeed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(867517, 2232364) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The breath an actor under water has left, in seconds; -1 without high process data.
+		 */
+		[[nodiscard]] float GetBreathTimer() const
+		{
+			using func_t = decltype(&AIProcess::GetBreathTimer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1355138, 2231834) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Ends the actor's knock-down at once: its ragdoll removed, its 3D and character controller back at its place. With
+		 * a_checkCrippled an NPC that can't stand for its crippled legs is left kDown. Nothing for a standing actor.
+		 */
+		void ClearKnockState(Actor& a_actor, bool a_checkCrippled)
+		{
+			using func_t = decltype(&AIProcess::ClearKnockState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1355205, 2232386) };  // VR: checked
+			return func(this, a_actor, a_checkCrippled);
+		}
+
+		/**
+		 * Has a_actor, the process's own, stop looking at a_target for every reason it looked (HEAD_TRACK_TYPE). Does nothing
+		 * without high process data.
+		 */
+		void RemoveHeadTrackTarget(Actor* a_actor, TESObjectREFR* a_target)
+		{
+			using func_t = decltype(&AIProcess::RemoveHeadTrackTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1579247, 2231964) };  // VR: checked
+			return func(this, a_actor, a_target);
+		}
+
+		/**
+		 * Moves the actor's fade (FADE_STATE, fadeAlpha) on; whether the fade ended with the actor disabled, deleted or through a
+		 * door. a_time is how long a whole fade takes in seconds, 0 for the game's own setting.
+		 */
+		bool FadeUpdate(Actor* a_actor, float a_time)
+		{
+			using func_t = decltype(&AIProcess::FadeUpdate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(175926, 2231941) };  // VR: checked
+			return func(this, a_actor, a_time);
+		}
+
+		/**
+		 * Has a_actor run from a_threat instead of fighting it: its combat override package where the NPC has one, else a flee
+		 * package. A flee package it runs already gets a_threat to avoid. Needs middle-high data.
+		 */
+		void StartCombatFleePackage(Actor* a_actor, Actor* a_threat)
+		{
+			using func_t = decltype(&AIProcess::StartCombatFleePackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1566641, 2231841) };  // VR: checked
+			return func(this, a_actor, a_threat);
+		}
+
+		/**
+		 * One step of the flee procedure of the package that runs, as the process's level has it; without high or middle-high
+		 * data it ends the package once its place is reached.
+		 */
+		void ProcessFlee(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::ProcessFlee);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1250668, 2231594) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Takes the package a_actor's list has for now, and sets it up when it isn't the one it has already; whether it changed.
+		 * A teammate, or an escort near the player in a dialogue, may get a follow package instead.
+		 */
+		bool SetCurrentPackageFromSchedule(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::SetCurrentPackageFromSchedule);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1325339, 2231643) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Catches a_actor up on the packages it should have run while it was unloaded, and puts it where the last of them left it.
+		 * a_skipCurrent leaves out the package it has now. Nothing for an actor with 3D.
+		 */
+		void UpdateMissedPackages(Actor* a_actor, bool a_skipCurrent)
+		{
+			using func_t = decltype(&AIProcess::UpdateMissedPackages);
+			static REL::Relocation<func_t> func{ REL::RelocationID(415459, 2231535) };  // VR: checked
+			return func(this, a_actor, a_skipCurrent);
+		}
+
+		/**
+		 * The process's part of an actor's update: its timers, dialogue, target, packages and their procedure, on the thread that
+		 * updates the actor.
+		 */
+		void Update(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::Update);
+			static REL::Relocation<func_t> func{ REL::VariantID(941936, 2232097, 0xE9FD90) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Asks for a_actor's detection of every loaded actor with 3D and of the player, as the actor's update does. Nothing for the
+		 * player, without high process data or with detection off (ProcessLists).
+		 */
+		void UpdateDetection(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::UpdateDetection);
+			static REL::Relocation<func_t> func{ REL::VariantID(45687, 2231992, 0xE9A8B0) };  // VR: checked
+			return func(this, a_actor);
+		}
+
 		// members
 		MiddleLowProcessData*           middleLow;                   // 00
 		MiddleHighProcessData*          middleHigh;                  // 08
@@ -4403,6 +4584,143 @@ namespace RE
 		{
 			using func_t = decltype(&Actor::UpdateCombatData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1219317, 2229666) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the actor could walk now: not dead or down, not held by its movement controller or life state, and neither in
+		 * furniture nor on a flying mount.
+		 */
+		[[nodiscard]] bool IsMobile()
+		{
+			using func_t = decltype(&Actor::IsMobile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(292085, 2229900) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the actor rides a mount as its passenger, not as the rider.
+		 */
+		[[nodiscard]] bool IsPassengerOnMount()
+		{
+			using func_t = decltype(&Actor::IsPassengerOnMount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(946278, 2231245) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * How closely the game runs the actor: 0 high, 1 middle-high, 2 middle-low, 3 low, -1 without a process.
+		 */
+		[[nodiscard]] std::int32_t GetProcessLevel() const
+		{
+			using func_t = decltype(&Actor::GetProcessLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(798055, 2230417) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Has the actor go to a_state through that state's action (raise, lower, sight...), or by its graph's variables; false when
+		 * it is in it already or the action was refused.
+		 */
+		bool ChangeGunState(GUN_STATE a_state)
+		{
+			using func_t = decltype(&Actor::ChangeGunState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(777817, 2231179) };  // VR: checked
+			return func(this, a_state);
+		}
+
+		/**
+		 * The AI half of the actor's update for a_delta seconds: voice timer, process, movement. ProcessLists runs it, on the job
+		 * threads for most actors. Nothing for a disabled actor or one whose processing is off (SetProcessMe).
+		 */
+		void Process(float a_delta)
+		{
+			using func_t = decltype(&Actor::Process);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1176621, 2229750) };  // VR: checked
+			return func(this, a_delta);
+		}
+
+		/**
+		 * Moves an actor with no 3D along its path for a_delta seconds, and queues its movement messages.
+		 */
+		void UpdateLowMovement(float a_delta)
+		{
+			using func_t = decltype(&Actor::UpdateLowMovement);
+			static REL::Relocation<func_t> func{ REL::RelocationID(404578, 2229754) };  // VR: checked
+			return func(this, a_delta);
+		}
+
+		/**
+		 * Has every high-process actor and the player stop looking at this one, and drops it as the player's auto-aim target. Its
+		 * Predestroy runs it.
+		 */
+		void CleanUpOtherMobileObjects()
+		{
+			using func_t = decltype(&Actor::CleanUpOtherMobileObjects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367388, 2229994) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * What a queued Reset3D runs in the end: a_reloadAll takes every part off the biped first, the flags are RESET_3D_FLAGS bits.
+		 * The engine calls it from its task queue; nothing without a process and 3D.
+		 */
+		void DoReset3D(bool a_reloadAll, std::uint32_t a_additionalFlags, std::uint32_t a_excludeFlags)
+		{
+			using func_t = decltype(&Actor::DoReset3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1063535, 2230341) };  // VR: checked
+			return func(this, a_reloadAll, a_additionalFlags, a_excludeFlags);
+		}
+
+		/**
+		 * Puts the actor straight into the pose and place of the furniture it occupies, without the entry animation, as after a load
+		 * or a rest; 1 once it is placed. An actor of middle-low or low process, or without furniture, isn't moved.
+		 */
+		std::int32_t InitializeChairBedQuickPosition()
+		{
+			using func_t = decltype(&Actor::InitializeChairBedQuickPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(916591, 2229727) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Adds a_crime's bounty to the faction that tracks crimes against its victim, with the HUD message, and marks who saw it.
+		 */
+		void AddCrimeTrackingFactionCrimeGold(Crime* a_crime)
+		{
+			using func_t = decltype(&Actor::AddCrimeTrackingFactionCrimeGold);
+			static REL::Relocation<func_t> func{ REL::RelocationID(893081, 2230103) };  // VR: checked
+			return func(this, a_crime);
+		}
+
+		/**
+		 * Has the actor open a dialogue with the player: its dialogue target set, a_topicInfo's line queued when given, its package
+		 * evaluated again. a_force skips the checks whether it may greet now. Whether it does.
+		 */
+		bool StartGreetingPlayer(TESTopicInfo* a_topicInfo, bool a_force)
+		{
+			using func_t = decltype(&Actor::StartGreetingPlayer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(993108, 2229774) };  // VR: checked
+			return func(this, a_topicInfo, a_force);
+		}
+
+		/**
+		 * Whether the actor may be warped to where it couldn't walk in a dialogue; its movement controller keeps it.
+		 */
+		void SetAllowWarpOnFailureInDialogue(bool a_allow)
+		{
+			using func_t = decltype(&Actor::SetAllowWarpOnFailureInDialogue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1060257, 2230317) };  // VR: checked
+			return func(this, a_allow);
+		}
+
+		/**
+		 * Updates the actor's 3D now when an update of it was put off (boolBits' first bit), and clears that; whether it did.
+		 */
+		bool UpdateQueuedScenegraph()
+		{
+			using func_t = decltype(&Actor::UpdateQueuedScenegraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1256380, 2229778) };  // VR: checked
 			return func(this);
 		}
 

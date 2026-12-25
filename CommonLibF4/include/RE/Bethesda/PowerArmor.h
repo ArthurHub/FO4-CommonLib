@@ -309,6 +309,39 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1050084, 2219466) };  // VR: checked
 			return func(a_actor, a_furniture, a_processType);
 		}
+
+		/**
+		 * Has an actor in power armor get out of it: its frame is placed in the world, with its owner and links, and the exit's
+		 * animation starts. VR takes the player out through a function of its own, without the animation.
+		 */
+		inline void SwitchFromPowerArmorStart(Actor& a_actor)
+		{
+			using func_t = decltype(&SwitchFromPowerArmorStart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(550299, 2219450) };  // VR: checked
+			return func(a_actor);
+		}
+
+		/**
+		 * The frame armor (the item with the frame keyword) that a_actor wears its power armor on: the one in its inventory while
+		 * in power armor, else, and always with a_byRace, the one made for its race; the default frame without either.
+		 */
+		[[nodiscard]] inline TESObjectARMO* GetPowerArmorArmorObject(Actor& a_actor, bool a_byRace)
+		{
+			using func_t = decltype(&GetPowerArmorArmorObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(121828, 2219424) };  // VR: checked
+			return func(a_actor, a_byRace);
+		}
+
+		/**
+		 * Brings a frame's visible pieces in line with its inventory after a menu moved a_object to or off it; a plain AddItem or
+		 * RemoveItem leaves them as they were. With a_unk3 false an armor piece is also fitted to the frame's slots.
+		 */
+		inline void HandleItemTransfer(TESObjectREFR& a_frame, TESBoundObject& a_object, bool a_unk3, BSTSmartPointer<ExtraDataList> a_extra)
+		{
+			using func_t = decltype(&HandleItemTransfer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1525458, 2219433) };  // VR: checked
+			return func(a_frame, a_object, a_unk3, a_extra);
+		}
 	}
 
 	class __declspec(novtable) PowerArmorGeometry :
