@@ -558,13 +558,13 @@ namespace RE
 
 			void IncRef(Buffer* a_vertexBuffer)
 			{
-				using func_t = decltype(&BSGraphics::Renderer::IncRef);
+				using func_t = void (BSGraphics::Renderer::*)(Buffer*);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1337764, 2276869) };
 				return func(this, a_vertexBuffer);
 			}
 			void DecRef(Buffer* a_vertexBuffer)
 			{
-				using func_t = decltype(&BSGraphics::Renderer::DecRef);
+				using func_t = void (BSGraphics::Renderer::*)(Buffer*);
 				static REL::Relocation<func_t> func{ REL::RelocationID(194808, 2276870) };
 				return func(this, a_vertexBuffer);
 			}
@@ -774,6 +774,26 @@ namespace RE
 				using func_t = decltype(&BSGraphics::Renderer::Begin);
 				static REL::Relocation<func_t> func{ REL::VariantID(288964, 2276833, 0x1D8D860) };  // VR: tested
 				return func(this, a_windowID);
+			}
+
+			/**
+			 * Takes a reference to a shape's renderer data.
+			 */
+			void IncRef(TriShape* a_shape)
+			{
+				using func_t = void (BSGraphics::Renderer::*)(TriShape*);
+				static REL::Relocation<func_t> func{ REL::RelocationID(601225, 2276850) };  // VR: checked
+				return func(this, a_shape);
+			}
+
+			/**
+			 * Gives a reference back; the last one frees a_shape and its buffers.
+			 */
+			void DecRef(TriShape* a_shape)
+			{
+				using func_t = void (BSGraphics::Renderer::*)(TriShape*);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1039714, 2276851) };  // VR: checked
+				return func(this, a_shape);
 			}
 
 			/**
