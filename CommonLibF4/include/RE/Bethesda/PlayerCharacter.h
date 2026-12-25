@@ -1111,8 +1111,9 @@ namespace RE
 		}
 
 		/**
-		 * The player gives up its fight: the enemies who accept leave it, with their crimes and alarms settled, and the others go on in
-		 * their group. a_forDialogue, as a dialogue starts, has it done without the lines for it.
+		 * The player gives up its fight: the enemies who accept leave it, their crimes and alarms settled; the others fight on. Does
+		 * nothing unless a crime was charged in the last ten seconds, nor while yieldTimer runs (ten minutes after a yield that
+		 * worked). a_forDialogue, as a dialogue starts, has it done without the lines for it.
 		 */
 		void AttemptYield(bool a_forDialogue)
 		{
