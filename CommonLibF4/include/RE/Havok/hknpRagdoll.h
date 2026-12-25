@@ -100,9 +100,10 @@ namespace RE
 
 		/**
 		 * Gives the motors of the ragdoll's limited-hinge and ragdoll constraints their targets in the world (the
-		 * constraint of each bone with a body). Does nothing when unk18 isn't above 0 and unk40 is off.
+		 * constraint of each bone with a body). Does nothing when unk18 isn't above 0 and unk40 is off. Returns how many
+		 * constraints it did.
 		 */
-		void UpdateMotors()
+		std::int32_t UpdateMotors()
 		{
 			using func_t = decltype(&hknpRagdollMotorController::UpdateMotors);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1327219, 2266071) };  // VR: tested

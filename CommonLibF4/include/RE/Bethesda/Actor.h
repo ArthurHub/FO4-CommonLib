@@ -884,8 +884,9 @@ namespace RE
 
 		// Makes the actor owning this process enter combat with the target, at once; the last actor is passed
 		// null. The engine's own Papyrus SendAssaultAlarm calls it right after Actor::AttackAlarm. Does nothing to
-		// an actor already in combat with the target. Needs the actor's high process data.
-		void EnterCombat(Actor* a_actor, Actor* a_target, Actor* a_unk = nullptr)
+		// an actor already in combat with the target. Needs the actor's high process data. Returns whether the actor
+		// fights the target, true too when it already did.
+		bool EnterCombat(Actor* a_actor, Actor* a_target, Actor* a_unk = nullptr)
 		{
 			using func_t = decltype(&AIProcess::EnterCombat);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1514649, 2231840) };  // VR: tested
@@ -3084,17 +3085,22 @@ namespace RE
 			return func(this, a_heading, a_rate, a_unk3, a_unk4);
 		}
 
-		void SetPathfindingGoal(const BSTSmartPointer<BSPathingRequest>& a_request)
+		/**
+		 * Hands a_request to the actor's movement controller. Returns whether the controller took it; false when the actor
+		 * has none.
+		 */
+		bool SetPathfindingGoal(const BSTSmartPointer<BSPathingRequest>& a_request)
 		{
-			using func_t = void (*)(Actor*, const BSTSmartPointer<BSPathingRequest>&);
+			using func_t = bool (*)(Actor*, const BSTSmartPointer<BSPathingRequest>&);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1158070, 2230244) };  // VR: tested
 			return func(this, a_request);
 		}
 
 		// Has the actor's mover path to a place. a_avoidNodes may be null. The running package sets its own goals over it.
-		void SetPathfindingGoal(const NiPoint3& a_goal, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
+		// Returns whether the movement controller took the request.
+		bool SetPathfindingGoal(const NiPoint3& a_goal, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
 		{
-			using func_t = void (*)(Actor*, const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, BSPathingAvoidNodeArray*);
+			using func_t = bool (*)(Actor*, const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, BSPathingAvoidNodeArray*);
 			static REL::Relocation<func_t> func{ REL::RelocationID(971401, 2230245) };  // VR: tested
 			return func(this, a_goal, a_cell, a_worldSpace, a_radius, a_avoidNodes);
 		}
@@ -3239,8 +3245,8 @@ namespace RE
 			return func(this);
 		}
 
-		// Recomputes the eye level GetEyeLevel returns.
-		void CalculateCachedEyeLevel()
+		// Recomputes the eye level GetEyeLevel returns, and returns it.
+		float CalculateCachedEyeLevel()
 		{
 			using func_t = decltype(&Actor::CalculateCachedEyeLevel);
 			static REL::Relocation<func_t> func{ REL::RelocationID(901370, 2230315) };  // VR: tested
@@ -3346,8 +3352,9 @@ namespace RE
 			return func(this);
 		}
 
-		// The pathing location the actor's ActorMover keeps.
-		void GetCachedPathingLocation(BSPathingLocation& a_location) const
+		// The pathing location the actor's ActorMover keeps. Returns false when the actor has no process or no middle-high
+		// process data; a_location is as it was then.
+		bool GetCachedPathingLocation(BSPathingLocation& a_location) const
 		{
 			using func_t = decltype(&Actor::GetCachedPathingLocation);
 			static REL::Relocation<func_t> func{ REL::RelocationID(205818, 2230272) };  // VR: tested
@@ -4258,9 +4265,9 @@ namespace RE
 		/**
 		* Makes the patrol point at a_index (clamped to the last) the current one and releases the one left. With the
 		* patrol's flag at +0x34 set, a_arg2 first reserves the new point for the actor (ExtraPatrolRefInUseData); a
-		* point another actor holds leaves the current one as it is.
+		* point another actor holds leaves the current one as it is. Returns whether the point is now the current one.
 		*/
-		void SetCurrentReference(std::uint32_t a_index, bool a_arg2)
+		bool SetCurrentReference(std::uint32_t a_index, bool a_arg2)
 		{
 			using func_t = decltype(&PatrolActorPackageData::SetCurrentReference);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1172305, 2235058) };  // VR: tested

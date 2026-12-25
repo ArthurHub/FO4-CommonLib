@@ -1759,7 +1759,10 @@ namespace RE
 			return func(this);
 		}
 
-		void GetObjectCenter(NiPoint3& center)
+		/**
+		 * Writes the middle of the reference's bounds in the world to center, and returns center.
+		 */
+		NiPoint3& GetObjectCenter(NiPoint3& center)
 		{
 			using func_t = decltype(&TESObjectREFR::GetObjectCenter);
 			static REL::Relocation<func_t> func{ REL::RelocationID(777738, 2201092) };
@@ -1852,9 +1855,9 @@ namespace RE
 		/**
 		 * Writes the reference's rotation (data.angle) as a matrix, Z * Y * X of its angles. An actor's is its heading only
 		 * (data.angle.z), unless bit 9 of its form flags is set or OG 1200091 says so (VR 0x3F0AA0). The 3D's world rotation
-		 * can differ.
+		 * can differ. Returns a_out.
 		 */
-		void GetOrientation(NiMatrix3& a_out) const
+		NiMatrix3& GetOrientation(NiMatrix3& a_out) const
 		{
 			using func_t = decltype(&TESObjectREFR::GetOrientation);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1005080, 2201085) };  // VR: tested
@@ -3005,9 +3008,9 @@ namespace RE
 		}
 
 		/**
-		* Starts the explosion's sounds and camera shake once its 3D is there.
+		* Starts the explosion's sounds and camera shake once its 3D is there. Returns whether that is done, now or before.
 		*/
-		void CheckInit3D()
+		bool CheckInit3D()
 		{
 			using func_t = decltype(&Explosion::CheckInit3D);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1166533, 2236681) };  // VR: tested

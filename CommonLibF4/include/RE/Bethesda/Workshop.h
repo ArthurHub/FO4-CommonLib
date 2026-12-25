@@ -723,8 +723,8 @@ namespace RE
 			return func(a_recipe, a_filter);
 		}
 
-		// Has the workshop object of PlacementItem repaired, if it needs it and has a recipe.
-		inline void RequestRepairItem(const ContextData& a_context)
+		// Has the workshop object of PlacementItem repaired, if it needs it and has a recipe; returns whether both hold.
+		inline bool RequestRepairItem(const ContextData& a_context)
 		{
 			using func_t = decltype(&Workshop::RequestRepairItem);
 			static REL::Relocation<func_t> func{ REL::VariantID(974466, 2195196, 0x223360) };  // VR: tested

@@ -3193,9 +3193,9 @@ namespace RE
 		}
 
 		/**
-		 * Counts a hit from a friend in ExtraFriendHits, adding the extra.
+		 * Counts a hit from a friend in ExtraFriendHits, adding the extra. Returns how many hits it now holds.
 		 */
-		void AddFriendHit()
+		std::int32_t AddFriendHit()
 		{
 			using func_t = decltype(&ExtraDataList::AddFriendHit);
 			static REL::Relocation<func_t> func{ REL::RelocationID(240588, 2190194) };  // VR: tested

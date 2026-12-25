@@ -306,7 +306,11 @@ namespace RE::BGSMod
 			static constexpr auto RTTI{ RTTI::BGSMod__Template__Items };
 			static constexpr auto VTABLE{ VTABLE::BGSMod__Template__Items };
 
-			static void CreateInstanceDataForObjectAndExtra(TESBoundObject& a_object, ExtraDataList& a_extra, const INSTANCE_FILTER* a_filter, bool a_useDefault)
+			/**
+			 * Gives a_extra the mods of one of a_object's templates that passes a_filter, and their instance data. Returns
+			 * whether it added the mods; false when a_extra has some already or no template passes.
+			 */
+			static bool CreateInstanceDataForObjectAndExtra(TESBoundObject& a_object, ExtraDataList& a_extra, const INSTANCE_FILTER* a_filter, bool a_useDefault)
 			{
 				using func_t = decltype(&Items::CreateInstanceDataForObjectAndExtra);
 				static REL::Relocation<func_t> func{ REL::RelocationID(147297, 2189244) };

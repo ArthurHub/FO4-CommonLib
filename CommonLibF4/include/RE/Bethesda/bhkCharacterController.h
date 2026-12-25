@@ -538,7 +538,11 @@ namespace RE
 			return func(this, a_linearVelocity, a_angularVelocity);
 		}
 
-		void GetPreviousLinearVelocity(hkVector4f& a_velocityOut)
+		/**
+		 * The body's linear velocity of the previous physics step. Returns false, and leaves a_velocityOut as it was, when the
+		 * body is in no world.
+		 */
+		bool GetPreviousLinearVelocity(hkVector4f& a_velocityOut)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::GetPreviousLinearVelocity);
 			static REL::Relocation<func_t> func{ REL::RelocationID(353575, 2277938) };  // VR: tested

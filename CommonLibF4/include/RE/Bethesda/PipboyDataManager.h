@@ -286,8 +286,8 @@ namespace RE
 		virtual BSEventNotifyControl ProcessEvent(const FavoriteMgr_Events::ComponentFavoriteEvent& a_event, BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>* a_source) override;
 		virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event& a_event, BSTEventSource<PlayerDifficultySettingChanged::Event>* a_source) override;
 
-		// Adds an entry with its text and its value to a section of an item card.
-		void AddItemCardInfoEntry(const BSFixedStringCS& a_text, float a_value, PipboyArray& a_section)
+		// Adds an entry with its text and its value to a section of an item card, and returns it.
+		PipboyObject* AddItemCardInfoEntry(const BSFixedStringCS& a_text, float a_value, PipboyArray& a_section)
 		{
 			using func_t = decltype(&PipboyInventoryData::AddItemCardInfoEntry);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1191786, 2225267) };  // VR: tested

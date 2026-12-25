@@ -2879,9 +2879,9 @@ namespace RE
 		}
 
 		/**
-		 * Makes the cell's 3D, its root node and child nodes, unless it has it already.
+		 * Makes the cell's 3D, its root node and child nodes, unless it has it already. Returns the root node.
 		 */
-		void Load3D()
+		NiNode* Load3D()
 		{
 			using func_t = decltype(&TESObjectCELL::Load3D);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1116612, 2200233) };  // VR: tested

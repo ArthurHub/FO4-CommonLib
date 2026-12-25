@@ -130,9 +130,9 @@ namespace RE
 		}
 
 		/**
-		 * The engine's start-up, which WinMain runs once before the main loop (it takes no `this`).
+		 * The engine's start-up, which WinMain runs once before the main loop (it takes no `this`). On false WinMain quits.
 		 */
-		static void StartUp()
+		static bool StartUp()
 		{
 			using func_t = decltype(&Main::StartUp);
 			static REL::Relocation<func_t> func{ REL::RelocationID(665510, 2228907) };  // VR: tested

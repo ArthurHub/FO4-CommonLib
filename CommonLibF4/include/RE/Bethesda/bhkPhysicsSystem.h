@@ -283,14 +283,15 @@ namespace RE
 		///
 		/// @param a_outBodyId  [out] Receives the body ID (0x7FFFFFFF if invalid)
 		/// @param a_index      Body index within the system (0-based)
+		/// @return a_outBodyId
 		///
 		/// The body index corresponds to the order bodies appear in the .nif data.
 		/// For example, a door might have index 0 = door panel, index 1 = frame.
-		void GetBodyId(hknpBodyId* a_outBodyId, std::int32_t a_index)
+		hknpBodyId* GetBodyId(hknpBodyId* a_outBodyId, std::int32_t a_index)
 		{
-			using func_t = void (*)(bhkPhysicsSystem*, hknpBodyId*, std::int32_t);
+			using func_t = hknpBodyId* (*)(bhkPhysicsSystem*, hknpBodyId*, std::int32_t);
 			static REL::Relocation<func_t> func{ REL::RelocationID(526734, 2278013) };  // VR: tested
-			func(this, a_outBodyId, a_index);
+			return func(this, a_outBodyId, a_index);
 		}
 
 		/// Check if a specific body ID belongs to this physics system.

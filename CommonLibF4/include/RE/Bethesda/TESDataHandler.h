@@ -260,10 +260,11 @@ namespace RE
 		}
 
 		/**
-		 * Data load only (see CompileFilesID): reads the plugins file and orders the plugin files by it. Both of the
-		 * engine's callers pass true.
+		 * Data load only (see CompileFilesID): reads the plugins file and orders the plugin files by it. With a_unk false, as
+		 * the start-up passes, it also marks the listed ones to load and returns whether there was one; the start-up marks
+		 * the game's own master when there wasn't.
 		 */
-		void SortAndLoadPluginsFromPluginsFile(bool a_unk)
+		bool SortAndLoadPluginsFromPluginsFile(bool a_unk)
 		{
 			using func_t = decltype(&TESDataHandler::SortAndLoadPluginsFromPluginsFile);
 			static REL::Relocation<func_t> func{ REL::RelocationID(196618, 2192324, 196618, 4476763) };  // VR: tested

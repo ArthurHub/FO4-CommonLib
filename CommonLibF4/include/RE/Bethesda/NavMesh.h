@@ -564,16 +564,16 @@ namespace RE
 			return func(this, a_cell);
 		}
 
-		// The engine's AddVertex: appends a_vertex to vertices.
-		void AddVertex(const BSNavmeshVertex& a_vertex)
+		// The engine's AddVertex: appends a_vertex to vertices and returns its index.
+		std::uint16_t AddVertex(const BSNavmeshVertex& a_vertex)
 		{
 			using func_t = decltype(&BSNavmesh::AddVertex);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1106046, 2300983) };  // VR: tested
 			return func(this, a_vertex);
 		}
 
-		// The engine's AddTriangle: appends a_triangle to triangles.
-		void AddTriangle(const BSNavmeshTriangle& a_triangle)
+		// The engine's AddTriangle: appends a_triangle to triangles and returns its index.
+		std::uint16_t AddTriangle(const BSNavmeshTriangle& a_triangle)
 		{
 			using func_t = decltype(&BSNavmesh::AddTriangle);
 			static REL::Relocation<func_t> func{ REL::RelocationID(135319, 2300984) };  // VR: tested
@@ -1088,9 +1088,9 @@ namespace RE
 		}
 
 		/**
-		 * Appends a_edge to coverArray.
+		 * Appends a_edge to coverArray and returns its index, 0xFFFF when the array couldn't grow.
 		 */
-		void AddCoverEdge(const BSNavmeshCoverEdge& a_edge)
+		std::uint16_t AddCoverEdge(const BSNavmeshCoverEdge& a_edge)
 		{
 			using func_t = decltype(&BSNavmesh::AddCoverEdge);
 			static REL::Relocation<func_t> func{ REL::RelocationID(274545, 2300992) };  // VR: tested
