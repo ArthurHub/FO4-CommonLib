@@ -26,9 +26,15 @@ namespace RE
 			return func(a_actor, a_projectile, a_projectileSpeed, a_launchPos, a_targetPos, a_hitPos, a_collidee, a_distanceFraction);
 		}
 
-		inline bool CalculateProjectileLOS(Actor* a_actor, BGSProjectile* a_projectile, bhkPickData& a_pickData)
+		/**
+		 * Casts a_pickData's ray in the actor's cell the way the projectile would fly: with a sphere of its collision radius
+		 * when that is 5 or more. a_pickData.collector must point to a collector for the sphere (hknpClosestHitCollector, or
+		 * the engine's ProjectileLOSCollector): the engine uses it unchecked. Returns the 3D it hit, the cell's own when the
+		 * body has none, and null for no hit.
+		 */
+		inline NiAVObject* CalculateProjectileLOS(Actor* a_actor, BGSProjectile* a_projectile, bhkPickData& a_pickData)
 		{
-			using func_t = bool (*)(Actor*, BGSProjectile*, bhkPickData&);
+			using func_t = NiAVObject* (*)(Actor*, BGSProjectile*, bhkPickData&);
 			static REL::Relocation<func_t> func{ REL::RelocationID(55339, 2240616) };
 			return func(a_actor, a_projectile, a_pickData);
 		}
