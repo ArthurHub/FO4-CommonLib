@@ -1252,7 +1252,7 @@ namespace RE
 		void StopCurrentIdle(Actor* a_actor, bool a_instant, bool a_killFlavor)
 		{
 			using func_t = decltype(&AIProcess::StopCurrentIdle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(434460, 2231705) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(434460, 2231705) };  // VR: tested
 			return func(this, a_actor, a_instant, a_killFlavor);
 		}
 
