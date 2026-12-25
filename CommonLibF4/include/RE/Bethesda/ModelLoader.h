@@ -44,7 +44,7 @@ namespace RE
 		}
 
 		/**
-		 * Attaches the models of the addon nodes (BSValueNode) under a_node, loading them at once.
+		 * Loads the models of the addon nodes (BSValueNode) under a_node into the model cache, at once. It attaches none.
 		 */
 		void LoadAddons(NiNode* a_node)
 		{

@@ -179,7 +179,8 @@ namespace RE
 			}
 
 			/**
-			 * Whether a power grid connects a_item1 and a_item2 with nothing between them.
+			 * Whether a wire connects a_item1 and a_item2, or a snap when both pass power by snapping. A radiator's
+			 * connection doesn't count.
 			 */
 			[[nodiscard]] bool AreDirectlyConnected(TESObjectREFR& a_item1, TESObjectREFR& a_item2)
 			{

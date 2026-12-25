@@ -369,7 +369,7 @@ namespace RE
 
 		/**
 		 * Plays a particle model in a cell for a_lifetime seconds, its Z axis along a_direction. The game passes 7 for
-		 * a_flags.
+		 * a_flags; with flag 4 the length of the model's own animation replaces a_lifetime.
 		 */
 		[[nodiscard]] static BSTempEffectParticle* Spawn(TESObjectCELL* a_cell, float a_lifetime, const char* a_model, const NiPoint3& a_direction, const NiPoint3& a_position, float a_scale, std::uint32_t a_flags, NiAVObject* a_target)
 		{

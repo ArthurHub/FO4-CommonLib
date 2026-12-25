@@ -136,7 +136,8 @@ namespace RE
 		}
 
 		/**
-		 * Makes the geometry of a_object water of a type at a height; RemoveWater undoes it.
+		 * Makes the geometry of a_object water of a type at a height; RemoveWater undoes it. Its shader property must be a
+		 * BSWaterShaderProperty: the engine writes to it as one without a check.
 		 */
 		[[nodiscard]] bool AddWater(NiAVObject* a_object, TESWaterForm* a_form, float a_height, BSTArray<NiPointer<BSMultiBoundAABB>>* a_bounds, bool a_unk5, bool a_unk6)
 		{

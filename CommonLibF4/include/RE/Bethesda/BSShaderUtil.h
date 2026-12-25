@@ -56,7 +56,7 @@ namespace RE::BSShaderUtil
 	}
 
 	/**
-	 * Sets how bloody the weapon geometry under a_root is, from 0 to 1.
+	 * Sets how bloody the weapon under a_root is, from 0 to 1: the alpha test's threshold of its blended decals.
 	 */
 	inline void SetWeaponBloodAmount(NiAVObject* a_root, float a_amount)
 	{

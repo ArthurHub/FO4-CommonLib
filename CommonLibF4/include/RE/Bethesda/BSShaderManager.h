@@ -244,7 +244,8 @@ namespace RE
 		}
 
 		/**
-		 * Makes the shaders under a_root that take external emittance read it from *a_color, which has to outlive them.
+		 * Makes the shaders under a_root that take external emittance read it from *a_color, which has to outlive them. A
+		 * color a shader owned is freed.
 		 */
 		static void SetExternalEmittanceRecurse(NiAVObject* a_root, NiColor* a_color)
 		{
