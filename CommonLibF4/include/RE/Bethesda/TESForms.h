@@ -2224,6 +2224,57 @@ namespace RE
 	};
 	static_assert(sizeof(TESRegionPoint) == 0x8);
 
+	/**
+	 * A region's data, one TESRegionData per kind.
+	 */
+	class TESRegionDataList
+	{
+	public:
+		/**
+		 * The region's data of one kind; null when it has none. A null list works too.
+		 */
+		[[nodiscard]] TESRegionData* Find(REGION_DATA_ID a_id) const
+		{
+			using func_t = decltype(&TESRegionDataList::Find);
+			static REL::Relocation<func_t> func{ REL::RelocationID(657534, 2196228) };  // VR: checked
+			return func(this, a_id);
+		}
+
+		// members
+		BSSimpleList<TESRegionData*> data;      // 00
+		bool                         ownsData;  // 10
+	};
+	static_assert(sizeof(TESRegionDataList) == 0x18);
+
+	/**
+	 * One outline of a region, a closed polygon in world units.
+	 */
+	class TESRegionPointList
+	{
+	public:
+		/**
+		 * Whether a world position is inside the outline; false with fewer than three points.
+		 */
+		[[nodiscard]] bool IsInsideRegion(const TESRegionPoint* a_point) const
+		{
+			using func_t = decltype(&TESRegionPointList::IsInsideRegion);
+			static REL::Relocation<func_t> func{ REL::RelocationID(708775, 2196424) };  // VR: checked
+			return func(this, a_point);
+		}
+
+		// members
+		BSSimpleList<TESRegionPoint*> points;               // 00
+		void*                         lastScale;            // 10 - the last point GetScaleBasedOnLocation answered
+		bool                          ownsPoints;           // 18
+		float                         minX;                 // 1C
+		float                         minY;                 // 20
+		float                         maxX;                 // 24
+		float                         maxY;                 // 28
+		std::uint32_t                 distanceInsideAtMax;  // 2C
+		std::uint32_t                 pointCount;           // 30
+	};
+	static_assert(sizeof(TESRegionPointList) == 0x38);
+
 	class __declspec(novtable) TESRegion :
 		public TESForm  // 00
 	{
@@ -3038,6 +3089,75 @@ namespace RE
 			return func(this);
 		}
 
+		void SetImageSpace(TESImageSpace* a_imageSpace)
+		{
+			using func_t = decltype(&TESObjectCELL::SetImageSpace);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1482561, 2200274) };  // VR: checked
+			return func(this, a_imageSpace);
+		}
+
+		/**
+		 * Whether the cell's precomputed visibility is loaded.
+		 */
+		[[nodiscard]] bool HasPrecomputedVisibilityData() const
+		{
+			using func_t = decltype(&TESObjectCELL::HasPrecomputedVisibilityData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(475448, 2200436) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Queues the load of the cell's combined object meshes (precombines); nothing with precombines off.
+		 */
+		void QueueCombinedObjectArt()
+		{
+			using func_t = decltype(&TESObjectCELL::QueueCombinedObjectArt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1411559, 2200253) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Attaches the loaded combined object meshes to the cell's 3D.
+		 */
+		void AttachCombinedObjectArt()
+		{
+			using func_t = decltype(&TESObjectCELL::AttachCombinedObjectArt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1491658, 2200254) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Takes the cell's combined object meshes off its 3D and drops them.
+		 */
+		void DetachCombinedObjectArt()
+		{
+			using func_t = decltype(&TESObjectCELL::DetachCombinedObjectArt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1408530, 2200255) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Drops the cell's precalculated data: its references leave the combined meshes and get their own 3D back,
+		 * and its previs data is forgotten.
+		 */
+		void ClearPreCalcedData()
+		{
+			using func_t = decltype(&TESObjectCELL::ClearPreCalcedData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1444398, 2200368) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Loads the cell's temporary references from every plugin that has any now, on this thread; the IO manager is
+		 * paused meanwhile.
+		 */
+		[[nodiscard]] bool LoadAllTempData()
+		{
+			using func_t = decltype(&TESObjectCELL::LoadAllTempData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(657440, 2200376) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSSpinLock                             grassCreateLock;  // 30
 		BSSpinLock                             grassTaskLock;    // 38
@@ -3585,6 +3705,16 @@ namespace RE
 		[[nodiscard]] bool IsRandomEnd() const noexcept { return data.flags.all(TOPIC_INFO_DATA::TOPIC_INFO_FLAGS::kRandomEnd); }
 		[[nodiscard]] bool IsSayOnce() const noexcept { return data.flags.all(TOPIC_INFO_DATA::TOPIC_INFO_FLAGS::kSayOnce); }
 		[[nodiscard]] bool IsStartSceneOnEnd() const noexcept { return data.flags.all(TOPIC_INFO_DATA::TOPIC_INFO_FLAGS::kStartSceneOnEnd); }
+
+		/**
+		 * The line the player picks to have this said, the info group's when it has none of its own.
+		 */
+		[[nodiscard]] const char* GetPrompt()
+		{
+			using func_t = decltype(&TESTopicInfo::GetPrompt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1435199, 2208446) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		TESTopic*           parentTopic;       // 20
@@ -4304,6 +4434,16 @@ namespace RE
 			FaceTargetSource
 		};
 
+		/**
+		 * The part of a limb, null when the data has none.
+		 */
+		[[nodiscard]] BGSBodyPart* GetBodyPart(BGSBodyPartDefs::LIMB_ENUM a_limb)
+		{
+			using func_t = decltype(&BGSBodyPartData::GetBodyPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(643681, 2206215) };  // VR: checked
+			return func(this, a_limb);
+		}
+
 		// members
 		BGSBodyPart*                     partArray[26];           // 058
 		BGSBodyPartDefs::HitReactionData defaultHitReactionData;  // 128
@@ -4581,6 +4721,16 @@ namespace RE
 			AddChange(CHANGE_TYPE::kEncounterZoneGameData);
 		}
 
+		/**
+		 * The level the zone has for the player's level now, within the zone's minimum and maximum.
+		 */
+		[[nodiscard]] std::uint16_t GetCalcedZoneLevel()
+		{
+			using func_t = decltype(&BGSEncounterZone::GetCalcedZoneLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(917456, 2199472) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		ENCOUNTER_ZONE_DATA      data;      // 20
 		ENCOUNTER_ZONE_GAME_DATA gameData;  // 38
@@ -4677,6 +4827,30 @@ namespace RE
 			using func_t = decltype(&BGSLocation::GetEncounterZone);
 			static REL::Relocation<func_t> func{ REL::RelocationID(26501, 2199626) };  // VR: tested
 			return func(this, a_checkParents);
+		}
+
+		[[nodiscard]] static bool AreLocationsLinked(BGSLocation& a_first, BGSLocation& a_second, BGSKeyword& a_keyword)
+		{
+			using func_t = decltype(&BGSLocation::AreLocationsLinked);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1248762, 2199663) };  // VR: checked
+			return func(a_first, a_second, a_keyword);
+		}
+
+		/**
+		 * Links two locations by a keyword, as a workshop's supply line does.
+		 */
+		static void AddLocationLink(BGSLocation& a_first, BGSLocation& a_second, BGSKeyword& a_keyword)
+		{
+			using func_t = decltype(&BGSLocation::AddLocationLink);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1303439, 2199661) };  // VR: checked
+			return func(a_first, a_second, a_keyword);
+		}
+
+		static void RemoveLocationLink(BGSLocation& a_first, BGSLocation& a_second, BGSKeyword& a_keyword)
+		{
+			using func_t = decltype(&BGSLocation::RemoveLocationLink);
+			static REL::Relocation<func_t> func{ REL::VariantID(1448873, 2199662, 0x367A20) };  // VR: checked
+			return func(a_first, a_second, a_keyword);
 		}
 
 		// members

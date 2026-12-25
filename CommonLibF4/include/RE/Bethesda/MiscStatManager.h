@@ -26,6 +26,40 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(811495, 2194720) };  // VR: tested
 			return func(a_name, a_delta, a_arg);
 		}
+
+		/**
+		 * A stat's page: the Pip-Boy's statistics, a settlement's (kWorkshop), or none (kHidden: counters and flags).
+		 */
+		enum class MISC_STAT_TYPE : std::uint32_t
+		{
+			kGeneral = 0,
+			kQuest = 1,
+			kCombat = 2,
+			kCrafting = 3,
+			kCrime = 4,
+			kWorkshop = 5,
+			kHidden = 7
+		};
+
+		/**
+		 * Adds a stat, shown as a_text; one of that name stays as it is. ModVal and QueryStat work on names added.
+		 */
+		static void AddStat(MISC_STAT_TYPE a_type, const BSFixedString& a_name, const char* a_text, std::int32_t a_value, bool a_arg5)
+		{
+			using func_t = decltype(&MiscStatManager::AddStat);
+			static REL::Relocation<func_t> func{ REL::RelocationID(784054, 2194724) };  // VR: checked
+			return func(a_type, a_name, a_text, a_value, a_arg5);
+		}
+
+		/**
+		 * AddStat, but a stat of that name gets a_value.
+		 */
+		static void SetStat(MISC_STAT_TYPE a_type, const BSFixedString& a_name, const char* a_text, std::int32_t a_value, bool a_arg5)
+		{
+			using func_t = decltype(&MiscStatManager::SetStat);
+			static REL::Relocation<func_t> func{ REL::RelocationID(517839, 2194725) };  // VR: checked
+			return func(a_type, a_name, a_text, a_value, a_arg5);
+		}
 	};
 
 	/**

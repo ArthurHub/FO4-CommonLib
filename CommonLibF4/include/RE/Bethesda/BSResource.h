@@ -33,6 +33,17 @@ namespace RE::BSResource
 	}
 
 	/**
+	 * a_name from a_prefix's folder ("MESHES\") on: the place in a_name itself where it has that folder, else a_prefix
+	 * and a_name, written to a_buffer (a_size bytes).
+	 */
+	inline const char* PrepareName(char* a_buffer, std::uint32_t a_size, const char* a_name, const char* a_prefix)
+	{
+		using func_t = decltype(&PrepareName);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1053009, 2269474) };  // VR: checked
+		return func(a_buffer, a_size, a_name, a_prefix);
+	}
+
+	/**
 	 * The separator BSResource's paths use: a backslash.
 	 */
 	[[nodiscard]] inline char QPathSeparator()

@@ -6,6 +6,10 @@
 
 namespace RE
 {
+	class QueuedFile;
+	class TESWorldSpace;
+	enum class IO_TASK_PRIORITY;
+
 	namespace BGSCombinedCellGeometryDB
 	{
 		/**
@@ -23,5 +27,16 @@ namespace RE
 			std::uint8_t unk09[0x2F];  // 09
 		};
 		static_assert(sizeof(CDX) == 0x38);
+
+		/**
+		 * Queues the load of a cell's combined meshes and gives its task in a_task: by the cell's form ID in an interior, by
+		 * a_world and the cell's coordinates in an exterior.
+		 */
+		inline void RequestPreload(std::uint32_t a_cellID, std::int32_t a_cellX, std::int32_t a_cellY, TESWorldSpace* a_world, NiPointer<QueuedFile>& a_task, IO_TASK_PRIORITY a_priority)
+		{
+			using func_t = decltype(&RequestPreload);
+			static REL::Relocation<func_t> func{ REL::RelocationID(870294, 2199269) };  // VR: checked
+			return func(a_cellID, a_cellX, a_cellY, a_world, a_task, a_priority);
+		}
 	}
 }

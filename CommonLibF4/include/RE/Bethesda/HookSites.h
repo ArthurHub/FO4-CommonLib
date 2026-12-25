@@ -1087,12 +1087,12 @@ namespace RE::HookSites
 	// Main loop and timing.
 
 	// The loading screen loop's exit test and jump back (cmp dword ptr [rsi+68h], 2; je, 10 bytes). Faster Loadscreens
-	// NOPs them. 1.10.163 has `cmp dword ptr [rdi + 0x68], 2; je`. Not found on 1.10.984 and 1.11.x yet (address 0
-	// there).
+	// NOPs them. 1.10.163 has `cmp dword ptr [rdi + 0x68], 2; je`. 1.10.984 and 1.11.x have the
+	// loop inline in ServingThread::ThreadProc, on r14.
 	inline constexpr PatchSite LoadingScreenLoopExit{
-		REL::VariantID(132841, 0, 0xD072C0),  // JobListManager::ServingThread::DisplayLoadingScreen, VR: tested
-		REL::VariantOffset(0x19D, 0, 0x2B3),
-		REL::VariantBytes("83 7F 68 02 0F 84 A9 FE FF FF", "", "83 7E 68 02 0F 84 F3 FD FF FF")
+		REL::VariantID(132841, 2227631, 0xD072C0),  // JobListManager::ServingThread::DisplayLoadingScreen, VR: tested
+		REL::VariantOffset(0x19D, 0x223, 0x2B3),
+		REL::VariantBytes("83 7F 68 02 0F 84 A9 FE FF FF", "41 83 7E 68 02 0F 84 A7 FE FF FF", "83 7E 68 02 0F 84 F3 FD FF FF")
 	};
 	// BSReadWriteLock::LockForRead's first instruction after the fast path (mov ecx, 1). Buffout 4's WorkBench Swap fix
 	// jumps to code that also masks the lock word; FRIK writes the same patch when the bytes are still the game's.
@@ -1825,16 +1825,15 @@ namespace RE::HookSites
 
 	// Buffout 4's sites with no place on 1.10.984 and 1.11.x.
 
-	// Main::PerformGameReset's call of GameVM::EndSaveLoad. Buffout 4's BakaMaxPapyrusOps hooks it. Not found on
-	// 1.10.984 and 1.11.x yet (address 0 there).
+	// Main::PerformGameReset's call of GameVM::EndSaveLoad. Buffout 4's BakaMaxPapyrusOps hooks it.
 	inline constexpr CallSite GameResetEndSaveLoad{
-		REL::VariantID(124452, 0, 0xD86670),  // Main::PerformGameReset, VR: tested
-		REL::VariantOffset(0x32F, 0x0, 0x347),
-		REL::VariantID(17473, 0, 0x13F8610)  // GameVM::EndSaveLoad, VR: tested
+		REL::VariantID(124452, 2228945, 0xD86670),  // Main::PerformGameReset, VR: tested
+		REL::VariantOffset(0x32F, 0x30B, 0x347, 0x310),
+		REL::VariantID(17473, 2251329, 0x13F8610)  // GameVM::EndSaveLoad, VR: tested
 	};
 
-	// GameVM::ReloadScripts's call of GameVM::EndSaveLoad. Buffout 4's BakaMaxPapyrusOps hooks it. Not found on
-	// 1.10.984 and 1.11.x yet (address 0 there).
+	// GameVM::ReloadScripts's call of GameVM::EndSaveLoad. Buffout 4's BakaMaxPapyrusOps hooks it. 1.10.984 and
+	// 1.11.x have the function inline (address 0 there): ReloadScriptsFreezeLock is their place.
 	inline constexpr CallSite ReloadScriptsEndSaveLoad{
 		REL::VariantID(371005, 0, 0x13F9450),  // GameVM::ReloadScripts, VR: tested
 		REL::VariantOffset(0x478, 0x0, 0x478),
@@ -1842,20 +1841,20 @@ namespace RE::HookSites
 	};
 
 	// BSScript::Internal::CodeTasklet::Process's patch place. The op counter's step and its test against 100 ops a
-	// slice (inc r14d; cmp r14d, 64h). Buffout 4's BakaMaxPapyrusOps replaces it with its own budget. Not found on
-	// 1.10.984 and 1.11.x yet (address 0 there).
+	// slice (inc r14d; cmp r14d, 64h). Buffout 4's BakaMaxPapyrusOps replaces it with its own budget. 1.10.984 and 1.11.x
+	// count in r12d and set r8d to 1570h between the two, which the loop's next pass reads.
 	inline constexpr PatchSite CodeTaskletOpsLimit{
-		REL::VariantID(614585, 0, 0x273D0D0),  // BSScript::Internal::CodeTasklet::Process, VR: tested
-		REL::VariantOffset(0x4F0, 0x0, 0x4F0),
-		REL::VariantBytes("41 FF C6 41 83 FE 64", "", "41 FF C6 41 83 FE 64")
+		REL::VariantID(614585, 2315660, 0x273D0D0),  // BSScript::Internal::CodeTasklet::Process, VR: tested
+		REL::VariantOffset(0x4F0, 0xA64, 0x4F0),
+		REL::VariantBytes("41 FF C6 41 83 FE 64", "41 FF C4 41 B8 70 15 00 00 41 83 FC 64", "41 FF C6 41 83 FE 64")
 	};
 
 	// FirstPersonState::CalculatePitchOffsetChaseValue's call of BSInputDeviceManager::QUsingGamepad. Buffout 4's
-	// InputSwitchPatch redirects it. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	// InputSwitchPatch redirects it.
 	inline constexpr CallSite PitchOffsetChaseUsingGamepad{
-		REL::VariantID(1262531, 0, 0x12C68D0),  // FirstPersonState::CalculatePitchOffsetChaseValue, VR: checked
-		REL::VariantOffset(0x1F, 0x0, 0x1F),
-		REL::VariantID(875683, 0, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: checked
+		REL::VariantID(1262531, 2248276, 0x12C68D0),  // FirstPersonState::CalculatePitchOffsetChaseValue, VR: checked
+		REL::VariantOffset(0x1F, 0x1F, 0x1F),
+		REL::VariantID(875683, 2268386, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: checked
 	};
 
 	// BSSmallBlockAllocatorUtil::UserPoolBase::UserPoolBase's call of BSSmallBlockAllocator::RegisterUserPool. Buffout
@@ -1867,20 +1866,20 @@ namespace RE::HookSites
 	};
 
 	// BSD3DResourceCreator::ThreadProc's patch place. Its CreateTexture2D call (lea r9, [rbp+8]; call [rax+28h]).
-	// Buffout 4's CreateTexture2DWarning hooks it; VR has no such call there. Not found on 1.10.984 and 1.11.x yet
-	// (address 0 there). VR has none (address 0 there).
+	// Buffout 4's CreateTexture2DWarning hooks it; VR has no such call there (address 0). 1.10.984 and 1.11.x load
+	// r9 earlier: the place is their mov rax, [rcx]; call [rax+28h].
 	inline constexpr PatchSite D3DResourceThreadCreateTexture{
-		REL::VariantID(678241, 0, 0),  // BSD3DResourceCreator::ThreadProc, VR: broken (VR has none)
-		REL::VariantOffset(0x147, 0x0, 0x0),
-		REL::VariantBytes("4C 8D 4D 08 FF 50 28", "", "")
+		REL::VariantID(678241, 2277437, 0),  // BSD3DResourceCreator::ThreadProc, VR: broken (VR has none)
+		REL::VariantOffset(0x147, 0x218, 0x0),
+		REL::VariantBytes("4C 8D 4D 08 FF 50 28", "48 8B 01 FF 50 28", "")
 	};
 
 	// BSD3DResourceCreator::CreateTextureRequested's patch place. Its CreateTexture2D call (lea r9, [rdi+8]; call
-	// [rax+28h]). Buffout 4's CreateTexture2DWarning hooks it. Not found on 1.10.984 and 1.11.x yet (address 0 there).
+	// [rax+28h]). Buffout 4's CreateTexture2DWarning hooks it. 1.10.984 and 1.11.x: as D3DResourceThreadCreateTexture.
 	inline constexpr PatchSite CreateTextureRequestedCall{
-		REL::VariantID(1165600, 0, 0x1DD45A0),  // BSD3DResourceCreator::CreateTextureRequested, VR: tested
-		REL::VariantOffset(0x4C, 0x0, 0x5F),
-		REL::VariantBytes("4C 8D 4F 08 FF 50 28", "", "4C 8D 4F 08 FF 50 28")
+		REL::VariantID(1165600, 2277444, 0x1DD45A0),  // BSD3DResourceCreator::CreateTextureRequested, VR: tested
+		REL::VariantOffset(0x4C, 0x4D, 0x5F),
+		REL::VariantBytes("4C 8D 4F 08 FF 50 28", "48 8B 01 FF 50 28", "4C 8D 4F 08 FF 50 28")
 	};
 
 	// OG 934716 (a WorkshopMenuNode visitor)'s patch place. Its cmp rbx, rdi; je. Buffout 4's FasterWorkshopPatch
@@ -1889,5 +1888,197 @@ namespace RE::HookSites
 		REL::VariantID(934716, 0, 0x2212B0),  // OG 934716 (a WorkshopMenuNode visitor), VR: tested
 		REL::VariantOffset(0x1EF, 0x0, 0x1EF),
 		REL::VariantBytes("48 3B DF 74 1E", "", "48 3B DF 74 1E")
+	};
+
+	// Scripts, loads and frame time (engine fixes).
+
+	// GameVM::DumpRunningStacksToLog's call of GameVM::Freeze(true): a replacement can leave the VM running while it dumps.
+	// 1.10.163 and VR set the frozen flag inline there (address 0).
+	inline constexpr CallSite DumpRunningStacksFreeze{
+		REL::VariantID(0, 2251333, 0),  // GameVM::DumpRunningStacksToLog, VR: broken (VR has none)
+		REL::VariantOffset(0x0, 0x119, 0x0),
+		REL::VariantID(553153, 2251315, 0x13F7E40)  // GameVM::Freeze, VR: checked
+	};
+
+	// GameVM::HandleOverflows's call of GameVM::Freeze, before it dumps the stacks of an overloaded VM. 1.10.163 and VR set
+	// the frozen flag inline there (address 0).
+	inline constexpr CallSite HandleOverflowsFreeze{
+		REL::VariantID(0, 2251364, 0),  // GameVM::HandleOverflows, VR: broken (VR has none)
+		REL::VariantOffset(0x0, 0x382, 0x0),
+		REL::VariantID(553153, 2251315, 0x13F7E40)  // GameVM::Freeze, VR: checked
+	};
+
+	// GameVM::ReloadScripts's lock of GameVM::freezeLock, right before it clears the frozen flag: where 1.10.984 and 1.11.x
+	// have GameVM::EndSaveLoad inline (ReloadScriptsEndSaveLoad is the call on 1.10.163 and VR, address 0 here).
+	inline constexpr CallSite ReloadScriptsFreezeLock{
+		REL::VariantID(0, 2251339, 0),  // GameVM::ReloadScripts, VR: broken (VR has none)
+		REL::VariantOffset(0x0, 0x797, 0x0),
+		REL::VariantID(0, 2192245, 0)  // BSSpinLock::lock, VR: broken (VR has none)
+	};
+
+	// MissileProjectile::UpdateImpl's call of Projectile::Move, which steps a flying missile. It has only this one.
+	inline constexpr CallSite MissileUpdateMove{
+		REL::VariantID(1470408, 2236880, 0x1047DD0),  // MissileProjectile::UpdateImpl, VR: checked
+		REL::VariantOffset(0x975, 0xCD9, 0x96E),
+		REL::VariantID(627398, 2237050, 0x1056DA0)  // Projectile::Move, VR: checked
+	};
+
+	// WinMain's call of Main::Shutdown once the main loop is left: a mod that ends the process here skips the engine's
+	// teardown.
+	inline constexpr CallSite WinMainShutdown{
+		REL::VariantID(668528, 2718225, 0xD7FF50, 4812562),  // WinMain, VR: checked
+		REL::VariantOffset(0x20, 0x20B, 0x20, 0x20),
+		REL::VariantID(234348, 2228909, 0xD81960)  // Main::Shutdown, VR: checked
+	};
+
+	// Main::StartUp's call of PluginsFile::SupportsBackup, before the plugin list is read and the data loads: an early
+	// hook that runs on the main thread, once.
+	inline constexpr CallSite StartUpSupportsBackup{
+		REL::VariantID(665510, 2228907, 0xD80B20),  // Main::StartUp, VR: checked
+		REL::VariantOffset(0x3BE, 0x4A7, 0x3F2, 0x538),
+		REL::VariantID(735538, 2189115, 0x479B0)  // PluginsFile::SupportsBackup, VR: checked
+	};
+
+	// IOManager::LoadQueuedPriority's wait between two looks at its queues, in milliseconds (lea r13d, [r14+32h], r14 0:
+	// 50). The byte at +3 is the count; a loading screen waits on this loop.
+	inline constexpr PatchSite LoadQueuedPriorityWait{
+		REL::VariantID(1310667, 2275043, 0x1D238A0),  // IOManager::LoadQueuedPriority, VR: checked
+		REL::VariantOffset(0x14F, 0x153, 0x14F),
+		REL::VariantBytes("45 8D 6E 32", "45 8D 6E 32", "45 8D 6E 32")
+	};
+
+	// GameVM::Update's read of the script budget setting (fUpdateBudgetMS:Papyrus, movss xmm6, [rip+...]) for a call
+	// with no budget: where a mod loads its own.
+	inline constexpr PatchSite VMUpdateBudgetRead{
+		REL::VariantID(759508, 2251303, 0x13F6D60),  // GameVM::Update, VR: checked
+		REL::VariantOffset(0x3C, 0x3C, 0x3C),
+		REL::VariantBytes(
+			"F3 0F 10 35 BC 2E 4A 02",
+			"F3 0F 10 35 C4 64 C6 01",
+			"F3 0F 10 35 DC 9F 45 02",
+			"F3 0F 10 35 B4 1B E5 01")
+	};
+
+	// GameVM::DispatchRenderSafeCalls's read of the same setting (movss xmm6, [rip+...]) for a call with no budget.
+	inline constexpr PatchSite RenderSafeCallsBudgetRead{
+		REL::VariantID(1343068, 2251305, 0x13F6FF0),  // GameVM::DispatchRenderSafeCalls, VR: checked
+		REL::VariantOffset(0xB4, 0xB4, 0xB4),
+		REL::VariantBytes(
+			"F3 0F 10 35 B4 2B 4A 02",
+			"F3 0F 10 35 BC 61 C6 01",
+			"F3 0F 10 35 D4 9C 45 02",
+			"F3 0F 10 35 AC 18 E5 01")
+	};
+
+	// GameVM::DispatchPostRenderCalls's read of the same setting (movss xmm6, [rip+...]) for a call with no budget.
+	inline constexpr PatchSite PostRenderCallsBudgetRead{
+		REL::VariantID(890788, 2251306, 0x13F7100),  // GameVM::DispatchPostRenderCalls, VR: checked
+		REL::VariantOffset(0xB4, 0xB4, 0xB4),
+		REL::VariantBytes(
+			"F3 0F 10 35 A4 2A 4A 02",
+			"F3 0F 10 35 AC 60 C6 01",
+			"F3 0F 10 35 C4 9B 45 02",
+			"F3 0F 10 35 9C 17 E5 01")
+	};
+
+	// CreateHandle<TESObjectREFR> with no free reference handle left (mov dword [rdi or rbx], 0): it runs only then, and the
+	// reference gets a null handle.
+	inline constexpr PatchSite HandleTableFull{
+		REL::VariantID(224532, 2188375, 0xA8A0),  // BSPointerHandleManagerInterface<TESObjectREFR>::CreateHandle, VR: checked
+		REL::VariantOffset(0xA5, 0xA5, 0xA5),
+		REL::VariantBytes("C7 07 00 00 00 00", "C7 03 00 00 00 00", "C7 07 00 00 00 00")
+	};
+
+	// CreateHandle<Actor> with no free reference handle left, as HandleTableFull.
+	inline constexpr PatchSite HandleTableFullActor{
+		REL::VariantID(1317100, 2188675, 0x231C0),  // BSPointerHandleManagerInterface<Actor>::CreateHandle, VR: checked
+		REL::VariantOffset(0xA5, 0xC6, 0xA5),
+		REL::VariantBytes("C7 07 00 00 00 00", "C7 03 00 00 00 00", "C7 07 00 00 00 00")
+	};
+
+	// bhkWorld::SetDeltaTime's upper clamp of the physics step (minss xmm, [...]): 1.10.163 and VR compare with a stack
+	// value, 1.10.984 and 1.11.x with the constant 1/30.
+	inline constexpr PatchSite HavokTimeStepClamp{
+		REL::VariantID(12890, 2277709, 0x1DF7120),  // bhkWorld::SetDeltaTime, VR: checked
+		REL::VariantOffset(0x145, 0x122, 0x145),
+		REL::VariantBytes(
+			"F3 0F 5D 54 24 20",
+			"F3 0F 5D 25 36 05 B3 00",
+			"F3 0F 5D 54 24 20",
+			"F3 0F 5D 25 0E 8D C0 00")
+	};
+
+	// bhkWorld::SetDeltaTime's step count, the frame's time over the physics step cut to an integer (cvttss2si rcx, xmm3 or
+	// xmm5).
+	inline constexpr PatchSite HavokSubstepCount{
+		REL::VariantID(12890, 2277709, 0x1DF7120),  // bhkWorld::SetDeltaTime, VR: checked
+		REL::VariantOffset(0x196, 0x169, 0x196),
+		REL::VariantBytes("F3 48 0F 2C CB", "F3 48 0F 2C CD", "F3 48 0F 2C CB")
+	};
+
+	// The first of bhkWorld::InitializeClothJobs's three reads of the physics time step (bhkWorld's clock, movss xmm9,
+	// [rip+...]) for the cloth step: where a mod gives cloth the frame's real time.
+	inline constexpr PatchSite ClothTimeStepRead1{
+		REL::VariantID(1164603, 2277711, 0x1DF7ED0),  // bhkWorld::InitializeClothJobs, VR: checked
+		REL::VariantOffset(0x9E, 0x115, 0x9E),
+		REL::VariantBytes(
+			"F3 44 0F 10 0D C5 33 7D 04",
+			"F3 44 0F 10 0D FE 17 37 02",
+			"F3 44 0F 10 0D FD BD 7A 04",
+			"F3 44 0F 10 0D 2E 2C 51 02")
+	};
+
+	// The second of them.
+	inline constexpr PatchSite ClothTimeStepRead2{
+		REL::VariantID(1164603, 2277711, 0x1DF7ED0),  // bhkWorld::InitializeClothJobs, VR: checked
+		REL::VariantOffset(0x147, 0x1B7, 0x147),
+		REL::VariantBytes(
+			"F3 44 0F 10 0D 1C 33 7D 04",
+			"F3 44 0F 10 0D 5C 17 37 02",
+			"F3 44 0F 10 0D 54 BD 7A 04",
+			"F3 44 0F 10 0D 8C 2B 51 02")
+	};
+
+	// The third (movss xmm0, [rip+...]).
+	inline constexpr PatchSite ClothTimeStepRead3{
+		REL::VariantID(1164603, 2277711, 0x1DF7ED0),  // bhkWorld::InitializeClothJobs, VR: checked
+		REL::VariantOffset(0x32B, 0x3BD, 0x32B),
+		REL::VariantBytes(
+			"F3 0F 10 05 39 31 7D 04",
+			"F3 0F 10 05 57 15 37 02",
+			"F3 0F 10 05 71 BB 7A 04",
+			"F3 0F 10 05 87 29 51 02")
+	};
+
+	// The lockpicking menu's scale of a mouse move by the frame's real time (mulss xmm1, [realTimeDelta]), so the pick
+	// turns less per move at a higher frame rate.
+	inline constexpr PatchSite LockpickRotateTimeScale{
+		REL::VariantID(676000, 2249260, 0x131BB20),  // LockpickingMenu's mouse move handler, VR: checked
+		REL::VariantOffset(0x42, 0x42, 0x42),
+		REL::VariantBytes(
+			"F3 0F 59 0D 9A EC 8B 04",
+			"F3 0F 59 0D 5A 9D 10 02",
+			"F3 0F 59 0D EA 04 8A 04",
+			"F3 0F 59 0D 6A 3F 33 02")
+	};
+
+	// Workshop placement's turn of the held object, degrees to radians (mulss xmm1 or xmm0, [pi/180]): the step isn't
+	// scaled by the frame's time.
+	inline constexpr PatchSite WorkshopRotateStep{
+		REL::VariantID(1144472, 2195211, 0x227CD0),  // Workshop's object rotation, VR: checked
+		REL::VariantOffset(0xA2, 0x94, 0xA2),
+		REL::VariantBytes(
+			"F3 0F 59 0D D2 37 4C 03",
+			"F3 0F 59 05 F4 65 F2 01",
+			"F3 0F 59 0D 6A B1 4D 03",
+			"F3 0F 59 05 EC 45 0C 02")
+	};
+
+	// FirstPersonState's furniture view: the pitch input scaled by PlayerControlsData's speed (mulss xmm0, [rax+4Ch]; VR
+	// [rax+58h]), added to the state's pitch without the frame's time.
+	inline constexpr PatchSite ChaseRotationPitchStep{
+		REL::VariantID(533372, 2248271, 0x12C63C0),  // FirstPersonState's furniture view update, VR: checked
+		REL::VariantOffset(0xC0, 0xC0, 0xC0),
+		REL::VariantBytes("F3 0F 59 40 4C", "F3 0F 59 40 4C", "F3 0F 59 40 58")
 	};
 }

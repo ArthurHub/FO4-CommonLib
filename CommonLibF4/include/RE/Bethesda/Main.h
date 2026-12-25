@@ -61,6 +61,45 @@ namespace RE
 	};
 	static_assert(sizeof(TextureUpdateDone) == 0x8);
 
+	namespace MainStatus
+	{
+		/**
+		 * Sent on the main thread (kDataLoaded: on the data loading thread as well) as the game passes a stage.
+		 */
+		struct StageEvent
+		{
+		public:
+			enum class Stage : std::uint32_t
+			{
+				kSystemsReady = 0,  // in Main::StartUp, before the plugins load
+				kFormsLoaded = 1,   // the plugins' records are read, before their InitItem
+				kDataLoaded = 2,    // the data is ready; also at the end of each game reset (a load, or back to the main menu)
+				kShutdown = 3
+			};
+
+			// members
+			Stage stage;  // 0
+		};
+		static_assert(sizeof(StageEvent) == 0x4);
+
+		/**
+		 * Adds a sink to the stage events.
+		 */
+		inline void RegisterForStageEvents(BSTEventSink<StageEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForStageEvents);
+			static REL::Relocation<func_t> func{ REL::RelocationID(624645, 2228981) };  // VR: checked
+			return func(a_sink);
+		}
+
+		inline void UnregisterForStageEvents(BSTEventSink<StageEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterForStageEvents);
+			static REL::Relocation<func_t> func{ REL::RelocationID(358289, 2228982) };  // VR: checked
+			return func(a_sink);
+		}
+	}
+
 	class Main :
 		public BSTEventSink<PositionPlayerEvent>
 	{
@@ -162,6 +201,47 @@ namespace RE
 		{
 			static REL::Relocation<bool*> singleton{ REL::RelocationID(1004331, 2698032) };
 			return *singleton;
+		}
+
+		/**
+		 * The once per session set-up before the first new game or load: every way into a game calls it, and it does nothing
+		 * after the first. A hook target: the data is loaded and no world is yet.
+		 */
+		static void DoBeforeNewOrLoad()
+		{
+			using func_t = decltype(&Main::DoBeforeNewOrLoad);
+			static REL::Relocation<func_t> func{ REL::RelocationID(17, 2228951) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Handles the window's waiting messages. Main thread: long loops there call it so that the window answers.
+		 */
+		static void ProcessWindowsMessages()
+		{
+			using func_t = decltype(&Main::ProcessWindowsMessages);
+			static REL::Relocation<func_t> func{ REL::RelocationID(287661, 2228916) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Whether the data loading thread is done, so that a save can load; it closes the thread the first time.
+		 */
+		[[nodiscard]] static bool GetCanLoad()
+		{
+			using func_t = decltype(&Main::GetCanLoad);
+			static REL::Relocation<func_t> func{ REL::VariantID(1130242, 2228953, 0xD871D0) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The engine's teardown, which WinMain runs once the main loop is left. A hook target.
+		 */
+		static void Shutdown()
+		{
+			using func_t = decltype(&Main::Shutdown);
+			static REL::Relocation<func_t> func{ REL::RelocationID(234348, 2228909) };  // VR: checked
+			return func();
 		}
 
 		// members

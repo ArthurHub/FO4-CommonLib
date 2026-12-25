@@ -289,6 +289,16 @@ namespace RE
 					return func(this, a_budget);
 				}
 
+				/**
+				 * Whether every running stack is frozen: true once a freeze took effect.
+				 */
+				[[nodiscard]] bool AllStacksFrozen()
+				{
+					using func_t = decltype(&VirtualMachine::AllStacksFrozen);
+					static REL::Relocation<func_t> func{ REL::RelocationID(87721, 2315259) };  // VR: checked
+					return func(this);
+				}
+
 				// members
 				ErrorLogger*                                               errorLogger;                 // 0080
 				IMemoryPagePolicy*                                         memoryPagePolicy;            // 0088

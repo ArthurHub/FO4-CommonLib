@@ -29,6 +29,23 @@ namespace RE
 		virtual void Unk_08();                                              // 08
 		virtual bool TryCompleteTask();                                     // 09
 
+		// NiPointer and BSTSmartPointerGamebryoRefCount hold a task by these
+		std::uint32_t DecRefCount()
+		{
+			stl::atomic_ref myRefCount{ refCount };
+			const auto      newRefCount = --myRefCount;
+			if (newRefCount == 0) {
+				delete this;
+			}
+			return newRefCount;
+		}
+
+		std::uint32_t IncRefCount()
+		{
+			stl::atomic_ref myRefCount{ refCount };
+			return ++myRefCount;
+		}
+
 		// members
 		std::uint64_t unk08;     // 08 - the constructor's priority in the top byte
 		std::uint64_t unk10;     // 10
@@ -64,6 +81,16 @@ namespace RE
 		virtual void DoOnQueueMe();           // 0A - PDB: BSQueuedResourceCollectionBase::DoOnQueueMe(void)
 		virtual void DoOnChildrenFinished();  // 0B - PDB: BGSCombinedCellGeometryDB::ModelDB::QueuedHandles::DoOnChildrenFinished(void)
 		virtual void Unk_0C();                // 0C
+
+		/**
+		 * Puts the task on the IO manager's queue, after its children.
+		 */
+		void QueueMe()
+		{
+			using func_t = decltype(&QueuedFile::QueueMe);
+			static REL::Relocation<func_t> func{ REL::RelocationID(312704, 2275108) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		std::uint32_t unk40;  // 40 - a value of the constructing thread's (its thread-local block at 0x9C0)
@@ -105,6 +132,38 @@ namespace RE
 			using func_t = decltype(&IOManager::Resume);
 			static REL::Relocation<func_t> func{ REL::RelocationID(962150, 2275047) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Waits until the queued tasks up to a_priority are loaded, running their PostProcess on this thread: how the engine
+		 * finishes a cell's load. Main thread only.
+		 */
+		void LoadQueuedPriority(IO_TASK_PRIORITY a_priority)
+		{
+			using func_t = decltype(&IOManager::LoadQueuedPriority);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1310667, 2275043) };  // VR: checked
+			return func(this, a_priority);
+		}
+
+		/**
+		 * Runs PostProcess of the loaded tasks for the frame's share of time. The main loop calls it on the main thread; it
+		 * returns what the game's own callback answers, true without one.
+		 */
+		[[nodiscard]] bool UpdateQueue()
+		{
+			using func_t = decltype(&IOManager::UpdateQueue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1338062, 2275041) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Queues a_task for its PostProcess on the main thread; the queue holds a reference on it.
+		 */
+		void AddPostProcessTask(IOTask* a_task)
+		{
+			using func_t = decltype(&IOManager::AddPostProcessTask);
+			static REL::Relocation<func_t> func{ REL::RelocationID(260486, 2275042) };  // VR: checked
+			return func(this, a_task);
 		}
 
 		// members

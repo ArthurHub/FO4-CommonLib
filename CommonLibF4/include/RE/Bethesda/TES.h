@@ -15,6 +15,10 @@
 
 namespace RE
 {
+	enum class IO_TASK_PRIORITY;
+
+	class BGSLocation;
+
 	namespace BSResource
 	{
 		namespace Archive2
@@ -36,6 +40,7 @@ namespace RE
 	class QueuedFile;
 	class Sky;
 	class TESActorBase;
+	class TESLandTexture;
 	class TESRegion;
 	class bhkWorld;
 
@@ -217,7 +222,7 @@ namespace RE
 		void CancelMasterFileLoads()
 		{
 			using func_t = decltype(&TES::CancelMasterFileLoads);
-			static REL::Relocation<func_t> func{ REL::RelocationID(303135, 2192061) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(303135, 2192061) };  // VR: tested
 			return func(this);
 		}
 
@@ -228,7 +233,7 @@ namespace RE
 		void ResumeMasterFileLoads()
 		{
 			using func_t = decltype(&TES::ResumeMasterFileLoads);
-			static REL::Relocation<func_t> func{ REL::RelocationID(37029, 2192062) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(37029, 2192062) };  // VR: tested
 			return func(this);
 		}
 
@@ -323,6 +328,110 @@ namespace RE
 			using func_t = decltype(&TES::UpdateCellAnimations);
 			static REL::Relocation<func_t> func{ REL::VariantID(480366, 2192029, 0xF6860) };  // VR: tested
 			return func(this, a_jobs);
+		}
+
+		/**
+		 * Closes the open menus and shows the loading screen for a_location, which may be null. HideLoadingMenu ends it.
+		 */
+		void ShowLoadingMenu(BGSLocation* a_location, bool a_unk2, bool a_unk3)
+		{
+			using func_t = decltype(&TES::ShowLoadingMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(370540, 2192090) };  // VR: checked
+			return func(this, a_location, a_unk2, a_unk3);
+		}
+
+		/**
+		 * Ends the loading screen ShowLoadingMenu shows.
+		 */
+		void HideLoadingMenu(BGSLocation* a_location, bool a_unk2, float a_unk3, bool a_unk4)
+		{
+			using func_t = decltype(&TES::HideLoadingMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(874976, 2192091) };  // VR: checked
+			return func(this, a_location, a_unk2, a_unk3, a_unk4);
+		}
+
+		/**
+		 * The land texture at a position in the loaded cells; null without land.
+		 */
+		[[nodiscard]] TESLandTexture* GetLandTexture(const NiPoint3& a_position)
+		{
+			using func_t = decltype(&TES::GetLandTexture);
+			static REL::Relocation<func_t> func{ REL::RelocationID(549652, 2192076) };  // VR: checked
+			return func(this, a_position);
+		}
+
+		/**
+		 * The material ID of the ground at a position; 0 for none.
+		 */
+		[[nodiscard]] std::uint32_t GetMaterialType(const NiPoint3& a_position)
+		{
+			using func_t = decltype(&TES::GetMaterialType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(480596, 2192081) };  // VR: checked
+			return func(this, a_position);
+		}
+
+		/**
+		 * The cell the loaded area is around: the interior, else the grid's middle cell; null while none is loaded.
+		 */
+		[[nodiscard]] TESObjectCELL* GetCurrentCell() const
+		{
+			using func_t = decltype(&TES::GetCurrentCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1260112, 2192017) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The exterior cell at cell coordinates (world units / 4096, rounded down) in the loaded world: from the grid,
+		 * else TESDataHandler::GetCellFromCellCoord, which doesn't create one. Null in an interior or without a cell there.
+		 */
+		[[nodiscard]] TESObjectCELL* GetGridCellCell(std::int32_t a_cellX, std::int32_t a_cellY) const
+		{
+			using func_t = decltype(&TES::GetGridCellCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1383837, 2192050) };  // VR: checked
+			return func(this, a_cellX, a_cellY);
+		}
+
+		/**
+		 * The land's height under a_position in the loaded exterior: false, and a_height -2048, where the cell or its
+		 * land isn't loaded.
+		 */
+		[[nodiscard]] bool GetLandHeight(const NiPoint3& a_position, float& a_height) const
+		{
+			using func_t = decltype(&TES::GetLandHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(58595, 2192072) };  // VR: checked
+			return func(this, a_position, a_height);
+		}
+
+		/**
+		 * The priority the engine queues a_cell's models at (ModelLoader::QueueReference): 1 for an interior, by distance
+		 * from the grid's middle or a_position's cell for an exterior, 5 for a null cell or one of the other kind than loaded.
+		 */
+		[[nodiscard]] IO_TASK_PRIORITY GetCellPriority(const TESObjectCELL* a_cell, const NiPoint3* a_position) const
+		{
+			using func_t = decltype(&TES::GetCellPriority);
+			static REL::Relocation<func_t> func{ REL::RelocationID(665767, 2192052) };  // VR: checked
+			return func(this, a_cell, a_position);
+		}
+
+		/**
+		 * Leaves the loaded area and loads the interior a_cell around a_position. PlayerCharacter's cell changes call it:
+		 * it doesn't move the player.
+		 */
+		void LoadInterior(TESObjectCELL* a_cell, const NiPoint3* a_position)
+		{
+			using func_t = decltype(&TES::LoadInterior);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1096651, 2192047) };  // VR: checked
+			return func(this, a_cell, a_position);
+		}
+
+		/**
+		 * Leaves the loaded interior for worldSpace's cells around a_position, as LoadInterior: it doesn't move the player.
+		 */
+		void LeaveInterior(const NiPoint3* a_position)
+		{
+			using func_t = decltype(&TES::LeaveInterior);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1386854, 2192048) };  // VR: checked
+			return func(this, a_position);
 		}
 
 		// members

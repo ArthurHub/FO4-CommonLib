@@ -340,6 +340,16 @@ namespace RE
 	class ScriptCompiler
 	{
 	public:
+		/**
+		 * The definition of a function by its opcode: 0x100 and up in the console commands, 0x1000 and up in the script
+		 * functions (SCRIPT_FUNCTION::output); null for another. A condition's function ID + 0x1000 is its opcode.
+		 */
+		[[nodiscard]] static SCRIPT_FUNCTION* GetFunctionDef(SCRIPT_OUTPUT a_output)
+		{
+			using func_t = decltype(&ScriptCompiler::GetFunctionDef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1159982, 2204350) };  // VR: checked
+			return func(a_output);
+		}
 	};
 	static_assert(std::is_empty_v<ScriptCompiler>);
 
@@ -424,6 +434,37 @@ namespace RE
 			text = calloc<char>(a_text.length() + 1);
 			std::memset(text, '\0', a_text.length() + 1);
 			std::memcpy(text, a_text.data(), a_text.length());
+		}
+
+		/**
+		 * Queues a_ref to be disabled with the frame's delayed script actions, as the console's disable does; a_fade fades it
+		 * out first. Thread safe; it takes back a queued enable.
+		 */
+		static void AddPendingDisabledReference(TESObjectREFR* a_ref, bool a_fade)
+		{
+			using func_t = decltype(&Script::AddPendingDisabledReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(994198, 2204302) };  // VR: checked
+			return func(a_ref, a_fade);
+		}
+
+		/**
+		 * Queues a_ref to be enabled as AddPendingDisabledReference disables; it takes back a queued disable.
+		 */
+		static void AddPendingEnabledReference(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&Script::AddPendingEnabledReference);
+			static REL::Relocation<func_t> func{ REL::VariantID(1405483, 2204303, 0x4CD710) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * Forgets the function result condition checks keep to use again: the engine calls it after checks on another subject.
+		 */
+		static void ClearCachedValues()
+		{
+			using func_t = decltype(&Script::ClearCachedValues);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1524552, 2204189) };  // VR: checked
+			return func();
 		}
 
 		// members

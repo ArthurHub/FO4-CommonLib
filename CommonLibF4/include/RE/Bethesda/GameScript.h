@@ -20,6 +20,7 @@
 
 namespace RE
 {
+	class BSStorage;
 	namespace BSScript
 	{
 		class IStore;
@@ -690,6 +691,99 @@ namespace RE
 		[[nodiscard]] const T& GetMember(T GameVM::*a_member) const noexcept
 		{
 			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		/**
+		 * Sets the frozen flag, under freezeLock: no script runs while it is on, as during a save.
+		 */
+		void Freeze(bool a_freeze)
+		{
+			using func_t = decltype(&GameVM::Freeze);
+			static REL::Relocation<func_t> func{ REL::RelocationID(553153, 2251315) };  // VR: checked
+			return func(this, a_freeze);
+		}
+
+		/**
+		 * Ends a save, load or reset: drops the save's buffers and remap data, registers for the game's events again and
+		 * lets the scripts run.
+		 */
+		void EndSaveLoad()
+		{
+			using func_t = decltype(&GameVM::EndSaveLoad);
+			static REL::Relocation<func_t> func{ REL::RelocationID(17473, 2251329) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * currentTime under vmTimeLock: the milliseconds the VM has run, which latent waits count in.
+		 */
+		[[nodiscard]] std::uint32_t GetCurrentVMTime()
+		{
+			using func_t = decltype(&GameVM::GetCurrentVMTime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(647969, 2251341) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Runs the native calls that wait for a safe point of the frame, for a_budget milliseconds (0: the setting's
+		 * share). The game calls it once a frame: hook it to run code where those natives do.
+		 */
+		void DispatchRenderSafeCalls(float a_budget)
+		{
+			using func_t = decltype(&GameVM::DispatchRenderSafeCalls);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1343068, 2251305) };  // VR: checked
+			return func(this, a_budget);
+		}
+
+		/**
+		 * Runs the calls QueuePostRenderCall queued, for a_budget milliseconds (0: the setting's share), after the frame's draw.
+		 */
+		void DispatchPostRenderCalls(float a_budget)
+		{
+			using func_t = decltype(&GameVM::DispatchPostRenderCalls);
+			static REL::Relocation<func_t> func{ REL::RelocationID(890788, 2251306) };  // VR: checked
+			return func(this, a_budget);
+		}
+
+		/**
+		 * Runs whole VM frames (Update and both dispatches) until a_milliseconds have passed, blocking: the engine gives the
+		 * scripts 500 behind a fast travel's loading screen.
+		 */
+		void ForceFullUpdate(float a_milliseconds)
+		{
+			using func_t = decltype(&GameVM::ForceFullUpdate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(438003, 2251307) };  // VR: checked
+			return func(this, a_milliseconds);
+		}
+
+		/**
+		 * Each frame's check for an overloaded VM: it logs the warnings and dumps the stacks once one lasts too long.
+		 */
+		void HandleOverflows()
+		{
+			using func_t = decltype(&GameVM::HandleOverflows);
+			static REL::Relocation<func_t> func{ REL::RelocationID(857394, 2251364) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Writes every running stack to the Papyrus log; it freezes the VM first, waiting up to 30 seconds.
+		 */
+		void DumpRunningStacksToLog()
+		{
+			using func_t = decltype(&GameVM::DumpRunningStacksToLog);
+			static REL::Relocation<func_t> func{ REL::RelocationID(308336, 2251333) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Reads the script part of a save. A hook target of the game's load.
+		 */
+		void LoadGame(BSStorage& a_storage)
+		{
+			using func_t = decltype(&GameVM::LoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(428960, 2251331) };  // VR: checked
+			return func(this, a_storage);
 		}
 
 		// members, at 1.10.x's and VR's offsets

@@ -300,6 +300,16 @@ namespace RE
 			return func(this, a_condition, a_only);
 		}
 
+		/**
+		 * Fills the slots of a_biped with the armour addons of a_armor that fit a_race; BipedAnim::LoadBipedParts loads them.
+		 */
+		static void AddToBiped(const BGSObjectInstanceT<TESObjectARMO>& a_armor, TESRace* a_race, BSTSmartPointer<BipedAnim>& a_biped, SEX a_sex, std::uint16_t a_unk5)
+		{
+			using func_t = decltype(&TESObjectARMO::AddToBiped);
+			static REL::Relocation<func_t> func{ REL::RelocationID(724793, 2198529) };  // VR: checked
+			return func(a_armor, a_race, a_biped, a_sex, a_unk5);
+		}
+
 		// members
 		InstanceData         armorData;      // 250
 		BSTArray<ArmorAddon> modelArray;     // 2A8
@@ -1465,6 +1475,16 @@ namespace RE
 		// Buffer must be at least MAX_PATH bytes (260). Defined inline at end of header
 		// (after TESNPC + TESObjectARMO are fully visible).
 		bool GetNodeName(char* a_dstBuff, std::size_t a_buffSize, TESNPC* a_npc, TESObjectARMO* a_armor);
+
+		/**
+		 * The path of the third-person model for a sex.
+		 */
+		[[nodiscard]] const char* GetBipedModel(SEX a_sex)
+		{
+			using func_t = decltype(&TESObjectARMA::GetBipedModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(109687, 2198462) };  // VR: checked
+			return func(this, a_sex);
+		}
 
 		// members
 		OBJ_ARMA                             data;                     // 040

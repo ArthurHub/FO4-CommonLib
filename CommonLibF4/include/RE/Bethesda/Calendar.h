@@ -48,6 +48,26 @@ namespace RE
 		[[nodiscard]] float         GetHoursPassed() const noexcept;
 		[[nodiscard]] std::uint32_t GetMonth() const noexcept;
 
+		/**
+		 * The hour of the day, 0 to 24 with its fraction: the GameHour global.
+		 */
+		[[nodiscard]] float GetHour() const
+		{
+			using func_t = decltype(&Calendar::GetHour);
+			static REL::Relocation<func_t> func{ REL::RelocationID(332207, 2228562) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The day of the month, from 1: the GameDay global.
+		 */
+		[[nodiscard]] std::uint8_t GetDay() const
+		{
+			using func_t = decltype(&Calendar::GetDay);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1036821, 2228561) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		TESGlobal*    gameYear;         // 08
 		TESGlobal*    gameMonth;        // 10

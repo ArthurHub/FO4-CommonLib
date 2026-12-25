@@ -434,6 +434,16 @@ namespace RE
 			return func(a_storage, a_state);
 		}
 
+		/**
+		 * The usable size of a block Allocate returned: at least what was asked for.
+		 */
+		[[nodiscard]] std::size_t Size(void* a_block)
+		{
+			using func_t = decltype(&MemoryManager::Size);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1453698, 2267858) };  // VR: checked
+			return func(this, a_block);
+		}
+
 		// members
 		bool                    initialized{ false };                    // 000
 		std::uint16_t           numHeaps{ 0 };                           // 002

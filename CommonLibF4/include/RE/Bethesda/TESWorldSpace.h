@@ -227,7 +227,7 @@ namespace RE
 		TESObjectCELL* LoadCell(std::int32_t a_x, std::int32_t a_y)
 		{
 			using func_t = decltype(&TESWorldSpace::LoadCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(318817, 2202852) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(318817, 2202852) };  // VR: tested
 			return func(this, a_x, a_y);
 		}
 
@@ -836,6 +836,17 @@ namespace RE
 			using func_t = decltype(&TESWorldSpace::FindClosestPerch);
 			static REL::Relocation<func_t> func{ REL::VariantID(1268398, 2202910, 0x47EA60) };  // VR: tested
 			return func(this, a_point);
+		}
+
+		/**
+		 * The highest thing at a_position from the cell's or the world's max height data. Outside the world's data it answers
+		 * true and leaves a_height as it was: set it before the call. False in a world without data.
+		 */
+		[[nodiscard]] bool GetMaxHeightAtPoint(const NiPoint3& a_position, float& a_height)
+		{
+			using func_t = decltype(&TESWorldSpace::GetMaxHeightAtPoint);
+			static REL::Relocation<func_t> func{ REL::RelocationID(247237, 2202932) };  // VR: checked
+			return func(this, a_position, a_height);
 		}
 
 		// members

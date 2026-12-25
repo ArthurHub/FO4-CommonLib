@@ -15,6 +15,7 @@
 
 namespace RE
 {
+	class TESObject;
 	class BaseFormComponent;
 	class TESTexture;
 	class TESIcon;
@@ -983,6 +984,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSCraftingUseSound };
 		static constexpr auto VTABLE{ VTABLE::BGSCraftingUseSound };
 
+		/**
+		 * A form's craftingUseSound; null for a form without the component.
+		 */
+		[[nodiscard]] static BGSSoundDescriptorForm* GetCraftingUseSound(const TESForm* a_form)
+		{
+			using func_t = decltype(&BGSCraftingUseSound::GetCraftingUseSound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(278311, 2189157) };  // VR: checked
+			return func(a_form);
+		}
+
 		// members
 		BGSSoundDescriptorForm* craftingUseSound;  // 08
 	};
@@ -1439,6 +1450,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSPropertySheet };
 		static constexpr auto VTABLE{ VTABLE::BGSPropertySheet };
 
+		/**
+		 * The sheet's number for an actor value, 0 when it lists none.
+		 */
+		[[nodiscard]] float GetPropertyValue(ActorValueInfo& a_info)
+		{
+			using func_t = decltype(&BGSPropertySheet::GetPropertyValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(896561, 2189303) };  // VR: checked
+			return func(this, a_info);
+		}
+
 		// members
 		BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* properties;  // 08
 	};
@@ -1647,6 +1668,67 @@ namespace RE
 			using func_t = decltype(&TESContainer::ContainerCanHoldForm);
 			static REL::Relocation<func_t> func{ REL::RelocationID(713551, 2193008) };  // VR: tested
 			return func(a_form);
+		}
+
+		/**
+		 * Whether forms of a type can be entries of a container; true for a form list as well.
+		 */
+		[[nodiscard]] static bool ContainerCanHoldType(ENUM_FORM_ID a_type)
+		{
+			using func_t = decltype(&TESContainer::ContainerCanHoldType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(633812, 2193007) };  // VR: checked
+			return func(a_type);
+		}
+
+		/**
+		 * How many of a_object the list has, over all its entries. A leveled list counts as itself, not its content.
+		 */
+		[[nodiscard]] std::int32_t GetObjectCount(const TESObject* a_object) const
+		{
+			using func_t = decltype(&TESContainer::GetObjectCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(820166, 2193006) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		/**
+		 * Whether an entry has a_object's form ID.
+		 */
+		[[nodiscard]] bool HasObject(const TESObject* a_object) const
+		{
+			using func_t = decltype(&TESContainer::HasObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(833879, 2193003) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		/**
+		 * The engine's AddObject: adds a_count to the entry with an equal extra (owner, rank, health), else makes one with
+		 * a copy of a_extra, which can be null. The record changes, not the references made from it.
+		 */
+		ContainerObject* AddObjectWithExtra(TESBoundObject* a_object, std::int32_t a_count, const ContainerItemExtra* a_extra)
+		{
+			using func_t = decltype(&TESContainer::AddObjectWithExtra);
+			static REL::Relocation<func_t> func{ REL::VariantID(557305, 2192999, 0x155600) };  // VR: checked
+			return func(this, a_object, a_count, a_extra);
+		}
+
+		/**
+		 * Takes an entry of the list out and frees it.
+		 */
+		void RemoveContainerObject(ContainerObject* a_entry)
+		{
+			using func_t = decltype(&TESContainer::RemoveContainerObject);
+			static REL::Relocation<func_t> func{ REL::VariantID(1379368, 2193002, 0x155AA0) };  // VR: checked
+			return func(this, a_entry);
+		}
+
+		/**
+		 * Frees every entry of the list.
+		 */
+		void FreeObjectList()
+		{
+			using func_t = decltype(&TESContainer::FreeObjectList);
+			static REL::Relocation<func_t> func{ REL::VariantID(1275674, 2192998, 0x1554C0) };  // VR: checked
+			return func(this);
 		}
 
 		// members
@@ -1985,6 +2067,17 @@ namespace RE
 			return func(a_model, a_file);
 		}
 
+		/**
+		 * The model path of any form: its TESModel's, a biped object's world model (GetWorldTESModel) or an NPC's; ""
+		 * without one.
+		 */
+		[[nodiscard]] static const char* GetFormModel(TESForm* a_form)
+		{
+			using func_t = decltype(&TESModel::GetFormModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1039522, 2193304) };  // VR: checked
+			return func(a_form);
+		}
+
 		// members
 		BSFixedString   model;            // 08
 		BSResource::ID* textures;         // 10
@@ -2251,6 +2344,23 @@ namespace RE
 			using func_t = decltype(&TESActorBaseData::SetFlagBit);
 			static REL::Relocation<func_t> func{ REL::RelocationID(777246, 2192890) };  // VR: tested
 			return func(this, a_flags, a_set, a_markChanged);
+		}
+
+		/**
+		 * The base's rank in the faction, -2 when it isn't in it.
+		 */
+		[[nodiscard]] std::int8_t GetFactionRank(TESFaction* a_faction, bool a_isPlayer)
+		{
+			using func_t = decltype(&TESActorBaseData::GetFactionRank);
+			static REL::Relocation<func_t> func{ REL::RelocationID(736048, 2192898) };  // VR: checked
+			return func(this, a_faction, a_isPlayer);
+		}
+
+		void SetFactionRank(TESFaction* a_faction, std::int8_t a_rank)
+		{
+			using func_t = decltype(&TESActorBaseData::SetFactionRank);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1347036, 2192899) };  // VR: checked
+			return func(this, a_faction, a_rank);
 		}
 
 		// members

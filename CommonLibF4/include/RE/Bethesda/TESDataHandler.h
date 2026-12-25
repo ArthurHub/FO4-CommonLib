@@ -620,6 +620,36 @@ namespace RE
 			return REL::RelocateMember<TESRegionDataManager*>(this, REL::Module::IsNG() ? 0x1020 : 0x1018, 0x17E8);
 		}
 
+		/**
+		 * Takes a free form ID for a form made at run time (0xFF......): a released one, else the next new one.
+		 */
+		[[nodiscard]] std::uint32_t GetNextID()
+		{
+			using func_t = decltype(&TESDataHandler::GetNextID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(664265, 2192311) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The plugin of a file name (any case) from every one in Data, loaded or not; null without one.
+		 */
+		[[nodiscard]] TESFile* GetListFile(const char* a_fileName)
+		{
+			using func_t = decltype(&TESDataHandler::GetListFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(93802, 2192308, 93802, 4476758) };  // VR: checked
+			return func(this, a_fileName);
+		}
+
+		/**
+		 * The temporary container barter shows a_vendor's goods from, filled again from its merchant container.
+		 */
+		[[nodiscard]] ObjectRefHandle CreateBarterContainer(TESObjectREFR* a_vendor)
+		{
+			using func_t = decltype(&TESDataHandler::CreateBarterContainer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1006600, 2192332) };  // VR: checked
+			return func(this, a_vendor);
+		}
+
 		// members
 		TESObjectList*                    objectList;                                            // 0060
 		BSTArray<TESForm*>                formArrays[std::to_underlying(ENUM_FORM_ID::kTotal)];  // 0068

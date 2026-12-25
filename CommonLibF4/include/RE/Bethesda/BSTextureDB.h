@@ -58,6 +58,39 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(778317, 2274889) };  // VR: tested
 			return func(a_unk);
 		}
+
+		using Handle = BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits>>::CArgs>, BSResource::EntryDB<DBTraits>>;
+
+		/**
+		 * Loads the texture at a path now, or takes it from the database. A path with "_e.dd" in it is always a cube map.
+		 */
+		[[nodiscard]] static BSResource::ErrorCode Demand(const char* a_path, NiPointer<NiTexture>& a_texture, bool a_demand, bool a_isCubeMap, std::uint32_t a_loadLevel, bool a_replicateCubeMap, bool a_isSRGB, bool a_allowDegrade)
+		{
+			using func_t = decltype(&BSTextureDB::Demand);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1118864, 2274877) };  // VR: checked
+			return func(a_path, a_texture, a_demand, a_isCubeMap, a_loadLevel, a_replicateCubeMap, a_isSRGB, a_allowDegrade);
+		}
+
+		/**
+		 * Asks for the texture at a path without waiting for it: a_handle keeps the request, GetTextureFromHandle takes
+		 * the texture from it. The game's callers pass true for a_unk3.
+		 */
+		[[nodiscard]] static BSResource::ErrorCode Request(const char* a_path, Handle& a_handle, bool a_unk3, bool a_isCubeMap, std::uint32_t a_loadLevel, std::uint32_t a_priority, bool a_replicateCubeMap, bool a_isSRGB, bool a_allowDegrade)
+		{
+			using func_t = decltype(&BSTextureDB::Request);
+			static REL::Relocation<func_t> func{ REL::RelocationID(721878, 2274874) };  // VR: checked
+			return func(a_path, a_handle, a_unk3, a_isCubeMap, a_loadLevel, a_priority, a_replicateCubeMap, a_isSRGB, a_allowDegrade);
+		}
+
+		/**
+		 * The texture of a handle that Request filled.
+		 */
+		static void GetTextureFromHandle(NiPointer<NiTexture>& a_texture, Handle& a_handle)
+		{
+			using func_t = decltype(&BSTextureDB::GetTextureFromHandle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(937036, 2274892) };  // VR: checked
+			return func(a_texture, a_handle);
+		}
 	};
 
 	using TextureDBHandle = BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>;
