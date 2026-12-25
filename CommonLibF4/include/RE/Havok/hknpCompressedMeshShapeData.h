@@ -48,11 +48,16 @@ namespace RE
 
 		/**
 		 * Two triangles (0, 1, 2) and (0, 2, 3), one when the last two are equal. An index below the section's GetPackedVertexCount
-		 * is a packed vertex, else a shared one's index. DE AD DE AD marks a removed one.
+		 * is a packed vertex, else a shared one's index. DE AD DE AD marks a removed one; IsCustom tells one that is no triangle.
 		 */
 		struct Primitive
 		{
 		public:
+			/**
+			 * Whether this is a convex piece instead: indices[1] words of sharedVerticesIndex from indices[0] on, encoded.
+			 */
+			[[nodiscard]] bool IsCustom() const noexcept { return indices[1] == indices[2] && indices[2] == indices[3]; }
+
 			// members
 			std::uint8_t indices[4];  // 0
 		};
