@@ -32,11 +32,11 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::LocalMapCamera__DefaultState };
 
 			// members
-			NiPoint3      unk28;  // 28 - the constructor sets both points to the same three globals as LocalMapCamera's
-			NiPoint3      unk34;  // 34
-			float         unk40;  // 40 - 1.0 from the constructor
-			float         unk44;  // 44
-			std::uint32_t unk48;  // 48
+			NiPoint3 unk28;  // 28 - the constructor sets both points to the same three globals as LocalMapCamera's
+			NiPoint3 unk34;  // 34
+			float    unk40;  // 40 - 1.0 from the constructor
+			float    unk44;  // 44
+			float    unk48;  // 48
 		};
 		static_assert(sizeof(DefaultState) == 0x50);
 
@@ -61,7 +61,7 @@ namespace RE
 		}
 
 		/**
-		 * The smallest area the map shows, in game units: the state keeps half of each (unk44 and, as a float, unk48).
+		 * The smallest area the map shows, in game units: the state keeps half of each (unk44 and unk48).
 		 */
 		void SetMinFrustum(float a_width, float a_height)
 		{
