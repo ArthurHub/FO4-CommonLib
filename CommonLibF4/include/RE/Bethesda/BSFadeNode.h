@@ -100,12 +100,13 @@ namespace RE
 
 		/**
 		 * The nearest of a_object and its parents that has flags bit 14 and is a fade node; null when there is none.
+		 * 1.10.984 and later take a second pointer and write null through it unless it is null, so it is passed as null.
 		 */
 		[[nodiscard]] static BSFadeNode* FindParentFadeNode(NiAVObject* a_object)
 		{
-			using func_t = decltype(&BSFadeNode::FindParentFadeNode);
+			using func_t = BSFadeNode* (*)(NiAVObject*, NiAVObject**);
 			static REL::Relocation<func_t> func{ REL::RelocationID(709113, 2316478) };  // VR: tested
-			return func(a_object);
+			return func(a_object, nullptr);
 		}
 
 		/**
