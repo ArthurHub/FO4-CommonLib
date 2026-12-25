@@ -219,6 +219,19 @@ namespace RE
 		}
 
 		/**
+		 * The cell at (a_x, a_y), in cells, its data and temporary references read from the plugins on the calling thread; null
+		 * when neither the world nor a plugin has one there. A cell whose data is loaded is returned as it is. To load a cell
+		 * away from the player, call it between TES::CancelMasterFileLoads and ResumeMasterFileLoads, as the console's cow
+		 * does.
+		 */
+		TESObjectCELL* LoadCell(std::int32_t a_x, std::int32_t a_y)
+		{
+			using func_t = decltype(&TESWorldSpace::LoadCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(318817, 2202852) };  // VR: checked
+			return func(this, a_x, a_y);
+		}
+
+		/**
 		 * The cellMap key of the cell that holds a point.
 		 */
 		[[nodiscard]] static std::uint32_t GetKeyForWorldCoord(const NiPoint3& a_point)

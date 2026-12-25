@@ -210,6 +210,29 @@ namespace RE
 		}
 
 		/**
+		 * Cancels the exterior cells queued to load in the background and pauses the BGSDynamicPersistenceManager, for loading
+		 * cells on the calling thread (TESWorldSpace::LoadCell). The pause is counted: each call needs one
+		 * ResumeMasterFileLoads, on every way out.
+		 */
+		void CancelMasterFileLoads()
+		{
+			using func_t = decltype(&TES::CancelMasterFileLoads);
+			static REL::Relocation<func_t> func{ REL::RelocationID(303135, 2192061) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Ends one CancelMasterFileLoads. The last one queues the persistence manager's waiting tasks; the canceled cell
+		 * loads aren't queued again here.
+		 */
+		void ResumeMasterFileLoads()
+		{
+			using func_t = decltype(&TES::ResumeMasterFileLoads);
+			static REL::Relocation<func_t> func{ REL::RelocationID(37029, 2192062) };  // VR: checked
+			return func(this);
+		}
+
+		/**
 		 * Makes a_world the loaded world: unloads the old one's cells, makes the new one's portal graph and attaches
 		 * its sky cell.
 		 */

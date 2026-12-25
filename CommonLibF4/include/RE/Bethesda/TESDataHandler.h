@@ -193,8 +193,9 @@ namespace RE
 		}
 
 		/**
-		 * The cell at a grid place of a world (exterior cells; a cell is 4096 units). With a_create, a cell that isn't
-		 * there yet is made (the engine refuses while it loads a save); without, null.
+		 * The cell at a grid place of a world (exterior cells; a cell is 4096 units), null when the world's cellMap has none.
+		 * With a_create an empty cell is made then (not while the engine loads a save), even where a plugin has a cell. It
+		 * counts as loaded, so the plugin's isn't read later: TESWorldSpace::LoadCell reads it, so ask that first.
 		 */
 		[[nodiscard]] TESObjectCELL* GetCellFromCellCoord(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world, bool a_create)
 		{
