@@ -114,6 +114,16 @@ namespace RE
 			return func(a_name);
 		}
 
+		/**
+		 * Ends the cross fade between image space modifiers over a_fadeTime seconds.
+		 */
+		static void StopCrossFade(float a_fadeTime)
+		{
+			using func_t = decltype(&ImageSpaceModifierInstanceForm::StopCrossFade);
+			static REL::Relocation<func_t> func{ REL::RelocationID(149082, 2199915) };  // VR: checked
+			return func(a_fadeTime);
+		}
+
 		// members
 		TESImageSpaceModifier* imageSpaceMod;      // 28
 		TESImageSpaceModifier* lastImageSpaceMod;  // 30

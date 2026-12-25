@@ -199,6 +199,33 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The sky's update of a frame.
+		 */
+		void Update(float a_delta)
+		{
+			using func_t = decltype(&Sky::Update);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1322941, 2208846) };  // VR: checked
+			return func(this, a_delta);
+		}
+
+		/**
+		 * Blends the weathers' colours for the time of day into the sky's.
+		 */
+		void UpdateColors()
+		{
+			using func_t = decltype(&Sky::UpdateColors);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1037177, 2208849) };  // VR: checked
+			return func(this);
+		}
+
+		void PerformWeatherStateOp(WeatherStateOperation a_operation)
+		{
+			using func_t = decltype(&Sky::PerformWeatherStateOp);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1027820, 2208834) };  // VR: checked
+			return func(this, a_operation);
+		}
+
 		// members
 		NiPointer<BSMultiBoundNode> root;                     // 008
 		NiPointer<NiNode>           moonsRoot;                // 010

@@ -8,6 +8,7 @@
 namespace RE
 {
 	class BSGeometry;
+	class NiAVObject;
 	class NiTexture;
 	class ShadowSceneNode;
 
@@ -225,11 +226,31 @@ namespace RE
 		// The texture at a path such as "Data\Textures\Effects\Gobos\FlashlightGobo01.DDS", loaded or taken from
 		// the game's texture cache, which is keyed by the path: a texture loaded here is the one the game finds
 		// later under that path. Called as (path, true, texture, false, false, false).
-		static void GetTexture(const char* a_path, bool a_demand, NiPointer<NiTexture>& a_texture, bool a_unk1, bool a_unk2, bool a_unk3)
+		static void GetTexture(const char* a_path, bool a_demand, NiPointer<NiTexture>& a_texture, bool a_isCubeMap, bool a_isSRGB, bool a_allowDegrade)
 		{
 			using func_t = decltype(&BSShaderManager::GetTexture);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1375091, 2316549) };  // VR: tested
-			return func(a_path, a_demand, a_texture, a_unk1, a_unk2, a_unk3);
+			return func(a_path, a_demand, a_texture, a_isCubeMap, a_isSRGB, a_allowDegrade);
+		}
+
+		/**
+		 * Sets the emissive colour of the lighting shaders under a_root that take external emittance.
+		 */
+		static void SetEmittanceRecurse(NiAVObject* a_root, const NiColor& a_color)
+		{
+			using func_t = decltype(&BSShaderManager::SetEmittanceRecurse);
+			static REL::Relocation<func_t> func{ REL::VariantID(857081, 2316544, 0x27F5460) };  // VR: checked
+			return func(a_root, a_color);
+		}
+
+		/**
+		 * Makes the shaders under a_root that take external emittance read it from *a_color, which has to outlive them.
+		 */
+		static void SetExternalEmittanceRecurse(NiAVObject* a_root, NiColor* a_color)
+		{
+			using func_t = decltype(&BSShaderManager::SetExternalEmittanceRecurse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(591313, 2316545) };  // VR: checked
+			return func(a_root, a_color);
 		}
 	};
 }

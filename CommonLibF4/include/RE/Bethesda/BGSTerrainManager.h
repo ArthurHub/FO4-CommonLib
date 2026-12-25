@@ -45,6 +45,16 @@ namespace RE
 			return func(this, a_camera);
 		}
 
+		/**
+		 * Switches the distant land between what the map shows and what the world does.
+		 */
+		void SetMapMode(bool a_mapMode)
+		{
+			using func_t = decltype(&BGSTerrainManager::SetMapMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(6961, 2213618) };  // VR: checked
+			return func(this, a_mapMode);
+		}
+
 		// members
 		bool                      mapMode;                 // 00
 		TESWorldSpace*            world;                   // 08

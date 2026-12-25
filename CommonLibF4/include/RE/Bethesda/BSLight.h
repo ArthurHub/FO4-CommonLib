@@ -10,6 +10,7 @@
 namespace RE
 {
 	class BSCullingProcess;
+	class BSFadeNode;
 	class BSGeometry;
 	class BSLensFlareRenderData;
 	class BSMultiBoundNode;
@@ -138,6 +139,27 @@ namespace RE
 		REX::EnumSet<Shape, std::uint32_t> shape;                // 180
 		std::uint32_t                      pad184;               // 184
 		BSLensFlareRenderData*             lensFlare;            // 188
+
+		/**
+		 * Makes the light light the geometry of a fade node.
+		 */
+		void AddFadeNode(BSFadeNode* a_node)
+		{
+			using func_t = decltype(&BSLight::AddFadeNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(439201, 2318419) };  // VR: checked
+			return func(this, a_node);
+		}
+
+		/**
+		 * The distance from the light to the bound's surface as a share of the light's radius: 1 at the radius, below 0
+		 * inside the bound.
+		 */
+		[[nodiscard]] float CalculateLuminanceToBound(const NiBound* a_bound)
+		{
+			using func_t = decltype(&BSLight::CalculateLuminanceToBound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(899660, 2318430) };  // VR: checked
+			return func(this, a_bound);
+		}
 	};
 	static_assert(offsetof(BSLight, spot) == 0xA0);
 	static_assert(offsetof(BSLight, light) == 0xB8);

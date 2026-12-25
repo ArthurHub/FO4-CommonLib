@@ -283,6 +283,16 @@ namespace RE
 			return func(a_sourceTarget, a_target);
 		}
 
+		/**
+		 * Makes the image start from the base image space data again.
+		 */
+		void ResetToBaseData()
+		{
+			using func_t = decltype(&ImageSpaceManager::ResetToBaseData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438195, 2316610) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		NiRect<std::int32_t>                 scissorRect;               // 000
 		NiTPrimitiveArray<ImageSpaceEffect*> effectList;                // 010

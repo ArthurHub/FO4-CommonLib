@@ -242,8 +242,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialEnvmap };
 
 		// members
-		NiPointer<NiTexture> unkC0;  // C0 - GetTextures and ClearTextures take it and unkC8 as textures
-		NiPointer<NiTexture> unkC8;  // C8
+		NiPointer<NiTexture> unkC0;  // C0 - the environment map (the texture set's kEnv)
+		NiPointer<NiTexture> unkC8;  // C8 - the environment map's mask
 		std::uint32_t        unkD0;  // D0
 		std::uint16_t        unkD4;  // D4
 	};
@@ -277,7 +277,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialGlowmap };
 
 		// members
-		NiPointer<NiTexture> unkC0;  // C0 - GetTextures and ClearTextures take it as a texture
+		NiPointer<NiTexture> unkC0;  // C0 - the glow map (the texture set's kGlow)
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
 	static_assert(sizeof(BSLightingShaderMaterialGlowmap) == 0xB8);

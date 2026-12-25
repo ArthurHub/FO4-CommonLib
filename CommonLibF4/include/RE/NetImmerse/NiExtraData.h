@@ -11,6 +11,11 @@ namespace RE
 
 	class hclBSWorld;
 
+	namespace BSSkin
+	{
+		class Instance;
+	}
+
 	class __declspec(novtable) NiExtraData :
 		public NiObject  // 00
 	{
@@ -705,6 +710,16 @@ namespace RE
 			std::uint8_t unk18[0x20];  // 18
 		};
 		static_assert(sizeof(BSShaderDismembermentExtraData) == 0x38);
+
+		/**
+		 * The index in a skin of a bone, or of its "<name>_skin" bone; -1 without one.
+		 */
+		[[nodiscard]] inline std::int32_t FindSkinnedBoneIndex(BSSkin::Instance* a_skin, const BSFixedString& a_boneName)
+		{
+			using func_t = decltype(&FindSkinnedBoneIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1280152, 2196439) };  // VR: checked
+			return func(a_skin, a_boneName);
+		}
 	}
 
 	/**

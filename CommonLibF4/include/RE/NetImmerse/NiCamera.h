@@ -99,6 +99,26 @@ namespace RE
 			return REL::RelocateMember<const NiRect<float>>(this, 0x184, 0x214);
 		}
 
+		/**
+		 * The world ray through a pixel of a window of a_width by a_height; false for a pixel outside the camera's port.
+		 */
+		[[nodiscard]] bool WindowPointToRay(std::int32_t a_x, std::int32_t a_y, NiPoint3& a_origin, NiPoint3& a_direction, float a_width, float a_height)
+		{
+			using func_t = decltype(&NiCamera::WindowPointToRay);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1351962, 2270337) };  // VR: checked
+			return func(this, a_x, a_y, a_origin, a_direction, a_width, a_height);
+		}
+
+		/**
+		 * Turns the camera to look at a world point; false when it is too close to it.
+		 */
+		[[nodiscard]] bool LookAtWorldPoint(const NiPoint3& a_point, const NiPoint3& a_up)
+		{
+			using func_t = decltype(&NiCamera::LookAtWorldPoint);
+			static REL::Relocation<func_t> func{ REL::RelocationID(702948, 2270336) };  // VR: checked
+			return func(this, a_point, a_up);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
 		// VR's camera renders several views (the constructor takes their count): a frustum per view, with

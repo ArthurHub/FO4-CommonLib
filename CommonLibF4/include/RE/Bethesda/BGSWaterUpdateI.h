@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class NiPoint3;
+
 	namespace BGSWaterCollisionManager
 	{
 		/**
@@ -29,6 +31,16 @@ namespace RE
 			std::uint8_t unk0C[0x6C];  // 0C
 		};
 		static_assert(sizeof(BGSWaterUpdateI) == 0x78);
+
+		/**
+		 * Plays the sound, model and ripple of something that hits water with a_strength.
+		 */
+		inline void PlaySplashEffects(float a_strength, const NiPoint3& a_position)
+		{
+			using func_t = decltype(&PlaySplashEffects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(954961, 2213848) };  // VR: checked
+			return func(a_strength, a_position);
+		}
 	}
 
 	namespace BGSWaterCollisionManager

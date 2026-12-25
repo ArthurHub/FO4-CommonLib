@@ -38,7 +38,7 @@ namespace RE
 		}
 
 		/**
-		 * Sets treesEnabled, as the console's ToggleTrees does.
+		 * Sets treesEnabled, as the console's ToggleTrees does. It hides no tree: see there.
 		 */
 		void SetTreesEnabled(bool a_enabled)
 		{
@@ -48,8 +48,10 @@ namespace RE
 		}
 
 		// members (the same on every runtime)
-		std::uint8_t unk00;         // 00
-		bool         treesEnabled;  // 01 - false: every tree is culled; bEnableTrees:Trees at start
+		std::uint8_t unk00;  // 00
+		// Whether the manager works: takes in the trees that load (BSTreeNode, BSLeafAnimNode) and updates them each frame
+		// (the near ones, the leaves in the wind). Off, the trees stay drawn as they are. bEnableTrees:Trees at start.
+		bool treesEnabled;  // 01
 	};
 	static_assert(offsetof(BSTreeManager, treesEnabled) == 0x1);
 }

@@ -8,7 +8,9 @@
 
 namespace RE
 {
+	class BSMultiBoundAABB;
 	class BSWaterShaderMaterial;
+	class NiAVObject;
 	class NiTexture;
 
 	struct WaterShaderData
@@ -131,6 +133,26 @@ namespace RE
 			using func_t = decltype(&TESWaterSystem::AddRipple);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1143423, 2213953) };  // VR: tested
 			return func(this, a_position, a_value);
+		}
+
+		/**
+		 * Makes the geometry of a_object water of a type at a height; RemoveWater undoes it.
+		 */
+		[[nodiscard]] bool AddWater(NiAVObject* a_object, TESWaterForm* a_form, float a_height, BSTArray<NiPointer<BSMultiBoundAABB>>* a_bounds, bool a_unk5, bool a_unk6)
+		{
+			using func_t = decltype(&TESWaterSystem::AddWater);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1169411, 2213934) };  // VR: checked
+			return func(this, a_object, a_form, a_height, a_bounds, a_unk5, a_unk6);
+		}
+
+		/**
+		 * False when a_object isn't one of the system's waters.
+		 */
+		[[nodiscard]] bool RemoveWater(NiAVObject* a_object)
+		{
+			using func_t = decltype(&TESWaterSystem::RemoveWater);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1284068, 2213937) };  // VR: checked
+			return func(this, a_object);
 		}
 	};
 }

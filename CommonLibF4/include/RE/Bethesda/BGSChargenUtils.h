@@ -15,6 +15,9 @@
 
 namespace RE
 {
+	class NiAVObject;
+	class NiColorA;
+
 	/**
 	 * The event the looks menu sends to its BSTEventSink<LooksMenuEvent> sinks (GameScript::MenuEventHandler). Only
 	 * its EventType enum is declared; its fields are not mapped.
@@ -70,6 +73,36 @@ namespace RE
 			using func_t = decltype(&StartFaceCustomizationGenerationForNPC);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1436335, 2209525) };  // VR: tested
 			return func(a_npc, a_tints, a_data, a_unk4, a_unk5, a_unk6);
+		}
+
+		/**
+		 * Writes a_color as the tint of every skin-tinted geometry under a_root (BSLightingShaderMaterialSkinTint).
+		 */
+		inline void UpdateBodyTintColorsOnScene(NiAVObject* a_root, NiColorA& a_color)
+		{
+			using func_t = decltype(&UpdateBodyTintColorsOnScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(49935, 2209540) };  // VR: checked
+			return func(a_root, a_color);
+		}
+
+		/**
+		 * Puts a_npc's face customization textures on the face geometry under a_root.
+		 */
+		inline void UpdateFaceCustomizationTexturesOnScene(NiAVObject* a_root, TESNPC* a_npc, bool a_unk3, bool a_unk4)
+		{
+			using func_t = decltype(&UpdateFaceCustomizationTexturesOnScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(927505, 2209541) };  // VR: checked
+			return func(a_root, a_npc, a_unk3, a_unk4);
+		}
+
+		/**
+		 * Tints the skin under a_root with the player's blended skin tone.
+		 */
+		inline void ApplyBlendedSkinTintToObject(NiAVObject* a_root)
+		{
+			using func_t = decltype(&ApplyBlendedSkinTintToObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(724640, 2209549) };  // VR: checked
+			return func(a_root);
 		}
 	}
 

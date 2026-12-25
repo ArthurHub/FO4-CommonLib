@@ -54,4 +54,14 @@ namespace RE::BSShaderUtil
 		static REL::Relocation<func_t> func{ REL::RelocationID(211260, 2317566) };  // VR: tested
 		return func(a_object, a_alpha, a_onlyFade);
 	}
+
+	/**
+	 * Sets how bloody the weapon geometry under a_root is, from 0 to 1.
+	 */
+	inline void SetWeaponBloodAmount(NiAVObject* a_root, float a_amount)
+	{
+		using func_t = decltype(&SetWeaponBloodAmount);
+		static REL::Relocation<func_t> func{ REL::RelocationID(914465, 2317581) };  // VR: checked
+		return func(a_root, a_amount);
+	}
 }

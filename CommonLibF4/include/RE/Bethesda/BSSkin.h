@@ -27,13 +27,16 @@
 // The skinInstance pointer in BSTriShape at VR offset +0x180 points to
 // BSSkin::Instance (vtable 0x142e59a48), NOT NiSkinInstance.
 
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiBound.h"
 #include "RE/NetImmerse/NiObject.h"
+#include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
+	struct BSFlattenedBoneRef;
 	class NiAVObject;
 	class NiNode;
 
@@ -68,9 +71,9 @@ namespace RE
 
 			// members
 			std::uintptr_t transformArrayData;  // 10 — pointer to BoneTransform array
-			std::uint32_t  transformCount;      // 18 — capacity
+			std::uint32_t  transformCount;      // 18 — the array's capacity, not the count
 			std::uint32_t  pad1C;               // 1C
-			std::uintptr_t secondaryData;       // 20 — secondary container (init by FUN_141b93680)
+			std::uintptr_t secondaryData;       // 20 — the low half is the array's size: the number of bones
 		};
 		static_assert(sizeof(BoneData) == 0x28);
 
@@ -91,6 +94,46 @@ namespace RE
 		class Instance : public NiObject
 		{
 		public:
+			/**
+			 * The skin's bones: the array at bonesData. Null for a bone that only the flattened bone tree holds.
+			 */
+			[[nodiscard]] BSTArray<NiAVObject*>& GetBones() noexcept { return *reinterpret_cast<BSTArray<NiAVObject*>*>(&bonesData); }
+
+			/**
+			 * The world transform of each bone: the array at boneWorldXformData.
+			 */
+			[[nodiscard]] BSTArray<NiTransform*>& GetBoneWorldTransforms() noexcept { return *reinterpret_cast<BSTArray<NiTransform*>*>(&boneWorldXformData); }
+
+			/**
+			 * Copies a scale for each of the skin's bones into it.
+			 */
+			void SetScales(const NiPoint3A* a_scales, std::uint32_t a_count)
+			{
+				using func_t = decltype(&Instance::SetScales);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1175284, 2270472) };  // VR: checked
+				return func(this, a_scales, a_count);
+			}
+
+			/**
+			 * Makes nodes for the bones that only the flattened bone tree holds.
+			 */
+			void MakeBonesReal()
+			{
+				using func_t = decltype(&Instance::MakeBonesReal);
+				static REL::Relocation<func_t> func{ REL::RelocationID(497936, 2270470) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * The bone's node, or the bone tree and the bone's index in it; false when neither is found.
+			 */
+			[[nodiscard]] bool GetFlattenedBoneReference(std::uint32_t a_bone, BSFlattenedBoneRef& a_ref)
+			{
+				using func_t = decltype(&Instance::GetFlattenedBoneReference);
+				static REL::Relocation<func_t> func{ REL::RelocationID(73083, 2270469) };  // VR: checked
+				return func(this, a_bone, a_ref);
+			}
+
 			// Fits a_bound around the skin's bones in their current world transforms.
 			void UpdateModelBound(NiBound& a_bound)
 			{
@@ -99,25 +142,22 @@ namespace RE
 				return func(this, a_bound);
 			}
 
-			// +0x10: Bone node array — simple {data_ptr(8), count(4)} struct
-			// Initialized by FUN_141b93950. Data pointer at +0x18 holds NiNode** array.
+			// +0x10: the bones, a BSTArray<NiAVObject*>: see GetBones
 			// GetSkinnedVertex reads: *(ptr*)(skinInst + 0x28) + boneIdx * 8
 			// Note: GetSkinnedVertex uses +0x28 which reads bones.data for bone lookups
 			void*         bonesData;   // 10 — pointer to bone NiNode* array
-			std::uint32_t bonesCount;  // 18 — number of bones
+			std::uint32_t bonesCount;  // 18 — the array's capacity, not the count
 			std::uint32_t pad1C;       // 1C
 
-			// +0x20: Bone array metadata — initialized by FUN_141b93680 (single uint32)
-			std::uint32_t bonesCapacity;  // 20
+			std::uint32_t bonesCapacity;  // 20 — the array's size: the number of bones
 			std::uint32_t pad24;          // 24
 
-			// +0x28: Bone world transform array — same {data_ptr(8), count(4)} pattern
+			// +0x28: the bones' world transforms, a BSTArray<NiTransform*>: see GetBoneWorldTransforms
 			void*         boneWorldXformData;   // 28 — pointer to bone world transform array
-			std::uint32_t boneWorldXformCount;  // 30
+			std::uint32_t boneWorldXformCount;  // 30 — the array's capacity, not the count
 			std::uint32_t pad34;                // 34
 
-			// +0x38: Bone world transform metadata
-			std::uint32_t boneWorldXformCapacity;  // 38
+			std::uint32_t boneWorldXformCapacity;  // 38 — the array's size
 			std::uint32_t pad3C;                   // 3C
 
 			// +0x40: Pointer to BSSkin::BoneData (shared skin-to-bone transforms)
@@ -127,7 +167,7 @@ namespace RE
 			// +0x48: Root node of the skeleton this instance is bound to
 			NiAVObject* rootNode;  // 48
 
-			// +0x50: Pre-computed bone world transform buffer (raw alloc, 0x10 per entry)
+			// +0x50: a NiPoint3A scale for each bone, or null: see SetScales
 			void* boneWorldTransformBuffer;  // 50
 
 			std::uint32_t unk58;  // 58 — set to 0 in ctor

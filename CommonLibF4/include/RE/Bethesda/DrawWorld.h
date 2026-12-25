@@ -67,5 +67,22 @@ namespace RE
 			static REL::Relocation<NiAVObject**> data{ REL::VariantID(1491228, 2712870, 0x6885C28) };  // VR: tested
 			return *data;
 		}
+
+		/**
+		 * Whether the lights are drawn with the tiled compute pass.
+		 */
+		[[nodiscard]] inline bool QTiledLighting()
+		{
+			using func_t = decltype(&QTiledLighting);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1154650, 2318371) };  // VR: checked
+			return func();
+		}
+
+		inline void SetDoTiledLighting(bool a_enabled)
+		{
+			using func_t = decltype(&SetDoTiledLighting);
+			static REL::Relocation<func_t> func{ REL::VariantID(716351, 2318370, 0x284F270) };  // VR: checked
+			return func(a_enabled);
+		}
 	}
 }

@@ -15,6 +15,23 @@ namespace RE
 	class BSShaderPropertyLightData
 	{
 	public:
+		/**
+		 * Adds a light to the list; a_bound is the lit object's world bound.
+		 */
+		void AttachLight(BSLight* a_light, const NiBound* a_bound)
+		{
+			using func_t = decltype(&BSShaderPropertyLightData::AttachLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(37746, 2319060) };  // VR: checked
+			return func(this, a_light, a_bound);
+		}
+
+		void RemoveLight(BSLight* a_light)
+		{
+			using func_t = decltype(&BSShaderPropertyLightData::RemoveLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(981017, 2319061) };  // VR: checked
+			return func(this, a_light);
+		}
+
 		// members
 		std::uint32_t      lightListFence;    // 00
 		std::uint32_t      shadowAccumFlags;  // 04

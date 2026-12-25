@@ -13,6 +13,7 @@ namespace RE
 	class BSShadowLight;
 	class BSPortalGraph;
 	class BSShadowDirectionalLight;
+	class NiDirectionalLight;
 
 	namespace BSDeferredDecal
 	{
@@ -106,6 +107,58 @@ namespace RE
 		std::byte                                       unk25C[0x98];             // 25C
 		std::uint32_t                                   unk2F4;                   // 2F4
 		std::byte                                       unk2F8[0x38];             // 2F8 - FO4VR keeps other fields here (its 338..36F)
+
+		/**
+		 * Makes a scene light without shadows for a_light and queues it. RemoveLight takes it out again.
+		 */
+		[[nodiscard]] BSLight* AddLight(NiLight* a_light, bool a_dynamic)
+		{
+			using func_t = decltype(&ShadowSceneNode::AddLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1029787, 2317456) };  // VR: checked
+			return func(this, a_light, a_dynamic);
+		}
+
+		/**
+		 * Queues the removal of the scene light around a_light.
+		 */
+		void RemoveLight(NiLight* a_light)
+		{
+			using func_t = void (ShadowSceneNode::*)(NiLight*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1158402, 2317463) };  // VR: checked
+			return func(this, a_light);
+		}
+
+		/**
+		 * Queues the removal of a scene light.
+		 */
+		void RemoveLight(const NiPointer<BSLight>& a_light)
+		{
+			using func_t = void (ShadowSceneNode::*)(const NiPointer<BSLight>&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1410391, 2317464) };  // VR: checked
+			return func(this, a_light);
+		}
+
+		/**
+		 * Replaces sunLight with a new BSLight around a_light.
+		 */
+		void SetSunLight(NiDirectionalLight* a_light)
+		{
+			using func_t = decltype(&ShadowSceneNode::SetSunLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(803964, 2317477) };  // VR: checked
+			return func(this, a_light);
+		}
+
+		/**
+		 * The luminance of the scene's lights but a_excluded at a point: returns their sum, adds how many reach it to
+		 * a_count and gives the ambient's and the sun's. a_shadowLights is a bit field that picks the shadow lights by
+		 * index (data at +8, size at +10); null takes them all.
+		 */
+		[[nodiscard]] float GetLuminanceAtPoint(const NiPoint3& a_point, std::uint32_t& a_count, float& a_ambient, float& a_directional, const NiLight* a_excluded, const void* a_shadowLights)
+		{
+			using func_t = decltype(&ShadowSceneNode::GetLuminanceAtPoint);
+			static REL::Relocation<func_t> func{ REL::VariantID(216861, 2317485, 0x27EC1B0) };  // VR: checked
+			return func(this, a_point, a_count, a_ambient, a_directional, a_excluded, a_shadowLights);
+		}
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(ShadowSceneNode) == 0x370);

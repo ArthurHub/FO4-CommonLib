@@ -44,6 +44,16 @@ namespace RE
 		{
 			REL::RelocateVirtual<decltype(&BSTextureSet::SetTextureFilename)>(0x2C, 0x2E, this, a_type, a_filename);
 		}
+
+		/**
+		 * The resource ID of one of the set's textures; false when the set has none there.
+		 */
+		[[nodiscard]] bool GetTextureFileID(BSShaderProperty::TextureTypeEnum a_type, BSResource::ID& a_id)
+		{
+			using func_t = decltype(&BSTextureSet::GetTextureFileID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(143275, 2316317) };  // VR: checked
+			return func(this, a_type, a_id);
+		}
 	};
 	static_assert(sizeof(BSTextureSet) == 0x10);
 

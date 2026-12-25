@@ -129,6 +129,16 @@ namespace RE
 			return REL::RelocateMember<RUNTIME_DATA>(this, 0x140, 0x180);
 		}
 
+		/**
+		 * a_root when it is a bone tree, else the first one at most a_depth levels below it; null without one.
+		 */
+		[[nodiscard]] static BSFlattenedBoneTree* Find(NiAVObject* a_root, std::int32_t a_depth)
+		{
+			using func_t = decltype(&BSFlattenedBoneTree::Find);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1435518, 2270080) };  // VR: checked
+			return func(a_root, a_depth);
+		}
+
 		// members
 #if !defined(ENABLE_FALLOUT_VR) || ((!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)))
 		RUNTIME_DATA_CONTENT

@@ -776,6 +776,47 @@ namespace RE
 				return func(this, a_windowID);
 			}
 
+			/**
+			 * Copies a_count elements of a_stride bytes into a structured buffer; 0 for a_count takes the buffer's own.
+			 */
+			void UpdateStructuredBuffer(Buffer* a_buffer, const void* a_data, std::uint32_t a_stride, std::uint32_t a_count)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::UpdateStructuredBuffer);
+				static REL::Relocation<func_t> func{ REL::RelocationID(402301, 2276904) };  // VR: checked
+				return func(this, a_buffer, a_data, a_stride, a_count);
+			}
+
+			/**
+			 * Puts back the clear colour the last SetClearColor replaced.
+			 */
+			void RestorePreviousClearColor()
+			{
+				using func_t = decltype(&BSGraphics::Renderer::RestorePreviousClearColor);
+				static REL::Relocation<func_t> func{ REL::RelocationID(593605, 2276837) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Makes a vertex shader from compiled byte code; null for none. a_constantCounts has the registers of the three
+			 * constant groups, a_constantTable the places of the 32 constants.
+			 */
+			[[nodiscard]] VertexShader* CreateVertexShaderFromBuffer(const void* a_byteCode, std::size_t a_size, std::uint32_t a_id, std::uint64_t a_shaderDesc, const std::uint8_t* a_constantCounts, const std::int8_t* a_constantTable)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreateVertexShaderFromBuffer);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1385342, 2276944) };  // VR: checked
+				return func(this, a_byteCode, a_size, a_id, a_shaderDesc, a_constantCounts, a_constantTable);
+			}
+
+			/**
+			 * The same as CreateVertexShaderFromBuffer for a pixel shader.
+			 */
+			[[nodiscard]] PixelShader* CreatePixelShaderFromBuffer(const void* a_byteCode, std::size_t a_size, std::uint32_t a_id, const std::uint8_t* a_constantCounts, const std::int8_t* a_constantTable)
+			{
+				using func_t = decltype(&BSGraphics::Renderer::CreatePixelShaderFromBuffer);
+				static REL::Relocation<func_t> func{ REL::RelocationID(798751, 2276950) };  // VR: checked
+				return func(this, a_byteCode, a_size, a_id, a_constantCounts, a_constantTable);
+			}
+
 			// Ends the frame and presents it. FO4VR also hands it to the headset, always with a_submit; the flat game has no use for
 			// a_submit.
 			void End(bool a_submit = false)
