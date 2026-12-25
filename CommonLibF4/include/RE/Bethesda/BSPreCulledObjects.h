@@ -18,18 +18,38 @@ namespace RE
 		}
 
 		/**
-		* Whether the pre-culled objects are on: the flag their SetEnabled writes (SetTempDisabled tests it), not the
-		* temporary switch. True Scopes' name.
-		*/
+		 * Whether the pre-culled objects are in use now: wanted (QWantEnabled), bUsePreCulledObjects:Display set and not
+		 * switched off for a while (QTempDisabled).
+		 */
 		[[nodiscard]] static bool QEnabled()
 		{
 			using func_t = decltype(&BSPreCulledObjects::QEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(917969, 2317322) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Whether SetTempDisabled has switched the pre-culled objects off.
+		 */
+		[[nodiscard]] static bool QTempDisabled()
+		{
+			using func_t = decltype(&BSPreCulledObjects::QTempDisabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(824819, 2317325) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The flag SetWantEnabled writes: whether the pre-culled objects are wanted, not whether they are in use now.
+		 */
+		[[nodiscard]] static bool QWantEnabled()
+		{
+			using func_t = decltype(&BSPreCulledObjects::QWantEnabled);
 			static REL::Relocation<func_t> func{ REL::RelocationID(652211, 2317323) };  // VR: tested
 			return func();
 		}
 
 		/**
-		 * Turns the pre-culled objects on or off: the flag QEnabled reads. Unless they are now in use (on,
+		 * Turns the pre-culled objects on or off: the flag QWantEnabled reads. Unless they are now in use (on,
 		 * bUsePreCulledObjects:Display set and not switched off by SetTempDisabled), it then runs the update that
 		 * SetTempDisabled's a_update runs.
 		 */
@@ -59,16 +79,6 @@ namespace RE
 			std::uint32_t flags{ 0 };      // 08
 		};
 		static_assert(sizeof(ObjectRecord) == 0x10);
-
-		/**
-		 * Whether SetTempDisabled has switched the pre-culled objects off for a while.
-		 */
-		[[nodiscard]] static bool QTempDisabled()
-		{
-			using func_t = decltype(&BSPreCulledObjects::QTempDisabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(824819, 2317325) };  // VR: checked
-			return func();
-		}
 	};
 	static_assert(std::is_empty_v<BSPreCulledObjects>);
 }
