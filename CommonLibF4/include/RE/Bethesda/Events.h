@@ -2458,7 +2458,13 @@ namespace RE
 	};
 	static_assert(sizeof(TESOpenCloseEvent) == 0x18);
 
-	// unk0C is a PackageEventType.
+	enum class PackageEventType : std::uint32_t
+	{
+		kStart = 0,
+		kDone = 1,
+		kChange = 2
+	};
+
 	struct TESPackageEvent
 	{
 	public:
@@ -2470,9 +2476,9 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> ref;        // 00
-		std::uint32_t            packageID;  // 08 - the form ID of the package
-		std::uint32_t            unk0C;      // 0C
+		NiPointer<TESObjectREFR>                      ref;        // 00
+		std::uint32_t                                 packageID;  // 08 - the form ID of the package
+		REX::EnumSet<PackageEventType, std::uint32_t> type;       // 0C
 	};
 	static_assert(sizeof(TESPackageEvent) == 0x10);
 
@@ -2487,10 +2493,10 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> unk00;  // 00
-		NiPointer<TESObjectREFR> unk08;  // 08
-		std::uint32_t            unk10;  // 10
-		std::uint16_t            unk14;  // 14
+		NiPointer<TESObjectREFR> target;   // 00
+		NiPointer<TESObjectREFR> owner;    // 08 - who has the perk
+		std::uint32_t            perkID;   // 10 - the perk's form ID
+		std::uint16_t            entryID;  // 14
 	};
 	static_assert(sizeof(TESPerkEntryRunEvent) == 0x18);
 
@@ -2553,7 +2559,7 @@ namespace RE
 		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;  // 00
 		std::uint32_t                                       formID;    // 08 - the quest's form ID
 		std::uint16_t                                       stage;     // 0C - the stage set
-		std::uint8_t                                        unk0E;     // 0E
+		std::uint8_t                                        item;      // 0E - the index of the stage's item
 	};
 	static_assert(sizeof(TESQuestStageEvent) == 0x10);
 
@@ -2570,7 +2576,7 @@ namespace RE
 		// members
 		std::uint32_t formID;  // 00 - the quest's form ID
 		std::uint16_t stage;   // 04 - the stage whose item is done
-		std::uint8_t  unk06;   // 06
+		std::uint8_t  item;    // 06 - the index of the stage's item
 	};
 	static_assert(sizeof(TESQuestStageItemDoneEvent) == 0x8);
 
@@ -2632,16 +2638,21 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t                                       unk00;     // 00
-		std::uint32_t                                       unk04;     // 04
-		std::uint32_t                                       unk08;     // 08
-		std::uint32_t                                       unk0C;     // 0C
+		std::uint32_t                                       sceneID;   // 00 - the scene's form ID
+		std::uint32_t                                       actionID;  // 04
+		std::uint32_t                                       questID;   // 08 - the form ID of the scene's quest
+		std::uint32_t                                       aliasID;   // 0C - the actor's alias
 		std::uint16_t                                       unk10;     // 10
 		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;  // 18
 	};
 	static_assert(sizeof(TESSceneActionEvent) == 0x20);
 
-	// unk04 is a SceneEventType.
+	enum class SceneEventType : std::uint32_t
+	{
+		kBegin = 0,
+		kEnd = 1
+	};
+
 	struct TESSceneEvent
 	{
 	public:
@@ -2653,14 +2664,19 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t                                       unk00;     // 00
-		std::uint32_t                                       unk04;     // 04
+		std::uint32_t                                       sceneID;   // 00 - the scene's form ID
+		REX::EnumSet<SceneEventType, std::uint32_t>         type;      // 04
 		std::uint16_t                                       unk08;     // 08
 		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;  // 10
 	};
 	static_assert(sizeof(TESSceneEvent) == 0x18);
 
-	// unk08 is a ScenePhaseEventType.
+	enum class ScenePhaseEventType : std::uint32_t
+	{
+		kBegin = 0,
+		kEnd = 1
+	};
+
 	struct TESScenePhaseEvent
 	{
 	public:
@@ -2672,9 +2688,9 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t                                       unk00;     // 00
-		std::uint32_t                                       unk04;     // 04
-		std::uint32_t                                       unk08;     // 08
+		std::uint32_t                                       sceneID;   // 00 - the scene's form ID
+		std::uint32_t                                       phase;     // 04 - the phase's index
+		REX::EnumSet<ScenePhaseEventType, std::uint32_t>    type;      // 08
 		std::uint16_t                                       unk0C;     // 0C
 		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;  // 10
 	};
@@ -2708,9 +2724,9 @@ namespace RE
 		}
 
 		// members
-		float                    unk00;  // 00
-		float                    unk04;  // 04
-		NiPointer<TESObjectREFR> ref;    // 08
+		float                    startTime;       // 00 - in game days, as Calendar counts them
+		float                    desiredEndTime;  // 04 - in game days
+		NiPointer<TESObjectREFR> ref;             // 08
 	};
 	static_assert(sizeof(TESSleepStartEvent) == 0x10);
 
@@ -2725,8 +2741,8 @@ namespace RE
 		}
 
 		// members
-		bool                     unk00;  // 00
-		NiPointer<TESObjectREFR> ref;    // 08
+		bool                     interrupted;  // 00
+		NiPointer<TESObjectREFR> ref;          // 08
 	};
 	static_assert(sizeof(TESSleepStopEvent) == 0x10);
 
@@ -2746,7 +2762,12 @@ namespace RE
 	};
 	static_assert(sizeof(TESSpellCastEvent) == 0x10);
 
-	// unk14 is a TopicInfoEventType.
+	enum class TopicInfoEventType : std::uint32_t
+	{
+		kBegin = 0,
+		kEnd = 1
+	};
+
 	struct TESTopicInfoEvent
 	{
 	public:
@@ -2758,11 +2779,11 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR>                            ref;       // 00
-		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;  // 08
-		std::uint32_t                                       unk10;     // 10
-		std::uint32_t                                       unk14;     // 14
-		std::uint16_t                                       unk18;     // 18
+		NiPointer<TESObjectREFR>                            ref;          // 00
+		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;     // 08
+		std::uint32_t                                       topicInfoID;  // 10 - the topic info's form ID
+		REX::EnumSet<TopicInfoEventType, std::uint32_t>     type;         // 14
+		std::uint16_t                                       unk18;        // 18
 	};
 	static_assert(sizeof(TESTopicInfoEvent) == 0x20);
 
@@ -2828,8 +2849,8 @@ namespace RE
 		}
 
 		// members
-		float unk00;  // 00
-		float unk04;  // 04
+		float startTime;       // 00 - in game days, as Calendar counts them
+		float desiredEndTime;  // 04 - in game days
 	};
 	static_assert(sizeof(TESWaitStartEvent) == 0x8);
 
@@ -2844,7 +2865,7 @@ namespace RE
 		}
 
 		// members
-		bool unk00;  // 00
+		bool interrupted;  // 00
 	};
 	static_assert(sizeof(TESWaitStopEvent) == 0x1);
 
@@ -2859,10 +2880,10 @@ namespace RE
 		}
 
 		// members
-		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;  // 00
-		TESObjectREFR*                                      ref;       // 08
-		std::uint32_t                                       unk10;     // 10
-		std::uint16_t                                       unk14;     // 14
+		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;    // 00
+		TESObjectREFR*                                      ref;         // 08
+		std::uint32_t                                       terminalID;  // 10 - the terminal's form ID
+		std::uint16_t                                       menuItemID;  // 14
 	};
 	static_assert(sizeof(TerminalMenuItemRunEvent) == 0x18);
 
