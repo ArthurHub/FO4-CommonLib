@@ -62,7 +62,7 @@ namespace RE::ShadowSettings
 	}
 
 	/**
-	 * uiShadowFilter:Display. The filter of the shadows of spot and omni lights, 0 to 3. FO4VR reads it at startup only (VRShadowSystem).
+	 * uiShadowFilter:Display. The filter of the shadows of spot and omni lights, 0 to 3. FO4VR reads it at startup only (VRRenderSettings).
 	 */
 	[[nodiscard]] inline Setting* GetShadowFilter()
 	{
@@ -71,7 +71,7 @@ namespace RE::ShadowSettings
 	}
 
 	/**
-	 * uiOrthoShadowFilter:Display. The filter of the sun's shadow, 0 to 5. FO4VR reads it at startup only (VRShadowSystem).
+	 * uiOrthoShadowFilter:Display. The filter of the sun's shadow, 0 to 5. FO4VR reads it at startup only (VRRenderSettings).
 	 */
 	[[nodiscard]] inline Setting* GetOrthoShadowFilter()
 	{
@@ -80,7 +80,7 @@ namespace RE::ShadowSettings
 	}
 
 	/**
-	 * flocalShadowMapHalveEveryXUnit:Display. A light's shadow map halves in size every this many game units from the camera. FO4VR reads it at startup only (VRShadowSystem).
+	 * flocalShadowMapHalveEveryXUnit:Display. A light's shadow map halves in size every this many game units from the camera. FO4VR reads it at startup only (VRRenderSettings).
 	 */
 	[[nodiscard]] inline Setting* GetLocalShadowMapHalveEveryXUnit()
 	{
@@ -125,7 +125,7 @@ namespace RE::ShadowSettings
 	}
 
 	/**
-	 * fSunUpdateThreshold:Display. How far the sun moves, in degrees, before its shadow follows. FO4VR reads it at startup only (VRShadowSystem). Not in the prefs INI.
+	 * fSunUpdateThreshold:Display. How far the sun moves, in degrees, before its shadow follows. FO4VR reads it at startup only (VRRenderSettings). Not in the prefs INI.
 	 */
 	[[nodiscard]] inline Setting* GetSunUpdateThreshold()
 	{
@@ -134,7 +134,7 @@ namespace RE::ShadowSettings
 	}
 
 	/**
-	 * fSunShadowUpdateTime:Display. The seconds the sun's shadow takes to turn to its new direction. FO4VR reads it at startup only (VRShadowSystem). Not in the prefs INI.
+	 * fSunShadowUpdateTime:Display. The seconds the sun's shadow takes to turn to its new direction. FO4VR reads it at startup only (VRRenderSettings). Not in the prefs INI.
 	 */
 	[[nodiscard]] inline Setting* GetSunShadowUpdateTime()
 	{

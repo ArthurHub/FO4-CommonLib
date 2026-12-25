@@ -3,17 +3,17 @@
 #ifdef ENABLE_FALLOUT_VR
 namespace RE
 {
-	// The renderer's shadow system state, a global the renderer fills from the INI settings as it starts (VR
+	// The renderer's settings (shadows, water, trees and more), a global it fills from the INI settings as it starts (VR
 	// 0x14288D5A0) and never reads the settings again, so writing a setting changes nothing until a restart: write
 	// here instead. Fallout 4 VR only, no IDs: read off Fallout4VR.exe 1.2.72 (VR 0x1427AEEB0 returns it). Flat keeps
 	// the shadow distance in loose globals instead. Only the fields below are mapped.
-	class VRShadowSystem
+	class VRRenderSettings
 	{
 	public:
-		[[nodiscard]] static VRShadowSystem* GetSingleton()
+		[[nodiscard]] static VRRenderSettings* GetSingleton()
 		{
-			static REL::Relocation<VRShadowSystem*> singleton{ REL::VariantOffset(0, 0, 0x68787F0) };  // VR: tested
-			return reinterpret_cast<VRShadowSystem*>(singleton.address());
+			static REL::Relocation<VRRenderSettings*> singleton{ REL::VariantOffset(0, 0, 0x68787F0) };  // VR: tested
+			return reinterpret_cast<VRRenderSettings*>(singleton.address());
 		}
 
 		// fShadowDistance:Display at startup.
@@ -173,5 +173,8 @@ namespace RE
 			return *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uintptr_t>(this) + 0x194);
 		}
 	};
+
+	// Its former name, which said less than it holds.
+	using VRShadowSystem = VRRenderSettings;
 }
 #endif
