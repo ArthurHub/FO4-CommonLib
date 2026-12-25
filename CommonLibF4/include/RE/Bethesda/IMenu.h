@@ -2041,7 +2041,7 @@ namespace RE
 		}
 
 		/**
-		 * Plays a holotape, as choosing it in the Pip-Boy does.
+		 * Plays a holotape, as choosing it in the Pip-Boy does: the current one is paused while it plays, or goes on.
 		 */
 		static void PlayHolotape(TESBoundObject* a_holotape)
 		{
