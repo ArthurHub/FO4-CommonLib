@@ -94,6 +94,7 @@ set(SOURCES
 	include/RE/Bethesda/BSCubeMapCamera.h
 	include/RE/Bethesda/BSCullingProcess.h
 	include/RE/Bethesda/BSD3DResourceCreator.h
+	include/RE/Bethesda/BSDFTiledLighting.h
 	include/RE/Bethesda/BSDirectAtModifierInterface.h
 	include/RE/Bethesda/BSDiscBootSystemUtility.h
 	include/RE/Bethesda/BSDistantObjectInstanceDataBlock.h
@@ -447,6 +448,7 @@ set(SOURCES
 	include/RE/Bethesda/MovementPlannerArbiter.h
 	include/RE/Bethesda/MoviePlayer.h
 	include/RE/Bethesda/NVFlexDebris.h
+	include/RE/Bethesda/NVGodrays.h
 	include/RE/Bethesda/NavMesh.h
 	include/RE/Bethesda/NavMeshInfoMap.h
 	include/RE/Bethesda/NavMeshObstacleCoverManager.h
@@ -487,6 +489,7 @@ set(SOURCES
 	include/RE/Bethesda/SendPapyrusEvent.h
 	include/RE/Bethesda/Settings.h
 	include/RE/Bethesda/ShadowSceneNode.h
+	include/RE/Bethesda/ShadowSettings.h
 	include/RE/Bethesda/Sky.h
 	include/RE/Bethesda/SkyObject.h
 	include/RE/Bethesda/SleepEventHandler.h

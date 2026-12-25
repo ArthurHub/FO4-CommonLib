@@ -8,6 +8,7 @@
 
 namespace RE
 {
+	class BSFadeNode;
 	class BSCullingProcess;
 	class BSLight;
 	class BSShadowLight;
@@ -73,6 +74,128 @@ namespace RE
 			using func_t = decltype(&ShadowSceneNode::GetNonShadowLight);
 			static REL::Relocation<func_t> func{ REL::VariantID(749020, 2317482, 0x27EC150) };  // VR: tested
 			return func(this, a_index);
+		}
+
+		/**
+		 * The engine's AddLight(BSLight*): queues a scene light the caller made, for the next ProcessQueuedLights to file. The
+		 * queue holds a reference.
+		 */
+		void AddSceneLight(BSLight* a_light)
+		{
+			using func_t = decltype(&ShadowSceneNode::AddSceneLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(867668, 2317458) };  // VR: checked
+			return func(this, a_light);
+		}
+
+		/**
+		 * Files a queued light in the list its kind belongs to. The caller holds lightLock, as ProcessQueuedLights does.
+		 */
+		void AddQueuedLight(BSLight* a_light)
+		{
+			using func_t = decltype(&ShadowSceneNode::AddQueuedLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1385930, 2317459) };  // VR: checked
+			return func(this, a_light);
+		}
+
+		/**
+		 * Puts a light on the objects it reaches, or finds a shadow light's casters. Skips one whose NiLight is culled or dark.
+		 */
+		void UpdateQueuedLight(BSLight* a_light)
+		{
+			using func_t = decltype(&ShadowSceneNode::UpdateQueuedLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(222957, 2317472) };  // VR: checked
+			return func(this, a_light);
+		}
+
+		/**
+		 * Takes a light out of the scene's lists at once. The caller holds lightLock, as ProcessQueuedLights does.
+		 */
+		void RemoveQueuedLight(const NiPointer<BSLight>& a_light)
+		{
+			using func_t = decltype(&ShadowSceneNode::RemoveQueuedLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(160251, 2317465) };  // VR: checked
+			return func(this, a_light);
+		}
+
+		/**
+		 * The scene light around a_light, null when the scene has none.
+		 */
+		[[nodiscard]] BSLight* GetLight(const NiLight* a_light)
+		{
+			using func_t = decltype(&ShadowSceneNode::GetLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(935231, 2317480) };  // VR: checked
+			return func(this, a_light);
+		}
+
+		/**
+		 * The scene light around a_light that still waits in queuedLightAdditions, else null.
+		 */
+		[[nodiscard]] BSLight* GetQueuedLight(const NiLight* a_light)
+		{
+			using func_t = decltype(&ShadowSceneNode::GetQueuedLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(137234, 2317481) };  // VR: checked
+			return func(this, a_light);
+		}
+
+		/**
+		 * Queues the removal of every light in the scene's three lists. The sun isn't in them.
+		 */
+		void RemoveAllLights()
+		{
+			using func_t = decltype(&ShadowSceneNode::RemoveAllLights);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1127685, 2317470) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Replaces unk200, the light the clouds are lit with, with a new BSLight around a_light.
+		 */
+		void SetCloudSunLight(NiDirectionalLight* a_light)
+		{
+			using func_t = decltype(&ShadowSceneNode::SetCloudSunLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1574480, 2317478) };  // VR: checked
+			return func(this, a_light);
+		}
+
+		/**
+		 * Clears an object's render passes and takes it out of the lights that light it. a_fromPortalGraph: also out of the
+		 * portal graph's always rendered objects, at once or queued (a_immediate).
+		 */
+		void RemoveObject(BSFadeNode* a_object, bool a_fromPortalGraph, bool a_immediate)
+		{
+			using func_t = decltype(&ShadowSceneNode::RemoveObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1286835, 2317471) };  // VR: checked
+			return func(this, a_object, a_fromPortalGraph, a_immediate);
+		}
+
+		/**
+		 * Adds a screen-space decal to decals, under decalLock.
+		 */
+		void AddDecal(BSDeferredDecal::BSDFDecal* a_decal)
+		{
+			using func_t = decltype(&ShadowSceneNode::AddDecal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(228988, 2317460) };  // VR: checked
+			return func(this, a_decal);
+		}
+
+		/**
+		 * Takes a screen-space decal out of decals, under decalLock.
+		 */
+		void RemoveDecal(BSDeferredDecal::BSDFDecal* a_decal)
+		{
+			using func_t = decltype(&ShadowSceneNode::RemoveDecal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(42224, 2317461) };  // VR: checked
+			return func(this, a_decal);
+		}
+
+		/**
+		 * ProcessQueuedLights on the scene node of every scene graph, for the culling thread only.
+		 */
+		static void ProcessAllQueuedLights(BSCullingProcess* a_culler)
+		{
+			using func_t = decltype(&ShadowSceneNode::ProcessAllQueuedLights);
+			static REL::Relocation<func_t> func{ REL::VariantID(1421093, 2317469, 0x27EAE30) };  // VR: checked
+			return func(a_culler);
 		}
 
 		// members (flat offsets; FO4VR's are 0x40 higher, the constructor's stores up to 2F4 prove it)

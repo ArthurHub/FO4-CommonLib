@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/NetImmerse/NiFrustumPlanes.h"
 #include "RE/NetImmerse/NiLight.h"
 #include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -9,6 +10,9 @@
 
 namespace RE
 {
+	class BSCullingGroup;
+	class BSShaderAccumulator;
+	class NiAVObject;
 	class BSCullingProcess;
 	class BSFadeNode;
 	class BSGeometry;
@@ -53,6 +57,8 @@ namespace RE
 		// add
 		virtual void               SetLight(NiLight* a_light);  // 02 - also flags point and ambient lights
 		[[nodiscard]] virtual bool IsShadowLight() const;       // 03 - BSShadowLight and its subclasses
+		// Copies out the matrix from the world to the light's texture: goboProjection, or a shadow light's map a_index.
+		virtual void GetProjection(std::uint32_t a_index, float (&a_matrix)[4][4]) const;  // 04
 
 		// Luminance of the light at the point, also kept in luminance; 0 when the light is a_excluded.
 		[[nodiscard]] float GetLuminanceAtPoint(const NiPoint3& a_point, const NiLight* a_excluded)
@@ -84,6 +90,58 @@ namespace RE
 			using func_t = decltype(&BSLight::SetCameraFrustum);
 			static REL::Relocation<func_t> func{ REL::VariantID(1138070, 2318434, 0x286F180) };  // VR: tested
 			return func(this, a_fovX, a_fovY, a_camera, a_near, a_far);
+		}
+
+		/**
+		 * AddFadeNode under the light's own lock (addFadeNodeLock), for a thread other than the culling one.
+		 */
+		void AddFadeNodeLocked(BSFadeNode* a_node)
+		{
+			using func_t = decltype(&BSLight::AddFadeNodeLocked);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210164, 2318420) };  // VR: checked
+			return func(this, a_node);
+		}
+
+		/**
+		 * Undoes AddFadeNode: the light no longer lights the node's geometry.
+		 */
+		void RemoveFadeNode(BSFadeNode* a_node)
+		{
+			using func_t = decltype(&BSLight::RemoveFadeNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1289423, 2318422) };  // VR: checked
+			return func(this, a_node);
+		}
+
+		/**
+		 * Takes every fade node out of the light.
+		 */
+		void RemoveAllObjects()
+		{
+			using func_t = decltype(&BSLight::RemoveAllObjects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1368652, 2318423) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether a_bound, with its radius times a_scale, reaches into the light's radius; a null a_light means the light's own NiLight.
+		 * Always true for a directional light. The scene's camera offset (ShadowSceneNode 300, VR 338) counts as part of a_bound's center.
+		 */
+		[[nodiscard]] bool BoundWithinLightRadius(const NiBound& a_bound, const NiLight* a_light, float a_scale)
+		{
+			using func_t = decltype(&BSLight::BoundWithinLightRadius);
+			static REL::Relocation<func_t> func{ REL::RelocationID(743908, 2318424) };  // VR: checked
+			return func(this, a_bound, a_light, a_scale);
+		}
+
+		/**
+		 * Computes the matrix from the world to the texture of a gobo or a shadow map seen by a_camera. a_parabolic is for an omni
+		 * light's map, which has no projection of its own. Changes only a_matrix.
+		 */
+		void ComputeProjection(float (&a_matrix)[4][4], const NiCamera* a_camera, const NiFrustum& a_frustum, bool a_parabolic)
+		{
+			using func_t = decltype(&BSLight::ComputeProjection);
+			static REL::Relocation<func_t> func{ REL::VariantID(1204055, 2318435, 0x286F350) };  // VR: checked
+			return func(this, a_matrix, a_camera, a_frustum, a_parabolic);
 		}
 
 		// members - layout from F4SE, the same in Fallout4VR.exe: the constructor 0x286D510, SetLight 0x286E870,
@@ -178,6 +236,83 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSShadowLight };
 		static constexpr auto VTABLE{ VTABLE::BSShadowLight };
 
+#if !defined(FALLOUT_CROSS_VR)
+		/**
+		 * One of the light's shadow maps: the camera it is drawn with and where it is drawn to. FO4VR's has a second camera
+		 * and accumulator, for a pass of its own over what moves.
+		 */
+		struct ShadowMap
+		{
+		public:
+			// members
+			alignas(0x10) float worldToShadow[4][4];  // 00 - what GetProjection copies out
+			NiPointer<NiCamera> camera;               // 40
+#	if defined(ENABLE_FALLOUT_VR)
+			NiPointer<NiCamera>            dynamicCamera;       // 48 - the second pass's
+			NiPointer<BSShaderAccumulator> accumulator;         // 50
+			NiPointer<BSShaderAccumulator> dynamicAccumulator;  // 58
+			std::int32_t                   depthStencilTarget;  // 60
+			std::int32_t                   unk64;               // 64 - a depth stencil target
+			std::int32_t                   unk68;               // 68 - a depth stencil target
+			std::int32_t                   arraySlice;          // 6C - in the target's texture array
+#	else
+			NiPointer<BSShaderAccumulator> accumulator;         // 48
+			std::int32_t                   depthStencilTarget;  // 50
+			std::int32_t                   arraySlice;          // 54 - in the target's texture array
+#	endif
+			NiFrustumPlanes   planes;          // 58 (VR 70)
+			float             texelSize;       // C8 (VR E0) - in the world, 0.01 until the map is first set up
+			std::int32_t      gridQuantizer;   // CC (VR E4)
+			std::int32_t      viewport[4];     // D0 (VR E8) - left, right, top, bottom in texels
+			BSCullingProcess* cullingProcess;  // E0 (VR F8) - owned
+			bool              unkE8;           // E8 (VR 100)
+			bool              first;           // E9 (VR 101)
+			bool              last;            // EA (VR 102)
+		};
+#	if defined(ENABLE_FALLOUT_VR)
+		static_assert(sizeof(ShadowMap) == 0x110);
+		static_assert(offsetof(ShadowMap, planes) == 0x70);
+		static_assert(offsetof(ShadowMap, cullingProcess) == 0xF8);
+#	else
+		static_assert(sizeof(ShadowMap) == 0xF0);
+		static_assert(offsetof(ShadowMap, planes) == 0x58);
+		static_assert(offsetof(ShadowMap, cullingProcess) == 0xE0);
+#	endif
+
+		/**
+		 * The light's shadow maps: a cascade each for the sun, one for a spot light, one or two for an omni light.
+		 */
+		[[nodiscard]] std::span<ShadowMap> GetShadowMaps() noexcept
+		{
+			auto& maps = *reinterpret_cast<BSTArray<ShadowMap>*>(&shadowMapData);
+			return { maps.data(), maps.size() };
+		}
+#endif
+
+		// add
+		[[nodiscard]] virtual bool IsFrustumLight() const;               // 05 - BSShadowFrustumLight
+		[[nodiscard]] virtual bool IsDirectionalLight() const;           // 06 - BSShadowDirectionalLight
+		[[nodiscard]] virtual bool IsParabolicLight() const;             // 07 - BSShadowParabolicLight
+		[[nodiscard]] virtual bool IsOmniLight() const;                  // 08 - a BSShadowParabolicLight with two maps, one per hemisphere
+		virtual void               Accumulate(BSCullingGroup* a_group);  // 09 - collects what the maps show from the group
+		virtual void               Render(std::uint32_t a_mask);         // 0A - draws the maps, a bit per map; inside the frame's draw only
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		// FO4VR has one more virtual here, so the flat slot numbers below are one too low for it.
+		virtual void RenderAsync(std::uint32_t a_mask);  // VR 0B - Render through the worker threads' command lists
+#endif
+		virtual void          SetShadowMapCount(std::uint32_t a_count);  // 0B (VR 0C)
+		virtual std::uint32_t Unk_0C(std::uint32_t a_unk1);              // 0C (VR 0D) - the directional light returns a_unk1, the others 0
+		virtual bool          Unk_0D();                                  // 0D (VR 0E) - false for a frustum light
+		virtual bool          UpdateCameras(const NiCamera* a_camera);   // 0E (VR 0F) - sets the maps' cameras up for the view of a_camera
+
+		/**
+		 * What the maps draw instead of the whole scene; empty for the whole scene. Render empties it.
+		 */
+		[[nodiscard]] BSTArray<NiPointer<NiAVObject>>& GetShadowCasters() noexcept
+		{
+			return *reinterpret_cast<BSTArray<NiPointer<NiAVObject>>*>(&unk1B8);
+		}
+
 		// members (OG 162780 / VR 0x2931240, the constructor)
 		std::uint32_t shadowMapCount;       // 190 - SetShadowMapCount's value; VR Shadow Boost reads it too
 		std::uint32_t pad194;               // 194
@@ -224,6 +359,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSShadowFrustumLight };
 		static constexpr auto VTABLE{ VTABLE::BSShadowFrustumLight };
 
+		/**
+		 * The near clip distance of the map's camera.
+		 */
+		[[nodiscard]] float& GetNearClip() noexcept { return REL::RelocateMember<float>(this, 0x200, 0x1F0); }
+
+		/**
+		 * The far clip distance of the map's camera while above 0, else the light's radius is used.
+		 */
+		[[nodiscard]] float& GetFarClip() noexcept { return REL::RelocateMember<float>(this, 0x204, 0x1F4); }
+
 		// members (OG 191363 / VR 0x29120E0, the constructor; 0x210 allocated, VR 0x200)
 		float         unk200;  // 200 (VR 1F0)
 		std::uint32_t unk204;  // 204 (VR 1F4)
@@ -244,6 +389,30 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSShadowDirectionalLight };
 		static constexpr auto VTABLE{ VTABLE::BSShadowDirectionalLight };
+
+		// add
+		virtual void ResetTexelSizes();  // 0F (VR 10) - each map's texelSize back to 0.01
+
+		/**
+		 * The direction the maps are drawn along. It follows the sun in steps (fSunUpdateThreshold:Display), each blended in
+		 * from GetPreviousSunDirection.
+		 */
+		[[nodiscard]] NiPoint3& GetSunDirection() noexcept { return REL::RelocateMember<NiPoint3>(this, 0x200, 0x1F0); }
+
+		/**
+		 * The direction before the last step.
+		 */
+		[[nodiscard]] NiPoint3& GetPreviousSunDirection() noexcept { return REL::RelocateMember<NiPoint3>(this, 0x210, 0x200); }
+
+		/**
+		 * How far the blend from the previous direction is, 0 to 1.
+		 */
+		[[nodiscard]] float& GetDirectionBlend() noexcept { return REL::RelocateMember<float>(this, 0x220, 0x210); }
+
+		/**
+		 * How far from the view each cascade reaches, in game units.
+		 */
+		[[nodiscard]] std::span<float, 4> GetSplitDistances() noexcept { return REL::RelocateMember<float[4]>(this, 0x250, 0x240); }
 
 		// members
 		std::uint8_t unk200[0xE0];  // 200 (VR 1F0)
