@@ -15,6 +15,8 @@
 
 namespace RE
 {
+	class BGSRefCollectionAlias;
+
 	class Actor;
 	class BGSBaseAlias;
 	class BGSKeyword;
@@ -964,6 +966,60 @@ namespace RE
 			using func_t = decltype(&TESQuest::IsRunning);
 			static REL::Relocation<func_t> func{ REL::VariantID(217396, 2192471, 0x131EB0) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Turns the player's tracking of the quest on or off, and tells the HUD and the Pip-Boy.
+		 */
+		void SetActive(bool a_active)
+		{
+			using func_t = decltype(&TESQuest::SetActive);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1567562, 2207734) };  // VR: checked
+			return func(this, a_active);
+		}
+
+		/**
+		 * Fails the quest, with the HUD's message when the quest shows one; false takes the failure back.
+		 */
+		void SetFailed(bool a_failed)
+		{
+			using func_t = decltype(&TESQuest::SetFailed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(651761, 2207729) };  // VR: checked
+			return func(this, a_failed);
+		}
+
+		/**
+		 * How many references the collection alias holds.
+		 */
+		[[nodiscard]] std::uint32_t GetRefCollectionCount(BGSRefCollectionAlias& a_alias)
+		{
+			using func_t = decltype(&TESQuest::GetRefCollectionCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(832205, 2207795) };  // VR: checked
+			return func(this, a_alias);
+		}
+
+		/**
+		 * Puts the collection's reference at a_index into a_ref, null past the end.
+		 */
+		void GetAtRefCollection(BGSRefCollectionAlias& a_alias, std::uint32_t a_index, NiPointer<TESObjectREFR>& a_ref)
+		{
+			using func_t = decltype(&TESQuest::GetAtRefCollection);
+			static REL::Relocation<func_t> func{ REL::RelocationID(739302, 2207796) };  // VR: checked
+			return func(this, a_alias, a_index, a_ref);
+		}
+
+		void AddRefToRefCollection(BGSRefCollectionAlias& a_alias, TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TESQuest::AddRefToRefCollection);
+			static REL::Relocation<func_t> func{ REL::VariantID(1377726, 2207793, 0x5C5E80) };  // VR: checked
+			return func(this, a_alias, a_ref);
+		}
+
+		void ClearRefCollection(BGSRefCollectionAlias& a_alias)
+		{
+			using func_t = decltype(&TESQuest::ClearRefCollection);
+			static REL::Relocation<func_t> func{ REL::VariantID(168926, 2207792, 0x5C5CC0) };  // VR: checked
+			return func(this, a_alias);
 		}
 
 		// members

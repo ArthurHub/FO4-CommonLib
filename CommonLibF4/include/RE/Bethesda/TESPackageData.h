@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	class TESPackage;
+
 	/**
 	 * A class of the engine's.
 	 */
@@ -22,7 +24,7 @@ namespace RE
 	static_assert(sizeof(TESPackageData) == 0x8);
 
 	/**
-	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 * The data of a package made from a template, and of a template (packType kCustom and kTemplate).
 	 */
 	class __declspec(novtable) TESCustomPackageData :
 		public TESPackageData  // 00
@@ -30,6 +32,15 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::TESCustomPackageData };
 		static constexpr auto VTABLE{ VTABLE::TESCustomPackageData };
+
+		/**
+		 * The template the package is made from, null without one. An actor runs the package only when the template's
+		 * packConditions hold too.
+		 */
+		[[nodiscard]] TESPackage* GetParentTemplate() const
+		{
+			return *reinterpret_cast<TESPackage* const*>(unk08 + 0x28);
+		}
 
 		// members
 		std::uint8_t unk08[0x38];  // 08

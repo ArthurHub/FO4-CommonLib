@@ -30,6 +30,11 @@ namespace RE
 		enum class CastingSource;
 	}
 
+	namespace PackageNS
+	{
+		enum class CRIME_TYPE;
+	}
+
 	enum class ACTOR_CRITICAL_STAGE;
 	enum class ACTOR_LIFE_STATE;
 	enum class ATTACK_STATE_ENUM;
@@ -131,7 +136,8 @@ namespace RE
 	{
 		kExplore = 0,
 		kFollow = 1,
-		kEscore = 2,
+		kEscore = 2,  // kEscort, misspelt
+		kEscort = 2,
 		kEat = 3,
 		kSleep = 4,
 		kWander = 5,
@@ -1554,6 +1560,74 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Makes a_package the one the process runs; a_actor is the actor of the process.
+		 */
+		void SetCurrentPackage(TESPackage* a_package, Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::SetCurrentPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1478598, 2231581) };  // VR: checked
+			return func(this, a_package, a_actor);
+		}
+
+		/**
+		 * The package that runs once and before the scheduled ones, null when there is none.
+		 */
+		[[nodiscard]] TESPackage* GetRunOncePackage()
+		{
+			using func_t = decltype(&AIProcess::GetRunOncePackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(859968, 2232343) };  // VR: checked
+			return func(this);
+		}
+
+		void ClearRunOncePackage(Actor& a_actor)
+		{
+			using func_t = decltype(&AIProcess::ClearRunOncePackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(500728, 2232345) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Holds back an actor value's regeneration. It only raises the delay, up to the value's own limit; 0 clears it. Does nothing
+		 * without high process data.
+		 */
+		void SetRegenDelay(ActorValueInfo& a_info, float a_seconds)
+		{
+			using func_t = decltype(&AIProcess::SetRegenDelay);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1224786, 2232004) };  // VR: checked
+			return func(this, a_info, a_seconds);
+		}
+
+		/**
+		 * The seconds until the value regenerates again.
+		 */
+		[[nodiscard]] float GetRegenDelay(ActorValueInfo& a_info)
+		{
+			using func_t = decltype(&AIProcess::GetRegenDelay);
+			static REL::Relocation<func_t> func{ REL::RelocationID(14813, 2232002) };  // VR: checked
+			return func(this, a_info);
+		}
+
+		/**
+		 * The seconds an essential actor that is down has left.
+		 */
+		[[nodiscard]] float GetEssentialDownTimer()
+		{
+			using func_t = decltype(&AIProcess::GetEssentialDownTimer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1001115, 2231557) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Calculates the light on the actor; a_excludeOwnLight leaves out the light it carries.
+		 */
+		void CalculateLightValue(Actor* a_actor, bool a_excludeOwnLight)
+		{
+			using func_t = decltype(&AIProcess::CalculateLightValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1060452, 2232431) };  // VR: checked
+			return func(this, a_actor, a_excludeOwnLight);
+		}
+
 		// members
 		MiddleLowProcessData*           middleLow;                   // 00
 		MiddleHighProcessData*          middleHigh;                  // 08
@@ -1603,6 +1677,27 @@ namespace RE
 
 		struct AddTargetData;
 		struct SpellDispelData;
+
+		/**
+		 * Whether an effect of that setting is on the target.
+		 */
+		[[nodiscard]] bool HasEffect(EffectSetting* a_effect)
+		{
+			using func_t = decltype(&MagicTarget::HasEffect);
+			static REL::Relocation<func_t> func{ REL::RelocationID(668117, 2226394) };  // VR: checked
+			return func(this, a_effect);
+		}
+
+		/**
+		 * Dispels the target's effects of a_item, only a_caster's unless the handle is empty, and only those that match a_effect
+		 * when it isn't null. Returns whether there was one.
+		 */
+		bool Dispel(MagicItem* a_item, const ActorHandle& a_caster, ActiveEffect* a_effect)
+		{
+			using func_t = decltype(&MagicTarget::Dispel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(418532, 2226382) };  // VR: checked
+			return func(this, a_item, a_caster, a_effect);
+		}
 
 		// members
 		virtual ~MagicTarget();  // 00
@@ -3934,6 +4029,273 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Puts the actor into or out of the swimming movement mode and, on a change, runs the start or stop swim action.
+		 * True when the action ran or the actor is in that mode already.
+		 */
+		bool SetSwimming(bool a_swimming)
+		{
+			using func_t = decltype(&Actor::SetSwimming);
+			static REL::Relocation<func_t> func{ REL::RelocationID(987127, 2230399) };  // VR: checked
+			return func(this, a_swimming);
+		}
+
+		/**
+		 * The walk speed of the actor's movement data, in game units a second; 0 without movement data.
+		 */
+		[[nodiscard]] float GetWalkSpeed()
+		{
+			using func_t = decltype(&Actor::GetWalkSpeed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(108143, 2230019) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The run speed of the actor's movement data, in game units a second; 0 without movement data.
+		 */
+		[[nodiscard]] float GetRunSpeed()
+		{
+			using func_t = decltype(&Actor::GetRunSpeed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(640308, 2230018) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Teleports the actor to a place in a cell or worldspace, angles in radians. a_resetAI ends its path, combat and interrupt
+		 * package. Without a_ignoreFollowerRules a player's follower stays put where followers may not warp.
+		 */
+		void WarpTo(const NiPoint3& a_location, float a_heading, float a_pitch, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, bool a_resetAI, bool a_keepInteraction, bool a_ignoreFollowerRules)
+		{
+			using func_t = decltype(&Actor::WarpTo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(728864, 2229712) };  // VR: checked
+			return func(this, a_location, a_heading, a_pitch, a_cell, a_worldSpace, a_resetAI, a_keepInteraction, a_ignoreFollowerRules);
+		}
+
+		/**
+		 * Puts the actor into the faction at a_rank; a member's rank changes to it.
+		 */
+		void AddFaction(TESFaction* a_faction, std::int32_t a_rank)
+		{
+			using func_t = decltype(&Actor::AddFaction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1407968, 2230113) };  // VR: checked
+			return func(this, a_faction, a_rank);
+		}
+
+		/**
+		 * The package the actor's AI process runs; null without a process.
+		 */
+		[[nodiscard]] TESPackage* GetCurrentPackage()
+		{
+			using func_t = decltype(&Actor::GetCurrentPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1578278, 2230164) };  // VR: checked
+			return func(this);
+		}
+
+		[[nodiscard]] bool CanAttackActor(Actor* a_target)
+		{
+			using func_t = decltype(&Actor::CanAttackActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(222464, 2229964) };  // VR: checked
+			return func(this, a_target);
+		}
+
+		/**
+		 * Whether a_target is one of the targets of the actor's combat.
+		 */
+		[[nodiscard]] bool IsInCombatWithActor(Actor* a_target)
+		{
+			using func_t = decltype(&Actor::IsInCombatWithActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1145625, 2231088) };  // VR: checked
+			return func(this, a_target);
+		}
+
+		/**
+		 * How the actor's factions take a_other's. With an AI process the answer is kept in what the actor knows of a_other.
+		 */
+		[[nodiscard]] FIGHT_REACTION GetFactionFightReaction(Actor* a_other)
+		{
+			using func_t = decltype(&Actor::GetFactionFightReaction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1417088, 2230089) };  // VR: checked
+			return func(this, a_other);
+		}
+
+		/**
+		 * Replaces the actor's face archetype keywords with a_archetype and sets its expression to it; null clears them. A keyword
+		 * of another type is not added.
+		 */
+		void ChangeFaceArchetypeExpression(BGSKeyword* a_archetype)
+		{
+			using func_t = decltype(&Actor::ChangeFaceArchetypeExpression);
+			static REL::Relocation<func_t> func{ REL::RelocationID(580944, 2230434) };  // VR: checked
+			return func(this, a_archetype);
+		}
+
+		[[nodiscard]] bool GetMoving()
+		{
+			using func_t = decltype(&Actor::GetMoving);
+			static REL::Relocation<func_t> func{ REL::RelocationID(825392, 2230406) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the animation, not the movement controller, moves the actor.
+		 */
+		[[nodiscard]] bool IsAnimationDriven()
+		{
+			using func_t = decltype(&Actor::IsAnimationDriven);
+			static REL::Relocation<func_t> func{ REL::RelocationID(610409, 2229907) };  // VR: checked
+			return func(this);
+		}
+
+		[[nodiscard]] bool CanMove()
+		{
+			using func_t = decltype(&Actor::CanMove);
+			static REL::Relocation<func_t> func{ REL::RelocationID(810723, 2229901) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The shield the actor has equipped, empty without one.
+		 */
+		[[nodiscard]] BGSObjectInstanceT<TESObjectARMO> GetCurrentShield()
+		{
+			using func_t = decltype(&Actor::GetCurrentShield);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1567941, 2231101) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the actor has the spell from its base, its race or its own added ones.
+		 */
+		[[nodiscard]] bool HasSpell(SpellItem* a_spell)
+		{
+			using func_t = decltype(&Actor::HasSpell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(850247, 2231311) };  // VR: checked
+			return func(this, a_spell);
+		}
+
+		/**
+		 * Has the actor's mover path to within a_radius of a reference. a_avoidNodes may be null.
+		 */
+		bool SetPathfindingGoal(TESObjectREFR* a_goal, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
+		{
+			using func_t = bool (*)(Actor*, TESObjectREFR*, float, BSPathingAvoidNodeArray*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(612394, 2230246) };  // VR: checked
+			return func(this, a_goal, a_radius, a_avoidNodes);
+		}
+
+		/**
+		 * What the actor regains of the value a second.
+		 */
+		[[nodiscard]] float GetRestoreActorValueRate(ActorValueInfo& a_info)
+		{
+			using func_t = decltype(&Actor::GetRestoreActorValueRate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(301180, 2230977) };  // VR: checked
+			return func(this, a_info);
+		}
+
+		/**
+		 * The value over its permanent value, 1 when the permanent value is 0.
+		 */
+		[[nodiscard]] float GetActorValuePercentage(ActorValueInfo& a_info)
+		{
+			using func_t = decltype(&Actor::GetActorValuePercentage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(367786, 2229737) };  // VR: checked
+			return func(this, a_info);
+		}
+
+		/**
+		 * The direction the AI process has the actor move in, in radians; 0 without a process.
+		 */
+		[[nodiscard]] float GetDirection()
+		{
+			using func_t = decltype(&Actor::GetDirection);
+			static REL::Relocation<func_t> func{ REL::RelocationID(279535, 2230411) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The attack state of the weapon in that slot; without a weapon, the actor's melee attack state.
+		 */
+		[[nodiscard]] ATTACK_STATE_ENUM GetAttackState(BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&Actor::GetAttackState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(794373, 2231115) };  // VR: checked
+			return func(this, a_equipIndex);
+		}
+
+		/**
+		 * Turns the actor's AI on or off (kActorFlag_ProcessMe), as Papyrus' EnableAI does. Off, a_pauseVoice pauses its
+		 * dialogue too, until the AI is on again.
+		 */
+		void SetProcessMe(bool a_processMe, bool a_pauseVoice)
+		{
+			using func_t = decltype(&Actor::SetProcessMe);
+			static REL::Relocation<func_t> func{ REL::RelocationID(7551, 2229931) };  // VR: checked
+			return func(this, a_processMe, a_pauseVoice);
+		}
+
+		/**
+		 * Brings an essential actor down, which ends its dialogue; false gets one that is down up again, its health and
+		 * conditions restored.
+		 */
+		void SetEssentialDown(bool a_down)
+		{
+			using func_t = decltype(&Actor::SetEssentialDown);
+			static REL::Relocation<func_t> func{ REL::RelocationID(513258, 2230033) };  // VR: checked
+			return func(this, a_down);
+		}
+
+		/**
+		 * The target of the actor's look; without one it returns false and leaves a_point alone.
+		 */
+		[[nodiscard]] bool GetLookAtTarget(NiPoint3& a_point)
+		{
+			using func_t = decltype(&Actor::GetLookAtTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1201082, 2230288) };  // VR: checked
+			return func(this, a_point);
+		}
+
+		/**
+		 * Whether the actor talks to the player: what its ExtraCanTalkToPlayer says, else its race.
+		 */
+		[[nodiscard]] bool CanTalk()
+		{
+			using func_t = decltype(&Actor::CanTalk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(246421, 2229888) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The bounty of a crime against a_faction, null for the actor's own crime faction; a_value is what was stolen.
+		 */
+		[[nodiscard]] std::uint32_t CalculateCrimeGold(PackageNS::CRIME_TYPE a_crime, TESFaction* a_faction, std::uint32_t a_value)
+		{
+			using func_t = decltype(&Actor::CalculateCrimeGold);
+			static REL::Relocation<func_t> func{ REL::RelocationID(147024, 2230104) };  // VR: checked
+			return func(this, a_crime, a_faction, a_value);
+		}
+
+		/**
+		 * Applies the body morphs' bone scales to the skin under a_root. A null a_root takes the actor's own 3D, a null
+		 * a_scales the actor's own scales.
+		 */
+		void ScaleSkinBones(NiAVObject* a_root, const BSTHashMap<BSFixedString, NiPoint3>* a_scales)
+		{
+			using func_t = decltype(&Actor::ScaleSkinBones);
+			static REL::Relocation<func_t> func{ REL::RelocationID(574183, 2230242) };  // VR: checked
+			return func(this, a_root, a_scales);
+		}
+
+		/**
+		 * The light on the actor on the scale detection uses; 0 without an AI process.
+		 */
+		[[nodiscard]] float CalculateNormalizedLightLevel()
+		{
+			using func_t = decltype(&Actor::CalculateNormalizedLightLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1463827, 2230217) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		NiTFlags<std::uint32_t, Actor>                   niFlags;                      // 2D0
 		float                                            updateTargetTimer;            // 2D4
@@ -4006,6 +4368,8 @@ namespace RE
 	// 32 named bits (incl. kDoNotShowOnStealthMeter at bit 26 — same bit number, different field).
 	enum ActorFlagBits : std::uint32_t
 	{
+		kActorFlag_ProcessMe = 1u << 1,     // the AI runs: Actor::SetProcessMe
+		kActorFlag_VoicePaused = 1u << 20,  // SetProcessMe paused the dialogue
 		kActorFlag_Teammate = 1u << 26,
 	};
 

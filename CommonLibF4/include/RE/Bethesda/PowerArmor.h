@@ -266,6 +266,37 @@ namespace RE
 		}
 
 		inline REL::Relocation<SettingT<GameSettingCollection>*> fNewBatteryCapacity{ REL::RelocationID(1134204, 1134204) };
+
+		/**
+		 * The first fusion core in the inventory of a frame or its wearer, null without one.
+		 */
+		[[nodiscard]] inline TESBoundObject* GetBatteryObject(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&GetBatteryObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(559520, 2219462) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * Drains the fusion core of a frame or its wearer.
+		 */
+		inline void ApplyDamageToBatteryItem(TESObjectREFR& a_ref, float a_damage)
+		{
+			using func_t = decltype(&ApplyDamageToBatteryItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1043966, 2219473) };  // VR: checked
+			return func(a_ref, a_damage);
+		}
+
+		/**
+		 * Marks the actor as entering the frame. Unless a_skipPreload, it also loads the armor's 3D ahead and has the camera
+		 * ignore the frame.
+		 */
+		inline void InitiatePowerArmorEnter(Actor& a_actor, TESObjectREFR& a_furniture, bool a_skipPreload)
+		{
+			using func_t = decltype(&InitiatePowerArmorEnter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1467328, 2219441) };  // VR: checked
+			return func(a_actor, a_furniture, a_skipPreload);
+		}
 	}
 
 	class __declspec(novtable) PowerArmorGeometry :
@@ -309,6 +340,16 @@ namespace RE
 		{
 			using func_t = decltype(&PowerArmorGeometry::ShowPipboyPAGeometry);
 			static REL::Relocation<func_t> func{ REL::VariantID(19066, 2248876, 0x12FD820) };  // VR: tested (VR's own version: the image-space trigger moved into a helper)
+			return func(this);
+		}
+
+		/**
+		 * Updates the gauges of the power armor's HUD.
+		 */
+		void UpdatePowerArmorHUD()
+		{
+			using func_t = decltype(&PowerArmorGeometry::UpdatePowerArmorHUD);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1511766, 2248874) };  // VR: checked
 			return func(this);
 		}
 

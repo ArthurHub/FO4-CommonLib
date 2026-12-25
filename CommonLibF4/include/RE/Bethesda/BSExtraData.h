@@ -679,6 +679,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Sets the name the map shows.
+		 */
+		void SetLocationName(const char* a_name)
+		{
+			using func_t = decltype(&MapMarkerData::SetLocationName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(489722, 2191792) };  // VR: checked
+			return func(this, a_name);
+		}
+
 		// members
 		REX::EnumSet<Flag, std::uint8_t> flags;          // 10 - as the game has them now
 		REX::EnumSet<Flag, std::uint8_t> originalFlags;  // 11 - as the plugin has them (VR: read in game)
@@ -4680,6 +4690,26 @@ namespace RE
 			using func_t = decltype(&ExtraDataList::GetPatrolRefCanBeUsedBy);
 			static REL::Relocation<func_t> func{ REL::RelocationID(17487, 2190441) };  // VR: tested
 			return func(this, a_ref);
+		}
+
+		/**
+		 * Sets ExtraObjectHealth, the health a destructible has left.
+		 */
+		void SetObjectHealth(float a_health)
+		{
+			using func_t = decltype(&ExtraDataList::SetObjectHealth);
+			static REL::Relocation<func_t> func{ REL::RelocationID(759738, 2190519) };  // VR: checked
+			return func(this, a_health);
+		}
+
+		/**
+		 * Sets ExtraMapMarker's data, which the list then owns. Null takes the extra away.
+		 */
+		void SetMapMarkerPtr(MapMarkerData* a_data)
+		{
+			using func_t = decltype(&ExtraDataList::SetMapMarkerPtr);
+			static REL::Relocation<func_t> func{ REL::RelocationID(800062, 2190113) };  // VR: checked
+			return func(this, a_data);
 		}
 
 		// members

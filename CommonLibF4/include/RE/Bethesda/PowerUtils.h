@@ -115,5 +115,35 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(958345, 2195088) };  // VR: tested
 			return func(a_item, a_workshop);
 		}
+
+		/**
+		 * Whether the workshop object makes power, as a generator.
+		 */
+		[[nodiscard]] inline bool ItemGeneratesPower(TESObjectREFR& a_refr)
+		{
+			using func_t = decltype(&ItemGeneratesPower);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1068273, 2195079) };  // VR: checked
+			return func(a_refr);
+		}
+
+		/**
+		 * Whether a_item is near enough to the power radiator a_radiator to be powered without a wire.
+		 */
+		[[nodiscard]] inline bool IsWithinRadiatorRange(TESObjectREFR& a_radiator, TESObjectREFR& a_item)
+		{
+			using func_t = decltype(&IsWithinRadiatorRange);
+			static REL::Relocation<func_t> func{ REL::RelocationID(453585, 2195085) };  // VR: checked
+			return func(a_radiator, a_item);
+		}
+
+		/**
+		 * Connects a_item to the power radiator a_radiator in a_workshop's grids.
+		 */
+		inline void ConnectToRadiator(TESObjectREFR& a_radiator, TESObjectREFR& a_item, Workshop::ExtraData& a_workshop)
+		{
+			using func_t = decltype(&ConnectToRadiator);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1516679, 2195090) };  // VR: checked
+			return func(a_radiator, a_item, a_workshop);
+		}
 	}
 }

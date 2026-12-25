@@ -982,6 +982,101 @@ namespace RE
 			return func(this, a_level);
 		}
 
+		/**
+		 * Whether the player may fast travel now; when not, a_reason gets the game's message. a_travelLocationID is the Pip-Boy map's
+		 * ID of the destination, -1 for none in particular.
+		 */
+		[[nodiscard]] bool CanFastTravel(std::uint32_t a_travelLocationID, BSStringT<char>& a_reason)
+		{
+			using func_t = decltype(&PlayerCharacter::CanFastTravel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(82743, 2232916) };  // VR: checked
+			return func(this, a_travelLocationID, a_reason);
+		}
+
+		/**
+		 * Whether the AI, not the controls, drives the player.
+		 */
+		[[nodiscard]] bool GetUnderAIControl()
+		{
+			using func_t = decltype(&PlayerCharacter::GetUnderAIControl);
+			static REL::Relocation<func_t> func{ REL::RelocationID(63719, 2233042) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the player may sleep or wait now; a_furniture is the bed or chair, or null. a_showMessage tells the player why not.
+		 */
+		[[nodiscard]] bool CanPassTime(TESObjectREFR* a_furniture, bool a_showMessage, bool a_unk3)
+		{
+			using func_t = decltype(&PlayerCharacter::CanPassTime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(763175, 2232915) };  // VR: checked
+			return func(this, a_furniture, a_showMessage, a_unk3);
+		}
+
+		/**
+		 * Has the engine move the player to a_target, which it copies, on a later frame, as a door or a fast travel does.
+		 */
+		void RequestPositionPlayer(const PLAYER_TARGET_LOC& a_target)
+		{
+			using func_t = decltype(&PlayerCharacter::RequestPositionPlayer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(949456, 2232913) };  // VR: checked
+			return func(this, a_target);
+		}
+
+		[[nodiscard]] bool CanEnterIronSights()
+		{
+			using func_t = decltype(&PlayerCharacter::CanEnterIronSights);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1278889, 2233936) };  // VR: checked
+			return func(this);
+		}
+
+		[[nodiscard]] bool CloseEnoughForPlayerToActivate(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&PlayerCharacter::CloseEnoughForPlayerToActivate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(666830, 2233157) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Activates a reference as the activate button does with the one under the crosshair.
+		 */
+		bool ActivateReference(NiPointer<TESObjectREFR>& a_ref)
+		{
+			using func_t = decltype(&PlayerCharacter::ActivateReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(785533, 2233039) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Puts the player's own marker on the map at a_position of a_place, a worldspace or an interior cell.
+		 */
+		void SetPlayerMapMarker(const NiPoint3& a_position, TESForm* a_place)
+		{
+			using func_t = decltype(&PlayerCharacter::SetPlayerMapMarker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(718111, 2233021) };  // VR: checked
+			return func(this, a_position, a_place);
+		}
+
+		/**
+		 * Takes the player's own marker off the map.
+		 */
+		void RemovePlayerMapMarker()
+		{
+			using func_t = decltype(&PlayerCharacter::RemovePlayerMapMarker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(451422, 2233022) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Copies the handles of the player's map markers to a_markers.
+		 */
+		void GetMapMarkerArray(BSScrapArray<ObjectRefHandle>& a_markers)
+		{
+			using func_t = decltype(&PlayerCharacter::GetMapMarkerArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(584286, 2233164) };  // VR: checked
+			return func(this, a_markers);
+		}
+
 		// members
 #ifdef ENABLE_FALLOUT_VR
 		// f4sevr-port: VR layout, read out of Fallout4VR.exe 1.2.72's PlayerCharacter ctor (0xEED4F0),

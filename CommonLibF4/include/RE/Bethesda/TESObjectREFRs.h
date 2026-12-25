@@ -238,6 +238,26 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(973903, 2214535) };  // VR: tested
 			return func(this, a_delta);
 		}
+
+		/**
+		 * Loads a behavior project and makes the holder's graph manager from it; false when it didn't.
+		 */
+		[[nodiscard]] bool CreateAnimationGraphManager(const char* a_projectName)
+		{
+			using func_t = decltype(&IAnimationGraphManagerHolder::CreateAnimationGraphManager);
+			static REL::Relocation<func_t> func{ REL::RelocationID(532453, 2214553) };  // VR: checked
+			return func(this, a_projectName);
+		}
+
+		/**
+		 * Makes the holder's graphs move the nodes under a_root; false without a manager.
+		 */
+		[[nodiscard]] bool SetAnimationGraphTargets(NiAVObject& a_root, bool a_unk2)
+		{
+			using func_t = decltype(&IAnimationGraphManagerHolder::SetAnimationGraphTargets);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1340816, 2214556) };  // VR: checked
+			return func(this, a_root, a_unk2);
+		}
 	};
 	static_assert(sizeof(IAnimationGraphManagerHolder) == 0x8);
 
@@ -928,6 +948,46 @@ namespace RE
 			using func_t = decltype(&BipedAnim::RemoveBipedWeapon);
 			static REL::Relocation<func_t> func{ REL::RelocationID(919473, 2194354) };  // VR: tested
 			return func(this, a_slot, a_queue3DTasks);
+		}
+
+		/**
+		 * Loads and attaches the models of the biped's filled slots.
+		 */
+		void LoadBipedParts()
+		{
+			using func_t = decltype(&BipedAnim::LoadBipedParts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1115125, 2194348) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Hides or shows the segments of a skinned part that the armour in other slots covers.
+		 */
+		void HideShowSkinParts(BSTriShape* a_skin, BIPED_OBJECT a_slot, bool a_hide)
+		{
+			using func_t = decltype(&BipedAnim::HideShowSkinParts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(580514, 2194385) };  // VR: checked
+			return func(this, a_skin, a_slot, a_hide);
+		}
+
+		/**
+		 * Hides the extra geometry of the head that a_slot covers.
+		 */
+		void HideHeadExtraGeometry(BIPED_OBJECT a_slot)
+		{
+			using func_t = decltype(&BipedAnim::HideHeadExtraGeometry);
+			static REL::Relocation<func_t> func{ REL::RelocationID(445574, 2194386) };  // VR: checked
+			return func(this, a_slot);
+		}
+
+		/**
+		 * The slot that holds the requester's shield; null when it wears none.
+		 */
+		[[nodiscard]] BIPOBJECT* GetShieldObject()
+		{
+			using func_t = decltype(&BipedAnim::GetShieldObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(965451, 2194364) };  // VR: checked
+			return func(this);
 		}
 
 		// members
@@ -1895,7 +1955,7 @@ namespace RE
 		}
 
 		/**
-		 * The base object's bound size (TESBoundObject::GetBoundSize), a default when the reference has no base.
+		 * The base object's bound size (TESBoundObject::GetBoundSize), 1 when the reference has no base.
 		 */
 		[[nodiscard]] float GetModelBoundSize() const
 		{
@@ -2252,8 +2312,8 @@ namespace RE
 		}
 
 		/**
-		 * The half extents of the reference's primitive (ExtraPrimitive), else of its multibound data, else a zero
-		 * point; never null.
+		 * The half extents of the reference's primitive (ExtraPrimitive), else a multibound or room marker's of its
+		 * multibound data, else the engine's default of (100, 100, 100): never null, so ask GetPrimitive whether it has any.
 		 */
 		[[nodiscard]] const NiPoint3* GetMultiBoundHalfExtent()
 		{
@@ -2307,7 +2367,7 @@ namespace RE
 		}
 
 		/**
-		 * The height of the base object's bound (its bound max z less its min z), a default without a base.
+		 * The height of the base object's bound (its bound max z less its min z), 1 without a base.
 		 */
 		[[nodiscard]] float GetModelBoundHeight() const
 		{
@@ -2844,6 +2904,137 @@ namespace RE
 
 		[[nodiscard]] Hazard* IsHazard();
 
+		/**
+		 * Gives the reference an owner, an NPC or a faction; null clears it, and a linked door's with it.
+		 */
+		void SetOwner(TESForm* a_owner)
+		{
+			using func_t = decltype(&TESObjectREFR::SetOwner);
+			static REL::Relocation<func_t> func{ REL::RelocationID(750649, 2202623) };  // VR: checked
+			return func(this, a_owner);
+		}
+
+		/**
+		 * Locks the lock the reference has; does nothing without one.
+		 */
+		void Lock()
+		{
+			using func_t = decltype(&TESObjectREFR::Lock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(212444, 2202652) };  // VR: checked
+			return func(this);
+		}
+
+		void RemoveLock()
+		{
+			using func_t = decltype(&TESObjectREFR::RemoveLock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(944514, 2202647) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Takes a_damage off a destructible reference's health.
+		 */
+		void DamageObject(float a_damage, bool a_unk2)
+		{
+			using func_t = decltype(&TESObjectREFR::DamageObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(771685, 2200750) };  // VR: checked
+			return func(this, a_damage, a_unk2);
+		}
+
+		/**
+		 * Whether the reference has the object equipped; a_stackID, when not null, gets its stack.
+		 */
+		[[nodiscard]] bool WearingObject(TESBoundObject* a_object, std::uint32_t* a_stackID)
+		{
+			using func_t = decltype(&TESObjectREFR::WearingObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1079367, 2200933) };  // VR: checked
+			return func(this, a_object, a_stackID);
+		}
+
+		/**
+		 * The activation text the HUD shows for the reference.
+		 */
+		void GetActivateText(BSStringT<char>& a_text)
+		{
+			using func_t = decltype(&TESObjectREFR::GetActivateText);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1077221, 2201128) };  // VR: checked
+			return func(this, a_text);
+		}
+
+		/**
+		 * Whether the furniture has a marker nobody uses.
+		 */
+		[[nodiscard]] bool HasFreeMarker(bool a_unk1)
+		{
+			using func_t = decltype(&TESObjectREFR::HasFreeMarker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(157232, 2202569) };  // VR: checked
+			return func(this, a_unk1);
+		}
+
+		/**
+		 * Marks a marker of the furniture as used by a_actor, or free again. The game passes true for a_unk4.
+		 */
+		void SetMarkerUsed(std::uint32_t a_marker, Actor& a_actor, bool a_used, bool a_unk4)
+		{
+			using func_t = decltype(&TESObjectREFR::SetMarkerUsed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(132520, 2202567) };  // VR: checked
+			return func(this, a_marker, a_actor, a_used, a_unk4);
+		}
+
+		/**
+		 * Whether the reference is shown at a distance: by its own flag or its base object's.
+		 */
+		[[nodiscard]] bool GetVisibleDistant() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetVisibleDistant);
+			static REL::Relocation<func_t> func{ REL::RelocationID(109874, 2200805) };  // VR: checked
+			return func(this);
+		}
+
+		void SetVisibleDistant(bool a_visible)
+		{
+			using func_t = decltype(&TESObjectREFR::SetVisibleDistant);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1425899, 2200806) };  // VR: checked
+			return func(this, a_visible);
+		}
+
+		/**
+		 * Takes the reference's light out of the scene and its extra data; with a_spellEffectLight, the spell effect's.
+		 */
+		void RemoveLight(bool a_spellEffectLight)
+		{
+			using func_t = decltype(&TESObjectREFR::RemoveLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(162205, 2200909) };  // VR: checked
+			return func(this, a_spellEffectLight);
+		}
+
+		/**
+		 * Adds the water of a placed water reference to the water system.
+		 */
+		void AddWaterRefToWaterSystem()
+		{
+			using func_t = decltype(&TESObjectREFR::AddWaterRefToWaterSystem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1524174, 2201187) };  // VR: checked
+			return func(this);
+		}
+
+		void RemoveWaterRefFromWaterSystem()
+		{
+			using func_t = decltype(&TESObjectREFR::RemoveWaterRefFromWaterSystem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(805657, 2201188) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets one angle of data.angle (radians), as SetAngleOnReference does for all three.
+		 */
+		void SetAngleOnReferenceY(float a_angle)
+		{
+			using func_t = decltype(&TESObjectREFR::SetAngleOnReferenceY);
+			static REL::Relocation<func_t> func{ REL::RelocationID(942682, 2201136) };  // VR: checked
+			return func(this, a_angle);
+		}
+
 		// members
 		TESObjectCELL*                 parentCell;     // 0B8
 		OBJ_REFR                       data;           // 0C0
@@ -2924,6 +3115,17 @@ namespace RE
 			using func_t = decltype(&PlaceAtMeFunctionBase);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1492591, 2205194) };  // VR: tested
 			return func(a_target, a_form, a_count, a_position, a_angle, a_healthPercent, a_forcePersist, a_snapToTargetZ);
+		}
+
+		/**
+		 * PlaceAtMeFunctionBase at a_distance units from a_target, on the ground: a_direction 0 in front, 1 behind, 2 left,
+		 * 3 right. It counts from the local transform of a_target's 3D, which for the player isn't where the player is.
+		 */
+		[[nodiscard]] inline ObjectRefHandle PlaceAtMeAtDistance(TESObjectREFR* a_target, TESObject* a_form, std::int32_t a_count, std::int32_t a_distance, std::int32_t a_direction, float a_healthPercent, bool a_forcePersist)
+		{
+			using func_t = decltype(&PlaceAtMeAtDistance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1253853, 2205193) };  // VR: checked
+			return func(a_target, a_form, a_count, a_distance, a_direction, a_healthPercent, a_forcePersist);
 		}
 	}
 

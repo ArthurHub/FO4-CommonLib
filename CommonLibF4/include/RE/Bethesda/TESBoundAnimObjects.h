@@ -52,6 +52,7 @@ namespace RE
 		kType = kNonShadowBox | kNonShadowSpot | kOmniShadow | kHemiShadow | kSpotShadow
 	};
 
+	class BGSTextureSet;
 	class BSLight;
 	class MenuOpenCloseEvent;
 	class NiAVObject;
@@ -291,6 +292,17 @@ namespace RE
 			return func(this, a_ref, a_parent, a_dynamic, a_ignoreRefRadius, a_unk5, a_bsLight, a_unk7, a_noShadows);
 		}
 
+		/**
+		 * Takes the light of a placed light reference away or, with false, gives it back, on the task queue. A light with
+		 * an open animation plays that instead (BGSOpenCloseForm::SetOpenState).
+		 */
+		static void SwitchLight(TESObjectREFR& a_ref, bool a_off)
+		{
+			using func_t = decltype(&TESObjectLIGH::SwitchLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1360621, 2198253) };  // VR: checked
+			return func(a_ref, a_off);
+		}
+
 		// members
 		OBJ_LIGH                data;            // 148
 		float                   fade;            // 180
@@ -386,6 +398,16 @@ namespace RE
 			using func_t = decltype(&TESFurniture::CanSleepOn);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1329538, 2198038) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Whether the furniture's marker is enabled, its bit of furnFlags; false from 22 up.
+		 */
+		[[nodiscard]] bool GetMarkerEnabled(std::uint32_t a_marker) const
+		{
+			using func_t = decltype(&TESFurniture::GetMarkerEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(797927, 2198041) };  // VR: checked
+			return func(this, a_marker);
 		}
 
 		// members
@@ -695,6 +717,87 @@ namespace RE
 		{
 			using func_t = decltype(&TESNPC::Ctor);
 			static REL::Relocation<func_t> func{ REL::RelocationID(459479, 2207351) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Adds a head part. a_skipRaceDefault refuses one the race has by default, with false; a_withExtraParts adds the part's
+		 * extra parts too.
+		 */
+		bool AddHeadPart(BGSHeadPart* a_part, bool a_unk2, bool a_skipRaceDefault, bool a_withExtraParts)
+		{
+			using func_t = decltype(&TESNPC::AddHeadPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(735660, 2207430) };  // VR: checked
+			return func(this, a_part, a_unk2, a_skipRaceDefault, a_withExtraParts);
+		}
+
+		/**
+		 * The hair color, the race's default when the NPC has none of its own.
+		 */
+		[[nodiscard]] BGSColorForm* GetHairColor()
+		{
+			using func_t = decltype(&TESNPC::GetHairColor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1294745, 2207425) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The NPC's head part of a type, null without one.
+		 */
+		[[nodiscard]] BGSHeadPart* GetHeadPart(BGSHeadPart::HeadPartType a_type)
+		{
+			using func_t = decltype(&TESNPC::GetHeadPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(946253, 2207432) };  // VR: checked
+			return func(this, a_type);
+		}
+
+		/**
+		 * Sets one face tint's strength and color. a_tintID is the uniqueID of an entry of the race's tint template.
+		 */
+		void SetTintingData(std::uint16_t a_tintID, float a_value, std::uint32_t a_color)
+		{
+			using func_t = decltype(&TESNPC::SetTintingData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(452734, 2207493) };  // VR: checked
+			return func(this, a_tintID, a_value, a_color);
+		}
+
+		/**
+		 * Sets a face morph slider in the NPC's record. The head has to be rebuilt to show it.
+		 */
+		void SetMorphSliderValue(std::uint32_t a_morphID, float a_value)
+		{
+			using func_t = decltype(&TESNPC::SetMorphSliderValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1432151, 2207410) };  // VR: checked
+			return func(this, a_morphID, a_value);
+		}
+
+		/**
+		 * Sets the transform of a facial bone region in the NPC's record. The head has to be rebuilt to show it.
+		 */
+		void SetFacialBoneRegionTransform(std::uint32_t a_regionID, const BGSCharacterMorph::Transform& a_transform)
+		{
+			using func_t = decltype(&TESNPC::SetFacialBoneRegionTransform);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1125036, 2207413) };  // VR: checked
+			return func(this, a_regionID, a_transform);
+		}
+
+		/**
+		 * Sets the value of a body morph region in the NPC's record.
+		 */
+		void SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION a_region, float a_value)
+		{
+			using func_t = decltype(&TESNPC::SetBodyMorphRegionValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(40147, 2207498) };  // VR: checked
+			return func(this, a_region, a_value);
+		}
+
+		/**
+		 * The texture set of the NPC's body skin; null without one.
+		 */
+		[[nodiscard]] BGSTextureSet* GetBodyTextureSet()
+		{
+			using func_t = decltype(&TESNPC::GetBodyTextureSet);
+			static REL::Relocation<func_t> func{ REL::RelocationID(891341, 2207436) };  // VR: checked
 			return func(this);
 		}
 

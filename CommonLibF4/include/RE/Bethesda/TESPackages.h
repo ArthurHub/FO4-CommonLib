@@ -10,6 +10,8 @@
 
 namespace RE
 {
+	enum class PTYPE : std::int32_t;
+
 	enum class PACK_EVENT_ACTION_TYPE
 	{
 		kBegin = 0,
@@ -170,6 +172,56 @@ namespace RE
 		{
 			static REL::Relocation<const std::int32_t* const*> lists{ REL::RelocationID(476717, 2664288) };  // VR: tested
 			return lists.get();
+		}
+
+		/**
+		 * Makes a package of the type's own class on the game's heap, without a form ID.
+		 */
+		[[nodiscard]] static TESPackage* CreatePackage(PTYPE a_type)
+		{
+			using func_t = decltype(&TESPackage::CreatePackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(884776, 2211661) };  // VR: checked
+			return func(a_type);
+		}
+
+		/**
+		 * Changes the package's type and drops the data and target the new type has no use for.
+		 */
+		void SetPackType(PTYPE a_type)
+		{
+			using func_t = decltype(&TESPackage::SetPackType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(308433, 2211680) };  // VR: checked
+			return func(this, a_type);
+		}
+
+		/**
+		 * Copies a_location into the package; null removes the package's.
+		 */
+		void SetPackageLocation(PackageLocation* a_location)
+		{
+			using func_t = decltype(&TESPackage::SetPackageLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210699, 2211681) };  // VR: checked
+			return func(this, a_location);
+		}
+
+		/**
+		 * Copies a_target into the package; null removes the package's.
+		 */
+		void SetPackageTarget(PackageTarget* a_target)
+		{
+			using func_t = decltype(&TESPackage::SetPackageTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(464110, 2211683) };  // VR: checked
+			return func(this, a_target);
+		}
+
+		/**
+		 * Whether the actor may run the package now.
+		 */
+		[[nodiscard]] bool QualifyAsCurrentPackage(Actor* a_actor)
+		{
+			using func_t = decltype(&TESPackage::QualifyAsCurrentPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(337771, 2211747) };  // VR: checked
+			return func(this, a_actor);
 		}
 
 		// members

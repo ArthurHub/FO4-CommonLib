@@ -1221,6 +1221,26 @@ namespace RE
 			return func(this, a_distance, a_seconds);
 		}
 
+		/**
+		 * Warps the character to a position in game units (SetPositionImpl).
+		 */
+		void SetPosition(const NiPoint3& a_position)
+		{
+			using func_t = decltype(&bhkCharacterController::SetPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(286114, 2278185) };  // VR: checked
+			return func(this, a_position);
+		}
+
+		/**
+		 * Sets the collision group of the character's filter.
+		 */
+		void SetCollisionGroup(std::uint32_t a_group)
+		{
+			using func_t = decltype(&bhkCharacterController::SetCollisionGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(801609, 2278192) };  // VR: checked
+			return func(this, a_group);
+		}
+
 		// members
 		hkVector4f                                                             forwardVec;                 // 140
 		hkStepInfo                                                             stepInfo;                   // 150

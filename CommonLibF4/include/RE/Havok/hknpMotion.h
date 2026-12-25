@@ -143,6 +143,16 @@ namespace RE
 		// a DIFFERENT Havok struct. They were incorrectly placed in hknpMotion.
 		// Name confirmed by Havok SDK hknpPatches.cxx line 1335: "previousStepAngularVelocity"
 		hkVector4f previousStepAngularVelocity;  // 70
+
+		/**
+		 * The world velocity of a world-space point of the body, its spin included. Havok units.
+		 */
+		void getPointVelocity(const hkVector4f& a_point, hkVector4f& a_velocity) const
+		{
+			using func_t = decltype(&hknpMotion::getPointVelocity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1517161, 2258598) };  // VR: checked
+			return func(this, a_point, a_velocity);
+		}
 	};
 	static_assert(sizeof(hknpMotion) == 0x80);
 

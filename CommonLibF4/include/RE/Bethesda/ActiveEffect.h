@@ -102,6 +102,26 @@ namespace RE
 
 		[[nodiscard]] Actor* GetTargetActor() const;
 
+		/**
+		 * Marks the effect dispelled. Its next update ends it; a_force, or a paused game, ends it now.
+		 */
+		void Dispel(bool a_force)
+		{
+			using func_t = decltype(&ActiveEffect::Dispel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(178839, 2226002) };  // VR: checked
+			return func(this, a_force);
+		}
+
+		/**
+		 * The magnitude now, with the effect's taper.
+		 */
+		[[nodiscard]] float GetMagnitude()
+		{
+			using func_t = decltype(&ActiveEffect::GetMagnitude);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1349415, 2225998) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		ActiveEffectReferenceEffectController                   hitEffectController;  // 10
 		BSSoundHandle                                           persistentSound;      // 30

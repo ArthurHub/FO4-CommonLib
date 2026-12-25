@@ -5,6 +5,7 @@ namespace RE
 	enum class COL_LAYER : std::uint32_t;
 	enum class DEFAULT_OBJECT;
 
+	class BGSMaterialSwap;
 	class BGSTextureSet;
 	class BSGeometry;
 	class BSPackedTask;
@@ -165,6 +166,16 @@ namespace RE
 			using func_t = decltype(&TaskQueueInterface::TaskUnpackFunc);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1546751, 2229323) };  // VR: tested
 			return func(a_task);
+		}
+
+		/**
+		 * Queues applying a material swap to the geometry under a_root.
+		 */
+		void QueueApplyMaterialSwap(NiAVObject* a_root, BGSMaterialSwap* a_swap, float a_colorRemap, bool a_unk4, bool a_unk5)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueApplyMaterialSwap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1311077, 2229312) };  // VR: checked
+			return func(this, a_root, a_swap, a_colorRemap, a_unk4, a_unk5);
 		}
 
 		// members

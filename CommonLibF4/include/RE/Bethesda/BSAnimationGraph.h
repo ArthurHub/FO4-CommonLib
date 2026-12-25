@@ -230,6 +230,16 @@ namespace RE
 		};
 		static_assert(sizeof(DependentManagerSmartPtr) == 0x08);
 
+		/**
+		 * Sends an animation event to the manager's graphs; returns how many took it.
+		 */
+		[[nodiscard]] std::uint32_t ProcessGraphEvent(const BSFixedString& a_event)
+		{
+			using func_t = decltype(&BSAnimationGraphManager::ProcessGraphEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1199489, 2256664) };  // VR: checked
+			return func(this, a_event);
+		}
+
 		// members
 		BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>     boundChannel;          // 10
 		BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>     bumpedChannel;         // 28

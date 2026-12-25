@@ -286,6 +286,38 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(400654, 2209031, 0x64EF70) };  // VR: tested
 			return func(a_level, a_otherLevel);
 		}
+
+		/**
+		 * The damage a second the combat AI expects of a weapon.
+		 */
+		[[nodiscard]] inline float CalcCombatWeaponDPS(TESForm* a_attacker, TESForm* a_target, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, TESAmmo* a_ammo, TESCombatStyle* a_style)
+		{
+			using func_t = decltype(&CalcCombatWeaponDPS);
+			static REL::Relocation<func_t> func{ REL::RelocationID(102673, 2209005) };  // VR: checked
+			return func(a_attacker, a_target, a_weapon, a_ammo, a_style);
+		}
+
+		/**
+		 * The damage multiplier of a hit at a_distance: 1 within the weapon's minimum range, falling to its out of range
+		 * multiplier at the maximum one. The attacker's perks, null for none, scale both ranges.
+		 */
+		[[nodiscard]] inline float CalcWeaponRangeDamageMult(Actor* a_attacker, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, float a_distance)
+		{
+			using func_t = decltype(&CalcWeaponRangeDamageMult);
+			static REL::Relocation<func_t> func{ REL::RelocationID(394672, 2209044) };  // VR: checked
+			return func(a_attacker, a_weapon, a_distance);
+		}
+
+		/**
+		 * The player's chance to hit a_bodyPart of a_target with a_weapon, as V.A.T.S. shows it. The weapon goes by value: the
+		 * engine destroys the copy it is given.
+		 */
+		[[nodiscard]] inline float GetVATSChanceToHit(TESObjectREFR& a_target, BGSObjectInstanceT<TESObjectWEAP> a_weapon, BGSBodyPart* a_bodyPart, float a_unk4)
+		{
+			using func_t = decltype(&GetVATSChanceToHit);
+			static REL::Relocation<func_t> func{ REL::VariantID(984570, 2209034, 0x64F200) };  // VR: checked
+			return func(a_target, a_weapon, a_bodyPart, a_unk4);
+		}
 	}
 
 	namespace AiFormulas

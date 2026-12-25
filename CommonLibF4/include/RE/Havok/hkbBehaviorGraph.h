@@ -37,6 +37,16 @@ namespace RE
 			return func(this, a_nodeTemplate);
 		}
 
+		/**
+		 * Moves an active generator of the graph to a_localTime seconds.
+		 */
+		void setActiveGeneratorLocalTime(const hkbContext& a_context, hkbGenerator* a_generator, float a_localTime)
+		{
+			using func_t = decltype(&hkbBehaviorGraph::setActiveGeneratorLocalTime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(992878, 2260451) };  // VR: checked
+			return func(this, a_context, a_generator, a_localTime);
+		}
+
 		// members
 		std::int8_t                       variableMode;                               // 088
 		hkArray<std::uint16_t>            uniqueIdPool;                               // 090

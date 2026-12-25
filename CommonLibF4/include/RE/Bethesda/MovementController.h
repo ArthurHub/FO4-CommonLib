@@ -10,6 +10,12 @@
 
 namespace RE
 {
+	class BSPathingAvoidNodeArray;
+	class NiPoint3;
+	class TESObjectCELL;
+	class TESObjectREFR;
+	class TESWorldSpace;
+
 	class Actor;
 	class MovementControllerNullDataTracker;
 	struct MovementHandlerOutputDataLargeDelta;
@@ -108,6 +114,23 @@ namespace RE
 
 		F4_HEAP_REDEFINE_NEW(MovementControllerNPC);
 
+		/**
+		 * Has the player's controls move the actor and sets controlsDriven.
+		 */
+		void SetControlsDriven()
+		{
+			using func_t = decltype(&MovementControllerNPC::SetControlsDriven);
+			static REL::Relocation<func_t> func{ REL::RelocationID(842620, 2234387) };  // VR: checked
+			return func(this);
+		}
+
+		[[nodiscard]] bool GetControlsDriven()
+		{
+			using func_t = decltype(&MovementControllerNPC::GetControlsDriven);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1360499, 2234389) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSSpinLock                                 messagesLock;  // 150 - ProcessMessages holds it while it takes the queue
 		BSTArray<BSTSmartPointer<MovementMessage>> messages;      // 158 - the queue ProcessMessages empties
@@ -134,6 +157,50 @@ namespace RE
 		virtual ~ActorMover();  // 00
 
 		F4_HEAP_REDEFINE_NEW(ActorMover);
+
+		/**
+		 * Paths to within a_radius of a reference. Returns whether the movement controller took the request.
+		 */
+		bool SetGoal(TESObjectREFR* a_goal, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
+		{
+			using func_t = bool (*)(ActorMover*, TESObjectREFR*, float, BSPathingAvoidNodeArray*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438155, 2234291) };  // VR: checked
+			return func(this, a_goal, a_radius, a_avoidNodes);
+		}
+
+		/**
+		 * Paths to within a_radius of a place. Returns whether the movement controller took the request.
+		 */
+		bool SetGoal(const NiPoint3& a_goal, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
+		{
+			using func_t = bool (*)(ActorMover*, const NiPoint3&, TESObjectCELL*, TESWorldSpace*, float, BSPathingAvoidNodeArray*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1026812, 2234290) };  // VR: checked
+			return func(this, a_goal, a_cell, a_worldSpace, a_radius, a_avoidNodes);
+		}
+
+		/**
+		 * Drops the actor's path.
+		 */
+		void ClearPath()
+		{
+			using func_t = decltype(&ActorMover::ClearPath);
+			static REL::Relocation<func_t> func{ REL::RelocationID(903222, 2234297) };  // VR: checked
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsPathing()
+		{
+			using func_t = decltype(&ActorMover::IsPathing);
+			static REL::Relocation<func_t> func{ REL::RelocationID(203246, 2234312) };  // VR: checked
+			return func(this);
+		}
+
+		[[nodiscard]] bool IsPathValid()
+		{
+			using func_t = decltype(&ActorMover::IsPathValid);
+			static REL::Relocation<func_t> func{ REL::RelocationID(800997, 2234314) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		Actor* actor;  // 08

@@ -8,6 +8,7 @@
 namespace RE
 {
 	class SyncQueueObj;
+	class TESEffectShader;
 
 	class __declspec(novtable) ProcessLists :
 		public BSTEventSink<PositionPlayerEvent>,  // 000
@@ -155,6 +156,16 @@ namespace RE
 			using func_t = decltype(&ProcessLists::UpdateClothLOD);
 			static REL::Relocation<func_t> func{ REL::RelocationID(440241, 2234079) };  // VR: tested
 			return func(this, a_actor, a_distanceSquared, a_arg3, a_count, a_timing);
+		}
+
+		/**
+		 * Ends the effects of a_shader on a reference.
+		 */
+		void FinishShaderEffect(TESObjectREFR* a_ref, TESEffectShader* a_shader)
+		{
+			using func_t = decltype(&ProcessLists::FinishShaderEffect);
+			static REL::Relocation<func_t> func{ REL::RelocationID(631860, 2234097) };  // VR: checked
+			return func(this, a_ref, a_shader);
 		}
 
 		// members

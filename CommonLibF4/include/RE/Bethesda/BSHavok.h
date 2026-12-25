@@ -110,6 +110,7 @@ namespace RE
 	class hclBSWorld;
 	class hkbnpPhysicsInterface;
 	class hknpPhysicsSystem;
+	class hknpShape;
 	class hknpWorld;
 	class hkTaskGraph;
 	class hknpSolverData;
@@ -566,6 +567,16 @@ namespace RE
 			using func_t = decltype(&SetLayer);
 			static REL::Relocation<func_t> func{ REL::RelocationID(715635, 2278105) };  // VR: tested
 			return func(a_object, a_layer);
+		}
+
+		/**
+		 * A scaled copy of a collision shape.
+		 */
+		[[nodiscard]] inline hknpShape* ScaleShape(const hknpShape& a_shape, const hkVector4f& a_scale)
+		{
+			using func_t = decltype(&ScaleShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(401718, 2278116) };  // VR: checked
+			return func(a_shape, a_scale);
 		}
 	}
 

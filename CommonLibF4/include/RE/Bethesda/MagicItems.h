@@ -72,6 +72,36 @@ namespace RE
 			return func(this, a_caster);
 		}
 
+		/**
+		 * Sets the magnitude and the cost with it; false for a negative one or an effect without a magnitude.
+		 */
+		bool SetMagnitude(float a_magnitude)
+		{
+			using func_t = decltype(&EffectItem::SetMagnitude);
+			static REL::Relocation<func_t> func{ REL::VariantID(365771, 2189601, 0x6DE20) };  // VR: checked
+			return func(this, a_magnitude);
+		}
+
+		/**
+		 * Sets the area and the cost with it; false for a negative one or an effect without an area.
+		 */
+		bool SetArea(std::int32_t a_area)
+		{
+			using func_t = decltype(&EffectItem::SetArea);
+			static REL::Relocation<func_t> func{ REL::VariantID(1415883, 2189603, 0x6DE80) };  // VR: checked
+			return func(this, a_area);
+		}
+
+		/**
+		 * Sets the duration, in seconds, and the cost with it; false for a negative one or an effect without a duration.
+		 */
+		bool SetDuration(std::int32_t a_duration)
+		{
+			using func_t = decltype(&EffectItem::SetDuration);
+			static REL::Relocation<func_t> func{ REL::VariantID(884031, 2189605, 0x6DEE0) };  // VR: checked
+			return func(this, a_duration);
+		}
+
 		// members
 		EffectItemData data;           // 00
 		EffectSetting* effectSetting;  // 10

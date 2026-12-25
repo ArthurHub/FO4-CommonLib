@@ -2766,6 +2766,25 @@ namespace RE
 	};
 	static_assert(sizeof(TESTopicInfoEvent) == 0x20);
 
+	/**
+	 * Sent for a reference that is in a trigger volume, between the trigger's enter and leave events.
+	 */
+	struct TESTriggerEvent
+	{
+	public:
+		[[nodiscard]] static BSTEventSource<TESTriggerEvent>* GetEventSource()
+		{
+			using func_t = decltype(&TESTriggerEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::VariantID(762621, 2201879, 0x42C910) };  // VR: checked
+			return func();
+		}
+
+		// members
+		NiPointer<TESObjectREFR> unk00;  // 00
+		NiPointer<TESObjectREFR> unk08;  // 08
+	};
+	static_assert(sizeof(TESTriggerEvent) == 0x10);
+
 	struct TESTriggerEnterEvent
 	{
 	public:
@@ -3761,7 +3780,7 @@ namespace RE
 		BSFixedString sound;     // 08
 		bool          throttle;  // 10
 		bool          warning;   // 11
-		bool          unk12;     // 12 - SendHUDMessage::ShowHUDMessage sends false
+		bool          unk12;     // 12 - SendHUDMessage::ShowHUDMessage sends false, ShowRadioMessage true
 	};
 	static_assert(sizeof(ShowHUDMessageEvent) == 0x18);
 

@@ -99,5 +99,35 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(976736, 2227193) };  // VR: tested
 			return func(a_actor);
 		}
+
+		/**
+		 * Replaces the actor's animation archetype keyword, null for none. False when it has that one already.
+		 */
+		inline bool ChangeAnimArchetype(Actor& a_actor, BGSKeyword* a_archetype)
+		{
+			using func_t = decltype(&ChangeAnimArchetype);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1100772, 2227185) };  // VR: checked
+			return func(a_actor, a_archetype);
+		}
+
+		/**
+		 * The node under a_root that the actor's body part data names for a limb: its nodeName, or its targetName with a_targetNode.
+		 */
+		[[nodiscard]] inline NiAVObject* GetBodyPart3D(Actor& a_actor, NiAVObject& a_root, const BGSBodyPartDefs::LIMB_ENUM& a_limb, bool a_targetNode)
+		{
+			using func_t = decltype(&GetBodyPart3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(157573, 2227181) };  // VR: checked
+			return func(a_actor, a_root, a_limb, a_targetNode);
+		}
+
+		/**
+		 * The other actor of the paired animation a_actor plays; null without one.
+		 */
+		[[nodiscard]] inline Actor* GetSynchronizedAnimationPartner(Actor& a_actor)
+		{
+			using func_t = decltype(&GetSynchronizedAnimationPartner);
+			static REL::Relocation<func_t> func{ REL::RelocationID(217197, 2227199) };  // VR: checked
+			return func(a_actor);
+		}
 	}
 }
