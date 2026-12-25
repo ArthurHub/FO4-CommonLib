@@ -4354,6 +4354,58 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether the actor would attack a_target on sight. a_targetInCombat takes the target as in combat with the actor (1) or
+		 * not (0); -1 finds out and keeps the answer for the frame. False for itself, the dead and actors no one may fight.
+		 */
+		[[nodiscard]] bool GetShouldAttackActor(Actor* a_target, std::int8_t a_targetInCombat = -1)
+		{
+			using func_t = decltype(&Actor::GetShouldAttackActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(35540, 2229965) };  // VR: checked
+			return func(this, a_target, a_targetInCombat);
+		}
+
+		/**
+		 * Whether the actor would join a_other's fight: its assistance and how it stands to a_other.
+		 */
+		[[nodiscard]] bool GetShouldHelp(Actor* a_other)
+		{
+			using func_t = decltype(&Actor::GetShouldHelp);
+			static REL::Relocation<func_t> func{ REL::RelocationID(139735, 2229967) };  // VR: checked
+			return func(this, a_other);
+		}
+
+		/**
+		 * Whether an attack a_attacker starts now should be the one that kills the actor. In VATS it is what the queued shot
+		 * was worked out to do.
+		 */
+		[[nodiscard]] bool ShouldAttackKillActor(Actor* a_attacker)
+		{
+			using func_t = decltype(&Actor::ShouldAttackKillActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(885769, 2231076) };  // VR: checked
+			return func(this, a_attacker);
+		}
+
+		/**
+		 * GetFactionFightReaction worked out again. With a_factionsOnly the player's crimes don't count.
+		 */
+		[[nodiscard]] FIGHT_REACTION CalculateFactionFightReaction(Actor* a_other, bool a_factionsOnly)
+		{
+			using func_t = decltype(&Actor::CalculateFactionFightReaction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(339469, 2230091) };  // VR: checked
+			return func(this, a_other, a_factionsOnly);
+		}
+
+		/**
+		 * Has the combat style, and a fight that goes on, follow what changed on the actor.
+		 */
+		void UpdateCombatData()
+		{
+			using func_t = decltype(&Actor::UpdateCombatData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1219317, 2229666) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		NiTFlags<std::uint32_t, Actor>                   niFlags;                      // 2D0
 		float                                            updateTargetTimer;            // 2D4

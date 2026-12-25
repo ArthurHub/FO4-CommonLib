@@ -66,6 +66,7 @@ set(SOURCES
 	include/RE/Bethesda/BGSTextureSet.h
 	include/RE/Bethesda/BGSTypedItem.h
 	include/RE/Bethesda/BGSWaterUpdateI.h
+	include/RE/Bethesda/BGSWorldLocation.h
 	include/RE/Bethesda/BGSZoneTargetListener.h
 	include/RE/Bethesda/BNETSystem.h
 	include/RE/Bethesda/BNet.h
@@ -311,7 +312,9 @@ set(SOURCES
 	include/RE/Bethesda/CombatBehaviorTree.h
 	include/RE/Bethesda/CombatBehaviorTreeNode.h
 	include/RE/Bethesda/CombatBlackboardMemberBase.h
+	include/RE/Bethesda/CombatController.h
 	include/RE/Bethesda/CombatFormulas.h
+	include/RE/Bethesda/CombatGroup.h
 	include/RE/Bethesda/CombatObject.h
 	include/RE/Bethesda/CombatQueuedEvent.h
 	include/RE/Bethesda/Console.h

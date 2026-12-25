@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BGSInventoryItem.h"
+#include "RE/Bethesda/BGSWorldLocation.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSModelDB.h"
 #include "RE/Bethesda/BSSoundHandle.h"
@@ -3082,6 +3083,16 @@ namespace RE
 		{
 			using func_t = decltype(&TESObjectREFR::MustBeVisibleDistant);
 			static REL::Relocation<func_t> func{ REL::RelocationID(375876, 2200804) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The reference's position with its worldspace, or its cell inside.
+		 */
+		[[nodiscard]] BGSWorldLocation GetWorldLocation()
+		{
+			using func_t = decltype(&TESObjectREFR::GetWorldLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(531693, 2201132) };  // VR: checked
 			return func(this);
 		}
 

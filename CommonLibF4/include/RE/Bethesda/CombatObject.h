@@ -5,6 +5,10 @@
 
 namespace RE
 {
+	class Actor;
+	class CombatController;
+	class NiPoint3;
+
 	class BGSLoadFormBuffer;
 	class BGSLoadGameBuffer;
 	class BGSSaveFormBuffer;
@@ -389,6 +393,16 @@ namespace RE
 		virtual void                 Unk_0E();                                                                                               // 0E
 		virtual CombatAimController* Clone();                                                                                                // 0F
 		virtual void                 Unk_10();                                                                                               // 10
+
+		/**
+		 * Points the controller at a world position from now on; what updates the controller may set another.
+		 */
+		void SetAim(const NiPoint3& a_point)
+		{
+			using func_t = decltype(&CombatAimController::SetAim);
+			static REL::Relocation<func_t> func{ REL::RelocationID(864030, 2237321) };  // VR: checked
+			return func(this, a_point);
+		}
 
 		// members
 		std::uint8_t unk10[0x30];  // 10
@@ -928,6 +942,17 @@ namespace RE
 		virtual void Unk_06();                 // 06
 		virtual void ClearCombatController();  // 07 - PDB: CombatTargetSelectorStandard::ClearCombatController(void)
 		virtual void FinishLoadGame();         // 08 - PDB: CombatTargetSelectorStandard::FinishLoadGame(BGSLoadGameBuffer*)
+
+		/**
+		 * Whether a_attacker may take a_target as its target: valid for its group, in the same space and, for an actor kept to an
+		 * encounter zone, inside it.
+		 */
+		[[nodiscard]] static bool IsValidTarget(Actor* a_attacker, Actor* a_target)
+		{
+			using func_t = decltype(&CombatTargetSelector::IsValidTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(491731, 2240416) };  // VR: checked
+			return func(a_attacker, a_target);
+		}
 
 		// members
 		std::uint8_t unk10[0x18];  // 10
