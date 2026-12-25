@@ -234,9 +234,19 @@ namespace RE
 		// virtuals. False when ShouldUpdateAnimation says no or there is no manager.
 		bool UpdateAnimationGraphManager(float a_delta)
 		{
-			using func_t = decltype(&IAnimationGraphManagerHolder::UpdateAnimationGraphManager);
+			using func_t = bool (IAnimationGraphManagerHolder::*)(float);
 			static REL::Relocation<func_t> func{ REL::RelocationID(973903, 2214535) };  // VR: tested
 			return func(this, a_delta);
+		}
+
+		/**
+		 * The same update with the caller's own update data.
+		 */
+		[[nodiscard]] bool UpdateAnimationGraphManager(BSAnimationUpdateData& a_data)
+		{
+			using func_t = bool (IAnimationGraphManagerHolder::*)(BSAnimationUpdateData&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492656, 2214536) };  // VR: checked
+			return func(this, a_data);
 		}
 
 		/**
