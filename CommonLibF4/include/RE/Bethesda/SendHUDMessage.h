@@ -62,7 +62,7 @@ namespace RE
 		inline void ShowPerkVaultBoyOnHUD(const BSFixedString& a_swf, BGSSoundDescriptorForm* a_sound)
 		{
 			using func_t = decltype(&ShowPerkVaultBoyOnHUD);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1356846, 2222475) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1356846, 2222475) };  // VR: tested
 			return func(a_swf, a_sound);
 		}
 

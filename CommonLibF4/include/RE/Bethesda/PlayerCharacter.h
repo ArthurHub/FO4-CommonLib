@@ -642,7 +642,7 @@ namespace RE
 		void QueueFastTravel(const ObjectRefHandle& a_marker, bool a_allowAutoSave)
 		{
 			using func_t = decltype(&PlayerCharacter::QueueFastTravel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(556824, 2232918) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(556824, 2232918) };  // VR: tested
 			return func(this, a_marker, a_allowAutoSave);
 		}
 

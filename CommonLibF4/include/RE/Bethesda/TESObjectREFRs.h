@@ -245,7 +245,7 @@ namespace RE
 		[[nodiscard]] bool UpdateAnimationGraphManager(BSAnimationUpdateData& a_data)
 		{
 			using func_t = bool (IAnimationGraphManagerHolder::*)(BSAnimationUpdateData&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1492656, 2214536) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492656, 2214536) };  // VR: tested
 			return func(this, a_data);
 		}
 
@@ -976,7 +976,7 @@ namespace RE
 		void HideShowSkinParts(BSTriShape* a_skin, BIPED_OBJECT a_slot, bool a_hide)
 		{
 			using func_t = decltype(&BipedAnim::HideShowSkinParts);
-			static REL::Relocation<func_t> func{ REL::RelocationID(580514, 2194385) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(580514, 2194385) };  // VR: tested
 			return func(this, a_skin, a_slot, a_hide);
 		}
 
@@ -986,7 +986,7 @@ namespace RE
 		void HideHeadExtraGeometry(BIPED_OBJECT a_slot)
 		{
 			using func_t = decltype(&BipedAnim::HideHeadExtraGeometry);
-			static REL::Relocation<func_t> func{ REL::RelocationID(445574, 2194386) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(445574, 2194386) };  // VR: tested
 			return func(this, a_slot);
 		}
 
@@ -3031,7 +3031,7 @@ namespace RE
 		void RemoveWaterRefFromWaterSystem()
 		{
 			using func_t = decltype(&TESObjectREFR::RemoveWaterRefFromWaterSystem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(805657, 2201188) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(805657, 2201188) };  // VR: tested
 			return func(this);
 		}
 

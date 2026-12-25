@@ -710,7 +710,7 @@ namespace RE
 		void EndSaveLoad()
 		{
 			using func_t = decltype(&GameVM::EndSaveLoad);
-			static REL::Relocation<func_t> func{ REL::RelocationID(17473, 2251329) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(17473, 2251329) };  // VR: tested
 			return func(this);
 		}
 
@@ -772,7 +772,7 @@ namespace RE
 		void DumpRunningStacksToLog()
 		{
 			using func_t = decltype(&GameVM::DumpRunningStacksToLog);
-			static REL::Relocation<func_t> func{ REL::RelocationID(308336, 2251333) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(308336, 2251333) };  // VR: tested
 			return func(this);
 		}
 

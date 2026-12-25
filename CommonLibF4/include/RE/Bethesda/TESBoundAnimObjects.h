@@ -727,7 +727,7 @@ namespace RE
 		bool AddHeadPart(BGSHeadPart* a_part, bool a_unk2, bool a_skipRaceDefault, bool a_withExtraParts)
 		{
 			using func_t = decltype(&TESNPC::AddHeadPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(735660, 2207430) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(735660, 2207430) };  // VR: tested
 			return func(this, a_part, a_unk2, a_skipRaceDefault, a_withExtraParts);
 		}
 

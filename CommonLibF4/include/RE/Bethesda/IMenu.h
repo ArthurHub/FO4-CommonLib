@@ -2046,7 +2046,7 @@ namespace RE
 		static void PlayHolotape(TESBoundObject* a_holotape)
 		{
 			using func_t = decltype(&PipboyInventoryMenu::PlayHolotape);
-			static REL::Relocation<func_t> func{ REL::RelocationID(634650, 2224169) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(634650, 2224169) };  // VR: tested
 			return func(a_holotape);
 		}
 
@@ -2553,7 +2553,7 @@ namespace RE
 		inline void SetButtonText(std::uint8_t a_button, const BSStringT<char>& a_text, std::uint8_t a_challenge, bool a_unk4)
 		{
 			using func_t = decltype(&SetButtonText);
-			static REL::Relocation<func_t> func{ REL::RelocationID(643840, 2249662) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(643840, 2249662) };  // VR: tested
 			return func(a_button, a_text, a_challenge, a_unk4);
 		}
 
@@ -2563,7 +2563,7 @@ namespace RE
 		inline void ShowButtons()
 		{
 			using func_t = decltype(&ShowButtons);
-			static REL::Relocation<func_t> func{ REL::VariantID(191452, 2249663, 0x13395E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(191452, 2249663, 0x13395E0) };  // VR: tested
 			return func();
 		}
 	}

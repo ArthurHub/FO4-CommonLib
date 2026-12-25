@@ -295,7 +295,7 @@ namespace RE
 		inline void InitiatePowerArmorEnter(Actor& a_actor, TESObjectREFR& a_furniture, bool a_skipPreload)
 		{
 			using func_t = decltype(&InitiatePowerArmorEnter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1467328, 2219441) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1467328, 2219441) };  // VR: tested
 			return func(a_actor, a_furniture, a_skipPreload);
 		}
 	}

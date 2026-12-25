@@ -420,7 +420,7 @@ namespace RE
 		void LoadInterior(TESObjectCELL* a_cell, const NiPoint3* a_position)
 		{
 			using func_t = decltype(&TES::LoadInterior);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1096651, 2192047) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1096651, 2192047) };  // VR: tested
 			return func(this, a_cell, a_position);
 		}
 

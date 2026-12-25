@@ -210,7 +210,7 @@ namespace RE
 		static void DoBeforeNewOrLoad()
 		{
 			using func_t = decltype(&Main::DoBeforeNewOrLoad);
-			static REL::Relocation<func_t> func{ REL::RelocationID(17, 2228951) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(17, 2228951) };  // VR: tested
 			return func();
 		}
 

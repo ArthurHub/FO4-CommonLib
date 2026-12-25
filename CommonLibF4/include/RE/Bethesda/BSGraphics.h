@@ -782,7 +782,7 @@ namespace RE
 			void IncRef(TriShape* a_shape)
 			{
 				using func_t = void (BSGraphics::Renderer::*)(TriShape*);
-				static REL::Relocation<func_t> func{ REL::RelocationID(601225, 2276850) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(601225, 2276850) };  // VR: tested
 				return func(this, a_shape);
 			}
 
@@ -792,7 +792,7 @@ namespace RE
 			void DecRef(TriShape* a_shape)
 			{
 				using func_t = void (BSGraphics::Renderer::*)(TriShape*);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1039714, 2276851) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1039714, 2276851) };  // VR: tested
 				return func(this, a_shape);
 			}
 

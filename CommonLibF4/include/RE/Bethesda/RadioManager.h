@@ -62,7 +62,7 @@ namespace RE::RadioManager
 	inline void UnregisterRadioReceiver(TESObjectREFR& a_ref)
 	{
 		using func_t = decltype(&UnregisterRadioReceiver);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1146467, 2227665) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1146467, 2227665) };  // VR: tested
 		return func(a_ref);
 	}
 }

@@ -142,7 +142,7 @@ namespace RE
 		[[nodiscard]] bool AddWater(NiAVObject* a_object, TESWaterForm* a_form, float a_height, BSTArray<NiPointer<BSMultiBoundAABB>>* a_bounds, bool a_unk5, bool a_unk6)
 		{
 			using func_t = decltype(&TESWaterSystem::AddWater);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1169411, 2213934) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1169411, 2213934) };  // VR: tested
 			return func(this, a_object, a_form, a_height, a_bounds, a_unk5, a_unk6);
 		}
 
