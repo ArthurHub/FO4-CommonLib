@@ -617,6 +617,36 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ImageSpaceShaderParam };
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceShaderParam };
 
+		/**
+		 * Makes room for a number of constants (four floats each) for either shader.
+		 */
+		void ResizeConstantGroup(std::int32_t a_vertexConstants, std::int32_t a_pixelConstants)
+		{
+			using func_t = decltype(&ImageSpaceShaderParam::ResizeConstantGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(707810, 2317251) };  // VR: checked
+			return func(this, a_vertexConstants, a_pixelConstants);
+		}
+
+		/**
+		 * Sets one constant of the pixel shader. No bounds check: see ResizeConstantGroup.
+		 */
+		void SetPixelConstant(std::int32_t a_index, float a_x, float a_y, float a_z, float a_w)
+		{
+			using func_t = decltype(&ImageSpaceShaderParam::SetPixelConstant);
+			static REL::Relocation<func_t> func{ REL::RelocationID(959652, 2317840) };  // VR: checked
+			return func(this, a_index, a_x, a_y, a_z, a_w);
+		}
+
+		/**
+		 * Sets one constant of the vertex shader. No bounds check: see ResizeConstantGroup.
+		 */
+		void SetVertexConstant(std::int32_t a_index, float a_x, float a_y, float a_z, float a_w)
+		{
+			using func_t = decltype(&ImageSpaceShaderParam::SetVertexConstant);
+			static REL::Relocation<func_t> func{ REL::RelocationID(614318, 2317838) };  // VR: checked
+			return func(this, a_index, a_x, a_y, a_z, a_w);
+		}
+
 		// members
 		std::uint8_t unk08[0x88];  // 08
 	};

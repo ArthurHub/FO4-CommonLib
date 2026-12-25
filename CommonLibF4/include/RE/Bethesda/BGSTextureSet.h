@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSGraphics.h"
 #include "RE/Bethesda/BSResource.h"
+#include "RE/Bethesda/BSShaderManager.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTextureSet.h"
 #include "RE/Bethesda/FormComponents.h"
@@ -15,6 +16,8 @@
 
 namespace RE
 {
+	class BSEffectShaderProperty;
+	class BSLightingShaderProperty;
 	class BSEffectShaderPropertyColorController;
 	class BSEffectShaderPropertyFloatController;
 	class BSLightingShaderPropertyColorController;
@@ -76,6 +79,76 @@ namespace RE
 			using func_t = decltype(&BSShaderData::ApplyMaterialData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(108626, 2316352) };  // VR: tested
 			return func(this, a_geometry, a_arg2);
+		}
+
+		/**
+		 * Reads the material file a geometry's shader property names (its root name) and applies it.
+		 */
+		static void LoadAndApplyMaterialData(BSGeometry* a_geometry)
+		{
+			using func_t = decltype(&BSShaderData::LoadAndApplyMaterialData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1172558, 2316351) };  // VR: checked
+			return func(a_geometry);
+		}
+
+		/**
+		 * Gives a geometry a shader property made from this data.
+		 */
+		void AddShaderProperty(NiAVObject* a_object, bool a_unk2)
+		{
+			using func_t = decltype(&BSShaderData::AddShaderProperty);
+			static REL::Relocation<func_t> func{ REL::RelocationID(631265, 2316336) };  // VR: checked
+			return func(this, a_object, a_unk2);
+		}
+
+		/**
+		 * Writes this data into a lighting property: its flags, material, textures and values.
+		 */
+		void SetupDataLightingShader(BSLightingShaderProperty* a_property)
+		{
+			using func_t = decltype(&BSShaderData::SetupDataLightingShader);
+			static REL::Relocation<func_t> func{ REL::RelocationID(559354, 2316342) };  // VR: checked
+			return func(this, a_property);
+		}
+
+		/**
+		 * Writes this data into an effect property.
+		 */
+		void SetupEffectShaderProperty(BSEffectShaderProperty* a_property)
+		{
+			using func_t = decltype(&BSShaderData::SetupEffectShaderProperty);
+			static REL::Relocation<func_t> func{ REL::RelocationID(583873, 2316343) };  // VR: checked
+			return func(this, a_property);
+		}
+
+		/**
+		 * Writes the shader flags of this data into a property.
+		 */
+		void SetupShaderFlags(BSShaderProperty* a_property, NiAVObject* a_object, bool a_unk3, bool a_unk4)
+		{
+			using func_t = decltype(&BSShaderData::SetupShaderFlags);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1253344, 2316339) };  // VR: checked
+			return func(this, a_property, a_object, a_unk3, a_unk4);
+		}
+
+		/**
+		 * Copies every value of a_source.
+		 */
+		void CopyTemplateData(const BSShaderData& a_source)
+		{
+			using func_t = decltype(&BSShaderData::CopyTemplateData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1570304, 2316354) };  // VR: checked
+			return func(this, a_source);
+		}
+
+		/**
+		 * Reads a material file in its JSON form.
+		 */
+		[[nodiscard]] bool LoadFromJSONStream(const char* a_text, BSShaderManager::ShaderEnum a_shader)
+		{
+			using func_t = decltype(&BSShaderData::LoadFromJSONStream);
+			static REL::Relocation<func_t> func{ REL::RelocationID(656029, 2316348) };  // VR: checked
+			return func(this, a_text, a_shader);
 		}
 
 		// members

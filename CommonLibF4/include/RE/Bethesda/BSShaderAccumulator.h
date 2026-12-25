@@ -10,6 +10,7 @@
 
 namespace RE
 {
+	struct BSShaderProperty;
 	class BSLight;
 	class BSRenderPass;
 	class ShadowSceneNode;
@@ -81,6 +82,46 @@ namespace RE
 		[[nodiscard]] BSShaderManager::etRenderMode GetRenderMode() const noexcept { return *renderMode; }
 		[[nodiscard]] const NiPoint3A&              GetEyePosition() const noexcept { return eyePosition; }
 
+		/**
+		 * Adds a geometry's passes for the world's own draw. The accumulator picks one of these by its render mode.
+		 */
+		[[nodiscard]] static bool RegisterObject_Standard(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RegisterObject_Standard);
+			static REL::Relocation<func_t> func{ REL::VariantID(289935, 2317856, 0x281C0D0) };  // VR: checked
+			return func(a_accumulator, a_geometry, a_property, a_unk4);
+		}
+
+		/**
+		 * Adds a geometry's passes for a shadow map; what casts no shadow is left out.
+		 */
+		[[nodiscard]] static bool RegisterObject_ShadowMapOrMask(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RegisterObject_ShadowMapOrMask);
+			static REL::Relocation<func_t> func{ REL::VariantID(1071289, 2317861, 0x281C730) };  // VR: checked
+			return func(a_accumulator, a_geometry, a_property, a_unk4);
+		}
+
+		/**
+		 * Adds a geometry's passes for the map of what shelters from the rain.
+		 */
+		[[nodiscard]] static bool RegisterObject_OcclusionMap(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RegisterObject_OcclusionMap);
+			static REL::Relocation<func_t> func{ REL::VariantID(1123174, 2317865, 0x281CB50) };  // VR: checked
+			return func(a_accumulator, a_geometry, a_property, a_unk4);
+		}
+
+		/**
+		 * Draws the passes of a group with the thread's draw state, sorted. For the frame's draw.
+		 */
+		void RenderGroup(std::uint8_t a_group, void* a_state, bool a_alphaBlend)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderGroup);
+			static REL::Relocation<func_t> func{ REL::VariantOffset(0, 0, 0x281E400) };  // VR: checked
+			return func(this, a_group, a_state, a_alphaBlend);
+		}
+
 		// members
 		PassGroup                                                  groups[GROUP_COUNT];       // 0018
 		BSTArray<void*>                                            unkF5E8;                   // F5E8
@@ -146,6 +187,66 @@ namespace RE
 		}
 		[[nodiscard]] BSShaderManager::etRenderMode GetRenderMode() const noexcept { return REL::RelocateMember<const BSShaderManager::etRenderMode>(this, 0x560, 0xF688); }
 		[[nodiscard]] const NiPoint3A&              GetEyePosition() const noexcept { return REL::RelocateMember<const NiPoint3A>(this, 0x570, 0xF690); }
+
+		/**
+		 * Adds a geometry's passes for the world's own draw. The accumulator picks one of these by its render mode.
+		 */
+		[[nodiscard]] static bool RegisterObject_Standard(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RegisterObject_Standard);
+			static REL::Relocation<func_t> func{ REL::VariantID(289935, 2317856, 0x281C0D0) };  // VR: checked
+			return func(a_accumulator, a_geometry, a_property, a_unk4);
+		}
+
+		/**
+		 * Adds a geometry's passes for a shadow map; what casts no shadow is left out.
+		 */
+		[[nodiscard]] static bool RegisterObject_ShadowMapOrMask(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RegisterObject_ShadowMapOrMask);
+			static REL::Relocation<func_t> func{ REL::VariantID(1071289, 2317861, 0x281C730) };  // VR: checked
+			return func(a_accumulator, a_geometry, a_property, a_unk4);
+		}
+
+		/**
+		 * Adds a geometry's passes for the map of what shelters from the rain.
+		 */
+		[[nodiscard]] static bool RegisterObject_OcclusionMap(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RegisterObject_OcclusionMap);
+			static REL::Relocation<func_t> func{ REL::VariantID(1123174, 2317865, 0x281CB50) };  // VR: checked
+			return func(a_accumulator, a_geometry, a_property, a_unk4);
+		}
+
+		/**
+		 * Draws the passes of a geometry group (BSBatchRenderer::geometryGroups). FO4VR's groups are its own class's.
+		 */
+		void RenderGeometryGroup(std::uint32_t a_group, bool a_alphaBlend)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderGeometryGroup);
+			static REL::Relocation<func_t> func{ REL::VariantID(1379976, 2317897, 0) };  // VR: broken (VR has none)
+			return func(this, a_group, a_alphaBlend);
+		}
+
+		/**
+		 * Draws the passes of a technique range in the order they came in. FO4VR has none.
+		 */
+		void RenderBatchesInOrder(std::uint32_t a_firstPass, std::uint32_t a_lastPass, bool a_alphaBlend, std::int32_t a_group)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderBatchesInOrder);
+			static REL::Relocation<func_t> func{ REL::VariantID(1127844, 2317895, 0) };  // VR: broken (VR has none)
+			return func(this, a_firstPass, a_lastPass, a_alphaBlend, a_group);
+		}
+
+		/**
+		 * Draws every opaque pass of the accumulator. FO4VR has none.
+		 */
+		void RenderAllBatches()
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderAllBatches);
+			static REL::Relocation<func_t> func{ REL::VariantID(703478, 2317893, 0) };  // VR: broken (VR has none)
+			return func(this);
+		}
 
 		// members
 		std::uint32_t                                              sunPixelCount;             // 058

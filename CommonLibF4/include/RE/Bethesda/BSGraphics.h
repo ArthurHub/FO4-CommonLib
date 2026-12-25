@@ -14,6 +14,7 @@
 
 namespace RE
 {
+	class BSIStream;
 	enum class DXGI_MODE_SCALING;
 	enum class DXGI_MODE_SCANLINE_ORDER;
 
@@ -1289,6 +1290,159 @@ namespace RE
 				return func(this, a_source, a_destination);
 			}
 
+			/**
+			 * Resizes a window's swap chain and frame buffer to its client area when their sizes differ.
+			 */
+			void WindowSizeChanged(std::uint32_t a_window)
+			{
+				using func_t = decltype(&Renderer::WindowSizeChanged);
+				static REL::Relocation<func_t> func{ REL::RelocationID(212827, 2276824) };  // VR: checked
+				return func(this, a_window);
+			}
+
+			/**
+			 * Sets a window's display mode again (full screen, size, refresh rate) after a change of either.
+			 */
+			void ResetWindow(std::uint32_t a_window)
+			{
+				using func_t = decltype(&Renderer::ResetWindow);
+				static REL::Relocation<func_t> func{ REL::RelocationID(796949, 2276825) };  // VR: checked
+				return func(this, a_window);
+			}
+
+			/**
+			 * The engine's CreateTextureArrayEmpty(Texture*, uint): a new empty texture array of a_count textures of a_texture's size,
+			 * format and mip count. Null when a_count is 0.
+			 */
+			[[nodiscard]] Texture* CreateTextureArrayLike(Texture* a_texture, std::uint32_t a_count)
+			{
+				using func_t = decltype(&Renderer::CreateTextureArrayLike);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1056734, 2276934) };  // VR: checked
+				return func(this, a_texture, a_count);
+			}
+
+			/**
+			 * A pixel shader's constant buffer of a level, mapped for writing on the current context. For the thread that draws.
+			 */
+			[[nodiscard]] ConstantGroup* GetShaderConstantGroup(PixelShader* a_shader, ConstantGroupLevel a_level)
+			{
+				using func_t = decltype(&Renderer::GetShaderConstantGroup);
+				static REL::Relocation<func_t> func{ REL::VariantID(266527, 2317224, 0x27DA170) };  // VR: checked
+				return func(this, a_shader, a_level);
+			}
+
+			/**
+			 * DrawTriShape with other indices; null takes the shape's own. For the thread that draws.
+			 */
+			void DrawTriShapeIndexed(TriShape* a_shape, std::uint32_t a_startIndex, std::uint32_t a_numTriangles, IndexBuffer* a_indexBuffer)
+			{
+				using func_t = decltype(&Renderer::DrawTriShapeIndexed);
+				static REL::Relocation<func_t> func{ REL::VariantID(1533773, 2276847, 0x1D8E9D0) };  // VR: checked
+				return func(this, a_shape, a_startIndex, a_numTriangles, a_indexBuffer);
+			}
+
+			/**
+			 * DrawTriShape for a shape with 32-bit indices. For the thread that draws.
+			 */
+			void DrawTriShapeLargeIndices(TriShape* a_shape, std::uint32_t a_startIndex, std::uint32_t a_numTriangles)
+			{
+				using func_t = decltype(&Renderer::DrawTriShapeLargeIndices);
+				static REL::Relocation<func_t> func{ REL::VariantID(815221, 2276848, 0x1D8EB40) };  // VR: checked
+				return func(this, a_shape, a_startIndex, a_numTriangles);
+			}
+
+			/**
+			 * Draws a shape a_instanceCount times, with one entry of a_instances each; a_vertexDesc describes both streams together.
+			 * Null for a_instances when the shader reads them itself. For the thread that draws.
+			 */
+			void DrawInstancedTriShape(TriShape* a_shape, std::uint32_t a_startIndex, std::uint32_t a_numTriangles, std::uint32_t a_instanceCount, std::uint64_t a_vertexDesc, VertexBuffer* a_instances)
+			{
+				using func_t = decltype(&Renderer::DrawInstancedTriShape);
+				static REL::Relocation<func_t> func{ REL::VariantID(1240292, 2276849, 0x1D8ECA0) };  // VR: checked
+				return func(this, a_shape, a_startIndex, a_numTriangles, a_instanceCount, a_vertexDesc, a_instances);
+			}
+
+			/**
+			 * The engine's GetTextureDimensions with five arguments: a texture's size, depth and mip count.
+			 */
+			void GetTextureDimensionsAndMips(Texture* a_texture, std::uint32_t& a_width, std::uint32_t& a_height, std::uint32_t& a_depth, std::uint32_t& a_mips)
+			{
+				using func_t = decltype(&Renderer::GetTextureDimensionsAndMips);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1246550, 2276928) };  // VR: checked
+				return func(this, a_texture, a_width, a_height, a_depth, a_mips);
+			}
+
+			/**
+			 * Copies a texture into another on the current context.
+			 */
+			void CopyTexture(Texture* a_target, Texture* a_source, std::uint32_t a_unk3, std::uint32_t a_unk4, std::uint32_t a_unk5, std::uint32_t a_unk6)
+			{
+				using func_t = decltype(&Renderer::CopyTexture);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1007733, 2276922) };  // VR: checked
+				return func(this, a_target, a_source, a_unk3, a_unk4, a_unk5, a_unk6);
+			}
+
+			/**
+			 * A pixel shader read from a shader file; null when the stream is bad.
+			 */
+			[[nodiscard]] PixelShader* CreatePixelShaderFromStream(BSIStream* a_stream)
+			{
+				using func_t = decltype(&Renderer::CreatePixelShaderFromStream);
+				static REL::Relocation<func_t> func{ REL::RelocationID(957517, 2276951) };  // VR: checked
+				return func(this, a_stream);
+			}
+
+			/**
+			 * A vertex shader read from a shader file; null when the stream is bad.
+			 */
+			[[nodiscard]] VertexShader* CreateVertexShaderFromStream(BSIStream* a_stream)
+			{
+				using func_t = decltype(&Renderer::CreateVertexShaderFromStream);
+				static REL::Relocation<func_t> func{ REL::RelocationID(348901, 2276943) };  // VR: checked
+				return func(this, a_stream);
+			}
+
+			/**
+			 * A compute shader read from a shader file; null when the stream is bad.
+			 */
+			[[nodiscard]] ComputeShader* CreateComputeShaderFromStream(BSIStream* a_stream)
+			{
+				using func_t = decltype(&Renderer::CreateComputeShaderFromStream);
+				static REL::Relocation<func_t> func{ REL::RelocationID(664229, 2276955) };  // VR: checked
+				return func(this, a_stream);
+			}
+
+			/**
+			 * FO4VR's: whether this frame's draws mask what the headset's lenses don't show. The flat games have no such function.
+			 */
+			[[nodiscard]] bool GetHiddenAreaMeshEnabled()
+			{
+				using func_t = decltype(&Renderer::GetHiddenAreaMeshEnabled);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D979E0) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * FO4VR's: masks what the lenses don't show in the depth and stencil target that is set. The name is ours.
+			 */
+			void DrawHiddenAreaMesh()
+			{
+				using func_t = decltype(&Renderer::DrawHiddenAreaMesh);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D97650) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Renderer data for a shape from vertex data and 16-bit indices: two new buffers (the vertices' stride from a_vertexDesc,
+			 * a_vertexDataSize as in the overload above) and a reference count of 1.
+			 */
+			[[nodiscard]] TriShape* CreateTriShape(std::uint32_t& a_vertexDataSize, const void* a_vertices, std::uint64_t a_vertexDesc, const std::uint16_t* a_indices, std::uint32_t a_indexCount)
+			{
+				using func_t = TriShape* (Renderer::*)(std::uint32_t&, const void*, std::uint64_t, const std::uint16_t*, std::uint32_t);
+				static REL::Relocation<func_t> func{ REL::RelocationID(99624, 2276842) };  // VR: checked
+				return func(this, a_vertexDataSize, a_vertices, a_vertexDesc, a_indices, a_indexCount);
+			}
+
 			// members
 			bool skipNextPresent;  // 00
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -1640,6 +1794,67 @@ namespace RE
 			{
 				return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
 			}
+
+			/**
+			 * Moves the TAA jitter (offsetX, offsetY) to the next of its 8 steps while taaState is on and taaDisableCounter is 0, else
+			 * zeroes it. Once a frame, from DrawWorld::Begin.
+			 */
+			void UpdateTemporalData()
+			{
+				using func_t = decltype(&State::UpdateTemporalData);
+				static REL::Relocation<func_t> func{ REL::VariantID(376068, 2277095, 0x1DAA1B0) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Makes a camera the one the next draws use: its matrices (its cached ones, see CacheCameraData) go into the shadow
+			 * state's view data. For the frame's draw.
+			 */
+			void SetCameraData(const NiCamera* a_camera, bool a_useJitter, float a_minDepth, float a_maxDepth)
+			{
+				using func_t = decltype(&State::SetCameraData);
+				static REL::Relocation<func_t> func{ REL::VariantID(185153, 2277087, 0x1DA8BF0) };  // VR: checked
+				return func(this, a_camera, a_useJitter, a_minDepth, a_maxDepth);
+			}
+
+			/**
+			 * Computes a camera's matrices into cameraDataCache, a new entry the first time. A cached camera keeps last frame's
+			 * matrices, which motion vectors need; the camera's destructor drops the entry.
+			 */
+			void CacheCameraData(const NiCamera* a_camera, bool a_useJitter)
+			{
+				using func_t = decltype(&State::CacheCameraData);
+				static REL::Relocation<func_t> func{ REL::VariantID(969049, 2277088, 0x1DA8C40) };  // VR: checked
+				return func(this, a_camera, a_useJitter);
+			}
+
+			/**
+			 * Makes every cached camera's current matrices its previous ones. The game does it once a frame.
+			 */
+			void UpdateAllPreviousFrameCameraData()
+			{
+				using func_t = decltype(&State::UpdateAllPreviousFrameCameraData);
+				static REL::Relocation<func_t> func{ REL::RelocationID(875771, 2277089) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * The view data of cameraState for one eye; the flat games have only eye 0.
+			 */
+			[[nodiscard]] ViewData& GetViewData(std::uint32_t a_eye = 0) noexcept
+			{
+				return REL::RelocateMember<ViewData>(this, 0x160 + static_cast<std::ptrdiff_t>(a_eye) * 0x210);
+			}
+
+			/**
+			 * commitTexturesOnCreation, right on FO4VR too: its cameraState is larger, one ViewData per eye.
+			 */
+			[[nodiscard]] bool& GetCommitTexturesOnCreation() noexcept { return REL::RelocateMember<bool>(this, 0x3B0, 0x5E0); }
+
+			/**
+			 * immediateTextureLoads, right on FO4VR too: its cameraState is larger, one ViewData per eye.
+			 */
+			[[nodiscard]] bool& GetImmediateTextureLoads() noexcept { return REL::RelocateMember<bool>(this, 0x3B1, 0x5E1); }
 
 			// members, at 1.10.163's and VR's offsets
 			std::uint32_t                                 currentFrame;                      // 000
@@ -2151,6 +2366,67 @@ namespace RE
 				return REL::RelocateMember<const DepthStencilTargetProperties>(this, (REL::Module::IsVR() ? 0x1200 : 0xC80) + static_cast<std::ptrdiff_t>(a_target) * (REL::Module::IsNG() ? 0x1C : 0x18));
 			}
 
+			/**
+			 * Makes one face of a cube map render target the output, -1 for none. For the thread that draws.
+			 */
+			void SetCurrentCubeMapRenderTarget(std::int32_t a_target, SetRenderTargetMode a_mode, std::uint32_t a_face)
+			{
+				using func_t = decltype(&RenderTargetManager::SetCurrentCubeMapRenderTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(1049522, 2277190, 0x1DB9EA0) };  // VR: checked
+				return func(this, a_target, a_mode, a_face);
+			}
+
+			/**
+			 * ApplyRenderTargets for the whole of the targets: dynamic resolution doesn't scale the viewport.
+			 */
+			static void SetCurrentViewportForceToRenderTargetDimensions()
+			{
+				using func_t = decltype(&RenderTargetManager::SetCurrentViewportForceToRenderTargetDimensions);
+				static REL::Relocation<func_t> func{ REL::VariantID(1208720, 2277193, 0x1DB9FE0) };  // VR: checked
+				return func();
+			}
+
+			/**
+			 * Sets useDynamicResolutionViewportAsDefaultViewport: whether ApplyRenderTargets scales the viewport by dynamic resolution.
+			 */
+			void SetUseDynamicResolutionViewportAsDefaultViewport(bool a_use)
+			{
+				using func_t = decltype(&RenderTargetManager::SetUseDynamicResolutionViewportAsDefaultViewport);
+				static REL::Relocation<func_t> func{ REL::VariantID(676851, 2277194, 0x1DBA030) };  // VR: checked
+				return func(this, a_use);
+			}
+
+			/**
+			 * Sets a logical cube map target up, once, as the renderer starts; a_persistency as in GetCubeMapRenderTargetPersistency.
+			 */
+			void CreateCubeMapRenderTarget(std::int32_t a_target, const CubeMapRenderTargetProperties& a_properties, std::uint8_t a_persistency)
+			{
+				using func_t = decltype(&RenderTargetManager::CreateCubeMapRenderTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(1397856, 2277178, 0x1DB98F0) };  // VR: checked
+				return func(this, a_target, a_properties, a_persistency);
+			}
+
+			/**
+			 * Sets a logical depth stencil target up, once, as the renderer starts; a_persistency as in
+			 * GetDepthStencilTargetPersistency.
+			 */
+			void CreateDepthStencilTarget(std::int32_t a_target, const DepthStencilTargetProperties& a_properties, std::uint8_t a_persistency)
+			{
+				using func_t = decltype(&RenderTargetManager::CreateDepthStencilTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(1159619, 2277177, 0x1DB96E0) };  // VR: checked
+				return func(this, a_target, a_properties, a_persistency);
+			}
+
+			/**
+			 * The engine's other SetTextureRenderTarget: also sets the slot's address mode. For the thread that draws.
+			 */
+			void SetTextureRenderTargetAddressMode(std::uint32_t a_slot, std::int32_t a_target, TextureAddressMode a_addressMode, bool a_copy)
+			{
+				using func_t = decltype(&RenderTargetManager::SetTextureRenderTargetAddressMode);
+				static REL::Relocation<func_t> func{ REL::VariantID(1513035, 2277199, 0x1DBA390) };  // VR: checked
+				return func(this, a_slot, a_target, a_addressMode, a_copy);
+			}
+
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 			// members
 			RenderTargetProperties        renderTargetData[144];                          // 0000
@@ -2243,6 +2519,88 @@ namespace RE
 #else
 		static_assert(sizeof(RenderTargetManager) == 0xFC0);
 #endif
+
+		/**
+		 * The rasterizer states by fill mode (solid, wireframe), cull mode (none, back, front), depth bias (0 to 8) and scissor test.
+		 */
+		using RasterStateTable = REX::W32::ID3D11RasterizerState* [2][3][9][2];
+		static_assert(sizeof(RasterStateTable) == 0x360);
+
+		/**
+		 * The sampler states by address mode, filter mode (nearest, bilinear, trilinear, anisotropic, comparison) and lowest mip.
+		 */
+		using SamplerStateTable = REX::W32::ID3D11SamplerState* [4][5][16];
+		static_assert(sizeof(SamplerStateTable) == 0xA00);
+
+		/**
+		 * Every rasterizer state the game draws with, made as the renderer starts.
+		 */
+		[[nodiscard]] inline RasterStateTable& GetRasterStateTable()
+		{
+			static REL::Relocation<RasterStateTable*> data{ REL::RelocationID(1297949, 2704453) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Every sampler state the game binds, made as the renderer starts. Put another state (with a reference) in a slot to change
+		 * how the game samples, a mip bias for instance.
+		 */
+		[[nodiscard]] inline SamplerStateTable& GetSamplerStateTable()
+		{
+			static REL::Relocation<SamplerStateTable*> data{ REL::RelocationID(44312, 2704455) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Hands what changed in the shadow state to D3D11: the targets, viewport, states and textures. Each draw calls it; call it
+		 * before a draw of your own on the context.
+		 */
+		inline void SetDirtyStates(bool a_outputStateOnly, bool a_compute)
+		{
+			using func_t = decltype(&SetDirtyStates);
+			static REL::Relocation<func_t> func{ REL::VariantID(1557284, 2277017, 0x1D9B5D0) };  // VR: checked
+			return func(a_outputStateOnly, a_compute);
+		}
+
+		/**
+		 * Writes a D3D11 texture to a file, under the renderer's lock.
+		 */
+		[[nodiscard]] inline bool SaveD3D11TextureToFile(REX::W32::ID3D11Texture2D* a_texture, const char* a_path, TextureFileFormat a_format, bool a_unk4, bool a_unk5)
+		{
+			using func_t = decltype(&SaveD3D11TextureToFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(146224, 2277032) };  // VR: checked
+			return func(a_texture, a_path, a_format, a_unk4, a_unk5);
+		}
+
+		/**
+		 * Makes the texture of a description from a texture archive, with the mips its chunks hold.
+		 */
+		[[nodiscard]] inline bool CreateStreamingDDSTexture(BSTextureStreamer::NativeDesc<TextureHeader>& a_desc, Texture** a_texture, bool a_unk3, void* a_chunkRead, bool a_unk5)
+		{
+			using func_t = decltype(&CreateStreamingDDSTexture);
+			static REL::Relocation<func_t> func{ REL::RelocationID(823682, 2277293) };  // VR: checked
+			return func(a_desc, a_texture, a_unk3, a_chunkRead, a_unk5);
+		}
+
+		/**
+		 * Takes a texture's memory out of the count the game's texture streaming keeps.
+		 */
+		inline void UnregisterD3DTexture(REX::W32::ID3D11Texture2D* a_texture)
+		{
+			using func_t = decltype(&UnregisterD3DTexture);
+			static REL::Relocation<func_t> func{ REL::VariantID(602032, 2277288, 0x1DC0D30) };  // VR: checked
+			return func(a_texture);
+		}
+
+		/**
+		 * Adds a texture's memory to the count the game's texture streaming keeps.
+		 */
+		inline void RegisterD3DTexture(REX::W32::ID3D11Texture2D* a_texture)
+		{
+			using func_t = decltype(&RegisterD3DTexture);
+			static REL::Relocation<func_t> func{ REL::RelocationID(788672, 2277287) };  // VR: checked
+			return func(a_texture);
+		}
 	};
 
 	namespace BSShaderTechniqueIDMap

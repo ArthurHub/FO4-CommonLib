@@ -1,6 +1,8 @@
 #pragma once
 
 #include "RE/Bethesda/BSStringT.h"
+#include "RE/NetImmerse/NiColor.h"
+#include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
@@ -35,6 +37,24 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::Sun };
 		static constexpr auto VTABLE{ VTABLE::Sun };
+
+		/**
+		 * Where the sun stands in the sky, relative to its root; Update writes it each frame.
+		 */
+		[[nodiscard]] static NiPoint3& GetPosition()
+		{
+			static REL::Relocation<NiPoint3*> data{ REL::VariantID(729125, 2712679, 0x68795B8) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The colour of the sun's disc; the alpha is how much of it the weather shows. Update writes it each frame.
+		 */
+		[[nodiscard]] static NiColorA& GetDiscColor()
+		{
+			static REL::Relocation<NiColorA*> data{ REL::VariantID(495509, 2712683, 0x68797D0) };  // VR: checked
+			return *data;
+		}
 
 		// members
 		NiPointer<NiBillboardNode>     sunBaseNode;       // 10

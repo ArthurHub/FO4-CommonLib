@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class BSShader;
+	class BSShaderAccumulator;
 	class BSGeometry;
 	class NiAVObject;
 	class NiTexture;
@@ -252,6 +254,46 @@ namespace RE
 			using func_t = decltype(&BSShaderManager::SetExternalEmittanceRecurse);
 			static REL::Relocation<func_t> func{ REL::RelocationID(591313, 2316545) };  // VR: tested
 			return func(a_root, a_color);
+		}
+
+		/**
+		 * The game's shader of a kind, null before the renderer has made it.
+		 */
+		[[nodiscard]] static BSShader* GetShader(ShaderEnum a_shader)
+		{
+			using func_t = decltype(&BSShaderManager::GetShader);
+			static REL::Relocation<func_t> func{ REL::RelocationID(918107, 2316536) };  // VR: checked
+			return func(a_shader);
+		}
+
+		/**
+		 * Darkens the lighting and grass shaders under a_root.
+		 */
+		static void RecursiveSetForcedDarkness(NiAVObject* a_root, float a_darkness)
+		{
+			using func_t = decltype(&BSShaderManager::RecursiveSetForcedDarkness);
+			static REL::Relocation<func_t> func{ REL::RelocationID(850967, 2316565) };  // VR: checked
+			return func(a_root, a_darkness);
+		}
+
+		/**
+		 * The accumulator whose passes are drawn right now. FO4VR has none: it hands the accumulator to each draw.
+		 */
+		[[nodiscard]] static BSShaderAccumulator* GetCurrentAccumulator()
+		{
+			using func_t = decltype(&BSShaderManager::GetCurrentAccumulator);
+			static REL::Relocation<func_t> func{ REL::VariantID(1555929, 2316563, 0) };  // VR: broken (VR has none)
+			return func();
+		}
+
+		/**
+		 * Sets GetCurrentAccumulator, which a draw of an accumulator's passes needs. FO4VR has none.
+		 */
+		static void SetCurrentAccumulator(BSShaderAccumulator* a_accumulator)
+		{
+			using func_t = decltype(&BSShaderManager::SetCurrentAccumulator);
+			static REL::Relocation<func_t> func{ REL::VariantID(412086, 2316564, 0) };  // VR: broken (VR has none)
+			return func(a_accumulator);
 		}
 	};
 }

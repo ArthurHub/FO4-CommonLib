@@ -298,6 +298,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1467328, 2219441) };  // VR: tested
 			return func(a_actor, a_furniture, a_skipPreload);
 		}
+
+		/**
+		 * The step of leaving power armor that moves the worn armor, its core and its state from the actor into the frame.
+		 * a_processType is the actor's process level (4: the actor's own). Hook it to act on that; it isn't an exit by itself.
+		 */
+		inline void DoActorToFurnitureSwap(Actor& a_actor, TESObjectREFR& a_furniture, std::uint32_t a_processType)
+		{
+			using func_t = decltype(&DoActorToFurnitureSwap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1050084, 2219466) };  // VR: checked
+			return func(a_actor, a_furniture, a_processType);
+		}
 	}
 
 	class __declspec(novtable) PowerArmorGeometry :

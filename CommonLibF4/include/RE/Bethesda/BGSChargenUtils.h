@@ -15,6 +15,10 @@
 
 namespace RE
 {
+	class Actor;
+	class BGSHeadPart;
+	class BSFaceGenNiNode;
+	class TESObjectREFR;
 	class NiAVObject;
 	class NiColorA;
 
@@ -42,6 +46,16 @@ namespace RE
 			public BSIntrusiveRefCounted  // 000
 		{
 		public:
+			/**
+			 * Lets the textures go and zeroes the counters.
+			 */
+			void Reset()
+			{
+				using func_t = decltype(&FaceGenData::Reset);
+				static REL::Relocation<func_t> func{ REL::RelocationID(706094, 2209499) };  // VR: checked
+				return func(this);
+			}
+
 			// members
 			NiPointer<NiTexture> textures[4];                     // 008 - BSTextureArray::StaticTextureIndexed
 			std::byte            hairLookupTexture[0x30 - 0x28];  // 028 - BSResource::RHandleType
@@ -103,6 +117,88 @@ namespace RE
 			using func_t = decltype(&ApplyBlendedSkinTintToObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(724640, 2209549) };  // VR: tested
 			return func(a_root);
+		}
+
+		/**
+		 * Gives a loaded head part's shape its material: the tints, the skin's texture set and the face customization, which is
+		 * queued. a_pending (a customization of the character editor's) may be null.
+		 */
+		inline void PrepareHeadPartForShaders(BSFaceGenNiNode* a_faceNode, BGSHeadPart* a_headPart, TESNPC* a_npc, void* a_pending)
+		{
+			using func_t = decltype(&PrepareHeadPartForShaders);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1434907, 2209538) };  // VR: checked
+			return func(a_faceNode, a_headPart, a_npc, a_pending);
+		}
+
+		/**
+		 * Puts a head part and its extra parts on a loaded actor's face, without changing the NPC.
+		 */
+		inline void AddHeadPartOnActor(Actor* a_actor, BGSHeadPart* a_headPart)
+		{
+			using func_t = decltype(&AddHeadPartOnActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(913780, 2209545) };  // VR: checked
+			return func(a_actor, a_headPart);
+		}
+
+		/**
+		 * Takes a head part off a loaded actor's face, without changing the NPC.
+		 */
+		inline void RemoveHeadPartOnActor(Actor* a_actor, BGSHeadPart* a_headPart)
+		{
+			using func_t = decltype(&RemoveHeadPartOnActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1511806, 2209546) };  // VR: checked
+			return func(a_actor, a_headPart);
+		}
+
+		/**
+		 * Highlights an actor's hair and beard as the character editor does. RemoveHairHighlight ends it.
+		 */
+		inline void HighlightHair(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&HighlightHair);
+			static REL::Relocation<func_t> func{ REL::RelocationID(410768, 2209554) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * Ends HighlightHair.
+		 */
+		inline void RemoveHairHighlight(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&RemoveHairHighlight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(611347, 2209552) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * The size of the scratch buffer StartFaceCustomizationGenerationForNPC and RenderFaceCustomizationTextures take.
+		 */
+		[[nodiscard]] inline std::uint32_t QCustomizationBufferSize()
+		{
+			using func_t = decltype(&QCustomizationBufferSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(997515, 2209524) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Whether the textures a started build waits for are loaded. Asking keeps their loads going.
+		 */
+		[[nodiscard]] inline bool PollFaceCustomizationLoads(FaceGenData& a_data)
+		{
+			using func_t = decltype(&PollFaceCustomizationLoads);
+			static REL::Relocation<func_t> func{ REL::RelocationID(114103, 2209526) };  // VR: checked
+			return func(a_data);
+		}
+
+		/**
+		 * Draws a build whose textures are loaded into its own textures, with the buffer it was started with. For the thread that
+		 * holds the renderer.
+		 */
+		inline void RenderFaceCustomizationTextures(FaceGenData& a_data, void* a_buffer)
+		{
+			using func_t = decltype(&RenderFaceCustomizationTextures);
+			static REL::Relocation<func_t> func{ REL::RelocationID(459377, 2209527) };  // VR: checked
+			return func(a_data, a_buffer);
 		}
 	}
 

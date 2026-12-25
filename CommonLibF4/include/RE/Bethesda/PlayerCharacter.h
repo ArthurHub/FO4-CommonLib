@@ -1077,6 +1077,16 @@ namespace RE
 			return func(this, a_markers);
 		}
 
+		/**
+		 * Moves the player's behavior graph between the first and the third person's. DoShow1stPerson calls it.
+		 */
+		void SwitchBehaviorGraph()
+		{
+			using func_t = decltype(&PlayerCharacter::SwitchBehaviorGraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1209774, 2233239) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 #ifdef ENABLE_FALLOUT_VR
 		// f4sevr-port: VR layout, read out of Fallout4VR.exe 1.2.72's PlayerCharacter ctor (0xEED4F0),

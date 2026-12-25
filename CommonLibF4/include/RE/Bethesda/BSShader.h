@@ -70,6 +70,16 @@ namespace RE
 			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
 		}
 
+		/**
+		 * Binds the bone matrices of a skinned geometry for the next draw. For the thread that draws.
+		 */
+		void SetBoneMatrices(BSGeometry* a_geometry)
+		{
+			using func_t = decltype(&BSShader::SetBoneMatrices);
+			static REL::Relocation<func_t> func{ REL::VariantID(595476, 2318868, 0x2813810) };  // VR: checked
+			return func(this, a_geometry);
+		}
+
 		// members, at 1.10.163's and VR's offsets
 		std::int32_t                                                shaderType;      // 018
 		BSShaderTechniqueIDMap::MapType<BSGraphics::VertexShader*>  vertexShaders;   // 020
@@ -94,6 +104,15 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSUtilityShader };
 		static constexpr auto VTABLE{ VTABLE::BSUtilityShader };
+
+		/**
+		 * The shader of shadow maps, depth passes and debug draws; null before the renderer has made it.
+		 */
+		[[nodiscard]] static BSUtilityShader* GetSingleton()
+		{
+			static REL::Relocation<BSUtilityShader**> data{ REL::VariantID(562442, 2713259, 0x689B4F0) };  // VR: checked
+			return *data;
+		}
 
 #if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
 		using BSShader::GetMember;

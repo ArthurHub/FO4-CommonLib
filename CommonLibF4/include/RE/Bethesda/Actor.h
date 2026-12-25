@@ -477,6 +477,27 @@ namespace RE
 	class MuzzleFlash
 	{
 	public:
+		/**
+		 * Makes the projectile's muzzle flash light at flash3D and keeps it in unk20, unless muzzle flash lights are off.
+		 */
+		void AttachLight()
+		{
+			using func_t = decltype(&MuzzleFlash::AttachLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1163239, 2236920) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Adds the light to the scene while the flash shows and scales it by the flash's age. With a_moveWithOrigin it first
+		 * moves the light by the last shift of the world's origin.
+		 */
+		void UpdateLight(bool a_moveWithOrigin)
+		{
+			using func_t = decltype(&MuzzleFlash::UpdateLight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(976501, 2236921) };  // VR: checked
+			return func(this, a_moveWithOrigin);
+		}
+
 		// members
 		std::uint16_t         unk00;           // 00
 		std::uint8_t          unk02;           // 02

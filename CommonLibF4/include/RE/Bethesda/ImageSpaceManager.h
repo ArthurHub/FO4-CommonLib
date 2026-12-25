@@ -293,6 +293,66 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Runs the active effects of a range of effects one after another, from one render target to another. The frame's draw runs
+		 * it in parts: hook it, or draw between them. For the thread that draws.
+		 */
+		void RenderEffectRange(std::int32_t a_first, std::int32_t a_last, std::int32_t a_sourceTarget, std::int32_t a_target)
+		{
+			using func_t = decltype(&ImageSpaceManager::RenderEffectRange);
+			static REL::Relocation<func_t> func{ REL::RelocationID(459505, 2316593) };  // VR: checked
+			return func(this, a_first, a_last, a_sourceTarget, a_target);
+		}
+
+		/**
+		 * Uses a_data instead of the cell's or weather's image space; null ends it. The data has to outlive its use.
+		 */
+		void SetOverrideBaseData(ImageSpaceBaseData* a_data)
+		{
+			using func_t = decltype(&ImageSpaceManager::SetOverrideBaseData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1279301, 2316607) };  // VR: checked
+			return func(this, a_data);
+		}
+
+		/**
+		 * Uses a_data while the camera is under water; null ends it. The data has to outlive its use.
+		 */
+		void SetUnderwaterBaseData(ImageSpaceBaseData* a_data)
+		{
+			using func_t = decltype(&ImageSpaceManager::SetUnderwaterBaseData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(135742, 2316608) };  // VR: checked
+			return func(this, a_data);
+		}
+
+		/**
+		 * Where effectList has an effect, for RenderEffectRange too. FO4VR has one of its own at 14 (ImageSpaceEffectFullScreenVR),
+		 * so some others move. -1 for what it lacks (the rain splash) and, on FO4VR, for the shaders from the blurs' last on.
+		 */
+		[[nodiscard]] static std::int32_t GetEffectIndex(ImageSpaceEffectEnum a_effect)
+		{
+			const auto index = static_cast<std::int32_t>(a_effect);
+			if (!REL::Module::IsVR() || index < 14 || index == 21) {
+				return index;
+			}
+			if (index == 20) {
+				return 22;
+			}
+			if (index < 63) {
+				return index + 1;
+			}
+			return index == 63 || index >= 120 ? -1 : index;
+		}
+
+		/**
+		 * What SetOverrideBaseData set (overRideBaseData), right on FO4VR too.
+		 */
+		[[nodiscard]] const ImageSpaceBaseData* GetOverrideBaseData() const noexcept { return REL::RelocateMember<const ImageSpaceBaseData*>(this, 0x68, 0x90); }
+
+		/**
+		 * What SetUnderwaterBaseData set (underwaterBaseData), right on FO4VR too.
+		 */
+		[[nodiscard]] const ImageSpaceBaseData* GetUnderwaterBaseData() const noexcept { return REL::RelocateMember<const ImageSpaceBaseData*>(this, 0x70, 0x98); }
+
 		// members
 		NiRect<std::int32_t>                 scissorRect;               // 000
 		NiTPrimitiveArray<ImageSpaceEffect*> effectList;                // 010

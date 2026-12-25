@@ -1000,6 +1000,36 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The part in the slot the race names as its body's, or null when no armor is in it.
+		 */
+		[[nodiscard]] BIPOBJECT* GetBodyObject()
+		{
+			using func_t = decltype(&BipedAnim::GetBodyObject);
+			static REL::Relocation<func_t> func{ REL::VariantID(606377, 2194365, 0x1C9760) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Gives the 3D of the torch or light held at an equip index, or null.
+		 */
+		void GetTorchObject(BGSEquipIndex a_equipIndex, NiPointer<NiAVObject>& a_object)
+		{
+			using func_t = decltype(&BipedAnim::GetTorchObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(367686, 2194363) };  // VR: checked
+			return func(this, a_equipIndex, a_object);
+		}
+
+		/**
+		 * GetBipedObject the other way: index 1 for the slot of a_ref's race's shield, else 0. The form isn't read.
+		 */
+		[[nodiscard]] static BGSEquipIndex GetBipedObjectEquipIndex(TESObjectREFR* a_ref, TESForm* a_form, BIPED_OBJECT a_bipedObject)
+		{
+			using func_t = decltype(&BipedAnim::GetBipedObjectEquipIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(51303, 2194380) };  // VR: checked
+			return func(a_ref, a_form, a_bipedObject);
+		}
+
 		// members
 		NiNode*         root;                                                       // 0008
 		BIPOBJECT       object[std::to_underlying(BIPED_OBJECT::kTotal)];           // 0010
@@ -3043,6 +3073,16 @@ namespace RE
 			using func_t = decltype(&TESObjectREFR::SetAngleOnReferenceY);
 			static REL::Relocation<func_t> func{ REL::RelocationID(942682, 2201136) };  // VR: tested
 			return func(this, a_angle);
+		}
+
+		/**
+		 * Whether the base object's flags ask for the reference to be seen at any distance (Is Full LOD).
+		 */
+		[[nodiscard]] bool MustBeVisibleDistant()
+		{
+			using func_t = decltype(&TESObjectREFR::MustBeVisibleDistant);
+			static REL::Relocation<func_t> func{ REL::RelocationID(375876, 2200804) };  // VR: checked
+			return func(this);
 		}
 
 		// members

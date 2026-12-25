@@ -2081,4 +2081,32 @@ namespace RE::HookSites
 		REL::VariantOffset(0xC0, 0xC0, 0xC0),
 		REL::VariantBytes("F3 0F 59 40 4C", "F3 0F 59 40 4C", "F3 0F 59 40 58")
 	};
+
+	// Precipitation::ComputeProjection's call of NiCamera::SetViewFrustum: the view the rain's occlusion map is drawn
+	// with, once a map.
+	inline constexpr CallSite PrecipitationOcclusionFrustum{
+		REL::VariantID(362730, 2208824, 0x635530),  // Precipitation::ComputeProjection, VR: checked
+		REL::VariantOffset(0x54E, 0x55A, 0x546),
+		REL::VariantID(24787, 2270334, 0x1C2BFA0)  // NiCamera::SetViewFrustum, VR: checked
+	};
+
+	// DrawWorld::Begin's call of State::UpdateTemporalData, which moves the TAA jitter: once a frame.
+	inline constexpr CallSite TemporalJitterUpdate{
+		REL::VariantID(502840, 2318286, 0x2841530),  // DrawWorld::Begin, VR: checked
+		REL::VariantOffset(0x3C1, 0x38C, 0x49F),
+		REL::VariantID(376068, 2277095, 0x1DAA1B0)  // BSGraphics::State::UpdateTemporalData, VR: checked
+	};
+
+	// DrawWorld::RenderUI's two runs of the image space effects: the first, TAA's among them, before the 3D interface is
+	// drawn, the last after it. The place to draw between the world and the menus.
+	inline constexpr CallSite EffectRangeBeforeInterface{
+		REL::VariantID(587723, 2318322, 0x284E370),  // DrawWorld::RenderUI's code, VR: checked
+		REL::VariantOffset(0x9F, 0x83, 0xD0),
+		REL::VariantID(459505, 2316593, 0x27AFD70)  // ImageSpaceManager::RenderEffectRange, VR: checked
+	};
+	inline constexpr CallSite EffectRangeAfterInterface{
+		REL::VariantID(587723, 2318322, 0x284E370),  // DrawWorld::RenderUI's code, VR: checked
+		REL::VariantOffset(0xD3, 0xB7, 0x127),
+		REL::VariantID(459505, 2316593, 0x27AFD70)  // ImageSpaceManager::RenderEffectRange, VR: checked
+	};
 }

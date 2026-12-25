@@ -185,6 +185,16 @@ namespace RE
 			return func(a_feature);
 		}
 
+		/**
+		 * Loads the textures of a texture set into the material.
+		 */
+		void LoadTextureSet(const char* a_path, BSTextureSet* a_textureSet, bool a_unk3)
+		{
+			using func_t = decltype(&BSLightingShaderMaterialBase::LoadTextureSet);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1330664, 2317661) };  // VR: checked
+			return func(this, a_path, a_textureSet, a_unk3);
+		}
+
 		// members
 		NiColor                        specularColor;                  // 38 (VR 28)
 		NiPointer<NiTexture>           diffuseTexture;                 // 48 (VR 38)
@@ -488,4 +498,41 @@ namespace RE
 #else
 	static_assert(sizeof(BSLightingShaderMaterialSnow) == 0xD0);
 #endif
+
+	/**
+	 * The table every shape's material is shared through: equal materials are one object, and a changed one has to be a copy.
+	 */
+	class BSMaterialManager
+	{
+	public:
+		/**
+		 * The table, or null before the renderer has started.
+		 */
+		[[nodiscard]] static BSMaterialManager* GetSingleton()
+		{
+			static REL::Relocation<BSMaterialManager**> data{ REL::RelocationID(729144, 2691847, 729144, 4799140) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Gives the shared material equal to a_material, a new copy when there is none, with a reference the caller owns. With
+		 * a_unique the copy isn't shared. BSShaderProperty::SetMaterial does this for a property.
+		 */
+		[[nodiscard]] BSShaderMaterial* RegisterMaterial(BSShaderMaterial* a_material, bool a_unique, bool a_unk3)
+		{
+			using func_t = decltype(&BSMaterialManager::RegisterMaterial);
+			static REL::Relocation<func_t> func{ REL::RelocationID(571316, 2318458) };  // VR: checked
+			return func(this, a_material, a_unique, a_unk3);
+		}
+
+		/**
+		 * Gives a reference of RegisterMaterial back; the last one takes the material out of the table and deletes it.
+		 */
+		void UnregisterMaterial(BSShaderMaterial* a_material)
+		{
+			using func_t = decltype(&BSMaterialManager::UnregisterMaterial);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1393394, 2318459) };  // VR: checked
+			return func(this, a_material);
+		}
+	};
 }

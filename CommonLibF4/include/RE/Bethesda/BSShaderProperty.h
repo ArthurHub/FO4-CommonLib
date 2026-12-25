@@ -8,6 +8,8 @@
 
 namespace RE
 {
+	class BSTextureSet;
+	struct BSShaderData;
 	class BSEffectShaderData;
 	class BSLight;
 	class BSShader;
@@ -534,6 +536,26 @@ namespace RE
 		}
 
 	public:
+		/**
+		 * Switches refraction with a strength on or off for the lighting shaders under a_root, as Stealth Boy effects do.
+		 */
+		static void SetRefractionRecurse(NiAVObject* a_root, bool a_enable, float a_power, bool a_unk4)
+		{
+			using func_t = decltype(&BSLightingShaderProperty::SetRefractionRecurse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1353272, 2316429) };  // VR: checked
+			return func(a_root, a_enable, a_power, a_unk4);
+		}
+
+		/**
+		 * Sets the textures of one of a landscape material's layers, 0 to 3.
+		 */
+		void SetLandscapeTextureSet(std::uint32_t a_layer, BSTextureSet* a_textureSet, const BSShaderData& a_data)
+		{
+			using func_t = decltype(&BSLightingShaderProperty::SetLandscapeTextureSet);
+			static REL::Relocation<func_t> func{ REL::RelocationID(969591, 2316424) };  // VR: checked
+			return func(this, a_layer, a_textureSet, a_data);
+		}
+
 		// members
 		NiColorA projectedUVParams;  // 70
 		NiColorA projectedUVColor;   // 80

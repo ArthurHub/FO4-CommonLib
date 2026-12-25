@@ -12,6 +12,7 @@
 
 namespace RE
 {
+	class BGSLoadGameBuffer;
 	class Atmosphere;
 	class BGSLightingTemplate;
 	class BSMultiBoundNode;
@@ -224,6 +225,76 @@ namespace RE
 			using func_t = decltype(&Sky::PerformWeatherStateOp);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1027820, 2208834) };  // VR: tested
 			return func(this, a_operation);
+		}
+
+		/**
+		 * Sets the environment map wet surfaces reflect, a texture path.
+		 */
+		void SetWetnessEnvMap(const BSFixedString& a_path)
+		{
+			using func_t = decltype(&Sky::SetWetnessEnvMap);
+			static REL::Relocation<func_t> func{ REL::VariantID(1529608, 2208837, 0x6399C0) };  // VR: checked
+			return func(this, a_path);
+		}
+
+		/**
+		 * A weather of the current climate or region that has a type's flag (TESWeather's data flags), null for none.
+		 */
+		[[nodiscard]] TESWeather* FindWeatherOfType(std::uint32_t a_type)
+		{
+			using func_t = decltype(&Sky::FindWeatherOfType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(713933, 2208872) };  // VR: checked
+			return func(this, a_type);
+		}
+
+		/**
+		 * How long the current weather lasts, in game hours.
+		 */
+		[[nodiscard]] float GetCurrentWeatherDuration()
+		{
+			using func_t = decltype(&Sky::GetCurrentWeatherDuration);
+			static REL::Relocation<func_t> func{ REL::RelocationID(802470, 2208899) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * How much of it is over, in game hours.
+		 */
+		[[nodiscard]] float GetCurrentWeatherTimeElapsed()
+		{
+			using func_t = decltype(&Sky::GetCurrentWeatherTimeElapsed);
+			static REL::Relocation<func_t> func{ REL::RelocationID(3658, 2208900) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Works the fog out from the two weathers; Update calls it.
+		 */
+		void UpdateFog()
+		{
+			using func_t = decltype(&Sky::UpdateFog);
+			static REL::Relocation<func_t> func{ REL::RelocationID(153929, 2208850) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Reads the sky's state from a save that is being loaded.
+		 */
+		void LoadGame(BGSLoadGameBuffer* a_buffer)
+		{
+			using func_t = decltype(&Sky::LoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(531797, 2208883) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Works out the sun's god rays from the two weathers.
+		 */
+		void GetGodraysSettings(void* a_unk1, void* a_unk2)
+		{
+			using func_t = decltype(&Sky::GetGodraysSettings);
+			static REL::Relocation<func_t> func{ REL::VariantID(1156439, 2208841, 0) };  // VR: broken (VR has none)
+			return func(this, a_unk1, a_unk2);
 		}
 
 		// members
