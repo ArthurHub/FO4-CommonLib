@@ -56,25 +56,19 @@ namespace RE
 		class BoneData : public NiObject
 		{
 		public:
-			/// Per-bone transform entry (0x50 = 80 bytes per bone).
-			/// Stored in a contiguous aligned array at boneData+0x10.
+			/// One bone's entry.
 			struct BoneTransform
 			{
-				float boundingSphereCenter[3];  // 00 — bone-local bounding sphere center
-				float pad0C;                    // 0C — padding (0)
-				float skinToBone[12];           // 10 — 3x4 matrix: 3x3 rotation + translation
-												//      [0-2]=row0, [3-5]=row1, [6-8]=row2, [9-11]=translate
-				float pad40[3];                 // 40 — extra data
-				float scale;                    // 4C — scale factor (default 1.0f)
+				// members
+				NiBound     bound;       // 00 — of the vertices the bone moves, in the bone's space
+				NiTransform skinToBone;  // 10
 			};
 			static_assert(sizeof(BoneTransform) == 0x50);
 
 			// members
-			std::uintptr_t transformArrayData;  // 10 — pointer to BoneTransform array
-			std::uint32_t  transformCount;      // 18 — the array's capacity, not the count
-			std::uint32_t  pad1C;               // 1C
-			std::uintptr_t secondaryData;       // 20 — the low half is the array's size: the number of bones
+			BSTAlignedArray<BoneTransform, 0x10> transforms;  // 10 — one for each bone of the skin
 		};
+		static_assert(offsetof(BoneData, transforms) == 0x10);
 		static_assert(sizeof(BoneData) == 0x28);
 
 		/// BSSkin::Instance — per-geometry skinning instance data.
