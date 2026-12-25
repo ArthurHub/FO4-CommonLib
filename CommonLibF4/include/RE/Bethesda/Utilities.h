@@ -35,7 +35,7 @@ namespace RE
 		inline NiAVObject* CalculateProjectileLOS(Actor* a_actor, BGSProjectile* a_projectile, bhkPickData& a_pickData)
 		{
 			using func_t = NiAVObject* (*)(Actor*, BGSProjectile*, bhkPickData&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(55339, 2240616) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(55339, 2240616) };  // VR: tested
 			return func(a_actor, a_projectile, a_pickData);
 		}
 

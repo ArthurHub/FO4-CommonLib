@@ -33,7 +33,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSTreeManager* GetSingleton()
 		{
-			static REL::Relocation<BSTreeManager**> singleton{ REL::RelocationID(328972, 2689029, 328972, 4796315) };  // VR: checked
+			static REL::Relocation<BSTreeManager**> singleton{ REL::RelocationID(328972, 2689029, 328972, 4796315) };  // VR: tested
 			return *singleton;
 		}
 
@@ -43,7 +43,7 @@ namespace RE
 		void SetTreesEnabled(bool a_enabled)
 		{
 			using func_t = decltype(&BSTreeManager::SetTreesEnabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(957167, 2209609) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(957167, 2209609) };  // VR: tested
 			return func(this, a_enabled);
 		}
 

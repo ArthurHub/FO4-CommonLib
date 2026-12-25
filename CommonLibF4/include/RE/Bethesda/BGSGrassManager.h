@@ -21,7 +21,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BGSGrassManager* GetSingleton()
 		{
-			static REL::Relocation<BGSGrassManager**> singleton{ REL::RelocationID(347939, 2689083, 347939, 4796369) };  // VR: checked
+			static REL::Relocation<BGSGrassManager**> singleton{ REL::RelocationID(347939, 2689083, 347939, 4796369) };  // VR: tested
 			return *singleton;
 		}
 
@@ -33,7 +33,7 @@ namespace RE
 		void SetEnabled(bool a_enabled)
 		{
 			using func_t = decltype(&BGSGrassManager::SetEnabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(331518, 2193861) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(331518, 2193861) };  // VR: tested
 			return func(this, a_enabled);
 		}
 

@@ -1765,7 +1765,7 @@ namespace RE
 		NiPoint3& GetObjectCenter(NiPoint3& center)
 		{
 			using func_t = decltype(&TESObjectREFR::GetObjectCenter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(777738, 2201092) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(777738, 2201092) };  // VR: tested
 			return func(this, center);
 		}
 

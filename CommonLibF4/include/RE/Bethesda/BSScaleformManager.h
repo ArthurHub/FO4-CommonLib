@@ -227,7 +227,7 @@ namespace RE
 			bool                                   a_wideScreenBars = true)
 		{
 			using func_t = decltype(&BSScaleformManager::LoadMovie);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1526234, 2287422) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(1526234, 2287422) };  // VR: tested
 			return func(this, a_menu, a_movie, a_menuName, a_menuObjPath, a_scaleMode, a_backgroundAlpha, a_wideScreenBars);
 		}
 
