@@ -28,7 +28,7 @@ namespace RE
 	static_assert(sizeof(IAIWorldLocationHandle) == 0x8);
 
 	/**
-	 * What a PackageLocation's place is near; the comment says what its data at 18 holds.
+	 * What a PackageLocation's place is near; the comment names the union member that says which one.
 	 */
 	enum class PACK_LOC_TYPE : std::int32_t
 	{
@@ -92,7 +92,19 @@ namespace RE
 		F4_HEAP_REDEFINE_NEW(PackageLocation);
 
 		// members
-		std::uint8_t unk08[0x18];  // 08
+		REX::EnumSet<PACK_LOC_TYPE, std::int8_t> type;             // 08
+		std::uint32_t                            radius;           // 0C - in game units; kNone, kCell and kEditorLocationCell have none
+		std::int32_t                             collectionIndex;  // 10
+		union
+		{
+			ObjectRefHandle::native_handle_type reference;  // ObjectRefHandle(reference).get() gives the object
+			TESObjectCELL*                      cell;
+			TESBoundObject*                     object;
+			BGSKeyword*                         keyword;
+			std::int32_t                        value;
+			std::int8_t                         interruptData;
+			std::uint64_t                       data;
+		};  // 18
 
 	private:
 		PackageLocation* ctor()
@@ -102,6 +114,8 @@ namespace RE
 			return func(this);
 		}
 	};
+	static_assert(offsetof(PackageLocation, radius) == 0xC);
+	static_assert(offsetof(PackageLocation, reference) == 0x18);
 	static_assert(sizeof(PackageLocation) == 0x20);
 
 	/**
