@@ -446,17 +446,18 @@ namespace RE
 			return func(a_object, a_type, a_param3, a_param4, a_param5);
 		}
 
-		/// Enable or disable collision for a NiAVObject's physics body.
+		/// Enable or disable collision for a NiAVObject's physics body: clears or sets bit 14 of its collision filter.
 		///
-		/// @param a_object  Scene graph object with attached physics
-		/// @param a_enable  True to enable collisions, false to disable
-		/// @param a_param3  Purpose not fully RE'd
-		/// @param a_param4  Purpose not fully RE'd
-		void EnableCollision(NiAVObject* a_object, bool a_enable, bool a_param3, bool a_param4)
+		/// @param a_object   Scene graph object with attached physics
+		/// @param a_enable   True to enable collisions, false to disable
+		/// @param a_recurse  Also the children of a node
+		/// @param a_force    Also when a_object's own collision object is missing or its flag 0x2 is clear, which is false otherwise
+		/// Static in the game: the object is the first argument, and no world is passed.
+		static bool EnableCollision(NiAVObject* a_object, bool a_enable, bool a_recurse, bool a_force)
 		{
 			using func_t = decltype(&bhkWorld::EnableCollision);
-			static REL::Relocation<func_t> func{ REL::RelocationID(50037, 2277730) };
-			return func(this, a_object, a_enable, a_param3, a_param4);
+			static REL::Relocation<func_t> func{ REL::RelocationID(50037, 2277730) };  // VR: checked
+			return func(a_object, a_enable, a_recurse, a_force);
 		}
 
 		/// Moves the center of the broad phase, given in game units, so that its grid covers what is around the player.
