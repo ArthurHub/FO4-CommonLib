@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/Actor.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/NetImmerse/NiRefObject.h"
 
@@ -371,7 +372,7 @@ namespace RE
 	static_assert(sizeof(CombatAimControllerBase) == 0x10);
 
 	/**
-	 * A CombatAimControllerBase of the engine's. Its fields are not mapped.
+	 * One reason for an actor to aim somewhere; the controller with the highest priority wins.
 	 */
 	class __declspec(novtable) CombatAimController :
 		public CombatAimControllerBase  // 00
@@ -405,7 +406,14 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk10[0x30];  // 10
+		CombatController* controller;       // 10
+		NiPoint3          aimPoint;         // 18 - set by SetAim
+		std::uint32_t     unk24;            // 24
+		std::uint32_t     priority;         // 28
+		std::uint32_t     defaultPriority;  // 2C - what the constructor was given
+		std::uint32_t     unk30;            // 30
+		std::uint32_t     flags;            // 34 - bit 0: aimPoint is set
+		AITimer           aimTimer;         // 38 - started by SetAim
 	};
 	static_assert(sizeof(CombatAimController) == 0x40);
 
@@ -955,7 +963,10 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		CombatController* controller;  // 10
+		ActorHandle       target;      // 18
+		std::uint32_t     priority;    // 1C
+		std::uint32_t     flags;       // 20 - bit 0 set by the constructor
 	};
 	static_assert(sizeof(CombatTargetSelector) == 0x28);
 
