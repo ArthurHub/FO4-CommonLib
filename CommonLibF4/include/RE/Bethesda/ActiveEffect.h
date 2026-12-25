@@ -156,8 +156,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ValueModifierEffect };
 
 		// members
-		ActorValueInfo* actorValue;  // 98 - the effect's primary actor value (EffectSetting data.primaryAV)
-		std::uint32_t   unkA0;       // A0
+		ActorValueInfo* actorValue;   // 98 - the effect's primary actor value (EffectSetting data.primaryAV)
+		float           valueChange;  // A0 - how much the effect's last change moved the value
 	};
 	static_assert(sizeof(ValueModifierEffect) == 0xA8);
 
