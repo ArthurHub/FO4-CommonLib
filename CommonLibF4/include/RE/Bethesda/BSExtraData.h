@@ -4713,6 +4713,16 @@ namespace RE
 			return func(this, a_data);
 		}
 
+		/**
+		 * Whether an item with this extra data and one with a_other's differ to the player, so the inventory shows them apart.
+		 */
+		[[nodiscard]] bool CompareListForUI(const ExtraDataList& a_other)
+		{
+			using func_t = decltype(&ExtraDataList::CompareListForUI);
+			static REL::Relocation<func_t> func{ REL::RelocationID(744864, 2190100) };  // VR: checked
+			return func(this, a_other);
+		}
+
 		// members
 		BaseExtraList           extraData;    // 08
 		mutable BSReadWriteLock extraRWLock;  // 20

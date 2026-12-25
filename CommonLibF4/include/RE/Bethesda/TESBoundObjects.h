@@ -1348,6 +1348,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESLevItem };
 		static constexpr auto VTABLE{ VTABLE::TESLevItem };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kLVLI };
+
+		/**
+		 * Rolls a_item once at the level of a_actor's NPC and adds what comes out to the actor's inventory, without a message.
+		 * Whether anything was added.
+		 */
+		static bool AddLevItemToActor(TESLevItem* a_item, Actor& a_actor)
+		{
+			using func_t = decltype(&TESLevItem::AddLevItemToActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1331946, 2230799) };  // VR: checked
+			return func(a_item, a_actor);
+		}
 	};
 	static_assert(sizeof(TESLevItem) == 0x98);
 

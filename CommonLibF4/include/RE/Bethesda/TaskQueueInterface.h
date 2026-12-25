@@ -2,6 +2,12 @@
 
 namespace RE
 {
+	class BGSHeadPart;
+	class BGSInventoryItem;
+	class NiNode;
+	class TESTopicInfo;
+	struct DISMEMBER_DATA;
+
 	enum class COL_LAYER : std::uint32_t;
 	enum class DEFAULT_OBJECT;
 
@@ -176,6 +182,57 @@ namespace RE
 			using func_t = decltype(&TaskQueueInterface::QueueApplyMaterialSwap);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1311077, 2229312) };  // VR: tested
 			return func(this, a_root, a_swap, a_colorRemap, a_unk4, a_unk5);
+		}
+
+		/**
+		 * Queues Actor::StartGreetingPlayer: a_actor opens a dialogue with the player, with a_topicInfo's line or null.
+		 */
+		void QueueActorGreetPlayer(Actor& a_actor, TESTopicInfo* a_topicInfo)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueActorGreetPlayer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1509889, 2229206) };  // VR: checked
+			return func(this, a_actor, a_topicInfo);
+		}
+
+		/**
+		 * Queues PowerArmor::SyncFurnitureVisualsToInventory with the same arguments; a_tempItemToAdd must live until it runs.
+		 */
+		void QueueSyncPowerArmorFurnitureVisuals(TESObjectREFR* a_furniture, bool a_force3DUpdate, BGSInventoryItem* a_tempItemToAdd, bool a_hideCore, bool a_unk5)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueSyncPowerArmorFurnitureVisuals);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1437924, 2229293) };  // VR: checked
+			return func(this, a_furniture, a_force3DUpdate, a_tempItemToAdd, a_hideCore, a_unk5);
+		}
+
+		/**
+		 * Queues swapping one head part for another on a_actor's loaded face.
+		 */
+		void QueueReplaceHeadPart(const ActorHandle& a_actor, BGSHeadPart* a_old, BGSHeadPart* a_new)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueReplaceHeadPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(384624, 2229301) };  // VR: checked
+			return func(this, a_actor, a_old, a_new);
+		}
+
+		/**
+		 * Queues a_parent->AttachChild(a_child, a_firstAvail). Takes a reference on both until then; neither may be null.
+		 */
+		void QueueNodeAttach(NiAVObject* a_child, NiNode* a_parent, bool a_firstAvail, bool a_unk4)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueNodeAttach);
+			static REL::Relocation<func_t> func{ REL::RelocationID(492756, 2229188) };  // VR: checked
+			return func(this, a_child, a_parent, a_firstAvail, a_unk4);
+		}
+
+		/**
+		 * Queues Actor::KillImpl, by the actor's own killer handle (myKiller), and marks a_actor so that a second call does nothing.
+		 * a_dismember may be null.
+		 */
+		void QueueActorKill(Actor* a_actor, float a_damage, DISMEMBER_DATA* a_dismember, bool a_sendEvent, bool a_ragdollInstant)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueActorKill);
+			static REL::Relocation<func_t> func{ REL::RelocationID(275889, 2229199) };  // VR: checked
+			return func(this, a_actor, a_damage, a_dismember, a_sendEvent, a_ragdollInstant);
 		}
 
 		// members

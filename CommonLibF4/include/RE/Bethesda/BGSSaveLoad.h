@@ -58,6 +58,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1112868, 2227902) };  // VR: tested
 			return func(this, a_form);
 		}
+
+		/**
+		 * Whether a_form has all or some of the changes a_flags to save (the bits TESForm::AddChange takes).
+		 */
+		[[nodiscard]] bool GetChange(const TESForm* a_form, std::uint32_t a_flags)
+		{
+			using func_t = decltype(&BGSSaveLoadGame::GetChange);
+			static REL::Relocation<func_t> func{ REL::RelocationID(688165, 2227898) };  // VR: checked
+			return func(this, a_form, a_flags);
+		}
 	};
 
 	/**
@@ -471,6 +481,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Makes an autosave on the calling thread, or shows the message that saving isn't possible now. QueueSaveLoadTask with
+		 * kAutoSave is the safe way: it has the game make the save at its own time.
+		 */
+		void Autosave()
+		{
+			using func_t = decltype(&BGSSaveLoadManager::Autosave);
+			static REL::Relocation<func_t> func{ REL::VariantID(1280471, 2228043, 0xD379A0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<BGSSaveLoadFileEntry*>          saveGameList;                  // 008
 		bool                                     isSaveListBuilt;               // 020
@@ -523,4 +544,18 @@ namespace RE
 #else
 	static_assert(sizeof(BGSSaveLoadManager) == 0x980);  // 1.11.x has 0x80 more behind saveLoadTasksThread
 #endif
+
+	namespace BGSSaveLoadUtilities
+	{
+		/**
+		 * Compresses a form's save data with zlib, as the save does for each changed form: the compressed size, or 0 when it is
+		 * under 32 bytes or doesn't get smaller, for which the save keeps it as it is. A mod may replace it with a faster deflate.
+		 */
+		[[nodiscard]] inline std::uint32_t CompressBuffer(const void* a_source, std::uint32_t a_sourceSize, void* a_dest, std::uint32_t a_destSize)
+		{
+			using func_t = decltype(&CompressBuffer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(104318, 2228204) };  // VR: checked
+			return func(a_source, a_sourceSize, a_dest, a_destSize);
+		}
+	}
 }

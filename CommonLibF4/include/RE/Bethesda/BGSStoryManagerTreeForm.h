@@ -15,6 +15,8 @@
 
 namespace RE
 {
+	class BGSLocAlias;
+
 	class BGSRefCollectionAlias;
 
 	class Actor;
@@ -1020,6 +1022,17 @@ namespace RE
 			using func_t = decltype(&TESQuest::ClearRefCollection);
 			static REL::Relocation<func_t> func{ REL::VariantID(168926, 2207792, 0x5C5CC0) };  // VR: tested
 			return func(this, a_alias);
+		}
+
+		/**
+		 * The location the quest would fill a_alias with now, by the alias's fill type and conditions; a_event is the story event
+		 * that starts the quest, null for none. It fills nothing. Null when no location fits.
+		 */
+		[[nodiscard]] BGSLocation* FindLocForAlias(const BGSLocAlias* a_alias, BGSStoryEvent* a_event)
+		{
+			using func_t = decltype(&TESQuest::FindLocForAlias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(853625, 2207806) };  // VR: checked
+			return func(this, a_alias, a_event);
 		}
 
 		// members

@@ -177,6 +177,66 @@ namespace RE
 		virtual void QueueResourceDeletion();  // 0C - PDB: BGSMoviePlayer::QueueResourceDeletion(BINKTEXTURESET*)
 		virtual void Unk_0D();                 // 0D
 
+		/**
+		 * The game's player, a BGSMoviePlayer.
+		 */
+		[[nodiscard]] static MoviePlayer* GetSingleton()
+		{
+			static REL::Relocation<MoviePlayer**> singleton{ REL::RelocationID(1429717, 2710691) };  // VR: checked
+			return *singleton;
+		}
+
+		/**
+		 * Plays a movie to its end on the calling thread, the one that plays in the background paused meanwhile. a_reuseCurrent plays
+		 * it with the current Movie, which must exist. Whether it reached its last frame.
+		 */
+		bool Play(Movie::PlaybackSettings& a_settings, bool a_reuseCurrent)
+		{
+			using func_t = decltype(&MoviePlayer::Play);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1044086, 2300558) };  // VR: checked
+			return func(this, a_settings, a_reuseCurrent);
+		}
+
+		/**
+		 * Starts a movie that plays while the game runs on, as the main menu's does; Update draws its frames.
+		 */
+		bool PlayBackground(Movie::PlaybackSettings& a_settings)
+		{
+			using func_t = decltype(&MoviePlayer::PlayBackground);
+			static REL::Relocation<func_t> func{ REL::RelocationID(59594, 2300559) };  // VR: checked
+			return func(this, a_settings);
+		}
+
+		/**
+		 * Draws the background movie's next frame, and stops it when it has ended or RequestStop was called.
+		 */
+		bool Update()
+		{
+			using func_t = decltype(&MoviePlayer::Update);
+			static REL::Relocation<func_t> func{ REL::VariantID(830178, 2300560, 0x250E1F0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Closes the movie that plays now and goes on with the paused one, if any.
+		 */
+		void Stop()
+		{
+			using func_t = decltype(&MoviePlayer::Stop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1082359, 2300561) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Asks for the movie to stop at its next frame; safe from another thread, it only sets a flag.
+		 */
+		void RequestStop()
+		{
+			using func_t = decltype(&MoviePlayer::RequestStop);
+			static REL::Relocation<func_t> func{ REL::VariantID(1480257, 2300565, 0x250E650) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint8_t unk08[0x58];  // VR 08

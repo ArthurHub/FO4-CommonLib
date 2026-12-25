@@ -4724,6 +4724,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Decides by the part's data, the weapon and chance whether a hit blows a limb off (a_explode) or cuts it off (a_dismember).
+		 * Both are read too: true on entry asks for it, and either is cleared for a limb that is gone. a_unk5 picks the chances.
+		 */
+		static void CheckLimbExplodeOrDismember(Actor* a_actor, BGSBodyPart* a_part, HitData& a_hit, BGSObjectInstance& a_weapon, bool a_unk5, bool& a_explode, bool& a_dismember)
+		{
+			using func_t = decltype(&Actor::CheckLimbExplodeOrDismember);
+			static REL::Relocation<func_t> func{ REL::RelocationID(568068, 2230574) };  // VR: checked
+			return func(a_actor, a_part, a_hit, a_weapon, a_unk5, a_explode, a_dismember);
+		}
+
 		// members
 		NiTFlags<std::uint32_t, Actor>                   niFlags;                      // 2D0
 		float                                            updateTargetTimer;            // 2D4

@@ -151,6 +151,17 @@ namespace RE
 	{
 	public:
 		class ServingThread;
+
+		/**
+		 * The end of a frame's update: actors, cells, AI and combat, after the frame's jobs. The engine calls it once a frame as the
+		 * last job, on the thread that serves the list. Mods hook its start or a call in it for per-frame work; don't call it.
+		 */
+		static void ActorAndCellUpdates(void* a_unk1)
+		{
+			using func_t = decltype(&JobListManager::ActorAndCellUpdates);
+			static REL::Relocation<func_t> func{ REL::RelocationID(556439, 2227608) };  // VR: checked
+			return func(a_unk1);
+		}
 	};
 
 	/**

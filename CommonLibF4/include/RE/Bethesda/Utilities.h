@@ -9,6 +9,9 @@
 
 namespace RE
 {
+	class BSPathingLocation;
+	class TESActionData;
+
 	namespace CombatUtilities
 	{
 		inline bool CalculateProjectileLOS(
@@ -82,6 +85,17 @@ namespace RE
 		}
 
 		static REL::Relocation<float> fWorldGravity{ REL::RelocationID(1378547, 2700340) };
+
+		/**
+		 * A place near a_location on its navmesh where an actor of a_radius (Actor::GetRadius) and a_traversal
+		 * (Actor::GetTraversalFlags) has room; a_result may be a_location. False when there is none.
+		 */
+		[[nodiscard]] inline bool FindValidNavmeshLocation(const BSPathingLocation& a_location, float a_radius, std::uint8_t a_traversal, BSPathingLocation& a_result)
+		{
+			using func_t = decltype(&FindValidNavmeshLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(783474, 2240643) };  // VR: checked
+			return func(a_location, a_radius, a_traversal, a_result);
+		}
 	};
 
 	namespace AnimationSystemUtils
@@ -166,6 +180,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(839650, 2214305) };
 			return func(a_refr);
 		}
+
+		/**
+		 * Runs a_action on a_actor's graph and gives a_file, the animation file its dynamic idle resolves to; false when the action
+		 * was refused or the actor has no graph.
+		 */
+		[[nodiscard]] inline bool RunActionOnActorGetFile(Actor& a_actor, TESActionData& a_action, BSFixedString& a_file, bool a_unk4)
+		{
+			using func_t = decltype(&RunActionOnActorGetFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1073018, 2236389) };  // VR: checked
+			return func(a_actor, a_action, a_file, a_unk4);
+		}
 	};
 
 	namespace MiddleHighUtil
@@ -217,6 +242,19 @@ namespace RE
 			using func_t = decltype(&ComputeDirectionFromEulerAngles);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1336929, 2301599) };  // VR: tested
 			return func(a_angles, a_direction);
+		}
+	}
+
+	namespace AIFormulas
+	{
+		/**
+		 * Whether a_ref counts as outdoors for detection: not in an interior, nor in a world with a lighting template of its own.
+		 */
+		[[nodiscard]] inline bool GetInDetectionExterior(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&GetInDetectionExterior);
+			static REL::Relocation<func_t> func{ REL::VariantID(856104, 2208961, 0x64A640) };  // VR: checked
+			return func(a_ref);
 		}
 	}
 }

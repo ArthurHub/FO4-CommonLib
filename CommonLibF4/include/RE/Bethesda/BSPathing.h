@@ -2048,4 +2048,27 @@ namespace RE
 		std::uint8_t unk1B8[0x48];  // 1B8
 	};
 	static_assert(sizeof(NavMeshSearchSLPoint) == 0x200);
+
+	/**
+	 * The game's side of BSPathing: what turns a reference or a place into a location on the navmesh.
+	 */
+	class Pathing
+	{
+	public:
+		[[nodiscard]] static Pathing* GetSingleton()
+		{
+			static REL::Relocation<Pathing**> singleton{ REL::RelocationID(358426, 2688746, 358426, 4796010) };  // VR: checked
+			return *singleton;
+		}
+
+		/**
+		 * Where a_ref is, with its cell; the navmesh and triangle aren't looked up yet (BSPathingLocation::ResolveNavMeshInfo).
+		 */
+		[[nodiscard]] BSPathingLocation MakePathingLocation(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&Pathing::MakePathingLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(689281, 2212578) };  // VR: checked
+			return func(this, a_ref);
+		}
+	};
 }

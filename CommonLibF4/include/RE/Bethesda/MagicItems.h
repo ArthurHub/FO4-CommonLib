@@ -102,6 +102,16 @@ namespace RE
 			return func(this, a_duration);
 		}
 
+		/**
+		 * Works rawCost out again from the effect setting, magnitude, area and duration; to be called after changing them.
+		 */
+		void RecalculateRawCost()
+		{
+			using func_t = decltype(&EffectItem::RecalculateRawCost);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1202255, 2189613) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		EffectItemData data;           // 00
 		EffectSetting* effectSetting;  // 10

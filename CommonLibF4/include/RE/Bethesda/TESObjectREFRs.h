@@ -768,6 +768,19 @@ namespace RE
 			return func(this, a_item);
 		}
 
+		using StackPredicate_t = bool (*)(BGSInventoryItem::Stack*);
+
+		/**
+		 * Removes every stack a_predicate says yes to, and the items left with none, from the list alone; under rwLock, for writing,
+		 * so a_predicate must not touch the inventory.
+		 */
+		void RemoveStacksIf(StackPredicate_t a_predicate)
+		{
+			using func_t = decltype(&BGSInventoryList::RemoveStacksIf);
+			static REL::Relocation<func_t> func{ REL::VariantID(652694, 2194170, 0x1B4100) };  // VR: checked
+			return func(this, a_predicate);
+		}
+
 		// members
 		BSTArray<BGSInventoryItem> data;          // 58
 		float                      cachedWeight;  // 70
@@ -3094,6 +3107,130 @@ namespace RE
 			using func_t = decltype(&TESObjectREFR::GetWorldLocation);
 			static REL::Relocation<func_t> func{ REL::RelocationID(531693, 2201132) };  // VR: checked
 			return func(this);
+		}
+
+		/**
+		 * How many items of a_type with a_keyword the reference carries; a null a_keyword or a_type kNONE takes any. a_items, when
+		 * given, gets each such form once. Takes the inventory's read lock, or counts the base container without a list.
+		 */
+		[[nodiscard]] std::uint32_t GetKeywordItemCount(BGSKeyword* a_keyword, ENUM_FORM_ID a_type, bool a_wornOnly, BSScrapArray<TESForm*>* a_items)
+		{
+			using func_t = decltype(&TESObjectREFR::GetKeywordItemCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(130321, 2200994) };  // VR: checked
+			return func(this, a_keyword, a_type, a_wornOnly, a_items);
+		}
+
+		/**
+		 * Puts the reference's 3D at a_time seconds of a_sequence without playing it, clamped to the sequence; the manager's other
+		 * sequences stop. False without 3D, a manager or such a sequence.
+		 */
+		bool SetSequencePosition(NiControllerManager* a_manager, const char* a_sequence, float a_time)
+		{
+			using func_t = decltype(&TESObjectREFR::SetSequencePosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(854236, 2200766) };  // VR: checked
+			return func(this, a_manager, a_sequence, a_time);
+		}
+
+		/**
+		 * The biped slot the NPC's race has for a shield (a BIPED_OBJECT), -1 for a reference that isn't an NPC.
+		 */
+		[[nodiscard]] std::int32_t GetShieldObject() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetShieldObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1378515, 2200837) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The biped slot the NPC's race has for the body (a BIPED_OBJECT), -1 for a reference that isn't an NPC.
+		 */
+		[[nodiscard]] std::int32_t GetBodyObject() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetBodyObject);
+			static REL::Relocation<func_t> func{ REL::VariantID(846695, 2200839, 0x3DE200) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * A placed light's a_fade with its own fade offset added (ExtraLightFade); any other reference gives a_fade back.
+		 */
+		[[nodiscard]] float GetFade(float a_fade) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetFade);
+			static REL::Relocation<func_t> func{ REL::RelocationID(141848, 2202609) };  // VR: checked
+			return func(this, a_fade);
+		}
+
+		/**
+		 * Swaps the reference's 3D pointer for a_object (null: lets the old one go later and frees the loaded data), with the
+		 * visibility lists and the loaded event told, but no collision, animation or attachment work.
+		 */
+		void Set3DVerySimple(NiAVObject* a_object)
+		{
+			using func_t = decltype(&TESObjectREFR::Set3DVerySimple);
+			static REL::Relocation<func_t> func{ REL::RelocationID(678342, 2201057) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		/**
+		 * Takes the stacks flagged temporary out of the inventory, under its lock; nothing without an inventory list.
+		 */
+		void RemoveTemporaryInventoryItems()
+		{
+			using func_t = decltype(&TESObjectREFR::RemoveTemporaryInventoryItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(193158, 2200950) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * ExtraDataList::GetEnableStateParent of the reference's extra data: an empty handle without a parent.
+		 */
+		[[nodiscard]] ObjectRefHandle GetEnableStateParent()
+		{
+			using func_t = decltype(&TESObjectREFR::GetEnableStateParent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1025526, 2202691) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the reference's cell is loaded and attached (TES::IsCellLoaded); false without a cell.
+		 */
+		[[nodiscard]] bool IsCellAttached() const
+		{
+			using func_t = decltype(&TESObjectREFR::IsCellAttached);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1505959, 2200811) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the reference is a placed light flagged to never fade out with distance.
+		 */
+		[[nodiscard]] bool GetNeverFades() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetNeverFades);
+			static REL::Relocation<func_t> func{ REL::VariantID(689506, 2200779, 0x3DBC90) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Adds what a leveled list gave (TESLeveledList::CalculateCurrentFormList), with mods, names and extra data. a_leveledItem is
+		 * the list, kept in the items' extra data, or null; a_suppressMessages hides the player's messages.
+		 */
+		void AddCalcedObjectsToInventory(BSScrapArray<CALCED_OBJECT>& a_objects, bool a_suppressMessages, TESForm* a_leveledItem)
+		{
+			using func_t = decltype(&TESObjectREFR::AddCalcedObjectsToInventory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(137743, 2200956) };  // VR: checked
+			return func(this, a_objects, a_suppressMessages, a_leveledItem);
+		}
+
+		/**
+		 * Keeps a_sequence in the extra data as the last animation that ended, which the save has the 3D put back to.
+		 */
+		void SetLastFinishedSequence(const char* a_sequence)
+		{
+			using func_t = decltype(&TESObjectREFR::SetLastFinishedSequence);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1032699, 2200732) };  // VR: checked
+			return func(this, a_sequence);
 		}
 
 		// members

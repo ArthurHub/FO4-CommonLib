@@ -60,6 +60,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(475551, 2222625) };  // VR: tested
 			return func(a_target, a_item, a_stackID, a_compareItems, a_compareArmorWeightAndValue);
 		}
+
+		/**
+		 * Whether an inventory menu shows the stack: the item has a name and is playable, and isn't hidden from the lists.
+		 */
+		[[nodiscard]] inline bool IsValidItem(const BGSInventoryItem& a_item, std::uint32_t a_stackID)
+		{
+			using func_t = decltype(&IsValidItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1567424, 2222621) };  // VR: checked
+			return func(a_item, a_stackID);
+		}
 	}
 
 	namespace MenuGameSettings

@@ -38,6 +38,17 @@ namespace RE
 		public:
 			~Handle() noexcept {}  // intentional
 
+			/**
+			 * Makes this the handle of item a_index of a_owner's inventory list, or -1 for an a_index of -1. The inventory interface
+			 * counts who holds an item's handle, under its critical section.
+			 */
+			void ConstructHandle(const ObjectRefHandle& a_owner, std::uint32_t a_index)
+			{
+				using func_t = decltype(&Handle::ConstructHandle);
+				static REL::Relocation<func_t> func{ REL::RelocationID(948534, 2194008) };  // VR: checked
+				return func(this, a_owner, a_index);
+			}
+
 			// members
 			std::uint32_t id;  // 0
 		};

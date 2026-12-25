@@ -252,6 +252,16 @@ namespace RE
 			return Member<float>(0x1C4, 0x184);
 		}
 
+		/**
+		 * The value's short name in the game's language.
+		 */
+		[[nodiscard]] const char* QAbbreviation() const
+		{
+			using func_t = decltype(&ActorValueInfo::QAbbreviation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1573976, 2209719) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		// the std::function FO4VR was built with, which this compiler's can't stand in for

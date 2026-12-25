@@ -3158,6 +3158,26 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether fast travel can't start here: an interior not flagged for it, or a world with TESWorldSpace::CantTravelFrom.
+		 */
+		[[nodiscard]] bool CantTravelFrom() const
+		{
+			using func_t = decltype(&TESObjectCELL::CantTravelFrom);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1426962, 2200288) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * How far north is turned here, in radians: an interior's extra data, an exterior's world. An exterior without a world crashes.
+		 */
+		[[nodiscard]] float GetNorthRotation() const
+		{
+			using func_t = decltype(&TESObjectCELL::GetNorthRotation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(915649, 2200402) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSSpinLock                             grassCreateLock;  // 30
 		BSSpinLock                             grassTaskLock;    // 38
@@ -3714,6 +3734,26 @@ namespace RE
 			using func_t = decltype(&TESTopicInfo::GetPrompt);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1435199, 2208446) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Which of a line's two script moments RunResult runs.
+		 */
+		enum class TOPIC_INFO_RESULT_SCRIPT : std::uint32_t
+		{
+			kBegin = 0,
+			kEnd = 1
+		};
+
+		/**
+		 * Sends the begin or end event of the line (its fragment and scripts) for a_speaker; the end also marks it as said. Unless
+		 * a_skipScene, the begin starts the scene the line leads to, and that scene is the result; null without one.
+		 */
+		BGSScene* RunResult(TOPIC_INFO_RESULT_SCRIPT a_script, const ObjectRefHandle& a_speaker, bool a_skipScene)
+		{
+			using func_t = decltype(&TESTopicInfo::RunResult);
+			static REL::Relocation<func_t> func{ REL::RelocationID(935523, 2208465) };  // VR: checked
+			return func(this, a_script, a_speaker, a_skipScene);
 		}
 
 		// members
@@ -4860,6 +4900,27 @@ namespace RE
 			using func_t = decltype(&BGSLocation::RemoveLocationLink);
 			static REL::Relocation<func_t> func{ REL::VariantID(1448873, 2199662, 0x367A20) };  // VR: tested
 			return func(a_first, a_second, a_keyword);
+		}
+
+		/**
+		 * Fills a_links, emptied first, with the pairs of locations that a_keyword links, by form ID.
+		 */
+		static void GetLinkedLocations(const BGSKeyword& a_keyword, BSTArray<BSTTuple<std::uint32_t, std::uint32_t>>& a_links)
+		{
+			using func_t = decltype(&BGSLocation::GetLinkedLocations);
+			static REL::Relocation<func_t> func{ REL::RelocationID(63721, 2199665) };  // VR: checked
+			return func(a_keyword, a_links);
+		}
+
+		/**
+		 * Adds to a_locations every location that a_keyword links to a_location, directly or through others: the settlements a
+		 * supply line joins.
+		 */
+		static void CollectLinkedLocations(const BGSLocation& a_location, const BGSKeyword& a_keyword, BSScrapArray<BGSLocation*>& a_locations)
+		{
+			using func_t = decltype(&BGSLocation::CollectLinkedLocations);
+			static REL::Relocation<func_t> func{ REL::RelocationID(357110, 2199664) };  // VR: checked
+			return func(a_location, a_keyword, a_locations);
 		}
 
 		// members

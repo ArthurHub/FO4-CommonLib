@@ -1018,6 +1018,17 @@ namespace RE
 			return func(this, a_other);
 		}
 
+		/**
+		 * Puts the attacker's perks, sneak attack and critical into the damage of a hit whose weapon and actors are set; part of how
+		 * the game fills a hit, so a second call multiplies again.
+		 */
+		void AdjustAttackDamage()
+		{
+			using func_t = decltype(&HitData::AdjustAttackDamage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1364261, 2236864) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		DamageImpactData                                                impactData;              // 00
 		ActorHandle                                                     aggressor;               // 40

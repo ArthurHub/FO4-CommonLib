@@ -253,6 +253,17 @@ namespace RE::BGSMod
 				return func(this, misc);
 			}
 
+			/**
+			 * Whether the mod can go on the item, as the workbench asks: its form type, the target keywords (GetAllModAssociations) and
+			 * an attach point of the item or of a mod on it. a_extra is the item's.
+			 */
+			[[nodiscard]] bool CanBeUsedOnForm(TESForm* a_form, ExtraDataList& a_extra)
+			{
+				using func_t = decltype(&Mod::CanBeUsedOnForm);
+				static REL::Relocation<func_t> func{ REL::RelocationID(509890, 2197512) };  // VR: checked
+				return func(this, a_form, a_extra);
+			}
+
 			// members
 			BGSAttachParentArray                                         attachParents;            // 98
 			BGSTypedKeywordValueArray<KeywordType::kInstantiationFilter> filterKeywords;           // B0
@@ -337,6 +348,17 @@ namespace RE::BGSMod
 			void          InitComponent(TESForm* a_owner) override;                 // 04
 			void          CopyComponent(BaseFormComponent*) override { return; }    // 06
 			void          CopyComponent(BaseFormComponent*, TESForm*) override;     // 05
+
+			/**
+			 * CreateInstanceDataForObjectAndExtra for a placed object: its own base and extra data; marks a_ref changed when mods were
+			 * added. Whether they were.
+			 */
+			static bool CreateInstanceDataForReference(TESObjectREFR* a_ref, const INSTANCE_FILTER* a_filter, bool a_useDefault)
+			{
+				using func_t = decltype(&Items::CreateInstanceDataForReference);
+				static REL::Relocation<func_t> func{ REL::RelocationID(67834, 2189243) };  // VR: checked
+				return func(a_ref, a_filter, a_useDefault);
+			}
 
 			// members
 			BSTArray<Item*> items;  // 08

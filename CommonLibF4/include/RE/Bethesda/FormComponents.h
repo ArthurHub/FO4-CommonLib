@@ -179,6 +179,66 @@ namespace RE
 			float         f;
 		};
 		static_assert(sizeof(SharedVal) == 0x4);
+
+		/**
+		 * Deletes the list and clears the pointer to it.
+		 */
+		inline void Clear(BSTArray<BSTTuple<TESForm*, SharedVal>>*& a_values)
+		{
+			using func_t = decltype(&Clear);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1364343, 2193169) };  // VR: checked
+			return func(a_values);
+		}
+
+		/**
+		 * Where a_form is in the list, -1 when it isn't or there is no list.
+		 */
+		[[nodiscard]] inline std::int32_t FindIndexForForm(const TESForm* a_form, const BSTArray<BSTTuple<TESForm*, SharedVal>>* a_values)
+		{
+			using func_t = decltype(&FindIndexForForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(300539, 2193171) };  // VR: checked
+			return func(a_form, a_values);
+		}
+
+		/**
+		 * a_form's value: read i or f, whichever the list keeps; 0 when a_form isn't in it or there is no list.
+		 */
+		[[nodiscard]] inline SharedVal GetFormValue(const BSTArray<BSTTuple<TESForm*, SharedVal>>* a_values, const TESForm* a_form)
+		{
+			using func_t = decltype(&GetFormValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1513241, 2193164) };  // VR: checked
+			return func(a_values, a_form);
+		}
+
+		/**
+		 * Sets a_form's value, adding it when it isn't in the list and making the list (on the game's heap) when there is none.
+		 */
+		inline void SetFormValue(BSTArray<BSTTuple<TESForm*, SharedVal>>*& a_values, TESForm* a_form, std::uint32_t a_value)
+		{
+			using func_t = decltype(&SetFormValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1153614, 2193165) };  // VR: checked
+			return func(a_values, a_form, a_value);
+		}
+
+		/**
+		 * SetFormValue for a list of floats, such as an armor's resistances or a weapon's damage types.
+		 */
+		inline void SetFormValueFloat(BSTArray<BSTTuple<TESForm*, SharedVal>>*& a_values, TESForm* a_form, float a_value)
+		{
+			using func_t = decltype(&SetFormValueFloat);
+			static REL::Relocation<func_t> func{ REL::RelocationID(434898, 2193166) };  // VR: checked
+			return func(a_values, a_form, a_value);
+		}
+
+		/**
+		 * Takes a_form out of the list; the last one out deletes the list and clears the pointer.
+		 */
+		inline void RemoveForm(BSTArray<BSTTuple<TESForm*, SharedVal>>*& a_values, const TESForm* a_form)
+		{
+			using func_t = decltype(&RemoveForm);
+			static REL::Relocation<func_t> func{ REL::VariantID(1298877, 2193167, 0x15BEB0) };  // VR: checked
+			return func(a_values, a_form);
+		}
 	}
 
 	enum class ACTOR_VALUE_MODIFIER
@@ -320,6 +380,17 @@ namespace RE
 			using func_t = decltype(&BGSOpenCloseForm::SetOpenState);
 			static REL::Relocation<func_t> func{ REL::RelocationID(895942, 2192798) };  // VR: tested
 			return func(a_ref, a_open, a_snap);
+		}
+
+		/**
+		 * Opens a_ref when it is closed and closes it when it is open, with its animation and the open or close event; what
+		 * activating a door or container that opens does. a_activator is who did it, null for nobody.
+		 */
+		static void HandleActivate(TESObjectREFR* a_ref, TESObjectREFR* a_activator)
+		{
+			using func_t = decltype(&BGSOpenCloseForm::HandleActivate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(767629, 2192791) };  // VR: checked
+			return func(a_ref, a_activator);
 		}
 	};
 	static_assert(sizeof(BGSOpenCloseForm) == 0x8);
@@ -846,6 +917,26 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1412266, 2189125) };
 			return func(this, a_parent, a_groupID);
 		}
+
+		/**
+		 * Forgets the group numbers of all of this array's parents (SetParentGroupNumber).
+		 */
+		void ClearAllParentGroups()
+		{
+			using func_t = decltype(&BGSAttachParentArray::ClearAllParentGroups);
+			static REL::Relocation<func_t> func{ REL::RelocationID(214135, 2189127) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The group a_parent is in, 0 without one. The groups are in a map of the game's by the array's address.
+		 */
+		[[nodiscard]] std::uint32_t GetParentGroupNumber(BGSKeyword* a_parent) const
+		{
+			using func_t = decltype(&BGSAttachParentArray::GetParentGroupNumber);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1332771, 2189124) };  // VR: checked
+			return func(this, a_parent);
+		}
 	};
 	static_assert(sizeof(BGSAttachParentArray) == 0x18);
 
@@ -1035,6 +1126,17 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BGSDestructibleObjectForm };
 		static constexpr auto VTABLE{ VTABLE::BGSDestructibleObjectForm };
+
+		/**
+		 * Makes a_ref whole again: its destruction stage, health and destroyed flag taken off and its 3D put back to the
+		 * undamaged model, with the destruction event sent. Nothing for an object that can't be destroyed.
+		 */
+		static void ClearDestruction(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&BGSDestructibleObjectForm::ClearDestruction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1163157, 2192700) };  // VR: checked
+			return func(a_ref);
+		}
 
 		// members
 		DestructibleObjectData* data;  // 08
@@ -2363,6 +2465,17 @@ namespace RE
 			return func(this, a_faction, a_rank);
 		}
 
+		/**
+		 * Picks a_ref's NPC from this base's leveled templates, once, and sets a_ref up with it: template base, object template
+		 * mods, inventory, race and scripts. Nothing without a leveled template or when a_ref has its pick.
+		 */
+		void CalcTemplateForRef(TESObjectREFR* a_ref, bool a_unk2)
+		{
+			using func_t = decltype(&TESActorBaseData::CalcTemplateForRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(382446, 2192884) };  // VR: checked
+			return func(this, a_ref, a_unk2);
+		}
+
 		// members
 		ACTOR_BASE_DATA        actorData;         // 08
 		std::int32_t           changeFlags;       // 1C
@@ -2828,6 +2941,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Deletes the list's own entries and those scripts added, and sets both counts to 0.
+		 */
+		void FreeLeveledList()
+		{
+			using func_t = decltype(&TESLeveledList::FreeLeveledList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(645214, 2193257) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		TESGlobal*                                                      chanceGlobal;      // 08
 		BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* keywordChances;    // 10
@@ -3078,6 +3201,26 @@ namespace RE
 			using func_t = decltype(&TESSpellList::AddSpell);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1312083, 2193395) };
 			return func(this, a_spell);
+		}
+
+		/**
+		 * Takes a_spell out of the list; with a_keepOrder the rest move down, without it the last one takes its place.
+		 */
+		void RemoveSpell(SpellItem* a_spell, bool a_keepOrder)
+		{
+			using func_t = void (*)(TESSpellList*, SpellItem*, bool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(420758, 2193396) };  // VR: checked
+			return func(this, a_spell, a_keepOrder);
+		}
+
+		/**
+		 * The same for a_form as what it is: a spell, a leveled spell or a shout. Nothing for another form.
+		 */
+		void RemoveSpell(TESForm* a_form, bool a_keepOrder)
+		{
+			using func_t = void (*)(TESSpellList*, TESForm*, bool);
+			static REL::Relocation<func_t> func{ REL::VariantID(220751, 2193399, 0x16E780) };  // VR: checked
+			return func(this, a_form, a_keepOrder);
 		}
 
 		// members

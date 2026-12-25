@@ -155,6 +155,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ValueModifierEffect };
 		static constexpr auto VTABLE{ VTABLE::ValueModifierEffect };
 
+		/**
+		 * Changes a_actor's a_actorValue (the effect's own when null) by a_value as this effect does: health loss is damage by the
+		 * caster, radiation sends its event and an ability changes the modifier. For its own value it sets valueChange.
+		 */
+		void ModifyActorValue(Actor* a_actor, float a_value, ActorValueInfo* a_actorValue)
+		{
+			using func_t = decltype(&ValueModifierEffect::ModifyActorValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(703726, 2226901) };  // VR: checked
+			return func(this, a_actor, a_value, a_actorValue);
+		}
+
 		// members
 		ActorValueInfo* actorValue;   // 98 - the effect's primary actor value (EffectSetting data.primaryAV)
 		float           valueChange;  // A0 - how much the effect's last change moved the value
@@ -299,6 +310,16 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::JetpackEffect };
 		static constexpr auto VTABLE{ VTABLE::JetpackEffect };
+
+		/**
+		 * Ends the thrust: the landing action where the wearer is on the ground, and the sound stopped.
+		 */
+		void JetpackStop()
+		{
+			using func_t = decltype(&JetpackEffect::JetpackStop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(446875, 2226250) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		std::uint64_t unkD0;  // D0

@@ -129,6 +129,16 @@ namespace RE
 			class Groups
 			{
 			public:
+				/**
+				 * The first template entry of any group that is for a_slot, null without one.
+				 */
+				[[nodiscard]] Entry* GetFirstEntryForSlot(EntrySlot a_slot)
+				{
+					using func_t = decltype(&Groups::GetFirstEntryForSlot);
+					static REL::Relocation<func_t> func{ REL::RelocationID(672616, 2196538) };  // VR: checked
+					return func(this, a_slot);
+				}
+
 				// members
 				BSTArray<Group*> groups;  // 00
 			};
@@ -236,10 +246,30 @@ namespace RE
 				return func(this, a_groups);
 			}
 
+			/**
+			 * The entry of the template entry a_templateID, null when the list has none.
+			 */
+			[[nodiscard]] Entry* GetEntryByID(std::uint16_t a_templateID)
+			{
+				using func_t = decltype(&Entries::GetEntryByID);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1292903, 2196508) };  // VR: checked
+				return func(this, a_templateID);
+			}
+
 			// members
 			BSTArray<BGSCharacterTint::Entry*> entriesA;
 		};
 		static_assert(sizeof(Entries) == 0x18);
+
+		/**
+		 * The kind of entry a_slot takes: kMask for the seven masks, kTexture from kScars on, else kPalette.
+		 */
+		[[nodiscard]] inline EntryType GetEntryType(EntrySlot a_slot)
+		{
+			using func_t = decltype(&GetEntryType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(615828, 2196504) };  // VR: checked
+			return func(a_slot);
+		}
 	}
 
 	namespace BGSCharacterTint::Template
