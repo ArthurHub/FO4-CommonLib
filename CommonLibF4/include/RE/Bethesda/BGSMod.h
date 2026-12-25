@@ -243,10 +243,13 @@ namespace RE::BGSMod
 				return func(this, a_root, a_nodeSuffix, a_instanceData);
 			}
 
+			/**
+			 * Makes misc the item this mod is as a loose one (GetAllLooseMods' entry for it); null removes the entry.
+			 */
 			void SetLooseMod(TESObjectMISC* misc)
 			{
 				using func_t = decltype(&Mod::SetLooseMod);
-				static REL::Relocation<func_t> func{ REL::RelocationID(123132, 2197558) };
+				static REL::Relocation<func_t> func{ REL::RelocationID(123132, 2197515) };  // VR: checked
 				return func(this, misc);
 			}
 
