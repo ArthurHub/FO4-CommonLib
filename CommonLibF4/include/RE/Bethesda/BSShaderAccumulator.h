@@ -229,13 +229,13 @@ namespace RE
 		}
 
 		/**
-		 * Draws the passes of a technique range in the order they came in. FO4VR has none.
+		 * Draws one of batchRenderer's 13 pass lists, in the order of its passes' techniques. FO4VR has none.
 		 */
-		void RenderBatchesInOrder(std::uint32_t a_firstPass, std::uint32_t a_lastPass, bool a_alphaBlend, std::int32_t a_group)
+		void RenderBatchesInOrder(std::uint32_t a_passIndex, bool a_alphaBlend)
 		{
 			using func_t = decltype(&BSShaderAccumulator::RenderBatchesInOrder);
 			static REL::Relocation<func_t> func{ REL::VariantID(1127844, 2317895, 0) };  // VR: broken (VR has none)
-			return func(this, a_firstPass, a_lastPass, a_alphaBlend, a_group);
+			return func(this, a_passIndex, a_alphaBlend);
 		}
 
 		/**
