@@ -1,17 +1,119 @@
 #pragma once
 
 #include "RE/Bethesda/Archive2.h"
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
 
 namespace RE
 {
+	class BSTriShape;
 	class QueuedFile;
 	class TESWorldSpace;
 	enum class IO_TASK_PRIORITY;
 
 	namespace BGSCombinedCellGeometryDB
 	{
+		class LoadTask;
+
+		/**
+		 * One row of the index of precombined data (a plugin's .cdx file), ordered by key, then data: which merged
+		 * meshes a cell has and which resources they need.
+		 */
+		struct CDXInfoKey
+		{
+		public:
+			// The kind of row that names a merged mesh of the cell by the two numbers of its file, the cell's form ID in data's high half:
+			// Meshes\PreCombined\<high>_<low>_OC.nif, with the plugin's name in between for one but Fallout4.esm.
+			static constexpr std::uint8_t kMergedMesh = 6;
+			// Set in the kind of an interior's rows.
+			static constexpr std::uint8_t kInterior = 0x80;
+
+			/**
+			 * The key of an interior's rows of a kind; with kind 0 the first one.
+			 */
+			[[nodiscard]] static constexpr CDXInfoKey ForInterior(std::uint32_t a_cellID, std::uint8_t a_kind = 0) noexcept
+			{
+				return { static_cast<std::uint64_t>(a_cellID) << 32 | kInterior | a_kind, 0 };
+			}
+
+			/**
+			 * The key of an exterior cell's rows of a kind; with kind 0 the first one.
+			 */
+			[[nodiscard]] static constexpr CDXInfoKey ForExterior(std::uint32_t a_worldID, std::int32_t a_cellX, std::int32_t a_cellY, std::uint8_t a_kind = 0) noexcept
+			{
+				return { static_cast<std::uint64_t>(a_worldID) << 32 | static_cast<std::uint64_t>(a_cellX & 0xFFF) << 20 | static_cast<std::uint64_t>(a_cellY & 0xFFF) << 8 | a_kind, 0 };
+			}
+
+			[[nodiscard]] constexpr std::uint8_t GetKind() const noexcept { return static_cast<std::uint8_t>(key & 0x7F); }
+
+			// Whether two rows are the same cell's.
+			[[nodiscard]] constexpr bool SameCell(const CDXInfoKey& a_other) const noexcept { return ((key ^ a_other.key) & ~0x7Full) == 0; }
+
+			// members
+			std::uint64_t key;   // 00
+			std::uint64_t data;  // 08
+		};
+		static_assert(sizeof(CDXInfoKey) == 0x10);
+
+		/**
+		 * A page of the index, a B+ tree: rows in a leaf, else the greatest key under each child but the last.
+		 */
+		struct CDXNode
+		{
+		public:
+			static constexpr std::uint32_t MAX_ROWS = 254;
+			static constexpr std::uint32_t MAX_KEYS = 170;
+
+			[[nodiscard]] bool          IsLeaf() const noexcept { return (count & 0x80000000) != 0; }
+			[[nodiscard]] std::uint32_t GetCount() const noexcept { return count & 0x7FFFFFFF; }
+
+			// The children of a node that isn't a leaf, GetCount() + 1 of them.
+			[[nodiscard]] CDXNode* const* GetChildren() const noexcept { return reinterpret_cast<CDXNode* const*>(reinterpret_cast<const std::byte*>(this) + 0xAA0); }
+
+			// members
+			CDXInfoKey    rows[MAX_ROWS];  // 000
+			std::uint8_t  padFE0[0x1C];    // FE0
+			std::uint32_t count;           // FFC - the high bit marks a leaf
+		};
+		static_assert(sizeof(CDXNode) == 0x1000);
+
+		/**
+		 * The index's tree, and a place in it.
+		 */
+		struct CDXTree
+		{
+		public:
+			// The engine's cursor holds no more than three levels: the index can't grow past them.
+			static constexpr std::uint32_t MAX_DEPTH = 3;
+
+			struct Cursor
+			{
+			public:
+				struct Page
+				{
+				public:
+					// members
+					const CDXNode* node;   // 00
+					std::uint64_t  index;  // 08
+				};
+
+				// members
+				Page          pages[MAX_DEPTH];      // 00
+				std::uint32_t positions[MAX_DEPTH];  // 30
+				std::uint32_t depth;                 // 3C - the tree's when it stands on a row
+			};
+			static_assert(sizeof(Cursor) == 0x40);
+
+			// members
+			void*         pager;      // 00
+			CDXNode*      root;       // 08
+			std::uint64_t rootIndex;  // 10
+			std::uint32_t rowCount;   // 18
+			std::uint32_t depth;      // 1C
+		};
+		static_assert(sizeof(CDXTree) == 0x20);
 		/**
 		 * A BSTEventSink of the engine's. Its fields are not mapped.
 		 */
@@ -22,6 +124,68 @@ namespace RE
 		public:
 			static constexpr auto RTTI{ RTTI::BGSCombinedCellGeometryDB__CDX };
 			static constexpr auto VTABLE{ VTABLE::BGSCombinedCellGeometryDB__CDX };
+
+			/**
+			 * The index, or null before the game's data loads.
+			 */
+			[[nodiscard]] static CDX* GetSingleton()
+			{
+				static REL::Relocation<CDX**> data{ REL::RelocationID(89311, 2690693, 89311, 4797982) };  // VR: checked
+				return *data;
+			}
+
+			/**
+			 * The index's lock, for reading GetTree. Register takes it for writing.
+			 */
+			[[nodiscard]] BSReadWriteLock& GetLock() noexcept { return REL::RelocateMember<BSReadWriteLock>(this, 0x0C); }
+
+			/**
+			 * The rows of every registered file.
+			 */
+			[[nodiscard]] CDXTree& GetTree() noexcept { return REL::RelocateMember<CDXTree>(this, 0x18); }
+
+			/**
+			 * Adds the rows of a .cdx file. a_pluginIndex replaces the high byte of the form IDs of its rows' cells where that isn't 0.
+			 * The game does it for each plugin while the data loads.
+			 */
+			void Register(const char* a_file, std::uint64_t a_pluginIndex)
+			{
+				using func_t = decltype(&CDX::Register);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1255135, 2199424) };  // VR: checked
+				return func(this, a_file, a_pluginIndex);
+			}
+
+			/**
+			 * Queues the meshes, textures and materials a cell's rows name for a load task and gives it the cell's references. False
+			 * when the index has nothing for the cell.
+			 */
+			[[nodiscard]] bool BatchRequest(const CDXInfoKey& a_key, IO_TASK_PRIORITY a_priority, LoadTask* a_task)
+			{
+				using func_t = decltype(&CDX::BatchRequest);
+				static REL::Relocation<func_t> func{ REL::RelocationID(321633, 2199283) };  // VR: checked
+				return func(this, a_key, a_priority, a_task);
+			}
+
+			/**
+			 * BatchRequest for the cells of a grid around a cell, without load tasks: only the shared resources.
+			 */
+			void PreloadGrid(std::uint32_t a_worldID, std::int32_t a_cellX, std::int32_t a_cellY, TESWorldSpace* a_world, IO_TASK_PRIORITY a_priority)
+			{
+				using func_t = decltype(&CDX::PreloadGrid);
+				static REL::Relocation<func_t> func{ REL::RelocationID(733297, 2199284) };  // VR: checked
+				return func(this, a_worldID, a_cellX, a_cellY, a_world, a_priority);
+			}
+
+			/**
+			 * Whether the index has rows for a cell; if so a_cursor stands on the first at or after a_key. It takes the lock itself.
+			 * a_cursor has to be zeroed.
+			 */
+			[[nodiscard]] bool GetHasDataForCell(const CDXInfoKey& a_key, CDXTree::Cursor& a_cursor)
+			{
+				using func_t = decltype(&CDX::GetHasDataForCell);
+				static REL::Relocation<func_t> func{ REL::RelocationID(478254, 2199380) };  // VR: checked
+				return func(this, a_key, a_cursor);
+			}
 
 			// members
 			std::uint8_t unk09[0x2F];  // 09

@@ -282,6 +282,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSFaceGenNiNode };
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSFaceGenNiNode };
 
+		/**
+		 * Updates the face's animation data and, when that changed something, the morphs of the shapes below. The node's update
+		 * calls it.
+		 */
+		void UpdateMorphing(NiUpdateData& a_data)
+		{
+			using func_t = decltype(&BSFaceGenNiNode::UpdateMorphing);
+			static REL::Relocation<func_t> func{ REL::RelocationID(317245, 2209487) };  // VR: checked
+			return func(this, a_data);
+		}
+
 		// members
 		std::uint8_t unk140[0x50];  // 140 (VR 180)
 	};

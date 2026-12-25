@@ -5,6 +5,7 @@
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiAVObject.h"
 #include "RE/NetImmerse/NiProperty.h"
+#include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
@@ -274,6 +275,36 @@ namespace RE
 			return REL::RelocateMember<DYNAMIC_RUNTIME_DATA>(this, 0x170, 0x1B0);
 		}
 
+		/**
+		 * Writes the positions of every vertex into dynamicData, under the shape's lock.
+		 */
+		void UpdateDynamicPositions(const NiPoint3* a_positions, bool a_unk2)
+		{
+			using func_t = decltype(&BSDynamicTriShape::UpdateDynamicPositions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(446600, 2270753) };  // VR: checked
+			return func(this, a_positions, a_unk2);
+		}
+
+		/**
+		 * UpdateDynamicPositions with a value of eye data a vertex, for shapes whose vertices have it. Either may be null.
+		 */
+		void UpdateDynamicPositionsEyeData(const NiPoint3* a_positions, const float* a_eyeData, bool a_unk3)
+		{
+			using func_t = decltype(&BSDynamicTriShape::UpdateDynamicPositionsEyeData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1576815, 2270754) };  // VR: checked
+			return func(this, a_positions, a_eyeData, a_unk3);
+		}
+
+		/**
+		 * Frees dynamicData and makes it anew with a_size bytes, uninitialized, with a new draw buffer.
+		 */
+		void SetDynamicDataSize(std::uint32_t a_size)
+		{
+			using func_t = decltype(&BSDynamicTriShape::SetDynamicDataSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(101430, 2270752) };  // VR: checked
+			return func(this, a_size);
+		}
+
 		// members (none in the cross build, where BSGeometry declares none either)
 #if !defined(FALLOUT_CROSS_VR)
 		BSDYNAMICTRISHAPE_RUNTIME_DATA_CONTENT
@@ -457,6 +488,47 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSMergeInstancedTriShape };
 		static constexpr auto VTABLE{ VTABLE::BSMergeInstancedTriShape };
+
+		/**
+		 * One copy of an object at one level of detail, as the vertex shader reads it. The position is relative to the shape's
+		 * world position. Zero the scale to hide the copy; write whole records only, the buffer is a structured one.
+		 */
+		struct InstanceRecord
+		{
+		public:
+			// members
+			NiTransform   transform;           // 00
+			float         grayscaleToPalette;  // 40
+			std::uint32_t pad44[3];            // 44
+		};
+		static_assert(sizeof(InstanceRecord) == 0x50);
+
+		struct INSTANCE_RUNTIME_DATA
+		{
+		public:
+			// members
+			BSGraphics::Buffer* shapeDataBuffer;     // 00 - an InstanceRecord a copy and level of detail
+			BSGraphics::Buffer* shapeIdLookupTable;  // 08 - 16 bits a slot of trianglesPerSlot triangles: whose record it uses
+			std::uint32_t       normalOffset;        // 10 - these in the vertex, 0 for none
+			std::uint32_t       tangentOffset;       // 14
+			std::uint32_t       texCoordOffset;      // 18
+			std::uint32_t       colorOffset;         // 1C
+			std::uint32_t       vertexSize;          // 20
+			std::uint32_t       trianglesPerSlot;    // 24 - an object's triangles are padded to a multiple of it
+			std::uint64_t       unk28;               // 28
+			std::uint32_t       levelTriangles[3];   // 30 - padded, per level of detail
+		};
+		static_assert(sizeof(INSTANCE_RUNTIME_DATA) == 0x40);
+
+		[[nodiscard]] INSTANCE_RUNTIME_DATA& GetInstanceRuntimeData() noexcept
+		{
+			return REL::RelocateMember<INSTANCE_RUNTIME_DATA>(this, 0x170, 0x1B0);
+		}
+
+		[[nodiscard]] const INSTANCE_RUNTIME_DATA& GetInstanceRuntimeData() const noexcept
+		{
+			return REL::RelocateMember<const INSTANCE_RUNTIME_DATA>(this, 0x170, 0x1B0);
+		}
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)

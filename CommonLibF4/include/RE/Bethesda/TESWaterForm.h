@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/FormComponents.h"
 #include "RE/Bethesda/TESForms.h"
 #include "RE/NetImmerse/NiColor.h"
@@ -8,6 +10,13 @@
 
 namespace RE
 {
+	class BSCullingProcess;
+	class BSMultiBoundNode;
+	class NiNode;
+	class TESWaterDisplacement;
+	class TESWaterNormals;
+	class TESWaterObject;
+	class TESWaterReflections;
 	class BSMultiBoundAABB;
 	class BSWaterShaderMaterial;
 	class NiAVObject;
@@ -69,6 +78,46 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESWaterForm };
 		static constexpr auto VTABLE{ VTABLE::TESWaterForm };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kWATR };
+
+		/**
+		 * Makes a_material the form's waterShaderMaterial, with a reference on it; the old one loses its own. Null drops it.
+		 */
+		void SetWaterMaterial(BSWaterShaderMaterial* a_material)
+		{
+			using func_t = decltype(&TESWaterForm::SetWaterMaterial);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1044460, 2202769) };  // VR: checked
+			return func(this, a_material);
+		}
+
+		/**
+		 * Writes what changes by the frame into a material: the scroll of its normal maps and its colours.
+		 */
+		void UpdateWaterMaterial(BSWaterShaderMaterial* a_material)
+		{
+			using func_t = decltype(&TESWaterForm::UpdateWaterMaterial);
+			static REL::Relocation<func_t> func{ REL::VariantID(674876, 2202768, 0x473BF0) };  // VR: checked
+			return func(this, a_material);
+		}
+
+		/**
+		 * placeableAutoWater, made on the first call.
+		 */
+		[[nodiscard]] TESObjectACTI* GetProceduralWater()
+		{
+			using func_t = decltype(&TESWaterForm::GetProceduralWater);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1392813, 2202766) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The path of the noise texture 0, 1 or 2.
+		 */
+		[[nodiscard]] const char* GetNoiseTextureName(std::uint32_t a_index)
+		{
+			using func_t = decltype(&TESWaterForm::GetNoiseTextureName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1154523, 2202764) };  // VR: checked
+			return func(this, a_index);
+		}
 
 		// members
 		bool                    needUpdate;              // 030
@@ -155,5 +204,135 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1284068, 2213937) };  // VR: tested
 			return func(this, a_object);
 		}
+
+		/**
+		 * Makes a_object distant water of a worldspace's LOD water type under a_parent.
+		 */
+		void AddLODWater(NiAVObject* a_object, TESWorldSpace* a_world, NiNode* a_parent, BSMultiBoundNode* a_multiBound, bool a_useWorldHeight)
+		{
+			using func_t = decltype(&TESWaterSystem::AddLODWater);
+			static REL::Relocation<func_t> func{ REL::RelocationID(759998, 2213947) };  // VR: checked
+			return func(this, a_object, a_world, a_parent, a_multiBound, a_useWorldHeight);
+		}
+
+		/**
+		 * Undoes AddLODWater.
+		 */
+		void RemoveLODWater(NiAVObject* a_object, NiNode* a_parent, BSMultiBoundNode* a_multiBound)
+		{
+			using func_t = decltype(&TESWaterSystem::RemoveLODWater);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1357255, 2213948) };  // VR: checked
+			return func(this, a_object, a_parent, a_multiBound);
+		}
+
+		/**
+		 * AddWater for every geometry below a_object.
+		 */
+		void AddWaterRecurse(NiAVObject* a_object, TESWaterForm* a_form, float a_height, BSTArray<NiPointer<BSMultiBoundAABB>>* a_bounds, bool a_unk6, bool a_unk7)
+		{
+			using func_t = decltype(&TESWaterSystem::AddWaterRecurse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(558036, 2213933) };  // VR: checked
+			return func(this, a_object, a_form, a_height, a_bounds, a_unk6, a_unk7);
+		}
+
+		/**
+		 * RemoveWater for every geometry below a_object.
+		 */
+		void RemoveWaterRecurse(NiAVObject* a_object)
+		{
+			using func_t = decltype(&TESWaterSystem::RemoveWaterRecurse);
+			static REL::Relocation<func_t> func{ REL::RelocationID(406469, 2213936) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		/**
+		 * Takes over the new place of a water's geometry that was moved.
+		 */
+		void MoveWater(NiAVObject* a_object)
+		{
+			using func_t = decltype(&TESWaterSystem::MoveWater);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1111333, 2213935) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		/**
+		 * Whether a water's geometry was in view in the last frame.
+		 */
+		[[nodiscard]] bool IsWaterObjectVisible(NiAVObject* a_object)
+		{
+			using func_t = decltype(&TESWaterSystem::IsWaterObjectVisible);
+			static REL::Relocation<func_t> func{ REL::RelocationID(151438, 2213943) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		/**
+		 * Sets whether the camera is below the water and the height of its surface (underwater, underwaterHeight).
+		 */
+		void SetUnderwaterVariables(bool a_underwater, float a_height)
+		{
+			using func_t = decltype(&TESWaterSystem::SetUnderwaterVariables);
+			static REL::Relocation<func_t> func{ REL::RelocationID(359081, 2213951) };  // VR: checked
+			return func(this, a_underwater, a_height);
+		}
+
+		/**
+		 * Switches the system on. True when it was off.
+		 */
+		[[nodiscard]] bool EnableWaterSystem()
+		{
+			using func_t = decltype(&TESWaterSystem::EnableWaterSystem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(120736, 2213949) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Switches the system off.
+		 */
+		void DisableWaterSystem(bool a_unk2, bool a_unk3)
+		{
+			using func_t = decltype(&TESWaterSystem::DisableWaterSystem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(465988, 2213950) };  // VR: checked
+			return func(this, a_unk2, a_unk3);
+		}
+
+		/**
+		 * The frame's update of every water: the types' materials, reflections and displacement. The frame's draw calls it.
+		 */
+		void UpdateWaterSystem(BSCullingProcess* a_culler)
+		{
+			using func_t = decltype(&TESWaterSystem::UpdateWaterSystem);
+			static REL::Relocation<func_t> func{ REL::VariantID(1496807, 2213929, 0x7CB790) };  // VR: checked
+			return func(this, a_culler);
+		}
+
+		/**
+		 * Moves the displacement geometry to the waters near the player.
+		 */
+		void UpdateWaterDisplacementGeometry()
+		{
+			using func_t = decltype(&TESWaterSystem::UpdateWaterDisplacementGeometry);
+			static REL::Relocation<func_t> func{ REL::VariantID(281128, 2213930, 0x7CC480) };  // VR: checked
+			return func(this);
+		}
+
+		// members
+		BSFixedString*                            unk00;                   // 00
+		BSFixedString*                            unk08;                   // 08
+		std::uint64_t                             unk10;                   // 10
+		BSTArray<NiPointer<TESWaterObject>>       waterObjects;            // 18
+		BSTArray<NiPointer<TESWaterReflections>>  waterReflections;        // 30
+		BSTArray<NiPointer<TESWaterNormals>>      waterNormals;            // 48
+		BSTArray<NiPointer<TESWaterDisplacement>> waterDisplacements;      // 60
+		std::byte                                 unk78[0x10];             // 78
+		NiPointer<NiNode>                         root;                    // 88
+		std::uint64_t                             unk90;                   // 90
+		std::uint32_t                             maxExteriorReflections;  // 98
+		std::uint32_t                             maxInteriorReflections;  // 9C
+		std::uint64_t                             unkA0;                   // A0
+		bool                                      enabled;                 // A8
+		std::uint32_t                             unkAC;                   // AC
+		bool                                      underwater;              // B0
+		std::uint32_t                             unkB4;                   // B4
+		float                                     underwaterHeight;        // B8
 	};
 }

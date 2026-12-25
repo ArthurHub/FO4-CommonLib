@@ -2,6 +2,7 @@
 
 #include "RE/Havok/hkArray.h"
 #include "RE/Havok/hknpCompositeShape.h"
+#include "RE/Havok/hknpCompressedMeshShapeData.h"
 
 namespace RE
 {
@@ -15,6 +16,17 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hknpCompressedMeshShape };
 		static constexpr auto VTABLE{ VTABLE::hknpCompressedMeshShape };
+
+		[[nodiscard]] const hknpCompressedMeshShapeData* GetData() const noexcept { return REL::RelocateMember<const hknpCompressedMeshShapeData* const>(this, 0x60); }
+
+		/**
+		 * The shape key of a triangle: what hknpShapeKeyMask takes and hits give. a_second is the second triangle of the primitive.
+		 */
+		[[nodiscard]] std::uint32_t GetShapeKey(std::uint32_t a_section, std::uint32_t a_primitive, bool a_second) const noexcept
+		{
+			const auto index = a_section << 8 | a_primitive << 1 | static_cast<std::uint32_t>(a_second);
+			return ((index + 1) << (32 - numShapeKeyBits)) - 1;
+		}
 
 		// members
 		std::uint64_t          unk60;  // 60

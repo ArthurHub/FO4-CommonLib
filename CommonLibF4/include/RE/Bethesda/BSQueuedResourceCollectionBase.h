@@ -6,6 +6,7 @@
 
 namespace RE
 {
+	class BSTriShape;
 	/**
 	 * A QueuedFile of the engine's. Its fields are not mapped.
 	 */
@@ -172,6 +173,23 @@ namespace RE
 		public:
 			static constexpr auto RTTI{ RTTI::BGSCombinedCellGeometryDB__LoadTask };
 			static constexpr auto VTABLE{ VTABLE::BGSCombinedCellGeometryDB__LoadTask };
+
+			/**
+			 * The form IDs of the references merged into the meshes this loads. IsCombinedObjectRef says yes to them once the cell
+			 * has the meshes.
+			 */
+			[[nodiscard]] BSTArray<std::uint32_t>& GetReferences() noexcept { return REL::RelocateMember<BSTArray<std::uint32_t>>(this, 0x100); }
+
+			/**
+			 * Builds what the game draws from one mesh of the cell's file, on a loading thread: a BSMergeInstancedTriShape or a copy
+			 * with every object's triangles in it. a_shape still has its BSPackedCombinedGeomDataExtra; what is drawn hasn't.
+			 */
+			void ProcessTriShape(BSTriShape* a_shape)
+			{
+				using func_t = decltype(&LoadTask::ProcessTriShape);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1050164, 2199414) };  // VR: checked
+				return func(this, a_shape);
+			}
 
 			// members
 			std::uint8_t unkD0[0x70];  // D0

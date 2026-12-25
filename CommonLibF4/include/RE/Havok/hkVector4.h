@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/NetImmerse/NiPoint.h"
+
 // hkVector4f — 16-byte aligned 4-component vector (Havok's SIMD vector type)
 //
 // Used throughout the Havok 2014 physics engine for positions, velocities,

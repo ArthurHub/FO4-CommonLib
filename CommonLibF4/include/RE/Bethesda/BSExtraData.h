@@ -6,6 +6,7 @@
 #include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTList.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTTuple.h"
@@ -5147,6 +5148,11 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ExtraCombinedRefs };
 		static constexpr auto VTABLE{ VTABLE::ExtraCombinedRefs };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellCombinedRefs };
+
+		/**
+		 * The form IDs of the references merged into the cell's combined meshes: what TESObjectCELL::IsCombinedObjectRef looks in.
+		 */
+		[[nodiscard]] const BSTSet<std::uint32_t>& GetReferences() const noexcept { return REL::RelocateMember<const BSTSet<std::uint32_t>>(this, 0x18); }
 
 		// members
 		std::uint8_t unk18[0x78];  // 18

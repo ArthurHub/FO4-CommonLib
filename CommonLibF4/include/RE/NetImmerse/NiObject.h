@@ -214,4 +214,21 @@ namespace RE
 		F4_HEAP_REDEFINE_NEW(NiObject);
 	};
 	static_assert(sizeof(NiObject) == 0x10);
+
+	/**
+	 * The objects the main thread releases later. The game puts 3D here that another thread mustn't destroy.
+	 */
+	namespace NiObjectGarbage
+	{
+		/**
+		 * Keeps an object with at most two references alive until the main thread clears the list; whether it did. a_object keeps
+		 * its own reference. The list takes nothing while it is cleared.
+		 */
+		[[nodiscard]] inline bool Add(NiPointer<NiRefObject>& a_object)
+		{
+			using func_t = decltype(&Add);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1093452, 2270153) };  // VR: checked
+			return func(a_object);
+		}
+	}
 }

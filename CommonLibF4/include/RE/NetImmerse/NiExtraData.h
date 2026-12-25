@@ -1,12 +1,18 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/NetImmerse/NiBound.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiObject.h"
 #include "RE/NetImmerse/NiTCollection.h"
+#include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
+	class BSFadeNode;
+	class BSMergeInstancedTriShape;
+	class BSTriShape;
 	class BSGeometry;
 
 	class hclBSWorld;
@@ -240,6 +246,27 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSFaceGenAnimationData };
 		static constexpr auto VTABLE{ VTABLE::BSFaceGenAnimationData };
 
+		/**
+		 * Moves the face's expression, speech and blinking on by a_delta seconds, blinking only with a_blink. True when a morph
+		 * changed. Takes the data's own lock.
+		 */
+		[[nodiscard]] bool Update(float a_delta, bool a_blink)
+		{
+			using func_t = decltype(&BSFaceGenAnimationData::Update);
+			static REL::Relocation<func_t> func{ REL::RelocationID(3139, 2209139) };  // VR: checked
+			return func(this, a_delta, a_blink);
+		}
+
+		/**
+		 * Gives the face the look of the dead or takes it back: at once, or over time with a_blend.
+		 */
+		void SetDead(bool a_dead, bool a_blend)
+		{
+			using func_t = decltype(&BSFaceGenAnimationData::SetDead);
+			static REL::Relocation<func_t> func{ REL::RelocationID(110770, 2209135) };  // VR: checked
+			return func(this, a_dead, a_blend);
+		}
+
 		// members
 		std::uint8_t unk18[0x2D0];  // 18
 	};
@@ -460,6 +487,82 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSPackedCombinedGeomDataExtra };
 		static constexpr auto VTABLE{ VTABLE::BSPackedCombinedGeomDataExtra };
+
+		/**
+		 * One copy of an object in a combined mesh, in the cell's world space.
+		 */
+		struct Placement
+		{
+		public:
+			// members
+			NiTransform   transform;           // 00
+			NiBound       bound;               // 40
+			float         grayscaleToPalette;  // 50
+			std::uint32_t pad54[3];            // 54
+		};
+		static_assert(sizeof(Placement) == 0x60);
+
+		/**
+		 * One source shape of a combined mesh: its triangles at up to three levels of detail, and where its copies stand.
+		 */
+		struct ObjectData
+		{
+		public:
+			// members
+			BSTAlignedArray<Placement>* placements;     // 00
+			std::uint32_t               triangles[3];   // 08 - per level
+			std::uint32_t               firstIndex[3];  // 14 - per level, in the source shape's indices
+			std::uint32_t               vertices;       // 20
+			std::uint32_t               pad24;          // 24
+		};
+		static_assert(sizeof(ObjectData) == 0x28);
+
+		/**
+		 * The name this extra data has on a shape. The builders take it off the shape they make.
+		 */
+		[[nodiscard]] static const BSFixedString& GetExtraDataName()
+		{
+			static REL::Relocation<BSFixedString*> name{ REL::RelocationID(1145300, 2712853) };  // VR: checked
+			return *name;
+		}
+
+		[[nodiscard]] BSTArray<ObjectData>& GetObjects() noexcept { return REL::RelocateMember<BSTArray<ObjectData>>(this, 0x78); }
+
+		// The counts of the whole mesh, every copy's vertices and triangles together.
+		[[nodiscard]] std::uint32_t GetVertexCount() const noexcept { return REL::RelocateMember<const std::uint32_t>(this, 0x98); }
+		[[nodiscard]] std::uint32_t GetTriangleCount() const noexcept { return REL::RelocateMember<const std::uint32_t>(this, 0x9C); }
+
+		/**
+		 * Gives a shape the triangles of every copy, each moved to its place: the copies of an object follow each other, with
+		 * their own vertices, level by level. The place to learn which triangles are whose.
+		 */
+		void BuildTriShapeData(BSTriShape& a_shape, BSFadeNode* a_fadeNode)
+		{
+			using func_t = decltype(&BSPackedCombinedGeomDataExtra::BuildTriShapeData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(503821, 2318210) };  // VR: checked
+			return func(this, a_shape, a_fadeNode);
+		}
+
+		/**
+		 * Gives a shape the triangles of each object once and an instance record per copy and level of detail.
+		 */
+		void BuildMergeInstancedTriShapeData(BSMergeInstancedTriShape& a_shape, BSFadeNode* a_fadeNode)
+		{
+			using func_t = decltype(&BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(657056, 2318211) };  // VR: checked
+			return func(this, a_shape, a_fadeNode);
+		}
+
+		/**
+		 * Which of the two builders the game uses: this one's instances for a mesh of 64 vertices and 96 triangles or more, when an
+		 * object has more than one copy.
+		 */
+		[[nodiscard]] bool ShouldUseMergeInstancedTriShape() const
+		{
+			using func_t = decltype(&BSPackedCombinedGeomDataExtra::ShouldUseMergeInstancedTriShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(982241, 2318213) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		std::uint8_t unk18[0x98];  // 18

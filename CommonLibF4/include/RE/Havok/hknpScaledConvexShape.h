@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Havok/hkMemoryRouter.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpShape.h"
 #include "RE/Havok/hknpShapeKeyMask.h"
@@ -65,6 +66,34 @@ namespace RE
 		// add
 		virtual void ResetMask();      // 1E - PDB: hknpMaskedShape::resetMask(void)
 		virtual bool CommitChanges();  // 1F
+
+		/**
+		 * Wraps a composite shape so that single triangles of it can be switched off: take them out through GetMask, then
+		 * CommitChanges. Holds a reference to a_shape and has one the caller owns. It has no properties of its own: lend it
+		 * a_shape's, or hits have no material, and take them back before it goes. Null when the thread has no Havok heap.
+		 */
+		[[nodiscard]] static hknpMaskedShape* Create(const hknpShape* a_shape)
+		{
+			auto* router = hkMemoryRouter::GetInstancePtr();
+			void* storage = router && router->heap ? router->heap->BlockAlloc(0x70) : nullptr;
+			return storage ? Construct(storage, a_shape) : nullptr;
+		}
+
+		/**
+		 * Create in memory the caller has: 0x70 bytes of the thread's Havok heap, which the shape is freed to.
+		 */
+		static hknpMaskedShape* Construct(void* a_storage, const hknpShape* a_shape)
+		{
+			using func_t = decltype(&hknpMaskedShape::Construct);
+			static REL::Relocation<func_t> func{ REL::RelocationID(236588, 2280866) };  // VR: checked
+			return func(a_storage, a_shape);
+		}
+
+		/**
+		 * The mask of a_shape's keys, all switched on at first. Change it only with the world locked for writing when a body has
+		 * the shape.
+		 */
+		[[nodiscard]] hknpShapeKeyMask* GetMask() const noexcept { return REL::RelocateMember<hknpShapeKeyMask* const>(this, 0x40); }
 
 		// members
 		std::uint8_t unk40[0x30];  // 40

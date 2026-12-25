@@ -243,6 +243,19 @@ namespace RE
 	static_assert(sizeof(hknpShape) == 0x30);
 
 	/**
+	 * What GetShapeKeys puts around a shape's keys. The default gives the shape's own, all of them.
+	 */
+	struct hknpShape::GetShapeKeysConfig
+	{
+	public:
+		// members
+		std::uint32_t           parentKey{ 0 };      // 00 - the key of the shape in its composite
+		std::int32_t            parentKeyBits{ 0 };  // 04
+		const hknpShapeKeyMask* mask{ nullptr };     // 08 - leaves out the keys that are off
+	};
+	static_assert(sizeof(hknpShape::GetShapeKeysConfig) == 0x10);
+
+	/**
 	 * A hknpShape of the engine's. Its fields are not mapped.
 	 */
 	class __declspec(novtable) hknpDummyShape :
