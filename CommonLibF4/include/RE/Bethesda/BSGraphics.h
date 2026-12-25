@@ -1749,14 +1749,27 @@ namespace RE
 		{
 		public:
 			// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			ViewData        camViewData[2];        // 000 - by eye
+			NiPoint3        posAdjust[2];          // 420 - the eye's place
+			NiPoint3        currentPosAdjust[2];   // 438
+			NiPoint3        previousPosAdjust[2];  // 450 - the eye's place in the last frame
+			const NiCamera* referenceCamera;       // 468
+			bool            useJitter;             // 470
+#else
 			ViewData        camViewData;        // 000
 			NiPoint3        posAdjust;          // 210
 			NiPoint3        currentPosAdjust;   // 21C
 			NiPoint3        previousPosAdjust;  // 228
 			const NiCamera* referenceCamera;    // 238
 			bool            useJitter;          // 240
+#endif
 		};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(sizeof(CameraStateData) == 0x480);
+#else
 		static_assert(sizeof(CameraStateData) == 0x250);
+#endif
 
 		class State
 		{
@@ -1899,8 +1912,8 @@ namespace RE
 			std::uint32_t                                 presentFlag;                       // 13C
 			BSTArray<CameraStateData>                     cameraDataCache;                   // 140
 			CameraStateData                               cameraState;                       // 160
-			bool                                          commitTexturesOnCreation;          // 3B0
-			bool                                          immediateTextureLoads;             // 3B1
+			bool                                          commitTexturesOnCreation;          // 3B0 (VR 5E0)
+			bool                                          immediateTextureLoads;             // 3B1 (VR 5E1)
 
 		private:
 			[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
@@ -1909,7 +1922,11 @@ namespace RE
 				return offset + (REL::Module::IsNG() && offset >= 0xA8 && offset < 0xB4 ? 4 : 0);
 			}
 		};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(offsetof(State, commitTexturesOnCreation) == 0x5E0);
+#else
 		static_assert(sizeof(State) == 0x3C0);
+#endif
 
 		struct RenderTargetProperties
 		{
