@@ -4250,19 +4250,28 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSPerkEntry };
 
 		// add
-		virtual bool                       EvaluateConditions(std::uint32_t a_numArgs, void* a_args);  // 00
-		virtual std::uint8_t               GetFunction();                                              // 01
-		virtual BGSEntryPointFunctionData* GetFunctionData() const;                                    // 02
-		virtual ~BGSPerkEntry();                                                                       // 03
-		virtual PERK_ENTRY_TYPE GetType() const = 0;                                                   // 04
-		virtual void            ClearData();                                                           // 05
-		virtual void            InitItem(TESForm* a_form);                                             // 06
-		virtual bool            Load(TESFile* a_file);                                                 // 07
-		virtual void            Unk_08();                                                              // 08
-		virtual void            SetParent(BGSPerk* a_perk);                                            // 09
-		virtual std::uint16_t   Unk_0A();                                                              // 0A - the function data's unk10, 0xFFFF without one
-		virtual void            ApplyPerkEntry(Actor* a_actor) = 0;                                    // 0B
-		virtual void            RemovePerkEntry(Actor* a_actor) = 0;                                   // 0C
+		/**
+		 * Whether the entry's conditions hold. a_args is an array of a_numArgs addresses of a pointer to a form or a
+		 * reference (a BGSObjectInstance's address will do), each the subject of its own condition: a_params, which has the
+		 * rest, gets it as actionRef.
+		 */
+		virtual bool                       EvaluateConditions(std::uint32_t a_numArgs, void* a_args, ConditionCheckParams* a_params);  // 00
+		virtual std::uint8_t               GetFunction();                                                                              // 01
+		virtual BGSEntryPointFunctionData* GetFunctionData() const;                                                                    // 02
+		virtual ~BGSPerkEntry();                                                                                                       // 03
+		virtual PERK_ENTRY_TYPE GetType() const = 0;                                                                                   // 04
+		virtual void            ClearData();                                                                                           // 05
+		virtual void            InitItem(TESForm* a_form);                                                                             // 06
+		virtual bool            Load(TESFile* a_file);                                                                                 // 07
+		/**
+		 * Replaces the extra forms of a_params with the arguments in a_args that are forms (EntryPointData::argumentTypes),
+		 * each form once and at most five.
+		 */
+		virtual void          FillExtraForms(ConditionCheckParams* a_params, void* a_args);  // 08
+		virtual void          SetParent(BGSPerk* a_perk);                                    // 09
+		virtual std::uint16_t Unk_0A();                                                      // 0A - the function data's unk10, 0xFFFF without one
+		virtual void          ApplyPerkEntry(Actor* a_actor) = 0;                            // 0B
+		virtual void          RemovePerkEntry(Actor* a_actor) = 0;                           // 0C
 
 		// members
 		std::uint8_t rank;      // 08

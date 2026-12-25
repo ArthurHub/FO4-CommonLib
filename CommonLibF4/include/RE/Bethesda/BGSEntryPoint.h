@@ -178,16 +178,26 @@ namespace RE
 			kTotal
 		};
 
+		// One argument of an entry point.
+		struct ArgumentType
+		{
+		public:
+			// members
+			const char* name;    // 0
+			bool        isForm;  // 8 - a form, which BGSPerkEntry::FillExtraForms hands to the conditions
+		};
+		static_assert(sizeof(ArgumentType) == 0x10);
+
 		// A row of the engine's entry point table, which HandleEntryPoint reads: the argument count and the result
 		// type, each by its low byte. The count and the types are filled by a static initializer at startup.
 		struct EntryPointData
 		{
 		public:
 			// members
-			const char*   name;           // 00 - as the Creation Kit shows it ("Mod Breath Timer")
-			std::uint64_t argumentCount;  // 08 - the filter arguments a caller passes, the perk owner the first
-			const void*   argumentTypes;  // 10
-			std::uint32_t resultType;     // 18 - its place in GetResultCounts
+			const char*         name;           // 00 - as the Creation Kit shows it ("Mod Breath Timer")
+			std::uint64_t       argumentCount;  // 08 - the filter arguments a caller passes, the perk owner the first
+			const ArgumentType* argumentTypes;  // 10 - argumentCount of them
+			std::uint32_t       resultType;     // 18 - its place in GetResultCounts
 		};
 		static_assert(sizeof(EntryPointData) == 0x20);
 
