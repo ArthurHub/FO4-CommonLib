@@ -639,10 +639,10 @@ namespace RE
 			return func(this, a_holotape);
 		}
 
-		void QueueFastTravel(ObjectRefHandle a_marker, bool a_allowAutoSave)
+		void QueueFastTravel(const ObjectRefHandle& a_marker, bool a_allowAutoSave)
 		{
 			using func_t = decltype(&PlayerCharacter::QueueFastTravel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(556824, 2232918) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(556824, 2232918) };  // VR: checked
 			return func(this, a_marker, a_allowAutoSave);
 		}
 

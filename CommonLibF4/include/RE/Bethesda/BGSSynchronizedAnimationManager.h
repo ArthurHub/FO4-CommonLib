@@ -31,10 +31,10 @@ namespace RE
 			return *singleton;
 		}
 
-		[[nodiscard]] bool IsReferenceInSynchronizedScene(ObjectRefHandle a_ref)
+		[[nodiscard]] bool IsReferenceInSynchronizedScene(const ObjectRefHandle& a_ref)
 		{
 			using func_t = decltype(&BGSSynchronizedAnimationManager::IsReferenceInSynchronizedScene);
-			static REL::Relocation<func_t> func{ REL::RelocationID(915329, 2214437) };
+			static REL::Relocation<func_t> func{ REL::RelocationID(915329, 2214437) };  // VR: checked
 			return func(this, a_ref);
 		}
 

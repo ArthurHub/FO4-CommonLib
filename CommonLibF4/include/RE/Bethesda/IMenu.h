@@ -2387,7 +2387,7 @@ namespace RE
 		virtual void                                 ToggleItemEquipped([[maybe_unused]] std::uint32_t a_itemIndex, [[maybe_unused]] bool a_inContainer) { return; }                                          // 19
 		virtual std::uint32_t                        GetItemValue(std::uint32_t a_itemIndex, bool a_inContainer);                                                                                             // 1A
 		virtual const InventoryUserUIInterfaceEntry* GetInventoryItemByListIndex(bool a_inContainer, std::uint32_t a_index);                                                                                  // 1B
-		virtual void                                 PopulateMenuObj(ObjectRefHandle a_inventoryRef, const InventoryUserUIInterfaceEntry& a_entry, Scaleform::GFx::Value& a_menuObj) = 0;                     // 1C
+		virtual void                                 PopulateMenuObj(const ObjectRefHandle& a_inventoryRef, const InventoryUserUIInterfaceEntry& a_entry, Scaleform::GFx::Value& a_menuObj) = 0;              // 1C
 		virtual void                                 SetMenuSuppressed(bool a_suppressed);                                                                                                                    // 1D
 		virtual void                                 UpdateEncumbranceAndCaps(bool a_inContainer, std::int32_t a_capsDifferential);                                                                           // 1E
 		virtual void                                 UpdateItemPickpocketInfo([[maybe_unused]] std::int32_t a_index, [[maybe_unused]] bool a_inContainer, [[maybe_unused]] std::int32_t a_count) { return; }  // 1F
@@ -2445,14 +2445,14 @@ namespace RE
 		static constexpr auto MENU_NAME{ "ContainerMenu"sv };
 
 		// override
-		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                                                                                             // 03
-		virtual void               DoItemTransfer(std::uint32_t a_itemIndex, std::uint32_t a_count, bool a_fromContainer) override;                                           // 15
-		virtual bool               GetCanEquipItem(std::uint32_t a_itemIndex, bool a_inContainer) override;                                                                   // 17
-		virtual bool               GetIsItemEquipped(std::uint32_t a_itemIndex, bool a_inContainer) override;                                                                 // 18
-		virtual void               ToggleItemEquipped(std::uint32_t a_itemIndex, bool a_inContainer) override;                                                                // 19
-		virtual void               PopulateMenuObj(ObjectRefHandle a_inventoryRef, const InventoryUserUIInterfaceEntry& a_entry, Scaleform::GFx::Value& a_menuObj) override;  // 22
-		virtual void               UpdateItemPickpocketInfo(std::int32_t a_index, bool a_inContainer, std::int32_t a_count) override;                                         // 25
-		virtual void               UpdateList(bool a_inContainer) override;                                                                                                   // 26
+		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                                                                                                    // 03
+		virtual void               DoItemTransfer(std::uint32_t a_itemIndex, std::uint32_t a_count, bool a_fromContainer) override;                                                  // 15
+		virtual bool               GetCanEquipItem(std::uint32_t a_itemIndex, bool a_inContainer) override;                                                                          // 17
+		virtual bool               GetIsItemEquipped(std::uint32_t a_itemIndex, bool a_inContainer) override;                                                                        // 18
+		virtual void               ToggleItemEquipped(std::uint32_t a_itemIndex, bool a_inContainer) override;                                                                       // 19
+		virtual void               PopulateMenuObj(const ObjectRefHandle& a_inventoryRef, const InventoryUserUIInterfaceEntry& a_entry, Scaleform::GFx::Value& a_menuObj) override;  // 22
+		virtual void               UpdateItemPickpocketInfo(std::int32_t a_index, bool a_inContainer, std::int32_t a_count) override;                                                // 25
+		virtual void               UpdateList(bool a_inContainer) override;                                                                                                          // 26
 
 		// Opens the menu on a container or an actor, without the activation's checks. Mode 0 loots; taking becomes stealing by itself.
 		static void OpenContainerMenu(TESObjectREFR& a_container, ContainerMenuMode a_mode, bool a_unk)
@@ -2593,17 +2593,17 @@ namespace RE
 		static_assert(sizeof(ItemBarterData) == 0x38);
 
 		// override
-		virtual UI_MESSAGE_RESULTS                   ProcessMessage(UIMessage& a_message) override;                                                                                             // 03
-		virtual bool                                 OnButtonEventRelease(const BSFixedString& a_eventName) override;                                                                           // 0F
-		virtual void                                 ConfirmInvestment() override;                                                                                                              // 14
-		virtual void                                 DoItemTransfer(std::uint32_t a_itemIndex, std::uint32_t a_count, bool a_fromContainer) override;                                           // 15
-		virtual bool                                 GetDisplayBarterValues() override;                                                                                                         // 16
-		virtual std::uint32_t                        GetItemValue(std::uint32_t a_itemIndex, bool a_inContainer) override;                                                                      // 1A
-		virtual const InventoryUserUIInterfaceEntry* GetInventoryItemByListIndex(bool a_inContainer, std::uint32_t a_index) override;                                                           // 1B
-		virtual void                                 PopulateMenuObj(ObjectRefHandle a_inventoryRef, const InventoryUserUIInterfaceEntry& a_entry, Scaleform::GFx::Value& a_menuObj) override;  // 1C
-		virtual void                                 SetMenuSuppressed(bool a_suppressed) override;                                                                                             // 1D
-		virtual void                                 UpdateEncumbranceAndCaps(bool a_inContainer, std::int32_t a_capsDifferential) override;                                                    // 1E
-		virtual void                                 UpdateList(bool a_inContainer) override;                                                                                                   // 20
+		virtual UI_MESSAGE_RESULTS                   ProcessMessage(UIMessage& a_message) override;                                                                                                    // 03
+		virtual bool                                 OnButtonEventRelease(const BSFixedString& a_eventName) override;                                                                                  // 0F
+		virtual void                                 ConfirmInvestment() override;                                                                                                                     // 14
+		virtual void                                 DoItemTransfer(std::uint32_t a_itemIndex, std::uint32_t a_count, bool a_fromContainer) override;                                                  // 15
+		virtual bool                                 GetDisplayBarterValues() override;                                                                                                                // 16
+		virtual std::uint32_t                        GetItemValue(std::uint32_t a_itemIndex, bool a_inContainer) override;                                                                             // 1A
+		virtual const InventoryUserUIInterfaceEntry* GetInventoryItemByListIndex(bool a_inContainer, std::uint32_t a_index) override;                                                                  // 1B
+		virtual void                                 PopulateMenuObj(const ObjectRefHandle& a_inventoryRef, const InventoryUserUIInterfaceEntry& a_entry, Scaleform::GFx::Value& a_menuObj) override;  // 1C
+		virtual void                                 SetMenuSuppressed(bool a_suppressed) override;                                                                                                    // 1D
+		virtual void                                 UpdateEncumbranceAndCaps(bool a_inContainer, std::int32_t a_capsDifferential) override;                                                           // 1E
+		virtual void                                 UpdateList(bool a_inContainer) override;                                                                                                          // 20
 
 		void ClearTradingData()
 		{
@@ -3126,48 +3126,48 @@ namespace RE
 		virtual void OnButtonEvent(const ButtonEvent*) override;          // 08
 
 		// add
-		virtual EQUIP_TYPE              GetInventoryEntryEquipState(const InventoryUserUIInterfaceEntry& a_entry);                                                          // 1C
-		virtual void                    ShowCurrent3D();                                                                                                                    // 1D
-		virtual TESBoundObject*         GetCurrentObj();                                                                                                                    // 1E
-		virtual void                    FindWeaponMods(TESBoundObject* a_object, Scaleform::GFx::Value& a_modList);                                                         // 1F
-		virtual void                    BuildPossibleModList(TESBoundObject* a_object);                                                                                     // 20
-		virtual void                    SwitchMod(std::int32_t a_index, Scaleform::GFx::Value& a_entryList);                                                                // 21
-		virtual void                    NextItemPart();                                                                                                                     // 22
-		virtual void                    PreviousItemPart();                                                                                                                 // 23
-		virtual void                    AttachModToPreview(bool a_storeModelPosition);                                                                                      // 24
-		virtual BGSObjectInstanceExtra* GetInitialObjectInstanceExtra();                                                                                                    // 25
-		virtual BGSObjectInstanceExtra* GetObjectInstanceExtra();                                                                                                           // 26
-		virtual const ExtraDataList*    GetItemExtraDataList();                                                                                                             // 27
-		virtual void                    HighlightWeaponPart();                                                                                                              // 28
-		virtual void                    ResetHighlight();                                                                                                                   // 29
-		virtual void                    CreateModdedInventoryItem();                                                                                                        // 2A
-		virtual void                    RevertToInventoryItem();                                                                                                            // 2B
-		virtual const char*             GetCurrentName();                                                                                                                   // 2C
-		virtual void                    RenameCurrent(const char* a_newName);                                                                                               // 2D
-		virtual void                    UpdateItemCard(bool a_compare);                                                                                                     // 2E
-		virtual void                    UpdateItemList(std::int32_t a_indexToSelect);                                                                                       // 2F
-		virtual const char*             GetBuildConfirmButtonLabel();                                                                                                       // 30
-		virtual void                    GetBuildConfirmQuestion(char* a_buffer, std::uint32_t a_bufferLength);                                                              // 31
-		virtual bool                    GetCanRepairSelectedItem();                                                                                                         // 32
-		virtual NiAVObject*             GetCurrent3D();                                                                                                                     // 33
-		virtual bool                    GetCurrent3DLoaded();                                                                                                               // 34
-		virtual bool                    GetIsValidInventoryItem(const BGSInventoryItem& a_item, std::uint32_t a_stackID);                                                   // 35
-		virtual const char*             GetMenuName();                                                                                                                      // 36
-		virtual void                    OnSwitchBaseItem();                                                                                                                 // 37
-		virtual void                    PopulateInventoryItemObj(ObjectRefHandle a_owner, const InventoryUserUIInterfaceEntry& a_entry, Scaleform::GFx::Value& a_itemObj);  // 38
-		virtual void                    RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::Params& a_params);                                                    // 39
-		virtual void                    RepairSelectedItem();                                                                                                               // 3A
-		virtual void                    SetFilter();                                                                                                                        // 3B
-		virtual void                    SetMouseRotation(bool a_rotation);                                                                                                  // 3C
-		virtual void                    ToggleItemEquipped();                                                                                                               // 3D
-		virtual void                    UpdateModSlotList();                                                                                                                // 3E
-		virtual void                    UpdateModChoiceList();                                                                                                              // 3F
-		virtual const char*             GetRankSuffix(std::uint32_t a_rank);                                                                                                // 40
-		virtual bool                    QIgnoreRank();                                                                                                                      // 41
-		virtual bool                    ShouldInitToFirstMod();                                                                                                             // 42
-		virtual void                    SetDataForConditionCheck();                                                                                                         // 43
-		virtual bool                    AddLooseModToModChoiceArray(BGSMod::Attachment::Mod* a_mod, std::uint8_t a_rank);                                                   // 44
-		virtual bool                    ShouldShowModSlot(const BGSKeyword* a_keyword);                                                                                     // 45
+		virtual EQUIP_TYPE              GetInventoryEntryEquipState(const InventoryUserUIInterfaceEntry& a_entry);                                                                 // 1C
+		virtual void                    ShowCurrent3D();                                                                                                                           // 1D
+		virtual TESBoundObject*         GetCurrentObj();                                                                                                                           // 1E
+		virtual void                    FindWeaponMods(TESBoundObject* a_object, Scaleform::GFx::Value& a_modList);                                                                // 1F
+		virtual void                    BuildPossibleModList(TESBoundObject* a_object);                                                                                            // 20
+		virtual void                    SwitchMod(std::int32_t a_index, Scaleform::GFx::Value& a_entryList);                                                                       // 21
+		virtual void                    NextItemPart();                                                                                                                            // 22
+		virtual void                    PreviousItemPart();                                                                                                                        // 23
+		virtual void                    AttachModToPreview(bool a_storeModelPosition);                                                                                             // 24
+		virtual BGSObjectInstanceExtra* GetInitialObjectInstanceExtra();                                                                                                           // 25
+		virtual BGSObjectInstanceExtra* GetObjectInstanceExtra();                                                                                                                  // 26
+		virtual const ExtraDataList*    GetItemExtraDataList();                                                                                                                    // 27
+		virtual void                    HighlightWeaponPart();                                                                                                                     // 28
+		virtual void                    ResetHighlight();                                                                                                                          // 29
+		virtual void                    CreateModdedInventoryItem();                                                                                                               // 2A
+		virtual void                    RevertToInventoryItem();                                                                                                                   // 2B
+		virtual const char*             GetCurrentName();                                                                                                                          // 2C
+		virtual void                    RenameCurrent(const char* a_newName);                                                                                                      // 2D
+		virtual void                    UpdateItemCard(bool a_compare);                                                                                                            // 2E
+		virtual void                    UpdateItemList(std::int32_t a_indexToSelect);                                                                                              // 2F
+		virtual const char*             GetBuildConfirmButtonLabel();                                                                                                              // 30
+		virtual void                    GetBuildConfirmQuestion(char* a_buffer, std::uint32_t a_bufferLength);                                                                     // 31
+		virtual bool                    GetCanRepairSelectedItem();                                                                                                                // 32
+		virtual NiAVObject*             GetCurrent3D();                                                                                                                            // 33
+		virtual bool                    GetCurrent3DLoaded();                                                                                                                      // 34
+		virtual bool                    GetIsValidInventoryItem(const BGSInventoryItem& a_item, std::uint32_t a_stackID);                                                          // 35
+		virtual const char*             GetMenuName();                                                                                                                             // 36
+		virtual void                    OnSwitchBaseItem();                                                                                                                        // 37
+		virtual void                    PopulateInventoryItemObj(const ObjectRefHandle& a_owner, const InventoryUserUIInterfaceEntry& a_entry, Scaleform::GFx::Value& a_itemObj);  // 38
+		virtual void                    RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::Params& a_params);                                                           // 39
+		virtual void                    RepairSelectedItem();                                                                                                                      // 3A
+		virtual void                    SetFilter();                                                                                                                               // 3B
+		virtual void                    SetMouseRotation(bool a_rotation);                                                                                                         // 3C
+		virtual void                    ToggleItemEquipped();                                                                                                                      // 3D
+		virtual void                    UpdateModSlotList();                                                                                                                       // 3E
+		virtual void                    UpdateModChoiceList();                                                                                                                     // 3F
+		virtual const char*             GetRankSuffix(std::uint32_t a_rank);                                                                                                       // 40
+		virtual bool                    QIgnoreRank();                                                                                                                             // 41
+		virtual bool                    ShouldInitToFirstMod();                                                                                                                    // 42
+		virtual void                    SetDataForConditionCheck();                                                                                                                // 43
+		virtual bool                    AddLooseModToModChoiceArray(BGSMod::Attachment::Mod* a_mod, std::uint8_t a_rank);                                                          // 44
+		virtual bool                    ShouldShowModSlot(const BGSKeyword* a_keyword);                                                                                            // 45
 
 		void BuildWeaponScrappingArray()
 		{
@@ -3761,30 +3761,30 @@ namespace RE
 
 		// override (ExamineMenu)
 		virtual void                 PreDisplay() override;
-		virtual void                 BuildCanceled() override;                                                                                                                    // 16
-		virtual void                 BuildConfirmed(bool a_ownerIsWorkbench) override;                                                                                            // 17
-		virtual bool                 GetWorkbenchHasInventory() override;                                                                                                         // 18
-		virtual const ModChoiceData* QCurrentModChoiceData() override;                                                                                                            // 19
-		virtual void                 ShowBuildFailureMessage() override;                                                                                                          // 1A
-		virtual EQUIP_TYPE           GetInventoryEntryEquipState(const InventoryUserUIInterfaceEntry& a_entry) override;                                                          // 1C
-		virtual void                 ShowCurrent3D() override;                                                                                                                    // 1D
-		virtual void                 HighlightWeaponPart() override;                                                                                                              // 28
-		virtual void                 ResetHighlight() override;                                                                                                                   // 29
-		virtual void                 CreateModdedInventoryItem() override;                                                                                                        // 2A
-		virtual const char*          GetBuildConfirmButtonLabel() override;                                                                                                       // 30
-		virtual void                 GetBuildConfirmQuestion(char* a_buffer, std::uint32_t a_bufferLength) override;                                                              // 31
-		virtual bool                 GetCanRepairSelectedItem() override;                                                                                                         // 32
-		virtual NiAVObject*          GetCurrent3D() override;                                                                                                                     // 33
-		virtual bool                 GetCurrent3DLoaded() override;                                                                                                               // 34
-		virtual bool                 GetIsValidInventoryItem(const BGSInventoryItem& a_item, std::uint32_t a_stackID) override;                                                   // 35
-		virtual const char*          GetMenuName() override;                                                                                                                      // 36
-		virtual void                 OnSwitchBaseItem() override;                                                                                                                 // 37
-		virtual void                 PopulateInventoryItemObj(ObjectRefHandle a_owner, const InventoryUserUIInterfaceEntry& a_entry, Scaleform::GFx::Value& a_itemObj) override;  // 38
-		virtual void                 RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::Params& a_params) override;                                                    // 39
-		virtual void                 RepairSelectedItem() override;                                                                                                               // 3A
-		virtual void                 SetFilter() override;                                                                                                                        // 3B
-		virtual void                 ToggleItemEquipped() override;                                                                                                               // 3D
-		virtual void                 UpdateModChoiceList() override;                                                                                                              // 3F
+		virtual void                 BuildCanceled() override;                                                                                                                           // 16
+		virtual void                 BuildConfirmed(bool a_ownerIsWorkbench) override;                                                                                                   // 17
+		virtual bool                 GetWorkbenchHasInventory() override;                                                                                                                // 18
+		virtual const ModChoiceData* QCurrentModChoiceData() override;                                                                                                                   // 19
+		virtual void                 ShowBuildFailureMessage() override;                                                                                                                 // 1A
+		virtual EQUIP_TYPE           GetInventoryEntryEquipState(const InventoryUserUIInterfaceEntry& a_entry) override;                                                                 // 1C
+		virtual void                 ShowCurrent3D() override;                                                                                                                           // 1D
+		virtual void                 HighlightWeaponPart() override;                                                                                                                     // 28
+		virtual void                 ResetHighlight() override;                                                                                                                          // 29
+		virtual void                 CreateModdedInventoryItem() override;                                                                                                               // 2A
+		virtual const char*          GetBuildConfirmButtonLabel() override;                                                                                                              // 30
+		virtual void                 GetBuildConfirmQuestion(char* a_buffer, std::uint32_t a_bufferLength) override;                                                                     // 31
+		virtual bool                 GetCanRepairSelectedItem() override;                                                                                                                // 32
+		virtual NiAVObject*          GetCurrent3D() override;                                                                                                                            // 33
+		virtual bool                 GetCurrent3DLoaded() override;                                                                                                                      // 34
+		virtual bool                 GetIsValidInventoryItem(const BGSInventoryItem& a_item, std::uint32_t a_stackID) override;                                                          // 35
+		virtual const char*          GetMenuName() override;                                                                                                                             // 36
+		virtual void                 OnSwitchBaseItem() override;                                                                                                                        // 37
+		virtual void                 PopulateInventoryItemObj(const ObjectRefHandle& a_owner, const InventoryUserUIInterfaceEntry& a_entry, Scaleform::GFx::Value& a_itemObj) override;  // 38
+		virtual void                 RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::Params& a_params) override;                                                           // 39
+		virtual void                 RepairSelectedItem() override;                                                                                                                      // 3A
+		virtual void                 SetFilter() override;                                                                                                                               // 3B
+		virtual void                 ToggleItemEquipped() override;                                                                                                                      // 3D
+		virtual void                 UpdateModChoiceList() override;                                                                                                                     // 3F
 
 		// members
 		WorkbenchMenuBase::ModChoiceData repairData;                  // 810, VR 890
