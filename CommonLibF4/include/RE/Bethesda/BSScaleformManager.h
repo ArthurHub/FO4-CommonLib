@@ -212,17 +212,23 @@ namespace RE
 			return func(this, a_name);
 		}
 
+		/**
+		 * Loads the movie of a menu by its name and gives it the menu's scale mode, background and viewport.
+		 * a_wideScreenBars: on a screen wider than 16:9 the movie keeps to a centered 16:9 viewport, as nearly all of the
+		 * game's menus ask for; false fills the screen. Only 1.11.240 reads it.
+		 */
 		bool LoadMovie(
 			IMenu&                                 a_menu,
 			Scaleform::Ptr<Scaleform::GFx::Movie>& a_movie,
 			const char*                            a_menuName,
 			const char*                            a_menuObjPath = nullptr,
 			ScaleModeType                          a_scaleMode = ScaleModeType::kShowAll,
-			float                                  a_backgroundAlpha = 0.0F)
+			float                                  a_backgroundAlpha = 0.0F,
+			bool                                   a_wideScreenBars = true)
 		{
 			using func_t = decltype(&BSScaleformManager::LoadMovie);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1526234, 2287422) };
-			return func(this, a_menu, a_movie, a_menuName, a_menuObjPath, a_scaleMode, a_backgroundAlpha);
+			return func(this, a_menu, a_movie, a_menuName, a_menuObjPath, a_scaleMode, a_backgroundAlpha, a_wideScreenBars);
 		}
 
 		bool LoadMovieEx(
@@ -293,11 +299,15 @@ namespace RE
 			return func(this, a_menuName, a_filePath);
 		}
 
-		void InitMovieViewport(Scaleform::GFx::Movie& a_movie, const float a_dynamicWidthRatio, const float a_dynamicHeightRatio)
+		/**
+		 * Gives a movie the screen's viewport and safe rectangle. a_wideScreenBars: on a screen wider than 16:9 the movie
+		 * keeps to a centered 16:9 viewport. Only 1.11.240 reads it; VR reads neither ratio.
+		 */
+		void InitMovieViewport(Scaleform::GFx::Movie& a_movie, const float a_dynamicWidthRatio, const float a_dynamicHeightRatio, bool a_wideScreenBars = true)
 		{
 			using func_t = decltype(&BSScaleformManager::InitMovieViewport);
 			static REL::Relocation<func_t> func{ REL::RelocationID(206895, 2287430, 206895, 4494254) };
-			return func(this, a_movie, a_dynamicWidthRatio, a_dynamicHeightRatio);
+			return func(this, a_movie, a_dynamicWidthRatio, a_dynamicHeightRatio, a_wideScreenBars);
 		}
 	};
 	static_assert(sizeof(BSScaleformManager) == 0x40);
