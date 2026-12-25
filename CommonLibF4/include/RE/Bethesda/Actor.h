@@ -2963,7 +2963,7 @@ namespace RE
 
 		bool PerformAction(BGSAction* a_action, TESObjectREFR* a_target)
 		{
-			using func_t = decltype(&Actor::PerformAction);
+			using func_t = bool (*)(Actor*, BGSAction*, TESObjectREFR*);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1057231, 2231177) };
 			return func(this, a_action, a_target);
 		}
@@ -3176,7 +3176,7 @@ namespace RE
 		 */
 		void SetLookAtTarget(float a_heading, float a_rate, float a_unk3, float a_unk4)
 		{
-			using func_t = decltype(&Actor::SetLookAtTarget);
+			using func_t = void (*)(Actor*, float, float, float, float);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1387228, 2230285) };  // VR: tested
 			return func(this, a_heading, a_rate, a_unk3, a_unk4);
 		}
@@ -4257,6 +4257,16 @@ namespace RE
 		}
 
 		/**
+		 * Has the actor's mover turn its look to a point at a_rate, as the overload that takes a heading.
+		 */
+		void SetLookAtTarget(const NiPoint3& a_point, float a_rate, float a_unk3, float a_unk4)
+		{
+			using func_t = void (*)(Actor*, const NiPoint3&, float, float, float);
+			static REL::Relocation<func_t> func{ REL::RelocationID(164535, 2230283) };  // VR: checked
+			return func(this, a_point, a_rate, a_unk3, a_unk4);
+		}
+
+		/**
 		 * The target of the actor's look; without one it returns false and leaves a_point alone.
 		 */
 		[[nodiscard]] bool GetLookAtTarget(NiPoint3& a_point)
@@ -4274,6 +4284,16 @@ namespace RE
 			using func_t = decltype(&Actor::CanTalk);
 			static REL::Relocation<func_t> func{ REL::RelocationID(246421, 2229888) };  // VR: checked
 			return func(this);
+		}
+
+		/**
+		 * Runs the action a default object names on the actor, as the overload that takes the action.
+		 */
+		bool PerformAction(DEFAULT_OBJECT a_action, TESObjectREFR* a_target)
+		{
+			using func_t = bool (*)(Actor*, DEFAULT_OBJECT, TESObjectREFR*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(445541, 2231176) };  // VR: checked
+			return func(this, a_action, a_target);
 		}
 
 		/**
