@@ -1,12 +1,12 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
 #include "RE/NetImmerse/NiObject.h"
 
 namespace RE
 {
 	/**
-	 * The segments of a skinned shape (its body parts and their pieces), which can be hidden one by one. Its fields are not
-	 * mapped.
+	 * The segments of a skinned shape (its body parts and their pieces), which can be hidden one by one.
 	 */
 	class __declspec(novtable) BSGeometrySegmentData :
 		public NiObject  // 00
@@ -14,6 +14,23 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSGeometrySegmentData };
 		static constexpr auto VTABLE{ VTABLE::BSGeometrySegmentData };
+
+		class SharedData;
+
+		/**
+		 * A segment or a subsegment.
+		 */
+		struct Segment
+		{
+		public:
+			// members
+			std::uint32_t startIndex;      // 00
+			std::uint32_t numPrimitives;   // 04
+			std::uint32_t parent;          // 08 - a subsegment's segment, -1 for a segment
+			std::uint32_t numSubSegments;  // 0C
+			std::uint8_t  disableCount;    // 10 - drawn while 0
+		};
+		static_assert(sizeof(Segment) == 0x14);
 
 		// Passed as a subsegment, it stands for the whole segment.
 		static constexpr std::uint32_t kWholeSegment = 0xFF;
@@ -104,10 +121,19 @@ namespace RE
 		}
 
 		// members
+		// RENAMED: unk10 was all of them.
+		SharedData*   sharedData;       // 10 - the segments' user indices
+		Segment*      segments;         // 18 - totalSegments of them: each segment, then its subsegments
+		void*         drawData;         // 20
+		std::uint32_t numDraws;         // 28
+		std::uint32_t numSegments;      // 2C
+		std::uint32_t totalSegments;    // 30 - the subsegments included
+		std::uint32_t totalPrimitives;  // 34
+		std::uint32_t segmentAsZero;    // 38 - the functions take this segment number for segment 0
+		bool          dirty;            // 3C - drawData is out of date
+		std::uint8_t  pad3D[3];         // 3D
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk10[0x38];  // VR 10
-#else
-		std::uint8_t unk10[0x30];  // 10
+		BSSpinLock lock;  // 40
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
