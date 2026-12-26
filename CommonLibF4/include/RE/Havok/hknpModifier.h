@@ -45,7 +45,7 @@ namespace RE
 			std::uint64_t               unk08;           // 08
 			hknpManifoldCollisionCache* collisionCache;  // 10 - nullptr for a contact without one
 			std::uint8_t                manifoldIndex;   // 18 - in the jacobian
-			std::int32_t                step;            // 1C - 0 in the one call that a step makes for a contact, whatever numSteps is
+			std::int32_t                wasClipped;      // 1C - not 0: the solver clipped an impulse to its maximum; any value for a contact without a maximum
 		};
 
 		static constexpr auto RTTI{ RTTI::hknpModifier };
