@@ -4,6 +4,7 @@
 #include "RE/Havok/hkSignal.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpBodyId.h"
+#include "RE/Havok/hknpConstraintId.h"
 
 namespace RE
 {
@@ -173,4 +174,31 @@ namespace RE
 		std::uint32_t pad24[3];           // 24
 	};
 	static_assert(sizeof(hknpContactImpulseClippedEvent) == 0x30);
+
+	/**
+	 * A constraint was solved: raised after each step for one with kRaiseConstraintForceEvents.
+	 */
+	struct hknpConstraintForceEvent :
+		public hknpEvent  // 00
+	{
+	public:
+		// members
+		hknpConstraintId constraintId;  // 08
+		std::uint32_t    pad0C;         // 0C
+	};
+	static_assert(sizeof(hknpConstraintForceEvent) == 0x10);
+
+	/**
+	 * A constraint with a hknpBreakableConstraintData was pushed above its threshold. The engine keeps it: destroy it after
+	 * the step, not in the handler.
+	 */
+	struct hknpConstraintForceExceededEvent :
+		public hknpEvent  // 00
+	{
+	public:
+		// members
+		hknpConstraintId constraintId;  // 08
+		std::uint32_t    pad0C;         // 0C
+	};
+	static_assert(sizeof(hknpConstraintForceExceededEvent) == 0x10);
 }

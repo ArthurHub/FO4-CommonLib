@@ -148,7 +148,8 @@ namespace RE
 			kContactImpulseClipped = 4,               ///< hknpContactImpulseClippedEvent
 			kIslandActivation = 0xB,                  ///< Simulation island activated/deactivated
 			kBroadPhaseExit = 0xC,                    ///< Body left the broadphase region
-			kBreakableConstraintForceExceeded = 0x16  ///< Breakable constraint exceeded its force threshold
+			kConstraintForce = 0x15,                  ///< hknpConstraintForceEvent
+			kBreakableConstraintForceExceeded = 0x16  ///< hknpConstraintForceExceededEvent
 		};
 	};
 	static_assert(std::is_empty_v<hknpEventType>);

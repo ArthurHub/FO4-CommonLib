@@ -42,6 +42,7 @@
 
 #include "RE/Bethesda/bhkCharacterController.h"
 #include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkHeap.h"
 #include "RE/Havok/hkMemoryRouter.h"
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkVector4.h"
@@ -127,16 +128,26 @@ namespace RE
 			func(this, a_flags);
 		}
 
+		/**
+		 * Init for a constraint that lives for one step only, in a mod's own array: no id, and no runtime buffer.
+		 */
+		void InitImmediate(hknpBodyId a_bodyA, hknpBodyId a_bodyB, hkpConstraintData* a_data)
+		{
+			using func_t = void (*)(hknpConstraint*, std::uint32_t, std::uint32_t, hkpConstraintData*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(334683, 2258788) };  // VR: checked
+			func(this, a_bodyA.value, a_bodyB.value, a_data);
+		}
+
 		std::uint32_t      bodyIdA;         // 00 — first body
 		std::uint32_t      bodyIdB;         // 04 — second body
 		hkpConstraintData* constraintData;  // 08 — ref-counted constraint data
 		std::uint32_t      constraintId;    // 10 — ID returned by CreateConstraint
 		std::uint16_t      immediateId;     // 14 — for a constraint made for one step, its ID there; 0xFFFF otherwise
-		std::uint8_t       flags;           // 16 — bit 0x04 = disabled
-		std::uint8_t       constraintType;  // 17 — type from constraintData vtable
+		std::uint8_t       flags;           // 16 — FlagsEnum
+		std::uint8_t       constraintType;  // 17 — hkpConstraintData::ConstraintType, of what a wrapper wraps
 		void*              atomChainPtr;    // 18 — pointer to constraint atom chain
-		std::uint16_t      schemaSize;      // 20 — Jacobian schema workspace size
-		std::int16_t       sizeOfSchemas;   // 22 — from hkpConstraintInfo.m_sizeOfSchemas (Ghidra-verified)
+		std::uint16_t      schemaSize;      // 20 — the size of all atoms (hkpConstraintData::ConstraintInfo::sizeOfAllAtoms)
+		std::int16_t       sizeOfSchemas;   // 22 — ConstraintInfo's sizeOfSchemas plus extraSchemaSize
 		std::uint8_t       pad24;           // 24
 		std::uint8_t       pad25;           // 25
 		std::int16_t       runtimeSize;     // 26 — solver runtime data size
@@ -177,13 +188,136 @@ namespace RE
 			kBallAndSocket = 0,  ///< Ball-and-socket (3 DOF rotation free)
 			kHinge = 1,          ///< Single-axis hinge
 			kLimitedHinge = 2,   ///< Hinge with angle limits
+			kPointToPath = 3,    ///< Along a curve; hknpWorld::CreateConstraint refuses it
 			kPrismatic = 6,      ///< Sliding joint
 			kRagdoll = 7,        ///< Ragdoll (cone + twist + plane limits)
 			kStiffSpring = 8,    ///< Fixed-distance spring
-			kFixed = 0x17,       ///< Rigid weld (no relative motion)
-			kBreakable = 0xC,    ///< Breakable wrapper (compound type)
-			kMalleable = 0xD,    ///< Soft/malleable wrapper (compound type)
+			kWheel = 9,          ///< A wheel on a suspension
+			kPointToPlane = 14,  ///< A point kept in a plane
+			kPulley = 15,        ///< Two bodies on a rope
+			kRotational = 16,    ///< Keeps the orientation only
+			kHingeLimits = 18,   ///< The limits of a hinge without its joint
+			kRagdollLimits = 19,
+			kWheelFriction = 20,
+			kRackAndPinion = 21,
+			kCogWheel = 22,
+			kDeformableFixed = 24,
+			kLinearClearance = 25,
+			kFixed = 0x17,     ///< Rigid weld (no relative motion)
+			kBreakable = 0xC,  ///< Breakable wrapper (compound type)
+			kMalleable = 0xD,  ///< Soft/malleable wrapper (compound type)
 		};
+
+		/**
+		 * What the solver needs of a constraint.
+		 */
+		struct ConstraintInfo
+		{
+		public:
+			// members
+			std::int32_t       maxSizeOfSchema;     // 00
+			std::int32_t       sizeOfSchemas;       // 04
+			std::int32_t       numSolverResults;    // 08
+			std::int32_t       numSolverElemTemps;  // 0C
+			hkpConstraintAtom* atoms;               // 10
+			std::uint32_t      sizeOfAllAtoms;      // 18
+			std::uint32_t      extraSchemaSize;     // 1C
+		};
+		static_assert(sizeof(ConstraintInfo) == 0x20);
+
+		/**
+		 * The buffer a constraint keeps from one step to the next, in the thread's Havok heap (hknpConstraint::runtimeData).
+		 */
+		struct RuntimeInfo
+		{
+		public:
+			// members
+			std::int32_t sizeOfExternalRuntime;  // 0 - bytes; 0 for a constraint that keeps nothing
+			std::int32_t numSolverResults;       // 4 - how many SolverResults it starts with
+		};
+		static_assert(sizeof(RuntimeInfo) == 0x8);
+
+		/**
+		 * One axis' result of the last step.
+		 */
+		struct SolverResults
+		{
+		public:
+			// members
+			float impulseApplied;  // 0
+			float internal;        // 4
+		};
+		static_assert(sizeof(SolverResults) == 0x8);
+
+		[[nodiscard]] ConstraintType GetType() const { return static_cast<ConstraintType>(Virtual<std::int32_t (*)(const hkpConstraintData*)>(0x04)(this)); }
+
+		void GetConstraintInfo(ConstraintInfo& a_infoOut) const { Virtual<void (*)(const hkpConstraintData*, ConstraintInfo&)>(0x05)(this, a_infoOut); }
+
+		/**
+		 * Whether the frames and limits make sense: square frames of unit axes, no limit's min above its max, a length on a
+		 * stiff spring, a limited hinge's limits on while its motor is. The engine doesn't ask by itself: do after each setup.
+		 */
+		[[nodiscard]] bool IsValid() const
+		{
+			hkBool valid{ false };
+			Virtual<hkBool* (*)(const hkpConstraintData*, hkBool*)>(0x06)(this, &valid);
+			return valid;
+		}
+
+		/**
+		 * The most the joint may push in one solver step before it gives way. Only a ball and socket and a fixed constraint
+		 * take it, and only with the kStabilized method, which a fixed one has from the start.
+		 */
+		void SetMaximumLinearImpulse(float a_impulse) { Virtual<void (*)(hkpConstraintData*, float)>(0x07)(this, a_impulse); }
+
+		/**
+		 * The same for turning. Only a fixed constraint takes it.
+		 */
+		void SetMaximumAngularImpulse(float a_impulse) { Virtual<void (*)(hkpConstraintData*, float)>(0x08)(this, a_impulse); }
+
+		/**
+		 * Sets the ball socket atom's breachImpulse, of a ball and socket, a hinge, a limited hinge or a ragdoll. It breaks
+		 * nothing: for that, wrap the data in a hknpBreakableConstraintData.
+		 */
+		void SetBreachImpulse(float a_impulse) { Virtual<void (*)(hkpConstraintData*, float)>(0x09)(this, a_impulse); }
+
+		// FLT_MAX for a kind that has no such setting
+		[[nodiscard]] float GetMaximumLinearImpulse() const { return Virtual<float (*)(const hkpConstraintData*)>(0x0A)(this); }
+		[[nodiscard]] float GetMaximumAngularImpulse() const { return Virtual<float (*)(const hkpConstraintData*)>(0x0B)(this); }
+		[[nodiscard]] float GetBreachImpulse() const { return Virtual<float (*)(const hkpConstraintData*)>(0x0C)(this); }
+
+		/**
+		 * kStabilized works the pivots out before the angles, so that a long arm or a chain doesn't come apart; it also turns
+		 * the setup atom on, which it needs. For a ball and socket, a hinge, a limited hinge, a ragdoll and a fixed
+		 * constraint; the others have no such setting.
+		 */
+		void SetSolvingMethod(hkpConstraintAtom::SolvingMethod a_method) { Virtual<void (*)(hkpConstraintData*, hkpConstraintAtom::SolvingMethod)>(0x0F)(this, a_method); }
+
+		/**
+		 * 0 to 1 (held to that): how far the solver raises the lighter body's inertia, for a joint between bodies of very
+		 * different mass. Fails for a kind without the setting.
+		 */
+		hkResult SetInertiaStabilizationFactor(float a_factor)
+		{
+			hkResult result{ hkResultEnum::kFailure };
+			Virtual<hkResult* (*)(hkpConstraintData*, hkResult*, float)>(0x10)(this, &result, a_factor);
+			return result;
+		}
+
+		/**
+		 * The size of the runtime buffer the data needs. a_wantRuntime: also when it only holds the solver's results.
+		 */
+		[[nodiscard]] RuntimeInfo GetRuntimeInfo(bool a_wantRuntime) const
+		{
+			RuntimeInfo info{};
+			Virtual<void (*)(const hkpConstraintData*, bool, RuntimeInfo&)>(0x12)(this, a_wantRuntime, info);
+			return info;
+		}
+
+		void AddReference() const { reinterpret_cast<const hkReferencedObject*>(this)->AddReference(); }
+
+		// Gives a reference back. The last one deletes the data, and with it its references to motors and to a wrapped data.
+		void RemoveReference() const { reinterpret_cast<const hkReferencedObject*>(this)->RemoveReference(); }
 
 		/**
 		 * Sums what the solver needs for a run of atoms into a_infoOut, a 0x20-byte hkpConstraintData::ConstraintInfo
@@ -204,6 +338,55 @@ namespace RE
 		std::uint16_t pad0C;             // 0C
 		std::uint16_t pad0E;             // 0E
 		std::uint64_t userData;          // 10 — constraint user data (often 0)
+
+	protected:
+		/**
+		 * A body's frame as the atoms keep it: the axis, one square to it and their cross product, then the pivot. The axes
+		 * are normalized here.
+		 */
+		static void SetFrame(hkVector4f* a_columns, const hkVector4f& a_pivot, const hkVector4f& a_axis, const hkVector4f& a_axisPerp)
+		{
+			const auto unit = [](const hkVector4f& a_vector) {
+				const float length = std::sqrt(a_vector.x * a_vector.x + a_vector.y * a_vector.y + a_vector.z * a_vector.z);
+				return length > 0.0f ? hkVector4f(a_vector.x / length, a_vector.y / length, a_vector.z / length) : hkVector4f();
+			};
+			const auto x = unit(a_axis);
+			const auto y = unit(a_axisPerp);
+			a_columns[0] = x;
+			a_columns[1] = y;
+			a_columns[2] = { x.y * y.z - x.z * y.y, x.z * y.x - x.x * y.z, x.x * y.y - x.y * y.x };
+			a_columns[3] = a_pivot;
+		}
+
+		/**
+		 * A world position in the space of the body at a_body.
+		 */
+		[[nodiscard]] static hkVector4f ToBodySpace(const hkTransformf& a_body, const hkVector4f& a_world) noexcept
+		{
+			const auto* columns = reinterpret_cast<const hkVector4f*>(&a_body);
+			const float x = a_world.x - columns[3].x;
+			const float y = a_world.y - columns[3].y;
+			const float z = a_world.z - columns[3].z;
+			const auto  along = [&](const hkVector4f& a_axis) { return a_axis.x * x + a_axis.y * y + a_axis.z * z; };
+			return { along(columns[0]), along(columns[1]), along(columns[2]) };
+		}
+
+		/**
+		 * A block of the Havok heap with T made in it by the engine's constructor: one reference, the caller's.
+		 */
+		template <class T>
+		[[nodiscard]] static T* CreateOnHeap()
+		{
+			void* memory = hkHeap::Alloc(static_cast<std::int32_t>(sizeof(T)));
+			return memory ? ::new (memory) T() : nullptr;
+		}
+
+	private:
+		template <class F>
+		[[nodiscard]] F Virtual(std::size_t a_slot) const noexcept
+		{
+			return reinterpret_cast<F>((*reinterpret_cast<std::uintptr_t* const*>(this))[a_slot]);
+		}
 	};
 	static_assert(sizeof(hkpConstraintData) == 0x18);
 
@@ -222,6 +405,70 @@ namespace RE
 			using func_t = decltype(&hkpConstraintDataUtils::GetConstraintPivots);
 			static REL::Relocation<func_t> func{ REL::VariantID(873308, 2259185, 0x18428A0) };  // VR: tested
 			return func(a_data, a_pivotA, a_pivotB);
+		}
+
+		/**
+		 * Gives a ragdoll's three motors or a limited hinge's one a_motor, and turns them on or off. Another kind is left alone.
+		 */
+		static void ConvertToPowered(hkpConstraintData* a_data, hkpConstraintMotor* a_motor, bool a_enable)
+		{
+			using func_t = decltype(&hkpConstraintDataUtils::ConvertToPowered);
+			static REL::Relocation<func_t> func{ REL::VariantID(1540060, 2259183, 0x1842470) };  // VR: checked
+			func(a_data, a_motor, a_enable);
+		}
+
+		/**
+		 * The limits of a ragdoll or a limited hinge as a data of their own (hkpRagdollLimitsData, hkpHingeLimitsData), to put
+		 * beside another joint between the same bodies. It has one reference, the caller's. Null for another kind.
+		 */
+		[[nodiscard]] static hkpConstraintData* CreateLimited(const hkpConstraintData* a_data)
+		{
+			using func_t = decltype(&hkpConstraintDataUtils::CreateLimited);
+			static REL::Relocation<func_t> func{ REL::VariantID(1087396, 2259184, 0x1842580) };  // VR: checked
+			return func(a_data);
+		}
+
+		/**
+		 * The motors of a ragdoll (twist, cone, plane) or of a limited hinge (the first). No references are taken. Fails, with
+		 * three nulls, for another kind.
+		 */
+		static hkResult GetConstraintMotors(const hkpConstraintData* a_data, hkpConstraintMotor*& a_motor0, hkpConstraintMotor*& a_motor1, hkpConstraintMotor*& a_motor2)
+		{
+			using func_t = decltype(&hkpConstraintDataUtils::GetConstraintMotors);
+			static REL::Relocation<func_t> func{ REL::VariantID(1298353, 2259186, 0x18429D0) };  // VR: checked
+			return func(a_data, a_motor0, a_motor1, a_motor2);
+		}
+
+		/**
+		 * Widens a ragdoll's or a limited hinge's limits until the bodies, as they are now, are inside them: for a joint made
+		 * on a pose its limits don't allow, which would jerk otherwise.
+		 */
+		static hkResult LoosenConstraintLimits(hkpConstraintData* a_data, const hkTransformf& a_bodyA, const hkTransformf& a_bodyB)
+		{
+			using func_t = decltype(&hkpConstraintDataUtils::LoosenConstraintLimits);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1284663, 2259187) };  // VR: checked
+			return func(a_data, a_bodyA, a_bodyB);
+		}
+
+		/**
+		 * A copy of a limited hinge, prismatic or ragdoll data, with its own references to the same motors. One reference, the
+		 * caller's. Null for another kind.
+		 */
+		[[nodiscard]] static hkpConstraintData* CloneIfCanHaveMotors(const hkpConstraintData* a_data)
+		{
+			using func_t = decltype(&hkpConstraintDataUtils::CloneIfCanHaveMotors);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1251286, 2259197) };  // VR: checked
+			return func(a_data);
+		}
+
+		/**
+		 * A copy of any data, and of what a wrapper wraps. One reference, the caller's.
+		 */
+		[[nodiscard]] static hkpConstraintData* DeepClone(const hkpConstraintData* a_data)
+		{
+			using func_t = decltype(&hkpConstraintDataUtils::DeepClone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1583009, 2259198) };  // VR: checked
+			return func(a_data);
 		}
 	};
 
@@ -265,6 +512,19 @@ namespace RE
 		// aggregate: `hkpBallAndSocketConstraintData d{}` runs it instead of zero-filling, and designated initializers
 		// don't compile. Code that set the vtable by hand can drop that; set the pivots after constructing.
 		hkpBallAndSocketConstraintData() { ctor(); }
+
+		/**
+		 * Makes one on Havok's heap with one reference, the caller's: give it back once hknpWorld::CreateConstraint has taken
+		 * its own.
+		 */
+		[[nodiscard]] static hkpBallAndSocketConstraintData* Create() { return CreateOnHeap<hkpBallAndSocketConstraintData>(); }
+
+		[[nodiscard]] Atoms& GetAtoms() noexcept { return *reinterpret_cast<Atoms*>(reinterpret_cast<std::byte*>(this) + 0x20); }
+
+		/**
+		 * Sets both pivots to one point of the world, given where the bodies are.
+		 */
+		void SetInWorldSpace(const hkTransformf& a_bodyA, const hkTransformf& a_bodyB, const hkVector4f& a_pivot) noexcept { SetInBodySpace(ToBodySpace(a_bodyA, a_pivot), ToBodySpace(a_bodyB, a_pivot)); }
 
 		// Sets the two pivots, each in its own body's space. The engine's own is inline in 1.10.984 and later.
 		void SetInBodySpace(const hkVector4f& a_pivotA, const hkVector4f& a_pivotB) noexcept
@@ -328,6 +588,43 @@ namespace RE
 		static_assert(sizeof(Atoms) == 0x110);
 
 		hkpLimitedHingeConstraintData() { ctor(); }
+
+		/**
+		 * Makes one on Havok's heap with one reference, the caller's: give it back once hknpWorld::CreateConstraint has taken
+		 * its own.
+		 */
+		[[nodiscard]] static hkpLimitedHingeConstraintData* Create() { return CreateOnHeap<hkpLimitedHingeConstraintData>(); }
+
+		[[nodiscard]] Atoms& GetAtoms() noexcept { return *reinterpret_cast<Atoms*>(reinterpret_cast<std::byte*>(this) + 0x20); }
+
+		/**
+		 * Sets each body's frame in its own space: the pivot, the hinge's axis, and an axis square to it. The angle is 0 where
+		 * the two square axes point the same way. The engine's own has no Address Library ID from 1.10.984 on.
+		 */
+		void SetInBodySpace(const hkVector4f& a_pivotA, const hkVector4f& a_pivotB, const hkVector4f& a_axisA, const hkVector4f& a_axisB, const hkVector4f& a_axisAPerp, const hkVector4f& a_axisBPerp)
+		{
+			SetFrame(transformA, a_pivotA, a_axisA, a_axisAPerp);
+			SetFrame(transformB, a_pivotB, a_axisB, a_axisBPerp);
+		}
+
+		/**
+		 * Holds the angle between a_min and a_max, in radians. Near pi either way the limit flickers between its ends.
+		 */
+		void SetLimits(float a_min, float a_max) noexcept
+		{
+			minAngle = a_min;
+			maxAngle = a_max;
+			limitEnabled = true;
+		}
+
+		/**
+		 * The torque that friction on the axis can hold; 0 is none. It is off while the motor is on.
+		 */
+		void SetMaxFrictionTorque(float a_torque) noexcept
+		{
+			maxFrictionTorque = a_torque;
+			frictionEnabled = !motorEnabled;
+		}
 
 		/**
 		 * Sets both bodies' frames from a pivot and a hinge axis in world space, given the bodies' transforms.
@@ -436,6 +733,57 @@ namespace RE
 		static_assert(sizeof(Atoms) == 0x100);
 
 		hkpPrismaticConstraintData() { ctor(); }
+
+		/**
+		 * Makes one on Havok's heap with one reference, the caller's: give it back once hknpWorld::CreateConstraint has taken
+		 * its own.
+		 */
+		[[nodiscard]] static hkpPrismaticConstraintData* Create() { return CreateOnHeap<hkpPrismaticConstraintData>(); }
+
+		[[nodiscard]] Atoms& GetAtoms() noexcept { return *reinterpret_cast<Atoms*>(reinterpret_cast<std::byte*>(this) + 0x20); }
+
+		/**
+		 * Sets each body's frame in its own space: the pivot, the sliding axis, and an axis square to it, which the bodies are
+		 * kept from turning away from. The engine's own has no Address Library ID from 1.10.984 on.
+		 */
+		void SetInBodySpace(const hkVector4f& a_pivotA, const hkVector4f& a_pivotB, const hkVector4f& a_axisA, const hkVector4f& a_axisB, const hkVector4f& a_axisAPerp, const hkVector4f& a_axisBPerp)
+		{
+			SetFrame(transformA, a_pivotA, a_axisA, a_axisAPerp);
+			SetFrame(transformB, a_pivotB, a_axisB, a_axisBPerp);
+		}
+
+		/**
+		 * How far body B's pivot may slide along the axis from body A's.
+		 */
+		void SetLimits(float a_min, float a_max) noexcept
+		{
+			minDistance = a_min;
+			maxDistance = a_max;
+		}
+
+		/**
+		 * Gives the slider a_motor, which it holds a reference to, and gives back the old one's. Null takes the motor away.
+		 */
+		void SetMotor(hkpConstraintMotor* a_motor)
+		{
+			using func_t = decltype(&hkpPrismaticConstraintData::SetMotor);
+			static REL::Relocation<func_t> func{ REL::VariantID(1294127, 2262006, 0x19B19A0) };  // VR: checked
+			func(this, a_motor);
+		}
+
+		/**
+		 * Turns the motor on or off, and friction the other way. a_runtime, the constraint's runtime data or null, forgets the
+		 * motor's state.
+		 */
+		void SetMotorEnabled(void* a_runtime, bool a_enabled) noexcept
+		{
+			auto& atoms = GetAtoms();
+			atoms.motor.isEnabled = a_enabled;
+			atoms.friction.isEnabled = !a_enabled;
+			if (a_runtime) {
+				std::memset(a_runtime, 0, 0x20);
+			}
+		}
 
 		/**
 		 * Sets both bodies' frames from a pivot and a sliding axis in world space, given the bodies' transforms.
@@ -565,6 +913,40 @@ namespace RE
 			using func_t = decltype(&hkpRagdollConstraintData::SetInBodySpace);
 			static REL::Relocation<func_t> func{ REL::RelocationID(227284, 2262016) };  // VR: tested
 			return func(this, a_pivotA, a_pivotB, a_planeAxisA, a_planeAxisB, a_twistAxisA, a_twistAxisB);
+		}
+
+		[[nodiscard]] Atoms& GetAtoms() noexcept { return *reinterpret_cast<Atoms*>(reinterpret_cast<std::byte*>(this) + 0x20); }
+
+		/**
+		 * Sets both bodies' frames from a pivot, a twist axis (along the limb) and a plane axis (square to it) in world space,
+		 * given the bodies' transforms.
+		 */
+		void SetInWorldSpace(const hkTransformf& a_bodyA, const hkTransformf& a_bodyB, const hkVector4f& a_pivot, const hkVector4f& a_twistAxis, const hkVector4f& a_planeAxis)
+		{
+			using func_t = decltype(&hkpRagdollConstraintData::SetInWorldSpace);
+			static REL::Relocation<func_t> func{ REL::VariantID(959406, 2262015, 0x19B1F70) };  // VR: checked
+			func(this, a_bodyA, a_bodyB, a_pivot, a_twistAxis, a_planeAxis);
+		}
+
+		/**
+		 * A cone that reaches from a_min to a_max instead of the same both ways: body B's frame is turned by the middle of the
+		 * two, and coneMaxAngle becomes half of what is between them. Call it after the frames are set.
+		 */
+		void SetAsymmetricConeAngle(float a_min, float a_max)
+		{
+			using func_t = decltype(&hkpRagdollConstraintData::SetAsymmetricConeAngle);
+			static REL::Relocation<func_t> func{ REL::VariantID(372357, 2262018, 0x19B2450) };  // VR: checked
+			func(this, a_min, a_max);
+		}
+
+		/**
+		 * Keeps the cone limit's last angle in the runtime data, so that the cone holds when the bone swings past straight back.
+		 */
+		void SetConeLimitStabilization(bool a_enable)
+		{
+			using func_t = decltype(&hkpRagdollConstraintData::SetConeLimitStabilization);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1077089, 2262017) };  // VR: checked
+			func(this, a_enable);
 		}
 
 		/**
@@ -1041,7 +1423,7 @@ namespace RE
 	static_assert(sizeof(hkpWheelFrictionConstraintData) == 0xE0);
 
 	/**
-	 * A hkpConstraintData of the engine's.
+	 * Welds two bodies: they neither move nor turn against each other. The constructor sets the stabilized method.
 	 */
 	class __declspec(novtable) hkpFixedConstraintData :
 		public hkpConstraintData  // 00
@@ -1061,13 +1443,48 @@ namespace RE
 		};
 		static_assert(sizeof(Atoms) == 0xC0);
 
+		hkpFixedConstraintData() { ctor(); }
+
+		/**
+		 * Makes one on Havok's heap with one reference, the caller's: give it back once hknpWorld::CreateConstraint has taken
+		 * its own.
+		 */
+		[[nodiscard]] static hkpFixedConstraintData* Create() { return CreateOnHeap<hkpFixedConstraintData>(); }
+
+		/**
+		 * Holds the bodies as they are now: a_pivot is a frame of the world, its position where the joint is.
+		 */
+		void SetInWorldSpace(const hkTransformf& a_bodyA, const hkTransformf& a_bodyB, const hkTransformf& a_pivot)
+		{
+			using func_t = decltype(&hkpFixedConstraintData::SetInWorldSpace);
+			static REL::Relocation<func_t> func{ REL::VariantID(509741, 2261917, 0x19AD860) };  // VR: checked
+			func(this, a_bodyA, a_bodyB, a_pivot);
+		}
+
+		/**
+		 * Sets the joint's frame in each body's own space: the two are kept on each other.
+		 */
+		void SetInBodySpace(const hkTransformf& a_pivotA, const hkTransformf& a_pivotB) noexcept
+		{
+			atoms.transforms.transformA = a_pivotA;
+			atoms.transforms.transformB = a_pivotB;
+		}
+
 		// members
 		Atoms atoms;  // 20
+
+	private:
+		hkpFixedConstraintData* ctor()
+		{
+			using func_t = decltype(&hkpFixedConstraintData::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(1400834, 2261916, 0x19AD760) };  // VR: checked
+			return func(this);
+		}
 	};
 	static_assert(sizeof(hkpFixedConstraintData) == 0xE0);
 
 	/**
-	 * A hkpConstraintData of the engine's.
+	 * A hinge without limits, motor or friction: cheaper to solve than a limited one with its limits off.
 	 */
 	class __declspec(novtable) hkpHingeConstraintData :
 		public hkpConstraintData  // 00
@@ -1092,13 +1509,49 @@ namespace RE
 		};
 		static_assert(sizeof(Atoms) == 0xC0);
 
+		hkpHingeConstraintData() { ctor(); }
+
+		/**
+		 * Makes one on Havok's heap with one reference, the caller's: give it back once hknpWorld::CreateConstraint has taken
+		 * its own.
+		 */
+		[[nodiscard]] static hkpHingeConstraintData* Create() { return CreateOnHeap<hkpHingeConstraintData>(); }
+
+		/**
+		 * Sets both bodies' frames from a pivot and a hinge axis in world space, given the bodies' transforms.
+		 */
+		void SetInWorldSpace(const hkTransformf& a_bodyA, const hkTransformf& a_bodyB, const hkVector4f& a_pivot, const hkVector4f& a_axis)
+		{
+			using func_t = decltype(&hkpHingeConstraintData::SetInWorldSpace);
+			static REL::Relocation<func_t> func{ REL::VariantID(1525182, 2261989, 0x19B0DF0) };  // VR: checked
+			func(this, a_bodyA, a_bodyB, a_pivot, a_axis);
+		}
+
+		/**
+		 * Sets each body's pivot and hinge axis, in its own space.
+		 */
+		void SetInBodySpace(const hkVector4f& a_pivotA, const hkVector4f& a_pivotB, const hkVector4f& a_axisA, const hkVector4f& a_axisB)
+		{
+			using func_t = decltype(&hkpHingeConstraintData::SetInBodySpace);
+			static REL::Relocation<func_t> func{ REL::VariantID(1207217, 2261988, 0x19B0B30) };  // VR: checked
+			func(this, a_pivotA, a_pivotB, a_axisA, a_axisB);
+		}
+
 		// members
 		Atoms atoms;  // 20
+
+	private:
+		hkpHingeConstraintData* ctor()
+		{
+			using func_t = decltype(&hkpHingeConstraintData::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1566553, 2261987) };  // VR: checked
+			return func(this);
+		}
 	};
 	static_assert(sizeof(hkpHingeConstraintData) == 0xE0);
 
 	/**
-	 * A hkpConstraintData of the engine's.
+	 * Keeps a point of one body at a distance from a point of the other, as a rod does. Not valid until it has a length.
 	 */
 	class __declspec(novtable) hkpStiffSpringConstraintData :
 		public hkpConstraintData  // 00
@@ -1117,8 +1570,47 @@ namespace RE
 		};
 		static_assert(sizeof(Atoms) == 0x50);
 
+		hkpStiffSpringConstraintData() { ctor(); }
+
+		/**
+		 * Makes one on Havok's heap with one reference, the caller's: give it back once hknpWorld::CreateConstraint has taken
+		 * its own.
+		 */
+		[[nodiscard]] static hkpStiffSpringConstraintData* Create() { return CreateOnHeap<hkpStiffSpringConstraintData>(); }
+
+		/**
+		 * Sets each body's pivot in its own space, and the distance to keep between them. With a_maxLength above a_length, the
+		 * distance is free in between.
+		 */
+		void SetInBodySpace(const hkVector4f& a_pivotA, const hkVector4f& a_pivotB, float a_length, float a_maxLength = 0.0f) noexcept
+		{
+			atoms.pivots.translationA = a_pivotA;
+			atoms.pivots.translationB = a_pivotB;
+			atoms.spring.length = a_length;
+			atoms.spring.maxLength = std::max(a_length, a_maxLength);
+		}
+
+		/**
+		 * Keeps two points of the world, one on each body, as far from each other as they are now.
+		 */
+		void SetInWorldSpace(const hkTransformf& a_bodyA, const hkTransformf& a_bodyB, const hkVector4f& a_pivotA, const hkVector4f& a_pivotB) noexcept
+		{
+			const float x = a_pivotA.x - a_pivotB.x;
+			const float y = a_pivotA.y - a_pivotB.y;
+			const float z = a_pivotA.z - a_pivotB.z;
+			SetInBodySpace(ToBodySpace(a_bodyA, a_pivotA), ToBodySpace(a_bodyB, a_pivotB), std::sqrt(x * x + y * y + z * z));
+		}
+
 		// members
 		Atoms atoms;  // 20
+
+	private:
+		hkpStiffSpringConstraintData* ctor()
+		{
+			using func_t = decltype(&hkpStiffSpringConstraintData::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(166001, 2261955, 0x19AF480) };  // VR: checked
+			return func(this);
+		}
 	};
 	static_assert(sizeof(hkpStiffSpringConstraintData) == 0x70);
 
@@ -1133,12 +1625,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkpWrappedConstraintData };
 
 		// members
-		hkRefPtr<hkpConstraintData> constraintData;  // 18
+		hkRefPtr<hkpConstraintData> constraintData;  // 18 - what is wrapped
 	};
 	static_assert(sizeof(hkpWrappedConstraintData) == 0x20);
 
 	/**
-	 * A hkpWrappedConstraintData of the engine's.
+	 * A constraint that tells when it was pushed too hard: a step in which its impulses, squared and summed, are above
+	 * threshold squared raises kBreakableConstraintForceExceeded. It holds on: the handler has to destroy the constraint.
 	 */
 	class __declspec(novtable) hknpBreakableConstraintData :
 		public hkpWrappedConstraintData  // 00
@@ -1147,13 +1640,35 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpBreakableConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hknpBreakableConstraintData };
 
+		/**
+		 * Wraps a_data, which it takes a reference to. Made on Havok's heap with one reference, the caller's.
+		 */
+		[[nodiscard]] static hknpBreakableConstraintData* Create(hkpConstraintData* a_data, float a_threshold)
+		{
+			auto* data = static_cast<hknpBreakableConstraintData*>(hkHeap::Alloc(sizeof(hknpBreakableConstraintData)));
+			if (data) {
+				data->ctor(a_data);
+				data->threshold = a_threshold;
+			}
+			return data;
+		}
+
 		// members
-		float threshold;  // 20
+		float threshold;  // 20 - an impulse; 10 from the constructor
+
+	private:
+		hknpBreakableConstraintData* ctor(hkpConstraintData* a_data)
+		{
+			using func_t = decltype(&hknpBreakableConstraintData::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(785479, 2261472) };  // VR: checked
+			return func(this, a_data);
+		}
 	};
 	static_assert(sizeof(hknpBreakableConstraintData) == 0x28);
 
 	/**
-	 * A hkpWrappedConstraintData of the engine's.
+	 * A constraint that gives way: the solver's tau is multiplied by strength, so the joint works out only that part of its
+	 * error in each solver step.
 	 */
 	class __declspec(novtable) hknpMalleableConstraintData :
 		public hkpWrappedConstraintData  // 00
@@ -1162,10 +1677,32 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpMalleableConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hknpMalleableConstraintData };
 
+		/**
+		 * Wraps a_data, which it takes a reference to. a_wantsRuntime keeps the solver's results. Made on Havok's heap with one
+		 * reference, the caller's.
+		 */
+		[[nodiscard]] static hknpMalleableConstraintData* Create(hkpConstraintData* a_data, float a_strength, bool a_wantsRuntime = false)
+		{
+			auto* data = static_cast<hknpMalleableConstraintData*>(hkHeap::Alloc(sizeof(hknpMalleableConstraintData)));
+			if (data) {
+				data->ctor(a_data, a_wantsRuntime);
+				data->strength = a_strength;
+			}
+			return data;
+		}
+
 		// members
 		hknpBridgeConstraintAtom atom;          // 20
 		hkBool                   wantsRuntime;  // 38
-		float                    strength;      // 3C
+		float                    strength;      // 3C - 0.01 from the constructor
+
+	private:
+		hknpMalleableConstraintData* ctor(hkpConstraintData* a_data, bool a_wantsRuntime)
+		{
+			using func_t = decltype(&hknpMalleableConstraintData::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1075416, 2282181) };  // VR: checked
+			return func(this, a_data, a_wantsRuntime);
+		}
 	};
 	static_assert(sizeof(hknpMalleableConstraintData) == 0x40);
 }
