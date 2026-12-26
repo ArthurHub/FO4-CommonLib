@@ -45,6 +45,7 @@
 #include "RE/Havok/hkHeap.h"
 #include "RE/Havok/hkMemoryRouter.h"
 #include "RE/Havok/hkRefPtr.h"
+#include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpBodyId.h"
 #include "RE/Havok/hknpConstraintId.h"
@@ -178,9 +179,13 @@ namespace RE
 	///   +0x28: GetConstraintInfo() — fills in solver atom info
 	///   +0x90: GetRuntimeSize() — solver runtime buffer size
 	///   +0xC0: GetWrappedData() — for compound types (0x0C, 0x0D)
-	class hkpConstraintData
+	class __declspec(novtable) hkpConstraintData :
+		public hkReferencedObject  // 00
 	{
 	public:
+		static constexpr auto RTTI{ RTTI::hkpConstraintData };
+		static constexpr auto VTABLE{ VTABLE::hkpConstraintData };
+
 		/// Constraint type enum (from vtable+0x20 GetType() return value).
 		/// These identify which solver algorithm to use.
 		enum class ConstraintType : std::uint8_t
@@ -249,75 +254,55 @@ namespace RE
 		};
 		static_assert(sizeof(SolverResults) == 0x8);
 
-		[[nodiscard]] ConstraintType GetType() const { return static_cast<ConstraintType>(Virtual<std::int32_t (*)(const hkpConstraintData*)>(0x04)(this)); }
-
-		void GetConstraintInfo(ConstraintInfo& a_infoOut) const { Virtual<void (*)(const hkpConstraintData*, ConstraintInfo&)>(0x05)(this, a_infoOut); }
-
+		// add
+		[[nodiscard]] virtual ConstraintType GetType() const;                                     // 04
+		virtual void                         GetConstraintInfo(ConstraintInfo& a_infoOut) const;  // 05
 		/**
 		 * Whether the frames and limits make sense: square frames of unit axes, no limit's min above its max, a length on a
 		 * stiff spring, a limited hinge's limits on while its motor is. The engine doesn't ask by itself: do after each setup.
 		 */
-		[[nodiscard]] bool IsValid() const
-		{
-			hkBool valid{ false };
-			Virtual<hkBool* (*)(const hkpConstraintData*, hkBool*)>(0x06)(this, &valid);
-			return valid;
-		}
-
+		[[nodiscard]] virtual hkBool IsValid() const;  // 06
 		/**
 		 * The most the joint may push in one solver step before it gives way. Only a ball and socket and a fixed constraint
 		 * take it, and only with the kStabilized method, which a fixed one has from the start.
 		 */
-		void SetMaximumLinearImpulse(float a_impulse) { Virtual<void (*)(hkpConstraintData*, float)>(0x07)(this, a_impulse); }
-
+		virtual void SetMaximumLinearImpulse(float a_impulse);  // 07
 		/**
 		 * The same for turning. Only a fixed constraint takes it.
 		 */
-		void SetMaximumAngularImpulse(float a_impulse) { Virtual<void (*)(hkpConstraintData*, float)>(0x08)(this, a_impulse); }
-
+		virtual void SetMaximumAngularImpulse(float a_impulse);  // 08
 		/**
 		 * Sets the ball socket atom's breachImpulse, of a ball and socket, a hinge, a limited hinge or a ragdoll. It breaks
 		 * nothing: for that, wrap the data in a hknpBreakableConstraintData.
 		 */
-		void SetBreachImpulse(float a_impulse) { Virtual<void (*)(hkpConstraintData*, float)>(0x09)(this, a_impulse); }
-
+		virtual void SetBreachImpulse(float a_impulse);  // 09
 		// FLT_MAX for a kind that has no such setting
-		[[nodiscard]] float GetMaximumLinearImpulse() const { return Virtual<float (*)(const hkpConstraintData*)>(0x0A)(this); }
-		[[nodiscard]] float GetMaximumAngularImpulse() const { return Virtual<float (*)(const hkpConstraintData*)>(0x0B)(this); }
-		[[nodiscard]] float GetBreachImpulse() const { return Virtual<float (*)(const hkpConstraintData*)>(0x0C)(this); }
-
+		[[nodiscard]] virtual float GetMaximumLinearImpulse() const;       // 0A
+		[[nodiscard]] virtual float GetMaximumAngularImpulse() const;      // 0B
+		[[nodiscard]] virtual float GetBreachImpulse() const;              // 0C
+		virtual void                SetBodyToNotify(std::int32_t a_body);  // 0D - 0 or 1
+		virtual std::uint8_t        GetNotifiedBodyIndex() const;          // 0E - 0xFF for a kind without the setting
 		/**
 		 * kStabilized works the pivots out before the angles, so that a long arm or a chain doesn't come apart; it also turns
 		 * the setup atom on, which it needs. For a ball and socket, a hinge, a limited hinge, a ragdoll and a fixed
 		 * constraint; the others have no such setting.
 		 */
-		void SetSolvingMethod(hkpConstraintAtom::SolvingMethod a_method) { Virtual<void (*)(hkpConstraintData*, hkpConstraintAtom::SolvingMethod)>(0x0F)(this, a_method); }
-
+		virtual void SetSolvingMethod(hkpConstraintAtom::SolvingMethod a_method);  // 0F
 		/**
 		 * 0 to 1 (held to that): how far the solver raises the lighter body's inertia, for a joint between bodies of very
 		 * different mass. Fails for a kind without the setting.
 		 */
-		hkResult SetInertiaStabilizationFactor(float a_factor)
-		{
-			hkResult result{ hkResultEnum::kFailure };
-			Virtual<hkResult* (*)(hkpConstraintData*, hkResult*, float)>(0x10)(this, &result, a_factor);
-			return result;
-		}
-
+		virtual hkResult SetInertiaStabilizationFactor(float a_factor);            // 10
+		virtual hkResult GetInertiaStabilizationFactor(float& a_factorOut) const;  // 11
 		/**
 		 * The size of the runtime buffer the data needs. a_wantRuntime: also when it only holds the solver's results.
 		 */
-		[[nodiscard]] RuntimeInfo GetRuntimeInfo(bool a_wantRuntime) const
-		{
-			RuntimeInfo info{};
-			Virtual<void (*)(const hkpConstraintData*, bool, RuntimeInfo&)>(0x12)(this, a_wantRuntime, info);
-			return info;
-		}
-
-		void AddReference() const { reinterpret_cast<const hkReferencedObject*>(this)->AddReference(); }
-
-		// Gives a reference back. The last one deletes the data, and with it its references to motors and to a wrapped data.
-		void RemoveReference() const { reinterpret_cast<const hkReferencedObject*>(this)->RemoveReference(); }
+		virtual void           GetRuntimeInfo(bool a_wantRuntime, RuntimeInfo& a_infoOut) const;  // 12
+		virtual SolverResults* GetSolverResults(void* a_runtime);                                 // 13
+		virtual void           AddInstance(void* a_runtime, std::int32_t a_sizeOfRuntime) const;  // 14 - clears it
+		virtual void           BuildJacobian(const void* a_in, void* a_out);                      // 15
+		virtual hkBool         IsBuildJacobianCallbackRequired() const;                           // 16
+		virtual void           BuildJacobianCallback(const void* a_in, const void* a_out);        // 17
 
 		/**
 		 * Sums what the solver needs for a run of atoms into a_infoOut, a 0x20-byte hkpConstraintData::ConstraintInfo
@@ -332,12 +317,8 @@ namespace RE
 			return func(a_atoms, a_sizeOfAllAtoms, a_infoOut);
 		}
 
-		// members (hkReferencedObject base)
-		void*         vtable;            // 00
-		std::uint32_t refCountAndFlags;  // 08 — lower 16 bits = ref count
-		std::uint16_t pad0C;             // 0C
-		std::uint16_t pad0E;             // 0E
-		std::uint64_t userData;          // 10 — constraint user data (often 0)
+		// members
+		std::uint64_t userData;  // 10 — constraint user data (often 0)
 
 	protected:
 		/**
@@ -379,13 +360,6 @@ namespace RE
 		{
 			void* memory = hkHeap::Alloc(static_cast<std::int32_t>(sizeof(T)));
 			return memory ? ::new (memory) T() : nullptr;
-		}
-
-	private:
-		template <class F>
-		[[nodiscard]] F Virtual(std::size_t a_slot) const noexcept
-		{
-			return reinterpret_cast<F>((*reinterpret_cast<std::uintptr_t* const*>(this))[a_slot]);
 		}
 	};
 	static_assert(sizeof(hkpConstraintData) == 0x18);
@@ -495,7 +469,7 @@ namespace RE
 	///   Constructor: 0x1419af690
 	///   SetPivots:   0x1419af6e0
 	///   Vtable:      0x142e17a58
-	struct hkpBallAndSocketConstraintData : public hkpConstraintData
+	struct __declspec(novtable) hkpBallAndSocketConstraintData : public hkpConstraintData
 	{
 	public:
 		struct Atoms
@@ -563,7 +537,7 @@ namespace RE
 	 * A hinge with angle limits, a motor and friction: its atoms in Havok's order. Make it with its constructor on
 	 * memory from Havok's heap; the world takes a reference when hknpWorld::CreateConstraint gets it.
 	 */
-	struct hkpLimitedHingeConstraintData : public hkpConstraintData
+	struct __declspec(novtable) hkpLimitedHingeConstraintData : public hkpConstraintData
 	{
 	public:
 		struct Atoms
@@ -709,7 +683,7 @@ namespace RE
 	/**
 	 * A slider: the bodies move along one axis with limits, a motor and friction, and don't turn.
 	 */
-	struct hkpPrismaticConstraintData : public hkpConstraintData
+	struct __declspec(novtable) hkpPrismaticConstraintData : public hkpConstraintData
 	{
 	public:
 		struct Atoms
@@ -862,7 +836,7 @@ namespace RE
 	/// VR addresses:
 	///   Constructor: 0x1419b1d50
 	///   Vtable:      0x142e18298
-	struct hkpRagdollConstraintData : public hkpConstraintData
+	struct __declspec(novtable) hkpRagdollConstraintData : public hkpConstraintData
 	{
 	public:
 		struct Atoms
@@ -1623,6 +1597,11 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkpWrappedConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpWrappedConstraintData };
+
+		// add
+		virtual const hkpConstraintData* GetWrappedConstraintData() const;  // 18
+		virtual hkpConstraintData*       AccessWrappedConstraintData();     // 19
+		virtual hkpConstraintData*       DeepClone() const;                 // 1A
 
 		// members
 		hkRefPtr<hkpConstraintData> constraintData;  // 18 - what is wrapped
