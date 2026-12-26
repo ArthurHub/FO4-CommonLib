@@ -31,7 +31,7 @@ namespace RE
 		virtual void*                 Load(hkStreamReader* a_reader, const hkClass& a_class, hkTypeInfoRegistry* a_finish);  // 04
 
 		// members
-		hkArray<void*> unk10;  // 10
+		hkArray<hkResource*> loadedData;  // 10 - each with a reference
 	};
 	static_assert(sizeof(hkLoader) == 0x20);
 }

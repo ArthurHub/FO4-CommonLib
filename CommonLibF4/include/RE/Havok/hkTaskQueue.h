@@ -59,20 +59,22 @@ namespace RE
 		static_assert(sizeof(PrioritizedTask) == 0x8);
 
 		// members
-		hkArray<std::uint32_t> unk10;     // 10 - reserved to 8 by the constructor; element type unproven
-		std::int32_t           unk20;     // 20 - -1 from the constructor
-		std::uint32_t          pad24;     // 24
-		void*                  unk28[8];  // 28 - Win32 semaphore handles (0 to 1000)
-		hkArray<std::uint32_t> unk68;     // 68 - element type unproven
-		hkArray<std::uint32_t> unk78;     // 78 - element type unproven
-		hkCriticalSection      section;   // 88
-		std::uint64_t          unkB0[3];  // B0 - an inline hkTaskQueue::EmptyTask (vtable, reference count, a qword)
-		void*                  unkC8;     // C8 - a Win32 semaphore handle
-		void*                  unkD0;     // D0 - a Win32 semaphore handle
-		std::uint8_t           unkD8;     // D8
-		std::uint8_t           unkD9;     // D9 - 1 from the constructor
-		std::uint8_t           unkDA;     // DA
-		std::uint8_t           padDB[5];  // DB
+		hkArray<GraphInfo>       graphInfos;                  // 10 - a hkFreeListArray of up to 8
+		std::int32_t             firstFreeGraph;              // 20 - -1 when there is none
+		std::uint32_t            pad24;                       // 24
+		void*                    graphSignals[8];             // 28 - Win32 semaphore handles (0 to 1000)
+		hkArray<PrioritizedTask> tasks;                       // 68 - a binary heap
+		hkArray<PrioritizedTask> spuTasks;                    // 78
+		hkCriticalSection        section;                     // 88
+		std::uint64_t            emptyTask[2];                // B0 - an inline hkTaskQueue::EmptyTask
+		std::int32_t             numThreadsWaiting;           // C0
+		std::int32_t             numRemainingTasks;           // C4
+		void*                    taskAvailableSignal;         // C8 - a Win32 semaphore handle
+		void*                    taskAvailableSignalSpu;      // D0 - a Win32 semaphore handle
+		std::uint8_t             isWaitingSpu;                // D8
+		std::uint8_t             isQueueOpen;                 // D9 - 1 from the constructor
+		std::uint8_t             signalWhenNoTasksRemaining;  // DA
+		std::uint8_t             padDB[5];                    // DB
 	};
 	static_assert(offsetof(hkTaskQueue, section) == 0x88);
 	static_assert(sizeof(hkTaskQueue) == 0xE0);

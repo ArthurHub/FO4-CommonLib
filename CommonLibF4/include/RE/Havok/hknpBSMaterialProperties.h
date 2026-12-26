@@ -16,8 +16,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpBSMaterial };
 
 		// members
-		std::uint32_t unk10;  // 10 - 0 when added
-		std::uint32_t unk14;  // 14 - the value the properties look an entry up by
+		std::uint32_t uiFilterInfo;   // 10
+		std::uint32_t uiMaterialCRC;  // 14
 	};
 	static_assert(sizeof(hknpBSMaterial) == 0x18);
 

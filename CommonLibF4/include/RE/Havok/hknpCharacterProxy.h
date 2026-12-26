@@ -61,16 +61,16 @@ namespace RE
 		static_assert(sizeof(Constraint) == 0x40);
 
 		// members
-		hkVector4f    unk00;           // 00 - the solve starts its output's +00 from it
-		hkVector4f    unk10;           // 10 - and its output's +10
-		hkVector4f    unk20;           // 20
-		hkVector4f    unk30;           // 30
-		float         unk40;           // 40
-		float         unk44;           // 44
-		void*         constraints;     // 48 - hkSurfaceConstraintInfo[numConstraints]
-		std::int32_t  numConstraints;  // 50
-		std::uint32_t pad54;           // 54
-		std::uint64_t pad58;           // 58
+		hkVector4f    position;            // 00 - the solve starts its output's +00 from it
+		hkVector4f    velocity;            // 10 - and its output's +10
+		hkVector4f    maxSurfaceVelocity;  // 20
+		hkVector4f    upVector;            // 30
+		float         deltaTime;           // 40
+		float         minDeltaTime;        // 44 - the solve ends when less than this is left
+		void*         constraints;         // 48 - hkSurfaceConstraintInfo[numConstraints]
+		std::int32_t  numConstraints;      // 50
+		std::uint32_t pad54;               // 54
+		std::uint64_t pad58;               // 58
 	};
 	static_assert(offsetof(hkSimplexSolverInput, constraints) == 0x48);
 	static_assert(sizeof(hkSimplexSolverInput) == 0x60);
@@ -146,9 +146,9 @@ namespace RE
 		// members
 		hkArray<Contact>                     manifold;                       // 010
 		hkRefPtr<hknpShape>                  shape;                          // 020
-		std::uint64_t                        unk028;                         // 028
+		std::uint64_t                        userData;                       // 028 - the cinfo's
 		hknpBodyId                           bodyId;                         // 030 - the body it collects with, 0x7FFFFFFF without one
-		std::uint32_t                        unk034;                         // 034
+		std::uint32_t                        collisionFilterInfo;            // 034
 		hknpWorld*                           world;                          // 038 - counted
 		hkRotationf                          rotation;                       // 040
 		hkVector4f                           position;                       // 070

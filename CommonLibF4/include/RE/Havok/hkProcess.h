@@ -111,7 +111,7 @@ namespace RE
 		}
 
 		// members
-		std::int32_t       unk10;            // 10
+		std::int32_t       freeTag;          // 10 - what the next name gets
 		hkArray<Entry>     entries;          // 18
 		hkCriticalSection* criticalSection;  // 28
 	};

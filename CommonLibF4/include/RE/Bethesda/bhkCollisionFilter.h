@@ -77,8 +77,8 @@ namespace RE
 		std::uint32_t partCollidesWith[32];   // 020 - by body part: the parts it collides with in its own ragdoll, a bit each
 		std::uint32_t unk0A0[64];             // 0A0
 		std::uint64_t layerCollidesWith[64];  // 1A0 - by COL_LAYER, a bit for each layer
-		std::uint64_t unk3A0;                 // 3A0
-		std::uint64_t unk3A8;                 // 3A8
+		std::uint64_t layersWithFlag1;        // 3A0 - the layers whose BGSCollisionLayer has flag 0x1; a linked character controller collides only with these
+		std::uint64_t layersWithFlag2;        // 3A8 - flag 0x2
 		BSFixedString layerNames[64];         // 3B0 - by COL_LAYER: "UNIDENTIFIED", "STATIC", ...
 		std::uint32_t layerDebugColors[64];   // 5B0 - BGSCollisionLayer::debugColor
 		BSFixedString partNames[32];          // 6B0 - by body part, 29 in use: "OTHER", ...

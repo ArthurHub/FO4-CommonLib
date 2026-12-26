@@ -111,21 +111,18 @@ namespace RE
 		virtual void DestroyEntity(hkReferencedObject* a_entity);  // 20
 
 		// members
-		hkRefPtr<hknpWorld>          world;  // 18
-		hkRefPtr<hkReferencedObject> unk20;  // 20
-		hkRefPtr<hkReferencedObject> unk28;  // 28
-		std::uint64_t                unk30;  // 30
-		std::int32_t                 unk38;  // 38 - -15 from the constructor
-		std::uint32_t                pad3C;  // 3C
-		std::uint16_t                unk40;  // 40 - 0x8000 from the constructor
-		std::uint16_t                pad42;  // 42
-		std::uint32_t                pad44;  // 44
-		void*                        unk48;  // 48
-		hkArray<void*>               unk50;  // 50
-		hkArray<void*>               unk60;  // 60
-		hkArray<void*>               unk70;  // 70
-		hkArray<void*>               unk80;  // 80
-		hkArray<void*>               unk90;  // 90
+		hkRefPtr<hknpWorld> world;                        // 18
+		void*               taskQueue;                    // 20
+		void*               threadPool;                   // 28
+		void*               stepLocalAllocator;           // 30
+		hkMultiThreadCheck  multiThreadCheck;             // 38
+		std::uint32_t       pad44;                        // 44
+		void*               criticalSection;              // 48
+		hkArray<std::byte>  newRbHandles;                 // 50 - of what is not reflected
+		hkArray<std::byte>  newConstraintHandles;         // 60 - of what is not reflected
+		hkArray<std::byte>  referencedRbHandles;          // 70 - of what is not reflected
+		hkArray<std::byte>  referencedConstraintHandles;  // 80 - of what is not reflected
+		hkArray<void*>      referencedBodiesLocalFrames;  // 90
 	};
 	static_assert(sizeof(hkbnpPhysicsInterface) == 0xA0);
 
@@ -153,10 +150,10 @@ namespace RE
 		// members
 		hkRefPtr<hkbnpPhysicsInterface> physicsInterface;  // 10 - the constructor's
 		hkRefPtr<hknpRagdoll>           ragdoll;           // 18 - made by the constructor from the ragdoll data
-		hkArray<void*>                  unk20;             // 20
-		hkArray<void*>                  unk30;             // 30
+		hkArray<void*>                  scaledObjects;     // 20
+		hkArray<void*>                  rigidBodyHandles;  // 30
 		hkBitField                      disabledBones;     // 40 - a bit per bone of the ragdoll's skeleton: SetRigidBodyDisabled
-		bool                            unk58;             // 58
+		hkBool                          addedToWorld;      // 58
 	};
 	static_assert(sizeof(hkbnpRagdollInterface) == 0x60);
 	static_assert(offsetof(hkbnpRagdollInterface, ragdoll) == 0x18);

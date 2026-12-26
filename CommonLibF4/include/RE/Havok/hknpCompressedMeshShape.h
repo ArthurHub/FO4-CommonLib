@@ -33,15 +33,13 @@ namespace RE
 		}
 
 		// members
-		std::uint64_t          unk60;  // 60
-		hkArray<std::uint32_t> unk68;  // 68 - element type unproven
-		std::uint32_t          unk78;  // 78
-		hkArray<std::uint32_t> unk80;  // 80 - element type unproven
-		std::uint32_t          unk90;  // 90
-		std::uint32_t          unk94;  // 94
-		std::uint64_t          unk98;  // 98
+		hkRefPtr<hknpCompressedMeshShapeData> data;                // 60
+		hkBitField                            quadIsFlat;          // 68
+		hkBitField                            triangleIsInterior;  // 80
+		std::int32_t                          numTriangles;        // 98
+		std::int32_t                          numConvexShapes;     // 9C
 	};
-	static_assert(offsetof(hknpCompressedMeshShape, unk68) == 0x68);
-	static_assert(offsetof(hknpCompressedMeshShape, unk80) == 0x80);
+	static_assert(offsetof(hknpCompressedMeshShape, quadIsFlat) == 0x68);
+	static_assert(offsetof(hknpCompressedMeshShape, triangleIsInterior) == 0x80);
 	static_assert(sizeof(hknpCompressedMeshShape) == 0xA0);
 }

@@ -138,21 +138,21 @@ namespace RE
 			func(this, a_bodyA.value, a_bodyB.value, a_data);
 		}
 
-		std::uint32_t      bodyIdA;         // 00 — first body
-		std::uint32_t      bodyIdB;         // 04 — second body
-		hkpConstraintData* constraintData;  // 08 — ref-counted constraint data
-		std::uint32_t      constraintId;    // 10 — ID returned by CreateConstraint
-		std::uint16_t      immediateId;     // 14 — for a constraint made for one step, its ID there; 0xFFFF otherwise
-		std::uint8_t       flags;           // 16 — FlagsEnum
-		std::uint8_t       constraintType;  // 17 — hkpConstraintData::ConstraintType, of what a wrapper wraps
-		void*              atomChainPtr;    // 18 — pointer to constraint atom chain
-		std::uint16_t      schemaSize;      // 20 — the size of all atoms (hkpConstraintData::ConstraintInfo::sizeOfAllAtoms)
-		std::int16_t       sizeOfSchemas;   // 22 — ConstraintInfo's sizeOfSchemas plus extraSchemaSize
-		std::uint8_t       pad24;           // 24
-		std::uint8_t       pad25;           // 25
-		std::int16_t       runtimeSize;     // 26 — solver runtime data size
-		void*              runtimeData;     // 28 — allocated solver runtime buffer
-		std::uint64_t      pad30;           // 30
+		std::uint32_t      bodyIdA;             // 00 — first body
+		std::uint32_t      bodyIdB;             // 04 — second body
+		hkpConstraintData* constraintData;      // 08 — ref-counted constraint data
+		std::uint32_t      constraintId;        // 10 — ID returned by CreateConstraint
+		std::uint16_t      immediateId;         // 14 — for a constraint made for one step, its ID there; 0xFFFF otherwise
+		std::uint8_t       flags;               // 16 — FlagsEnum
+		std::uint8_t       constraintType;      // 17 — hkpConstraintData::ConstraintType, of what a wrapper wraps
+		void*              atomChainPtr;        // 18 — pointer to constraint atom chain
+		std::uint16_t      schemaSize;          // 20 — the size of all atoms (hkpConstraintData::ConstraintInfo::sizeOfAllAtoms)
+		std::int16_t       sizeOfSchemas;       // 22 — ConstraintInfo's sizeOfSchemas plus extraSchemaSize
+		std::uint8_t       numSolverResults;    // 24
+		std::uint8_t       numSolverElemTemps;  // 25
+		std::int16_t       runtimeSize;         // 26 — solver runtime data size
+		void*              runtimeData;         // 28 — allocated solver runtime buffer
+		std::uint64_t      userData;            // 30
 	};
 	static_assert(sizeof(hknpConstraint) == 0x38);
 

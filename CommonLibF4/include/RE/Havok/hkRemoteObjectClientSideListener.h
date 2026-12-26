@@ -21,7 +21,7 @@ namespace RE
 		virtual void Unk_01();                        // 01
 
 		// members
-		std::uint64_t unk08;  // 08
+		SendFunction* sendFunction;  // 08
 	};
 	static_assert(sizeof(hkRemoteObjectClientSideListener) == 0x10);
 }

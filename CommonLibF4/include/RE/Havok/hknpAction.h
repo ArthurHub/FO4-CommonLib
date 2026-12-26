@@ -51,7 +51,7 @@ namespace RE
 		virtual void         Unk_09();                                                                     // 09 - does nothing here
 
 		// members
-		std::uint64_t unk10;  // 10 - 0 from the constructor
+		std::uint64_t userData;  // 10
 	};
 	static_assert(sizeof(hknpAction) == 0x18);
 

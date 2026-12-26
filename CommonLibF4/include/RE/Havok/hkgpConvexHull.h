@@ -16,9 +16,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkgpConvexHull };
 
 		// members
-		void*         impl;   // 10 - hkgpConvexHullImpl, freed by the destructor
-		std::uint64_t unk18;  // 18 - 0 from the constructor
-		std::uint64_t unk20;  // 20 - 0 from the constructor
+		void* impl;        // 10 - hkgpConvexHullImpl, freed by the destructor
+		void* userData;    // 18 - the caller's
+		void* userObject;  // 20 - an object of the caller's
 	};
 	static_assert(sizeof(hkgpConvexHull) == 0x28);
 }

@@ -39,11 +39,11 @@ namespace RE
 	{
 	public:
 		// members
-		hknpWorld*    world;      // 00
-		void*         unk08;      // 08
-		void*         unk10;      // 10
-		void*         unk18;      // 18
-		std::uint32_t bodyIndex;  // 20 - for a body's signal: which of the event's bodies that is, 0 or 1
+		hknpWorld*                   world;          // 00
+		hknpSolverData*              solverData;     // 08
+		hkBlockStreamBase::Writer*   writer;         // 10 - for constraints made in the handler
+		hknpSimulationThreadContext* threadContext;  // 18
+		std::uint32_t                bodyIndex;      // 20 - for a body's signal: which of the event's bodies that is, 0 or 1
 	};
 	static_assert(sizeof(hknpEventHandlerInput) == 0x28);
 
@@ -111,7 +111,7 @@ namespace RE
 		float         minDistance;   // 04 - the least of distances
 		std::uint64_t pad08;         // 08
 		hkVector4f    normal;        // 10
-		hkVector4f    unk20;         // 20
+		hkVector4f    weldNormal;    // 20
 		float         distances[4];  // 30 - per point, negative when the bodies overlap
 		hkVector4f    positions[4];  // 40 - in Havok's units
 	};
