@@ -126,18 +126,18 @@ namespace RE
 		// Fallout4VR.exe: the constructor 0x1C2BAD0 (allocations are 0x230), the destructor 0x1C2BDC0,
 		// SetViewFrustum 0x1C2BFA0 (writes every view's frustum and *viewFrustum, clamped by minNearPlaneDist /
 		// maxFarNearRatio), WorldPtToScreenPt3 0x1C2D860 (worldToCam, port).
-		std::uint32_t       pad120[0x10];      // 120
-		float               worldToCam[4][4];  // 160
-		BSTArray<NiFrustum> viewFrustums;      // 1A0
-		BSTArray<NiPoint3>  unk1B8;            // 1B8
-		BSTArray<NiPoint3>  unk1D0;            // 1D0
-		BSTArray<NiMatrix3> unk1E8;            // 1E8
-		NiFrustum*          viewFrustum;       // 200
-		std::uint32_t       numViews;          // 208
-		float               minNearPlaneDist;  // 20C
-		float               maxFarNearRatio;   // 210
-		NiRect<float>       port;              // 214
-		float               lodAdjust;         // 224
+		std::uint32_t       pad120[0x10];           // 120
+		float               worldToCam[4][4];       // 160
+		BSTArray<NiFrustum> viewFrustums;           // 1A0
+		BSTArray<NiPoint3>  viewPositions;          // 1B8 - each view's, in the world
+		BSTArray<NiPoint3>  previousViewPositions;  // 1D0 - viewPositions before the last UpdateWorldData
+		BSTArray<NiMatrix3> viewRotations;          // 1E8 - each view's, in the world
+		NiFrustum*          viewFrustum;            // 200
+		std::uint32_t       numViews;               // 208
+		float               minNearPlaneDist;       // 20C
+		float               maxFarNearRatio;        // 210
+		NiRect<float>       port;                   // 214
+		float               lodAdjust;              // 224
 #else
 		float         worldToCam[4][4];  // 120
 		NiFrustum     viewFrustum;       // 160
