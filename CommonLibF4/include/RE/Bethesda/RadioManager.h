@@ -97,4 +97,24 @@ namespace RE::RadioManager
 		static REL::Relocation<func_t> func{ REL::RelocationID(674538, 2227678) };  // VR: tested
 		return func(a_scene);
 	}
+
+	/**
+	 * Whether some receiver plays what a_transmitter sends.
+	 */
+	[[nodiscard]] inline bool HasActiveReceiver(TESObjectREFR& a_transmitter)
+	{
+		using func_t = decltype(&HasActiveReceiver);
+		static REL::Relocation<func_t> func{ REL::VariantID(1019602, 2227679, 0xD0B590) };  // VR: checked
+		return func(a_transmitter);
+	}
+
+	/**
+	 * Whether the sound RadioSound plays for the scene a_scene (a form ID) from a_transmitter is playing or paused.
+	 */
+	inline void GetSceneSoundState(std::uint32_t a_scene, TESObjectREFR* a_transmitter, bool* a_isPlaying, bool* a_isPaused)
+	{
+		using func_t = decltype(&GetSceneSoundState);
+		static REL::Relocation<func_t> func{ REL::VariantID(1164994, 2227681, 0xD0B810) };  // VR: checked
+		return func(a_scene, a_transmitter, a_isPlaying, a_isPaused);
+	}
 }

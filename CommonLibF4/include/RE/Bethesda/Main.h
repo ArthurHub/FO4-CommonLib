@@ -257,6 +257,17 @@ namespace RE
 			return func(a_object, a_unk2, a_wait);
 		}
 
+		/**
+		 * One whole round of UpdateTextures that ends when what it asked for is loaded: after a load, and after the player was moved to
+		 * another place. Main thread.
+		 */
+		static void UpdateTexturesAndWait()
+		{
+			using func_t = decltype(&Main::UpdateTexturesAndWait);
+			static REL::Relocation<func_t> func{ REL::VariantID(567356, 2229488, 0xDBA630) };  // VR: checked
+			return func();
+		}
+
 		// members
 		BSTArray<BSTTuple<float, BSPointerHandle<Actor>>> sortedVisibleHighActors;      // 08
 		std::uint32_t                                     localMapRenderDelay;          // 20

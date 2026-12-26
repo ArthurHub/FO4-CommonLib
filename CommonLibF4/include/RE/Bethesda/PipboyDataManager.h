@@ -20,6 +20,8 @@
 
 namespace RE
 {
+	struct TeleportPath;
+
 	class ActiveEffect;
 	class BGSComponent;
 	class BGSPerk;
@@ -41,6 +43,17 @@ namespace RE
 			kWorld = 0,
 			kLocal = 1
 		};
+
+		/**
+		 * The reference a marker for a_target goes on: the target itself, or the door on a_path the player takes first when it is
+		 * in another place. An empty handle when there is none on the map a_scope.
+		 */
+		[[nodiscard]] inline ObjectRefHandle GetTrackingRef(const ObjectRefHandle& a_target, TeleportPath* a_path, MARKER_SCOPE a_scope, bool a_unk4)
+		{
+			using func_t = decltype(&GetTrackingRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(616987, 2222688) };  // VR: checked
+			return func(a_target, a_path, a_scope, a_unk4);
+		}
 	}
 
 	class __declspec(novtable) IPipboyThrottledValue

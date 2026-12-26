@@ -434,6 +434,15 @@ namespace RE
 			return func(this, a_position);
 		}
 
+		/**
+		 * Whether the loading screen is open: ShowLoadingMenu sets it, HideLoadingMenu clears it. Read only.
+		 */
+		[[nodiscard]] static bool IsLoadingMenuOpen()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(299698, 2689033, 0x5932343, 4796319) };  // VR: checked
+			return *data;
+		}
+
 		// members
 		GridDistantArray*                                   gridDistant;                    // 010
 		GridCellArray*                                      gridCells;                      // 018

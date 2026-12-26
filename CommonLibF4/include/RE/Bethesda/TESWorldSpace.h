@@ -915,5 +915,76 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(392016, 2214960) };  // VR: tested
 			return func();
 		}
+
+		/**
+		 * Shows the world of the map as distant land from one frame to the next, without the map's sky. UndoImmediateTransition goes back.
+		 * Main thread, as all of these.
+		 */
+		static void DoImmediateTransition()
+		{
+			using func_t = decltype(&WorldCameraMode::DoImmediateTransition);
+			static REL::Relocation<func_t> func{ REL::VariantID(727257, 2214954, 0x831C20) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Ends what DoImmediateTransition began, and DoCameraMoveTransition when that came after it.
+		 */
+		static void UndoImmediateTransition()
+		{
+			using func_t = decltype(&WorldCameraMode::UndoImmediateTransition);
+			static REL::Relocation<func_t> func{ REL::VariantID(1058505, 2214955, 0x831DC0) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Goes on to the map's own look: its weather, its water, its image space and its colour lookup textures.
+		 */
+		static void DoCameraMoveTransition()
+		{
+			using func_t = decltype(&WorldCameraMode::DoCameraMoveTransition);
+			static REL::Relocation<func_t> func{ REL::VariantID(526713, 2214956, 0x831E20) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Takes DoCameraMoveTransition back.
+		 */
+		static void UndoCameraMoveTransition()
+		{
+			using func_t = decltype(&WorldCameraMode::UndoCameraMoveTransition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1390126, 2214957) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The map's clock and the updates that wait for it, once a frame while the map shows.
+		 */
+		static void Update()
+		{
+			using func_t = decltype(&WorldCameraMode::Update);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1110611, 2214958) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Draws the map's worldspace as distant land everywhere, without the loaded cells.
+		 */
+		static void SwitchWorldToLOD()
+		{
+			using func_t = decltype(&WorldCameraMode::SwitchWorldToLOD);
+			static REL::Relocation<func_t> func{ REL::RelocationID(32493, 2214961) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Brings the loaded cells back and keeps the distant land outside them.
+		 */
+		static void ReturnWorldToNormal()
+		{
+			using func_t = decltype(&WorldCameraMode::ReturnWorldToNormal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(84907, 2214962) };  // VR: checked
+			return func();
+		}
 	};
 }

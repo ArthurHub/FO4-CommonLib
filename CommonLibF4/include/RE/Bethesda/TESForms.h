@@ -3192,6 +3192,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The path of the cell's visibility data, "Data\Vis\<plugin>\<form ID>.uvd"; empty for a cell of no plugin, which has none.
+		 */
+		void GetVisibilityFileName(char* a_buffer, std::uint32_t a_size)
+		{
+			using func_t = decltype(&TESObjectCELL::GetVisibilityFileName);
+			static REL::Relocation<func_t> func{ REL::VariantID(398742, 2200381, 0x3A4B60) };  // VR: checked
+			return func(this, a_buffer, a_size);
+		}
+
 		// members
 		BSSpinLock                             grassCreateLock;  // 30
 		BSSpinLock                             grassTaskLock;    // 38

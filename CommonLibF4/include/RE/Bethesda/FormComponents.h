@@ -958,6 +958,19 @@ namespace RE
 	};
 	static_assert(sizeof(AttackData) == 0x38);
 
+	namespace BGSAttackDataUtils
+	{
+		/**
+		 * Whether an animation event belongs to a melee attack: its name begins with "melee" or "syncAttack".
+		 */
+		[[nodiscard]] inline bool IsCombatEvent(const char* a_event)
+		{
+			using func_t = decltype(&IsCombatEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(980685, 2209779) };  // VR: checked
+			return func(a_event);
+		}
+	}
+
 	class __declspec(novtable) BGSAttackData :
 		public NiRefObject  // 00
 	{

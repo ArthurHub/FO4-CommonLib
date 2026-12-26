@@ -115,6 +115,17 @@ namespace RE
 			return func(this, a_data);
 		}
 
+		/**
+		 * Makes the particles of the sky's current and last weather and fades them with the change between the two. Once a frame, by
+		 * Sky::Update.
+		 */
+		void Update(float a_delta)
+		{
+			using func_t = decltype(&Precipitation::Update);
+			static REL::Relocation<func_t> func{ REL::VariantID(1298357, 2208820, 0x634990) };  // VR: checked
+			return func(this, a_delta);
+		}
+
 		// members
 		std::uint8_t          unk08[0x48];           // 08
 		NiPointer<NiCamera>   occlusionCamera;       // 50 - the camera of the map of what shelters from the rain
