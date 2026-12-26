@@ -778,7 +778,7 @@ namespace RE
 		[[nodiscard]] inline NiNode* FindOrCreateNode(NiNode* a_root, const BSFixedString& a_point, const char* a_name, NiNode* a_parent, AttachCallback* a_attached)
 		{
 			using func_t = decltype(&FindOrCreateNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(629285, 2277627) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(629285, 2277627) };  // VR: tested
 			return func(a_root, a_point, a_name, a_parent, a_attached);
 		}
 	}
@@ -853,7 +853,7 @@ namespace RE
 		inline void AttachSkinPart(BSGeometry* a_geometry, NiNode* a_skeleton)
 		{
 			using func_t = decltype(&AttachSkinPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(275531, 2196672) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(275531, 2196672) };  // VR: tested
 			return func(a_geometry, a_skeleton);
 		}
 	}

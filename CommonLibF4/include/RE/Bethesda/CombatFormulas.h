@@ -328,7 +328,7 @@ namespace RE
 		[[nodiscard]] inline float CalculateCriticalChargeReward(ActorValueOwner& a_attacker, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon)
 		{
 			using func_t = decltype(&CalculateCriticalChargeReward);
-			static REL::Relocation<func_t> func{ REL::VariantID(678135, 2209089, 0x653640) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(678135, 2209089, 0x653640) };  // VR: tested
 			return func(a_attacker, a_weapon);
 		}
 	}
@@ -366,7 +366,7 @@ namespace RE
 		inline void CalculateDetectionFormula(Actor& a_actor, Actor& a_target, DetectionFormulaData& a_data)
 		{
 			using func_t = decltype(&CalculateDetectionFormula);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1267425, 2208963) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1267425, 2208963) };  // VR: tested
 			return func(a_actor, a_target, a_data);
 		}
 
@@ -376,7 +376,7 @@ namespace RE
 		[[nodiscard]] inline float AVDeriveRadHealthMax(ActorValueOwner* a_owner, ActorValueInfo& a_info)
 		{
 			using func_t = decltype(&AVDeriveRadHealthMax);
-			static REL::Relocation<func_t> func{ REL::RelocationID(273817, 2208992) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(273817, 2208992) };  // VR: tested
 			return func(a_owner, a_info);
 		}
 	}

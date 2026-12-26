@@ -155,7 +155,7 @@ namespace RE
 		void AddTranslation(const BSFixedStringWCS& a_key, const BSFixedStringWCS& a_text)
 		{
 			using func_t = decltype(&BSTranslator::AddTranslation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(266342, 2299490) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(266342, 2299490) };  // VR: tested
 			return func(this, a_key, a_text);
 		}
 

@@ -558,7 +558,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetNumPrimitivesAtLodMode(std::uint32_t a_mode)
 		{
 			using func_t = decltype(&BSMeshLODTriShape::GetNumPrimitivesAtLodMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(307173, 2319097) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(307173, 2319097) };  // VR: tested
 			return func(this, a_mode);
 		}
 

@@ -775,7 +775,7 @@ namespace RE
 		void StartTempForced3rdPerson()
 		{
 			using func_t = decltype(&PlayerCamera::StartTempForced3rdPerson);
-			static REL::Relocation<func_t> func{ REL::RelocationID(441577, 2248345) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(441577, 2248345) };  // VR: tested
 			return func(this);
 		}
 

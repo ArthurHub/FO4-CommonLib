@@ -174,7 +174,7 @@ namespace RE
 		void SetCamera(NiCamera* a_camera, float a_radius, bool a_keepFirst)
 		{
 			using func_t = decltype(&BSParabolicCullingProcess::SetCamera);
-			static REL::Relocation<func_t> func{ REL::RelocationID(887695, 2321120, 887695, 4507612) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(887695, 2321120, 887695, 4507612) };  // VR: tested
 			return func(this, a_camera, a_radius, a_keepFirst);
 		}
 
@@ -185,7 +185,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t TestParabolicCulling(const NiBound& a_bound)
 		{
 			using func_t = decltype(&BSParabolicCullingProcess::TestParabolicCulling);
-			static REL::Relocation<func_t> func{ REL::RelocationID(580593, 2321127, 580593, 4507619) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(580593, 2321127, 580593, 4507619) };  // VR: tested
 			return func(this, a_bound);
 		}
 

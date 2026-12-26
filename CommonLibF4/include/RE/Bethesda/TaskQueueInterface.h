@@ -255,7 +255,7 @@ namespace RE
 		void QueueActorHitMe(Actor* a_target, HitData& a_hit)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueActorHitMe);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1142570, 2229193) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1142570, 2229193) };  // VR: tested
 			return func(this, a_target, a_hit);
 		}
 
@@ -265,7 +265,7 @@ namespace RE
 		void QueueActorSetFlyState(Actor* a_actor, std::uint32_t a_flyState)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueActorSetFlyState);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1502499, 2229261) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1502499, 2229261) };  // VR: tested
 			return func(this, a_actor, a_flyState);
 		}
 
@@ -275,7 +275,7 @@ namespace RE
 		void QueueActorStopCombat(Actor& a_actor)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueActorStopCombat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(870380, 2229208) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(870380, 2229208) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -285,7 +285,7 @@ namespace RE
 		void QueueActorUpdateModel(Actor& a_actor, std::uint16_t a_flags)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueActorUpdateModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(552812, 2229205) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(552812, 2229205) };  // VR: tested
 			return func(this, a_actor, a_flags);
 		}
 
@@ -295,7 +295,7 @@ namespace RE
 		void QueueDisableReference(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueDisableReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1485704, 2229272) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1485704, 2229272) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -305,7 +305,7 @@ namespace RE
 		void QueueForceWeather(TESWeather* a_weather, bool a_override)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueForceWeather);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1571178, 2229255) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1571178, 2229255) };  // VR: tested
 			return func(this, a_weather, a_override);
 		}
 
@@ -315,7 +315,7 @@ namespace RE
 		void QueueTogglePipboyLight()
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueTogglePipboyLight);
-			static REL::Relocation<func_t> func{ REL::VariantID(588241, 2229290, 0xDAF090) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(588241, 2229290, 0xDAF090) };  // VR: tested
 			return func(this);
 		}
 
@@ -325,7 +325,7 @@ namespace RE
 		void ForceFlushQueues()
 		{
 			using func_t = decltype(&TaskQueueInterface::ForceFlushQueues);
-			static REL::Relocation<func_t> func{ REL::RelocationID(509713, 2229183) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(509713, 2229183) };  // VR: tested
 			return func(this);
 		}
 

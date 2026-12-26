@@ -60,7 +60,7 @@ namespace RE
 		[[nodiscard]] static bool GetMustHeadPartBeUnique(HeadPartType a_type)
 		{
 			using func_t = decltype(&BGSHeadPart::GetMustHeadPartBeUnique);
-			static REL::Relocation<func_t> func{ REL::RelocationID(781692, 2206355) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(781692, 2206355) };  // VR: tested
 			return func(a_type);
 		}
 

@@ -83,7 +83,7 @@ namespace RE
 		static void WeightedAdd(ImageSpaceBaseData& a_sum, const ImageSpaceBaseData& a_data, float a_weight)
 		{
 			using func_t = decltype(&ImageSpaceBaseData::WeightedAdd);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1348012, 2318275) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1348012, 2318275) };  // VR: tested
 			return func(a_sum, a_data, a_weight);
 		}
 

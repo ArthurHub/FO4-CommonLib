@@ -1201,7 +1201,7 @@ namespace RE
 		[[nodiscard]] bool CheckInBorderRegion(bool* a_notReturning)
 		{
 			using func_t = decltype(&PlayerCharacter::CheckInBorderRegion);
-			static REL::Relocation<func_t> func{ REL::RelocationID(73143, 2233055) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(73143, 2233055) };  // VR: tested
 			return func(this, a_notReturning);
 		}
 
@@ -1211,7 +1211,7 @@ namespace RE
 		void ClearMapMarkerArray()
 		{
 			using func_t = decltype(&PlayerCharacter::ClearMapMarkerArray);
-			static REL::Relocation<func_t> func{ REL::RelocationID(238606, 2233163) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(238606, 2233163) };  // VR: tested
 			return func(this);
 		}
 
@@ -1221,7 +1221,7 @@ namespace RE
 		void UpdateMapMarkerArray()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateMapMarkerArray);
-			static REL::Relocation<func_t> func{ REL::VariantID(518370, 2233162, 0xF25A90) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(518370, 2233162, 0xF25A90) };  // VR: tested
 			return func(this);
 		}
 
@@ -1231,7 +1231,7 @@ namespace RE
 		void DoLoopingActivate()
 		{
 			using func_t = decltype(&PlayerCharacter::DoLoopingActivate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(971669, 2233038) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(971669, 2233038) };  // VR: tested
 			return func(this);
 		}
 
@@ -1242,7 +1242,7 @@ namespace RE
 		void StartCommandHealTarget(Actor& a_target)
 		{
 			using func_t = decltype(&PlayerCharacter::StartCommandHealTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(807606, 2233215) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(807606, 2233215) };  // VR: tested
 			return func(this, a_target);
 		}
 
@@ -1252,7 +1252,7 @@ namespace RE
 		void FinishCommandHealTarget()
 		{
 			using func_t = decltype(&PlayerCharacter::FinishCommandHealTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(261636, 2233216) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(261636, 2233216) };  // VR: tested
 			return func(this);
 		}
 
@@ -1262,7 +1262,7 @@ namespace RE
 		void FinishLevelUp()
 		{
 			using func_t = decltype(&PlayerCharacter::FinishLevelUp);
-			static REL::Relocation<func_t> func{ REL::RelocationID(194884, 2232967) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(194884, 2232967) };  // VR: tested
 			return func(this);
 		}
 
@@ -1272,7 +1272,7 @@ namespace RE
 		[[nodiscard]] bool GetCanForceGreet()
 		{
 			using func_t = decltype(&PlayerCharacter::GetCanForceGreet);
-			static REL::Relocation<func_t> func{ REL::RelocationID(641467, 2233013) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(641467, 2233013) };  // VR: tested
 			return func(this);
 		}
 
@@ -1282,7 +1282,7 @@ namespace RE
 		void ResetPlayerGreetFlag()
 		{
 			using func_t = decltype(&PlayerCharacter::ResetPlayerGreetFlag);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1439129, 2233012) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1439129, 2233012) };  // VR: tested
 			return func(this);
 		}
 
@@ -1292,7 +1292,7 @@ namespace RE
 		[[nodiscard]] bool QIsBusyActivatingTeleportDoor()
 		{
 			using func_t = decltype(&PlayerCharacter::QIsBusyActivatingTeleportDoor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1259575, 2233085) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1259575, 2233085) };  // VR: tested
 			return func(this);
 		}
 
@@ -1302,7 +1302,7 @@ namespace RE
 		[[nodiscard]] bool CanActivateAtADistance(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&PlayerCharacter::CanActivateAtADistance);
-			static REL::Relocation<func_t> func{ REL::VariantID(631841, 2233225, 0xF28F60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(631841, 2233225, 0xF28F60) };  // VR: tested
 			return func(this, a_ref);
 		}
 

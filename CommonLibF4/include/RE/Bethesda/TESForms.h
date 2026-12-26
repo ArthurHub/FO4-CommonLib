@@ -3369,7 +3369,7 @@ namespace RE
 		[[nodiscard]] bool GetLandHeight(const NiPoint3& a_point, float& a_height)
 		{
 			using func_t = decltype(&TESObjectLAND::GetLandHeight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(174422, 2200056) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(174422, 2200056) };  // VR: tested
 			return func(this, a_point, a_height);
 		}
 
@@ -3510,7 +3510,7 @@ namespace RE
 		[[nodiscard]] TESTopicInfo* GetMatchingInfo(TESObjectREFR* a_speaker, TESObjectREFR* a_target)
 		{
 			using func_t = decltype(&TESTopic::GetMatchingInfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(433331, 2208361) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(433331, 2208361) };  // VR: tested
 			return func(this, a_speaker, a_target);
 		}
 
@@ -3784,7 +3784,7 @@ namespace RE
 		void SetPrompt(const char* a_prompt)
 		{
 			using func_t = decltype(&TESTopicInfo::SetPrompt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(105445, 2208447) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(105445, 2208447) };  // VR: tested
 			return func(this, a_prompt);
 		}
 
@@ -3971,7 +3971,7 @@ namespace RE
 		void StartEffectShader(NiAVObject* a_object, BSEffectShaderData* a_data, bool a_unk3)
 		{
 			using func_t = decltype(&TESEffectShader::StartEffectShader);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1112429, 2197967) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112429, 2197967) };  // VR: tested
 			return func(this, a_object, a_data, a_unk3);
 		}
 
@@ -3999,7 +3999,7 @@ namespace RE
 		void SpawnDebris(TESObjectCELL* a_cell, const NiPoint3& a_position, std::uint32_t a_count, float a_scale, TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&BGSDebris::SpawnDebris);
-			static REL::Relocation<func_t> func{ REL::RelocationID(794080, 2197355) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(794080, 2197355) };  // VR: tested
 			return func(this, a_cell, a_position, a_count, a_scale, a_ref);
 		}
 
@@ -4157,7 +4157,7 @@ namespace RE
 		[[nodiscard]] TESForm* GetItemAtFormListIndex(std::uint32_t a_index) const
 		{
 			using func_t = decltype(&BGSListForm::GetItemAtFormListIndex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(28070, 2203258) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(28070, 2203258) };  // VR: tested
 			return func(this, a_index);
 		}
 
@@ -4167,7 +4167,7 @@ namespace RE
 		void RemoveAllScriptAddedForms()
 		{
 			using func_t = decltype(&BGSListForm::RemoveAllScriptAddedForms);
-			static REL::Relocation<func_t> func{ REL::RelocationID(812852, 2203261) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(812852, 2203261) };  // VR: tested
 			return func(this);
 		}
 
@@ -5976,7 +5976,7 @@ namespace RE
 		bool DisplayPlayerSpeechChallenge()
 		{
 			using func_t = decltype(&BGSScene::DisplayPlayerSpeechChallenge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1526859, 2206872) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1526859, 2206872) };  // VR: tested
 			return func(this);
 		}
 
@@ -6322,7 +6322,7 @@ namespace RE
 		[[nodiscard]] static bool RefHasRequiredItems(BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* a_required, TESObjectREFR& a_ref, BSScrapArray<BSTTuple<TESBoundObject*, std::uint32_t>>* a_found, bool a_scaleCost)
 		{
 			using func_t = decltype(&BGSConstructibleObject::RefHasRequiredItems);
-			static REL::Relocation<func_t> func{ REL::RelocationID(107365, 2197320) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(107365, 2197320) };  // VR: tested
 			return func(a_required, a_ref, a_found, a_scaleCost);
 		}
 

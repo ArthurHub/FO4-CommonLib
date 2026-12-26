@@ -63,7 +63,7 @@ namespace RE
 			[[nodiscard]] bool ContainsNode(TESObjectREFR* a_ref)
 			{
 				using func_t = decltype(&PowerGrid::ContainsNode);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1566016, 2195560) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1566016, 2195560) };  // VR: tested
 				return func(this, a_ref);
 			}
 

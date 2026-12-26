@@ -220,7 +220,7 @@ namespace RE
 		void FinishModelEffect(TESObjectREFR* a_target, BGSArtObject* a_art)
 		{
 			using func_t = decltype(&ProcessLists::FinishModelEffect);
-			static REL::Relocation<func_t> func{ REL::RelocationID(618000, 2234098) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(618000, 2234098) };  // VR: tested
 			return func(this, a_target, a_art);
 		}
 
@@ -230,7 +230,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetActorRefInHigh(TESNPC* a_base, bool a_unk2)
 		{
 			using func_t = decltype(&ProcessLists::GetActorRefInHigh);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1016463, 2234042) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1016463, 2234042) };  // VR: tested
 			return func(this, a_base, a_unk2);
 		}
 

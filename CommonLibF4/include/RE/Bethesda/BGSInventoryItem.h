@@ -833,7 +833,7 @@ namespace RE
 		[[nodiscard]] bool CanBePickedUp() const
 		{
 			using func_t = decltype(&BGSInventoryItem::CanBePickedUp);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1434670, 2194077) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1434670, 2194077) };  // VR: tested
 			return func(this);
 		}
 

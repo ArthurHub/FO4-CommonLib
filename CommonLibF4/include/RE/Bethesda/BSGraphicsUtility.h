@@ -91,7 +91,7 @@ namespace RE::BSGraphics::Utility
 	[[nodiscard]] inline BSTriShape* CreateTriShape(std::uint32_t a_triangleCount, std::uint16_t* a_indices, std::uint32_t a_vertexCount, NiPoint3* a_positions, NiPoint2* a_texCoords0, NiColorA* a_texCoords1, NiPoint3* a_normals, NiPoint3* a_binormals, NiPoint3* a_tangents, NiColorA* a_colors, NiColorA* a_skinBoneWeights, std::uint8_t* a_skinBoneIndices, NiColorA* a_landscapeData1, NiColorA* a_landscapeData2, float* a_eyeData, bool a_keepPositions)
 	{
 		using func_t = decltype(&CreateTriShape);
-		static REL::Relocation<func_t> func{ REL::RelocationID(217367, 2277108) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(217367, 2277108) };  // VR: tested
 		return func(a_triangleCount, a_indices, a_vertexCount, a_positions, a_texCoords0, a_texCoords1, a_normals, a_binormals, a_tangents, a_colors, a_skinBoneWeights, a_skinBoneIndices, a_landscapeData1, a_landscapeData2, a_eyeData, a_keepPositions);
 	}
 }

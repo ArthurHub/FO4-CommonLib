@@ -1144,7 +1144,7 @@ namespace RE
 		[[nodiscard]] static BGSDestructibleObjectForm* GetDestructionForm(TESForm* a_form)
 		{
 			using func_t = decltype(&BGSDestructibleObjectForm::GetDestructionForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(65291, 2192671, 65291, 2192671) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(65291, 2192671, 65291, 2192671) };  // VR: tested
 			return func(a_form);
 		}
 
@@ -1155,7 +1155,7 @@ namespace RE
 		void DamageObject(TESObjectREFR* a_ref, ActorValueInfo* a_damageType, float a_damage, bool a_unk4)
 		{
 			using func_t = decltype(&BGSDestructibleObjectForm::DamageObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(774939, 2192676) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(774939, 2192676) };  // VR: tested
 			return func(this, a_ref, a_damageType, a_damage, a_unk4);
 		}
 
@@ -1165,7 +1165,7 @@ namespace RE
 		bool UpdateCurrentDamageStage(TESObjectREFR* a_ref, bool a_always)
 		{
 			using func_t = decltype(&BGSDestructibleObjectForm::UpdateCurrentDamageStage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1382943, 2192683) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1382943, 2192683) };  // VR: tested
 			return func(this, a_ref, a_always);
 		}
 
@@ -2988,7 +2988,7 @@ namespace RE
 		[[nodiscard]] TESGlobal* GetSpecialGlobal()
 		{
 			using func_t = decltype(&TESLeveledList::GetSpecialGlobal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1550105, 2193254) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1550105, 2193254) };  // VR: tested
 			return func(this);
 		}
 
@@ -3129,7 +3129,7 @@ namespace RE
 		void SetFightReaction(TESForm* a_form, FIGHT_REACTION a_reaction)
 		{
 			using func_t = decltype(&TESReactionForm::SetFightReaction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(339716, 2193378) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(339716, 2193378) };  // VR: tested
 			return func(this, a_form, a_reaction);
 		}
 

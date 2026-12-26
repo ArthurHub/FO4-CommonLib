@@ -104,7 +104,7 @@ namespace RE
 		[[nodiscard]] inline float CalculateMeleeDistanceSquared(Actor* a_attacker, const NiPoint3& a_attackerPos, Actor* a_target, const NiPoint3& a_targetPos)
 		{
 			using func_t = decltype(&CalculateMeleeDistanceSquared);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1145669, 2240663) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1145669, 2240663) };  // VR: tested
 			return func(a_attacker, a_attackerPos, a_target, a_targetPos);
 		}
 
@@ -115,7 +115,7 @@ namespace RE
 		[[nodiscard]] inline bool CalculateMovementLOS(Actor& a_actor, TESObjectREFR& a_target, const NiPoint3& a_from, const NiPoint3& a_to, NiPoint3* a_hitPos, TESObjectREFR** a_collidee, float* a_fraction)
 		{
 			using func_t = decltype(&CalculateMovementLOS);
-			static REL::Relocation<func_t> func{ REL::RelocationID(422232, 2240620) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(422232, 2240620) };  // VR: tested
 			return func(a_actor, a_target, a_from, a_to, a_hitPos, a_collidee, a_fraction);
 		}
 
@@ -126,7 +126,7 @@ namespace RE
 		[[nodiscard]] inline float FindAngleOfProjectile(NiPoint3 a_toTarget, float a_speed, float a_gravity, bool a_high)
 		{
 			using func_t = decltype(&FindAngleOfProjectile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(938925, 2240603) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(938925, 2240603) };  // VR: tested
 			return func(a_toTarget, a_speed, a_gravity, a_high);
 		}
 	};
@@ -163,7 +163,7 @@ namespace RE
 		[[nodiscard]] inline float GetAnimationMaxDuration(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&GetAnimationMaxDuration);
-			static REL::Relocation<func_t> func{ REL::RelocationID(177755, 2214279) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(177755, 2214279) };  // VR: tested
 			return func(a_ref);
 		}
 	}
@@ -241,7 +241,7 @@ namespace RE
 		[[nodiscard]] inline const char* GetProjectForActor(Actor& a_actor)
 		{
 			using func_t = decltype(&GetProjectForActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(804224, 2236395) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(804224, 2236395) };  // VR: tested
 			return func(a_actor);
 		}
 
@@ -251,7 +251,7 @@ namespace RE
 		[[nodiscard]] inline bool IsAnimationSubGraphLoaded(Actor& a_actor, BSTSmallArray<SubgraphHandle, 2>& a_handles, IO_TASK_PRIORITY& a_priority)
 		{
 			using func_t = decltype(&IsAnimationSubGraphLoaded);
-			static REL::Relocation<func_t> func{ REL::RelocationID(941561, 2236385) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(941561, 2236385) };  // VR: tested
 			return func(a_actor, a_handles, a_priority);
 		}
 
@@ -261,7 +261,7 @@ namespace RE
 		[[nodiscard]] inline bool IsIdleLoading(TESObjectREFR& a_ref, const BSFixedString& a_file)
 		{
 			using func_t = decltype(&IsIdleLoading);
-			static REL::Relocation<func_t> func{ REL::RelocationID(686648, 2236391) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(686648, 2236391) };  // VR: tested
 			return func(a_ref, a_file);
 		}
 
@@ -271,7 +271,7 @@ namespace RE
 		inline bool RunActionOnActor(Actor& a_actor, TESActionData& a_action, bool a_unk3)
 		{
 			using func_t = bool (*)(Actor&, TESActionData&, bool);
-			static REL::Relocation<func_t> func{ REL::RelocationID(22408, 2236388) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(22408, 2236388) };  // VR: tested
 			return func(a_actor, a_action, a_unk3);
 		}
 
@@ -281,7 +281,7 @@ namespace RE
 		inline bool RunActionOnActor(Actor& a_actor, TESActionData& a_action, const BSFixedString& a_file)
 		{
 			using func_t = bool (*)(Actor&, TESActionData&, const BSFixedString&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(340765, 2236390) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(340765, 2236390) };  // VR: tested
 			return func(a_actor, a_action, a_file);
 		}
 	};

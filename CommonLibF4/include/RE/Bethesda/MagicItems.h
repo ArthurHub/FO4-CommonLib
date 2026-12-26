@@ -328,7 +328,7 @@ namespace RE
 		void SetIngredientEffectLearned(std::uint32_t a_index)
 		{
 			using func_t = decltype(&IngredientItem::SetIngredientEffectLearned);
-			static REL::Relocation<func_t> func{ REL::RelocationID(273133, 2189765) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(273133, 2189765) };  // VR: tested
 			return func(this, a_index);
 		}
 

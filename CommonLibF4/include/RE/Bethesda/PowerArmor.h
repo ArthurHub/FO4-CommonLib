@@ -349,7 +349,7 @@ namespace RE
 		inline void AddRemoveBatteryMod(Actor& a_actor, bool a_add)
 		{
 			using func_t = decltype(&AddRemoveBatteryMod);
-			static REL::Relocation<func_t> func{ REL::RelocationID(314618, 2219447) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(314618, 2219447) };  // VR: tested
 			return func(a_actor, a_add);
 		}
 
@@ -359,7 +359,7 @@ namespace RE
 		inline void ReEquipArmor(Actor& a_actor)
 		{
 			using func_t = decltype(&ReEquipArmor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(239561, 2219428) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(239561, 2219428) };  // VR: tested
 			return func(a_actor);
 		}
 	}

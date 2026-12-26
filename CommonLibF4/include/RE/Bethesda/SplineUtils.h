@@ -28,7 +28,7 @@ namespace RE
 		inline void GetSplineSnapPointLocation(TESObjectREFR& a_ref, std::uint32_t a_point, NiPoint3& a_location)
 		{
 			using func_t = decltype(&GetSplineSnapPointLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1195302, 2195066) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1195302, 2195066) };  // VR: tested
 			return func(a_ref, a_point, a_location);
 		}
 	}

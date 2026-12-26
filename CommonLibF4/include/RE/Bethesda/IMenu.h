@@ -1811,7 +1811,7 @@ namespace RE
 		static void CalcWorldBound(NiAVObject* a_object, NiBound& a_bound)
 		{
 			using func_t = decltype(&Inventory3DManager::CalcWorldBound);
-			static REL::Relocation<func_t> func{ REL::RelocationID(780608, 2249129) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(780608, 2249129) };  // VR: tested
 			return func(a_object, a_bound);
 		}
 
@@ -3635,7 +3635,7 @@ namespace RE
 		bool CheckForLockpickingCrime()
 		{
 			using func_t = decltype(&LockpickingMenu::CheckForLockpickingCrime);
-			static REL::Relocation<func_t> func{ REL::RelocationID(967686, 2249281) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(967686, 2249281) };  // VR: tested
 			return func(this);
 		}
 
@@ -3646,7 +3646,7 @@ namespace RE
 		void CreateSweetSpot()
 		{
 			using func_t = decltype(&LockpickingMenu::CreateSweetSpot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(99345, 2249268) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(99345, 2249268) };  // VR: tested
 			return func(this);
 		}
 

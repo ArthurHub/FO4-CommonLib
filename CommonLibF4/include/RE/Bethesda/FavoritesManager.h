@@ -132,7 +132,7 @@ namespace RE
 		void QueueBufferedGeometry(std::int32_t a_slot)
 		{
 			using func_t = decltype(&FavoritesManager::QueueBufferedGeometry);
-			static REL::Relocation<func_t> func{ REL::RelocationID(687288, 2248748) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(687288, 2248748) };  // VR: tested
 			return func(this, a_slot);
 		}
 

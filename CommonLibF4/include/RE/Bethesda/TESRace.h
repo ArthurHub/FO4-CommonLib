@@ -155,7 +155,7 @@ namespace RE
 		[[nodiscard]] bool GetHasDefaultHeadPart(SEX a_sex, BGSHeadPart* a_headPart)
 		{
 			using func_t = decltype(&TESRace::GetHasDefaultHeadPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(439744, 2208131) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(439744, 2208131) };  // VR: tested
 			return func(this, a_sex, a_headPart);
 		}
 

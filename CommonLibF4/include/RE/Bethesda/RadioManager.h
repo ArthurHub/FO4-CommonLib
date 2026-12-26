@@ -73,7 +73,7 @@ namespace RE::RadioManager
 	inline void RegisterRadioTransmitterImpl(TESObjectREFR& a_transmitter, std::uint32_t a_unk2, TESObjectREFR* a_from, bool a_unk4)
 	{
 		using func_t = decltype(&RegisterRadioTransmitterImpl);
-		static REL::Relocation<func_t> func{ REL::RelocationID(498557, 2227696) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(498557, 2227696) };  // VR: tested
 		return func(a_transmitter, a_unk2, a_from, a_unk4);
 	}
 
@@ -84,7 +84,7 @@ namespace RE::RadioManager
 	inline std::uint32_t RadioSound(std::uint32_t a_scene, TESObjectREFR& a_transmitter, BGSSoundDescriptorForm& a_sound, float a_unk4)
 	{
 		using func_t = decltype(&RadioSound);
-		static REL::Relocation<func_t> func{ REL::RelocationID(359086, 2227676) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(359086, 2227676) };  // VR: tested
 		return func(a_scene, a_transmitter, a_sound, a_unk4);
 	}
 
@@ -94,7 +94,7 @@ namespace RE::RadioManager
 	inline void StopSceneSounds(std::uint32_t a_scene)
 	{
 		using func_t = decltype(&StopSceneSounds);
-		static REL::Relocation<func_t> func{ REL::RelocationID(674538, 2227678) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(674538, 2227678) };  // VR: tested
 		return func(a_scene);
 	}
 }

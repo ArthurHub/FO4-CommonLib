@@ -352,7 +352,7 @@ namespace RE
 	inline void ConfigureFadeNodeRange(BSFadeNode& a_node, float a_mult, bool a_exact)
 	{
 		using func_t = decltype(&ConfigureFadeNodeRange);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1417061, 2194531) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1417061, 2194531) };  // VR: tested
 		return func(a_node, a_mult, a_exact);
 	}
 

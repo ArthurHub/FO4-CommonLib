@@ -416,7 +416,7 @@ namespace RE
 		[[nodiscard]] BGSMod::Attachment::Mod* GetDefaultMod()
 		{
 			using func_t = decltype(&TESObjectMISC::GetDefaultMod);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1297095, 2198795) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1297095, 2198795) };  // VR: tested
 			return func(this);
 		}
 
@@ -426,7 +426,7 @@ namespace RE
 		void SetDefaultMod(BGSMod::Attachment::Mod* a_mod)
 		{
 			using func_t = decltype(&TESObjectMISC::SetDefaultMod);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1376431, 2198796) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1376431, 2198796) };  // VR: tested
 			return func(this, a_mod);
 		}
 

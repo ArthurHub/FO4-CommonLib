@@ -4737,7 +4737,7 @@ namespace RE
 		[[nodiscard]] bool GetExtraFlag(std::uint32_t a_flag)
 		{
 			using func_t = decltype(&ExtraDataList::GetExtraFlag);
-			static REL::Relocation<func_t> func{ REL::RelocationID(177349, 2190561) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(177349, 2190561) };  // VR: tested
 			return func(this, a_flag);
 		}
 
@@ -4747,7 +4747,7 @@ namespace RE
 		void SetExtraFlag(std::uint32_t a_flag, bool a_set)
 		{
 			using func_t = decltype(&ExtraDataList::SetExtraFlag);
-			static REL::Relocation<func_t> func{ REL::RelocationID(723287, 2190560) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(723287, 2190560) };  // VR: tested
 			return func(this, a_flag, a_set);
 		}
 
@@ -4757,7 +4757,7 @@ namespace RE
 		[[nodiscard]] BGSMaterialSwap* GetMaterialSwap()
 		{
 			using func_t = decltype(&ExtraDataList::GetMaterialSwap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(148262, 2190626) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(148262, 2190626) };  // VR: tested
 			return func(this);
 		}
 
@@ -4767,7 +4767,7 @@ namespace RE
 		void SetModelSwap(TESModel* a_model, TESForm* a_source)
 		{
 			using func_t = decltype(&ExtraDataList::SetModelSwap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(900091, 2190483) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(900091, 2190483) };  // VR: tested
 			return func(this, a_model, a_source);
 		}
 
@@ -4777,7 +4777,7 @@ namespace RE
 		void CreatePowerArmorExtraData()
 		{
 			using func_t = decltype(&ExtraDataList::CreatePowerArmorExtraData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(181988, 2190597) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(181988, 2190597) };  // VR: tested
 			return func(this);
 		}
 
@@ -4787,7 +4787,7 @@ namespace RE
 		bool SetPowerArmorHandle(const ObjectRefHandle& a_frame)
 		{
 			using func_t = decltype(&ExtraDataList::SetPowerArmorHandle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(433771, 2190599) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(433771, 2190599) };  // VR: tested
 			return func(this, a_frame);
 		}
 
@@ -4797,7 +4797,7 @@ namespace RE
 		void SetPowerArmorRace(TESRace* a_race)
 		{
 			using func_t = decltype(&ExtraDataList::SetPowerArmorRace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(247559, 2190603) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(247559, 2190603) };  // VR: tested
 			return func(this, a_race);
 		}
 

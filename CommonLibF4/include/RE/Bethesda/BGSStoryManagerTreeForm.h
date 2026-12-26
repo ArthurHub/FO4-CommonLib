@@ -164,7 +164,7 @@ namespace RE
 		[[nodiscard]] const char* GetLogEntry(TESQuest* a_quest)
 		{
 			using func_t = decltype(&TESQuestStageItem::GetLogEntry);
-			static REL::Relocation<func_t> func{ REL::RelocationID(344567, 2208069) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(344567, 2208069) };  // VR: tested
 			return func(this, a_quest);
 		}
 

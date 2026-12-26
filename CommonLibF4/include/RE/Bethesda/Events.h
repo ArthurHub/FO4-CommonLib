@@ -1039,7 +1039,7 @@ namespace RE
 		void InitializeExplosionData(Actor* a_attacker, Actor* a_target, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, BGSExplosion& a_explosion, float a_damage, float a_mult)
 		{
 			using func_t = decltype(&HitData::InitializeExplosionData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(568163, 2236849) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(568163, 2236849) };  // VR: tested
 			return func(this, a_attacker, a_target, a_weapon, a_explosion, a_damage, a_mult);
 		}
 
@@ -1049,7 +1049,7 @@ namespace RE
 		void MultLimbDamage()
 		{
 			using func_t = decltype(&HitData::MultLimbDamage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1300407, 2236872) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1300407, 2236872) };  // VR: tested
 			return func(this);
 		}
 
@@ -4109,7 +4109,7 @@ namespace RE
 		inline void SendActivate(const NiPointer<TESObjectREFR>& a_activated, const NiPointer<TESObjectREFR>& a_actionRef)
 		{
 			using func_t = decltype(&SendActivate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(199175, 2201555) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(199175, 2201555) };  // VR: tested
 			return func(a_activated, a_actionRef);
 		}
 
@@ -4119,7 +4119,7 @@ namespace RE
 		inline void SendBookRead(const NiPointer<TESObjectREFR>& a_ref, std::uint16_t a_uniqueID, std::uint32_t a_ownerID)
 		{
 			using func_t = decltype(&SendBookRead);
-			static REL::Relocation<func_t> func{ REL::VariantID(503178, 2201567, 0x41D180) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(503178, 2201567, 0x41D180) };  // VR: tested
 			return func(a_ref, a_uniqueID, a_ownerID);
 		}
 
@@ -4129,7 +4129,7 @@ namespace RE
 		inline void SendHit(const HitData& a_hit)
 		{
 			using func_t = void (*)(const HitData&);
-			static REL::Relocation<func_t> func{ REL::VariantID(1133049, 2201638, 0x41E5E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1133049, 2201638, 0x41E5E0) };  // VR: tested
 			return func(a_hit);
 		}
 
@@ -4139,7 +4139,7 @@ namespace RE
 		inline void SendHit(const NiPointer<TESObjectREFR>& a_target, const NiPointer<TESObjectREFR>& a_cause, std::uint32_t a_source, std::uint32_t a_projectile, const BSFixedString& a_material)
 		{
 			using func_t = void (*)(const NiPointer<TESObjectREFR>&, const NiPointer<TESObjectREFR>&, std::uint32_t, std::uint32_t, const BSFixedString&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(708603, 2201637) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(708603, 2201637) };  // VR: tested
 			return func(a_target, a_cause, a_source, a_projectile, a_material);
 		}
 
@@ -4149,7 +4149,7 @@ namespace RE
 		inline void SendOpenCloseEvent(const NiPointer<TESObjectREFR>& a_ref, const NiPointer<TESObjectREFR>& a_activeRef, bool a_opened)
 		{
 			using func_t = decltype(&SendOpenCloseEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(225224, 2201671) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(225224, 2201671) };  // VR: tested
 			return func(a_ref, a_activeRef, a_opened);
 		}
 	}

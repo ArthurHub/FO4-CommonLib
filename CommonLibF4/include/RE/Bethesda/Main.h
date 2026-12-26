@@ -253,7 +253,7 @@ namespace RE
 		static void ForceUpgradeTextures(NiAVObject* a_object, bool a_unk2, bool a_wait)
 		{
 			using func_t = decltype(&Main::ForceUpgradeTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1417022, 2229490) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1417022, 2229490) };  // VR: tested
 			return func(a_object, a_unk2, a_wait);
 		}
 

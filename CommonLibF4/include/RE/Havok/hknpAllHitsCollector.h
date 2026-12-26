@@ -57,7 +57,7 @@ namespace RE
 		void sortHits()
 		{
 			using func_t = decltype(&hknpAllHitsCollector::sortHits);
-			static REL::Relocation<func_t> func{ REL::RelocationID(568999, 2256236) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(568999, 2256236) };  // VR: tested
 			return func(this);
 		}
 

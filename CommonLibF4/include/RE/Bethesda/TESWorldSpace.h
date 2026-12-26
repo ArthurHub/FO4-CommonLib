@@ -912,7 +912,7 @@ namespace RE
 		[[nodiscard]] static TESWorldSpace* DetermineMapWorld()
 		{
 			using func_t = decltype(&WorldCameraMode::DetermineMapWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(392016, 2214960) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(392016, 2214960) };  // VR: tested
 			return func();
 		}
 	};

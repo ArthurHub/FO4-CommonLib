@@ -305,7 +305,7 @@ namespace RE::BGSMod
 			[[nodiscard]] bool HasNameKeyword(BGSKeyword* a_keyword)
 			{
 				using func_t = decltype(&Item::HasNameKeyword);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1070582, 2189258) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1070582, 2189258) };  // VR: tested
 				return func(this, a_keyword);
 			}
 

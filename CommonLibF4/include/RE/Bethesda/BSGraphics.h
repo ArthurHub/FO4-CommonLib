@@ -2670,7 +2670,7 @@ namespace RE
 		inline void WaitBufferUntilReady(Buffer* a_buffer, bool a_escalate)
 		{
 			using func_t = decltype(&WaitBufferUntilReady);
-			static REL::Relocation<func_t> func{ REL::RelocationID(21070, 2276803) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(21070, 2276803) };  // VR: tested
 			return func(a_buffer, a_escalate);
 		}
 	}

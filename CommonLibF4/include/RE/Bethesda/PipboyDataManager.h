@@ -737,7 +737,7 @@ namespace RE
 		inline void GetLoadedAreaExtents(NiPoint3& a_min, NiPoint3& a_max, bool a_unk3)
 		{
 			using func_t = decltype(&GetLoadedAreaExtents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(274773, 2224091) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(274773, 2224091) };  // VR: tested
 			return func(a_min, a_max, a_unk3);
 		}
 
@@ -747,7 +747,7 @@ namespace RE
 		inline void GetLocalMapCameraExtents(NiPoint3& a_leftTop, NiPoint3& a_rightTop, NiPoint3& a_leftBottom)
 		{
 			using func_t = decltype(&GetLocalMapCameraExtents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1020638, 2224090) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1020638, 2224090) };  // VR: tested
 			return func(a_leftTop, a_rightTop, a_leftBottom);
 		}
 	}

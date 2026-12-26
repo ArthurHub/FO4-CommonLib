@@ -297,7 +297,7 @@ namespace RE
 		void SetWeight(const NiPoint3& a_weight)
 		{
 			using func_t = decltype(&BGSChargenUtils::SetWeight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(243433, 2227273) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(243433, 2227273) };  // VR: tested
 			return func(this, a_weight);
 		}
 
@@ -307,7 +307,7 @@ namespace RE
 		void SetHeadPart(BGSHeadPart::HeadPartType a_type, std::uint32_t a_index)
 		{
 			using func_t = decltype(&BGSChargenUtils::SetHeadPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(39956, 2227288) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(39956, 2227288) };  // VR: tested
 			return func(this, a_type, a_index);
 		}
 
@@ -317,7 +317,7 @@ namespace RE
 		void SetComplexion(std::uint32_t a_index)
 		{
 			using func_t = decltype(&BGSChargenUtils::SetComplexion);
-			static REL::Relocation<func_t> func{ REL::VariantID(319852, 2227285, 0xCF4B40) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(319852, 2227285, 0xCF4B40) };  // VR: tested
 			return func(this, a_index);
 		}
 
@@ -327,7 +327,7 @@ namespace RE
 		void SetFacialMorphPresetValue(std::uint32_t a_region, std::uint32_t a_preset, float a_value)
 		{
 			using func_t = decltype(&BGSChargenUtils::SetFacialMorphPresetValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(44655, 2227308) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(44655, 2227308) };  // VR: tested
 			return func(this, a_region, a_preset, a_value);
 		}
 
@@ -396,7 +396,7 @@ namespace RE
 		bool ChangeHeadPart(BGSHeadPart::HeadPartType a_type, std::uint32_t a_index)
 		{
 			using func_t = decltype(&LooksMenu::ChangeHeadPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1520095, 2223357) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520095, 2223357) };  // VR: tested
 			return func(this, a_type, a_index);
 		}
 
@@ -406,7 +406,7 @@ namespace RE
 		void ChangePresetIntensity(std::uint32_t a_region, float a_value)
 		{
 			using func_t = decltype(&LooksMenu::ChangePresetIntensity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1240279, 2223358) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1240279, 2223358) };  // VR: tested
 			return func(this, a_region, a_value);
 		}
 
@@ -416,7 +416,7 @@ namespace RE
 		void MoveAroundBody(float a_delta)
 		{
 			using func_t = decltype(&LooksMenu::MoveAroundBody);
-			static REL::Relocation<func_t> func{ REL::RelocationID(639497, 2223361) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(639497, 2223361) };  // VR: tested
 			return func(this, a_delta);
 		}
 

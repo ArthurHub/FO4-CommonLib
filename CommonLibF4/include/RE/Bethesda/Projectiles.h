@@ -249,7 +249,7 @@ namespace RE
 		[[nodiscard]] BGSMaterialType* GetMaterialAtImpact(TESObjectREFR* a_hit, const NiPoint3& a_position, CFilter a_filter, hknpBodyId a_body, std::uint32_t a_shapeKey, NiNode* a_node, BGSBodyPartDefs::LIMB_ENUM a_limb)
 		{
 			using func_t = decltype(&Projectile::GetMaterialAtImpact);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1176004, 2237041) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1176004, 2237041) };  // VR: tested
 			return func(this, a_hit, a_position, a_filter, a_body, a_shapeKey, a_node, a_limb);
 		}
 
@@ -260,7 +260,7 @@ namespace RE
 		[[nodiscard]] bool GetMineReactsToTarget(Actor* a_target, Actor* a_owner, TESFaction* a_faction)
 		{
 			using func_t = decltype(&Projectile::GetMineReactsToTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(686956, 2237019) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(686956, 2237019) };  // VR: tested
 			return func(this, a_target, a_owner, a_faction);
 		}
 
@@ -271,7 +271,7 @@ namespace RE
 		[[nodiscard]] static bool IsValidImpact(TESObjectREFR* a_hit, CFilter a_filter, Projectile* a_projectile, hknpBodyId a_body)
 		{
 			using func_t = decltype(&Projectile::IsValidImpact);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1509644, 2237061) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1509644, 2237061) };  // VR: tested
 			return func(a_hit, a_filter, a_projectile, a_body);
 		}
 

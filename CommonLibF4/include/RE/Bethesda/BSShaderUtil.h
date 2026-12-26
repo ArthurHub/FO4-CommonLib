@@ -74,7 +74,7 @@ namespace RE::BSShaderUtil
 	[[nodiscard]] inline NiNode* GenerateSphere(float a_radius, NiColorA a_color, NiColorA a_unk3, std::int32_t a_segments, std::int32_t a_rings)
 	{
 		using func_t = decltype(&GenerateSphere);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1098043, 2317589) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1098043, 2317589) };  // VR: tested
 		return func(a_radius, a_color, a_unk3, a_segments, a_rings);
 	}
 }

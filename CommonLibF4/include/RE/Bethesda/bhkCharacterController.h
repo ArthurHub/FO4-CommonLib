@@ -1247,7 +1247,7 @@ namespace RE
 		void ClearPreviousStepCachedData()
 		{
 			using func_t = decltype(&bhkCharacterController::ClearPreviousStepCachedData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(365634, 2278188) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(365634, 2278188) };  // VR: tested
 			return func(this);
 		}
 

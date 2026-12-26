@@ -1257,7 +1257,7 @@ namespace RE
 		void DisablePortal(std::uint16_t a_triangle, std::int32_t a_edge)
 		{
 			using func_t = decltype(&BSNavmesh::DisablePortal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(394201, 2301100) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(394201, 2301100) };  // VR: tested
 			return func(this, a_triangle, a_edge);
 		}
 
@@ -1267,7 +1267,7 @@ namespace RE
 		void ReenablePortal(std::uint16_t a_triangle, std::int32_t a_edge)
 		{
 			using func_t = decltype(&BSNavmesh::ReenablePortal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(128258, 2301101) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(128258, 2301101) };  // VR: tested
 			return func(this, a_triangle, a_edge);
 		}
 

@@ -161,7 +161,7 @@ namespace RE
 		void SetUpResistArrestTimeStamp()
 		{
 			using func_t = decltype(&TESFaction::SetUpResistArrestTimeStamp);
-			static REL::Relocation<func_t> func{ REL::RelocationID(182804, 2207197) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(182804, 2207197) };  // VR: tested
 			return func(this);
 		}
 
@@ -171,7 +171,7 @@ namespace RE
 		bool TryResetVendorContainer()
 		{
 			using func_t = decltype(&TESFaction::TryResetVendorContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(707394, 2207175) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(707394, 2207175) };  // VR: tested
 			return func(this);
 		}
 

@@ -44,7 +44,7 @@ namespace RE
 		void RemoveScenesContainingReference(const ObjectRefHandle& a_ref)
 		{
 			using func_t = decltype(&BGSSynchronizedAnimationManager::RemoveScenesContainingReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(435062, 2214441) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(435062, 2214441) };  // VR: tested
 			return func(this, a_ref);
 		}
 

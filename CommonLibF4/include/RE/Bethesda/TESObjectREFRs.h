@@ -790,7 +790,7 @@ namespace RE
 		void SetCachedWeightDirty()
 		{
 			using func_t = decltype(&BGSInventoryList::SetCachedWeightDirty);
-			static REL::Relocation<func_t> func{ REL::RelocationID(715607, 2194182) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(715607, 2194182) };  // VR: tested
 			return func(this);
 		}
 
@@ -3252,7 +3252,7 @@ namespace RE
 		void AddTemporaryInventoryItem(BGSInventoryItem& a_item)
 		{
 			using func_t = decltype(&TESObjectREFR::AddTemporaryInventoryItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(530779, 2200948) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(530779, 2200948) };  // VR: tested
 			return func(this, a_item);
 		}
 
@@ -3263,7 +3263,7 @@ namespace RE
 		void AddBoundObjectItem(TESBoundObject* a_object, BSTSmartPointer<ExtraDataList> a_extra, std::int32_t a_count, TESObjectREFR* a_from)
 		{
 			using func_t = decltype(&TESObjectREFR::AddBoundObjectItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1129665, 2200918) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1129665, 2200918) };  // VR: tested
 			return func(this, a_object, a_extra, a_count, a_from);
 		}
 
@@ -3274,7 +3274,7 @@ namespace RE
 		[[nodiscard]] bool CanCollectObject()
 		{
 			using func_t = decltype(&TESObjectREFR::CanCollectObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(55415, 2201025) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(55415, 2201025) };  // VR: tested
 			return func(this);
 		}
 
@@ -3284,7 +3284,7 @@ namespace RE
 		[[nodiscard]] bool GetNoCollision() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetNoCollision);
-			static REL::Relocation<func_t> func{ REL::RelocationID(393708, 2200735) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(393708, 2200735) };  // VR: tested
 			return func(this);
 		}
 
@@ -3294,7 +3294,7 @@ namespace RE
 		[[nodiscard]] bool GetQuestObject()
 		{
 			using func_t = decltype(&TESObjectREFR::GetQuestObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(608378, 2200833) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(608378, 2200833) };  // VR: tested
 			return func(this);
 		}
 
@@ -3305,7 +3305,7 @@ namespace RE
 		[[nodiscard]] bool HasUsersOtherThan(Actor* a_user, bool a_ignoreReservations)
 		{
 			using func_t = decltype(&TESObjectREFR::HasUsersOtherThan);
-			static REL::Relocation<func_t> func{ REL::RelocationID(195577, 2202574) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(195577, 2202574) };  // VR: tested
 			return func(this, a_user, a_ignoreReservations);
 		}
 
@@ -3315,7 +3315,7 @@ namespace RE
 		void SetPackageStartLocation(TESWorldSpace* a_world, TESObjectCELL* a_cell, const NiPoint3& a_position, float a_angle)
 		{
 			using func_t = decltype(&TESObjectREFR::SetPackageStartLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1137261, 2202707) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1137261, 2202707) };  // VR: tested
 			return func(this, a_world, a_cell, a_position, a_angle);
 		}
 
@@ -3326,7 +3326,7 @@ namespace RE
 		void InitAnimation()
 		{
 			using func_t = decltype(&TESObjectREFR::InitAnimation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1314665, 2201485) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1314665, 2201485) };  // VR: tested
 			return func(this);
 		}
 
@@ -3336,7 +3336,7 @@ namespace RE
 		[[nodiscard]] BIPED_OBJECT GetPipboyObject()
 		{
 			using func_t = decltype(&TESObjectREFR::GetPipboyObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1112767, 2200838) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112767, 2200838) };  // VR: tested
 			return func(this);
 		}
 
@@ -3346,7 +3346,7 @@ namespace RE
 		bool SetReceiverFrequency(float a_frequency)
 		{
 			using func_t = decltype(&TESObjectREFR::SetReceiverFrequency);
-			static REL::Relocation<func_t> func{ REL::VariantID(1118615, 2202593, 0x466B10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1118615, 2202593, 0x466B10) };  // VR: tested
 			return func(this, a_frequency);
 		}
 
@@ -3540,7 +3540,7 @@ namespace RE
 		void ApplyImpactDecals()
 		{
 			using func_t = decltype(&Explosion::ApplyImpactDecals);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1540997, 2236666) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1540997, 2236666) };  // VR: tested
 			return func(this);
 		}
 

@@ -59,7 +59,7 @@ namespace RE
 		inline void IncreaseCriticalCharge(float a_amount, bool a_showMessage)
 		{
 			using func_t = decltype(&IncreaseCriticalCharge);
-			static REL::Relocation<func_t> func{ REL::VariantID(211103, 2237283, 0x106AFB0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(211103, 2237283, 0x106AFB0) };  // VR: tested
 			return func(a_amount, a_showMessage);
 		}
 
@@ -69,7 +69,7 @@ namespace RE
 		inline void SpendCriticalCharge()
 		{
 			using func_t = decltype(&SpendCriticalCharge);
-			static REL::Relocation<func_t> func{ REL::VariantID(702171, 2237304, 0x106B2E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(702171, 2237304, 0x106B2E0) };  // VR: tested
 			return func();
 		}
 	}

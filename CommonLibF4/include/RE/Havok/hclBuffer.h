@@ -94,7 +94,7 @@ namespace RE
 		inline void CacheCurrentAVObjectName(NiAVObject& a_object)
 		{
 			using func_t = decltype(&CacheCurrentAVObjectName);
-			static REL::Relocation<func_t> func{ REL::RelocationID(697394, 2278339) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(697394, 2278339) };  // VR: tested
 			return func(a_object);
 		}
 	}

@@ -136,7 +136,7 @@ namespace RE
 		[[nodiscard]] inline bool HasHealObject(Actor& a_actor)
 		{
 			using func_t = decltype(&HasHealObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(1342013, 2227177, 0xCECC70) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1342013, 2227177, 0xCECC70) };  // VR: tested
 			return func(a_actor);
 		}
 
@@ -147,7 +147,7 @@ namespace RE
 		[[nodiscard]] inline TESBoundObject* GetHealObjectForTarget(Actor& a_target, bool a_ownItem)
 		{
 			using func_t = decltype(&GetHealObjectForTarget);
-			static REL::Relocation<func_t> func{ REL::VariantID(185201, 2227178, 0xCECDA0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(185201, 2227178, 0xCECDA0) };  // VR: tested
 			return func(a_target, a_ownItem);
 		}
 
@@ -157,7 +157,7 @@ namespace RE
 		[[nodiscard]] inline bool PlayerCanCommandHealTarget(Actor& a_target)
 		{
 			using func_t = decltype(&PlayerCanCommandHealTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(398855, 2227172) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(398855, 2227172) };  // VR: tested
 			return func(a_target);
 		}
 
@@ -167,7 +167,7 @@ namespace RE
 		[[nodiscard]] inline bool InCanUseForCombatFurniture(Actor& a_actor)
 		{
 			using func_t = decltype(&InCanUseForCombatFurniture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(908161, 2227200) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(908161, 2227200) };  // VR: tested
 			return func(a_actor);
 		}
 
@@ -177,7 +177,7 @@ namespace RE
 		[[nodiscard]] inline bool ShouldRedressForObject(Actor& a_actor, TESBoundObject& a_object)
 		{
 			using func_t = decltype(&ShouldRedressForObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(987365, 2227201) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(987365, 2227201) };  // VR: tested
 			return func(a_actor, a_object);
 		}
 
@@ -187,7 +187,7 @@ namespace RE
 		inline bool SnapIntoInteraction(Actor& a_actor, TESObjectREFR& a_target)
 		{
 			using func_t = decltype(&SnapIntoInteraction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1332891, 2227202) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1332891, 2227202) };  // VR: tested
 			return func(a_actor, a_target);
 		}
 	}

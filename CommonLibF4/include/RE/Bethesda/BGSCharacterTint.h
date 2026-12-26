@@ -119,7 +119,7 @@ namespace RE
 				[[nodiscard]] std::uint32_t GetDefaultColor() const
 				{
 					using func_t = decltype(&Palette::GetDefaultColor);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1121706, 2196548) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1121706, 2196548) };  // VR: tested
 					return func(this);
 				}
 			};

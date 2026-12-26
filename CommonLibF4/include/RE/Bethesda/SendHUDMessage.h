@@ -85,7 +85,7 @@ namespace RE
 		inline void DisplayQuestComplete(TESQuest& a_quest, XPChangeData& a_xpChange)
 		{
 			using func_t = decltype(&DisplayQuestComplete);
-			static REL::Relocation<func_t> func{ REL::RelocationID(230534, 2222452) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(230534, 2222452) };  // VR: tested
 			return func(a_quest, a_xpChange);
 		}
 	}
