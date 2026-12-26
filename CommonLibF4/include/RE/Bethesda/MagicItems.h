@@ -206,6 +206,16 @@ namespace RE
 			return func(this, a_caster);
 		}
 
+		/**
+		 * Loads the models and sounds of the item's effects ahead of its use.
+		 */
+		void Preload()
+		{
+			using func_t = decltype(&MagicItem::Preload);
+			static REL::Relocation<func_t> func{ REL::RelocationID(68426, 2189833) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<EffectItem*>                                        listOfEffects;    // 98
 		std::int32_t                                                 hostileCount;     // B0

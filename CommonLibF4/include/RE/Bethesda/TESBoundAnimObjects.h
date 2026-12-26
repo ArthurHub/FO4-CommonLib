@@ -433,6 +433,16 @@ namespace RE
 			return func(this, a_marker);
 		}
 
+		/**
+		 * GetContainer, making an empty container for a furniture that has none.
+		 */
+		[[nodiscard]] TESContainer* GetOrAddContainer()
+		{
+			using func_t = decltype(&TESFurniture::GetOrAddContainer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(42437, 2198064) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<EntryPointData>    entryPointDataArray;  // 148
 		BGSAttachParentArray        attachParents;        // 160

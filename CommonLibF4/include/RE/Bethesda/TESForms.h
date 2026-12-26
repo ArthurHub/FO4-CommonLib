@@ -1896,6 +1896,16 @@ namespace RE
 		};
 		static_assert(sizeof(SoundPair) == 0x10);
 
+		/**
+		 * Whether the hit art keeps its own size on a target of any scale.
+		 */
+		[[nodiscard]] bool IsHitEffectArtScaleOverridden()
+		{
+			using func_t = decltype(&EffectSetting::IsHitEffectArtScaleOverridden);
+			static REL::Relocation<func_t> func{ REL::RelocationID(67989, 2189654) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		FilterValidationFunction_t*        filterValidationFunction;   // 060
 		void*                              filterValidationItem;       // 068
@@ -6346,6 +6356,16 @@ namespace RE
 			using func_t = decltype(&BGSConstructibleObject::RefHasRequiredItems);
 			static REL::Relocation<func_t> func{ REL::RelocationID(107365, 2197320) };  // VR: tested
 			return func(a_required, a_ref, a_found, a_scaleCost);
+		}
+
+		/**
+		 * The art a workshop's menu shows for the recipe instead of what it makes (the record's ANAM); null for none.
+		 */
+		[[nodiscard]] BGSArtObject* GetMenuArt()
+		{
+			using func_t = decltype(&BGSConstructibleObject::GetMenuArt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1025891, 2197315) };  // VR: checked
+			return func(this);
 		}
 
 		// members

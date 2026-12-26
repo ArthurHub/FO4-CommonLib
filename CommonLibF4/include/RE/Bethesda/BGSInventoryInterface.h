@@ -159,6 +159,27 @@ namespace RE
 			return func(this, a_owner, a_removedIndex, a_lastIndex);
 		}
 
+		/**
+		 * BGSInventoryItem::GetStealValue of the item: what a_count of it are worth to who owns a_container, an actor himself. 0 for a
+		 * handle without an item.
+		 */
+		[[nodiscard]] std::int32_t GetStealValue(const InventoryInterface::Handle& a_handle, std::uint32_t a_stackID, TESObjectREFR* a_container, std::int32_t a_count, bool a_countUnowned)
+		{
+			using func_t = decltype(&BGSInventoryInterface::GetStealValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(641537, 2194019) };  // VR: checked
+			return func(this, a_handle, a_stackID, a_container, a_count, a_countUnowned);
+		}
+
+		/**
+		 * Marks the stack as one the player had in hand, which takes the mark of a new item from it.
+		 */
+		void SetPlayerHasTakenStack(const InventoryInterface::Handle& a_handle, std::uint32_t a_stackID)
+		{
+			using func_t = decltype(&BGSInventoryInterface::SetPlayerHasTakenStack);
+			static REL::Relocation<func_t> func{ REL::VariantID(95528, 2194023, 0x1ABAD0) };  // VR: checked
+			return func(this, a_handle, a_stackID);
+		}
+
 		// members
 		BSTArray<Agent> agentArray;  // B8
 	};

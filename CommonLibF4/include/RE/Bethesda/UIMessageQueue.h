@@ -2,12 +2,15 @@
 
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/UIMessage.h"
 
 namespace RE
 {
+	class TESBoundObject;
+
 	class UIMessageQueue :
 		public BSTSingletonSDM<UIMessageQueue>  // 000
 	{
@@ -52,4 +55,18 @@ namespace RE
 		BSSpinLock                                     uiMessagesLock;  // 218
 	};
 	static_assert(sizeof(UIMessageQueue) == 0x220);
+
+	namespace SendUIMessage
+	{
+		/**
+		 * Tells the open item menus that the inventory of a_ref changed, in a_object or with null in all of it. The engine's own
+		 * changes of an inventory send it; nothing while no such menu is open.
+		 */
+		inline void SendInventoryUpdateMessage(const ObjectRefHandle& a_ref, TESBoundObject* a_object)
+		{
+			using func_t = decltype(&SendInventoryUpdateMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(34903, 2249654) };  // VR: checked
+			return func(a_ref, a_object);
+		}
+	}
 }

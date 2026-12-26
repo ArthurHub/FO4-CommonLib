@@ -264,6 +264,13 @@ namespace RE::BGSMod
 				return func(this, a_form, a_extra);
 			}
 
+			[[nodiscard]] static std::uint8_t CalculateModRank(TESForm* a_object, Mod& a_mod, const INSTANCE_FILTER& a_filter, bool a_epic)
+			{
+				using func_t = decltype(&Mod::CalculateModRank);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1021923, 2197525) };  // VR: checked
+				return func(a_object, a_mod, a_filter, a_epic);
+			}
+
 			// members
 			BGSAttachParentArray                                         attachParents;            // 98
 			BGSTypedKeywordValueArray<KeywordType::kInstantiationFilter> filterKeywords;           // B0

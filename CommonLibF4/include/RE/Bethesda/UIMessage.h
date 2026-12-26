@@ -357,7 +357,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::InventoryUpdateData };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		ObjectRefHandle ref;     // 18 - whose inventory changed
+		TESBoundObject* object;  // 20 - in what: null for all of it
 	};
 	static_assert(sizeof(InventoryUpdateData) == 0x28);
 }
