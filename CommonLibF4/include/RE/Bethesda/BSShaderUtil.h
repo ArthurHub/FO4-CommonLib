@@ -7,6 +7,7 @@
 namespace RE
 {
 	class BSCullingProcess;
+	class BSShaderAccumulator;
 	class NiNode;
 	class NiAVObject;
 	class NiCamera;
@@ -14,6 +15,69 @@ namespace RE
 
 namespace RE::BSShaderUtil
 {
+	/**
+	 * What FO4VR's render functions pass along with the accumulator, made on the stack for each scene drawn. Flat has none: the
+	 * functions of the same names lack the argument. The name is ours.
+	 */
+	struct SceneRenderState
+	{
+	public:
+		/**
+		 * The game's constructor: the state a scene is drawn with, for a_camera and a_accumulator, which may be null. FO4VR only.
+		 */
+		SceneRenderState(NiCamera* a_camera, BSShaderAccumulator* a_accumulator)
+		{
+			using func_t = SceneRenderState* (*)(SceneRenderState*, NiCamera*, BSShaderAccumulator*);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2812BE0) };  // VR: checked
+			func(this, a_camera, a_accumulator);
+		}
+
+		// members
+		void*                unk000;            // 000
+		std::uint64_t        unk008[5];         // 008
+		BSShaderAccumulator* accumulator;       // 030
+		std::uint64_t        unk038;            // 038
+		std::uint32_t        unk040;            // 040
+		std::uint64_t        unk048;            // 048
+		bool                 unk050;            // 050
+		std::uint32_t        unk054;            // 054
+		std::uint32_t        unk058;            // 058
+		std::uint32_t        unk05C;            // 05C
+		NiCamera*            camera;            // 060
+		bool                 unk068;            // 068
+		float                unk06C[6];         // 06C
+		std::uint32_t        viewport[4];       // 084 - the render target manager's
+		float                unk094;            // 094
+		std::uint8_t         unk098[0x6];       // 098
+		std::uint64_t        unk0A0;            // 0A0
+		std::uint32_t        unk0A8;            // 0A8
+		float                unk0AC;            // 0AC
+		float                unk0B0;            // 0B0
+		std::uint32_t        unk0B4;            // 0B4
+		std::uint64_t        unk0B8;            // 0B8
+		std::uint32_t        unk0C0;            // 0C0
+		std::uint32_t        unk0C4[2][16][4];  // 0C4
+		std::uint16_t        unk2C4;            // 2C4
+	};
+	static_assert(sizeof(SceneRenderState) == 0x2C8);
+
+	/**
+	 * Draws what a_accumulator holds, as AccumulateScene filled it, with a_camera: into the render targets that are set. Inside the
+	 * frame's own draw only.
+	 */
+	inline void RenderScene(NiCamera* a_camera, BSShaderAccumulator* a_accumulator, bool a_useJitter)
+	{
+		if (REL::Module::IsVR()) {
+			using func_t = void (*)(NiCamera*, BSShaderAccumulator*, SceneRenderState*, bool);
+			static REL::Relocation<func_t> func{ REL::VariantID(1310228, 2317576, 0x27FF820) };  // VR: checked
+			SceneRenderState               state(a_camera, a_accumulator);
+			return func(a_camera, a_accumulator, &state, a_useJitter);
+		}
+		using func_t = decltype(&RenderScene);
+		static REL::Relocation<func_t> func{ REL::VariantID(1310228, 2317576, 0x27FF820) };  // VR: checked
+		return func(a_camera, a_accumulator, a_useJitter);
+	}
+
 	// Culls a_scene for a_camera and hands what is seen to the accumulator of a_process. For the render thread.
 	inline void AccumulateScene(NiCamera* a_camera, NiAVObject* a_scene, BSCullingProcess& a_process, bool a_unk)
 	{

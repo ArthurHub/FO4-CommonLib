@@ -91,6 +91,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(937036, 2274892) };  // VR: tested
 			return func(a_texture, a_handle);
 		}
+
+		/**
+		 * Whether the game has a texture: in its archives, its folders or the texture database. The path is from Data\Textures, with or
+		 * without "textures\" before it.
+		 */
+		[[nodiscard]] static bool TextureExists(const char* a_path)
+		{
+			using func_t = decltype(&BSTextureDB::TextureExists);
+			static REL::Relocation<func_t> func{ REL::VariantID(421736, 2274881, 0x1D17030) };  // VR: checked
+			return func(a_path);
+		}
 	};
 
 	using TextureDBHandle = BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits>>;

@@ -295,5 +295,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(412086, 2316564, 0) };  // VR: broken (VR has none)
 			return func(a_accumulator);
 		}
+
+		/**
+		 * Tells the shaders which part of the world is loaded, in game units (x1 west, y1 north, x2 east, y2 south): the distant land
+		 * isn't drawn there.
+		 */
+		static void SetLoadedRange(const REX::W32::RECT& a_range)
+		{
+			using func_t = decltype(&BSShaderManager::SetLoadedRange);
+			static REL::Relocation<func_t> func{ REL::VariantID(864616, 2316561, 0x27AE360) };  // VR: checked
+			return func(a_range);
+		}
 	};
 }

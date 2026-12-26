@@ -294,5 +294,24 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(1130087, 2318322, 0x284ED20) };  // VR: checked
 			return func();
 		}
+
+		/**
+		 * The camera RenderUI draws the menus' and the interface's 3D with.
+		 */
+		[[nodiscard]] inline NiCamera*& GetUICamera()
+		{
+			static REL::Relocation<NiCamera**> data{ REL::VariantID(300623, 2712879, 0x6885C90) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Ends the frame's draw after RenderUI: empties the accumulators and counts the frame.
+		 */
+		inline void End()
+		{
+			using func_t = decltype(&End);
+			static REL::Relocation<func_t> func{ REL::VariantID(200894, 2318320, 0x284E950) };  // VR: checked
+			return func();
+		}
 	}
 }

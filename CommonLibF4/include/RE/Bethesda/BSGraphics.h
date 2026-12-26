@@ -1443,6 +1443,16 @@ namespace RE
 				return func(this, a_vertexDataSize, a_vertices, a_vertexDesc, a_indices, a_indexCount);
 			}
 
+			/**
+			 * A new texture of 8 bit RGBA without mipmaps, all zero, with a reference count of 1.
+			 */
+			[[nodiscard]] Texture* CreateEmptyTexture(std::uint32_t a_width, std::uint32_t a_height)
+			{
+				using func_t = decltype(&Renderer::CreateEmptyTexture);
+				static REL::Relocation<func_t> func{ REL::VariantID(1024513, 2276912, 0x1D91390) };  // VR: checked
+				return func(this, a_width, a_height);
+			}
+
 			// members
 			bool skipNextPresent;  // 00
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -1868,6 +1878,16 @@ namespace RE
 			 * immediateTextureLoads, right on FO4VR too: its cameraState is larger, one ViewData per eye.
 			 */
 			[[nodiscard]] bool& GetImmediateTextureLoads() noexcept { return REL::RelocateMember<bool>(this, 0x3B1, 0x5E1); }
+
+			/**
+			 * Sets the part of the render target the next draws cover, from 0 to 1 each way as a camera's port. For the frame's draw.
+			 */
+			void SetCameraViewPort(const NiRect<float>* a_rect, float a_minDepth, float a_maxDepth)
+			{
+				using func_t = decltype(&State::SetCameraViewPort);
+				static REL::Relocation<func_t> func{ REL::VariantID(36372, 2277092, 0x1DA9200) };  // VR: checked
+				return func(this, a_rect, a_minDepth, a_maxDepth);
+			}
 
 			// members, at 1.10.163's and VR's offsets
 			std::uint32_t                                 currentFrame;                      // 000

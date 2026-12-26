@@ -418,6 +418,17 @@ namespace RE
 		 */
 		[[nodiscard]] const ImageSpaceBaseData* GetUnderwaterBaseData() const noexcept { return REL::RelocateMember<const ImageSpaceBaseData*>(this, 0x70, 0x98); }
 
+		/**
+		 * Copies the colour lookup textures the frame ends with into lutData; nothing when null. Sky::Update calls it each frame, so a
+		 * mod's own go into overrideLUTData.
+		 */
+		void SetLUTData(const ImageSpaceLUTData* a_data)
+		{
+			using func_t = decltype(&ImageSpaceManager::SetLUTData);
+			static REL::Relocation<func_t> func{ REL::VariantID(1331100, 2316617, 0x27B0E60) };  // VR: checked
+			return func(this, a_data);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		NiRect<std::int32_t>                 scissorRect;               // 00
