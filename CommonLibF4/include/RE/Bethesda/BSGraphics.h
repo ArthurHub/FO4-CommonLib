@@ -1365,13 +1365,13 @@ namespace RE
 			}
 
 			/**
-			 * The engine's GetTextureDimensions with five arguments: a texture's size, depth and mip count.
+			 * The engine's GetTextureDimensions with five arguments: a texture's size, its mip levels and its array size.
 			 */
-			void GetTextureDimensionsAndMips(Texture* a_texture, std::uint32_t& a_width, std::uint32_t& a_height, std::uint32_t& a_depth, std::uint32_t& a_mips)
+			void GetTextureDimensionsAndMips(Texture* a_texture, std::uint32_t& a_width, std::uint32_t& a_height, std::uint32_t& a_mipLevels, std::uint32_t& a_arraySize)
 			{
 				using func_t = decltype(&Renderer::GetTextureDimensionsAndMips);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1246550, 2276928) };  // VR: tested
-				return func(this, a_texture, a_width, a_height, a_depth, a_mips);
+				return func(this, a_texture, a_width, a_height, a_mipLevels, a_arraySize);
 			}
 
 			/**

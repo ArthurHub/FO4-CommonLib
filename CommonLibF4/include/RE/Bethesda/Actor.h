@@ -5017,14 +5017,14 @@ namespace RE
 		}
 
 		/**
-		 * Decides by the part's data, the weapon and chance whether a hit blows a limb off (a_explode) or cuts it off (a_dismember).
+		 * Decides by the part's data, the weapon and chance whether a hit cuts a limb off (a_dismember) or blows it up (a_explode).
 		 * Both are read too: true on entry asks for it, and either is cleared for a limb that is gone. a_unk5 picks the chances.
 		 */
-		static void CheckLimbExplodeOrDismember(Actor* a_actor, BGSBodyPart* a_part, HitData& a_hit, BGSObjectInstance& a_weapon, bool a_unk5, bool& a_explode, bool& a_dismember)
+		static void CheckLimbExplodeOrDismember(Actor* a_actor, BGSBodyPart* a_part, HitData& a_hit, BGSObjectInstance& a_weapon, bool a_unk5, bool& a_dismember, bool& a_explode)
 		{
 			using func_t = decltype(&Actor::CheckLimbExplodeOrDismember);
 			static REL::Relocation<func_t> func{ REL::RelocationID(568068, 2230574) };  // VR: tested
-			return func(a_actor, a_part, a_hit, a_weapon, a_unk5, a_explode, a_dismember);
+			return func(a_actor, a_part, a_hit, a_weapon, a_unk5, a_dismember, a_explode);
 		}
 
 		/**
