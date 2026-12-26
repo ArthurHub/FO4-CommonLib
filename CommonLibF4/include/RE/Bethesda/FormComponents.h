@@ -1138,6 +1138,37 @@ namespace RE
 			return func(a_ref);
 		}
 
+		/**
+		 * The destructible component of a base form, null for a type that has none.
+		 */
+		[[nodiscard]] static BGSDestructibleObjectForm* GetDestructionForm(TESForm* a_form)
+		{
+			using func_t = decltype(&BGSDestructibleObjectForm::GetDestructionForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(65291, 2192671, 65291, 2192671) };  // VR: checked
+			return func(a_form);
+		}
+
+		/**
+		 * Damages a_ref by a_damage less what it resists of a_damageType, and moves it on to the stage it then is in. Null for
+		 * plain damage.
+		 */
+		void DamageObject(TESObjectREFR* a_ref, ActorValueInfo* a_damageType, float a_damage, bool a_unk4)
+		{
+			using func_t = decltype(&BGSDestructibleObjectForm::DamageObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(774939, 2192676) };  // VR: checked
+			return func(this, a_ref, a_damageType, a_damage, a_unk4);
+		}
+
+		/**
+		 * Sets a_ref's 3D to the damage stage its health is in, whether it is in one; a_always sets the undamaged one too.
+		 */
+		bool UpdateCurrentDamageStage(TESObjectREFR* a_ref, bool a_always)
+		{
+			using func_t = decltype(&BGSDestructibleObjectForm::UpdateCurrentDamageStage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1382943, 2192683) };  // VR: checked
+			return func(this, a_ref, a_always);
+		}
+
 		// members
 		DestructibleObjectData* data;  // 08
 	};
@@ -2951,6 +2982,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The global a leveled list takes its rarity's chance from (the Epic Loot Chance of the editor), null for none.
+		 */
+		[[nodiscard]] TESGlobal* GetSpecialGlobal()
+		{
+			using func_t = decltype(&TESLeveledList::GetSpecialGlobal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1550105, 2193254) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		TESGlobal*                                                      chanceGlobal;      // 08
 		BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* keywordChances;    // 10
@@ -3079,6 +3120,17 @@ namespace RE
 				}
 			}
 			return FIGHT_REACTION::kNeutral;
+		}
+
+		/**
+		 * Sets the reaction toward a faction or race: in its entry, or in a new one unless it is kNeutral.
+		 * ProcessLists::ClearCachedFactionFightReactions makes the actors see it.
+		 */
+		void SetFightReaction(TESForm* a_form, FIGHT_REACTION a_reaction)
+		{
+			using func_t = decltype(&TESReactionForm::SetFightReaction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(339716, 2193378) };  // VR: checked
+			return func(this, a_form, a_reaction);
 		}
 
 		// members

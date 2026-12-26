@@ -19,6 +19,9 @@
 
 namespace RE
 {
+	class TESWorldSpace;
+	class TESObjectCELL;
+
 	enum class BIPED_OBJECT;
 	enum class IO_TASK_PRIORITY;
 
@@ -779,6 +782,16 @@ namespace RE
 			using func_t = decltype(&BGSInventoryList::RemoveStacksIf);
 			static REL::Relocation<func_t> func{ REL::VariantID(652694, 2194170, 0x1B4100) };  // VR: tested
 			return func(this, a_predicate);
+		}
+
+		/**
+		 * Has the next question for the list's weight count it again.
+		 */
+		void SetCachedWeightDirty()
+		{
+			using func_t = decltype(&BGSInventoryList::SetCachedWeightDirty);
+			static REL::Relocation<func_t> func{ REL::RelocationID(715607, 2194182) };  // VR: checked
+			return func(this);
 		}
 
 		// members
@@ -3231,6 +3244,90 @@ namespace RE
 			using func_t = decltype(&TESObjectREFR::SetLastFinishedSequence);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1032699, 2200732) };  // VR: tested
 			return func(this, a_sequence);
+		}
+
+		/**
+		 * Adds a_item and marks its stacks temporary (Stack::Flag::kTemporary).
+		 */
+		void AddTemporaryInventoryItem(BGSInventoryItem& a_item)
+		{
+			using func_t = decltype(&TESObjectREFR::AddTemporaryInventoryItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(530779, 2200948) };  // VR: checked
+			return func(this, a_item);
+		}
+
+		/**
+		 * AddInventoryItem for a reference that has an inventory (a container component); does nothing for any other. The code
+		 * reads a_from on no version.
+		 */
+		void AddBoundObjectItem(TESBoundObject* a_object, BSTSmartPointer<ExtraDataList> a_extra, std::int32_t a_count, TESObjectREFR* a_from)
+		{
+			using func_t = decltype(&TESObjectREFR::AddBoundObjectItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1129665, 2200918) };  // VR: checked
+			return func(this, a_object, a_extra, a_count, a_from);
+		}
+
+		/**
+		 * Whether the static or movable static is plain enough to be put with others of its kind in one draw: no animation, link,
+		 * enable parent or location.
+		 */
+		[[nodiscard]] bool CanCollectObject()
+		{
+			using func_t = decltype(&TESObjectREFR::CanCollectObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(55415, 2201025) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the 3D of the reference has its collision turned off.
+		 */
+		[[nodiscard]] bool GetNoCollision() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetNoCollision);
+			static REL::Relocation<func_t> func{ REL::RelocationID(393708, 2200735) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether a quest alias holds the reference as a quest object.
+		 */
+		[[nodiscard]] bool GetQuestObject()
+		{
+			using func_t = decltype(&TESObjectREFR::GetQuestObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(608378, 2200833) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether someone but a_user sits, sleeps or works at the furniture or terminal; also who only reserved a marker, without
+		 * a_ignoreReservations.
+		 */
+		[[nodiscard]] bool HasUsersOtherThan(Actor* a_user, bool a_ignoreReservations)
+		{
+			using func_t = decltype(&TESObjectREFR::HasUsersOtherThan);
+			static REL::Relocation<func_t> func{ REL::RelocationID(195577, 2202574) };  // VR: checked
+			return func(this, a_user, a_ignoreReservations);
+		}
+
+		/**
+		 * Sets where the actor's packages count from, as near editor location ones do: a mod's own spawn has none.
+		 */
+		void SetPackageStartLocation(TESWorldSpace* a_world, TESObjectCELL* a_cell, const NiPoint3& a_position, float a_angle)
+		{
+			using func_t = decltype(&TESObjectREFR::SetPackageStartLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1137261, 2202707) };  // VR: checked
+			return func(this, a_world, a_cell, a_position, a_angle);
+		}
+
+		/**
+		 * Makes the animation graph of the reference's 3D and starts it, for an object that has one. Not for a dead one or one
+		 * without 3D.
+		 */
+		void InitAnimation()
+		{
+			using func_t = decltype(&TESObjectREFR::InitAnimation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1314665, 2201485) };  // VR: checked
+			return func(this);
 		}
 
 		// members

@@ -4099,6 +4099,26 @@ namespace RE
 			return std::nullopt;
 		}
 
+		/**
+		 * The form at an index of the list the plugins made; null past its end.
+		 */
+		[[nodiscard]] TESForm* GetItemAtFormListIndex(std::uint32_t a_index) const
+		{
+			using func_t = decltype(&BGSListForm::GetItemAtFormListIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(28070, 2203258) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		 * Takes out what AddForm put in (Papyrus FormList.Revert).
+		 */
+		void RemoveAllScriptAddedForms()
+		{
+			using func_t = decltype(&BGSListForm::RemoveAllScriptAddedForms);
+			static REL::Relocation<func_t> func{ REL::RelocationID(812852, 2203261) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<TESForm*>       arrayOfForms;          // 20
 		BSTArray<std::uint32_t>* scriptAddedTempForms;  // 38
@@ -6231,6 +6251,17 @@ namespace RE
 			using func_t = decltype(&BGSConstructibleObject::PlayerPassesConditions);
 			static REL::Relocation<func_t> func{ REL::VariantID(293575, 2197318, 0x2CDE60) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * Whether a_ref's inventory has all of a_required, components counted by what holds them. a_found, null for none, gets the
+		 * items it would take; a_scaleCost scales the cost as building does.
+		 */
+		[[nodiscard]] static bool RefHasRequiredItems(BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* a_required, TESObjectREFR& a_ref, BSScrapArray<BSTTuple<TESBoundObject*, std::uint32_t>>* a_found, bool a_scaleCost)
+		{
+			using func_t = decltype(&BGSConstructibleObject::RefHasRequiredItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(107365, 2197320) };  // VR: checked
+			return func(a_required, a_ref, a_found, a_scaleCost);
 		}
 
 		// members

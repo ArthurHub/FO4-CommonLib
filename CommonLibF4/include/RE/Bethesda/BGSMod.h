@@ -299,6 +299,16 @@ namespace RE::BGSMod
 			static constexpr auto RTTI{ RTTI::BGSMod__Template__Item };
 			static constexpr auto VTABLE{ VTABLE::BGSMod__Template__Item };
 
+			/**
+			 * Whether the template or one it stands on names a_keyword.
+			 */
+			[[nodiscard]] bool HasNameKeyword(BGSKeyword* a_keyword)
+			{
+				using func_t = decltype(&Item::HasNameKeyword);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1070582, 2189258) };  // VR: checked
+				return func(this, a_keyword);
+			}
+
 			// members
 			BGSMod::Template::Items* parentTemplate;         // 20
 			BGSKeyword**             nameKeywordA;           // 28

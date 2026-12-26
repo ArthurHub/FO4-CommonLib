@@ -827,6 +827,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether the player may take the item: a playable object, by its first stack, that no quest alias holds.
+		 */
+		[[nodiscard]] bool CanBePickedUp() const
+		{
+			using func_t = decltype(&BGSInventoryItem::CanBePickedUp);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1434670, 2194077) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		TESBoundObject*        object;     // 00
 		BSTSmartPointer<Stack> stackData;  // 08

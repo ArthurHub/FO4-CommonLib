@@ -17,6 +17,9 @@
 
 namespace RE
 {
+	class TESModel;
+	class TESRace;
+
 	class AlchemyItem;
 	class BGSObjectInstanceExtra;
 	class BGSSoundOutput;
@@ -4721,6 +4724,76 @@ namespace RE
 			using func_t = decltype(&ExtraDataList::CompareListForUI);
 			static REL::Relocation<func_t> func{ REL::RelocationID(744864, 2190100) };  // VR: tested
 			return func(this, a_other);
+		}
+
+		/**
+		 * Whether a bit of ExtraFlags is set.
+		 */
+		[[nodiscard]] bool GetExtraFlag(std::uint32_t a_flag)
+		{
+			using func_t = decltype(&ExtraDataList::GetExtraFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(177349, 2190561) };  // VR: checked
+			return func(this, a_flag);
+		}
+
+		/**
+		 * Sets or clears bits of ExtraFlags; makes the extra data for the first and drops it with the last.
+		 */
+		void SetExtraFlag(std::uint32_t a_flag, bool a_set)
+		{
+			using func_t = decltype(&ExtraDataList::SetExtraFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(723287, 2190560) };  // VR: checked
+			return func(this, a_flag, a_set);
+		}
+
+		/**
+		 * The material swap of ExtraMaterialSwap, null without one.
+		 */
+		[[nodiscard]] BGSMaterialSwap* GetMaterialSwap()
+		{
+			using func_t = decltype(&ExtraDataList::GetMaterialSwap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(148262, 2190626) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Has the reference show a_model instead of its base's: ExtraModelSwap, with the form the model is a part of.
+		 */
+		void SetModelSwap(TESModel* a_model, TESForm* a_source)
+		{
+			using func_t = decltype(&ExtraDataList::SetModelSwap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(900091, 2190483) };  // VR: checked
+			return func(this, a_model, a_source);
+		}
+
+		/**
+		 * Makes ExtraPowerArmor, or empties the one there is: no frame, no race.
+		 */
+		void CreatePowerArmorExtraData()
+		{
+			using func_t = decltype(&ExtraDataList::CreatePowerArmorExtraData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(181988, 2190597) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets the frame of ExtraPowerArmor; false without one.
+		 */
+		bool SetPowerArmorHandle(const ObjectRefHandle& a_frame)
+		{
+			using func_t = decltype(&ExtraDataList::SetPowerArmorHandle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(433771, 2190599) };  // VR: checked
+			return func(this, a_frame);
+		}
+
+		/**
+		 * Sets the race of ExtraPowerArmor, which GetPowerArmorRace gives; nothing without one.
+		 */
+		void SetPowerArmorRace(TESRace* a_race)
+		{
+			using func_t = decltype(&ExtraDataList::SetPowerArmorRace);
+			static REL::Relocation<func_t> func{ REL::RelocationID(247559, 2190603) };  // VR: checked
+			return func(this, a_race);
 		}
 
 		// members

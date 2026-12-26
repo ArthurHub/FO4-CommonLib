@@ -410,6 +410,26 @@ namespace RE
 			return ((formFlags & 0x80) != 0);
 		}
 
+		/**
+		 * The mod the loose mod item stands for, null for any other item.
+		 */
+		[[nodiscard]] BGSMod::Attachment::Mod* GetDefaultMod()
+		{
+			using func_t = decltype(&TESObjectMISC::GetDefaultMod);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1297095, 2198795) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes the item the loose mod of a_mod. Nothing for an item without the loose mod flag.
+		 */
+		void SetDefaultMod(BGSMod::Attachment::Mod* a_mod)
+		{
+			using func_t = decltype(&TESObjectMISC::SetDefaultMod);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1376431, 2198796) };  // VR: checked
+			return func(this, a_mod);
+		}
+
 		// members
 		BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* componentData;   // 158
 		std::int8_t*                                                    displayIndices;  // 160
