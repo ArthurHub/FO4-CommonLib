@@ -42,8 +42,8 @@ namespace RE
 		virtual void Unk_0E();  // 0E
 		virtual void Unk_0F();  // 0F
 		virtual void Unk_10();  // 10
-		virtual void Unk_11();  // 11
 		virtual void Unk_12();  // 12
+		virtual void Unk_11();  // 11
 		virtual void Unk_13();  // 13
 		virtual void Unk_14();  // 14
 	};

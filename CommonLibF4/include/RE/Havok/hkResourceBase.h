@@ -10,6 +10,8 @@ namespace RE
 	class hkMemoryResourceContainer;
 	class hkMemoryResourceHandle;
 	class hkReferencedObject;
+	class hkResourceMap;
+	class hkStringBuf;
 
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
@@ -42,6 +44,20 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkResourceHandle };
 		static constexpr auto VTABLE{ VTABLE::hkResourceHandle };
+
+		/**
+		 * A member of the resource's object that names another resource.
+		 */
+		struct Link
+		{
+		public:
+			// members
+			const char* memberName;   // 00
+			const char* externalId;   // 08
+			void*       object;       // 10 - the member's owner
+			const void* classMember;  // 18 - the member's hkClassMember
+		};
+		static_assert(sizeof(Link) == 0x20);
 
 		// add
 		virtual void Unk_06();                                // 06

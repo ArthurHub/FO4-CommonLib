@@ -8,6 +8,7 @@
 namespace RE
 {
 	class hkMeshTexture;
+	struct hkVertexFormat;
 
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.

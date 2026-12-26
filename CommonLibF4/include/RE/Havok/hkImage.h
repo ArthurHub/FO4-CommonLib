@@ -14,6 +14,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkImage };
 		static constexpr auto VTABLE{ VTABLE::hkImage };
 
+		struct Descriptor;
+
 		// add
 		virtual void Unk_04();  // 04
 		virtual void Unk_05();  // 05

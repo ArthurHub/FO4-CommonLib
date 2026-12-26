@@ -5,6 +5,12 @@
 
 namespace RE
 {
+	class hkClass;
+	class hkClassNameRegistry;
+	class hkTypeInfo;
+	class hkTypeInfoRegistry;
+	class hkVtableClassRegistry;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -21,7 +27,7 @@ namespace RE
 		virtual void Unk_05();        // 05
 		virtual void Unk_06();        // 06
 		virtual void AddType();       // 07 - PDB: hkBuiltinTypeRegistry::addType(hkTypeInfo*,hkClass*)
-		virtual void Reinitialize();  // 08 - PDB: hkDefaultBuiltinTypeRegistry::reinitialize(void)
+		virtual void Reinitialize();  // 08
 	};
 	static_assert(sizeof(hkBuiltinTypeRegistry) == 0x10);
 

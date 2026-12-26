@@ -48,7 +48,7 @@ namespace RE
 
 		// add
 		virtual void Unk_04();              // 04
-		virtual void CallDestructors();     // 05 - PDB: LOCALNAMESPACE::hkNativeResource::callDestructors(void)
+		virtual void CallDestructors();     // 05
 		virtual void GetImportsExports();   // 06 - PDB: hkPackfileData::getImportsExports(hkArray<hkResource::Import,hkContainerHeapAllocator>&,hkArray<hkResource::Export,hkContainerHeapAllocator>&)
 		virtual void GetContentsPointer();  // 07 - PDB: LOCALNAMESPACE::hkNativeResource::getContentsPointer(char*,hkTypeInfoRegistry*)
 		virtual void Unk_08();              // 08

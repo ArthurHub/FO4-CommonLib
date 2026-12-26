@@ -154,7 +154,7 @@ namespace RE
 		};
 
 		// add
-		virtual void Clear();  // 0B - PDB: hkArrayStreamWriter::clear(void)
+		virtual void Clear();  // 0B
 
 		// members
 		hkArrayBase<char>* array;      // 10

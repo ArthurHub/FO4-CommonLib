@@ -21,6 +21,36 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkMeshVertexBuffer };
 		static constexpr auto VTABLE{ VTABLE::hkMeshVertexBuffer };
 
+		struct LockedVertices;
+
+		/**
+		 * Which vertices Lock is asked for, and what for.
+		 */
+		struct LockInput
+		{
+		public:
+			// members
+			std::int32_t  startVertex{ 0 };           // 00
+			std::int32_t  numVertices{ -1 };          // 04 - -1: all from the start on
+			hkBool        noWait{ false };            // 08 - fail instead of waiting for the one who has the lock
+			hkBool        contiguousAccess{ false };  // 09
+			std::uint32_t lockFlags{ 0 };             // 0C - of Flags
+		};
+		static_assert(sizeof(LockInput) == 0x10);
+
+		/**
+		 * The elements PartialLock is asked for.
+		 */
+		struct PartialLockInput
+		{
+		public:
+			// members
+			std::int32_t numLockFlags;        // 00
+			std::int32_t elementIndices[32];  // 04
+			std::uint8_t lockFlags[32];       // 84
+		};
+		static_assert(sizeof(PartialLockInput) == 0xA4);
+
 		enum class Flags : std::uint32_t
 		{
 			kRead = 1u << 0,

@@ -19,6 +19,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkXmlParser };
 		static constexpr auto VTABLE{ VTABLE::hkXmlParser };
 
+		struct Tree;
+
 		struct Characters;
 		struct EndElement;
 		struct Node;

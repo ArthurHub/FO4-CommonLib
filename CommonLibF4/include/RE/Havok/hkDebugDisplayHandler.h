@@ -3,6 +3,8 @@
 namespace RE
 {
 	class hkDisplayGeometry;
+	class hkDisplayGeometryBuilder;
+
 	/**
 	 * A class of the engine's.
 	 */
@@ -12,17 +14,19 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkDebugDisplayHandler };
 		static constexpr auto VTABLE{ VTABLE::hkDebugDisplayHandler };
 
+		using Hash = std::uint64_t;
+
 		// add
 		virtual ~hkDebugDisplayHandler();                                                                                                              // 00
-		virtual void     Unk_01();                                                                                                                     // 01
 		virtual hkResult AddGeometry(hkDisplayGeometry* a_displayGeometry, std::uint64_t a_number1, std::int32_t a_number2, std::uint64_t a_number3);  // 02
+		virtual void     Unk_01();                                                                                                                     // 01
 		virtual void     Unk_03();                                                                                                                     // 03
 		virtual void     Unk_04();                                                                                                                     // 04
 		virtual void     Unk_05();                                                                                                                     // 05
 		virtual void     Unk_06();                                                                                                                     // 06
 		virtual void     Unk_07();                                                                                                                     // 07
-		virtual void     Unk_08();                                                                                                                     // 08
 		virtual void     Unk_09();                                                                                                                     // 09
+		virtual void     Unk_08();                                                                                                                     // 08
 		virtual hkResult UpdateGeometries(hkTransformf* a_transform, std::uint64_t* a_number1, std::int32_t a_number2, std::int32_t a_number3);        // 0A
 		virtual void     Unk_0B();                                                                                                                     // 0B
 		virtual void     Unk_0C();                                                                                                                     // 0C
@@ -40,8 +44,8 @@ namespace RE
 		virtual void     Unk_18();                                                                                                                     // 18
 		virtual void     Unk_19();                                                                                                                     // 19
 		virtual void     Unk_1A();                                                                                                                     // 1A
-		virtual void     Unk_1B();                                                                                                                     // 1B
 		virtual void     Unk_1C();                                                                                                                     // 1C
+		virtual void     Unk_1B();                                                                                                                     // 1B
 		virtual void     Unk_1D();                                                                                                                     // 1D
 		virtual void     Unk_1E();                                                                                                                     // 1E
 		virtual void     Unk_1F();                                                                                                                     // 1F

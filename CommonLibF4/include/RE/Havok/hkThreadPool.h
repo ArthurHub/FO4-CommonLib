@@ -4,6 +4,10 @@
 
 namespace RE
 {
+	class hkJobQueue;
+	class hkTaskQueue;
+	class hkTimerData;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */

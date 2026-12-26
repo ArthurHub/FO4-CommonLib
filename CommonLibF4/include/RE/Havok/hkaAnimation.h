@@ -23,6 +23,20 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkaAnimation };
 		static constexpr auto VTABLE{ VTABLE::hkaAnimation };
 
+		struct TrackAnnotation;
+
+		/**
+		 * A piece of an animation's data, for a reader that loads it by parts.
+		 */
+		struct DataChunk
+		{
+		public:
+			// members
+			const std::uint8_t* data;  // 00
+			std::uint32_t       size;  // 08
+		};
+		static_assert(sizeof(DataChunk) == 0x10);
+
 		enum class AnimationType : std::int32_t
 		{
 			kUnknown = 0,

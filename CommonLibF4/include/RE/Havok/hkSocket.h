@@ -6,6 +6,8 @@
 
 namespace RE
 {
+	class hkStringBuf;
+
 	/**
 	 * A hkReferencedObject of the engine's.
 	 */
@@ -20,7 +22,7 @@ namespace RE
 
 		// add
 		virtual void Unk_04();            // 04
-		virtual void Close();             // 05 - PDB: hkBsdSocket::close(void)
+		virtual void Close();             // 05
 		virtual void Read();              // 06 - PDB: hkBsdSocket::read(void*,int)
 		virtual void Write();             // 07 - PDB: hkBsdSocket::write(void*,int)
 		virtual void Connect();           // 08 - PDB: hkBsdSocket::connect(char*,int)

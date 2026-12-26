@@ -1,11 +1,17 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkSingleton.h"
+#include "RE/Havok/hkStringPtr.h"
 
 namespace RE
 {
+	class hkStreamReader;
 	class hkStreamWriter;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -16,6 +22,59 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkFileSystem };
 		static constexpr auto VTABLE{ VTABLE::hkFileSystem };
+
+		enum class Result : std::int32_t
+		{
+			kOk = 0,
+			kError = 1,
+			kNotImplemented = 2
+		};
+
+		enum class OpenFlags : std::int32_t
+		{
+			kNone = 0,
+			kBuffered = 1,
+			kTruncate = 2,  // an existing file is emptied
+
+			kDefaultRead = kBuffered,
+			kDefaultWrite = kBuffered | kTruncate
+		};
+
+		/**
+		 * A file or folder, as Stat and an Iterator give it.
+		 */
+		struct Entry
+		{
+		public:
+			enum class Flag : std::uint32_t
+			{
+				kFile = 1,
+				kFolder = 2,
+				kUnknown = 4
+			};
+
+			// members
+			hkFileSystem*                fileSystem;    // 00
+			hkStringPtr                  path;          // 08
+			std::uint64_t                modifiedTime;  // 10 - 0 when it isn't known
+			std::int64_t                 size;          // 18 - in bytes
+			hkFlags<Flag, std::uint32_t> flags;         // 20
+		};
+		static_assert(sizeof(Entry) == 0x28);
+
+		struct Iterator
+		{
+		public:
+			class Impl;
+
+			// members
+			hkRefPtr<hkFileSystem> fileSystem;  // 00
+			const char*            wildcard;    // 08
+			hkRefPtr<Impl>         impl;        // 10
+			Entry                  entry;       // 18
+			hkArray<hkStringPtr>   todo;        // 40 - folders still to visit
+		};
+		static_assert(sizeof(Iterator) == 0x50);
 
 		// add
 		virtual void OpenReader();      // 04 - PDB: hkWin32FileSystem::openReader(char*,hkFileSystem::OpenFlags)

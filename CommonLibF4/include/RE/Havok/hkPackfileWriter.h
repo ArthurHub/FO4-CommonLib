@@ -8,6 +8,8 @@
 
 namespace RE
 {
+	class hkVtableClassRegistry;
+
 	/**
 	 * A hkReferencedObject of the engine's.
 	 */
@@ -17,6 +19,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkPackfileWriter };
 		static constexpr auto VTABLE{ VTABLE::hkPackfileWriter };
+
+		using SectionTag = const char*;
 
 		class AddObjectListener;
 
@@ -93,6 +97,9 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkPackfileWriter__AddObjectListener };
 		static constexpr auto VTABLE{ VTABLE::hkPackfileWriter__AddObjectListener };
+
+		using ObjectPointer = const void*;
+		using ClassPointer = const hkClass*;
 
 		// add
 		virtual void Unk_04();  // 04

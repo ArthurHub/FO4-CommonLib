@@ -9,6 +9,7 @@ namespace RE
 {
 	class hkClass;
 	class hkObjectCopier;
+	class hkRelocationInfo;
 	class hkStreamWriter;
 
 	/**

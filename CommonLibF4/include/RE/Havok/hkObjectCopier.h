@@ -5,6 +5,8 @@
 
 namespace RE
 {
+	class hkRelocationInfo;
+
 	/**
 	 * A hkReferencedObject of the engine's.
 	 */
