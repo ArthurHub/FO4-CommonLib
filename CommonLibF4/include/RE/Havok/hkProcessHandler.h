@@ -1,7 +1,12 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
+
 namespace RE
 {
+	class hkProcess;
+
 	/**
 	 * A class of the engine's.
 	 */

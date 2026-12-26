@@ -1,12 +1,16 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkProcess.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVariant.h"
 
 namespace RE
 {
+	class hkVisualDebugger;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkInspectProcess :
 		public hkReferencedObject,  // 00
@@ -17,7 +21,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkInspectProcess };
 
 		// members
-		std::uint8_t unk40[0x20];  // 40
+		hkArray<hkVariant> autoUpdateObjects;  // 40
+		hkVisualDebugger*  visualDebugger;     // 50
+		void*              cache;              // 58 - a hkPlatformObjectWriter::Cache
 	};
 	static_assert(sizeof(hkInspectProcess) == 0x60);
 }

@@ -1,5 +1,10 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkBlockStream.h"
+#include "RE/Havok/hkCriticalSection.h"
+#include "RE/Havok/hkMemoryAllocator.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
@@ -14,6 +19,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkBlockStreamAllocator };
 		static constexpr auto VTABLE{ VTABLE::hkBlockStreamAllocator };
 
+		using Block = hkBlockStreamBase::Block;
+
 		// add
 		virtual void BlockAllocBatch();              // 04 - PDB: hkFixedBlockStreamAllocator::blockAllocBatch(hkBlockStreamBase::Block**,int)
 		virtual void Unk_05();                       // 05
@@ -26,7 +33,7 @@ namespace RE
 	static_assert(sizeof(hkBlockStreamAllocator) == 0x10);
 
 	/**
-	 * A hkBlockStreamAllocator of the engine's. Its fields are not mapped.
+	 * A hkBlockStreamAllocator of the engine's.
 	 */
 	class __declspec(novtable) hkFixedBlockStreamAllocator :
 		public hkBlockStreamAllocator  // 00
@@ -36,7 +43,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkFixedBlockStreamAllocator };
 
 		// members
-		std::uint8_t unk10[0x60];  // 10
+		hkCriticalSection section;                    // 10
+		std::uint64_t     pad38;                      // 38
+		Block*            blocks;                     // 40
+		hkArray<Block*>   freeList;                   // 48
+		std::int32_t      capacity;                   // 58 - in blocks
+		std::int32_t      minFreeListSize;            // 5C - the least that ever were free
+		hkBool            dontDeallocate;             // 60
+		hkBool            enableAllocationTimerInfo;  // 61
+		std::uint8_t      pad62[14];                  // 62
 	};
 	static_assert(sizeof(hkFixedBlockStreamAllocator) == 0x70);
 }

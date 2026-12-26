@@ -197,7 +197,8 @@ namespace RE
 	{
 	public:
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		Geometry*           cells;  // 18 - a counted reference
+		hkcdPlanarGeometry* mesh;   // 20 - a counted reference
 	};
 	static_assert(sizeof(hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon, hkHandle<std::uint32_t, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkcdPlanarGeometry>) == 0x28);
 	static_assert(sizeof(hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<std::uint32_t, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection>) == 0x28);
@@ -217,7 +218,7 @@ namespace RE
 	static_assert(sizeof(hkcdPlanarGeometry::VertexStorage) == 0x20);
 
 	/**
-	 * A hkcdConvexCellsTree of the engine's. Its fields are not mapped.
+	 * A hkcdConvexCellsTree of the engine's.
 	 */
 	class __declspec(novtable) hkcdConvexCellsTree2D :
 		public hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon, hkHandle<std::uint32_t, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkcdPlanarGeometry>  // 00
@@ -227,12 +228,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkcdConvexCellsTree2D };
 
 		// members
-		std::uint8_t unk28[0x8];  // 28
+		std::uint32_t supportPlaneId;  // 28
+		std::uint32_t pad2C;           // 2C
 	};
 	static_assert(sizeof(hkcdConvexCellsTree2D) == 0x30);
 
 	/**
-	 * A hkcdConvexCellsTree of the engine's. Its fields are not mapped.
+	 * A hkcdConvexCellsTree of the engine's.
 	 */
 	class __declspec(novtable) hkcdConvexCellsTree3D :
 		public hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<std::uint32_t, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection>  // 00
@@ -242,12 +244,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkcdConvexCellsTree3D };
 
 		// members
-		std::uint8_t unk28[0x20];  // 28
+		std::uint32_t boundingPolygonIds[6];  // 28
+		bool          buildCellConnectivity;  // 40
+		std::uint8_t  pad41[7];               // 41
 	};
 	static_assert(sizeof(hkcdConvexCellsTree3D) == 0x48);
 
 	/**
-	 * A hkcdPlanarGeometryPrimitives::Collection of the engine's. Its fields are not mapped.
+	 * A hkcdPlanarGeometryPrimitives::Collection of the engine's.
 	 */
 	struct __declspec(novtable) hkcdPlanarSolid::ArrayMgr :
 		public hkcdPlanarGeometryPrimitives::Collection<28>  // 00
@@ -257,7 +261,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkcdPlanarSolid__ArrayMgr };
 
 		// members
-		std::uint8_t unkD90[0x18];  // D90
+		hkArray<std::uint64_t> arrays;          // D90 - a hkFreeListArray of the arrays' slots
+		std::int32_t           firstFreeArray;  // DA0
+		std::uint32_t          padDA4;          // DA4
 	};
 	static_assert(sizeof(hkcdPlanarSolid::ArrayMgr) == 0xDA8);
 

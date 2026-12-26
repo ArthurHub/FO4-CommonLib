@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkCriticalSection.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkTask.h"
@@ -8,8 +9,7 @@
 namespace RE
 {
 	/**
-	 * The queue the Havok worker threads take their tasks from; bhkWorld::taskQueue points at the game's. Its members
-	 * are named only where the constructor shows what they are.
+	 * The queue the Havok worker threads take their tasks from; bhkWorld::taskQueue points at the game's.
 	 */
 	class __declspec(novtable) hkTaskQueue :
 		public hkReferencedObject  // 00
@@ -18,6 +18,45 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkTaskQueue };
 		static constexpr auto VTABLE{ VTABLE::hkTaskQueue };
 		class EmptyTask;
+
+		/**
+		 * What a thread does in ProcessTaskQueue when it finds no task.
+		 */
+		enum class WaitingMode : std::int32_t
+		{
+			kUntilAllTasksFinished = 0,
+			kUntilNoTasksRemain = 1,
+			kUntilQueueClosed = 2,
+			kDontWait = 3
+		};
+
+		/**
+		 * A graph of tasks that was given to the queue.
+		 */
+		struct GraphInfo
+		{
+		public:
+			// members
+			std::uint64_t scheduler[8];       // 00 - an inline hkTaskScheduler
+			std::int32_t  numRemainingTasks;  // 40
+			std::int32_t  priority;           // 44
+			WaitingMode   ownerWaitingMode;   // 48
+			hkBool        isEmpty;            // 4C
+			std::uint8_t  pad4D[3];           // 4D
+			std::uint64_t ownerThreadId;      // 50
+		};
+		static_assert(sizeof(GraphInfo) == 0x58);
+
+		struct PrioritizedTask
+		{
+		public:
+			// members
+			std::uint32_t priorityAndTaskId;      // 0
+			std::uint8_t  graphId;                // 4
+			std::uint8_t  remainingMultiplicity;  // 5
+			std::uint16_t pad6;                   // 6
+		};
+		static_assert(sizeof(PrioritizedTask) == 0x8);
 
 		// members
 		hkArray<std::uint32_t> unk10;     // 10 - reserved to 8 by the constructor; element type unproven

@@ -1,11 +1,12 @@
 #pragma once
 
+#include "RE/Havok/hkMap.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkCommandRouter :
 		public hkReferencedObject  // 00
@@ -15,7 +16,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkCommandRouter };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		hkMultiMap<std::uint64_t> processesByCommand;  // 10 - hkProcess*, by the command's number
+		bool                      haveClientVersion;   // 20
+		std::uint8_t              pad21[7];            // 21
 	};
 	static_assert(sizeof(hkCommandRouter) == 0x28);
 }

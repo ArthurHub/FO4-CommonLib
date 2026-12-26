@@ -42,6 +42,24 @@ namespace RE
 	struct hkSimplexSolverInput
 	{
 	public:
+		/**
+		 * A plane the character may not cross, with the speed and the friction of the surface behind it.
+		 */
+		struct Constraint
+		{
+		public:
+			// members
+			hkVector4f    plane;                    // 00 - the normal, and in w the distance to it
+			hkVector4f    velocity;                 // 10
+			float         staticFriction;           // 20
+			float         extraUpStaticFriction;    // 24 - added when the character is pushed up the slope
+			float         extraDownStaticFriction;  // 28
+			float         dynamicFriction;          // 2C - 1 for none
+			std::int32_t  priority;                 // 30 - the higher one wins between surfaces that can't both be kept
+			std::uint32_t pad34[3];                 // 34
+		};
+		static_assert(sizeof(Constraint) == 0x40);
+
 		// members
 		hkVector4f    unk00;           // 00 - the solve starts its output's +00 from it
 		hkVector4f    unk10;           // 10 - and its output's +10

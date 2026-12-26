@@ -1,9 +1,16 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkMap.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	class hkClass;
+	class hkObjectCopier;
+	class hkStreamWriter;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -21,7 +28,7 @@ namespace RE
 	static_assert(sizeof(hkObjectWriter) == 0x10);
 
 	/**
-	 * A hkObjectWriter of the engine's. Its fields are not mapped.
+	 * A hkObjectWriter of the engine's.
 	 */
 	class __declspec(novtable) hkPlatformObjectWriter :
 		public hkObjectWriter  // 00
@@ -33,12 +40,13 @@ namespace RE
 		class Cache;
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		hkObjectCopier* copier;  // 10
+		Cache*          cache;   // 18
 	};
 	static_assert(sizeof(hkPlatformObjectWriter) == 0x20);
 
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkPlatformObjectWriter::Cache :
 		public hkReferencedObject  // 00
@@ -48,7 +56,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkPlatformObjectWriter__Cache };
 
 		// members
-		std::uint8_t unk10[0x30];  // 10
+		hkPointerMap<const void*, void*>           platformClassFromHostClass;  // 10
+		hkPointerMap<const hkClass*, std::int32_t> platformClassComputed;       // 20
+		hkArray<void*>                             allocations;                 // 30
 	};
 	static_assert(sizeof(hkPlatformObjectWriter::Cache) == 0x40);
 }

@@ -1,12 +1,13 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkProcess.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkStatisticsProcess :
 		public hkReferencedObject,  // 00
@@ -17,7 +18,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkStatisticsProcess };
 
 		// members
-		std::uint8_t unk40[0x30];  // 40
+		hkArray<hkProcessContext*> contexts;      // 40
+		hkArray<char>              infoBuffer;    // 50
+		hkArray<char>              stringBuffer;  // 60
 	};
 	static_assert(sizeof(hkStatisticsProcess) == 0x70);
 }

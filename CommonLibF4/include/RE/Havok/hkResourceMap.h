@@ -1,7 +1,12 @@
 #pragma once
 
+#include "RE/Havok/hkMap.h"
+
 namespace RE
 {
+	class hkClass;
+	class hkResourceHandle;
+
 	/**
 	 * A class of the engine's.
 	 */
@@ -18,7 +23,7 @@ namespace RE
 	static_assert(sizeof(hkResourceMap) == 0x8);
 
 	/**
-	 * A hkResourceMap of the engine's. Its fields are not mapped.
+	 * A hkResourceMap of the engine's.
 	 */
 	class __declspec(novtable) hkContainerResourceMap :
 		public hkResourceMap  // 00
@@ -28,7 +33,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkContainerResourceMap };
 
 		// members
-		std::uint8_t unk08[0x18];  // 08
+		hkStringMap<hkResourceHandle*> resources;  // 08 - by name
 	};
 	static_assert(sizeof(hkContainerResourceMap) == 0x20);
 }

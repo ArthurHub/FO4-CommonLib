@@ -2,6 +2,9 @@
 
 namespace RE
 {
+	class hkClass;
+	class hkReferencedObject;
+
 	/**
 	 * A class of the engine's.
 	 */
@@ -10,6 +13,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkRemoteObjectClientSideListener };
 		static constexpr auto VTABLE{ VTABLE::hkRemoteObjectClientSideListener };
+
+		using SendFunction = void(hkReferencedObject* a_object);
 
 		// add
 		virtual ~hkRemoteObjectClientSideListener();  // 00

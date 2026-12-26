@@ -1,12 +1,16 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkSingleton.h"
 
 namespace RE
 {
+	class hkCriticalSection;
+	class hkDebugDisplayHandler;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkDebugDisplay :
 		public hkReferencedObject,          // 00
@@ -17,7 +21,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDebugDisplay };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		hkArray<hkDebugDisplayHandler*> handlers;      // 10
+		hkCriticalSection*              handlersLock;  // 20
 	};
 	static_assert(sizeof(hkDebugDisplay) == 0x28);
 }

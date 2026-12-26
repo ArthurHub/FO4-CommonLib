@@ -7,7 +7,7 @@
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkSocket :
 		public hkReferencedObject  // 00
@@ -31,12 +31,13 @@ namespace RE
 		virtual void GetAddress();        // 0D - PDB: hkSocket::getAddress(hkStringBuf&,int&)
 
 		// members
-		std::uint8_t unk10[0x30];  // 10
+		std::uint64_t reader[3];  // 10 - an inline ReaderAdapter
+		std::uint64_t writer[3];  // 28 - an inline WriterAdapter
 	};
 	static_assert(sizeof(hkSocket) == 0x40);
 
 	/**
-	 * A hkSocket of the engine's. Its fields are not mapped.
+	 * A hkSocket of the engine's.
 	 */
 	class __declspec(novtable) hkBsdSocket :
 		public hkSocket  // 00
@@ -46,12 +47,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkBsdSocket };
 
 		// members
-		std::uint8_t unk40[0x8];  // 40
+		std::uint64_t handle;  // 40 - the WinSock socket
 	};
 	static_assert(sizeof(hkBsdSocket) == 0x48);
 
 	/**
-	 * A hkStreamReader of the engine's. Its fields are not mapped.
+	 * A hkStreamReader of the engine's.
 	 */
 	class __declspec(novtable) hkSocket::ReaderAdapter :
 		public hkStreamReader  // 00
@@ -61,12 +62,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkSocket__ReaderAdapter };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkSocket* socket;  // 10
 	};
 	static_assert(sizeof(hkSocket::ReaderAdapter) == 0x18);
 
 	/**
-	 * A hkStreamWriter of the engine's. Its fields are not mapped.
+	 * A hkStreamWriter of the engine's.
 	 */
 	class __declspec(novtable) hkSocket::WriterAdapter :
 		public hkStreamWriter  // 00
@@ -76,7 +77,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkSocket__WriterAdapter };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkSocket* socket;  // 10
 	};
 	static_assert(sizeof(hkSocket::WriterAdapter) == 0x18);
 }

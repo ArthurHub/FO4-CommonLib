@@ -21,11 +21,12 @@ namespace RE
 	{
 	public:
 		// members
-		std::int32_t            threadIndex;  // 00
-		std::uint32_t           pad04;        // 04
-		hkBlockStreamAllocator* allocator;    // 08
-		std::int32_t            numCached;    // 10 - the free blocks it keeps
-		std::uint8_t            unk14[0x44];  // 14
+		std::int32_t              threadIndex;    // 00
+		std::uint32_t             pad04;          // 04
+		hkBlockStreamAllocator*   allocator;      // 08
+		std::int32_t              numCached;      // 10 - the free blocks it keeps
+		std::uint32_t             pad14;          // 14
+		hkBlockStreamBase::Block* freeBlocks[8];  // 18
 	};
 	static_assert(sizeof(hkThreadLocalBlockStreamAllocator) == 0x58);
 

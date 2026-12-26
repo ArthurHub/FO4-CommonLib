@@ -5,6 +5,7 @@
 
 namespace RE
 {
+	class hkMemoryTrack;
 	class hkSeekableStreamReader;
 
 	/**
@@ -69,7 +70,7 @@ namespace RE
 	static_assert(sizeof(hkSeekableStreamReader) == 0x10);
 
 	/**
-	 * A hkSeekableStreamReader of the engine's. Its fields are not mapped.
+	 * A hkSeekableStreamReader of the engine's.
 	 */
 	class __declspec(novtable) hkBufferedStreamReader :
 		public hkSeekableStreamReader  // 00
@@ -79,12 +80,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkBufferedStreamReader };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		hkStreamReader*         stream;          // 10
+		hkSeekableStreamReader* seekStream;      // 18 - null when the stream can't seek
+		char*                   bufferBegin;     // 20
+		std::int32_t            bufferCurrent;   // 28
+		std::int32_t            bufferSize;      // 2C
+		std::int32_t            bufferCapacity;  // 30
+		std::uint32_t           pad34;           // 34
 	};
 	static_assert(sizeof(hkBufferedStreamReader) == 0x38);
 
 	/**
-	 * A hkSeekableStreamReader of the engine's. Its fields are not mapped.
+	 * A hkSeekableStreamReader of the engine's.
 	 */
 	class __declspec(novtable) hkStdioStreamReader :
 		public hkSeekableStreamReader  // 00
@@ -94,12 +101,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkStdioStreamReader };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		void*        handle;    // 10 - a FILE*
+		hkBool       isOk;      // 18
+		std::uint8_t pad19[7];  // 19
 	};
 	static_assert(sizeof(hkStdioStreamReader) == 0x20);
 
 	/**
-	 * A hkStreamReader of the engine's. Its fields are not mapped.
+	 * A hkStreamReader of the engine's.
 	 */
 	class __declspec(novtable) hkMemoryTrackStreamReader :
 		public hkStreamReader  // 00
@@ -108,8 +117,19 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkMemoryTrackStreamReader };
 		static constexpr auto VTABLE{ VTABLE::hkMemoryTrackStreamReader };
 
+		enum class MemoryType : std::int32_t
+		{
+			kCopy = 0,    // reads a copy of its own
+			kTake = 1,    // frees the memory with itself
+			kInPlace = 2  // the memory stays the caller's, and must outlive the reader
+		};
+
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		const hkMemoryTrack* track;                   // 10
+		std::int32_t         overflowOffset;          // 18
+		MemoryType           memoryType;              // 1C
+		bool                 unloadSectorsAfterRead;  // 20
+		std::uint8_t         pad21[7];                // 21
 	};
 	static_assert(sizeof(hkMemoryTrackStreamReader) == 0x28);
 
@@ -173,7 +193,7 @@ namespace RE
 	static_assert(sizeof(HavokFileStreambufReader) == 0x20);
 
 	/**
-	 * A hkSeekableStreamReader of the engine's. Its fields are not mapped.
+	 * A hkSeekableStreamReader of the engine's.
 	 */
 	class __declspec(novtable) hkMemoryStreamReader :
 		public hkSeekableStreamReader  // 00
@@ -182,8 +202,20 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkMemoryStreamReader };
 		static constexpr auto VTABLE{ VTABLE::hkMemoryStreamReader };
 
+		enum class MemoryType : std::int32_t
+		{
+			kCopy = 0,    // reads a copy of its own
+			kTake = 1,    // frees the memory with itself
+			kInPlace = 2  // the memory stays the caller's, and must outlive the reader
+		};
+
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		char*        buffer;      // 10
+		std::int32_t current;     // 18
+		std::int32_t size;        // 1C
+		MemoryType   memoryType;  // 20
+		hkBool       hitEof;      // 24
+		std::uint8_t pad25[3];    // 25
 	};
 	static_assert(sizeof(hkMemoryStreamReader) == 0x28);
 }

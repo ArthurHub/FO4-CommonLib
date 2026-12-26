@@ -1,9 +1,13 @@
 #pragma once
 
+#include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkMap.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	class hkClass;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -22,7 +26,7 @@ namespace RE
 	static_assert(sizeof(hkClassNameRegistry) == 0x10);
 
 	/**
-	 * A hkClassNameRegistry of the engine's. Its fields are not mapped.
+	 * A hkClassNameRegistry of the engine's.
 	 */
 	class __declspec(novtable) hkDynamicClassNameRegistry :
 		public hkClassNameRegistry  // 00
@@ -39,12 +43,13 @@ namespace RE
 		virtual void Merge();          // 0B - PDB: hkDynamicClassNameRegistry::merge(hkStringMap<hkClass*,hkContainerHeapAllocator>&)
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		const char*                 name;     // 10
+		hkStringMap<const hkClass*> classes;  // 18 - by class name
 	};
 	static_assert(sizeof(hkDynamicClassNameRegistry) == 0x30);
 
 	/**
-	 * A hkClassNameRegistry of the engine's. Its fields are not mapped.
+	 * A hkClassNameRegistry of the engine's.
 	 */
 	class __declspec(novtable) hkStaticClassNameRegistry :
 		public hkClassNameRegistry  // 00
@@ -54,7 +59,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkStaticClassNameRegistry };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		const char*           name;          // 10
+		const hkClass* const* classes;       // 18 - null after the last
+		std::int32_t          classVersion;  // 20
+		hkBool32              ready;         // 24
 	};
 	static_assert(sizeof(hkStaticClassNameRegistry) == 0x28);
 }

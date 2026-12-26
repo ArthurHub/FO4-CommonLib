@@ -4,8 +4,10 @@
 
 namespace RE
 {
+	class hkStreamReader;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkIstream :
 		public hkReferencedObject  // 00
@@ -15,7 +17,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkIstream };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkStreamReader* streamReader;  // 10 - a counted reference
 	};
 	static_assert(sizeof(hkIstream) == 0x18);
 }

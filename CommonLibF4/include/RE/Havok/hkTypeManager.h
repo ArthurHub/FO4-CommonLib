@@ -1,6 +1,8 @@
 #pragma once
 
 #include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkFreeList.h"
+#include "RE/Havok/hkMap.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkStringPtr.h"
 
@@ -9,7 +11,7 @@ namespace RE
 	class hkOstream;
 
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkTypeManager :
 		public hkReferencedObject  // 00
@@ -141,7 +143,11 @@ namespace RE
 		static_assert(sizeof(Type) == 0x18);
 
 		// members
-		std::uint8_t unk10[0xF0];  // 10
+		Type*                     homogeneousClass;  // 10
+		Type*                     builtInTypes[10];  // 18 - by SubType
+		hkStringMap<Type*>        classes;           // 68 - by name; the map owns its copies of the names
+		hkMultiMap<std::uint64_t> typesByHash;       // 80
+		hkFreeList                typeFreeList;      // 90
 	};
 	static_assert(sizeof(hkTypeManager) == 0x100);
 }

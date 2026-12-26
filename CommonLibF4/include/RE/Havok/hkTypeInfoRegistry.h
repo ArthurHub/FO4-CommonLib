@@ -1,12 +1,15 @@
 #pragma once
 
+#include "RE/Havok/hkMap.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkSingleton.h"
 
 namespace RE
 {
+	class hkTypeInfo;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkTypeInfoRegistry :
 		public hkReferencedObject,              // 00
@@ -24,7 +27,9 @@ namespace RE
 		virtual void Unk_08();               // 08
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hkStringMap<const hkTypeInfo*> typeInfos;            // 10 - by class name
+		std::int32_t                   finishFlag;           // 28
+		std::int32_t                   informMemoryTracker;  // 2C
 	};
 	static_assert(sizeof(hkTypeInfoRegistry) == 0x30);
 }

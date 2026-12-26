@@ -1,11 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	class hkaSkeletonMapper;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkaDefaultAnimationControlMapperData :
 		public hkReferencedObject  // 00
@@ -15,7 +18,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkaDefaultAnimationControlMapperData };
 
 		// members
-		std::uint8_t unk10[0x38];  // 10
+		const hkaSkeletonMapper* mapper;             // 10
+		hkArray<std::int16_t>    sourceBoneToTrack;  // 18
+		hkArray<std::int16_t>    targetBoneToTrack;  // 28
+		hkArray<std::int16_t>    targetTrackToBone;  // 38
 	};
 	static_assert(sizeof(hkaDefaultAnimationControlMapperData) == 0x48);
 }

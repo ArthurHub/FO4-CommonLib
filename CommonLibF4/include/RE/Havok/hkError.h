@@ -1,5 +1,8 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkMap.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkSingleton.h"
 
@@ -15,6 +18,15 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkError };
 		static constexpr auto VTABLE{ VTABLE::hkError };
+
+		enum class MessageType : std::int32_t
+		{
+			kReport = 0,
+			kWarning = 1,
+			kAssert = 2,
+			kError = 3,
+			kNone = 4
+		};
 
 		// add
 		virtual void Unk_04();  // 04
@@ -54,7 +66,7 @@ namespace RE
 	static_assert(sizeof(HavokError) == 0x30);
 
 	/**
-	 * A hkError of the engine's. Its fields are not mapped.
+	 * A hkError of the engine's.
 	 */
 	class __declspec(novtable) hkDefaultError :
 		public hkError  // 00
@@ -63,11 +75,18 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkDefaultError };
 		static constexpr auto VTABLE{ VTABLE::hkDefaultError };
 
+		using ReportFunction = void(const char* a_message, void* a_object);
+
 		// add
 		virtual void Unk_0C();  // 0C
 
 		// members
-		std::uint8_t unk10[0x38];  // 10
+		hkPointerMap<std::int32_t, std::int32_t> disabledIds;          // 10
+		hkArray<std::int32_t>                    sectionIds;           // 20
+		ReportFunction*                          errorFunction;        // 30
+		void*                                    errorObject;          // 38 - the function's second argument
+		MessageType                              minimumMessageLevel;  // 40
+		std::uint32_t                            pad44;                // 44
 	};
 	static_assert(sizeof(hkDefaultError) == 0x48);
 }
