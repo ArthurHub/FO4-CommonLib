@@ -212,6 +212,16 @@ namespace RE
 				return func(this, a_item);
 			}
 
+			/**
+			 * Takes one of a_item's kind out of the stored items; false when none is stored.
+			 */
+			bool UseDeletedItem(TESObjectREFR& a_item)
+			{
+				using func_t = decltype(&ExtraData::UseDeletedItem);
+				static REL::Relocation<func_t> func{ REL::VariantID(237835, 2195009, 0x207760) };  // VR: checked
+				return func(this, a_item);
+			}
+
 			// members
 			PowerUtils::PowerGrid*               currentPowerGrid;  // 18
 			BSTArray<PowerUtils::PowerGrid*>     powerGrid;         // 20
@@ -1452,6 +1462,49 @@ namespace RE
 				static REL::Relocation<func_t> func{ REL::VariantID(923255, 2195106, 0x214950) };  // VR: tested
 				return func(a_workshop);
 			}
+		}
+
+		/**
+		 * Whether the item in hand can be placed where it is, and why not: PlaceCurrentReference places it for kValidPlacement only.
+		 * PlacementStatusEvent tells its changes.
+		 */
+		inline REL::Relocation<PlacementStatusValue*> CurrentPlacementStatus{ REL::RelocationID(365920, 2689854, 365920, 4797146) };  // VR: checked
+
+		/**
+		 * The reference the item in hand rests on; PlaceCurrentReference links the item to it, and it moves along from then on.
+		 */
+		inline REL::Relocation<ObjectRefHandle*> PlacementSupport{ REL::VariantID(980093, 2689947, 0x5941CC4, 4797236) };  // VR: checked
+
+		/**
+		 * The reference under the crosshair a wire could go to, or start from.
+		 */
+		inline REL::Relocation<ObjectRefHandle*> CurrentPowerConnection{ REL::RelocationID(518280, 2689950, 518280, 4797239) };  // VR: checked
+
+		/**
+		 * The reference the wire in hand starts from; empty while none is strung.
+		 */
+		inline REL::Relocation<ObjectRefHandle*> FirstPowerConnection{ REL::RelocationID(1418848, 2689951, 1418848, 4797240) };  // VR: checked
+
+		/**
+		 * Repairs an item of a workshop: clears its destruction, wakes a turret, sends ItemRepairedEvent and has it powered as when
+		 * placed. TaskQueueInterface::QueueWorkshopItemRepair's work, for the main thread.
+		 */
+		inline void RepairItem(TESObjectREFR& a_item)
+		{
+			using func_t = decltype(&RepairItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(243380, 2194899, 0x1FE490) };  // VR: checked
+			return func(a_item);
+		}
+
+		/**
+		 * Moves the 3D of the items that were moved, and of what stands on them, to their references' places. The game calls it once
+		 * a frame in workshop mode.
+		 */
+		inline void UpdateItemPositions()
+		{
+			using func_t = decltype(&UpdateItemPositions);
+			static REL::Relocation<func_t> func{ REL::VariantID(920562, 2194901, 0x1FE6B0) };  // VR: checked
+			return func();
 		}
 	}
 

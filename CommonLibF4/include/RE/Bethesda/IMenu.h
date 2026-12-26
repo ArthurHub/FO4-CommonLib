@@ -1983,6 +1983,36 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Writes the components, perks and power the selected recipe needs into the movie; with a_wire a wire's.
+		 */
+		void UpdateRequirements(bool a_wire)
+		{
+			using func_t = decltype(&WorkshopMenu::UpdateRequirements);
+			static REL::Relocation<func_t> func{ REL::VariantID(931840, 2225003, 0xC063C0) };  // VR: checked
+			return func(this, a_wire);
+		}
+
+		/**
+		 * Drops or cancels the item in hand, leaves edit mode and forgets the selected item.
+		 */
+		void ResetInput()
+		{
+			using func_t = decltype(&WorkshopMenu::ResetInput);
+			static REL::Relocation<func_t> func{ REL::VariantID(1078490, 2224988, 0xC02880) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The reference the player would activate now; null for none. Nothing holds it.
+		 */
+		[[nodiscard]] static TESObjectREFR* GetPickRef()
+		{
+			using func_t = decltype(&WorkshopMenu::GetPickRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(706207, 2225011, 0xC08490) };  // VR: checked
+			return func();
+		}
+
 		// members
 		BSTArray<NiPoint3>                                                                          item3DPositions[4];                      // 100, VR 108
 		BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR*>>                                        displayItemModels;                       // 160, VR 168 - the reference is the load task's own, deleted with the task: it dangles
