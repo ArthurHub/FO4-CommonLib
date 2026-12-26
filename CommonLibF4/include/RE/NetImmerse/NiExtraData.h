@@ -1,6 +1,8 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/NetImmerse/NiBound.h"
@@ -244,7 +246,8 @@ namespace RE
 	static_assert(sizeof(BSClothExtraData) == 0x80);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * What moves a face: 54 morph weights from 0 to 1, made each frame of the emotion's and the speech's. HighProcessData and the head
+	 * node (BSFaceGenNiNode::faceGenAnimationData) hold it.
 	 */
 	class __declspec(novtable) BSFaceGenAnimationData :
 		public NiExtraData  // 00
@@ -252,6 +255,25 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSFaceGenAnimationData };
 		static constexpr auto VTABLE{ VTABLE::BSFaceGenAnimationData };
+
+		static constexpr std::size_t MORPH_COUNT = 54;
+
+		enum class BLINK_STATE : std::uint32_t
+		{
+			kWaiting = 0,
+			kClosing = 1,
+			kOpening = 2,
+			kLookingDown = 3,
+			kDead = 4,
+			kDying = 5
+		};
+
+		enum class LIP_SYNCH_STATE : std::uint32_t
+		{
+			kPlaying = 1,
+			kEnding = 2,
+			kNone = 3
+		};
 
 		/**
 		 * Moves the face's expression, speech and blinking on by a_delta seconds, blinking only with a_blink. True when a morph
@@ -265,18 +287,59 @@ namespace RE
 		}
 
 		/**
-		 * Gives the face the look of the dead or takes it back: at once, or over time with a_blend.
+		 * Gives the face the look of the dead or takes it back: over time, or with a_instantly at once.
 		 */
-		void SetDead(bool a_dead, bool a_blend)
+		void SetDead(bool a_dead, bool a_instantly)
 		{
 			using func_t = decltype(&BSFaceGenAnimationData::SetDead);
 			static REL::Relocation<func_t> func{ REL::RelocationID(110770, 2209135) };  // VR: tested
-			return func(this, a_dead, a_blend);
+			return func(this, a_dead, a_instantly);
+		}
+
+		/**
+		 * Zeroes the speech's morphs when a_blend is 0; with another value it changes nothing.
+		 */
+		void ResetCurrentMorphs(float a_blend)
+		{
+			using func_t = decltype(&BSFaceGenAnimationData::ResetCurrentMorphs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1174798, 2209133) };  // VR: checked
+			return func(this, a_blend);
+		}
+
+		/**
+		 * How far the upper lids are down with the look of the eyes. It keeps a_amount times the game
+		 * setting fLidsFollowingEyesScale, a negative number; the next Update applies it.
+		 */
+		void SetLidsFollowEyes(float a_amount)
+		{
+			using func_t = decltype(&BSFaceGenAnimationData::SetLidsFollowEyes);
+			static REL::Relocation<func_t> func{ REL::VariantID(269877, 2209138, 0x656D30) };  // VR: checked
+			return func(this, a_amount);
 		}
 
 		// members
-		std::uint8_t unk18[0x2D0];  // 18
+		float                                        currentMorphs[MORPH_COUNT];  // 018 - what the head shows: the greater of the two below
+		float                                        speechMorphs[MORPH_COUNT];   // 0F0 - from the lip file; the engine leaves them alone while nobody speaks
+		float                                        emotionMorphs[MORPH_COUNT];  // 1C8 - of the face archetype, written each frame
+		float                                        speechTime;                  // 2A0 - how far the lip file is, in seconds
+		std::uint32_t                                emotionInstance;             // 2A4 - FaceEmotionalIdles::InstanceData
+		REX::EnumSet<BLINK_STATE, std::uint32_t>     blinkState;                  // 2A8
+		float                                        blinkTimer;                  // 2AC - until the state changes, in seconds
+		float                                        lidsFollowEyes;              // 2B0 - scaled, see SetLidsFollowEyes
+		BSSpinLock                                   lock;                        // 2B4 - of the morphs; Update takes it
+		void*                                        lipSynchEntry;               // 2C0 - BSResource::Entry<LipSynchAnim*>*
+		BSSoundHandle                                speechSound;                 // 2C8
+		BSFixedString                                archetype;                   // 2D0 - the emotion, "AnimFaceArchetypeNeutral" and the like
+		bool                                         morphsChanged;               // 2D8 - what Update gives back
+		bool                                         forceUpdate;                 // 2D9
+		bool                                         unk2DA;                      // 2DA
+		bool                                         isDead;                      // 2DB - see SetDead
+		std::uint32_t                                sex;                         // 2DC - as the head node's faceGenFlags have it (2000)
+		REX::EnumSet<LIP_SYNCH_STATE, std::uint32_t> lipSynchState;               // 2E0
 	};
+	static_assert(offsetof(BSFaceGenAnimationData, emotionMorphs) == 0x1C8);
+	static_assert(offsetof(BSFaceGenAnimationData, lock) == 0x2B4);
+	static_assert(offsetof(BSFaceGenAnimationData, isDead) == 0x2DB);
 	static_assert(sizeof(BSFaceGenAnimationData) == 0x2E8);
 
 	/**

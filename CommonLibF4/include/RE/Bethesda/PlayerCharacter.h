@@ -1339,6 +1339,31 @@ namespace RE
 			return func(this, a_before, a_added);
 		}
 
+		/**
+		 * The source of what the crosshair points at. FO4VR sends it only while the wands don't point (GetPrimaryPickRefEventSource); the
+		 * base class's place in this header is the flat game's, so use this one there.
+		 */
+		[[nodiscard]] BSTEventSource<PickRefUpdateEvent>* GetPickRefEventSource() noexcept
+		{
+			return std::addressof(REL::RelocateMember<BSTEventSource<PickRefUpdateEvent>>(this, 0x5D0, 0x688));
+		}
+
+		/**
+		 * The source of what the primary wand points at; null on flat.
+		 */
+		[[nodiscard]] BSTEventSource<PrimaryPickRefUpdateEvent>* GetPrimaryPickRefEventSource() noexcept
+		{
+			return REL::Module::IsVR() ? std::addressof(REL::RelocateMember<BSTEventSource<PrimaryPickRefUpdateEvent>>(this, 0x5D8)) : nullptr;
+		}
+
+		/**
+		 * The source of what the secondary wand points at; null on flat.
+		 */
+		[[nodiscard]] BSTEventSource<SecondaryPickRefUpdateEvent>* GetSecondaryPickRefEventSource() noexcept
+		{
+			return REL::Module::IsVR() ? std::addressof(REL::RelocateMember<BSTEventSource<SecondaryPickRefUpdateEvent>>(this, 0x630)) : nullptr;
+		}
+
 		// members
 #ifdef ENABLE_FALLOUT_VR
 		// f4sevr-port: VR layout, read out of Fallout4VR.exe 1.2.72's PlayerCharacter ctor (0xEED4F0),

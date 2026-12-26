@@ -147,6 +147,7 @@ set(SOURCES
 	include/RE/Bethesda/BSNiNode.h
 	include/RE/Bethesda/BSNodeReferences.h
 	include/RE/Bethesda/BSOcclusionShape.h
+	include/RE/Bethesda/BSParticleShaderEmitter.h
 	include/RE/Bethesda/BSPassByTargetTriggerModifierInterface.h
 	include/RE/Bethesda/BSPathing.h
 	include/RE/Bethesda/BSPathingLOSGrid.h

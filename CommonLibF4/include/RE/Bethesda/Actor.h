@@ -2020,6 +2020,47 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Lets the actor's face go over to the emotion of a face archetype, "AnimFaceArchetypeHappy" and the like. False when it can't
+		 * now; true for an actor without a face.
+		 */
+		bool TransitionToExpression(Actor& a_actor, const BSFixedString& a_archetype)
+		{
+			using func_t = decltype(&AIProcess::TransitionToExpression);
+			static REL::Relocation<func_t> func{ REL::RelocationID(288458, 2232478) };  // VR: checked
+			return func(this, a_actor, a_archetype);
+		}
+
+		/**
+		 * Ends what CloseEyes did.
+		 */
+		void OpenEyes(Actor& a_actor)
+		{
+			using func_t = decltype(&AIProcess::OpenEyes);
+			static REL::Relocation<func_t> func{ REL::RelocationID(913854, 2232475) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Closes the actor's eyes and keeps them so, as asleep or dead. Actor::Update opens those of one who is awake again.
+		 */
+		void CloseEyes(Actor& a_actor)
+		{
+			using func_t = decltype(&AIProcess::CloseEyes);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1086609, 2232476) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * CloseEyes without the movement.
+		 */
+		void CloseEyesInstantly(Actor& a_actor)
+		{
+			using func_t = decltype(&AIProcess::CloseEyesInstantly);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1259491, 2232477) };  // VR: checked
+			return func(this, a_actor);
+		}
+
 		// members
 		MiddleLowProcessData*           middleLow;                   // 00
 		MiddleHighProcessData*          middleHigh;                  // 08

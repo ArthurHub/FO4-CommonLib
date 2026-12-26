@@ -4308,4 +4308,34 @@ namespace RE
 			return func();
 		}
 	}
+
+	/**
+	 * What the player points at changed, or came into reach. PlayerCharacter::GetPickRefEventSource sends it.
+	 */
+	struct PickRefUpdateEvent
+	{
+	public:
+		// members
+		ObjectRefHandle ref;                      // 0 - empty for nothing
+		bool            hasChanged;               // 4 - ref is another one than before
+		bool            activateDistanceChanged;  // 5 - it came into or out of reach
+		bool            connectionTypeChanged;    // 6 - the player's source leaves it false
+	};
+	static_assert(sizeof(PickRefUpdateEvent) == 0x8);
+
+	/**
+	 * PickRefUpdateEvent for what the primary wand points at. FO4VR only.
+	 */
+	struct PrimaryPickRefUpdateEvent :
+		public PickRefUpdateEvent
+	{};
+	static_assert(sizeof(PrimaryPickRefUpdateEvent) == 0x8);
+
+	/**
+	 * PickRefUpdateEvent for what the secondary wand points at. FO4VR only.
+	 */
+	struct SecondaryPickRefUpdateEvent :
+		public PickRefUpdateEvent
+	{};
+	static_assert(sizeof(SecondaryPickRefUpdateEvent) == 0x8);
 }

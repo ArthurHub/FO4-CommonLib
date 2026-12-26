@@ -6,6 +6,9 @@
 
 namespace RE
 {
+	class TESBoundObject;
+	class TESNPC;
+
 	class Actor;
 	class BGSKeyword;
 	class BGSLocation;
@@ -124,11 +127,98 @@ namespace RE
 			kNearAlias,
 		};
 
-		struct GenericFillData
+		struct ForcedFillData
 		{
 		public:
 			// members
-			std::uint64_t data[3];
+			ObjectRefHandle forcedRef;  // 00
+		};
+
+		struct FromAliasFillData
+		{
+		public:
+			// members
+			std::uint32_t       forcedFromAlias;  // 00 - an alias ID of the same quest
+			BGSLocationRefType* forcedRefType;    // 08 - see QForcedRefType
+		};
+
+		struct FromEventFillData
+		{
+		public:
+			// members
+			std::uint32_t forcedFromEvent;  // 00 - the story event's place in BGSStoryEventManager
+			std::uint32_t pad04;            // 04
+			std::uint32_t forcedEventData;  // 08 - which of its members, FFFFFFFF for any
+		};
+
+		struct CreatedFillData
+		{
+		public:
+			// members
+			TESBoundObject* object;    // 00 - what is created
+			std::uint32_t   alias;     // 08 - see QCreateAtAlias; the top bit is QCreateInFlag
+			std::uint32_t   pad0C;     // 0C
+			std::uint32_t   levelMod;  // 10 - see QCreateLevelMod
+		};
+
+		struct FromExternalFillData
+		{
+		public:
+			// members
+			TESQuest*     externalQuest;  // 00
+			std::uint32_t externalAlias;  // 08 - an alias ID of that quest
+		};
+
+		struct UniqueActorFillData
+		{
+		public:
+			// members
+			TESNPC* uniqueActor;  // 00
+		};
+
+		struct NearAliasFillData
+		{
+		public:
+			// members
+			std::uint32_t nearAlias;     // 00 - an alias ID of the same quest
+			std::uint32_t pad04;         // 04
+			std::uint32_t nearFillType;  // 08 - the ALNT record's
+		};
+
+		/**
+		 * What fills the alias: the member that goes with its fillType (FILL_TYPE).
+		 */
+		struct GenericFillData
+		{
+		public:
+			GenericFillData() noexcept :
+				data{}
+			{}
+
+			GenericFillData(const GenericFillData& a_rhs) noexcept :
+				data{ a_rhs.data[0], a_rhs.data[1], a_rhs.data[2] }
+			{}
+
+			~GenericFillData() noexcept {}
+
+			GenericFillData& operator=(const GenericFillData& a_rhs) noexcept
+			{
+				std::ranges::copy(a_rhs.data, data);
+				return *this;
+			}
+
+			// members
+			union
+			{
+				std::uint64_t        data[3];
+				ForcedFillData       forced;        // kForced
+				FromAliasFillData    fromAlias;     // kFromAlias
+				FromEventFillData    fromEvent;     // kFromEvent
+				CreatedFillData      created;       // kCreated
+				FromExternalFillData fromExternal;  // kFromExternal
+				UniqueActorFillData  uniqueActor;   // kUniqueActor
+				NearAliasFillData    nearAlias;     // kNearAlias
+			};                                      // 00
 		};
 		static_assert(sizeof(GenericFillData) == 0x18);
 
@@ -170,7 +260,7 @@ namespace RE
 		}
 
 		/**
-		 * For a created alias, its level modifier (fillData's third dword); 0 for another fill type.
+		 * For a created alias, its level modifier (0 easy to 3 very hard, 4 none); 0 for another fill type.
 		 */
 		[[nodiscard]] std::uint32_t QCreateLevelMod() const
 		{

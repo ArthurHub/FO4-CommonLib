@@ -12,6 +12,8 @@
 
 namespace RE
 {
+	class BSFile;
+
 	namespace BSSaveDataSystemUtility
 	{
 		enum class RESULT;
@@ -62,6 +64,62 @@ namespace RE
 		std::uint32_t                            currentIndex;   // 60 - the last index given out
 	};
 	static_assert(sizeof(BGSSaveLoadFormIDMap) == 0x68);
+
+	/**
+	 * An open save file. While the manager only measures a save (BGSSaveLoadManager::simulatedMode) nothing is written and only the two
+	 * numbers move.
+	 */
+	class BGSSaveLoadFile
+	{
+	public:
+		// members
+		char          fileName[260];          // 000
+		BSFile*       file;                   // 108
+		std::uint32_t simulatedFileSize;      // 110
+		std::uint32_t simulatedFilePosition;  // 114
+	};
+	static_assert(sizeof(BGSSaveLoadFile) == 0x118);
+
+	/**
+	 * What a save has to keep of one form.
+	 */
+	struct BGSFormChanges
+	{
+	public:
+		// members
+		std::uint32_t changeFlags;     // 00 - the bits TESForm::AddChange takes
+		char*         unloadedBuffer;  // 08 - the form's data as saved, while the form itself isn't loaded (BGSUnloadedFormBuffer)
+	};
+	static_assert(sizeof(BGSFormChanges) == 0x10);
+
+	/**
+	 * The forms that changed since the plugins were loaded, by form ID.
+	 */
+	class BGSSaveLoadChangesMap :
+		public BSTHashMap<std::uint32_t, BGSFormChanges>  // 00
+	{
+	public:
+		// members
+		BSReadWriteLock lock;  // 30
+	};
+	static_assert(sizeof(BGSSaveLoadChangesMap) == 0x38);
+
+	/**
+	 * Which references a save has moved or made in which cell, so that a cell gets them when it loads.
+	 */
+	class BGSSaveLoadReferencesMap
+	{
+	public:
+		// a cell's form ID, or its place in the worldspace (TESWorldSpace::GetKeyForWorldCoord), to the references in it
+		using CellMap_t = BSTHashMap<std::uint32_t, BSTArray<std::uint32_t>>;
+
+		// members
+		BSTHashMap<std::uint32_t, std::uint32_t> movedReferences;       // 00
+		CellMap_t                                interiorReferences;    // 30
+		BSTHashMap<std::uint32_t, CellMap_t*>    worldspaceReferences;  // 60 - by the worldspace's form ID
+		BSSpinLock                               lock;                  // 90
+	};
+	static_assert(sizeof(BGSSaveLoadReferencesMap) == 0x98);
 
 	/**
 	 * The game's save and load of form changes, and the plugin list a save carries. The IDs are the hook targets of

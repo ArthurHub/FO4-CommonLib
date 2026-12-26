@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/InputDevice.h"
+#include "RE/Bethesda/InputEvent.h"
 
 namespace RE
 {
@@ -149,6 +150,24 @@ namespace RE
 #endif
 
 	/**
+	 * Tells a menu the way a thumbstick points, again and again while it is held.
+	 */
+	struct ThumbstickDirectionHandler
+	{
+	public:
+		// members
+		float                                     repeatTimer;      // 00 - until the way is told again, in seconds
+		float                                     longRepeatRate;   // 04 - the first times
+		float                                     shortRepeatRate;  // 08 - after some repeats
+		REX::EnumSet<DIRECTION_VAL, std::int32_t> pressedDir;       // 0C
+		std::uint32_t                             numRepeats;       // 10
+		float                                     heldTime;         // 14
+		bool                                      repeat;           // 18
+		bool                                      debounce;         // 19 - nothing until the stick was let go
+	};
+	static_assert(sizeof(ThumbstickDirectionHandler) == 0x1C);
+
+	/**
 	 * A BSInputDevice of the engine's.
 	 */
 	class __declspec(novtable) BSGamepadDevice :
@@ -157,6 +176,28 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSGamepadDevice };
 		static constexpr auto VTABLE{ VTABLE::BSGamepadDevice };
+
+		// a gamepad at one moment: as XInput has it, and as the engine works it out (sticks from -1 to 1 without their dead zone)
+		struct GamepadState
+		{
+		public:
+			// members
+			std::uint32_t packetNumber;       // 00
+			std::uint16_t buttons;            // 04 - REX::W32::XINPUT_GAMEPAD_BUTTON
+			std::uint8_t  leftTrigger;        // 06
+			std::uint8_t  rightTrigger;       // 07
+			std::int16_t  thumbLX;            // 08
+			std::int16_t  thumbLY;            // 0A
+			std::int16_t  thumbRX;            // 0C
+			std::int16_t  thumbRY;            // 0E
+			float         leftTriggerValue;   // 10
+			float         rightTriggerValue;  // 14
+			float         leftStickX;         // 18
+			float         leftStickY;         // 1C
+			float         rightStickX;        // 20
+			float         rightStickY;        // 24
+		};
+		static_assert(sizeof(GamepadState) == 0x28);
 
 		// add
 		virtual void SetVibration();  // 06 - PDB: BSPCGamepadDevice::SetVibration(float,float)
@@ -178,7 +219,7 @@ namespace RE
 	static_assert(sizeof(BSGamepadDevice) == 0xB0);
 
 	/**
-	 * A BSGamepadDevice of the engine's. Its fields are not mapped.
+	 * A connected gamepad. BSPCGamepadDeviceHandler::device is the one the game reads.
 	 */
 	class __declspec(novtable) BSPCGamepadDeviceDelegate :
 		public BSGamepadDevice  // 00
@@ -188,7 +229,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSPCGamepadDeviceDelegate };
 
 		// members
-		std::uint8_t unkB0[0x58];  // B0
+		std::uint64_t unkB0;          // B0
+		GamepadState  previousState;  // B8
+		GamepadState  currentState;   // E0 - Poll reads it
 	};
 	static_assert(sizeof(BSPCGamepadDeviceDelegate) == 0x108);
 

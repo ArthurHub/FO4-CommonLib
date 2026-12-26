@@ -14,6 +14,7 @@ namespace RE
 
 	class BSCullingProcess;
 	class BSGeometry;
+	class BSShaderAccumulator;
 	class NiCamera;
 
 	/**
@@ -127,18 +128,19 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t          unk08[0x48];           // 08
-		NiPointer<NiCamera>   occlusionCamera;       // 50 - the camera of the map of what shelters from the rain
-		std::uint8_t          unk58[0x10];           // 58
-		BSCullingProcess*     occlusionCuller;       // 68
-		BSFixedString         wetnessEnvMap;         // 70
-		std::uint64_t         wetnessEnvMapTexture;  // 78
-		NiPointer<BSGeometry> particles;             // 80 - the current weather's
-		NiPointer<BSGeometry> previousParticles;     // 88 - the ones that fade out
-		float                 precipUpdateValue;     // 90
-		float                 precipFadeScale;       // 94
-		float                 prevPrecipFade;        // 98
-		float                 prevPrecipOcclusion;   // 9C
+		std::uint8_t                   unk08[0x48];           // 08
+		NiPointer<NiCamera>            occlusionCamera;       // 50 - the camera of the map of what shelters from the rain
+		NiPointer<BSShaderAccumulator> occlusionAccumulator;  // 58
+		std::uint64_t                  unk60;                 // 60
+		BSCullingProcess*              occlusionCuller;       // 68
+		BSFixedString                  wetnessEnvMap;         // 70
+		std::uint64_t                  wetnessEnvMapTexture;  // 78
+		NiPointer<BSGeometry>          particles;             // 80 - the current weather's
+		NiPointer<BSGeometry>          previousParticles;     // 88 - the ones that fade out
+		float                          precipUpdateValue;     // 90
+		float                          precipFadeScale;       // 94
+		float                          prevPrecipFade;        // 98
+		float                          prevPrecipOcclusion;   // 9C
 	};
 	static_assert(offsetof(Precipitation, occlusionCuller) == 0x68);
 	static_assert(offsetof(Precipitation, previousParticles) == 0x88);

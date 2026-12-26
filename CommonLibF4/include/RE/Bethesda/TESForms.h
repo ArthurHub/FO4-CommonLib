@@ -30,6 +30,8 @@
 
 namespace RE
 {
+	class NiCamera;
+
 	class BSEffectShaderData;
 
 	struct TESRegionList;
@@ -2141,6 +2143,45 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSShaderParticleGeometryData };
 		static constexpr auto VTABLE{ VTABLE::BGSShaderParticleGeometryData };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kSPGD };
+
+		// the places in data
+		enum class DATA_ID : std::uint32_t
+		{
+			kGravityVelocity = 0,
+			kRotationVelocity = 1,
+			kParticleSizeX = 2,
+			kParticleSizeY = 3,
+			kCenterOffsetMin = 4,
+			kCenterOffsetMax = 5,
+			kInitialRotationRange = 6,
+			kNumSubtexturesX = 7,  // u
+			kNumSubtexturesY = 8,  // u
+			kType = 9,             // u - 0 rain, 1 snow
+			kBoxSize = 10,         // u
+			kParticleDensity = 11
+		};
+
+		/**
+		 * Makes the geometry of this rain or snow, its emitter (BSParticleShaderRainEmitter or BSParticleShaderSnowEmitter) in its shader
+		 * property. The angle is in radians.
+		 */
+		void CreateShaderGeometry(float a_windSpeed, float a_windAngle, NiPointer<BSGeometry>& a_geometry)
+		{
+			using func_t = decltype(&BGSShaderParticleGeometryData::CreateShaderGeometry);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1333148, 2199831) };  // VR: checked
+			return func(this, a_windSpeed, a_windAngle, a_geometry);
+		}
+
+		/**
+		 * Moves the particles of CreateShaderGeometry on by a_delta seconds, around the camera. a_boxSize is the emitter's
+		 * envCubeSize; FLT_MAX for the wind keeps the one it has.
+		 */
+		static void UpdateShaderGeometry(BSGeometry* a_geometry, NiCamera* a_camera, float a_delta, float a_boxSize, float a_density, float a_windSpeed, float a_windAngle)
+		{
+			using func_t = decltype(&BGSShaderParticleGeometryData::UpdateShaderGeometry);
+			static REL::Relocation<func_t> func{ REL::RelocationID(664025, 2199832) };  // VR: checked
+			return func(a_geometry, a_camera, a_delta, a_boxSize, a_density, a_windSpeed, a_windAngle);
+		}
 
 		// members
 		BSTArray<SETTING_VALUE> data;             // 20
@@ -6613,6 +6654,42 @@ namespace RE
 		REX::EnumSet<Flags, std::uint32_t> flags;        // 20
 	};
 	static_assert(sizeof(BSLensFlareSpriteData) == 0x24);
+
+	/**
+	 * One sprite of a lens flare, with its texture.
+	 */
+	class __declspec(novtable) BSLensFlareSpriteRenderData :
+		public NiRefObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSLensFlareSpriteRenderData };
+		static constexpr auto VTABLE{ VTABLE::BSLensFlareSpriteRenderData };
+
+		// add
+		virtual void StartTextureLoad();  // 02 - requests textureName from the texture database
+
+		// members
+		BSLensFlareSpriteData data;           // 10
+		BSFixedString         textureName;    // 38
+		void*                 textureHandle;  // 40 - BSResource::RHandleType of BSTextureDB
+		NiPointer<NiTexture>  texture;        // 48
+	};
+	static_assert(sizeof(BSLensFlareSpriteRenderData) == 0x50);
+
+	/**
+	 * A sprite of a BGSLensFlare form; StartTextureLoad takes the texture's name from spriteTexture.
+	 */
+	class __declspec(novtable) BGSLensFlareSprite :
+		public BSLensFlareSpriteRenderData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSLensFlareSprite };
+		static constexpr auto VTABLE{ VTABLE::BGSLensFlareSprite };
+
+		// members
+		TESTexture spriteTexture;  // 50
+	};
+	static_assert(sizeof(BGSLensFlareSprite) == 0x60);
 
 	class BSLensFlareRenderData
 	{
