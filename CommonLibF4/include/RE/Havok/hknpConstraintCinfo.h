@@ -451,8 +451,8 @@ namespace RE
 		}
 
 		/**
-		 * A copy of a limited hinge, prismatic or ragdoll data, with its own references to the same motors. One reference, the
-		 * caller's. Null for another kind.
+		 * A copy of a limited hinge, prismatic or ragdoll data, with copies of its motors. One reference, the caller's. Null for
+		 * another kind.
 		 */
 		[[nodiscard]] static hkpConstraintData* CloneIfCanHaveMotors(const hkpConstraintData* a_data)
 		{

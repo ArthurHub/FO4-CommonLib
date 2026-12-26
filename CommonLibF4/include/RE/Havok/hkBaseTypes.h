@@ -47,7 +47,7 @@ namespace RE
 	static_assert(sizeof(hkHalf) == 0x2);
 
 	/**
-	 * A positive float in one byte: an index in the engine's table of 256 values, about 7 % apart, from 0 and 0.01 up to
+	 * A positive float in one byte: an index in the engine's table of 256 values, 0.01 apart up to 0.07 and then about 7 %, up to
 	 * 999936. 255 stands for "no limit" where the field is one.
 	 */
 	class hkUFloat8

@@ -5529,8 +5529,8 @@ namespace RE
 	static_assert(sizeof(MagicTarget::IPostCreationModification) == 0x8);
 
 	/**
-	 * Counts the effects of one spell on one target. ReportResults tells the player that the target is immune when each effect
-	 * that counts was resisted.
+	 * Counts the effects of one spell on one target: AddTarget adds those with a cost. ReportResults tells the player that the
+	 * target is immune when each effect that counts was resisted.
 	 */
 	struct MagicTarget::ResultsCollector
 	{

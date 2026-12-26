@@ -50,8 +50,8 @@ namespace RE
 		}
 
 		/**
-		 * Has the solver slow down a motion below a small speed, which steadies piles: the threshold and what it takes off,
-		 * 0.1 to 0.4 and 0.03 to 0.2 times a_gravity from kLow to kAggressive.
+		 * Has the solver slow down a motion below a small speed, which steadies piles: below 0.1 (kLow) to 0.4 (kAggressive)
+		 * units a second it takes off 0.03 to 0.2 times a_gravity.
 		 */
 		void SetSolverStabilization(SolverStabilizationType a_type, float a_gravity = 10.0F)
 		{
