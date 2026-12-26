@@ -2660,4 +2660,18 @@ namespace RE
 			return func(a_shape, a_palette);
 		}
 	}
+
+	namespace BSGraphics
+	{
+		/**
+		 * Waits until the buffer, made on another thread, is there on the graphics card; with a_escalate it is made before the others.
+		 * The engine calls it before each use.
+		 */
+		inline void WaitBufferUntilReady(Buffer* a_buffer, bool a_escalate)
+		{
+			using func_t = decltype(&WaitBufferUntilReady);
+			static REL::Relocation<func_t> func{ REL::RelocationID(21070, 2276803) };  // VR: checked
+			return func(a_buffer, a_escalate);
+		}
+	}
 }

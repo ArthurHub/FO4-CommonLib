@@ -167,6 +167,28 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSParabolicCullingProcess };
 		static constexpr auto VTABLE{ VTABLE::BSParabolicCullingProcess };
 
+		/**
+		 * Culls to the sphere of a_radius around a_camera, in two halves, as a point light's shadow map sees it. a_keepFirst also
+		 * keeps a reference to a_camera, unless one is kept already.
+		 */
+		void SetCamera(NiCamera* a_camera, float a_radius, bool a_keepFirst)
+		{
+			using func_t = decltype(&BSParabolicCullingProcess::SetCamera);
+			static REL::Relocation<func_t> func{ REL::RelocationID(887695, 2321120, 887695, 4507612) };  // VR: checked
+			return func(this, a_camera, a_radius, a_keepFirst);
+		}
+
+		/**
+		 * Tests a bound against SetCamera's sphere: 0 for outside, else 1; while the pointer at 1A8 is set, 3 for one that isn't wholly in
+		 * front of the camera.
+		 */
+		[[nodiscard]] std::uint32_t TestParabolicCulling(const NiBound& a_bound)
+		{
+			using func_t = decltype(&BSParabolicCullingProcess::TestParabolicCulling);
+			static REL::Relocation<func_t> func{ REL::RelocationID(580593, 2321127, 580593, 4507619) };  // VR: checked
+			return func(this, a_bound);
+		}
+
 		// members
 		std::uint8_t unk1A0[0x40];  // 1A0
 	};

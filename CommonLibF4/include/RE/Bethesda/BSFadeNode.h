@@ -345,5 +345,16 @@ namespace RE
 #elif !defined(ENABLE_FALLOUT_VR)
 	static_assert(sizeof(BSTreeNode) == 0x220);
 #endif
+
+	/**
+	 * Sets how far a fade node shows by its size, times a_mult. Without a_exact it is no less than the size asks for.
+	 */
+	inline void ConfigureFadeNodeRange(BSFadeNode& a_node, float a_mult, bool a_exact)
+	{
+		using func_t = decltype(&ConfigureFadeNodeRange);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1417061, 2194531) };  // VR: checked
+		return func(a_node, a_mult, a_exact);
+	}
+
 }
 #undef RUNTIME_DATA_CONTENT

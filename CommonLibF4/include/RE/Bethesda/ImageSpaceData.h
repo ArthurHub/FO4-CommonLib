@@ -76,6 +76,17 @@ namespace RE
 		[[nodiscard]] DepthOfField&       GetDepthOfField() noexcept { return *reinterpret_cast<DepthOfField*>(dofData); }
 		[[nodiscard]] const DepthOfField& GetDepthOfField() const noexcept { return *reinterpret_cast<const DepthOfField*>(dofData); }
 
+		/**
+		 * Adds a_data times a_weight to a_sum, field by field: a blend is one for each part, from zero. The number at 4C is a whole one:
+		 * its lowest three bits are flags, which are joined, and the rest is added.
+		 */
+		static void WeightedAdd(ImageSpaceBaseData& a_sum, const ImageSpaceBaseData& a_data, float a_weight)
+		{
+			using func_t = decltype(&ImageSpaceBaseData::WeightedAdd);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1348012, 2318275) };  // VR: checked
+			return func(a_sum, a_data, a_weight);
+		}
+
 		// members
 		HDR       hdrData;        // 00
 		Cinematic cinematicData;  // 24

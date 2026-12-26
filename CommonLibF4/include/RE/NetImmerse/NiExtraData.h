@@ -10,6 +10,9 @@
 
 namespace RE
 {
+	class NiAVObject;
+	class NiNode;
+
 	class BSFadeNode;
 	class BSMergeInstancedTriShape;
 	class BSTriShape;
@@ -759,6 +762,19 @@ namespace RE
 			std::uint8_t unk18[0x18];  // 18
 		};
 		static_assert(sizeof(ChildOrigin) == 0x30);
+
+		using AttachCallback = void(NiAVObject* a_node, NiNode* a_parent);
+
+		/**
+		 * The node of a connect point (P-...) under a_root, made and placed when it isn't there; null for a point a_root's extra data
+		 * doesn't have. a_attached may be null.
+		 */
+		[[nodiscard]] inline NiNode* FindOrCreateNode(NiNode* a_root, const BSFixedString& a_point, const char* a_name, NiNode* a_parent, AttachCallback* a_attached)
+		{
+			using func_t = decltype(&FindOrCreateNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(629285, 2277627) };  // VR: checked
+			return func(a_root, a_point, a_name, a_parent, a_attached);
+		}
 	}
 
 	namespace BSConnectPoint
@@ -822,6 +838,17 @@ namespace RE
 			using func_t = decltype(&FindSkinnedBoneIndex);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1280152, 2196439) };  // VR: tested
 			return func(a_skin, a_boneName);
+		}
+
+		/**
+		 * Gives a skinned shape a copy of its skin, bound to a_skeleton's bones by name (a_skeleton itself for one it doesn't
+		 * find), and attaches it to a_skeleton.
+		 */
+		inline void AttachSkinPart(BSGeometry* a_geometry, NiNode* a_skeleton)
+		{
+			using func_t = decltype(&AttachSkinPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(275531, 2196672) };  // VR: checked
+			return func(a_geometry, a_skeleton);
 		}
 	}
 

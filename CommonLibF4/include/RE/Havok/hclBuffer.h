@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class NiAVObject;
+
 	/**
 	 * A hkReferencedObject of the engine's. Its fields are not mapped.
 	 */
@@ -85,5 +87,15 @@ namespace RE
 			std::uint8_t unk110[0x30];  // 110
 		};
 		static_assert(sizeof(BSTriShapeBuffer) == 0x140);
+
+		/**
+		 * Keeps the object's name in a string extra data of it, by which cloth finds it after a rename.
+		 */
+		inline void CacheCurrentAVObjectName(NiAVObject& a_object)
+		{
+			using func_t = decltype(&CacheCurrentAVObjectName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(697394, 2278339) };  // VR: checked
+			return func(a_object);
+		}
 	}
 }

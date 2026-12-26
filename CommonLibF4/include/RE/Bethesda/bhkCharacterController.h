@@ -1241,6 +1241,16 @@ namespace RE
 			return func(this, a_group);
 		}
 
+		/**
+		 * Forgets what the controller stood on and touched at the last step, as after a teleport.
+		 */
+		void ClearPreviousStepCachedData()
+		{
+			using func_t = decltype(&bhkCharacterController::ClearPreviousStepCachedData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(365634, 2278188) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		hkVector4f                                                             forwardVec;                 // 140
 		hkStepInfo                                                             stepInfo;                   // 150

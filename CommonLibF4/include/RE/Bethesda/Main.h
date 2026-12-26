@@ -8,6 +8,8 @@
 
 namespace RE
 {
+	class NiAVObject;
+
 	class BSPackedTask;
 	class NiCamera;
 	class NiNode;
@@ -242,6 +244,17 @@ namespace RE
 			using func_t = decltype(&Main::Shutdown);
 			static REL::Relocation<func_t> func{ REL::RelocationID(234348, 2228909) };  // VR: checked
 			return func();
+		}
+
+		/**
+		 * Has the texture streamer load the full textures of all shapes under a_object at once; with a_wait it returns when they are
+		 * there.
+		 */
+		static void ForceUpgradeTextures(NiAVObject* a_object, bool a_unk2, bool a_wait)
+		{
+			using func_t = decltype(&Main::ForceUpgradeTextures);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1417022, 2229490) };  // VR: checked
+			return func(a_object, a_unk2, a_wait);
 		}
 
 		// members

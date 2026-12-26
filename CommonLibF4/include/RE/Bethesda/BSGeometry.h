@@ -552,6 +552,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSMeshLODTriShape };
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSMeshLODTriShape };
 
+		/**
+		 * How many triangles the shape draws at a LOD mode: the first a_mode levels together, or with bit 7 set that one level alone.
+		 */
+		[[nodiscard]] std::uint32_t GetNumPrimitivesAtLodMode(std::uint32_t a_mode)
+		{
+			using func_t = decltype(&BSMeshLODTriShape::GetNumPrimitivesAtLodMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(307173, 2319097) };  // VR: checked
+			return func(this, a_mode);
+		}
+
 		// members
 #if !defined(FALLOUT_CROSS_VR)
 		std::uint8_t unk170[0x10];  // 170 (VR 1B0)

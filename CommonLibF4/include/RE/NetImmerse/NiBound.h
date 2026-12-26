@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class NiTransform;
+
 	class NiBound
 	{
 	public:
@@ -15,6 +17,16 @@ namespace RE
 			using func_t = decltype(&NiBound::Merge);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1237568, 2270817) };  // VR: tested
 			return func(this, a_other);
+		}
+
+		/**
+		 * Sets this bound to a_bound moved, turned and scaled by a_transform.
+		 */
+		void Update(const NiBound& a_bound, const NiTransform& a_transform)
+		{
+			using func_t = decltype(&NiBound::Update);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1453512, 2270431) };  // VR: checked
+			return func(this, a_bound, a_transform);
 		}
 
 		// members

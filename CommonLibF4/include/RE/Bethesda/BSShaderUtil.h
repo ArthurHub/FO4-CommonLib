@@ -1,11 +1,13 @@
 #pragma once
 
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
 	class BSCullingProcess;
+	class NiNode;
 	class NiAVObject;
 	class NiCamera;
 }
@@ -63,5 +65,16 @@ namespace RE::BSShaderUtil
 		using func_t = decltype(&SetWeaponBloodAmount);
 		static REL::Relocation<func_t> func{ REL::RelocationID(914465, 2317581) };  // VR: tested
 		return func(a_root, a_amount);
+	}
+
+	/**
+	 * A new node with a see-through sphere around its origin, in vertex color a_color: two effect shapes, one for each side of the
+	 * triangles. Each count is at most 30. Nothing owns the node yet.
+	 */
+	[[nodiscard]] inline NiNode* GenerateSphere(float a_radius, NiColorA a_color, NiColorA a_unk3, std::int32_t a_segments, std::int32_t a_rings)
+	{
+		using func_t = decltype(&GenerateSphere);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1098043, 2317589) };  // VR: checked
+		return func(a_radius, a_color, a_unk3, a_segments, a_rings);
 	}
 }

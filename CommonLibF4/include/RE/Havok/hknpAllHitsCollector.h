@@ -51,6 +51,16 @@ namespace RE
 		std::int32_t               GetNumHits() const override;                  // 04
 		const hknpCollisionResult* GetHits() const override;                     // 05
 
+		/**
+		 * Sorts the hits by their fraction, the nearest first.
+		 */
+		void sortHits()
+		{
+			using func_t = decltype(&hknpAllHitsCollector::sortHits);
+			static REL::Relocation<func_t> func{ REL::RelocationID(568999, 2256236) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		hkInplaceArray<hknpCollisionResult, 10> hits;  // 020 — inline array of up to 10 results
 	};
