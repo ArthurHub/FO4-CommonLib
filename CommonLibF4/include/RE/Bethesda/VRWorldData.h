@@ -23,6 +23,18 @@ namespace RE
 			return *reinterpret_cast<NiMatrix3*>(reinterpret_cast<std::uintptr_t>(this) + 0x210);
 		}
 
+		/**
+		 * The headset's rotation in the world: its tracked rotation turned by the room's (the tracked one alone while the
+		 * byte at +271 is set). HMDNode's local rotation and the first person camera state are this, and
+		 * NiCamera::UpdateWorldData sets the two eyes apart along it.
+		 */
+		[[nodiscard]] NiMatrix3 GetHmdRotation() const
+		{
+			using func_t = decltype(&VRWorldData::GetHmdRotation);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BA7C60) };  // VR: checked
+			return func(this);
+		}
+
 		// The yaw the game turns the player with, in radians: the engine's own NiMatrix3::ToEulerAnglesZXY of the
 		// room rotation, the decomposition its smooth turn pairs with SetYaw, so get, add, set keeps the sign
 		// convention. (The snap path uses another decomposition, VR 0x141C0FED0, with a different convention.)
