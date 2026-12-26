@@ -81,7 +81,7 @@ namespace RE
 		std::uint64_t unk3A8;                 // 3A8
 		BSFixedString layerNames[64];         // 3B0 - by COL_LAYER: "UNIDENTIFIED", "STATIC", ...
 		std::uint32_t layerDebugColors[64];   // 5B0 - BGSCollisionLayer::debugColor
-		BSFixedString unk6B0[32];             // 6B0 - the body parts' names
+		BSFixedString partNames[32];          // 6B0 - by body part, 29 in use: "OTHER", ...
 	};
 	static_assert(sizeof(bhkCollisionFilter) == 0x7B0);
 }
