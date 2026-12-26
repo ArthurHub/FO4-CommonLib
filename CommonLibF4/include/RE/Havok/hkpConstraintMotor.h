@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkHeap.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
@@ -31,6 +32,24 @@ namespace RE
 
 		// members
 		hkEnum<MotorType, std::int8_t> type;  // 10
+
+	protected:
+		/**
+		 * A block of the Havok heap that is a T: the engine has no constructor of its own for a motor. One reference, the
+		 * caller's; every constraint it is given to takes its own.
+		 */
+		template <class T>
+		[[nodiscard]] static T* CreateOnHeap(MotorType a_type)
+		{
+			auto* motor = static_cast<T*>(hkHeap::Alloc(static_cast<std::int32_t>(sizeof(T))));
+			if (motor) {
+				std::memset(static_cast<void*>(motor), 0, sizeof(T));
+				stl::emplace_vtable<T>(motor);
+				motor->memSizeAndRefCount = 0xFFFF0001;
+				motor->type = a_type;
+			}
+			return motor;
+		}
 	};
 	static_assert(sizeof(hkpConstraintMotor) == 0x18);
 
@@ -63,8 +82,25 @@ namespace RE
 		// override (hkpConstraintMotor)
 		hkpConstraintMotor* Clone() const override;  // 04
 
+		/**
+		 * One that pushes with at most a_maxForce either way. It keeps nothing of a constraint's, so many can share it.
+		 */
+		[[nodiscard]] static hkpPositionConstraintMotor* Create(float a_maxForce, float a_tau = 0.8f, float a_damping = 1.0f, float a_proportionalRecoveryVelocity = 2.0f, float a_constantRecoveryVelocity = 1.0f)
+		{
+			auto* motor = CreateOnHeap<hkpPositionConstraintMotor>(MotorType::kPosition);
+			if (motor) {
+				motor->minForce = -a_maxForce;
+				motor->maxForce = a_maxForce;
+				motor->tau = a_tau;
+				motor->damping = a_damping;
+				motor->proportionalRecoveryVelocity = a_proportionalRecoveryVelocity;
+				motor->constantRecoveryVelocity = a_constantRecoveryVelocity;
+			}
+			return motor;
+		}
+
 		// members
-		float tau;                           // 20
+		float tau;                           // 20 - 0 to 1: how much of the error a solver step corrects
 		float damping;                       // 24
 		float proportionalRecoveryVelocity;  // 28
 		float constantRecoveryVelocity;      // 2C
@@ -109,6 +145,21 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpSpringDamperConstraintMotor };
 		static constexpr auto VTABLE{ VTABLE::hkpSpringDamperConstraintMotor };
 
+		/**
+		 * One whose force is a_constant times the error, less a_damping times the speed, at most a_maxForce either way.
+		 */
+		[[nodiscard]] static hkpSpringDamperConstraintMotor* Create(float a_maxForce, float a_constant, float a_damping)
+		{
+			auto* motor = CreateOnHeap<hkpSpringDamperConstraintMotor>(MotorType::kSpringDamper);
+			if (motor) {
+				motor->minForce = -a_maxForce;
+				motor->maxForce = a_maxForce;
+				motor->springConstant = a_constant;
+				motor->springDamping = a_damping;
+			}
+			return motor;
+		}
+
 		// members
 		float springConstant;  // 20
 		float springDamping;   // 24
@@ -124,6 +175,21 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkpVelocityConstraintMotor };
 		static constexpr auto VTABLE{ VTABLE::hkpVelocityConstraintMotor };
+
+		/**
+		 * One that drives the axis at a_velocity (radians or metres a second), with at most a_maxForce either way.
+		 */
+		[[nodiscard]] static hkpVelocityConstraintMotor* Create(float a_maxForce, float a_velocity, float a_tau = 0.8f)
+		{
+			auto* motor = CreateOnHeap<hkpVelocityConstraintMotor>(MotorType::kVelocity);
+			if (motor) {
+				motor->minForce = -a_maxForce;
+				motor->maxForce = a_maxForce;
+				motor->tau = a_tau;
+				motor->velocityTarget = a_velocity;
+			}
+			return motor;
+		}
 
 		// members
 		float  tau;                                     // 20
