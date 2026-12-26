@@ -4153,4 +4153,159 @@ namespace RE
 			return func(a_ref, a_activeRef, a_opened);
 		}
 	}
+
+	/**
+	 * The story manager handled an event that waited in its queue; eventID is what BGSStoryEventManager::AddEvent returned.
+	 */
+	struct BGSEventProcessedEvent
+	{
+	public:
+		[[nodiscard]] static BSTEventSource<BGSEventProcessedEvent>* GetEventSource()
+		{
+			using func_t = decltype(&BGSEventProcessedEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::VariantID(1167364, 2201803, 0x4298F0) };  // VR: checked
+			return func();
+		}
+
+		// members
+		std::uint32_t eventID;       // 00
+		bool          startedQuest;  // 04
+	};
+	static_assert(sizeof(BGSEventProcessedEvent) == 0x08);
+
+	/**
+	 * A location loaded: the player came into it and its references are there.
+	 */
+	struct BGSLocationLoadedEvent
+	{
+	public:
+		[[nodiscard]] static BSTEventSource<BGSLocationLoadedEvent>* GetEventSource()
+		{
+			using func_t = decltype(&BGSLocationLoadedEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::VariantID(808292, 2201804, 0x429990) };  // VR: checked
+			return func();
+		}
+
+		// members
+		const BGSLocation* location;  // 00
+	};
+	static_assert(sizeof(BGSLocationLoadedEvent) == 0x08);
+
+	/**
+	 * A holotape's program sent a message to its script (Papyrus OnHolotapeChatter): a text and a number.
+	 */
+	struct HolotapeChatterEvent
+	{
+	public:
+		[[nodiscard]] static BSTEventSource<HolotapeChatterEvent>* GetEventSource()
+		{
+			using func_t = decltype(&HolotapeChatterEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(884534, 2201817) };  // VR: checked
+			return func();
+		}
+
+		// members
+		NiPointer<TESObjectREFR> terminalRef;       // 00 - what plays the holotape
+		BSFixedString            message;           // 08
+		float                    numericData;       // 10
+		NiPointer<TESObjectREFR> holotapeRef;       // 18 - null when the holotape is an inventory item
+		TESFormID                holotapeFormID;    // 20
+		std::uint16_t            holotapeUniqueID;  // 24
+	};
+	static_assert(sizeof(HolotapeChatterEvent) == 0x28);
+
+	/**
+	 * A trap began or stopped to hit something (Papyrus OnTrapHitStart and OnTrapHitStop); the velocity and the place come
+	 * with the start.
+	 */
+	struct TESTrapHitEvent
+	{
+	public:
+		enum class EventType : std::uint32_t
+		{
+			kStart = 0,
+			kStop = 1
+		};
+
+		[[nodiscard]] static BSTEventSource<TESTrapHitEvent>* GetEventSource()
+		{
+			using func_t = decltype(&TESTrapHitEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1481256, 2201877) };  // VR: checked
+			return func();
+		}
+
+		// members
+		NiPointer<TESObjectREFR>               target;        // 00
+		NiPointer<TESObjectREFR>               trap;          // 08
+		REX::EnumSet<EventType, std::uint32_t> type;          // 10
+		hkVector4f                             velocity;      // 20
+		hkVector4f                             position;      // 30
+		std::uint32_t                          materialID;    // 40
+		std::uint32_t                          motionType;    // 44
+		bool                                   isInitialHit;  // 48
+	};
+	static_assert(sizeof(TESTrapHitEvent) == 0x50);
+
+	/**
+	 * The HUD's line about an item that went into or out of the player's inventory.
+	 */
+	struct HUDInventoryChangeMessageEvent
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1513216, 2695156, 1513216, 4802447) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+
+		// members
+		TESBoundObject* object;       // 00
+		BSFixedStringCS displayName;  // 08
+		std::uint32_t   count;        // 10
+		std::uint32_t   changeType;   // 14 - 0: added
+	};
+	static_assert(sizeof(HUDInventoryChangeMessageEvent) == 0x18);
+
+	// A location was cleared: its last boss died. TESLocationClearedEvent names the location; this one has no data.
+	namespace LocationCleared
+	{
+		struct Event
+		{};
+		static_assert(std::is_empty_v<Event>);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&LocationCleared::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1481292, 2199749) };  // VR: checked
+			return func();
+		}
+	}
+
+	// Two locations were linked by a keyword, or their link was removed: a supply line between settlements, for one.
+	namespace LocationLinked
+	{
+		struct Event
+		{
+		public:
+			// members
+			BGSLocation* location;    // 00
+			BGSLocation* linkedWith;  // 08
+			BGSKeyword*  keyword;     // 10
+			bool         isLinked;    // 18 - false when the link was removed
+		};
+		static_assert(sizeof(Event) == 0x20);
+
+		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
+		{
+			using func_t = decltype(&LocationLinked::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(855681, 2199750) };  // VR: checked
+			return func();
+		}
+	}
 }

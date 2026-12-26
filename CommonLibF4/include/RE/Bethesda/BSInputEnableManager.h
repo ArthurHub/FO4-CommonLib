@@ -233,4 +233,28 @@ namespace RE
 		virtual void Unk_00();  // 00
 	};
 	static_assert(sizeof(BSInputEnableManager::IDebugNameFunctor) == 0x8);
+
+	/**
+	 * The enabled actions outside the user events changed. BSInputEnableManager sends it.
+	 */
+	class OtherEventEnabledEvent
+	{
+	public:
+		// members
+		REX::EnumSet<OtherInputEvents::OTHER_EVENT_FLAG, std::int32_t> newOtherEventFlag;  // 0
+		REX::EnumSet<OtherInputEvents::OTHER_EVENT_FLAG, std::int32_t> oldOtherEventFlag;  // 4
+		REX::EnumSet<UserEvents::SENDER_ID, std::int32_t>              senderID;           // 8
+	};
+	static_assert(sizeof(OtherEventEnabledEvent) == 0xC);
+
+	/**
+	 * An input enable layer lost its last reference and was freed. BSInputEnableManager sends it.
+	 */
+	class InputEnableLayerDestroyedEvent
+	{
+	public:
+		// members
+		std::uint32_t layerID;  // 0
+	};
+	static_assert(sizeof(InputEnableLayerDestroyedEvent) == 0x4);
 }
