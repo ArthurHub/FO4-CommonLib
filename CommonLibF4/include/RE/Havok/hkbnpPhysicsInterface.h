@@ -14,9 +14,13 @@ namespace RE
 {
 	class hkbCharacterController;
 	class hkbCharacterSetup;
+	class hkBlockStreamAllocator;
 	class hkbnpPhysicsInterface;
+	class hkCriticalSection;
 	class hknpWorld;
 	class hkRootLevelContainer;
+	class hkTaskQueue;
+	class hkThreadPool;
 	struct hkbCharacterControllerSetup;
 	struct hkbConstraintInstanceSetup;
 	struct hkbConstraintSetup;
@@ -111,18 +115,18 @@ namespace RE
 		virtual void DestroyEntity(hkReferencedObject* a_entity);  // 20
 
 		// members
-		hkRefPtr<hknpWorld> world;                        // 18
-		void*               taskQueue;                    // 20
-		void*               threadPool;                   // 28
-		void*               stepLocalAllocator;           // 30
-		hkMultiThreadCheck  multiThreadCheck;             // 38
-		std::uint32_t       pad44;                        // 44
-		void*               criticalSection;              // 48
-		hkArray<std::byte>  newRbHandles;                 // 50 - of what is not reflected
-		hkArray<std::byte>  newConstraintHandles;         // 60 - of what is not reflected
-		hkArray<std::byte>  referencedRbHandles;          // 70 - of what is not reflected
-		hkArray<std::byte>  referencedConstraintHandles;  // 80 - of what is not reflected
-		hkArray<void*>      referencedBodiesLocalFrames;  // 90
+		hkRefPtr<hknpWorld>          world;                        // 18
+		hkTaskQueue*                 taskQueue;                    // 20 - counted by hand. RETYPED: this one, the next two and criticalSection were void*
+		hkThreadPool*                threadPool;                   // 28 - counted by hand
+		hkBlockStreamAllocator*      stepLocalAllocator;           // 30
+		hkMultiThreadCheck           multiThreadCheck;             // 38
+		std::uint32_t                pad44;                        // 44
+		hkCriticalSection*           criticalSection;              // 48
+		hkArray<hkReferencedObject*> newRbHandles;                 // 50 - made since EndFrame, which lets go of them. RETYPED: this one and the next three were hkArray<std::byte>
+		hkArray<hkReferencedObject*> newConstraintHandles;         // 60 - made since EndFrame, which lets go of them
+		hkArray<hkReferencedObject*> referencedRbHandles;          // 70
+		hkArray<hkReferencedObject*> referencedConstraintHandles;  // 80
+		hkArray<void*>               referencedBodiesLocalFrames;  // 90
 	};
 	static_assert(sizeof(hkbnpPhysicsInterface) == 0xA0);
 
