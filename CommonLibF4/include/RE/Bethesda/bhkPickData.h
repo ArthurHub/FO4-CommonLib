@@ -184,12 +184,13 @@ namespace RE
 		int                 hitStatus;        // 50 — hit status code
 		hknpCollisionResult result;           // 60 — closest hit collision result (16-byte aligned)
 		hkReferencedObject* world;            // C0 — the world PickObject queried, holding one reference
-		std::uint64_t       collisionLayer;   // C8 — resolved collision layer
-		__int64             collector;        // D0 — internal collector pointer
-		int                 collectorStatus;  // D8 — collector state
-		__int16             field_DC;         // DC
-		char                field_DE;         // DE
-		char                field_DF;         // DF
+		std::uint64_t       layerMask;        // C8 — a bit per COL_LAYER, set by the caller: the cast uses a filter made of it and collisionFilter; 0: the world's own filter. RENAMED: was collisionLayer
+		__int64             collector;        // D0 — the caller's own hknpCollisionQueryCollector; 0: the closest hit
+		std::int32_t        collectorType;    // D8 — what collector is: 0 a hknpAllHitsCollector, whose hits PickObject sorts and the functions above read; 3 from the constructor. RENAMED: was collectorStatus
+		std::uint8_t        unkDC;            // DC — 1 from the constructor, no reader known
+		bool                maySkip;          // DD — true from the constructor: past the limit of picks since the last physics update PickObject returns false without a cast. No version of the game counts its picks, so it doesn't happen unless a mod does. RENAMED: DC and DD were field_DC
+		bool                wasSkipped;       // DE — PickObject left the cast out for that. RENAMED: was field_DE
+		std::uint8_t        padDF;            // DF — RENAMED: was field_DF
 		F4_HEAP_REDEFINE_NEW(bhkPickData);
 	};
 	static_assert(sizeof(bhkPickData) == 0xE0);
