@@ -853,7 +853,7 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		bool              unk00;           // 00 - true when made
-		BSShader*         shader;          // 08
+		BSShader*         shader;          // 08 - may be null
 		BSShaderProperty* shaderProperty;  // 10
 		BSGeometry*       geometry;        // 18
 		void*             unk20;           // 20
@@ -869,7 +869,7 @@ namespace RE
 		std::uint8_t      unk50;           // 50
 #else
 		void*             commandBuffer;      // 00 - what the last draw recorded, or null
-		BSShader*         shader;             // 08
+		BSShader*         shader;             // 08 - may be null
 		BSShaderProperty* shaderProperty;     // 10
 		BSGeometry*       geometry;           // 18
 		void*             instanceGroupPass;  // 20

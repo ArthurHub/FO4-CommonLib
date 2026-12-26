@@ -1410,7 +1410,8 @@ namespace RE
 	static_assert(sizeof(ManualCountdownTimer) == 0xC);
 
 	/**
-	 * The reference the player looks at and can activate, for the health shown of it; no value when there is none.
+	 * The reference the player looks at and can activate, for the health shown of it; no value when there is none, or while the
+	 * rollover gives way to the quick container. VR: only the seated mode's rollover sends it; each wand has an event of its own.
 	 */
 	class PlayerActivatePickRefEvent :
 		public BSTValueEvent<ObjectRefHandle>  // 00
