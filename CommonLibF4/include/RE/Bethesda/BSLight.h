@@ -10,6 +10,7 @@
 
 namespace RE
 {
+	class BSGeometryListCullingProcess;
 	class BSCullingGroup;
 	class BSShaderAccumulator;
 	class NiAVObject;
@@ -158,45 +159,45 @@ namespace RE
 		{
 			float      centerAndHalfExtents[6];  // Shape::kBox
 			SpotParams spot;
-		};                                                       // 0A0
-		NiPointer<NiLight>                 light;                // 0B8
-		void*                              unk0C0;               // 0C0
-		void*                              unk0C8;               // 0C8
-		std::uint64_t                      unk0D0;               // 0D0
-		void*                              unk0D8;               // 0D8
-		std::uint64_t                      unk0E0;               // 0E0
-		void*                              unk0E8;               // 0E8
-		BSTArray<BSMultiBoundNode*>        multiBoundRooms;      // 0F0
-		BSTArray<BSPortal*>                portals;              // 108
-		BSTArray<NiNode*>                  processedNodes;       // 120
-		BSPortalGraph*                     portalGraph;          // 138
-		BSCullingProcess*                  cullingProcess;       // 140
-		NiPointer<BSGeometry>              geometry;             // 148 - the light volume, see Shape
-		NiPointer<NiCamera>                camera;               // 150 - projects the gobo of a light without shadows
-		NiPointer<NiTexture>               goboTexture;          // 158
-		std::uint32_t                      addFadeNodeLock;      // 160
-		std::uint32_t                      lensFlareLastFrame;   // 164
-		std::uint32_t                      lensFlareFrameCount;  // 168
-		std::uint32_t                      lensFlareIndex;       // 16C
-		bool                               pointLight;           // 170
-		bool                               ambientLight;         // 171
-		bool                               dynamicLight;         // 172
-		bool                               portalStrict;         // 173
-		bool                               showDebugTexture;     // 174
-		bool                               affectLand;           // 175
-		bool                               affectWater;          // 176
-		bool                               lodFade;              // 177
-		bool                               specular;             // 178
-		bool                               attenuationOnly;      // 179
-		bool                               ignoreRoughness;      // 17A
-		bool                               ignoreRim;            // 17B
-		bool                               occluded;             // 17C
-		bool                               stencilVolume;        // 17D
-		bool                               temporary;            // 17E
-		std::uint8_t                       pad17F;               // 17F
-		REX::EnumSet<Shape, std::uint32_t> shape;                // 180
-		std::uint32_t                      pad184;               // 184
-		BSLensFlareRenderData*             lensFlare;            // 188
+		};                                                        // 0A0
+		NiPointer<NiLight>                 light;                 // 0B8
+		void*                              associationHead;       // 0C0 - the geometry the light touches: a list
+		void*                              associationTail;       // 0C8
+		std::uint32_t                      associationCount;      // 0D0
+		void*                              associationAllocator;  // 0D8
+		BSSpinLock                         associationLock;       // 0E0
+		void*                              unk0E8;                // 0E8
+		BSTArray<BSMultiBoundNode*>        multiBoundRooms;       // 0F0
+		BSTArray<BSPortal*>                portals;               // 108
+		BSTArray<NiNode*>                  processedNodes;        // 120
+		BSPortalGraph*                     portalGraph;           // 138
+		BSCullingProcess*                  cullingProcess;        // 140
+		NiPointer<BSGeometry>              geometry;              // 148 - the light volume, see Shape
+		NiPointer<NiCamera>                camera;                // 150 - projects the gobo of a light without shadows
+		NiPointer<NiTexture>               goboTexture;           // 158
+		std::uint32_t                      addFadeNodeLock;       // 160
+		std::uint32_t                      lensFlareLastFrame;    // 164
+		std::uint32_t                      lensFlareFrameCount;   // 168
+		std::uint32_t                      lensFlareIndex;        // 16C
+		bool                               pointLight;            // 170
+		bool                               ambientLight;          // 171
+		bool                               dynamicLight;          // 172
+		bool                               portalStrict;          // 173
+		bool                               showDebugTexture;      // 174
+		bool                               affectLand;            // 175
+		bool                               affectWater;           // 176
+		bool                               lodFade;               // 177
+		bool                               specular;              // 178
+		bool                               attenuationOnly;       // 179
+		bool                               ignoreRoughness;       // 17A
+		bool                               ignoreRim;             // 17B
+		bool                               occluded;              // 17C
+		bool                               stencilVolume;         // 17D
+		bool                               temporary;             // 17E
+		std::uint8_t                       pad17F;                // 17F
+		REX::EnumSet<Shape, std::uint32_t> shape;                 // 180
+		std::uint32_t                      pad184;                // 184
+		BSLensFlareRenderData*             lensFlare;             // 188
 
 		/**
 		 * Makes the light light the geometry of a fade node.
@@ -384,7 +385,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSShadowLight of the engine's. Its fields are not mapped.
+	 * A BSShadowLight of the engine's.
 	 */
 	class __declspec(novtable) BSShadowDirectionalLight :
 		public BSShadowLight  // 00
@@ -418,7 +419,15 @@ namespace RE
 		[[nodiscard]] std::span<float, 4> GetSplitDistances() noexcept { return REL::RelocateMember<float[4]>(this, 0x250, 0x240); }
 
 		// members
-		std::uint8_t unk200[0xE0];  // 200 (VR 1F0)
+		NiPoint3A                     acceptedDirection;      // 200 (VR 1F0)
+		NiPoint3A                     priorDirection;         // 210
+		float                         interpolationProgress;  // 220
+		std::byte                     unk224[0x2C];           // 224
+		float                         splitDistances[4];      // 250
+		std::byte                     unk260[0x60];           // 260
+		NiPointer<NiCamera>           shadowCamera;           // 2C0
+		BSGeometryListCullingProcess* cullingProcess;         // 2C8
+		bool                          unk2D0;                 // 2D0
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSShadowDirectionalLight) == 0x2D0);

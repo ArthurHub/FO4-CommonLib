@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A NiObject of the engine's. Its fields are not mapped.
+	 * A NiObject of the engine's.
 	 */
 	class __declspec(novtable) NiColorData :
 		public NiObject  // 00
@@ -15,7 +15,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiColorData };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		std::uint32_t numKeys;  // 10
+		void*         keys;     // 18 - what a key is depends on keyType
+		std::uint32_t keyType;  // 20
+		std::uint8_t  keySize;  // 24
 	};
 	static_assert(sizeof(NiColorData) == 0x28);
 }

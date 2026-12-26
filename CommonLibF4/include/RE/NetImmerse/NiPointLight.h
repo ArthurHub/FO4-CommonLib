@@ -39,7 +39,7 @@ namespace RE
 #endif
 
 	/**
-	 * A NiPointLight of the engine's. Its fields are not mapped.
+	 * A NiPointLight of the engine's.
 	 */
 	class __declspec(novtable) NiSpotLight :
 		public NiPointLight  // 00
@@ -49,7 +49,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiSpotLight };
 
 		// members
-		std::uint8_t unk190[0x20];  // 190 (VR 1D0)
+		NiPoint3 worldDir;        // 190 (VR 1D0)
+		float    outerSpotAngle;  // 19C
+		float    innerSpotAngle;  // 1A0
+		float    spotExponent;    // 1A4
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(NiSpotLight) == 0x1F0);

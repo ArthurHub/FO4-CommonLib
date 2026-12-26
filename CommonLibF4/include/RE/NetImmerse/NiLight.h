@@ -42,7 +42,7 @@ namespace RE
 #endif
 
 	/**
-	 * A NiLight of the engine's. Its fields are not mapped.
+	 * A NiLight of the engine's.
 	 */
 	class __declspec(novtable) NiDirectionalLight :
 		public NiLight  // 00
@@ -53,7 +53,8 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiDirectionalLight };
 
 		// members
-		std::uint8_t unk170[0x20];  // 170 (VR 1B0)
+		NiPoint3     direction;     // 170 (VR 1B0)
+		std::uint8_t unk17C[0x14];  // 17C
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(NiDirectionalLight) == 0x1D0);

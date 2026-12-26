@@ -10,6 +10,7 @@
 
 namespace RE
 {
+	class BSGeometrySegmentData;
 	class NiAVObject;
 	class NiNode;
 
@@ -368,7 +369,7 @@ namespace RE
 	static_assert(sizeof(BSDynPosData) == 0x20);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) NiFloatsExtraData :
 		public NiExtraData  // 00
@@ -378,7 +379,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiFloatsExtraData };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		std::uint32_t size;  // 18
+		float*        data;  // 20
 	};
 	static_assert(sizeof(NiFloatsExtraData) == 0x28);
 
@@ -395,7 +397,7 @@ namespace RE
 	static_assert(sizeof(BSEyeCenterExtraData) == 0x28);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BSFaceGenBaseMorphExtraData :
 		public NiExtraData  // 00
@@ -416,7 +418,9 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		NiPoint3*     vertexData;        // 18
+		std::uint32_t modelVertexCount;  // 20
+		std::uint32_t vertexCount;       // 24 - 0 where the shape isn't a BSDynamicTriShape
 	};
 	static_assert(sizeof(BSFaceGenBaseMorphExtraData) == 0x28);
 
@@ -603,7 +607,7 @@ namespace RE
 	static_assert(sizeof(BSPositionData) == 0x38);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BSSegmentDataStorage :
 		public NiExtraData  // 00
@@ -613,7 +617,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSSegmentDataStorage };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSGeometrySegmentData* segmentData;  // 18
 	};
 	static_assert(sizeof(BSSegmentDataStorage) == 0x20);
 
@@ -663,7 +667,7 @@ namespace RE
 	static_assert(sizeof(BSTransformExtra) == 0x60);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) NiIntegersExtraData :
 		public NiExtraData  // 00
@@ -673,7 +677,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiIntegersExtraData };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		std::uint32_t size;  // 18
+		std::int32_t* data;  // 20
 	};
 	static_assert(sizeof(NiIntegersExtraData) == 0x28);
 
@@ -690,7 +695,7 @@ namespace RE
 	static_assert(sizeof(BSWArray) == 0x28);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) NiStringsExtraData :
 		public NiExtraData  // 00
@@ -700,7 +705,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiStringsExtraData };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		std::uint32_t size;  // 18
+		char**        data;  // 20 - C strings the extra data owns
 	};
 	static_assert(sizeof(NiStringsExtraData) == 0x28);
 
@@ -798,7 +804,7 @@ namespace RE
 	namespace BSConnectPoint
 	{
 		/**
-		 * A NiExtraData of the engine's. Its fields are not mapped.
+		 * A NiExtraData of the engine's.
 		 */
 		class __declspec(novtable) Parents :
 			public NiExtraData  // 00
@@ -808,7 +814,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSConnectPoint__Parents };
 
 			// members
-			std::uint8_t unk18[0x18];  // 18
+			BSTArray<void*> points;  // 18
 		};
 		static_assert(sizeof(Parents) == 0x30);
 	}

@@ -2,11 +2,13 @@
 
 #include "RE/Bethesda/Atomic.h"
 #include "RE/NetImmerse/NiAVObject.h"
+#include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTArray.h"
 
 namespace RE
 {
+	class BSFaceGenAnimationData;
 	class __declspec(novtable) NiNode :
 		public NiAVObject  // 000
 	{
@@ -272,7 +274,7 @@ namespace RE
 #endif
 
 	/**
-	 * A NiNode of the engine's. Its fields are not mapped.
+	 * A NiNode of the engine's.
 	 */
 	class __declspec(novtable) BSFaceGenNiNode :
 		public NiNode  // 00
@@ -304,7 +306,11 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk140[0x50];  // 140 (VR 180)
+		NiMatrix3               baseRotation;          // 140 (VR 180)
+		BSFaceGenAnimationData* faceGenAnimationData;  // 170
+		float                   lastTime;              // 178
+		std::uint16_t           faceGenFlags;          // 17C
+		void*                   resourceEntry;         // 180 - a BSResource::EntryBase
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSFaceGenNiNode) == 0x1D0);

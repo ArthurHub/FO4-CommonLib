@@ -1,11 +1,13 @@
 #pragma once
 
+#include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiObject.h"
+#include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
 {
 	/**
-	 * A NiObject of the engine's. Its fields are not mapped.
+	 * A NiObject of the engine's.
 	 */
 	class __declspec(novtable) NiParticlesData :
 		public NiObject  // 00
@@ -15,7 +17,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiParticlesData };
 
 		// members
-		std::uint8_t unk10[0x80];  // 10
+		std::uint8_t  unk10[2];           // 10
+		std::uint16_t vertexCount;        // 12
+		std::uint16_t activeVertexCount;  // 14
+		std::uint8_t  unk16[0x22];        // 16
+		NiPoint3*     vertices;           // 38
+		NiColorA*     colors;             // 40
+		float*        radii;              // 48
+		float*        sizes;              // 50
+		std::uint8_t  unk58[0x38];        // 58
 	};
 	static_assert(sizeof(NiParticlesData) == 0x90);
 

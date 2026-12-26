@@ -1,11 +1,15 @@
 #pragma once
 
+#include "RE/NetImmerse/NiColor.h"
+#include "RE/NetImmerse/NiColorData.h"
+#include "RE/NetImmerse/NiFloatData.h"
 #include "RE/NetImmerse/NiObject.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
 	/**
-	 * A NiObject of the engine's. Its fields are not mapped.
+	 * A NiObject of the engine's.
 	 */
 	class __declspec(novtable) NiInterpolator :
 		public NiObject  // 00
@@ -15,7 +19,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiInterpolator };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		float lastTime;  // 10
 	};
 	static_assert(sizeof(NiInterpolator) == 0x18);
 
@@ -32,7 +36,7 @@ namespace RE
 	static_assert(sizeof(NiKeyBasedInterpolator) == 0x18);
 
 	/**
-	 * A NiKeyBasedInterpolator of the engine's. Its fields are not mapped.
+	 * A NiKeyBasedInterpolator of the engine's.
 	 */
 	class __declspec(novtable) NiColorInterpolator :
 		public NiKeyBasedInterpolator  // 00
@@ -43,7 +47,9 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiColorInterpolator };
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		NiColorA               value;      // 18
+		NiPointer<NiColorData> data;       // 28
+		std::uint32_t          lastIndex;  // 30
 	};
 	static_assert(sizeof(NiColorInterpolator) == 0x38);
 
@@ -460,7 +466,7 @@ namespace RE
 	static_assert(sizeof(NiLookAtInterpolator) == 0x68);
 
 	/**
-	 * A NiKeyBasedInterpolator of the engine's. Its fields are not mapped.
+	 * A NiKeyBasedInterpolator of the engine's.
 	 */
 	class __declspec(novtable) NiFloatInterpolator :
 		public NiKeyBasedInterpolator  // 00
@@ -471,7 +477,9 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiFloatInterpolator };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		float                  value;      // 18
+		NiPointer<NiFloatData> data;       // 20
+		std::uint32_t          lastIndex;  // 28
 	};
 	static_assert(sizeof(NiFloatInterpolator) == 0x30);
 }
