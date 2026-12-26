@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbDockingGeneratorInternalState :
 		public hkReferencedObject  // 00
@@ -15,7 +15,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbDockingGeneratorInternalState };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		float localTime;               // 10
+		float previousLocalTime;       // 14
+		float intervalStartLocalTime;  // 18
+		float intervalEndLocalTime;    // 1C
 	};
 	static_assert(sizeof(hkbDockingGeneratorInternalState) == 0x20);
 }

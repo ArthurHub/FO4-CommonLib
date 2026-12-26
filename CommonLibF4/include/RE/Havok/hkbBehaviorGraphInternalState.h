@@ -1,11 +1,16 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	class hkbNodeInternalStateInfo;
+	class hkbVariableValueSet;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbBehaviorGraphInternalState :
 		public hkReferencedObject  // 00
@@ -15,7 +20,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbBehaviorGraphInternalState };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		hkArray<hkbNodeInternalStateInfo*> nodeInternalStateInfos;  // 10
+		hkRefPtr<hkbVariableValueSet>      variableValueSet;        // 20
 	};
 	static_assert(sizeof(hkbBehaviorGraphInternalState) == 0x28);
 }

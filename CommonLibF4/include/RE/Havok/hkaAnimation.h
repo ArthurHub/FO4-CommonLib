@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkMatrix3.h"
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
@@ -10,6 +11,7 @@ namespace RE
 {
 	class hkaAnimatedReferenceFrame;
 	class hkaAnnotationTrack;
+	class hkaSkeleton;
 
 	/**
 	 * An animation clip of Havok Animation; its derived class says how its tracks are stored (type).
@@ -91,6 +93,50 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkaSplineCompressedAnimation };
 		static constexpr auto VTABLE{ VTABLE::hkaSplineCompressedAnimation };
 
+		struct AnimationCompressionParams
+		{
+		public:
+			// members
+			std::uint16_t maxFramesPerBlock;         // 00
+			hkBool        enableSampleSingleTracks;  // 02
+		};
+		static_assert(sizeof(AnimationCompressionParams) == 0x4);
+
+		struct TrackCompressionParams
+		{
+		public:
+			enum class RotationQuantization : std::uint8_t
+			{
+				kPolar32 = 0,
+				kThreecomp40 = 1,
+				kThreecomp48 = 2,
+				kThreecomp24 = 3,
+				kStraight16 = 4,
+				kUncompressed = 5
+			};
+
+			enum class ScalarQuantization : std::uint8_t
+			{
+				kBits8 = 0,
+				kBits16 = 1
+			};
+
+			// members
+			float                                      rotationTolerance;            // 00
+			float                                      translationTolerance;         // 04
+			float                                      scaleTolerance;               // 08
+			float                                      floatingTolerance;            // 0C
+			std::uint16_t                              rotationDegree;               // 10
+			std::uint16_t                              translationDegree;            // 12
+			std::uint16_t                              scaleDegree;                  // 14
+			std::uint16_t                              floatingDegree;               // 16
+			hkEnum<RotationQuantization, std::uint8_t> rotationQuantizationType;     // 18
+			hkEnum<ScalarQuantization, std::uint8_t>   translationQuantizationType;  // 19
+			hkEnum<ScalarQuantization, std::uint8_t>   scaleQuantizationType;        // 1A
+			hkEnum<ScalarQuantization, std::uint8_t>   floatQuantizationType;        // 1B
+		};
+		static_assert(sizeof(TrackCompressionParams) == 0x1C);
+
 		~hkaSplineCompressedAnimation() override;  // 00
 
 		// members
@@ -140,7 +186,7 @@ namespace RE
 	static_assert(sizeof(hkaAnimationBinding) == 0x58);
 
 	/**
-	 * A hkaAnimation of the engine's. Its fields are not mapped.
+	 * A hkaAnimation of the engine's.
 	 */
 	class __declspec(novtable) hkaLosslessCompressedAnimation :
 		public hkaAnimation  // 00
@@ -149,13 +195,30 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkaLosslessCompressedAnimation };
 		static constexpr auto VTABLE{ VTABLE::hkaLosslessCompressedAnimation };
 
+		enum class LosslessTrackType : std::int32_t
+		{
+			kClear = 0,
+			kStatic = 1,
+			kDynamic = 2
+		};
+
 		// members
-		std::uint8_t unk38[0xA8];  // 38
+		hkArray<float>         dynamicTranslations;        // 38
+		hkArray<float>         staticTranslations;         // 48
+		hkArray<std::uint64_t> translationTypeAndOffsets;  // 58
+		hkArray<hkQuaternionf> dynamicRotations;           // 68
+		hkArray<hkQuaternionf> staticRotations;            // 78
+		hkArray<std::uint16_t> rotationTypeAndOffsets;     // 88
+		hkArray<float>         dynamicScales;              // 98
+		hkArray<float>         staticScales;               // A8
+		hkArray<std::uint64_t> scaleTypeAndOffsets;        // B8
+		hkArray<float>         floats;                     // C8
+		std::int32_t           numFrames;                  // D8
 	};
 	static_assert(sizeof(hkaLosslessCompressedAnimation) == 0xE0);
 
 	/**
-	 * A hkaAnimation of the engine's. Its fields are not mapped.
+	 * A hkaAnimation of the engine's.
 	 */
 	class __declspec(novtable) hkaPredictiveCompressedAnimation :
 		public hkaAnimation  // 00
@@ -164,13 +227,68 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkaPredictiveCompressedAnimation };
 		static constexpr auto VTABLE{ VTABLE::hkaPredictiveCompressedAnimation };
 
+		enum class StorageClass : std::int32_t
+		{
+			kStatic = 0,
+			kReference = 1,
+			kDynamicRange = 2,
+			kDynamicFixed = 3
+		};
+
+		enum class IntArrayID : std::int32_t
+		{
+			kBlockOffsets = 0,
+			kFirstFloatBlockOffsets = 1,
+			kIsAnimatedBitmap = 2,
+			kIsFixedRangeBitmap = 3,
+			kDynamicBoneTrackIndex = 4,
+			kDynamicFloatTrackIndex = 5,
+			kStaticBoneTrackIndex = 6,
+			kStaticFloatTrackIndex = 7,
+			kRenormQuaternionIndex = 8,
+			kNumIntArrays = 9
+		};
+
+		enum class FloatArrayID : std::int32_t
+		{
+			kStaticValues = 0,
+			kDynamicScales = 1,
+			kDynamicOffsets = 2,
+			kNumFloatArrays = 3
+		};
+
+		struct TrackCompressionParams
+		{
+		public:
+			// members
+			float staticTranslationTolerance;   // 00
+			float staticRotationTolerance;      // 04
+			float staticScaleTolerance;         // 08
+			float staticFloatTolerance;         // 0C
+			float dynamicTranslationTolerance;  // 10
+			float dynamicRotationTolerance;     // 14
+			float dynamicScaleTolerance;        // 18
+			float dynamicFloatTolerance;        // 1C
+		};
+		static_assert(sizeof(TrackCompressionParams) == 0x20);
+
 		// members
-		std::uint8_t unk38[0x88];  // 38
+		hkArray<std::uint8_t>  compressedData;                      // 38
+		hkArray<std::uint16_t> intData;                             // 48
+		std::int32_t           intArrayOffsets[9];                  // 58
+		hkArray<float>         floatData;                           // 80
+		std::int32_t           floatArrayOffsets[3];                // 90
+		std::int32_t           numBones;                            // 9C
+		std::int32_t           numFloatSlots;                       // A0
+		std::int32_t           numFrames;                           // A4
+		std::int32_t           firstFloatBlockScaleAndOffsetIndex;  // A8
+		void*                  skeleton;                            // B0
+		std::int32_t           maxCompressedBytesPerFrame;          // B8
 	};
 	static_assert(sizeof(hkaPredictiveCompressedAnimation) == 0xC0);
 
 	/**
-	 * A hkaAnimation of the engine's. Its fields are not mapped.
+	 * A hkaAnimation of the engine's.
 	 */
 	class __declspec(novtable) hkaReferencePoseAnimation :
 		public hkaAnimation  // 00
@@ -180,12 +298,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkaReferencePoseAnimation };
 
 		// members
-		std::uint8_t unk38[0x8];  // 38
+		hkRefPtr<hkaSkeleton> skeleton;  // 38
 	};
 	static_assert(sizeof(hkaReferencePoseAnimation) == 0x40);
 
 	/**
-	 * A hkaAnimation of the engine's. Its fields are not mapped.
+	 * A hkaAnimation of the engine's.
 	 */
 	class __declspec(novtable) hkaQuantizedAnimation :
 		public hkaAnimation  // 00
@@ -194,8 +312,21 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkaQuantizedAnimation };
 		static constexpr auto VTABLE{ VTABLE::hkaQuantizedAnimation };
 
+		struct TrackCompressionParams
+		{
+		public:
+			// members
+			float rotationTolerance;     // 00
+			float translationTolerance;  // 04
+			float scaleTolerance;        // 08
+			float floatingTolerance;     // 0C
+		};
+		static_assert(sizeof(TrackCompressionParams) == 0x10);
+
 		// members
-		std::uint8_t unk38[0x20];  // 38
+		hkArray<std::uint8_t> data;      // 38
+		std::uint32_t         endian;    // 48
+		void*                 skeleton;  // 50
 	};
 	static_assert(sizeof(hkaQuantizedAnimation) == 0x58);
 }

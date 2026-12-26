@@ -1,11 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkbNode.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbLayerGeneratorInternalState :
 		public hkReferencedObject  // 00
@@ -15,7 +18,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbLayerGeneratorInternalState };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		std::int32_t                                   numActiveLayers;      // 10
+		hkArray<hkbLayerGenerator::LayerInternalState> layerInternalStates;  // 18
+		hkBool                                         initSync;             // 28
 	};
 	static_assert(sizeof(hkbLayerGeneratorInternalState) == 0x30);
 }

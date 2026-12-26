@@ -1,11 +1,12 @@
 #pragma once
 
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hknpMaterial.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hknpRefMaterial :
 		public hkReferencedObject  // 00
@@ -15,7 +16,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpRefMaterial };
 
 		// members
-		std::uint8_t unk10[0x50];  // 10
+		hknpMaterial material;  // 10
 	};
 	static_assert(sizeof(hknpRefMaterial) == 0x60);
 }

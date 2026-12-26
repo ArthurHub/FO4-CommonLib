@@ -1,11 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	struct hkbExpressionData;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbExpressionDataArray :
 		public hkReferencedObject  // 00
@@ -15,7 +18,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbExpressionDataArray };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		hkArray<hkbExpressionData> expressionsData;  // 10
 	};
 	static_assert(sizeof(hkbExpressionDataArray) == 0x20);
 }

@@ -72,7 +72,7 @@ namespace RE
 	static_assert(sizeof(hkpPositionConstraintMotor) == 0x30);
 
 	/**
-	 * A hkpLimitedForceConstraintMotor of the engine's. Its fields are not mapped.
+	 * A hkpLimitedForceConstraintMotor of the engine's.
 	 */
 	class __declspec(novtable) hkpCallbackConstraintMotor :
 		public hkpLimitedForceConstraintMotor  // 00
@@ -81,13 +81,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpCallbackConstraintMotor };
 		static constexpr auto VTABLE{ VTABLE::hkpCallbackConstraintMotor };
 
+		enum class CallbackType : std::uint32_t
+		{
+			kHavokDemoSpringDamper = 0,
+			kUser0 = 1,
+			kUser1 = 2,
+			kUser2 = 3,
+			kUser3 = 4
+		};
+
 		// members
-		std::uint8_t unk20[0x28];  // 20
+		void*                               callbackFunc;  // 20
+		hkEnum<CallbackType, std::uint32_t> callbackType;  // 28
+		std::uint64_t                       userData0;     // 30
+		std::uint64_t                       userData1;     // 38
+		std::uint64_t                       userData2;     // 40
 	};
 	static_assert(sizeof(hkpCallbackConstraintMotor) == 0x48);
 
 	/**
-	 * A hkpLimitedForceConstraintMotor of the engine's. Its fields are not mapped.
+	 * A hkpLimitedForceConstraintMotor of the engine's.
 	 */
 	class __declspec(novtable) hkpSpringDamperConstraintMotor :
 		public hkpLimitedForceConstraintMotor  // 00
@@ -97,12 +110,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkpSpringDamperConstraintMotor };
 
 		// members
-		std::uint8_t unk20[0x8];  // 20
+		float springConstant;  // 20
+		float springDamping;   // 24
 	};
 	static_assert(sizeof(hkpSpringDamperConstraintMotor) == 0x28);
 
 	/**
-	 * A hkpLimitedForceConstraintMotor of the engine's. Its fields are not mapped.
+	 * A hkpLimitedForceConstraintMotor of the engine's.
 	 */
 	class __declspec(novtable) hkpVelocityConstraintMotor :
 		public hkpLimitedForceConstraintMotor  // 00
@@ -112,7 +126,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkpVelocityConstraintMotor };
 
 		// members
-		std::uint8_t unk20[0x10];  // 20
+		float  tau;                                     // 20
+		float  velocityTarget;                          // 24
+		hkBool useVelocityTargetFromConstraintTargets;  // 28
 	};
 	static_assert(sizeof(hkpVelocityConstraintMotor) == 0x30);
 }

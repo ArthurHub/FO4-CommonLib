@@ -1,9 +1,16 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
 
 namespace RE
 {
+	class hkMemoryResourceContainer;
+	class hkMemoryResourceHandle;
+	class hkReferencedObject;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -13,6 +20,12 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkResourceBase };
 		static constexpr auto VTABLE{ VTABLE::hkResourceBase };
+
+		enum class Type : std::int32_t
+		{
+			kResource = 0,
+			kContainer = 1
+		};
 
 		// add
 		virtual void Unk_04();  // 04
@@ -44,7 +57,7 @@ namespace RE
 	static_assert(sizeof(hkResourceHandle) == 0x10);
 
 	/**
-	 * A hkResourceHandle of the engine's. Its fields are not mapped.
+	 * A hkResourceHandle of the engine's.
 	 */
 	class __declspec(novtable) hkMemoryResourceHandle :
 		public hkResourceHandle  // 00
@@ -53,8 +66,19 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkMemoryResourceHandle };
 		static constexpr auto VTABLE{ VTABLE::hkMemoryResourceHandle };
 
+		struct ExternalLink
+		{
+		public:
+			// members
+			hkStringPtr memberName;  // 00
+			hkStringPtr externalId;  // 08
+		};
+		static_assert(sizeof(ExternalLink) == 0x10);
+
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hkRefPtr<hkReferencedObject> variant;     // 10
+		hkStringPtr                  name;        // 18
+		hkArray<ExternalLink>        references;  // 20
 	};
 	static_assert(sizeof(hkMemoryResourceHandle) == 0x30);
 
@@ -84,7 +108,7 @@ namespace RE
 	static_assert(sizeof(hkResourceContainer) == 0x10);
 
 	/**
-	 * A hkResourceContainer of the engine's. Its fields are not mapped.
+	 * A hkResourceContainer of the engine's.
 	 */
 	class __declspec(novtable) hkMemoryResourceContainer :
 		public hkResourceContainer  // 00
@@ -94,7 +118,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkMemoryResourceContainer };
 
 		// members
-		std::uint8_t unk10[0x30];  // 10
+		hkStringPtr                         name;             // 10
+		hkMemoryResourceContainer*          parent;           // 18
+		hkArray<hkMemoryResourceHandle*>    resourceHandles;  // 20
+		hkArray<hkMemoryResourceContainer*> children;         // 30
 	};
 	static_assert(sizeof(hkMemoryResourceContainer) == 0x40);
 }

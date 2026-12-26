@@ -1,9 +1,12 @@
 #pragma once
 
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	struct hkGeometry;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -23,7 +26,7 @@ namespace RE
 	static_assert(sizeof(hknpExternMeshShapeGeometry) == 0x10);
 
 	/**
-	 * A hknpExternMeshShapeGeometry of the engine's. Its fields are not mapped.
+	 * A hknpExternMeshShapeGeometry of the engine's.
 	 */
 	class __declspec(novtable) hknpDefaultExternMeshShapeGeometry :
 		public hknpExternMeshShapeGeometry  // 00
@@ -33,7 +36,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpDefaultExternMeshShapeGeometry };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		alignas(0x10) hkRefPtr<hkGeometry> geometry;  // 10
 	};
 	static_assert(sizeof(hknpDefaultExternMeshShapeGeometry) == 0x20);
 }

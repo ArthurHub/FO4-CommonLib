@@ -1,12 +1,19 @@
 #pragma once
 
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkMatrix3.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkVector4.h"
+#include "RE/Havok/hkbGeneratorSyncInfo.h"
 #include "RE/Havok/hkbNode.h"
 
 namespace RE
 {
+	class hkbCustomIdSelector;
+	class hkbGenerator;
+	class hkbTransitionEffect;
+
 	/**
 	 * A generator that runs a transition of a state machine from one generator to another.
 	 */
@@ -16,6 +23,22 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkbTransitionEffect };
 		static constexpr auto VTABLE{ VTABLE::hkbTransitionEffect };
+
+		enum class SelfTransitionMode : std::int8_t
+		{
+			kContinueIfCyclicBlendIfAcyclic = 0,
+			kContinue = 1,
+			kReset = 2,
+			kBlend = 3
+		};
+
+		enum class EventMode : std::int8_t
+		{
+			kDefault = 0,
+			kProcessAll = 1,
+			kIgnoreFromGenerator = 2,
+			kIgnoreToGenerator = 3
+		};
 
 		~hkbTransitionEffect() override;  // 00
 
@@ -45,6 +68,22 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkbBlendingTransitionEffect };
 		static constexpr auto VTABLE{ VTABLE::hkbBlendingTransitionEffect };
+
+		enum class FlagBits : std::uint32_t
+		{
+			kNone = 0,
+			kIgnoreFromWorldFromModel = 1u << 0,
+			kSync = 1u << 1,
+			kIgnoreToWorldFromModel = 1u << 2,
+			kIgnoreToWorldFromModelRotation = 1u << 3
+		};
+
+		enum class EndMode : std::int8_t
+		{
+			kNone = 0,
+			kTransitionUntilEndOfFromGenerator = 1,
+			kCapDurationAtEndOfFromGenerator = 2
+		};
 
 		~hkbBlendingTransitionEffect() override;  // 00
 
@@ -89,7 +128,7 @@ namespace RE
 	static_assert(sizeof(hkbBlendingTransitionEffect) == 0x140);
 
 	/**
-	 * A hkbBlendingTransitionEffect of the engine's. Its fields are not mapped.
+	 * A hkbBlendingTransitionEffect of the engine's.
 	 */
 	class __declspec(novtable) hkbExtrapolatingTransitionEffect :
 		public hkbBlendingTransitionEffect  // 00
@@ -99,12 +138,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbExtrapolatingTransitionEffect };
 
 		// members
-		std::uint8_t unk140[0x170];  // 140
+		hkbGeneratorSyncInfo      fromGeneratorSyncInfo;       // 140
+		hkbGeneratorPartitionInfo fromGeneratorPartitionInfo;  // 1E8
+		hkQsTransformf            worldFromModel;              // 210
+		hkQsTransformf            motion;                      // 240
+		hkArray<std::byte>        pose;                        // 270 - of what is not reflected
+		hkArray<std::byte>        additivePose;                // 280 - of what is not reflected
+		hkArray<std::byte>        boneWeights;                 // 290 - of what is not reflected
+		float                     toGeneratorDuration;         // 2A0
+		hkBool                    isFromGeneratorActive;       // 2A4
+		hkBool                    gotPose;                     // 2A5
+		hkBool                    gotAdditivePose;             // 2A6
 	};
 	static_assert(sizeof(hkbExtrapolatingTransitionEffect) == 0x2B0);
 
 	/**
-	 * A hkbBlendingTransitionEffect of the engine's. Its fields are not mapped.
+	 * A hkbBlendingTransitionEffect of the engine's.
 	 */
 	class __declspec(novtable) hkbHoldFromBlendingTransitionEffect :
 		public hkbBlendingTransitionEffect  // 00
@@ -114,12 +163,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbHoldFromBlendingTransitionEffect };
 
 		// members
-		std::uint8_t unk140[0x50];  // 140
+		void*          heldFromPose;        // 140
+		std::int32_t   heldFromPoseSize;    // 148
+		hkQsTransformf heldWorldFromModel;  // 150
+		void*          heldFromSkeleton;    // 180
 	};
 	static_assert(sizeof(hkbHoldFromBlendingTransitionEffect) == 0x190);
 
 	/**
-	 * A hkbTransitionEffect of the engine's. Its fields are not mapped.
+	 * A hkbTransitionEffect of the engine's.
 	 */
 	class __declspec(novtable) hkbGeneratorTransitionEffect :
 		public hkbTransitionEffect  // 00
@@ -128,13 +180,50 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkbGeneratorTransitionEffect };
 		static constexpr auto VTABLE{ VTABLE::hkbGeneratorTransitionEffect };
 
+		enum class ToGeneratorState : std::int8_t
+		{
+			kInactive = 0,
+			kReadyForSetLocalTime = 1,
+			kReadyForApplySelfTransitionMode = 2,
+			kActive = 3
+		};
+
+		enum class Stage : std::int8_t
+		{
+			kBlendingIn = 0,
+			kPlayingTransitionGenerator = 1,
+			kBlendingOut = 2
+		};
+
+		enum class ChildState : std::int8_t
+		{
+			kFromGenerator = 0,
+			kTransitionGenerator = 1,
+			kToGenerator = 2,
+			kNone = 3
+		};
+
 		// members
-		std::uint8_t unkA8[0x30];  // A8
+		hkRefPtr<hkbGenerator>                                       transitionGenerator;            // A8
+		float                                                        blendInDuration;                // B0
+		float                                                        blendOutDuration;               // B4
+		hkBool                                                       syncToGeneratorStartTime;       // B8 - default true
+		hkEnum<ChildState, std::int8_t>                              childState;                     // B9
+		float                                                        timeInTransition;               // BC
+		float                                                        duration;                       // C0
+		float                                                        effectiveBlendInDuration;       // C4
+		float                                                        effectiveBlendOutDuration;      // C8
+		hkEnum<ToGeneratorState, std::int8_t>                        toGeneratorState;               // CC
+		hkBool                                                       echoTransitionGenerator;        // CD
+		hkEnum<hkbTransitionEffect::SelfTransitionMode, std::int8_t> toGeneratorSelfTransitionMode;  // CE
+		hkBool                                                       justActivated;                  // CF
+		hkBool                                                       updateActiveNodes;              // D0
+		hkEnum<Stage, std::int8_t>                                   stage;                          // D1
 	};
 	static_assert(sizeof(hkbGeneratorTransitionEffect) == 0xD8);
 
 	/**
-	 * A hkbTransitionEffect of the engine's. Its fields are not mapped.
+	 * A hkbTransitionEffect of the engine's.
 	 */
 	class __declspec(novtable) hkbManualSelectorTransitionEffect :
 		public hkbTransitionEffect  // 00
@@ -144,7 +233,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbManualSelectorTransitionEffect };
 
 		// members
-		std::uint8_t unkA8[0x40];  // A8
+		hkArray<hkbTransitionEffect*> transitionEffects;             // A8
+		std::uint8_t                  selectedIndex;                 // B8
+		hkRefPtr<hkbCustomIdSelector> indexSelector;                 // C0
+		std::uint8_t                  currentTransitionEffectIndex;  // C8
+		void*                         currentTransitionEffect;       // D0
+		void*                         parentStateMachine;            // D8
+		void*                         referenceBehavior;             // E0
 	};
 	static_assert(sizeof(hkbManualSelectorTransitionEffect) == 0xE8);
 }

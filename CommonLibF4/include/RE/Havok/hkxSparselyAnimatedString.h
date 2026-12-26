@@ -1,11 +1,13 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkxSparselyAnimatedString :
 		public hkReferencedObject  // 00
@@ -15,7 +17,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkxSparselyAnimatedString };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hkArray<hkStringPtr> strings;  // 10
+		hkArray<float>       times;    // 20
 	};
 	static_assert(sizeof(hkxSparselyAnimatedString) == 0x30);
 }

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
@@ -20,7 +22,7 @@ namespace RE
 	static_assert(sizeof(hknpVehicleSteering) == 0x10);
 
 	/**
-	 * A hknpVehicleSteering of the engine's. Its fields are not mapped.
+	 * A hknpVehicleSteering of the engine's.
 	 */
 	class __declspec(novtable) hknpVehicleDefaultSteering :
 		public hknpVehicleSteering  // 00
@@ -33,7 +35,9 @@ namespace RE
 		virtual void CalcMainSteeringAngle();  // 05 - PDB: hknpVehicleDefaultSteering::calcMainSteeringAngle(float,hknpVehicleInstance*,hknpVehicleDriverInput::FilteredDriverInputOutput&,hknpVehicleSteering::SteeringAnglesOutput&)
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		float           maxSteeringAngle;           // 10
+		float           maxSpeedFullSteeringAngle;  // 14
+		hkArray<hkBool> doesWheelSteer;             // 18
 	};
 	static_assert(sizeof(hknpVehicleDefaultSteering) == 0x28);
 }

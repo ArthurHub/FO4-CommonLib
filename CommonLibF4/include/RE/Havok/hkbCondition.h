@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
 
 namespace RE
 {
@@ -21,7 +22,7 @@ namespace RE
 	static_assert(sizeof(hkbCondition) == 0x10);
 
 	/**
-	 * A hkbCondition of the engine's. Its fields are not mapped.
+	 * A hkbCondition of the engine's.
 	 */
 	class __declspec(novtable) hkbExpressionCondition :
 		public hkbCondition  // 00
@@ -31,12 +32,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbExpressionCondition };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		hkStringPtr expression;             // 10
+		void*       compiledExpressionSet;  // 18
 	};
 	static_assert(sizeof(hkbExpressionCondition) == 0x20);
 
 	/**
-	 * A hkbCondition of the engine's. Its fields are not mapped.
+	 * A hkbCondition of the engine's.
 	 */
 	class __declspec(novtable) hkbScriptCondition :
 		public hkbCondition  // 00
@@ -46,12 +48,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbScriptCondition };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkStringPtr conditionScript;  // 10
 	};
 	static_assert(sizeof(hkbScriptCondition) == 0x18);
 
 	/**
-	 * A hkbCondition of the engine's. Its fields are not mapped.
+	 * A hkbCondition of the engine's.
 	 */
 	class __declspec(novtable) hkbStringCondition :
 		public hkbCondition  // 00
@@ -61,7 +63,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbStringCondition };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkStringPtr conditionString;  // 10
 	};
 	static_assert(sizeof(hkbStringCondition) == 0x18);
 }

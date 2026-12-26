@@ -1,11 +1,13 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbMirroredSkeletonInfo :
 		public hkReferencedObject  // 00
@@ -15,7 +17,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbMirroredSkeletonInfo };
 
 		// members
-		std::uint8_t unk10[0x30];  // 10
+		hkVector4f            mirrorAxis;        // 10 - default 1, 0, 0, 0
+		hkArray<std::int16_t> bonePairMap;       // 20
+		hkArray<std::int16_t> partitionPairMap;  // 30
 	};
 	static_assert(sizeof(hkbMirroredSkeletonInfo) == 0x40);
 }

@@ -1,11 +1,12 @@
 #pragma once
 
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkcdStaticTree.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	struct __declspec(novtable) hknpStaticCompoundShapeData :
 		public hkReferencedObject  // 00
@@ -15,7 +16,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpStaticCompoundShapeData };
 
 		// members
-		std::uint8_t unk10[0x30];  // 10
+		hkcdStaticTree::DefaultTreeStorage6 aabbTree;  // 10
 	};
 	static_assert(sizeof(hknpStaticCompoundShapeData) == 0x40);
 }

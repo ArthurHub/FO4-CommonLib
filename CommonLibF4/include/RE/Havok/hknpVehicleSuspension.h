@@ -1,6 +1,8 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
@@ -14,16 +16,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpVehicleSuspension };
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleSuspension };
 
+		struct SuspensionWheelParameters
+		{
+		public:
+			// members
+			hkVector4f hardpointChassisSpace;  // 00
+			hkVector4f directionChassisSpace;  // 10
+			float      length;                 // 20
+		};
+		static_assert(sizeof(SuspensionWheelParameters) == 0x30);
+
 		// add
 		virtual void CalcSuspension();  // 04 - PDB: hknpVehicleDefaultSuspension::calcSuspension(float,hknpVehicleInstance*,hknpVehicleWheelCollide::CollisionDetectionWheelOutput*,float*)
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		hkArray<SuspensionWheelParameters> wheelParams;  // 10
 	};
 	static_assert(sizeof(hknpVehicleSuspension) == 0x20);
 
 	/**
-	 * A hknpVehicleSuspension of the engine's. Its fields are not mapped.
+	 * A hknpVehicleSuspension of the engine's.
 	 */
 	class __declspec(novtable) hknpVehicleDefaultSuspension :
 		public hknpVehicleSuspension  // 00
@@ -32,8 +44,18 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpVehicleDefaultSuspension };
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDefaultSuspension };
 
+		struct WheelSpringSuspensionParameters
+		{
+		public:
+			// members
+			float strength;            // 00
+			float dampingCompression;  // 04
+			float dampingRelaxation;   // 08
+		};
+		static_assert(sizeof(WheelSpringSuspensionParameters) == 0xC);
+
 		// members
-		std::uint8_t unk20[0x10];  // 20
+		hkArray<WheelSpringSuspensionParameters> wheelSpringParams;  // 20
 	};
 	static_assert(sizeof(hknpVehicleDefaultSuspension) == 0x30);
 }

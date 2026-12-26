@@ -24,6 +24,15 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpCollisionFilter };
 		static constexpr auto VTABLE{ VTABLE::hknpCollisionFilter };
 
+		enum class Type : std::uint8_t
+		{
+			kUnknown = 0,
+			kConstraint = 1,
+			kGroup = 2,
+			kPair = 3,
+			kUser = 4
+		};
+
 		enum class FilterType : std::uint8_t
 		{
 			kUnknown = 0,
@@ -60,6 +69,16 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hknpPairCollisionFilter };
 		static constexpr auto VTABLE{ VTABLE::hknpPairCollisionFilter };
+
+		struct MapPairFilterKeyOverrideType
+		{
+		public:
+			// members
+			void*        elem;      // 00
+			std::int32_t numElems;  // 08
+			std::int32_t hashMod;   // 0C
+		};
+		static_assert(sizeof(MapPairFilterKeyOverrideType) == 0x10);
 
 		/**
 		 * A pair of bodies, the lower ID first.

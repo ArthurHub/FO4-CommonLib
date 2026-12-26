@@ -20,7 +20,7 @@ namespace RE
 	static_assert(sizeof(hknpVehicleVelocityDamper) == 0x10);
 
 	/**
-	 * A hknpVehicleVelocityDamper of the engine's. Its fields are not mapped.
+	 * A hknpVehicleVelocityDamper of the engine's.
 	 */
 	class __declspec(novtable) hknpVehicleDefaultVelocityDamper :
 		public hknpVehicleVelocityDamper  // 00
@@ -30,7 +30,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDefaultVelocityDamper };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		float normalSpinDamping;     // 10
+		float collisionSpinDamping;  // 14
+		float collisionThreshold;    // 18
 	};
 	static_assert(sizeof(hknpVehicleDefaultVelocityDamper) == 0x20);
 }

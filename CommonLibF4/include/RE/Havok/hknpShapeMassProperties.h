@@ -1,11 +1,12 @@
 #pragma once
 
+#include "RE/Havok/hkMassProperties.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	struct __declspec(novtable) hknpShapeMassProperties :
 		public hkReferencedObject  // 00
@@ -15,7 +16,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpShapeMassProperties };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		alignas(0x8) hkCompressedMassProperties compressedMassProperties;  // 10
 	};
 	static_assert(sizeof(hknpShapeMassProperties) == 0x30);
 }

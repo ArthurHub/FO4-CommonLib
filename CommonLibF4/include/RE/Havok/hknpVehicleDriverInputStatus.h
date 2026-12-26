@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
@@ -20,7 +21,7 @@ namespace RE
 	static_assert(sizeof(hknpVehicleDriverInputStatus) == 0x10);
 
 	/**
-	 * A hknpVehicleDriverInputStatus of the engine's. Its fields are not mapped.
+	 * A hknpVehicleDriverInputStatus of the engine's.
 	 */
 	class __declspec(novtable) hknpVehicleDriverInputAnalogStatus :
 		public hknpVehicleDriverInputStatus  // 00
@@ -30,7 +31,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDriverInputAnalogStatus };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		float  positionX;               // 10
+		float  positionY;               // 14
+		hkBool handbrakeButtonPressed;  // 18
+		hkBool reverseButtonPressed;    // 19
 	};
 	static_assert(sizeof(hknpVehicleDriverInputAnalogStatus) == 0x20);
 }

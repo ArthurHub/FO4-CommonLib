@@ -1,11 +1,15 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	class hclClothData;
+	class hclCollidable;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	struct __declspec(novtable) hclClothContainer :
 		public hkReferencedObject  // 00
@@ -15,7 +19,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclClothContainer };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hkArray<hclCollidable*> collidables;  // 10
+		hkArray<hclClothData*>  clothDatas;   // 20
 	};
 	static_assert(sizeof(hclClothContainer) == 0x30);
 }

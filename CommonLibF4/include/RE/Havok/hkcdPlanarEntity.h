@@ -3,12 +3,16 @@
 #include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkContainerHeapAllocator.h"
 #include "RE/Havok/hkHandle.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	class hkcdPlanarGeometryPlanesCollection;
+	class hkcdPlanarGeometryPolygonCollection;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkcdPlanarEntity :
 		public hkReferencedObject  // 00
@@ -21,12 +25,12 @@ namespace RE
 		virtual void ExtractGeometry(hkGeometry& a_geometry);  // 04
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		void* debugger;  // 10
 	};
 	static_assert(sizeof(hkcdPlanarEntity) == 0x18);
 
 	/**
-	 * A hkcdPlanarEntity of the engine's. Its fields are not mapped.
+	 * A hkcdPlanarEntity of the engine's.
 	 */
 	class __declspec(novtable) hkcdPlanarGeometry :
 		public hkcdPlanarEntity  // 00
@@ -38,12 +42,14 @@ namespace RE
 		struct VertexStorage;
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		hkRefPtr<hkcdPlanarGeometryPlanesCollection>  planes;    // 18
+		hkRefPtr<hkcdPlanarGeometryPolygonCollection> polys;     // 20
+		void*                                         vertices;  // 28
 	};
 	static_assert(sizeof(hkcdPlanarGeometry) == 0x30);
 
 	/**
-	 * A hkcdPlanarEntity of the engine's. Its fields are not mapped.
+	 * A hkcdPlanarEntity of the engine's.
 	 */
 	class __declspec(novtable) hkcdPlanarSolid :
 		public hkcdPlanarEntity  // 00
@@ -51,12 +57,39 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkcdPlanarSolid };
 		static constexpr auto VTABLE{ VTABLE::hkcdPlanarSolid };
+
+		enum class NodeTypes : std::int32_t
+		{
+			kInternal = 0,
+			kIn = 1,
+			kOut = 2,
+			kUnknown = 3,
+			kInvalid = 4,
+			kFree = 15
+		};
+
+		struct Node
+		{
+		public:
+			// members
+			std::uint32_t parent;          // 00
+			std::uint32_t left;            // 04
+			std::uint32_t right;           // 08
+			std::uint32_t nextFreeNodeId;  // 0C
+			std::uint32_t planeId;         // 10
+			std::uint32_t data;            // 14
+			std::uint32_t typeAndFlags;    // 18
+		};
+		static_assert(sizeof(Node) == 0x1C);
+
 		struct ArrayMgr;
 
 		struct NodeStorage;
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		hkRefPtr<NodeStorage>                        nodes;       // 18
+		hkRefPtr<hkcdPlanarGeometryPlanesCollection> planes;      // 20
+		std::uint32_t                                rootNodeId;  // 28
 	};
 	static_assert(sizeof(hkcdPlanarSolid) == 0x30);
 
@@ -78,7 +111,7 @@ namespace RE
 	static_assert(sizeof(hkcdVertexGeometry) == 0xDE0);
 
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	struct __declspec(novtable) hkcdPlanarSolid::NodeStorage :
 		public hkReferencedObject  // 00
@@ -88,7 +121,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkcdPlanarSolid__NodeStorage };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		hkArray<Node> storage;          // 10
+		std::uint32_t firstFreeNodeId;  // 20
 	};
 	static_assert(sizeof(hkcdPlanarSolid::NodeStorage) == 0x28);
 

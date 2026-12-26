@@ -1,6 +1,9 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
@@ -30,7 +33,7 @@ namespace RE
 	static_assert(sizeof(hkpParametricCurve) == 0x10);
 
 	/**
-	 * A hkpParametricCurve of the engine's. Its fields are not mapped.
+	 * A hkpParametricCurve of the engine's.
 	 */
 	class __declspec(novtable) hkpLinearParametricCurve :
 		public hkpParametricCurve  // 00
@@ -40,7 +43,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkpLinearParametricCurve };
 
 		// members
-		std::uint8_t unk10[0x40];  // 10
+		float               smoothingFactor;                        // 10
+		hkBool              closedLoop;                             // 14
+		hkVector4f          dirNotParallelToTangentAlongWholePath;  // 20
+		hkArray<hkVector4f> points;                                 // 30
+		hkArray<float>      distance;                               // 40
 	};
 	static_assert(sizeof(hkpLinearParametricCurve) == 0x50);
 }

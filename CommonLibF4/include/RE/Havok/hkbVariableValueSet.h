@@ -1,11 +1,16 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
+	class hkReferencedObject;
+	class hkbVariableValue;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbVariableValueSet :
 		public hkReferencedObject  // 00
@@ -15,7 +20,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbVariableValueSet };
 
 		// members
-		std::uint8_t unk10[0x30];  // 10
+		hkArray<hkbVariableValue>    wordVariableValues;     // 10
+		hkArray<hkVector4f>          quadVariableValues;     // 20
+		hkArray<hkReferencedObject*> variantVariableValues;  // 30
 	};
 	static_assert(sizeof(hkbVariableValueSet) == 0x40);
 }

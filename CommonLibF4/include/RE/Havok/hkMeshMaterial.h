@@ -1,9 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
+	class hkMeshTexture;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -37,7 +42,7 @@ namespace RE
 	static_assert(sizeof(hkMeshMaterial) == 0x10);
 
 	/**
-	 * A hkMeshMaterial of the engine's. Its fields are not mapped.
+	 * A hkMeshMaterial of the engine's.
 	 */
 	class __declspec(novtable) hkMemoryMeshMaterial :
 		public hkMeshMaterial  // 00
@@ -47,7 +52,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkMemoryMeshMaterial };
 
 		// members
-		std::uint8_t unk10[0x70];  // 10
+		hkStringPtr             materialName;        // 10
+		hkArray<hkMeshTexture*> textures;            // 18
+		hkVector4f              diffuseColor;        // 30
+		hkVector4f              ambientColor;        // 40
+		hkVector4f              specularColor;       // 50
+		hkVector4f              emissiveColor;       // 60
+		std::uint64_t           userData;            // 70
+		float                   tesselationFactor;   // 78
+		float                   displacementAmount;  // 7C
 	};
 	static_assert(sizeof(hkMemoryMeshMaterial) == 0x80);
 }

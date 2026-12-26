@@ -1,11 +1,13 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkbNode.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbManualSelectorGeneratorInternalState :
 		public hkReferencedObject  // 00
@@ -15,7 +17,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbManualSelectorGeneratorInternalState };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		std::int16_t                                   currentGeneratorIndex;     // 10
+		std::int16_t                                   generatorIndexAtActivate;  // 12
+		hkArray<hkbStateMachine::ActiveTransitionInfo> activeTransitions;         // 18
 	};
 	static_assert(sizeof(hkbManualSelectorGeneratorInternalState) == 0x28);
 }

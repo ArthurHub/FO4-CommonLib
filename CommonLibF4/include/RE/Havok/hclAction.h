@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
@@ -22,7 +23,7 @@ namespace RE
 	static_assert(sizeof(hclAction) == 0x10);
 
 	/**
-	 * A hclAction of the engine's. Its fields are not mapped.
+	 * A hclAction of the engine's.
 	 */
 	class __declspec(novtable) hclSimpleWindAction :
 		public hclAction  // 00
@@ -35,7 +36,13 @@ namespace RE
 		virtual void Unk_07();  // 07
 
 		// members
-		std::uint8_t unk10[0x40];  // 10
+		hkVector4f windDirection;  // 10
+		float      windMinSpeed;   // 20
+		float      windMaxSpeed;   // 24
+		float      windFrequency;  // 28
+		float      maximumDrag;    // 2C
+		hkVector4f airVelocity;    // 30
+		float      currentTime;    // 40
 	};
 	static_assert(sizeof(hclSimpleWindAction) == 0x50);
 

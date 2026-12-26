@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
@@ -13,6 +14,15 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hknpBroadPhaseConfig };
 		static constexpr auto VTABLE{ VTABLE::hknpBroadPhaseConfig };
+
+		struct Layer
+		{
+		public:
+			// members
+			std::uint32_t collideWithLayerMask;  // 00
+			hkBool        isVolatile;            // 04
+		};
+		static_assert(sizeof(Layer) == 0x8);
 
 		// add
 		virtual void Unk_04();                                                                                              // 04
@@ -37,7 +47,7 @@ namespace RE
 	static_assert(sizeof(hknpBSBroadPhaseConfig) == 0x48);
 
 	/**
-	 * A hknpBroadPhaseConfig of the engine's. Its fields are not mapped.
+	 * A hknpBroadPhaseConfig of the engine's.
 	 */
 	class __declspec(novtable) hknpDefaultBroadPhaseConfig :
 		public hknpBroadPhaseConfig  // 00
@@ -47,7 +57,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpDefaultBroadPhaseConfig };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hknpBroadPhaseConfig::Layer layers[4];  // 10
 	};
 	static_assert(sizeof(hknpDefaultBroadPhaseConfig) == 0x30);
 }

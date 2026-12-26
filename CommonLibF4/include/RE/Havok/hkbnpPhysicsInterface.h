@@ -1,6 +1,8 @@
 #pragma once
 
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkMultiThreadCheck.h"
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkbRagdollDriver.h"

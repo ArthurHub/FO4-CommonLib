@@ -20,7 +20,7 @@ namespace RE
 	static_assert(sizeof(hknpVehicleEngine) == 0x10);
 
 	/**
-	 * A hknpVehicleEngine of the engine's. Its fields are not mapped.
+	 * A hknpVehicleEngine of the engine's.
 	 */
 	class __declspec(novtable) hknpVehicleDefaultEngine :
 		public hknpVehicleEngine  // 00
@@ -30,7 +30,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDefaultEngine };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		float minRPM;                    // 10
+		float optRPM;                    // 14
+		float maxRPM;                    // 18
+		float maxTorque;                 // 1C
+		float torqueFactorAtMinRPM;      // 20
+		float torqueFactorAtMaxRPM;      // 24
+		float resistanceFactorAtMinRPM;  // 28
+		float resistanceFactorAtOptRPM;  // 2C
+		float resistanceFactorAtMaxRPM;  // 30
+		float clutchSlipRPM;             // 34
 	};
 	static_assert(sizeof(hknpVehicleDefaultEngine) == 0x38);
 }

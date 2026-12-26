@@ -9,6 +9,7 @@
 namespace RE
 {
 	class hknpConvexShape;
+	struct hknpShapeKeyMask;
 
 	class __declspec(novtable) hknpDecoratorShape :
 		public hknpShape  // 00
@@ -53,7 +54,7 @@ namespace RE
 	static_assert(sizeof(hknpScaledConvexShape) == 0x70);
 
 	/**
-	 * A hknpDecoratorShape of the engine's. Its fields are not mapped.
+	 * A hknpDecoratorShape of the engine's.
 	 */
 	class __declspec(novtable) hknpMaskedShape :
 		public hknpDecoratorShape  // 00
@@ -96,12 +97,15 @@ namespace RE
 		[[nodiscard]] hknpShapeKeyMask* GetMask() const noexcept { return REL::RelocateMember<hknpShapeKeyMask* const>(this, 0x40); }
 
 		// members
-		std::uint8_t unk40[0x30];  // 40
+		hknpShapeKeyMask* mask;               // 40
+		std::uint8_t      maskWrapper[0x10];  // 48 - a MaskWrapper
+		hknpShapeSignals  mutationSignals;    // 58
+		std::int32_t      maskSize;           // 68
 	};
 	static_assert(sizeof(hknpMaskedShape) == 0x70);
 
 	/**
-	 * A hknpShapeKeyMask of the engine's. Its fields are not mapped.
+	 * A hknpShapeKeyMask of the engine's.
 	 */
 	struct __declspec(novtable) hknpMaskedShape::MaskWrapper :
 		public hknpShapeKeyMask  // 00
@@ -111,7 +115,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpMaskedShape__MaskWrapper };
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		void* maskedShape;  // 08
 	};
 	static_assert(sizeof(hknpMaskedShape::MaskWrapper) == 0x10);
 }

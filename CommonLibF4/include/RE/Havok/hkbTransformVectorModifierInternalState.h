@@ -1,11 +1,12 @@
 #pragma once
 
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbTransformVectorModifierInternalState :
 		public hkReferencedObject  // 00
@@ -15,7 +16,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbTransformVectorModifierInternalState };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		hkVector4f vectorOut;  // 10
 	};
 	static_assert(sizeof(hkbTransformVectorModifierInternalState) == 0x20);
 }

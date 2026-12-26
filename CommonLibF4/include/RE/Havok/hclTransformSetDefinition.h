@@ -1,11 +1,12 @@
 #pragma once
 
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hclTransformSetDefinition :
 		public hkReferencedObject  // 00
@@ -18,7 +19,9 @@ namespace RE
 		virtual hkResult CheckTransformSetValidity(hclTransformSet* a_transformSet);  // 04
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		hkStringPtr   name;           // 10
+		std::int32_t  type;           // 18
+		std::uint32_t numTransforms;  // 1C
 	};
 	static_assert(sizeof(hclTransformSetDefinition) == 0x20);
 }

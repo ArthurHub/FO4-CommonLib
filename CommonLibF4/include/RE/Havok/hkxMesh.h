@@ -1,12 +1,16 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
 #include "RE/Havok/hkxAttributeHolder.h"
 
 namespace RE
 {
+	class hkxMeshSection;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkxMesh :
 		public hkReferencedObject  // 00
@@ -17,12 +21,13 @@ namespace RE
 		class UserChannelInfo;
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hkArray<hkxMeshSection*>  sections;          // 10
+		hkArray<UserChannelInfo*> userChannelInfos;  // 20
 	};
 	static_assert(sizeof(hkxMesh) == 0x30);
 
 	/**
-	 * A hkxAttributeHolder of the engine's. Its fields are not mapped.
+	 * A hkxAttributeHolder of the engine's.
 	 */
 	class __declspec(novtable) hkxMesh::UserChannelInfo :
 		public hkxAttributeHolder  // 00
@@ -32,7 +37,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkxMesh__UserChannelInfo };
 
 		// members
-		std::uint8_t unk20[0x10];  // 20
+		hkStringPtr name;       // 20
+		hkStringPtr className;  // 28
 	};
 	static_assert(sizeof(hkxMesh::UserChannelInfo) == 0x30);
 }

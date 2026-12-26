@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbMoveCharacterModifierInternalState :
 		public hkReferencedObject  // 00
@@ -15,7 +15,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbMoveCharacterModifierInternalState };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		float timeSinceLastModify;  // 10
 	};
 	static_assert(sizeof(hkbMoveCharacterModifierInternalState) == 0x18);
 }

@@ -1,11 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	class hknpTyremarksWheel;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hknpTyremarksInfo :
 		public hkReferencedObject  // 00
@@ -19,7 +22,9 @@ namespace RE
 		virtual void GetWheelTyremarksStrips();  // 05 - PDB: hknpTyremarksInfo::getWheelTyremarksStrips(hknpVehicleInstance*,int,hkVector4f*)
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		float                        minTyremarkEnergy;  // 10
+		float                        maxTyremarkEnergy;  // 14
+		hkArray<hknpTyremarksWheel*> tyremarksWheel;     // 18
 	};
 	static_assert(sizeof(hknpTyremarksInfo) == 0x28);
 }

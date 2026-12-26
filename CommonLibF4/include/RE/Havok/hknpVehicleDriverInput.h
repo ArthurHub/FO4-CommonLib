@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
@@ -20,7 +21,7 @@ namespace RE
 	static_assert(sizeof(hknpVehicleDriverInput) == 0x10);
 
 	/**
-	 * A hknpVehicleDriverInput of the engine's. Its fields are not mapped.
+	 * A hknpVehicleDriverInput of the engine's.
 	 */
 	class __declspec(novtable) hknpVehicleDefaultAnalogDriverInput :
 		public hknpVehicleDriverInput  // 00
@@ -36,7 +37,10 @@ namespace RE
 		virtual void CalcSteeringInput();  // 08 - PDB: hknpVehicleDefaultAnalogDriverInput::calcSteeringInput(float,hknpVehicleInstance*,hknpVehicleDriverInputAnalogStatus*,hknpVehicleDriverInput::FilteredDriverInputOutput&)
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		float  slopeChangePointX;  // 10
+		float  initialSlope;       // 14
+		float  deadZone;           // 18
+		hkBool autoReverse;        // 1C
 	};
 	static_assert(sizeof(hknpVehicleDefaultAnalogDriverInput) == 0x20);
 }

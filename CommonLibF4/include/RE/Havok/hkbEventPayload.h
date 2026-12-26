@@ -1,9 +1,15 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
+	class hkbEventPayload;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -17,7 +23,7 @@ namespace RE
 	static_assert(sizeof(hkbEventPayload) == 0x10);
 
 	/**
-	 * A hkbEventPayload of the engine's. Its fields are not mapped.
+	 * A hkbEventPayload of the engine's.
 	 */
 	class __declspec(novtable) hkbCameraShakeEventPayload :
 		public hkbEventPayload  // 00
@@ -27,12 +33,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbCameraShakeEventPayload };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		float amplitude;  // 10 - default 1
+		float halfLife;   // 14 - default 1
 	};
 	static_assert(sizeof(hkbCameraShakeEventPayload) == 0x18);
 
 	/**
-	 * A hkbEventPayload of the engine's. Its fields are not mapped.
+	 * A hkbEventPayload of the engine's.
 	 */
 	class __declspec(novtable) hkbEventPayloadList :
 		public hkbEventPayload  // 00
@@ -42,12 +49,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbEventPayloadList };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		hkArray<hkbEventPayload*> payloads;  // 10
 	};
 	static_assert(sizeof(hkbEventPayloadList) == 0x20);
 
 	/**
-	 * A hkbEventPayload of the engine's. Its fields are not mapped.
+	 * A hkbEventPayload of the engine's.
 	 */
 	class __declspec(novtable) hkbIntEventPayload :
 		public hkbEventPayload  // 00
@@ -57,12 +64,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbIntEventPayload };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		std::int32_t data;  // 10
 	};
 	static_assert(sizeof(hkbIntEventPayload) == 0x18);
 
 	/**
-	 * A hkbEventPayload of the engine's. Its fields are not mapped.
+	 * A hkbEventPayload of the engine's.
 	 */
 	class __declspec(novtable) hkbNamedEventPayload :
 		public hkbEventPayload  // 00
@@ -72,12 +79,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbNamedEventPayload };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkStringPtr name;  // 10
 	};
 	static_assert(sizeof(hkbNamedEventPayload) == 0x18);
 
 	/**
-	 * A hkbNamedEventPayload of the engine's. Its fields are not mapped.
+	 * A hkbNamedEventPayload of the engine's.
 	 */
 	class __declspec(novtable) hkbNamedIntEventPayload :
 		public hkbNamedEventPayload  // 00
@@ -87,12 +94,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbNamedIntEventPayload };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::int32_t data;  // 18
 	};
 	static_assert(sizeof(hkbNamedIntEventPayload) == 0x20);
 
 	/**
-	 * A hkbNamedEventPayload of the engine's. Its fields are not mapped.
+	 * A hkbNamedEventPayload of the engine's.
 	 */
 	class __declspec(novtable) hkbNamedRealEventPayload :
 		public hkbNamedEventPayload  // 00
@@ -102,12 +109,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbNamedRealEventPayload };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float data;  // 18
 	};
 	static_assert(sizeof(hkbNamedRealEventPayload) == 0x20);
 
 	/**
-	 * A hkbNamedEventPayload of the engine's. Its fields are not mapped.
+	 * A hkbNamedEventPayload of the engine's.
 	 */
 	class __declspec(novtable) hkbNamedStringEventPayload :
 		public hkbNamedEventPayload  // 00
@@ -117,12 +124,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbNamedStringEventPayload };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		hkStringPtr data;  // 18
 	};
 	static_assert(sizeof(hkbNamedStringEventPayload) == 0x20);
 
 	/**
-	 * A hkbEventPayload of the engine's. Its fields are not mapped.
+	 * A hkbEventPayload of the engine's.
 	 */
 	class __declspec(novtable) hkbParticleSystemEventPayload :
 		public hkbEventPayload  // 00
@@ -131,13 +138,27 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkbParticleSystemEventPayload };
 		static constexpr auto VTABLE{ VTABLE::hkbParticleSystemEventPayload };
 
+		enum class SystemType : std::uint8_t
+		{
+			kDebris = 0,
+			kDust = 1,
+			kExplosion = 2,
+			kSmoke = 3,
+			kSparks = 4
+		};
+
 		// members
-		std::uint8_t unk10[0x40];  // 10
+		hkEnum<SystemType, std::uint8_t> type;           // 10
+		std::int16_t                     emitBoneIndex;  // 12 - default -1
+		hkVector4f                       offset;         // 20
+		hkVector4f                       direction;      // 30 - default 0, 0, 1, 0
+		std::int32_t                     numParticles;   // 40 - default 100
+		float                            speed;          // 44 - default 1
 	};
 	static_assert(sizeof(hkbParticleSystemEventPayload) == 0x50);
 
 	/**
-	 * A hkbEventPayload of the engine's. Its fields are not mapped.
+	 * A hkbEventPayload of the engine's.
 	 */
 	class __declspec(novtable) hkbRealEventPayload :
 		public hkbEventPayload  // 00
@@ -147,12 +168,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbRealEventPayload };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		float data;  // 10
 	};
 	static_assert(sizeof(hkbRealEventPayload) == 0x18);
 
 	/**
-	 * A hkbEventPayload of the engine's. Its fields are not mapped.
+	 * A hkbEventPayload of the engine's.
 	 */
 	class __declspec(novtable) hkbStringEventPayload :
 		public hkbEventPayload  // 00
@@ -162,7 +183,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbStringEventPayload };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkStringPtr data;  // 10
 	};
 	static_assert(sizeof(hkbStringEventPayload) == 0x18);
 }

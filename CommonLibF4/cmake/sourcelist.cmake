@@ -562,10 +562,15 @@ set(SOURCES
 	include/RE/Bethesda/bhkRagdollPenetrationUtil.h
 	include/RE/Bethesda/bhkTTNode.h
 	include/RE/Fallout.h
+	include/RE/Havok/BSLookAtModifierBoneData.h
+	include/RE/Havok/BSSpringState.h
 	include/RE/Havok/hclAction.h
 	include/RE/Havok/hclAntiPinchConstraintInstanceData.h
+	include/RE/Havok/hclBoneSpaceDeformer.h
 	include/RE/Havok/hclBuffer.h
 	include/RE/Havok/hclBufferDefinition.h
+	include/RE/Havok/hclBufferLayout.h
+	include/RE/Havok/hclBufferUsage.h
 	include/RE/Havok/hclClothContainer.h
 	include/RE/Havok/hclClothData.h
 	include/RE/Havok/hclClothInstance.h
@@ -573,6 +578,7 @@ set(SOURCES
 	include/RE/Havok/hclCollidable.h
 	include/RE/Havok/hclConstraintSet.h
 	include/RE/Havok/hclInstantiationUtil.h
+	include/RE/Havok/hclObjectSpaceDeformer.h
 	include/RE/Havok/hclOperator.h
 	include/RE/Havok/hclShape.h
 	include/RE/Havok/hclSimClothData.h
@@ -588,6 +594,7 @@ set(SOURCES
 	include/RE/Havok/hclWorld.h
 	include/RE/Havok/hclWorldListener.h
 	include/RE/Havok/hkAabb.h
+	include/RE/Havok/hkAabbHalf.h
 	include/RE/Havok/hkArray.h
 	include/RE/Havok/hkBaseObject.h
 	include/RE/Havok/hkBaseTypes.h
@@ -595,8 +602,10 @@ set(SOURCES
 	include/RE/Havok/hkBlockStream.h
 	include/RE/Havok/hkBlockStreamAllocator.h
 	include/RE/Havok/hkBuiltinTypeRegistry.h
+	include/RE/Havok/hkClass.h
 	include/RE/Havok/hkClassNameRegistry.h
 	include/RE/Havok/hkCommandRouter.h
+	include/RE/Havok/hkContactPoint.h
 	include/RE/Havok/hkContainerDebugAllocator.h
 	include/RE/Havok/hkContainerHeapAllocator.h
 	include/RE/Havok/hkContainerTempAllocator.h
@@ -610,6 +619,8 @@ set(SOURCES
 	include/RE/Havok/hkDummySingleton.h
 	include/RE/Havok/hkError.h
 	include/RE/Havok/hkFileSystem.h
+	include/RE/Havok/hkFloat16.h
+	include/RE/Havok/hkFourTransposedPointsf.h
 	include/RE/Havok/hkFreeListArray.h
 	include/RE/Havok/hkGeometry.h
 	include/RE/Havok/hkGeometryUtils.h
@@ -619,6 +630,7 @@ set(SOURCES
 	include/RE/Havok/hkImage.h
 	include/RE/Havok/hkIndexedTransformSet.h
 	include/RE/Havok/hkInspectProcess.h
+	include/RE/Havok/hkIntRealPair.h
 	include/RE/Havok/hkIstream.h
 	include/RE/Havok/hkLifoAllocator.h
 	include/RE/Havok/hkLoader.h
@@ -626,6 +638,7 @@ set(SOURCES
 	include/RE/Havok/hkLocalFrameCollector.h
 	include/RE/Havok/hkLocalFrameGroup.h
 	include/RE/Havok/hkMap.h
+	include/RE/Havok/hkMassProperties.h
 	include/RE/Havok/hkMatrix3.h
 	include/RE/Havok/hkMatrix4.h
 	include/RE/Havok/hkMemoryAllocator.h
@@ -634,19 +647,27 @@ set(SOURCES
 	include/RE/Havok/hkMemorySystem.h
 	include/RE/Havok/hkMeshBody.h
 	include/RE/Havok/hkMeshMaterial.h
+	include/RE/Havok/hkMeshSection.h
 	include/RE/Havok/hkMeshShape.h
 	include/RE/Havok/hkMeshTexture.h
 	include/RE/Havok/hkMeshVertexBuffer.h
 	include/RE/Havok/hkMonitorStream.h
 	include/RE/Havok/hkMonitorStreamColorTable.h
+	include/RE/Havok/hkMonitorStreamFrameInfo.h
+	include/RE/Havok/hkMotionState.h
+	include/RE/Havok/hkMultiThreadCheck.h
 	include/RE/Havok/hkOArchive.h
 	include/RE/Havok/hkObjectCopier.h
 	include/RE/Havok/hkObjectWriter.h
 	include/RE/Havok/hkOstream.h
+	include/RE/Havok/hkPackedVector3.h
+	include/RE/Havok/hkPackfileHeader.h
 	include/RE/Havok/hkPackfileWriter.h
 	include/RE/Havok/hkParserBuffer.h
 	include/RE/Havok/hkProcess.h
 	include/RE/Havok/hkProcessHandler.h
+	include/RE/Havok/hkQTransformf.h
+	include/RE/Havok/hkRefCountedProperties.h
 	include/RE/Havok/hkRefPtr.h
 	include/RE/Havok/hkReferencedObject.h
 	include/RE/Havok/hkReferencedObjectLock.h
@@ -656,15 +677,18 @@ set(SOURCES
 	include/RE/Havok/hkResource.h
 	include/RE/Havok/hkResourceBase.h
 	include/RE/Havok/hkResourceMap.h
+	include/RE/Havok/hkRootLevelContainer.h
 	include/RE/Havok/hkSecondaryCommandDispatcher.h
 	include/RE/Havok/hkServerDebugDisplayHandler.h
 	include/RE/Havok/hkServerProcessHandler.h
 	include/RE/Havok/hkSet.h
 	include/RE/Havok/hkSignal.h
 	include/RE/Havok/hkSimdFloat.h
+	include/RE/Havok/hkSimpleProperty.h
 	include/RE/Havok/hkSingleton.h
 	include/RE/Havok/hkSkinnedMeshShape.h
 	include/RE/Havok/hkSocket.h
+	include/RE/Havok/hkSphere.h
 	include/RE/Havok/hkStackTracer.h
 	include/RE/Havok/hkStatisticsProcess.h
 	include/RE/Havok/hkStopwatch.h
@@ -685,7 +709,9 @@ set(SOURCES
 	include/RE/Havok/hkTrackerTypeTreeCache.h
 	include/RE/Havok/hkTypeInfoRegistry.h
 	include/RE/Havok/hkTypeManager.h
+	include/RE/Havok/hkUuid.h
 	include/RE/Havok/hkUuidPseudoRandomGenerator.h
+	include/RE/Havok/hkVariableTweakingHelper.h
 	include/RE/Havok/hkVariant.h
 	include/RE/Havok/hkVector4.h
 	include/RE/Havok/hkVersionPatchManager.h
@@ -699,6 +725,7 @@ set(SOURCES
 	include/RE/Havok/hkaAnimationContainer.h
 	include/RE/Havok/hkaAnimationControl.h
 	include/RE/Havok/hkaAnimationPreviewColorContainer.h
+	include/RE/Havok/hkaAnnotationTrack.h
 	include/RE/Havok/hkaBoneAttachment.h
 	include/RE/Havok/hkaDefaultAnimationControlMapperData.h
 	include/RE/Havok/hkaFootPlacementIkSolver.h
@@ -709,10 +736,12 @@ set(SOURCES
 	include/RE/Havok/hkaNpRagdollPenetrationDetector.h
 	include/RE/Havok/hkaSkeleton.h
 	include/RE/Havok/hkbAiControlCancelPathCommand.h
+	include/RE/Havok/hkbAiControlControlData.h
 	include/RE/Havok/hkbAiControlPathToCommand.h
 	include/RE/Havok/hkbAnimationBindingSet.h
 	include/RE/Havok/hkbAnimationBindingWithTriggers.h
 	include/RE/Havok/hkbAssetBundle.h
+	include/RE/Havok/hkbAssetBundleStringData.h
 	include/RE/Havok/hkbAssetLoader.h
 	include/RE/Havok/hkbAttachmentSetup.h
 	include/RE/Havok/hkbAuxiliaryNodeInfo.h
@@ -733,6 +762,7 @@ set(SOURCES
 	include/RE/Havok/hkbCharacterControlCommand.h
 	include/RE/Havok/hkbCharacterController.h
 	include/RE/Havok/hkbCharacterControllerDriver.h
+	include/RE/Havok/hkbCharacterControllerModifierControlData.h
 	include/RE/Havok/hkbCharacterControllerModifierInternalState.h
 	include/RE/Havok/hkbCharacterData.h
 	include/RE/Havok/hkbCharacterInfo.h
@@ -743,6 +773,7 @@ set(SOURCES
 	include/RE/Havok/hkbClientCharacterState.h
 	include/RE/Havok/hkbClipGenerator.h
 	include/RE/Havok/hkbClipGeneratorInternalState.h
+	include/RE/Havok/hkbClipTrigger.h
 	include/RE/Havok/hkbClipTriggerArray.h
 	include/RE/Havok/hkbCombineTransformsModifierInternalState.h
 	include/RE/Havok/hkbCompiledExpressionSet.h
@@ -758,19 +789,24 @@ set(SOURCES
 	include/RE/Havok/hkbDockingGeneratorInternalState.h
 	include/RE/Havok/hkbDockingTarget.h
 	include/RE/Havok/hkbEvaluateExpressionModifierInternalState.h
+	include/RE/Havok/hkbEventBase.h
 	include/RE/Havok/hkbEventDrivenModifierInternalState.h
 	include/RE/Havok/hkbEventPayload.h
 	include/RE/Havok/hkbEventRaisedInfo.h
 	include/RE/Havok/hkbEventRangeDataArray.h
 	include/RE/Havok/hkbEventsFromRangeModifierInternalState.h
+	include/RE/Havok/hkbExpressionData.h
 	include/RE/Havok/hkbExpressionDataArray.h
 	include/RE/Havok/hkbExtrapolatingTransitionEffectInternalState.h
+	include/RE/Havok/hkbFootIkControlData.h
 	include/RE/Havok/hkbFootIkDriver.h
 	include/RE/Havok/hkbFootIkDriverInfo.h
 	include/RE/Havok/hkbGeneratorOutputListener.h
+	include/RE/Havok/hkbGeneratorSyncInfo.h
 	include/RE/Havok/hkbGeneratorTransitionEffectInternalState.h
 	include/RE/Havok/hkbGetUpModifierInternalState.h
 	include/RE/Havok/hkbGetWorldFromModelModifierInternalState.h
+	include/RE/Havok/hkbHandIkControlData.h
 	include/RE/Havok/hkbHandIkDriver.h
 	include/RE/Havok/hkbHandIkDriverInfo.h
 	include/RE/Havok/hkbHandle.h
@@ -781,6 +817,7 @@ set(SOURCES
 	include/RE/Havok/hkbLookAtModifierInternalState.h
 	include/RE/Havok/hkbManualSelectorGeneratorInternalState.h
 	include/RE/Havok/hkbManualSelectorTransitionEffectInternalState.h
+	include/RE/Havok/hkbMessageLog.h
 	include/RE/Havok/hkbMirroredSkeletonInfo.h
 	include/RE/Havok/hkbModifier.h
 	include/RE/Havok/hkbMoveCharacterModifierInternalState.h
@@ -790,11 +827,13 @@ set(SOURCES
 	include/RE/Havok/hkbProjectAssetManager.h
 	include/RE/Havok/hkbProjectData.h
 	include/RE/Havok/hkbProjectStringData.h
+	include/RE/Havok/hkbRagdollControlData.h
 	include/RE/Havok/hkbRagdollDriver.h
 	include/RE/Havok/hkbRaiseEventCommand.h
 	include/RE/Havok/hkbRebuildScriptsCommand.h
 	include/RE/Havok/hkbReferencePoseGenerator.h
 	include/RE/Havok/hkbReferencedGeneratorSyncInfo.h
+	include/RE/Havok/hkbRigidBodySetup.h
 	include/RE/Havok/hkbRotateCharacterModifierInternalState.h
 	include/RE/Havok/hkbSceneModifier.h
 	include/RE/Havok/hkbScriptAssetLoader.h
@@ -808,6 +847,7 @@ set(SOURCES
 	include/RE/Havok/hkbSetWordVariableCommand.h
 	include/RE/Havok/hkbSimulationControlCommand.h
 	include/RE/Havok/hkbSimulationStateInfo.h
+	include/RE/Havok/hkbStateChooser.h
 	include/RE/Havok/hkbStateListener.h
 	include/RE/Havok/hkbStateMachineInternalState.h
 	include/RE/Havok/hkbSymbolIdMap.h
@@ -815,21 +855,26 @@ set(SOURCES
 	include/RE/Havok/hkbTransformVectorModifierInternalState.h
 	include/RE/Havok/hkbTransitionEffect.h
 	include/RE/Havok/hkbVariableBindingSet.h
+	include/RE/Havok/hkbVariableInfo.h
 	include/RE/Havok/hkbVariableValueSet.h
 	include/RE/Havok/hkbWorld.h
+	include/RE/Havok/hkbWorldEnums.h
 	include/RE/Havok/hkbnpPhysicsInterface.h
 	include/RE/Havok/hkbnpRagdollScaledSkeleton.h
 	include/RE/Havok/hkbnpRagdollSkeletonRemapData.h
 	include/RE/Havok/hkcdDynamicAabbTree.h
 	include/RE/Havok/hkcdDynamicTree.h
+	include/RE/Havok/hkcdFourAabb.h
 	include/RE/Havok/hkcdGskBase.h
 	include/RE/Havok/hkcdPlanarCsgOperand.h
 	include/RE/Havok/hkcdPlanarEntity.h
 	include/RE/Havok/hkcdPlanarGeometryPlanesCollection.h
 	include/RE/Havok/hkcdShape.h
+	include/RE/Havok/hkcdShapeType.h
 	include/RE/Havok/hkcdSimdTree.h
 	include/RE/Havok/hkcdSimdTreeUtils.h
 	include/RE/Havok/hkcdStaticAabbTree.h
+	include/RE/Havok/hkcdStaticPvs.h
 	include/RE/Havok/hkcdStaticTree.h
 	include/RE/Havok/hkcdVertex.h
 	include/RE/Havok/hkgpAbstractMesh.h
@@ -843,6 +888,7 @@ set(SOURCES
 	include/RE/Havok/hknpBSMouseSpringAction.h
 	include/RE/Havok/hknpBSShapeCodec.h
 	include/RE/Havok/hknpBSWorld.h
+	include/RE/Havok/hknpBinaryAction.h
 	include/RE/Havok/hknpBody.h
 	include/RE/Havok/hknpBodyCinfo.h
 	include/RE/Havok/hknpBodyId.h
@@ -891,8 +937,10 @@ set(SOURCES
 	include/RE/Havok/hknpGlobals.h
 	include/RE/Havok/hknpGunProjectile.h
 	include/RE/Havok/hknpMaterial.h
+	include/RE/Havok/hknpMaterialDescriptor.h
 	include/RE/Havok/hknpMaterialId.h
 	include/RE/Havok/hknpMaterialPalette.h
+	include/RE/Havok/hknpMinMaxQuadTree.h
 	include/RE/Havok/hknpModifier.h
 	include/RE/Havok/hknpMotion.h
 	include/RE/Havok/hknpMotionCinfo.h
@@ -922,6 +970,7 @@ set(SOURCES
 	include/RE/Havok/hknpSurfaceVelocity.h
 	include/RE/Havok/hknpThreadSafetyCheck.h
 	include/RE/Havok/hknpTriangleShape.h
+	include/RE/Havok/hknpTyremarkPoint.h
 	include/RE/Havok/hknpTyremarksInfo.h
 	include/RE/Havok/hknpTyremarksWheel.h
 	include/RE/Havok/hknpUniqueBodyIdHitCollector.h
@@ -941,13 +990,16 @@ set(SOURCES
 	include/RE/Havok/hknpWorldCinfo.h
 	include/RE/Havok/hknpWorldSignals.h
 	include/RE/Havok/hknpWorldSnapshot.h
+	include/RE/Havok/hkpConstraintAtom.h
 	include/RE/Havok/hkpConstraintMotor.h
 	include/RE/Havok/hkpParametricCurve.h
 	include/RE/Havok/hkpVehicleFrictionDescription.h
+	include/RE/Havok/hkpVehicleFrictionStatus.h
 	include/RE/Havok/hkxAnimatedFloat.h
 	include/RE/Havok/hkxAnimatedMatrix.h
 	include/RE/Havok/hkxAnimatedQuaternion.h
 	include/RE/Havok/hkxAnimatedVector.h
+	include/RE/Havok/hkxAttribute.h
 	include/RE/Havok/hkxAttributeHolder.h
 	include/RE/Havok/hkxEnum.h
 	include/RE/Havok/hkxIndexBuffer.h
@@ -958,6 +1010,7 @@ set(SOURCES
 	include/RE/Havok/hkxSparselyAnimatedString.h
 	include/RE/Havok/hkxVertexAnimation.h
 	include/RE/Havok/hkxVertexBuffer.h
+	include/RE/Havok/hkxVertexDescription.h
 	include/RE/NetImmerse/NiAVObject.h
 	include/RE/NetImmerse/NiAVObjectPalette.h
 	include/RE/NetImmerse/NiAccumulator.h

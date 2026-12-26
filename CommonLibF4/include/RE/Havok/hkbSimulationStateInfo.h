@@ -1,11 +1,13 @@
 #pragma once
 
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkbWorldEnums.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbSimulationStateInfo :
 		public hkReferencedObject  // 00
@@ -15,7 +17,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbSimulationStateInfo };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkEnum<hkbWorldEnums::SimulationState, std::uint8_t> simulationState;  // 10
 	};
 	static_assert(sizeof(hkbSimulationStateInfo) == 0x18);
 }

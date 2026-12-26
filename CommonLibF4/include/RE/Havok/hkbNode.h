@@ -1,23 +1,42 @@
 #pragma once
 
+#include "RE/Havok/hkAabb.h"
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkMatrix3.h"
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkStringPtr.h"
+#include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hkbBindableCollector.h"
+#include "RE/Havok/hkbEventBase.h"
+#include "RE/Havok/hkbWorldEnums.h"
 
 namespace RE
 {
+	class BSBoneSwitchGeneratorBoneData;
 	class hkbBehaviorGraph;
 	class hkbBindableCollector;
+	class hkbBlenderGeneratorChild;
+	class hkbBoneIndexArray;
+	class hkbBoneWeightArray;
 	class hkbCharacter;
+	class hkbCondition;
 	class hkbContext;
+	class hkbCustomIdSelector;
 	class hkbEventPayload;
+	class hkbGenerator;
 	class hkbGeneratorOutput;
 	class hkbGeneratorSyncInfo;
+	class hkbLayer;
+	class hkbModifier;
 	class hkbNodeInfo;
+	class hkbNodeInternalStateInfo;
+	class hkbStateListener;
 	class hkbSyncVariableSetup;
+	class hkbTransitionEffect;
 	class hkbVariableBindingSet;
+	struct hkbEventProperty;
 	struct hkbNodeChildInfo;
 
 	/**
@@ -69,6 +88,27 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkbNode };
 		static constexpr auto VTABLE{ VTABLE::hkbNode };
+
+		enum class GetChildrenFlagBits : std::uint32_t
+		{
+			kActiveOnly = 1u << 0,
+			kGeneratorsOnly = 1u << 2,
+			kIgnoreReferencedBehaviors = 1u << 3
+		};
+
+		enum class CloneState : std::int8_t
+		{
+			kDefault = 0,
+			kTemplate = 1,
+			kClone = 2
+		};
+
+		enum class TemplateOrClone : std::int32_t
+		{
+			kTemplate = 0,
+			kClone = 1
+		};
+
 		class BoundVariablesCollector;
 
 		~hkbNode() override;  // 00
@@ -144,7 +184,7 @@ namespace RE
 	static_assert(sizeof(hkbGenerator) == 0x88);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbProceduralBlenderGenerator :
 		public hkbGenerator  // 00
@@ -160,12 +200,12 @@ namespace RE
 		virtual void Cleanup();  // 21 - PDB: hkbProceduralBlenderGenerator::cleanup
 
 		// members
-		std::uint8_t unk88[0x8];  // 88
+		void* blender;  // 88
 	};
 	static_assert(sizeof(hkbProceduralBlenderGenerator) == 0x90);
 
 	/**
-	 * A hkbProceduralBlenderGenerator of the engine's. Its fields are not mapped.
+	 * A hkbProceduralBlenderGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbParametricMotionGenerator :
 		public hkbProceduralBlenderGenerator  // 00
@@ -174,13 +214,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkbParametricMotionGenerator };
 		static constexpr auto VTABLE{ VTABLE::hkbParametricMotionGenerator };
 
+		enum class MotionSpaceType : std::int8_t
+		{
+			kUnknown = 0,
+			kAngular = 1,
+			kDirectional = 2
+		};
+
 		// members
-		std::uint8_t unk90[0x60];  // 90
+		hkEnum<MotionSpaceType, std::int8_t> motionSpace;          // 90
+		hkArray<hkbGenerator*>               generators;           // 98
+		float                                xAxisParameterValue;  // A8
+		float                                yAxisParameterValue;  // AC
+		hkAabb                               paramsDomain;         // B0
+		void*                                animationSpace;       // D0
+		hkArray<std::byte>                   clipDurations;        // D8 - of what is not reflected
 	};
 	static_assert(sizeof(hkbParametricMotionGenerator) == 0xF0);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) BSBehaviorGraphSwapGenerator :
 		public hkbGenerator  // 00
@@ -190,12 +243,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSBehaviorGraphSwapGenerator };
 
 		// members
-		std::uint8_t unk88[0x18];  // 88
+		alignas(0x10) hkbGenerator* pDefaultGenerator;  // 90
 	};
 	static_assert(sizeof(BSBehaviorGraphSwapGenerator) == 0xA0);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) BSCyclicBlendTransitionGenerator :
 		public hkbGenerator  // 00
@@ -204,13 +257,35 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSCyclicBlendTransitionGenerator };
 		static constexpr auto VTABLE{ VTABLE::BSCyclicBlendTransitionGenerator };
 
+		enum class CurrentBlendMode : std::int8_t
+		{
+			kInactive = -1,
+			kDefault = 0,
+			kFrozen = 1,
+			kBlending = 2,
+			kWaitingforblending = 3,
+			kLocked = 4,
+			kLockedWaitingforblending = 5
+		};
+
 		// members
-		std::uint8_t unk88[0x98];  // 88
+		alignas(0x10) hkbGenerator* pBlenderGenerator;                                      // 90
+		hkbEventProperty                                    eventToFreezeBlendValue;        // 98
+		hkbEventProperty                                    eventToCrossBlend;              // A8
+		hkbEventProperty                                    transitionOutEvent;             // B8
+		hkbEventProperty                                    transitionInEvent;              // C8
+		float                                               fBlendParameter;                // D8
+		float                                               fTransitionDuration;            // DC - default 0.4
+		hkEnum<hkbBlendCurveUtils::BlendCurve, std::int8_t> eBlendCurve;                    // E0
+		hkArray<void*>                                      pTransitionBlenderGeneratorsA;  // E8
+		hkArray<std::byte>                                  sortedChildren;                 // F8 - of what is not reflected
+		void*                                               pTempOutput;                    // 108
+		hkEnum<CurrentBlendMode, std::int8_t>               currentMode;                    // 110
 	};
 	static_assert(sizeof(BSCyclicBlendTransitionGenerator) == 0x120);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) BSOffsetAnimationGenerator :
 		public hkbGenerator  // 00
@@ -220,12 +295,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSOffsetAnimationGenerator };
 
 		// members
-		std::uint8_t unk88[0x68];  // 88
+		alignas(0x10) hkbGenerator* pDefaultGenerator;     // 90
+		alignas(0x10) hkbGenerator* pOffsetClipGenerator;  // A0
+		float              fOffsetVariable;                // A8
+		float              fOffsetRangeStart;              // AC
+		float              fOffsetRangeEnd;                // B0 - default 1
+		hkArray<std::byte> boneOffsetA;                    // B8 - of what is not reflected
+		hkArray<std::byte> boneIndexA;                     // C8 - of what is not reflected
+		float              fCurrentPercentage;             // D8
+		std::uint32_t      iCurrentFrame;                  // DC
+		hkBool             bZeroOffset;                    // E0
+		hkBool             bOffsetValid;                   // E1
 	};
 	static_assert(sizeof(BSOffsetAnimationGenerator) == 0xF0);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) BSiStateTaggingGenerator :
 		public hkbGenerator  // 00
@@ -235,12 +320,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSiStateTaggingGenerator };
 
 		// members
-		std::uint8_t unk88[0x18];  // 88
+		alignas(0x10) hkbGenerator* pDefaultGenerator;  // 90
+		std::int32_t iStateToSetAs;                     // 98
+		std::int32_t iPriority;                         // 9C
 	};
 	static_assert(sizeof(BSiStateTaggingGenerator) == 0xA0);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbAnimatedSkeletonGenerator :
 		public hkbGenerator  // 00
@@ -250,12 +337,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbAnimatedSkeletonGenerator };
 
 		// members
-		std::uint8_t unk88[0x8];  // 88
+		void* animatedSkeleton;  // 88
 	};
 	static_assert(sizeof(hkbAnimatedSkeletonGenerator) == 0x90);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbBlenderGenerator :
 		public hkbGenerator  // 00
@@ -264,13 +351,49 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkbBlenderGenerator };
 		static constexpr auto VTABLE{ VTABLE::hkbBlenderGenerator };
 
+		enum class BlenderFlags : std::uint32_t
+		{
+			kSync = 1u << 0,
+			kSmoothGeneratorWeights = 1u << 2,
+			kDontDeactivateChildrenWithZeroWeights = 1u << 3,
+			kParametricBlend = 1u << 4,
+			kIsParametricBlendCyclic = 1u << 5,
+			kForceDensePose = 1u << 6,
+			kBlendMotionOfAdditiveAnimations = 1u << 7,
+			kUseVelocitySynchronization = 1u << 8
+		};
+
+		struct ChildInternalState
+		{
+		public:
+			// members
+			hkBool isActive;       // 00
+			hkBool syncNextFrame;  // 01
+		};
+		static_assert(sizeof(ChildInternalState) == 0x2);
+
 		// members
-		std::uint8_t unk88[0x58];  // 88
+		float                              referencePoseWeightThreshold;  // 88
+		float                              blendParameter;                // 8C
+		float                              minCyclicBlendParameter;       // 90
+		float                              maxCyclicBlendParameter;       // 94 - default 1
+		std::int16_t                       indexOfSyncMasterChild;        // 98 - default -1
+		std::int16_t                       flags;                         // 9A
+		hkBool                             subtractLastChild;             // 9C
+		hkArray<hkbBlenderGeneratorChild*> children;                      // A0
+		hkArray<ChildInternalState>        childrenInternalStates;        // B0
+		hkArray<std::byte>                 sortedChildren;                // C0 - of what is not reflected
+		float                              endIntervalWeight;             // D0
+		std::int32_t                       numActiveChildren;             // D4
+		std::int16_t                       beginIntervalIndex;            // D8
+		std::int16_t                       endIntervalIndex;              // DA
+		hkBool                             initSync;                      // DC
+		hkBool                             doSubtractiveBlend;            // DD
 	};
 	static_assert(sizeof(hkbBlenderGenerator) == 0xE0);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbDockingGenerator :
 		public hkbGenerator  // 00
@@ -279,13 +402,37 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkbDockingGenerator };
 		static constexpr auto VTABLE{ VTABLE::hkbDockingGenerator };
 
+		enum class BlendType : std::int8_t
+		{
+			kBlendIn = 0,
+			kFullOn = 1
+		};
+
+		enum class DockingFlagBits : std::uint16_t
+		{
+			kNone = 0,
+			kDockToFuturePosition = 1u << 0,
+			kOverrideMotion = 1u << 1
+		};
+
 		// members
-		std::uint8_t unk88[0x58];  // 88
+		std::int16_t                            dockingBone;             // 88 - default -1
+		hkVector4f                              translationOffset;       // 90
+		hkQuaternionf                           rotationOffset;          // A0
+		hkEnum<BlendType, std::int8_t>          blendType;               // B0
+		hkFlags<DockingFlagBits, std::uint16_t> flags;                   // B2
+		hkRefPtr<hkbGenerator>                  child;                   // B8
+		std::int32_t                            intervalStart;           // C0 - default -1
+		std::int32_t                            intervalEnd;             // C4 - default -1
+		float                                   localTime;               // C8
+		float                                   previousLocalTime;       // CC
+		float                                   intervalStartLocalTime;  // D0
+		float                                   intervalEndLocalTime;    // D4
 	};
 	static_assert(sizeof(hkbDockingGenerator) == 0xE0);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbLayerGenerator :
 		public hkbGenerator  // 00
@@ -294,13 +441,44 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkbLayerGenerator };
 		static constexpr auto VTABLE{ VTABLE::hkbLayerGenerator };
 
+		enum class LayerFlagBits : std::uint16_t
+		{
+			kFlagSync = 1
+		};
+
+		struct LayerInternalState
+		{
+		public:
+			enum class FadingState : std::int8_t
+			{
+				kNone = 0,
+				kIn = 1,
+				kOut = 2
+			};
+
+			// members
+			float                            weight;         // 00
+			float                            timeElapsed;    // 04
+			float                            onFraction;     // 08
+			hkEnum<FadingState, std::int8_t> fadingState;    // 0C
+			hkBool                           useMotion;      // 0D
+			hkBool                           syncNextFrame;  // 0E
+			hkBool                           isActive;       // 0F
+		};
+		static_assert(sizeof(LayerInternalState) == 0x10);
+
 		// members
-		std::uint8_t unk88[0x30];  // 88
+		hkArray<hkbLayer*>                    layers;                  // 88
+		std::int16_t                          indexOfSyncMasterChild;  // 98 - default -1
+		hkFlags<LayerFlagBits, std::uint16_t> flags;                   // 9A
+		std::int32_t                          numActiveLayers;         // 9C
+		hkArray<LayerInternalState>           layerInternalStates;     // A0
+		hkBool                                initSync;                // B0
 	};
 	static_assert(sizeof(hkbLayerGenerator) == 0xB8);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbManualSelectorGenerator :
 		public hkbGenerator  // 00
@@ -310,12 +488,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbManualSelectorGenerator };
 
 		// members
-		std::uint8_t unk88[0x48];  // 88
+		hkArray<hkbGenerator*>        generators;                           // 88
+		std::int16_t                  selectedGeneratorIndex;               // 98
+		hkRefPtr<hkbCustomIdSelector> indexSelector;                        // A0
+		hkBool                        selectedIndexCanChangeAfterActivate;  // A8 - default true
+		hkRefPtr<hkbTransitionEffect> generatorChangedTransitionEffect;     // B0
+		std::int16_t                  currentGeneratorIndex;                // B8
+		std::int16_t                  generatorIndexAtActivate;             // BA
+		hkArray<std::byte>            activeTransitions;                    // C0 - of what is not reflected
 	};
 	static_assert(sizeof(hkbManualSelectorGenerator) == 0xD0);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbModifierGenerator :
 		public hkbGenerator  // 00
@@ -325,12 +510,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbModifierGenerator };
 
 		// members
-		std::uint8_t unk88[0x10];  // 88
+		hkRefPtr<hkbModifier>  modifier;   // 88
+		hkRefPtr<hkbGenerator> generator;  // 90
 	};
 	static_assert(sizeof(hkbModifierGenerator) == 0x98);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbPinBonesGenerator :
 		public hkbGenerator  // 00
@@ -340,12 +526,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbPinBonesGenerator };
 
 		// members
-		std::uint8_t unk88[0x20];  // 88
+		hkRefPtr<hkbGenerator>      referenceFrameGenerator;  // 88
+		hkRefPtr<hkbGenerator>      pinnedGenerator;          // 90
+		hkRefPtr<hkbBoneIndexArray> boneIndices;              // 98
+		float                       fraction;                 // A0
 	};
 	static_assert(sizeof(hkbPinBonesGenerator) == 0xA8);
 
 	/**
-	 * A hkbBlenderGenerator of the engine's. Its fields are not mapped.
+	 * A hkbBlenderGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbPoseMatchingGenerator :
 		public hkbBlenderGenerator  // 00
@@ -354,13 +543,36 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkbPoseMatchingGenerator };
 		static constexpr auto VTABLE{ VTABLE::hkbPoseMatchingGenerator };
 
+		enum class Mode : std::int8_t
+		{
+			kMatch = 0,
+			kPlay = 1
+		};
+
 		// members
-		std::uint8_t unkE0[0x50];  // E0
+		hkQuaternionf             worldFromModelRotation;      // E0 - default 0, 0, 0, 1
+		float                     blendSpeed;                  // F0 - default 1
+		float                     minSpeedToSwitch;            // F4 - default 0.2
+		float                     minSwitchTimeNoError;        // F8 - default 0.2
+		float                     minSwitchTimeFullError;      // FC
+		std::int32_t              startPlayingEventId;         // 100 - default -1
+		std::int32_t              startMatchingEventId;        // 104 - default -1
+		std::int16_t              rootBoneIndex;               // 108 - default -1
+		std::int16_t              otherBoneIndex;              // 10A - default -1
+		std::int16_t              anotherBoneIndex;            // 10C - default -1
+		std::int16_t              pelvisIndex;                 // 10E - default -1
+		hkEnum<Mode, std::int8_t> mode;                        // 110
+		std::int32_t              currentMatch;                // 114
+		std::int32_t              bestMatch;                   // 118
+		float                     timeSinceBetterMatch;        // 11C
+		float                     error;                       // 120
+		hkBool                    resetCurrentMatchLocalTime;  // 124
+		void*                     poseMatchingUtility;         // 128
 	};
 	static_assert(sizeof(hkbPoseMatchingGenerator) == 0x130);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbRadialSelectorGenerator :
 		public hkbGenerator  // 00
@@ -369,13 +581,40 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkbRadialSelectorGenerator };
 		static constexpr auto VTABLE{ VTABLE::hkbRadialSelectorGenerator };
 
+		struct GeneratorInfo
+		{
+		public:
+			// members
+			hkbGenerator* generator;    // 00
+			float         angle;        // 08
+			float         radialSpeed;  // 0C
+		};
+		static_assert(sizeof(GeneratorInfo) == 0x10);
+
+		struct GeneratorPair
+		{
+		public:
+			// members
+			GeneratorInfo generators[2];  // 00
+			float         minAngle;       // 20
+			float         maxAngle;       // 24
+		};
+		static_assert(sizeof(GeneratorPair) == 0x28);
+
 		// members
-		std::uint8_t unk88[0x30];  // 88
+		hkArray<GeneratorPair> generatorPairs;             // 88
+		float                  angle;                      // 98
+		float                  radius;                     // 9C
+		std::int32_t           currentGeneratorPairIndex;  // A0 - default -1
+		std::int32_t           currentEndpointIndex;       // A4 - default -1
+		float                  currentFraction;            // A8
+		hkBool                 hasSetLocalTime;            // AC
+		std::int8_t            pad[4];                     // AD
 	};
 	static_assert(sizeof(hkbRadialSelectorGenerator) == 0xB8);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbScriptGenerator :
 		public hkbGenerator  // 00
@@ -385,12 +624,23 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbScriptGenerator };
 
 		// members
-		std::uint8_t unk88[0x48];  // 88
+		hkRefPtr<hkbGenerator> child;                // 88
+		hkStringPtr            onActivateScript;     // 90
+		hkStringPtr            onPreUpdateScript;    // 98
+		hkStringPtr            onGenerateScript;     // A0
+		hkStringPtr            onHandleEventScript;  // A8
+		hkStringPtr            onDeactivateScript;   // B0
+		std::int32_t           refOnActivate;        // B8
+		std::int32_t           refOnPreUpdate;       // BC
+		std::int32_t           refOnGenerate;        // C0
+		std::int32_t           refOnHandleEvent;     // C4
+		std::int32_t           refOnDeactivate;      // C8
+		float                  timeStep;             // CC
 	};
 	static_assert(sizeof(hkbScriptGenerator) == 0xD0);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) hkbStateMachine :
 		public hkbGenerator  // 00
@@ -398,6 +648,129 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkbStateMachine };
 		static constexpr auto VTABLE{ VTABLE::hkbStateMachine };
+
+		enum class StartStateMode : std::int8_t
+		{
+			kDefault = 0,
+			kSync = 1,
+			kRandom = 2,
+			kChooser = 3
+		};
+
+		enum class StateMachineSelfTransitionMode : std::int8_t
+		{
+			kNoTransition = 0,
+			kTransitionToStartState = 1,
+			kForceTransitionToStartState = 2
+		};
+
+		struct TransitionInfoReference
+		{
+		public:
+			// members
+			std::int16_t fromStateIndex;   // 00
+			std::int16_t transitionIndex;  // 02
+			std::int16_t stateMachineId;   // 04
+		};
+		static_assert(sizeof(TransitionInfoReference) == 0x6);
+
+		struct NestedStateMachineData
+		{
+		public:
+			// members
+			void* nestedStateMachine;  // 00
+			void* eventIdMap;          // 08
+		};
+		static_assert(sizeof(NestedStateMachineData) == 0x10);
+
+		struct ProspectiveTransitionInfo
+		{
+		public:
+			// members
+			TransitionInfoReference transitionInfoReference;       // 00
+			TransitionInfoReference transitionInfoReferenceForTE;  // 06
+			std::int32_t            toStateId;                     // 0C
+		};
+		static_assert(sizeof(ProspectiveTransitionInfo) == 0x10);
+
+		struct TimeInterval
+		{
+		public:
+			// members
+			std::int32_t enterEventId;  // 00
+			std::int32_t exitEventId;   // 04
+			float        enterTime;     // 08
+			float        exitTime;      // 0C
+		};
+		static_assert(sizeof(TimeInterval) == 0x10);
+
+		struct DelayedTransitionInfo
+		{
+		public:
+			// members
+			ProspectiveTransitionInfo delayedTransition;                         // 00
+			float                     timeDelayed;                               // 10
+			hkBool                    isDelayedTransitionReturnToPreviousState;  // 14
+			hkBool                    wasInAbutRangeLastFrame;                   // 15
+		};
+		static_assert(sizeof(DelayedTransitionInfo) == 0x18);
+
+		struct ActiveTransitionInfo
+		{
+		public:
+			// members
+			void*                     transitionEffect;                   // 00
+			hkbNodeInternalStateInfo* transitionEffectInternalStateInfo;  // 08
+			TransitionInfoReference   transitionInfoReference;            // 10
+			TransitionInfoReference   transitionInfoReferenceForTE;       // 16
+			std::int32_t              fromStateId;                        // 1C
+			std::int32_t              toStateId;                          // 20
+			hkBool                    isReturnToPreviousState;            // 24
+		};
+		static_assert(sizeof(ActiveTransitionInfo) == 0x28);
+
+		struct TransitionInfo
+		{
+		public:
+			enum class TransitionFlags : std::int16_t
+			{
+				kUseTriggerInterval = 1 << 0,
+				kUseInitiateInterval = 1 << 1,
+				kUninterruptibleWhilePlaying = 1 << 2,
+				kUninterruptibleWhileDelayed = 1 << 3,
+				kDelayStateChange = 1 << 4,
+				kDisabled = 1 << 5,
+				kDisallowReturnToPreviousState = 1 << 6,
+				kDisallowRandomTransition = 1 << 7,
+				kDisableCondition = 1 << 8,
+				kAllowSelfTransitionByTransitionFromAnyState = 1 << 9,
+				kIsGlobalWildcard = 1 << 10,
+				kIsLocalWildcard = 1 << 11,
+				kFromNestedStateIdIsValid = 1 << 12,
+				kToNestedStateIdIsValid = 1 << 13,
+				kAbutAtEndOfFromGenerator = 1 << 14
+			};
+
+			enum class InternalFlagBits : std::uint32_t
+			{
+				kTriggerInterval = 1u << 0,
+				kInitiateInterval = 1u << 1
+			};
+
+			// members
+			TimeInterval                           triggerInterval;    // 00
+			TimeInterval                           initiateInterval;   // 10
+			hkbTransitionEffect*                   transition;         // 20
+			hkbCondition*                          condition;          // 28
+			std::int32_t                           eventId;            // 30
+			std::int32_t                           toStateId;          // 34
+			std::int32_t                           fromNestedStateId;  // 38
+			std::int32_t                           toNestedStateId;    // 3C
+			std::int16_t                           priority;           // 40
+			hkFlags<TransitionFlags, std::int16_t> flags;              // 42
+		};
+		static_assert(sizeof(TransitionInfo) == 0x48);
+
 		class EventPropertyArray;
 		class TransitionInfoArray;
 
@@ -424,12 +797,40 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk88[0xC0];  // 88
+		hkbEvent                                            eventToSendWhenStateOrTransitionChanges;  // 88
+		hkRefPtr<hkbCustomIdSelector>                       startStateIdSelector;                     // A0
+		std::int32_t                                        startStateId;                             // A8
+		std::int32_t                                        returnToPreviousStateEventId;             // AC
+		std::int32_t                                        randomTransitionEventId;                  // B0
+		std::int32_t                                        transitionToNextHigherStateEventId;       // B4 - default -1
+		std::int32_t                                        transitionToNextLowerStateEventId;        // B8 - default -1
+		std::int32_t                                        syncVariableIndex;                        // BC - default -1
+		std::int32_t                                        currentStateId;                           // C0
+		hkBool                                              wrapAroundStateId;                        // C4 - default true
+		std::int8_t                                         maxSimultaneousTransitions;               // C5 - default 32
+		hkEnum<StartStateMode, std::int8_t>                 startStateMode;                           // C6
+		hkEnum<StateMachineSelfTransitionMode, std::int8_t> selfTransitionMode;                       // C7
+		hkBool                                              isActive;                                 // C8
+		hkArray<StateInfo*>                                 states;                                   // D0
+		hkRefPtr<TransitionInfoArray>                       wildcardTransitions;                      // E0
+		void*                                               stateIdToIndexMap;                        // E8
+		hkArray<ActiveTransitionInfo>                       activeTransitions;                        // F0
+		hkArray<std::byte>                                  transitionFlags;                          // 100 - of what is not reflected
+		hkArray<std::byte>                                  wildcardTransitionFlags;                  // 110 - of what is not reflected
+		hkArray<DelayedTransitionInfo>                      delayedTransitions;                       // 120
+		float                                               timeInState;                              // 130
+		float                                               lastLocalTime;                            // 134
+		std::int32_t                                        previousStateId;                          // 138
+		std::int32_t                                        nextStartStateIndexOverride;              // 13C
+		hkBool                                              stateOrTransitionChanged;                 // 140
+		hkBool                                              echoNextUpdate;                           // 141
+		hkBool                                              hasEventlessWildcardTransitions;          // 142
+		std::uint16_t                                       sCurrentStateIndexAndEntered;             // 144
 	};
 	static_assert(sizeof(hkbStateMachine) == 0x148);
 
 	/**
-	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 * A hkbBindable of the engine's.
 	 */
 	class __declspec(novtable) hkbBlenderGeneratorChild :
 		public hkbBindable  // 00
@@ -439,12 +840,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbBlenderGeneratorChild };
 
 		// members
-		std::uint8_t unk30[0x20];  // 30
+		alignas(0x10) hkbGenerator* generator;              // 30
+		hkRefPtr<hkbBoneWeightArray> boneWeights;           // 38
+		float                        weight;                // 40
+		float                        worldFromModelWeight;  // 44 - default 1
 	};
 	static_assert(sizeof(hkbBlenderGeneratorChild) == 0x50);
 
 	/**
-	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 * A hkbBindable of the engine's.
 	 */
 	class __declspec(novtable) hkbBoneIndexArray :
 		public hkbBindable  // 00
@@ -454,12 +858,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbBoneIndexArray };
 
 		// members
-		std::uint8_t unk30[0x10];  // 30
+		hkArray<std::int16_t> boneIndices;  // 30
 	};
 	static_assert(sizeof(hkbBoneIndexArray) == 0x40);
 
 	/**
-	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 * A hkbBindable of the engine's.
 	 */
 	class __declspec(novtable) hkbBoneWeightArray :
 		public hkbBindable  // 00
@@ -469,12 +873,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbBoneWeightArray };
 
 		// members
-		std::uint8_t unk30[0x10];  // 30
+		hkArray<float> boneWeights;  // 30
 	};
 	static_assert(sizeof(hkbBoneWeightArray) == 0x40);
 
 	/**
-	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 * A hkbBindable of the engine's.
 	 */
 	class __declspec(novtable) hkbJigglerGroup :
 		public hkbBindable  // 00
@@ -484,12 +888,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbJigglerGroup };
 
 		// members
-		std::uint8_t unk30[0x28];  // 30
+		hkRefPtr<hkbBoneIndexArray> boneIndices;             // 30
+		float                       mass;                    // 38 - default 1
+		float                       stiffness;               // 3C - default 100
+		float                       damping;                 // 40 - default 1
+		float                       maxElongation;           // 44 - default 1
+		float                       maxCompression;          // 48 - default 0.5
+		hkBool                      propagateToChildren;     // 4C - default true
+		hkBool                      affectSiblings;          // 4D
+		hkBool                      rotateBonesForSkinning;  // 4E
+		hkBool                      pad[5];                  // 4F
 	};
 	static_assert(sizeof(hkbJigglerGroup) == 0x58);
 
 	/**
-	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 * A hkbBindable of the engine's.
 	 */
 	class __declspec(novtable) hkbLayer :
 		public hkbBindable  // 00
@@ -499,12 +912,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbLayer };
 
 		// members
-		std::uint8_t unk30[0x30];  // 30
+		alignas(0x10) hkbGenerator* generator;                // 30
+		float                        weight;                  // 38 - default 1
+		hkRefPtr<hkbBoneWeightArray> boneWeights;             // 40
+		float                        fadeInDuration;          // 48
+		float                        fadeOutDuration;         // 4C
+		std::int32_t                 onEventId;               // 50 - default -1
+		std::int32_t                 offEventId;              // 54 - default -1
+		hkBool                       onByDefault;             // 58
+		hkBool                       useMotion;               // 59 - default true
+		hkBool                       forceFullFadeDurations;  // 5A
 	};
 	static_assert(sizeof(hkbLayer) == 0x60);
 
 	/**
-	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 * A hkbBindable of the engine's.
 	 */
 	class __declspec(novtable) hkbStateMachine::StateInfo :
 		public hkbBindable  // 00
@@ -514,12 +936,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbStateMachine__StateInfo };
 
 		// members
-		std::uint8_t unk30[0x48];  // 30
+		hkArray<hkbStateListener*>    listeners;                // 30
+		hkRefPtr<EventPropertyArray>  enterNotifyEvents;        // 40
+		hkRefPtr<EventPropertyArray>  exitNotifyEvents;         // 48
+		hkRefPtr<TransitionInfoArray> transitions;              // 50
+		hkRefPtr<hkbGenerator>        generator;                // 58
+		hkStringPtr                   name;                     // 60
+		std::int32_t                  stateId;                  // 68
+		float                         probability;              // 6C - default 1
+		hkBool                        enable;                   // 70 - default true
+		hkBool                        hasEventlessTransitions;  // 71
 	};
 	static_assert(sizeof(hkbStateMachine::StateInfo) == 0x78);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) BGSGamebryoSequenceGenerator :
 		public hkbGenerator  // 00
@@ -528,13 +959,34 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSGamebryoSequenceGenerator };
 		static constexpr auto VTABLE{ VTABLE::BGSGamebryoSequenceGenerator };
 
+		enum class BlendModeFunction : std::int8_t
+		{
+			kNone = 0,
+			kPercent = 1,
+			kOneMinusPercent = 2
+		};
+
+		enum class UseTimeVariable : std::int8_t
+		{
+			kNotUsingTimePercentage = 0,
+			kUsingTimePercentage = 1
+		};
+
 		// members
-		std::uint8_t unk88[0x30];  // 88
+		const char*                            pSequence;           // 88
+		hkEnum<BlendModeFunction, std::int8_t> eBlendModeFunction;  // 90
+		float                                  fPercent;            // 94
+		hkEnum<UseTimeVariable, std::int8_t>   eUseTimePercentage;  // 98
+		float                                  fTimePercent;        // 9C
+		hkArray<std::byte>                     events;              // A0 - of what is not reflected
+		float                                  fTime;               // B0
+		hkBool                                 bDelayedActivate;    // B4
+		hkBool                                 bLooping;            // B5
 	};
 	static_assert(sizeof(BGSGamebryoSequenceGenerator) == 0xB8);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) BSBoneSwitchGenerator :
 		public hkbGenerator  // 00
@@ -544,12 +996,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSBoneSwitchGenerator };
 
 		// members
-		std::uint8_t unk88[0x28];  // 88
+		alignas(0x10) hkbGenerator* pDefaultGenerator;      // 90
+		hkArray<BSBoneSwitchGeneratorBoneData*> childrenA;  // 98
 	};
 	static_assert(sizeof(BSBoneSwitchGenerator) == 0xB0);
 
 	/**
-	 * A hkbBindable of the engine's. Its fields are not mapped.
+	 * A hkbBindable of the engine's.
 	 */
 	class __declspec(novtable) BSBoneSwitchGeneratorBoneData :
 		public hkbBindable  // 00
@@ -559,12 +1012,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSBoneSwitchGeneratorBoneData };
 
 		// members
-		std::uint8_t unk30[0x10];  // 30
+		alignas(0x10) hkbGenerator* pGenerator;     // 30
+		hkRefPtr<hkbBoneWeightArray> spBoneWeight;  // 38
 	};
 	static_assert(sizeof(BSBoneSwitchGeneratorBoneData) == 0x40);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) BSRetargetBodyBlend :
 		public hkbGenerator  // 00
@@ -574,12 +1028,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSRetargetBodyBlend };
 
 		// members
-		std::uint8_t unk88[0x28];  // 88
+		alignas(0x10) hkbGenerator* pDefaultGenerator;  // 90
+		alignas(0x10) hkbGenerator* pTargetGenerator;   // A0
 	};
 	static_assert(sizeof(BSRetargetBodyBlend) == 0xB0);
 
 	/**
-	 * A hkbGenerator of the engine's. Its fields are not mapped.
+	 * A hkbGenerator of the engine's.
 	 */
 	class __declspec(novtable) DynamicAnimationTaggingGenerator :
 		public hkbGenerator  // 00
@@ -589,7 +1044,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::DynamicAnimationTaggingGenerator };
 
 		// members
-		std::uint8_t unk88[0x18];  // 88
+		alignas(0x10) hkbGenerator* pDefaultGenerator;  // 90
 	};
 	static_assert(sizeof(DynamicAnimationTaggingGenerator) == 0xA0);
 
@@ -624,7 +1079,7 @@ namespace RE
 	static_assert(sizeof(hkbNode::BoundVariablesCollector) == 0x10);
 
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbStateMachine::EventPropertyArray :
 		public hkReferencedObject  // 00
@@ -634,12 +1089,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbStateMachine__EventPropertyArray };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		hkArray<hkbEventProperty> events;  // 10
 	};
 	static_assert(sizeof(hkbStateMachine::EventPropertyArray) == 0x20);
 
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbStateMachine::TransitionInfoArray :
 		public hkReferencedObject  // 00
@@ -649,7 +1104,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbStateMachine__TransitionInfoArray };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		hkArray<TransitionInfo> transitions;                // 10
+		hkBool                  hasEventlessTransitions;    // 20
+		hkBool                  hasTimeBoundedTransitions;  // 21
 	};
 	static_assert(sizeof(hkbStateMachine::TransitionInfoArray) == 0x28);
 }

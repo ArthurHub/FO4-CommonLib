@@ -1,11 +1,12 @@
 #pragma once
 
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbAiControlPathToCommand :
 		public hkReferencedObject  // 00
@@ -15,7 +16,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbAiControlPathToCommand };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		std::uint64_t characterId;  // 10
+		hkVector4f    goalPoint;    // 20
 	};
 	static_assert(sizeof(hkbAiControlPathToCommand) == 0x30);
 }

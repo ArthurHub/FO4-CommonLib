@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
@@ -20,7 +21,7 @@ namespace RE
 	static_assert(sizeof(hknpVehicleTransmission) == 0x10);
 
 	/**
-	 * A hknpVehicleTransmission of the engine's. Its fields are not mapped.
+	 * A hknpVehicleTransmission of the engine's.
 	 */
 	class __declspec(novtable) hknpVehicleDefaultTransmission :
 		public hknpVehicleTransmission  // 00
@@ -37,7 +38,13 @@ namespace RE
 		virtual void Unk_09();                     // 09
 
 		// members
-		std::uint8_t unk10[0x38];  // 10
+		float          downshiftRPM;              // 10
+		float          upshiftRPM;                // 14
+		float          primaryTransmissionRatio;  // 18
+		float          clutchDelayTime;           // 1C
+		float          reverseGearRatio;          // 20
+		hkArray<float> gearsRatio;                // 28
+		hkArray<float> wheelsTorqueRatio;         // 38
 	};
 	static_assert(sizeof(hknpVehicleDefaultTransmission) == 0x48);
 }

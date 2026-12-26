@@ -1,14 +1,18 @@
 #pragma once
 
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBitField.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hknpCompositeShape.h"
 #include "RE/Havok/hknpCompressedMeshShapeData.h"
 
 namespace RE
 {
+	struct hknpCompressedMeshShapeData;
+
 	/**
 	 * A compressed triangle mesh, the shape of most static world geometry (hknpShapeType::Enum::kCompressedMesh). Made from
-	 * a hknpCompressedMeshShapeCinfo while a mesh loads; its members past the composite base are not named yet.
+	 * a hknpCompressedMeshShapeCinfo while a mesh loads.
 	 */
 	class __declspec(novtable) hknpCompressedMeshShape :
 		public hknpCompositeShape  // 00

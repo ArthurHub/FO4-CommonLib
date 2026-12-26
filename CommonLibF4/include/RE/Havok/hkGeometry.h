@@ -17,6 +17,12 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkGeometry };
 		static constexpr auto VTABLE{ VTABLE::hkGeometry };
 
+		enum class GeometryType : std::int32_t
+		{
+			kStatic = 0,
+			kDynamicVertices = 1
+		};
+
 		/**
 		 * Three indices into vertices, and the material.
 		 */

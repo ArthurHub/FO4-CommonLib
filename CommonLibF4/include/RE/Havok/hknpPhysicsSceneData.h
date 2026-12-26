@@ -1,11 +1,16 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	class hknpRefWorldCinfo;
+	struct hknpPhysicsSystemData;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hknpPhysicsSceneData :
 		public hkReferencedObject  // 00
@@ -15,7 +20,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpPhysicsSceneData };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		hkArray<hknpPhysicsSystemData*> systemDatas;  // 10
+		hkRefPtr<hknpRefWorldCinfo>     worldCinfo;   // 20
 	};
 	static_assert(sizeof(hknpPhysicsSceneData) == 0x28);
 }

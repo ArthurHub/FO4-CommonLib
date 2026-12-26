@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbSetLocalTimeOfClipGeneratorCommand :
 		public hkReferencedObject  // 00
@@ -15,7 +15,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbSetLocalTimeOfClipGeneratorCommand };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		std::uint64_t characterId;  // 10
+		float         localTime;    // 18
+		std::uint16_t nodeId;       // 1C
 	};
 	static_assert(sizeof(hkbSetLocalTimeOfClipGeneratorCommand) == 0x20);
 }

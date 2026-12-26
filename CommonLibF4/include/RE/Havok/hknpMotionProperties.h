@@ -14,6 +14,22 @@ namespace RE
 	struct alignas(0x10) hknpMotionProperties
 	{
 	public:
+		enum class SolverStabilizationType : std::int32_t
+		{
+			kOff = 0,
+			kLow = 1,
+			kMedium = 2,
+			kHigh = 3,
+			kAggressive = 4
+		};
+
+		enum class DeactivationStrategy : std::int32_t
+		{
+			kAggressive = 3,
+			kBalanced = 4,
+			kAccurate = 5
+		};
+
 		enum FlagsEnum : std::uint32_t
 		{
 			kNeverRebuildMassProperties = 1u << 1,

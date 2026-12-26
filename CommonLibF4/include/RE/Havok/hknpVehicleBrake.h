@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
@@ -20,7 +22,7 @@ namespace RE
 	static_assert(sizeof(hknpVehicleBrake) == 0x10);
 
 	/**
-	 * A hknpVehicleBrake of the engine's. Its fields are not mapped.
+	 * A hknpVehicleBrake of the engine's.
 	 */
 	class __declspec(novtable) hknpVehicleDefaultBrake :
 		public hknpVehicleBrake  // 00
@@ -29,8 +31,19 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpVehicleDefaultBrake };
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDefaultBrake };
 
+		struct WheelBrakingProperties
+		{
+		public:
+			// members
+			float  maxBreakingTorque;       // 00
+			float  minPedalInputToBlock;    // 04
+			hkBool isConnectedToHandbrake;  // 08
+		};
+		static_assert(sizeof(WheelBrakingProperties) == 0xC);
+
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		hkArray<WheelBrakingProperties> wheelBrakingProperties;  // 10
+		float                           wheelsMinTimeToBlock;    // 20
 	};
 	static_assert(sizeof(hknpVehicleDefaultBrake) == 0x28);
 }

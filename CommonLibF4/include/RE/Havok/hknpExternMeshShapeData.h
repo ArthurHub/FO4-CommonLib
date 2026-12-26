@@ -1,11 +1,13 @@
 #pragma once
 
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkcdSimdTree.h"
+#include "RE/Havok/hkcdStaticTree.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	struct __declspec(novtable) hknpExternMeshShapeData :
 		public hkReferencedObject  // 00
@@ -15,7 +17,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpExternMeshShapeData };
 
 		// members
-		std::uint8_t unk10[0x50];  // 10
+		hkcdStaticTree::DefaultTreeStorage6 aabbTree;      // 10
+		hkcdSimdTree                        simdTree;      // 40
+		void*                               buildContext;  // 58
 	};
 	static_assert(sizeof(hknpExternMeshShapeData) == 0x60);
 }

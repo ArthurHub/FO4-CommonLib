@@ -1,11 +1,13 @@
 #pragma once
 
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkcdStaticTree.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkcdStaticAabbTree :
 		public hkReferencedObject  // 00
@@ -15,7 +17,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkcdStaticAabbTree };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		hkBool                               shouldDeleteTree;  // 10
+		hkcdStaticTree::DefaultTreeStorage6* treePtr;           // 18
 	};
 	static_assert(sizeof(hkcdStaticAabbTree) == 0x20);
 }

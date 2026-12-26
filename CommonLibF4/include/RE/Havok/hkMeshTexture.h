@@ -1,6 +1,9 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
 
 namespace RE
 {
@@ -13,6 +16,51 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkMeshTexture };
 		static constexpr auto VTABLE{ VTABLE::hkMeshTexture };
+
+		enum class Format : std::int32_t
+		{
+			kUnknown = 0,
+			kPNG = 1,
+			kTGA = 2,
+			kBMP = 3,
+			kDDS = 4,
+			kRAW = 5
+		};
+
+		enum class FilterMode : std::int32_t
+		{
+			kPoint = 0,
+			kLinear = 1,
+			kAnisotropic = 2
+		};
+
+		enum class TextureUsageType : std::int32_t
+		{
+			kUnknown = 0,
+			kDiffuse = 1,
+			kReflection = 2,
+			kBump = 3,
+			kNormal = 4,
+			kDisplacement = 5,
+			kSpecular = 6,
+			kSpecularandgloss = 7,
+			kOpacity = 8,
+			kEmissive = 9,
+			kRefraction = 10,
+			kGloss = 11,
+			kDominants = 12,
+			kNotexported = 13
+		};
+
+		struct RawBufferDescriptor
+		{
+		public:
+			// members
+			std::int64_t  offset;       // 00
+			std::uint32_t stride;       // 08
+			std::uint32_t numElements;  // 0C
+		};
+		static_assert(sizeof(RawBufferDescriptor) == 0x10);
 
 		class Sampler;
 
@@ -37,7 +85,7 @@ namespace RE
 	static_assert(sizeof(hkMeshTexture) == 0x10);
 
 	/**
-	 * A hkMeshTexture of the engine's. Its fields are not mapped.
+	 * A hkMeshTexture of the engine's.
 	 */
 	class __declspec(novtable) hkMemoryMeshTexture :
 		public hkMeshTexture  // 00
@@ -49,7 +97,13 @@ namespace RE
 		class Sampler;
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hkStringPtr                                          filename;             // 10
+		hkArray<std::uint8_t>                                data;                 // 18
+		hkEnum<hkMeshTexture::Format, std::int8_t>           format;               // 28
+		hkBool                                               hasMipMaps;           // 29
+		hkEnum<hkMeshTexture::FilterMode, std::int8_t>       filterMode;           // 2A
+		hkEnum<hkMeshTexture::TextureUsageType, std::int8_t> usageHint;            // 2B
+		std::int32_t                                         textureCoordChannel;  // 2C
 	};
 	static_assert(sizeof(hkMemoryMeshTexture) == 0x30);
 

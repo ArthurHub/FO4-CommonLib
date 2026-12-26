@@ -1,11 +1,15 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	class hkxEnum;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkxSparselyAnimatedInt :
 		public hkReferencedObject  // 00
@@ -15,12 +19,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkxSparselyAnimatedInt };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hkArray<std::int32_t> ints;   // 10
+		hkArray<float>        times;  // 20
 	};
 	static_assert(sizeof(hkxSparselyAnimatedInt) == 0x30);
 
 	/**
-	 * A hkxSparselyAnimatedInt of the engine's. Its fields are not mapped.
+	 * A hkxSparselyAnimatedInt of the engine's.
 	 */
 	class __declspec(novtable) hkxSparselyAnimatedEnum :
 		public hkxSparselyAnimatedInt  // 00
@@ -30,7 +35,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkxSparselyAnimatedEnum };
 
 		// members
-		std::uint8_t unk30[0x8];  // 30
+		hkRefPtr<hkxEnum> enum_;  // 30
 	};
 	static_assert(sizeof(hkxSparselyAnimatedEnum) == 0x38);
 }

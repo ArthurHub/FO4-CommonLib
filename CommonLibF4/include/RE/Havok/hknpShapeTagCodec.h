@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
@@ -14,12 +15,20 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpShapeTagCodec };
 		static constexpr auto VTABLE{ VTABLE::hknpShapeTagCodec };
 
+		enum class Type : std::uint8_t
+		{
+			kNull = 0,
+			kMaterialPalette = 1,
+			kUfm = 2,
+			kUser = 3
+		};
+
 		// add
 		virtual void Unk_04();  // 04
 		virtual void Decode();  // 05 - PDB: hknpBSShapeCodec::decode(ushort,hknpCollisionQueryType::Enum,hknpBody*,hknpShape*,hknpShape*,uint,hknpShape*,hknpQueryFilterData*)
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkEnum<Type, std::uint8_t> type;  // 10
 	};
 	static_assert(sizeof(hknpShapeTagCodec) == 0x18);
 

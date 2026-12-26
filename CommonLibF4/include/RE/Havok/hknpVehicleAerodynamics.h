@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
@@ -20,7 +21,7 @@ namespace RE
 	static_assert(sizeof(hknpVehicleAerodynamics) == 0x10);
 
 	/**
-	 * A hknpVehicleAerodynamics of the engine's. Its fields are not mapped.
+	 * A hknpVehicleAerodynamics of the engine's.
 	 */
 	class __declspec(novtable) hknpVehicleDefaultAerodynamics :
 		public hknpVehicleAerodynamics  // 00
@@ -34,7 +35,11 @@ namespace RE
 		virtual void Unk_06();  // 06
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		float      airDensity;       // 10
+		float      frontalArea;      // 14
+		float      dragCoefficient;  // 18
+		float      liftCoefficient;  // 1C
+		hkVector4f extraGravityws;   // 20
 	};
 	static_assert(sizeof(hknpVehicleDefaultAerodynamics) == 0x30);
 }

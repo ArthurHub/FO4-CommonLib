@@ -1,11 +1,13 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkxEnum :
 		public hkReferencedObject  // 00
@@ -14,8 +16,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkxEnum };
 		static constexpr auto VTABLE{ VTABLE::hkxEnum };
 
+		struct Item
+		{
+		public:
+			// members
+			std::int32_t value;  // 00
+			hkStringPtr  name;   // 08
+		};
+		static_assert(sizeof(Item) == 0x10);
+
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		hkArray<Item> items;  // 10
 	};
 	static_assert(sizeof(hkxEnum) == 0x20);
 }

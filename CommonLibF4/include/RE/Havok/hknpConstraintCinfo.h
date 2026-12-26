@@ -40,16 +40,21 @@
 //   // Later: destroy it
 //   world->DestroyConstraints(&constraintId, 1);
 
+#include "RE/Bethesda/bhkCharacterController.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkMemoryRouter.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpBodyId.h"
 #include "RE/Havok/hknpConstraintId.h"
+#include "RE/Havok/hkpConstraintAtom.h"
 
 namespace RE
 {
+	class hkTransformf;
 	class hkpConstraintData;
 	class hkpConstraintMotor;
-	class hkTransformf;
+	class hkpParametricCurve;
 
 	/// hknpConstraintCinfo — parameters for creating a constraint between two bodies.
 	///
@@ -89,6 +94,19 @@ namespace RE
 	struct hknpConstraint
 	{
 	public:
+		enum class FlagsEnum : std::uint8_t
+		{
+			kNoFlags = 0,
+			kIsExportable = 1u << 0,
+			kIsImmediate = 1u << 1,
+			kIsDisabled = 1u << 2,
+			kIsDestructionInternal = 1u << 3,
+			kAutoRemoveOnDestructionReset = 1u << 4,
+			kAutoRemoveOnDestruction = 1u << 5,
+			kRaiseConstraintForceEvents = 1u << 6,
+			kRaiseConstraintForceExceededEvents = 1u << 7
+		};
+
 		/**
 		 * Fills the constraint from a_cinfo, as hknpWorld::CreateConstraint does for its row: takes a reference to the
 		 * constraint data (releasing the one it held), copies the bodies and a_id, and allocates the solver's runtime
@@ -236,6 +254,16 @@ namespace RE
 	struct hkpBallAndSocketConstraintData : public hkpConstraintData
 	{
 	public:
+		struct Atoms
+		{
+		public:
+			// members
+			hkpSetLocalTranslationsConstraintAtom pivots;              // 00
+			hkpSetupStabilizationAtom             setupStabilization;  // 30
+			hkpBallSocketConstraintAtom           ballSocket;          // 40
+		};
+		static_assert(sizeof(Atoms) == 0x50);
+
 		// CHANGED: the engine's constructor (vtable, a reference count of 1, zero pivots). The struct is no longer an
 		// aggregate: `hkpBallAndSocketConstraintData d{}` runs it instead of zero-filling, and designated initializers
 		// don't compile. Code that set the vtable by hand can drop that; set the pivots after constructing.
@@ -281,6 +309,27 @@ namespace RE
 	struct hkpLimitedHingeConstraintData : public hkpConstraintData
 	{
 	public:
+		struct Atoms
+		{
+		public:
+			enum class Axis : std::int32_t
+			{
+				kAxle = 0,
+				kPerpToAxle1 = 1,
+				kPerpToAxle2 = 2
+			};
+
+			// members
+			hkpSetLocalTransformsConstraintAtom transforms;          // 000
+			hkpSetupStabilizationAtom           setupStabilization;  // 090
+			hkpAngMotorConstraintAtom           angMotor;            // 0A0
+			hkpAngFrictionConstraintAtom        angFriction;         // 0C8
+			hkpAngLimitConstraintAtom           angLimit;            // 0D8
+			hkp2dAngConstraintAtom              ang2d;               // 0E8
+			hkpBallSocketConstraintAtom         ballSocket;          // 0F8
+		};
+		static_assert(sizeof(Atoms) == 0x110);
+
 		hkpLimitedHingeConstraintData() { ctor(); }
 
 		/**
@@ -359,6 +408,26 @@ namespace RE
 	struct hkpPrismaticConstraintData : public hkpConstraintData
 	{
 	public:
+		struct Atoms
+		{
+		public:
+			enum class Axis : std::int32_t
+			{
+				kShaft = 0,
+				kPerpToShaft = 1
+			};
+
+			// members
+			hkpSetLocalTransformsConstraintAtom transforms;  // 00
+			hkpLinMotorConstraintAtom           motor;       // 90
+			hkpLinFrictionConstraintAtom        friction;    // A8
+			hkpAngConstraintAtom                ang;         // B8
+			hkpLinConstraintAtom                lin0;        // C8
+			hkpLinConstraintAtom                lin1;        // D8
+			hkpLinLimitConstraintAtom           linLimit;    // E8
+		};
+		static_assert(sizeof(Atoms) == 0x100);
+
 		hkpPrismaticConstraintData() { ctor(); }
 
 		/**
@@ -441,6 +510,28 @@ namespace RE
 	struct hkpRagdollConstraintData : public hkpConstraintData
 	{
 	public:
+		struct Atoms
+		{
+		public:
+			enum class Axis : std::int32_t
+			{
+				kTwist = 0,
+				kPlanes = 1,
+				kCrossProduct = 2
+			};
+
+			// members
+			hkpSetLocalTransformsConstraintAtom transforms;          // 000
+			hkpSetupStabilizationAtom           setupStabilization;  // 090
+			hkpRagdollMotorConstraintAtom       ragdollMotors;       // 0A0
+			hkpAngFrictionConstraintAtom        angFriction;         // 100
+			hkpTwistLimitConstraintAtom         twistLimit;          // 110
+			hkpConeLimitConstraintAtom          coneLimit;           // 130
+			hkpConeLimitConstraintAtom          planesLimit;         // 150
+			hkpBallSocketConstraintAtom         ballSocket;          // 170
+		};
+		static_assert(sizeof(Atoms) == 0x180);
+
 		enum class MotorIndex : std::int32_t
 		{
 			kTwist = 0,
@@ -563,7 +654,7 @@ namespace RE
 	static_assert(offsetof(hkpRagdollConstraintData, inertiaStabilizationFactor) == 0x19C);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpCogWheelConstraintData :
 		public hkpConstraintData  // 00
@@ -572,13 +663,22 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpCogWheelConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpCogWheelConstraintData };
 
+		struct Atoms
+		{
+		public:
+			// members
+			hkpSetLocalTransformsConstraintAtom transforms;  // 00
+			hkpCogWheelConstraintAtom           cogWheels;   // 90
+		};
+		static_assert(sizeof(Atoms) == 0xA0);
+
 		// members
-		std::uint8_t unk18[0xA8];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpCogWheelConstraintData) == 0xC0);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpDeformableFixedConstraintData :
 		public hkpConstraintData  // 00
@@ -587,13 +687,23 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpDeformableFixedConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpDeformableFixedConstraintData };
 
+		struct Atoms
+		{
+		public:
+			// members
+			hkpSetLocalTransformsConstraintAtom transforms;  // 000
+			hkpDeformableLinConstraintAtom      lin;         // 090
+			hkpDeformableAngConstraintAtom      ang;         // 0F0
+		};
+		static_assert(sizeof(Atoms) == 0x150);
+
 		// members
-		std::uint8_t unk18[0x158];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpDeformableFixedConstraintData) == 0x170);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpHingeLimitsData :
 		public hkpConstraintData  // 00
@@ -602,13 +712,30 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpHingeLimitsData };
 		static constexpr auto VTABLE{ VTABLE::hkpHingeLimitsData };
 
+		struct Atoms
+		{
+		public:
+			enum class Axis : std::int32_t
+			{
+				kAxle = 0,
+				kPerpToAxle1 = 1,
+				kPerpToAxle2 = 2
+			};
+
+			// members
+			hkpSetLocalRotationsConstraintAtom rotations;  // 00
+			hkpAngLimitConstraintAtom          angLimit;   // 70
+			hkp2dAngConstraintAtom             ang2d;      // 80
+		};
+		static_assert(sizeof(Atoms) == 0x90);
+
 		// members
-		std::uint8_t unk18[0x98];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpHingeLimitsData) == 0xB0);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpLinearClearanceConstraintData :
 		public hkpConstraintData  // 00
@@ -617,13 +744,42 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpLinearClearanceConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpLinearClearanceConstraintData };
 
+		enum class Type : std::int32_t
+		{
+			kPrismatic = 0,
+			kHinge = 1,
+			kBallSocket = 2
+		};
+
+		struct Atoms
+		{
+		public:
+			enum class Axis : std::int32_t
+			{
+				kShaft = 0,
+				kPerpToShaft = 1
+			};
+
+			// members
+			hkpSetLocalTransformsConstraintAtom transforms;  // 000
+			hkpLinMotorConstraintAtom           motor;       // 090
+			hkpLinFrictionConstraintAtom        friction0;   // 0A8
+			hkpLinFrictionConstraintAtom        friction1;   // 0B8
+			hkpLinFrictionConstraintAtom        friction2;   // 0C8
+			hkpAngConstraintAtom                ang;         // 0D8
+			hkpLinLimitConstraintAtom           linLimit0;   // 0E8
+			hkpLinLimitConstraintAtom           linLimit1;   // 0F8
+			hkpLinLimitConstraintAtom           linLimit2;   // 108
+		};
+		static_assert(sizeof(Atoms) == 0x120);
+
 		// members
-		std::uint8_t unk18[0x128];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpLinearClearanceConstraintData) == 0x140);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpPointToPathConstraintData :
 		public hkpConstraintData  // 00
@@ -632,13 +788,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpPointToPathConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpPointToPathConstraintData };
 
+		enum class OrientationConstraintType : std::int8_t
+		{
+			kInvalid = 0,
+			kNone = 1,
+			kAllowSpin = 2,
+			kToPath = 3,
+			kMaxId = 4
+		};
+
 		// members
-		std::uint8_t unk18[0xB8];  // 18
+		hkpBridgeAtoms                                 atoms;                  // 20
+		hkRefPtr<hkpParametricCurve>                   path;                   // 40
+		float                                          maxFrictionForce;       // 48
+		hkEnum<OrientationConstraintType, std::int8_t> angularConstrainedDOF;  // 4C
+		hkTransformf                                   transform_OS_KS[2];     // 50
 	};
 	static_assert(sizeof(hkpPointToPathConstraintData) == 0xD0);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpPointToPlaneConstraintData :
 		public hkpConstraintData  // 00
@@ -647,13 +816,22 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpPointToPlaneConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpPointToPlaneConstraintData };
 
+		struct Atoms
+		{
+		public:
+			// members
+			hkpSetLocalTransformsConstraintAtom transforms;  // 00
+			hkpLinConstraintAtom                lin;         // 90
+		};
+		static_assert(sizeof(Atoms) == 0xA0);
+
 		// members
-		std::uint8_t unk18[0xA8];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpPointToPlaneConstraintData) == 0xC0);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpPulleyConstraintData :
 		public hkpConstraintData  // 00
@@ -662,13 +840,22 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpPulleyConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpPulleyConstraintData };
 
+		struct Atoms
+		{
+		public:
+			// members
+			hkpSetLocalTranslationsConstraintAtom translations;  // 00
+			hkpPulleyConstraintAtom               pulley;        // 30
+		};
+		static_assert(sizeof(Atoms) == 0x70);
+
 		// members
-		std::uint8_t unk18[0x78];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpPulleyConstraintData) == 0x90);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpRackAndPinionConstraintData :
 		public hkpConstraintData  // 00
@@ -677,13 +864,28 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpRackAndPinionConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpRackAndPinionConstraintData };
 
+		enum class Type : std::int32_t
+		{
+			kRackAndPinion = 0,
+			kScrew = 1
+		};
+
+		struct Atoms
+		{
+		public:
+			// members
+			hkpSetLocalTransformsConstraintAtom transforms;     // 00
+			hkpRackAndPinionConstraintAtom      rackAndPinion;  // 90
+		};
+		static_assert(sizeof(Atoms) == 0xA0);
+
 		// members
-		std::uint8_t unk18[0xA8];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpRackAndPinionConstraintData) == 0xC0);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpRagdollLimitsData :
 		public hkpConstraintData  // 00
@@ -692,13 +894,31 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpRagdollLimitsData };
 		static constexpr auto VTABLE{ VTABLE::hkpRagdollLimitsData };
 
+		struct Atoms
+		{
+		public:
+			enum class Axis : std::int32_t
+			{
+				kTwist = 0,
+				kPlanes = 1,
+				kCrossProduct = 2
+			};
+
+			// members
+			hkpSetLocalRotationsConstraintAtom rotations;    // 00
+			hkpTwistLimitConstraintAtom        twistLimit;   // 70
+			hkpConeLimitConstraintAtom         coneLimit;    // 90
+			hkpConeLimitConstraintAtom         planesLimit;  // B0
+		};
+		static_assert(sizeof(Atoms) == 0xD0);
+
 		// members
-		std::uint8_t unk18[0xD8];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpRagdollLimitsData) == 0xF0);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpRotationalConstraintData :
 		public hkpConstraintData  // 00
@@ -707,13 +927,22 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpRotationalConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpRotationalConstraintData };
 
+		struct Atoms
+		{
+		public:
+			// members
+			hkpSetLocalRotationsConstraintAtom rotations;  // 00
+			hkpAngConstraintAtom               ang;        // 70
+		};
+		static_assert(sizeof(Atoms) == 0x80);
+
 		// members
-		std::uint8_t unk18[0x88];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpRotationalConstraintData) == 0xA0);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpWheelConstraintData :
 		public hkpConstraintData  // 00
@@ -722,13 +951,37 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpWheelConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpWheelConstraintData };
 
+		struct Atoms
+		{
+		public:
+			enum class Axis : std::int32_t
+			{
+				kSuspension = 0,
+				kPerpSuspension = 1,
+				kAxle = 0,
+				kSteering = 1
+			};
+
+			// members
+			hkpSetLocalTransformsConstraintAtom suspensionBase;  // 000
+			hkpLinLimitConstraintAtom           lin0Limit;       // 090
+			hkpLinSoftConstraintAtom            lin0Soft;        // 0A0
+			hkpLinConstraintAtom                lin1;            // 0B0
+			hkpLinConstraintAtom                lin2;            // 0C0
+			hkpSetLocalRotationsConstraintAtom  steeringBase;    // 0D0
+			hkp2dAngConstraintAtom              ang2d;           // 140
+		};
+		static_assert(sizeof(Atoms) == 0x150);
+
 		// members
-		std::uint8_t unk18[0x178];  // 18
+		Atoms      atoms;                   // 20
+		hkVector4f initialAxleInB;          // 170
+		hkVector4f initialSteeringAxisInB;  // 180
 	};
 	static_assert(sizeof(hkpWheelConstraintData) == 0x190);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's. Not all of its fields are mapped.
 	 */
 	class __declspec(novtable) hkpWheelFrictionConstraintData :
 		public hkpConstraintData  // 00
@@ -737,13 +990,30 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpWheelFrictionConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpWheelFrictionConstraintData };
 
+		struct Runtime
+		{
+		public:
+			// members
+			std::uint8_t unk00[0x1];  // 00
+		};
+		static_assert(sizeof(Runtime) == 0x1);
+
+		struct Atoms
+		{
+		public:
+			// members
+			hkpSetLocalTransformsConstraintAtom transforms;  // 00
+			hkpWheelFrictionConstraintAtom      friction;    // 90
+		};
+		static_assert(sizeof(Atoms) == 0xC0);
+
 		// members
-		std::uint8_t unk18[0xC8];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpWheelFrictionConstraintData) == 0xE0);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpFixedConstraintData :
 		public hkpConstraintData  // 00
@@ -752,13 +1022,24 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpFixedConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpFixedConstraintData };
 
+		struct Atoms
+		{
+		public:
+			// members
+			hkpSetLocalTransformsConstraintAtom transforms;          // 00
+			hkpSetupStabilizationAtom           setupStabilization;  // 90
+			hkpBallSocketConstraintAtom         ballSocket;          // A0
+			hkp3dAngConstraintAtom              ang;                 // B0
+		};
+		static_assert(sizeof(Atoms) == 0xC0);
+
 		// members
-		std::uint8_t unk18[0xC8];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpFixedConstraintData) == 0xE0);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpHingeConstraintData :
 		public hkpConstraintData  // 00
@@ -767,13 +1048,29 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpHingeConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpHingeConstraintData };
 
+		struct Atoms
+		{
+		public:
+			enum class Axis : std::int32_t
+			{
+				kAxle = 0
+			};
+
+			// members
+			hkpSetLocalTransformsConstraintAtom transforms;          // 00
+			hkpSetupStabilizationAtom           setupStabilization;  // 90
+			hkp2dAngConstraintAtom              ang2d;               // A0
+			hkpBallSocketConstraintAtom         ballSocket;          // B0
+		};
+		static_assert(sizeof(Atoms) == 0xC0);
+
 		// members
-		std::uint8_t unk18[0xC8];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpHingeConstraintData) == 0xE0);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpStiffSpringConstraintData :
 		public hkpConstraintData  // 00
@@ -782,13 +1079,23 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpStiffSpringConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpStiffSpringConstraintData };
 
+		struct Atoms
+		{
+		public:
+			// members
+			hkpSetLocalTranslationsConstraintAtom pivots;              // 00
+			hkpSetupStabilizationAtom             setupStabilization;  // 30
+			hkpStiffSpringConstraintAtom          spring;              // 40
+		};
+		static_assert(sizeof(Atoms) == 0x50);
+
 		// members
-		std::uint8_t unk18[0x58];  // 18
+		Atoms atoms;  // 20
 	};
 	static_assert(sizeof(hkpStiffSpringConstraintData) == 0x70);
 
 	/**
-	 * A hkpConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hkpWrappedConstraintData :
 		public hkpConstraintData  // 00
@@ -798,12 +1105,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkpWrappedConstraintData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		hkRefPtr<hkpConstraintData> constraintData;  // 18
 	};
 	static_assert(sizeof(hkpWrappedConstraintData) == 0x20);
 
 	/**
-	 * A hkpWrappedConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpWrappedConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hknpBreakableConstraintData :
 		public hkpWrappedConstraintData  // 00
@@ -813,12 +1120,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpBreakableConstraintData };
 
 		// members
-		std::uint8_t unk20[0x8];  // 20
+		float threshold;  // 20
 	};
 	static_assert(sizeof(hknpBreakableConstraintData) == 0x28);
 
 	/**
-	 * A hkpWrappedConstraintData of the engine's. Its fields are not mapped.
+	 * A hkpWrappedConstraintData of the engine's.
 	 */
 	class __declspec(novtable) hknpMalleableConstraintData :
 		public hkpWrappedConstraintData  // 00
@@ -828,7 +1135,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpMalleableConstraintData };
 
 		// members
-		std::uint8_t unk20[0x20];  // 20
+		hknpBridgeConstraintAtom atom;          // 20
+		hkBool                   wantsRuntime;  // 38
+		float                    strength;      // 3C
 	};
 	static_assert(sizeof(hknpMalleableConstraintData) == 0x40);
 }

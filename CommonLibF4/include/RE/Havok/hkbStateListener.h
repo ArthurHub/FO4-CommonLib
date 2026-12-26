@@ -23,7 +23,7 @@ namespace RE
 	static_assert(sizeof(hkbStateListener) == 0x10);
 
 	/**
-	 * A hkbStateListener of the engine's. Its fields are not mapped.
+	 * A hkbStateListener of the engine's.
 	 */
 	class __declspec(novtable) BSiStateTaggingStateListener :
 		public hkbStateListener  // 00
@@ -33,7 +33,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSiStateTaggingStateListener };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		std::int32_t iStateToSetAs;  // 10
+		std::int32_t iPriority;      // 14
 	};
 	static_assert(sizeof(BSiStateTaggingStateListener) == 0x18);
 }

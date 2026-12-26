@@ -1,11 +1,13 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbProjectStringData :
 		public hkReferencedObject  // 00
@@ -15,7 +17,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbProjectStringData };
 
 		// members
-		std::uint8_t unk10[0x70];  // 10
+		hkArray<hkStringPtr> animationFilenames;  // 10
+		hkArray<hkStringPtr> behaviorFilenames;   // 20
+		hkArray<hkStringPtr> characterFilenames;  // 30
+		hkArray<hkStringPtr> eventNames;          // 40
+		hkStringPtr          animationPath;       // 50
+		hkStringPtr          behaviorPath;        // 58
+		hkStringPtr          characterPath;       // 60
+		hkStringPtr          scriptsPath;         // 68
+		hkStringPtr          fullPathToSource;    // 70
+		hkStringPtr          rootPath;            // 78
 	};
 	static_assert(sizeof(hkbProjectStringData) == 0x80);
 }

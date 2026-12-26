@@ -1,9 +1,13 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkBaseObject.h"
 
 namespace RE
 {
+	class hknpCompoundShape;
+	struct hknpShapeKeyMask;
+
 	/**
 	 * Turns a composite shape's children on and off by shape key. hknpShape::CreateShapeKeyMask makes the shape's own
 	 * kind; a change counts once CommitChanges ran.
@@ -39,7 +43,7 @@ namespace RE
 	static_assert(sizeof(hknpCompoundShapeKeyMask) == 0x8);
 
 	/**
-	 * A hknpCompoundShapeKeyMask of the engine's. Its fields are not mapped.
+	 * A hknpCompoundShapeKeyMask of the engine's.
 	 */
 	struct __declspec(novtable) hknpCompoundShapeInternalsKeyMask :
 		public hknpCompoundShapeKeyMask  // 00
@@ -49,7 +53,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpCompoundShapeInternalsKeyMask };
 
 		// members
-		std::uint8_t unk08[0x28];  // 08
+		hknpCompoundShape*         shape;          // 08
+		hkArray<hknpShapeKeyMask*> instanceMasks;  // 10
+		hkArray<std::uint32_t>     filter;         // 20
 	};
 	static_assert(sizeof(hknpCompoundShapeInternalsKeyMask) == 0x30);
 

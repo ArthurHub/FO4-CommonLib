@@ -1,6 +1,9 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
@@ -14,18 +17,25 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkaAnimatedReferenceFrame };
 		static constexpr auto VTABLE{ VTABLE::hkaAnimatedReferenceFrame };
 
+		enum class FrameType : std::int8_t
+		{
+			kUnknown = 0,
+			kDefault = 1,
+			kParametric = 2
+		};
+
 		// add
 		virtual void Unk_04();                  // 04
 		virtual void GetDeltaReferenceFrame();  // 05 - PDB: hkaDefaultAnimatedReferenceFrame::getDeltaReferenceFrame(float,float,int,hkQsTransformf&,float,float)
 		virtual void Unk_06();                  // 06
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkEnum<FrameType, std::int8_t> frameType;  // 10
 	};
 	static_assert(sizeof(hkaAnimatedReferenceFrame) == 0x18);
 
 	/**
-	 * A hkaAnimatedReferenceFrame of the engine's. Its fields are not mapped.
+	 * A hkaAnimatedReferenceFrame of the engine's.
 	 */
 	class __declspec(novtable) hkaDefaultAnimatedReferenceFrame :
 		public hkaAnimatedReferenceFrame  // 00
@@ -35,7 +45,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkaDefaultAnimatedReferenceFrame };
 
 		// members
-		std::uint8_t unk18[0x48];  // 18
+		hkVector4f          up;                     // 20
+		hkVector4f          forward;                // 30
+		float               duration;               // 40
+		hkArray<hkVector4f> referenceFrameSamples;  // 48
 	};
 	static_assert(sizeof(hkaDefaultAnimatedReferenceFrame) == 0x60);
 
@@ -56,7 +69,7 @@ namespace RE
 	static_assert(sizeof(hkaParameterizedReferenceFrame) == 0x60);
 
 	/**
-	 * A hkaParameterizedReferenceFrame of the engine's. Its fields are not mapped.
+	 * A hkaParameterizedReferenceFrame of the engine's.
 	 */
 	class __declspec(novtable) hkaAngularReferenceFrame :
 		public hkaParameterizedReferenceFrame  // 00
@@ -66,12 +79,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkaAngularReferenceFrame };
 
 		// members
-		std::uint8_t unk60[0x10];  // 60
+		float topAngle;  // 60
+		float radius;    // 64
 	};
 	static_assert(sizeof(hkaAngularReferenceFrame) == 0x70);
 
 	/**
-	 * A hkaParameterizedReferenceFrame of the engine's. Its fields are not mapped.
+	 * A hkaParameterizedReferenceFrame of the engine's.
 	 */
 	class __declspec(novtable) hkaDirectionalReferenceFrame :
 		public hkaParameterizedReferenceFrame  // 00
@@ -81,12 +95,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkaDirectionalReferenceFrame };
 
 		// members
-		std::uint8_t unk60[0x10];  // 60
+		hkVector4f movementDir;  // 60
 	};
 	static_assert(sizeof(hkaDirectionalReferenceFrame) == 0x70);
 
 	/**
-	 * A hkaDefaultAnimatedReferenceFrame of the engine's. Its fields are not mapped.
+	 * A hkaDefaultAnimatedReferenceFrame of the engine's.
 	 */
 	class __declspec(novtable) hkaParameterizedAnimationReferenceFrame :
 		public hkaDefaultAnimatedReferenceFrame  // 00
@@ -95,8 +109,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkaParameterizedAnimationReferenceFrame };
 		static constexpr auto VTABLE{ VTABLE::hkaParameterizedAnimationReferenceFrame };
 
+		enum class ParameterType : std::int32_t
+		{
+			kUnknown = 0,
+			kLinearSpeed = 1,
+			kLinearDirection = 2,
+			kTurnSpeed = 3
+		};
+
 		// members
-		std::uint8_t unk60[0x20];  // 60
+		hkArray<float>        parameterValues;  // 60
+		hkArray<std::int32_t> parameterTypes;   // 70
 	};
 	static_assert(sizeof(hkaParameterizedAnimationReferenceFrame) == 0x80);
 }

@@ -32,6 +32,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkaSkeleton };
 		static constexpr auto VTABLE{ VTABLE::hkaSkeleton };
 
+		struct Partition
+		{
+		public:
+			// members
+			hkStringPtr  name;            // 00
+			std::int16_t startBoneIndex;  // 08
+			std::int16_t numBones;        // 0A
+		};
+		static_assert(sizeof(Partition) == 0x10);
+
 		struct LocalFrameOnBone
 		{
 		public:
@@ -63,6 +73,38 @@ namespace RE
 	class hkaSkeletonMapperData
 	{
 	public:
+		struct PartitionMappingRange
+		{
+		public:
+			// members
+			std::int32_t startMappingIndex;  // 00
+			std::int32_t numMappings;        // 04
+		};
+		static_assert(sizeof(PartitionMappingRange) == 0x8);
+
+		struct SimpleMapping
+		{
+		public:
+			// members
+			std::int16_t   boneA;            // 00
+			std::int16_t   boneB;            // 02
+			hkQsTransformf aFromBTransform;  // 10
+		};
+		static_assert(sizeof(SimpleMapping) == 0x40);
+
+		struct ChainMapping
+		{
+		public:
+			// members
+			std::int16_t   startBoneA;            // 00
+			std::int16_t   endBoneA;              // 02
+			std::int16_t   startBoneB;            // 04
+			std::int16_t   endBoneB;              // 06
+			hkQsTransformf startAFromBTransform;  // 10
+			hkQsTransformf endAFromBTransform;    // 40
+		};
+		static_assert(sizeof(ChainMapping) == 0x70);
+
 		enum class MappingType : std::int32_t
 		{
 			kRagdollMapping = 0,

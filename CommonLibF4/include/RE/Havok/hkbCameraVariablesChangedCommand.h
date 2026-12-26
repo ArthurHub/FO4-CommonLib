@@ -1,11 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbCameraVariablesChangedCommand :
 		public hkReferencedObject  // 00
@@ -15,7 +18,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbCameraVariablesChangedCommand };
 
 		// members
-		std::uint8_t unk10[0x40];  // 10
+		hkArray<hkStringPtr> cameraVariableFloatNames;   // 10
+		hkArray<float>       cameraFloatValues;          // 20
+		hkArray<hkStringPtr> cameraVariableVectorNames;  // 30
+		hkArray<hkVector4f>  cameraVectorValues;         // 40
 	};
 	static_assert(sizeof(hkbCameraVariablesChangedCommand) == 0x50);
 }

@@ -1,9 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkMatrix3.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	class hkbNode;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -20,7 +25,7 @@ namespace RE
 	static_assert(sizeof(hkbGeneratorOutputListener) == 0x10);
 
 	/**
-	 * A hkbGeneratorOutputListener of the engine's. Its fields are not mapped.
+	 * A hkbGeneratorOutputListener of the engine's.
 	 */
 	class __declspec(novtable) hkbPoseStoringGeneratorOutputListener :
 		public hkbGeneratorOutputListener  // 00
@@ -31,12 +36,14 @@ namespace RE
 		class StoredPose;
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hkArray<StoredPose*> storedPoses;     // 10
+		hkBool               dirty;           // 20
+		void*                nodeToIndexMap;  // 28
 	};
 	static_assert(sizeof(hkbPoseStoringGeneratorOutputListener) == 0x30);
 
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbPoseStoringGeneratorOutputListener::StoredPose :
 		public hkReferencedObject  // 00
@@ -46,7 +53,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbPoseStoringGeneratorOutputListener__StoredPose };
 
 		// members
-		std::uint8_t unk10[0x60];  // 10
+		hkbNode*                node;            // 10
+		hkArray<hkQsTransformf> pose;            // 18
+		hkQsTransformf          worldFromModel;  // 30
+		hkBool                  isPoseValid;     // 60
 	};
 	static_assert(sizeof(hkbPoseStoringGeneratorOutputListener::StoredPose) == 0x70);
 }

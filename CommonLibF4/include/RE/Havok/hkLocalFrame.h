@@ -1,11 +1,15 @@
 #pragma once
 
+#include "RE/Bethesda/bhkCharacterController.h"
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
 #include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
+	class hkLocalFrame;
 	class hkLocalFrameCollector;
 	class hkLocalFrameGroup;
 	class hkMemoryAllocator;
@@ -39,7 +43,7 @@ namespace RE
 	static_assert(sizeof(hkLocalFrame) == 0x10);
 
 	/**
-	 * A hkLocalFrame of the engine's. Its fields are not mapped.
+	 * A hkLocalFrame of the engine's.
 	 */
 	class __declspec(novtable) hkSimpleLocalFrame :
 		public hkLocalFrame  // 00
@@ -49,7 +53,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkSimpleLocalFrame };
 
 		// members
-		std::uint8_t unk10[0x70];  // 10
+		hkTransformf                transform;    // 10
+		hkArray<hkLocalFrame*>      children;     // 50
+		hkLocalFrame*               parentFrame;  // 60
+		hkRefPtr<hkLocalFrameGroup> group;        // 68
+		hkStringPtr                 name;         // 70
 	};
 	static_assert(sizeof(hkSimpleLocalFrame) == 0x80);
 }

@@ -25,6 +25,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkbClipGenerator };
 		static constexpr auto VTABLE{ VTABLE::hkbClipGenerator };
 
+		enum class ClipFlags : std::uint32_t
+		{
+			kContinueMotionAtEnd = 1u << 0,
+			kSyncHalfCycleInPingPongMode = 1u << 1,
+			kMirror = 1u << 2,
+			kForceDensePose = 1u << 3,
+			kDontConvertAnnotationsToTriggers = 1u << 4,
+			kIgnoreMotion = 1u << 5
+		};
+
+		struct Echo
+		{
+		public:
+			// members
+			alignas(0x10) float offsetLocalTime;  // 00
+			float weight;                         // 04
+			float dwdt;                           // 08
+		};
+		static_assert(sizeof(Echo) == 0x10);
+
 		hkbClipGenerator() = delete;
 		hkbClipGenerator(const hkbClipGenerator&) = delete;
 		hkbClipGenerator& operator=(const hkbClipGenerator&) = delete;

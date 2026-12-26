@@ -1,11 +1,12 @@
 #pragma once
 
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbGetUpModifierInternalState :
 		public hkReferencedObject  // 00
@@ -15,7 +16,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbGetUpModifierInternalState };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		float  timeSinceBegin;  // 10
+		float  timeStep;        // 14
+		hkBool initNextModify;  // 18
 	};
 	static_assert(sizeof(hkbGetUpModifierInternalState) == 0x20);
 }

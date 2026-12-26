@@ -1,11 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	struct hkbClipTrigger;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbClipTriggerArray :
 		public hkReferencedObject  // 00
@@ -15,7 +18,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbClipTriggerArray };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		hkArray<hkbClipTrigger> triggers;  // 10
 	};
 	static_assert(sizeof(hkbClipTriggerArray) == 0x20);
 }

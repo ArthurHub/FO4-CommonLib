@@ -1,11 +1,13 @@
 #pragma once
 
+#include "RE/Bethesda/bhkCharacterController.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hknpDestructionShapeProperties :
 		public hkReferencedObject  // 00
@@ -15,7 +17,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpDestructionShapeProperties };
 
 		// members
-		std::uint8_t unk10[0x50];  // 10
+		hkTransformf worldFromShape;          // 10
+		hkBool       isHierarchicalCompound;  // 50
+		hkBool       hasDestructionShapes;    // 51
 	};
 	static_assert(sizeof(hknpDestructionShapeProperties) == 0x60);
 }

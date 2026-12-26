@@ -116,6 +116,21 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkbCharacter };
 		static constexpr auto VTABLE{ VTABLE::hkbCharacter };
 
+		enum class CapabilityTypes : std::int32_t
+		{
+			kFullPose = 1,
+			kMirroring = 2,
+			kDocking = 4,
+			kHandIk = 8,
+			kCharacterControl = 16,
+			kRagdoll = 32,
+			kFootIk = 64,
+			kAiControl = 128,
+			kBasicCapabilities = 7,
+			kPhysicsCapabilities = 120,
+			kStandardCapabilities = 127
+		};
+
 		~hkbCharacter() override;  // 00
 
 		// add

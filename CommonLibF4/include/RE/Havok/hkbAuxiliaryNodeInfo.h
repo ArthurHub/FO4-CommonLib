@@ -1,11 +1,15 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
+#include "RE/Havok/hkbWorldEnums.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbAuxiliaryNodeInfo :
 		public hkReferencedObject  // 00
@@ -15,7 +19,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbAuxiliaryNodeInfo };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hkEnum<hkbToolNodeType::NodeType, std::uint16_t> type;                   // 10
+		std::uint8_t                                     depth;                  // 12
+		hkStringPtr                                      referenceBehaviorName;  // 18
+		hkArray<hkStringPtr>                             selfTransitionNames;    // 20
 	};
 	static_assert(sizeof(hkbAuxiliaryNodeInfo) == 0x30);
 }

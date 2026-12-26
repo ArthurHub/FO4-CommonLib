@@ -22,6 +22,13 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkbBehaviorGraph };
 		static constexpr auto VTABLE{ VTABLE::hkbBehaviorGraph };
+
+		enum class VariableMode : std::int8_t
+		{
+			kDiscardWhenInactive = 0,
+			kMaintainValuesWhenInactive = 1
+		};
+
 		class GlobalTransitionData;
 
 		~hkbBehaviorGraph() override;  // 00

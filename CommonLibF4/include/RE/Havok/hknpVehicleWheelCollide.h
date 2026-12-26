@@ -1,11 +1,18 @@
 #pragma once
 
+#include "RE/Bethesda/bhkCharacterController.h"
+#include "RE/Havok/hkAabb.h"
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
+	class hknpShape;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hknpVehicleWheelCollide :
 		public hkReferencedObject  // 00
@@ -13,6 +20,18 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hknpVehicleWheelCollide };
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleWheelCollide };
+
+		enum class WheelCollideType : std::uint8_t
+		{
+			kInvalidWheelCollide = 0,
+			kRayCastWheelCollide = 1,
+			kLinearCastWheelCollide = 2,
+			kUserWheelCollide1 = 3,
+			kUserWheelCollide2 = 4,
+			kUserWheelCollide3 = 5,
+			kUserWheelCollide4 = 6,
+			kUserWheelCollide5 = 7
+		};
 
 		// add
 		virtual void Init();                            // 04 - PDB: hknpVehicleLinearCastWheelCollide::init(hknpVehicleInstance*)
@@ -24,12 +43,14 @@ namespace RE
 		virtual void Unk_0A();                          // 0A
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkBool                                 alreadyUsed;               // 10
+		hkEnum<WheelCollideType, std::uint8_t> type;                      // 11
+		std::uint32_t                          wheelCollisionFilterInfo;  // 14
 	};
 	static_assert(sizeof(hknpVehicleWheelCollide) == 0x18);
 
 	/**
-	 * A hknpVehicleWheelCollide of the engine's. Its fields are not mapped.
+	 * A hknpVehicleWheelCollide of the engine's.
 	 */
 	class __declspec(novtable) hknpVehicleLinearCastWheelCollide :
 		public hknpVehicleWheelCollide  // 00
@@ -38,13 +59,27 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpVehicleLinearCastWheelCollide };
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleLinearCastWheelCollide };
 
+		struct WheelState
+		{
+		public:
+			// members
+			hkAabb       aabb;       // 00
+			hknpShape*   shape;      // 20
+			hkTransformf transform;  // 30
+			hkVector4f   to;         // 70
+		};
+		static_assert(sizeof(WheelState) == 0x80);
+
 		// add
 		virtual void CastSingleWheel();                   // 0B - PDB: hknpVehicleLinearCastWheelCollide::castSingleWheel(hknpVehicleInstance*,uchar,hknpWorld*,hknpCollisionResult&)
 		virtual void GetCollisionOutputFromCastResult();  // 0C - PDB: hknpVehicleLinearCastWheelCollide::getCollisionOutputFromCastResult(hknpVehicleInstance*,uchar,hknpCollisionResult&,hknpWorld*,hknpVehicleWheelCollide::CollisionDetectionWheelOutput&)
 		virtual void Unk_0D();                            // 0D
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		hkArray<WheelState> wheelStates;          // 18
+		float               maxExtraPenetration;  // 28
+		float               startPointTolerance;  // 2C
+		std::uint32_t       chassisBody;          // 30
 	};
 	static_assert(sizeof(hknpVehicleLinearCastWheelCollide) == 0x38);
 

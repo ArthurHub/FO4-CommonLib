@@ -41,9 +41,11 @@
 // userData field (offset +0x18):
 //   The game keeps the shape's material in it, as bhkUtilFunctions::GetMaterialForShape reads it. 0 = none.
 
+#include "RE/Havok/hkAabb.h"
 #include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkBlockStream.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hknpShapeSignals.h"
 
 namespace RE
 {
@@ -256,7 +258,7 @@ namespace RE
 	static_assert(sizeof(hknpShape::GetShapeKeysConfig) == 0x10);
 
 	/**
-	 * A hknpShape of the engine's. Its fields are not mapped.
+	 * A hknpShape of the engine's.
 	 */
 	class __declspec(novtable) hknpDummyShape :
 		public hknpShape  // 00
@@ -266,7 +268,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpDummyShape };
 
 		// members
-		std::uint8_t unk30[0x30];  // 30
+		hkAabb           aabb;     // 30
+		hknpShapeSignals signals;  // 50
 	};
 	static_assert(sizeof(hknpDummyShape) == 0x60);
 }

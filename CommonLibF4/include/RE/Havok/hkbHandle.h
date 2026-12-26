@@ -1,11 +1,16 @@
 #pragma once
 
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
+	class hkLocalFrame;
+	class hkReferencedObject;
+	class hkbCharacter;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbHandle :
 		public hkReferencedObject  // 00
@@ -15,7 +20,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbHandle };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		hkLocalFrame*                frame;               // 10
+		hkRefPtr<hkReferencedObject> rigidBody;           // 18
+		hkbCharacter*                character;           // 20
+		std::int16_t                 animationBoneIndex;  // 28 - default -1
 	};
 	static_assert(sizeof(hkbHandle) == 0x30);
 }

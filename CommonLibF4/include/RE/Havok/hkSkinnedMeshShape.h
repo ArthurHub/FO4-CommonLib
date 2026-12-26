@@ -1,9 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkStringPtr.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
+	class hkMeshShape;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -13,6 +18,39 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkSkinnedMeshShape };
 		static constexpr auto VTABLE{ VTABLE::hkSkinnedMeshShape };
+
+		struct BoneSet
+		{
+		public:
+			// members
+			std::uint16_t boneBufferOffset;  // 00
+			std::uint16_t numBones;          // 02
+		};
+		static_assert(sizeof(BoneSet) == 0x4);
+
+		struct BoneSection
+		{
+		public:
+			// members
+			hkMeshShape*  meshBuffer;      // 00
+			std::uint16_t startBoneSetId;  // 08
+			std::int16_t  numBoneSets;     // 0A
+		};
+		static_assert(sizeof(BoneSection) == 0x10);
+
+		struct Part
+		{
+		public:
+			// members
+			std::int32_t  startVertex;       // 00
+			std::int32_t  numVertices;       // 04
+			std::int32_t  startIndex;        // 08
+			std::int32_t  numIndices;        // 0C
+			std::uint16_t boneSetId;         // 10
+			std::uint16_t meshSectionIndex;  // 12
+			hkVector4f    boundingSphere;    // 20
+		};
+		static_assert(sizeof(Part) == 0x30);
 
 		// add
 		virtual void Unk_04();           // 04
@@ -32,7 +70,7 @@ namespace RE
 	static_assert(sizeof(hkSkinnedMeshShape) == 0x10);
 
 	/**
-	 * A hkSkinnedMeshShape of the engine's. Its fields are not mapped.
+	 * A hkSkinnedMeshShape of the engine's.
 	 */
 	class __declspec(novtable) hkStorageSkinnedMeshShape :
 		public hkSkinnedMeshShape  // 00
@@ -42,7 +80,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkStorageSkinnedMeshShape };
 
 		// members
-		std::uint8_t unk10[0x48];  // 10
+		hkArray<std::int16_t>                    bonesBuffer;   // 10
+		hkArray<hkSkinnedMeshShape::BoneSet>     boneSets;      // 20
+		hkArray<hkSkinnedMeshShape::BoneSection> boneSections;  // 30
+		hkArray<hkSkinnedMeshShape::Part>        parts;         // 40
+		hkStringPtr                              name;          // 50
 	};
 	static_assert(sizeof(hkStorageSkinnedMeshShape) == 0x58);
 }

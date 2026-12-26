@@ -1,11 +1,12 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbCharacterSkinInfo :
 		public hkReferencedObject  // 00
@@ -15,7 +16,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbCharacterSkinInfo };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		std::uint64_t          characterId;      // 10
+		hkArray<std::uint64_t> deformableSkins;  // 18
+		hkArray<std::uint64_t> rigidSkins;       // 28
 	};
 	static_assert(sizeof(hkbCharacterSkinInfo) == 0x38);
 }

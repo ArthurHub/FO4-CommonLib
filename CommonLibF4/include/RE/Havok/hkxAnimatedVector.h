@@ -1,11 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkxAttribute.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkxAnimatedVector :
 		public hkReferencedObject  // 00
@@ -15,7 +18,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkxAnimatedVector };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		hkArray<float>                           vectors;  // 10
+		hkEnum<hkxAttribute::Hint, std::uint8_t> hint;     // 20
 	};
 	static_assert(sizeof(hkxAnimatedVector) == 0x28);
 }

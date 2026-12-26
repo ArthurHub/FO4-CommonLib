@@ -3,11 +3,12 @@
 #include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkVector4.h"
+#include "RE/Havok/hkcdSimdTree.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	struct __declspec(novtable) hknpCompressedMeshShapeData :
 		public hkReferencedObject  // 00
@@ -89,7 +90,8 @@ namespace RE
 		[[nodiscard]] const MeshTree& GetMeshTree() const noexcept { return REL::RelocateMember<const MeshTree>(this, 0x10); }
 
 		// members
-		std::uint8_t unk10[0xC0];  // 10
+		MeshTree     meshTree;  // 10
+		hkcdSimdTree simdTree;  // B0
 	};
 	static_assert(sizeof(hknpCompressedMeshShapeData) == 0xD0);
 }
