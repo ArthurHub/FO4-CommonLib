@@ -342,6 +342,26 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1525458, 2219433) };  // VR: checked
 			return func(a_frame, a_object, a_unk3, a_extra);
 		}
+
+		/**
+		 * Puts the mod that shows a fusion core on the power armor frame the actor wears, or takes it off.
+		 */
+		inline void AddRemoveBatteryMod(Actor& a_actor, bool a_add)
+		{
+			using func_t = decltype(&AddRemoveBatteryMod);
+			static REL::Relocation<func_t> func{ REL::RelocationID(314618, 2219447) };  // VR: checked
+			return func(a_actor, a_add);
+		}
+
+		/**
+		 * Puts the frame and the pieces the actor carries for his power armor on again, as after a change of their mods.
+		 */
+		inline void ReEquipArmor(Actor& a_actor)
+		{
+			using func_t = decltype(&ReEquipArmor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(239561, 2219428) };  // VR: checked
+			return func(a_actor);
+		}
 	}
 
 	class __declspec(novtable) PowerArmorGeometry :

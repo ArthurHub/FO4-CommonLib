@@ -2,6 +2,10 @@
 
 namespace RE
 {
+	class Actor;
+	class HitData;
+	class TESWeather;
+
 	class BGSHeadPart;
 	class BGSInventoryItem;
 	class NiNode;
@@ -74,8 +78,8 @@ namespace RE
 		}
 
 		/**
-		 * Applies a_textureSet to a_geometry: at once on the main thread, else queued for it. Takes a reference on
-		 * a_geometry until then.
+		 * Applies a_textureSet to a_geometry, queued for the game thread's next task run. Takes a reference on a_geometry
+		 * until then.
 		 */
 		void QueueSwapTextures(BSGeometry* a_geometry, BGSTextureSet* a_textureSet)
 		{
@@ -243,6 +247,86 @@ namespace RE
 			using func_t = decltype(&TaskQueueInterface::QueueProcessWorkshopSwitchEvent);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1141414, 2229304) };  // VR: tested
 			return func(this, a_workshop, a_item, a_open);
+		}
+
+		/**
+		 * Has a_target take a_hit, queued with a copy of it for the game thread's next task run.
+		 */
+		void QueueActorHitMe(Actor* a_target, HitData& a_hit)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueActorHitMe);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1142570, 2229193) };  // VR: checked
+			return func(this, a_target, a_hit);
+		}
+
+		/**
+		 * Sets a_actor's fly state (ActorState::flyState), queued for the game thread's next task run.
+		 */
+		void QueueActorSetFlyState(Actor* a_actor, std::uint32_t a_flyState)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueActorSetFlyState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1502499, 2229261) };  // VR: checked
+			return func(this, a_actor, a_flyState);
+		}
+
+		/**
+		 * Stops a_actor's combat, queued for the game thread's next task run.
+		 */
+		void QueueActorStopCombat(Actor& a_actor)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueActorStopCombat);
+			static REL::Relocation<func_t> func{ REL::RelocationID(870380, 2229208) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Updates a_actor's 3D (RESET_3D_FLAGS), queued for the game thread's next task run.
+		 */
+		void QueueActorUpdateModel(Actor& a_actor, std::uint16_t a_flags)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueActorUpdateModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(552812, 2229205) };  // VR: checked
+			return func(this, a_actor, a_flags);
+		}
+
+		/**
+		 * Disables a_ref, queued for the game thread's next task run.
+		 */
+		void QueueDisableReference(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueDisableReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1485704, 2229272) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Sky::ForceWeather for any thread, queued for the game thread's next task run.
+		 */
+		void QueueForceWeather(TESWeather* a_weather, bool a_override)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueForceWeather);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1571178, 2229255) };  // VR: checked
+			return func(this, a_weather, a_override);
+		}
+
+		/**
+		 * Turns the Pip-Boy light on or off, queued for the game thread's next task run.
+		 */
+		void QueueTogglePipboyLight()
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueTogglePipboyLight);
+			static REL::Relocation<func_t> func{ REL::VariantID(588241, 2229290, 0xDAF090) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Runs every queued task now, whatever the frame's time. For the main thread.
+		 */
+		void ForceFlushQueues()
+		{
+			using func_t = decltype(&TaskQueueInterface::ForceFlushQueues);
+			static REL::Relocation<func_t> func{ REL::RelocationID(509713, 2229183) };  // VR: checked
+			return func(this);
 		}
 
 		// members

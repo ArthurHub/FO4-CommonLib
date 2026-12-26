@@ -96,6 +96,39 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(783474, 2240643) };  // VR: tested
 			return func(a_location, a_radius, a_traversal, a_result);
 		}
+
+		/**
+		 * The square of the distance a melee blow has to cover: between the bodies, not their origins, as if they stood at the two
+		 * positions.
+		 */
+		[[nodiscard]] inline float CalculateMeleeDistanceSquared(Actor* a_attacker, const NiPoint3& a_attackerPos, Actor* a_target, const NiPoint3& a_targetPos)
+		{
+			using func_t = decltype(&CalculateMeleeDistanceSquared);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1145669, 2240663) };  // VR: checked
+			return func(a_attacker, a_attackerPos, a_target, a_targetPos);
+		}
+
+		/**
+		 * Whether nothing a character collides with stands between two points; a_target itself doesn't count. The three pointers get
+		 * what was hit and may be null. a_actor isn't read.
+		 */
+		[[nodiscard]] inline bool CalculateMovementLOS(Actor& a_actor, TESObjectREFR& a_target, const NiPoint3& a_from, const NiPoint3& a_to, NiPoint3* a_hitPos, TESObjectREFR** a_collidee, float* a_fraction)
+		{
+			using func_t = decltype(&CalculateMovementLOS);
+			static REL::Relocation<func_t> func{ REL::RelocationID(422232, 2240620) };  // VR: checked
+			return func(a_actor, a_target, a_from, a_to, a_hitPos, a_collidee, a_fraction);
+		}
+
+		/**
+		 * The pitch, in radians, at which a projectile of a_speed falls on a point a_toTarget away. a_gravity is the projectile's
+		 * share of the world's, a_high picks the lob.
+		 */
+		[[nodiscard]] inline float FindAngleOfProjectile(NiPoint3 a_toTarget, float a_speed, float a_gravity, bool a_high)
+		{
+			using func_t = decltype(&FindAngleOfProjectile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(938925, 2240603) };  // VR: checked
+			return func(a_toTarget, a_speed, a_gravity, a_high);
+		}
 	};
 
 	namespace AnimationSystemUtils

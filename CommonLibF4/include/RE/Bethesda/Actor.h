@@ -25,6 +25,12 @@
 
 namespace RE
 {
+	enum class DIALOGUE_SUBTYPE;
+
+	class BGSBodyPart;
+	class BGSMaterialType;
+	class BGSAttackDataMap;
+
 	class Projectile;
 
 	class LipSynchAnim;
@@ -457,6 +463,27 @@ namespace RE
 		float                           fireConeSize;          // 90
 		float                           lastShotDeltaMs;       // 94
 		unsigned int                    continuousShots;       // 98
+
+		/**
+		 * One shot: widens the fire cone and adds the recoil. Hook it to change either.
+		 */
+		void OnFire()
+		{
+			using func_t = decltype(&AimModel::OnFire);
+			static REL::Relocation<func_t> func{ REL::VariantID(369173, 2214972, 0x835500) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The largest and the smallest radius the fire cone can have as the actor stands and aims, in radians. fireConeSize says where
+		 * between them it is now, from 0 for the smallest to 1.
+		 */
+		void GetFireConeRadiusExtents(float& a_max, float& a_min)
+		{
+			using func_t = decltype(&AimModel::GetFireConeRadiusExtents);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1391756, 2214973) };  // VR: checked
+			return func(this, a_max, a_min);
+		}
 	};
 	static_assert(sizeof(AimModel) == 0xA0);
 
@@ -1847,6 +1874,108 @@ namespace RE
 			using func_t = decltype(&AIProcess::UpdateDetection);
 			static REL::Relocation<func_t> func{ REL::VariantID(45687, 2231992, 0xE9A8B0) };  // VR: tested
 			return func(this, a_actor);
+		}
+
+		/**
+		 * Copies what is equipped at a_index into a_item, under the process's lock. False for nothing.
+		 */
+		[[nodiscard]] bool GetEquippedItem(BGSEquipIndex a_index, EquippedItem& a_item)
+		{
+			using func_t = decltype(&AIProcess::GetEquippedItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(4042, 2231625) };  // VR: checked
+			return func(this, a_index, a_item);
+		}
+
+		/**
+		 * Finds the attack a_event starts in Actor::GetAttackDataMap, makes it the process's current attack and gives it out. a_data
+		 * is the current attack also when none is found.
+		 */
+		bool FindAttackData(Actor* a_actor, const BSFixedString& a_event, NiPointer<BGSAttackData>& a_data)
+		{
+			using func_t = decltype(&AIProcess::FindAttackData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1024106, 2232006) };  // VR: checked
+			return func(this, a_actor, a_event, a_data);
+		}
+
+		/**
+		 * Takes the actor out of the furniture the process holds, frees its marker and leaves him in a_state.
+		 */
+		void ClearFurniture(Actor& a_actor, SIT_SLEEP_STATE a_state)
+		{
+			using func_t = decltype(&AIProcess::ClearFurniture);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1358018, 2232291) };  // VR: checked
+			return func(this, a_actor, a_state);
+		}
+
+		/**
+		 * Makes a_furniture the one the actor is in; an empty handle, or an actor who can't, clears it (ClearFurniture).
+		 */
+		void SetFurniture(Actor& a_actor, const ObjectRefHandle& a_furniture)
+		{
+			using func_t = decltype(&AIProcess::SetFurniture);
+			static REL::Relocation<func_t> func{ REL::RelocationID(374187, 2232440) };  // VR: checked
+			return func(this, a_actor, a_furniture);
+		}
+
+		/**
+		 * Has the actor sit down or lie down in the furniture the process holds. False when he can't.
+		 */
+		bool SitOrSleep(Actor& a_actor)
+		{
+			using func_t = decltype(&AIProcess::SitOrSleep);
+			static REL::Relocation<func_t> func{ REL::RelocationID(646262, 2232356) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Asks for the animations of the furniture the actor was put into, or of his own instant pose. False while they load.
+		 */
+		bool LoadInstantInteractionAnimations(Actor& a_actor)
+		{
+			using func_t = decltype(&AIProcess::LoadInstantInteractionAnimations);
+			static REL::Relocation<func_t> func{ REL::RelocationID(920947, 2231749) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Puts the actor into the furniture's pose without its enter animation, once the animations are there. With a_force also
+		 * when none was asked for.
+		 */
+		bool PerformInstantInteractionAnimationIfQueued(Actor& a_actor, bool a_force)
+		{
+			using func_t = decltype(&AIProcess::PerformInstantInteractionAnimationIfQueued);
+			static REL::Relocation<func_t> func{ REL::RelocationID(468342, 2231750) };  // VR: checked
+			return func(this, a_actor, a_force);
+		}
+
+		/**
+		 * Adds to the damage the player did to the actor, which decides who gets the kill. Any other attacker counts for nothing.
+		 */
+		void ModTrackedDamage(Actor* a_attacker, float a_damage)
+		{
+			using func_t = decltype(&AIProcess::ModTrackedDamage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1082362, 2231622) };  // VR: checked
+			return func(this, a_attacker, a_damage);
+		}
+
+		/**
+		 * Runs the actor's unequip package procedure: takes off what the running package says.
+		 */
+		void ProcessRemoveWorn(Actor* a_actor, bool a_unk2)
+		{
+			using func_t = decltype(&AIProcess::ProcessRemoveWorn);
+			static REL::Relocation<func_t> func{ REL::RelocationID(771423, 2232294) };  // VR: checked
+			return func(this, a_actor, a_unk2);
+		}
+
+		/**
+		 * Plays the fire sound of the weapon equipped at a_index.
+		 */
+		void PlayFireSound(Actor& a_actor, BGSEquipIndex a_index)
+		{
+			using func_t = decltype(&AIProcess::PlayFireSound);
+			static REL::Relocation<func_t> func{ REL::VariantID(831387, 2232492, 0xECD680) };  // VR: checked
+			return func(this, a_actor, a_index);
 		}
 
 		// members
@@ -4797,6 +4926,207 @@ namespace RE
 			using func_t = decltype(&Actor::CheckShouldHelp);
 			static REL::Relocation<func_t> func{ REL::RelocationID(435500, 2232218) };  // VR: tested
 			return func(a_actor, a_other);
+		}
+
+		/**
+		 * Puts the death items in the actor's inventory: the actor base's leveled list and those of the quest aliases that hold him.
+		 * A second call adds them again.
+		 */
+		void AddDeathItems()
+		{
+			using func_t = decltype(&Actor::AddDeathItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(708753, 2229588) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The sex whose animations the actor plays: the base's opposite sex animations flag turns GetSex round, and a race without
+		 * a behavior of its own for women uses the male one.
+		 */
+		[[nodiscard]] SEX GetAnimationSex()
+		{
+			using func_t = decltype(&Actor::GetAnimationSex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(511244, 2229675) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The attacks the actor can make: the race's of the power armor he wears, else his base's.
+		 */
+		[[nodiscard]] NiPointer<BGSAttackDataMap>* GetAttackDataMap()
+		{
+			using func_t = decltype(&Actor::GetAttackDataMap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(972778, 2231087) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The impact material of a limb: its body part's, while it is crippled, from the data of the player's power armor, the race or
+		 * the game's default; else, and for kNone, the race's own blood material.
+		 */
+		[[nodiscard]] BGSMaterialType* GetBloodImpactMaterial(BGSBodyPartDefs::LIMB_ENUM a_limb)
+		{
+			using func_t = decltype(&Actor::GetBloodImpactMaterial);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1088881, 2229599) };  // VR: checked
+			return func(this, a_limb);
+		}
+
+		/**
+		 * Whether the player can give the actor orders now: a commandable teammate who doesn't fight the player. One in a chair or
+		 * a bed can't without a_ignoreSitSleep.
+		 */
+		[[nodiscard]] bool GetCanDoFavor(bool a_ignoreSitSleep)
+		{
+			using func_t = decltype(&Actor::GetCanDoFavor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(46113, 2230148) };  // VR: checked
+			return func(this, a_ignoreSitSleep);
+		}
+
+		/**
+		 * The target of the package the actor runs.
+		 */
+		[[nodiscard]] ObjectRefHandle GetCurrentPackageTarget()
+		{
+			using func_t = decltype(&Actor::GetCurrentPackageTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(279452, 2229800) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * What the actor uses: the furniture he is in, else his mount.
+		 */
+		[[nodiscard]] ObjectRefHandle GetInteractionHandle()
+		{
+			using func_t = decltype(&Actor::GetInteractionHandle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(562746, 2231240) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the actor lets a crime of a_criminal's pass, by his and the victim's factions. Hook it to change who reports what.
+		 */
+		[[nodiscard]] bool GetIgnoreCrime(PackageNS::CRIME_TYPE a_crime, Actor* a_criminal, TESObjectREFR* a_victim, std::uint32_t a_value)
+		{
+			using func_t = decltype(&Actor::GetIgnoreCrime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1448516, 2229699) };  // VR: checked
+			return func(this, a_crime, a_criminal, a_victim, a_value);
+		}
+
+		/**
+		 * Whether a hit makes the actor bleed: false for ghosts, for a base or race without blood and with blood turned off.
+		 */
+		[[nodiscard]] bool HasBlood()
+		{
+			using func_t = decltype(&Actor::HasBlood);
+			static REL::Relocation<func_t> func{ REL::RelocationID(318503, 2229596) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Has the actor say a breath line of a_subtype. Nothing while he is in a player dialogue, or talks, but for a_whileTalking.
+		 */
+		void HeavyBreath(DIALOGUE_SUBTYPE a_subtype, bool a_whileTalking)
+		{
+			using func_t = decltype(&Actor::HeavyBreath);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1528256, 2229978) };  // VR: checked
+			return func(this, a_subtype, a_whileTalking);
+		}
+
+		/**
+		 * Whether a_rider rides this actor.
+		 */
+		[[nodiscard]] bool IsBeingRiddenBy(Actor* a_rider)
+		{
+			using func_t = decltype(&Actor::IsBeingRiddenBy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1233399, 2230350) };  // VR: checked
+			return func(this, a_rider);
+		}
+
+		/**
+		 * Whether the actor can't die until EndDeferredKill (AIProcess::IsDeferredKill).
+		 */
+		[[nodiscard]] bool IsDeferredKill()
+		{
+			using func_t = decltype(&Actor::IsDeferredKill);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1529829, 2231157) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * What shows of a crippled limb: the body part's art object, explosion and impact on the actor's 3D. The condition is left
+		 * alone.
+		 */
+		void OnCrippleLimb(BGSBodyPart* a_part)
+		{
+			using func_t = decltype(&Actor::OnCrippleLimb);
+			static REL::Relocation<func_t> func{ REL::RelocationID(204903, 2230438) };  // VR: checked
+			return func(this, a_part);
+		}
+
+		/**
+		 * Whether the actor has a line of sight to a_target, whichever way he looks. Answers from the last check and asks for a new
+		 * one.
+		 */
+		bool Request360LOS(Actor* a_target, DETECTION_PRIORITY a_priority)
+		{
+			using func_t = decltype(&Actor::Request360LOS);
+			static REL::Relocation<func_t> func{ REL::RelocationID(425371, 2230188) };  // VR: checked
+			return func(this, a_target, a_priority);
+		}
+
+		/**
+		 * Sets every actor value the game works out from others back to its formula's result.
+		 */
+		void ResetDerivedActorValues()
+		{
+			using func_t = decltype(&Actor::ResetDerivedActorValues);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1443411, 2231022) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The crime of taking what is a_owner's: a_count of a_object from a_ref. a_value is what a
+		 * reference taken without an a_object is worth. The player's crimeCounts[0] goes up by a_count when a_owner is a faction or a
+		 * unique NPC.
+		 */
+		void StealAlarm(TESObjectREFR* a_ref, BGSObjectInstance* a_object, std::int32_t a_count, std::int32_t a_value, TESForm* a_owner, bool a_unk6)
+		{
+			using func_t = decltype(&Actor::StealAlarm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(552041, 2229830) };  // VR: checked
+			return func(this, a_ref, a_object, a_count, a_value, a_owner, a_unk6);
+		}
+
+		/**
+		 * Marks the actor as a guard when he is in the guards' faction (DEFAULT_OBJECT::kGuardFaction) and has a crime faction. Never
+		 * takes the mark back.
+		 */
+		void CalculateGuard()
+		{
+			using func_t = decltype(&Actor::CalculateGuard);
+			static REL::Relocation<func_t> func{ REL::RelocationID(308444, 2230365) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the player can start to talk to the actor now. False while he dies, for a base that can't be activated, and in a
+		 * scene that doesn't let the player in, which a HUD message then says.
+		 */
+		[[nodiscard]] bool CanTalkToPlayerNow()
+		{
+			using func_t = decltype(&Actor::CanTalkToPlayerNow);
+			static REL::Relocation<func_t> func{ REL::VariantID(611087, 2229990, 0xDE6CD0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the actor's animation graph lets a hand cast now. Always true for an instant source; false for every one while
+		 * casting is disabled.
+		 */
+		[[nodiscard]] bool CanCast(MagicSystem::CastingSource a_source)
+		{
+			using func_t = decltype(&Actor::CanCast);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1388635, 2231135) };  // VR: checked
+			return func(this, a_source);
 		}
 
 		// members

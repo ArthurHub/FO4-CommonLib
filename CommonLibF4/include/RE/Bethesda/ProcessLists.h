@@ -7,6 +7,9 @@
 
 namespace RE
 {
+	class BGSArtObject;
+	class TESNPC;
+
 	class SyncQueueObj;
 	class TESEffectShader;
 
@@ -209,6 +212,26 @@ namespace RE
 			using func_t = decltype(&ProcessLists::UpdateActorAnimScenegraph);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1249435, 2234082) };  // VR: tested
 			return func(a_actor);
+		}
+
+		/**
+		 * Ends the art object effects of a_art on a_target: they play their end and go.
+		 */
+		void FinishModelEffect(TESObjectREFR* a_target, BGSArtObject* a_art)
+		{
+			using func_t = decltype(&ProcessLists::FinishModelEffect);
+			static REL::Relocation<func_t> func{ REL::RelocationID(618000, 2234098) };  // VR: checked
+			return func(this, a_target, a_art);
+		}
+
+		/**
+		 * The first actor of a_base in high process; an empty handle for none. The code reads a_unk2 on no version.
+		 */
+		[[nodiscard]] ObjectRefHandle GetActorRefInHigh(TESNPC* a_base, bool a_unk2)
+		{
+			using func_t = decltype(&ProcessLists::GetActorRefInHigh);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1016463, 2234042) };  // VR: checked
+			return func(this, a_base, a_unk2);
 		}
 
 		// members

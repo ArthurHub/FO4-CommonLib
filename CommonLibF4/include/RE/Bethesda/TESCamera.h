@@ -749,6 +749,17 @@ namespace RE
 			return func(this, a_position, a_actor, a_unk3);
 		}
 
+		/**
+		 * Goes to third person for a while and remembers the state left: PopState gives it, for SetState to put back. Nothing in VR,
+		 * which has no third person.
+		 */
+		void StartTempForced3rdPerson()
+		{
+			using func_t = decltype(&PlayerCamera::StartTempForced3rdPerson);
+			static REL::Relocation<func_t> func{ REL::RelocationID(441577, 2248345) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		ActorHandle                                                          cameraTarget;                        // 064
 		BSTSmallArray<BSTSmartPointer<TESCameraState>, CameraStates::kTotal> tempReturnStates;                    // 068

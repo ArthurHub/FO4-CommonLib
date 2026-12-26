@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	struct DetectionFormulaData;
+
 	class HitData;
 
 	class Actor;
@@ -318,6 +320,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(984570, 2209034, 0x64F200) };  // VR: tested
 			return func(a_target, a_weapon, a_bodyPart, a_unk4);
 		}
+
+		/**
+		 * The points one hit in V.A.T.S. adds to the critical meter (fVATSCriticalChargeLimit, 100, fill it): by the attacker's luck, the
+		 * weapon and the player's perks.
+		 */
+		[[nodiscard]] inline float CalculateCriticalChargeReward(ActorValueOwner& a_attacker, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon)
+		{
+			using func_t = decltype(&CalculateCriticalChargeReward);
+			static REL::Relocation<func_t> func{ REL::VariantID(678135, 2209089, 0x653640) };  // VR: checked
+			return func(a_attacker, a_weapon);
+		}
 	}
 
 	namespace AiFormulas
@@ -345,6 +358,26 @@ namespace RE
 			using func_t = decltype(&AiFormulas::GetSoundLevelValue);
 			static REL::Relocation<func_t> func{ REL::RelocationID(134575, 2208966) };  // VR: tested
 			return func(a_level, a_mult);
+		}
+
+		/**
+		 * Works out from the gathered a_data how well a_actor sees and hears a_target. Hook it to change what stealth is worth.
+		 */
+		inline void CalculateDetectionFormula(Actor& a_actor, Actor& a_target, DetectionFormulaData& a_data)
+		{
+			using func_t = decltype(&CalculateDetectionFormula);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1267425, 2208963) };  // VR: checked
+			return func(a_actor, a_target, a_data);
+		}
+
+		/**
+		 * The health an owner has left under his radiation; the formula of the actor value of that name.
+		 */
+		[[nodiscard]] inline float AVDeriveRadHealthMax(ActorValueOwner* a_owner, ActorValueInfo& a_info)
+		{
+			using func_t = decltype(&AVDeriveRadHealthMax);
+			static REL::Relocation<func_t> func{ REL::RelocationID(273817, 2208992) };  // VR: checked
+			return func(a_owner, a_info);
 		}
 	}
 }

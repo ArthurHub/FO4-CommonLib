@@ -1193,6 +1193,119 @@ namespace RE
 			return func(this, a_topicInfo);
 		}
 
+		/**
+		 * Whether the player, or what he rides, is inside the world's borders; true where nothing limits him, as in an interior.
+		 * a_notReturning, which may be null, gets false only while he is outside and faces back in; it is left alone where nothing
+		 * limits him.
+		 */
+		[[nodiscard]] bool CheckInBorderRegion(bool* a_notReturning)
+		{
+			using func_t = decltype(&PlayerCharacter::CheckInBorderRegion);
+			static REL::Relocation<func_t> func{ REL::RelocationID(73143, 2233055) };  // VR: checked
+			return func(this, a_notReturning);
+		}
+
+		/**
+		 * Empties the list of the map markers around the player. UpdateMapMarkerArray fills it again.
+		 */
+		void ClearMapMarkerArray()
+		{
+			using func_t = decltype(&PlayerCharacter::ClearMapMarkerArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(238606, 2233163) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Gathers the map markers of the player's worldspace again when he changed it or the list is empty.
+		 */
+		void UpdateMapMarkerArray()
+		{
+			using func_t = decltype(&PlayerCharacter::UpdateMapMarkerArray);
+			static REL::Relocation<func_t> func{ REL::VariantID(518370, 2233162, 0xF25A90) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * One frame of a held activation: activates what the player holds on to again.
+		 */
+		void DoLoopingActivate()
+		{
+			using func_t = decltype(&PlayerCharacter::DoLoopingActivate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(971669, 2233038) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Has the player heal a downed follower: the command, and the animation when the player has the item for it. Only for one
+		 * GetHealObjectForTarget knows an item for: the game crashes on another.
+		 */
+		void StartCommandHealTarget(Actor& a_target)
+		{
+			using func_t = decltype(&PlayerCharacter::StartCommandHealTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(807606, 2233215) };  // VR: checked
+			return func(this, a_target);
+		}
+
+		/**
+		 * The end of StartCommandHealTarget's animation: uses up the item and brings the follower back.
+		 */
+		void FinishCommandHealTarget()
+		{
+			using func_t = decltype(&PlayerCharacter::FinishCommandHealTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(261636, 2233216) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * What a new level brings: NPCs and leveled items that go by the player's level, and full health and action points.
+		 */
+		void FinishLevelUp()
+		{
+			using func_t = decltype(&PlayerCharacter::FinishLevelUp);
+			static REL::Relocation<func_t> func{ REL::RelocationID(194884, 2232967) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether an actor may start to talk to the player now: no furniture, V.A.T.S. or menu in the way.
+		 */
+		[[nodiscard]] bool GetCanForceGreet()
+		{
+			using func_t = decltype(&PlayerCharacter::GetCanForceGreet);
+			static REL::Relocation<func_t> func{ REL::RelocationID(641467, 2233013) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Lets the next actor greet the player at once: clears the greet timer and the flag.
+		 */
+		void ResetPlayerGreetFlag()
+		{
+			using func_t = decltype(&PlayerCharacter::ResetPlayerGreetFlag);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1439129, 2233012) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the player went through a load door a moment ago, when another activation of one is held back.
+		 */
+		[[nodiscard]] bool QIsBusyActivatingTeleportDoor()
+		{
+			using func_t = decltype(&PlayerCharacter::QIsBusyActivatingTeleportDoor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1259575, 2233085) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the player may activate a_ref beyond his reach, as he can a follower he gives orders to.
+		 */
+		[[nodiscard]] bool CanActivateAtADistance(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&PlayerCharacter::CanActivateAtADistance);
+			static REL::Relocation<func_t> func{ REL::VariantID(631841, 2233225, 0xF28F60) };  // VR: checked
+			return func(this, a_ref);
+		}
+
 		// members
 #ifdef ENABLE_FALLOUT_VR
 		// f4sevr-port: VR layout, read out of Fallout4VR.exe 1.2.72's PlayerCharacter ctor (0xEED4F0),
