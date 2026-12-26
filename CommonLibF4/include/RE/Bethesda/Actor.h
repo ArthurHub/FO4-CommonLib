@@ -2028,6 +2028,7 @@ namespace RE
 		struct IPostCreationModification;
 
 		struct AddTargetData;
+		struct ResultsCollector;
 		struct SpellDispelData;
 
 		/**
@@ -5526,6 +5527,67 @@ namespace RE
 		virtual void Unk_01();                 // 01
 	};
 	static_assert(sizeof(MagicTarget::IPostCreationModification) == 0x8);
+
+	/**
+	 * Counts the effects of one spell on one target. ReportResults tells the player that the target is immune when each effect
+	 * that counts was resisted.
+	 */
+	struct MagicTarget::ResultsCollector
+	{
+	public:
+		/**
+		 * Shows the player the message about an immune target, when the player is the caster and it applies.
+		 */
+		void ReportResults()
+		{
+			using func_t = decltype(&MagicTarget::ResultsCollector::ReportResults);
+			static REL::Relocation<func_t> func{ REL::RelocationID(505884, 2226405) };  // VR: checked
+			return func(this);
+		}
+
+		// members
+		MagicTarget*  target;         // 00
+		Actor*        caster;         // 08
+		MagicItem*    spell;          // 10
+		std::uint16_t resistedCount;  // 18
+		std::uint16_t effectCount;    // 1A
+	};
+	static_assert(sizeof(MagicTarget::ResultsCollector) == 0x20);
+
+	/**
+	 * One effect of a spell to put on a target: what MagicTarget::AddTarget takes. Zero it before use.
+	 */
+	struct MagicTarget::AddTargetData
+	{
+	public:
+		// members
+		TESObjectREFR*                                          caster;             // 00
+		MagicItem*                                              spell;              // 08
+		EffectItem*                                             effect;             // 10
+		TESBoundObject*                                         source;             // 18 - the weapon or item the spell came from
+		MagicTarget::IPostCreationModification*                 callback;           // 20 - may be null
+		MagicTarget::ResultsCollector*                          results;            // 28 - may be null
+		NiPoint3                                                explosionLocation;  // 30
+		float                                                   magnitude;          // 3C
+		REX::EnumSet<MagicSystem::CastingSource, std::uint32_t> castingSource;      // 40
+		bool                                                    areaTarget;         // 44 - reached by the effect's area, not by the hit
+		bool                                                    dualCast;           // 45
+	};
+	static_assert(sizeof(MagicTarget::AddTargetData) == 0x48);
+
+	/**
+	 * A spell to dispel at the target's next update. MagicTarget::postUpdateDispelList is the first of the list.
+	 */
+	struct MagicTarget::SpellDispelData
+	{
+	public:
+		// members
+		MagicItem*                    spell;         // 00
+		ActorHandle                   caster;        // 08 - empty: any caster's
+		BSTSmartPointer<ActiveEffect> activeEffect;  // 10 - null: each effect of the spell
+		MagicTarget::SpellDispelData* next;          // 18
+	};
+	static_assert(sizeof(MagicTarget::SpellDispelData) == 0x20);
 
 	/**
 	 * A BSFaceGenPendingHeadData of the engine's. Its fields are not mapped.
