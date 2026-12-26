@@ -77,10 +77,10 @@ namespace RE
 	static_assert(sizeof(BSInputEnableLayer) == 0x08);
 
 	class BSInputEnableManager :
-		public BSTEventSource<UserEventEnabledEvent>,           // 000
-		public BSTEventSource<OtherEventEnabledEvent>,          // 058
-		public BSTEventSource<InputEnableLayerDestroyedEvent>,  // 0B0
-		public BSTSingletonSDM<BSInputEnableManager>            // 108
+		public BSTSingletonSDM<BSInputEnableManager>,          // 000
+		public BSTEventSource<UserEventEnabledEvent>,          // 008
+		public BSTEventSource<OtherEventEnabledEvent>,         // 060
+		public BSTEventSource<InputEnableLayerDestroyedEvent>  // 0B8
 	{
 	public:
 		class IDebugNameFunctor;
@@ -204,7 +204,7 @@ namespace RE
 		}
 
 		// members
-		alignas(8) BSSpinLock cacheLock;                                                // 110 - not 10C, after BSTSingletonSDM's byte
+		BSSpinLock                                    cacheLock;                        // 110
 		REX::EnumSet<UEFlag, std::uint32_t>           cachedInputUserEventsFlags;       // 118
 		REX::EnumSet<OEFlag, std::uint32_t>           cachedOtherInputEventsFlags;      // 11C
 		REX::EnumSet<UEFlag, std::uint32_t>           forceEnableInputUserEventsFlags;  // 120
