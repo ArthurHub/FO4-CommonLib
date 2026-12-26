@@ -113,6 +113,18 @@ namespace RE
 			return func(this, a_form, a_flags);
 		}
 
+		/**
+		 * The change flags recorded for a_form (the bits TESForm::AddChange takes), 0 when it has none to save.
+		 */
+		[[nodiscard]] std::uint32_t GetChangeFlags(const TESForm* a_form)
+		{
+			using func_t = std::uint32_t* (*)(BGSSaveLoadGame*, std::uint32_t*, const TESForm*);
+			static REL::Relocation<func_t> func{ REL::VariantID(1299339, 2227900, 0xD26890) };  // VR: checked
+			std::uint32_t                  flags{ 0 };
+			func(this, &flags, a_form);
+			return flags;
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::byte savedFilesVR[0x200];  // VR 000 - the save's plugins, laid out in VR's own way
@@ -529,6 +541,81 @@ namespace RE
 		{
 			using func_t = decltype(&BGSSaveLoadManager::Autosave);
 			static REL::Relocation<func_t> func{ REL::VariantID(1280471, 2228043, 0xD379A0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Saves the game as a_name (no folder), or under a name of its own when null. On the main thread it is written before this
+		 * returns; from another one FO4VR queues it and gives false. a_userSave: false marks
+		 * it as one of the game's own (quick, auto and exit saves). Leave the device and the options as they are.
+		 */
+		bool SaveGame(const char* a_name, std::int32_t a_deviceID = -1, std::uint32_t a_options = 0, bool a_userSave = true)
+		{
+			if (REL::Module::IsVR()) {
+				struct Callback  // the function to call after a queued save, by address; an empty one here
+				{
+					std::uint64_t data[4];
+				};
+				using func_t = bool (*)(BGSSaveLoadManager*, const char*, std::int32_t, std::uint32_t, bool, Callback*);
+				static REL::Relocation<func_t> func{ REL::VariantID(954817, 2228036, 0xD36910) };  // VR: checked
+				Callback                       none{};
+				return func(this, a_name, a_deviceID, a_options, a_userSave, &none);
+			}
+			using func_t = decltype(&BGSSaveLoadManager::SaveGame);
+			static REL::Relocation<func_t> func{ REL::VariantID(954817, 2228036, 0xD36910) };  // VR: checked
+			return func(this, a_name, a_deviceID, a_options, a_userSave);
+		}
+
+		/**
+		 * Loads a save by its file name and returns once the game is in it, with the window's messages handled meanwhile. Main thread
+		 * only; QueueSaveLoadTask and queuedEntryToLoad have the game do it at its own time.
+		 */
+		bool LoadGame(const char* a_name, std::int32_t a_deviceID, std::uint32_t a_options, bool a_unk4, bool a_unk5)
+		{
+			using func_t = decltype(&BGSSaveLoadManager::LoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1257922, 2228039) };  // VR: checked
+			return func(this, a_name, a_deviceID, a_options, a_unk4, a_unk5);
+		}
+
+		/**
+		 * LoadGame for mostRecentSaveGame; false when there is none.
+		 */
+		bool LoadMostRecentSave()
+		{
+			using func_t = decltype(&BGSSaveLoadManager::LoadMostRecentSave);
+			static REL::Relocation<func_t> func{ REL::VariantID(1427091, 2228073, 0xD39860) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes a quicksave on the calling thread, or shows the message that saving isn't possible now. QueueSaveLoadTask with
+		 * kQuickSave is the safe way: it has the game make the save at its own time.
+		 */
+		void QuickSave()
+		{
+			using func_t = decltype(&BGSSaveLoadManager::QuickSave);
+			static REL::Relocation<func_t> func{ REL::VariantID(1055666, 2228041, 0xD37690) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Takes the picture the next save gets, from the frame that is on the screen.
+		 */
+		void BufferScreenShot()
+		{
+			using func_t = decltype(&BGSSaveLoadManager::BufferScreenShot);
+			static REL::Relocation<func_t> func{ REL::VariantID(1234898, 2228079, 0xD3A820) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * What the game does before it loads: it empties the Pip-Boy's data, the task queue and the model queue, stops the scripts and
+		 * the sounds and closes the menus. A hook target: every load comes through here.
+		 */
+		void PrepareForLoad()
+		{
+			using func_t = decltype(&BGSSaveLoadManager::PrepareForLoad);
+			static REL::Relocation<func_t> func{ REL::VariantID(257955, 2228096, 0xD3B760) };  // VR: checked
 			return func(this);
 		}
 
