@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSPathing.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTArray.h"
@@ -147,16 +148,21 @@ namespace RE
 	};
 	static_assert(sizeof(QUEST_STAGE_DATA) == 0x4);
 
+	class TESQuestStage;
+
 	// An item of a stage (a log entry and its fragment). Only its first members are known, so it is reached through its
 	// stage, never made.
 	class TESQuestStageItem
 	{
 	public:
 		// members
-		std::byte    pad00[0x15];  // 00
-		std::uint8_t index;        // 15 GetStageItem's key, what GetJournalTextForStageItem takes
-		bool         hasLogEntry;  // 16 GetJournalTextForStageItem reads the log entry only where it is set
+		std::byte      pad00[0x15];  // 00
+		std::uint8_t   index;        // 15 GetStageItem's key, what GetJournalTextForStageItem takes
+		bool           hasLogEntry;  // 16 GetJournalTextForStageItem reads the log entry only where it is set
+		TESQuest*      ownerQuest;   // 18
+		TESQuestStage* owningStage;  // 20
 	};
+	static_assert(offsetof(TESQuestStageItem, ownerQuest) == 0x18);
 
 	// A quest's stage (TESQuest::stages). Only its first members are known, so it is reached through its quest, never made.
 	class TESQuestStage
@@ -208,8 +214,9 @@ namespace RE
 			}
 
 			// members
-			std::byte       teleportPath[0x50];  // 00 TeleportPath
-			ObjectRefHandle reference;           // 50
+			std::byte                                   teleportPath[0x50];  // 00 TeleportPath
+			ObjectRefHandle                             reference;           // 50
+			BSTSmartPointer<BSActorPathingMessageQueue> pathMessageQueue;    // 58 the answer of the path being built to it, null when none is
 		};
 
 		// members

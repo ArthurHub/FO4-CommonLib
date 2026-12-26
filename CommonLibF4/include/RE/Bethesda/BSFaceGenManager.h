@@ -1,21 +1,48 @@
 #pragma once
 
+#include "RE/Bethesda/BGSChargenUtils.h"
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/NetImmerse/NiAVObject.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
 	class BGSHeadPart;
 	class BGSTextureSet;
 	class BSFaceGenNiNode;
+	class BSFaceGenPendingHeadData;
 	class BSLightingShaderProperty;
+	class NiCamera;
 	class TESNPC;
 
 	/**
-	 * Builds and keeps the heads of NPCs. Its fields are not mapped.
+	 * Builds and keeps the heads of NPCs.
 	 */
 	class BSFaceGenManager
 	{
 	public:
+		/**
+		 * One request for an NPC's face textures: they are built, put on the node, and the callback is called.
+		 */
+		struct PendingCustomizationData
+		{
+		public:
+			// members
+			TESNPC*                   npc;                                 // 00
+			NiPointer<NiAVObject>     node;                                // 08
+			BSFaceGenPendingHeadData* pendingHeadData;                     // 10
+			void (*onComplete)(void*);                                     // 18
+			void*                                        onCompleteArg;    // 20
+			bool                                         refreshBodyTint;  // 28 - the body gets its tint again as well
+			bool                                         unk29;            // 29 - UpdateFaceCustomizationTexturesOnScene's last argument
+			bool                                         synchronous;      // 2A
+			BSTSmartPointer<BSFaceGenUtils::FaceGenData> faceGenData;      // 30
+		};
+		static_assert(sizeof(PendingCustomizationData) == 0x38);
+
 		BSFaceGenManager() = delete;
 		BSFaceGenManager(const BSFaceGenManager&) = delete;
 		BSFaceGenManager& operator=(const BSFaceGenManager&) = delete;
@@ -80,5 +107,40 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1158923, 2209306) };  // VR: tested
 			return func(this, a_textureSet, a_property, a_slot, a_unk4);
 		}
+
+		// members
+		std::uint8_t           unk0000;                      // 0000
+		bool                   disableCustomFaceGeneration;  // 0001 - bDisableCustomFaceGeneration's value
+		std::uint32_t          numActorsAllowedToMorph;      // 0004 - uiNumActorsAllowedToMorph's value
+		BSNonReentrantSpinLock overflowLock;                 // 0008 - for overflowQueue
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::byte messageQueue[0x2F80 - 0x000C];  // 000C - a ring of requests
+#else
+		std::byte messageQueue[0x3180 - 0x000C];  // 000C - a ring of requests
+#endif
+		std::byte                                    overflowQueue[0x38];       // 3180, VR 2F80 (200 lower from here on) - requests that found the ring full
+		PendingCustomizationData                     current;                   // 31B8 - the request being worked on
+		PendingCustomizationData                     next;                      // 31F0
+		BSSpinLock                                   pendingCustomizationLock;  // 3228 - held while UpdatePendingCustomizationTextures runs
+		void*                                        customizationBuffer;       // 3230 - StartFaceCustomizationGenerationForNPC's scratch buffer
+		BSFaceGenUtils::FaceGenData                  faceGenData;               // 3238 - the textures current is built into
+		TESNPC*                                      preloadedNPC;              // 3470 - whose textures preloadedFaceGenData has
+		BSTSmartPointer<BSFaceGenUtils::FaceGenData> preloadedFaceGenData;      // 3478
+		BSTArray<TESNPC*>                            npcs;                      // 3480 - the presets whose textures are loaded ahead
+		std::int32_t                                 presetCursor;              // 3498 - the preset in work, -1 for none
+		std::uint32_t                                presetStartIndex;          // 349C
+		std::uint32_t                                state;                     // 34A0 - the step current is at, 0 for idle
+		bool                                         unk34A4;                   // 34A4
+		NiCamera*                                    camera;                    // 34A8
+		std::byte                                    faceGenModelMap[0x40];     // 34B0 - BSFaceGenModelMap
+		bool                                         unk34F0;                   // 34F0
+		std::uint32_t                                unk34F4;                   // 34F4
+		std::uint8_t                                 unk34F8;                   // 34F8
+		bool                                         lastRequestWasPlayer;      // 34F9
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(BSFaceGenManager, faceGenData) == 0x3038);
+#else
+	static_assert(offsetof(BSFaceGenManager, faceGenData) == 0x3238);
+#endif
 }

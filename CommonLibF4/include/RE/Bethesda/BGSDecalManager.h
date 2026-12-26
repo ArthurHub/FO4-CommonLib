@@ -10,6 +10,8 @@
 
 namespace RE
 {
+	class BGSDecalEmitter;
+	class BGSDecalNode;
 	class BGSImpactData;
 	class BGSTextureSet;
 	class BSTempEffect;
@@ -92,9 +94,34 @@ namespace RE
 			return func(this, a_data, a_force, a_group);
 		}
 
+		// members
+		std::uint32_t unk0000;                 // 0000
+		std::uint32_t decalsThisFrame;         // 0004 - AddDecal stops at the setting's count
+		std::uint32_t skinnedDecalsThisFrame;  // 0008
+		std::uint32_t decalCount;              // 000C
+		std::uint32_t skinnedDecalCount;       // 0010
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::byte unk0014[0x1F00 - 0x14];  // 0014 - the queue of skinned decals other threads ask for
+#else
+		std::byte unk0014[0x2100 - 0x14];  // 0014 - the queue of skinned decals other threads ask for
+#endif
+		std::byte                         unk2100[0x80];        // 2100, VR 1F00 (200 lower from here on)
+		BSTArray<BGSDecalEmitter*>        decalEmitters;        // 2180
+		BSTArray<NiPointer<BGSDecalNode>> decalNodes;           // 2198
+		std::uint32_t                     decalNodeRemoveIter;  // 21B0
+		BSTArray<NiPointer<BSTempEffect>> decals;               // 21B8 - a ring: the oldest makes room for a new one
+		std::uint32_t                     nextDecalWriteIndex;  // 21D0 - in decals
+		BSTArray<NiPointer<BSTempEffect>> permanentDecals;      // 21D8
+		std::uint32_t                     dynamicObjects[63];   // 21F0 - how many of decals are on each dynamic object's group
+
 	private:
 		BGSDecalManager() = delete;
 	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(BGSDecalManager, decals) == 0x1FB8);
+#else
+	static_assert(offsetof(BGSDecalManager, decals) == 0x21B8);
+#endif
 
 	// Leaves decals where the particles of an impact land.
 	class BGSDecalEmitter

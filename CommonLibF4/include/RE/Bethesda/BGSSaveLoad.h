@@ -3,7 +3,9 @@
 #include "RE/Bethesda/Atomic.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSStringT.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSThread.h"
 #include "RE/Bethesda/Events.h"
@@ -15,13 +17,55 @@ namespace RE
 		enum class RESULT;
 	}
 
+	class Actor;
+	class BGSLoadFormData;
+	class BGSSaveLoadChangesMap;
 	class BGSSaveLoadFile;
+	class TESFile;
 	class TESForm;
+	class TESObjectREFR;
 
 	/**
-	 * The game's save and load of form changes, and the plugin list a save carries. Its layout isn't mapped; the IDs
-	 * are the hook targets of plugin-limit mods (Daytripper, FalloutVRESL). The save and load functions run inside a
-	 * save or a load only.
+	 * The save's table of form IDs: each form ID a save refers to gets a running index (BGSNumericIDIndex stores it in
+	 * three bytes).
+	 */
+	class BGSSaveLoadFormIDMap
+	{
+	public:
+		static constexpr REL::VariantID LoadID{ 220073, 2227880, 0xD24DA0 };         // VR: tested
+		static constexpr REL::VariantID DestructorID{ 1038153, 2227937, 0xD2BC10 };  // VR: tested
+
+		/**
+		 * The save's index for a_formID, added with the next free index when the map doesn't have it; a created ID
+		 * (0xFF......) comes back as it is.
+		 */
+		[[nodiscard]] std::uint32_t AddFormID(std::uint32_t a_formID)
+		{
+			using func_t = decltype(&BGSSaveLoadFormIDMap::AddFormID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1404634, 2227877) };  // VR: tested
+			return func(this, a_formID);
+		}
+
+		/**
+		 * The form ID the save's index a_formID stands for, 0 when the map doesn't have it.
+		 */
+		[[nodiscard]] std::uint32_t GetFormID(std::uint32_t a_formID)
+		{
+			using func_t = decltype(&BGSSaveLoadFormIDMap::GetFormID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(593231, 2227878) };  // VR: tested
+			return func(this, a_formID);
+		}
+
+		// members
+		BSTHashMap<std::uint32_t, std::uint32_t> formIDToIndex;  // 00
+		BSTHashMap<std::uint32_t, std::uint32_t> indexToFormID;  // 30
+		std::uint32_t                            currentIndex;   // 60 - the last index given out
+	};
+	static_assert(sizeof(BGSSaveLoadFormIDMap) == 0x68);
+
+	/**
+	 * The game's save and load of form changes, and the plugin list a save carries. The IDs are the hook targets of
+	 * plugin-limit mods (Daytripper, FalloutVRESL). The save and load functions run inside a save or a load only.
 	 */
 	class BGSSaveLoadGame
 	{
@@ -68,39 +112,35 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(688165, 2227898) };  // VR: tested
 			return func(this, a_form, a_flags);
 		}
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::byte savedFilesVR[0x200];  // VR 000 - the save's plugins, laid out in VR's own way
+#else
+		BSTArray<TESFile*> savedFiles;       // 000 - the save's plugins, in the save's load order
+		BSTArray<TESFile*> savedSmallFiles;  // 018 - and its light plugins
+#endif
+		BGSSaveLoadFormIDMap                     worldspaceFormIDMap;           // 030, VR 200 (1D0 higher from here on)
+		BSTHashMap<std::uint32_t, ActorHandle>   queuedInitPackageLocations;    // 098
+		BSTArray<ObjectRefHandle>                queuedMoveToEditorLocation;    // 0C8
+		std::byte                                referencesMap[0x178 - 0x0E0];  // 0E0 - BGSSaveLoadReferencesMap
+		BSTHashMap<std::uint32_t, std::uint32_t> changedFormIDs;                // 178 - a form ID of the save to the one it has now
+		std::byte                                reconstructForms[0x80];        // 1A8 - BGSReconstructFormsInAllFilesMap
+		std::byte                                queuedSubBuffers[0x90];        // 228 - BGSSaveLoadQueuedSubBufferMap
+		BGSSaveLoadFormIDMap                     formIDMap;                     // 2B8
+		BSTArray<char*>                          history;                       // 320 - notes, one a save or load
+		BSTArray<BGSLoadFormData*>               formData;                      // 338
+		BGSSaveLoadChangesMap*                   changesMap;                    // 350
+		BGSSaveLoadChangesMap*                   oldChangesMap;                 // 358
+		std::uint32_t                            globalFlags;                   // 360
+		std::uint8_t                             currentMinorVersion;           // 364 - of the save being loaded, FF for none
+		BSFixedString                            savedGameVersion;              // 368 - 1.11.x has one more byte behind it
 	};
-
-	/**
-	 * The save's table of form IDs: each form ID a save refers to gets a running index (BGSNumericIDIndex stores it in
-	 * three bytes). Its layout isn't mapped.
-	 */
-	class BGSSaveLoadFormIDMap
-	{
-	public:
-		static constexpr REL::VariantID LoadID{ 220073, 2227880, 0xD24DA0 };         // VR: tested
-		static constexpr REL::VariantID DestructorID{ 1038153, 2227937, 0xD2BC10 };  // VR: tested
-
-		/**
-		 * The save's index for a_formID, added with the next free index when the map doesn't have it; a created ID
-		 * (0xFF......) comes back as it is.
-		 */
-		[[nodiscard]] std::uint32_t AddFormID(std::uint32_t a_formID)
-		{
-			using func_t = decltype(&BGSSaveLoadFormIDMap::AddFormID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1404634, 2227877) };  // VR: tested
-			return func(this, a_formID);
-		}
-
-		/**
-		 * The form ID the save's index a_formID stands for, 0 when the map doesn't have it.
-		 */
-		[[nodiscard]] std::uint32_t GetFormID(std::uint32_t a_formID)
-		{
-			using func_t = decltype(&BGSSaveLoadFormIDMap::GetFormID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(593231, 2227878) };  // VR: tested
-			return func(this, a_formID);
-		}
-	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(BGSSaveLoadGame, formIDMap) == 0x488);
+#else
+	static_assert(offsetof(BGSSaveLoadGame, formIDMap) == 0x2B8);
+#endif
 
 	// The statistics a save carries. FalloutVRESL hooks BuildStatsMap.
 	class BGSSaveLoadStatsMap

@@ -7,6 +7,7 @@
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
+#include "RE/NetImmerse/NiTPointerMap.h"
 
 namespace RE
 {
@@ -158,7 +159,7 @@ namespace RE
 	static_assert(sizeof(TESWaterForm) == 0x228);
 
 	/**
-	 * The water in the loaded cells, their displacement and ripples. Its members aren't mapped.
+	 * The water in the loaded cells, their displacement and ripples.
 	 */
 	class TESWaterSystem
 	{
@@ -316,23 +317,39 @@ namespace RE
 		}
 
 		// members
-		BSFixedString*                            unk00;                   // 00
-		BSFixedString*                            unk08;                   // 08
-		std::uint64_t                             unk10;                   // 10
-		BSTArray<NiPointer<TESWaterObject>>       waterObjects;            // 18
-		BSTArray<NiPointer<TESWaterReflections>>  waterReflections;        // 30
-		BSTArray<NiPointer<TESWaterNormals>>      waterNormals;            // 48
-		BSTArray<NiPointer<TESWaterDisplacement>> waterDisplacements;      // 60
-		std::byte                                 unk78[0x10];             // 78
-		NiPointer<NiNode>                         root;                    // 88
-		std::uint64_t                             unk90;                   // 90
-		std::uint32_t                             maxExteriorReflections;  // 98
-		std::uint32_t                             maxInteriorReflections;  // 9C
-		std::uint64_t                             unkA0;                   // A0
-		bool                                      enabled;                 // A8
-		std::uint32_t                             unkAC;                   // AC
-		bool                                      underwater;              // B0
-		std::uint32_t                             unkB4;                   // B4
-		float                                     underwaterHeight;        // B8
+		BSFixedString*                            unk00;                           // 00
+		BSFixedString*                            unk08;                           // 08
+		std::uint64_t                             unk10;                           // 10
+		BSTArray<NiPointer<TESWaterObject>>       waterObjects;                    // 18
+		BSTArray<NiPointer<TESWaterReflections>>  waterReflections;                // 30
+		BSTArray<NiPointer<TESWaterNormals>>      waterNormals;                    // 48
+		BSTArray<NiPointer<TESWaterDisplacement>> waterDisplacements;              // 60
+		std::byte                                 unk78[0x10];                     // 78
+		NiPointer<NiNode>                         root;                            // 88
+		std::uint64_t                             unk90;                           // 90
+		std::uint32_t                             maxExteriorReflections;          // 98
+		std::uint32_t                             maxInteriorReflections;          // 9C
+		std::uint64_t                             unkA0;                           // A0
+		bool                                      enabled;                         // A8
+		std::uint32_t                             unkAC;                           // AC
+		bool                                      underwater;                      // B0
+		std::uint32_t                             unkB4;                           // B4
+		float                                     underwaterHeight;                // B8
+		bool                                      unkBC;                           // BC
+		std::byte                                 padBD[0x3];                      // BD
+		bool                                      displacementClearPending;        // C0
+		std::uint32_t                             unkC4;                           // C4
+		std::uint32_t                             unkC8;                           // C8
+		float                                     displacementIdleTime;            // CC - seconds since something last moved the water
+		NiTPointerMap<std::uint32_t, void*>       wadingWaterData;                 // D0 - what each reference that wades does to the water
+		void*                                     unkF0;                           // F0
+		void*                                     unkF8;                           // F8
+		std::uint32_t                             unk100;                          // 100
+		std::uint32_t                             unk104;                          // 104
+		bool                                      skipNextUpdate;                  // 108
+		void*                                     unk110;                          // 110
+		BSReadWriteLock                           lock;                            // 118
+		NiPointer<NiAVObject>                     defaultDisplacementWaterObject;  // 120
 	};
+	static_assert(offsetof(TESWaterSystem, lock) == 0x118);
 }

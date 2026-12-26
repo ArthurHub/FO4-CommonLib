@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/InputDevice.h"
 #include "RE/Bethesda/InputEvent.h"
 
@@ -11,7 +12,8 @@ namespace RE
 	 * The game's input event queue. Input devices add their events to it as they poll, and each BSInputEventReceiver is
 	 * handed the events newer than its own time code (currInputTimeCount), so an event added from the main thread
 	 * reaches every receiver on its next pass. Events are pooled per type, and a full pool reuses its oldest event.
-	 * The layout differs between 1.10.x, 1.11.x and VR, so the queue is used only through its functions.
+	 * The layout differs between 1.10.x, 1.11.x and VR, so the queue is used only through its functions; those that give a
+	 * member know its place on the running game.
 	 */
 	class BSInputEventQueue
 	{
@@ -93,6 +95,36 @@ namespace RE
 			using func_t = decltype(&BSInputEventQueue::StartInputProcessing);
 			static REL::Relocation<func_t> func{ REL::RelocationID(282649, 2268421) };  // VR: tested
 			return func(this, a_receiver);
+		}
+
+		/**
+		 * The lock on the list of events. Hold it for writing to change the list, for reading to walk it.
+		 */
+		[[nodiscard]] BSReadWriteLock& GetLock() noexcept { return REL::RelocateMember<BSReadWriteLock>(this, TailOffset()); }
+
+		/**
+		 * The oldest event in the queue, linked to the next ones by InputEvent::next; null when the queue is empty.
+		 */
+		[[nodiscard]] InputEvent*& GetQueueHead() noexcept { return REL::RelocateMember<InputEvent*>(this, TailOffset() + 0x08); }
+
+		/**
+		 * The newest event in the queue; null when the queue is empty.
+		 */
+		[[nodiscard]] InputEvent*& GetQueueTail() noexcept { return REL::RelocateMember<InputEvent*>(this, TailOffset() + 0x10); }
+
+		/**
+		 * The time code the next event gets. It goes up by one with each event.
+		 */
+		[[nodiscard]] std::uint32_t GetNextTimeCode() const noexcept { return REL::RelocateMember<const std::uint32_t>(this, TailOffset() + 0x18); }
+
+	private:
+		/**
+		 * Where the lock is, behind the pools of events: ED8 on 1.10.x, 1478 on 1.11.x, 1178 on VR.
+		 */
+		[[nodiscard]] static std::ptrdiff_t TailOffset() noexcept
+		{
+			return REL::Module::IsVR() ? 0x1178 : REL::Module::IsAE() ? 0x1478 :
+			                                                            0xED8;
 		}
 	};
 }
