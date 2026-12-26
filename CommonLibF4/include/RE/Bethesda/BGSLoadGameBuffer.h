@@ -138,13 +138,15 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t formID;    // 00
-		std::uint32_t unk04;     // 04
-		std::uint64_t unk08;     // 08
-		TESForm*      form;      // 10
-		std::uint64_t unk18;     // 18
-		std::uint8_t  unk20;     // 20 - bit 1: resolve formID when form is null
-		std::uint8_t  pad21[7];  // 21
+		std::uint32_t formID;            // 00
+		std::uint32_t dataSize;          // 04
+		std::uint32_t uncompressedSize;  // 08
+		TESForm*      form;              // 10
+		std::uint32_t changeFlags;       // 18
+		std::uint32_t oldChangeFlags;    // 1C
+		std::uint16_t flags;             // 20 - bit 1: resolve formID when form is null
+		std::uint8_t  formInfo;          // 22
+		std::uint8_t  version;           // 23
 	};
 	static_assert(sizeof(BGSLoadFormData) == 0x28);
 	static_assert(offsetof(BGSLoadFormData, form) == 0x10);

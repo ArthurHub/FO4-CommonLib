@@ -440,7 +440,30 @@ namespace RE
 		std::byte                           facePickMask[0x150 - 0x140];  // 140, VR 148
 		std::uint32_t                       currentRegionID;              // 150, VR 158
 		std::uint32_t                       lastRegionID;                 // 154, VR 15C
-		std::byte                           pad158[0x218 - 0x158];        // 158, VR 160
+		struct QueuedPresetIntensity
+		{
+		public:
+			// members
+			std::uint32_t region;     // 00 - the face region, -1 for none
+			float         intensity;  // 04
+		};
+		QueuedPresetIntensity                                queuedPresetIntensityChange[2];  // 158, VR 160
+		BSTHashMap<BGSHeadPart::HeadPartType, std::uint32_t> queuedHeadPartChange[2];         // 168
+		std::uint32_t                                        queuedEyeColorChange[2];         // 1C8 - the eyes head part's index, -1 for none
+		std::uint32_t                                        queuedHairColorChange[2];        // 1D0 - the index, -1 for none
+		std::uint32_t                                        queuedSkinColorChange[2];        // 1D8 - the index, -1 for none
+		std::uint32_t                                        queuedSave[2];                   // 1E0 - the undo step to store: its type (8 for none) and value
+		NiPointer<TESObjectREFR>                             lookTarget;                      // 1E8
+		NiPointer<TESObjectREFR>                             mirrorTarget;                    // 1F0
+		std::int64_t                                         lastFaceUpdateTime;              // 1F8
+		float                                                lookAtOnGain;                    // 200
+		bool                                                 dirtyArray[2];                   // 204
+		bool                                                 changesCanceled;                 // 206
+		bool                                                 queueHeadtracking;               // 207
+		bool                                                 motionBlurActive;                // 208
+		bool                                                 leftMouseDrag;                   // 209
+		bool                                                 rightMouseDrag;                  // 20A
+		float                                                oldMousePosition[2];             // 20C
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(LooksMenu) == 0x220);

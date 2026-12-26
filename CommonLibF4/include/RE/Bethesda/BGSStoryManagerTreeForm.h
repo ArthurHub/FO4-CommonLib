@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BGSStoryEventManager.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPathing.h"
@@ -9,6 +10,7 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTSmallIndexScatterTable.h"
+#include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/FormComponents.h"
 #include "RE/Bethesda/TESCondition.h"
 #include "RE/Bethesda/TESForms.h"
@@ -1201,7 +1203,18 @@ namespace RE
 		}
 
 		// members
-		alignas(8) std::byte unk000[0x108];  // 000 (its vtable pointer at 000)
+		void*                                                                        vtable;                // 000
+		std::uint64_t                                                                unk008;                // 008
+		BSTArray<BGSStoryEvent>                                                      immediateEvents;       // 010
+		BSTArray<BGSStoryEvent>                                                      storyEventQueue;       // 028
+		BSTArray<TESQuest*>                                                          queuedStartQuests;     // 040
+		BSTArray<TESQuest*>                                                          runningQuests;         // 058
+		BSTArray<TESQuest*>                                                          queuedStopQuests;      // 070
+		BSTArray<TESQuest*>                                                          infoClearQuests;       // 088
+		BSTArray<TESQuest*>                                                          helloTopicQuests;      // 0A0
+		BSTArray<TESQuest*>                                                          greetingTopicQuests;   // 0B8
+		bool                                                                         startUpQuestsInitted;  // 0D0
+		BSTHashMap<std::uint32_t, BSTArray<BSTTuple<std::uint32_t, std::uint32_t>>*> questStageWaitMap;     // 0D8
 	};
 	static_assert(sizeof(BGSStoryTeller) == 0x108);
 

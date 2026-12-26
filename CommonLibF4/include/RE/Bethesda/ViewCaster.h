@@ -9,6 +9,7 @@
 
 namespace RE
 {
+	class NiAVObject;
 	class hknpShape;
 
 	/**
@@ -19,13 +20,13 @@ namespace RE
 	{
 	public:
 		// members
-		ObjectRefHandle activatePickRef;  // 00 - what QActivatePickRef returns
-		ObjectRefHandle unk04;            // 04 - a null handle by default
-		ObjectRefHandle unk08;            // 08 - a null handle by default
-		ObjectRefHandle unk0C;            // 0C - a null handle by default
-		std::uint64_t   unk10;            // 10
-		std::uint64_t   unk18;            // 18
-		std::uint32_t   unk20;            // 20
+		ObjectRefHandle activatePickRef;     // 00 - what QActivatePickRef returns
+		ObjectRefHandle magnetismRef;        // 04 - a null handle by default
+		ObjectRefHandle telekinesisPickRef;  // 08 - a null handle by default
+		ObjectRefHandle dialoguePickRef;     // 0C - a null handle by default
+		NiAVObject*     pickObject;          // 10
+		NiAVObject*     shapeCastObject;     // 18
+		std::uint32_t   collisionGroup;      // 20
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint32_t unk24;  // 24
 		bool          unk28;  // 28

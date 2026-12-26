@@ -149,7 +149,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSInputDevice of the engine's. Its fields are not mapped.
+	 * A BSInputDevice of the engine's.
 	 */
 	class __declspec(novtable) BSGamepadDevice :
 		public BSInputDevice  // 00
@@ -169,7 +169,11 @@ namespace RE
 		virtual void Unk_0D();        // 0D
 
 		// members
-		std::uint8_t unk70[0x40];  // 70
+		std::uint8_t leftDirectionHandler[0x1C];   // 70 - ThumbstickDirectionHandler: when a held stick repeats its direction
+		std::uint8_t rightDirectionHandler[0x1C];  // 8C
+		std::int32_t forceGamepadID;               // A8 - -1 for the first one connected
+		bool         connected;                    // AC
+		bool         listeningForInput;            // AD
 	};
 	static_assert(sizeof(BSGamepadDevice) == 0xB0);
 
@@ -213,7 +217,7 @@ namespace RE
 	static_assert(sizeof(BSKeyboardDevice) == 0x70);
 
 	/**
-	 * A BSKeyboardDevice of the engine's. Its fields are not mapped.
+	 * A BSKeyboardDevice of the engine's.
 	 */
 	class __declspec(novtable) BSPCKeyboardDevice :
 		public BSKeyboardDevice  // 00
@@ -223,7 +227,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSPCKeyboardDevice };
 
 		// members
-		std::uint8_t unk70[0x200];  // 70
+		bool prevKeyStates[0x100];  // 070 - by virtual key code
+		bool currKeyStates[0x100];  // 170
 	};
 	static_assert(sizeof(BSPCKeyboardDevice) == 0x270);
 
@@ -257,7 +262,7 @@ namespace RE
 	static_assert(sizeof(BSPCVirtualKeyboardDevice) == 0x70);
 
 	/**
-	 * A BSInputDevice of the engine's. Its fields are not mapped.
+	 * A BSInputDevice of the engine's.
 	 */
 	class __declspec(novtable) BSMouseDevice :
 		public BSInputDevice  // 00
@@ -267,7 +272,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSMouseDevice };
 
 		// members
-		std::uint8_t unk70[0x18];  // 70
+		std::uint8_t currButtonFlags;  // 70 - one bit a button
+		std::uint8_t prevButtonFlags;  // 71
+		std::int16_t wheelDelta;       // 72
+		std::int32_t accumMouseMoveX;  // 74
+		std::int32_t accumMouseMoveY;  // 78
+		std::int32_t currCursorPosX;   // 7C
+		std::int32_t currCursorPosY;   // 80
 	};
 	static_assert(sizeof(BSMouseDevice) == 0x88);
 

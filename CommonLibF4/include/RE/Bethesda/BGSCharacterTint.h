@@ -285,7 +285,7 @@ namespace RE
 	namespace BGSCharacterTint::Template
 	{
 		/**
-		 * A BGSCharacterTint::Template::Entry of the engine's. Its fields are not mapped.
+		 * A BGSCharacterTint::Template::Entry of the engine's.
 		 */
 		class __declspec(novtable) Mask :
 			public BGSCharacterTint::Template::Entry  // 00
@@ -295,7 +295,8 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BGSCharacterTint__Template__Mask };
 
 			// members
-			std::uint8_t unk20[0x10];  // 20
+			BSFixedString maskTexture;  // 20
+			std::uint32_t blendOp;      // 28
 		};
 		static_assert(sizeof(Mask) == 0x30);
 	}
@@ -303,7 +304,7 @@ namespace RE
 	namespace BGSCharacterTint::Template
 	{
 		/**
-		 * A BGSCharacterTint::Template::Entry of the engine's. Its fields are not mapped.
+		 * A BGSCharacterTint::Template::Entry of the engine's.
 		 */
 		class __declspec(novtable) TextureSet :
 			public BGSCharacterTint::Template::Entry  // 00
@@ -313,7 +314,11 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BGSCharacterTint__Template__TextureSet };
 
 			// members
-			std::uint8_t unk20[0x20];  // 20
+			BSFixedString diffuseTexture;   // 20
+			BSFixedString normalTexture;    // 28
+			BSFixedString specularTexture;  // 30
+			std::uint32_t blendOp;          // 38
+			float         defaultValue;     // 3C
 		};
 		static_assert(sizeof(TextureSet) == 0x40);
 	}

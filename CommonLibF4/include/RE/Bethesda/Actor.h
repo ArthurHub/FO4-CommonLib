@@ -25,6 +25,8 @@
 
 namespace RE
 {
+	class PackageTarget;
+	class IAIWorldLocation;
 	enum class DIALOGUE_SUBTYPE;
 
 	class BGSBodyPart;
@@ -5436,7 +5438,7 @@ namespace RE
 	static_assert(sizeof(EscortActorPackageData) == 0x30);
 
 	/**
-	 * A ActorPackageData of the engine's. Its fields are not mapped.
+	 * A ActorPackageData of the engine's.
 	 */
 	class __declspec(novtable) GuardActorPackageData :
 		public ActorPackageData  // 00
@@ -5446,7 +5448,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::GuardActorPackageData };
 
 		// members
-		std::uint8_t unk08[0x40];  // 08
+		std::uint32_t           unk08;         // 08
+		ActorHandle             warnedActor;   // 0C
+		std::uint32_t           unk10;         // 10
+		float                   unk14;         // 14
+		const IAIWorldLocation* areas[3];      // 18
+		PackageTarget*          suspiciousOf;  // 30
+		const IAIWorldLocation* warnFromLoc;   // 38
+		bool                    unk40;         // 40
+		bool                    unk41;         // 41
 	};
 	static_assert(sizeof(GuardActorPackageData) == 0x48);
 

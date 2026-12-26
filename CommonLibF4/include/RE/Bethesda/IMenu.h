@@ -4952,10 +4952,10 @@ namespace RE
 		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
 
 		// members
-		std::uint64_t unkE8;   // E8
-		std::uint64_t unkF0;   // F0
-		BSFixedString unkF8;   // F8
-		std::uint32_t unk100;  // 100
+		std::int64_t  currentTime;  // E8
+		std::int64_t  armedTime;    // F0
+		BSFixedString movieName;    // F8
+		std::uint32_t flags;        // 100
 	};
 	static_assert(sizeof(PlayBinkMenu) == 0x108);
 

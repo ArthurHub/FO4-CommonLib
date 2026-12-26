@@ -7,9 +7,14 @@
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class WeaponEnchantmentController;
+	class BSLight;
+	class BGSArtObjectCloneTask;
+	class BGSArtObject;
 	namespace MagicSystem
 	{
 		enum class CannotCastReason;
@@ -145,11 +150,11 @@ namespace RE
 		ObjectRefHandle         desiredTarget;      // 20
 		MagicItem*              currentSpell;       // 28
 		std::uint32_t           state;              // 30
-		float                   unk34;              // 34
-		float                   unk38;              // 38 - 1.0 when made
+		float                   castingTimer;       // 34
+		float                   currentSpellCost;   // 38 - 1.0 when made
 		float                   magnitudeOverride;  // 3C
-		float                   unk40;              // 40
-		float                   unk44;              // 44
+		float                   nextTargetUpdate;   // 40
+		float                   projectileTimer;    // 44
 	};
 	static_assert(sizeof(MagicCaster) == 0x48);
 
@@ -177,18 +182,18 @@ namespace RE
 		void                       AdjustActiveEffect(ActiveEffect* a_effect, float a_power, bool a_hostileEffectivenessOnly) override;                                    // 1D
 
 		// members
-		RefAttachTechniqueInput    unk68;          // 68
-		std::uint64_t              unkB0;          // B0
-		Actor*                     actor;          // B8
-		NiNode*                    magicNode;      // C0
-		std::uint64_t              unkC8;          // C8
-		std::uint64_t              unkD0;          // D0
-		std::uint64_t              unkD8;          // D8
-		std::uint64_t              unkE0;          // E0
-		std::uint64_t              unkE8;          // E8
-		std::uint32_t              unkF0;          // F0
-		MagicSystem::CastingSource castingSource;  // F4
-		std::uint32_t              flags;          // F8 - bit 0: dual casting
+		RefAttachTechniqueInput          castingArtData;               // 68
+		NiPointer<BGSArtObjectCloneTask> cloneTask;                    // B0
+		Actor*                           actor;                        // B8
+		NiNode*                          magicNode;                    // C0
+		NiPointer<BSLight>               light;                        // C8
+		std::uint64_t                    unkD0;                        // D0
+		std::uint64_t                    unkD8;                        // D8
+		BGSArtObject*                    waitingForCastingArt;         // E0
+		WeaponEnchantmentController*     weaponEnchantmentController;  // E8
+		float                            costCharged;                  // F0
+		MagicSystem::CastingSource       castingSource;                // F4
+		std::uint32_t                    flags;                        // F8 - bit 0: dual casting
 	};
 	static_assert(sizeof(ActorMagicCaster) == 0x100);
 

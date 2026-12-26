@@ -111,15 +111,15 @@ namespace RE
 		}
 
 		// members
-		std::uint64_t                            displayStartTime;      // B0 - in the UI clock's milliseconds, of a timed display
-		std::uint64_t                            displayEndTime;        // B8
-		bool                                     displayTimed;          // C0 - shown until displayEndTime only
-		HUDModes                                 hudModes;              // C8
-		float                                    fadeRate;              // E8 - alpha per second while fading in or out
-		REX::EnumSet<DisplayState, std::int32_t> displayState;          // EC
-		bool                                     unkF0;                 // F0
-		bool                                     widgetDisplayEnabled;  // F1 - shown whatever the timer says
-		bool                                     displayWarningColor;   // F2
+		std::uint64_t                            displayStartTime;         // B0 - in the UI clock's milliseconds, of a timed display
+		std::uint64_t                            displayEndTime;           // B8
+		bool                                     displayTimed;             // C0 - shown until displayEndTime only
+		HUDModes                                 hudModes;                 // C8
+		float                                    fadeRate;                 // E8 - alpha per second while fading in or out
+		REX::EnumSet<DisplayState, std::int32_t> displayState;             // EC
+		bool                                     flashElementsRegistered;  // F0
+		bool                                     widgetDisplayEnabled;     // F1 - shown whatever the timer says
+		bool                                     displayWarningColor;      // F2
 	};
 	static_assert(sizeof(HUDComponentBase) == 0xF8);
 

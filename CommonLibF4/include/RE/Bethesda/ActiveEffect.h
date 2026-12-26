@@ -322,10 +322,10 @@ namespace RE
 		}
 
 		// members
-		std::uint64_t unkD0;  // D0
-		std::uint8_t  unkD8;  // D8
-		std::uint32_t unkDC;  // DC
-		std::uint32_t unkE0;  // E0
+		float         unkD0;          // D0
+		float         jetpackTime;    // D4
+		bool          jetpackActive;  // D8
+		BSSoundHandle sound;          // DC
 	};
 	static_assert(sizeof(JetpackEffect) == 0xE8);
 
