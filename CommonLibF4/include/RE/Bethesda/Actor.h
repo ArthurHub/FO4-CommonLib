@@ -5541,7 +5541,7 @@ namespace RE
 		void ReportResults()
 		{
 			using func_t = decltype(&MagicTarget::ResultsCollector::ReportResults);
-			static REL::Relocation<func_t> func{ REL::RelocationID(505884, 2226405) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(505884, 2226405) };  // VR: tested
 			return func(this);
 		}
 

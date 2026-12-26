@@ -1422,7 +1422,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(960389, 2695529, 960389, 4802820) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(960389, 2695529, 960389, 4802820) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}

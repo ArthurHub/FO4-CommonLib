@@ -52,7 +52,7 @@ namespace RE
 		void SetToReferencePose()
 		{
 			using func_t = decltype(&hkaPose::SetToReferencePose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(15522, 2261230) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(15522, 2261230) };  // VR: tested
 			func(this);
 		}
 
@@ -62,7 +62,7 @@ namespace RE
 		[[nodiscard]] const hkArray<hkQsTransformf>& GetSyncedPoseLocalSpace() const
 		{
 			using func_t = decltype(&hkaPose::GetSyncedPoseLocalSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(554274, 2261218) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(554274, 2261218) };  // VR: tested
 			return func(this);
 		}
 
@@ -72,7 +72,7 @@ namespace RE
 		[[nodiscard]] const hkArray<hkQsTransformf>& GetSyncedPoseModelSpace() const
 		{
 			using func_t = decltype(&hkaPose::GetSyncedPoseModelSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1431339, 2261219) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1431339, 2261219) };  // VR: tested
 			return func(this);
 		}
 
@@ -82,14 +82,14 @@ namespace RE
 		void SetPoseLocalSpace(const hkArrayBase<hkQsTransformf>& a_pose)
 		{
 			using func_t = decltype(&hkaPose::SetPoseLocalSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(727200, 2261220) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(727200, 2261220) };  // VR: tested
 			func(this, a_pose);
 		}
 
 		void SetPoseModelSpace(const hkArrayBase<hkQsTransformf>& a_pose)
 		{
 			using func_t = decltype(&hkaPose::SetPoseModelSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(633779, 2261221) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(633779, 2261221) };  // VR: tested
 			func(this, a_pose);
 		}
 
@@ -100,7 +100,7 @@ namespace RE
 		[[nodiscard]] hkQsTransformf& AccessBoneLocalSpace(std::int32_t a_bone)
 		{
 			using func_t = decltype(&hkaPose::AccessBoneLocalSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(46392, 2261224) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(46392, 2261224) };  // VR: tested
 			return func(this, a_bone);
 		}
 
@@ -111,7 +111,7 @@ namespace RE
 		[[nodiscard]] hkQsTransformf& AccessBoneModelSpace(std::int32_t a_bone, bool a_propagate = false)
 		{
 			using func_t = hkQsTransformf& (*)(hkaPose*, std::int32_t, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(337010, 2261225) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(337010, 2261225) };  // VR: tested
 			return func(this, a_bone, a_propagate ? 1 : 0);
 		}
 

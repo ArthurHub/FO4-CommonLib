@@ -21,7 +21,7 @@ namespace RE
 		[[nodiscard]] hknpConstraintId AllocateConstraint()
 		{
 			using func_t = hknpConstraintId* (*)(hknpConstraintManager*, hknpConstraintId*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1074576, 2258794) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1074576, 2258794) };  // VR: tested
 			hknpConstraintId               id{};
 			func(this, &id);
 			return id;
@@ -35,7 +35,7 @@ namespace RE
 		bool RelocateConstraintBuffer(hknpConstraint* a_buffer, std::uint32_t a_capacity)
 		{
 			using func_t = hkBool* (*)(hknpConstraintManager*, hkBool*, hknpConstraint*, std::uint32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(929337, 2258793) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(929337, 2258793) };  // VR: tested
 			hkBool                         moved{ false };
 			func(this, &moved, a_buffer, a_capacity);
 			return moved;

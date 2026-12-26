@@ -26,7 +26,7 @@ namespace RE
 		void SetTauAndDamping(float a_tau, float a_damping)
 		{
 			using func_t = decltype(&hknpSolverInfo::SetTauAndDamping);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1401775, 2258823) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1401775, 2258823) };  // VR: tested
 			return func(this, a_tau, a_damping);
 		}
 

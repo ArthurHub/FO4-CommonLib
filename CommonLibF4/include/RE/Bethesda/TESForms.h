@@ -3973,7 +3973,7 @@ namespace RE
 		[[nodiscard]] BSEffectShaderData* CreateEffectShaderData(NiAVObject* a_object, NiTexture* a_shaderTexture, NiTexture* a_blockOutTexture, NiTexture* a_paletteTexture)
 		{
 			using func_t = decltype(&TESEffectShader::CreateEffectShaderData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(476355, 2197965) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(476355, 2197965) };  // VR: tested
 			return func(this, a_object, a_shaderTexture, a_blockOutTexture, a_paletteTexture);
 		}
 
@@ -3983,7 +3983,7 @@ namespace RE
 		void ResetEffectShaderData(BSEffectShaderData& a_data, NiAVObject* a_object, NiTexture* a_shaderTexture, NiTexture* a_blockOutTexture, NiTexture* a_paletteTexture)
 		{
 			using func_t = decltype(&TESEffectShader::ResetEffectShaderData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(635671, 2197966) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(635671, 2197966) };  // VR: tested
 			return func(this, a_data, a_object, a_shaderTexture, a_blockOutTexture, a_paletteTexture);
 		}
 

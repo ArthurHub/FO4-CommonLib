@@ -44,7 +44,7 @@ namespace RE
 		void SetLayerCollision(COL_LAYER a_layerA, COL_LAYER a_layerB, bool a_collide)
 		{
 			using func_t = decltype(&bhkCollisionFilter::SetLayerCollision);
-			static REL::Relocation<func_t> func{ REL::RelocationID(717051, 2278070) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(717051, 2278070) };  // VR: tested
 			return func(this, a_layerA, a_layerB, a_collide);
 		}
 
@@ -54,7 +54,7 @@ namespace RE
 		void SetMultiLayerCollision(COL_LAYER a_layer, std::uint64_t a_layers)
 		{
 			using func_t = decltype(&bhkCollisionFilter::SetMultiLayerCollision);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1062079, 2278071) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1062079, 2278071) };  // VR: tested
 			return func(this, a_layer, a_layers);
 		}
 
@@ -64,7 +64,7 @@ namespace RE
 		bool FindLayerByName(const BSFixedString& a_name, COL_LAYER& a_layer) const
 		{
 			using func_t = decltype(&bhkCollisionFilter::FindLayerByName);
-			static REL::Relocation<func_t> func{ REL::RelocationID(652490, 2278062) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(652490, 2278062) };  // VR: tested
 			return func(this, a_name, a_layer);
 		}
 

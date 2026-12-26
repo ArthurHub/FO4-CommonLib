@@ -1148,7 +1148,7 @@ namespace RE
 		void SetNoSim(bool a_noSim)
 		{
 			using func_t = decltype(&bhkCharacterController::SetNoSim);
-			static REL::Relocation<func_t> func{ REL::RelocationID(40068, 2278226) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(40068, 2278226) };  // VR: tested
 			return func(this, a_noSim);
 		}
 
@@ -1159,7 +1159,7 @@ namespace RE
 		void SetImmobile(bool a_immobile)
 		{
 			using func_t = decltype(&bhkCharacterController::SetImmobile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(905437, 2278203) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(905437, 2278203) };  // VR: tested
 			return func(this, a_immobile);
 		}
 
@@ -1169,7 +1169,7 @@ namespace RE
 		[[nodiscard]] float GetFallDistance() const
 		{
 			using func_t = decltype(&bhkCharacterController::GetFallDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1091901, 2278200) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1091901, 2278200) };  // VR: tested
 			return func(this);
 		}
 

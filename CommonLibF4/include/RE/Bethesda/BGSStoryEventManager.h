@@ -208,7 +208,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(355870, 2663399) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(355870, 2663399) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -239,7 +239,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1037338, 2663398) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1037338, 2663398) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -270,7 +270,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1256916, 2663400) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1256916, 2663400) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -299,7 +299,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1163657, 2663407) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1163657, 2663407) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -332,7 +332,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(309362, 2663427) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(309362, 2663427) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -363,7 +363,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(967451, 2663432) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(967451, 2663432) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -391,7 +391,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(113293, 2663418) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(113293, 2663418) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -420,7 +420,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1210444, 2663428) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1210444, 2663428) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -448,7 +448,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(528859, 2663401) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(528859, 2663401) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -471,7 +471,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1406072, 2663402) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1406072, 2663402) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -499,7 +499,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(990529, 2663426) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(990529, 2663426) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -524,7 +524,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(920813, 2663412) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(920813, 2663412) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -552,7 +552,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(43243, 2663404) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(43243, 2663404) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -582,7 +582,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1140233, 2663414) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1140233, 2663414) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -605,7 +605,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(771655, 2663424) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(771655, 2663424) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -631,7 +631,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(262770, 2663406) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(262770, 2663406) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -656,7 +656,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1014013, 2663419) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1014013, 2663419) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -684,7 +684,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(944155, 2663405) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(944155, 2663405) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -707,7 +707,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(575487, 2663415) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(575487, 2663415) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -732,7 +732,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(19653, 2663411) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(19653, 2663411) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -757,7 +757,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(795005, 2663417) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(795005, 2663417) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -782,7 +782,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(285964, 2663433) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(285964, 2663433) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -808,7 +808,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(552352, 2663422) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(552352, 2663422) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -832,7 +832,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(748430, 2663430) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(748430, 2663430) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -857,7 +857,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(239479, 2663413) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(239479, 2663413) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -883,7 +883,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(66772, 2663431) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(66772, 2663431) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -912,7 +912,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1233594, 2663421) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1233594, 2663421) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -939,7 +939,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(332712, 2663420) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(332712, 2663420) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -967,7 +967,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1476498, 2663416) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1476498, 2663416) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -998,7 +998,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(482080, 2663408) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(482080, 2663408) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -1031,7 +1031,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(725199, 2663403) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(725199, 2663403) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -1057,7 +1057,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1453033, 2663423) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1453033, 2663423) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -1081,7 +1081,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1429380, 2663429) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(1429380, 2663429) };  // VR: tested
 			return *eventIdx;
 		}
 
@@ -1109,7 +1109,7 @@ namespace RE
 
 		[[nodiscard]] static std::uint32_t EVENT_INDEX()
 		{
-			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(90057, 2663425) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> eventIdx{ REL::RelocationID(90057, 2663425) };  // VR: tested
 			return *eventIdx;
 		}
 

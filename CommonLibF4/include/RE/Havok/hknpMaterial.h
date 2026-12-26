@@ -143,7 +143,7 @@ namespace RE
 		void UpdateEntry(hknpMaterialId a_id, const hknpMaterial& a_material)
 		{
 			using func_t = decltype(&hknpMaterialLibrary::UpdateEntry);
-			static REL::Relocation<func_t> func{ REL::RelocationID(790838, 2255598) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(790838, 2255598) };  // VR: tested
 			return func(this, a_id, a_material);
 		}
 
@@ -153,7 +153,7 @@ namespace RE
 		[[nodiscard]] hknpMaterialId FindEntryByName(const char* a_name) const
 		{
 			using func_t = hknpMaterialId* (*)(const hknpMaterialLibrary*, hknpMaterialId*, const char*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(510860, 2255600) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(510860, 2255600) };  // VR: tested
 			hknpMaterialId                 result{ 0xFFFF };
 			func(this, &result, a_name);
 			return result;

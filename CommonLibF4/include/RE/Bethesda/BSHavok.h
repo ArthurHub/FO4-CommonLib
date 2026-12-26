@@ -280,7 +280,7 @@ namespace RE
 		void ScaleSolverInfo()
 		{
 			using func_t = decltype(&bhkWorld::ScaleSolverInfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1250504, 2277759) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1250504, 2277759) };  // VR: tested
 			return func(this);
 		}
 
@@ -290,7 +290,7 @@ namespace RE
 		bool SaveSnapshot(const char* a_path)
 		{
 			using func_t = decltype(&bhkWorld::SaveSnapshot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(496515, 2277745) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(496515, 2277745) };  // VR: tested
 			return func(this, a_path);
 		}
 
@@ -421,7 +421,7 @@ namespace RE
 		 */
 		[[nodiscard]] static float GetBaseSubstepDeltaTime()
 		{
-			static REL::Relocation<float*> value{ REL::RelocationID(1406151, 2704759) };  // VR: checked
+			static REL::Relocation<float*> value{ REL::RelocationID(1406151, 2704759) };  // VR: tested
 			return *value;
 		}
 

@@ -134,7 +134,7 @@ namespace RE
 		void InitImmediate(hknpBodyId a_bodyA, hknpBodyId a_bodyB, hkpConstraintData* a_data)
 		{
 			using func_t = void (*)(hknpConstraint*, std::uint32_t, std::uint32_t, hkpConstraintData*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(334683, 2258788) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(334683, 2258788) };  // VR: tested
 			func(this, a_bodyA.value, a_bodyB.value, a_data);
 		}
 
@@ -413,7 +413,7 @@ namespace RE
 		static void ConvertToPowered(hkpConstraintData* a_data, hkpConstraintMotor* a_motor, bool a_enable)
 		{
 			using func_t = decltype(&hkpConstraintDataUtils::ConvertToPowered);
-			static REL::Relocation<func_t> func{ REL::VariantID(1540060, 2259183, 0x1842470) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1540060, 2259183, 0x1842470) };  // VR: tested
 			func(a_data, a_motor, a_enable);
 		}
 
@@ -424,7 +424,7 @@ namespace RE
 		[[nodiscard]] static hkpConstraintData* CreateLimited(const hkpConstraintData* a_data)
 		{
 			using func_t = decltype(&hkpConstraintDataUtils::CreateLimited);
-			static REL::Relocation<func_t> func{ REL::VariantID(1087396, 2259184, 0x1842580) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1087396, 2259184, 0x1842580) };  // VR: tested
 			return func(a_data);
 		}
 
@@ -435,7 +435,7 @@ namespace RE
 		static hkResult GetConstraintMotors(const hkpConstraintData* a_data, hkpConstraintMotor*& a_motor0, hkpConstraintMotor*& a_motor1, hkpConstraintMotor*& a_motor2)
 		{
 			using func_t = decltype(&hkpConstraintDataUtils::GetConstraintMotors);
-			static REL::Relocation<func_t> func{ REL::VariantID(1298353, 2259186, 0x18429D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1298353, 2259186, 0x18429D0) };  // VR: tested
 			return func(a_data, a_motor0, a_motor1, a_motor2);
 		}
 
@@ -446,7 +446,7 @@ namespace RE
 		static hkResult LoosenConstraintLimits(hkpConstraintData* a_data, const hkTransformf& a_bodyA, const hkTransformf& a_bodyB)
 		{
 			using func_t = decltype(&hkpConstraintDataUtils::LoosenConstraintLimits);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1284663, 2259187) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1284663, 2259187) };  // VR: tested
 			return func(a_data, a_bodyA, a_bodyB);
 		}
 
@@ -457,7 +457,7 @@ namespace RE
 		[[nodiscard]] static hkpConstraintData* CloneIfCanHaveMotors(const hkpConstraintData* a_data)
 		{
 			using func_t = decltype(&hkpConstraintDataUtils::CloneIfCanHaveMotors);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1251286, 2259197) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1251286, 2259197) };  // VR: tested
 			return func(a_data);
 		}
 
@@ -467,7 +467,7 @@ namespace RE
 		[[nodiscard]] static hkpConstraintData* DeepClone(const hkpConstraintData* a_data)
 		{
 			using func_t = decltype(&hkpConstraintDataUtils::DeepClone);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1583009, 2259198) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1583009, 2259198) };  // VR: tested
 			return func(a_data);
 		}
 	};
@@ -642,7 +642,7 @@ namespace RE
 		void SetMotor(hkpConstraintMotor* a_motor)
 		{
 			using func_t = decltype(&hkpLimitedHingeConstraintData::SetMotor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(526598, 2261901) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(526598, 2261901) };  // VR: tested
 			return func(this, a_motor);
 		}
 
@@ -767,7 +767,7 @@ namespace RE
 		void SetMotor(hkpConstraintMotor* a_motor)
 		{
 			using func_t = decltype(&hkpPrismaticConstraintData::SetMotor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1294127, 2262006, 0x19B19A0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1294127, 2262006, 0x19B19A0) };  // VR: tested
 			func(this, a_motor);
 		}
 
@@ -924,7 +924,7 @@ namespace RE
 		void SetInWorldSpace(const hkTransformf& a_bodyA, const hkTransformf& a_bodyB, const hkVector4f& a_pivot, const hkVector4f& a_twistAxis, const hkVector4f& a_planeAxis)
 		{
 			using func_t = decltype(&hkpRagdollConstraintData::SetInWorldSpace);
-			static REL::Relocation<func_t> func{ REL::VariantID(959406, 2262015, 0x19B1F70) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(959406, 2262015, 0x19B1F70) };  // VR: tested
 			func(this, a_bodyA, a_bodyB, a_pivot, a_twistAxis, a_planeAxis);
 		}
 
@@ -935,7 +935,7 @@ namespace RE
 		void SetAsymmetricConeAngle(float a_min, float a_max)
 		{
 			using func_t = decltype(&hkpRagdollConstraintData::SetAsymmetricConeAngle);
-			static REL::Relocation<func_t> func{ REL::VariantID(372357, 2262018, 0x19B2450) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(372357, 2262018, 0x19B2450) };  // VR: tested
 			func(this, a_min, a_max);
 		}
 
@@ -945,7 +945,7 @@ namespace RE
 		void SetConeLimitStabilization(bool a_enable)
 		{
 			using func_t = decltype(&hkpRagdollConstraintData::SetConeLimitStabilization);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1077089, 2262017) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1077089, 2262017) };  // VR: tested
 			func(this, a_enable);
 		}
 
@@ -967,7 +967,7 @@ namespace RE
 		void SetMotorsEnabled(void* a_runtime, bool a_enabled)
 		{
 			using func_t = decltype(&hkpRagdollConstraintData::SetMotorsEnabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1315551, 2262026) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1315551, 2262026) };  // VR: tested
 			return func(this, a_runtime, a_enabled);
 		}
 
@@ -977,7 +977,7 @@ namespace RE
 		void SetTargetRelativeOrientationOfBodies(const hkRotationf& a_bRa)
 		{
 			using func_t = decltype(&hkpRagdollConstraintData::SetTargetRelativeOrientationOfBodies);
-			static REL::Relocation<func_t> func{ REL::RelocationID(78951, 2262027) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(78951, 2262027) };  // VR: tested
 			return func(this, a_bRa);
 		}
 
@@ -1457,7 +1457,7 @@ namespace RE
 		void SetInWorldSpace(const hkTransformf& a_bodyA, const hkTransformf& a_bodyB, const hkTransformf& a_pivot)
 		{
 			using func_t = decltype(&hkpFixedConstraintData::SetInWorldSpace);
-			static REL::Relocation<func_t> func{ REL::VariantID(509741, 2261917, 0x19AD860) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(509741, 2261917, 0x19AD860) };  // VR: tested
 			func(this, a_bodyA, a_bodyB, a_pivot);
 		}
 
@@ -1477,7 +1477,7 @@ namespace RE
 		hkpFixedConstraintData* ctor()
 		{
 			using func_t = decltype(&hkpFixedConstraintData::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1400834, 2261916, 0x19AD760) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1400834, 2261916, 0x19AD760) };  // VR: tested
 			return func(this);
 		}
 	};
@@ -1523,7 +1523,7 @@ namespace RE
 		void SetInWorldSpace(const hkTransformf& a_bodyA, const hkTransformf& a_bodyB, const hkVector4f& a_pivot, const hkVector4f& a_axis)
 		{
 			using func_t = decltype(&hkpHingeConstraintData::SetInWorldSpace);
-			static REL::Relocation<func_t> func{ REL::VariantID(1525182, 2261989, 0x19B0DF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1525182, 2261989, 0x19B0DF0) };  // VR: tested
 			func(this, a_bodyA, a_bodyB, a_pivot, a_axis);
 		}
 
@@ -1533,7 +1533,7 @@ namespace RE
 		void SetInBodySpace(const hkVector4f& a_pivotA, const hkVector4f& a_pivotB, const hkVector4f& a_axisA, const hkVector4f& a_axisB)
 		{
 			using func_t = decltype(&hkpHingeConstraintData::SetInBodySpace);
-			static REL::Relocation<func_t> func{ REL::VariantID(1207217, 2261988, 0x19B0B30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1207217, 2261988, 0x19B0B30) };  // VR: tested
 			func(this, a_pivotA, a_pivotB, a_axisA, a_axisB);
 		}
 
@@ -1544,7 +1544,7 @@ namespace RE
 		hkpHingeConstraintData* ctor()
 		{
 			using func_t = decltype(&hkpHingeConstraintData::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1566553, 2261987) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1566553, 2261987) };  // VR: tested
 			return func(this);
 		}
 	};
@@ -1608,7 +1608,7 @@ namespace RE
 		hkpStiffSpringConstraintData* ctor()
 		{
 			using func_t = decltype(&hkpStiffSpringConstraintData::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(166001, 2261955, 0x19AF480) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(166001, 2261955, 0x19AF480) };  // VR: tested
 			return func(this);
 		}
 	};
@@ -1660,7 +1660,7 @@ namespace RE
 		hknpBreakableConstraintData* ctor(hkpConstraintData* a_data)
 		{
 			using func_t = decltype(&hknpBreakableConstraintData::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(785479, 2261472) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(785479, 2261472) };  // VR: tested
 			return func(this, a_data);
 		}
 	};
@@ -1700,7 +1700,7 @@ namespace RE
 		hknpMalleableConstraintData* ctor(hkpConstraintData* a_data, bool a_wantsRuntime)
 		{
 			using func_t = decltype(&hknpMalleableConstraintData::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1075416, 2282181) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1075416, 2282181) };  // VR: tested
 			return func(this, a_data, a_wantsRuntime);
 		}
 	};

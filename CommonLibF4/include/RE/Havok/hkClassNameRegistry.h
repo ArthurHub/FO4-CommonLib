@@ -83,7 +83,7 @@ namespace RE
 		 */
 		[[nodiscard]] static hkDefaultClassNameRegistry* GetSingleton()
 		{
-			static REL::Relocation<hkDefaultClassNameRegistry**> singleton{ REL::RelocationID(1501045, 2702924) };  // VR: checked
+			static REL::Relocation<hkDefaultClassNameRegistry**> singleton{ REL::RelocationID(1501045, 2702924) };  // VR: tested
 			return *singleton;
 		}
 	};

@@ -179,7 +179,7 @@ namespace RE
 		void UpdateJointMotors(hkbPoweredRagdollControlData* a_controlData, std::int32_t* a_boneToData, float* a_boneWeights)
 		{
 			using func_t = decltype(&hkbnpRagdollPoweredConstraintController::UpdateJointMotors);
-			static REL::Relocation<func_t> func{ REL::RelocationID(372677, 2263272) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(372677, 2263272) };  // VR: tested
 			return func(this, a_controlData, a_boneToData, a_boneWeights);
 		}
 

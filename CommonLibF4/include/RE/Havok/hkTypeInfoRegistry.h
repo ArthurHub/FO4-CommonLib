@@ -24,7 +24,7 @@ namespace RE
 		 */
 		[[nodiscard]] static hkTypeInfoRegistry* GetSingleton()
 		{
-			static REL::Relocation<hkTypeInfoRegistry**> singleton{ REL::RelocationID(137679, 2702925) };  // VR: checked
+			static REL::Relocation<hkTypeInfoRegistry**> singleton{ REL::RelocationID(137679, 2702925) };  // VR: tested
 			return *singleton;
 		}
 

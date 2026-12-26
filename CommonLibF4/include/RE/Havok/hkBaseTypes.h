@@ -59,7 +59,7 @@ namespace RE
 		void Set(const float& a_value)
 		{
 			using func_t = decltype(&hkUFloat8::Set);
-			static REL::Relocation<func_t> func{ REL::RelocationID(882247, 2257406) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(882247, 2257406) };  // VR: tested
 			func(this, a_value);
 		}
 
@@ -75,7 +75,7 @@ namespace RE
 		[[nodiscard]] static std::uint16_t GetEncodedFloat(std::uint8_t a_index)
 		{
 			using func_t = decltype(&hkUFloat8::GetEncodedFloat);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1491162, 2258532) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1491162, 2258532) };  // VR: tested
 			return func(a_index);
 		}
 

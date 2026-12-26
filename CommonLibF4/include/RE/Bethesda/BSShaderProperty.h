@@ -846,7 +846,7 @@ namespace RE
 		void SetNext(BSRenderPass* a_pass)
 		{
 			using func_t = decltype(&BSRenderPass::SetNext);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1361347, 2318684) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1361347, 2318684) };  // VR: tested
 			return func(this, a_pass);
 		}
 

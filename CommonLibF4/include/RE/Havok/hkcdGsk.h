@@ -69,7 +69,7 @@ namespace RE
 		inline Status GetClosestPoint(const hkcdVertex* a_verticesA, std::int32_t a_numA, const hkcdVertex* a_verticesB, std::int32_t a_numB, const ClosestPointInput& a_input, Cache& a_cache, ClosestPointOutput& a_output)
 		{
 			using func_t = Status (*)(const hkcdVertex*, std::int32_t, const hkcdVertex*, std::int32_t, const ClosestPointInput&, Cache*, ClosestPointOutput&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(503371, 2256212) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(503371, 2256212) };  // VR: tested
 			return func(a_verticesA, a_numA, a_verticesB, a_numB, a_input, &a_cache, a_output);
 		}
 
@@ -109,7 +109,7 @@ namespace RE
 		inline bool RayCast(const hkcdVertex* a_vertices, std::int32_t a_numVertices, const RayCastInput& a_input, RayCastOutput& a_output)
 		{
 			using func_t = decltype(&RayCast);
-			static REL::Relocation<func_t> func{ REL::RelocationID(795992, 2256215) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(795992, 2256215) };  // VR: tested
 			return func(a_vertices, a_numVertices, a_input, a_output);
 		}
 	}

@@ -138,7 +138,7 @@ namespace RE
 		BSLight* AddLightWithParams(NiLight* a_light, const LightParams& a_params)
 		{
 			using func_t = decltype(&ShadowSceneNode::AddLightWithParams);
-			static REL::Relocation<func_t> func{ REL::VariantID(1109421, 2317457, 0x27E9CD0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1109421, 2317457, 0x27E9CD0) };  // VR: tested
 			return func(this, a_light, a_params);
 		}
 #endif

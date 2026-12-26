@@ -90,7 +90,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bhkMemorySystem* GetSingleton()
 		{
-			static REL::Relocation<bhkMemorySystem**> singleton{ REL::RelocationID(920883, 2704783) };  // VR: checked
+			static REL::Relocation<bhkMemorySystem**> singleton{ REL::RelocationID(920883, 2704783) };  // VR: tested
 			return *singleton;
 		}
 

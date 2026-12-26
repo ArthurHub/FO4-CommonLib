@@ -4163,7 +4163,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<BGSEventProcessedEvent>* GetEventSource()
 		{
 			using func_t = decltype(&BGSEventProcessedEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(1167364, 2201803, 0x4298F0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1167364, 2201803, 0x4298F0) };  // VR: tested
 			return func();
 		}
 
@@ -4182,7 +4182,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<BGSLocationLoadedEvent>* GetEventSource()
 		{
 			using func_t = decltype(&BGSLocationLoadedEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(808292, 2201804, 0x429990) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(808292, 2201804, 0x429990) };  // VR: tested
 			return func();
 		}
 
@@ -4200,7 +4200,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<HolotapeChatterEvent>* GetEventSource()
 		{
 			using func_t = decltype(&HolotapeChatterEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(884534, 2201817) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(884534, 2201817) };  // VR: tested
 			return func();
 		}
 
@@ -4230,7 +4230,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESTrapHitEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESTrapHitEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1481256, 2201877) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1481256, 2201877) };  // VR: tested
 			return func();
 		}
 
@@ -4257,7 +4257,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1513216, 2695156, 1513216, 4802447) };  // VR: checked
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(1513216, 2695156, 1513216, 4802447) };  // VR: tested
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -4282,7 +4282,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&LocationCleared::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1481292, 2199749) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1481292, 2199749) };  // VR: tested
 			return func();
 		}
 	}
@@ -4304,7 +4304,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&LocationLinked::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(855681, 2199750) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(855681, 2199750) };  // VR: tested
 			return func();
 		}
 	}

@@ -81,7 +81,7 @@ namespace RE
 		[[nodiscard]] static hkResource* Load(hkStreamReader* a_reader, ErrorDetails* a_error = nullptr, LoadOptions a_options = {})
 		{
 			using func_t = hkResource* (*)(hkStreamReader*, ErrorDetails*, LoadOptions*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(700636, 2256095) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(700636, 2256095) };  // VR: tested
 			return func(a_reader, a_error, &a_options);
 		}
 
@@ -92,7 +92,7 @@ namespace RE
 		[[nodiscard]] static hkObjectResource* LoadOnHeap(hkStreamReader* a_reader, ErrorDetails* a_error = nullptr, LoadOptions a_options = {})
 		{
 			using func_t = hkObjectResource* (*)(hkStreamReader*, ErrorDetails*, LoadOptions*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(19472, 2256098) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(19472, 2256098) };  // VR: tested
 			return func(a_reader, a_error, &a_options);
 		}
 
@@ -102,7 +102,7 @@ namespace RE
 		[[nodiscard]] static hkObjectResource* LoadOnHeap(const void* a_data, std::int32_t a_size, ErrorDetails* a_error = nullptr, LoadOptions a_options = {})
 		{
 			using func_t = hkObjectResource* (*)(const void*, std::int32_t, ErrorDetails*, LoadOptions*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1467788, 2256100) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1467788, 2256100) };  // VR: tested
 			return func(a_data, a_size, a_error, &a_options);
 		}
 
@@ -112,7 +112,7 @@ namespace RE
 		static hkResult Save(const void* a_object, const hkClass& a_class, hkStreamWriter* a_writer, SaveFlag a_flags = SaveFlag::kNone)
 		{
 			using func_t = hkResult (*)(const void*, const hkClass&, hkStreamWriter*, SaveFlag);
-			static REL::Relocation<func_t> func{ REL::RelocationID(521404, 2256103) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(521404, 2256103) };  // VR: tested
 			return func(a_object, a_class, a_writer, a_flags);
 		}
 	};
@@ -135,7 +135,7 @@ namespace RE
 		 */
 		[[nodiscard]] static hkSerializeDeprecated* GetSingleton()
 		{
-			static REL::Relocation<hkSerializeDeprecated**> singleton{ REL::RelocationID(403624, 403624) };  // VR: checked
+			static REL::Relocation<hkSerializeDeprecated**> singleton{ REL::RelocationID(403624, 403624) };  // VR: tested
 			return *singleton;
 		}
 

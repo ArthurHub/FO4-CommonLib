@@ -27,7 +27,7 @@ namespace RE
 		 */
 		[[nodiscard]] static hkBuiltinTypeRegistry* GetSingleton()
 		{
-			static REL::Relocation<hkBuiltinTypeRegistry**> singleton{ REL::RelocationID(411716, 411716) };  // VR: checked
+			static REL::Relocation<hkBuiltinTypeRegistry**> singleton{ REL::RelocationID(411716, 411716) };  // VR: tested
 			return *singleton;
 		}
 

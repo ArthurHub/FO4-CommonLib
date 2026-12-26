@@ -58,7 +58,7 @@ namespace RE
 		void GetWorldFromBoneTransform(std::int32_t a_bone, hkQsTransformf& a_transform) const
 		{
 			using func_t = decltype(&hknpRagdoll::GetWorldFromBoneTransform);
-			static REL::Relocation<func_t> func{ REL::RelocationID(556027, 2261469) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(556027, 2261469) };  // VR: tested
 			return func(this, a_bone, a_transform);
 		}
 
@@ -68,7 +68,7 @@ namespace RE
 		void GetPoseWorldSpace(hkQsTransformf* a_pose) const
 		{
 			using func_t = decltype(&hknpRagdoll::GetPoseWorldSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(986685, 2261463) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(986685, 2261463) };  // VR: tested
 			return func(this, a_pose);
 		}
 

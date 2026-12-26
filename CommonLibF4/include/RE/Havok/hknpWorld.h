@@ -397,7 +397,7 @@ namespace RE
 		void DestroyMotions(const hknpMotionId* a_motionIds, std::int32_t a_count)
 		{
 			using func_t = decltype(&hknpWorld::DestroyMotions);
-			static REL::Relocation<func_t> func{ REL::RelocationID(589856, 2255689) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(589856, 2255689) };  // VR: tested
 			return func(this, a_motionIds, a_count);
 		}
 
@@ -514,7 +514,7 @@ namespace RE
 		void DetachBodies(const hknpBodyId* a_bodyIds, std::int32_t a_count, std::int32_t a_updateMassPropertiesMode)
 		{
 			using func_t = decltype(&hknpWorld::DetachBodies);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1525365, 2255687) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1525365, 2255687) };  // VR: tested
 			return func(this, a_bodyIds, a_count, a_updateMassPropertiesMode);
 		}
 
@@ -561,7 +561,7 @@ namespace RE
 		void SetBodyOrientation(hknpBodyId a_bodyId, const hkQuaternionf& a_orientation, PivotLocation a_pivot = PivotLocation::kCenterOfMass, std::int32_t a_activationBehavior = 0)
 		{
 			using func_t = decltype(&hknpWorld::SetBodyOrientation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1099579, 2255611) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1099579, 2255611) };  // VR: tested
 			return func(this, a_bodyId, a_orientation, a_pivot, a_activationBehavior);
 		}
 
@@ -858,7 +858,7 @@ namespace RE
 		void ActivateBodies(const hkArrayBase<hknpBodyId>& a_bodyIds, std::uint8_t a_broadPhaseLayer)
 		{
 			using func_t = decltype(&hknpWorld::ActivateBodies);
-			static REL::Relocation<func_t> func{ REL::RelocationID(238090, 2255700) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(238090, 2255700) };  // VR: tested
 			return func(this, a_bodyIds, a_broadPhaseLayer);
 		}
 
@@ -869,7 +869,7 @@ namespace RE
 		void SetBodyDeactivationEnabled(hknpBodyId a_bodyId, bool a_enabled)
 		{
 			using func_t = decltype(&hknpWorld::SetBodyDeactivationEnabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1558449, 2255640) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1558449, 2255640) };  // VR: tested
 			return func(this, a_bodyId, a_enabled);
 		}
 
@@ -880,7 +880,7 @@ namespace RE
 		void ForceBodyPairCollisions(const hknpBodyIdPair* a_pairs, std::int32_t a_count)
 		{
 			using func_t = decltype(&hknpWorld::ForceBodyPairCollisions);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1237399, 2255643) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1237399, 2255643) };  // VR: tested
 			return func(this, a_pairs, a_count);
 		}
 
@@ -999,7 +999,7 @@ namespace RE
 		void StepSolve(hknpSolverData*& a_solverData, hkTaskQueue* a_taskQueue)
 		{
 			using func_t = decltype(&hknpWorld::StepSolve);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1098623, 2255677) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1098623, 2255677) };  // VR: tested
 			return func(this, a_solverData, a_taskQueue);
 		}
 
@@ -1011,7 +1011,7 @@ namespace RE
 		void PreCollide(const hknpStepInput& a_input)
 		{
 			using func_t = decltype(&hknpWorld::PreCollide);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1492137, 2255741) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492137, 2255741) };  // VR: tested
 			return func(this, a_input);
 		}
 

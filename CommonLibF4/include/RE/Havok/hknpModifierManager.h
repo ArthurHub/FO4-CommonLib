@@ -74,7 +74,7 @@ namespace RE
 		void AddModifier(hknpCollisionFlags a_flags, hknpModifier* a_modifier, Priority a_priority = Priority::kLast)
 		{
 			using func_t = decltype(&hknpModifierManager::AddModifier);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1455691, 2257400) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1455691, 2257400) };  // VR: tested
 			return func(this, a_flags, a_modifier, a_priority);
 		}
 
@@ -85,7 +85,7 @@ namespace RE
 		void SetCollisionFilter(hknpCollisionFilter* a_filter)
 		{
 			using func_t = decltype(&hknpModifierManager::SetCollisionFilter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(644020, 2257404) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(644020, 2257404) };  // VR: tested
 			return func(this, a_filter);
 		}
 

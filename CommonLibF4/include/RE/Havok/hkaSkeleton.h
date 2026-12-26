@@ -176,14 +176,14 @@ namespace RE
 		inline void TransformLocalPoseToModelPose(std::int32_t a_numTransforms, const std::int16_t* a_parentIndices, const hkQsTransformf* a_poseLocal, hkQsTransformf* a_poseModelOut)
 		{
 			using func_t = decltype(&TransformLocalPoseToModelPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(742394, 2260690) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(742394, 2260690) };  // VR: tested
 			return func(a_numTransforms, a_parentIndices, a_poseLocal, a_poseModelOut);
 		}
 
 		inline void TransformModelPoseToLocalPose(std::int32_t a_numTransforms, const std::int16_t* a_parentIndices, const hkQsTransformf* a_poseModel, hkQsTransformf* a_poseLocalOut)
 		{
 			using func_t = decltype(&TransformModelPoseToLocalPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1512878, 2260692) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1512878, 2260692) };  // VR: tested
 			return func(a_numTransforms, a_parentIndices, a_poseModel, a_poseLocalOut);
 		}
 
@@ -193,28 +193,28 @@ namespace RE
 		inline void TransformLocalBoneToModelBone(std::int32_t a_bone, const std::int16_t* a_parentIndices, const hkQsTransformf* a_poseLocal, hkQsTransformf& a_boneModelOut)
 		{
 			using func_t = decltype(&TransformLocalBoneToModelBone);
-			static REL::Relocation<func_t> func{ REL::RelocationID(476017, 2260691) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(476017, 2260691) };  // VR: tested
 			return func(a_bone, a_parentIndices, a_poseLocal, a_boneModelOut);
 		}
 
 		inline void TransformModelPoseToWorldPose(std::int32_t a_numTransforms, const hkQsTransformf& a_worldFromModel, const hkQsTransformf* a_poseModel, hkQsTransformf* a_poseWorldOut)
 		{
 			using func_t = decltype(&TransformModelPoseToWorldPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1246791, 2260693) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1246791, 2260693) };  // VR: tested
 			return func(a_numTransforms, a_worldFromModel, a_poseModel, a_poseWorldOut);
 		}
 
 		inline void TransformWorldPoseToModelPose(std::int32_t a_numTransforms, const hkQsTransformf& a_worldFromModel, const hkQsTransformf* a_poseWorld, hkQsTransformf* a_poseModelOut)
 		{
 			using func_t = decltype(&TransformWorldPoseToModelPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1139527, 2260694) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1139527, 2260694) };  // VR: tested
 			return func(a_numTransforms, a_worldFromModel, a_poseWorld, a_poseModelOut);
 		}
 
 		inline void TransformWorldPoseToLocalPose(std::int32_t a_numTransforms, const std::int16_t* a_parentIndices, const hkQsTransformf& a_worldFromModel, const hkQsTransformf* a_poseWorld, hkQsTransformf* a_poseLocalOut)
 		{
 			using func_t = decltype(&TransformWorldPoseToLocalPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(832340, 2260696) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(832340, 2260696) };  // VR: tested
 			return func(a_numTransforms, a_parentIndices, a_worldFromModel, a_poseWorld, a_poseLocalOut);
 		}
 
@@ -224,7 +224,7 @@ namespace RE
 		inline void BlendPoses(std::uint32_t a_numBones, const hkQsTransformf* a_poseA, const hkQsTransformf* a_poseB, float a_weight, hkQsTransformf* a_poseOut)
 		{
 			using func_t = decltype(&BlendPoses);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1229927, 2260697) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1229927, 2260697) };  // VR: tested
 			return func(a_numBones, a_poseA, a_poseB, a_weight, a_poseOut);
 		}
 
@@ -235,7 +235,7 @@ namespace RE
 		inline bool GetBoneChain(const hkaSkeleton& a_skeleton, std::int16_t a_startBone, std::int16_t a_endBone, hkArray<std::int16_t>& a_bonesOut)
 		{
 			using func_t = hkBool (*)(const hkaSkeleton&, std::int16_t, std::int16_t, hkArray<std::int16_t>&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(414813, 2260703) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(414813, 2260703) };  // VR: tested
 			return func(a_skeleton, a_startBone, a_endBone, a_bonesOut);
 		}
 
@@ -245,7 +245,7 @@ namespace RE
 		inline void GetDescendants(const hkaSkeleton& a_skeleton, std::int16_t a_startBone, hkArray<std::int16_t>& a_bonesOut, bool a_includeStart = false)
 		{
 			using func_t = decltype(&GetDescendants);
-			static REL::Relocation<func_t> func{ REL::RelocationID(785242, 2260705) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(785242, 2260705) };  // VR: tested
 			return func(a_skeleton, a_startBone, a_bonesOut, a_includeStart);
 		}
 
@@ -255,7 +255,7 @@ namespace RE
 		inline void GetAncestors(const hkaSkeleton& a_skeleton, std::int16_t a_startBone, hkArray<std::int16_t>& a_bonesOut)
 		{
 			using func_t = decltype(&GetAncestors);
-			static REL::Relocation<func_t> func{ REL::RelocationID(52643, 2260706) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(52643, 2260706) };  // VR: tested
 			return func(a_skeleton, a_startBone, a_bonesOut);
 		}
 

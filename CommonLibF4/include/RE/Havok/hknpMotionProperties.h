@@ -45,7 +45,7 @@ namespace RE
 		void SetPreset(hknpMotionPropertiesId::Preset a_preset, float a_gravity, float a_worldScale)
 		{
 			using func_t = decltype(&hknpMotionProperties::SetPreset);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1276985, 2259179) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1276985, 2259179) };  // VR: tested
 			return func(this, a_preset, a_gravity, a_worldScale);
 		}
 
@@ -56,7 +56,7 @@ namespace RE
 		void SetSolverStabilization(SolverStabilizationType a_type, float a_gravity = 10.0F)
 		{
 			using func_t = decltype(&hknpMotionProperties::SetSolverStabilization);
-			static REL::Relocation<func_t> func{ REL::RelocationID(119658, 2259180) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(119658, 2259180) };  // VR: tested
 			return func(this, a_type, a_gravity);
 		}
 
@@ -115,7 +115,7 @@ namespace RE
 		void UpdateEntry(hknpMotionPropertiesId_Handle a_id, const hknpMotionProperties& a_properties)
 		{
 			using func_t = decltype(&hknpMotionPropertiesLibrary::UpdateEntry);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1222540, 2257786) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1222540, 2257786) };  // VR: tested
 			return func(this, a_id, a_properties);
 		}
 
