@@ -14,6 +14,7 @@ namespace RE
 	class BGSDecalNode;
 	class BGSImpactData;
 	class BGSTextureSet;
+	class BSMultiBound;
 	class BSTempEffect;
 	class BSTempEffectParticle;
 	class NiAVObject;
@@ -154,4 +155,39 @@ namespace RE
 #else
 	static_assert(sizeof(BGSDecalNode) == 0x180);
 #endif
+
+	namespace BSDeferredDecal
+	{
+		/**
+		 * A decal that the deferred renderer projects on what is in its box. ShadowSceneNode holds those of the scene.
+		 */
+		struct __declspec(novtable) BSDFDecal :
+			public NiRefObject  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSDeferredDecal__BSDFDecal };
+			static constexpr auto VTABLE{ VTABLE::BSDeferredDecal__BSDFDecal };
+
+			// members
+			std::uintptr_t        textures[10];                // 10 - BSResource::RHandleType of BSTextureDB
+			NiPointer<NiAVObject> dynamicObject;               // 60 - what the decal moves with, or null
+			BSMultiBound*         multiBound;                  // 68
+			NiMatrix3             projection;                  // 70
+			NiPoint3A             origin;                      // A0
+			float                 width;                       // B0
+			float                 height;                      // B4
+			float                 depth;                       // B8
+			float                 parallaxOcclusionScale;      // BC
+			float                 alpha;                       // C0
+			std::uint16_t         stencilRef;                  // C4
+			std::uint8_t          subTex;                      // C6
+			std::uint8_t          parallaxOcclusionMaxPasses;  // C7
+			bool                  unkC8;                       // C8
+			bool                  useGbufferNormal;            // C9
+			bool                  unkCA;                       // CA
+			bool                  unkCB;                       // CB
+			bool                  parallaxOcclusionShadows;    // CC
+		};
+		static_assert(sizeof(BSDFDecal) == 0xD0);
+	}
 }

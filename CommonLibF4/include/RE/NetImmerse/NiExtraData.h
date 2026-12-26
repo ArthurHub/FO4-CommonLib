@@ -2,9 +2,12 @@
 
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/NetImmerse/NiBound.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiObject.h"
+#include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiQuaternion.h"
 #include "RE/NetImmerse/NiTCollection.h"
 #include "RE/NetImmerse/NiTransform.h"
 
@@ -755,6 +758,22 @@ namespace RE
 	namespace BSConnectPoint
 	{
 		/**
+		 * A place on a model where another one attaches: a weapon's P-Grip, a workshop piece's snap point.
+		 */
+		struct Parent :
+			public BSIntrusiveRefCounted  // 00
+		{
+		public:
+			// members
+			BSFixedString parent;       // 08 - the node the place is relative to; empty: the root
+			BSFixedString name;         // 10
+			NiQuaternion  rotation;     // 18
+			NiPoint3      translation;  // 28
+			float         scale;        // 34
+		};
+		static_assert(sizeof(Parent) == 0x38);
+
+		/**
 		 * A NiExtraData of the engine's. Its fields are not mapped.
 		 */
 		class __declspec(novtable) ChildOrigin :
@@ -814,7 +833,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSConnectPoint__Parents };
 
 			// members
-			BSTArray<void*> points;  // 18
+			BSTArray<BSTSmartPointer<Parent>> points;  // 18 - the model's connect points
 		};
 		static_assert(sizeof(Parents) == 0x30);
 	}

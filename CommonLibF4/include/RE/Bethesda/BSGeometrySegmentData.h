@@ -1,6 +1,8 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTHashMap.h"
 #include "RE/NetImmerse/NiObject.h"
 
 namespace RE
@@ -141,4 +143,37 @@ namespace RE
 #else
 	static_assert(sizeof(BSGeometrySegmentData) == 0x40);
 #endif
+
+	/**
+	 * What the shapes made from one mesh have in common of their segments: each one's body part and where it can be cut.
+	 * GetUserIndex and the other functions of BSGeometrySegmentData read it.
+	 */
+	class BSGeometrySegmentData::SharedData
+	{
+	public:
+		/**
+		 * A segment or a subsegment.
+		 */
+		struct PerSegment
+		{
+		public:
+			// members
+			std::uint32_t userIndex;      // 00 - the body part's number
+			std::uint32_t bone;           // 04 - the CRC of the bone's name
+			float         cutOffsets[8];  // 08 - the unused ones are the largest float
+		};
+		static_assert(sizeof(PerSegment) == 0x28);
+
+		// members
+		volatile std::int32_t                    refCount;       // 00
+		BSFixedString                            fileName;       // 08 - the segment file (.ssf)
+		std::uint32_t                            numSegments;    // 10
+		std::uint32_t                            totalSegments;  // 14 - the subsegments included
+		std::uint32_t*                           segmentStarts;  // 18 - numSegments of them: a segment's place in perSegment
+		PerSegment*                              perSegment;     // 20 - totalSegments of them
+		BSTHashMap<std::uint32_t, BSFixedString> unk28;          // 28 - with unk58 a BSGeometrySegmentFlagData, read from the file
+		BSFixedString                            unk58;          // 58
+		bool                                     unk60;          // 60
+	};
+	static_assert(sizeof(BSGeometrySegmentData::SharedData) == 0x68);
 }

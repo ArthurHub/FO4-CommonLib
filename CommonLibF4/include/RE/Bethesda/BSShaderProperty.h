@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/MemoryManager.h"
+#include "RE/NetImmerse/NiAlphaProperty.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiObject.h"
 #include "RE/NetImmerse/NiPlane.h"
@@ -11,6 +12,12 @@
 
 namespace RE
 {
+	namespace BSGraphics
+	{
+		enum class TextureAddressMode;
+	}
+
+	class BSGeometry;
 	class BSParticleShaderCubeEmitter;
 	class BSTextureSet;
 	struct BSShaderData;
@@ -785,4 +792,98 @@ namespace RE
 		BSTArray<void*> waterFogPasses;                  // A8
 	};
 	static_assert(sizeof(BSWaterShaderProperty) == 0xC0);
+
+	/**
+	 * A shader effect on a geometry (an EFSH form's, a highlight): what BSShaderProperty::effectData points to. Counted by
+	 * refCount. TESEffectShader::CreateEffectShaderData makes one from a form.
+	 */
+	class BSEffectShaderData
+	{
+	public:
+		using NodeFilter_t = bool(NiAVObject* a_object);
+
+		// members
+		volatile std::int32_t                                      refCount;                // 00
+		NodeFilter_t*                                              nodeFilter;              // 08 - true leaves the node and what is under it alone; may be null
+		NiPointer<NiTexture>                                       shaderTexture;           // 10
+		NiPointer<NiTexture>                                       paletteTexture;          // 18
+		NiPointer<NiTexture>                                       blockOutTexture;         // 20
+		REX::EnumSet<BSGraphics::TextureAddressMode, std::int32_t> textureClampMode;        // 28
+		NiColorA                                                   fillColor;               // 2C
+		NiColorA                                                   rimColor;                // 3C
+		float                                                      fillScale;               // 4C
+		float                                                      fillAlpha;               // 50
+		float                                                      rimAlpha;                // 54
+		float                                                      uOffset;                 // 58
+		float                                                      vOffset;                 // 5C
+		float                                                      uScale;                  // 60
+		float                                                      vScale;                  // 64
+		float                                                      edgeExponent;            // 68
+		float                                                      boundDiameter;           // 6C - of the object the effect is on
+		REX::EnumSet<NiAlphaProperty::AlphaFunction, std::int32_t> sourceBlend;             // 70
+		REX::EnumSet<NiAlphaProperty::AlphaFunction, std::int32_t> destinationBlend;        // 74
+		std::uint32_t                                              zTestFunction;           // 78
+		std::uint8_t                                               alphaTestRef;            // 7C
+		bool                                                       grayscaleToColor;        // 7D
+		bool                                                       grayscaleToAlpha;        // 7E
+		bool                                                       ignoreTextureAlpha;      // 7F
+		bool                                                       projectedUVs;            // 80
+		bool                                                       ignoreBaseTextureAlpha;  // 81
+		bool                                                       lighting;                // 82
+		bool                                                       alpha;                   // 83
+	};
+	static_assert(sizeof(BSEffectShaderData) == 0x88);
+
+	/**
+	 * One draw of a geometry with a shader's technique. The passes of a property are linked by next.
+	 */
+	class BSRenderPass
+	{
+	public:
+		/**
+		 * Puts a_pass after this one, with what followed it before.
+		 */
+		void SetNext(BSRenderPass* a_pass)
+		{
+			using func_t = decltype(&BSRenderPass::SetNext);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1361347, 2318684) };  // VR: checked
+			return func(this, a_pass);
+		}
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		bool              unk00;           // 00 - true when made
+		BSShader*         shader;          // 08
+		BSShaderProperty* shaderProperty;  // 10
+		BSGeometry*       geometry;        // 18
+		void*             unk20;           // 20
+		void*             unk28;           // 28 - under lock
+		BSSpinLock        lock;            // 30
+		BSLight**         sceneLights;     // 38
+		BSRenderPass*     next;            // 40
+		std::uint32_t     technique;       // 48
+		std::uint8_t      unk4C;           // 4C
+		bool              unk4D;           // 4D
+		std::uint8_t      unk4E;           // 4E - 3 when made
+		std::uint8_t      numLights;       // 4F - of sceneLights
+		std::uint8_t      unk50;           // 50
+#else
+		void*             commandBuffer;      // 00 - what the last draw recorded, or null
+		BSShader*         shader;             // 08
+		BSShaderProperty* shaderProperty;     // 10
+		BSGeometry*       geometry;           // 18
+		void*             instanceGroupPass;  // 20
+		void*             debrisGroupPass;    // 28 - counted
+		BSLight**         sceneLights;        // 30
+		BSRenderPass*     next;               // 38
+		BSRenderPass*     unk40;              // 40
+		std::uint32_t     technique;          // 48
+		std::uint8_t      unk4C;              // 4C
+		bool              unk4D;              // 4D
+		std::uint8_t      unk4E;              // 4E - 3 when made
+		std::uint8_t      unk4F;              // 4F
+		std::uint8_t      numLights;          // 50 - of sceneLights
+#endif
+	};
+	static_assert(sizeof(BSRenderPass) == 0x58);
 }

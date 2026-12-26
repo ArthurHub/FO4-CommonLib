@@ -8,7 +8,10 @@
 
 namespace RE
 {
+	class BSNavmesh;
 	class BSNavmeshInfo;
+	class BSPathingCell;
+	class BSPathingDoor;
 	class NavMeshInfo;
 
 	class __declspec(novtable) BSNavmeshInfoMap :
@@ -119,4 +122,35 @@ namespace RE
 		virtual void Unk_01();           // 01
 	};
 	static_assert(sizeof(BSPrecomputedNavmeshInfoPathMap::INavmeshInfoVisitor) == 0x8);
+
+	/**
+	 * What the pathing knows of a navmesh without loading it: where it is, and which navmeshes its edges and doors lead to.
+	 */
+	class BSNavmeshInfo
+	{
+	public:
+		// members
+		std::uint32_t                   navMeshID;              // 00 - the NAVM's form ID
+		NiPoint3                        approxLocation;         // 04 - the middle of its vertices
+		BSTSmartPointer<BSPathingDoor>* doors;                  // 10
+		std::uint32_t*                  adjacentMeshes;         // 18 - the form IDs, the preferred ones first
+		BSTArray<std::uint32_t>         adjacentDynamicMeshes;  // 20
+		std::uint16_t                   numDoors;               // 38
+		std::uint16_t                   numAdjacentMeshes;      // 3A
+		float                           preferredPart;          // 3C - the preferred triangles' part of all, 0 to 1
+		BSNavmesh*                      navMesh;                // 40 - null while it isn't loaded
+		void*                           bounds;                 // 48
+		BSTSmartPointer<BSPathingCell>  pathingCell;            // 50
+		std::uint16_t                   numPreferredMeshes;     // 58 - of adjacentMeshes
+		std::uint8_t                    flags;                  // 5A - 8: no triangles; 80: made in play
+	};
+	static_assert(sizeof(BSNavmeshInfo) == 0x60);
+
+	/**
+	 * The game's navmesh info: NavMeshInfoMap makes one for each NAVM. It adds no fields.
+	 */
+	class NavMeshInfo :
+		public BSNavmeshInfo  // 00
+	{};
+	static_assert(sizeof(NavMeshInfo) == 0x60);
 }

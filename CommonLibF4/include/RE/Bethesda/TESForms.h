@@ -556,6 +556,8 @@ namespace RE
 	class NiFloatInterpolator;
 	class NiFormArray;
 	class NiNode;
+	class BSEffectShaderData;
+	class NiAVObject;
 	class NiTexture;
 	class QueuedFile;
 	class QueuedPromoteLocationReferencesTask;
@@ -3964,6 +3966,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESEffectShader };
 		static constexpr auto VTABLE{ VTABLE::TESEffectShader };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kEFSH };
+
+		/**
+		 * Makes the data of this effect for a_object with one reference, which is the caller's. Null textures get the defaults.
+		 */
+		[[nodiscard]] BSEffectShaderData* CreateEffectShaderData(NiAVObject* a_object, NiTexture* a_shaderTexture, NiTexture* a_blockOutTexture, NiTexture* a_paletteTexture)
+		{
+			using func_t = decltype(&TESEffectShader::CreateEffectShaderData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(476355, 2197965) };  // VR: checked
+			return func(this, a_object, a_shaderTexture, a_blockOutTexture, a_paletteTexture);
+		}
+
+		/**
+		 * Sets each value of a_data from this form as it is at the effect's start.
+		 */
+		void ResetEffectShaderData(BSEffectShaderData& a_data, NiAVObject* a_object, NiTexture* a_shaderTexture, NiTexture* a_blockOutTexture, NiTexture* a_paletteTexture)
+		{
+			using func_t = decltype(&TESEffectShader::ResetEffectShaderData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(635671, 2197966) };  // VR: checked
+			return func(this, a_data, a_object, a_shaderTexture, a_blockOutTexture, a_paletteTexture);
+		}
 
 		/**
 		 * Puts the shader effect a_data on every geometry under a_object. ShaderReferenceEffect does it for a reference.
