@@ -1306,6 +1306,39 @@ namespace RE
 			return func(this, a_ref);
 		}
 
+		/**
+		 * Activates what the player looks at, or the place of his command to a follower, as the activate button does. With nothing
+		 * there it plays the refusal's sound.
+		 */
+		bool ActivatePickRef()
+		{
+			using func_t = decltype(&PlayerCharacter::ActivatePickRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(547089, 2233037, 0xF181B0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Does the sprint's start or stop action by the button, how far the stick is pushed, the action points and the load. Once a
+		 * frame; Actor::UpdateSprinting then keeps the sprint up.
+		 */
+		void UpdateSprintInput()
+		{
+			using func_t = decltype(&PlayerCharacter::UpdateSprintInput);
+			static REL::Relocation<func_t> func{ REL::VariantID(153632, 2233272, 0xF2F630) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Shows the player the experience he got and raises his level when it is enough. The actor value's callback calls it, so a
+		 * mod only hooks it.
+		 */
+		void OnExperienceModified(float a_before, float a_added)
+		{
+			using func_t = decltype(&PlayerCharacter::OnExperienceModified);
+			static REL::Relocation<func_t> func{ REL::RelocationID(569508, 2233291) };  // VR: checked
+			return func(this, a_before, a_added);
+		}
+
 		// members
 #ifdef ENABLE_FALLOUT_VR
 		// f4sevr-port: VR layout, read out of Fallout4VR.exe 1.2.72's PlayerCharacter ctor (0xEED4F0),

@@ -779,6 +779,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether the camera is in its furniture state, or goes back to it later.
+		 */
+		[[nodiscard]] bool IsInFurnitureMode() const
+		{
+			using func_t = decltype(&PlayerCamera::IsInFurnitureMode);
+			static REL::Relocation<func_t> func{ REL::VariantID(808905, 2248372, 0x12CCE20) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		ActorHandle                                                          cameraTarget;                        // 064
 		BSTSmallArray<BSTSmartPointer<TESCameraState>, CameraStates::kTotal> tempReturnStates;                    // 068

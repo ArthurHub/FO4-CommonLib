@@ -865,6 +865,26 @@ namespace RE
 			return func(this, a_details);
 		}
 
+		/**
+		 * Adds a_count head parts to an array of the engine's heap, which grows; a_parts and a_partCount get the new one.
+		 */
+		void CopyHeadPartsFrom(BGSHeadPart** a_source, std::uint32_t a_count, BGSHeadPart**& a_parts, std::uint32_t& a_partCount)
+		{
+			using func_t = decltype(&TESNPC::CopyHeadPartsFrom);
+			static REL::Relocation<func_t> func{ REL::RelocationID(760265, 2207459) };  // VR: checked
+			return func(this, a_source, a_count, a_parts, a_partCount);
+		}
+
+		/**
+		 * The path of a model's variant with face bones: "_faceBones.nif" for its ".nif", with "_female" before it for a_female.
+		 */
+		static void GetChargenModelName(char* a_name, std::uint32_t a_size, const char* a_model, bool a_female)
+		{
+			using func_t = decltype(&TESNPC::GetChargenModelName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1493791, 2207383) };  // VR: checked
+			return func(a_name, a_size, a_model, a_female);
+		}
+
 		// members
 		BGSAttachParentArray attachParents;    // 220
 		NPC_DATA             data;             // 238

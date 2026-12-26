@@ -174,5 +174,25 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(127341, 2209058) };  // VR: tested
 			return func(a_baseCost, a_points, a_effectPoints);
 		}
+
+		/**
+		 * The health the player loses each second under water without breath, a share of a_maxHealth.
+		 */
+		[[nodiscard]] inline float CalculateDrowningDamage(std::uint32_t a_maxHealth)
+		{
+			using func_t = decltype(&CalculateDrowningDamage);
+			static REL::Relocation<func_t> func{ REL::VariantID(642793, 2209063, 0x652AC0) };  // VR: checked
+			return func(a_maxHealth);
+		}
+
+		/**
+		 * A difficulty's factors for legendary enemies: of the chance each has, and of how many must come before the next one can.
+		 */
+		inline void GetDifficultyLegendaryMultipliers(DIFFICULTY_LEVEL a_difficulty, float& a_chanceMult, float& a_waitMult)
+		{
+			using func_t = decltype(&GetDifficultyLegendaryMultipliers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(746800, 2209078) };  // VR: checked
+			return func(a_difficulty, a_chanceMult, a_waitMult);
+		}
 	}
 }

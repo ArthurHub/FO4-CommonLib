@@ -3350,6 +3350,17 @@ namespace RE
 			return func(this, a_frequency);
 		}
 
+		/**
+		 * Casts a_item on the reference at once, by a_caster and with a_source as what it comes from: queued for the main thread, as
+		 * the game does for poison and food.
+		 */
+		void QuickRelease(MagicItem* a_item, TESObjectREFR* a_caster, TESBoundObject* a_source)
+		{
+			using func_t = decltype(&TESObjectREFR::QuickRelease);
+			static REL::Relocation<func_t> func{ REL::RelocationID(833698, 2201036) };  // VR: checked
+			return func(this, a_item, a_caster, a_source);
+		}
+
 		// members
 		TESObjectCELL*                 parentCell;     // 0B8
 		OBJ_REFR                       data;           // 0C0
@@ -3541,6 +3552,16 @@ namespace RE
 		{
 			using func_t = decltype(&Explosion::ApplyImpactDecals);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1540997, 2236666) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Makes the explosion's light, on its 3D; nothing for one without a light or while frames are too slow for lights.
+		 */
+		void CreateLight()
+		{
+			using func_t = decltype(&Explosion::CreateLight);
+			static REL::Relocation<func_t> func{ REL::VariantID(360666, 2236672, 0x1034440) };  // VR: checked
 			return func(this);
 		}
 

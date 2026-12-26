@@ -362,6 +362,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(239561, 2219428) };  // VR: tested
 			return func(a_actor);
 		}
+
+		/**
+		 * Gives an actor a save has in power armor its race and its 3D again, and listens for what hits the armor. A load calls it.
+		 */
+		inline void RestoreAfterLoad(Actor& a_actor)
+		{
+			using func_t = decltype(&RestoreAfterLoad);
+			static REL::Relocation<func_t> func{ REL::VariantID(530371, 2219456, 0x9C2A90) };  // VR: checked
+			return func(a_actor);
+		}
 	}
 
 	class __declspec(novtable) PowerArmorGeometry :

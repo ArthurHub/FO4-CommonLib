@@ -406,6 +406,16 @@ namespace RE
 	class ActorPackage
 	{
 	public:
+		/**
+		 * Ends the package a_actor runs, with its procedures' clean-up, and empties this.
+		 */
+		void Clear(Actor* a_actor)
+		{
+			using func_t = decltype(&ActorPackage::Clear);
+			static REL::Relocation<func_t> func{ REL::VariantID(578998, 2231436, 0xE75A20) };  // VR: checked
+			return func(this, a_actor);
+		}
+
 		// members
 		BSSpinLock        packageLock;            // 00
 		TESPackage*       package;                // 08
@@ -1978,6 +1988,36 @@ namespace RE
 			using func_t = decltype(&AIProcess::PlayFireSound);
 			static REL::Relocation<func_t> func{ REL::VariantID(831387, 2232492, 0xECD680) };  // VR: tested
 			return func(this, a_actor, a_index);
+		}
+
+		/**
+		 * Counts down to a_actor's next idle line and has him say it, or start a conversation, when he may.
+		 */
+		void UpdateIdleChatter(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::UpdateIdleChatter);
+			static REL::Relocation<func_t> func{ REL::VariantID(415818, 2232088, 0xE9EF10) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Whether the animations of a_actor's default set are loaded, those of his idle and his walk. False when he has no default set, as the player.
+		 */
+		[[nodiscard]] bool IsDefaultSubGraphLoaded(Actor* a_actor)
+		{
+			using func_t = decltype(&AIProcess::IsDefaultSubGraphLoaded);
+			static REL::Relocation<func_t> func{ REL::VariantID(1225473, 2231753, 0xE8CDF0) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Ends what holds the actor's death back while a paired animation kills him.
+		 */
+		void ResetDeferredKillStatus()
+		{
+			using func_t = decltype(&AIProcess::ResetDeferredKillStatus);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1318960, 2232523) };  // VR: checked
+			return func(this);
 		}
 
 		// members
@@ -5142,6 +5182,48 @@ namespace RE
 			using func_t = decltype(&Actor::CanCast);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1388635, 2231135) };  // VR: tested
 			return func(this, a_source);
+		}
+
+		/**
+		 * The package the actor should run now: a quest alias's or scene's, the first of his list whose conditions hold, or his
+		 * default list's.
+		 */
+		[[nodiscard]] TESPackage* ChooseCurrentPackage()
+		{
+			using func_t = decltype(&Actor::ChooseCurrentPackage);
+			static REL::Relocation<func_t> func{ REL::VariantID(1307309, 2229562, 0xDBF170) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * What the actor does about a hit of a_attacker, as DoHitMe asks for each: a friend's hit is counted, else he calls the alarm
+		 * and goes to combat. It takes no health. a_effect is a spell's, null for a weapon's hit.
+		 */
+		void ReactToAttack(Actor* a_attacker, const BGSObjectInstance& a_weapon, EffectItem* a_effect)
+		{
+			using func_t = decltype(&Actor::ReactToAttack);
+			static REL::Relocation<func_t> func{ REL::VariantID(577395, 2231180, 0xE563E0) };  // VR: checked
+			return func(this, a_attacker, a_weapon, a_effect);
+		}
+
+		/**
+		 * What the animation event weaponDraw does: shows the weapon's 3D in the hand, the player's shield too, and tells the camera.
+		 */
+		void OnWeaponDrawn()
+		{
+			using func_t = decltype(&Actor::OnWeaponDrawn);
+			static REL::Relocation<func_t> func{ REL::VariantID(222070, 2229545, 0xDBE590) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Puts blood of a_target on the actor's weapon after a hit of a_damage, for a weapon and a race that take it.
+		 */
+		void AddWeaponBlood(float a_damage, HitData& a_hit, Actor* a_target)
+		{
+			using func_t = decltype(&Actor::AddWeaponBlood);
+			static REL::Relocation<func_t> func{ REL::VariantID(1465002, 2230118, 0xDF6B10) };  // VR: checked
+			return func(this, a_damage, a_hit, a_target);
 		}
 
 		// members
