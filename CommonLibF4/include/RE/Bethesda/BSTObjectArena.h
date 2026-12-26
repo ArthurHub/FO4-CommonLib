@@ -181,9 +181,9 @@ namespace RE
 
 		~BSTObjectArena()
 		{
-			const auto del = [](Page*& a_page) {
+			const auto del = [this](Page*& a_page) {
 				while (a_page != nullptr) {
-					delete std::exchange(a_page, a_page->next);
+					allocator_type::deallocate_bytes(std::exchange(a_page, a_page->next));
 				}
 			};
 
@@ -234,8 +234,8 @@ namespace RE
 			assert(empty());
 		}
 
-		iterator push_back(const value_type& a_value) { return emplace(a_value); }
-		iterator push_back(value_type&& a_value) { return emplace(std::move(a_value)); }
+		iterator push_back(const value_type& a_value) { return emplace_back(a_value); }
+		iterator push_back(value_type&& a_value) { return emplace_back(std::move(a_value)); }
 
 		template <class... Args>
 		iterator emplace_back(Args&&... a_args)
@@ -255,8 +255,8 @@ namespace RE
 				const auto page =
 					_free ?
 						std::exchange(_free, _free->next) :  // pull from free list
-						std::construct_at<Page>(
-							allocator_type::allocate_bytes(sizeof(Page)));  // go to heap
+						std::construct_at(
+							static_cast<Page*>(allocator_type::allocate_bytes(sizeof(Page))));  // go to heap
 				if (page) {
 					page->next = nullptr;
 					*_next = page;
@@ -273,7 +273,7 @@ namespace RE
 			++_size;
 			const auto buf = _end;
 			_end += sizeof(value_type);
-			return std::span{ buf, sizeof(value_type) };
+			return std::span<std::byte, sizeof(value_type)>{ buf, sizeof(value_type) };
 		}
 
 		// members
