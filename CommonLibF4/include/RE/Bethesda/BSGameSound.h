@@ -42,6 +42,28 @@ namespace RE
 		virtual void SetEmitterPositionImpl();      // 1B - PDB: BSXAudio2GameSound::SetEmitterPositionImpl(NiPoint3&)
 		virtual void Unk_1C();                      // 1C
 
+		/**
+		 * Works out the factor on the sound's own frequency, from its output model's override or its category, and keeps it at +B0. A
+		 * started sound whose category blocks speed changes keeps its last one. The audio thread calls it for each playing sound.
+		 */
+		float UpdateFrequencyModifier()
+		{
+			using func_t = decltype(&BSGameSound::UpdateFrequencyModifier);
+			static REL::Relocation<func_t> func{ REL::RelocationID(157156, 2267454) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Works out the sound's own frequency, 1 the plain speed, from its descriptor's percentage and a random part of its
+		 * variance, and keeps it at +AC. The audio thread calls it as the sound is made or its frequency set.
+		 */
+		void CalcInitialFrequency()
+		{
+			using func_t = decltype(&BSGameSound::CalcInitialFrequency);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1456559, 2267475) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint8_t unk08[0xC0];  // 08
 	};

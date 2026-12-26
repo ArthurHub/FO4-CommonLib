@@ -304,6 +304,142 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether the manager and its platform have been made. False early in the game's start.
+		 */
+		[[nodiscard]] static bool QInitialized()
+		{
+			using func_t = decltype(&BSAudioManager::QInitialized);
+			static REL::Relocation<func_t> func{ REL::VariantID(1556964, 2267095, 0x1B4C410) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Gives a handle of a new sound that plays a_leader's file in step with it, as a radio does for each further receiver.
+		 * Place it with the handle's setters; it starts and stops with the leader.
+		 */
+		void GetSyncedPlaybackSoundHandle(BSSoundHandle& a_handle, const BSSoundHandle& a_leader, std::uint32_t a_usageFlags)
+		{
+			using func_t = decltype(&BSAudioManager::GetSyncedPlaybackSoundHandle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(420817, 2267107) };  // VR: checked
+			return func(this, a_handle, a_leader, a_usageFlags);
+		}
+
+		/**
+		 * Loads the file a sound descriptor would play, by its editor ID, into the cache. Nothing while the cache is off (SetCacheEnabled) or
+		 * the I/O streamer on (BSSystemFileStreamer::Streamer::Enable): the game itself runs with both so.
+		 */
+		void Precache(const char* a_soundName, float a_distance, std::uint32_t a_usageFlags)
+		{
+			using func_t = decltype(&BSAudioManager::Precache);
+			static REL::Relocation<func_t> func{ REL::RelocationID(616909, 2267168) };  // VR: checked
+			return func(this, a_soundName, a_distance, a_usageFlags);
+		}
+
+		/**
+		 * Precache for a descriptor. One with several files caches the one it picks now. Nothing in the game's own state, as Precache.
+		 */
+		void PrecacheDescriptor(const BSISoundDescriptor& a_descriptor, float a_distance, std::uint32_t a_usageFlags, BSISoundDescriptor::ExtraResolutionData* a_data = nullptr)
+		{
+			using func_t = decltype(&BSAudioManager::PrecacheDescriptor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(696686, 2267169) };  // VR: checked
+			return func(this, a_descriptor, a_distance, a_usageFlags, a_data);
+		}
+
+		/**
+		 * Fades out and ends every sound that follows a_object (SetObjectToFollow) over a_seconds. The game passes flags 0. Takes effect on the audio thread.
+		 */
+		void StopMovingSounds(const NiAVObject* a_object, float a_seconds, std::uint32_t a_usageFlags)
+		{
+			using func_t = decltype(&BSAudioManager::StopMovingSounds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(139764, 2267154) };  // VR: checked
+			return func(this, a_object, a_seconds, a_usageFlags);
+		}
+
+		/**
+		 * Makes the sounds that follow a_old follow a_new, for an object whose 3D is replaced. Takes effect on the audio thread.
+		 */
+		void FollowedObjectSwap(const NiAVObject* a_old, const NiAVObject* a_new)
+		{
+			using func_t = decltype(&BSAudioManager::FollowedObjectSwap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(35557, 2267146) };  // VR: checked
+			return func(this, a_old, a_new);
+		}
+
+		/**
+		 * Sounds that follow a_object are heard at a_position instead, in the world, until ClearLocationOverride. The player's
+		 * sounds use it, and the game sets it again each frame. Takes effect on the audio thread.
+		 */
+		void SetLocationOverride(const NiAVObject* a_object, const NiPoint3A& a_position)
+		{
+			using func_t = decltype(&BSAudioManager::SetLocationOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1482307, 2267113) };  // VR: checked
+			return func(this, a_object, a_position);
+		}
+
+		/**
+		 * Ends SetLocationOverride for a_object. Takes effect on the audio thread.
+		 */
+		void ClearLocationOverride(const NiAVObject* a_object)
+		{
+			using func_t = decltype(&BSAudioManager::ClearLocationOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(72501, 2267114) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		/**
+		 * Sounds that follow a_object play through a_model instead of their own output model. A second call for the same object
+		 * replaces the model. Takes the map's lock.
+		 */
+		void RegisterObjectOutputOverride(const NiAVObject* a_object, const BSISoundOutputModel* a_model)
+		{
+			using func_t = decltype(&BSAudioManager::RegisterObjectOutputOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(645941, 2267109) };  // VR: checked
+			return func(this, a_object, a_model);
+		}
+
+		/**
+		 * Ends RegisterObjectOutputOverride for a_object. Call it before the object goes: the map holds its address.
+		 */
+		void UnRegisterObjectOutputOverride(const NiAVObject* a_object)
+		{
+			using func_t = decltype(&BSAudioManager::UnRegisterObjectOutputOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(898014, 2267110) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		/**
+		 * Plays every sound of an output model at a_frequency (1 the plain speed) instead of its category's. V.A.T.S. slows the
+		 * player's own sounds with it. Takes effect on the audio thread.
+		 */
+		void SetOPMFrequencyOverride(const BSISoundOutputModel* a_model, float a_frequency)
+		{
+			using func_t = decltype(&BSAudioManager::SetOPMFrequencyOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(445168, 2267111) };  // VR: checked
+			return func(this, a_model, a_frequency);
+		}
+
+		/**
+		 * Reads what SetOPMFrequencyOverride set; false, a_frequency untouched, for a model without one. For the audio thread, whose
+		 * map it reads without a lock.
+		 */
+		[[nodiscard]] bool GetOPMFrequencyOverride(const BSISoundOutputModel* a_model, float& a_frequency)
+		{
+			using func_t = decltype(&BSAudioManager::GetOPMFrequencyOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(165846, 2267112) };  // VR: checked
+			return func(this, a_model, a_frequency);
+		}
+
+		/**
+		 * The direction the listener faces.
+		 */
+		[[nodiscard]] const NiPoint3& GetListenerFront()
+		{
+			using func_t = decltype(&BSAudioManager::GetListenerFront);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1269604, 2267158) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::int32_t                                              messageListIndex;            // 000
 		std::int32_t                                              messageProcessingListIndex;  // 004

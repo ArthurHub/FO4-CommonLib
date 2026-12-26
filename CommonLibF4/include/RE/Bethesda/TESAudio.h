@@ -10,6 +10,13 @@
 
 namespace RE
 {
+	class BGSAcousticSpace;
+	class BGSReverbParameters;
+	class BGSScene;
+	class BGSSoundCategorySnapshot;
+	class BGSSoundKeywordMapping;
+	class TESTopic;
+
 	class NiAVObject;
 	class TESObjectREFR;
 	class TESSound;
@@ -227,6 +234,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(438275, 2214786) };  // VR: tested
 			return func();
 		}
+
+		/**
+		 * Plays an impact sound with the caller's handle: on a_objectToFollow, or at a_position when that is null. False, nothing
+		 * played, when the listener is too far from a_position to hear it. a_highPriority gives it the highest priority.
+		 */
+		static bool PlayOneShot(BSSoundHandle& a_handle, BGSSoundDescriptorForm* a_descriptor, const NiPoint3& a_position, NiAVObject* a_objectToFollow, bool a_highPriority)
+		{
+			using func_t = decltype(&BGSAudio::PlayOneShot);
+			static REL::Relocation<func_t> func{ REL::RelocationID(376497, 2228531) };  // VR: checked
+			return func(a_handle, a_descriptor, a_position, a_objectToFollow, a_highPriority);
+		}
 	};
 
 	// The sound a creature makes while it is awake, kept in its reference's ExtraCreatureAwakeSound.
@@ -318,5 +336,154 @@ namespace RE
 			float                           transitionSecs;  // 08
 		};
 		static_assert(sizeof(SnapshotEntry) == 0x10);
+
+		/**
+		 * Whether a sound at a_position, null for a_ref's own, can be heard: each axis within the descriptor's reach of the listener
+		 * and a_ref's cell attached. Always true for the player and for a loop.
+		 */
+		[[nodiscard]] inline bool SoundDistanceTest(BGSSoundDescriptorForm& a_descriptor, TESObjectREFR& a_ref, const NiPoint3* a_position)
+		{
+			using func_t = decltype(&SoundDistanceTest);
+			static REL::Relocation<func_t> func{ REL::RelocationID(770802, 2226934) };  // VR: checked
+			return func(a_descriptor, a_ref, a_position);
+		}
+
+		/**
+		 * Starts or ends one reason to turn the other categories down, as speech and a dialogue menu do. Reasons don't count: one
+		 * remove ends it. The game adds and removes kHolotapeScene by itself twice a second.
+		 */
+		inline void AddRemoveCategoryDucking(CategoryDuckingType a_type, bool a_add)
+		{
+			using func_t = decltype(&AddRemoveCategoryDucking);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1455887, 2227000) };  // VR: checked
+			return func(a_type, a_add);
+		}
+
+		/**
+		 * Moves the categories to a snapshot's volumes over a_seconds, no less than a setting's time. The snapshot with the highest
+		 * priority of those pushed is the one in effect.
+		 */
+		inline void PushCategorySnapshot(const BGSSoundCategorySnapshot* a_snapshot, float a_seconds)
+		{
+			using func_t = decltype(&PushCategorySnapshot);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1417110, 2226950) };  // VR: checked
+			return func(a_snapshot, a_seconds);
+		}
+
+		/**
+		 * Takes every push of a_snapshot back; the next one, or the data's default snapshot, fades in.
+		 */
+		inline void RemoveCategorySnapshot(const BGSSoundCategorySnapshot* a_snapshot)
+		{
+			using func_t = decltype(&RemoveCategorySnapshot);
+			static REL::Relocation<func_t> func{ REL::RelocationID(526131, 2226951) };  // VR: checked
+			return func(a_snapshot);
+		}
+
+		/**
+		 * Uses a_reverb whatever the player's acoustic space is, until ClearReverbOverride; being under water does it. Nothing for
+		 * null.
+		 */
+		inline void SetReverbOverride(BGSReverbParameters* a_reverb)
+		{
+			using func_t = decltype(&SetReverbOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1206534, 2226944) };  // VR: checked
+			return func(a_reverb);
+		}
+
+		/**
+		 * Goes back to the reverb of the player's acoustic space.
+		 */
+		inline void ClearReverbOverride()
+		{
+			using func_t = decltype(&ClearReverbOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(408198, 2226945) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The reverb class of the reverb in effect, which picks a gunshot's tail.
+		 */
+		[[nodiscard]] inline std::uint32_t QCurrentReverbClass()
+		{
+			using func_t = decltype(&QCurrentReverbClass);
+			static REL::Relocation<func_t> func{ REL::RelocationID(487728, 2226946) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Whether the acoustic space the player is in counts as outdoors.
+		 */
+		[[nodiscard]] inline bool QCurrentSpaceIsExterior()
+		{
+			using func_t = decltype(&QCurrentSpaceIsExterior);
+			static REL::Relocation<func_t> func{ REL::RelocationID(874484, 2226941) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Keeps the acoustic space as it is (true) while the player's collision is taken apart and put back. Not counted: false
+		 * always unlocks.
+		 */
+		inline void LockAcousticSpace(bool a_lock)
+		{
+			using func_t = decltype(&LockAcousticSpace);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1008936, 2226937) };  // VR: checked
+			return func(a_lock);
+		}
+
+		/**
+		 * Plays a shot's sound and its reverb tail on a_object, fading out what the two handles held. In slow time under the
+		 * mapping's threshold its V.A.T.S. sound plays, without a tail.
+		 */
+		inline void PlayWeaponFireSounds(BGSSoundKeywordMapping& a_mapping, NiAVObject& a_object, BSSoundHandle& a_attack, BSSoundHandle& a_tail)
+		{
+			using func_t = decltype(&PlayWeaponFireSounds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1085537, 2226949) };  // VR: checked
+			return func(a_mapping, a_object, a_attack, a_tail);
+		}
+
+		/**
+		 * Moves a spoken line's sound to the voice category of its speaker (the player, someone in dialogue, anyone else) and
+		 * starts the ducking that goes with it. The game calls it for each voice it plays.
+		 */
+		inline void CategorizeVoice(TESObjectREFR& a_speaker, BSSoundHandle& a_voice, BGSScene* a_scene, TESTopic* a_topic, const BGSSoundOutput* a_output)
+		{
+			using func_t = decltype(&CategorizeVoice);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1122067, 2226929) };  // VR: checked
+			return func(a_speaker, a_voice, a_scene, a_topic, a_output);
+		}
+
+		/**
+		 * Pauses or resumes the master category and what is under it, as losing the window's focus does. Counted: a pause needs its
+		 * own unpause.
+		 */
+		inline void PauseUnpauseAllAudio(bool a_pause, std::uint32_t a_milliseconds)
+		{
+			using func_t = decltype(&PauseUnpauseAllAudio);
+			static REL::Relocation<func_t> func{ REL::RelocationID(585985, 2226971) };  // VR: checked
+			return func(a_pause, a_milliseconds);
+		}
+
+		/**
+		 * Whether anything holds the radio's category paused.
+		 */
+		[[nodiscard]] inline bool QRadioCategoryPaused()
+		{
+			using func_t = decltype(&QRadioCategoryPaused);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1290526, 2226970) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Sets the master category's speed, and the player's own sounds', to V.A.T.S.' slow time times a setting. The game calls it
+		 * each frame; hook it to change how slow time sounds.
+		 */
+		inline void UpdateTimeSensitiveAudio()
+		{
+			using func_t = decltype(&UpdateTimeSensitiveAudio);
+			static REL::Relocation<func_t> func{ REL::RelocationID(455408, 2226932) };  // VR: checked
+			return func();
+		}
 	}
 }

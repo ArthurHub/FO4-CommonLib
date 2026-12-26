@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	class BSIAudioEffectChain;
+
 	class BSISoundCategory;
 	class BSISoundOutputModel;
 	class NiAVObject;
@@ -57,12 +59,15 @@ namespace RE
 			return func(this, a_attenuation, a_milliseconds);
 		}
 
-		// a_volume is 0 to 1, and is set at once when the rest is 0. What each of those three does is not known.
-		bool FadeVolume(float a_volume, std::uint16_t a_unk1, std::uint16_t a_unk2, std::uint16_t a_unk3)
+		/**
+		 * Fades the volume to a_volume (0 to 1) over a_fadeTime. With a hold time it then stays for that long and goes back to where
+		 * it was over a_returnTime; with 0 it stays for good. Times are in milliseconds.
+		 */
+		bool FadeVolume(float a_volume, std::uint16_t a_fadeTime, std::uint16_t a_holdTime, std::uint16_t a_returnTime)
 		{
 			using func_t = decltype(&BSSoundHandle::FadeVolume);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1033816, 2267058) };  // VR: tested
-			return func(this, a_volume, a_unk1, a_unk2, a_unk3);
+			return func(this, a_volume, a_fadeTime, a_holdTime, a_returnTime);
 		}
 
 		[[nodiscard]] std::uint64_t GetDuration() const
@@ -219,6 +224,103 @@ namespace RE
 			return func(this, a_category, a_unk2);
 		}
 
+		/**
+		 * What SetCompletionCallback calls, with its context.
+		 */
+		using CompletionCallback_t = void (*)(void*, bool);
+
+		/**
+		 * The volume SetVolume or a fade gave the sound, 0 to 1; 0 for an empty handle or a sound that is gone.
+		 */
+		[[nodiscard]] float GetVolume() const
+		{
+			using func_t = decltype(&BSSoundHandle::GetVolume);
+			static REL::Relocation<func_t> func{ REL::RelocationID(688691, 2267056) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * How the sound loops; kNone for an empty handle too.
+		 */
+		[[nodiscard]] LOOP_TYPE GetLoopType() const
+		{
+			using func_t = decltype(&BSSoundHandle::GetLoopType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(622751, 2267050) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the sound's file is open, so that GetDuration knows its length. Always true while the audio system runs disabled.
+		 */
+		[[nodiscard]] bool IsReady() const
+		{
+			using func_t = decltype(&BSSoundHandle::IsReady);
+			static REL::Relocation<func_t> func{ REL::RelocationID(926805, 2267063) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets the priority that decides which sounds play when there are too many: 255 is the highest.
+		 */
+		void SetPriority(std::uint8_t a_priority)
+		{
+			using func_t = decltype(&BSSoundHandle::SetPriority);
+			static REL::Relocation<func_t> func{ REL::RelocationID(605963, 2267077) };  // VR: checked
+			return func(this, a_priority);
+		}
+
+		/**
+		 * Makes the sound come from the line between its position and a_end instead of a point, as a beam's hum does.
+		 */
+		bool SetBeamEnd(const NiPoint3& a_end)
+		{
+			using func_t = decltype(&BSSoundHandle::SetBeamEnd);
+			static REL::Relocation<func_t> func{ REL::RelocationID(567778, 2267065) };  // VR: checked
+			return func(this, a_end);
+		}
+
+		/**
+		 * Keeps the sound where the listener is (true) instead of at its own position or object.
+		 */
+		void SetFollowsListener(bool a_follow)
+		{
+			using func_t = decltype(&BSSoundHandle::SetFollowsListener);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1431146, 2267070) };  // VR: checked
+			return func(this, a_follow);
+		}
+
+		/**
+		 * Runs the sound through an effect chain, a BGSAudioEffectChain's such as the voice filter of a power armor helmet;
+		 * null for none.
+		 */
+		void SetEffectChain(const BSIAudioEffectChain* a_chain)
+		{
+			using func_t = decltype(&BSSoundHandle::SetEffectChain);
+			static REL::Relocation<func_t> func{ REL::RelocationID(342806, 2267054) };  // VR: checked
+			return func(this, a_chain);
+		}
+
+		/**
+		 * Which of the audio platform's reverbs the sound is sent to; 0 is the one of the player's surroundings.
+		 */
+		void SetReverbIndex(std::uint8_t a_index)
+		{
+			using func_t = decltype(&BSSoundHandle::SetReverbIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(515611, 2267055) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		 * Calls a_callback(a_context, ...) once, on the audio thread, when the engine deletes the sound. Its bool is false when the
+		 * sound is gone already; with no audio system it is called at once, on the caller's thread. A second callback is ignored.
+		 */
+		void SetCompletionCallback(CompletionCallback_t a_callback, void* a_context)
+		{
+			using func_t = decltype(&BSSoundHandle::SetCompletionCallback);
+			static REL::Relocation<func_t> func{ REL::RelocationID(21409, 2267071) };  // VR: checked
+			return func(this, a_callback, a_context);
+		}
+
 		// members
 		std::uint32_t soundID{ static_cast<std::uint32_t>(-1) };  // 0 - -1 for none
 		bool          assumeSuccess{ false };                     // 4
@@ -250,6 +352,59 @@ namespace RE
 			using func_t = decltype(&BSSoundCategoryHandle::SetVolume);
 			static REL::Relocation<func_t> func{ REL::VariantID(826593, 2267420, 0x1B70CA0) };  // VR: tested
 			return func(this, a_volume);
+		}
+
+		/**
+		 * Turns the category down by a_attenuation, in hundredths of a decibel, over a_milliseconds; 0 ends it.
+		 * Without a_exclusive the categories under it follow; the two kinds are kept apart, so end one with the same value.
+		 */
+		void FadeTo(bool a_exclusive, std::uint16_t a_attenuation, std::uint16_t a_milliseconds)
+		{
+			using func_t = decltype(&BSSoundCategoryHandle::FadeTo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(919698, 2267419) };  // VR: checked
+			return func(this, a_exclusive, a_attenuation, a_milliseconds);
+		}
+
+		/**
+		 * Fades the category's sounds out and pauses them until Unpause.
+		 * Without a_exclusive the categories under it follow; the two kinds are kept apart, so end one with the same value.
+		 */
+		void Pause(bool a_exclusive, std::uint16_t a_milliseconds)
+		{
+			using func_t = decltype(&BSSoundCategoryHandle::Pause);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1292780, 2267415) };  // VR: checked
+			return func(this, a_exclusive, a_milliseconds);
+		}
+
+		/**
+		 * Ends a Pause of the same a_exclusive and fades the sounds in.
+		 */
+		void Unpause(bool a_exclusive, std::uint16_t a_milliseconds)
+		{
+			using func_t = decltype(&BSSoundCategoryHandle::Unpause);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1199701, 2267416) };  // VR: checked
+			return func(this, a_exclusive, a_milliseconds);
+		}
+
+		/**
+		 * Fades the category's sounds to silence until Unmute; they go on playing unheard.
+		 * Without a_exclusive the categories under it follow; the two kinds are kept apart, so end one with the same value.
+		 */
+		void Mute(bool a_exclusive, std::uint16_t a_milliseconds)
+		{
+			using func_t = decltype(&BSSoundCategoryHandle::Mute);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1106268, 2267417) };  // VR: checked
+			return func(this, a_exclusive, a_milliseconds);
+		}
+
+		/**
+		 * Ends a Mute of the same a_exclusive.
+		 */
+		void Unmute(bool a_exclusive, std::uint16_t a_milliseconds)
+		{
+			using func_t = decltype(&BSSoundCategoryHandle::Unmute);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1012886, 2267418) };  // VR: checked
+			return func(this, a_exclusive, a_milliseconds);
 		}
 
 		// members

@@ -82,6 +82,39 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * One frame of the queue: works out the distances, sorts it, shows the first line that may be shown, and takes the last one
+		 * off the screen when none is left. Takes GetRWLock(). The game's thread calls it.
+		 */
+		void UpdateSubtitles()
+		{
+			using func_t = decltype(&SubtitleManager::UpdateSubtitles);
+			static REL::Relocation<func_t> func{ REL::VariantID(381778, 2249545, 0x1330870) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Works out each queued line's distFromPlayer, which is a squared distance, and drops the lines of speakers who are deleted
+		 * or disabled. Part of UpdateSubtitles.
+		 */
+		void ApplyDistanceCheck()
+		{
+			using func_t = decltype(&SubtitleManager::ApplyDistanceCheck);
+			static REL::Relocation<func_t> func{ REL::RelocationID(779577, 2249552) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Shows the first queued line in reach whose speaker isn't shown already, if the subtitle settings allow, and makes its
+		 * speaker currentSpeaker. False when no line is in reach. Part of UpdateSubtitles; hook it to choose the lines.
+		 */
+		bool DisplayNextSubtitle()
+		{
+			using func_t = decltype(&SubtitleManager::DisplayNextSubtitle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(102120, 2249551) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<SubtitleInfo>                       subtitlePriorityArray;  // 08
 		ObjectRefHandle                              currentSpeaker;         // 20
