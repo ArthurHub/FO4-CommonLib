@@ -132,24 +132,12 @@ namespace RE
 			return memory ? func(memory) : nullptr;
 		}
 
-		/// Material creation info array (stride 0x50 per material).
-		/// Used by GetMaterialCinfo to look up physics materials by index.
-		void* materialCinfos;  // 10
+		hkArray<hknpMaterial>         materials;         // 10 - RENAMED: was materialCinfos (void*), materialCount and materialCapacityAndFlags
+		hkArray<hknpMotionProperties> motionProperties;  // 20
+		hkArray<hknpMotionCinfo>      motionCinfos;      // 30
+		hkArray<hknpBodyCinfo>        bodyCinfos;        // 40
 
-		std::int32_t                  materialCount;             // 18
-		std::uint32_t                 materialCapacityAndFlags;  // 1C
-		hkArray<hknpMotionProperties> motionProperties;          // 20
-		hkArray<hknpMotionCinfo>      motionCinfos;              // 30
-		hkArray<hknpBodyCinfo>        bodyCinfos;                // 40
-
-		/// Constraint descriptor array (stride 0x18).
-		/// Each entry has a constraintData pointer and two body indices.
-		hknpPhysicsSystemConstraintDesc* constraintDescs;  // 50
-
-		/// Number of constraint descriptors.
-		std::int32_t constraintCount;  // 58
-
-		std::uint32_t pad5C;  // 5C
+		hkArray<hknpPhysicsSystemConstraintDesc> constraintCinfos;  // 50 - with body indices for IDs. RENAMED: was constraintDescs (a pointer), constraintCount and pad5C
 
 		hkArray<hkRefPtr<const hkReferencedObject>> referencedObjects;  // 60
 		hkStringPtr                                 name;               // 70
@@ -395,7 +383,7 @@ namespace RE
 			return func(this, a_index);
 		}
 
-		[[nodiscard]] std::uint32_t GetNumConstraintCinfo() const noexcept { return data ? static_cast<std::uint32_t>(data->constraintCount) : 0; }
+		[[nodiscard]] std::uint32_t GetNumConstraintCinfo() const noexcept { return data ? static_cast<std::uint32_t>(data->constraintCinfos.size()) : 0; }
 
 		[[nodiscard]] std::uint32_t GetNumMotionCinfo() const noexcept { return data ? static_cast<std::uint32_t>(data->motionCinfos.size()) : 0; }
 
