@@ -4116,7 +4116,8 @@ namespace RE
 			return func(this, a_behavior);
 		}
 
-		// a_flyState is the engine's FLY_STATE.
+		// a_flyState is the engine's FLY_STATE. Any but 0 and 5 is in the air: only for an actor that can fly, as a walker whose
+		// movement is motion-driven then has no movement set, which ends the game.
 		void StartFlight(std::uint32_t a_flyState)
 		{
 			using func_t = decltype(&Actor::StartFlight);

@@ -260,7 +260,9 @@ namespace RE
 		}
 
 		/**
-		 * Sets a_actor's fly state (ActorState::flyState), queued for the game thread's next task run.
+		 * Sets a_actor's fly state (ActorState::flyState), queued for the game thread's next task run. Any but 0 and 5 is in the
+		 * air: only for an actor that can fly, as a walker whose movement is motion-driven then has no movement set, which ends the
+		 * game.
 		 */
 		void QueueActorSetFlyState(Actor* a_actor, std::uint32_t a_flyState)
 		{
