@@ -306,4 +306,40 @@ namespace RE
 	static_assert(offsetof(HighProcessData, actorsGeneratedDetectionEvent) == 0x4B8);
 	static_assert(offsetof(HighProcessData, commandType) == 0x55C);
 	static_assert(sizeof(HighProcessData) == 0x5A0);
+
+	// The eyes of the faces the game animates, each by a handle its actor's HighProcessData holds.
+	namespace EyeTrackingService
+	{
+
+		/**
+		 * Has the eyes of a tracked face look at a_target; null for nothing in particular. a_handle is HighProcessData's
+		 * eyeTrackHandle. Any thread may call it.
+		 */
+		inline void ChangeEyeTarget(std::uint32_t a_handle, const NiPointer<NiAVObject>& a_target)
+		{
+			using func_t = decltype(&ChangeEyeTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(740637, 2219238) };  // VR: checked
+			return func(a_handle, a_target);
+		}
+
+		/**
+		 * Keeps the eyes on their target for a_seconds, as while the actor speaks. Any thread may call it.
+		 */
+		inline void TrackTargetFor(std::uint32_t a_handle, float a_seconds)
+		{
+			using func_t = decltype(&TrackTargetFor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1137752, 2219240) };  // VR: checked
+			return func(a_handle, a_seconds);
+		}
+
+		/**
+		 * One frame of every tracked face's eyes. The game calls it; hook it to turn the eyes after it.
+		 */
+		inline void UpdateEyeTracking(float a_delta)
+		{
+			using func_t = decltype(&UpdateEyeTracking);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1217611, 2219241) };  // VR: checked
+			return func(a_delta);
+		}
+	}
 }

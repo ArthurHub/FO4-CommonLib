@@ -110,6 +110,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::FirstPersonState };
 		static constexpr auto STATE{ CameraStates::kFirstPerson };
 
+		/**
+		 * How far the drawn weapon's zoom data moves the first person model, by how much the player aims; zero with no weapon
+		 * drawn.
+		 */
+		void GetGeometryOffset(NiPoint3& a_offset)
+		{
+			using func_t = decltype(&FirstPersonState::GetGeometryOffset);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1344794, 2248270) };  // VR: checked
+			return func(this, a_offset);
+		}
+
 		// members
 		NiPoint3      unk28;        // 28 - FLT_MAX each
 		std::uint32_t unk34;        // 34

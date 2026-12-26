@@ -25,6 +25,8 @@
 
 namespace RE
 {
+	class Projectile;
+
 	class LipSynchAnim;
 	namespace MagicSystem
 	{
@@ -496,6 +498,17 @@ namespace RE
 			using func_t = decltype(&MuzzleFlash::UpdateLight);
 			static REL::Relocation<func_t> func{ REL::RelocationID(976501, 2236921) };  // VR: tested
 			return func(this, a_moveWithOrigin);
+		}
+
+		/**
+		 * Makes the muzzle flash of a projectile on its fire node and keeps it in the shooter's equipped weapon data. Hook it to
+		 * leave the flash out.
+		 */
+		static void SpawnMuzzleFlash(TESObjectREFR* a_shooter, Projectile* a_projectile)
+		{
+			using func_t = decltype(&MuzzleFlash::SpawnMuzzleFlash);
+			static REL::Relocation<func_t> func{ REL::RelocationID(962811, 2236923) };  // VR: checked
+			return func(a_shooter, a_projectile);
 		}
 
 		// members
@@ -2070,6 +2083,46 @@ namespace RE
 			std::uint32_t flags = 0;
 			std::memcpy(&flags, reinterpret_cast<const std::byte*>(this) + 0x08, sizeof(flags));
 			return static_cast<LIFE_STATE>((flags >> (REL::Module::IsVR() ? 18 : 17)) & 0xF);
+		}
+
+		/**
+		 * Replaces all the movement bits (moveMode). Always true.
+		 */
+		bool DoSetMoveMode(std::uint16_t a_mode)
+		{
+			using func_t = decltype(&ActorState::DoSetMoveMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(196994, 2231463) };  // VR: checked
+			return func(this, a_mode);
+		}
+
+		/**
+		 * Sets movement bits and leaves the others. Always true.
+		 */
+		bool DoSetMoveModeBits(std::uint16_t a_bits)
+		{
+			using func_t = decltype(&ActorState::DoSetMoveModeBits);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1074248, 2231464) };  // VR: checked
+			return func(this, a_bits);
+		}
+
+		/**
+		 * Clears movement bits and leaves the others. Always true.
+		 */
+		bool DoClearMoveModeBits(std::uint16_t a_bits)
+		{
+			using func_t = decltype(&ActorState::DoClearMoveModeBits);
+			static REL::Relocation<func_t> func{ REL::RelocationID(369439, 2231465) };  // VR: checked
+			return func(this, a_bits);
+		}
+
+		/**
+		 * Whether the actor's stance is one of the cover ones and it doesn't aim down its sights.
+		 */
+		[[nodiscard]] bool IsHidingBehindCover() const
+		{
+			using func_t = decltype(&ActorState::IsHidingBehindCover);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1072562, 2245530) };  // VR: checked
+			return func(this);
 		}
 
 		// members
@@ -4733,6 +4786,17 @@ namespace RE
 			using func_t = decltype(&Actor::CheckLimbExplodeOrDismember);
 			static REL::Relocation<func_t> func{ REL::RelocationID(568068, 2230574) };  // VR: tested
 			return func(a_actor, a_part, a_hit, a_weapon, a_unk5, a_explode, a_dismember);
+		}
+
+		/**
+		 * Whether a_actor joins a_other's fight now: GetShouldHelp, and what the game checks around it (an alarm, a combat group
+		 * that wants help, how long ago a_other died). Hook it to keep an actor out of a fight.
+		 */
+		[[nodiscard]] static bool CheckShouldHelp(Actor* a_actor, Actor* a_other)
+		{
+			using func_t = decltype(&Actor::CheckShouldHelp);
+			static REL::Relocation<func_t> func{ REL::RelocationID(435500, 2232218) };  // VR: checked
+			return func(a_actor, a_other);
 		}
 
 		// members

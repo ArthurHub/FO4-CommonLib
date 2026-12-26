@@ -342,6 +342,9 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESFlora };
 		static constexpr auto VTABLE{ VTABLE::TESFlora };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kFLOR };
+
+		// a plant is harvested; BGSOpenCloseForm, another base, has a function of the name too
+		using TESProduceForm::HandleActivate;
 	};
 	static_assert(sizeof(TESFlora) == 0x168);
 

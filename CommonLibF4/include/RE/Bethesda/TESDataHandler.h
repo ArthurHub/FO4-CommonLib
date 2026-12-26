@@ -733,6 +733,33 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESDataHandler__ArchiveRegistrationListener };
 	};
 	static_assert(sizeof(TESDataHandler::ArchiveRegistrationListener) == 0x8);
+
+	// Plugins.txt in the player's local application data.
+	namespace PluginsFile
+	{
+
+		/**
+		 * Adds the file names Plugins.txt lists to a_names, without the asterisk that marks an active one; with a_activeOnly only
+		 * those.
+		 */
+		inline void CollectFiles(BSTArray<BSFixedString>& a_names, bool a_activeOnly)
+		{
+			using func_t = decltype(&CollectFiles);
+			static REL::Relocation<func_t> func{ REL::RelocationID(33174, 2189108) };  // VR: checked
+			return func(a_names, a_activeOnly);
+		}
+
+		/**
+		 * Writes Plugins.txt anew from a_files, in their order, without those that have no master and those the game loads by itself (its
+		 * DLCs; 1.10.984 and later also Fallout4.ccc's). False when the file can't be replaced.
+		 */
+		inline bool WriteOut(const BSTArray<TESFile*>& a_files)
+		{
+			using func_t = decltype(&WriteOut);
+			static REL::Relocation<func_t> func{ REL::RelocationID(420121, 2189106) };  // VR: checked
+			return func(a_files);
+		}
+	}
 }
 #undef RUNTIME_DATA_CONTENT
 #undef VR_MOD_DATA_CONTENT

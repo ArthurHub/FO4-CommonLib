@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiCamera.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
@@ -53,6 +54,27 @@ namespace RE
 		void Click(FaceEnableFlags a_faceEnableFlags, bool a_silhouette, bool a_clearScene, bool a_lodOnly)  // 3A
 		{
 			REL::RelocateVirtual<decltype(&BSCubeMapCamera::Click)>(0x3A, 0x3D, this, a_faceEnableFlags, a_silhouette, a_clearScene, a_lodOnly);
+		}
+
+		/**
+		 * A new camera on the game's heap with nothing to draw yet (AddCubeMapScene). Hold it in a NiPointer.
+		 */
+		[[nodiscard]] static BSCubeMapCamera* Create()
+		{
+			using func_t = BSCubeMapCamera* (*)(void*);
+			static REL::Relocation<func_t> func{ REL::VariantID(941893, 2318825, 0x28988F0) };  // VR: checked
+			const auto                     memory = aligned_alloc(0x10, REL::Module::IsVR() ? 0x270 : 0x1E0);
+			return memory ? func(memory) : nullptr;
+		}
+
+		/**
+		 * Adds an object, with what is under it, to what the camera draws; the camera holds it.
+		 */
+		void AddCubeMapScene(NiAVObject* a_scene)
+		{
+			using func_t = decltype(&BSCubeMapCamera::AddCubeMapScene);
+			static REL::Relocation<func_t> func{ REL::VariantID(1420188, 2213983, 0x7D4C40) };  // VR: checked
+			return func(this, a_scene);
 		}
 
 		// members

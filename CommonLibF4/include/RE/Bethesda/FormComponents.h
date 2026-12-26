@@ -2980,6 +2980,38 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESProduceForm };
 		static constexpr auto VTABLE{ VTABLE::TESProduceForm };
 
+		/**
+		 * Harvests a plant for a_activator: the produce goes to it, with the sound, and the plant is left harvested. False when
+		 * there is nothing to take.
+		 */
+		[[nodiscard]] bool HandleActivate(TESObjectREFR* a_plant, TESObjectREFR* a_activator)
+		{
+			using func_t = decltype(&TESProduceForm::HandleActivate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1148213, 2193330) };  // VR: checked
+			return func(this, a_plant, a_activator);
+		}
+
+		/**
+		 * Marks a plant harvested or grown again, changes its 3D to match and sends TESHarvestEvent::ItemHarvested, for either.
+		 * False for a reference that isn't a plant.
+		 */
+		static bool SetHarvested(TESObjectREFR* a_plant, bool a_harvested)
+		{
+			using func_t = decltype(&TESProduceForm::SetHarvested);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1177, 2193332) };  // VR: checked
+			return func(a_plant, a_harvested);
+		}
+
+		/**
+		 * Shows the harvested or the full version of a plant's 3D, by its state; with a_queue the task queue does it later.
+		 */
+		static void UpdateProduce3D(TESObjectREFR& a_plant, NiAVObject* a_3D, bool a_queue)
+		{
+			using func_t = decltype(&TESProduceForm::UpdateProduce3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1252415, 2193331) };  // VR: checked
+			return func(a_plant, a_3D, a_queue);
+		}
+
 		// members
 		BGSSoundDescriptorForm* harvestSound;      // 08
 		TESBoundObject*         produceItem;       // 10

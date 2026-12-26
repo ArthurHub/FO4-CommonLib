@@ -126,4 +126,36 @@ namespace RE::BSResource::SDirectory2
 		static REL::Relocation<func_t> func{ REL::RelocationID(788223, 2269323) };  // VR: tested
 		return func(a_cursor, a_stream);
 	}
+
+	/**
+	 * Moves a_cursor to a_id, or to the first file after it when no archive has it: the start of a walk with Next. The files of
+	 * a folder follow each other. True when an archive has a_id itself.
+	 */
+	inline bool Goto(Cursor& a_cursor, const ID& a_id)
+	{
+		using func_t = decltype(&Goto);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1164067, 2269314) };  // VR: checked
+		return func(a_cursor, a_id);
+	}
+
+	/**
+	 * Moves a_cursor to the next file, puts its ID into a_id and opens it. False at the end of the directory.
+	 */
+	[[nodiscard]] inline bool Next(Cursor& a_cursor, ID& a_id, BSTSmartPointer<Stream>& a_stream)
+	{
+		using func_t = decltype(&Next);
+		static REL::Relocation<func_t> func{ REL::RelocationID(365910, 2269316) };  // VR: checked
+		return func(a_cursor, a_id, a_stream);
+	}
+
+	/**
+	 * Lists the files the archives have in a_from's folder in a_to's folder too, with a_extensionOnly those of one extension.
+	 * Only the IDs' folders count. Takes the locks itself, so hold no cursor.
+	 */
+	inline void ReplicateDirTo(const ID& a_from, const ID& a_to, bool a_extensionOnly, std::uint32_t a_extension)
+	{
+		using func_t = decltype(&ReplicateDirTo);
+		static REL::Relocation<func_t> func{ REL::RelocationID(338420, 2269319) };  // VR: checked
+		return func(a_from, a_to, a_extensionOnly, a_extension);
+	}
 }

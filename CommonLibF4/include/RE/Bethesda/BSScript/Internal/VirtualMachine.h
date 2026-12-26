@@ -299,6 +299,38 @@ namespace RE
 					return func(this);
 				}
 
+				/**
+				 * Starts the call a_query describes on a_stack: checks the arguments, pushes the frame, runs a native function at once. The
+				 * result says how it went. Hook it to see or stop a script call.
+				 */
+				std::uint32_t AttemptFunctionCall(Stack* a_stack, const BSTSmartPointer<IFuncCallQuery>& a_query, bool a_fromTasklet)
+				{
+					using func_t = decltype(&VirtualMachine::AttemptFunctionCall);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1500402, 2315231) };  // VR: checked
+					return func(this, a_stack, a_query, a_fromTasklet);
+				}
+
+				/**
+				 * One frame's reset of the objects whose reset was asked for, within a_budget milliseconds.
+				 */
+				void ProcessResetQueue(float a_budget)
+				{
+					using func_t = decltype(&VirtualMachine::ProcessResetQueue);
+					static REL::Relocation<func_t> func{ REL::RelocationID(188657, 2315236) };  // VR: checked
+					return func(this, a_budget);
+				}
+
+				/**
+				 * One frame's function calls and returns from other threads, within a_budget milliseconds. The two counts are taken before
+				 * it starts.
+				 */
+				void ProcessMessageQueue(float a_budget, std::uint32_t& a_runningStacks, std::uint32_t& a_waitingMessages)
+				{
+					using func_t = decltype(&VirtualMachine::ProcessMessageQueue);
+					static REL::Relocation<func_t> func{ REL::RelocationID(412932, 2315237) };  // VR: checked
+					return func(this, a_budget, a_runningStacks, a_waitingMessages);
+				}
+
 				// members
 				ErrorLogger*                                               errorLogger;                 // 0080
 				IMemoryPagePolicy*                                         memoryPagePolicy;            // 0088

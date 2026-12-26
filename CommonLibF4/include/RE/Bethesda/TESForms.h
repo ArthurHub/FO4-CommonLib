@@ -6243,6 +6243,21 @@ namespace RE
 	};
 	static_assert(sizeof(BGSConstructibleObject) == 0x88);
 
+	namespace nsWorkbenchUtils
+	{
+
+		/**
+		 * Gives back what scrapped items were worth beyond a recipe's cost: the components of a_consumed (item and count) less
+		 * a_cost, to a_container, or to the player for null. With a_scaleCost the cost is taken as building charges it.
+		 */
+		inline void GiveSpareChangeToPlayer(const BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* a_cost, BSScrapArray<BSTTuple<TESBoundObject*, std::uint32_t>>& a_consumed, TESObjectREFR* a_container, bool a_scaleCost)
+		{
+			using func_t = decltype(&GiveSpareChangeToPlayer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1266109, 2223089) };  // VR: checked
+			return func(a_cost, a_consumed, a_container, a_scaleCost);
+		}
+	}
+
 	class __declspec(novtable) BGSMaterialSwap :
 		public TESForm  // 00
 	{

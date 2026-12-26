@@ -21,6 +21,7 @@ namespace RE
 {
 	namespace BSScript
 	{
+		class ErrorLogger;
 		class IProfilePolicy;
 		class IStackCallbackFunctor;
 		class MemoryPage;  // stub
@@ -87,6 +88,16 @@ namespace RE
 				using func_t = decltype(&Stack::GetStackFrameVariable);
 				static REL::Relocation<func_t> func{ REL::RelocationID(897539, 2314681) };
 				return func(this, a_frame, a_index, a_pageHint);
+			}
+
+			/**
+			 * Logs the stack: its state, then each frame with its function, script, line and variables.
+			 */
+			void DumpDebugInfo(ErrorLogger& a_logger)
+			{
+				using func_t = decltype(&Stack::DumpDebugInfo);
+				static REL::Relocation<func_t> func{ REL::RelocationID(225054, 2314689) };  // VR: checked
+				return func(this, a_logger);
 			}
 
 			// members

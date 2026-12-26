@@ -56,6 +56,26 @@ namespace RE
 			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
 		}
 
+		/**
+		 * Stops the clock: the time until the matching Enable doesn't count. Counted.
+		 */
+		void Disable()
+		{
+			using func_t = decltype(&BSTimer::Disable);
+			static REL::Relocation<func_t> func{ REL::RelocationID(262971, 2267973) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Takes one Disable back; with the last one the clock goes on from where it stopped.
+		 */
+		void Enable()
+		{
+			using func_t = decltype(&BSTimer::Enable);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1233803, 2267972) };  // VR: checked
+			return func(this);
+		}
+
 		// members, at 1.10.x's and VR's offsets
 		std::int64_t  highPrecisionInitTime;          // 00
 		float         clamp;                          // 08
