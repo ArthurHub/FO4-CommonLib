@@ -371,6 +371,36 @@ namespace RE
 			return func(a_form, a_stack);
 		}
 
+		/**
+		 * Makes an item's rows again after it changed, without the rest of the list.
+		 */
+		void RepopulateItem(const BGSInventoryItem* a_item)
+		{
+			using func_t = decltype(&PipboyInventoryData::RepopulateItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1262242, 2225280) };  // VR: checked
+			return func(this, a_item);
+		}
+
+		/**
+		 * Adds a stack to the list: to a row of its like, or as a row of its own.
+		 */
+		void AddItemToData(const BGSInventoryItem* a_item, const BGSInventoryItem::Stack* a_stack, std::uint32_t a_stackID)
+		{
+			using func_t = decltype(&PipboyInventoryData::AddItemToData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(751629, 2225260) };  // VR: checked
+			return func(this, a_item, a_stack, a_stackID);
+		}
+
+		/**
+		 * Takes an item's rows out of the list.
+		 */
+		void RemoveItem(const BGSInventoryItem* a_item)
+		{
+			using func_t = decltype(&PipboyInventoryData::RemoveItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(992879, 2225285) };  // VR: checked
+			return func(this, a_item);
+		}
+
 		// members
 		PipboyObject*                                  inventoryObject;             // 0E8
 		BSTHashMap<std::uint32_t, ItemEntry*>          itemEntries;                 // 0F0 - by form ID

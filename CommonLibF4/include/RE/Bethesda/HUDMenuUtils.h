@@ -6,6 +6,8 @@
 
 namespace RE
 {
+	class ActorValueInfo;
+
 	// The HUD's colors, as GameUIModel::SetGameColors hands them to the shaders.
 	struct GameColorData
 	{
@@ -56,6 +58,16 @@ namespace RE
 			NiPoint3 screen;
 			WorldPtToScreenPt3(a_world, screen);
 			return screen;
+		}
+
+		/**
+		 * How much of the maximum the player has left of an actor value, 0 to 100, the maximum taken with what lowers it (radiation).
+		 */
+		[[nodiscard]] inline float CalculatePercentRelativeToAdjustedMaximumValue(const ActorValueInfo& a_info)
+		{
+			using func_t = decltype(&CalculatePercentRelativeToAdjustedMaximumValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1550356, 2220013) };  // VR: checked
+			return func(a_info);
 		}
 	}
 

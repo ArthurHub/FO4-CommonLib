@@ -44,6 +44,10 @@
 
 namespace RE
 {
+	class PipboyObject;
+	class NiCamera;
+	class NiNode;
+
 	class TESObjectBOOK;
 
 	enum class ContainerMenuMode;
@@ -1604,6 +1608,20 @@ namespace RE
 	static_assert(sizeof(DisplayItemModel) == 0x50);
 #endif
 
+	// An item's 3D in Inventory3DManager::loadedModels; the last one is the one shown.
+	struct alignas(0x10) LoadedInventoryModel :
+		public BaseLoadedInventoryModel  // 00
+	{
+	public:
+		// members
+		std::byte     interpolator[0x44];  // 40 - the move from one place and turn to the next
+		bool          interpolated;        // 84 - that move is over
+		NiNode*       node;                // 88 - its own, moved along with the model
+		std::uint64_t index;               // 90
+		NiCamera*     camera;              // 98
+	};
+	static_assert(sizeof(LoadedInventoryModel) == 0xA0);
+
 	namespace nsInventory3DManager
 	{
 		class NewInventoryMenuItemLoadTask;
@@ -1693,6 +1711,98 @@ namespace RE
 			using func_t = decltype(&Inventory3DManager::RotateModel);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1210026, 2249111) };  // VR: tested
 			return func(this, a_input);
+		}
+
+		/**
+		 * One frame of the shown model: starts the queued item's load, takes a finished load over and places the model. The menu
+		 * that owns the manager calls it each frame; without it nothing loads.
+		 */
+		void Display()
+		{
+			using func_t = decltype(&Inventory3DManager::Display);
+			static REL::Relocation<func_t> func{ REL::VariantID(475804, 2249085, 0x1306E70) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether an item's 3D is loaded and no other is on its way.
+		 */
+		[[nodiscard]] bool GetModelAvailable()
+		{
+			using func_t = decltype(&Inventory3DManager::GetModelAvailable);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1081279, 2249092) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Where the shown model's object is in the world, not in its scene (local.translate); zero with none.
+		 */
+		[[nodiscard]] NiPoint3 GetModelTranslate()
+		{
+			using func_t = decltype(&Inventory3DManager::GetModelTranslate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(815475, 2249093) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * How the shown model's object is turned in the world; the identity with none.
+		 */
+		[[nodiscard]] NiMatrix3 GetModelRotation()
+		{
+			using func_t = decltype(&Inventory3DManager::GetModelRotation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(722483, 2249094) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The shown model's own scale (local.scale); 1 with none.
+		 */
+		[[nodiscard]] float GetModelScale()
+		{
+			using func_t = decltype(&Inventory3DManager::GetModelScale);
+			static REL::Relocation<func_t> func{ REL::RelocationID(974177, 2249095) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Moves the shown model away from the viewer by a_distance times its scale; nearer for a negative one.
+		 */
+		void Zoom(float a_distance)
+		{
+			using func_t = decltype(&Inventory3DManager::Zoom);
+			static REL::Relocation<func_t> func{ REL::RelocationID(736185, 2249091) };  // VR: checked
+			return func(this, a_distance);
+		}
+
+		/**
+		 * Outlines one part of the shown model with V.A.T.S.' highlight, as the workbench does for the part a mod changes. Kept
+		 * for a model that is still loading.
+		 */
+		void HighlightPart(std::uint32_t a_part)
+		{
+			using func_t = decltype(&Inventory3DManager::HighlightPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1251271, 2249106) };  // VR: checked
+			return func(this, a_part);
+		}
+
+		/**
+		 * Remembers the shown model's place, which the next one takes while useStoredModelPosition is set.
+		 */
+		void StoreModelPosition()
+		{
+			using func_t = decltype(&Inventory3DManager::StoreModelPosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(785034, 2249108) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Remembers in storedXRotation how far the shown model is turned.
+		 */
+		void StoreModelXRotation()
+		{
+			using func_t = decltype(&Inventory3DManager::StoreModelXRotation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1396119, 2249109) };  // VR: checked
+			return func(this);
 		}
 
 		// members
@@ -1853,6 +1963,16 @@ namespace RE
 		{
 			using func_t = decltype(&WorkshopMenu::UpdateButtonText);
 			static REL::Relocation<func_t> func{ REL::VariantID(1089189, 2224992, 0xC03210) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Whether the selected recipe has components to tag for search, and whether they are tagged by now.
+		 */
+		[[nodiscard]] TAG_FOR_SEARCH_RESULT ShouldShowTagForSearch()
+		{
+			using func_t = decltype(&WorkshopMenu::ShouldShowTagForSearch);
+			static REL::Relocation<func_t> func{ REL::VariantID(215177, 2225009, 0xC08190) };  // VR: checked
 			return func(this);
 		}
 
@@ -2048,6 +2168,27 @@ namespace RE
 			using func_t = decltype(&PipboyInventoryMenu::PlayHolotape);
 			static REL::Relocation<func_t> func{ REL::RelocationID(634650, 2224169) };  // VR: tested
 			return func(a_holotape);
+		}
+
+		/**
+		 * Reads a book of the player's, as choosing it in the Pip-Boy does. One that teaches is used up and sets a_taught; any
+		 * other opens the book menu.
+		 */
+		static bool ReadItem(TESBoundObject* a_book, std::uint32_t a_handleID, std::uint32_t a_stackID, bool& a_taught)
+		{
+			using func_t = decltype(&PipboyInventoryMenu::ReadItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1273528, 2224168) };  // VR: checked
+			return func(a_book, a_handleID, a_stackID, a_taught);
+		}
+
+		/**
+		 * Fills the item card of the movie from a row of PipboyInventoryData, in place of what it showed. Hook it to add lines.
+		 */
+		void PopulateItemcard(PipboyObject* a_row, Scaleform::GFx::Value& a_card)
+		{
+			using func_t = decltype(&PipboyInventoryMenu::PopulateItemcard);
+			static REL::Relocation<func_t> func{ REL::RelocationID(284223, 2224165) };  // VR: checked
+			return func(this, a_row, a_card);
 		}
 
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -2398,6 +2539,37 @@ namespace RE
 			if (menuObj.IsObject() && menuObj.HasMember("messageBoxIsActive"sv)) {
 				menuObj.SetMember("messageBoxIsActive"sv, a_messageBoxMode);
 			}
+		}
+
+		/**
+		 * Fills one side's list with the items a_valid lets through: all of them, or only those in a_partial, which it empties.
+		 * UpdateList calls it; hook it to filter a container's list.
+		 */
+		void UpdateList_Helper(InventoryUserUIInterface& a_inventory, BSTArray<const TESBoundObject*>& a_partial, Scaleform::GFx::Value& a_list, IValidFunc& a_valid, bool a_inContainer)
+		{
+			using func_t = decltype(&ContainerMenuBase::UpdateList_Helper);
+			static REL::Relocation<func_t> func{ REL::RelocationID(980079, 2222869) };  // VR: checked
+			return func(this, a_inventory, a_partial, a_list, a_valid, a_inContainer);
+		}
+
+		/**
+		 * Makes a reference the container the menu shows, in containerRef and in the container side's inventory.
+		 */
+		void SetContainerRef(const ObjectRefHandle& a_container)
+		{
+			using func_t = decltype(&ContainerMenuBase::SetContainerRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(679538, 2222851) };  // VR: checked
+			return func(this, a_container);
+		}
+
+		/**
+		 * Whether the player's inventory has the item's object too, by which a menu marks what the player has none of.
+		 */
+		[[nodiscard]] static bool GetPlayerOwnsItem(const BGSInventoryItem& a_item)
+		{
+			using func_t = decltype(&ContainerMenuBase::GetPlayerOwnsItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1529226, 2222854) };  // VR: checked
+			return func(a_item);
 		}
 
 		// members
@@ -4453,6 +4625,26 @@ namespace RE
 			using func_t = decltype(&BookMenu::OpenBookMenu);
 			static REL::Relocation<func_t> func{ REL::RelocationID(43450, 2248510) };  // VR: tested
 			return func(a_text, a_extra, a_ref, a_book, a_position, a_rotation, a_scale, a_unk8);
+		}
+
+		/**
+		 * Hands the open book's text to its movie.
+		 */
+		void SetBookText()
+		{
+			using func_t = decltype(&BookMenu::SetBookText);
+			static REL::Relocation<func_t> func{ REL::RelocationID(347676, 2248512) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Turns a page, forward or back, with its animation and sound; nothing while the menu's animation graph is busy.
+		 */
+		void AnimatePageFlip(bool a_forward)
+		{
+			using func_t = decltype(&BookMenu::AnimatePageFlip);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1370308, 2248513) };  // VR: checked
+			return func(this, a_forward);
 		}
 
 		// members

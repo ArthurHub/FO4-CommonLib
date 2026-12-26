@@ -8,6 +8,9 @@
 
 namespace RE
 {
+	class BGSLocation;
+	class TESObjectREFR;
+
 	template <class, class>
 	class BSPointerHandleManagerInterface;
 
@@ -1262,6 +1265,28 @@ namespace RE
 			using func_t = decltype(&GetMapMarkerFromWorkshop);
 			static REL::Relocation<func_t> func{ REL::VariantID(1316810, 2194975, 0x205170) };  // VR: tested
 			return func(a_workshop);
+		}
+
+		/**
+		 * Adds the workbenches of the settlements a supply line joins to a_location, and the player unless a_skipPlayer: whose items
+		 * building there may use.
+		 */
+		inline void AddOtherContainers(BSScrapArray<NiPointer<TESObjectREFR>>& a_containers, BGSLocation* a_location, bool a_skipPlayer)
+		{
+			using func_t = decltype(&AddOtherContainers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(190731, 2195029) };  // VR: checked
+			return func(a_containers, a_location, a_skipPlayer);
+		}
+
+		/**
+		 * Tells a workshop that one of its items changed (opened, closed, switched) and has its power and resources counted again.
+		 * The game's thread calls it; a_open isn't read.
+		 */
+		inline void HandleReferenceEvent(TESObjectREFR& a_workshop, TESObjectREFR& a_item, bool a_open)
+		{
+			using func_t = decltype(&HandleReferenceEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(939220, 2194951) };  // VR: checked
+			return func(a_workshop, a_item, a_open);
 		}
 	}
 

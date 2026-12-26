@@ -235,6 +235,16 @@ namespace RE
 			return func(this, a_actor, a_damage, a_dismember, a_sendEvent, a_ragdollInstant);
 		}
 
+		/**
+		 * Queues Workshop::HandleReferenceEvent; nothing unless the two are a workshop and a workshop item.
+		 */
+		void QueueProcessWorkshopSwitchEvent(TESObjectREFR& a_workshop, TESObjectREFR& a_item, bool a_open)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueProcessWorkshopSwitchEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1141414, 2229304) };  // VR: checked
+			return func(this, a_workshop, a_item, a_open);
+		}
+
 		// members
 		BSPackedTaskQueue* queue;           // 00
 		BSPackedTaskQueue* secondaryQueue;  // 08
