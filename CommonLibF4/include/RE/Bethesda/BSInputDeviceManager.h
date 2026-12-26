@@ -107,14 +107,22 @@ namespace RE
 			return devices[std::to_underlying(BS_DEVICES::kGamepad)];
 		}
 
+		/**
+		 * Whether a gamepad is connected; on VR false while unk46 has it switched off, as in the game's own.
+		 */
 		[[nodiscard]] bool IsGamepadConnected() const
 		{
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			if (unk46) {
+				return false;
+			}
+#endif
 			const auto gamepad = GetGamepad();
 			return gamepad && gamepad->IsConnected();
 		}
 
 		/**
-		 * Whether the game plays with the gamepad: it is connected (IsGamepadConnected); on VR also unk46 is clear.
+		 * Whether the game plays with the gamepad: it is connected, and on VR unk46 is clear (IsGamepadConnected).
 		 */
 		[[nodiscard]] bool QUsingGamepad() const
 		{
