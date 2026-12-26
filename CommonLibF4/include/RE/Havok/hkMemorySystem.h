@@ -1,7 +1,10 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkMemoryAllocator.h"
 #include "RE/Havok/hkMemoryRouter.h"
+#include "RE/Havok/hkStringPtr.h"
 
 namespace RE
 {
@@ -28,8 +31,33 @@ namespace RE
 			kFrame = kTemporary
 		};
 
-		struct MemoryStatistics;
-		struct FrameInfo;
+		/**
+		 * The numbers of each of the system's allocators, by name.
+		 */
+		struct MemoryStatistics
+		{
+		public:
+			struct Entry
+			{
+			public:
+				// members
+				hkStringPtr                         name;        // 00
+				hkMemoryAllocator::MemoryStatistics statistics;  // 08
+			};
+			static_assert(sizeof(Entry) == 0x38);
+
+			// members
+			hkArray<Entry> entries;  // 00
+		};
+		static_assert(sizeof(MemoryStatistics) == 0x10);
+
+		struct FrameInfo
+		{
+		public:
+			// members
+			std::int32_t solverBufferSize{ 0 };  // 0 - bytes set aside for hkSolverAllocator
+		};
+		static_assert(sizeof(FrameInfo) == 0x4);
 
 		virtual ~hkMemorySystem() = default;  // 00
 

@@ -22,6 +22,15 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkBuiltinTypeRegistry };
 		static constexpr auto VTABLE{ VTABLE::hkBuiltinTypeRegistry };
 
+		/**
+		 * The game's, or null before Havok is started.
+		 */
+		[[nodiscard]] static hkBuiltinTypeRegistry* GetSingleton()
+		{
+			static REL::Relocation<hkBuiltinTypeRegistry**> singleton{ REL::RelocationID(411716, 411716) };  // VR: checked
+			return *singleton;
+		}
+
 		// add
 		virtual void Unk_04();        // 04
 		virtual void Unk_05();        // 05

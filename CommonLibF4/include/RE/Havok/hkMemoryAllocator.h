@@ -1,15 +1,38 @@
 #pragma once
 
+#include "RE/Havok/hkBaseTypes.h"
+
 namespace RE
 {
+	class hkMemorySnapshot;
+
 	class __declspec(novtable) hkMemoryAllocator
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::hkMemoryAllocator };
 		static constexpr auto VTABLE{ VTABLE::hkMemoryAllocator };
 
-		struct ExtendedInterface;
-		struct MemoryStatistics;
+		using MemoryWalkCallback = void(void* a_start, std::size_t a_size, bool a_allocated, std::int32_t a_pool, void* a_param);
+
+		class ExtendedInterface;
+
+		/**
+		 * An allocator's numbers, in bytes; -1 is "not known".
+		 */
+		struct MemoryStatistics
+		{
+		public:
+			static constexpr std::int64_t kInfinite = -1;
+
+			// members
+			std::int64_t allocated{ kInfinite };       // 00 - taken from the system
+			std::int64_t inUse{ kInfinite };           // 08
+			std::int64_t peakInUse{ kInfinite };       // 10
+			std::int64_t available{ kInfinite };       // 18 - free without asking the system for more
+			std::int64_t totalAvailable{ kInfinite };  // 20
+			std::int64_t largestBlock{ kInfinite };    // 28
+		};
+		static_assert(sizeof(MemoryStatistics) == 0x30);
 
 		virtual ~hkMemoryAllocator() = default;  // 00
 
@@ -56,4 +79,25 @@ namespace RE
 		virtual ExtendedInterface* GetExtendedInterface() { return nullptr; }                               // 0B
 	};
 	static_assert(sizeof(hkMemoryAllocator) == 0x8);
+
+	/**
+	 * What a heap can do besides handing out memory (hkMemoryAllocator::GetExtendedInterface).
+	 */
+	class __declspec(novtable) hkMemoryAllocator::ExtendedInterface
+	{
+	public:
+		virtual ~ExtendedInterface() = default;  // 00
+
+		// add
+		virtual void          GarbageCollect() = 0;                                                            // 01 - gives free memory back to the system
+		virtual void          IncrementalGarbageCollect(std::int32_t a_numBlocks) = 0;                         // 02
+		virtual hkResult      SetMemorySoftLimit(std::uint64_t a_maxMemory) = 0;                               // 03
+		virtual std::uint64_t GetMemorySoftLimit() const = 0;                                                  // 04
+		virtual bool          CanAllocTotal(std::int32_t a_numBytes) = 0;                                      // 05
+		virtual hkResult      WalkMemory(MemoryWalkCallback* a_callback, void* a_param) = 0;                   // 06
+		virtual std::uint64_t GetApproxTotalAllocated() const = 0;                                             // 07
+		virtual void          SetScrubValues(std::uint32_t a_allocValue, std::uint32_t a_freeValue) = 0;       // 08
+		virtual std::int32_t  AddToSnapshot(hkMemorySnapshot& a_snapshot, std::int32_t a_parentProvider) = 0;  // 09
+	};
+	static_assert(sizeof(hkMemoryAllocator::ExtendedInterface) == 0x8);
 }

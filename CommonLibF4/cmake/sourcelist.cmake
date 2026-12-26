@@ -557,6 +557,7 @@ set(SOURCES
 	include/RE/Bethesda/bhkCollisionFilter.h
 	include/RE/Bethesda/bhkIAddToWorld.h
 	include/RE/Bethesda/bhkICharOrientationController.h
+	include/RE/Bethesda/bhkMemorySystem.h
 	include/RE/Bethesda/bhkPhysicsSystem.h
 	include/RE/Bethesda/bhkPickData.h
 	include/RE/Bethesda/bhkRagdollPenetrationUtil.h
@@ -640,6 +641,7 @@ set(SOURCES
 	include/RE/Havok/hkLocalFrame.h
 	include/RE/Havok/hkLocalFrameCollector.h
 	include/RE/Havok/hkLocalFrameGroup.h
+	include/RE/Havok/hkMallocAllocator.h
 	include/RE/Havok/hkMap.h
 	include/RE/Havok/hkMassProperties.h
 	include/RE/Havok/hkMatrix3.h
@@ -648,6 +650,7 @@ set(SOURCES
 	include/RE/Havok/hkMemoryRouter.h
 	include/RE/Havok/hkMemorySnapshotProcess.h
 	include/RE/Havok/hkMemorySystem.h
+	include/RE/Havok/hkMemoryTracker.h
 	include/RE/Havok/hkMeshBody.h
 	include/RE/Havok/hkMeshMaterial.h
 	include/RE/Havok/hkMeshSection.h
@@ -682,6 +685,7 @@ set(SOURCES
 	include/RE/Havok/hkResourceMap.h
 	include/RE/Havok/hkRootLevelContainer.h
 	include/RE/Havok/hkSecondaryCommandDispatcher.h
+	include/RE/Havok/hkSerializeUtil.h
 	include/RE/Havok/hkServerDebugDisplayHandler.h
 	include/RE/Havok/hkServerProcessHandler.h
 	include/RE/Havok/hkSet.h
@@ -691,6 +695,7 @@ set(SOURCES
 	include/RE/Havok/hkSingleton.h
 	include/RE/Havok/hkSkinnedMeshShape.h
 	include/RE/Havok/hkSocket.h
+	include/RE/Havok/hkSolverAllocator.h
 	include/RE/Havok/hkSphere.h
 	include/RE/Havok/hkStackTracer.h
 	include/RE/Havok/hkStatisticsProcess.h
@@ -704,6 +709,7 @@ set(SOURCES
 	include/RE/Havok/hkTagfileWriter.h
 	include/RE/Havok/hkTask.h
 	include/RE/Havok/hkTaskQueue.h
+	include/RE/Havok/hkThreadMemory.h
 	include/RE/Havok/hkThreadPool.h
 	include/RE/Havok/hkTrackerLayoutCalculator.h
 	include/RE/Havok/hkTrackerLayoutHandler.h
@@ -737,6 +743,7 @@ set(SOURCES
 	include/RE/Havok/hkaMeshBinding.h
 	include/RE/Havok/hkaMirroredSkeleton.h
 	include/RE/Havok/hkaNpRagdollPenetrationDetector.h
+	include/RE/Havok/hkaPose.h
 	include/RE/Havok/hkaSkeleton.h
 	include/RE/Havok/hkbAiControlCancelPathCommand.h
 	include/RE/Havok/hkbAiControlControlData.h
@@ -868,6 +875,7 @@ set(SOURCES
 	include/RE/Havok/hkcdDynamicAabbTree.h
 	include/RE/Havok/hkcdDynamicTree.h
 	include/RE/Havok/hkcdFourAabb.h
+	include/RE/Havok/hkcdGsk.h
 	include/RE/Havok/hkcdGskBase.h
 	include/RE/Havok/hkcdPlanarCsgOperand.h
 	include/RE/Havok/hkcdPlanarEntity.h
@@ -882,6 +890,7 @@ set(SOURCES
 	include/RE/Havok/hkcdVertex.h
 	include/RE/Havok/hkgpAbstractMesh.h
 	include/RE/Havok/hkgpConvexHull.h
+	include/RE/Havok/hkgpJobQueue.h
 	include/RE/Havok/hkgpTriangulatorBase.h
 	include/RE/Havok/hknpAabbQuery.h
 	include/RE/Havok/hknpAction.h

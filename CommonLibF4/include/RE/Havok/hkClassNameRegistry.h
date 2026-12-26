@@ -3,6 +3,7 @@
 #include "RE/Havok/hkBaseTypes.h"
 #include "RE/Havok/hkMap.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkSingleton.h"
 
 namespace RE
 {
@@ -65,4 +66,26 @@ namespace RE
 		hkBool32              ready;         // 24
 	};
 	static_assert(sizeof(hkStaticClassNameRegistry) == 0x28);
+
+	/**
+	 * The classes the game was built with, by name.
+	 */
+	class __declspec(novtable) hkDefaultClassNameRegistry :
+		public hkDynamicClassNameRegistry,              // 00
+		public hkSingleton<hkDefaultClassNameRegistry>  // 30
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkDefaultClassNameRegistry };
+		static constexpr auto VTABLE{ VTABLE::hkDefaultClassNameRegistry };
+
+		/**
+		 * The game's, or null before Havok is started.
+		 */
+		[[nodiscard]] static hkDefaultClassNameRegistry* GetSingleton()
+		{
+			static REL::Relocation<hkDefaultClassNameRegistry**> singleton{ REL::RelocationID(1501045, 2702924) };  // VR: checked
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(hkDefaultClassNameRegistry) == 0x38);
 }

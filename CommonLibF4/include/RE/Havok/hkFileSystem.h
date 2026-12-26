@@ -112,4 +112,19 @@ namespace RE
 		virtual hkStreamWriter* OpenWriter(const char* a_name);  // 0A
 	};
 	static_assert(sizeof(HavokStreambufFactory) == 0x10);
+
+	/**
+	 * A folder's listing, as hkFileSystem::CreateIterator gives it.
+	 */
+	class __declspec(novtable) hkFileSystem::Iterator::Impl :
+		public hkReferencedObject  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkFileSystem__Iterator__Impl };
+		static constexpr auto VTABLE{ VTABLE::hkFileSystem__Iterator__Impl };
+
+		// add
+		virtual bool Advance(Entry& a_entryOut) = 0;  // 04 - false at the end
+	};
+	static_assert(sizeof(hkFileSystem::Iterator::Impl) == 0x10);
 }
