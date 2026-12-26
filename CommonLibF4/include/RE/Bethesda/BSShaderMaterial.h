@@ -252,10 +252,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialEnvmap };
 
 		// members
-		NiPointer<NiTexture> unkC0;  // C0 - the environment map (the texture set's kEnv)
-		NiPointer<NiTexture> unkC8;  // C8 - the environment map's mask
-		std::uint32_t        unkD0;  // D0
-		std::uint16_t        unkD4;  // D4
+		NiPointer<NiTexture> envTexture;                         // C0 - the environment map (the texture set's kEnv)
+		NiPointer<NiTexture> envMaskTexture;                     // C8 - the environment map's mask
+		float                envMapScale;                        // D0
+		bool                 useScreenSpaceReflections;          // D4
+		bool                 wetnessUsesScreenSpaceReflections;  // D5
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
 	static_assert(sizeof(BSLightingShaderMaterialEnvmap) == 0xC8);
@@ -271,7 +272,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialFace };
 
 		// members
-		NiPointer<NiTexture> unkC0;  // C0 - GetTextures and ClearTextures take it as a texture
+		NiPointer<NiTexture> faceTexture;  // C0 - GetTextures and ClearTextures take it as a texture
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
 	static_assert(sizeof(BSLightingShaderMaterialFace) == 0xB8);
@@ -287,7 +288,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialGlowmap };
 
 		// members
-		NiPointer<NiTexture> unkC0;  // C0 - the glow map (the texture set's kGlow)
+		NiPointer<NiTexture> glowTexture;  // C0 - the texture set's kGlow
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)
 	static_assert(sizeof(BSLightingShaderMaterialGlowmap) == 0xB8);
@@ -375,7 +376,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 * A BSLightingShaderMaterialBase of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderMaterialLODLandscape :
 		public BSLightingShaderMaterialBase  // 00
@@ -385,7 +386,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialLODLandscape };
 
 		// members
-		std::uint8_t unkC0[0x30];  // C0 (VR B0)
+		NiPointer<NiTexture> parentDiffuseTexture;          // C0 (VR B0)
+		NiPointer<NiTexture> parentNormalTexture;           // C8
+		NiPointer<NiTexture> landscapeNoiseTexture;         // D0
+		NiPointer<NiTexture> landscapeDetailNormalTexture;  // D8
+		float                terrainTexOffsetX;             // E0
+		float                terrainTexOffsetY;             // E4
+		float                terrainTexFade;                // E8
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSLightingShaderMaterialLODLandscape) == 0xE0);
@@ -394,7 +401,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSLightingShaderMaterialBase of the engine's. Its fields are not mapped.
+	 * A BSLightingShaderMaterialBase of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderMaterialLandscape :
 		public BSLightingShaderMaterialBase  // 00
@@ -404,7 +411,24 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderMaterialLandscape };
 
 		// members
-		std::uint8_t unkC0[0xD0];  // C0 (VR B0)
+		bool                 wetnessUsesScreenSpaceReflections[3];  // C0 (VR B0) - this and the next six: one value a texture of the landscape
+		float                wetnessSpecScale[3];                   // C4
+		float                wetnessSpecPowerScale[3];              // D0
+		float                wetnessSpecMin[3];                     // DC
+		float                wetnessEnvMapScale[3];                 // E8
+		float                wetnessFresnelPower[3];                // F4
+		float                wetnessMetalness[3];                   // 100
+		std::uint32_t        landscapeTextureCount;                 // 10C
+		NiPointer<NiTexture> landscapeDiffuseTextures[3];           // 110
+		NiPointer<NiTexture> landscapeNormalTextures[3];            // 128
+		NiPointer<NiTexture> landscapeSmoothSpecTextures[3];        // 140
+		NiPointer<NiTexture> landscapeLODBlendTexture;              // 158
+		NiPointer<NiTexture> landscapeNoiseTexture;                 // 160
+		NiPointer<NiTexture> landscapeDetailNormalTexture;          // 168
+		NiColorA             landBlendParams;                       // 170
+		float                terrainTexOffsetX;                     // 180
+		float                terrainTexOffsetY;                     // 184
+		float                terrainTexFade;                        // 188
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSLightingShaderMaterialLandscape) == 0x180);

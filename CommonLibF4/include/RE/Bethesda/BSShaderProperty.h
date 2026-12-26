@@ -1,13 +1,17 @@
 #pragma once
 
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiObject.h"
+#include "RE/NetImmerse/NiPlane.h"
 #include "RE/NetImmerse/NiShadeProperty.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BSParticleShaderCubeEmitter;
 	class BSTextureSet;
 	struct BSShaderData;
 	class BSEffectShaderData;
@@ -644,9 +648,9 @@ namespace RE
 
 	public:
 		// members
-		std::uint64_t unk70;  // 70 - the constructor clears it
-		std::uint64_t unk78;  // 78 - the constructor clears it
-		std::uint64_t unk80;  // 80
+		BSParticleShaderCubeEmitter* envCubeEmitter;     // 70
+		NiColor*                     externalEmitColor;  // 78
+		std::uint64_t                unk80;              // 80 - iBaseTextureIndex to f4se; the constructor leaves it unset
 	};
 	static_assert(sizeof(BSEffectShaderProperty) == 0x88);
 
@@ -662,19 +666,19 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSSkyShaderProperty };
 
 		// members (flat offsets; FO4VR's are 8 higher from 80 on)
-		std::uint32_t unk70[4];  // 70
+		NiColorA blendColor;  // 70
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint64_t unk80VR;  // VR 80 - FO4VR only
 #endif
-		NiPointer<NiTexture> baseTexture;    // 80 - PostLinkObject loads texturePath into it (not for clouds); ForEachTexture walks 80, 88, 90
-		std::uint64_t        unk88;          // 88
-		std::uint64_t        unk90;          // 90
-		BSFixedString        texturePath;    // 98 - LoadBinary's string
-		std::uint32_t        unkA0;          // A0
-		std::uint16_t        cloudLayer;     // A4 - for clouds, LoadBinary takes the next value of a global counter
-		std::uint8_t         unkA6;          // A6
-		std::uint8_t         unkA7;          // A7
-		std::uint32_t        skyObjectType;  // A8 - LoadBinary's; 3 is clouds (the only value the code tests)
+		NiPointer<NiTexture> baseTexture;            // 80 - PostLinkObject loads texturePath into it (not for clouds); ForEachTexture walks 80, 88, 90
+		NiPointer<NiTexture> secondTexture;          // 88
+		NiPointer<NiTexture> thirdTexture;           // 90
+		BSFixedString        texturePath;            // 98 - LoadBinary's string
+		float                fadeValue;              // A0
+		std::uint16_t        cloudLayer;             // A4 - for clouds, LoadBinary takes the next value of a global counter
+		bool                 isFirstTextureSpecial;  // A6
+		std::uint8_t         unkA7;                  // A7
+		std::uint32_t        skyObjectType;          // A8 - LoadBinary's; 3 is clouds (the only value the code tests)
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSSkyShaderProperty) == 0xB8);
@@ -691,7 +695,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSShaderProperty of the engine's. Its fields are not mapped.
+	 * A BSShaderProperty of the engine's.
 	 */
 	class __declspec(novtable) BSBloodSplatterShaderProperty :
 		public BSShaderProperty  // 00
@@ -702,7 +706,11 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSBloodSplatterShaderProperty };
 
 		// members
-		std::uint8_t unk70[0x28];  // 70
+		NiPointer<NiTexture> alphaTexture;      // 70
+		NiPointer<NiTexture> colorTexture;      // 78
+		NiPointer<NiTexture> lensFlareTexture;  // 80
+		std::uint32_t        addressMode;       // 88
+		float*               fadeAlpha;         // 90
 	};
 	static_assert(sizeof(BSBloodSplatterShaderProperty) == 0x98);
 
@@ -757,7 +765,7 @@ namespace RE
 	static_assert(sizeof(BSShaderProperty::ForEachVisitor) == 0x8);
 
 	/**
-	 * A BSShaderProperty of the engine's. Its fields are not mapped.
+	 * A BSShaderProperty of the engine's.
 	 */
 	class __declspec(novtable) BSWaterShaderProperty :
 		public BSShaderProperty  // 00
@@ -768,7 +776,13 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSWaterShaderProperty };
 
 		// members
-		std::uint8_t unk70[0x50];  // 70
+		std::uint32_t   waterFlags;                      // 70
+		std::uint32_t   stencilMask;                     // 74
+		NiPlane         waterPlane;                      // 78
+		BSRenderPass*   localMapRenderPassList;          // 88
+		BSRenderPass*   rainOcclusionMapRenderPassList;  // 90
+		std::uint32_t   unk98[4];                        // 98
+		BSTArray<void*> waterFogPasses;                  // A8
 	};
 	static_assert(sizeof(BSWaterShaderProperty) == 0xC0);
 }
