@@ -74,26 +74,29 @@ namespace RE
 		}
 
 		// members
-		hknpBodyId         bodyIds[2];            // 00
-		std::uint8_t       type;                  // 08
-		std::uint8_t       sizeDiv16;             // 09
-		std::uint8_t       unk0A;                 // 0A
-		std::uint8_t       pointsOffsetDiv16;     // 0B
-		std::uint16_t      lookAgainDistance;     // 0C - how far the bodies may move before the pair is looked at again
-		std::uint16_t      manifoldFlags;         // 0E - bit 0, set by a created callback, drops the manifold
-		std::uint8_t       unk10[0x5];            // 10
-		std::uint8_t       propertyMask;          // 15
-		std::uint16_t      unk16;                 // 16
-		std::uint8_t       propertyOffsets[0xB];  // 18
-		std::uint8_t       eventState;            // 23 - which events were raised for the pair
-		hknpCollisionFlags flags;                 // 24 - both bodies', materials' and motion properties', or-ed
-		std::uint32_t      jacobianBlock[2];      // 28 - a hkBlockStreamBase::Block*, where the contact jacobian of its last step is; the block may be gone
-		std::uint16_t      jacobianOffset;        // 30 - in the block; 0 without one
-		hkHalf             dynamicFriction;       // 32
-		hkHalf             staticFrictionExtra;   // 34 - what the static friction has above the dynamic one
-		hkHalf             restitution;           // 36
-		std::uint8_t       unk38[0x3];            // 38
-		std::uint8_t       numPoints;             // 3B
+		hknpBodyId         bodyIds[2];           // 00
+		std::uint8_t       type;                 // 08
+		std::uint8_t       sizeDiv16;            // 09
+		std::uint8_t       unk0A;                // 0A
+		std::uint8_t       pointsOffsetDiv16;    // 0B
+		std::uint16_t      lookAgainDistance;    // 0C - how far the bodies may move before the pair is looked at again
+		std::uint16_t      manifoldFlags;        // 0E - bit 0, set by a created callback, drops the manifold
+		std::uint8_t       unk10[0x5];           // 10
+		std::uint8_t       propertyMask;         // 15
+		std::uint16_t      unk16;                // 16
+		std::uint32_t      propertyOffsets;      // 18 - 4 bits each, by 4 bytes: where the properties end, then where each of propertyMask starts. RETYPED: was std::uint8_t[0xB]
+		std::uint32_t      pad1C;                // 1C
+		hkHalf             unk20;                // 20 - 1 from the engine
+		std::uint8_t       pad22;                // 22
+		std::uint8_t       eventState;           // 23 - which events were raised for the pair
+		hknpCollisionFlags flags;                // 24 - both bodies', materials' and motion properties', or-ed
+		std::uint32_t      jacobianBlock[2];     // 28 - a hkBlockStreamBase::Block*, where the contact jacobian of its last step is; the block may be gone
+		std::uint16_t      jacobianOffset;       // 30 - in the block; 0 without one
+		hkHalf             dynamicFriction;      // 32
+		hkHalf             staticFrictionExtra;  // 34 - what the static friction has above the dynamic one
+		hkHalf             restitution;          // 36
+		std::uint8_t       unk38[0x3];           // 38
+		std::uint8_t       numPoints;            // 3B
 	};
 	static_assert(sizeof(hknpManifoldCollisionCache) == 0x3C);
 	static_assert(offsetof(hknpManifoldCollisionCache, dynamicFriction) == 0x32);

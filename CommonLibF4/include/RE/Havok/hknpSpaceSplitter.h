@@ -19,12 +19,24 @@ namespace RE
 		// add
 		virtual void OnShiftWorld();  // 02 - PDB: hknpGridSpaceSplitter::onShiftWorld(hkVector4f&)
 
+		/**
+		 * Two cells, one twice for the pairs inside it.
+		 */
+		struct Link
+		{
+		public:
+			// members
+			std::uint8_t cellA;  // 0
+			std::uint8_t cellB;  // 1
+		};
+		static_assert(sizeof(Link) == 0x2);
+
 		// members
-		hkArray<std::byte> links;     // 08 - the pairs of cells solved together, element type unproven
-		std::int32_t       type;      // 18 - 0 a single cell, 1 dynamic, 2 a grid
-		std::int32_t       numCells;  // 1C
-		std::int32_t       numLinks;  // 20
-		std::uint32_t      pad24;     // 24
+		hkArray<Link> links;     // 08 - the pairs of cells solved together. RETYPED: was an hkArray<std::byte>
+		std::int32_t  type;      // 18 - 0 a single cell, 1 dynamic, 2 a grid
+		std::int32_t  numCells;  // 1C
+		std::int32_t  numLinks;  // 20
+		std::uint32_t pad24;     // 24
 	};
 	static_assert(sizeof(hknpSpaceSplitter) == 0x28);
 
