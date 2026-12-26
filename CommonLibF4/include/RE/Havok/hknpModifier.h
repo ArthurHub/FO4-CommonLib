@@ -4,9 +4,16 @@
 
 namespace RE
 {
+	class hkVector4f;
 	class hknpContactJacobian;
+	class hknpSimulationThreadContext;
+	class hknpStreamContactJacobian;
+	struct hknpCdBody;
+	struct hknpCdBodyBase;
 	struct hknpManifold;
 	struct hknpManifoldCollisionCache;
+	struct hknpModifierSharedData;
+	struct hknpSolverInfo;
 
 	/**
 	 * Something that looks at or changes the contacts of a step: hknpModifierManager::AddModifier adds one for the pairs with
@@ -45,20 +52,20 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpModifier };
 
 		// add
-		virtual ~hknpModifier();                   // 00
-		virtual void Unk_01();                     // 01
-		virtual void ManifoldCreatedCallback();    // 02 - PDB: hknpTriggerModifier::manifoldCreatedCallback(hknpSimulationThreadContext&,hknpModifierSharedData&,hknpCdBody&,hknpCdBody&,hknpModifier::ManifoldCreatedCallbackInput*)
-		virtual void ManifoldProcessCallback();    // 03 - PDB: hknpTriggerModifier::manifoldProcessCallback(hknpSimulationThreadContext&,hknpModifierSharedData&,hknpCdBody&,hknpCdBody&,hknpManifold*)
-		virtual void ManifoldDestroyedCallback();  // 04 - PDB: hknpContactImpulseEventCreator::manifoldDestroyedCallback(hknpSimulationThreadContext&,hknpModifierSharedData&,hknpCdBodyBase&,hknpCdBodyBase&,hknpManifoldCollisionCache*,hknpCollisionCacheDestructReason::Enum)
-		virtual void PostContactJacobianSetup();   // 05 - PDB: hknpTriggerModifier::postContactJacobianSetup(hknpSimulationThreadContext&,hknpSolverInfo&,hknpCdBodyBase&,hknpCdBodyBase&,hknpManifoldCollisionCache*,hknpManifold*,hknpContactJacobian*,int)
-		virtual void PostContactJacobianReused();  // 06 - PDB: hknpSoftContactModifier::postContactJacobianReused(hknpSimulationThreadContext&,hknpSolverInfo&,hknpCdBodyBase&,hknpCdBodyBase&,hknpManifoldCollisionCache*,hknpStreamContactJacobian*)
-		virtual void PostContactSolve();           // 07 - PDB: hknpContactImpulseEventCreator::postContactSolve(hknpSimulationThreadContext&,hknpModifier::ContactSolverCallbackInput&,hkVector4f&,float)
-		virtual void PostContactImpulseClipped();  // 08 - PDB: hknpContactImpulseClippedEventCreator::postContactImpulseClipped(hknpSimulationThreadContext&,hknpModifier::ContactSolverCallbackInput&,float&,float&)
-		virtual void PostConstraintExport();       // 09 - PDB: hknpConstraintForceEventCreator::postConstraintExport(hknpSimulationThreadContext&,hknpModifier::ConstraintSolverCallbackInput&,hkpSolverResults*)
-		virtual void Unk_0A();                     // 0A
-		virtual void Unk_0B();                     // 0B
-		virtual void Unk_0C();                     // 0C
-		virtual void Unk_0D();                     // 0D
+		virtual ~hknpModifier();                                                                                                                                                                                                                                                                                     // 00
+		virtual std::uint32_t GetCallbackMask();                                                                                                                                                                                                                                                                     // 01 - a bit per hknpModifierManager::Callback that it wants
+		virtual void          ManifoldCreatedCallback(hknpSimulationThreadContext& a_context, hknpModifierSharedData& a_shared, hknpCdBody& a_bodyA, hknpCdBody& a_bodyB, ManifoldCreatedCallbackInput* a_input);                                                                                                    // 02 - PDB: hknpTriggerModifier::manifoldCreatedCallback(hknpSimulationThreadContext&,hknpModifierSharedData&,hknpCdBody&,hknpCdBody&,hknpModifier::ManifoldCreatedCallbackInput*)
+		virtual void          ManifoldProcessCallback(hknpSimulationThreadContext& a_context, hknpModifierSharedData& a_shared, hknpCdBody& a_bodyA, hknpCdBody& a_bodyB, hknpManifold* a_manifold);                                                                                                                 // 03 - PDB: hknpTriggerModifier::manifoldProcessCallback(hknpSimulationThreadContext&,hknpModifierSharedData&,hknpCdBody&,hknpCdBody&,hknpManifold*)
+		virtual void          ManifoldDestroyedCallback(hknpSimulationThreadContext& a_context, hknpModifierSharedData& a_shared, hknpCdBodyBase& a_bodyA, hknpCdBodyBase& a_bodyB, hknpManifoldCollisionCache* a_cache, std::int32_t a_reason);                                                                     // 04 - PDB: hknpContactImpulseEventCreator::manifoldDestroyedCallback(hknpSimulationThreadContext&,hknpModifierSharedData&,hknpCdBodyBase&,hknpCdBodyBase&,hknpManifoldCollisionCache*,hknpCollisionCacheDestructReason::Enum)
+		virtual void          PostContactJacobianSetup(hknpSimulationThreadContext& a_context, const hknpSolverInfo& a_solverInfo, hknpCdBodyBase& a_bodyA, hknpCdBodyBase& a_bodyB, hknpManifoldCollisionCache* a_cache, hknpManifold* a_manifold, hknpContactJacobian* a_jacobian, std::int32_t a_manifoldIndex);  // 05 - PDB: hknpTriggerModifier::postContactJacobianSetup(hknpSimulationThreadContext&,hknpSolverInfo&,hknpCdBodyBase&,hknpCdBodyBase&,hknpManifoldCollisionCache*,hknpManifold*,hknpContactJacobian*,int)
+		virtual void          PostContactJacobianReused(hknpSimulationThreadContext& a_context, const hknpSolverInfo& a_solverInfo, hknpCdBodyBase& a_bodyA, hknpCdBodyBase& a_bodyB, hknpManifoldCollisionCache* a_cache, hknpStreamContactJacobian* a_jacobian);                                                   // 06 - PDB: hknpSoftContactModifier::postContactJacobianReused(hknpSimulationThreadContext&,hknpSolverInfo&,hknpCdBodyBase&,hknpCdBodyBase&,hknpManifoldCollisionCache*,hknpStreamContactJacobian*)
+		virtual void          PostContactSolve(hknpSimulationThreadContext& a_context, const ContactSolverCallbackInput& a_input, const hkVector4f& a_impulses, float a_unk4);                                                                                                                                       // 07 - PDB: hknpContactImpulseEventCreator::postContactSolve(hknpSimulationThreadContext&,hknpModifier::ContactSolverCallbackInput&,hkVector4f&,float)
+		virtual void          PostContactImpulseClipped(hknpSimulationThreadContext& a_context, const ContactSolverCallbackInput& a_input, const float& a_unk3, const float& a_unk4);                                                                                                                                // 08 - PDB: hknpContactImpulseClippedEventCreator::postContactImpulseClipped(hknpSimulationThreadContext&,hknpModifier::ContactSolverCallbackInput&,float&,float&)
+		virtual void          PostConstraintExport();                                                                                                                                                                                                                                                                // 09 - PDB: hknpConstraintForceEventCreator::postConstraintExport(hknpSimulationThreadContext&,hknpModifier::ConstraintSolverCallbackInput&,hkpSolverResults*)
+		virtual void          Unk_0A();                                                                                                                                                                                                                                                                              // 0A
+		virtual void          Unk_0B();                                                                                                                                                                                                                                                                              // 0B
+		virtual void          Unk_0C();                                                                                                                                                                                                                                                                              // 0C
+		virtual void          Unk_0D();                                                                                                                                                                                                                                                                              // 0D
 	};
 	static_assert(sizeof(hknpModifier) == 0x8);
 
