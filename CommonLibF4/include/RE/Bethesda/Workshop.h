@@ -280,8 +280,8 @@ namespace RE
 			}
 
 			// members
-			NiPointer<TESObjectREFR> unk00;  // 00
-			NiPointer<TESObjectREFR> unk08;  // 08
+			NiPointer<TESObjectREFR> workshop;  // 00
+			NiPointer<TESObjectREFR> item;      // 08
 		};
 		static_assert(sizeof(ItemGrabbedEvent) == 0x10);
 
@@ -296,8 +296,8 @@ namespace RE
 			}
 
 			// members
-			NiPointer<TESObjectREFR> unk00;  // 00
-			NiPointer<TESObjectREFR> unk08;  // 08
+			NiPointer<TESObjectREFR> workshop;  // 00
+			NiPointer<TESObjectREFR> item;      // 08
 		};
 		static_assert(sizeof(ItemRepairedEvent) == 0x10);
 

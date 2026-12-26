@@ -2114,10 +2114,10 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> unk00;  // 00
-		NiPointer<TESObjectREFR> unk08;  // 08
-		std::uint32_t            unk10;  // 10
-		std::uint16_t            unk14;  // 14
+		NiPointer<TESObjectREFR> holotapeRef;       // 00
+		NiPointer<TESObjectREFR> terminalRef;       // 08 - what plays it
+		std::uint32_t            holotapeFormID;    // 10
+		std::uint16_t            holotapeUniqueID;  // 14
 	};
 	static_assert(sizeof(HolotapePlayEvent) == 0x18);
 
@@ -2132,10 +2132,10 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> unk00;  // 00
-		NiPointer<TESObjectREFR> unk08;  // 08
-		std::uint16_t            unk10;  // 10
-		bool                     unk12;  // 12
+		NiPointer<TESObjectREFR> casterRef;             // 00
+		NiPointer<TESObjectREFR> targetRef;             // 08
+		std::uint16_t            activeEffectUniqueID;  // 10
+		bool                     applied;               // 12 - else removed
 	};
 	static_assert(sizeof(TESActiveEffectApplyRemoveEvent) == 0x18);
 
@@ -2216,9 +2216,9 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> unk00;  // 00
-		NiPointer<TESObjectREFR> unk08;  // 08
-		std::int32_t             unk10;  // 10
+		NiPointer<TESObjectREFR> sourceRef;    // 00
+		NiPointer<TESObjectREFR> targetRef;    // 08
+		std::int32_t             commandType;  // 10
 	};
 	static_assert(sizeof(TESCommandModeCompleteCommandEvent) == 0x18);
 
@@ -2263,9 +2263,9 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> unk00;  // 00
-		NiPointer<TESObjectREFR> unk08;  // 08
-		std::int32_t             unk10;  // 10
+		NiPointer<TESObjectREFR> sourceRef;    // 00
+		NiPointer<TESObjectREFR> targetRef;    // 08
+		std::int32_t             commandType;  // 10
 	};
 	static_assert(sizeof(TESCommandModeGiveCommandEvent) == 0x18);
 
@@ -2296,8 +2296,8 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> unk00;  // 00
-		NiPointer<TESObjectREFR> unk08;  // 08
+		NiPointer<TESObjectREFR> dyingActorRef;   // 00
+		NiPointer<TESObjectREFR> killerActorRef;  // 08
 	};
 	static_assert(sizeof(TESDeferredKillEvent) == 0x10);
 
@@ -2312,9 +2312,9 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> ref;    // 00
-		std::uint32_t            unk08;  // 08
-		std::uint32_t            unk0C;  // 0C
+		NiPointer<TESObjectREFR> ref;       // 00
+		std::uint32_t            oldStage;  // 08
+		std::uint32_t            newStage;  // 0C
 	};
 	static_assert(sizeof(TESDestructionStageChangedEvent) == 0x10);
 
@@ -2374,8 +2374,8 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> unk00;  // 00
-		NiPointer<TESObjectREFR> unk08;  // 08
+		NiPointer<TESObjectREFR> furnitureRef;  // 00
+		NiPointer<TESObjectREFR> actionRef;     // 08
 	};
 	static_assert(sizeof(TESExitFurnitureEvent) == 0x10);
 
@@ -2390,8 +2390,8 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t unk00;  // 00
-		std::uint32_t unk04;  // 04
+		std::uint32_t oldFormID;  // 00
+		std::uint32_t newFormID;  // 04
 	};
 	static_assert(sizeof(TESFormIDRemapEvent) == 0x8);
 
@@ -2406,8 +2406,8 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> ref;    // 00
-		bool                     unk08;  // 08
+		NiPointer<TESObjectREFR> ref;      // 00
+		bool                     grabbed;  // 08 - else it was let go
 	};
 	static_assert(sizeof(TESGrabReleaseEvent) == 0x10);
 
@@ -2424,8 +2424,8 @@ namespace RE
 		// members
 		NiPointer<TESObjectREFR> ref;         // 00
 		ActorValueInfo*          actorValue;  // 08
-		bool                     unk10;       // 10
-		bool                     unk11;       // 11
+		bool                     crippled;    // 10
+		bool                     partial;     // 11 - Papyrus gets OnPartialCripple, not OnCripple
 	};
 	static_assert(sizeof(TESLimbCrippleEvent) == 0x18);
 
@@ -2456,8 +2456,8 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> ref;    // 00
-		std::uint32_t            unk08;  // 08
+		NiPointer<TESObjectREFR> ref;        // 00
+		std::uint32_t            eventType;  // 08
 	};
 	static_assert(sizeof(TESObjectREFRTranslationEvent) == 0x10);
 
@@ -2489,7 +2489,7 @@ namespace RE
 		// members
 		NiPointer<TESObjectREFR> ref;        // 00 - what opened or closed
 		NiPointer<TESObjectREFR> activeRef;  // 08 - who opened or closed it
-		bool                     unk10;      // 10
+		bool                     opened;     // 10 - else it closed
 	};
 	static_assert(sizeof(TESOpenCloseEvent) == 0x18);
 
@@ -2628,7 +2628,7 @@ namespace RE
 		// members
 		std::uint32_t formID;   // 00 - the quest's form ID
 		bool          started;  // 04 - true when it started, false when it stopped
-		bool          unk05;    // 05
+		bool          failed;   // 05
 	};
 	static_assert(sizeof(TESQuestStartStopEvent) == 0x8);
 
@@ -2658,7 +2658,7 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t unk00;  // 00
+		std::uint32_t npcFormID;  // 00
 	};
 	static_assert(sizeof(TESResolveNPCTemplatesEvent) == 0x4);
 
@@ -2673,12 +2673,12 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t                                       sceneID;   // 00 - the scene's form ID
-		std::uint32_t                                       actionID;  // 04
-		std::uint32_t                                       questID;   // 08 - the form ID of the scene's quest
-		std::uint32_t                                       aliasID;   // 0C - the actor's alias
-		std::uint16_t                                       unk10;     // 10
-		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;  // 18
+		std::uint32_t                                       sceneID;       // 00 - the scene's form ID
+		std::uint32_t                                       actionID;      // 04
+		std::uint32_t                                       questID;       // 08 - the form ID of the scene's quest
+		std::uint32_t                                       aliasID;       // 0C - the actor's alias
+		std::uint16_t                                       questStageID;  // 10
+		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;      // 18
 	};
 	static_assert(sizeof(TESSceneActionEvent) == 0x20);
 
@@ -2699,10 +2699,10 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t                                       sceneID;   // 00 - the scene's form ID
-		REX::EnumSet<SceneEventType, std::uint32_t>         type;      // 04
-		std::uint16_t                                       unk08;     // 08
-		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;  // 10
+		std::uint32_t                                       sceneID;       // 00 - the scene's form ID
+		REX::EnumSet<SceneEventType, std::uint32_t>         type;          // 04
+		std::uint16_t                                       questStageID;  // 08
+		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;      // 10
 	};
 	static_assert(sizeof(TESSceneEvent) == 0x18);
 
@@ -2723,11 +2723,11 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t                                       sceneID;   // 00 - the scene's form ID
-		std::uint32_t                                       phase;     // 04 - the phase's index
-		REX::EnumSet<ScenePhaseEventType, std::uint32_t>    type;      // 08
-		std::uint16_t                                       unk0C;     // 0C
-		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;  // 10
+		std::uint32_t                                       sceneID;       // 00 - the scene's form ID
+		std::uint32_t                                       phase;         // 04 - the phase's index
+		REX::EnumSet<ScenePhaseEventType, std::uint32_t>    type;          // 08
+		std::uint16_t                                       questStageID;  // 0C
+		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;      // 10
 	};
 	static_assert(sizeof(TESScenePhaseEvent) == 0x18);
 
@@ -2742,9 +2742,9 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> ref;    // 00
-		std::uint32_t            unk08;  // 08
-		std::uint16_t            unk0C;  // 0C
+		NiPointer<TESObjectREFR> ref;           // 00
+		std::uint32_t            itemFormID;    // 08 - the sold item's
+		std::uint16_t            itemUniqueID;  // 0C
 	};
 	static_assert(sizeof(TESSellEvent) == 0x10);
 
@@ -2792,8 +2792,8 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> ref;    // 00
-		std::uint32_t            unk08;  // 08
+		NiPointer<TESObjectREFR> ref;          // 00
+		std::uint32_t            spellFormID;  // 08
 	};
 	static_assert(sizeof(TESSpellCastEvent) == 0x10);
 
@@ -2814,11 +2814,11 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR>                            ref;          // 00
-		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;     // 08
-		std::uint32_t                                       topicInfoID;  // 10 - the topic info's form ID
-		REX::EnumSet<TopicInfoEventType, std::uint32_t>     type;         // 14
-		std::uint16_t                                       unk18;        // 18
+		NiPointer<TESObjectREFR>                            ref;           // 00
+		BSTSmartPointer<REFREventCallbacks::IEventCallback> callback;      // 08
+		std::uint32_t                                       topicInfoID;   // 10 - the topic info's form ID
+		REX::EnumSet<TopicInfoEventType, std::uint32_t>     type;          // 14
+		std::uint16_t                                       questStageID;  // 18
 	};
 	static_assert(sizeof(TESTopicInfoEvent) == 0x20);
 
@@ -2836,8 +2836,8 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> unk00;  // 00
-		NiPointer<TESObjectREFR> unk08;  // 08
+		NiPointer<TESObjectREFR> triggerRef;  // 00
+		NiPointer<TESObjectREFR> actionRef;   // 08
 	};
 	static_assert(sizeof(TESTriggerEvent) == 0x10);
 
@@ -2852,8 +2852,8 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> unk00;  // 00
-		NiPointer<TESObjectREFR> unk08;  // 08
+		NiPointer<TESObjectREFR> triggerRef;  // 00
+		NiPointer<TESObjectREFR> actionRef;   // 08
 	};
 	static_assert(sizeof(TESTriggerEnterEvent) == 0x10);
 
@@ -2868,8 +2868,8 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> unk00;  // 00
-		NiPointer<TESObjectREFR> unk08;  // 08
+		NiPointer<TESObjectREFR> triggerRef;  // 00
+		NiPointer<TESObjectREFR> actionRef;   // 08
 	};
 	static_assert(sizeof(TESTriggerLeaveEvent) == 0x10);
 
@@ -3832,11 +3832,11 @@ namespace RE
 		}
 
 		// members
-		BSFixedString message;   // 00
-		BSFixedString sound;     // 08
-		bool          throttle;  // 10
-		bool          warning;   // 11
-		bool          unk12;     // 12 - SendHUDMessage::ShowHUDMessage sends false, ShowRadioMessage true
+		BSFixedString message;         // 00
+		BSFixedString sound;           // 08
+		bool          throttle;        // 10
+		bool          warning;         // 11
+		bool          isRadioMessage;  // 12 - SendHUDMessage::ShowHUDMessage sends false, ShowRadioMessage true
 	};
 	static_assert(sizeof(ShowHUDMessageEvent) == 0x18);
 
