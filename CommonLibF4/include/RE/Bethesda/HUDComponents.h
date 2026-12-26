@@ -5,20 +5,33 @@
 #include "RE/Bethesda/BSInputEventReceiver.h"
 #include "RE/Bethesda/BSInputEventUser.h"
 #include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSSoundHandle.h"
+#include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTObjectArena.h"
 #include "RE/Bethesda/BSTOptional.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTimer.h"
 #include "RE/Bethesda/Events.h"
+#include "RE/Bethesda/HUDDirectionalHitIndicatorDataModel.h"
 #include "RE/Bethesda/HUDModes.h"
 #include "RE/Bethesda/IMenu.h"
 #include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
 {
+	class HUDActiveEffectsModel;
+	class HUDAmmoCountModel;
+	class HUDExplosivesDataModel;
+	class HUDMessagesModel;
+	class HUDNotificationsModel;
+	class HUDPerkVaultBoyModel;
+	class HUDRadiationModel;
+	class HUDTargetHealthModel;
 	class MenuOpenCloseEvent;
 	class TESQuest;
 
+	struct CalculateCompassMarkersFunctor;
 	struct PickRefUpdateEvent;
 	struct TESCommandModeEnterEvent;
 	struct TESCommandModeExitEvent;
@@ -517,12 +530,74 @@ namespace RE
 		}
 #endif
 
+		/**
+		 * The enemy whose health the HUD shows.
+		 */
+		[[nodiscard]] HUDTargetHealthModel* GetTargetHealthModel() noexcept { return GetModel<HUDTargetHealthModel, 0x5C0, 0xD20>(); }
+
+		/**
+		 * The radiation the player takes and has.
+		 */
+		[[nodiscard]] HUDRadiationModel* GetRadiationModel() noexcept { return GetModel<HUDRadiationModel, 0x698, 0xE00>(); }
+
+		/**
+		 * The explosives near the player.
+		 */
+		[[nodiscard]] HUDExplosivesDataModel* GetExplosivesModel() noexcept { return GetModel<HUDExplosivesDataModel, 0x910, 0x1078>(); }
+
+		/**
+		 * Where the hits on the player came from.
+		 */
+		[[nodiscard]] HUDDirectionalHitIndicatorDataModel* GetDirectionalHitModel() noexcept { return GetModel<HUDDirectionalHitIndicatorDataModel, 0x968, 0x10D0>(); }
+
+		/**
+		 * The ammunition and explosives counts.
+		 */
+		[[nodiscard]] HUDAmmoCountModel* GetAmmoCountModel() noexcept { return GetModel<HUDAmmoCountModel, 0x9E0, 0x1148>(); }
+
+		/**
+		 * The messages in the corner of the screen and those that wait.
+		 */
+		[[nodiscard]] HUDMessagesModel* GetMessagesModel() noexcept { return GetModel<HUDMessagesModel, 0xA08, 0x1170>(); }
+
+		/**
+		 * The animated Vault Boys of the perks that wait or play.
+		 */
+		[[nodiscard]] HUDPerkVaultBoyModel* GetPerkVaultBoyModel() noexcept { return GetModel<HUDPerkVaultBoyModel, 0xB68, 0x12D0>(); }
+
+		/**
+		 * The notifications of quests, places and experience, and those that wait.
+		 */
+		[[nodiscard]] HUDNotificationsModel* GetNotificationsModel() noexcept { return GetModel<HUDNotificationsModel, 0xC40, 0x13A8>(); }
+
+		/**
+		 * The icons of the effects on the player.
+		 */
+		[[nodiscard]] HUDActiveEffectsModel* GetActiveEffectsModel() noexcept { return GetModel<HUDActiveEffectsModel, 0xEC0, 0x1628>(); }
+
+		/**
+		 * The compass's markers, made anew each frame. Hold GetCompassMarkersLock() to read them.
+		 */
+		[[nodiscard]] CalculateCompassMarkersFunctor* GetCompassMarkers() noexcept { return GetModel<CalculateCompassMarkersFunctor, 0x1340, 0x1AA8>(); }
+
+		[[nodiscard]] BSSpinLock& GetCompassMarkersLock() noexcept { return *GetModel<BSSpinLock, 0x1398, 0x1B00>(); }
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		alignas(8) std::byte unk18[0x1AF0];  // VR 18
 #else
 		alignas(8) std::byte unk18[0x1388];  // 18
 #endif
+
+	private:
+		/**
+		 * The model FLAT bytes into this object, VR bytes on VR.
+		 */
+		template <class T, std::ptrdiff_t FLAT, std::ptrdiff_t VR>
+		[[nodiscard]] T* GetModel() noexcept
+		{
+			return reinterpret_cast<T*>(reinterpret_cast<std::uintptr_t>(this) + (REL::Module::IsVR() ? VR : FLAT));
+		}
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(HUDDataModel) == 0x1B08);
@@ -1320,4 +1395,315 @@ namespace RE
 			return func();
 		}
 	}
+
+	/**
+	 * A timer that its owner counts down by the frame's time.
+	 */
+	struct ManualCountdownTimer
+	{
+	public:
+		// members
+		float timeRemaining;  // 0 - in seconds
+		float duration;       // 4 - in seconds
+		bool  isActive;       // 8
+	};
+	static_assert(sizeof(ManualCountdownTimer) == 0xC);
+
+	/**
+	 * The reference the player looks at and can activate, for the health shown of it; no value when there is none.
+	 */
+	class PlayerActivatePickRefEvent :
+		public BSTValueEvent<ObjectRefHandle>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(960389, 2695529, 960389, 4802820) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(PlayerActivatePickRefEvent) == 0x08);
+
+	/**
+	 * The enemy whose health the HUD shows: V.A.T.S.'s target, the one the aim assist found, or what the player looks at.
+	 */
+	class HUDTargetHealthModel
+	{
+	public:
+		// members
+		BSTValueEventSink<VATSCommandTargetEvent>            vatsTarget;                // 00
+		BSTValueEventSink<PlayerAutoAimActorEvent>           autoAimActor;              // 20
+		BSTValueEventSink<PlayerActivatePickRefEvent>        activatePickRef;           // 40
+		BSTValueEventSink<VATSForcedEnemyHealthPercentEvent> forcedEnemyHealthPercent;  // 60
+		CountdownTimer                                       displayTimer;              // 80
+		BSTOptional<ObjectRefHandle>                         currentTarget;             // 98
+		std::int32_t                                         currentTargetType;         // A0 - 3: none
+		BSTValueEventSource<HUDEnemyHealthDisplayEvent>      currentEnemyHealth;        // A8
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(HUDTargetHealthModel) == 0xE0);
+#else
+	static_assert(sizeof(HUDTargetHealthModel) == 0xD8);
+#endif
+
+	/**
+	 * An effect on the player that gives radiation.
+	 */
+	struct PlayerRadiationDamageData
+	{
+	public:
+		// members
+		BSTSmartPointer<ActiveEffect> effect;  // 0
+	};
+	static_assert(sizeof(PlayerRadiationDamageData) == 0x8);
+
+	/**
+	 * The radiation the player takes and has: what the HUD's meter and the Geiger counter's sound follow.
+	 */
+	class __declspec(novtable) HUDRadiationModel :
+		public BSTEventSink<PlayerActiveEffectChanged::Event>,  // 000
+		public BSTEventSink<EndLoadGameEvent>                   // 008
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDRadiationModel };
+		static constexpr auto VTABLE{ VTABLE::HUDRadiationModel };
+
+		// override
+		virtual BSEventNotifyControl ProcessEvent(const PlayerActiveEffectChanged::Event& a_event, BSTEventSource<PlayerActiveEffectChanged::Event>* a_source) override;  // 01
+		virtual BSEventNotifyControl ProcessEvent(const EndLoadGameEvent& a_event, BSTEventSource<EndLoadGameEvent>* a_source) override;                                  // 01
+
+		// members
+		BSStringT<char, 22, FixedLengthMemoryManagementPol> currentSoundName;          // 010
+		BSTSmallArray<float, 26>                            soundTierThresholds;       // 038
+		BSTValueEventSource<CurrentRadsDisplayMagnitude>    currentRads;               // 0B0
+		BSTValueEventSource<CurrentRadsPercentOfLethal>     percentOfLethal;           // 0C8
+		BSTValueEventSource<CurrentRadiationSourceCount>    environmentalSourceCount;  // 0E0
+		BSTSmallArray<PlayerRadiationDamageData, 16>        environmentalDamage;       // 0F8
+		BSTSmallArray<PlayerRadiationDamageData, 16>        ingestionDamage;           // 188
+		CountdownTimer                                      soundTimer;                // 218
+		CountdownTimer                                      warningDisplayTimer;       // 230
+		CountdownTimer                                      ingestionTimer;            // 248
+		BSSoundHandle                                       soundHandle;               // 260
+		std::uint32_t                                       currentSoundTier;          // 268
+		BSSpinLock                                          damageLock;                // 26C - for both lists of effects
+	};
+	static_assert(sizeof(HUDRadiationModel) == 0x278);
+
+	/**
+	 * The explosives near the player that the HUD points at.
+	 */
+	class __declspec(novtable) HUDExplosivesDataModel :
+		public BSTEventSink<HUDModeEvent>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDExplosivesDataModel };
+		static constexpr auto VTABLE{ VTABLE::HUDExplosivesDataModel };
+
+		// override
+		virtual BSEventNotifyControl ProcessEvent(const HUDModeEvent& a_event, BSTEventSource<HUDModeEvent>* a_source) override;  // 01
+
+		// members
+		BSTValueEventSource<ExplosiveIndicatorResultEvent> currentIndicators;  // 08
+		HUDModes                                           validHUDModes;      // 38
+	};
+	static_assert(sizeof(HUDExplosivesDataModel) == 0x58);
+
+	/**
+	 * The counts next to the HUD's ammunition: of the weapon in hand and of the explosives.
+	 */
+	class HUDAmmoCountModel
+	{
+	public:
+		// members
+		BSTValueEventSource<PlayerAmmoCountEvent> ammoCount;       // 00
+		std::uint32_t                             explosiveCount;  // 20
+		std::uint32_t                             explosiveType;   // 24
+	};
+	static_assert(sizeof(HUDAmmoCountModel) == 0x28);
+
+	/**
+	 * A message that doesn't show again until its time is over.
+	 */
+	struct ThrottleMessageData
+	{
+	public:
+		// members
+		BSFixedString        message;  // 00
+		ManualCountdownTimer timer;    // 08
+	};
+	static_assert(sizeof(ThrottleMessageData) == 0x18);
+
+	/**
+	 * The messages in the corner of the screen: the one shown, those that wait, and those held back for a time.
+	 */
+	class __declspec(novtable) HUDMessagesModel :
+		public BSTEventSink<HUDInventoryChangeMessageEvent>,  // 000
+		public BSTEventSink<ShowHUDMessageEvent>,             // 008
+		public BSTEventSink<ClearHUDMessagesEvent>,           // 010
+		public BSTEventSink<HUDModeEvent>                     // 018
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDMessagesModel };
+		static constexpr auto VTABLE{ VTABLE::HUDMessagesModel };
+
+		// override
+		virtual BSEventNotifyControl ProcessEvent(const HUDInventoryChangeMessageEvent& a_event, BSTEventSource<HUDInventoryChangeMessageEvent>* a_source) override;  // 01
+		virtual BSEventNotifyControl ProcessEvent(const ShowHUDMessageEvent& a_event, BSTEventSource<ShowHUDMessageEvent>* a_source) override;                        // 01
+		virtual BSEventNotifyControl ProcessEvent(const ClearHUDMessagesEvent& a_event, BSTEventSource<ClearHUDMessagesEvent>* a_source) override;                    // 01
+		virtual BSEventNotifyControl ProcessEvent(const HUDModeEvent& a_event, BSTEventSource<HUDModeEvent>* a_source) override;                                      // 01
+
+		// members
+		BSTValueEventSource<HUDMessageDisplayDataEvent>                 nextMessage;                  // 020
+		BSTValueEventSink<CanDisplayNextHUDMessage>                     canShowNextMessage;           // 050
+		BSTValueEventSink<HUDQuestVaultBoySwfName>                      questVaultBoySwfName;         // 068
+		BSTValueEventSink<HasHUDMessagesEvent>                          hasHUDMessages;               // 090
+		BSTValueEventSink<ShowingFeaturedItemVaultBoyEvent>             showingFeaturedItemVaultBoy;  // 0A8
+		BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8> throttles;                    // 0C0
+		BSSpinLock                                                      throttlesLock;                // 0F8
+		BSTObjectArena<ShowHUDMessageEvent, BSTObjectArenaHeapAlloc, 8> queuedMessages;               // 100
+		BSSpinLock                                                      queuedMessagesLock;           // 138
+		HUDModes                                                        validHUDModes;                // 140
+	};
+	static_assert(sizeof(HUDMessagesModel) == 0x160);
+
+	/**
+	 * The animated Vault Boys of the perks: the one that plays and those that wait.
+	 */
+	class __declspec(novtable) HUDPerkVaultBoyModel :
+		public BSTEventSink<HUDPerkVaultBoyData>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDPerkVaultBoyModel };
+		static constexpr auto VTABLE{ VTABLE::HUDPerkVaultBoyModel };
+
+		// override
+		virtual BSEventNotifyControl ProcessEvent(const HUDPerkVaultBoyData& a_event, BSTEventSource<HUDPerkVaultBoyData>* a_source) override;  // 01
+
+		// members
+		BSTObjectArena<HUDPerkVaultBoyData, BSTObjectArenaHeapAlloc, 32> queuedVaultBoys;         // 08
+		BSTValueEventSource<HUDPerkVaultBoySwfDisplayEvent>              currentVaultBoy;         // 40
+		BSTValueEventSink<ShowingPerkVaultBoyState>                      showingVaultBoy;         // 70
+		BSTValueEventSink<ShowingVATSCritAnim>                           showingVATSCritAnim;     // 88
+		BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>            showingSpeechChallenge;  // A0
+		CountdownTimer                                                   cooldownTimer;           // B8
+		BSSpinLock                                                       lock;                    // D0
+	};
+	static_assert(sizeof(HUDPerkVaultBoyModel) == 0xD8);
+
+	/**
+	 * Experience the HUD's meter is about to show, and how it fills the meter of the level.
+	 */
+	struct ExperienceModelData
+	{
+	public:
+		// members
+		XPChangeData change;           // 00
+		float        newExperience;    // 10
+		float        levelExperience;  // 14 - the experience the level starts at
+		float        nextExperience;   // 18 - the experience the next level starts at
+		float        levelRange;       // 1C - the difference of the two
+		float        startProgress;    // 20 - the meter before the change, 0 to 1
+		float        endProgress;      // 24 - the meter after it; above 1 when the player gains a level
+	};
+	static_assert(sizeof(ExperienceModelData) == 0x28);
+
+	/**
+	 * The notifications of quests, places and experience: what the HUD shows now, what waits, and the times between them.
+	 */
+	class __declspec(novtable) HUDNotificationsModel :
+		public BSTEventSink<HUDExperienceUpdateEvent>,  // 000
+		public BSTEventSink<HUDNotificationEvent>,      // 008
+		public BSTEventSink<HUDModeEvent>               // 010
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDNotificationsModel };
+		static constexpr auto VTABLE{ VTABLE::HUDNotificationsModel };
+
+		// override
+		virtual BSEventNotifyControl ProcessEvent(const HUDExperienceUpdateEvent& a_event, BSTEventSource<HUDExperienceUpdateEvent>* a_source) override;  // 01
+		virtual BSEventNotifyControl ProcessEvent(const HUDNotificationEvent& a_event, BSTEventSource<HUDNotificationEvent>* a_source) override;          // 01
+		virtual BSEventNotifyControl ProcessEvent(const HUDModeEvent& a_event, BSTEventSource<HUDModeEvent>* a_source) override;                          // 01
+
+		// members
+		HUDModes                                                         questUpdateModes;                // 018
+		HUDModes                                                         experienceMeterModes;            // 038
+		HUDModes                                                         tutorialTextModes;               // 058
+		HUDModes                                                         messagesModes;                   // 078
+		BSTArray<nsHUDTypes::NotificationInfo>                           notifications;                   // 098
+		BSSpinLock                                                       notificationsLock;               // 0B0
+		BSTValueEventSource<HUDTutorialTextEvent>                        tutorialText;                    // 0B8
+		BSTValueEventSource<HUDObjectiveDisplayEvent>                    currentObjective;                // 0D8
+		BSTValueEventSource<HUDQuestVaultBoySwfName>                     currentQuestVaultBoy;            // 100
+		BSTValueEventSource<HUDNotificationDisplayEvent>                 currentNotification;             // 120
+		BSTValueEventSource<ShowingExperienceEvent>                      showingExperience;               // 148
+		BSTValueEventSink<CanDisplayNextHUDObjective>                    canShowNextObjective;            // 160
+		BSTValueEventSink<HasHUDMessagesEvent>                           hasHUDMessages;                  // 178
+		BSTValueEventSink<ShowingFeaturedItemVaultBoyEvent>              showingFeaturedItemVaultBoy;     // 190
+		ManualCountdownTimer                                             displayTimer;                    // 1A8
+		ManualCountdownTimer                                             postDisplayCooldownTimer;        // 1B4
+		ManualCountdownTimer                                             syncedEventTimer;                // 1C0
+		BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32> experienceUpdates;               // 1D0
+		BSSpinLock                                                       experienceUpdatesLock;           // 208
+		BSTValueEventSource<ExperienceMeterDisplayEvent>                 experienceMeter;                 // 210
+		BSTOptional<XPChangeData>                                        currentSyncedXP;                 // 230
+		ManualCountdownTimer                                             experienceDisplayTimer;          // 244
+		ManualCountdownTimer                                             experienceSoundDelayTimer;       // 250
+		ManualCountdownTimer                                             experienceDisplayCooldownTimer;  // 25C
+		CountdownTimer                                                   experienceSoundCooldownTimer;    // 268
+	};
+	static_assert(sizeof(HUDNotificationsModel) == 0x280);
+
+	/**
+	 * An effect on the player that has an icon on the HUD.
+	 */
+	struct PlayerActiveEffectData
+	{
+	public:
+		// members
+		BSTSmartPointer<ActiveEffect> effect;  // 00
+		std::int32_t                  icon;    // 08
+		std::int32_t                  color;   // 0C
+	};
+	static_assert(sizeof(PlayerActiveEffectData) == 0x10);
+
+	/**
+	 * The effects on the player whose icons the HUD shows.
+	 */
+	class __declspec(novtable) HUDActiveEffectsModel :
+		public BSTEventSink<PlayerActiveEffectChanged::Event>,  // 000
+		public BSTEventSink<EndLoadGameEvent>                   // 008
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDActiveEffectsModel };
+		static constexpr auto VTABLE{ VTABLE::HUDActiveEffectsModel };
+
+		// override
+		virtual BSEventNotifyControl ProcessEvent(const PlayerActiveEffectChanged::Event& a_event, BSTEventSource<PlayerActiveEffectChanged::Event>* a_source) override;  // 01
+		virtual BSEventNotifyControl ProcessEvent(const EndLoadGameEvent& a_event, BSTEventSource<EndLoadGameEvent>* a_source) override;                                  // 01
+
+		// members
+		BSTSmallArray<PlayerActiveEffectData, 64>         activeEffects;      // 010
+		BSSpinLock                                        activeEffectsLock;  // 420
+		BSTValueEventSource<PlayerActiveEffectIconsEvent> currentIcons;       // 428
+	};
+	static_assert(sizeof(HUDActiveEffectsModel) == 0x460);
+
+	/**
+	 * Collects the compass's markers: quest targets, then places, a few of these at a time.
+	 */
+	struct CalculateCompassMarkersFunctor
+	{
+	public:
+		// members
+		BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48> markers;              // 00
+		BSTArray<std::uint32_t>                                    locationIndices;      // 38
+		std::uint32_t                                              locationUpdateIndex;  // 50
+	};
+	static_assert(sizeof(CalculateCompassMarkersFunctor) == 0x58);
 }

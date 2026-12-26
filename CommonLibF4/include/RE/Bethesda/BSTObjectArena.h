@@ -21,6 +21,17 @@ namespace RE
 	};
 	static_assert(sizeof(BSTObjectArenaScrapAlloc) == 0x8);
 
+	/**
+	 * Takes an arena's pages from the game's heap: for an arena that outlives the frame.
+	 */
+	struct BSTObjectArenaHeapAlloc
+	{
+	public:
+		[[nodiscard]] void* allocate_bytes(std::size_t a_bytes) { return MemoryManager::GetSingleton().Allocate(a_bytes, 0, false); }
+		void                deallocate_bytes(void* a_ptr) { MemoryManager::GetSingleton().Deallocate(a_ptr, false); }
+	};
+	static_assert(std::is_empty_v<BSTObjectArenaHeapAlloc>);
+
 	template <
 		class T,
 		class Allocator = BSTObjectArenaScrapAlloc,
