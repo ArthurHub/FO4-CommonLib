@@ -7,8 +7,8 @@ namespace RE
 {
 	/**
 	 * The engine's Bink video player: the main menu's background loop, the Pip-Boy's S.P.E.C.I.A.L. videos and
-	 * Papyrus' Game.PlayBink. Its fields differ by runtime (0x38 bytes on 1.10.163 and VR, 0x58 on 1.10.984+), so it is
-	 * opaque: the engine makes and owns every Movie, and only its functions are bound.
+	 * Papyrus' Game.PlayBink. Its size differs by runtime (0x38 bytes on 1.10.163 and VR, 0x58 on 1.10.984+), so it declares
+	 * no members: the engine makes and owns every Movie, and its functions and accessors are what can be used.
 	 */
 	class __declspec(novtable) Movie :
 		public BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>  // 00
@@ -17,8 +17,36 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::Movie };
 		static constexpr auto VTABLE{ VTABLE::Movie };
 
-		// What Play, PlayBackground, OpenBink and LoadBink are given: the file and how to play it (not mapped).
-		struct PlaybackSettings;
+		/**
+		 * What Play, PlayBackground, OpenBink and LoadBink are given: the file and how to play it.
+		 */
+		struct PlaybackSettings
+		{
+		public:
+			enum class Flag : std::uint8_t
+			{
+				kLoop = 1 << 1,
+				kPreload = 1 << 2,        // reads the whole file first, when it is not over GetPreloadSizeLimit
+				kFitWidth = 1 << 3,       // fills the screen's width; without it the movie fills the height, centered
+				kPauseAudio = 1 << 4,     // Play pauses the game's sounds
+				kPauseMusic = 1 << 5,     // Play pauses the game's music
+				kPreloadAlways = 1 << 6,  // kPreload whatever the file's size
+			};
+
+			// members
+			std::uint32_t                    language{ 0 };      // 00 - the sound track
+			const char*                      name{ nullptr };    // 08 - the file, in Data\Video
+			const char*                      suffix{ nullptr };  // 10 - optional, the file name's variant that is tried first
+			REX::EnumSet<Flag, std::uint8_t> flags{};            // 18
+		};
+		static_assert(sizeof(PlaybackSettings) == 0x20);
+
+		enum class State : std::uint32_t
+		{
+			kStopped = 0,
+			kPlaying = 1,
+			kPlayingInBackground = 2
+		};
 
 		Movie() = delete;
 		Movie(const Movie&) = delete;
@@ -26,6 +54,19 @@ namespace RE
 
 		// override (BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>)
 		BSEventNotifyControl ProcessEvent(const BSAudioUtil::MasterVolumeChangedEvent& a_event, BSTEventSource<BSAudioUtil::MasterVolumeChangedEvent>* a_source) override;  // 01
+
+		[[nodiscard]] State GetState() const
+		{
+			return REL::RelocateMember<State>(this, 0x30, 0x30);
+		}
+
+		/**
+		 * How many of the movie's frames went by since it was opened, the skipped ones too.
+		 */
+		[[nodiscard]] std::uint32_t GetFrame() const
+		{
+			return REL::RelocateMember<std::uint32_t>(this, 0x18, 0x18);
+		}
 
 		/**
 		 * Plays the movie to its end on the calling thread (OpenBink, then Update until it stops), then Stop; whether it
@@ -184,6 +225,38 @@ namespace RE
 		{
 			static REL::Relocation<MoviePlayer**> singleton{ REL::RelocationID(1429717, 2710691) };  // VR: tested
 			return *singleton;
+		}
+
+		/**
+		 * The movie that plays now, or nullptr.
+		 */
+		[[nodiscard]] Movie* GetCurrentMovie() const
+		{
+			return REL::RelocateMember<Movie*>(this, 0x18, 0x20);
+		}
+
+		/**
+		 * The background movie that waits for the current one to end, or nullptr.
+		 */
+		[[nodiscard]] Movie* GetPausedMovie() const
+		{
+			return REL::RelocateMember<Movie*>(this, 0x20, 0x28);
+		}
+
+		/**
+		 * Whether a thread plays a sequence of movies (PlaySequence), as the intro does.
+		 */
+		[[nodiscard]] bool IsPlayingSequence() const
+		{
+			return REL::RelocateMember<void*>(this, 0x10, 0x18) != nullptr;
+		}
+
+		/**
+		 * Whether RequestStop was called or the background movie has ended; the next movie to play in the background clears it.
+		 */
+		[[nodiscard]] bool IsStopRequested() const
+		{
+			return REL::RelocateMember<bool>(this, 0x41, 0x49);
 		}
 
 		/**

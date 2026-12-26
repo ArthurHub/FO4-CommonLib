@@ -1,9 +1,13 @@
 #pragma once
 
 #include "RE/Bethesda/BSGeometry.h"
+#include "RE/NetImmerse/NiTPointerList.h"
 
 namespace RE
 {
+	class NiParticlesData;
+	class NiPSysModifier;
+
 	/**
 	 * Particle geometry. Its own fields are not mapped; FO4VR's are 0x10 longer than the flat game's.
 	 */
@@ -14,6 +18,14 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::NiParticles };
 		static constexpr auto VTABLE{ VTABLE::NiParticles };
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiParticles };
+
+		/**
+		 * The particles themselves; a particle system's are a NiPSysData.
+		 */
+		[[nodiscard]] NiParticlesData* GetParticlesData() const
+		{
+			return REL::RelocateMember<NiParticlesData*>(this, 0x160, 0x1A0);
+		}
 
 		// members (none in the cross build, where BSGeometry declares none either)
 #if !defined(ENABLE_FALLOUT_VR)
@@ -37,6 +49,30 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::NiParticleSystem };
 		static constexpr auto VTABLE{ VTABLE::NiParticleSystem };
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiParticleSystem };
+
+		/**
+		 * The modifiers that emit, move and age the particles, in the order in which an update runs them.
+		 */
+		[[nodiscard]] NiTPointerList<NiPSysModifier*>& GetModifiers()
+		{
+			return REL::RelocateMember<NiTPointerList<NiPSysModifier*>>(this, 0x170, 0x1C0);
+		}
+
+		/**
+		 * The time of the last update, or -FLT_MAX when the system starts anew at the next one.
+		 */
+		[[nodiscard]] float GetLastUpdateTime() const
+		{
+			return REL::RelocateMember<float>(this, 0x198, 0x1E8);
+		}
+
+		/**
+		 * Whether the particles stay in the world where they were emitted; without it they move with the system.
+		 */
+		[[nodiscard]] bool IsWorldSpace() const
+		{
+			return REL::RelocateMember<bool>(this, 0x19E, 0x1EE);
+		}
 
 		// members (flat offsets; FO4VR's are 0x50 higher)
 #if !defined(FALLOUT_CROSS_VR)
