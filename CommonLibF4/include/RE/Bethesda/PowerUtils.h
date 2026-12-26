@@ -57,6 +57,16 @@ namespace RE
 		class PowerGrid
 		{
 		public:
+			/**
+			 * Whether a_ref is one of the grid's objects.
+			 */
+			[[nodiscard]] bool ContainsNode(TESObjectREFR* a_ref)
+			{
+				using func_t = decltype(&PowerGrid::ContainsNode);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1566016, 2195560) };  // VR: checked
+				return func(this, a_ref);
+			}
+
 			// members
 			BSTHashMap<std::uint32_t, BSTSet<GridConnection>*> adjacencyMap;      // 00 - maps powered objects to the objects they connect to
 			BSTArray<GridSaveLoadData>                         loadGameData;      // 30

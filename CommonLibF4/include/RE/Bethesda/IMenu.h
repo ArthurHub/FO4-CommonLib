@@ -1805,6 +1805,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The bound of all geometry under a_object that shows, which the preview is centered and scaled by.
+		 */
+		static void CalcWorldBound(NiAVObject* a_object, NiBound& a_bound)
+		{
+			using func_t = decltype(&Inventory3DManager::CalcWorldBound);
+			static REL::Relocation<func_t> func{ REL::RelocationID(780608, 2249129) };  // VR: checked
+			return func(a_object, a_bound);
+		}
+
 		// members
 		bool     useBoundForScale: 1;                                                     // 010:0
 		bool     startedZoomThisFrame: 1;                                                 // 010:1
@@ -3617,6 +3627,27 @@ namespace RE
 			using func_t = decltype(&LockpickingMenu::RotateLockpick);
 			static REL::Relocation<func_t> func{ REL::RelocationID(811970, 2249276) };  // VR: tested
 			return func(this, a_delta);
+		}
+
+		/**
+		 * Whether someone sees the player at a lock that isn't his; raises the alarm then.
+		 */
+		bool CheckForLockpickingCrime()
+		{
+			using func_t = decltype(&LockpickingMenu::CheckForLockpickingCrime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(967686, 2249281) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Picks the angle the lock opens at and how wide it is, by the lock's level, the player's perception and perks. Hook it to
+		 * change either.
+		 */
+		void CreateSweetSpot()
+		{
+			using func_t = decltype(&LockpickingMenu::CreateSweetSpot);
+			static REL::Relocation<func_t> func{ REL::RelocationID(99345, 2249268) };  // VR: checked
+			return func(this);
 		}
 
 		// members

@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	struct XPChangeData;
+
 	class ActorValueInfo;
 	class BGSSoundDescriptorForm;
 	class TESQuest;
@@ -74,6 +76,17 @@ namespace RE
 			using func_t = decltype(&ShowRadioMessage);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1011474, 2222474) };  // VR: tested
 			return func(a_message);
+		}
+
+		/**
+		 * The HUD's quest completed message with the experience bar's change, as a finished quest shows it. Nothing for a quest
+		 * without a name. It gives no experience.
+		 */
+		inline void DisplayQuestComplete(TESQuest& a_quest, XPChangeData& a_xpChange)
+		{
+			using func_t = decltype(&DisplayQuestComplete);
+			static REL::Relocation<func_t> func{ REL::RelocationID(230534, 2222452) };  // VR: checked
+			return func(a_quest, a_xpChange);
 		}
 	}
 }

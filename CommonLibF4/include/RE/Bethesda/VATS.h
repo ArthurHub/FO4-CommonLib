@@ -51,6 +51,27 @@ namespace RE
 			std::uint64_t unk10;  // 10
 		};
 		static_assert(sizeof(ValidateStrangerLineOfSightGoalToOriginFunctor) == 0x18);
+
+		/**
+		 * Adds a_amount points to the player's critical meter, which fVATSCriticalChargeLimit (100) fill: a full one becomes a banked critical while there is room, and
+		 * a perk may give another.
+		 */
+		inline void IncreaseCriticalCharge(float a_amount, bool a_showMessage)
+		{
+			using func_t = decltype(&IncreaseCriticalCharge);
+			static REL::Relocation<func_t> func{ REL::VariantID(211103, 2237283, 0x106AFB0) };  // VR: checked
+			return func(a_amount, a_showMessage);
+		}
+
+		/**
+		 * Takes the critical the player uses: the full meter, else a banked one. A perk may fill it again.
+		 */
+		inline void SpendCriticalCharge()
+		{
+			using func_t = decltype(&SpendCriticalCharge);
+			static REL::Relocation<func_t> func{ REL::VariantID(702171, 2237304, 0x106B2E0) };  // VR: checked
+			return func();
+		}
 	}
 
 	class Actor;

@@ -149,6 +149,16 @@ namespace RE
 	struct BSTranslator
 	{
 	public:
+		/**
+		 * Adds one line to the translations: a key with its $, and its text.
+		 */
+		void AddTranslation(const BSFixedStringWCS& a_key, const BSFixedStringWCS& a_text)
+		{
+			using func_t = decltype(&BSTranslator::AddTranslation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(266342, 2299490) };  // VR: checked
+			return func(this, a_key, a_text);
+		}
+
 		// members
 		BSTHashMap<BSFixedStringWCS, BSFixedStringWCS> translationMap;  //00
 	};

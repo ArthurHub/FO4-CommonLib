@@ -1288,6 +1288,171 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(939220, 2194951) };  // VR: tested
 			return func(a_workshop, a_item, a_open);
 		}
+
+		/**
+		 * -1 when the settlement has less food than it needs, for the warning color of the workshop's bar; else 0.
+		 */
+		[[nodiscard]] inline std::int32_t GetFoodRating(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetFoodRating);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1414180, 2194893) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * GetFoodRating for water.
+		 */
+		[[nodiscard]] inline std::int32_t GetWaterRating(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetWaterRating);
+			static REL::Relocation<func_t> func{ REL::RelocationID(882323, 2194894) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * GetFoodRating for safety.
+		 */
+		[[nodiscard]] inline std::int32_t GetSafetyRating(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetSafetyRating);
+			static REL::Relocation<func_t> func{ REL::RelocationID(350226, 2194895) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * GetFoodRating for beds: -1 with fewer beds than settlers, the robots among them not counted.
+		 */
+		[[nodiscard]] inline std::int32_t GetBedsRating(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetBedsRating);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1400493, 2194896) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * ExtraData::powerRating, under the lock of the workshop's extra data; 0 without one.
+		 */
+		[[nodiscard]] inline std::int32_t GetPowerRating(TESObjectREFR& a_workshop)
+		{
+			using func_t = decltype(&GetPowerRating);
+			static REL::Relocation<func_t> func{ REL::VariantID(364026, 2194892, 0x1FE1E0) };  // VR: checked
+			return func(a_workshop);
+		}
+
+		/**
+		 * Opens a_workshop's build mode (StartWorkshop), or asks an open one to close. a_context isn't read.
+		 */
+		inline void ToggleWorkshopMode(const ContextData& a_context, TESObjectREFR* a_workshop)
+		{
+			using func_t = decltype(&ToggleWorkshopMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1331715, 2194903) };  // VR: checked
+			return func(a_context, a_workshop);
+		}
+
+		/**
+		 * The console's ScrapAll: scraps what can be in the open workshop or the one the player is in, puts what can only be stored into
+		 * the workshop, and counts both. It can't be taken back.
+		 */
+		inline void ScrapAll(std::uint32_t& a_scrapped, std::uint32_t& a_stored)
+		{
+			using func_t = decltype(&ScrapAll);
+			static REL::Relocation<func_t> func{ REL::RelocationID(301279, 2194876) };  // VR: checked
+			return func(a_scrapped, a_stored);
+		}
+
+		/**
+		 * Fills the hidden container that stands for the open workshop and those linked to it, which building draws from, anew.
+		 */
+		inline void RefillSharedWorkshopContainer()
+		{
+			using func_t = decltype(&RefillSharedWorkshopContainer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(957664, 2194977) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Has the wires tied to a_item follow it after a move; false when one would become too long.
+		 */
+		inline bool UpdateAttachedSplines(ContextData& a_context, TESObjectREFR* a_item)
+		{
+			using func_t = decltype(&UpdateAttachedSplines);
+			static REL::Relocation<func_t> func{ REL::RelocationID(43126, 2195157) };  // VR: checked
+			return func(a_context, a_item);
+		}
+
+		/**
+		 * Turns two of the player's look and move controls off while a held item is turned, and on again.
+		 */
+		inline void SetWorkshopAdjustInputMode(bool a_adjust)
+		{
+			using func_t = decltype(&SetWorkshopAdjustInputMode);
+			static REL::Relocation<func_t> func{ REL::VariantID(1065788, 2194904, 0x1FE930) };  // VR: checked
+			return func(a_adjust);
+		}
+
+		/**
+		 * Whether what is being placed is a wire.
+		 */
+		[[nodiscard]] inline bool IsPlacementItemWire()
+		{
+			using func_t = decltype(&IsPlacementItemWire);
+			static REL::Relocation<func_t> func{ REL::VariantID(1285369, 2195221, 0x22AAD0) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Whether the workshop offers to repair a_item: no actor but a turret, and not one with the keyword that forbids it.
+		 */
+		[[nodiscard]] inline bool ItemCanBeRepaired(TESObjectREFR* a_item)
+		{
+			using func_t = decltype(&ItemCanBeRepaired);
+			static REL::Relocation<func_t> func{ REL::VariantID(1305012, 2225019, 0xC0A0B0) };  // VR: checked
+			return func(a_item);
+		}
+
+		/**
+		 * Whether the held item may be put where it is without snapping; casts at the ground and what is around it.
+		 */
+		[[nodiscard]] inline bool CheckFreeMovePosition(ContextData& a_context)
+		{
+			using func_t = decltype(&CheckFreeMovePosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1340163, 2195217) };  // VR: checked
+			return func(a_context);
+		}
+
+		// How much of the size limit the open workshop has used: its drawn triangles and textures.
+		namespace Budget
+		{
+			/**
+			 * Counts a_item's 3D in. An actor counts only when it can't move, and a mannequin doesn't.
+			 */
+			inline void AddObject(TESObjectREFR& a_item)
+			{
+				using func_t = decltype(&AddObject);
+				static REL::Relocation<func_t> func{ REL::VariantID(1002706, 2195107, 0x214A00) };  // VR: checked
+				return func(a_item);
+			}
+
+			/**
+			 * Takes what AddObject counted for a_item back out.
+			 */
+			inline void RemoveObject(TESObjectREFR& a_item)
+			{
+				using func_t = decltype(&RemoveObject);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1161918, 2195108) };  // VR: checked
+				return func(a_item);
+			}
+
+			/**
+			 * Reads the limits and what is used from a_workshop's actor values, as opening it does.
+			 */
+			inline void Initialize(TESObjectREFR& a_workshop)
+			{
+				using func_t = decltype(&Initialize);
+				static REL::Relocation<func_t> func{ REL::VariantID(923255, 2195106, 0x214950) };  // VR: checked
+				return func(a_workshop);
+			}
+		}
 	}
 
 	namespace SplineUtils

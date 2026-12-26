@@ -898,4 +898,22 @@ namespace RE
 		std::int8_t*                                                   maxHeightData;            // 2C8
 	};
 	static_assert(sizeof(TESWorldSpace) == 0x2D0);
+
+	/**
+	 * The world map's camera mode. Only what a mod can call without the open map is declared.
+	 */
+	class WorldCameraMode
+	{
+	public:
+		/**
+		 * The worldspace the world map shows: the player's last one or the current one, up to its topmost parent; the Commonwealth
+		 * when there is none or it has no map terrain.
+		 */
+		[[nodiscard]] static TESWorldSpace* DetermineMapWorld()
+		{
+			using func_t = decltype(&WorldCameraMode::DetermineMapWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(392016, 2214960) };  // VR: checked
+			return func();
+		}
+	};
 }

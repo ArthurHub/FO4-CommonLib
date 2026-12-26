@@ -728,4 +728,27 @@ namespace RE
 	static_assert(offsetof(PipboyDataManager, statusData) == 0xBE0);
 	static_assert(sizeof(PipboyDataManager) == 0xD48);
 #endif
+
+	namespace nsPipboy_LocalMap
+	{
+		/**
+		 * The corners of the box around the player the local map draws, turned with the worldspace's map.
+		 */
+		inline void GetLoadedAreaExtents(NiPoint3& a_min, NiPoint3& a_max, bool a_unk3)
+		{
+			using func_t = decltype(&GetLoadedAreaExtents);
+			static REL::Relocation<func_t> func{ REL::RelocationID(274773, 2224091) };  // VR: checked
+			return func(a_min, a_max, a_unk3);
+		}
+
+		/**
+		 * Three corners of what the open local map's camera sees, in the world. Without a local map they stay as they are.
+		 */
+		inline void GetLocalMapCameraExtents(NiPoint3& a_leftTop, NiPoint3& a_rightTop, NiPoint3& a_leftBottom)
+		{
+			using func_t = decltype(&GetLocalMapCameraExtents);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1020638, 2224090) };  // VR: checked
+			return func(a_leftTop, a_rightTop, a_leftBottom);
+		}
+	}
 }

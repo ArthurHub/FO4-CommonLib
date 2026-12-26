@@ -126,6 +126,16 @@ namespace RE
 			return func(this, a_component);
 		}
 
+		/**
+		 * Loads the 3D of a quick key's item ahead, 0 to 11, so that it can be equipped without a wait.
+		 */
+		void QueueBufferedGeometry(std::int32_t a_slot)
+		{
+			using func_t = decltype(&FavoritesManager::QueueBufferedGeometry);
+			static REL::Relocation<func_t> func{ REL::RelocationID(687288, 2248748) };  // VR: checked
+			return func(this, a_slot);
+		}
+
 		// members
 		TESBoundObject*                                  storedFavTypes[12];         // 090
 		NiPointer<QueuedFile>                            bufferedFavGeometries[12];  // 0F0
