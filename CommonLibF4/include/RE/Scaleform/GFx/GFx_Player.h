@@ -728,6 +728,16 @@ namespace RE::Scaleform::GFx
 				return func(this, a_data, a_text, a_isHtml);
 			}
 
+			/**
+			 * Gives a display object the 2D matrix, and its position, scale and rotation by it. False for a value that is none.
+			 */
+			bool SetDisplayMatrix(void* a_data, const Render::Matrix2x4<float>& a_matrix)
+			{
+				using func_t = decltype(&ObjectInterface::SetDisplayMatrix);
+				static REL::Relocation<func_t> func{ REL::VariantID(22308, 2286573, 0x2159770) };  // VR: checked
+				return func(this, a_data, a_matrix);
+			}
+
 			// members
 			MovieImpl* movieRoot;  // 08
 		};

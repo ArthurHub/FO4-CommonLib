@@ -330,6 +330,16 @@ namespace RE
 			return func(this, a_text);
 		}
 
+		/**
+		 * Shows rolloverName with the text, which may hold HTML.
+		 */
+		void SetRolloverName(const char* a_text)
+		{
+			using func_t = decltype(&HUDRollover::SetRolloverName);
+			static REL::Relocation<func_t> func{ REL::VariantID(93253, 2222000, 0xAB7870) };  // VR: checked
+			return func(this, a_text);
+		}
+
 		// members
 		BSGFxShaderFXTarget rolloverName;         // 0F8 - RolloverName_tf
 		ButtonHintBar       buttonHintBar;        // 1A8 - ButtonHintBar_mc
@@ -849,8 +859,20 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::HUDCrosshair };
 		static constexpr auto VTABLE{ VTABLE::HUDCrosshair };
 
+		/**
+		 * Gives the crosshair the opacity of the setting fCrosshairAlphaPercent:Interface, when it isn't alphaPercent already.
+		 */
+		void UpdateAlpha()
+		{
+			using func_t = decltype(&HUDCrosshair::UpdateAlpha);
+			static REL::Relocation<func_t> func{ REL::VariantID(807159, 2220265, 0xA27740) };  // VR: checked
+			return func(this);
+		}
+
 		// members
-		std::uint8_t unkF8[0x538];  // F8
+		std::uint8_t unkF8[0x530];  // 0F8
+		float        alphaPercent;  // 628 - the opacity it has now
+		std::uint8_t unk62C[0x4];   // 62C
 	};
 	static_assert(sizeof(HUDCrosshair) == 0x630);
 
@@ -1509,6 +1531,16 @@ namespace RE
 		// override
 		virtual BSEventNotifyControl ProcessEvent(const HUDModeEvent& a_event, BSTEventSource<HUDModeEvent>* a_source) override;  // 01
 
+		/**
+		 * Finds the explosives near the player and sends where their indicators go. Once a frame.
+		 */
+		void UpdateHUDModel()
+		{
+			using func_t = decltype(&HUDExplosivesDataModel::UpdateHUDModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1454466, 2220406) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTValueEventSource<ExplosiveIndicatorResultEvent> currentIndicators;  // 08
 		HUDModes                                           validHUDModes;      // 38
@@ -1558,6 +1590,16 @@ namespace RE
 		virtual BSEventNotifyControl ProcessEvent(const ShowHUDMessageEvent& a_event, BSTEventSource<ShowHUDMessageEvent>* a_source) override;                        // 01
 		virtual BSEventNotifyControl ProcessEvent(const ClearHUDMessagesEvent& a_event, BSTEventSource<ClearHUDMessagesEvent>* a_source) override;                    // 01
 		virtual BSEventNotifyControl ProcessEvent(const HUDModeEvent& a_event, BSTEventSource<HUDModeEvent>* a_source) override;                                      // 01
+
+		/**
+		 * Shows the next message once the one before is over, and counts the held back ones down. Once a frame.
+		 */
+		void UpdateHUDModel()
+		{
+			using func_t = decltype(&HUDMessagesModel::UpdateHUDModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(7397, 2220746) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		BSTValueEventSource<HUDMessageDisplayDataEvent>                 nextMessage;                  // 020
@@ -1701,10 +1743,62 @@ namespace RE
 	struct CalculateCompassMarkersFunctor
 	{
 	public:
+		/**
+		 * Adds the reference to markers with its angle from where the camera looks; nothing for the player or once 48 are there.
+		 * Every marker of the compass comes through here.
+		 */
+		void CalculateCompassAngle(const ObjectRefHandle& a_ref, MarkerIconTypes a_icon, bool a_unk3, bool a_unk4)
+		{
+			using func_t = decltype(&CalculateCompassMarkersFunctor::CalculateCompassAngle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(915287, 2220615) };  // VR: checked
+			return func(this, a_ref, a_icon, a_unk3, a_unk4);
+		}
+
 		// members
 		BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48> markers;              // 00
 		BSTArray<std::uint32_t>                                    locationIndices;      // 38
 		std::uint32_t                                              locationUpdateIndex;  // 50
 	};
 	static_assert(sizeof(CalculateCompassMarkersFunctor) == 0x58);
+
+	/**
+	 * The name of a place as a widget of the HUD shows it for some seconds.
+	 */
+	class __declspec(novtable) FlashLocationText :
+		public HUDComponentBase  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FlashLocationText };
+		static constexpr auto VTABLE{ VTABLE::FlashLocationText };
+
+		/**
+		 * Shows the text at once, for some seconds.
+		 */
+		void ShowLocationText(const char* a_text)
+		{
+			using func_t = decltype(&FlashLocationText::ShowLocationText);
+			static REL::Relocation<func_t> func{ REL::RelocationID(889269, 2223245) };  // VR: checked
+			return func(this, a_text);
+		}
+
+		// members
+		ManualCountdownTimer timer;  // 0F8 - of the text shown
+		BSFixedString        text;   // 108 - the last one shown
+	};
+	static_assert(sizeof(FlashLocationText) == 0x110);
+
+	/**
+	 * The HUD's own FlashLocationText, "LeftMeters_mc.LocationText_mc.RegionText": it doesn't show a name again too soon.
+	 */
+	class __declspec(novtable) HUDLocationText :
+		public FlashLocationText  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDLocationText };
+		static constexpr auto VTABLE{ VTABLE::HUDLocationText };
+
+		// members
+		BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8> throttledNames;  // 110
+	};
+	static_assert(sizeof(HUDLocationText) == 0x148);
 }

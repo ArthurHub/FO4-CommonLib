@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	class TESTopicInfo;
+
 	class BGSScene;
 	class TESObjectREFR;
 
@@ -65,6 +67,17 @@ namespace RE
 			using func_t = decltype(&MenuTopicManager::SetSpeaker);
 			static REL::Relocation<func_t> func{ REL::RelocationID(888070, 2227152) };  // VR: tested
 			return func(this, a_speaker);
+		}
+
+		/**
+		 * Starts the dialogue menu's conversation with a_speaker: the reference becomes speaker, the menu opens and the player lowers
+		 * his weapon. False when it doesn't start, as while a crafting menu is open.
+		 */
+		bool Initialize(TESObjectREFR* a_speaker, bool a_cameraReady, TESTopicInfo* a_info, bool a_unk4)
+		{
+			using func_t = decltype(&MenuTopicManager::Initialize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(323804, 2227139) };  // VR: checked
+			return func(this, a_speaker, a_cameraReady, a_info, a_unk4);
 		}
 
 		// members

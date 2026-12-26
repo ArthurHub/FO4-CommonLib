@@ -2347,6 +2347,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether the player can travel to the map marker with this ID among the Pip-Boy's data; tells him why when he can't.
+		 */
+		[[nodiscard]] bool CheckFastTravel(std::uint32_t a_markerID)
+		{
+			using func_t = decltype(&PipboyMapMenu::CheckFastTravel);
+			static REL::Relocation<func_t> func{ REL::VariantID(465406, 2224072, 0xB91B80) };  // VR: checked
+			return func(this, a_markerID);
+		}
+
 		// members
 		BSScaleformExternalTexture worldMapTexture;                 // 18
 		Scaleform::GFx::Value      mapPageObj;                      // 30
@@ -2679,6 +2689,17 @@ namespace RE
 		{
 			using func_t = decltype(&ContainerMenu::TakeAllItems);
 			static REL::Relocation<func_t> func{ REL::VariantID(1323703, 2248619, 0x12E71E0) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Moves all of the player's junk to the container, as the button "store all junk" does. VR's menu has no such button and no
+		 * such function: don't call it there.
+		 */
+		void StoreAllJunk()
+		{
+			using func_t = decltype(&ContainerMenu::StoreAllJunk);
+			static REL::Relocation<func_t> func{ REL::VariantID(73456, 2248620, 0) };  // VR: broken (VR has none)
 			return func(this);
 		}
 
@@ -3416,6 +3437,17 @@ namespace RE
 			using func_t = decltype(&ExamineMenu::ShowInspectMenu);
 			static REL::Relocation<func_t> func{ REL::RelocationID(453340, 2223010) };  // VR: tested
 			return func(a_owner, a_item, a_stackID, a_unk4, a_unk5, a_unk6);
+		}
+
+		/**
+		 * Scraps one of the item a_index of the list, as the bench's scrap button does once confirmed: the components go to the
+		 * player and the lists are filled anew.
+		 */
+		void ScrapItem(std::uint32_t a_index)
+		{
+			using func_t = decltype(&ExamineMenu::ScrapItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(1016080, 2223003, 0xB39680) };  // VR: checked
+			return func(this, a_index);
 		}
 
 		// members
@@ -4518,6 +4550,16 @@ namespace RE
 
 		using StartMenuBase::GetMember;
 
+		/**
+		 * Greys out the menu's save and load entries while the game refuses to do so, saves in survival too.
+		 */
+		void CheckIfSaveLoadPossible()
+		{
+			using func_t = decltype(&PauseMenu::CheckIfSaveLoadPossible);
+			static REL::Relocation<func_t> func{ REL::VariantID(425422, 2223965, 0xB8ACC0) };  // VR: checked
+			return func(this);
+		}
+
 		// members, at 1.10.163's and VR's offsets
 		msvc::unique_ptr<BSGFxShaderFXTarget> helpTopicList;            // 228, VR 220
 		msvc::unique_ptr<BSGFxShaderFXTarget> helpPanelBrackets;        // 230, VR 228
@@ -4878,6 +4920,16 @@ namespace RE
 		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                   // 03
 		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
 		virtual void               PreDisplay() override;                                           // 05
+
+		/**
+		 * Fills the movie's list of the body parts of a_target the player can aim at, and the menu's own of them.
+		 */
+		void UpdatePartInfos(NiPointer<TESObjectREFR> a_target)
+		{
+			using func_t = decltype(&VATSMenu::UpdatePartInfos);
+			static REL::Relocation<func_t> func{ REL::VariantID(1496467, 2224765, 0xBF01B0) };  // VR: checked
+			return func(this, a_target);
+		}
 
 		// members
 		std::uint64_t unkE8;  // E8

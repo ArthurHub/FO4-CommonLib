@@ -10,6 +10,11 @@
 
 namespace RE
 {
+	namespace BSShaderUtil
+	{
+		struct SceneRenderState;
+	}
+
 	enum class UI_DEPTH_PRIORITY;
 
 	class BSGeometry;
@@ -411,6 +416,84 @@ namespace RE
 				using func_t = decltype(&Renderer::GetWorldPointFromScreenPoint);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1329675, 2222554) };  // VR: tested
 				return func(this, a_world, a_screen, a_depth, a_unk4);
+			}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			/**
+			 * Draws the renderer's own 3D (screenSSN's, or offscreenElement on its screen) into a render target of the engine's. For the
+			 * frame's own drawing; a_state is the state the renderers of a frame share, made without a camera or accumulator.
+			 */
+			void RenderMain(std::uint32_t a_renderTarget, BSShaderUtil::SceneRenderState& a_state)
+			{
+				using func_t = decltype(&Renderer::RenderMain);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xB035B0) };  // VR: checked
+				return func(this, a_renderTarget, a_state);
+			}
+#elif !defined(FALLOUT_CROSS_VR)
+			/**
+			 * Draws the renderer's own 3D (screenSSN's, or offscreenElement on its screen) into a render target of the engine's. For the
+			 * frame's own drawing.
+			 */
+			void RenderMain(std::uint32_t a_renderTarget)
+			{
+				using func_t = decltype(&Renderer::RenderMain);
+				static REL::Relocation<func_t> func{ REL::VariantID(495082, 2222567, 0) };  // VR: broken (VR's takes the state too)
+				return func(this, a_renderTarget);
+			}
+#endif
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			/**
+			 * Runs the effect of postfx over the offscreen image. a_state as RenderMain has it.
+			 */
+			void DrawPostFX(BSShaderUtil::SceneRenderState& a_state)
+			{
+				using func_t = decltype(&Renderer::DrawPostFX);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xB038F0) };  // VR: checked
+				return func(this, a_state);
+			}
+#elif !defined(FALLOUT_CROSS_VR)
+			/**
+			 * Runs the effect of postfx over the offscreen image.
+			 */
+			void DrawPostFX()
+			{
+				using func_t = decltype(&Renderer::DrawPostFX);
+				static REL::Relocation<func_t> func{ REL::VariantID(878870, 2222569, 0) };  // VR: broken (VR's takes the state too)
+				return func(this);
+			}
+#endif
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			/**
+			 * Draws a_object forward shaded, lit by the lights of a_scene, into the render target that is set. a_state as RenderMain has it.
+			 */
+			void DrawModelForward(NiAVObject* a_object, ShadowSceneNode* a_scene, NiCamera* a_camera, std::uint32_t a_renderTarget, BSShaderUtil::SceneRenderState& a_state)
+			{
+				using func_t = decltype(&Renderer::DrawModelForward);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xB04470) };  // VR: checked
+				return func(this, a_object, a_scene, a_camera, a_renderTarget, a_state);
+			}
+#elif !defined(FALLOUT_CROSS_VR)
+			/**
+			 * Draws a_object forward shaded, lit by the lights of a_scene, into the render target that is set.
+			 */
+			void DrawModelForward(NiAVObject* a_object, ShadowSceneNode* a_scene, NiCamera* a_camera, std::uint32_t a_renderTarget)
+			{
+				using func_t = decltype(&Renderer::DrawModelForward);
+				static REL::Relocation<func_t> func{ REL::VariantID(1525882, 2222571, 0) };  // VR: broken (VR's takes the state too)
+				return func(this, a_object, a_scene, a_camera, a_renderTarget);
+			}
+#endif
+
+			/**
+			 * Moves the lights of a_scene to their parameters; with a_needsSetup it makes them all anew first, and clears it.
+			 */
+			void UpdateLights(BSTArray<LightParams>& a_lights, ShadowSceneNode* a_scene, bool& a_needsSetup)
+			{
+				using func_t = decltype(&Renderer::UpdateLights);
+				static REL::Relocation<func_t> func{ REL::VariantID(990334, 2222580, 0xB04D60) };  // VR: checked
+				return func(this, a_lights, a_scene, a_needsSetup);
 			}
 
 			// members

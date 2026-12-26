@@ -5,6 +5,9 @@
 
 namespace RE
 {
+	class BSGeometry;
+	class NiCamera;
+
 	class BGSInventoryItem;
 	class BGSSoundDescriptorForm;
 	class EffectItem;
@@ -208,6 +211,27 @@ namespace RE
 			using func_t = decltype(&GetScreenPickRefraction);
 			static REL::Relocation<func_t> func{ REL::VariantID(847311, 2249728, 0x13465E0) };  // VR: tested
 			return func(a_u, a_v);
+		}
+
+		/**
+		 * The geometry PickScreen picks on: the screen of the Pip-Boy or of a terminal, set anew for each pick. Nothing holds it.
+		 */
+		inline void SetScreenPickGeometry(BSGeometry* a_screen)
+		{
+			using func_t = decltype(&SetScreenPickGeometry);
+			static REL::Relocation<func_t> func{ REL::VariantID(1458975, 2249729, 0x1346630) };  // VR: checked
+			return func(a_screen);
+		}
+
+		/**
+		 * Where the mouse cursor's ray hits the screen of SetScreenPickGeometry, for GetScreenPickUV and GetScreenPickRefraction. False
+		 * when it misses it. a_firstPerson takes the first person field of view.
+		 */
+		inline bool PickScreen(NiCamera* a_camera, bool a_firstPerson, float a_unk3, float a_unk4)
+		{
+			using func_t = decltype(&PickScreen);
+			static REL::Relocation<func_t> func{ REL::VariantID(315374, 2249730, 0x1346640) };  // VR: checked
+			return func(a_camera, a_firstPerson, a_unk3, a_unk4);
 		}
 	}
 
