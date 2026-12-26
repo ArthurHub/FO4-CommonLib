@@ -66,9 +66,9 @@ namespace RE
 			float strength;          // 00
 			float distance;          // 04
 			float range;             // 08
-			float vignetteRadius;    // 0C
-			float vignetteStrength;  // 10
-			float mode;              // 14
+			float mode;              // 0C - a whole number: DepthOfFieldMode in bits 0 and 1, the sky's flag in bit 2, the blur's radius above
+			float vignetteRadius;    // 10
+			float vignetteStrength;  // 14
 		};
 		static_assert(sizeof(DepthOfField) == 0x18);
 
