@@ -235,7 +235,7 @@ namespace RE
 		[[nodiscard]] float GetVolume() const
 		{
 			using func_t = decltype(&BSSoundHandle::GetVolume);
-			static REL::Relocation<func_t> func{ REL::RelocationID(688691, 2267056) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(688691, 2267056) };  // VR: tested
 			return func(this);
 		}
 
@@ -245,7 +245,7 @@ namespace RE
 		[[nodiscard]] LOOP_TYPE GetLoopType() const
 		{
 			using func_t = decltype(&BSSoundHandle::GetLoopType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(622751, 2267050) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(622751, 2267050) };  // VR: tested
 			return func(this);
 		}
 
@@ -255,7 +255,7 @@ namespace RE
 		[[nodiscard]] bool IsReady() const
 		{
 			using func_t = decltype(&BSSoundHandle::IsReady);
-			static REL::Relocation<func_t> func{ REL::RelocationID(926805, 2267063) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(926805, 2267063) };  // VR: tested
 			return func(this);
 		}
 
@@ -265,7 +265,7 @@ namespace RE
 		void SetPriority(std::uint8_t a_priority)
 		{
 			using func_t = decltype(&BSSoundHandle::SetPriority);
-			static REL::Relocation<func_t> func{ REL::RelocationID(605963, 2267077) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(605963, 2267077) };  // VR: tested
 			return func(this, a_priority);
 		}
 
@@ -275,7 +275,7 @@ namespace RE
 		bool SetBeamEnd(const NiPoint3& a_end)
 		{
 			using func_t = decltype(&BSSoundHandle::SetBeamEnd);
-			static REL::Relocation<func_t> func{ REL::RelocationID(567778, 2267065) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(567778, 2267065) };  // VR: tested
 			return func(this, a_end);
 		}
 
@@ -285,7 +285,7 @@ namespace RE
 		void SetFollowsListener(bool a_follow)
 		{
 			using func_t = decltype(&BSSoundHandle::SetFollowsListener);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1431146, 2267070) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1431146, 2267070) };  // VR: tested
 			return func(this, a_follow);
 		}
 
@@ -296,7 +296,7 @@ namespace RE
 		void SetEffectChain(const BSIAudioEffectChain* a_chain)
 		{
 			using func_t = decltype(&BSSoundHandle::SetEffectChain);
-			static REL::Relocation<func_t> func{ REL::RelocationID(342806, 2267054) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(342806, 2267054) };  // VR: tested
 			return func(this, a_chain);
 		}
 
@@ -306,7 +306,7 @@ namespace RE
 		void SetReverbIndex(std::uint8_t a_index)
 		{
 			using func_t = decltype(&BSSoundHandle::SetReverbIndex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(515611, 2267055) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(515611, 2267055) };  // VR: tested
 			return func(this, a_index);
 		}
 
@@ -317,7 +317,7 @@ namespace RE
 		void SetCompletionCallback(CompletionCallback_t a_callback, void* a_context)
 		{
 			using func_t = decltype(&BSSoundHandle::SetCompletionCallback);
-			static REL::Relocation<func_t> func{ REL::RelocationID(21409, 2267071) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(21409, 2267071) };  // VR: tested
 			return func(this, a_callback, a_context);
 		}
 
@@ -361,7 +361,7 @@ namespace RE
 		void FadeTo(bool a_exclusive, std::uint16_t a_attenuation, std::uint16_t a_milliseconds)
 		{
 			using func_t = decltype(&BSSoundCategoryHandle::FadeTo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(919698, 2267419) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(919698, 2267419) };  // VR: tested
 			return func(this, a_exclusive, a_attenuation, a_milliseconds);
 		}
 
@@ -372,7 +372,7 @@ namespace RE
 		void Pause(bool a_exclusive, std::uint16_t a_milliseconds)
 		{
 			using func_t = decltype(&BSSoundCategoryHandle::Pause);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1292780, 2267415) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1292780, 2267415) };  // VR: tested
 			return func(this, a_exclusive, a_milliseconds);
 		}
 
@@ -382,7 +382,7 @@ namespace RE
 		void Unpause(bool a_exclusive, std::uint16_t a_milliseconds)
 		{
 			using func_t = decltype(&BSSoundCategoryHandle::Unpause);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1199701, 2267416) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1199701, 2267416) };  // VR: tested
 			return func(this, a_exclusive, a_milliseconds);
 		}
 
@@ -393,7 +393,7 @@ namespace RE
 		void Mute(bool a_exclusive, std::uint16_t a_milliseconds)
 		{
 			using func_t = decltype(&BSSoundCategoryHandle::Mute);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1106268, 2267417) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1106268, 2267417) };  // VR: tested
 			return func(this, a_exclusive, a_milliseconds);
 		}
 
@@ -403,7 +403,7 @@ namespace RE
 		void Unmute(bool a_exclusive, std::uint16_t a_milliseconds)
 		{
 			using func_t = decltype(&BSSoundCategoryHandle::Unmute);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1012886, 2267418) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1012886, 2267418) };  // VR: tested
 			return func(this, a_exclusive, a_milliseconds);
 		}
 

@@ -1720,7 +1720,7 @@ namespace RE
 		void Display()
 		{
 			using func_t = decltype(&Inventory3DManager::Display);
-			static REL::Relocation<func_t> func{ REL::VariantID(475804, 2249085, 0x1306E70) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(475804, 2249085, 0x1306E70) };  // VR: tested
 			return func(this);
 		}
 
@@ -1730,7 +1730,7 @@ namespace RE
 		[[nodiscard]] bool GetModelAvailable()
 		{
 			using func_t = decltype(&Inventory3DManager::GetModelAvailable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1081279, 2249092) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1081279, 2249092) };  // VR: tested
 			return func(this);
 		}
 
@@ -1740,7 +1740,7 @@ namespace RE
 		[[nodiscard]] NiPoint3 GetModelTranslate()
 		{
 			using func_t = decltype(&Inventory3DManager::GetModelTranslate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(815475, 2249093) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(815475, 2249093) };  // VR: tested
 			return func(this);
 		}
 
@@ -1750,7 +1750,7 @@ namespace RE
 		[[nodiscard]] NiMatrix3 GetModelRotation()
 		{
 			using func_t = decltype(&Inventory3DManager::GetModelRotation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(722483, 2249094) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(722483, 2249094) };  // VR: tested
 			return func(this);
 		}
 
@@ -1760,7 +1760,7 @@ namespace RE
 		[[nodiscard]] float GetModelScale()
 		{
 			using func_t = decltype(&Inventory3DManager::GetModelScale);
-			static REL::Relocation<func_t> func{ REL::RelocationID(974177, 2249095) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(974177, 2249095) };  // VR: tested
 			return func(this);
 		}
 
@@ -1770,7 +1770,7 @@ namespace RE
 		void Zoom(float a_distance)
 		{
 			using func_t = decltype(&Inventory3DManager::Zoom);
-			static REL::Relocation<func_t> func{ REL::RelocationID(736185, 2249091) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(736185, 2249091) };  // VR: tested
 			return func(this, a_distance);
 		}
 
@@ -1781,7 +1781,7 @@ namespace RE
 		void HighlightPart(std::uint32_t a_part)
 		{
 			using func_t = decltype(&Inventory3DManager::HighlightPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1251271, 2249106) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1251271, 2249106) };  // VR: tested
 			return func(this, a_part);
 		}
 
@@ -1791,7 +1791,7 @@ namespace RE
 		void StoreModelPosition()
 		{
 			using func_t = decltype(&Inventory3DManager::StoreModelPosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(785034, 2249108) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(785034, 2249108) };  // VR: tested
 			return func(this);
 		}
 
@@ -1801,7 +1801,7 @@ namespace RE
 		void StoreModelXRotation()
 		{
 			using func_t = decltype(&Inventory3DManager::StoreModelXRotation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1396119, 2249109) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1396119, 2249109) };  // VR: tested
 			return func(this);
 		}
 
@@ -1972,7 +1972,7 @@ namespace RE
 		[[nodiscard]] TAG_FOR_SEARCH_RESULT ShouldShowTagForSearch()
 		{
 			using func_t = decltype(&WorkshopMenu::ShouldShowTagForSearch);
-			static REL::Relocation<func_t> func{ REL::VariantID(215177, 2225009, 0xC08190) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(215177, 2225009, 0xC08190) };  // VR: tested
 			return func(this);
 		}
 
@@ -2177,7 +2177,7 @@ namespace RE
 		static bool ReadItem(TESBoundObject* a_book, std::uint32_t a_handleID, std::uint32_t a_stackID, bool& a_taught)
 		{
 			using func_t = decltype(&PipboyInventoryMenu::ReadItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1273528, 2224168) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1273528, 2224168) };  // VR: tested
 			return func(a_book, a_handleID, a_stackID, a_taught);
 		}
 
@@ -2187,7 +2187,7 @@ namespace RE
 		void PopulateItemcard(PipboyObject* a_row, Scaleform::GFx::Value& a_card)
 		{
 			using func_t = decltype(&PipboyInventoryMenu::PopulateItemcard);
-			static REL::Relocation<func_t> func{ REL::RelocationID(284223, 2224165) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(284223, 2224165) };  // VR: tested
 			return func(this, a_row, a_card);
 		}
 
@@ -2548,7 +2548,7 @@ namespace RE
 		void UpdateList_Helper(InventoryUserUIInterface& a_inventory, BSTArray<const TESBoundObject*>& a_partial, Scaleform::GFx::Value& a_list, IValidFunc& a_valid, bool a_inContainer)
 		{
 			using func_t = decltype(&ContainerMenuBase::UpdateList_Helper);
-			static REL::Relocation<func_t> func{ REL::RelocationID(980079, 2222869) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(980079, 2222869) };  // VR: tested
 			return func(this, a_inventory, a_partial, a_list, a_valid, a_inContainer);
 		}
 
@@ -2558,7 +2558,7 @@ namespace RE
 		void SetContainerRef(const ObjectRefHandle& a_container)
 		{
 			using func_t = decltype(&ContainerMenuBase::SetContainerRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(679538, 2222851) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(679538, 2222851) };  // VR: tested
 			return func(this, a_container);
 		}
 
@@ -2568,7 +2568,7 @@ namespace RE
 		[[nodiscard]] static bool GetPlayerOwnsItem(const BGSInventoryItem& a_item)
 		{
 			using func_t = decltype(&ContainerMenuBase::GetPlayerOwnsItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1529226, 2222854) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1529226, 2222854) };  // VR: tested
 			return func(a_item);
 		}
 
@@ -4633,7 +4633,7 @@ namespace RE
 		void SetBookText()
 		{
 			using func_t = decltype(&BookMenu::SetBookText);
-			static REL::Relocation<func_t> func{ REL::RelocationID(347676, 2248512) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(347676, 2248512) };  // VR: tested
 			return func(this);
 		}
 
@@ -4643,7 +4643,7 @@ namespace RE
 		void AnimatePageFlip(bool a_forward)
 		{
 			using func_t = decltype(&BookMenu::AnimatePageFlip);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1370308, 2248513) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1370308, 2248513) };  // VR: tested
 			return func(this, a_forward);
 		}
 

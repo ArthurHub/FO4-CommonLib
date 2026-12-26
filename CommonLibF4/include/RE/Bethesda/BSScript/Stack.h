@@ -96,7 +96,7 @@ namespace RE
 			void DumpDebugInfo(ErrorLogger& a_logger)
 			{
 				using func_t = decltype(&Stack::DumpDebugInfo);
-				static REL::Relocation<func_t> func{ REL::RelocationID(225054, 2314689) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(225054, 2314689) };  // VR: tested
 				return func(this, a_logger);
 			}
 

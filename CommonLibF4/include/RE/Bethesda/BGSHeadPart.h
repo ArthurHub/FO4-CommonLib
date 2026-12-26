@@ -78,7 +78,7 @@ namespace RE
 		inline void HideShowHair(NiAVObject* a_hair, std::uint32_t a_slot, bool a_hide)
 		{
 			using func_t = decltype(&HideShowHair);
-			static REL::Relocation<func_t> func{ REL::RelocationID(832800, 2207349) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(832800, 2207349) };  // VR: tested
 			return func(a_hair, a_slot, a_hide);
 		}
 	}

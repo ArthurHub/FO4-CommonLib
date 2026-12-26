@@ -62,7 +62,7 @@ namespace RE
 		[[nodiscard]] static BSCubeMapCamera* Create()
 		{
 			using func_t = BSCubeMapCamera* (*)(void*);
-			static REL::Relocation<func_t> func{ REL::VariantID(941893, 2318825, 0x28988F0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(941893, 2318825, 0x28988F0) };  // VR: tested
 			const auto                     memory = aligned_alloc(0x10, REL::Module::IsVR() ? 0x270 : 0x1E0);
 			return memory ? func(memory) : nullptr;
 		}
@@ -73,7 +73,7 @@ namespace RE
 		void AddCubeMapScene(NiAVObject* a_scene)
 		{
 			using func_t = decltype(&BSCubeMapCamera::AddCubeMapScene);
-			static REL::Relocation<func_t> func{ REL::VariantID(1420188, 2213983, 0x7D4C40) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1420188, 2213983, 0x7D4C40) };  // VR: tested
 			return func(this, a_scene);
 		}
 

@@ -144,7 +144,7 @@ namespace RE
 		inline void PlayMenuSoundDescriptor(BGSSoundDescriptorForm* a_sound, bool a_useUIOutput)
 		{
 			using func_t = decltype(&PlayMenuSoundDescriptor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(602685, 2249708) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(602685, 2249708) };  // VR: tested
 			return func(a_sound, a_useUIOutput);
 		}
 
@@ -154,7 +154,7 @@ namespace RE
 		inline void SetText(Scaleform::GFx::Value& a_textField, const char* a_text, bool a_html, bool a_upperCase)
 		{
 			using func_t = decltype(&SetText);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1248145, 2249721) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1248145, 2249721) };  // VR: tested
 			return func(a_textField, a_text, a_html, a_upperCase);
 		}
 
@@ -164,7 +164,7 @@ namespace RE
 		inline void CreateManagedString(Scaleform::GFx::Movie& a_movie, Scaleform::GFx::Value* a_value, const char* a_text)
 		{
 			using func_t = decltype(&CreateManagedString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(916100, 2249720) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(916100, 2249720) };  // VR: tested
 			return func(a_movie, a_value, a_text);
 		}
 
@@ -175,7 +175,7 @@ namespace RE
 		[[nodiscard]] inline bool GetButtonHTMLFromUserEvent(const BSFixedStringCS& a_userEvent, BSStringT<char>& a_html, std::uint32_t a_size)
 		{
 			using func_t = decltype(&GetButtonHTMLFromUserEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(879232, 2249713, 879232, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(879232, 2249713, 879232, 0) };  // VR: tested
 			return func(a_userEvent, a_html, a_size);
 		}
 
@@ -185,7 +185,7 @@ namespace RE
 		[[nodiscard]] inline const char* GetHUDTextForCommandOnTarget(COMMAND_TYPE a_command, TESObjectREFR* a_target)
 		{
 			using func_t = decltype(&GetHUDTextForCommandOnTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(575205, 2249710) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(575205, 2249710) };  // VR: tested
 			return func(a_command, a_target);
 		}
 
@@ -196,7 +196,7 @@ namespace RE
 		[[nodiscard]] inline bool GetScreenPickUV(float& a_u, float& a_v)
 		{
 			using func_t = decltype(&GetScreenPickUV);
-			static REL::Relocation<func_t> func{ REL::VariantID(236009, 2249727, 0x1346590) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(236009, 2249727, 0x1346590) };  // VR: tested
 			return func(a_u, a_v);
 		}
 
@@ -206,7 +206,7 @@ namespace RE
 		[[nodiscard]] inline bool GetScreenPickRefraction(float& a_u, float& a_v)
 		{
 			using func_t = decltype(&GetScreenPickRefraction);
-			static REL::Relocation<func_t> func{ REL::VariantID(847311, 2249728, 0x13465E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(847311, 2249728, 0x13465E0) };  // VR: tested
 			return func(a_u, a_v);
 		}
 	}

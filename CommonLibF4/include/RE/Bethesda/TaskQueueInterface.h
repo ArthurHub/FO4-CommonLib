@@ -241,7 +241,7 @@ namespace RE
 		void QueueProcessWorkshopSwitchEvent(TESObjectREFR& a_workshop, TESObjectREFR& a_item, bool a_open)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueProcessWorkshopSwitchEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1141414, 2229304) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1141414, 2229304) };  // VR: tested
 			return func(this, a_workshop, a_item, a_open);
 		}
 

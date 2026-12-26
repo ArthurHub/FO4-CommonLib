@@ -23,7 +23,7 @@ namespace RE
 		[[nodiscard]] static NavMeshObstacleCoverManager* GetSingleton()
 		{
 			using func_t = decltype(&NavMeshObstacleCoverManager::GetSingleton);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1308718, 2192470) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1308718, 2192470) };  // VR: tested
 			return func();
 		}
 
@@ -33,7 +33,7 @@ namespace RE
 		[[nodiscard]] BSNavmeshObstacleCoverData* GetObstacleCoverData(const BSFixedString& a_model, std::uint32_t a_index)
 		{
 			using func_t = decltype(&NavMeshObstacleCoverManager::GetObstacleCoverData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(834246, 2196123) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(834246, 2196123) };  // VR: tested
 			return func(this, a_model, a_index);
 		}
 
@@ -44,7 +44,7 @@ namespace RE
 		[[nodiscard]] bool IsObstacle(TESBoundObject* a_object)
 		{
 			using func_t = decltype(&NavMeshObstacleCoverManager::IsObstacle);
-			static REL::Relocation<func_t> func{ REL::VariantID(982270, 2196120, 0x26CC60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(982270, 2196120, 0x26CC60) };  // VR: tested
 			return func(this, a_object);
 		}
 

@@ -318,7 +318,7 @@ namespace RE
 		inline void ChangeEyeTarget(std::uint32_t a_handle, const NiPointer<NiAVObject>& a_target)
 		{
 			using func_t = decltype(&ChangeEyeTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(740637, 2219238) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(740637, 2219238) };  // VR: tested
 			return func(a_handle, a_target);
 		}
 
@@ -328,7 +328,7 @@ namespace RE
 		inline void TrackTargetFor(std::uint32_t a_handle, float a_seconds)
 		{
 			using func_t = decltype(&TrackTargetFor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1137752, 2219240) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1137752, 2219240) };  // VR: tested
 			return func(a_handle, a_seconds);
 		}
 
@@ -338,7 +338,7 @@ namespace RE
 		inline void UpdateEyeTracking(float a_delta)
 		{
 			using func_t = decltype(&UpdateEyeTracking);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1217611, 2219241) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1217611, 2219241) };  // VR: tested
 			return func(a_delta);
 		}
 	}

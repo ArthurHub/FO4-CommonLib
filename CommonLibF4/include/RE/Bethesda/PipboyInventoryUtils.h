@@ -46,7 +46,7 @@ namespace RE
 		[[nodiscard]] inline std::int32_t GetComparisonDiff(float a_new, float a_old)
 		{
 			using func_t = decltype(&GetComparisonDiff);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1322834, 2225238) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1322834, 2225238) };  // VR: tested
 			return func(a_new, a_old);
 		}
 
@@ -57,7 +57,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t GetFilterFlag(const BGSInventoryItem* a_item, const BGSInventoryItem::Stack* a_stack)
 		{
 			using func_t = decltype(&GetFilterFlag);
-			static REL::Relocation<func_t> func{ REL::RelocationID(458973, 2225237) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(458973, 2225237) };  // VR: tested
 			return func(a_item, a_stack);
 		}
 
@@ -68,7 +68,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t GetEquipState(const BGSInventoryItem* a_item, const BGSInventoryItem::Stack* a_stack)
 		{
 			using func_t = decltype(&GetEquipState);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1443740, 2225236) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1443740, 2225236) };  // VR: tested
 			return func(a_item, a_stack);
 		}
 
@@ -78,7 +78,7 @@ namespace RE
 		[[nodiscard]] inline bool IsUnderwear(const TESBoundObject* a_object)
 		{
 			using func_t = decltype(&IsUnderwear);
-			static REL::Relocation<func_t> func{ REL::RelocationID(64819, 2225231) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(64819, 2225231) };  // VR: tested
 			return func(a_object);
 		}
 
@@ -88,7 +88,7 @@ namespace RE
 		[[nodiscard]] inline bool MatchesSlot(const TESObjectARMO* a_armor, PAPER_DOLL_ARMOR_SLOTS a_slot)
 		{
 			using func_t = decltype(&MatchesSlot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(106145, 2225228) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(106145, 2225228) };  // VR: tested
 			return func(a_armor, a_slot);
 		}
 	}

@@ -242,7 +242,7 @@ namespace RE
 		static bool PlayOneShot(BSSoundHandle& a_handle, BGSSoundDescriptorForm* a_descriptor, const NiPoint3& a_position, NiAVObject* a_objectToFollow, bool a_highPriority)
 		{
 			using func_t = decltype(&BGSAudio::PlayOneShot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(376497, 2228531) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(376497, 2228531) };  // VR: tested
 			return func(a_handle, a_descriptor, a_position, a_objectToFollow, a_highPriority);
 		}
 	};
@@ -344,7 +344,7 @@ namespace RE
 		[[nodiscard]] inline bool SoundDistanceTest(BGSSoundDescriptorForm& a_descriptor, TESObjectREFR& a_ref, const NiPoint3* a_position)
 		{
 			using func_t = decltype(&SoundDistanceTest);
-			static REL::Relocation<func_t> func{ REL::RelocationID(770802, 2226934) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(770802, 2226934) };  // VR: tested
 			return func(a_descriptor, a_ref, a_position);
 		}
 
@@ -355,7 +355,7 @@ namespace RE
 		inline void AddRemoveCategoryDucking(CategoryDuckingType a_type, bool a_add)
 		{
 			using func_t = decltype(&AddRemoveCategoryDucking);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1455887, 2227000) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1455887, 2227000) };  // VR: tested
 			return func(a_type, a_add);
 		}
 
@@ -366,7 +366,7 @@ namespace RE
 		inline void PushCategorySnapshot(const BGSSoundCategorySnapshot* a_snapshot, float a_seconds)
 		{
 			using func_t = decltype(&PushCategorySnapshot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1417110, 2226950) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1417110, 2226950) };  // VR: tested
 			return func(a_snapshot, a_seconds);
 		}
 
@@ -376,7 +376,7 @@ namespace RE
 		inline void RemoveCategorySnapshot(const BGSSoundCategorySnapshot* a_snapshot)
 		{
 			using func_t = decltype(&RemoveCategorySnapshot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(526131, 2226951) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(526131, 2226951) };  // VR: tested
 			return func(a_snapshot);
 		}
 
@@ -387,7 +387,7 @@ namespace RE
 		inline void SetReverbOverride(BGSReverbParameters* a_reverb)
 		{
 			using func_t = decltype(&SetReverbOverride);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1206534, 2226944) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1206534, 2226944) };  // VR: tested
 			return func(a_reverb);
 		}
 
@@ -397,7 +397,7 @@ namespace RE
 		inline void ClearReverbOverride()
 		{
 			using func_t = decltype(&ClearReverbOverride);
-			static REL::Relocation<func_t> func{ REL::RelocationID(408198, 2226945) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(408198, 2226945) };  // VR: tested
 			return func();
 		}
 
@@ -407,7 +407,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t QCurrentReverbClass()
 		{
 			using func_t = decltype(&QCurrentReverbClass);
-			static REL::Relocation<func_t> func{ REL::RelocationID(487728, 2226946) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(487728, 2226946) };  // VR: tested
 			return func();
 		}
 
@@ -417,7 +417,7 @@ namespace RE
 		[[nodiscard]] inline bool QCurrentSpaceIsExterior()
 		{
 			using func_t = decltype(&QCurrentSpaceIsExterior);
-			static REL::Relocation<func_t> func{ REL::RelocationID(874484, 2226941) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(874484, 2226941) };  // VR: tested
 			return func();
 		}
 
@@ -428,7 +428,7 @@ namespace RE
 		inline void LockAcousticSpace(bool a_lock)
 		{
 			using func_t = decltype(&LockAcousticSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1008936, 2226937) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1008936, 2226937) };  // VR: tested
 			return func(a_lock);
 		}
 
@@ -439,7 +439,7 @@ namespace RE
 		inline void PlayWeaponFireSounds(BGSSoundKeywordMapping& a_mapping, NiAVObject& a_object, BSSoundHandle& a_attack, BSSoundHandle& a_tail)
 		{
 			using func_t = decltype(&PlayWeaponFireSounds);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1085537, 2226949) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1085537, 2226949) };  // VR: tested
 			return func(a_mapping, a_object, a_attack, a_tail);
 		}
 
@@ -450,7 +450,7 @@ namespace RE
 		inline void CategorizeVoice(TESObjectREFR& a_speaker, BSSoundHandle& a_voice, BGSScene* a_scene, TESTopic* a_topic, const BGSSoundOutput* a_output)
 		{
 			using func_t = decltype(&CategorizeVoice);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1122067, 2226929) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1122067, 2226929) };  // VR: tested
 			return func(a_speaker, a_voice, a_scene, a_topic, a_output);
 		}
 
@@ -461,7 +461,7 @@ namespace RE
 		inline void PauseUnpauseAllAudio(bool a_pause, std::uint32_t a_milliseconds)
 		{
 			using func_t = decltype(&PauseUnpauseAllAudio);
-			static REL::Relocation<func_t> func{ REL::RelocationID(585985, 2226971) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(585985, 2226971) };  // VR: tested
 			return func(a_pause, a_milliseconds);
 		}
 
@@ -471,7 +471,7 @@ namespace RE
 		[[nodiscard]] inline bool QRadioCategoryPaused()
 		{
 			using func_t = decltype(&QRadioCategoryPaused);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1290526, 2226970) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1290526, 2226970) };  // VR: tested
 			return func();
 		}
 
@@ -482,7 +482,7 @@ namespace RE
 		inline void UpdateTimeSensitiveAudio()
 		{
 			using func_t = decltype(&UpdateTimeSensitiveAudio);
-			static REL::Relocation<func_t> func{ REL::RelocationID(455408, 2226932) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(455408, 2226932) };  // VR: tested
 			return func();
 		}
 	}

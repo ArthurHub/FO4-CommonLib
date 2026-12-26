@@ -89,7 +89,7 @@ namespace RE
 		void UpdateSubtitles()
 		{
 			using func_t = decltype(&SubtitleManager::UpdateSubtitles);
-			static REL::Relocation<func_t> func{ REL::VariantID(381778, 2249545, 0x1330870) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(381778, 2249545, 0x1330870) };  // VR: tested
 			return func(this);
 		}
 
@@ -100,7 +100,7 @@ namespace RE
 		void ApplyDistanceCheck()
 		{
 			using func_t = decltype(&SubtitleManager::ApplyDistanceCheck);
-			static REL::Relocation<func_t> func{ REL::RelocationID(779577, 2249552) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(779577, 2249552) };  // VR: tested
 			return func(this);
 		}
 
@@ -111,7 +111,7 @@ namespace RE
 		bool DisplayNextSubtitle()
 		{
 			using func_t = decltype(&SubtitleManager::DisplayNextSubtitle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(102120, 2249551) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(102120, 2249551) };  // VR: tested
 			return func(this);
 		}
 

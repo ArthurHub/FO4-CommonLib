@@ -306,7 +306,7 @@ namespace RE
 				std::uint32_t AttemptFunctionCall(Stack* a_stack, const BSTSmartPointer<IFuncCallQuery>& a_query, bool a_fromTasklet)
 				{
 					using func_t = decltype(&VirtualMachine::AttemptFunctionCall);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1500402, 2315231) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1500402, 2315231) };  // VR: tested
 					return func(this, a_stack, a_query, a_fromTasklet);
 				}
 
@@ -316,7 +316,7 @@ namespace RE
 				void ProcessResetQueue(float a_budget)
 				{
 					using func_t = decltype(&VirtualMachine::ProcessResetQueue);
-					static REL::Relocation<func_t> func{ REL::RelocationID(188657, 2315236) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(188657, 2315236) };  // VR: tested
 					return func(this, a_budget);
 				}
 
@@ -327,7 +327,7 @@ namespace RE
 				void ProcessMessageQueue(float a_budget, std::uint32_t& a_runningStacks, std::uint32_t& a_waitingMessages)
 				{
 					using func_t = decltype(&VirtualMachine::ProcessMessageQueue);
-					static REL::Relocation<func_t> func{ REL::RelocationID(412932, 2315237) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(412932, 2315237) };  // VR: tested
 					return func(this, a_budget, a_runningStacks, a_waitingMessages);
 				}
 

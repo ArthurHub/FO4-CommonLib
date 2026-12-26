@@ -1274,7 +1274,7 @@ namespace RE
 		inline void AddOtherContainers(BSScrapArray<NiPointer<TESObjectREFR>>& a_containers, BGSLocation* a_location, bool a_skipPlayer)
 		{
 			using func_t = decltype(&AddOtherContainers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(190731, 2195029) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(190731, 2195029) };  // VR: tested
 			return func(a_containers, a_location, a_skipPlayer);
 		}
 
@@ -1285,7 +1285,7 @@ namespace RE
 		inline void HandleReferenceEvent(TESObjectREFR& a_workshop, TESObjectREFR& a_item, bool a_open)
 		{
 			using func_t = decltype(&HandleReferenceEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(939220, 2194951) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(939220, 2194951) };  // VR: tested
 			return func(a_workshop, a_item, a_open);
 		}
 	}

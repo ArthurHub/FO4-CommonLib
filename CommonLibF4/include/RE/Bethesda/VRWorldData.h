@@ -31,7 +31,7 @@ namespace RE
 		[[nodiscard]] NiMatrix3 GetHmdRotation() const
 		{
 			using func_t = decltype(&VRWorldData::GetHmdRotation);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BA7C60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BA7C60) };  // VR: tested
 			return func(this);
 		}
 

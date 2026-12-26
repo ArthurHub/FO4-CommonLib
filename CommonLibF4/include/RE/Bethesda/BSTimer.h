@@ -62,7 +62,7 @@ namespace RE
 		void Disable()
 		{
 			using func_t = decltype(&BSTimer::Disable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(262971, 2267973) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(262971, 2267973) };  // VR: tested
 			return func(this);
 		}
 
@@ -72,7 +72,7 @@ namespace RE
 		void Enable()
 		{
 			using func_t = decltype(&BSTimer::Enable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1233803, 2267972) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1233803, 2267972) };  // VR: tested
 			return func(this);
 		}
 

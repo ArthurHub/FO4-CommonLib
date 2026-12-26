@@ -117,7 +117,7 @@ namespace RE
 		void GetGeometryOffset(NiPoint3& a_offset)
 		{
 			using func_t = decltype(&FirstPersonState::GetGeometryOffset);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1344794, 2248270) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1344794, 2248270) };  // VR: tested
 			return func(this, a_offset);
 		}
 

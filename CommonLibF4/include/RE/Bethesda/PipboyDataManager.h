@@ -377,7 +377,7 @@ namespace RE
 		void RepopulateItem(const BGSInventoryItem* a_item)
 		{
 			using func_t = decltype(&PipboyInventoryData::RepopulateItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1262242, 2225280) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1262242, 2225280) };  // VR: tested
 			return func(this, a_item);
 		}
 
@@ -387,7 +387,7 @@ namespace RE
 		void AddItemToData(const BGSInventoryItem* a_item, const BGSInventoryItem::Stack* a_stack, std::uint32_t a_stackID)
 		{
 			using func_t = decltype(&PipboyInventoryData::AddItemToData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(751629, 2225260) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(751629, 2225260) };  // VR: tested
 			return func(this, a_item, a_stack, a_stackID);
 		}
 
@@ -397,7 +397,7 @@ namespace RE
 		void RemoveItem(const BGSInventoryItem* a_item)
 		{
 			using func_t = decltype(&PipboyInventoryData::RemoveItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(992879, 2225285) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(992879, 2225285) };  // VR: tested
 			return func(this, a_item);
 		}
 

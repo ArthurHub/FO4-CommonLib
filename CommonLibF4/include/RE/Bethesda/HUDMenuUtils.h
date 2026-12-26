@@ -66,7 +66,7 @@ namespace RE
 		[[nodiscard]] inline float CalculatePercentRelativeToAdjustedMaximumValue(const ActorValueInfo& a_info)
 		{
 			using func_t = decltype(&CalculatePercentRelativeToAdjustedMaximumValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1550356, 2220013) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1550356, 2220013) };  // VR: tested
 			return func(a_info);
 		}
 	}

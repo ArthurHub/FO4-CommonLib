@@ -310,7 +310,7 @@ namespace RE
 		[[nodiscard]] static bool QInitialized()
 		{
 			using func_t = decltype(&BSAudioManager::QInitialized);
-			static REL::Relocation<func_t> func{ REL::VariantID(1556964, 2267095, 0x1B4C410) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1556964, 2267095, 0x1B4C410) };  // VR: tested
 			return func();
 		}
 
@@ -321,7 +321,7 @@ namespace RE
 		void GetSyncedPlaybackSoundHandle(BSSoundHandle& a_handle, const BSSoundHandle& a_leader, std::uint32_t a_usageFlags)
 		{
 			using func_t = decltype(&BSAudioManager::GetSyncedPlaybackSoundHandle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(420817, 2267107) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(420817, 2267107) };  // VR: tested
 			return func(this, a_handle, a_leader, a_usageFlags);
 		}
 
@@ -332,7 +332,7 @@ namespace RE
 		void Precache(const char* a_soundName, float a_distance, std::uint32_t a_usageFlags)
 		{
 			using func_t = decltype(&BSAudioManager::Precache);
-			static REL::Relocation<func_t> func{ REL::RelocationID(616909, 2267168) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(616909, 2267168) };  // VR: tested
 			return func(this, a_soundName, a_distance, a_usageFlags);
 		}
 
@@ -342,7 +342,7 @@ namespace RE
 		void PrecacheDescriptor(const BSISoundDescriptor& a_descriptor, float a_distance, std::uint32_t a_usageFlags, BSISoundDescriptor::ExtraResolutionData* a_data = nullptr)
 		{
 			using func_t = decltype(&BSAudioManager::PrecacheDescriptor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(696686, 2267169) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(696686, 2267169) };  // VR: tested
 			return func(this, a_descriptor, a_distance, a_usageFlags, a_data);
 		}
 
@@ -352,7 +352,7 @@ namespace RE
 		void StopMovingSounds(const NiAVObject* a_object, float a_seconds, std::uint32_t a_usageFlags)
 		{
 			using func_t = decltype(&BSAudioManager::StopMovingSounds);
-			static REL::Relocation<func_t> func{ REL::RelocationID(139764, 2267154) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(139764, 2267154) };  // VR: tested
 			return func(this, a_object, a_seconds, a_usageFlags);
 		}
 
@@ -362,7 +362,7 @@ namespace RE
 		void FollowedObjectSwap(const NiAVObject* a_old, const NiAVObject* a_new)
 		{
 			using func_t = decltype(&BSAudioManager::FollowedObjectSwap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(35557, 2267146) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(35557, 2267146) };  // VR: tested
 			return func(this, a_old, a_new);
 		}
 
@@ -373,7 +373,7 @@ namespace RE
 		void SetLocationOverride(const NiAVObject* a_object, const NiPoint3A& a_position)
 		{
 			using func_t = decltype(&BSAudioManager::SetLocationOverride);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1482307, 2267113) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1482307, 2267113) };  // VR: tested
 			return func(this, a_object, a_position);
 		}
 
@@ -383,7 +383,7 @@ namespace RE
 		void ClearLocationOverride(const NiAVObject* a_object)
 		{
 			using func_t = decltype(&BSAudioManager::ClearLocationOverride);
-			static REL::Relocation<func_t> func{ REL::RelocationID(72501, 2267114) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(72501, 2267114) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -394,7 +394,7 @@ namespace RE
 		void RegisterObjectOutputOverride(const NiAVObject* a_object, const BSISoundOutputModel* a_model)
 		{
 			using func_t = decltype(&BSAudioManager::RegisterObjectOutputOverride);
-			static REL::Relocation<func_t> func{ REL::RelocationID(645941, 2267109) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(645941, 2267109) };  // VR: tested
 			return func(this, a_object, a_model);
 		}
 
@@ -404,7 +404,7 @@ namespace RE
 		void UnRegisterObjectOutputOverride(const NiAVObject* a_object)
 		{
 			using func_t = decltype(&BSAudioManager::UnRegisterObjectOutputOverride);
-			static REL::Relocation<func_t> func{ REL::RelocationID(898014, 2267110) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(898014, 2267110) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -415,7 +415,7 @@ namespace RE
 		void SetOPMFrequencyOverride(const BSISoundOutputModel* a_model, float a_frequency)
 		{
 			using func_t = decltype(&BSAudioManager::SetOPMFrequencyOverride);
-			static REL::Relocation<func_t> func{ REL::RelocationID(445168, 2267111) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(445168, 2267111) };  // VR: tested
 			return func(this, a_model, a_frequency);
 		}
 
@@ -426,7 +426,7 @@ namespace RE
 		[[nodiscard]] bool GetOPMFrequencyOverride(const BSISoundOutputModel* a_model, float& a_frequency)
 		{
 			using func_t = decltype(&BSAudioManager::GetOPMFrequencyOverride);
-			static REL::Relocation<func_t> func{ REL::RelocationID(165846, 2267112) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(165846, 2267112) };  // VR: tested
 			return func(this, a_model, a_frequency);
 		}
 
@@ -436,7 +436,7 @@ namespace RE
 		[[nodiscard]] const NiPoint3& GetListenerFront()
 		{
 			using func_t = decltype(&BSAudioManager::GetListenerFront);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1269604, 2267158) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1269604, 2267158) };  // VR: tested
 			return func(this);
 		}
 

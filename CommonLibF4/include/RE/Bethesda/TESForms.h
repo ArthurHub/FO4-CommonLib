@@ -6253,7 +6253,7 @@ namespace RE
 		inline void GiveSpareChangeToPlayer(const BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* a_cost, BSScrapArray<BSTTuple<TESBoundObject*, std::uint32_t>>& a_consumed, TESObjectREFR* a_container, bool a_scaleCost)
 		{
 			using func_t = decltype(&GiveSpareChangeToPlayer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1266109, 2223089) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1266109, 2223089) };  // VR: tested
 			return func(a_cost, a_consumed, a_container, a_scaleCost);
 		}
 	}

@@ -134,7 +134,7 @@ namespace RE::BSResource::SDirectory2
 	inline bool Goto(Cursor& a_cursor, const ID& a_id)
 	{
 		using func_t = decltype(&Goto);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1164067, 2269314) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1164067, 2269314) };  // VR: tested
 		return func(a_cursor, a_id);
 	}
 
@@ -144,7 +144,7 @@ namespace RE::BSResource::SDirectory2
 	[[nodiscard]] inline bool Next(Cursor& a_cursor, ID& a_id, BSTSmartPointer<Stream>& a_stream)
 	{
 		using func_t = decltype(&Next);
-		static REL::Relocation<func_t> func{ REL::RelocationID(365910, 2269316) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(365910, 2269316) };  // VR: tested
 		return func(a_cursor, a_id, a_stream);
 	}
 
@@ -155,7 +155,7 @@ namespace RE::BSResource::SDirectory2
 	inline void ReplicateDirTo(const ID& a_from, const ID& a_to, bool a_extensionOnly, std::uint32_t a_extension)
 	{
 		using func_t = decltype(&ReplicateDirTo);
-		static REL::Relocation<func_t> func{ REL::RelocationID(338420, 2269319) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(338420, 2269319) };  // VR: tested
 		return func(a_from, a_to, a_extensionOnly, a_extension);
 	}
 }

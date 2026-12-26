@@ -507,7 +507,7 @@ namespace RE
 		static void SpawnMuzzleFlash(TESObjectREFR* a_shooter, Projectile* a_projectile)
 		{
 			using func_t = decltype(&MuzzleFlash::SpawnMuzzleFlash);
-			static REL::Relocation<func_t> func{ REL::RelocationID(962811, 2236923) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(962811, 2236923) };  // VR: tested
 			return func(a_shooter, a_projectile);
 		}
 
@@ -2091,7 +2091,7 @@ namespace RE
 		bool DoSetMoveMode(std::uint16_t a_mode)
 		{
 			using func_t = decltype(&ActorState::DoSetMoveMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(196994, 2231463) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(196994, 2231463) };  // VR: tested
 			return func(this, a_mode);
 		}
 
@@ -2101,7 +2101,7 @@ namespace RE
 		bool DoSetMoveModeBits(std::uint16_t a_bits)
 		{
 			using func_t = decltype(&ActorState::DoSetMoveModeBits);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1074248, 2231464) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1074248, 2231464) };  // VR: tested
 			return func(this, a_bits);
 		}
 
@@ -2111,7 +2111,7 @@ namespace RE
 		bool DoClearMoveModeBits(std::uint16_t a_bits)
 		{
 			using func_t = decltype(&ActorState::DoClearMoveModeBits);
-			static REL::Relocation<func_t> func{ REL::RelocationID(369439, 2231465) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(369439, 2231465) };  // VR: tested
 			return func(this, a_bits);
 		}
 
@@ -2121,7 +2121,7 @@ namespace RE
 		[[nodiscard]] bool IsHidingBehindCover() const
 		{
 			using func_t = decltype(&ActorState::IsHidingBehindCover);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1072562, 2245530) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1072562, 2245530) };  // VR: tested
 			return func(this);
 		}
 
@@ -4795,7 +4795,7 @@ namespace RE
 		[[nodiscard]] static bool CheckShouldHelp(Actor* a_actor, Actor* a_other)
 		{
 			using func_t = decltype(&Actor::CheckShouldHelp);
-			static REL::Relocation<func_t> func{ REL::RelocationID(435500, 2232218) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(435500, 2232218) };  // VR: tested
 			return func(a_actor, a_other);
 		}
 
