@@ -32,11 +32,12 @@ namespace RE
 	using hkBoolLL = std::uint64_t;
 
 	/**
-	 * The upper half of a float.
+	 * The upper half of a float: 7 bits of mantissa, so steps of up to 1/128 of the value.
 	 */
 	class hkHalf
 	{
 	public:
+		// The value cut toward zero, as the engine's plain assignment does it.
 		[[nodiscard]] float         ToFloat() const noexcept { return std::bit_cast<float>(static_cast<std::uint32_t>(static_cast<std::uint16_t>(value)) << 16); }
 		[[nodiscard]] static hkHalf FromFloat(float a_value) noexcept { return { static_cast<std::int16_t>(std::bit_cast<std::uint32_t>(a_value) >> 16) }; }
 
@@ -46,11 +47,38 @@ namespace RE
 	static_assert(sizeof(hkHalf) == 0x2);
 
 	/**
-	 * A positive float in one byte, in Havok's own code.
+	 * A positive float in one byte: an index in the engine's table of 256 values, about 7 % apart, from 0 and 0.01 up to
+	 * 999936. 255 stands for "no limit" where the field is one.
 	 */
 	class hkUFloat8
 	{
 	public:
+		/**
+		 * Sets the table's first value that isn't below a_value, or its last one.
+		 */
+		void Set(const float& a_value)
+		{
+			using func_t = decltype(&hkUFloat8::Set);
+			static REL::Relocation<func_t> func{ REL::RelocationID(882247, 2257406) };  // VR: checked
+			func(this, a_value);
+		}
+
+		[[nodiscard]] float ToFloat() const
+		{
+			const auto encoded = GetEncodedFloat(value);
+			return encoded ? std::bit_cast<float>((static_cast<std::uint32_t>(encoded) + 0x3B800) << 12) : 0.0F;
+		}
+
+		/**
+		 * The table's entry: a float of 5 bits of exponent and 11 of mantissa.
+		 */
+		[[nodiscard]] static std::uint16_t GetEncodedFloat(std::uint8_t a_index)
+		{
+			using func_t = decltype(&hkUFloat8::GetEncodedFloat);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1491162, 2258532) };  // VR: checked
+			return func(a_index);
+		}
+
 		// members
 		std::uint8_t value;  // 0
 	};

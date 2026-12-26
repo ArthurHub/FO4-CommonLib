@@ -75,44 +75,90 @@ namespace RE
 		 * Makes room for a_count elements, as the engine's hkArrayUtil does: from the container heap, with the elements
 		 * copied byte by byte. The calling thread needs a hkMemoryRouter, which the game's threads have.
 		 */
-		void reserve(size_type a_count)
+		void reserve(size_type a_count) { reserve(*hkContainerHeapAllocator::GetSingleton(), a_count); }
+
+		/**
+		 * The same from a_allocator, which has to be the one the array's memory is from. hkArray uses its own.
+		 */
+		void reserve(hkMemoryAllocator& a_allocator, size_type a_count)
 		{
 			if (a_count <= capacity()) {
 				return;
 			}
-			auto*        allocator = hkContainerHeapAllocator::GetSingleton();
 			std::int32_t bytes = a_count * static_cast<std::int32_t>(sizeof(T));
 			void*        memory = nullptr;
 			if ((static_cast<std::uint32_t>(_capacityAndFlags) & kDontDeallocateFlag) != 0) {
-				memory = allocator->BufAlloc(bytes);
+				memory = a_allocator.BufAlloc(bytes);
 				if (memory && _size > 0) {
 					std::memcpy(memory, static_cast<const void*>(_data), static_cast<std::size_t>(_size) * sizeof(T));
 				}
 			} else {
-				memory = allocator->BufRealloc(_data, capacity() * static_cast<std::int32_t>(sizeof(T)), bytes);
+				memory = a_allocator.BufRealloc(_data, capacity() * static_cast<std::int32_t>(sizeof(T)), bytes);
 			}
 			assert(memory);
 			_data = static_cast<T*>(memory);
 			_capacityAndFlags = bytes / static_cast<std::int32_t>(sizeof(T));
 		}
 
-		void push_back(const T& a_value)
+		void push_back(const T& a_value) { push_back(*hkContainerHeapAllocator::GetSingleton(), a_value); }
+
+		void push_back(hkMemoryAllocator& a_allocator, const T& a_value)
 		{
 			const T value(a_value);  // a_value may be an element of this array
 			if (_size == capacity()) {
-				reserve(_size > 0 ? _size * 2 : 1);
+				reserve(a_allocator, _size > 0 ? _size * 2 : 1);
 			}
 			std::construct_at(_data + _size, value);
 			++_size;
 		}
 
 		/**
-		 * Empties the array and gives its memory back to the container heap, if it is from there.
+		 * Makes the array a_count elements long: new ones are copies of a_value, the ones past the new end are destroyed. The
+		 * memory is never made smaller.
 		 */
-		void clear_and_deallocate()
+		void resize(size_type a_count, const T& a_value = T{}) { resize(*hkContainerHeapAllocator::GetSingleton(), a_count, a_value); }
+
+		void resize(hkMemoryAllocator& a_allocator, size_type a_count, const T& a_value = T{})
+		{
+			const T value(a_value);
+			if (a_count > capacity()) {
+				reserve(a_allocator, std::max(a_count, capacity() * 2));
+			}
+			for (; _size < a_count; ++_size) {
+				std::construct_at(_data + _size, value);
+			}
+			while (_size > a_count) {
+				pop_back();
+			}
+		}
+
+		void pop_back()
+		{
+			assert(_size > 0);
+			--_size;
+			std::destroy_at(_data + _size);
+		}
+
+		/**
+		 * Empties the array and keeps its memory.
+		 */
+		void clear()
+		{
+			while (_size > 0) {
+				pop_back();
+			}
+		}
+
+		/**
+		 * Empties the array and gives its memory back to the container heap, if it is from there. The elements aren't
+		 * destroyed: call clear first when they own something.
+		 */
+		void clear_and_deallocate() { clear_and_deallocate(*hkContainerHeapAllocator::GetSingleton()); }
+
+		void clear_and_deallocate(hkMemoryAllocator& a_allocator)
 		{
 			if ((static_cast<std::uint32_t>(_capacityAndFlags) & kDontDeallocateFlag) == 0 && _data) {
-				hkContainerHeapAllocator::GetSingleton()->BufFree(_data, capacity() * static_cast<std::int32_t>(sizeof(T)));
+				a_allocator.BufFree(_data, capacity() * static_cast<std::int32_t>(sizeof(T)));
 			}
 			_data = nullptr;
 			_size = 0;
@@ -125,11 +171,21 @@ namespace RE
 		size_type _capacityAndFlags{ static_cast<size_type>(kDontDeallocateFlag) };  // 0C
 	};
 
+	/**
+	 * An array that grows from the memory of Allocator: hkContainerHeapAllocator, hkContainerTempAllocator or
+	 * hkContainerDebugAllocator.
+	 */
 	template <class T, class Allocator = hkContainerHeapAllocator>
 	class hkArray :
 		public hkArrayBase<T>  // 00
 	{
 	public:
+		using size_type = typename hkArrayBase<T>::size_type;
+
+		void reserve(size_type a_count) { hkArrayBase<T>::reserve(*Allocator::GetSingleton(), a_count); }
+		void push_back(const T& a_value) { hkArrayBase<T>::push_back(*Allocator::GetSingleton(), a_value); }
+		void resize(size_type a_count, const T& a_value = T{}) { hkArrayBase<T>::resize(*Allocator::GetSingleton(), a_count, a_value); }
+		void clear_and_deallocate() { hkArrayBase<T>::clear_and_deallocate(*Allocator::GetSingleton()); }
 	};
 
 	template <class T, std::uint32_t N, class Allocator = hkContainerHeapAllocator>

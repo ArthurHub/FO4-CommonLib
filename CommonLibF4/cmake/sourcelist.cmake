@@ -621,11 +621,13 @@ set(SOURCES
 	include/RE/Havok/hkFileSystem.h
 	include/RE/Havok/hkFloat16.h
 	include/RE/Havok/hkFourTransposedPointsf.h
+	include/RE/Havok/hkFreeList.h
 	include/RE/Havok/hkFreeListArray.h
 	include/RE/Havok/hkGeometry.h
 	include/RE/Havok/hkGeometryUtils.h
 	include/RE/Havok/hkHandle.h
 	include/RE/Havok/hkHardwareInfo.h
+	include/RE/Havok/hkHeap.h
 	include/RE/Havok/hkIArchive.h
 	include/RE/Havok/hkImage.h
 	include/RE/Havok/hkIndexedTransformSet.h
@@ -634,6 +636,7 @@ set(SOURCES
 	include/RE/Havok/hkIstream.h
 	include/RE/Havok/hkLifoAllocator.h
 	include/RE/Havok/hkLoader.h
+	include/RE/Havok/hkLocalArray.h
 	include/RE/Havok/hkLocalFrame.h
 	include/RE/Havok/hkLocalFrameCollector.h
 	include/RE/Havok/hkLocalFrameGroup.h
