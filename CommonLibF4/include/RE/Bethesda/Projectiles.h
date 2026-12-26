@@ -14,6 +14,10 @@
 
 namespace RE
 {
+	class BGSMaterialType;
+	class CFilter;
+	class TESFaction;
+
 	enum class COL_LAYER : std::uint32_t;
 
 	// What becomes of a projectile that hits.
@@ -236,6 +240,39 @@ namespace RE
 			using func_t = decltype(&Projectile::HavokDetached);
 			static REL::Relocation<func_t> func{ REL::VariantID(1332888, 2236976, 0x1050830) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * The material the projectile hit: an actor's by the limb, or by a_node or the bone nearest a_position for kNone; else the
+		 * body's. Null for none.
+		 */
+		[[nodiscard]] BGSMaterialType* GetMaterialAtImpact(TESObjectREFR* a_hit, const NiPoint3& a_position, CFilter a_filter, hknpBodyId a_body, std::uint32_t a_shapeKey, NiNode* a_node, BGSBodyPartDefs::LIMB_ENUM a_limb)
+		{
+			using func_t = decltype(&Projectile::GetMaterialAtImpact);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1176004, 2237041) };  // VR: checked
+			return func(this, a_hit, a_position, a_filter, a_body, a_shapeKey, a_node, a_limb);
+		}
+
+		/**
+		 * Whether a mine goes off for a_target: not for the dead, its owner, his friends or a_faction, unless a setting says
+		 * everyone.
+		 */
+		[[nodiscard]] bool GetMineReactsToTarget(Actor* a_target, Actor* a_owner, TESFaction* a_faction)
+		{
+			using func_t = decltype(&Projectile::GetMineReactsToTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(686956, 2237019) };  // VR: checked
+			return func(this, a_target, a_owner, a_faction);
+		}
+
+		/**
+		 * Whether a_projectile stops at the body it met: not at triggers, its shooter or what its data lets it through. Hook it to
+		 * let a shot pass.
+		 */
+		[[nodiscard]] static bool IsValidImpact(TESObjectREFR* a_hit, CFilter a_filter, Projectile* a_projectile, hknpBodyId a_body)
+		{
+			using func_t = decltype(&Projectile::IsValidImpact);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1509644, 2237061) };  // VR: checked
+			return func(a_hit, a_filter, a_projectile, a_body);
 		}
 
 		// members

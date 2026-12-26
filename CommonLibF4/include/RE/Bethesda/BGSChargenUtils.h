@@ -291,6 +291,46 @@ namespace RE
 			return editors.get()[*index];
 		}
 
+		/**
+		 * Sets the edited NPC's body weights (thin, muscular, large), which show at the next update.
+		 */
+		void SetWeight(const NiPoint3& a_weight)
+		{
+			using func_t = decltype(&BGSChargenUtils::SetWeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(243433, 2227273) };  // VR: checked
+			return func(this, a_weight);
+		}
+
+		/**
+		 * Gives the edited NPC the head part at a_index of headParts[a_type] in place of the one of that type; past the end, none.
+		 */
+		void SetHeadPart(BGSHeadPart::HeadPartType a_type, std::uint32_t a_index)
+		{
+			using func_t = decltype(&BGSChargenUtils::SetHeadPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(39956, 2227288) };  // VR: checked
+			return func(this, a_type, a_index);
+		}
+
+		/**
+		 * Gives the edited NPC the skin of a_index in complexions; nothing past the end.
+		 */
+		void SetComplexion(std::uint32_t a_index)
+		{
+			using func_t = decltype(&BGSChargenUtils::SetComplexion);
+			static REL::Relocation<func_t> func{ REL::VariantID(319852, 2227285, 0xCF4B40) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		 * Sets how much of a preset of a face region (a bone region's ID) the edited NPC has, from 0 to 1.
+		 */
+		void SetFacialMorphPresetValue(std::uint32_t a_region, std::uint32_t a_preset, float a_value)
+		{
+			using func_t = decltype(&BGSChargenUtils::SetFacialMorphPresetValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(44655, 2227308) };  // VR: checked
+			return func(this, a_region, a_preset, a_value);
+		}
+
 		// members
 		Actor*                                                                            targetActor;                                                // 058
 		TESNPC*                                                                           targetNPC;                                                  // 060
@@ -348,6 +388,46 @@ namespace RE
 			using func_t = decltype(&LooksMenu::InitializeBoneRegions);
 			static REL::Relocation<func_t> func{ REL::RelocationID(513878, 2223356) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * SetHeadPart of the current editor, kept for later while the face still loads. False when a_index is the part's already.
+		 */
+		bool ChangeHeadPart(BGSHeadPart::HeadPartType a_type, std::uint32_t a_index)
+		{
+			using func_t = decltype(&LooksMenu::ChangeHeadPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520095, 2223357) };  // VR: checked
+			return func(this, a_type, a_index);
+		}
+
+		/**
+		 * SetFacialMorphPresetValue of the current editor for its chosen preset, kept for later while the face still loads.
+		 */
+		void ChangePresetIntensity(std::uint32_t a_region, float a_value)
+		{
+			using func_t = decltype(&LooksMenu::ChangePresetIntensity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1240279, 2223358) };  // VR: checked
+			return func(this, a_region, a_value);
+		}
+
+		/**
+		 * Turns the camera round the body by a_delta of its whole way, which goes from 0 to 1.
+		 */
+		void MoveAroundBody(float a_delta)
+		{
+			using func_t = decltype(&LooksMenu::MoveAroundBody);
+			static REL::Relocation<func_t> func{ REL::RelocationID(639497, 2223361) };  // VR: checked
+			return func(this, a_delta);
+		}
+
+		/**
+		 * Turns the edited character's head by the two angles. VR has no such function.
+		 */
+		void MoveHead(float a_yaw, float a_pitch)
+		{
+			using func_t = decltype(&LooksMenu::MoveHead);
+			static REL::Relocation<func_t> func{ REL::VariantID(1423371, 2223362, 0) };  // VR: broken (VR has none)
+			return func(this, a_yaw, a_pitch);
 		}
 
 		// members

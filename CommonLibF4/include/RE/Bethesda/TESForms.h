@@ -30,6 +30,8 @@
 
 namespace RE
 {
+	class BSEffectShaderData;
+
 	struct TESRegionList;
 	class TESGrassAreaParam;
 	class TESForm;
@@ -3963,6 +3965,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESEffectShader };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kEFSH };
 
+		/**
+		 * Puts the shader effect a_data on every geometry under a_object. ShaderReferenceEffect does it for a reference.
+		 */
+		void StartEffectShader(NiAVObject* a_object, BSEffectShaderData* a_data, bool a_unk3)
+		{
+			using func_t = decltype(&TESEffectShader::StartEffectShader);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112429, 2197967) };  // VR: checked
+			return func(this, a_object, a_data, a_unk3);
+		}
+
 		// members
 		EffectShaderData      data;                  // 050
 		TESTexture            textureShaderTexture;  // 0F8
@@ -3980,6 +3992,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSDebris };
 		static constexpr auto VTABLE{ VTABLE::BGSDebris };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kDEBR };
+
+		/**
+		 * Throws a_count pieces of the debris at a_position in a_cell; a_ref is what breaks, or null.
+		 */
+		void SpawnDebris(TESObjectCELL* a_cell, const NiPoint3& a_position, std::uint32_t a_count, float a_scale, TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&BGSDebris::SpawnDebris);
+			static REL::Relocation<func_t> func{ REL::RelocationID(794080, 2197355) };  // VR: checked
+			return func(this, a_cell, a_position, a_count, a_scale, a_ref);
+		}
 
 		// members
 		BSSimpleList<BGSDebrisData*> dataList;  // 28

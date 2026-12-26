@@ -322,6 +322,16 @@ namespace RE
 		};
 		static_assert(sizeof(GameData) == 0x4);
 
+		/**
+		 * Marks the effect at a_index as known to the player, in the save too.
+		 */
+		void SetIngredientEffectLearned(std::uint32_t a_index)
+		{
+			using func_t = decltype(&IngredientItem::SetIngredientEffectLearned);
+			static REL::Relocation<func_t> func{ REL::RelocationID(273133, 2189765) };  // VR: checked
+			return func(this, a_index);
+		}
+
 		// members
 		MagicItem::Data data;      // 178
 		GameData        gamedata;  // 180

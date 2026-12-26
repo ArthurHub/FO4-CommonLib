@@ -112,6 +112,16 @@ namespace RE
 				BSFixedString                                             maskTextureName;
 				std::uint32_t                                             defaultIndex;
 				BSTArray<BGSCharacterTint::Template::Palette::ColorValue> colorValues;
+
+				/**
+				 * The color of the palette's default entry, white without one.
+				 */
+				[[nodiscard]] std::uint32_t GetDefaultColor() const
+				{
+					using func_t = decltype(&Palette::GetDefaultColor);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1121706, 2196548) };  // VR: checked
+					return func(this);
+				}
 			};
 			static_assert(sizeof(Palette) == 0x48);
 

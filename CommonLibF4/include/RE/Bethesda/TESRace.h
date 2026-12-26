@@ -149,6 +149,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether a_headPart is one of the race's own for a_sex, which an NPC without another has.
+		 */
+		[[nodiscard]] bool GetHasDefaultHeadPart(SEX a_sex, BGSHeadPart* a_headPart)
+		{
+			using func_t = decltype(&TESRace::GetHasDefaultHeadPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(439744, 2208131) };  // VR: checked
+			return func(this, a_sex, a_headPart);
+		}
+
 		// members
 		TESModel                                              skeletonModel[2];             // 0C0
 		TESModel                                              skeletonChargenModel[2];      // 120

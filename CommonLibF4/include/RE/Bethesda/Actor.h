@@ -2049,6 +2049,17 @@ namespace RE
 			return func(this, a_item, a_caster, a_effect);
 		}
 
+		/**
+		 * Dispels the active effects that came from a_source, as an enchanted item's when it is taken off. They leave the list at
+		 * its next update; a_force is ActiveEffect::Dispel's.
+		 */
+		void DispelFromSource(TESBoundObject* a_source, bool a_force)
+		{
+			using func_t = decltype(&MagicTarget::DispelFromSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(619076, 2226380) };  // VR: checked
+			return func(this, a_source, a_force);
+		}
+
 		// members
 		virtual ~MagicTarget();  // 00
 

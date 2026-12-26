@@ -3534,6 +3534,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Puts the explosion's decals on what is around it, after its forces when those are due.
+		 */
+		void ApplyImpactDecals()
+		{
+			using func_t = decltype(&Explosion::ApplyImpactDecals);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1540997, 2236666) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		hknpClosestUniqueBodyIdHitCollector collector;           // 110
 		void*                               explosionDBHandle;   // 520 - TODO

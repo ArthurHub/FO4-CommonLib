@@ -54,6 +54,16 @@ namespace RE
 
 		[[nodiscard]] bool IsExtraPart() const noexcept { return flags.all(Flag::kExtraPart); }
 
+		/**
+		 * Whether a face has one part of a_type only: true for all but kMisc, kScar and kMeatcaps.
+		 */
+		[[nodiscard]] static bool GetMustHeadPartBeUnique(HeadPartType a_type)
+		{
+			using func_t = decltype(&BGSHeadPart::GetMustHeadPartBeUnique);
+			static REL::Relocation<func_t> func{ REL::RelocationID(781692, 2206355) };  // VR: checked
+			return func(a_type);
+		}
+
 		// members
 		REX::EnumSet<Flag, std::uint8_t>         flags;              // 070
 		REX::EnumSet<HeadPartType, std::int32_t> type;               // 074

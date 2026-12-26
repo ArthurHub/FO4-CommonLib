@@ -14,6 +14,9 @@
 
 namespace RE
 {
+	class BGSExplosion;
+	class TESObjectWEAP;
+
 	enum class ACTOR_COMBAT_STATE : std::int32_t;
 	enum class ACTOR_LIFE_STATE;
 	enum class CrosshairMode;
@@ -1026,6 +1029,27 @@ namespace RE
 		{
 			using func_t = decltype(&HitData::AdjustAttackDamage);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1364261, 2236864) };  // VR: tested
+			return func(this);
+		}
+
+		/**
+		 * Fills the hit of an explosion on a_target: a_damage times a_mult, then what criticals, resistances and difficulty make of
+		 * it. a_attacker may be null.
+		 */
+		void InitializeExplosionData(Actor* a_attacker, Actor* a_target, const BGSObjectInstanceT<TESObjectWEAP>& a_weapon, BGSExplosion& a_explosion, float a_damage, float a_mult)
+		{
+			using func_t = decltype(&HitData::InitializeExplosionData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(568163, 2236849) };  // VR: checked
+			return func(this, a_attacker, a_target, a_weapon, a_explosion, a_damage, a_mult);
+		}
+
+		/**
+		 * Multiplies the damage by the hit body part's own, as a headshot's. Nothing without a damaged limb.
+		 */
+		void MultLimbDamage()
+		{
+			using func_t = decltype(&HitData::MultLimbDamage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1300407, 2236872) };  // VR: checked
 			return func(this);
 		}
 

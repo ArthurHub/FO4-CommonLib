@@ -293,6 +293,16 @@ namespace RE
 			return func(this, a_data);
 		}
 
+		/**
+		 * Works the face's expression into the vertices of the head shapes; with a_force also when it didn't change.
+		 */
+		void UpdateAllChildrenMorphData(bool a_force)
+		{
+			using func_t = decltype(&BSFaceGenNiNode::UpdateAllChildrenMorphData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(213436, 2209481) };  // VR: checked
+			return func(this, a_force);
+		}
+
 		// members
 		std::uint8_t unk140[0x50];  // 140 (VR 180)
 	};
