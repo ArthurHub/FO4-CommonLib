@@ -190,21 +190,21 @@ namespace RE
 		BSTArray<TESFile*> savedFiles;       // 000 - the save's plugins, in the save's load order
 		BSTArray<TESFile*> savedSmallFiles;  // 018 - and its light plugins
 #endif
-		BGSSaveLoadFormIDMap                     worldspaceFormIDMap;           // 030, VR 200 (1D0 higher from here on)
-		BSTHashMap<std::uint32_t, ActorHandle>   queuedInitPackageLocations;    // 098
-		BSTArray<ObjectRefHandle>                queuedMoveToEditorLocation;    // 0C8
-		std::byte                                referencesMap[0x178 - 0x0E0];  // 0E0 - BGSSaveLoadReferencesMap
-		BSTHashMap<std::uint32_t, std::uint32_t> changedFormIDs;                // 178 - a form ID of the save to the one it has now
-		std::byte                                reconstructForms[0x80];        // 1A8 - BGSReconstructFormsInAllFilesMap
-		std::byte                                queuedSubBuffers[0x90];        // 228 - BGSSaveLoadQueuedSubBufferMap
-		BGSSaveLoadFormIDMap                     formIDMap;                     // 2B8
-		BSTArray<char*>                          history;                       // 320 - notes, one a save or load
-		BSTArray<BGSLoadFormData*>               formData;                      // 338
-		BGSSaveLoadChangesMap*                   changesMap;                    // 350
-		BGSSaveLoadChangesMap*                   oldChangesMap;                 // 358
-		std::uint32_t                            globalFlags;                   // 360
-		std::uint8_t                             currentMinorVersion;           // 364 - of the save being loaded, FF for none
-		BSFixedString                            savedGameVersion;              // 368 - 1.11.x has one more byte behind it
+		BGSSaveLoadFormIDMap                     worldspaceFormIDMap;         // 030, VR 200 (1D0 higher from here on)
+		BSTHashMap<std::uint32_t, ActorHandle>   queuedInitPackageLocations;  // 098
+		BSTArray<ObjectRefHandle>                queuedMoveToEditorLocation;  // 0C8
+		BGSSaveLoadReferencesMap                 referencesMap;               // 0E0
+		BSTHashMap<std::uint32_t, std::uint32_t> changedFormIDs;              // 178 - a form ID of the save to the one it has now
+		std::byte                                reconstructForms[0x80];      // 1A8 - BGSReconstructFormsInAllFilesMap
+		std::byte                                queuedSubBuffers[0x90];      // 228 - BGSSaveLoadQueuedSubBufferMap
+		BGSSaveLoadFormIDMap                     formIDMap;                   // 2B8
+		BSTArray<char*>                          history;                     // 320 - notes, one a save or load
+		BSTArray<BGSLoadFormData*>               formData;                    // 338
+		BGSSaveLoadChangesMap*                   changesMap;                  // 350
+		BGSSaveLoadChangesMap*                   oldChangesMap;               // 358
+		std::uint32_t                            globalFlags;                 // 360
+		std::uint8_t                             currentMinorVersion;         // 364 - of the save being loaded, FF for none
+		BSFixedString                            savedGameVersion;            // 368 - 1.11.x has one more byte behind it
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(offsetof(BGSSaveLoadGame, formIDMap) == 0x488);
