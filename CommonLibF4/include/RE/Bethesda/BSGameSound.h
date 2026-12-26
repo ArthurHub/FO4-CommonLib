@@ -1,9 +1,15 @@
 #pragma once
 
+#include "RE/Bethesda/BSResource/BSResourceEnums.h"
+#include "RE/NetImmerse/NiPoint.h"
+
 namespace RE
 {
+	class BSISoundCategory;
+	class BSISoundOutputModel;
+
 	/**
-	 * A class of the engine's. Its fields are not mapped.
+	 * One sound that plays. The audio thread owns and changes it: from any other, go through BSSoundHandle.
 	 */
 	class __declspec(novtable) BSGameSound
 	{
@@ -65,7 +71,34 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk08[0xC0];  // 08
+		std::byte            unk08[0x28];           // 08 - a BSTSmallArray
+		NiPoint3             lineEnd;               // 30 - BSSoundHandle::SetBeamEnd
+		NiPoint3             emitterPosition;       // 3C
+		BSResource::ID       resourceID;            // 48
+		void*                messageList[2];        // 58 - head and tail of the messages waiting for it
+		void*                source;                // 68
+		BSISoundCategory*    category;              // 70
+		BSISoundOutputModel* outputModel;           // 78
+		void*                effectChain;           // 80
+		std::uint64_t        unk88;                 // 88
+		std::uint32_t        soundID;               // 90 - as in BSSoundHandle
+		std::uint32_t        outputFlags;           // 94
+		std::uint32_t        flags;                 // 98
+		std::uint32_t        unk9C;                 // 9C
+		std::uint32_t        unkA0;                 // A0
+		float                volume;                // A4
+		float                distance;              // A8 - to the listener; FLT_MAX until it is worked out
+		float                initialFrequency;      // AC
+		float                frequencyModifier;     // B0
+		std::uint16_t        staticAttenuation;     // B4 - the descriptor's
+		std::uint16_t        unkB6;                 // B6 - more attenuation
+		std::uint16_t        unkB8;                 // B8
+		std::uint16_t        unkBA;                 // BA - more attenuation
+		std::uint8_t         frequencyPct;          // BC
+		std::uint8_t         frequencyVariancePct;  // BD
+		std::uint8_t         priority;              // BE
+		std::uint8_t         unkBF;                 // BF
+		std::uint8_t         reverbIndex;           // C0
 	};
 	static_assert(sizeof(BSGameSound) == 0xC8);
 
