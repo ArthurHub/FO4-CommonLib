@@ -1904,7 +1904,7 @@ namespace RE
 		[[nodiscard]] bool IsHitEffectArtScaleOverridden()
 		{
 			using func_t = decltype(&EffectSetting::IsHitEffectArtScaleOverridden);
-			static REL::Relocation<func_t> func{ REL::RelocationID(67989, 2189654) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(67989, 2189654) };  // VR: tested
 			return func(this);
 		}
 
@@ -2168,7 +2168,7 @@ namespace RE
 		void CreateShaderGeometry(float a_windSpeed, float a_windAngle, NiPointer<BSGeometry>& a_geometry)
 		{
 			using func_t = decltype(&BGSShaderParticleGeometryData::CreateShaderGeometry);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1333148, 2199831) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1333148, 2199831) };  // VR: tested
 			return func(this, a_windSpeed, a_windAngle, a_geometry);
 		}
 
@@ -2179,7 +2179,7 @@ namespace RE
 		static void UpdateShaderGeometry(BSGeometry* a_geometry, NiCamera* a_camera, float a_delta, float a_boxSize, float a_density, float a_windSpeed, float a_windAngle)
 		{
 			using func_t = decltype(&BGSShaderParticleGeometryData::UpdateShaderGeometry);
-			static REL::Relocation<func_t> func{ REL::RelocationID(664025, 2199832) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(664025, 2199832) };  // VR: tested
 			return func(a_geometry, a_camera, a_delta, a_boxSize, a_density, a_windSpeed, a_windAngle);
 		}
 
@@ -3239,7 +3239,7 @@ namespace RE
 		void GetVisibilityFileName(char* a_buffer, std::uint32_t a_size)
 		{
 			using func_t = decltype(&TESObjectCELL::GetVisibilityFileName);
-			static REL::Relocation<func_t> func{ REL::VariantID(398742, 2200381, 0x3A4B60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(398742, 2200381, 0x3A4B60) };  // VR: tested
 			return func(this, a_buffer, a_size);
 		}
 
@@ -6415,7 +6415,7 @@ namespace RE
 		[[nodiscard]] BGSArtObject* GetMenuArt()
 		{
 			using func_t = decltype(&BGSConstructibleObject::GetMenuArt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1025891, 2197315) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1025891, 2197315) };  // VR: tested
 			return func(this);
 		}
 

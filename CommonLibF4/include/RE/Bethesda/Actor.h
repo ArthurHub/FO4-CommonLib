@@ -416,7 +416,7 @@ namespace RE
 		void Clear(Actor* a_actor)
 		{
 			using func_t = decltype(&ActorPackage::Clear);
-			static REL::Relocation<func_t> func{ REL::VariantID(578998, 2231436, 0xE75A20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(578998, 2231436, 0xE75A20) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -2000,7 +2000,7 @@ namespace RE
 		void UpdateIdleChatter(Actor* a_actor)
 		{
 			using func_t = decltype(&AIProcess::UpdateIdleChatter);
-			static REL::Relocation<func_t> func{ REL::VariantID(415818, 2232088, 0xE9EF10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(415818, 2232088, 0xE9EF10) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -2010,7 +2010,7 @@ namespace RE
 		[[nodiscard]] bool IsDefaultSubGraphLoaded(Actor* a_actor)
 		{
 			using func_t = decltype(&AIProcess::IsDefaultSubGraphLoaded);
-			static REL::Relocation<func_t> func{ REL::VariantID(1225473, 2231753, 0xE8CDF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1225473, 2231753, 0xE8CDF0) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -2031,7 +2031,7 @@ namespace RE
 		bool TransitionToExpression(Actor& a_actor, const BSFixedString& a_archetype)
 		{
 			using func_t = decltype(&AIProcess::TransitionToExpression);
-			static REL::Relocation<func_t> func{ REL::RelocationID(288458, 2232478) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(288458, 2232478) };  // VR: tested
 			return func(this, a_actor, a_archetype);
 		}
 
@@ -2041,7 +2041,7 @@ namespace RE
 		void OpenEyes(Actor& a_actor)
 		{
 			using func_t = decltype(&AIProcess::OpenEyes);
-			static REL::Relocation<func_t> func{ REL::RelocationID(913854, 2232475) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(913854, 2232475) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -2051,7 +2051,7 @@ namespace RE
 		void CloseEyes(Actor& a_actor)
 		{
 			using func_t = decltype(&AIProcess::CloseEyes);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1086609, 2232476) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1086609, 2232476) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -2061,7 +2061,7 @@ namespace RE
 		void CloseEyesInstantly(Actor& a_actor)
 		{
 			using func_t = decltype(&AIProcess::CloseEyesInstantly);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1259491, 2232477) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1259491, 2232477) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -2071,7 +2071,7 @@ namespace RE
 		[[nodiscard]] bool AreInitialSubGraphsLoaded(Actor& a_actor, IO_TASK_PRIORITY a_priority)
 		{
 			using func_t = decltype(&AIProcess::AreInitialSubGraphsLoaded);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1280327, 2231748) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1280327, 2231748) };  // VR: tested
 			return func(this, a_actor, a_priority);
 		}
 
@@ -5246,7 +5246,7 @@ namespace RE
 		[[nodiscard]] TESPackage* ChooseCurrentPackage()
 		{
 			using func_t = decltype(&Actor::ChooseCurrentPackage);
-			static REL::Relocation<func_t> func{ REL::VariantID(1307309, 2229562, 0xDBF170) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1307309, 2229562, 0xDBF170) };  // VR: tested
 			return func(this);
 		}
 
@@ -5257,7 +5257,7 @@ namespace RE
 		void ReactToAttack(Actor* a_attacker, const BGSObjectInstance& a_weapon, EffectItem* a_effect)
 		{
 			using func_t = decltype(&Actor::ReactToAttack);
-			static REL::Relocation<func_t> func{ REL::VariantID(577395, 2231180, 0xE563E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(577395, 2231180, 0xE563E0) };  // VR: tested
 			return func(this, a_attacker, a_weapon, a_effect);
 		}
 
@@ -5267,7 +5267,7 @@ namespace RE
 		void OnWeaponDrawn()
 		{
 			using func_t = decltype(&Actor::OnWeaponDrawn);
-			static REL::Relocation<func_t> func{ REL::VariantID(222070, 2229545, 0xDBE590) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(222070, 2229545, 0xDBE590) };  // VR: tested
 			return func(this);
 		}
 
@@ -5307,7 +5307,7 @@ namespace RE
 		[[nodiscard]] bool GetGraphSprinting()
 		{
 			using func_t = decltype(&Actor::GetGraphSprinting);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1516567, 2230409) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1516567, 2230409) };  // VR: tested
 			return func(this);
 		}
 
@@ -5317,7 +5317,7 @@ namespace RE
 		bool AddDetectionListener(Actor* a_target, DetectionListener* a_listener, DETECTION_PRIORITY a_priority)
 		{
 			using func_t = decltype(&Actor::AddDetectionListener);
-			static REL::Relocation<func_t> func{ REL::RelocationID(439077, 2230185) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(439077, 2230185) };  // VR: tested
 			return func(this, a_target, a_listener, a_priority);
 		}
 

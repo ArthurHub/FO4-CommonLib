@@ -4807,7 +4807,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetOpenCloseActivateRef()
 		{
 			using func_t = decltype(&ExtraDataList::GetOpenCloseActivateRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(980558, 2190328) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(980558, 2190328) };  // VR: tested
 			return func(this);
 		}
 
@@ -4817,7 +4817,7 @@ namespace RE
 		void GetLevCreaMultiplier(float& a_multiplier, std::uint32_t& a_allBelowForce)
 		{
 			using func_t = decltype(&ExtraDataList::GetLevCreaMultiplier);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1578631, 2190331) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1578631, 2190331) };  // VR: tested
 			return func(this, a_multiplier, a_allBelowForce);
 		}
 

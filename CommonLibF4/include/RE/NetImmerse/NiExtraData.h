@@ -302,7 +302,7 @@ namespace RE
 		void ResetCurrentMorphs(float a_blend)
 		{
 			using func_t = decltype(&BSFaceGenAnimationData::ResetCurrentMorphs);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1174798, 2209133) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1174798, 2209133) };  // VR: tested
 			return func(this, a_blend);
 		}
 
@@ -313,7 +313,7 @@ namespace RE
 		void SetLidsFollowEyes(float a_amount)
 		{
 			using func_t = decltype(&BSFaceGenAnimationData::SetLidsFollowEyes);
-			static REL::Relocation<func_t> func{ REL::VariantID(269877, 2209138, 0x656D30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(269877, 2209138, 0x656D30) };  // VR: tested
 			return func(this, a_amount);
 		}
 

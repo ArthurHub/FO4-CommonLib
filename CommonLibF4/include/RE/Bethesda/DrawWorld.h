@@ -300,7 +300,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline NiCamera*& GetUICamera()
 		{
-			static REL::Relocation<NiCamera**> data{ REL::VariantID(300623, 2712879, 0x6885C90) };  // VR: checked
+			static REL::Relocation<NiCamera**> data{ REL::VariantID(300623, 2712879, 0x6885C90) };  // VR: tested
 			return *data;
 		}
 

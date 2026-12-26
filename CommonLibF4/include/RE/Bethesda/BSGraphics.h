@@ -1451,7 +1451,7 @@ namespace RE
 			[[nodiscard]] Texture* CreateEmptyTexture(std::uint32_t a_width, std::uint32_t a_height)
 			{
 				using func_t = decltype(&Renderer::CreateEmptyTexture);
-				static REL::Relocation<func_t> func{ REL::VariantID(1024513, 2276912, 0x1D91390) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1024513, 2276912, 0x1D91390) };  // VR: tested
 				return func(this, a_width, a_height);
 			}
 
@@ -1897,7 +1897,7 @@ namespace RE
 			void SetCameraViewPort(const NiRect<float>* a_rect, float a_minDepth, float a_maxDepth)
 			{
 				using func_t = decltype(&State::SetCameraViewPort);
-				static REL::Relocation<func_t> func{ REL::VariantID(36372, 2277092, 0x1DA9200) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(36372, 2277092, 0x1DA9200) };  // VR: tested
 				return func(this, a_rect, a_minDepth, a_maxDepth);
 			}
 

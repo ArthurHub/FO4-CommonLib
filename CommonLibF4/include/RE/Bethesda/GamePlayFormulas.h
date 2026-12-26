@@ -181,7 +181,7 @@ namespace RE
 		[[nodiscard]] inline float CalculateDrowningDamage(std::uint32_t a_maxHealth)
 		{
 			using func_t = decltype(&CalculateDrowningDamage);
-			static REL::Relocation<func_t> func{ REL::VariantID(642793, 2209063, 0x652AC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(642793, 2209063, 0x652AC0) };  // VR: tested
 			return func(a_maxHealth);
 		}
 
@@ -191,7 +191,7 @@ namespace RE
 		inline void GetDifficultyLegendaryMultipliers(DIFFICULTY_LEVEL a_difficulty, float& a_chanceMult, float& a_waitMult)
 		{
 			using func_t = decltype(&GetDifficultyLegendaryMultipliers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(746800, 2209078) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(746800, 2209078) };  // VR: tested
 			return func(a_difficulty, a_chanceMult, a_waitMult);
 		}
 	}

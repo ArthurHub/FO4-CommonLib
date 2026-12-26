@@ -39,7 +39,7 @@ namespace RE
 		void Initialize(float a_unitScale)
 		{
 			using func_t = decltype(&hknpBodyQuality::Initialize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(39932, 2261701) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(39932, 2261701) };  // VR: tested
 			return func(this, a_unitScale);
 		}
 

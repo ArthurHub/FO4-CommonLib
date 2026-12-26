@@ -300,7 +300,7 @@ namespace RE
 		inline hkResult BuildAabbMassProperties(const hknpShape::MassConfig& a_config, const hkAabb& a_box, hkDiagonalizedMassProperties& a_properties)
 		{
 			using func_t = decltype(&BuildAabbMassProperties);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1123661, 2259159) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1123661, 2259159) };  // VR: tested
 			return func(a_config, a_box, a_properties);
 		}
 
@@ -310,7 +310,7 @@ namespace RE
 		inline hkResult BuildCapsuleMassProperties(const hknpShape::MassConfig& a_config, const hkVector4f& a_start, const hkVector4f& a_end, float a_radius, hkDiagonalizedMassProperties& a_properties)
 		{
 			using func_t = decltype(&BuildCapsuleMassProperties);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1455671, 2259161) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1455671, 2259161) };  // VR: tested
 			return func(a_config, a_start, a_end, a_radius, a_properties);
 		}
 
@@ -320,7 +320,7 @@ namespace RE
 		inline hkResult BuildSphereMassProperties(const hknpShape::MassConfig& a_config, const hkVector4f& a_center, float a_radius, hkDiagonalizedMassProperties& a_properties)
 		{
 			using func_t = decltype(&BuildSphereMassProperties);
-			static REL::Relocation<func_t> func{ REL::RelocationID(232672, 2259160) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(232672, 2259160) };  // VR: tested
 			return func(a_config, a_center, a_radius, a_properties);
 		}
 
@@ -330,7 +330,7 @@ namespace RE
 		inline hkResult BuildHullMassProperties(const hknpShape::MassConfig& a_config, const hkVector4f* a_vertices, std::int32_t a_numVertices, float a_radius, hkDiagonalizedMassProperties& a_properties)
 		{
 			using func_t = decltype(&BuildHullMassProperties);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1079472, 2259165) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1079472, 2259165) };  // VR: tested
 			return func(a_config, a_vertices, a_numVertices, a_radius, a_properties);
 		}
 	}

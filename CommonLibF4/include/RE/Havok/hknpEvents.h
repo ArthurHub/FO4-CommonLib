@@ -152,7 +152,7 @@ namespace RE
 		[[nodiscard]] float CalculateToi(const hknpWorld* a_world, float a_allowedPenetration) const
 		{
 			using func_t = hkSimdFloat32* (*)(const hknpContactImpulseEvent*, hkSimdFloat32*, const hknpWorld*, const hkSimdFloat32&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(244845, 2257620) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(244845, 2257620) };  // VR: tested
 			hkSimdFloat32                  toi;
 			const hkSimdFloat32            allowed{ _mm_set1_ps(a_allowedPenetration) };
 			return _mm_cvtss_f32(func(this, &toi, a_world, allowed)->real);

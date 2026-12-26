@@ -69,7 +69,7 @@ namespace RE
 		void SetFrictionAndRestitution(const hknpMaterial& a_materialA, const hknpMaterial& a_materialB)
 		{
 			using func_t = decltype(&hknpManifoldCollisionCache::SetFrictionAndRestitution);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1352929, 2261651) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1352929, 2261651) };  // VR: tested
 			return func(this, a_materialA, a_materialB);
 		}
 

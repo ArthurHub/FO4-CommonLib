@@ -381,7 +381,7 @@ namespace RE
 		void AddTargetObject(const NiPointer<NiAVObject>& a_object)
 		{
 			using func_t = decltype(&VatsEffectTarget::AddTargetObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(886596, 2194798) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(886596, 2194798) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -397,7 +397,7 @@ namespace RE
 		VatsEffectTarget* ctor(NiAVObject* a_object)
 		{
 			using func_t = decltype(&VatsEffectTarget::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(820921, 2194796) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(820921, 2194796) };  // VR: tested
 			return func(this, a_object);
 		}
 	};
@@ -416,7 +416,7 @@ namespace RE
 		inline void Enable(bool a_white, bool a_unk2)
 		{
 			using func_t = decltype(&Enable);
-			static REL::Relocation<func_t> func{ REL::VariantID(499745, 2194803, 0x1F5C70) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(499745, 2194803, 0x1F5C70) };  // VR: tested
 			return func(a_white, a_unk2);
 		}
 
@@ -426,7 +426,7 @@ namespace RE
 		inline void Disable(bool a_clearTargets)
 		{
 			using func_t = decltype(&Disable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(845361, 2194804) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(845361, 2194804) };  // VR: tested
 			return func(a_clearTargets);
 		}
 
@@ -436,7 +436,7 @@ namespace RE
 		inline void AddTarget(const BSTSmartPointer<VatsEffectTarget>& a_target)
 		{
 			using func_t = decltype(&AddTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(126855, 2194806) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(126855, 2194806) };  // VR: tested
 			return func(a_target);
 		}
 
@@ -446,7 +446,7 @@ namespace RE
 		inline void RemoveTarget(const BSTSmartPointer<VatsEffectTarget>& a_target)
 		{
 			using func_t = decltype(&RemoveTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1335846, 2194808) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1335846, 2194808) };  // VR: tested
 			return func(a_target);
 		}
 
@@ -456,7 +456,7 @@ namespace RE
 		inline void ClearTargets()
 		{
 			using func_t = decltype(&ClearTargets);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1415367, 2194809) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1415367, 2194809) };  // VR: tested
 			return func();
 		}
 	}

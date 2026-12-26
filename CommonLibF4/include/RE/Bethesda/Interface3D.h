@@ -426,7 +426,7 @@ namespace RE
 			void RenderMain(std::uint32_t a_renderTarget, BSShaderUtil::SceneRenderState& a_state)
 			{
 				using func_t = decltype(&Renderer::RenderMain);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xB035B0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xB035B0) };  // VR: tested
 				return func(this, a_renderTarget, a_state);
 			}
 #elif !defined(FALLOUT_CROSS_VR)
@@ -449,7 +449,7 @@ namespace RE
 			void DrawPostFX(BSShaderUtil::SceneRenderState& a_state)
 			{
 				using func_t = decltype(&Renderer::DrawPostFX);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xB038F0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xB038F0) };  // VR: tested
 				return func(this, a_state);
 			}
 #elif !defined(FALLOUT_CROSS_VR)
@@ -492,7 +492,7 @@ namespace RE
 			void UpdateLights(BSTArray<LightParams>& a_lights, ShadowSceneNode* a_scene, bool& a_needsSetup)
 			{
 				using func_t = decltype(&Renderer::UpdateLights);
-				static REL::Relocation<func_t> func{ REL::VariantID(990334, 2222580, 0xB04D60) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(990334, 2222580, 0xB04D60) };  // VR: tested
 				return func(this, a_lights, a_scene, a_needsSetup);
 			}
 

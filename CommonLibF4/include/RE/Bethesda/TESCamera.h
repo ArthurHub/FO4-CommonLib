@@ -785,7 +785,7 @@ namespace RE
 		[[nodiscard]] bool IsInFurnitureMode() const
 		{
 			using func_t = decltype(&PlayerCamera::IsInFurnitureMode);
-			static REL::Relocation<func_t> func{ REL::VariantID(808905, 2248372, 0x12CCE20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(808905, 2248372, 0x12CCE20) };  // VR: tested
 			return func(this);
 		}
 

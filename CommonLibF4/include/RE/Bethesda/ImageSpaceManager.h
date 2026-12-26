@@ -425,7 +425,7 @@ namespace RE
 		void SetLUTData(const ImageSpaceLUTData* a_data)
 		{
 			using func_t = decltype(&ImageSpaceManager::SetLUTData);
-			static REL::Relocation<func_t> func{ REL::VariantID(1331100, 2316617, 0x27B0E60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1331100, 2316617, 0x27B0E60) };  // VR: tested
 			return func(this, a_data);
 		}
 

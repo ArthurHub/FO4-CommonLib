@@ -1604,7 +1604,7 @@ namespace RE
 		void UpdateHUDModel()
 		{
 			using func_t = decltype(&HUDExplosivesDataModel::UpdateHUDModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1454466, 2220406) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1454466, 2220406) };  // VR: tested
 			return func(this);
 		}
 
@@ -1664,7 +1664,7 @@ namespace RE
 		void UpdateHUDModel()
 		{
 			using func_t = decltype(&HUDMessagesModel::UpdateHUDModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(7397, 2220746) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(7397, 2220746) };  // VR: tested
 			return func(this);
 		}
 
@@ -1817,7 +1817,7 @@ namespace RE
 		void CalculateCompassAngle(const ObjectRefHandle& a_ref, MarkerIconTypes a_icon, bool a_unk3, bool a_unk4)
 		{
 			using func_t = decltype(&CalculateCompassMarkersFunctor::CalculateCompassAngle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(915287, 2220615) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(915287, 2220615) };  // VR: tested
 			return func(this, a_ref, a_icon, a_unk3, a_unk4);
 		}
 

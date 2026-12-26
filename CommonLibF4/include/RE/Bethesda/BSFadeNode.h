@@ -299,7 +299,7 @@ namespace RE
 		 */
 		[[nodiscard]] static float& GetFadeOutMultiplier(ENUM_LOD_MULT a_type)
 		{
-			static REL::Relocation<float*> value{ REL::RelocationID(804710, 2677769, 804710, 4784437) };  // VR: checked
+			static REL::Relocation<float*> value{ REL::RelocationID(804710, 2677769, 804710, 4784437) };  // VR: tested
 			return value.get()[std::to_underlying(a_type)];
 		}
 
@@ -308,7 +308,7 @@ namespace RE
 		 */
 		[[nodiscard]] static float& GetFadeDistanceMultiplier()
 		{
-			static REL::Relocation<float*> value{ REL::RelocationID(515159, 2677786, 515159, 4784454) };  // VR: checked
+			static REL::Relocation<float*> value{ REL::RelocationID(515159, 2677786, 515159, 4784454) };  // VR: tested
 			return value.get()[0];
 		}
 
@@ -317,7 +317,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bool& GetFadeEnabled()
 		{
-			static REL::Relocation<bool*> value{ REL::RelocationID(1220201, 2677766, 1220201, 4784434) };  // VR: checked
+			static REL::Relocation<bool*> value{ REL::RelocationID(1220201, 2677766, 1220201, 4784434) };  // VR: tested
 			return value.get()[0];
 		}
 

@@ -238,7 +238,7 @@ namespace RE
 		[[nodiscard]] static bool CanActorIgnoreLock(TESObjectREFR* a_door, Actor* a_actor, bool a_unk3, bool a_unk4)
 		{
 			using func_t = decltype(&TESObjectDOOR::CanActorIgnoreLock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(983195, 2198700) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(983195, 2198700) };  // VR: tested
 			return func(a_door, a_actor, a_unk3, a_unk4);
 		}
 
@@ -249,7 +249,7 @@ namespace RE
 		[[nodiscard]] static bool CanActorUnlock(TESObjectREFR* a_door, Actor* a_actor, bool& a_byPicking)
 		{
 			using func_t = decltype(&TESObjectDOOR::CanActorUnlock);
-			static REL::Relocation<func_t> func{ REL::VariantID(185639, 2198701, 0x323F10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(185639, 2198701, 0x323F10) };  // VR: tested
 			return func(a_door, a_actor, a_byPicking);
 		}
 
@@ -473,7 +473,7 @@ namespace RE
 		[[nodiscard]] TESContainer* GetOrAddContainer()
 		{
 			using func_t = decltype(&TESFurniture::GetOrAddContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(42437, 2198064) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(42437, 2198064) };  // VR: tested
 			return func(this);
 		}
 
@@ -905,7 +905,7 @@ namespace RE
 		void CopyHeadPartsFrom(BGSHeadPart** a_source, std::uint32_t a_count, BGSHeadPart**& a_parts, std::uint32_t& a_partCount)
 		{
 			using func_t = decltype(&TESNPC::CopyHeadPartsFrom);
-			static REL::Relocation<func_t> func{ REL::RelocationID(760265, 2207459) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(760265, 2207459) };  // VR: tested
 			return func(this, a_source, a_count, a_parts, a_partCount);
 		}
 
@@ -915,7 +915,7 @@ namespace RE
 		static void GetChargenModelName(char* a_name, std::uint32_t a_size, const char* a_model, bool a_female)
 		{
 			using func_t = decltype(&TESNPC::GetChargenModelName);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1493791, 2207383) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1493791, 2207383) };  // VR: tested
 			return func(a_name, a_size, a_model, a_female);
 		}
 

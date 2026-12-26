@@ -65,7 +65,7 @@ namespace RE
 		inline void SendInventoryUpdateMessage(const ObjectRefHandle& a_ref, TESBoundObject* a_object)
 		{
 			using func_t = decltype(&SendInventoryUpdateMessage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(34903, 2249654) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(34903, 2249654) };  // VR: tested
 			return func(a_ref, a_object);
 		}
 	}

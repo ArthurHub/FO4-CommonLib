@@ -966,7 +966,7 @@ namespace RE
 		[[nodiscard]] inline bool IsCombatEvent(const char* a_event)
 		{
 			using func_t = decltype(&IsCombatEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(980685, 2209779) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(980685, 2209779) };  // VR: tested
 			return func(a_event);
 		}
 	}

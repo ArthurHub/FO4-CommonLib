@@ -540,7 +540,7 @@ namespace RE
 		 */
 		[[nodiscard]] static Manager* GetSingleton()
 		{
-			static REL::Relocation<Manager**> singleton{ REL::RelocationID(338227, 2689132, 338227, 4796418) };  // VR: checked
+			static REL::Relocation<Manager**> singleton{ REL::RelocationID(338227, 2689132, 338227, 4796418) };  // VR: tested
 			return *singleton;
 		}
 

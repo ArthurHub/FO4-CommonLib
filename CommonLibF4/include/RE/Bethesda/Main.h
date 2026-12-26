@@ -264,7 +264,7 @@ namespace RE
 		static void UpdateTexturesAndWait()
 		{
 			using func_t = decltype(&Main::UpdateTexturesAndWait);
-			static REL::Relocation<func_t> func{ REL::VariantID(567356, 2229488, 0xDBA630) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(567356, 2229488, 0xDBA630) };  // VR: tested
 			return func();
 		}
 

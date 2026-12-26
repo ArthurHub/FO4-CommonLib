@@ -123,7 +123,7 @@ namespace RE
 		void Update(float a_delta)
 		{
 			using func_t = decltype(&Precipitation::Update);
-			static REL::Relocation<func_t> func{ REL::VariantID(1298357, 2208820, 0x634990) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1298357, 2208820, 0x634990) };  // VR: tested
 			return func(this, a_delta);
 		}
 

@@ -1324,7 +1324,7 @@ namespace RE
 		void UpdateSprintInput()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateSprintInput);
-			static REL::Relocation<func_t> func{ REL::VariantID(153632, 2233272, 0xF2F630) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(153632, 2233272, 0xF2F630) };  // VR: tested
 			return func(this);
 		}
 

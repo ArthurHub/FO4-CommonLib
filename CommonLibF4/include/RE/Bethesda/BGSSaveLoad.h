@@ -177,7 +177,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetChangeFlags(const TESForm* a_form)
 		{
 			using func_t = std::uint32_t* (*)(BGSSaveLoadGame*, std::uint32_t*, const TESForm*);
-			static REL::Relocation<func_t> func{ REL::VariantID(1299339, 2227900, 0xD26890) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1299339, 2227900, 0xD26890) };  // VR: tested
 			std::uint32_t                  flags{ 0 };
 			func(this, &flags, a_form);
 			return flags;
@@ -615,12 +615,12 @@ namespace RE
 					std::uint64_t data[4];
 				};
 				using func_t = bool (*)(BGSSaveLoadManager*, const char*, std::int32_t, std::uint32_t, bool, Callback*);
-				static REL::Relocation<func_t> func{ REL::VariantID(954817, 2228036, 0xD36910) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(954817, 2228036, 0xD36910) };  // VR: tested
 				Callback                       none{};
 				return func(this, a_name, a_deviceID, a_options, a_userSave, &none);
 			}
 			using func_t = decltype(&BGSSaveLoadManager::SaveGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(954817, 2228036, 0xD36910) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(954817, 2228036, 0xD36910) };  // VR: tested
 			return func(this, a_name, a_deviceID, a_options, a_userSave);
 		}
 
@@ -662,7 +662,7 @@ namespace RE
 		void BufferScreenShot()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::BufferScreenShot);
-			static REL::Relocation<func_t> func{ REL::VariantID(1234898, 2228079, 0xD3A820) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1234898, 2228079, 0xD3A820) };  // VR: tested
 			return func(this);
 		}
 

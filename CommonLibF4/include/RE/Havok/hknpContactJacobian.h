@@ -124,7 +124,7 @@ namespace RE
 		inline void DisableContacts(hknpContactSolverType::Enum a_type, hknpContactJacobian* a_jacobian)
 		{
 			using func_t = decltype(&DisableContacts);
-			static REL::Relocation<func_t> func{ REL::RelocationID(496730, 2260803) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(496730, 2260803) };  // VR: tested
 			return func(a_type, a_jacobian);
 		}
 
@@ -135,7 +135,7 @@ namespace RE
 		inline void EnableStickiness(hknpContactSolverType::Enum a_type, hknpContactJacobian* a_jacobian, bool a_enable)
 		{
 			using func_t = decltype(&EnableStickiness);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1346624, 2260811) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1346624, 2260811) };  // VR: tested
 			return func(a_type, a_jacobian, a_enable);
 		}
 
@@ -145,7 +145,7 @@ namespace RE
 		inline void ScaleEffectiveMass(hknpContactSolverType::Enum a_type, hknpContactJacobian* a_jacobian, float a_factor)
 		{
 			using func_t = decltype(&ScaleEffectiveMass);
-			static REL::Relocation<func_t> func{ REL::RelocationID(310333, 2260805) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(310333, 2260805) };  // VR: tested
 			return func(a_type, a_jacobian, a_factor);
 		}
 
@@ -156,7 +156,7 @@ namespace RE
 		inline void ScaleFriction(hknpContactSolverType::Enum a_type, hknpContactJacobian* a_jacobian, float a_massFactor, float a_rhsFactor)
 		{
 			using func_t = decltype(&ScaleFriction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1108302, 2260804) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1108302, 2260804) };  // VR: tested
 			return func(a_type, a_jacobian, a_massFactor, a_rhsFactor);
 		}
 
@@ -166,7 +166,7 @@ namespace RE
 		inline void ScalePenetrations(hknpContactSolverType::Enum a_type, hknpContactJacobian* a_jacobian, float a_factor)
 		{
 			using func_t = decltype(&ScalePenetrations);
-			static REL::Relocation<func_t> func{ REL::RelocationID(921742, 2260806) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(921742, 2260806) };  // VR: tested
 			return func(a_type, a_jacobian, a_factor);
 		}
 
@@ -176,7 +176,7 @@ namespace RE
 		inline void SetSurfaceVelocity(hknpContactSolverType::Enum a_type, hknpContactJacobian* a_jacobian, const hknpSolverInfo& a_solverInfo, const hkVector4f& a_linear, const hkVector4f& a_angular)
 		{
 			using func_t = decltype(&SetSurfaceVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1080751, 2260812) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1080751, 2260812) };  // VR: tested
 			return func(a_type, a_jacobian, a_solverInfo, a_linear, a_angular);
 		}
 
@@ -186,7 +186,7 @@ namespace RE
 		[[nodiscard]] inline float* AccessPointEffectiveMass(hknpContactSolverType::Enum a_type, hknpContactJacobian* a_jacobian, std::int32_t a_point)
 		{
 			using func_t = decltype(&AccessPointEffectiveMass);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1001149, 2260808) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1001149, 2260808) };  // VR: tested
 			return func(a_type, a_jacobian, a_point);
 		}
 
@@ -196,7 +196,7 @@ namespace RE
 		[[nodiscard]] inline float* AccessPointRhs(hknpContactSolverType::Enum a_type, hknpContactJacobian* a_jacobian, std::int32_t a_point)
 		{
 			using func_t = decltype(&AccessPointRhs);
-			static REL::Relocation<func_t> func{ REL::RelocationID(735646, 2260809) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(735646, 2260809) };  // VR: tested
 			return func(a_type, a_jacobian, a_point);
 		}
 
@@ -206,7 +206,7 @@ namespace RE
 		[[nodiscard]] inline std::int32_t GetNumContactPoints(hknpContactSolverType::Enum a_type, const hknpContactJacobian* a_jacobian)
 		{
 			using func_t = decltype(&GetNumContactPoints);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1028709, 2260801) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1028709, 2260801) };  // VR: tested
 			return func(a_type, a_jacobian);
 		}
 
@@ -236,7 +236,7 @@ namespace RE
 		[[nodiscard]] inline hknpBodyId GetBodyIdA(hknpContactSolverType::Enum a_type, const hknpContactJacobian* a_jacobian)
 		{
 			using func_t = hknpBodyId* (*)(hknpBodyId*, hknpContactSolverType::Enum, const hknpContactJacobian*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(510588, 2260795) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(510588, 2260795) };  // VR: tested
 			hknpBodyId                     id;
 			func(&id, a_type, a_jacobian);
 			return id;
@@ -248,7 +248,7 @@ namespace RE
 		[[nodiscard]] inline hknpBodyId GetBodyIdB(hknpContactSolverType::Enum a_type, const hknpContactJacobian* a_jacobian)
 		{
 			using func_t = hknpBodyId* (*)(hknpBodyId*, hknpContactSolverType::Enum, const hknpContactJacobian*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(949314, 2260796) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(949314, 2260796) };  // VR: tested
 			hknpBodyId                     id;
 			func(&id, a_type, a_jacobian);
 			return id;
@@ -260,7 +260,7 @@ namespace RE
 		inline void CalculateContactPointsPosition(hknpContactSolverType::Enum a_type, const hknpContactJacobian* a_jacobian, const hknpSolverInfo& a_solverInfo, const hknpMotion& a_motionA, const hknpMotion& a_motionB, hkcdManifold4* a_manifold)
 		{
 			using func_t = decltype(&CalculateContactPointsPosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(110073, 2260813) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(110073, 2260813) };  // VR: tested
 			return func(a_type, a_jacobian, a_solverInfo, a_motionA, a_motionB, a_manifold);
 		}
 	}

@@ -4566,7 +4566,7 @@ namespace RE
 		void CheckIfSaveLoadPossible()
 		{
 			using func_t = decltype(&PauseMenu::CheckIfSaveLoadPossible);
-			static REL::Relocation<func_t> func{ REL::VariantID(425422, 2223965, 0xB8ACC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(425422, 2223965, 0xB8ACC0) };  // VR: tested
 			return func(this);
 		}
 

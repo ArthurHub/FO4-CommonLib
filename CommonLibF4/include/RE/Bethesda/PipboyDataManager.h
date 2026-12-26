@@ -51,7 +51,7 @@ namespace RE
 		[[nodiscard]] inline ObjectRefHandle GetTrackingRef(const ObjectRefHandle& a_target, TeleportPath* a_path, MARKER_SCOPE a_scope, bool a_unk4)
 		{
 			using func_t = decltype(&GetTrackingRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(616987, 2222688) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(616987, 2222688) };  // VR: tested
 			return func(a_target, a_path, a_scope, a_unk4);
 		}
 	}

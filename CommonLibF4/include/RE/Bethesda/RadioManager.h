@@ -104,7 +104,7 @@ namespace RE::RadioManager
 	[[nodiscard]] inline bool HasActiveReceiver(TESObjectREFR& a_transmitter)
 	{
 		using func_t = decltype(&HasActiveReceiver);
-		static REL::Relocation<func_t> func{ REL::VariantID(1019602, 2227679, 0xD0B590) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::VariantID(1019602, 2227679, 0xD0B590) };  // VR: tested
 		return func(a_transmitter);
 	}
 

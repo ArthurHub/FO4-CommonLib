@@ -228,7 +228,7 @@ namespace RE
 			[[nodiscard]] bool IsPowered(TESObjectREFR& a_item)
 			{
 				using func_t = decltype(&ExtraData::IsPowered);
-				static REL::Relocation<func_t> func{ REL::RelocationID(399664, 2195001) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(399664, 2195001) };  // VR: tested
 				return func(this, a_item);
 			}
 
@@ -1478,22 +1478,22 @@ namespace RE
 		 * Whether the item in hand can be placed where it is, and why not: PlaceCurrentReference places it for kValidPlacement only.
 		 * PlacementStatusEvent tells its changes.
 		 */
-		inline REL::Relocation<PlacementStatusValue*> CurrentPlacementStatus{ REL::RelocationID(365920, 2689854, 365920, 4797146) };  // VR: checked
+		inline REL::Relocation<PlacementStatusValue*> CurrentPlacementStatus{ REL::RelocationID(365920, 2689854, 365920, 4797146) };  // VR: tested
 
 		/**
 		 * The reference the item in hand rests on; PlaceCurrentReference links the item to it, and it moves along from then on.
 		 */
-		inline REL::Relocation<ObjectRefHandle*> PlacementSupport{ REL::VariantID(980093, 2689947, 0x5941CC4, 4797236) };  // VR: checked
+		inline REL::Relocation<ObjectRefHandle*> PlacementSupport{ REL::VariantID(980093, 2689947, 0x5941CC4, 4797236) };  // VR: tested
 
 		/**
 		 * The reference under the crosshair a wire could go to, or start from.
 		 */
-		inline REL::Relocation<ObjectRefHandle*> CurrentPowerConnection{ REL::RelocationID(518280, 2689950, 518280, 4797239) };  // VR: checked
+		inline REL::Relocation<ObjectRefHandle*> CurrentPowerConnection{ REL::RelocationID(518280, 2689950, 518280, 4797239) };  // VR: tested
 
 		/**
 		 * The reference the wire in hand starts from; empty while none is strung.
 		 */
-		inline REL::Relocation<ObjectRefHandle*> FirstPowerConnection{ REL::RelocationID(1418848, 2689951, 1418848, 4797240) };  // VR: checked
+		inline REL::Relocation<ObjectRefHandle*> FirstPowerConnection{ REL::RelocationID(1418848, 2689951, 1418848, 4797240) };  // VR: tested
 
 		/**
 		 * Repairs an item of a workshop: clears its destruction, wakes a turret, sends ItemRepairedEvent and has it powered as when
@@ -1523,7 +1523,7 @@ namespace RE
 		[[nodiscard]] inline float GetBudgetFraction()
 		{
 			using func_t = decltype(&GetBudgetFraction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1282871, 2194881) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1282871, 2194881) };  // VR: tested
 			return func();
 		}
 

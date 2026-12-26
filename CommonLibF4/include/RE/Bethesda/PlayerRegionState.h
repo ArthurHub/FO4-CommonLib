@@ -34,7 +34,7 @@ namespace RE
 		 */
 		[[nodiscard]] static PlayerRegionState* GetSingleton()
 		{
-			static REL::Relocation<PlayerRegionState**> singleton{ REL::RelocationID(777304, 2689135, 777304, 4796421) };  // VR: checked
+			static REL::Relocation<PlayerRegionState**> singleton{ REL::RelocationID(777304, 2689135, 777304, 4796421) };  // VR: tested
 			return *singleton;
 		}
 
@@ -44,7 +44,7 @@ namespace RE
 		[[nodiscard]] bool CurrentBorderRegionPointTest(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&PlayerRegionState::CurrentBorderRegionPointTest);
-			static REL::Relocation<func_t> func{ REL::RelocationID(126515, 2233966) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(126515, 2233966) };  // VR: tested
 			return func(this, a_position);
 		}
 
@@ -74,7 +74,7 @@ namespace RE
 		[[nodiscard]] inline bool IsRefInTrigger(const ObjectRefHandle& a_ref, const ObjectRefHandle& a_trigger)
 		{
 			using func_t = decltype(&IsRefInTrigger);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1380275, 2208740) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1380275, 2208740) };  // VR: tested
 			return func(a_ref, a_trigger);
 		}
 
@@ -84,7 +84,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t GetNumRefsInTrigger(const ObjectRefHandle& a_trigger)
 		{
 			using func_t = decltype(&GetNumRefsInTrigger);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1100844, 2208742) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1100844, 2208742) };  // VR: tested
 			return func(a_trigger);
 		}
 	}

@@ -58,7 +58,7 @@ namespace RE
 		void SetBodyName(hknpBodyId a_bodyId, const char* a_name)
 		{
 			using func_t = decltype(&hknpBodyManager::SetBodyName);
-			static REL::Relocation<func_t> func{ REL::RelocationID(176714, 2257735) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(176714, 2257735) };  // VR: tested
 			return func(this, a_bodyId, a_name);
 		}
 

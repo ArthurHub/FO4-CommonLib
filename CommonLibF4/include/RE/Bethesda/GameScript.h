@@ -568,7 +568,7 @@ namespace RE
 			bool GetQuestFragment(std::uint32_t a_questID, std::uint32_t a_stage, std::uint32_t a_item, BSFixedString& a_script, BSFixedString& a_function)
 			{
 				using func_t = decltype(&FragmentSystem::GetQuestFragment);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1172553, 2249900) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1172553, 2249900) };  // VR: tested
 				return func(this, a_questID, a_stage, a_item, a_script, a_function);
 			}
 
@@ -578,7 +578,7 @@ namespace RE
 			void SetQuestFragment(std::uint32_t a_questID, std::uint32_t a_stage, std::uint32_t a_item, const BSFixedString& a_script, const BSFixedString& a_function)
 			{
 				using func_t = decltype(&FragmentSystem::SetQuestFragment);
-				static REL::Relocation<func_t> func{ REL::RelocationID(868093, 2249899) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(868093, 2249899) };  // VR: tested
 				return func(this, a_questID, a_stage, a_item, a_script, a_function);
 			}
 
@@ -588,7 +588,7 @@ namespace RE
 			void SetTopicInfoBeginFragment(std::uint32_t a_infoID, const BSFixedString& a_script, const BSFixedString& a_function)
 			{
 				using func_t = decltype(&FragmentSystem::SetTopicInfoBeginFragment);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1131170, 2249901) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1131170, 2249901) };  // VR: tested
 				return func(this, a_infoID, a_script, a_function);
 			}
 
@@ -598,7 +598,7 @@ namespace RE
 			void SetTopicInfoEndFragment(std::uint32_t a_infoID, const BSFixedString& a_script, const BSFixedString& a_function)
 			{
 				using func_t = decltype(&FragmentSystem::SetTopicInfoEndFragment);
-				static REL::Relocation<func_t> func{ REL::RelocationID(146834, 2249902) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(146834, 2249902) };  // VR: tested
 				return func(this, a_infoID, a_script, a_function);
 			}
 
@@ -663,7 +663,7 @@ namespace RE
 		inline void AddItemToContainer(TESObjectREFR& a_container, TESForm& a_item, std::uint32_t a_count, bool a_silent, std::uint32_t a_stackID, BSScript::IVirtualMachine* a_vm)
 		{
 			using func_t = decltype(&AddItemToContainer);
-			static REL::Relocation<func_t> func{ REL::VariantID(991278, 2253996, 0x1480D30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(991278, 2253996, 0x1480D30) };  // VR: tested
 			return func(a_container, a_item, a_count, a_silent, a_stackID, a_vm);
 		}
 
@@ -725,7 +725,7 @@ namespace RE
 
 			[[nodiscard]] static TimerEventHandler* GetSingleton()
 			{
-				static REL::Relocation<TimerEventHandler**> singleton{ REL::RelocationID(1202884, 2692010, 1202884, 4799303) };  // VR: checked
+				static REL::Relocation<TimerEventHandler**> singleton{ REL::RelocationID(1202884, 2692010, 1202884, 4799303) };  // VR: tested
 				return *singleton;
 			}
 
@@ -736,21 +736,21 @@ namespace RE
 			void StartTimer(float a_seconds, std::int32_t a_timerID, BSTSmartPointer<BSScript::Object>& a_object)
 			{
 				using func_t = decltype(&TimerEventHandler::StartTimer);
-				static REL::Relocation<func_t> func{ REL::VariantID(1285247, 2254896, 0x14F2F00) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1285247, 2254896, 0x14F2F00) };  // VR: tested
 				return func(this, a_seconds, a_timerID, a_object);
 			}
 
 			void CancelTimer(std::int32_t a_timerID, BSTSmartPointer<BSScript::Object>& a_object)
 			{
 				using func_t = decltype(&TimerEventHandler::CancelTimer);
-				static REL::Relocation<func_t> func{ REL::VariantID(20523, 2254897, 0x14F31C0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(20523, 2254897, 0x14F31C0) };  // VR: tested
 				return func(this, a_timerID, a_object);
 			}
 
 			void CancelAllTimers(BSTSmartPointer<BSScript::Object>& a_object)
 			{
 				using func_t = decltype(&TimerEventHandler::CancelAllTimers);
-				static REL::Relocation<func_t> func{ REL::RelocationID(539426, 2254898) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(539426, 2254898) };  // VR: tested
 				return func(this, a_object);
 			}
 
@@ -760,21 +760,21 @@ namespace RE
 			void StartTimerGameTime(float a_hours, std::int32_t a_timerID, BSTSmartPointer<BSScript::Object>& a_object)
 			{
 				using func_t = decltype(&TimerEventHandler::StartTimerGameTime);
-				static REL::Relocation<func_t> func{ REL::VariantID(618829, 2254899, 0x14F3330) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(618829, 2254899, 0x14F3330) };  // VR: tested
 				return func(this, a_hours, a_timerID, a_object);
 			}
 
 			void CancelTimerGameTime(std::int32_t a_timerID, BSTSmartPointer<BSScript::Object>& a_object)
 			{
 				using func_t = decltype(&TimerEventHandler::CancelTimerGameTime);
-				static REL::Relocation<func_t> func{ REL::VariantID(1375222, 2254900, 0x14F3600) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1375222, 2254900, 0x14F3600) };  // VR: tested
 				return func(this, a_timerID, a_object);
 			}
 
 			void CancelAllGameTimeTimers(BSTSmartPointer<BSScript::Object>& a_object)
 			{
 				using func_t = decltype(&TimerEventHandler::CancelAllGameTimeTimers);
-				static REL::Relocation<func_t> func{ REL::RelocationID(750487, 2254901) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(750487, 2254901) };  // VR: tested
 				return func(this, a_object);
 			}
 
@@ -803,7 +803,7 @@ namespace RE
 
 			[[nodiscard]] static LOSEventHandler* GetSingleton()
 			{
-				static REL::Relocation<LOSEventHandler**> singleton{ REL::RelocationID(983179, 2692011, 983179, 4799304) };  // VR: checked
+				static REL::Relocation<LOSEventHandler**> singleton{ REL::RelocationID(983179, 2692011, 983179, 4799304) };  // VR: tested
 				return *singleton;
 			}
 
@@ -814,7 +814,7 @@ namespace RE
 			void RegisterForDetectionLOSGain(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_viewer, std::size_t a_target)
 			{
 				using func_t = decltype(&LOSEventHandler::RegisterForDetectionLOSGain);
-				static REL::Relocation<func_t> func{ REL::VariantID(948242, 2250657, 0x13B52D0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(948242, 2250657, 0x13B52D0) };  // VR: tested
 				return func(this, a_object, a_viewer, a_target);
 			}
 
@@ -824,7 +824,7 @@ namespace RE
 			void RegisterForDetectionLOSLost(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_viewer, std::size_t a_target)
 			{
 				using func_t = decltype(&LOSEventHandler::RegisterForDetectionLOSLost);
-				static REL::Relocation<func_t> func{ REL::VariantID(1466630, 2250658, 0x13B5390) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1466630, 2250658, 0x13B5390) };  // VR: tested
 				return func(this, a_object, a_viewer, a_target);
 			}
 
@@ -834,28 +834,28 @@ namespace RE
 			void RegisterForDirectLOSGain(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_viewer, const BSFixedString& a_viewerNode, std::size_t a_target, const BSFixedString& a_targetNode)
 			{
 				using func_t = decltype(&LOSEventHandler::RegisterForDirectLOSGain);
-				static REL::Relocation<func_t> func{ REL::VariantID(402367, 2250659, 0x13B5450) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(402367, 2250659, 0x13B5450) };  // VR: tested
 				return func(this, a_object, a_viewer, a_viewerNode, a_target, a_targetNode);
 			}
 
 			void RegisterForDirectLOSLost(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_viewer, const BSFixedString& a_viewerNode, std::size_t a_target, const BSFixedString& a_targetNode)
 			{
 				using func_t = decltype(&LOSEventHandler::RegisterForDirectLOSLost);
-				static REL::Relocation<func_t> func{ REL::VariantID(216144, 2250660, 0x13B5530) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(216144, 2250660, 0x13B5530) };  // VR: tested
 				return func(this, a_object, a_viewer, a_viewerNode, a_target, a_targetNode);
 			}
 
 			void UnregisterForLOSEvents(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_viewer, std::size_t a_target)
 			{
 				using func_t = decltype(&LOSEventHandler::UnregisterForLOSEvents);
-				static REL::Relocation<func_t> func{ REL::RelocationID(29115, 2250661) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(29115, 2250661) };  // VR: tested
 				return func(this, a_object, a_viewer, a_target);
 			}
 
 			void UnregisterForAllLOSEvents(BSTSmartPointer<BSScript::Object>& a_object)
 			{
 				using func_t = decltype(&LOSEventHandler::UnregisterForAllLOSEvents);
-				static REL::Relocation<func_t> func{ REL::RelocationID(548008, 2250662) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(548008, 2250662) };  // VR: tested
 				return func(this, a_object);
 			}
 
@@ -879,7 +879,7 @@ namespace RE
 
 			[[nodiscard]] static DistanceEventHandler* GetSingleton()
 			{
-				static REL::Relocation<DistanceEventHandler**> singleton{ REL::RelocationID(764245, 2692012, 764245, 4799305) };  // VR: checked
+				static REL::Relocation<DistanceEventHandler**> singleton{ REL::RelocationID(764245, 2692012, 764245, 4799305) };  // VR: tested
 				return *singleton;
 			}
 
@@ -890,14 +890,14 @@ namespace RE
 			void RegisterForDistanceLessThanEvent(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_first, std::size_t a_second, float a_distance)
 			{
 				using func_t = decltype(&DistanceEventHandler::RegisterForDistanceLessThanEvent);
-				static REL::Relocation<func_t> func{ REL::VariantID(696242, 2255020, 0x14FFD60) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(696242, 2255020, 0x14FFD60) };  // VR: tested
 				return func(this, a_object, a_first, a_second, a_distance);
 			}
 
 			void RegisterForDistanceGreaterThanEvent(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_first, std::size_t a_second, float a_distance)
 			{
 				using func_t = decltype(&DistanceEventHandler::RegisterForDistanceGreaterThanEvent);
-				static REL::Relocation<func_t> func{ REL::VariantID(70734, 2255021, 0x14FFE30) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(70734, 2255021, 0x14FFE30) };  // VR: tested
 				return func(this, a_object, a_first, a_second, a_distance);
 			}
 
@@ -907,14 +907,14 @@ namespace RE
 			void UnregisterForDistanceEvents(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_first, std::size_t a_second)
 			{
 				using func_t = decltype(&DistanceEventHandler::UnregisterForDistanceEvents);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1027443, 2255022) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1027443, 2255022) };  // VR: tested
 				return func(this, a_object, a_first, a_second);
 			}
 
 			void UnregisterForAllDistanceEvents(BSTSmartPointer<BSScript::Object>& a_object)
 			{
 				using func_t = decltype(&DistanceEventHandler::UnregisterForAllDistanceEvents);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1546010, 2255023) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1546010, 2255023) };  // VR: tested
 				return func(this, a_object);
 			}
 
@@ -1105,7 +1105,7 @@ namespace RE
 		void UpdateTime()
 		{
 			using func_t = decltype(&GameVM::UpdateTime);
-			static REL::Relocation<func_t> func{ REL::VariantID(1304916, 2251301, 0x13F6BE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1304916, 2251301, 0x13F6BE0) };  // VR: tested
 			return func(this);
 		}
 

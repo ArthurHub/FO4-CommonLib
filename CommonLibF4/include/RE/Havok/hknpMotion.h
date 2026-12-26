@@ -162,7 +162,7 @@ namespace RE
 		void BuildEffMassMatrixAt(const hkVector4f& a_point, hkMatrix3f& a_matrix) const
 		{
 			using func_t = decltype(&hknpMotion::BuildEffMassMatrixAt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(24447, 2258606) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(24447, 2258606) };  // VR: tested
 			return func(this, a_point, a_matrix);
 		}
 
@@ -172,7 +172,7 @@ namespace RE
 		void GetAngularVelocity(hkVector4f& a_velocity) const
 		{
 			using func_t = decltype(&hknpMotion::GetAngularVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(733049, 2258597) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(733049, 2258597) };  // VR: tested
 			return func(this, a_velocity);
 		}
 
@@ -182,7 +182,7 @@ namespace RE
 		void GetInverseInertiaWorld(hkMatrix3f& a_inertia) const
 		{
 			using func_t = decltype(&hknpMotion::GetInverseInertiaWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1012269, 2258595) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1012269, 2258595) };  // VR: tested
 			return func(this, a_inertia);
 		}
 
@@ -202,7 +202,7 @@ namespace RE
 		void SetAngularVelocity(const hkVector4f& a_velocity)
 		{
 			using func_t = decltype(&hknpMotion::SetAngularVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1462033, 2258602) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1462033, 2258602) };  // VR: tested
 			return func(this, a_velocity);
 		}
 
@@ -212,7 +212,7 @@ namespace RE
 		void SetPointVelocity(const hkVector4f& a_velocity, const hkVector4f& a_point)
 		{
 			using func_t = decltype(&hknpMotion::SetPointVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(79963, 2258601) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(79963, 2258601) };  // VR: tested
 			return func(this, a_velocity, a_point);
 		}
 
@@ -222,7 +222,7 @@ namespace RE
 		void SetVelocities(const hkVector4f& a_linear, const hkVector4f& a_angular, const hkVector4f& a_point)
 		{
 			using func_t = decltype(&hknpMotion::SetVelocities);
-			static REL::Relocation<func_t> func{ REL::RelocationID(664114, 2258603) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(664114, 2258603) };  // VR: tested
 			return func(this, a_linear, a_angular, a_point);
 		}
 
@@ -256,7 +256,7 @@ namespace RE
 		inline void IntegrateMotionTransform(const hkVector4f& a_linearVelocity, const hkVector4f& a_angularVelocity, const hkSimdFloat32& a_deltaTime, hknpMotion* a_motion)
 		{
 			using func_t = decltype(&IntegrateMotionTransform);
-			static REL::Relocation<func_t> func{ REL::RelocationID(210141, 2258637) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(210141, 2258637) };  // VR: tested
 			return func(a_linearVelocity, a_angularVelocity, a_deltaTime, a_motion);
 		}
 
@@ -266,7 +266,7 @@ namespace RE
 		inline void UpdateBodyAfterMotionIntegration(hknpWorld* a_world, hknpBodyId a_bodyId)
 		{
 			using func_t = decltype(&UpdateBodyAfterMotionIntegration);
-			static REL::Relocation<func_t> func{ REL::RelocationID(901006, 2258638) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(901006, 2258638) };  // VR: tested
 			return func(a_world, a_bodyId);
 		}
 
@@ -276,7 +276,7 @@ namespace RE
 		inline void CalcFutureAabb(const hknpBody& a_body, const hknpShape* a_shape, const hknpMotion& a_motion, const hkSimdFloat32& a_deltaTime, hkAabb* a_box)
 		{
 			using func_t = decltype(&CalcFutureAabb);
-			static REL::Relocation<func_t> func{ REL::RelocationID(226922, 2258633) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(226922, 2258633) };  // VR: tested
 			return func(a_body, a_shape, a_motion, a_deltaTime, a_box);
 		}
 

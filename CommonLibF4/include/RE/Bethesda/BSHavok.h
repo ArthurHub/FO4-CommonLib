@@ -256,7 +256,7 @@ namespace RE
 		static void SetPickCountOverride(bool a_override)
 		{
 			using func_t = decltype(&bhkWorld::SetPickCountOverride);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1280871, 2277746) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1280871, 2277746) };  // VR: tested
 			return func(a_override);
 		}
 
@@ -518,7 +518,7 @@ namespace RE
 		static bool UpdatePosition(NiAVObject* a_object, bool a_arg2, bool a_always)
 		{
 			using func_t = decltype(&bhkWorld::UpdatePosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1580552, 2277724) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1580552, 2277724) };  // VR: tested
 			return func(a_object, a_arg2, a_always);
 		}
 
@@ -538,7 +538,7 @@ namespace RE
 		void GetOrigin(NiPoint3& a_origin) const
 		{
 			using func_t = decltype(&bhkWorld::GetOrigin);
-			static REL::Relocation<func_t> func{ REL::RelocationID(666328, 2277705) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(666328, 2277705) };  // VR: tested
 			return func(this, a_origin);
 		}
 
@@ -594,7 +594,7 @@ namespace RE
 		[[nodiscard]] inline bool IsRaycastResultBackfaceHit(const hknpCollisionResult& a_result, const bhkWorld& a_world)
 		{
 			using func_t = decltype(&IsRaycastResultBackfaceHit);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1077432, 2278102) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1077432, 2278102) };  // VR: tested
 			return func(a_result, a_world);
 		}
 
@@ -691,7 +691,7 @@ namespace RE
 		inline void DetachCollisionObjects(NiAVObject* a_object, std::int32_t a_massMode)
 		{
 			using func_t = decltype(&DetachCollisionObjects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(539623, 2278112) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(539623, 2278112) };  // VR: tested
 			return func(a_object, a_massMode);
 		}
 
@@ -711,7 +711,7 @@ namespace RE
 		[[nodiscard]] inline NiAVObject* FindRootCollisionObject(NiAVObject* a_object, NiAVObject* a_top)
 		{
 			using func_t = decltype(&FindRootCollisionObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(573142, 2278100) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(573142, 2278100) };  // VR: tested
 			return func(a_object, a_top);
 		}
 
@@ -721,7 +721,7 @@ namespace RE
 		inline void SetLayerAndGroup(NiAVObject* a_object, COL_LAYER a_layer, std::uint32_t a_group)
 		{
 			using func_t = decltype(&SetLayerAndGroup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(9899, 2278106) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(9899, 2278106) };  // VR: tested
 			return func(a_object, a_layer, a_group);
 		}
 
@@ -741,7 +741,7 @@ namespace RE
 		[[nodiscard]] inline float ComputeAttachedBodySystemMass(hknpBSWorld& a_world, hknpBodyId a_bodyId)
 		{
 			using func_t = decltype(&ComputeAttachedBodySystemMass);
-			static REL::Relocation<func_t> func{ REL::RelocationID(608304, 2278110) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(608304, 2278110) };  // VR: tested
 			return func(a_world, a_bodyId);
 		}
 
@@ -751,7 +751,7 @@ namespace RE
 		[[nodiscard]] inline std::int32_t GetTriangleCountOfShape(const hknpShape& a_shape)
 		{
 			using func_t = decltype(&GetTriangleCountOfShape);
-			static REL::Relocation<func_t> func{ REL::RelocationID(478279, 2278119) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(478279, 2278119) };  // VR: tested
 			return func(a_shape);
 		}
 	}

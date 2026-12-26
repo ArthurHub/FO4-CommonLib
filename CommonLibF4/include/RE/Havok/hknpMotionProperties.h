@@ -67,7 +67,7 @@ namespace RE
 		void SetAdvancedDeactivationParameters(float a_velocityScale, float a_pathingUpperThreshold, float a_pathingLowerThreshold, std::uint8_t a_spikingThreshold, float a_spikingScale)
 		{
 			using func_t = decltype(&hknpMotionProperties::SetAdvancedDeactivationParameters);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1328766, 2259182) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1328766, 2259182) };  // VR: tested
 			return func(this, a_velocityScale, a_pathingUpperThreshold, a_pathingLowerThreshold, a_spikingThreshold, a_spikingScale);
 		}
 

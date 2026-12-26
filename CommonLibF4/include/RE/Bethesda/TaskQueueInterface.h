@@ -338,7 +338,7 @@ namespace RE
 		void QueueActorReactToAttack(Actor* a_actor, Actor* a_attacker, const BGSObjectInstance* a_weapon, EffectItem* a_effect)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueActorReactToAttack);
-			static REL::Relocation<func_t> func{ REL::VariantID(302072, 2229308, 0xDB00C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(302072, 2229308, 0xDB00C0) };  // VR: tested
 			return func(this, a_actor, a_attacker, a_weapon, a_effect);
 		}
 

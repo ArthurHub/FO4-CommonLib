@@ -28,7 +28,7 @@ namespace RE::BSShaderUtil
 		SceneRenderState(NiCamera* a_camera, BSShaderAccumulator* a_accumulator)
 		{
 			using func_t = SceneRenderState* (*)(SceneRenderState*, NiCamera*, BSShaderAccumulator*);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2812BE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2812BE0) };  // VR: tested
 			func(this, a_camera, a_accumulator);
 		}
 
@@ -69,12 +69,12 @@ namespace RE::BSShaderUtil
 	{
 		if (REL::Module::IsVR()) {
 			using func_t = void (*)(NiCamera*, BSShaderAccumulator*, SceneRenderState*, bool);
-			static REL::Relocation<func_t> func{ REL::VariantID(1310228, 2317576, 0x27FF820) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1310228, 2317576, 0x27FF820) };  // VR: tested
 			SceneRenderState               state(a_camera, a_accumulator);
 			return func(a_camera, a_accumulator, &state, a_useJitter);
 		}
 		using func_t = decltype(&RenderScene);
-		static REL::Relocation<func_t> func{ REL::VariantID(1310228, 2317576, 0x27FF820) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::VariantID(1310228, 2317576, 0x27FF820) };  // VR: tested
 		return func(a_camera, a_accumulator, a_useJitter);
 	}
 

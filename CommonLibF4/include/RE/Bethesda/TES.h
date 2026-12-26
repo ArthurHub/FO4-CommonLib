@@ -439,7 +439,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bool IsLoadingMenuOpen()
 		{
-			static REL::Relocation<bool*> data{ REL::VariantID(299698, 2689033, 0x5932343, 4796319) };  // VR: checked
+			static REL::Relocation<bool*> data{ REL::VariantID(299698, 2689033, 0x5932343, 4796319) };  // VR: tested
 			return *data;
 		}
 

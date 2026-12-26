@@ -1289,7 +1289,7 @@ namespace RE
 		[[nodiscard]] float GetRadius() const
 		{
 			using func_t = decltype(&bhkCharacterController::GetRadius);
-			static REL::Relocation<func_t> func{ REL::RelocationID(601329, 2278197) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(601329, 2278197) };  // VR: tested
 			return func(this);
 		}
 
@@ -1299,7 +1299,7 @@ namespace RE
 		[[nodiscard]] bool IsRBController() const
 		{
 			using func_t = decltype(&bhkCharacterController::IsRBController);
-			static REL::Relocation<func_t> func{ REL::RelocationID(293698, 2278202) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(293698, 2278202) };  // VR: tested
 			return func(this);
 		}
 
@@ -1309,7 +1309,7 @@ namespace RE
 		void SetRotationModifier(float a_modifier, float a_time)
 		{
 			using func_t = decltype(&bhkCharacterController::SetRotationModifier);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1455947, 2278215) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1455947, 2278215) };  // VR: tested
 			return func(this, a_modifier, a_time);
 		}
 
@@ -1319,7 +1319,7 @@ namespace RE
 		void EnableStepHeightMod()
 		{
 			using func_t = decltype(&bhkCharacterController::EnableStepHeightMod);
-			static REL::Relocation<func_t> func{ REL::RelocationID(246637, 2278209) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(246637, 2278209) };  // VR: tested
 			return func(this);
 		}
 
@@ -1329,7 +1329,7 @@ namespace RE
 		[[nodiscard]] static bhkCharacterController* GetCharController(hknpBSWorld* a_world, const hknpBodyId& a_bodyId)
 		{
 			using func_t = decltype(&bhkCharacterController::GetCharController);
-			static REL::Relocation<func_t> func{ REL::RelocationID(286315, 2278234) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(286315, 2278234) };  // VR: tested
 			return func(a_world, a_bodyId);
 		}
 

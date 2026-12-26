@@ -36,7 +36,7 @@ namespace RE
 		void SetMaxTimDistance(float a_distance)
 		{
 			using func_t = decltype(&hknpSolverInfo::SetMaxTimDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(483138, 2258825) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(483138, 2258825) };  // VR: tested
 			return func(this, a_distance);
 		}
 

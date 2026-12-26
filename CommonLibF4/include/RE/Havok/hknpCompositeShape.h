@@ -104,7 +104,7 @@ namespace RE
 		[[nodiscard]] static hknpExternMeshShape* Create(hknpExternMeshShapeGeometry* a_geometry, bool a_simdTree = true, float a_tolerance = 1.0E-12F)
 		{
 			using func_t = hknpExternMeshShape* (*)(hknpExternMeshShape*, hknpExternMeshShapeGeometry*, bool, float);
-			static REL::Relocation<func_t> func{ REL::VariantID(856544, 2281135, 0x1EADD10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(856544, 2281135, 0x1EADD10) };  // VR: tested
 			auto*                          memory = static_cast<hknpExternMeshShape*>(hkHeap::Alloc(static_cast<std::int32_t>(sizeof(hknpExternMeshShape))));
 			return memory ? func(memory, a_geometry, a_simdTree, a_tolerance) : nullptr;
 		}

@@ -192,7 +192,7 @@ namespace RE
 			void AddRequest(TESModel* a_model, const BSModelDB::DBTraits::ArgsType& a_args)
 			{
 				using func_t = decltype(&TESQueuedHandles::AddRequest);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1227170, 2192612) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1227170, 2192612) };  // VR: tested
 				return func(this, a_model, a_args);
 			}
 		};
