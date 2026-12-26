@@ -2,13 +2,108 @@
 
 #include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkClass.h"
+#include "RE/Havok/hkTypeManager.h"
 
 namespace RE
 {
+	class hkDataClassImpl;
 	class hkDataObjectImpl;
+	class hkDataWorld;
 
 	// a member of a tagged-data object: the game passes a pointer to its member record
 	struct _hkDataObject_MemberHandle;
+
+	/**
+	 * A run of numbers in memory with a fixed step, as hkDataArrayImpl::AsStridedBasicArray fills it: `size` elements of
+	 * `tupleSize` values of `type`, `stride` bytes apart.
+	 */
+	struct hkStridedBasicArray
+	{
+	public:
+		// members
+		hkEnum<hkClassMember::Type, std::int32_t> type;       // 00
+		std::int32_t                              tupleSize;  // 04
+		void*                                     data;       // 08
+		std::int32_t                              size;       // 10
+		std::int32_t                              stride;     // 14
+	};
+	static_assert(sizeof(hkStridedBasicArray) == 0x18);
+
+	/**
+	 * What a tagged-data class says about one of its members. 0x20: hkDataClassImpl::GetAllMemberInfo steps by it.
+	 */
+	struct hkDataClass_MemberInfo
+	{
+	public:
+		// members
+		const char*                name;          // 00
+		hkDataClassImpl*           owner;         // 08 - the class asked, or its parent that has the member; nullptr from an object
+		const hkTypeManager::Type* type;          // 10
+		const void*                defaultValue;  // 18
+	};
+	static_assert(sizeof(hkDataClass_MemberInfo) == 0x20);
+
+	/**
+	 * A tagged-data class as hkDataWorld's functions take it: a pointer to its implementation. The type here doesn't
+	 * touch the implementation's reference count.
+	 */
+	class hkDataClass
+	{
+	public:
+		/**
+		 * What hkDataWorld::NewClass makes a class from.
+		 */
+		struct Cinfo
+		{
+		public:
+			struct Member
+			{
+			public:
+				// members
+				const char*                name;   // 00
+				const hkTypeManager::Type* type;   // 08
+				std::uint64_t              unk10;  // 10
+			};
+			static_assert(sizeof(Member) == 0x18);
+
+			// members
+			const char*         name;     // 00
+			std::int32_t        version;  // 08
+			const char*         parent;   // 10 - the parent's name, or nullptr
+			hkArrayBase<Member> members;  // 18
+		};
+		static_assert(sizeof(Cinfo) == 0x28);
+
+		// members
+		hkDataClassImpl* impl;  // 00
+	};
+	static_assert(sizeof(hkDataClass) == 0x8);
+
+	/**
+	 * A tagged-data object as hkDataWorld's functions take and return it: a pointer to its implementation. A function
+	 * that returns one has added a reference for the caller; the type here doesn't drop it.
+	 */
+	class hkDataObject
+	{
+	public:
+		// members
+		hkDataObjectImpl* impl;  // 00
+	};
+	static_assert(sizeof(hkDataObject) == 0x8);
+
+	/**
+	 * What identifies a tagged-data object in its world. In a native world: the object's memory and its class, which is
+	 * nullptr when the object has a vtable. Elsewhere: the implementation and nullptr.
+	 */
+	struct hkDataObject_Handle
+	{
+	public:
+		// members
+		void*          object;  // 00
+		const hkClass* klass;   // 08
+	};
+	static_assert(sizeof(hkDataObject_Handle) == 0x10);
 
 	/**
 	 * One member of one tagged-data object, as hkDataObjectImpl::AccessByName gives it back: the object and the member.
@@ -52,44 +147,44 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataArrayImpl };
 
 		// add
-		virtual void GetType();                                                 // 01 - PDB: ArrayOfTuplesImplementation::View::getType(void)
-		virtual void Clear();                                                   // 02 - PDB: VariableIntArrayImplementation::clear(void)
-		virtual void Reserve();                                                 // 03 - PDB: VariableIntArrayImplementation::reserve(int)
-		virtual void SetSize();                                                 // 04 - PDB: VariableIntArrayImplementation::setSize(int)
-		virtual void GetSize();                                                 // 05 - PDB: ArrayOfTuplesImplementation::getSize(void)
-		virtual void GetClass();                                                // 06 - PDB: ArrayOfTuplesImplementation::View::getClass(void)
-		virtual void GetWorld();                                                // 07
-		virtual void AsStridedBasicArray();                                     // 08 - PDB: VecArrayImplementation::asStridedBasicArray(hkStridedBasicArray&)
-		virtual void GetUnderlyingIntegerSize();                                // 09
-		virtual void SwizzleObjectMember();                                     // 0A - PDB: ArrayOfTuplesImplementation::View::swizzleObjectMember(char*)
-		virtual void AsVec();                                                   // 0B - PDB: VecArrayImplementation::asVec(int)
-		virtual void SetVec();                                                  // 0C - PDB: VecArrayImplementation::setVec(int,float*)
-		virtual void AsString();                                                // 0D - takes an index
-		virtual void SetString();                                               // 0E - PDB: CstringArrayImplementation::setString(int,char*)
-		virtual void AsReal();                                                  // 0F - takes an index
-		virtual void SetReal();                                                 // 10 - takes an index and a float
-		virtual void AsInt();                                                   // 11 - takes an index
-		virtual void SetInt();                                                  // 12 - PDB: VariableIntArrayImplementation::setInt(int,int)
-		virtual void AsInt64();                                                 // 13 - takes an index
-		virtual void SetInt64();                                                // 14 - PDB: VariableIntArrayImplementation::setInt64(int,__int64)
-		virtual void AsObject();                                                // 15 - PDB: StructArrayImplementation::asObject(int)
-		virtual void SetObject();                                               // 16 - PDB: PointerArrayImplementation::setObject(int,hkDataObjectImpl*)
-		virtual void AsArray();                                                 // 17 - PDB: ArrayOfTuplesImplementation::asArray(int)
-		virtual void SetArray();                                                // 18 - PDB: ArrayOfTuplesImplementation::setArray(int,hkDataArrayImpl*)
-		virtual void AsHalf();                                                  // 19 - takes an index, returns a hkHalf
-		virtual void SetHalf();                                                 // 1A - PDB: hkDataArrayNative::setHalf(int,hkHalf)
-		virtual void SetAll(hkBool* a_bool, std::int32_t a_number);             // 26 - result unproven (void kept)
-		virtual void SetAll(const char* a_name, std::int32_t a_number);         // 25 - result unproven (void kept)
-		virtual void SetAll(std::int8_t* a_int8_t, std::int32_t a_number);      // 24 - result unproven (void kept)
-		virtual void SetAll(std::uint8_t* a_byte, std::int32_t a_number);       // 23 - result unproven (void kept)
-		virtual void SetAll(std::int16_t* a_number1, std::int32_t a_number2);   // 22 - result unproven (void kept)
-		virtual void SetAll(std::uint16_t* a_number1, std::int32_t a_number2);  // 21 - result unproven (void kept)
-		virtual void SetAll(std::int32_t* a_number1, std::int32_t a_number2);   // 20 - result unproven (void kept)
-		virtual void SetAll(std::uint32_t* a_number1, std::int32_t a_number2);  // 1F - result unproven (void kept)
-		virtual void SetAll(std::int64_t* a_number1, std::int32_t a_number2);   // 1E - result unproven (void kept)
-		virtual void SetAll(std::uint64_t* a_number1, std::int32_t a_number2);  // 1D - result unproven (void kept)
-		virtual void SetAll(float* a_value, std::int32_t a_number);             // 1C - result unproven (void kept)
-		virtual void SetAll(hkHalf* a_half, std::int32_t a_number);             // 1B - result unproven (void kept)
+		virtual const hkTypeManager::Type* GetType();                                                   // 01 - the elements' type
+		virtual void                       Clear();                                                     // 02
+		virtual void                       Reserve(std::int32_t a_count);                               // 03
+		virtual void                       SetSize(std::int32_t a_count);                               // 04
+		virtual std::int32_t               GetSize();                                                   // 05
+		virtual hkDataClassImpl*           GetClass();                                                  // 06 - nullptr when the elements are no objects
+		virtual hkDataWorld*               GetWorld();                                                  // 07
+		virtual hkResult                   AsStridedBasicArray(hkStridedBasicArray& a_result);          // 08 - fails for strings, objects and arrays
+		virtual std::int32_t               GetUnderlyingIntegerSize();                                  // 09
+		virtual hkDataArrayImpl*           SwizzleObjectMember(const char* a_name);                     // 0A - one member of every element, as an array
+		virtual const float*               AsVec(std::int32_t a_index);                                 // 0B
+		virtual void                       SetVec(std::int32_t a_index, const float* a_values);         // 0C
+		virtual const char*                AsString(std::int32_t a_index);                              // 0D
+		virtual void                       SetString(std::int32_t a_index, const char* a_value);        // 0E
+		virtual float                      AsReal(std::int32_t a_index);                                // 0F
+		virtual void                       SetReal(std::int32_t a_index, float a_value);                // 10
+		virtual std::int32_t               AsInt(std::int32_t a_index);                                 // 11
+		virtual void                       SetInt(std::int32_t a_index, std::int32_t a_value);          // 12
+		virtual std::int64_t               AsInt64(std::int32_t a_index);                               // 13
+		virtual void                       SetInt64(std::int32_t a_index, std::int64_t a_value);        // 14
+		virtual hkDataObjectImpl*          AsObject(std::int32_t a_index);                              // 15
+		virtual void                       SetObject(std::int32_t a_index, hkDataObjectImpl* a_value);  // 16
+		virtual hkDataArrayImpl*           AsArray(std::int32_t a_index);                               // 17
+		virtual void                       SetArray(std::int32_t a_index, hkDataArrayImpl* a_value);    // 18
+		virtual hkHalf                     AsHalf(std::int32_t a_index);                                // 19
+		virtual void                       SetHalf(std::int32_t a_index, hkHalf a_value);               // 1A
+		virtual void                       SetAll(hkBool* a_bool, std::int32_t a_number);               // 26 - result unproven (void kept)
+		virtual void                       SetAll(const char* a_name, std::int32_t a_number);           // 25 - result unproven (void kept)
+		virtual void                       SetAll(std::int8_t* a_int8_t, std::int32_t a_number);        // 24 - result unproven (void kept)
+		virtual void                       SetAll(std::uint8_t* a_byte, std::int32_t a_number);         // 23 - result unproven (void kept)
+		virtual void                       SetAll(std::int16_t* a_number1, std::int32_t a_number2);     // 22 - result unproven (void kept)
+		virtual void                       SetAll(std::uint16_t* a_number1, std::int32_t a_number2);    // 21 - result unproven (void kept)
+		virtual void                       SetAll(std::int32_t* a_number1, std::int32_t a_number2);     // 20 - result unproven (void kept)
+		virtual void                       SetAll(std::uint32_t* a_number1, std::int32_t a_number2);    // 1F - result unproven (void kept)
+		virtual void                       SetAll(std::int64_t* a_number1, std::int32_t a_number2);     // 1E - result unproven (void kept)
+		virtual void                       SetAll(std::uint64_t* a_number1, std::int32_t a_number2);    // 1D - result unproven (void kept)
+		virtual void                       SetAll(float* a_value, std::int32_t a_number);               // 1C - result unproven (void kept)
+		virtual void                       SetAll(hkHalf* a_half, std::int32_t a_number);               // 1B - result unproven (void kept)
 	};
 	static_assert(sizeof(hkDataArrayImpl) == 0x10);
 
@@ -280,18 +375,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataClassImpl };
 
 		// add
-		virtual void GetWorld();                      // 01
-		virtual void GetName();                       // 02
-		virtual void GetVersion();                    // 03
-		virtual void GetParent();                     // 04 - PDB: hkDataClassNative::getParent(void)
-		virtual void IsSuperClass();                  // 05 - PDB: hkDataClassDict::isSuperClass(hkDataClassImpl*)
-		virtual void GetNumDeclaredMembers();         // 06
-		virtual void GetDeclaredMemberInfo();         // 07 - PDB: hkDataClassNative::getDeclaredMemberInfo(int,hkDataClass_MemberInfo&)
-		virtual void GetDeclaredMemberIndexByName();  // 08 - PDB: hkDataClassDict::getDeclaredMemberIndexByName(char*)
-		virtual void GetNumMembers();                 // 09
-		virtual void GetMemberInfo();                 // 0A - PDB: hkDataClassNative::getMemberInfo(int,hkDataClass_MemberInfo&)
-		virtual void GetMemberIndexByName();          // 0B - takes the name
-		virtual void GetAllMemberInfo();              // 0C - takes the array to fill
+		virtual hkDataWorld*     GetWorld();                                                                     // 01
+		virtual const char*      GetName();                                                                      // 02
+		virtual std::int32_t     GetVersion();                                                                   // 03
+		virtual hkDataClassImpl* GetParent();                                                                    // 04
+		virtual hkBool           IsSuperClass(hkDataClassImpl* a_class);                                         // 05
+		virtual std::int32_t     GetNumDeclaredMembers();                                                        // 06
+		virtual void             GetDeclaredMemberInfo(std::int32_t a_index, hkDataClass_MemberInfo& a_result);  // 07
+		virtual std::int32_t     GetDeclaredMemberIndexByName(const char* a_name);                               // 08 - -1 when there is none
+		virtual std::int32_t     GetNumMembers();                                                                // 09 - with the parents' members
+		virtual void             GetMemberInfo(std::int32_t a_index, hkDataClass_MemberInfo& a_result);          // 0A
+		virtual std::int32_t     GetMemberIndexByName(const char* a_name);                                       // 0B - -1 when there is none
+		virtual void             GetAllMemberInfo(hkArrayBase<hkDataClass_MemberInfo>& a_result);                // 0C - the array must have GetNumMembers() elements
 	};
 	static_assert(sizeof(hkDataClassImpl) == 0x10);
 
@@ -336,38 +431,38 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataObjectImpl };
 
 		// add
-		virtual void               GetHandle();                                                        // 01 - PDB: hkDataObjectNative::getHandle(void)
-		virtual void               GetClass();                                                         // 02 - PDB: hkDataObjectNative::getClass(void)
-		virtual hkDataObject_Value AccessByName(const char* a_name);                                   // 03
-		virtual hkBool32           HasMember(const char* a_name);                                      // 04
-		virtual void               GetMemberIterator();                                                // 05
-		virtual void               IsValid();                                                          // 06 - PDB: hkDataObjectNative::isValid(int)
-		virtual void               GetNextMember();                                                    // 07 - takes the iterator
-		virtual void               GetMemberName();                                                    // 08 - PDB: hkDataObjectNative::getMemberName(int)
-		virtual void               GetMemberValue();                                                   // 09 - PDB: hkDataObjectNative::getMemberValue(int)
-		virtual hkDataArrayImpl*   AsArray(_hkDataObject_MemberHandle* a_handle);                      // 0A
-		virtual const char*        AsString(_hkDataObject_MemberHandle* a_handle);                     // 0B
-		virtual std::int64_t       AsInt(_hkDataObject_MemberHandle* a_handle);                        // 0C
-		virtual void               AsObject();                                                         // 0D - PDB: hkDataObjectDict::asObject(_hkDataObject_MemberHandle*)
-		virtual const float*       AsVec(_hkDataObject_MemberHandle* a_handle, std::int32_t a_count);  // 0E
-		virtual float              AsReal(_hkDataObject_MemberHandle* a_handle);                       // 0F
+		virtual hkDataObject_Handle GetHandle();                                                        // 01
+		virtual hkDataClassImpl*    GetClass();                                                         // 02
+		virtual hkDataObject_Value  AccessByName(const char* a_name);                                   // 03
+		virtual hkBool32            HasMember(const char* a_name);                                      // 04
+		virtual std::int32_t        GetMemberIterator();                                                // 05
+		virtual hkBool32            IsValid(std::int32_t a_iterator);                                   // 06
+		virtual std::int32_t        GetNextMember(std::int32_t a_iterator);                             // 07
+		virtual const char*         GetMemberName(std::int32_t a_iterator);                             // 08
+		virtual hkDataObject_Value  GetMemberValue(std::int32_t a_iterator);                            // 09
+		virtual hkDataArrayImpl*    AsArray(_hkDataObject_MemberHandle* a_handle);                      // 0A
+		virtual const char*         AsString(_hkDataObject_MemberHandle* a_handle);                     // 0B
+		virtual std::int64_t        AsInt(_hkDataObject_MemberHandle* a_handle);                        // 0C
+		virtual hkDataObjectImpl*   AsObject(_hkDataObject_MemberHandle* a_handle);                     // 0D
+		virtual const float*        AsVec(_hkDataObject_MemberHandle* a_handle, std::int32_t a_count);  // 0E
+		virtual float               AsReal(_hkDataObject_MemberHandle* a_handle);                       // 0F
 		// MSVC lays a name's overloaded virtuals out in the reverse of their declared order: declared from the
 		// highest slot down, each call reaches the game's slot
-		virtual void Assign(_hkDataObject_MemberHandle* a_handle, const hkDataObject_Value& a_value);            // 18
-		virtual void Assign(_hkDataObject_MemberHandle* a_handle, hkDataObjectImpl* a_value);                    // 17
-		virtual void Assign(_hkDataObject_MemberHandle* a_handle, hkDataArrayImpl* a_value);                     // 16
-		virtual void Assign(_hkDataObject_MemberHandle* a_handle, const char* a_value);                          // 15
-		virtual void Assign(_hkDataObject_MemberHandle* a_handle, float a_value);                                // 14
-		virtual void Assign(_hkDataObject_MemberHandle* a_handle, hkHalf a_value);                               // 13
-		virtual void Assign(_hkDataObject_MemberHandle* a_handle, const float* a_values, std::int32_t a_count);  // 12
-		virtual void Assign(_hkDataObject_MemberHandle* a_handle, std::int32_t a_value);                         // 11
-		virtual void Assign(_hkDataObject_MemberHandle* a_handle, std::int64_t a_value);                         // 10
-		virtual void GetMemberInfo();                                                                            // 19 - takes the member's handle and where to write
-		virtual void IsSet();                                                                                    // 1A - PDB: hkDataObjectNative::isSet(_hkDataObject_MemberHandle*)
-		virtual void CreatedDuringPatching();                                                                    // 1B
-		virtual void Destroy();                                                                                  // 1C - PDB: hkDataObjectDict::destroy(void)
-		virtual void DestroyMember();                                                                            // 1D - PDB: hkDataObjectDict::destroyMember(char*)
-		virtual void GetAllMemberHandles();                                                                      // 1E - PDB: hkDataObjectNative::getAllMemberHandles(hkArrayBase<_hkDataObject_MemberHandle*>&)
+		virtual void     Assign(_hkDataObject_MemberHandle* a_handle, const hkDataObject_Value& a_value);            // 18
+		virtual void     Assign(_hkDataObject_MemberHandle* a_handle, hkDataObjectImpl* a_value);                    // 17
+		virtual void     Assign(_hkDataObject_MemberHandle* a_handle, hkDataArrayImpl* a_value);                     // 16
+		virtual void     Assign(_hkDataObject_MemberHandle* a_handle, const char* a_value);                          // 15
+		virtual void     Assign(_hkDataObject_MemberHandle* a_handle, float a_value);                                // 14
+		virtual void     Assign(_hkDataObject_MemberHandle* a_handle, hkHalf a_value);                               // 13
+		virtual void     Assign(_hkDataObject_MemberHandle* a_handle, const float* a_values, std::int32_t a_count);  // 12
+		virtual void     Assign(_hkDataObject_MemberHandle* a_handle, std::int32_t a_value);                         // 11
+		virtual void     Assign(_hkDataObject_MemberHandle* a_handle, std::int64_t a_value);                         // 10
+		virtual void     GetMemberInfo(_hkDataObject_MemberHandle* a_handle, hkDataClass_MemberInfo& a_result);      // 19
+		virtual hkBool32 IsSet(_hkDataObject_MemberHandle* a_handle);                                                // 1A
+		virtual hkBool32 CreatedDuringPatching();                                                                    // 1B
+		virtual void     Destroy();                                                                                  // 1C
+		virtual void     DestroyMember(const char* a_name);                                                          // 1D
+		virtual void     GetAllMemberHandles(hkArrayBase<_hkDataObject_MemberHandle*>& a_result);                    // 1E
 	};
 	static_assert(sizeof(hkDataObjectImpl) == 0x10);
 

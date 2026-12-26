@@ -1,6 +1,12 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkClass.h"
+#include "RE/Havok/hkContainerTempAllocator.h"
+#include "RE/Havok/hkDataObjectImpl.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkTypeManager.h"
 
 namespace RE
 {
@@ -14,28 +20,34 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkDataWorld };
 		static constexpr auto VTABLE{ VTABLE::hkDataWorld };
 
+		enum class DataWorldType : std::int32_t
+		{
+			kNative = 0,
+			kDict = 1
+		};
+
 		// add
-		virtual void NewClass();                 // 04 - PDB: hkDataWorldDict::newClass(hkDataClass::Cinfo&)
-		virtual void NewObject();                // 05 - PDB: hkDataWorldDict::newObject(hkDataClass&,bool)
-		virtual void NewArray();                 // 06 - PDB: hkDataWorldDict::newArray(hkDataObject&,_hkDataObject_MemberHandle*,hkDataClass_MemberInfo&)
-		virtual void GetType();                  // 07 - returns a 4-byte class: 0 native, 1 dict
-		virtual void GetContents();              // 08 - PDB: hkDataWorldDict::getContents(void)
-		virtual void FindAllClasses();           // 09 - PDB: hkDataWorldDict::findAllClasses(hkArray<hkDataClassImpl*,hkContainerTempAllocator>&)
-		virtual void FindClass();                // 0A - PDB: hkDataWorldDict::findClass(char*)
-		virtual void FindObject();               // 0B - PDB: hkDataWorldNative::findObject(hkDataObject_Handle&)
-		virtual void GetTypeManager();           // 0C
-		virtual void RenameClass();              // 0D - PDB: hkDataWorldDict::renameClass(hkDataClass&,char*)
-		virtual void RemoveClass();              // 0E - PDB: hkDataWorldDict::removeClass(hkDataClass&)
-		virtual void SetClassVersion();          // 0F - PDB: hkDataWorldDict::setClassVersion(hkDataClass&,int)
-		virtual void SetClassParent();           // 10 - PDB: hkDataWorldDict::setClassParent(hkDataClass&,hkDataClass&)
-		virtual void AddClassMember();           // 11 - PDB: hkDataWorldDict::addClassMember(hkDataClass&,char*,hkTypeManager::Type*,void*)
-		virtual void SetClassMemberDefault();    // 12 - PDB: hkDataWorldDict::setClassMemberDefault(hkDataClass&,char*,void*)
-		virtual void RenameClassMember();        // 13 - PDB: hkDataWorldDict::renameClassMember(hkDataClass&,char*,char*)
-		virtual void RemoveClassMember();        // 14 - PDB: hkDataWorldDict::removeClassMember(hkDataClass&,char*)
-		virtual void FindObjectsByBaseClass();   // 15 - PDB: hkDataWorldDict::findObjectsByBaseClass(char*,hkArray<hkDataObjectImpl*,hkContainerTempAllocator>&)
-		virtual void FindObjectsByExactClass();  // 16 - PDB: hkDataWorldDict::findObjectsByExactClass(char*,hkArray<hkDataObjectImpl*,hkContainerTempAllocator>&)
-		virtual void CastObject();               // 17 - takes two arguments
-		virtual void CopyClassFromWorld();       // 18 - takes two arguments
+		virtual hkDataClassImpl*                    NewClass(const hkDataClass::Cinfo& a_info);                                                                          // 04 - nullptr on a native world
+		virtual hkDataObjectImpl*                   NewObject(const hkDataClass& a_class, bool a_createdDuringPatching);                                                 // 05
+		virtual hkDataArrayImpl*                    NewArray(hkDataObject& a_object, _hkDataObject_MemberHandle* a_handle, const hkDataClass_MemberInfo& a_info);        // 06
+		virtual hkEnum<DataWorldType, std::int32_t> GetType();                                                                                                           // 07
+		virtual hkDataObject                        GetContents();                                                                                                       // 08
+		virtual void                                FindAllClasses(hkArray<hkDataClassImpl*, hkContainerTempAllocator>& a_result);                                       // 09
+		virtual hkDataClassImpl*                    FindClass(const char* a_name);                                                                                       // 0A
+		virtual hkDataObject                        FindObject(const hkDataObject_Handle& a_handle);                                                                     // 0B
+		virtual hkTypeManager&                      GetTypeManager();                                                                                                    // 0C
+		virtual void                                RenameClass(hkDataClass& a_class, const char* a_newName);                                                            // 0D
+		virtual void                                RemoveClass(hkDataClass& a_class);                                                                                   // 0E
+		virtual void                                SetClassVersion(hkDataClass& a_class, std::int32_t a_version);                                                       // 0F
+		virtual void                                SetClassParent(hkDataClass& a_class, hkDataClass& a_parent);                                                         // 10
+		virtual void                                AddClassMember(hkDataClass& a_class, const char* a_name, const hkTypeManager::Type* a_type, const void* a_default);  // 11
+		virtual void                                SetClassMemberDefault(hkDataClass& a_class, const char* a_name, const void* a_default);                              // 12
+		virtual void                                RenameClassMember(hkDataClass& a_class, const char* a_oldName, const char* a_newName);                               // 13
+		virtual void                                RemoveClassMember(hkDataClass& a_class, const char* a_name);                                                         // 14
+		virtual void                                FindObjectsByBaseClass(const char* a_className, hkArray<hkDataObjectImpl*, hkContainerTempAllocator>& a_result);     // 15
+		virtual void                                FindObjectsByExactClass(const char* a_className, hkArray<hkDataObjectImpl*, hkContainerTempAllocator>& a_result);    // 16
+		virtual void                                CastObject(hkDataObject& a_object, hkDataClass& a_class);                                                            // 17
+		virtual hkDataClassImpl*                    CopyClassFromWorld(const char* a_name, hkDataWorld& a_world);                                                        // 18 - nullptr on a native world
 	};
 	static_assert(sizeof(hkDataWorld) == 0x10);
 
@@ -65,7 +77,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataWorldNative };
 
 		// add
-		virtual void GetTypeFromMemberType();  // 19
+		virtual const hkTypeManager::Type* GetTypeFromMemberType(std::int32_t a_type, std::int32_t a_subtype, const hkClass* a_class);  // 19 - two hkClassMember::Type
 
 		// members
 		std::uint8_t unk10[0x158];  // 10
