@@ -191,7 +191,8 @@ namespace RE
 	{
 	public:
 		// members
-		std::uint8_t unk18[0x98];  // 18
+		alignas(0x10) std::int32_t nextFreeSystemGroup;  // 20
+		std::uint32_t collisionLookupTable[32];          // 24
 	};
 	static_assert(sizeof(hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>>) == 0xB0);
 

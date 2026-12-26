@@ -627,6 +627,7 @@ set(SOURCES
 	include/RE/Havok/hkLocalFrameGroup.h
 	include/RE/Havok/hkMap.h
 	include/RE/Havok/hkMatrix3.h
+	include/RE/Havok/hkMatrix4.h
 	include/RE/Havok/hkMemoryAllocator.h
 	include/RE/Havok/hkMemoryRouter.h
 	include/RE/Havok/hkMemorySnapshotProcess.h
@@ -658,6 +659,7 @@ set(SOURCES
 	include/RE/Havok/hkSecondaryCommandDispatcher.h
 	include/RE/Havok/hkServerDebugDisplayHandler.h
 	include/RE/Havok/hkServerProcessHandler.h
+	include/RE/Havok/hkSet.h
 	include/RE/Havok/hkSignal.h
 	include/RE/Havok/hkSimdFloat.h
 	include/RE/Havok/hkSingleton.h
@@ -684,6 +686,7 @@ set(SOURCES
 	include/RE/Havok/hkTypeInfoRegistry.h
 	include/RE/Havok/hkTypeManager.h
 	include/RE/Havok/hkUuidPseudoRandomGenerator.h
+	include/RE/Havok/hkVariant.h
 	include/RE/Havok/hkVector4.h
 	include/RE/Havok/hkVersionPatchManager.h
 	include/RE/Havok/hkVisualDebugger.h
@@ -818,6 +821,7 @@ set(SOURCES
 	include/RE/Havok/hkbnpRagdollScaledSkeleton.h
 	include/RE/Havok/hkbnpRagdollSkeletonRemapData.h
 	include/RE/Havok/hkcdDynamicAabbTree.h
+	include/RE/Havok/hkcdDynamicTree.h
 	include/RE/Havok/hkcdGskBase.h
 	include/RE/Havok/hkcdPlanarCsgOperand.h
 	include/RE/Havok/hkcdPlanarEntity.h
@@ -826,6 +830,7 @@ set(SOURCES
 	include/RE/Havok/hkcdSimdTree.h
 	include/RE/Havok/hkcdSimdTreeUtils.h
 	include/RE/Havok/hkcdStaticAabbTree.h
+	include/RE/Havok/hkcdStaticTree.h
 	include/RE/Havok/hkcdVertex.h
 	include/RE/Havok/hkgpAbstractMesh.h
 	include/RE/Havok/hkgpConvexHull.h

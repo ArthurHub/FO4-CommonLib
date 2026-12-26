@@ -96,6 +96,15 @@ namespace RE
 
 	namespace hkcdPlanarGeometryPrimitives
 	{
+		struct alignas(0x10) Plane
+		{
+		public:
+			// members
+			std::int64_t iEqn[4];  // 00
+			std::int64_t dEqn[4];  // 20
+		};
+		static_assert(sizeof(Plane) == 0x40);
+
 		/**
 		 * The planar geometry's collection of polygons or cells. Only Collection<28> is in the game: 0xD90 by its own
 		 * Havok sized delete. It adds no virtual function.
@@ -106,7 +115,10 @@ namespace RE
 		{
 		public:
 			// members
-			std::uint8_t unk10[0xD80];  // 10
+			hkArray<std::int32_t> storage;                   // 010
+			std::uint32_t         primaryBitmap;             // 020
+			std::uint32_t         secondaryBitmaps[N - 2];   // 024
+			std::uint32_t         freeBlocks[(N - 2) * 32];  // 08C
 		};
 		static_assert(sizeof(Collection<28>) == 0xD90);
 	}
