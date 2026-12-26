@@ -325,10 +325,12 @@ namespace RE
 		bool                                                                              needsMorphUpdate;                                           // 517
 		bool                                                                              needsFullUpdate;                                            // 518
 		bool                                                                              playableOnly;                                               // 519
+		std::byte                                                                         pad51A[0x520 - 0x51A];                                      // 51A
 		std::byte                                                                         characterCustomizationTextureArraysHandles[0x540 - 0x520];  // 520 - BSResource::RHandleType[4]
 		BSTSmartPointer<BSFaceGenUtils::FaceGenData>                                      customizationData;                                          // 540
 	};
 	static_assert(sizeof(BGSChargenUtils) == 0x548);
+	static_assert(offsetof(BGSChargenUtils, characterCustomizationTextureArraysHandles) == 0x520);
 
 	// The character editor (the mirror, the surgeon, the barber). Only its first members are known.
 	class __declspec(novtable) LooksMenu :

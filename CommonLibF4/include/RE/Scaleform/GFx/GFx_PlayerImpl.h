@@ -155,7 +155,7 @@ namespace RE::Scaleform::GFx
 		float                                                pixelScale;                // 00D4
 		float                                                viewScaleX;                // 00D8
 		float                                                viewScaleY;                // 00DC
-		float                                                viewOffsetX;               // 00E8
+		float                                                viewOffsetX;               // 00E0
 		float                                                viewOffsetY;               // 00E4
 		ScaleModeType                                        viewScaleMode;             // 00E8
 		AlignType                                            viewAlignment;             // 00EC
@@ -173,8 +173,10 @@ namespace RE::Scaleform::GFx
 		float                                                timeRemainder;             // 0258
 		float                                                frameTime;                 // 025C
 		std::uint32_t                                        forceFrameCatchUp;         // 0260
+		std::uint32_t                                        pad264;                    // 0264
 		std::byte                                            pad268[0x1F60];            // 0268 - GFx::InputEventsQueue
 		Color                                                backgroundColor;           // 21C8
+		std::uint32_t                                        pad21CC;                   // 21CC
 		std::byte                                            pad21D0[0x50];             // 21D0 - MouseState[1]
 		std::uint32_t                                        mouseCursorCount;          // 2220
 		std::uint32_t                                        controllerCount;           // 2224
@@ -216,4 +218,8 @@ namespace RE::Scaleform::GFx
 		ArrayLH<IndirectTransPair>                           indirectTransformPairs;
 	};
 	static_assert(sizeof(MovieImpl) == 0x3140);
+	static_assert(offsetof(MovieImpl, backgroundColor) == 0x21C8);
+	static_assert(offsetof(MovieImpl, userData) == 0x2228);
+	static_assert(offsetof(MovieImpl, currentDragState) == 0x28C8);
+	static_assert(offsetof(MovieImpl, intervalTimers) == 0x2928);
 }

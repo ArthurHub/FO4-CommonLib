@@ -533,6 +533,7 @@ namespace RE
 		std::uint32_t                 unk790;               // 790
 		std::uint32_t                 unk794;               // 794
 		bool                          unk798;               // 798
+		std::byte                     pad799[0x7];          // 799
 		std::byte                     unk7A0[0x20];         // 7A0 - the function to call after it
 		BSSpinLock                    queuedLoadLock;       // 7C0
 		bool                          queuedLoadIsWaiting;  // 7C8
@@ -541,6 +542,7 @@ namespace RE
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BGSSaveLoadManager) == 0x800);
+	static_assert(offsetof(BGSSaveLoadManager, queuedLoadLock) == 0x7C0);
 #else
 	static_assert(sizeof(BGSSaveLoadManager) == 0x980);  // 1.11.x has 0x80 more behind saveLoadTasksThread
 #endif
