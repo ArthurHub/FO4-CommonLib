@@ -2,6 +2,7 @@
 
 #include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkBitField.h"
 #include "RE/Havok/hkMultiThreadCheck.h"
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
@@ -154,9 +155,7 @@ namespace RE
 		hkRefPtr<hknpRagdoll>           ragdoll;           // 18 - made by the constructor from the ragdoll data
 		hkArray<void*>                  unk20;             // 20
 		hkArray<void*>                  unk30;             // 30
-		hkArray<std::uint32_t>          disabledBones;     // 40 - a bit per bone of the ragdoll's skeleton: SetRigidBodyDisabled
-		std::uint32_t                   unk50;             // 50
-		std::uint32_t                   pad54;             // 54
+		hkBitField                      disabledBones;     // 40 - a bit per bone of the ragdoll's skeleton: SetRigidBodyDisabled
 		bool                            unk58;             // 58
 	};
 	static_assert(sizeof(hkbnpRagdollInterface) == 0x60);
