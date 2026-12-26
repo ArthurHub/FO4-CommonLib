@@ -252,14 +252,14 @@ namespace RE
 
 		struct DYNAMIC_RUNTIME_DATA
 		{
-#define BSDYNAMICTRISHAPE_RUNTIME_DATA_CONTENT                                       \
-	std::uint32_t                       dynamicDataSize; /* 170 (flat) / 1B0 (VR) */ \
-	std::uint32_t                       unk174;          /* 174 (flat) / 1B4 (VR) */ \
-	BSSpinLock                          lock;            /* 178 (flat) / 1B8 (VR) */ \
-	void*                               dynamicData;     /* 180 (flat) / 1C0 (VR) */ \
-	std::uint64_t                       unk188;          /* 188 (flat) / 1C8 (VR) */ \
-	std::uint64_t                       unk190;          /* 190 (flat) / 1D0 (VR) */ \
-	std::uint32_t                       unk198;          /* 198 (flat) / 1D8 (VR) */ \
+#define BSDYNAMICTRISHAPE_RUNTIME_DATA_CONTENT                                                       \
+	std::uint32_t                       dynamicDataSize; /* 170 (flat) / 1B0 (VR) */                 \
+	std::uint32_t                       unk174;          /* 174 (flat) / 1B4 (VR) */                 \
+	BSSpinLock                          lock;            /* 178 (flat) / 1B8 (VR) */                 \
+	void*                               dynamicData;     /* 180 (flat) / 1C0 (VR) */                 \
+	NiPointer<BSGeometrySegmentData>    segmentData;     /* 188 (flat) / 1C8 (VR): GetSegmentData */ \
+	std::uint64_t                       unk190;          /* 190 (flat) / 1D0 (VR) */                 \
+	std::uint32_t                       unk198;          /* 198 (flat) / 1D8 (VR) */                 \
 	BSGraphics::DynamicTriShapeDrawData drawData;        /* 1A0 (flat) / 1E0 (VR): the buffer and this frame's offset. RETYPED: was unk1A0, unk1A8 */
 			BSDYNAMICTRISHAPE_RUNTIME_DATA_CONTENT
 		};

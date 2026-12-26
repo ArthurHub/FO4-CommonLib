@@ -327,8 +327,8 @@ namespace RE
 			}
 
 			// members
-			NiPointer<TESObjectREFR> ref;    // 00
-			std::uint64_t            unk08;  // 08
+			NiPointer<TESObjectREFR> ref;          // 00
+			NiPointer<TESObjectREFR> powerSource;  // 08
 		};
 		static_assert(sizeof(PowerOnEvent) == 0x10);
 

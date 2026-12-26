@@ -5497,7 +5497,14 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk08[0x38];  // 08
+		std::uint32_t             unk08;         // 08
+		float                     unk0C;         // 0C
+		ActorHandle               actor;         // 10
+		BSTArray<ObjectRefHandle> points;        // 18
+		std::uint32_t             loopStart;     // 30 - the index the last point leads back to, when loops is set
+		bool                      loops;         // 34
+		bool                      forward;       // 35 - else it goes back to the first point
+		std::uint32_t             currentIndex;  // 38
 	};
 	static_assert(sizeof(PatrolActorPackageData) == 0x40);
 

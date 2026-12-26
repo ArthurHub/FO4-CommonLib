@@ -197,7 +197,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ToggleComponentFavoriteCommand };
 
 		// members
-		std::uint8_t unk28[0x8];  // 28
+		std::uint32_t inventoryVersion;  // 28 - the command holds only while the Pip-Boy's inventory has this one
+		std::uint32_t componentFormID;   // 2C
 	};
 	static_assert(sizeof(ToggleComponentFavoriteCommand) == 0x30);
 

@@ -1979,7 +1979,7 @@ namespace RE
 		}
 
 		// members
-		float unk00;  // 00
+		float damage;  // 00 - of the fall, before the actor takes it
 	};
 	static_assert(sizeof(BGSOnPlayerFallLongDistances) == 0x4);
 
@@ -2040,8 +2040,8 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> ref;    // 00
-		std::uint64_t            unk08;  // 08
+		NiPointer<TESObjectREFR> ref;  // 00
+		BGSMod::Attachment::Mod* mod;  // 08
 	};
 	static_assert(sizeof(BGSOnPlayerModRobotEvent) == 0x10);
 
@@ -2098,8 +2098,8 @@ namespace RE
 		}
 
 		// members
-		NiPointer<TESObjectREFR> ref;    // 00
-		bool                     unk08;  // 08
+		NiPointer<TESObjectREFR> ref;       // 00
+		bool                     ingested;  // 08 - the effect's resistance is the one to ingested radiation
 	};
 	static_assert(sizeof(BGSRadiationDamageEvent) == 0x10);
 

@@ -5867,7 +5867,8 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kModelSwap };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		TESModel* model;  // 18
+		TESForm*  form;   // 20 - the form the model belongs to
 	};
 	static_assert(sizeof(ExtraModelSwap) == 0x28);
 
@@ -6331,8 +6332,23 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraRefrPath };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRefrPath };
 
-		// members
-		std::uint8_t unk18[0x58];  // 18
+		enum class PathType : std::uint32_t
+		{
+			kTranslation = 0,
+			kSpline = 1
+		};
+
+		// members (angles in radians)
+		NiPoint3      startPosition;     // 18
+		NiPoint3      startTangent;      // 24
+		NiPoint3      startAngles;       // 30
+		NiPoint3      endPosition;       // 3C
+		NiPoint3      endTangent;        // 48
+		NiPoint3      endAngles;         // 54 - a translation keeps the turn from startAngles here
+		float         speed;             // 60
+		float         maxRotationSpeed;  // 64
+		float         progress;          // 68 - along the spline
+		std::uint32_t pathType;          // 6C - a PathType
 	};
 	static_assert(sizeof(ExtraRefrPath) == 0x70);
 

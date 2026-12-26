@@ -20,6 +20,7 @@
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTTuple.h"
+#include "RE/Bethesda/BSTimer.h"
 #include "RE/Bethesda/Events.h"
 #include "RE/Bethesda/GamePlayFormulas.h"
 #include "RE/Bethesda/HUDMenuUtils.h"
@@ -288,15 +289,11 @@ namespace RE
 		}
 
 		// members
-		std::uint64_t unk30[5];  // 30 - BSTValueEventSource<SaveLoadMessageStringEvent>
-		std::uint64_t unk58[5];  // 58 - BSTValueEventSink<FaderMenuDisplayState>
-		std::uint32_t unk80;     // 80 - a value, when unk84 is set
-		bool          unk84;     // 84
-		void*         unk88;     // 88
-		void*         unk90;     // 90
-		bool          unk98;     // 98
-		std::uint32_t unk9C;     // 9C
-		std::uint32_t unkA0;     // A0
+		BSTValueEventSource<SaveLoadMessageStringEvent> messageString;          // 30 - what the HUD shows about a save or load
+		BSTValueEventSink<FaderMenuDisplayState>        faderState;             // 58
+		BSTOptional<std::uint32_t>                      messageType;            // 80 - the save or load that goes on
+		CountdownTimer                                  messageTimer;           // 88
+		std::int32_t                                    survivalBumpDownDelay;  // A0 - updates until the message about survival mode's end
 	};
 	static_assert(sizeof(GameUIModel) == 0xA8);
 

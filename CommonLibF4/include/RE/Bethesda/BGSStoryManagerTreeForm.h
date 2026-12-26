@@ -169,11 +169,14 @@ namespace RE
 		}
 
 		// members
-		std::byte      pad00[0x15];  // 00
-		std::uint8_t   index;        // 15 GetStageItem's key, what GetJournalTextForStageItem takes
-		bool           hasLogEntry;  // 16 GetJournalTextForStageItem reads the log entry only where it is set
-		TESQuest*      ownerQuest;   // 18
-		TESQuestStage* owningStage;  // 20
+		TESCondition         conditions;   // 00
+		TESQuest*            nextQuest;    // 08
+		BGSLocalizedStringDL logEntry;     // 10
+		std::uint8_t         flags;        // 14
+		std::uint8_t         index;        // 15 GetStageItem's key, what GetJournalTextForStageItem takes
+		bool                 hasLogEntry;  // 16 GetJournalTextForStageItem reads the log entry only where it is set
+		TESQuest*            ownerQuest;   // 18
+		TESQuestStage*       owningStage;  // 20
 	};
 	static_assert(offsetof(TESQuestStageItem, ownerQuest) == 0x18);
 
