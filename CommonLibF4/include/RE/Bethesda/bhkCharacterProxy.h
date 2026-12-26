@@ -1,11 +1,36 @@
 #pragma once
 
+#include "RE/Havok/hkRefPtr.h"
+#include "RE/Havok/hknpAllHitsCollector.h"
+#include "RE/Havok/hknpBodyId.h"
 #include "RE/NetImmerse/NiObject.h"
 
 namespace RE
 {
+	class bhkWorld;
+	class hknpBSCharacterProxy;
+
 	/**
-	 * A NiObject of the engine's. Its fields are not mapped.
+	 * Collects what a character proxy touches in its casts.
+	 */
+	class __declspec(novtable) bhkCharacterPointCollector :
+		public hknpAllHitsCollector  // 000
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::bhkCharacterPointCollector };
+		static constexpr auto VTABLE{ VTABLE::bhkCharacterPointCollector };
+
+		// members
+		hknpBodyId                  bodyId;        // 3F0 - the character's own
+		std::uint32_t               pad3F4;        // 3F4
+		bhkCharacterPointCollector* other;         // 3F8 - the collector of the start points
+		bhkWorld*                   world;         // 400
+		std::uint8_t                unk408[0x18];  // 408 - an array of 16-aligned collision data
+	};
+	static_assert(sizeof(bhkCharacterPointCollector) == 0x420);
+
+	/**
+	 * The game's side of a hknpBSCharacterProxy, in place in a bhkCharProxyController.
 	 */
 	class __declspec(novtable) bhkCharacterProxy :
 		public NiObject  // 00
@@ -16,7 +41,9 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::bhkCharacterProxy };
 
 		// members
-		std::uint8_t unk10[0x430];  // 10
+		hkRefPtr<hknpBSCharacterProxy> proxy;      // 010
+		std::uint64_t                  unk018;     // 018
+		bhkCharacterPointCollector     collector;  // 020
 	};
 	static_assert(sizeof(bhkCharacterProxy) == 0x440);
 }

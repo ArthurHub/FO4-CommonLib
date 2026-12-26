@@ -909,6 +909,8 @@ set(SOURCES
 	include/RE/Havok/hknpCharacterSurfaceInfo.h
 	include/RE/Havok/hknpClosestHitCollector.h
 	include/RE/Havok/hknpClosestUniqueBodyIdHitCollector.h
+	include/RE/Havok/hknpCollisionCacheManager.h
+	include/RE/Havok/hknpCollisionDetector.h
 	include/RE/Havok/hknpCollisionFilter.h
 	include/RE/Havok/hknpCollisionFlags.h
 	include/RE/Havok/hknpCollisionQueryCollector.h
@@ -936,12 +938,14 @@ set(SOURCES
 	include/RE/Havok/hknpFirstPersonGun.h
 	include/RE/Havok/hknpGlobals.h
 	include/RE/Havok/hknpGunProjectile.h
+	include/RE/Havok/hknpManifold.h
 	include/RE/Havok/hknpMaterial.h
 	include/RE/Havok/hknpMaterialDescriptor.h
 	include/RE/Havok/hknpMaterialId.h
 	include/RE/Havok/hknpMaterialPalette.h
 	include/RE/Havok/hknpMinMaxQuadTree.h
 	include/RE/Havok/hknpModifier.h
+	include/RE/Havok/hknpModifierManager.h
 	include/RE/Havok/hknpMotion.h
 	include/RE/Havok/hknpMotionCinfo.h
 	include/RE/Havok/hknpMotionManager.h
@@ -961,6 +965,7 @@ set(SOURCES
 	include/RE/Havok/hknpShapeSignals.h
 	include/RE/Havok/hknpShapeTagCodec.h
 	include/RE/Havok/hknpSimulation.h
+	include/RE/Havok/hknpSimulationContext.h
 	include/RE/Havok/hknpSolverData.h
 	include/RE/Havok/hknpSolverInfo.h
 	include/RE/Havok/hknpSpaceSplitter.h

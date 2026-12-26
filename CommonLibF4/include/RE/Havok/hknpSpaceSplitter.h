@@ -1,11 +1,12 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkBaseObject.h"
 
 namespace RE
 {
 	/**
-	 * A hkBaseObject of the engine's. Its fields are not mapped.
+	 * Splits the world's bodies in cells that can be solved at the same time: hknpWorld::spaceSplitter.
 	 */
 	class __declspec(novtable) hknpSpaceSplitter :
 		public hkBaseObject  // 00
@@ -18,7 +19,11 @@ namespace RE
 		virtual void OnShiftWorld();  // 02 - PDB: hknpGridSpaceSplitter::onShiftWorld(hkVector4f&)
 
 		// members
-		std::uint8_t unk08[0x20];  // 08
+		hkArray<std::byte> links;     // 08 - the pairs of cells solved together, element type unproven
+		std::int32_t       type;      // 18
+		std::int32_t       numCells;  // 1C
+		std::int32_t       numLinks;  // 20
+		std::uint32_t      pad24;     // 24
 	};
 	static_assert(sizeof(hknpSpaceSplitter) == 0x28);
 

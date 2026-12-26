@@ -5,6 +5,8 @@
 
 namespace RE
 {
+	enum class COL_LAYER : std::uint32_t;
+
 	/**
 	 * The game's collision layers: which COL_LAYER collides with which. One static instance, made at the start;
 	 * each world's collision filter (hknpWorld::GetCollisionFilter) is this instance.
@@ -35,15 +37,51 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Sets whether two layers collide, both ways. All worlds share the filter; a pair that already touches keeps its state
+		 * until its collision caches are rebuilt (hknpWorld::RebuildBodyCollisionCaches).
+		 */
+		void SetLayerCollision(COL_LAYER a_layerA, COL_LAYER a_layerB, bool a_collide)
+		{
+			using func_t = decltype(&bhkCollisionFilter::SetLayerCollision);
+			static REL::Relocation<func_t> func{ REL::RelocationID(717051, 2278070) };  // VR: checked
+			return func(this, a_layerA, a_layerB, a_collide);
+		}
+
+		/**
+		 * Sets all the layers that a_layer collides with, a bit each, and the other way for the layers up to 46.
+		 */
+		void SetMultiLayerCollision(COL_LAYER a_layer, std::uint64_t a_layers)
+		{
+			using func_t = decltype(&bhkCollisionFilter::SetMultiLayerCollision);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1062079, 2278071) };  // VR: checked
+			return func(this, a_layer, a_layers);
+		}
+
+		/**
+		 * The layer of this name, by layerNames. False when there is none.
+		 */
+		bool FindLayerByName(const BSFixedString& a_name, COL_LAYER& a_layer) const
+		{
+			using func_t = decltype(&bhkCollisionFilter::FindLayerByName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(652490, 2278062) };  // VR: checked
+			return func(this, a_name, a_layer);
+		}
+
 		// members
-		std::uint32_t unk018;          // 018
-		std::uint32_t unk01C;          // 01C - 10 from the constructor
-		std::uint8_t  unk020[0x380];   // 020
-		std::uint64_t unk3A0;          // 3A0
-		std::uint64_t unk3A8;          // 3A8
-		BSFixedString layerNames[64];  // 3B0 - by COL_LAYER: "UNIDENTIFIED", "STATIC", ...
-		std::uint8_t  unk5B0[0x100];   // 5B0
-		BSFixedString unk6B0[32];      // 6B0
+		// The filter's rules for two filter infos, first match: bit 14 on either, no; system group (bits 16 to 31) 0 on
+		// either, yes whatever the layers; then the layers must collide. In one group the layers 8, 32 and 33 also look at
+		// the parts (bits 8 to 12).
+		std::uint32_t unk018;                 // 018
+		std::uint32_t unk01C;                 // 01C - 10 from the constructor
+		std::uint32_t partCollidesWith[32];   // 020 - by body part: the parts it collides with in its own ragdoll, a bit each
+		std::uint32_t unk0A0[64];             // 0A0
+		std::uint64_t layerCollidesWith[64];  // 1A0 - by COL_LAYER, a bit for each layer
+		std::uint64_t unk3A0;                 // 3A0
+		std::uint64_t unk3A8;                 // 3A8
+		BSFixedString layerNames[64];         // 3B0 - by COL_LAYER: "UNIDENTIFIED", "STATIC", ...
+		std::uint32_t layerDebugColors[64];   // 5B0 - BGSCollisionLayer::debugColor
+		BSFixedString unk6B0[32];             // 6B0 - the body parts' names
 	};
 	static_assert(sizeof(bhkCollisionFilter) == 0x7B0);
 }

@@ -136,6 +136,29 @@ namespace RE
 			return result;
 		}
 
+		/**
+		 * Copies a_material over an entry, with its flags updated, and tells the world, which rebuilds the collision caches of
+		 * the bodies that have it at the next step: friction and restitution are read when a contact begins.
+		 */
+		void UpdateEntry(hknpMaterialId a_id, const hknpMaterial& a_material)
+		{
+			using func_t = decltype(&hknpMaterialLibrary::UpdateEntry);
+			static REL::Relocation<func_t> func{ REL::RelocationID(790838, 2255598) };  // VR: checked
+			return func(this, a_id, a_material);
+		}
+
+		/**
+		 * The material with this name, or 0xFFFF.
+		 */
+		[[nodiscard]] hknpMaterialId FindEntryByName(const char* a_name) const
+		{
+			using func_t = hknpMaterialId* (*)(const hknpMaterialLibrary*, hknpMaterialId*, const char*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(510860, 2255600) };  // VR: checked
+			hknpMaterialId                 result{ 0xFFFF };
+			func(this, &result, a_name);
+			return result;
+		}
+
 		// members
 		hkSignal1<hknpMaterialId>                                                               materialAddedSignal;     // 10
 		hkSignal1<hknpMaterialId>                                                               materialModifiedSignal;  // 18

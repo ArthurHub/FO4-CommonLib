@@ -70,12 +70,13 @@ namespace RE
 		// +0x00..+0x3F: hkTransform — 3x3 rotation (COLUMN-MAJOR) + translation.
 		// Ghidra-verified 2026-03-25 via hknpBody::initFromCinfo (0x1415616f0):
 		//   FUN_1417213a0 converts cinfo quaternion → 3 columns of 4 floats.
-		//   Column 0 (+0x00): local X-axis in world coords (xyz) + W = AABB/COM data
-		//   Column 1 (+0x10): local Y-axis in world coords (xyz) + W = AABB/COM data
-		//   Column 2 (+0x20): local Z-axis in world coords (xyz) + W = AABB/COM data
+		//   Column 0 (+0x00): local X-axis in world coords (xyz) + W = x of the center of mass
+		//   Column 1 (+0x10): local Y-axis in world coords (xyz) + W = y
+		//   Column 2 (+0x20): local Z-axis in world coords (xyz) + W = z
 		//   Translation (+0x30): world position in Havok space (xyz, w)
 		// To convert world→local: localPos = dot(col_i, worldDelta) for each axis i.
-		// The W components of columns 0-2 are preserved from initialization (AABB/COM).
+		// The W components of columns 0-2 are the motion's center of mass in the body's space (the engine's
+		// setBodyToMotionTranslation writes them), so a copied transform must not clear them.
 		float transformCol0[4];  // 00 — rotation column 0 (local X-axis in world) + W
 		float transformCol1[4];  // 10 — rotation column 1 (local Y-axis in world) + W
 		float transformCol2[4];  // 20 — rotation column 2 (local Z-axis in world) + W

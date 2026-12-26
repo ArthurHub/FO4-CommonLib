@@ -1,11 +1,20 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkVector4.h"
+#include "RE/Havok/hknpBodyId.h"
+#include "RE/Havok/hknpCharacterRigidBodyListener.h"
 
 namespace RE
 {
+	class hknpShape;
+	class hknpWorld;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * Havok's character with a rigid body: a dynamic body that keeps upright, of a bhkCharRigidBodyController. Its body has a
+	 * material of its own, made from the cinfo's friction.
 	 */
 	class __declspec(novtable) hknpCharacterRigidBody :
 		public hkReferencedObject  // 00
@@ -21,7 +30,21 @@ namespace RE
 		virtual void GetGround();               // 07 - PDB: hknpBSCharacterRigidBody::getGround(hkArray<int,hkContainerHeapAllocator>&,hknpCharacterSurfaceInfo&)
 
 		// members
-		std::uint8_t unk10[0x70];  // 10
+		hknpBodyId                               bodyId;                            // 10
+		std::uint32_t                            pad14;                             // 14
+		const hknpShape*                         shape;                             // 18
+		hknpWorld*                               world;                             // 20
+		hkRefPtr<hknpCharacterRigidBodyListener> listener;                          // 28
+		hkVector4f                               up;                                // 30
+		float                                    maxSlopeCosine;                    // 40 - of the cinfo's maxSlope
+		float                                    maxSpeedForSimplexSolver;          // 44
+		float                                    supportDistance;                   // 48
+		float                                    hardSupportDistance;               // 4C
+		hkVector4f                               linearAccelerationToMassModifier;  // 50 - zero from the constructor
+		float                                    maxForce;                          // 60
+		std::uint32_t                            pad64;                             // 64
+		hkArray<std::byte>                       unk68;                             // 68 - element type unproven
+		std::uint64_t                            pad78;                             // 78
 	};
 	static_assert(sizeof(hknpCharacterRigidBody) == 0x80);
 

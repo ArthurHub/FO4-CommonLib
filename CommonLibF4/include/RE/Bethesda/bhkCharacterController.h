@@ -1142,6 +1142,38 @@ namespace RE
 		}
 
 		/**
+		 * Stops the character's collisions and simulation (flag 0x20000 and the state manager's own state for it), or starts
+		 * them again. Actor::DisableCollision uses it.
+		 */
+		void SetNoSim(bool a_noSim)
+		{
+			using func_t = decltype(&bhkCharacterController::SetNoSim);
+			static REL::Relocation<func_t> func{ REL::RelocationID(40068, 2278226) };  // VR: checked
+			return func(this, a_noSim);
+		}
+
+		/**
+		 * Makes the controller's body immovable for others, by motion properties of its own, or dynamic again. It takes the
+		 * world's write lock.
+		 */
+		void SetImmobile(bool a_immobile)
+		{
+			using func_t = decltype(&bhkCharacterController::SetImmobile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(905437, 2278203) };  // VR: checked
+			return func(this, a_immobile);
+		}
+
+		/**
+		 * How far the character has fallen since fallStartHeight, in game units: 0 when it isn't falling.
+		 */
+		[[nodiscard]] float GetFallDistance() const
+		{
+			using func_t = decltype(&bhkCharacterController::GetFallDistance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1091901, 2278200) };  // VR: checked
+			return func(this);
+		}
+
+		/**
 		 * The shape in use, or nullptr. It has no reference for the caller. Hides the collision object's GetShape.
 		 */
 		[[nodiscard]] hknpShape* GetShape()

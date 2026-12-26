@@ -19,6 +19,17 @@ namespace RE
 			return func(this, a_gravity, a_collisionTolerance, a_deltaTime, a_numSteps, a_numMicroSteps);
 		}
 
+		/**
+		 * Sets how much of an error a substep corrects (a_tau) and of the velocity it takes (a_damping), with every field that
+		 * follows from them. For bhkWorld's world this lasts until bhkWorld::ScaleSolverInfo, at each Update.
+		 */
+		void SetTauAndDamping(float a_tau, float a_damping)
+		{
+			using func_t = decltype(&hknpSolverInfo::SetTauAndDamping);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1401775, 2258823) };  // VR: checked
+			return func(this, a_tau, a_damping);
+		}
+
 		// members
 		float         tau;                                   // 000
 		float         frictionTau;                           // 004

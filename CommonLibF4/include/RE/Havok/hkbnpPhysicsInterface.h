@@ -173,6 +173,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkbnpRagdollPoweredConstraintController };
 		static constexpr auto VTABLE{ VTABLE::hkbnpRagdollPoweredConstraintController };
 
+		/**
+		 * Gives the motors of the ragdoll's constraints their strength for this step: a_controlData's maxForce, tau, damping and
+		 * recovery velocities by a_boneToData (an index of a_controlData per bone); a_boneWeights scale maxForce.
+		 */
+		void UpdateJointMotors(hkbPoweredRagdollControlData* a_controlData, std::int32_t* a_boneToData, float* a_boneWeights)
+		{
+			using func_t = decltype(&hkbnpRagdollPoweredConstraintController::UpdateJointMotors);
+			static REL::Relocation<func_t> func{ REL::RelocationID(372677, 2263272) };  // VR: checked
+			return func(this, a_controlData, a_boneToData, a_boneWeights);
+		}
+
 		// members
 		hknpRagdollMotorController* motorController;  // 10 - made by the constructor for the interface's ragdoll
 	};

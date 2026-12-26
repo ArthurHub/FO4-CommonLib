@@ -61,12 +61,14 @@
 #include "RE/Havok/hknpBodyCinfo.h"
 #include "RE/Havok/hknpBodyId.h"
 #include "RE/Havok/hknpBodyManager.h"
+#include "RE/Havok/hknpCollisionCacheManager.h"
 #include "RE/Havok/hknpCollisionResult.h"
 #include "RE/Havok/hknpConstraintCinfo.h"
 #include "RE/Havok/hknpConstraintManager.h"
 #include "RE/Havok/hknpEvents.h"
 #include "RE/Havok/hknpMaterial.h"
 #include "RE/Havok/hknpMaterialId.h"
+#include "RE/Havok/hknpModifierManager.h"
 #include "RE/Havok/hknpMotion.h"
 #include "RE/Havok/hknpMotionManager.h"
 #include "RE/Havok/hknpRayCastQuery.h"
@@ -78,10 +80,12 @@
 
 namespace RE
 {
+	struct hknpBodyIdPair;
 	struct hknpMotionCinfo;
 
 	class hkPrimaryCommandDispatcher;
 	class hkSecondaryCommandDispatcher;
+	class hkTaskQueue;
 	class hknpActionManager;
 	class hknpBodyQualityLibrary;
 	class hknpCollisionFilter;
@@ -105,18 +109,27 @@ namespace RE
 	class hknpShapeTagCodec;
 	class hknpSimulation;
 	class hknpSimulationContext;
+	class hknpSolverData;
 	class hknpSolverSumVelocity;
 	class hknpSolverVelocity;
 	class hknpSpaceSplitter;
 
-	/// hknpStepInput — parameters for a single physics step.
-	/// TODO: RE internal fields (currently padded to 0x20 bytes).
+	/**
+	 * What hknpWorld::StepCollide takes. The rest of a step's settings are the world's own: gravity, collisionTolerance and
+	 * solverInfo.
+	 */
 	struct hknpStepInput
 	{
 	public:
 		// members
-		std::byte pad[0x20];  // TODO: deltaTime, gravity, solverIterations, etc.
+		float                   deltaTime;                 // 00 - seconds
+		std::uint32_t           pad04;                     // 04
+		hkBlockStreamAllocator* stepLocalStreamAllocator;  // 08
+		std::int32_t            numThreads;                // 10 - of the simulation context
+		std::int32_t            numExtraThreads;           // 14 - 0 in the game
+		std::uint64_t           pad18;                     // 18
 	};
+	static_assert(sizeof(hknpStepInput) == 0x20);
 
 	/// hknpEventType — event type enum for the world's event dispatcher.
 	///
@@ -167,6 +180,13 @@ namespace RE
 			kDoNotAddBody = 0,
 			kAddBodyNow = 1,
 			kAddBodyInNextStep = 2  ///< Or with CommitAddBodies, whichever comes first
+		};
+
+		/// The point a turned body turns around.
+		enum class PivotLocation : std::int32_t
+		{
+			kBodyOrigin = 0,
+			kCenterOfMass = 1
 		};
 
 		/// What a change of a body does with its cached collisions.
@@ -370,6 +390,16 @@ namespace RE
 			return static_cast<std::uint32_t>(motionId);
 		}
 
+		/**
+		 * Gives back motions that no body uses. Their slots are free from the next step on. DestroyBodies does this itself.
+		 */
+		void DestroyMotions(const hknpMotionId* a_motionIds, std::int32_t a_count)
+		{
+			using func_t = decltype(&hknpWorld::DestroyMotions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(589856, 2255689) };  // VR: checked
+			return func(this, a_motionIds, a_count);
+		}
+
 		/// Make a motion from its creation info. AllocateMotion is this with the default one.
 		/// @return The motion's index, which a body's creation info takes as motionId
 		hknpMotionId CreateMotion(const hknpMotionCinfo& a_cinfo)
@@ -476,6 +506,17 @@ namespace RE
 			return func(this, a_parentId, a_bodyIds, a_count, a_updateMassPropertiesMode);
 		}
 
+		/**
+		 * Takes bodies off the one they were attached to: each gets a motion of its own. a_updateMassPropertiesMode as in
+		 * AttachBodies.
+		 */
+		void DetachBodies(const hknpBodyId* a_bodyIds, std::int32_t a_count, std::int32_t a_updateMassPropertiesMode)
+		{
+			using func_t = decltype(&hknpWorld::DetachBodies);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1525365, 2255687) };  // VR: checked
+			return func(this, a_bodyIds, a_count, a_updateMassPropertiesMode);
+		}
+
 		// =====================================================================
 		// Body Properties
 		//
@@ -489,15 +530,10 @@ namespace RE
 		/// fights the Havok solver and causes visible stutter. Use velocity-driven
 		/// movement instead (ComputeHardKeyFrame + SetBodyVelocity).
 		///
-		/// WARNING 2 (Ghidra confirmed 2026-03-19): SetBodyTransform has a known COM
-		/// offset drift issue. Internally, updateMotionAndAttachedBodies computes:
-		///   motion_pos = rotation * (body[3], body[7], body[0xB]) + translation
-		/// The W components (body[3/7/11]) contain AABB initialization data and are
-		/// preserved across SetBodyTransform calls. This causes a rotation-dependent
-		/// position offset when the body has a non-zero offset from its creation origin.
-		/// Bodies at their creation position (zero offset) work correctly in all directions.
-		/// For bodies with position offsets, the collider will drift depending on facing
-		/// direction (e.g., correct when facing West, drifts when facing South).
+		/// WARNING 2: the motion's position is the center of mass, not the body's origin. The call keeps the body's W
+		/// components, the center of mass in the body's space, and moves the motion to rotation * W + translation. A body
+		/// whose shape is off its origin therefore has a motion position that turns around it: compare the body's
+		/// translation, not hknpMotion::position, with the one that was set.
 		///
 		/// @param a_bodyId              Target body
 		/// @param a_transform           New world transform (Havok space)
@@ -516,6 +552,16 @@ namespace RE
 			using func_t = decltype(&hknpWorld::SetBodyPosition);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1472754, 2255610) };  // VR: tested
 			return func(this, a_bodyId, a_position, a_activationBehavior);
+		}
+
+		/**
+		 * Turns a body where it stands.
+		 */
+		void SetBodyOrientation(hknpBodyId a_bodyId, const hkQuaternionf& a_orientation, PivotLocation a_pivot = PivotLocation::kCenterOfMass, std::int32_t a_activationBehavior = 0)
+		{
+			using func_t = decltype(&hknpWorld::SetBodyOrientation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1099579, 2255611) };  // VR: checked
+			return func(this, a_bodyId, a_orientation, a_pivot, a_activationBehavior);
 		}
 
 		/// Replace a body's collision shape.
@@ -805,6 +851,38 @@ namespace RE
 			func(this, a_bodyId);
 		}
 
+		/**
+		 * Wakes up several bodies at once. a_broadPhaseLayer is the layer their boxes go to.
+		 */
+		void ActivateBodies(const hkArrayBase<hknpBodyId>& a_bodyIds, std::uint8_t a_broadPhaseLayer)
+		{
+			using func_t = decltype(&hknpWorld::ActivateBodies);
+			static REL::Relocation<func_t> func{ REL::RelocationID(238090, 2255700) };  // VR: checked
+			return func(this, a_bodyIds, a_broadPhaseLayer);
+		}
+
+		/**
+		 * Whether a dynamic body may go to sleep. With false it wakes up and stays awake until true is given: no need to wake
+		 * it each step. Nothing for a body that isn't dynamic, and in a world without deactivation.
+		 */
+		void SetBodyDeactivationEnabled(hknpBodyId a_bodyId, bool a_enabled)
+		{
+			using func_t = decltype(&hknpWorld::SetBodyDeactivationEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1558449, 2255640) };  // VR: checked
+			return func(this, a_bodyId, a_enabled);
+		}
+
+		/**
+		 * Has the next step collide these pairs even if their boxes did not start to touch: for a pair whose filter changed
+		 * while they overlap. Skips a pair with a body that isn't in the simulation.
+		 */
+		void ForceBodyPairCollisions(const hknpBodyIdPair* a_pairs, std::int32_t a_count)
+		{
+			using func_t = decltype(&hknpWorld::ForceBodyPairCollisions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1237399, 2255643) };  // VR: checked
+			return func(this, a_pairs, a_count);
+		}
+
 		/// Wake up the bodies whose boxes touch this one, in Havok's units.
 		void ActivateBodiesInAabb(const hkAabb& a_aabb)
 		{
@@ -913,6 +991,29 @@ namespace RE
 			func(this, a_input, a_taskQueue, a_solverData);
 		}
 
+		/**
+		 * The second half of a step, with what StepCollide gave: solves the contacts and constraints and moves the bodies.
+		 * Without a task queue it runs on the calling thread.
+		 */
+		void StepSolve(hknpSolverData*& a_solverData, hkTaskQueue* a_taskQueue)
+		{
+			using func_t = decltype(&hknpWorld::StepSolve);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1098623, 2255677) };  // VR: checked
+			return func(this, a_solverData, a_taskQueue);
+		}
+
+		/**
+		 * The start of a step: sets solverInfo from the world's gravity, collisionTolerance and numSteps, fires
+		 * signals.preCollide and wakes the islands marked for it. StepCollide and bhkWorld::Update call it: hook it, don't call
+		 * it.
+		 */
+		void PreCollide(const hknpStepInput& a_input)
+		{
+			using func_t = decltype(&hknpWorld::PreCollide);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492137, 2255741) };  // VR: checked
+			return func(this, a_input);
+		}
+
 		/// Shift the broadphase origin (used during cell transitions to prevent
 		/// floating point precision issues far from origin).
 		void ShiftBroadPhase(hkVector4f& a_offset, hkVector4f& a_offset2, void* a_bodyIdArray)
@@ -984,7 +1085,7 @@ namespace RE
 		 */
 		[[nodiscard]] hknpCollisionFilter* GetCollisionFilter() const noexcept
 		{
-			return modifierManager ? *reinterpret_cast<hknpCollisionFilter* const*>(reinterpret_cast<std::uintptr_t>(modifierManager) + 0x5E8) : nullptr;
+			return modifierManager ? modifierManager->collisionFilter.get() : nullptr;
 		}
 
 		/// Rebuild collision caches for a body after changing its properties.
@@ -1153,11 +1254,48 @@ namespace RE
 	static_assert(sizeof(hknpWorld) == 0x6D0);
 
 	/**
-	 * Puts the world's resting bodies to sleep and wakes them: hknpWorld::deactivationManager. Only its world is declared.
+	 * Bodies that sleep together: they touched each other when they came to rest, and wake together.
+	 */
+	class hknpDeactivatedIsland
+	{
+	public:
+		// members
+		std::uint64_t           unk00;                  // 00
+		std::uint32_t           unk08;                  // 08
+		std::int32_t            numCaches;              // 0C - the collision caches that sleep with it
+		std::uint64_t           unk10[2];               // 10
+		hkArray<hknpBodyId>     bodyIds;                // 20
+		hkArray<std::byte>      activationListeners;    // 30 - 0x10 bytes each: a listener and its value
+		hkArray<hknpBodyIdPair> newPairs;               // 40
+		std::uint16_t           islandId;               // 50
+		std::uint16_t           nextConnectedIsland;    // 52
+		std::uint16_t           firstConnectedIsland;   // 54
+		std::uint16_t           unk56;                  // 56
+		std::uint8_t            unk58;                  // 58
+		bool                    isMarkedForActivation;  // 59
+		std::uint8_t            pad5A[0x6];             // 5A
+	};
+	static_assert(sizeof(hknpDeactivatedIsland) == 0x60);
+
+	/**
+	 * Puts the world's resting bodies to sleep and wakes them: hknpWorld::deactivationManager.
 	 */
 	class hknpDeactivationManager
 	{
 	public:
+		/**
+		 * How close a motion is to sleep.
+		 */
+		struct MotionState
+		{
+		public:
+			// members
+			std::uint8_t  unk00[0xB];     // 00
+			std::uint8_t  numRestFrames;  // 0B - 0 when it was just woken, 0xFF: it never sleeps (SetBodyDeactivationEnabled)
+			std::uint32_t unk0C;          // 0C
+		};
+		static_assert(sizeof(MotionState) == 0x10);
+
 		/**
 		 * Wakes the body's island at the next step: nothing for a static body or one that is awake already. A body still
 		 * waiting to be added (placed this frame) has no island yet, and the call crashes on it.
@@ -1170,8 +1308,20 @@ namespace RE
 		}
 
 		// members
-		hknpWorld*   world;        // 00 - set after the constructor, which nulls it
-		std::uint8_t unk08[0xC0];  // 08
+		hknpWorld*                      world;                 // 00 - set after the constructor, which nulls it
+		hkArray<MotionState>            motionStates;          // 08 - by hknpBody::motionIndex
+		hkArray<hknpDeactivatedIsland*> deactivatedIslands;    // 18 - by a sleeping body's indexIntoActiveListOrDeactivatedIslandId
+		hkArray<std::uint16_t>          freeIslandIds;         // 28
+		std::uint64_t                   unk38[2];              // 38 - a hkMap
+		hkArray<hknpBodyId>             bodiesToDeactivate;    // 48
+		hkArray<std::uint16_t>          islandsToActivate;     // 58
+		hkArray<hknpDeactivatedIsland*> newIslands;            // 68
+		hkArray<std::uint16_t>          unk78;                 // 78 - islands whose collision caches are being moved
+		std::int32_t                    unk88[3];              // 88
+		std::int32_t                    largeIslandSize;       // 94 - hknpWorldCinfo's
+		hkArray<hknpBodyId>             newlyActivatedBodies;  // 98
+		hkArray<hknpBodyIdPair>         unkA8;                 // A8
+		hkArray<std::byte>              unkB8;                 // B8 - 0x10 bytes each
 	};
 	static_assert(sizeof(hknpDeactivationManager) == 0xC8);
 }

@@ -7,7 +7,14 @@
 
 namespace RE
 {
+	class hknpSimulationThreadContext;
+	class hknpSolverData;
 	class hknpWorld;
+
+	namespace hkBlockStreamBase
+	{
+		class Writer;
+	}
 
 	/**
 	 * The second argument of an event signal's function. Cast it to the type that goes with the event's type.
@@ -24,7 +31,8 @@ namespace RE
 	static_assert(sizeof(hknpEvent) == 0x6);
 
 	/**
-	 * The first argument of an event signal's function.
+	 * The first argument of an event signal's function. A step's events are queued by its threads and handed out by one:
+	 * after the collide phase, before the solve and after it. The members past the world are null in the last of the three.
 	 */
 	struct hknpEventHandlerInput
 	{

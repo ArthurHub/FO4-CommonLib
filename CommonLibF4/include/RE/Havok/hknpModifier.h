@@ -4,12 +4,43 @@
 
 namespace RE
 {
+	class hknpContactJacobian;
+	struct hknpManifold;
+	struct hknpManifoldCollisionCache;
+
 	/**
-	 * A class of the engine's.
+	 * Something that looks at or changes the contacts of a step: hknpModifierManager::AddModifier adds one for the pairs with
+	 * certain flags. Its callbacks run on the physics' threads, several at a time.
 	 */
 	class __declspec(novtable) hknpModifier
 	{
 	public:
+		/**
+		 * The last argument of ManifoldCreatedCallback.
+		 */
+		struct ManifoldCreatedCallbackInput
+		{
+		public:
+			// members
+			hknpManifoldCollisionCache* collisionCache;  // 00
+			hknpManifoldCollisionCache* storedCache;     // 08 - the same cache where it is stored
+			hknpManifold*               manifold;        // 10
+		};
+
+		/**
+		 * The second argument of PostContactSolve and PostContactImpulseClipped.
+		 */
+		struct ContactSolverCallbackInput
+		{
+		public:
+			// members
+			hknpContactJacobian*        jacobian;        // 00
+			std::uint64_t               unk08;           // 08
+			hknpManifoldCollisionCache* collisionCache;  // 10 - nullptr for a contact without one
+			std::uint8_t                manifoldIndex;   // 18 - in the jacobian
+			std::int32_t                step;            // 1C - of the solver's numSteps, from 0
+		};
+
 		static constexpr auto RTTI{ RTTI::hknpModifier };
 		static constexpr auto VTABLE{ VTABLE::hknpModifier };
 

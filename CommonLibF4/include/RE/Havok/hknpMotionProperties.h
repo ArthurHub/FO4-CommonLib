@@ -37,6 +37,29 @@ namespace RE
 			kEnableTimeFactor = 1u << 30
 		};
 
+		/**
+		 * Fills it as the engine does for a kind of body: gravity for a dynamic one and debris, damping for a frozen one and
+		 * debris, the greatest speed 200 times a_worldScale (100 for debris) and when it comes to rest. Only debris gets
+		 * solver stabilization, by a_gravity, which is a length in Havok's units.
+		 */
+		void SetPreset(hknpMotionPropertiesId::Preset a_preset, float a_gravity, float a_worldScale)
+		{
+			using func_t = decltype(&hknpMotionProperties::SetPreset);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1276985, 2259179) };  // VR: checked
+			return func(this, a_preset, a_gravity, a_worldScale);
+		}
+
+		/**
+		 * Has the solver slow down a motion below a small speed, which steadies piles: the threshold and what it takes off,
+		 * 0.1 to 0.4 and 0.03 to 0.2 times a_gravity from kLow to kAggressive.
+		 */
+		void SetSolverStabilization(SolverStabilizationType a_type, float a_gravity = 10.0F)
+		{
+			using func_t = decltype(&hknpMotionProperties::SetSolverStabilization);
+			static REL::Relocation<func_t> func{ REL::RelocationID(119658, 2259180) };  // VR: checked
+			return func(this, a_type, a_gravity);
+		}
+
 		// members
 		std::uint32_t isExclusive;                           // 00 - in a free slot of the library: the next one's index
 		std::uint32_t flags;                                 // 04
@@ -83,6 +106,17 @@ namespace RE
 			hknpMotionPropertiesId_Handle  result{ 0xFFFF };
 			func(this, &result, a_properties);
 			return result;
+		}
+
+		/**
+		 * Copies a_properties over an entry and tells the world. The step reads the library, so every motion with this ID has
+		 * them from the next step on.
+		 */
+		void UpdateEntry(hknpMotionPropertiesId_Handle a_id, const hknpMotionProperties& a_properties)
+		{
+			using func_t = decltype(&hknpMotionPropertiesLibrary::UpdateEntry);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1222540, 2257786) };  // VR: checked
+			return func(this, a_id, a_properties);
 		}
 
 		// members

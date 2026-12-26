@@ -15,11 +15,17 @@
 //   AddAction:    VR 0x14155b6d0 (REL::ID 411727)
 //   RemoveAction: VR 0x14155ba60 (REL::ID 104709)
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkBitField.h"
+#include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkSignal.h"
 
 namespace RE
 {
+	class hknpAction;
 	class hknpBSMouseSpringAction;
+	class hknpWorld;
 
 	/// hknpActionManager — registers and runs Havok actions each physics step.
 	///
@@ -29,9 +35,13 @@ namespace RE
 	///   actionManager->AddAction(springAction);
 	///   // Remove on release:
 	///   actionManager->RemoveAction(springAction);
-	class hknpActionManager
+	class __declspec(novtable) hknpActionManager :
+		public hkReferencedObject  // 00
 	{
 	public:
+		static constexpr auto RTTI{ RTTI::hknpActionManager };
+		static constexpr auto VTABLE{ VTABLE::hknpActionManager };
+
 		/// Register an action to run every physics step.
 		/// The action's applyAction() method will be called each step until removed.
 		///
@@ -59,5 +69,13 @@ namespace RE
 			func(this, &result, a_action);
 			return result;
 		}
+
+		// members
+		hknpWorld*             world;              // 10
+		hkArray<hknpAction*>   actions;            // 18
+		hkBitField             bodiesWithActions;  // 28 - by body index
+		hkSignal1<hknpAction*> actionAdded;        // 40
+		hkSignal1<hknpAction*> actionRemoved;      // 48
 	};
+	static_assert(sizeof(hknpActionManager) == 0x50);
 }

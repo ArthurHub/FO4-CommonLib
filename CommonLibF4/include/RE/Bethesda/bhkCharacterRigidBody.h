@@ -1,11 +1,14 @@
 #pragma once
 
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/NetImmerse/NiObject.h"
 
 namespace RE
 {
+	class hknpBSCharacterRigidBody;
+
 	/**
-	 * A NiObject of the engine's. Its fields are not mapped.
+	 * The game's side of a hknpBSCharacterRigidBody, in place in a bhkCharRigidBodyController.
 	 */
 	class __declspec(novtable) bhkCharacterRigidBody :
 		public NiObject  // 00
@@ -16,7 +19,7 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::bhkCharacterRigidBody };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hkRefPtr<hknpBSCharacterRigidBody> rigidBody;  // 10
 	};
 	static_assert(sizeof(bhkCharacterRigidBody) == 0x18);
 }

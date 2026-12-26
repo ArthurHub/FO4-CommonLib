@@ -273,6 +273,27 @@ namespace RE
 			return func(a_deltaTime, a_param2, a_param3);
 		}
 
+		/**
+		 * Sets the solver's strength and iterations for the substep's length, under the world's write lock. Update calls it
+		 * each time, so what a mod sets of hknpSolverInfo's tau, damping or numSteps lasts only when set after it.
+		 */
+		void ScaleSolverInfo()
+		{
+			using func_t = decltype(&bhkWorld::ScaleSolverInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1250504, 2277759) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Writes the whole Havok world to a file, a hknpWorldSnapshot. It takes no lock: hold the world's.
+		 */
+		bool SaveSnapshot(const char* a_path)
+		{
+			using func_t = decltype(&bhkWorld::SaveSnapshot);
+			static REL::Relocation<func_t> func{ REL::RelocationID(496515, 2277745) };  // VR: checked
+			return func(this, a_path);
+		}
+
 		/// Get the world's gravity vector.
 		/// Default is approximately {0, 0, -9.81} in Havok space.
 		const hkVector4f& GetGravity()
@@ -391,6 +412,16 @@ namespace RE
 		[[nodiscard]] static float GetSubstepDeltaTime()
 		{
 			static REL::Relocation<float*> value{ REL::RelocationID(505537, 2704758) };  // VR: tested
+			return *value;
+		}
+
+		/**
+		 * The length of a substep before the time multiplier. SetDeltaTime moves it between 1/60 and 1/30 by the frame rate: it
+		 * never gets below 1/60, so a faster game has frames without a step.
+		 */
+		[[nodiscard]] static float GetBaseSubstepDeltaTime()
+		{
+			static REL::Relocation<float*> value{ REL::RelocationID(1406151, 2704759) };  // VR: checked
 			return *value;
 		}
 

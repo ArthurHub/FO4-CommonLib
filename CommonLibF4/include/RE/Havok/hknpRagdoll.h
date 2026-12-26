@@ -52,6 +52,26 @@ namespace RE
 			return memory ? static_cast<hknpRagdoll*>(memory)->ctor(a_data, a_world, a_transform, a_additionMode, a_additionFlags, a_flags) : nullptr;
 		}
 
+		/**
+		 * Where a bone is in the world: its body's transform. A bone without a body follows its parent by its reference pose.
+		 */
+		void GetWorldFromBoneTransform(std::int32_t a_bone, hkQsTransformf& a_transform) const
+		{
+			using func_t = decltype(&hknpRagdoll::GetWorldFromBoneTransform);
+			static REL::Relocation<func_t> func{ REL::RelocationID(556027, 2261469) };  // VR: checked
+			return func(this, a_bone, a_transform);
+		}
+
+		/**
+		 * The world transforms of all the skeleton's bones, in Havok's units; a bone without a body follows its parent.
+		 */
+		void GetPoseWorldSpace(hkQsTransformf* a_pose) const
+		{
+			using func_t = decltype(&hknpRagdoll::GetPoseWorldSpace);
+			static REL::Relocation<func_t> func{ REL::RelocationID(986685, 2261463) };  // VR: checked
+			return func(this, a_pose);
+		}
+
 		// members
 		hkRefPtr<const hkaSkeleton> skeleton;       // 40 - the data's
 		hkArray<std::int32_t>       boneToBodyMap;  // 48 - a copy of the data's

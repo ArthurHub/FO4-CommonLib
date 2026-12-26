@@ -6,6 +6,7 @@
 namespace RE
 {
 	class hknpCompoundShape;
+	class hknpCompressedMeshShape;
 	struct hknpShapeKeyMask;
 
 	/**

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkMatrix3.h"
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkVector4.h"
@@ -125,18 +126,35 @@ namespace RE
 		}
 
 		// members
-		hkArray<Contact>                     manifold;      // 010
-		hkRefPtr<hknpShape>                  shape;         // 020
-		std::uint64_t                        unk028;        // 028
-		hknpBodyId                           bodyId;        // 030 - the body it collects with, 0x7FFFFFFF without one
-		std::uint32_t                        unk034;        // 034
-		hknpWorld*                           world;         // 038
-		std::uint8_t                         unk040[0x30];  // 040
-		hkVector4f                           position;      // 070
-		std::uint8_t                         unk080[0x80];  // 080
-		hkArray<hknpCharacterProxyListener*> listeners;     // 100
-		hkArray<void*>                       unk110;        // 110
-		std::uint8_t                         unk120[0x10];  // 120
+		hkArray<Contact>                     manifold;                       // 010
+		hkRefPtr<hknpShape>                  shape;                          // 020
+		std::uint64_t                        unk028;                         // 028
+		hknpBodyId                           bodyId;                         // 030 - the body it collects with, 0x7FFFFFFF without one
+		std::uint32_t                        unk034;                         // 034
+		hknpWorld*                           world;                          // 038 - counted
+		hkRotationf                          rotation;                       // 040
+		hkVector4f                           position;                       // 070
+		std::uint8_t                         unk080[0x20];                   // 080
+		hkVector4f                           velocity;                       // 0A0
+		hkVector4f                           unk0B0;                         // 0B0
+		float                                dynamicFriction;                // 0C0
+		float                                staticFriction;                 // 0C4
+		std::uint64_t                        pad0C8;                         // 0C8
+		hkVector4f                           up;                             // 0D0 - a unit vector
+		float                                keepDistance;                   // 0E0 - how far it stays from what it touches
+		float                                keepContactTolerance;           // 0E4
+		float                                contactAngleSensitivity;        // 0E8
+		std::uint32_t                        userPlanes;                     // 0EC
+		float                                maxCharacterSpeedForSolver;     // 0F0
+		float                                characterStrength;              // 0F4
+		float                                characterMass;                  // 0F8
+		std::uint32_t                        pad0FC;                         // 0FC
+		hkArray<hknpCharacterProxyListener*> listeners;                      // 100
+		hkArray<void*>                       unk110;                         // 110
+		float                                maxSlopeCosine;                 // 120 - of the cinfo's maxSlope
+		float                                penetrationRecoverySpeed;       // 124
+		std::int32_t                         maxCastIterations;              // 128
+		bool                                 refreshManifoldInCheckSupport;  // 12C
 	};
 	static_assert(sizeof(hknpCharacterProxy) == 0x130);
 

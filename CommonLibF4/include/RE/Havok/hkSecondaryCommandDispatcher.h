@@ -1,6 +1,8 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hknpEvents.h"
 
 namespace RE
 {
@@ -21,12 +23,24 @@ namespace RE
 	static_assert(sizeof(hkSecondaryCommandDispatcher) == 0x10);
 
 	/**
-	 * A hkSecondaryCommandDispatcher of the engine's. Its fields are not mapped.
+	 * Hands a world's events to the functions that hknpWorld::GetEventSignal and GetEventSignalForBody subscribed:
+	 * hknpWorld::eventDispatcher.
 	 */
 	class __declspec(novtable) hknpEventDispatcher :
 		public hkSecondaryCommandDispatcher  // 00
 	{
 	public:
+		struct SignalEntry
+		{
+		public:
+			// members
+			std::uint16_t   next;       // 00 - the next entry of the same body, 0xFFFF for the last
+			std::uint16_t   eventType;  // 02 - a hknpEventType::Enum
+			std::uint32_t   pad04;      // 04
+			hknpEventSignal signal;     // 08
+		};
+		static_assert(sizeof(SignalEntry) == 0x10);
+
 		static constexpr auto RTTI{ RTTI::hknpEventDispatcher };
 		static constexpr auto VTABLE{ VTABLE::hknpEventDispatcher };
 
@@ -34,12 +48,18 @@ namespace RE
 		virtual void FlushRemainingEvents();  // 06 - PDB: hknpEventMergeAndDispatcher::flushRemainingEvents(void)
 
 		// members
-		std::uint8_t unk10[0x48];  // 10
+		hknpWorld*                   world;           // 10
+		hknpSolverData*              solverData;      // 18 - for the handlers, while the events before the solve are handed out
+		hkBlockStreamBase::Writer*   writer;          // 20
+		hknpSimulationThreadContext* threadContext;   // 28
+		std::uint16_t                firstFreeEntry;  // 30
+		hkArray<SignalEntry>         entries;         // 38
+		hkArray<std::uint16_t>       firstEntries;    // 48 - by body index, 0xFFFF for none; the first is the world's
 	};
 	static_assert(sizeof(hknpEventDispatcher) == 0x58);
 
 	/**
-	 * A hknpEventDispatcher of the engine's. Its fields are not mapped.
+	 * The dispatcher of a world with mergeEventsBeforeDispatch: it adds up the contact impulse events of a pair.
 	 */
 	class __declspec(novtable) hknpEventMergeAndDispatcher :
 		public hknpEventDispatcher  // 00
@@ -49,7 +69,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpEventMergeAndDispatcher };
 
 		// members
-		std::uint8_t unk58[0x10];  // 58
+		hkArray<std::byte> mergedEvents;  // 58 - 0x20 bytes each, until FlushRemainingEvents
 	};
 	static_assert(sizeof(hknpEventMergeAndDispatcher) == 0x68);
 

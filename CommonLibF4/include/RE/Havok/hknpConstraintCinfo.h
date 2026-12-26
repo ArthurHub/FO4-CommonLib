@@ -76,10 +76,7 @@ namespace RE
 		/// For grab: this is the object being grabbed (DYNAMIC).
 		std::uint32_t bodyIdB;  // 0C
 
-		/// Constraint flags.
-		/// Bit 0: activation mode flag (set by Bethesda for certain constraint types)
-		/// Bit 1: used during constraint setup
-		/// Typically 0 for user-created constraints.
+		/// Bits of hknpConstraint::FlagsEnum, copied to the constraint. Typically 0.
 		std::uint8_t flags;  // 10
 
 		std::uint8_t pad11[7];  // 11
@@ -342,6 +339,16 @@ namespace RE
 			return func(this, a_bodyA, a_bodyB, a_pivot, a_axis);
 		}
 
+		/**
+		 * Gives the hinge a_motor, which it holds a reference to, and gives back the old one's. Null takes the motor away.
+		 */
+		void SetMotor(hkpConstraintMotor* a_motor)
+		{
+			using func_t = decltype(&hkpLimitedHingeConstraintData::SetMotor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(526598, 2261901) };  // VR: checked
+			return func(this, a_motor);
+		}
+
 		// Turns the motor on or off, and friction the other way; clears a_runtime (0x20 bytes) when it isn't null.
 		void SetMotorEnabled(void* a_runtime, bool a_enabled)
 		{
@@ -569,6 +576,27 @@ namespace RE
 			using func_t = decltype(&hkpRagdollConstraintData::SetMotor);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1329208, 2262019) };  // VR: tested
 			return func(this, a_index, a_motor);
+		}
+
+		/**
+		 * Turns the three motors on or off, and friction the other way. a_runtime, the constraint's runtime data or null,
+		 * forgets the motors' state.
+		 */
+		void SetMotorsEnabled(void* a_runtime, bool a_enabled)
+		{
+			using func_t = decltype(&hkpRagdollConstraintData::SetMotorsEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1315551, 2262026) };  // VR: checked
+			return func(this, a_runtime, a_enabled);
+		}
+
+		/**
+		 * Sets the motors' target: a_bRa turns a direction in body A's space into body B's.
+		 */
+		void SetTargetRelativeOrientationOfBodies(const hkRotationf& a_bRa)
+		{
+			using func_t = decltype(&hkpRagdollConstraintData::SetTargetRelativeOrientationOfBodies);
+			static REL::Relocation<func_t> func{ REL::RelocationID(78951, 2262027) };  // VR: checked
+			return func(this, a_bRa);
 		}
 
 		// members: Havok's atoms from 0x20, each beginning with its 16-bit hkpConstraintAtom::AtomType

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/bhkCharacterController.h"
+#include "RE/Bethesda/bhkCharacterRigidBody.h"
 #include "RE/Havok/hknpCharacterRigidBodyListener.h"
 
 namespace RE
@@ -17,7 +18,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::bhkCharRigidBodyController };
 
 		// members
-		std::uint8_t unk460[0x440];  // 460
+		bhkCharacterRigidBody characterRigidBody;  // 460 - made in place
+		std::uint8_t          unk478[0x428];       // 478
 	};
 	static_assert(sizeof(bhkCharRigidBodyController) == 0x8A0);
 }
