@@ -13,10 +13,15 @@
 #include "RE/Bethesda/FormComponents.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
+	struct TESRegionList;
+	class BGSMusicType;
+	class BGSGodRays;
+	class BGSAcousticSpace;
 	class TESModel;
 	class TESRace;
 
@@ -4873,7 +4878,7 @@ namespace RE
 	static_assert(sizeof(ExtraActivateLoopSound) == 0x20);
 
 	/**
-	 * The `kActivateRef` extra data. Its fields are not mapped.
+	 * The `kActivateRef` extra data.
 	 */
 	class __declspec(novtable) ExtraActivateRef :
 		public BSExtraData  // 00
@@ -4884,7 +4889,8 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActivateRef };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		std::uint8_t        flags;    // 18
+		BSSimpleList<void*> parents;  // 20
 	};
 	static_assert(sizeof(ExtraActivateRef) == 0x30);
 
@@ -5094,7 +5100,7 @@ namespace RE
 	static_assert(sizeof(ExtraCannotWear) == 0x18);
 
 	/**
-	 * The `kCell3D` extra data. Its fields are not mapped.
+	 * The `kCell3D` extra data.
 	 */
 	class __declspec(novtable) ExtraCell3D :
 		public BSExtraData  // 00
@@ -5105,12 +5111,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCell3D };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		NiPointer<NiNode> cellNode;  // 18
 	};
 	static_assert(sizeof(ExtraCell3D) == 0x20);
 
 	/**
-	 * The `kCellAcousticSpace` extra data. Its fields are not mapped.
+	 * The `kCellAcousticSpace` extra data.
 	 */
 	class __declspec(novtable) ExtraCellAcousticSpace :
 		public BSExtraData  // 00
@@ -5121,12 +5127,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellAcousticSpace };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BGSAcousticSpace* acousticSpace;  // 18
 	};
 	static_assert(sizeof(ExtraCellAcousticSpace) == 0x20);
 
 	/**
-	 * The `kGodRays` extra data. Its fields are not mapped.
+	 * The `kGodRays` extra data.
 	 */
 	class __declspec(novtable) ExtraCellGodRays :
 		public BSExtraData  // 00
@@ -5137,7 +5143,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kGodRays };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BGSGodRays* godRays;  // 18
 	};
 	static_assert(sizeof(ExtraCellGodRays) == 0x20);
 
@@ -5158,7 +5164,7 @@ namespace RE
 	static_assert(sizeof(ExtraCellGrassData) == 0x38);
 
 	/**
-	 * The `kImageSpace` extra data. Its fields are not mapped.
+	 * The `kImageSpace` extra data.
 	 */
 	class __declspec(novtable) ExtraCellImageSpace :
 		public BSExtraData  // 00
@@ -5169,12 +5175,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kImageSpace };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		TESImageSpace* imageSpace;  // 18
 	};
 	static_assert(sizeof(ExtraCellImageSpace) == 0x20);
 
 	/**
-	 * The `kCellMusicType` extra data. Its fields are not mapped.
+	 * The `kCellMusicType` extra data.
 	 */
 	class __declspec(novtable) ExtraCellMusicType :
 		public BSExtraData  // 00
@@ -5185,7 +5191,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellMusicType };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BGSMusicType* musicType;  // 18
 	};
 	static_assert(sizeof(ExtraCellMusicType) == 0x20);
 
@@ -5371,7 +5377,7 @@ namespace RE
 	static_assert(sizeof(ExtraEnableStateParent) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * A BSExtraData of the engine's.
 	 */
 	class __declspec(novtable) ExtraEnchantment :
 		public BSExtraData  // 00
@@ -5382,7 +5388,9 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEnchantment };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		std::uint16_t    charge;       // 18
+		bool             unk1A;        // 1A
+		EnchantmentItem* enchantment;  // 20
 	};
 	static_assert(sizeof(ExtraEnchantment) == 0x28);
 
@@ -5435,7 +5443,7 @@ namespace RE
 	static_assert(sizeof(ExtraFavorCost) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * A BSExtraData of the engine's.
 	 */
 	class __declspec(novtable) ExtraFlags :
 		public BSExtraData  // 00
@@ -5446,7 +5454,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFlags };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::uint32_t flags;  // 18
 	};
 	static_assert(sizeof(ExtraFlags) == 0x20);
 
@@ -5800,7 +5808,7 @@ namespace RE
 	static_assert(sizeof(ExtraLitWaterRefs) == 0x28);
 
 	/**
-	 * The `kLocationRefType` extra data. Its fields are not mapped.
+	 * The `kLocationRefType` extra data.
 	 */
 	class __declspec(novtable) ExtraLocationRefType :
 		public BSExtraData  // 00
@@ -5811,7 +5819,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLocationRefType };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<BGSLocationRefType*> locationRefTypes;  // 18
 	};
 	static_assert(sizeof(ExtraLocationRefType) == 0x30);
 
@@ -6153,7 +6161,7 @@ namespace RE
 	static_assert(sizeof(ExtraPowerArmorPreload) == 0x28);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * A BSExtraData of the engine's.
 	 */
 	class __declspec(novtable) ExtraPrimitive :
 		public BSExtraData  // 00
@@ -6164,7 +6172,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPrimitive };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BGSPrimitive* primitive;  // 18
 	};
 	static_assert(sizeof(ExtraPrimitive) == 0x20);
 
@@ -6201,7 +6209,7 @@ namespace RE
 	static_assert(sizeof(ExtraProjectedDecalData) == 0x20);
 
 	/**
-	 * The `kPromotedRef` extra data. Its fields are not mapped.
+	 * The `kPromotedRef` extra data.
 	 */
 	class __declspec(novtable) ExtraPromotedRef :
 		public BSExtraData  // 00
@@ -6212,7 +6220,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPromotedRef };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<TESForm*> promotedRefOwners;  // 18
 	};
 	static_assert(sizeof(ExtraPromotedRef) == 0x30);
 
@@ -6265,7 +6273,7 @@ namespace RE
 	static_assert(sizeof(ExtraRangedDistOverride) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * A BSExtraData of the engine's.
 	 */
 	class __declspec(novtable) ExtraRank :
 		public BSExtraData  // 00
@@ -6276,7 +6284,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRank };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::uint32_t rank;  // 18
 	};
 	static_assert(sizeof(ExtraRank) == 0x20);
 
@@ -6345,7 +6353,7 @@ namespace RE
 	static_assert(sizeof(ExtraRefractionProperty) == 0x20);
 
 	/**
-	 * The `kRegionList` extra data. Its fields are not mapped.
+	 * The `kRegionList` extra data.
 	 */
 	class __declspec(novtable) ExtraRegionList :
 		public BSExtraData  // 00
@@ -6356,7 +6364,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRegionList };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		TESRegionList* regionList;  // 18
 	};
 	static_assert(sizeof(ExtraRegionList) == 0x20);
 
@@ -6457,7 +6465,7 @@ namespace RE
 	static_assert(sizeof(ExtraSayTopicInfoOnceADay) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * A BSExtraData of the engine's.
 	 */
 	class __declspec(novtable) ExtraScale :
 		public BSExtraData  // 00
@@ -6468,7 +6476,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kScale };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float scale;  // 18
 	};
 	static_assert(sizeof(ExtraScale) == 0x20);
 
@@ -6758,7 +6766,7 @@ namespace RE
 	static_assert(sizeof(ExtraGhost) == 0x20);
 
 	/**
-	 * The `kCellWaterEnvMap` extra data. Its fields are not mapped.
+	 * The `kCellWaterEnvMap` extra data.
 	 */
 	class __declspec(novtable) ExtraCellWaterEnvMap :
 		public BSExtraData  // 00
@@ -6769,7 +6777,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellWaterEnvMap };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		TESTexture waterEnvMap;  // 18
 	};
 	static_assert(sizeof(ExtraCellWaterEnvMap) == 0x28);
 
