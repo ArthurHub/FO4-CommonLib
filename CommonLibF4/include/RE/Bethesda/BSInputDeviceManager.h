@@ -200,21 +200,21 @@ namespace RE
 		static_assert(sizeof(GamepadState) == 0x28);
 
 		// add
-		virtual void SetVibration();  // 06 - PDB: BSPCGamepadDevice::SetVibration(float,float)
-		virtual void Unk_07();        // 07
-		virtual void Unk_08();        // 08
-		virtual void Unk_09();        // 09
-		virtual void Unk_0A();        // 0A
-		virtual void Unk_0B();        // 0B
-		virtual void Unk_0C();        // 0C
-		virtual void Unk_0D();        // 0D
+		virtual void SetVibration(float a_left, float a_right);                                                   // 06 - XInput's motor speeds, 0 to 65535
+		virtual void SetDirectionRepeatRates(float a_shortRate, float a_longRate, bool a_left);                   // 07 - of the left stick's direction handler or the right one's
+		virtual void ResetDirectionRepeatRates(bool a_left);                                                      // 08 - back to the INI's
+		virtual void Unk_09();                                                                                    // 09 - does nothing on PC
+		virtual void Unk_0A();                                                                                    // 0A - does nothing on PC
+		virtual bool Unk_0B();                                                                                    // 0B - false on PC
+		virtual void NormalizeThumbstickValue(std::int32_t a_x, std::int32_t a_y, float& a_outX, float& a_outY);  // 0C - to -1 to 1
+		virtual void Unk_0D();                                                                                    // 0D - does nothing on PC
 
 		// members
-		std::uint8_t leftDirectionHandler[0x1C];   // 70 - ThumbstickDirectionHandler: when a held stick repeats its direction
-		std::uint8_t rightDirectionHandler[0x1C];  // 8C
-		std::int32_t forceGamepadID;               // A8 - -1 for the first one connected
-		bool         connected;                    // AC
-		bool         listeningForInput;            // AD
+		ThumbstickDirectionHandler leftDirectionHandler;   // 70
+		ThumbstickDirectionHandler rightDirectionHandler;  // 8C
+		std::int32_t               forceGamepadID;         // A8 - -1 for the first one connected
+		bool                       connected;              // AC
+		bool                       listeningForInput;      // AD
 	};
 	static_assert(sizeof(BSGamepadDevice) == 0xB0);
 
