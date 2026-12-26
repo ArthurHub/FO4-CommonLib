@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSScript.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 
 namespace RE
@@ -7,7 +9,7 @@ namespace RE
 	namespace GameScript::Internal
 	{
 		/**
-		 * A BSIntrusiveRefCounted of the engine's. Its fields are not mapped.
+		 * A script's registration for a line of sight event, one of LOSEventHandler::losEvents.
 		 */
 		class __declspec(novtable) LOSEventData :
 			public BSIntrusiveRefCounted  // 08
@@ -15,6 +17,12 @@ namespace RE
 		public:
 			static constexpr auto RTTI{ RTTI::GameScript__Internal__LOSEventData };
 			static constexpr auto VTABLE{ VTABLE::GameScript__Internal__LOSEventData };
+
+			enum class EventType : std::uint32_t
+			{
+				kGain = 0,
+				kLost = 1
+			};
 
 			// add
 			virtual ~LOSEventData();                                                                                                                                                                                                    // 00
@@ -27,7 +35,10 @@ namespace RE
 			virtual bool Load(BSStorage& a_storage, BSScript::IVMSaveLoadInterface& a_ivmSaveLoadInterface, BSScript::IHandleReaderWriter& a_handleReaderWriter, std::uint16_t a_number, BSScript::IVirtualMachine& a_virtualMachine);  // 07
 
 			// members
-			std::uint8_t unk0C[0x24];  // 0C
+			BSTSmartPointer<BSScript::Object> object;     // 10 - who hears the event
+			std::size_t                       viewer;     // 18 - the VM's handle of the reference that looks
+			std::size_t                       target;     // 20 - the VM's handle of the reference it looks at
+			EventType                         eventType;  // 28
 		};
 		static_assert(sizeof(LOSEventData) == 0x30);
 	}
@@ -35,7 +46,7 @@ namespace RE
 	namespace GameScript::Internal
 	{
 		/**
-		 * A GameScript::Internal::LOSEventData of the engine's. It adds no fields to GameScript::Internal::LOSEventData.
+		 * A registration by detection: an actor's own line of sight. It adds no fields to LOSEventData.
 		 */
 		class __declspec(novtable) LOSDetectionEventData :
 			public GameScript::Internal::LOSEventData  // 00
@@ -50,7 +61,7 @@ namespace RE
 	namespace GameScript::Internal
 	{
 		/**
-		 * A GameScript::Internal::LOSEventData of the engine's. Its fields are not mapped.
+		 * A registration for a straight line between two references, or two of their nodes.
 		 */
 		class __declspec(novtable) LOSDirectEventData :
 			public GameScript::Internal::LOSEventData  // 00
@@ -60,7 +71,8 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::GameScript__Internal__LOSDirectEventData };
 
 			// members
-			std::uint8_t unk30[0x10];  // 30
+			BSFixedString viewerNode;  // 30 - empty for the reference itself
+			BSFixedString targetNode;  // 38 - empty for the reference itself
 		};
 		static_assert(sizeof(LOSDirectEventData) == 0x40);
 	}

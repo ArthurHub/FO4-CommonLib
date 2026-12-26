@@ -14,12 +14,15 @@
 #include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/BSTimer.h"
 #include "RE/Bethesda/Events.h"
+#include "RE/Bethesda/LOSEventData.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/Bethesda/TESFile.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class GameVM;
+
 	class BSStorage;
 	namespace BSScript
 	{
@@ -612,6 +615,275 @@ namespace RE
 			void PatchStackFrame(BSScript::StackFrame&, BSScript::IVirtualMachine&) override { return; }  // 01
 		};
 		static_assert(sizeof(SavePatcher) == 0x8);
+
+		/**
+		 * ObjectReference.AddItem's worker for a form that isn't a reference: a bound object, a form list or a leveled item, which it
+		 * rolls. Any other form logs a Papyrus error on the stack.
+		 */
+		inline void AddItemToContainer(TESObjectREFR& a_container, TESForm& a_item, std::uint32_t a_count, bool a_silent, std::uint32_t a_stackID, BSScript::IVirtualMachine* a_vm)
+		{
+			using func_t = decltype(&AddItemToContainer);
+			static REL::Relocation<func_t> func{ REL::VariantID(991278, 2253996, 0x1480D30) };  // VR: checked
+			return func(a_container, a_item, a_count, a_silent, a_stackID, a_vm);
+		}
+
+		namespace Internal
+		{
+			// A timer of a script's, one of TimerEventHandler::timers or gameTimeTimers.
+			struct ScriptTimer :
+				public BSIntrusiveRefCounted  // 00
+			{
+			public:
+				// members
+				std::uint32_t                     targetTime;  // 04 - milliseconds, on the clock of its list
+				std::int32_t                      timerID;     // 08
+				BSTSmartPointer<BSScript::Object> object;      // 10
+			};
+			static_assert(sizeof(ScriptTimer) == 0x18);
+
+			// A script's registration for a distance event, one of DistanceEventHandler::distanceEvents.
+			struct DistanceEventData :
+				public BSIntrusiveRefCounted  // 00
+			{
+			public:
+				enum class EventType : std::uint32_t
+				{
+					kLessThan = 0,
+					kGreaterThan = 1
+				};
+
+				// members
+				BSTSmartPointer<BSScript::Object> object;           // 08
+				std::size_t                       first;            // 10 - the VM's handle of a reference
+				std::size_t                       second;           // 18 - the VM's handle of the other
+				float                             distanceSquared;  // 20
+				EventType                         eventType;        // 24
+			};
+			static_assert(sizeof(DistanceEventData) == 0x28);
+		}
+
+		// Papyrus's timers and waits. A mod starts one for a script object of its own through StartTimer.
+		class __declspec(novtable) TimerEventHandler :
+			public BSTSingletonSDM<TimerEventHandler>  // 08
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript__TimerEventHandler };
+			static constexpr auto VTABLE{ VTABLE::GameScript__TimerEventHandler };
+
+			// A stack that waits (Utility.Wait and its kind).
+			struct WaitingTimer
+			{
+			public:
+				// members
+				std::uint32_t                              targetTime;  // 00 - on the clock of its list, in milliseconds
+				std::uint32_t                              stackID;     // 04
+				BSTSmartPointer<BSScript::IVirtualMachine> vm;          // 08
+			};
+			static_assert(sizeof(WaitingTimer) == 0x10);
+
+			virtual ~TimerEventHandler();  // 00
+
+			[[nodiscard]] static TimerEventHandler* GetSingleton()
+			{
+				static REL::Relocation<TimerEventHandler**> singleton{ REL::RelocationID(1202884, 2692010, 1202884, 4799303) };  // VR: checked
+				return *singleton;
+			}
+
+			/**
+			 * Starts the object's timer a_timerID, or sets the one that runs: OnTimer comes after a_seconds of the VM's time, 33 ms at
+			 * least and a day at most.
+			 */
+			void StartTimer(float a_seconds, std::int32_t a_timerID, BSTSmartPointer<BSScript::Object>& a_object)
+			{
+				using func_t = decltype(&TimerEventHandler::StartTimer);
+				static REL::Relocation<func_t> func{ REL::VariantID(1285247, 2254896, 0x14F2F00) };  // VR: checked
+				return func(this, a_seconds, a_timerID, a_object);
+			}
+
+			void CancelTimer(std::int32_t a_timerID, BSTSmartPointer<BSScript::Object>& a_object)
+			{
+				using func_t = decltype(&TimerEventHandler::CancelTimer);
+				static REL::Relocation<func_t> func{ REL::VariantID(20523, 2254897, 0x14F31C0) };  // VR: checked
+				return func(this, a_timerID, a_object);
+			}
+
+			void CancelAllTimers(BSTSmartPointer<BSScript::Object>& a_object)
+			{
+				using func_t = decltype(&TimerEventHandler::CancelAllTimers);
+				static REL::Relocation<func_t> func{ REL::RelocationID(539426, 2254898) };  // VR: checked
+				return func(this, a_object);
+			}
+
+			/**
+			 * Starts or sets the object's game time timer a_timerID: OnTimerGameTime comes after a_hours of the calendar.
+			 */
+			void StartTimerGameTime(float a_hours, std::int32_t a_timerID, BSTSmartPointer<BSScript::Object>& a_object)
+			{
+				using func_t = decltype(&TimerEventHandler::StartTimerGameTime);
+				static REL::Relocation<func_t> func{ REL::VariantID(618829, 2254899, 0x14F3330) };  // VR: checked
+				return func(this, a_hours, a_timerID, a_object);
+			}
+
+			void CancelTimerGameTime(std::int32_t a_timerID, BSTSmartPointer<BSScript::Object>& a_object)
+			{
+				using func_t = decltype(&TimerEventHandler::CancelTimerGameTime);
+				static REL::Relocation<func_t> func{ REL::VariantID(1375222, 2254900, 0x14F3600) };  // VR: checked
+				return func(this, a_timerID, a_object);
+			}
+
+			void CancelAllGameTimeTimers(BSTSmartPointer<BSScript::Object>& a_object)
+			{
+				using func_t = decltype(&TimerEventHandler::CancelAllGameTimeTimers);
+				static REL::Relocation<func_t> func{ REL::RelocationID(750487, 2254901) };  // VR: checked
+				return func(this, a_object);
+			}
+
+			// members
+			GameVM*                                          gameVM;                 // 10
+			BSTSmartPointer<BSScript::IVirtualMachine>       vm;                     // 18
+			BSSpinLock                                       waitTimerLock;          // 20
+			BSTArray<WaitingTimer>                           waitingTimers;          // 28 - a heap: the first is the next to end, as in all five
+			BSTArray<WaitingTimer>                           menuModeWaitingTimers;  // 40
+			BSTArray<WaitingTimer>                           gameTimeWaitingTimers;  // 58
+			BSSpinLock                                       timerLock;              // 70
+			BSTArray<BSTSmartPointer<Internal::ScriptTimer>> timers;                 // 78 - on GameVM::GetCurrentVMTime's clock
+			BSTArray<BSTSmartPointer<Internal::ScriptTimer>> gameTimeTimers;         // 90 - on GameVM::currentGameTime's
+		};
+		static_assert(sizeof(TimerEventHandler) == 0xA8);
+
+		// Papyrus's line of sight events. The handles are the VM's, from IObjectHandlePolicy::GetHandleForObject.
+		class __declspec(novtable) LOSEventHandler :
+			public BSTSingletonSDM<LOSEventHandler>  // 08
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript__LOSEventHandler };
+			static constexpr auto VTABLE{ VTABLE::GameScript__LOSEventHandler };
+
+			virtual ~LOSEventHandler();  // 00
+
+			[[nodiscard]] static LOSEventHandler* GetSingleton()
+			{
+				static REL::Relocation<LOSEventHandler**> singleton{ REL::RelocationID(983179, 2692011, 983179, 4799304) };  // VR: checked
+				return *singleton;
+			}
+
+			/**
+			 * Sends the object OnGainLOS once the viewer, an actor, sees the target. As every registration here it is for one event. An object
+			 * has one registration for a pair: the last of gain and lost.
+			 */
+			void RegisterForDetectionLOSGain(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_viewer, std::size_t a_target)
+			{
+				using func_t = decltype(&LOSEventHandler::RegisterForDetectionLOSGain);
+				static REL::Relocation<func_t> func{ REL::VariantID(948242, 2250657, 0x13B52D0) };  // VR: checked
+				return func(this, a_object, a_viewer, a_target);
+			}
+
+			/**
+			 * Sends the object OnLostLOS once the viewer, an actor, no longer sees the target. It takes the place of a registration for OnGainLOS.
+			 */
+			void RegisterForDetectionLOSLost(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_viewer, std::size_t a_target)
+			{
+				using func_t = decltype(&LOSEventHandler::RegisterForDetectionLOSLost);
+				static REL::Relocation<func_t> func{ REL::VariantID(1466630, 2250658, 0x13B5390) };  // VR: checked
+				return func(this, a_object, a_viewer, a_target);
+			}
+
+			/**
+			 * Sends OnGainLOS once nothing is between the two references, or the nodes of them that are named.
+			 */
+			void RegisterForDirectLOSGain(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_viewer, const BSFixedString& a_viewerNode, std::size_t a_target, const BSFixedString& a_targetNode)
+			{
+				using func_t = decltype(&LOSEventHandler::RegisterForDirectLOSGain);
+				static REL::Relocation<func_t> func{ REL::VariantID(402367, 2250659, 0x13B5450) };  // VR: checked
+				return func(this, a_object, a_viewer, a_viewerNode, a_target, a_targetNode);
+			}
+
+			void RegisterForDirectLOSLost(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_viewer, const BSFixedString& a_viewerNode, std::size_t a_target, const BSFixedString& a_targetNode)
+			{
+				using func_t = decltype(&LOSEventHandler::RegisterForDirectLOSLost);
+				static REL::Relocation<func_t> func{ REL::VariantID(216144, 2250660, 0x13B5530) };  // VR: checked
+				return func(this, a_object, a_viewer, a_viewerNode, a_target, a_targetNode);
+			}
+
+			void UnregisterForLOSEvents(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_viewer, std::size_t a_target)
+			{
+				using func_t = decltype(&LOSEventHandler::UnregisterForLOSEvents);
+				static REL::Relocation<func_t> func{ REL::RelocationID(29115, 2250661) };  // VR: checked
+				return func(this, a_object, a_viewer, a_target);
+			}
+
+			void UnregisterForAllLOSEvents(BSTSmartPointer<BSScript::Object>& a_object)
+			{
+				using func_t = decltype(&LOSEventHandler::UnregisterForAllLOSEvents);
+				static REL::Relocation<func_t> func{ REL::RelocationID(548008, 2250662) };  // VR: checked
+				return func(this, a_object);
+			}
+
+			// members
+			BSTSmartPointer<BSScript::IVirtualMachine>        vm;            // 10
+			BSSpinLock                                        losLock;       // 18
+			BSTArray<BSTSmartPointer<Internal::LOSEventData>> losEvents;     // 20
+			std::uint32_t                                     nextLOSEvent;  // 38 - the index Update goes on from
+		};
+		static_assert(sizeof(LOSEventHandler) == 0x40);
+
+		// Papyrus's distance events. The handles are the VM's, from IObjectHandlePolicy::GetHandleForObject.
+		class __declspec(novtable) DistanceEventHandler :
+			public BSTSingletonSDM<DistanceEventHandler>  // 08
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript__DistanceEventHandler };
+			static constexpr auto VTABLE{ VTABLE::GameScript__DistanceEventHandler };
+
+			virtual ~DistanceEventHandler();  // 00
+
+			[[nodiscard]] static DistanceEventHandler* GetSingleton()
+			{
+				static REL::Relocation<DistanceEventHandler**> singleton{ REL::RelocationID(764245, 2692012, 764245, 4799305) };  // VR: checked
+				return *singleton;
+			}
+
+			/**
+			 * Sends the object OnDistanceLessThan once the two references are nearer than a_distance. A registration that is there gets
+			 * the new distance.
+			 */
+			void RegisterForDistanceLessThanEvent(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_first, std::size_t a_second, float a_distance)
+			{
+				using func_t = decltype(&DistanceEventHandler::RegisterForDistanceLessThanEvent);
+				static REL::Relocation<func_t> func{ REL::VariantID(696242, 2255020, 0x14FFD60) };  // VR: checked
+				return func(this, a_object, a_first, a_second, a_distance);
+			}
+
+			void RegisterForDistanceGreaterThanEvent(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_first, std::size_t a_second, float a_distance)
+			{
+				using func_t = decltype(&DistanceEventHandler::RegisterForDistanceGreaterThanEvent);
+				static REL::Relocation<func_t> func{ REL::VariantID(70734, 2255021, 0x14FFE30) };  // VR: checked
+				return func(this, a_object, a_first, a_second, a_distance);
+			}
+
+			/**
+			 * Ends the object's registrations for the two references, in either order.
+			 */
+			void UnregisterForDistanceEvents(BSTSmartPointer<BSScript::Object>& a_object, std::size_t a_first, std::size_t a_second)
+			{
+				using func_t = decltype(&DistanceEventHandler::UnregisterForDistanceEvents);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1027443, 2255022) };  // VR: checked
+				return func(this, a_object, a_first, a_second);
+			}
+
+			void UnregisterForAllDistanceEvents(BSTSmartPointer<BSScript::Object>& a_object)
+			{
+				using func_t = decltype(&DistanceEventHandler::UnregisterForAllDistanceEvents);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1546010, 2255023) };  // VR: checked
+				return func(this, a_object);
+			}
+
+			// members
+			BSTSmartPointer<BSScript::IVirtualMachine>             vm;              // 10
+			BSSpinLock                                             distanceLock;    // 18
+			BSTArray<BSTSmartPointer<Internal::DistanceEventData>> distanceEvents;  // 20
+		};
+		static_assert(sizeof(DistanceEventHandler) == 0x38);
 	}
 
 	class __declspec(novtable) GameVM :
@@ -784,6 +1056,17 @@ namespace RE
 			using func_t = decltype(&GameVM::LoadGame);
 			static REL::Relocation<func_t> func{ REL::RelocationID(428960, 2251331) };  // VR: tested
 			return func(this, a_storage);
+		}
+
+		/**
+		 * Adds the frame's time to currentMenuModeTime, and to currentTime out of menus, and reads the calendar into currentGameTime.
+		 * The game calls it once a frame; while the VM is frozen the first two stand still.
+		 */
+		void UpdateTime()
+		{
+			using func_t = decltype(&GameVM::UpdateTime);
+			static REL::Relocation<func_t> func{ REL::VariantID(1304916, 2251301, 0x13F6BE0) };  // VR: checked
+			return func(this);
 		}
 
 		// members, at 1.10.x's and VR's offsets
