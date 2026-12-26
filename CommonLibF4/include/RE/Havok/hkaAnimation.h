@@ -51,23 +51,23 @@ namespace RE
 		~hkaAnimation() override;  // 00
 
 		// add
-		virtual void SampleTracks(float a_time, hkQsTransformf* a_transformTracksOut, float* a_floatTracksOut) const = 0;  // 04
-		virtual void SamplePartialTracks();                                                                                // 05 - PDB: hkaReferencePoseAnimation::samplePartialTracks(float,uint,hkQsTransformf*,uint,float*)
-		virtual void SampleIndividualTransformTracks();                                                                    // 06 - PDB: hkaInterleavedUncompressedAnimation::sampleIndividualTransformTracks(float,short*,uint,hkQsTransformf*)
-		virtual void SampleIndividualFloatTracks();                                                                        // 07 - PDB: hkaReferencePoseAnimation::sampleIndividualFloatTracks(float,short*,uint,float*)
-		virtual void Unk_08();                                                                                             // 08
-		virtual void Unk_09();                                                                                             // 09
-		virtual void Unk_0A();                                                                                             // 0A
-		virtual void GetDataChunks();                                                                                      // 0B - PDB: hkaPredictiveCompressedAnimation::getDataChunks(uint,float,hkaAnimation::DataChunk*,int)
-		virtual void Unk_0C();                                                                                             // 0C
-		virtual void Unk_0D();                                                                                             // 0D
-		virtual void Unk_0E();                                                                                             // 0E
-		virtual void Unk_0F();                                                                                             // 0F
-		virtual void Unk_10();                                                                                             // 10
-		virtual void Unk_11();                                                                                             // 11
-		virtual void Unk_12();                                                                                             // 12
-		virtual void Unk_13();                                                                                             // 13
-		virtual void SetSkeleton();                                                                                        // 14 - PDB: hkaReferencePoseAnimation::setSkeleton(hkaSkeleton*)
+		virtual void               SampleTracks(float a_time, hkQsTransformf* a_transformTracksOut, float* a_floatTracksOut) const = 0;                                                                                  // 04
+		virtual void               SamplePartialTracks(float a_time, std::uint32_t a_maxNumTransformTracks, hkQsTransformf* a_transformTracksOut, std::uint32_t a_maxNumFloatTracks, float* a_floatTracksOut) const;     // 05
+		virtual void               SampleIndividualTransformTracks(float a_time, const std::int16_t* a_tracks, std::uint32_t a_numTracks, hkQsTransformf* a_transformOut) const;                                         // 06
+		virtual void               SampleIndividualFloatTracks(float a_time, const std::int16_t* a_tracks, std::uint32_t a_numTracks, float* a_out) const;                                                               // 07
+		virtual std::int32_t       GetSizeInBytes() const;                                                                                                                                                               // 08
+		virtual std::int32_t       GetNumOriginalFrames() const;                                                                                                                                                         // 09
+		virtual std::int32_t       GetNumDataChunks(std::uint32_t a_frame, float a_delta) const;                                                                                                                         // 0A
+		virtual void               GetDataChunks(std::uint32_t a_frame, float a_delta, DataChunk* a_dataChunks, std::int32_t a_numDataChunks) const;                                                                     // 0B
+		virtual std::int32_t       GetMaxSizeOfCombinedDataChunks() const;                                                                                                                                               // 0C
+		virtual std::int32_t       GetMaxDecompressionTempBytes() const;                                                                                                                                                 // 0D
+		virtual void               GetExtractedMotionReferenceFrame(float a_time, hkQsTransformf& a_motionOut) const;                                                                                                    // 0E
+		virtual void               GetExtractedMotionDeltaReferenceFrame(float a_time, float a_nextTime, std::int32_t a_loops, hkQsTransformf& a_deltaMotionOut, float a_cropStartAmount, float a_cropEndAmount) const;  // 0F
+		virtual std::uint32_t      GetNumAnnotations(float a_startTime, float a_deltaTime) const;                                                                                                                        // 10
+		virtual std::uint32_t      GetAnnotations(float a_startTime, float a_deltaTime, TrackAnnotation* a_annotationsOut, std::uint32_t a_maxAnnotations) const;                                                        // 11
+		virtual bool               RequiresSkeleton() const;                                                                                                                                                             // 12
+		virtual const hkaSkeleton* GetSkeleton() const;                                                                                                                                                                  // 13
+		virtual void               SetSkeleton(const hkaSkeleton* a_skeleton);                                                                                                                                           // 14
 
 		// members
 		AnimationType                             type;                     // 10

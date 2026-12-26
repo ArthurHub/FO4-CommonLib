@@ -17,8 +17,8 @@ namespace RE
 		struct Descriptor;
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual void  GetDescriptor(Descriptor& a_imageInfoOut) const;  // 04
+		virtual void* AccessData();                                     // 05
 	};
 	static_assert(sizeof(hkImage) == 0x10);
 

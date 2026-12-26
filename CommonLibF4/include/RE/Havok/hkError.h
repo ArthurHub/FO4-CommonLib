@@ -29,14 +29,14 @@ namespace RE
 		};
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
+		virtual std::int32_t Message(MessageType a_type, std::int32_t a_id, const char* a_description, const char* a_file, std::int32_t a_line);  // 04
+		virtual void         SetEnabled(std::int32_t a_id, hkBool a_enabled);                                                                     // 05
+		virtual hkBool       IsEnabled(std::int32_t a_id);                                                                                        // 06
+		virtual void         SetMinimumMessageLevel(MessageType a_type);                                                                          // 07
+		virtual MessageType  GetMinimumMessageLevel();                                                                                            // 08
+		virtual void         EnableAll();                                                                                                         // 09
+		virtual void         SectionBegin(std::int32_t a_id, const char* a_sectionName);                                                          // 0A
+		virtual void         SectionEnd();                                                                                                        // 0B
 	};
 	static_assert(sizeof(hkError) == 0x10);
 
@@ -78,7 +78,7 @@ namespace RE
 		using ReportFunction = void(const char* a_message, void* a_object);
 
 		// add
-		virtual void Unk_0C();  // 0C
+		virtual void ShowMessage(const char* a_what, std::int32_t a_id, const char* a_desc, const char* a_file, std::int32_t a_line, hkBool a_stackTrace);  // 0C
 
 		// members
 		hkPointerMap<std::int32_t, std::int32_t> disabledIds;          // 10

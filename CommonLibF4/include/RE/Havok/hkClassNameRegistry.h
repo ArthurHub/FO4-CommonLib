@@ -20,9 +20,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkClassNameRegistry };
 
 		// add
-		virtual void Unk_04();          // 04
-		virtual void GetClassByName();  // 05 - PDB: hkStaticClassNameRegistry::getClassByName(char*)
-		virtual void GetClasses();      // 06 - PDB: hkDynamicClassNameRegistry::getClasses(hkArray<hkClass*,hkContainerHeapAllocator>&)
+		virtual const char*    GetName() const;                                       // 04
+		virtual const hkClass* GetClassByName(const char* a_className) const;         // 05
+		virtual void           GetClasses(hkArray<const hkClass*>& a_classes) const;  // 06
 	};
 	static_assert(sizeof(hkClassNameRegistry) == 0x10);
 
@@ -37,11 +37,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDynamicClassNameRegistry };
 
 		// add
-		virtual void Unk_07();         // 07
-		virtual void RegisterClass();  // 08 - PDB: hkDynamicClassNameRegistry::registerClass(hkClass*,char*)
-		virtual void RegisterList();   // 09 - PDB: hkDynamicClassNameRegistry::registerList(hkClass**)
-		virtual void Merge();          // 0B - PDB: hkDynamicClassNameRegistry::merge(hkStringMap<hkClass*,hkContainerHeapAllocator>&)
-		virtual void Unk_0A();         // 0A
+		virtual void SetName(const char* a_name);                                // 07
+		virtual void RegisterClass(const hkClass* a_class, const char* a_name);  // 08
+		virtual void RegisterList(const hkClass* const* a_classes);              // 09
+		virtual void Merge(const hkStringMap<const hkClass*>& a_mergeFrom);      // 0B
+		virtual void Merge(const hkClassNameRegistry& a_mergeFrom);              // 0A
 
 		// members
 		const char*                 name;     // 10

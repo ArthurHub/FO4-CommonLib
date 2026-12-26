@@ -20,8 +20,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkSecondaryCommandDispatcher };
 
 		// add
-		virtual void Exec();   // 04 - PDB: hknpInternalCommandProcessor::exec(hkCommand&)
-		virtual void Print();  // 05 - PDB: hkDebugCommandProcessor::print(hkCommand&,hkOstream&)
+		virtual void Exec(const hkCommand& a_command);                              // 04
+		virtual void Print(const hkCommand& a_command, hkOstream& a_stream) const;  // 05
 	};
 	static_assert(sizeof(hkSecondaryCommandDispatcher) == 0x10);
 

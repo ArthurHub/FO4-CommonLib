@@ -29,11 +29,11 @@ namespace RE
 		}
 
 		// add
-		virtual void Unk_04();               // 04
-		virtual void FinishLoadedObject();   // 05 - PDB: hkTypeInfoRegistry::finishLoadedObject(void*,char*)
-		virtual void CleanupLoadedObject();  // 06 - PDB: hkTypeInfoRegistry::cleanupLoadedObject(void*,char*)
-		virtual void Merge();                // 07 - PDB: hkTypeInfoRegistry::merge(hkTypeInfoRegistry&)
-		virtual void Unk_08();               // 08
+		virtual void              RegisterTypeInfo(const hkTypeInfo* a_info);                       // 04
+		virtual const hkTypeInfo* FinishLoadedObject(void* a_obj, const char* a_className) const;   // 05
+		virtual const hkTypeInfo* CleanupLoadedObject(void* a_obj, const char* a_className) const;  // 06
+		virtual void              Merge(const hkTypeInfoRegistry& a_mergeFrom);                     // 07
+		virtual const hkTypeInfo* GetTypeInfo(const char* a_typeName) const;                        // 08
 
 		// members
 		hkStringMap<const hkTypeInfo*> typeInfos;            // 10 - by class name

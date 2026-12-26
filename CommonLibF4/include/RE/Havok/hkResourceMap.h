@@ -17,8 +17,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkResourceMap };
 
 		// add
-		virtual void FindObjectByName();  // 00 - PDB: hkContainerResourceMap::findObjectByName(char*,hkClass**)
-		virtual ~hkResourceMap();         // 01
+		virtual void* FindObjectByName(const char* a_objectName, const hkClass** a_classOut) const;  // 00
+		virtual ~hkResourceMap();                                                                    // 01
 	};
 	static_assert(sizeof(hkResourceMap) == 0x8);
 

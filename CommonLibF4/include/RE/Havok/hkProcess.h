@@ -32,7 +32,7 @@ namespace RE
 
 		// add
 		virtual std::int32_t GetProcessTag() = 0;                                                           // 01 - the number hkProcessFactory has for its name
-		virtual std::int32_t Unk_02() { return -1; }                                                        // 02
+		virtual std::int32_t GetType() const { return -1; }                                                 // 02 - 1 for a behavior viewer
 		virtual void         GetConsumableCommands(std::uint8_t*& a_commands, std::int32_t& a_numCommands)  // 03
 		{
 			a_commands = nullptr;

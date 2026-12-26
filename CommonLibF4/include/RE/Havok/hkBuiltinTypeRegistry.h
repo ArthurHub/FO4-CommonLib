@@ -32,11 +32,11 @@ namespace RE
 		}
 
 		// add
-		virtual void Unk_04();        // 04
-		virtual void Unk_05();        // 05
-		virtual void Unk_06();        // 06
-		virtual void AddType();       // 07 - PDB: hkBuiltinTypeRegistry::addType(hkTypeInfo*,hkClass*)
-		virtual void Reinitialize();  // 08
+		virtual hkTypeInfoRegistry*    GetTypeInfoRegistry();                                      // 04
+		virtual hkClassNameRegistry*   GetClassNameRegistry();                                     // 05
+		virtual hkVtableClassRegistry* GetVtableClassRegistry();                                   // 06
+		virtual void                   AddType(const hkTypeInfo* a_info, const hkClass* a_class);  // 07
+		virtual void                   Reinitialize();                                             // 08
 	};
 	static_assert(sizeof(hkBuiltinTypeRegistry) == 0x10);
 

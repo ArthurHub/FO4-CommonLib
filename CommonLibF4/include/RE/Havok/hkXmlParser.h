@@ -27,9 +27,9 @@ namespace RE
 		struct StartElement;
 
 		// add
-		virtual void NextNode();  // 04 - PDB: hkXmlParser::nextNode(hkXmlParser::Node**,hkStreamReader*)
-		virtual void PutBack();   // 05 - PDB: hkXmlParser::putBack(hkXmlParser::Node*)
-		virtual void Unk_06();    // 06
+		virtual hkResult NextNode(Node** a_nodeOut, hkStreamReader* a_reader);                       // 04
+		virtual void     PutBack(Node* a_node);                                                      // 05
+		virtual hkResult ExpandNode(StartElement* a_start, Tree& a_tree, hkStreamReader* a_reader);  // 06
 
 		// members
 		hkArray<Node*> pendingNodes;  // 10 - put back

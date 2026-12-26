@@ -32,9 +32,9 @@ namespace RE
 		static_assert(sizeof(StructureLayout) == 0x4);
 
 		// add
-		virtual void CopyObject();  // 04 - PDB: hkObjectCopier::copyObject(void*,hkClass&,hkStreamWriter*,hkClass&,hkRelocationInfo&)
-		virtual void Unk_05();      // 05
-		virtual void Unk_06();      // 06
+		virtual hkResult       CopyObject(const void* a_dataIn, const hkClass& a_classIn, hkStreamWriter* a_dataOut, const hkClass& a_classOut, hkRelocationInfo& a_reloc);  // 04
+		virtual hkBool32       AreMembersCompatible(const hkClassMember& a_src, const hkClassMember& a_dst);                                                                 // 05
+		virtual const hkClass* LookupClass(const hkClass& a_class);                                                                                                          // 06
 
 		// members
 		StructureLayout layoutIn;   // 10

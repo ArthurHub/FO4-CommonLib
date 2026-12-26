@@ -33,11 +33,11 @@ namespace RE
 		};
 
 		// add
-		virtual void Unk_04();         // 04
-		virtual void LockSection();    // 05 - PDB: hkMemoryMeshShape::lockSection(int,uchar,hkMeshSection&)
-		virtual void UnlockSection();  // 06 - PDB: hkMemoryMeshShape::unlockSection(hkMeshSection&)
-		virtual void Unk_07();         // 07
-		virtual void Unk_08();         // 08
+		virtual std::int32_t GetNumSections() const;                                                                                   // 04
+		virtual void         LockSection(std::int32_t a_sectionIndex, std::uint8_t a_accessFlags, hkMeshSection& a_sectionOut) const;  // 05
+		virtual void         UnlockSection(const hkMeshSection& a_section) const;                                                      // 06
+		virtual const char*  GetName() const;                                                                                          // 07
+		virtual void         SetName(const char* a_name);                                                                              // 08
 	};
 	static_assert(sizeof(hkMeshShape) == 0x10);
 

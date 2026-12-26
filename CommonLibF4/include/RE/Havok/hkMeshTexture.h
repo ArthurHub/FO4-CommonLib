@@ -65,22 +65,22 @@ namespace RE
 		class Sampler;
 
 		// add
-		virtual void Unk_04();                              // 04
-		virtual void SetData();                             // 05 - PDB: hkMemoryMeshTexture::setData(uchar*,int,hkMeshTexture::Format)
-		virtual void CreateSampler();                       // 06 - PDB: hkMemoryMeshTexture::createSampler(void)
-		virtual void Unk_07();                              // 07
-		virtual void Unk_08();                              // 08
-		virtual void Unk_09();                              // 09
-		virtual void Unk_0A();                              // 0A
-		virtual void Unk_0B();                              // 0B
-		virtual void Unk_0C();                              // 0C
-		virtual void Unk_0D();                              // 0D
-		virtual void Unk_0E();                              // 0E
-		virtual void Unk_0F();                              // 0F
-		virtual void Unk_10();                              // 10
-		virtual void Unk_11();                              // 11
-		virtual void Unk_12();                              // 12
-		virtual bool Equals(hkMeshTexture* a_meshTexture);  // 13
+		virtual void             GetData(std::uint8_t*& a_data, std::int32_t& a_size, Format& a_format);  // 04
+		virtual void             SetData(std::uint8_t* a_data, std::int32_t a_size, Format a_format);     // 05
+		virtual Sampler*         CreateSampler() const;                                                   // 06
+		virtual Format           GetFormat() const;                                                       // 07
+		virtual const char*      GetFilename() const;                                                     // 08
+		virtual void             SetFilename(const char* a_filename);                                     // 09
+		virtual bool             GetHasMipMaps() const;                                                   // 0A
+		virtual void             SetHasMipMaps(bool a_hasMipMaps);                                        // 0B
+		virtual FilterMode       GetFilterMode() const;                                                   // 0C
+		virtual void             SetFilterMode(FilterMode a_filterMode);                                  // 0D
+		virtual TextureUsageType GetUsageHint() const;                                                    // 0E
+		virtual void             SetUsageHint(TextureUsageType a_hint);                                   // 0F
+		virtual std::int32_t     GetTextureCoordChannel() const;                                          // 10
+		virtual void             SetTextureCoordChannel(std::int32_t a_channelIndex);                     // 11
+		virtual bool             IsReadOnly() const;                                                      // 12
+		virtual bool             Equals(hkMeshTexture* a_meshTexture);                                    // 13
 	};
 	static_assert(sizeof(hkMeshTexture) == 0x10);
 
@@ -118,8 +118,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkMeshTexture__Sampler };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual void     Sample(const hkVector4f& a_uvIn, hkVector4f& a_texelOut) const;  // 04
+		virtual hkImage* GetImage(std::int32_t a_mipLevel) const;                         // 05
 	};
 	static_assert(sizeof(hkMeshTexture::Sampler) == 0x10);
 

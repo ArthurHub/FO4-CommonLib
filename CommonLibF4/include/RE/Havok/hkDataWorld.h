@@ -18,12 +18,12 @@ namespace RE
 		virtual void NewClass();                 // 04 - PDB: hkDataWorldDict::newClass(hkDataClass::Cinfo&)
 		virtual void NewObject();                // 05 - PDB: hkDataWorldDict::newObject(hkDataClass&,bool)
 		virtual void NewArray();                 // 06 - PDB: hkDataWorldDict::newArray(hkDataObject&,_hkDataObject_MemberHandle*,hkDataClass_MemberInfo&)
-		virtual void Unk_07();                   // 07
+		virtual void GetType();                  // 07 - returns a 4-byte class: 0 native, 1 dict
 		virtual void GetContents();              // 08 - PDB: hkDataWorldDict::getContents(void)
 		virtual void FindAllClasses();           // 09 - PDB: hkDataWorldDict::findAllClasses(hkArray<hkDataClassImpl*,hkContainerTempAllocator>&)
 		virtual void FindClass();                // 0A - PDB: hkDataWorldDict::findClass(char*)
 		virtual void FindObject();               // 0B - PDB: hkDataWorldNative::findObject(hkDataObject_Handle&)
-		virtual void Unk_0C();                   // 0C
+		virtual void GetTypeManager();           // 0C
 		virtual void RenameClass();              // 0D - PDB: hkDataWorldDict::renameClass(hkDataClass&,char*)
 		virtual void RemoveClass();              // 0E - PDB: hkDataWorldDict::removeClass(hkDataClass&)
 		virtual void SetClassVersion();          // 0F - PDB: hkDataWorldDict::setClassVersion(hkDataClass&,int)
@@ -34,8 +34,8 @@ namespace RE
 		virtual void RemoveClassMember();        // 14 - PDB: hkDataWorldDict::removeClassMember(hkDataClass&,char*)
 		virtual void FindObjectsByBaseClass();   // 15 - PDB: hkDataWorldDict::findObjectsByBaseClass(char*,hkArray<hkDataObjectImpl*,hkContainerTempAllocator>&)
 		virtual void FindObjectsByExactClass();  // 16 - PDB: hkDataWorldDict::findObjectsByExactClass(char*,hkArray<hkDataObjectImpl*,hkContainerTempAllocator>&)
-		virtual void Unk_17();                   // 17
-		virtual void Unk_18();                   // 18
+		virtual void CastObject();               // 17 - takes two arguments
+		virtual void CopyClassFromWorld();       // 18 - takes two arguments
 	};
 	static_assert(sizeof(hkDataWorld) == 0x10);
 
@@ -65,7 +65,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataWorldNative };
 
 		// add
-		virtual void Unk_19();  // 19
+		virtual void GetTypeFromMemberType();  // 19
 
 		// members
 		std::uint8_t unk10[0x158];  // 10

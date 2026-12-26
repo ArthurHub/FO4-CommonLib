@@ -24,13 +24,13 @@ namespace RE
 		using Block = hkBlockStreamBase::Block;
 
 		// add
-		virtual void BlockAllocBatch();              // 04 - PDB: hkFixedBlockStreamAllocator::blockAllocBatch(hkBlockStreamBase::Block**,int)
-		virtual void Unk_05();                       // 05
-		virtual void Unk_06();                       // 06
-		virtual void Unk_07();                       // 07
-		virtual void Unk_08();                       // 08
-		virtual void FreeAllRemainingAllocations();  // 09
-		virtual void GetMemoryStatistics();          // 0A - PDB: hkFixedBlockStreamAllocator::getMemoryStatistics(hkMemoryAllocator::MemoryStatistics&)
+		virtual void         BlockAllocBatch(Block** a_blocksOut, std::int32_t a_numBlocks);              // 04
+		virtual void         BlockFreeBatch(Block** a_blocks, std::int32_t a_numBlocks);                  // 05
+		virtual std::int32_t GetBytesUsed() const;                                                        // 06
+		virtual std::int32_t GetMaxBytesUsed() const;                                                     // 07
+		virtual std::int32_t GetCapacity() const;                                                         // 08
+		virtual void         FreeAllRemainingAllocations();                                               // 09
+		virtual void         GetMemoryStatistics(hkMemoryAllocator::MemoryStatistics& a_statsOut) const;  // 0A
 	};
 	static_assert(sizeof(hkBlockStreamAllocator) == 0x10);
 

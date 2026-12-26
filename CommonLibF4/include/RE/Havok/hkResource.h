@@ -47,11 +47,11 @@ namespace RE
 		static_assert(sizeof(Import) == 0x10);
 
 		// add
-		virtual void Unk_04();              // 04
-		virtual void CallDestructors();     // 05
-		virtual void GetImportsExports();   // 06 - PDB: hkPackfileData::getImportsExports(hkArray<hkResource::Import,hkContainerHeapAllocator>&,hkArray<hkResource::Export,hkContainerHeapAllocator>&)
-		virtual void GetContentsPointer();  // 07 - PDB: LOCALNAMESPACE::hkNativeResource::getContentsPointer(char*,hkTypeInfoRegistry*)
-		virtual void Unk_08();              // 08
+		virtual const char* GetName() const;                                                                             // 04
+		virtual void        CallDestructors();                                                                           // 05
+		virtual void        GetImportsExports(hkArray<Import>& a_imports, hkArray<Export>& a_exports) const;             // 06
+		virtual void*       GetContentsPointer(const char* a_typeName, const hkTypeInfoRegistry* a_typeRegistry) const;  // 07
+		virtual const char* GetContentsTypeName() const;                                                                 // 08
 	};
 	static_assert(sizeof(hkResource) == 0x10);
 
@@ -66,7 +66,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkObjectResource };
 
 		// add
-		virtual void StealContentsPointer();  // 09 - PDB: hkObjectResource::stealContentsPointer(char*,hkTypeInfoRegistry*)
+		virtual void* StealContentsPointer(const char* a_typeName, const hkTypeInfoRegistry* a_typeRegistry);  // 09
 
 		// members
 		hkVariant                  topLevelObject;  // 10

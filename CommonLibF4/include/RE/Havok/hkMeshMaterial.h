@@ -21,24 +21,24 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkMeshMaterial };
 
 		// add
-		virtual void CreateCompatibleVertexFormat();          // 04 - PDB: hkMemoryMeshMaterial::createCompatibleVertexFormat(hkVertexFormat&,hkVertexFormat&)
-		virtual void Unk_05();                                // 05
-		virtual void IsCompatible();                          // 06 - PDB: hkMemoryMeshMaterial::isCompatible(hkMeshVertexBuffer*)
-		virtual bool Equals(hkMeshMaterial* a_meshMaterial);  // 07
-		virtual void Unk_08();                                // 08
-		virtual void Unk_09();                                // 09
-		virtual void Unk_0A();                                // 0A
-		virtual void Unk_0B();                                // 0B
-		virtual void AddTexture();                            // 0C - PDB: hkMemoryMeshMaterial::addTexture(hkMeshTexture*)
-		virtual void SetTexture();                            // 0D - PDB: hkMemoryMeshMaterial::setTexture(int,hkMeshTexture*)
-		virtual void Unk_0E();                                // 0E
-		virtual void Unk_0F();                                // 0F
-		virtual void Unk_10();                                // 10
-		virtual void Unk_11();                                // 11
-		virtual void Unk_12();                                // 12
-		virtual void Unk_13();                                // 13
-		virtual void Unk_14();                                // 14
-		virtual void Unk_15();                                // 15
+		virtual hkResult            CreateCompatibleVertexFormat(const hkVertexFormat& a_format, hkVertexFormat& a_compatibleFormat);                                 // 04
+		virtual hkMeshVertexBuffer* CreateCompatibleVertexBuffer(hkMeshVertexBuffer* a_buffer);                                                                       // 05
+		virtual bool                IsCompatible(const hkMeshVertexBuffer* a_buffer);                                                                                 // 06
+		virtual bool                Equals(hkMeshMaterial* a_meshMaterial);                                                                                           // 07
+		virtual void                SetName(const char* a_name);                                                                                                      // 08
+		virtual const char*         GetName() const;                                                                                                                  // 09
+		virtual std::int32_t        GetNumTextures() const;                                                                                                           // 0A
+		virtual hkMeshTexture*      GetTexture(std::int32_t a_index) const;                                                                                           // 0B
+		virtual void                AddTexture(hkMeshTexture* a_texture);                                                                                             // 0C
+		virtual void                SetTexture(std::int32_t a_index, hkMeshTexture* a_texture);                                                                       // 0D
+		virtual void                GetColors(hkVector4f& a_diffuse, hkVector4f& a_ambient, hkVector4f& a_specular, hkVector4f& a_emissive) const;                    // 0E
+		virtual void                SetColors(const hkVector4f& a_diffuse, const hkVector4f& a_ambient, const hkVector4f& a_specular, const hkVector4f& a_emissive);  // 0F
+		virtual std::uint64_t       GetUserData() const;                                                                                                              // 10
+		virtual void                SetUserData(std::uint64_t a_userData);                                                                                            // 11
+		virtual float               GetTesselationFactor() const;                                                                                                     // 12
+		virtual void                SetTesselationFactor(float a_factor);                                                                                             // 13
+		virtual float               GetDisplacementAmount() const;                                                                                                    // 14
+		virtual void                SetDisplacementAmount(float a_amount);                                                                                            // 15
 	};
 	static_assert(sizeof(hkMeshMaterial) == 0x10);
 

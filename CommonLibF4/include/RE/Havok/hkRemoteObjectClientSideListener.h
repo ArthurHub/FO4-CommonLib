@@ -17,8 +17,8 @@ namespace RE
 		using SendFunction = void(hkReferencedObject* a_object);
 
 		// add
-		virtual ~hkRemoteObjectClientSideListener();  // 00
-		virtual void Unk_01();                        // 01
+		virtual ~hkRemoteObjectClientSideListener();                                               // 00
+		virtual void ReceiveObjectCallback(hkReferencedObject* a_object, const hkClass* a_class);  // 01
 
 		// members
 		SendFunction* sendFunction;  // 08

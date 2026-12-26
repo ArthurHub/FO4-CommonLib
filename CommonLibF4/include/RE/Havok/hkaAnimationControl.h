@@ -21,20 +21,20 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkaAnimationControl };
 
 		// add
-		virtual void Unk_04();                                 // 04
-		virtual void Unk_05();                                 // 05
-		virtual void SampleTracks();                           // 06 - PDB: hkaDefaultAnimationControl::sampleTracks(hkQsTransformf*,float*)
-		virtual void SamplePartialTracks();                    // 07 - PDB: hkaAnimationControl::samplePartialTracks(uint,hkQsTransformf*,uint,float*)
-		virtual void GetExtractedMotionDeltaReferenceFrame();  // 08 - PDB: hkaAnimationControl::getExtractedMotionDeltaReferenceFrame(float,hkQsTransformf&)
-		virtual void Unk_09();                                 // 09
-		virtual void Unk_0A();                                 // 0A
-		virtual void Unk_0B();                                 // 0B
-		virtual void Unk_0C();                                 // 0C
-		virtual void Unk_0D();                                 // 0D
-		virtual void Unk_0E();                                 // 0E
-		virtual void Unk_0F();                                 // 0F
-		virtual void Unk_10();                                 // 10
-		virtual void Unk_11();                                 // 11
+		virtual void                     Update(float a_stepDelta);                                                                                                                                           // 04
+		virtual void                     GetFutureTime(float a_stepDelta, float& a_localTimeOut, std::int32_t& a_loopsOut) const;                                                                             // 05
+		virtual void                     SampleTracks(hkQsTransformf* a_transformTracksOut, float* a_floatTracksOut) const;                                                                                   // 06
+		virtual void                     SamplePartialTracks(std::uint32_t a_maxNumTransformTracks, hkQsTransformf* a_transformTracksOut, std::uint32_t a_maxNumFloatTracks, float* a_floatTracksOut) const;  // 07
+		virtual void                     GetExtractedMotionDeltaReferenceFrame(float a_deltaTime, hkQsTransformf& a_deltaMotionOut) const;                                                                    // 08
+		virtual std::int32_t             GetNumberOfTransformTracks() const;                                                                                                                                  // 09
+		virtual std::int32_t             GetNumberOfFloatTracks() const;                                                                                                                                      // 0A
+		virtual std::int32_t             GetNumTransformTrackToBoneIndices() const;                                                                                                                           // 0B
+		virtual const std::int16_t*      GetTransformTrackToBoneIndices() const;                                                                                                                              // 0C
+		virtual std::int32_t             GetNumFloatTrackToFloatSlotIndices() const;                                                                                                                          // 0D
+		virtual const std::int16_t*      GetFloatTrackToFloatSlotIndices() const;                                                                                                                             // 0E
+		virtual std::int32_t             GetNumPartitionIndices() const;                                                                                                                                      // 0F
+		virtual const std::int16_t*      GetPartitionIndices() const;                                                                                                                                         // 10
+		virtual const hkaSkeletonMapper* GetSkeletonMapper() const;                                                                                                                                           // 11
 
 		// members
 		float                      localTime;              // 10

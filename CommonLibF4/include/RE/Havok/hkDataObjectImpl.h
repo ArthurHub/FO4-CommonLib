@@ -58,25 +58,25 @@ namespace RE
 		virtual void SetSize();                                                 // 04 - PDB: VariableIntArrayImplementation::setSize(int)
 		virtual void GetSize();                                                 // 05 - PDB: ArrayOfTuplesImplementation::getSize(void)
 		virtual void GetClass();                                                // 06 - PDB: ArrayOfTuplesImplementation::View::getClass(void)
-		virtual void Unk_07();                                                  // 07
+		virtual void GetWorld();                                                // 07
 		virtual void AsStridedBasicArray();                                     // 08 - PDB: VecArrayImplementation::asStridedBasicArray(hkStridedBasicArray&)
-		virtual void Unk_09();                                                  // 09
+		virtual void GetUnderlyingIntegerSize();                                // 09
 		virtual void SwizzleObjectMember();                                     // 0A - PDB: ArrayOfTuplesImplementation::View::swizzleObjectMember(char*)
 		virtual void AsVec();                                                   // 0B - PDB: VecArrayImplementation::asVec(int)
 		virtual void SetVec();                                                  // 0C - PDB: VecArrayImplementation::setVec(int,float*)
-		virtual void Unk_0D();                                                  // 0D
+		virtual void AsString();                                                // 0D - takes an index
 		virtual void SetString();                                               // 0E - PDB: CstringArrayImplementation::setString(int,char*)
-		virtual void Unk_0F();                                                  // 0F
-		virtual void Unk_10();                                                  // 10
-		virtual void Unk_11();                                                  // 11
+		virtual void AsReal();                                                  // 0F - takes an index
+		virtual void SetReal();                                                 // 10 - takes an index and a float
+		virtual void AsInt();                                                   // 11 - takes an index
 		virtual void SetInt();                                                  // 12 - PDB: VariableIntArrayImplementation::setInt(int,int)
-		virtual void Unk_13();                                                  // 13
+		virtual void AsInt64();                                                 // 13 - takes an index
 		virtual void SetInt64();                                                // 14 - PDB: VariableIntArrayImplementation::setInt64(int,__int64)
 		virtual void AsObject();                                                // 15 - PDB: StructArrayImplementation::asObject(int)
 		virtual void SetObject();                                               // 16 - PDB: PointerArrayImplementation::setObject(int,hkDataObjectImpl*)
 		virtual void AsArray();                                                 // 17 - PDB: ArrayOfTuplesImplementation::asArray(int)
 		virtual void SetArray();                                                // 18 - PDB: ArrayOfTuplesImplementation::setArray(int,hkDataArrayImpl*)
-		virtual void Unk_19();                                                  // 19
+		virtual void AsHalf();                                                  // 19 - takes an index, returns a hkHalf
 		virtual void SetHalf();                                                 // 1A - PDB: hkDataArrayNative::setHalf(int,hkHalf)
 		virtual void SetAll(hkBool* a_bool, std::int32_t a_number);             // 26 - result unproven (void kept)
 		virtual void SetAll(const char* a_name, std::int32_t a_number);         // 25 - result unproven (void kept)
@@ -280,18 +280,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkDataClassImpl };
 
 		// add
-		virtual void Unk_01();                        // 01
-		virtual void Unk_02();                        // 02
-		virtual void Unk_03();                        // 03
+		virtual void GetWorld();                      // 01
+		virtual void GetName();                       // 02
+		virtual void GetVersion();                    // 03
 		virtual void GetParent();                     // 04 - PDB: hkDataClassNative::getParent(void)
 		virtual void IsSuperClass();                  // 05 - PDB: hkDataClassDict::isSuperClass(hkDataClassImpl*)
-		virtual void Unk_06();                        // 06
+		virtual void GetNumDeclaredMembers();         // 06
 		virtual void GetDeclaredMemberInfo();         // 07 - PDB: hkDataClassNative::getDeclaredMemberInfo(int,hkDataClass_MemberInfo&)
 		virtual void GetDeclaredMemberIndexByName();  // 08 - PDB: hkDataClassDict::getDeclaredMemberIndexByName(char*)
-		virtual void Unk_09();                        // 09
+		virtual void GetNumMembers();                 // 09
 		virtual void GetMemberInfo();                 // 0A - PDB: hkDataClassNative::getMemberInfo(int,hkDataClass_MemberInfo&)
-		virtual void Unk_0B();                        // 0B
-		virtual void Unk_0C();                        // 0C
+		virtual void GetMemberIndexByName();          // 0B - takes the name
+		virtual void GetAllMemberInfo();              // 0C - takes the array to fill
 	};
 	static_assert(sizeof(hkDataClassImpl) == 0x10);
 
@@ -340,9 +340,9 @@ namespace RE
 		virtual void               GetClass();                                                         // 02 - PDB: hkDataObjectNative::getClass(void)
 		virtual hkDataObject_Value AccessByName(const char* a_name);                                   // 03
 		virtual hkBool32           HasMember(const char* a_name);                                      // 04
-		virtual void               Unk_05();                                                           // 05
+		virtual void               GetMemberIterator();                                                // 05
 		virtual void               IsValid();                                                          // 06 - PDB: hkDataObjectNative::isValid(int)
-		virtual void               Unk_07();                                                           // 07
+		virtual void               GetNextMember();                                                    // 07 - takes the iterator
 		virtual void               GetMemberName();                                                    // 08 - PDB: hkDataObjectNative::getMemberName(int)
 		virtual void               GetMemberValue();                                                   // 09 - PDB: hkDataObjectNative::getMemberValue(int)
 		virtual hkDataArrayImpl*   AsArray(_hkDataObject_MemberHandle* a_handle);                      // 0A
@@ -362,9 +362,9 @@ namespace RE
 		virtual void Assign(_hkDataObject_MemberHandle* a_handle, const float* a_values, std::int32_t a_count);  // 12
 		virtual void Assign(_hkDataObject_MemberHandle* a_handle, std::int32_t a_value);                         // 11
 		virtual void Assign(_hkDataObject_MemberHandle* a_handle, std::int64_t a_value);                         // 10
-		virtual void Unk_19();                                                                                   // 19
+		virtual void GetMemberInfo();                                                                            // 19 - takes the member's handle and where to write
 		virtual void IsSet();                                                                                    // 1A - PDB: hkDataObjectNative::isSet(_hkDataObject_MemberHandle*)
-		virtual void Unk_1B();                                                                                   // 1B
+		virtual void CreatedDuringPatching();                                                                    // 1B
 		virtual void Destroy();                                                                                  // 1C - PDB: hkDataObjectDict::destroy(void)
 		virtual void DestroyMember();                                                                            // 1D - PDB: hkDataObjectDict::destroyMember(char*)
 		virtual void GetAllMemberHandles();                                                                      // 1E - PDB: hkDataObjectNative::getAllMemberHandles(hkArrayBase<_hkDataObject_MemberHandle*>&)

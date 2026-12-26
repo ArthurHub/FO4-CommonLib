@@ -41,8 +41,8 @@ namespace RE
 		};
 
 		// add
-		virtual void BuildGeometry();         // 04
-		virtual void GetWireframeGeometry();  // 05 - PDB: hkDisplaySphere::getWireframeGeometry(hkArrayBase<hkVector4f>&,hkMemoryAllocator&)
+		virtual void BuildGeometry();                                                                         // 04
+		virtual void GetWireframeGeometry(hkArrayBase<hkVector4f>& a_lines, hkMemoryAllocator& a_allocator);  // 05
 
 		// members
 		hkGeometry*   geometry;   // 10 - null until BuildGeometry

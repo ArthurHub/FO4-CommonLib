@@ -30,8 +30,8 @@ namespace RE
 		};
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual Type        GetType() const;                       // 04
+		virtual const char* GetName(hkStringBuf& a_buffer) const;  // 05
 	};
 	static_assert(sizeof(hkResourceBase) == 0x10);
 
@@ -60,15 +60,15 @@ namespace RE
 		static_assert(sizeof(Link) == 0x20);
 
 		// add
-		virtual void Unk_06();                                // 06
-		virtual void Unk_07();                                // 07
-		virtual void Unk_08();                                // 08
-		virtual void Unk_09();                                // 09
-		virtual void AddExternalLink();                       // 0A - PDB: hkMemoryResourceHandle::addExternalLink(char*,char*)
-		virtual void RemoveExternalLink(const char* a_name);  // 0B
-		virtual void GetExternalLinks();                      // 0C - PDB: hkMemoryResourceHandle::getExternalLinks(hkArray<hkResourceHandle::Link,hkContainerHeapAllocator>&)
-		virtual void ClearExternalLinks();                    // 0D
-		virtual void TryToResolveLinks();                     // 0E - PDB: hkResourceHandle::tryToResolveLinks(hkResourceMap&)
+		virtual void           SetName(const char* a_name);                                          // 06
+		virtual void*          GetObject() const;                                                    // 07
+		virtual const hkClass* GetClass() const;                                                     // 08
+		virtual void           SetObject(void* a_object, const hkClass* a_class);                    // 09
+		virtual void           AddExternalLink(const char* a_memberName, const char* a_externalId);  // 0A
+		virtual void           RemoveExternalLink(const char* a_name);                               // 0B
+		virtual void           GetExternalLinks(hkArray<Link>& a_linksOut);                          // 0C
+		virtual void           ClearExternalLinks();                                                 // 0D
+		virtual void           TryToResolveLinks(hkResourceMap& a_map);                              // 0E
 	};
 	static_assert(sizeof(hkResourceHandle) == 0x10);
 
@@ -109,17 +109,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkResourceContainer };
 
 		// add
-		virtual void CreateResource();       // 06 - PDB: hkMemoryResourceContainer::createResource(char*,void*,hkClass*)
-		virtual void DestroyResource();      // 07 - PDB: hkMemoryResourceContainer::destroyResource(hkResourceHandle*)
-		virtual void Unk_08();               // 08
-		virtual void FindResourceByName();   // 09 - PDB: hkMemoryResourceContainer::findResourceByName(char*,hkClass*,hkResourceHandle*)
-		virtual void Unk_0A();               // 0A
-		virtual void CreateContainer();      // 0B - PDB: hkMemoryResourceContainer::createContainer(char*)
-		virtual void DestroyContainer();     // 0C - PDB: hkMemoryResourceContainer::destroyContainer(hkResourceContainer*)
-		virtual void Unk_0D();               // 0D
-		virtual void FindContainerByName();  // 0E - PDB: hkMemoryResourceContainer::findContainerByName(char*,hkResourceContainer*)
-		virtual void ParentTo();             // 0F - PDB: hkMemoryResourceContainer::parentTo(hkResourceContainer*)
-		virtual void TryToResolveLinks();    // 10 - PDB: hkResourceContainer::tryToResolveLinks(hkResourceMap&)
+		virtual hkResourceHandle*    CreateResource(const char* a_name, void* a_object, const hkClass* a_class);                                          // 06
+		virtual void                 DestroyResource(hkResourceHandle* a_handle);                                                                         // 07
+		virtual std::int32_t         GetNumResources();                                                                                                   // 08
+		virtual hkResourceHandle*    FindResourceByName(const char* a_resourceName, const hkClass* a_class, const hkResourceHandle* a_prevObject) const;  // 09
+		virtual hkResourceContainer* GetParent();                                                                                                         // 0A
+		virtual hkResourceContainer* CreateContainer(const char* a_path);                                                                                 // 0B
+		virtual void                 DestroyContainer(hkResourceContainer* a_container);                                                                  // 0C
+		virtual std::int32_t         GetNumContainers();                                                                                                  // 0D
+		virtual hkResourceContainer* FindContainerByName(const char* a_containerName, const hkResourceContainer* a_prevContainer) const;                  // 0E
+		virtual hkResult             ParentTo(hkResourceContainer* a_newParent);                                                                          // 0F
+		virtual void                 TryToResolveLinks(hkResourceMap& a_resourceMap);                                                                     // 10
 	};
 	static_assert(sizeof(hkResourceContainer) == 0x10);
 

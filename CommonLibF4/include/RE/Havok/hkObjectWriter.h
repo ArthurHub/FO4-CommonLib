@@ -23,8 +23,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkObjectWriter };
 
 		// add
-		virtual void WriteObject();  // 04 - PDB: hkPlatformObjectWriter::writeObject(hkStreamWriter*,void*,hkClass&,hkRelocationInfo&)
-		virtual void WriteRaw();     // 05 - PDB: hkPlatformObjectWriter::writeRaw(hkStreamWriter*,void*,int)
+		virtual hkResult WriteObject(hkStreamWriter* a_writer, const void* a_data, const hkClass& a_class, hkRelocationInfo& a_relocOut);  // 04
+		virtual hkResult WriteRaw(hkStreamWriter* a_writer, const void* a_data, std::int32_t a_dataLen);                                   // 05
 	};
 	static_assert(sizeof(hkObjectWriter) == 0x10);
 

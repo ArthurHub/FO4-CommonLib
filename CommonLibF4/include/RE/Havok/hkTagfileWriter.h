@@ -32,7 +32,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkTagfileWriter__AddDataObjectListener };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void AddDataObjectCallback();  // 04
 	};
 	static_assert(sizeof(hkTagfileWriter::AddDataObjectListener) == 0x10);
 

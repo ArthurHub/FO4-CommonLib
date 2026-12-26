@@ -18,17 +18,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkpParametricCurve };
 
 		// add
-		virtual void Unk_04();           // 04
-		virtual void GetNearestPoint();  // 05 - PDB: hkpLinearParametricCurve::getNearestPoint(float,hkVector4f&,hkVector4f&)
-		virtual void GetTangent();       // 06 - PDB: hkpLinearParametricCurve::getTangent(float,hkVector4f&)
-		virtual void Unk_07();           // 07
-		virtual void Unk_08();           // 08
-		virtual void Unk_09();           // 09
-		virtual void GetBinormal();      // 0A - PDB: hkpLinearParametricCurve::getBinormal(float,hkVector4f&)
-		virtual void Unk_0B();           // 0B
-		virtual void GetPointsToDraw();  // 0C - PDB: hkpLinearParametricCurve::getPointsToDraw(hkArray<hkVector4f,hkContainerHeapAllocator>&)
-		virtual void Unk_0D();           // 0D
-		virtual void Unk_0E();           // 0E
+		virtual void                GetPoint(float a_t, hkVector4f& a_pointOnPathOut) const;                                        // 04
+		virtual float               GetNearestPoint(float a_t, const hkVector4f& a_nearPoint, hkVector4f& a_pointOnPathOut) const;  // 05
+		virtual void                GetTangent(float a_t, hkVector4f& a_tangentOut) const;                                          // 06
+		virtual float               GetStart() const;                                                                               // 07
+		virtual float               GetEnd() const;                                                                                 // 08
+		virtual float               GetLengthFromStart(float a_t) const;                                                            // 09
+		virtual void                GetBinormal(float a_t, hkVector4f& a_up) const;                                                 // 0A
+		virtual hkBool              IsClosedLoop() const;                                                                           // 0B
+		virtual void                GetPointsToDraw(hkArray<hkVector4f>& a_pathPoints) const;                                       // 0C
+		virtual void                TransformPoints(const hkTransformf& a_transformation);                                          // 0D
+		virtual hkpParametricCurve* Clone();                                                                                        // 0E
 	};
 	static_assert(sizeof(hkpParametricCurve) == 0x10);
 

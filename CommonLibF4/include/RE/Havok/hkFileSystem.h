@@ -77,12 +77,12 @@ namespace RE
 		static_assert(sizeof(Iterator) == 0x50);
 
 		// add
-		virtual void OpenReader();      // 04 - PDB: hkWin32FileSystem::openReader(char*,hkFileSystem::OpenFlags)
-		virtual void OpenWriter();      // 05 - PDB: hkWin32FileSystem::openWriter(char*,hkFileSystem::OpenFlags)
-		virtual void Unk_06();          // 06
-		virtual void Unk_07();          // 07
-		virtual void Stat();            // 08 - PDB: hkWin32FileSystem::stat(char*,hkFileSystem::Entry&)
-		virtual void CreateIterator();  // 09 - PDB: hkWin32FileSystem::createIterator(char*,char*)
+		virtual hkRefPtr<hkStreamReader> OpenReader(const char* a_name, OpenFlags a_flags);          // 04
+		virtual hkRefPtr<hkStreamWriter> OpenWriter(const char* a_name, OpenFlags a_flags);          // 05
+		virtual Result                   Remove(const char* a_path);                                 // 06
+		virtual Result                   Mkdir(const char* a_path);                                  // 07
+		virtual Result                   Stat(const char* a_path, Entry& a_entryOut);                // 08
+		virtual hkRefPtr<Iterator::Impl> CreateIterator(const char* a_top, const char* a_wildcard);  // 09
 	};
 	static_assert(sizeof(hkFileSystem) == 0x10);
 

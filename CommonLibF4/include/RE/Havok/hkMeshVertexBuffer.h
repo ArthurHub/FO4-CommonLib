@@ -68,17 +68,17 @@ namespace RE
 		};
 
 		// add
-		virtual void Clone();                  // 04 - PDB: hkMemoryMeshVertexBuffer::clone(void)
-		virtual void Unk_05();                 // 05
-		virtual void Unk_06();                 // 06
-		virtual void Unk_07();                 // 07
-		virtual void Lock();                   // 08 - PDB: hkMemoryMeshVertexBuffer::lock(hkMeshVertexBuffer::LockInput&,hkMeshVertexBuffer::LockedVertices&)
-		virtual void PartialLock();            // 09 - PDB: hkMemoryMeshVertexBuffer::partialLock(hkMeshVertexBuffer::LockInput&,hkMeshVertexBuffer::PartialLockInput&,hkMeshVertexBuffer::LockedVertices&)
-		virtual void GetElementVectorArray();  // 0A - PDB: hkMemoryMeshVertexBuffer::getElementVectorArray(hkMeshVertexBuffer::LockedVertices&,int,float*)
-		virtual void SetElementVectorArray();  // 0B - PDB: hkMemoryMeshVertexBuffer::setElementVectorArray(hkMeshVertexBuffer::LockedVertices&,int,float*)
-		virtual void GetElementIntArray();     // 0C - PDB: hkMemoryMeshVertexBuffer::getElementIntArray(hkMeshVertexBuffer::LockedVertices&,int,int*)
-		virtual void SetElementIntArray();     // 0D - PDB: hkMemoryMeshVertexBuffer::setElementIntArray(hkMeshVertexBuffer::LockedVertices&,int,int*)
-		virtual void Unlock();                 // 0E - PDB: hkMultipleVertexBuffer::unlock(hkMeshVertexBuffer::LockedVertices&)
+		virtual hkMeshVertexBuffer* Clone();                                                                                                                  // 04
+		virtual bool                IsSharable();                                                                                                             // 05
+		virtual void                GetVertexFormat(hkVertexFormat& a_formatOut);                                                                             // 06
+		virtual std::int32_t        GetNumVertices();                                                                                                         // 07
+		virtual LockResult          Lock(const LockInput& a_input, LockedVertices& a_lockedVerticesOut);                                                      // 08
+		virtual LockResult          PartialLock(const LockInput& a_input, const PartialLockInput& a_partialInput, LockedVertices& a_lockedOut);               // 09
+		virtual void                GetElementVectorArray(const LockedVertices& a_lockedVertices, std::int32_t a_elementIndex, float* a_compData);            // 0A
+		virtual void                SetElementVectorArray(const LockedVertices& a_lockedVertices, std::int32_t a_elementIndex, const float* a_compData);      // 0B
+		virtual void                GetElementIntArray(const LockedVertices& a_lockedVertices, std::int32_t a_elementIndex, std::int32_t* a_compData);        // 0C
+		virtual void                SetElementIntArray(const LockedVertices& a_lockedVertices, std::int32_t a_elementIndex, const std::int32_t* a_compData);  // 0D
+		virtual void                Unlock(const LockedVertices& a_lockedVertices);                                                                           // 0E
 	};
 	static_assert(sizeof(hkMeshVertexBuffer) == 0x10);
 

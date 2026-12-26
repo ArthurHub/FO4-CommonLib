@@ -17,15 +17,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkProcessHandler };
 
 		// add
-		virtual ~hkProcessHandler();  // 00
-		virtual void Unk_01();        // 01
-		virtual void Unk_02();        // 02
-		virtual void Unk_03();        // 03
-		virtual void Unk_04();        // 04
-		virtual void Unk_05();        // 05
-		virtual void Unk_06();        // 06
-		virtual void Unk_07();        // 07
-		virtual void Unk_08();        // 08
+		virtual ~hkProcessHandler();                                                                     // 00
+		virtual hkResult     RegisterProcess(const char* a_name, std::int32_t a_id);                     // 01
+		virtual std::int32_t GetProcessId(const char* a_name);                                           // 02
+		virtual const char*  GetProcessName(std::int32_t a_id);                                          // 03
+		virtual hkProcess*   GetProcessByName(const char* a_name);                                       // 04
+		virtual void         GetProcessesByType(std::int32_t a_type, hkArray<hkProcess*>& a_processes);  // 05
+		virtual hkResult     SelectProcess(std::int32_t a_id);                                           // 06
+		virtual hkResult     CreateById(std::int32_t a_id);                                              // 07 - createProcess, which Windows has a macro for
+		virtual hkResult     DeleteById(std::int32_t a_id);                                              // 08
 	};
 	static_assert(sizeof(hkProcessHandler) == 0x8);
 }

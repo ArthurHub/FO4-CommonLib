@@ -19,6 +19,15 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkSkinnedMeshShape };
 		static constexpr auto VTABLE{ VTABLE::hkSkinnedMeshShape };
 
+		// what AddBoneSet returns: the index of the set, and a class to the calling convention
+		struct BoneSetId
+		{
+		public:
+			// members
+			std::uint16_t value;  // 00
+		};
+		static_assert(sizeof(BoneSetId) == 0x2);
+
 		struct BoneSet
 		{
 		public:
@@ -53,19 +62,19 @@ namespace RE
 		static_assert(sizeof(Part) == 0x30);
 
 		// add
-		virtual void Unk_04();           // 04
-		virtual void Unk_05();           // 05
-		virtual void Unk_06();           // 06
-		virtual void GetBoneSetBones();  // 07 - PDB: hkStorageSkinnedMeshShape::getBoneSetBones(hkHandle<ushort,65535,hkSkinnedMeshShape::BoneSetIdDiscriminant>,hkArray<short,hkContainerHeapAllocator>&)
-		virtual void Unk_08();           // 08
-		virtual void Unk_09();           // 09
-		virtual void Unk_0A();           // 0A
-		virtual void Unk_0B();           // 0B
-		virtual void Unk_0C();           // 0C
-		virtual void AddBoneSection();   // 0D - PDB: hkStorageSkinnedMeshShape::addBoneSection(hkMeshShape*,hkHandle<ushort,65535,hkSkinnedMeshShape::BoneSetIdDiscriminant>,short)
-		virtual void AddPart();          // 0E - PDB: hkStorageSkinnedMeshShape::addPart(hkSkinnedMeshShape::Part&)
-		virtual void Unk_0F();           // 0F
-		virtual void AddBoneSet();       // 10 - PDB: hkStorageSkinnedMeshShape::addBoneSet(short*,int)
+		virtual std::int32_t GetNumBoneSections() const;                                                                            // 04
+		virtual void         GetBoneSection(std::int32_t a_boneSectionIndex, BoneSection& a_boneSectionOut) const;                  // 05
+		virtual void         GetBoneSet(std::uint16_t a_boneSetId, BoneSet& a_boneSetOut) const;                                    // 06
+		virtual void         GetBoneSetBones(std::uint16_t a_boneSetId, hkArray<std::int16_t>& a_bonesOut) const;                   // 07
+		virtual std::int32_t GetNumParts() const;                                                                                   // 08
+		virtual void         GetPart(std::int32_t a_partIndex, Part& a_partOut) const;                                              // 09
+		virtual void         DbgOut() const;                                                                                        // 0A
+		virtual const char*  GetName() const;                                                                                       // 0B
+		virtual void         SetName(const char* a_name);                                                                           // 0C
+		virtual void         AddBoneSection(hkMeshShape* a_meshShape, std::uint16_t a_startBoneSetId, std::int16_t a_numBoneSets);  // 0D
+		virtual void         AddPart(const Part& a_part);                                                                           // 0E
+		virtual void         SortParts();                                                                                           // 0F
+		virtual BoneSetId    AddBoneSet(const std::int16_t* a_boneIndices, std::int32_t a_numBones);                                // 10
 	};
 	static_assert(sizeof(hkSkinnedMeshShape) == 0x10);
 

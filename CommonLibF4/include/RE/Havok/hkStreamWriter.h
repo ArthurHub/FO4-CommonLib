@@ -52,7 +52,7 @@ namespace RE
 		};
 
 		// add
-		virtual void Unk_0B();  // 0B
+		virtual void Clear();  // 0B
 
 		// members
 		hkMemoryTrack* track;      // 10

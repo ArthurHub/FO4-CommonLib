@@ -25,9 +25,9 @@ namespace RE
 		};
 
 		// add
-		virtual void Unk_04();                  // 04
-		virtual void GetDeltaReferenceFrame();  // 05 - PDB: hkaDefaultAnimatedReferenceFrame::getDeltaReferenceFrame(float,float,int,hkQsTransformf&,float,float)
-		virtual void Unk_06();                  // 06
+		virtual void  GetReferenceFrame(float a_time, hkQsTransformf& a_motionOut) const;                                                                                                    // 04
+		virtual void  GetDeltaReferenceFrame(float a_time, float a_nextTime, std::int32_t a_loops, hkQsTransformf& a_deltaMotionOut, float a_cropStartAmount, float a_cropEndAmount) const;  // 05
+		virtual float GetDuration() const;                                                                                                                                                   // 06
 
 		// members
 		hkEnum<FrameType, std::int8_t> frameType;  // 10
@@ -63,8 +63,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkaParameterizedReferenceFrame };
 
 		// add
-		virtual void GetParameters();  // 07 - PDB: hkaAngularReferenceFrame::getParameters(hkVector4f&)
-		virtual void Unk_08();         // 08
+		virtual void  GetParameters(hkVector4f& a_outParamVec) const;  // 07
+		virtual float GetDistanceCovered() const;                      // 08
 	};
 	static_assert(sizeof(hkaParameterizedReferenceFrame) == 0x60);
 

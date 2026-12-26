@@ -55,14 +55,14 @@ namespace RE
 		static_assert(sizeof(PendingWrite) == 0x28);
 
 		// add
-		virtual void SetContentsWithRegistry();  // 04 - PDB: hkPackfileWriter::setContentsWithRegistry(void*,hkClass&,hkVtableClassRegistry*,hkPackfileWriter::AddObjectListener*)
-		virtual void SetContents();              // 05 - PDB: hkPackfileWriter::setContents(void*,hkClass&,hkPackfileWriter::AddObjectListener*)
-		virtual void AddImport();                // 06 - PDB: hkPackfileWriter::addImport(void*,char*)
-		virtual void Unk_07();                   // 07
-		virtual void Save();                     // 08 - PDB: hkBinaryPackfileWriter::save(hkStreamWriter*,hkPackfileWriter::Options&)
-		virtual void AddSection();               // 09 - PDB: hkPackfileWriter::addSection
-		virtual void SetSectionForPointer();     // 0A - PDB: hkPackfileWriter::setSectionForPointer(void*,char*)
-		virtual void SetSectionForClass();       // 0B - PDB: hkPackfileWriter::setSectionForClass(hkClass&,char*)
+		virtual void     SetContentsWithRegistry(const void* a_object, const hkClass& a_class, const hkVtableClassRegistry* a_registry, AddObjectListener* a_addListen);  // 04
+		virtual void     SetContents(const void* a_object, const hkClass& a_class, AddObjectListener* a_addListen);                                                       // 05
+		virtual void     AddImport(const void* a_object, const char* a_id);                                                                                               // 06
+		virtual void     AddExport(const void* a_object, const char* a_id);                                                                                               // 07
+		virtual hkResult Save(hkStreamWriter* a_stream, const Options& a_options);                                                                                        // 08
+		virtual void     AddSection(SectionTag a_sectionTag);                                                                                                             // 09
+		virtual void     SetSectionForPointer(const void* a_ptr, SectionTag a_sectionTag);                                                                                // 0A
+		virtual void     SetSectionForClass(const hkClass& a_class, SectionTag a_sectionTag);                                                                             // 0B
 
 		// members
 		hkArray<PendingWrite>                    pendingWrites;                 // 10
@@ -102,7 +102,7 @@ namespace RE
 		using ClassPointer = const hkClass*;
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void AddObjectCallback(ObjectPointer& a_objectPtr, ClassPointer& a_classPtr);  // 04
 	};
 	static_assert(sizeof(hkPackfileWriter::AddObjectListener) == 0x10);
 

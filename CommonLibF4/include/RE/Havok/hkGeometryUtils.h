@@ -14,10 +14,10 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::hkGeometryUtils__IVertices };
 
 			// add
-			virtual ~IVertices();   // 00
-			virtual void Unk_01();  // 01
-			virtual void Unk_02();  // 02
-			virtual void Unk_03();  // 03
+			virtual ~IVertices();                                                                         // 00
+			virtual std::int32_t GetNumVertices() const;                                                  // 01
+			virtual void         GetVertex(std::int32_t a_index, hkVector4f& a_vertexOut) const;          // 02
+			virtual bool         IsWeldingAllowed(std::int32_t a_vertexA, std::int32_t a_vertexB) const;  // 03
 		};
 		static_assert(sizeof(IVertices) == 0x8);
 	}

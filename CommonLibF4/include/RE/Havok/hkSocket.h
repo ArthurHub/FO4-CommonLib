@@ -21,16 +21,16 @@ namespace RE
 		class WriterAdapter;
 
 		// add
-		virtual void Unk_04();            // 04
-		virtual void Close();             // 05
-		virtual void Read();              // 06 - PDB: hkBsdSocket::read(void*,int)
-		virtual void Write();             // 07 - PDB: hkBsdSocket::write(void*,int)
-		virtual void Connect();           // 08 - PDB: hkBsdSocket::connect(char*,int)
-		virtual void Listen();            // 09 - PDB: hkBsdSocket::listen(int)
-		virtual void AsyncSelect();       // 0A - PDB: hkBsdSocket::asyncSelect(void*,uint,hkSocket::SOCKET_EVENTS)
-		virtual void Unk_0B();            // 0B
-		virtual void PollForNewClient();  // 0C - PDB: hkBsdSocket::pollForNewClient(void)
-		virtual void GetAddress();        // 0D - PDB: hkSocket::getAddress(hkStringBuf&,int&)
+		virtual hkBool       IsOk() const;                                                                             // 04
+		virtual void         Close();                                                                                  // 05
+		virtual std::int32_t Read(void* a_buf, std::int32_t a_numBytes);                                               // 06
+		virtual std::int32_t Write(const void* a_buf, std::int32_t a_numBytes);                                        // 07
+		virtual hkResult     Connect(const char* a_remote, std::int32_t a_port);                                       // 08
+		virtual hkResult     Listen(std::int32_t a_port);                                                              // 09
+		virtual hkResult     AsyncSelect(void* a_notificationHandle, std::uint32_t a_message, std::int32_t a_events);  // 0A
+		virtual bool         CanRead();                                                                                // 0B
+		virtual hkSocket*    PollForNewClient();                                                                       // 0C
+		virtual void         GetAddress(hkStringBuf& a_hostOut, std::int32_t& a_portOut) const;                        // 0D
 
 		// members
 		std::uint64_t reader[3];  // 10 - an inline ReaderAdapter

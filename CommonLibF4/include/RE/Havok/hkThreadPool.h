@@ -19,15 +19,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkThreadPool };
 
 		// add
-		virtual void ProcessJobQueue();  // 04 - PDB: bhkThreadPool::processJobQueue(hkJobQueue*,hkJobType)
-		virtual void Unk_05();           // 05
-		virtual bool IsProcessing();     // 06
-		virtual void Unk_07();           // 07
-		virtual void Unk_08();           // 08
-		virtual void Unk_09();           // 09
-		virtual void Unk_0A();           // 0A
-		virtual void Unk_0B();           // 0B
-		virtual void Unk_0C();           // 0C
+		virtual void         ProcessJobQueue(hkJobQueue* a_jobQueue, std::int32_t a_firstJobType);                       // 04
+		virtual void         ProcessTaskQueue(hkTaskQueue* a_taskQueue, std::int32_t a_waitingMode);                     // 05
+		virtual bool         IsProcessing();                                                                             // 06
+		virtual void         WaitForCompletion();                                                                        // 07
+		virtual std::int32_t GetNumThreads() const;                                                                      // 08
+		virtual void         SetNumThreads(std::int32_t a_numThreads);                                                   // 09
+		virtual void         AppendTimerData(hkArrayBase<hkTimerData>& a_timerDataOut, hkMemoryAllocator& a_allocator);  // 0A
+		virtual void         ClearTimerData();                                                                           // 0B
+		virtual void         GcThreadMemoryOnNextCompletion();                                                           // 0C
 	};
 	static_assert(sizeof(hkThreadPool) == 0x10);
 
