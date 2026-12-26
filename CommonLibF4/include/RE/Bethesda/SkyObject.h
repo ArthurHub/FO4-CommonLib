@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class NiTexture;
+	class BSGeometry;
 	class BSShaderAccumulator;
 	class BSTriShape;
 	class NiBillboardNode;
@@ -137,7 +139,7 @@ namespace RE
 	static_assert(sizeof(Atmosphere) == 0x38);
 
 	/**
-	 * A SkyObject of the engine's. Its fields are not mapped.
+	 * A SkyObject of the engine's.
 	 */
 	class __declspec(novtable) Clouds :
 		public SkyObject  // 00
@@ -147,12 +149,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::Clouds };
 
 		// members
-		std::uint8_t unk10[0x508];  // 10
+		NiPointer<BSGeometry> clouds[32];            // 010 - one a layer, as all the arrays here
+		std::uint64_t         textureHandles[32];    // 110
+		NiPointer<NiTexture>  incomingTextures[32];  // 210
+		NiColor               colors[32];            // 310
+		float                 alphas[32];            // 490
+		std::uint16_t         numLayers;             // 510
+		bool                  unk512;                // 512
 	};
 	static_assert(sizeof(Clouds) == 0x518);
 
 	/**
-	 * A SkyObject of the engine's. Its fields are not mapped.
+	 * A SkyObject of the engine's.
 	 */
 	class __declspec(novtable) Stars :
 		public SkyObject  // 00
@@ -162,7 +170,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::Stars };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		NiPointer<NiNode> starsNode;  // 10
+		float             alpha;      // 18
 	};
 	static_assert(sizeof(Stars) == 0x20);
 }

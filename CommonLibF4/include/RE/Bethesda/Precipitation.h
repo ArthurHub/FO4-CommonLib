@@ -116,14 +116,18 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t          unk08[0x48];        // 08
-		NiPointer<NiCamera>   occlusionCamera;    // 50 - the camera of the map of what shelters from the rain
-		std::uint8_t          unk58[0x10];        // 58
-		BSCullingProcess*     occlusionCuller;    // 68
-		std::uint8_t          unk70[0x10];        // 70
-		NiPointer<BSGeometry> particles;          // 80 - the current weather's
-		NiPointer<BSGeometry> previousParticles;  // 88 - the ones that fade out
-		std::uint8_t          unk90[0x10];        // 90
+		std::uint8_t          unk08[0x48];           // 08
+		NiPointer<NiCamera>   occlusionCamera;       // 50 - the camera of the map of what shelters from the rain
+		std::uint8_t          unk58[0x10];           // 58
+		BSCullingProcess*     occlusionCuller;       // 68
+		BSFixedString         wetnessEnvMap;         // 70
+		std::uint64_t         wetnessEnvMapTexture;  // 78
+		NiPointer<BSGeometry> particles;             // 80 - the current weather's
+		NiPointer<BSGeometry> previousParticles;     // 88 - the ones that fade out
+		float                 precipUpdateValue;     // 90
+		float                 precipFadeScale;       // 94
+		float                 prevPrecipFade;        // 98
+		float                 prevPrecipOcclusion;   // 9C
 	};
 	static_assert(offsetof(Precipitation, occlusionCuller) == 0x68);
 	static_assert(offsetof(Precipitation, previousParticles) == 0x88);
