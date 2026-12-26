@@ -155,6 +155,26 @@ namespace RE
 			return func(this, a_faction, a_reaction);
 		}
 
+		/**
+		 * Marks the player as resisting the faction's arrest from now on, and alerts its guards.
+		 */
+		void SetUpResistArrestTimeStamp()
+		{
+			using func_t = decltype(&TESFaction::SetUpResistArrestTimeStamp);
+			static REL::Relocation<func_t> func{ REL::RelocationID(182804, 2207197) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Restocks the faction's vendor chest when its days are over (iDaysToRespawnVendor); false when they aren't.
+		 */
+		bool TryResetVendorContainer()
+		{
+			using func_t = decltype(&TESFaction::TryResetVendorContainer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(707394, 2207175) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTHashMap<const TESNPC*, std::uint32_t>* crimeGoldMap;           // 50
 		FACTION_DATA                              data;                   // 58

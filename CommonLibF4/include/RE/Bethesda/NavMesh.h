@@ -1251,6 +1251,26 @@ namespace RE
 			return func(this, a_dst);
 		}
 
+		/**
+		 * Closes the way over an edge of a triangle to the navmesh next to it.
+		 */
+		void DisablePortal(std::uint16_t a_triangle, std::int32_t a_edge)
+		{
+			using func_t = decltype(&BSNavmesh::DisablePortal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(394201, 2301100) };  // VR: checked
+			return func(this, a_triangle, a_edge);
+		}
+
+		/**
+		 * Opens the way DisablePortal closed.
+		 */
+		void ReenablePortal(std::uint16_t a_triangle, std::int32_t a_edge)
+		{
+			using func_t = decltype(&BSNavmesh::ReenablePortal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(128258, 2301101) };  // VR: checked
+			return func(this, a_triangle, a_edge);
+		}
+
 		// members
 		BSTArray<BSNavmeshVertex>                                    vertices;               // 010
 		BSTArray<BSNavmeshTriangle>                                  triangles;              // 028

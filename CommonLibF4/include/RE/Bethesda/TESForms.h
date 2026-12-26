@@ -3361,6 +3361,16 @@ namespace RE
 			return func(this, a_x, a_y, a_params, a_count);
 		}
 
+		/**
+		 * The height of the land's own mesh under a_point; false, with the worldspace's default height, for a point off it.
+		 */
+		[[nodiscard]] bool GetLandHeight(const NiPoint3& a_point, float& a_height)
+		{
+			using func_t = decltype(&TESObjectLAND::GetLandHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(174422, 2200056) };  // VR: checked
+			return func(this, a_point, a_height);
+		}
+
 		// members
 		OBJ_LAND              data;            // 28
 		TESObjectCELL*        parentCell;      // 30
@@ -3490,6 +3500,16 @@ namespace RE
 			using func_t = decltype(&TESTopic::GetAllMatchingInfos);
 			static REL::Relocation<func_t> func{ REL::RelocationID(765603, 2208364) };  // VR: tested
 			return func(this, a_infos, a_flag, a_speaker, a_target, a_arg5, a_previousTopic);
+		}
+
+		/**
+		 * The info a_speaker would say to a_target now, by the infos' conditions; null for none.
+		 */
+		[[nodiscard]] TESTopicInfo* GetMatchingInfo(TESObjectREFR* a_speaker, TESObjectREFR* a_target)
+		{
+			using func_t = decltype(&TESTopic::GetMatchingInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(433331, 2208361) };  // VR: checked
+			return func(this, a_speaker, a_target);
 		}
 
 		// members
@@ -3754,6 +3774,16 @@ namespace RE
 			using func_t = decltype(&TESTopicInfo::RunResult);
 			static REL::Relocation<func_t> func{ REL::RelocationID(935523, 2208465) };  // VR: tested
 			return func(this, a_script, a_speaker, a_skipScene);
+		}
+
+		/**
+		 * Sets the text the player picks the info by; null or empty takes it away. For the session: no save keeps it.
+		 */
+		void SetPrompt(const char* a_prompt)
+		{
+			using func_t = decltype(&TESTopicInfo::SetPrompt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(105445, 2208447) };  // VR: checked
+			return func(this, a_prompt);
 		}
 
 		// members
@@ -5916,6 +5946,16 @@ namespace RE
 			using func_t = decltype(&BGSScene::ScriptCallback);
 			static REL::Relocation<func_t> func{ REL::VariantID(337217, 2206852, 0x579050) };  // VR: tested
 			return func(a_sceneID);
+		}
+
+		/**
+		 * Shows the speech challenge of the player dialogue the scene is at, with its choices. False when it has none to show.
+		 */
+		bool DisplayPlayerSpeechChallenge()
+		{
+			using func_t = decltype(&BGSScene::DisplayPlayerSpeechChallenge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1526859, 2206872) };  // VR: checked
+			return func(this);
 		}
 
 		// members

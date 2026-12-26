@@ -65,4 +65,36 @@ namespace RE::RadioManager
 		static REL::Relocation<func_t> func{ REL::RelocationID(1146467, 2227665) };  // VR: tested
 		return func(a_ref);
 	}
+
+	/**
+	 * Makes the reference a radio transmitter by its own radio data (GetTransmitterData); nothing without a frequency there. The
+	 * code reads a_unk2 on no version.
+	 */
+	inline void RegisterRadioTransmitterImpl(TESObjectREFR& a_transmitter, std::uint32_t a_unk2, TESObjectREFR* a_from, bool a_unk4)
+	{
+		using func_t = decltype(&RegisterRadioTransmitterImpl);
+		static REL::Relocation<func_t> func{ REL::RelocationID(498557, 2227696) };  // VR: checked
+		return func(a_transmitter, a_unk2, a_from, a_unk4);
+	}
+
+	/**
+	 * Plays a sound on every receiver that hears the transmitter, for the scene a_scene (a form ID). Gives the sound's form ID, or
+	 * -1 when none hears it.
+	 */
+	inline std::uint32_t RadioSound(std::uint32_t a_scene, TESObjectREFR& a_transmitter, BGSSoundDescriptorForm& a_sound, float a_unk4)
+	{
+		using func_t = decltype(&RadioSound);
+		static REL::Relocation<func_t> func{ REL::RelocationID(359086, 2227676) };  // VR: checked
+		return func(a_scene, a_transmitter, a_sound, a_unk4);
+	}
+
+	/**
+	 * Stops what RadioSound plays for the scene a_scene (a form ID).
+	 */
+	inline void StopSceneSounds(std::uint32_t a_scene)
+	{
+		using func_t = decltype(&StopSceneSounds);
+		static REL::Relocation<func_t> func{ REL::RelocationID(674538, 2227678) };  // VR: checked
+		return func(a_scene);
+	}
 }

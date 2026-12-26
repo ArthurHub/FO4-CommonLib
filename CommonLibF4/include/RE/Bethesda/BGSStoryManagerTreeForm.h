@@ -155,6 +155,17 @@ namespace RE
 	class TESQuestStageItem
 	{
 	public:
+		/**
+		 * The log entry of the item, read from the quest's plugin; empty without one. It stays valid until the next call for
+		 * another item. For the main thread.
+		 */
+		[[nodiscard]] const char* GetLogEntry(TESQuest* a_quest)
+		{
+			using func_t = decltype(&TESQuestStageItem::GetLogEntry);
+			static REL::Relocation<func_t> func{ REL::RelocationID(344567, 2208069) };  // VR: checked
+			return func(this, a_quest);
+		}
+
 		// members
 		std::byte      pad00[0x15];  // 00
 		std::uint8_t   index;        // 15 GetStageItem's key, what GetJournalTextForStageItem takes

@@ -156,6 +156,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(7503, 2214336) };  // VR: tested
 			return func(a_manager, a_handles);
 		}
+
+		/**
+		 * The length in seconds of the longest animation the reference's graph plays now, 0 without one.
+		 */
+		[[nodiscard]] inline float GetAnimationMaxDuration(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&GetAnimationMaxDuration);
+			static REL::Relocation<func_t> func{ REL::RelocationID(177755, 2214279) };  // VR: checked
+			return func(a_ref);
+		}
 	}
 
 	namespace BGSAnimationSystemUtils
@@ -223,6 +233,56 @@ namespace RE
 			using func_t = decltype(&RunActionOnActorGetFile);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1073018, 2236389) };  // VR: tested
 			return func(a_actor, a_action, a_file, a_unk4);
+		}
+
+		/**
+		 * The path of the behavior project of the actor's race and animation sex.
+		 */
+		[[nodiscard]] inline const char* GetProjectForActor(Actor& a_actor)
+		{
+			using func_t = decltype(&GetProjectForActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(804224, 2236395) };  // VR: checked
+			return func(a_actor);
+		}
+
+		/**
+		 * AnimationSystemUtils::IsAnimationSubGraphLoaded for the actor's own graph manager; true for no handles.
+		 */
+		[[nodiscard]] inline bool IsAnimationSubGraphLoaded(Actor& a_actor, BSTSmallArray<SubgraphHandle, 2>& a_handles, IO_TASK_PRIORITY& a_priority)
+		{
+			using func_t = decltype(&IsAnimationSubGraphLoaded);
+			static REL::Relocation<func_t> func{ REL::RelocationID(941561, 2236385) };  // VR: checked
+			return func(a_actor, a_handles, a_priority);
+		}
+
+		/**
+		 * Whether the animation file of a dynamic idle still loads for the reference.
+		 */
+		[[nodiscard]] inline bool IsIdleLoading(TESObjectREFR& a_ref, const BSFixedString& a_file)
+		{
+			using func_t = decltype(&IsIdleLoading);
+			static REL::Relocation<func_t> func{ REL::RelocationID(686648, 2236391) };  // VR: checked
+			return func(a_ref, a_file);
+		}
+
+		/**
+		 * Runs a_action on the actor's graph: RunActionOnActorGetFile without the file. False when it was refused.
+		 */
+		inline bool RunActionOnActor(Actor& a_actor, TESActionData& a_action, bool a_unk3)
+		{
+			using func_t = bool (*)(Actor&, TESActionData&, bool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(22408, 2236388) };  // VR: checked
+			return func(a_actor, a_action, a_unk3);
+		}
+
+		/**
+		 * Runs a_action with a_file as the animation its dynamic idle plays. False when it was refused.
+		 */
+		inline bool RunActionOnActor(Actor& a_actor, TESActionData& a_action, const BSFixedString& a_file)
+		{
+			using func_t = bool (*)(Actor&, TESActionData&, const BSFixedString&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(340765, 2236390) };  // VR: checked
+			return func(a_actor, a_action, a_file);
 		}
 	};
 

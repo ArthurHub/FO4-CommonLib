@@ -38,6 +38,16 @@ namespace RE
 			return func(this, a_ref);
 		}
 
+		/**
+		 * Ends every paired animation the reference has a part in.
+		 */
+		void RemoveScenesContainingReference(const ObjectRefHandle& a_ref)
+		{
+			using func_t = decltype(&BGSSynchronizedAnimationManager::RemoveScenesContainingReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(435062, 2214441) };  // VR: checked
+			return func(this, a_ref);
+		}
+
 		// members
 		BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance>> currentSynchAnims;  // 18
 		BSReadWriteLock                                             synchAnimsLock;     // 30

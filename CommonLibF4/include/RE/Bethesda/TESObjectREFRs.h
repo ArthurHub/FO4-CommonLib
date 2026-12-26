@@ -3330,6 +3330,26 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The biped slot the reference's race wears a Pip-Boy in; kNone for one that is no character.
+		 */
+		[[nodiscard]] BIPED_OBJECT GetPipboyObject()
+		{
+			using func_t = decltype(&TESObjectREFR::GetPipboyObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112767, 2200838) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Tunes the radio receiver to a_frequency and keeps it in the reference's extra data. False for one that is no receiver.
+		 */
+		bool SetReceiverFrequency(float a_frequency)
+		{
+			using func_t = decltype(&TESObjectREFR::SetReceiverFrequency);
+			static REL::Relocation<func_t> func{ REL::VariantID(1118615, 2202593, 0x466B10) };  // VR: checked
+			return func(this, a_frequency);
+		}
+
 		// members
 		TESObjectCELL*                 parentCell;     // 0B8
 		OBJ_REFR                       data;           // 0C0
