@@ -163,7 +163,7 @@ namespace RE
 		float                  frameDuration;            // 50
 		hkArray<std::uint32_t> blockOffsets;             // 58
 		hkArray<std::uint32_t> floatBlockOffsets;        // 68
-		hkArray<std::uint32_t> transformOffsets;         // 78
+		hkArray<std::uint32_t> transformOffsets;         // 78 - empty unless compressed for it: SampleIndividualTransformTracks then reads a null pointer
 		hkArray<std::uint32_t> floatOffsets;             // 88
 		hkArray<std::uint8_t>  data;                     // 98
 		std::int32_t           endian;                   // A8
