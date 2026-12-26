@@ -76,6 +76,73 @@ namespace RE
 			return func(this, a_index);
 		}
 
+#if !defined(FALLOUT_CROSS_VR)
+		/**
+		 * What AddLightWithParams makes a light from; TESObjectLIGH::GenDynamic fills one from the form. The defaults are those of
+		 * AddLight, a point light without shadows. The name is ours.
+		 */
+		struct LightParams
+		{
+		public:
+			// members
+			bool  dynamicLight{ false };     // 00
+			bool  createShadow{ false };     // 01 - makes a BSShadowLight, of a kind that fits fieldOfView
+			bool  portalStrict{ false };     // 02
+			bool  affectLand{ true };        // 03
+			bool  affectWater{ true };       // 04
+			bool  lodFade{ true };           // 05
+			float fieldOfView{ 1.0F };       // 08 - radians; for a light with shadows and for a spot
+			float falloffExponent{ 1.0F };   // 0C - at least 1
+			float nearDistance{ 5.0F };      // 10
+			float shadowBiasScale{ 0.05F };  // 14
+			float radius{ 128.0F };          // 18 - of the shape and the shadows; the light's own is the NiLight's
+			void* unk20{ nullptr };          // 20
+			bool  specular{ true };          // 28
+			bool  attenuationOnly{ false };  // 29 - turns specular off
+			bool  ignoreRoughness{ false };  // 2A
+			bool  ignoreRim{ false };        // 2B
+			bool  ambientLight{ false };     // 2C
+#	if defined(ENABLE_FALLOUT_VR)
+			float         unk30{ 1.0F };   // VR 30
+			bool          unk34{ false };  // VR 34 - BSShadowLight's 1D4
+			std::uint32_t unk38{ 0 };      // VR 38 - BSShadowLight's 1D8
+#	else
+			bool          unk2D{ false };             // 2D - BSShadowLight's 1D4
+			std::uint32_t unk30{ 0 };                 // 30 - BSShadowLight's 1D8
+			bool          godrayEmitter{ false };     // 34
+			float         godrayIntensity{ 1.0F };    // 38
+			float         godrayNearClip{ -1.0F };    // 3C
+			std::uint32_t godrayGridResolution{ 1 };  // 40
+#	endif
+			BSLensFlareRenderData* lensFlare{ nullptr };            // 48 (VR 40)
+			BSLight::Shape         shape{ BSLight::Shape::kOmni };  // 50 (VR 48)
+			NiTexture*             goboTexture{ nullptr };          // 58 (VR 50)
+			float                  boxExtents[6]{};                 // 60 (VR 58) - for Shape::kBox
+			alignas(0x10) float boxRotation[3][4]{};                // 80 (VR 70) - for Shape::kBox
+		};
+#	if defined(ENABLE_FALLOUT_VR)
+		static_assert(sizeof(LightParams) == 0xA0);
+		static_assert(offsetof(LightParams, shape) == 0x48);
+		static_assert(offsetof(LightParams, boxRotation) == 0x70);
+#	else
+		static_assert(sizeof(LightParams) == 0xB0);
+		static_assert(offsetof(LightParams, godrayGridResolution) == 0x40);
+		static_assert(offsetof(LightParams, shape) == 0x50);
+		static_assert(offsetof(LightParams, boxRotation) == 0x80);
+#	endif
+
+		/**
+		 * Makes a scene light for a_light and queues it as AddLight does. Only a NiPointLight or a NiDirectionalLight itself gets one,
+		 * a class derived from them gets nullptr. Keep a reference to a_light, as for AddLight.
+		 */
+		BSLight* AddLightWithParams(NiLight* a_light, const LightParams& a_params)
+		{
+			using func_t = decltype(&ShadowSceneNode::AddLightWithParams);
+			static REL::Relocation<func_t> func{ REL::VariantID(1109421, 2317457, 0x27E9CD0) };  // VR: checked
+			return func(this, a_light, a_params);
+		}
+#endif
+
 		/**
 		 * The engine's AddLight(BSLight*): queues a scene light the caller made, for the next ProcessQueuedLights to file. The
 		 * queue holds a reference.
