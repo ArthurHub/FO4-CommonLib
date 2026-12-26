@@ -5,6 +5,8 @@
 
 namespace RE
 {
+	class hknpVehicleInstance;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -31,11 +33,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDefaultTransmission };
 
 		// add
-		virtual void CalcMainTransmittedTorque();  // 05 - PDB: hknpVehicleDefaultTransmission::calcMainTransmittedTorque(hknpVehicleInstance*,hknpVehicleTransmission::TransmissionOutput&)
-		virtual void Unk_06();                     // 06
-		virtual void Unk_07();                     // 07
-		virtual void Unk_08();                     // 08
-		virtual void Unk_09();                     // 09
+		virtual void   CalcMainTransmittedTorque();                                                                          // 05 - PDB: hknpVehicleDefaultTransmission::calcMainTransmittedTorque(hknpVehicleInstance*,hknpVehicleTransmission::TransmissionOutput&)
+		virtual float  CalcTransmissionRPM(const hknpVehicleInstance* a_vehicle, void* a_transmissionOut) const;             // 06
+		virtual hkBool CalcIsReversing(const hknpVehicleInstance* a_vehicle, void* a_transmissionOut) const;                 // 07
+		virtual void   UpdateCurrentGear(float a_deltaTime, const hknpVehicleInstance* a_vehicle, void* a_transmissionOut);  // 08
+		virtual float  GetCurrentRatio(const hknpVehicleInstance* a_vehicle, void* a_transmissionOut) const;                 // 09
 
 		// members
 		float          downshiftRPM;              // 10

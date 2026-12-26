@@ -3,6 +3,7 @@
 #include "RE/Havok/hkAabb.h"
 #include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkHeap.h"
 #include "RE/Havok/hkMap.h"
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkVector4.h"
@@ -80,7 +81,8 @@ namespace RE
 	static_assert(sizeof(hknpCompressedHeightFieldShape) == 0x120);
 
 	/**
-	 * A hknpCompositeShape of the engine's.
+	 * A mesh whose triangles are not its own: it keeps a tree of their boxes and asks the geometry for each. The quick way to a
+	 * collision mesh made at run time: a compressed mesh has to be packed first. For fixed and keyframed bodies.
 	 */
 	class __declspec(novtable) hknpExternMeshShape :
 		public hknpCompositeShape  // 00
@@ -94,6 +96,18 @@ namespace RE
 			kUseDoubleBuffering = 1u << 0,
 			kRefitOnly = 1u << 1
 		};
+
+		/**
+		 * Makes one on Havok's heap with one reference, the caller's; it takes one of a_geometry. The tree is built here. A triangle
+		 * whose doubled area, squared, is below a_tolerance is left out. a_simdTree adds the tree that casts go through faster.
+		 */
+		[[nodiscard]] static hknpExternMeshShape* Create(hknpExternMeshShapeGeometry* a_geometry, bool a_simdTree = true, float a_tolerance = 1.0E-12F)
+		{
+			using func_t = hknpExternMeshShape* (*)(hknpExternMeshShape*, hknpExternMeshShapeGeometry*, bool, float);
+			static REL::Relocation<func_t> func{ REL::VariantID(856544, 2281135, 0x1EADD10) };  // VR: checked
+			auto*                          memory = static_cast<hknpExternMeshShape*>(hkHeap::Alloc(static_cast<std::int32_t>(sizeof(hknpExternMeshShape))));
+			return memory ? func(memory, a_geometry, a_simdTree, a_tolerance) : nullptr;
+		}
 
 		// members
 		alignas(0x10) hkRefPtr<hknpExternMeshShapeGeometry> geometry;  // 60

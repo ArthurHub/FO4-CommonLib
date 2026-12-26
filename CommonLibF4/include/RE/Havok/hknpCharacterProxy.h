@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Havok/hkAabb.h"
 #include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkMatrix3.h"
 #include "RE/Havok/hkRefPtr.h"
@@ -24,14 +25,16 @@ namespace RE
 	{
 	public:
 		// members
-		hkVector4f    position;          // 00
-		hkVector4f    separatingNormal;  // 10
-		float         unk20;             // 20
-		std::uint32_t unk24;             // 24
-		hknpBodyId    bodyId;            // 28 - the body touched
-		std::uint32_t unk2C;             // 2C
-		std::uint64_t unk30;             // 30
-		std::uint64_t unk38;             // 38
+		hkVector4f    position;             // 00
+		hkVector4f    separatingNormal;     // 10
+		float         distance;             // 20 - to the surface, below 0 inside it
+		float         fraction;             // 24 - of the cast that found it
+		hknpBodyId    bodyId;               // 28 - the body touched
+		std::uint32_t shapeKey;             // 2C - the part of its shape
+		std::uint32_t characterShapeKey;    // 30
+		std::uint32_t collisionFilterInfo;  // 34 - the body's
+		bool          unk38;                // 38
+		std::uint8_t  pad39[7];             // 39
 	};
 	static_assert(sizeof(hknpCharacterProxyContact) == 0x40);
 
@@ -143,6 +146,19 @@ namespace RE
 			return func(this, a_manifold, a_input);
 		}
 
+		/**
+		 * A trigger the character is in.
+		 */
+		struct TriggerShape
+		{
+		public:
+			// members
+			hknpBodyId    bodyId;    // 0
+			std::uint32_t shapeKey;  // 4
+			bool          isSeen;    // 8 - in this step: the others were left
+		};
+		static_assert(sizeof(TriggerShape) == 0xC);
+
 		// members
 		hkArray<Contact>                     manifold;                       // 010
 		hkRefPtr<hknpShape>                  shape;                          // 020
@@ -152,9 +168,9 @@ namespace RE
 		hknpWorld*                           world;                          // 038 - counted
 		hkRotationf                          rotation;                       // 040
 		hkVector4f                           position;                       // 070
-		std::uint8_t                         unk080[0x20];                   // 080
+		hkAabb                               aabb;                           // 080 - of the shape at its rotation, without the position
 		hkVector4f                           velocity;                       // 0A0
-		hkVector4f                           unk0B0;                         // 0B0
+		hkVector4f                           displacement;                   // 0B0 - of the last step: the way it wanted to go, then the way it went
 		float                                dynamicFriction;                // 0C0
 		float                                staticFriction;                 // 0C4
 		std::uint64_t                        pad0C8;                         // 0C8
@@ -168,7 +184,7 @@ namespace RE
 		float                                characterMass;                  // 0F8
 		std::uint32_t                        pad0FC;                         // 0FC
 		hkArray<hknpCharacterProxyListener*> listeners;                      // 100
-		hkArray<void*>                       unk110;                         // 110
+		hkArray<TriggerShape>                triggers;                       // 110 - it is in
 		float                                maxSlopeCosine;                 // 120 - of the cinfo's maxSlope
 		float                                penetrationRecoverySpeed;       // 124
 		std::int32_t                         maxCastIterations;              // 128
@@ -187,7 +203,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpBSCharacterProxy };
 
 		// members
-		std::uint8_t unk130[0x10];  // 130
+		std::uint64_t unk130;        // 130
+		bool          isSubscribed;  // 138 - to the world's signals
+		std::uint8_t  pad139[7];     // 139
 	};
 	static_assert(sizeof(hknpBSCharacterProxy) == 0x140);
 }

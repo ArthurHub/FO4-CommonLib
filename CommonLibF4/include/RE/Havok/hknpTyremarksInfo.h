@@ -6,6 +6,7 @@
 namespace RE
 {
 	class hknpTyremarksWheel;
+	class hknpVehicleInstance;
 
 	/**
 	 * A hkReferencedObject of the engine's.
@@ -18,8 +19,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpTyremarksInfo };
 
 		// add
-		virtual void Unk_04();                   // 04
-		virtual void GetWheelTyremarksStrips();  // 05 - PDB: hknpTyremarksInfo::getWheelTyremarksStrips(hknpVehicleInstance*,int,hkVector4f*)
+		virtual void UpdateTyremarksInfo(float a_deltaTime, const hknpVehicleInstance* a_vehicle);  // 04
+		virtual void GetWheelTyremarksStrips();                                                     // 05 - PDB: hknpTyremarksInfo::getWheelTyremarksStrips(hknpVehicleInstance*,int,hkVector4f*)
 
 		// members
 		float                        minTyremarkEnergy;  // 10

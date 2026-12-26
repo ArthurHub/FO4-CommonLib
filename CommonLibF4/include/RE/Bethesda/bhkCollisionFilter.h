@@ -72,16 +72,16 @@ namespace RE
 		// The filter's rules for two filter infos, first match: bit 14 on either, no; system group (bits 16 to 31) 0 on
 		// either, yes whatever the layers; then the layers must collide. In one group the layers 8, 32 and 33 also look at
 		// the parts (bits 8 to 12).
-		std::uint32_t unk018;                 // 018
-		std::uint32_t unk01C;                 // 01C - 10 from the constructor
-		std::uint32_t partCollidesWith[32];   // 020 - by body part: the parts it collides with in its own ragdoll, a bit each
-		std::uint32_t unk0A0[64];             // 0A0
-		std::uint64_t layerCollidesWith[64];  // 1A0 - by COL_LAYER, a bit for each layer
-		std::uint64_t layersWithFlag1;        // 3A0 - the layers whose BGSCollisionLayer has flag 0x1; a linked character controller collides only with these
-		std::uint64_t layersWithFlag2;        // 3A8 - flag 0x2
-		BSFixedString layerNames[64];         // 3B0 - by COL_LAYER: "UNIDENTIFIED", "STATIC", ...
-		std::uint32_t layerDebugColors[64];   // 5B0 - BGSCollisionLayer::debugColor
-		BSFixedString partNames[32];          // 6B0 - by body part, 29 in use: "OTHER", ...
+		std::uint32_t unk018;                  // 018
+		std::uint32_t nextSystemGroup;         // 01C - the last one given to an object that came to a world without its own: 10 to 65535, then 10 again
+		std::uint32_t partCollidesWith[32];    // 020 - by body part: the parts it collides with in its own ragdoll, a bit each
+		std::uint32_t keepsNoSystemGroup[64];  // 0A0 - by COL_LAYER, not 0 for trees, water and terrain: bhkWorld::AddObject gives such an object no system group
+		std::uint64_t layerCollidesWith[64];   // 1A0 - by COL_LAYER, a bit for each layer
+		std::uint64_t layersWithFlag1;         // 3A0 - the layers whose BGSCollisionLayer has flag 0x1; a linked character controller collides only with these
+		std::uint64_t layersWithFlag2;         // 3A8 - flag 0x2
+		BSFixedString layerNames[64];          // 3B0 - by COL_LAYER: "UNIDENTIFIED", "STATIC", ...
+		std::uint32_t layerDebugColors[64];    // 5B0 - BGSCollisionLayer::debugColor
+		BSFixedString partNames[32];           // 6B0 - by body part, 29 in use: "OTHER", ...
 	};
 	static_assert(sizeof(bhkCollisionFilter) == 0x7B0);
 }

@@ -272,4 +272,66 @@ namespace RE
 		hknpShapeSignals signals;  // 50
 	};
 	static_assert(sizeof(hknpDummyShape) == 0x60);
+
+	/**
+	 * The mass of a shape, with its inertia along the axes where it is a diagonal matrix.
+	 */
+	struct alignas(0x10) hkDiagonalizedMassProperties
+	{
+	public:
+		// members
+		float         volume;          // 00
+		float         mass;            // 04
+		std::uint64_t pad08;           // 08
+		hkVector4f    centerOfMass;    // 10
+		hkVector4f    inertiaTensor;   // 20 - the diagonal
+		hkVector4f    majorAxisSpace;  // 30 - the rotation to those axes, a quaternion
+	};
+	static_assert(sizeof(hkDiagonalizedMassProperties) == 0x40);
+
+	/**
+	 * The mass of simple shapes, for a body of one's own: hknpWorld::SetBodyMass scales what comes out.
+	 */
+	namespace hknpShapeUtil
+	{
+		/**
+		 * Of a box along the shape's axes.
+		 */
+		inline hkResult BuildAabbMassProperties(const hknpShape::MassConfig& a_config, const hkAabb& a_box, hkDiagonalizedMassProperties& a_properties)
+		{
+			using func_t = decltype(&BuildAabbMassProperties);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1123661, 2259159) };  // VR: checked
+			return func(a_config, a_box, a_properties);
+		}
+
+		/**
+		 * Of a capsule.
+		 */
+		inline hkResult BuildCapsuleMassProperties(const hknpShape::MassConfig& a_config, const hkVector4f& a_start, const hkVector4f& a_end, float a_radius, hkDiagonalizedMassProperties& a_properties)
+		{
+			using func_t = decltype(&BuildCapsuleMassProperties);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1455671, 2259161) };  // VR: checked
+			return func(a_config, a_start, a_end, a_radius, a_properties);
+		}
+
+		/**
+		 * Of a ball.
+		 */
+		inline hkResult BuildSphereMassProperties(const hknpShape::MassConfig& a_config, const hkVector4f& a_center, float a_radius, hkDiagonalizedMassProperties& a_properties)
+		{
+			using func_t = decltype(&BuildSphereMassProperties);
+			static REL::Relocation<func_t> func{ REL::RelocationID(232672, 2259160) };  // VR: checked
+			return func(a_config, a_center, a_radius, a_properties);
+		}
+
+		/**
+		 * Of the hull of points, with a_radius around it.
+		 */
+		inline hkResult BuildHullMassProperties(const hknpShape::MassConfig& a_config, const hkVector4f* a_vertices, std::int32_t a_numVertices, float a_radius, hkDiagonalizedMassProperties& a_properties)
+		{
+			using func_t = decltype(&BuildHullMassProperties);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1079472, 2259165) };  // VR: checked
+			return func(a_config, a_vertices, a_numVertices, a_radius, a_properties);
+		}
+	}
 }

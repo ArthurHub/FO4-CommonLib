@@ -60,6 +60,17 @@ namespace RE
 			return func(this, a_type, a_gravity);
 		}
 
+		/**
+		 * The members from pathingUpperThreshold on: by them the deactivation tells a body that moves on from one that only jitters.
+		 * The thresholds are cosines, the scales are squared, and a_velocityScale stays below the minimum that is there.
+		 */
+		void SetAdvancedDeactivationParameters(float a_velocityScale, float a_pathingUpperThreshold, float a_pathingLowerThreshold, std::uint8_t a_spikingThreshold, float a_spikingScale)
+		{
+			using func_t = decltype(&hknpMotionProperties::SetAdvancedDeactivationParameters);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1328766, 2259182) };  // VR: checked
+			return func(this, a_velocityScale, a_pathingUpperThreshold, a_pathingLowerThreshold, a_spikingThreshold, a_spikingScale);
+		}
+
 		// members
 		std::uint32_t isExclusive;                           // 00 - in a free slot of the library: the next one's index
 		std::uint32_t flags;                                 // 04

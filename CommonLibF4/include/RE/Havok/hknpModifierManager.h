@@ -30,9 +30,9 @@ namespace RE
 			kPostContactSolve = 4,
 			kPostContactImpulseClipped = 5,
 			kPostConstraintExport = 6,
-			kUnk7 = 7,
-			kUnk8 = 8,
-			kUnk9 = 9,
+			kCompositeKeys = 7,
+			kUnk8 = 8,         // nothing in the engine reads its entries
+			kPairCollide = 9,  // and hknpModifier::PairActivatedCallback
 
 			kTotal = 10
 		};
@@ -67,6 +67,27 @@ namespace RE
 		static_assert(sizeof(ModifierEntries) == 0x88);
 
 		/**
+		 * Puts another solver in the place of a type: 5 is the contact solver of the game's worlds. The world doesn't own it.
+		 * Only between steps, with the write lock.
+		 */
+		void SetSolver(std::int32_t a_type, hknpConstraintSolver* a_solver) noexcept
+		{
+			if (a_type >= 0 && a_type < 8) {
+				constraintSolvers[a_type] = a_solver;
+			}
+		}
+
+		/**
+		 * The same for the collision detector of a kind of cache.
+		 */
+		void SetCollisionDetector(std::int32_t a_type, hknpCollisionDetector* a_detector) noexcept
+		{
+			if (a_type >= 0 && a_type < 8) {
+				collisionDetectors[a_type] = a_detector;
+			}
+		}
+
+		/**
 		 * Has a_modifier called for the pairs whose flags (the bodies', their materials' and motion properties') have one of
 		 * a_flags. It is held by pointer, without a reference. A callback has room for eight modifiers: a ninth is dropped
 		 * without a word, so look at numEntries first. Call it with the world's write lock, outside a step.
@@ -98,7 +119,7 @@ namespace RE
 		hknpCollisionDetector*        collisionDetectors[8];                                  // 5A8 - by the collision cache's type
 		hkRefPtr<hknpCollisionFilter> collisionFilter;                                        // 5E8
 		hknpCollisionFlags            globalFlags;                                            // 5F0 - or-ed into the flags of every pair
-		std::uint8_t                  unk5F4[0x20];                                           // 5F4
+		std::uint32_t                 unk5F4[8];                                              // 5F4 - 0 from the constructor, and nothing reads them
 		std::uint32_t                 pad614;                                                 // 614
 	};
 	static_assert(sizeof(hknpModifierManager) == 0x618);

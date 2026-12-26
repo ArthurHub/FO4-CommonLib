@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbnpRagdollScaledSkeleton :
 		public hkReferencedObject  // 00
@@ -15,7 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbnpRagdollScaledSkeleton };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		float         scale;  // 10
+		std::uint32_t pad14;  // 14
 	};
 	static_assert(sizeof(hkbnpRagdollScaledSkeleton) == 0x18);
 }

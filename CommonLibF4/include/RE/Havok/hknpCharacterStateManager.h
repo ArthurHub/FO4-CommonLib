@@ -4,8 +4,10 @@
 
 namespace RE
 {
+	class hknpCharacterState;
+
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hknpCharacterStateManager :
 		public hkReferencedObject  // 00
@@ -15,7 +17,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpCharacterStateManager };
 
 		// members
-		std::uint8_t unk10[0x58];  // 10
+		hknpCharacterState* states[11];  // 10 - by hknpCharacterStateType, a reference to each
 	};
 	static_assert(sizeof(hknpCharacterStateManager) == 0x68);
 }

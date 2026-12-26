@@ -13,9 +13,11 @@ namespace RE
 	class hkbContext;
 	class hkbGeneratorOutput;
 	class hkbPhysicsInterface;
+	class hknpRagdollKeyFrameHierarchyController;
 	struct hkbRagdollControllerData;
 	struct hkbRagdollControllerInstanceSetup;
 	struct hkbRagdollControllerSetup;
+	struct hknpRagdollData;
 
 	/**
 	 * A character's ragdoll as Havok Behavior sees it: its bodies, constraints and skeleton in a physics world. The
@@ -29,25 +31,25 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbRagdollInterface };
 
 		// add
-		virtual void                 Unk_04();                                                    // 04
-		virtual hkbRagdollInterface* Clone();                                                     // 05
-		virtual void                 Unk_06();                                                    // 06
-		virtual void                 Unk_07();                                                    // 07
-		virtual void                 Unk_08();                                                    // 08
-		virtual void                 UpdateConstraints();                                         // 09
-		virtual const hkaSkeleton*   GetSkeleton();                                               // 0A
-		virtual void                 SetSkeleton(hkaSkeleton* a_skeleton);                        // 0B
-		virtual void                 Unk_0C();                                                    // 0C
-		virtual void                 Unk_0D();                                                    // 0D
-		virtual void                 AddToWorld(hkbPhysicsInterface* a_physicsInterface);         // 0E
-		virtual void                 RemoveFromWorld();                                           // 0F
-		virtual void                 Unk_10();                                                    // 10
-		virtual void                 Unk_11();                                                    // 11
-		virtual void                 Unk_12();                                                    // 12
-		virtual void                 Unk_13();                                                    // 13
-		virtual void                 AddRagdollToWorld(hkbPhysicsInterface* a_physicsInterface);  // 14
-		virtual void                 Unk_15();                                                    // 15
-		virtual void                 Unk_16();                                                    // 16
+		virtual bool                 IsAddedToWorld() const;                                             // 04
+		virtual hkbRagdollInterface* Clone();                                                            // 05
+		virtual void                 Rescale(float a_scale);                                             // 06 - makes the ragdoll anew at another size
+		virtual hkReferencedObject*  GetRigidBodyHandle(std::int32_t a_index) const;                     // 07
+		virtual void                 GetRigidBodyOfBone(std::int32_t a_bone);                            // 08 - a handle of the bone's body, an invalid one for a bone without
+		virtual void                 UpdateConstraints();                                                // 09
+		virtual const hkaSkeleton*   GetSkeleton();                                                      // 0A
+		virtual void                 SetSkeleton(hkaSkeleton* a_skeleton);                               // 0B
+		virtual void                 GetPoseWorldSpace(hkQsTransformf* a_pose) const;                    // 0C - by bone
+		virtual void                 SetPoseWorldSpace(const hkQsTransformf* a_pose);                    // 0D - by bone; the bodies stand still after it
+		virtual void                 AddToWorld(hkbPhysicsInterface* a_physicsInterface);                // 0E
+		virtual void                 RemoveFromWorld();                                                  // 0F
+		virtual void                 SetRigidBodyDisabled(hkReferencedObject* a_body, bool a_disabled);  // 10
+		virtual bool                 IsRigidBodyDisabled(hkReferencedObject* a_body) const;              // 11
+		virtual bool                 IsAnyBoneDisabled() const;                                          // 12
+		virtual bool                 IsBoneDisabled(std::int32_t a_bone) const;                          // 13
+		virtual void                 AddRagdollToWorld(hkbPhysicsInterface* a_physicsInterface);         // 14
+		virtual void                 ResetDisabledBones(std::int16_t a_numBones);                        // 15 - none is disabled after it
+		virtual std::int32_t         GetNumBones() const;                                                // 16 - of the disabled bones' field
 	};
 	static_assert(sizeof(hkbRagdollInterface) == 0x10);
 
@@ -244,7 +246,7 @@ namespace RE
 	}
 
 	/**
-	 * A hkbRagdollInterface of the engine's. Its fields are not mapped.
+	 * A hkbRagdollInterface of the engine's.
 	 */
 	class __declspec(novtable) hkbnpSerializedRagdollInterface :
 		public hkbRagdollInterface  // 00
@@ -254,12 +256,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbnpSerializedRagdollInterface };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hknpRagdollData* ragdollData;  // 10 - counted
 	};
 	static_assert(sizeof(hkbnpSerializedRagdollInterface) == 0x18);
 
 	/**
-	 * A hkbRagdollController of the engine's. Its fields are not mapped.
+	 * A hkbRagdollController of the engine's.
 	 */
 	class __declspec(novtable) hkbnpRagdollRigidBodyController :
 		public hkbRagdollController  // 00
@@ -269,7 +271,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbnpRagdollRigidBodyController };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hknpRagdollKeyFrameHierarchyController* keyFrameController;  // 10 - made by the constructor for the interface's ragdoll
 	};
 	static_assert(sizeof(hkbnpRagdollRigidBodyController) == 0x18);
 }

@@ -1283,6 +1283,56 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The radius of a capsule's or a ball's shape, else the one it was made with. In Havok's units.
+		 */
+		[[nodiscard]] float GetRadius() const
+		{
+			using func_t = decltype(&bhkCharacterController::GetRadius);
+			static REL::Relocation<func_t> func{ REL::RelocationID(601329, 2278197) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * True for a bhkCharRigidBodyController's body, false for a proxy.
+		 */
+		[[nodiscard]] bool IsRBController() const
+		{
+			using func_t = decltype(&bhkCharacterController::IsRBController);
+			static REL::Relocation<func_t> func{ REL::RelocationID(293698, 2278202) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets rotMod and rotModTime, unless a stronger one is there.
+		 */
+		void SetRotationModifier(float a_modifier, float a_time)
+		{
+			using func_t = decltype(&bhkCharacterController::SetRotationModifier);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1455947, 2278215) };  // VR: checked
+			return func(this, a_modifier, a_time);
+		}
+
+		/**
+		 * Sets stepHeightMod to 0.5 for 4 seconds (stepHeightModTimer).
+		 */
+		void EnableStepHeightMod()
+		{
+			using func_t = decltype(&bhkCharacterController::EnableStepHeightMod);
+			static REL::Relocation<func_t> func{ REL::RelocationID(246637, 2278209) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The character whose body it is, or nullptr. It reads a property of the body, so any kind of controller is found.
+		 */
+		[[nodiscard]] static bhkCharacterController* GetCharController(hknpBSWorld* a_world, const hknpBodyId& a_bodyId)
+		{
+			using func_t = decltype(&bhkCharacterController::GetCharController);
+			static REL::Relocation<func_t> func{ REL::RelocationID(286315, 2278234) };  // VR: checked
+			return func(a_world, a_bodyId);
+		}
+
 		// members
 		hkVector4f                                                             forwardVec;                 // 140
 		hkStepInfo                                                             stepInfo;                   // 150
@@ -1385,17 +1435,18 @@ namespace RE
 			std::uint32_t       refCount;  // 08
 			std::uint32_t       pad0C;     // 0C
 			hknpCharacterProxy* proxy;     // 10 - hkRefPtr; bhkCharacterProxy::Init makes it
-			std::uint64_t       unk18;     // 18
+			std::uint64_t       pad18;     // 18
 		};
 		static_assert(sizeof(CharacterProxy) == 0x20);
 
 		// members
-		std::uint64_t  unk460[2];       // 460
-		CharacterProxy characterProxy;  // 470 - a bhkCharacterProxy, made in place
-		std::uint8_t   unk490[0x420];   // 490
-		std::uint32_t  unk8B0;          // 8B0 - -1 from the constructor
-		std::uint8_t   unk8B4;          // 8B4
-		std::uint64_t  unk8B8;          // 8B8
+		hkVector4f     predictedPosition;  // 460 - GetPredictedPositionImpl's answer, kept for the step: x is -FLT_MAX when there is none
+		CharacterProxy characterProxy;     // 470 - a bhkCharacterProxy, made in place
+		std::byte      collector[0x420];   // 490 - the bhkCharacterProxy's bhkCharacterPointCollector
+		std::uint32_t  bumperShapeKey;     // 8B0 - of the bumper in the character's compound shape, 0xFFFFFFFF without one
+		bool           isMovingFast;       // 8B4 - faster than about 22 of Havok's units a second
+		std::uint8_t   pad8B5[3];          // 8B5
+		void*          deferredCommands;   // 8B8 - the thread's, of bhkCharProxyManager, during its update
 	};
 	static_assert(sizeof(bhkCharProxyController) == 0x8C0);
 }

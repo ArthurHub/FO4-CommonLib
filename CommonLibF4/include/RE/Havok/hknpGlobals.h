@@ -1,7 +1,9 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkSingleton.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
@@ -17,7 +19,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpGlobals };
 
 		// members
-		std::uint8_t unk10[0x100];  // 10
+		std::byte           triangleShape[0xF0];  // 010 - a hknpInplaceTriangleShape
+		hkArray<hkVector4f> directions;           // 100 - 49 unit vectors spread over a sphere
 	};
 	static_assert(sizeof(hknpGlobals) == 0x110);
 }

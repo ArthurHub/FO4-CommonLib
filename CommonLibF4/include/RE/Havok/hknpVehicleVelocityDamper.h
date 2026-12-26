@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class hknpVehicleInstance;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -15,7 +17,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleVelocityDamper };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void ApplyVelocityDamping(float a_deltaTime, hknpVehicleInstance& a_vehicle);  // 04 - nothing in the default one
 	};
 	static_assert(sizeof(hknpVehicleVelocityDamper) == 0x10);
 

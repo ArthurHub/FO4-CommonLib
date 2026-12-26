@@ -12,7 +12,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpWeldingModifier };
 
 		// add
-		virtual void Unk_00();                   // 00
+		virtual ~hknpWeldingModifier();          // 00
 		virtual void PostMeshCollideCallback();  // 01 - PDB: hknpMotionWeldingModifier::postMeshCollideCallback(hknpSimulationThreadContext&,hknpModifierSharedData&,hknpWeldingModifier::WeldingInfo&,hknpCdBody&,hknpCdBodyBase&,hknpManifold*,int)
 	};
 	static_assert(sizeof(hknpWeldingModifier) == 0x8);

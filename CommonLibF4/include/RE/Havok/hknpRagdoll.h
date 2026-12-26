@@ -6,12 +6,14 @@
 #include "RE/Havok/hkMemoryRouter.h"
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkbRagdollControlData.h"
 #include "RE/Havok/hknpPhysicsSystem.h"
 #include "RE/Havok/hknpWorld.h"
 
 namespace RE
 {
 	class hkaSkeleton;
+	class hknpWorld;
 	class hkTransformf;
 
 	/**
@@ -97,14 +99,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpRagdollController };
 
 		// add
-		virtual void Unk_04();  // 04 - none in the base
+		virtual void DriveToPose();  // 04 - pose: the motor controller gives the constraints' motors their targets, the key frame one gives the bodies velocities
 
 		// members
-		hkRefPtr<hknpRagdoll>   ragdoll;  // 10
-		float                   unk18;    // 18 - 1.0 from the constructor
-		std::uint32_t           pad1C;    // 1C
-		hkArray<hkQsTransformf> unk20;    // 20 - one per bone of the ragdoll's skeleton
-		hkArray<void*>          unk30;    // 30
+		hkRefPtr<hknpRagdoll>   ragdoll;      // 10
+		float                   weight;       // 18 - 0 turns the drive off
+		std::uint32_t           pad1C;        // 1C
+		hkArray<hkQsTransformf> pose;         // 20 - the target: by bone, in its parent's space
+		hkArray<float>          boneWeights;  // 30 - by bone, 1 from the constructor
 	};
 	static_assert(sizeof(hknpRagdollController) == 0x40);
 
@@ -131,12 +133,12 @@ namespace RE
 		}
 
 		// members
-		bool unk40;  // 40 - true from the constructor
+		bool motorsEnabled;  // 40 - true from the constructor, and while weight is above 0
 	};
 	static_assert(sizeof(hknpRagdollMotorController) == 0x48);
 
 	/**
-	 * A hknpRagdollController of the engine's. Its fields are not mapped.
+	 * A hknpRagdollController of the engine's.
 	 */
 	class __declspec(novtable) hknpRagdollKeyFrameHierarchyController :
 		public hknpRagdollController  // 00
@@ -145,8 +147,48 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpRagdollKeyFrameHierarchyController };
 		static constexpr auto VTABLE{ VTABLE::hknpRagdollKeyFrameHierarchyController };
 
+		/**
+		 * The ragdoll to move, as Havok's key frame utility takes it.
+		 */
+		struct RagdollControl
+		{
+		public:
+			// members
+			hknpRagdoll*        ragdoll;             // 00
+			hknpWorld*          world;               // 08
+			float               deltaTime;           // 10 - of the step the velocities are for: nothing is driven at 0
+			std::uint32_t       pad14;               // 14
+			const std::int32_t* controlDataIndices;  // 18 - by bone, nullptr: controlData[0] for all
+			const float*        boneWeights;         // 20
+		};
+		static_assert(sizeof(RagdollControl) == 0x28);
+
 		// members
-		std::uint8_t unk40[0xA0];  // 40
+		hkArray<hkbKeyFrameControlData> controlData;         // 40
+		RagdollControl                  control;             // 50
+		std::uint64_t                   pad78;               // 78
+		hkQsTransformf                  worldFromRoot;       // 80
+		const hkQsTransformf*           localPose;           // B0 - pose's
+		void*                           workElements;        // B8 - C0's
+		hkArray<hkVector4f>             workSpace;           // C0 - 0x40 bytes for each bone, of the last step; its size counts the bones
+		hkArray<std::int32_t>           controlDataIndices;  // D0 - by bone
 	};
 	static_assert(sizeof(hknpRagdollKeyFrameHierarchyController) == 0xE0);
+
+	/**
+	 * Changes to a ragdoll's data.
+	 */
+	namespace hknpRagdollUtils
+	{
+		/**
+		 * Raises a bone's inertia to a_factor of that of the bones that hang on it, which makes a chain easier for the solver. On
+		 * the data, before the ragdoll is made: the engine does it in CreateRagdollInterface.
+		 */
+		inline void OptimizeInertias(hknpPhysicsSystemData* a_data, float a_factor)
+		{
+			using func_t = decltype(&OptimizeInertias);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1432050, 2263286) };  // VR: checked
+			return func(a_data, a_factor);
+		}
+	}
 }

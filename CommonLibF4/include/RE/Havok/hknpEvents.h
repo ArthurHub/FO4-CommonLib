@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkBlockStream.h"
 #include "RE/Havok/hkSignal.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpBodyId.h"
@@ -86,14 +87,14 @@ namespace RE
 		// members
 		hknpBodyId    bodyIds[2];     // 08
 		std::uint32_t shapeKeys[2];   // 10
-		std::uint8_t  unk18;          // 18
+		bool          isNew;          // 18 - hknpManifold::unk93: the manifold did not exist in the step before
 		std::uint8_t  unk19;          // 19
 		void*         manifoldCache;  // 20
 		std::uint64_t pad28;          // 28
 		std::int32_t  numPoints;      // 30 - up to 4
-		float         unk34;          // 34
+		float         minDistance;    // 34 - the least of distances
 		hkVector4f    normal;         // 40
-		hkVector4f    unk50;          // 50
+		hkVector4f    weldNormal;     // 50 - hkcdManifold4's
 		float         distances[4];   // 60 - per point, negative when the bodies overlap
 		hkVector4f    positions[4];   // 70 - in Havok's units
 	};
@@ -144,6 +145,19 @@ namespace RE
 			return func(this, a_world, a_manifold);
 		}
 
+		/**
+		 * When in the step the bodies touched: 0 to 1, or above 1 when they come no nearer than a_allowedPenetration (below 0 for an
+		 * overlap). With hknpWorld::ReintegrateBody it takes a fast body back to the hit. For the event's handler, as above.
+		 */
+		[[nodiscard]] float CalculateToi(const hknpWorld* a_world, float a_allowedPenetration) const
+		{
+			using func_t = hkSimdFloat32* (*)(const hknpContactImpulseEvent*, hkSimdFloat32*, const hknpWorld*, const hkSimdFloat32&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(244845, 2257620) };  // VR: checked
+			hkSimdFloat32                  toi;
+			const hkSimdFloat32            allowed{ _mm_set1_ps(a_allowedPenetration) };
+			return _mm_cvtss_f32(func(this, &toi, a_world, allowed)->real);
+		}
+
 		// members
 		hknpBodyId    bodyIds[2];          // 08
 		void*         manifoldCache;       // 10 - nullptr when it is gone
@@ -151,7 +165,7 @@ namespace RE
 		std::uint8_t  contactSolverType;   // 19 - the world's hknpContactSolverType::Enum
 		std::uint8_t  pad1A[6];            // 1A
 		Status        status;              // 20
-		float         unk24;               // 24
+		float         frictionFactor;      // 24 - the part of the friction the contact asked for that it got: 1 while it holds, less when it slides
 		std::uint64_t pad28;               // 28
 		float         contactImpulses[4];  // 30 - per contact point
 	};
@@ -165,13 +179,13 @@ namespace RE
 	{
 	public:
 		// members
-		hknpBodyId    bodyIds[2];         // 08
-		void*         manifoldCache;      // 10
-		std::uint8_t  manifoldIndex;      // 18
-		std::uint8_t  contactSolverType;  // 19
-		std::uint8_t  pad1A[6];           // 1A
-		float         unk20;              // 20
-		std::uint32_t pad24[3];           // 24
+		hknpBodyId    bodyIds[2];            // 08
+		void*         manifoldCache;         // 10
+		std::uint8_t  manifoldIndex;         // 18
+		std::uint8_t  contactSolverType;     // 19
+		std::uint8_t  pad1A[6];              // 1A
+		float         sumUnclippedImpulses;  // 20 - of all points, before the clipping
+		std::uint32_t pad24[3];              // 24
 	};
 	static_assert(sizeof(hknpContactImpulseClippedEvent) == 0x30);
 

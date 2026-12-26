@@ -28,7 +28,7 @@ namespace RE
 
 		enum class CombinePolicy : std::uint8_t
 		{
-			kAvg = 0,
+			kAvg = 0,  // the geometric mean: the root of a * b
 			kMin = 1,
 			kMax = 2
 		};

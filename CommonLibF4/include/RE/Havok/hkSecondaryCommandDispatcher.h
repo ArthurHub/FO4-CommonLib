@@ -1,11 +1,15 @@
 #pragma once
 
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkBlockStream.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hknpEvents.h"
 
 namespace RE
 {
+	class hknpSimulationThreadContext;
+	class hknpSolverData;
+	class hknpWorld;
 	class hkOstream;
 	struct hkCommand;
 
@@ -77,7 +81,7 @@ namespace RE
 	static_assert(sizeof(hknpEventMergeAndDispatcher) == 0x68);
 
 	/**
-	 * A hkSecondaryCommandDispatcher of the engine's. Its fields are not mapped.
+	 * A hkSecondaryCommandDispatcher of the engine's.
 	 */
 	class __declspec(novtable) hkBlockStreamCommandWriter :
 		public hkSecondaryCommandDispatcher  // 00
@@ -87,7 +91,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkBlockStreamCommandWriter };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		hkBlockStreamBase::Writer writer;  // 10
 	};
 	static_assert(sizeof(hkBlockStreamCommandWriter) == 0x38);
 
@@ -104,7 +108,7 @@ namespace RE
 	static_assert(sizeof(hkDebugCommandProcessor) == 0x10);
 
 	/**
-	 * A hkSecondaryCommandDispatcher of the engine's. Its fields are not mapped.
+	 * A hkSecondaryCommandDispatcher of the engine's.
 	 */
 	class __declspec(novtable) hknpApiCommandProcessor :
 		public hkSecondaryCommandDispatcher  // 00
@@ -114,12 +118,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpApiCommandProcessor };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		hknpWorld* world;  // 10
 	};
 	static_assert(sizeof(hknpApiCommandProcessor) == 0x18);
 
 	/**
-	 * A hkSecondaryCommandDispatcher of the engine's. Its fields are not mapped.
+	 * A hkSecondaryCommandDispatcher of the engine's.
 	 */
 	class __declspec(novtable) hknpInternalCommandProcessor :
 		public hkSecondaryCommandDispatcher  // 00
@@ -129,7 +133,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpInternalCommandProcessor };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		hknpWorld*                   world;          // 10
+		hknpSolverData*              solverData;     // 18 - only while a step hands out its commands
+		hknpSimulationThreadContext* threadContext;  // 20 - the same
 	};
 	static_assert(sizeof(hknpInternalCommandProcessor) == 0x28);
 

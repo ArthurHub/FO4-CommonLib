@@ -33,6 +33,16 @@ namespace RE
 			kMergeFrictionJacobians = 1u << 18
 		};
 
+		/**
+		 * Zeroes a quality: no flags requested, all supported, and a contact caching threshold of 0.1.
+		 */
+		void Initialize(float a_unitScale)
+		{
+			using func_t = decltype(&hknpBodyQuality::Initialize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(39932, 2261701) };  // VR: checked
+			return func(this, a_unitScale);
+		}
+
 		// members
 		std::int32_t  priority;                                 // 00
 		std::uint32_t supportedFlags;                           // 04

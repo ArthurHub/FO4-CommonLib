@@ -53,6 +53,7 @@
 #include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkBitField.h"
 #include "RE/Havok/hkBlockStream.h"
+#include "RE/Havok/hkMap.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkSimdFloat.h"
 #include "RE/Havok/hkVector4.h"
@@ -80,6 +81,7 @@
 
 namespace RE
 {
+	class hkTaskGraph;
 	struct hknpBodyIdPair;
 	struct hknpMotionCinfo;
 
@@ -677,8 +679,9 @@ namespace RE
 		}
 
 		/// Predict a body's future transform at a given time delta.
-		/// Uses current or previous-step velocities depending on dt magnitude.
-		/// Useful for rendering interpolation between physics steps.
+		/// Forward in time by the velocities the body has now, which is how the engine shows a moving object for the time
+		/// that a frame has left over; back in time (0 and below) by those of the last step, so that minus the step's
+		/// length is where the body was before it: a time in between interpolates.
 		///
 		/// @param a_bodyId       Body to predict
 		/// @param a_deltaTime    Time delta for prediction (seconds)
@@ -1197,6 +1200,92 @@ namespace RE
 			return motion->position;
 		}
 
+		/**
+		 * Wakes the bodies whose boxes touch a_box, now: hknpBody's box, in the world's integer space. Needs the write lock.
+		 */
+		void ActivateBodiesInAabb16(const hkAabb16& a_box)
+		{
+			using func_t = decltype(&hknpWorld::ActivateBodiesInAabb16);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1063493, 2255698) };  // VR: checked
+			return func(this, a_box);
+		}
+
+		/**
+		 * Takes back the part of the last step after a_fraction (0 to 1): the body is put where it was at that time, with that part
+		 * of the step's velocities. The engine does it at the time of impact of a contact whose impulse was clipped.
+		 */
+		void ReintegrateBody(hknpBodyId a_bodyId, float a_fraction)
+		{
+			using func_t = decltype(&hknpWorld::ReintegrateBody);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1305957, 2255639) };  // VR: checked
+			return func(this, a_bodyId, a_fraction);
+		}
+
+		/**
+		 * Moves all bodies on the motion of a_bodyId to where the motion is, and widens how far each may have moved for its
+		 * collision caches by the two amounts.
+		 */
+		void SynchronizeBodiesFromMotion(hknpBodyId a_bodyId, const hkSimdFloat32& a_linearExpansion, const hkSimdFloat32& a_angularExpansion)
+		{
+			using func_t = decltype(&hknpWorld::SynchronizeBodiesFromMotion);
+			static REL::Relocation<func_t> func{ REL::RelocationID(332266, 2255644) };  // VR: checked
+			return func(this, a_bodyId, a_linearExpansion, a_angularExpansion);
+		}
+
+		/**
+		 * Has the body's pairs collided anew in the next step however little it moved: the engine calls it for a shape that changed
+		 * in place. A sleeping body wakes, a static one wakes what its box touches.
+		 */
+		void UpdateBodyCollisionCaches(hknpBodyId a_bodyId)
+		{
+			using func_t = decltype(&hknpWorld::UpdateBodyCollisionCaches);
+			static REL::Relocation<func_t> func{ REL::RelocationID(200956, 2255642) };  // VR: checked
+			return func(this, a_bodyId);
+		}
+
+		/**
+		 * The caches of the sleeping ones among the bodies aren't used again when they wake.
+		 */
+		void InvalidateInactiveCachesForBodies(const hkArray<hknpBodyId>& a_bodyIds)
+		{
+			using func_t = decltype(&hknpWorld::InvalidateInactiveCachesForBodies);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1195124, 2255701) };  // VR: checked
+			return func(this, a_bodyIds);
+		}
+
+		/**
+		 * Fills the graph of the next part of a step's first half. The caller runs the graph, empties it and calls again until it stays
+		 * empty: then a_solverData is set, for GenerateSolveTasks. bhkWorld::Update steps the game's worlds so, in three calls.
+		 */
+		void GenerateCollideTasks(const hknpStepInput& a_input, hkTaskGraph* a_graph, hknpSolverData*& a_solverData)
+		{
+			using func_t = decltype(&hknpWorld::GenerateCollideTasks);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1101628, 2255674) };  // VR: checked
+			return func(this, a_input, a_graph, a_solverData);
+		}
+
+		/**
+		 * Fills the graph of the next part of a step's second half, called again like GenerateCollideTasks. The call that leaves the graph
+		 * empty ends the solver's data and nulls the pointer.
+		 */
+		void GenerateSolveTasks(hknpSolverData*& a_solverData, hkTaskGraph* a_graph)
+		{
+			using func_t = decltype(&hknpWorld::GenerateSolveTasks);
+			static REL::Relocation<func_t> func{ REL::RelocationID(635523, 2255675) };  // VR: checked
+			return func(this, a_solverData, a_graph);
+		}
+
+		/**
+		 * The same for the bodies that a_filterInfo collides with by the world's collision filter. a_broadPhaseLayer as in
+		 * ActivateBodies.
+		 */
+		void ActivateFilteredBodiesInAabb16(const hkAabb16& a_box, std::uint32_t a_filterInfo, std::uint8_t a_broadPhaseLayer)
+		{
+			using func_t = decltype(&hknpWorld::ActivateFilteredBodiesInAabb16);
+			static REL::Relocation<func_t> func{ REL::RelocationID(517821, 2255699) };  // VR: checked
+			return func(this, a_box, a_filterInfo, a_broadPhaseLayer);
+		}
+
 		// members
 		// The pointers the world holds a reference on are plain here, since its own destructor releases them.
 		hknpBodyManager                                                 bodyManager;                       // 010
@@ -1261,20 +1350,21 @@ namespace RE
 	{
 	public:
 		// members
-		std::uint64_t           unk00;                  // 00
-		std::uint32_t           unk08;                  // 08
-		std::int32_t            numCaches;              // 0C - the collision caches that sleep with it
-		std::uint64_t           unk10[2];               // 10
-		hkArray<hknpBodyId>     bodyIds;                // 20
-		hkArray<std::byte>      activationListeners;    // 30 - 0x10 bytes each: a listener and its value
-		hkArray<hknpBodyIdPair> newPairs;               // 40
-		std::uint16_t           islandId;               // 50
-		std::uint16_t           nextConnectedIsland;    // 52
-		std::uint16_t           firstConnectedIsland;   // 54
-		std::uint16_t           unk56;                  // 56
-		std::uint8_t            unk58;                  // 58
-		bool                    isMarkedForActivation;  // 59
-		std::uint8_t            pad5A[0x6];             // 5A
+		hkBlockStreamBase::Block* cacheBlock;             // 00 - where its caches start in the inactive stream
+		std::uint16_t             cacheByteOffset;        // 08
+		std::uint16_t             cacheElementIndex;      // 0A
+		std::int32_t              numCaches;              // 0C - the collision caches that sleep with it
+		hkBlockStreamBase::Range  childCaches;            // 10
+		hkArray<hknpBodyId>       bodyIds;                // 20
+		hkArray<std::byte>        activationListeners;    // 30 - 0x10 bytes each: a listener and its value
+		hkArray<hknpBodyIdPair>   newPairs;               // 40
+		std::uint16_t             islandId;               // 50
+		std::uint16_t             nextConnectedIsland;    // 52
+		std::uint16_t             firstConnectedIsland;   // 54
+		std::int16_t              trackedIslandIndex;     // 56 - in hknpDeactivationManager::trackedIslands, -1 without caches
+		bool                      isLarge;                // 58 - more bodies than the manager's largeIslandSize
+		bool                      isMarkedForActivation;  // 59
+		std::uint8_t              pad5A[0x6];             // 5A
 	};
 	static_assert(sizeof(hknpDeactivatedIsland) == 0x60);
 
@@ -1291,9 +1381,12 @@ namespace RE
 		{
 		public:
 			// members
-			std::uint8_t  unk00[0xB];     // 00
-			std::uint8_t  numRestFrames;  // 0B - 0 when it was just woken, 0xFF: it never sleeps (SetBodyDeactivationEnabled)
-			std::uint32_t unk0C;          // 0C
+			std::uint32_t referencePosition;        // 00 - where it was at the start of the window, 10 bits for each axis
+			std::uint8_t  referenceOrientation[4];  // 04
+			std::int16_t  velocityCosine;           // 08 - smoothed, of its velocity and the one of the step before: low for a body that only jitters
+			std::uint8_t  phase;                    // 0A - 0 to 3: in which of four steps it is looked at
+			std::uint8_t  numRestFrames;            // 0B - 0 when it was just woken, 0xFF: it never sleeps (SetBodyDeactivationEnabled)
+			std::uint16_t maxSpeedSquared[2];       // 0C - of this window and the last one: a float's upper bits (>> 17)
 		};
 		static_assert(sizeof(MotionState) == 0x10);
 
@@ -1309,20 +1402,22 @@ namespace RE
 		}
 
 		// members
-		hknpWorld*                      world;                 // 00 - set after the constructor, which nulls it
-		hkArray<MotionState>            motionStates;          // 08 - by hknpBody::motionIndex
-		hkArray<hknpDeactivatedIsland*> deactivatedIslands;    // 18 - by a sleeping body's indexIntoActiveListOrDeactivatedIslandId
-		hkArray<std::uint16_t>          freeIslandIds;         // 28
-		std::uint64_t                   unk38[2];              // 38 - a hkMap
-		hkArray<hknpBodyId>             bodiesToDeactivate;    // 48
-		hkArray<std::uint16_t>          islandsToActivate;     // 58
-		hkArray<hknpDeactivatedIsland*> newIslands;            // 68
-		hkArray<std::uint16_t>          unk78;                 // 78 - islands whose collision caches are being moved
-		std::int32_t                    unk88[3];              // 88
-		std::int32_t                    largeIslandSize;       // 94 - hknpWorldCinfo's
-		hkArray<hknpBodyId>             newlyActivatedBodies;  // 98
-		hkArray<hknpBodyIdPair>         unkA8;                 // A8
-		hkArray<std::byte>              unkB8;                 // B8 - 0x10 bytes each
+		hknpWorld*                        world;                   // 00 - set after the constructor, which nulls it
+		hkArray<MotionState>              motionStates;            // 08 - by hknpBody::motionIndex
+		hkArray<hknpDeactivatedIsland*>   deactivatedIslands;      // 18 - by a sleeping body's indexIntoActiveListOrDeactivatedIslandId
+		hkArray<std::uint16_t>            freeIslandIds;           // 28
+		hkPointerMap<std::uint64_t, int>  bodyLinks;               // 38 - pairs of bodies a constraint ties together, for the islands
+		hkArray<hknpBodyId>               bodiesToDeactivate;      // 48
+		hkArray<std::uint16_t>            islandsToActivate;       // 58
+		hkArray<hknpDeactivatedIsland*>   newIslands;              // 68
+		hkArray<std::uint16_t>            trackedIslands;          // 78 - those with caches in the inactive stream, in its order
+		std::int32_t                      numGarbageCaches;        // 88 - that woken islands left in the inactive stream
+		std::int32_t                      garbageCollectionIndex;  // 8C - how far the clean-up is in trackedIslands, -1 without one
+		std::int32_t                      garbageCollectionEnd;    // 90
+		std::int32_t                      largeIslandSize;         // 94 - hknpWorldCinfo's
+		hkArray<hknpBodyId>               newlyActivatedBodies;    // 98
+		hkArray<hknpBodyIdPair>           wokenPairs;              // A8 - the new pairs of the woken islands
+		hkArray<hkBlockStreamBase::Range> wokenCacheRanges;        // B8
 	};
 	static_assert(sizeof(hknpDeactivationManager) == 0xC8);
 }

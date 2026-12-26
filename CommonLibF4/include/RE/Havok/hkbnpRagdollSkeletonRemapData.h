@@ -1,11 +1,12 @@
 #pragma once
 
+#include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbnpRagdollSkeletonRemapData :
 		public hkReferencedObject  // 00
@@ -15,7 +16,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbnpRagdollSkeletonRemapData };
 
 		// members
-		std::uint8_t unk10[0x30];  // 10
+		BSTHashMap<std::int16_t, std::int16_t> boneMap;  // 10
 	};
 	static_assert(sizeof(hkbnpRagdollSkeletonRemapData) == 0x40);
 }

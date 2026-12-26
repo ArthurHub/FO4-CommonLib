@@ -12,6 +12,8 @@
 
 namespace RE
 {
+	class hknpActionManager;
+	class hknpBSWorld;
 	class hknpTyremarksInfo;
 	class hknpVehicleAerodynamics;
 	class hknpVehicleBrake;
@@ -44,11 +46,11 @@ namespace RE
 
 		// add
 		virtual void         GetBodies(const hknpBodyId*& a_bodies, std::int32_t& a_numBodies) const = 0;  // 04
-		virtual void         Unk_05(std::uint32_t);                                                        // 05 - does nothing here
+		virtual void         OnBodyDestroyed(std::uint32_t a_bodyId);                                      // 05 - the unary and the array action forget the body
 		virtual std::int32_t ApplyAction(hknpWorld* a_world, float a_deltaTime) = 0;                       // 06
-		virtual void         Unk_07();                                                                     // 07 - does nothing here
-		virtual void         Unk_08();                                                                     // 08 - does nothing here
-		virtual void         Unk_09();                                                                     // 09 - does nothing here
+		virtual void         OnAdded(hknpActionManager* a_manager);                                        // 07 - to a world; nothing here
+		virtual void         OnRemoved(hknpActionManager* a_manager);                                      // 08 - nothing here
+		virtual void         OnWorldShifted(const hkVector4f& a_shift);                                    // 09 - nothing here
 
 		// members
 		std::uint64_t userData;  // 10
@@ -67,7 +69,7 @@ namespace RE
 
 		// override (hknpAction)
 		void GetBodies(const hknpBodyId*& a_bodies, std::int32_t& a_numBodies) const override;  // 04 - bodies' data and size
-		void Unk_05(std::uint32_t a_bodyId) override;                                           // 05 - marks that body's entries invalid
+		void OnBodyDestroyed(std::uint32_t a_bodyId) override;                                  // 05 - puts the invalid id in its place
 
 		// members
 		hkArray<hknpBodyId> bodies;  // 18
@@ -86,7 +88,7 @@ namespace RE
 
 		// override (hknpAction)
 		void GetBodies(const hknpBodyId*& a_bodies, std::int32_t& a_numBodies) const override;  // 04 - its one body
-		void Unk_05(std::uint32_t a_bodyId) override;                                           // 05 - makes the body invalid when it is a_bodyId
+		void OnBodyDestroyed(std::uint32_t a_bodyId) override;                                  // 05 - puts the invalid id in its place
 
 		// members
 		hknpBodyId bodyId;  // 18
@@ -106,11 +108,31 @@ namespace RE
 		// override (hknpAction)
 		std::int32_t ApplyAction(hknpWorld* a_world, float a_deltaTime) override;  // 06 - 1 when fewer than two bodies are left, else 0
 
+		/**
+		 * Widens the limits of its constraints to where they are now, so that none is violated. The world's lock is the caller's.
+		 */
+		void LoosenConstraints(hknpWorld& a_world)
+		{
+			using func_t = decltype(&hknpEaseConstraintsAction::LoosenConstraints);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1159472, 2260679) };  // VR: checked
+			return func(this, a_world);
+		}
+
+		/**
+		 * Brings the limits back over a_duration seconds, by the action's own steps, or at once for 0.
+		 */
+		void RestoreConstraints(hknpWorld& a_world, float a_duration)
+		{
+			using func_t = decltype(&hknpEaseConstraintsAction::RestoreConstraints);
+			static REL::Relocation<func_t> func{ REL::RelocationID(893490, 2260680) };  // VR: checked
+			return func(this, a_world, a_duration);
+		}
+
 		// members
-		float                  unk28;  // 28 - -1.0 from the constructor
-		std::uint32_t          unk2C;  // 2C
-		hkArray<std::uint32_t> unk30;  // 30 - sized to the constructor's count; element type unproven
-		hkArray<std::uint32_t> unk40;  // 40 - element type unproven
+		float                  duration;        // 28 - of RestoreConstraints; -1 before it
+		float                  timePassed;      // 2C - since then
+		hkArray<std::uint32_t> constraintIds;   // 30
+		hkArray<float>         originalLimits;  // 40 - of the constraints, in their order
 	};
 	static_assert(sizeof(hknpEaseConstraintsAction) == 0x50);
 
@@ -125,7 +147,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpSafeEaseConstraintsAction };
 
 		// members
-		std::uint8_t unk50[0x8];  // 50
+		hknpBSWorld* world;  // 50 - whose constraint destroyed signal it listens to
 	};
 	static_assert(sizeof(hknpSafeEaseConstraintsAction) == 0x58);
 
@@ -165,12 +187,12 @@ namespace RE
 		static_assert(sizeof(WheelInfo) == 0xC0);
 
 		// add
-		virtual void  Init();                            // 0A - PDB: hknpVehicleInstance::init(void)
-		virtual void  CalcCurrentPositionAndRotation();  // 0B - PDB: hknpVehicleInstance::calcCurrentPositionAndRotation(hkTransformf&,hknpVehicleSuspension*,int,hkVector4f&,hkQuaternionf&)
-		virtual void  Unk_0C();                          // 0C
-		virtual float CalcKMPH();                        // 0D
-		virtual float CalcMPH();                         // 0E
-		virtual void  Unk_0F();                          // 0F
+		virtual void  Init();                                                                   // 0A - PDB: hknpVehicleInstance::init(void)
+		virtual void  CalcCurrentPositionAndRotation();                                         // 0B - PDB: hknpVehicleInstance::calcCurrentPositionAndRotation(hkTransformf&,hknpVehicleSuspension*,int,hkVector4f&,hkQuaternionf&)
+		virtual float CalcRPM();                                                                // 0C
+		virtual float CalcKMPH();                                                               // 0D
+		virtual float CalcMPH();                                                                // 0E
+		virtual void  HandleFixedGroundAccum(hknpBody* a_ground, void* a_velocityAccumulator);  // 0F - for a wheel on something that doesn't move: an accumulator at rest
 
 		// members
 		void*                                  world;                                 // 20

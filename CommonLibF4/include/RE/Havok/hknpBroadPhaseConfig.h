@@ -25,14 +25,15 @@ namespace RE
 		static_assert(sizeof(Layer) == 0x8);
 
 		// add
-		virtual void Unk_04();                                                                                              // 04
-		virtual void Unk_05();                                                                                              // 05
-		virtual void GetLayerIndices(hknpBodyId* a_bodyId, std::int32_t a_number, hknpBody* a_body, std::uint8_t* a_byte);  // 06
+		virtual std::int32_t GetNumLayers();                                                                                        // 04
+		virtual const Layer* GetLayer(std::uint8_t a_layer);                                                                        // 05
+		virtual void         GetLayerIndices(hknpBodyId* a_bodyId, std::int32_t a_number, hknpBody* a_body, std::uint8_t* a_byte);  // 06
 	};
 	static_assert(sizeof(hknpBroadPhaseConfig) == 0x10);
 
 	/**
-	 * A hknpBroadPhaseConfig of the engine's. Its fields are not mapped.
+	 * A hknpBroadPhaseConfig of the engine's. Its constructor sets which layers collide; hknpBSBroadPhaseConfigUtil puts a body in one by its
+	 * motion and its quality.
 	 */
 	class __declspec(novtable) hknpBSBroadPhaseConfig :
 		public hknpBroadPhaseConfig  // 00
@@ -42,7 +43,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpBSBroadPhaseConfig };
 
 		// members
-		std::uint8_t unk10[0x38];  // 10
+		hknpBroadPhaseConfig::Layer layers[7];  // 10
 	};
 	static_assert(sizeof(hknpBSBroadPhaseConfig) == 0x48);
 

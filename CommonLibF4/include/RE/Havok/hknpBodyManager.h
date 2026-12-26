@@ -52,6 +52,16 @@ namespace RE
 		};
 		static_assert(sizeof(ScheduledBodyChange) == 0xC);
 
+		/**
+		 * A name for a body, copied; without a_name it loses it. The game names none.
+		 */
+		void SetBodyName(hknpBodyId a_bodyId, const char* a_name)
+		{
+			using func_t = decltype(&hknpBodyManager::SetBodyName);
+			static REL::Relocation<func_t> func{ REL::RelocationID(176714, 2257735) };  // VR: checked
+			return func(this, a_bodyId, a_name);
+		}
+
 		// members
 		hknpWorld*                            world;                       // 00
 		hknpMotionManager*                    motionManager;               // 08

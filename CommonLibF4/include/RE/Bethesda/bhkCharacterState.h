@@ -70,7 +70,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::bhkCharacterStateInAir };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		float         gain;   // 10 - of the movement in the air: hknpCharacterMovementUtil::calculateMovement's
+		std::uint32_t pad14;  // 14
 	};
 	static_assert(sizeof(bhkCharacterStateInAir) == 0x18);
 
@@ -97,7 +98,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::bhkCharacterStateOnGround };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		bool         clearsVerticalVelocity;  // 10 - true from the constructor: walking off an edge starts the fall at speed 0
+		std::uint8_t pad11[7];                // 11
 	};
 	static_assert(sizeof(bhkCharacterStateOnGround) == 0x18);
 

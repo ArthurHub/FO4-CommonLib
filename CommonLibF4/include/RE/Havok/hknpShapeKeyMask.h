@@ -39,7 +39,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpCompoundShapeKeyMask };
 
 		// add
-		virtual void Unk_06();  // 06
+		virtual bool IsInstanceEnabled(std::int16_t a_instance) const = 0;  // 06 - the bit of a convex part; a part with parts of its own has a mask
 	};
 	static_assert(sizeof(hknpCompoundShapeKeyMask) == 0x8);
 

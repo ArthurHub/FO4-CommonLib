@@ -238,7 +238,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpBSCustomCollisionFilter };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		std::uint64_t collidesWith;       // 18 - a bit for each COL_LAYER
+		std::uint32_t filterInfo;         // 20 - things of its system group are left out
+		bool          ignoreNoCollision;  // 24 - also things whose filter info has bit 14, no collision
+		std::uint8_t  pad25[3];           // 25
 	};
 	static_assert(sizeof(hknpBSCustomCollisionFilter) == 0x28);
 }

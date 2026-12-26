@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkBlockStream.h"
 #include "RE/Havok/hkSimdFloat.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpBodyId.h"
@@ -9,7 +10,10 @@
 
 namespace RE
 {
+	class hkBlockStreamAllocator;
+	class hkIntSpaceUtil;
 	class hknpShape;
+	class hknpSimulationContext;
 	class hknpSpaceSplitter;
 	struct hknpBody;
 	struct hknpBodyQuality;
@@ -31,8 +35,8 @@ namespace RE
 		const hknpMaterial*    material;    // 20
 		std::uint32_t          shapeKey;    // 28 - 0xFFFFFFFF for the whole shape
 		std::uint32_t          pad2C;       // 2C
-		std::uint64_t          unk30;       // 30
-		std::uint64_t          unk38;       // 38
+		const hknpShape*       rootShape;   // 30 - the body's whole shape
+		const void*            transform;   // 38 - a hkTransformf: the body's, that the collision is computed with
 	};
 	static_assert(sizeof(hknpCdBody) == 0x40);
 
@@ -43,11 +47,11 @@ namespace RE
 	{
 	public:
 		// members
-		std::uint64_t         unk00;               // 00
-		hknpSpaceSplitter*    spaceSplitter;       // 08
-		std::uint64_t         unk10;               // 10
-		const hknpSolverInfo* solverInfo;          // 18
-		hkSimdFloat32         collisionTolerance;  // 20
+		hkBlockStreamBase::Stream* lastFrameContactData;  // 00 - the world's; nullptr without contact caching
+		hknpSpaceSplitter*         spaceSplitter;         // 08
+		std::uint64_t              unk10;                 // 10
+		const hknpSolverInfo*      solverInfo;            // 18
+		hkSimdFloat32              collisionTolerance;    // 20
 	};
 	static_assert(offsetof(hknpModifierSharedData, collisionTolerance) == 0x20);
 
@@ -58,6 +62,17 @@ namespace RE
 	struct hknpManifoldCollisionCache
 	{
 	public:
+		/**
+		 * Mixes the friction and the restitution of two materials by their policies into the cache, where the contact solver's
+		 * set-up reads them. The caches of touching bodies don't follow a material's change: this is what has to run again.
+		 */
+		void SetFrictionAndRestitution(const hknpMaterial& a_materialA, const hknpMaterial& a_materialB)
+		{
+			using func_t = decltype(&hknpManifoldCollisionCache::SetFrictionAndRestitution);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1352929, 2261651) };  // VR: checked
+			return func(this, a_materialA, a_materialB);
+		}
+
 		// members
 		hknpBodyId         bodyIds[2];            // 00
 		std::uint8_t       type;                  // 08
@@ -72,7 +87,8 @@ namespace RE
 		std::uint8_t       propertyOffsets[0xB];  // 18
 		std::uint8_t       eventState;            // 23 - which events were raised for the pair
 		hknpCollisionFlags flags;                 // 24 - both bodies', materials' and motion properties', or-ed
-		std::uint8_t       unk28[0xA];            // 28
+		std::uint32_t      jacobianBlock[2];      // 28 - a hkBlockStreamBase::Block*, where the contact jacobian of its last step is; the block may be gone
+		std::uint16_t      jacobianOffset;        // 30 - in the block; 0 without one
 		hkHalf             dynamicFriction;       // 32
 		hkHalf             staticFrictionExtra;   // 34 - what the static friction has above the dynamic one
 		hkHalf             restitution;           // 36
@@ -90,25 +106,51 @@ namespace RE
 	{
 	public:
 		// members
-		hkcdManifold4               points;          // 00
-		std::uint64_t               unk80[2];        // 80
-		bool                        isTrigger;       // 90 - set by hknpTriggerModifier
-		std::uint8_t                unk91;           // 91
-		bool                        isNew;           // 92 - the manifold did not exist in the step before
-		std::uint8_t                unk93;           // 93 - as isNew where the engine makes both
-		std::uint32_t               pad94;           // 94
-		const hknpMaterial*         materialB;       // 98
-		std::uint32_t               shapeKeyA;       // A0
-		std::uint32_t               shapeKeyB;       // A4
-		hknpManifoldCollisionCache* collisionCache;  // A8
-		hknpManifoldCollisionCache* storedCache;     // B0 - the same cache where it is stored
-		std::uint64_t               padB8;           // B8
-		hkVector4f                  unkC0;           // C0 - zero from the engine
-		hkVector4f                  unkD0;           // D0 - zero from the engine
-		hkVector4f                  massFactorA;     // E0 - on the inverse inertia (x, y, z) and inverse mass (w), 1 from the engine; hknpMassChangerModifier writes them
-		hkVector4f                  massFactorB;     // F0
+		hkcdManifold4               points;            // 00
+		hkVector4f                  closestPointA;     // 80 - on A, in the world; w is the distance between the shapes
+		bool                        isTrigger;         // 90 - set by hknpTriggerModifier
+		std::uint8_t                unk91;             // 91
+		bool                        isNew;             // 92 - the manifold did not exist in the step before
+		std::uint8_t                unk93;             // 93 - as isNew where the engine makes both
+		std::int32_t                numFaceVerticesB;  // 94 - 3 or 4 when B's shape is a mesh's triangle or quad, else 0
+		const hknpMaterial*         materialB;         // 98
+		std::uint32_t               shapeKeyA;         // A0
+		std::uint32_t               shapeKeyB;         // A4
+		hknpManifoldCollisionCache* collisionCache;    // A8
+		hknpManifoldCollisionCache* storedCache;       // B0 - the same cache where it is stored
+		std::uint64_t               padB8;             // B8
+		hkVector4f                  unkC0;             // C0 - zero from the engine
+		hkVector4f                  unkD0;             // D0 - zero from the engine
+		hkVector4f                  massFactorA;       // E0 - on the inverse inertia (x, y, z) and inverse mass (w), 1 from the engine; hknpMassChangerModifier writes them
+		hkVector4f                  massFactorB;       // F0
 	};
 	static_assert(sizeof(hknpManifold) == 0x100);
 	static_assert(offsetof(hknpManifold, collisionCache) == 0xA8);
 	static_assert(offsetof(hknpManifold, massFactorA) == 0xE0);
+
+	/**
+	 * What every thread of a narrow phase reads: the modifiers' shared data is its start.
+	 */
+	struct hknpInternalCollideSharedData :
+		public hknpModifierSharedData  // 00
+	{
+	public:
+		// members
+		const hknpBody*         bodies;               // 30
+		const hknpMotion*       motions;              // 38
+		const hkIntSpaceUtil*   intSpaceUtil;         // 40
+		std::uint64_t           unk48[4];             // 48
+		std::uint32_t           bodyFlagMasks[2];     // 68 - all bits for the pairs that existed, 0 for new ones
+		const hknpBodyQuality*  qualities;            // 70
+		std::int32_t            numQualities;         // 78
+		std::uint32_t           pad7C;                // 7C
+		const hknpMaterial*     materials;            // 80
+		std::int32_t            numMaterials;         // 88
+		std::uint32_t           pad8C;                // 8C
+		hkBlockStreamAllocator* persistentAllocator;  // 90
+		hkBlockStreamAllocator* stepLocalAllocator;   // 98
+		hknpSimulationContext*  simulationContext;    // A0
+		std::uint64_t           unkA8;                // A8
+	};
+	static_assert(sizeof(hknpInternalCollideSharedData) == 0xB0);
 }

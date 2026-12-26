@@ -2,6 +2,7 @@
 
 #include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkBaseObject.h"
+#include "RE/Havok/hkVector4.h"
 
 namespace RE
 {
@@ -20,7 +21,7 @@ namespace RE
 
 		// members
 		hkArray<std::byte> links;     // 08 - the pairs of cells solved together, element type unproven
-		std::int32_t       type;      // 18
+		std::int32_t       type;      // 18 - 0 a single cell, 1 dynamic, 2 a grid
 		std::int32_t       numCells;  // 1C
 		std::int32_t       numLinks;  // 20
 		std::uint32_t      pad24;     // 24
@@ -28,7 +29,8 @@ namespace RE
 	static_assert(sizeof(hknpSpaceSplitter) == 0x28);
 
 	/**
-	 * A hknpSpaceSplitter of the engine's. Its fields are not mapped.
+	 * A hknpSpaceSplitter of the engine's. The game's: cells around centres that follow the moving bodies; a body is in
+	 * the cell of the closest one.
 	 */
 	class __declspec(novtable) hknpDynamicSpaceSplitter :
 		public hknpSpaceSplitter  // 00
@@ -38,12 +40,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpDynamicSpaceSplitter };
 
 		// members
-		std::uint8_t unk28[0x148];  // 28
+		std::int32_t  numBodies;            // 028 - in all cells
+		std::int32_t  numBodiesInCell[16];  // 02C
+		std::uint32_t pad06C;               // 06C
+		hkVector4f    cellCentres[16];      // 070 - w is 0 for the used ones
 	};
 	static_assert(sizeof(hknpDynamicSpaceSplitter) == 0x170);
 
 	/**
-	 * A hknpSpaceSplitter of the engine's. Its fields are not mapped.
+	 * A hknpSpaceSplitter of the engine's. Cells of a fixed size in two directions, repeated without end.
 	 */
 	class __declspec(novtable) hknpGridSpaceSplitter :
 		public hknpSpaceSplitter  // 00
@@ -53,7 +58,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpGridSpaceSplitter };
 
 		// members
-		std::uint8_t unk28[0x68];  // 28
+		std::uint64_t pad28;            // 28
+		hkVector4f    worldShift;       // 30 - the sum of the world's shifts
+		hkVector4f    offsets[2];       // 40 - by direction
+		hkVector4f    directions[2];    // 60 - the x and the y axis over the cell's size
+		std::int32_t  numCellsPerSide;  // 80
+		std::int32_t  cellMask;         // 84 - numCellsPerSide - 1
+		std::uint64_t pad88;            // 88
 	};
 	static_assert(sizeof(hknpGridSpaceSplitter) == 0x90);
 
@@ -68,4 +79,24 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpSingleCellSpaceSplitter };
 	};
 	static_assert(sizeof(hknpSingleCellSpaceSplitter) == 0x28);
+
+	/**
+	 * What one thread adds up for one cell of hknpDynamicSpaceSplitter while it integrates: the next step's centre.
+	 */
+	struct hknpSpaceSplitterData
+	{
+	public:
+		struct Cell
+		{
+		public:
+			// members
+			std::int64_t sumOfPositions[3];  // 00 - in the units of hkIntSpaceUtil
+			std::int64_t numBodies;          // 18
+		};
+		static_assert(sizeof(Cell) == 0x20);
+
+		// members
+		Cell cells[16];  // 000
+	};
+	static_assert(sizeof(hknpSpaceSplitterData) == 0x200);
 }

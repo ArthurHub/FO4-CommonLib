@@ -30,6 +30,16 @@ namespace RE
 			return func(this, a_tau, a_damping);
 		}
 
+		/**
+		 * Sets the longest linear movement the collision caches' 16 bit distances can hold: distanceToLinearTim and its inverse.
+		 */
+		void SetMaxTimDistance(float a_distance)
+		{
+			using func_t = decltype(&hknpSolverInfo::SetMaxTimDistance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(483138, 2258825) };  // VR: checked
+			return func(this, a_distance);
+		}
+
 		// members
 		float         tau;                                   // 000
 		float         frictionTau;                           // 004

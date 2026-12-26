@@ -6,6 +6,8 @@
 
 namespace RE
 {
+	class hknpVehicleInstance;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -17,7 +19,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleBrake };
 
 		// add
-		virtual void Unk_04();  // 04
+		virtual void CalcBreakingInfo(float a_deltaTime, const hknpVehicleInstance* a_vehicle, const void* a_filteredDriverInput, void* a_breakingInfoOut);  // 04
 	};
 	static_assert(sizeof(hknpVehicleBrake) == 0x10);
 

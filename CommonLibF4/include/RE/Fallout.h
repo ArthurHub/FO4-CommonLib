@@ -927,6 +927,7 @@
 #include "RE/Havok/hknpConstraintManager.h"
 #include "RE/Havok/hknpConstraintSolver.h"
 #include "RE/Havok/hknpContactEvent.h"
+#include "RE/Havok/hknpContactJacobian.h"
 #include "RE/Havok/hknpConvexPolytopeShape.h"
 #include "RE/Havok/hknpConvexShape.h"
 #include "RE/Havok/hknpDefaultModifierSet.h"

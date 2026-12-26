@@ -31,7 +31,7 @@ namespace RE
 	static_assert(sizeof(hkThreadPool) == 0x10);
 
 	/**
-	 * A hkThreadPool of the engine's. Its fields are not mapped.
+	 * A hkThreadPool of the engine's. The game's: it runs Havok's tasks as jobs of the engine's own job threads.
 	 */
 	class __declspec(novtable) bhkThreadPool :
 		public hkThreadPool  // 00
@@ -41,7 +41,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::bhkThreadPool };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		hkTaskQueue*  taskQueue;    // 10 - the one being worked on
+		std::int32_t  waitingMode;  // 18 - ProcessTaskQueue's
+		std::uint32_t pad1C;        // 1C
+		void*         jobList;      // 20 - a BSJobs::JobList
+		void**        workerEvent;  // 28 - WaitForCompletion waits for it
+		std::uint32_t lock;         // 30
+		std::int32_t  numThreads;   // 34
 	};
 	static_assert(sizeof(bhkThreadPool) == 0x38);
 }

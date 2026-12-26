@@ -27,8 +27,11 @@
 // For gameplay raycasts, prefer bhkWorld::PickObject(bhkPickData&) which handles
 // world locking and NiAVObject resolution automatically.
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkBaseObject.h"
 #include "RE/Havok/hkSimdFloat.h"
+#include "RE/Havok/hkVector4.h"
+#include "RE/Havok/hknpCollisionResult.h"
 
 namespace RE
 {
@@ -59,7 +62,7 @@ namespace RE
 	static_assert(sizeof(hknpCollisionQueryCollector) == 0x20);
 
 	/**
-	 * A hknpCollisionQueryCollector of the engine's. Its fields are not mapped.
+	 * A hknpCollisionQueryCollector of the engine's.
 	 */
 	class __declspec(novtable) hknpFixedClosestHitCollector :
 		public hknpCollisionQueryCollector  // 00
@@ -69,12 +72,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpFixedClosestHitCollector };
 
 		// members
-		std::uint8_t unk20[0x20];  // 20
+		hkArray<hknpCollisionResult> hits;      // 20 - it never grows: a hit beyond its capacity takes the place of the farthest one
+		std::uint32_t                unk30;     // 30 - 0x7FFFFFFF from Reset
+		std::uint32_t                pad34[3];  // 34
 	};
 	static_assert(sizeof(hknpFixedClosestHitCollector) == 0x40);
 
 	/**
-	 * A hknpCollisionQueryCollector of the engine's. Its fields are not mapped.
+	 * A hknpCollisionQueryCollector of the engine's.
 	 */
 	class __declspec(novtable) hknpFlippedGetClosestPointsQueryCollector :
 		public hknpCollisionQueryCollector  // 00
@@ -84,12 +89,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpFlippedGetClosestPointsQueryCollector };
 
 		// members
-		std::uint8_t unk20[0x10];  // 20
+		hknpCollisionQueryCollector* collector;  // 20 - gets each hit with the two bodies exchanged
+		std::uint64_t                pad28;      // 28
 	};
 	static_assert(sizeof(hknpFlippedGetClosestPointsQueryCollector) == 0x30);
 
 	/**
-	 * A hknpCollisionQueryCollector of the engine's. Its fields are not mapped.
+	 * A hknpCollisionQueryCollector of the engine's.
 	 */
 	class __declspec(novtable) hknpFlippedShapeCastQueryCollector :
 		public hknpCollisionQueryCollector  // 00
@@ -99,7 +105,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpFlippedShapeCastQueryCollector };
 
 		// members
-		std::uint8_t unk20[0x20];  // 20
+		hkVector4f                   castDisplacement;  // 20 - a hit's position is moved along it by the hit's fraction
+		hknpCollisionQueryCollector* collector;         // 30 - gets each hit with the two bodies exchanged
+		std::uint64_t                pad38;             // 38
 	};
 	static_assert(sizeof(hknpFlippedShapeCastQueryCollector) == 0x40);
 

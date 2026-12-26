@@ -1,18 +1,22 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkBlockStream.h"
 #include "RE/Havok/hkSecondaryCommandDispatcher.h"
 
 namespace RE
 {
-	class hkTaskGraph;
 	class hknpCommandGrid;
 	class hknpModifierManager;
 	class hknpShapeTagCodec;
 	class hknpWorld;
+	class hkTaskGraph;
 	struct hknpBodyQuality;
+	struct hknpDeactivationThreadData;
 	struct hknpMaterial;
 	struct hknpMotionProperties;
+	struct hknpSolverStepInfo;
+	struct hknpSpaceSplitterData;
 
 	/**
 	 * One thread's allocator for the block streams, in front of a shared one.
@@ -52,8 +56,11 @@ namespace RE
 		std::uint8_t                       unk044[0xC];                // 044
 		std::byte                          triangleShapes[2][0xF0];    // 050 - room for a mesh's triangle, of A and of B
 		void*                              triangleShapePointers[2];   // 230
-		std::uint8_t                       unk240[0x28];               // 240
-		hkBool                             unk268;                     // 268
+		hknpDeactivationThreadData*        deactivationThreadData;     // 240 - the thread's part of the solver task's deactivation step info
+		hknpSolverStepInfo*                solverStepInfo;             // 248 - from the solver task's constructor to the end of the solve
+		std::uint64_t                      unk250[2];                  // 250
+		hknpSpaceSplitterData*             spaceSplitterData;          // 260 - the thread's sums for hknpDynamicSpaceSplitter
+		hkBool                             contactCachingEnabled;      // 268 - the world's
 		hkThreadLocalBlockStreamAllocator* stepLocalStreamAllocator;   // 270
 		hkThreadLocalBlockStreamAllocator* persistentStreamAllocator;  // 278
 		hkThreadLocalBlockStreamAllocator* streamAllocator;            // 280 - the one of the two in use
@@ -61,7 +68,8 @@ namespace RE
 		hkBlockStreamBase::Stream          commands;                   // 2A0 - the events and commands this thread queued
 		hkBlockStreamCommandWriter*        commandWriter;              // 3A0
 		hknpCommandGrid*                   commandGrid;                // 3A8
-		std::uint8_t                       unk3B0[0x30];               // 3B0
+		hkBlockStreamBase::LinkedRange     commandRange;               // 3B0 - of the grid cell whose commands are being queued
+		std::uint64_t                      pad3D0[2];                  // 3D0
 	};
 	static_assert(sizeof(hknpSimulationThreadContext) == 0x3E0);
 	static_assert(offsetof(hknpSimulationThreadContext, commands) == 0x2A0);
@@ -73,15 +81,15 @@ namespace RE
 	{
 	public:
 		// members
-		hkTaskGraph*                       taskGraph;           // 0000
-		std::int32_t                       numThreads;          // 0008 - hknpStepInput::numThreads
-		std::int32_t                       numExtraThreads;     // 000C
-		hknpSimulationThreadContext        threadContexts[12];  // 0010
-		std::uint8_t                       unk2E90[0x10];       // 2E90
-		hkBlockStreamBase::Stream          unk2EA0;             // 2EA0
-		hkThreadLocalBlockStreamAllocator* streamAllocators;    // 2FA0
-		std::uint64_t                      unk2FA8;             // 2FA8
+		hkTaskGraph*                            taskGraph;           // 0000
+		std::int32_t                            numThreads;          // 0008 - hknpStepInput::numThreads
+		std::int32_t                            numExtraThreads;     // 000C
+		hknpSimulationThreadContext             threadContexts[12];  // 0010
+		hkArray<hkBlockStreamBase::LinkedRange> commandGrid;         // 2E90 - by cell of the step's grid: the commands queued for it, in the order they are handed out
+		hkBlockStreamBase::Stream               mergedCommands;      // 2EA0 - every thread's, in the grid's order: dispatchPostCollideCommands
+		hkThreadLocalBlockStreamAllocator*      streamAllocators;    // 2FA0
+		std::uint64_t                           unk2FA8;             // 2FA8
 	};
 	static_assert(sizeof(hknpSimulationContext) == 0x2FB0);
-	static_assert(offsetof(hknpSimulationContext, unk2EA0) == 0x2EA0);
+	static_assert(offsetof(hknpSimulationContext, mergedCommands) == 0x2EA0);
 }

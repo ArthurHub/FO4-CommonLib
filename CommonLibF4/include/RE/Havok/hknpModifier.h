@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSTSingleton.h"
+#include "RE/Havok/hkArray.h"
 
 namespace RE
 {
@@ -42,7 +43,7 @@ namespace RE
 		public:
 			// members
 			hknpContactJacobian*        jacobian;        // 00
-			std::uint64_t               unk08;           // 08
+			hknpContactJacobian*        jacobianAgain;   // 08 - the same one, for the stream solver
 			hknpManifoldCollisionCache* collisionCache;  // 10 - nullptr for a contact without one
 			std::uint8_t                manifoldIndex;   // 18 - in the jacobian
 			std::int32_t                wasClipped;      // 1C - not 0: the solver clipped an impulse to its maximum; any value for a contact without a maximum
@@ -62,10 +63,10 @@ namespace RE
 		virtual void          PostContactSolve(hknpSimulationThreadContext& a_context, const ContactSolverCallbackInput& a_input, const hkVector4f& a_impulses, float a_unk4);                                                                                                                                       // 07 - PDB: hknpContactImpulseEventCreator::postContactSolve(hknpSimulationThreadContext&,hknpModifier::ContactSolverCallbackInput&,hkVector4f&,float)
 		virtual void          PostContactImpulseClipped(hknpSimulationThreadContext& a_context, const ContactSolverCallbackInput& a_input, const float& a_unk3, const float& a_unk4);                                                                                                                                // 08 - PDB: hknpContactImpulseClippedEventCreator::postContactImpulseClipped(hknpSimulationThreadContext&,hknpModifier::ContactSolverCallbackInput&,float&,float&)
 		virtual void          PostConstraintExport();                                                                                                                                                                                                                                                                // 09 - PDB: hknpConstraintForceEventCreator::postConstraintExport(hknpSimulationThreadContext&,hknpModifier::ConstraintSolverCallbackInput&,hkpSolverResults*)
-		virtual void          Unk_0A();                                                                                                                                                                                                                                                                              // 0A
-		virtual void          Unk_0B();                                                                                                                                                                                                                                                                              // 0B
-		virtual void          Unk_0C();                                                                                                                                                                                                                                                                              // 0C
-		virtual void          Unk_0D();                                                                                                                                                                                                                                                                              // 0D
+		virtual std::int32_t  CompositeKeysCallback(hknpSimulationThreadContext& a_context, void* a_queryContext, void* a_query, void* a_shapeInfoA, void* a_shapeInfoB, std::uint32_t* a_shapeKeys, std::int32_t a_numKeys, std::int32_t a_capacity);                                                               // 0A - the parts of a composite near the other shape were found: the modifier may take shape keys out before they are collided, or put some in up to a_capacity, and returns how many there are now
+		virtual void          Unk_0B();                                                                                                                                                                                                                                                                              // 0B - never called: no code reads the entries of its bit, 8
+		virtual void          PairCollideCallback(hknpSimulationThreadContext& a_context, hknpModifierSharedData& a_shared, hknpCdBody& a_bodyA, hknpCdBody& a_bodyB, void* a_collisionCache);                                                                                                                       // 0C - each pair, right before it is collided
+		virtual void          PairActivatedCallback(hknpSimulationThreadContext& a_context, hknpModifierSharedData& a_shared, hknpCdBody& a_bodyA, hknpCdBody& a_bodyB, void* a_collisionCache);                                                                                                                     // 0D - each pair whose cache wakes with its island; the same bit as PairCollideCallback
 	};
 	static_assert(sizeof(hknpModifier) == 0x8);
 

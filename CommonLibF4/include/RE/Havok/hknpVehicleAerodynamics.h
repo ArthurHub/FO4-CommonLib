@@ -31,8 +31,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDefaultAerodynamics };
 
 		// add
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual float CalcAerodynamicDrag(float a_forwardVelocity) const;  // 05
+		virtual float CalcAerodynamicLift(float a_forwardVelocity) const;  // 06
 
 		// members
 		float      airDensity;       // 10

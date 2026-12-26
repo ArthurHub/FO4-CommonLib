@@ -18,6 +18,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::bhkCharacterRigidBody };
 		static constexpr auto Ni_RTTI{ Ni_RTTI::bhkCharacterRigidBody };
 
+		/**
+		 * Sets the velocity, and the acceleration it means over a_deltaTime for what the body pushes. It takes the write lock;
+		 * during a step the change waits for the character's own update.
+		 */
+		void SetLinearVelocity(const hkVector4f& a_velocity, float a_deltaTime)
+		{
+			using func_t = decltype(&bhkCharacterRigidBody::SetLinearVelocity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(660783, 2281011) };  // VR: checked
+			return func(this, a_velocity, a_deltaTime);
+		}
+
 		// members
 		hkRefPtr<hknpBSCharacterRigidBody> rigidBody;  // 10
 	};

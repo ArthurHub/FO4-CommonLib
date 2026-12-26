@@ -46,9 +46,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbSpatialQueryInterface };
 
 		// add
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual void GetBodiesInSphere(const hkVector4f& a_center, float a_radius, std::uint32_t a_filterInfo, hkArray<hkReferencedObject*>& a_bodies);  // 03 - handles of the bodies that a ball touches, without those whose material is a trigger's
+		virtual void Lock();                                                                                                                             // 04 - for the queries: hkbnpPhysicsInterface's critical section
+		virtual void Unlock();                                                                                                                           // 05
 	};
 	static_assert(sizeof(hkbSpatialQueryInterface) == 0x8);
 
@@ -69,7 +69,7 @@ namespace RE
 		virtual hkbRagdollInterface*    CreateRagdollInterface(hkbCharacterSetup* a_setup, hkRootLevelContainer& a_container);                            // 04
 		virtual hkbCharacterController* CreateCharacterController(hkbCharacterControllerSetup& a_setup, void* a_instanceSetup);                           // 05 - a proxy or a rigid body one, as a_setup's cinfo says; a capsule where a_setup names no shape
 		virtual hkbRagdollController*   CreateRagdollController(hkbRagdollControllerSetup& a_setup, hkbRagdollControllerInstanceSetup& a_instanceSetup);  // 06
-		virtual void                    Unk_07();                                                                                                         // 07
+		virtual hkBool                  IsRigidBodyAddedToWorld(hkReferencedObject* a_body);                                                              // 07 - it is in the broadphase
 		virtual hkBool                  IsCollisionEnabled(std::uint32_t a_filterInfoA, std::uint32_t a_filterInfoB);                                     // 08
 		virtual void                    GetGravity(hkVector4f& a_gravity);                                                                                // 09
 		virtual void                    Step(float a_deltaTime);                                                                                          // 0A
@@ -88,8 +88,8 @@ namespace RE
 		virtual std::uint32_t           GetRigidBodyCollisionFilterInfoImpl(hkReferencedObject* a_body);                                                  // 17
 		virtual void                    SetRigidBodyCollisionFilterInfoImpl(hkReferencedObject* a_body, std::uint32_t a_filterInfo);                      // 18
 		virtual void                    DisableRigidBodyCollisionImpl(hkReferencedObject* a_bodyA, hkReferencedObject* a_bodyB, std::int32_t a_disable);  // 19
-		virtual void                    Unk_1A();                                                                                                         // 1A
-		virtual void                    Unk_1B();                                                                                                         // 1B
+		virtual std::uint64_t*          GetRigidBodyPropertyImpl(std::uint64_t* a_value, hkReferencedObject* a_body, std::uint16_t a_key);                // 1A - fills a_value and returns it, 0 without the property: hkbnpPhysicsInterface has 1403 (the mass) and 1404
+		virtual void                    SetRigidBodyPropertyImpl(hkReferencedObject* a_body, std::uint16_t a_key, const void* a_value);                   // 1B
 		virtual void                    CreateConstraintImpl(hkbConstraintSetup& a_setup, hkbConstraintInstanceSetup& a_instanceSetup);                   // 1C
 		virtual void                    RemoveConstraintImpl(hkReferencedObject* a_constraint);                                                           // 1D
 	};
@@ -145,6 +145,26 @@ namespace RE
 			using func_t = decltype(&hkbnpRagdollInterface::SetRigidBodyDisabled);
 			static REL::Relocation<func_t> func{ REL::RelocationID(742339, 2258496) };  // VR: tested
 			return func(this, a_body, a_disabled);
+		}
+
+		/**
+		 * The mass a bone's body has in its file, 0 for a body that isn't the ragdoll's.
+		 */
+		[[nodiscard]] float GetOriginalMassOfBody(hknpBodyId a_bodyId) const
+		{
+			using func_t = decltype(&hkbnpRagdollInterface::GetOriginalMassOfBody);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1550916, 2258503) };  // VR: checked
+			return func(this, a_bodyId);
+		}
+
+		/**
+		 * What SetRigidBodyDisabled set for the bone.
+		 */
+		[[nodiscard]] bool IsRigidBodyDisabled(hknpBodyId a_bodyId) const
+		{
+			using func_t = decltype(&hkbnpRagdollInterface::IsRigidBodyDisabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1432816, 2258497) };  // VR: checked
+			return func(this, a_bodyId);
 		}
 
 		// members

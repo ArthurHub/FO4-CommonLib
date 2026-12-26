@@ -34,10 +34,22 @@
 //   // Whether a body is active (not sleeping) is a flag of the body: hknpCollisionFlagsEnum::kIsActive
 
 #include "RE/Havok/hkBaseTypes.h"
+#include "RE/Havok/hkMatrix3.h"
+#include "RE/Havok/hkSimdFloat.h"
 #include "RE/Havok/hkVector4.h"
+#include "RE/Havok/hknpBodyId.h"
 
 namespace RE
 {
+	class hkAabb;
+	class hkIntSpaceUtil;
+	class hknpShape;
+	class hknpSimulationThreadContext;
+	class hknpWorld;
+	struct hknpBody;
+	struct hknpBodyQuality;
+	struct hknpSolverInfo;
+
 	/// hknpMotion — per-motion data stored in the world's motion array.
 	///
 	/// Memory layout: 0x80 bytes per motion (stride confirmed via Ghidra).
@@ -145,6 +157,76 @@ namespace RE
 		hkVector4f previousStepAngularVelocity;  // 70
 
 		/**
+		 * The matrix that turns a change of velocity wanted at a point of the world into the impulse for it.
+		 */
+		void BuildEffMassMatrixAt(const hkVector4f& a_point, hkMatrix3f& a_matrix) const
+		{
+			using func_t = decltype(&hknpMotion::BuildEffMassMatrixAt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(24447, 2258606) };  // VR: checked
+			return func(this, a_point, a_matrix);
+		}
+
+		/**
+		 * The angular velocity in the world's axes; the member angularVelocity is in the body's own.
+		 */
+		void GetAngularVelocity(hkVector4f& a_velocity) const
+		{
+			using func_t = decltype(&hknpMotion::GetAngularVelocity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(733049, 2258597) };  // VR: checked
+			return func(this, a_velocity);
+		}
+
+		/**
+		 * The inverse of the inertia in the world's axes.
+		 */
+		void GetInverseInertiaWorld(hkMatrix3f& a_inertia) const
+		{
+			using func_t = decltype(&hknpMotion::GetInverseInertiaWorld);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1012269, 2258595) };  // VR: checked
+			return func(this, a_inertia);
+		}
+
+		/**
+		 * Takes back the part of the last step after a_fraction: hknpWorld::ReintegrateBody does it and moves the bodies.
+		 */
+		void Reintegrate(const hkSimdFloat32& a_fraction, const hkSimdFloat32& a_deltaTime)
+		{
+			using func_t = decltype(&hknpMotion::Reintegrate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(822946, 2258605) };  // VR: checked
+			return func(this, a_fraction, a_deltaTime);
+		}
+
+		/**
+		 * Sets the angular velocity from one in the world's axes. It doesn't wake the body: hknpWorld has a setter that does.
+		 */
+		void SetAngularVelocity(const hkVector4f& a_velocity)
+		{
+			using func_t = decltype(&hknpMotion::SetAngularVelocity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1462033, 2258602) };  // VR: checked
+			return func(this, a_velocity);
+		}
+
+		/**
+		 * Gives the body the impulse at a point of the world that makes the point move with a_velocity.
+		 */
+		void SetPointVelocity(const hkVector4f& a_velocity, const hkVector4f& a_point)
+		{
+			using func_t = decltype(&hknpMotion::SetPointVelocity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(79963, 2258601) };  // VR: checked
+			return func(this, a_velocity, a_point);
+		}
+
+		/**
+		 * Sets the velocities so that a_point of the world moves with a_linear while the body turns with a_angular.
+		 */
+		void SetVelocities(const hkVector4f& a_linear, const hkVector4f& a_angular, const hkVector4f& a_point)
+		{
+			using func_t = decltype(&hknpMotion::SetVelocities);
+			static REL::Relocation<func_t> func{ REL::RelocationID(664114, 2258603) };  // VR: checked
+			return func(this, a_linear, a_angular, a_point);
+		}
+
+		/**
 		 * The world velocity of a world-space point of the body, its spin included. Havok units.
 		 */
 		void getPointVelocity(const hkVector4f& a_point, hkVector4f& a_velocity) const
@@ -162,4 +244,51 @@ namespace RE
 
 	/// Helper: stride between bodies in the world's body array.
 	inline constexpr std::size_t kHknpBodyStride = 0x90;
+
+	/**
+	 * How the engine moves motions and their bodies on: the last part of a step.
+	 */
+	namespace hknpMotionUtil
+	{
+		/**
+		 * Moves and turns a motion for a time: the angular velocity is in the body's axes, as the member is.
+		 */
+		inline void IntegrateMotionTransform(const hkVector4f& a_linearVelocity, const hkVector4f& a_angularVelocity, const hkSimdFloat32& a_deltaTime, hknpMotion* a_motion)
+		{
+			using func_t = decltype(&IntegrateMotionTransform);
+			static REL::Relocation<func_t> func{ REL::RelocationID(210141, 2258637) };  // VR: checked
+			return func(a_linearVelocity, a_angularVelocity, a_deltaTime, a_motion);
+		}
+
+		/**
+		 * Puts a body where its motion is, and gives it the box the next broadphase uses.
+		 */
+		inline void UpdateBodyAfterMotionIntegration(hknpWorld* a_world, hknpBodyId a_bodyId)
+		{
+			using func_t = decltype(&UpdateBodyAfterMotionIntegration);
+			static REL::Relocation<func_t> func{ REL::RelocationID(901006, 2258638) };  // VR: checked
+			return func(a_world, a_bodyId);
+		}
+
+		/**
+		 * The box of the shape where the body will be after a_deltaTime at its velocity.
+		 */
+		inline void CalcFutureAabb(const hknpBody& a_body, const hknpShape* a_shape, const hknpMotion& a_motion, const hkSimdFloat32& a_deltaTime, hkAabb* a_box)
+		{
+			using func_t = decltype(&CalcFutureAabb);
+			static REL::Relocation<func_t> func{ REL::RelocationID(226922, 2258633) };  // VR: checked
+			return func(a_body, a_shape, a_motion, a_deltaTime, a_box);
+		}
+
+		/**
+		 * The transforms and boxes of the active bodies after the solver, on the physics' threads: the end of the solve, for a
+		 * batch of bodies at a time.
+		 */
+		inline void UpdateAllBodies(hknpSimulationThreadContext* a_context, const hknpBodyId* a_bodyIds, std::int32_t a_numBodies, hknpBody* a_bodies, hknpMotion* a_motions, const hknpBodyQuality* a_qualities, const hknpSolverInfo& a_solverInfo, const hkIntSpaceUtil& a_intSpaceUtil)
+		{
+			using func_t = decltype(&UpdateAllBodies);
+			static REL::Relocation<func_t> func{ REL::RelocationID(472788, 2258639) };  // VR: checked
+			return func(a_context, a_bodyIds, a_numBodies, a_bodies, a_motions, a_qualities, a_solverInfo, a_intSpaceUtil);
+		}
+	}
 }

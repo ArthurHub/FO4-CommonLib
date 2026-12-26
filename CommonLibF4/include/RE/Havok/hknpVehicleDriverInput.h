@@ -5,6 +5,8 @@
 
 namespace RE
 {
+	class hknpVehicleInstance;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -31,10 +33,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDefaultAnalogDriverInput };
 
 		// add
-		virtual void Unk_05();             // 05
-		virtual void Unk_06();             // 06
-		virtual void Unk_07();             // 07
-		virtual void CalcSteeringInput();  // 08 - PDB: hknpVehicleDefaultAnalogDriverInput::calcSteeringInput(float,hknpVehicleInstance*,hknpVehicleDriverInputAnalogStatus*,hknpVehicleDriverInput::FilteredDriverInputOutput&)
+		virtual float  CalcAcceleratorInput(float a_deltaTime, const hknpVehicleInstance* a_vehicle, const void* a_deviceStatus, void* a_filteredDriverInput) const;  // 05
+		virtual float  CalcBrakeInput(float a_deltaTime, const hknpVehicleInstance* a_vehicle, const void* a_deviceStatus, void* a_filteredDriverInput) const;        // 06
+		virtual hkBool CalcTryingToReverse(float a_deltaTime, const hknpVehicleInstance* a_vehicle, const void* a_deviceStatus, void* a_filteredDriverInput);         // 07
+		virtual void   CalcSteeringInput();                                                                                                                           // 08 - PDB: hknpVehicleDefaultAnalogDriverInput::calcSteeringInput(float,hknpVehicleInstance*,hknpVehicleDriverInputAnalogStatus*,hknpVehicleDriverInput::FilteredDriverInputOutput&)
 
 		// members
 		float  slopeChangePointX;  // 10

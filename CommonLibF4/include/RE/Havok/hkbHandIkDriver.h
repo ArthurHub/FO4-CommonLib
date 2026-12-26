@@ -1,11 +1,12 @@
 #pragma once
 
+#include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 
 namespace RE
 {
 	/**
-	 * A hkReferencedObject of the engine's. Its fields are not mapped.
+	 * A hkReferencedObject of the engine's.
 	 */
 	class __declspec(novtable) hkbHandIkDriver :
 		public hkReferencedObject  // 00
@@ -15,7 +16,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbHandIkDriver };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		hkArray<std::byte> internalHandData;  // 10 - what the driver keeps for each hand
+		bool               isSetUp;           // 20 - Reset clears it
+		std::uint8_t       pad21[7];          // 21
 	};
 	static_assert(sizeof(hkbHandIkDriver) == 0x28);
 }

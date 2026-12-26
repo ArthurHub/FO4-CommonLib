@@ -2,6 +2,14 @@
 
 namespace RE
 {
+	class hknpCollisionCacheStream;
+	class hknpCollisionCacheWriter;
+	class hknpSimulationThreadContext;
+	struct hknpCdBodyBase;
+	struct hknpCollisionCache;
+	struct hknpCompositeCollisionCache;
+	struct hknpModifierSharedData;
+
 	/**
 	 * Collides the pairs of one collision cache type: hknpModifierManager::collisionDetectors.
 	 */
@@ -14,9 +22,9 @@ namespace RE
 		virtual ~hknpCollisionDetector();  // 00
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
+		virtual void Unk_01();                                                                                                                                                                                                                                                                                                  // 01
+		virtual void DestructCollisionCache(hknpSimulationThreadContext& a_context, hknpModifierSharedData& a_shared, hknpCollisionCache* a_cache, hknpCollisionCacheStream* a_childStream, hknpCollisionCacheStream* a_otherChildStream, hknpCdBodyBase* a_bodyA, hknpCdBodyBase* a_bodyB, std::int32_t a_reason);             // 02 - PDB: hknpConvexConvexCollisionDetector::destructCollisionCache; raises the manifold destroyed callbacks
+		virtual void DestructCollisionCacheAndJacobian(hknpSimulationThreadContext& a_context, hknpModifierSharedData& a_shared, hknpCollisionCache* a_cache, hknpCollisionCacheStream* a_childStream, hknpCollisionCacheStream* a_otherChildStream, hknpCdBodyBase* a_bodyA, hknpCdBodyBase* a_bodyB, std::int32_t a_reason);  // 03 - as 02, after it switched off the contacts of the cache's jacobian in this step
 
 		// members
 		std::int32_t  type;   // 08 - its collision cache type
@@ -35,9 +43,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpCompositeCollisionDetector };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void Collide();                                                                                                                                                                                                                                               // 04 - the pair's parts, into its child caches; it takes 13 arguments, not settled
+		virtual void MoveAndConsumeChildCachesZeroJacobianPointers(hknpSimulationThreadContext& a_context, hknpCompositeCollisionCache* a_cache, hknpCollisionCacheStream* a_childStream, hknpCollisionCacheStream* a_otherChildStream, hknpCollisionCacheWriter* a_writer);  // 05 - PDB name
+		virtual void MoveChildCachesWithoutConsuming(hknpSimulationThreadContext& a_context, hknpCompositeCollisionCache* a_cache, hknpCollisionCacheWriter* a_writer);                                                                                                       // 06 - PDB name
 	};
 	static_assert(sizeof(hknpCompositeCollisionDetector) == 0x10);
 

@@ -131,16 +131,16 @@ namespace RE
 		virtual ~bhkIWorldStepListener();  // 00
 
 		// add
-		virtual void BeforeWholePhysicsUpdate_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph);         // 01
-		virtual void BeforeWholePhysicsUpdate_FinishImpl();                                                               // 02
-		virtual void Unk_03();                                                                                            // 03
-		virtual void Unk_04();                                                                                            // 04
-		virtual void Unk_05();                                                                                            // 05
-		virtual void BetweenPhysicsCollideAndSolve_FinishImpl(hknpSolverData* a_solverData, float a_unk2, float a_unk3);  // 06 - RENAMED: was Unk_06(); the PDB's name and arguments (bhkCharRigidBodyManager's)
-		virtual void Unk_07();                                                                                            // 07
-		virtual void Unk_08();                                                                                            // 08
-		virtual void AfterWholePhysicsUpdate_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph);          // 09
-		virtual void Unk_0A();                                                                                            // 0A
+		virtual void BeforeWholePhysicsUpdate_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph);                                                                        // 01
+		virtual void BeforeWholePhysicsUpdate_FinishImpl();                                                                                                                              // 02
+		virtual void BeforePhysicsStep_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph, float a_fraction, float a_substep);                                            // 03 - before each substep; a_fraction is how much of the update's time is over at its end, 0 to 1
+		virtual void BeforePhysicsStep_FinishImpl(float a_fraction, float a_substep);                                                                                                    // 04
+		virtual void BetweenPhysicsCollideAndSolve_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph, hknpSolverData* a_solverData, float a_fraction, float a_substep);  // 05
+		virtual void BetweenPhysicsCollideAndSolve_FinishImpl(hknpSolverData* a_solverData, float a_fraction, float a_substep);                                                          // 06 - RENAMED: was Unk_06(); the PDB's name and arguments (bhkCharRigidBodyManager's)
+		virtual void AfterPhysicsStep_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph, float a_fraction, float a_substep);                                             // 07 - after each substep
+		virtual void AfterPhysicsStep_FinishImpl(float a_fraction, float a_substep);                                                                                                     // 08
+		virtual void AfterWholePhysicsUpdate_GenerateGraphImpl(std::int32_t a_numThreads, hkTaskGraph* a_graph);                                                                         // 09
+		virtual void AfterWholePhysicsUpdate_FinishImpl();                                                                                                                               // 0A
 
 		// members
 		BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>>>* deferredReleaseColObjs;  // 08
@@ -500,6 +500,37 @@ namespace RE
 			return func(this, NI_TO_HK<hkVector4f>(a_origin));
 		}
 
+		/**
+		 * Moves the bodies under a_object to where their nodes are. Without a_always only when its BSXFlags say that
+		 * it has some; false when nothing was done.
+		 */
+		static bool UpdatePosition(NiAVObject* a_object, bool a_arg2, bool a_always)
+		{
+			using func_t = decltype(&bhkWorld::UpdatePosition);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1580552, 2277724) };  // VR: checked
+			return func(a_object, a_arg2, a_always);
+		}
+
+		/**
+		 * Has a_listener told of bodies that are added or destroyed. A world has one. It takes the write lock.
+		 */
+		void AddTrapListener(bhkTrapListener* a_listener)
+		{
+			using func_t = decltype(&bhkWorld::AddTrapListener);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1343159, 2277708) };  // VR: checked
+			return func(this, a_listener);
+		}
+
+		/**
+		 * Where the middle of the world is, in game units.
+		 */
+		void GetOrigin(NiPoint3& a_origin) const
+		{
+			using func_t = decltype(&bhkWorld::GetOrigin);
+			static REL::Relocation<func_t> func{ REL::RelocationID(666328, 2277705) };  // VR: checked
+			return func(this, a_origin);
+		}
+
 		// members
 		hkRefPtr<hkTaskQueue>                               taskQueue;                 // 010
 		BSTArray<bhkIWorldStepListener*>                    stepListenerA;             // 018
@@ -609,6 +640,97 @@ namespace RE
 			using func_t = decltype(&ScaleShape);
 			static REL::Relocation<func_t> func{ REL::RelocationID(401718, 2278116) };  // VR: tested
 			return func(a_shape, a_scale);
+		}
+
+		/**
+		 * The mass of all bodies under a_object and the middle of it, in Havok's units.
+		 */
+		inline void CalculateTotalCenterOfMass(NiAVObject* a_object, hkVector4f& a_centerOfMass, float& a_mass)
+		{
+			using func_t = decltype(&CalculateTotalCenterOfMass);
+			static REL::Relocation<func_t> func{ REL::RelocationID(600660, 2278090) };  // VR: checked
+			return func(a_object, a_centerOfMass, a_mass);
+		}
+
+		/**
+		 * Makes one rigid body of all under a_object, as the game does with what is held or carried: the constraints between them
+		 * are turned off.
+		 */
+		inline void AttachCollisionObjects(NiAVObject* a_object, std::int32_t a_massMode)
+		{
+			using func_t = decltype(&AttachCollisionObjects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(421544, 2278111) };  // VR: checked
+			return func(a_object, a_massMode);
+		}
+
+		/**
+		 * Undoes AttachCollisionObjects: the bodies move by themselves again and their constraints are back.
+		 */
+		inline void DetachCollisionObjects(NiAVObject* a_object, std::int32_t a_massMode)
+		{
+			using func_t = decltype(&DetachCollisionObjects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(539623, 2278112) };  // VR: checked
+			return func(a_object, a_massMode);
+		}
+
+		/**
+		 * Hands the collision object of a_from, and those of its children, to a_to and its children in the same order.
+		 */
+		inline void MoveCollisionToNewObject(NiAVObject* a_from, NiAVObject* a_to)
+		{
+			using func_t = decltype(&MoveCollisionToNewObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(745994, 2278101) };  // VR: checked
+			return func(a_from, a_to);
+		}
+
+		/**
+		 * The highest of a_object and its parents up to a_top that has a collision object, or a_top when none has.
+		 */
+		[[nodiscard]] inline NiAVObject* FindRootCollisionObject(NiAVObject* a_object, NiAVObject* a_top)
+		{
+			using func_t = decltype(&FindRootCollisionObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(573142, 2278100) };  // VR: checked
+			return func(a_object, a_top);
+		}
+
+		/**
+		 * Sets the collision layer and the system group of the bodies under a_object; 0 leaves either as it is.
+		 */
+		inline void SetLayerAndGroup(NiAVObject* a_object, COL_LAYER a_layer, std::uint32_t a_group)
+		{
+			using func_t = decltype(&SetLayerAndGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(9899, 2278106) };  // VR: checked
+			return func(a_object, a_layer, a_group);
+		}
+
+		/**
+		 * The bodies that hang together with a_bodyId, by a shared motion or by constraints, and all that hang on those.
+		 */
+		inline void GatherAttachedAndConstrainedSystemBodies(hknpBSWorld& a_world, hknpBodyId a_bodyId, hkArray<hknpBodyId>& a_bodyIds)
+		{
+			using func_t = decltype(&GatherAttachedAndConstrainedSystemBodies);
+			static REL::Relocation<func_t> func{ REL::RelocationID(775121, 2278115) };  // VR: checked
+			return func(a_world, a_bodyId, a_bodyIds);
+		}
+
+		/**
+		 * The mass of all bodies that share a_bodyId's motion, each as its file has it.
+		 */
+		[[nodiscard]] inline float ComputeAttachedBodySystemMass(hknpBSWorld& a_world, hknpBodyId a_bodyId)
+		{
+			using func_t = decltype(&ComputeAttachedBodySystemMass);
+			static REL::Relocation<func_t> func{ REL::RelocationID(608304, 2278110) };  // VR: checked
+			return func(a_world, a_bodyId);
+		}
+
+		/**
+		 * How many triangles a shape has, with all parts of a compound.
+		 */
+		[[nodiscard]] inline std::int32_t GetTriangleCountOfShape(const hknpShape& a_shape)
+		{
+			using func_t = decltype(&GetTriangleCountOfShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(478279, 2278119) };  // VR: checked
+			return func(a_shape);
 		}
 	}
 
