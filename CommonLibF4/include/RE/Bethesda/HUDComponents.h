@@ -196,11 +196,78 @@ namespace RE
 			return func(this, a_state);
 		}
 
+		/**
+		 * Takes the selected row's item for the player, as the activate button does: theft and its alarm included. The name is
+		 * FO4-CommonLib's.
+		 */
+		void TakeSelectedItem()
+		{
+			using func_t = decltype(&HUDQuickContainerDataModel::TakeSelectedItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(1401485, 2221653, 0xA951D0) };  // VR: checked
+			return func(this);
+		}
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		/**
+		 * Moves the selection up a row. a_hand is the controller that gets the haptic tick, 3 for none. The name is FO4-CommonLib's.
+		 */
+		void SelectPrevious(std::uint32_t a_hand)
+		{
+			using func_t = decltype(&HUDQuickContainerDataModel::SelectPrevious);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xA95A10) };  // VR: checked
+			return func(this, a_hand);
+		}
+#elif !defined(FALLOUT_CROSS_VR)
+		/**
+		 * Moves the selection up a row. The name is FO4-CommonLib's.
+		 */
+		void SelectPrevious()
+		{
+			using func_t = decltype(&HUDQuickContainerDataModel::SelectPrevious);
+			static REL::Relocation<func_t> func{ REL::VariantID(334609, 2221655, 0) };  // VR: broken (VR's takes the hand too)
+			return func(this);
+		}
+#endif
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		/**
+		 * Moves the selection down a row. a_hand is the controller that gets the haptic tick, 3 for none. The name is FO4-CommonLib's.
+		 */
+		void SelectNext(std::uint32_t a_hand)
+		{
+			using func_t = decltype(&HUDQuickContainerDataModel::SelectNext);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xA95AB0) };  // VR: checked
+			return func(this, a_hand);
+		}
+#elif !defined(FALLOUT_CROSS_VR)
+		/**
+		 * Moves the selection down a row. The name is FO4-CommonLib's.
+		 */
+		void SelectNext()
+		{
+			using func_t = decltype(&HUDQuickContainerDataModel::SelectNext);
+			static REL::Relocation<func_t> func{ REL::VariantID(241368, 2221656, 0) };  // VR: broken (VR's takes the hand too)
+			return func(this);
+		}
+#endif
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		std::byte unk10[0x360];  // 010
+		std::byte       unk10[0xC0];   // 010
+		ObjectRefHandle container;     // 0D0 - whose items it shows
+		std::byte       unkD4[0x274];  // 0D4
+		std::int32_t    firstRow;      // 348 - the topmost row on screen
+		std::int32_t    selectedRow;   // 34C
+		std::int32_t    numRows;       // 350
+		std::byte       unk354[0x1C];  // 354
 #else
-		std::byte unk10[0x278];  // 010
+		std::byte       unk10[0xC0];   // 010
+		ObjectRefHandle container;     // 0D0 - whose items it shows
+		std::byte       unkD4[0x19C];  // 0D4
+		std::int32_t    firstRow;      // 270 - the topmost row on screen
+		std::int32_t    selectedRow;   // 274
+		std::int32_t    numRows;       // 278
+		std::byte       unk27C[0xC];   // 27C
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)

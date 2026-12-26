@@ -222,6 +222,16 @@ namespace RE
 				return func(this, a_item);
 			}
 
+			/**
+			 * Whether an item has power: it makes its own, or its grid lists it as powered.
+			 */
+			[[nodiscard]] bool IsPowered(TESObjectREFR& a_item)
+			{
+				using func_t = decltype(&ExtraData::IsPowered);
+				static REL::Relocation<func_t> func{ REL::RelocationID(399664, 2195001) };  // VR: checked
+				return func(this, a_item);
+			}
+
 			// members
 			PowerUtils::PowerGrid*               currentPowerGrid;  // 18
 			BSTArray<PowerUtils::PowerGrid*>     powerGrid;         // 20
@@ -1505,6 +1515,26 @@ namespace RE
 			using func_t = decltype(&UpdateItemPositions);
 			static REL::Relocation<func_t> func{ REL::VariantID(920562, 2194901, 0x1FE6B0) };  // VR: checked
 			return func();
+		}
+
+		/**
+		 * How much of the settlement's build budget is used, from 0 to 1: the larger of its triangles' and its draw calls'.
+		 */
+		[[nodiscard]] inline float GetBudgetFraction()
+		{
+			using func_t = decltype(&GetBudgetFraction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1282871, 2194881) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Whether an item of a workshop can be scrapped or stored now. With a_notSelectable true only for one the player can't select.
+		 */
+		[[nodiscard]] inline bool CanScrapPlacementRef(TESObjectREFR* a_workshop, TESObjectREFR* a_item, bool a_notSelectable)
+		{
+			using func_t = decltype(&CanScrapPlacementRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(552874, 2195191) };  // VR: checked
+			return func(a_workshop, a_item, a_notSelectable);
 		}
 	}
 

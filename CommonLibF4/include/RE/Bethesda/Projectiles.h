@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSTArray.h"
@@ -275,6 +276,8 @@ namespace RE
 			return func(a_hit, a_filter, a_projectile, a_body);
 		}
 
+		class Manager;
+
 		// members
 		BSTArray<ImpactData>                                   impacts;              // 110
 		NiTransform                                            followOffset;         // 130
@@ -523,6 +526,34 @@ namespace RE
 #else
 	static_assert(sizeof(ConeProjectile) == 0x2B0);
 #endif
+
+	struct ProjectileBeginUpdateEvent;
+
+	/**
+	 * Every projectile there is, updated from here once a frame. Hold the lock to go through the lists.
+	 */
+	class Projectile::Manager
+	{
+	public:
+		/**
+		 * The game's one manager; null before the game has started it.
+		 */
+		[[nodiscard]] static Manager* GetSingleton()
+		{
+			static REL::Relocation<Manager**> singleton{ REL::RelocationID(338227, 2689132, 338227, 4796418) };  // VR: checked
+			return *singleton;
+		}
+
+		// members
+		std::uint64_t                              unk00;        // 00
+		BSTArray<NiPointer<Projectile>>            unlimited;    // 08
+		BSTArray<NiPointer<Projectile>>            limited;      // 20 - those that count against the game's limit of projectiles
+		BSTArray<NiPointer<Projectile>>            pending;      // 38 - new since the last update
+		BSSpinLock                                 lock;         // 50
+		BSTArray<void*>                            unk58;        // 58
+		BSTEventSource<ProjectileBeginUpdateEvent> beginUpdate;  // 70 - a projectile that begins its first update
+	};
+	static_assert(sizeof(Projectile::Manager) == 0xC8);
 
 	class __declspec(novtable) BarrierProjectile :
 		public Projectile  // 000

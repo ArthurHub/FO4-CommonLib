@@ -1364,6 +1364,17 @@ namespace RE
 			return REL::Module::IsVR() ? std::addressof(REL::RelocateMember<BSTEventSource<SecondaryPickRefUpdateEvent>>(this, 0x630)) : nullptr;
 		}
 
+		/**
+		 * Has the player walk to a piece of furniture and use it, as its activation does. False, with a message, when it is taken. The name is
+		 * FO4-CommonLib's.
+		 */
+		bool UseFurniture(TESObjectREFR* a_furniture)
+		{
+			using func_t = decltype(&PlayerCharacter::UseFurniture);
+			static REL::Relocation<func_t> func{ REL::VariantID(1340894, 2232956, 0xF0BB30) };  // VR: checked
+			return func(this, a_furniture);
+		}
+
 		// members
 #ifdef ENABLE_FALLOUT_VR
 		// f4sevr-port: VR layout, read out of Fallout4VR.exe 1.2.72's PlayerCharacter ctor (0xEED4F0),

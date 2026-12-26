@@ -789,6 +789,26 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Goes to the iron sights' camera state, which is what aiming in first person does. The name is FO4-CommonLib's.
+		 */
+		void StartIronSightsMode()
+		{
+			using func_t = decltype(&PlayerCamera::StartIronSightsMode);
+			static REL::Relocation<func_t> func{ REL::VariantID(290338, 2248370, 0x12CCD50) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Leaves the iron sights' camera state for the one before it. The name is FO4-CommonLib's.
+		 */
+		void StopIronSightsMode()
+		{
+			using func_t = decltype(&PlayerCamera::StopIronSightsMode);
+			static REL::Relocation<func_t> func{ REL::VariantID(636194, 2248371, 0x12CCDE0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		ActorHandle                                                          cameraTarget;                        // 064
 		BSTSmallArray<BSTSmartPointer<TESCameraState>, CameraStates::kTotal> tempReturnStates;                    // 068

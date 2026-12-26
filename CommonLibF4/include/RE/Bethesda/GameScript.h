@@ -562,6 +562,46 @@ namespace RE
 			};
 			static_assert(sizeof(TerminalFragments) == 0x38);
 
+			/**
+			 * The script function a quest runs for an entry of a stage's log. False when it has none.
+			 */
+			bool GetQuestFragment(std::uint32_t a_questID, std::uint32_t a_stage, std::uint32_t a_item, BSFixedString& a_script, BSFixedString& a_function)
+			{
+				using func_t = decltype(&FragmentSystem::GetQuestFragment);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1172553, 2249900) };  // VR: checked
+				return func(this, a_questID, a_stage, a_item, a_script, a_function);
+			}
+
+			/**
+			 * Has a quest run a script function when that entry of a stage's log is reached.
+			 */
+			void SetQuestFragment(std::uint32_t a_questID, std::uint32_t a_stage, std::uint32_t a_item, const BSFixedString& a_script, const BSFixedString& a_function)
+			{
+				using func_t = decltype(&FragmentSystem::SetQuestFragment);
+				static REL::Relocation<func_t> func{ REL::RelocationID(868093, 2249899) };  // VR: checked
+				return func(this, a_questID, a_stage, a_item, a_script, a_function);
+			}
+
+			/**
+			 * Has a line of dialogue run a script function when it begins.
+			 */
+			void SetTopicInfoBeginFragment(std::uint32_t a_infoID, const BSFixedString& a_script, const BSFixedString& a_function)
+			{
+				using func_t = decltype(&FragmentSystem::SetTopicInfoBeginFragment);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1131170, 2249901) };  // VR: checked
+				return func(this, a_infoID, a_script, a_function);
+			}
+
+			/**
+			 * Has a line of dialogue run a script function when it ends.
+			 */
+			void SetTopicInfoEndFragment(std::uint32_t a_infoID, const BSFixedString& a_script, const BSFixedString& a_function)
+			{
+				using func_t = decltype(&FragmentSystem::SetTopicInfoEndFragment);
+				static REL::Relocation<func_t> func{ REL::RelocationID(146834, 2249902) };  // VR: checked
+				return func(this, a_infoID, a_script, a_function);
+			}
+
 			// members
 			BSTHashMap<std::uint32_t, BSTSmartPointer<QuestFragments>>        questFragments;              // 000
 			BSSpinLock                                                        kQuestFragmentSpinLock;      // 030

@@ -69,6 +69,15 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether image space modifiers show at all, the console's switch for them.
+		 */
+		[[nodiscard]] static bool& GetEnabled()
+		{
+			static REL::Relocation<bool*> value{ REL::RelocationID(209788, 2661740) };  // VR: checked
+			return value.get()[0];
+		}
+
 		// members
 		float                 strength;  // 10
 		NiPointer<NiAVObject> target;    // 18

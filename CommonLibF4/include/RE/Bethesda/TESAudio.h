@@ -10,6 +10,8 @@
 
 namespace RE
 {
+	class BGSSoundDescriptorForm;
+
 	class BGSAcousticSpace;
 	class BGSReverbParameters;
 	class BGSScene;
@@ -484,6 +486,16 @@ namespace RE
 			using func_t = decltype(&UpdateTimeSensitiveAudio);
 			static REL::Relocation<func_t> func{ REL::RelocationID(455408, 2226932) };  // VR: tested
 			return func();
+		}
+
+		/**
+		 * The sound of an activation that does nothing. The name is FO4-CommonLib's; the game sets it once, from a default object.
+		 */
+		inline void SetNoActivationSound(BGSSoundDescriptorForm* a_sound)
+		{
+			using func_t = decltype(&SetNoActivationSound);
+			static REL::Relocation<func_t> func{ REL::VariantID(906805, 2226961, 0xCD5BD0) };  // VR: checked
+			return func(a_sound);
 		}
 	}
 }

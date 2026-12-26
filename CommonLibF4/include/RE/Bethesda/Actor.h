@@ -25,6 +25,10 @@
 
 namespace RE
 {
+	class BGSImpactDataSet;
+	class BGSTextureSet;
+	class DetectionListener;
+
 	class PackageTarget;
 	class IAIWorldLocation;
 	enum class DIALOGUE_SUBTYPE;
@@ -2059,6 +2063,16 @@ namespace RE
 			using func_t = decltype(&AIProcess::CloseEyesInstantly);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1259491, 2232477) };  // VR: checked
 			return func(this, a_actor);
+		}
+
+		/**
+		 * Whether the animations an actor needs to stand and fight have loaded; asks for them with that priority otherwise.
+		 */
+		[[nodiscard]] bool AreInitialSubGraphsLoaded(Actor& a_actor, IO_TASK_PRIORITY a_priority)
+		{
+			using func_t = decltype(&AIProcess::AreInitialSubGraphsLoaded);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1280327, 2231748) };  // VR: checked
+			return func(this, a_actor, a_priority);
 		}
 
 		// members
@@ -5265,6 +5279,46 @@ namespace RE
 			using func_t = decltype(&Actor::AddWeaponBlood);
 			static REL::Relocation<func_t> func{ REL::VariantID(1465002, 2230118, 0xDF6B10) };  // VR: checked
 			return func(this, a_damage, a_hit, a_target);
+		}
+
+		/**
+		 * The texture set of the blood decal a hit on a limb leaves with those impacts; null when the race has none.
+		 */
+		[[nodiscard]] BGSTextureSet* GetBloodDecalTexture(BGSImpactDataSet* a_impacts, BGSBodyPartDefs::LIMB_ENUM a_limb)
+		{
+			using func_t = decltype(&Actor::GetBloodDecalTexture);
+			static REL::Relocation<func_t> func{ REL::VariantID(225357, 2229597, 0xDC1ED0) };  // VR: checked
+			return func(this, a_impacts, a_limb);
+		}
+
+		/**
+		 * The model of the blood a hit on a limb sprays with those impacts; null when the race has none.
+		 */
+		[[nodiscard]] const char* GetBloodSprayModel(BGSImpactDataSet* a_impacts, BGSBodyPartDefs::LIMB_ENUM a_limb)
+		{
+			using func_t = decltype(&Actor::GetBloodSprayModel);
+			static REL::Relocation<func_t> func{ REL::VariantID(1009286, 2229598, 0xDC1F60) };  // VR: checked
+			return func(this, a_impacts, a_limb);
+		}
+
+		/**
+		 * The behavior graph's own bIsSprinting, which lags behind the actor's state.
+		 */
+		[[nodiscard]] bool GetGraphSprinting()
+		{
+			using func_t = decltype(&Actor::GetGraphSprinting);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1516567, 2230409) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Has a listener told of what this actor detects of a target. False when the actor has no process or can't know the target.
+		 */
+		bool AddDetectionListener(Actor* a_target, DetectionListener* a_listener, DETECTION_PRIORITY a_priority)
+		{
+			using func_t = decltype(&Actor::AddDetectionListener);
+			static REL::Relocation<func_t> func{ REL::RelocationID(439077, 2230185) };  // VR: checked
+			return func(this, a_target, a_listener, a_priority);
 		}
 
 		// members

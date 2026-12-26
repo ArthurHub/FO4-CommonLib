@@ -8,6 +8,8 @@
 
 namespace RE
 {
+	class TESModel;
+
 	enum class ENUM_LOD_MULT
 	{
 		kNone = 0x0,
@@ -183,6 +185,16 @@ namespace RE
 		public:
 			static constexpr auto RTTI{ RTTI::TESModelDB__TESQueuedHandles };
 			static constexpr auto VTABLE{ VTABLE::TESModelDB__TESQueuedHandles };
+
+			/**
+			 * Queues a form's model with its textures and material swap, to load in the background; the handles keep it loaded.
+			 */
+			void AddRequest(TESModel* a_model, const BSModelDB::DBTraits::ArgsType& a_args)
+			{
+				using func_t = decltype(&TESQueuedHandles::AddRequest);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1227170, 2192612) };  // VR: checked
+				return func(this, a_model, a_args);
+			}
 		};
 		static_assert(sizeof(TESQueuedHandles) == 0xD0);
 

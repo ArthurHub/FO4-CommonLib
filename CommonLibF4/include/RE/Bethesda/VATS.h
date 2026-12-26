@@ -1,11 +1,15 @@
 #pragma once
 
 #include "RE/Bethesda/BGSBodyPartDefs.h"
+#include "RE/Bethesda/BSGeometrySegmentData.h"
+#include "RE/Bethesda/BSGraphics.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/Events.h"
+#include "RE/Bethesda/MemoryManager.h"
+#include "RE/NetImmerse/NiAVObject.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
@@ -330,6 +334,132 @@ namespace RE
 #else
 	static_assert(sizeof(VATS) == 0xD8);
 #endif
+
+	/**
+	 * Objects drawn with VATS's highlight: Create one, hand it to VatsEffectControl::AddTarget and keep it to take the highlight off again.
+	 */
+	class VatsEffectTarget :
+		public BSIntrusiveRefCounted  // 00
+	{
+	public:
+		/**
+		 * The segments a part of the target showed before the highlight picked its own.
+		 */
+		struct GeometrySegmentState
+		{
+		public:
+			// members
+			NiPointer<NiAVObject>     geometry;  // 00
+			BSGeometrySegmentFlagData flags;     // 08
+		};
+		static_assert(sizeof(GeometrySegmentState) == 0x40);
+
+		F4_HEAP_REDEFINE_NEW(VatsEffectTarget);
+
+		/**
+		 * A new target of one object; null when the heap has no room.
+		 */
+		[[nodiscard]] static BSTSmartPointer<VatsEffectTarget> Create(NiAVObject* a_object)
+		{
+			auto* target = malloc<VatsEffectTarget>();
+			return BSTSmartPointer<VatsEffectTarget>(target ? target->ctor(a_object) : nullptr);
+		}
+
+		~VatsEffectTarget()
+		{
+			for (auto*& query : occlusionQueries) {
+				if (query) {
+					BSGraphics::Renderer::GetSingleton()->DestroyOcclusionQuery(query);
+					query = nullptr;
+				}
+			}
+		}
+
+		/**
+		 * Adds an object to the target.
+		 */
+		void AddTargetObject(const NiPointer<NiAVObject>& a_object)
+		{
+			using func_t = decltype(&VatsEffectTarget::AddTargetObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(886596, 2194798) };  // VR: checked
+			return func(this, a_object);
+		}
+
+		// members
+		BSTSmallArray<NiPointer<NiAVObject>, 4> objects;              // 08
+		BSGeometrySegmentFlagData               segments;             // 38 - what HighlightPart picked
+		BSTArray<GeometrySegmentState>          originalSegments;     // 70
+		BSGraphics::OcclusionQuery*             occlusionQueries[2];  // 88
+		std::int32_t                            occlusionResults[2];  // 98 - pixels seen, -1 until known
+		bool                                    partOnly;             // A0 - HighlightPart was called
+
+	private:
+		VatsEffectTarget* ctor(NiAVObject* a_object)
+		{
+			using func_t = decltype(&VatsEffectTarget::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(820921, 2194796) };  // VR: checked
+			return func(this, a_object);
+		}
+	};
+	static_assert(sizeof(VatsEffectTarget) == 0xA8);
+
+	/**
+	 * The one highlight of VATS, the workshop's selection and the examine menu's mods: a list of targets and a switch. A menu that uses it
+	 * clears the list.
+	 */
+	namespace VatsEffectControl
+	{
+		/**
+		 * Switches the highlight on. a_white draws it in white, as the workshop does, not in the HUD's color. The workshop passes true for
+		 * a_unk2, the examine menu false.
+		 */
+		inline void Enable(bool a_white, bool a_unk2)
+		{
+			using func_t = decltype(&Enable);
+			static REL::Relocation<func_t> func{ REL::VariantID(499745, 2194803, 0x1F5C70) };  // VR: checked
+			return func(a_white, a_unk2);
+		}
+
+		/**
+		 * Switches the highlight off.
+		 */
+		inline void Disable(bool a_clearTargets)
+		{
+			using func_t = decltype(&Disable);
+			static REL::Relocation<func_t> func{ REL::RelocationID(845361, 2194804) };  // VR: checked
+			return func(a_clearTargets);
+		}
+
+		/**
+		 * Highlights a target from now on, with the burst a new one starts with. It shows only while the highlight is on (Enable).
+		 */
+		inline void AddTarget(const BSTSmartPointer<VatsEffectTarget>& a_target)
+		{
+			using func_t = decltype(&AddTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(126855, 2194806) };  // VR: checked
+			return func(a_target);
+		}
+
+		/**
+		 * Takes the highlight off a target.
+		 */
+		inline void RemoveTarget(const BSTSmartPointer<VatsEffectTarget>& a_target)
+		{
+			using func_t = decltype(&RemoveTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1335846, 2194808) };  // VR: checked
+			return func(a_target);
+		}
+
+		/**
+		 * Takes the highlight off every target.
+		 */
+		inline void ClearTargets()
+		{
+			using func_t = decltype(&ClearTargets);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1415367, 2194809) };  // VR: checked
+			return func();
+		}
+	}
 
 	namespace VATSEvents
 	{

@@ -176,4 +176,16 @@ namespace RE
 		bool                                     unk60;          // 60
 	};
 	static_assert(sizeof(BSGeometrySegmentData::SharedData) == 0x68);
+
+	/**
+	 * Which segments of a skinned mesh to show, by the name of the bone each hides behind.
+	 */
+	class BSGeometrySegmentFlagData
+	{
+	public:
+		// members
+		BSTHashMap<std::uint32_t, BSFixedString> segmentBoneNames;  // 00 - by the segment's number
+		BSFixedString                            allSegments;       // 30 - for every segment without an entry
+	};
+	static_assert(sizeof(BSGeometrySegmentFlagData) == 0x38);
 }

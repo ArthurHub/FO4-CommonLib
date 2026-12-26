@@ -75,6 +75,8 @@ namespace RE
 		};
 		static_assert(sizeof(TextureHeader) == 0x8);
 
+		class OcclusionQuery;
+
 		class Texture
 		{
 		public:
@@ -1451,6 +1453,16 @@ namespace RE
 				using func_t = decltype(&Renderer::CreateEmptyTexture);
 				static REL::Relocation<func_t> func{ REL::VariantID(1024513, 2276912, 0x1D91390) };  // VR: checked
 				return func(this, a_width, a_height);
+			}
+
+			/**
+			 * Frees an occlusion query and the D3D query it holds.
+			 */
+			void DestroyOcclusionQuery(OcclusionQuery* a_query)
+			{
+				using func_t = decltype(&Renderer::DestroyOcclusionQuery);
+				static REL::Relocation<func_t> func{ REL::RelocationID(685800, 2276962) };  // VR: checked
+				return func(this, a_query);
 			}
 
 			// members

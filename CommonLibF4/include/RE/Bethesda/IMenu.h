@@ -2703,6 +2703,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether giving that item to the one pickpocketed plants a live explosive on them.
+		 */
+		[[nodiscard]] bool ShouldPlantExplosiveWeapon(const BGSInventoryItem& a_item)
+		{
+			using func_t = decltype(&ContainerMenu::ShouldPlantExplosiveWeapon);
+			static REL::Relocation<func_t> func{ REL::RelocationID(177585, 2248623) };  // VR: checked
+			return func(this, a_item);
+		}
+
 		// members
 		msvc::unique_ptr<BSGFxShaderFXTarget> pickpocketInfo_mc;         // 430, VR 450
 		std::uint32_t                         valueStolenFromContainer;  // 438, VR 458

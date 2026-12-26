@@ -91,6 +91,16 @@ namespace RE
 
 		F4_HEAP_REDEFINE_NEW(PackageLocation);
 
+		/**
+		 * Sets the radius; nothing for a type that has none.
+		 */
+		void SetRadius(std::uint32_t a_radius)
+		{
+			using func_t = decltype(&PackageLocation::SetRadius);
+			static REL::Relocation<func_t> func{ REL::RelocationID(494097, 2211917) };  // VR: checked
+			return func(this, a_radius);
+		}
+
 		// members
 		REX::EnumSet<PACK_LOC_TYPE, std::int8_t> type;             // 08
 		std::uint32_t                            radius;           // 0C - in game units; kNone, kCell and kEditorLocationCell have none

@@ -4801,6 +4801,26 @@ namespace RE
 			return func(this, a_race);
 		}
 
+		/**
+		 * Who opened or closed this door or container last, while it still moves; an empty handle otherwise.
+		 */
+		[[nodiscard]] ObjectRefHandle GetOpenCloseActivateRef()
+		{
+			using func_t = decltype(&ExtraDataList::GetOpenCloseActivateRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(980558, 2190328) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * What a placed leveled actor makes of the encounter's level: 1 and 0 without the extra data.
+		 */
+		void GetLevCreaMultiplier(float& a_multiplier, std::uint32_t& a_allBelowForce)
+		{
+			using func_t = decltype(&ExtraDataList::GetLevCreaMultiplier);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1578631, 2190331) };  // VR: checked
+			return func(this, a_multiplier, a_allBelowForce);
+		}
+
 		// members
 		BaseExtraList           extraData;    // 08
 		mutable BSReadWriteLock extraRWLock;  // 20

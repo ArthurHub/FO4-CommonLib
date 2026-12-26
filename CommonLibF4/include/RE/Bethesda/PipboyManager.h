@@ -303,6 +303,36 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Switches the Pip-Boy's 3D renderer on or off. The name is FO4-CommonLib's.
+		 */
+		void EnableRenderer(bool a_enable)
+		{
+			using func_t = decltype(&PipboyManager::EnableRenderer);
+			static REL::Relocation<func_t> func{ REL::VariantID(309057, 2225468, 0xC34340) };  // VR: checked
+			return func(this, a_enable);
+		}
+
+		/**
+		 * A scan line that runs down the Pip-Boy's picture. Nothing without the Pip-Boy's renderer. The name is FO4-CommonLib's.
+		 */
+		void TriggerVScan()
+		{
+			using func_t = decltype(&PipboyManager::TriggerVScan);
+			static REL::Relocation<func_t> func{ REL::VariantID(613441, 2225476, 0xC34720) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * A flicker of the Pip-Boy's picture. Nothing without the Pip-Boy's renderer. The name is FO4-CommonLib's.
+		 */
+		void TriggerFlicker()
+		{
+			using func_t = decltype(&PipboyManager::TriggerFlicker);
+			static REL::Relocation<func_t> func{ REL::VariantID(347152, 2225477, 0xC34750) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSSoundHandle                            pipboyHumSound;          // 01C
 		BSTPoint2<float>                         inputVector;             // 024

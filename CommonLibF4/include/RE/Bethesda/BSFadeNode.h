@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	enum class ENUM_LOD_MULT;
+
 	class BSGeometry;
 	class BSLight;
 	class NiCamera;
@@ -291,6 +293,34 @@ namespace RE
 		}
 
 	public:
+		/**
+		 * What the fade distance of every node of a type (NiAVObject::multType) is multiplied with. TES sets them from the fLODFadeOutMult
+		 * settings when it starts; a change shows at once.
+		 */
+		[[nodiscard]] static float& GetFadeOutMultiplier(ENUM_LOD_MULT a_type)
+		{
+			static REL::Relocation<float*> value{ REL::RelocationID(804710, 2677769, 804710, 4784437) };  // VR: checked
+			return value.get()[std::to_underlying(a_type)];
+		}
+
+		/**
+		 * What every fade distance is multiplied with (fDistanceMultiplier:LOD).
+		 */
+		[[nodiscard]] static float& GetFadeDistanceMultiplier()
+		{
+			static REL::Relocation<float*> value{ REL::RelocationID(515159, 2677786, 515159, 4784454) };  // VR: checked
+			return value.get()[0];
+		}
+
+		/**
+		 * Whether a node past its fade distance is hidden; the local map clears it while it draws.
+		 */
+		[[nodiscard]] static bool& GetFadeEnabled()
+		{
+			static REL::Relocation<bool*> value{ REL::RelocationID(1220201, 2677766, 1220201, 4784434) };  // VR: checked
+			return value.get()[0];
+		}
+
 		// members
 #if !defined(ENABLE_FALLOUT_VR) || ((!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)))
 		RUNTIME_DATA_CONTENT

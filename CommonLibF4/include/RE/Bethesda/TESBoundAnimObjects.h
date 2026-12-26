@@ -15,6 +15,8 @@
 
 namespace RE
 {
+	class Actor;
+
 	enum class CREATURE_SOUND;
 	enum class LOCK_LEVEL;
 
@@ -228,6 +230,38 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESObjectDOOR };
 		static constexpr auto VTABLE{ VTABLE::TESObjectDOOR };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kDOOR };
+
+		/**
+		 * Whether an actor may open a door whatever its lock says: the owner or a follower of the player, an automatic door and
+		 * the like.
+		 */
+		[[nodiscard]] static bool CanActorIgnoreLock(TESObjectREFR* a_door, Actor* a_actor, bool a_unk3, bool a_unk4)
+		{
+			using func_t = decltype(&TESObjectDOOR::CanActorIgnoreLock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(983195, 2198700) };  // VR: checked
+			return func(a_door, a_actor, a_unk3, a_unk4);
+		}
+
+		/**
+		 * Whether an actor can get through a door's lock: CanActorIgnoreLock, no lock that is on, its key, or a bobby pin, which sets
+		 * a_byPicking. A pin is no help where a key is required.
+		 */
+		[[nodiscard]] static bool CanActorUnlock(TESObjectREFR* a_door, Actor* a_actor, bool& a_byPicking)
+		{
+			using func_t = decltype(&TESObjectDOOR::CanActorUnlock);
+			static REL::Relocation<func_t> func{ REL::VariantID(185639, 2198701, 0x323F10) };  // VR: checked
+			return func(a_door, a_actor, a_byPicking);
+		}
+
+		/**
+		 * Takes the player through a load door of this base object.
+		 */
+		void HandlePlayerTeleport(const ObjectRefHandle& a_door)
+		{
+			using func_t = decltype(&TESObjectDOOR::HandlePlayerTeleport);
+			static REL::Relocation<func_t> func{ REL::RelocationID(232839, 2198691) };  // VR: checked
+			return func(this, a_door);
+		}
 
 		// members
 		BGSLocalizedString      altOpenText;      // 108
