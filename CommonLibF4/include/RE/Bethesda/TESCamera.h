@@ -5,6 +5,7 @@
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTList.h"
 #include "RE/Bethesda/BSTPoint.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
@@ -15,6 +16,10 @@
 
 namespace RE
 {
+	class ImageSpaceModifierInstanceForm;
+	class BGSCameraShot;
+	class BGSCameraPath;
+	class Actor;
 	class BGSLoadFormBuffer;
 	class BGSScene;
 	class BGSSaveFormBuffer;
@@ -122,24 +127,24 @@ namespace RE
 		}
 
 		// members
-		NiPoint3      unk28;        // 28 - FLT_MAX each
-		std::uint32_t unk34;        // 34
-		std::uint64_t unk38;        // 38
-		std::byte     unk40[0x10];  // 40 - the constructor leaves it
-		std::uint64_t unk50;        // 50
-		std::uint64_t unk58;        // 58
-		std::uint64_t unk60;        // 60
-		float         unk68;        // 68 - 1.0
-		float         unk6C;        // 6C - 1.0
-		float         unk70;        // 70
-		float         unk74;        // 74
-		float         unk78;        // 78
-		float         unk7C;        // 7C - 1.0
-		bool          unk80;        // 80
-		bool          unk81;        // 81
-		bool          unk82;        // 82 - true
-		bool          unk83;        // 83
-		bool          unk84;        // 84
+		NiPoint3    lastPosition;              // 28 - FLT_MAX each when made
+		NiPoint3    lastFrameSpringVelocity;   // 34
+		NiPoint3    dampingOffset;             // 40
+		NiAVObject* firstPersonCameraObject;   // 50
+		NiNode*     firstPersonPOVControl;     // 58
+		float       sittingRotation;           // 60
+		float       sittingPitch;              // 64
+		float       currentPitchOffsetMult;    // 68 - 1.0
+		float       previousPitchOffsetMult;   // 6C - 1.0
+		float       currentPitchOffset;        // 70
+		float       targetPitchOffset;         // 74
+		float       ironSightsAnim;            // 78
+		float       dampeningWeight;           // 7C - 1.0
+		bool        cameraOverride;            // 80
+		bool        cameraPitchOverride;       // 81
+		bool        isOffsettingPitch;         // 82 - true
+		bool        togglePOVPressRegistered;  // 83
+		bool        previouslyInIronSights;    // 84
 	};
 	static_assert(sizeof(FirstPersonState) == 0x88);
 
@@ -243,27 +248,41 @@ namespace RE
 		}
 
 		// members
-		std::uint64_t unk138;        // 138
-		std::uint64_t unk140;        // 140
-		std::uint64_t unk148;        // 148
-		std::byte     unk150[0x20];  // 150 - the constructor leaves it
-		std::uint64_t unk170[3];     // 170
+		float                           cameraTimer;     // 138
+		float                           cameraMinTimer;  // 13C
+		BSSimpleList<BGSCameraShot*>*   cameraList;      // 140 - cameraPath's shots
+		BGSCameraShot*                  cameraShot;      // 148
+		BGSCameraShot*                  lastCameras[4];  // 150
+		ImageSpaceModifierInstanceForm* imageSpaceMod;   // 170
+		NiPointer<Actor>                dialoguePlayer;  // 178
+		NiPointer<TESObjectREFR>        dialogueTarget;  // 180
 		// RENAMED: speaker and target were unk170[3] and [4]; unk198 is unk170[5] to [12].
-		NiPointer<TESObjectREFR> speaker;    // 188 - the scene's last speaker (UpdateActorsAndAction)
-		NiPointer<TESObjectREFR> target;     // 190 - the one it speaks to
-		std::uint64_t            unk198[8];  // 198
-		std::uint32_t            unk1D8;     // 1D8
-		std::uint64_t            unk1E0;     // 1E0
-		std::uint32_t            unk1E8;     // 1E8
-		std::uint32_t            unk1EC;     // 1EC
-		std::uint32_t            unk1F0;     // 1F0
-		float                    unk1F4[9];  // 1F4 - three times the same three settings' values
-		bool                     unk218;     // 218
-		bool                     unk219;     // 219 - a setting's value
-		bool                     unk21A;     // 21A
-		bool                     unk21B;     // 21B
-		bool                     unk21C;     // 21C - true
-		bool                     unk21D;     // 21D
+		NiPointer<TESObjectREFR> speaker;                       // 188 - the scene's last speaker (UpdateActorsAndAction)
+		NiPointer<TESObjectREFR> target;                        // 190 - the one it speaks to
+		NiPointer<TESObjectREFR> dialoguePrimary;               // 198
+		NiPointer<TESObjectREFR> dialogueEventCameraRef;        // 1A0
+		NiPointer<TESObjectREFR> dialogueEventCameraTargetRef;  // 1A8
+		NiPointer<NiRefObject>   unk1B0;                        // 1B0
+		NiPointer<NiRefObject>   unk1B8;                        // 1B8
+		float                    playbackTimer;                 // 1C0
+		float                    nextSceneTimer;                // 1C4
+		BGSCameraPath*           cameraPath;                    // 1C8
+		std::int32_t             dialogueCameraAction;          // 1D0
+		std::int32_t             dialogueNewCameraAction;       // 1D4
+		float                    unk1D8;                        // 1D8 - BGSCameraPathManager::GetCameraPathToPlay clears it
+		BGSCameraPath*           forceCameraPath;               // 1E0
+		std::uint32_t            unk1E8;                        // 1E8
+		std::uint32_t            shootActionsAvailable;         // 1EC
+		std::uint32_t            shootActionsPlayed;            // 1F0
+		NiPoint3                 cameraRotation;                // 1F4 - this and the next two: the same three settings' values when made
+		NiPoint3                 cameraTranslation;             // 200
+		NiPoint3                 cameraStartingPosition;        // 20C
+		bool                     playerControlsReenabled;       // 218
+		bool                     playerOpening;                 // 219 - a setting's value
+		bool                     changeSpeakerAndListener;      // 21A
+		bool                     enteredFromFirstPerson;        // 21B
+		bool                     unk21C;                        // 21C - true when made
+		bool                     playingEventCamera;            // 21D
 	};
 	static_assert(offsetof(DialogueCameraState, speaker) == 0x188);
 	static_assert(sizeof(DialogueCameraState) == 0x220);
