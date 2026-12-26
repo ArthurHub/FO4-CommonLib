@@ -21,10 +21,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpSimulation };
 
 		// add
-		virtual ~hknpSimulation();                                                // 00
-		virtual void Collide();                                                   // 01 - the narrow phase and the constraints' jacobians; on the thread that steps the world, with its write lock
-		virtual void Solve();                                                     // 02 - the solver and the integration
-		virtual void CheckConsistency(hknpWorld* a_world, std::int32_t a_flags);  // 03 - of the world's collision caches; nothing here
+		virtual ~hknpSimulation();                                                              // 00
+		virtual void Collide(hknpSimulationContext& a_context, hknpSolverData*& a_solverData);  // 01 - CHANGED: was Collide(). The narrow phase and the constraints' jacobians; on the thread that steps the world, with its write lock
+		virtual void Solve(hknpSimulationContext& a_context, hknpSolverData* a_solverData);     // 02 - CHANGED: was Solve(). The solver and the integration
+		virtual void CheckConsistency(hknpWorld* a_world, std::int32_t a_flags);                // 03 - of the world's collision caches; nothing here
 	};
 	static_assert(sizeof(hknpSimulation) == 0x8);
 
