@@ -5300,6 +5300,8 @@ namespace RE
 			return func(this, a_actor, a_handleID, a_stackID);
 		}
 
+		// a_forceEquip also locks the item in its slot (the console's showinventory says LOCKED): nothing else can be equipped
+		// there until an unequip takes it off. Leave it false for an equip the player or a later caller must be able to change.
 		bool EquipObject(
 			Actor*                   a_actor,
 			const BGSObjectInstance& a_object,
