@@ -563,6 +563,7 @@ set(SOURCES
 	include/RE/Bethesda/bhkPickData.h
 	include/RE/Bethesda/bhkRagdollPenetrationUtil.h
 	include/RE/Bethesda/bhkTTNode.h
+	include/RE/Bethesda/hknpBSFootIKCollector.h
 	include/RE/Fallout.h
 	include/RE/Havok/BSLookAtModifierBoneData.h
 	include/RE/Havok/BSSpringState.h

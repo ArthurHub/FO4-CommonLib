@@ -249,6 +249,17 @@ namespace RE
 			return func(this, a_pickData);
 		}
 
+		/**
+		 * Lifts the limit of picks between two updates, for all worlds, or puts it back: PickObject then casts whatever
+		 * bhkPickData::maySkip says. The game sets it around the picks of an impact effect.
+		 */
+		static void SetPickCountOverride(bool a_override)
+		{
+			using func_t = decltype(&bhkWorld::SetPickCountOverride);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1280871, 2277746) };  // VR: checked
+			return func(a_override);
+		}
+
 		/// Register a listener that gets called every physics step.
 		/// The listener array is stored at bhkWorld+0x18.
 		///
@@ -576,6 +587,17 @@ namespace RE
 	// The game's helpers for the Havok bodies of a scene graph.
 	namespace bhkUtilFunctions
 	{
+		/**
+		 * Whether a ray hit the back of a triangle. The shape says so itself in bit 2 of a_result.hitResult, or, for a part
+		 * of a compound or a mesh, the triangle is held against the normal of the hit.
+		 */
+		[[nodiscard]] inline bool IsRaycastResultBackfaceHit(const hknpCollisionResult& a_result, const bhkWorld& a_world)
+		{
+			using func_t = decltype(&IsRaycastResultBackfaceHit);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1077432, 2278102) };  // VR: checked
+			return func(a_result, a_world);
+		}
+
 		// Adds to the velocity of the dynamic bodies under a_object, in game units a second, or replaces it.
 		inline void AddVelocity(NiAVObject* a_object, const NiPoint3& a_velocity, bool a_replace)
 		{
