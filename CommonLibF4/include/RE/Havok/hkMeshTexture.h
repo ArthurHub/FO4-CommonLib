@@ -118,8 +118,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkMeshTexture__Sampler };
 
 		// add
-		virtual void     Sample(const hkVector4f& a_uvIn, hkVector4f& a_texelOut) const;  // 04
-		virtual hkImage* GetImage(std::int32_t a_mipLevel) const;                         // 05
+		virtual void     Sample() const;                           // 04 - the exe's versions read no arguments
+		virtual hkImage* GetImage(std::int32_t a_mipLevel) const;  // 05
 	};
 	static_assert(sizeof(hkMeshTexture::Sampler) == 0x10);
 

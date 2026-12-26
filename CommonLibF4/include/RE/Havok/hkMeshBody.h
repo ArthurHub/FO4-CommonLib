@@ -42,8 +42,8 @@ namespace RE
 		virtual const hkMeshBoneIndexMapping* GetIndexMappings() const;                                                                                    // 0E
 		virtual std::int32_t                  GetNumIndexMappings() const;                                                                                 // 0F
 		virtual hkResult                      SetPickingData(std::int32_t a_id, void* a_data);                                                             // 10
-		virtual void                          CompleteUpdate();                                                                                            // 12
-		virtual void                          CompleteUpdate(const hkMatrix4f& a_transform);                                                               // 11
+		virtual void                          Unk_11();                                                                                                    // 11
+		virtual void                          CompleteUpdate();                                                                                            // 12 - the exe's versions read no arguments
 		virtual const char*                   GetName() const;                                                                                             // 13
 		virtual void                          SetName(const char* a_name);                                                                                 // 14
 	};

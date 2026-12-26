@@ -11,7 +11,6 @@ namespace RE
 	class hkMemoryResourceHandle;
 	class hkReferencedObject;
 	class hkResourceMap;
-	class hkStringBuf;
 
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
@@ -30,8 +29,8 @@ namespace RE
 		};
 
 		// add
-		virtual Type        GetType() const;                       // 04
-		virtual const char* GetName(hkStringBuf& a_buffer) const;  // 05
+		virtual Type        GetType() const;  // 04
+		virtual const char* GetName() const;  // 05 - the exe's versions read no arguments
 	};
 	static_assert(sizeof(hkResourceBase) == 0x10);
 

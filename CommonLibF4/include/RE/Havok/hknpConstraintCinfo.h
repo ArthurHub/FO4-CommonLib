@@ -302,7 +302,7 @@ namespace RE
 		virtual void           AddInstance(void* a_runtime, std::int32_t a_sizeOfRuntime) const;  // 14 - clears it
 		virtual void           BuildJacobian(const void* a_in, void* a_out);                      // 15
 		virtual hkBool         IsBuildJacobianCallbackRequired() const;                           // 16
-		virtual void           BuildJacobianCallback(const void* a_in, const void* a_out);        // 17
+		virtual void           BuildJacobianCallback();                                           // 17 - the exe's versions read no arguments
 
 		/**
 		 * Sums what the solver needs for a run of atoms into a_infoOut, a 0x20-byte hkpConstraintData::ConstraintInfo
