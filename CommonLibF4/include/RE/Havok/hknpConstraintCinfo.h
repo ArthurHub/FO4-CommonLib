@@ -131,7 +131,7 @@ namespace RE
 		std::uint32_t      bodyIdB;         // 04 — second body
 		hkpConstraintData* constraintData;  // 08 — ref-counted constraint data
 		std::uint32_t      constraintId;    // 10 — ID returned by CreateConstraint
-		std::uint16_t      nextFreeLink;    // 14 — free list link (0xFFFF = active/in-use)
+		std::uint16_t      immediateId;     // 14 — for a constraint made for one step, its ID there; 0xFFFF otherwise
 		std::uint8_t       flags;           // 16 — bit 0x04 = disabled
 		std::uint8_t       constraintType;  // 17 — type from constraintData vtable
 		void*              atomChainPtr;    // 18 — pointer to constraint atom chain
