@@ -586,11 +586,13 @@ namespace RE
 		std::uint32_t                     baseTechniqueID;          // D8
 		std::uint32_t                     clearCommandBufferCount;  // DC
 		std::uint16_t                     debugTintIndex;           // E0
-		std::uint32_t                     stencilRef;               // E4
+		std::uint16_t                     stencilRef;               // E2 - other than 0: the deferred prepass draws the geometry with this stencil reference. CHANGED: was a std::uint32_t at E4, which is padding
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(BSLightingShaderProperty, stencilRef) == 0x1CA);
 	static_assert(sizeof(BSLightingShaderProperty) == 0x1D0);
 #else
+	static_assert(offsetof(BSLightingShaderProperty, stencilRef) == 0xE2);
 	static_assert(sizeof(BSLightingShaderProperty) == 0xE8);
 #endif
 
