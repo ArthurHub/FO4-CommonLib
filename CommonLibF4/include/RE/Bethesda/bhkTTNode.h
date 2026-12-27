@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class ZoneEntry;
+
 	/**
 	 * The engine's node of a bhk trigger tree (the zone and target entries of traps derive from it). Its constructor
 	 * is always inlined into its children's: ZoneEntry's (OG 815573) writes 08, 10, 18 and 1C before its own 20.
@@ -34,8 +36,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TargetEntry };
 
 		// add
-		virtual void Run();     // 01 - PDB: TrapTargetEntry::Run(bhkWorld&,ZoneEntry*,bool&)
-		virtual void Unk_02();  // 02
+		virtual void Run();                                                      // 01 - PDB: TrapTargetEntry::Run(bhkWorld&,ZoneEntry*,bool&)
+		virtual void DataSetupFinished(ZoneEntry* a_zone, bool a_isNewlyAdded);  // 02
 
 		// members
 		std::uint8_t unk20[0x30];  // 20

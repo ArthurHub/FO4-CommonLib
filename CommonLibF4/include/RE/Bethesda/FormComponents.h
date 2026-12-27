@@ -3624,12 +3624,12 @@ namespace RE
 		~BGSSoundDescriptor() override;  // 00
 
 		// add
-		virtual void Unk_05();      // 05 - InitItem
-		virtual void Unk_06();      // 06
-		virtual void Unk_07() = 0;  // 07
-		virtual void Unk_08() = 0;  // 08
-		virtual void Unk_09() = 0;  // 09
-		virtual void Unk_0A();      // 0A
+		virtual void          InitItem(TESForm* a_form);                               // 05 - InitItem
+		virtual void          Load(TESFile* a_file);                                   // 06
+		virtual std::uint32_t DoGetType() = 0;                                         // 07
+		virtual float         DoGetMaxAudibleDistance() = 0;                           // 08
+		virtual bool          DoGetIsLoop() const = 0;                                 // 09
+		virtual bool          DoHasChildForm(TESForm* a_form, std::uint32_t a_value);  // 0A
 
 		// members
 		BGSSoundCategory* category;     // 08

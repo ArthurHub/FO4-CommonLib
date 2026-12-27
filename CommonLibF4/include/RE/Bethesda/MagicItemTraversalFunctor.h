@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSContainer.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE

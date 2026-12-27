@@ -241,7 +241,7 @@ namespace RE
 			~TomeCollectionBuildTask() override;  // 00
 			void Run() override;                  // 02
 			void Finish() override;               // 03
-			void Unk_08() override;               // 08
+			void GenerateKey() override;          // 08
 
 			// members
 			std::uint8_t unk40[0x28];  // 40

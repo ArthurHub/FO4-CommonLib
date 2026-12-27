@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~IPathFollowerAction();  // 00
-		virtual void Unk_01();           // 01
+		virtual bool Init();             // 01 - PDB: MovementMessageActivateDoor::Init(PathFollowerStateUpdateData const &,float,float &)
 		virtual void Unk_02();           // 02
 		virtual void Unk_03();           // 03
 	};

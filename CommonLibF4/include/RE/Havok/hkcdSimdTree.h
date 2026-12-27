@@ -72,8 +72,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkcdSimdTree__BuildContext };
 
 		// add
-		virtual ~BuildContext();  // 00
-		virtual void Unk_01();    // 01
+		virtual ~BuildContext();                                                                                        // 00
+		virtual void onBuildHierarchy(bool a_multithreaded, std::int32_t a_numBranches, std::int32_t a_reservedNodes);  // 01
 
 		// members
 		std::uint8_t unk08[0x28];  // 08
@@ -99,8 +99,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkcdSimdTree__IParallelBuild__IRunnable };
 
 		// add
-		virtual ~IRunnable();       // 00
-		virtual void Unk_01() = 0;  // 01
+		virtual ~IRunnable();    // 00
+		virtual void run() = 0;  // 01
 	};
 	static_assert(sizeof(hkcdSimdTree::IParallelBuild::IRunnable) == 0x8);
 

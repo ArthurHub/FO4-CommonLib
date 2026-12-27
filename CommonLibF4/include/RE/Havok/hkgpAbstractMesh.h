@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class hkVector4f;
+
 	namespace hkgpMeshBase
 	{
 		struct Edge;
@@ -119,10 +121,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkgpMesh__IConvexOverlap__IConvexShape };
 
 		// add
-		virtual ~IConvexShape();        // 00
-		virtual void Unk_01();          // 01
-		virtual void Unk_02();          // 02
-		virtual void GetBoundingBox();  // 03 - PDB: hkgpMesh::TriangleShape::getBoundingBox(void)
+		virtual ~IConvexShape();                                                                   // 00
+		virtual void Unk_01();                                                                     // 01
+		virtual void getSupportingVertex(const hkVector4f& a_direction, hkVector4f& a_out) const;  // 02
+		virtual void GetBoundingBox();                                                             // 03 - PDB: hkgpMesh::TriangleShape::getBoundingBox(void)
 	};
 	static_assert(sizeof(hkgpMesh::IConvexOverlap::IConvexShape) == 0x8);
 
@@ -136,8 +138,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkgpIndexedMesh__IVertexRemoval };
 
 		// add
-		virtual void Unk_00();  // 00
-		virtual void Unk_01();  // 01
+		virtual void Unk_00();        // 00
+		virtual void removeVertex();  // 01 - PDB: hkgpCgoInternal::ICollapse::removeVertex(hkgpIndexedMeshDefinitions::Vertex *)
 	};
 	static_assert(sizeof(hkgpIndexedMesh::IVertexRemoval) == 0x8);
 
@@ -200,8 +202,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkgpIndexedMesh__EdgeBarrier };
 
 		// add
-		virtual ~EdgeBarrier();  // 00
-		virtual void Unk_01();   // 01
+		virtual ~EdgeBarrier();          // 00
+		virtual bool isBlocked() const;  // 01 - PDB: hkgpIndexedMesh::EdgeBarrier::isBlocked(hkgpIndexedMeshDefinitions::Edge)const
 	};
 	static_assert(sizeof(hkgpIndexedMesh::EdgeBarrier) == 0x8);
 
@@ -247,8 +249,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IConvexOverlapImpl__ShapeInterface };
 
 		// override (hkcdGskBase::ShapeInterface)
-		void Unk_00() override;  // 00
-		void Unk_01() override;  // 01
+		void Unk_00() override;                       // 00
+		void getSupportingVertices() const override;  // 01 - PDB: hkcdGsk_Vector4ShapeInterface::getSupportingVertices(void const *,hkVector4f const &,void const *,hkTransformf const &,hkcdVertex *,hkcdVertex *,hkVector4f *)const
 	};
 	static_assert(sizeof(IConvexOverlapImpl::ShapeInterface) == 0x10);
 
@@ -266,7 +268,7 @@ namespace RE
 
 			// override (hkgpIndexedMesh::IEdgeCollapse)
 			void Unk_00() override;                                                                                                                                                                         // 00
-			void Unk_01() override;                                                                                                                                                                         // 01
+			void removeVertex() override;                                                                                                                                                                   // 01 - PDB: hkgpCgoInternal::ICollapse::removeVertex(hkgpIndexedMeshDefinitions::Vertex *)
 			void RemoveTriangle() override;                                                                                                                                                                 // 02
 			bool ValidTriangleSet(hkArrayBase<hkgpIndexedMeshDefinitions::Triangle*>& a_arrayBase, hkgpIndexedMeshDefinitions::Vertex* a_vertex1, hkgpIndexedMeshDefinitions::Vertex* a_vertex2) override;  // 03
 			void Bind() override;                                                                                                                                                                           // 04

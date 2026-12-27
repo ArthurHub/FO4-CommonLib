@@ -315,8 +315,8 @@ namespace RE::Scaleform
 		static constexpr auto VTABLE{ VTABLE::Scaleform__RefCountVImpl };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
+		virtual void Unk_01();   // 01
+		virtual void Release();  // 02
 	};
 	static_assert(sizeof(RefCountVImpl) == 0x10);
 }

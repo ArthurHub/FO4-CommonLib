@@ -5,6 +5,9 @@
 
 namespace RE
 {
+	class hclSimClothInstance;
+	class hkVector4f;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -16,9 +19,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclAction };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void apply(hclSimClothInstance* a_simClothInstance, float a_timeStep, hkVector4f* a_forceAccumulatorInOut) const;  // 04
+		virtual void Unk_05();                                                                                                     // 05
+		virtual void Unk_06();                                                                                                     // 06
 	};
 	static_assert(sizeof(hclAction) == 0x10);
 

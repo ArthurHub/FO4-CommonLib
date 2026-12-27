@@ -23,7 +23,7 @@ namespace RE
 		virtual ~SyncQueueObj();  // 00
 
 		// add
-		virtual void Unk_01() = 0;  // 01
+		virtual std::uint32_t QueuedSync() = 0;  // 01
 	};
 	static_assert(sizeof(SyncQueueObj) == 0x10);
 
@@ -41,13 +41,13 @@ namespace RE
 		~RefrInteraction() override;  // 00
 
 		// override (SyncQueueObj)
-		void Unk_01() override = 0;  // 01
+		std::uint32_t QueuedSync() override = 0;  // 01
 
 		// add
 		virtual ActorHandle   GetTargetActorHandle();                                                  // 02 - an invalid handle here
 		virtual std::uint32_t Unk_03() const = 0;                                                      // 03 - 0 for a mount, 1 for a passenger
 		virtual bool          Unk_04() = 0;                                                            // 04
-		virtual void          Unk_05();                                                                // 05
+		virtual void          InitHavok();                                                             // 05
 		virtual std::int32_t  Unk_06();                                                                // 06 - -1 here
 		virtual void          AssignInteractionImpl(BSTSmartPointer<RefrInteraction>& a_interaction);  // 07
 		virtual bool          CanBeginInteractionImpl(Actor* a_actor);                                 // 08
@@ -55,7 +55,7 @@ namespace RE
 		virtual bool          DesyncImpl(bool a_arg1, bool a_arg2);                                    // 0A - clears synced, returns true
 		virtual void          Unk_0B();                                                                // 0B
 		virtual bool          Unk_0C();                                                                // 0C
-		virtual void          Unk_0D();                                                                // 0D
+		virtual void          FinishLoadGameImpl();                                                    // 0D
 		virtual bool          Unk_0E();                                                                // 0E - calls slot 09
 		virtual void          EndInteractionFinalizeImpl();                                            // 0F
 		virtual std::uint32_t Unk_10() const = 0;                                                      // 10 - 2 for both engine classes

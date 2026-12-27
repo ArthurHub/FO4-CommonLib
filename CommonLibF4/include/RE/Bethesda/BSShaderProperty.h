@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSContainer.h"
 #include "RE/Bethesda/BSFadeNode.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
@@ -830,8 +831,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSShaderProperty__ForEachVisitor };
 
 		// add
-		virtual ~ForEachVisitor();  // 00
-		virtual void Unk_01();      // 01
+		virtual ~ForEachVisitor();                                            // 00
+		virtual BSContainer::ForEachResult operator()(NiTexture* a_texture);  // 01
 	};
 	static_assert(sizeof(BSShaderProperty::ForEachVisitor) == 0x8);
 

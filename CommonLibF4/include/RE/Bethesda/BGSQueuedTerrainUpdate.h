@@ -17,7 +17,7 @@ namespace RE
 		virtual ~BGSQueuedTerrainUpdate();  // 00
 		virtual void Unk_01();              // 01
 		virtual void Perform();             // 02 - PDB: BGSQueuedTerrainUpgrade::Perform(void)
-		virtual void Unk_03();              // 03
+		virtual bool CheckValid();          // 03
 		virtual void Cancel();              // 04 - PDB: BGSQueuedTerrainUpgrade::Cancel(void)
 		virtual void Unk_05();              // 05
 	};

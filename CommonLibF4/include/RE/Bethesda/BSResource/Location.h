@@ -88,14 +88,14 @@ namespace RE::BSResource
 		static constexpr auto VTABLE{ VTABLE::BSResource__CacheDrive__Task };
 
 		// add
-		virtual ~Task();        // 00
-		virtual void Unk_01();  // 01 - BSResource::CacheDrive::Task::OnBeginInitial
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
+		virtual ~Task();                // 00
+		virtual void OnBeginInitial();  // 01 - BSResource::CacheDrive::Task::OnBeginInitial - PDB: BSResource::CacheDrive::Task::OnBeginInitial(unsigned int,unsigned int *)
+		virtual void Unk_02();          // 02
+		virtual void Unk_03();          // 03
+		virtual void Unk_04();          // 04
+		virtual void Unk_05();          // 05
+		virtual void Unk_06();          // 06
+		virtual void Unk_07();          // 07
 
 		// members
 		std::uint8_t unk0C[0x34];  // 0C

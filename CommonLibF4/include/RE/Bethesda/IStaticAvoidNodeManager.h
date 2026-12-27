@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class BSPathingLocation;
+
 	/**
 	 * The interface of the manager of the static avoid nodes; the game's is StaticAvoidNodeManager.
 	 */
@@ -17,7 +19,7 @@ namespace RE
 		virtual ~IStaticAvoidNodeManager();  // 00
 
 		// add
-		virtual void Unk_01();                                                                                      // 01
+		virtual void AddAvoidNode(BSPathingLocation& a_location, float a_radius, std::uint32_t a_flags);            // 01
 		virtual bool RemoveAvoidNode(BSPathingLocation& a_pathingLocation, float a_value, std::uint32_t a_number);  // 02
 		virtual void GetAvoidNodesForNavmesh();                                                                     // 03 - PDB: StaticAvoidNodeManager::GetAvoidNodesForNavmesh(BSNavmeshInfo&,BSScrapArray<StaticAvoidNode>&)
 	};

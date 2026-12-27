@@ -24,13 +24,13 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BGSWaterCollisionManager__BGSWaterUpdateI };
 
 			// add
-			virtual ~BGSWaterUpdateI();           // 00
-			virtual void GetWaterHeight();        // 01 - PDB: BGSWaterCollisionManager::bhkPlaceableWater::GetWaterHeight(void)
-			virtual void Unk_02();                // 02
-			virtual bool IsEnabled();             // 03
-			virtual void Unk_04();                // 04
-			virtual void ResetAllWaterRefData();  // 05 - PDB: BGSWaterCollisionManager::BGSWaterUpdateI::ResetAllWaterRefData(void)
-			virtual void Unk_06();                // 06
+			virtual ~BGSWaterUpdateI();              // 00
+			virtual void GetWaterHeight();           // 01 - PDB: BGSWaterCollisionManager::bhkPlaceableWater::GetWaterHeight(void)
+			virtual void Unk_02();                   // 02
+			virtual bool IsEnabled();                // 03
+			virtual void Update(float a_deltaTime);  // 04
+			virtual void ResetAllWaterRefData();     // 05 - PDB: BGSWaterCollisionManager::BGSWaterUpdateI::ResetAllWaterRefData(void)
+			virtual void Unk_06();                   // 06
 
 			// members
 			std::uint32_t         flags;                   // 0C - bit 0: disabled

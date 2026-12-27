@@ -8,6 +8,9 @@
 
 namespace RE
 {
+	class hkTransformf;
+	class hknpWorld;
+
 	/**
 	 * A hkReferencedObject of the engine's.
 	 */
@@ -50,12 +53,12 @@ namespace RE
 		};
 
 		// add
-		virtual void Unk_04();                   // 04
-		virtual void Unk_05();                   // 05
-		virtual void StepGun();                  // 06 - PDB: hknpProjectileGun::stepGun(float,hknpWorld*,hknpBodyId,hkTransformf&,bool,bool)
-		virtual void Unk_07();                   // 07
-		virtual void Unk_08();                   // 08
-		virtual void Reset(hknpWorld* a_world);  // 09
+		virtual void        Unk_04();                                                          // 04
+		virtual void        fireGun(hknpWorld* a_world, const hkTransformf& a_viewTransform);  // 05
+		virtual void        StepGun();                                                         // 06 - PDB: hknpProjectileGun::stepGun(float,hknpWorld*,hknpBodyId,hkTransformf&,bool,bool)
+		virtual void        Unk_07();                                                          // 07
+		virtual const char* getName() const;                                                   // 08
+		virtual void        Reset(hknpWorld* a_world);                                         // 09
 
 		// members
 		hkEnum<Type, std::uint8_t>        type;                 // 10

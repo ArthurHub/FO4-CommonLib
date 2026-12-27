@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class TargetEntry;
+
 	/**
 	 * A class of the engine's. Its fields are not mapped.
 	 */
@@ -14,9 +16,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSZoneTargetListener };
 
 		// add
-		virtual ~BGSZoneTargetListener();  // 00
-		virtual void CreateZoneEntry();    // 01 - PDB: TESTrapListener::CreateZoneEntry(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,hknpBodyId)
-		virtual void Unk_02();             // 02
+		virtual ~BGSZoneTargetListener();          // 00
+		virtual void         CreateZoneEntry();    // 01 - PDB: TESTrapListener::CreateZoneEntry(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,hknpBodyId)
+		virtual TargetEntry* CreateTargetEntry();  // 02 - PDB: BGSZoneTargetListener::CreateTargetEntry(BSPointerHandle<TESObjectREFR>,hknpBodyId)
 
 		// members
 		std::uint8_t unk08[0x8];  // 08

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/IMovementControllerNPCFunctor.h"
 
@@ -46,7 +47,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PlayerSleepWaitMovementControllerAdapter__SwitchToLoadedSetControllerFunctor };
 
 		// add
-		virtual void Unk_00();  // 00 - operator
+		virtual bool operator()(ActorHandle a_value);  // 00 - operator
 	};
 	static_assert(sizeof(PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSetControllerFunctor) == 0x8);
 }

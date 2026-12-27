@@ -40,7 +40,7 @@ namespace RE
 		virtual void         Unk_0C();                                                                         // 0C
 		virtual void         InjectJacobian();                                                                 // 0D - PDB: hknpMxContactSolver::injectJacobian(hknpCsContactJacInjector*,uint,hknpSimulationThreadContext*,hknpSolverInfo&,hknpManifoldCollisionCache*,hknpManifold*,hknpCdBodyBase&,hknpCdBodyBase&)
 		virtual void         SetBuildFactors(float a_newFactor, float a_reusedFactor);                         // 0E - two factors for every world that the penetration recovery of new and of reused jacobians is built with, 1 and -0.05; the game never calls it
-		virtual void         Unk_0F();                                                                         // 0F
+		virtual void         resetHintUsingSameBodies();                                                       // 0F - PDB: hknpStreamContactSolver::resetHintUsingSameBodies(hknpCsContactJacInjector *)
 		virtual void         Unk_10();                                                                         // 10
 		virtual void         MoveCrossGridRanges();                                                            // 11 - PDB: hknpMxContactSolver::moveCrossGridRanges(hknpSimulationThreadContext*,hkArrayBase<hknpCsContactJacRange*>&,hknpCsContactJacWriter*,hknpCsContactJacGrid*,hknpCsContactJacWriter*,hknpCsContactJacGrid*)
 		virtual void         CopyCrossGridJacobians();                                                         // 12 - PDB: hknpMxContactSolver::copyCrossGridJacobians(hknpSimulationThreadContext*,hkArrayBase<hkBlockStreamBase::Range*>&,hknpCsContactJacWriter*,hknpCsContactJacGrid*,hknpCsContactJacWriter*,hknpCsContactJacGrid*)

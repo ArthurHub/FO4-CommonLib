@@ -60,8 +60,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSTaskJobber__Task };
 
 		// add
-		virtual ~Task();        // 00
-		virtual void Unk_01();  // 01
+		virtual ~Task();         // 00
+		virtual void Process();  // 01
 
 		// members
 		std::uint8_t unk08[0x10];  // 08

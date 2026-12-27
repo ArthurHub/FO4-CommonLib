@@ -22,7 +22,7 @@ namespace RE
 		virtual ~hknpCollisionDetector();  // 00
 
 		// add
-		virtual void Unk_01();                                                                                                                                                                                                                                                                                                  // 01
+		virtual void collide();                                                                                                                                                                                                                                                                                                 // 01 - PDB: hknpCollisionDetector::collide(hknpSimulationThreadContext const &,hknpModifierSharedData const &,hknpCdBody *,hknpShape const *,hknpCdBody *,hknpShape const *,hknpCollisionCache *,hknpCsContactJacInjector *)
 		virtual void DestructCollisionCache(hknpSimulationThreadContext& a_context, hknpModifierSharedData& a_shared, hknpCollisionCache* a_cache, hknpCollisionCacheStream* a_childStream, hknpCollisionCacheStream* a_otherChildStream, hknpCdBodyBase* a_bodyA, hknpCdBodyBase* a_bodyB, std::int32_t a_reason);             // 02 - PDB: hknpConvexConvexCollisionDetector::destructCollisionCache; raises the manifold destroyed callbacks
 		virtual void DestructCollisionCacheAndJacobian(hknpSimulationThreadContext& a_context, hknpModifierSharedData& a_shared, hknpCollisionCache* a_cache, hknpCollisionCacheStream* a_childStream, hknpCollisionCacheStream* a_otherChildStream, hknpCdBodyBase* a_bodyA, hknpCdBodyBase* a_bodyB, std::int32_t a_reason);  // 03 - as 02, after it switched off the contacts of the cache's jacobian in this step
 

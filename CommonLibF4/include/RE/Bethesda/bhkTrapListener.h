@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	struct hknpCollisionResult;
+
 	/**
 	 * The physics side of a trap: the contacts of its bodies.
 	 */
@@ -12,11 +14,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::bhkTrapListener };
 
 		// add
-		virtual void Unk_00() = 0;  // 00
-		virtual void Unk_01();      // 01
-		virtual void Unk_02();      // 02
-		virtual void Unk_03() = 0;  // 03
-		virtual void Unk_04() = 0;  // 04
+		virtual void Update(float a_value) = 0;                                            // 00
+		virtual bool contactPointAddedCallback(const hknpCollisionResult& a_collision);    // 01
+		virtual bool contactPointRemovedCallback(const hknpCollisionResult& a_collision);  // 02
+		virtual void onBodyRemovedSignalImpl() = 0;                                        // 03 - PDB: TESTrapListener::onBodyRemovedSignalImpl(hknpBSWorld *,hknpBodyId)
+		virtual void onBodyAddedSignalImpl() = 0;                                          // 04 - PDB: TESTrapListener::onBodyAddedSignalImpl(hknpBSWorld *,hknpBodyId)
 
 		// members
 		void* unk08;  // 08

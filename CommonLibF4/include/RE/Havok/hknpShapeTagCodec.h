@@ -24,8 +24,8 @@ namespace RE
 		};
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Decode();  // 05 - PDB: hknpBSShapeCodec::decode(ushort,hknpCollisionQueryType::Enum,hknpBody*,hknpShape*,hknpShape*,uint,hknpShape*,hknpQueryFilterData*)
+		virtual void overrideInitialFilterData() const;  // 04 - PDB: hknpShapeTagCodec::overrideInitialFilterData(hknpCollisionQueryType::Enum,hknpBody const *,hknpShape const *,hknpQueryFilterData *)const
+		virtual void Decode();                           // 05 - PDB: hknpBSShapeCodec::decode(ushort,hknpCollisionQueryType::Enum,hknpBody*,hknpShape*,hknpShape*,uint,hknpShape*,hknpQueryFilterData*)
 
 		// members
 		hkEnum<Type, std::uint8_t> type;  // 10

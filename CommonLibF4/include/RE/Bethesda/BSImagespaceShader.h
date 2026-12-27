@@ -26,10 +26,10 @@ namespace RE
 
 		// add
 		virtual void SetupComputeShaderResources();  // 0D - PDB: BSImagespaceShader::SetupComputeShaderResources(bool)
-		virtual void Unk_0E();                       // 0E
-		virtual void Unk_0F();                       // 0F
+		virtual void PreRender();                    // 0E
+		virtual void PostRender();                   // 0F
 		virtual void Initialize();                   // 10 - PDB: BSImagespaceShader::Initialize(void)
-		virtual void Unk_11();                       // 11
+		virtual void GetImagespaceFXMacros();        // 11 - PDB: BSImagespaceShaderHDRDownSample64RGB2LumCS::GetImagespaceFXMacros(BSGraphics::ShaderMacro *)
 
 		// members
 		const char*           techniqueName;         // 1C8
@@ -2206,7 +2206,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderCopyNormals };
 
 		// override (BSImagespaceShaderCopy)
-		void Unk_11() override;  // 11
+		void GetImagespaceFXMacros() override;  // 11 - PDB: BSImagespaceShaderHDRDownSample64RGB2LumCS::GetImagespaceFXMacros(BSGraphics::ShaderMacro *)
 
 		// members
 		std::uint8_t unk240[0x78];  // 240

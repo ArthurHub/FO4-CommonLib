@@ -207,9 +207,9 @@ namespace RE::Scaleform::GFx
 		static constexpr auto RTTI{ RTTI::Scaleform__GFx__ImageCreator };
 
 		// add
-		virtual void           Unk_01();                                                                   // 01
-		virtual void           Unk_02();                                                                   // 02
-		virtual void           Unk_03();                                                                   // 03
+		virtual void*          LoadProtocolImage();                                                        // 01 - PDB: BSScaleformImageLoader::LoadProtocolImage(Scaleform::GFx::ImageCreateInfo const &,Scaleform::String const &)
+		virtual void*          LoadImageFile();                                                            // 02 - PDB: Scaleform::GFx::ImageCreator::LoadImageFile(Scaleform::GFx::ImageCreateInfo const &,Scaleform::String const &)
+		virtual void*          LoadExportedImage();                                                        // 03 - PDB: Scaleform::GFx::ImageCreator::LoadExportedImage(Scaleform::GFx::ImageCreateExportInfo const &,Scaleform::String const &)
 		virtual Render::Image* CreateImage(const ImageCreateInfo& a_info, Render::ImageSource* a_source);  // 04
 		virtual void           Unk_05();                                                                   // 05
 
@@ -342,9 +342,9 @@ namespace RE::Scaleform::GFx
 		static constexpr auto VTABLE{ VTABLE::Scaleform__GFx__FileOpenerBase };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
+		virtual void*        OpenFile();                            // 01 - PDB: BSScaleformFileOpener::OpenFile(char*,int,int)
+		virtual std::int64_t GetFileModifyTime(const char* a_url);  // 02
+		virtual void*        OpenFileEx();                          // 03 - PDB: BSScaleformFileOpener::OpenFileEx(char const *,Scaleform::Log *,int,int)
 	};
 	static_assert(sizeof(FileOpenerBase) == 0x18);
 
@@ -359,8 +359,8 @@ namespace RE::Scaleform::GFx
 		static constexpr auto VTABLE{ VTABLE::Scaleform__GFx__ZlibSupportBase };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
+		virtual void* CreateZlibFile();  // 01 - PDB: Scaleform::GFx::ZlibSupport::CreateZlibFile(Scaleform::File*)
+		virtual void  InflateWrapper();  // 02 - PDB: Scaleform::GFx::ZlibSupport::InflateWrapper(Scaleform::GFx::Stream *,void *,int)
 	};
 	static_assert(sizeof(ZlibSupportBase) == 0x18);
 

@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class hknpWorld;
+
 	/**
 	 * A hkReferencedObject of the engine's. Its fields are not mapped.
 	 */
@@ -15,9 +17,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpGunProjectile };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void onDestroy(hknpWorld* a_npWorld);  // 04
+		virtual void Unk_05();                         // 05
+		virtual void Unk_06();                         // 06
 
 		// members
 		std::uint8_t unk10[0x18];  // 10

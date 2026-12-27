@@ -7141,11 +7141,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESRegionDataObjects };
 
 		// add
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
+		virtual bool LoadRegionDataObjectsOld(TESFile* a_file);  // 08
+		virtual bool LoadRegionDataObjects(TESFile* a_file);     // 09
+		virtual void Unk_0A();                                   // 0A
+		virtual void Unk_0B();                                   // 0B
+		virtual void Unk_0C();                                   // 0C
 
 		// members
 		TESRegionObjectList* objects;  // 10

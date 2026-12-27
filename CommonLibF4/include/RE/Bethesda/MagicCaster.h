@@ -11,6 +11,8 @@
 
 namespace RE
 {
+	class MagicTarget;
+
 	class WeaponEnchantmentController;
 	class BSLight;
 	class BGSArtObjectCloneTask;
@@ -44,14 +46,14 @@ namespace RE
 		// add
 		virtual void                       Update(float a_delta);                                                                                                                                                                           // 01 RENAMED: was Unk01
 		virtual void                       CastSpellImmediate(MagicItem* a_spell, bool a_noHitEffectArt, TESObjectREFR* a_target, float a_effectiveness, bool a_hostileEffectivenessOnly, float a_magnitudeOverride, Actor* a_blameActor);  // 02
-		virtual void                       Unk03();                                                                                                                                                                                         // 03
+		virtual MagicTarget*               FindTouchTarget();                                                                                                                                                                               // 03
 		virtual void                       RequestCastImpl();                                                                                                                                                                               // 04 RENAMED: was Unk04
 		virtual bool                       StartChargeImpl();                                                                                                                                                                               // 05 RENAMED: was Unk05
 		virtual void                       StartReadyImpl();                                                                                                                                                                                // 06 RENAMED: was Unk06
 		virtual void                       StartCastImpl();                                                                                                                                                                                 // 07 RENAMED: was Unk07
 		virtual void                       FinishCastImpl();                                                                                                                                                                                // 08 RENAMED: was Unk08
 		virtual void                       InterruptCastImpl(bool a_refund);                                                                                                                                                                // 09 RENAMED: was Unk09
-		virtual void                       Unk0A();                                                                                                                                                                                         // 0A
+		virtual void                       SpellCast(bool a_success, std::uint32_t a_targetCount, MagicItem* a_spell);                                                                                                                      // 0A
 		virtual bool                       CheckCast(MagicItem* a_spell, bool a_dualCast, float* a_effectiveness, MagicSystem::CannotCastReason* a_reason, bool a_arg5);                                                                    // 0B
 		virtual TESObjectREFR*             GetCasterStatsObject() const;                                                                                                                                                                    // 0C
 		virtual Actor*                     GetCasterAsActor() const;                                                                                                                                                                        // 0D

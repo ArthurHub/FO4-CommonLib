@@ -9,6 +9,9 @@
 
 namespace RE
 {
+	class hclBuffer;
+	struct hclBufferUsage;
+
 	/**
 	 * A hkReferencedObject of the engine's.
 	 */
@@ -20,8 +23,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hclBufferDefinition };
 
 		// add
-		virtual void     Unk_04();                                  // 04
-		virtual hkResult CheckBufferValidity(hclBuffer* a_buffer);  // 05
+		virtual hkBool   checkBufferValidity(const hclBuffer* a_buffer, const hclBufferUsage& a_bufferUsage) const;  // 04
+		virtual hkResult CheckBufferValidity(hclBuffer* a_buffer);                                                   // 05
 
 		// members
 		hkStringPtr     name;          // 10

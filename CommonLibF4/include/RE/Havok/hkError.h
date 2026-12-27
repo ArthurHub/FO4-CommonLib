@@ -51,14 +51,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HavokError };
 
 		// add
-		virtual void Unk_0C();  // 0C - HavokError::disableReport
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E - HavokError::assertMessage
-		virtual void Unk_0F();  // 0F
-		virtual void Unk_10();  // 10
-		virtual void Unk_11();  // 11
-		virtual void Unk_12();  // 12
-		virtual void Unk_13();  // 13 - HavokError::hkGetFileBaseName
+		virtual void        disableReport(const char* a_file, std::int32_t a_line);                                                                    // 0C - HavokError::disableReport
+		virtual void        enableReport(const char* a_file, std::int32_t a_line);                                                                     // 0D
+		virtual void        assertMessage(const char* a_what, std::int32_t a_id, const char* a_description, const char* a_file, std::int32_t a_line);  // 0E - HavokError::assertMessage
+		virtual void        Unk_0F();                                                                                                                  // 0F
+		virtual void        Unk_10();                                                                                                                  // 10
+		virtual void        Unk_11();                                                                                                                  // 11
+		virtual void        Unk_12();                                                                                                                  // 12
+		virtual const char* hkGetFileBaseName();                                                                                                       // 13 - HavokError::hkGetFileBaseName - PDB: HavokError::hkGetFileBaseName(char*)
 
 		// members
 		std::uint8_t unk10[0x20];  // 10

@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~ISmoothingRayValidator();  // 00
-		virtual void Unk_01();              // 01
+		virtual bool ValidateZDelta();      // 01 - PDB: GroundPathRayValidator::ValidateZDelta(BSPathSmootherPOV const &,BSPathSmootherPOV const &)
 		virtual void Unk_02();              // 02
 	};
 	static_assert(sizeof(ISmoothingRayValidator) == 0x8);

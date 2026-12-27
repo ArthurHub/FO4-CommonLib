@@ -710,15 +710,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMagicCaster };
 
 		// add
-		virtual void  Unk_05();                                           // 05
-		virtual bool  CheckStartCast(CombatController* a_controller);     // 06
-		virtual bool  CheckStopCast(CombatController* a_controller);      // 07
-		virtual void  Unk_08();                                           // 08
-		virtual float CalcMagicHoldTime(CombatController* a_controller);  // 09
-		virtual void  GetMagicTarget();                                   // 0A - PDB: CombatMagicCaster::GetMagicTarget(CombatController*)
-		virtual void  NotifyStartCast();                                  // 0B - PDB: CombatMagicCasterOffensive::NotifyStartCast(CombatController*)
-		virtual void  NotifyStopCast();                                   // 0C - PDB: CombatMagicCasterOffensive::NotifyStopCast(CombatController*)
-		virtual void  SetupAimController();                               // 0D - PDB: CombatMagicCasterReanimate::SetupAimController(CombatProjectileAimController*)
+		virtual std::uint32_t GetCategory() const;                                                    // 05
+		virtual bool          CheckStartCast(CombatController* a_controller);                         // 06
+		virtual bool          CheckStopCast(CombatController* a_controller);                          // 07
+		virtual float         CalcCastMagicChance(const CombatController* a_combatController) const;  // 08
+		virtual float         CalcMagicHoldTime(CombatController* a_controller);                      // 09
+		virtual void          GetMagicTarget();                                                       // 0A - PDB: CombatMagicCaster::GetMagicTarget(CombatController*)
+		virtual void          NotifyStartCast();                                                      // 0B - PDB: CombatMagicCasterOffensive::NotifyStartCast(CombatController*)
+		virtual void          NotifyStopCast();                                                       // 0C - PDB: CombatMagicCasterOffensive::NotifyStopCast(CombatController*)
+		virtual void          SetupAimController();                                                   // 0D - PDB: CombatMagicCasterReanimate::SetupAimController(CombatProjectileAimController*)
 
 		// members
 		NiPointer<CombatInventoryItemMagic> inventoryItem;  // 10
@@ -1094,10 +1094,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatTargetSelector };
 
 		// add
-		virtual void Update();                 // 05 - PDB: CombatTargetSelectorFixed::Update(void)
-		virtual void Unk_06();                 // 06
-		virtual void ClearCombatController();  // 07 - PDB: CombatTargetSelectorStandard::ClearCombatController(void)
-		virtual void FinishLoadGame();         // 08 - PDB: CombatTargetSelectorStandard::FinishLoadGame(BGSLoadGameBuffer*)
+		virtual void        Update();                 // 05 - PDB: CombatTargetSelectorFixed::Update(void)
+		virtual ActorHandle SelectTarget();           // 06
+		virtual void        ClearCombatController();  // 07 - PDB: CombatTargetSelectorStandard::ClearCombatController(void)
+		virtual void        FinishLoadGame();         // 08 - PDB: CombatTargetSelectorStandard::FinishLoadGame(BGSLoadGameBuffer*)
 
 		/**
 		 * Whether a_attacker may take a_target as its target: valid for its group, in the same space and, for an actor kept to an
@@ -1229,7 +1229,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMovementRequest };
 
 		// add
-		virtual void Unk_05();  // 05
+		virtual void Start();   // 05
 		virtual void Update();  // 06 - PDB: CombatMovementRequestFollowActor::Update(void)
 		virtual void Unk_07();  // 07
 

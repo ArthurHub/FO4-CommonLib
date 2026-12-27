@@ -357,8 +357,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::QueuedModel };
 
 		// add
-		virtual void Unk_16();  // 16
-		virtual void Unk_17();  // 17
+		virtual void QueueModels();  // 16
+		virtual void DoAttach();     // 17
 
 		// members
 		std::uint8_t unkD0[0x8];  // D0
@@ -376,10 +376,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::QueuedReference };
 
 		// add
-		virtual void Unk_18();  // 18
-		virtual void Unk_19();  // 19
-		virtual void Unk_1A();  // 1A
-		virtual void Unk_1B();  // 1B - QueuedReference::BackgroundClone
+		virtual void Unk_18();                         // 18
+		virtual void AttachDistant3D(NiNode* a_node);  // 19
+		virtual void FinishAttach();                   // 1A
+		virtual bool BackgroundClone();                // 1B - QueuedReference::BackgroundClone
 
 		// members
 		BSStaticStringT<260>  projectsToLoad[2];    // D8 - the animation projects of the reference

@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~BSIDirectAtModifierSingleton();  // 00
-		virtual void Unk_01();                    // 01
+		virtual void GetTargetInfoImpl();         // 01 - PDB: BSDirectAtModifierInterface::GetTargetInfoImpl(hkbContext const &,BSDirectAtModifier::CONTEXT,hkBool &,hkVector4f &,hkQsTransformf &)
 		virtual void Unk_02();                    // 02
 	};
 	static_assert(sizeof(BSIDirectAtModifierSingleton) == 0x8);

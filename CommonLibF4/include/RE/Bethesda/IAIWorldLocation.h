@@ -14,7 +14,7 @@ namespace RE
 		// add
 		virtual ~IAIWorldLocation();                               // 00
 		virtual void  Clone();                                     // 01 - PDB: BGSAIWorldLocationInteriorCell::Clone(void)
-		virtual void  Unk_02();                                    // 02
+		virtual void  RecycleChildren() const;                     // 02
 		virtual bool  IsInSameSpaceAs(TESObjectREFR* a_ref);       // 03
 		virtual float GetRefDistanceSqFrom(TESObjectREFR* a_ref);  // 04
 		virtual bool  IsRefAt(TESObjectREFR* a_ref);               // 05

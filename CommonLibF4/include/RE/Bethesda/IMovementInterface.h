@@ -6,6 +6,16 @@
 
 namespace RE
 {
+	class BSPathingFaceTarget;
+
+	class BSPathingSolution;
+
+	class NiTransform;
+
+	class BSPathingNode;
+
+	class NiPoint3;
+
 	class BSPathingLocation;
 	class BSPathingRequest;
 	class IMovementParameters;
@@ -174,15 +184,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementMotionDrivenControl };
 
 		// add
-		virtual void Unk_01() = 0;  // 01
-		virtual void Unk_02() = 0;  // 02
-		virtual void Unk_03() = 0;  // 03
-		virtual void Unk_04() = 0;  // 04
-		virtual void Unk_05() = 0;  // 05
-		virtual void Unk_06() = 0;  // 06
-		virtual void Unk_07() = 0;  // 07
-		virtual void Unk_08() = 0;  // 08
-		virtual void Unk_09() = 0;  // 09
+		virtual void SetAnimationDriven() = 0;  // 01
+		virtual void SetMotionDriven() = 0;     // 02
+		virtual void Unk_03() = 0;              // 03
+		virtual void Unk_04() = 0;              // 04
+		virtual void Unk_05() = 0;              // 05
+		virtual void Unk_06() = 0;              // 06
+		virtual void Unk_07() = 0;              // 07
+		virtual void Unk_08() = 0;              // 08
+		virtual void Unk_09() = 0;              // 09
 	};
 	static_assert(sizeof(IMovementMotionDrivenControl) == 0x8);
 
@@ -194,14 +204,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementSelectIdle };
 
 		// add
-		virtual void Unk_01() = 0;  // 01
-		virtual void Unk_02() = 0;  // 02
-		virtual void Unk_03() = 0;  // 03
-		virtual void Unk_04() = 0;  // 04
-		virtual void Unk_05() = 0;  // 05
-		virtual void Unk_06() = 0;  // 06
-		virtual void Unk_07() = 0;  // 07
-		virtual void Unk_08() = 0;  // 08
+		virtual bool SelectIdle() = 0;                          // 01 - PDB: MovementControllerNPC::SelectIdle(IdleSelectionMovementData const &,ISelectIdleFilter &,IdleResultMovementData &)
+		virtual bool RetrieveIdleData() const = 0;              // 02 - PDB: MovementControllerNPC::RetrieveIdleData(unsigned int,BSFixedString const &,IMovementSelectIdle::MOVEMENT_IDLE_TYPE const &,IdleMovementData &)const
+		virtual void Unk_03() = 0;                              // 03
+		virtual bool StopIdle(float a_idleStopTime) const = 0;  // 04
+		virtual void Unk_05() = 0;                              // 05
+		virtual void Unk_06() = 0;                              // 06
+		virtual void Unk_07() = 0;                              // 07
+		virtual bool GetAdjustedSpeedForIdle() const = 0;       // 08 - PDB: MovementControllerNPC::GetAdjustedSpeedForIdle(float,float,float const (&)[4],float &)const
 	};
 	static_assert(sizeof(IMovementSelectIdle) == 0x8);
 
@@ -213,10 +223,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementQueryAnimDeltas };
 
 		// add
-		virtual void Unk_01() = 0;  // 01
-		virtual void Unk_02() = 0;  // 02
-		virtual void Unk_03() = 0;  // 03
-		virtual void Unk_04() = 0;  // 04
+		virtual void Unk_01() = 0;                                                                                                          // 01
+		virtual bool GetRemainingDeltas(float a_timeRemaining, NiPoint3& a_outRemainingDelta, NiPoint3& a_outRemainingRotDelta) const = 0;  // 02
+		virtual void Unk_03() = 0;                                                                                                          // 03
+		virtual void Unk_04() = 0;                                                                                                          // 04
 	};
 	static_assert(sizeof(IMovementQueryAnimDeltas) == 0x8);
 
@@ -298,34 +308,34 @@ namespace RE
 		struct INodeVisitor;
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
-		virtual void Unk_0E();  // 0E
-		virtual void Unk_0F();  // 0F
-		virtual void Unk_10();  // 10
-		virtual void Unk_11();  // 11
-		virtual void Unk_12();  // 12
-		virtual void Unk_13();  // 13
-		virtual void Unk_14();  // 14
-		virtual void Unk_15();  // 15
-		virtual void Unk_16();  // 16
-		virtual void Unk_17();  // 17
-		virtual void Unk_18();  // 18
-		virtual void Unk_19();  // 19
-		virtual void Unk_1A();  // 1A
-		virtual void Unk_1B();  // 1B
-		virtual void Unk_1C();  // 1C
+		virtual void                 Unk_01();                                                                                                      // 01
+		virtual void                 Unk_02();                                                                                                      // 02
+		virtual void                 Unk_03();                                                                                                      // 03
+		virtual void                 Unk_04();                                                                                                      // 04
+		virtual bool                 IsMoving() const;                                                                                              // 05
+		virtual void                 Unk_06();                                                                                                      // 06
+		virtual void                 Unk_07();                                                                                                      // 07
+		virtual bool                 GetCurrentGoalAndRadius() const;                                                                               // 08 - PDB: MovementAgentPathFollowerStandard::GetCurrentGoalAndRadius(NiPoint3 &,float &)const
+		virtual void                 Unk_09();                                                                                                      // 09
+		virtual bool                 HasCurrentGoalAngle() const;                                                                                   // 0A
+		virtual bool                 CalculateAnticipatedLocation(float a_time, NiPoint3& a_retPoint) const;                                        // 0B
+		virtual bool                 CalculateAnticipatedLocationAndDirection(float a_seconds, NiPoint3& a_location, NiPoint3& a_direction) const;  // 0C
+		virtual void                 Unk_0D();                                                                                                      // 0D
+		virtual bool                 FindPointOnPath() const;                                                                                       // 0E - PDB: MovementAgentPathFollowerStandard::FindPointOnPath(float,NiPoint3A &,NiPoint3A &,float &)const
+		virtual void                 Unk_0F();                                                                                                      // 0F
+		virtual bool                 FindClosestPointOnPath() const;                                                                                // 10 - PDB: MovementAgentPathFollowerStandard::FindClosestPointOnPath(NiPoint3A const &,float &,NiPoint3A &,NiPoint3A &)const
+		virtual void                 Unk_11();                                                                                                      // 11
+		virtual void                 Unk_12();                                                                                                      // 12
+		virtual bool                 GetStoppingPoint() const;                                                                                      // 13 - PDB: MovementAgentPathFollowerStandard::GetStoppingPoint(NiPoint3A &,float &)const
+		virtual bool                 GetNextAction() const;                                                                                         // 14 - PDB: MovementAgentPathFollowerStandard::GetNextAction(BSTSmartPointer<MovementMessage> &,float &,BSPathingLocation &)const
+		virtual void                 Unk_15();                                                                                                      // 15
+		virtual const BSPathingNode* GetNextNode() const;                                                                                           // 16
+		virtual const BSPathingNode* GetLastNode() const;                                                                                           // 17
+		virtual std::uint32_t        FindLastCloserNode() const;                                                                                    // 18
+		virtual bool                 IterateOverNextNodes() const;                                                                                  // 19 - PDB: MovementAgentPathFollowerStandard::IterateOverNextNodes(IMovementQueryPathFollowing::INodeVisitor &)const
+		virtual void                 Unk_1A();                                                                                                      // 1A
+		virtual std::uint32_t        IsPathFollowerTurningInPlace() const;                                                                          // 1B
+		virtual void                 Unk_1C();                                                                                                      // 1C
 	};
 	static_assert(sizeof(IMovementQueryPathFollowing) == 0x8);
 
@@ -340,12 +350,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementSetGoal };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual bool SetGoal(const BSTSmartPointer<BSPathingRequest>& a_request);                                                    // 01
+		virtual void SetRequestRestrictions(const BSTSmartPointer<BSPathingRequest>& a_request);                                     // 02
+		virtual void SetPath(const BSTSmartPointer<BSPathingSolution>& a_path, const BSTSmartPointer<BSPathingRequest>& a_request);  // 03
+		virtual void ClearGoal();                                                                                                    // 04
+		virtual void Unk_05();                                                                                                       // 05
+		virtual void Unk_06();                                                                                                       // 06
 	};
 	static_assert(sizeof(IMovementSetGoal) == 0x8);
 
@@ -360,19 +370,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementQueryPathingState };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
-		virtual void Unk_07();  // 07
-		virtual void Unk_08();  // 08
-		virtual void Unk_09();  // 09
-		virtual void Unk_0A();  // 0A
-		virtual void Unk_0B();  // 0B
-		virtual void Unk_0C();  // 0C
-		virtual void Unk_0D();  // 0D
+		virtual void          Unk_01();                                                                       // 01
+		virtual void          Unk_02();                                                                       // 02
+		virtual void          Unk_03();                                                                       // 03
+		virtual void          Unk_04();                                                                       // 04
+		virtual std::uint32_t IsRequestProcessing(const BSTSmartPointer<BSPathingRequest>& a_request) const;  // 05
+		virtual void          Unk_06();                                                                       // 06
+		virtual void          Unk_07();                                                                       // 07
+		virtual void          Unk_08();                                                                       // 08
+		virtual void          Unk_09();                                                                       // 09
+		virtual void          Unk_0A();                                                                       // 0A
+		virtual void          Unk_0B();                                                                       // 0B
+		virtual void          Unk_0C();                                                                       // 0C
+		virtual void          Unk_0D();                                                                       // 0D
 	};
 	static_assert(sizeof(IMovementQueryPathingState) == 0x8);
 
@@ -387,10 +397,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementQueryDeltas };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
+		virtual void Unk_01();                                             // 01
+		virtual void Unk_02();                                             // 02
+		virtual void Unk_03();                                             // 03
+		virtual void GetPredictedLocation(NiPoint3& a_retLocation) const;  // 04
 	};
 	static_assert(sizeof(IMovementQueryDeltas) == 0x8);
 
@@ -437,12 +447,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementQueryTweener };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void  Unk_01();                                           // 01
+		virtual bool  GetCCTransform(NiTransform& a_retTransform) const;  // 02
+		virtual void  Unk_03();                                           // 03
+		virtual void  Unk_04();                                           // 04
+		virtual void  Unk_05();                                           // 05
+		virtual float GetTweenerTimeRemaining() const;                    // 06
 	};
 	static_assert(sizeof(IMovementQueryTweener) == 0x8);
 
@@ -540,8 +550,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementQueryState };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
+		virtual void Unk_01();                     // 01
+		virtual bool CanIgnoreFaceTarget() const;  // 02
 	};
 	static_assert(sizeof(IMovementQueryState) == 0x8);
 
@@ -556,12 +566,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementSetWarp };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
-		virtual void Unk_03();  // 03
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
-		virtual void Unk_06();  // 06
+		virtual void OnPathFailed(const BSTSmartPointer<BSPathingRequest>& a_request, const BSTSmartPointer<BSPathingSolution>& a_path);  // 01
+		virtual void OnNewPath();                                                                                                         // 02 - PDB: MovementPlannerAgentWarp::OnNewPath(PathingRequestPtr const *)
+		virtual void Unk_03();                                                                                                            // 03
+		virtual void Unk_04();                                                                                                            // 04
+		virtual void Unk_05();                                                                                                            // 05
+		virtual void ResetStateToIdle();                                                                                                  // 06
 	};
 	static_assert(sizeof(IMovementSetWarp) == 0x8);
 
@@ -642,8 +652,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementQueryActorAvoidance };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
+		virtual void Unk_01();                    // 01
+		virtual bool GetSphereObstacles() const;  // 02 - PDB: MovementAgentActorAvoider::GetSphereObstacles(BSTObjectArena<VelocityObstacle::ObstacleMovingSphere,BSTObjectArenaScrapAlloc,32> &)const
 	};
 	static_assert(sizeof(IMovementQueryActorAvoidance) == 0x8);
 
@@ -658,8 +668,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementSetState };
 
 		// add
-		virtual void Unk_01();  // 01
-		virtual void Unk_02();  // 02
+		virtual void SetFaceTarget(const BSPathingFaceTarget& a_target, float a_speed, float a_tolerance);  // 01
+		virtual void Unk_02();                                                                              // 02
 	};
 	static_assert(sizeof(IMovementSetState) == 0x8);
 
@@ -674,7 +684,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IMovementSetPathFollowing };
 
 		// add
-		virtual void Unk_01();  // 01
+		virtual std::uint32_t StopMoving();  // 01 - PDB: MovementAgentPathFollowerStandard::StopMoving(IMovementSetPathFollowing::STOP_MOVING_PREFERENCE)
 	};
 	static_assert(sizeof(IMovementSetPathFollowing) == 0x8);
 

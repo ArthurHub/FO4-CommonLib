@@ -60,7 +60,7 @@ namespace RE
 		virtual void ResetDriversImpl() = 0;                                                        // 06 - hkbRagdollDriver::reset
 		virtual void InitRagdollImpl() = 0;                                                         // 07
 		virtual void UpdateRagdollConstraintsImpl() = 0;                                            // 08 - nothing in BShkbAnimationGraph
-		virtual void Unk_09() = 0;                                                                  // 09
+		virtual void ChangeMotionOnAttachmentsImpl() = 0;                                           // 09 - PDB: BShkbAnimationGraph::ChangeMotionOnAttachmentsImpl(hknpMotionPropertiesId::Preset)
 		virtual void RemoveAttachmentsFromWorldImpl() = 0;                                          // 0A - nothing in BShkbAnimationGraph
 		virtual void RestoreOriginalMassInRagdollImpl() = 0;                                        // 0B
 		virtual void Unk_0C() = 0;                                                                  // 0C
@@ -107,7 +107,7 @@ namespace RE
 		void ResetDriversImpl() override;                                                        // 06
 		void InitRagdollImpl() override;                                                         // 07
 		void UpdateRagdollConstraintsImpl() override;                                            // 08
-		void Unk_09() override;                                                                  // 09
+		void ChangeMotionOnAttachmentsImpl() override;                                           // 09 - PDB: BShkbAnimationGraph::ChangeMotionOnAttachmentsImpl(hknpMotionPropertiesId::Preset)
 		void RemoveAttachmentsFromWorldImpl() override;                                          // 0A
 		void RestoreOriginalMassInRagdollImpl() override;                                        // 0B
 		void Unk_0C() override;                                                                  // 0C

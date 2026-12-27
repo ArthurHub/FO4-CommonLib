@@ -354,9 +354,9 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::Scaleform__GFx__FileOpener };
 
 			// override (Scaleform::GFx::FileOpenerBase)
-			void Unk_01() override;  // 01
-			void Unk_02() override;  // 02
-			void Unk_03() override;  // 03
+			void*        OpenFile() override;                            // 01 - PDB: BSScaleformFileOpener::OpenFile(char*,int,int)
+			std::int64_t GetFileModifyTime(const char* a_url) override;  // 02
+			void*        OpenFileEx() override;                          // 03 - PDB: BSScaleformFileOpener::OpenFileEx(char const *,Scaleform::Log *,int,int)
 		};
 		static_assert(sizeof(FileOpener) == 0x18);
 	}

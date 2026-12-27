@@ -13,7 +13,7 @@ namespace RE
 
 		// add
 		virtual ~BSIAlignBoneModifierSingleton();  // 00
-		virtual void Unk_01();                     // 01
+		virtual void GetTargetInfoImpl();          // 01 - PDB: BSAlignBoneModifierInterface::GetTargetInfoImpl(hkbContext const &,BSAlignBoneModifier::CONTEXT,char const *,hkBool,hkQsTransformf const &,hkQsTransformf &,hkQsTransformf const &,hkBool &,hkQsTransformf &)
 	};
 	static_assert(sizeof(BSIAlignBoneModifierSingleton) == 0x8);
 }

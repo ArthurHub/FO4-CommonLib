@@ -19,8 +19,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbCustomIdSelector };
 
 		// add
-		virtual void Unk_04();  // 04
-		virtual void Unk_05();  // 05
+		virtual bool canSelect();  // 04 - PDB: hkbTestIdSelector::canSelect(hkbNodeType)
+		virtual void Unk_05();     // 05
 	};
 	static_assert(sizeof(hkbCustomIdSelector) == 0x10);
 

@@ -1,10 +1,13 @@
 #pragma once
 
+#include "RE/Bethesda/BSContainer.h"
 #include "RE/Bethesda/BSShaderProperty.h"
 #include "RE/Bethesda/Main.h"
 
 namespace RE
 {
+	class NiTexture;
+
 	class NiAVObject;
 
 	/**
@@ -19,7 +22,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ProcessObjects };
 
 		// add
-		virtual void Unk_01();  // 01
+		virtual BSContainer::ForEachResult operator()(NiTexture* a_texture);  // 01
 
 		// members
 		NiAVObject*   player3D;              // 10
@@ -140,7 +143,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ProcessObjectsLocal };
 
 		// override (ProcessObjects)
-		void Unk_01() override;  // 01
+		BSContainer::ForEachResult operator()(NiTexture* a_texture) override;  // 01
 
 		// members
 		NiAVObject*  root;         // 30

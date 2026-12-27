@@ -46,7 +46,7 @@ namespace RE
 		virtual void Process();                                             // 05 - PDB: BGSArtObjectCloneTask::Process(void)
 		virtual void PostProcess();                                         // 06 - PDB: BSFaceGenPendingHeadData::PostProcess(void)
 		virtual void Requeue(IO_TASK_PRIORITY a_priority);                  // 07
-		virtual void Unk_08();                                              // 08
+		virtual void GenerateKey();                                         // 08
 		virtual bool TryCompleteTask();                                     // 09
 
 		// NiPointer and BSTSmartPointerGamebryoRefCount hold a task by these

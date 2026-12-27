@@ -19,12 +19,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::AnimationSpeedContour };
 
 		// add
-		virtual ~AnimationSpeedContour();                 // 00
-		virtual void Unk_01();                            // 01
-		virtual void GetOptimalSpeedsForDirectionImpl();  // 02 - PDB: IndividualClipAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl(float,BSScrapArray<AnimationSpeedInformationTypes::RequestedSpeed>&)
-		virtual void Unk_03();                            // 03
-		virtual void Unk_04();                            // 04
-		virtual void LoadBinaryImpl();                    // 05 - PDB: IndividualClipAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream&,uint)
+		virtual ~AnimationSpeedContour();                                              // 00
+		virtual std::uint32_t GetGraphSpeedForRequestedSpeedAndDirectionImpl() const;  // 01 - PDB: IndividualClipAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionImpl(AnimationSpeedInformationTypes::RequestedSpeed const &,float,BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> const &,AnimationSpeedInformationTypes::GraphSpeedInput &,BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> &)const
+		virtual void          GetOptimalSpeedsForDirectionImpl();                      // 02 - PDB: IndividualClipAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl(float,BSScrapArray<AnimationSpeedInformationTypes::RequestedSpeed>&)
+		virtual bool          CreateDirectionalMinAndMaxArraysImpl() const;            // 03 - PDB: CollectionAnimationSpeedContour::CreateDirectionalMinAndMaxArraysImpl(BSTArray<BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>,BSTArrayHeapAllocator> &,BSTArray<BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>,BSTArrayHeapAllocator> &)const
+		virtual void          Unk_04();                                                // 04
+		virtual void          LoadBinaryImpl();                                        // 05 - PDB: IndividualClipAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream&,uint)
 
 		/**
 		 * What the behavior graph has to be told so that the animation moves at a speed in a direction: the graph's

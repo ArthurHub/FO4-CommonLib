@@ -12,22 +12,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IDebugText };
 
 		// add
-		virtual ~IDebugText();       // 00
-		virtual void Reset();        // 01 - PDB: DebugText::Reset(void)
-		virtual void Unk_02();       // 02
-		virtual void PrintX();       // 03 - PDB: DebugText::PrintX(int,DEBUGTEXT_LOCATION,DEBUGTEXT_JUSTIFY,char*,...)
-		virtual void Unk_04();       // 04
-		virtual void VAPrintX();     // 05 - PDB: DebugText::VAPrintX(int,DEBUGTEXT_LOCATION,DEBUGTEXT_JUSTIFY,char*,char*,NiColorA*)
-		virtual void Unk_06();       // 06
-		virtual void VAPrintLine();  // 07 - PDB: DebugText::VAPrintLine(DEBUGTEXT_LOCATION,DEBUGTEXT_JUSTIFY,char*,char*,NiColorA*)
-		virtual void PrintXC();      // 08 - PDB: DebugText::PrintXC(int,NiColorA&,DEBUGTEXT_LOCATION,DEBUGTEXT_JUSTIFY,char*,...)
-		virtual void Unk_09();       // 09
-		virtual void PrintLineC();   // 0A - PDB: DebugText::PrintLineC(NiColorA&,DEBUGTEXT_LOCATION,DEBUGTEXT_JUSTIFY,char*,...)
-		virtual void Unk_0B();       // 0B
-		virtual void Unk_0C();       // 0C
-		virtual void Unk_0D();       // 0D
-		virtual void Unk_0E();       // 0E
-		virtual void ClearText();    // 0F - PDB: DebugText::ClearText(int,int,DEBUGTEXT_JUSTIFY)
+		virtual ~IDebugText();                                                                           // 00
+		virtual void        Reset();                                                                     // 01 - PDB: DebugText::Reset(void)
+		virtual void        Unk_02();                                                                    // 02
+		virtual void        PrintX();                                                                    // 03 - PDB: DebugText::PrintX(int,DEBUGTEXT_LOCATION,DEBUGTEXT_JUSTIFY,char*,...)
+		virtual void        Unk_04();                                                                    // 04
+		virtual void        VAPrintX();                                                                  // 05 - PDB: DebugText::VAPrintX(int,DEBUGTEXT_LOCATION,DEBUGTEXT_JUSTIFY,char*,char*,NiColorA*)
+		virtual void        Unk_06();                                                                    // 06
+		virtual void        VAPrintLine();                                                               // 07 - PDB: DebugText::VAPrintLine(DEBUGTEXT_LOCATION,DEBUGTEXT_JUSTIFY,char*,char*,NiColorA*)
+		virtual void        PrintXC();                                                                   // 08 - PDB: DebugText::PrintXC(int,NiColorA&,DEBUGTEXT_LOCATION,DEBUGTEXT_JUSTIFY,char*,...)
+		virtual void        Unk_09();                                                                    // 09
+		virtual void        PrintLineC();                                                                // 0A - PDB: DebugText::PrintLineC(NiColorA&,DEBUGTEXT_LOCATION,DEBUGTEXT_JUSTIFY,char*,...)
+		virtual void        Unk_0B();                                                                    // 0B
+		virtual void        Unk_0C();                                                                    // 0C
+		virtual void        Unk_0D();                                                                    // 0D
+		virtual const char* GetText(std::int32_t a_location, std::int32_t a_justify, std::int32_t a_y);  // 0E
+		virtual void        ClearText();                                                                 // 0F - PDB: DebugText::ClearText(int,int,DEBUGTEXT_JUSTIFY)
 	};
 	static_assert(sizeof(IDebugText) == 0x8);
 

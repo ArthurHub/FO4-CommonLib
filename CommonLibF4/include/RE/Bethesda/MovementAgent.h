@@ -630,7 +630,7 @@ namespace RE
 		// override (MovementHandlerAgent)
 		~MovementHandlerAgentStorePlannerOutput() override;  // 00
 		void GetAgentType() override;                        // 01
-		void Unk_02() override;                              // 02
+		void UpdateSmallDelta() override;                    // 02 - PDB: MovementHandlerAgentAngleGain::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &)
 		void RegisterWithController() override;              // 04
 		void UnregisterWithController() override;            // 0A
 		void SaveGame() override;                            // 0B

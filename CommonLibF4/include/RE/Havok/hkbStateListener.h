@@ -4,6 +4,9 @@
 
 namespace RE
 {
+	class hkbContext;
+	class hkbStateMachine;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -15,10 +18,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbStateListener };
 
 		// add
-		virtual void OnEnterImplementation();  // 04 - PDB: BSiStateTaggingStateListener::onEnterImplementation(hkbContext&,hkbStateMachine&)
-		virtual void Unk_05();                 // 05
-		virtual void OnExitImplementation();   // 06 - PDB: BSiStateTaggingStateListener::onExitImplementation(hkbContext&,hkbStateMachine&)
-		virtual void Unk_07();                 // 07
+		virtual void              OnEnterImplementation();                                                                                 // 04 - PDB: BSiStateTaggingStateListener::onEnterImplementation(hkbContext&,hkbStateMachine&)
+		virtual void              onUpdateImplementation(const hkbContext& a_context, float a_timestep, hkbStateMachine& a_stateMachine);  // 05
+		virtual void              OnExitImplementation();                                                                                  // 06 - PDB: BSiStateTaggingStateListener::onExitImplementation(hkbContext&,hkbStateMachine&)
+		virtual hkbStateListener* clone();                                                                                                 // 07
 	};
 	static_assert(sizeof(hkbStateListener) == 0x10);
 

@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BGSBodyPartDefs.h"
 #include "RE/Bethesda/BGSInventoryItem.h"
 #include "RE/Bethesda/BGSWorldLocation.h"
+#include "RE/Bethesda/BSContainer.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSModelDB.h"
 #include "RE/Bethesda/BSPointerHandle.h"
@@ -22,6 +23,8 @@
 
 namespace RE
 {
+	class BGSInventoryItem;
+
 	class EffectItem;
 	class MagicItem;
 	class BGSExplosion;
@@ -3851,8 +3854,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSInventoryList__InventoryWeightFunctor };
 
 		// add
-		virtual void Unk_00();      // 00
-		virtual void Unk_01() = 0;  // 01
+		virtual BSContainer::ForEachResult operator()(BGSInventoryItem& a_item);          // 00
+		virtual float                      CalcItemWeight(BGSInventoryItem& a_item) = 0;  // 01
 
 		// members
 		float weight;  // 08
@@ -3869,8 +3872,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESObjectREFR__HandleOutfitItemsFunctor };
 
 		// add
-		virtual void Unk_00() = 0;  // 00
-		virtual void Unk_01();      // 01
+		virtual BSContainer::ForEachResult operator()() = 0;  // 00 - PDB: RemoveOutfitItemsFunctor::operator()(BSTTuple<TESBoundObject *,int> const &)
+		virtual void                       Unk_01();          // 01
 
 		// members
 		BSTArray<void*> items;          // 08 - the outfit's items found so far

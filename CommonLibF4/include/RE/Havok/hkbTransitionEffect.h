@@ -10,6 +10,9 @@
 
 namespace RE
 {
+	class hkbContext;
+	class hkbStateMachine;
+
 	class hkbCustomIdSelector;
 	class hkbGenerator;
 	class hkbTransitionEffect;
@@ -43,11 +46,11 @@ namespace RE
 		~hkbTransitionEffect() override;  // 00
 
 		// add
-		virtual void Unk_1E();                  // 1E
-		virtual void Unk_1F();                  // 1F
-		virtual void Unk_20();                  // 20
-		virtual void Unk_21();                  // 21
-		virtual void ComputePatchedBindings();  // 22 - PDB: hkbTransitionEffect::computePatchedBindings(hkbContext&,hkbBehaviorGraph&)
+		virtual bool isDone();                                                                                         // 1E
+		virtual void Unk_1F();                                                                                         // 1F
+		virtual void Unk_20();                                                                                         // 20
+		virtual void setParentStateMachine(const hkbContext& a_context, const hkbStateMachine& a_parentStateMachine);  // 21
+		virtual void ComputePatchedBindings();                                                                         // 22 - PDB: hkbTransitionEffect::computePatchedBindings(hkbContext&,hkbBehaviorGraph&)
 
 		// members
 		std::int8_t   selfTransitionMode;  // 88

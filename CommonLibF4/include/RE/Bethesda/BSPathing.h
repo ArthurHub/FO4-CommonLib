@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSContainer.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
@@ -20,6 +21,11 @@
 
 namespace RE
 {
+	class BSPathingLocation;
+
+	class BSPathingCell;
+	class NiPoint3;
+
 	struct BSFastNavmeshVertHandle;
 
 	class TESForm;
@@ -472,26 +478,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSPathingStreamRead };
 		static constexpr auto VTABLE{ VTABLE::BSPathingStreamRead };
 
-		virtual bool DoRead(bool& a_flag) = 0;                                    // 0A
-		virtual bool DoRead(char& a_name) = 0;                                    // 09
-		virtual bool DoRead(std::uint8_t& a_byte) = 0;                            // 08
-		virtual bool DoRead(std::int16_t& a_number) = 0;                          // 07
-		virtual bool DoRead(std::uint16_t& a_number) = 0;                         // 06
-		virtual bool DoRead(std::int32_t& a_number) = 0;                          // 05
-		virtual bool DoRead(std::uint32_t& a_number) = 0;                         // 04
-		virtual bool DoRead(std::int64_t& a_number) = 0;                          // 03
-		virtual bool DoRead(std::uint64_t& a_number) = 0;                         // 02
-		virtual bool DoRead(float& a_value) = 0;                                  // 01
-		virtual bool DoRead(BSFixedString& a_fixedString) = 0;                    // 00
-		virtual bool DoReadNumericID(std::uint32_t& a_number) = 0;                // 0C
-		virtual bool DoReadNumericID(std::uint32_t& a_number, bool& a_flag) = 0;  // 0B
-		virtual void Unk_0D();                                                    // 0D
-		virtual void Unk_0E();                                                    // 0E
-		virtual void Unk_0F();                                                    // 0F
-		virtual ~BSPathingStreamRead();                                           // 10
-		virtual void GetType() = 0;                                               // 11 - PDB: PathingStreamMasterFileRead::GetType(void)
-		virtual void Unk_12() = 0;                                                // 12
-		virtual bool GetDynamicDataVersionNumber() = 0;                           // 13
+		virtual bool DoRead(bool& a_flag) = 0;                                                  // 0A
+		virtual bool DoRead(char& a_name) = 0;                                                  // 09
+		virtual bool DoRead(std::uint8_t& a_byte) = 0;                                          // 08
+		virtual bool DoRead(std::int16_t& a_number) = 0;                                        // 07
+		virtual bool DoRead(std::uint16_t& a_number) = 0;                                       // 06
+		virtual bool DoRead(std::int32_t& a_number) = 0;                                        // 05
+		virtual bool DoRead(std::uint32_t& a_number) = 0;                                       // 04
+		virtual bool DoRead(std::int64_t& a_number) = 0;                                        // 03
+		virtual bool DoRead(std::uint64_t& a_number) = 0;                                       // 02
+		virtual bool DoRead(float& a_value) = 0;                                                // 01
+		virtual bool DoRead(BSFixedString& a_fixedString) = 0;                                  // 00
+		virtual bool DoReadNumericID(std::uint32_t& a_number) = 0;                              // 0C
+		virtual bool DoReadNumericID(std::uint32_t& a_number, bool& a_flag) = 0;                // 0B
+		virtual void Unk_0D();                                                                  // 0D
+		virtual void Unk_0E();                                                                  // 0E
+		virtual void DoReadPlayIdleResult(BSTSmartPointer<IMovementPlayIdleResult>& a_result);  // 0F
+		virtual ~BSPathingStreamRead();                                                         // 10
+		virtual void GetType() = 0;                                                             // 11 - PDB: PathingStreamMasterFileRead::GetType(void)
+		virtual void Unk_12() = 0;                                                              // 12
+		virtual bool GetDynamicDataVersionNumber() = 0;                                         // 13
 	};
 	static_assert(sizeof(BSPathingStreamRead) == 0x8);
 
@@ -533,24 +539,24 @@ namespace RE
 		virtual ~BSPathingDoor();  // 00
 
 		// add
-		virtual void  GetType() = 0;                                                  // 01 - PDB: PathingDoor::GetType(void)
-		virtual void  Unk_02() = 0;                                                   // 02
-		virtual void  Unk_03() = 0;                                                   // 03
-		virtual void  Read() = 0;                                                     // 04 - PDB: PathingDoor::Read(BSPathingStreamRead&)
-		virtual void  Unk_05() = 0;                                                   // 05
-		virtual bool  IsOpen() = 0;                                                   // 06
-		virtual bool  IsClosed() = 0;                                                 // 07
-		virtual bool  IsOpening() = 0;                                                // 08
-		virtual bool  IsClosing() = 0;                                                // 09
-		virtual void  Unk_0A() = 0;                                                   // 0A
-		virtual bool  GetOtherSideDoorLoc(BSPathingLocation& a_pathingLocation) = 0;  // 0B
-		virtual bool  GetThisSideHeading(float& a_value) = 0;                         // 0C
-		virtual void  Unk_0D() = 0;                                                   // 0D
-		virtual float GetApproachDistance() = 0;                                      // 0E
-		virtual float GetAdditionalPathingCost() = 0;                                 // 0F
-		virtual void  Unk_10() = 0;                                                   // 10
-		virtual bool  IsEqual(BSTSmartPointer<BSPathingDoor>& a_pathingDoor) = 0;     // 11
-		virtual void  Unk_12() = 0;                                                   // 12
+		virtual void  GetType() = 0;                                                                  // 01 - PDB: PathingDoor::GetType(void)
+		virtual void  Unk_02() = 0;                                                                   // 02
+		virtual void  Unk_03() = 0;                                                                   // 03
+		virtual void  Read() = 0;                                                                     // 04 - PDB: PathingDoor::Read(BSPathingStreamRead&)
+		virtual void  Unk_05() = 0;                                                                   // 05
+		virtual bool  IsOpen() = 0;                                                                   // 06
+		virtual bool  IsClosed() = 0;                                                                 // 07
+		virtual bool  IsOpening() = 0;                                                                // 08
+		virtual bool  IsClosing() = 0;                                                                // 09
+		virtual bool  GetThisSideDoorLoc(BSPathingLocation& a_retLocation) const = 0;                 // 0A
+		virtual bool  GetOtherSideDoorLoc(BSPathingLocation& a_pathingLocation) = 0;                  // 0B
+		virtual bool  GetThisSideHeading(float& a_value) = 0;                                         // 0C
+		virtual void  Unk_0D() = 0;                                                                   // 0D
+		virtual float GetApproachDistance() = 0;                                                      // 0E
+		virtual float GetAdditionalPathingCost() = 0;                                                 // 0F
+		virtual bool  GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& a_outMatchingDoor) const = 0;  // 10
+		virtual bool  IsEqual(BSTSmartPointer<BSPathingDoor>& a_pathingDoor) = 0;                     // 11
+		virtual void  PrintDebugText(char* a_debugText, std::int32_t a_maxSize) const = 0;            // 12
 	};
 	static_assert(sizeof(BSPathingDoor) == 0x10);
 
@@ -674,11 +680,11 @@ namespace RE
 
 		// add
 		virtual void GetPotentialNavMeshInfoForLocation() = 0;                                                                             // 01 - PDB: Pathing::GetPotentialNavMeshInfoForLocation(BSPathingCell&)
-		virtual void Unk_02() = 0;                                                                                                         // 02
 		virtual bool GetAllLoadedNavmeshes(BSTArray<BSTSmartPointer<BSNavmesh>>& a_tSmartPointer) = 0;                                     // 06
 		virtual bool GetAllLoadedNavmeshes(BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc, 32>& a_tObjectArena) = 0;  // 05
 		virtual bool GetAllLoadedNavmeshes(BSTArray<BSNavmeshInfo*>& a_navmeshInfo) = 0;                                                   // 04
 		virtual bool GetAllLoadedNavmeshes(BSScrapArray<BSNavmeshInfo*>& a_navmeshInfo) = 0;                                               // 03
+		virtual bool GetAllLoadedNavmeshes() = 0;                                                                                          // 02 - PDB: Pathing::GetAllLoadedNavmeshes(BSTScrapHashMap<unsigned int,BSTSmartPointer<BSNavmesh> > &)
 		virtual void GetSelectedDebugRef() = 0;                                                                                            // 07 - PDB: Pathing::GetSelectedDebugRef(void)
 		virtual bool GetPathingDoorFromCollision(NiAVObject* a_object, BSTSmartPointer<BSPathingDoor>& a_pathingDoor) = 0;                 // 08
 		virtual void GetPathingDoorRefrAngle() = 0;                                                                                        // 09 - PDB: Pathing::GetPathingDoorRefrAngle(BSTSmartPointer<BSPathingDoor,BSTSmartPointerIntrusiveRefCount>&,NiPoint3A&)
@@ -708,16 +714,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSPathingCellManager };
 
 		// add
-		virtual void Unk_00() = 0;  // 00
-		virtual void Unk_01() = 0;  // 01
-		virtual void Unk_02() = 0;  // 02
-		virtual void Unk_03() = 0;  // 03
-		virtual void Unk_04() = 0;  // 04
-		virtual void Unk_05() = 0;  // 05
-		virtual void Unk_06() = 0;  // 06
-		virtual void Unk_07() = 0;  // 07
-		virtual void Unk_08() = 0;  // 08
-		virtual void Unk_09() = 0;  // 09
+		virtual void Unk_00() = 0;                                                                                                                                                                       // 00
+		virtual bool GetPathingCell(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_hintCell, BSTSmartPointer<BSPathingCell>& a_retCell) = 0;                                        // 01
+		virtual bool IsCloseTo(const NiPoint3& a_pointA, const BSTSmartPointer<BSPathingCell>& a_cellA, const NiPoint3& a_pointB, const BSTSmartPointer<BSPathingCell>& a_cellB, float a_distance) = 0;  // 02
+		virtual void Unk_03() = 0;                                                                                                                                                                       // 03
+		virtual void Unk_04() = 0;                                                                                                                                                                       // 04
+		virtual void Unk_05() = 0;                                                                                                                                                                       // 05
+		virtual void Unk_06() = 0;                                                                                                                                                                       // 06
+		virtual void Unk_07() = 0;                                                                                                                                                                       // 07
+		virtual void Unk_08() = 0;                                                                                                                                                                       // 08
+		virtual void Unk_09() = 0;                                                                                                                                                                       // 09
 
 		virtual ~BSPathingCellManager();  // 0A
 	};
@@ -1674,7 +1680,7 @@ namespace RE
 
 		// add
 		virtual ~CheckLineOfSightFilter();  // 00
-		virtual void Unk_01();              // 01
+		virtual bool CanCrossEdge();        // 01 - PDB: CheckLineOfSightFilterMisc::CanCrossEdge(BSFastNavmeshEdgeHandle const &,BSFastNavmeshEdgeHandle const &)
 	};
 	static_assert(sizeof(BSPathing::CheckLineOfSightFilter) == 0x8);
 
@@ -1688,8 +1694,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSPathing__EdgeFoundVisitor };
 
 		// add
-		virtual ~EdgeFoundVisitor();  // 00
-		virtual void Unk_01();        // 01
+		virtual ~EdgeFoundVisitor();                                                                                      // 00
+		virtual BSContainer::ForEachResult operator()(BSNavmesh* a_mesh, std::uint16_t a_triangle, std::int32_t a_edge);  // 01
 	};
 	static_assert(sizeof(BSPathing::EdgeFoundVisitor) == 0x8);
 
@@ -1705,8 +1711,8 @@ namespace RE
 
 		// add
 		virtual bool SetupSearch(CombatNavmeshSearch* a_combatNavmeshSearch);              // 08
-		virtual void Unk_09();                                                             // 09
-		virtual void Unk_0A();                                                             // 0A
+		virtual bool StartSearch(CombatNavmeshSearch* a_search);                           // 09
+		virtual bool FinishSearch(CombatNavmeshSearch* a_search);                          // 0A
 		virtual void FinishedPath(BSTSmartPointer<BSPathingSolution>& a_pathingSolution);  // 0B
 		virtual void Unk_0C();                                                             // 0C
 		virtual void FinishedBuilding(CombatPathBuilder* a_combatPathBuilder);             // 0D
@@ -1956,9 +1962,9 @@ namespace RE
 	{
 	public:
 		// add
-		virtual ~AStarSearch();     // 00
-		virtual void Unk_01() = 0;  // 01
-		virtual void Unk_02() = 0;  // 02
+		virtual ~AStarSearch();         // 00
+		virtual void Unk_01() = 0;      // 01
+		virtual bool IsGoalNode() = 0;  // 02 - PDB: NavMeshSearchHide::IsGoalNode(AStarNode<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle> const *)
 
 		// members
 		std::uint8_t            unk10[0x100];  // 10 - the nodes, the tree that finds one by its key, the queue
@@ -2458,7 +2464,7 @@ namespace RE
 
 		// override (BSNavmeshSearch)
 		~NavMeshSearchHide() override;  // 00
-		void Unk_02() override;         // 02
+		bool IsGoalNode() override;     // 02 - PDB: NavMeshSearchHide::IsGoalNode(AStarNode<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle> const *)
 
 		// members
 		const PathingRequestHide& hideRequest;         // 1B8
@@ -2482,25 +2488,25 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingStreamLoadGame };
 
 		// override (BSPathingStreamRead)
-		bool DoRead(BSFixedString& a_fixedString) override;                    // 00
-		bool DoRead(float& a_value) override;                                  // 01
-		bool DoRead(std::uint64_t& a_number) override;                         // 02
-		bool DoRead(std::int64_t& a_number) override;                          // 03
-		bool DoRead(std::uint32_t& a_number) override;                         // 04
-		bool DoRead(std::int32_t& a_number) override;                          // 05
-		bool DoRead(std::uint16_t& a_number) override;                         // 06
-		bool DoRead(std::int16_t& a_number) override;                          // 07
-		bool DoRead(std::uint8_t& a_byte) override;                            // 08
-		bool DoRead(char& a_name) override;                                    // 09
-		bool DoRead(bool& a_flag) override;                                    // 0A
-		bool DoReadNumericID(std::uint32_t& a_number, bool& a_flag) override;  // 0B
-		bool DoReadNumericID(std::uint32_t& a_number) override;                // 0C
-		void Unk_0D() override;                                                // 0D
-		void Unk_0E() override;                                                // 0E
-		void Unk_0F() override;                                                // 0F
-		void GetType() override;                                               // 11
-		void Unk_12() override;                                                // 12
-		bool GetDynamicDataVersionNumber() override;                           // 13
+		bool DoRead(BSFixedString& a_fixedString) override;                                      // 00
+		bool DoRead(float& a_value) override;                                                    // 01
+		bool DoRead(std::uint64_t& a_number) override;                                           // 02
+		bool DoRead(std::int64_t& a_number) override;                                            // 03
+		bool DoRead(std::uint32_t& a_number) override;                                           // 04
+		bool DoRead(std::int32_t& a_number) override;                                            // 05
+		bool DoRead(std::uint16_t& a_number) override;                                           // 06
+		bool DoRead(std::int16_t& a_number) override;                                            // 07
+		bool DoRead(std::uint8_t& a_byte) override;                                              // 08
+		bool DoRead(char& a_name) override;                                                      // 09
+		bool DoRead(bool& a_flag) override;                                                      // 0A
+		bool DoReadNumericID(std::uint32_t& a_number, bool& a_flag) override;                    // 0B
+		bool DoReadNumericID(std::uint32_t& a_number) override;                                  // 0C
+		void Unk_0D() override;                                                                  // 0D
+		void Unk_0E() override;                                                                  // 0E
+		void DoReadPlayIdleResult(BSTSmartPointer<IMovementPlayIdleResult>& a_result) override;  // 0F
+		void GetType() override;                                                                 // 11
+		void Unk_12() override;                                                                  // 12
+		bool GetDynamicDataVersionNumber() override;                                             // 13
 
 		// members
 		BGSLoadGameBuffer* buffer;  // 08

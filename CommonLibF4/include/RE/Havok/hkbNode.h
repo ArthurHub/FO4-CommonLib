@@ -169,7 +169,7 @@ namespace RE
 
 		// add
 		virtual void Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timeOffset) = 0;  // 17
-		virtual bool Unk_18() const;                                                                                                                                  // 18 - false in hkbGenerator
+		virtual bool canRecycleOutput() const;                                                                                                                        // 18 - false in hkbGenerator
 		virtual void UpdateSync(const hkbContext& a_context);                                                                                                         // 19
 		virtual void SetLocalTime(const hkbContext& a_context, float a_seconds);                                                                                      // 1A
 		virtual void StartEcho(float a_echoDuration);                                                                                                                 // 1B
@@ -194,10 +194,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hkbProceduralBlenderGenerator };
 
 		// add
-		virtual void Unk_1E();   // 1E
-		virtual void Unk_1F();   // 1F
-		virtual void Unk_20();   // 20
-		virtual void Cleanup();  // 21 - PDB: hkbProceduralBlenderGenerator::cleanup
+		virtual void Unk_1E();                     // 1E
+		virtual void Unk_1F();                     // 1F
+		virtual void computeBlendWeights() const;  // 20 - PDB: hkbParametricMotionGenerator::computeBlendWeights(float *)const
+		virtual void Cleanup();                    // 21 - PDB: hkbProceduralBlenderGenerator::cleanup
 
 		// members
 		void* blender;  // 88
