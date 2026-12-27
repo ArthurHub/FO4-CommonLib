@@ -1,7 +1,19 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
+
 namespace RE
 {
+	namespace BSScript
+	{
+		class IVirtualMachine;
+	}
+
+	class BGSStoryManagerBranchNode;
+	class BGSStoryManagerQuestFinder;
+	class BSLog;
+
 	class bhkNPCollisionObject;
 	class TESObjectREFR;
 
@@ -79,7 +91,7 @@ namespace RE
 	static_assert(sizeof(bhkCharacterCollisionHandler) == 0x8);
 
 	/**
-	 * A bhkCharacterCollisionHandler of the engine's. Its fields are not mapped.
+	 * A bhkCharacterCollisionHandler of the engine's.
 	 */
 	class __declspec(novtable) CharacterCollisionHandler :
 		public bhkCharacterCollisionHandler,               // 00
@@ -90,7 +102,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CharacterCollisionHandler };
 
 		// members
-		std::uint8_t unk0A[0x6];  // 0A
+		bool sendMessages;  // 0A - tells the two actors' movement controllers of the collision
 	};
 	static_assert(sizeof(CharacterCollisionHandler) == 0x10);
 
@@ -116,7 +128,7 @@ namespace RE
 	static_assert(sizeof(IMovementAvoidanceManager) == 0x8);
 
 	/**
-	 * A IMovementAvoidanceManager of the engine's. Its fields are not mapped.
+	 * A IMovementAvoidanceManager of the engine's.
 	 */
 	class __declspec(novtable) MovementAvoidanceManager :
 		public IMovementAvoidanceManager,                 // 00
@@ -127,7 +139,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementAvoidanceManager };
 
 		// members
-		std::uint8_t unk0A[0x26];  // 0A
+		BSSpinLock    lock;              // 0C
+		std::uint32_t pad14;             // 14
+		std::uint8_t  highActors[0x18];  // 18 - a BSTArray: the places of the actors in high process
 	};
 	static_assert(sizeof(MovementAvoidanceManager) == 0x30);
 
@@ -163,7 +177,7 @@ namespace RE
 	static_assert(sizeof(ProcessListMovementInterface) == 0x8);
 
 	/**
-	 * A BSTSingletonSDM of the engine's. Its fields are not mapped.
+	 * A BSTSingletonSDM of the engine's.
 	 */
 	class __declspec(novtable) BGSStoryManager :
 		public BSTSingletonSDM<BGSStoryManager>  // 08
@@ -176,12 +190,16 @@ namespace RE
 		virtual ~BGSStoryManager();  // 00
 
 		// members
-		std::uint8_t unk09[0x57];  // 09
+		BGSStoryManagerBranchNode*  root;              // 10
+		std::uint8_t                eventNodes[0x30];  // 18 - a BSTHashMap: the BGSStoryManagerEventNode of each registered event
+		BGSStoryManagerQuestFinder* visitor;           // 48
+		std::uint32_t               nextQueryID;       // 50
+		BSLog*                      log;               // 58
 	};
 	static_assert(sizeof(BGSStoryManager) == 0x60);
 
 	/**
-	 * A BSTSingletonSDM of the engine's. Its fields are not mapped.
+	 * A BSTSingletonSDM of the engine's.
 	 */
 	class __declspec(novtable) FOCollisionListener :
 		public BSTSingletonSDM<FOCollisionListener>  // 08
@@ -204,14 +222,15 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk09[0x1F];  // 09
+		std::uint8_t pad09[0x7];           // 09
+		std::uint8_t damageImpacts[0x18];  // 10 - a BSTArray: what DealObjectDamage damages
 	};
 	static_assert(sizeof(FOCollisionListener) == 0x28);
 
 	namespace GameScript
 	{
 		/**
-		 * A BSTSingletonSDM of the engine's. Its fields are not mapped.
+		 * A BSTSingletonSDM of the engine's.
 		 */
 		class __declspec(novtable) CustomEventHandler :
 			public BSTSingletonSDM<GameScript::CustomEventHandler>  // 08
@@ -224,7 +243,9 @@ namespace RE
 			virtual ~CustomEventHandler();  // 00
 
 			// members
-			std::uint8_t unk09[0x47];  // 09
+			BSTSmartPointer<BSScript::IVirtualMachine> vm;                       // 10
+			BSSpinLock                                 customEventLock;          // 18
+			std::uint8_t                               customEventRelays[0x30];  // 20 - a BSTHashMap
 		};
 		static_assert(sizeof(CustomEventHandler) == 0x50);
 	}
@@ -232,7 +253,7 @@ namespace RE
 	namespace GameScript
 	{
 		/**
-		 * A BSTSingletonSDM of the engine's. Its fields are not mapped.
+		 * A BSTSingletonSDM of the engine's.
 		 */
 		class __declspec(novtable) SoundCallbackMgr :
 			public BSTSingletonSDM<GameScript::SoundCallbackMgr>  // 08
@@ -245,7 +266,9 @@ namespace RE
 			virtual ~SoundCallbackMgr();  // 00
 
 			// members
-			std::uint8_t unk09[0x3F];  // 09
+			BSSpinLock    lock;                 // 0C
+			std::uint32_t pad14;                // 14
+			std::uint8_t  waitingSounds[0x30];  // 18 - a BSTHashMap: who waits for a sound to end
 		};
 		static_assert(sizeof(SoundCallbackMgr) == 0x48);
 	}

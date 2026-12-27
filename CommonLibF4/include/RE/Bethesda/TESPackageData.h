@@ -88,12 +88,12 @@ namespace RE
 		bool             speakerMoveTalk;       // 22
 		float            distanceStartTalking;  // 24
 		bool             sayTo;                 // 28
-		std::uint8_t     unk29[0x7];            // 29
+		std::uint32_t    triggerType;           // 2C
 	};
 	static_assert(sizeof(TESDialoguePackageData) == 0x30);
 
 	/**
-	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 * A TESPackageData of the engine's.
 	 */
 	class __declspec(novtable) TESEscortPackageData :
 		public TESPackageData  // 00
@@ -103,7 +103,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESEscortPackageData };
 
 		// members
-		std::uint8_t unk08[0x10];  // 08
+		PackageLocation* searchLocation;    // 08
+		std::int32_t     followPackRadius;  // 10
 	};
 	static_assert(sizeof(TESEscortPackageData) == 0x18);
 
@@ -159,7 +160,10 @@ namespace RE
 		bool             volleyFire;      // 1C
 		bool             repeatFire;      // 1D
 		std::uint16_t    burstCount;      // 1E
-		std::uint8_t     unk20[0x10];     // 20
+		std::uint16_t    volleyShotsMin;  // 20
+		std::uint16_t    volleyShotsMax;  // 22
+		float            volleyWaitMin;   // 24
+		float            volleyWaitMax;   // 28
 		TESObjectWEAP*   weapon;          // 30
 	};
 	static_assert(sizeof(TESUseWeaponPackageData) == 0x38);
@@ -180,7 +184,7 @@ namespace RE
 	static_assert(sizeof(GuardPackageData) == 0x18);
 
 	/**
-	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 * A TESPackageData of the engine's.
 	 */
 	class __declspec(novtable) TESAmbushPackageData :
 		public TESPackageData  // 00
@@ -190,12 +194,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESAmbushPackageData };
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		PackageLocation* ambushLocation;  // 08
 	};
 	static_assert(sizeof(TESAmbushPackageData) == 0x10);
 
 	/**
-	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 * A TESPackageData of the engine's.
 	 */
 	class __declspec(novtable) TESEatPackageData :
 		public TESPackageData  // 00
@@ -205,12 +209,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESEatPackageData };
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		PackageLocation* searchLocation;  // 08
 	};
 	static_assert(sizeof(TESEatPackageData) == 0x10);
 
 	/**
-	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 * A TESPackageData of the engine's.
 	 */
 	class __declspec(novtable) TESUseItemPackageData :
 		public TESPackageData  // 00
@@ -220,7 +224,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESUseItemPackageData };
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		PackageLocation* searchLocation;  // 08
 	};
 	static_assert(sizeof(TESUseItemPackageData) == 0x10);
 }

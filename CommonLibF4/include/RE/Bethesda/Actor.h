@@ -27,6 +27,8 @@
 
 namespace RE
 {
+	class TESEscortPackageData;
+
 	class Actor;
 	class NiAVObject;
 	class TESIdleForm;
@@ -5849,7 +5851,7 @@ namespace RE
 	static_assert(sizeof(ActorEquipManager) == 0x60);
 
 	/**
-	 * A ActorPackageData of the engine's. Its fields are not mapped.
+	 * A ActorPackageData of the engine's.
 	 */
 	class __declspec(novtable) UseWeaponActorPackageData :
 		public ActorPackageData  // 00
@@ -5862,7 +5864,7 @@ namespace RE
 		virtual void Unk_09();  // 09
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		ObjectRefHandle unk08;  // 08
 	};
 	static_assert(sizeof(UseWeaponActorPackageData) == 0x10);
 
@@ -5883,7 +5885,7 @@ namespace RE
 	static_assert(sizeof(CustomActorPackageData) == 0x28);
 
 	/**
-	 * A ActorPackageData of the engine's. Its fields are not mapped.
+	 * A ActorPackageData of the engine's.
 	 */
 	class __declspec(novtable) EscortActorPackageData :
 		public ActorPackageData  // 00
@@ -5893,7 +5895,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::EscortActorPackageData };
 
 		// members
-		std::uint8_t unk08[0x28];  // 08
+		ActorHandle                 target;          // 08
+		TESPackage*                 package;         // 10
+		const TESEscortPackageData* packageData;     // 18
+		BSSimpleList<ActorHandle>   escortedActors;  // 20
 	};
 	static_assert(sizeof(EscortActorPackageData) == 0x30);
 
@@ -6090,7 +6095,7 @@ namespace RE
 	static_assert(sizeof(AimModel::Component) == 0x10);
 
 	/**
-	 * A Actor::ForEachSpellVisitor of the engine's. Its fields are not mapped.
+	 * A Actor::ForEachSpellVisitor of the engine's.
 	 */
 	class __declspec(novtable) HasSpellVisitor :
 		public Actor::ForEachSpellVisitor  // 00
@@ -6100,7 +6105,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HasSpellVisitor };
 
 		// members
-		std::uint8_t unk08[0x10];  // 08
+		const void* spell;  // 08 - the one to find
+		bool        found;  // 10
 	};
 	static_assert(sizeof(HasSpellVisitor) == 0x18);
 

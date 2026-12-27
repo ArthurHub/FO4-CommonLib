@@ -156,41 +156,41 @@ namespace RE
 		}
 
 		// members
-		BSTArray<CombatUnreachableTarget> unreachableTargets;         // 00 - see GetUnreachableTarget
-		CombatController*                 controller;                 // 18
-		bool                              targetDetected;             // 20 - the target's detection level is above 0
-		bool                              targetLost;                 // 21
-		bool                              targetKnown;                // 22 - the group knows where the target is
-		bool                              targetSuspected;            // 23
-		bool                              targetInvestigated;         // 24
-		bool                              targetConfirmed;            // 25
-		bool                              targetLOS;                  // 26 - false while the target isn't known
-		bool                              target360LOS;               // 27 - as targetLOS, whichever way the actor looks
-		bool                              targetObstructed;           // 28 - something is between the actor and the target
-		std::int32_t                      targetLOSLocation;          // 2C - the part of the target that is seen, 0 for none
-		NiPoint3                          targetLastSeenLocation;     // 30
-		NiPoint3                          targetLastVisibleLocation;  // 3C - see GetTargetLastVisibleLocation
-		AITimeStamp                       targetLastSeenTime;         // 48
-		AITimeStamp                       targetLastDetectedTime;     // 4C
-		AITimeStamp                       targetLastObstructedTime;   // 50
-		float                             targetVisibility;           // 54
-		AITimeStamp                       lastAttackTime;             // 58 - of the actor's own
-		AITimeStamp                       lastAttackedTime;           // 5C
-		AITimeStamp                       lastDamagedTime;            // 60
-		AITimeStamp                       lastIncapacitatedTime;      // 64
-		AITimeStamp                       pathStartedTime;            // 68
-		bool                              initializing;               // 6C - until the first update is done
-		bool                              fleeing;                    // 6D
-		std::uint8_t                      startingConfidence;         // 6E - the actor value when the fight began
-		std::uint8_t                      currentConfidence;          // 6F
-		float                             threatRatio;                // 70 - the actor flees when it is above its confidence
-		float                             confidenceModifier;         // 74 - by chance, between two game settings
-		float                             damageTaken;                // 78 - see GetContinuousDamageTaken
-		float                             threatScore;                // 7C - of anticipatedThreats
-		BSTArray<NiPointer<CombatThreat>> anticipatedThreats;         // 80
-		std::uint8_t                      unk98[0x18];                // 98 - a BSTArray: the places the actor couldn't reach
-		AITimer                           threatRatioUpdateTimer;     // B0
-		AITimer                           threatUpdateTimer;          // B8
+		BSTArray<CombatUnreachableTarget> unreachableTargets;          // 00 - see GetUnreachableTarget
+		CombatController*                 controller;                  // 18
+		bool                              targetDetected;              // 20 - the target's detection level is above 0
+		bool                              targetLost;                  // 21
+		bool                              targetKnown;                 // 22 - the group knows where the target is
+		bool                              targetSuspected;             // 23
+		bool                              targetInvestigated;          // 24
+		bool                              targetConfirmed;             // 25
+		bool                              targetLOS;                   // 26 - false while the target isn't known
+		bool                              target360LOS;                // 27 - as targetLOS, whichever way the actor looks
+		bool                              targetObstructed;            // 28 - something is between the actor and the target
+		std::int32_t                      targetLOSLocation;           // 2C - the part of the target that is seen, 0 for none
+		NiPoint3                          targetLastSeenLocation;      // 30
+		NiPoint3                          targetLastVisibleLocation;   // 3C - see GetTargetLastVisibleLocation
+		AITimeStamp                       targetLastSeenTime;          // 48
+		AITimeStamp                       targetLastDetectedTime;      // 4C
+		AITimeStamp                       targetLastObstructedTime;    // 50
+		float                             targetVisibility;            // 54
+		AITimeStamp                       lastAttackTime;              // 58 - of the actor's own
+		AITimeStamp                       lastAttackedTime;            // 5C
+		AITimeStamp                       lastDamagedTime;             // 60
+		AITimeStamp                       lastIncapacitatedTime;       // 64
+		AITimeStamp                       pathStartedTime;             // 68
+		bool                              initializing;                // 6C - until the first update is done
+		bool                              fleeing;                     // 6D
+		std::uint8_t                      startingConfidence;          // 6E - the actor value when the fight began
+		std::uint8_t                      currentConfidence;           // 6F
+		float                             threatRatio;                 // 70 - the actor flees when it is above its confidence
+		float                             confidenceModifier;          // 74 - by chance, between two game settings
+		float                             damageTaken;                 // 78 - see GetContinuousDamageTaken
+		float                             threatScore;                 // 7C - of anticipatedThreats
+		BSTArray<NiPointer<CombatThreat>> anticipatedThreats;          // 80
+		std::uint8_t                      unreachableLocations[0x18];  // 98 - a BSTArray: the places the actor couldn't reach, 0x20 each
+		AITimer                           threatRatioUpdateTimer;      // B0
+		AITimer                           threatUpdateTimer;           // B8
 	};
 	static_assert(sizeof(CombatState) == 0xC0);
 	static_assert(offsetof(CombatState, fleeing) == 0x6D);

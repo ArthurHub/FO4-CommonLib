@@ -2,11 +2,14 @@
 
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/IAIWorldLocationHandle.h"
 #include "RE/Bethesda/IPackageData.h"
 
 namespace RE
 {
+	class TESBoundObject;
+
 	/**
 	 * A IAIWorldLocationHandle of the engine's. It adds no fields to IAIWorldLocationHandle.
 	 */
@@ -21,7 +24,7 @@ namespace RE
 	static_assert(sizeof(IPackageDataAIWorldLocationHandle) == 0x10);
 
 	/**
-	 * A IPackageDataAIWorldLocationHandle of the engine's. Its fields are not mapped.
+	 * A IPackageDataAIWorldLocationHandle of the engine's.
 	 */
 	class __declspec(novtable) BGSPackageDataLocationWrapper :
 		public IPackageDataAIWorldLocationHandle  // 00
@@ -31,7 +34,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSPackageDataLocationWrapper };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		PackageLocation* location;  // 10
 	};
 	static_assert(sizeof(BGSPackageDataLocationWrapper) == 0x18);
 
@@ -58,7 +61,7 @@ namespace RE
 	static_assert(sizeof(IAITarget) == 0x10);
 
 	/**
-	 * A IAITarget of the engine's. Its fields are not mapped.
+	 * A IAITarget of the engine's.
 	 */
 	class __declspec(novtable) ObjectListItem :
 		public IAITarget  // 00
@@ -71,7 +74,12 @@ namespace RE
 		virtual void ObjectListItemUnk_0C();  // 0C
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		ObjectRefHandle ref;           // 10
+		TESBoundObject* object;        // 18
+		std::int32_t    count;         // 20
+		std::uint32_t   acquireType;   // 24 - -1 for none
+		float           sortDistance;  // 28
+		float           radius;        // 2C
 	};
 	static_assert(sizeof(ObjectListItem) == 0x30);
 
@@ -206,7 +214,7 @@ namespace RE
 	static_assert(sizeof(BGSPackageDataLocation) == 0x20);
 
 	/**
-	 * A BGSNamedPackageData of the engine's. Its fields are not mapped.
+	 * A BGSNamedPackageData of the engine's.
 	 */
 	class __declspec(novtable) BGSPackageDataObjectList :
 		public BGSNamedPackageData<IAITarget>  // 00
@@ -216,7 +224,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSPackageDataObjectList };
 
 		// members
-		std::uint8_t unk18[0x28];  // 18
+		void*        iterInterface;  // 18 - the list itself
+		std::uint8_t items[0x18];    // 20 - a BSTArray of ObjectListItems
+		float        radius;         // 38 - of the place around the first item; 0 takes the game setting's and the actor's
 	};
 	static_assert(sizeof(BGSPackageDataObjectList) == 0x40);
 

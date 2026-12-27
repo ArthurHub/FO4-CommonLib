@@ -42,8 +42,7 @@ namespace RE
 		virtual bool MatchCondition(EffectItem* a_effectItem);  // 02
 
 		// members
-		std::uint32_t unk08;         // 08
-		std::uint32_t unk0C;         // 0C
+		std::int32_t  matchIndex;    // 08 - of the effect MatchCondition accepted
 		std::uint32_t currentIndex;  // 10 - of the effect it is at
 		std::uint32_t unk14;         // 14
 	};
@@ -75,8 +74,7 @@ namespace RE
 	static_assert(sizeof(CombatMagicItemData) == 0x50);
 
 	/**
-	 * A MagicItemTraversalFunctor of the engine's, 0x28 with the same offsets and size on all four runtimes. Its fields are not
-	 * mapped.
+	 * A MagicItemTraversalFunctor of the engine's, 0x28 with the same offsets and size on all four runtimes.
 	 */
 	class __declspec(novtable) CombatMagicItemSkillChecker :
 		public MagicItemTraversalFunctor  // 00
@@ -86,13 +84,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMagicItemSkillChecker };
 
 		// members
-		std::uint8_t unk08[0x20];  // 08
+		std::uint64_t    unk08;      // 08
+		Actor*           caster;     // 10
+		const MagicItem* magicItem;  // 18
+		bool             passed;     // 20 - true when made
 	};
 	static_assert(sizeof(CombatMagicItemSkillChecker) == 0x28);
 
 	/**
-	 * A MagicItemTraversalFunctor of the engine's, 0x28 with the same offsets and size on all four runtimes. Its fields are not
-	 * mapped.
+	 * A MagicItemTraversalFunctor of the engine's, 0x28 with the same offsets and size on all four runtimes.
 	 */
 	class __declspec(novtable) GetCostliestEffectFunctor :
 		public MagicItemTraversalFunctor  // 00
@@ -102,7 +102,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::GetCostliestEffectFunctor };
 
 		// members
-		std::uint8_t unk08[0x20];  // 08
+		std::uint64_t unk08;            // 08
+		EffectItem*   costliestEffect;  // 10
+		std::int32_t  highestCost;      // 18
+		std::int32_t  delivery;         // 1C - only effects delivered like this count; 5 takes all
+		bool          areaOnly;         // 20 - only effects with an area count
 	};
 	static_assert(sizeof(GetCostliestEffectFunctor) == 0x28);
 
@@ -133,9 +137,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HealthDamageFunctor };
 
 		// members
-		std::uint64_t  unk08;   // 08
-		TESObjectREFR* caster;  // 10
-		TESObjectREFR* target;  // 18
+		float          totalDamage;  // 08
+		TESObjectREFR* caster;       // 10
+		TESObjectREFR* target;       // 18
 	};
 	static_assert(sizeof(HealthDamageFunctor) == 0x20);
 
@@ -184,12 +188,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MagicItemDataCollector };
 
 		// members
-		std::uint64_t unk08;                    // 08
-		std::uint8_t  projectileEffects[0x18];  // 10 - a BSTArray of the effects with a projectile
-		EffectItem*   costliestEffect;          // 28
-		std::uint8_t  unk30[8];                 // 30
-		EffectItem*   largestAreaEffect;        // 38
-		std::uint8_t  unk40[0x10];              // 40
+		std::uint64_t unk08;                      // 08
+		std::uint8_t  projectileEffects[0x18];    // 10 - a BSTArray of the effects with a projectile
+		EffectItem*   costliestEffect;            // 28
+		std::int32_t  highestCost;                // 30
+		EffectItem*   largestAreaEffect;          // 38
+		float         highestArea;                // 40
+		std::uint32_t flags;                      // 44
+		bool          summonsExtraLargeCreature;  // 48
 	};
 	static_assert(sizeof(MagicItemDataCollector) == 0x50);
 
@@ -209,7 +215,7 @@ namespace RE
 	static_assert(sizeof(MagicItemFindKeywordFunctor) == 0x20);
 
 	/**
-	 * A MagicItemFindFunctor of the engine's. Its fields are not mapped.
+	 * Finds one effect of a magic item by its address.
 	 */
 	class __declspec(novtable) FindEqualsFunctor :
 		public MagicItemFindFunctor  // 00
@@ -219,12 +225,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::FindEqualsFunctor };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		const EffectItem* effect;  // 18 - the one to find
 	};
 	static_assert(sizeof(FindEqualsFunctor) == 0x20);
 
 	/**
-	 * A MagicItemFindFunctor of the engine's. Its fields are not mapped.
+	 * Finds the first effect of a magic item that is delivered in another way than one.
 	 */
 	class __declspec(novtable) FindNonExcludedDeliveryFunctor :
 		public MagicItemFindFunctor  // 00
@@ -234,7 +240,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::FindNonExcludedDeliveryFunctor };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::int32_t excludedDelivery;  // 18 - a MagicSystem::Delivery
 	};
 	static_assert(sizeof(FindNonExcludedDeliveryFunctor) == 0x20);
 

@@ -32,6 +32,9 @@
 
 namespace RE
 {
+	class TESRegionGrassObjectList;
+	class TESTexture;
+
 	class TESRegionObjectList;
 
 	class BGSBaseAlias;
@@ -4470,7 +4473,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSEntryPointFunctionDataOneValue };
 
 		// members
-		std::uint32_t unk18;  // 18 - the record's 4 bytes, as loaded
+		float value;  // 18 - the record's 4 bytes, as loaded
 	};
 	static_assert(sizeof(BGSEntryPointFunctionDataOneValue) == 0x20);
 
@@ -6996,7 +6999,7 @@ namespace RE
 	static_assert(sizeof(BGSGodRays) == 0x60);
 
 	/**
-	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 * A TESRegionData of the engine's.
 	 */
 	class __declspec(novtable) TESRegionDataLandscape :
 		public TESRegionData  // 00
@@ -7011,12 +7014,12 @@ namespace RE
 		virtual void SetCanopyShadowTexture();                  // 0A - PDB: TESRegionDataLandscape::SetCanopyShadowTexture(BSStringT<char,-1,DynamicMemoryManagementPol>&)
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		TESTexture* icon;  // 10
 	};
 	static_assert(sizeof(TESRegionDataLandscape) == 0x18);
 
 	/**
-	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 * A TESRegionData of the engine's.
 	 */
 	class __declspec(novtable) TESRegionDataGrass :
 		public TESRegionData  // 00
@@ -7030,7 +7033,7 @@ namespace RE
 		virtual void Unk_09();                              // 09
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		TESRegionGrassObjectList* objects;  // 10
 	};
 	static_assert(sizeof(TESRegionDataGrass) == 0x18);
 

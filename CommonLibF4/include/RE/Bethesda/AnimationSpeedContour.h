@@ -1,13 +1,15 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSTObjectArena.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/Movement.h"
+#include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
 {
 	/**
-	 * A BSIntrusiveRefCounted of the engine's. Its fields are not mapped.
+	 * A BSIntrusiveRefCounted of the engine's.
 	 */
 	class __declspec(novtable) AnimationSpeedContour :
 		public BSIntrusiveRefCounted  // 08
@@ -37,12 +39,18 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk0C[0x4C];  // 0C
+		std::uint32_t pad0C;                        // 0C
+		std::uint8_t  directionMin[0x18];           // 10 - a BSTArray: the lowest speed of each direction
+		std::uint8_t  directionMax[0x18];           // 28 - a BSTArray: the highest speed of each direction
+		BSFixedString eventToReachNode;             // 40
+		BSFixedString stateVariableToSet;           // 48
+		std::int32_t  stateToSet;                   // 50
+		float         moveStopDistanceSpeedFactor;  // 54
 	};
 	static_assert(sizeof(AnimationSpeedContour) == 0x58);
 
 	/**
-	 * A AnimationSpeedContour of the engine's. Its fields are not mapped.
+	 * A AnimationSpeedContour of the engine's.
 	 */
 	class __declspec(novtable) CollectionAnimationSpeedContour :
 		public AnimationSpeedContour  // 00
@@ -52,12 +60,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CollectionAnimationSpeedContour };
 
 		// members
-		std::uint8_t unk58[0x20];  // 58
+		std::uint8_t contours[0x18];       // 58 - a BSTArray of counted AnimationSpeedContours
+		bool         directionCollection;  // 70 - its contours are directions, merged; else speeds
 	};
 	static_assert(sizeof(CollectionAnimationSpeedContour) == 0x78);
 
 	/**
-	 * A AnimationSpeedContour of the engine's. Its fields are not mapped.
+	 * A AnimationSpeedContour of the engine's.
 	 */
 	class __declspec(novtable) IndividualClipAnimationSpeedContour :
 		public AnimationSpeedContour  // 00
@@ -67,12 +76,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IndividualClipAnimationSpeedContour };
 
 		// members
-		std::uint8_t unk58[0x20];  // 58
+		NiPoint3      offset;    // 58
+		BSFixedString clipName;  // 68
+		std::uint32_t unk70;     // 70
 	};
 	static_assert(sizeof(IndividualClipAnimationSpeedContour) == 0x78);
 
 	/**
-	 * A AnimationSpeedContour of the engine's. Its fields are not mapped.
+	 * A AnimationSpeedContour of the engine's.
 	 */
 	class __declspec(novtable) SpeedSampledAnimationSpeedContour :
 		public AnimationSpeedContour  // 00
@@ -82,7 +93,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::SpeedSampledAnimationSpeedContour };
 
 		// members
-		std::uint8_t unk58[0x50];  // 58
+		std::uint8_t storedSpeedData[0x30];  // 58 - a BSSpeedSampleStateData
+		std::uint8_t optimalSpeeds[0x18];    // 88 - a BSTArray: the best speed of each direction
+		bool         dataZeroCentered;       // A0 - the directions run from -pi to pi already
 	};
 	static_assert(sizeof(SpeedSampledAnimationSpeedContour) == 0xA8);
 }

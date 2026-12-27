@@ -2,9 +2,11 @@
 
 #include "RE/Bethesda/AITimeStamp.h"
 #include "RE/Bethesda/Actor.h"
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/CombatBehavior.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -13,6 +15,9 @@
 
 namespace RE
 {
+	class BSPathingRequest;
+	class CombatPathingDebugData;
+
 	class ActorValueInfo;
 	class BGSEquipSlot;
 	class CombatAimController;
@@ -964,16 +969,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatApproachTargetPathController };
 
 		// members
-		ActorHandle  target;           // 18
-		float        innerRadius;      // 1C
-		float        outerRadius;      // 20
-		float        pathingDistance;  // 24
-		std::uint8_t unk28[0x10];      // 28
+		ActorHandle   target;           // 18
+		float         innerRadius;      // 1C
+		float         outerRadius;      // 20
+		float         pathingDistance;  // 24
+		std::uint32_t speed;            // 28
+		float         distanceMin;      // 2C
+		float         distanceMax;      // 30
+		std::uint32_t flags;            // 34
 	};
 	static_assert(sizeof(CombatApproachTargetPathController) == 0x38);
 
 	/**
-	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 * A CombatPathController of the engine's.
 	 */
 	class __declspec(novtable) CombatChangePositionPathController :
 		public CombatPathController  // 00
@@ -983,7 +991,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatChangePositionPathController };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::uint32_t direction;  // 18
 	};
 	static_assert(sizeof(CombatChangePositionPathController) == 0x20);
 
@@ -1315,7 +1323,7 @@ namespace RE
 	static_assert(sizeof(CombatViewControllerStandard) == 0x30);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * A CombatObject of the engine's.
 	 */
 	class __declspec(novtable) CombatAcquireSearchDebugData :
 		public CombatObject  // 00
@@ -1325,7 +1333,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatAcquireSearchDebugData };
 
 		// members
-		std::uint8_t unk10[0x38];  // 10
+		std::uint8_t objects[0x18];     // 10 - a BSTArray: what was looked at, with its score and the result
+		NiPoint3     attackerLocation;  // 28
+		NiPoint3     targetLocation;    // 34
+		float        minRange;          // 40
+		float        maxRange;          // 44
 	};
 	static_assert(sizeof(CombatAcquireSearchDebugData) == 0x48);
 
@@ -1407,7 +1419,7 @@ namespace RE
 	static_assert(sizeof(CombatCoverSearch) == 0x178);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * A CombatObject of the engine's.
 	 */
 	class __declspec(novtable) CombatCoverSearchDebugData :
 		public CombatObject  // 00
@@ -1417,7 +1429,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatCoverSearchDebugData };
 
 		// members
-		std::uint8_t unk10[0x48];  // 10
+		NiPointer<CombatCoverSearch>       coverSearch;        // 10
+		NiPointer<CombatPathingDebugData>  pathingDebugData;   // 18
+		NiPointer<CombatPathingSearchArea> searchArea;         // 20
+		std::uint8_t                       results[0x18];      // 28 - a BSTArray: the cover edges with their scores, 0x24 each
+		NiPoint3                           threatLocation;     // 40
+		NiPoint3                           threatAimLocation;  // 4C
 	};
 	static_assert(sizeof(CombatCoverSearchDebugData) == 0x58);
 
@@ -1438,7 +1455,7 @@ namespace RE
 	static_assert(sizeof(CombatCoverSearchResult) == 0x20);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * A CombatObject of the engine's.
 	 */
 	class __declspec(novtable) CombatCoveredPathDebugData :
 		public CombatObject  // 00
@@ -1448,7 +1465,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatCoveredPathDebugData };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		BSTSmartPointer<BSPathingSolution> path;                 // 10
+		std::uint8_t                       coverSearches[0x18];  // 18 - a BSTArray of a number and a counted CombatCoverSearchDebugData
+		BSFixedString                      name;                 // 30
 	};
 	static_assert(sizeof(CombatCoveredPathDebugData) == 0x38);
 
@@ -1478,7 +1497,7 @@ namespace RE
 	static_assert(sizeof(CombatFlankingSearchData) == 0x60);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * A CombatObject of the engine's.
 	 */
 	class __declspec(novtable) CombatMeleeDebugData :
 		public CombatObject  // 00
@@ -1488,12 +1507,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMeleeDebugData };
 
 		// members
-		std::uint8_t unk10[0x40];  // 10
+		NiPoint3     attackerLocation;  // 10
+		NiPoint3     attackerRotation;  // 1C
+		NiPoint3     targetLocation;    // 28
+		ActorHandle  target;            // 34
+		std::uint8_t results[0x18];     // 38 - a BSTArray: the attacks with their limits, places and scores
 	};
 	static_assert(sizeof(CombatMeleeDebugData) == 0x50);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * A CombatObject of the engine's.
 	 */
 	class __declspec(novtable) CombatPathingDebugData :
 		public CombatObject  // 00
@@ -1503,7 +1526,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatPathingDebugData };
 
 		// members
-		std::uint8_t unk10[0x30];  // 10
+		std::uint8_t                      paths[0x18];  // 10 - a BSTArray of pointers: the paths that were tried
+		BSTSmartPointer<BSPathingRequest> request;      // 28
+		std::uint32_t                     flags;        // 30
+		BSFixedString                     name;         // 38
 	};
 	static_assert(sizeof(CombatPathingDebugData) == 0x40);
 
@@ -1543,7 +1569,7 @@ namespace RE
 	static_assert(sizeof(CombatPositionTracker) == 0x18);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * A CombatObject of the engine's.
 	 */
 	class __declspec(novtable) CombatProjectileDebugData :
 		public CombatObject  // 00
@@ -1553,7 +1579,29 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatProjectileDebugData };
 
 		// members
-		std::uint8_t unk10[0xE8];  // 10
+		std::uint8_t    projectiles[0x18];             // 10 - a BSTArray of pointers
+		NiPoint3        attackerLocation;              // 28
+		NiPoint3        anticipatedAttackerLocation;   // 34 - from here on: what the aim expected, then what came of it
+		NiPoint3        anticipatedFireLocation;       // 40
+		NiPoint3        actualAttackerLocation;        // 4C
+		NiPoint3        actualFireLocation;            // 58
+		NiPoint3        targetLocation;                // 64
+		NiPoint3        anticipatedTargetLocation;     // 70
+		NiPoint3        actualTargetLocation;          // 7C
+		NiPoint3        aimLocation;                   // 88
+		NiPoint3        impactLocation;                // 94
+		NiPoint3        attackerRotation;              // A0
+		NiPoint3        anticipatedAttackerRotation;   // AC
+		NiPoint3        actualAttackerRotation;        // B8
+		NiPoint2        attackerAimAngles;             // C4
+		NiPoint2        anticipatedAttackerAimAngles;  // CC
+		NiPoint2        actualAttackerAimAngles;       // D4
+		float           anticipatedFireTime;           // DC
+		float           anticipatedImpactTime;         // E0
+		float           actualFireTime;                // E4
+		float           actualImpactTime;              // E8
+		ObjectRefHandle target;                        // EC
+		AITimeStamp     timeStamp;                     // F0
 	};
 	static_assert(sizeof(CombatProjectileDebugData) == 0xF8);
 
@@ -1641,7 +1689,7 @@ namespace RE
 	static_assert(sizeof(CombatTargetLocationSearchResult) == 0x20);
 
 	/**
-	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 * A CombatPathController of the engine's.
 	 */
 	class __declspec(novtable) DiveBombPathController :
 		public CombatPathController  // 00
@@ -1651,7 +1699,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::DiveBombPathController };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ActorHandle target;  // 18
 	};
 	static_assert(sizeof(DiveBombPathController) == 0x20);
 

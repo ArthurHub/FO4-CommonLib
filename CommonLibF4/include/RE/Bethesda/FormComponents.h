@@ -17,6 +17,9 @@
 
 namespace RE
 {
+	class BGSSoundCategory;
+	class BGSSoundOutput;
+
 	class TESCondition;
 
 	class BSISoundCategory;
@@ -3532,7 +3535,7 @@ namespace RE
 	static_assert(sizeof(BGSMusicTrack) == 0x18);
 
 	/**
-	 * A BGSMusicTrack of the engine's. Its fields are not mapped.
+	 * A BGSMusicTrack of the engine's.
 	 */
 	class __declspec(novtable) BGSMusicPaletteTrack :
 		public BGSMusicTrack  // 00
@@ -3542,7 +3545,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSMusicPaletteTrack };
 
 		// members
-		std::uint8_t unk18[0x70];  // 18
+		std::uint8_t  tracks[3][0x18];  // 18 - three BSTArrays of BGSMusicTracks: one of each plays at a time
+		std::int32_t  trackIndices[3];  // 60 - the one of each array that plays, -1 for none
+		float         trackDuration;    // 6C - in seconds
+		float         fadeOut;          // 70 - in seconds
+		std::uint64_t startTime;        // 78 - from GetTickCount64
+		std::uint64_t unk80;            // 80
 	};
 	static_assert(sizeof(BGSMusicPaletteTrack) == 0x88);
 
@@ -3589,18 +3597,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSMusicSingleTrack };
 
 		// members
-		BSResource::ID trackID;          // 18
-		BSResource::ID finaleID;         // 24 - what ends it
-		std::uint8_t   cuePoints[0x18];  // 30 - a BSTArray of floats
-		std::uint8_t   unk48[0x10];      // 48
-		void*          loopData;         // 58
-		BSSoundHandle  soundHandle;      // 60
-		std::uint64_t  unk68;            // 68
+		BSResource::ID trackID;               // 18
+		BSResource::ID finaleID;              // 24 - what ends it
+		std::uint8_t   cuePoints[0x18];       // 30 - a BSTArray of floats
+		std::uint32_t  nextCuePoint;          // 48 - an index into cuePoints
+		std::uint32_t  loopsLeft;             // 4C - of loopData
+		std::uint32_t  lastPlaybackPosition;  // 50 - in milliseconds
+		std::uint32_t  unk54;                 // 54
+		void*          loopData;              // 58
+		BSSoundHandle  soundHandle;           // 60
+		BSSoundHandle  finaleHandle;          // 68
 	};
 	static_assert(sizeof(BGSMusicSingleTrack) == 0x70);
 
 	/**
-	 * A BSISoundDescriptor of the engine's. Its fields are not mapped.
+	 * A BSISoundDescriptor of the engine's.
 	 */
 	class __declspec(novtable) BGSSoundDescriptor :
 		public BSISoundDescriptor  // 00
@@ -3621,12 +3632,13 @@ namespace RE
 		virtual void Unk_0A();      // 0A
 
 		// members
-		std::uint8_t unk08[0x10];  // 08
+		BGSSoundCategory* category;     // 08
+		std::uint32_t     alternateID;  // 10 - DoResolve puts it in the resolution
 	};
 	static_assert(sizeof(BGSSoundDescriptor) == 0x18);
 
 	/**
-	 * A BGSSoundDescriptor of the engine's. Its fields are not mapped.
+	 * A BGSSoundDescriptor of the engine's.
 	 */
 	class __declspec(novtable) BGSAutoWeaponSoundDef :
 		public BGSSoundDescriptor  // 00
@@ -3636,12 +3648,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSAutoWeaponSoundDef };
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		BGSSoundDescriptorForm* baseDescriptor;  // 18
+		std::uint8_t            rateData[0x18];  // 20 - a BSTArray: a sound file for each rate of fire, 0x10 each
 	};
 	static_assert(sizeof(BGSAutoWeaponSoundDef) == 0x38);
 
 	/**
-	 * A BGSSoundDescriptor of the engine's. Its fields are not mapped.
+	 * A BGSSoundDescriptor of the engine's.
 	 */
 	class __declspec(novtable) BGSCompoundSoundDef :
 		public BGSSoundDescriptor  // 00
@@ -3651,12 +3664,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSCompoundSoundDef };
 
 		// members
-		std::uint8_t unk18[0x30];  // 18
+		std::uint8_t descriptors[0x30];  // 18 - a BSTSet of the descriptors that play together
 	};
 	static_assert(sizeof(BGSCompoundSoundDef) == 0x48);
 
 	/**
-	 * A BGSSoundDescriptor of the engine's. Its fields are not mapped.
+	 * A BGSSoundDescriptor of the engine's.
 	 */
 	class __declspec(novtable) BGSStandardSoundDef :
 		public BGSSoundDescriptor  // 00
@@ -3668,7 +3681,12 @@ namespace RE
 		class SoundPlaybackCharacteristics;
 
 		// members
-		std::uint8_t unk18[0x40];  // 18
+		std::uint8_t    files[0x18];     // 18 - a BSTArray of BSResource::IDs: DoResolve takes one by chance, not the same twice
+		std::uint8_t    playback[0x10];  // 30 - frequency, pitch, volume and priority
+		TESCondition*   conditions;      // 40
+		BGSSoundOutput* outputModel;     // 48
+		std::uint32_t   flags;           // 50
+		std::uint32_t   lastResolvedTo;  // 54 - the file that was taken last, -1 for none
 	};
 	static_assert(sizeof(BGSStandardSoundDef) == 0x58);
 

@@ -217,25 +217,25 @@ namespace RE
 #else
 		std::byte messageQueue[0x3180 - 0x000C];  // 000C - a ring of requests
 #endif
-		std::byte                                    overflowQueue[0x38];       // 3180, VR 2F80 (200 lower from here on) - requests that found the ring full
-		PendingCustomizationData                     current;                   // 31B8 - the request being worked on
-		PendingCustomizationData                     next;                      // 31F0
-		BSSpinLock                                   pendingCustomizationLock;  // 3228 - held while UpdatePendingCustomizationTextures runs
-		void*                                        customizationBuffer;       // 3230 - StartFaceCustomizationGenerationForNPC's scratch buffer
-		BSFaceGenUtils::FaceGenData                  faceGenData;               // 3238 - the textures current is built into
-		TESNPC*                                      preloadedNPC;              // 3470 - whose textures preloadedFaceGenData has
-		BSTSmartPointer<BSFaceGenUtils::FaceGenData> preloadedFaceGenData;      // 3478
-		BSTArray<TESNPC*>                            npcs;                      // 3480 - the presets whose textures are loaded ahead
-		std::int32_t                                 presetCursor;              // 3498 - the preset in work, -1 for none
-		std::uint32_t                                presetStartIndex;          // 349C
-		std::uint32_t                                state;                     // 34A0 - the step current is at, 0 for idle
-		bool                                         unk34A4;                   // 34A4
-		NiCamera*                                    camera;                    // 34A8
-		std::byte                                    faceGenModelMap[0x40];     // 34B0 - BSFaceGenModelMap
-		bool                                         unk34F0;                   // 34F0
-		std::uint32_t                                unk34F4;                   // 34F4
-		std::uint8_t                                 unk34F8;                   // 34F8
-		bool                                         lastRequestWasPlayer;      // 34F9
+		std::byte                                    overflowQueue[0x38];         // 3180, VR 2F80 (200 lower from here on) - requests that found the ring full
+		PendingCustomizationData                     current;                     // 31B8 - the request being worked on
+		PendingCustomizationData                     next;                        // 31F0
+		BSSpinLock                                   pendingCustomizationLock;    // 3228 - held while UpdatePendingCustomizationTextures runs
+		void*                                        customizationBuffer;         // 3230 - StartFaceCustomizationGenerationForNPC's scratch buffer
+		BSFaceGenUtils::FaceGenData                  faceGenData;                 // 3238 - the textures current is built into
+		TESNPC*                                      preloadedNPC;                // 3470 - whose textures preloadedFaceGenData has
+		BSTSmartPointer<BSFaceGenUtils::FaceGenData> preloadedFaceGenData;        // 3478
+		BSTArray<TESNPC*>                            npcs;                        // 3480 - the presets whose textures are loaded ahead
+		std::int32_t                                 presetCursor;                // 3498 - the preset in work, -1 for none
+		std::uint32_t                                presetStartIndex;            // 349C
+		std::uint32_t                                state;                       // 34A0 - the step current is at, 0 for idle
+		bool                                         emotions;                    // 34A4, VR 32A4 - faces show emotions; true when made
+		NiCamera*                                    camera;                      // 34A8
+		std::byte                                    faceGenModelMap[0x40];       // 34B0 - BSFaceGenModelMap
+		bool                                         proceduralEyeBlinking;       // 34F0, VR 32F0 - true when made
+		std::int32_t                                 cycleControlID;              // 34F4, VR 32F4
+		bool                                         playerIsGeneratingTextures;  // 34F8, VR 32F8
+		bool                                         lastRequestWasPlayer;        // 34F9
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(offsetof(BSFaceGenManager, faceGenData) == 0x3038);

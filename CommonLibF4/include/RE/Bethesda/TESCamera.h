@@ -1025,7 +1025,7 @@ namespace RE
 	static_assert(sizeof(AutoVanityState) == 0x30);
 
 	/**
-	 * A TESCameraState of the engine's. Its fields are not mapped.
+	 * A TESCameraState of the engine's.
 	 */
 	class __declspec(novtable) IronSightsState :
 		public TESCameraState  // 00
@@ -1035,7 +1035,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IronSightsState };
 
 		// members
-		std::uint8_t unk28[0x8];  // 28
+		NiAVObject* cameraObject;  // 28 - GetRotation gives its world rotation
 	};
 	static_assert(sizeof(IronSightsState) == 0x30);
 
