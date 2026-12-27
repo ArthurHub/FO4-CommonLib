@@ -39,8 +39,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PipboyHandler };
 
 		// members
-		bool unk10;  // 10
-		bool unk11;  // 11
+		bool buttonHoldDebounce;  // 10
+		bool pressRegistered;     // 11
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		bool          unk12;  // VR 12
 		std::uint32_t unk14;  // VR 14

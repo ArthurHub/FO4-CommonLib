@@ -15,6 +15,8 @@
 
 namespace RE
 {
+	class SpellItem;
+
 	class BGSCameraPath;
 	class NiCamera;
 	class TESObjectWEAP;
@@ -137,21 +139,21 @@ namespace RE
 	{
 	public:
 		// members
-		REX::EnumSet<ActionPoints::Action, std::int32_t>       action;    // 004 - kTotal when made
-		ObjectRefHandle                                        target;    // 008
-		REX::EnumSet<BGSBodyPartDefs::LIMB_ENUM, std::int32_t> limb;      // 00C - kNone when made
-		NiPointer<NiAVObject>                                  aimAtObj;  // 010
-		HitData                                                hitData;   // 020
-		std::uint64_t                                          unk100;    // 100 - meleeImpactEffect
-		float                                                  unk108;    // 108 - actionPointCost
-		float                                                  unk10C;    // 10C - minActionTime
-		float                                                  unk110;    // 110 - actionExecuteDelay
-		float                                                  unk114;    // 114 - fakeShotFrequency
-		float                                                  unk118;    // 118 - damageMult; 1 when made
-		std::uint32_t                                          unk11C;    // 11C - loadedAmmoCount
-		std::uint8_t                                           unk120;    // 120 - fireShots
-		std::uint8_t                                           unk121;    // 121 - flags: stranger (bit 0) ... attackChanceHit (bit 7, set when made)
-		std::uint8_t                                           unk122;    // 122 - flags: shotFired (bit 0) ... attemptChain (bit 3, set when made)
+		REX::EnumSet<ActionPoints::Action, std::int32_t>       action;              // 004 - kTotal when made
+		ObjectRefHandle                                        target;              // 008
+		REX::EnumSet<BGSBodyPartDefs::LIMB_ENUM, std::int32_t> limb;                // 00C - kNone when made
+		NiPointer<NiAVObject>                                  aimAtObj;            // 010
+		HitData                                                hitData;             // 020
+		SpellItem*                                             meleeImpactEffect;   // 100
+		float                                                  actionPointCost;     // 108
+		float                                                  minActionTime;       // 10C
+		float                                                  actionExecuteDelay;  // 110
+		float                                                  fakeShotFrequency;   // 114
+		float                                                  damageMult;          // 118 - 1 when made
+		std::uint32_t                                          loadedAmmoCount;     // 11C
+		std::uint8_t                                           fireShots;           // 120
+		std::uint8_t                                           flags1;              // 121 - bit 0: the stranger, bit 7: attackChanceHit, set when made
+		std::uint8_t                                           flags2;              // 122 - bit 0: the shot was fired, bit 3: attemptChain, set when made
 	};
 	static_assert(offsetof(VATSCommand, hitData) == 0x20);
 	static_assert(sizeof(VATSCommand) == 0x130);

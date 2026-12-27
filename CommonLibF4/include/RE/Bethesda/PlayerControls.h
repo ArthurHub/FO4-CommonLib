@@ -8,6 +8,7 @@
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/IMovementInterface.h"
 #include "RE/Bethesda/Settings.h"
 #include "RE/NetImmerse/NiMatrix3.h"
@@ -15,6 +16,8 @@
 
 namespace RE
 {
+	class BSInputEnableLayer;
+
 	class TESObjectREFR;
 
 	class MenuModeChangeEvent;
@@ -100,10 +103,10 @@ namespace RE
 		// members
 		BSFixedString animEvent;        // 00
 		BSFixedString targetAnimEvent;  // 08
-		std::uint32_t unk10;            // 10 - libxse: result
+		std::uint32_t result;           // 10
 		TESIdleForm*  idle;             // 18
-		std::uint64_t unk20;            // 20 - libxse: animObjIdle
-		std::uint32_t unk28;            // 28 - libxse: sequenceIndex
+		TESIdleForm*  animObjectIdle;   // 20 - the idle that brings an anim object
+		std::uint32_t sequenceIndex;    // 28
 	};
 	static_assert(sizeof(ActionOutput) == 0x30);
 
@@ -123,7 +126,7 @@ namespace RE
 		virtual bool           DoIt();        // 05 - BGSActionData's answers false
 
 		// members
-		std::uint32_t unk58;  // 58
+		std::uint32_t flags;  // 58
 	};
 	static_assert(sizeof(BGSActionData) == 0x60);
 
@@ -683,7 +686,7 @@ namespace RE
 #endif
 
 	/**
-	 * A HeldStateHandler of the engine's. Its fields are not mapped.
+	 * A HeldStateHandler of the engine's.
 	 */
 	struct __declspec(novtable) GrabRotationHandler :
 		public HeldStateHandler  // 00
@@ -693,12 +696,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::GrabRotationHandler };
 
 		// members
-		std::uint8_t unk28[0x8];  // 28
+		std::uint8_t currentGrabRotationAxis;  // 28
 	};
 	static_assert(sizeof(GrabRotationHandler) == 0x30);
 
 	/**
-	 * A HeldStateHandler of the engine's. Its fields are not mapped.
+	 * A HeldStateHandler of the engine's.
 	 */
 	struct __declspec(novtable) RunHandler :
 		public HeldStateHandler  // 00
@@ -708,7 +711,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::RunHandler };
 
 		// members
-		std::uint8_t unk28[0x8];  // 28
+		bool buttonPressed;  // 28
 	};
 	static_assert(sizeof(RunHandler) == 0x30);
 
@@ -725,7 +728,7 @@ namespace RE
 	static_assert(sizeof(SprintHandler) == 0x28);
 
 	/**
-	 * A HeldStateHandler of the engine's. Its fields are not mapped.
+	 * A HeldStateHandler of the engine's.
 	 */
 	struct __declspec(novtable) TogglePOVHandler :
 		public HeldStateHandler  // 00
@@ -735,7 +738,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TogglePOVHandler };
 
 		// members
-		std::uint8_t unk28[0x10];  // 28
+		BSTSmartPointer<BSInputEnableLayer> inputLayer;       // 28
+		bool                                pressRegistered;  // 30
+		bool                                nearbyWorkshop;   // 31 - a workshop is near: holding the button opens it
 	};
 	static_assert(sizeof(TogglePOVHandler) == 0x38);
 

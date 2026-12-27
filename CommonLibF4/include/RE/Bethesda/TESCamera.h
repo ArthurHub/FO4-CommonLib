@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSInputEventReceiver.h"
 #include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTList.h"
@@ -10,6 +11,7 @@
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Havok/hkRefPtr.h"
+#include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiQuaternion.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
@@ -314,14 +316,14 @@ namespace RE
 		NiPointer<TESObjectREFR> dialoguePrimary;               // 198
 		NiPointer<TESObjectREFR> dialogueEventCameraRef;        // 1A0
 		NiPointer<TESObjectREFR> dialogueEventCameraTargetRef;  // 1A8
-		NiPointer<NiRefObject>   unk1B0;                        // 1B0
-		NiPointer<NiRefObject>   unk1B8;                        // 1B8
+		NiPointer<NiNode>        dialogueMidLookAt;             // 1B0
+		NiPointer<NiNode>        dialogueMidGround;             // 1B8
 		float                    playbackTimer;                 // 1C0
 		float                    nextSceneTimer;                // 1C4
 		BGSCameraPath*           cameraPath;                    // 1C8
 		std::int32_t             dialogueCameraAction;          // 1D0
 		std::int32_t             dialogueNewCameraAction;       // 1D4
-		float                    unk1D8;                        // 1D8 - BGSCameraPathManager::GetCameraPathToPlay clears it
+		float                    dialoguePathMaxTime;           // 1D8 - BGSCameraPathManager::GetCameraPathToPlay clears it
 		BGSCameraPath*           forceCameraPath;               // 1E0
 		std::uint32_t            unk1E8;                        // 1E8
 		std::uint32_t            shootActionsAvailable;         // 1EC
@@ -945,7 +947,7 @@ namespace RE
 #endif
 
 	/**
-	 * A ThirdPersonState of the engine's. Its fields are not mapped.
+	 * A ThirdPersonState of the engine's.
 	 */
 	class __declspec(novtable) BleedoutCameraState :
 		public ThirdPersonState  // 00
@@ -955,12 +957,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BleedoutCameraState };
 
 		// members
-		std::uint8_t unk138[0x68];  // 138
+		std::uint64_t         pad138;             // 138
+		NiMatrix3             rotationMatrix;     // 140
+		float                 zoom;               // 170
+		float                 pitch;              // 174
+		float                 yaw;                // 178 - from the actor's own heading, with useCurrentHeading
+		float                 randomHeading;      // 17C - picked when the state begins
+		NiPointer<NiAVObject> lookAtBodyPart;     // 180 - the body part the camera looks at
+		BSSoundHandle         activeSound;        // 188
+		bool                  useCurrentHeading;  // 190 - false: randomHeading
+		std::uint8_t          pad191[0xF];        // 191
 	};
 	static_assert(sizeof(BleedoutCameraState) == 0x1A0);
 
 	/**
-	 * A ThirdPersonState of the engine's. Its fields are not mapped.
+	 * A ThirdPersonState of the engine's.
 	 */
 	class __declspec(novtable) FurnitureCameraState :
 		public ThirdPersonState  // 00
@@ -970,12 +981,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::FurnitureCameraState };
 
 		// members
-		std::uint8_t unk138[0x20];  // 138
+		float    originalSittingHeading;    // 138
+		NiPoint3 focusTranslate;            // 13C - set for a workbench
+		float    zoom;                      // 148
+		float    pitch;                     // 14C
+		float    yaw;                       // 150
+		bool     ignoreFurnitureEnterStop;  // 154
+		bool     useCurrentHeading;         // 155 - at a workbench
+		bool     previousAllowAutoVanity;   // 156 - put back when the state ends
 	};
 	static_assert(sizeof(FurnitureCameraState) == 0x158);
 
 	/**
-	 * A ThirdPersonState of the engine's. Its fields are not mapped.
+	 * A ThirdPersonState of the engine's.
 	 */
 	class __declspec(novtable) HorseCameraState :
 		public ThirdPersonState  // 00
@@ -985,12 +1003,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HorseCameraState };
 
 		// members
-		std::uint8_t unk138[0x10];  // 138
+		ActorHandle mount;             // 138
+		float       lastHorseHeading;  // 13C
+		bool        atMaxHorseAngle;   // 140
 	};
 	static_assert(sizeof(HorseCameraState) == 0x148);
 
 	/**
-	 * A TESCameraState of the engine's. Its fields are not mapped.
+	 * A TESCameraState of the engine's.
 	 */
 	class __declspec(novtable) AutoVanityState :
 		public TESCameraState  // 00
@@ -1000,7 +1020,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::AutoVanityState };
 
 		// members
-		std::uint8_t unk28[0x8];  // 28
+		float autoVanityRotation;  // 28 - radians, turned at each update
 	};
 	static_assert(sizeof(AutoVanityState) == 0x30);
 
@@ -1020,7 +1040,7 @@ namespace RE
 	static_assert(sizeof(IronSightsState) == 0x30);
 
 	/**
-	 * A TESCameraState of the engine's. Its fields are not mapped.
+	 * A TESCameraState of the engine's.
 	 */
 	class __declspec(novtable) PlayerCameraTransitionState :
 		public TESCameraState  // 00
@@ -1030,12 +1050,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PlayerCameraTransitionState };
 
 		// members
-		std::uint8_t unk28[0x28];  // 28
+		std::uint64_t                   startTime;         // 28
+		std::uint32_t                   duration;          // 30
+		BSTSmartPointer<TESCameraState> startState;        // 38
+		BSTSmartPointer<TESCameraState> endState;          // 40
+		std::uint32_t                   interpolation;     // 48 - how the way between the two is timed
+		bool                            updateStartState;  // 4C
+		bool                            updateEndState;    // 4D
 	};
 	static_assert(sizeof(PlayerCameraTransitionState) == 0x50);
 
 	/**
-	 * A TESCameraState of the engine's. Its fields are not mapped.
+	 * A TESCameraState of the engine's.
 	 */
 	class __declspec(novtable) TweenMenuCameraState :
 		public TESCameraState  // 00
@@ -1045,12 +1071,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TweenMenuCameraState };
 
 		// members
-		std::uint8_t unk28[0x30];  // 28
+		NiQuaternion initialRotation;       // 28
+		float        initialFOV;            // 38
+		NiPoint2     currentAddedRotation;  // 3C
+		NiPoint2     targetAddedRotation;   // 44
+		float        currentAddedFOV;       // 4C
+		float        targetAddedFOV;        // 50
+		bool         endingState;           // 54
 	};
 	static_assert(sizeof(TweenMenuCameraState) == 0x58);
 
 	/**
-	 * A TESCameraState of the engine's. Its fields are not mapped.
+	 * A TESCameraState of the engine's.
 	 */
 	class __declspec(novtable) VATSCameraState :
 		public TESCameraState  // 00
@@ -1060,7 +1092,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::VATSCameraState };
 
 		// members
-		std::uint8_t unk28[0x38];  // 28
+		void*       collisionRig;                  // 28 - a CameraCollisionRig
+		NiPoint3    vatsRotation;                  // 30
+		NiPoint3    vatsTranslation;               // 3C
+		NiAVObject* previousCameraLocationObject;  // 48
+		float       collisionAdjustment[4];        // 50 - a spring's state
 	};
 	static_assert(sizeof(VATSCameraState) == 0x60);
 
