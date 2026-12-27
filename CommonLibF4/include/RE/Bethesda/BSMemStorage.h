@@ -3,8 +3,9 @@
 #include "RE/Bethesda/BSStorage.h"
 namespace RE
 {
-	class Win32FileType;
-
+	/**
+	 * A BSStorage over a block of memory: what is read and written is behind position in buffer.
+	 */
 	class BSMemStorage : public BSStorage
 	{
 	public:
@@ -21,8 +22,9 @@ namespace RE
 		BSStorageDefs::ErrorCode Write(std::size_t a_numBytes, const std::byte* a_bytes) override;               // 05
 
 		// members
-		Win32FileType* file;      // 20
-		std::uint64_t  position;  // 28
+		std::uint64_t size;      // 20
+		std::uint64_t position;  // 28
+		std::byte*    buffer;    // 30
 	};
-	static_assert(sizeof(BSMemStorage) == 0x30);
+	static_assert(sizeof(BSMemStorage) == 0x38);
 }
