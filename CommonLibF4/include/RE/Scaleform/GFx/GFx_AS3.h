@@ -410,9 +410,27 @@ namespace RE::Scaleform::GFx::AS3
 		static_assert(sizeof(MemContextPtr) == 0x08);
 
 		// members
-		MemContextPtr memContext;            // 040
-		AutoPtr<ASVM> asVM;                  // 048
-		std::byte     pad058[0x4A8 - 0x58];  // 058 - TODO
+		MemContextPtr    memContext;                          // 040
+		AutoPtr<ASVM>    asVM;                                // 048
+		std::byte        externalInterfaceReturnValue[0x20];  // 58 - a Value: what the game gave back
+		std::uint32_t    advancesSinceCollection;             // 78 - AdvanceFrame counts them
+		std::uint32_t    lastCollectionFrame;                 // 7C
+		void*            invokeAliases;                       // 80 - a hash: the names SetVariable and Invoke know functions by
+		std::byte        unk088[0xD0];                        // 88 - the queue of actions first
+		void*            stage;                               // 158 - counted: the movie's Stage
+		std::byte        builtins[0x208];                     // 160 - a StringManager: the names the engine itself uses
+		ASStringManager* stringManager;                       // 368
+		std::byte        unk370[0xF0];                        // 370
+		bool             stageInvalidated;                    // 460 - a RENDER event is due
+		std::uint8_t     mainLoaderInfoEventsState;           // 461
+		void*            loadedMovieDefs;                     // 468 - a hash
+		std::uint64_t    unk470;                              // 470
+		void*            accelerometers;                      // 478 - an array, or null
+		std::uint64_t    unk480;                              // 480
+		void*            geolocations;                        // 488 - an array, or null
+		std::uint64_t    unk490;                              // 490
+		void*            extensionContexts;                   // 498 - an array, or null
+		std::uint64_t    unk4A0;                              // 4A0
 	};
 	static_assert(sizeof(MovieRoot) == 0x4A8);
 
@@ -626,13 +644,58 @@ namespace RE::Scaleform::GFx::AS3
 		}
 
 		// members
-		bool                                initialized;            // 008
-		bool                                inDestructor;           // 009
-		bool                                loadingAbcFile;         // 00A
-		StringManager*                      stringManagerRef;       // 010
-		std::byte                           pad008[0xE8 - 0x18];    // 018 - TODO
-		ArrayPagedCC<CallFrame, 6, 64, 329> callStack;              // 0E8
-		std::byte                           pad198[0x2D0 - 0x198];  // 198 - TODO
+		bool                                initialized;              // 008
+		bool                                inDestructor;             // 009
+		bool                                loadingAbcFile;           // 00A
+		StringManager*                      stringManagerRef;         // 010
+		void*                               collector;                // 18 - the ASRefCountCollector that frees the objects
+		FlashUI*                            ui;                       // 20
+		std::int32_t                        inInitializer;            // 28
+		MemoryHeap*                         heap;                     // 30 - what the machine allocates from
+		void*                               xmlSupport;               // 38 - counted
+		std::byte                           operandStack[0x20];       // 40
+		std::byte                           registerFile[0x28];       // 60
+		std::byte                           scopeStack[0x20];         // 88 - an array of Values
+		bool                                handleException;          // A8 - an exception was thrown and waits in exceptionObject
+		std::uint8_t                        pad0A9[0x7];              // A9
+		std::byte                           exceptionObject[0x20];    // B0 - a Value
+		std::byte                           globalObjects[0x18];      // D0 - an array of the scripts' global objects
+		ArrayPagedCC<CallFrame, 6, 64, 329> callStack;                // 0E8
+		void*                               systemDomain;             // 198 - counted, a VMAppDomain: the built-in classes
+		void*                               currentDomain;            // 1A0 - counted, a VMAppDomain
+		void*                               publicNamespace;          // 1A8 - counted, and so are the next four
+		void*                               as3Namespace;             // 1B0 - http://adobe.com/AS3/2006/builtin
+		void*                               vectorNamespace;          // 1B8 - __AS3__.vec
+		void*                               proxyNamespace;           // 1C0 - http://www.adobe.com/2006/actionscript/flash/proxy
+		void*                               xmlNamespace;             // 1C8 - http://www.w3.org/XML/1998/namespace
+		void*                               traitsClass;              // 1D0 - from here to traitsDomain: the ClassTraits of the built-in classes, counted
+		void*                               traitsObject;             // 1D8
+		void*                               traitsNamespace;          // 1E0
+		void*                               traitsFunction;           // 1E8
+		void*                               traitsBoolean;            // 1F0
+		void*                               traitsNumber;             // 1F8
+		void*                               traitsInt;                // 200
+		void*                               traitsUInt;               // 208
+		void*                               traitsString;             // 210
+		void*                               traitsArray;              // 218
+		void*                               traitsQName;              // 220
+		void*                               traitsCatch;              // 228
+		void*                               traitsVector;             // 230
+		void*                               traitsVectorInt;          // 238
+		void*                               traitsVectorUInt;         // 240
+		void*                               traitsVectorNumber;       // 248
+		void*                               traitsVectorString;       // 250
+		void*                               traitsApplicationDomain;  // 258
+		void*                               traitsDomain;             // 260
+		void*                               traitsNull;               // 268 - from here on: InstanceTraits, counted
+		void*                               traitsVoid;               // 270
+		void*                               traitsNativeFunction;     // 278
+		void*                               defaultXMLNamespace;      // 280 - counted
+		void*                               traitsGlobalObject;       // 288
+		void*                               globalObject;             // 290 - counted
+		std::uint8_t                        unk298[0x20];             // 298
+		void*                               abcFiles;                 // 2B8 - the files that were loaded; doesn't hold them
+		std::uint8_t                        unk2C0[0x10];             // 2C0
 	};
 	static_assert(sizeof(VM) == 0x2D0);
 
