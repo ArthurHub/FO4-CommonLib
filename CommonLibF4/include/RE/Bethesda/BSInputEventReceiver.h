@@ -39,6 +39,15 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::HelpMessageManager };
 		static constexpr auto VTABLE{ VTABLE::HelpMessageManager };
 
+		/**
+		 * The manager, or null before the UI is made.
+		 */
+		[[nodiscard]] static HelpMessageManager* GetSingleton()
+		{
+			static REL::Relocation<HelpMessageManager**> singleton{ REL::VariantID(1435712, 2691984, 0x5A3B798, 4799277) };  // VR: checked
+			return *singleton;
+		}
+
 		// override (BSInputEventReceiver)
 		void PerformInputProcessing(const InputEvent* a_queueHead) override;  // 00
 
