@@ -47,6 +47,10 @@
 
 namespace RE
 {
+	class BGSConstructibleObject;
+	class IFadeDoneCallback;
+	class IPromptMenuRequest;
+
 	class PipboyObject;
 	class NiCamera;
 	class NiNode;
@@ -4320,7 +4324,7 @@ namespace RE
 		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
 
 		// members
-		Scaleform::GFx::Value unkE8;  // 0E8
+		Scaleform::GFx::Value gridObject;  // E8
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		msvc::unique_ptr<BSGFxShaderFXTarget> gridView;  // VR 108 - root1.Menu_mc.GridView_mc
 #endif
@@ -4331,19 +4335,22 @@ namespace RE
 		msvc::unique_ptr<BSGFxShaderFXTarget> topScroller;     // VR 128 - root1.Menu_mc.topScroller_mc
 		msvc::unique_ptr<BSGFxShaderFXTarget> bottomScroller;  // VR 130 - root1.Menu_mc.bottomScroller_mc
 #endif
-		BSScaleformExternalTexture unk120[4];  // 120, VR 138
-		BSSoundHandle              sound;      // 180, VR 198
-		bool                       unk188;     // 188, VR 1A0
-		bool                       unk189;     // 189, VR 1A1
-		bool                       unk18A;     // 18A, VR 1A2
-		std::uint32_t              unk18C;     // 18C, VR 1A4
-		std::uint32_t              unk190;     // 190, VR 1A8
+		BSScaleformExternalTexture gridTopTexture;        // 120 - VR 138
+		BSScaleformExternalTexture gridBottomTexture;     // 138 - VR 150
+		BSScaleformExternalTexture overlayTopTexture;     // 150 - VR 168
+		BSScaleformExternalTexture overlayBottomTexture;  // 168 - VR 180
+		BSSoundHandle              sound;                 // 180, VR 198
+		bool                       texturesRegistered;    // 188 - VR 1A0
+		bool                       fromPipboy;            // 189 - VR 1A1
+		bool                       perkAdded;             // 18A - VR 1A2
+		float                      mousePrevX;            // 18C - VR 1A4
+		float                      mousePrevY;            // 190 - VR 1A8
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint16_t unk1AC;  // VR 1AC
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-	static_assert(offsetof(LevelUpMenu, unk120) == 0x138);
+	static_assert(offsetof(LevelUpMenu, gridTopTexture) == 0x138);
 	static_assert(offsetof(LevelUpMenu, sound) == 0x198);
 	static_assert(sizeof(LevelUpMenu) == 0x1B0);
 #else
@@ -4455,8 +4462,8 @@ namespace RE
 		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
 
 		// members
-		msvc::unique_ptr<BSGFxShaderFXTarget> entryClips[12];  // 0E0, VR 100 - Cross_mc.GetEntryClip(i), made when the menu is shown
-		bool                                  unk140;          // 140, VR 160
+		msvc::unique_ptr<BSGFxShaderFXTarget> entryClips[12];                      // 0E0, VR 100 - Cross_mc.GetEntryClip(i), made when the menu is shown
+		bool                                  previousMovementToDirectionalValue;  // 140 - VR 160
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint32_t unk164;  // VR 164 - 12 at first
 		std::uint32_t unk168;  // VR 168 - 12 at first
@@ -4487,16 +4494,17 @@ namespace RE
 		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
 
 		// members
-		msvc::unique_ptr<BSGFxShaderFXTarget> fadeRect;     // E0 - FadeRect_mc
-		msvc::unique_ptr<BSGFxShaderFXTarget> spinnerIcon;  // E8 - SpinnerIcon_mc
-		void*                                 unkF0;        // F0 - ref-counted
-		std::byte                             unkF8[0x28];  // F8 - BSTValueEventSource<FaderMenuDisplayState>
-		bool                                  unk120;       // 120
-		bool                                  unk121;       // 121
-		std::uint16_t                         unk122;       // 122
-		bool                                  unk124;       // 124
+		msvc::unique_ptr<BSGFxShaderFXTarget> fadeRect;                 // E0 - FadeRect_mc
+		msvc::unique_ptr<BSGFxShaderFXTarget> spinnerIcon;              // E8 - SpinnerIcon_mc
+		IFadeDoneCallback*                    fadeCallback;             // F0 - counted, called when the fade is done
+		std::byte                             faderDisplayState[0x28];  // F8 - a BSTValueEventSource<FaderMenuDisplayState>
+		bool                                  fadeIsVisible;            // 120
+		bool                                  fadeIsBlack;              // 121
+		bool                                  fadeIsActive;             // 122
+		bool                                  remainVisible;            // 123 - the screen stays covered when the fade is done
+		bool                                  blockPlayerInput;         // 124
 	};
-	static_assert(offsetof(FaderMenu, unk124) == 0x124);
+	static_assert(offsetof(FaderMenu, blockPlayerInput) == 0x124);
 	static_assert(sizeof(FaderMenu) == 0x128);
 
 	class __declspec(novtable) PowerArmorHUDMenu :
@@ -4529,9 +4537,9 @@ namespace RE
 		virtual ~CookingMenu();  // 00
 
 		// members
-		BSTArray<void*> unk810;  // 810, VR 890 - element type not known
-		bool            unk828;  // 828, VR 8A8
-		bool            unk829;  // 829, VR 8A9
+		BSTArray<BGSConstructibleObject*> availableRecipes;     // 810 - VR 890
+		bool                              filledModSlots;       // 828 - VR 8A8
+		bool                              selectedValidRecipe;  // 829 - VR 8A9
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(CookingMenu) == 0x8B0);
@@ -4551,18 +4559,18 @@ namespace RE
 		virtual ~RobotModMenu();  // 00
 
 		// members
-		std::byte       unk818[0x30];  // 818, VR 898 - a BSTHashMap (capacity 824, sentinel 830, entries 840), types not known
-		BSTArray<void*> unk848;        // 848, VR 8C8 - element type not known
-		std::uint64_t   unk860;        // 860, VR 8E0
-		bool            unk868;        // 868, VR 8E8
-		bool            unk869;        // 869, VR 8E9
-		bool            unk86A;        // 86A, VR 8EA
+		std::byte                                slotIndexMap[0x30];  // 818 - VR 898; a BSTHashMap<NiAVObject*, BuildABot::ModTreeNode*>
+		BSTArray<BSTTuple<std::uint32_t, float>> cachedResistInfo;    // 848 - VR 8C8
+		NiPointer<TESObjectREFR>                 robotWorkbenchRef;   // 860 - VR 8E0
+		bool                                     headTracking;        // 868 - VR 8E8
+		bool                                     botInitialized;      // 869 - VR 8E9
+		bool                                     baseBotBuilt;        // 86A - VR 8EA
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-	static_assert(offsetof(RobotModMenu, unk848) == 0x8C8);
+	static_assert(offsetof(RobotModMenu, cachedResistInfo) == 0x8C8);
 	static_assert(sizeof(RobotModMenu) == 0x8F0);
 #else
-	static_assert(offsetof(RobotModMenu, unk848) == 0x848);
+	static_assert(offsetof(RobotModMenu, cachedResistInfo) == 0x848);
 	static_assert(sizeof(RobotModMenu) == 0x870);
 #endif
 
@@ -4988,8 +4996,8 @@ namespace RE
 		}
 
 		// members
-		void* unkE0;  // E0 - an object the menu allocates and frees
-		bool  unkE8;  // E8
+		void* compiler;      // E0 - owned: what runs the script the menu shows
+		bool  initGeometry;  // E8
 	};
 	static_assert(sizeof(GenericMenu) == 0xF0);
 
@@ -5065,12 +5073,13 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t unkE8;   // E8
-		std::uint64_t unkF0;   // F0
-		std::uint64_t unkF8;   // F8
-		std::uint32_t unk100;  // 100
-		std::uint16_t unk104;  // 104
-		std::uint8_t  unk106;  // 106
+		ObjectRefHandle                       furnitureRef;           // E8 - what the player sleeps or sits on
+		BSTSmartPointer<BSInputEnableLayer>   disableGetUpLayer;      // F0
+		msvc::unique_ptr<BSGFxShaderFXTarget> background;             // F8 - BGRect_mc
+		float                                 elapsedRestingSeconds;  // 100
+		bool                                  sleeping;               // 104
+		bool                                  resting;                // 105 - time passes
+		bool                                  pauseUpdate;            // 106
 	};
 	static_assert(sizeof(SleepWaitMenu) == 0x108);
 
@@ -5090,7 +5099,7 @@ namespace RE
 		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
 
 		// members
-		bool unkE0;  // E0
+		bool closing;  // E0 - the first hide message plays AnimateOut, the next one closes
 	};
 	static_assert(sizeof(VignetteMenu) == 0xE8);
 
@@ -5121,7 +5130,7 @@ namespace RE
 		}
 
 		// members
-		std::uint64_t unkE8;  // E8
+		msvc::unique_ptr<BSGFxShaderFXTarget> vatsMenuObject;  // E8 - a VATSMenuPrivate::VatsMenuObj
 	};
 	static_assert(sizeof(VATSMenu) == 0xF0);
 
@@ -5157,11 +5166,11 @@ namespace RE
 		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
 
 		// members
-		void*                                 unkE8;      // E8 - an owned ButtonHintDataVector
-		msvc::unique_ptr<BSGFxShaderFXTarget> unkF0;      // F0
-		msvc::unique_ptr<BSGFxDisplayObject>  unkF8;      // F8
-		std::uint64_t                         unk100[6];  // 100 - BSTValueEventSink<SaveLoadMessageStringEvent>
-		bool                                  unk130;     // 130
+		BSGFxObject*                          buttonHintDataVector;  // E8 - owned: a ButtonHintDataVector
+		msvc::unique_ptr<BSGFxShaderFXTarget> messageHolder;         // F0 - PromptMenuPanel_mc.MessageHolder_mc
+		msvc::unique_ptr<BSGFxDisplayObject>  messageText;           // F8 - its textField
+		std::uint64_t                         saveLoadMessage[6];    // 100 - a BSTValueEventSink<SaveLoadMessageStringEvent>
+		bool                                  queueCollectGarbage;   // 130 - the next AdvanceMovie frees what the movie no longer uses
 	};
 	static_assert(sizeof(ButtonBarMenu) == 0x138);
 
@@ -5199,8 +5208,8 @@ namespace RE
 		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;  // 03
 
 		// members
-		msvc::unique_ptr<BSGFxShaderFXTarget> unkE0;  // E0
-		msvc::unique_ptr<BSGFxShaderFXTarget> unkE8;  // E8
+		msvc::unique_ptr<BSGFxShaderFXTarget> creditsContainer;  // E0 - CreditsContainer
+		msvc::unique_ptr<BSGFxShaderFXTarget> background;        // E8 - Background_mc
 	};
 	static_assert(sizeof(CreditsMenu) == 0xF0);
 
@@ -5245,11 +5254,11 @@ namespace RE
 		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
 
 		// members
-		BSTArray<BSFixedString> unkE8;      // E8 - menu names the constructor fills (BarterMenu, BookMenu, ContainerMenu, ...)
-		std::uint64_t           unk100;     // 100
-		std::uint64_t           unk108;     // 108
-		bool                    unk110;     // 110
-		std::uint64_t           unk118[6];  // 118 - BSTValueEventSink<SaveLoadMessageStringEvent>
+		BSTArray<BSFixedString> overridingMenus;     // E8 - no prompt shows while one of these is open; the constructor names them
+		IPromptMenuRequest*     request;             // 100 - counted: the prompt that shows now
+		std::uint64_t           unk108;              // 108
+		bool                    unk110;              // 110
+		std::uint64_t           saveLoadMessage[6];  // 118 - a BSTValueEventSink<SaveLoadMessageStringEvent>
 	};
 	static_assert(sizeof(PromptMenu) == 0x148);
 
@@ -5291,20 +5300,20 @@ namespace RE
 		}
 
 		// members
-		bool          unkE0;   // E0
-		std::uint64_t unkE8;   // E8
-		std::uint32_t unkF0;   // F0
-		std::uint32_t unkF4;   // F4
-		std::uint64_t unkF8;   // F8
-		std::uint64_t unk100;  // 100
+		bool          virtualKeyboardPending;  // E0 - the name was typed: the next AdvanceMovie tells the movie
+		std::uint64_t unkE8;                   // E8
+		std::uint32_t unkF0;                   // F0
+		std::uint32_t unkF4;                   // F4
+		std::uint64_t unkF8;                   // F8
+		std::uint64_t unk100;                  // 100
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint64_t vrUnk108[0xE];  // VR 108 - VR only: objects made at 108 and 170
 		std::uint8_t  vrUnk178;       // VR 178
 		bool          vrUnk179;       // VR 179
 #endif
-		std::uint32_t unk108;  // 108, VR 17C
-		std::uint16_t unk10C;  // 10C, VR 180
-		std::uint64_t unk110;  // 110, VR 188
+		std::uint32_t                         unk108;              // 108, VR 17C
+		std::uint16_t                         unk10C;              // 10C, VR 180
+		msvc::unique_ptr<BSGFxShaderFXTarget> backgroundBrackets;  // 110 - VR 188; Background_mc
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(SPECIALMenu) == 0x190);
@@ -5341,18 +5350,19 @@ namespace RE
 		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
 
 		// members
-		bool                                  unkE0;   // E0
-		msvc::unique_ptr<BSGFxShaderFXTarget> unkE8;   // E8
-		msvc::unique_ptr<BSGFxShaderFXTarget> unkF0;   // F0
-		msvc::unique_ptr<BSGFxShaderFXTarget> unkF8;   // F8
-		msvc::unique_ptr<BSGFxShaderFXTarget> unk100;  // 100
-		msvc::unique_ptr<BSGFxShaderFXTarget> unk108;  // 108
-		msvc::unique_ptr<BSGFxShaderFXTarget> unk110;  // 110
-		std::uint16_t                         unk118;  // 118
-		float                                 unk11C;  // 11C
-		std::uint16_t                         unk120;  // 120
-		float                                 unk124;  // 124
-		BSTArray<void*>                       unk128;  // 128
+		bool                                  loopingBinkShown;             // E0
+		msvc::unique_ptr<BSGFxShaderFXTarget> progressText;                 // E8 - ProgressText_tf
+		msvc::unique_ptr<BSGFxShaderFXTarget> progressNumber;               // F0 - ProgressNumber_tf
+		msvc::unique_ptr<BSGFxShaderFXTarget> progressPercentChar;          // F8 - ProgressPercentChar_tf
+		msvc::unique_ptr<BSGFxShaderFXTarget> menuFilterHolder;             // 100 - FilterHolder_mc.Menu_mc
+		msvc::unique_ptr<BSGFxShaderFXTarget> loadingIcon;                  // 108 - VaultTecLoading_mc
+		msvc::unique_ptr<BSGFxShaderFXTarget> backgroundScreen;             // 110 - Background_mc
+		std::uint16_t                         moviePlayIndex;               // 118
+		float                                 movieDelayTimer;              // 11C
+		bool                                  postInstallationInitialized;  // 120
+		bool                                  readyToStartGame;             // 121
+		float                                 movieDelayTimerConfig;        // 124 - what movieDelayTimer starts from
+		BSTArray<BSStringT<char>>             randomMoviePlaylist;          // 128
 	};
 	static_assert(sizeof(StreamingInstallMenu) == 0x140);
 
@@ -5437,7 +5447,7 @@ namespace RE
 	namespace Workshop
 	{
 		/**
-		 * A ExamineConfirmMenu::ICallback of the engine's. Its fields are not mapped.
+		 * A ExamineConfirmMenu::ICallback of the engine's.
 		 */
 		class __declspec(novtable) RequestScrapCallback :
 			public ExamineConfirmMenu::ICallback  // 00
@@ -5447,7 +5457,8 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::Workshop__RequestScrapCallback };
 
 			// members
-			std::uint8_t unk10[0x40];  // 10
+			ObjectRefHandle scrapRef;     // 10 - what is to be scrapped
+			std::uint8_t    unk18[0x38];  // 18
 		};
 		static_assert(sizeof(RequestScrapCallback) == 0x50);
 	}
@@ -5510,7 +5521,11 @@ namespace RE
 		class FXWorkshopCaravanMenu;
 
 		// members
-		std::uint8_t unkE0[0x68];  // 0E0
+		std::uint8_t    currentData[0x50];  // E0 - what nsWS_Caravan::MessageData brings
+		BSStringT<char> confirmText;        // 130
+		std::uint8_t    unk140[2];          // 140
+		bool            skipHeader;         // 142
+		std::uint8_t    unk143[5];          // 143
 	};
 	static_assert(sizeof(Workshop_CaravanMenu) == 0x148);
 

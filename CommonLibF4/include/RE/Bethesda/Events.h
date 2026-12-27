@@ -635,15 +635,15 @@ namespace RE
 	{
 	public:
 		// members
-		BSFixedString rolloverName;        // 00 - RolloverName_tf's text; empty hides it
-		BSFixedString activateButtonText;  // 08 - ActivateButton's label; empty hides the button
-		BSFixedString secondButtonText;    // 10 - PlayHolotapeButton's label (Transfer, Play...); empty hides it
-		bool          unk18;               // 18 - read with both buttons
-		bool          unk19;               // 19 - read with secondButtonText
-		bool          unk1A;               // 1A - with no secondButtonText: shows the second button with the game's own label
-		bool          showLegendaryIcon;   // 1B - LegendaryIcon_mc
-		bool          showTaggedIcon;      // 1C - TaggedForSearchIcon_mc
-		std::uint32_t unk20;               // 20
+		BSFixedString rolloverName;           // 00 - RolloverName_tf's text; empty hides it
+		BSFixedString activateButtonText;     // 08 - ActivateButton's label; empty hides the button
+		BSFixedString secondButtonText;       // 10 - PlayHolotapeButton's label (Transfer, Play...); empty hides it
+		bool          activateButtonEnabled;  // 18
+		bool          secondButtonEnabled;    // 19
+		bool          holotape;               // 1A - with no secondButtonText: shows the second button with the game's own label
+		bool          showLegendaryIcon;      // 1B - LegendaryIcon_mc
+		bool          showTaggedIcon;         // 1C - TaggedForSearchIcon_mc
+		std::int32_t  inputContextOverride;   // 20
 	};
 	static_assert(sizeof(ShowRolloverParameters) == 0x28);
 
@@ -3702,12 +3702,12 @@ namespace RE
 	{
 	public:
 		// members
-		BSFixedString unk00;  // 00
-		std::uint32_t unk08;  // 08
-		std::uint32_t unk0C;  // 0C
-		bool          unk10;  // 10
-		bool          unk11;  // 11
-		bool          unk12;  // 12
+		BSFixedString name;               // 00
+		float         healthPercent;      // 08
+		float         backgroundPercent;  // 0C - the damage just done, the lighter part of the bar
+		bool          showWarningColor;   // 10 - an enemy
+		bool          legendary;          // 11 - shows LegendaryIcon_mc
+		bool          showSkull;          // 12 - shows SkullIcon_mc: far above the player's level
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint64_t unk18;  // VR 18
 #endif
@@ -3767,9 +3767,9 @@ namespace RE
 	{
 	public:
 		// members
-		BSFixedStringCS unk00;  // 00
-		bool            unk08;  // 08
-		bool            unk09;  // 09
+		BSFixedStringCS objectiveName;   // 00
+		bool            completed;       // 08
+		bool            orWithPrevious;  // 09 - shown as another way to do the one before
 	};
 	static_assert(sizeof(HUDObjectiveDisplayData) == 0x10);
 
@@ -3795,8 +3795,8 @@ namespace RE
 	{
 	public:
 		// members
-		BSFixedStringCS unk00;  // 00
-		BSFixedStringCS unk08;  // 08
+		BSFixedStringCS title;        // 00
+		BSFixedStringCS description;  // 08
 	};
 	static_assert(sizeof(HUDNotificationDisplayData) == 0x10);
 
@@ -3822,8 +3822,8 @@ namespace RE
 	{
 	public:
 		// members
-		BSFixedStringCS unk00;  // 00
-		BSFixedString   unk08;  // 08
+		BSFixedStringCS message;  // 00
+		BSFixedString   sound;    // 08 - played with it, empty for none
 	};
 	static_assert(sizeof(SaveLoadMessageStringData) == 0x10);
 
@@ -3898,9 +3898,10 @@ namespace RE
 	{
 	public:
 		// members
-		std::uint32_t unk00;  // 00
-		std::uint32_t unk04;  // 04
-		std::uint32_t unk08;  // 08
+		std::uint32_t xpAmount;         // 00
+		float         progressPercent;  // 04 - 0 to 1, of the way to the next level
+		bool          showLevelUp;      // 08
+		bool          syncedXP;         // 09
 	};
 	static_assert(sizeof(ExperienceMeterDisplayData) == 0x0C);
 
@@ -4007,10 +4008,11 @@ namespace RE
 	{
 	public:
 		// members
-		std::uint64_t unk00;  // 00
-		std::uint32_t unk08;  // 08
-		std::uint32_t pad0C;  // 0C - not copied by the array's CopyTo
-		std::uint32_t unk10;  // 10
+		std::uint64_t hitTime;   // 00
+		float         angle;     // 08 - to the player
+		std::uint32_t pad0C;     // 0C - not copied by the array's CopyTo
+		ActorHandle   attacker;  // 10
+		bool          newHit;    // 14 - the indicator flashes
 	};
 	static_assert(sizeof(HUDDirectionalHitIndicatorData) == 0x18);
 
@@ -4036,9 +4038,9 @@ namespace RE
 	{
 	public:
 		// members
-		std::uint32_t unk00;  // 00
-		std::uint32_t unk04;  // 04
-		std::uint32_t unk08;  // 08
+		std::uint32_t indicatorType;  // 00 - a grenade, a mine or a car
+		float         distance;       // 04 - what the indicators are sorted by, the nearest first
+		float         angle;          // 08 - to the player
 	};
 	static_assert(sizeof(HUDExplosiveIndicatorData) == 0x0C);
 

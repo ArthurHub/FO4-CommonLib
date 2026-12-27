@@ -9,6 +9,9 @@
 
 namespace RE
 {
+	class BGSConstructibleObject;
+	class BarterMenu;
+
 	class TESObjectREFR;
 
 	enum class UI_DEPTH_PRIORITY;
@@ -220,7 +223,7 @@ namespace RE
 	namespace Workshop
 	{
 		/**
-		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 * A IMessageBoxCallback of the engine's.
 		 */
 		class __declspec(novtable) RequestRepairCallback :
 			public IMessageBoxCallback  // 00
@@ -230,7 +233,8 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::Workshop__RequestRepairCallback };
 
 			// members
-			std::uint8_t unk10[0x10];  // 10
+			ObjectRefHandle               repairRef;  // 10
+			const BGSConstructibleObject* recipe;     // 18
 		};
 		static_assert(sizeof(RequestRepairCallback) == 0x20);
 	}
@@ -274,7 +278,7 @@ namespace RE
 	namespace nsBarterMenu
 	{
 		/**
-		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 * A IMessageBoxCallback of the engine's.
 		 */
 		class __declspec(novtable) ConfirmInvestmentCallback :
 			public IMessageBoxCallback  // 00
@@ -284,7 +288,8 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::nsBarterMenu__ConfirmInvestmentCallback };
 
 			// members
-			std::uint8_t unk10[0x10];  // 10
+			BarterMenu*   barterMenu;  // 10
+			std::uint32_t caps;        // 18
 		};
 		static_assert(sizeof(ConfirmInvestmentCallback) == 0x20);
 	}
@@ -389,7 +394,7 @@ namespace RE
 	}
 
 	/**
-	 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+	 * A IMessageBoxCallback of the engine's.
 	 */
 	class __declspec(novtable) DefaultMessageBoxCallback :
 		public IMessageBoxCallback  // 00
@@ -399,14 +404,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::DefaultMessageBoxCallback };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		void* function;  // 10 - called with the button
 	};
 	static_assert(sizeof(DefaultMessageBoxCallback) == 0x18);
 
 	namespace LooksMenuUtils
 	{
 		/**
-		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 * A IMessageBoxCallback of the engine's.
 		 */
 		class __declspec(novtable) ExitConfirmCallback :
 			public IMessageBoxCallback  // 00
@@ -416,7 +421,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::LooksMenuUtils__ExitConfirmCallback };
 
 			// members
-			std::uint8_t unk10[0x8];  // 10
+			bool* changesCanceled;  // 10
 		};
 		static_assert(sizeof(ExitConfirmCallback) == 0x18);
 	}

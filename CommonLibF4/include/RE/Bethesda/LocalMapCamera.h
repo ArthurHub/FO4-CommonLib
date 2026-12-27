@@ -32,11 +32,11 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::LocalMapCamera__DefaultState };
 
 			// members
-			NiPoint3 unk28;  // 28 - the constructor sets both points to the same three globals as LocalMapCamera's
-			NiPoint3 unk34;  // 34
-			float    unk40;  // 40 - 1.0 from the constructor
-			float    unk44;  // 44
-			float    unk48;  // 48
+			NiPoint3 initialPosition;       // 28
+			NiPoint3 translation;           // 34
+			float    zoom;                  // 40
+			float    minFrustumHalfWidth;   // 44
+			float    minFrustumHalfHeight;  // 48
 		};
 		static_assert(sizeof(DefaultState) == 0x50);
 
@@ -81,8 +81,8 @@ namespace RE
 		}
 
 		// members
-		NiPoint3                      unk38;         // 38
-		NiPoint3                      unk44;         // 44
+		NiPoint3                      maxExtent;     // 38
+		NiPoint3                      minExtent;     // 44
 		BSTSmartPointer<DefaultState> defaultState;  // 50
 		NiPointer<NiCamera>           camera;        // 58 - the NiCamera the constructor makes
 		float                         zRotation;     // 60 - SetZRotation (1.10.163 972949) takes it

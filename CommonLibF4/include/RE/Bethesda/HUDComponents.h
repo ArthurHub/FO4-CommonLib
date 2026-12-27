@@ -334,7 +334,16 @@ namespace RE
 		}
 
 		// members
-		std::byte unkF8[0x138];  // F8
+		BSGFxDisplayObject         clipCountText;            // F8 - ClipCount_tf
+		BSGFxDisplayObject         reserveCountText;         // 148 - ReserveCount_tf
+		BSTOptional<std::uint32_t> currentClipCount;         // 198
+		BSTOptional<std::uint32_t> currentReserveCount;      // 1A0
+		std::uint8_t               currentCrosshairMode[8];  // 1A8 - a BSTOptional<CrosshairMode>
+		std::uint8_t               currentWeaponState[8];    // 1B0 - a BSTOptional<WEAPON_STATE>
+		std::uint8_t               nextAmmoCount[0x20];      // 1B8 - a BSTValueEventSink<PlayerAmmoCountEvent>
+		std::uint8_t               playerReloaded[0x18];     // 1D8 - a BSTValueEventSink<PlayerWeaponReloadEvent>
+		std::uint8_t               crosshairMode[0x20];      // 1F0 - a BSTValueEventSink<PlayerCrosshairModeEvent>
+		std::uint8_t               weaponState[0x20];        // 210 - a BSTValueEventSink<PlayerSetWeaponStateEvent>
 	};
 	static_assert(sizeof(HUDAmmoCounter) == 0x230);
 
@@ -908,7 +917,7 @@ namespace RE
 	static_assert(sizeof(FlashStealth) == 0xF8);
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) FlashVaultBoyCondition :
 		public HUDComponentBase  // 00
@@ -918,7 +927,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::FlashVaultBoyCondition };
 
 		// members
-		std::uint8_t unkF8[0x70];  // F8
+		BSGFxDisplayObject conditionBoyClip;    // F8 - ConditionBoy_mc
+		std::uint8_t       conditionBoy[0x20];  // 148 - a BSTValueEventSink<ConditionBoyEvent>
 	};
 	static_assert(sizeof(FlashVaultBoyCondition) == 0x168);
 
@@ -955,7 +965,7 @@ namespace RE
 #endif
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDCompassBase :
 		public HUDComponentBase  // 00
@@ -965,12 +975,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDCompassBase };
 
 		// members
-		std::uint8_t unkF8[0x470];  // F8
+		BSGFxShaderFXTarget compassBar;              // F8 - CompassBar_mc
+		BSGFxShaderFXTarget compassBackground;       // 1A8 - CompassBGHolder_mc
+		BSGFxShaderFXTarget questMask;               // 258 - QuestMask_mc
+		BSGFxShaderFXTarget questMarkerHolder;       // 308 - QuestMarkerHolder_mc
+		std::uint8_t        questMarkers[0x18];      // 3B8 - a BSTArray of owned HUDCompassMarkers
+		BSGFxShaderFXTarget otherMask;               // 3D0 - OtherMask_mc
+		BSGFxShaderFXTarget otherMarkerHolder;       // 480 - OtherMarkerHolder_mc
+		std::uint8_t        otherMarkers[0x18];      // 530 - a BSTArray of owned HUDCompassMarkers
+		std::uint8_t        directionMarkers[0x18];  // 548 - a BSTArray of owned HUDCompassDirectionMarkers
+		float               compassRadius;           // 560 - half of the bar's width
+		float               compassDirection;        // 564
 	};
 	static_assert(sizeof(HUDCompassBase) == 0x568);
 
 	/**
-	 * A HUDCompassBase of the engine's. Its fields are not mapped.
+	 * A HUDCompassBase of the engine's.
 	 */
 	class __declspec(novtable) HUDCompass :
 		public HUDCompassBase  // 00
@@ -980,12 +1000,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDCompass };
 
 		// members
-		std::uint8_t unk568[0x20];  // 568
+		std::uint8_t showingLongSubtitle[0x18];    // 568 - a BSTValueEventSink<ShowingLongSubtitleEvent>
+		bool         testWhetherSitWaitIsVisible;  // 580
 	};
 	static_assert(sizeof(HUDCompass) == 0x588);
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDCrosshair :
 		public HUDComponentBase  // 00
@@ -1007,14 +1028,23 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unkF8[0x530];  // 0F8
-		float        alphaPercent;  // 628 - the opacity it has now
-		std::uint8_t unk62C[0x4];   // 62C
+		std::uint8_t    crosshairBase[0x4D0];   // F8 - an FXCrosshairBase: CrosshairBase_mc, its ticks and dot
+		std::uint8_t    crosshairMode[0x20];    // 5C8 - a BSTValueEventSink<PlayerCrosshairModeEvent>
+		std::uint8_t    rolloverIsCrime[0x18];  // 5E8 - a BSTValueEventSink<HUDRolloverIsCrime>
+		BSFixedStringCS currentReticleState;    // 600 - the clip's frame label
+		NiPoint2        topLeft;                // 608
+		NiPoint2        bottomRight;            // 610
+		float           screenWidth;            // 618
+		float           minRadius;              // 61C - of the spread the ticks show
+		float           maxRadius;              // 620
+		float           oldRadius;              // 624
+		float           alphaPercent;           // 628 - the opacity it has now
+		std::uint8_t    unk62C[0x4];            // 62C
 	};
 	static_assert(sizeof(HUDCrosshair) == 0x630);
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDExperienceMeter :
 		public HUDComponentBase  // 00
@@ -1024,14 +1054,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDExperienceMeter };
 
 		// members
-		std::uint8_t unkF8[0x2F0];  // F8
+		BSGFxShaderFXTarget xpLabel;                      // F8
+		BSGFxShaderFXTarget xpBar;                        // 1A8
+		BSGFxShaderFXTarget levelUpText;                  // 258
+		BSGFxShaderFXTarget numberText;                   // 308
+		std::uint8_t        experienceDisplayData[0x28];  // 3B8 - a BSTValueEventSink<ExperienceMeterDisplayEvent>
+		bool                showingSyncedXP;              // 3E0
 	};
 	static_assert(sizeof(HUDExperienceMeter) == 0x3E8);
 
 	struct HUDExplosiveAmmoCounterData;
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDExplosiveAmmoCounter :
 		public HUDComponentBase,                          // 00
@@ -1042,12 +1077,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDExplosiveAmmoCounter };
 
 		// members
-		std::uint8_t unk100[0xB0];  // 100
+		std::uint32_t      explosiveCount;      // 100 - -1 before the first count
+		std::uint32_t      explosiveType;       // 104
+		bool               showCount;           // 108
+		BSGFxDisplayObject availableCountText;  // 110 - AvailableCount_tf
+		BSGFxDisplayObject typeIcon;            // 160 - TypeIcon_mc
 	};
 	static_assert(sizeof(HUDExplosiveAmmoCounter) == 0x1B0);
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDFatigueWarning :
 		public HUDComponentBase  // 00
@@ -1057,14 +1096,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDFatigueWarning };
 
 		// members
-		std::uint8_t unkF8[0x190];  // F8
+		BSGFxShaderFXTarget fatigueWarningText;         // F8 - FatigueWarning_tf
+		BSGFxShaderFXTarget fatigueHead;                // 1A8 - FatigueHead_mc
+		std::uint8_t        showFatigueWarning[0x18];   // 258 - a BSTValueEventSink<DisplayFatigueWarningEvent>
+		std::uint8_t        showingWideSubtitle[0x18];  // 270 - a BSTValueEventSink<ShowingWideSubtitleEvent>
 	};
 	static_assert(sizeof(HUDFatigueWarning) == 0x288);
 
 	struct ClearHUDMessagesEvent;
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDMessages :
 		public HUDComponentBase,                    // 00
@@ -1075,7 +1117,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDMessages };
 
 		// members
-		std::uint8_t unk100[0xE0];  // 100
+		BSGFxObject  messages;                           // 100
+		std::uint8_t hasHUDMessages[0x18];               // 138 - a BSTValueEventSource<HasHUDMessagesEvent>
+		std::uint8_t canShowNextMessage[0x18];           // 150 - a BSTValueEventSource<CanDisplayNextHUDMessage>
+		std::uint8_t questVaultBoySwfName[0x28];         // 168 - a BSTValueEventSink<HUDQuestVaultBoySwfName>
+		std::uint8_t nextMessageData[0x38];              // 190 - a BSTValueEventSink<HUDMessageDisplayDataEvent>
+		std::uint8_t showingFeaturedItemVaultBoy[0x18];  // 1C8 - a BSTValueEventSink<ShowingFeaturedItemVaultBoyEvent>
 	};
 	static_assert(sizeof(HUDMessages) == 0x1E0);
 
@@ -1095,7 +1142,7 @@ namespace RE
 	static_assert(sizeof(HUDObjectiveUpdates) == 0x270);
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDPowerArmorLowBatterWarningText :
 		public HUDComponentBase,                  // 00
@@ -1106,7 +1153,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDPowerArmorLowBatterWarningText };
 
 		// members
-		std::uint8_t unk100[0x58];  // 100
+		BSGFxDisplayObject warningText;  // 100 - WarningText_mc
+		bool               shown;        // 150
 	};
 	static_assert(sizeof(HUDPowerArmorLowBatterWarningText) == 0x158);
 
@@ -1144,7 +1192,7 @@ namespace RE
 #endif
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDQuestUpdates :
 		public HUDComponentBase  // 00
@@ -1154,12 +1202,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDQuestUpdates };
 
 		// members
-		std::uint8_t unkF8[0x190];  // F8
+		std::uint8_t        notification[0x30];  // F8 - a BSTValueEventSink<HUDNotificationDisplayEvent>
+		BSGFxShaderFXTarget titleText;           // 128
+		BSGFxShaderFXTarget descriptionText;     // 1D8
 	};
 	static_assert(sizeof(HUDQuestUpdates) == 0x288);
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDQuestVaultBoy :
 		public HUDComponentBase  // 00
@@ -1169,12 +1219,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDQuestVaultBoy };
 
 		// members
-		std::uint8_t unkF8[0x30];  // F8
+		std::uint8_t questVaultBoySwfName[0x28];  // F8 - a BSTValueEventSink<HUDQuestVaultBoySwfName>
+		std::uint8_t unk120[8];                   // 120
 	};
 	static_assert(sizeof(HUDQuestVaultBoy) == 0x128);
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDRadiationMeter :
 		public HUDComponentBase  // 00
@@ -1184,12 +1235,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDRadiationMeter };
 
 		// members
-		std::uint8_t unkF8[0x268];  // F8
+		BSGFxShaderFXTarget radsNumberText;  // F8 - RadsNumber_tf
+		BSGFxShaderFXTarget radsText;        // 1A8 - RADS_tf
+		BSGFxShaderFXTarget radsIcon;        // 258 - RadsIcon_mc
+		std::uint8_t        unk308[0x34];    // 308 - the number as text
+		BSSpinLock          radsLock;        // 33C
+		std::uint8_t        unk344[0x1C];    // 344
 	};
 	static_assert(sizeof(HUDRadiationMeter) == 0x360);
 
 	/**
-	 * A FlashStealth of the engine's. Its fields are not mapped.
+	 * A FlashStealth of the engine's.
 	 */
 	class __declspec(novtable) HUDStealthMeter :
 		public FlashStealth  // 00
@@ -1199,7 +1255,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDStealthMeter };
 
 		// members
-		std::uint8_t unkF8[0x8];  // F8
+		std::uint32_t lastTextCRC;  // F8 - of the text the last message had
 	};
 	static_assert(sizeof(HUDStealthMeter) == 0x100);
 
@@ -1227,7 +1283,7 @@ namespace RE
 #endif
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDTutorialText :
 		public HUDComponentBase  // 00
@@ -1237,7 +1293,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDTutorialText };
 
 		// members
-		std::uint8_t unkF8[0x28];  // F8
+		std::uint8_t tutorialText[0x28];  // F8 - a BSTValueEventSink<HUDTutorialTextEvent>
 	};
 	static_assert(sizeof(HUDTutorialText) == 0x120);
 
@@ -1254,7 +1310,7 @@ namespace RE
 	static_assert(sizeof(PowerArmorHUDCompass) == 0x568);
 
 	/**
-	 * A HUDCompassMarkerBase of the engine's. Its fields are not mapped.
+	 * A HUDCompassMarkerBase of the engine's.
 	 */
 	class __declspec(novtable) HUDCompassDirectionMarker :
 		public HUDCompassMarkerBase  // 00
@@ -1264,12 +1320,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDCompassDirectionMarker };
 
 		// members
-		std::uint8_t unkB8[0x58];  // B8
+		std::uint8_t unkB8[0x50];  // B8
+		float        heading;      // 108
 	};
 	static_assert(sizeof(HUDCompassDirectionMarker) == 0x110);
 
 	/**
-	 * A HUDCompassMarkerBase of the engine's. Its fields are not mapped.
+	 * A HUDCompassMarkerBase of the engine's.
 	 */
 	class __declspec(novtable) HUDCompassMarker :
 		public HUDCompassMarkerBase  // 00
@@ -1289,12 +1346,17 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unkB8[0x60];  // B8
+		HUDMarkerData                        markerData;             // B8
+		BSFixedStringCS                      majorFrameLabel;        // F0
+		BSFixedStringCS                      minorFrameLabel;        // F8
+		msvc::unique_ptr<BSGFxDisplayObject> locationIcon;           // 100
+		msvc::unique_ptr<BSGFxDisplayObject> markerShape;            // 108
+		float                                markerDistanceSquared;  // 110
 	};
 	static_assert(sizeof(HUDCompassMarker) == 0x118);
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDPerkVaultBoy :
 		public HUDComponentBase  // 00
@@ -1304,12 +1366,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDPerkVaultBoy };
 
 		// members
-		std::uint8_t unkF8[0x58];  // F8
+		std::uint8_t showingVaultBoy[0x18];       // F8 - a BSTValueEventSource<ShowingPerkVaultBoyState>
+		std::uint8_t currentPerkVaultBoy[0x38];   // 110 - a BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>
+		bool         queueUnloadSwfAfterFadeOut;  // 148
 	};
 	static_assert(sizeof(HUDPerkVaultBoy) == 0x150);
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDFloatingQuestMarkers :
 		public HUDComponentBase  // 00
@@ -1331,7 +1395,8 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unkF8[0x20];  // F8
+		std::uint8_t markers[0x18];  // F8 - a BSTArray of owned QuestMarkers
+		std::uint8_t unk110[8];      // 110
 	};
 	static_assert(sizeof(HUDFloatingQuestMarkers) == 0x118);
 
@@ -1351,7 +1416,7 @@ namespace RE
 	static_assert(sizeof(HUDFloatingQuestMarkers::QuestMarker) == 0xF8);
 
 	/**
-	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 * A HUDComponentBase of the engine's.
 	 */
 	class __declspec(novtable) HUDMeterBase :
 		public HUDComponentBase  // 00
@@ -1361,12 +1426,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDMeterBase };
 
 		// members
-		std::uint8_t unkF8[0x228];  // F8
+		BSGFxShaderFXTarget                   displayText;   // F8
+		BSGFxShaderFXTarget                   meterBar;      // 1A8 - MeterBar_mc
+		BSGFxShaderFXTarget                   bracket;       // 258
+		msvc::unique_ptr<BSGFxShaderFXTarget> optionalBar;   // 308 - the bar behind meterBar, where the meter has one
+		std::uint8_t                          unk310[0x10];  // 310
 	};
 	static_assert(sizeof(HUDMeterBase) == 0x320);
 
 	/**
-	 * A HUDMeterBase of the engine's. Its fields are not mapped.
+	 * A HUDMeterBase of the engine's.
 	 */
 	class __declspec(novtable) HUDMeter :
 		public HUDMeterBase  // 00
@@ -1381,12 +1450,15 @@ namespace RE
 		virtual void CalculatePercent();  // 0B - PDB: HUDActorValueMeterBase::CalculatePercent(void)
 
 		// members
-		std::uint8_t unk320[0x10];  // 320
+		float         percent;              // 320 - what the bar shows; CalculatePercent's last answer
+		std::uint32_t displayMilliseconds;  // 324 - how long a change shows the meter
+		HUDMeterType  meterType;            // 328 - the meter answers the messages for its own type
+		bool          forceSetPercent;      // 32C - what UpdateDisplayObject gives SetPercent: sets the bar although percent is the same
 	};
 	static_assert(sizeof(HUDMeter) == 0x330);
 
 	/**
-	 * A HUDMeter of the engine's. Its fields are not mapped.
+	 * A HUDMeter of the engine's.
 	 */
 	class __declspec(novtable) HUDActorValueMeterBase :
 		public HUDMeter  // 00
@@ -1402,14 +1474,19 @@ namespace RE
 		virtual bool CanPlaySoundEffects();   // 0F
 
 		// members
-		std::uint8_t unk330[0xD8];  // 330
+		BSGFxShaderFXTarget   meterBarInternal;       // 330 - MeterBar_mc.MeterBarInternal_mc
+		BSFixedString         barFlashStartSound;     // 3E0
+		BSFixedString         barFlashedBrightSound;  // 3E8
+		BSFixedString         barFlashedDarkSound;    // 3F0
+		const ActorValueInfo* actorValue;             // 3F8 - what the meter shows
+		bool                  meterBarFlashing;       // 400
 	};
 	static_assert(sizeof(HUDActorValueMeterBase) == 0x408);
 
 	struct MeleeAttackJustReleasedEvent;
 
 	/**
-	 * A HUDActorValueMeterBase of the engine's. Its fields are not mapped.
+	 * A HUDActorValueMeterBase of the engine's.
 	 */
 	class __declspec(novtable) HUDActionPointMeter :
 		public HUDActorValueMeterBase,                     // 00
@@ -1420,7 +1497,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDActionPointMeter };
 
 		// members
-		std::uint8_t unk410[0xD0];  // 410
+		std::uint8_t        showingWideSubtitle[0x18];  // 410 - a BSTValueEventSink<ShowingWideSubtitleEvent>
+		BSGFxShaderFXTarget actionPointSegments;        // 428 - ActionPointSegments_mc
+		bool                suppressLowAPSoundEffect;   // 4D8
 	};
 	static_assert(sizeof(HUDActionPointMeter) == 0x4E0);
 
@@ -1471,7 +1550,7 @@ namespace RE
 #endif
 
 	/**
-	 * A HUDActorValueMeterBase of the engine's. Its fields are not mapped.
+	 * A HUDActorValueMeterBase of the engine's.
 	 */
 	class __declspec(novtable) HUDPlayerHealthMeter :
 		public HUDActorValueMeterBase  // 00
@@ -1481,7 +1560,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDPlayerHealthMeter };
 
 		// members
-		std::uint8_t unk408[0xE8];  // 408
+		BSGFxShaderFXTarget radsBar;                    // 408
+		std::uint8_t        showingWideSubtitle[0x18];  // 4B8 - a BSTValueEventSink<ShowingWideSubtitleEvent>
+		std::uint8_t        radsPercentOfLethal[0x20];  // 4D0 - a BSTValueEventSink<CurrentRadsPercentOfLethal>
 	};
 	static_assert(sizeof(HUDPlayerHealthMeter) == 0x4F0);
 

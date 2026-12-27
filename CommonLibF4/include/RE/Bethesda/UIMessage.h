@@ -1,12 +1,25 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/Scaleform/GFx/GFx_Event.h"
 
 namespace RE
 {
+	namespace BSScript
+	{
+		class IVirtualMachine;
+	}
+
+	class BGSKeyword;
+	class BGSListForm;
+	class BGSLocation;
+	class IFadeDoneCallback;
+	class IPromptMenuRequest;
+	class TESForm;
+
 	enum class UI_MESSAGE_RESULTS
 	{
 		kHandled,
@@ -158,7 +171,7 @@ namespace RE
 	static_assert(sizeof(ConsoleData) == 0x38);
 
 	/**
-	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 * A IUIMessageData of the engine's.
 	 */
 	struct __declspec(novtable) FaderData :
 		public IUIMessageData  // 00
@@ -168,12 +181,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::FaderData };
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		IFadeDoneCallback* callback;          // 18 - counted
+		std::uint32_t      flags;             // 20 - bit 1: white at once, without a fade
+		float              minSeconds;        // 24 - the least time the screen stays covered
+		float              fadeDuration;      // 28 - in seconds
+		std::uint8_t       faderDepth;        // 2C
+		bool               fadeOut;           // 2D
+		bool               blackFade;         // 2E - false: white
+		bool               remainVisible;     // 2F
+		bool               freezeFrame;       // 30
+		bool               blockPlayerInput;  // 31
 	};
 	static_assert(sizeof(FaderData) == 0x38);
 
 	/**
-	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 * A IUIMessageData of the engine's.
 	 */
 	class __declspec(novtable) HUDDataBase :
 		public IUIMessageData  // 00
@@ -183,7 +205,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDDataBase };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		BSFixedString messageType;  // 18
+		std::uint32_t dataType;     // 20 - which class of data it is: 1 HUDData, 2 HUDActionPointData
 	};
 	static_assert(sizeof(HUDDataBase) == 0x28);
 
@@ -203,7 +226,7 @@ namespace RE
 	static_assert(sizeof(HUDActionPointData) == 0x78);
 
 	/**
-	 * A HUDDataBase of the engine's. Its fields are not mapped.
+	 * A HUDDataBase of the engine's.
 	 */
 	class __declspec(novtable) HUDData :
 		public HUDDataBase  // 00
@@ -213,7 +236,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDData };
 
 		// members
-		std::uint8_t unk28[0x28];  // 28
+		BSFixedStringCS text;   // 28
+		BSFixedString   unk30;  // 30
+		std::uint32_t   unk38;  // 38
+		bool            flag;   // 3C
+		std::uint32_t   unk40;  // 40 - to a HUDMeter, the HUDMeterType the message is for
+		std::uint32_t   unk44;  // 44
+		float           value;  // 48
 	};
 	static_assert(sizeof(HUDData) == 0x50);
 
@@ -248,7 +277,7 @@ namespace RE
 	static_assert(sizeof(OpenContainerMenuMessage) == 0x28);
 
 	/**
-	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 * A IUIMessageData of the engine's.
 	 */
 	class __declspec(novtable) PromptMenuData :
 		public IUIMessageData  // 00
@@ -258,12 +287,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PromptMenuData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		IPromptMenuRequest* request;  // 18 - counted
 	};
 	static_assert(sizeof(PromptMenuData) == 0x20);
 
 	/**
-	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 * A IUIMessageData of the engine's.
 	 */
 	class __declspec(novtable) RefHandleUIData :
 		public IUIMessageData  // 00
@@ -273,12 +302,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::RefHandleUIData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ObjectRefHandle handle;  // 18
 	};
 	static_assert(sizeof(RefHandleUIData) == 0x20);
 
 	/**
-	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 * A IUIMessageData of the engine's.
 	 */
 	class __declspec(novtable) TESFormUIData :
 		public IUIMessageData  // 00
@@ -288,7 +317,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESFormUIData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		TESForm* form;  // 18
 	};
 	static_assert(sizeof(TESFormUIData) == 0x20);
 
@@ -313,7 +342,7 @@ namespace RE
 	namespace nsWS_Caravan
 	{
 		/**
-		 * A IUIMessageData of the engine's. Its fields are not mapped.
+		 * A IUIMessageData of the engine's.
 		 */
 		class __declspec(novtable) MessageData :
 			public IUIMessageData  // 00
@@ -323,7 +352,14 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::nsWS_Caravan__MessageData };
 
 			// members
-			std::uint8_t unk18[0x50];  // 18
+			ObjectRefHandle            ref;                // 18
+			const BGSKeyword*          resultKeyword;      // 20 - given to the location that is chosen
+			const BGSListForm*         includeList;        // 28 - keywords of the locations to show
+			const BGSListForm*         excludeList;        // 30
+			const BGSLocation*         highlightLocation;  // 38
+			BSScript::IVirtualMachine* vm;                 // 40 - counted
+			std::uint32_t              scriptStackID;      // 48 - what waits for the choice
+			std::uint8_t               unk4C[0x1C];        // 4C
 		};
 		static_assert(sizeof(MessageData) == 0x68);
 	}

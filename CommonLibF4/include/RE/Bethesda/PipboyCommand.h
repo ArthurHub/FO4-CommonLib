@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSStringT.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/MemoryManager.h"
 
 namespace RE
@@ -97,7 +99,7 @@ namespace RE
 	static_assert(sizeof(FastTravelCommand) == 0x30);
 
 	/**
-	 * A PipboyCommandResult of the engine's. Its fields are not mapped.
+	 * A PipboyCommandResult of the engine's.
 	 */
 	class __declspec(novtable) FastTravelCommandResult :
 		public PipboyCommandResult  // 00
@@ -107,7 +109,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::FastTravelCommandResult };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		bool            fastTravelAllowed;  // 10
+		BSStringT<char> failureMessage;     // 18
 	};
 	static_assert(sizeof(FastTravelCommandResult) == 0x28);
 
@@ -127,7 +130,7 @@ namespace RE
 	static_assert(sizeof(CheckHardcoreFastTravelCommand) == 0x30);
 
 	/**
-	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 * A PipboyCommand of the engine's.
 	 */
 	class __declspec(novtable) DropItemCommand :
 		public PipboyCommand  // 00
@@ -137,12 +140,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::DropItemCommand };
 
 		// members
-		std::uint8_t unk28[0x28];  // 28
+		std::uint32_t           itemHandleID;      // 28
+		std::uint32_t           inventoryVersion;  // 2C - the command is refused when the inventory changed since
+		std::uint32_t           count;             // 30
+		BSTArray<std::uint32_t> stackIDs;          // 38
 	};
 	static_assert(sizeof(DropItemCommand) == 0x50);
 
 	/**
-	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 * A PipboyCommand of the engine's.
 	 */
 	class __declspec(novtable) SetCustomMapMarkerCommand :
 		public PipboyCommand  // 00
@@ -152,12 +158,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::SetCustomMapMarkerCommand };
 
 		// members
-		std::uint8_t unk28[0x10];  // 28
+		float x;         // 28
+		float y;         // 2C
+		bool  localMap;  // 30
 	};
 	static_assert(sizeof(SetCustomMapMarkerCommand) == 0x38);
 
 	/**
-	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 * A PipboyCommand of the engine's.
 	 */
 	class __declspec(novtable) SetQuickkeyCommand :
 		public PipboyCommand  // 00
@@ -167,12 +175,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::SetQuickkeyCommand };
 
 		// members
-		std::uint8_t unk28[0x28];  // 28
+		std::uint32_t           itemHandleID;      // 28
+		std::uint32_t           inventoryVersion;  // 2C - as DropItemCommand's
+		std::int32_t            quickkeySlot;      // 30
+		BSTArray<std::uint32_t> stackIDs;          // 38
 	};
 	static_assert(sizeof(SetQuickkeyCommand) == 0x50);
 
 	/**
-	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 * A PipboyCommand of the engine's.
 	 */
 	class __declspec(novtable) SortInventoryCommand :
 		public PipboyCommand  // 00
@@ -182,7 +193,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::SortInventoryCommand };
 
 		// members
-		std::uint8_t unk28[0x8];  // 28
+		std::uint32_t sortType;  // 28 - of which list of the Pip-Boy the order changes
 	};
 	static_assert(sizeof(SortInventoryCommand) == 0x30);
 
@@ -203,7 +214,7 @@ namespace RE
 	static_assert(sizeof(ToggleComponentFavoriteCommand) == 0x30);
 
 	/**
-	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 * A PipboyCommand of the engine's.
 	 */
 	class __declspec(novtable) ToggleQuestActiveStatusCommand :
 		public PipboyCommand  // 00
@@ -213,12 +224,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ToggleQuestActiveStatusCommand };
 
 		// members
-		std::uint8_t unk28[0x10];  // 28
+		std::uint32_t questID;    // 28
+		std::uint32_t unk2C;      // 2C
+		std::uint32_t valueType;  // 30
 	};
 	static_assert(sizeof(ToggleQuestActiveStatusCommand) == 0x38);
 
 	/**
-	 * A PipboyCommand of the engine's. Its fields are not mapped.
+	 * A PipboyCommand of the engine's.
 	 */
 	class __declspec(novtable) ToggleRadioStationCommand :
 		public PipboyCommand  // 00
@@ -228,7 +241,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ToggleRadioStationCommand };
 
 		// members
-		std::uint8_t unk28[0x8];  // 28
+		std::uint32_t radioStationID;  // 28
 	};
 	static_assert(sizeof(ToggleRadioStationCommand) == 0x30);
 
