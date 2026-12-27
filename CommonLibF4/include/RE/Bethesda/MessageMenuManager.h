@@ -6,9 +6,19 @@
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/UIMessage.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	namespace Scaleform::GFx
+	{
+		class Value;
+	}
+
+	class ContainerMenuBase;
+	class LooksMenu;
+	class MainMenu;
+
 	class BGSConstructibleObject;
 	class BarterMenu;
 
@@ -242,7 +252,7 @@ namespace RE
 	namespace TerminalMenuUtils
 	{
 		/**
-		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 * A IMessageBoxCallback of the engine's.
 		 */
 		class __declspec(novtable) HolotapeSelectionCallback :
 			public IMessageBoxCallback  // 00
@@ -252,7 +262,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::TerminalMenuUtils__HolotapeSelectionCallback };
 
 			// members
-			std::uint8_t unk10[0x18];  // 10
+			BSTArray<std::uint32_t> holotapes;  // 10 - one for each button
 		};
 		static_assert(sizeof(HolotapeSelectionCallback) == 0x28);
 	}
@@ -260,7 +270,7 @@ namespace RE
 	namespace Workshop
 	{
 		/**
-		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 * A IMessageBoxCallback of the engine's.
 		 */
 		class __declspec(novtable) RequestStoreCallback :
 			public IMessageBoxCallback  // 00
@@ -270,7 +280,8 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::Workshop__RequestStoreCallback };
 
 			// members
-			std::uint8_t unk10[0x38];  // 10
+			NiPointer<TESObjectREFR> storeRef;     // 10 - what is to be stored
+			std::uint8_t             unk18[0x30];  // 18
 		};
 		static_assert(sizeof(RequestStoreCallback) == 0x48);
 	}
@@ -315,7 +326,7 @@ namespace RE
 	namespace nsContainerMenu
 	{
 		/**
-		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 * A IMessageBoxCallback of the engine's.
 		 */
 		class __declspec(novtable) ConfirmTakeAllTheThingsCallback :
 			public IMessageBoxCallback  // 00
@@ -325,7 +336,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::nsContainerMenu__ConfirmTakeAllTheThingsCallback };
 
 			// members
-			std::uint8_t unk10[0x8];  // 10
+			ContainerMenuBase* menu;  // 10
 		};
 		static_assert(sizeof(ConfirmTakeAllTheThingsCallback) == 0x18);
 	}
@@ -378,7 +389,7 @@ namespace RE
 	namespace nsSPECIALMenu
 	{
 		/**
-		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 * A IMessageBoxCallback of the engine's.
 		 */
 		class __declspec(novtable) ConfirmResetPointsCallback :
 			public IMessageBoxCallback  // 00
@@ -388,7 +399,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::nsSPECIALMenu__ConfirmResetPointsCallback };
 
 			// members
-			std::uint8_t unk10[0x8];  // 10
+			Scaleform::GFx::Value* menuObj;  // 10
 		};
 		static_assert(sizeof(ConfirmResetPointsCallback) == 0x18);
 	}
@@ -429,7 +440,7 @@ namespace RE
 	namespace nsBarterMenu
 	{
 		/**
-		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 * A IMessageBoxCallback of the engine's.
 		 */
 		class __declspec(novtable) CancelTradeInProgressCallback :
 			public IMessageBoxCallback  // 00
@@ -439,7 +450,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::nsBarterMenu__CancelTradeInProgressCallback };
 
 			// members
-			std::uint8_t unk10[0x8];  // 10
+			BarterMenu* menu;  // 10
 		};
 		static_assert(sizeof(CancelTradeInProgressCallback) == 0x18);
 	}
@@ -447,7 +458,7 @@ namespace RE
 	namespace nsBarterMenu
 	{
 		/**
-		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 * A IMessageBoxCallback of the engine's.
 		 */
 		class __declspec(novtable) ConfirmTradeCallback :
 			public IMessageBoxCallback  // 00
@@ -457,7 +468,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::nsBarterMenu__ConfirmTradeCallback };
 
 			// members
-			std::uint8_t unk10[0x8];  // 10
+			BarterMenu* menu;  // 10
 		};
 		static_assert(sizeof(ConfirmTradeCallback) == 0x18);
 	}
@@ -465,7 +476,7 @@ namespace RE
 	namespace nsBarterMenu
 	{
 		/**
-		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 * A IMessageBoxCallback of the engine's.
 		 */
 		class __declspec(novtable) VendorCapsTooLowCallback :
 			public IMessageBoxCallback  // 00
@@ -475,7 +486,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::nsBarterMenu__VendorCapsTooLowCallback };
 
 			// members
-			std::uint8_t unk10[0x8];  // 10
+			BarterMenu* menu;  // 10
 		};
 		static_assert(sizeof(VendorCapsTooLowCallback) == 0x18);
 	}
@@ -501,7 +512,7 @@ namespace RE
 	namespace LooksMenuUtils
 	{
 		/**
-		 * A IMessageBoxCallback of the engine's. Its fields are not mapped.
+		 * A IMessageBoxCallback of the engine's.
 		 */
 		class __declspec(novtable) ChangePresetConfirmCallback :
 			public IMessageBoxCallback  // 00
@@ -511,7 +522,8 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::LooksMenuUtils__ChangePresetConfirmCallback };
 
 			// members
-			std::uint8_t unk10[0x10];  // 10
+			LooksMenu*    menu;            // 10
+			std::uint32_t newPresetIndex;  // 18
 		};
 		static_assert(sizeof(ChangePresetConfirmCallback) == 0x20);
 

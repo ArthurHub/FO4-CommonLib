@@ -47,6 +47,8 @@
 
 namespace RE
 {
+	class BSGeometry;
+
 	class BGSConstructibleObject;
 	class IFadeDoneCallback;
 	class IPromptMenuRequest;
@@ -4302,7 +4304,7 @@ namespace RE
 		void*                                     fadeCallback;        // E0 - ref-counted ScopeMenuUtil::FadeCallback, made when the menu fades out
 		BSTSmartPointer<BSInputEnableLayer>       inputLayer;          // E8 - "Scope Menu Input Layer"
 		NiPointer<ImageSpaceModifierInstanceForm> imageSpaceModifier;  // F0 - triggered from the weapon's zoom data
-		bool                                      unkF8;               // F8
+		bool                                      wasInThirdPerson;    // F8 - set when the menu opens
 	};
 	static_assert(sizeof(ScopeMenu) == 0x100);
 
@@ -4945,18 +4947,24 @@ namespace RE
 		}
 
 		// members
-		BSTArray<void*> unk100;  // 100
+		BSTArray<void*> bookTextures;  // 100 - PrepareBookText loads the pictures the text names; the elements aren't pointers
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		NiPointer<NiAVObject> bookModel;  // 118 - the book's 3D; the constructor clears it, the destructor releases it
-		std::uint32_t         unk120;     // 120
-		bool                  unk124;     // 124
-		std::uint64_t         unk128;     // 128
+		NiPointer<NiAVObject> bookModel;        // 118 - the book's 3D; the constructor clears it, the destructor releases it
+		std::uint16_t         startAnimating;   // VR 120 - counts the first five frames
+		bool                  closeMenu;        // VR 122
+		bool                  note;             // VR 123 - a note, not a book with pages
+		bool                  bookInitialized;  // VR 124
+		std::uint32_t         offsetX;          // VR 128
+		std::uint32_t         offsetY;          // VR 12C
 #else
-		NiPointer<NiAVObject> bookModel;  // 118 - the book's 3D; the constructor clears it, the destructor releases it
-		std::uint64_t         unk120;     // 120
-		std::uint32_t         unk128;     // 128
-		bool                  unk12C;     // 12C
-		std::uint64_t         unk130;     // 130
+		NiPointer<NiAVObject> bookModel;        // 118 - the book's 3D; the constructor clears it, the destructor releases it
+		NiPointer<BSGeometry> textGeometry;     // 120 - what the pages' text is drawn on
+		std::uint16_t         startAnimating;   // 128 - counts the first five frames
+		bool                  closeMenu;        // 12A
+		bool                  note;             // 12B - a note, not a book with pages
+		bool                  bookInitialized;  // 12C
+		std::uint32_t         offsetX;          // 130
+		std::uint32_t         offsetY;          // 134
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -5256,8 +5264,9 @@ namespace RE
 		// members
 		BSTArray<BSFixedString> overridingMenus;     // E8 - no prompt shows while one of these is open; the constructor names them
 		IPromptMenuRequest*     request;             // 100 - counted: the prompt that shows now
-		std::uint64_t           unk108;              // 108
-		bool                    unk110;              // 110
+		float                   timeLeft;            // 108 - of the prompt that shows, in seconds
+		float                   duration;            // 10C - of the prompt that shows, in seconds
+		bool                    timerRunning;        // 110
 		std::uint64_t           saveLoadMessage[6];  // 118 - a BSTValueEventSink<SaveLoadMessageStringEvent>
 	};
 	static_assert(sizeof(PromptMenu) == 0x148);
@@ -5311,8 +5320,7 @@ namespace RE
 		std::uint8_t  vrUnk178;       // VR 178
 		bool          vrUnk179;       // VR 179
 #endif
-		std::uint32_t                         unk108;              // 108, VR 17C
-		std::uint16_t                         unk10C;              // 10C, VR 180
+		BSSoundHandle                         perkSound;           // 108, VR 17C
 		msvc::unique_ptr<BSGFxShaderFXTarget> backgroundBrackets;  // 110 - VR 188; Background_mc
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -5578,7 +5586,7 @@ namespace RE
 	namespace BuildABot
 	{
 		/**
-		 * A BSInputEventSingleUser of the engine's. Its fields are not mapped.
+		 * A BSInputEventSingleUser of the engine's.
 		 */
 		class __declspec(novtable) InputHandler :
 			public BSInputEventSingleUser  // 00
@@ -5588,7 +5596,8 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BuildABot__InputHandler };
 
 			// members
-			std::uint8_t unk20[0x8];  // 20
+			float timeDelta;      // 20
+			bool  mouseRotation;  // 24 - moving the mouse turns the robot
 		};
 		static_assert(sizeof(InputHandler) == 0x28);
 	}

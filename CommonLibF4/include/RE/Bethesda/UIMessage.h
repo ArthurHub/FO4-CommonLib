@@ -3,11 +3,14 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSStringT.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/Scaleform/GFx/GFx_Event.h"
 
 namespace RE
 {
+	class NiBinaryStream;
+
 	namespace BSScript
 	{
 		class IVirtualMachine;
@@ -156,7 +159,7 @@ namespace RE
 	static_assert(sizeof(BSUIScaleformData) == 0x20);
 
 	/**
-	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 * What Console::ProcessMessage is asked to do: select a reference, run a batch file, clear the history.
 	 */
 	class __declspec(novtable) ConsoleData :
 		public IUIMessageData  // 00
@@ -166,7 +169,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ConsoleData };
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		std::uint32_t   request;  // 18 - what the console is to do; 5 when made
+		std::uint64_t   unk20;    // 20
+		ObjectRefHandle ref;      // 28 - the one to select, or the one a batch file runs on
+		NiBinaryStream* file;     // 30 - the batch file to run
 	};
 	static_assert(sizeof(ConsoleData) == 0x38);
 
@@ -211,7 +217,7 @@ namespace RE
 	static_assert(sizeof(HUDDataBase) == 0x28);
 
 	/**
-	 * A HUDDataBase of the engine's. Its fields are not mapped.
+	 * A HUDDataBase of the engine's.
 	 */
 	class __declspec(novtable) HUDActionPointData :
 		public HUDDataBase  // 00
@@ -221,7 +227,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDActionPointData };
 
 		// members
-		std::uint8_t unk28[0x50];  // 28
+		BSTSmallArray<float, 16> segmentWidths;  // 28 - AddSegment takes no more than 16
 	};
 	static_assert(sizeof(HUDActionPointData) == 0x78);
 
@@ -247,7 +253,7 @@ namespace RE
 	static_assert(sizeof(HUDData) == 0x50);
 
 	/**
-	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 * A IUIMessageData of the engine's.
 	 */
 	class __declspec(novtable) OpenBarterMenuMessage :
 		public IUIMessageData  // 00
@@ -257,12 +263,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::OpenBarterMenuMessage };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ActorHandle vendor;  // 18
 	};
 	static_assert(sizeof(OpenBarterMenuMessage) == 0x20);
 
 	/**
-	 * A IUIMessageData of the engine's. Its fields are not mapped.
+	 * A IUIMessageData of the engine's.
 	 */
 	class __declspec(novtable) OpenContainerMenuMessage :
 		public IUIMessageData  // 00
@@ -272,7 +278,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::OpenContainerMenuMessage };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		ObjectRefHandle container;  // 18 - from here on: a copy of an OpenContainerMenuEventData
+		std::uint32_t   mode;       // 1C
+		bool            unk20;      // 20
 	};
 	static_assert(sizeof(OpenContainerMenuMessage) == 0x28);
 
@@ -367,7 +375,7 @@ namespace RE
 	namespace DialogueMenuUtils
 	{
 		/**
-		 * A IUIMessageData of the engine's. Its fields are not mapped.
+		 * A IUIMessageData of the engine's.
 		 */
 		class __declspec(novtable) DialogueMessageData :
 			public IUIMessageData  // 00
@@ -377,7 +385,11 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::DialogueMenuUtils__DialogueMessageData };
 
 			// members
-			std::uint8_t unk18[0x28];  // 18
+			std::uint8_t    buttonID;             // 18
+			BSStringT<char> infoText;             // 20
+			BSFixedString   action;               // 30
+			std::uint8_t    challengeDifficulty;  // 38
+			bool            flag;                 // 39
 		};
 		static_assert(sizeof(DialogueMessageData) == 0x40);
 	}
