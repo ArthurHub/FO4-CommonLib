@@ -1024,6 +1024,10 @@ namespace RE
 				return func(this, a_texture);
 			}
 
+			/**
+			 * Writes a_state's viewport and marks it changed: a_width x a_height, or with a width of 0 the size of the current
+			 * target. That size is scaled by dynamic resolution unless a_dynamicResolution is true, which leaves the scale out.
+			 */
 			void UpdateViewPort(RendererShadowState& a_state, std::uint32_t a_width, std::uint32_t a_height, bool a_dynamicResolution)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::UpdateViewPort);
@@ -2366,6 +2370,10 @@ namespace RE
 				return func(this, a_target, a_unk2, a_unk3, a_usage);
 			}
 
+			/**
+			 * Copies a render target's texture into a_texture, on the immediate context: the whole resource with a_unk3, else the
+			 * first subresource alone. a_unk4 isn't read.
+			 */
 			void CopyRenderTargetToTexture(std::int32_t a_target, Texture* a_texture, bool a_unk3, bool a_unk4)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::CopyRenderTargetToTexture);

@@ -1925,7 +1925,8 @@ namespace RE
 		static_assert(sizeof(SoundPair) == 0x10);
 
 		/**
-		 * Whether the hit art keeps its own size on a target of any scale.
+		 * Whether a dual cast's hit art has a scale of its own: the effect's dual cast data has a hit art and doesn't take the
+		 * hit effect's scale over (its flag 0x1). Without that, dualCastScale scales a dual cast's hit art.
 		 */
 		[[nodiscard]] bool IsHitEffectArtScaleOverridden()
 		{

@@ -1226,6 +1226,11 @@ namespace RE
 			return func(this, a_doing);
 		}
 
+		/**
+		 * Sets whether the player commands the actor, and with a_doingCommand whether it is in the workshop's command state
+		 * (HighProcessData::inWorkShopCommandState, not doingCommand). Ending the command while it is in that state clears what it
+		 * was told to do and has a_commandingActor look for a package again. Nothing without high process data.
+		 */
 		void SetCommandState(bool a_commanded, bool a_doingCommand, Actor* a_commandingActor)
 		{
 			using func_t = decltype(&AIProcess::SetCommandState);
@@ -1807,7 +1812,7 @@ namespace RE
 		}
 
 		/**
-		 * The breath an actor under water has left, in seconds; -1 without high process data.
+		 * The breath an actor under water has left, in seconds; 20 without high process data.
 		 */
 		[[nodiscard]] float GetBreathTimer() const
 		{
@@ -3892,6 +3897,10 @@ namespace RE
 			return func(this, a_arg1);
 		}
 
+		/**
+		 * Gives the actor another race; nothing when it has that race, is dead or is about to be killed. With a_player false the
+		 * actor's values start anew from the race; a_unk casts the race's own abilities on it.
+		 */
 		void SwitchRace(TESRace* a_race, bool a_player, bool a_unk)
 		{
 			using func_t = decltype(&Actor::SwitchRace);
@@ -4528,7 +4537,8 @@ namespace RE
 		}
 
 		/**
-		* Updates the actor's magic: its casters, effects and magic item timers, for a_delta seconds.
+		* Updates the actor's magic: its casters, effects and magic item timers, for a_delta seconds. 0 stands for the time
+		* since the last update.
 		*/
 		void UpdateMagic(float a_delta)
 		{

@@ -377,7 +377,8 @@ namespace RE
 		}
 
 		/**
-		 * Reads the current chunk's data as a string into a_string; false when there is no chunk.
+		 * Reads the current chunk's data as a string into a_string. Always true: with an empty chunk, or none, a_string is
+		 * left as it was.
 		 */
 		[[nodiscard]] bool GetChunkString(BSFixedString& a_string)
 		{

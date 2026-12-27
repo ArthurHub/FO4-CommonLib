@@ -2248,7 +2248,8 @@ namespace RE
 			return func(a_filterIndex);
 		}
 
-		// Uses or equips an item of the player's, by its InventoryInterface::Handle and stack.
+		// Uses or equips an item of the player's, by its InventoryInterface::Handle and stack. a_used says whether it was used;
+		// a_equipped is only set for a book: whether reading it taught something.
 		static void UseItem(std::uint32_t a_handleID, std::uint32_t a_stackID, bool& a_used, bool& a_equipped)
 		{
 			using func_t = decltype(&PipboyInventoryMenu::UseItem);

@@ -4102,7 +4102,8 @@ namespace RE
 		}
 
 		/**
-		 * Whether the room marker's room data (ExtraRoomRefData) makes it a master room; true without the extra.
+		 * Whether the room marker's room data (ExtraRoomRefData) makes it a master room; true too without the extra, and for
+		 * a room linked to no other.
 		 */
 		[[nodiscard]] bool GetRoomIsMaster()
 		{

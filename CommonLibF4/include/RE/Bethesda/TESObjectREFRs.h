@@ -2887,7 +2887,7 @@ namespace RE
 
 		/**
 		 * Records an animation sound under a_key in ExtraAnimSounds (made on first use), so StartSavedAnimSounds can
-		 * start it again; a_unk is handed back to the sound manager with it.
+		 * start it again: a_sound is the name of the 3D's node it plays from, a_unk the sound descriptor's form ID.
 		 */
 		void AddAnimSound(const BSFixedString& a_key, const BSFixedString& a_sound, std::uint32_t a_unk)
 		{

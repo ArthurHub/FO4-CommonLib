@@ -232,7 +232,7 @@ namespace RE
 		{
 		public:
 			// The reference the target points to, as the console's movetoqt reads it, which passes true; a null handle
-			// where there is none.
+			// where there is none. With a_arg, a deleted reference's container stands for it, when it has one.
 			ObjectRefHandle* GetReference(ObjectRefHandle* a_result, bool a_arg)
 			{
 				using func_t = decltype(&REF_DATA::GetReference);
