@@ -10,6 +10,8 @@
 
 namespace RE
 {
+	class CombatBehaviorTree;
+
 	class Actor;
 	class CombatGroup;
 	class CombatAimController;
@@ -26,8 +28,7 @@ namespace RE
 	class TESCombatStyle;
 
 	/**
-	 * How an actor's fight goes: what it sees of its target, its threats and the damage it takes. Most fields are not
-	 * mapped.
+	 * How an actor's fight goes: what it sees of its target, its threats and the damage it takes.
 	 */
 	class CombatState
 	{
@@ -155,15 +156,41 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t      unk00[0x18];  // 00 - a BSTArray
-		CombatController* controller;   // 18
-		std::uint8_t      unk20[0x4D];  // 20
-		bool              fleeing;      // 6D
-		std::uint8_t      unk6E[0x2];   // 6E
-		float             threatRatio;  // 70 - the actor flees when it is above its confidence
-		float             unk74;        // 74
-		float             damageTaken;  // 78 - see GetContinuousDamageTaken
-		std::uint8_t      unk7C[0x44];  // 7C
+		BSTArray<CombatUnreachableTarget> unreachableTargets;         // 00 - see GetUnreachableTarget
+		CombatController*                 controller;                 // 18
+		bool                              targetDetected;             // 20 - the target's detection level is above 0
+		bool                              targetLost;                 // 21
+		bool                              targetKnown;                // 22 - the group knows where the target is
+		bool                              targetSuspected;            // 23
+		bool                              targetInvestigated;         // 24
+		bool                              targetConfirmed;            // 25
+		bool                              targetLOS;                  // 26 - false while the target isn't known
+		bool                              target360LOS;               // 27 - as targetLOS, whichever way the actor looks
+		bool                              targetObstructed;           // 28 - something is between the actor and the target
+		std::int32_t                      targetLOSLocation;          // 2C - the part of the target that is seen, 0 for none
+		NiPoint3                          targetLastSeenLocation;     // 30
+		NiPoint3                          targetLastVisibleLocation;  // 3C - see GetTargetLastVisibleLocation
+		AITimeStamp                       targetLastSeenTime;         // 48
+		AITimeStamp                       targetLastDetectedTime;     // 4C
+		AITimeStamp                       targetLastObstructedTime;   // 50
+		float                             targetVisibility;           // 54
+		AITimeStamp                       lastAttackTime;             // 58 - of the actor's own
+		AITimeStamp                       lastAttackedTime;           // 5C
+		AITimeStamp                       lastDamagedTime;            // 60
+		AITimeStamp                       lastIncapacitatedTime;      // 64
+		AITimeStamp                       pathStartedTime;            // 68
+		bool                              initializing;               // 6C - until the first update is done
+		bool                              fleeing;                    // 6D
+		std::uint8_t                      startingConfidence;         // 6E - the actor value when the fight began
+		std::uint8_t                      currentConfidence;          // 6F
+		float                             threatRatio;                // 70 - the actor flees when it is above its confidence
+		float                             confidenceModifier;         // 74 - by chance, between two game settings
+		float                             damageTaken;                // 78 - see GetContinuousDamageTaken
+		float                             threatScore;                // 7C - of anticipatedThreats
+		BSTArray<NiPointer<CombatThreat>> anticipatedThreats;         // 80
+		std::uint8_t                      unk98[0x18];                // 98 - a BSTArray: the places the actor couldn't reach
+		AITimer                           threatRatioUpdateTimer;     // B0
+		AITimer                           threatUpdateTimer;          // B8
 	};
 	static_assert(sizeof(CombatState) == 0xC0);
 	static_assert(offsetof(CombatState, fleeing) == 0x6D);
@@ -649,43 +676,45 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t                    unk000[0x30];        // 000 - its event source
-		BSSpinLock                      aimLock;             // 030
-		std::uint64_t                   unk038;              // 038
-		CombatGroup*                    combatGroup;         // 040
-		CombatState*                    state;               // 048
-		CombatInventory*                inventory;           // 050
-		CombatBlackboard*               blackboard;          // 058
-		CombatBehaviorController*       behaviorController;  // 060
-		ActorHandle                     actor;               // 068 - whose combat it is
-		ActorHandle                     target;              // 06C
-		ActorHandle                     previousTarget;      // 070 - target at the end of the last update
-		std::uint32_t                   stance;              // 074 - see ChangeStance
-		std::uint32_t                   desiredStance;       // 078 - 0: the game chooses
-		std::uint32_t                   pad07C;              // 07C
-		TESCombatStyle*                 combatStyle;         // 080
-		AITimer                         unk088;              // 088
-		std::uint64_t                   unk090;              // 090
-		BSTArray<CombatAimController*>  aimControllers;      // 098 - under aimLock
-		CombatAimController*            aimController;       // 0B0 - the one CheckAim asks
-		CombatAimController*            aimPointController;  // 0B8 - the one whose point the actor aims at
-		BSTArray<CombatViewController*> viewControllers;     // 0C0
-		CombatViewController*           viewController;      // 0D8 - the active one
-		BSTArray<CombatArea*>           combatAreas;         // 0E0
-		CombatArea*                     combatArea;          // 0F8 - the active one
-		BSTArray<CombatTargetSelector*> targetSelectors;     // 100
-		NiPointer<CombatTargetSelector> defaultSelector;     // 118
-		CombatTargetSelector*           targetSelector;      // 120 - the one that chose the target
-		std::uint8_t                    unk128[0x48];        // 128 - a BSTArray of its CombatObjects first
-		std::uint32_t                   cacheCount;          // 170 - CacheActorHandles calls not undone yet
-		std::uint32_t                   pad174;              // 174
-		NiPointer<Actor>                cachedActor;         // 178 - null while cacheCount is 0
-		NiPointer<Actor>                cachedTarget;        // 180 - null while cacheCount is 0
-		bool                            startedCombat;       // 188 - its first update is done
-		bool                            stoppedCombat;       // 189 - ShouldStopCombat is true
-		bool                            unk18A;              // 18A
-		bool                            ignoringCombat;      // 18B - PauseCombat
-		bool                            inactive;            // 18C
+		std::uint8_t                                         unk000[0x30];        // 000 - its event source
+		BSSpinLock                                           aimLock;             // 030
+		std::uint64_t                                        unk038;              // 038
+		CombatGroup*                                         combatGroup;         // 040
+		CombatState*                                         state;               // 048
+		CombatInventory*                                     inventory;           // 050
+		CombatBlackboard*                                    blackboard;          // 058
+		CombatBehaviorController*                            behaviorController;  // 060
+		ActorHandle                                          actor;               // 068 - whose combat it is
+		ActorHandle                                          target;              // 06C
+		ActorHandle                                          previousTarget;      // 070 - target at the end of the last update
+		std::uint32_t                                        stance;              // 074 - see ChangeStance
+		std::uint32_t                                        desiredStance;       // 078 - 0: the game chooses
+		std::uint32_t                                        pad07C;              // 07C
+		TESCombatStyle*                                      combatStyle;         // 080
+		AITimer                                              updateTimer;         // 88
+		float                                                lowMovementDelta;    // 90 - the seconds since the last movement update while the actor is in low process
+		std::uint32_t                                        pad094;              // 94
+		BSTArray<CombatAimController*>                       aimControllers;      // 098 - under aimLock
+		CombatAimController*                                 aimController;       // 0B0 - the one CheckAim asks
+		CombatAimController*                                 aimPointController;  // 0B8 - the one whose point the actor aims at
+		BSTArray<CombatViewController*>                      viewControllers;     // 0C0
+		CombatViewController*                                viewController;      // 0D8 - the active one
+		BSTArray<CombatArea*>                                combatAreas;         // 0E0
+		CombatArea*                                          combatArea;          // 0F8 - the active one
+		BSTArray<CombatTargetSelector*>                      targetSelectors;     // 100
+		NiPointer<CombatTargetSelector>                      defaultSelector;     // 118
+		CombatTargetSelector*                                targetSelector;      // 120 - the one that chose the target
+		BSTArray<NiPointer<CombatObject>>                    combatObjects;       // 128 - what AddCombatObject was given
+		BSTHashMap<BSFixedString, const CombatBehaviorTree*> behaviorTrees;       // 140 - the trees that stand in for the game's, by name
+		std::uint32_t                                        cacheCount;          // 170 - CacheActorHandles calls not undone yet
+		std::uint32_t                                        pad174;              // 174
+		NiPointer<Actor>                                     cachedActor;         // 178 - null while cacheCount is 0
+		NiPointer<Actor>                                     cachedTarget;        // 180 - null while cacheCount is 0
+		bool                                                 startedCombat;       // 188 - its first update is done
+		bool                                                 stoppedCombat;       // 189 - ShouldStopCombat is true
+		bool                                                 stoppingCombat;      // 18A - the target is gone, but the fight isn't over yet
+		bool                                                 ignoringCombat;      // 18B - PauseCombat
+		bool                                                 inactive;            // 18C
 	};
 	static_assert(sizeof(CombatController) == 0x190);
 	static_assert(offsetof(CombatController, actor) == 0x68);

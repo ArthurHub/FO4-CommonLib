@@ -1,11 +1,42 @@
 #pragma once
 
+#include "RE/Bethesda/AITimeStamp.h"
 #include "RE/Bethesda/Actor.h"
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/CombatBehavior.h"
+#include "RE/Bethesda/TESObjectREFRs.h"
+#include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiRefObject.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class ActorValueInfo;
+	class BGSEquipSlot;
+	class CombatAimController;
+	class BGSProjectile;
+	class BSPathingSolution;
+	class CombatCoverEdge;
+	class CombatCoverEdgeLocation;
+	class CombatCoverEdgeSegment;
+	class CombatCoverSearch;
+	class CombatCoverSearchResult;
+	class CombatInventoryItemMagic;
+	class CombatPathController;
+	class CombatPathingRequest;
+	class CombatPathingSearchArea;
+	class CombatPathingTweener;
+	class CombatProjectileAimController;
+	class CombatSuppressiveFireBehavior;
+	class CombatTargetLocation;
+	class CombatTargetLocationSearch;
+	class CombatTargetLocationSearchResult;
+	class CombatTargetSelector;
+	class EffectItem;
+	class MagicItem;
+
 	class BGSWorldLocation;
 	class BSPathingLocation;
 
@@ -65,7 +96,7 @@ namespace RE
 	static_assert(sizeof(CombatObject) == 0x10);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * A place in cover along a navmesh edge, for one actor against one threat.
 	 */
 	class __declspec(novtable) CombatCoverLocation :
 		public CombatObject  // 00
@@ -75,12 +106,23 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatCoverLocation };
 
 		// members
-		std::uint8_t unk10[0xB0];  // 10
+		std::uint8_t  coverEdge[0x58];         // 10 - a CombatCoverEdge: the navmesh edge, its two corners and what covers it
+		std::uint8_t  coverEdgeSegment[0x18];  // 68 - a CombatCoverEdgeSegment, the part of the edge
+		NiPoint3      coverLocation;           // 80 - where the actor stands covered
+		NiPoint3      attackLocation;          // 8C - where it stands to shoot
+		NiPoint3      threatLocation;          // 98 - what the cover is from
+		ActorHandle   actor;                   // A4
+		std::int32_t  actorStance;             // A8 - an ACTOR_STANCE
+		std::uint32_t flags;                   // AC
+		float         coverOffset;             // B0 - along the edge
+		float         attackOffset;            // B4 - along the edge
+		std::uint8_t  minHeight;               // B8 - of the cover
+		std::uint8_t  maxHeight;               // B9
 	};
 	static_assert(sizeof(CombatCoverLocation) == 0xC0);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * One path a combat behavior has its actor walk: asks for it, follows it and tries again when it breaks off.
 	 */
 	class __declspec(novtable) CombatPath :
 		public CombatObject  // 00
@@ -118,12 +160,19 @@ namespace RE
 		virtual void  CloneRequest();                                           // 1D - PDB: CombatPathT<CombatSharedPathT<CombatCoveredPath>,CombatPathRequestGeneric<CombatPathingGoalPolicyFollow,CombatPathingSearchPolicyStandard>,CombatPathDestinationFollowActor>::CloneRequest(void)
 
 		// members
-		std::uint8_t unk10[0x30];  // 10
+		ActorHandle                     actor;           // 10
+		std::uint32_t                   state;           // 14 - 5: stopped, 6: interrupted, 8: waits for its next try, 9: is starting
+		std::uint32_t                   lastState;       // 18
+		std::uint32_t                   speed;           // 1C - what SetSpeed was given
+		AITimer                         retryTimer;      // 20
+		AITimer                         waitTimer;       // 28
+		NiPointer<CombatPathController> pathController;  // 30 - the first of the list
+		std::uint32_t                   flags;           // 38
 	};
 	static_assert(sizeof(CombatPath) == 0x40);
 
 	/**
-	 * A CombatPath of the engine's. Its fields are not mapped.
+	 * A CombatPath that an animation moves the actor along.
 	 */
 	class __declspec(novtable) CombatAnimatedPath :
 		public CombatPath  // 00
@@ -133,12 +182,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatAnimatedPath };
 
 		// members
-		std::uint8_t unk40[0x10];  // 40
+		NiPoint3 destination;  // 40
 	};
 	static_assert(sizeof(CombatAnimatedPath) == 0x50);
 
 	/**
-	 * A CombatPath of the engine's. Its fields are not mapped.
+	 * A CombatPath that goes from cover to cover.
 	 */
 	class __declspec(novtable) CombatCoveredPath :
 		public CombatPath  // 00
@@ -148,7 +197,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatCoveredPath };
 
 		// members
-		std::uint8_t unk40[0x38];  // 40
+		std::int32_t                             coveredState;             // 40
+		NiPointer<CombatPath>                    coveredPath;              // 48
+		NiPointer<CombatCoverLocation>           coverLocation;            // 50
+		NiPointer<CombatCoverSearchResult>       coverSearchResult;        // 58
+		NiPointer<CombatAimController>           aimController;            // 60
+		NiPointer<CombatSuppressiveFireBehavior> suppressiveFireBehavior;  // 68
+		AITimer                                  coverTimer;               // 70
 	};
 	static_assert(sizeof(CombatCoveredPath) == 0x78);
 
@@ -165,7 +220,7 @@ namespace RE
 	static_assert(sizeof(CombatFormObject) == 0x10);
 
 	/**
-	 * A CombatFormObject of the engine's. Its fields are not mapped.
+	 * A weapon, spell or other item a combat actor may use, with how well it suits the fight.
 	 */
 	class __declspec(novtable) CombatInventoryItem :
 		public CombatFormObject  // 00
@@ -193,12 +248,16 @@ namespace RE
 		virtual void  GetCategory();                                     // 14 - PDB: CombatInventoryItemMelee::GetCategory(void)
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		BGSObjectInstance   item;       // 10
+		float               score;      // 20 - what CalculateScore gave
+		std::uint32_t       flags;      // 24 - bits 4 to 7 are a number, slot 13's virtual gives it
+		const BGSEquipSlot* equipSlot;  // 28
+		std::uint32_t       slots;      // 30 - the combat inventory's own slots it takes
 	};
 	static_assert(sizeof(CombatInventoryItem) == 0x38);
 
 	/**
-	 * A CombatInventoryItem of the engine's. Its fields are not mapped.
+	 * A CombatInventoryItem that casts: a spell, staff, scroll or potion.
 	 */
 	class __declspec(novtable) CombatInventoryItemMagic :
 		public CombatInventoryItem  // 00
@@ -212,7 +271,11 @@ namespace RE
 		virtual void GetMagic();      // 16 - PDB: CombatInventoryItemMagic::GetMagic(void)
 
 		// members
-		std::uint8_t unk38[0x20];  // 38
+		EffectItem* effect;     // 38 - the effect the item is judged by
+		float       duration;   // 40 - of the effect
+		float       magnitude;  // 44
+		float       cost;       // 48 - what a cast takes of its resource
+		CombatRange range;      // 4C
 	};
 	static_assert(sizeof(CombatInventoryItemMagic) == 0x58);
 
@@ -253,7 +316,7 @@ namespace RE
 	static_assert(sizeof(CombatInventoryItemStaff) == 0x58);
 
 	/**
-	 * A CombatInventoryItem of the engine's. Its fields are not mapped.
+	 * A CombatInventoryItem of two items.
 	 */
 	class __declspec(novtable) CombatInventoryItemComposite :
 		public CombatInventoryItem  // 00
@@ -263,12 +326,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemComposite };
 
 		// members
-		std::uint8_t unk38[0x8];  // 38
+		TESForm* secondaryItem;  // 38 - the ammunition of a ranged weapon
 	};
 	static_assert(sizeof(CombatInventoryItemComposite) == 0x40);
 
 	/**
-	 * A CombatInventoryItemComposite of the engine's. Its fields are not mapped.
+	 * A gun or bow with its ammunition.
 	 */
 	class __declspec(novtable) CombatInventoryItemRanged :
 		public CombatInventoryItemComposite  // 00
@@ -278,7 +341,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemRanged };
 
 		// members
-		std::uint8_t unk40[0x10];  // 40
+		CombatRange range;         // 40
+		float       optimalRange;  // 48
 	};
 	static_assert(sizeof(CombatInventoryItemRanged) == 0x50);
 
@@ -307,7 +371,7 @@ namespace RE
 	static_assert(sizeof(CombatInventoryItemGrenade) == 0x50);
 
 	/**
-	 * A CombatInventoryItem of the engine's. Its fields are not mapped.
+	 * A melee weapon.
 	 */
 	class __declspec(novtable) CombatInventoryItemMelee :
 		public CombatInventoryItem  // 00
@@ -317,12 +381,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemMelee };
 
 		// members
-		std::uint8_t unk38[0x8];  // 38
+		float maxRange;  // 38
 	};
 	static_assert(sizeof(CombatInventoryItemMelee) == 0x40);
 
 	/**
-	 * A CombatInventoryItem of the engine's. Its fields are not mapped.
+	 * A shield.
 	 */
 	class __declspec(novtable) CombatInventoryItemShield :
 		public CombatInventoryItem  // 00
@@ -332,7 +396,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemShield };
 
 		// members
-		std::uint8_t unk38[0x8];  // 38
+		float maxRange;  // 38
 	};
 	static_assert(sizeof(CombatInventoryItemShield) == 0x40);
 
@@ -349,7 +413,7 @@ namespace RE
 	static_assert(sizeof(CombatInventoryItemOneHandedBlock) == 0x40);
 
 	/**
-	 * A CombatInventoryItem of the engine's. Its fields are not mapped.
+	 * A torch.
 	 */
 	class __declspec(novtable) CombatInventoryItemTorch :
 		public CombatInventoryItem  // 00
@@ -359,7 +423,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatInventoryItemTorch };
 
 		// members
-		std::uint8_t unk38[0x8];  // 38
+		float maxRange;  // 38
 	};
 	static_assert(sizeof(CombatInventoryItemTorch) == 0x40);
 
@@ -427,10 +491,10 @@ namespace RE
 		// members
 		CombatController* controller;       // 10
 		NiPoint3          aimPoint;         // 18 - set by SetAim
-		std::uint32_t     unk24;            // 24
+		ObjectRefHandle   target;           // 24 - what is aimed at, 0 for a place
 		std::uint32_t     priority;         // 28
 		std::uint32_t     defaultPriority;  // 2C - what the constructor was given
-		std::uint32_t     unk30;            // 30
+		std::uint32_t     ownerID;          // 30
 		std::uint32_t     flags;            // 34 - bit 0: aimPoint is set
 		AITimer           aimTimer;         // 38 - started by SetAim
 	};
@@ -461,7 +525,7 @@ namespace RE
 	static_assert(sizeof(CombatMatchTargetAimController) == 0x40);
 
 	/**
-	 * A CombatAimController of the engine's. Its fields are not mapped.
+	 * Keeps the aim on the target.
 	 */
 	class __declspec(novtable) CombatTrackTargetAimController :
 		public CombatAimController  // 00
@@ -471,12 +535,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatTrackTargetAimController };
 
 		// members
-		std::uint8_t unk40[0x8];  // 40
+		float maxDistance;    // 40
+		bool  trackLastSeen;  // 44 - aims at where the target was last seen
 	};
 	static_assert(sizeof(CombatTrackTargetAimController) == 0x48);
 
 	/**
-	 * A CombatTrackTargetAimController of the engine's. Its fields are not mapped.
+	 * Keeps the aim on the target of a melee attack.
 	 */
 	class __declspec(novtable) CombatMeleeAimController :
 		public CombatTrackTargetAimController  // 00
@@ -486,12 +551,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMeleeAimController };
 
 		// members
-		std::uint8_t unk48[0x8];  // 48
+		float minDistance;  // 48
 	};
 	static_assert(sizeof(CombatMeleeAimController) == 0x50);
 
 	/**
-	 * A CombatAimController of the engine's. Its fields are not mapped.
+	 * Aims a weapon that shoots: leads the target by the projectile's flight.
 	 */
 	class __declspec(novtable) CombatProjectileAimController :
 		public CombatAimController  // 00
@@ -511,13 +576,29 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk40[0x90];  // 40
+		BGSProjectile*        projectile;               // 40
+		float                 projectileSpeed;          // 48
+		float                 projectileRadius;         // 4C
+		float                 projectileDelay;          // 50 - seconds from the trigger to the shot
+		NiPoint3              anticipatedLocation;      // 54 - of the shooter, when the shot leaves
+		NiPoint3              anticipatedRotation;      // 60
+		NiPoint2              anticipatedAimAngles;     // 6C
+		NiPoint3              anticipatedFireLocation;  // 74
+		NiPoint3              targetLocation;           // 80
+		NiPoint3              targetLocationOffset;     // 8C
+		NiPoint3              aimOffset;                // 98 - what misses the target on purpose
+		float                 impactTime;               // A4
+		float                 fireTime;                 // A8
+		CombatRange           range;                    // AC
+		float                 aimVariance;              // B4
+		NiPointer<NiAVObject> fireNode;                 // B8
+		AITimeStamp           blockedTime;              // C0
+		BSFixedString         fireNodeName;             // C8
 	};
 	static_assert(sizeof(CombatProjectileAimController) == 0xD0);
 
 	/**
-	 * A CombatObject of the engine's: an area combat uses. Its own SaveGame and LoadGame write and read the fields
-	 * from 0x10 to 0x2D: a form, an AITimer, an int and two flags among them.
+	 * An area an actor fights in. Its shape is the derived class's.
 	 */
 	class __declspec(novtable) CombatArea :
 		public CombatObject  // 00
@@ -540,17 +621,17 @@ namespace RE
 		virtual void FinishLoadGame();                                                    // 0E - PDB: CombatAreaHoldPosition::FinishLoadGame(BGSLoadGameBuffer*)
 
 		// members
-		std::uint64_t unk10;     // 10
-		TESForm*      unk18;     // 18 saved as a form ID
-		std::uint8_t  unk20[8];  // 20 an AITimer (start and target time)
-		std::uint32_t unk28;     // 28
-		bool          unk2C;     // 2C
-		bool          unk2D;     // 2D
+		CombatController* controller;   // 10
+		TESForm*          owner;        // 18 - what made the area, saved as a form ID
+		AITimer           updateTimer;  // 20 - Update runs when it is over
+		std::int32_t      priority;     // 28 - the highest one is CombatController::combatArea
+		bool              enabled;      // 2C - neither updated nor used while false
+		bool              active;       // 2D - whether it bounds the actor now
 	};
 	static_assert(sizeof(CombatArea) == 0x30);
 
 	/**
-	 * A CombatArea of the engine's. Its fields are not mapped.
+	 * A CombatArea with a shape.
 	 */
 	class __declspec(novtable) CombatAreaShape :
 		public CombatArea  // 00
@@ -560,12 +641,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatAreaShape };
 
 		// members
-		std::uint8_t unk30[0xA8];  // 30
+		std::uint8_t shape[0xA0];  // 30 - a CombatMathUtilities::GenericShape: a sphere, box or other, by its type
+		TESForm*     space;        // D0 - the cell or worldspace it is in
 	};
 	static_assert(sizeof(CombatAreaShape) == 0xD8);
 
 	/**
-	 * A CombatAreaShape of the engine's. Its fields are not mapped.
+	 * A CombatArea around a reference.
 	 */
 	class __declspec(novtable) CombatAreaReference :
 		public CombatAreaShape  // 00
@@ -575,12 +657,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatAreaReference };
 
 		// members
-		std::uint8_t unkD8[0x10];  // D8
+		ObjectRefHandle ref;             // D8 - the area moves with it
+		AITimer         updateRefTimer;  // DC
 	};
 	static_assert(sizeof(CombatAreaReference) == 0xE8);
 
 	/**
-	 * A CombatAreaReference of the engine's. Its fields are not mapped.
+	 * The area a hold position package gives an actor.
 	 */
 	class __declspec(novtable) CombatAreaHoldPosition :
 		public CombatAreaReference  // 00
@@ -590,12 +673,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatAreaHoldPosition };
 
 		// members
-		std::uint8_t unkE8[0x28];  // E8
+		std::uint8_t holdAreas[0x18];  // E8 - a BSTArray: the places to hold, up to three
+		AITimer      invalidateTimer;  // 100
+		std::int32_t activeArea;       // 108 - in holdAreas, below 0 for none
 	};
 	static_assert(sizeof(CombatAreaHoldPosition) == 0x110);
 
 	/**
-	 * A CombatAreaShape of the engine's. Its fields are not mapped.
+	 * The area around the fight that an actor stays in without one of its own.
 	 */
 	class __declspec(novtable) CombatAreaStandard :
 		public CombatAreaShape  // 00
@@ -605,12 +690,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatAreaStandard };
 
 		// members
-		std::uint8_t unkD8[0x8];  // D8
+		float baseRadius;  // D8
 	};
 	static_assert(sizeof(CombatAreaStandard) == 0xE0);
 
 	/**
-	 * A CombatFormObject of the engine's. Its fields are not mapped.
+	 * Decides when an actor casts one spell or uses one magic item in a fight.
 	 */
 	class __declspec(novtable) CombatMagicCaster :
 		public CombatFormObject  // 00
@@ -631,7 +716,8 @@ namespace RE
 		virtual void  SetupAimController();                               // 0D - PDB: CombatMagicCasterReanimate::SetupAimController(CombatProjectileAimController*)
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		NiPointer<CombatInventoryItemMagic> inventoryItem;  // 10
+		MagicItem*                          magicItem;      // 18
 	};
 	static_assert(sizeof(CombatMagicCaster) == 0x20);
 
@@ -720,7 +806,7 @@ namespace RE
 	static_assert(sizeof(CombatMagicCasterLight) == 0x20);
 
 	/**
-	 * A CombatMagicCaster of the engine's. Its fields are not mapped.
+	 * A CombatMagicCaster of attack spells.
 	 */
 	class __declspec(novtable) CombatMagicCasterOffensive :
 		public CombatMagicCaster  // 00
@@ -730,7 +816,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterOffensive };
 
 		// members
-		std::uint8_t unk20[0x10];  // 20
+		AITimer castTimer;  // 20
+		AITimer waitTimer;  // 28
 	};
 	static_assert(sizeof(CombatMagicCasterOffensive) == 0x30);
 
@@ -747,7 +834,7 @@ namespace RE
 	static_assert(sizeof(CombatMagicCasterParalyze) == 0x20);
 
 	/**
-	 * A CombatMagicCaster of the engine's. Its fields are not mapped.
+	 * A CombatMagicCaster of spells that raise the dead.
 	 */
 	class __declspec(novtable) CombatMagicCasterReanimate :
 		public CombatMagicCaster  // 00
@@ -757,12 +844,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterReanimate };
 
 		// members
-		std::uint8_t unk20[0x10];  // 20
+		NiPointer<CombatProjectileAimController> aimController;  // 20
+		ActorHandle                              target;         // 28 - the dead actor
 	};
 	static_assert(sizeof(CombatMagicCasterReanimate) == 0x30);
 
 	/**
-	 * A CombatMagicCaster of the engine's. Its fields are not mapped.
+	 * A CombatMagicCaster of items that restore an actor value.
 	 */
 	class __declspec(novtable) CombatMagicCasterRestore :
 		public CombatMagicCaster  // 00
@@ -772,7 +860,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterRestore };
 
 		// members
-		std::uint8_t unk20[0x10];  // 20
+		AITimeStamp     castStartTime;   // 20
+		float           totalMagnitude;  // 24
+		ActorValueInfo* actorValue;      // 28 - what the item restores
 	};
 	static_assert(sizeof(CombatMagicCasterRestore) == 0x30);
 
@@ -825,7 +915,7 @@ namespace RE
 	static_assert(sizeof(CombatMagicCasterTargetEffect) == 0x20);
 
 	/**
-	 * A CombatMagicCaster of the engine's. Its fields are not mapped.
+	 * A CombatMagicCaster of wards.
 	 */
 	class __declspec(novtable) CombatMagicCasterWard :
 		public CombatMagicCaster  // 00
@@ -835,7 +925,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMagicCasterWard };
 
 		// members
-		std::uint8_t unk20[0x8];  // 20
+		AITimer cooldownTimer;  // 20
 	};
 	static_assert(sizeof(CombatMagicCasterWard) == 0x28);
 
@@ -859,12 +949,12 @@ namespace RE
 		virtual void Unk_0A();  // 0A
 
 		// members
-		void* unk10;  // 10 reference-counted
+		NiPointer<CombatPathController> nextController;  // 10 - the path's next one
 	};
 	static_assert(sizeof(CombatPathController) == 0x18);
 
 	/**
-	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 * Changes the speed of a CombatPath as it nears its target.
 	 */
 	class __declspec(novtable) CombatApproachTargetPathController :
 		public CombatPathController  // 00
@@ -874,7 +964,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatApproachTargetPathController };
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		ActorHandle  target;           // 18
+		float        innerRadius;      // 1C
+		float        outerRadius;      // 20
+		float        pathingDistance;  // 24
+		std::uint8_t unk28[0x10];      // 28
 	};
 	static_assert(sizeof(CombatApproachTargetPathController) == 0x38);
 
@@ -894,7 +988,7 @@ namespace RE
 	static_assert(sizeof(CombatChangePositionPathController) == 0x20);
 
 	/**
-	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 * Takes an actor into cover at the end of a CombatPath.
 	 */
 	class __declspec(novtable) CombatEnterCoverPathController :
 		public CombatPathController  // 00
@@ -904,7 +998,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatEnterCoverPathController };
 
 		// members
-		std::uint8_t unk18[0x28];  // 18
+		NiPointer<CombatCoverLocation>  coverLocation;           // 18
+		NiPointer<CombatAimController>  disableAimController;    // 20
+		NiPointer<CombatPathingTweener> tweener;                 // 28
+		float                           enterCoverDistance;      // 30
+		float                           enterCoverTweenTime;     // 34
+		float                           coverSprintDistanceMin;  // 38
+		float                           coverSprintDistanceMax;  // 3C
 	};
 	static_assert(sizeof(CombatEnterCoverPathController) == 0x40);
 
@@ -921,7 +1021,7 @@ namespace RE
 	static_assert(sizeof(CombatFindCoverPathSpeedController) == 0x18);
 
 	/**
-	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 * Keeps a CombatPath at a distance behind its target.
 	 */
 	class __declspec(novtable) CombatFollowTargetPathController :
 		public CombatPathController  // 00
@@ -931,12 +1031,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatFollowTargetPathController };
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		ActorHandle                    target;         // 18
+		float                          distance;       // 1C
+		AITimer                        updateTimer;    // 20
+		NiPointer<CombatAimController> aimController;  // 28
+		std::uint32_t                  flags;          // 30
 	};
 	static_assert(sizeof(CombatFollowTargetPathController) == 0x38);
 
 	/**
-	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 * Has an actor climb over its cover.
 	 */
 	class __declspec(novtable) CombatMantlePathController :
 		public CombatPathController  // 00
@@ -946,12 +1050,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMantlePathController };
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		std::uint8_t                   collisionQueries[0x18];  // 18 - a BSTArray of the queries that look for a way over
+		NiPointer<CombatCoverLocation> coverLocation;           // 30
 	};
 	static_assert(sizeof(CombatMantlePathController) == 0x38);
 
 	/**
-	 * A CombatPathController of the engine's. Its fields are not mapped.
+	 * Takes a burrowing creature under the ground along a CombatPath.
 	 */
 	class __declspec(novtable) CombatTunnelPathController :
 		public CombatPathController  // 00
@@ -961,7 +1066,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatTunnelPathController };
 
 		// members
-		std::uint8_t unk18[0x30];  // 18
+		ActorHandle                     actor;           // 18
+		BSPathingSolution*              path;            // 20 - counted
+		NiPointer<CombatTargetSelector> targetSelector;  // 28
+		AITimer                         tunnelTimer;     // 30
+		AITimer                         updateTimer;     // 38
+		std::uint32_t                   flags;           // 40
 	};
 	static_assert(sizeof(CombatTunnelPathController) == 0x48);
 
@@ -1006,7 +1116,7 @@ namespace RE
 	static_assert(sizeof(CombatTargetSelector) == 0x28);
 
 	/**
-	 * A CombatTargetSelector of the engine's. Its fields are not mapped.
+	 * The CombatTargetSelector that scores the group's targets.
 	 */
 	class __declspec(novtable) CombatTargetSelectorStandard :
 		public CombatTargetSelector  // 00
@@ -1029,12 +1139,12 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk28[0x8];  // 28
+		AITimer updateTimer;  // 28
 	};
 	static_assert(sizeof(CombatTargetSelectorStandard) == 0x30);
 
 	/**
-	 * A CombatTargetSelectorStandard of the engine's. Its fields are not mapped.
+	 * A CombatTargetSelectorStandard with one actor it prefers.
 	 */
 	class __declspec(novtable) CombatTargetSelectorPreferred :
 		public CombatTargetSelectorStandard  // 00
@@ -1044,7 +1154,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatTargetSelectorPreferred };
 
 		// members
-		std::uint8_t unk30[0x8];  // 30
+		ActorHandle preferredTarget;  // 30
 	};
 	static_assert(sizeof(CombatTargetSelectorPreferred) == 0x38);
 
@@ -1071,7 +1181,7 @@ namespace RE
 	static_assert(sizeof(CombatTargetSelectorFixed) == 0x28);
 
 	/**
-	 * A CombatTargetSelector of the engine's. Its fields are not mapped.
+	 * Now and then picks a target by chance.
 	 */
 	class __declspec(novtable) CombatTargetSelectorRandom :
 		public CombatTargetSelector  // 00
@@ -1081,7 +1191,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatTargetSelectorRandom };
 
 		// members
-		std::uint8_t unk28[0x10];  // 28
+		AITimer updateTimer;  // 28
+		float   chance;       // 30 - 0.01 to 1
+		float   interval;     // 34 - in seconds, at least 0.03
 	};
 	static_assert(sizeof(CombatTargetSelectorRandom) == 0x38);
 
@@ -1114,12 +1226,12 @@ namespace RE
 		virtual void Unk_07();  // 07
 
 		// members
-		std::uint32_t unk10;  // 10 flags
+		std::uint32_t flags;  // 10
 	};
 	static_assert(sizeof(CombatMovementRequest) == 0x18);
 
 	/**
-	 * A CombatMovementRequest of the engine's. Its fields are not mapped.
+	 * Asks an actor to follow another in a fight.
 	 */
 	class __declspec(novtable) CombatMovementRequestFollowActor :
 		public CombatMovementRequest  // 00
@@ -1129,12 +1241,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMovementRequestFollowActor };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		NiPointer<CombatPath> path;      // 18
+		ActorHandle           actor;     // 20
+		ActorHandle           target;    // 24
+		float                 distance;  // 28
 	};
 	static_assert(sizeof(CombatMovementRequestFollowActor) == 0x30);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * One reason for a combat actor to look somewhere; the controller with the highest priority wins.
 	 */
 	class __declspec(novtable) CombatViewController :
 		public CombatObject  // 00
@@ -1149,12 +1264,15 @@ namespace RE
 		virtual void FinishLoadGame();         // 07 - PDB: CombatViewControllerPath::FinishLoadGame(BGSLoadGameBuffer*)
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		NiPoint3          viewLocation;  // 10
+		CombatController* controller;    // 20
+		std::int32_t      priority;      // 28 - the highest one turns the head, from 3 on also the body
+		std::uint32_t     flags;         // 2C - bit 0: enabled, bit 1: finished
 	};
 	static_assert(sizeof(CombatViewController) == 0x30);
 
 	/**
-	 * A CombatViewController of the engine's. Its fields are not mapped.
+	 * Looks at a reference for a moment.
 	 */
 	class __declspec(novtable) CombatViewControllerGlance :
 		public CombatViewController  // 00
@@ -1164,12 +1282,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatViewControllerGlance };
 
 		// members
-		std::uint8_t unk30[0x10];  // 30
+		ObjectRefHandle target;  // 30
+		AITimer         timer;   // 34
 	};
 	static_assert(sizeof(CombatViewControllerGlance) == 0x40);
 
 	/**
-	 * A CombatViewController of the engine's. Its fields are not mapped.
+	 * Looks along the actor's path.
 	 */
 	class __declspec(novtable) CombatViewControllerPath :
 		public CombatViewController  // 00
@@ -1179,7 +1298,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatViewControllerPath };
 
 		// members
-		std::uint8_t unk30[0x8];  // 30
+		AITimer timer;  // 30
 	};
 	static_assert(sizeof(CombatViewControllerPath) == 0x38);
 
@@ -1211,7 +1330,7 @@ namespace RE
 	static_assert(sizeof(CombatAcquireSearchDebugData) == 0x48);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * What the search for a charge's path goes by.
 	 */
 	class __declspec(novtable) CombatChargingSearchData :
 		public CombatObject  // 00
@@ -1221,12 +1340,25 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatChargingSearchData };
 
 		// members
-		std::uint8_t unk10[0x50];  // 10
+		NiPoint3      startLocation;       // 10
+		NiPoint3      goalLocation;        // 1C
+		NiPoint3      startDirection;      // 28
+		NiPoint3      chosenLocation;      // 34
+		float         startAngle;          // 40
+		float         goalAngle;           // 44
+		float         currentAngle;        // 48
+		float         startDistance;       // 4C
+		float         chargeDistance;      // 50
+		float         range;               // 54
+		std::uint32_t direction;           // 58
+		bool          considerDirectPath;  // 5C
+		bool          sideChosen;          // 5D
+		bool          sidePreference;      // 5E
 	};
 	static_assert(sizeof(CombatChargingSearchData) == 0x60);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * Members of a combat group that stand together.
 	 */
 	class __declspec(novtable) CombatCluster :
 		public CombatObject  // 00
@@ -1236,12 +1368,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatCluster };
 
 		// members
-		std::uint8_t unk10[0x90];  // 10
+		BSTArray<ActorHandle> members;     // 10
+		std::uint64_t         pad28;       // 28
+		std::uint8_t          box[0x60];   // 30 - a CombatMathUtilities::Box around them
+		float                 heading;     // 90
+		std::uint8_t          pad94[0xC];  // 94
 	};
 	static_assert(sizeof(CombatCluster) == 0xA0);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * A search for cover along a path to come.
 	 */
 	class __declspec(novtable) CombatCoverSearch :
 		public CombatObject  // 00
@@ -1251,7 +1387,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatCoverSearch };
 
 		// members
-		std::uint8_t unk10[0x168];  // 10
+		std::uint8_t                      searchData[0x70];         // 10 - a CombatCoverSearchData: what the search was asked for
+		NiPointer<CombatAimController>    aimController;            // 80 - of the search data
+		BSTArray<CombatCoverEdge>         coverEdges;               // 88
+		BSTArray<CombatCoverEdgeSegment>  coverEdgeSegments;        // A0
+		BSTArray<CombatCoverEdgeLocation> coverEdgeLocations;       // B8
+		std::uint8_t                      coverKeys[0x30];          // D0 - a BSTSet
+		std::uint8_t                      coverLocationKeys[0x30];  // 100 - a BSTSet
+		CombatCoverSearchResult*          coverSearchResult;        // 130
+		const CombatPathingRequest*       request;                  // 138
+		CombatPathingSearchArea*          searchArea;               // 140 - counted
+		std::int32_t                      state;                    // 148
+		NiPoint3                          goalLocation;             // 14C
+		NiPoint3                          currentLocation;          // 158
+		float                             currentDistance;          // 164
+		float                             currentCoverOffset;       // 168
+		BSSpinLock                        resultLock;               // 16C
 	};
 	static_assert(sizeof(CombatCoverSearch) == 0x178);
 
@@ -1271,7 +1422,7 @@ namespace RE
 	static_assert(sizeof(CombatCoverSearchDebugData) == 0x58);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * Where a CombatCoverSearch leaves the cover it found.
 	 */
 	class __declspec(novtable) CombatCoverSearchResult :
 		public CombatObject  // 00
@@ -1281,7 +1432,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatCoverSearchResult };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		NiPointer<CombatCoverSearch>   coverSearch;    // 10
+		NiPointer<CombatCoverLocation> coverLocation;  // 18 - what was found
 	};
 	static_assert(sizeof(CombatCoverSearchResult) == 0x20);
 
@@ -1301,7 +1453,7 @@ namespace RE
 	static_assert(sizeof(CombatCoveredPathDebugData) == 0x38);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * What the search for a path around the target goes by.
 	 */
 	class __declspec(novtable) CombatFlankingSearchData :
 		public CombatObject  // 00
@@ -1311,7 +1463,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatFlankingSearchData };
 
 		// members
-		std::uint8_t unk10[0x50];  // 10
+		NiPoint3      startLocation;   // 10
+		NiPoint3      goalLocation;    // 1C
+		NiPoint3      startDirection;  // 28
+		NiPoint3      chosenLocation;  // 34
+		float         startAngle;      // 40
+		float         goalAngle;       // 44
+		float         currentAngle;    // 48
+		float         startDistance;   // 4C
+		float         flankDistance;   // 50
+		float         range;           // 54
+		std::uint32_t direction;       // 58
 	};
 	static_assert(sizeof(CombatFlankingSearchData) == 0x60);
 
@@ -1346,7 +1508,7 @@ namespace RE
 	static_assert(sizeof(CombatPathingDebugData) == 0x40);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * Slides an actor to a place in a given time.
 	 */
 	class __declspec(novtable) CombatPathingTweener :
 		public CombatObject  // 00
@@ -1356,12 +1518,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatPathingTweener };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		ActorHandle actor;           // 10
+		NiPoint3    targetLocation;  // 14
+		float       targetAngle;     // 20
+		float       startTime;       // 24
+		float       endTime;         // 28
+		float       currentTime;     // 2C
 	};
 	static_assert(sizeof(CombatPathingTweener) == 0x30);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * A CombatObject that tracks where an actor stood.
 	 */
 	class __declspec(novtable) CombatPositionTracker :
 		public CombatObject  // 00
@@ -1371,7 +1538,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatPositionTracker };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		ActorHandle actor;  // 10
 	};
 	static_assert(sizeof(CombatPositionTracker) == 0x18);
 
@@ -1391,7 +1558,7 @@ namespace RE
 	static_assert(sizeof(CombatProjectileDebugData) == 0xF8);
 
 	/**
-	 * A CombatSharedObject of the engine's. Its fields are not mapped.
+	 * Has an actor keep an enemy down while another moves.
 	 */
 	class __declspec(novtable) CombatSuppressiveFireBehavior :
 		public CombatSharedObject  // 00
@@ -1401,12 +1568,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatSuppressiveFireBehavior };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		NiPoint3      threatLocation;  // 10
+		ActorHandle   suppressor;      // 1C - who shoots
+		ActorHandle   requester;       // 20 - who asked for it
+		AITimer       waitTimer;       // 24
+		std::uint32_t type;            // 2C
+		std::uint32_t flags;           // 30
 	};
 	static_assert(sizeof(CombatSuppressiveFireBehavior) == 0x38);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * A place around a target that one actor has taken.
 	 */
 	class __declspec(novtable) CombatTargetLocation :
 		public CombatObject  // 00
@@ -1416,12 +1588,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatTargetLocation };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		ActorHandle   owner;           // 10
+		std::uint32_t targetID;        // 14
+		float         angle;           // 18 - around the target
+		float         angleWidth;      // 1C
+		float         angleStart;      // 20
+		float         angleEnd;        // 24
+		NiPoint3      locationOffset;  // 28 - from the target
 	};
 	static_assert(sizeof(CombatTargetLocation) == 0x38);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * A search for a free place around a target.
 	 */
 	class __declspec(novtable) CombatTargetLocationSearch :
 		public CombatObject  // 00
@@ -1431,12 +1609,23 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatTargetLocationSearch };
 
 		// members
-		std::uint8_t unk10[0x68];  // 10
+		CombatTargetLocationSearchResult* searchResult;         // 10
+		BSTArray<std::uint32_t>           goalTriangleKeys;     // 18
+		std::uint8_t                      goalLocations[0x18];  // 30 - a BSTArray of the places found
+		ActorHandle                       actor;                // 48
+		ActorHandle                       target;               // 4C
+		std::uint32_t                     targetID;             // 50
+		NiPoint3                          targetLocation;       // 54
+		float                             distance;             // 60
+		float                             actorSize;            // 64
+		std::uint32_t                     state;                // 68
+		std::uint32_t                     goalLocationIndex;    // 6C - -1 for none
+		BSSpinLock                        lock;                 // 70
 	};
 	static_assert(sizeof(CombatTargetLocationSearch) == 0x78);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * Where a CombatTargetLocationSearch leaves the place it found.
 	 */
 	class __declspec(novtable) CombatTargetLocationSearchResult :
 		public CombatObject  // 00
@@ -1446,7 +1635,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatTargetLocationSearchResult };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		NiPointer<CombatTargetLocationSearch> targetLocationSearch;  // 10
+		NiPointer<CombatTargetLocation>       targetLocation;        // 18 - what was found
 	};
 	static_assert(sizeof(CombatTargetLocationSearchResult) == 0x20);
 
@@ -1466,7 +1656,7 @@ namespace RE
 	static_assert(sizeof(DiveBombPathController) == 0x20);
 
 	/**
-	 * A CombatObject of the engine's. Its fields are not mapped.
+	 * Something that is about to hurt: a projectile, an explosion, a line of fire or a melee attack.
 	 */
 	class __declspec(novtable) CombatThreat :
 		public CombatObject  // 00
@@ -1484,7 +1674,23 @@ namespace RE
 		virtual void CalculateCachedLinearVelocity();                   // 0A - PDB: CombatThreatProjectile::CalculateCachedLinearVelocity(TESObjectREFR*)
 
 		// members
-		std::uint8_t unk10[0x60];  // 10
+		std::uint32_t   threatID;                   // 10 - the reference's form ID
+		ObjectRefHandle threatRef;                  // 14
+		NiPoint3        threatLocation;             // 18
+		NiPoint3        threatAngle;                // 24
+		float           radius;                     // 30
+		float           damage;                     // 34
+		float           length;                     // 38
+		float           height;                     // 3C
+		float           angle;                      // 40
+		float           gravity;                    // 44
+		AITimeStamp     startTime;                  // 48
+		AITimeStamp     endTime;                    // 4C
+		std::uint32_t   flags;                      // 50
+		ObjectRefHandle owner;                      // 54
+		ObjectRefHandle target;                     // 58
+		NiPoint3        cachedLinearVelocity;       // 5C
+		AITimer         cachedLinearVelocityTimer;  // 68
 	};
 	static_assert(sizeof(CombatThreat) == 0x70);
 

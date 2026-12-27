@@ -13,6 +13,11 @@
 
 namespace RE
 {
+	class BSPathingLOSGridMap;
+	class CombatSearchDoor;
+	class CombatSearchLocation;
+	class LocalActorTargetingMap;
+
 	class BGSLoadGameBuffer;
 
 	class Actor;
@@ -25,10 +30,10 @@ namespace RE
 	{
 	public:
 		// members
-		ActorHandle   actor;  // 00
-		float         unk04;  // 04
-		float         unk08;  // 08
-		std::uint32_t flags;  // 0C - CombatTarget::Flags in a target
+		ActorHandle   actor;           // 00
+		float         weightedDPS;     // 04
+		float         combatStrength;  // 08
+		std::uint32_t flags;           // 0C - CombatTarget::Flags in a target
 	};
 	static_assert(sizeof(CombatActor) == 0x10);
 
@@ -59,24 +64,24 @@ namespace RE
 		};
 
 		// members
-		std::int16_t     detectionLevel;       // 10 - above 0 is detected, -1000 for none yet
-		std::int16_t     unk12;                // 12
-		float            stealthPoints;        // 14
-		BGSWorldLocation lastKnownLocation;    // 18 - at lastKnownTime
-		BGSWorldLocation identifiedLocation;   // 30 - at identifiedTime
-		BGSWorldLocation unk48;                // 48 - at lastVisibleTime
-		BGSWorldLocation lastVisibleLocation;  // 60 - at lastVisibleTime
-		BGSWorldLocation lastAttackLocation;   // 78 - at lastAttackTime
-		BGSWorldLocation unk90;                // 90 - at unkB8
-		AITimeStamp      lastVisibleTime;      // A8
-		AITimeStamp      identifiedTime;       // AC
-		AITimeStamp      lastKnownTime;        // B0
-		AITimeStamp      lastAttackTime;       // B4
-		AITimeStamp      unkB8;                // B8
-		AITimeStamp      suspectedTime;        // BC
-		AITimeStamp      unkC0;                // C0
-		ActorHandle      unkC4;                // C4
-		std::uint16_t    attackerCount;        // C8 - the members whose target it is, the player left out
+		std::int16_t     detectionLevel;             // 10 - above 0 is detected, -1000 for none yet
+		std::int16_t     unk12;                      // 12
+		float            stealthPoints;              // 14
+		BGSWorldLocation lastKnownLocation;          // 18 - at lastKnownTime
+		BGSWorldLocation identifiedLocation;         // 30 - at identifiedTime
+		BGSWorldLocation lastSeenLocation;           // 48 - at lastVisibleTime
+		BGSWorldLocation lastVisibleLocation;        // 60 - at lastVisibleTime
+		BGSWorldLocation lastAttackLocation;         // 78 - at lastAttackTime
+		BGSWorldLocation lastDetectedEventLocation;  // 90 - at lastDetectedEventTime
+		AITimeStamp      lastVisibleTime;            // A8
+		AITimeStamp      identifiedTime;             // AC
+		AITimeStamp      lastKnownTime;              // B0
+		AITimeStamp      lastAttackTime;             // B4
+		AITimeStamp      lastDetectedEventTime;      // B8
+		AITimeStamp      suspectedTime;              // BC
+		AITimeStamp      lostTime;                   // C0
+		ActorHandle      detectingMember;            // C4 - whose detection the target's data is from
+		std::uint16_t    attackerCount;              // C8 - the members whose target it is, the player left out
 	};
 	static_assert(sizeof(CombatTarget) == 0xD0);
 	static_assert(offsetof(CombatTarget, lastVisibleTime) == 0xA8);
@@ -581,26 +586,40 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t          id;                   // 000
-		std::uint32_t          index;                // 004 - its place in CombatManager::groups
-		BSTArray<CombatTarget> targets;              // 008
-		BSTArray<CombatMember> members;              // 020
-		void*                  detectionListener;    // 038 - CombatGroupDetectionListener
-		std::uint8_t           unk040[0x18];         // 040 - a BSTArray
-		std::uint8_t           unk058[0x20];         // 058
-		CombatBlackboard*      blackboard;           // 078
-		std::uint8_t           unk080[0x18];         // 080
-		std::uint32_t          searchCount;          // 098 - not 0 while the group searches for lost targets
-		std::uint8_t           unk09C[0x20];         // 09C
-		ActorHandle            searchingMember;      // 0BC
-		BGSWorldLocation       unk0C0;               // 0C0
-		std::uint8_t           unk0D8[0x38];         // 0D8
-		std::uint32_t          unk110;               // 110
-		std::uint32_t          fleeingMemberCount;   // 114 - counted by Update
-		std::uint32_t          fightingMemberCount;  // 118 - counted by Update
-		std::int8_t            unk11C;               // 11C
-		std::uint8_t           pad11D[3];            // 11D
-		BSReadWriteLock        lock;                 // 120
+		std::uint32_t                      id;                       // 000
+		std::uint32_t                      index;                    // 004 - its place in CombatManager::groups
+		BSTArray<CombatTarget>             targets;                  // 008
+		BSTArray<CombatMember>             members;                  // 020
+		void*                              detectionListener;        // 038 - CombatGroupDetectionListener
+		BSTArray<NiPointer<CombatCluster>> clusters;                 // 40 - the members that stand together
+		AITimer                            combatStrengthTimer;      // 58
+		AITimer                            updateTimer;              // 60
+		AITimer                            combatMusicUpdateTimer;   // 68
+		AITimer                            stealthPointUpdateTimer;  // 70
+		CombatBlackboard*                  blackboard;               // 078
+		float                              memberTotalHealth;        // 80
+		float                              memberWeightedDPS;        // 84
+		float                              memberCombatStrength;     // 88
+		float                              targetTotalHealth;        // 8C
+		float                              targetWeightedDPS;        // 90
+		float                              targetCombatStrength;     // 94
+		std::uint32_t                      searchCount;              // 098 - not 0 while the group searches for lost targets
+		std::uint32_t                      unk09C;                   // 9C
+		BSPathingLOSGridMap*               pathingLOSGridMap;        // A0 - counted
+		AITimer                            searchUpdateTimer;        // A8
+		AITimer                            searchAreaUpdateTimer;    // B0
+		AITimeStamp                        searchStartedTime;        // B8
+		ActorHandle                        searchingMember;          // 0BC
+		BGSWorldLocation                   searchCenter;             // C0
+		float                              searchRadius;             // D8
+		BSTArray<CombatSearchLocation>     searchLocations;          // E0
+		BSTArray<CombatSearchDoor>         searchTeleportDoors;      // F8
+		std::uint32_t                      initializedMemberCount;   // 110
+		std::uint32_t                      fleeingMemberCount;       // 114 - counted by Update
+		std::uint32_t                      fightingMemberCount;      // 118 - counted by Update
+		std::int8_t                        combatMusicState;         // 11C
+		std::uint8_t                       pad11D[3];                // 11D
+		BSReadWriteLock                    lock;                     // 120
 	};
 	static_assert(sizeof(CombatGroup) == 0x128);
 	static_assert(offsetof(CombatGroup, blackboard) == 0x78);
@@ -712,15 +731,17 @@ namespace RE
 		}
 
 		// members
-		std::uint64_t                   unk00;        // 00
-		NiTPrimitiveArray<CombatGroup*> groups;       // 08 - has empty places
-		void*                           unk20;        // 20
-		void*                           unk28;        // 28
-		BSReadWriteLock                 lock;         // 30 - groups'
-		BSReadWriteLock                 unk38;        // 38
-		std::uint8_t                    unk40[0x14];  // 40
-		std::uint32_t                   memberCount;  // 54 - over all groups
-		std::uint32_t                   nextGroupID;  // 58
+		std::uint64_t                   unk00;                   // 00
+		NiTPrimitiveArray<CombatGroup*> groups;                  // 08 - has empty places
+		LocalActorTargetingMap*         localActorTargetingMap;  // 20 - under localActorLock
+		CombatBlackboard*               blackboard;              // 28
+		BSReadWriteLock                 lock;                    // 30 - groups'
+		BSReadWriteLock                 localActorLock;          // 38
+		AITimeStamp                     combatMusicStartedTime;  // 40
+		AITimer                         combatMusicStopTimer;    // 44
+		AITimer                         combatMusicUpdateTimer;  // 4C
+		std::uint32_t                   memberCount;             // 54 - over all groups
+		std::uint32_t                   nextGroupID;             // 58
 	};
 	static_assert(offsetof(CombatManager, lock) == 0x30);
 	static_assert(offsetof(CombatManager, nextGroupID) == 0x58);
