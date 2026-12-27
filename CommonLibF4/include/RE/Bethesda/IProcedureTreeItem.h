@@ -1,5 +1,8 @@
 #pragma once
 
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/TESCondition.h"
+
 namespace RE
 {
 	/**
@@ -34,7 +37,7 @@ namespace RE
 	static_assert(sizeof(IProcedureTreeItem) == 0x8);
 
 	/**
-	 * A IProcedureTreeItem of the engine's. Its fields are not mapped.
+	 * A IProcedureTreeItem of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedureTreeConditionalItem :
 		public IProcedureTreeItem  // 00
@@ -44,12 +47,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeConditionalItem };
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		TESCondition conditions;  // 08
 	};
 	static_assert(sizeof(BGSProcedureTreeConditionalItem) == 0x10);
 
 	/**
-	 * A BGSProcedureTreeConditionalItem of the engine's. Its fields are not mapped.
+	 * A BGSProcedureTreeConditionalItem of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedureTreeBranch :
 		public BGSProcedureTreeConditionalItem  // 00
@@ -62,7 +65,8 @@ namespace RE
 		virtual void AddChild();  // 12 - PDB: BGSProcedureTreeBranch::AddChild(IProcedureTreeItem*)
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		BSTArray<IProcedureTreeItem*> children;  // 10
+		std::uint32_t                 flags;     // 28
 	};
 	static_assert(sizeof(BGSProcedureTreeBranch) == 0x30);
 }

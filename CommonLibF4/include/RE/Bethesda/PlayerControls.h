@@ -289,17 +289,24 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ActivateHandler };
 
 		// members
-		std::uint64_t unk28;  // 28
+		BSInputEnableLayer* inputLayer;  // 28 - counted
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		std::uint64_t unk30;  // VR 30
-		std::uint64_t unk38;  // VR 38
-		std::uint16_t unk40;  // VR 40
-		std::uint32_t unk44;  // VR 44
-		std::uint32_t unk48;  // VR 48
-		bool          unk4C;  // VR 4C
+		// the first four for each hand, by the wand of the button
+		bool          pressRegistered[2];                   // VR 30
+		bool          buttonHoldDebounceGrab[2];            // VR 32
+		bool          buttonHoldDebounceExitPowerArmor[2];  // VR 34
+		bool          heldButtonActionSuccess[2];           // VR 36
+		float         unk38[2];                             // VR 38
+		std::uint16_t unk40;                                // VR 40
+		std::uint32_t unk44;                                // VR 44
+		std::uint32_t unk48;                                // VR 48
+		bool          processingLoopingActivate;            // VR 4C
 #else
-		std::uint32_t unk30;  // 30
-		bool          unk34;  // 34
+		bool pressRegistered;                   // 30
+		bool buttonHoldDebounceGrab;            // 31
+		bool buttonHoldDebounceExitPowerArmor;  // 32
+		bool heldButtonActionSuccess;           // 33
+		bool processingLoopingActivate;         // 34
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)

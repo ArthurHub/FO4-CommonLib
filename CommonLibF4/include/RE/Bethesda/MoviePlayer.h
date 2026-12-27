@@ -354,9 +354,36 @@ namespace RE
 
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk08[0x58];  // VR 08
+		std::uint64_t unkVR08;                  // VR 08
+		std::uint64_t unk08;                    // VR 10
+		void*         sequenceThread;           // VR 18 - a Windows handle
+		void*         currentMovie;             // VR 20
+		void*         pausedMovie;              // VR 28
+		void*         threadLoadedMovie;        // VR 30
+		bool          useThreadLoadedMovie;     // VR 38
+		void*         threadLoadCallback;       // VR 40
+		bool          waitingForSequenceToEnd;  // VR 48
+		bool          stopSequence;             // VR 49
+		bool          letterBoxed;              // VR 4A
+		bool          loop;                     // VR 4B
+		std::int32_t  threadPriority;           // VR 4C - 0 to 5
+		void*         openSemaphore;            // VR 50 - a Windows handle
+		bool          openSignaled;             // VR 58
 #else
-		std::uint8_t unk08[0x50];  // 08
+		std::uint64_t unk08;                    // 08
+		void*         sequenceThread;           // 10 - a Windows handle
+		void*         currentMovie;             // 18
+		void*         pausedMovie;              // 20
+		void*         threadLoadedMovie;        // 28
+		bool          useThreadLoadedMovie;     // 30
+		void*         threadLoadCallback;       // 38
+		bool          waitingForSequenceToEnd;  // 40
+		bool          stopSequence;             // 41
+		bool          letterBoxed;              // 42
+		bool          loop;                     // 43
+		std::int32_t  threadPriority;           // 44 - 0 to 5
+		void*         openSemaphore;            // 48 - a Windows handle
+		bool          openSignaled;             // 50
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)

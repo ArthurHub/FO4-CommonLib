@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class BGSPackageFlagOverrides;
+
 	/**
 	 * A class of the engine's.
 	 */
@@ -50,7 +52,7 @@ namespace RE
 	static_assert(sizeof(IProcedure) == 0x8);
 
 	/**
-	 * A IProcedure of the engine's. Its fields are not mapped.
+	 * A IProcedure of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedureBase :
 		public IProcedure  // 00
@@ -96,7 +98,9 @@ namespace RE
 		};
 
 		// members
-		std::uint8_t unk08[0x30];  // 08
+		std::uint8_t             parameters[0x20];  // 08 - an array of the package data it reads: their IDs until the package is set up, then pointers
+		std::uint32_t            flags;             // 28
+		BGSPackageFlagOverrides* flagOverrides;     // 30
 	};
 	static_assert(sizeof(BGSProcedureBase) == 0x38);
 }

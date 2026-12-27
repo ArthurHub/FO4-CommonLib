@@ -191,7 +191,7 @@ namespace RE
 		Actor*                           actor;                        // B8
 		NiNode*                          magicNode;                    // C0
 		NiPointer<BSLight>               light;                        // C8
-		std::uint64_t                    unkD0;                        // D0
+		void*                            interruptHandler;             // D0 - a function
 		std::uint64_t                    unkD8;                        // D8
 		BGSArtObject*                    waitingForCastingArt;         // E0
 		WeaponEnchantmentController*     weaponEnchantmentController;  // E8

@@ -26,7 +26,7 @@ namespace RE
 	static_assert(sizeof(IMultiActivateUser) == 0x10);
 
 	/**
-	 * A IMultiActivateUser of the engine's. Its fields are not mapped.
+	 * A IMultiActivateUser of the engine's.
 	 */
 	class __declspec(novtable) ActivateChoiceListener :
 		public IMultiActivateUser  // 00
@@ -36,12 +36,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ActivateChoiceListener };
 
 		// members
-		std::uint8_t unk10[0x38];  // 10
+		std::uint8_t choices[0x30];      // 10 - a BSTSmallArray of up to 4 pointers: the choices the perks add
+		float        skipDefaultChoice;  // 40
 	};
 	static_assert(sizeof(ActivateChoiceListener) == 0x48);
 
 	/**
-	 * A IMultiActivateUser of the engine's. Its fields are not mapped.
+	 * A IMultiActivateUser of the engine's.
 	 */
 	class __declspec(novtable) CompanionListener :
 		public IMultiActivateUser  // 00
@@ -51,7 +52,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CompanionListener };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		const char*  commandText;          // 10
+		std::uint8_t enabledSource[0x18];  // 18 - a BSTValueEventSource<CompanionMenuEnabled>
 	};
 	static_assert(sizeof(CompanionListener) == 0x30);
 }

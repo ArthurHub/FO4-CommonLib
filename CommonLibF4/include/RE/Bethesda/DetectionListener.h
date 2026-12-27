@@ -1,9 +1,12 @@
 #pragma once
 
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiRefObject.h"
 
 namespace RE
 {
+	class ActorKnowledge;
+
 	/**
 	 * A NiRefObject of the engine's. It adds no fields to NiRefObject.
 	 */
@@ -40,7 +43,7 @@ namespace RE
 	static_assert(sizeof(CombatGroupDetectionListener) == 0x18);
 
 	/**
-	 * A DetectionListener of the engine's. Its fields are not mapped.
+	 * A DetectionListener of the engine's.
 	 */
 	class __declspec(novtable) DetectionCollector :
 		public DetectionListener  // 00
@@ -53,7 +56,9 @@ namespace RE
 		virtual void DetectionFinished();  // 05 - PDB: DisguiseEffect::DetectionChecker::DetectionFinished(void)
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		BSTArray<ActorKnowledge*> knowledge;  // 10 - counted
+		std::uint32_t             count;      // 28
+		std::uint32_t             flags;      // 2C
 	};
 	static_assert(sizeof(DetectionCollector) == 0x30);
 }

@@ -6,7 +6,7 @@
 namespace RE
 {
 	/**
-	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 * A MovementMessage of the engine's.
 	 */
 	class __declspec(novtable) MovementMessageJump :
 		public MovementMessage,     // 00
@@ -17,7 +17,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessageJump };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float        height;  // 18
+		std::uint8_t flags;   // 1C
 	};
 	static_assert(sizeof(MovementMessageJump) == 0x20);
 }

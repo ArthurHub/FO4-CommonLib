@@ -1,9 +1,14 @@
 #pragma once
 
+#include "RE/Bethesda/BSTArray.h"
+
 namespace RE
 {
+	class BSNavmeshInfo;
+	class BSPathingLOSGridCell;
+
 	/**
-	 * A class of the engine's. Its fields are not mapped.
+	 * A class of the engine's.
 	 */
 	class __declspec(novtable) BSPathingLOSGrid
 	{
@@ -17,7 +22,8 @@ namespace RE
 		virtual void Write();         // 02 - PDB: BSPathingLOSGrid::Write(BSPathingStreamWrite&)
 
 		// members
-		std::uint8_t unk08[0x20];  // 08
+		BSTArray<BSPathingLOSGridCell*> cells;        // 08
+		BSNavmeshInfo*                  navmeshInfo;  // 20
 	};
 	static_assert(sizeof(BSPathingLOSGrid) == 0x28);
 }

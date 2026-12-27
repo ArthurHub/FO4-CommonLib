@@ -4,6 +4,9 @@
 
 namespace RE
 {
+	class TESForm;
+	class TESGrass;
+
 	class TESRegionObjectList;
 
 	/**
@@ -23,7 +26,7 @@ namespace RE
 	static_assert(sizeof(TESRegionObjectBase) == 0x8);
 
 	/**
-	 * A TESRegionObjectBase of the engine's. Its fields are not mapped.
+	 * A TESRegionObjectBase of the engine's.
 	 */
 	class __declspec(novtable) TESRegionGrassObject :
 		public TESRegionObjectBase  // 00
@@ -39,7 +42,8 @@ namespace RE
 		virtual void GetGenerateChance();  // 06 - PDB: TESRegionGrassObject::GetGenerateChance(NiPoint3&,TESWorldSpace*,bool)
 
 		// members
-		std::uint8_t unk08[0x10];  // 08
+		TESGrass* grass;   // 08
+		TESForm*  parent;  // 10 - a landscape texture
 	};
 	static_assert(sizeof(TESRegionGrassObject) == 0x18);
 
@@ -94,8 +98,8 @@ namespace RE
 		virtual ~TESRegionGrassObjectList();  // 00
 
 		// members
-		std::uint8_t  unk18;  // 18
-		std::uint32_t unk1C;  // 1C
+		bool          ownsObjects;  // 18
+		std::uint32_t count;        // 1C
 	};
 	static_assert(sizeof(TESRegionGrassObjectList) == 0x20);
 }

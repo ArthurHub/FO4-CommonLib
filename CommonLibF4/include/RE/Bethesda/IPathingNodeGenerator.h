@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/NetImmerse/NiPoint.h"
+
 namespace RE
 {
 	/**
@@ -23,7 +25,7 @@ namespace RE
 	static_assert(sizeof(IPathingNodeGenerator) == 0x10);
 
 	/**
-	 * A IPathingNodeGenerator of the engine's. Its fields are not mapped.
+	 * A IPathingNodeGenerator of the engine's.
 	 */
 	struct __declspec(novtable) GroundPathPathingNodeGenerator :
 		public IPathingNodeGenerator  // 00
@@ -33,12 +35,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::GroundPathPathingNodeGenerator };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		const void* arcParameters;  // 10
+		float       actorRadius;    // 18
+		float       actorHeight;    // 1C
+		bool        canFloat;       // 20
 	};
 	static_assert(sizeof(GroundPathPathingNodeGenerator) == 0x28);
 
 	/**
-	 * A IPathingNodeGenerator of the engine's. Its fields are not mapped.
+	 * A IPathingNodeGenerator of the engine's.
 	 */
 	struct __declspec(novtable) WaterPathPathingNodeGenerator :
 		public IPathingNodeGenerator  // 00
@@ -48,7 +53,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::WaterPathPathingNodeGenerator };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		const void* arcParameters;  // 10
+		float       actorRadius;    // 18
+		float       actorHeight;    // 1C
+		NiPoint3    planeOrigin;    // 20
+		NiPoint3    planeNormal;    // 2C
 	};
 	static_assert(sizeof(WaterPathPathingNodeGenerator) == 0x38);
 }

@@ -7,6 +7,9 @@
 
 namespace RE
 {
+	class Actor;
+	class ActorMagicCaster;
+
 	class ActiveEffect;
 	class BGSArtObject;
 	class BGSLoadGameBuffer;
@@ -154,7 +157,7 @@ namespace RE
 	static_assert(sizeof(OwnedCameraEffectController) == 0x30);
 
 	/**
-	 * A ReferenceEffectController of the engine's. Its fields are not mapped.
+	 * A ReferenceEffectController of the engine's.
 	 */
 	class __declspec(novtable) WeaponEnchantmentController :
 		public ReferenceEffectController  // 00
@@ -164,7 +167,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::WeaponEnchantmentController };
 
 		// members
-		std::uint8_t unk08[0x38];  // 08
+		ActorMagicCaster* caster;       // 08
+		Actor*            actor;        // 10
+		void*             unk18;        // 18
+		void*             unk20;        // 20
+		NiAVObject*       attachRoot;   // 28
+		std::uint64_t     unk30;        // 30
+		bool              firstPerson;  // 38
 	};
 	static_assert(sizeof(WeaponEnchantmentController) == 0x40);
 }

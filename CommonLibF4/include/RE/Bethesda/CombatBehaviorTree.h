@@ -1,9 +1,13 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+
 namespace RE
 {
+	class CombatBehaviorTreeNode;
+
 	/**
-	 * A class of the engine's. Its fields are not mapped.
+	 * A class of the engine's.
 	 */
 	class __declspec(novtable) CombatBehaviorTree
 	{
@@ -15,7 +19,8 @@ namespace RE
 		virtual void Initialize();  // 00
 
 		// members
-		std::uint8_t unk08[0x10];  // 08
+		BSFixedString           name;  // 08
+		CombatBehaviorTreeNode* root;  // 10
 	};
 	static_assert(sizeof(CombatBehaviorTree) == 0x18);
 

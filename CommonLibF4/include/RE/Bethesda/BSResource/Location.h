@@ -7,6 +7,8 @@
 
 namespace RE::BSResource
 {
+	class LooseFileLocation;
+
 	class AsyncStream;
 	class LocationTraverser;
 	class Stream;
@@ -52,7 +54,7 @@ namespace RE::BSResource
 	static_assert(sizeof(Location) == 0x10);
 
 	/**
-	 * A BSResource::Location of the engine's. Its fields are not mapped.
+	 * A BSResource::Location of the engine's.
 	 */
 	class __declspec(novtable) CacheDrive :
 		public BSResource::Location  // 00
@@ -66,7 +68,12 @@ namespace RE::BSResource
 		class Task;
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		void*              impl;                    // 10
+		std::uint32_t      minimumAsyncPacketSize;  // 18
+		LooseFileLocation* partitions;              // 20
+		std::uint32_t      numPartitions;           // 28
+		bool               asyncSupported;          // 2C
+		bool               available;               // 2D
 	};
 	static_assert(sizeof(CacheDrive) == 0x30);
 

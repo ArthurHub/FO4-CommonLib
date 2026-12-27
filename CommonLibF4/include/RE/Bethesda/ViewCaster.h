@@ -118,13 +118,13 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::byte       updateEventSource[0x58];  // 08 - BSTValueEventSource<ViewCasterUpdateEvent>; its value is 0x40 here
-		NiPoint3        unk60;                    // 60
-		bool            unk6C;                    // 6C - set with unk60
+		NiPoint3        pickContactPoint;         // 60
+		bool            hasPickContactPoint;      // 6C
 		BSReadWriteLock lock;                     // 70
 #else
 		std::byte       updateEventSource[0x50];  // 00 - BSTValueEventSource<ViewCasterUpdateEvent>; its value is 0x38
-		NiPoint3        unk50;                    // 50
-		bool            unk5C;                    // 5C - set with unk50
+		NiPoint3        pickContactPoint;         // 50
+		bool            hasPickContactPoint;      // 5C
 		BSReadWriteLock lock;                     // 60
 #endif
 	};
@@ -301,8 +301,10 @@ namespace RE
 	{
 	public:
 		// members
-		ViewCasterData data;         // 00
-		std::byte      unk28[0x10];  // 28, VR 30
+		ViewCasterData data;                  // 00
+		bool           playerShouldActivate;  // 28, VR 30 - close enough for it
+		std::uint32_t  actorLifeState;        // 2C, VR 34 - an ACTOR_LIFE_STATE, when there is one
+		bool           hasActorLifeState;     // 30, VR 38
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(ViewCasterUpdateData) == 0x40);

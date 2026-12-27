@@ -5,8 +5,10 @@
 
 namespace RE
 {
+	class NiAVObject;
+
 	/**
-	 * A TextureUpdateStage of the engine's. Its fields are not mapped.
+	 * A TextureUpdateStage of the engine's.
 	 */
 	class __declspec(novtable) ProcessObjects :
 		public TextureUpdateStage,               // 00
@@ -20,7 +22,14 @@ namespace RE
 		virtual void Unk_01();  // 01
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		NiAVObject*   player3D;              // 10
+		NiAVObject*   player3D1stPerson;     // 18
+		std::uint32_t wantedState;           // 20
+		bool          degradeAll;            // 24
+		bool          forceUpgrade;          // 25
+		bool          noUpgrade;             // 26
+		bool          calculateWantedState;  // 27
+		std::uint32_t additionalDegrade;     // 28
 	};
 	static_assert(sizeof(ProcessObjects) == 0x30);
 

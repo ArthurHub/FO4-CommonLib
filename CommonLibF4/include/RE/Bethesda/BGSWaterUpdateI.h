@@ -1,15 +1,20 @@
 #pragma once
 
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/Havok/hkAabb.h"
 
 namespace RE
 {
+	class TESWaterForm;
+	class bhkNPCollisionObject;
+
 	class NiPoint3;
 
 	namespace BGSWaterCollisionManager
 	{
 		/**
-		 * A BSIntrusiveRefCounted of the engine's. Its fields are not mapped.
+		 * A BSIntrusiveRefCounted of the engine's.
 		 */
 		class __declspec(novtable) BGSWaterUpdateI :
 			public BSIntrusiveRefCounted  // 08
@@ -28,7 +33,13 @@ namespace RE
 			virtual void Unk_06();                // 06
 
 			// members
-			std::uint8_t unk0C[0x6C];  // 0C
+			std::uint32_t         flags;                   // 0C - bit 0: disabled
+			BSTArray<void*>       objects;                 // 10 - what is in the water, each with its body and strength
+			BGSWaterUpdateI*      next;                    // 28 - of all of them
+			TESWaterForm*         waterType;               // 30
+			void*                 currents;                // 38
+			bhkNPCollisionObject* collisionObject;         // 40 - counted
+			std::uint8_t          removePostUpdate[0x30];  // 48 - a set of the bodies that have left the water
 		};
 		static_assert(sizeof(BGSWaterUpdateI) == 0x78);
 
@@ -46,7 +57,7 @@ namespace RE
 	namespace BGSWaterCollisionManager
 	{
 		/**
-		 * A BGSWaterCollisionManager::BGSWaterUpdateI of the engine's. Its fields are not mapped.
+		 * A BGSWaterCollisionManager::BGSWaterUpdateI of the engine's.
 		 */
 		class __declspec(novtable) AutoWater :
 			public BGSWaterCollisionManager::BGSWaterUpdateI  // 00
@@ -56,7 +67,8 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BGSWaterCollisionManager__AutoWater };
 
 			// members
-			std::uint8_t unk78[0x28];  // 78
+			std::uint64_t unk78;  // 78
+			hkAabb        aabb;   // 80
 		};
 		static_assert(sizeof(AutoWater) == 0xA0);
 	}

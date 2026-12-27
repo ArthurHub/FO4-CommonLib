@@ -1,10 +1,13 @@
 #pragma once
 
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/InputEvent.h"
 #include "RE/Bethesda/MemoryManager.h"
 
 namespace RE
 {
+	class BSInputEnableLayer;
+
 	class alignas(0x08) BSInputEventUser
 	{
 	public:
@@ -104,7 +107,7 @@ namespace RE
 	static_assert(sizeof(QuickSaveLoadHandler) == 0x10);
 
 	/**
-	 * A BSInputEventUser of the engine's. Its fields are not mapped.
+	 * A BSInputEventUser of the engine's.
 	 */
 	struct __declspec(novtable) CameraZoomHandler :
 		public BSInputEventUser  // 00
@@ -114,7 +117,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CameraZoomHandler };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		float               disablePipboyOnZoomTimer;  // 10
+		BSInputEnableLayer* inputLayer;                // 18 - counted
 	};
 	static_assert(sizeof(CameraZoomHandler) == 0x20);
 

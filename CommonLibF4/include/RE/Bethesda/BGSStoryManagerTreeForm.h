@@ -1329,7 +1329,7 @@ namespace RE
 	static_assert(sizeof(BGSStoryTeller) == 0x108);
 
 	/**
-	 * A BGSStoryManagerTreeVisitor of the engine's. Its fields are not mapped.
+	 * A BGSStoryManagerTreeVisitor of the engine's.
 	 */
 	class __declspec(novtable) BGSStoryManagerQuestFinder :
 		public BGSStoryManagerTreeVisitor  // 00
@@ -1339,7 +1339,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSStoryManagerQuestFinder };
 
 		// members
-		std::uint8_t unk40[0x80];  // 40
+		std::uint32_t        eventID;       // 40
+		const BGSStoryEvent* event;         // 48
+		void*                foundQuests;   // 50 - a scrap array of quests
+		bool                 sharedEvent;   // 58
+		bool                 stillLooking;  // 59
+		std::uint8_t         unk5A[0x66];   // 5A
 	};
 	static_assert(sizeof(BGSStoryManagerQuestFinder) == 0xC0);
 }

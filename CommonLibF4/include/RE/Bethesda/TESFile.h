@@ -14,6 +14,8 @@ struct _SYSTEMTIME;  // NOLINT(bugprone-reserved-identifier)
 
 namespace RE
 {
+	class Archive;
+
 	class BSSystemFile;
 
 	enum class CHUNK_ID;
@@ -1012,7 +1014,7 @@ namespace RE
 	static_assert(sizeof(TESFile) == 0x3C0);
 
 	/**
-	 * A BSFile of the engine's. Its fields are not mapped.
+	 * A BSFile of the engine's.
 	 */
 	class __declspec(novtable) ArchiveFile :
 		public BSFile  // 00
@@ -1022,12 +1024,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ArchiveFile };
 
 		// members
-		std::uint8_t unk1B0[0x10];  // 1B0
+		Archive*     archive;        // 1B0 - counted
+		std::int64_t archiveOffset;  // 1B8
 	};
 	static_assert(sizeof(ArchiveFile) == 0x1C0);
 
 	/**
-	 * A ArchiveFile of the engine's. Its fields are not mapped.
+	 * A ArchiveFile of the engine's.
 	 */
 	class __declspec(novtable) CompressedArchiveFile :
 		public ArchiveFile  // 00
@@ -1037,7 +1040,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CompressedArchiveFile };
 
 		// members
-		std::uint8_t unk1C0[0x30];  // 1C0
+		void*         zStream;                     // 1C0
+		char*         uncompressedBuffer;          // 1C8
+		std::uint64_t uncompressedFileSize;        // 1D0
+		std::uint64_t uncompressedBufferSize;      // 1D8
+		std::uint64_t uncompressedBufferPosition;  // 1E0
+		std::uint64_t uncompressedBufferReadSize;  // 1E8
 	};
 	static_assert(sizeof(CompressedArchiveFile) == 0x1F0);
 

@@ -1,15 +1,18 @@
 #pragma once
 
+#include "RE/Havok/hkAabb.h"
 #include "RE/Havok/hkLocalArray.h"
 #include "RE/Havok/hknpBodyId.h"
 #include "RE/NetImmerse/NiRefObject.h"
 
 namespace RE
 {
+	class TESObjectCELL;
+
 	class hknpBSWorld;
 
 	/**
-	 * A NiRefObject of the engine's. Its fields are not mapped.
+	 * A NiRefObject of the engine's.
 	 */
 	class __declspec(novtable) LoadedAreaBound :
 		public NiRefObject  // 00
@@ -30,7 +33,10 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk10[0x40];  // 10
+		hkAabb         bounds;           // 10 - of the loaded cells, in Havok's units
+		TESObjectCELL* cell;             // 30 - it was made for
+		hknpBSWorld*   world;            // 38
+		bool           recomputeBounds;  // 40
 	};
 	static_assert(sizeof(LoadedAreaBound) == 0x50);
 }

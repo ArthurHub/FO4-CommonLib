@@ -1,11 +1,12 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 
 namespace RE
 {
 	/**
-	 * A BSIntrusiveRefCounted of the engine's. Its fields are not mapped.
+	 * A BSIntrusiveRefCounted of the engine's.
 	 */
 	class __declspec(novtable) IPromptMenuRequest :
 		public BSIntrusiveRefCounted  // 08
@@ -20,7 +21,10 @@ namespace RE
 		virtual bool Continue();         // 02 - PDB: nsWorkshopMenu::WorkshopMenuPromptRequest::Continue(void)
 
 		// members
-		std::uint8_t unk0C[0x1C];  // 0C
+		BSFixedString   promptInput;   // 10 - the user event whose button is shown
+		BSFixedStringCS message;       // 18
+		float           duration;      // 20 - in seconds
+		bool            useHeldInput;  // 24
 	};
 	static_assert(sizeof(IPromptMenuRequest) == 0x28);
 

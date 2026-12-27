@@ -1,6 +1,8 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiNode.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
@@ -85,10 +87,20 @@ namespace RE
 		}
 
 		// members (the same on every runtime)
-		std::byte         unk00[0x60];  // 00
-		NiPointer<NiNode> grassNode;    // 60 - the node ToggleGrass hides (its culled flag says whether grass is shown)
-		std::byte         unk68[0x18];  // 68
-		bool              enabled;      // 80 - see SetEnabled
+		bool                          unk00;                       // 00
+		bool                          savingData;                  // 01
+		std::uint8_t                  unk02[0x6];                  // 02
+		std::uint8_t                  grassTypes[0x30];            // 08 - a hash map: the shape for each kind of grass and block of cells
+		BSNonReentrantSpinLock        grassTypesLock;              // 38
+		BSNonReentrantSpinLock        attachQueueLock;             // 3C
+		BSTArray<BSInstanceTriShape*> attachQueue;                 // 40 - counted: the shapes to attach to grassNode
+		float                         grassRadius;                 // 58 - from the settings of its fade distance and range
+		NiPointer<NiNode>             grassNode;                   // 60 - the node ToggleGrass hides (its culled flag says whether grass is shown)
+		std::int32_t                  grassEvaluationSize;         // 68
+		std::int32_t                  grassEvaluationSizeSquared;  // 6C
+		std::uint32_t                 grassEvaluationRadius;       // 70 - 128 times the size
+		std::uint16_t*                instanceData;                // 78
+		bool                          enabled;                     // 80 - see SetEnabled
 	};
 	static_assert(offsetof(BGSGrassManager, grassNode) == 0x60);
 	static_assert(offsetof(BGSGrassManager, enabled) == 0x80);

@@ -1,11 +1,14 @@
 #pragma once
 
+#include "RE/Bethesda/BSNavmeshObstacleData.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiRefObject.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
 	/**
-	 * A NiRefObject of the engine's. Its fields are not mapped.
+	 * A NiRefObject of the engine's.
 	 */
 	class __declspec(novtable) BSNavmeshReferenceObstacleArray :
 		public NiRefObject  // 00
@@ -15,7 +18,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSNavmeshReferenceObstacleArray };
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		std::uint32_t                              sourceFormID;  // 10 - of the reference
+		float                                      sourceScale;   // 14
+		BSTArray<NiPointer<BSNavmeshObstacleData>> obstacles;     // 18
 	};
 	static_assert(sizeof(BSNavmeshReferenceObstacleArray) == 0x30);
 }

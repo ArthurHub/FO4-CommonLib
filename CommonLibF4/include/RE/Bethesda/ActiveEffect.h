@@ -406,7 +406,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CloakEffect };
 
 		// members
-		std::uint64_t unk98;  // 98
+		std::uint64_t nextCheckTime;  // 98 - in GetTickCount64's milliseconds
 	};
 	static_assert(sizeof(CloakEffect) == 0xA0);
 
@@ -589,10 +589,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::SlowTimeEffect };
 
 		// members
-		std::uint32_t unkB0;  // B0
-		std::uint16_t unkB4;  // B4
-		std::uint32_t unkB8;  // B8
-		std::uint8_t  unkBC;  // BC
+		BSSoundHandle loopSound;  // B0
+		std::uint32_t unkB8;      // B8
+		std::uint8_t  unkBC;      // BC
 	};
 	static_assert(sizeof(SlowTimeEffect) == 0xC0);
 

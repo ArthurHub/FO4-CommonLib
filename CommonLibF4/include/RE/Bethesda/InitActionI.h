@@ -10,7 +10,7 @@ namespace RE
 	class TESObjectREFR;
 
 	/**
-	 * A class of the engine's. Its fields are not mapped.
+	 * A class of the engine's.
 	 */
 	class __declspec(novtable) InitActionI
 	{
@@ -28,7 +28,7 @@ namespace RE
 		virtual void Unk_06();                               // 06
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		InitActionI* next;  // 08 - owned
 	};
 	static_assert(sizeof(InitActionI) == 0x10);
 
@@ -142,7 +142,7 @@ namespace RE
 	namespace BGSMotorAction
 	{
 		/**
-		 * A InitActionI of the engine's. Its fields are not mapped.
+		 * A InitActionI of the engine's.
 		 */
 		class __declspec(novtable) FanMotor :
 			public InitActionI  // 00
@@ -152,7 +152,10 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BGSMotorAction__FanMotor };
 
 			// members
-			std::uint8_t unk10[0x30];  // 10
+			void*         action;         // 10 - the counted Havok action, while it is attached
+			BSFixedString target;         // 18 - the name of the node it moves
+			hkVector4f    velocityForce;  // 20
+			bool          on;             // 30
 		};
 		static_assert(sizeof(FanMotor) == 0x40);
 	}

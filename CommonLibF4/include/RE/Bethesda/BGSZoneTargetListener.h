@@ -24,7 +24,7 @@ namespace RE
 	static_assert(sizeof(BGSZoneTargetListener) == 0x10);
 
 	/**
-	 * A trap's listener: the actors in its zone and its bodies' contacts. Its fields are not mapped.
+	 * A trap's listener: the actors in its zone and its bodies' contacts.
 	 */
 	class __declspec(novtable) TESTrapListener :
 		public BGSZoneTargetListener,  // 00
@@ -39,7 +39,7 @@ namespace RE
 		void CreateZoneEntry() override;  // 01
 
 		// members
-		std::uint8_t unk20[0x8];  // 20
+		bool forceUpdateAll;  // 20
 	};
 	static_assert(sizeof(TESTrapListener) == 0x28);
 }

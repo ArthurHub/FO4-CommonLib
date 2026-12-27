@@ -10,6 +10,8 @@
 
 namespace RE
 {
+	struct hknpBodyId;
+
 	struct PrimaryPickRefUpdateEvent;
 
 	class BGSLocation;
@@ -1654,10 +1656,22 @@ namespace RE
 			}
 
 			// members
-			std::uint8_t unk00[0x38];            // 00
-			float        groundHeight;           // 38
-			std::uint8_t unk3C[0x1C];            // 3C
-			bool         offsetClampingBlocked;  // 58
+			BSTArray<TESObjectREFR*> supportingRefs;         // 00
+			NiPoint3                 forwardClampPosition;   // 18
+			TESObjectREFR*           settledRef;             // 28 - what the item would stand on
+			TESObjectREFR*           ceilingRef;             // 30
+			float                    groundHeight;           // 38
+			float                    groundHeightAtCenter;   // 3C
+			float                    ceilingHeight;          // 40
+			float                    depthSunk;              // 44
+			float                    boundHeight;            // 48
+			float                    boundMaxZ;              // 4C
+			std::uint32_t            settledBody;            // 50 - an hknpBodyId
+			std::uint32_t            ceilingBody;            // 54
+			bool                     offsetClampingBlocked;  // 58
+			bool                     isGround;               // 59
+			bool                     unsupported;            // 5A
+			bool                     intersects;             // 5B
 		};
 
 		/**

@@ -1,12 +1,17 @@
 #pragma once
 
+#include "RE/Bethesda/Actor.h"
 #include "RE/Bethesda/BSExtraData.h"
+#include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 
 namespace RE
 {
+	class TESRace;
+
 	/**
-	 * The `kAnimGraphPreload` extra data. Its fields are not mapped.
+	 * The `kAnimGraphPreload` extra data.
 	 */
 	class __declspec(novtable) ExtraAnimGraphPreload :
 		public BSExtraData,                       // 00
@@ -28,7 +33,20 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk30[0x138];  // 30
+		BSTArray<BSTSmallArray<SubgraphHandle, 2>> subGraphHandles;                  // 30
+		std::uint8_t                               defaultIdleManagerRoots[0x38];    // 48 - a queue
+		std::uint8_t                               weaponIdleManagerRoots[0x38];     // 80
+		std::uint8_t                               furnitureIdleManagerRoots[0x38];  // B8
+		BSTSmallArray<SubgraphIdentifier, 2>       defaultSubGraphID;                // F0
+		BSTSmallArray<SubgraphIdentifier, 2>       weaponSubGraphID;                 // 110
+		BSTSmallArray<SubgraphIdentifier, 2>       furnitureSubGraphID;              // 130
+		ObjectRefHandle                            furniture;                        // 150
+		bool                                       initialGraphsSet;                 // 154
+		bool                                       furnitureGraphSet;                // 155
+		bool                                       unk156;                           // 156
+		TESRace*                                   race;                             // 158
+		ActorHandle                                actor;                            // 160
+		bool                                       unk164;                           // 164
 	};
 	static_assert(sizeof(ExtraAnimGraphPreload) == 0x168);
 }
