@@ -1,10 +1,11 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+
 namespace RE
 {
 	/**
-	 * A class of the engine's. It takes 0x10 bytes on every version, not the 8 declared: a BSFixedString is at 08, which its
-	 * constructor makes and its destructor releases. A class a mod derives from it must leave 08 alone.
+	 * A class of the engine's: the base of what the combat keeps under a key.
 	 */
 	class __declspec(novtable) CombatBlackboardMemberBase
 	{
@@ -21,8 +22,11 @@ namespace RE
 		virtual void MergeObjects();            // 05 - PDB: CombatBlackboardMember<CombatBlackboardMemberBase,BSTSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,BSTScatterTableDefaultHashPolicy>>::MergeObjects(void*,void*)
 		virtual void SaveObject();              // 06 - PDB: CombatBlackboardMember<CombatBlackboardMemberBase,BSTSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,BSTScatterTableDefaultHashPolicy>>::SaveObject(BGSSaveGameBuffer*,void*)
 		virtual void LoadObject();              // 07 - PDB: CombatBlackboardMember<CombatBlackboardMemberBase,CombatSuppressiveFireBehavior*>::LoadObject(BGSLoadGameBuffer*,void*)
+
+		// members
+		BSFixedString unk08;  // 08 - from the constructor's argument
 	};
-	static_assert(sizeof(CombatBlackboardMemberBase) == 0x8);
+	static_assert(sizeof(CombatBlackboardMemberBase) == 0x10);
 
 	/**
 	 * A CombatBlackboardMemberBase of the engine's. Its fields are not mapped.
@@ -38,7 +42,7 @@ namespace RE
 		~CombatStaticBlackboardMemberBase() override;  // 00
 
 		// members
-		std::uint8_t unk08[0x10];  // 08
+		std::uint32_t unk10;  // 10 - zero when made
 	};
 	static_assert(sizeof(CombatStaticBlackboardMemberBase) == 0x18);
 }

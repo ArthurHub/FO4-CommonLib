@@ -13,8 +13,7 @@ namespace RE
 	class TESObjectREFR;
 
 	/**
-	 * A visitor over a caster's magic items. It takes 0x10 bytes on every version, not the 8 declared: a functor a mod derives
-	 * from it must leave 08 alone and start it as zero.
+	 * A visitor over the effects of a magic item. What it finds goes into the 8 bytes at 08, which each class uses as its own type.
 	 */
 	class __declspec(novtable) MagicItemTraversalFunctor
 	{
@@ -25,12 +24,22 @@ namespace RE
 		// add
 		virtual ~MagicItemTraversalFunctor();                                 // 00
 		virtual BSContainer::ForEachResult operator()(EffectItem* a_effect);  // 01
+
+		// members
+		union
+		{
+			std::uint64_t result{ 0 };      // 08
+			std::int32_t  matchIndex;       // 08 - MagicItemFindFunctor: of the effect MatchCondition accepted
+			float         totalDamage;      // 08 - HealthDamageFunctor
+			std::uint32_t largestArea;      // 08 - LargestAreaFunctor: of EffectItem::GetArea
+			std::uint32_t longestDuration;  // 08 - LongestDurationFunctor: of EffectItem::GetDuration
+		};
 	};
-	static_assert(sizeof(MagicItemTraversalFunctor) == 0x8);
+	static_assert(sizeof(MagicItemTraversalFunctor) == 0x10);
 
 	/**
-	 * A MagicItemTraversalFunctor that stops at the first item its own test (slot 02) accepts: slot 01 counts the items
-	 * it visits in unk10 and keeps the accepted one's count in unk08 (the same offsets and size on all four runtimes).
+	 * A MagicItemTraversalFunctor that stops at the first item its own test (slot 02) accepts: slot 01 counts the
+	 * effects in currentIndex and keeps the accepted one's count in matchIndex (the same offsets and size on all four runtimes).
 	 */
 	class __declspec(novtable) MagicItemFindFunctor :
 		public MagicItemTraversalFunctor  // 00
@@ -43,7 +52,6 @@ namespace RE
 		virtual bool MatchCondition(EffectItem* a_effectItem);  // 02
 
 		// members
-		std::int32_t  matchIndex;    // 08 - of the effect MatchCondition accepted
 		std::uint32_t currentIndex;  // 10 - of the effect it is at
 		std::uint32_t unk14;         // 14
 	};
@@ -60,7 +68,6 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMagicItemData };
 
 		// members
-		std::uint64_t     unk08;             // 08
 		const MagicItem*  magicItem;         // 10
 		CombatController* combatController;  // 18
 		NiPointer<Actor>  attacker;          // 20
@@ -85,7 +92,6 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMagicItemSkillChecker };
 
 		// members
-		std::uint64_t    unk08;      // 08
 		Actor*           caster;     // 10
 		const MagicItem* magicItem;  // 18
 		bool             passed;     // 20 - true when made
@@ -103,11 +109,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::GetCostliestEffectFunctor };
 
 		// members
-		std::uint64_t unk08;            // 08
-		EffectItem*   costliestEffect;  // 10
-		std::int32_t  highestCost;      // 18
-		std::int32_t  delivery;         // 1C - only effects delivered like this count; 5 takes all
-		bool          areaOnly;         // 20 - only effects with an area count
+		EffectItem*  costliestEffect;  // 10
+		std::int32_t highestCost;      // 18
+		std::int32_t delivery;         // 1C - only effects delivered like this count; 5 takes all
+		bool         areaOnly;         // 20 - only effects with an area count
 	};
 	static_assert(sizeof(GetCostliestEffectFunctor) == 0x28);
 
@@ -123,7 +128,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::GetMagicItemDescriptionFunctor };
 
 		// members
-		std::uint8_t unk08[0x28];  // 08
+		std::uint8_t unk10[0x20];  // 10
 	};
 	static_assert(sizeof(GetMagicItemDescriptionFunctor) == 0x30);
 
@@ -138,9 +143,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HealthDamageFunctor };
 
 		// members
-		float          totalDamage;  // 08
-		TESObjectREFR* caster;       // 10
-		TESObjectREFR* target;       // 18
+		TESObjectREFR* caster;  // 10
+		TESObjectREFR* target;  // 18
 	};
 	static_assert(sizeof(HealthDamageFunctor) == 0x20);
 
@@ -154,10 +158,6 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::LargestAreaFunctor };
 		static constexpr auto VTABLE{ VTABLE::LargestAreaFunctor };
-
-		// members
-		std::uint32_t largestArea;  // 08 - slot 01 keeps the largest EffectItem::GetArea of the items
-		std::uint32_t pad0C;        // 0C
 	};
 	static_assert(sizeof(LargestAreaFunctor) == 0x10);
 
@@ -171,10 +171,6 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::LongestDurationFunctor };
 		static constexpr auto VTABLE{ VTABLE::LongestDurationFunctor };
-
-		// members
-		std::uint32_t longestDuration;  // 08 - slot 01 keeps the longest EffectItem::GetDuration of the items
-		std::uint32_t pad0C;            // 0C
 	};
 	static_assert(sizeof(LongestDurationFunctor) == 0x10);
 
@@ -189,7 +185,6 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MagicItemDataCollector };
 
 		// members
-		std::uint64_t unk08;                      // 08
 		std::uint8_t  projectileEffects[0x18];    // 10 - a BSTArray of the effects with a projectile
 		EffectItem*   costliestEffect;            // 28
 		std::int32_t  highestCost;                // 30
