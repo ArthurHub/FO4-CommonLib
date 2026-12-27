@@ -100,6 +100,7 @@ namespace RE
 		BGSSoundDescriptorForm*    descriptor;  // 68
 		TESSoundDefs::RepeaterData repeatData;  // 70
 	};
+	static_assert(sizeof(TESSound) == 0x80);
 	static_assert(sizeof(TESEyes) == 0x48);
 
 	class __declspec(novtable) TESObjectACTI :

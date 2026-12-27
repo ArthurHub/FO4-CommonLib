@@ -189,6 +189,7 @@ namespace RE
 		TESQuest*            ownerQuest;   // 18
 		TESQuestStage*       owningStage;  // 20
 	};
+	static_assert(sizeof(TESQuestStageItem) == 0x28);
 	static_assert(offsetof(TESQuestStageItem, ownerQuest) == 0x18);
 
 	// A quest's stage (TESQuest::stages). Only its first members are known, so it is reached through its quest, never made.
@@ -211,6 +212,7 @@ namespace RE
 		BSTArray<TESQuestStageItem*> items;  // 00
 		QUEST_STAGE_DATA             data;   // 18
 	};
+	static_assert(sizeof(TESQuestStage) == 0x20);
 
 	// An objective's state (BGSQuestObjective::state): Dormant until the quest shows it.
 	enum class QUEST_OBJECTIVE_STATE : std::int32_t

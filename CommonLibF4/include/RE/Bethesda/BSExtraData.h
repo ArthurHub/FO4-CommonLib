@@ -565,6 +565,7 @@ namespace RE
 	private:
 		static constexpr std::uint32_t IN_PLACE = 0x80000000;
 	};
+	static_assert(sizeof(ExtraLinkedRefChildren) == 0x38);
 	static_assert(offsetof(ExtraLinkedRefChildren, storage) == 0x20);
 	static_assert(offsetof(ExtraLinkedRefChildren, size) == 0x30);
 
