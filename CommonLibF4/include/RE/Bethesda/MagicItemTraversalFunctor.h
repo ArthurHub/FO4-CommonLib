@@ -3,8 +3,8 @@
 namespace RE
 {
 	/**
-	 * A visitor over a caster's magic items. 0x8 on 1.10.163 and VR; 0x10 on 1.10.984 and later (its sized delete), so a
-	 * functor a mod derives from it must not put its own fields at 08 there.
+	 * A visitor over a caster's magic items. It takes 0x10 bytes on every version, not the 8 declared: a functor a mod derives
+	 * from it must leave 08 alone and start it as zero.
 	 */
 	class __declspec(novtable) MagicItemTraversalFunctor
 	{

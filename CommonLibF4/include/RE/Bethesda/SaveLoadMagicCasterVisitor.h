@@ -3,8 +3,8 @@
 namespace RE
 {
 	/**
-	 * A class of the engine's. 0x8 on 1.10.163 and VR; 0x18 on 1.10.984 and later (its sized delete), so a class a mod
-	 * derives from it must not put its own fields at 08 there.
+	 * A class of the engine's. It takes 0x18 bytes on every version, not the 8 declared: the actor is at 08 and a mask of its
+	 * casters in the byte at 10. A class a mod derives from it must leave both alone.
 	 */
 	class __declspec(novtable) SaveLoadMagicCasterVisitor
 	{
