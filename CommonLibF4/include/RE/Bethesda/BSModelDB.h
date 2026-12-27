@@ -1,15 +1,24 @@
 #pragma once
 
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSQueuedResourceCollectionBase.h"
 #include "RE/Bethesda/BSResource.h"
 #include "RE/Bethesda/BSResource/BSResourceEnums.h"
 #include "RE/Bethesda/BSResource/Entry.h"
+#include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/NetImmerse/NiNode.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BGSArtObject;
+	class NiAVObject;
+	class QueuedHead;
+	class TESBoundObject;
+	class TESForm;
+	class TESObjectREFR;
+
 	class NiNode;
 
 	class TESModel;
@@ -251,7 +260,7 @@ namespace RE
 	namespace AnimationSystemUtils
 	{
 		/**
-		 * A TESModelDB::TESQueuedHandles of the engine's. Its fields are not mapped.
+		 * A TESModelDB::TESQueuedHandles of the engine's.
 		 */
 		class __declspec(novtable) TESModelAndAnimationHandles :
 			public TESModelDB::TESQueuedHandles  // 00
@@ -261,13 +270,14 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::AnimationSystemUtils__TESModelAndAnimationHandles };
 
 			// members
-			std::uint8_t unkD0[0x10];  // D0
+			void* arg;       // D0 - for callback
+			void* callback;  // D8
 		};
 		static_assert(sizeof(TESModelAndAnimationHandles) == 0xE0);
 	}
 
 	/**
-	 * A BSQueuedResourceCollection of the engine's. Its fields are not mapped.
+	 * A BSQueuedResourceCollection of the engine's.
 	 */
 	class __declspec(novtable) BGSArtObjectCloneTask :
 		public BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>  // 00
@@ -277,7 +287,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSArtObjectCloneTask };
 
 		// members
-		std::uint8_t unkB8[0x18];  // B8
+		BGSArtObject*         artObject;  // B8
+		NiPointer<NiAVObject> clone;      // C0
+		std::uint32_t         flags;      // C8
 	};
 	static_assert(sizeof(BGSArtObjectCloneTask) == 0xD0);
 
@@ -296,7 +308,7 @@ namespace RE
 	namespace nsInventory3DManager
 	{
 		/**
-		 * A BSQueuedResourceCollection of the engine's. Its fields are not mapped.
+		 * A BSQueuedResourceCollection of the engine's.
 		 */
 		class __declspec(novtable) NewInventoryMenuItemLoadTask :
 			public BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>  // 00
@@ -306,7 +318,15 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::nsInventory3DManager__NewInventoryMenuItemLoadTask };
 
 			// members
-			std::uint8_t unkB8[0x40];  // B8
+			std::uint64_t   unkB8;                     // B8
+			void*           materialSwapMaterialTask;  // C0 - counted
+			void*           materialSwapTextureTask;   // C8 - counted
+			TESForm*        form;                      // D0
+			TESBoundObject* object;                    // D8
+			TESObjectREFR*  tempRef;                   // E0
+			float           alpha;                     // E8
+			std::uint32_t   uniqueID;                  // EC
+			std::uint32_t   count;                     // F0
 		};
 		static_assert(sizeof(NewInventoryMenuItemLoadTask) == 0xF8);
 	}
@@ -346,7 +366,7 @@ namespace RE
 	static_assert(sizeof(QueuedModel) == 0xD8);
 
 	/**
-	 * A QueuedModel of the engine's. Its fields are not mapped.
+	 * A QueuedModel of the engine's.
 	 */
 	class __declspec(novtable) QueuedReference :
 		public QueuedModel  // 00
@@ -362,7 +382,13 @@ namespace RE
 		virtual void Unk_1B();  // 1B - QueuedReference::BackgroundClone
 
 		// members
-		std::uint8_t unkD8[0x250];  // D8
+		BSStaticStringT<260>  projectsToLoad[2];    // D8 - the animation projects of the reference
+		ObjectRefHandle       ref;                  // 308
+		NiPointer<NiAVObject> cloned3D;             // 310
+		void*                 attachDistant3DTask;  // 318 - counted
+		std::uint32_t         waitCount;            // 320 - 1 when made; the task's work is done when it reaches 0
+		bool                  queuedAnimations;     // 324
+		bool                  queuedSwapTextures;   // 325
 	};
 	static_assert(sizeof(QueuedReference) == 0x328);
 
@@ -394,7 +420,7 @@ namespace RE
 	static_assert(sizeof(QueuedAnimationObject) == 0xE0);
 
 	/**
-	 * A QueuedActor of the engine's. Its fields are not mapped.
+	 * A QueuedActor of the engine's.
 	 */
 	class __declspec(novtable) QueuedCharacter :
 		public QueuedActor  // 00
@@ -404,7 +430,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::QueuedCharacter };
 
 		// members
-		std::uint8_t unk328[0x8];  // 328
+		NiPointer<QueuedHead> queuedHead;  // 328
 	};
 	static_assert(sizeof(QueuedCharacter) == 0x330);
 

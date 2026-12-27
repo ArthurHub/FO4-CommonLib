@@ -1,14 +1,18 @@
 #pragma once
 
 #include "RE/Bethesda/BSShader.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/ImageSpaceEffect.h"
+#include "RE/NetImmerse/NiColor.h"
 
 namespace RE
 {
+	class BSShadowFrustumLight;
+
 	class NiCamera;
 
 	/**
-	 * A BSShader of the engine's. Its fields are not mapped.
+	 * A BSShader of the engine's.
 	 * From 1.10.984 on BSShader is 0x78 larger and ImageSpaceEffect 0x78 further: the flat build
 	 * has 1.10.163's layout, so a cast to ImageSpaceEffect is wrong on 1.10.984 and later.
 	 */
@@ -28,7 +32,14 @@ namespace RE
 		virtual void Unk_11();                       // 11
 
 		// members
-		std::uint8_t unk1C8[0x78];  // 1C8
+		const char*           techniqueName;         // 1C8
+		const char*           shaderFileName;        // 1D0
+		std::uint32_t         unk1D8;                // 1D8
+		std::uint8_t          unk1DC;                // 1DC
+		BSTArray<const char*> vertexConstantNames;   // 1E0
+		BSTArray<const char*> pixelConstantNames;    // 1F8 - a compute shader's too
+		BSTArray<const char*> textureNames;          // 210
+		BSTArray<const char*> unorderedAccessNames;  // 228
 	};
 	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSShader is larger there
 	static_assert(sizeof(BSImagespaceShader) == 0x240);
@@ -1235,7 +1246,7 @@ namespace RE
 	static_assert(sizeof(BSImagespaceShaderHUDGlassDropShadow) == 0x240);
 
 	/**
-	 * A BSImagespaceShader of the engine's. Its fields are not mapped.
+	 * A BSImagespaceShader of the engine's.
 	 */
 	class __declspec(novtable) BSImagespaceShaderHUDGlassMarkers :
 		public BSImagespaceShader  // 00
@@ -1245,7 +1256,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderHUDGlassMarkers };
 
 		// members
-		std::uint8_t unk240[0x20];  // 240
+		void*    texture;   // 240
+		float    scale[2];  // 248
+		NiColorA color;     // 250
 	};
 	// 0x260 on 1.10.163, 0x2D8 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderHUDGlassMarkers) == 0x260);
@@ -1263,7 +1276,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSImagespaceShader of the engine's. Its fields are not mapped.
+	 * A BSImagespaceShader of the engine's.
 	 */
 	class __declspec(novtable) BSImagespaceShaderLensFlare :
 		public BSImagespaceShader  // 00
@@ -1283,7 +1296,12 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk240[0x110];  // 240
+		ImageSpaceShaderParam param;             // 240
+		ImageSpaceTexture     renderTarget;      // 2D0
+		ImageSpaceTexture     lensFlareTexture;  // 2F8
+		ImageSpaceTexture     depthTexture;      // 320
+		float                 angle;             // 348
+		float                 alignment;         // 34C
 	};
 	// 0x350 on 1.10.163, 0x3C8 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderLensFlare) == 0x350);
@@ -1929,7 +1947,7 @@ namespace RE
 	static_assert(sizeof(BSImagespaceShaderVLSComposite) == 0x240);
 
 	/**
-	 * A BSImagespaceShader of the engine's. Its fields are not mapped.
+	 * A BSImagespaceShader of the engine's.
 	 */
 	class __declspec(novtable) BSImagespaceShaderVLSScatterAccum :
 		public BSImagespaceShader  // 00
@@ -1939,13 +1957,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderVLSScatterAccum };
 
 		// members
-		std::uint8_t unk240[0x8];  // 240
+		BSShadowFrustumLight* light;  // 240 - whose rays are drawn
 	};
 	// 0x248 on 1.10.163, 0x2C0 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderVLSScatterAccum) == 0x248);
 
 	/**
-	 * A BSImagespaceShader of the engine's. Its fields are not mapped.
+	 * A BSImagespaceShader of the engine's.
 	 */
 	class __declspec(novtable) BSImagespaceShaderVLSSliceCoord :
 		public BSImagespaceShader  // 00
@@ -1955,13 +1973,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderVLSSliceCoord };
 
 		// members
-		std::uint8_t unk240[0x8];  // 240
+		BSShadowFrustumLight* light;  // 240
 	};
 	// 0x248 on 1.10.163, 0x2C0 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderVLSSliceCoord) == 0x248);
 
 	/**
-	 * A BSImagespaceShader of the engine's. Its fields are not mapped.
+	 * A BSImagespaceShader of the engine's.
 	 */
 	class __declspec(novtable) BSImagespaceShaderVLSSliceInterp :
 		public BSImagespaceShader  // 00
@@ -1971,7 +1989,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderVLSSliceInterp };
 
 		// members
-		std::uint8_t unk240[0x8];  // 240
+		BSShadowFrustumLight* light;  // 240
 	};
 	// 0x248 on 1.10.163, 0x2C0 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderVLSSliceInterp) == 0x248);
@@ -1990,7 +2008,7 @@ namespace RE
 	static_assert(sizeof(BSImagespaceShaderVLSSliceScatterInterp) == 0x240);
 
 	/**
-	 * A BSImagespaceShader of the engine's. Its fields are not mapped.
+	 * A BSImagespaceShader of the engine's.
 	 */
 	class __declspec(novtable) BSImagespaceShaderVLSSliceScatterRay :
 		public BSImagespaceShader  // 00
@@ -2000,13 +2018,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderVLSSliceScatterRay };
 
 		// members
-		std::uint8_t unk240[0x8];  // 240
+		BSShadowFrustumLight* light;  // 240 - whose rays are drawn
 	};
 	// 0x248 on 1.10.163, 0x2C0 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderVLSSliceScatterRay) == 0x248);
 
 	/**
-	 * A BSImagespaceShader of the engine's. Its fields are not mapped.
+	 * A BSImagespaceShader of the engine's.
 	 */
 	class __declspec(novtable) BSImagespaceShaderVLSSliceStencil :
 		public BSImagespaceShader  // 00
@@ -2016,7 +2034,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderVLSSliceStencil };
 
 		// members
-		std::uint8_t unk240[0x8];  // 240
+		BSShadowFrustumLight* light;  // 240
 	};
 	// 0x248 on 1.10.163, 0x2C0 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderVLSSliceStencil) == 0x248);

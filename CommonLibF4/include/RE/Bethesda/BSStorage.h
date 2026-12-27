@@ -5,6 +5,13 @@
 #include "RE/Bethesda/MemoryManager.h"
 namespace RE
 {
+	namespace BSScript
+	{
+		class IVirtualMachine;
+	}
+
+	class BGSSaveLoadFile;
+
 	namespace BSStorageDefs
 	{
 		enum class ErrorCode;
@@ -85,7 +92,7 @@ namespace RE
 	}
 
 	/**
-	 * A BSStorage of the engine's. Its fields are not mapped.
+	 * Keeps only the position: what is written to it is counted, not kept.
 	 */
 	class __declspec(novtable) BSCounterStorage :
 		public BSStorage  // 00
@@ -95,12 +102,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSCounterStorage };
 
 		// members
-		std::uint8_t unk20[0x10];  // 20
+		std::uint64_t bufferSize;       // 20
+		std::uint64_t currentPosition;  // 28
 	};
 	static_assert(sizeof(BSCounterStorage) == 0x30);
 
 	/**
-	 * A BSStorage of the engine's. Its fields are not mapped.
+	 * A BSStorage of the engine's.
 	 */
 	class __declspec(novtable) LoadStorageWrapper :
 		public BSStorage  // 00
@@ -110,12 +118,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::LoadStorageWrapper };
 
 		// members
-		std::uint8_t unk20[0x10];  // 20
+		BGSSaveLoadFile* file;           // 20
+		std::uint32_t    startPosition;  // 28 - where in the file the storage begins
 	};
 	static_assert(sizeof(LoadStorageWrapper) == 0x30);
 
 	/**
-	 * A BSStorage of the engine's. Its fields are not mapped.
+	 * A BSStorage of the engine's.
 	 */
 	class __declspec(novtable) SaveStorageWrapper :
 		public BSStorage  // 00
@@ -125,14 +134,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::SaveStorageWrapper };
 
 		// members
-		std::uint8_t unk20[0x10];  // 20
+		BGSSaveLoadFile* file;           // 20
+		std::uint32_t    startPosition;  // 28 - where in the file the storage begins
 	};
 	static_assert(sizeof(SaveStorageWrapper) == 0x30);
 
 	namespace GameScript
 	{
 		/**
-		 * A class of the engine's. Its fields are not mapped.
+		 * A class of the engine's.
 		 */
 		class __declspec(novtable) TeleportEventHandler :
 			public BSTSingletonSDM<GameScript::TeleportEventHandler>  // 08
@@ -145,7 +155,8 @@ namespace RE
 			virtual void Unk_00();  // 00
 
 			// members
-			std::uint64_t unk10[0x5];  // 10
+			BSScript::IVirtualMachine* vm;              // 10
+			std::uint64_t              broadcaster[4];  // 18 - a lock and the BSTArray of the script objects that want the event
 		};
 		static_assert(sizeof(TeleportEventHandler) == 0x38);
 	}

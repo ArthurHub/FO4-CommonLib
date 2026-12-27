@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	class BGSTerrainNode;
+
 	/**
 	 * A class of the engine's.
 	 */
@@ -22,7 +24,7 @@ namespace RE
 	static_assert(sizeof(BGSQueuedTerrainUpdate) == 0x8);
 
 	/**
-	 * A BGSQueuedTerrainUpdate of the engine's. Its fields are not mapped.
+	 * A BGSQueuedTerrainUpdate of the engine's.
 	 */
 	class __declspec(novtable) BGSQueuedObjectDowngrade :
 		public BGSQueuedTerrainUpdate  // 00
@@ -32,12 +34,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSQueuedObjectDowngrade };
 
 		// members
-		std::uint8_t unk08[0x18];  // 08
+		BGSTerrainNode* node;      // 08
+		std::uint32_t   unk10;     // 10 - 2 when made
+		bool            invalid;   // 14
+		void*           newBlock;  // 18 - a handle into BGSBtoDB
 	};
 	static_assert(sizeof(BGSQueuedObjectDowngrade) == 0x20);
 
 	/**
-	 * A BGSQueuedTerrainUpdate of the engine's. Its fields are not mapped.
+	 * A BGSQueuedTerrainUpdate of the engine's.
 	 */
 	class __declspec(novtable) BGSQueuedTerrainDowngrade :
 		public BGSQueuedTerrainUpdate  // 00
@@ -47,12 +52,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSQueuedTerrainDowngrade };
 
 		// members
-		std::uint8_t unk08[0x18];  // 08
+		BGSTerrainNode* node;      // 08
+		std::uint32_t   unk10;     // 10 - 1 when made
+		bool            invalid;   // 14
+		void*           newChunk;  // 18 - a handle
 	};
 	static_assert(sizeof(BGSQueuedTerrainDowngrade) == 0x20);
 
 	/**
-	 * A BGSQueuedTerrainUpdate of the engine's. Its fields are not mapped.
+	 * A BGSQueuedTerrainUpdate of the engine's.
 	 */
 	class __declspec(novtable) BGSQueuedTerrainUpgrade :
 		public BGSQueuedTerrainUpdate  // 00
@@ -62,7 +70,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSQueuedTerrainUpgrade };
 
 		// members
-		std::uint8_t unk08[0x30];  // 08
+		BGSTerrainNode* node;          // 08
+		std::uint32_t   unk10;         // 10 - 1 when made
+		bool            invalid;       // 14
+		void*           newChunks[4];  // 18 - for each child of the node a handle
 	};
 	static_assert(sizeof(BGSQueuedTerrainUpgrade) == 0x38);
 
@@ -78,7 +89,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSQueuedObjectInitialLoad };
 
 		// members
-		std::uint8_t unk08[0x18];  // 08
+		BGSTerrainNode* node;      // 08
+		std::uint64_t   unk10;     // 10
+		void*           newBlock;  // 18 - a handle into BGSBtoDB
 	};
 	static_assert(sizeof(BGSQueuedObjectInitialLoad) == 0x20);
 
@@ -94,7 +107,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSQueuedObjectUpgrade };
 
 		// members
-		std::uint8_t unk08[0x38];  // 08
+		BGSTerrainNode* node;             // 08
+		std::uint32_t   unk10;            // 10 - 2 when made
+		bool            invalid;          // 14
+		void*           newBlocks[4];     // 18 - for each child of the node a handle into BGSBtoDB
+		bool            blockMissing[4];  // 38 - the request failed
 	};
 	static_assert(sizeof(BGSQueuedObjectUpgrade) == 0x40);
 
@@ -110,7 +127,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSQueuedTerrainInitialLoad };
 
 		// members
-		std::uint8_t unk08[0x18];  // 08
+		BGSTerrainNode* node;      // 08
+		std::uint64_t   unk10;     // 10
+		void*           newChunk;  // 18 - a handle
 	};
 	static_assert(sizeof(BGSQueuedTerrainInitialLoad) == 0x20);
 }

@@ -277,16 +277,15 @@ namespace RE
 		// members
 		hkbCharacter                 character;                      // 1C8
 		BSTArray<BSFlattenedBoneRef> boneNodes;                      // 2A0 - the character's animation skeleton's bones in target (BShkbUtils::CreateBoneMapping)
-		BSTArray<void*>              unk2B8;                         // 2B8
-		BSTArray<void*>              unk2D0;                         // 2D0
-		BSTSmallArray<void*, 1>      unk2E8;                         // 2E8
-		BSTSmallArray<void*, 3>      unk300;                         // 300
-		BSTSmallArray<void*, 3>      unk328;                         // 328
-		float                        unk350;                         // 350 - -FLT_MAX at first, counts down by UpdateImpl's step
-		float                        unk354;                         // 354 - as unk350
+		BSTArray<void*>              nonTransformControllers;        // 2B8 - BShkNonTransformControllers: what the graph animates besides bones
+		BSTArray<void*>              boneLODs;                       // 2D0 - a bone count for each distance; the elements aren't pointers
+		BSTSmallArray<void*, 1>      loadedEventPayloads;            // 2E8 - counted hkbEventPayloads
+		BSTSmallArray<void*, 3>      stateQueue;                     // 300 - the states PopiState takes from; the elements aren't pointers
+		BSTSmallArray<void*, 3>      speedContourQueue;              // 328 - what PushSpeedContour was given; the elements aren't pointers
+		float                        interpolationTimeOffsets[2];    // 350 - how far output and lastOutput are away; -FLT_MAX at first, counted down by UpdateImpl's step
 		BSSpinLock                   swapDataLock;                   // 358
 		BSFixedString                projectName;                    // 360
-		std::uint64_t                unk368;                         // 368
+		void*                        projectHandle;                  // 368 - a handle into BShkbHkxDB
 		void*                        projectDBData;                  // 370 - a BShkbHkxDB::ProjectDBData
 		hkbBehaviorGraph*            behaviorGraph;                  // 378 - counted
 		TESObjectREFR*               holder;                         // 380 - the reference whose graph it is; null for a SimpleAnimationGraphManagerHolder's

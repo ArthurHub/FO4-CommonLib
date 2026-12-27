@@ -1,8 +1,11 @@
 #pragma once
 
 #include "RE/Bethesda/Archive2.h"
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSResource/BSResourceEnums.h"
 #include "RE/Bethesda/BSResource/Entry.h"
+#include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
@@ -16,7 +19,7 @@ namespace RE
 
 	class BSTriShape;
 	/**
-	 * A QueuedFile of the engine's. Its fields are not mapped.
+	 * A QueuedFile of the engine's.
 	 */
 	class __declspec(novtable) BSQueuedResourceCollectionBase :
 		public QueuedFile,                            // 00
@@ -37,7 +40,9 @@ namespace RE
 		virtual void DoForceLoad();             // 14 - PDB: BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::DoForceLoad(void)
 
 		// members
-		std::uint8_t unk78[0x10];  // 78
+		std::uint32_t busyCount;        // 78 - the resources that aren't loaded yet
+		std::uint32_t collectionState;  // 7C - 5 when made
+		bool          warnOnError;      // 80
 	};
 	static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x88);
 
@@ -118,7 +123,7 @@ namespace RE
 	}
 
 	/**
-	 * A BShkbHkxDB::QueuedHandles of the engine's. Its fields are not mapped.
+	 * A BShkbHkxDB::QueuedHandles of the engine's.
 	 */
 	class __declspec(novtable) IAnimationGraphManagerLoadingTask :
 		public BShkbHkxDB::QueuedHandles  // 00
@@ -132,7 +137,8 @@ namespace RE
 		virtual void ReportTaskFinished();  // 17 - PDB: SimpleAnimationGraphManagerLoadingTask::ReportTaskFinished(void)
 
 		// members
-		std::uint8_t unkE0[0x238];  // E0
+		BSStaticStringT<260> projects[2];   // E0
+		std::uint32_t        projectCount;  // 310
 	};
 	static_assert(sizeof(IAnimationGraphManagerLoadingTask) == 0x318);
 
@@ -279,7 +285,7 @@ namespace RE
 	namespace nsInventory3DManager
 	{
 		/**
-		 * A BSQueuedResourceCollection of the engine's. Its fields are not mapped.
+		 * A BSQueuedResourceCollection of the engine's.
 		 */
 		class __declspec(novtable) NewInventoryMenuItemMaterialSwapMaterialLoadTask :
 			public BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>  // 00
@@ -289,7 +295,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::nsInventory3DManager__NewInventoryMenuItemMaterialSwapMaterialLoadTask };
 
 			// members
-			std::uint8_t unkB8[0x18];  // B8
+			BSTArray<BSFixedString> materialsToLoad;  // B8
 		};
 		static_assert(sizeof(NewInventoryMenuItemMaterialSwapMaterialLoadTask) == 0xD0);
 	}
