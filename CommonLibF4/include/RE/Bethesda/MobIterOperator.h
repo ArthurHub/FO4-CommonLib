@@ -3,8 +3,7 @@
 namespace RE
 {
 	/**
-	 * A class of the engine's. 0x8 on 1.10.163 and VR; 0x10 on 1.10.984 and later (its sized delete), so a class a mod
-	 * derives from it must not put its own fields at 08 there.
+	 * What ProcessLists::IterateMobs calls for each actor in one of ProcessLists' four arrays.
 	 */
 	class __declspec(novtable) MobIterOperator
 	{
@@ -15,8 +14,11 @@ namespace RE
 		// add
 		virtual ~MobIterOperator();  // 00
 		virtual void Operate();      // 01 - PDB: _Script::ResetDialogueFlags_::_2_::MobDialogueFlagResetter::Operate
+
+		// members
+		std::int32_t listIndex{ 0 };  // 08 - which of the four arrays, 0 to 3; the actors in high process are in 0
 	};
-	static_assert(sizeof(MobIterOperator) == 0x8);
+	static_assert(sizeof(MobIterOperator) == 0x10);
 
 	/**
 	 * A MobIterOperator of the engine's, 0x148 with the same offsets and size on all four runtimes. Its fields are not mapped.
@@ -29,7 +31,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HighActorCuller };
 
 		// members
-		std::uint8_t unk08[0x140];  // 08
+		std::uint8_t unk10[0x138];  // 10
 	};
 	static_assert(sizeof(HighActorCuller) == 0x148);
 }

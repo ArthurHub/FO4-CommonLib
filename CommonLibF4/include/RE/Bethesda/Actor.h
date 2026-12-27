@@ -5792,7 +5792,7 @@ namespace RE
 	static_assert(sizeof(AIProcess::PendingActorHeadData) == 0x90);
 
 	/**
-	 * A class of the engine's.
+	 * A part of an actor's AimModel with an update of its own. AimModelPlayerComponent, the player's, is one.
 	 */
 	class __declspec(novtable) AimModel::Component
 	{
@@ -5804,8 +5804,11 @@ namespace RE
 		virtual ~Component();   // 00
 		virtual void Update();  // 01 - PDB: AimModelPlayerComponent::Update(float)
 		virtual void Unk_02();  // 02
+
+		// members
+		AimModel* aimModel{ nullptr };  // 08 - the model it belongs to
 	};
-	static_assert(sizeof(AimModel::Component) == 0x8);
+	static_assert(sizeof(AimModel::Component) == 0x10);
 
 	/**
 	 * A Actor::ForEachSpellVisitor of the engine's. Its fields are not mapped.
