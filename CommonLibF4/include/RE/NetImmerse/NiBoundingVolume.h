@@ -1,5 +1,9 @@
 #pragma once
 
+#include "RE/NetImmerse/NiPlane.h"
+#include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiTArray.h"
+
 namespace RE
 {
 	/**
@@ -27,7 +31,7 @@ namespace RE
 	static_assert(sizeof(NiBoundingVolume) == 0x8);
 
 	/**
-	 * A NiBoundingVolume of the engine's. Its fields are not mapped.
+	 * A NiBoundingVolume of the engine's.
 	 */
 	class __declspec(novtable) NiBoxBV :
 		public NiBoundingVolume  // 00
@@ -37,12 +41,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiBoxBV };
 
 		// members
-		std::uint8_t unk08[0x40];  // 08
+		NiPoint3 center;      // 08
+		NiPoint3 axes[3];     // 14
+		float    extents[3];  // 38
 	};
 	static_assert(sizeof(NiBoxBV) == 0x48);
 
 	/**
-	 * A NiBoundingVolume of the engine's. Its fields are not mapped.
+	 * A NiBoundingVolume of the engine's.
 	 */
 	class __declspec(novtable) NiCapsuleBV :
 		public NiBoundingVolume  // 00
@@ -52,12 +58,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiCapsuleBV };
 
 		// members
-		std::uint8_t unk08[0x38];  // 08
+		NiPoint3 center;     // 08
+		NiPoint3 axis;       // 14
+		float    extent;     // 20
+		NiPoint3 start;      // 24 - of the segment center - axis * extent to center + axis * extent
+		NiPoint3 direction;  // 30 - to its end, not of length 1
+		float    radius;     // 3C
 	};
 	static_assert(sizeof(NiCapsuleBV) == 0x40);
 
 	/**
-	 * A NiBoundingVolume of the engine's. Its fields are not mapped.
+	 * A NiBoundingVolume of the engine's.
 	 */
 	class __declspec(novtable) NiHalfSpaceBV :
 		public NiBoundingVolume  // 00
@@ -67,12 +78,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiHalfSpaceBV };
 
 		// members
-		std::uint8_t unk08[0x20];  // 08
+		NiPlane  plane;   // 08
+		NiPoint3 center;  // 18
 	};
 	static_assert(sizeof(NiHalfSpaceBV) == 0x28);
 
 	/**
-	 * A NiBoundingVolume of the engine's. Its fields are not mapped.
+	 * A NiBoundingVolume of the engine's.
 	 */
 	class __declspec(novtable) NiSphereBV :
 		public NiBoundingVolume  // 00
@@ -82,12 +94,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiSphereBV };
 
 		// members
-		std::uint8_t unk08[0x10];  // 08
+		NiPoint3 center;  // 08
+		float    radius;  // 14
 	};
 	static_assert(sizeof(NiSphereBV) == 0x18);
 
 	/**
-	 * A NiBoundingVolume of the engine's. Its fields are not mapped.
+	 * A NiBoundingVolume of the engine's.
 	 */
 	class __declspec(novtable) NiUnionBV :
 		public NiBoundingVolume  // 00
@@ -97,7 +110,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiUnionBV };
 
 		// members
-		std::uint8_t unk08[0x20];  // 08
+		NiTPrimitiveArray<NiBoundingVolume*> volumes;               // 08
+		std::uint32_t                        whichObjectIntersect;  // 20
 	};
 	static_assert(sizeof(NiUnionBV) == 0x28);
 }

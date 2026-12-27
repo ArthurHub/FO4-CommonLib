@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
@@ -10,11 +11,16 @@
 #include "RE/NetImmerse/NiObject.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiQuaternion.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTCollection.h"
 #include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
+	class BSFaceGenModel;
+	class BSFurnitureMarker;
+	class BSShaderMaterial;
+
 	class TESRace;
 	class NiTransform;
 	enum class SEX : std::uint32_t;
@@ -374,7 +380,7 @@ namespace RE
 	static_assert(sizeof(NiTextKeyExtraData) == 0x28);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BSBoneLODExtraData :
 		public NiExtraData  // 00
@@ -383,8 +389,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSBoneLODExtraData };
 		static constexpr auto VTABLE{ VTABLE::BSBoneLODExtraData };
 
+		struct BoneLOD
+		{
+		public:
+			// members
+			std::uint32_t distance;  // 00
+			BSFixedString boneName;  // 08
+		};
+		static_assert(sizeof(BoneLOD) == 0x10);
+
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<BoneLOD> bones;  // 18
 	};
 	static_assert(sizeof(BSBoneLODExtraData) == 0x30);
 
@@ -404,7 +419,7 @@ namespace RE
 	static_assert(sizeof(BSBoneMap) == 0x48);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BSDismembermentExtraData :
 		public NiExtraData  // 00
@@ -414,12 +429,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSDismembermentExtraData };
 
 		// members
-		std::uint8_t unk18[0x180];  // 18
+		BSTArray<NiPointer<NiAVObject>> limbObjects[16];  // 18 - what each limb was cut into
 	};
 	static_assert(sizeof(BSDismembermentExtraData) == 0x198);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * On each piece a cut body is made of: which limb it belongs to and which part of the cut it is.
 	 */
 	class __declspec(novtable) BSDismembermentLimbExtraData :
 		public NiExtraData  // 00
@@ -429,7 +444,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSDismembermentLimbExtraData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::int32_t  limb;          // 18 - a BGSBodyPartDefs::LIMB_ENUM
+		std::uint32_t geometryType;  // 1C
 	};
 	static_assert(sizeof(BSDismembermentLimbExtraData) == 0x20);
 
@@ -506,7 +522,7 @@ namespace RE
 	static_assert(sizeof(BSFaceGenBaseMorphExtraData) == 0x28);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BSFaceGenModelExtraData :
 		public NiExtraData  // 00
@@ -516,12 +532,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSFaceGenModelExtraData };
 
 		// members
-		std::uint8_t unk18[0x408];  // 18
+		NiPointer<BSFaceGenModel> model;           // 18
+		BSFixedString             boneNames[128];  // 20
 	};
 	static_assert(sizeof(BSFaceGenModelExtraData) == 0x420);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BSFurnitureMarkerNode :
 		public NiExtraData  // 00
@@ -531,12 +548,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSFurnitureMarkerNode };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<BSFurnitureMarker> markers;  // 18
 	};
 	static_assert(sizeof(BSFurnitureMarkerNode) == 0x30);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * How the inventory shows the model: turned and zoomed.
 	 */
 	class __declspec(novtable) BSInvMarker :
 		public NiExtraData  // 00
@@ -546,12 +563,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSInvMarker };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		float         zoom;       // 18
+		std::uint16_t rotationX;  // 1C - in thousandths of a radian
+		std::uint16_t rotationY;  // 1E
+		std::uint16_t rotationZ;  // 20
 	};
 	static_assert(sizeof(BSInvMarker) == 0x28);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BSNonUniformScaleExtraData :
 		public NiExtraData  // 00
@@ -562,12 +582,12 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSNonUniformScaleExtraData };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		NiPoint3 scale;  // 18
 	};
 	static_assert(sizeof(BSNonUniformScaleExtraData) == 0x28);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BSPackedCombinedGeomDataExtra :
 		public NiExtraData  // 00
@@ -653,7 +673,13 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk18[0x98];  // 18
+		std::uint8_t  unk18[0x60];           // 18
+		std::uint8_t  unk78[0x18];           // 78 - an array of 0x20 bytes for each shape
+		std::uint64_t vertexDesc;            // 90
+		std::uint32_t totalVerts;            // 98
+		std::uint32_t totalPrims;            // 9C
+		float         extraLeafAnimData[2];  // A0
+		bool          ownShapeData;          // A8
 	};
 	static_assert(sizeof(BSPackedCombinedGeomDataExtra) == 0xB0);
 
@@ -673,7 +699,7 @@ namespace RE
 	static_assert(sizeof(BSPackedCombinedSharedGeomDataExtra) == 0xB8);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A copy of a mesh's positions and triangles in main memory, for the code that has to read them.
 	 */
 	class __declspec(novtable) BSPositionData :
 		public NiExtraData  // 00
@@ -698,7 +724,11 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		std::uint16_t* data;              // 18 - half floats: the positions, the normals, then the indices
+		std::uint16_t* skinningData;      // 20
+		std::uint32_t  dataSize;          // 28 - in 16-bit values
+		std::uint32_t  skinningDataSize;  // 2C
+		std::uint32_t  dataRefCount;      // 30 - the users of the data, not of this object
 	};
 	static_assert(sizeof(BSPositionData) == 0x38);
 
@@ -718,7 +748,7 @@ namespace RE
 	static_assert(sizeof(BSSegmentDataStorage) == 0x20);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BSShaderMaterialExtraData :
 		public NiExtraData  // 00
@@ -728,12 +758,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSShaderMaterialExtraData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSShaderMaterial* material;  // 18 - owned
 	};
 	static_assert(sizeof(BSShaderMaterialExtraData) == 0x20);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * On the root of the blood on the screen that one hit made.
 	 */
 	class __declspec(novtable) BSSplatterExtraData :
 		public NiExtraData  // 00
@@ -742,13 +772,24 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSSplatterExtraData };
 		static constexpr auto VTABLE{ VTABLE::BSSplatterExtraData };
 
+		struct SplatterData
+		{
+		public:
+			// members
+			float         elapsed;   // 00
+			float         duration;  // 04
+			float         alpha;     // 08
+			std::uint32_t count;     // 0C
+		};
+		static_assert(sizeof(SplatterData) == 0x10);
+
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		SplatterData data;  // 18
 	};
 	static_assert(sizeof(BSSplatterExtraData) == 0x28);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BSTransformExtra :
 		public NiExtraData  // 00
@@ -758,7 +799,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSTransformExtra };
 
 		// members
-		std::uint8_t unk18[0x48];  // 18
+		std::uint64_t pad18;      // 18
+		NiTransform   transform;  // 20
 	};
 	static_assert(sizeof(BSTransformExtra) == 0x60);
 
@@ -807,7 +849,7 @@ namespace RE
 	static_assert(sizeof(NiStringsExtraData) == 0x28);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) NiSwitchStringExtraData :
 		public NiExtraData  // 00
@@ -817,12 +859,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiSwitchStringExtraData };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		std::uint32_t stringCount;  // 18
+		char**        strings;      // 20
+		std::int32_t  index;        // 28
 	};
 	static_assert(sizeof(NiSwitchStringExtraData) == 0x30);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) NiVectorExtraData :
 		public NiExtraData  // 00
@@ -832,7 +876,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiVectorExtraData };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		float vector[4];  // 18
 	};
 	static_assert(sizeof(NiVectorExtraData) == 0x28);
 
@@ -867,7 +911,7 @@ namespace RE
 		static_assert(sizeof(Parent) == 0x38);
 
 		/**
-		 * A NiExtraData of the engine's. Its fields are not mapped.
+		 * A NiExtraData of the engine's.
 		 */
 		class __declspec(novtable) ChildOrigin :
 			public NiExtraData  // 00
@@ -877,7 +921,11 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSConnectPoint__ChildOrigin };
 
 			// members
-			std::uint8_t unk18[0x18];  // 18
+			bool          isBoneRef;  // 18 - origin isn't counted
+			NiNode*       origin;     // 20
+			std::uint32_t id;         // 28
+			std::uint8_t  index;      // 2C
+			bool          keptBones;  // 2D
 		};
 		static_assert(sizeof(ChildOrigin) == 0x30);
 
@@ -898,7 +946,7 @@ namespace RE
 	namespace BSConnectPoint
 	{
 		/**
-		 * A NiExtraData of the engine's. Its fields are not mapped.
+		 * A NiExtraData of the engine's.
 		 */
 		class __declspec(novtable) Children :
 			public NiExtraData  // 00
@@ -908,7 +956,8 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSConnectPoint__Children };
 
 			// members
-			std::uint8_t unk18[0x20];  // 18
+			BSTArray<BSFixedString> childNames;  // 18 - the connect points of the parent it can go to
+			bool                    skinned;     // 30
 		};
 		static_assert(sizeof(Children) == 0x38);
 	}
@@ -982,7 +1031,7 @@ namespace RE
 	}
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BSBehaviorGraphExtraData :
 		public NiExtraData  // 00
@@ -992,12 +1041,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSBehaviorGraphExtraData };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		BSFixedString behaviorGraphFile;     // 18
+		bool          controlsBaseSkeleton;  // 20
 	};
 	static_assert(sizeof(BSBehaviorGraphExtraData) == 0x28);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BGSRetargetOnDeleteExtraData :
 		public NiExtraData  // 00
@@ -1007,12 +1057,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSRetargetOnDeleteExtraData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ObjectRefHandle ref;     // 18 - its animation graphs are retargeted when the extra data goes
+		bool            active;  // 1C
 	};
 	static_assert(sizeof(BGSRetargetOnDeleteExtraData) == 0x20);
 
 	/**
-	 * A NiExtraData of the engine's. Its fields are not mapped.
+	 * A NiExtraData of the engine's.
 	 */
 	class __declspec(novtable) BGSAddonNodeSoundHandleExtra :
 		public NiExtraData  // 00
@@ -1022,7 +1073,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSAddonNodeSoundHandleExtra };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSSoundHandle soundHandle;  // 18
 	};
 	static_assert(sizeof(BGSAddonNodeSoundHandleExtra) == 0x20);
 }

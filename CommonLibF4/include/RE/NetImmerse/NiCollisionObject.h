@@ -1,9 +1,14 @@
 #pragma once
 
 #include "RE/NetImmerse/NiObject.h"
+#include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
 {
+	class NiBoundingVolume;
+	class NiAVObject;
+	class NiOBBRoot;
+
 	class NiUpdateData;
 
 	class __declspec(novtable) NiCollisionObject :
@@ -48,7 +53,7 @@ namespace RE
 	static_assert(sizeof(NiCollisionObject) == 0x18);
 
 	/**
-	 * A NiCollisionObject of the engine's. Its fields are not mapped.
+	 * A NiCollisionObject of the engine's.
 	 */
 	class __declspec(novtable) NiCollisionData :
 		public NiCollisionObject  // 00
@@ -59,12 +64,27 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiCollisionData };
 
 		// members
-		std::uint8_t unk18[0x60];  // 18
+		NiPoint3          localVelocity;            // 18
+		NiPoint3          worldVelocity;            // 24
+		std::uint32_t     propagationMode;          // 30
+		std::uint32_t     collisionMode;            // 34
+		NiBoundingVolume* modelBound;               // 38
+		NiBoundingVolume* worldBound;               // 40
+		NiOBBRoot*        obbRoot;                  // 48
+		void*             collideCallback;          // 50
+		void*             collideCallbackData;      // 58
+		NiPoint3*         worldVertices;            // 60
+		NiPoint3*         worldNormals;             // 68
+		bool              worldVerticesNeedUpdate;  // 70
+		bool              worldNormalsNeedUpdate;   // 71
+		std::uint16_t     numVertices;              // 72
+		std::uint16_t     numTriangles;             // 74
+		bool              auxCallbacks;             // 76
 	};
 	static_assert(sizeof(NiCollisionData) == 0x78);
 
 	/**
-	 * A NiCollisionObject of the engine's. Its fields are not mapped.
+	 * A NiCollisionObject of the engine's.
 	 */
 	class __declspec(novtable) BSPistonController :
 		public NiCollisionObject  // 00
@@ -74,7 +94,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSPistonController };
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		NiAVObject* upperMountTarget;  // 18
+		const void* upperMountPoint;   // 20 - a BSConnectPoint::Parent
+		float       shaftLength;       // 28
+		float       pistonLength;      // 2C
+		bool        enabled;           // 30
 	};
 	static_assert(sizeof(BSPistonController) == 0x38);
 }

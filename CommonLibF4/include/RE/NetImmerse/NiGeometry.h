@@ -1,11 +1,16 @@
 #pragma once
 
 #include "RE/NetImmerse/NiAVObject.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class NiGeometryData;
+	class NiProperty;
+	class NiSkinInstance;
+
 	/**
-	 * Gamebryo's geometry, which the game still loads beside BSGeometry. Its fields are not mapped.
+	 * Gamebryo's geometry, which the game still loads beside BSGeometry.
 	 */
 	class __declspec(novtable) NiGeometry :
 		public NiAVObject  // 000
@@ -19,7 +24,11 @@ namespace RE
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint8_t pad120[0x40];  // 120 - NiAVObject's FO4VR fields
 #endif
-		std::uint64_t unk120[6];  // 120, VR 160 - the constructor clears all six
+		NiPointer<NiProperty>     properties[2];  // 120, VR 160
+		NiPointer<NiGeometryData> modelData;      // 130, VR 170
+		NiPointer<NiSkinInstance> skinInstance;   // 138, VR 178
+		void*                     rendererData;   // 140, VR 180
+		std::uint64_t             unk148;         // 148, VR 188
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(NiGeometry) == 0x190);
@@ -81,7 +90,7 @@ namespace RE
 #endif
 
 	/**
-	 * A NiTriShape of the engine's. Its fields are not mapped.
+	 * A NiTriShape of the engine's.
 	 */
 	class __declspec(novtable) BSLODTriShape :
 		public NiTriShape  // 00
@@ -91,7 +100,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLODTriShape };
 
 		// members
-		std::uint8_t unk150[0x10];  // 150 (VR 190)
+		std::uint32_t numPrimitives[3];  // 150, VR 190 - that each level of detail adds
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSLODTriShape) == 0x1A0);

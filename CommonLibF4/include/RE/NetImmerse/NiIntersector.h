@@ -1,9 +1,15 @@
 #pragma once
 
+#include "RE/NetImmerse/NiPoint.h"
+
 namespace RE
 {
+	class NiBoxBV;
+	class NiCapsuleBV;
+	class NiSphereBV;
+
 	/**
-	 * A class of the engine's. Its fields are not mapped.
+	 * Finds when and where two moving volumes touch.
 	 */
 	class __declspec(novtable) NiIntersector
 	{
@@ -19,12 +25,20 @@ namespace RE
 		virtual void  ComputeContactInformation();                                            // 04 - PDB: NiBoxSphereIntersector::ComputeContactInformation(NiPoint3&,NiPoint3&)
 
 		// members
-		std::uint8_t unk08[0x38];  // 08
+		float        maxTime;                  // 08
+		float        derivativeTimeStep;       // 0C
+		float        invDerivativeTimeStep;    // 10
+		float        pseudodistanceThreshold;  // 14
+		std::int32_t maxIterations;            // 18
+		std::int32_t intersectionType;         // 1C
+		float        contactTime;              // 20
+		NiPoint3     contactPoint;             // 24
+		NiPoint3     contactNormal;            // 30
 	};
 	static_assert(sizeof(NiIntersector) == 0x40);
 
 	/**
-	 * A NiIntersector of the engine's. Its fields are not mapped.
+	 * A NiIntersector of the engine's.
 	 */
 	class __declspec(novtable) NiBoxSphereIntersector :
 		public NiIntersector  // 00
@@ -34,12 +48,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiBoxSphereIntersector };
 
 		// members
-		std::uint8_t unk40[0x20];  // 40
+		const NiBoxBV*    box;               // 40
+		const NiSphereBV* sphere;            // 48
+		float             invRadiusSqr;      // 50
+		float             boxParameters[3];  // 54
 	};
 	static_assert(sizeof(NiBoxSphereIntersector) == 0x60);
 
 	/**
-	 * A NiIntersector of the engine's. Its fields are not mapped.
+	 * A NiIntersector of the engine's.
 	 */
 	class __declspec(novtable) NiCapsuleCapsuleIntersector :
 		public NiIntersector  // 00
@@ -49,12 +66,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiCapsuleCapsuleIntersector };
 
 		// members
-		std::uint8_t unk40[0x20];  // 40
+		const NiCapsuleBV* capsule0;      // 40
+		const NiCapsuleBV* capsule1;      // 48
+		float              invRadiusSqr;  // 50
+		float              parameter0;    // 54 - where on the capsules' segments the contact is
+		float              parameter1;    // 58
 	};
 	static_assert(sizeof(NiCapsuleCapsuleIntersector) == 0x60);
 
 	/**
-	 * A NiIntersector of the engine's. Its fields are not mapped.
+	 * A NiIntersector of the engine's.
 	 */
 	class __declspec(novtable) NiCapsuleSphereIntersector :
 		public NiIntersector  // 00
@@ -64,12 +85,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiCapsuleSphereIntersector };
 
 		// members
-		std::uint8_t unk40[0x18];  // 40
+		const NiCapsuleBV* capsule;       // 40
+		const NiSphereBV*  sphere;        // 48
+		float              invRadiusSqr;  // 50
+		float              parameter;     // 54
 	};
 	static_assert(sizeof(NiCapsuleSphereIntersector) == 0x58);
 
 	/**
-	 * A NiIntersector of the engine's. Its fields are not mapped.
+	 * A NiIntersector of the engine's.
 	 */
 	class __declspec(novtable) NiCapsuleTriIntersector :
 		public NiIntersector  // 00
@@ -79,12 +103,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiCapsuleTriIntersector };
 
 		// members
-		std::uint8_t unk40[0x38];  // 40
+		const NiCapsuleBV* capsule;         // 40
+		NiPoint3           triangle[3];     // 48 - a corner and the two edges from it
+		float              invRadiusSqr;    // 6C
+		float              edgeParameter0;  // 70
+		float              edgeParameter1;  // 74
 	};
 	static_assert(sizeof(NiCapsuleTriIntersector) == 0x78);
 
 	/**
-	 * A NiIntersector of the engine's. Its fields are not mapped.
+	 * A NiIntersector of the engine's.
 	 */
 	class __declspec(novtable) NiSphereTriIntersector :
 		public NiIntersector  // 00
@@ -94,12 +122,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiSphereTriIntersector };
 
 		// members
-		std::uint8_t unk40[0x38];  // 40
+		const NiSphereBV* sphere;          // 40
+		NiPoint3          triangle[3];     // 48 - a corner and the two edges from it
+		float             invRadiusSqr;    // 6C
+		float             edgeParameter0;  // 70
+		float             edgeParameter1;  // 74
 	};
 	static_assert(sizeof(NiSphereTriIntersector) == 0x78);
 
 	/**
-	 * A NiIntersector of the engine's. Its fields are not mapped.
+	 * A NiIntersector of the engine's.
 	 */
 	class __declspec(novtable) NiBoxCapsuleIntersector :
 		public NiIntersector  // 00
@@ -109,7 +141,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiBoxCapsuleIntersector };
 
 		// members
-		std::uint8_t unk40[0x20];  // 40
+		const NiBoxBV*     box;               // 40
+		const NiCapsuleBV* capsule;           // 48
+		float              invRadiusSqr;      // 50
+		float              boxParameters[3];  // 54
 	};
 	static_assert(sizeof(NiBoxCapsuleIntersector) == 0x60);
 }

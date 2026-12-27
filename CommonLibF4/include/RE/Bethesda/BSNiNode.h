@@ -61,7 +61,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSNiNode of the engine's. Its fields are not mapped.
+	 * A BSNiNode of the engine's.
 	 */
 	class __declspec(novtable) BSRangeNode :
 		public BSNiNode  // 00
@@ -71,7 +71,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSRangeNode };
 
 		// members
-		std::uint8_t unk140[0x10];  // 140 (VR 180)
+		std::uint16_t unk140;    // 140, VR 180
+		std::uint8_t  minValue;  // 142, VR 182 - shown from this value to maxValue, hidden otherwise
+		std::uint8_t  maxValue;  // 143, VR 183
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSRangeNode) == 0x190);

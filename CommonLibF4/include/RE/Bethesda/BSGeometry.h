@@ -9,6 +9,8 @@
 
 namespace RE
 {
+	struct BSShaderProperty;
+
 	class NiShadeProperty;
 	class BSLeafAnimNode;
 	class NiAVObject;
@@ -378,7 +380,7 @@ namespace RE
 #define BSSUBINDEXTRISHAPE_RUNTIME_DATA_CONTENT                                                           \
 	NiPointer<BSGeometrySegmentData> segmentData;       /* 170 (flat) / 1B0 (VR): GetSegmentData */       \
 	BSGraphics::IndexBuffer*         customIndexBuffer; /* 178 (flat) / 1B8 (VR): GetCustomIndexBuffer */ \
-	std::uint32_t                    unk180;            /* 180 (flat) / 1C0 (VR) */                       \
+	std::uint32_t                    numCustomIndices;  /* 180 (flat) / 1C0 (VR) */                       \
 	std::uint32_t                    unk184;            /* 184 (flat) / 1C4 (VR) */                       \
 	std::uint64_t                    unk188;            /* 188 (flat) / 1C8 (VR) */
             BSSUBINDEXTRISHAPE_RUNTIME_DATA_CONTENT
@@ -432,7 +434,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSInstanceTriShape of the engine's. Its fields are not mapped.
+	 * A BSInstanceTriShape of the engine's.
 	 */
 	class __declspec(novtable) BSMultiStreamInstanceTriShape :
 		public BSInstanceTriShape  // 00
@@ -440,6 +442,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSMultiStreamInstanceTriShape };
 		static constexpr auto VTABLE{ VTABLE::BSMultiStreamInstanceTriShape };
+
+		struct InstanceGroup;
 
 		/**
 		 * A group of instances: a bound and their number. Its fields are not mapped.
@@ -468,7 +472,14 @@ namespace RE
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk170[0x40];  // 170 (VR 1B0)
+		BSTArray<InstanceGroup*> groups;                         // 170, VR 1B0
+		std::uint32_t            numTrianglesPerInstance;        // 188, VR 1C8
+		std::uint32_t            maxInstancesPerGroup;           // 18C, VR 1CC
+		float                    maxFar;                         // 190, VR 1D0 - a group further from the camera isn't drawn; 0: no limit
+		std::uint16_t*           instanceDataBuffer;             // 198, VR 1D8 - the group that is being added
+		std::uint32_t            currentGroupInstanceCount;      // 1A0, VR 1E0
+		std::uint32_t            currentGroupFloatsPerInstance;  // 1A4, VR 1E4
+		std::uint32_t            activeGroupCount;               // 1A8, VR 1E8
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -478,7 +489,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSTriShape of the engine's. Its fields are not mapped.
+	 * A BSTriShape of the engine's.
 	 */
 	class __declspec(novtable) BSCombinedTriShape :
 		public BSTriShape  // 00
@@ -487,9 +498,35 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSCombinedTriShape };
 		static constexpr auto VTABLE{ VTABLE::BSCombinedTriShape };
 
+		/**
+		 * Where one of the shapes put together is.
+		 */
+		struct WorldData
+		{
+		public:
+			// members
+			NiTransform   localTransform;          // 00
+			NiTransform   parentWorldTransform;    // 40
+			NiTransform   previousWorldTransform;  // 80
+			NiBound       localBound;              // C0
+			NiBound       worldBound;              // D0
+			const NiNode* parentNode;              // E0
+			std::uint64_t padE8;                   // E8
+		};
+		static_assert(sizeof(WorldData) == 0xF0);
+
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk170[0xB0];  // 170 (VR 1B0)
+		void*                          textureFileNames[5];  // 170, VR 1B0 - counted lists: the diffuse, normal, specular, glow and lookup textures
+		NiPointer<NiTexture>           textureArrays[5];     // 198, VR 1D8
+		BSTArray<WorldData>            worldData;            // 1C0, VR 200
+		void*                          combinedData;         // 1D8, VR 218
+		void*                          dynamicData;          // 1E0, VR 220
+		void*                          materialData;         // 1E8, VR 228
+		void*                          localMaterialData;    // 1F0, VR 230
+		std::uint32_t                  objectCount;          // 1F8, VR 238
+		std::uint32_t                  materialSize;         // 1FC, VR 23C
+		BSTArray<BSGraphics::Texture*> envMaps;              // 200, VR 240
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -499,7 +536,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSGeometry of the engine's. Its fields are not mapped.
+	 * A BSGeometry of the engine's.
 	 */
 	class __declspec(novtable) BSLines :
 		public BSGeometry  // 00
@@ -510,7 +547,8 @@ namespace RE
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk160[0x10];  // 160 (VR 1A0)
+		std::uint16_t lineCount;    // 160, VR 1A0
+		std::uint16_t vertexCount;  // 162, VR 1A2
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -520,7 +558,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSLines of the engine's. Its fields are not mapped.
+	 * A BSLines of the engine's.
 	 */
 	class __declspec(novtable) BSDynamicLines :
 		public BSLines  // 00
@@ -531,7 +569,9 @@ namespace RE
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk170[0x20];  // 170 (VR 1B0)
+		std::uint32_t dynamicDataSize;  // 170, VR 1B0
+		BSSpinLock    lock;             // 174, VR 1B4
+		void*         dynamicData;      // 180, VR 1C0
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -541,7 +581,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSTriShape of the engine's. Its fields are not mapped.
+	 * A BSTriShape of the engine's.
 	 */
 	class __declspec(novtable) BSMergeInstancedTriShape :
 		public BSTriShape  // 00
@@ -593,7 +633,7 @@ namespace RE
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk170[0x40];  // 170 (VR 1B0)
+		INSTANCE_RUNTIME_DATA instanceData;  // 170, VR 1B0
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -603,7 +643,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSTriShape of the engine's. Its fields are not mapped.
+	 * A BSTriShape of the engine's.
 	 */
 	class __declspec(novtable) BSMeshLODTriShape :
 		public BSTriShape  // 00
@@ -625,7 +665,7 @@ namespace RE
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk170[0x10];  // 170 (VR 1B0)
+		std::uint32_t numPrimitives[3];  // 170, VR 1B0 - that each level of detail adds
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -635,7 +675,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSTriShape of the engine's. Its fields are not mapped.
+	 * A BSTriShape of the engine's.
 	 */
 	class __declspec(novtable) BSMultiIndexTriShape :
 		public BSTriShape  // 00
@@ -647,7 +687,14 @@ namespace RE
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk170[0x80];  // 170 (VR 1B0)
+		BSGraphics::IndexBuffer*    altIndexBuffer;            // 170, VR 1B0
+		std::uint32_t               altPrimCount;              // 178, VR 1B8
+		float                       materialProjection[4][4];  // 17C, VR 1BC
+		NiPointer<BSShaderProperty> additionalShaderProperty;  // 1C0, VR 200
+		bool                        useAdditionalTriList;      // 1C8, VR 208
+		NiColorA                    materialParams;            // 1CC, VR 20C
+		float                       materialScale;             // 1DC, VR 21C
+		float                       normalDampener;            // 1E0, VR 220
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -668,9 +715,19 @@ namespace RE
 
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk1A0[0x3870];  // VR 1A0
+		BSTArray<BSGeometry*> geometries;            // VR 1A0
+		bool                  landscape;             // VR 1B8
+		std::uint8_t          pad1B9[7];             // VR 1B9
+		std::uint8_t          instanceData[0x3840];  // VR 1C0
+		std::uint32_t         visibleCount;          // VR 3A00
+		std::uint8_t          pad3A04[0xC];          // VR 3A04
 #elif !defined(ENABLE_FALLOUT_VR)
-		std::uint8_t unk160[0x5490];  // 160
+		BSTArray<BSGeometry*> geometries;            // 160
+		bool                  landscape;             // 178
+		std::uint8_t          pad179[7];             // 179
+		std::uint8_t          instanceData[0x5460];  // 180
+		std::uint32_t         visibleCount;          // 55E0
+		std::uint8_t          pad55E4[0xC];          // 55E4
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -680,7 +737,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSMultiIndexTriShape of the engine's. Its fields are not mapped.
+	 * A BSMultiIndexTriShape of the engine's.
 	 */
 	class __declspec(novtable) BSLODMultiIndexTriShape :
 		public BSMultiIndexTriShape  // 00
@@ -692,7 +749,7 @@ namespace RE
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk1F0[0x20];  // 1F0 (VR 230)
+		std::uint32_t lodPrimitives[3][2];  // 1F0, VR 230 - for each level of detail, of the index buffer and of the other one
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)

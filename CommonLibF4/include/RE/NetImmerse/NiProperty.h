@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiObjectNET.h"
 
 namespace RE
@@ -28,7 +29,7 @@ namespace RE
 	static_assert(sizeof(NiProperty) == 0x28);
 
 	/**
-	 * A NiProperty of the engine's. Its fields are not mapped.
+	 * A NiProperty of the engine's.
 	 */
 	class __declspec(novtable) NiFogProperty :
 		public NiProperty  // 00
@@ -38,12 +39,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiFogProperty };
 
 		// members
-		std::uint8_t unk28[0x20];  // 28
+		std::uint16_t flags;      // 28
+		float         depth;      // 2C
+		NiColor       nearColor;  // 30
+		NiColor       farColor;   // 3C
 	};
 	static_assert(sizeof(NiFogProperty) == 0x48);
 
 	/**
-	 * A NiFogProperty of the engine's. Its fields are not mapped.
+	 * A NiFogProperty of the engine's.
 	 */
 	class __declspec(novtable) BSFogProperty :
 		public NiFogProperty  // 00
@@ -53,7 +57,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSFogProperty };
 
 		// members
-		std::uint8_t unk48[0x40];  // 48
+		float        startDistance;  // 48
+		float        endDistance;    // 4C
+		std::uint8_t unk50[0x2C];    // 50
+		float        power;          // 7C
+		float        maxFog;         // 80
 	};
 	static_assert(sizeof(BSFogProperty) == 0x88);
 }

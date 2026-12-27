@@ -1,13 +1,17 @@
 #pragma once
 
 #include "RE/Bethesda/Atomic.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiAVObject.h"
 #include "RE/NetImmerse/NiMatrix3.h"
+#include "RE/NetImmerse/NiPlane.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTArray.h"
 
 namespace RE
 {
+	class NiParticles;
+
 	class BSFaceGenAnimationData;
 	class __declspec(novtable) NiNode :
 		public NiAVObject  // 000
@@ -181,7 +185,7 @@ namespace RE
 #endif
 
 	/**
-	 * A NiNode of the engine's. Its fields are not mapped.
+	 * A NiNode of the engine's.
 	 */
 	class __declspec(novtable) BSClearZNode :
 		public NiNode  // 00
@@ -191,7 +195,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSClearZNode };
 
 		// members
-		std::uint8_t unk140[0x10];  // 140 (VR 180)
+		std::uint16_t unk140;      // 140, VR 180
+		float         clearZFar;   // 144, VR 184
+		float         clearZNear;  // 148, VR 188
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSClearZNode) == 0x190);
@@ -216,7 +222,7 @@ namespace RE
 #endif
 
 	/**
-	 * A NiNode of the engine's. Its fields are not mapped.
+	 * A NiNode of the engine's.
 	 */
 	class __declspec(novtable) BSParticleSystemManager :
 		public NiNode  // 00
@@ -224,6 +230,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSParticleSystemManager };
 		static constexpr auto VTABLE{ VTABLE::BSParticleSystemManager };
+
+		struct QueuedMasterParticleSystem;
 
 		/**
 		 * The game's particle system manager, which keeps the master particle systems as its children.
@@ -246,7 +254,8 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk140[0x20];  // 140 (VR 180)
+		BSTArray<QueuedMasterParticleSystem*> addQueue;  // 140, VR 180
+		std::uint64_t                         unk158;    // 158, VR 198
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSParticleSystemManager) == 0x1A0);
@@ -255,7 +264,7 @@ namespace RE
 #endif
 
 	/**
-	 * A NiNode of the engine's. Its fields are not mapped.
+	 * A NiNode of the engine's.
 	 */
 	class __declspec(novtable) NiBSPNode :
 		public NiNode  // 00
@@ -265,7 +274,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiBSPNode };
 
 		// members
-		std::uint8_t unk140[0x20];  // 140 (VR 180)
+		NiPlane modelPlane;  // 140, VR 180
+		NiPlane worldPlane;  // 150, VR 190
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(NiBSPNode) == 0x1A0);
@@ -319,7 +329,7 @@ namespace RE
 #endif
 
 	/**
-	 * A NiNode of the engine's. Its fields are not mapped.
+	 * Particle systems that many places in the world share, one emitter each.
 	 */
 	class __declspec(novtable) BSMasterParticleSystem :
 		public NiNode  // 00
@@ -330,7 +340,14 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSMasterParticleSystem };
 
 		// members
-		std::uint8_t unk140[0x40];  // 140 (VR 180)
+		BSTArray<NiPointer<NiAVObject>> emitterObjects;        // 140, VR 180
+		BSTArray<NiParticles*>          childParticles;        // 158, VR 198
+		std::uint32_t                   index;                 // 170, VR 1B0 - its slot in BSParticleSystemManager
+		float                           masterTime;            // 174, VR 1B4
+		std::uint16_t                   activeEmitterCount;    // 178, VR 1B8
+		std::uint16_t                   maxEmitterCount;       // 17A, VR 1BA
+		std::uint16_t                   maxParticlesPerFrame;  // 17C, VR 1BC
+		bool                            destroyWhenNotInUse;   // 17E, VR 1BE
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSMasterParticleSystem) == 0x1C0);
