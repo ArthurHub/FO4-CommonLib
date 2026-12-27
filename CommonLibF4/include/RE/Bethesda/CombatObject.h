@@ -6,6 +6,9 @@
 
 namespace RE
 {
+	class BGSWorldLocation;
+	class BSPathingLocation;
+
 	class Actor;
 	class CombatController;
 	class NiPoint3;
@@ -90,28 +93,29 @@ namespace RE
 		virtual void Update();                                                  // 05
 		virtual void Queue();                                                   // 06 - PDB: CombatPath::Queue(void)
 		virtual void Start();                                                   // 07 - PDB: CombatPath::Start(void)
-		virtual void Unk_08();                                                  // 08
 		virtual bool GetPathDestination(BSPathingLocation& a_pathingLocation);  // 09
-		virtual bool GetPathDistance(float& a_value);                           // 0A
-		virtual bool CheckFinalPathSegment();                                   // 0B
-		virtual bool CalculatePathLocation(float a_value, NiPoint3& a_point);   // 0C
-		virtual void SetSpeed(std::uint32_t a_speed);                           // 0E
-		virtual void SetSpeed(float a_speed);                                   // 0D
-		virtual void SetAccelerationDecelerationMult();                         // 0F - PDB: CombatPath::SetAccelerationDecelerationMult(float,float)
-		virtual void GetPathRequest();                                          // 10 - PDB: CombatPathT<CombatSharedPathT<CombatCoveredPath>,CombatPathRequestGeneric<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge>,CombatPathDestinationActor>::GetPathRequest(uint)
-		virtual void Unk_11();                                                  // 11
-		virtual void Unk_12();                                                  // 12
-		virtual void GetPathType();                                             // 13 - PDB: CombatPathT<CombatCoveredPath,CombatPathRequestGeneric<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge>,CombatPathDestinationActor>::GetPathType(void)
-		virtual void GetRequestType();                                          // 14 - PDB: CombatPathT<CombatPath,CombatPathRequestCovered,CombatPathDestinationNone>::GetRequestType(void)
-		virtual void BuildRequest();                                            // 15 - PDB: CombatPath::BuildRequest(CombatFlagsT<__int64>)
-		virtual void UpdateDestination();                                       // 16
-		virtual void Unk_17();                                                  // 17
-		virtual void Unk_18();                                                  // 18
-		virtual void Unk_19();                                                  // 19
-		virtual bool QueueRequest();                                            // 1A
-		virtual void Unk_1B();                                                  // 1B
-		virtual void Unk_1C();                                                  // 1C
-		virtual void CloneRequest();                                            // 1D - PDB: CombatPathT<CombatSharedPathT<CombatCoveredPath>,CombatPathRequestGeneric<CombatPathingGoalPolicyFollow,CombatPathingSearchPolicyStandard>,CombatPathDestinationFollowActor>::CloneRequest(void)
+		// The path's destination object when it is of a class (CombatObject::GetObjectType's number), else null
+		virtual void* GetPathDestination(std::uint32_t a_type);                 // 08
+		virtual bool  GetPathDistance(float& a_value);                          // 0A
+		virtual bool  CheckFinalPathSegment();                                  // 0B
+		virtual bool  CalculatePathLocation(float a_value, NiPoint3& a_point);  // 0C
+		virtual void  SetSpeed(std::uint32_t a_speed);                          // 0E
+		virtual void  SetSpeed(float a_speed);                                  // 0D
+		virtual void  SetAccelerationDecelerationMult();                        // 0F - PDB: CombatPath::SetAccelerationDecelerationMult(float,float)
+		virtual void  GetPathRequest();                                         // 10 - PDB: CombatPathT<CombatSharedPathT<CombatCoveredPath>,CombatPathRequestGeneric<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge>,CombatPathDestinationActor>::GetPathRequest(uint)
+		virtual void  Unk_11();                                                 // 11
+		virtual void  Unk_12();                                                 // 12
+		virtual void  GetPathType();                                            // 13 - PDB: CombatPathT<CombatCoveredPath,CombatPathRequestGeneric<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge>,CombatPathDestinationActor>::GetPathType(void)
+		virtual void  GetRequestType();                                         // 14 - PDB: CombatPathT<CombatPath,CombatPathRequestCovered,CombatPathDestinationNone>::GetRequestType(void)
+		virtual void  BuildRequest();                                           // 15 - PDB: CombatPath::BuildRequest(CombatFlagsT<__int64>)
+		virtual void  UpdateDestination();                                      // 16
+		virtual void  Unk_17();                                                 // 17
+		virtual void  Unk_18();                                                 // 18
+		virtual void  Unk_19();                                                 // 19
+		virtual bool  QueueRequest();                                           // 1A
+		virtual void  Unk_1B();                                                 // 1B
+		virtual void  Unk_1C();                                                 // 1C
+		virtual void  CloneRequest();                                           // 1D - PDB: CombatPathT<CombatSharedPathT<CombatCoveredPath>,CombatPathRequestGeneric<CombatPathingGoalPolicyFollow,CombatPathingSearchPolicyStandard>,CombatPathDestinationFollowActor>::CloneRequest(void)
 
 		// members
 		std::uint8_t unk10[0x30];  // 10
@@ -498,16 +502,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatArea };
 
 		// add
-		virtual void Unk_05();                                                   // 05
-		virtual void Unk_06();                                                   // 06
-		virtual void Unk_07();                                                   // 07
-		virtual bool CheckStraightLine(NiPoint3& a_point1, NiPoint3& a_point2);  // 08
-		virtual void GetWorldLocation();                                         // 09 - PDB: CombatAreaShape::GetWorldLocation(void)
-		virtual void SetupPathingRequest();                                      // 0A - PDB: CombatAreaShape::SetupPathingRequest(CombatPathingRequest*)
-		virtual void CalculateDistance();                                        // 0B - PDB: CombatAreaShape::CalculateDistance(NiPoint3&)
-		virtual void Update();                                                   // 0C - PDB: CombatAreaHoldPosition::Update(void)
-		virtual void ClearCombatController();                                    // 0D - PDB: CombatAreaHoldPosition::ClearCombatController(void)
-		virtual void FinishLoadGame();                                           // 0E - PDB: CombatAreaHoldPosition::FinishLoadGame(BGSLoadGameBuffer*)
+		// Whether a place lies inside the area, a_margin further in. The first two take a place in the area's world space or cell only
+		virtual bool CheckLocation(const NiPoint3& a_location, float a_margin);           // 07
+		virtual bool CheckLocation(const BGSWorldLocation& a_location, float a_margin);   // 06
+		virtual bool CheckLocation(const BSPathingLocation& a_location, float a_margin);  // 05
+		virtual bool CheckStraightLine(NiPoint3& a_point1, NiPoint3& a_point2);           // 08
+		virtual void GetWorldLocation();                                                  // 09 - PDB: CombatAreaShape::GetWorldLocation(void)
+		virtual void SetupPathingRequest();                                               // 0A - PDB: CombatAreaShape::SetupPathingRequest(CombatPathingRequest*)
+		virtual void CalculateDistance();                                                 // 0B - PDB: CombatAreaShape::CalculateDistance(NiPoint3&)
+		virtual void Update();                                                            // 0C - PDB: CombatAreaHoldPosition::Update(void)
+		virtual void ClearCombatController();                                             // 0D - PDB: CombatAreaHoldPosition::ClearCombatController(void)
+		virtual void FinishLoadGame();                                                    // 0E - PDB: CombatAreaHoldPosition::FinishLoadGame(BGSLoadGameBuffer*)
 
 		// members
 		std::uint64_t unk10;     // 10

@@ -32,6 +32,12 @@ namespace RE
 	};
 	static_assert(std::is_empty_v<BSTObjectArenaHeapAlloc>);
 
+	/**
+	 * Scrap heap memory with an alignment. Its functions are not declared.
+	 */
+	template <std::uint32_t A>
+	struct BSTObjectArenaScrapAlignAlloc;
+
 	template <
 		class T,
 		class Allocator = BSTObjectArenaScrapAlloc,

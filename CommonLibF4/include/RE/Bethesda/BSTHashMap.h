@@ -779,4 +779,15 @@ namespace RE
 			KeyEq,
 			BSTScatterTableTraits<Key, T>,
 			BSTScatterTableScrapAllocator>;
+
+	template <
+		class Key,
+		class Hash = BSCRC32<Key>,
+		class KeyEq = std::equal_to<Key>>
+	using BSTScrapSet =
+		BSTScatterTable<
+			Hash,
+			KeyEq,
+			BSTSetTraits<Key>,
+			BSTScatterTableScrapAllocator>;
 }

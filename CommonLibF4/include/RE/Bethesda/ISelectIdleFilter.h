@@ -1,7 +1,14 @@
 #pragma once
 
+#include "RE/Bethesda/BSTObjectArena.h"
+
 namespace RE
 {
+	/**
+	 * An idle that could be played and the movement it makes. Its fields are not mapped.
+	 */
+	struct IdleResultMovementData;
+
 	/**
 	 * A class of the engine's.
 	 */
@@ -13,8 +20,9 @@ namespace RE
 
 		// add
 		virtual ~ISelectIdleFilter();  // 00
-		virtual void Unk_01();         // 01
-		virtual void Unk_02();         // 02
+		// Takes the idles out of the list that don't suit the filter
+		virtual void operator()(BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>& a_idles);  // 01
+		virtual void Unk_02();                                                                                            // 02
 	};
 	static_assert(sizeof(ISelectIdleFilter) == 0x8);
 
