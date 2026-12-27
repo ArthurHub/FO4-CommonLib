@@ -5166,7 +5166,7 @@ namespace RE
 	static_assert(sizeof(ExtraAnimSounds) == 0x48);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * A BSExtraData of the engine's.
 	 */
 	class __declspec(novtable) ExtraAttachedArrows3D :
 		public BSExtraData  // 00
@@ -5177,7 +5177,9 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAttachArrows3D };
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		std::uint8_t  arrows[0x18];   // 18 - an array of 0x18 bytes for each
+		std::uint16_t nextStorage;    // 30
+		std::uint16_t oldestStorage;  // 32
 	};
 	static_assert(sizeof(ExtraAttachedArrows3D) == 0x38);
 
@@ -6202,7 +6204,7 @@ namespace RE
 	static_assert(sizeof(ExtraObjectBreakable) == 0x30);
 
 	/**
-	 * The `kSavedDynamicIdles` extra data. Its fields are not mapped.
+	 * The `kSavedDynamicIdles` extra data.
 	 */
 	class __declspec(novtable) ExtraObjectSavedDynamicIdles :
 		public BSExtraData  // 00
@@ -6213,7 +6215,8 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSavedDynamicIdles };
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		std::uint8_t  savedIdles[0x18];  // 18 - an array
+		BSFixedString projectName;       // 30
 	};
 	static_assert(sizeof(ExtraObjectSavedDynamicIdles) == 0x38);
 
@@ -7025,7 +7028,7 @@ namespace RE
 	static_assert(sizeof(ExtraVoiceType) == 0x20);
 
 	/**
-	 * The `kWaterCurrentZoneData` extra data. Its fields are not mapped.
+	 * The `kWaterCurrentZoneData` extra data.
 	 */
 	class __declspec(novtable) ExtraWaterCurrentZoneData :
 		public BSExtraData  // 00
@@ -7036,12 +7039,16 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kWaterCurrentZoneData };
 
 		// members
-		std::uint8_t unk18[0x58];  // 18
+		std::uint8_t  currents[0x30];  // 18 - a hash map
+		std::uint64_t unk48;           // 48
+		void*         zone;            // 50
+		NiPoint3      minimum;         // 58
+		NiPoint3      maximum;         // 64
 	};
 	static_assert(sizeof(ExtraWaterCurrentZoneData) == 0x70);
 
 	/**
-	 * The `kWaterData` extra data. Its fields are not mapped.
+	 * The `kWaterData` extra data.
 	 */
 	class __declspec(novtable) ExtraWaterData :
 		public BSExtraData  // 00
@@ -7052,7 +7059,8 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kWaterData };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		std::uint64_t unk18;           // 18
+		void*         currentActions;  // 20 - an array: what the water's current does to what floats in it
 	};
 	static_assert(sizeof(ExtraWaterData) == 0x28);
 
@@ -7250,7 +7258,7 @@ namespace RE
 	static_assert(sizeof(ExtraRefWeaponSounds) == 0x30);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * A BSExtraData of the engine's.
 	 */
 	class __declspec(novtable) ExtraGIDBuffer :
 		public BSExtraData  // 00
@@ -7260,7 +7268,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraGIDBuffer };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		char*         buffer;  // 18 - owned
+		std::uint64_t unk20;   // 20
 	};
 	static_assert(sizeof(ExtraGIDBuffer) == 0x28);
 
@@ -7301,7 +7310,7 @@ namespace RE
 	static_assert(sizeof(ExtraMasterLocation) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * A BSExtraData of the engine's.
 	 */
 	class __declspec(novtable) ExtraPreVisRefs :
 		public BSExtraData  // 00
@@ -7314,7 +7323,7 @@ namespace RE
 		~ExtraPreVisRefs() override;  // 00
 
 		// members
-		std::uint8_t unk18[0x30];  // 18
+		BSTSet<std::uint32_t> refs;  // 18 - the form IDs of the references in the precomputed visibility
 	};
 	static_assert(sizeof(ExtraPreVisRefs) == 0x48);
 }

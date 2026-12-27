@@ -1,9 +1,27 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiRefObject.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BGSLocation;
+	class BSFaceGenNiNode;
+	class BSGameSound;
+	class NiAVObject;
+	class NiNode;
+	class QueuedFile;
+	class TESForm;
+	class TESNPC;
+	class TESObjectCELL;
+	class TESObjectREFR;
+	class TESQuest;
+	class TESWorldSpace;
+
 	enum class BS_TASK_STATE;
 	enum class IO_TASK_PRIORITY;
 
@@ -95,10 +113,10 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t         unk40;       // 40 - a value of the constructing thread's (its thread-local block at 0x9C0)
-		NiPointer<QueuedFile> parent;      // 48 - the task the constructor takes
-		void*                 children;    // 50 - the tasks that wait for this one's
-		std::uint32_t         queueState;  // 58
+		std::uint32_t         memoryContext;  // 40
+		NiPointer<QueuedFile> parent;         // 48 - the task the constructor takes
+		void*                 children;       // 50 - the tasks that wait for this one's
+		std::uint32_t         queueState;     // 58
 	};
 	static_assert(sizeof(QueuedFile) == 0x60);
 
@@ -182,7 +200,7 @@ namespace RE
 #endif
 
 	/**
-	 * A IOTask of the engine's. Its fields are not mapped.
+	 * A IOTask of the engine's.
 	 */
 	class __declspec(novtable) QueuedPromoteReferencesTask :
 		public IOTask  // 00
@@ -192,12 +210,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::QueuedPromoteReferencesTask };
 
 		// members
-		std::uint8_t unk40[0x38];  // 40
+		std::uint8_t              refData[0x18];  // 40 - an array
+		BSTArray<ObjectRefHandle> promotedRefs;   // 58
+		TESForm*                  owner;          // 70
 	};
 	static_assert(sizeof(QueuedPromoteReferencesTask) == 0x78);
 
 	/**
-	 * A QueuedPromoteReferencesTask of the engine's. Its fields are not mapped.
+	 * A QueuedPromoteReferencesTask of the engine's.
 	 */
 	class __declspec(novtable) QueuedPromoteLocationReferencesTask :
 		public QueuedPromoteReferencesTask  // 00
@@ -207,12 +227,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::QueuedPromoteLocationReferencesTask };
 
 		// members
-		std::uint8_t unk78[0x8];  // 78
+		BGSLocation* location;  // 78
 	};
 	static_assert(sizeof(QueuedPromoteLocationReferencesTask) == 0x80);
 
 	/**
-	 * A QueuedPromoteReferencesTask of the engine's. Its fields are not mapped.
+	 * A QueuedPromoteReferencesTask of the engine's.
 	 */
 	class __declspec(novtable) QueuedPromoteQuestTask :
 		public QueuedPromoteReferencesTask  // 00
@@ -222,12 +242,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::QueuedPromoteQuestTask };
 
 		// members
-		std::uint8_t unk78[0x20];  // 78
+		TESQuest*    quest;                     // 78
+		std::uint8_t locationReferences[0x18];  // 80 - an array: the IDs of the references for each location
 	};
 	static_assert(sizeof(QueuedPromoteQuestTask) == 0x98);
 
 	/**
-	 * A QueuedFile of the engine's. Its fields are not mapped.
+	 * A QueuedFile of the engine's.
 	 */
 	class __declspec(novtable) AddCellGrassTask :
 		public QueuedFile  // 00
@@ -237,12 +258,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::AddCellGrassTask };
 
 		// members
-		std::uint8_t unk60[0x18];  // 60
+		TESObjectCELL* cell;       // 60
+		std::int32_t   cellX;      // 68
+		std::int32_t   cellY;      // 6C
+		bool           cancelled;  // 70
 	};
 	static_assert(sizeof(AddCellGrassTask) == 0x78);
 
 	/**
-	 * A IOTask of the engine's. Its fields are not mapped.
+	 * A IOTask of the engine's.
 	 */
 	class __declspec(novtable) CellLoaderTask :
 		public IOTask  // 00
@@ -252,12 +276,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CellLoaderTask };
 
 		// members
-		std::uint8_t unk40[0x30];  // 40
+		TESWorldSpace*        worldSpace;       // 40
+		std::uint64_t         unk48;            // 48
+		std::int32_t          cellX;            // 50
+		std::int32_t          cellY;            // 54
+		std::uint32_t         unk58;            // 58
+		bool                  deferReferences;  // 5C
+		bool                  unk5D;            // 5D
+		bool                  loadImmediately;  // 5E
+		void*                 loader;           // 60 - the ExteriorCellLoader
+		NiPointer<QueuedFile> preloadRequest;   // 68
 	};
 	static_assert(sizeof(CellLoaderTask) == 0x70);
 
 	/**
-	 * A QueuedFile of the engine's. Its fields are not mapped.
+	 * A QueuedFile of the engine's.
 	 */
 	class __declspec(novtable) BSFaceGenPendingHeadData :
 		public QueuedFile  // 00
@@ -267,7 +300,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSFaceGenPendingHeadData };
 
 		// members
-		std::uint8_t unk60[0x28];  // 60
+		TESNPC*                    npc;                   // 60
+		ObjectRefHandle            actor;                 // 68
+		void*                      faceGenGeometry;       // 70
+		NiPointer<BSFaceGenNiNode> faceNode;              // 78
+		bool                       chargen;               // 80
+		bool                       prepareForShaders;     // 81
+		bool                       created;               // 82
+		bool                       customizationPending;  // 83
+		bool                       faceChanged;           // 84
+		bool                       updateBodyTint;        // 85
 	};
 	static_assert(sizeof(BSFaceGenPendingHeadData) == 0x88);
 
@@ -287,7 +329,7 @@ namespace RE
 	static_assert(sizeof(QueuedHead) == 0x90);
 
 	/**
-	 * A IOTask of the engine's. Its fields are not mapped.
+	 * A IOTask of the engine's.
 	 */
 	class __declspec(novtable) AttachDistant3DTask :
 		public IOTask  // 00
@@ -297,12 +339,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::AttachDistant3DTask };
 
 		// members
-		std::uint8_t unk40[0x10];  // 40
+		TESObjectREFR*    ref;   // 40
+		NiPointer<NiNode> node;  // 48
 	};
 	static_assert(sizeof(AttachDistant3DTask) == 0x50);
 
 	/**
-	 * A IOTask of the engine's. Its fields are not mapped.
+	 * A IOTask of the engine's.
 	 */
 	class __declspec(novtable) BSSubBehaviorGraphSingletonData :
 		public IOTask  // 00
@@ -312,12 +355,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSSubBehaviorGraphSingletonData };
 
 		// members
-		std::uint8_t unk40[0x168];  // 40
+		std::uint8_t            sharedData[0x118];       // 40 - a SharedBehaviorGraphData
+		NiPointer<NiRefObject>  subBehaviorHandles;      // 158
+		BSTArray<BSFixedString> loadedBehaviorFiles;     // 160
+		BSTArray<BSFixedString> animationPaths;          // 178
+		BSFixedString           graphName;               // 190
+		std::uint64_t           subgraphIdentifier;      // 198
+		std::uint16_t           useCount;                // 1A0
+		std::uint8_t            id;                      // 1A2
+		bool                    finishedLoading;         // 1A3
+		bool                    foundSubgraphFilenames;  // 1A4
 	};
 	static_assert(sizeof(BSSubBehaviorGraphSingletonData) == 0x1A8);
 
 	/**
-	 * A IOTask of the engine's. Its fields are not mapped.
+	 * A IOTask of the engine's.
 	 */
 	class __declspec(novtable) BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask :
 		public IOTask  // 00
@@ -327,7 +379,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask };
 
 		// members
-		std::uint8_t unk40[0x8];  // 40
+		NiPointer<BSSubBehaviorGraphSingletonData> data;  // 40
 	};
 	static_assert(sizeof(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask) == 0x48);
 
@@ -371,7 +423,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::__AudioLoadTask };
 
 		// members
-		void* unk60;  // 60 - the object the constructor takes; its byte at 0xBE picks the task's priority
+		BSGameSound* sound;  // 60
 	};
 	static_assert(sizeof(AudioLoadTask) == 0x68);
 
@@ -400,7 +452,7 @@ namespace RE
 	static_assert(sizeof(AudioLoadToCacheTask) == 0x68);
 
 	/**
-	 * An IOTask of the engine's. Its fields are not mapped.
+	 * An IOTask of the engine's.
 	 */
 	class __declspec(novtable) BGSParticleObjectCloneTask :
 		public IOTask  // 00
@@ -416,7 +468,10 @@ namespace RE
 		void Process() override;                 // 05
 
 		// members
-		std::uint8_t unk40[0x20];  // 40
+		void*                 modelHandle;  // 40
+		std::uint32_t         flags;        // 48
+		NiPointer<NiAVObject> clone;        // 50
+		std::uint32_t         unk58;        // 58
 	};
 	static_assert(sizeof(BGSParticleObjectCloneTask) == 0x60);
 

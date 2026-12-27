@@ -1,9 +1,12 @@
 #pragma once
 
+#include "RE/Bethesda/BSSemaphore.h"
 #include "RE/Bethesda/BSTSingleton.h"
 
 namespace RE
 {
+	class IOManager;
+
 	class BSThread
 	{
 	public:
@@ -106,10 +109,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSTaskThread };
 
 		// members
-		std::byte     unk50[0x30];  // 50
-		std::uint64_t unk80;        // 80
-		void*         unk88;        // 88 - an event (CreateEvent)
-		bool          unk90;        // 90
+		std::byte     unk50[0x30];         // 50
+		std::uint64_t pauseResumeRequest;  // 80
+		void*         wakeEvent;           // 88 - a Windows event: there is a task
+		bool          stopRequested;       // 90
 	};
 	static_assert(sizeof(BSTaskThread) == 0x98);
 
@@ -203,7 +206,7 @@ namespace RE
 	static_assert(sizeof(JobListManager::ServingThread) == 0x70);
 
 	/**
-	 * A BSThread of the engine's. Its fields are not mapped.
+	 * A BSThread of the engine's.
 	 */
 	class __declspec(novtable) BSDirectoryMonitorThread :
 		public BSThread  // 00
@@ -213,12 +216,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSDirectoryMonitorThread };
 
 		// members
-		std::uint8_t unk50[0x28];  // 50
+		BSSemaphore suspendSemaphore;    // 50
+		BSSemaphore suspendedSemaphore;  // 58
+		void*       receiver;            // 60
+		const char* directoryPath;       // 68
+		bool        exit;                // 70
 	};
 	static_assert(sizeof(BSDirectoryMonitorThread) == 0x78);
 
 	/**
-	 * A BSThread of the engine's. Its fields are not mapped.
+	 * A BSThread of the engine's.
 	 */
 	class __declspec(novtable) BSAudioManagerThread :
 		public BSThread  // 00
@@ -238,12 +245,16 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk50[0x18];  // 50
+		BSSemaphore   suspendSemaphore;    // 50
+		BSSemaphore   suspendedSemaphore;  // 58
+		bool          exit;                // 60
+		bool          suspended;           // 61
+		std::uint32_t sleepTime;           // 64 - in milliseconds
 	};
 	static_assert(sizeof(BSAudioManagerThread) == 0x68);
 
 	/**
-	 * A BSTaskThread of the engine's. Its fields are not mapped.
+	 * A BSTaskThread of the engine's.
 	 */
 	class __declspec(novtable) IOManagerThread :
 		public BSTaskThread  // 00
@@ -253,7 +264,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::IOManagerThread };
 
 		// members
-		std::uint8_t unk98[0x68];  // 98
+		std::uint8_t unk98[0x28];  // 98
+		IOManager*   owner;        // C0
+		bool         exited;       // C8
+		std::uint8_t padC9[0x7];   // C9
+		std::uint8_t unkD0[0x30];  // D0
 	};
 	static_assert(sizeof(IOManagerThread) == 0x100);
 
@@ -285,7 +300,7 @@ namespace RE
 		class JobListLocal;
 
 		/**
-		 * A BSThread of the engine's. Its fields are not mapped.
+		 * A BSThread of the engine's.
 		 */
 		class __declspec(novtable) JobThread :
 			public BSThread  // 00
@@ -295,7 +310,15 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSJobs__JobThread };
 
 			// members
-			std::uint8_t unk50[0xA28];  // 50
+			std::uint8_t  states[0x800];  // 50 - of 64 job lists
+			std::uint32_t links[128];     // 850 - two for each of the 64: the next and the previous list
+			BSSemaphore*  semaphore;      // A50
+			void*         ringBuffer;     // A58 - of the job lists that were submitted
+			std::uint64_t nextRingFetch;  // A60
+			std::uint32_t nextFreeState;  // A68
+			std::uint32_t activeState;    // A6C - the first of the running lists; 0xFFFFFFFF: none
+			std::uint32_t threadNumber;   // A70
+			bool          shutDown;       // A74
 		};
 		static_assert(sizeof(JobThread) == 0xA78);
 
@@ -391,7 +414,7 @@ namespace RE
 	}
 
 	/**
-	 * A BSThread of the engine's. Its fields are not mapped.
+	 * A BSThread of the engine's.
 	 */
 	class __declspec(novtable) BSCompanionThread :
 		public BSThread  // 00
@@ -401,14 +424,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSCompanionThread };
 
 		// members
-		std::uint8_t unk50[0x10];  // 50
+		void* callback;          // 50
+		void* callbackArgument;  // 58
 	};
 	static_assert(sizeof(BSCompanionThread) == 0x60);
 
 	namespace BSSystemMonitor
 	{
 		/**
-		 * A BSThread of the engine's. Its fields are not mapped.
+		 * A BSThread of the engine's.
 		 */
 		class __declspec(novtable) MemOpsThread :
 			public BSThread  // 00
@@ -418,7 +442,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSSystemMonitor__MemOpsThread };
 
 			// members
-			std::uint8_t unk50[0x8];  // 50
+			void* monitor;  // 50 - the BSSystemMonitor
 		};
 		static_assert(sizeof(MemOpsThread) == 0x58);
 	}
@@ -426,7 +450,7 @@ namespace RE
 	namespace BSSystemMonitor
 	{
 		/**
-		 * A BSThread of the engine's. Its fields are not mapped.
+		 * A BSThread of the engine's.
 		 */
 		class __declspec(novtable) SocketThread :
 			public BSThread  // 00
@@ -436,7 +460,7 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSSystemMonitor__SocketThread };
 
 			// members
-			std::uint8_t unk50[0x8];  // 50
+			void* monitor;  // 50 - the BSSystemMonitor
 		};
 		static_assert(sizeof(SocketThread) == 0x58);
 	}

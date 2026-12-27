@@ -11,6 +11,8 @@
 
 namespace RE
 {
+	class TESWorldSpace;
+
 	class TESObjectCELL;
 
 	class BSCullingProcess;
@@ -320,27 +322,30 @@ namespace RE
 
 		// members
 		BSFixedString*                            unk00;                           // 00
-		BSFixedString*                            unk08;                           // 08
-		std::uint64_t                             unk10;                           // 10
+		BSFixedString*                            waterTag;                        // 08
+		std::int32_t                              accumulationCount;               // 10
+		std::int32_t                              waterGeometryCount;              // 14
 		BSTArray<NiPointer<TESWaterObject>>       waterObjects;                    // 18
 		BSTArray<NiPointer<TESWaterReflections>>  waterReflections;                // 30
 		BSTArray<NiPointer<TESWaterNormals>>      waterNormals;                    // 48
 		BSTArray<NiPointer<TESWaterDisplacement>> waterDisplacements;              // 60
-		std::byte                                 unk78[0x10];                     // 78
+		float                                     blendTimer;                      // 78
+		NiPoint2                                  lastDisplaceOffset;              // 7C
+		std::uint32_t                             unk84;                           // 84
 		NiPointer<NiNode>                         root;                            // 88
-		std::uint64_t                             unk90;                           // 90
+		TESWaterForm*                             currentWaterType;                // 90 - the one the camera is under
 		std::uint32_t                             maxExteriorReflections;          // 98
 		std::uint32_t                             maxInteriorReflections;          // 9C
-		std::uint64_t                             unkA0;                           // A0
+		TESWorldSpace*                            customWorldSpace;                // A0
 		bool                                      enabled;                         // A8
 		std::uint32_t                             unkAC;                           // AC
 		bool                                      underwater;                      // B0
-		std::uint32_t                             unkB4;                           // B4
+		std::uint32_t                             lastFrame;                       // B4 - the frame of the last update
 		float                                     underwaterHeight;                // B8
-		bool                                      unkBC;                           // BC
+		bool                                      forceUpdate;                     // BC
 		std::byte                                 padBD[0x3];                      // BD
 		bool                                      displacementClearPending;        // C0
-		std::uint32_t                             unkC4;                           // C4
+		std::int32_t                              maxActorDisplacement;            // C4
 		std::uint32_t                             unkC8;                           // C8
 		float                                     displacementIdleTime;            // CC - seconds since something last moved the water
 		NiTPointerMap<std::uint32_t, void*>       wadingWaterData;                 // D0 - what each reference that wades does to the water
