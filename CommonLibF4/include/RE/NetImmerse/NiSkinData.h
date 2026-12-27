@@ -1,11 +1,12 @@
 #pragma once
 
 #include "RE/NetImmerse/NiObject.h"
+#include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
 	/**
-	 * A NiObject of the engine's. Its fields are not mapped.
+	 * A NiObject of the engine's.
 	 */
 	class __declspec(novtable) NiSkinData :
 		public NiObject  // 00
@@ -15,7 +16,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiSkinData };
 
 		// members
-		std::uint8_t unk10[0x50];  // 10
+		NiTransform   rootParentToSkin;  // 10
+		void*         boneData;          // 50 - for each bone its transform from the skin, bound and weights
+		std::uint32_t numBones;          // 58
 	};
 	static_assert(sizeof(NiSkinData) == 0x60);
 }

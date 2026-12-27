@@ -1,11 +1,15 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/NetImmerse/NiRefObject.h"
 
 namespace RE
 {
+	class BSFaceGenModelMeshData;
+
 	/**
-	 * A NiRefObject of the engine's. Its fields are not mapped.
+	 * A NiRefObject of the engine's.
 	 */
 	class __declspec(novtable) BSFaceGenModel :
 		public NiRefObject  // 00
@@ -15,7 +19,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSFaceGenModel };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		BSFaceGenModelMeshData* meshData;  // 10 - counted
+		BSNonReentrantSpinLock  meshLock;  // 18
 	};
 	static_assert(sizeof(BSFaceGenModel) == 0x20);
 }

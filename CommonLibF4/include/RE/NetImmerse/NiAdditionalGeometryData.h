@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A NiObject of the engine's. Its fields are not mapped.
+	 * A NiObject of the engine's.
 	 */
 	class __declspec(novtable) NiAdditionalGeometryData :
 		public NiObject  // 00
@@ -15,7 +15,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiAdditionalGeometryData };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		std::uint32_t revisionID;        // 10
+		std::uint16_t vertexCount;       // 14
+		std::uint8_t  dataStreamCount;   // 16
+		std::uint8_t  unk17;             // 17
+		void*         dataStreams;       // 18
+		std::uint8_t  dataBlocks[0x18];  // 20 - an array of pointers
 	};
 	static_assert(sizeof(NiAdditionalGeometryData) == 0x38);
 }

@@ -3,7 +3,7 @@
 namespace RE
 {
 	/**
-	 * A class of the engine's. Its fields are not mapped.
+	 * A class of the engine's.
 	 */
 	class __declspec(novtable) NiOBBNode
 	{
@@ -19,7 +19,10 @@ namespace RE
 		virtual void FindIntersections();                                                                                                                                                                  // 04 - PDB: NiOBBNode::FindIntersections(NiPoint3&,NiPoint3&,NiPick&,bool&,NiAVObject*,uint)
 
 		// members
-		std::uint8_t unk08[0x98];  // 08
+		std::uint8_t  box[0x80];    // 08 - the box in the model's space and in the world's
+		NiOBBNode*    left;         // 88
+		NiOBBNode*    right;        // 90
+		std::uint32_t changeStamp;  // 98
 	};
 	static_assert(sizeof(NiOBBNode) == 0xA0);
 

@@ -4,8 +4,10 @@
 
 namespace RE
 {
+	class NiPosKey;
+
 	/**
-	 * A NiObject of the engine's. Its fields are not mapped.
+	 * A NiObject of the engine's.
 	 */
 	class __declspec(novtable) NiPosData :
 		public NiObject  // 00
@@ -15,7 +17,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiPosData };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		std::uint32_t numKeys;  // 10
+		NiPosKey*     keys;     // 18 - keySize bytes each
+		std::uint32_t keyType;  // 20
+		std::uint8_t  keySize;  // 24
 	};
 	static_assert(sizeof(NiPosData) == 0x28);
 }

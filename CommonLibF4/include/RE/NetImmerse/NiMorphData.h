@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A NiObject of the engine's. Its fields are not mapped.
+	 * A NiObject of the engine's.
 	 */
 	class __declspec(novtable) NiMorphData :
 		public NiObject  // 00
@@ -15,7 +15,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiMorphData };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		std::uint32_t numTargets;            // 10
+		std::uint32_t numVerticesPerTarget;  // 14
+		void*         morphTargets;          // 18
+		bool          relativeTargets;       // 20
 	};
 	static_assert(sizeof(NiMorphData) == 0x28);
 }

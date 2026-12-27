@@ -1,11 +1,14 @@
 #pragma once
 
 #include "RE/NetImmerse/NiObject.h"
+#include "RE/NetImmerse/NiTArray.h"
 
 namespace RE
 {
+	class NiAVObject;
+
 	/**
-	 * A NiObject of the engine's. Its fields are not mapped.
+	 * A NiObject of the engine's.
 	 */
 	class __declspec(novtable) BSNodeReferences :
 		public NiObject  // 00
@@ -15,7 +18,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSNodeReferences };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		NiTPrimitiveArray<NiAVObject*> nodes;  // 10 - whose parents are looked up by name when a file is loaded
 	};
 	static_assert(sizeof(BSNodeReferences) == 0x28);
 }

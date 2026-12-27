@@ -1,9 +1,11 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+
 namespace RE
 {
 	/**
-	 * A class of the engine's. Its fields are not mapped.
+	 * A class of the engine's.
 	 */
 	class __declspec(novtable) BSByteBuffer
 	{
@@ -15,7 +17,11 @@ namespace RE
 		virtual ~BSByteBuffer();  // 00
 
 		// members
-		std::uint8_t unk08[0x28];  // 08
+		BSFixedString name;        // 08
+		float         growFactor;  // 10
+		std::uint8_t* data;        // 18
+		std::uint64_t capacity;    // 20
+		std::uint64_t size;        // 28
 	};
 	static_assert(sizeof(BSByteBuffer) == 0x30);
 }

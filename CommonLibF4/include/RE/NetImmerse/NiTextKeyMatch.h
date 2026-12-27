@@ -1,11 +1,12 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/NetImmerse/NiRefObject.h"
 
 namespace RE
 {
 	/**
-	 * A NiRefObject of the engine's. Its fields are not mapped.
+	 * A NiRefObject of the engine's.
 	 */
 	class __declspec(novtable) NiTextKeyMatch :
 		public NiRefObject  // 00
@@ -18,7 +19,8 @@ namespace RE
 		virtual bool IsKeyMatch(BSFixedString& a_fixedString);  // 02
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		BSFixedString lastKeyMatched;  // 10
+		BSFixedString matchKey;        // 18
 	};
 	static_assert(sizeof(NiTextKeyMatch) == 0x20);
 }

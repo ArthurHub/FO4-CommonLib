@@ -4,6 +4,7 @@
 #include "RE/Bethesda/BSNiNode.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiBound.h"
+#include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiObject.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
@@ -161,9 +162,10 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSMultiBoundCapsule };
 
 		// members
-		std::uint8_t  unk18[0x18];  // 18
-		float         radius;       // 30 - QMultiBoundRadius returns it
-		std::uint32_t unk34;        // 34
+		NiPoint3      pointA;  // 18
+		NiPoint3      pointB;  // 24
+		float         radius;  // 30 - QMultiBoundRadius returns it
+		std::uint32_t unk34;   // 34
 	};
 	static_assert(sizeof(BSMultiBoundCapsule) == 0x38);
 
@@ -258,7 +260,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSMultiBoundAABB of the engine's. Its fields are not mapped.
+	 * A BSMultiBoundAABB of the engine's.
 	 */
 	class __declspec(novtable) BSMultiBoundOBB :
 		public BSMultiBoundAABB  // 00
@@ -269,7 +271,7 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSMultiBoundOBB };
 
 		// members
-		std::uint8_t unk40[0x30];  // 40
+		NiMatrix3 rotation;  // 40
 	};
 	static_assert(sizeof(BSMultiBoundOBB) == 0x70);
 }

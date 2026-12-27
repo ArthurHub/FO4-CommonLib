@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A NiRefObject of the engine's. Its fields are not mapped.
+	 * A NiRefObject of the engine's.
 	 */
 	class __declspec(novtable) BSTableCurve :
 		public NiRefObject  // 00
@@ -15,7 +15,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSTableCurve };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		float*        table;      // 10
+		std::uint32_t tableSize;  // 18
 	};
 	static_assert(sizeof(BSTableCurve) == 0x20);
 }

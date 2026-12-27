@@ -385,7 +385,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSLeafAnimNode of the engine's. Its fields are not mapped.
+	 * A BSLeafAnimNode of the engine's.
 	 */
 	class __declspec(novtable) BSTreeNode :
 		public BSLeafAnimNode  // 00
@@ -397,7 +397,11 @@ namespace RE
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk1E0[0x40];  // 1E0 (VR 220)
+		std::uint32_t         unk1E0;                // 1E0, VR 220
+		std::uint32_t         branchAnimationStart;  // 1E4, VR 224
+		std::uint32_t         numBranchesToAnimate;  // 1E8, VR 228
+		BSTArray<NiAVObject*> trunkBones;            // 1F0, VR 230
+		BSTArray<NiAVObject*> branchBones;           // 208, VR 248
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
