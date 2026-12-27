@@ -96,6 +96,7 @@ set(SOURCES
 	include/RE/Bethesda/BSComputeShader.h
 	include/RE/Bethesda/BSContainer.h
 	include/RE/Bethesda/BSCoreTypes.h
+	include/RE/Bethesda/BSCoreUtils.h
 	include/RE/Bethesda/BSCubeMapCamera.h
 	include/RE/Bethesda/BSCullingProcess.h
 	include/RE/Bethesda/BSD3DResourceCreator.h

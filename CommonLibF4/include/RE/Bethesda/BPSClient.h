@@ -48,4 +48,55 @@ namespace RE
 			static_assert(sizeof(Services) == 0x1A0);
 		}
 	}
+
+	namespace bps::client
+	{
+		/**
+		 * Sends the game's usage events to Bethesda. Only what is nested in it is declared.
+		 */
+		class BIEventClient
+		{
+		public:
+			class BulkEventsResult;
+			class CreateSessionResult;
+		};
+
+		/**
+		 * The answer to sending a batch of events. Only 1.11.240 has it. Its fields are not mapped.
+		 */
+		class __declspec(novtable) BIEventClient::BulkEventsResult
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::bps__client__BIEventClient__BulkEventsResult };
+			static constexpr auto VTABLE{ VTABLE::bps__client__BIEventClient__BulkEventsResult };
+
+			virtual ~BulkEventsResult();  // 00
+
+			// add
+			virtual void Unk_01();  // 01
+
+			// members
+			std::uint8_t unk08[0x90];  // 08
+		};
+		static_assert(sizeof(BIEventClient::BulkEventsResult) == 0x98);
+
+		/**
+		 * The answer to opening a session. Only 1.11.240 has it. Its fields are not mapped.
+		 */
+		class __declspec(novtable) BIEventClient::CreateSessionResult
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::bps__client__BIEventClient__CreateSessionResult };
+			static constexpr auto VTABLE{ VTABLE::bps__client__BIEventClient__CreateSessionResult };
+
+			virtual ~CreateSessionResult();  // 00
+
+			// add
+			virtual void Unk_01();  // 01
+
+			// members
+			std::uint8_t unk08[0xE0];  // 08
+		};
+		static_assert(sizeof(BIEventClient::CreateSessionResult) == 0xE8);
+	}
 }

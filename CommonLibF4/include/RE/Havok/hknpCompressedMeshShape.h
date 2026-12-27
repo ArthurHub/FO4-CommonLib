@@ -42,4 +42,20 @@ namespace RE
 	static_assert(offsetof(hknpCompressedMeshShape, quadIsFlat) == 0x68);
 	static_assert(offsetof(hknpCompressedMeshShape, triangleIsInterior) == 0x80);
 	static_assert(sizeof(hknpCompressedMeshShape) == 0xA0);
+
+	namespace hknpCompressedMeshShapeInternals
+	{
+		/**
+		 * What the queries of a compressed mesh have in common. Its fields are not mapped.
+		 */
+		class alignas(16) __declspec(novtable) BaseUnaryQuery
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::hknpCompressedMeshShapeInternals__BaseUnaryQuery };
+
+			// members
+			std::uint8_t unk00[0xA0];  // 00
+		};
+		static_assert(sizeof(BaseUnaryQuery) == 0xA0);
+	}
 }

@@ -86,6 +86,17 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ActionOutput };
 
+		/**
+		 * What became of an action. The names of the last three are ours.
+		 */
+		enum class ACTION_RESULTS : std::int32_t
+		{
+			kNotAllowed = -1,
+			kNone = 0,
+			kSequence = 1,  // an animation sequence was added
+			kNoEvent = 2    // the idle's event starts with "NA_": nothing is sent to the graph
+		};
+
 		// members
 		BSFixedString animEvent;        // 00
 		BSFixedString targetAnimEvent;  // 08

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Scaleform/Kernel/SF_Memory.h"
+#include "RE/Scaleform/Kernel/SF_RefCount.h"
 #include "REX/W32/D3D11.h"
 
 namespace RE
@@ -164,4 +165,99 @@ namespace RE
 		};
 		static_assert(sizeof(RenderTargetData) == 0x30);
 	}
+
+	namespace Scaleform::Render
+	{
+		/**
+		 * Is told when an image's data has to go to the graphics card.
+		 */
+		class __declspec(novtable) ImageUpdateSync
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::Scaleform__Render__ImageUpdateSync };
+
+			// add
+			virtual void Unk_00() = 0;  // 00
+			virtual void Unk_01() = 0;  // 01
+			virtual void Unk_02() = 0;  // 02
+		};
+		static_assert(sizeof(ImageUpdateSync) == 0x8);
+
+		/**
+		 * Makes the textures of a renderer. Its own fields are not mapped.
+		 */
+		class __declspec(novtable) TextureManager :
+			public Scaleform::RefCountBase<TextureManager, 72>,  // 00
+			public ImageUpdateSync                               // 10
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::Scaleform__Render__TextureManager };
+
+			// members
+			std::uint8_t unk18[0x98];  // 18
+		};
+		static_assert(sizeof(TextureManager) == 0xB0);
+
+		/**
+		 * Makes the render targets of a renderer.
+		 */
+		class __declspec(novtable) RenderBufferManager :
+			public Scaleform::RefCountBase<RenderBufferManager, 72>  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::Scaleform__Render__RenderBufferManager };
+		};
+		static_assert(sizeof(RenderBufferManager) == 0x10);
+
+		namespace RBGenericImpl
+		{
+			/**
+			 * A RenderBufferManager that keeps the targets it made for the next ones. Its fields are not mapped.
+			 */
+			class __declspec(novtable) RenderBufferManager :
+				public Scaleform::Render::RenderBufferManager  // 00
+			{
+			public:
+				static constexpr auto RTTI{ RTTI::Scaleform__Render__RBGenericImpl__RenderBufferManager };
+
+				// members
+				std::uint8_t unk10[0xA8];  // 10
+			};
+			static_assert(sizeof(RenderBufferManager) == 0xB8);
+		}
+	}
+
+	namespace Scaleform::Render::D3D1x
+	{
+		/**
+		 * The TextureManager on Direct3D 11.
+		 */
+		class __declspec(novtable) TextureManager :
+			public Scaleform::Render::TextureManager  // 000
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::Scaleform__Render__D3D1x__TextureManager };
+
+			// members
+			REX::W32::ID3D11Device*             device;              // 0B0
+			REX::W32::ID3D11DeviceContext*      context;             // 0B8
+			std::uint8_t                        unk0C0[0x108];       // 0C0 - a MappedTexture at the start
+			REX::W32::ID3D11SamplerState*       samplerStates[4];    // 1C8
+			REX::W32::ID3D11SamplerState*       currentSamplers[4];  // 1E8
+			REX::W32::ID3D11ShaderResourceView* currentTextures[4];  // 208
+		};
+		static_assert(sizeof(TextureManager) == 0x228);
+	}
+
+	/**
+	 * The game's RenderBufferManager. It adds no fields.
+	 */
+	class __declspec(novtable) SFRenderBufferManager :
+		public Scaleform::Render::RBGenericImpl::RenderBufferManager  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SFRenderBufferManager };
+		static constexpr auto VTABLE{ VTABLE::SFRenderBufferManager };
+	};
+	static_assert(sizeof(SFRenderBufferManager) == 0xB8);
 }

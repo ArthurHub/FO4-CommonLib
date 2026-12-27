@@ -41,4 +41,14 @@ namespace RE
 		};
 		static_assert(sizeof(UserPoolBase) == 0x38);
 	}
+
+	namespace BSGraphics
+	{
+		/**
+		 * The allocator behind the pools of the renderer's small resources. It adds no fields.
+		 */
+		struct ResourceCacheAllocator
+		{};
+		static_assert(std::is_empty_v<ResourceCacheAllocator>);
+	}
 }

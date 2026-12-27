@@ -52,6 +52,16 @@ namespace RE
 
 		void SetUseConsoleOverlay(bool a_value) noexcept { useConsoleOverlay = a_value; }
 
+		/**
+		 * Whether what the calling thread runs now came from the console: its commands print then. Each thread has a flag of its own.
+		 */
+		[[nodiscard]] static bool& GetConsoleMode()
+		{
+			static REL::Relocation<std::uint32_t*> tlsIndex{ REL::RelocationID(842564, 2787938) };  // VR: checked
+			const auto                             slots = reinterpret_cast<const std::uintptr_t*>(__readgsqword(0x58));
+			return *reinterpret_cast<bool*>(slots[*tlsIndex] + 0x830);
+		}
+
 		// members
 		BSStringT<char> buffer;             // 08 - the lines the Console menu has not taken yet, which it empties as it takes them; AddString drops a line past 0xFFFE bytes
 		bool            useConsoleOverlay;  // 18

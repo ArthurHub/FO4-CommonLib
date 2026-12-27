@@ -42,4 +42,14 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(HUDModes) == 0x20);
+
+	namespace nsUIDebug
+	{
+		/**
+		 * The logger of a HUD model that logs nothing.
+		 */
+		struct UIDebugLogger_NoOp
+		{};
+		static_assert(std::is_empty_v<UIDebugLogger_NoOp>);
+	}
 }

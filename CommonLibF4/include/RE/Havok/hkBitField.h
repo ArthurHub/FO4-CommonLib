@@ -115,6 +115,14 @@ namespace RE
 	static_assert(sizeof(hkBitField) == 0x18);
 
 	/**
+	 * An hkBitField under another name; it adds no fields.
+	 */
+	class hkBitFieldEx :
+		public hkBitField  // 00
+	{};
+	static_assert(sizeof(hkBitFieldEx) == 0x18);
+
+	/**
 	 * A bit field on Havok's stack of the calling thread: it dies in the function that made it, as hkLocalArray does.
 	 */
 	class hkLocalBitField :

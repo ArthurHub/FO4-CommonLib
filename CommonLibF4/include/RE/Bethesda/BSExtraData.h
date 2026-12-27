@@ -20,6 +20,8 @@
 
 namespace RE
 {
+	class TESTopicInfo;
+
 	class RefrInteraction;
 
 	struct TESRegionList;
@@ -6605,6 +6607,19 @@ namespace RE
 		std::uint8_t unk18[0x50];  // 18
 	};
 	static_assert(sizeof(ExtraSayToTopicInfo) == 0x68);
+
+	/**
+	 * A line that is said once a day, and when it was said last.
+	 */
+	struct SayOnceTopicInfos
+	{
+	public:
+		// members
+		TESTopicInfo* info;       // 00
+		std::int32_t  dateStamp;  // 08 - the game's day
+		float         hourStamp;  // 0C - its hour
+	};
+	static_assert(sizeof(SayOnceTopicInfos) == 0x10);
 
 	/**
 	 * The `kSayOnceADayTopicInfo` extra data. Its fields are not mapped.

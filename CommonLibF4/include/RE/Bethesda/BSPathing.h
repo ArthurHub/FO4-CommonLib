@@ -5,7 +5,9 @@
 #include "RE/Bethesda/BSTObjectArena.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/Bethesda/Events.h"
 #include "RE/Bethesda/MemoryManager.h"
+#include "RE/Bethesda/MovementManager.h"
 #include "RE/Bethesda/NavMesh.h"
 #include "RE/NetImmerse/NiPoint.h"
 
@@ -2055,9 +2057,17 @@ namespace RE
 	/**
 	 * The game's side of BSPathing: what turns a reference or a place into a location on the navmesh.
 	 */
-	class Pathing
+	class __declspec(novtable) Pathing :
+		public BSPathing,                            // 00
+		public BSPathingCellManager,                 // 38
+		public BSTEventSink<CellAttachDetachEvent>,  // 40
+		public BSTSingletonSDM<Pathing>,             // 48
+		public MovementManager                       // 50
 	{
 	public:
+		static constexpr auto RTTI{ RTTI::Pathing };
+		static constexpr auto VTABLE{ VTABLE::Pathing };
+
 		[[nodiscard]] static Pathing* GetSingleton()
 		{
 			static REL::Relocation<Pathing**> singleton{ REL::RelocationID(358426, 2688746, 358426, 4796010) };  // VR: tested
@@ -2106,7 +2116,11 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(239739, 2212624) };  // VR: checked
 			return func(this, a_ref, a_cell);
 		}
+
+		// members
+		std::uint8_t unk88[0x50];  // 88
 	};
+	static_assert(sizeof(Pathing) == 0xD8);
 
 	/**
 	 * A BSPathingStreamRead of the engine's. Its fields are not mapped.

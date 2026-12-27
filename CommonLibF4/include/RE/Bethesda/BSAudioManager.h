@@ -2,15 +2,18 @@
 
 #include "RE/Bethesda/BSAudioUtil.h"
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSGameSound.h"
 #include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTList.h"
+#include "RE/Bethesda/Events.h"
 #include "RE/Bethesda/FormComponents.h"
 #include "RE/NetImmerse/NiAVObject.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
+#include "REX/W32/XAUDIO2.h"
 
 namespace RE
 {
@@ -612,9 +615,15 @@ namespace RE
 	/**
 	 * A sound that plays through XAudio2. Its fields are not mapped.
 	 */
-	class BSXAudio2GameSound
+	class __declspec(novtable) BSXAudio2GameSound :
+		public BSGameSound,                        // 000
+		public REX::W32::IXAudio2VoiceCallback,    // 0C8
+		public BSTEventSink<BSXAudio2StreamEvent>  // 0D0
 	{
 	public:
+		static constexpr auto RTTI{ RTTI::BSXAudio2GameSound };
+		static constexpr auto VTABLE{ VTABLE::BSXAudio2GameSound };
+
 		/**
 		 * Frees the tables SetupDefaultOutputMatrices makes.
 		 */
@@ -635,5 +644,9 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(30463, 2267668) };  // VR: checked
 			return func();
 		}
+
+		// members
+		std::uint8_t unk0D8[0x170];  // 0D8
 	};
+	static_assert(sizeof(BSXAudio2GameSound) == 0x248);
 }

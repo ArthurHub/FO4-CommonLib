@@ -4643,4 +4643,170 @@ namespace RE
 		std::uint32_t            spell;   // 10 - a form ID
 		std::uint32_t            status;  // 14
 	};
+
+	class HitData;
+	class IMenu;
+
+	/**
+	 * An actor put an item on or took it off (AIProcess::NotifyItemEquipped). The process's own source sends it.
+	 */
+	struct ActorInventoryEvent
+	{
+	public:
+		// members
+		std::uint32_t type;        // 0
+		BGSEquipIndex equipIndex;  // 4
+	};
+	static_assert(sizeof(ActorInventoryEvent) == 0x8);
+
+	namespace DeferredDeleter
+	{
+		/**
+		 * How the queue of references to be deleted stands.
+		 */
+		struct QueueStatusEvent
+		{
+		public:
+			// members
+			BSFixedString name;   // 00
+			std::uint32_t unk08;  // 08
+			std::uint32_t unk0C;  // 0C
+		};
+		static_assert(sizeof(QueueStatusEvent) == 0x10);
+	}
+
+	/**
+	 * A hit is about to show its impact.
+	 */
+	struct BGSCombatImpactEvent
+	{
+	public:
+		// members
+		const HitData* hitData;  // 0
+	};
+	static_assert(sizeof(BGSCombatImpactEvent) == 0x8);
+
+	/**
+	 * A part of an animation graph was switched on or off.
+	 */
+	struct BSSubGraphActivationUpdate
+	{
+	public:
+		// members
+		SubgraphIdentifier identifier;  // 00
+		bool               activated;   // 08
+	};
+	static_assert(sizeof(BSSubGraphActivationUpdate) == 0x10);
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	/**
+	 * The HUD asks a menu for the HUD modes it wants.
+	 */
+	struct RequestHUDModesEvent
+	{
+	public:
+		// members
+		IMenu* menu;   // 00
+		void*  unk08;  // 08 - a second one that is asked for its HUD modes
+	};
+	static_assert(sizeof(RequestHUDModesEvent) == 0x10);
+#else
+	/**
+	 * The HUD asks a menu for the HUD modes it wants.
+	 */
+	struct RequestHUDModesEvent
+	{
+	public:
+		// members
+		IMenu* menu;  // 0
+	};
+	static_assert(sizeof(RequestHUDModesEvent) == 0x8);
+#endif
+
+	/**
+	 * A thread of the task manager went through its tasks once. The spelling is the engine's.
+	 */
+	struct BSTaskManagerTaskCycleComleteEvent
+	{
+	public:
+		// members
+		std::uint32_t thread;  // 0
+	};
+	static_assert(sizeof(BSTaskManagerTaskCycleComleteEvent) == 0x4);
+
+	/**
+	 * The game's window became the active one, or another did. Only 1.11.240 has it.
+	 */
+	struct GameActiveChangeEvent
+	{
+	public:
+		// members
+		bool active;  // 0
+	};
+	static_assert(sizeof(GameActiveChangeEvent) == 0x1);
+
+	/**
+	 * Which entry of the rollover's list of actions is the chosen one.
+	 */
+	class MultiActivateUseRolloverEvent :
+		public BSTValueEvent<std::uint32_t>  // 0
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantID(1167655, 2696222, 0x5AC7FB8, 4803513) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(MultiActivateUseRolloverEvent) == 0x8);
+
+#ifdef ENABLE_FALLOUT_VR
+	/**
+	 * MultiActivateUseRolloverEvent for the primary wand's rollover.
+	 */
+	class PrimaryMultiActivateUseRolloverEvent :
+		public BSTValueEvent<std::uint32_t>  // 0
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<PrimaryMultiActivateUseRolloverEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantID(0, 0, 0x5AC7F90) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(PrimaryMultiActivateUseRolloverEvent) == 0x8);
+
+	/**
+	 * MultiActivateUseRolloverEvent for the other wand's rollover.
+	 */
+	class SecondaryMultiActivateUseRolloverEvent :
+		public BSTValueEvent<std::uint32_t>  // 0
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<SecondaryMultiActivateUseRolloverEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::VariantID(0, 0, 0x5AC7FA8) };  // VR: checked
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(SecondaryMultiActivateUseRolloverEvent) == 0x8);
+#endif
 }

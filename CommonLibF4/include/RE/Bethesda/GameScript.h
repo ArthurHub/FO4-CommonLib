@@ -1744,4 +1744,33 @@ namespace RE
 		};
 		static_assert(sizeof(PipboyTransmitterDetectionEvent) == 0x10);
 	}
+
+	class TESObjectREFR;
+
+	namespace GameScript
+	{
+		/**
+		 * Packs an actor as the one argument of a script event. It is the function object that is called with the arguments' array.
+		 */
+		struct SingleActorArgument
+		{
+		public:
+			// members
+			NiPointer<TESObjectREFR>   object;  // 00
+			BSScript::IVirtualMachine& vm;      // 08
+		};
+		static_assert(sizeof(SingleActorArgument) == 0x10);
+
+		/**
+		 * Packs a reference as the one argument of a script event.
+		 */
+		struct SingleObjectRefrHandleArgument
+		{
+		public:
+			// members
+			NiPointer<TESObjectREFR>   object;  // 00
+			BSScript::IVirtualMachine& vm;      // 08
+		};
+		static_assert(sizeof(SingleObjectRefrHandleArgument) == 0x10);
+	}
 }

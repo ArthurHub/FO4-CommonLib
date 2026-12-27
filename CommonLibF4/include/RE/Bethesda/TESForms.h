@@ -5301,6 +5301,16 @@ namespace RE
 			return func(this, a_result);
 		}
 
+		/**
+		 * The bits of the record's flags.
+		 */
+		enum class MessageFlag : std::uint32_t
+		{
+			kNone = 0,
+			kMessageBox = 1u << 0,  // a box with buttons, not a line in the corner
+			kInitialDelay = 1u << 1
+		};
+
 		// members
 		BGSMenuIcon*                     icon;         // 48
 		TESQuest*                        ownerQuest;   // 50
