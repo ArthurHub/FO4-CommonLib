@@ -848,13 +848,12 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSWaterShaderProperty };
 
 		// members
-		std::uint32_t   waterFlags;                      // 70
-		std::uint32_t   stencilMask;                     // 74
-		NiPlane         waterPlane;                      // 78
-		BSRenderPass*   localMapRenderPassList;          // 88
-		BSRenderPass*   rainOcclusionMapRenderPassList;  // 90
-		std::uint32_t   unk98[4];                        // 98
-		BSTArray<void*> waterFogPasses;                  // A8
+		std::uint32_t             waterFlags;                      // 70
+		std::uint32_t             stencilMask;                     // 74
+		NiPlane                   waterPlane;                      // 78
+		BSRenderPass*             localMapRenderPassList;          // 88
+		BSRenderPass*             rainOcclusionMapRenderPassList;  // 90
+		BSShaderPropertyLightData lightData;                       // 98
 	};
 	static_assert(sizeof(BSWaterShaderProperty) == 0xC0);
 
