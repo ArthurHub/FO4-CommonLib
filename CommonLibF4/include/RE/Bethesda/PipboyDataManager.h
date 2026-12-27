@@ -764,4 +764,31 @@ namespace RE
 			return func(a_leftTop, a_rightTop, a_leftBottom);
 		}
 	}
+
+	namespace RadioManager
+	{
+		/**
+		 * The Pip-Boy's radio starts or stops receiving a frequency.
+		 */
+		struct PipboyFrequencyDetectionEvent
+		{
+		public:
+			// members
+			float frequency;  // 0
+			bool  detected;   // 4
+		};
+		static_assert(sizeof(PipboyFrequencyDetectionEvent) == 0x8);
+
+		/**
+		 * The Pip-Boy's radio was tuned (TunePlayerRadio) or switched on or off (EnablePlayerRadio).
+		 */
+		struct PipboyRadioTuningEvent
+		{
+		public:
+			// members
+			float frequency;  // 0
+			bool  unk4;       // 4 - TunePlayerRadio's second argument, false from EnablePlayerRadio
+		};
+		static_assert(sizeof(PipboyRadioTuningEvent) == 0x8);
+	}
 }

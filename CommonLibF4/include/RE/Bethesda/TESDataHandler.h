@@ -760,6 +760,21 @@ namespace RE
 			return func(a_files);
 		}
 	}
+
+	namespace BSStaticTriShapeDB
+	{
+		/**
+		 * A file of precombined meshes was opened.
+		 */
+		struct PSGRegisteredEvent
+		{
+		public:
+			// members
+			BSTSmartPointer<BSResource::Stream> stream;  // 00
+			void*                               unk08;   // 08
+		};
+		static_assert(sizeof(PSGRegisteredEvent) == 0x10);
+	}
 }
 #undef RUNTIME_DATA_CONTENT
 #undef VR_MOD_DATA_CONTENT

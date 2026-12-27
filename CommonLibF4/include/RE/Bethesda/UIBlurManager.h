@@ -38,4 +38,15 @@ namespace RE
 		std::uint32_t          blurCount;     // 20 - the requests not let go yet
 	};
 	static_assert(sizeof(UIBlurManager) == 0x28);
+
+	/**
+	 * A menu that blurs the game behind it (UI_MENU_FLAGS's 0x400000) opened or closed: UI::ProcessMessages sends it.
+	 */
+	struct BlurEvent
+	{
+	public:
+		// members
+		std::uint32_t type;  // 0 - 0 it opened, 1 it closed
+	};
+	static_assert(sizeof(BlurEvent) == 0x4);
 }

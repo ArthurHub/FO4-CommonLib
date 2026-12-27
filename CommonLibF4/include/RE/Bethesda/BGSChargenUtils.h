@@ -23,14 +23,17 @@ namespace RE
 	class NiColorA;
 
 	/**
-	 * The event the looks menu sends to its BSTEventSink<LooksMenuEvent> sinks (GameScript::MenuEventHandler). Only
-	 * its EventType enum is declared; its fields are not mapped.
+	 * The event the looks menu sends to its BSTEventSink<LooksMenuEvent> sinks (GameScript::MenuEventHandler).
 	 */
 	class LooksMenuEvent
 	{
 	public:
 		enum class EventType;
+
+		// members
+		EventType type;  // 0
 	};
+	static_assert(sizeof(LooksMenuEvent) == 0x4);
 
 	class Actor;
 	class BGSColorForm;

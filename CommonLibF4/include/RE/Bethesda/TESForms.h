@@ -6925,6 +6925,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiFormArray };
 	};
 	static_assert(sizeof(NiFormArray) == 0x20);
+
+	namespace BGSSoundCategoryUtils
+	{
+		/**
+		 * The volume of a sound category that is on the audio settings page was set.
+		 */
+		struct MenuCategoryVolumeChangedEvent
+		{
+		public:
+			// members
+			BGSSoundCategory* category;  // 00
+			float             volume;    // 08 - 0 to 1
+		};
+		static_assert(sizeof(MenuCategoryVolumeChangedEvent) == 0x10);
+	}
 }
 
 namespace std

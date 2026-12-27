@@ -25,4 +25,18 @@ namespace RE
 			return func(a_volume);
 		}
 	}
+
+	namespace BSAudioUtil
+	{
+		/**
+		 * The master volume was set (BSAudioManager::SetMasterVolume).
+		 */
+		struct MasterVolumeChangedEvent
+		{
+		public:
+			// members
+			float volume;  // 0 - 0 to 1
+		};
+		static_assert(sizeof(MasterVolumeChangedEvent) == 0x4);
+	}
 }

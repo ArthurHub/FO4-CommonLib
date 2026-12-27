@@ -775,3 +775,48 @@ namespace RE::BSResource
 		return func(a_sink);
 	}
 }
+
+namespace RE
+{
+	namespace BSResource
+	{
+		/**
+		 * An archive was opened and its files can be found (BSResource::Register).
+		 */
+		struct ArchiveRegisteredEvent
+		{
+		public:
+			// members
+			BSTSmartPointer<Stream> stream;  // 00
+			const char*             name;    // 08
+		};
+		static_assert(sizeof(ArchiveRegisteredEvent) == 0x10);
+
+		/**
+		 * The files the game copies to its cache drive: one was checked, copied or found there.
+		 */
+		class CacheEvent
+		{
+		public:
+			// members
+			std::uint32_t type;      // 00 - 1 it is there, 3 it was there already, 4 copying starts
+			const void*   name;      // 08
+			float         progress;  // 10 - 0 to 100
+			const void*   unk18;     // 18
+		};
+		static_assert(sizeof(CacheEvent) == 0x20);
+
+		/**
+		 * A loose file or an archive's file was found.
+		 */
+		struct NameFoundEvent
+		{
+		public:
+			// members
+			const char* name;   // 00
+			ID*         id;     // 08 - the name's hashes
+			void*       unk10;  // 10
+		};
+		static_assert(sizeof(NameFoundEvent) == 0x18);
+	}
+}

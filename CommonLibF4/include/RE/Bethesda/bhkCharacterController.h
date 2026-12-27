@@ -1449,4 +1449,29 @@ namespace RE
 		void*          deferredCommands;   // 8B8 - the thread's, of bhkCharProxyManager, during its update
 	};
 	static_assert(sizeof(bhkCharProxyController) == 0x8C0);
+
+	/**
+	 * A character controller goes from one state to another: on the ground, jumping, in the air, climbing, flying, swimming.
+	 */
+	class bhkCharacterStateChangeEvent
+	{
+	public:
+		// members
+		REX::EnumSet<hknpCharacterState::hknpCharacterStateType, std::int32_t> oldState;  // 0
+		REX::EnumSet<hknpCharacterState::hknpCharacterStateType, std::int32_t> newState;  // 4
+	};
+	static_assert(sizeof(bhkCharacterStateChangeEvent) == 0x8);
+
+	/**
+	 * A character controller touches a body it doesn't stand on.
+	 */
+	class bhkNonSupportContactEvent
+	{
+	public:
+		// members
+		hkVector4f    unk00;   // 00 - the contact's plane or point
+		std::uint32_t bodyID;  // 10 - the other body
+		void*         unk18;   // 18
+	};
+	static_assert(sizeof(bhkNonSupportContactEvent) == 0x20);
 }

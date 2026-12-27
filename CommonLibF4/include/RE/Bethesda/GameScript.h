@@ -1520,4 +1520,18 @@ namespace RE
 
 	}
 
+	namespace RadioManager
+	{
+		/**
+		 * The Pip-Boy's radio starts or stops receiving a transmitter.
+		 */
+		struct PipboyTransmitterDetectionEvent
+		{
+		public:
+			// members
+			TESObjectREFR* transmitter;  // 00
+			bool           detected;     // 08
+		};
+		static_assert(sizeof(PipboyTransmitterDetectionEvent) == 0x10);
+	}
 }

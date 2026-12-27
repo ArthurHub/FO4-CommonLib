@@ -1609,4 +1609,20 @@ namespace RE
 #elif !defined(ENABLE_FALLOUT_VR)
 	static_assert(sizeof(BGSStaticCollection::RootFacade) == 0x1D0);
 #endif
+
+	class Projectile;
+
+	/**
+	 * A weapon was fired by anybody. TESObjectWEAP::Fire sends it after the projectiles are made; a sink is added with
+	 * TESObjectWEAP::RegisterWeaponFiredEvent.
+	 */
+	struct WeaponFiredEvent
+	{
+	public:
+		// members
+		const BGSObjectInstanceT<TESObjectWEAP>*                      weapon;       // 00 - the form and its instance data, as Fire was given them
+		NiPointer<TESObjectREFR>                                      shooter;      // 08
+		const BSTArray<NiPointer<Projectile>, BSScrapArrayAllocator>* projectiles;  // 10 - what was shot, only for the time of the call
+	};
+	static_assert(sizeof(WeaponFiredEvent) == 0x18);
 }

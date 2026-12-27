@@ -527,7 +527,18 @@ namespace RE
 	static_assert(sizeof(ConeProjectile) == 0x2B0);
 #endif
 
-	struct ProjectileBeginUpdateEvent;
+	class Projectile;
+
+	/**
+	 * A projectile was handed to the projectile manager, which updates it from now on. VR's has no source of it.
+	 */
+	struct ProjectileBeginUpdateEvent
+	{
+	public:
+		// members
+		Projectile* projectile;  // 0
+	};
+	static_assert(sizeof(ProjectileBeginUpdateEvent) == 0x8);
 
 	/**
 	 * Every projectile there is, updated from here once a frame. Hold the lock to go through the lists.

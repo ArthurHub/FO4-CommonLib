@@ -9,6 +9,7 @@
 #include "RE/Havok/hkVector4.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiMatrix3.h"
+#include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/Scaleform/GFx/GFx_Player.h"
 
@@ -4338,4 +4339,193 @@ namespace RE
 		public PickRefUpdateEvent
 	{};
 	static_assert(sizeof(SecondaryPickRefUpdateEvent) == 0x8);
+
+	class BeamProjectile;
+	class NiAVObject;
+	class TESDataHandler;
+
+	/**
+	 * An actor cast a permanent spell on itself (Actor::CastPermanentMagic). The actor's own source sends it.
+	 */
+	struct ActorCPMEvent
+	{
+	public:
+		// members
+		ActorHandle actor;  // 0
+	};
+	static_assert(sizeof(ActorCPMEvent) == 0x4);
+
+	/**
+	 * A beam hit something. The beam's own source sends it.
+	 */
+	struct BeamProjectileImpactEvent
+	{
+	public:
+		// members
+		BeamProjectile* projectile;  // 00
+		NiPoint3        position;    // 08 - where, in the world
+	};
+	static_assert(sizeof(BeamProjectileImpactEvent) == 0x18);
+
+	/**
+	 * An actor's foot came down. BGSImpactManager's source sends it.
+	 */
+	struct BGSFootstepEvent
+	{
+	public:
+		// members
+		ActorHandle   actor;  // 00
+		BSFixedString tag;    // 08 - the animation event's tag: which foot
+	};
+	static_assert(sizeof(BGSFootstepEvent) == 0x10);
+
+	/**
+	 * A plugin was loaded while the game runs (TESDataHandler::HotLoadPlugin). It has no fields.
+	 */
+	struct BGSHotloadCompletedEvent
+	{
+	};
+	static_assert(std::is_empty_v<BGSHotloadCompletedEvent>);
+
+	/**
+	 * A character controller finished its step. The controller's own source sends it.
+	 */
+	class bhkCharacterMoveFinishEvent
+	{
+	public:
+		// members
+		NiPoint3 position;  // 0 - GetPositionImpl's, in the game's units
+	};
+	static_assert(sizeof(bhkCharacterMoveFinishEvent) == 0xC);
+
+	/**
+	 * Asks an animation graph that isn't running to take over. It has no fields.
+	 */
+	struct BSActiveGraphIfInactiveEvent
+	{
+	};
+	static_assert(std::is_empty_v<BSActiveGraphIfInactiveEvent>);
+
+	/**
+	 * An animation graph's movement data changed. It has no fields.
+	 */
+	struct BSMovementDataChangedEvent
+	{
+	};
+	static_assert(std::is_empty_v<BSMovementDataChangedEvent>);
+
+	/**
+	 * A path's event. BSPathEventManager sends one for each of the event's listeners.
+	 */
+	struct BSPathEvent
+	{
+	public:
+		// members
+		std::uint32_t unk0;  // 0 - the listener's number
+		bool          unk4;  // 4
+	};
+	static_assert(sizeof(BSPathEvent) == 0x8);
+
+	/**
+	 * A procedural geometry (the lightning of a beam) was made or is about to go.
+	 */
+	class BSProceduralGeomEvent
+	{
+	public:
+		// members
+		NiAVObject* object;  // 0
+	};
+	static_assert(sizeof(BSProceduralGeomEvent) == 0x8);
+
+	/**
+	 * A streamed sound's packet changed its state.
+	 */
+	struct BSXAudio2StreamEvent
+	{
+	public:
+		// members
+		void*         packet;  // 00
+		std::uint32_t type;    // 08 - 1 it is ready to play, 2 it was played
+	};
+	static_assert(sizeof(BSXAudio2StreamEvent) == 0x10);
+
+	/**
+	 * What the button bar at the foot of a menu shows (nsButtonBarMenu).
+	 */
+	class ButtonBarMenuUpdateEvent
+	{
+	public:
+		// members
+		const void*   data;  // 00 - what SetButtonHintData or HideButtons was given
+		std::uint32_t type;  // 08 - 0 SetButtonHintData, 1 HideButtons
+	};
+	static_assert(sizeof(ButtonBarMenuUpdateEvent) == 0x10);
+
+	/**
+	 * The explosives counter of the HUD. HUDAmmoCountModel::UpdateAmmoCount sends it when one of the two changed.
+	 */
+	struct HUDExplosiveAmmoCounterData
+	{
+	public:
+		// members
+		std::uint32_t unk0;  // 0 - 1 before anything is counted
+		std::uint32_t unk4;  // 4 - 0 before anything is counted
+	};
+	static_assert(sizeof(HUDExplosiveAmmoCounterData) == 0x8);
+
+	/**
+	 * An entry of the inventory's interface changed or went.
+	 */
+	struct InvInterfaceStateChangeEvent
+	{
+	public:
+		// members
+		std::uint32_t type;    // 0 - 0 it is still there, 1 its object is gone
+		std::uint32_t handle;  // 4 - InventoryInterface::Handle's ID
+	};
+	static_assert(sizeof(InvInterfaceStateChangeEvent) == 0x8);
+
+	/**
+	 * A container is about to be opened (ContainerMenu::OpenContainerMenu sends it before the menu shows).
+	 */
+	struct OpenContainerMenuEventData
+	{
+	public:
+		// members
+		ObjectRefHandle container;  // 0
+		std::uint32_t   mode;       // 4 - 1 where taking from it is stealing
+		bool            unk8;       // 8
+	};
+	static_assert(sizeof(OpenContainerMenuEventData) == 0xC);
+
+	/**
+	 * A value of the Pip-Boy's data changed: the value's own source sends it, so the sender is the value. It has no fields.
+	 */
+	struct PipboyValueChangedEvent
+	{
+	};
+	static_assert(std::is_empty_v<PipboyValueChangedEvent>);
+
+	/**
+	 * The list of plugins is built and none is loaded yet (TESDataHandler::BuildFileList).
+	 */
+	struct TESDataHandlerPostBuildFileListEvent
+	{
+	public:
+		// members
+		TESDataHandler* dataHandler;  // 0
+	};
+	static_assert(sizeof(TESDataHandlerPostBuildFileListEvent) == 0x8);
+
+	/**
+	 * A thread of the engine's starts or ends.
+	 */
+	struct BSThreadEvent::ThreadEvent
+	{
+	public:
+		// members
+		void*         thread;  // 00 - its BSThread, null for the main thread
+		std::uint32_t type;    // 08 - 0 it starts (BSThread::CallThreadProc)
+	};
+	static_assert(sizeof(BSThreadEvent::ThreadEvent) == 0x10);
 }
