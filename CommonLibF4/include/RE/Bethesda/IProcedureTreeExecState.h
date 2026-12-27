@@ -25,7 +25,7 @@ namespace RE
 	static_assert(sizeof(IProcedureTreeExecState) == 0x8);
 
 	/**
-	 * A IProcedureTreeExecState of the engine's. Its fields are not mapped.
+	 * A IProcedureTreeExecState of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedureTreeOneChildExecState :
 		public IProcedureTreeExecState  // 00
@@ -38,7 +38,7 @@ namespace RE
 		virtual void Unk_09();  // 09
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		IProcedureTreeExecState* childState;  // 08 - of the branch that runs, null for none
 	};
 	static_assert(sizeof(BGSProcedureTreeOneChildExecState) == 0x10);
 }

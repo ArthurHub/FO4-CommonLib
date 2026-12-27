@@ -578,17 +578,18 @@ namespace RE
 		}
 
 		// members
-		std::uint16_t         unk00;           // 00
-		std::uint8_t          unk02;           // 02
-		float                 unk04;           // 04 - starts at -FLT_MAX
-		float                 unk08;           // 08 - from the projectile base
-		std::uint32_t         unk0C;           // 0C
-		NiPointer<NiNode>     flash3D;         // 10 - the flash's own 3D, placed at fireNode
-		NiPointer<NiNode>     fireNode;        // 18 - the projectile's fire node (Projectile::GetFireNode), where the weapon fires from
-		NiPointer<NiAVObject> unk20;           // 20
-		BGSProjectile*        projectileBase;  // 28 - Projectile::GetProjectileBase
-		TESForm*              unk30;           // 30 - the object of the projectile's BGSObjectInstance at +238
-		ObjectRefHandle       shooter;         // 38 - the reference that fired
+		bool               enabled;         // 00
+		std::uint8_t       unk01;           // 01
+		bool               updateLight;     // 02
+		float              enableTimer;     // 04
+		float              durationTimer;   // 08
+		std::uint32_t      unk0C;           // 0C
+		NiPointer<NiNode>  flash3D;         // 10 - the flash's own 3D, placed at fireNode
+		NiPointer<NiNode>  fireNode;        // 18 - the projectile's fire node (Projectile::GetFireNode), where the weapon fires from
+		NiPointer<NiLight> light;           // 20
+		BGSProjectile*     projectileBase;  // 28 - Projectile::GetProjectileBase
+		TESObjectWEAP*     weaponSource;    // 30
+		ObjectRefHandle    shooter;         // 38 - the reference that fired
 	};
 	static_assert(sizeof(MuzzleFlash) == 0x40);
 
@@ -5866,7 +5867,7 @@ namespace RE
 	static_assert(sizeof(UseWeaponActorPackageData) == 0x10);
 
 	/**
-	 * A ActorPackageData of the engine's. Its fields are not mapped.
+	 * A ActorPackageData of the engine's.
 	 */
 	class __declspec(novtable) CustomActorPackageData :
 		public ActorPackageData  // 00
@@ -5876,7 +5877,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CustomActorPackageData };
 
 		// members
-		std::uint8_t unk08[0x20];  // 08
+		std::uint8_t             packageData[0x18];   // 08 - a BGSPackageDataList
+		IProcedureTreeExecState* procedureExecState;  // 20 - see GetProcedureExecState
 	};
 	static_assert(sizeof(CustomActorPackageData) == 0x28);
 
@@ -5906,20 +5908,20 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::GuardActorPackageData };
 
 		// members
-		std::uint32_t           unk08;         // 08
-		ActorHandle             warnedActor;   // 0C
-		std::uint32_t           unk10;         // 10
-		float                   unk14;         // 14
-		const IAIWorldLocation* areas[3];      // 18
-		PackageTarget*          suspiciousOf;  // 30
-		const IAIWorldLocation* warnFromLoc;   // 38
-		bool                    unk40;         // 40
-		bool                    unk41;         // 41
+		std::uint32_t           state;                       // 08
+		ActorHandle             warnedActor;                 // 0C
+		std::int32_t            warningCount;                // 10
+		float                   guardTimer;                  // 14
+		const IAIWorldLocation* areas[3];                    // 18
+		PackageTarget*          suspiciousOf;                // 30
+		const IAIWorldLocation* warnFromLoc;                 // 38
+		bool                    interruptMode;               // 40
+		bool                    waitingForWarnAnimToFinish;  // 41
 	};
 	static_assert(sizeof(GuardActorPackageData) == 0x48);
 
 	/**
-	 * A ActorPackageData of the engine's. Its fields are not mapped.
+	 * A ActorPackageData of the engine's.
 	 */
 	class __declspec(novtable) PatrolActorPackageData :
 		public ActorPackageData  // 00
@@ -5951,14 +5953,14 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t             unk08;         // 08
-		float                     unk0C;         // 0C
-		ActorHandle               actor;         // 10
-		BSTArray<ObjectRefHandle> points;        // 18
-		std::uint32_t             loopStart;     // 30 - the index the last point leads back to, when loops is set
-		bool                      loops;         // 34
-		bool                      forward;       // 35 - else it goes back to the first point
-		std::uint32_t             currentIndex;  // 38
+		std::int32_t              state;                   // 08
+		float                     currentTimeAtReference;  // 0C
+		ActorHandle               actor;                   // 10
+		BSTArray<ObjectRefHandle> points;                  // 18
+		std::uint32_t             loopStart;               // 30 - the index the last point leads back to, when loops is set
+		bool                      loops;                   // 34
+		bool                      forward;                 // 35 - else it goes back to the first point
+		std::uint32_t             currentIndex;            // 38
 	};
 	static_assert(sizeof(PatrolActorPackageData) == 0x40);
 

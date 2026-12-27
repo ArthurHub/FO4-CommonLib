@@ -2,6 +2,12 @@
 
 namespace RE
 {
+	class IProcedureTreeItem;
+	class PackageLocation;
+	class PackageTarget;
+	class TESObjectWEAP;
+	class TESTopic;
+
 	class TESPackage;
 
 	/**
@@ -53,15 +59,18 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk08[0x28];     // 08
-		TESPackage*  parentTemplate;  // 30
-		std::uint8_t unk38[0x8];      // 38
+		std::uint8_t        data[0x18];               // 08 - a BGSPackageDataList
+		IProcedureTreeItem* procedureTree;            // 20
+		void*               nameMap;                  // 28 - counted: a BGSPackageDataNameMap
+		TESPackage*         parentTemplate;           // 30
+		std::uint16_t       version;                  // 38
+		bool                alwaysRecheckConditions;  // 3A
 	};
 	static_assert(offsetof(TESCustomPackageData, parentTemplate) == 0x30);
 	static_assert(sizeof(TESCustomPackageData) == 0x40);
 
 	/**
-	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 * A TESPackageData of the engine's.
 	 */
 	class __declspec(novtable) TESDialoguePackageData :
 		public TESPackageData  // 00
@@ -71,7 +80,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESDialoguePackageData };
 
 		// members
-		std::uint8_t unk08[0x28];  // 08
+		float            fov;                   // 08
+		TESTopic*        topic;                 // 10
+		PackageLocation* targetLocation;        // 18
+		bool             noHeadtracking;        // 20
+		bool             doNotControlTarget;    // 21
+		bool             speakerMoveTalk;       // 22
+		float            distanceStartTalking;  // 24
+		bool             sayTo;                 // 28
+		std::uint8_t     unk29[0x7];            // 29
 	};
 	static_assert(sizeof(TESDialoguePackageData) == 0x30);
 
@@ -91,7 +108,7 @@ namespace RE
 	static_assert(sizeof(TESEscortPackageData) == 0x18);
 
 	/**
-	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 * A TESPackageData of the engine's.
 	 */
 	class __declspec(novtable) TESFollowPackageData :
 		public TESPackageData  // 00
@@ -101,12 +118,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESFollowPackageData };
 
 		// members
-		std::uint8_t unk08[0x10];  // 08
+		PackageLocation* startLocation;  // 08
+		float            triggerRadius;  // 10
 	};
 	static_assert(sizeof(TESFollowPackageData) == 0x18);
 
 	/**
-	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 * A TESPackageData of the engine's.
 	 */
 	class __declspec(novtable) TESPatrolPackageData :
 		public TESPackageData  // 00
@@ -116,12 +134,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESPatrolPackageData };
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		bool repeatable;           // 08
+		bool startAtNearestPoint;  // 09
 	};
 	static_assert(sizeof(TESPatrolPackageData) == 0x10);
 
 	/**
-	 * A TESPackageData of the engine's. Its fields are not mapped.
+	 * A TESPackageData of the engine's.
 	 */
 	class __declspec(novtable) TESUseWeaponPackageData :
 		public TESPackageData  // 00
@@ -131,7 +150,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESUseWeaponPackageData };
 
 		// members
-		std::uint8_t unk08[0x30];  // 08
+		PackageTarget*   attackTarget;    // 08
+		PackageLocation* targetLocation;  // 10
+		bool             alwaysHit;       // 18
+		bool             doNoDamage;      // 19
+		bool             crouch;          // 1A
+		bool             holdFire;        // 1B
+		bool             volleyFire;      // 1C
+		bool             repeatFire;      // 1D
+		std::uint16_t    burstCount;      // 1E
+		std::uint8_t     unk20[0x10];     // 20
+		TESObjectWEAP*   weapon;          // 30
 	};
 	static_assert(sizeof(TESUseWeaponPackageData) == 0x38);
 
