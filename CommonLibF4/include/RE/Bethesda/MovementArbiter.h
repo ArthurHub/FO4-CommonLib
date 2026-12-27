@@ -1,13 +1,25 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/IMovementInterface.h"
 #include "RE/Bethesda/Movement.h"
+#include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
 {
+	class BSActorPathingMessageQueue;
+	class BSPathingRequest;
+	class BSPathingSolution;
+	class IMovementControllerRegisterInterface;
+	struct IMovementState;
+	struct IMovementHandlerAgent;
+	struct IMovementPathManagerAgent;
+	struct IMovementTweenerAgent;
+
 	/**
-	 * A BSIntrusiveRefCounted of the engine's. Its fields are not mapped.
+	 * A BSIntrusiveRefCounted of the engine's.
 	 */
 	class __declspec(novtable) MovementArbiter :
 		public BSIntrusiveRefCounted  // 08
@@ -37,12 +49,13 @@ namespace RE
 		virtual void RemoveAllAgents();                                          // 11 - PDB: MovementPathManagerArbiter::RemoveAllAgents(void)
 
 		// members
-		std::uint8_t unk0C[0xC];  // 0C
+		std::uint32_t         pad0C;          // 0C
+		const IMovementState* movementState;  // 10
 	};
 	static_assert(sizeof(MovementArbiter) == 0x18);
 
 	/**
-	 * A MovementArbiter of the engine's. Its fields are not mapped.
+	 * A MovementArbiter of the engine's.
 	 */
 	class __declspec(novtable) MovementHandlerArbiter :
 		public MovementArbiter  // 00
@@ -52,12 +65,24 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementHandlerArbiter };
 
 		// members
-		std::uint8_t unk18[0x68];  // 18
+		float                                 speed;              // 18 - what came in last
+		float                                 movementAngle;      // 1C
+		float                                 angle;              // 20
+		float                                 timeDelta;          // 24
+		float                                 outSpeed;           // 28 - what went out last
+		NiPoint3                              outRotationSpeed;   // 2C
+		NiPoint3                              outMovementAngle;   // 38
+		std::uint32_t                         myID;               // 44
+		BSTArray<IMovementHandlerAgent*>      agents;             // 48
+		IMovementControllerRegisterInterface* registerInterface;  // 60
+		std::uint64_t                         unk68;              // 68
+		void*                                 inDataTracker;      // 70
+		void*                                 outDataTracker;     // 78
 	};
 	static_assert(sizeof(MovementHandlerArbiter) == 0x80);
 
 	/**
-	 * A MovementArbiter of the engine's. Its fields are not mapped.
+	 * A MovementArbiter of the engine's.
 	 */
 	class __declspec(novtable) MovementPathManagerArbiter :
 		public MovementArbiter,            // 00
@@ -69,12 +94,20 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementPathManagerArbiter };
 
 		// members
-		std::uint8_t unk28[0x58];  // 28
+		BSTArray<IMovementPathManagerAgent*>        agents;             // 28
+		IMovementControllerRegisterInterface*       registerInterface;  // 40
+		std::uint32_t                               state;              // 48 - 0: no path, 1: following one
+		BSTSmartPointer<BSPathingRequest>           request;            // 50
+		BSTSmartPointer<BSPathingSolution>          path;               // 58
+		BSTSmartPointer<BSActorPathingMessageQueue> messageQueue;       // 60
+		BSReadWriteLock                             lock;               // 68
+		std::uint32_t                               myID;               // 70
+		void*                                       dataTracker;        // 78
 	};
 	static_assert(sizeof(MovementPathManagerArbiter) == 0x80);
 
 	/**
-	 * A MovementArbiter of the engine's. Its fields are not mapped.
+	 * A MovementArbiter of the engine's.
 	 */
 	class __declspec(novtable) MovementPostUpdateArbiter :
 		public MovementArbiter,       // 00
@@ -86,12 +119,24 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementPostUpdateArbiter };
 
 		// members
-		std::uint8_t unk28[0x88];  // 28
+		std::uint64_t                         unk28;                     // 28
+		NiPoint3A                             lastMovementAngle;         // 30
+		NiPoint3A                             lastRotationSpeed;         // 40
+		float                                 lastMovementSpeed;         // 50
+		std::uint8_t                          unk54[0x1C];               // 54
+		NiPoint3                              lastLocation;              // 70
+		NiPoint3                              lastOrientation;           // 7C
+		float                                 lastFrameDelta;            // 88
+		std::uint32_t                         unk8C;                     // 8C
+		NiPoint3                              lastDeltaRequested;        // 90 - used when lastDeltaRequestedStored says so
+		bool                                  lastDeltaRequestedStored;  // 9C
+		IMovementControllerRegisterInterface* registerInterface;         // A0
+		std::uint64_t                         unkA8;                     // A8
 	};
 	static_assert(sizeof(MovementPostUpdateArbiter) == 0xB0);
 
 	/**
-	 * A MovementArbiter of the engine's. Its fields are not mapped.
+	 * A MovementArbiter of the engine's.
 	 */
 	class __declspec(novtable) MovementTweenerArbiter :
 		public MovementArbiter,       // 00
@@ -103,7 +148,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementTweenerArbiter };
 
 		// members
-		std::uint8_t unk28[0xE8];  // 28
+		NiPoint3                              accumulatedTranslation;  // 28
+		NiPoint3                              accumulatedRotation;     // 34
+		NiPoint3                              lastFrameSpeed;          // 40
+		float                                 lastFrameRotationSpeed;  // 4C
+		MovementCorrection                    errorCorrection;         // 50
+		std::uint32_t                         myID;                    // E0
+		BSTArray<IMovementTweenerAgent*>      agents;                  // E8
+		IMovementControllerRegisterInterface* registerInterface;       // 100
+		void*                                 dataTracker;             // 108
 	};
 	static_assert(sizeof(MovementTweenerArbiter) == 0x110);
 
