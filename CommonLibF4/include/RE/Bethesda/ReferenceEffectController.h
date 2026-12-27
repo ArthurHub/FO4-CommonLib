@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
@@ -119,7 +120,7 @@ namespace RE
 	static_assert(sizeof(SkyEffectController) == 0x8);
 
 	/**
-	 * A ReferenceEffectController of the engine's. Its fields are not mapped.
+	 * A ReferenceEffectController of the engine's.
 	 */
 	class __declspec(novtable) OwnedController :
 		public ReferenceEffectController  // 00
@@ -129,7 +130,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::OwnedController };
 
 		// members
-		std::uint8_t unk08[0x20];  // 08
+		TESEffectShader*      shader;              // 08
+		BGSArtObject*         art;                 // 10
+		NiPointer<NiAVObject> attachRootOverride;  // 18
+		ObjectRefHandle       target;              // 20
+		ObjectRefHandle       facingTarget;        // 24
 	};
 	static_assert(sizeof(OwnedController) == 0x28);
 

@@ -9,6 +9,12 @@
 
 namespace RE
 {
+	class Hazard;
+	class NiLight;
+	class Script;
+	class ScriptLocals;
+	class SummonPlacementEffect;
+
 	class Actor;
 	class ActiveEffect;
 	class ActorCause;
@@ -189,9 +195,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::AccumulatingValueModifierEffect };
 
 		// members
-		std::uint32_t unkA8;  // A8
-		float         unkAC;  // AC - the effect item's magnitude
-		std::uint32_t unkB0;  // B0
+		float accumulated;   // A8
+		float maxMagnitude;  // AC - the effect item's magnitude; the effect's own is how much comes each second
+		float timer;         // B0
 	};
 	static_assert(sizeof(AccumulatingValueModifierEffect) == 0xB8);
 
@@ -257,7 +263,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PeakValueModifierEffect };
 
 		// members
-		std::uint64_t unkA8;  // A8
+		NiPointer<ActiveEffect> next;  // A8 - of the target's effects on the same value, by their magnitude: only the first one counts
 	};
 	static_assert(sizeof(PeakValueModifierEffect) == 0xB0);
 
@@ -286,7 +292,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::EnhanceWeaponEffect };
 
 		// members
-		std::uint64_t unkC0;  // C0
+		const ActorValueInfo* secondaryActorValue;  // C0
 	};
 	static_assert(sizeof(EnhanceWeaponEffect) == 0xC8);
 
@@ -298,7 +304,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::StimpakEffect };
 
 		// members
-		bool unkB8;  // B8
+		bool essentialTeammate;  // B8 - the target was a companion who was down: it only gets him up
 	};
 	static_assert(sizeof(StimpakEffect) == 0xC0);
 
@@ -322,10 +328,10 @@ namespace RE
 		}
 
 		// members
-		float         unkD0;          // D0
-		float         jetpackTime;    // D4
-		bool          jetpackActive;  // D8
-		BSSoundHandle sound;          // DC
+		float         velocityModAccumulated;  // D0
+		float         jetpackTime;             // D4
+		bool          jetpackActive;           // D8
+		BSSoundHandle sound;                   // DC
 	};
 	static_assert(sizeof(JetpackEffect) == 0xE8);
 
@@ -412,7 +418,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CommandEffect };
 
 		// members
-		std::uint32_t unk98;  // 98
+		ActorHandle commandedActor;  // 98
 	};
 	static_assert(sizeof(CommandEffect) == 0xA0);
 
@@ -424,8 +430,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ReanimateEffect };
 
 		// members
-		std::uint8_t unkA0;  // A0 (the constructor sets 1)
-		std::uint8_t unkA1;  // A1 (the constructor's bool argument)
+		bool gettingUp;  // A0
+		bool permanent;  // A1
 	};
 	static_assert(sizeof(ReanimateEffect) == 0xA8);
 
@@ -446,8 +452,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CureEffect };
 
 		// members
-		std::uint32_t unk98;  // 98
-		std::uint32_t unk9C;  // 9C
+		std::int32_t  spellType;  // 98 - what kind of spell it ends, by an InstantiateCure function
+		std::uint32_t cureType;   // 9C - or the archetype of the effects it ends
 	};
 	static_assert(sizeof(CureEffect) == 0xA0);
 
@@ -487,7 +493,7 @@ namespace RE
 		class DetectionChecker;
 
 		// members
-		std::uint32_t unk98;  // 98
+		std::int32_t state;  // 98 - active while 2
 	};
 	static_assert(sizeof(DisguiseEffect) == 0xA0);
 
@@ -517,8 +523,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::GuideEffect };
 
 		// members
-		std::uint64_t unk98[3];  // 98 - a BSTArray, its element not known
-		std::uint64_t unkB0[3];  // B0
+		std::uint8_t                      closestTarget[0x18];  // 98 - the quest target the guide leads to
+		BSTArray<BSPointerHandle<Hazard>> hazards;              // B0 - that make the trail
 	};
 	static_assert(sizeof(GuideEffect) == 0xC8);
 
@@ -530,7 +536,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::LightEffect };
 
 		// members
-		std::uint64_t unk98;  // 98
+		NiPointer<NiLight> pointLight;  // 98
 	};
 	static_assert(sizeof(LightEffect) == 0xA0);
 
@@ -560,8 +566,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ScriptEffect };
 
 		// members
-		std::uint64_t unk98;  // 98 - from EffectItem::GetScript
-		std::uint64_t unkA0;  // A0
+		Script*       script;        // 98 - from EffectItem::GetScript
+		ScriptLocals* effectLocals;  // A0 - null until the script has variables
 	};
 	static_assert(sizeof(ScriptEffect) == 0xA8);
 
@@ -607,8 +613,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::SpawnHazardEffect };
 
 		// members
-		ActorCause*   actorCause;  // 98 - made for the caster when the hazard is placed
-		std::uint32_t unkA0;       // A0
+		ActorCause*             actorCause;  // 98 - made for the caster when the hazard is placed
+		BSPointerHandle<Hazard> hazard;      // A0
 	};
 	static_assert(sizeof(SpawnHazardEffect) == 0xA8);
 
@@ -620,11 +626,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::SummonCreatureEffect };
 
 		// members
-		float         unk98[6];  // 98
-		std::uint32_t unkB0;     // B0
-		std::uint64_t unkB8;     // B8
-		std::uint16_t unkC0;     // C0
-		std::uint8_t  unkC2;     // C2
+		NiPoint3                         appearLocation;      // 98
+		NiPoint3                         appearRotation;      // A4
+		ActorHandle                      summonedCreature;    // B0
+		NiPointer<SummonPlacementEffect> summonVisual;        // B8
+		bool                             placement;           // C0
+		bool                             summonStarted;       // C1
+		bool                             summonVisualPlaced;  // C2
 	};
 	static_assert(sizeof(SummonCreatureEffect) == 0xC8);
 
@@ -636,9 +644,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TelekinesisEffect };
 
 		// members
-		std::uint64_t unk98;  // 98
-		std::uint64_t unkA0;  // A0
-		std::uint16_t unkA8;  // A8
+		float           moveVelocity;   // 98 - towards the caster
+		float           throwVelocity;  // 9C
+		ObjectRefHandle targetRef;      // A0
+		std::int32_t    state;          // A4
+		bool            throwTarget;    // A8
+		bool            firstUpdate;    // A9
 	};
 	static_assert(sizeof(TelekinesisEffect) == 0xB0);
 

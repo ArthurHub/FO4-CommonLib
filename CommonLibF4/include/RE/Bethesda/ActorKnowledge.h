@@ -1,14 +1,21 @@
 #pragma once
 
+#include "RE/Bethesda/AITimeStamp.h"
 #include "RE/Bethesda/Actor.h"
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiRefObject.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class DetectionState;
+
 	class DetectionListener;
 
 	/**
-	 * A NiRefObject of the engine's. Its fields are not mapped.
+	 * A NiRefObject of the engine's.
 	 */
 	class __declspec(novtable) ActorKnowledge :
 		public NiRefObject  // 00
@@ -29,7 +36,16 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk10[0x48];  // 10
+		ActorHandle                            owner;                   // 10
+		ActorHandle                            target;                  // 14 - the actor the owner knows this of
+		std::uint32_t                          fightReaction;           // 18
+		float                                  shouldAttackTargetTime;  // 1C
+		float                                  damagePerSecond;         // 20
+		NiPointer<DetectionState>              detectionState;          // 28
+		BSTArray<NiPointer<DetectionListener>> listeners;               // 30 - told when the detection changes
+		std::uint32_t                          flags;                   // 48
+		AITimeStamp                            detectionQueuedTime;     // 4C
+		BSSpinLock                             lock;                    // 50
 	};
 	static_assert(sizeof(ActorKnowledge) == 0x58);
 }

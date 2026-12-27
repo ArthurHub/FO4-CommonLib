@@ -10,6 +10,8 @@
 
 namespace RE
 {
+	class MovementMessagePlayIdle;
+
 	class BSPathingAvoidNodeArray;
 	class NiPoint3;
 	class TESObjectCELL;
@@ -132,17 +134,21 @@ namespace RE
 		}
 
 		// members
-		BSSpinLock                                 messagesLock;    // 150 - ProcessMessages holds it while it takes the queue
-		BSTArray<BSTSmartPointer<MovementMessage>> messages;        // 158 - the queue ProcessMessages empties
-		std::byte                                  unk170[0x18];    // 170 - an array of 0x40-byte entries ProcessMessages empties too
-		std::uint64_t                              unk188;          // 188
-		Actor*                                     actor;           // 190 - the constructor's argument
-		std::uint32_t                              unk198;          // 198 - 2 from the constructor
-		std::uint32_t                              unk19C;          // 19C - PostUpdateSmallDelta switches on it
-		std::uint8_t                               unk1A0;          // 1A0
-		bool                                       controlsDriven;  // 1A1 - the player's controls move the actor (GetControlsDriven)
-		std::uint8_t                               unk1A2[5];       // 1A2
-		std::uint8_t                               unk1A7;          // 1A7 - Unk_09 sets it, PostUpdateSmallDelta clears it
+		BSSpinLock                                 messagesLock;          // 150 - ProcessMessages holds it while it takes the queue
+		BSTArray<BSTSmartPointer<MovementMessage>> messages;              // 158 - the queue ProcessMessages empties
+		std::byte                                  warpToMessages[0x18];  // 170 - a BSTArray of 0x40-byte entries that ProcessMessages empties too
+		MovementMessagePlayIdle*                   idleMessage;           // 188
+		Actor*                                     actor;                 // 190 - the constructor's argument
+		std::uint32_t                              movementType;          // 198 - 2 from the constructor
+		std::int32_t                               queuedChange;          // 19C - PostUpdateSmallDelta switches on it
+		bool                                       flying;                // 1A0
+		bool                                       controlsDriven;        // 1A1 - the player's controls move the actor (GetControlsDriven)
+		bool                                       directControl;         // 1A2
+		bool                                       plannerDirectControl;  // 1A3
+		bool                                       setLoaded;             // 1A4
+		bool                                       fullSetLoaded;         // 1A5
+		bool                                       staticPath;            // 1A6
+		bool                                       inSmallDeltaUpdate;    // 1A7 - Unk_09 sets it, PostUpdateSmallDelta clears it
 	};
 	static_assert(offsetof(MovementControllerNPC, messagesLock) == 0x150);
 	static_assert(offsetof(MovementControllerNPC, messages) == 0x158);

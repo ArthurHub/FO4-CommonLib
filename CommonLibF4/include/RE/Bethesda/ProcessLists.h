@@ -355,7 +355,7 @@ namespace RE
 	static_assert(sizeof(ProcessLists::GetActorsFilter) == 0x8);
 
 	/**
-	 * A ProcessLists::GetActorsFilter of the engine's. Its fields are not mapped.
+	 * A ProcessLists::GetActorsFilter of the engine's.
 	 */
 	class __declspec(novtable) ActorTargetCheck :
 		public ProcessLists::GetActorsFilter  // 00
@@ -365,7 +365,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ActorTargetCheck };
 
 		// members
-		std::uint8_t unk08[0x18];  // 08
+		const NiPoint3* origin;     // 08
+		Actor*          caster;     // 10
+		bool            ignoreLOS;  // 18
 	};
 	static_assert(sizeof(ActorTargetCheck) == 0x20);
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
 {
@@ -56,10 +57,10 @@ namespace RE
 		void          Read(BSPathingStreamRead& a_src) override;          // 08
 
 		// members
-		float         unk10[3];           // 10
+		NiPoint3      rotationSpeedMult;  // 10
 		float         maxSpeed;           // 1C
-		float         unk20;              // 20
-		float         unk24;              // 24
+		float         acceleration;       // 20
+		float         deceleration;       // 24
 		float         angleAcceleration;  // 28
 		std::uint32_t unk2C;              // 2C
 	};
@@ -91,12 +92,12 @@ namespace RE
 		void          Read(BSPathingStreamRead& a_src) override;          // 08
 
 		// members
-		float         unk10[3];  // 10
-		float         unk1C;     // 1C
-		float         unk20;     // 20
-		float         unk24;     // 24
-		float         unk28;     // 28
-		std::uint32_t unk2C;     // 2C
+		NiPoint3      maxRotationSpeedMult;  // 10
+		float         maxSpeed;              // 1C
+		float         acceleration;          // 20
+		float         deceleration;          // 24
+		float         unk28;                 // 28
+		std::uint32_t unk2C;                 // 2C
 	};
 	static_assert(sizeof(MovementParametersFixed) == 0x30);
 }

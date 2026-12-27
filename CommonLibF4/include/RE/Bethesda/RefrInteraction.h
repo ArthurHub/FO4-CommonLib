@@ -5,6 +5,8 @@
 
 namespace RE
 {
+	class BGSKeyword;
+
 	class Actor;
 	class TESActionData;
 
@@ -84,7 +86,7 @@ namespace RE
 	static_assert(sizeof(MountInteraction) == 0x38);
 
 	/**
-	 * The RefrInteraction of an actor in a vehicle's seat. Its fields are not mapped.
+	 * The RefrInteraction of an actor in a vehicle's seat.
 	 */
 	class __declspec(novtable) PassengerInteraction :
 		public RefrInteraction  // 00
@@ -94,7 +96,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PassengerInteraction };
 
 		// members
-		std::uint8_t unk20[0x8];  // 20
+		const BGSKeyword* seatKeyword;  // 20 - which of the mount's seats it is
 	};
 	static_assert(sizeof(PassengerInteraction) == 0x28);
 }

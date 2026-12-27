@@ -1,13 +1,23 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/IMovementInterface.h"
 #include "RE/Bethesda/IPipelineStageInterface.h"
+#include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class Actor;
+	class BSActorPathingMessageQueue;
+	class IMovementControllerRegisterInterface;
+	struct IMovementState;
+	class NiAVObject;
+
 	/**
-	 * A BSIntrusiveRefCounted of the engine's. Its fields are not mapped.
+	 * A BSIntrusiveRefCounted of the engine's.
 	 */
 	class __declspec(novtable) MovementAgent :
 		public BSIntrusiveRefCounted  // 08
@@ -33,7 +43,8 @@ namespace RE
 		virtual void FinishLoadGame();            // 0D
 
 		// members
-		std::uint8_t unk0C[0xC];  // 0C
+		std::uint32_t   pad0C;          // 0C
+		IMovementState* movementState;  // 10 - its controller
 	};
 	static_assert(sizeof(MovementAgent) == 0x18);
 
@@ -75,7 +86,7 @@ namespace RE
 	static_assert(sizeof(MovementHandlerAgentAnglePassThrough) == 0x20);
 
 	/**
-	 * A MovementHandlerAgent of the engine's. Its fields are not mapped.
+	 * A MovementHandlerAgent of the engine's.
 	 */
 	class __declspec(novtable) MovementHandlerAgentAnimationDriven :
 		public MovementHandlerAgent  // 00
@@ -85,7 +96,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementHandlerAgentAnimationDriven };
 
 		// members
-		std::uint8_t unk20[0x48];  // 20
+		std::uint8_t                          state[0x38];        // 20 - what the animation asked for
+		IMovementControllerRegisterInterface* registerInterface;  // 58
+		ObjectRefHandle                       ref;                // 60
 	};
 	static_assert(sizeof(MovementHandlerAgentAnimationDriven) == 0x68);
 
@@ -117,7 +130,7 @@ namespace RE
 	static_assert(sizeof(MovementHandlerAgentGraphDrivenAnimationDriven) == 0x38);
 
 	/**
-	 * A MovementHandlerAgent of the engine's. Its fields are not mapped.
+	 * A MovementHandlerAgent of the engine's.
 	 */
 	class __declspec(novtable) MovementHandlerAgentPlayerControls :
 		public MovementHandlerAgent,         // 00
@@ -130,7 +143,24 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementHandlerAgentPlayerControls };
 
 		// members
-		std::uint8_t unk38[0x58];  // 38
+		std::uint8_t                          lastIdleSelection[0x10];       // 38
+		float                                 lastSelectedIdleToDirection;   // 48
+		float                                 currentFrameToDirection;       // 4C
+		float                                 newIdleSelectionDelay;         // 50
+		float                                 disableLargeDeltaTimer;        // 54
+		IMovementControllerRegisterInterface* registerInterface;             // 58
+		BSReadWriteLock                       lock;                          // 60
+		std::uint32_t                         inputType;                     // 68
+		std::uint32_t                         unk6C;                         // 6C
+		bool                                  dampenOutput;                  // 70
+		float                                 dampenAccelerationMultiplier;  // 74
+		std::uint32_t                         unk78;                         // 78
+		float                                 dampenTimeReducedTime;         // 7C
+		std::uint32_t                         unk80;                         // 80
+		float                                 timeUntilRun;                  // 84
+		float                                 timeSinceRun;                  // 88
+		bool                                  waitingForAnimation;           // 8C
+		bool                                  largeDeltaAnimationFailed;     // 8D
 	};
 	static_assert(sizeof(MovementHandlerAgentPlayerControls) == 0x90);
 
@@ -295,7 +325,7 @@ namespace RE
 	static_assert(sizeof(MovementPlannerAgent) == 0x20);
 
 	/**
-	 * A MovementPlannerAgent of the engine's. Its fields are not mapped.
+	 * A MovementPlannerAgent of the engine's.
 	 */
 	class __declspec(novtable) MovementPlannerAgentDirectControl :
 		public MovementPlannerAgent,  // 00
@@ -306,7 +336,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementPlannerAgentDirectControl };
 
 		// members
-		std::uint8_t unk28[0x58];  // 28
+		IMovementControllerRegisterInterface* registerInterface;   // 28
+		BSReadWriteLock                       lock;                // 30
+		std::uint8_t                          unk38[8];            // 38
+		std::uint8_t                          targetVector[0x20];  // 40
+		std::uint8_t                          faceTarget[0x20];    // 60 - a BSPathingFaceTarget
 	};
 	static_assert(sizeof(MovementPlannerAgentDirectControl) == 0x80);
 
@@ -328,7 +362,7 @@ namespace RE
 	static_assert(sizeof(MovementPlannerAgentNavmeshBounds) == 0x318);
 
 	/**
-	 * A MovementPlannerAgent of the engine's. Its fields are not mapped.
+	 * A MovementPlannerAgent of the engine's.
 	 */
 	class __declspec(novtable) MovementPlannerAgentWarp :
 		public MovementPlannerAgent,  // 00
@@ -339,12 +373,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementPlannerAgentWarp };
 
 		// members
-		std::uint8_t unk28[0xA0];  // 28
+		std::uint8_t                                lastFailureLocation[0x30];  // 28 - a BSPathingLocation
+		std::uint8_t                                warpLocation[0x30];         // 58 - a BSPathingLocation
+		float                                       warpTimer;                  // 88
+		Actor*                                      actor;                      // 90
+		BSTSmartPointer<BSActorPathingMessageQueue> backwardPathQueue;          // 98
+		BSTSmartPointer<BSActorPathingMessageQueue> forwardPathQueue;           // A0
+		IMovementControllerRegisterInterface*       registerInterface;          // A8
+		std::uint32_t                               state;                      // B0
+		std::uint32_t                               pathFailureCount;           // B4
+		std::uint8_t                                unkB8[0x10];                // B8
 	};
 	static_assert(sizeof(MovementPlannerAgentWarp) == 0xC8);
 
 	/**
-	 * A MovementAgent of the engine's. Its fields are not mapped.
+	 * A MovementAgent of the engine's.
 	 */
 	class __declspec(novtable) MovementStateFollowPath :
 		public MovementAgent,                  // 00
@@ -355,12 +398,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementStateFollowPath };
 
 		// members
-		std::uint8_t unk20[0x8];  // 20
+		IMovementControllerRegisterInterface* registerInterface;  // 20
 	};
 	static_assert(sizeof(MovementStateFollowPath) == 0x28);
 
 	/**
-	 * A MovementAgent of the engine's. Its fields are not mapped.
+	 * A MovementAgent of the engine's.
 	 */
 	class __declspec(novtable) MovementStateTweener :
 		public MovementAgent,                  // 00
@@ -371,7 +414,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementStateTweener };
 
 		// members
-		std::uint8_t unk20[0x8];  // 20
+		IMovementControllerRegisterInterface* registerInterface;  // 20
 	};
 	static_assert(sizeof(MovementStateTweener) == 0x28);
 
@@ -389,7 +432,7 @@ namespace RE
 	static_assert(sizeof(MovementTweenerAgent) == 0x20);
 
 	/**
-	 * A MovementTweenerAgent of the engine's. Its fields are not mapped.
+	 * A MovementTweenerAgent of the engine's.
 	 */
 	class __declspec(novtable) MovementTweenerAgentFixedDelta :
 		public MovementTweenerAgent,        // 00
@@ -401,12 +444,25 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementTweenerAgentFixedDelta };
 
 		// members
-		std::uint8_t unk30[0x70];  // 30
+		std::uint32_t                         state;                  // 30
+		std::uint32_t                         myID;                   // 34 - as the controller knows it
+		NiPoint3                              normalizedTranslation;  // 38
+		NiPoint3                              startVelocity;          // 44
+		NiPoint3                              endVelocity;            // 50
+		NiPoint3                              normalizedRotation;     // 5C
+		NiPoint3                              startRotationSpeed;     // 68
+		NiPoint3                              endRotationSpeed;       // 74
+		float                                 startTime;              // 80
+		float                                 endTime;                // 84
+		float                                 startRotateTime;        // 88
+		float                                 endRotateTime;          // 8C
+		float                                 clipTime;               // 90
+		IMovementControllerRegisterInterface* registerInterface;      // 98
 	};
 	static_assert(sizeof(MovementTweenerAgentFixedDelta) == 0xA0);
 
 	/**
-	 * A MovementTweenerAgent of the engine's. Its fields are not mapped.
+	 * A MovementTweenerAgent of the engine's.
 	 */
 	class __declspec(novtable) MovementTweenerAgentNodeFollower :
 		public MovementTweenerAgent,      // 00
@@ -417,12 +473,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementTweenerAgentNodeFollower };
 
 		// members
-		std::uint8_t unk28[0x20];  // 28
+		IMovementControllerRegisterInterface* registerInterface;  // 28
+		std::uint32_t                         myID;               // 30 - as the controller knows it
+		ActorHandle                           actor;              // 34
+		NiPointer<NiAVObject>                 nodeToFollow;       // 38
+		BSReadWriteLock                       lock;               // 40
 	};
 	static_assert(sizeof(MovementTweenerAgentNodeFollower) == 0x48);
 
 	/**
-	 * A MovementTweenerAgent of the engine's. Its fields are not mapped.
+	 * A MovementTweenerAgent of the engine's.
 	 */
 	class __declspec(novtable) MovementTweenerAgentTargetPosAndVel :
 		public MovementTweenerAgent,        // 00
@@ -434,7 +494,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementTweenerAgentTargetPosAndVel };
 
 		// members
-		std::uint8_t unk30[0x70];  // 30
+		std::uint8_t                          state[0x1C];         // 30
+		NiPoint3                              goalLocation;        // 4C
+		NiPoint3                              endVelocity;         // 58
+		NiPoint3                              goalRotation;        // 64
+		NiPoint3                              endRotationSpeed;    // 70
+		std::uint32_t                         myID;                // 7C - as the controller knows it
+		float                                 startTime;           // 80
+		float                                 endTime;             // 84
+		float                                 startRotateTime;     // 88
+		float                                 endRotateTime;       // 8C
+		float                                 clipTime;            // 90
+		bool                                  updateToFaceTarget;  // 94
+		IMovementControllerRegisterInterface* registerInterface;   // 98
 	};
 	static_assert(sizeof(MovementTweenerAgentTargetPosAndVel) == 0xA0);
 

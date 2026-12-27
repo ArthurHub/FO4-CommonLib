@@ -1,7 +1,16 @@
 #pragma once
 
+#include "RE/NetImmerse/NiSmartPointer.h"
+
 namespace RE
 {
+	class Actor;
+	class BGSKeyword;
+	class CombatController;
+	class EffectItem;
+	class MagicItem;
+	class TESObjectREFR;
+
 	/**
 	 * A visitor over a caster's magic items. It takes 0x10 bytes on every version, not the 8 declared: a functor a mod derives
 	 * from it must leave 08 alone and start it as zero.
@@ -33,16 +42,15 @@ namespace RE
 		virtual bool MatchCondition(EffectItem* a_effectItem);  // 02
 
 		// members
-		std::uint32_t unk08;  // 08
-		std::uint32_t unk0C;  // 0C
-		std::uint32_t unk10;  // 10
-		std::uint32_t unk14;  // 14
+		std::uint32_t unk08;         // 08
+		std::uint32_t unk0C;         // 0C
+		std::uint32_t currentIndex;  // 10 - of the effect it is at
+		std::uint32_t unk14;         // 14
 	};
 	static_assert(sizeof(MagicItemFindFunctor) == 0x18);
 
 	/**
-	 * A MagicItemTraversalFunctor of the engine's, 0x50 with the same offsets and size on all four runtimes. Its fields are not
-	 * mapped.
+	 * A MagicItemTraversalFunctor of the engine's, 0x50 with the same offsets and size on all four runtimes.
 	 */
 	class __declspec(novtable) CombatMagicItemData :
 		public MagicItemTraversalFunctor  // 00
@@ -52,7 +60,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatMagicItemData };
 
 		// members
-		std::uint8_t unk08[0x48];  // 08
+		std::uint64_t     unk08;             // 08
+		const MagicItem*  magicItem;         // 10
+		CombatController* combatController;  // 18
+		NiPointer<Actor>  attacker;          // 20
+		NiPointer<Actor>  target;            // 28
+		EffectItem*       bestEffect;        // 30
+		float             bestEffectScore;   // 38
+		void*             bestEffectData;    // 40 - a CombatMagicEffectData
+		float             totalScore;        // 48
+		bool              self;              // 4C - the item works on its caster
+		bool              concentration;     // 4D
 	};
 	static_assert(sizeof(CombatMagicItemData) == 0x50);
 
@@ -105,8 +123,7 @@ namespace RE
 	static_assert(sizeof(GetMagicItemDescriptionFunctor) == 0x30);
 
 	/**
-	 * A MagicItemTraversalFunctor of the engine's, 0x20 with the same offsets and size on all four runtimes. Its fields are not
-	 * mapped.
+	 * A MagicItemTraversalFunctor of the engine's, 0x20 with the same offsets and size on all four runtimes.
 	 */
 	class __declspec(novtable) HealthDamageFunctor :
 		public MagicItemTraversalFunctor  // 00
@@ -116,7 +133,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HealthDamageFunctor };
 
 		// members
-		std::uint8_t unk08[0x18];  // 08
+		std::uint64_t  unk08;   // 08
+		TESObjectREFR* caster;  // 10
+		TESObjectREFR* target;  // 18
 	};
 	static_assert(sizeof(HealthDamageFunctor) == 0x20);
 
@@ -155,8 +174,7 @@ namespace RE
 	static_assert(sizeof(LongestDurationFunctor) == 0x10);
 
 	/**
-	 * A MagicItemTraversalFunctor of the engine's, 0x50 with the same offsets and size on all four runtimes. Its fields are not
-	 * mapped.
+	 * A MagicItemTraversalFunctor of the engine's, 0x50 with the same offsets and size on all four runtimes.
 	 */
 	class __declspec(novtable) MagicItemDataCollector :
 		public MagicItemTraversalFunctor  // 00
@@ -166,12 +184,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MagicItemDataCollector };
 
 		// members
-		std::uint8_t unk08[0x48];  // 08
+		std::uint64_t unk08;                    // 08
+		std::uint8_t  projectileEffects[0x18];  // 10 - a BSTArray of the effects with a projectile
+		EffectItem*   costliestEffect;          // 28
+		std::uint8_t  unk30[8];                 // 30
+		EffectItem*   largestAreaEffect;        // 38
+		std::uint8_t  unk40[0x10];              // 40
 	};
 	static_assert(sizeof(MagicItemDataCollector) == 0x50);
 
 	/**
-	 * A MagicItemFindFunctor of the engine's. Its fields are not mapped.
+	 * A MagicItemFindFunctor of the engine's.
 	 */
 	class __declspec(novtable) MagicItemFindKeywordFunctor :
 		public MagicItemFindFunctor  // 00
@@ -181,7 +204,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MagicItemFindKeywordFunctor };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		const BGSKeyword* keyword;  // 18
 	};
 	static_assert(sizeof(MagicItemFindKeywordFunctor) == 0x20);
 

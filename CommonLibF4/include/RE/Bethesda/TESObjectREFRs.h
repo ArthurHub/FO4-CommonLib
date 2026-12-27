@@ -3797,7 +3797,7 @@ namespace RE
 	struct BeamProjectileImpactEvent;
 
 	/**
-	 * A Explosion of the engine's. Its fields are not mapped.
+	 * A Explosion of the engine's.
 	 */
 	class __declspec(novtable) ChainExplosion :
 		public Explosion,                               // 00
@@ -3808,7 +3808,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ChainExplosion };
 
 		// members
-		std::uint8_t unk608[0x68];  // 608
+		NiPoint3                    nextProjectileOrigin;    // 608
+		BSTArray<ActorHandle>       pastTargets;             // 618 - the chain skips them
+		ActorHandle                 currentTarget;           // 630
+		BSPointerHandle<Projectile> projectile;              // 634
+		BGSProjectile*              originalProjectileBase;  // 638
+		MagicItem*                  spell;                   // 640
+		BGSObjectInstance           sourceWeapon;            // 648
+		std::int32_t                castingSource;           // 658
+		float                       timer;                   // 65C - until the next jump
+		float                       effectiveness;           // 660
+		float                       projectilePower;         // 664
+		bool                        waiting;                 // 668
 	};
 	static_assert(sizeof(ChainExplosion) == 0x670);
 
