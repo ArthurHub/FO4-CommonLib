@@ -43,10 +43,12 @@ namespace RE
 	{
 	public:
 		// members
-		std::int32_t  numManifolds;      // 40
-		std::int32_t  numContactPoints;  // 44
-		std::uint64_t pad48;             // 48
+		std::int32_t  numTempBytes;       // 40 - the bytes temps needs: 4 * n + 4 for each manifold of n points. RENAMED: was numManifolds
+		std::int32_t  maxManifoldPoints;  // 44 - the points of the manifold that has the most. RENAMED: was numContactPoints
+		std::uint64_t pad48;              // 48
 	};
+	static_assert(offsetof(hknpCsContactJacRange, numTempBytes) == 0x40);
+	static_assert(offsetof(hknpCsContactJacRange, maxManifoldPoints) == 0x44);
 	static_assert(sizeof(hknpCsContactJacRange) == 0x50);
 
 	/**
