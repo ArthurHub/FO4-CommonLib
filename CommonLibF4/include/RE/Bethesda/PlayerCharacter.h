@@ -1369,8 +1369,8 @@ namespace RE
 		}
 
 		/**
-		 * Has the player walk to a piece of furniture and use it, as its activation does. False, with a message, when it is taken. The name is
-		 * FO4-CommonLib's.
+		 * Has the player walk to a piece of furniture and use it, as its activation does: gives him a sit or sleep package, takes his
+		 * controls and unequips what he holds. False, with a message, when it is taken. The name is FO4-CommonLib's.
 		 */
 		bool UseFurniture(TESObjectREFR* a_furniture)
 		{

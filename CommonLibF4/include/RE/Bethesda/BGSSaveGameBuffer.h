@@ -160,8 +160,8 @@ namespace RE
 
 		// members
 		void*         buffer;          // 08
-		std::uint32_t size;            // 10
-		std::uint32_t bufferPosition;  // 14
+		std::uint32_t size;            // 10 - how many bytes the buffer has room for
+		std::uint32_t bufferPosition;  // 14 - how many of them are written
 	};
 	static_assert(sizeof(BGSSaveGameBuffer) == 0x18);
 

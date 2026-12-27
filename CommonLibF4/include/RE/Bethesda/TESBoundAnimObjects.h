@@ -743,7 +743,8 @@ namespace RE
 		}
 
 		/**
-		 * Whether the NPC has overlay head parts (in its head data).
+		 * Whether the NPC's head parts are an alternate list's: when it has another race than its original one. For the player, whether
+		 * the race chosen while the face is made isn't the NPC's and such a list exists. It says nothing about overlays, whatever the name.
 		 */
 		[[nodiscard]] bool HasOverlays()
 		{
