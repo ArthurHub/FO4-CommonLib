@@ -68,4 +68,27 @@ namespace RE
 	private:
 		static constexpr bool cookie = !std::is_trivially_destructible_v<T>;
 	};
+
+	/**
+	 * Storage from the calling thread's scrap heap, as the engine's NiTScrapArray takes it: short-lived, and it has to be
+	 * freed on the thread that took it.
+	 */
+	template <class T>
+	class NiTScrapHeapInterface
+	{
+	public:
+		[[nodiscard]] static T* allocate(std::size_t a_num)
+		{
+			auto* const heap = MemoryManager::GetSingleton().GetThreadScrapHeap();
+			return heap ? static_cast<T*>(heap->Allocate(sizeof(T) * a_num, alignof(void*))) : nullptr;
+		}
+
+		static void deallocate(T* a_ptr)
+		{
+			auto* const heap = MemoryManager::GetSingleton().GetThreadScrapHeap();
+			if (a_ptr && heap) {
+				heap->Deallocate(a_ptr);
+			}
+		}
+	};
 }

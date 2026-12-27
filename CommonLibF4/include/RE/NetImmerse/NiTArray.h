@@ -199,4 +199,12 @@ namespace RE
 
 	template <class T>
 	using NiTPrimitiveArray = NiTArray<T, NiTMallocInterface<T>>;
+
+	/**
+	 * An array on the calling thread's scrap heap.
+	 */
+	template <class T>
+	class NiTScrapArray :
+		public NiTArray<T, NiTScrapHeapInterface<T>>  // 00
+	{};
 }

@@ -1077,6 +1077,7 @@ set(SOURCES
 	include/RE/NetImmerse/NiParticleInfo.h
 	include/RE/NetImmerse/NiParticleSystem.h
 	include/RE/NetImmerse/NiParticlesData.h
+	include/RE/NetImmerse/NiPick.h
 	include/RE/NetImmerse/NiPlane.h
 	include/RE/NetImmerse/NiPoint.h
 	include/RE/NetImmerse/NiPointLight.h
