@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	class HeapBlock;
+
 	namespace CompactingStore
 	{
 		class Store;
@@ -564,7 +566,27 @@ namespace RE
 		virtual void        Unk_14();                                                                   // 14
 
 		// members
-		std::uint8_t unk008[0x2A0];  // 008
+		std::uint8_t  criticalSection[0x28];  // 08 - a Windows CRITICAL_SECTION
+		const char*   name;                   // 30
+		std::size_t   minFreeBlockSize;       // 38
+		std::uint32_t pageSize;               // 40
+		std::uint32_t pageSizeFlag;           // 44
+		std::size_t   memHeapSize;            // 48
+		std::size_t   initialSize;            // 50
+		std::size_t   currentSize;            // 58
+		std::size_t   wastedMemory;           // 60
+		std::size_t   memAllocated;           // 68
+		std::size_t   memAllocatedHigh;       // 70 - the most there was
+		std::size_t   blockMemAllocated;      // 78
+		char*         memHeap;                // 80
+		std::int32_t  numBlocks;              // 88
+		HeapBlock*    blockHead;              // 90
+		HeapBlock*    blockTail;              // 98
+		std::int32_t  numFreeBlocks;          // A0
+		bool          allowDecommits;         // A4
+		bool          supportsSwapping;       // A5
+		HeapBlock*    smallFreeLists[32];     // A8 - by size, 0x10 apart
+		HeapBlock*    largeFreeTrees[32];     // 1A8
 	};
 	static_assert(sizeof(AbstractHeap) == 0x2A8);
 

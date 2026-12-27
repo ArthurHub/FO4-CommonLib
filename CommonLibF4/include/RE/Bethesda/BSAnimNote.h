@@ -5,7 +5,7 @@
 namespace RE
 {
 	/**
-	 * A NiObject of the engine's. Its fields are not mapped.
+	 * A NiObject of the engine's.
 	 */
 	class __declspec(novtable) BSAnimNote :
 		public NiObject  // 00
@@ -15,12 +15,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSAnimNote };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		std::int32_t type;  // 10
+		float        time;  // 14 - in seconds, from its text key
 	};
 	static_assert(sizeof(BSAnimNote) == 0x18);
 
 	/**
-	 * A BSAnimNote of the engine's. Its fields are not mapped.
+	 * A BSAnimNote of the engine's.
 	 */
 	class __declspec(novtable) BSGrabIKNote :
 		public BSAnimNote  // 00
@@ -30,12 +31,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSGrabIKNote };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		std::int32_t arm;    // 18 - 1: the right one
+		float        gain;   // 1C
+		std::int32_t state;  // 20 - 1: start; 2: stop
 	};
 	static_assert(sizeof(BSGrabIKNote) == 0x28);
 
 	/**
-	 * A BSAnimNote of the engine's. Its fields are not mapped.
+	 * A BSAnimNote of the engine's.
 	 */
 	class __declspec(novtable) BSLookIKNote :
 		public BSAnimNote  // 00
@@ -45,7 +48,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLookIKNote };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float        gain;   // 18
+		std::int32_t state;  // 1C - 1: start; 2: stop
 	};
 	static_assert(sizeof(BSLookIKNote) == 0x20);
 }

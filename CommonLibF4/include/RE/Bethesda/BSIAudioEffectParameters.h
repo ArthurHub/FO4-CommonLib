@@ -26,7 +26,7 @@ namespace RE
 	namespace BSAudioEffects
 	{
 		/**
-		 * A BSIAudioEffectParameters of the engine's. Its fields are not mapped.
+		 * A BSIAudioEffectParameters of the engine's.
 		 */
 		class __declspec(novtable) BSDelayEffectParams :
 			public BSIAudioEffectParameters  // 00
@@ -36,7 +36,9 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSAudioEffects__BSDelayEffectParams };
 
 			// members
-			std::uint8_t unk08[0x10];  // 08
+			float         wetPercent;       // 08
+			float         feedbackPercent;  // 0C
+			std::uint32_t delayMS;          // 10
 		};
 		static_assert(sizeof(BSDelayEffectParams) == 0x18);
 	}
@@ -44,7 +46,7 @@ namespace RE
 	namespace BSAudioEffects
 	{
 		/**
-		 * A BSIAudioEffectParameters of the engine's. Its fields are not mapped.
+		 * A BSIAudioEffectParameters of the engine's.
 		 */
 		class __declspec(novtable) BSOverdriveParams :
 			public BSIAudioEffectParameters  // 00
@@ -54,7 +56,10 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSAudioEffects__BSOverdriveParams };
 
 			// members
-			std::uint8_t unk08[0x10];  // 08
+			float inputGain;      // 08
+			float outputGain;     // 0C
+			float lowThreshold;   // 10
+			float highThreshold;  // 14
 		};
 		static_assert(sizeof(BSOverdriveParams) == 0x18);
 	}
@@ -62,7 +67,7 @@ namespace RE
 	namespace BSAudioEffects
 	{
 		/**
-		 * A BSIAudioEffectParameters of the engine's. Its fields are not mapped.
+		 * A BSIAudioEffectParameters of the engine's.
 		 */
 		class __declspec(novtable) BSStateVariableFilterParams :
 			public BSIAudioEffectParameters  // 00
@@ -72,7 +77,9 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSAudioEffects__BSStateVariableFilterParams };
 
 			// members
-			std::uint8_t unk08[0x10];  // 08
+			float         centerFrequency;  // 08
+			float         qValue;           // 0C
+			std::uint32_t filterMode;       // 10
 		};
 		static_assert(sizeof(BSStateVariableFilterParams) == 0x18);
 	}

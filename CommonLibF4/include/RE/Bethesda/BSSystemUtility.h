@@ -1,5 +1,9 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSResource/Location.h"
+#include "RE/Bethesda/BSTArray.h"
+
 namespace RE
 {
 	class __declspec(novtable) BSAwardsSystemUtility
@@ -39,7 +43,7 @@ namespace RE
 	static_assert(sizeof(BSSteamAwardsSystemUtility) == 0x8);
 
 	/**
-	 * A class of the engine's. Its fields are not mapped. It is 0x700 bytes on 1.11. The declared size is the smaller one.
+	 * A class of the engine's. It is 0x700 bytes on 1.11. The declared size is the smaller one.
 	 */
 	class __declspec(novtable) BSGameDataSystemUtility
 	{
@@ -59,7 +63,26 @@ namespace RE
 		virtual void Unk_08();               // 08
 
 		// members
-		std::uint8_t unk08[0x6D8];  // 08
+		bool                           bootCheck;                     // 08
+		bool                           isActive;                      // 09
+		bool                           newGameData;                   // 0A
+		std::int32_t                   gameDataStatus;                // 0C
+		char                           gameDataDirectory[0x420];      // 10
+		std::uint32_t                  totalModSpaceKB;               // 430
+		std::uint32_t                  errorNeededSizeKB;             // 434
+		const char*                    cacheDrivePartitionPrefixes;   // 438
+		std::uint32_t                  numCacheDrivePartitions;       // 440
+		std::uint32_t                  appType;                       // 444
+		std::uint32_t                  attributes;                    // 448
+		char                           modsStagingDirectory[0x104];   // 44C
+		char                           tempDownloadDirectory[0x104];  // 550
+		BSTArray<BSFixedString>        unk658;                        // 658
+		bool                           patchBoot;                     // 670
+		bool                           dlcNewlyInstalled;             // 671
+		std::uint32_t                  unreservedDLCLocationsIndex;   // 674
+		BSResource::LooseFileLocation* dlcLocations[7];               // 678
+		BSTArray<BSFixedString>        unk6B0;                        // 6B0
+		BSTArray<BSFixedString>        dlcPackages;                   // 6C8
 	};
 	static_assert(sizeof(BSGameDataSystemUtility) == 0x6E0);
 
@@ -102,7 +125,7 @@ namespace RE
 	static_assert(sizeof(BSSystemUtilitiesStrings) == 0x88);
 
 	/**
-	 * What the game asks of the platform it runs on: users, saves, achievements. Its fields are not mapped. It is 0x110
+	 * What the game asks of the platform it runs on: users, saves, achievements. It is 0x110
 	 * bytes on 1.10.984. It is 0x118 bytes on 1.11. The declared size is the smaller one.
 	 */
 	class __declspec(novtable) BSSystemUtility
@@ -147,7 +170,11 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk08[0xE0];  // 08
+		char         titleName[0x80];        // 08
+		const void*  titleNetworkID;         // 88
+		const void*  titleNetworkSignature;  // 90
+		void*        eventCallback;          // 98 - called with the notification
+		std::uint8_t unkA0[0x48];            // A0 - in another order on 1.10.984 and later
 	};
 	static_assert(sizeof(BSSystemUtility) == 0xE8);
 

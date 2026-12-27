@@ -113,7 +113,7 @@ namespace RE
 	static_assert(sizeof(BSGameSound) == 0xC8);
 
 	/**
-	 * A BSGameSound of the engine's. Its fields are not mapped.
+	 * A BSGameSound of the engine's.
 	 */
 	class __declspec(novtable) BSNullImplGameSound :
 		public BSGameSound  // 00
@@ -123,7 +123,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSNullImplGameSound };
 
 		// members
-		std::uint8_t unkC8[0x10];  // C8
+		NiPoint3 position;  // C8
 	};
 	static_assert(sizeof(BSNullImplGameSound) == 0xD8);
 }

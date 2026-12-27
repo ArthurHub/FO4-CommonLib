@@ -1,7 +1,16 @@
 #pragma once
 
+#include "RE/Bethesda/BSPathing.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/NetImmerse/NiPoint.h"
+
 namespace RE
 {
+	class CombatNavmeshSearch;
+	class CombatPathingRequest;
+	class ScrapHeap;
+
 	/**
 	 * A class of the engine's.
 	 */
@@ -19,7 +28,7 @@ namespace RE
 	static_assert(sizeof(IPathBuilder) == 0x8);
 
 	/**
-	 * A IPathBuilder of the engine's. Its fields are not mapped.
+	 * A IPathBuilder of the engine's.
 	 */
 	class __declspec(novtable) CombatPathBuilder :
 		public IPathBuilder  // 00
@@ -35,7 +44,15 @@ namespace RE
 		virtual void CreateNavmeshSearch();  // 06 - PDB: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge>::CreateNavmeshSearch(void)
 
 		// members
-		std::uint8_t unk08[0x78];  // 08
+		BSTSmartPointer<CombatPathingRequest> request;         // 08
+		BSTSmartPointer<BSPathingSolution>    solution;        // 10
+		BSPathingLocation                     startLocation;   // 18
+		std::uint32_t                         state;           // 48
+		std::uint32_t                         stage;           // 4C
+		CombatNavmeshSearch*                  search;          // 50
+		std::uint8_t                          navmeshLock[8];  // 58 - a read lock on the expired navmeshes, first a byte: held
+		std::uint8_t                          badLinks[0x18];  // 60 - a BSTArray: the triangle edges that can't be passed
+		std::uint32_t                         retryCount;      // 78
 	};
 	static_assert(sizeof(CombatPathBuilder) == 0x80);
 
@@ -52,7 +69,7 @@ namespace RE
 	static_assert(sizeof(CombatPathBuilderCovered) == 0x80);
 
 	/**
-	 * A CombatPathBuilder of the engine's. Its fields are not mapped.
+	 * A CombatPathBuilder of the engine's.
 	 */
 	class __declspec(novtable) CombatPathBuilderOpen :
 		public CombatPathBuilder  // 00
@@ -62,12 +79,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatPathBuilderOpen };
 
 		// members
-		std::uint8_t unk80[0x98];  // 80
+		std::uint8_t rayCastPath[0x88];  // 80
+		NiPoint3     destination;        // 108
 	};
 	static_assert(sizeof(CombatPathBuilderOpen) == 0x118);
 
 	/**
-	 * A IPathBuilder of the engine's. Its fields are not mapped.
+	 * A IPathBuilder of the engine's.
 	 */
 	class __declspec(novtable) BSPathBuilder :
 		public IPathBuilder  // 00
@@ -77,12 +95,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSPathBuilder };
 
 		// members
-		std::uint8_t unk08[0x50];  // 08
+		BSPathingLocation                  startLocation;  // 08
+		BSTSmartPointer<BSPathingRequest>  request;        // 38
+		BSTSmartPointer<BSPathingSolution> solution;       // 40
+		ScrapHeap*                         scrapHeap;      // 48
+		bool                               pathUpdate;     // 50
 	};
 	static_assert(sizeof(BSPathBuilder) == 0x58);
 
 	/**
-	 * A CombatPathBuilder of the engine's. Its fields are not mapped.
+	 * A CombatPathBuilder of the engine's.
 	 */
 	class __declspec(novtable) CombatPathBuilderStandard :
 		public CombatPathBuilder  // 00
@@ -98,7 +120,10 @@ namespace RE
 		void FinishPath() override;             // 05
 
 		// members
-		std::uint8_t unk80[0x150];  // 80
+		BSPathingLocation goalLocation;           // 80
+		NiPoint3          goalRadiusLocation;     // B0
+		float             goalRadiusOverride;     // BC
+		std::uint8_t      rayCastPaths[2][0x88];  // C0 - from the start and from the goal
 	};
 	static_assert(sizeof(CombatPathBuilderStandard) == 0x1D0);
 }

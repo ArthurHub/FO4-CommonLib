@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+
 namespace RE
 {
 	/**
@@ -35,7 +37,7 @@ namespace RE
 	static_assert(sizeof(BShkFloatController) == 0x18);
 
 	/**
-	 * A BShkFloatController of the engine's. Its fields are not mapped.
+	 * A BShkFloatController of the engine's.
 	 */
 	class __declspec(novtable) BGShkMatFadeController :
 		public BShkFloatController  // 00
@@ -45,12 +47,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGShkMatFadeController };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float lastFade;  // 18
 	};
 	static_assert(sizeof(BGShkMatFadeController) == 0x20);
 
 	/**
-	 * A BShkFloatController of the engine's. Its fields are not mapped.
+	 * A BShkFloatController of the engine's.
 	 */
 	class __declspec(novtable) BGShkPhonemeController :
 		public BShkFloatController  // 00
@@ -60,7 +62,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGShkPhonemeController };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		BSFixedString targetName;   // 18
+		std::uint16_t target;       // 20 - the index of the face morph it drives
+		std::int16_t  targetState;  // 22 - 1: look the target up by name; -1: found
 	};
 	static_assert(sizeof(BGShkPhonemeController) == 0x28);
 

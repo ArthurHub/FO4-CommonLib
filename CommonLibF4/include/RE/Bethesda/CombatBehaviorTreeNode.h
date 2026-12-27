@@ -1,9 +1,11 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+
 namespace RE
 {
 	/**
-	 * A class of the engine's. Its fields are not mapped.
+	 * A class of the engine's.
 	 */
 	class __declspec(novtable) CombatBehaviorTreeNode
 	{
@@ -24,7 +26,10 @@ namespace RE
 		virtual void GetType();                                                   // 09 - PDB: CombatBehaviorTreeCreateContextNodeBase::GetType(void)
 
 		// members
-		std::uint8_t unk08[0x20];  // 08
+		BSFixedString            name;        // 08
+		CombatBehaviorTreeNode*  parent;      // 10
+		CombatBehaviorTreeNode** children;    // 18
+		std::uint32_t            childCount;  // 20
 	};
 	static_assert(sizeof(CombatBehaviorTreeNode) == 0x28);
 
@@ -44,7 +49,7 @@ namespace RE
 	static_assert(sizeof(CombatBehaviorTreeCreateContextNodeBase) == 0x28);
 
 	/**
-	 * A CombatBehaviorTreeNode of the engine's. Its fields are not mapped.
+	 * A CombatBehaviorTreeNode of the engine's.
 	 */
 	class __declspec(novtable) CombatBehaviorTreeLinkNode :
 		public CombatBehaviorTreeNode  // 00
@@ -54,7 +59,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeLinkNode };
 
 		// members
-		std::uint8_t unk28[0x8];  // 28
+		BSFixedString treeName;  // 28 - of the tree it goes on in
 	};
 	static_assert(sizeof(CombatBehaviorTreeLinkNode) == 0x30);
 
@@ -71,7 +76,7 @@ namespace RE
 	static_assert(sizeof(CombatBehaviorTreeRootNode) == 0x28);
 
 	/**
-	 * A CombatBehaviorTreeNode of the engine's. Its fields are not mapped.
+	 * A CombatBehaviorTreeNode of the engine's.
 	 */
 	class __declspec(novtable) CombatBehaviorTreeWrapperNode :
 		public CombatBehaviorTreeNode  // 00
@@ -81,7 +86,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeWrapperNode };
 
 		// members
-		std::uint8_t unk28[0x8];  // 28
+		CombatBehaviorTreeNode* wrappedNode;  // 28 - every call goes on to it
 	};
 	static_assert(sizeof(CombatBehaviorTreeWrapperNode) == 0x30);
 }

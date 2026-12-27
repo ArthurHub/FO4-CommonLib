@@ -1,9 +1,18 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
+
 namespace RE
 {
+	class BSDynamicTriShape;
+	class BSNavmesh;
+	class BSNavmeshInfo;
+
 	/**
-	 * A class of the engine's. Its fields are not mapped.
+	 * A class of the engine's.
 	 */
 	class __declspec(novtable) BSTaskJobber
 	{
@@ -27,7 +36,17 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk08[0x50];  // 08
+		void*                  jobLists[2];         // 08 - the one that is filled and the one that runs
+		Task**                 jobListAddingHeads;  // 18
+		Task***                jobListAddingTails;  // 20
+		Task*                  yieldingTaskHead;    // 28
+		Task**                 yieldingTaskTail;    // 30
+		std::uint32_t          maxJobs;             // 38
+		std::uint32_t          whichJobListAdding;  // 3C
+		std::uint32_t          addedCount[2];       // 40
+		BSNonReentrantSpinLock listLock;            // 48
+		BSNonReentrantSpinLock addLock;             // 4C
+		bool                   sharedSlots;         // 50
 	};
 	static_assert(sizeof(BSTaskJobber) == 0x58);
 
@@ -50,7 +69,7 @@ namespace RE
 	static_assert(sizeof(BSTaskJobber::Task) == 0x18);
 
 	/**
-	 * A BSTaskJobber::Task of the engine's. Its fields are not mapped.
+	 * A BSTaskJobber::Task of the engine's.
 	 */
 	class __declspec(novtable) BSProceduralLightningTasklet :
 		public BSTaskJobber::Task  // 00
@@ -60,12 +79,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSProceduralLightningTasklet };
 
 		// members
-		std::uint8_t unk18[0xB8];  // 18
+		std::uint64_t                unk18;            // 18
+		std::uint8_t                 lightning[0x70];  // 20 - the bolt's vertices, UVs, colors, triangles and branches
+		NiPointer<BSDynamicTriShape> shape;            // 90
+		std::uint8_t                 unk98[0x24];      // 98 - what the bolt is made and animated from
+		std::int32_t                 refCount;         // BC
+		bool                         complete;         // C0
+		std::uint8_t                 unkC1[0xF];       // C1
 	};
 	static_assert(sizeof(BSProceduralLightningTasklet) == 0xD0);
 
 	/**
-	 * A BSTaskJobber::Task of the engine's. Its fields are not mapped.
+	 * A BSTaskJobber::Task of the engine's.
 	 */
 	class __declspec(novtable) ObstacleTaskData :
 		public BSTaskJobber::Task  // 00
@@ -75,7 +100,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ObstacleTaskData };
 
 		// members
-		std::uint8_t unk18[0x30];  // 18
+		BSNavmeshInfo*             info;              // 18
+		BSTSmartPointer<BSNavmesh> sourceMesh;        // 20
+		BSTSmartPointer<BSNavmesh> newNavmesh;        // 28
+		std::uint8_t               operations[0x18];  // 30 - a BSTArray: what each obstacle does to the mesh, and how it went
 	};
 	static_assert(sizeof(ObstacleTaskData) == 0x48);
 }

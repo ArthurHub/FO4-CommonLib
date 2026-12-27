@@ -27,6 +27,7 @@
 // The skinInstance pointer in BSTriShape at VR offset +0x180 points to
 // BSSkin::Instance (vtable 0x142e59a48), NOT NiSkinInstance.
 
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiBound.h"
 #include "RE/NetImmerse/NiObject.h"
@@ -149,8 +150,7 @@ namespace RE
 			// +0x50: a NiPoint3A scale for each bone, or null: see SetScales
 			void* boneWorldTransformBuffer;  // 50
 
-			std::uint32_t unk58;  // 58 — set to 0 in ctor
-			std::uint32_t unk5C;  // 5C — set to 0 in ctor
+			BSSpinLock processingBonesLock;  // 58
 
 			// +0x60: Skin-to-root transform (NiTransform = 0x40 bytes in FO4-CommonLib)
 			// Constructor loads identity matrix from DAT_ globals, scale = 1.0f at +0x9C
@@ -160,9 +160,10 @@ namespace RE
 			void* boneWorldTransforms;  // A0
 			void* secondaryBuffer;      // A8
 
-			std::uint8_t  padB0[0x08];  // B0
-			std::uint32_t unkB8;        // B8 — set to 0 in ctor
-			std::int32_t  sentinel;     // BC — initialized to -1 (0xFFFFFFFF) in ctor
+			std::uint32_t numMatrices;    // B0
+			std::uint32_t numRegisters;   // B4 - for each matrix
+			std::uint32_t allocatedSize;  // B8 - of a matrix buffer, in bytes
+			std::int32_t  sentinel;       // BC — initialized to -1 (0xFFFFFFFF) in ctor
 		};
 		static_assert(sizeof(Instance) == 0xC0);
 	}

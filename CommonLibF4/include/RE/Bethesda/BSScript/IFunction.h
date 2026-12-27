@@ -84,7 +84,7 @@ namespace RE
 	namespace BSScript::Internal
 	{
 		/**
-		 * A BSScript::IFunction of the engine's. Its fields are not mapped.
+		 * A BSScript::IFunction of the engine's.
 		 */
 		class __declspec(novtable) AutoPropGetFunction :
 			public BSScript::IFunction  // 00
@@ -94,7 +94,10 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSScript__Internal__AutoPropGetFunction };
 
 			// members
-			std::uint8_t unk10[0x20];  // 10
+			BSFixedString objectName;    // 10
+			BSFixedString propertyName;  // 18
+			TypeInfo      returnType;    // 20
+			std::uint32_t varIndex;      // 28
 		};
 		static_assert(sizeof(AutoPropGetFunction) == 0x30);
 	}
@@ -102,7 +105,7 @@ namespace RE
 	namespace BSScript::Internal
 	{
 		/**
-		 * A BSScript::IFunction of the engine's. Its fields are not mapped.
+		 * A BSScript::IFunction of the engine's.
 		 */
 		class __declspec(novtable) AutoPropSetFunction :
 			public BSScript::IFunction  // 00
@@ -112,7 +115,10 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSScript__Internal__AutoPropSetFunction };
 
 			// members
-			std::uint8_t unk10[0x20];  // 10
+			BSFixedString objectName;    // 10
+			BSFixedString propertyName;  // 18
+			TypeInfo      paramType;     // 20
+			std::uint32_t varIndex;      // 28
 		};
 		static_assert(sizeof(AutoPropSetFunction) == 0x30);
 	}
@@ -120,7 +126,7 @@ namespace RE
 	namespace BSScript::Internal
 	{
 		/**
-		 * A BSScript::IFunction of the engine's. Its fields are not mapped.
+		 * A BSScript::IFunction of the engine's.
 		 */
 		class __declspec(novtable) NativeFunctionStub :
 			public BSScript::IFunction  // 00
@@ -130,7 +136,15 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSScript__Internal__NativeFunctionStub };
 
 			// members
-			std::uint8_t unk10[0x40];  // 10
+			BSFixedString name;                    // 10
+			BSFixedString objectName;              // 18
+			BSFixedString stateName;               // 20
+			TypeInfo      returnType;              // 28
+			std::uint8_t  descTable[0x10];         // 30 - the types of its parameters and variables
+			bool          isStatic;                // 40
+			bool          isCallableFromTasklets;  // 41
+			std::uint32_t userFlags;               // 44
+			BSFixedString docString;               // 48
 		};
 		static_assert(sizeof(NativeFunctionStub) == 0x50);
 	}
