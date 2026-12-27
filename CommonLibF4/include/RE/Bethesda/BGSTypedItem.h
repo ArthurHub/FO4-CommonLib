@@ -10,11 +10,20 @@
 #include "RE/Bethesda/IProcedureTreeExecState.h"
 #include "RE/Bethesda/IProcedureTreeItem.h"
 #include "RE/Bethesda/NavMesh.h"
+#include "RE/Bethesda/TESPackages.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BGSPackageFlagOverrides;
+	class BGSPrimitive;
+	class BSActorPathingMessageQueue;
+	class BSPathingSolution;
+	class BSPathingRequest;
+	class IProcedure;
+	class PathingRequestFly;
+
 	class Actor;
 	class BGSProcedureActivateExecState;
 	class BGSProcedureDialogueExecState;
@@ -55,8 +64,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSAIWorldLocationInteriorCell };
 
 		// members
-		TESObjectCELL* cell;         // 08
-		std::uint8_t   unk10[0x10];  // 10
+		TESObjectCELL* cell;   // 08
+		NiPoint3       point;  // 10
 	};
 	static_assert(sizeof(BGSAIWorldLocationInteriorCell) == 0x20);
 
@@ -92,8 +101,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSAIWorldLocationPrimitive };
 
 		// members
-		ObjectRefHandle ref;          // 08
-		std::uint8_t    unk0C[0x74];  // 0C
+		ObjectRefHandle ref;               // 08
+		BGSPrimitive*   primitive;         // 10
+		NiPoint3        point;             // 18 - its middle, on the ground
+		NiTransform     inverseTransform;  // 30 - from the world to the primitive's own axes
+		bool            resolved;          // 70
 	};
 	static_assert(sizeof(BGSAIWorldLocationPrimitive) == 0x80);
 
@@ -181,10 +193,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureDialogueExecState };
 
 		// members
-		float           eventWaitTimer;  // 08
-		ObjectRefHandle speaker;         // 0C
-		ObjectRefHandle target;          // 10
-		std::uint8_t    unk14[0xC];      // 14
+		float                eventWaitTimer;  // 08
+		ObjectRefHandle      speaker;         // 0C
+		ObjectRefHandle      target;          // 10
+		BGSTopicSubtypeUnion topicSelection;  // 14
+		bool                 completed;       // 1C
 	};
 	static_assert(sizeof(BGSProcedureDialogueExecState) == 0x20);
 
@@ -201,7 +214,7 @@ namespace RE
 	static_assert(sizeof(BGSProcedureDoneExecState) == 0x8);
 
 	/**
-	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 * A BGSTypedItem of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedureEatExecState :
 		public BGSTypedItem<BGSProcedureEatExecState, IProcedureTreeExecState>  // 00
@@ -211,7 +224,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureEatExecState };
 
 		// members
-		std::uint8_t unk08[0x10];  // 08
+		TESBoundObject* foodObject;      // 08
+		std::uint32_t   foodType;        // 10 - the kind of object to look for when the package names no food
+		bool            ateRealFood;     // 14
+		bool            createFakeFood;  // 15
 	};
 	static_assert(sizeof(BGSProcedureEatExecState) == 0x18);
 
@@ -226,19 +242,23 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureEscortExecState };
 
 		// members
-		const IAIWorldLocation*           destination;               // 08
-		std::uint8_t                      escortedActors[0x18];      // 10 - a BSTArray
-		BSTSmartPointer<BSPathingRequest> pathRequest;               // 28
-		std::uint8_t                      unk30[0x38];               // 30
-		float                             startStopDelay;            // 68
-		AITimeStamp                       waitEventTime;             // 6C
-		float                             escorterToGoalDistance;    // 70
-		float                             escortedToGoalDistance;    // 74
-		bool                              initialized;               // 78
-		bool                              preferPreferredPath;       // 79
-		bool                              waitingForEscortedActors;  // 7A
-		bool                              escorterArrived;           // 7B
-		bool                              succeeded;                 // 7C
+		const IAIWorldLocation*                     destination;               // 08
+		std::uint8_t                                escortedActors[0x18];      // 10 - a BSTArray
+		BSTSmartPointer<BSPathingRequest>           pathRequest;               // 28
+		std::uint8_t                                deferredPathHelper[0x18];  // 30 - a BGSDeferredPathHelper
+		BSTSmartPointer<BSPathingRequest>           escorterToGoalRequest;     // 48
+		BSTSmartPointer<BSPathingRequest>           escortedToGoalRequest;     // 50
+		BSTSmartPointer<BSActorPathingMessageQueue> escorterToGoalQueue;       // 58
+		BSTSmartPointer<BSActorPathingMessageQueue> escortedToGoalQueue;       // 60
+		float                                       startStopDelay;            // 68
+		AITimeStamp                                 waitEventTime;             // 6C
+		float                                       escorterToGoalDistance;    // 70
+		float                                       escortedToGoalDistance;    // 74
+		bool                                        initialized;               // 78
+		bool                                        preferPreferredPath;       // 79
+		bool                                        waitingForEscortedActors;  // 7A
+		bool                                        escorterArrived;           // 7B
+		bool                                        succeeded;                 // 7C
 	};
 	static_assert(sizeof(BGSProcedureEscortExecState) == 0x80);
 
@@ -253,8 +273,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureFindExecState };
 
 		// members
-		IAIWorldLocation* location;    // 08
-		std::uint8_t      unk10[0x8];  // 10
+		IAIWorldLocation* location;           // 08
+		float             repeatSearchTimer;  // 10
+		std::uint32_t     unk14;              // 14
 	};
 	static_assert(sizeof(BGSProcedureFindExecState) == 0x18);
 
@@ -290,7 +311,7 @@ namespace RE
 	static_assert(sizeof(BGSProcedureFleeExecState) == 0x68);
 
 	/**
-	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 * A BGSTypedItem of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedureFlightGrabExecState :
 		public BGSTypedItem<BGSProcedureFlightGrabExecState, IProcedureTreeExecState>  // 00
@@ -300,7 +321,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureFlightGrabExecState };
 
 		// members
-		std::uint8_t unk08[0x18];  // 08
+		ObjectRefHandle                    target;        // 08
+		BSTSmartPointer<PathingRequestFly> pathRequest;   // 10
+		bool                               initInFlight;  // 18
+		bool                               grabStarted;   // 19
 	};
 	static_assert(sizeof(BGSProcedureFlightGrabExecState) == 0x20);
 
@@ -323,12 +347,23 @@ namespace RE
 		BSTSmartPointer<BSActorPathingMessageQueue> targetNotFollowingPathBuildingQueue;  // 30
 		BSTSmartPointer<PathingRequest>             targetNotFollowingPathRequest;        // 38
 		BSTSmartPointer<BSPathingSolution>          targetNotFollowingPathNextPath;       // 40
-		std::uint8_t                                unk48[0x28];                          // 48
+		std::uint8_t                                warpUtil[0xC];                        // 48 - when a companion that is left behind warps to the leader
+		float                                       spliceParameter;                      // 54
+		float                                       pursueTimer;                          // 58
+		float                                       followRadiusMin;                      // 5C
+		float                                       followRadiusMax;                      // 60
+		float                                       delayUntilMove;                       // 64
+		bool                                        needLOS;                              // 68
+		bool                                        accompany;                            // 69
+		bool                                        onlyNeedLOS;                          // 6A
+		bool                                        warnToLeave;                          // 6B
+		bool                                        protectLeader;                        // 6C
+		bool                                        targetNotFollowingPath;               // 6D
 	};
 	static_assert(sizeof(BGSProcedureFollowExecState) == 0x70);
 
 	/**
-	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 * A BGSTypedItem of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedureHeadtrackExecState :
 		public BGSTypedItem<BGSProcedureHeadtrackExecState, IProcedureTreeExecState>  // 00
@@ -338,7 +373,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureHeadtrackExecState };
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		AITimeStamp timeToPickNewTarget;  // 08
+		bool        initialized;          // 0C
 	};
 	static_assert(sizeof(BGSProcedureHeadtrackExecState) == 0x10);
 
@@ -423,23 +459,23 @@ namespace RE
 		// members
 		float                                       standardPatrolPointRadius;       // 08
 		PatrolActorPackageData*                     patrolData;                      // 10
-		std::uint8_t                                unk18[0x8];                      // 18
+		IProcedureTreeExecState*                    useIdleMarkerState;              // 18
 		BGSProcedureSitSleepExecState*              sitSleepState;                   // 20
-		std::uint8_t                                unk28[0x20];                     // 28
+		std::uint8_t                                furnitureTarget[0x20];           // 28 - a BGSPackageDataRef
 		BSTSmartPointer<PathingRequest>             pathRequest;                     // 48
 		BSTSmartPointer<BSPathingRequest>           queuedRequest;                   // 50
-		std::uint8_t                                unk58[0x8];                      // 58
+		BSTSmartPointer<BSPathingSolution>          nextPath;                        // 58
 		BSTSmartPointer<PathingRequest>             toOneAheadMarkerPathRequest;     // 60
 		BSTSmartPointer<PathingRequest>             oneToTwoAheadMarkerPathRequest;  // 68
 		BSTSmartPointer<BSActorPathingMessageQueue> buildingNextPathQueue;           // 70
 		bool                                        pathThroughReference;            // 78
-		std::uint8_t                                unk79;                           // 79
+		bool                                        atRef;                           // 79
 		bool                                        startFlight;                     // 7A
 	};
 	static_assert(sizeof(BGSProcedurePatrolExecState) == 0x80);
 
 	/**
-	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 * A BGSTypedItem of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedurePlayIdleExecState :
 		public BGSTypedItem<BGSProcedurePlayIdleExecState, IProcedureTreeExecState>,  // 00
@@ -450,7 +486,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedurePlayIdleExecState };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		ObjectRefHandle    actorRef;     // 10
+		const TESIdleForm* currentIdle;  // 18
+		std::uint32_t      idlesPlayed;  // 20
 	};
 	static_assert(sizeof(BGSProcedurePlayIdleExecState) == 0x28);
 
@@ -480,7 +518,8 @@ namespace RE
 		BSTSmartPointer<MovementParameters>         parameters;                    // A8
 		BSTSmartPointer<BSActorPathingMessageQueue> messageQueue;                  // B0
 		BSTSmartPointer<BSPathingRequest>           requestFromLeaderToLocation;   // B8
-		std::uint8_t                                unkC0[0x8];                    // C0
+		std::uint32_t                               state;                         // C0
+		std::uint32_t                               destination;                   // C4
 		BSTSmartPointer<BSPathingSolution>          solution;                      // C8
 		std::int32_t                                spliceStartIndex;              // D0
 		std::int32_t                                spliceEndIndex;                // D4
@@ -517,7 +556,8 @@ namespace RE
 		BSTSmartPointer<BSActorPathingMessageQueue> pathToFurnitureQueue;       // 58
 		std::int32_t                                numPendingPathRequests;     // 60 - paths to furniture that are being built
 		std::uint32_t                               flags;                      // 64
-		std::uint8_t                                unk68[0x8];                 // 68
+		std::uint32_t                               procedure;                  // 68 - the one that runs now
+		std::uint32_t                               pad6C;                      // 6C
 		IProcedureTreeExecState*                    procedureExecState;         // 70
 		std::uint8_t                                targetWrapper[0x20];        // 78 - a BGSPackageDataRef
 		float                                       procedureDuration;          // 98
@@ -537,7 +577,7 @@ namespace RE
 		float                                       energy;                     // D0
 		float                                       minWanderDistance;          // D4
 		std::int32_t                                activity;                   // D8
-		std::uint8_t                                unkDC[0x7];                 // DC
+		std::uint8_t                                procedureWeights[7];        // DC - how likely each procedure is picked
 		bool                                        started;                    // E3
 		bool                                        shouldPickNewProcedure;     // E4
 		bool                                        chair;                      // E5
@@ -551,7 +591,7 @@ namespace RE
 	static_assert(sizeof(BGSProcedureSandboxExecState) == 0xF0);
 
 	/**
-	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 * A BGSTypedItem of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedureSayExecState :
 		public BGSTypedItem<BGSProcedureSayExecState, IProcedureTreeExecState>  // 00
@@ -561,7 +601,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureSayExecState };
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		bool started;  // 08
 	};
 	static_assert(sizeof(BGSProcedureSayExecState) == 0x10);
 
@@ -675,8 +715,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeSimultaneousExecState };
 
 		// members
-		void*        children;     // 08
-		std::uint8_t unk10[0x10];  // 10
+		void*         children;       // 08
+		std::uint32_t childCapacity;  // 10
+		std::uint32_t pad14;          // 14
+		std::uint32_t childCount;     // 18
 	};
 	static_assert(sizeof(BGSProcedureTreeSimultaneousExecState) == 0x20);
 
@@ -727,7 +769,7 @@ namespace RE
 	static_assert(sizeof(BGSProcedureUseWeaponExecState) == 0x50);
 
 	/**
-	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 * A BGSTypedItem of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedureWaitExecState :
 		public BGSTypedItem<BGSProcedureWaitExecState, IProcedureTreeExecState>  // 00
@@ -737,7 +779,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureWaitExecState };
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		float remainingTime;  // 08
 	};
 	static_assert(sizeof(BGSProcedureWaitExecState) == 0x10);
 
@@ -902,7 +944,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureUseMagicExecState };
 
 		// members
-		std::uint8_t                 unk10[0x10];      // 10
+		std::uint32_t                movementState;    // 10
+		std::uint32_t                castingState;     // 14
+		std::uint64_t                unk18;            // 18
 		const IAIWorldLocation*      location;         // 20
 		const IAIWorldLocation*      targetLocation;   // 28
 		BGSProcedureTravelExecState* travelExecState;  // 30
@@ -910,7 +954,7 @@ namespace RE
 		std::uint32_t                spellType;        // 40
 		ObjectRefHandle              caster;           // 44
 		ObjectRefHandle              target;           // 48
-		std::uint8_t                 unk4C[0x4];       // 4C
+		std::uint32_t                castingSource;    // 4C
 		std::int16_t                 spellsToCast;     // 50
 		float                        timer;            // 54
 		std::uint32_t                unk58;            // 58
@@ -918,7 +962,7 @@ namespace RE
 	static_assert(sizeof(BGSProcedureUseMagicExecState) == 0x60);
 
 	/**
-	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 * A BGSTypedItem of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedureTreeProcedure :
 		public BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeConditionalItem>  // 00
@@ -928,12 +972,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeProcedure };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		IProcedure* procedure;  // 10
 	};
 	static_assert(sizeof(BGSProcedureTreeProcedure) == 0x18);
 
 	/**
-	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 * A BGSTypedItem of the engine's.
 	 */
 	class __declspec(novtable) BGSProcedureTreeSimultaneous :
 		public BGSTypedItem<BGSProcedureTreeSimultaneous, BGSProcedureTreeBranch>  // 00
@@ -946,7 +990,8 @@ namespace RE
 		~BGSProcedureTreeSimultaneous() override;  // 00
 
 		// members
-		std::uint8_t unk30[0x10];  // 30
+		BGSPackageFlagOverrides* flagOverrides;                 // 30
+		bool                     requireAllChildrenToComplete;  // 38
 	};
 	static_assert(sizeof(BGSProcedureTreeSimultaneous) == 0x40);
 }
