@@ -1,10 +1,16 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/NetImmerse/NiNode.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class TESObjectCELL;
+	struct CreateGrassParams;
+	class GrassParam;
+	class BSInstanceTriShape;
+
 	/**
 	 * The engine's grass: one object, made at start-up. Only the fields up to 81 are known, so the class can't be made or
 	 * copied here, and has no size check.
@@ -35,6 +41,47 @@ namespace RE
 			using func_t = decltype(&BGSGrassManager::SetEnabled);
 			static REL::Relocation<func_t> func{ REL::RelocationID(331518, 2193861) };  // VR: tested
 			return func(this, a_enabled);
+		}
+
+		/**
+		 * Makes the grass of an exterior cell from its landscape's textures. It stops when *a_cancel turns true.
+		 */
+		void AddCellGrass(TESObjectCELL& a_cell, bool* a_cancel)
+		{
+			using func_t = decltype(&BGSGrassManager::AddCellGrass);
+			static REL::Relocation<func_t> func{ REL::RelocationID(171173, 2193854) };  // VR: checked
+			return func(this, a_cell, a_cancel);
+		}
+
+		/**
+		 * Adds one kind of grass to a cell's merged grass shapes, and returns how many instances.
+		 */
+		[[nodiscard]] std::uint32_t CreateGrass(CreateGrassParams& a_params)
+		{
+			using func_t = decltype(&BGSGrassManager::CreateGrass);
+			static REL::Relocation<func_t> func{ REL::RelocationID(583964, 2193864) };  // VR: checked
+			return func(this, a_params);
+		}
+
+		/**
+		 * The shape a kind of grass is drawn with in a block of cells, which is made when it isn't there; a_key is its
+		 * key in the manager's table.
+		 */
+		[[nodiscard]] BSInstanceTriShape* LoadGrassType(GrassParam* a_param, std::int32_t a_x, std::int32_t a_y, std::uint64_t& a_key, BSFixedString& a_name)
+		{
+			using func_t = decltype(&BGSGrassManager::LoadGrassType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(273529, 2193866) };  // VR: checked
+			return func(this, a_param, a_x, a_y, a_key, a_name);
+		}
+
+		/**
+		 * Removes an exterior cell's grass.
+		 */
+		void RemoveCellGrass(TESObjectCELL& a_cell)
+		{
+			using func_t = decltype(&BGSGrassManager::RemoveCellGrass);
+			static REL::Relocation<func_t> func{ REL::RelocationID(334567, 2193857) };  // VR: checked
+			return func(this, a_cell);
 		}
 
 		// members (the same on every runtime)

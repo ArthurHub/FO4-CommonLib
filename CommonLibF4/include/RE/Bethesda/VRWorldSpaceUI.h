@@ -10,6 +10,9 @@
 // constructor takes the custom renderer name from its model (WSUIModel::customRendererName) and sets depthPriority 5.
 namespace RE
 {
+	class BSShaderAccumulator;
+	class NiCamera;
+
 	class WSBookMenuModel :
 		public WSUIModel,                        // 00
 		public BSTSingletonSDM<WSBookMenuModel>  // 30
@@ -406,6 +409,16 @@ namespace RE
 			return *data;
 		}
 
+		/**
+		 * The constructor: loads the scope's model and sets the singleton.
+		 */
+		[[nodiscard]] WSScopeModel* ctor()
+		{
+			using func_t = decltype(&WSScopeModel::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC8DA70) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint64_t unk38[10];  // 38
 	};
@@ -747,5 +760,55 @@ namespace RE
 		std::uint64_t unk1F8;  // 1F8
 	};
 	static_assert(sizeof(WSPrimaryWandHUD) == 0x200);
+
+	/**
+	 * Draws the interface that stands in the world: its scene, its lights and its camera. FO4VR only; the name is
+	 * ours.
+	 */
+	class VRWorldSpaceUI
+	{
+	public:
+		/**
+		 * Fills the deferred targets with the interface's scene and lights it. Render calls it.
+		 */
+		void DrawScene()
+		{
+			using func_t = decltype(&VRWorldSpaceUI::DrawScene);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC87320) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Draws the interface over the frame, with a camera of 130 degrees. Main::Swap does it once a frame.
+		 */
+		void Render()
+		{
+			using func_t = decltype(&VRWorldSpaceUI::Render);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC875F0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The one object. Null before the game has started.
+		 */
+		[[nodiscard]] static VRWorldSpaceUI* GetSingleton()
+		{
+			static REL::Relocation<VRWorldSpaceUI**> singleton{ REL::VariantID(0, 0, 0x5ACA408) };  // VR: checked
+			return *singleton;
+		}
+
+		// members
+		std::uint64_t        unk000[3];              // 000
+		BSShaderAccumulator* accumulator;            // 018
+		std::uint64_t        unk020[2];              // 020
+		NiCamera*            camera;                 // 030
+		std::uint64_t        unk038[2];              // 038
+		std::uint8_t         cullingProcess[0x1A0];  // 048 - a BSCullingProcess
+		float                unk1E8[3];              // 1E8
+		bool                 unk1F4[2];              // 1F4
+		bool                 unk1F6;                 // 1F6
+		BSTArray<void*>      unk1F8;                 // 1F8
+	};
+	static_assert(sizeof(VRWorldSpaceUI) == 0x210);
 }
 #endif

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 
@@ -25,6 +27,16 @@ namespace RE
 			using func_t = decltype(&BGSSynchronizedAnimationInstance::ContainsCharacterRefr);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1291193, 2214404) };  // VR: tested
 			return func(this, a_ref, a_arg2);
+		}
+
+		/**
+		 * Adds a reference to the paired animation in a role. False when it can't take part.
+		 */
+		[[nodiscard]] bool AddCharacter(const ObjectRefHandle& a_ref, const BSFixedString& a_role)
+		{
+			using func_t = decltype(&BGSSynchronizedAnimationInstance::AddCharacter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(537664, 2214402) };  // VR: checked
+			return func(this, a_ref, a_role);
 		}
 
 		// members

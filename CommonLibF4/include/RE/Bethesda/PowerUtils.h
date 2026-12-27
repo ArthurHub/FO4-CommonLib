@@ -28,6 +28,16 @@ namespace RE
 			std::uint32_t connector{ 0 };   // 4 - how the object is connected
 		};
 		static_assert(sizeof(GridConnection) == 0x8);
+
+		/**
+		 * Collects the workshop objects a pylon or conduit can power without a wire.
+		 */
+		inline void GatherPotentialConnectionsAroundRadiator(TESObjectREFR& a_radiator, BSTScrapSet<TESObjectREFR*>& a_refs)
+		{
+			using func_t = decltype(&GatherPotentialConnectionsAroundRadiator);
+			static REL::Relocation<func_t> func{ REL::RelocationID(668080, 2195084) };  // VR: checked
+			return func(a_radiator, a_refs);
+		}
 	}
 
 	template <>
@@ -65,6 +75,17 @@ namespace RE
 				using func_t = decltype(&PowerGrid::ContainsNode);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1566016, 2195560) };  // VR: tested
 				return func(this, a_ref);
+			}
+
+			/**
+			 * Collects what the grid powers, by its power, each object's need, and the switches and logic gates between
+			 * them. With a_ref it tests a switch as if it were in a_state.
+			 */
+			[[nodiscard]] bool GatherPowered(BSTScrapSet<TESObjectREFR*>& a_powered, TESObjectREFR* a_ref, bool a_state)
+			{
+				using func_t = decltype(&PowerGrid::GatherPowered);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1175967, 2195569) };  // VR: checked
+				return func(this, a_powered, a_ref, a_state);
 			}
 
 			// members

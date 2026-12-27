@@ -10,6 +10,8 @@
 
 namespace RE
 {
+	class NiMatrix3;
+
 	class BGSDecalEmitter;
 	class BGSDecalNode;
 	class BGSImpactData;
@@ -24,6 +26,16 @@ namespace RE
 	class DECAL_CREATION_DATA
 	{
 	public:
+		/**
+		 * The constructor: no decal yet, nothing set. No twin was found on 1.10.984 and later.
+		 */
+		[[nodiscard]] DECAL_CREATION_DATA* ctor()
+		{
+			using func_t = decltype(&DECAL_CREATION_DATA::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(78669, 0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		NiMatrix3             projection;                  // 00
 		NiPoint3A             origin;                      // 30
@@ -93,6 +105,26 @@ namespace RE
 			using func_t = decltype(&BGSDecalManager::AddDecal);
 			static REL::Relocation<func_t> func{ REL::RelocationID(550968, 2193648) };  // VR: tested
 			return func(this, a_data, a_force, a_group);
+		}
+
+		/**
+		 * Removes the decals that are kept with their references. 1.10.984 and later don't have the function.
+		 */
+		void RemoveAllPermanentDecals()
+		{
+			using func_t = decltype(&BGSDecalManager::RemoveAllPermanentDecals);
+			static REL::Relocation<func_t> func{ REL::RelocationID(765386, 0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes a decal on an actor's skin, on each shape it touches.
+		 */
+		void InitializeSkinnedDecal(DECAL_CREATION_DATA& a_data)
+		{
+			using func_t = decltype(&BGSDecalManager::InitializeSkinnedDecal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(451104, 2193651) };  // VR: checked
+			return func(this, a_data);
 		}
 
 		// members
@@ -167,6 +199,16 @@ namespace RE
 		public:
 			static constexpr auto RTTI{ RTTI::BSDeferredDecal__BSDFDecal };
 			static constexpr auto VTABLE{ VTABLE::BSDeferredDecal__BSDFDecal };
+
+			/**
+			 * The constructor. a_texture is the handle of the decal's texture in the resource database.
+			 */
+			[[nodiscard]] BSDFDecal* ctor(const NiPoint3& a_position, const NiMatrix3& a_rotation, const DECAL_CREATION_DATA& a_data, void* a_texture, std::uint16_t a_index)
+			{
+				using func_t = decltype(&BSDFDecal::ctor);
+				static REL::Relocation<func_t> func{ REL::RelocationID(186253, 2317450) };  // VR: checked
+				return func(this, a_position, a_rotation, a_data, a_texture, a_index);
+			}
 
 			// members
 			std::uintptr_t        textures[10];                // 10 - BSResource::RHandleType of BSTextureDB

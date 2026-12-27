@@ -1,6 +1,9 @@
 #pragma once
 
 #include "RE/Bethesda/Atomic.h"
+#include "RE/Bethesda/BSDFTiledLighting.h"
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -14,6 +17,8 @@
 
 namespace RE
 {
+	class NiParticles;
+
 	class BSGeometrySegmentData;
 	class NiAlphaProperty;
 	class NiTexture;
@@ -64,6 +69,19 @@ namespace RE
 
 	namespace BSGraphics
 	{
+		struct CameraStateData;
+
+		/**
+		 * The recorded draw of one render pass, which the flat games play back: counts first, then the states, textures and
+		 * constants to set. Its fields are not mapped.
+		 */
+		struct CommandBuffer;
+
+		/**
+		 * The buffers of a shape made of lines. Its fields are not mapped.
+		 */
+		struct LineShape;
+
 		enum class Format;
 		enum class TextureAddressMode;
 
@@ -1470,6 +1488,111 @@ namespace RE
 				return func(this, a_query);
 			}
 
+			/**
+			 * Makes a camera's matrices, position and part of the screen the ones to draw with.
+			 */
+			void SetCameraState(const CameraStateData* a_camera, const NiRect<float>* a_viewport, float a_minDepth, float a_maxDepth)
+			{
+				using func_t = decltype(&Renderer::SetCameraState);
+				static REL::Relocation<func_t> func{ REL::VariantID(1105256, 0, 0x1DAA860) };  // VR: checked
+				return func(this, a_camera, a_viewport, a_minDepth, a_maxDepth);
+			}
+
+			/**
+			 * Notes the render target of a slot in the shadow state; SetDirtyRenderTargets sets it. a_mode: 0 clears it
+			 * first, 3 keeps it, 4 copies its content back. The name is ours. 1.10.984 and later have it inlined.
+			 */
+			void SetRenderTarget(void* a_state, std::uint32_t a_slot, std::uint32_t a_target, std::uint32_t a_mode)
+			{
+				using func_t = decltype(&Renderer::SetRenderTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(1373587, 0, 0x1DBD380) };  // VR: checked
+				return func(this, a_state, a_slot, a_target, a_mode);
+			}
+
+			/**
+			 * Copies a dynamic shape's vertices to the graphics card, once a frame, and sets its two vertex streams. FO4VR
+			 * only; the name is ours.
+			 */
+			static void SetupDynamicTriShape(BSDynamicTriShape* a_shape)
+			{
+				using func_t = decltype(&Renderer::SetupDynamicTriShape);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1DA7420) };  // VR: checked
+				return func(a_shape);
+			}
+
+			/**
+			 * Sets the constant buffers that every shader shares again, after another library has changed the graphics
+			 * card's state. Renderer::ResetState and Main::Swap call it. FO4VR only; the name is ours.
+			 */
+			static void RebindConstantBuffers()
+			{
+				using func_t = decltype(&Renderer::RebindConstantBuffers);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94C10) };  // VR: checked
+				return func();
+			}
+
+			/**
+			 * Lets go of the buffers and textures a recorded draw holds, before its memory is freed.
+			 */
+			void CleanupCommandBuffer(BSGraphics::CommandBuffer* a_buffer)
+			{
+				using func_t = decltype(&Renderer::CleanupCommandBuffer);
+				static REL::Relocation<func_t> func{ REL::VariantID(1544902, 2276988, 0) };  // VR: broken (VR has none)
+				return func(this, a_buffer);
+			}
+
+			/**
+			 * Plays a recorded draw back. The first argument, the renderer, isn't read.
+			 */
+			static void ProcessCommandBuffer(void* a_unused, BSGraphics::CommandBuffer* a_buffer)
+			{
+				using func_t = decltype(&Renderer::ProcessCommandBuffer);
+				static REL::Relocation<func_t> func{ REL::VariantID(673619, 2276979, 0) };  // VR: broken (VR has none)
+				return func(a_unused, a_buffer);
+			}
+
+			/**
+			 * Copies textures to places in another one, on the processor. Nothing calls it.
+			 */
+			void CopyTexturesOffline(Texture* a_target, std::uint32_t a_count, Texture** a_sources, std::int32_t* a_x, std::int32_t* a_y)
+			{
+				using func_t = decltype(&Renderer::CopyTexturesOffline);
+				static REL::Relocation<func_t> func{ REL::VariantID(44671, 2276941, 0x1D929A0) };  // VR: checked
+				return func(this, a_target, a_count, a_sources, a_x, a_y);
+			}
+
+			/**
+			 * Draws lines from a shape's buffers.
+			 */
+			void DrawLineShape(LineShape* a_shape, std::uint32_t a_lines)
+			{
+				using func_t = decltype(&Renderer::DrawLineShape);
+				static REL::Relocation<func_t> func{ REL::VariantID(38328, 2276861, 0x1D8F8A0) };  // VR: checked
+				return func(this, a_shape, a_lines);
+			}
+
+			/**
+			 * Draws the collected depth pass: opaque objects, then alpha tested ones. Every call passes null, null, 0, 1,
+			 * 0, 1. The flat games don't read the renderer.
+			 */
+			void DoZPrePass(void* a_unk1, void* a_unk2, float a_1, float a_2, float a_3, float a_4)
+			{
+				using func_t = decltype(&Renderer::DoZPrePass);
+				static REL::Relocation<func_t> func{ REL::VariantID(1491502, 2276973, 0x1D955E0) };  // VR: checked
+				return func(this, a_unk1, a_unk2, a_1, a_2, a_3, a_4);
+			}
+
+			/**
+			 * Makes a larger texture in the place of a streamed one that has lost mips, and says which parts of its file
+			 * are to be read for it. False when there is nothing to do. The first argument, the renderer, isn't read.
+			 */
+			[[nodiscard]] static bool StreamingTextureUpgrade(void* a_unused, Texture* a_texture, std::uint32_t a_degradeLevel, bool a_force, Texture*& a_newTexture, BSTextureStreamer::ChunkDesc* a_chunks, BSTextureStreamer::ChunkReadDesc& a_read)
+			{
+				using func_t = decltype(&Renderer::StreamingTextureUpgrade);
+				static REL::Relocation<func_t> func{ REL::RelocationID(580617, 2277276) };  // VR: checked
+				return func(a_unused, a_texture, a_degradeLevel, a_force, a_newTexture, a_chunks, a_read);
+			}
+
 			// members
 			bool skipNextPresent;  // 00
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -1904,6 +2027,17 @@ namespace RE
 				using func_t = decltype(&State::SetCameraViewPort);
 				static REL::Relocation<func_t> func{ REL::VariantID(36372, 2277092, 0x1DA9200) };  // VR: tested
 				return func(this, a_rect, a_minDepth, a_maxDepth);
+			}
+
+			/**
+			 * What is kept of a camera's matrices for the frame, null when it hasn't been drawn with yet. 1.10.984 and
+			 * later have it inlined.
+			 */
+			[[nodiscard]] CameraStateData* FindCameraStateData(const NiCamera* a_camera, bool a_jitter)
+			{
+				using func_t = decltype(&State::FindCameraStateData);
+				static REL::Relocation<func_t> func{ REL::VariantID(279742, 0, 0x1DAAF30) };  // VR: checked
+				return func(this, a_camera, a_jitter);
 			}
 
 			// members, at 1.10.163's and VR's offsets
@@ -2484,6 +2618,28 @@ namespace RE
 				return func(this, a_slot, a_target, a_addressMode, a_copy);
 			}
 
+			/**
+			 * Works out the share of the render targets that is drawn into, from the frame's time and from how much the
+			 * camera has moved. The name is ours.
+			 */
+			void UpdateDynamicResolution(const NiPoint3& a_position, const NiPoint3& a_lastPosition, const NiPoint3& a_angle, const NiPoint3& a_lastAngle)
+			{
+				using func_t = decltype(&RenderTargetManager::UpdateDynamicResolution);
+				static REL::Relocation<func_t> func{ REL::VariantID(1115215, 2277195, 0x1DBA040) };  // VR: checked
+				return func(this, a_position, a_lastPosition, a_angle, a_lastAngle);
+			}
+
+			/**
+			 * Describes a render target. a_persistency 1 makes it now and keeps it; 0 takes one of the same description
+			 * out of a pool while it is used.
+			 */
+			void CreateRenderTarget(std::int32_t a_target, const RenderTargetProperties& a_properties, std::uint8_t a_persistency)
+			{
+				using func_t = decltype(&RenderTargetManager::CreateRenderTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(43433, 2277176, 0x1DB94B0) };  // VR: checked
+				return func(this, a_target, a_properties, a_persistency);
+			}
+
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 			// members
 			RenderTargetProperties        renderTargetData[144];                          // 0000
@@ -2783,6 +2939,57 @@ namespace RE
 			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(602241, 2704463, 0x60F3D24) };  // VR: checked
 			return *data;
 		}
+
+		/**
+		 * Gives the graphics card the render targets, the depth buffer and the viewport that have changed since the
+		 * last draw, and clears those that ask for it. Every draw calls it. For the frame's own draw.
+		 */
+		inline void SetDirtyRenderTargets()
+		{
+			using func_t = decltype(&SetDirtyRenderTargets);
+			static REL::Relocation<func_t> func{ REL::VariantID(361475, 2277016, 0x1D9B190) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Makes the raster states GetRasterStateTable has, once as the renderer starts.
+		 */
+		inline void CreateRasterStateObjects()
+		{
+			using func_t = decltype(&CreateRasterStateObjects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(286739, 2277495) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Makes an empty texture array and its shader view.
+		 */
+		[[nodiscard]] inline Texture* CreateTextureArrayHelper(REX::W32::D3D11_TEXTURE2D_DESC& a_desc, const TextureHeader& a_header)
+		{
+			using func_t = decltype(&CreateTextureArrayHelper);
+			static REL::Relocation<func_t> func{ REL::RelocationID(864559, 2277031) };  // VR: checked
+			return func(a_desc, a_header);
+		}
+
+		/**
+		 * Draws one alpha tested shape of the depth pass. The last four are what the shape before it has set.
+		 */
+		inline void RenderAlphaTestZPrePass(const RendererShadowState& a_state, const AlphaTestZPrePassDrawData& a_data, std::uint64_t& a_vertexDesc, std::uint16_t& a_cullMode, std::uint16_t& a_depthBiasMode, REX::W32::ID3D11SamplerState** a_sampler)
+		{
+			using func_t = decltype(&RenderAlphaTestZPrePass);
+			static REL::Relocation<func_t> func{ REL::VariantID(767228, 2277053, 0x1DA0710) };  // VR: checked
+			return func(a_state, a_data, a_vertexDesc, a_cullMode, a_depthBiasMode, a_sampler);
+		}
+
+		/**
+		 * Draws one opaque shape of the depth pass. The last three are what the shape before it has set.
+		 */
+		inline void RenderZPrePass(const RendererShadowState& a_state, const ZPrePassDrawData& a_data, std::uint64_t& a_vertexDesc, std::uint16_t& a_cullMode, std::uint16_t& a_depthBiasMode)
+		{
+			using func_t = decltype(&RenderZPrePass);
+			static REL::Relocation<func_t> func{ REL::VariantID(901559, 2277052, 0x1DA03D0) };  // VR: checked
+			return func(a_state, a_data, a_vertexDesc, a_cullMode, a_depthBiasMode);
+		}
 	};
 
 	namespace BSShaderTechniqueIDMap
@@ -2823,6 +3030,16 @@ namespace RE
 			using func_t = decltype(&ConvertBSTriShapeToBSDynamicTriShape);
 			static REL::Relocation<func_t> func{ REL::RelocationID(540109, 2277120) };  // VR: tested
 			return func(a_shape, a_palette);
+		}
+
+		/**
+		 * Writes the vertices of a particle system for the graphics card, turned to the camera and sorted.
+		 */
+		inline void PackDynamicParticleData(std::uint32_t a_vertexCount, NiParticles* a_particles, void* a_dest)
+		{
+			using func_t = decltype(&PackDynamicParticleData);
+			static REL::Relocation<func_t> func{ REL::VariantID(854665, 2277107, 0x1DACD00) };  // VR: checked
+			return func(a_vertexCount, a_particles, a_dest);
 		}
 	}
 

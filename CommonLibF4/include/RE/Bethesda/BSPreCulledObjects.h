@@ -11,8 +11,51 @@
 
 namespace RE
 {
+	class NiCamera;
+	class BSFadeNode;
+	struct BSCompoundFrustum;
+
 	class BSCullingGroup;
 	class NiAVObject;
+
+	/**
+	 * What the culling jobs hand on to each other.
+	 */
+	namespace CullingJob
+	{
+		/**
+		 * A part of a culling group with a bound of its own. Its fields are not mapped.
+		 */
+		struct SubGroup;
+
+		/**
+		 * Whether the culling jobs draw through the batch renderer. True in every retail game.
+		 */
+		[[nodiscard]] inline bool QBatchEnabled()
+		{
+			using func_t = decltype(&QBatchEnabled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(891082, 2275902) };  // VR: checked
+			return func();
+		}
+	}
+
+	/**
+	 * Tests many bounds at once against a compound frustum. BSCullingGroup's work is done by it. Its fields are not
+	 * mapped.
+	 */
+	class BSCuller
+	{
+	public:
+		/**
+		 * Tests all of the culler's entries against its frustum's planes. What a_flag does isn't settled.
+		 */
+		void ProcessVectorFrustum(bool a_flag)
+		{
+			using func_t = decltype(&BSCuller::ProcessVectorFrustum);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1527196, 2275911) };  // VR: checked
+			return func(this, a_flag);
+		}
+	};
 
 	/**
 	 * A set of objects to cull against one camera, which a job each works on. Its fields are not mapped.
@@ -29,6 +72,79 @@ namespace RE
 			using func_t = decltype(&BSCullingGroup::Add);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1175493, 2275917) };  // VR: tested
 			return func(this, a_object, a_bound, a_flags);
+		}
+
+		/**
+		 * The constructor. A group on the stack takes 0x180 bytes, aligned to 16. FO4VR only: the flat games have it
+		 * inlined.
+		 */
+		[[nodiscard]] BSCullingGroup* ctor()
+		{
+			using func_t = decltype(&BSCullingGroup::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x6373E0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Empties the group: gives the blocks of its queues back.
+		 */
+		void Reset()
+		{
+			using func_t = decltype(&BSCullingGroup::Reset);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1303801, 2275921) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Sets the camera the group's objects are culled against. Before the first Add. 1.10.984 and later have it
+		 * inlined.
+		 */
+		void StartAdding(NiCamera* a_camera)
+		{
+			using func_t = decltype(&BSCullingGroup::StartAdding);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1549363, 0) };  // VR: checked
+			return func(this, a_camera);
+		}
+
+		/**
+		 * Adds a fade node that is always tested by itself.
+		 */
+		void AddP1FadeNode(BSFadeNode* a_node, CullingJob::SubGroup* a_subGroup)
+		{
+			using func_t = decltype(&BSCullingGroup::AddP1FadeNode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(166850, 2275956) };  // VR: checked
+			return func(this, a_node, a_subGroup);
+		}
+
+		/**
+		 * Culls everything that was added, in jobs, and hands the visible objects to the group's accumulator. What
+		 * a_flag does isn't settled.
+		 */
+		void Process(bool a_flag)
+		{
+			using func_t = decltype(&BSCullingGroup::Process);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1147875, 2275918) };  // VR: checked
+			return func(this, a_flag);
+		}
+
+		/**
+		 * Sets the camera the group is culled for.
+		 */
+		void SetCamera(NiCamera* a_camera)
+		{
+			using func_t = decltype(&BSCullingGroup::SetCamera);
+			static REL::Relocation<func_t> func{ REL::RelocationID(260488, 2319330) };  // VR: checked
+			return func(this, a_camera);
+		}
+
+		/**
+		 * Sets the planes the group is culled by. No twin was found on 1.10.984 and later.
+		 */
+		void SetCompoundFrustum(BSCompoundFrustum* a_frustum)
+		{
+			using func_t = decltype(&BSCullingGroup::SetCompoundFrustum);
+			static REL::Relocation<func_t> func{ REL::VariantID(158202, 0, 0x2864660) };  // VR: checked
+			return func(this, a_frustum);
 		}
 	};
 
@@ -365,6 +481,82 @@ namespace RE
 			// the game's code points 8 bytes into it
 			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(548087, 2677865, 0x391D860, 4784533), -0x8 };  // VR: checked
 			return *reinterpret_cast<BSTHashMap<std::uint32_t, NiPointer<NiAVObject>>*>(data.address());
+		}
+
+		/**
+		 * Makes the list of the moving objects of the frame, once as the draw begins.
+		 */
+		static void BeginFrame()
+		{
+			using func_t = decltype(&BSPreCulledObjects::BeginFrame);
+			static REL::Relocation<func_t> func{ REL::VariantID(1332111, 2317311, 0x27DFF70) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The 3D of an ID of the precomputed visibility, or null (GetIDTo3DMap).
+		 */
+		[[nodiscard]] static NiAVObject* Get3DForID(std::uint32_t a_id)
+		{
+			using func_t = decltype(&BSPreCulledObjects::Get3DForID);
+			static REL::Relocation<func_t> func{ REL::VariantID(1087700, 2317330, 0x27E0980) };  // VR: checked
+			return func(a_id);
+		}
+
+		/**
+		 * Tells the previs' listeners which objects have become visible or hidden this frame. No twin was found on
+		 * 1.10.984 and later.
+		 */
+		static void CallVisibilityCallbacks()
+		{
+			using func_t = decltype(&BSPreCulledObjects::CallVisibilityCallbacks);
+			static REL::Relocation<func_t> func{ REL::VariantID(887475, 0, 0x27E1940) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * FO4VR's AddToCullingGroup: it starts the jobs of TrackVisibility for a_callbackQuery and adds the moving
+		 * objects itself; the precomputed visibility's objects are added elsewhere.
+		 */
+		static void AddToCullingGroupVR(BSCullingGroup* a_group, BSCullingGroup* a_noShadowGroup, void* a_callbackQuery)
+		{
+			using func_t = decltype(&BSPreCulledObjects::AddToCullingGroupVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27E0E10) };  // VR: checked
+			return func(a_group, a_noShadowGroup, a_callbackQuery);
+		}
+
+		/**
+		 * Starts the three jobs that add the objects the precomputed visibility left visible to a_group and call
+		 * TrackVisibility for each. FO4VR only; the name is ours.
+		 */
+		static void StartTrackVisibilityJobs(BSCullingGroup* a_group)
+		{
+			using func_t = decltype(&BSPreCulledObjects::StartTrackVisibilityJobs);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2875720) };  // VR: checked
+			return func(a_group);
+		}
+
+		/**
+		 * Notes that an object is visible this frame, when something listens to its visibility:
+		 * CallVisibilityCallbacks tells the listeners. Takes the lock itself. 1.10.984 and later have it inlined.
+		 */
+		static void TrackVisibility(std::uint32_t a_id)
+		{
+			using func_t = decltype(&BSPreCulledObjects::TrackVisibility);
+			static REL::Relocation<func_t> func{ REL::VariantID(1167260, 0, 0x27E0C20) };  // VR: checked
+			return func(a_id);
+		}
+
+		/**
+		 * What the visibility query for the sun's shadows calls for each object it finds: it notes the ID in
+		 * GetVisibleShadowObjectsVR, or tests the parts of the object's merged mesh at once. FO4VR only; the name is
+		 * ours.
+		 */
+		static void AddVisibleShadowObject(std::uint32_t a_id, std::uint32_t a_unused, void* a_query, std::uint32_t a_mask)
+		{
+			using func_t = decltype(&BSPreCulledObjects::AddVisibleShadowObject);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27E05F0) };  // VR: checked
+			return func(a_id, a_unused, a_query, a_mask);
 		}
 	};
 	static_assert(std::is_empty_v<BSPreCulledObjects>);

@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class NiAVObject;
+
 	// The node the game puts at the top of an actor's skeleton (the first child of its 3D root): it keeps every
 	// bone's local and world transform in one flat array, which is what skinning reads, so moving a bone's node
 	// takes effect once UpdateBoneArray copies the nodes into the array.
@@ -137,6 +139,17 @@ namespace RE
 			using func_t = decltype(&BSFlattenedBoneTree::Find);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1435518, 2270080) };  // VR: tested
 			return func(a_root, a_depth);
+		}
+
+		/**
+		 * Puts a flattened bone tree in the place of a skeleton's nodes: the nodes below a_root are gone afterwards.
+		 * a_root itself comes back when it can't be flattened.
+		 */
+		[[nodiscard]] static NiAVObject* ConvertNodeTree(NiAVObject* a_root)
+		{
+			using func_t = decltype(&BSFlattenedBoneTree::ConvertNodeTree);
+			static REL::Relocation<func_t> func{ REL::RelocationID(633230, 2270063) };  // VR: checked
+			return func(a_root);
 		}
 
 		// members

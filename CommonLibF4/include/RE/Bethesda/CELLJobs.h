@@ -32,5 +32,15 @@ namespace RE
 			NiUpdateData*             updateData;  // 08
 		};
 		static_assert(sizeof(TransUpdateFunctor) == 0x10);
+
+		/**
+		 * Lets go of the animated references the cell jobs collect; a_free gives the list's memory back too.
+		 */
+		static void Clear(bool a_free)
+		{
+			using func_t = decltype(&CELLJobs::Clear);
+			static REL::Relocation<func_t> func{ REL::RelocationID(316802, 2200153) };  // VR: checked
+			return func(a_free);
+		}
 	};
 }

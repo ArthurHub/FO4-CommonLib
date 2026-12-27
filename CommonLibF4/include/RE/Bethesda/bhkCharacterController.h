@@ -181,6 +181,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1093988, 2278281) };  // VR: tested
 			return func(nullptr, a_upper, a_lower, a_radius, a_step, a_inset);
 		}
+
+		/**
+		 * The capsule between two points, made at its first use and kept for the next controller of that size.
+		 */
+		[[nodiscard]] hknpShape* GetCapsuleShape(NiPoint3& a_from, NiPoint3& a_to, float a_radius)
+		{
+			using func_t = decltype(&bhkCharacterControllerShapeManager::GetCapsuleShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1526865, 2278282) };  // VR: checked
+			return func(this, a_from, a_to, a_radius);
+		}
 	};
 
 	struct DamageImpactData;
@@ -1340,6 +1350,36 @@ namespace RE
 		{
 			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1232984, 2704804, 0x65A4F44) };  // VR: checked
 			return *data;
+		}
+
+		/**
+		 * Moves the controller by one step of the physics: IntegrateStepImpl and what goes around it.
+		 */
+		void IntegrateStep(BSTArray<NiPointer<bhkNPCollisionObject>>* a_deferredReleaseColObjs)
+		{
+			using func_t = decltype(&bhkCharacterController::IntegrateStep);
+			static REL::Relocation<func_t> func{ REL::RelocationID(184333, 2278243, 184333, 4492556) };  // VR: checked
+			return func(this, a_deferredReleaseColObjs);
+		}
+
+		/**
+		 * Moves the controller to where its owner wants it: the mover's whole input for a frame.
+		 */
+		void Move(MoveData& a_data)
+		{
+			using func_t = decltype(&bhkCharacterController::Move);
+			static REL::Relocation<func_t> func{ REL::RelocationID(678028, 2278207) };  // VR: checked
+			return func(this, a_data);
+		}
+
+		/**
+		 * Sets the scale of the controller's shape.
+		 */
+		void SetSize(float a_size)
+		{
+			using func_t = decltype(&bhkCharacterController::SetSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1305828, 2278196) };  // VR: checked
+			return func(this, a_size);
 		}
 
 		// members

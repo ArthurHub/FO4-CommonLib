@@ -68,6 +68,16 @@ namespace RE::Scaleform::Render
 			static REL::Relocation<func_t> func{ REL::RelocationID(126985, 2290671) };  // VR: tested
 			return func(this, a_index, a_count);
 		}
+
+		/**
+		 * How many children the container has.
+		 */
+		[[nodiscard]] std::uint64_t GetSize() const
+		{
+			using func_t = decltype(&TreeContainer::GetSize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1224152, 2286005) };  // VR: checked
+			return func(this);
+		}
 	};
 	static_assert(sizeof(TreeContainer) == 0x38);
 

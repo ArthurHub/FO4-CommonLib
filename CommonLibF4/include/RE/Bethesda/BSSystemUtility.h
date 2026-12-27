@@ -136,6 +136,16 @@ namespace RE
 		virtual void Unk_15();  // 15
 		virtual void Unk_16();  // 16
 
+		/**
+		 * The one object, made on the first call.
+		 */
+		[[nodiscard]] static BSSystemUtility* QInstance()
+		{
+			using func_t = decltype(&BSSystemUtility::QInstance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1157942, 2255102, 1157942, 4487665) };  // VR: checked
+			return func();
+		}
+
 		// members
 		std::uint8_t unk08[0xE0];  // 08
 	};

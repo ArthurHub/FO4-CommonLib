@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	struct hkpConstraintAtom;
+
 	class hkpConstraintData;
 	class hkpConstraintMotor;
 
@@ -466,4 +468,15 @@ namespace RE
 		Axle*        axle;                // 28
 	};
 	static_assert(sizeof(hkpWheelFrictionConstraintAtom) == 0x30);
+
+	/**
+	 * Turns a constraint's atoms into what the physics solver works on. a_size counts the atoms' bytes. The last
+	 * two aren't mapped.
+	 */
+	inline void hknpSolverBuildJacobianFromAtomsNotContact(const hkpConstraintAtom* a_atoms, std::int32_t a_size, const void* a_in, void* a_out)
+	{
+		using func_t = decltype(&hknpSolverBuildJacobianFromAtomsNotContact);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1425267, 2263389) };  // VR: checked
+		return func(a_atoms, a_size, a_in, a_out);
+	}
 }

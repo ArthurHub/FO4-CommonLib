@@ -14,6 +14,9 @@
 
 namespace RE
 {
+	class NiAVObject;
+	class BSISoundCategory;
+
 	namespace BSExternalAudioIO
 	{
 		class ExternalIOInterface;
@@ -440,6 +443,123 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The messages the manager hands to its thread. The names are ours, after the functions that send them.
+		 */
+		enum class SOUND_MSG : std::uint32_t
+		{
+			kFadeInPlay = 0x06,
+			kPlay = 0x08,
+			kPause = 0x09,
+			kUnPause = 0x0A,
+			kStop = 0x0B,
+			kPlayAfter = 0x0C,
+			kSetVolume = 0x0D,
+			kSetFrequency = 0x0F,
+			kSetFrequencyVariance = 0x10,
+			kSetCategoryVolume = 0x11,
+			kSetPosition = 0x13,
+			kSetBeamEnd = 0x14,
+			kSetStaticAttenuation = 0x15,
+			kCreateSound = 0x16,
+			kCreateSyncedSound = 0x17,
+			kRelease = 0x18,
+			kNonForwardingRelease = 0x19,
+			kSetObjectToFollow = 0x1C,
+			kStopMovingSounds = 0x1E,
+			kFollowedObjectSwap = 0x1F,
+			kSuspendThread = 0x20,
+			kSetCompletionCallback = 0x24,
+			kSeek = 0x25,
+			kSetAtListener = 0x26,
+			kSetPriority = 0x27,
+			kSetSoundCategory = 0x2A,
+			kSetEffectChain = 0x2C,
+			kSetReverbIndex = 0x2D,
+			kSetCategoryFrequency = 0x2E,
+			kCloneSound = 0x30,
+			kSetLocationOverride = 0x32,
+			kClearLocationOverride = 0x33
+		};
+
+		/**
+		 * One message, from the free list. Its fields are not mapped.
+		 */
+		struct SoundMessage;
+
+		/**
+		 * Takes a message from the free list and fills it in. What the data and the pointer are depends on the
+		 * message. The caller holds the message lock.
+		 */
+		[[nodiscard]] SoundMessage* AcquireMessage(SOUND_MSG a_message, std::uint32_t a_soundID, std::int64_t a_data, void* a_pointer, NiAVObject* a_object, const NiPoint3& a_position)
+		{
+			using func_t = decltype(&BSAudioManager::AcquireMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(358552, 2267191) };  // VR: checked
+			return func(this, a_message, a_soundID, a_data, a_pointer, a_object, a_position);
+		}
+
+		/**
+		 * Empties the maps of the sounds by ID. The audio thread calls it as it ends.
+		 */
+		void ClearMaps()
+		{
+			using func_t = decltype(&BSAudioManager::ClearMaps);
+			static REL::Relocation<func_t> func{ REL::RelocationID(583644, 2267194) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The loop type of a sound, or of the sound a multisound's ID stands for; 0 when it isn't playing.
+		 * BSSoundHandle::GetLoopType reads it.
+		 */
+		[[nodiscard]] std::uint32_t GetSoundType(std::uint32_t a_soundID)
+		{
+			using func_t = decltype(&BSAudioManager::GetSoundType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(55579, 2267124) };  // VR: checked
+			return func(this, a_soundID);
+		}
+
+		/**
+		 * Starts the audio engine and its thread, once at the start of the game.
+		 */
+		void Initialize(BSAudioInit& a_init)
+		{
+			using func_t = decltype(&BSAudioManager::Initialize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(40086, 2267098) };  // VR: checked
+			return func(this, a_init);
+		}
+
+		/**
+		 * Stops the audio thread and lets the engine go, as the game ends.
+		 */
+		void Shutdown()
+		{
+			using func_t = decltype(&BSAudioManager::Shutdown);
+			static REL::Relocation<func_t> func{ REL::VariantID(64750, 2267099, 0x1B4CB10) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Queues a message for the audio thread (AcquireMessage's arguments). While the manager is off, only the
+		 * messages 1 and 2 go through.
+		 */
+		void ComposeMessage(SOUND_MSG a_message, std::uint32_t a_soundID, std::int64_t a_data, void* a_pointer, NiAVObject* a_object, const NiPoint3& a_position)
+		{
+			using func_t = decltype(&BSAudioManager::ComposeMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1242221, 2267167) };  // VR: checked
+			return func(this, a_message, a_soundID, a_data, a_pointer, a_object, a_position);
+		}
+
+		/**
+		 * Fades the sounds of a category in or out. BSSoundCategoryHandle's Pause, Unpause, Mute and the like call it.
+		 */
+		void CategoryFade(BSISoundCategory* a_category, BSISoundCategoryUtils::FadeType a_type, std::uint16_t a_delay, std::uint16_t a_duration)
+		{
+			using func_t = decltype(&BSAudioManager::CategoryFade);
+			static REL::Relocation<func_t> func{ REL::RelocationID(135161, 2267125) };  // VR: checked
+			return func(this, a_category, a_type, a_delay, a_duration);
+		}
+
 		// members
 		std::int32_t                                              messageListIndex;            // 000
 		std::int32_t                                              messageProcessingListIndex;  // 004
@@ -471,4 +591,49 @@ namespace RE
 		BSAudioCallbacks                                          audioCallbacks;              // 220
 	};
 	static_assert(sizeof(BSAudioManager) == 0x238);
+
+	/**
+	 * A sound that stands for several: what is done to it is done to each. Its fields are not mapped.
+	 */
+	class BSMultisound
+	{
+	public:
+		/**
+		 * The IDs of the sounds a multisound's ID stands for.
+		 */
+		void GetForwardingList(std::uint32_t a_soundID, BSScrapArray<std::uint32_t>& a_soundIDs)
+		{
+			using func_t = decltype(&BSMultisound::GetForwardingList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(2026, 2267485) };  // VR: checked
+			return func(this, a_soundID, a_soundIDs);
+		}
+	};
+
+	/**
+	 * A sound that plays through XAudio2. Its fields are not mapped.
+	 */
+	class BSXAudio2GameSound
+	{
+	public:
+		/**
+		 * Frees the tables SetupDefaultOutputMatrices makes.
+		 */
+		static void ClearDefaultOutputMatrices()
+		{
+			using func_t = decltype(&BSXAudio2GameSound::ClearDefaultOutputMatrices);
+			static REL::Relocation<func_t> func{ REL::RelocationID(614973, 2267669) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Makes the tables of how loud a mono and a stereo sound are in each speaker, once the number of the speakers
+		 * is known.
+		 */
+		static void SetupDefaultOutputMatrices()
+		{
+			using func_t = decltype(&BSXAudio2GameSound::SetupDefaultOutputMatrices);
+			static REL::Relocation<func_t> func{ REL::RelocationID(30463, 2267668) };  // VR: checked
+			return func();
+		}
+	};
 }

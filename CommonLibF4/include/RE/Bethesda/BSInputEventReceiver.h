@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
@@ -8,6 +9,8 @@
 
 namespace RE
 {
+	class BGSMessage;
+
 	class InputEvent;
 
 	class __declspec(novtable) BSInputEventReceiver
@@ -38,6 +41,17 @@ namespace RE
 
 		// override (BSInputEventReceiver)
 		void PerformInputProcessing(const InputEvent* a_queueHead) override;  // 00
+
+		/**
+		 * Queues a tutorial message until its event has come: shown for a_duration seconds, again after a_interval, at
+		 * most a_maxTimes. Nothing when the event has a message already.
+		 */
+		void AddHelpMessage(const BGSMessage* a_message, const BSFixedString& a_event, float a_duration, float a_interval, std::int32_t a_maxTimes, const BSFixedString& a_context, std::int32_t a_priority)
+		{
+			using func_t = decltype(&HelpMessageManager::AddHelpMessage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(485511, 2248805) };  // VR: checked
+			return func(this, a_message, a_event, a_duration, a_interval, a_maxTimes, a_context, a_priority);
+		}
 
 		// members
 		BSTArray<void*> messages;             // 20 - the messages shown now

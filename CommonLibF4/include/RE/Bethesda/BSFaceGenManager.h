@@ -11,6 +11,10 @@
 
 namespace RE
 {
+	class BSTriShape;
+	class NiAVObject;
+	class QueuedFile;
+
 	class BGSHeadPart;
 	class BGSTextureSet;
 	class BSFaceGenNiNode;
@@ -135,6 +139,72 @@ namespace RE
 		{
 			static REL::Relocation<BSTHashMap<TESNPC*, float>*> data{ REL::VariantID(993772, 0, 0x373CCF0) };  // VR: checked
 			return *data;
+		}
+
+		using Callback_t = void(void* a_data);
+
+		/**
+		 * Puts a face shape's vertices back to those of its base morph, before morphs are applied again. The first
+		 * argument, the manager, isn't read.
+		 */
+		static void RefreshMeshFromBaseMorphExtraData(void* a_unused, BSTriShape* a_shape)
+		{
+			using func_t = decltype(&BSFaceGenManager::RefreshMeshFromBaseMorphExtraData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(775390, 2209300) };  // VR: checked
+			return func(a_unused, a_shape);
+		}
+
+		/**
+		 * The tint textures of a face are ready: puts them on the head's shapes and calls the caller's callbacks. The
+		 * first argument, the manager, isn't read.
+		 */
+		static void OnFinishUpdateCustomization(void* a_unused, PendingCustomizationData& a_data)
+		{
+			using func_t = decltype(&BSFaceGenManager::OnFinishUpdateCustomization);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1215801, 2209318) };  // VR: checked
+			return func(a_unused, a_data);
+		}
+
+		/**
+		 * Asks for the textures of the face menu's presets.
+		 */
+		void PreLoadPresetsTextures(const BSTSmartPointer<BSFaceGenUtils::FaceGenData>& a_faceGen, TESNPC* a_npc, BSTArray<TESNPC*>* a_presets, std::uint32_t a_index)
+		{
+			using func_t = decltype(&BSFaceGenManager::PreLoadPresetsTextures);
+			static REL::Relocation<func_t> func{ REL::RelocationID(988899, 2209298) };  // VR: checked
+			return func(this, a_faceGen, a_npc, a_presets, a_index);
+		}
+
+		/**
+		 * Queues the making of an NPC's tint textures (skin, make-up, scars) for a head. The callbacks get a_data, one
+		 * as it is queued, one when the textures are done.
+		 */
+		void QueueCustomizationTexturesForNPC(TESNPC* a_npc, NiAVObject* a_head, bool a_updateBodyTint, bool a_initialize, BSFaceGenPendingHeadData* a_pending, Callback_t* a_onQueued, Callback_t* a_onFinish, void* a_data, const BSTSmartPointer<BSFaceGenUtils::FaceGenData>& a_faceGen)
+		{
+			using func_t = void (*)(BSFaceGenManager*, TESNPC*, NiAVObject*, bool, bool, BSFaceGenPendingHeadData*, Callback_t*, Callback_t*, void*, const BSTSmartPointer<BSFaceGenUtils::FaceGenData>&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1336045, 2209317) };  // VR: checked
+			return func(this, a_npc, a_head, a_updateBodyTint, a_initialize, a_pending, a_onQueued, a_onFinish, a_data, a_faceGen);
+		}
+
+		/**
+		 * The same without data of a head that is still loading.
+		 */
+		void QueueCustomizationTexturesForNPC(TESNPC* a_npc, NiAVObject* a_head, bool a_1, bool a_2, Callback_t* a_onDone, Callback_t* a_onCancel, void* a_data, const BSTSmartPointer<BSFaceGenUtils::FaceGenData>& a_faceGen)
+		{
+			using func_t = void (*)(BSFaceGenManager*, TESNPC*, NiAVObject*, bool, bool, Callback_t*, Callback_t*, void*, const BSTSmartPointer<BSFaceGenUtils::FaceGenData>&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(47366, 2209315) };  // VR: checked
+			return func(this, a_npc, a_head, a_1, a_2, a_onDone, a_onCancel, a_data, a_faceGen);
+		}
+
+		/**
+		 * Queues the models and textures of an NPC's head parts as children of a loading task. a_priority is an
+		 * IO_TASK_PRIORITY. The first argument, the manager, isn't read.
+		 */
+		static void QueueHeadParts(void* a_unused, TESNPC* a_npc, std::uint32_t a_priority, QueuedFile* a_parent)
+		{
+			using func_t = decltype(&BSFaceGenManager::QueueHeadParts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1211128, 2209307) };  // VR: checked
+			return func(a_unused, a_npc, a_priority, a_parent);
 		}
 
 		// members

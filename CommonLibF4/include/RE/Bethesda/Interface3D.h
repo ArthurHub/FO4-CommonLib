@@ -514,6 +514,37 @@ namespace RE
 				return *data;
 			}
 
+			/**
+			 * Empties the renderer: its models, names and effects. Create does it to one that it finds by name. The name
+			 * is ours.
+			 */
+			void Reset()
+			{
+				using func_t = decltype(&Renderer::Reset);
+				static REL::Relocation<func_t> func{ REL::VariantID(445986, 2222564, 0xB02980) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Forgets the passes made for the renderer's shapes, so that they are made anew. The name is ours.
+			 */
+			void ClearShapePasses()
+			{
+				using func_t = decltype(&Renderer::ClearShapePasses);
+				static REL::Relocation<func_t> func{ REL::VariantID(659185, 2222577, 0xB04BC0) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Draws a renderer's models after the frame's antialiasing.
+			 */
+			static void RenderPostAA(Interface3D::Renderer* a_renderer)
+			{
+				using func_t = decltype(&Renderer::RenderPostAA);
+				static REL::Relocation<func_t> func{ REL::VariantID(386550, 2222551, 0xB01550) };  // VR: checked
+				return func(a_renderer);
+			}
+
 			// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 			BSFixedString unk000;  // VR 000

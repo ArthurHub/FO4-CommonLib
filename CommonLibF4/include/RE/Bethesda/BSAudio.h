@@ -351,6 +351,26 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSXAudio2DataSrc };
 		static constexpr auto VTABLE{ VTABLE::BSXAudio2DataSrc };
 
+		/**
+		 * Opens the sound's file now, when it was queued to be opened at once.
+		 */
+		[[nodiscard]] bool DoQueuedSyncOpen(const BSResource::ID& a_id)
+		{
+			using func_t = decltype(&BSXAudio2DataSrc::DoQueuedSyncOpen);
+			static REL::Relocation<func_t> func{ REL::RelocationID(363610, 2267597) };  // VR: checked
+			return func(this, a_id);
+		}
+
+		/**
+		 * Whether the file that is opened in the background is ready; then reads its header.
+		 */
+		[[nodiscard]] bool DoTestAsyncOpenReady()
+		{
+			using func_t = decltype(&BSXAudio2DataSrc::DoTestAsyncOpenReady);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1079185, 2267599) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint8_t unk20[0xC0];  // 20
 	};

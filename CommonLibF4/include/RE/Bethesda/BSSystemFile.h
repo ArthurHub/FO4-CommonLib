@@ -1,10 +1,13 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSResource/BSResourceEnums.h"
 #include "RE/Bethesda/BSThread.h"
 
 namespace RE
 {
+	class BSSystemFileAsyncFunctor;
+
 	class BSEventFlag;
 	class BSSystemFile;
 
@@ -105,7 +108,55 @@ namespace RE
 				static REL::Relocation<func_t> func{ REL::RelocationID(316643, 2268849) };  // VR: tested
 				return func(this, a_signal, a_count, a_unk3, a_event);
 			}
+
+			/**
+			 * One part of a file in the streamer's memory. Its fields are not mapped.
+			 */
+			struct Slot;
+
+			/**
+			 * Where the table has a page of a file, or the free place it would go to. a_page is the offset by the page
+			 * size. The caller holds the streamer's lock. No twin was found on 1.10.984 and later.
+			 */
+			[[nodiscard]] Slot** FindSlot(std::uint32_t a_fileID, std::uint64_t a_page)
+			{
+				using func_t = decltype(&Streamer::FindSlot);
+				static REL::Relocation<func_t> func{ REL::RelocationID(351502, 0) };  // VR: checked
+				return func(this, a_fileID, a_page);
+			}
+
+			/**
+			 * The loop of the streamer's control thread: orders the waiting reads and hands them to the reading thread,
+			 * until the streamer stops.
+			 */
+			void RunControl()
+			{
+				using func_t = decltype(&Streamer::RunControl);
+				static REL::Relocation<func_t> func{ REL::VariantID(166931, 2268844, 0x1BCCD20) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * The loop of the streamer's reading thread: reads the pages the control thread asks for, until the streamer
+			 * stops.
+			 */
+			void RunPhysicalRead()
+			{
+				using func_t = decltype(&Streamer::RunPhysicalRead);
+				static REL::Relocation<func_t> func{ REL::VariantID(854720, 2268845, 0x1BCD560) };  // VR: checked
+				return func(this);
+			}
 		};
+
+		/**
+		 * Wakes the streamer's thread.
+		 */
+		inline void Signal()
+		{
+			using func_t = decltype(&Signal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1450714, 2268796) };  // VR: checked
+			return func();
+		}
 	}
 
 	class BSSystemFile
@@ -327,6 +378,26 @@ namespace RE
 			return func(a_path, a_operation, a_error);
 		}
 
+		/**
+		 * Starts a read, and calls the functor when it is done. The buffer and the functor have to live until then.
+		 */
+		[[nodiscard]] BSResource::ErrorCode DoReadAsync(void* a_buffer, std::uint64_t a_size, std::uint64_t a_offset, BSSystemFileAsyncFunctor& a_functor)
+		{
+			using func_t = decltype(&BSSystemFile::DoReadAsync);
+			static REL::Relocation<func_t> func{ REL::RelocationID(894224, 2268784) };  // VR: checked
+			return func(this, a_buffer, a_size, a_offset, a_functor);
+		}
+
+		/**
+		 * Starts a write, and calls the functor when it is done. The buffer and the functor have to live until then.
+		 */
+		[[nodiscard]] BSResource::ErrorCode DoWriteAsync(const void* a_buffer, std::uint64_t a_size, std::uint64_t a_offset, BSSystemFileAsyncFunctor& a_functor)
+		{
+			using func_t = decltype(&BSSystemFile::DoWriteAsync);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1412169, 2268785) };  // VR: checked
+			return func(this, a_buffer, a_size, a_offset, a_functor);
+		}
+
 		// members
 		std::uint32_t flags;  // 00
 		void*         file;   // 08
@@ -376,5 +447,22 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::BSSystemFileStreamer__Streamer__PhysicalReadThread };
 		};
 		static_assert(sizeof(Streamer::PhysicalReadThread) == 0x60);
+	}
+
+	/**
+	 * What the exe carries of zlib.
+	 */
+	namespace zlib
+	{
+		/**
+		 * zlib 1.2.7's inflate, the exe's own copy: a_stream is a z_stream of 0x58 bytes that its inflateInit has set
+		 * up.
+		 */
+		[[nodiscard]] inline std::int32_t inflate(void* a_stream, std::int32_t a_flush)
+		{
+			using func_t = decltype(&inflate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(224011, 2168026) };  // VR: checked
+			return func(a_stream, a_flush);
+		}
 	}
 }

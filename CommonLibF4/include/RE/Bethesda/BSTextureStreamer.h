@@ -7,6 +7,11 @@ namespace RE
 {
 	namespace BSTextureStreamer
 	{
+		/**
+		 * One texture whose finer mips are read: the texture, the file's parts, the state. Its fields are not mapped.
+		 */
+		struct TextureRequest;
+
 		class LocalHeap
 		{
 		public:
@@ -97,6 +102,70 @@ namespace RE
 		{
 			static REL::Relocation<Manager**> data{ REL::VariantID(1467591, 2704215, 0x6057270) };  // VR: checked
 			return *data;
+		}
+
+		/**
+		 * What Renderer::StreamingTextureUpgrade asks the streamer to read.
+		 */
+		struct ChunkReadDesc
+		{
+		public:
+			// members
+			std::uint32_t* sizes;          // 00
+			void*          buffer;         // 08
+			std::uint16_t  chunkCount;     // 10
+			std::uint16_t  dataFileIndex;  // 12
+			std::uint16_t  firstChunk;     // 14
+			std::uint16_t  lastChunk;      // 16
+		};
+		static_assert(sizeof(ChunkReadDesc) == 0x18);
+
+		/**
+		 * The texture streamer: its thread, its queue of requests and the index of the textures in the archives. Its size
+		 * isn't settled.
+		 */
+		class Manager
+		{
+		public:
+			/**
+			 * Reads and unpacks the parts of a texture's file a request is for. The first argument, the streamer, isn't
+			 * read.
+			 */
+			static void LoadChunks(void* a_unused, TextureRequest* a_request)
+			{
+				using func_t = decltype(&Manager::LoadChunks);
+				static REL::Relocation<func_t> func{ REL::RelocationID(979945, 2275550) };  // VR: checked
+				return func(a_unused, a_request);
+			}
+
+			/**
+			 * Starts to read the parts of a texture's file a request is for, each at the request's priority. The
+			 * streamer's thread waits for them.
+			 */
+			void StartStreamingChunks(TextureRequest* a_request)
+			{
+				using func_t = decltype(&Manager::StartStreamingChunks);
+				static REL::Relocation<func_t> func{ REL::RelocationID(844246, 2275576) };  // VR: checked
+				return func(this, a_request);
+			}
+		};
+
+		/**
+		 * A texture file that is being read, loose or from an archive. Its fields are not mapped.
+		 */
+		class Stream
+		{
+		public:
+		};
+
+		/**
+		 * Reads the mips of a texture's file into memory the graphics card's texture is filled from.
+		 */
+		inline void ReadMipsToTexture(Stream& a_stream, void* a_buffer)
+		{
+			using func_t = decltype(&ReadMipsToTexture);
+			static REL::Relocation<func_t> func{ REL::RelocationID(916914, 0) };  // VR: checked
+			return func(a_stream, a_buffer);
 		}
 	}
 }

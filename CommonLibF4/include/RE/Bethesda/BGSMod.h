@@ -97,6 +97,16 @@ namespace RE::BGSMod
 			};
 			static_assert(sizeof(DATATYPE) == 0x8);
 
+			/**
+			 * Frees the text of a property that has one, and zeroes its value.
+			 */
+			void ClearData()
+			{
+				using func_t = decltype(&Mod::ClearData);
+				static REL::Relocation<func_t> func{ REL::RelocationID(122164, 2197643) };  // VR: checked
+				return func(this);
+			}
+
 			// members
 			DATATYPE      data;        // 00
 			std::uint32_t target: 11;  // 08:00
@@ -269,6 +279,16 @@ namespace RE::BGSMod
 				using func_t = decltype(&Mod::CalculateModRank);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1021923, 2197525) };  // VR: tested
 				return func(a_object, a_mod, a_filter, a_epic);
+			}
+
+			/**
+			 * The keywords an item needs one of to take this mod, null when the mod asks for none.
+			 */
+			[[nodiscard]] BGSTypedKeywordValueArray<KeywordType::kModAssociation>* GetModAssociationArray()
+			{
+				using func_t = decltype(&Mod::GetModAssociationArray);
+				static REL::Relocation<func_t> func{ REL::RelocationID(698469, 2197534) };  // VR: checked
+				return func(this);
 			}
 
 			// members

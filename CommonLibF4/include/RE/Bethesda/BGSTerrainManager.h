@@ -325,6 +325,17 @@ namespace RE
 		 */
 		[[nodiscard]] std::uint32_t GetLevel() const noexcept { return (flags >> 21) & 0x3FC; }
 
+		/**
+		 * Sets or clears the node's flag 0x4000: it lies in the grid of loaded cells, so its distant terrain is
+		 * hidden.
+		 */
+		void CheckIntersectsLoadedRange()
+		{
+			using func_t = decltype(&BGSTerrainNode::CheckIntersectsLoadedRange);
+			static REL::Relocation<func_t> func{ REL::RelocationID(663765, 2213659) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BGSTerrainManager* manager;      // 00
 		void*              landEntry;    // 08 - the resource entry of its BGSTerrainChunk

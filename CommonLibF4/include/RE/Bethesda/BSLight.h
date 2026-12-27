@@ -10,6 +10,9 @@
 
 namespace RE
 {
+	class NiCullingProcess;
+	class NiFrustumPlanes;
+
 	class BSGeometryListCullingProcess;
 	class BSCullingGroup;
 	class BSShaderAccumulator;
@@ -143,6 +146,47 @@ namespace RE
 			using func_t = decltype(&BSLight::ComputeProjection);
 			static REL::Relocation<func_t> func{ REL::VariantID(1204055, 2318435, 0x286F350) };  // VR: tested
 			return func(this, a_matrix, a_camera, a_frustum, a_parabolic);
+		}
+
+		/**
+		 * Whether the light's volume is outside of a camera's view: 1 then.
+		 */
+		[[nodiscard]] std::uint32_t TestFrustumCull(NiCullingProcess& a_culler)
+		{
+			using func_t = decltype(&BSLight::TestFrustumCull);
+			static REL::Relocation<func_t> func{ REL::VariantID(1440624, 2318414, 0) };  // VR: broken (one argument more there)
+			return func(this, a_culler);
+		}
+
+		/**
+		 * FO4VR's TestFrustumCull.
+		 */
+		[[nodiscard]] std::uint32_t TestFrustumCullVR(NiCullingProcess& a_culler, bool a_unk2)
+		{
+			using func_t = decltype(&BSLight::TestFrustumCullVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x286D890) };  // VR: checked
+			return func(this, a_culler, a_unk2);
+		}
+
+		/**
+		 * Sets the matrix the light's gobo texture is thrown with: a spot light's by its angle. It makes the light's
+		 * camera when there is none.
+		 */
+		void UpdateGoboProjection()
+		{
+			using func_t = decltype(&BSLight::UpdateGoboProjection);
+			static REL::Relocation<func_t> func{ REL::VariantID(920980, 2318438, 0x286FC30) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes the cone a spot light is drawn with, by its angle and radius, unless there is one.
+		 */
+		void CreateConeGeometry()
+		{
+			using func_t = decltype(&BSLight::CreateConeGeometry);
+			static REL::Relocation<func_t> func{ REL::VariantID(879696, 2318439, 0x286FFA0) };  // VR: checked
+			return func(this);
 		}
 
 		// members - layout from F4SE, the same in Fallout4VR.exe: the constructor 0x286D510, SetLight 0x286E870,
@@ -313,6 +357,16 @@ namespace RE
 			return shadowCasters;
 		}
 
+		/**
+		 * The constructor. ShadowSceneNode::AddLight makes the lights.
+		 */
+		[[nodiscard]] BSShadowLight* ctor()
+		{
+			using func_t = decltype(&BSShadowLight::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(162780, 2319304, 0x2931240) };  // VR: checked
+			return func(this);
+		}
+
 		// members (OG 162780 / VR 0x2931240, the constructor)
 		std::uint32_t shadowMapCount;  // 190 - SetShadowMapCount's value; VR Shadow Boost reads it too
 		std::uint32_t pad194;          // 194
@@ -373,6 +427,26 @@ namespace RE
 		 */
 		[[nodiscard]] float& GetFarClip() noexcept { return REL::RelocateMember<float>(this, 0x204, 0x1F4); }
 
+		/**
+		 * The constructor. The falloff's power is at least 1. ShadowSceneNode::AddLight makes the lights.
+		 */
+		[[nodiscard]] BSShadowFrustumLight* ctor(float a_fovX, float a_fovY, float a_falloffPower, float a_near, float a_far)
+		{
+			using func_t = decltype(&BSShadowFrustumLight::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(191363, 2319635, 0x29120E0) };  // VR: checked
+			return func(this, a_fovX, a_fovY, a_falloffPower, a_near, a_far);
+		}
+
+		/**
+		 * Sets the shadow camera on the object the light is focused on, so that the map holds its bound only.
+		 */
+		void UpdateCameraFocused(const NiPoint3& a_lightDirection, const NiPoint3& a_lightUp, NiCamera* a_worldCamera)
+		{
+			using func_t = decltype(&BSShadowFrustumLight::UpdateCameraFocused);
+			static REL::Relocation<func_t> func{ REL::VariantID(122284, 2319640, 0x29126C0) };  // VR: checked
+			return func(this, a_lightDirection, a_lightUp, a_worldCamera);
+		}
+
 		// members (OG 191363 / VR 0x29120E0, the constructor; 0x210 allocated, VR 0x200)
 		float         nearClip;  // 200 (VR 1F0)
 		float         farClip;   // 204 (VR 1F4) - the light's radius is used while this is 0 or less
@@ -427,6 +501,27 @@ namespace RE
 			return *data;
 		}
 
+		/**
+		 * The constructor. ShadowSceneNode::AddLight makes the lights.
+		 */
+		[[nodiscard]] BSShadowDirectionalLight* ctor(std::uint32_t a_cascades)
+		{
+			using func_t = decltype(&BSShadowDirectionalLight::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(1113565, 2319332, 0x290CC30) };  // VR: checked
+			return func(this, a_cascades);
+		}
+
+		/**
+		 * Makes the planes of a convex outline that is drawn along the light's direction: of its edges the five
+		 * longest, and one for the face with the index a_face.
+		 */
+		void ComputeCullingPlanesFromHull(NiFrustumPlanes& a_planes, const NiPoint3* a_vertices, const std::uint32_t* a_indices, std::uint32_t a_count, const NiPoint3& a_direction, const NiPoint3& a_translation, std::uint32_t a_face)
+		{
+			using func_t = decltype(&BSShadowDirectionalLight::ComputeCullingPlanesFromHull);
+			static REL::Relocation<func_t> func{ REL::VariantID(1015816, 2319340, 0x290F940) };  // VR: checked
+			return func(this, a_planes, a_vertices, a_indices, a_count, a_direction, a_translation, a_face);
+		}
+
 		// members
 		NiPoint3A                     acceptedDirection;      // 200 (VR 1F0)
 		NiPoint3A                     priorDirection;         // 210
@@ -453,6 +548,16 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSShadowParabolicLight };
 		static constexpr auto VTABLE{ VTABLE::BSShadowParabolicLight };
+
+		/**
+		 * The constructor. a_omni lights all around instead of a half. ShadowSceneNode::AddLight makes the lights.
+		 */
+		[[nodiscard]] BSShadowParabolicLight* ctor(bool a_omni)
+		{
+			using func_t = decltype(&BSShadowParabolicLight::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(1166515, 2319644, 0x2915210) };  // VR: checked
+			return func(this, a_omni);
+		}
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSShadowParabolicLight) == 0x1F0);

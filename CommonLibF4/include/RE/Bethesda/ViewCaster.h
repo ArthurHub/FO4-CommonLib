@@ -9,6 +9,8 @@
 
 namespace RE
 {
+	class bhkWorld;
+
 	class NiAVObject;
 	class hknpShape;
 
@@ -103,6 +105,16 @@ namespace RE
 		}
 #endif
 
+		/**
+		 * Copies what the caster points at into a_data, under a read lock.
+		 */
+		void GetViewCasterData(ViewCasterData& a_data)
+		{
+			using func_t = decltype(&ViewCasterBase::GetViewCasterData);
+			static REL::Relocation<func_t> func{ REL::VariantID(1116441, 2219548, 0x9D0EA0) };  // VR: checked
+			return func(this, a_data);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::byte       updateEventSource[0x58];  // 08 - BSTValueEventSource<ViewCasterUpdateEvent>; its value is 0x40 here
@@ -137,6 +149,16 @@ namespace RE
 		{
 			static REL::Relocation<ViewCaster**> singleton{ REL::RelocationID(1261078, 2690449, 1261078, 4797738) };  // VR: tested
 			return *singleton;
+		}
+
+		/**
+		 * Casts the ray and keeps what it meets. PlayerCharacter::UpdatePickRef does it once a frame.
+		 */
+		void UpdatePickRef(bhkWorld* a_world, const NiPoint3& a_origin, const NiPoint3& a_direction, std::uint32_t a_collisionGroup)
+		{
+			using func_t = decltype(&ViewCaster::UpdatePickRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(795749, 2219554, 0) };  // VR: broken (one argument more there)
+			return func(this, a_world, a_origin, a_direction, a_collisionGroup);
 		}
 
 		// members

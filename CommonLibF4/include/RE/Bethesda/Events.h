@@ -4,6 +4,7 @@
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/Bethesda/UserEvents.h"
 #include "RE/Havok/hkVector4.h"
@@ -140,6 +141,17 @@ namespace RE
 			using func_t = decltype(&BSThreadEvent::InitSDM);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1425097, 2268180) };
 			return func();
+		}
+
+		/**
+		 * Adds a listener to the start and the end of the engine's threads. It is called on that thread. The first
+		 * registration makes the source.
+		 */
+		static void RegisterSink(BSTEventSink<ThreadEvent>* a_sink)
+		{
+			using func_t = decltype(&BSThreadEvent::RegisterSink);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1159379, 2268181) };  // VR: checked
+			return func(a_sink);
 		}
 	};
 	static_assert(std::is_empty_v<BSThreadEvent>);
@@ -3721,6 +3733,26 @@ namespace RE
 			}
 			return *singleton;
 		}
+
+		/**
+		 * Sends the event, and makes its source when there is none. The name is ours. 1.10.163 has it inlined.
+		 */
+		static void Send(const HUDEnemyHealthDisplayEvent& a_event)
+		{
+			using func_t = decltype(&HUDEnemyHealthDisplayEvent::Send);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 2220923, 0) };  // VR: broken (VR has none)
+			return func(a_event);
+		}
+
+		/**
+		 * Sends the enemy's health that a part of the HUD keeps, under that part's lock. The name is ours.
+		 */
+		static void SendKeptValue(void* a_part)
+		{
+			using func_t = decltype(&HUDEnemyHealthDisplayEvent::SendKeptValue);
+			static REL::Relocation<func_t> func{ REL::VariantID(80907, 2221048, 0xA5FCF0) };  // VR: checked
+			return func(a_part);
+		}
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(HUDEnemyHealthDisplayEvent) == 0x28);
@@ -4153,6 +4185,66 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(225224, 2201671) };  // VR: tested
 			return func(a_ref, a_activeRef, a_opened);
 		}
+
+		/**
+		 * Adds a sink for the event of a loaded save.
+		 */
+		inline void RegisterForLoadGame(BSTEventSink<TESLoadGameEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForLoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(532497, 2201657) };  // VR: checked
+			return func(a_sink);
+		}
+
+		/**
+		 * Adds a sink for the events of the AI packages.
+		 */
+		inline void RegisterForPackage(BSTEventSink<TESPackageEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1448133, 2201672) };  // VR: checked
+			return func(a_sink);
+		}
+
+		/**
+		 * Sends the event of a command the player gives a companion.
+		 */
+		inline void SendCommandModeGiveCommand(NiPointer<TESObjectREFR>& a_commanded, NiPointer<TESObjectREFR>& a_target, std::int32_t a_command)
+		{
+			using func_t = decltype(&SendCommandModeGiveCommand);
+			static REL::Relocation<func_t> func{ REL::RelocationID(420514, 2201591) };  // VR: checked
+			return func(a_commanded, a_target, a_command);
+		}
+
+		/**
+		 * Sends the event of a line that begins or ends. The callback runs when the scripts have handled it.
+		 */
+		inline void SendTopicInfo(std::uint32_t a_topicInfoID, NiPointer<TESObjectREFR>& a_speaker, TopicInfoEventType a_type, std::uint16_t a_unk4, BSTSmartPointer<REFREventCallbacks::IEventCallback>& a_callback)
+		{
+			using func_t = decltype(&SendTopicInfo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1469712, 2201722) };  // VR: checked
+			return func(a_topicInfoID, a_speaker, a_type, a_unk4, a_callback);
+		}
+
+		/**
+		 * Sends the event of a settler who moves to another settlement.
+		 */
+		inline void SendWNPCTransferEvent(ObjectRefHandle& a_npc, BGSLocation* a_location, BGSKeyword* a_keyword)
+		{
+			using func_t = decltype(&SendWNPCTransferEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(387081, 2201647) };  // VR: checked
+			return func(a_npc, a_location, a_keyword);
+		}
+
+		/**
+		 * Removes a sink for the events of the AI packages.
+		 */
+		inline void UnregisterForPackage(BSTEventSink<TESPackageEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterForPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1182113, 2201673) };  // VR: checked
+			return func(a_sink);
+		}
 	}
 
 	/**
@@ -4528,4 +4620,27 @@ namespace RE
 		std::uint32_t type;    // 08 - 0 it starts (BSThread::CallThreadProc)
 	};
 	static_assert(sizeof(BSThreadEvent::ThreadEvent) == 0x10);
+
+	/**
+	 * A magic ward was hit. Nothing in this game has a ward, so nothing sends it.
+	 */
+	struct TESMagicWardHitEvent
+	{
+	public:
+		/**
+		 * The source, made at its first use.
+		 */
+		[[nodiscard]] static BSTEventSource<TESMagicWardHitEvent>* GetEventSource()
+		{
+			using func_t = decltype(&TESMagicWardHitEvent::GetEventSource);
+			static REL::Relocation<func_t> func{ REL::RelocationID(968652, 2201852) };  // VR: checked
+			return func();
+		}
+
+		// members
+		NiPointer<TESObjectREFR> target;  // 00
+		NiPointer<TESObjectREFR> cause;   // 08
+		std::uint32_t            spell;   // 10 - a form ID
+		std::uint32_t            status;  // 14
+	};
 }

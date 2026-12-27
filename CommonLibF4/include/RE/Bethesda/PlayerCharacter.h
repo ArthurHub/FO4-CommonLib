@@ -23,6 +23,10 @@
 
 namespace RE
 {
+	class TESObjectREFR;
+	class BGSScene;
+	class ActorValueInfo;
+
 	class TESTopicInfo;
 
 	enum class DEFAULT_OBJECT;
@@ -1375,6 +1379,160 @@ namespace RE
 			return func(this, a_furniture);
 		}
 
+		/**
+		 * Places the node of the held weapon by the animation and shows the model of the hand that fits it. FO4VR
+		 * only; the name is ours.
+		 */
+		void UpdateHeldWeapon()
+		{
+			using func_t = decltype(&PlayerCharacter::UpdateHeldWeapon);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF5BE0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Takes hold of the object the player looks at, when it can be grabbed.
+		 */
+		void StartGrabObject()
+		{
+			using func_t = decltype(&PlayerCharacter::StartGrabObject);
+			static REL::Relocation<func_t> func{ REL::VariantID(582188, 2233044, 0) };  // VR: broken (one argument more there)
+			return func(this);
+		}
+
+		/**
+		 * FO4VR's StartGrabObject: takes hold of what a hand points at.
+		 */
+		void StartGrabObjectVR(std::uint32_t a_hand)
+		{
+			using func_t = decltype(&PlayerCharacter::StartGrabObjectVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF18EE0) };  // VR: checked
+			return func(this, a_hand);
+		}
+
+		/**
+		 * CreateMouseSpring for one hand. FO4VR only.
+		 */
+		[[nodiscard]] bool CreateHandMouseSpring(std::uint32_t a_hand, TESObjectREFR* a_ref, GrabbingType a_type, float a_distance, NiAVObject* a_object, const NiPoint3& a_point)
+		{
+			using func_t = decltype(&PlayerCharacter::CreateHandMouseSpring);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF19250) };  // VR: checked
+			return func(this, a_hand, a_ref, a_type, a_distance, a_object, a_point);
+		}
+
+		/**
+		 * Turns the Pip-Boy on the wrist on and off by whether the player looks at it. FO4VR only; the name is ours.
+		 */
+		void UpdatePipboyLook()
+		{
+			using func_t = decltype(&PlayerCharacter::UpdatePipboyLook);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF67B0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Writes the alpha of the lighting material of every shape under an object. The result is always false. FO4VR
+		 * only; the name is ours.
+		 */
+		[[nodiscard]] static bool SetGeometryAlpha(NiAVObject* a_object, const float& a_alpha)
+		{
+			using func_t = decltype(&PlayerCharacter::SetGeometryAlpha);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF4B270) };  // VR: checked
+			return func(a_object, a_alpha);
+		}
+
+		/**
+		 * Finds the nodes of the player's room and hands for vrNodes and fills the lists of menu names at 1250. Once:
+		 * it does nothing when vrNodes is filled. FO4VR only; the name is ours.
+		 */
+		void SetupVRNodes()
+		{
+			using func_t = decltype(&PlayerCharacter::SetupVRNodes);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF21A0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Follows the target of a weapon with homing shots.
+		 */
+		void UpdateHomingTargetActor()
+		{
+			using func_t = decltype(&PlayerCharacter::UpdateHomingTargetActor);
+			static REL::Relocation<func_t> func{ REL::VariantID(689133, 2233941, 0xF7A600) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Picks the actor the auto aim helps with. A a_maxDistance of 0 takes the setting. Only with bAutoAimEnabled.
+		 */
+		void UpdateAutoAimActor(float a_maxDistance, bool a_screenPercentage)
+		{
+			using func_t = decltype(&PlayerCharacter::UpdateAutoAimActor);
+			static REL::Relocation<func_t> func{ REL::VariantID(395197, 2233942, 0xF7A870) };  // VR: checked
+			return func(this, a_maxDistance, a_screenPercentage);
+		}
+
+		/**
+		 * The player's part of the camera's step: turns the body to the view and moves the camera on.
+		 */
+		void UpdateCamera()
+		{
+			using func_t = decltype(&PlayerCharacter::UpdateCamera);
+			static REL::Relocation<func_t> func{ REL::VariantID(775548, 2232922, 0xF07720) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Finds what the player can activate now, through the ViewCaster.
+		 */
+		void UpdatePickRef()
+		{
+			using func_t = decltype(&PlayerCharacter::UpdatePickRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(37890, 2233116, 0xF210E0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The scene the player takes part in now, else the one kept for the dialogue camera; null without either.
+		 */
+		[[nodiscard]] BGSScene* QSceneAllowsDialogueCamera()
+		{
+			using func_t = decltype(&PlayerCharacter::QSceneAllowsDialogueCamera);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1059149, 2206932) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Collects the actors of high process whose health or name the HUD may show, by their distance to the player.
+		 */
+		void FindActorsToDisplayOnTheHUD()
+		{
+			using func_t = decltype(&PlayerCharacter::FindActorsToDisplayOnTheHUD);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1095403, 2233931) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Does nothing: skills are gone from this game, and the function is empty on every version.
+		 */
+		void IncrementSkill(ActorValueInfo* a_skill, std::uint32_t a_count)
+		{
+			using func_t = decltype(&PlayerCharacter::IncrementSkill);
+			static REL::Relocation<func_t> func{ REL::RelocationID(581507, 2718485) };  // VR: checked
+			return func(this, a_skill, a_count);
+		}
+
+		/**
+		 * The main thread's part of the player's update. The flat games pass on to another function, which reads the
+		 * argument.
+		 */
+		void UpdateMainThread()
+		{
+			using func_t = decltype(&PlayerCharacter::UpdateMainThread);
+			static REL::Relocation<func_t> func{ REL::VariantID(1134912, 2233008, 0xF112B0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 #ifdef ENABLE_FALLOUT_VR
 		// f4sevr-port: VR layout, read out of Fallout4VR.exe 1.2.72's PlayerCharacter ctor (0xEED4F0),
@@ -1810,4 +1968,25 @@ namespace RE
 #else
 	static_assert(sizeof(PlayerCharacter) == 0xE10);
 #endif
+
+	/**
+	 * One attempt of the player to pick a pocket.
+	 */
+	class BGSPickPocket
+	{
+	public:
+		/**
+		 * The constructor.
+		 */
+		[[nodiscard]] BGSPickPocket* ctor(TESObjectREFR* a_victim, std::uint32_t a_value)
+		{
+			using func_t = decltype(&BGSPickPocket::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(601363, 2214046) };  // VR: checked
+			return func(this, a_victim, a_value);
+		}
+
+		// members
+		ObjectRefHandle victim;  // 0
+		std::uint32_t   value;   // 4 - of what is taken
+	};
 }

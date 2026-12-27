@@ -7,6 +7,9 @@
 
 namespace RE
 {
+	class ActorValueOwner;
+	class BGSObjectInstance;
+
 	struct DetectionFormulaData;
 
 	class HitData;
@@ -331,6 +334,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(678135, 2209089, 0x653640) };  // VR: tested
 			return func(a_attacker, a_weapon);
 		}
+
+		/**
+		 * The size of the stagger an attack with a weapon causes; 0 is none.
+		 */
+		[[nodiscard]] inline std::uint32_t CalcAttackStagger(ActorValueOwner* a_attacker, ActorValueOwner* a_target, const BGSObjectInstance& a_weapon)
+		{
+			using func_t = decltype(&CalcAttackStagger);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1336123, 2209012) };  // VR: checked
+			return func(a_attacker, a_target, a_weapon);
+		}
 	}
 
 	namespace AiFormulas
@@ -378,6 +391,22 @@ namespace RE
 			using func_t = decltype(&AVDeriveRadHealthMax);
 			static REL::Relocation<func_t> func{ REL::RelocationID(273817, 2208992) };  // VR: tested
 			return func(a_owner, a_info);
+		}
+	}
+
+	/**
+	 * The formulas of the combat AI's decisions.
+	 */
+	namespace CombatAIFormulas
+	{
+		/**
+		 * How much the size of an actor's combat group adds to its will to attack.
+		 */
+		[[nodiscard]] inline float CalcGroupOffensiveMult(Actor* a_actor)
+		{
+			using func_t = decltype(&CalcGroupOffensiveMult);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1468495, 2248134) };  // VR: checked
+			return func(a_actor);
 		}
 	}
 }

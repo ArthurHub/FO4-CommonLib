@@ -9,11 +9,16 @@
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/Events.h"
 #include "RE/Bethesda/MemoryManager.h"
+#include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/NetImmerse/NiAVObject.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BGSCameraPath;
+	class NiCamera;
+	class TESObjectWEAP;
+
 	class BSPathingLocation;
 
 	/**
@@ -255,6 +260,67 @@ namespace RE
 			return func(this, a_mode);
 		}
 
+		/**
+		 * The camera VATS plays its shots with, null outside of them. FO4VR has no such camera.
+		 */
+		[[nodiscard]] NiCamera* GetCurrentCamera()
+		{
+			using func_t = decltype(&VATS::GetCurrentCamera);
+			static REL::Relocation<func_t> func{ REL::VariantID(1323516, 2237207, 0) };  // VR: broken (VR has none)
+			return func(this);
+		}
+
+		/**
+		 * Clears the render target the highlighted targets of VATS are drawn into. The name is ours.
+		 */
+		static void ClearHighlightTarget()
+		{
+			using func_t = decltype(&VATS::ClearHighlightTarget);
+			static REL::Relocation<func_t> func{ REL::VariantID(1134328, 0, 0x1F8BB0) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The multiplier on a reference's update time while VATS slows the world down; a_ref may be null.
+		 */
+		[[nodiscard]] float GetUpdateMult(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&VATS::GetUpdateMult);
+			static REL::Relocation<func_t> func{ REL::VariantID(819285, 2237204, 0x1067470) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Gives the player the charge a hit in VATS earns, with the perk entry that may fill it at once.
+		 */
+		static void IncreaseCriticalCharge()
+		{
+			using func_t = decltype(&VATS::IncreaseCriticalCharge);
+			static REL::Relocation<func_t> func{ REL::VariantID(197436, 2237284, 0) };  // VR: broken (one argument more there)
+			return func();
+		}
+
+		/**
+		 * FO4VR's IncreaseCriticalCharge for a hit with a_weapon. An empty one is filled with the weapon the player
+		 * holds.
+		 */
+		static void IncreaseCriticalChargeVR(BGSObjectInstanceT<TESObjectWEAP>& a_weapon)
+		{
+			using func_t = decltype(&VATS::IncreaseCriticalChargeVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x106B0D0) };  // VR: checked
+			return func(a_weapon);
+		}
+
+		/**
+		 * Ends what V.A.T.S. does and starts the camera that watches the player die.
+		 */
+		void InitPlayerDeath()
+		{
+			using func_t = decltype(&VATS::InitPlayerDeath);
+			static REL::Relocation<func_t> func{ REL::RelocationID(60807, 2237190) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		// FO4VR has no kill camera, and keeps the body part aimed at
@@ -385,6 +451,16 @@ namespace RE
 			return func(this, a_object);
 		}
 
+		/**
+		 * The destructor.
+		 */
+		void dtor()
+		{
+			using func_t = decltype(&VatsEffectTarget::dtor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1073050, 2194797) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTSmallArray<NiPointer<NiAVObject>, 4> objects;              // 08
 		BSGeometrySegmentFlagData               segments;             // 38 - what HighlightPart picked
@@ -488,4 +564,22 @@ namespace RE
 		};
 		static_assert(sizeof(ModeChange) == 0x8);
 	}
+
+	/**
+	 * Which camera shot shows the VATS playback now. Its fields are not mapped.
+	 */
+	class VATSCameraContext
+	{
+	public:
+		/**
+		 * Moves the playback's camera on, and to the next shot when it is time. a_path starts another camera path;
+		 * null keeps the one that plays.
+		 */
+		void UpdateCamera(const BSTSmartPointer<VATSCommand>& a_command, const NiPointer<Actor>& a_attacker, const NiPointer<TESObjectREFR>& a_target, float a_commandTime, float a_playbackTime, const NiPointer<Projectile>& a_firstProjectile, const NiPointer<Projectile>& a_lastProjectile, BGSCameraPath* a_path)
+		{
+			using func_t = decltype(&VATSCameraContext::UpdateCamera);
+			static REL::Relocation<func_t> func{ REL::VariantID(1311933, 2237308, 0) };  // VR: broken (VR has none)
+			return func(this, a_command, a_attacker, a_target, a_commandTime, a_playbackTime, a_firstProjectile, a_lastProjectile, a_path);
+		}
+	};
 }

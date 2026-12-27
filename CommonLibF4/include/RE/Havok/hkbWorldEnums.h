@@ -13,6 +13,16 @@ namespace RE
 			kSmoothToLinear = 3
 		};
 
+		/**
+		 * The weight of a blend at a time between 0 and 1, by the curve's kind.
+		 */
+		[[nodiscard]] static float evaluateBlendCurve(std::int32_t a_curve, float a_time)
+		{
+			using func_t = decltype(&hkbBlendCurveUtils::evaluateBlendCurve);
+			static REL::Relocation<func_t> func{ REL::RelocationID(703643, 2258401) };  // VR: checked
+			return func(a_curve, a_time);
+		}
+
 		// members
 		std::uint8_t unk00[0x1];  // 00
 	};

@@ -17,9 +17,12 @@
 #include "RE/Bethesda/HUDModes.h"
 #include "RE/Bethesda/IMenu.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/Scaleform/Render/Render_Types2D.h"
 
 namespace RE
 {
+	struct XPChangeData;
+
 	class HUDActiveEffectsModel;
 	class HUDAmmoCountModel;
 	class HUDExplosivesDataModel;
@@ -160,6 +163,17 @@ namespace RE
 	struct HUDMarkerData
 	{
 	public:
+		/**
+		 * Computes where the marker is on the screen, inside a rectangle. False when it isn't shown. The engine's name
+		 * has the misspelling.
+		 */
+		[[nodiscard]] bool CalculateFloatingMarkerPositionAndVisiblity(Scaleform::Render::Rect<float>& a_rect)
+		{
+			using func_t = decltype(&HUDMarkerData::CalculateFloatingMarkerPositionAndVisiblity);
+			static REL::Relocation<func_t> func{ REL::RelocationID(960981, 2220506) };  // VR: checked
+			return func(this, a_rect);
+		}
+
 		// members
 		ObjectRefHandle        markerTarget;             // 00
 		NiPoint3               markerLocation;           // 04
@@ -250,6 +264,28 @@ namespace RE
 			return func(this);
 		}
 #endif
+
+		/**
+		 * ShouldOpenQuickContainer for a reference that has a container, or for the body an ash pile stands for. FO4VR
+		 * only; the name is ours.
+		 */
+		[[nodiscard]] bool ShouldOpenForRef(const ObjectRefHandle& a_ref)
+		{
+			using func_t = decltype(&HUDQuickContainerDataModel::ShouldOpenForRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xA94EA0) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Works out what the panel shows this frame: the container the player looks at, its rows and its buttons, and
+		 * gives a change to the movie.
+		 */
+		void UpdateHUDModel()
+		{
+			using func_t = decltype(&HUDQuickContainerDataModel::UpdateHUDModel);
+			static REL::Relocation<func_t> func{ REL::VariantID(352670, 2221633, 0xA92290) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -488,6 +524,38 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::HUDRolloverModel };
 		static constexpr auto VTABLE{ VTABLE::HUDRolloverModel };
+
+		/**
+		 * Whether the rollover's event source holds a value. The engine's own lambda, for a hook. The name is ours.
+		 */
+		[[nodiscard]] static bool HasRolloverValue(const void* a_captures)
+		{
+			using func_t = decltype(&HUDRolloverModel::HasRolloverValue);
+			static REL::Relocation<func_t> func{ REL::VariantID(428258, 0, 0xAC5C30) };  // VR: checked
+			return func(a_captures);
+		}
+
+		/**
+		 * Whether the panel's own condition and HasRolloverValue hold. The engine's own lambda, for a hook. The name
+		 * is ours. FO4VR only, and there once more inlined, at 0xAD8930.
+		 */
+		[[nodiscard]] static bool IsRolloverWanted(const void* a_captures)
+		{
+			using func_t = decltype(&HUDRolloverModel::IsRolloverWanted);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xAC7E10) };  // VR: checked
+			return func(a_captures);
+		}
+
+		/**
+		 * Whether the rollover shows, from ten conditions that are each worked out once a frame: not with the Pip-Boy
+		 * open, for one. The engine's own lambda, for a hook. The name is ours.
+		 */
+		[[nodiscard]] static bool ShouldShowRollover(const void* a_conditions)
+		{
+			using func_t = decltype(&HUDRolloverModel::ShouldShowRollover);
+			static REL::Relocation<func_t> func{ REL::VariantID(827607, 2222147, 0xAC7F60) };  // VR: checked
+			return func(a_conditions);
+		}
 
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		// add
@@ -1210,6 +1278,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::HUDCompassMarker };
 		static constexpr auto VTABLE{ VTABLE::HUDCompassMarker };
 
+		/**
+		 * Shows a marker's data on this piece of the compass: its place, icon and height.
+		 */
+		void SetCompassMarkerData(HUDMarkerData& a_data)
+		{
+			using func_t = decltype(&HUDCompassMarker::SetCompassMarkerData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(756668, 2220221) };  // VR: checked
+			return func(this, a_data);
+		}
+
 		// members
 		std::uint8_t unkB8[0x60];  // B8
 	};
@@ -1241,6 +1319,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::HUDFloatingQuestMarkers };
 
 		class QuestMarker;
+
+		/**
+		 * Collects the quest targets near the player and puts their markers on the screen.
+		 */
+		void UpdateFloatingQuestMarkers()
+		{
+			using func_t = decltype(&HUDFloatingQuestMarkers::UpdateFloatingQuestMarkers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1041846, 2220476) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		std::uint8_t unkF8[0x20];  // F8
@@ -1622,6 +1710,16 @@ namespace RE
 	class HUDAmmoCountModel
 	{
 	public:
+		/**
+		 * Sets the ammunition in the weapon and in the inventory from the player's weapon.
+		 */
+		void UpdateAmmoCount()
+		{
+			using func_t = decltype(&HUDAmmoCountModel::UpdateAmmoCount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1377943, 2220139) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTValueEventSource<PlayerAmmoCountEvent> ammoCount;       // 00
 		std::uint32_t                             explosiveCount;  // 20
@@ -1742,6 +1840,97 @@ namespace RE
 		virtual BSEventNotifyControl ProcessEvent(const HUDNotificationEvent& a_event, BSTEventSource<HUDNotificationEvent>* a_source) override;          // 01
 		virtual BSEventNotifyControl ProcessEvent(const HUDModeEvent& a_event, BSTEventSource<HUDModeEvent>* a_source) override;                          // 01
 
+		/**
+		 * Whether the experience meter can show a change now.
+		 */
+		[[nodiscard]] bool CanDisplayXPChange(ExperienceModelData& a_data)
+		{
+			using func_t = decltype(&HUDNotificationsModel::CanDisplayXPChange);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1541491, 2221154) };  // VR: checked
+			return func(this, a_data);
+		}
+
+		/**
+		 * Ends the change of experience another notification waits for. 1.10.984 and later have it inlined.
+		 */
+		void ClearSyncedXPUpdate()
+		{
+			using func_t = decltype(&HUDNotificationsModel::ClearSyncedXPUpdate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(449586, 0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the meter has shown a change another notification waits for. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] bool IsExperienceMeterDoneShowingSyncedXP(XPChangeData& a_data)
+		{
+			using func_t = decltype(&HUDNotificationsModel::IsExperienceMeterDoneShowingSyncedXP);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1566176, 0) };  // VR: checked
+			return func(this, a_data);
+		}
+
+		/**
+		 * Whether the meter may show a change together with its notification. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] bool IsExperienceMeterReadyToShowSyncedXP(XPChangeData& a_data)
+		{
+			using func_t = decltype(&HUDNotificationsModel::IsExperienceMeterReadyToShowSyncedXP);
+			static REL::Relocation<func_t> func{ REL::RelocationID(170386, 0) };  // VR: checked
+			return func(this, a_data);
+		}
+
+		/**
+		 * Ties a change of experience to a notification that shows for a time. 1.10.984 and later have it inlined.
+		 */
+		void SetSyncedXPUpdate(XPChangeData& a_data, std::uint32_t a_milliseconds)
+		{
+			using func_t = decltype(&HUDNotificationsModel::SetSyncedXPUpdate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(543361, 0) };  // VR: checked
+			return func(this, a_data, a_milliseconds);
+		}
+
+		/**
+		 * Moves the time of the notification that shows on: a_minTime and a_maxTime, in milliseconds, bound how long
+		 * it stays, by whether others wait.
+		 */
+		void UpdateDisplayTimers(std::uint32_t a_minTime, std::uint32_t a_maxTime)
+		{
+			using func_t = decltype(&HUDNotificationsModel::UpdateDisplayTimers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(27517, 2221152) };  // VR: checked
+			return func(this, a_minTime, a_maxTime);
+		}
+
+		/**
+		 * Shows the next change of experience.
+		 */
+		void UpdateExperienceMeter()
+		{
+			using func_t = decltype(&HUDNotificationsModel::UpdateExperienceMeter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1237281, 2221153) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Shows the name of a place the player has discovered.
+		 */
+		void UpdateLocationVignette()
+		{
+			using func_t = decltype(&HUDNotificationsModel::UpdateLocationVignette);
+			static REL::Relocation<func_t> func{ REL::RelocationID(307644, 2221151) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Shows a finished quest.
+		 */
+		void UpdateQuestVignette_QuestCompleted()
+		{
+			using func_t = decltype(&HUDNotificationsModel::UpdateQuestVignette_QuestCompleted);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1305825, 2221150) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		HUDModes                                                         questUpdateModes;                // 018
 		HUDModes                                                         experienceMeterModes;            // 038
@@ -1821,6 +2010,26 @@ namespace RE
 			using func_t = decltype(&CalculateCompassMarkersFunctor::CalculateCompassAngle);
 			static REL::Relocation<func_t> func{ REL::RelocationID(915287, 2220615) };  // VR: tested
 			return func(this, a_ref, a_icon, a_unk3, a_unk4);
+		}
+
+		/**
+		 * Adds the enemies near the player to the compass.
+		 */
+		void UpdateEnemyMarkers()
+		{
+			using func_t = decltype(&CalculateCompassMarkersFunctor::UpdateEnemyMarkers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1005363, 2220618) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Adds the map markers near the player to the compass.
+		 */
+		void UpdateLocationMarkers()
+		{
+			using func_t = decltype(&CalculateCompassMarkersFunctor::UpdateLocationMarkers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1153736, 2220617) };  // VR: checked
+			return func(this);
 		}
 
 		// members

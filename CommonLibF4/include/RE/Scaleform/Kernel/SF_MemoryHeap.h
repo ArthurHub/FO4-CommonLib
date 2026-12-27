@@ -164,4 +164,107 @@ namespace RE::Scaleform
 		bool                   trackDebugInfo;  // C1
 	};
 	static_assert(sizeof(MemoryHeap) == 0xC8);
+
+	/**
+	 * The free blocks of Scaleform's heaps.
+	 */
+	namespace HeapPT
+	{
+		/**
+		 * A free block in a list. Sizes count units of 16 bytes.
+		 */
+		struct BinLNode
+		{
+		public:
+			// members
+			BinLNode*     prev;       // 00
+			BinLNode*     next;       // 08
+			void*         segment;    // 10
+			std::uint64_t shortSize;  // 18 - above 64: BinTNode's size
+		};
+		static_assert(sizeof(BinLNode) == 0x20);
+
+		/**
+		 * A large free block, a node in a tree by size.
+		 */
+		struct BinTNode :
+			public BinLNode  // 00
+		{
+		public:
+			// members
+			std::uint64_t size;      // 20
+			BinTNode*     parent;    // 28
+			BinTNode*     child[2];  // 30
+			std::uint64_t index;     // 40 - the root's
+		};
+		static_assert(sizeof(BinTNode) == 0x48);
+
+		/**
+		 * Lists of the blocks of 64 sizes, one each.
+		 */
+		struct ListBin
+		{
+		public:
+			// members
+			std::uint64_t mask;       // 000 - a bit for each list that isn't empty
+			BinLNode*     roots[64];  // 008
+		};
+		static_assert(sizeof(ListBin) == 0x208);
+
+		/**
+		 * Trees of the blocks above 128 units, two for each power of two.
+		 */
+		struct TreeBin
+		{
+		public:
+			/**
+			 * The smallest block of at least a_size units, null without one. It stays in the tree.
+			 */
+			[[nodiscard]] BinTNode* FindBest(std::uint64_t a_size)
+			{
+				using func_t = decltype(&TreeBin::FindBest);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1031064, 2295478, 1031064, 4494846) };  // VR: checked
+				return func(this, a_size);
+			}
+
+			/**
+			 * Takes a block out of its tree.
+			 */
+			void PullNode(BinTNode* a_node)
+			{
+				using func_t = decltype(&TreeBin::PullNode);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1519165, 2295487, 1519165, 4494855) };  // VR: checked
+				return func(this, a_node);
+			}
+
+			// members
+			std::uint64_t mask;       // 000 - a bit for each tree that isn't empty
+			BinTNode*     roots[64];  // 008
+		};
+		static_assert(sizeof(TreeBin) == 0x208);
+
+		/**
+		 * All the free blocks of a heap.
+		 */
+		struct FreeBin
+		{
+		public:
+			/**
+			 * Adds a free block, whose size stands in its first bytes.
+			 */
+			void Push(std::uint8_t* a_block)
+			{
+				using func_t = decltype(&FreeBin::Push);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1332259, 2295488, 1332259, 4494856) };  // VR: checked
+				return func(this, a_block);
+			}
+
+			// members
+			ListBin       list1;       // 000 - 1 to 64 units
+			ListBin       list2;       // 208 - 65 to 128
+			TreeBin       tree;        // 410
+			std::uint64_t freeBlocks;  // 618 - in units
+		};
+		static_assert(sizeof(FreeBin) == 0x620);
+	}
 }

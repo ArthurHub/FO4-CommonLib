@@ -15,6 +15,11 @@
 
 namespace RE
 {
+	class BSISoundCategory;
+
+	enum class REGION_DATA_ID : std::uint32_t;
+	class TESWorldSpace;
+
 	class TESObject;
 	class BaseFormComponent;
 	class TESTexture;
@@ -127,6 +132,17 @@ namespace RE
 	namespace BSISoundCategoryUtils
 	{
 		enum class FadeType;
+
+		/**
+		 * Pauses the sounds of a category or lets them go on, with a fade of a_milliseconds. Nothing without a
+		 * category. 1.10.984 and later have it inlined.
+		 */
+		inline void PauseUnpauseCategory(bool a_pause, BSISoundCategory* a_category, bool a_fade, std::uint16_t a_milliseconds)
+		{
+			using func_t = decltype(&PauseUnpauseCategory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(50600, 0) };  // VR: checked
+			return func(a_pause, a_category, a_fade, a_milliseconds);
+		}
 	}
 
 	namespace BSResource
@@ -1972,6 +1988,16 @@ namespace RE
 			return func(a_description, a_file);
 		}
 
+		/**
+		 * The description of a form with its tags replaced. What the two texts are for isn't settled.
+		 */
+		void GetDescriptionFormatted(BSStringT<char>& a_result, const char* a_unk2, const char* a_unk3, TESForm* a_parent)
+		{
+			using func_t = decltype(&TESDescription::GetDescriptionFormatted);
+			static REL::Relocation<func_t> func{ REL::VariantID(1574024, 2193020, 0x156780) };  // VR: checked
+			return func(this, a_result, a_unk2, a_unk3, a_parent);
+		}
+
 		// members
 		std::uint32_t        fileOffset;       // 08
 		std::uint32_t        chunkOffset;      // 0C
@@ -2771,6 +2797,36 @@ namespace RE
 			return func(this, a_package);
 		}
 
+		/**
+		 * The AI attributes as a plugin's record has them.
+		 */
+		struct AIDATA
+		{
+		public:
+			// members
+			std::uint8_t  aggression;           // 00
+			std::uint8_t  confidence;           // 01
+			std::uint8_t  energy;               // 02
+			std::uint8_t  responsibility;       // 03
+			std::uint8_t  unk04;                // 04
+			std::uint8_t  mood;                 // 05
+			std::uint8_t  aggroRadiusBehavior;  // 06
+			std::uint8_t  unk07;                // 07
+			std::uint32_t aggroRadii[3];        // 08 - warn, warn and attack, attack
+			bool          noSlowApproach;       // 14
+		};
+		static_assert(sizeof(AIDATA) == 0x18);
+
+		/**
+		 * Takes over the AI attributes of a plugin's record, and marks the form as changed. Nothing happens for null.
+		 */
+		void SetAIData(AIDATA* a_data)
+		{
+			using func_t = decltype(&TESAIForm::SetAIData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1087475, 2192956) };  // VR: checked
+			return func(this, a_data);
+		}
+
 		// members
 		AIDATA_GAME aiData;      // 08
 		PackageList aiPackList;  // 18
@@ -3005,6 +3061,17 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Adds an object a leveled list has picked to the result, or raises the count of the same one. The result is
+		 * always null.
+		 */
+		[[nodiscard]] static TESLeveledList* AddCalcedObject(BSScrapArray<CALCED_OBJECT>& a_objects, TESBoundObject* a_object, std::int32_t a_count, ContainerItemExtra* a_extra, INSTANCE_FILTER* a_filter, const char* a_name)
+		{
+			using func_t = decltype(&TESLeveledList::AddCalcedObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1077611, 2193263) };  // VR: checked
+			return func(a_objects, a_object, a_count, a_extra, a_filter, a_name);
+		}
+
 		// members
 		TESGlobal*                                                      chanceGlobal;      // 08
 		BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>>* keywordChances;    // 10
@@ -3160,6 +3227,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESRegionList };
 
 		virtual ~TESRegionList();  // 00
+
+		/**
+		 * The data of a kind the regions at a place give, by their priority. What it returns depends on the kind.
+		 */
+		[[nodiscard]] void* GetDerivedData(REGION_DATA_ID a_id, NiPoint3& a_position, TESWorldSpace* a_world)
+		{
+			using func_t = decltype(&TESRegionList::GetDerivedData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(931141, 2196341) };  // VR: checked
+			return func(this, a_id, a_position, a_world);
+		}
 
 		// members
 		bool          ownsRegionMemory;  // 18

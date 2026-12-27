@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSMTAManager.h"
 #include "RE/Bethesda/BSShaderManager.h"
+#include "RE/Bethesda/BSShaderUtil.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiAccumulator.h"
 #include "RE/NetImmerse/NiColor.h"
@@ -10,6 +11,8 @@
 
 namespace RE
 {
+	struct GroupBatch;
+
 	struct BSShaderProperty;
 	class BSLight;
 	class BSRenderPass;
@@ -66,6 +69,16 @@ namespace RE
 			[[nodiscard]] bool IsEmpty() const noexcept
 			{
 				return std::ranges::all_of(passes, [](const auto& a_list) { return a_list.empty(); });
+			}
+
+			/**
+			 * Forgets the group's passes. FO4VR only; the name is ours.
+			 */
+			void Clear()
+			{
+				using func_t = decltype(&PassGroup::Clear);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281ECB0) };  // VR: checked
+				return func(this);
 			}
 
 			// members
@@ -131,6 +144,69 @@ namespace RE
 		{
 			static REL::Relocation<RegisterObjectFunc_t**> data{ REL::VariantID(1279938, 2712707, 0x6879860) };  // VR: checked
 			return data.get();
+		}
+
+		/**
+		 * Forgets the passes of every group: the scene has been drawn. FO4VR only; the name is ours.
+		 */
+		void ClearRenderPasses()
+		{
+			using func_t = decltype(&BSShaderAccumulator::ClearRenderPasses);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281EC00) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes the batch of a group whose passes are drawn in their sorted order. a_batch gets it, and the caller
+		 * owns it. FO4VR only; the name is ours.
+		 */
+		[[nodiscard]] GroupBatch** MakeSortedGroupBatch(GroupBatch** a_batch, std::uint8_t a_group, BSShaderUtil::SceneRenderState* a_state)
+		{
+			using func_t = decltype(&BSShaderAccumulator::MakeSortedGroupBatch);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281DF50) };  // VR: checked
+			return func(this, a_batch, a_group, a_state);
+		}
+
+		/**
+		 * FO4VR's constructor.
+		 */
+		[[nodiscard]] BSShaderAccumulator* ctorVR()
+		{
+			using func_t = decltype(&BSShaderAccumulator::ctorVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281B790) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Draws the shapes with alpha blending from the far ones to the near ones, with the groups that go between
+		 * them.
+		 */
+		void RenderAlphaGeometry()
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderAlphaGeometry);
+			static REL::Relocation<func_t> func{ REL::VariantID(1445970, 2317903, 0) };  // VR: broken (other arguments there)
+			return func(this);
+		}
+
+		/**
+		 * Draws one pass group of the accumulator's batches (BSBatchRenderer::RenderBatches). FO4VR draws another way.
+		 */
+		void RenderBatches(std::int32_t a_group, bool a_alphaTest, std::uint32_t a_flags)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderBatches);
+			static REL::Relocation<func_t> func{ REL::VariantID(1048494, 2317894, 0) };  // VR: broken (other arguments there)
+			return func(this, a_group, a_alphaTest, a_flags);
+		}
+
+		/**
+		 * Adds up the results of the queries that ask how much of the sun is covered, once they are there: the
+		 * brightness of the sun's glare follows them. FO4VR doesn't have the function.
+		 */
+		void ResetSunOcclusion()
+		{
+			using func_t = decltype(&BSShaderAccumulator::ResetSunOcclusion);
+			static REL::Relocation<func_t> func{ REL::VariantID(371166, 2317889, 0) };  // VR: broken (VR has none)
+			return func(this);
 		}
 
 		// members
@@ -270,6 +346,69 @@ namespace RE
 			return data.get();
 		}
 
+		/**
+		 * Forgets the passes of every group: the scene has been drawn. FO4VR only; the name is ours.
+		 */
+		void ClearRenderPasses()
+		{
+			using func_t = decltype(&BSShaderAccumulator::ClearRenderPasses);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281EC00) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes the batch of a group whose passes are drawn in their sorted order. a_batch gets it, and the caller
+		 * owns it. FO4VR only; the name is ours.
+		 */
+		[[nodiscard]] GroupBatch** MakeSortedGroupBatch(GroupBatch** a_batch, std::uint8_t a_group, BSShaderUtil::SceneRenderState* a_state)
+		{
+			using func_t = decltype(&BSShaderAccumulator::MakeSortedGroupBatch);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281DF50) };  // VR: checked
+			return func(this, a_batch, a_group, a_state);
+		}
+
+		/**
+		 * FO4VR's constructor.
+		 */
+		[[nodiscard]] BSShaderAccumulator* ctorVR()
+		{
+			using func_t = decltype(&BSShaderAccumulator::ctorVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281B790) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Draws the shapes with alpha blending from the far ones to the near ones, with the groups that go between
+		 * them.
+		 */
+		void RenderAlphaGeometry()
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderAlphaGeometry);
+			static REL::Relocation<func_t> func{ REL::VariantID(1445970, 2317903, 0) };  // VR: broken (other arguments there)
+			return func(this);
+		}
+
+		/**
+		 * Draws one pass group of the accumulator's batches (BSBatchRenderer::RenderBatches). FO4VR draws another way.
+		 */
+		void RenderBatches(std::int32_t a_group, bool a_alphaTest, std::uint32_t a_flags)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderBatches);
+			static REL::Relocation<func_t> func{ REL::VariantID(1048494, 2317894, 0) };  // VR: broken (other arguments there)
+			return func(this, a_group, a_alphaTest, a_flags);
+		}
+
+		/**
+		 * Adds up the results of the queries that ask how much of the sun is covered, once they are there: the
+		 * brightness of the sun's glare follows them. FO4VR doesn't have the function.
+		 */
+		void ResetSunOcclusion()
+		{
+			using func_t = decltype(&BSShaderAccumulator::ResetSunOcclusion);
+			static REL::Relocation<func_t> func{ REL::VariantID(371166, 2317889, 0) };  // VR: broken (VR has none)
+			return func(this);
+		}
+
 		// members
 		std::uint32_t                                              sunPixelCount;             // 058
 		bool                                                       waitingForSunQuery;        // 05C
@@ -291,4 +430,73 @@ namespace RE
 	};
 	static_assert(sizeof(BSShaderAccumulator) == 0x590);
 #endif
+
+	/**
+	 * The recorded draw of a group's passes: FO4VR records them in jobs and plays them back in the frame's draw. The
+	 * name is ours.
+	 */
+	struct GroupBatch
+	{
+	public:
+		/**
+		 * Waits for the jobs that record the passes. Before the batch is drawn or its arrays are read. FO4VR only; the
+		 * name is ours.
+		 */
+		void WaitForPackets()
+		{
+			using func_t = decltype(&GroupBatch::WaitForPackets);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28AAD50) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Records one pass, unless its shader has recorded it before, and hands the record to the shader. The jobs
+		 * call it. FO4VR only; the name is ours.
+		 */
+		void RecordPass(std::int32_t a_index)
+		{
+			using func_t = decltype(&GroupBatch::RecordPass);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28AAE20) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		 * Draws a run of recorded passes that have the same shaders. FO4VR only; the name is ours.
+		 */
+		static void DrawPackets(void** a_commandBuffers, std::uint32_t a_count, BSShaderUtil::SceneRenderState* a_state)
+		{
+			using func_t = decltype(&GroupBatch::DrawPackets);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28AAF00) };  // VR: checked
+			return func(a_commandBuffers, a_count, a_state);
+		}
+
+		// members
+		std::uint8_t   unk000[0x3D0];   // 000
+		BSRenderPass** passes;          // 3D0
+		std::uint8_t   unk3D8[0x48];    // 3D8
+		void**         commandBuffers;  // 420 - one for each pass, null while it isn't recorded
+		std::uint8_t   unk428[0x18];    // 428
+		void*          job;             // 440 - what WaitForPackets waits for
+		std::uint8_t   unk448[0x38];    // 448
+	};
+	static_assert(sizeof(GroupBatch) == 0x480);
+
+	/**
+	 * The batches that wait to be drawn, in the frame's order. FO4VR only; the name is ours. Its fields are not
+	 * mapped.
+	 */
+	struct GroupBatchQueue
+	{
+	public:
+		/**
+		 * Makes the batch of a group and hands it to the thread that draws. It frees a_state, which has to come from
+		 * the game's heap. An empty group does nothing, and a_state stays the caller's. FO4VR only; the name is ours.
+		 */
+		void QueueGroup(std::uint8_t a_group, BSShaderUtil::SceneRenderState* a_state, bool a_alphaBlend)
+		{
+			using func_t = decltype(&GroupBatchQueue::QueueGroup);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC680) };  // VR: checked
+			return func(this, a_group, a_state, a_alphaBlend);
+		}
+	};
 }

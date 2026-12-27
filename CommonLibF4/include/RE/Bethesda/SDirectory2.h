@@ -1,6 +1,9 @@
 #pragma once
 
 #include "RE/Bethesda/Archive2.h"
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSResource/BSResourceEnums.h"
+#include "RE/Bethesda/BSResource/Location.h"
 
 namespace RE::BSResource::SDirectory2
 {
@@ -157,5 +160,37 @@ namespace RE::BSResource::SDirectory2
 		using func_t = decltype(&ReplicateDirTo);
 		static REL::Relocation<func_t> func{ REL::RelocationID(338420, 2269319) };  // VR: tested
 		return func(a_from, a_to, a_extensionOnly, a_extension);
+	}
+
+	/**
+	 * Lists the file a_writer is on under a_id too. a_writer stands on the new entry then.
+	 */
+	inline void ReplicateTo(const Writer& a_writer, const ID& a_id)
+	{
+		using func_t = decltype(&ReplicateTo);
+		static REL::Relocation<func_t> func{ REL::RelocationID(873417, 2269310) };  // VR: checked
+		return func(a_writer, a_id);
+	}
+
+	/**
+	 * The size in bytes of the file a_cursor is on, unpacked; a loose file's is asked of its location. 0 past the
+	 * end.
+	 */
+	[[nodiscard]] inline std::uint32_t QSize(Cursor& a_cursor)
+	{
+		using func_t = decltype(&QSize);
+		static REL::Relocation<func_t> func{ REL::VariantID(963665, 2269318, 0x1BF14E0) };  // VR: checked
+		return func(a_cursor);
+	}
+
+	/**
+	 * Lists a loose file in the archives' directory, or puts it in the place of an archive's: a_location opens it
+	 * by a_name.
+	 */
+	inline void Register(const Writer& a_writer, const ID& a_id, const BSFixedString& a_name, Location* a_location)
+	{
+		using func_t = decltype(&Register);
+		static REL::Relocation<func_t> func{ REL::VariantID(1325822, 2269309, 0x1BF0CD0) };  // VR: checked
+		return func(a_writer, a_id, a_name, a_location);
 	}
 }

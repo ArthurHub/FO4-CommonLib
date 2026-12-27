@@ -100,6 +100,16 @@ namespace RE
 				return func(this, a_logger);
 			}
 
+			/**
+			 * Writes the functions a stack is in to the script log.
+			 */
+			void DumpBaseDebugInfo(BSScript::ErrorLogger& a_logger)
+			{
+				using func_t = decltype(&Stack::DumpBaseDebugInfo);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1441781, 2314695) };  // VR: checked
+				return func(this, a_logger);
+			}
+
 			// members
 			IMemoryPagePolicy*                      policy;         // 08
 			IProfilePolicy*                         profilePolicy;  // 10

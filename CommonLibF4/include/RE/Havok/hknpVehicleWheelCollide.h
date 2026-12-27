@@ -9,6 +9,8 @@
 
 namespace RE
 {
+	class hknpConvexShape;
+
 	class hknpShape;
 	class hknpVehicleInstance;
 	class hknpWorld;
@@ -76,6 +78,16 @@ namespace RE
 		virtual void CastSingleWheel();                                                                                                    // 0B - PDB: hknpVehicleLinearCastWheelCollide::castSingleWheel(hknpVehicleInstance*,uchar,hknpWorld*,hknpCollisionResult&)
 		virtual void GetCollisionOutputFromCastResult();                                                                                   // 0C - PDB: hknpVehicleLinearCastWheelCollide::getCollisionOutputFromCastResult(hknpVehicleInstance*,uchar,hknpCollisionResult&,hknpWorld*,hknpVehicleWheelCollide::CollisionDetectionWheelOutput&)
 		virtual void GetCollisionOutputWithoutHit(const hknpVehicleInstance* a_vehicle, std::uint8_t a_wheel, void* a_wheelOutput) const;  // 0D
+
+		/**
+		 * A cylinder of 32 sides for a wheel, in the physics world's units. The object itself isn't read.
+		 */
+		[[nodiscard]] hknpConvexShape* createWheelShape(float a_width, float a_radius)
+		{
+			using func_t = decltype(&hknpVehicleLinearCastWheelCollide::createWheelShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(513342, 2282275) };  // VR: checked
+			return func(this, a_width, a_radius);
+		}
 
 		// members
 		hkArray<WheelState> wheelStates;          // 18

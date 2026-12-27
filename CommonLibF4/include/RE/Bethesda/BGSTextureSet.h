@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSGraphics.h"
 #include "RE/Bethesda/BSResource.h"
+#include "RE/Bethesda/BSResource/Stream.h"
 #include "RE/Bethesda/BSShaderManager.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTextureSet.h"
@@ -28,6 +29,34 @@ namespace RE
 	class BSShaderTextureSet;
 	class DecalData;
 	class NiAVObject;
+
+	/**
+	 * The readers of data by parts: a file's, a plugin's records.
+	 */
+	namespace BSStreamer
+	{
+		/**
+		 * A reader over memory from the scrap heap. Its fields are not mapped.
+		 */
+		class ScrapStreamer;
+
+		/**
+		 * Reads forms' records from a plugin. Its fields are not mapped.
+		 */
+		class BGSFormStreamer
+		{
+		public:
+			/**
+			 * Reads the next record into a form: a new one, or one that is there already.
+			 */
+			void ReadForm(TESForm*& a_form)
+			{
+				using func_t = decltype(&BGSFormStreamer::ReadForm);
+				static REL::Relocation<func_t> func{ REL::RelocationID(112295, 2197846) };  // VR: checked
+				return func(this, a_form);
+			}
+		};
+	}
 
 	struct BSShaderData :
 		public BSIntrusiveRefCounted  // 000
@@ -149,6 +178,16 @@ namespace RE
 			using func_t = decltype(&BSShaderData::LoadFromJSONStream);
 			static REL::Relocation<func_t> func{ REL::RelocationID(656029, 2316348) };  // VR: tested
 			return func(this, a_text, a_shader);
+		}
+
+		/**
+		 * Reads the older binary form of a material.
+		 */
+		void LoadBinary(BSStreamer::ScrapStreamer& a_stream, BSShaderManager::ShaderEnum a_shader)
+		{
+			using func_t = decltype(&BSShaderData::LoadBinary);
+			static REL::Relocation<func_t> func{ REL::RelocationID(621998, 2316346) };  // VR: checked
+			return func(this, a_stream, a_shader);
 		}
 
 		// members
@@ -288,6 +327,26 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1007580, 2274963) };  // VR: tested
 			return func(a_path, a_data, a_arg3);
 		}
+
+		/**
+		 * What the resource database does for material files.
+		 */
+		struct DBTraits
+		{
+		public:
+			struct ArgsType;
+
+			/**
+			 * Reads a material from its file, the JSON form or the binary one. a_data is left as it is when the file is
+			 * empty.
+			 */
+			static void Create(BSTSmartPointer<BSResource::Stream>& a_stream, const char* a_path, const ArgsType& a_args, BSShaderData*& a_data)
+			{
+				using func_t = decltype(&DBTraits::Create);
+				static REL::Relocation<func_t> func{ REL::VariantID(931226, 2274954, 0x1D1C7E0) };  // VR: checked
+				return func(a_stream, a_path, a_args, a_data);
+			}
+		};
 	}
 
 	class __declspec(novtable) BGSTextureSet :

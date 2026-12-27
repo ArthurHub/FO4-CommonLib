@@ -1,10 +1,13 @@
 #pragma once
 
 #include "RE/Bethesda/BSTSingleton.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Havok/hkBaseTypes.h"
 
 namespace RE
 {
+	class BSAnimationGraphManager;
+
 	class hkbAnimationBindingWithTriggers;
 	class hkbClipGenerator;
 	class hkbContext;
@@ -55,6 +58,16 @@ namespace RE
 		{
 			static REL::Relocation<AnimationFileManagerSingleton**> singleton{ REL::RelocationID(908588, 2692245, 908588, 4799537) };  // VR: tested
 			return *singleton;
+		}
+
+		/**
+		 * Sees to the animation files a graph manager waits for. The singleton itself isn't read.
+		 */
+		void UpdateForManager(const BSTSmartPointer<BSAnimationGraphManager>& a_manager)
+		{
+			using func_t = decltype(&AnimationFileManagerSingleton::UpdateForManager);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1402044, 2257431) };  // VR: checked
+			return func(this, a_manager);
 		}
 	};
 	static_assert(sizeof(AnimationFileManagerSingleton) == 0x10);

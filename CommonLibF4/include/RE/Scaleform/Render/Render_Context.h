@@ -384,4 +384,38 @@ namespace RE::Scaleform::Render
 	using ContextImpl::ContextCaptureNotify;
 	using ContextImpl::ContextData_ImplMixin;
 	using ContextImpl::DisplayHandle;
+
+	/**
+	 * One state of a node to draw, such as its blend mode or its mask.
+	 */
+	struct State
+	{
+	public:
+		// members
+		void* interface_;  // 00 - the state's kind
+		void* data;        // 08
+	};
+	static_assert(sizeof(State) == 0x10);
+
+	/**
+	 * The states of a node to draw: one in itself, or a list of them.
+	 */
+	struct StateBag
+	{
+	public:
+		/**
+		 * The state of a kind, null when the node has none.
+		 */
+		[[nodiscard]] const State* GetState(std::uint32_t a_type) const
+		{
+			using func_t = decltype(&StateBag::GetState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(573337, 2290624) };  // VR: checked
+			return func(this, a_type);
+		}
+
+		// members
+		std::uint64_t tag;   // 00 - the kind of its one state with bit 0 set, or twice the number of states in the list
+		void*         data;  // 08
+	};
+	static_assert(sizeof(StateBag) == 0x10);
 }

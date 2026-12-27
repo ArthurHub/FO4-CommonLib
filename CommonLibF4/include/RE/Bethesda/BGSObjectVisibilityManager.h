@@ -81,6 +81,16 @@ namespace RE
 			return func(this, a_start, a_end, a_max);
 		}
 
+		/**
+		 * The constructor, which the engine calls on its own object at the start of the game.
+		 */
+		[[nodiscard]] BGSObjectVisibilityManager* ctor()
+		{
+			using func_t = decltype(&BGSObjectVisibilityManager::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(584591, 2194267, 0x1C08B0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTHashMap<std::uint32_t, ObjectVisibilityData> objectVisibility;  // 20 - by the base object's form ID
 		BSTHashMap<ObjectRefHandle, ReferenceBox>       referenceBoxes;    // 50 - of the attached references whose base object has one

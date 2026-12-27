@@ -39,6 +39,9 @@
 
 namespace RE
 {
+	class NiAVObject;
+	struct hkSphere;
+
 	class hkTransformf;
 
 	// The game's own pair of factors between a Havok length and a game unit.
@@ -805,6 +808,16 @@ namespace RE
 			using func_t = decltype(&NotifyReferenceOfDynamicMovement);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1134010, 2208695) };  // VR: tested
 			return func(a_ref, a_arg2);
+		}
+
+		/**
+		 * The bone below a_root whose collision is the nearest to a sphere, null without one.
+		 */
+		[[nodiscard]] inline NiAVObject* GetClosestBipedAVObject(NiAVObject* a_root, const hkSphere& a_sphere, bool a_ignoreHead)
+		{
+			using func_t = decltype(&GetClosestBipedAVObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(840641, 2208700) };  // VR: checked
+			return func(a_root, a_sphere, a_ignoreHead);
 		}
 	}
 }

@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSQueuedResourceCollectionBase.h"
 #include "RE/Bethesda/BSResource.h"
+#include "RE/Bethesda/BSResource/BSResourceEnums.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTexture.h"
 
@@ -101,6 +102,16 @@ namespace RE
 			using func_t = decltype(&BSTextureDB::TextureExists);
 			static REL::Relocation<func_t> func{ REL::VariantID(421736, 2274881, 0x1D17030) };  // VR: tested
 			return func(a_path);
+		}
+
+		/**
+		 * The ID of a texture path in the resource database. False when the path isn't a texture's.
+		 */
+		[[nodiscard]] static bool GetDBID(const char* a_path, BSResource::ID& a_id)
+		{
+			using func_t = decltype(&BSTextureDB::GetDBID);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1500054, 2274880) };  // VR: checked
+			return func(a_path, a_id);
 		}
 	};
 

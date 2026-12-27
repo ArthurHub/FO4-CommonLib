@@ -42,6 +42,16 @@ namespace RE
 			return parentTemplate;
 		}
 
+		/**
+		 * Builds the procedures of a package of the kind that warns a trespasser off.
+		 */
+		void BuildWarnToLeaveProcedureTree()
+		{
+			using func_t = decltype(&TESCustomPackageData::BuildWarnToLeaveProcedureTree);
+			static REL::Relocation<func_t> func{ REL::RelocationID(399038, 2211790) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint8_t unk08[0x28];     // 08
 		TESPackage*  parentTemplate;  // 30

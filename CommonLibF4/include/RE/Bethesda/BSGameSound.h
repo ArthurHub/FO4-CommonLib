@@ -70,6 +70,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Stops the sound. On the audio thread only: BSSoundHandle::Stop is for every other one.
+		 */
+		void Stop(bool a_fade)
+		{
+			using func_t = decltype(&BSGameSound::Stop);
+			static REL::Relocation<func_t> func{ REL::RelocationID(872335, 2267467) };  // VR: checked
+			return func(this, a_fade);
+		}
+
 		// members
 		std::byte            unk08[0x28];           // 08 - a BSTSmallArray
 		NiPoint3             lineEnd;               // 30 - BSSoundHandle::SetBeamEnd

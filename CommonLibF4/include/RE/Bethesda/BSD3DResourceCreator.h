@@ -1,6 +1,8 @@
 #pragma once
 
+#include "RE/Bethesda/BSGraphics.h"
 #include "RE/Bethesda/BSThread.h"
+#include "REX/W32/D3D11.h"
 
 namespace RE
 {
@@ -14,6 +16,91 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSD3DResourceCreator };
 		static constexpr auto VTABLE{ VTABLE::BSD3DResourceCreator };
+
+		/**
+		 * A buffer the resource thread shall make: its size, its kind and what is copied into it. Its fields are not mapped.
+		 */
+		struct BufferCreationRequest;
+
+		/**
+		 * Queues a buffer, whose data is copied, and returns it at once: the resource thread fills it in later.
+		 */
+		[[nodiscard]] BSGraphics::Buffer* AddBufferToCreate(const BufferCreationRequest& a_request, void* a_data)
+		{
+			using func_t = decltype(&BSD3DResourceCreator::AddBufferToCreate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(604491, 2277417) };  // VR: checked
+			return func(this, a_request, a_data);
+		}
+
+		/**
+		 * Queues the shader view of a buffer that is made already.
+		 */
+		void AddSRVToCreate(BSGraphics::Buffer* a_buffer)
+		{
+			using func_t = decltype(&BSD3DResourceCreator::AddSRVToCreate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(788160, 2277422) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Makes one queued buffer. The resource thread's own.
+		 */
+		void CreateBufferRequested(BufferCreationRequest& a_request)
+		{
+			using func_t = decltype(&BSD3DResourceCreator::CreateBufferRequested);
+			static REL::Relocation<func_t> func{ REL::VariantID(1579954, 2277441, 0x1DD4050) };  // VR: checked
+			return func(this, a_request);
+		}
+
+		/**
+		 * Makes one queued shader view. The resource thread's own.
+		 */
+		void CreateSRVRequested(BSGraphics::Texture* a_texture)
+		{
+			using func_t = decltype(&BSD3DResourceCreator::CreateSRVRequested);
+			static REL::Relocation<func_t> func{ REL::VariantID(858265, 2277448, 0x1DD4980) };  // VR: checked
+			return func(this, a_texture);
+		}
+
+		/**
+		 * Makes everything that is queued now, and waits for it.
+		 */
+		void Flush(REX::W32::ID3D11DeviceContext* a_context)
+		{
+			using func_t = decltype(&BSD3DResourceCreator::Flush);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210092, 2277436) };  // VR: checked
+			return func(this, a_context);
+		}
+
+		/**
+		 * The frame's part of the work: copies what is ready and lets released buffers go.
+		 */
+		void FrameUpdate(REX::W32::ID3D11DeviceContext* a_context)
+		{
+			using func_t = decltype(&BSD3DResourceCreator::FrameUpdate);
+			static REL::Relocation<func_t> func{ REL::VariantID(1130247, 2277435, 0x1DD3A90) };  // VR: checked
+			return func(this, a_context);
+		}
+
+		/**
+		 * Lets one queued buffer go. The resource thread's own.
+		 */
+		void ReleaseBufferRequested(BSGraphics::Buffer* a_buffer)
+		{
+			using func_t = decltype(&BSD3DResourceCreator::ReleaseBufferRequested);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1283253, 2277450) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Keeps a texture until the graphics card is done with it, then releases it.
+		 */
+		void AddTextureToRelease(BSGraphics::Texture* a_texture)
+		{
+			using func_t = decltype(&BSD3DResourceCreator::AddTextureToRelease);
+			static REL::Relocation<func_t> func{ REL::RelocationID(639849, 2277429) };  // VR: checked
+			return func(this, a_texture);
+		}
 
 		// members (OG 1550816 / VR 0x1DD26D0, the constructor; 0x99180 allocated, VR 0x98CC0)
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)

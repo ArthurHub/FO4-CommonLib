@@ -849,6 +849,16 @@ namespace RE
 			return func(this, a_position, a_height);
 		}
 
+		/**
+		 * Reads a cell's records ahead out of each plugin that has them, by its place in the grid.
+		 */
+		void PrefetchCellData(std::int32_t a_x, std::int32_t a_y, std::uint32_t a_priority)
+		{
+			using func_t = decltype(&TESWorldSpace::PrefetchCellData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(719753, 2202848) };  // VR: checked
+			return func(this, a_x, a_y, a_priority);
+		}
+
 		// members
 		BSTHashMap<std::int32_t, TESObjectCELL*>                       cellMap;                  // 040
 		TESObjectCELL*                                                 persistentCell;           // 070

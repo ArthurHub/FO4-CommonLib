@@ -1,10 +1,16 @@
 #pragma once
 
+#include "RE/Bethesda/BGSDecalManager.h"
+#include "RE/Bethesda/BSDFTiledLighting.h"
 #include "RE/Bethesda/BSGraphics.h"
+#include "RE/Bethesda/BSShaderUtil.h"
 #include "RE/NetImmerse/NiRefObject.h"
 
 namespace RE
 {
+	class BSLight;
+	class BSRenderPass;
+
 	class BSIStream;
 
 	struct __declspec(novtable) BSReloadShaderI
@@ -80,6 +86,38 @@ namespace RE
 			return func(this, a_geometry);
 		}
 
+		/**
+		 * Makes the record from what a shader's CreateCommandBuffer has collected on its stack; that data isn't
+		 * mapped. The first argument, the shader, isn't read.
+		 */
+		[[nodiscard]] static BSGraphics::CommandBuffer* BuildCommandBuffer(void* a_unused, void* a_data)
+		{
+			using func_t = decltype(&BSShader::BuildCommandBuffer);
+			static REL::Relocation<func_t> func{ REL::VariantID(833764, 2318870, 0) };  // VR: broken (VR has none)
+			return func(a_unused, a_data);
+		}
+
+		/**
+		 * Finds the shaders of a technique by their IDs in the shader's tables and sets them. False when one is
+		 * missing. FO4VR's keeps them in the scene's render state.
+		 */
+		[[nodiscard]] bool BeginTechnique(std::uint32_t a_vertexShader, std::uint32_t a_hullShader, std::uint32_t a_domainShader, std::uint32_t a_pixelShader)
+		{
+			using func_t = decltype(&BSShader::BeginTechnique);
+			static REL::Relocation<func_t> func{ REL::VariantID(1041640, 2318876, 0) };  // VR: broken (one argument more there)
+			return func(this, a_vertexShader, a_hullShader, a_domainShader, a_pixelShader);
+		}
+
+		/**
+		 * FO4VR's BeginTechnique.
+		 */
+		[[nodiscard]] bool BeginTechniqueVR(std::uint32_t a_vertexShader, std::uint32_t a_hullShader, std::uint32_t a_domainShader, std::uint32_t a_pixelShader, BSShaderUtil::SceneRenderState* a_state)
+		{
+			using func_t = decltype(&BSShader::BeginTechniqueVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2814BE0) };  // VR: checked
+			return func(this, a_vertexShader, a_hullShader, a_domainShader, a_pixelShader, a_state);
+		}
+
 		// members, at 1.10.163's and VR's offsets
 		std::int32_t                                                shaderType;      // 018
 		BSShaderTechniqueIDMap::MapType<BSGraphics::VertexShader*>  vertexShaders;   // 020
@@ -112,6 +150,27 @@ namespace RE
 		{
 			static REL::Relocation<BSUtilityShader**> data{ REL::VariantID(562442, 2713259, 0x689B4F0) };  // VR: tested
 			return *data;
+		}
+
+		/**
+		 * Records a pass' draw. Null when the pass can't be recorded.
+		 */
+		[[nodiscard]] BSGraphics::CommandBuffer* CreateCommandBuffer(BSRenderPass* a_pass)
+		{
+			using func_t = decltype(&BSUtilityShader::CreateCommandBuffer);
+			static REL::Relocation<func_t> func{ REL::VariantID(768994, 2319078, 0) };  // VR: broken (other arguments there)
+			return func(this, a_pass);
+		}
+
+		/**
+		 * Makes the utility shader's two compiled shaders of its own, one for vertices and one for pixels, at the
+		 * start.
+		 */
+		static void CreateShaders()
+		{
+			using func_t = decltype(&BSUtilityShader::CreateShaders);
+			static REL::Relocation<func_t> func{ REL::RelocationID(527640, 0) };  // VR: checked
+			return func();
 		}
 
 #if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
@@ -268,6 +327,17 @@ namespace RE
 			return *singleton;
 		}
 
+		/**
+		 * Starts the technique for a point light and sets its place, color, radius and shadow map. False when the
+		 * technique can't begin. FO4VR's takes one argument more, which isn't settled: it is not bound there.
+		 */
+		[[nodiscard]] bool SetupPointLightGeometry(BSLight* a_light, std::uint32_t a_technique, bool a_setState)
+		{
+			using func_t = decltype(&BSDFLightShader::SetupPointLightGeometry);
+			static REL::Relocation<func_t> func{ REL::VariantID(212931, 2319153, 0) };  // VR: broken (other arguments there)
+			return func(this, a_light, a_technique, a_setState);
+		}
+
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		// members, VR's: it has none of flat's 8 bytes at 118, so the others are 8 bytes lower
 		void* unk120;  // 118
@@ -346,6 +416,17 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSDFCompositeShader };
 		static constexpr auto VTABLE{ VTABLE::BSDFCompositeShader };
 
+		/**
+		 * Sets the state, the textures and the constants for one deferred decal. FO4VR's takes three arguments more,
+		 * which aren't settled: it is not bound there.
+		 */
+		void SetupDecalGeometry(BSDeferredDecal::BSDFDecal* a_decal, std::uint32_t a_technique, bool a_flag)
+		{
+			using func_t = decltype(&BSDFCompositeShader::SetupDecalGeometry);
+			static REL::Relocation<func_t> func{ REL::VariantID(1107481, 2318629, 0) };  // VR: broken (other arguments there)
+			return func(this, a_decal, a_technique, a_flag);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint8_t unk118[0x8];  // VR 118
@@ -377,6 +458,16 @@ namespace RE
 		{
 			static REL::Relocation<BSDFPrePassShader**> data{ REL::VariantID(363334, 2712985, 0x6886DA0) };  // VR: checked
 			return *data;
+		}
+
+		/**
+		 * Records a pass' draw. Null when the pass can't be recorded.
+		 */
+		[[nodiscard]] BSGraphics::CommandBuffer* CreateCommandBuffer(BSRenderPass* a_pass)
+		{
+			using func_t = decltype(&BSDFPrePassShader::CreateCommandBuffer);
+			static REL::Relocation<func_t> func{ REL::VariantID(1285447, 2318501, 0) };  // VR: broken (VR has none)
+			return func(this, a_pass);
 		}
 
 		// members
@@ -509,4 +600,32 @@ namespace RE
 #else
 	static_assert(sizeof(BSWaterShader) == 0x120);
 #endif
+
+	/**
+	 * Collects the environment maps the frame's surfaces reflect into one texture array, which the composite shader
+	 * reads.
+	 */
+	namespace BSDFCompositeShaderEnvmapAccumulator
+	{
+		/**
+		 * The place of a texture in the array, which is copied there later when it is new. It must have the size and
+		 * the format of the others.
+		 */
+		[[nodiscard]] inline std::uint32_t AssignUsedTexture(BSGraphics::Texture* a_texture)
+		{
+			using func_t = decltype(&AssignUsedTexture);
+			static REL::Relocation<func_t> func{ REL::VariantID(1396762, 2318986, 0x28B5330) };  // VR: checked
+			return func(a_texture);
+		}
+
+		/**
+		 * Copies the new textures into the array, before the composite is drawn.
+		 */
+		inline void CopyPendingTexturesToArray()
+		{
+			using func_t = decltype(&CopyPendingTexturesToArray);
+			static REL::Relocation<func_t> func{ REL::VariantID(412278, 2318987, 0x28B54A0) };  // VR: checked
+			return func();
+		}
+	}
 }

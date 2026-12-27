@@ -131,6 +131,27 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Compares two numbers as a condition does.
+		 */
+		[[nodiscard]] static bool CheckValue(ENUM_COMPARISON_CONDITION a_comparison, float a_left, float a_right)
+		{
+			using func_t = decltype(&TESCondition::CheckValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(650626, 2211992) };  // VR: checked
+			return func(a_comparison, a_left, a_right);
+		}
+
+		/**
+		 * Whether the whole list of conditions holds. The items are joined by AND, and by OR where an item says so.
+		 * The engine's name is IsTrue; this one is ours, to keep it apart from the overload above.
+		 */
+		[[nodiscard]] bool IsTrueFor(ConditionCheckParams& a_params)
+		{
+			using func_t = decltype(&TESCondition::IsTrueFor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(743921, 2211990) };  // VR: checked
+			return func(this, a_params);
+		}
+
 		// members
 		TESConditionItem* head;  // 0
 	};

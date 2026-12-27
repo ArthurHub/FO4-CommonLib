@@ -2,6 +2,9 @@
 
 namespace RE
 {
+	class bhkNPCollisionObject;
+	class TESObjectREFR;
+
 	template <class T>
 	class BSTSingletonImplicit
 	{
@@ -189,6 +192,16 @@ namespace RE
 
 		// add
 		virtual ~FOCollisionListener();  // 00
+
+		/**
+		 * Keeps a collision's damage to a reference until after the physics step. The first argument isn't read.
+		 */
+		static void StoreObjectDamageHelper(void* a_unused, float a_damage, bhkNPCollisionObject* a_object, bhkNPCollisionObject* a_other, TESObjectREFR* a_ref, TESObjectREFR* a_otherRef)
+		{
+			using func_t = decltype(&FOCollisionListener::StoreObjectDamageHelper);
+			static REL::Relocation<func_t> func{ REL::RelocationID(803500, 2208570) };  // VR: checked
+			return func(a_unused, a_damage, a_object, a_other, a_ref, a_otherRef);
+		}
 
 		// members
 		std::uint8_t unk09[0x1F];  // 09

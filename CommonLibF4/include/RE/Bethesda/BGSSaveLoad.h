@@ -12,6 +12,8 @@
 
 namespace RE
 {
+	class BGSSaveFormBuffer;
+
 	class BSFile;
 
 	namespace BSSaveDataSystemUtility
@@ -181,6 +183,48 @@ namespace RE
 			std::uint32_t                  flags{ 0 };
 			func(this, &flags, a_form);
 			return flags;
+		}
+
+		/**
+		 * Takes a form a save made out of the game, for a load that doesn't have it: created references are deleted,
+		 * forms that can't be get a new form ID.
+		 */
+		void ClearForm(TESForm* a_form)
+		{
+			using func_t = decltype(&BGSSaveLoadGame::ClearForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(401898, 2227907) };  // VR: checked
+			return func(this, a_form);
+		}
+
+		/**
+		 * Deletes a created form: a reference leaves its cell first.
+		 */
+		void DeleteForm(TESForm* a_form)
+		{
+			using func_t = decltype(&BGSSaveLoadGame::DeleteForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(999620, 2227909) };  // VR: checked
+			return func(this, a_form);
+		}
+
+		/**
+		 * The save manager's pass over every form as a game is loaded or begun.
+		 */
+		void InitForms(bool a_load)
+		{
+			using func_t = decltype(&BGSSaveLoadGame::InitForms);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1370961, 2227888) };  // VR: checked
+			return func(this, a_load);
+		}
+
+		/**
+		 * Reads the first data of a changed form out of a save before the form itself: makes the created references,
+		 * moves the moved ones. The result is the number of bytes read.
+		 */
+		[[nodiscard]] std::uint32_t CheckInitialData(BGSSaveLoadFile* a_file, BGSLoadFormData* a_data, BGSSaveLoadFormIDMap* a_oldFormIDs)
+		{
+			using func_t = decltype(&BGSSaveLoadGame::CheckInitialData);
+			static REL::Relocation<func_t> func{ REL::VariantID(244754, 2227923, 0xD29120) };  // VR: checked
+			return func(this, a_file, a_data, a_oldFormIDs);
 		}
 
 		// members
@@ -744,5 +788,69 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(104318, 2228204) };  // VR: tested
 			return func(a_source, a_sourceSize, a_dest, a_destSize);
 		}
+	}
+
+	/**
+	 * The parts of a save that belong to no form: weather, statistics, Papyrus and the like. Its fields are not
+	 * mapped.
+	 */
+	class BGSSaveLoadGlobalData
+	{
+	public:
+		/**
+		 * Reads a number of pieces of global data out of a save, each by its type.
+		 */
+		static void LoadGlobalData(BGSSaveLoadFile* a_file, std::uint32_t a_count)
+		{
+			using func_t = decltype(&BGSSaveLoadGlobalData::LoadGlobalData);
+			static REL::Relocation<func_t> func{ REL::VariantID(52259, 2227955, 0xD2E180) };  // VR: checked
+			return func(a_file, a_count);
+		}
+	};
+
+	/**
+	 * Notes about what a load has done, for the engine's log.
+	 */
+	class BGSSaveLoadHistory
+	{
+	public:
+		/**
+		 * Adds a formatted note to the history.
+		 */
+		void AddNoteVarArgs(const char* a_note, std::va_list a_args)
+		{
+			using func_t = decltype(&BGSSaveLoadHistory::AddNoteVarArgs);
+			static REL::Relocation<func_t> func{ REL::VariantID(1255812, 2227989, 0xD332D0) };  // VR: checked
+			return func(this, a_note, a_args);
+		}
+	};
+
+	/**
+	 * The first data of a form a save made: what the game needs to make the form again.
+	 */
+	class BGSSaveLoadInitialData
+	{
+	public:
+		/**
+		 * Writes a form's first data into a save, which a load reads before the form itself. a_changes is the form's
+		 * change flags. The result is the kind of the data, 0 for none.
+		 */
+		[[nodiscard]] static std::uint32_t SaveInitialData(BGSSaveFormBuffer* a_buffer, TESForm* a_form, std::uint32_t a_changes)
+		{
+			using func_t = decltype(&BGSSaveLoadInitialData::SaveInitialData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(662910, 2228015) };  // VR: checked
+			return func(a_buffer, a_form, a_changes);
+		}
+	};
+
+	/**
+	 * Writes a formatted warning to the load's history: something in a save doesn't fit.
+	 */
+	template <class... Args>
+	inline void SaveGameWarning(const char* a_format, Args... a_args)
+	{
+		using func_t = void (*)(const char*, ...);
+		static REL::Relocation<func_t> func{ REL::RelocationID(415396, 2227826) };  // VR: checked
+		return func(a_format, a_args...);
 	}
 }

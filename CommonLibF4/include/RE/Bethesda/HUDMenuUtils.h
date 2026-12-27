@@ -6,6 +6,8 @@
 
 namespace RE
 {
+	class NiCamera;
+
 	class ActorValueInfo;
 
 	// The HUD's colors, as GameUIModel::SetGameColors hands them to the shaders.
@@ -68,6 +70,17 @@ namespace RE
 			using func_t = decltype(&CalculatePercentRelativeToAdjustedMaximumValue);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1550356, 2220013) };  // VR: tested
 			return func(a_info);
+		}
+
+		/**
+		 * Keeps the matrix, the view and the place of a camera for WorldPtToScreenPt3. Main::Swap does it once a
+		 * frame. 1.10.163 has it inlined.
+		 */
+		inline void CacheWorldToScreenMatrix(const NiCamera* a_camera)
+		{
+			using func_t = decltype(&CacheWorldToScreenMatrix);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 2222463, 0) };  // VR: broken (VR has none)
+			return func(a_camera);
 		}
 	}
 

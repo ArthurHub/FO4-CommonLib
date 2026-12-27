@@ -664,4 +664,23 @@ namespace RE::Scaleform::GFx::AS3
 		std::byte      padA0[0xE8 - 0xA0];  // A0
 	};
 	static_assert(sizeof(VMAbcFile) == 0xE8);
+
+	/**
+	 * What a native function of ActionScript 3 is made from. Its fields are not mapped.
+	 */
+	class ThunkInfo
+	{
+	public:
+	};
+
+	/**
+	 * The native of ActionScript 3's String.indexOf: the place of a text in another, from a start that may follow
+	 * it, or -1. The values are the virtual machine's own, not GFx::Value.
+	 */
+	inline void AS3indexOf(const ThunkInfo& a_thunk, void* a_vm, const void* a_this, void* a_result, std::uint32_t a_argCount, const void* a_args)
+	{
+		using func_t = decltype(&AS3indexOf);
+		static REL::Relocation<func_t> func{ REL::VariantID(415224, 0, 0) };  // VR: broken (VR has none)
+		return func(a_thunk, a_vm, a_this, a_result, a_argCount, a_args);
+	}
 }

@@ -3,6 +3,7 @@
 #include "RE/Bethesda/Atomic.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSResource/BSResourceEnums.h"
 #include "RE/Bethesda/BSScript.h"
 #include "RE/Bethesda/BSStorage.h"
 #include "RE/Bethesda/BSTEvent.h"
@@ -17,10 +18,19 @@
 #include "RE/Bethesda/LOSEventData.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/Bethesda/TESFile.h"
+#include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BGSAction;
+	class TESObjectCELL;
+	class TESWorldSpace;
+	class TESBoundObject;
+	class TESQuest;
+	class BSSoundHandle;
+	class BGSPerk;
+
 	class GameVM;
 
 	class BSStorage;
@@ -43,6 +53,56 @@ namespace RE
 	namespace RadioManager
 	{
 		struct PipboyTransmitterDetectionEvent;
+
+		/**
+		 * A radio transmitter the player's receiver is in reach of.
+		 */
+		struct TransmitterData
+		{
+		public:
+			// members
+			std::uint8_t    unk00[0x28];  // 00
+			float           minRange;     // 28
+			float           maxRange;     // 2C
+			ObjectRefHandle transmitter;  // 30
+			ObjectRefHandle source;       // 34 - where the sound comes from; the transmitter without one
+			float           frequency;    // 38
+			std::uint8_t    unk3C[2];     // 3C
+			bool            detected;     // 3E
+		};
+		static_assert(sizeof(TransmitterData) == 0x40);
+
+		/**
+		 * Counts a transmitter for its frequency. The first of a frequency shows the message that a station was found,
+		 * and the Pip-Boy lists it.
+		 */
+		inline void AddDetectedTransmitter(const TransmitterData& a_transmitter)
+		{
+			using func_t = decltype(&AddDetectedTransmitter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(848510, 2227745) };  // VR: checked
+			return func(a_transmitter);
+		}
+
+		/**
+		 * The other way: with the last of a frequency the station is lost.
+		 */
+		inline void RemoveDetectedTransmitter(const TransmitterData& a_transmitter)
+		{
+			using func_t = decltype(&RemoveDetectedTransmitter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1302608, 2227785) };  // VR: checked
+			return func(a_transmitter);
+		}
+
+		/**
+		 * Plays a file on a radio station, for the receivers that are tuned to it. a_sceneID keeps the lines of one
+		 * scene apart.
+		 */
+		inline void RadioFile(std::uint32_t a_sceneID, TESObjectREFR& a_transmitter, BSSoundHandle& a_handle, const BSResource::ID& a_file, const char* a_path)
+		{
+			using func_t = decltype(&RadioFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(822534, 2227677) };  // VR: checked
+			return func(a_sceneID, a_transmitter, a_handle, a_file, a_path);
+		}
 	}
 
 	namespace Workshop
@@ -134,6 +194,8 @@ namespace RE
 
 	namespace GameScript
 	{
+		class FormOrInventoryObj;
+
 		class DelayFunctor;
 
 		struct StatsEvent;
@@ -924,6 +986,154 @@ namespace RE
 			BSTArray<BSTSmartPointer<Internal::DistanceEventData>> distanceEvents;  // 20
 		};
 		static_assert(sizeof(DistanceEventHandler) == 0x38);
+
+		/**
+		 * The native of Actor.PlayIdleAction: runs an action's animation at once. A missing action or actor writes an
+		 * error to the script log.
+		 */
+		[[nodiscard]] inline bool PlayIdleAction(Actor* a_actor, BGSAction* a_action, TESObjectREFR* a_target, BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID)
+		{
+			using func_t = decltype(&PlayIdleAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1451490, 2251634) };  // VR: checked
+			return func(a_actor, a_action, a_target, a_vm, a_stackID);
+		}
+
+		/**
+		 * The native of ObjectReference.Say. SayTopic does the work.
+		 */
+		inline void mem_ObjectReference_Say(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_self, TESTopic* a_topic, Actor* a_speakAs, bool a_speakInPlayersHead, TESObjectREFR* a_target)
+		{
+			using func_t = decltype(&mem_ObjectReference_Say);
+			static REL::Relocation<func_t> func{ REL::VariantID(19872, 2253528, 0x1493450) };  // VR: checked
+			return func(a_vm, a_stackID, a_self, a_topic, a_speakAs, a_speakInPlayersHead, a_target);
+		}
+
+		/**
+		 * The native of Actor.EvaluatePackage. Nothing for a deleted or disabled actor.
+		 */
+		inline void mem_Actor_EvaluatePackage(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, Actor* a_self, bool a_resetAI)
+		{
+			using func_t = decltype(&mem_Actor_EvaluatePackage);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 2251587, 0) };  // VR: broken (VR has none)
+			return func(a_vm, a_stackID, a_self, a_resetAI);
+		}
+
+		/**
+		 * The native of Actor.SendAssaultAlarm: a_self reports an attack by the player and fights back.
+		 */
+		inline void mem_Actor_SendAssaultAlarm(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, Actor* a_self)
+		{
+			using func_t = decltype(&mem_Actor_SendAssaultAlarm);
+			static REL::Relocation<func_t> func{ REL::VariantID(308040, 2251635, 0x140F250) };  // VR: checked
+			return func(a_vm, a_stackID, a_self);
+		}
+
+		/**
+		 * The native of Actor.StopCombatAlarm: ends the actor's fight and alarm, and its anger at the player.
+		 */
+		inline void mem_Actor_StopCombatAlarm(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, Actor* a_self)
+		{
+			using func_t = decltype(&mem_Actor_StopCombatAlarm);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 2251667, 0) };  // VR: broken (VR has none)
+			return func(a_vm, a_stackID, a_self);
+		}
+
+		/**
+		 * The native of Actor.IsPlayerTeammate: niFlags' teammate bit.
+		 */
+		[[nodiscard]] inline bool mem_Actor_IsPlayerTeammate(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, const Actor* a_self)
+		{
+			using func_t = decltype(&mem_Actor_IsPlayerTeammate);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 2251864, 0) };  // VR: broken (VR has none)
+			return func(a_vm, a_stackID, a_self);
+		}
+
+		/**
+		 * Makes references of a form at a place: what ObjectReference.PlaceAtMe does. The last one is returned. The
+		 * engine's own is in an unnamed namespace.
+		 */
+		[[nodiscard]] inline TESObjectREFR* PlaceAtMeHelper(const NiPoint3& a_position, const NiPoint3& a_rotation, TESObjectCELL* a_cell, TESWorldSpace* a_world, TESForm& a_form, std::uint32_t a_count, std::uint16_t a_unk7, bool a_persist, bool a_disabled, bool a_deleteWhenAble, TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&PlaceAtMeHelper);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1267617, 2254270) };  // VR: checked
+			return func(a_position, a_rotation, a_cell, a_world, a_form, a_count, a_unk7, a_persist, a_disabled, a_deleteWhenAble, a_ref);
+		}
+
+		/**
+		 * Equips a thing again whose object mods were changed, when an actor wears it, and updates its 3D.
+		 */
+		inline void PostModifyInventoryItemMod(TESObjectREFR* a_ref, TESBoundObject* a_object, bool a_equipLocked)
+		{
+			using func_t = decltype(&PostModifyInventoryItemMod);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1153963, 2254271) };  // VR: checked
+			return func(a_ref, a_object, a_equipLocked);
+		}
+
+		/**
+		 * Removes things that are no references from a container, for ObjectReference.RemoveItem. A form list removes
+		 * each of its forms. The engine's own is in an unnamed namespace.
+		 */
+		inline void RemoveNonRefItem(TESObjectREFR* a_from, TESForm* a_form, std::uint32_t a_count, bool a_silent, TESObjectREFR* a_to, bool a_flag, std::uint32_t a_stackID, BSScript::IVirtualMachine* a_vm)
+		{
+			using func_t = decltype(&RemoveNonRefItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(892338, 2254288) };  // VR: checked
+			return func(a_from, a_form, a_count, a_silent, a_to, a_flag, a_stackID, a_vm);
+		}
+
+		/**
+		 * The native of Quest.SetCurrentStageID: sets the stage, and the stack waits until its fragment has run. The
+		 * engine's own is latentMem_Quest_SetCurrentStageID in an unnamed namespace.
+		 */
+		[[nodiscard]] inline bool SetCurrentStageID_Latent(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESQuest* a_self, std::int32_t a_stage)
+		{
+			using func_t = decltype(&SetCurrentStageID_Latent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(844510, 2254380) };  // VR: checked
+			return func(a_vm, a_stackID, a_self, a_stage);
+		}
+
+		/**
+		 * The native of Actor.HasPerk: whether the actor has a rank of a perk. A null perk writes an error to the
+		 * script log.
+		 */
+		[[nodiscard]] inline bool HasPerk(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, Actor* a_self, BGSPerk* a_perk)
+		{
+			using func_t = decltype(&HasPerk);
+			static REL::Relocation<func_t> func{ REL::VariantID(581736, 2251564, 0x140BF30) };  // VR: checked
+			return func(a_vm, a_stackID, a_self, a_perk);
+		}
+
+		/**
+		 * The native of Actor.IsHostileToActor.
+		 */
+		[[nodiscard]] inline bool IsHostileToActor(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, Actor* a_self, Actor* a_other)
+		{
+			using func_t = decltype(&IsHostileToActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1022223, 0) };  // VR: checked
+			return func(a_vm, a_stackID, a_self, a_other);
+		}
+
+		/**
+		 * The native of ObjectReference.RemoveItem: the item goes on the main thread's next turn, and the script waits
+		 * for it. False, with an error in the script log, when a_item is nothing or isn't in the container. The engine
+		 * takes a_item by value and doesn't destroy it.
+		 */
+		[[nodiscard]] inline bool latentMem_ObjectReference_RemoveItem(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_self, const FormOrInventoryObj& a_item, std::int32_t a_count, bool a_silent, TESObjectREFR* a_destination)
+		{
+			using func_t = decltype(&latentMem_ObjectReference_RemoveItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(492460, 2253517) };  // VR: checked
+			return func(a_vm, a_stackID, a_self, a_item, a_count, a_silent, a_destination);
+		}
+
+		/**
+		 * The native of Actor.EquipItem: queues it for the main thread. A form that can't be worn writes an error to
+		 * the script log.
+		 */
+		inline void mem_Actor_EquipItem(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, Actor* a_self, TESForm* a_item, bool a_preventRemoval, bool a_silent)
+		{
+			using func_t = decltype(&mem_Actor_EquipItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1466867, 2251583) };  // VR: checked
+			return func(a_vm, a_stackID, a_self, a_item, a_preventRemoval, a_silent);
+		}
 	}
 
 	class __declspec(novtable) GameVM :

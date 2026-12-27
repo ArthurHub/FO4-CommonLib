@@ -6,6 +6,8 @@
 
 namespace RE
 {
+	struct hknpManifold;
+
 	class hknpContactJacobian;
 	struct hkcdManifold4;
 	struct hknpManifoldCollisionCache;
@@ -262,6 +264,23 @@ namespace RE
 			using func_t = decltype(&CalculateContactPointsPosition);
 			static REL::Relocation<func_t> func{ REL::RelocationID(110073, 2260813) };  // VR: tested
 			return func(a_type, a_jacobian, a_solverInfo, a_motionA, a_motionB, a_manifold);
+		}
+	}
+
+	/**
+	 * Turns contacts into what the physics solver works on.
+	 */
+	namespace StreamContactSolver
+	{
+		/**
+		 * Writes the solver's rows for one contact of two bodies and returns them, null for a contact without points.
+		 * The arguments but the manifold aren't mapped.
+		 */
+		[[nodiscard]] inline hknpStreamContactJacobian* buildContact(const void* a_solverInfo, const hknpManifold* a_manifold, const void* a_config, void* a_buildState, void* a_constraintState, const void* a_bodyA, const void* a_bodyB, void* a_writer)
+		{
+			using func_t = decltype(&buildContact);
+			static REL::Relocation<func_t> func{ REL::RelocationID(253820, 2257614) };  // VR: checked
+			return func(a_solverInfo, a_manifold, a_config, a_buildState, a_constraintState, a_bodyA, a_bodyB, a_writer);
 		}
 	}
 }

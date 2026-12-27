@@ -5,16 +5,21 @@
 #include "RE/Bethesda/BGSHeadPart.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSInputEventUser.h"
+#include "RE/Bethesda/BSModelDB.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/IMenu.h"
+#include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTexture.h"
 
 namespace RE
 {
+	enum class SEX : std::uint32_t;
+	class BSGeometry;
+
 	class Actor;
 	class BGSHeadPart;
 	class BSFaceGenNiNode;
@@ -203,6 +208,87 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(459377, 2209527) };  // VR: tested
 			return func(a_data, a_buffer);
 		}
+
+		/**
+		 * Gives the face meshes under a node the textures the face menu has painted.
+		 */
+		struct UpdateFaceCustomizationTexturesFunctor
+		{
+		public:
+			/**
+			 * Gives one mesh its diffuse, normal and gloss textures from the menu's render targets, when it is a face. The
+			 * engine's operator().
+			 */
+			[[nodiscard]] std::int32_t Apply(BSGeometry* a_geometry)
+			{
+				using func_t = decltype(&UpdateFaceCustomizationTexturesFunctor::Apply);
+				static REL::Relocation<func_t> func{ REL::VariantID(308794, 2209592, 0x681A80) };  // VR: checked
+				return func(this, a_geometry);
+			}
+		};
+
+		/**
+		 * Makes an NPC's head: from its file when the game may use it, else from its head parts. Nothing for a race
+		 * without heads.
+		 */
+		inline void CreateHeadHelper(TESNPC* a_npc, NiPointer<BSFaceGenNiNode>& a_head, void* a_handle, bool a_unk4, bool a_unk5, void* a_unk6)
+		{
+			using func_t = decltype(&CreateHeadHelper);
+			static REL::Relocation<func_t> func{ REL::RelocationID(159356, 2209355) };  // VR: checked
+			return func(a_npc, a_head, a_handle, a_unk4, a_unk5, a_unk6);
+		}
+
+		/**
+		 * Gives the skin under a node the NPC's body color.
+		 */
+		inline void UpdateBodyTintHelper(TESNPC* a_npc, NiAVObject* a_root)
+		{
+			using func_t = decltype(&UpdateBodyTintHelper);
+			static REL::Relocation<func_t> func{ REL::RelocationID(825803, 2209372) };  // VR: checked
+			return func(a_npc, a_root);
+		}
+
+		/**
+		 * The region of the face a ray hits, which the face menu's cursor points at: a_region is read out of a_mask, a
+		 * square of a_maskSize by the texture's coordinates. The result says what kind of shape was hit.
+		 */
+		[[nodiscard]] inline std::uint32_t PickFaceRegion(TESObjectREFR* a_ref, const NiPoint3& a_origin, const NiPoint3& a_direction, std::uint32_t& a_region, BSTArray<std::uint8_t>& a_mask, std::uint32_t a_maskSize, bool a_pickHair)
+		{
+			using func_t = decltype(&PickFaceRegion);
+			static REL::Relocation<func_t> func{ REL::RelocationID(803970, 2209550) };  // VR: checked
+			return func(a_ref, a_origin, a_direction, a_region, a_mask, a_maskSize, a_pickHair);
+		}
+
+		/**
+		 * Morphs a head part's shape to an NPC's face and attaches it to the head.
+		 */
+		inline void PrepareHeadPart(BSFaceGenNiNode* a_head, BGSHeadPart* a_part, TESNPC* a_npc, bool a_flag)
+		{
+			using func_t = decltype(&PrepareHeadPart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(840416, 2209534) };  // VR: checked
+			return func(a_head, a_part, a_npc, a_flag);
+		}
+
+		/**
+		 * Makes the head of an NPC from its baked model, whose handle a_handle holds. False when there is none.
+		 */
+		[[nodiscard]] inline bool BuildHeadNodeForNPC(TESNPC* a_npc, NiPointer<BSFaceGenNiNode>& a_head, ModelDBHandle& a_handle)
+		{
+			using func_t = decltype(&BuildHeadNodeForNPC);
+			static REL::Relocation<func_t> func{ REL::RelocationID(615787, 2209533) };  // VR: checked
+			return func(a_npc, a_head, a_handle);
+		}
+
+		/**
+		 * The path of an NPC's baked face texture: Textures\\Actors\\Character\\FaceCustomization\\<plugin>\\<ID>_d,
+		 * _msn or _s for the types 0, 1 and 7. The name is ours.
+		 */
+		[[nodiscard]] inline bool GetFaceCustomizationTextureFileName(TESNPC* a_npc, char* a_path, std::uint32_t a_size, std::uint32_t a_type)
+		{
+			using func_t = decltype(&GetFaceCustomizationTextureFileName);
+			static REL::Relocation<func_t> func{ REL::VariantID(1464710, 2207434, 0x5A02D0) };  // VR: checked
+			return func(a_npc, a_path, a_size, a_type);
+		}
 	}
 
 	namespace NonMorphFaceManagement
@@ -334,6 +420,52 @@ namespace RE
 			return func(this, a_region, a_preset, a_value);
 		}
 
+		/**
+		 * What the character generation is opened for. Its values are not mapped.
+		 */
+		enum class EditMode : std::uint32_t;
+
+		/**
+		 * Makes the NPC in the face menu the other sex, with the default head parts of its race. Nothing when it is
+		 * that already.
+		 */
+		void ChangeSex(SEX a_sex)
+		{
+			using func_t = decltype(&BGSChargenUtils::ChangeSex);
+			static REL::Relocation<func_t> func{ REL::VariantID(723837, 2227266, 0xCF3FD0) };  // VR: checked
+			return func(this, a_sex);
+		}
+
+		/**
+		 * The place in the weight triangle of the face menu for thin, muscular and large weights.
+		 */
+		[[nodiscard]] static bool ConvertWeightToTriangleCoord(NiPoint2& a_coord, const NiPoint3& a_weight)
+		{
+			using func_t = decltype(&BGSChargenUtils::ConvertWeightToTriangleCoord);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1345474, 0) };  // VR: checked
+			return func(a_coord, a_weight);
+		}
+
+		/**
+		 * One frame of the character generation: the edited actor's camera, light and queued changes.
+		 */
+		void DoUpdate()
+		{
+			using func_t = decltype(&BGSChargenUtils::DoUpdate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(32312, 2227340) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Opens the character generation for a reference.
+		 */
+		void Initialize(TESObjectREFR* a_ref, EditMode a_mode)
+		{
+			using func_t = decltype(&BGSChargenUtils::Initialize);
+			static REL::Relocation<func_t> func{ REL::RelocationID(891619, 2227262) };  // VR: checked
+			return func(this, a_ref, a_mode);
+		}
+
 		// members
 		Actor*                                                                            targetActor;                                                // 058
 		TESNPC*                                                                           targetNPC;                                                  // 060
@@ -431,6 +563,17 @@ namespace RE
 			using func_t = decltype(&LooksMenu::MoveHead);
 			static REL::Relocation<func_t> func{ REL::VariantID(1423371, 2223362, 0) };  // VR: broken (VR has none)
 			return func(this, a_yaw, a_pitch);
+		}
+
+		/**
+		 * Moves the face menu's sculpting cursor to a place on the screen, kept inside its margin. 1.11.240's takes
+		 * one argument more: it is not bound there.
+		 */
+		void MoveSculptCursor(float a_x, float a_y)
+		{
+			using func_t = decltype(&LooksMenu::MoveSculptCursor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(187054, 2223363, 187054, 0) };  // VR: checked
+			return func(this, a_x, a_y);
 		}
 
 		// members

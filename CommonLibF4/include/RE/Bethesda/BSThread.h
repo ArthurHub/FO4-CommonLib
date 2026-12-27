@@ -227,6 +227,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSAudioManagerThread };
 		static constexpr auto VTABLE{ VTABLE::BSAudioManagerThread };
 
+		/**
+		 * The audio thread's loop: sends the queued messages and updates the playing sounds.
+		 */
+		[[nodiscard]] std::uint32_t ThreadProc()
+		{
+			using func_t = decltype(&BSAudioManagerThread::ThreadProc);
+			static REL::Relocation<func_t> func{ REL::VariantID(225971, 2267207, 0x1B56A70) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint8_t unk50[0x18];  // 50
 	};
@@ -272,6 +282,8 @@ namespace RE
 
 	namespace BSJobs
 	{
+		class JobListLocal;
+
 		/**
 		 * A BSThread of the engine's. Its fields are not mapped.
 		 */
@@ -286,6 +298,96 @@ namespace RE
 			std::uint8_t unk50[0xA28];  // 50
 		};
 		static_assert(sizeof(JobThread) == 0xA78);
+
+		/**
+		 * Where a thread is in a list of jobs.
+		 */
+		struct ThreadJobListState
+		{
+		public:
+			// members
+			JobListLocal* jobList;         // 00
+			std::int32_t  version;         // 08 - the list's when the thread began it
+			std::uint32_t signalIndex;     // 0C
+			std::uint32_t lastJobIndex;    // 10
+			std::uint32_t nextJobIndex;    // 14
+			bool          singleThreaded;  // 18
+			std::uint8_t  priority;        // 19
+		};
+		static_assert(sizeof(ThreadJobListState) == 0x20);
+
+		/**
+		 * A list of functions the job threads run, with places where they wait for each other: what JobList points to. Its
+		 * fields are not mapped.
+		 */
+		class JobListLocal
+		{
+		public:
+			/**
+			 * Runs the list's jobs on a thread, or one of them, until the end or a place where it has to wait. The bits of
+			 * the result say why it stopped.
+			 */
+			[[nodiscard]] std::int32_t RunJobsInternal(std::uint32_t a_thread, ThreadJobListState& a_state, bool a_single)
+			{
+				using func_t = decltype(&JobListLocal::RunJobsInternal);
+				static REL::Relocation<func_t> func{ REL::RelocationID(329005, 2268897) };  // VR: checked
+				return func(this, a_thread, a_state, a_single);
+			}
+
+			/**
+			 * Gives the list to the job threads. It starts when a_waitFor, which may be null, is done. a_singleThreaded
+			 * runs it on the calling thread.
+			 */
+			void Submit(JobListLocal* a_waitFor, bool a_singleThreaded)
+			{
+				using func_t = decltype(&JobListLocal::Submit);
+				static REL::Relocation<func_t> func{ REL::VariantID(1579633, 2268895, 0x1BD0620) };  // VR: checked
+				return func(this, a_waitFor, a_singleThreaded);
+			}
+		};
+
+		/**
+		 * A list of functions the job threads run. The handle is a pointer to the list's data.
+		 */
+		class JobList
+		{
+		public:
+			using Job_t = void(void* a_data);
+
+			/**
+			 * Adds a function with its argument. a_name, which may be null, is for the profiler. The list isn't started.
+			 */
+			void AddJob(Job_t* a_job, void* a_data, const char* a_name)
+			{
+				using func_t = decltype(&JobList::AddJob);
+				static REL::Relocation<func_t> func{ REL::VariantID(546314, 2268875, 0x1BCFD30) };  // VR: checked
+				return func(this, a_job, a_data, a_name);
+			}
+
+			/**
+			 * Gives the list to the job threads, which start it when a_after, if not null, is done. What a_flag does isn't settled.
+			 */
+			void Submit(JobList* a_after, bool a_flag)
+			{
+				using func_t = decltype(&JobList::Submit);
+				static REL::Relocation<func_t> func{ REL::VariantID(970923, 2268878, 0x1BCFE60) };  // VR: checked
+				return func(this, a_after, a_flag);
+			}
+
+			/**
+			 * Returns when every function of the list has run; does nothing for an empty handle.
+			 */
+			void Wait()
+			{
+				using func_t = decltype(&JobList::Wait);
+				static REL::Relocation<func_t> func{ REL::RelocationID(266372, 2268879) };  // VR: checked
+				return func(this);
+			}
+
+			// members
+			void* list;  // 0
+		};
+		static_assert(sizeof(JobList) == 0x8);
 	}
 
 	/**

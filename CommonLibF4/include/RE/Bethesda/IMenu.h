@@ -17,6 +17,7 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTInterpolator.h"
+#include "RE/Bethesda/BSTObjectArena.h"
 #include "RE/Bethesda/BSTOptional.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
@@ -1258,6 +1259,32 @@ namespace RE
 			}
 		}
 
+		/**
+		 * One rectangle a menu draws behind its text, in the color of its kind. Its fields are not mapped.
+		 */
+		struct ShaderFXBounds;
+
+		/**
+		 * Collects the rectangles behind the target's parts.
+		 */
+		void GetColorBoundRects(BSTObjectArena<ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>& a_bounds)
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::GetColorBoundRects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1539756, 2287035) };  // VR: checked
+			return func(this, a_bounds);
+		}
+
+		/**
+		 * Reads bUseShadedBackground and the color, brightness and size that go with it from the movie clip into the
+		 * settings GetColorBoundRects draws with.
+		 */
+		void GetFlashObjectShadedBackgroundSettings()
+		{
+			using func_t = decltype(&BSGFxShaderFXTarget::GetFlashObjectShadedBackgroundSettings);
+			static REL::Relocation<func_t> func{ REL::VariantID(755653, 2287034, 0x217BEA0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		UIShaderColors                             shaderFX{};           // 58
 		BSTArray<BSGFxShaderFXTarget*>             shaderFXObjects;      // 90
@@ -1460,6 +1487,16 @@ namespace RE
 		public:
 		};
 		static_assert(std::is_empty_v<AutoRumblePause>);
+
+		/**
+		 * Changes the strength of a rumble that goes on until it is stopped, by the handle it was started with.
+		 */
+		static void ModifyContinuous(std::uint32_t a_handle, float a_strength)
+		{
+			using func_t = decltype(&Rumble::ModifyContinuous);
+			static REL::Relocation<func_t> func{ REL::VariantID(1205875, 2268320, 0x1BB2430) };  // VR: checked
+			return func(a_handle, a_strength);
+		}
 	};
 	static_assert(std::is_empty_v<Rumble>);
 
@@ -1570,6 +1607,26 @@ namespace RE
 			kHidden,
 			kReshowOnDestructor
 		};
+
+		/**
+		 * Shows and hides the HUD's parts for its new mode.
+		 */
+		void OnHUDModeChanged()
+		{
+			using func_t = decltype(&HUDMenu::OnHUDModeChanged);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1224312, 2248859) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Updates the HUD's parts for this frame.
+		 */
+		void UpdateHUD()
+		{
+			using func_t = decltype(&HUDMenu::UpdateHUD);
+			static REL::Relocation<func_t> func{ REL::RelocationID(83681, 2248849) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		BSTSmallArray<msvc::unique_ptr<HUDComponentBase>, 32> hudObjects;        // 0F0
@@ -2439,6 +2496,26 @@ namespace RE
 		{
 			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1287022, 2696944, 0x5AC9F54, 4804316) };  // VR: checked
 			return *data;
+		}
+
+		/**
+		 * The constructor.
+		 */
+		[[nodiscard]] PipboyMenu* ctor()
+		{
+			using func_t = decltype(&PipboyMenu::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(712982, 2224179, 0xB9F710) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Shows or hides the menu's cursor by the kind of input in use.
+		 */
+		void RefreshCursor()
+		{
+			using func_t = decltype(&PipboyMenu::RefreshCursor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1533778, 2224196) };  // VR: checked
+			return func(this);
 		}
 
 		// members
@@ -3479,6 +3556,17 @@ namespace RE
 			return func(this, a_index);
 		}
 
+		/**
+		 * Whether the player may build an object mod: checks the recipe's conditions and that the materials are there.
+		 * The second argument callers pass isn't read.
+		 */
+		[[nodiscard]] bool CheckRequirements(const WorkbenchMenuBase::ModChoiceData& a_choice)
+		{
+			using func_t = decltype(&ExamineMenu::CheckRequirements);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1484640, 2223051) };  // VR: checked
+			return func(this, a_choice);
+		}
+
 		// members
 		ComponentBuilderFunctor                            componentFunctor;     // 340, VR 350
 		REX::EnumSet<INSPECT_MODE_STATE, std::uint32_t>    inspectModeState;     // 368, VR 378
@@ -3608,6 +3696,16 @@ namespace RE
 		{
 			using func_t = decltype(&LoadingMenu::StartTestingLoadMenu);
 			static REL::Relocation<func_t> func{ REL::VariantID(933696, 2249224, 0x1314AE0) };  // VR: tested
+			return func();
+		}
+
+		/**
+		 * Draws one frame of the loading screen: the thread that loads calls it. The engine's own loop's draw step.
+		 */
+		static void Render()
+		{
+			using func_t = decltype(&LoadingMenu::Render);
+			static REL::Relocation<func_t> func{ REL::VariantID(135719, 2249225, 0x1314B70) };  // VR: checked
 			return func();
 		}
 
@@ -3754,6 +3852,16 @@ namespace RE
 		{
 			static REL::Relocation<TESObjectREFR**> data{ REL::VariantID(1190207, 2701603, 0x5B3D290) };  // VR: checked
 			return *data;
+		}
+
+		/**
+		 * Turns the lock by the input of this frame, 0 when there is none: the pick wears, or the lock opens.
+		 */
+		void RotateLockInputHelper(float a_input)
+		{
+			using func_t = decltype(&LockpickingMenu::RotateLockInputHelper);
+			static REL::Relocation<func_t> func{ REL::VariantID(888257, 2249280, 0x131DF10) };  // VR: checked
+			return func(this, a_input);
 		}
 
 		// members
@@ -3994,6 +4102,17 @@ namespace RE
 			return func(this, a_textReplacement, a_value);
 		}
 
+		/**
+		 * The form a tag in the holotape's text stands for, by the text data of the terminal the menu is open on. Null
+		 * when it isn't known. The first argument isn't read.
+		 */
+		[[nodiscard]] static const TESForm* GetTextReplaceForm(void* a_unused, const char* a_tag)
+		{
+			using func_t = decltype(&HolotapeMenu::GetTextReplaceForm);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1054073, 2224035) };  // VR: checked
+			return func(a_unused, a_tag);
+		}
+
 		// members
 		BSTArray<BSSoundHandle> registeredSounds;  // 0E8
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -4161,6 +4280,17 @@ namespace RE
 			using func_t = decltype(&ScopeMenu::OnExitingFade);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1112032, 2224475) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * The steps of the scope menu's fade: a_state 2 shows the scope, 4 takes the sights down, 5 closes the menu.
+		 * a_callback is the menu's own fade object. The name is ours.
+		 */
+		static void SetFadeState(void* a_callback, std::uint32_t a_state)
+		{
+			using func_t = decltype(&ScopeMenu::SetFadeState);
+			static REL::Relocation<func_t> func{ REL::VariantID(1347295, 2224485, 0xBC8F50) };  // VR: checked
+			return func(a_callback, a_state);
 		}
 
 		// members
@@ -5138,6 +5268,27 @@ namespace RE
 		virtual void AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;   // 04
 		virtual bool OnButtonEventRelease(const BSFixedString& a_eventName) override;  // 0F
 
+		/**
+		 * Keeps the name that was typed on the system's keyboard; the menu takes it in its next frame. The name is
+		 * ours.
+		 */
+		static void OnVirtualKeyboardDone(SPECIALMenu* a_menu, const char* a_text)
+		{
+			using func_t = decltype(&SPECIALMenu::OnVirtualKeyboardDone);
+			static REL::Relocation<func_t> func{ REL::VariantID(108173, 2223008, 0xB3A010) };  // VR: checked
+			return func(a_menu, a_text);
+		}
+
+		/**
+		 * Ends the typing of a name on the system's keyboard, with the old name kept.
+		 */
+		void OnVirtualKeyboardCancel()
+		{
+			using func_t = decltype(&SPECIALMenu::OnVirtualKeyboardCancel);
+			static REL::Relocation<func_t> func{ REL::VariantID(1514457, 2223009, 0xBCA080) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		bool          unkE0;   // E0
 		std::uint64_t unkE8;   // E8
@@ -5542,4 +5693,25 @@ namespace RE
 		};
 		static_assert(sizeof(RemapHandler) == 0x60);
 	}
+
+	/**
+	 * A message box of the engine's own code, with fixed texts for its buttons.
+	 */
+	class BGSMessageBox
+	{
+	public:
+		/**
+		 * Asks a question in a box. The low four bits of a_type are as for the system's MessageBox: 3 (yes, no, yes to
+		 * all) and 4 (yes, no) show the game's own message box, and the call returns 1 at once; 0 and 2 show the
+		 * system's, with a_caption as its title, and return its answer. What follows the caption isn't read. In the
+		 * engine it is a constructor of BGSMessageBox; the name is ours.
+		 */
+		template <class... Args>
+		[[nodiscard]] static std::int32_t Show(std::uint32_t a_type, const char* a_text, const char* a_caption, Args... a_args)
+		{
+			using func_t = std::int32_t (*)(std::uint32_t, const char*, const char*, ...);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1547437, 2227231) };  // VR: checked
+			return func(a_type, a_text, a_caption, a_args...);
+		}
+	};
 }

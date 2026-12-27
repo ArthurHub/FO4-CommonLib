@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSShaderUtil.h"
 #include "RE/Bethesda/ImageSpaceData.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiRect.h"
@@ -7,6 +8,8 @@
 
 namespace RE
 {
+	class ImageSpaceEffectParam;
+
 	class BSTriShape;
 	class ImageSpaceEffect;
 
@@ -427,6 +430,36 @@ namespace RE
 			using func_t = decltype(&ImageSpaceManager::SetLUTData);
 			static REL::Relocation<func_t> func{ REL::VariantID(1331100, 2316617, 0x27B0E60) };  // VR: tested
 			return func(this, a_data);
+		}
+
+		/**
+		 * Draws one image space effect from a render target into another.
+		 */
+		void RenderEffect(ImageSpaceEffect* a_effect, std::uint32_t a_source, std::uint32_t a_target, ImageSpaceEffectParam* a_param)
+		{
+			using func_t = decltype(&ImageSpaceManager::RenderEffect);
+			static REL::Relocation<func_t> func{ REL::VariantID(325252, 2316595, 0) };  // VR: broken (one argument more there)
+			return func(this, a_effect, a_source, a_target, a_param);
+		}
+
+		/**
+		 * FO4VR's RenderEffect between two render targets.
+		 */
+		void RenderEffectVR(ImageSpaceEffect* a_effect, BSShaderUtil::SceneRenderState* a_state, std::uint32_t a_source, std::uint32_t a_target, ImageSpaceEffectParam* a_param)
+		{
+			using func_t = decltype(&ImageSpaceManager::RenderEffectVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27B01A0) };  // VR: checked
+			return func(this, a_effect, a_state, a_source, a_target, a_param);
+		}
+
+		/**
+		 * Makes the image space effects, once as the renderer starts.
+		 */
+		void InitEffects()
+		{
+			using func_t = decltype(&ImageSpaceManager::InitEffects);
+			static REL::Relocation<func_t> func{ REL::VariantID(889489, 2316625, 0x27B1730) };  // VR: checked
+			return func(this);
 		}
 
 		// members

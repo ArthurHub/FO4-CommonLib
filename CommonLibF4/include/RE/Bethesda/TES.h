@@ -52,6 +52,41 @@ namespace RE
 	struct PositionPlayerEvent;
 
 	// The game's world manager: the cells around the player and the world they are in.
+	/**
+	 * Loads the exterior cells around the player, on its own thread. Its fields are not mapped.
+	 */
+	class ExteriorCellLoader
+	{
+	public:
+		/**
+		 * A cell to load. An interior has pCell only, an exterior its world and its place in the grid.
+		 */
+		struct CELL_LOAD_DATA
+		{
+		public:
+			// members
+			TESWorldSpace* world;     // 00
+			TESObjectCELL* cell;      // 08
+			std::int32_t   x;         // 10
+			std::int32_t   y;         // 14
+			std::uint32_t  state;     // 18
+			bool           full3D;    // 1C
+			bool           interior;  // 1D
+			bool           preload;   // 1E
+		};
+		static_assert(sizeof(CELL_LOAD_DATA) == 0x20);
+
+		/**
+		 * Finds or makes the cell and loads its records, its land and its 3D.
+		 */
+		static void LoadCellData(CELL_LOAD_DATA& a_data)
+		{
+			using func_t = decltype(&ExteriorCellLoader::LoadCellData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1133249, 2199881) };  // VR: checked
+			return func(a_data);
+		}
+	};
+
 	class __declspec(novtable) TES :
 		public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>,  // 000
 		public BSTEventSink<PositionPlayerEvent>                       // 008
@@ -441,6 +476,16 @@ namespace RE
 		{
 			static REL::Relocation<bool*> data{ REL::VariantID(299698, 2689033, 0x5932343, 4796319) };  // VR: tested
 			return *data;
+		}
+
+		/**
+		 * Moves the grid of loaded cells to where the player is, when a shift waits for it.
+		 */
+		void HandleQueuedLoadedAreaShift()
+		{
+			using func_t = decltype(&TES::HandleQueuedLoadedAreaShift);
+			static REL::Relocation<func_t> func{ REL::VariantID(431181, 2192025, 0xF5DE0) };  // VR: checked
+			return func(this);
 		}
 
 		// members

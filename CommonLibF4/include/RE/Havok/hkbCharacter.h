@@ -9,6 +9,8 @@
 
 namespace RE
 {
+	class hkbCharacter;
+
 	class hkaBoneAttachment;
 	class hkaMirroredSkeleton;
 	class hkaSkeleton;
@@ -64,6 +66,16 @@ namespace RE
 	class hkbContext
 	{
 	public:
+		/**
+		 * The constructor. a_physics and a_attachments may be null.
+		 */
+		[[nodiscard]] hkbContext* ctor(hkbCharacter* a_character, hkbPhysicsInterface* a_physics, hkbAttachmentManager* a_attachments)
+		{
+			using func_t = decltype(&hkbContext::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1381136, 2258328) };  // VR: checked
+			return func(this, a_character, a_physics, a_attachments);
+		}
+
 		// members
 		hkbCharacter*                 character;                 // 00
 		hkbBehaviorGraph*             rootBehavior;              // 08

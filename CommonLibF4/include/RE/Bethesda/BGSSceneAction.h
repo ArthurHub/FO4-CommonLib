@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class TESTopicInfo;
+
 	class Actor;
 	class BGSLoadFormBuffer;
 	class BGSSaveFormBuffer;
@@ -266,4 +268,14 @@ namespace RE
 		BSTArray<TESPackage*> packages;          // 28
 	};
 	static_assert(sizeof(BGSSceneActionPackage) == 0x40);
+
+	/**
+	 * Puts the color of a speech challenge's difficulty on one of the player's four choices.
+	 */
+	inline void EvaluateSpeechChallengeText(TESTopicInfo* a_info, std::uint8_t a_index, TESTopicInfo* a_challenge, TESQuest* a_quest)
+	{
+		using func_t = decltype(&EvaluateSpeechChallengeText);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1351129, 2196828) };  // VR: checked
+		return func(a_info, a_index, a_challenge, a_quest);
+	}
 }

@@ -14,6 +14,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hclWorld };
 		static constexpr auto VTABLE{ VTABLE::hclWorld };
 
+		/**
+		 * Queues the simulation of the world's cloths for a step of a_timeStep seconds.
+		 */
+		void addClothJobs(void* a_jobQueue, std::int32_t a_unk2, float a_timeStep, void* a_unk4, void* a_jobs)
+		{
+			using func_t = decltype(&hclWorld::addClothJobs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1469635, 2278751) };  // VR: checked
+			return func(this, a_jobQueue, a_unk2, a_timeStep, a_unk4, a_jobs);
+		}
+
 		// members
 		std::uint8_t unk10[0x90];  // 10
 	};

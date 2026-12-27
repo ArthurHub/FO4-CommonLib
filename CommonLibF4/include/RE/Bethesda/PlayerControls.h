@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BGSDefaultObjectManager.h"
 #include "RE/Bethesda/BSInputEventReceiver.h"
 #include "RE/Bethesda/BSInputEventUser.h"
 #include "RE/Bethesda/BSPointerHandle.h"
@@ -14,6 +15,8 @@
 
 namespace RE
 {
+	class TESObjectREFR;
+
 	class MenuModeChangeEvent;
 	class MenuOpenCloseEvent;
 	class QuickContainerStateEvent;
@@ -343,6 +346,27 @@ namespace RE
 			using func_t = decltype(&AttackBlockHandler::HandleRightAttackEvent);
 			static REL::Relocation<func_t> func{ REL::VariantID(300076, 2234896, 0xFCB100) };  // VR: tested
 			return func(this, a_event);
+		}
+
+		/**
+		 * Takes the sights up when **a_pressed is set and down when it isn't. HandleLeftAttackEvent's own lambda. The
+		 * name is ours.
+		 */
+		static void HandleAimPress(const bool* const* a_pressed)
+		{
+			using func_t = decltype(&AttackBlockHandler::HandleAimPress);
+			static REL::Relocation<func_t> func{ REL::VariantID(199244, 2234843, 0xFC4660) };  // VR: checked
+			return func(a_pressed);
+		}
+
+		/**
+		 * Starts a power attack when the button has been held long enough, and again after each further delay.
+		 */
+		void HandlePowerAttacks(float a_heldSeconds)
+		{
+			using func_t = decltype(&AttackBlockHandler::HandlePowerAttacks);
+			static REL::Relocation<func_t> func{ REL::VariantID(659734, 2234895, 0xFCB060) };  // VR: checked
+			return func(this, a_heldSeconds);
 		}
 
 		// members
@@ -737,4 +761,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ToggleRunHandler };
 	};
 	static_assert(sizeof(ToggleRunHandler) == 0x20);
+
+	/**
+	 * The animations each kind of input source starts. Its fields are not mapped.
+	 */
+	class SourceActionMap
+	{
+	public:
+		/**
+		 * Makes a reference perform one of the default actions. False when none of its idles can play.
+		 */
+		[[nodiscard]] static bool DoAction(TESObjectREFR* a_ref, DEFAULT_OBJECT a_action)
+		{
+			using func_t = decltype(&SourceActionMap::DoAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(816575, 2226114) };  // VR: checked
+			return func(a_ref, a_action);
+		}
+	};
 }

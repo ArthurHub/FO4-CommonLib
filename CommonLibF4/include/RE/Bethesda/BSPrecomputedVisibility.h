@@ -1,9 +1,15 @@
 #pragma once
 
+#include "RE/Bethesda/BSPreCulledObjects.h"
+#include "RE/Bethesda/BSResource/BSResourceEnums.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/IOTask.h"
+#include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
 {
+	class NiCamera;
+
 	class NiAVObject;
 }
 
@@ -52,7 +58,169 @@ namespace RE::BSPrecomputedVisibility
 			static REL::Relocation<func_t> func{ REL::RelocationID(708710, 2317378) };  // VR: tested
 			return func(this, a_cellID);
 		}
+
+		/**
+		 * Starts the jobs that ask what a camera sees; DoQuery waits for them.
+		 */
+		void LaunchQuery(NiCamera* a_camera)
+		{
+			using func_t = decltype(&MultiCellVisibilityData::LaunchQuery);
+			static REL::Relocation<func_t> func{ REL::VariantID(1276848, 2317367, 0x277CDB0) };  // VR: checked
+			return func(this, a_camera);
+		}
+
+		/**
+		 * Gives the objects a camera sees by the cells' precomputed visibility, those whose shadow it sees, and those
+		 * the rain map needs: the static ones by their IDs, the moving ones in lists of the culling's. False without
+		 * visibility data.
+		 */
+		[[nodiscard]] bool DoQuery(NiCamera* a_camera, BSTArray<std::uint32_t>& a_visibleIDs, void* a_visibleObjects, bool a_shadow, const NiPoint3& a_lightDirection, float a_shadowFar, BSTArray<std::uint32_t>& a_shadowIDs, void* a_shadowObjects, bool a_rain, const NiPoint3& a_rainDirection, float a_rainFar, BSTArray<std::uint32_t>& a_rainIDs, void* a_rainObjects)
+		{
+			using func_t = decltype(&MultiCellVisibilityData::DoQuery);
+			static REL::Relocation<func_t> func{ REL::VariantID(903843, 2317368, 0) };  // VR: broken (other arguments there)
+			return func(this, a_camera, a_visibleIDs, a_visibleObjects, a_shadow, a_lightDirection, a_shadowFar, a_shadowIDs, a_shadowObjects, a_rain, a_rainDirection, a_rainFar, a_rainIDs, a_rainObjects);
+		}
+
+		/**
+		 * The constructor.
+		 */
+		[[nodiscard]] MultiCellVisibilityData* ctor()
+		{
+			using func_t = decltype(&MultiCellVisibilityData::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1068766, 2317361) };  // VR: checked
+			return func(this);
+		}
 	};
+
+	/**
+	 * A job's part of the question what the camera sees.
+	 */
+	struct BackgroundQuery
+	{
+	public:
+		/**
+		 * The job: asks for its part of the view. The name is ours.
+		 */
+		static void Run(BackgroundQuery* a_query)
+		{
+			using func_t = decltype(&BackgroundQuery::Run);
+			static REL::Relocation<func_t> func{ REL::VariantID(868835, 2317385, 0x27871A0) };  // VR: checked
+			return func(a_query);
+		}
+
+		/**
+		 * The deleting destructor: with bit 0 it frees the memory, with bit 1 the object is an array.
+		 */
+		[[nodiscard]] void* dtor(std::uint32_t a_flags)
+		{
+			using func_t = decltype(&BackgroundQuery::dtor);
+			static REL::Relocation<func_t> func{ REL::VariantID(1396211, 2317433, 0x27854D0) };  // VR: checked
+			return func(this, a_flags);
+		}
+
+		// members
+		std::uint8_t   query[0x19000];    // 00000 - an Umbra::Query
+		std::uint8_t   transform[0x200];  // 19000 - the camera's matrices for the library
+		std::uint32_t* visibleBits;       // 19200 - a bit for each object
+		void*          occlusionBuffer;   // 19208 - an Umbra::OcclusionBuffer
+		std::int32_t   error;             // 19210 - 0 for success
+		std::uint32_t  part;              // 19214 - which part of the view this one looks at
+		std::int32_t   objectCount;       // 19218
+	};
+	static_assert(sizeof(BackgroundQuery) == 0x19220);
+
+	/**
+	 * The resource database of the cells' precomputed visibility files.
+	 */
+	namespace BSVisDB
+	{
+		/**
+		 * Loads a cell's precomputed visibility file, unless it is loaded, and waits for it. a_handle is the
+		 * database's handle, 8 bytes that begin as zero.
+		 */
+		[[nodiscard]] inline BSResource::ErrorCode Demand(const char* a_path, void* a_handle)
+		{
+			using func_t = decltype(&Demand);
+			static REL::Relocation<func_t> func{ REL::RelocationID(51152, 2318167) };  // VR: checked
+			return func(a_path, a_handle);
+		}
+
+		/**
+		 * Demand without the wait: the handle is filled in when the file is there.
+		 */
+		[[nodiscard]] inline BSResource::ErrorCode Request(const char* a_path, void* a_handle, std::uint32_t a_priority)
+		{
+			using func_t = decltype(&Request);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1474803, 2318165) };  // VR: checked
+			return func(a_path, a_handle, a_priority);
+		}
+	}
+
+	/**
+	 * An object to test, with its bound.
+	 */
+	struct VisibilityRenderData
+	{
+	public:
+		// members
+		NiPoint3                         center;  // 00
+		float                            radius;  // 0C
+		BSPreCulledObjects::ObjectRecord record;  // 10
+	};
+	static_assert(sizeof(VisibilityRenderData) == 0x20);
+
+	/**
+	 * Whether a box is visible in the shadow query's occlusion buffer, whose type isn't mapped.
+	 */
+	[[nodiscard]] inline bool TestShadowCasterAABB(void* a_query, const NiPoint3& a_min, const NiPoint3& a_max)
+	{
+		using func_t = decltype(&TestShadowCasterAABB);
+		static REL::Relocation<func_t> func{ REL::VariantID(904323, 2319607, 0x28E9630) };  // VR: checked
+		return func(a_query, a_min, a_max);
+	}
+
+	/**
+	 * Whether a shape below a fade node is visible: TestDynamicObject's call for each. a_functor holds what that
+	 * call has set up. FO4VR has another query.
+	 */
+	[[nodiscard]] inline bool TestFadeNodeGeometry(void* a_functor, const VisibilityRenderData& a_object)
+	{
+		using func_t = decltype(&TestFadeNodeGeometry);
+		static REL::Relocation<func_t> func{ REL::VariantID(1379163, 2317408, 0) };  // VR: broken (other arguments there)
+		return func(a_functor, a_object);
+	}
+
+	/**
+	 * The same for TestDynamicShadowCaster. FO4VR has another query.
+	 */
+	[[nodiscard]] inline bool TestFadeNodeShadowCasterGeometry(void* a_functor, const VisibilityRenderData& a_object)
+	{
+		using func_t = decltype(&TestFadeNodeShadowCasterGeometry);
+		static REL::Relocation<func_t> func{ REL::VariantID(287701, 2317410, 0) };  // VR: broken (VR has none)
+		return func(a_functor, a_object);
+	}
+
+	/**
+	 * Whether an object that isn't part of the precomputed visibility can be seen this frame. a_occlusionBuffer is
+	 * the visibility library's; a_visible gets the shapes that are seen, a_bounds their boxes, both may be null.
+	 * FO4VR has another query.
+	 */
+	[[nodiscard]] inline bool TestDynamicObject(NiCamera* a_camera, NiAVObject* a_object, void* a_occlusionBuffer, bool a_updateFadeNodes, BSTArray<BSPreCulledObjects::ObjectRecord>* a_visible, void* a_bounds)
+	{
+		using func_t = decltype(&TestDynamicObject);
+		static REL::Relocation<func_t> func{ REL::VariantID(548073, 2317412, 0) };  // VR: broken (other arguments there)
+		return func(a_camera, a_object, a_occlusionBuffer, a_updateFadeNodes, a_visible, a_bounds);
+	}
+
+	/**
+	 * The same for a shadow caster. FO4VR has another query.
+	 */
+	[[nodiscard]] inline bool TestDynamicShadowCaster(NiCamera* a_camera, NiAVObject* a_object, void* a_shadowCuller, bool a_updateFadeNodes, BSTArray<BSPreCulledObjects::ObjectRecord>* a_visible, void* a_bounds)
+	{
+		using func_t = decltype(&TestDynamicShadowCaster);
+		static REL::Relocation<func_t> func{ REL::VariantID(904058, 2317414, 0) };  // VR: broken (VR has none)
+		return func(a_camera, a_object, a_shadowCuller, a_updateFadeNodes, a_visible, a_bounds);
+	}
 }
 
 namespace RE
@@ -79,5 +247,111 @@ namespace RE
 			std::uint8_t unk40[0x28];  // 40
 		};
 		static_assert(sizeof(MultiCellVisibilityData::TomeCollectionBuildTask) == 0x68);
+	}
+
+	/**
+	 * The library that answers the precomputed visibility's queries.
+	 */
+	namespace Umbra
+	{
+
+		/**
+		 * The depth the visibility library has drawn the scene's occluders with. Its fields are not mapped.
+		 */
+		class OcclusionBuffer
+		{
+		public:
+			/**
+			 * Whether a box may be seen past the occluders: 0 when it is hidden. With bit 0 of a_flags a result of 3 says
+			 * that nothing covers any of it.
+			 */
+			[[nodiscard]] std::uint32_t TestAABBVisibility(const NiPoint3& a_min, const NiPoint3& a_max, std::uint32_t a_flags, float* a_contribution)
+			{
+				using func_t = decltype(&OcclusionBuffer::TestAABBVisibility);
+				static REL::Relocation<func_t> func{ REL::VariantID(29920, 2319633, 0x28F1000) };  // VR: checked
+				return func(this, a_min, a_max, a_flags, a_contribution);
+			}
+
+			/**
+			 * The constructor. The game gives it 0x10800 bytes.
+			 */
+			[[nodiscard]] OcclusionBuffer* ctor()
+			{
+				using func_t = decltype(&OcclusionBuffer::ctor);
+				static REL::Relocation<func_t> func{ REL::VariantID(844204, 2319557, 0x28E0420) };  // VR: checked
+				return func(this);
+			}
+		};
+
+		/**
+		 * A query of the visibility library. Its fields are not mapped.
+		 */
+		class QueryExt
+		{
+		public:
+			/**
+			 * Fills the shadow culler with what the camera sees, so that casters whose shadow falls elsewhere are left
+			 * out. 0 for success.
+			 */
+			[[nodiscard]] std::int32_t queryShadowCullerInternal(void* a_culler, const void* a_visibility, const void* a_camera, const NiPoint3& a_lightDirection, const void* a_receivers, std::int32_t a_receiverCount, const float* a_maxDistance, std::int32_t a_flags, const void* a_cascades, std::int32_t a_cascadeCount)
+			{
+				using func_t = decltype(&QueryExt::queryShadowCullerInternal);
+				static REL::Relocation<func_t> func{ REL::RelocationID(507955, 2319587) };  // VR: checked
+				return func(this, a_culler, a_visibility, a_camera, a_lightDirection, a_receivers, a_receiverCount, a_maxDistance, a_flags, a_cascades, a_cascadeCount);
+			}
+		};
+
+		/**
+		 * A camera's matrices for the visibility library. Its fields are not mapped.
+		 */
+		class CameraTransform
+		{
+		public:
+			/**
+			 * The constructor.
+			 */
+			[[nodiscard]] CameraTransform* ctor()
+			{
+				using func_t = decltype(&CameraTransform::ctor);
+				static REL::Relocation<func_t> func{ REL::VariantID(66055, 2319545, 0x28DF490) };  // VR: checked
+				return func(this);
+			}
+		};
+
+		/**
+		 * The work space of a question to the visibility library. Its fields are not mapped.
+		 */
+		class Query
+		{
+		public:
+			/**
+			 * The constructor for a question without data yet. The game gives it 0x19000 bytes, aligned to 16. 1.10.163
+			 * has it inlined.
+			 */
+			[[nodiscard]] Query* ctor()
+			{
+				using func_t = decltype(&Query::ctor);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 2319564, 0) };  // VR: broken (VR has none)
+				return func(this);
+			}
+		};
+
+		/**
+		 * Which parts of the shadow map the camera needs. Its fields are not mapped.
+		 */
+		class ReceiverMask
+		{
+		public:
+			/**
+			 * Marks where on the shadow map a box the camera sees gets shadows. False when it lies outside. The name is
+			 * ours.
+			 */
+			[[nodiscard]] bool AddReceiver(const NiPoint3& a_min, const NiPoint3& a_max)
+			{
+				using func_t = decltype(&ReceiverMask::AddReceiver);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 2319582, 0) };  // VR: broken (VR has none)
+				return func(this, a_min, a_max);
+			}
+		};
 	}
 }

@@ -268,6 +268,99 @@ namespace RE
 			return func();
 		}
 
+		/**
+		 * Waits until the job lists the main thread has handed over are done. The name is ours.
+		 */
+		static void WaitForJobs()
+		{
+			using func_t = decltype(&Main::WaitForJobs);
+			static REL::Relocation<func_t> func{ REL::VariantID(790315, 2227538, 0xD04460) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The interface's job of a frame: gives it the input and its messages and moves the menus on. The name is
+		 * ours.
+		 */
+		static void UpdateUI()
+		{
+			using func_t = decltype(&Main::UpdateUI);
+			static REL::Relocation<func_t> func{ REL::VariantID(1453703, 2227547, 0xD08150) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The job that finds what the player aims at and what the player can activate. The name is ours.
+		 */
+		static void UpdatePlayerPick()
+		{
+			using func_t = decltype(&Main::UpdatePlayerPick);
+			static REL::Relocation<func_t> func{ REL::VariantID(787300, 2227564, 0xD04AF0) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Makes TES, the loaded world, once at the start of the game. The first argument, Main, isn't read.
+		 */
+		static void InitTES(void* a_unused, NiNode* a_objectRoot)
+		{
+			using func_t = decltype(&Main::InitTES);
+			static REL::Relocation<func_t> func{ REL::RelocationID(708657, 2228911) };  // VR: checked
+			return func(a_unused, a_objectRoot);
+		}
+
+		/**
+		 * Runs the jobs that cull the rooms and portals of the player's cell, while the frame is idle.
+		 */
+		static void OnIdle_MultiBoundCulling()
+		{
+			using func_t = decltype(&Main::OnIdle_MultiBoundCulling);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1013897, 2228923) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Moves the grass and the leaves the actors walk through, while the frame is idle.
+		 */
+		void OnIdle_UpdateVegetationCollisions()
+		{
+			using func_t = decltype(&Main::OnIdle_UpdateVegetationCollisions);
+			static REL::Relocation<func_t> func{ REL::VariantID(876338, 2228934, 0xD85410) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The part of the frame before the draw: the sky, the cameras, the first person, the lists of what is drawn.
+		 * Main::Swap passes 0.
+		 */
+		void DrawWorld_PreRender(std::int32_t a_destination)
+		{
+			using func_t = decltype(&Main::DrawWorld_PreRender);
+			static REL::Relocation<func_t> func{ REL::VariantID(378257, 2228974, 0xD88F90) };  // VR: checked
+			return func(this, a_destination);
+		}
+
+		/**
+		 * Moves the camera along a recorded path while the settings of [CameraPath] ask for it: a developer's tool.
+		 */
+		static void RunCameraPath()
+		{
+			using func_t = decltype(&Main::RunCameraPath);
+			static REL::Relocation<func_t> func{ REL::VariantID(635170, 2228936, 0xD85960) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Draws the frozen world behind a menu that stops the game: the first frame is kept, blurred, and shown again
+		 * until the menu closes. False when no menu asks for it.
+		 */
+		[[nodiscard]] bool DrawGamePause()
+		{
+			using func_t = decltype(&Main::DrawGamePause);
+			static REL::Relocation<func_t> func{ REL::VariantID(572620, 2228977, 0xD89DA0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<BSTTuple<float, BSPointerHandle<Actor>>> sortedVisibleHighActors;      // 08
 		std::uint32_t                                     localMapRenderDelay;          // 20

@@ -11,6 +11,8 @@
 
 namespace RE
 {
+	class NiBound;
+
 	enum class EDGE_EXTRA_INFO_TYPE
 	{
 		kInvalid = -1,
@@ -392,6 +394,22 @@ namespace RE
 		std::uint32_t flags;          // 10
 	};
 	static_assert(sizeof(BSNavmeshWaypoint) == 0x14);
+
+	/**
+	 * What BSNavmesh's searches fill in.
+	 */
+	namespace BSNavMeshInternal
+	{
+		/**
+		 * The edge a line crosses: the triangle, the edge's number, the place. Its fields are not mapped.
+		 */
+		struct FIEResult;
+
+		/**
+		 * The edge a moving sphere meets. Its fields are not mapped.
+		 */
+		struct FSIEResult;
+	}
 
 	class __declspec(novtable) BSNavmesh :
 		public BSIntrusiveRefCounted  // 008
@@ -1269,6 +1287,53 @@ namespace RE
 			using func_t = decltype(&BSNavmesh::ReenablePortal);
 			static REL::Relocation<func_t> func{ REL::RelocationID(128258, 2301101) };  // VR: tested
 			return func(this, a_triangle, a_edge);
+		}
+
+		/**
+		 * An angle as its cosine and sine.
+		 */
+		struct AngleSinCos
+		{
+		public:
+			// members
+			float cos;  // 0
+			float sin;  // 4
+		};
+		static_assert(sizeof(AngleSinCos) == 0x8);
+
+		/**
+		 * What FindNextSphereIntersectingEdge found.
+		 */
+		struct SphereEdgeResult
+		{
+		public:
+			// members
+			std::uint32_t type;   // 00 - 0 for nothing
+			std::int32_t  edge;   // 04 - 0 to 2, the triangle's
+			AngleSinCos   angle;  // 08 - where on the circle
+		};
+		static_assert(sizeof(SphereEdgeResult) == 0x10);
+
+		/**
+		 * The edge of a triangle a line leaves it by, apart from the one it came in by. The engine's name has the
+		 * misspelling.
+		 */
+		void FindInterectingEdge2(BSNavMeshInternal::FIEResult& a_result, std::uint16_t a_triangle, std::int32_t a_edge, const NiPoint3& a_from, const NiPoint3& a_to)
+		{
+			using func_t = decltype(&BSNavmesh::FindInterectingEdge2);
+			static REL::Relocation<func_t> func{ REL::RelocationID(553284, 2301061) };  // VR: checked
+			return func(this, a_result, a_triangle, a_edge, a_from, a_to);
+		}
+
+		/**
+		 * Goes around a circle from one of a triangle's edges to the next edge the circle cuts. a_direction is 0 for
+		 * clockwise, 1 for the other way.
+		 */
+		void FindNextSphereIntersectingEdge(SphereEdgeResult& a_result, std::uint16_t a_triangle, std::int32_t a_fromEdge, const AngleSinCos& a_fromAngle, std::uint32_t a_direction, const NiBound& a_circle)
+		{
+			using func_t = decltype(&BSNavmesh::FindNextSphereIntersectingEdge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1468980, 2301063) };  // VR: checked
+			return func(this, a_result, a_triangle, a_fromEdge, a_fromAngle, a_direction, a_circle);
 		}
 
 		// members

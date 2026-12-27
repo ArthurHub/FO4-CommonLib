@@ -111,6 +111,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSEffectShaderMaterial };
 		static constexpr auto VTABLE{ VTABLE::BSEffectShaderMaterial };
 
+		/**
+		 * Asks the texture database for the material's textures by their paths. What a_flag does isn't settled.
+		 */
+		void LoadTextures(bool a_flag)
+		{
+			using func_t = decltype(&BSEffectShaderMaterial::LoadTextures);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1047095, 2318776) };  // VR: checked
+			return func(this, a_flag);
+		}
+
 		// members - offsets are VR's, read from Fallout4VR.exe: Create 0x2894720 allocates 0xB0, CopyMembers
 		// 0x2894780 and BSEffectShaderProperty::LoadBinary 0x279DFC0 place the members, the draw setup 0x279E950
 		// reads baseTexture. Flat has each of them 0x10 higher, behind the larger base, and ends with envMapMinLOD.

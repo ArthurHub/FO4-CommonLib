@@ -2,6 +2,9 @@
 
 namespace RE
 {
+	class BSSoundHandle;
+	class BGSSoundDescriptorForm;
+
 	class BSIAudioEffectChain;
 
 	class BSISoundCategory;
@@ -411,4 +414,14 @@ namespace RE
 		BSISoundCategory* category{ nullptr };  // 0
 	};
 	static_assert(sizeof(BSSoundCategoryHandle) == 0x8);
+
+	/**
+	 * Plays an addon node's sound in a loop, at its 3D.
+	 */
+	inline void PlayAddonLoopingSound(BSSoundHandle& a_handle, BGSSoundDescriptorForm& a_sound, float a_volume, NiAVObject& a_object)
+	{
+		using func_t = decltype(&PlayAddonLoopingSound);
+		static REL::Relocation<func_t> func{ REL::RelocationID(160635, 2197230) };  // VR: checked
+		return func(a_handle, a_sound, a_volume, a_object);
+	}
 }

@@ -9,6 +9,11 @@
 
 namespace RE
 {
+	class NiShadeProperty;
+	class BSLeafAnimNode;
+	class NiAVObject;
+	class NiCloningProcess;
+
 	class BSCombinedTriShape;
 	class BSGeometrySegmentData;
 	class BSMergeInstancedTriShape;
@@ -145,6 +150,37 @@ namespace RE
 		[[nodiscard]] inline const RUNTIME_DATA& GetRuntimeData() const noexcept
 		{
 			return REL::RelocateMember<RUNTIME_DATA>(this, 0x120, 0x160);
+		}
+
+		/**
+		 * Puts a shader or an alpha property on the geometry, in the place of the one it had. 1.10.984 and later have
+		 * it inlined.
+		 */
+		void AttachProperty(NiShadeProperty* a_property)
+		{
+			using func_t = decltype(&BSGeometry::AttachProperty);
+			static REL::Relocation<func_t> func{ REL::RelocationID(940139, 0) };  // VR: checked
+			return func(this, a_property);
+		}
+
+		/**
+		 * The geometry's shader property, null without one. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] NiShadeProperty* QShaderProperty()
+		{
+			using func_t = decltype(&BSGeometry::QShaderProperty);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1286348, 0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Copies this geometry's members to its clone, as CreateClone does.
+		 */
+		void CopyMembers(BSGeometry* a_target, NiCloningProcess& a_cloning)
+		{
+			using func_t = decltype(&BSGeometry::CopyMembers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(343352, 2270391) };  // VR: checked
+			return func(this, a_target, a_cloning);
 		}
 
 		// members
@@ -405,6 +441,31 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSMultiStreamInstanceTriShape };
 		static constexpr auto VTABLE{ VTABLE::BSMultiStreamInstanceTriShape };
 
+		/**
+		 * A group of instances: a bound and their number. Its fields are not mapped.
+		 */
+		struct GroupHeader;
+
+		/**
+		 * Adds a group of instances, and returns its index.
+		 */
+		[[nodiscard]] std::uint32_t AddGroup(const GroupHeader& a_header, const std::uint16_t* a_instances)
+		{
+			using func_t = decltype(&BSMultiStreamInstanceTriShape::AddGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(545341, 2275767) };  // VR: checked
+			return func(this, a_header, a_instances);
+		}
+
+		/**
+		 * Adds instances to the last group. Virtual on every version.
+		 */
+		void AddInstances(std::uint32_t a_count, const std::uint16_t* a_instances)
+		{
+			using func_t = decltype(&BSMultiStreamInstanceTriShape::AddInstances);
+			static REL::Relocation<func_t> func{ REL::VariantID(572756, 2275764, 0x1D432C0) };  // VR: checked
+			return func(this, a_count, a_instances);
+		}
+
 		// members
 #if !defined(FALLOUT_CROSS_VR)
 		std::uint8_t unk170[0x40];  // 170 (VR 1B0)
@@ -639,6 +700,44 @@ namespace RE
 #elif !defined(ENABLE_FALLOUT_VR)
 	static_assert(sizeof(BSLODMultiIndexTriShape) == 0x210);
 #endif
+
+	/**
+	 * Puts many shapes together into one. Its fields are not mapped.
+	 */
+	class BSMeshCombiner
+	{
+	public:
+		/**
+		 * Adds a shape, or a part of its triangles for one level of detail. a_leaves is the leaf animation it hangs
+		 * under, a_index gets its place among the added ones; both may be null.
+		 */
+		void AddTriShape(BSTriShape* a_shape, bool a_preserveMarkers, std::uint16_t a_offset, std::uint32_t a_triangleCount, std::uint32_t a_lod, BSLeafAnimNode* a_leaves, std::uint32_t* a_index)
+		{
+			using func_t = decltype(&BSMeshCombiner::AddTriShape);
+			static REL::Relocation<func_t> func{ REL::RelocationID(797154, 2318102) };  // VR: checked
+			return func(this, a_shape, a_preserveMarkers, a_offset, a_triangleCount, a_lod, a_leaves, a_index);
+		}
+
+		/**
+		 * Makes the combined shape of everything that was added, and names it.
+		 */
+		[[nodiscard]] NiAVObject* DoCombine(const char* a_name)
+		{
+			using func_t = decltype(&BSMeshCombiner::DoCombine);
+			static REL::Relocation<func_t> func{ REL::RelocationID(635091, 2318105) };  // VR: checked
+			return func(this, a_name);
+		}
+
+		/**
+		 * Whether two shapes are drawn alike, so that they can be combined. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] static bool MaterialsCompatible(BSTriShape* a_left, BSTriShape* a_right)
+		{
+			using func_t = decltype(&BSMeshCombiner::MaterialsCompatible);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1546307, 0) };  // VR: checked
+			return func(a_left, a_right);
+		}
+	};
 }
 
 #undef BSGEOMETRY_RUNTIME_DATA_CONTENT

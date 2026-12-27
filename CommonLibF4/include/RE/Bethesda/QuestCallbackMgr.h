@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSScript/IVirtualMachine.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
 
@@ -21,6 +22,26 @@ namespace RE
 		public:
 			static constexpr auto RTTI{ RTTI::GameScript__QuestCallbackMgr };
 			static constexpr auto VTABLE{ VTABLE::GameScript__QuestCallbackMgr };
+
+			/**
+			 * Keeps a script's stack until a quest's stage is done. False when it is done already.
+			 */
+			[[nodiscard]] bool WaitForQuestStage(std::uint32_t a_stackID, std::uint32_t a_questID, std::uint32_t a_stage, BSScript::IVirtualMachine* a_vm)
+			{
+				using func_t = decltype(&QuestCallbackMgr::WaitForQuestStage);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1302675, 2250898) };  // VR: checked
+				return func(this, a_stackID, a_questID, a_stage, a_vm);
+			}
+
+			/**
+			 * Keeps a script's stack until a quest has started. a_setStage sets a_stage then.
+			 */
+			void WaitForQuestStartImpl(std::uint32_t a_questID, bool a_setStage, std::uint32_t a_stage, std::uint32_t a_stackID, BSScript::IVirtualMachine* a_vm)
+			{
+				using func_t = decltype(&QuestCallbackMgr::WaitForQuestStartImpl);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1186741, 2250906) };  // VR: checked
+				return func(this, a_questID, a_setStage, a_stage, a_stackID, a_vm);
+			}
 
 			// members
 			std::uint8_t unk19[0xAF];  // 19

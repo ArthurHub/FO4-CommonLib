@@ -101,6 +101,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Takes over another schedule. Nothing happens for null.
+		 */
+		void Copy(PackageSchedule* a_other)
+		{
+			using func_t = decltype(&PackageSchedule::Copy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(704311, 2211946) };  // VR: checked
+			return func(this, a_other);
+		}
+
 		// members
 		PACK_SCHED_DATA psData;  // 0
 	};
@@ -233,6 +243,16 @@ namespace RE
 			using func_t = decltype(&TESPackage::CalculateProcedureType);
 			static REL::Relocation<func_t> func{ REL::RelocationID(851375, 2211735) };  // VR: tested
 			return func(this, a_ref);
+		}
+
+		/**
+		 * Whether the package is of a type that interrupts another one.
+		 */
+		[[nodiscard]] bool IsInterruptPackage()
+		{
+			using func_t = decltype(&TESPackage::IsInterruptPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1383213, 2211734) };  // VR: checked
+			return func(this);
 		}
 
 		// members

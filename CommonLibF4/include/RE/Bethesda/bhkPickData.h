@@ -51,9 +51,13 @@
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpCollisionResult.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class CFilter;
+	class TESObjectREFR;
+
 	/// bhkPickData — raycast query parameters and results.
 	///
 	/// Memory layout: 0xE0 bytes (heap-allocated via F4_HEAP_REDEFINE_NEW).
@@ -172,6 +176,16 @@ namespace RE
 		bhkPickData(const bhkPickData&) = delete;
 		bhkPickData& operator=(const bhkPickData&) = delete;
 
+		/**
+		 * The constructor for a ray from one point to another, in game units.
+		 */
+		[[nodiscard]] bhkPickData* ctor(CFilter a_filter, const NiPoint3& a_from, const NiPoint3& a_to)
+		{
+			using func_t = decltype(&bhkPickData::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(884870, 2192211) };  // VR: checked
+			return func(this, a_filter, a_from, a_to);
+		}
+
 		// members
 		std::uint64_t       raycastFlags;     // 00 — raycast configuration flags
 		std::uint16_t       raycastMode;      // 08 — query mode (single/all hits)
@@ -196,4 +210,23 @@ namespace RE
 	static_assert(sizeof(bhkPickData) == 0xE0);
 	static_assert(offsetof(bhkPickData, result) == 0x60);
 	static_assert(offsetof(bhkPickData, world) == 0xC0);
+
+	/**
+	 * Finds the height of the ground at a point by casting a small sphere down: the pathing grid's builder uses it.
+	 * Its fields are not mapped.
+	 */
+	class HeightFieldCaster
+	{
+	public:
+		/**
+		 * Moves a_point down to what the sphere hits: the hit's reference and material, and a_strayed for a reference
+		 * that belongs elsewhere. False when nothing is hit. The engine's operator().
+		 */
+		[[nodiscard]] bool Cast(NiPoint3A& a_point, NiPointer<TESObjectREFR>& a_ref, std::uint16_t& a_material, bool& a_strayed)
+		{
+			using func_t = decltype(&HeightFieldCaster::Cast);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1132802, 2189438) };  // VR: checked
+			return func(this, a_point, a_ref, a_material, a_strayed);
+		}
+	};
 };

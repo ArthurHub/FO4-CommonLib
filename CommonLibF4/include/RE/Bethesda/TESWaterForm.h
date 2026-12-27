@@ -11,6 +11,8 @@
 
 namespace RE
 {
+	class TESObjectCELL;
+
 	class BSCullingProcess;
 	class BSMultiBoundNode;
 	class NiNode;
@@ -352,4 +354,21 @@ namespace RE
 		NiPointer<NiAVObject>                     defaultDisplacementWaterObject;  // 120
 	};
 	static_assert(offsetof(TESWaterSystem, lock) == 0x118);
+
+	/**
+	 * The game's splitting of a cell's water into culled pieces. Its fields are not mapped.
+	 */
+	class BGSAutoWater
+	{
+	public:
+		/**
+		 * Makes the bounds a cell's water is culled by, as the cell is attached.
+		 */
+		void GenerateMultibounds(TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&BGSAutoWater::GenerateMultibounds);
+			static REL::Relocation<func_t> func{ REL::RelocationID(442274, 2213814) };  // VR: checked
+			return func(this, a_cell);
+		}
+	};
 }

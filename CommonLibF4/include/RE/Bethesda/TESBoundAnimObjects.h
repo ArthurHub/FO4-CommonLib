@@ -6,6 +6,7 @@
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/FormComponents.h"
 #include "RE/Bethesda/TESBoundObjects.h"
 #include "RE/Bethesda/TESCondition.h"
@@ -15,6 +16,9 @@
 
 namespace RE
 {
+	class BipedAnim;
+	class BGSObjectInstance;
+
 	class Actor;
 
 	enum class CREATURE_SOUND;
@@ -917,6 +921,59 @@ namespace RE
 			using func_t = decltype(&TESNPC::GetChargenModelName);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1493791, 2207383) };  // VR: tested
 			return func(a_name, a_size, a_model, a_female);
+		}
+
+		/**
+		 * The scale of each bone below a_root for a body of this weight (thin, muscular, large), the NPC's own when
+		 * a_weight is null. a_scales is made when it is null; a bone of scale 1 isn't in it.
+		 */
+		void FillBoneScaleMap(NiAVObject* a_root, BSTHashMap<BSFixedString, NiPoint3>*& a_scales, const NiPoint3* a_weight)
+		{
+			using func_t = decltype(&TESNPC::FillBoneScaleMap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1091278, 2207360) };  // VR: checked
+			return func(this, a_root, a_scales, a_weight);
+		}
+
+		/**
+		 * The color of the body's skin, from the skin tone among the face's tints or from a_skinTone, and the NPC
+		 * keeps it. An NPC with a baked face returns the one it has unless a_force is set. The last flag isn't read.
+		 */
+		void CalculateBodyTintColor(NiColorA& a_color, BGSCharacterTint::Entry* a_skinTone, bool a_force, bool a_unk4)
+		{
+			using func_t = decltype(&TESNPC::CalculateBodyTintColor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(134537, 2207435) };  // VR: checked
+			return func(this, a_color, a_skinTone, a_force, a_unk4);
+		}
+
+		/**
+		 * Puts the NPC's skin and what it wears into a biped. One that has parts already is left alone unless a_force
+		 * is set.
+		 */
+		void InitParts(TESObjectREFR* a_ref, BSTSmartPointer<BipedAnim>& a_biped, bool a_force)
+		{
+			using func_t = decltype(&TESNPC::InitParts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1336090, 2207452) };  // VR: checked
+			return func(this, a_ref, a_biped, a_force);
+		}
+
+		/**
+		 * Puts one worn thing into a biped: an armor, a weapon, a light or ammunition. False for anything else.
+		 */
+		[[nodiscard]] bool InitWornObject(BSTSmartPointer<BipedAnim>& a_biped, BGSObjectInstance& a_object)
+		{
+			using func_t = decltype(&TESNPC::InitWornObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1374346, 2207455) };  // VR: checked
+			return func(this, a_biped, a_object);
+		}
+
+		/**
+		 * Sets how strongly the face's bone morphs act: kept in a table beside the NPC, for a value that isn't 1.
+		 */
+		void SetFacialBoneMorphIntensity(float a_intensity)
+		{
+			using func_t = decltype(&TESNPC::SetFacialBoneMorphIntensity);
+			static REL::Relocation<func_t> func{ REL::VariantID(1256673, 2207415, 0x59F710) };  // VR: checked
+			return func(this, a_intensity);
 		}
 
 		// members

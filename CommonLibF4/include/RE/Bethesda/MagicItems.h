@@ -9,6 +9,8 @@
 
 namespace RE
 {
+	class TESFile;
+
 	class EffectItem;
 
 	class ActorValueOwner;
@@ -225,6 +227,17 @@ namespace RE
 		{
 			static REL::Relocation<EffectItem**> data{ REL::VariantID(902242, 2688964, 0x5931FB0, 4796254) };  // VR: checked
 			return *data;
+		}
+
+		/**
+		 * Reads one effect of a spell, an enchantment or a potion from a plugin's record; a_name is for the error
+		 * messages.
+		 */
+		void LoadEffectItemList(TESFile* a_file, const char* a_name)
+		{
+			using func_t = decltype(&MagicItem::LoadEffectItemList);
+			static REL::Relocation<func_t> func{ REL::VariantID(282300, 2189830, 0x78A30) };  // VR: checked
+			return func(this, a_file, a_name);
 		}
 
 		// members

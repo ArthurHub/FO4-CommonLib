@@ -409,6 +409,21 @@ namespace RE
 			return func(this, a_point);
 		}
 
+		/**
+		 * Which of an actor's aim controllers has the say: the one with the higher priority. Its values are not mapped.
+		 */
+		enum class PRIORITY : std::uint32_t;
+
+		/**
+		 * The constructor, which adds the controller to its combat controller.
+		 */
+		[[nodiscard]] CombatAimController* ctor(CombatController* a_controller, PRIORITY a_priority)
+		{
+			using func_t = decltype(&CombatAimController::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(998485, 2237311) };  // VR: checked
+			return func(this, a_controller, a_priority);
+		}
+
 		// members
 		CombatController* controller;       // 10
 		NiPoint3          aimPoint;         // 18 - set by SetAim
@@ -484,6 +499,16 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::CombatProjectileAimController };
 		static constexpr auto VTABLE{ VTABLE::CombatProjectileAimController };
+
+		/**
+		 * Tells the controller that the actor begins to shoot, which starts its time on the target again.
+		 */
+		void StartFiring()
+		{
+			using func_t = decltype(&CombatProjectileAimController::StartFiring);
+			static REL::Relocation<func_t> func{ REL::RelocationID(601580, 2237371) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		std::uint8_t unk40[0x90];  // 40
@@ -967,6 +992,11 @@ namespace RE
 			return func(a_attacker, a_target);
 		}
 
+		/**
+		 * Which of a controller's target selectors is asked first. Its values are not mapped.
+		 */
+		enum class PRIORITY : std::uint32_t;
+
 		// members
 		CombatController* controller;  // 10
 		ActorHandle       target;      // 18
@@ -987,6 +1017,16 @@ namespace RE
 
 		// add
 		virtual void CalculateTargetScore();  // 09 - PDB: CombatTargetSelectorStandard::CalculateTargetScore(Actor*,CombatTarget*,CombatTargetSelectorData&)
+
+		/**
+		 * The constructor of the default selector, which every controller has.
+		 */
+		[[nodiscard]] CombatTargetSelectorStandard* ctor(CombatController* a_controller, CombatTargetSelector::PRIORITY a_priority)
+		{
+			using func_t = decltype(&CombatTargetSelectorStandard::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(730724, 2240421) };  // VR: checked
+			return func(this, a_controller, a_priority);
+		}
 
 		// members
 		std::uint8_t unk28[0x8];  // 28
@@ -1017,6 +1057,16 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::CombatTargetSelectorFixed };
 		static constexpr auto VTABLE{ VTABLE::CombatTargetSelectorFixed };
+
+		/**
+		 * The constructor: a selector that always picks one target.
+		 */
+		[[nodiscard]] CombatTargetSelectorFixed* ctor(CombatController* a_controller, Actor* a_target, CombatTargetSelector::PRIORITY a_priority)
+		{
+			using func_t = decltype(&CombatTargetSelectorFixed::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1121685, 2240438) };  // VR: checked
+			return func(this, a_controller, a_target, a_priority);
+		}
 	};
 	static_assert(sizeof(CombatTargetSelectorFixed) == 0x28);
 

@@ -44,4 +44,15 @@ namespace RE::ScreenSplatter
 		static REL::Relocation<bool*> data{ REL::VariantID(1551380, 2689668, 0x5940E40, 4796957) };  // VR: checked
 		return *data;
 	}
+
+	/**
+	 * Makes the splatters' camera and scene, when bScreenSplatterEnabled is on. The game calls it once, at the
+	 * start.
+	 */
+	inline void Init()
+	{
+		using func_t = decltype(&Init);
+		static REL::Relocation<func_t> func{ REL::VariantID(1212328, 2194784, 0x1F2980) };  // VR: checked
+		return func();
+	}
 }

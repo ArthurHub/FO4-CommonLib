@@ -10,6 +10,15 @@
 
 namespace RE
 {
+	class Actor;
+	class CombatGroup;
+	class CombatAimController;
+	class TESPackage;
+	class TESObjectREFR;
+	class BGSObjectInstance;
+	class TESForm;
+	class TESAmmo;
+
 	class CombatBehaviorController;
 	class CombatController;
 	class CombatInventory;
@@ -125,6 +134,26 @@ namespace RE
 			return func(this, a_target);
 		}
 
+		/**
+		 * Notes the time of a shot, and may have the actor say a line for it.
+		 */
+		void StartedRangedAttack()
+		{
+			using func_t = decltype(&CombatState::StartedRangedAttack);
+			static REL::Relocation<func_t> func{ REL::RelocationID(727995, 2240081) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Compares the strength of the actor's side with its enemies'. The next update writes it again.
+		 */
+		void UpdateThreatRatio()
+		{
+			using func_t = decltype(&CombatState::UpdateThreatRatio);
+			static REL::Relocation<func_t> func{ REL::RelocationID(998057, 2240103) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint8_t      unk00[0x18];  // 00 - a BSTArray
 		CombatController* controller;   // 18
@@ -139,6 +168,80 @@ namespace RE
 	static_assert(sizeof(CombatState) == 0xC0);
 	static_assert(offsetof(CombatState, fleeing) == 0x6D);
 	static_assert(offsetof(CombatState, damageTaken) == 0x78);
+
+	/**
+	 * What the combat behavior of an actor with a gun works with. Its fields are not mapped.
+	 */
+	class CombatBehaviorContextGun
+	{
+	public:
+		/**
+		 * Makes the actor begin to shoot: the animation by the way the gun fires, then its aim controller and combat
+		 * state are told. False when the animation can't play.
+		 */
+		[[nodiscard]] bool StartFiring()
+		{
+			using func_t = decltype(&CombatBehaviorContextGun::StartFiring);
+			static REL::Relocation<func_t> func{ REL::RelocationID(853454, 2216142) };  // VR: checked
+			return func(this);
+		}
+	};
+
+	/**
+	 * What the combat behavior of an actor in melee works with. Its fields are not mapped.
+	 */
+	class CombatBehaviorContextMelee
+	{
+	public:
+		/**
+		 * Computes how far each attack of what the actor holds reaches, and how long it takes, when that has changed.
+		 */
+		void CalculateAnimationData()
+		{
+			using func_t = decltype(&CombatBehaviorContextMelee::CalculateAnimationData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(891003, 2243572) };  // VR: checked
+			return func(this);
+		}
+	};
+
+	/**
+	 * The combat behavior of looking for a better weapon, armor or shield nearby. Its fields are not mapped.
+	 */
+	class CombatBehaviorFindObject
+	{
+	public:
+		/**
+		 * What a search works with: the actor, where it and its target are, the scores of what it has. Its fields are not mapped.
+		 */
+		class SearchData;
+
+		/**
+		 * Weighs a piece of armor nearby against what the actor wears.
+		 */
+		void EvaluateArmor(TESObjectREFR* a_armor, float a_distanceSquared, const SearchData& a_search)
+		{
+			using func_t = decltype(&CombatBehaviorFindObject::EvaluateArmor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1333384, 2241004) };  // VR: checked
+			return func(this, a_armor, a_distanceSquared, a_search);
+		}
+	};
+
+	/**
+	 * The combat behavior of firing a gun. Its fields are not mapped.
+	 */
+	class CombatBehaviorGunFire
+	{
+	public:
+		/**
+		 * Begins to fire, when the gun is loaded, aimed and in range. Else the behavior fails.
+		 */
+		void Enter()
+		{
+			using func_t = decltype(&CombatBehaviorGunFire::Enter);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1428184, 2216166) };  // VR: checked
+			return func(this);
+		}
+	};
 
 	/**
 	 * An actor's combat, Actor::combatController while it lasts. The actor's combat update runs it on any of the job
@@ -495,6 +598,56 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The constructor. Actor::StartCombat makes the controller and puts it on the actor.
+		 */
+		[[nodiscard]] CombatController* ctor(Actor* a_actor, CombatGroup* a_group)
+		{
+			using func_t = decltype(&CombatController::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1352385, 2216378) };  // VR: checked
+			return func(this, a_actor, a_group);
+		}
+
+		/**
+		 * Tells the controller's state of a hit, which may change its target.
+		 */
+		void DamagedByAttacker(Actor* a_attacker, float a_damage)
+		{
+			using func_t = decltype(&CombatController::DamagedByAttacker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(891038, 2216389) };  // VR: checked
+			return func(this, a_attacker, a_damage);
+		}
+
+		/**
+		 * Takes an aim controller out of the list. The next one in priority aims.
+		 */
+		void RemoveAimController(CombatAimController* a_aim)
+		{
+			using func_t = decltype(&CombatController::RemoveAimController);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1155554, 2216424) };  // VR: checked
+			return func(this, a_aim);
+		}
+
+		/**
+		 * Asks the aim controller where to aim now, and passes it to the actor.
+		 */
+		void UpdateAimLocation()
+		{
+			using func_t = decltype(&CombatController::UpdateAimLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(846840, 2216462) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Takes the combat settings of the actor's package: its combat style, its guard area.
+		 */
+		void UpdatePackageData(TESPackage* a_package)
+		{
+			using func_t = decltype(&CombatController::UpdatePackageData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(445888, 2216408) };  // VR: checked
+			return func(this, a_package);
+		}
+
 		// members
 		std::uint8_t                    unk000[0x30];        // 000 - its event source
 		BSSpinLock                      aimLock;             // 030
@@ -540,4 +693,102 @@ namespace RE
 	static_assert(offsetof(CombatController, targetSelectors) == 0x100);
 	static_assert(offsetof(CombatController, cachedActor) == 0x178);
 	static_assert(offsetof(CombatController, inactive) == 0x18C);
+
+	/**
+	 * The animations the combat behavior asks for.
+	 */
+	namespace CombatAnimation
+	{
+		/**
+		 * An animation of combat, by the index in the game's table of actions. Its values are not mapped.
+		 */
+		enum class ANIM : std::uint32_t;
+
+		/**
+		 * Makes an actor play one combat animation, by its action's default object. a_input is the ActionInput's data.
+		 * False when it can't now.
+		 */
+		[[nodiscard]] inline bool Execute(Actor* a_actor, ANIM a_animation, std::uint32_t a_input)
+		{
+			using func_t = decltype(&Execute);
+			static REL::Relocation<func_t> func{ REL::RelocationID(608040, 2237488) };  // VR: checked
+			return func(a_actor, a_animation, a_input);
+		}
+	}
+
+	/**
+	 * What actors say in combat, and how often. Its fields are not mapped.
+	 */
+	class CombatDialogueManager
+	{
+	public:
+		/**
+		 * Makes a fighting actor say a line of a dialogue type and subtype to its target. HookSites has the calls of
+		 * it a mod rewrites.
+		 */
+		[[nodiscard]] bool StartDialogue(CombatController* a_controller, std::int32_t a_type, std::int32_t a_subtype, bool a_force, float a_delay)
+		{
+			using func_t = bool (*)(CombatDialogueManager*, CombatController*, std::int32_t, std::int32_t, bool, float);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1512408, 2238049) };  // VR: checked
+			return func(this, a_controller, a_type, a_subtype, a_force, a_delay);
+		}
+
+		/**
+		 * The same for an actor that has no controller, towards a target.
+		 */
+		[[nodiscard]] bool StartDialogue(Actor* a_actor, TESObjectREFR* a_target, std::int32_t a_type, std::int32_t a_subtype, bool a_force, float a_delay)
+		{
+			using func_t = bool (*)(CombatDialogueManager*, Actor*, TESObjectREFR*, std::int32_t, std::int32_t, bool, float);
+			static REL::Relocation<func_t> func{ REL::RelocationID(966312, 2238050) };  // VR: checked
+			return func(this, a_actor, a_target, a_type, a_subtype, a_force, a_delay);
+		}
+	};
+
+	/**
+	 * What a fighting actor can attack, defend and heal with, scored for the choice of its equipment. Its fields are
+	 * not mapped.
+	 */
+	class CombatInventory
+	{
+	public:
+		/**
+		 * Adds a bow or a gun together with the ammunition it takes. False for any other pair.
+		 */
+		[[nodiscard]] bool AddCompositeItem(BGSObjectInstance& a_item, TESForm* a_ammo)
+		{
+			using func_t = decltype(&CombatInventory::AddCompositeItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1191310, 2238356) };  // VR: checked
+			return func(this, a_item, a_ammo);
+		}
+
+		/**
+		 * Adds a gun or a bow with its ammunition. a_weapon is a weapon's. False when it can't be used.
+		 */
+		[[nodiscard]] bool AddRangedWeapon(BGSObjectInstance& a_weapon, TESAmmo* a_ammo)
+		{
+			using func_t = decltype(&CombatInventory::AddRangedWeapon);
+			static REL::Relocation<func_t> func{ REL::RelocationID(179476, 2238360) };  // VR: checked
+			return func(this, a_weapon, a_ammo);
+		}
+
+		/**
+		 * Makes the lists again from what the actor carries.
+		 */
+		void UpdateInventory()
+		{
+			using func_t = decltype(&CombatInventory::UpdateInventory);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1093376, 2238349) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Compares the chosen items with what the actor has in its hands, and equips what is missing.
+		 */
+		void VerifyEquippedItems()
+		{
+			using func_t = decltype(&CombatInventory::VerifyEquippedItems);
+			static REL::Relocation<func_t> func{ REL::RelocationID(986368, 2238372) };  // VR: checked
+			return func(this);
+		}
+	};
 }

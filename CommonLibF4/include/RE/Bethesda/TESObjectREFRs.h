@@ -1,9 +1,11 @@
 #pragma once
 
+#include "RE/Bethesda/BGSBodyPartDefs.h"
 #include "RE/Bethesda/BGSInventoryItem.h"
 #include "RE/Bethesda/BGSWorldLocation.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSModelDB.h"
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTArray.h"
@@ -14,11 +16,21 @@
 #include "RE/Bethesda/UserEvents.h"
 #include "RE/Havok/hknpBodyId.h"
 #include "RE/Havok/hknpClosestUniqueBodyIdHitCollector.h"
+#include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiRefObject.h"
 
 namespace RE
 {
+	class EffectItem;
+	class MagicItem;
+	class BGSExplosion;
+	class RefrInteraction;
+	struct SpawnExplosionData;
+	struct CALCED_OBJECT;
+	class BGSOutfit;
+	class TESFile;
+
 	class TESWorldSpace;
 	class TESObjectCELL;
 
@@ -3373,6 +3385,117 @@ namespace RE
 			return func(this, a_item, a_caster, a_source);
 		}
 
+		/**
+		 * What a plugin's file says of a reference that is seen from afar.
+		 */
+		struct DISTANT_3D_REF_DATA
+		{
+		public:
+			// members
+			TESBoundObject* baseObject;   // 00
+			float           position[3];  // 08 - whole game units; the fractions hold the land's normal there, packed
+			float           scale;        // 14 - in whole percents, plus 0.97
+			float           rotation[3];  // 18 - in radians
+		};
+		static_assert(sizeof(DISTANT_3D_REF_DATA) == 0x28);
+
+		/**
+		 * The interaction the reference takes part in, by its extra data (ExtraDataList::GetInteraction). False when
+		 * there is none.
+		 */
+		[[nodiscard]] bool GetInteraction(BSTSmartPointer<RefrInteraction>& a_interaction)
+		{
+			using func_t = decltype(&TESObjectREFR::GetInteraction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1290196, 2200870) };  // VR: checked
+			return func(this, a_interaction);
+		}
+
+		/**
+		 * Adds what leveled lists have picked to the reference's inventory.
+		 */
+		void AddObjectsAsLeveledItem(BSScrapArray<CALCED_OBJECT>& a_objects, std::int32_t a_count, BGSOutfit* a_outfit)
+		{
+			using func_t = decltype(&TESObjectREFR::AddObjectsAsLeveledItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(44391, 2200957) };  // VR: checked
+			return func(this, a_objects, a_count, a_outfit);
+		}
+
+		/**
+		 * Makes an empty reference, an actor, a projectile or a hazard, by its form type (ENUM_FORM_ID). a_flag is
+		 * passed to an actor's constructor.
+		 */
+		[[nodiscard]] static ObjectRefHandle CreateReference(std::uint8_t a_formType, bool a_flag)
+		{
+			using func_t = decltype(&TESObjectREFR::CreateReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(744432, 2200771) };  // VR: checked
+			return func(a_formType, a_flag);
+		}
+
+		/**
+		 * The level the engine calculates for the reference: its encounter zone's, the worldspace's for the place,
+		 * else the player's. a_allowShift adds a small number that changes with each call. The engine's name is
+		 * GetCalcLevel too; this one is ours.
+		 */
+		[[nodiscard]] std::uint16_t CalcLevel(bool a_allowShift)
+		{
+			using func_t = decltype(&TESObjectREFR::CalcLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1134005, 2202630) };  // VR: checked
+			return func(this, a_allowShift);
+		}
+
+		/**
+		 * Reads the place and the scale of a reference that is seen from afar out of a plugin's file, without loading
+		 * it. False when the file isn't at a reference.
+		 */
+		[[nodiscard]] static bool GetDistant3DDataFromFile(TESFile* a_file, DISTANT_3D_REF_DATA* a_data)
+		{
+			using func_t = decltype(&TESObjectREFR::GetDistant3DDataFromFile);
+			static REL::Relocation<func_t> func{ REL::VariantID(1297504, 2201153, 0x3F6CF0) };  // VR: checked
+			return func(a_file, a_data);
+		}
+
+		/**
+		 * Whether the reference is of an NPC and has the extra data of a leveled one.
+		 */
+		[[nodiscard]] bool HasLeveledCreatureCalced()
+		{
+			using func_t = decltype(&TESObjectREFR::HasLeveledCreatureCalced);
+			static REL::Relocation<func_t> func{ REL::RelocationID(544297, 2202656) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the reference makes a cell's precomputed visibility and combined meshes wrong. False for a cell of
+		 * another plugin.
+		 */
+		[[nodiscard]] bool InvalidatesPreCalcDataForCell(TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&TESObjectREFR::InvalidatesPreCalcDataForCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(332226, 2201029) };  // VR: checked
+			return func(this, a_cell);
+		}
+
+		/**
+		 * Whether the reference's 3D is loaded before the others'.
+		 */
+		[[nodiscard]] bool Is3DHighPriority()
+		{
+			using func_t = decltype(&TESObjectREFR::Is3DHighPriority);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1239016, 2201047) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Notes in the extra data how a body died, and takes a limb off or blows it up unless a_limb is none. a_offset
+		 * is where along the bone the cut is.
+		 */
+		void SetDismembered(BGSBodyPartDefs::LIMB_ENUM a_limb, BGSObjectInstance& a_weapon, BGSBodyPartDefs::CAUSE_OF_DEATH a_cause, BGSBodyPartDefs::LIMB_ENUM a_lastHitLimb, bool a_explode, BSFixedString& a_severRoot, float a_offset)
+		{
+			using func_t = decltype(&TESObjectREFR::SetDismembered);
+			static REL::Relocation<func_t> func{ REL::RelocationID(706134, 2201103) };  // VR: checked
+			return func(this, a_limb, a_weapon, a_cause, a_lastHitLimb, a_explode, a_severRoot, a_offset);
+		}
+
 		// members
 		TESObjectCELL*                 parentCell;     // 0B8
 		OBJ_REFR                       data;           // 0C0
@@ -3466,6 +3589,28 @@ namespace RE
 			return func(a_target, a_form, a_count, a_distance, a_direction, a_healthPercent, a_forcePersist);
 		}
 	}
+
+	/**
+	 * What Explosion::SpawnExplosion makes an explosion from. The explosion and the cell are needed, the other
+	 * pointers may be null.
+	 */
+	struct SpawnExplosionData
+	{
+	public:
+		// members
+		BGSExplosion*  explosion;  // 00
+		TESObjectCELL* cell;       // 08
+		TESObjectREFR* owner;      // 10
+		TESObjectREFR* exploded;   // 18 - what blew up
+		TESObjectREFR* spawner;    // 20 - what made it, such as a projectile
+		MagicItem*     spell;      // 28
+		EffectItem*    effect;     // 30 - its area takes the place of the explosion's outer radius
+		MagicCaster*   caster;     // 38
+		NiPoint3       origin;     // 40
+		NiMatrix3      rotation;   // 50
+		float          scale;      // 80
+	};
+	static_assert(sizeof(SpawnExplosionData) == 0x90);
 
 	class __declspec(novtable) Explosion :
 		public TESObjectREFR  // 000
@@ -3575,6 +3720,26 @@ namespace RE
 			using func_t = decltype(&Explosion::CreateLight);
 			static REL::Relocation<func_t> func{ REL::VariantID(360666, 2236672, 0x1034440) };  // VR: checked
 			return func(this);
+		}
+
+		/**
+		 * Whether nothing stands between an explosion and a target. a_hit gets the place that stopped the ray.
+		 */
+		[[nodiscard]] static bool RunLOSPick(Explosion* a_explosion, const NiPoint3A& a_from, TESObjectREFR* a_target, const NiPoint3A& a_to, NiPoint3A& a_hit, ObjectRefHandle a_ignored)
+		{
+			using func_t = decltype(&Explosion::RunLOSPick);
+			static REL::Relocation<func_t> func{ REL::RelocationID(456775, 2236667) };  // VR: checked
+			return func(a_explosion, a_from, a_target, a_to, a_hit, a_ignored);
+		}
+
+		/**
+		 * Makes an explosion and puts it in the world. Null without a base form or a cell.
+		 */
+		[[nodiscard]] static Explosion* SpawnExplosion(SpawnExplosionData& a_data)
+		{
+			using func_t = decltype(&Explosion::SpawnExplosion);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1013178, 2236642) };  // VR: checked
+			return func(a_data);
 		}
 
 		// members

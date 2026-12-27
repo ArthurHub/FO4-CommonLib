@@ -168,6 +168,17 @@ namespace RE
 			return func(this, a_quest);
 		}
 
+		/**
+		 * Does what the stage's log entry says once the stage is set: completes or fails the quest, shows the entry,
+		 * and tells the scripts. Its conditions aren't asked when a_alwaysPass is set.
+		 */
+		void Resolve(bool a_alwaysPass)
+		{
+			using func_t = decltype(&TESQuestStageItem::Resolve);
+			static REL::Relocation<func_t> func{ REL::RelocationID(835423, 2208070) };  // VR: checked
+			return func(this, a_alwaysPass);
+		}
+
 		// members
 		TESCondition         conditions;   // 00
 		TESQuest*            nextQuest;    // 08
@@ -359,6 +370,14 @@ namespace RE
 		std::uint8_t                                    journalStageItem;  // 3A
 	};
 	static_assert(sizeof(BGSQuestInstanceText) == 0x40);
+
+	/**
+	 * Says when a piece of work has used its share of the frame. Its fields are not mapped.
+	 */
+	class PeriodicUpdateTimer
+	{
+	public:
+	};
 
 	class __declspec(novtable) TESQuest :
 		public BGSStoryManagerTreeForm,  // 000
@@ -1058,6 +1077,83 @@ namespace RE
 			return func(this, a_alias, a_event);
 		}
 
+		/**
+		 * What GetAllMatchingInfos calls for each line it finds. Its fields are not mapped.
+		 */
+		class GetAllMatchingInfosFunctor;
+
+		/**
+		 * Forgets the names the quest's aliases have cached for the text.
+		 */
+		void ClearCachedTextDataOnAliases()
+		{
+			using func_t = decltype(&TESQuest::ClearCachedTextDataOnAliases);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1535486, 2207874) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Empties the aliases a start that didn't succeed has filled.
+		 */
+		void ClearPartialAliasFill()
+		{
+			using func_t = decltype(&TESQuest::ClearPartialAliasFill);
+			static REL::Relocation<func_t> func{ REL::RelocationID(835279, 2207788) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Fills the quest's aliases. False when one that isn't optional can't be filled. With a_timer the work stops
+		 * when the time is used up, which a_timedOut tells, and goes on with the next call.
+		 */
+		[[nodiscard]] bool FillAliases(BGSStoryEvent* a_event, PeriodicUpdateTimer* a_timer, bool* a_timedOut)
+		{
+			using func_t = decltype(&TESQuest::FillAliases);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1252688, 2207786) };  // VR: checked
+			return func(this, a_event, a_timer, a_timedOut);
+		}
+
+		/**
+		 * Hands the quest's topics to a functor that collects the lines which could be said now, by the dialogue type,
+		 * the subtype and the branch it asks for. The engine's name is GetAllMatchingInfos too; this one is ours.
+		 */
+		[[nodiscard]] bool VisitMatchingInfos(GetAllMatchingInfosFunctor& a_functor)
+		{
+			using func_t = decltype(&TESQuest::VisitMatchingInfos);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1242216, 2207828) };  // VR: checked
+			return func(this, a_functor);
+		}
+
+		/**
+		 * Asks for the quest to rest, or to go on, and marks the form as changed.
+		 */
+		void SetWantDormant(bool a_dormant)
+		{
+			using func_t = decltype(&TESQuest::SetWantDormant);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1449641, 2207728) };  // VR: checked
+			return func(this, a_dormant);
+		}
+
+		/**
+		 * Ends the running quest: its scenes stop, and the event of its end is sent.
+		 */
+		void ShutDown()
+		{
+			using func_t = decltype(&TESQuest::ShutDown);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438949, 2207785) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Starts the quest once its aliases are filled: its first stage, its scripts and packages.
+		 */
+		void StartUp()
+		{
+			using func_t = decltype(&TESQuest::StartUp);
+			static REL::Relocation<func_t> func{ REL::RelocationID(710337, 2207784) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<BGSQuestInstanceText*>                                               instanceData;            // 038
 		std::uint32_t                                                                 currentInstanceID;       // 050
@@ -1203,6 +1299,17 @@ namespace RE
 			using func_t = decltype(&BGSStoryTeller::ProcessEvent);
 			static REL::Relocation<func_t> func{ REL::VariantID(651290, 2214203, 0x7E94F0) };  // VR: tested
 			return func(this, a_event, a_source);
+		}
+
+		/**
+		 * Adds a running quest to the list of quests with hellos and to the one of quests with greetings, if it has
+		 * any. Does nothing with a quest that isn't running.
+		 */
+		void AddQuestToTopicArrays(TESQuest& a_quest)
+		{
+			using func_t = decltype(&BGSStoryTeller::AddQuestToTopicArrays);
+			static REL::Relocation<func_t> func{ REL::RelocationID(172929, 2214221) };  // VR: checked
+			return func(this, a_quest);
 		}
 
 		// members

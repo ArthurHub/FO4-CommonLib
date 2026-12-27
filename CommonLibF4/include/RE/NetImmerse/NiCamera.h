@@ -11,6 +11,8 @@
 
 namespace RE
 {
+	class NiFrustum;
+
 	class __declspec(novtable) NiCamera :
 		public NiAVObject  // 00
 	{
@@ -117,6 +119,28 @@ namespace RE
 			using func_t = decltype(&NiCamera::LookAtWorldPoint);
 			static REL::Relocation<func_t> func{ REL::RelocationID(702948, 2270336) };  // VR: tested
 			return func(this, a_point, a_up);
+		}
+
+		/**
+		 * Puts a frustum into a_combined, with its near plane kept within the camera's limits. FO4VR only; the name is
+		 * ours.
+		 */
+		void SetCombinedFrustum(const NiFrustum& a_frustum, NiFrustum& a_combined)
+		{
+			using func_t = decltype(&NiCamera::SetCombinedFrustum);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1C2BEE0) };  // VR: checked
+			return func(this, a_frustum, a_combined);
+		}
+
+		/**
+		 * SetCombinedFrustum for the camera's own (VR's +200), which holds both eyes and which the culling reads.
+		 * BSShaderUtil::SetCameraFOV does it when both eyes are drawn. FO4VR only; the name is ours.
+		 */
+		void SetOwnCombinedFrustum(const NiFrustum& a_frustum)
+		{
+			using func_t = decltype(&NiCamera::SetOwnCombinedFrustum);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1C2BF80) };  // VR: checked
+			return func(this, a_frustum);
 		}
 
 		// members

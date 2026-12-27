@@ -2,10 +2,13 @@
 
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiColor.h"
+#include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BSSceneGraph;
+
 	class BSCullingProcess;
 	class BSShaderAccumulator;
 	class NiNode;
@@ -140,5 +143,26 @@ namespace RE::BSShaderUtil
 		using func_t = decltype(&GenerateSphere);
 		static REL::Relocation<func_t> func{ REL::RelocationID(1098043, 2317589) };  // VR: tested
 		return func(a_radius, a_color, a_unk3, a_segments, a_rings);
+	}
+
+	/**
+	 * Sets the horizontal field of view, in degrees, of a scene graph's camera, or of a_camera when it isn't null.
+	 * The settings can lock the value; a_force sets it anyway. What a_flag does isn't settled.
+	 */
+	inline void SetCameraFOV(BSSceneGraph* a_sceneGraph, float a_fov, bool a_force, NiCamera* a_camera, bool a_flag)
+	{
+		using func_t = void (*)(BSSceneGraph*, float, bool, NiCamera*, bool);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1491349, 2317601) };  // VR: checked
+		return func(a_sceneGraph, a_fov, a_force, a_camera, a_flag);
+	}
+
+	/**
+	 * The matrix that projects the world along the line from one point to another: 16 floats, aligned to 16 bytes.
+	 */
+	inline void GenerateWorldSpaceProjectionFromWorldSpaceVector(const NiPoint3& a_from, const NiPoint3& a_to, float* a_projection)
+	{
+		using func_t = decltype(&GenerateWorldSpaceProjectionFromWorldSpaceVector);
+		static REL::Relocation<func_t> func{ REL::RelocationID(406838, 2317587) };  // VR: checked
+		return func(a_from, a_to, a_projection);
 	}
 }

@@ -48,6 +48,16 @@ namespace RE
 			return func(this, a_object);
 		}
 
+		/**
+		 * The constructor. GetSingleton makes the one object.
+		 */
+		[[nodiscard]] NavMeshObstacleCoverManager* ctor()
+		{
+			using func_t = decltype(&NavMeshObstacleCoverManager::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(463901, 2196118, 0x26CBA0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint8_t unk21[0x2F];  // 21
 	};

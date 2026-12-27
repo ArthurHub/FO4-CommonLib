@@ -335,6 +335,16 @@ namespace RE
 			return REL::RelocateVirtual<decltype(&BSTempEffectGeometryDecal::SkinningCS)>(0x3A, 0x3C, this);
 		}
 
+		/**
+		 * Cuts the decal's piece out of the shape it lies on, and makes its geometry.
+		 */
+		void DecalProjection()
+		{
+			using func_t = decltype(&BSTempEffectGeometryDecal::DecalProjection);
+			static REL::Relocation<func_t> func{ REL::RelocationID(825090, 2212077) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		SkinnedDecalCSData*   CSData;         // 30
 		TextureDBHandle       baseTexture;    // 38

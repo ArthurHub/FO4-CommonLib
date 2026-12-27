@@ -233,6 +233,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(315374, 2249730, 0x1346640) };  // VR: tested
 			return func(a_camera, a_firstPerson, a_unk3, a_unk4);
 		}
+
+		/**
+		 * The names of the buttons an event is bound to: the keyboard's, or else the mouse's, and the gamepad's.
+		 */
+		inline void GetAllButtonsForUserEvent(const BSFixedString& a_event, BSFixedStringCS& a_button, BSFixedStringCS& a_gamepadButton)
+		{
+			using func_t = decltype(&GetAllButtonsForUserEvent);
+			static REL::Relocation<func_t> func{ REL::VariantID(653484, 2249715, 0, 0) };  // VR: broken (other arguments there)
+			return func(a_event, a_button, a_gamepadButton);
+		}
 	}
 
 	namespace UIUtils

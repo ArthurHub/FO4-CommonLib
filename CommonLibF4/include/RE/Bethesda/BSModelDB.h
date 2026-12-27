@@ -2,12 +2,16 @@
 
 #include "RE/Bethesda/BSQueuedResourceCollectionBase.h"
 #include "RE/Bethesda/BSResource.h"
+#include "RE/Bethesda/BSResource/BSResourceEnums.h"
+#include "RE/Bethesda/BSResource/Entry.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/NetImmerse/NiNode.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class NiNode;
+
 	class TESModel;
 
 	enum class ENUM_LOD_MULT
@@ -129,6 +133,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1225688, 2275154) };  // VR: tested
 			return func(a_name, a_result, a_args);
 		}
+
+		/**
+		 * Asks the model database for a model and returns at once: the handle is filled in when the file is there.
+		 */
+		[[nodiscard]] static BSResource::ErrorCode Request(const char* a_path, BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>& a_handle, const DBTraits::ArgsType& a_args, std::uint32_t a_priority)
+		{
+			using func_t = decltype(&BSModelDB::Request);
+			static REL::Relocation<func_t> func{ REL::RelocationID(202895, 2275152) };  // VR: checked
+			return func(a_path, a_handle, a_args, a_priority);
+		}
 	};
 
 	using ModelDBHandle = BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>;
@@ -171,6 +185,16 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSModelDB__QueuedHandles };
 		static constexpr auto VTABLE{ VTABLE::BSModelDB__QueuedHandles };
+
+		/**
+		 * Asks for a model and keeps its handle with the others.
+		 */
+		[[nodiscard]] BSResource::ErrorCode AddRequest(const char* a_path, const DBTraits::ArgsType& a_args)
+		{
+			using func_t = decltype(&QueuedHandles::AddRequest);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1436314, 2275160) };  // VR: checked
+			return func(this, a_path, a_args);
+		}
 	};
 	static_assert(sizeof(BSModelDB::QueuedHandles) == 0xD0);
 

@@ -5,6 +5,8 @@
 
 namespace RE
 {
+	class NiObject;
+
 	// A node that turns to the camera it is drawn for.
 	class __declspec(novtable) NiBillboardNode :
 		public NiNode  // 000
@@ -31,6 +33,16 @@ namespace RE
 		[[nodiscard]] const NiTFlags<std::uint16_t, NiBillboardNode>& GetBillboardFlags() const noexcept
 		{
 			return REL::RelocateMember<const NiTFlags<std::uint16_t, NiBillboardNode>>(this, 0x140, 0x180);
+		}
+
+		/**
+		 * Makes an empty node: the factory a mesh file's loader calls.
+		 */
+		[[nodiscard]] static NiObject* CreateObject()
+		{
+			using func_t = decltype(&NiBillboardNode::CreateObject);
+			static REL::Relocation<func_t> func{ REL::VariantID(616101, 2270556, 0x1C38220) };  // VR: checked
+			return func();
 		}
 
 		// members

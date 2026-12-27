@@ -1,7 +1,11 @@
 #pragma once
 
+#include "RE/Bethesda/BSPointerHandle.h"
+
 namespace RE
 {
+	class CombatQueuedEvent;
+
 	class Actor;
 	class HitData;
 	class TESWeather;
@@ -340,6 +344,38 @@ namespace RE
 			using func_t = decltype(&TaskQueueInterface::QueueActorReactToAttack);
 			static REL::Relocation<func_t> func{ REL::VariantID(302072, 2229308, 0xDB00C0) };  // VR: tested
 			return func(this, a_actor, a_attacker, a_weapon, a_effect);
+		}
+
+		/**
+		 * Queues that the player's 3D is hidden or shown: the first person's or the third person's.
+		 */
+		void QueueCullPlayer3D(bool a_firstPerson, bool a_culled)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueCullPlayer3D);
+			static REL::Relocation<func_t> func{ REL::VariantID(1548154, 2229282, 0xDAE9F0) };  // VR: checked
+			return func(this, a_firstPerson, a_culled);
+		}
+
+		/**
+		 * Gives an actor's combat an event, on the main thread's next turn.
+		 */
+		void QueueCombatEvent(const ActorHandle& a_actor, CombatQueuedEvent* a_event)
+		{
+			using func_t = decltype(&TaskQueueInterface::QueueCombatEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(245384, 2229209) };  // VR: checked
+			return func(this, a_actor, a_event);
+		}
+
+		/**
+		 * Runs one of the console's script commands, by its opcode (0x1000 and up), with the command's own arguments:
+		 * now on the main thread, on its next turn from another.
+		 */
+		template <class... Args>
+		void QueueScriptFunctionCall(std::uint32_t a_function, TESObjectREFR* a_ref, Args... a_args)
+		{
+			using func_t = void (*)(TaskQueueInterface*, std::uint32_t, TESObjectREFR*, ...);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1093677, 2229185) };  // VR: checked
+			return func(this, a_function, a_ref, a_args...);
 		}
 
 		// members

@@ -3,9 +3,13 @@
 #include "RE/Bethesda/Settings.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BSLight;
+	class BSIStream;
+
 	namespace BSGraphics
 	{
 		struct Buffer;
@@ -123,5 +127,28 @@ namespace RE
 			return func(a_type, a_viewPosition, a_radius, a_color, a_attenuation, a_noRoughness, a_noRimLight, a_attenuationOnly, a_specular);
 		}
 #endif
+
+		/**
+		 * Packs one light of the scene for the tiled lighting. ShadowSceneNode::UpdateLightList calls it for each;
+		 * a_data is what that call has set up. a_remove is set for a light nothing holds any more. The result says to
+		 * go on.
+		 */
+		[[nodiscard]] inline std::uint32_t UpdateLightListTiledPackingCallback(void* a_data, NiPointer<BSLight>& a_light, bool& a_remove)
+		{
+			using func_t = decltype(&UpdateLightListTiledPackingCallback);
+			static REL::Relocation<func_t> func{ REL::VariantID(999390, 2317525, 0x27EE6C0) };  // VR: checked
+			return func(a_data, a_light, a_remove);
+		}
+
+		/**
+		 * Loads the tiled lighting's compute shader and makes its buffers, when bComputeShaderDeferredTiledLighting is
+		 * on.
+		 */
+		inline void InitSDM(BSIStream* a_stream)
+		{
+			using func_t = decltype(&InitSDM);
+			static REL::Relocation<func_t> func{ REL::VariantID(186923, 2318543, 0x2889A80) };  // VR: checked
+			return func(a_stream);
+		}
 	}
 }

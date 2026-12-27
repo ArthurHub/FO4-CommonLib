@@ -114,6 +114,22 @@ namespace RE::AnimationSpeedInformationTypes
 		bool          isVariable;          // 0D
 	};
 	static_assert(sizeof(AnimationStateAdjustment) == 0x10);
+
+	struct RequestedSpeed
+	{
+	public:
+		// members
+		float speed;  // 0
+	};
+	static_assert(sizeof(RequestedSpeed) == 0x4);
+
+	struct GraphSpeedInput
+	{
+	public:
+		// members
+		float speed;  // 0 - what the graph's speed variable is set to
+	};
+	static_assert(sizeof(GraphSpeedInput) == 0x4);
 }
 
 namespace RE

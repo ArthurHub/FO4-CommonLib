@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/NetImmerse/NiPoint.h"
+
 namespace RE
 {
 	enum class BS_TASK_STATE;
@@ -436,4 +438,15 @@ namespace RE
 		std::uint8_t unk60[0x8];  // 60
 	};
 	static_assert(sizeof(QueuedNamedFile) == 0x68);
+
+	/**
+	 * The level of detail, 0 to 2, a model at a place is loaded with: by its distance from the camera less its
+	 * radius. 2 while the player's flag for it is set.
+	 */
+	[[nodiscard]] inline std::uint32_t GetDesiredDegradeLevel(const NiPoint3& a_position, float a_radius)
+	{
+		using func_t = decltype(&GetDesiredDegradeLevel);
+		static REL::Relocation<func_t> func{ REL::RelocationID(363807, 2229495) };  // VR: checked
+		return func(a_position, a_radius);
+	}
 }

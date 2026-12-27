@@ -9,6 +9,8 @@
 
 namespace RE
 {
+	class NiStream;
+
 	// An object's extra data. Each entry counts as a reference to it.
 	class NiExtraDataContainer : public BSTArray<NiExtraData*>
 	{
@@ -98,6 +100,16 @@ namespace RE
 			using func_t = decltype(&NiExtraDataContainer::MoveExtras);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1003786, 2269899) };  // VR: tested
 			return func(this, a_source);
+		}
+
+		/**
+		 * Adds the next a_count objects of a mesh file's links as extra data, while the file loads.
+		 */
+		void LinkObject(NiStream& a_stream, std::uint32_t a_count)
+		{
+			using func_t = decltype(&NiExtraDataContainer::LinkObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(19042, 2269901) };  // VR: checked
+			return func(this, a_stream, a_count);
 		}
 
 		// members

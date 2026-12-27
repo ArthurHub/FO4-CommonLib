@@ -1,13 +1,17 @@
 #pragma once
 
 #include "RE/Bethesda/BSExtraData.h"
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/GameScript.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
 {
+	struct PrimaryPickRefUpdateEvent;
+
 	class BGSLocation;
 	class TESObjectREFR;
 
@@ -232,6 +236,16 @@ namespace RE
 				return func(this, a_item);
 			}
 
+			/**
+			 * The power grid a workshop object belongs to, null without one.
+			 */
+			[[nodiscard]] PowerUtils::PowerGrid* GetPowerGrid(TESObjectREFR& a_ref)
+			{
+				using func_t = decltype(&ExtraData::GetPowerGrid);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1529707, 2195002) };  // VR: checked
+				return func(this, a_ref);
+			}
+
 			// members
 			PowerUtils::PowerGrid*               currentPowerGrid;  // 18
 			BSTArray<PowerUtils::PowerGrid*>     powerGrid;         // 20
@@ -360,6 +374,16 @@ namespace RE
 				using func_t = decltype(&PlacementItemData::Set);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1460935, 2195643) };
 				return func(this, a_refr);
+			}
+
+			/**
+			 * Lets go of the thing that is being placed.
+			 */
+			void Clear()
+			{
+				using func_t = decltype(&PlacementItemData::Clear);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1395813, 2195555) };  // VR: checked
+				return func(this);
 			}
 
 			// members
@@ -810,8 +834,8 @@ namespace RE
 
 		/**
 		 * The workshop item whose connect point is at a_point, near a_ref, found in a_world; null without one. a_distance
-		 * is passed on to the engine's search (f4sevr's GetObjectAtConnectPoint passes 8). Only 1.10.163 and VR have
-		 * it as a function of its own: 1.10.984 and 1.11.x inline it into its callers.
+		 * is passed on to the engine's search (f4sevr's GetObjectAtConnectPoint passes 8). 1.10.163 and VR only:
+		 * 1.10.984 and later take one argument more (GetSnappedReferenceAE).
 		 */
 		[[nodiscard]] inline TESObjectREFR* GetSnappedReference(TESObjectREFR& a_ref, NiPoint3& a_point, bhkWorld& a_world, float a_distance)
 		{
@@ -1611,6 +1635,271 @@ namespace RE
 		{
 			static REL::Relocation<float*> data{ REL::VariantID(195638, 2690276, 0x5942EA0, 4797565) };  // VR: checked
 			return *data;
+		}
+
+		/**
+		 * What the workshop knows of the ground below an item. Its size isn't known, so don't make one.
+		 */
+		struct GroundInfo
+		{
+		public:
+			/**
+			 * Puts a_position onto the ground when it is close to it, or always with a_force. True when it was moved down.
+			 */
+			[[nodiscard]] bool ClampToGround(const PlacementItemData& a_item, NiPoint3& a_position, bool a_force)
+			{
+				using func_t = decltype(&GroundInfo::ClampToGround);
+				static REL::Relocation<func_t> func{ REL::VariantID(1215825, 2195553, 0x250DD0) };  // VR: checked
+				return func(this, a_item, a_position, a_force);
+			}
+
+			// members
+			std::uint8_t unk00[0x38];            // 00
+			float        groundHeight;           // 38
+			std::uint8_t unk3C[0x1C];            // 3C
+			bool         offsetClampingBlocked;  // 58
+		};
+
+		/**
+		 * Counts how often a recipe can be built from what a workshop holds. The name is ours.
+		 */
+		struct RecipeBuildCount
+		{
+		public:
+			/**
+			 * Takes one component of the recipe, a_count of it for each piece.
+			 */
+			[[nodiscard]] bool Count(TESForm* a_component, std::uint32_t a_count) const
+			{
+				using func_t = decltype(&RecipeBuildCount::Count);
+				static REL::Relocation<func_t> func{ REL::VariantID(438214, 0, 0x20F6C0) };  // VR: checked
+				return func(this, a_component, a_count);
+			}
+
+			// members
+			bool*           useScaledCount;  // 00 - the counts are multiplied by the setting for scrap
+			TESObjectREFR** container;       // 08 - what holds the components
+			bool*           hasMaterials;    // 10 - cleared when one is missing
+			std::uint32_t*  buildLimit;      // 18 - lowered to what the component allows
+		};
+		static_assert(sizeof(RecipeBuildCount) == 0x20);
+
+		/**
+		 * Picks the power source a wire would tie to, out of the references under the crosshair. Its fields are not
+		 * mapped.
+		 */
+		class FindCurrentPowerGenerator
+		{
+		public:
+		};
+
+		/**
+		 * Picks the thing the player could move, out of the references under the crosshair. Its fields are not mapped.
+		 */
+		class FindWorkshopEditItem
+		{
+		public:
+		};
+
+		/**
+		 * What GetSnappedReferenceAE finds next to a connect point.
+		 */
+		enum class SnapResult : std::uint32_t
+		{
+			kNothing = 0,
+			kItem = 1,          // an item, with no connect point of its own to join
+			kConnectPoint = 2,  // an item whose connect point joins
+			kStatic = 3         // something that stands there for good
+		};
+
+		/**
+		 * Moves what the player places in workshop mode up or down: a_step times the speed setting, unless it can't go
+		 * there. The first argument isn't read.
+		 */
+		inline void UpdateItemVerticalDistance(void* a_unused, bool a_up, float a_step)
+		{
+			using func_t = decltype(&UpdateItemVerticalDistance);
+			static REL::Relocation<func_t> func{ REL::VariantID(417500, 2195141, 0x21AD40) };  // VR: checked
+			return func(a_unused, a_up, a_step);
+		}
+
+		/**
+		 * Looks for the item the player points at in workshop mode, and for the generator it belongs to. Update calls
+		 * it.
+		 */
+		inline void UpdateForegroundReferenceJob(const ContextData& a_context)
+		{
+			using func_t = decltype(&UpdateForegroundReferenceJob);
+			static REL::Relocation<func_t> func{ REL::VariantID(882546, 2194909, 0x202550) };  // VR: checked
+			return func(a_context);
+		}
+
+		/**
+		 * Switches the workshop between moving the item the player holds and adjusting it, and moves the item to where
+		 * that puts it.
+		 */
+		inline void SetAdjustmentMode(const ContextData& a_context, bool a_adjust)
+		{
+			using func_t = decltype(&SetAdjustmentMode);
+			static REL::Relocation<func_t> func{ REL::VariantID(58338, 2195143, 0x21ADE0) };  // VR: checked
+			return func(a_context, a_adjust);
+		}
+
+		/**
+		 * Turns the item the player holds in workshop mode; a_amount from 0 to 1 is how fast. With several places to
+		 * snap to it goes to the next one instead, when a_step is set.
+		 */
+		inline void UpdateItemZRot(bool a_positive, float a_amount, bool a_step)
+		{
+			using func_t = decltype(&UpdateItemZRot);
+			static REL::Relocation<func_t> func{ REL::VariantID(1144472, 2195211, 0x227CD0) };  // VR: checked
+			return func(a_positive, a_amount, a_step);
+		}
+
+		/**
+		 * GetSnappedReference of 1.10.984 and later, which says in a_result what it met within a_distance of the
+		 * point.
+		 */
+		[[nodiscard]] inline TESObjectREFR* GetSnappedReferenceAE(TESObjectREFR* a_ref, const NiPoint3& a_point, bhkWorld* a_world, SnapResult& a_result, float a_distance)
+		{
+			using func_t = decltype(&GetSnappedReferenceAE);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 2195571, 0) };  // VR: broken (VR has GetSnappedReference)
+			return func(a_ref, a_point, a_world, a_result, a_distance);
+		}
+
+		/**
+		 * How often a recipe can be built from what a container holds, in a_count: 0 for a recipe without components.
+		 * a_scaled multiplies the components by the setting for scrap. False when a component is missing. 1.10.163 and
+		 * FO4VR have it inlined around RecipeBuildCount. The name is ours.
+		 */
+		[[nodiscard]] inline bool GetRecipeBuildCount(const BGSConstructibleObject* a_recipe, TESObjectREFR* const& a_container, bool a_scaled, std::uint32_t& a_count)
+		{
+			using func_t = decltype(&GetRecipeBuildCount);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 2195563, 0) };  // VR: broken (VR has none)
+			return func(a_recipe, a_container, a_scaled, a_count);
+		}
+
+		/**
+		 * FO4VR's RegisterForPickRefChangeEvent for what the primary wand points at.
+		 */
+		inline void RegisterForPrimaryPickRefChangeEventVR(BSTEventSink<PrimaryPickRefUpdateEvent>* a_sink)
+		{
+			using func_t = decltype(&RegisterForPrimaryPickRefChangeEventVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x203970) };  // VR: checked
+			return func(a_sink);
+		}
+
+		/**
+		 * Undoes RegisterForPrimaryPickRefChangeEventVR.
+		 */
+		inline void UnregisterForPrimaryPickRefChangeEventVR(BSTEventSink<PrimaryPickRefUpdateEvent>* a_sink)
+		{
+			using func_t = decltype(&UnregisterForPrimaryPickRefChangeEventVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2039A0) };  // VR: checked
+			return func(a_sink);
+		}
+
+		/**
+		 * Builds the workshop menu's tree of categories from the recipes. 1.10.984 and later have it inlined.
+		 */
+		inline void BuildWorkShopMenuNodeTree()
+		{
+			using func_t = decltype(&BuildWorkShopMenuNodeTree);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1515994, 0) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Ties a placed thing to the power of the things it has snapped to.
+		 */
+		inline void CheckSnappedPowerConnections(ContextData& a_context, TESObjectREFR& a_ref, PlacementItemData& a_item)
+		{
+			using func_t = decltype(&CheckSnappedPowerConnections);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1169064, 2195213) };  // VR: checked
+			return func(a_context, a_ref, a_item);
+		}
+
+		/**
+		 * Gives the player the holotape out of a terminal that is scrapped or stored.
+		 */
+		inline void FindAndRemoveHolotapeFromTerminal(TESObjectREFR& a_terminal)
+		{
+			using func_t = decltype(&FindAndRemoveHolotapeFromTerminal);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1271194, 2195190) };  // VR: checked
+			return func(a_terminal);
+		}
+
+		/**
+		 * Ends the scrapping or storing of a thing: its parts go to the workshop.
+		 */
+		inline void FinishDestroyItem(ContextData& a_context, ObjectRefHandle& a_ref, bool a_store)
+		{
+			using func_t = decltype(&FinishDestroyItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(798394, 2195123) };  // VR: checked
+			return func(a_context, a_ref, a_store);
+		}
+
+		/**
+		 * Collects the workshop's recipes by the thing each makes.
+		 */
+		inline void InitItemRecipeMaps()
+		{
+			using func_t = decltype(&InitItemRecipeMaps);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1115139, 2195188) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Asks for the selected thing to be scrapped. False when it can't be.
+		 */
+		[[nodiscard]] inline bool RequestScrapPlacementItem(ContextData& a_context)
+		{
+			using func_t = decltype(&RequestScrapPlacementItem);
+			static REL::Relocation<func_t> func{ REL::VariantID(1292439, 2194966, 0x204C40) };  // VR: checked
+			return func(a_context);
+		}
+
+		/**
+		 * Looks for the power source under the crosshair and highlights it. The engine's is a template,
+		 * UpdateForegroundReference<FindCurrentPowerGenerator>; this name is ours.
+		 */
+		inline void UpdateForegroundPowerGenerator(FindCurrentPowerGenerator& a_finder, ContextData& a_context, bool a_flag)
+		{
+			using func_t = decltype(&UpdateForegroundPowerGenerator);
+			static REL::Relocation<func_t> func{ REL::RelocationID(326169, 2195312) };  // VR: checked
+			return func(a_finder, a_context, a_flag);
+		}
+
+		/**
+		 * Looks for the thing under the crosshair that could be moved and highlights it. The engine's is a template,
+		 * UpdateForegroundReference<FindWorkshopEditItem>; this name is ours.
+		 */
+		inline void UpdateForegroundEditItem(FindWorkshopEditItem& a_finder, ContextData& a_context, bool a_flag)
+		{
+			using func_t = decltype(&UpdateForegroundEditItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1411424, 2195314) };  // VR: checked
+			return func(a_finder, a_context, a_flag);
+		}
+
+		/**
+		 * Moves the thing that is being placed.
+		 */
+		inline void UpdatePlacementItemTransl(NiPoint3& a_position, ContextData& a_context)
+		{
+			using func_t = decltype(&UpdatePlacementItemTransl);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1087215, 2195136) };  // VR: checked
+			return func(a_position, a_context);
+		}
+
+		/**
+		 * Which add-on a category or an item of the workshop menu came with, for the mark beside it: 0 for the base
+		 * game, another number when the node's items come from several.
+		 */
+		[[nodiscard]] inline std::uint32_t GetWorkshopMenuNodeOriginFileIndex(const WorkshopMenuNode& a_node)
+		{
+			using func_t = decltype(&GetWorkshopMenuNodeOriginFileIndex);
+			static REL::Relocation<func_t> func{ REL::VariantID(454847, 2225018, 0xC09E80) };  // VR: checked
+			return func(a_node);
 		}
 	}
 

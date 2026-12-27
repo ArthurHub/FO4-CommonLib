@@ -269,6 +269,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSPCKeyboardDevice };
 		static constexpr auto VTABLE{ VTABLE::BSPCKeyboardDevice };
 
+		/**
+		 * Takes one raw input message (RAWINPUT) of the keyboard into the device's state.
+		 */
+		void ProcessWinPCRawInput(void* a_input)
+		{
+			using func_t = decltype(&BSPCKeyboardDevice::ProcessWinPCRawInput);
+			static REL::Relocation<func_t> func{ REL::RelocationID(789103, 2268457) };  // VR: checked
+			return func(this, a_input);
+		}
+
 		// members
 		bool prevKeyStates[0x100];  // 070 - by virtual key code
 		bool currKeyStates[0x100];  // 170

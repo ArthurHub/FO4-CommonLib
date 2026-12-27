@@ -15,6 +15,10 @@
 
 namespace RE
 {
+	class TESRace;
+	class NiTransform;
+	enum class SEX : std::uint32_t;
+
 	class BSGeometrySegmentData;
 	class NiAVObject;
 	class NiNode;
@@ -238,6 +242,17 @@ namespace RE
 			using func_t = decltype(&BSClothExtraData::SetWorld);
 			static REL::Relocation<func_t> func{ REL::RelocationID(19064, 2278307) };  // VR: tested
 			return func(this, a_world);
+		}
+
+		/**
+		 * Whether the cloth settles before it is simulated again after a pause of the simulation. 1.10.984 and later
+		 * have it inlined.
+		 */
+		void SetSettleOnTransitionToSim(bool a_settle)
+		{
+			using func_t = decltype(&BSClothExtraData::SetSettleOnTransitionToSim);
+			static REL::Relocation<func_t> func{ REL::RelocationID(638869, 0) };  // VR: checked
+			return func(this, a_settle);
 		}
 
 		// members
@@ -667,6 +682,21 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSPositionData };
 		static constexpr auto VTABLE{ VTABLE::BSPositionData };
 
+		/**
+		 * Where the position is in a vertex and how it is stored. Its fields are not mapped.
+		 */
+		struct VertexDescInfo;
+
+		/**
+		 * Makes the data from a shape's vertices and indices; a_copySkin takes the bone weights too.
+		 */
+		[[nodiscard]] static BSPositionData* CreateFromVertexIndexData(const void* a_vertices, const std::uint16_t* a_indices, std::uint32_t a_vertexCount, std::uint32_t a_indexCount, const VertexDescInfo& a_desc, bool a_copySkin)
+		{
+			using func_t = decltype(&BSPositionData::CreateFromVertexIndexData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(396524, 2270283) };  // VR: checked
+			return func(a_vertices, a_indices, a_vertexCount, a_indexCount, a_desc, a_copySkin);
+		}
+
 		// members
 		std::uint8_t unk18[0x20];  // 18
 	};
@@ -937,6 +967,17 @@ namespace RE
 			using func_t = decltype(&AttachSkinPart);
 			static REL::Relocation<func_t> func{ REL::RelocationID(275531, 2196672) };  // VR: tested
 			return func(a_geometry, a_skeleton);
+		}
+
+		/**
+		 * Where a bone is in the reference pose of a race's skeleton. False when the skeleton doesn't have it. No twin
+		 * was found on 1.10.984 and later.
+		 */
+		[[nodiscard]] inline bool GetReferencePoseForBone(TESRace* a_race, const BSFixedString& a_bone, NiTransform& a_transform, SEX a_sex)
+		{
+			using func_t = decltype(&GetReferencePoseForBone);
+			static REL::Relocation<func_t> func{ REL::RelocationID(376742, 0) };  // VR: checked
+			return func(a_race, a_bone, a_transform, a_sex);
 		}
 	}
 

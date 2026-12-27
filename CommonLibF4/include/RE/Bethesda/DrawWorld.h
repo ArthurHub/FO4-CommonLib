@@ -1,12 +1,15 @@
 #pragma once
 
+#include "RE/Bethesda/BGSDecalManager.h"
 #include "RE/Bethesda/BSShaderManager.h"
+#include "RE/Bethesda/BSShaderUtil.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BSCullingGroup;
 	class BSRenderPass;
 
 	class NiNode;
@@ -568,5 +571,159 @@ namespace RE
 			static REL::Relocation<BSRenderPass*> data{ REL::VariantID(0, 0, 0x6886758) };  // VR: checked
 			return *data;
 		}
+
+		/**
+		 * Starts the culling of the sun's shadow map as the frame's draw is set up, when the culling runs in batches.
+		 * The name is ours.
+		 */
+		inline void PrepareSunShadow()
+		{
+			using func_t = decltype(&PrepareSunShadow);
+			static REL::Relocation<func_t> func{ REL::VariantID(432406, 2318297, 0) };  // VR: broken (one argument more there)
+			return func();
+		}
+
+		/**
+		 * FO4VR's PrepareSunShadow.
+		 */
+		inline void PrepareSunShadowVR(std::uint32_t a_unk1)
+		{
+			using func_t = decltype(&PrepareSunShadowVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28440C0) };  // VR: checked
+			return func(a_unk1);
+		}
+
+		/**
+		 * The job that adds the sun's light to the deferred lighting's target. It works on a copy of a_state. FO4VR
+		 * only; the name is ours.
+		 */
+		inline void DrawSunLight(const BSShaderUtil::SceneRenderState& a_state)
+		{
+			using func_t = decltype(&DrawSunLight);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2849990) };  // VR: checked
+			return func(a_state);
+		}
+
+		/**
+		 * Adds a deferred decal to the frame's list, in the order of its textures, when the room or the shape it is on
+		 * is visible. In the engine a visitor of all decals; the name is ours.
+		 */
+		[[nodiscard]] inline std::uint32_t AddVisibleDecal(void* a_query, BSDeferredDecal::BSDFDecal* a_decal)
+		{
+			using func_t = decltype(&AddVisibleDecal);
+			static REL::Relocation<func_t> func{ REL::VariantID(165434, 2318386, 0x2846B10) };  // VR: checked
+			return func(a_query, a_decal);
+		}
+
+		/**
+		 * Draws the frame's deferred decals, as boxes, those with the same textures at once. a_decals comes sorted
+		 * from AddVisibleDecal, with the number of such groups.
+		 */
+		inline void RenderDeferredDecals(BSScrapArray<BSDeferredDecal::BSDFDecal*>& a_decals, std::uint32_t a_groupCount, bool a_editor)
+		{
+			using func_t = decltype(&RenderDeferredDecals);
+			static REL::Relocation<func_t> func{ REL::VariantID(223495, 2318310, 0x2845CC0) };  // VR: checked
+			return func(a_decals, a_groupCount, a_editor);
+		}
+
+		/**
+		 * Takes the frame's mark off the objects that a pass has noted, and empties that list. The name is ours.
+		 */
+		inline void ClearDrawnMarks()
+		{
+			using func_t = decltype(&ClearDrawnMarks);
+			static REL::Relocation<func_t> func{ REL::VariantID(1248183, 2318369, 0x284F210) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Sets GetFirstPersonInWorld: whether the first person's body is drawn with the world's depth. Main calls it
+		 * each frame.
+		 */
+		inline void SetFirstPersonInWorld(bool a_inWorld)
+		{
+			using func_t = decltype(&SetFirstPersonInWorld);
+			static REL::Relocation<func_t> func{ REL::VariantID(664162, 2318348, 0x284EF70) };  // VR: checked
+			return func(a_inWorld);
+		}
+
+		/**
+		 * Adds the first person's body to its culling group. FO4VR has the function, but draws the hands with the
+		 * world.
+		 */
+		inline void Add1stPersonGeomToCuller()
+		{
+			using func_t = decltype(&Add1stPersonGeomToCuller);
+			static REL::Relocation<func_t> func{ REL::VariantID(414086, 2318290, 0x2842BC0) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Starts the frame's occlusion queries in the precomputed visibility: the camera's and the shadow maps'.
+		 */
+		inline void DoUmbraQuery()
+		{
+			using func_t = decltype(&DoUmbraQuery);
+			static REL::Relocation<func_t> func{ REL::VariantID(1264353, 2318291, 0x2842E60) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Moves the first person's body and camera to the origin for its own pass, where numbers are more exact.
+		 */
+		inline void Move1stPersonToOrigin()
+		{
+			using func_t = decltype(&Move1stPersonToOrigin);
+			static REL::Relocation<func_t> func{ REL::VariantID(76526, 2318293, 0x2843A70) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Draws the opaque objects as wires, for the console's twf.
+		 */
+		inline void OpaqueWireframe()
+		{
+			using func_t = decltype(&OpaqueWireframe);
+			static REL::Relocation<func_t> func{ REL::VariantID(1268987, 2318299, 0x2844620) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Collects the scene's objects into the groups the frame is culled in: those that cast no shadow, those the
+		 * precomputed visibility tests, and one group for each room and portal the camera sees.
+		 */
+		inline void BuildSceneLists(BSCullingProcess* a_process, BSCullingGroup& a_group, BSCullingGroup& a_noShadowGroup, BSCullingGroup& a_occlusionGroup, BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<0x10>>& a_roomGroups, bool a_excludeRooms)
+		{
+			using func_t = decltype(&BuildSceneLists);
+			static REL::Relocation<func_t> func{ REL::VariantID(1138818, 2318289, 0x2841BE0) };  // VR: checked
+			return func(a_process, a_group, a_noShadowGroup, a_occlusionGroup, a_roomGroups, a_excludeRooms);
+		}
 	}
+
+	/**
+	 * Draws the distant objects many of which look the same, by instances. Its fields are not mapped.
+	 */
+	class BSDistantObjectInstanceRenderer
+	{
+	public:
+		/**
+		 * The renderer, made at its first use.
+		 */
+		[[nodiscard]] static BSDistantObjectInstanceRenderer* QInstance()
+		{
+			using func_t = decltype(&BSDistantObjectInstanceRenderer::QInstance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1094113, 2194712) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Draws the instances. FO4VR's has one argument more, which isn't settled: it is not bound there.
+		 */
+		void Render()
+		{
+			using func_t = decltype(&BSDistantObjectInstanceRenderer::Render);
+			static REL::Relocation<func_t> func{ REL::VariantID(148163, 2317917, 0) };  // VR: broken (one argument more there)
+			return func(this);
+		}
+	};
 }

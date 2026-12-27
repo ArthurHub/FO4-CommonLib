@@ -5,6 +5,8 @@
 
 namespace RE
 {
+	class NiUpdateData;
+
 	class NiParticlesData;
 	class NiPSysModifier;
 
@@ -72,6 +74,17 @@ namespace RE
 		[[nodiscard]] bool IsWorldSpace() const
 		{
 			return REL::RelocateMember<bool>(this, 0x19E, 0x1EE);
+		}
+
+		/**
+		 * Updates the system's place: one whose particles live in the world's space stays at the origin and takes over
+		 * the scale only.
+		 */
+		void UpdateSystemTransform(NiUpdateData& a_data)
+		{
+			using func_t = decltype(&NiParticleSystem::UpdateSystemTransform);
+			static REL::Relocation<func_t> func{ REL::RelocationID(965631, 2273759) };  // VR: checked
+			return func(this, a_data);
 		}
 
 		// members (flat offsets; FO4VR's are 0x50 higher)

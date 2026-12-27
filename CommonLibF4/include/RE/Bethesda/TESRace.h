@@ -13,6 +13,8 @@
 
 namespace RE
 {
+	class BGSMovementType;
+
 	enum class BIPED_OBJECT;
 
 	class BGSHeadPart;
@@ -157,6 +159,16 @@ namespace RE
 			using func_t = decltype(&TESRace::GetHasDefaultHeadPart);
 			static REL::Relocation<func_t> func{ REL::RelocationID(439744, 2208131) };  // VR: tested
 			return func(this, a_sex, a_headPart);
+		}
+
+		/**
+		 * The speeds the race has of its own for a movement type. False when it has none.
+		 */
+		[[nodiscard]] bool GetMovementTypeDataForMovementType(BGSMovementType* a_type, Movement::TypeData& a_data)
+		{
+			using func_t = decltype(&TESRace::GetMovementTypeDataForMovementType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(442785, 2208122) };  // VR: checked
+			return func(this, a_type, a_data);
 		}
 
 		// members

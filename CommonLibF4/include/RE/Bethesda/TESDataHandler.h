@@ -1,8 +1,12 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSResource/Stream.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTList.h"
 #include "RE/Bethesda/BSTSingleton.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/TESFile.h"
 #include "RE/Bethesda/TESForms.h"
 #include "RE/NetImmerse/NiTArray.h"
@@ -10,6 +14,8 @@
 
 namespace RE
 {
+	class BSSystemFileStorage;
+
 	class TESRegionDataManager;
 
 	struct BGSHotloadCompletedEvent;
@@ -650,6 +656,16 @@ namespace RE
 			return func(this, a_vendor);
 		}
 
+		/**
+		 * The constructor, once at the start of the game.
+		 */
+		[[nodiscard]] TESDataHandler* ctor()
+		{
+			using func_t = decltype(&TESDataHandler::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1403410, 2192266) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		TESObjectList*                    objectList;                                            // 0060
 		BSTArray<TESForm*>                formArrays[std::to_underlying(ENUM_FORM_ID::kTotal)];  // 0068
@@ -750,6 +766,17 @@ namespace RE
 			static REL::Relocation<BSSpinLock*> data{ REL::VariantID(827927, 2689123, 0x59351C4, 4796409) };  // VR: checked
 			return *data;
 		}
+
+		/**
+		 * Notes an archive's stream under its name in the table of the registered archives, in place of an older one.
+		 * ProcessEvent does it under the table's lock. The name is ours. 1.10.163 has it inlined.
+		 */
+		[[nodiscard]] static bool AddArchive(void* a_table, const BSFixedString& a_name, const BSTSmartPointer<BSResource::Stream>& a_stream)
+		{
+			using func_t = decltype(&ArchiveRegistrationListener::AddArchive);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 2192371, 0) };  // VR: broken (VR has none)
+			return func(a_table, a_name, a_stream);
+		}
 	};
 	static_assert(sizeof(TESDataHandler::ArchiveRegistrationListener) == 0x8);
 
@@ -793,6 +820,22 @@ namespace RE
 			void*                               unk08;   // 08
 		};
 		static_assert(sizeof(PSGRegisteredEvent) == 0x10);
+	}
+
+	/**
+	 * What the game's own mod menu knows of the plugins it has installed.
+	 */
+	namespace ModManagerPluginUtility
+	{
+		/**
+		 * The plugins the mod menu has installed, from its manifest.
+		 */
+		inline void GetPluginFilesFromManifest(BSSystemFileStorage& a_storage, BSScrapArray<BSFixedString>& a_plugins)
+		{
+			using func_t = decltype(&GetPluginFilesFromManifest);
+			static REL::Relocation<func_t> func{ REL::RelocationID(72534, 2227429, 72534, 4483729) };  // VR: checked
+			return func(a_storage, a_plugins);
+		}
 	}
 }
 #undef RUNTIME_DATA_CONTENT

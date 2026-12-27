@@ -62,6 +62,16 @@ namespace RE
 			return func();
 		}
 
+		/**
+		 * Makes the game's actor values, once, as the data handler starts. Not for a mod to call.
+		 */
+		void RegisterActorValues()
+		{
+			using func_t = decltype(&ActorValue::RegisterActorValues);
+			static REL::Relocation<func_t> func{ REL::RelocationID(378037, 2209707) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		ActorValueInfo*           absorbChance;                       // 000
 		ActorValueInfo*           actionPoints;                       // 008
@@ -260,6 +270,17 @@ namespace RE
 			using func_t = decltype(&ActorValueInfo::QAbbreviation);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1573976, 2209719) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * The constructor: an actor value with its list index, editor name, type and flags. RegisterActorValues uses
+		 * it; it doesn't add the value to the game's list.
+		 */
+		[[nodiscard]] ActorValueInfo* ctor(std::int32_t a_index, const char* a_name, ActorValue::AVType a_type, std::uint32_t a_flags)
+		{
+			using func_t = decltype(&ActorValueInfo::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1469980, 2209711) };  // VR: checked
+			return func(this, a_index, a_name, a_type, a_flags);
 		}
 
 		// members

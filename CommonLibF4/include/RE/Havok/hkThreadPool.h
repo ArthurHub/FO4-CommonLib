@@ -50,4 +50,22 @@ namespace RE
 		std::int32_t  numThreads;   // 34
 	};
 	static_assert(sizeof(bhkThreadPool) == 0x38);
+
+	/**
+	 * The threads the physics and the behavior graphs share. Its fields are not mapped.
+	 */
+	class bhkMultithreadedSystem
+	{
+	public:
+		/**
+		 * Makes the job queue and the thread pool, at the start of the game. a_owner is the thread that may use them;
+		 * a_largerBuffer isn't read.
+		 */
+		void InitMTSystem(const std::uint32_t& a_owner, bool a_largerBuffer)
+		{
+			using func_t = decltype(&bhkMultithreadedSystem::InitMTSystem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1189995, 2278447) };  // VR: checked
+			return func(this, a_owner, a_largerBuffer);
+		}
+	};
 }

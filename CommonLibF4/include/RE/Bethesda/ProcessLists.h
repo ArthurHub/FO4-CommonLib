@@ -4,9 +4,14 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTempEffect.h"
+#include "RE/Bethesda/TESFaction.h"
 
 namespace RE
 {
+	class Actor;
+	class TESForm;
+	class TESObjectREFR;
+
 	class BGSArtObject;
 	class TESNPC;
 
@@ -234,6 +239,47 @@ namespace RE
 			return func(this, a_base, a_unk2);
 		}
 
+		/**
+		 * Whether an actor has done a crime of a type. a_target, a_witness (who must know of it) and a_crimeNumber
+		 * (0xFFFFFFFF for any) narrow it; the actors may be null.
+		 */
+		[[nodiscard]] bool IsCrimeinGlobalCrimeList(Actor* a_target, Actor* a_criminal, Actor* a_witness, PackageNS::CRIME_TYPE a_type, TESForm* a_unused, std::uint32_t a_crimeNumber)
+		{
+			using func_t = decltype(&ProcessLists::IsCrimeinGlobalCrimeList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1212647, 2234061) };  // VR: checked
+			return func(this, a_target, a_criminal, a_witness, a_type, a_unused, a_crimeNumber);
+		}
+
+		/**
+		 * Takes a reference that is deleted out of the crimes that name it.
+		 */
+		void NullOutActorInCrimeList(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&ProcessLists::NullOutActorInCrimeList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1071518, 2234041) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * Takes the handles of deleted actors out of the lists.
+		 */
+		void RemoveStaleHandles()
+		{
+			using func_t = decltype(&ProcessLists::RemoveStaleHandles);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1372310, 2233999) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Moves the actors of high process by a time, in seconds.
+		 */
+		void UpdateActorsMovementImmediate(float a_delta)
+		{
+			using func_t = decltype(&ProcessLists::UpdateActorsMovementImmediate);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1075994, 2234008) };  // VR: checked
+			return func(this, a_delta);
+		}
+
 		// members
 		BSSemaphore                             movementSyncSema;               // 010
 		float                                   crimeUpdateTimer;               // 018
@@ -322,4 +368,70 @@ namespace RE
 		std::uint8_t unk08[0x18];  // 08
 	};
 	static_assert(sizeof(ActorTargetCheck) == 0x20);
+
+	/**
+	 * Counts the AI's costly steps of a frame against a budget, so that the updates of many actors spread over several
+	 * frames.
+	 */
+	class BGSAIOperationsMeter
+	{
+	public:
+		/**
+		 * The meter, or null before the game has started.
+		 */
+		[[nodiscard]] static BGSAIOperationsMeter* GetSingleton()
+		{
+			static REL::Relocation<BGSAIOperationsMeter**> singleton{ REL::VariantID(1424821, 2692861, 0x5A62B10, 4800153) };  // VR: checked
+			return *singleton;
+		}
+
+		/**
+		 * Whether this frame's budget has room for one more detection update.
+		 */
+		[[nodiscard]] bool CheckPermissionForUpdateDetection()
+		{
+			using func_t = decltype(&BGSAIOperationsMeter::CheckPermissionForUpdateDetection);
+			static REL::Relocation<func_t> func{ REL::VariantID(115493, 2209760, 0x691080) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Zeroes the frame's counters, and raises the limit by one when the last frame refused something.
+		 * ProcessLists::RunActorUpdates calls it.
+		 */
+		void NewFrame()
+		{
+			using func_t = decltype(&BGSAIOperationsMeter::NewFrame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(129252, 2209753) };  // VR: checked
+			return func(this);
+		}
+
+		// members
+		std::uint32_t unk00;                 // 00
+		std::uint32_t operations;            // 04
+		std::uint32_t operationLimit;        // 08 - one more each frame after one that refused some, else the setting's
+		std::uint32_t refused;               // 0C - this frame
+		std::uint32_t unk10[2];              // 10
+		std::uint32_t mostOperations;        // 18 - in one frame
+		std::uint32_t unk1C[4];              // 1C
+		std::uint32_t detectionUpdates;      // 2C - this frame
+		std::uint32_t detectionUpdateLimit;  // 30
+	};
+
+	/**
+	 * A crime somebody has seen: who, what, where, the bounty. Its fields are not mapped.
+	 */
+	class Crime
+	{
+	public:
+		/**
+		 * Whether the crime is an attack or a murder.
+		 */
+		[[nodiscard]] bool IsCrimeViolent()
+		{
+			using func_t = decltype(&Crime::IsCrimeViolent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1048076, 2234960) };  // VR: checked
+			return func(this);
+		}
+	};
 }

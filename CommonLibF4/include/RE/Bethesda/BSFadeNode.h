@@ -321,6 +321,31 @@ namespace RE
 			return value.get()[0];
 		}
 
+		/**
+		 * What the fade of one node is computed from: distances, the frame's time. Made on the caller's stack; its fields are not mapped.
+		 */
+		struct FadeUpdateData;
+
+		/**
+		 * How visible the node should be at its distance, from 0 to 1.
+		 */
+		[[nodiscard]] float ComputeFadeAmount(FadeUpdateData& a_data, float& a_distance)
+		{
+			using func_t = decltype(&BSFadeNode::ComputeFadeAmount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1040250, 2316481) };  // VR: checked
+			return func(this, a_data, a_distance);
+		}
+
+		/**
+		 * Moves the node's fade towards an amount, by the frame's time. True when it is drawn.
+		 */
+		[[nodiscard]] bool UpdateFadeAmount(float a_amount, FadeUpdateData& a_data)
+		{
+			using func_t = decltype(&BSFadeNode::UpdateFadeAmount);
+			static REL::Relocation<func_t> func{ REL::VariantID(928617, 2316463, 0x27A8650) };  // VR: checked
+			return func(this, a_amount, a_data);
+		}
+
 		// members
 #if !defined(ENABLE_FALLOUT_VR) || ((!defined(ENABLE_FALLOUT_NG) && !defined(ENABLE_FALLOUT_F4)))
 		RUNTIME_DATA_CONTENT

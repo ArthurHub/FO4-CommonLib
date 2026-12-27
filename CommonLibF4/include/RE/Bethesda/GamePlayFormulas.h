@@ -1,7 +1,11 @@
 #pragma once
 
+#include "RE/Bethesda/TESObjectREFRs.h"
+
 namespace RE
 {
+	class TESObjectWEAP;
+
 	class TBO_InstanceData;
 	class TESObjectARMO;
 
@@ -194,5 +198,15 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(746800, 2209078) };  // VR: tested
 			return func(a_difficulty, a_chanceMult, a_waitMult);
 		}
+	}
+
+	/**
+	 * The action points an attack with a weapon costs, in VATS or out of it.
+	 */
+	[[nodiscard]] inline float GetWeaponAttackActionPoints(BGSObjectInstanceT<TESObjectWEAP> a_weapon, bool a_vats, bool a_special)
+	{
+		using func_t = decltype(&GetWeaponAttackActionPoints);
+		static REL::Relocation<func_t> func{ REL::VariantID(85995, 2209661, 0x6874C0) };  // VR: checked
+		return func(a_weapon, a_vats, a_special);
 	}
 }

@@ -207,6 +207,17 @@ namespace RE
 			return func(this, a_time, a_updateInterpolators);
 		}
 
+		/**
+		 * Sets the weight and the time of each of the sequence's interpolators in its blend. 1.10.984 and later have
+		 * it inlined.
+		 */
+		void SetInterpsWeightAndTime(float a_weight, float a_easeSpinner, float a_time)
+		{
+			using func_t = decltype(&NiControllerSequence::SetInterpsWeightAndTime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1505243, 0) };  // VR: checked
+			return func(this, a_weight, a_easeSpinner, a_time);
+		}
+
 		// members
 		BSFixedString                         name;                     // 10
 		std::uint32_t                         arraySize;                // 18

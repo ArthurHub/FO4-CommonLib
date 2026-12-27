@@ -254,6 +254,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Draws the menus that are flat on the screen.
+		 */
+		void ScreenSpace_RenderMenus()
+		{
+			using func_t = decltype(&UI::ScreenSpace_RenderMenus);
+			static REL::Relocation<func_t> func{ REL::RelocationID(230711, 2284762) };  // VR: checked
+			return func(this);
+		}
+
 		// members, at 1.10.x's and VR's offsets
 		BSTArray<BSFixedString>                releasedMovies;              // 178
 		BSTArray<Scaleform::Ptr<IMenu>>        menuStack;                   // 190

@@ -3,9 +3,13 @@
 #include "RE/Bethesda/Archive2.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSResource/ArchiveFoundStreamCB.h"
+#include "RE/Bethesda/BSResource/BSResourceEnums.h"
+#include "RE/Bethesda/BSResource/Stream.h"
 #include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/CELLJobs.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/Havok/hkRefPtr.h"
@@ -278,6 +282,38 @@ namespace RE
 		}
 
 		class Manager;
+
+		/**
+		 * Moves the projectile along its path by a time, in seconds. The engine's name is Move; this one is ours, to
+		 * keep the two apart.
+		 */
+		void MoveForTime(float a_delta)
+		{
+			using func_t = decltype(&Projectile::MoveForTime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438823, 2237048) };  // VR: checked
+			return func(this, a_delta);
+		}
+
+		/**
+		 * The object below a_root whose collision a ray hits first, null when it hits none. a_length is how far the
+		 * ray goes and gets how far the hit is. a_ignoreHead leaves the head's collision out.
+		 */
+		[[nodiscard]] static NiAVObject* PickSceneGraph(NiAVObject* a_root, const NiPoint3& a_from, const NiPoint3& a_direction, float& a_length, bool a_ignoreHead)
+		{
+			using func_t = decltype(&Projectile::PickSceneGraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(862306, 2237016) };  // VR: checked
+			return func(a_root, a_from, a_direction, a_length, a_ignoreHead);
+		}
+
+		/**
+		 * Makes a stopped projectile ready to move again: clears two of its flags and the distance to its hit.
+		 */
+		void Reset()
+		{
+			using func_t = decltype(&Projectile::Reset);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1005842, 2236984) };  // VR: checked
+			return func(this);
+		}
 
 		// members
 		BSTArray<ImpactData>                                   impacts;              // 110
@@ -603,6 +639,26 @@ namespace RE
 		{
 		public:
 			class MemoryCacheLocation;
+
+			/**
+			 * The constructor: makes the index and sets the singleton. 1.10.163 has it inlined.
+			 */
+			[[nodiscard]] Manager* ctor()
+			{
+				using func_t = decltype(&Manager::ctor);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 2269342, 0) };  // VR: broken (VR has none)
+				return func(this);
+			}
+
+			/**
+			 * Adds an archive's files to the game's index. a_callback, which may be null, is told about each.
+			 */
+			void RegisterBSA(BSTSmartPointer<BSResource::Stream>& a_stream, BSResource::ID& a_id, BSResource::ArchiveFoundStreamCB* a_callback)
+			{
+				using func_t = decltype(&Manager::RegisterBSA);
+				static REL::Relocation<func_t> func{ REL::RelocationID(17474, 2269416) };  // VR: checked
+				return func(this, a_stream, a_id, a_callback);
+			}
 		};
 
 		/**

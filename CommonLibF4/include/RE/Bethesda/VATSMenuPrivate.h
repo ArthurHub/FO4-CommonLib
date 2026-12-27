@@ -4,13 +4,20 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/IMenu.h"
 #include "RE/Bethesda/SWFToCodeFunctionHandler.h"
+#include "RE/Bethesda/TESObjectREFRs.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class TESObjectWEAP;
+	class TESObjectREFR;
+
 	struct WeaponFiredEvent;
 
 	namespace VATSMenuPrivate
 	{
+		enum class MenuStateIndex : std::uint32_t;
+
 		/**
 		 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped.
 		 */
@@ -25,6 +32,86 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::VATSMenuPrivate__VatsMenuObj };
 
 			class FXPartInfo;
+
+			/**
+			 * Spends the critical hit on the next attack, as the button in the menu does.
+			 */
+			void ExecuteCritical()
+			{
+				using func_t = decltype(&VatsMenuObj::ExecuteCritical);
+				static REL::Relocation<func_t> func{ REL::VariantID(811362, 2224752, 0xBEEDF0) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Moves the menu to another state. Nothing when it is in it already.
+			 */
+			void SetMenuState(MenuStateIndex a_state)
+			{
+				using func_t = decltype(&VatsMenuObj::SetMenuState);
+				static REL::Relocation<func_t> func{ REL::VariantID(1368828, 2224745, 0xBEE780) };  // VR: checked
+				return func(this, a_state);
+			}
+
+			/**
+			 * Aims at a body part of the target, by its place in the list of parts.
+			 */
+			void SelectPart(std::uint32_t a_index)
+			{
+				using func_t = decltype(&VatsMenuObj::SelectPart);
+				static REL::Relocation<func_t> func{ REL::VariantID(1376525, 2224746, 0xBEEBA0) };  // VR: checked
+				return func(this, a_index);
+			}
+
+			/**
+			 * Goes to the next target, or to the one before, and around at the end. The name is ours.
+			 */
+			void CycleTarget(bool a_forward)
+			{
+				using func_t = decltype(&VatsMenuObj::CycleTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(292739, 2224750, 0) };  // VR: broken (VR has none)
+				return func(this, a_forward);
+			}
+
+			/**
+			 * Collects the targets anew when the time of fVATSTargetUpdateSec is over, and sorts them.
+			 */
+			void UpdateTargets(float a_delta)
+			{
+				using func_t = decltype(&VatsMenuObj::UpdateTargets);
+				static REL::Relocation<func_t> func{ REL::VariantID(248713, 2224763, 0xBEF810) };  // VR: checked
+				return func(this, a_delta);
+			}
+
+			/**
+			 * Aims at another target, by its place in the list that goes from left to right.
+			 */
+			void SelectTarget(std::uint32_t a_index)
+			{
+				using func_t = decltype(&VatsMenuObj::SelectTarget);
+				static REL::Relocation<func_t> func{ REL::VariantID(470131, 2224767, 0) };  // VR: broken (VR has none)
+				return func(this, a_index);
+			}
+
+			/**
+			 * The menu's step of a frame: the state's time, the target's parts and their places on the screen.
+			 */
+			void UpdateState(float a_delta)
+			{
+				using func_t = decltype(&VatsMenuObj::UpdateState);
+				static REL::Relocation<func_t> func{ REL::VariantID(343428, 2224771, 0xBF1060) };  // VR: checked
+				return func(this, a_delta);
+			}
+
+			/**
+			 * FO4VR's SelectTarget: takes the target itself; null takes the aim off.
+			 */
+			void SelectTargetVR(const NiPointer<TESObjectREFR>& a_target)
+			{
+				using func_t = decltype(&VatsMenuObj::SelectTargetVR);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xBF0570) };  // VR: checked
+				return func(this, a_target);
+			}
 
 			// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -57,6 +144,52 @@ namespace RE
 			using func_t = bool (*)(const ActorHandle&, bool);
 			static REL::Relocation<func_t> func{ REL::RelocationID(391948, 2224729) };  // VR: tested
 			return func(a_actor, a_unk2);
+		}
+
+		/**
+		 * What the VATS menu changes in the game while it is open: cameras, meters, the player's action points. Its fields
+		 * are not mapped.
+		 */
+		class GameState
+		{
+		public:
+			/**
+			 * Sets the game up for a state of the menu.
+			 */
+			void ChangeState(MenuStateIndex a_state)
+			{
+				using func_t = decltype(&GameState::ChangeState);
+				static REL::Relocation<func_t> func{ REL::VariantID(358301, 2224736, 0xBEC9E0) };  // VR: checked
+				return func(this, a_state);
+			}
+		};
+
+		/**
+		 * The states of the VATS menu, in the game's own numbers. Which is which isn't mapped.
+		 */
+		enum class MenuStateIndex : std::uint32_t
+		{
+		};
+
+		/**
+		 * Fills the list of what VATS may aim at: actors, mines and the like within 5000 units that the camera sees.
+		 * a_onlyAccumulated keeps those that were drawn.
+		 */
+		inline void CollectPotentialTargets(bool a_onlyAccumulated)
+		{
+			using func_t = decltype(&CollectPotentialTargets);
+			static REL::Relocation<func_t> func{ REL::VariantID(1414565, 2224731, 0xBEBCD0) };  // VR: checked
+			return func(a_onlyAccumulated);
+		}
+
+		/**
+		 * How many shots one attack in VATS fires with a weapon.
+		 */
+		[[nodiscard]] inline std::uint32_t GetNumVATSRoundsToFire(BGSObjectInstanceT<TESObjectWEAP> a_weapon)
+		{
+			using func_t = decltype(&GetNumVATSRoundsToFire);
+			static REL::Relocation<func_t> func{ REL::VariantID(1076921, 2224734, 0x1068470) };  // VR: checked
+			return func(a_weapon);
 		}
 	}
 

@@ -4,6 +4,12 @@
 
 // The volumetric lighting (god rays) of the flat games. Fallout 4 VR has neither the code nor the settings: every pointer is
 // null and IsEnabled is false there.
+namespace RE
+{
+	class NiCamera;
+	class BSShadowLight;
+}
+
 namespace RE::NVGodrays
 {
 	/**
@@ -64,5 +70,47 @@ namespace RE::NVGodrays
 		using func_t = decltype(&IsEnabled);
 		static REL::Relocation<func_t> func{ REL::VariantID(1021830, 2318636, 0) };  // VR: broken (VR has none)
 		return func.address() ? func() : false;
+	}
+
+	/**
+	 * Starts the god rays of a frame from its color and depth render targets. a_medium is the library's
+	 * description of the air. FO4VR has no god rays.
+	 */
+	inline void BeginAccumulation(NiCamera* a_camera, std::uint32_t a_sceneTarget, std::uint32_t a_depthTarget, void* a_medium)
+	{
+		using func_t = decltype(&BeginAccumulation);
+		static REL::Relocation<func_t> func{ REL::VariantID(51117, 2318638, 0) };  // VR: broken (VR has none)
+		return func(a_camera, a_sceneTarget, a_depthTarget, a_medium);
+	}
+
+	/**
+	 * Loads the god rays' library, once as the renderer starts. FO4VR has no god rays.
+	 */
+	inline void Initialize()
+	{
+		using func_t = decltype(&Initialize);
+		static REL::Relocation<func_t> func{ REL::VariantID(769858, 2318634, 0) };  // VR: broken (VR has none)
+		return func();
+	}
+
+	/**
+	 * Adds a light's rays, by its shadow map. A negative a_cascade takes the light's own; the engine always passes
+	 * -1. FO4VR has no god rays.
+	 */
+	inline void RenderVolume(BSShadowLight* a_light, std::int32_t a_cascade)
+	{
+		using func_t = decltype(&RenderVolume);
+		static REL::Relocation<func_t> func{ REL::VariantID(1070837, 2318640, 0) };  // VR: broken (VR has none)
+		return func(a_light, a_cascade);
+	}
+
+	/**
+	 * Gives the god rays the frame's depth. FO4VR has no god rays.
+	 */
+	inline void SetupDepthPass()
+	{
+		using func_t = decltype(&SetupDepthPass);
+		static REL::Relocation<func_t> func{ REL::VariantID(393542, 2318639, 0) };  // VR: broken (VR has none)
+		return func();
 	}
 }

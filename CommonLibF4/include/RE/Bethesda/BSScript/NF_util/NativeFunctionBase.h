@@ -122,6 +122,17 @@ namespace RE
 				virtual bool HasStub() const = 0;                                                                                                                                           // 15
 				virtual bool MarshallAndDispatch(Variable& a_self, Internal::VirtualMachine& a_vm, std::uint32_t a_stackID, Variable& a_retVal, const StackFrame& a_stackFrame) const = 0;  // 16
 
+				/**
+				 * The name of a parameter by its place on the stack, for error messages. False for a place that isn't one.
+				 * Virtual on every version.
+				 */
+				[[nodiscard]] bool GetVarNameForStackIndex(std::uint32_t a_index, BSFixedString& a_name)
+				{
+					using func_t = bool (*)(NativeFunctionBase*, std::uint32_t, BSFixedString&);
+					static REL::Relocation<func_t> func{ REL::VariantID(0, 2314777, 0) };  // VR: broken (VR has none)
+					return func(this, a_index, a_name);
+				}
+
 				// members
 				BSFixedString        name;                            // 10
 				BSFixedString        objName;                         // 18

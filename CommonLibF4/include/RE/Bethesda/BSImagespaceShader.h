@@ -5,6 +5,8 @@
 
 namespace RE
 {
+	class NiCamera;
+
 	/**
 	 * A BSShader of the engine's. Its fields are not mapped.
 	 * From 1.10.984 on BSShader is 0x78 larger and ImageSpaceEffect 0x78 further: the flat build
@@ -1269,6 +1271,16 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSImagespaceShaderLensFlare };
 		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderLensFlare };
+
+		/**
+		 * Draws the lens flares of the lights that are seen. FO4VR's takes one argument more: it is not bound there.
+		 */
+		static void RenderLensFlare(NiCamera& a_camera)
+		{
+			using func_t = decltype(&BSImagespaceShaderLensFlare::RenderLensFlare);
+			static REL::Relocation<func_t> func{ REL::VariantID(676108, 2317547, 0) };  // VR: broken (one argument more there)
+			return func(a_camera);
+		}
 
 		// members
 		std::uint8_t unk240[0x110];  // 240

@@ -444,6 +444,16 @@ namespace RE
 			return func(this, a_block);
 		}
 
+		/**
+		 * Makes the small block pools, once at the start of the game.
+		 */
+		void CreatePoolStore()
+		{
+			using func_t = decltype(&MemoryManager::CreatePoolStore);
+			static REL::Relocation<func_t> func{ REL::VariantID(1557709, 2267868, 0x1B91730) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		bool                    initialized{ false };                    // 000
 		std::uint16_t           numHeaps{ 0 };                           // 002

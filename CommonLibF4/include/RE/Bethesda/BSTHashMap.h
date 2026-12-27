@@ -790,4 +790,20 @@ namespace RE
 			KeyEq,
 			BSTSetTraits<Key>,
 			BSTScatterTableScrapAllocator>;
+
+	/**
+	 * What the scatter tables with small indices share.
+	 */
+	namespace BSTSmallIndexScatterTableUtil
+	{
+		/**
+		 * Memory for a_count indices, each set to 0xFFFFFFFF, none.
+		 */
+		[[nodiscard]] inline std::uint32_t* NewTable(std::uint32_t a_count)
+		{
+			using func_t = decltype(&NewTable);
+			static REL::Relocation<func_t> func{ REL::RelocationID(908309, 2268030) };  // VR: checked
+			return func(a_count);
+		}
+	}
 }

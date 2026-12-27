@@ -2,8 +2,10 @@
 
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSModelDB.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSSoundHandle.h"
+#include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
@@ -18,6 +20,8 @@
 
 namespace RE
 {
+	class RefrInteraction;
+
 	struct TESRegionList;
 	class BGSMusicType;
 	class BGSGodRays;
@@ -902,6 +906,40 @@ namespace RE
 			return func(this, a_mod, a_attachIndex);
 		}
 
+		/**
+		 * What a queued load of the mods' 3D hands to Attach3D. The first members are known.
+		 */
+		struct QueueData
+		{
+		public:
+			// members
+			TESObjectREFR*        ref;   // 00
+			TESBoundObject*       item;  // 08
+			NiPointer<NiAVObject> root;  // 10
+		};
+
+		/**
+		 * Attaches the loaded 3D of an item's object mods to a reference, and returns how many. The mods' queued load
+		 * calls it.
+		 */
+		[[nodiscard]] std::uint32_t Attach3D(QueueData& a_data)
+		{
+			using func_t = decltype(&BGSObjectInstanceExtra::Attach3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(808188, 0) };  // VR: checked
+			return func(this, a_data);
+		}
+
+		/**
+		 * Loads the models of an item's object mods and attaches them to its 3D, and returns how many. FO4VR's takes
+		 * other arguments on the stack: it is not bound there.
+		 */
+		[[nodiscard]] std::uint32_t LoadAndAttach3D(NiNode* a_parent, const BSModelDB::DBTraits::ArgsType& a_args, TESObjectREFR* a_owner, BSModelDB::HandleListHead* a_handles, bool a_firstPerson, TBO_InstanceData* a_instanceData, bool a_forceHighLOD) const
+		{
+			using func_t = decltype(&BGSObjectInstanceExtra::LoadAndAttach3D);
+			static REL::Relocation<func_t> func{ REL::VariantID(1578610, 2189024, 0) };  // VR: broken (other arguments there)
+			return func(this, a_parent, a_args, a_owner, a_handles, a_firstPerson, a_instanceData, a_forceHighLOD);
+		}
+
 		// members
 		const BSTDataBuffer<1>* values{ nullptr };  // 18
 		std::uint16_t           itemIndex{ 0 };     // 20
@@ -1350,6 +1388,16 @@ namespace RE
 			using func_t = decltype(&ExtraTextDisplayData::GetDisplayName);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1523343, 2191318) };
 			return func(this, a_baseObject);
+		}
+
+		/**
+		 * Replaces the text's tags (<Alias=...>, <Global=...>) by the values this extra data keeps.
+		 */
+		void ReplaceTagsInString(BSStringT<char>& a_text)
+		{
+			using func_t = decltype(&ExtraTextDisplayData::ReplaceTagsInString);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1229720, 2191322) };  // VR: checked
+			return func(this, a_text);
 		}
 
 		// members
@@ -2131,6 +2179,17 @@ namespace RE
 			} else {
 				flags[idx] &= ~pos;
 			}
+		}
+
+		/**
+		 * Takes every extra data off the list and deletes it. 1.10.163 and FO4VR only forget them when a_delete is
+		 * false; 1.10.984 and later don't read it.
+		 */
+		void RemoveAll(bool a_delete)
+		{
+			using func_t = decltype(&BaseExtraList::RemoveAll);
+			static REL::Relocation<func_t> func{ REL::RelocationID(787543, 2190077) };  // VR: checked
+			return func(this, a_delete);
 		}
 
 		// members
@@ -4821,6 +4880,56 @@ namespace RE
 			return func(this, a_multiplier, a_allBelowForce);
 		}
 
+		/**
+		 * The actor's bone scales by bone name (ExtraBoneScaleMap), null without them.
+		 */
+		[[nodiscard]] BSTHashMap<BSFixedString, NiPoint3>* GetBoneScaleMap()
+		{
+			using func_t = decltype(&ExtraDataList::GetBoneScaleMap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(7079, 2190661) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The interaction the reference takes part in, a piece of furniture or a paired animation. False without one.
+		 */
+		[[nodiscard]] bool GetInteraction(BSTSmartPointer<RefrInteraction>& a_interaction)
+		{
+			using func_t = decltype(&ExtraDataList::GetInteraction);
+			static REL::Relocation<func_t> func{ REL::VariantID(488964, 2190593, 0x9A2E0) };  // VR: checked
+			return func(this, a_interaction);
+		}
+
+		/**
+		 * The material swap the reference has of its own (ExtraModelSwap), null without one.
+		 */
+		[[nodiscard]] BGSMaterialSwap* GetModelSwap()
+		{
+			using func_t = decltype(&ExtraDataList::GetModelSwap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(8292, 2190484) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Where the actor was as its package began: ExtraPackageStartLocation::StartLocation, null when it isn't kept.
+		 */
+		[[nodiscard]] void* GetPackageStartLocation()
+		{
+			using func_t = decltype(&ExtraDataList::GetPackageStartLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(953086, 2190239) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Reads a reference's extra data out of a save.
+		 */
+		void LoadGame(BGSLoadFormBuffer* a_buffer)
+		{
+			using func_t = decltype(&ExtraDataList::LoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(516776, 2190664) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
 		// members
 		BaseExtraList           extraData;    // 08
 		mutable BSReadWriteLock extraRWLock;  // 20
@@ -6094,6 +6203,19 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ExtraPackageStartLocation };
 		static constexpr auto VTABLE{ VTABLE::ExtraPackageStartLocation };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPackagesStartLoc };
+
+		/**
+		 * A place in the world.
+		 */
+		struct StartLocation
+		{
+		public:
+			// members
+			TESForm*      parent;    // 00 - the world space, or the interior cell
+			NiPoint3      position;  // 08
+			std::uint32_t unk14;     // 14
+		};
+		static_assert(sizeof(StartLocation) == 0x18);
 
 		// members
 		std::uint8_t unk18[0x18];  // 18

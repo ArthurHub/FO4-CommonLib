@@ -1,6 +1,12 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
+
+namespace RE
+{
+	class NiNode;
+}
 
 namespace RE::BGSBodyPartDefs
 {
@@ -59,4 +65,45 @@ namespace RE::BGSBodyPartDefs
 		BSFixedString variableZ;   // 20
 	};
 	static_assert(sizeof(HitReactionData) == 0x28);
+}
+
+namespace RE
+{
+	/**
+	 * Cuts limbs off actors, in jobs of its own. Its fields are not mapped.
+	 */
+	class BGSDismembermentManager
+	{
+	public:
+		/**
+		 * One cut on its way: the actor's skin and bones, and the gore cap. Its fields are not mapped.
+		 */
+		struct DismemberState;
+
+		/**
+		 * What one cut is made from: the actor, the limb, the cause. Its fields are not mapped.
+		 */
+		struct DISMEMBERMENT_CREATION_DATA;
+
+		/**
+		 * Cuts one skinned shape along a limb's plane. A job calls it.
+		 */
+		[[nodiscard]] bool DoCut(DismemberState& a_state, NiPointer<NiNode>& a_limb)
+		{
+			using func_t = decltype(&BGSDismembermentManager::DoCut);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1477377, 2196669) };  // VR: checked
+			return func(this, a_state, a_limb);
+		}
+
+		/**
+		 * Queues a cut. HookSites::DismemberQueue is the call of it a mod rewrites. 1.10.984 and later have it
+		 * inlined.
+		 */
+		void QueueDismemberment(DISMEMBERMENT_CREATION_DATA& a_data)
+		{
+			using func_t = decltype(&BGSDismembermentManager::QueueDismemberment);
+			static REL::Relocation<func_t> func{ REL::RelocationID(102565, 0) };  // VR: checked
+			return func(this, a_data);
+		}
+	};
 }

@@ -16,6 +16,9 @@
 
 namespace RE
 {
+	class NiMatrix3;
+	class NiQuaternion;
+
 	class BGSCameraShotContext;
 	class DialogueResponse;
 
@@ -184,6 +187,16 @@ namespace RE
 		virtual void SetFreeRotationMode(bool a_cameraEnable, bool a_modifyRotation);  // 13
 		virtual void UpdateRotation();                                                 // 14
 		virtual void HandleLookInput(const NiPoint2& a_input);                         // 15
+
+		/**
+		 * Moves the camera in when something is between it and the player.
+		 */
+		void HandleCameraCollision(NiAVObject* a_ignored)
+		{
+			using func_t = decltype(&ThirdPersonState::HandleCameraCollision);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1324230, 2248477) };  // VR: checked
+			return func(this, a_ignored);
+		}
 
 		// members
 		NiQuaternion          rotation;                      // 028
@@ -866,6 +879,28 @@ namespace RE
 			return *data;
 		}
 
+		/**
+		 * The camera's step of a frame: the state it is in, the view and what follows from it. Nothing while it is off
+		 * or without a target.
+		 */
+		void UpdateCamera()
+		{
+			using func_t = decltype(&PlayerCamera::UpdateCamera);
+			static REL::Relocation<func_t> func{ REL::VariantID(779851, 2248327, 0x12CB4E0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * A camera's rotation with the shake of the moment on it. FO4VR doesn't shake its camera: it returns the
+		 * rotation as it is. 1.10.984's code is far from the older one.
+		 */
+		[[nodiscard]] NiQuaternion ApplyCameraShake(const NiQuaternion& a_rotation)
+		{
+			using func_t = decltype(&PlayerCamera::ApplyCameraShake);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1227829, 2248391) };  // VR: checked
+			return func(this, a_rotation);
+		}
+
 		// members
 		ActorHandle                                                          cameraTarget;                        // 064
 		BSTSmallArray<BSTSmartPointer<TESCameraState>, CameraStates::kTotal> tempReturnStates;                    // 068
@@ -1053,5 +1088,16 @@ namespace RE
 		using func_t = decltype(&ShakeCamera);
 		static REL::Relocation<func_t> func{ REL::RelocationID(758209, 2214730) };  // VR: tested
 		return func(a_strength, a_source, a_duration, a_unk4);
+	}
+
+	/**
+	 * The camera shake of this frame: its strength, 0 without one, and the turn its animation has made in a_time.
+	 * It counts the shake's time down, so the camera's own update is the one to call it.
+	 */
+	[[nodiscard]] inline float GetCameraShake(float a_time, NiMatrix3& a_rotation)
+	{
+		using func_t = decltype(&GetCameraShake);
+		static REL::Relocation<func_t> func{ REL::VariantID(1355420, 2214731, 0x81E400) };  // VR: checked
+		return func(a_time, a_rotation);
 	}
 }

@@ -11,6 +11,8 @@
 
 namespace RE
 {
+	class NiCamera;
+
 	class BSMultiBound;
 	class BSOcclusionPlane;
 	class BSPortalGraphEntry;
@@ -48,6 +50,16 @@ namespace RE
 			std::int32_t jf;  // 08 - and on a failure
 		};
 		static_assert(sizeof(FunctionOp) == 0xC);
+
+		/**
+		 * Sets the compound frustum to a camera's view: its place, axes and frustum.
+		 */
+		void SetCamera(NiCamera* a_camera)
+		{
+			using func_t = decltype(&BSCompoundFrustum::SetCamera);
+			static REL::Relocation<func_t> func{ REL::RelocationID(645668, 2276370) };  // VR: checked
+			return func(this, a_camera);
+		}
 
 		// members
 		BSTArray<NiFrustumPlanes>         planes;             // 00

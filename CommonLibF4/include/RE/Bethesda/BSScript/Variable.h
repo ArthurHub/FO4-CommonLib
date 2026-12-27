@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSContainer.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSScript/ErrorLogger.h"
 #include "RE/Bethesda/BSScript/TypeInfo.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
@@ -11,9 +12,22 @@
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/MemoryManager.h"
+#include "RE/msvc/functional.h"
 
 namespace RE
 {
+	// The game's std::function, which the VM takes its argument and filter callables as. NG was built with a newer MSVC
+	// whose std::function matches ours; OG and VR were built with an older one, 0x20 bytes with its proxy at 0x18, which
+	// std::function would hand them at the wrong offset. A build that includes NG keeps std::function in the signatures,
+	// so IVirtualMachine's variadic DispatchStaticCall / DispatchMethodCall reach OG and VR through the vtable slot instead.
+#ifdef ENABLE_FALLOUT_NG
+	template <class F>
+	using BSTThreadScrapFunction = std::function<F>;
+#else
+	template <class F>
+	using BSTThreadScrapFunction = msvc::function<F>;
+#endif
+
 	namespace BSScript
 	{
 		class Array;
@@ -227,6 +241,18 @@ namespace RE
 			using RawType = TypeInfo::RawType;
 
 			void copy(const Variable& a_rhs);
+
+			/**
+			 * Hands the object a_isObj accepts to a_print, also from within a struct, an array or a var, for the VM's dump
+			 * of the variables that point at an object. Its function objects have the old layout: see
+			 * Array::DumpToLogIfObjIs.
+			 */
+			void DumpToLogIfObjIs(ErrorLogger& a_log, const BSTThreadScrapFunction<bool(Object&)>& a_isObj, const BSTThreadScrapFunction<void(BSFixedString&)>& a_print) const
+			{
+				using func_t = decltype(&Variable::DumpToLogIfObjIs);
+				static REL::Relocation<func_t> func{ REL::RelocationID(506583, 2314483) };  // VR: checked
+				return func(this, a_log, a_isObj, a_print);
+			}
 
 			// members
 			TypeInfo varType;  // 00

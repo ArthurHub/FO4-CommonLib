@@ -70,4 +70,42 @@ namespace RE
 		EventCallback_t* unk10;  // 10 - ProcessEvent calls it with the event and its source after the action, when set
 	};
 	static_assert(sizeof(ActorMediator) == 0x18);
+
+	/**
+	 * What ActorMediator does to an actor's states (sneak, draw, attack, knock) around an action. All of it is static.
+	 */
+	class ActorStateManager
+	{
+	public:
+		/**
+		 * Sets the actor's states an action leaves behind: the replay delay, the attack that has begun. a_success is
+		 * false when no idle was found.
+		 */
+		static void SetStatesAfterAction(BGSActionData& a_action, bool a_success)
+		{
+			using func_t = decltype(&ActorStateManager::SetStatesAfterAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(267243, 2231478) };  // VR: checked
+			return func(a_action, a_success);
+		}
+
+		/**
+		 * Sets the actor's states an action needs before its idle is looked for.
+		 */
+		static void SetStatesBeforeAction(BGSActionData& a_action)
+		{
+			using func_t = decltype(&ActorStateManager::SetStatesBeforeAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(121956, 2231477) };  // VR: checked
+			return func(a_action);
+		}
+
+		/**
+		 * Whether the actor's state allows the action now. Actions that only ask set the states and answer from them.
+		 */
+		[[nodiscard]] static bool TestAction(BGSActionData& a_action)
+		{
+			using func_t = decltype(&ActorStateManager::TestAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(857217, 2231475) };  // VR: checked
+			return func(a_action);
+		}
+	};
 }

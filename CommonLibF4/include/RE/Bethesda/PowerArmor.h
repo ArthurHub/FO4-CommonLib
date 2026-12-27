@@ -8,6 +8,9 @@
 
 namespace RE
 {
+	class TESObjectREFR;
+	class Actor;
+
 	class BGSSoundCategorySnapshot;
 	class BGSSoundDescriptorForm;
 	class TESCombatStyle;
@@ -371,6 +374,28 @@ namespace RE
 			using func_t = decltype(&RestoreAfterLoad);
 			static REL::Relocation<func_t> func{ REL::VariantID(530371, 2219456, 0x9C2A90) };  // VR: checked
 			return func(a_actor);
+		}
+
+		/**
+		 * Puts the parts a power armor frame holds on its 3D, as that is loaded. Works for a reference with
+		 * ExtraPowerArmor data only.
+		 */
+		inline void HandleFurniture3DLoad(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&HandleFurniture3DLoad);
+			static REL::Relocation<func_t> func{ REL::RelocationID(201688, 2219452) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * Puts an actor that has left its power armor back into its own skeleton, once its 3D is loaded. a_process is
+		 * the process level it goes on in.
+		 */
+		inline void SwitchFromPowerArmorActorLoaded(Actor& a_actor, std::uint32_t a_process)
+		{
+			using func_t = decltype(&SwitchFromPowerArmorActorLoaded);
+			static REL::Relocation<func_t> func{ REL::RelocationID(764308, 2219449) };  // VR: checked
+			return func(a_actor, a_process);
 		}
 	}
 

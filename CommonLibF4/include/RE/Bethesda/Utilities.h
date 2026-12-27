@@ -2,6 +2,10 @@
 
 #include "RE/Bethesda/Actor.h"
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSModelDB.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTObjectArena.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/TESBoundObjects.h"
 #include "RE/Bethesda/bhkPickData.h"
 #include "RE/NetImmerse/NiAVObject.h"
@@ -9,6 +13,16 @@
 
 namespace RE
 {
+	class IAnimationGraphManagerHolder;
+	class AnimationSpeedContour;
+	struct SubgraphIdentifier;
+	class BGSAction;
+	class Actor;
+	class IKeywordFormBase;
+	struct SubgraphHandle;
+	class TESObjectREFR;
+	class BGSAttackData;
+
 	class BSPathingLocation;
 	class TESActionData;
 
@@ -129,10 +143,26 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(938925, 2240603) };  // VR: tested
 			return func(a_toTarget, a_speed, a_gravity, a_high);
 		}
+
+		/**
+		 * Whether a target is inside the angle an attack strikes. a_difference, which may be null, gets the angle to
+		 * it, in radians.
+		 */
+		[[nodiscard]] inline bool IsTargetWithinStrikeAngle(Actor* a_actor, TESObjectREFR* a_target, BGSAttackData* a_attack, float a_angle, float* a_difference, bool a_flag)
+		{
+			using func_t = decltype(&IsTargetWithinStrikeAngle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1347011, 2240613) };  // VR: checked
+			return func(a_actor, a_target, a_attack, a_angle, a_difference, a_flag);
+		}
 	};
 
 	namespace AnimationSystemUtils
 	{
+		/**
+		 * A clip and its playback, as the helpers here collect them. Its fields are not mapped.
+		 */
+		struct UtilsClipData;
+
 		inline bool WillEventChangeState(const TESObjectREFR& a_ref, const BSFixedString& a_evn)
 		{
 			using func_t = decltype(&WillEventChangeState);
@@ -166,7 +196,73 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(177755, 2214279) };  // VR: tested
 			return func(a_ref);
 		}
+
+		/**
+		 * The speed contour of the subgraph a holder's graph plays now. False when it has none.
+		 */
+		[[nodiscard]] inline bool GetActiveContourFromHolder(IAnimationGraphManagerHolder& a_holder, BSTSmartPointer<AnimationSpeedContour>& a_contour)
+		{
+			using func_t = decltype(&GetActiveContourFromHolder);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1388221, 2214292) };  // VR: checked
+			return func(a_holder, a_contour);
+		}
+
+		/**
+		 * The subgraph and the clip a holder's graph plays now, which GetActiveContourFromHolder looks its contour up
+		 * with. 1.10.163 and FO4VR have it inlined there.
+		 */
+		[[nodiscard]] inline bool GetContourInformation(IAnimationGraphManagerHolder& a_holder, SubgraphIdentifier& a_subgraph, BSFixedString& a_clip)
+		{
+			using func_t = decltype(&GetContourInformation);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 2214291, 0) };  // VR: broken (VR has none)
+			return func(a_holder, a_subgraph, a_clip);
+		}
+
+		/**
+		 * The default object ActionInitializeToBaseState, null when it isn't an action.
+		 */
+		[[nodiscard]] inline BGSAction* GetDefaultObjectForActionInitializeToBaseState()
+		{
+			using func_t = decltype(&GetDefaultObjectForActionInitializeToBaseState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(639576, 0) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * When an event comes in the clips that play, and where the clip is now, in seconds. False when none has the
+		 * event. a_relativeToCurrent counts from the clip's place now.
+		 */
+		[[nodiscard]] inline bool GetTimesForClipDataFromEvent(BSScrapArray<UtilsClipData>& a_clips, const BSFixedString& a_event, float& a_time, float& a_currentTime, bool a_relativeToCurrent)
+		{
+			using func_t = decltype(&GetTimesForClipDataFromEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(45902, 2214276) };  // VR: checked
+			return func(a_clips, a_event, a_time, a_currentTime, a_relativeToCurrent);
+		}
 	}
+
+	/**
+	 * The behavior graphs, animations and speed contours of each race's animation subgraphs, by subgraph identifier.
+	 * Its fields are not mapped.
+	 */
+	class BGSAnimationSubGraphDataSingleton
+	{
+	public:
+		/**
+		 * What a subgraph animates: the third person's body, the first person's, a piece of furniture. Its values are not mapped.
+		 */
+		enum class Role : std::uint32_t;
+
+		/**
+		 * The behavior file and the animation folders of a subgraph. False when it isn't known. a_race is the first
+		 * key of the table, a race's ID.
+		 */
+		[[nodiscard]] bool RetrieveSubGraphData(std::uint32_t a_race, const SubgraphIdentifier& a_subgraph, BSFixedString& a_behavior, BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& a_paths)
+		{
+			using func_t = decltype(&BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1291992, 2188860) };  // VR: checked
+			return func(this, a_race, a_subgraph, a_behavior, a_paths);
+		}
+	};
 
 	namespace BGSAnimationSystemUtils
 	{
@@ -283,6 +379,38 @@ namespace RE
 			using func_t = bool (*)(Actor&, TESActionData&, const BSFixedString&);
 			static REL::Relocation<func_t> func{ REL::RelocationID(340765, 2236390) };  // VR: tested
 			return func(a_actor, a_action, a_file);
+		}
+
+		/**
+		 * Adds the subgraphs that match an actor's race and the given keyword forms (a weapon, a piece of furniture)
+		 * to a_subgraphs.
+		 */
+		inline void GatherAnimationSubGraph(Actor& a_actor, const BGSAnimationSubGraphDataSingleton::Role& a_role, BSScrapArray<IKeywordFormBase*>& a_keywords, BSTSmallArray<SubgraphIdentifier, 2>& a_subgraphs)
+		{
+			using func_t = decltype(&GatherAnimationSubGraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(516584, 2236384) };  // VR: checked
+			return func(a_actor, a_role, a_keywords, a_subgraphs);
+		}
+
+		/**
+		 * Lets an actor's graphs give up some subgraphs, whose handles are emptied. What a_flag does isn't settled.
+		 */
+		inline void ReleaseSubGraph(Actor& a_actor, BSTSmallArray<SubgraphHandle, 2>& a_handles, bool a_flag)
+		{
+			using func_t = decltype(&ReleaseSubGraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(143557, 2236386) };  // VR: checked
+			return func(a_actor, a_handles, a_flag);
+		}
+
+		/**
+		 * Whether the actor's speeds come from its animations' speed contours: the setting is on and the actor's graph
+		 * moves it.
+		 */
+		[[nodiscard]] inline bool UseSpeedContoursForMovementCalculations(Actor& a_actor)
+		{
+			using func_t = decltype(&UseSpeedContoursForMovementCalculations);
+			static REL::Relocation<func_t> func{ REL::RelocationID(272153, 2236396) };  // VR: checked
+			return func(a_actor);
 		}
 	};
 

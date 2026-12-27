@@ -3,9 +3,12 @@
 #include "RE/Bethesda/IAIWorldLocation.h"
 #include "RE/Bethesda/IProcedureTreeExecState.h"
 #include "RE/Bethesda/IProcedureTreeItem.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class TESObjectREFR;
+
 	/**
 	 * The engine's typed form of a procedure-tree item or a world location: Base's interface, with the item's own
 	 * type (T) answering the type query. It adds no virtual function and no member: an instantiation is Base's size.
@@ -72,6 +75,16 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BGSAIWorldLocationRefRadius };
 		static constexpr auto VTABLE{ VTABLE::BGSAIWorldLocationRefRadius };
+
+		/**
+		 * The constructor: a place around a reference. What the last number is for isn't settled.
+		 */
+		[[nodiscard]] BGSAIWorldLocationRefRadius* ctor(const NiPointer<TESObjectREFR>& a_ref, float a_radius, float a_unk3)
+		{
+			using func_t = decltype(&BGSAIWorldLocationRefRadius::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(964254, 2188379) };  // VR: checked
+			return func(this, a_ref, a_radius, a_unk3);
+		}
 
 		// members
 		std::uint8_t unk08[0x18];  // 08

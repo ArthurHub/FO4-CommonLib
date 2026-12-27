@@ -25,5 +25,22 @@ namespace RE
 			BSTSmartPointer<BoundScript> parentScript;  // 08
 		};
 		static_assert(sizeof(MergedBoundScript) == 0x10);
+
+		/**
+		 * A script on a form with the values its properties were given in the plugin.
+		 */
+		class BoundScript
+		{
+		public:
+			/**
+			 * Frees the values of the properties and leaves none.
+			 */
+			void ClearProperties()
+			{
+				using func_t = decltype(&BoundScript::ClearProperties);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1314501, 2314644) };  // VR: checked
+				return func(this);
+			}
+		};
 	}
 }

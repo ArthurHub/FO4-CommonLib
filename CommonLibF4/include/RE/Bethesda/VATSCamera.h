@@ -23,6 +23,30 @@ namespace RE
 			std::uint8_t unk08[0x18];  // 08
 		};
 		static_assert(sizeof(BaseState) == 0x20);
+
+		/**
+		 * The camera of the VATS menu. Its size isn't known, so don't make one.
+		 */
+		class BaseCamera
+		{
+		public:
+			/**
+			 * Moves the camera on by a_delta seconds, on the way to its state as long as that takes. The name is ours.
+			 */
+			void Update(float a_delta)
+			{
+				using func_t = decltype(&BaseCamera::Update);
+				static REL::Relocation<func_t> func{ REL::VariantID(1013966, 2214907, 0x82E0A0) };  // VR: checked
+				return func(this, a_delta);
+			}
+
+			// members
+			std::uint8_t unk00[0x80];  // 00
+			BaseState*   state;        // 80 - null while it is off
+			std::uint8_t unk88[0x10];  // 88
+			float        duration;     // 98 - of the way from the last state to this one, in seconds
+			float        elapsed;      // 9C
+		};
 	}
 
 	namespace VATSCamera

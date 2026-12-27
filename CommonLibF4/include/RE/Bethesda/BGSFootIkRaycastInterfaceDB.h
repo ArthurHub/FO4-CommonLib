@@ -25,6 +25,26 @@ namespace RE
 			return *data;
 		}
 
+		/**
+		 * Makes the singleton, once at the start of the game.
+		 */
+		static void InitSDM()
+		{
+			using func_t = decltype(&BGSFootIkRaycastInterfaceDB::InitSDM);
+			static REL::Relocation<func_t> func{ REL::RelocationID(926963, 2214354) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The constructor, which InitSDM calls on the exe's own object.
+		 */
+		[[nodiscard]] BGSFootIkRaycastInterfaceDB* ctor()
+		{
+			using func_t = decltype(&BGSFootIkRaycastInterfaceDB::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(1220813, 2214351, 0x7F7EC0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint8_t unk09[0x4F];  // 09
 	};

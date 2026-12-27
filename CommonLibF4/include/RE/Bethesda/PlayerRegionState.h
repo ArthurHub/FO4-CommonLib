@@ -6,14 +6,25 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	struct hknpBody;
+	class TESObjectREFR;
+	class TESObjectCELL;
+	struct hknpEventHandlerInput;
+	struct hknpEvent;
+
 	class BGSMusicType;
 	class TESRegion;
 
 	struct BGSActorCellEvent;
 	struct BGSHotloadCompletedEvent;
+
+	/**
+	 * One of a region's ambient sounds: the sound, its weathers, its chance. Its fields are not mapped.
+	 */
 	struct TESRegionSound;
 
 	/**
@@ -46,6 +57,31 @@ namespace RE
 			using func_t = decltype(&PlayerRegionState::CurrentBorderRegionPointTest);
 			static REL::Relocation<func_t> func{ REL::RelocationID(126515, 2233966) };  // VR: tested
 			return func(this, a_position);
+		}
+
+		/**
+		 * What the region at a place says: its sounds, music, name, weather. Its fields are not mapped.
+		 */
+		struct Data;
+
+		/**
+		 * Collects what the regions at a place say.
+		 */
+		static void DetermineRegionStateFromLocation(TESObjectCELL& a_cell, const NiPoint3& a_position, Data& a_data)
+		{
+			using func_t = decltype(&PlayerRegionState::DetermineRegionStateFromLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(192570, 2233969) };  // VR: checked
+			return func(a_cell, a_position, a_data);
+		}
+
+		/**
+		 * The ambient sounds of the region the player is in now.
+		 */
+		void GetRegionSoundsCopy(BSTArray<TESRegionSound*>& a_sounds)
+		{
+			using func_t = decltype(&PlayerRegionState::GetRegionSoundsCopy);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1097292, 2233965) };  // VR: checked
+			return func(this, a_sounds);
 		}
 
 		// members
@@ -86,6 +122,38 @@ namespace RE
 			using func_t = decltype(&GetNumRefsInTrigger);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1100844, 2208742) };  // VR: tested
 			return func(a_trigger);
+		}
+
+		/**
+		 * A physics body has entered a trigger's volume: the reference it belongs to is added to the trigger's list.
+		 * The twin of BodyLeftTrigger.
+		 */
+		inline void BodyInTrigger(hknpBody& a_body, NiPointer<TESObjectREFR>& a_trigger)
+		{
+			using func_t = decltype(&BodyInTrigger);
+			static REL::Relocation<func_t> func{ REL::VariantID(617804, 2208756, 0x62C450) };  // VR: checked
+			return func(a_body, a_trigger);
+		}
+
+		/**
+		 * A physics body has left a trigger's volume: its reference leaves the trigger's list with its last body.
+		 */
+		inline void BodyLeftTrigger(hknpBody& a_body, NiPointer<TESObjectREFR>& a_trigger)
+		{
+			using func_t = decltype(&BodyLeftTrigger);
+			static REL::Relocation<func_t> func{ REL::RelocationID(921841, 2208757) };  // VR: checked
+			return func(a_body, a_trigger);
+		}
+
+		/**
+		 * What the physics world calls for a trigger's volume: BodyInTrigger or BodyLeftTrigger for the trigger's
+		 * reference and the other body.
+		 */
+		inline void ContactEvent(const hknpEventHandlerInput& a_input, const hknpEvent& a_event)
+		{
+			using func_t = decltype(&ContactEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(343907, 2208739) };  // VR: checked
+			return func(a_input, a_event);
 		}
 	}
 }

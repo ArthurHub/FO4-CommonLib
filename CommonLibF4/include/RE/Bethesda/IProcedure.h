@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSTArray.h"
+
 namespace RE
 {
 	/**
@@ -61,6 +63,37 @@ namespace RE
 		virtual void Unk_20();  // 20
 		virtual void Unk_21();  // 21
 		virtual void Unk_22();  // 22
+
+		/**
+		 * The parameters of a package's procedure: where each comes from among the package's inputs.
+		 */
+		class ParameterArray
+		{
+		public:
+			/**
+			 * One parameter.
+			 */
+			struct Parameter
+			{
+			public:
+				// members
+				std::uint8_t uid;      // 0 - of the package's input
+				std::uint8_t pad1[7];  // 1
+			};
+
+			/**
+			 * Makes the parameter with an index take its value from the package's input a_uid; the array grows to hold it.
+			 */
+			void SetParamByUID(std::uint32_t a_index, std::uint8_t a_uid)
+			{
+				using func_t = decltype(&ParameterArray::SetParamByUID);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1037347, 2210484) };  // VR: checked
+				return func(this, a_index, a_uid);
+			}
+
+			// members
+			BSTArray<Parameter> parameters;  // 00
+		};
 
 		// members
 		std::uint8_t unk08[0x30];  // 08

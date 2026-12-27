@@ -8,6 +8,8 @@
 
 namespace RE
 {
+	class hkbContext;
+
 	class hkbBehaviorGraphData;
 	class hkbSymbolIdMap;
 	class hkbVariableValueSet;
@@ -52,6 +54,16 @@ namespace RE
 			using func_t = decltype(&hkbBehaviorGraph::setActiveGeneratorLocalTime);
 			static REL::Relocation<func_t> func{ REL::RelocationID(992878, 2260451) };  // VR: tested
 			return func(this, a_context, a_generator, a_localTime);
+		}
+
+		/**
+		 * Takes the transitions that work from any state and wait for no event, when their conditions hold.
+		 */
+		void processEventlessGlobalTransitions(const hkbContext& a_context)
+		{
+			using func_t = decltype(&hkbBehaviorGraph::processEventlessGlobalTransitions);
+			static REL::Relocation<func_t> func{ REL::RelocationID(919820, 2260478) };  // VR: checked
+			return func(this, a_context);
 		}
 
 		// members

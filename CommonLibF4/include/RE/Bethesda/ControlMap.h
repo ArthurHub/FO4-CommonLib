@@ -8,6 +8,8 @@
 
 namespace RE
 {
+	class InputEvent;
+
 	enum class PC_GAMEPAD_TYPE
 	{
 		kDirectX,
@@ -135,6 +137,16 @@ namespace RE
 		}
 
 		void SetIgnoreKeyboardMouse(bool a_value) noexcept { ignoreKeyboardMouse = a_value; }
+
+		/**
+		 * Gives an input event the user event its key is mapped to now. No twin was found on 1.10.984 and later.
+		 */
+		void MapToUserEvent(InputEvent* a_event)
+		{
+			using func_t = decltype(&ControlMap::MapToUserEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(647956, 0) };  // VR: checked
+			return func(this, a_event);
+		}
 
 		// members
 		// VR has one context less (see INPUT_CONTEXT_ID), so every member after controlMaps sits 8 lower:

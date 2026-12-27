@@ -108,6 +108,17 @@ namespace RE
 			};
 			static_assert(sizeof(Cursor) == 0x40);
 
+			/**
+			 * Moves a_cursor to the first row at or after a_key. True when that row has the key itself. Hold the index's
+			 * lock.
+			 */
+			[[nodiscard]] bool CursorGoto(Cursor& a_cursor, const CDXInfoKey& a_key) const
+			{
+				using func_t = decltype(&CDXTree::CursorGoto);
+				static REL::Relocation<func_t> func{ REL::RelocationID(939871, 0) };  // VR: checked
+				return func(this, a_cursor, a_key);
+			}
+
 			// members
 			void*         pager;      // 00
 			CDXNode*      root;       // 08

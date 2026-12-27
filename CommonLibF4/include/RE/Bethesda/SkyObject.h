@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class TESWeather;
+
 	class NiTexture;
 	class BSGeometry;
 	class BSShaderAccumulator;
@@ -147,6 +149,16 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::Clouds };
 		static constexpr auto VTABLE{ VTABLE::Clouds };
+
+		/**
+		 * Loads a weather's cloud textures into the sky's layers.
+		 */
+		void SetBaseTexturesFromWeather(TESWeather& a_weather)
+		{
+			using func_t = decltype(&Clouds::SetBaseTexturesFromWeather);
+			static REL::Relocation<func_t> func{ REL::RelocationID(359489, 2208798) };  // VR: checked
+			return func(this, a_weather);
+		}
 
 		// members
 		NiPointer<BSGeometry> clouds[32];            // 010 - one a layer, as all the arrays here

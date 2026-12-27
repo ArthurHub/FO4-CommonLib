@@ -20,6 +20,8 @@
 
 namespace RE
 {
+	class TESRace;
+
 	struct WeaponFiredEvent;
 
 	enum class CHUNK_ID;
@@ -1515,6 +1517,17 @@ namespace RE
 			using func_t = decltype(&TESObjectARMA::GetBipedModel);
 			static REL::Relocation<func_t> func{ REL::RelocationID(109687, 2198462) };  // VR: tested
 			return func(this, a_sex);
+		}
+
+		/**
+		 * Whether the armor addon is for a race: its own race, one of its additional ones, or the race whose armor
+		 * a_race wears. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] bool UseModel(TESRace* a_race)
+		{
+			using func_t = decltype(&TESObjectARMA::UseModel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(976291, 0) };  // VR: checked
+			return func(this, a_race);
 		}
 
 		// members

@@ -14,6 +14,8 @@ struct _SYSTEMTIME;  // NOLINT(bugprone-reserved-identifier)
 
 namespace RE
 {
+	class BSSystemFile;
+
 	enum class CHUNK_ID;
 	enum class ENUM_FORM_ID;
 	// What went wrong in a plugin file's last operation (TESFile::lastError).
@@ -947,6 +949,17 @@ namespace RE
 			return func(this, a_form);
 		}
 
+		/**
+		 * Whether a_file may load a temporary form ID: no file owns the ID, or a_file does. False when another file
+		 * owns it.
+		 */
+		[[nodiscard]] static bool GetTempIDCanLoadFromFile(std::uint32_t a_formID, TESFile* a_file)
+		{
+			using func_t = decltype(&TESFile::GetTempIDCanLoadFromFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1268081, 2192572) };  // VR: checked
+			return func(a_formID, a_file);
+		}
+
 		// members
 		REX::EnumSet<TES_RETURN_CODE, std::int32_t> lastError;                        // 000
 		TESFile*                                    threadSafeParent;                 // 008
@@ -1034,6 +1047,27 @@ namespace RE
 	{
 	public:
 		class PhysReadType;
+
+		/**
+		 * Asks the streamer for a part of a file ahead of its use. The size comes before the offset.
+		 */
+		void PrefetchAt(BSSystemFile& a_file, std::uint8_t a_stream, const BSSystemFileStreamer::ID& a_id, std::uint64_t a_size, std::uint64_t a_offset, std::uint32_t a_priority)
+		{
+			using func_t = decltype(&PageCache::PrefetchAt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(491130, 2268930) };  // VR: checked
+			return func(this, a_file, a_stream, a_id, a_size, a_offset, a_priority);
+		}
+
+		/**
+		 * The destructor: gives the pages back to the system and closes the file. The smart pointers' release calls
+		 * it, then frees the memory.
+		 */
+		void dtor()
+		{
+			using func_t = decltype(&PageCache::dtor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(719458, 2268966) };  // VR: checked
+			return func(this);
+		}
 	};
 
 	/**

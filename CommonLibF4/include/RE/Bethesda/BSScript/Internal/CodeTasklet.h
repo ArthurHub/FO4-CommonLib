@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class BSBitReader;
+
 	namespace BSScript
 	{
 		class ErrorLogger;
@@ -92,6 +94,16 @@ namespace RE
 					Variable&                        a_self,
 					BSScrapArray<Variable>&          a_args) const override;  // 01
 
+				/**
+				 * Runs the instruction that makes a struct.
+				 */
+				void HandleStructCreate(BSBitReader& a_reader)
+				{
+					using func_t = decltype(&CodeTasklet::HandleStructCreate);
+					static REL::Relocation<func_t> func{ REL::RelocationID(587593, 2315700) };  // VR: checked
+					return func(this, a_reader);
+				}
+
 				// members
 				Stack*                                    stack;                    // 10
 				VirtualMachine*                           vm;                       // 18
@@ -111,4 +123,12 @@ namespace RE
 			static_assert(sizeof(CodeTasklet) == 0x50);
 		}
 	}
+
+	/**
+	 * Reads a function's packed instructions bit by bit. Its fields are not mapped.
+	 */
+	class BSBitReader
+	{
+	public:
+	};
 }

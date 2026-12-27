@@ -5,12 +5,16 @@
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTObjectArena.h"
+#include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/CombatObject.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTArray.h"
 
 namespace RE
 {
+	class BGSLoadGameBuffer;
+
 	class Actor;
 	class CombatBlackboard;
 
@@ -462,6 +466,118 @@ namespace RE
 			using func_t = decltype(&CombatGroup::CanMergeGroups);
 			static REL::Relocation<func_t> func{ REL::RelocationID(673402, 2238127) };  // VR: tested
 			return func(a_first, a_second);
+		}
+
+		/**
+		 * Splits the group when a_target is far from what the rest fights. The caller holds the group's lock.
+		 */
+		[[nodiscard]] bool CheckSplitGroupForTarget(Actor& a_target)
+		{
+			using func_t = decltype(&CombatGroup::CheckSplitGroupForTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(693266, 2238110) };  // VR: checked
+			return func(this, a_target);
+		}
+
+		/**
+		 * Turns the IDs the group was loaded with into pointers.
+		 */
+		void FinishLoadGame(BGSLoadGameBuffer* a_buffer)
+		{
+			using func_t = decltype(&CombatGroup::FinishLoadGame);
+			static REL::Relocation<func_t> func{ REL::RelocationID(909070, 2238211) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
+		/**
+		 * Removes a member by its index: the engine's name is RemoveMember too. The caller holds the group's lock.
+		 */
+		void RemoveMemberByIndex(std::uint32_t a_index)
+		{
+			using func_t = decltype(&CombatGroup::RemoveMemberByIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(382, 2238219) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		 * Removes a target by its index: the engine's name is RemoveTarget too. The caller holds the group's lock.
+		 */
+		void RemoveTargetByIndex(std::uint32_t a_index)
+		{
+			using func_t = decltype(&CombatGroup::RemoveTargetByIndex);
+			static REL::Relocation<func_t> func{ REL::RelocationID(160109, 2238220) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		 * Moves some members to a new group with the same targets, which is the result. The caller holds the group's
+		 * lock.
+		 */
+		[[nodiscard]] CombatGroup* SplitGroup(BSTObjectArena<BSTTuple<Actor*, CombatMember*>, BSTObjectArenaScrapAlloc, 32>& a_members)
+		{
+			using func_t = decltype(&CombatGroup::SplitGroup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(393233, 2238128) };  // VR: checked
+			return func(this, a_members);
+		}
+
+		/**
+		 * Counts how many members attack each target. A step of Update, with the lock held.
+		 */
+		void UpdateAttackerCounts()
+		{
+			using func_t = decltype(&CombatGroup::UpdateAttackerCounts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(198394, 2238224) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Counts the members by what they do. A step of Update, with the lock held.
+		 */
+		void UpdateCounts()
+		{
+			using func_t = decltype(&CombatGroup::UpdateCounts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(650910, 2238223) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Removes the members that are gone. A step of Update, with the lock held.
+		 */
+		void UpdateMembers()
+		{
+			using func_t = decltype(&CombatGroup::UpdateMembers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1393452, 2238226) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Moves the group's search for a lost target on. A step of Update, with the lock held.
+		 */
+		void UpdateSearch()
+		{
+			using func_t = decltype(&CombatGroup::UpdateSearch);
+			static REL::Relocation<func_t> func{ REL::RelocationID(604634, 2238187) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Lowers or raises what the group knows of a hidden player. A step of Update, with the lock held.
+		 */
+		void UpdateStealthPoints()
+		{
+			using func_t = decltype(&CombatGroup::UpdateStealthPoints);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1193510, 2238227) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Refreshes the threat and the last place of each target, and drops the ones that are lost. A step of Update,
+		 * with the lock held.
+		 */
+		void UpdateTargets()
+		{
+			using func_t = decltype(&CombatGroup::UpdateTargets);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1327785, 2238225) };  // VR: checked
+			return func(this);
 		}
 
 		// members

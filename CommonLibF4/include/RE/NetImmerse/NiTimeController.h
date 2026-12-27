@@ -6,6 +6,8 @@
 
 namespace RE
 {
+	class NiCloningProcess;
+
 	class NiAVObject;
 	class NiObjectNET;
 	class NiUpdateData;
@@ -68,6 +70,16 @@ namespace RE
 		bool TargetIsRequiredType() const  // 31
 		{
 			return REL::RelocateVirtual<decltype(&NiTimeController::TargetIsRequiredType)>(0x31, 0x33, this);
+		}
+
+		/**
+		 * Copies this controller's members to its clone, as CreateClone does.
+		 */
+		void CopyMembers(NiTimeController* a_target, NiCloningProcess& a_cloning)
+		{
+			using func_t = decltype(&NiTimeController::CopyMembers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(596875, 2270160) };  // VR: checked
+			return func(this, a_target, a_cloning);
 		}
 
 		// members

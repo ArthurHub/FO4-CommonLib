@@ -11,12 +11,14 @@
 #include "RE/Bethesda/BSSpring.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/Detection.h"
 #include "RE/Bethesda/IMovementInterface.h"
 #include "RE/Bethesda/IOTask.h"
+#include "RE/Bethesda/Movement.h"
 #include "RE/Bethesda/TESBoundObjects.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/NetImmerse/NiFlags.h"
@@ -25,6 +27,17 @@
 
 namespace RE
 {
+	class Actor;
+	class NiAVObject;
+	class TESIdleForm;
+	class TESObjectREFR;
+	class ActorValueInfo;
+	class TESForm;
+	class TESBoundObject;
+	class TESRace;
+	struct SubgraphIdentifier;
+	class TESFaction;
+
 	class BGSImpactDataSet;
 	class BGSTextureSet;
 	class DetectionListener;
@@ -552,6 +565,16 @@ namespace RE
 			using func_t = decltype(&MuzzleFlash::SpawnMuzzleFlash);
 			static REL::Relocation<func_t> func{ REL::RelocationID(962811, 2236923) };  // VR: tested
 			return func(a_shooter, a_projectile);
+		}
+
+		/**
+		 * Moves the flash to the muzzle of the weapon a reference holds.
+		 */
+		void Position3D(TESObjectREFR* a_ref, bool a_updateWorld)
+		{
+			using func_t = decltype(&MuzzleFlash::Position3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1311341, 2236918) };  // VR: checked
+			return func(this, a_ref, a_updateWorld);
 		}
 
 		// members
@@ -2075,6 +2098,81 @@ namespace RE
 			return func(this, a_actor, a_priority);
 		}
 
+		/**
+		 * Puts an actor on its furniture's marker and adds the update that finishes sitting down or lying down once
+		 * the animation has ended.
+		 */
+		void AlignToFurnitureAndAddPostAnimSitSleep(Actor& a_actor)
+		{
+			using func_t = decltype(&AIProcess::AlignToFurnitureAndAddPostAnimSitSleep);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1468710, 2232357) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * The inner part of CheckForNewPackage: picks the package the actor should run now. The engine's name is
+		 * CheckforNewPackage_Priv. a_force asks even when the actor may not change its package now.
+		 */
+		[[nodiscard]] bool CheckForNewPackagePriv(Actor* a_actor, bool a_force)
+		{
+			using func_t = decltype(&AIProcess::CheckForNewPackagePriv);
+			static REL::Relocation<func_t> func{ REL::RelocationID(463097, 2231649) };  // VR: checked
+			return func(this, a_actor, a_force);
+		}
+
+		/**
+		 * An actor's bone scales by bone name, null when it has none. a_update fills the map again from the NPC's
+		 * weight (TESNPC::FillBoneScaleMap) and stores it in the actor's extra data; a_root is the 3D the bones are
+		 * looked up in, the actor's own when null.
+		 */
+		[[nodiscard]] BSTHashMap<BSFixedString, NiPoint3>* GetBoneScaleMap(Actor& a_actor, bool a_update, NiAVObject* a_root)
+		{
+			using func_t = decltype(&AIProcess::GetBoneScaleMap);
+			static REL::Relocation<func_t> func{ REL::RelocationID(628510, 2231575) };  // VR: checked
+			return func(this, a_actor, a_update, a_root);
+		}
+
+		/**
+		 * MiddleHighProcessData's direction, the one the animation graph gets; 0 when the actor isn't in high or
+		 * middle high process.
+		 */
+		[[nodiscard]] float GetDirection()
+		{
+			using func_t = decltype(&AIProcess::GetDirection);
+			static REL::Relocation<func_t> func{ REL::RelocationID(508460, 2232368) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The furniture idle MiddleHighProcessData holds, null without one. 1.10.984 and later have this inlined.
+		 */
+		[[nodiscard]] TESIdleForm* GetFurnitureIdle()
+		{
+			using func_t = decltype(&AIProcess::GetFurnitureIdle);
+			static REL::Relocation<func_t> func{ REL::RelocationID(206000, 0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether a change of the first animation pose waits for the actor's next update.
+		 */
+		[[nodiscard]] bool GetQueuedModifyInitialAnimationPose()
+		{
+			using func_t = decltype(&AIProcess::GetQueuedModifyInitialAnimationPose);
+			static REL::Relocation<func_t> func{ REL::RelocationID(355418, 2232337) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Makes the data of the high process, as Actor::MoveToHigh asks for. Use Actor's.
+		 */
+		void MoveToHigh(Actor& a_actor)
+		{
+			using func_t = decltype(&AIProcess::MoveToHigh);
+			static REL::Relocation<func_t> func{ REL::RelocationID(226946, 2231697) };  // VR: checked
+			return func(this, a_actor);
+		}
+
 		// members
 		MiddleLowProcessData*           middleLow;                   // 00
 		MiddleHighProcessData*          middleHigh;                  // 08
@@ -2456,6 +2554,27 @@ namespace RE
 		kFaded = 1 << 2,
 		kAll = kFrustrum | kOcclusion | kFaded,
 	};
+
+	/**
+	 * What the furniture and combat code asks the animation data for.
+	 */
+	namespace InteractionUtils
+	{
+		/**
+		 * One attack or idle found in the animation data. Its fields are not mapped.
+		 */
+		struct InteractionCombatData;
+
+		/**
+		 * Collects the attacks a race's subgraph has, from its animation data. False when there are none.
+		 */
+		[[nodiscard]] inline bool CollectCombatData(TESRace& a_race, SEX a_sex, const SubgraphIdentifier& a_subgraph, BSScrapArray<InteractionUtils::InteractionCombatData>& a_data)
+		{
+			using func_t = decltype(&CollectCombatData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(52100, 2193925) };  // VR: checked
+			return func(a_race, a_sex, a_subgraph, a_data);
+		}
+	}
 
 	class __declspec(novtable) Actor :
 		public TESObjectREFR,                                           // 000
@@ -5321,6 +5440,154 @@ namespace RE
 			return func(this, a_target, a_listener, a_priority);
 		}
 
+		/**
+		 * How far the group of an actor's followers reaches behind it: the movement radius of each, with a_spacing
+		 * between them. Followers whose path failed don't count.
+		 */
+		[[nodiscard]] float ComputeOffsetForFollowers(BSScrapArray<Actor*>& a_followers, float a_spacing)
+		{
+			using func_t = decltype(&Actor::ComputeOffsetForFollowers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(250854, 2229843) };  // VR: checked
+			return func(this, a_followers, a_spacing);
+		}
+
+		/**
+		 * Ends the actor's permanent effects, by where they come from: the actor base's spells, the race's, the
+		 * enchantments of what it wears. What a_all and a_now add isn't settled.
+		 */
+		void DispelPermanentMagic(bool a_actorBase, bool a_race, bool a_all, bool a_worn, bool a_now)
+		{
+			using func_t = decltype(&Actor::DispelPermanentMagic);
+			static REL::Relocation<func_t> func{ REL::RelocationID(821197, 2231288) };  // VR: checked
+			return func(this, a_actorBase, a_race, a_all, a_worn, a_now);
+		}
+
+		/**
+		 * The callback of the fatigue actor value (radiation's cut of the action points), which a change of it calls:
+		 * takes the action points above the new maximum away, and gives some back by the kFatigueToAP perk entry.
+		 */
+		static void FatigueModifiedCallback(Actor* a_actor, ActorValueInfo& a_info, float a_oldValue, float a_delta, Actor* a_source)
+		{
+			using func_t = decltype(&Actor::FatigueModifiedCallback);
+			static REL::Relocation<func_t> func{ REL::RelocationID(199183, 2231007) };  // VR: checked
+			return func(a_actor, a_info, a_oldValue, a_delta, a_source);
+		}
+
+		/**
+		 * Collects the attacks the actor has with what it holds, from its animation data. False when there are none.
+		 */
+		[[nodiscard]] bool GetAttackArray(BSScrapArray<InteractionUtils::InteractionCombatData>& a_attacks)
+		{
+			using func_t = decltype(&Actor::GetAttackArray);
+			static REL::Relocation<func_t> func{ REL::RelocationID(849116, 2231105) };  // VR: checked
+			return func(this, a_attacks);
+		}
+
+		/**
+		 * Starts the package of an actor whose way is blocked by a movement controller: it stands and waits.
+		 */
+		void InitiateMovementBlockedPackage()
+		{
+			using func_t = decltype(&Actor::InitiateMovementBlockedPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(588609, 2229815) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Starts the package in which the actor warns the player off a thing the actor owns.
+		 */
+		void InitiateStealWarning(TESForm* a_form)
+		{
+			using func_t = decltype(&Actor::InitiateStealWarning);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1370461, 2229987) };  // VR: checked
+			return func(this, a_form);
+		}
+
+		/**
+		 * Makes a use weapon package and starts it: the actor goes to a_location and attacks a_target a number of
+		 * times. a_targetLocation, the package's second place, may be null.
+		 */
+		void InitiateUseWeaponPackage(TESBoundObject* a_weapon, TESObjectREFR* a_location, TESObjectREFR* a_target, std::int32_t a_attackCount, TESObjectREFR* a_targetLocation, bool a_crouch, bool a_holdFire, bool a_alwaysHit, bool a_noDamage)
+		{
+			using func_t = decltype(&Actor::InitiateUseWeaponPackage);
+			static REL::Relocation<func_t> func{ REL::RelocationID(169672, 2229808) };  // VR: checked
+			return func(this, a_weapon, a_location, a_target, a_attackCount, a_targetLocation, a_crouch, a_holdFire, a_alwaysHit, a_noDamage);
+		}
+
+		/**
+		 * Scales a movement type's speeds to the actor's state now: animation, perks, the drawn weapon's weight,
+		 * scale, speed multiplier, crippled legs. The two versions of the code are far apart: 1.10.984 has the callees
+		 * inlined.
+		 */
+		void ModifyMovementTypeBasedOnCurrentState(Movement::TypeData& a_type)
+		{
+			using func_t = decltype(&Actor::ModifyMovementTypeBasedOnCurrentState);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1149924, 2230530) };  // VR: checked
+			return func(this, a_type);
+		}
+
+		/**
+		 * Raises the actor to high process: 3D, animation graph, the process' own data. The engine calls it on its own
+		 * from the distance to the player.
+		 */
+		[[nodiscard]] bool MovetoHigh()
+		{
+			using func_t = decltype(&Actor::MovetoHigh);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1222916, 2230041) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Hurts the piece of power armor a hit on an outer limb has met, or the outer limb's own value when no body
+		 * part lies below it.
+		 */
+		static void DamageExternalLimb(Actor& a_actor, const HitData& a_hit, BGSBodyPart& a_part)
+		{
+			using func_t = decltype(&Actor::DamageExternalLimb);
+			static REL::Relocation<func_t> func{ REL::VariantID(1031548, 2219520, 0x9C35E0) };  // VR: checked
+			return func(a_actor, a_hit, a_part);
+		}
+
+		/**
+		 * Whether the actor's body has almost stopped, the head and the first body of its 3D both. True without 3D.
+		 */
+		[[nodiscard]] bool IsRagdollAtRest()
+		{
+			using func_t = decltype(&Actor::IsRagdollAtRest);
+			static REL::Relocation<func_t> func{ REL::VariantID(1553593, 2230116, 0xDF5570) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the actor's animation graph blocks: its bool variable of that name.
+		 */
+		[[nodiscard]] bool IsBlocking()
+		{
+			using func_t = decltype(&Actor::IsBlocking);
+			static REL::Relocation<func_t> func{ REL::VariantID(652826, 2230405, 0xE09400) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Gives the animation graph the direction a hit came from, as the actor sees it; a_source may be null.
+		 */
+		void SetHitDirection(TESObjectREFR* a_source)
+		{
+			using func_t = decltype(&Actor::SetHitDirection);
+			static REL::Relocation<func_t> func{ REL::VariantID(1374848, 2231138, 0xE52260) };  // VR: checked
+			return func(this, a_source);
+		}
+
+		/**
+		 * An actor that belongs to a faction, out of all unique NPCs. Null without one in the game.
+		 */
+		[[nodiscard]] static Actor* FindActorOwner(TESFaction* a_faction)
+		{
+			using func_t = decltype(&Actor::FindActorOwner);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1336304, 2229577) };  // VR: checked
+			return func(a_faction);
+		}
+
 		// members
 		NiTFlags<std::uint32_t, Actor>                   niFlags;                      // 2D0
 		float                                            updateTargetTimer;            // 2D4
@@ -5843,4 +6110,21 @@ namespace RE
 		std::uint8_t unk10[0xF0];  // 10
 	};
 	static_assert(sizeof(AimModelPlayerComponent) == 0x100);
+
+	/**
+	 * Helpers of the packages' steps.
+	 */
+	namespace AIProcessUtils
+	{
+		/**
+		 * One step of the unlock pass over a location's references: unlocks a door the actor owns, and makes the cell
+		 * behind a load door public. A location's reference visitor, so it returns false to go on.
+		 */
+		[[nodiscard]] inline bool UnLockDoorsatLocation(TESObjectREFR* a_ref, Actor* a_actor)
+		{
+			using func_t = decltype(&UnLockDoorsatLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1334205, 2231530) };  // VR: checked
+			return func(a_ref, a_actor);
+		}
+	}
 }

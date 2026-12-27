@@ -8,6 +8,11 @@
 
 namespace RE
 {
+	class BSPortal;
+	class NiFrustumPlanes;
+	class BSMultiBoundRoom;
+	struct BSCompoundFrustum;
+
 	class BSFadeNode;
 	class BSCullingProcess;
 	class BSLight;
@@ -263,6 +268,27 @@ namespace RE
 			using func_t = decltype(&ShadowSceneNode::ProcessAllQueuedLights);
 			static REL::Relocation<func_t> func{ REL::VariantID(1421093, 2317469, 0x27EAE30) };  // VR: tested
 			return func(a_culler);
+		}
+
+		/**
+		 * Finds the rooms that the camera sees from a_room through the portals, null standing for the outside.
+		 * a_simple leaves the occluders out.
+		 */
+		void UpdateRoomAndPortalVisibility(BSMultiBoundRoom* a_room, BSCullingProcess* a_culler, const NiFrustumPlanes& a_planes, bool a_firstRoom, bool a_simple)
+		{
+			using func_t = decltype(&ShadowSceneNode::UpdateRoomAndPortalVisibility);
+			static REL::Relocation<func_t> func{ REL::VariantID(759713, 2317489, 0x27EC780) };  // VR: checked
+			return func(this, a_room, a_culler, a_planes, a_firstRoom, a_simple);
+		}
+
+		/**
+		 * The view through a portal, made of what is seen of the two rooms it joins. The object isn't read.
+		 */
+		[[nodiscard]] BSCompoundFrustum* BuildSharedCompoundFrustum(BSCullingProcess* a_culler, BSPortal* a_portal)
+		{
+			using func_t = decltype(&ShadowSceneNode::BuildSharedCompoundFrustum);
+			static REL::Relocation<func_t> func{ REL::VariantID(742952, 2317490, 0x27ED010) };  // VR: checked
+			return func(this, a_culler, a_portal);
 		}
 
 		// members (flat offsets; FO4VR's are 0x40 higher, the constructor's stores up to 2F4 prove it)

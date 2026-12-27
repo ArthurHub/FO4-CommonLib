@@ -16,6 +16,16 @@ namespace RE
 		// add
 		virtual ~BSTaskJobber();  // 00
 
+		/**
+		 * Waits until every task that was given to the jobber is done, and does tasks itself meanwhile.
+		 */
+		void Flush()
+		{
+			using func_t = decltype(&BSTaskJobber::Flush);
+			static REL::Relocation<func_t> func{ REL::RelocationID(955202, 2269116) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint8_t unk08[0x50];  // 08
 	};

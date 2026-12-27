@@ -837,6 +837,26 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The stack with an index, null past the last.
+		 */
+		[[nodiscard]] Stack* GetStackAt(std::uint32_t a_index)
+		{
+			using func_t = decltype(&BGSInventoryItem::GetStackAt);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1398059, 2194108) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		 * The number of pieces in all the item's stacks.
+		 */
+		[[nodiscard]] std::uint32_t SumStackCounts()
+		{
+			using func_t = decltype(&BGSInventoryItem::SumStackCounts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1196488, 2194071) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		TESBoundObject*        object;     // 00
 		BSTSmartPointer<Stack> stackData;  // 08

@@ -12,6 +12,7 @@
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTList.h"
+#include "RE/Bethesda/BSTObjectArena.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTTuple.h"
@@ -31,6 +32,10 @@
 
 namespace RE
 {
+	class BGSBaseAlias;
+	struct TESResponse;
+	class TESFile;
+
 	class NiCamera;
 
 	class BSEffectShaderData;
@@ -1591,6 +1596,16 @@ namespace RE
 			return func();
 		}
 
+		/**
+		 * Whether one of the form's flags for disabled and deleted is set. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] bool GetDisabledOrDeleted()
+		{
+			using func_t = decltype(&TESForm::GetDisabledOrDeleted);
+			static REL::Relocation<func_t> func{ REL::RelocationID(395330, 0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		TESFileContainer                         sourceFiles;      // 08
 		std::uint32_t                            formFlags;        // 10
@@ -1656,6 +1671,16 @@ namespace RE
 			} else {
 				return std::nullopt;
 			}
+		}
+
+		/**
+		 * The index of a keyword among those of its type, 0xFFFF when it isn't one.
+		 */
+		[[nodiscard]] static std::uint16_t GetIndexForTypedKeyword(BGSKeyword* a_keyword, KeywordType a_type)
+		{
+			using func_t = std::uint16_t (*)(BGSKeyword*, KeywordType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(607433, 2206422) };  // VR: checked
+			return func(a_keyword, a_type);
 		}
 
 		// members
@@ -3244,6 +3269,68 @@ namespace RE
 			return func(this, a_buffer, a_size);
 		}
 
+		/**
+		 * Which of the cell's culling nodes a reference's 3D goes under.
+		 */
+		[[nodiscard]] std::uint32_t CalcCollectedObjectKeyForRef(TESObjectREFR& a_ref, BSTScrapHashMap<NiNode*, TESObjectREFR*>& a_nodes)
+		{
+			using func_t = decltype(&TESObjectCELL::CalcCollectedObjectKeyForRef);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1159863, 2200307) };  // VR: checked
+			return func(this, a_ref, a_nodes);
+		}
+
+		/**
+		 * Lets go of the 3D of the cell and its references, as the cell is detached.
+		 */
+		void ClearReference3D()
+		{
+			using func_t = decltype(&TESObjectCELL::ClearReference3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1084894, 2200327) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the lowest process level the cell keeps its actors at is middle low, by its extra data
+		 * (kCellMidLowProcess).
+		 */
+		[[nodiscard]] bool GetLowestProcessMiddleLow()
+		{
+			using func_t = decltype(&TESObjectCELL::GetLowestProcessMiddleLow);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1452987, 2200181) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Collects the loaded cells a box touches.
+		 */
+		void GetOverlappedCells(NiPoint3& a_min, NiPoint3& a_max, BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>& a_cells)
+		{
+			using func_t = decltype(&TESObjectCELL::GetOverlappedCells);
+			static REL::Relocation<func_t> func{ REL::RelocationID(347426, 2200187) };  // VR: checked
+			return func(this, a_min, a_max, a_cells);
+		}
+
+		/**
+		 * Moves a_file from a cell's record to its land record. False when the cell has none.
+		 */
+		[[nodiscard]] static bool FindLandDataInFile(TESFile* a_file)
+		{
+			using func_t = decltype(&TESObjectCELL::FindLandDataInFile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(898709, 2200370) };  // VR: checked
+			return func(a_file);
+		}
+
+		/**
+		 * Puts a reference's 3D under one of the cell's nodes, or takes it out with null. a_testMultiBounds looks for
+		 * the room of an interior it stands in and puts it there.
+		 */
+		void PerformCellNodeAttach(TESObjectREFR* a_ref, NiNode* a_parent, bool a_testMultiBounds)
+		{
+			using func_t = decltype(&TESObjectCELL::PerformCellNodeAttach);
+			static REL::Relocation<func_t> func{ REL::VariantID(90562, 2200656, 0x3CB870) };  // VR: checked
+			return func(this, a_ref, a_parent, a_testMultiBounds);
+		}
+
 		// members
 		BSSpinLock                             grassCreateLock;  // 30
 		BSSpinLock                             grassTaskLock;    // 38
@@ -3437,6 +3524,16 @@ namespace RE
 			return func(this, a_point, a_height);
 		}
 
+		/**
+		 * Makes the mesh of one of the four quarters of a cell's land.
+		 */
+		static void CreateGeometry(TESObjectLAND::LoadedLandData* a_data, std::uint32_t a_quad)
+		{
+			using func_t = decltype(&TESObjectLAND::CreateGeometry);
+			static REL::Relocation<func_t> func{ REL::RelocationID(624032, 2200097) };  // VR: checked
+			return func(a_data, a_quad);
+		}
+
 		// members
 		OBJ_LAND              data;            // 28
 		TESObjectCELL*        parentCell;      // 30
@@ -3462,6 +3559,16 @@ namespace RE
 	{
 	public:
 		F4_HEAP_REDEFINE_NEW(DialogueResponse);
+
+		/**
+		 * The constructor: one line a speaker says, with its text, its voice file and its face.
+		 */
+		[[nodiscard]] DialogueResponse* ctor(TESTopic* a_topic, TESTopicInfo* a_info, TESObjectREFR* a_speaker, TESResponse* a_response, TESQuest* a_quest)
+		{
+			using func_t = decltype(&DialogueResponse::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(755245, 2227131) };  // VR: checked
+			return func(this, a_topic, a_info, a_speaker, a_response, a_quest);
+		}
 
 		// members
 		BSFixedStringCS         text;              // 00
@@ -3850,6 +3957,16 @@ namespace RE
 			using func_t = decltype(&TESTopicInfo::SetPrompt);
 			static REL::Relocation<func_t> func{ REL::RelocationID(105445, 2208447) };  // VR: tested
 			return func(this, a_prompt);
+		}
+
+		/**
+		 * Ties the line to the scene it is said in, in a table beside the lines; null takes it out.
+		 */
+		void SetScene(BGSScene* a_scene)
+		{
+			using func_t = decltype(&TESTopicInfo::SetScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(979656, 2208455) };  // VR: checked
+			return func(this, a_scene);
 		}
 
 		// members
@@ -4856,6 +4973,17 @@ namespace RE
 		};
 		static_assert(sizeof(IMPACT_DATA_DATA) == 0x18);
 
+		/**
+		 * The unit vector an impact's effect points along: the surface's normal, the way the shot came, or its
+		 * reflection. a_noDirection makes it the normal. 1.10.984 and later have it inlined.
+		 */
+		static void CalculateOrientationVector(ORIENTATION a_orientation, const NiPoint3A& a_normal, const NiPoint3A& a_direction, bool a_noDirection, NiPoint3A& a_result)
+		{
+			using func_t = decltype(&BGSImpactData::CalculateOrientationVector);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1081454, 0) };  // VR: checked
+			return func(a_orientation, a_normal, a_direction, a_noDirection, a_result);
+		}
+
 		// members
 		IMPACT_DATA_DATA        data;                     // 50
 		BGSTextureSet*          decalTextureSet;          // 68
@@ -5083,6 +5211,34 @@ namespace RE
 			using func_t = decltype(&BGSLocation::CollectLinkedLocations);
 			static REL::Relocation<func_t> func{ REL::RelocationID(357110, 2199664) };  // VR: tested
 			return func(a_location, a_keyword, a_locations);
+		}
+
+		/**
+		 * What FindUnloadedSpecialRefs looks for, and where it puts it.
+		 */
+		struct UnloadedSpecialRefQuery
+		{
+		public:
+			// members
+			BSTArray<SpecialRefData>* refs;            // 00 - the result
+			BGSLocationRefType*       type;            // 08
+			BGSBaseAlias*             alias;           // 10 - the one to fill
+			bool                      allowDead;       // 18
+			bool                      allowDisabled;   // 19
+			bool                      allowReserved;   // 1A
+			bool                      allowDestroyed;  // 1B
+		};
+		static_assert(sizeof(UnloadedSpecialRefQuery) == 0x20);
+
+		/**
+		 * Collects the location's references of a reference type that aren't loaded, for an alias to be filled with.
+		 * In the engine it is ForEachSpecialRef with a visitor; the name is ours.
+		 */
+		void FindUnloadedSpecialRefs(UnloadedSpecialRefQuery& a_query)
+		{
+			using func_t = decltype(&BGSLocation::FindUnloadedSpecialRefs);
+			static REL::Relocation<func_t> func{ REL::RelocationID(293207, 2207884) };  // VR: checked
+			return func(this, a_query);
 		}
 
 		// members
@@ -5448,6 +5604,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSEquipSlot };
 		static constexpr auto VTABLE{ VTABLE::BGSEquipSlot };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kEQUP };
+
+		/**
+		 * The slot among this slot's parents that has an equip index and no parents of its own, null without one.
+		 */
+		[[nodiscard]] BGSEquipSlot* GetBaseSlot(std::uint32_t a_index)
+		{
+			using func_t = decltype(&BGSEquipSlot::GetBaseSlot);
+			static REL::Relocation<func_t> func{ REL::RelocationID(133107, 2206322) };  // VR: checked
+			return func(this, a_index);
+		}
 
 		// members
 		BSTArray<BGSEquipSlot*> parentSlots;          // 20
@@ -6068,6 +6234,70 @@ namespace RE
 			using func_t = decltype(&BGSScene::DisplayPlayerSpeechChallenge);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1526859, 2206872) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * What happens to an actor of a running scene from outside of it.
+		 */
+		enum class ACTOR_ACTION_TYPE : std::uint32_t
+		{
+			kDeath = 0,
+			kCombat = 1,
+			kDialogue = 2,
+			kPackageInterrupt = 3
+		};
+
+		/**
+		 * What the scene does about it.
+		 */
+		enum class PROGRESSION_TYPE : std::uint32_t
+		{
+			kNone = 0,
+			kFirst = 1,
+			kSecond = 2
+		};
+
+		/**
+		 * Whether one of the scene's actors has a flag, by the scene's own list or the one of the scene it is a
+		 * template of. kOption is also true for an alias whose own flag says so.
+		 */
+		[[nodiscard]] bool ComputeSceneActorFlagValue(TESObjectREFR* a_actor, SCENE_ACTOR_FLAG a_flag)
+		{
+			using func_t = decltype(&BGSScene::ComputeSceneActorFlagValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(55778, 2206828) };  // VR: checked
+			return func(this, a_actor, a_flag);
+		}
+
+		/**
+		 * Tells the scene that something has happened to one of its actors: it pauses, goes on or ends as the actor's
+		 * progression flags ask for. a_ended is true when the action is over.
+		 */
+		void EvaluateOutsideActorAction(TESObjectREFR* a_actor, ACTOR_ACTION_TYPE a_action, bool a_ended)
+		{
+			using func_t = decltype(&BGSScene::EvaluateOutsideActorAction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(315787, 2206843) };  // VR: checked
+			return func(this, a_actor, a_action, a_ended);
+		}
+
+		/**
+		 * The middle of the scene's actors, by their bounds; a_withPlayer counts the player in.
+		 */
+		[[nodiscard]] NiPoint3 FindSceneCenterPoint(bool a_withPlayer)
+		{
+			using func_t = decltype(&BGSScene::FindSceneCenterPoint);
+			static REL::Relocation<func_t> func{ REL::RelocationID(344859, 2206869) };  // VR: checked
+			return func(this, a_withPlayer);
+		}
+
+		/**
+		 * What the scene does when an action happens to the actor with an alias ID: the first of the two bits that is
+		 * set for it, kNone when neither is.
+		 */
+		[[nodiscard]] PROGRESSION_TYPE GetSceneProgressionType(std::uint32_t a_aliasID, ACTOR_ACTION_TYPE a_action)
+		{
+			using func_t = decltype(&BGSScene::GetSceneProgressionType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(269995, 2206823) };  // VR: checked
+			return func(this, a_aliasID, a_action);
 		}
 
 		// members

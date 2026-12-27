@@ -5,6 +5,8 @@
 
 namespace RE
 {
+	class BSIStream;
+
 	/**
 	 * A NiRefObject of the engine's. Its fields are not mapped.
 	 */
@@ -18,6 +20,16 @@ namespace RE
 
 		// add
 		virtual void Run();  // 02 - PDB: BSComputeShader::Run(uint,uint,uint,uint)
+
+		/**
+		 * Reads the shader's techniques from the open shader package.
+		 */
+		void LoadTechniquesFromStream(BSIStream* a_stream)
+		{
+			using func_t = decltype(&BSComputeShader::LoadTechniquesFromStream);
+			static REL::Relocation<func_t> func{ REL::RelocationID(166975, 2319682) };  // VR: checked
+			return func(this, a_stream);
+		}
 
 		// members
 		std::uint8_t unk18[0x38];  // 18

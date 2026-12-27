@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSScript/IClientVM.h"
+#include "RE/Bethesda/BSScript/IFunction.h"
 #include "RE/Bethesda/BSScript/IVMDebugInterface.h"
 #include "RE/Bethesda/BSScript/IVMObjectBindInterface.h"
 #include "RE/Bethesda/BSScript/IVMSaveLoadInterface.h"
@@ -10,12 +11,17 @@
 #include "RE/Bethesda/BSScript/Internal/AttachedScript.h"
 #include "RE/Bethesda/BSScript/Internal/EventRelay.h"
 #include "RE/Bethesda/BSScript/Internal/FunctionMessage.h"
+#include "RE/Bethesda/BSScript/Internal/IFuncCallQuery.h"
 #include "RE/Bethesda/BSScript/Internal/ReadableStringTable.h"
 #include "RE/Bethesda/BSScript/Internal/ReadableTypeTable.h"
 #include "RE/Bethesda/BSScript/Internal/SuspendedStack.h"
 #include "RE/Bethesda/BSScript/Internal/WritableStringTable.h"
 #include "RE/Bethesda/BSScript/Internal/WritableTypeTable.h"
 #include "RE/Bethesda/BSScript/LinkerProcessor.h"
+#include "RE/Bethesda/BSScript/Object.h"
+#include "RE/Bethesda/BSScript/ObjectTypeInfo.h"
+#include "RE/Bethesda/BSScript/PropertyTypeInfo.h"
+#include "RE/Bethesda/BSScript/Variable.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTFreeList.h"
 #include "RE/Bethesda/BSTHashMap.h"
@@ -331,6 +337,77 @@ namespace RE
 					return func(this, a_budget, a_runningStacks, a_waitingMessages);
 				}
 
+				/**
+				 * Lets a stack go on that was frozen, when nothing it waits for is left. The caller holds the VM's locks.
+				 */
+				[[nodiscard]] bool AttemptStackThaw(BSScript::Stack* a_stack)
+				{
+					using func_t = decltype(&VirtualMachine::AttemptStackThaw);
+					static REL::Relocation<func_t> func{ REL::RelocationID(428326, 2315248) };  // VR: checked
+					return func(this, a_stack);
+				}
+
+				/**
+				 * What DispatchMethodCall does: makes a stack for the call and queues it.
+				 */
+				[[nodiscard]] bool DispatchMethodCallImpl(const BSTSmartPointer<BSScript::Object>& a_self, const BSFixedString& a_function, const BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)>& a_arguments, const BSTSmartPointer<BSScript::IStackCallbackFunctor>& a_callback, bool a_flag)
+				{
+					using func_t = decltype(&VirtualMachine::DispatchMethodCallImpl);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1334919, 2315262) };  // VR: checked
+					return func(this, a_self, a_function, a_arguments, a_callback, a_flag);
+				}
+
+				/**
+				 * Looks a function up in a type and the types it extends, in a state and then outside of any. a_owner is the
+				 * type that has it.
+				 */
+				[[nodiscard]] bool GetMethod(const BSTSmartPointer<BSScript::ObjectTypeInfo>& a_type, const BSFixedString& a_state, const BSFixedString& a_function, BSTSmartPointer<BSScript::ObjectTypeInfo>& a_owner, BSTSmartPointer<BSScript::IFunction>& a_result)
+				{
+					using func_t = decltype(&VirtualMachine::GetMethod);
+					static REL::Relocation<func_t> func{ REL::RelocationID(549268, 2315224) };  // VR: checked
+					return func(this, a_type, a_state, a_function, a_owner, a_result);
+				}
+
+				/**
+				 * Looks a property up in a type and the types it extends.
+				 */
+				[[nodiscard]] bool GetProperty(const BSTSmartPointer<BSScript::ObjectTypeInfo>& a_type, const char* a_name, BSTSmartPointer<BSScript::ObjectTypeInfo>& a_owner, BSScript::PropertyTypeInfo& a_result)
+				{
+					using func_t = decltype(&VirtualMachine::GetProperty);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1201966, 2315222) };  // VR: checked
+					return func(this, a_type, a_name, a_owner, a_result);
+				}
+
+				/**
+				 * Frees objects nothing refers to, for up to a_budget milliseconds. a_left is how many waited at the start.
+				 */
+				[[nodiscard]] bool ProcessObjectCleanup(float a_budget, std::uint32_t& a_left)
+				{
+					using func_t = decltype(&VirtualMachine::ProcessObjectCleanup);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1111819, 2315241) };  // VR: checked
+					return func(this, a_budget, a_left);
+				}
+
+				/**
+				 * Queues a call a stack makes. 1.10.984 and later have it inlined.
+				 */
+				[[nodiscard]] bool QueueFunctionCall(BSScript::Stack* a_stack, const BSTSmartPointer<BSScript::Internal::IFuncCallQuery>& a_query)
+				{
+					using func_t = decltype(&VirtualMachine::QueueFunctionCall);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1039670, 0) };  // VR: checked
+					return func(this, a_stack, a_query);
+				}
+
+				/**
+				 * Queues the end of the function a stack runs. 1.10.984 and later have it inlined.
+				 */
+				[[nodiscard]] bool QueueReturn(BSScript::Stack* a_stack)
+				{
+					using func_t = decltype(&VirtualMachine::QueueReturn);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1185086, 0) };  // VR: checked
+					return func(this, a_stack);
+				}
+
 				// members
 				ErrorLogger*                                               errorLogger;                 // 0080
 				IMemoryPagePolicy*                                         memoryPagePolicy;            // 0088
@@ -426,6 +503,17 @@ namespace RE
 #else
 			static_assert(sizeof(VirtualMachine) == 0xC080);
 #endif
+
+			/**
+			 * Checks a call's arguments against the function's parameters, and gives a None argument the parameter's type.
+			 * The engine's own is in an unnamed namespace.
+			 */
+			[[nodiscard]] inline bool ValidateSignatureAndFixupNones(const BSTSmartPointer<BSScript::IFunction>& a_function, BSScrapArray<BSScript::Variable>& a_arguments, const char* a_unk3, std::uint32_t a_stackID)
+			{
+				using func_t = decltype(&ValidateSignatureAndFixupNones);
+				static REL::Relocation<func_t> func{ REL::RelocationID(713830, 2315603) };  // VR: checked
+				return func(a_function, a_arguments, a_unk3, a_stackID);
+			}
 		}
 	}
 }

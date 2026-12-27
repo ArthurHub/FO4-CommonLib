@@ -2073,6 +2073,39 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(689281, 2212578) };  // VR: tested
 			return func(this, a_ref);
 		}
+
+		/**
+		 * Finds the load doors on the way from one place to another. The first argument isn't read. a_restriction and
+		 * a_lockDisposition are the engine's TELEPORT_DOOR_PATH_RESTRICTION and DOOR_LOCK_DISPOSITION, whose values
+		 * aren't mapped.
+		 */
+		[[nodiscard]] static bool BuildTeleportDoorPath(void* a_unused, BSPathingLocation& a_from, BSPathingLocation& a_to, TeleportPath* a_path, std::uint32_t a_restriction, float a_range, BSPathingLockData* a_locks, std::uint32_t a_lockDisposition)
+		{
+			using func_t = decltype(&Pathing::BuildTeleportDoorPath);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112543, 2212598) };  // VR: checked
+			return func(a_unused, a_from, a_to, a_path, a_restriction, a_range, a_locks, a_lockDisposition);
+		}
+
+		/**
+		 * A place in a cell for the path finding, by a position. The engine's name is MakePathingLocation too; this
+		 * one is ours, to keep the two apart. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] BSPathingLocation MakePathingLocationInCell(const NiPoint3& a_position, TESObjectCELL* a_cell)
+		{
+			using func_t = decltype(&Pathing::MakePathingLocationInCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(595941, 0) };  // VR: checked
+			return func(this, a_position, a_cell);
+		}
+
+		/**
+		 * The cell of the pathing data a reference stands in, made when it isn't there. False without one.
+		 */
+		[[nodiscard]] bool GetPathingCell(const TESObjectREFR* a_ref, BSTSmartPointer<BSPathingCell>& a_cell)
+		{
+			using func_t = decltype(&Pathing::GetPathingCell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(239739, 2212624) };  // VR: checked
+			return func(this, a_ref, a_cell);
+		}
 	};
 
 	/**
@@ -2273,4 +2306,64 @@ namespace RE
 		std::uint8_t unk08[0x8];  // 08
 	};
 	static_assert(sizeof(PathingStreamSaveGame) == 0x10);
+
+	/**
+	 * What the AI asks for its paths: it hands the requests to the path server. Its fields are not mapped.
+	 */
+	class BSPathManager
+	{
+	public:
+		/**
+		 * The game's one, made when it is first asked for.
+		 */
+		[[nodiscard]] static BSPathManager* QInstance()
+		{
+			using func_t = decltype(&BSPathManager::QInstance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1381662, 2188695) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * The object behind QInstance, which makes it when it is first asked for: null pointers until then.
+		 */
+		[[nodiscard]] static BSPathManager* GetSingletonData()
+		{
+			static REL::Relocation<BSPathManager*> data{ REL::RelocationID(265402, 2688750, 265402, 4796014) };  // VR: checked
+			return data.get();
+		}
+	};
+
+	/**
+	 * The path server behind BSPathManager: its queues and its thread. Its fields are not mapped.
+	 */
+	class PathManagerImpl
+	{
+	public:
+		/**
+		 * Gives the path server a request. The answer comes through the queue.
+		 */
+		[[nodiscard]] bool BuildPath(const BSTSmartPointer<BSPathingRequest>& a_request, const BSTSmartPointer<BSActorPathingMessageQueue>& a_queue)
+		{
+			using func_t = decltype(&PathManagerImpl::BuildPath);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1214536, 2300926) };  // VR: checked
+			return func(this, a_request, a_queue);
+		}
+	};
+
+	/**
+	 * One path on its way through the path server: the request, the search, the answer. Its fields are not mapped.
+	 */
+	class PathingTaskData
+	{
+	public:
+		/**
+		 * Computes the path when a slot is free: starts the search, or tells the waiting actor that it was cancelled.
+		 */
+		void Process()
+		{
+			using func_t = decltype(&PathingTaskData::Process);
+			static REL::Relocation<func_t> func{ REL::RelocationID(877770, 2300915) };  // VR: checked
+			return func(this);
+		}
+	};
 }

@@ -4,6 +4,8 @@
 #include "RE/Bethesda/BGSInventoryInterface.h"
 #include "RE/Bethesda/BGSInventoryItem.h"
 #include "RE/Bethesda/BSExtraData.h"
+#include "RE/Bethesda/BSPointerHandle.h"
+#include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
@@ -14,6 +16,7 @@
 #include "RE/Bethesda/MiscStatManager.h"
 #include "RE/Bethesda/PipboyDataGroup.h"
 #include "RE/Bethesda/PipboyValue.h"
+#include "RE/Bethesda/TESForms.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/Bethesda/VATS.h"
 #include "RE/Bethesda/Workshop.h"
@@ -21,6 +24,13 @@
 
 namespace RE
 {
+	class LocalMapRenderer;
+	class EffectItem;
+	class PipboyArray;
+	class BGSInstancedQuestObjective;
+	class PipboyObject;
+	class NiTexture;
+
 	struct TeleportPath;
 
 	class ActiveEffect;
@@ -415,6 +425,26 @@ namespace RE
 			return func(this, a_item);
 		}
 
+		/**
+		 * The short name of an effect's kind of damage or resistance, for the item card.
+		 */
+		void GetAbbrev(EffectItem* a_effect, BSStringT<char>& a_result)
+		{
+			using func_t = decltype(&PipboyInventoryData::GetAbbrev);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1220946, 2225249) };  // VR: checked
+			return func(this, a_effect, a_result);
+		}
+
+		/**
+		 * Fills in how each item of a section compares with the one that is worn or held.
+		 */
+		void PopulateComparisonInfoForSection(ENUM_FORM_ID a_type)
+		{
+			using func_t = decltype(&PipboyInventoryData::PopulateComparisonInfoForSection);
+			static REL::Relocation<func_t> func{ REL::RelocationID(777739, 2225272) };  // VR: checked
+			return func(this, a_type);
+		}
+
 		// members
 		PipboyObject*                                  inventoryObject;             // 0E8
 		BSTHashMap<std::uint32_t, ItemEntry*>          itemEntries;                 // 0F0 - by form ID
@@ -443,6 +473,16 @@ namespace RE
 		// override (BSTEventSink), each in slot 01 of its own base
 		virtual BSEventNotifyControl ProcessEvent(const PlayerCharacterQuestEvent::Event& a_event, BSTEventSource<PlayerCharacterQuestEvent::Event>* a_source) override;
 		virtual BSEventNotifyControl ProcessEvent(const TESQuestEvent::Event& a_event, BSTEventSource<TESQuestEvent::Event>* a_source) override;
+
+		/**
+		 * Adds a quest with its objectives to the list, and returns the quest's object.
+		 */
+		[[nodiscard]] PipboyObject* GenerateStandardQuest(BGSInstancedQuestObjective* a_objective)
+		{
+			using func_t = decltype(&PipboyQuestData::GenerateStandardQuest);
+			static REL::Relocation<func_t> func{ REL::RelocationID(753912, 2225734) };  // VR: checked
+			return func(this, a_objective);
+		}
 
 		// members
 		std::uint32_t sortIndex;             // A8
@@ -562,6 +602,33 @@ namespace RE
 			using func_t = decltype(&PipboyMapData::UpdateQuestMarkers);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1440569, 2225549) };  // VR: tested
 			return func(this, a_markers, a_markerMap, a_scope, a_heightReference);
+		}
+
+		/**
+		 * What PopulateTravelLocations calls for each of the player's map markers. Its fields are not mapped.
+		 */
+		class AddTravelLocationFunctor
+		{
+		public:
+			/**
+			 * Adds a map marker to the list when it can be seen or travelled to. The result says whether to go on.
+			 */
+			std::uint32_t Add(const ObjectRefHandle& a_marker)
+			{
+				using func_t = decltype(&AddTravelLocationFunctor::Add);
+				static REL::Relocation<func_t> func{ REL::RelocationID(759040, 2225536) };  // VR: checked
+				return func(this, a_marker);
+			}
+		};
+
+		/**
+		 * Fills the map's list of places.
+		 */
+		void PopulateTravelLocations(PipboyArray& a_locations)
+		{
+			using func_t = decltype(&PipboyMapData::PopulateTravelLocations);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1457538, 2225545) };  // VR: checked
+			return func(this, a_locations);
 		}
 
 		// members
@@ -812,4 +879,48 @@ namespace RE
 		PipboyLogData& data;  // 08
 	};
 	static_assert(sizeof(PipboyLogData::PopulateStatsVisitor) == 0x10);
+
+	/**
+	 * The Pip-Boy's local map.
+	 */
+	namespace nsPipboy_LocalMap
+	{
+		/**
+		 * Makes the renderer of the local map around the player, zoomed for the Pip-Boy or for the app that shows it
+		 * on another device. The caller owns it.
+		 */
+		[[nodiscard]] inline LocalMapRenderer* InitRenderer(bool a_companion)
+		{
+			using func_t = decltype(&InitRenderer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(433445, 2224093) };  // VR: checked
+			return func(a_companion);
+		}
+
+		/**
+		 * Draws the Pip-Boy's local map into its texture and gives it to the movie.
+		 */
+		inline void RenderLocalMap()
+		{
+			using func_t = decltype(&RenderLocalMap);
+			static REL::Relocation<func_t> func{ REL::VariantID(1536138, 2224097, 0xB95150) };  // VR: checked
+			return func();
+		}
+	}
+
+	/**
+	 * Draws the Pip-Boy's local map. Its fields are not mapped.
+	 */
+	class LocalMapRenderer
+	{
+	public:
+		/**
+		 * Draws the map from above with its own camera, into a texture of its own when a_saveToTexture is set.
+		 */
+		[[nodiscard]] NiTexture* Render(bool a_saveToTexture)
+		{
+			using func_t = decltype(&LocalMapRenderer::Render);
+			static REL::Relocation<func_t> func{ REL::RelocationID(213532, 2194685) };  // VR: checked
+			return func(this, a_saveToTexture);
+		}
+	};
 }

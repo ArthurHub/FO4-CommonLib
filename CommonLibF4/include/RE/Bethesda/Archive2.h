@@ -5,6 +5,7 @@
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSResource.h"
 #include "RE/Bethesda/BSResource/Location.h"
+#include "RE/Bethesda/BSResource/Stream.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSmallIndexScatterTable.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
@@ -682,6 +683,33 @@ namespace RE::BSResource::Archive2
 		static REL::Relocation<Manager**> data{ REL::VariantID(455726, 2703380, 0x5C5E928) };  // VR: checked
 		return *data;
 	}
+
+	/**
+	 * Reads an archive's directory. Its fields are not mapped.
+	 */
+	class BSALoader
+	{
+	public:
+		/**
+		 * The constructor, which reads the archive's header.
+		 */
+		[[nodiscard]] BSALoader* ctor(BSTSmartPointer<BSResource::Stream>& a_stream, bool a_flag)
+		{
+			using func_t = decltype(&BSALoader::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(485331, 2269339) };  // VR: checked
+			return func(this, a_stream, a_flag);
+		}
+	};
+
+	/**
+	 * Allocates from the scrap heap for the inflater. The first argument isn't read.
+	 */
+	[[nodiscard]] inline void* scrapAlloc(void* a_unused, std::uint32_t a_count, std::uint32_t a_size)
+	{
+		using func_t = decltype(&scrapAlloc);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1081395, 2269320) };  // VR: checked
+		return func(a_unused, a_count, a_size);
+	}
 }
 
 namespace RE::BSResource
@@ -854,4 +882,22 @@ namespace RE
 		};
 		static_assert(sizeof(MemoryFileLocation) == 0x50);
 	}
+
+	/**
+	 * Opens the game's archives. Its fields are not mapped.
+	 */
+	class ArchiveManager
+	{
+	public:
+		/**
+		 * Opens the base game's archives, once at the start of the game: in the order of their names, after the list
+		 * of invalidated files. False when one is missing.
+		 */
+		[[nodiscard]] static bool OpenMasterArchives()
+		{
+			using func_t = decltype(&ArchiveManager::OpenMasterArchives);
+			static REL::Relocation<func_t> func{ REL::VariantID(879759, 2269015, 0x1BD9CD0) };  // VR: checked
+			return func();
+		}
+	};
 }

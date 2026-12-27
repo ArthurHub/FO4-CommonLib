@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSAnimGraphVisit.h"
 #include "RE/Bethesda/BSAnimationGraph.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSFlattenedBoneTree.h"
@@ -13,6 +14,10 @@
 
 namespace RE
 {
+	class BSAnimationGraphChannel;
+	class hkbContext;
+	class hkbNode;
+
 	class hkbAnimationBindingWithTriggers;
 
 	class bhkWorld;
@@ -166,6 +171,106 @@ namespace RE
 			return func(this, a_data);
 		}
 
+		/**
+		 * Sets a float variable of the graph. False when it has none of that name.
+		 */
+		[[nodiscard]] bool SetVariableImpl(const BSFixedString& a_name, float a_value)
+		{
+			using func_t = bool (*)(BShkbAnimationGraph*, const BSFixedString&, float);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1002088, 0) };  // VR: checked
+			return func(this, a_name, a_value);
+		}
+
+		/**
+		 * Sets a whole number.
+		 */
+		[[nodiscard]] bool SetVariableImpl(const BSFixedString& a_name, std::int32_t a_value)
+		{
+			using func_t = bool (*)(BShkbAnimationGraph*, const BSFixedString&, std::int32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1440898, 0) };  // VR: checked
+			return func(this, a_name, a_value);
+		}
+
+		/**
+		 * Sets a bool.
+		 */
+		[[nodiscard]] bool SetVariableImpl(const BSFixedString& a_name, bool a_value)
+		{
+			using func_t = bool (*)(BShkbAnimationGraph*, const BSFixedString&, bool);
+			static REL::Relocation<func_t> func{ REL::RelocationID(563624, 0) };  // VR: checked
+			return func(this, a_name, a_value);
+		}
+
+		/**
+		 * Starts the behavior graph. BSIAnimationGraph's Activate calls it under the graph's lock.
+		 */
+		[[nodiscard]] bool ActivateImpl()
+		{
+			using func_t = decltype(&BShkbAnimationGraph::ActivateImpl);
+			static REL::Relocation<func_t> func{ REL::RelocationID(109203, 2256856) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Stops the behavior graph. a_events, which may be null, gets the events it sent.
+		 */
+		[[nodiscard]] bool DeactivateImpl(BSScrapArray<BSTTuple<BSFixedString, BSFixedString>>* a_events)
+		{
+			using func_t = decltype(&BShkbAnimationGraph::DeactivateImpl);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1281964, 2256872) };  // VR: checked
+			return func(this, a_events);
+		}
+
+		/**
+		 * Computes the graph's pose of this frame. a_events, which may be null, gets the events it sent.
+		 */
+		void GenerateImpl(BSScrapArray<BSTTuple<BSFixedString, BSFixedString>>* a_events)
+		{
+			using func_t = decltype(&BShkbAnimationGraph::GenerateImpl);
+			static REL::Relocation<func_t> func{ REL::RelocationID(997127, 2256860) };  // VR: checked
+			return func(this, a_events);
+		}
+
+		/**
+		 * Copies the values of the graph variables the game polls (speed, direction, turning) into the graph.
+		 */
+		void ReceiveChannelsImpl(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>& a_channels)
+		{
+			using func_t = decltype(&BShkbAnimationGraph::ReceiveChannelsImpl);
+			static REL::Relocation<func_t> func{ REL::RelocationID(12398, 2256861) };  // VR: checked
+			return func(this, a_channels);
+		}
+
+		/**
+		 * Sends an event to the graph. False when the graph doesn't know it or isn't active.
+		 */
+		[[nodiscard]] bool ReceiveRequestImpl(const BSFixedString& a_event, BSScrapArray<BSTTuple<BSFixedString, BSFixedString>>* a_events)
+		{
+			using func_t = decltype(&BShkbAnimationGraph::ReceiveRequestImpl);
+			static REL::Relocation<func_t> func{ REL::RelocationID(876457, 2256862) };  // VR: checked
+			return func(this, a_event, a_events);
+		}
+
+		/**
+		 * Copies the state of the graph this one follows.
+		 */
+		void SyncFromTargetImpl()
+		{
+			using func_t = decltype(&BShkbAnimationGraph::SyncFromTargetImpl);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1537207, 2256868) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Calls a visitor for every node of the graph.
+		 */
+		void VisitGraph(BSAnimGraphVisit::BShkbVisitor& a_visitor)
+		{
+			using func_t = decltype(&BShkbAnimationGraph::VisitGraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(194777, 2256830) };  // VR: checked
+			return func(this, a_visitor);
+		}
+
 		// members
 		hkbCharacter                 character;     // 1C8
 		BSTArray<BSFlattenedBoneRef> boneNodes;     // 2A0 - the character's animation skeleton's bones in target (BShkbUtils::CreateBoneMapping)
@@ -234,6 +339,23 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1225653, 2258077) };  // VR: tested
 			return func(a_eventIDs, a_binding, a_clip, a_graph);
 		}
+
+		/**
+		 * Walks the nodes of a behavior graph, each once, breadth first. Its fields are not mapped.
+		 */
+		class GraphTraverser
+		{
+		public:
+			/**
+			 * The next node, null after the last. Its children wait in the queue then.
+			 */
+			[[nodiscard]] hkbNode* Next()
+			{
+				using func_t = decltype(&GraphTraverser::Next);
+				static REL::Relocation<func_t> func{ REL::RelocationID(849404, 2258082) };  // VR: checked
+				return func(this);
+			}
+		};
 	}
 
 	/**
@@ -257,5 +379,21 @@ namespace RE
 		using func_t = decltype(&LoadIdle);
 		static REL::Relocation<func_t> func{ REL::RelocationID(1500522, 2257464) };  // VR: tested
 		return func(a_name, a_handle);
+	}
+
+	/**
+	 * Ways from a behavior's own objects to the game's.
+	 */
+	namespace BShkbAnimationGraphHelpers
+	{
+		/**
+		 * The graph a behavior's context belongs to. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] inline BShkbAnimationGraph* GetGraphFromContext(const hkbContext& a_context)
+		{
+			using func_t = decltype(&GetGraphFromContext);
+			static REL::Relocation<func_t> func{ REL::RelocationID(675502, 0) };  // VR: checked
+			return func(a_context);
+		}
 	}
 }

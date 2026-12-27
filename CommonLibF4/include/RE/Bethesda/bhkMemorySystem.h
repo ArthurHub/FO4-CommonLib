@@ -45,6 +45,17 @@ namespace RE
 		bool          ShouldTrySmallBlockPools(std::size_t a_size, MEM_CONTEXT a_context) override;  // 0D
 		std::uint32_t GetPageSize() const override;                                                  // 0E
 
+		/**
+		 * The constructor: reserves a_size bytes of addresses, rounded up to 2 MB, and takes the memory as it is
+		 * needed.
+		 */
+		[[nodiscard]] bhkThreadMemorySource* ctor(std::int32_t a_size)
+		{
+			using func_t = decltype(&bhkThreadMemorySource::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(760285, 2281069) };  // VR: checked
+			return func(this, a_size);
+		}
+
 		// members
 		REX::W32::CRITICAL_SECTION criticalSection;  // 10
 		void*                      rows;             // 38 - 0x20 bytes for each size of small blocks

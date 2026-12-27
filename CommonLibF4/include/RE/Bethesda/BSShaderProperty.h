@@ -12,6 +12,8 @@
 
 namespace RE
 {
+	class NiCloningProcess;
+
 	namespace BSGraphics
 	{
 		enum class TextureAddressMode;
@@ -461,6 +463,16 @@ namespace RE
 			return func(a_distance, a_lastDistance, a_start, a_end, a_fade, a_crossed);
 		}
 
+		/**
+		 * Copies this property's members to its clone, as CreateClone does.
+		 */
+		void CopyMembers(BSShaderProperty* a_target, NiCloningProcess& a_cloning)
+		{
+			using func_t = decltype(&BSShaderProperty::CopyMembers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(791618, 2316259) };  // VR: checked
+			return func(this, a_target, a_cloning);
+		}
+
 		// members
 		float                                            alpha;                  // 28
 		std::int32_t                                     lastRenderPassState;    // 2C
@@ -565,6 +577,37 @@ namespace RE
 			using func_t = decltype(&BSLightingShaderProperty::SetLandscapeTextureSet);
 			static REL::Relocation<func_t> func{ REL::RelocationID(969591, 2316424) };  // VR: tested
 			return func(this, a_layer, a_textureSet, a_data);
+		}
+
+		/**
+		 * Makes the passes of a shape that isn't drawn deferred: GetRenderPasses calls it.
+		 */
+		void GetRenderPasses_Forward(BSGeometry* a_geometry, std::uint32_t a_renderMode, BSShaderAccumulator* a_accumulator)
+		{
+			using func_t = decltype(&BSLightingShaderProperty::GetRenderPasses_Forward);
+			static REL::Relocation<func_t> func{ REL::VariantID(2989, 2316433, 0x27A3F90) };  // VR: checked
+			return func(this, a_geometry, a_renderMode, a_accumulator);
+		}
+
+		/**
+		 * Asks for the textures of the material's texture set; the material gets the index.
+		 */
+		void LoadTextureSet(std::uint32_t a_index)
+		{
+			using func_t = decltype(&BSLightingShaderProperty::LoadTextureSet);
+			static REL::Relocation<func_t> func{ REL::RelocationID(410015, 2316425) };  // VR: checked
+			return func(this, a_index);
+		}
+
+		/**
+		 * Takes its own material again through SetMaterial, so that the material is hashed and shared. False when the
+		 * material is already shared. 1.10.984 and 1.11.x have it inlined.
+		 */
+		[[nodiscard]] bool ApplyMaterial()
+		{
+			using func_t = decltype(&BSLightingShaderProperty::ApplyMaterial);
+			static REL::Relocation<func_t> func{ REL::VariantID(515793, 0, 0x54DB0) };  // VR: checked
+			return func(this);
 		}
 
 		// members
@@ -859,6 +902,26 @@ namespace RE
 			using func_t = decltype(&BSRenderPass::SetNext);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1361347, 2318684) };  // VR: tested
 			return func(this, a_pass);
+		}
+
+		/**
+		 * The constructor.
+		 */
+		[[nodiscard]] BSRenderPass* ctor(BSShader* a_shader, BSShaderProperty* a_property, BSGeometry* a_geometry, std::uint32_t a_technique, std::uint8_t a_lightCount, BSLight** a_lights)
+		{
+			using func_t = decltype(&BSRenderPass::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(1482704, 2318679, 0) };  // VR: broken (other arguments there)
+			return func(this, a_shader, a_property, a_geometry, a_technique, a_lightCount, a_lights);
+		}
+
+		/**
+		 * FO4VR's constructor.
+		 */
+		[[nodiscard]] BSRenderPass* ctorVR(BSShader* a_shader, BSShaderProperty* a_property, std::uint32_t a_technique, std::uint8_t a_unk4C, BSGeometry* a_geometry, std::uint8_t a_lightCount, BSLight** a_lights)
+		{
+			using func_t = decltype(&BSRenderPass::ctorVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2890350) };  // VR: checked
+			return func(this, a_shader, a_property, a_technique, a_unk4C, a_geometry, a_lightCount, a_lights);
 		}
 
 		// members

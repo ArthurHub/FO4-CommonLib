@@ -266,6 +266,16 @@ namespace RE
 				return func(this, a_templateID);
 			}
 
+			/**
+			 * Sets the strength and the color of the tint entry with a template ID, which is added when it isn't there.
+			 */
+			void SetEntryData(BGSCharacterTint::Template::Groups& a_groups, std::uint16_t a_id, float a_value, std::uint32_t a_color)
+			{
+				using func_t = decltype(&Entries::SetEntryData);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1092649, 2196512) };  // VR: checked
+				return func(this, a_groups, a_id, a_value, a_color);
+			}
+
 			// members
 			BSTArray<BGSCharacterTint::Entry*> entriesA;
 		};

@@ -1,14 +1,19 @@
 #pragma once
 
 #include "RE/Bethesda/Archive2.h"
+#include "RE/Bethesda/BSResource/BSResourceEnums.h"
 #include "RE/Bethesda/BSResource/Entry.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/IOTask.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class QueuedFile;
+	class TESObjectCELL;
+
 	class BSTriShape;
 	/**
 	 * A QueuedFile of the engine's. Its fields are not mapped.
@@ -198,6 +203,17 @@ namespace RE
 			std::uint8_t unkD0[0x70];  // D0
 		};
 		static_assert(sizeof(LoadTask) == 0x140);
+
+		/**
+		 * Asks for a cell's combined meshes, or looks how far they are: the first call makes a_task and queues it, and
+		 * a_handle, the database's handle of 8 bytes, holds the meshes when the result is success.
+		 */
+		[[nodiscard]] inline BSResource::ErrorCode UpdateRequest(void* a_handle, NiPointer<QueuedFile>& a_task, const TESObjectCELL* a_cell, IO_TASK_PRIORITY a_priority)
+		{
+			using func_t = decltype(&UpdateRequest);
+			static REL::Relocation<func_t> func{ REL::RelocationID(739340, 2199268) };  // VR: checked
+			return func(a_handle, a_task, a_cell, a_priority);
+		}
 	}
 
 	namespace BSFaceGenDB::TRI

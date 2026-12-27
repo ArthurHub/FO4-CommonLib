@@ -1,11 +1,15 @@
 #pragma once
 
 #include "RE/Bethesda/Atomic.h"
+#include "RE/Bethesda/BSShaderUtil.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTSmallIndexScatterTable.h"
+#include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
 {
+	class BSShader;
+
 	class BSShaderAccumulator;
 
 	class BSRenderPass;
@@ -122,6 +126,89 @@ namespace RE
 		CommandBufferPassesData*                                                                        bufferPassesHead;                                                 // 468
 		CommandBufferPassesData**                                                                       bufferPassesTail;                                                 // 470
 		std::uint32_t                                                                                   bufferPassesCurrAllocFrame;                                       // 478
+
+		/**
+		 * Ends the technique that is set and sets another. False when the shader can't: a_state has none then. FO4VR
+		 * only; the name is ours.
+		 */
+		[[nodiscard]] static bool BeginPass(std::uint32_t a_technique, BSShader* a_shader, BSShaderUtil::SceneRenderState* a_state)
+		{
+			using func_t = decltype(&BSBatchRenderer::BeginPass);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2891280) };  // VR: checked
+			return func(a_technique, a_shader, a_state);
+		}
+
+		/**
+		 * Ends the technique that BeginPass has set. FO4VR only; the name is ours.
+		 */
+		static void EndPass(BSShaderUtil::SceneRenderState* a_state)
+		{
+			using func_t = decltype(&BSBatchRenderer::EndPass);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2891300) };  // VR: checked
+			return func(a_state);
+		}
+
+		/**
+		 * Draws one pass at once: the technique, unless it is set already, the material and the shape. False when the
+		 * shader can't. For the frame's own draw.
+		 */
+		[[nodiscard]] static bool RenderPassImmediately(BSRenderPass* a_pass, std::uint32_t a_technique, bool a_alphaTest)
+		{
+			using func_t = decltype(&BSBatchRenderer::RenderPassImmediately);
+			static REL::Relocation<func_t> func{ REL::VariantID(244233, 2318699, 0) };  // VR: broken (other arguments there)
+			return func(a_pass, a_technique, a_alphaTest);
+		}
+
+		/**
+		 * FO4VR's RenderPassImmediately: the technique is the pass' own.
+		 */
+		[[nodiscard]] static bool RenderPassImmediatelyVR(BSRenderPass* a_pass, bool a_alphaTest, BSShaderUtil::SceneRenderState* a_state)
+		{
+			using func_t = decltype(&BSBatchRenderer::RenderPassImmediatelyVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2891040) };  // VR: checked
+			return func(a_pass, a_alphaTest, a_state);
+		}
+
+		/**
+		 * How deep the next shape with alpha blending lies in the view, or the lowest float when none is left.
+		 */
+		[[nodiscard]] float GetNextAlphaDepth(const NiPoint3& a_viewDirection, float a_radiusMultiplier)
+		{
+			using func_t = decltype(&BSBatchRenderer::GetNextAlphaDepth);
+			static REL::Relocation<func_t> func{ REL::VariantID(950597, 2318726, 0) };  // VR: broken (VR has none)
+			return func(this, a_viewDirection, a_radiusMultiplier);
+		}
+
+		/**
+		 * Draws the passes of one of the 13 pass groups, in the order they came in. FO4VR draws another way.
+		 */
+		void RenderBatches(std::int32_t a_group, bool a_alphaTest, std::uint32_t a_flags)
+		{
+			using func_t = decltype(&BSBatchRenderer::RenderBatches);
+			static REL::Relocation<func_t> func{ REL::VariantID(1083446, 2318697, 0) };  // VR: broken (VR has none)
+			return func(this, a_group, a_alphaTest, a_flags);
+		}
+
+		/**
+		 * The same, but in the order of the passes' techniques. FO4VR draws another way.
+		 */
+		void RenderBatchesInOrder(std::int32_t a_group, bool a_alphaTest)
+		{
+			using func_t = decltype(&BSBatchRenderer::RenderBatchesInOrder);
+			static REL::Relocation<func_t> func{ REL::VariantID(1242640, 2318698, 0) };  // VR: broken (VR has none)
+			return func(this, a_group, a_alphaTest);
+		}
+
+		/**
+		 * Draws one pass and the passes chained behind it, and ends the shader's technique. The first argument isn't
+		 * read. FO4VR draws another way.
+		 */
+		static void RenderPassImpl(void* a_unused, BSRenderPass* a_pass, std::uint32_t a_technique, bool a_alphaTest)
+		{
+			using func_t = decltype(&BSBatchRenderer::RenderPassImpl);
+			static REL::Relocation<func_t> func{ REL::VariantID(1543785, 2318710, 0) };  // VR: broken (VR has none)
+			return func(a_unused, a_pass, a_technique, a_alphaTest);
+		}
 	};
 	static_assert(sizeof(BSBatchRenderer) == 0x480);
 
@@ -205,6 +292,16 @@ namespace RE
 		{
 			static REL::Relocation<BSTArray<RegisterObjectTask>*> data{ REL::VariantID(377203, 2712969, 0x6886C90) };  // VR: checked
 			return *data;
+		}
+
+		/**
+		 * Registers the objects of one job's culling group with the job's accumulator. A job calls it.
+		 */
+		inline void RegisterObjects(JobData& a_data)
+		{
+			using func_t = decltype(&RegisterObjects);
+			static REL::Relocation<func_t> func{ REL::RelocationID(883019, 2318478) };  // VR: checked
+			return func(a_data);
 		}
 	}
 }

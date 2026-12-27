@@ -65,6 +65,17 @@ namespace RE
 			return singleton.address() ? *singleton : nullptr;
 		}
 
+		/**
+		 * Gives the wand back what it did before a menu or a grenade took it: the mode at +378, or the one of a menu
+		 * that is open. FO4VR only; the name is ours.
+		 */
+		void RestoreMode()
+		{
+			using func_t = decltype(&VRPrimaryWandController::RestoreMode);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC64930) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint32_t unk36C;  // 36C
 		std::uint32_t unk370;  // 370

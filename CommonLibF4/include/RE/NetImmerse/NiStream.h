@@ -397,6 +397,16 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSStream };
 		static constexpr auto VTABLE{ VTABLE::BSStream };
 
+		/**
+		 * Loads the objects of a mesh file from an open stream; the name is for the error messages.
+		 */
+		[[nodiscard]] bool Load(const char* a_name, NiBinaryStream* a_stream)
+		{
+			using func_t = decltype(&BSStream::Load);
+			static REL::Relocation<func_t> func{ REL::RelocationID(160035, 2276168) };  // VR: checked
+			return func(this, a_name, a_stream);
+		}
+
 		// members
 		std::uint8_t unk6F8[0x10];  // 6F8
 	};
