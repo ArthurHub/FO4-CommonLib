@@ -1,7 +1,10 @@
 #pragma once
 
 #include "RE/NetImmerse/NiColor.h"
+#include "RE/NetImmerse/NiRefObject.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTArray.h"
+#include "RE/NetImmerse/NiTexture.h"
 
 namespace RE
 {
@@ -314,7 +317,7 @@ namespace RE
 	static_assert(sizeof(ImageSpaceEffectTemporalAA) == 0xC0);
 
 	/**
-	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffect of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceEffectBlurCS :
 		public ImageSpaceEffect  // 00
@@ -331,12 +334,16 @@ namespace RE
 		virtual void Unk_10();  // 10
 
 		// members
-		std::uint8_t unkB0[0x10];  // B0
+		std::int32_t radius;      // B0
+		bool         brightPass;  // B4
+		bool         hdrPass;     // B5
+		std::int32_t blurWidth;   // B8 - 320, 480 or 1024, else 320's shader
+		std::int32_t blurHeight;  // BC - 180, 270 or 1024, else 180's shader
 	};
 	static_assert(sizeof(ImageSpaceEffectBlurCS) == 0xC0);
 
 	/**
-	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffect of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceEffectBlur :
 		public ImageSpaceEffect  // 00
@@ -352,7 +359,10 @@ namespace RE
 		virtual void Unk_0F();  // 0F
 
 		// members
-		std::uint8_t unkB0[0x8];  // B0
+		std::int32_t radius;         // B0
+		bool         brightPass;     // B4
+		bool         hdrPass;        // B5
+		bool         computeShader;  // B6
 	};
 	static_assert(sizeof(ImageSpaceEffectBlur) == 0xB8);
 
@@ -369,7 +379,7 @@ namespace RE
 	static_assert(sizeof(ImageSpaceEffectAmbientOcclusion) == 0xB0);
 
 	/**
-	 * A ImageSpaceEffectOption of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffectOption of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceEffectDepthOfFieldSplitScreen :
 		public ImageSpaceEffectOption  // 00
@@ -379,7 +389,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectDepthOfFieldSplitScreen };
 
 		// members
-		std::uint8_t unkC8[0xF0];  // C8
+		ImageSpaceTexture maskBuffer;  // C8
+		ImageSpaceTexture buffer[4];   // F0
+		ImageSpaceTexture depth;       // 190
 	};
 	static_assert(sizeof(ImageSpaceEffectDepthOfFieldSplitScreen) == 0x1B8);
 
@@ -455,7 +467,7 @@ namespace RE
 	static_assert(sizeof(ImageSpaceEffectMap) == 0xB0);
 
 	/**
-	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffect of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceEffectNoise :
 		public ImageSpaceEffect  // 00
@@ -465,12 +477,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectNoise };
 
 		// members
-		std::uint8_t unkB0[0x2C8];  // B0
+		ImageSpaceTexture noiseMap;                 // B0
+		ImageSpaceTexture intermediate;             // D8 - what the first pass draws into and the second one reads
+		ImageSpaceTexture permutedTexture;          // 100
+		ImageSpaceTexture permutedGradientTexture;  // 128
+		std::uint8_t      permutations[512];        // 150 - 256 numbers, twice
+		float             textureRatio0[4];         // 350
+		float             textureRatio1[4];         // 360
+		bool              loaded;                   // 370 - InitializeUtilityBuffers ran
 	};
 	static_assert(sizeof(ImageSpaceEffectNoise) == 0x378);
 
 	/**
-	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffect of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceEffectRefraction :
 		public ImageSpaceEffect  // 00
@@ -480,12 +499,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectRefraction };
 
 		// members
-		std::uint8_t unkB0[0x28];  // B0
+		ImageSpaceTexture refractionData;  // B0
 	};
 	static_assert(sizeof(ImageSpaceEffectRefraction) == 0xD8);
 
 	/**
-	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffect of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceEffectScalableAmbientObscurance :
 		public ImageSpaceEffect  // 00
@@ -495,12 +514,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectScalableAmbientObscurance };
 
 		// members
-		std::uint8_t unkB0[0x8];  // B0
+		std::int32_t currentFrame;  // B0 - 0 or 1 in turn: which of the two passes of a step runs
+		bool         editorMode;    // B4
 	};
 	static_assert(sizeof(ImageSpaceEffectScalableAmbientObscurance) == 0xB8);
 
 	/**
-	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffect of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceEffectScalableAmbientObscuranceCS :
 		public ImageSpaceEffect  // 00
@@ -510,7 +530,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectScalableAmbientObscuranceCS };
 
 		// members
-		std::uint8_t unkB0[0x78];  // B0
+		float        progInfos[4];                // B0 - from here to dynamicResolutionInfo: the constants of the occlusion's pass; back from the screen to the view
+		float        ssaoInfos[4];                // C0 - a random turn, then the settings
+		float        screenInfos[4];              // D0 - width and height, and 1 over each
+		float        dynamicResolutionInfo[4];    // E0 - the two ratios, then the last frame's over this one's
+		float        clipInfos[4];                // F0 - near * far, near - far, far, 0
+		float        blurScreenInfos[4];          // 100
+		std::int32_t currentFrame;                // 110
+		bool         editorMode;                  // 114
+		float        previousDynamicWidthRatio;   // 118
+		float        previousDynamicHeightRatio;  // 11C
+		bool         depthBufferRendering;        // 120
+		bool         aoEnabled;                   // 121
 	};
 	static_assert(sizeof(ImageSpaceEffectScalableAmbientObscuranceCS) == 0x128);
 
@@ -551,7 +582,7 @@ namespace RE
 	static_assert(sizeof(ImageSpaceEffectVLS) == 0xB0);
 
 	/**
-	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffect of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceEffectVLSLight :
 		public ImageSpaceEffect  // 00
@@ -561,12 +592,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectVLSLight };
 
 		// members
-		std::uint8_t unkB0[0x140];  // B0
+		void*        unkB0;                  // B0 - counted
+		void*        unkB8;                  // B8
+		float        lightConstants[16][4];  // C0
+		float        compositeConstants[4];  // 1C0
+		std::uint8_t unk1D0[0x20];           // 1D0
 	};
 	static_assert(sizeof(ImageSpaceEffectVLSLight) == 0x1F0);
 
 	/**
-	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffect of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceEffectVatsTarget :
 		public ImageSpaceEffect  // 00
@@ -607,12 +642,13 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unkB0[0x10];  // B0
+		NiPointer<NiTexture> effectsTexture;  // B0 - Textures/VatsFX/VatsFX.dds
+		NiPointer<NiTexture> vScanTexture;    // B8 - Textures/AnimObjects/Pipboy/PipboyVScan.dds
 	};
 	static_assert(sizeof(ImageSpaceEffectVatsTarget) == 0xC0);
 
 	/**
-	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffect of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceEffectWaterDisplacement :
 		public ImageSpaceEffect  // 00
@@ -622,12 +658,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectWaterDisplacement };
 
 		// members
-		std::uint8_t unkB0[0x20];  // B0
+		NiPointer<BSTriShape> partialScreenTriShape;    // B0
+		float                 time;                     // B8
+		float                 lastTime;                 // BC
+		float                 timeBetweenRipples;       // C0
+		float                 timeSinceLastRipple;      // C4
+		float                 timeBetweenSimulations;   // C8
+		float                 timeSinceLastSimulation;  // CC
 	};
 	static_assert(sizeof(ImageSpaceEffectWaterDisplacement) == 0xD0);
 
 	/**
-	 * A ImageSpaceEffectParam of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffectParam of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceShaderParam :
 		public ImageSpaceEffectParam  // 00
@@ -667,12 +709,27 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk08[0x88];  // 08
+		std::int32_t                                     filterMode;               // 08 - -1 leaves the effect's own
+		bool                                             clear;                    // 0C - the target is cleared with clearColor first
+		NiColorA                                         clearColor;               // 10
+		bool                                             stencil;                  // 20 - draws with depthStencilStencilMode and stencilTestRef
+		std::int32_t                                     depthStencilStencilMode;  // 24
+		std::uint32_t                                    stencilTestRef;           // 28
+		float                                            dofBlurRadius;            // 2C
+		float*                                           vertexConstantGroup;      // 30 - vertexSize registers of four
+		std::int32_t                                     vertexSize;               // 38
+		float*                                           pixelConstantGroup;       // 40 - pixelSize registers of four
+		std::int32_t                                     pixelSize;                // 48
+		NiTObjectArray<NiPointer<NiTexture>>             textures;                 // 50
+		NiTPrimitiveArray<BSGraphics::TextureFilterMode> filters;                  // 68
+		std::uint32_t                                    dispatchX;                // 80 - the groups a compute shader runs
+		std::uint32_t                                    dispatchY;                // 84
+		std::uint32_t                                    slice;                    // 88
 	};
 	static_assert(sizeof(ImageSpaceShaderParam) == 0x90);
 
 	/**
-	 * A ImageSpaceEffect of the engine's. Its fields are not mapped.
+	 * A ImageSpaceEffect of the engine's.
 	 */
 	class __declspec(novtable) ImageSpaceEffectModMenu :
 		public ImageSpaceEffect  // 00
@@ -682,12 +739,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectModMenu };
 
 		// members
-		std::uint8_t unkB0[0x10];  // B0
+		NiPointer<NiRefObject> unkB0;  // B0
+		NiPointer<NiRefObject> unkB8;  // B8
 	};
 	static_assert(sizeof(ImageSpaceEffectModMenu) == 0xC0);
 
 	/**
-	 * The rain splashes image space effect. Its fields are not mapped. Fallout 4 VR has no such class: its RTTI and
+	 * The rain splashes image space effect. Fallout 4 VR has no such class: its RTTI and
 	 * VTABLE entries are 0 there.
 	 */
 	class __declspec(novtable) ImageSpaceEffectRainSplash :
@@ -698,12 +756,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectRainSplash };
 
 		// members
-		std::byte unkC8[0x38];  // C8
+		std::byte     splashSizes[0x18];  // C8 - a BSTArray of BSTArrays, a slot each
+		std::uint8_t  unkE0[0x10];        // E0
+		std::uint32_t nextSlot;           // F0
+		std::uint8_t  unkF4[0xC];         // F4
 	};
 	static_assert(sizeof(ImageSpaceEffectRainSplash) == 0x100);
 
 	/**
-	 * An ImageSpaceEffectParam of the engine's. Its fields are not mapped.
+	 * An ImageSpaceEffectParam of the engine's.
 	 */
 	class __declspec(novtable) BSImagespaceShaderCopyParam :
 		public ImageSpaceEffectParam  // 00
@@ -716,7 +777,7 @@ namespace RE
 		~BSImagespaceShaderCopyParam() override;  // 00
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		bool pointSample;  // 08
 	};
 	static_assert(sizeof(BSImagespaceShaderCopyParam) == 0x10);
 }

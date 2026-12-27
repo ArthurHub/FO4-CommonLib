@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSFadeNode.h"
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/MemoryManager.h"
@@ -776,7 +778,7 @@ namespace RE
 	static_assert(sizeof(BSBloodSplatterShaderProperty) == 0x98);
 
 	/**
-	 * A BSShaderProperty of the engine's. Its fields are not mapped.
+	 * A BSShaderProperty of the engine's.
 	 */
 	class __declspec(novtable) BSDistantTreeShaderProperty :
 		public BSShaderProperty  // 00
@@ -786,12 +788,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSDistantTreeShaderProperty };
 
 		// members
-		std::uint8_t unk70[0x18];  // 70
+		std::uint32_t        type;        // 70 - 0x4B when made
+		NiPointer<NiTexture> texture;     // 78
+		BSRenderPass*        renderPass;  // 80
 	};
 	static_assert(sizeof(BSDistantTreeShaderProperty) == 0x88);
 
 	/**
-	 * A BSLightingShaderProperty of the engine's. Its fields are not mapped.
+	 * A BSLightingShaderProperty of the engine's.
 	 */
 	class __declspec(novtable) BSGrassShaderProperty :
 		public BSLightingShaderProperty  // 00
@@ -802,7 +806,13 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSGrassShaderProperty };
 
 		// members
-		std::uint8_t unkE8[0x50];  // E8 (VR 1D0)
+		BSFixedString             textureFilename;       // E8, VR 1D0
+		std::uint32_t             textureClampMode;      // F0, VR 1D8
+		float                     wavePeriod;            // F4, VR 1DC
+		float                     previousTimer;         // F8, VR 1E0
+		BSRenderPass*             grassDepthRenderPass;  // 100, VR 1E8
+		BSShaderPropertyLightData lightData;             // 108, VR 1F0
+		RenderPassArray           depthRenderPassList;   // 130, VR 218
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSGrassShaderProperty) == 0x220);

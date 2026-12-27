@@ -5,9 +5,13 @@
 #include "RE/Bethesda/BSGraphics.h"
 #include "RE/Bethesda/BSShaderUtil.h"
 #include "RE/NetImmerse/NiRefObject.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BSGeometry;
+	class BSTriShape;
+
 	class BSLight;
 	class BSRenderPass;
 
@@ -230,7 +234,7 @@ namespace RE
 		using BSShader::GetMember;
 
 		/**
-		 * BSShader::GetMember() for this class's own members, as GetMember(&BSLightingShader::unk118).
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSLightingShader::currentTechniqueID).
 		 */
 		template <class T>
 		[[nodiscard]] T& GetMember(T BSLightingShader::*a_member) noexcept
@@ -245,9 +249,10 @@ namespace RE
 		}
 
 		// members, at 1.10.163's offsets
-		std::uint64_t unk118;        // 118
-		std::byte     unk120[0x30];  // 120 - a hash map of 8-byte entries, 0x100 buckets
-		std::uint32_t unk150;        // 150
+		std::uint32_t unk118;              // 118
+		std::uint32_t currentTechniqueID;  // 11C - what SetupTechnique was called with last
+		std::byte     unk120[0x30];        // 120 - a hash map of 8-byte entries, 0x100 buckets
+		std::uint32_t unk150;              // 150
 
 	private:
 		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
@@ -282,7 +287,7 @@ namespace RE
 		using BSShader::GetMember;
 
 		/**
-		 * BSShader::GetMember() for this class's own members, as GetMember(&BSSkyShader::unk118).
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSSkyShader::currentTechniqueID).
 		 */
 		template <class T>
 		[[nodiscard]] T& GetMember(T BSSkyShader::*a_member) noexcept
@@ -297,8 +302,8 @@ namespace RE
 		}
 
 		// members, at 1.10.163's offsets
-		std::uint32_t unk118;  // 118
-		std::uint32_t unk11C;  // 11C
+		std::uint32_t currentTechniqueID;  // 118 - what SetupTechnique was called with last: 0 to 8
+		std::uint32_t unk11C;              // 11C
 
 	private:
 		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
@@ -340,15 +345,15 @@ namespace RE
 
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		// members, VR's: it has none of flat's 8 bytes at 118, so the others are 8 bytes lower
-		void* unk120;  // 118
-		void* unk128;  // 120
-		void* unk130;  // 128
-		void* unk138;  // 130
+		NiPointer<BSGeometry> screenShape;      // 118 - two triangles over the whole target
+		NiPointer<BSGeometry> sphereShape;      // 120 - from here on: the light volumes that are drawn, one for each BSLight::Shape
+		NiPointer<BSGeometry> hemisphereShape;  // 128
+		NiPointer<BSGeometry> boxShape;         // 130
 #else
 		using BSShader::GetMember;
 
 		/**
-		 * BSShader::GetMember() for this class's own members, as GetMember(&BSDFLightShader::unk118).
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSDFLightShader::currentTechniqueID).
 		 */
 		template <class T>
 		[[nodiscard]] T& GetMember(T BSDFLightShader::*a_member) noexcept
@@ -363,11 +368,12 @@ namespace RE
 		}
 
 		// members, at 1.10.163's offsets
-		std::uint64_t unk118;  // 118
-		void*         unk120;  // 120
-		void*         unk128;  // 128
-		void*         unk130;  // 130
-		void*         unk138;  // 138
+		std::uint32_t         currentTechniqueID;  // 118 - what SetupTechnique was called with last
+		std::uint32_t         currentDecl;         // 11C - SetupTechnique clears it
+		NiPointer<BSGeometry> screenShape;         // 120 - two triangles over the whole target
+		NiPointer<BSGeometry> sphereShape;         // 128 - from here on: the light volumes that are drawn, one for each BSLight::Shape
+		NiPointer<BSGeometry> hemisphereShape;     // 130
+		NiPointer<BSGeometry> boxShape;            // 138
 
 	private:
 		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
@@ -384,7 +390,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSShader of the engine's. Its fields are not mapped.
+	 * A BSShader of the engine's.
 	 */
 	class __declspec(novtable) BSBloodSplatterShader :
 		public BSShader  // 00
@@ -396,7 +402,8 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 #else
-		std::uint8_t unk118[0x8];  // 118
+		std::uint32_t currentTechniqueID;  // 118 - what SetupTechnique was called with last
+		std::uint32_t unk11C;              // 11C
 #endif
 	};
 	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
@@ -429,9 +436,11 @@ namespace RE
 
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk118[0x8];  // VR 118
+		NiPointer<BSTriShape> screenTriShape;  // VR 118 - one triangle that covers the whole target
 #else
-		std::uint8_t unk118[0x10];  // 118
+		std::uint32_t         currentTechniqueID;  // 118 - what SetupTechnique was called with last
+		std::uint32_t         currentDecl;         // 11C - the lowest three bits of the technique
+		NiPointer<BSTriShape> screenTriShape;      // 120 - one triangle that covers the whole target
 #endif
 	};
 	// 0x128 on 1.10.163, 0x1A0 on 1.10.984 and later: BSShader is larger there
@@ -442,7 +451,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSShader of the engine's. Its fields are not mapped.
+	 * A BSShader of the engine's.
 	 */
 	class __declspec(novtable) BSDFPrePassShader :
 		public BSShader  // 00
@@ -473,7 +482,8 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 #else
-		std::uint8_t unk118[0x8];  // 118
+		std::uint32_t currentTechniqueID;  // 118 - what SetupTechnique was called with last
+		std::uint32_t currentDecl;         // 11C - the part of the technique that says which vertex layout it draws
 #endif
 	};
 	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
@@ -500,7 +510,7 @@ namespace RE
 	static_assert(sizeof(BSDistantTreeShader) == 0x120);
 
 	/**
-	 * A BSShader of the engine's. Its fields are not mapped.
+	 * A BSShader of the engine's.
 	 */
 	class __declspec(novtable) BSEffectShader :
 		public BSShader  // 00
@@ -512,7 +522,8 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 #else
-		std::uint8_t unk118[0x8];  // 118
+		std::uint32_t currentTechniqueID;  // 118 - what SetupTechnique was called with last
+		std::uint32_t unk11C;              // 11C
 #endif
 	};
 	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
@@ -543,9 +554,11 @@ namespace RE
 
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk118[0x8];  // VR 118
+		NiPointer<BSTriShape> screenTriShape;  // VR 118 - one triangle that covers the whole target
 #else
-		std::uint8_t unk118[0x10];  // 118
+		std::uint32_t         currentTechniqueID;  // 118 - what SetupTechnique was called with last
+		std::uint32_t         currentDecl;         // 11C - SetupTechnique clears it
+		NiPointer<BSTriShape> screenTriShape;      // 120 - one triangle that covers the whole target
 #endif
 	};
 	// 0x128 on 1.10.163, 0x1A0 on 1.10.984 and later: BSShader is larger there
@@ -556,7 +569,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSShader of the engine's. Its fields are not mapped.
+	 * A BSShader of the engine's.
 	 */
 	class __declspec(novtable) BSParticleShader :
 		public BSShader  // 00
@@ -568,7 +581,8 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 #else
-		std::uint8_t unk118[0x8];  // 118
+		std::uint32_t currentTechniqueID;  // 118 - what SetupTechnique was called with last
+		std::uint32_t unk11C;              // 11C
 #endif
 	};
 	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
@@ -579,7 +593,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSShader of the engine's. Its fields are not mapped.
+	 * A BSShader of the engine's.
 	 */
 	class __declspec(novtable) BSWaterShader :
 		public BSShader  // 00
@@ -591,7 +605,8 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 #else
-		std::uint8_t unk118[0x8];  // 118
+		std::uint32_t unk118;              // 118
+		std::uint32_t currentTechniqueID;  // 11C - what SetupTechnique was called with last
 #endif
 	};
 	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
