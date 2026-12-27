@@ -1,11 +1,28 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/NetImmerse/NiFlags.h"
 #include "RE/NetImmerse/NiObject.h"
+#include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiQuaternion.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
+#include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
+	class TESQuest;
+
+	class bhkNPCollisionObject;
+	class BSBlendTreadTransfInterpolator;
+	class BSMasterParticleSystem;
+	class NiBlendTransformInterpolator;
+	class NiExtraData;
+	class NiFloatData;
+	class NiInterpolator;
+	class NiPosData;
+	class NiPSysModifier;
+
 	class NiCloningProcess;
 
 	class NiAVObject;
@@ -111,7 +128,7 @@ namespace RE
 	static_assert(sizeof(NiInterpController) == 0x48);
 
 	/**
-	 * A NiInterpController of the engine's. Its fields are not mapped.
+	 * A NiInterpController of the engine's.
 	 */
 	class __declspec(novtable) NiSingleInterpController :
 		public NiInterpController  // 00
@@ -122,7 +139,7 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiSingleInterpController };
 
 		// members
-		std::uint8_t unk48[0x8];  // 48
+		NiPointer<NiInterpolator> interpolator;  // 48
 	};
 	static_assert(sizeof(NiSingleInterpController) == 0x50);
 
@@ -139,7 +156,7 @@ namespace RE
 	static_assert(sizeof(NiPoint3InterpController) == 0x50);
 
 	/**
-	 * A NiPoint3InterpController of the engine's. Its fields are not mapped.
+	 * A NiPoint3InterpController of the engine's.
 	 */
 	class __declspec(novtable) BSEffectShaderPropertyColorController :
 		public NiPoint3InterpController  // 00
@@ -149,7 +166,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSEffectShaderPropertyColorController };
 
 		// members
-		std::uint8_t unk50[0x8];  // 50
+		std::uint32_t controlledVariable;  // 50 - which member of the property it drives
 	};
 	static_assert(sizeof(BSEffectShaderPropertyColorController) == 0x58);
 
@@ -166,7 +183,7 @@ namespace RE
 	static_assert(sizeof(NiFloatInterpController) == 0x50);
 
 	/**
-	 * A NiFloatInterpController of the engine's. Its fields are not mapped.
+	 * A NiFloatInterpController of the engine's.
 	 */
 	class __declspec(novtable) BSEffectShaderPropertyFloatController :
 		public NiFloatInterpController  // 00
@@ -176,12 +193,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSEffectShaderPropertyFloatController };
 
 		// members
-		std::uint8_t unk50[0x8];  // 50
+		std::uint32_t controlledVariable;  // 50 - which member of the property it drives
 	};
 	static_assert(sizeof(BSEffectShaderPropertyFloatController) == 0x58);
 
 	/**
-	 * A NiPoint3InterpController of the engine's. Its fields are not mapped.
+	 * A NiPoint3InterpController of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderPropertyColorController :
 		public NiPoint3InterpController  // 00
@@ -191,12 +208,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderPropertyColorController };
 
 		// members
-		std::uint8_t unk50[0x8];  // 50
+		std::uint32_t controlledVariable;  // 50 - which member of the property it drives
 	};
 	static_assert(sizeof(BSLightingShaderPropertyColorController) == 0x58);
 
 	/**
-	 * A NiFloatInterpController of the engine's. Its fields are not mapped.
+	 * A NiFloatInterpController of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderPropertyFloatController :
 		public NiFloatInterpController  // 00
@@ -206,12 +223,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderPropertyFloatController };
 
 		// members
-		std::uint8_t unk50[0x8];  // 50
+		std::uint32_t controlledVariable;  // 50 - which member of the property it drives
 	};
 	static_assert(sizeof(BSLightingShaderPropertyFloatController) == 0x58);
 
 	/**
-	 * A NiFloatInterpController of the engine's. Its fields are not mapped.
+	 * A NiFloatInterpController of the engine's.
 	 */
 	class __declspec(novtable) BSLightingShaderPropertyUShortController :
 		public NiFloatInterpController  // 00
@@ -221,12 +238,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLightingShaderPropertyUShortController };
 
 		// members
-		std::uint8_t unk50[0x8];  // 50
+		std::uint32_t controlledVariable;  // 50 - which member of the property it drives
 	};
 	static_assert(sizeof(BSLightingShaderPropertyUShortController) == 0x58);
 
 	/**
-	 * A NiSingleInterpController of the engine's. Its fields are not mapped.
+	 * A NiSingleInterpController of the engine's.
 	 */
 	class __declspec(novtable) NiPSysModifierCtlr :
 		public NiSingleInterpController  // 00
@@ -237,7 +254,8 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiPSysModifierCtlr };
 
 		// members
-		std::uint8_t unk50[0x10];  // 50
+		BSFixedString   modifierName;  // 50
+		NiPSysModifier* modifier;      // 58
 	};
 	static_assert(sizeof(NiPSysModifierCtlr) == 0x60);
 
@@ -494,7 +512,7 @@ namespace RE
 	static_assert(sizeof(NiPSysModifierActiveCtlr) == 0x60);
 
 	/**
-	 * A NiPSysModifierCtlr of the engine's. Its fields are not mapped.
+	 * A NiPSysModifierCtlr of the engine's.
 	 */
 	class __declspec(novtable) NiPSysEmitterCtlr :
 		public NiPSysModifierCtlr  // 00
@@ -505,12 +523,16 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiPSysEmitterCtlr };
 
 		// members
-		std::uint8_t unk60[0x20];  // 60
+		NiPointer<NiInterpolator> emitterActiveInterpolator;  // 60
+		std::uint8_t              unk68[0x8];                 // 68
+		float                     lastScaledTime;             // 70
+		float                     fracParticle;               // 74
+		bool                      lastActive;                 // 78
 	};
 	static_assert(sizeof(NiPSysEmitterCtlr) == 0x80);
 
 	/**
-	 * A NiPSysEmitterCtlr of the engine's. Its fields are not mapped.
+	 * A NiPSysEmitterCtlr of the engine's.
 	 */
 	class __declspec(novtable) BSPSysMultiTargetEmitterCtlr :
 		public NiPSysEmitterCtlr  // 00
@@ -521,7 +543,8 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSPSysMultiTargetEmitterCtlr };
 
 		// members
-		std::uint8_t unk80[0x10];  // 80
+		BSMasterParticleSystem* masterParticleSystem;  // 80
+		std::uint16_t           maxEmitters;           // 88
 	};
 	static_assert(sizeof(BSPSysMultiTargetEmitterCtlr) == 0x90);
 
@@ -550,7 +573,7 @@ namespace RE
 	static_assert(sizeof(NiBoolInterpController) == 0x50);
 
 	/**
-	 * A NiPoint3InterpController of the engine's. Its fields are not mapped.
+	 * A NiPoint3InterpController of the engine's.
 	 */
 	class __declspec(novtable) NiLightColorController :
 		public NiPoint3InterpController  // 00
@@ -560,7 +583,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiLightColorController };
 
 		// members
-		std::uint8_t unk50[0x8];  // 50
+		std::uint16_t colorFlags;  // 50 - bit 0: the ambient colour, else the diffuse one
 	};
 	static_assert(sizeof(NiLightColorController) == 0x58);
 
@@ -602,7 +625,7 @@ namespace RE
 	static_assert(sizeof(NiVisController) == 0x50);
 
 	/**
-	 * A NiSingleInterpController of the engine's. Its fields are not mapped.
+	 * A NiSingleInterpController of the engine's.
 	 */
 	class __declspec(novtable) NiExtraDataController :
 		public NiSingleInterpController  // 00
@@ -612,7 +635,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiExtraDataController };
 
 		// members
-		std::uint8_t unk50[0x10];  // 50
+		BSFixedString          extraDataName;  // 50
+		NiPointer<NiExtraData> extraData;      // 58
 	};
 	static_assert(sizeof(NiExtraDataController) == 0x60);
 
@@ -642,7 +666,7 @@ namespace RE
 	static_assert(sizeof(NiFloatExtraDataController) == 0x60);
 
 	/**
-	 * A NiExtraDataController of the engine's. Its fields are not mapped.
+	 * A NiExtraDataController of the engine's.
 	 */
 	class __declspec(novtable) NiFloatsExtraDataController :
 		public NiExtraDataController  // 00
@@ -652,12 +676,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiFloatsExtraDataController };
 
 		// members
-		std::uint8_t unk60[0x10];  // 60
+		std::int32_t  floatsExtraDataIndex;  // 60
+		BSFixedString ctlrID;                // 68
 	};
 	static_assert(sizeof(NiFloatsExtraDataController) == 0x70);
 
 	/**
-	 * A NiExtraDataController of the engine's. Its fields are not mapped.
+	 * A NiExtraDataController of the engine's.
 	 */
 	class __declspec(novtable) NiFloatsExtraDataPoint3Controller :
 		public NiExtraDataController  // 00
@@ -667,7 +692,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiFloatsExtraDataPoint3Controller };
 
 		// members
-		std::uint8_t unk60[0x10];  // 60
+		std::int32_t  floatsExtraDataIndex;  // 60
+		BSFixedString ctlrID;                // 68
 	};
 	static_assert(sizeof(NiFloatsExtraDataPoint3Controller) == 0x70);
 
@@ -685,7 +711,7 @@ namespace RE
 	static_assert(sizeof(NiTransformController) == 0x50);
 
 	/**
-	 * A NiInterpController of the engine's. Its fields are not mapped.
+	 * A NiInterpController of the engine's.
 	 */
 	class __declspec(novtable) BSMultiTargetTreadTransfController :
 		public NiInterpController  // 00
@@ -696,12 +722,15 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSMultiTargetTreadTransfController };
 
 		// members
-		std::uint8_t unk48[0x20];  // 48
+		BSBlendTreadTransfInterpolator* blendInterps;  // 48 - numInterps of them
+		std::uint16_t                   numInterps;    // 50
+		void**                          links;         // 58 - numLinks of them
+		std::uint16_t                   numLinks;      // 60
 	};
 	static_assert(sizeof(BSMultiTargetTreadTransfController) == 0x68);
 
 	/**
-	 * A NiInterpController of the engine's. Its fields are not mapped.
+	 * A NiInterpController of the engine's.
 	 */
 	class __declspec(novtable) NiMultiTargetTransformController :
 		public NiInterpController  // 00
@@ -712,12 +741,14 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiMultiTargetTransformController };
 
 		// members
-		std::uint8_t unk48[0x18];  // 48
+		NiBlendTransformInterpolator* blendInterps;  // 48 - numInterps of them
+		NiAVObject**                  targets;       // 50
+		std::uint16_t                 numInterps;    // 58
 	};
 	static_assert(sizeof(NiMultiTargetTransformController) == 0x60);
 
 	/**
-	 * A NiTimeController of the engine's. Its fields are not mapped.
+	 * A NiTimeController of the engine's.
 	 */
 	class __declspec(novtable) BSLagBoneController :
 		public NiTimeController  // 00
@@ -727,7 +758,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSLagBoneController };
 
 		// members
-		std::uint8_t unk48[0x28];  // 48
+		NiQuaternion localRotation;  // 48 - the node's own, which it goes back to
+		NiPoint3     localPosition;  // 58
+		float        linVelocity;    // 64
+		float        rotVelocity;    // 68
+		float        maxDistance;    // 6C
 	};
 	static_assert(sizeof(BSLagBoneController) == 0x70);
 
@@ -742,11 +777,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSPlayerDistanceCheckController };
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSPlayerDistanceCheckController };
 
+		using Callback = void(NiAVObject* a_target, std::int32_t a_index, bool a_closer);
+
 		// members
+		float     checkDistances[2];  // 48
+		float     lastDistance;       // 50
+		Callback* callback;           // 58 - told which of checkDistances the player has just passed, and whether towards the target
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk48[0x28];  // VR 48
-#else
-		std::uint8_t unk48[0x18];  // 48
+		float     delay;  // VR 60 - while quest is past stage 530 and before 600, the callback waits until this is 5 seconds
+		TESQuest* quest;  // VR 68 - form 1ED86, looked up at the first update
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -756,7 +795,7 @@ namespace RE
 #endif
 
 	/**
-	 * A NiTimeController of the engine's. Its fields are not mapped.
+	 * Takes a node's scale from one value to another until endTime.
 	 */
 	class __declspec(novtable) BSSimpleScaleController :
 		public NiTimeController  // 00
@@ -767,12 +806,14 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::BSSimpleScaleController };
 
 		// members
-		std::uint8_t unk48[0x10];  // 48
+		float startScale;  // 48
+		float endScale;    // 4C
+		float endTime;     // 50
 	};
 	static_assert(sizeof(BSSimpleScaleController) == 0x58);
 
 	/**
-	 * A NiTimeController of the engine's. Its fields are not mapped.
+	 * A NiTimeController of the engine's.
 	 */
 	class __declspec(novtable) NiFloatController :
 		public NiTimeController  // 00
@@ -782,7 +823,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiFloatController };
 
 		// members
-		std::uint8_t unk48[0x10];  // 48
+		std::uint32_t          lastIdx;    // 48
+		NiPointer<NiFloatData> floatData;  // 50
 	};
 	static_assert(sizeof(NiFloatController) == 0x58);
 
@@ -802,7 +844,7 @@ namespace RE
 	static_assert(sizeof(NiKeyframeManager) == 0x70);
 
 	/**
-	 * A NiTimeController of the engine's. Its fields are not mapped.
+	 * A NiTimeController of the engine's.
 	 */
 	class __declspec(novtable) NiLookAtController :
 		public NiTimeController  // 00
@@ -813,12 +855,13 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiLookAtController };
 
 		// members
-		std::uint8_t unk48[0x10];  // 48
+		std::uint16_t lookAtFlags;  // 48
+		NiAVObject*   lookAt;       // 50
 	};
 	static_assert(sizeof(NiLookAtController) == 0x58);
 
 	/**
-	 * A NiTimeController of the engine's. Its fields are not mapped.
+	 * A NiTimeController of the engine's.
 	 */
 	class __declspec(novtable) NiPSysResetOnLoopCtlr :
 		public NiTimeController  // 00
@@ -828,7 +871,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NiPSysResetOnLoopCtlr };
 
 		// members
-		std::uint8_t unk48[0x8];  // 48
+		float lastScaledTime;  // 48 - the system is reset when the scaled time goes back
 	};
 	static_assert(sizeof(NiPSysResetOnLoopCtlr) == 0x50);
 
@@ -846,7 +889,7 @@ namespace RE
 	static_assert(sizeof(NiPSysUpdateCtlr) == 0x48);
 
 	/**
-	 * A NiTimeController of the engine's. Its fields are not mapped.
+	 * A NiTimeController of the engine's.
 	 */
 	class __declspec(novtable) NiPathController :
 		public NiTimeController  // 00
@@ -857,7 +900,18 @@ namespace RE
 		static constexpr auto Ni_RTTI{ Ni_RTTI::NiPathController };
 
 		// members
-		std::uint8_t unk48[0x40];  // 48
+		std::uint16_t          pathFlags;      // 48
+		std::uint32_t          lastPathIdx;    // 4C
+		std::uint32_t          lastPctIdx;     // 50
+		NiPointer<NiPosData>   pathData;       // 58
+		NiPointer<NiFloatData> pctData;        // 60
+		float*                 partialLength;  // 68
+		float                  totalLength;    // 70
+		float                  maxBankAngle;   // 74
+		float                  smoothing;      // 78
+		std::int16_t           followAxis;     // 7C
+		float                  maxCurvature;   // 80
+		std::int32_t           bankDir;        // 84
 	};
 	static_assert(sizeof(NiPathController) == 0x88);
 
@@ -915,7 +969,8 @@ namespace RE
 
 		// members
 		// RENAMED: parentRef and parentNode were unk48's last 0x10 bytes.
-		std::uint8_t             unk48[0x48];  // 48
+		std::uint16_t            attachFlags;  // 48
+		NiTransform              offset;       // 50
 		NiPointer<TESObjectREFR> parentRef;    // 90
 		NiPointer<NiAVObject>    parentNode;   // 98
 	};
@@ -925,7 +980,7 @@ namespace RE
 	namespace TESObjectREFRSync
 	{
 		/**
-		 * A NiTimeController of the engine's. Its fields are not mapped.
+		 * A NiTimeController of the engine's.
 		 */
 		class __declspec(novtable) REFRSyncController :
 			public NiTimeController  // 00
@@ -935,7 +990,12 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::TESObjectREFRSync__REFRSyncController };
 
 			// members
-			std::uint8_t unk48[0x68];  // 48
+			ObjectRefHandle                 targetRef;        // 48
+			ObjectRefHandle                 sourceRef;        // 4C
+			NiPointer<NiAVObject>           sourceObject;     // 50 - the target follows it where source is null
+			NiPointer<bhkNPCollisionObject> source;           // 58 - the body the target follows
+			NiTransform                     extraTransform;   // 60
+			bool                            syncTranslation;  // A0 - else the rotation only
 		};
 		static_assert(sizeof(REFRSyncController) == 0xB0);
 	}

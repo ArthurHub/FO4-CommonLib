@@ -2,9 +2,23 @@
 
 #include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiQuaternion.h"
 
 namespace RE
 {
+	/**
+	 * A pose as the interpolators work it out. A part that has no value is -FLT_MAX: translate.x, rotate.w, scale.
+	 */
+	class NiQuatTransform
+	{
+	public:
+		// members
+		NiPoint3     translate;  // 00
+		NiQuaternion rotate;     // 0C
+		float        scale;      // 1C
+	};
+	static_assert(sizeof(NiQuatTransform) == 0x20);
+
 	/**
 	 * A rotation, a scale and a translation from a node's space to its parent's, or to the world.
 	 * The engine stores the rotation transposed: each row of rotate is one of the node's axes. So rotate * point goes the

@@ -30,12 +30,15 @@ namespace RE
 		}
 
 		// members (none in the cross build, where BSGeometry declares none either)
-#if !defined(ENABLE_FALLOUT_VR)
-		std::uint64_t unk160;  // 160
-		std::uint64_t unk168;  // 168
-#elif !defined(FALLOUT_CROSS_VR)
-		std::uint64_t unk1A0;        // 1A0 - flat 160
-		std::uint8_t  unk1A8[0x18];  // 1A8 - flat 168, and FO4VR's own fields
+#if !defined(FALLOUT_CROSS_VR)
+		NiPointer<NiParticlesData> modelData;      // 160, VR 1A0
+		std::uint16_t              farFadeBegin;   // 168, VR 1A8
+		std::uint16_t              farFadeEnd;     // 16A, VR 1AA
+		std::uint16_t              nearFadeBegin;  // 16C, VR 1AC
+		std::uint16_t              nearFadeEnd;    // 16E, VR 1AE
+#	if defined(ENABLE_FALLOUT_VR)
+		std::uint8_t unk1B0[0x10];  // VR 1B0
+#	endif
 #endif
 	};
 #if !defined(ENABLE_FALLOUT_VR)
@@ -125,7 +128,7 @@ namespace RE
 #endif
 
 	/**
-	 * A NiParticleSystem of the engine's. Its fields are not mapped.
+	 * A NiParticleSystem of the engine's.
 	 */
 	class __declspec(novtable) NiMeshParticleSystem :
 		public NiParticleSystem  // 00
@@ -137,7 +140,8 @@ namespace RE
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk1A0[0x10];  // 1A0 (VR 1F0)
+		float lastUpdateTime;         // 1A0, VR 1F0
+		bool  lastUpdateControllers;  // 1A4, VR 1F4
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -147,7 +151,7 @@ namespace RE
 #endif
 
 	/**
-	 * A NiParticles of the engine's. Its fields are not mapped.
+	 * A NiParticles of the engine's.
 	 */
 	class __declspec(novtable) NiParticleMeshes :
 		public NiParticles  // 00
@@ -158,7 +162,8 @@ namespace RE
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk170[0x10];  // 170 (VR 1C0)
+		float lastUpdateTime;         // 170, VR 1C0
+		bool  lastUpdateControllers;  // 174, VR 1C4
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)

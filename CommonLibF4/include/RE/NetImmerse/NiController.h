@@ -151,8 +151,8 @@ namespace RE
 			NiPointer<NiInterpolator>     interpolator;      // 00
 			NiPointer<NiInterpController> interpController;  // 08 - ClearTargets releases it
 			NiBlendInterpolator*          blendInterp;       // 10 - ClearTargets drops it
-			std::uint8_t                  unk18;             // 18 - ClearValues sets the global OG 1299508
-			std::uint8_t                  unk19;             // 19 - ClearValues sets 0xFF
+			std::uint8_t                  blendIdx;          // 18 - its place in blendInterp
+			std::uint8_t                  priority;          // 19
 		};
 		static_assert(sizeof(InterpArrayItem) == 0x20);
 
