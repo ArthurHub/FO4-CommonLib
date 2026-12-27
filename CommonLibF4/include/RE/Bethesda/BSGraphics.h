@@ -2123,8 +2123,11 @@ namespace RE
 				return func(this, a_target, a_mode, a_slice);
 			}
 
-			// Sets the viewport from the current targets' size (scaled by dynamic resolution unless it is off) and marks it
-			// changed (OG 158420 -> 689998). The targets themselves reach D3D11 with the next draw.
+			/**
+			 * Sets the default viewport and applies no target: the camera's view port on the size of the current target, scaled by
+			 * dynamic resolution while useDynamicResolutionViewportAsDefaultViewport is on. It only marks the viewport as changed: that
+			 * and the current targets reach D3D11 with the next draw.
+			 */
 			void ApplyRenderTargets()
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::ApplyRenderTargets);

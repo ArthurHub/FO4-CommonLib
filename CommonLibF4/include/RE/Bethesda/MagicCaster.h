@@ -72,8 +72,12 @@ namespace RE
 		virtual void                       PrepareSound(MagicSystem::SoundID a_id, MagicItem* a_spell);                                                                                                                                     // 1C RENAMED: was Unk1C
 		virtual void                       AdjustActiveEffect(ActiveEffect* a_effect, float a_power, bool a_hostileEffectivenessOnly);                                                                                                      // 1D
 
-		// Delivers currentSpell: finds its targets (aimed, area, touch), fires its projectiles or explosions, applies it,
-		// then finishes the cast. The engine's MagicCaster::FindTargets; a_targetCount receives the number hit.
+		/**
+		 * The end of a cast, the engine's MagicCaster::FindTargets: finds currentSpell's targets, makes its explosion, applies its
+		 * effects to them, fires its projectiles and, but for a concentration spell, finishes the cast. An aimed spell that is no
+		 * concentration only fires its projectile and finishes. a_targetCount receives the hits, an effect on a target being one; not
+		 * every path writes it, so set it to 0 first. False without a spell or a place for it, or when a projectile wasn't fired.
+		 */
 		bool Cast(float a_effectiveness, std::uint32_t* a_targetCount, TESBoundObject* a_source, bool a_noHitEffectArt, bool a_hostileEffectivenessOnly)
 		{
 			using func_t = decltype(&MagicCaster::Cast);
