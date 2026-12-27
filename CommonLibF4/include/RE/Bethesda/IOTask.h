@@ -49,14 +49,14 @@ namespace RE
 		}
 
 		// members
-		std::uint64_t unk08;     // 08 - the constructor's priority in the top byte
-		std::uint64_t unk10;     // 10
-		std::uint64_t unk18;     // 18
-		std::uint64_t unk20;     // 20
-		std::uint64_t unk28;     // 28
-		std::uint32_t refCount;  // 30
-		std::uint32_t unk34;     // 34
-		bool          unk38;     // 38
+		std::uint64_t key;             // 08 - the constructor's priority in the top byte
+		IOTask*       left;            // 10 - this and the next three: its place in the manager's tree
+		IOTask*       right;           // 18
+		IOTask**      root;            // 20
+		std::uint64_t parentAndColor;  // 28
+		std::uint32_t refCount;        // 30
+		std::int32_t  state;           // 34
+		bool          pausable;        // 38
 	};
 	static_assert(sizeof(IOTask) == 0x40);
 
@@ -95,10 +95,10 @@ namespace RE
 		}
 
 		// members
-		std::uint32_t unk40;  // 40 - a value of the constructing thread's (its thread-local block at 0x9C0)
-		IOTask*       unk48;  // 48 - the task the constructor takes, which it holds a reference on
-		std::uint64_t unk50;  // 50
-		std::uint32_t unk58;  // 58
+		std::uint32_t         unk40;       // 40 - a value of the constructing thread's (its thread-local block at 0x9C0)
+		NiPointer<QueuedFile> parent;      // 48 - the task the constructor takes
+		void*                 children;    // 50 - the tasks that wait for this one's
+		std::uint32_t         queueState;  // 58
 	};
 	static_assert(sizeof(QueuedFile) == 0x60);
 

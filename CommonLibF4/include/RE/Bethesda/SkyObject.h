@@ -7,6 +7,8 @@
 
 namespace RE
 {
+	class BSFogProperty;
+
 	class TESWeather;
 
 	class NiTexture;
@@ -126,7 +128,7 @@ namespace RE
 	static_assert(sizeof(Moon) == 0xD8);
 
 	/**
-	 * A SkyObject of the engine's. Its fields are not mapped.
+	 * A SkyObject of the engine's.
 	 */
 	class __declspec(novtable) Atmosphere :
 		public SkyObject  // 00
@@ -136,7 +138,11 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::Atmosphere };
 
 		// members
-		std::uint8_t unk10[0x28];  // 10
+		NiPointer<BSTriShape>    atmosphere;         // 10
+		NiPointer<BSFogProperty> fog;                // 18
+		NiPointer<NiNode>        skyQuadNode;        // 20
+		NiPointer<BSTriShape>    skyQuad;            // 28
+		bool                     updateFogDistance;  // 30
 	};
 	static_assert(sizeof(Atmosphere) == 0x38);
 
@@ -167,7 +173,7 @@ namespace RE
 		NiColor               colors[32];            // 310
 		float                 alphas[32];            // 490
 		std::uint16_t         numLayers;             // 510
-		bool                  unk512;                // 512
+		bool                  forceUpdate;           // 512
 	};
 	static_assert(sizeof(Clouds) == 0x518);
 

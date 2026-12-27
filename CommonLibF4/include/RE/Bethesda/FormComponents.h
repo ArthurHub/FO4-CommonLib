@@ -2,6 +2,8 @@
 
 #include "RE/Bethesda/BSContainer.h"
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSResource/BSResourceEnums.h"
+#include "RE/Bethesda/BSSoundHandle.h"
 #include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTHashMap.h"
@@ -15,6 +17,8 @@
 
 namespace RE
 {
+	class TESCondition;
+
 	class BSISoundCategory;
 
 	enum class REGION_DATA_ID : std::uint32_t;
@@ -3509,7 +3513,7 @@ namespace RE
 	static_assert(sizeof(PackageList::IPackageVisitor) == 0x8);
 
 	/**
-	 * A BSIMusicTrack of the engine's. Its fields are not mapped.
+	 * A BSIMusicTrack of the engine's.
 	 */
 	class __declspec(novtable) BGSMusicTrack :
 		public BSIMusicTrack  // 00
@@ -3523,7 +3527,7 @@ namespace RE
 		virtual void Load();      // 0C - PDB: BGSMusicPaletteTrack::Load(TESFile*)
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		TESCondition* conditions;  // 10 - when the track may play
 	};
 	static_assert(sizeof(BGSMusicTrack) == 0x18);
 
@@ -3543,7 +3547,7 @@ namespace RE
 	static_assert(sizeof(BGSMusicPaletteTrack) == 0x88);
 
 	/**
-	 * A BGSMusicTrack of the engine's. Its fields are not mapped.
+	 * A BGSMusicTrack of the engine's.
 	 */
 	class __declspec(novtable) BGSMusicSilenceTrack :
 		public BGSMusicTrack  // 00
@@ -3553,7 +3557,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSMusicSilenceTrack };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		float         duration;   // 18
+		std::uint64_t startTime;  // 20
+		std::uint64_t pauseTime;  // 28
 	};
 	static_assert(sizeof(BGSMusicSilenceTrack) == 0x30);
 
@@ -3573,7 +3579,7 @@ namespace RE
 	static_assert(sizeof(TESAttackDamageForm) == 0x10);
 
 	/**
-	 * A BGSMusicTrack of the engine's. Its fields are not mapped.
+	 * A BGSMusicTrack of the engine's.
 	 */
 	class __declspec(novtable) BGSMusicSingleTrack :
 		public BGSMusicTrack  // 00
@@ -3583,7 +3589,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSMusicSingleTrack };
 
 		// members
-		std::uint8_t unk18[0x58];  // 18
+		BSResource::ID trackID;          // 18
+		BSResource::ID finaleID;         // 24 - what ends it
+		std::uint8_t   cuePoints[0x18];  // 30 - a BSTArray of floats
+		std::uint8_t   unk48[0x10];      // 48
+		void*          loopData;         // 58
+		BSSoundHandle  soundHandle;      // 60
+		std::uint64_t  unk68;            // 68
 	};
 	static_assert(sizeof(BGSMusicSingleTrack) == 0x70);
 

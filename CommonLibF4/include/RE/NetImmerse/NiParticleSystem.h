@@ -89,17 +89,15 @@ namespace RE
 
 		// members (flat offsets; FO4VR's are 0x50 higher)
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint64_t unk170;  // 170
-		std::uint64_t unk178;  // 178
-		std::uint32_t unk180;  // 180
-		std::uint32_t unk184;  // 184
-		std::uint32_t unk188;  // 188
-		std::uint32_t unk18C;  // 18C
-		std::uint32_t unk190;  // 190
-		std::uint32_t unk194;  // 194
-		std::uint32_t unk198;  // 198
-		std::uint16_t unk19C;  // 19C
-		std::uint8_t  unk19E;  // 19E
+		NiTPointerList<NiPSysModifier*> modifiers;         // 170 - see GetModifiers
+		float                           lodEmitScale;      // 188
+		float                           lodLastEmitScale;  // 18C
+		float                           lodSizeScale;      // 190
+		float                           emitScale;         // 194
+		float                           lastTime;          // 198
+		bool                            resetSystem;       // 19C
+		bool                            dynamicBounds;     // 19D
+		bool                            worldSpace;        // 19E
 #endif
 	};
 #if !defined(ENABLE_FALLOUT_VR)

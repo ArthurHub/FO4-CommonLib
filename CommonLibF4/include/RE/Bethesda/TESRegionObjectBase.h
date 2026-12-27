@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class TESRegionObjectList;
+
 	/**
 	 * A class of the engine's.
 	 */
@@ -42,7 +44,7 @@ namespace RE
 	static_assert(sizeof(TESRegionGrassObject) == 0x18);
 
 	/**
-	 * A TESRegionObjectBase of the engine's. Its fields are not mapped.
+	 * A TESRegionObjectBase of the engine's.
 	 */
 	class __declspec(novtable) TESRegionObject :
 		public TESRegionObjectBase  // 00
@@ -52,7 +54,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESRegionObject };
 
 		// members
-		std::uint8_t unk08[0x48];  // 08
+		TESForm*             form;        // 08
+		std::uint8_t         data[0x30];  // 10 - what the record says of it
+		TESRegionObjectList* children;    // 40
+		TESRegionObject*     parent;      // 48
 	};
 	static_assert(sizeof(TESRegionObject) == 0x50);
 
@@ -70,8 +75,8 @@ namespace RE
 		virtual ~TESRegionObjectList();  // 00
 
 		// members
-		std::uint8_t  unk18;  // 18
-		std::uint32_t unk1C;  // 1C
+		bool          ownsObjects;  // 18
+		std::uint32_t count;        // 1C
 	};
 	static_assert(sizeof(TESRegionObjectList) == 0x20);
 

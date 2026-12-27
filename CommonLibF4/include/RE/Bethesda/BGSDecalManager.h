@@ -224,10 +224,10 @@ namespace RE
 			std::uint16_t         stencilRef;                  // C4
 			std::uint8_t          subTex;                      // C6
 			std::uint8_t          parallaxOcclusionMaxPasses;  // C7
-			bool                  unkC8;                       // C8
+			bool                  multiplicative;              // C8
 			bool                  useGbufferNormal;            // C9
-			bool                  unkCA;                       // CA
-			bool                  unkCB;                       // CB
+			bool                  firstInstance;               // CA
+			bool                  intersectsFrustum;           // CB
 			bool                  parallaxOcclusionShadows;    // CC
 		};
 		static_assert(sizeof(BSDFDecal) == 0xD0);

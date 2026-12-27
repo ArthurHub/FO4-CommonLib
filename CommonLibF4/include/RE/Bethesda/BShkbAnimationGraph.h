@@ -14,6 +14,9 @@
 
 namespace RE
 {
+	class hkbBehaviorGraph;
+	class hkbGeneratorOutput;
+
 	class BSAnimationGraphChannel;
 	class hkbContext;
 	class hkbNode;
@@ -272,35 +275,39 @@ namespace RE
 		}
 
 		// members
-		hkbCharacter                 character;     // 1C8
-		BSTArray<BSFlattenedBoneRef> boneNodes;     // 2A0 - the character's animation skeleton's bones in target (BShkbUtils::CreateBoneMapping)
-		BSTArray<void*>              unk2B8;        // 2B8
-		BSTArray<void*>              unk2D0;        // 2D0
-		BSTSmallArray<void*, 1>      unk2E8;        // 2E8
-		BSTSmallArray<void*, 3>      unk300;        // 300
-		BSTSmallArray<void*, 3>      unk328;        // 328
-		float                        unk350;        // 350 - -FLT_MAX at first, counts down by UpdateImpl's step
-		float                        unk354;        // 354 - as unk350
-		BSSpinLock                   unk358;        // 358
-		BSFixedString                unk360;        // 360
-		std::uint64_t                unk368;        // 368
-		std::uint64_t                unk370;        // 370
-		std::uint64_t                unk378;        // 378
-		TESObjectREFR*               holder;        // 380 - the reference whose graph it is; null for a SimpleAnimationGraphManagerHolder's
-		NiAVObject*                  target;        // 388 - the 3D it animates (SetTargetImpl / GetTargetImpl)
-		std::uint64_t                unk390;        // 390
-		std::uint64_t                unk398;        // 398
-		std::uint64_t                unk3A0;        // 3A0
-		std::uint32_t                unk3A8;        // 3A8
-		float                        unk3AC;        // 3AC
-		std::uint32_t                unk3B0;        // 3B0
-		bhkWorld*                    physicsWorld;  // 3B8 - SetPhysicsWorldImpl's
-		std::uint32_t                unk3C0;        // 3C0
-		std::uint16_t                unk3C4;        // 3C4
-		std::uint8_t                 unk3C6;        // 3C6
-		bool                         unk3C7;        // 3C7 - the constructor's third argument
-		std::uint16_t                unk3C8;        // 3C8
-		std::uint8_t                 unk3CA;        // 3CA
+		hkbCharacter                 character;                      // 1C8
+		BSTArray<BSFlattenedBoneRef> boneNodes;                      // 2A0 - the character's animation skeleton's bones in target (BShkbUtils::CreateBoneMapping)
+		BSTArray<void*>              unk2B8;                         // 2B8
+		BSTArray<void*>              unk2D0;                         // 2D0
+		BSTSmallArray<void*, 1>      unk2E8;                         // 2E8
+		BSTSmallArray<void*, 3>      unk300;                         // 300
+		BSTSmallArray<void*, 3>      unk328;                         // 328
+		float                        unk350;                         // 350 - -FLT_MAX at first, counts down by UpdateImpl's step
+		float                        unk354;                         // 354 - as unk350
+		BSSpinLock                   swapDataLock;                   // 358
+		BSFixedString                projectName;                    // 360
+		std::uint64_t                unk368;                         // 368
+		void*                        projectDBData;                  // 370 - a BShkbHkxDB::ProjectDBData
+		hkbBehaviorGraph*            behaviorGraph;                  // 378 - counted
+		TESObjectREFR*               holder;                         // 380 - the reference whose graph it is; null for a SimpleAnimationGraphManagerHolder's
+		NiAVObject*                  target;                         // 388 - the 3D it animates (SetTargetImpl / GetTargetImpl)
+		hkbGeneratorOutput*          output;                         // 390
+		hkbGeneratorOutput*          lastOutput;                     // 398
+		void*                        swapData;                       // 3A0 - a BShkbAnimationGraphSwapData, under swapDataLock
+		float                        timestep;                       // 3A8
+		float                        currentOutputWeight;            // 3AC
+		float                        previousOutputWeight;           // 3B0
+		bhkWorld*                    physicsWorld;                   // 3B8 - SetPhysicsWorldImpl's
+		std::uint16_t                numBones;                       // 3C0
+		bool                         dirtyNonTransformTargets;       // 3C2
+		bool                         inLoad;                         // 3C3
+		bool                         inActivate;                     // 3C4
+		bool                         update;                         // 3C5
+		bool                         generate;                       // 3C6
+		bool                         useBoneLOD;                     // 3C7 - the constructor's third argument
+		bool                         controlsGamebryoAnimation;      // 3C8
+		bool                         footIKEnabled;                  // 3C9
+		bool                         queuedRelinkGlobalTransitions;  // 3CA
 	};
 	static_assert(offsetof(BShkbAnimationGraph, character) == 0x1C8);
 	static_assert(sizeof(BShkbAnimationGraph) == 0x3D0);

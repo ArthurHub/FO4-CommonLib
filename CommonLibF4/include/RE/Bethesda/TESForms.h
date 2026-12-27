@@ -32,6 +32,8 @@
 
 namespace RE
 {
+	class TESRegionObjectList;
+
 	class BGSBaseAlias;
 	struct TESResponse;
 	class TESFile;
@@ -3581,7 +3583,7 @@ namespace RE
 		BGSSoundDescriptorForm* voiceSound;        // 30
 		bool                    useEmotion;        // 38
 		bool                    soundLip;          // 39 - false when the info has kNoLIPFile
-		bool                    unk3A;             // 3A
+		bool                    endOnSceneEnd;     // 3A
 	};
 	static_assert(sizeof(DialogueResponse) == 0x40);
 
@@ -3615,9 +3617,9 @@ namespace RE
 		TESQuest*                   quest{ nullptr };                                   // 28
 		TESObjectREFR*              speaker{ nullptr };                                 // 30
 		std::uint32_t               currentResponse{ static_cast<std::uint32_t>(-1) };  // 38
-		bool                        unk3C{ false };                                     // 3C
-		bool                        unk3D{ false };                                     // 3D - set when the info has flag 0x4000
-		bool                        unk3E{ false };                                     // 3E
+		bool                        endResponse{ false };                               // 3C
+		bool                        canSkip{ false };                                   // 3D - set when the info has flag 0x4000
+		bool                        subtitle{ false };                                  // 3E
 	};
 	static_assert(sizeof(DialogueItem) == 0x40);
 
@@ -4455,8 +4457,8 @@ namespace RE
 		virtual bool                      LoadImpl(TESFile* a_file) = 0;                        // 05
 
 		// members
-		BGSPerk*      perk;   // 08
-		std::uint16_t unk10;  // 10 - 0xFFFF from the loader
+		BGSPerk*      perk;  // 08
+		std::uint16_t id;    // 10 - 0xFFFF from the loader
 	};
 	static_assert(sizeof(BGSEntryPointFunctionData) == 0x18);
 
@@ -4504,9 +4506,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSEntryPointFunctionDataActivateChoice };
 
 		// members
-		BGSLocalizedString unk18;  // 18
-		SpellItem*         spell;  // 20
-		std::uint16_t      unk28;  // 28
+		BGSLocalizedString activateChoiceLabel;  // 18
+		SpellItem*         spell;                // 20
+		std::uint16_t      flags;                // 28
 	};
 	static_assert(sizeof(BGSEntryPointFunctionDataActivateChoice) == 0x30);
 
@@ -7033,7 +7035,7 @@ namespace RE
 	static_assert(sizeof(TESRegionDataGrass) == 0x18);
 
 	/**
-	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 * A TESRegionData of the engine's.
 	 */
 	class __declspec(novtable) TESRegionDataSound :
 		public TESRegionData  // 00
@@ -7046,12 +7048,13 @@ namespace RE
 		virtual bool LoadRegionDataSound(TESFile* a_file);  // 08
 
 		// members
-		std::uint8_t unk10[0x20];  // 10
+		BGSMusicType* musicType;     // 10
+		std::uint8_t  sounds[0x18];  // 18 - a BSTArray
 	};
 	static_assert(sizeof(TESRegionDataSound) == 0x30);
 
 	/**
-	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 * A TESRegionData of the engine's.
 	 */
 	class __declspec(novtable) TESRegionDataWeather :
 		public TESRegionData  // 00
@@ -7064,12 +7067,12 @@ namespace RE
 		virtual void Unk_08();  // 08
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		std::uint8_t weathers[0x10];  // 10 - a BSSimpleList
 	};
 	static_assert(sizeof(TESRegionDataWeather) == 0x20);
 
 	/**
-	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 * A TESRegionData of the engine's.
 	 */
 	class __declspec(novtable) TESRegionDataMap :
 		public TESRegionData  // 00
@@ -7079,7 +7082,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESRegionDataMap };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		BGSLocalizedString mapName;  // 10
 	};
 	static_assert(sizeof(TESRegionDataMap) == 0x18);
 
@@ -7125,7 +7128,7 @@ namespace RE
 	static_assert(sizeof(BGSReferenceGroup) == 0x20);
 
 	/**
-	 * A TESRegionData of the engine's. Its fields are not mapped.
+	 * A TESRegionData of the engine's.
 	 */
 	class __declspec(novtable) TESRegionDataObjects :
 		public TESRegionData  // 00
@@ -7142,7 +7145,8 @@ namespace RE
 		virtual void Unk_0C();  // 0C
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		TESRegionObjectList* objects;  // 10
+		std::uint64_t        unk18;    // 18
 	};
 	static_assert(sizeof(TESRegionDataObjects) == 0x20);
 

@@ -387,7 +387,7 @@ namespace RE
 		std::uint32_t pad1EC;  // 1EC
 #else
 		std::uint32_t unk1D8;                  // 1D8
-		bool          unk1DC;                  // 1DC
+		bool          godrayEmitter;           // 1DC - from LightParams
 		float         godrayIntensity;         // 1E0 - 1.0; QGodrayIntensity
 		float         godrayNearClipDistance;  // 1E4 - -1.0; QGodrayNearClipDistance
 		std::uint32_t godrayGridResolution;    // 1E8 - 1; QGodrayGridResolution

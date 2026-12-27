@@ -358,7 +358,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSFadeNode of the engine's. Its fields are not mapped.
+	 * A BSFadeNode of the engine's.
 	 */
 	class __declspec(novtable) BSLeafAnimNode :
 		public BSFadeNode  // 00
@@ -370,7 +370,12 @@ namespace RE
 
 		// members
 #if !defined(FALLOUT_CROSS_VR)
-		std::uint8_t unk1C0[0x20];  // 1C0 (VR 200)
+		float        squaredDistanceToCamera;  // 1C0
+		float        leafAmplitude;            // 1C4
+		float        leafFrequency;            // 1C8
+		float        runningTime;              // 1CC
+		float        previousTimer;            // 1D0
+		std::uint8_t unk1D4[0xC];              // 1D4
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
