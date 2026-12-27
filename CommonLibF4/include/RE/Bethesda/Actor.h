@@ -1227,15 +1227,15 @@ namespace RE
 		}
 
 		/**
-		 * Sets whether the player commands the actor, and with a_doingCommand whether it is in the workshop's command state
-		 * (HighProcessData::inWorkShopCommandState, not doingCommand). Ending the command while it is in that state clears what it
-		 * was told to do and has a_commandingActor look for a package again. Nothing without high process data.
+		 * Sets whether the player commands the actor, and with a_inWorkshopCommandState whether it is in the workshop's command
+		 * state (HighProcessData::inWorkShopCommandState, not doingCommand). Ending the command while it is in that state clears
+		 * what it was told to do and has a_commandingActor look for a package again. Nothing without high process data.
 		 */
-		void SetCommandState(bool a_commanded, bool a_doingCommand, Actor* a_commandingActor)
+		void SetCommandState(bool a_commanded, bool a_inWorkshopCommandState, Actor* a_commandingActor)
 		{
 			using func_t = decltype(&AIProcess::SetCommandState);
 			static REL::Relocation<func_t> func{ REL::RelocationID(957860, 2231820) };  // VR: tested
-			return func(this, a_commanded, a_doingCommand, a_commandingActor);
+			return func(this, a_commanded, a_inWorkshopCommandState, a_commandingActor);
 		}
 
 		// Has the actor's process look for a package to run again; true when it took a new one.
@@ -3898,14 +3898,14 @@ namespace RE
 		}
 
 		/**
-		 * Gives the actor another race; nothing when it has that race, is dead or is about to be killed. With a_player false the
-		 * actor's values start anew from the race; a_unk casts the race's own abilities on it.
+		 * Gives the actor another race; nothing when it has that race, is dead or is about to be killed. With a_temporary false
+		 * the actor's values start anew from the race; a_castPermanentMagic casts the race's own abilities on it.
 		 */
-		void SwitchRace(TESRace* a_race, bool a_player, bool a_unk)
+		void SwitchRace(TESRace* a_race, bool a_temporary, bool a_castPermanentMagic)
 		{
 			using func_t = decltype(&Actor::SwitchRace);
 			static REL::Relocation<func_t> func{ REL::RelocationID(982494, 2230372) };  // VR: tested
-			return func(this, a_race, a_player, a_unk);
+			return func(this, a_race, a_temporary, a_castPermanentMagic);
 		}
 
 		// The part of unequipping that is the actor's own. ActorEquipManager::UnequipObject is the whole of it. It does nothing when

@@ -2887,13 +2887,13 @@ namespace RE
 
 		/**
 		 * Records an animation sound under a_key in ExtraAnimSounds (made on first use), so StartSavedAnimSounds can
-		 * start it again: a_sound is the name of the 3D's node it plays from, a_unk the sound descriptor's form ID.
+		 * start it again: a_nodeName is the 3D's node it plays from, a_descriptorID the sound descriptor's form ID.
 		 */
-		void AddAnimSound(const BSFixedString& a_key, const BSFixedString& a_sound, std::uint32_t a_unk)
+		void AddAnimSound(const BSFixedString& a_key, const BSFixedString& a_nodeName, std::uint32_t a_descriptorID)
 		{
 			using func_t = decltype(&TESObjectREFR::AddAnimSound);
 			static REL::Relocation<func_t> func{ REL::VariantID(1049923, 2202597, 0x4670B0) };  // VR: tested
-			return func(this, a_key, a_sound, a_unk);
+			return func(this, a_key, a_nodeName, a_descriptorID);
 		}
 
 		/**

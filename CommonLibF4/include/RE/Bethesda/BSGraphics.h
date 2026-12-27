@@ -1026,13 +1026,13 @@ namespace RE
 
 			/**
 			 * Writes a_state's viewport and marks it changed: a_width x a_height, or with a width of 0 the size of the current
-			 * target. That size is scaled by dynamic resolution unless a_dynamicResolution is true, which leaves the scale out.
+			 * target. That size is scaled by dynamic resolution unless a_ignoreDynamicResolution is true.
 			 */
-			void UpdateViewPort(RendererShadowState& a_state, std::uint32_t a_width, std::uint32_t a_height, bool a_dynamicResolution)
+			void UpdateViewPort(RendererShadowState& a_state, std::uint32_t a_width, std::uint32_t a_height, bool a_ignoreDynamicResolution)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::UpdateViewPort);
 				static REL::Relocation<func_t> func{ REL::VariantID(689998, 2276826, 0x1D8D480) };  // VR: tested
-				return func(this, a_state, a_width, a_height, a_dynamicResolution);
+				return func(this, a_state, a_width, a_height, a_ignoreDynamicResolution);
 			}
 
 			/**
@@ -2270,12 +2270,18 @@ namespace RE
 			 * Sets the default viewport and applies no target: the camera's view port on the size of the current target, scaled by
 			 * dynamic resolution while useDynamicResolutionViewportAsDefaultViewport is on. It only marks the viewport as changed: that
 			 * and the current targets reach D3D11 with the next draw.
+			 * RENAMED: was ApplyRenderTargets, though it applies none.
 			 */
-			void ApplyRenderTargets()
+			void SetCurrentViewportDefault()
 			{
-				using func_t = decltype(&BSGraphics::RenderTargetManager::ApplyRenderTargets);
+				using func_t = decltype(&BSGraphics::RenderTargetManager::SetCurrentViewportDefault);
 				static REL::Relocation<func_t> func{ REL::VariantID(158420, 2277192, 0x1DB9F80) };  // VR: tested
 				return func(this);
+			}
+
+			[[deprecated("Use SetCurrentViewportDefault: it only sets the viewport, no target")]] void ApplyRenderTargets()
+			{
+				SetCurrentViewportDefault();
 			}
 
 			// Takes the render target a_target for the caller, making its texture when it has none; ReleaseRenderTarget gives it back.
@@ -2576,7 +2582,7 @@ namespace RE
 			}
 
 			/**
-			 * ApplyRenderTargets for the whole of the targets: dynamic resolution doesn't scale the viewport.
+			 * SetCurrentViewportDefault for the whole of the targets: dynamic resolution doesn't scale the viewport.
 			 */
 			static void SetCurrentViewportForceToRenderTargetDimensions()
 			{
@@ -2586,7 +2592,7 @@ namespace RE
 			}
 
 			/**
-			 * Sets useDynamicResolutionViewportAsDefaultViewport: whether ApplyRenderTargets scales the viewport by dynamic resolution.
+			 * Sets useDynamicResolutionViewportAsDefaultViewport: whether SetCurrentViewportDefault scales the viewport by dynamic resolution.
 			 */
 			void SetUseDynamicResolutionViewportAsDefaultViewport(bool a_use)
 			{

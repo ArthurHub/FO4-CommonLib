@@ -2249,12 +2249,12 @@ namespace RE
 		}
 
 		// Uses or equips an item of the player's, by its InventoryInterface::Handle and stack. a_used says whether it was used;
-		// a_equipped is only set for a book: whether reading it taught something.
-		static void UseItem(std::uint32_t a_handleID, std::uint32_t a_stackID, bool& a_used, bool& a_equipped)
+		// a_taught is only set for a book: whether reading it taught something.
+		static void UseItem(std::uint32_t a_handleID, std::uint32_t a_stackID, bool& a_used, bool& a_taught)
 		{
 			using func_t = decltype(&PipboyInventoryMenu::UseItem);
 			static REL::Relocation<func_t> func{ REL::VariantID(591762, 2224162, 0xB9B890) };  // VR: tested
-			return func(a_handleID, a_stackID, a_used, a_equipped);
+			return func(a_handleID, a_stackID, a_used, a_taught);
 		}
 
 		// Drops an item of the player's; a quest item only gets the game's message.
