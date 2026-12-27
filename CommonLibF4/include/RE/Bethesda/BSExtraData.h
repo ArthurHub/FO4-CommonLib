@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/AITimeStamp.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSModelDB.h"
@@ -20,6 +21,28 @@
 
 namespace RE
 {
+	class ActorCause;
+	class ActorPackageData;
+	class AddCellGrassTask;
+	class BGSAnimationSequencer;
+	class CollisionData;
+	class BGSSoundCategory;
+	class BGSSoundKeywordMapping;
+	class BSInstanceTriShape;
+	class CellHfCollision;
+	class BGSDialogueBranch;
+	class DialogueItem;
+	class InitActionI;
+	class NiAVObject;
+	class NiControllerSequence;
+	class PatrolRefData;
+	class QueuedFile;
+	class SeenData;
+	class TESTopic;
+	class TESCombatStyle;
+	class BGSVoiceType;
+	class bhkWorld;
+
 	class TESTopicInfo;
 
 	class RefrInteraction;
@@ -1658,8 +1681,8 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAction };
 
 		// members
-		std::uint8_t actionFlags;  // 18 - what ExtraDataList::GetAction tests; 1 as constructed without an argument
-		void*        unk20;        // 20
+		std::uint8_t   actionFlags;  // 18 - what ExtraDataList::GetAction tests; 1 as constructed without an argument
+		TESObjectREFR* actionRef;    // 20 - what SetActionRef gives; not counted
 	};
 	static_assert(sizeof(ExtraAction) == 0x28);
 
@@ -1966,12 +1989,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPackage };
 
 		// members
-		TESPackage*     package;  // 18
-		std::int32_t    index;    // 20 - -1 as constructed
-		ObjectRefHandle target;   // 24
-		bool            unk28;    // 28
-		bool            unk29;    // 29
-		bool            unk2A;    // 2A
+		TESPackage*     package;         // 18
+		std::int32_t    index;           // 20 - -1 as constructed
+		ObjectRefHandle target;          // 24
+		bool            actionComplete;  // 28
+		bool            activated;       // 29
+		bool            doneOnce;        // 2A
 	};
 	static_assert(sizeof(ExtraPackage) == 0x30);
 
@@ -2050,8 +2073,8 @@ namespace RE
 	{
 	public:
 		// members
-		ObjectRefHandle parent;  // 0
-		float           unk04;   // 4 - libxse and Skyrim's: delay
+		ObjectRefHandle parent;         // 0
+		float           activateDelay;  // 04 - in seconds
 	};
 	static_assert(sizeof(REF_ACTIVATE_DATA) == 0x8);
 
@@ -4454,13 +4477,13 @@ namespace RE
 		}
 
 		/**
-		 * Sets ExtraPackage's action-complete byte (unk28, what GetPackageExtraComplete reads); nothing without the extra
+		 * Sets ExtraPackage's actionComplete, what GetPackageExtraComplete reads; nothing without the extra
 		 * (og and VR inline it).
 		 */
 		void SetPackageExtraActionComplete(bool a_complete)
 		{
 			if (const auto extra = GetByType<ExtraPackage>()) {
-				extra->unk28 = a_complete;
+				extra->actionComplete = a_complete;
 			}
 		}
 
@@ -4978,7 +5001,7 @@ namespace RE
 	}
 
 	/**
-	 * The `kAcousticParent` extra data. Its fields are not mapped.
+	 * The reference whose acoustic space this one is heard in.
 	 */
 	class __declspec(novtable) ExtraAcousticParent :
 		public BSExtraData  // 00
@@ -4989,12 +5012,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAcousticParent };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ObjectRefHandle acousticParent;  // 18
 	};
 	static_assert(sizeof(ExtraAcousticParent) == 0x20);
 
 	/**
-	 * The `kActivateLoopSound` extra data. Its fields are not mapped.
+	 * The sound that loops while the reference is activated.
 	 */
 	class __declspec(novtable) ExtraActivateLoopSound :
 		public BSExtraData  // 00
@@ -5005,7 +5028,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActivateLoopSound };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSSoundHandle soundHandle;  // 18
 	};
 	static_assert(sizeof(ExtraActivateLoopSound) == 0x20);
 
@@ -5027,7 +5050,7 @@ namespace RE
 	static_assert(sizeof(ExtraActivateRef) == 0x30);
 
 	/**
-	 * The `kActivateRefChildren` extra data. Its fields are not mapped.
+	 * The references that are activated when this one is.
 	 */
 	class __declspec(novtable) ExtraActivateRefChildren :
 		public BSExtraData  // 00
@@ -5038,12 +5061,13 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActivateRefChildren };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSSimpleList<REF_ACTIVATE_DATA*> children;               // 18 - each with its delay; owned
+		float                            activateChildrenTimer;  // 28 - the seconds since the activation, while a child still waits for its delay
 	};
 	static_assert(sizeof(ExtraActivateRefChildren) == 0x30);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The message whose text the reference shows in place of the activation's own.
 	 */
 	class __declspec(novtable) ExtraActivateText :
 		public BSExtraData  // 00
@@ -5054,12 +5078,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActivateText };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BGSMessage* activateText;  // 18
 	};
 	static_assert(sizeof(ExtraActivateText) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The actor who set the reference off, and where he stood.
 	 */
 	class __declspec(novtable) ExtraActorCause :
 		public BSExtraData  // 00
@@ -5070,7 +5094,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActorCause };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		NiPointer<ActorCause> actorCause;  // 18
 	};
 	static_assert(sizeof(ExtraActorCause) == 0x20);
 
@@ -5091,7 +5115,7 @@ namespace RE
 	static_assert(sizeof(ExtraActorValueStorage) == 0x50);
 
 	/**
-	 * The `kAlphaCutoff` extra data. Its fields are not mapped.
+	 * The alpha below which the reference's 3D isn't drawn.
 	 */
 	class __declspec(novtable) ExtraAlphaCutoff :
 		public BSExtraData  // 00
@@ -5102,12 +5126,13 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAlphaCutoff };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::uint8_t cutoff;   // 18
+		std::uint8_t enabled;  // 19 - other than 0 when the cutoff holds
 	};
 	static_assert(sizeof(ExtraAlphaCutoff) == 0x20);
 
 	/**
-	 * The `kHavokAnim` extra data. Its fields are not mapped.
+	 * The animation graphs of a reference that isn't an actor.
 	 */
 	class __declspec(novtable) ExtraAnimGraphManager :
 		public BSExtraData  // 00
@@ -5118,7 +5143,9 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kHavokAnim };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		BSTSmartPointer<BSAnimationGraphManager> graphManager;            // 18
+		float                                    timeUntilInactiveCheck;  // 20 - in seconds; at 0 the graphs are asked whether they are still
+		bool                                     removeFromAnimatedRefs;  // 24 - the next update takes the reference off its cell's list of animated ones
 	};
 	static_assert(sizeof(ExtraAnimGraphManager) == 0x28);
 
@@ -5155,7 +5182,7 @@ namespace RE
 	static_assert(sizeof(ExtraAttachedArrows3D) == 0x38);
 
 	/**
-	 * The `kBiped` extra data. Its fields are not mapped.
+	 * The parts worn on a body that isn't an actor's.
 	 */
 	class __declspec(novtable) ExtraBiped :
 		public BSExtraData  // 00
@@ -5166,12 +5193,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kBiped };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSTSmartPointer<BipedAnim> biped;  // 18
 	};
 	static_assert(sizeof(ExtraBiped) == 0x20);
 
 	/**
-	 * The `kActorBoneScaleMap` extra data. Its fields are not mapped.
+	 * How an actor's bones are scaled, kept while his 3D isn't loaded.
 	 */
 	class __declspec(novtable) ExtraBoneScaleMap :
 		public BSExtraData  // 00
@@ -5182,12 +5209,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActorBoneScaleMap };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSTHashMap<BSFixedString, NiPoint3>* boneScaleMap;  // 18 - by the bone's name; owned
 	};
 	static_assert(sizeof(ExtraBoneScaleMap) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The scales of a reference, kept so that its 3D needn't be asked.
 	 */
 	class __declspec(novtable) ExtraCachedScale :
 		public BSExtraData  // 00
@@ -5198,12 +5225,13 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCachedScale };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float scale3D;   // 18 - the 3D's own
+		float refScale;  // 1C - the reference's
 	};
 	static_assert(sizeof(ExtraCachedScale) == 0x20);
 
 	/**
-	 * The `kTalkToPlayer` extra data. Its fields are not mapped.
+	 * Whether the actor may talk to the player.
 	 */
 	class __declspec(novtable) ExtraCanTalkToPlayer :
 		public BSExtraData  // 00
@@ -5214,7 +5242,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kTalkToPlayer };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		bool canTalk;  // 18
 	};
 	static_assert(sizeof(ExtraCanTalkToPlayer) == 0x20);
 
@@ -5280,7 +5308,7 @@ namespace RE
 	static_assert(sizeof(ExtraCellGodRays) == 0x20);
 
 	/**
-	 * The `kCellGrassData` extra data. Its fields are not mapped.
+	 * A cell's grass.
 	 */
 	class __declspec(novtable) ExtraCellGrassData :
 		public BSExtraData  // 00
@@ -5290,8 +5318,23 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraCellGrassData };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellGrassData };
 
+		/**
+		 * One kind of grass in a cell.
+		 */
+		struct CellGrassData
+		{
+		public:
+			// members
+			std::uint64_t                 grassTypeKey;   // 00
+			BSFixedString                 grassModelKey;  // 08
+			NiPointer<BSInstanceTriShape> triShape;       // 10
+			BSTArray<std::uint32_t>       handles;        // 18 - of the shape's instances
+		};
+		static_assert(sizeof(CellGrassData) == 0x30);
+
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		BSTArray<CellGrassData*>    grassHandles;  // 18
+		NiPointer<AddCellGrassTask> addGrassTask;  // 30 - while the grass is being made
 	};
 	static_assert(sizeof(ExtraCellGrassData) == 0x38);
 
@@ -5328,7 +5371,7 @@ namespace RE
 	static_assert(sizeof(ExtraCellMusicType) == 0x20);
 
 	/**
-	 * The `kCollisionData` extra data. Its fields are not mapped.
+	 * How a collision volume or marker collides.
 	 */
 	class __declspec(novtable) ExtraCollisionData :
 		public BSExtraData  // 00
@@ -5339,12 +5382,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCollisionData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		CollisionData* collisionData;  // 18 - owned
 	};
 	static_assert(sizeof(ExtraCollisionData) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The combat style an actor has in place of his base's.
 	 */
 	class __declspec(novtable) ExtraCombatStyle :
 		public BSExtraData  // 00
@@ -5355,12 +5398,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCombatStyle };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		TESCombatStyle* combatStyle;  // 18
 	};
 	static_assert(sizeof(ExtraCombatStyle) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * A cell's precombined meshes and the references in them.
 	 */
 	class __declspec(novtable) ExtraCombinedRefs :
 		public BSExtraData  // 00
@@ -5376,12 +5419,14 @@ namespace RE
 		[[nodiscard]] const BSTSet<std::uint32_t>& GetReferences() const noexcept { return REL::RelocateMember<const BSTSet<std::uint32_t>>(this, 0x18); }
 
 		// members
-		std::uint8_t unk18[0x78];  // 18
+		BSTHashMap<std::uint32_t, std::uint32_t> combinedRefIDs;   // 18 - the form IDs of the references whose meshes were combined, with their flags
+		BSTArray<std::uint32_t>                  combinedObjects;  // 48 - the IDs of the combined meshes
+		BSTSet<TESObjectREFR*>                   refs;             // 60 - the loaded references among them
 	};
 	static_assert(sizeof(ExtraCombinedRefs) == 0x90);
 
 	/**
-	 * The `kCreatureMovementSound` extra data. Its fields are not mapped.
+	 * The sound a creature moves with.
 	 */
 	class __declspec(novtable) ExtraCreatureMovementSound :
 		public BSExtraData  // 00
@@ -5392,12 +5437,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCreatureMovementSound };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSSoundHandle soundHandle;  // 18
 	};
 	static_assert(sizeof(ExtraCreatureMovementSound) == 0x20);
 
 	/**
-	 * The `kCulledBone` extra data. Its fields are not mapped.
+	 * The bones of a reference that are hidden.
 	 */
 	class __declspec(novtable) ExtraCulledBone :
 		public BSExtraData  // 00
@@ -5408,12 +5453,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCulledBone };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<BSTTuple<BSFixedString, BSFixedString>> culledBones;  // 18 - a bone's name and its parent's
 	};
 	static_assert(sizeof(ExtraCulledBone) == 0x30);
 
 	/**
-	 * The `kDirectAtTarget` extra data. Its fields are not mapped.
+	 * What the reference's DirectAt modifier aims at.
 	 */
 	class __declspec(novtable) ExtraDirectAtTarget :
 		public BSExtraData  // 00
@@ -5424,12 +5469,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kDirectAtTarget };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ObjectRefHandle target;  // 18
 	};
 	static_assert(sizeof(ExtraDirectAtTarget) == 0x20);
 
 	/**
-	 * The `kDismemberedLimbs` extra data. Its fields are not mapped.
+	 * The limbs a body has lost.
 	 */
 	class __declspec(novtable) ExtraDismemberedLimbs :
 		public BSExtraData  // 00
@@ -5439,13 +5484,37 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraDismemberedLimbs };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kDismemberedLimbs };
 
+		/**
+		 * A limb that was cut or shot off, with what the actor wore on it.
+		 */
+		struct DismemberedLimb
+		{
+		public:
+			// members
+			BSTArray<BGSObjectInstance> objects;               // 00 - what is left on the severed part
+			BSFixedString               dismemberRoot;         // 18 - the node the limb comes off at
+			float                       offset;                // 20
+			std::uint8_t                limb;                  // 24 - a BGSBodyPartDefs::LIMB_ENUM
+			bool                        exploded;              // 25
+			bool                        objectsIdentical;      // 26
+			bool                        limbRemoved;           // 27
+			bool                        disintegrationEffect;  // 28
+		};
+		static_assert(sizeof(DismemberedLimb) == 0x30);
+
 		// members
-		std::uint8_t unk18[0x30];  // 18
+		std::uint16_t              limbs;             // 18 - a bit for each lost limb, by BGSBodyPartDefs::LIMB_ENUM
+		std::uint16_t              appliedTo3D;       // 1A - the same of those the 3D shows
+		bool                       eaten;             // 1C
+		BSTArray<DismemberedLimb*> dismemberedLimbs;  // 20 - owned
+		TESForm*                   deathObject;       // 38 - what killed the actor
+		std::int32_t               causeOfDeath;      // 40 - a BGSBodyPartDefs::CAUSE_OF_DEATH
+		std::int32_t               lastHitLimb;       // 44 - a BGSBodyPartDefs::LIMB_ENUM, or -1
 	};
 	static_assert(sizeof(ExtraDismemberedLimbs) == 0x48);
 
 	/**
-	 * The `kDistantData` extra data. Its fields are not mapped.
+	 * Which way the reference's level of detail faces.
 	 */
 	class __declspec(novtable) ExtraDistantData :
 		public BSExtraData  // 00
@@ -5456,12 +5525,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kDistantData };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		NiPoint3 normal;  // 18
 	};
 	static_assert(sizeof(ExtraDistantData) == 0x28);
 
 	/**
-	 * The `kEmittanceSource` extra data. Its fields are not mapped.
+	 * What gives the reference's 3D its emitted colour.
 	 */
 	class __declspec(novtable) ExtraEmittanceSource :
 		public BSExtraData  // 00
@@ -5472,12 +5541,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEmittanceSource };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		TESForm* source;  // 18 - a light or a region
 	};
 	static_assert(sizeof(ExtraEmittanceSource) == 0x20);
 
 	/**
-	 * The `kEnableStateChildren` extra data. Its fields are not mapped.
+	 * The references that are enabled and disabled with this one.
 	 */
 	class __declspec(novtable) ExtraEnableStateChildren :
 		public BSExtraData  // 00
@@ -5488,12 +5557,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEnableStateChildren };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		BSSimpleList<ObjectRefHandle> children;  // 18
 	};
 	static_assert(sizeof(ExtraEnableStateChildren) == 0x28);
 
 	/**
-	 * The `kEnableStateParent` extra data. Its fields are not mapped.
+	 * The reference that enables and disables this one.
 	 */
 	class __declspec(novtable) ExtraEnableStateParent :
 		public BSExtraData  // 00
@@ -5504,7 +5573,8 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEnableStateParent };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::uint8_t    parentFlags;  // 18 - as in the plugin: 1 for the opposite of the parent's state, 2 to appear at once
+		ObjectRefHandle parent;       // 1C
 	};
 	static_assert(sizeof(ExtraEnableStateParent) == 0x20);
 
@@ -5520,14 +5590,14 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEnchantment };
 
 		// members
-		std::uint16_t    charge;       // 18
-		bool             unk1A;        // 1A
-		EnchantmentItem* enchantment;  // 20
+		std::uint16_t    charge;           // 18
+		bool             removeOnUnequip;  // 1A
+		EnchantmentItem* enchantment;      // 20
 	};
 	static_assert(sizeof(ExtraEnchantment) == 0x28);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * Whether an actor is essential or protected, in place of what his base says.
 	 */
 	class __declspec(novtable) ExtraEssentialProtected :
 		public BSExtraData  // 00
@@ -5538,12 +5608,13 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kEssentialProtected };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::uint8_t essential;       // 18 - 0 as the actor's base has it, 1 essential, 2 not
+		std::uint8_t protectedState;  // 19 - the same for protected
 	};
 	static_assert(sizeof(ExtraEssentialProtected) == 0x20);
 
 	/**
-	 * The `kActorFXPickNodes` extra data. Its fields are not mapped.
+	 * The nodes of an actor that a pick goes out from each frame, for the effects in his behavior graph.
 	 */
 	class __declspec(novtable) ExtraFXPickNodes :
 		public BSExtraData  // 00
@@ -5554,12 +5625,15 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActorFXPickNodes };
 
 		// members
-		std::uint8_t unk18[0x60];  // 18
+		BSTArray<NiAVObject*> nodes;      // 18
+		BSTArray<bool>        hits;       // 30 - by the node: whether its last pick hit something of the wanted kind
+		BSTArray<float>       fractions;  // 48 - by the node: how near the last hit was, 1 at the node and 0 at the pick's end
+		BSTArray<float>       lengths;    // 60 - by the node: of the pick, 256 as constructed
 	};
 	static_assert(sizeof(ExtraFXPickNodes) == 0x78);
 
 	/**
-	 * The `kFavorCost` extra data. Its fields are not mapped.
+	 * What a favor of the actor's costs.
 	 */
 	class __declspec(novtable) ExtraFavorCost :
 		public BSExtraData  // 00
@@ -5570,7 +5644,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFavorCost };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float cost;  // 18
 	};
 	static_assert(sizeof(ExtraFavorCost) == 0x20);
 
@@ -5591,7 +5665,7 @@ namespace RE
 	static_assert(sizeof(ExtraFlags) == 0x20);
 
 	/**
-	 * The `kFollowerSwimBreadcrumbs` extra data. Its fields are not mapped.
+	 * Where the actor this one follows went into the water and came out of it.
 	 */
 	class __declspec(novtable) ExtraFollowerSwimBreadcrumbs :
 		public BSExtraData  // 00
@@ -5601,13 +5675,31 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraFollowerSwimBreadcrumbs };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFollowerSwimBreadcrumbs };
 
+		/**
+		 * A place where the leader went into the water or came out of it.
+		 */
+		struct Breadcrumb
+		{
+		public:
+			// members
+			NiPoint3      startLocation;   // 00
+			std::uint32_t startNavMeshID;  // 0C
+			NiPoint3      endLocation;     // 10
+			std::uint32_t endNavMeshID;    // 1C
+			bool          enteringWater;   // 20
+		};
+		static_assert(sizeof(Breadcrumb) == 0x24);
+
 		// members
-		std::uint8_t unk18[0x28];  // 18
+		std::int32_t              leaderState;      // 18 - on land or in the water; 0 before the first report
+		NiPoint3                  leaderLocation;   // 1C
+		std::uint32_t             leaderNavMeshID;  // 28 - the form ID of the navmesh he was on
+		BSSimpleList<Breadcrumb*> crumbs;           // 30 - the oldest first; owned
 	};
 	static_assert(sizeof(ExtraFollowerSwimBreadcrumbs) == 0x40);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * Where a flying actor has to land.
 	 */
 	class __declspec(novtable) ExtraForcedLandingMarker :
 		public BSExtraData  // 00
@@ -5618,12 +5710,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kForcedLandingMarker };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ObjectRefHandle landingMarker;  // 18
 	};
 	static_assert(sizeof(ExtraForcedLandingMarker) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * Whom an actor has to fight.
 	 */
 	class __declspec(novtable) ExtraForcedTarget :
 		public BSExtraData  // 00
@@ -5634,12 +5726,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kForcedTarget };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ObjectRefHandle target;  // 18
 	};
 	static_assert(sizeof(ExtraForcedTarget) == 0x20);
 
 	/**
-	 * The `kFriendHits` extra data. Its fields are not mapped.
+	 * When a friend hit the actor. Old hits are taken off.
 	 */
 	class __declspec(novtable) ExtraFriendHits :
 		public BSExtraData  // 00
@@ -5650,12 +5742,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFriendHits };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<AITimeStamp> hits;  // 18
 	};
 	static_assert(sizeof(ExtraFriendHits) == 0x30);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The quest alias that made the reference.
 	 */
 	class __declspec(novtable) ExtraFromAlias :
 		public BSExtraData  // 00
@@ -5666,12 +5758,13 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kFromAlias };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		TESQuest*     quest;    // 18
+		std::uint32_t aliasID;  // 20
 	};
 	static_assert(sizeof(ExtraFromAlias) == 0x28);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The global variable an owned object asks for.
 	 */
 	class __declspec(novtable) ExtraGlobal :
 		public BSExtraData  // 00
@@ -5682,12 +5775,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kGlobal };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		TESGlobal* global;  // 18
 	};
 	static_assert(sizeof(ExtraGlobal) == 0x20);
 
 	/**
-	 * The `kGroupConstraint` extra data. Its fields are not mapped.
+	 * The other reference whose body is held to this one's by a constraint.
 	 */
 	class __declspec(novtable) ExtraGroupConstraint :
 		public BSExtraData  // 00
@@ -5698,12 +5791,19 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kGroupConstraint };
 
 		// members
-		std::uint8_t unk18[0x38];  // 18
+		std::int32_t    constraintType;           // 18
+		ObjectRefHandle entityB;                  // 1C - the reference this one is held to
+		BSFixedString   attachNodeA;              // 20 - of this one
+		BSFixedString   attachNodeB;              // 28
+		NiPoint3        constraintOffsetA;        // 30
+		NiPoint3        constraintOffsetB;        // 3C
+		std::uint32_t   originalCollisionGroupB;  // 48 - what the other gets back when it is let go
+		float           dynamicMassScaleB;        // 4C
 	};
 	static_assert(sizeof(ExtraGroupConstraint) == 0x50);
 
 	/**
-	 * The `kGuardedRefData` extra data. Its fields are not mapped.
+	 * The actors who guard the reference.
 	 */
 	class __declspec(novtable) ExtraGuardedRefData :
 		public BSExtraData  // 00
@@ -5713,13 +5813,26 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ExtraGuardedRefData };
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kGuardedRefData };
 
+		/**
+		 * One actor who guards the reference.
+		 */
+		struct GuardInfo
+		{
+		public:
+			// members
+			std::uint32_t guardFormID;           // 00
+			std::uint64_t activeTimeStamp;       // 08
+			bool          oldStyleGuardPackage;  // 10
+		};
+		static_assert(sizeof(GuardInfo) == 0x18);
+
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<GuardInfo> guards;  // 18
 	};
 	static_assert(sizeof(ExtraGuardedRefData) == 0x30);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * Whether the actor has no rumors to tell.
 	 */
 	class __declspec(novtable) ExtraHasNoRumors :
 		public BSExtraData  // 00
@@ -5730,12 +5843,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kNoRumors };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		bool noRumors;  // 18
 	};
 	static_assert(sizeof(ExtraHasNoRumors) == 0x20);
 
 	/**
-	 * The `kHeadTrackingWeight` extra data. Its fields are not mapped.
+	 * How strongly others look at the reference.
 	 */
 	class __declspec(novtable) ExtraHeadTrackingWeight :
 		public BSExtraData  // 00
@@ -5746,12 +5859,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kHeadTrackingWeight };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float weight;  // 18
 	};
 	static_assert(sizeof(ExtraHeadTrackingWeight) == 0x20);
 
 	/**
-	 * The `kHorse` extra data. Its fields are not mapped.
+	 * The actor's mount.
 	 */
 	class __declspec(novtable) ExtraHorse :
 		public BSExtraData  // 00
@@ -5762,12 +5875,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kHorse };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ObjectRefHandle horse;  // 18
 	};
 	static_assert(sizeof(ExtraHorse) == 0x20);
 
 	/**
-	 * The `kIgnoredAttractKeywords` extra data. Its fields are not mapped.
+	 * The keywords by which nothing attracts the actor.
 	 */
 	class __declspec(novtable) ExtraIgnoredAttractKeywords :
 		public BSExtraData  // 00
@@ -5778,7 +5891,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kIgnoredAttractKeywords };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<const BGSKeyword*> ignoredKeywords;  // 18
 	};
 	static_assert(sizeof(ExtraIgnoredAttractKeywords) == 0x30);
 
@@ -5796,7 +5909,7 @@ namespace RE
 	static_assert(sizeof(ExtraIgnoredBySandbox) == 0x18);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * What is still to be done to the reference when its 3D is loaded.
 	 */
 	class __declspec(novtable) ExtraInitActions :
 		public BSExtraData  // 00
@@ -5807,12 +5920,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kInitActions };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		InitActionI* head;  // 18 - the first action of a chain; owned
 	};
 	static_assert(sizeof(ExtraInitActions) == 0x20);
 
 	/**
-	 * The `kInputEnableLayer` extra data. Its fields are not mapped.
+	 * The input layer a script object holds.
 	 */
 	class __declspec(novtable) ExtraInputEnableLayer :
 		public BSExtraData  // 00
@@ -5823,12 +5936,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kInputEnableLayer };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSTSmartPointer<BSInputEnableLayer> layer;  // 18
 	};
 	static_assert(sizeof(ExtraInputEnableLayer) == 0x20);
 
 	/**
-	 * The `kActorInteraction` extra data. Its fields are not mapped.
+	 * What the actor does together with another: riding, being carried.
 	 */
 	class __declspec(novtable) ExtraInteraction :
 		public BSExtraData  // 00
@@ -5839,12 +5952,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kActorInteraction };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<BSTSmartPointer<RefrInteraction>> interactions;  // 18
 	};
 	static_assert(sizeof(ExtraInteraction) == 0x30);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The worldspace whose distant land shows outside an interior's windows.
 	 */
 	class __declspec(novtable) ExtraInteriorLODWorldspace :
 		public BSExtraData  // 00
@@ -5855,12 +5968,13 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kInteriorLODWorldspace };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		TESWorldSpace* lodWorldspace;  // 18
+		NiPoint3       offset;         // 20 - where the cell stands in it
 	};
 	static_assert(sizeof(ExtraInteriorLODWorldspace) == 0x30);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * What the player invested with the vendor.
 	 */
 	class __declspec(novtable) ExtraInvestedGold :
 		public BSExtraData  // 00
@@ -5871,12 +5985,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRefInvestedGold };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::int32_t gold;  // 18
 	};
 	static_assert(sizeof(ExtraInvestedGold) == 0x20);
 
 	/**
-	 * The `kLargeRefOwnerCells` extra data. Its fields are not mapped.
+	 * The cells a large reference is kept loaded by.
 	 */
 	class __declspec(novtable) ExtraLargeRefOwnerCells :
 		public BSExtraData  // 00
@@ -5887,12 +6001,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLargeRefOwnerCells };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<TESForm*> cells;  // 18
 	};
 	static_assert(sizeof(ExtraLargeRefOwnerCells) == 0x30);
 
 	/**
-	 * The `kLastFinishedSequence` extra data. Its fields are not mapped.
+	 * The animation sequence that ended last.
 	 */
 	class __declspec(novtable) ExtraLastFinishedSequence :
 		public BSExtraData  // 00
@@ -5903,12 +6017,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLastFinishedSequence };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSFixedString sequenceName;  // 18
 	};
 	static_assert(sizeof(ExtraLastFinishedSequence) == 0x20);
 
 	/**
-	 * The `kLeveledItemBase` extra data. Its fields are not mapped.
+	 * The leveled list the reference was made from.
 	 */
 	class __declspec(novtable) ExtraLeveledItemBase :
 		public BSExtraData  // 00
@@ -5919,12 +6033,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLeveledItemBase };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		TESLevItem* leveledItem;  // 18
 	};
 	static_assert(sizeof(ExtraLeveledItemBase) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The water a light shines on.
 	 */
 	class __declspec(novtable) ExtraLitWaterRefs :
 		public BSExtraData  // 00
@@ -5935,7 +6049,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kLitWaterRefs };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		BSSimpleList<TESObjectREFR*> refs;  // 18
 	};
 	static_assert(sizeof(ExtraLitWaterRefs) == 0x28);
 
@@ -5972,7 +6086,7 @@ namespace RE
 	static_assert(sizeof(ExtraLockList) == 0x20);
 
 	/**
-	 * The `kMissingRefIDs` extra data. Its fields are not mapped.
+	 * The form IDs of references this one is tied to and that weren't loaded with it.
 	 */
 	class __declspec(novtable) ExtraMissingRefIDs :
 		public BSExtraData  // 00
@@ -5983,7 +6097,9 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kMissingRefIDs };
 
 		// members
-		std::uint8_t unk18[0x20];  // 18
+		BSTSmallArray<std::uint32_t, 2> activateParents;    // 18
+		std::uint32_t                   enableStateParent;  // 30
+		std::uint32_t                   attachRef;          // 34
 	};
 	static_assert(sizeof(ExtraMissingRefIDs) == 0x38);
 
@@ -6005,7 +6121,7 @@ namespace RE
 	static_assert(sizeof(ExtraModelSwap) == 0x28);
 
 	/**
-	 * The `kMultibound` extra data. Its fields are not mapped.
+	 * The bounds of a room or an occluder.
 	 */
 	class __declspec(novtable) ExtraMultiBound :
 		public BSExtraData  // 00
@@ -6016,7 +6132,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kMultibound };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		NiPointer<BSMultiBound> multiBound;  // 18
 	};
 	static_assert(sizeof(ExtraMultiBound) == 0x20);
 
@@ -6037,7 +6153,7 @@ namespace RE
 	static_assert(sizeof(ExtraMultiBoundData) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * Where a door stands on the navmesh behind it.
 	 */
 	class __declspec(novtable) ExtraNavMeshPortal :
 		public BSExtraData  // 00
@@ -6048,12 +6164,13 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kNavmeshPortal };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		std::uint64_t navMeshID;  // 18 - the form ID of the navmesh, in the lower half
+		std::uint16_t triangle;   // 20
 	};
 	static_assert(sizeof(ExtraNavMeshPortal) == 0x28);
 
 	/**
-	 * The `kNorthRotation` extra data. Its fields are not mapped.
+	 * How far a cell's north is turned.
 	 */
 	class __declspec(novtable) ExtraNorthRotation :
 		public BSExtraData  // 00
@@ -6064,12 +6181,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kNorthRotation };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float northRotation;  // 18 - in radians
 	};
 	static_assert(sizeof(ExtraNorthRotation) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The health of the parts that can break off the object.
 	 */
 	class __declspec(novtable) ExtraObjectBreakable :
 		public BSExtraData  // 00
@@ -6080,7 +6197,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kObjectBreakable };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<float> bodyHealth;  // 18 - by the body's place in the 3D's physics system
 	};
 	static_assert(sizeof(ExtraObjectBreakable) == 0x30);
 
@@ -6117,7 +6234,18 @@ namespace RE
 	static_assert(sizeof(ExtraObjectSavedUnrecoverableSubgraphs) == 0x130);
 
 	/**
-	 * The `kOcclusionPlaneRefData` extra data. Its fields are not mapped.
+	 * The planes next to an occlusion plane.
+	 */
+	class OcclusionPlaneLinkedRefData
+	{
+	public:
+		// members
+		ObjectRefHandle linkedRefs[4];  // 00 - by the edge they touch
+	};
+	static_assert(sizeof(OcclusionPlaneLinkedRefData) == 0x10);
+
+	/**
+	 * The occlusion planes joined to this one.
 	 */
 	class __declspec(novtable) ExtraOcclusionPlaneRefData :
 		public BSExtraData  // 00
@@ -6128,12 +6256,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kOcclusionPlaneRefData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		OcclusionPlaneLinkedRefData* data;  // 18 - owned
 	};
 	static_assert(sizeof(ExtraOcclusionPlaneRefData) == 0x20);
 
 	/**
-	 * The `kOcclusionShape` extra data. Its fields are not mapped.
+	 * What hides the things behind the reference.
 	 */
 	class __declspec(novtable) ExtraOcclusionShape :
 		public BSExtraData  // 00
@@ -6144,12 +6272,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kOcclusionShape };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		NiPointer<BSOcclusionShape> occlusionShape;  // 18
 	};
 	static_assert(sizeof(ExtraOcclusionShape) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * What is told when the door has opened or closed.
 	 */
 	class __declspec(novtable) ExtraOpenCloseActivateRef :
 		public BSExtraData  // 00
@@ -6160,12 +6288,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kOpenCloseActivateRef };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ObjectRefHandle activateRef;  // 18
 	};
 	static_assert(sizeof(ExtraOpenCloseActivateRef) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The reference this one was copied from.
 	 */
 	class __declspec(novtable) ExtraOriginalReference :
 		public BSExtraData  // 00
@@ -6176,12 +6304,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kOriginalReference };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ObjectRefHandle originalReference;  // 18
 	};
 	static_assert(sizeof(ExtraOriginalReference) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * How far the actor is with his package.
 	 */
 	class __declspec(novtable) ExtraPackageData :
 		public BSExtraData  // 00
@@ -6192,12 +6320,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPackageData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ActorPackageData* packageData;  // 18 - owned
 	};
 	static_assert(sizeof(ExtraPackageData) == 0x20);
 
 	/**
-	 * The `kPackagesStartLoc` extra data. Its fields are not mapped.
+	 * Where the actor stood when his package began.
 	 */
 	class __declspec(novtable) ExtraPackageStartLocation :
 		public BSExtraData  // 00
@@ -6221,12 +6349,14 @@ namespace RE
 		static_assert(sizeof(StartLocation) == 0x18);
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		TESForm* worldOrCell;  // 18 - the worldspace, or the interior cell
+		NiPoint3 position;     // 20
+		float    rotationZ;    // 2C - in radians
 	};
 	static_assert(sizeof(ExtraPackageStartLocation) == 0x30);
 
 	/**
-	 * The `kPatrolRefData` extra data. Its fields are not mapped.
+	 * What an actor does at a patrol marker.
 	 */
 	class __declspec(novtable) ExtraPatrolRefData :
 		public BSExtraData  // 00
@@ -6237,7 +6367,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPatrolRefData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		PatrolRefData* patrolRefData;  // 18
 	};
 	static_assert(sizeof(ExtraPatrolRefData) == 0x20);
 
@@ -6259,7 +6389,7 @@ namespace RE
 	static_assert(sizeof(ExtraPatrolRefInUseData) == 0x20);
 
 	/**
-	 * The `kPortal` extra data. Its fields are not mapped.
+	 * The opening between two rooms.
 	 */
 	class __declspec(novtable) ExtraPortal :
 		public BSExtraData  // 00
@@ -6270,12 +6400,23 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPortal };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		NiPointer<BSPortal> portal;  // 18
 	};
 	static_assert(sizeof(ExtraPortal) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The rooms a portal joins.
+	 */
+	class PortalLinkedRefData
+	{
+	public:
+		// members
+		ObjectRefHandle linkedRooms[2];  // 00
+	};
+	static_assert(sizeof(PortalLinkedRefData) == 0x8);
+
+	/**
+	 * The two rooms on either side of a portal.
 	 */
 	class __declspec(novtable) ExtraPortalRefData :
 		public BSExtraData  // 00
@@ -6286,12 +6427,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPortalRefData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		PortalLinkedRefData* data;  // 18 - owned
 	};
 	static_assert(sizeof(ExtraPortalRefData) == 0x20);
 
 	/**
-	 * The `kPowerArmorPreload` extra data. Its fields are not mapped.
+	 * The models that are loaded before an actor steps into or out of a power armor.
 	 */
 	class __declspec(novtable) ExtraPowerArmorPreload :
 		public BSExtraData  // 00
@@ -6302,7 +6443,8 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kPowerArmorPreload };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		BSTSmartPointer<QueuedFile> queuedFile;    // 18
+		bool                        queuedAddons;  // 20 - set once the parts were asked for
 	};
 	static_assert(sizeof(ExtraPowerArmorPreload) == 0x28);
 
@@ -6339,7 +6481,7 @@ namespace RE
 	static_assert(sizeof(ExtraProcessMiddleLow) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * How a projected decal is stretched.
 	 */
 	class __declspec(novtable) ExtraProjectedDecalData :
 		public BSExtraData  // 00
@@ -6350,7 +6492,8 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kProjectedDecalRef };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float widthScale;   // 18
+		float heightScale;  // 1C
 	};
 	static_assert(sizeof(ExtraProjectedDecalData) == 0x20);
 
@@ -6371,7 +6514,7 @@ namespace RE
 	static_assert(sizeof(ExtraPromotedRef) == 0x30);
 
 	/**
-	 * The `kRaceData` extra data. Its fields are not mapped.
+	 * The files of a race the actor will change to.
 	 */
 	class __declspec(novtable) ExtraRaceData :
 		public BSExtraData  // 00
@@ -6382,12 +6525,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRaceData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSTSmartPointer<QueuedFile> queuedFile;  // 18
 	};
 	static_assert(sizeof(ExtraRaceData) == 0x20);
 
 	/**
-	 * The `kTeleportMarker` extra data. Its fields are not mapped.
+	 * The marker a door with a random destination leads to.
 	 */
 	class __declspec(novtable) ExtraRandomTeleportMarker :
 		public BSExtraData  // 00
@@ -6398,12 +6541,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kTeleportMarker };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		TESObjectREFR* marker;  // 18
 	};
 	static_assert(sizeof(ExtraRandomTeleportMarker) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * How near and how far the actor fights with a gun, in place of his combat style's distances.
 	 */
 	class __declspec(novtable) ExtraRangedDistOverride :
 		public BSExtraData  // 00
@@ -6414,7 +6557,8 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRangeDistOverride };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float minDistance;  // 18
+		float maxDistance;  // 1C
 	};
 	static_assert(sizeof(ExtraRangedDistOverride) == 0x20);
 
@@ -6435,7 +6579,7 @@ namespace RE
 	static_assert(sizeof(ExtraRank) == 0x20);
 
 	/**
-	 * The `kReflectedRefs` extra data. Its fields are not mapped.
+	 * What a water plane reflects.
 	 */
 	class __declspec(novtable) ExtraReflectedRefs :
 		public BSExtraData  // 00
@@ -6446,12 +6590,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kReflectedRefs };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<ObjectRefHandle> refs;  // 18
 	};
 	static_assert(sizeof(ExtraReflectedRefs) == 0x30);
 
 	/**
-	 * The `kReflectorRefs` extra data. Its fields are not mapped.
+	 * The water planes that reflect the reference.
 	 */
 	class __declspec(novtable) ExtraReflectorRefs :
 		public BSExtraData  // 00
@@ -6462,7 +6606,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kReflectorRefs };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<ObjectRefHandle> refs;  // 18
 	};
 	static_assert(sizeof(ExtraReflectorRefs) == 0x30);
 
@@ -6498,7 +6642,7 @@ namespace RE
 	static_assert(sizeof(ExtraRefrPath) == 0x70);
 
 	/**
-	 * The `kRefractionProperty` extra data. Its fields are not mapped.
+	 * How strongly the reference bends the light behind it: a stealth field's strength.
 	 */
 	class __declspec(novtable) ExtraRefractionProperty :
 		public BSExtraData  // 00
@@ -6509,7 +6653,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRefractionProperty };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		float refraction;  // 18
 	};
 	static_assert(sizeof(ExtraRefractionProperty) == 0x20);
 
@@ -6530,7 +6674,20 @@ namespace RE
 	static_assert(sizeof(ExtraRegionList) == 0x20);
 
 	/**
-	 * The `kReservedMarkers` extra data. Its fields are not mapped.
+	 * A furniture's marker and who uses it.
+	 */
+	struct MarkerUsedData
+	{
+	public:
+		// members
+		ActorHandle   actor;        // 00
+		std::uint32_t markerIndex;  // 04
+		AITimeStamp   expiration;   // 08 - of a reservation
+	};
+	static_assert(sizeof(MarkerUsedData) == 0xC);
+
+	/**
+	 * The places of a furniture that somebody is on his way to.
 	 */
 	class __declspec(novtable) ExtraReservedMarkers :
 		public BSExtraData  // 00
@@ -6541,12 +6698,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kReservedMarkers };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<MarkerUsedData> reservedMarkers;  // 18
 	};
 	static_assert(sizeof(ExtraReservedMarkers) == 0x30);
 
 	/**
-	 * The `kRoom` extra data. Its fields are not mapped.
+	 * The room a room marker makes.
 	 */
 	class __declspec(novtable) ExtraRoom :
 		public BSExtraData  // 00
@@ -6557,12 +6714,24 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRoom };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		NiPointer<BSMultiBoundRoom> room;  // 18
 	};
 	static_assert(sizeof(ExtraRoom) == 0x20);
 
 	/**
-	 * The `kRunOncePackages` extra data. Its fields are not mapped.
+	 * A package that was run, and the day.
+	 */
+	struct RunOncePackage
+	{
+	public:
+		// members
+		TESPackage* package;  // 00
+		std::int8_t day;      // 08
+	};
+	static_assert(sizeof(RunOncePackage) == 0x10);
+
+	/**
+	 * The once a day packages the actor has run.
 	 */
 	class __declspec(novtable) ExtraRunOncePacks :
 		public BSExtraData  // 00
@@ -6573,12 +6742,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRunOncePackages };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSSimpleList<RunOncePackage*>* packages;  // 18 - owned
 	};
 	static_assert(sizeof(ExtraRunOncePacks) == 0x20);
 
 	/**
-	 * The `kSavedAnimation` extra data. Its fields are not mapped.
+	 * An animation graph's state from a save, until there is a graph to give it to.
 	 */
 	class __declspec(novtable) ExtraSavedAnimation :
 		public BSExtraData  // 00
@@ -6589,12 +6758,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSavedAnimation };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		void* buffer;  // 18 - owned
 	};
 	static_assert(sizeof(ExtraSavedAnimation) == 0x20);
 
 	/**
-	 * The `kSayToTopicInfo` extra data. Its fields are not mapped.
+	 * The line a talking activator says.
 	 */
 	class __declspec(novtable) ExtraSayToTopicInfo :
 		public BSExtraData  // 00
@@ -6605,7 +6774,19 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSayToTopicInfo };
 
 		// members
-		std::uint8_t unk18[0x50];  // 18
+		TESTopic*               topic;            // 18
+		DialogueItem*           dialogueItem;     // 20 - owned
+		BGSDialogueBranch*      exclusiveBranch;  // 28
+		BSSoundHandle           soundHandle;      // 30 - the voice
+		const BGSSoundOutput*   soundOutput;      // 38 - in place of the voice's own
+		const BGSSoundCategory* soundCategory;    // 40 - in place of the voice's own
+		float                   voiceTimer;       // 48 - in seconds
+		float                   voiceLength;      // 4C - in seconds
+		bool                    voicePaused;      // 50
+		bool                    voiceDone;        // 51
+		std::uint32_t           soundID;          // 54
+		NiControllerSequence*   talkingSequence;  // 58
+		void*                   lipFile;          // 60 - a handle of the lip file, which FO4-CommonLib has no type for
 	};
 	static_assert(sizeof(ExtraSayToTopicInfo) == 0x68);
 
@@ -6623,7 +6804,7 @@ namespace RE
 	static_assert(sizeof(SayOnceTopicInfos) == 0x10);
 
 	/**
-	 * The `kSayOnceADayTopicInfo` extra data. Its fields are not mapped.
+	 * The once a day lines the actor has said.
 	 */
 	class __declspec(novtable) ExtraSayTopicInfoOnceADay :
 		public BSExtraData  // 00
@@ -6634,7 +6815,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSayOnceADayTopicInfo };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BSSimpleList<SayOnceTopicInfos*>* saidInfos;  // 18 - owned
 	};
 	static_assert(sizeof(ExtraSayTopicInfoOnceADay) == 0x20);
 
@@ -6655,7 +6836,7 @@ namespace RE
 	static_assert(sizeof(ExtraScale) == 0x20);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The scene the actor is in.
 	 */
 	class __declspec(novtable) ExtraSceneData :
 		public BSExtraData  // 00
@@ -6666,12 +6847,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kScene };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BGSScene* scene;  // 18
 	};
 	static_assert(sizeof(ExtraSceneData) == 0x20);
 
 	/**
-	 * The `kScriptedAnimDependence` extra data. Its fields are not mapped.
+	 * The references whose animations wait for this one's.
 	 */
 	class __declspec(novtable) ExtraScriptedAnimDependence :
 		public BSExtraData  // 00
@@ -6682,12 +6863,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kScriptedAnimDependence };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<BSTTuple<ObjectRefHandle, std::uint32_t>> dependents;  // 18 - each with how often it was added
 	};
 	static_assert(sizeof(ExtraScriptedAnimDependence) == 0x30);
 
 	/**
-	 * The `kSeed` extra data. Its fields are not mapped.
+	 * The seed the plugin gives the reference, a tree's.
 	 */
 	class __declspec(novtable) ExtraSeed :
 		public BSExtraData  // 00
@@ -6698,12 +6879,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSeed };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::uint8_t seed;  // 18
 	};
 	static_assert(sizeof(ExtraSeed) == 0x20);
 
 	/**
-	 * The `kSeenData` extra data. Its fields are not mapped.
+	 * Which parts of a cell the local map has uncovered.
 	 */
 	class __declspec(novtable) ExtraSeenData :
 		public BSExtraData  // 00
@@ -6714,7 +6895,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSeenData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		SeenData* seenData;  // 18 - owned
 	};
 	static_assert(sizeof(ExtraSeenData) == 0x20);
 
@@ -6732,7 +6913,7 @@ namespace RE
 	static_assert(sizeof(ExtraShouldWear) == 0x18);
 
 	/**
-	 * The `kSoul` extra data. Its fields are not mapped.
+	 * The soul in a gem. Left from the games before.
 	 */
 	class __declspec(novtable) ExtraSoul :
 		public BSExtraData  // 00
@@ -6743,12 +6924,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSoul };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::uint8_t soul;  // 18 - a SOUL_LEVEL
 	};
 	static_assert(sizeof(ExtraSoul) == 0x20);
 
 	/**
-	 * The `kSoundOutput` extra data. Its fields are not mapped.
+	 * The sound output the reference is heard through in place of its sound's own.
 	 */
 	class __declspec(novtable) ExtraSoundOutputOverride :
 		public BSExtraData  // 00
@@ -6759,12 +6940,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSoundOutput };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BGSSoundOutput* soundOutput;  // 18
 	};
 	static_assert(sizeof(ExtraSoundOutputOverride) == 0x20);
 
 	/**
-	 * The `kSpawnCount` extra data. Its fields are not mapped.
+	 * The container the reference was spawned for.
 	 */
 	class __declspec(novtable) ExtraSpawnContainer :
 		public BSExtraData  // 00
@@ -6775,12 +6956,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSpawnCount };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		ObjectRefHandle container;  // 18
 	};
 	static_assert(sizeof(ExtraSpawnContainer) == 0x20);
 
 	/**
-	 * The `kTeleportName` extra data. Its fields are not mapped.
+	 * The message that names where a door leads.
 	 */
 	class __declspec(novtable) ExtraTeleportName :
 		public BSExtraData  // 00
@@ -6791,12 +6972,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kTeleportName };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BGSMessage* message;  // 18
 	};
 	static_assert(sizeof(ExtraTeleportName) == 0x20);
 
 	/**
-	 * The `kCellTransCount` extra data. Its fields are not mapped.
+	 * How often the player has come into the cell from another.
 	 */
 	class __declspec(novtable) ExtraTransitionCellCount :
 		public BSExtraData  // 00
@@ -6807,12 +6988,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kCellTransCount };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		std::uint32_t count;  // 18
 	};
 	static_assert(sizeof(ExtraTransitionCellCount) == 0x20);
 
 	/**
-	 * The `kUsedMarkers` extra data. Its fields are not mapped.
+	 * The places of a furniture that are taken.
 	 */
 	class __declspec(novtable) ExtraUsedMarkers :
 		public BSExtraData  // 00
@@ -6823,12 +7004,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kUsedMarkers };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		BSTArray<MarkerUsedData> usedMarkers;  // 18
 	};
 	static_assert(sizeof(ExtraUsedMarkers) == 0x30);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The voice the actor has in place of his base's.
 	 */
 	class __declspec(novtable) ExtraVoiceType :
 		public BSExtraData  // 00
@@ -6839,7 +7020,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kVoiceType };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BGSVoiceType* voiceType;  // 18
 	};
 	static_assert(sizeof(ExtraVoiceType) == 0x20);
 
@@ -6876,7 +7057,7 @@ namespace RE
 	static_assert(sizeof(ExtraWaterData) == 0x28);
 
 	/**
-	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 * The lights that shine on the water.
 	 */
 	class __declspec(novtable) ExtraWaterLightRefs :
 		public BSExtraData  // 00
@@ -6887,12 +7068,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kWaterLightRefs };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		BSSimpleList<TESObjectREFR*> refs;  // 18
 	};
 	static_assert(sizeof(ExtraWaterLightRefs) == 0x28);
 
 	/**
-	 * The `kHavok` extra data. Its fields are not mapped.
+	 * A cell's physics world.
 	 */
 	class __declspec(novtable) ExtraHavok :
 		public BSExtraData  // 00
@@ -6903,12 +7084,13 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kHavok };
 
 		// members
-		std::uint8_t unk18[0x10];  // 18
+		NiPointer<bhkWorld>        world;                 // 18
+		NiPointer<CellHfCollision> heightFieldCollision;  // 20 - of the cell's land
 	};
 	static_assert(sizeof(ExtraHavok) == 0x28);
 
 	/**
-	 * The `kSavedHavokData` extra data. Its fields are not mapped.
+	 * The physics bodies' state from a save, until the 3D is loaded.
 	 */
 	class __declspec(novtable) ExtraSavedHavokData :
 		public BSExtraData  // 00
@@ -6919,12 +7101,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kSavedHavokData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		void* buffer;  // 18 - owned
 	};
 	static_assert(sizeof(ExtraSavedHavokData) == 0x20);
 
 	/**
-	 * The `kGhost` extra data. Its fields are not mapped.
+	 * Whether nothing can hit the actor.
 	 */
 	class __declspec(novtable) ExtraGhost :
 		public BSExtraData  // 00
@@ -6935,7 +7117,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kGhost };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		bool ghost;  // 18
 	};
 	static_assert(sizeof(ExtraGhost) == 0x20);
 
@@ -6987,7 +7169,22 @@ namespace RE
 	static_assert(sizeof(ExtraFurnitureEntryData) == 0x20);
 
 	/**
-	 * The `kRoomRefData` extra data. Its fields are not mapped.
+	 * What a room marker is joined to and lit with.
+	 */
+	class RoomRefData
+	{
+	public:
+		// members
+		BSSimpleList<ObjectRefHandle> portals;           // 00
+		BSSimpleList<ObjectRefHandle> rooms;             // 10
+		bool                          master;            // 20 - the room the joined ones take their light and image space from
+		BGSLightingTemplate*          lightingTemplate;  // 28
+		TESImageSpace*                imageSpace;        // 30
+	};
+	static_assert(sizeof(RoomRefData) == 0x38);
+
+	/**
+	 * A room marker's room.
 	 */
 	class __declspec(novtable) ExtraRoomRefData :
 		public BSExtraData  // 00
@@ -6998,12 +7195,12 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRoomRefData };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		RoomRefData* data;  // 18 - owned
 	};
 	static_assert(sizeof(ExtraRoomRefData) == 0x20);
 
 	/**
-	 * The `kAnimSequencer` extra data. Its fields are not mapped.
+	 * The animation sequences the reference is playing.
 	 */
 	class __declspec(novtable) ExtraAnimationSequencer :
 		public BSExtraData  // 00
@@ -7014,7 +7211,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kAnimSequencer };
 
 		// members
-		std::uint8_t unk18[0x8];  // 18
+		BGSAnimationSequencer* animationSequencer;  // 18 - owned
 	};
 	static_assert(sizeof(ExtraAnimationSequencer) == 0x20);
 
@@ -7035,7 +7232,7 @@ namespace RE
 	static_assert(sizeof(ExtraEditorRefMoveData) == 0x40);
 
 	/**
-	 * The `kRefWeaponSounds` extra data. Its fields are not mapped.
+	 * The sounds of a weapon that isn't an actor's.
 	 */
 	class __declspec(novtable) ExtraRefWeaponSounds :
 		public BSExtraData  // 00
@@ -7046,7 +7243,9 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kRefWeaponSounds };
 
 		// members
-		std::uint8_t unk18[0x18];  // 18
+		const BGSSoundKeywordMapping* soundMapping;  // 18
+		BSSoundHandle                 fireSound;     // 20
+		BSSoundHandle                 fireSound2D;   // 28 - the tail, heard from no place
 	};
 	static_assert(sizeof(ExtraRefWeaponSounds) == 0x30);
 
