@@ -1,9 +1,16 @@
 #pragma once
 
+#include "RE/Bethesda/BSShaderManager.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BSRenderPass;
+
+	class NiNode;
+
 	class BSFadeNode;
 	class BSCullingProcess;
 	class BSGeometryListCullingProcess;
@@ -312,6 +319,254 @@ namespace RE
 			using func_t = decltype(&End);
 			static REL::Relocation<func_t> func{ REL::VariantID(200894, 2318320, 0x284E950) };  // VR: checked
 			return func();
+		}
+
+		using Interface3DPostRenderFunc_t = void(std::int32_t a_renderTarget);
+
+		using OcclusionMapRenderFunc_t = void();
+
+		/**
+		 * Whether screen space reflections are drawn this frame: the setting, and what else allows them. FO4VR has no
+		 * such global (address 0 there): it keeps the flag at 11C of the shader manager's state.
+		 */
+		[[nodiscard]] inline bool& GetScreenSpaceReflectionsEnabled()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(1020332, 2712499, 0) };  // VR: broken (VR has none)
+			return *data;
+		}
+
+		/**
+		 * The camera whose view decides what the frame draws. Begin sets it to the world's camera.
+		 */
+		[[nodiscard]] inline NiCamera*& GetVisCamera()
+		{
+			static REL::Relocation<NiCamera**> data{ REL::VariantID(81406, 2712878, 0x6885C88) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The world's camera of this frame.
+		 */
+		[[nodiscard]] inline NiCamera*& GetWorldCamera()
+		{
+			static REL::Relocation<NiCamera**> data{ REL::VariantID(1444212, 2712877, 0x6885C80) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The world's shadow scene node of this frame: Begin sets it to the first one of the shader manager's state.
+		 */
+		[[nodiscard]] inline ShadowSceneNode*& GetShadowSceneNode()
+		{
+			static REL::Relocation<ShadowSceneNode**> data{ REL::VariantID(879298, 2712857, 0x6885D40) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Whether the first person's body is drawn with the world's depth, not in a depth range of its own: Main sets it
+		 * each frame from the player's graph.
+		 */
+		[[nodiscard]] inline bool& GetFirstPersonInWorld()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(34473, 2712889, 0x6885CD0) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Whether Begin sets the world camera's field of view each frame (GetWorldFOV): true but while VATS plays its
+		 * scene.
+		 */
+		[[nodiscard]] inline bool& GetForceWorldFOV()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(1147607, 2677959, 0x391FDC1, 4784627) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The world camera's field of view in degrees, which Main sets each frame.
+		 */
+		[[nodiscard]] inline float& GetWorldFOV()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(703584, 2677956, 0x391FDB8, 4784624) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Where the first person's depth range starts, 0.
+		 */
+		[[nodiscard]] inline float& GetFirstPersonMinDepth()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(1098847, 2712858, 0x6885D48) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Where the first person's depth range ends: 0.01 when the first person is drawn in front of the world, 1 when it
+		 * is in it.
+		 */
+		[[nodiscard]] inline float& GetFirstPersonMaxDepth()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(483683, 2677954, 0x391FDC8, 4784622) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Where the world's depth range starts: 0.01 when the first person is drawn in front of it, 0 when it is in it.
+		 */
+		[[nodiscard]] inline float& GetWorldMinDepth()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(417116, 2712859, 0x6885D4C) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Where the world's depth range ends, 1.
+		 */
+		[[nodiscard]] inline float& GetWorldMaxDepth()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(1384353, 2677955, 0x391FDCC, 4784623) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The culling group of the first person's objects.
+		 */
+		[[nodiscard]] inline BSCullingGroup& GetFirstPersonCullingGroup()
+		{
+			static REL::Relocation<BSCullingGroup*> data{ REL::VariantID(731482, 2677993, 0x6886150, 4784661) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The accumulator of the first person's objects.
+		 */
+		[[nodiscard]] inline NiPointer<BSShaderAccumulator>& GetFirstPersonAccumulator()
+		{
+			static REL::Relocation<NiPointer<BSShaderAccumulator>*> data{ REL::VariantID(1430301, 2712932, 0x6885DE0) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The accumulator RenderUI draws the 3D interface's scene with. FO4VR has another one 8 bytes before it.
+		 */
+		[[nodiscard]] inline NiPointer<BSShaderAccumulator>& GetUIAccumulator()
+		{
+			static REL::Relocation<NiPointer<BSShaderAccumulator>*> data{ REL::VariantID(726120, 2712936, 0x6885E08) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The sky's root, which Begin moves to the camera each frame. Main sets it.
+		 */
+		[[nodiscard]] inline NiNode*& GetSkyRoot()
+		{
+			static REL::Relocation<NiNode**> data{ REL::VariantID(393899, 2712865, 0x6885C00) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The other node Begin moves to the camera each frame and updates with the frame's time: the weather's effects.
+		 * Main sets it.
+		 */
+		[[nodiscard]] inline NiNode*& GetWeatherRoot()
+		{
+			static REL::Relocation<NiNode**> data{ REL::VariantID(613500, 2712866, 0x6885C08) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The first person camera's position, which Main sets each frame. FO4VR has no such global (address 0 there):
+		 * the code that reads it here takes a position for each eye from an object's array.
+		 */
+		[[nodiscard]] inline NiPoint3& GetFirstPersonCameraPosition()
+		{
+			static REL::Relocation<NiPoint3*> data{ REL::VariantID(1304276, 2712911, 0) };  // VR: broken (VR has none)
+			return *data;
+		}
+
+		/**
+		 * What SetInterface3DRenderFunc has set.
+		 */
+		[[nodiscard]] inline Interface3DRenderFunc_t*& GetInterface3DRenderFunc()
+		{
+			static REL::Relocation<Interface3DRenderFunc_t**> data{ REL::VariantID(912279, 2712900, 0x6885D00) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The function RenderUI calls after the last image space effects, with the render target they were drawn to: the
+		 * engine draws the 3D interface's text there.
+		 */
+		[[nodiscard]] inline Interface3DPostRenderFunc_t*& GetInterface3DPostRenderFunc()
+		{
+			static REL::Relocation<Interface3DPostRenderFunc_t**> data{ REL::VariantID(1131507, 2712901, 0x6885D08) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * FO4VR's bits of the sun shadow's cascades that are drawn this frame. RenderPreUI sets them, from the shadow
+		 * distance.
+		 */
+		[[nodiscard]] inline std::uint32_t& GetSunCascadeMaskVR()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(0, 0, 0x6885CC4) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * FO4VR's objects MainAccumulate gave the first culling process, kept until DeferredLightsImpl ends.
+		 */
+		[[nodiscard]] inline BSTArray<NiPointer<NiAVObject>>& GetKeptObjectsVR()
+		{
+			static REL::Relocation<BSTArray<NiPointer<NiAVObject>>*> data{ REL::VariantID(0, 0, 0x6886450) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The same of the second culling process.
+		 */
+		[[nodiscard]] inline BSTArray<NiPointer<NiAVObject>>& GetKeptObjects2VR()
+		{
+			static REL::Relocation<BSTArray<NiPointer<NiAVObject>>*> data{ REL::VariantID(0, 0, 0x6886468) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The same of the first culling process' later pass.
+		 */
+		[[nodiscard]] inline BSTArray<NiPointer<NiAVObject>>& GetKeptLateObjectsVR()
+		{
+			static REL::Relocation<BSTArray<NiPointer<NiAVObject>>*> data{ REL::VariantID(0, 0, 0x6886480) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * What RenderPreUI calls between MainAccumulate and MainRenderSetup to draw the precipitation map. Main sets it
+		 * each frame, to Precipitation::RenderOcclusionMap.
+		 */
+		[[nodiscard]] inline OcclusionMapRenderFunc_t*& GetOcclusionMapRenderFunc()
+		{
+			static REL::Relocation<OcclusionMapRenderFunc_t**> data{ REL::VariantID(426737, 2712905, 0x6885D28) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * FO4VR's shadow distance up to which the sun's shadow has two cascades and not four, 3000.
+		 */
+		[[nodiscard]] inline float& GetTwoCascadeShadowDistanceVR()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(0, 0, 0x3924808) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * FO4VR's pass the sun's light is added to the deferred lighting with. DeferredLightsImpl makes it anew when the
+		 * light has changed.
+		 */
+		[[nodiscard]] inline BSRenderPass& GetSunLightPassVR()
+		{
+			static REL::Relocation<BSRenderPass*> data{ REL::VariantID(0, 0, 0x6886758) };  // VR: checked
+			return *data;
 		}
 	}
 }

@@ -1,9 +1,13 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTHashMap.h"
+#include "RE/Bethesda/BSTObjectArena.h"
 #include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/Settings.h"
 #include "RE/NetImmerse/NiBound.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
@@ -215,6 +219,152 @@ namespace RE
 			using func_t = decltype(&BSPreCulledObjects::ChangeVisibilityCallBackID);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1041766, 2317307) };  // VR: checked
 			return func(a_oldID, a_newID);
+		}
+
+		/**
+		 * FO4VR's entry of GetVisibleShadowObjectsVR.
+		 */
+		struct VisibleShadowObject
+		{
+		public:
+			// members
+			std::uint32_t id;       // 0
+			std::uint32_t cameras;  // 4 - bits, the cascades that see it
+		};
+		static_assert(sizeof(VisibleShadowObject) == 0x8);
+
+		/**
+		 * FO4VR's entry of GetCascadeCullingGroupsVR.
+		 */
+		struct alignas(16) CascadeCullingGroup
+		{
+		public:
+			// members
+			std::uint8_t group[0x178];  // 000 - a BSCullingGroup
+			bool         added;         // 178 - its objects are being added
+			bool         unk179;        // 179
+		};
+		static_assert(sizeof(CascadeCullingGroup) == 0x180);
+
+		/**
+		 * The objects that aren't part of the precomputed visibility and are drawn this frame, made anew by
+		 * DrawWorld::Begin while QEnabled. Null in between. FO4VR has another type: GetDynamicObjectsVR.
+		 */
+		[[nodiscard]] static BSTObjectArena<ObjectRecord, BSTObjectArenaScrapAlloc, 512>*& GetDynamicObjects()
+		{
+			static REL::Relocation<BSTObjectArena<ObjectRecord, BSTObjectArenaScrapAlloc, 512>**> data{ REL::VariantID(713154, 2712641, 0) };  // VR: broken (VR has another type, its own getter)
+			return *data;
+		}
+
+		/**
+		 * The same for the shadow maps. FO4VR has another type: GetDynamicShadowObjectsVR.
+		 */
+		[[nodiscard]] static BSTObjectArena<ObjectRecord, BSTObjectArenaScrapAlloc, 512>*& GetDynamicShadowObjects()
+		{
+			static REL::Relocation<BSTObjectArena<ObjectRecord, BSTObjectArenaScrapAlloc, 512>**> data{ REL::VariantID(932019, 2712642, 0) };  // VR: broken (VR has another type, its own getter)
+			return *data;
+		}
+
+		/**
+		 * The same for the precipitation map. FO4VR has another type: GetDynamicRainObjectsVR.
+		 */
+		[[nodiscard]] static BSTObjectArena<ObjectRecord, BSTObjectArenaScrapAlloc, 512>*& GetDynamicRainObjects()
+		{
+			static REL::Relocation<BSTObjectArena<ObjectRecord, BSTObjectArenaScrapAlloc, 512>**> data{ REL::VariantID(274004, 2712643, 0) };  // VR: broken (VR has another type, its own getter)
+			return *data;
+		}
+
+		/**
+		 * FO4VR's GetDynamicObjects: made once, emptied by DrawWorld::End. Null on flat.
+		 */
+		[[nodiscard]] static BSTObjectArena<ObjectRecord, BSTObjectArenaHeapAlloc, 512>*& GetDynamicObjectsVR()
+		{
+			static REL::Relocation<BSTObjectArena<ObjectRecord, BSTObjectArenaHeapAlloc, 512>**> data{ REL::VariantID(0, 0, 0x6878AF8) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * FO4VR's GetDynamicShadowObjects. Null on flat.
+		 */
+		[[nodiscard]] static BSTObjectArena<ObjectRecord, BSTObjectArenaHeapAlloc, 512>*& GetDynamicShadowObjectsVR()
+		{
+			static REL::Relocation<BSTObjectArena<ObjectRecord, BSTObjectArenaHeapAlloc, 512>**> data{ REL::VariantID(0, 0, 0x6878B30) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * FO4VR's GetDynamicRainObjects. Null on flat.
+		 */
+		[[nodiscard]] static BSTObjectArena<ObjectRecord, BSTObjectArenaHeapAlloc, 512>*& GetDynamicRainObjectsVR()
+		{
+			static REL::Relocation<BSTObjectArena<ObjectRecord, BSTObjectArenaHeapAlloc, 512>**> data{ REL::VariantID(0, 0, 0x6878B50) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The IDs of the shadow casters the visibility query found, which AddToShadowCullingGroup adds. The jobs fill it
+		 * under a lock. FO4VR's entries are 8 bytes: GetVisibleShadowObjectsVR.
+		 */
+		[[nodiscard]] static BSTArray<std::uint32_t>& GetVisibleShadowObjects()
+		{
+			static REL::Relocation<BSTArray<std::uint32_t>*> data{ REL::VariantID(446402, 2712649, 0) };  // VR: broken (VR has another type, its own getter)
+			return *data;
+		}
+
+		/**
+		 * FO4VR's GetVisibleShadowObjects.
+		 */
+		[[nodiscard]] static BSTArray<VisibleShadowObject>& GetVisibleShadowObjectsVR()
+		{
+			static REL::Relocation<BSTArray<VisibleShadowObject>*> data{ REL::VariantID(0, 0, 0x6878B00) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The IDs of the objects the visibility query found for the precipitation map, which AddToRainCullingGroup adds.
+		 */
+		[[nodiscard]] static BSTArray<std::uint32_t>& GetVisibleRainObjects()
+		{
+			static REL::Relocation<BSTArray<std::uint32_t>*> data{ REL::VariantID(1104804, 2712651, 0x6878B38) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * FO4VR's lock of the ID lists and the ID to 3D map. The flat versions have spin locks.
+		 */
+		[[nodiscard]] static BSReadWriteLock& GetIDLockVR()
+		{
+			static REL::Relocation<BSReadWriteLock*> data{ REL::VariantID(0, 0, 0x6878AD8) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The flag behind QTempDisabled. Set it through SetTempDisabled, which also updates the objects.
+		 */
+		[[nodiscard]] static bool& GetTempDisabled()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(718924, 2712639, 0x6878AD1) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * FO4VR's culling groups of the sun's shadow, one for each cascade.
+		 */
+		[[nodiscard]] static BSTArray<CascadeCullingGroup>& GetCascadeCullingGroupsVR()
+		{
+			static REL::Relocation<BSTArray<CascadeCullingGroup>*> data{ REL::VariantID(0, 0, 0x6878B18) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The 3D of each ID of the precomputed visibility. UpdateIDto3DMap changes it and Get3DForID reads it, both under
+		 * the lock of the IDs.
+		 */
+		[[nodiscard]] static BSTHashMap<std::uint32_t, NiPointer<NiAVObject>>& GetIDTo3DMap()
+		{
+			// the game's code points 8 bytes into it
+			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(548087, 2677865, 0x391D860, 4784533), -0x8 };  // VR: checked
+			return *reinterpret_cast<BSTHashMap<std::uint32_t, NiPointer<NiAVObject>>*>(data.address());
 		}
 	};
 	static_assert(std::is_empty_v<BSPreCulledObjects>);

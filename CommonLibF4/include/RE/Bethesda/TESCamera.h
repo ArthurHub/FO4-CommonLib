@@ -16,6 +16,9 @@
 
 namespace RE
 {
+	class BGSCameraShotContext;
+	class DialogueResponse;
+
 	class ImageSpaceModifierInstanceForm;
 	class BGSCameraShot;
 	class BGSCameraPath;
@@ -245,6 +248,42 @@ namespace RE
 			using func_t = decltype(&DialogueCameraState::UpdateActorsAndAction);
 			static REL::Relocation<func_t> func{ REL::RelocationID(24497, 2214898) };  // VR: tested
 			return func(this, a_scene);
+		}
+
+		/**
+		 * What the dialogue's camera shots share: the camera, the actors and the shot. Its class isn't mapped.
+		 */
+		[[nodiscard]] static BGSCameraShotContext*& GetShotContext()
+		{
+			static REL::Relocation<BGSCameraShotContext**> data{ REL::VariantID(1982, 2661785, 0x3712AE0) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The response the camera was last chosen for.
+		 */
+		[[nodiscard]] static DialogueResponse*& GetCurrentResponse()
+		{
+			static REL::Relocation<DialogueResponse**> data{ REL::VariantID(268134, 2693715, 0x5AB9E30, 4801007) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The seconds left in which a new line doesn't change the camera, counted down each frame.
+		 */
+		[[nodiscard]] static float& GetShortLineTime()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(430957, 2693698, 0x5AB9D6C, 4800990) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The timer of the player's delayed response, -1 when none runs.
+		 */
+		[[nodiscard]] static float& GetPlayerResponseDelay()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(546747, 2663480, 0x37759FC) };  // VR: checked
+			return *data;
 		}
 
 		// members
@@ -807,6 +846,24 @@ namespace RE
 			using func_t = decltype(&PlayerCamera::StopIronSightsMode);
 			static REL::Relocation<func_t> func{ REL::VariantID(636194, 2248371, 0x12CCDE0) };  // VR: checked
 			return func(this);
+		}
+
+		/**
+		 * The strength of the camera's shake, 0 when it is still (ShakeCamera).
+		 */
+		[[nodiscard]] static float& GetShakeStrength()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(18401, 2693612, 0x5AB95D0, 4800904) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The seconds the camera's shake has left.
+		 */
+		[[nodiscard]] static float& GetShakeTime()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(919530, 2693613, 0x5AB95D4, 4800905) };  // VR: checked
+			return *data;
 		}
 
 		// members

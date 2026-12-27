@@ -496,6 +496,24 @@ namespace RE
 				return func(this, a_lights, a_scene, a_needsSetup);
 			}
 
+			/**
+			 * The lock of GetRenderers.
+			 */
+			[[nodiscard]] static BSReadWriteLock& GetRenderersLock()
+			{
+				static REL::Relocation<BSReadWriteLock*> data{ REL::VariantID(778095, 2696454, 0x5AC8C00, 4803745) };  // VR: checked
+				return *data;
+			}
+
+			/**
+			 * Every renderer there is, which Create adds to and Release takes from. Read it under GetRenderersLock.
+			 */
+			[[nodiscard]] static BSTArray<Renderer*>& GetRenderers()
+			{
+				static REL::Relocation<BSTArray<Renderer*>*> data{ REL::VariantID(996993, 2696455, 0x5AC8C08, 4803746) };  // VR: checked
+				return *data;
+			}
+
 			// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 			BSFixedString unk000;  // VR 000

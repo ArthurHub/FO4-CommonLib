@@ -9,6 +9,8 @@
 
 namespace RE
 {
+	class EffectItem;
+
 	class ActorValueOwner;
 	namespace MagicSystem
 	{
@@ -214,6 +216,15 @@ namespace RE
 			using func_t = decltype(&MagicItem::Preload);
 			static REL::Relocation<func_t> func{ REL::RelocationID(68426, 2189833) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * The effect that is loaded now. Null outside LoadEffectItemList.
+		 */
+		[[nodiscard]] static EffectItem*& GetCurrentLoadEffect()
+		{
+			static REL::Relocation<EffectItem**> data{ REL::VariantID(902242, 2688964, 0x5931FB0, 4796254) };  // VR: checked
+			return *data;
 		}
 
 		// members

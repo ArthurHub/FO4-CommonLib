@@ -396,6 +396,16 @@ namespace RE
 			return func(this, a_visible);
 		}
 
+		/**
+		 * The lens of the scope that is looked through, or null: the effect shader draws the scope's picture on this
+		 * geometry. Null on flat.
+		 */
+		[[nodiscard]] static NiPointer<BSGeometry>& GetLensVR()
+		{
+			static REL::Relocation<NiPointer<BSGeometry>*> data{ REL::VariantID(0, 0, 0x689B440) };  // VR: checked
+			return *data;
+		}
+
 		// members
 		std::uint64_t unk38[10];  // 38
 	};

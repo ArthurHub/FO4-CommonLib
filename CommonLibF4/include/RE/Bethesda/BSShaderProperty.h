@@ -656,6 +656,15 @@ namespace RE
 		}
 
 	public:
+		/**
+		 * Whether effect geometry may take the light of the lights near it. Read as its passes are made.
+		 */
+		[[nodiscard]] static bool& GetLocalLightEnable()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(121466, 2677717, 0x391A858, 4784385) };  // VR: checked
+			return *data;
+		}
+
 		// members
 		BSParticleShaderCubeEmitter* envCubeEmitter;     // 70
 		NiColor*                     externalEmitColor;  // 78

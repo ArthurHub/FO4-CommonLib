@@ -354,6 +354,15 @@ namespace RE
 	public:
 		~BGSEquipIndex() noexcept {}  // NOLINT(modernize-use-equals-default)
 
+		/**
+		 * The index the engine takes where nothing says another: 0, the right hand.
+		 */
+		[[nodiscard]] static BGSEquipIndex& GetDefault()
+		{
+			static REL::Relocation<BGSEquipIndex*> data{ REL::VariantID(1148511, 2690436, 0x59444C8, 4797725) };  // VR: checked
+			return *data;
+		}
+
 		// members
 		std::uint32_t index;  // 0
 	};

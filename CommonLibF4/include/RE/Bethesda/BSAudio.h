@@ -1,6 +1,8 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "REX/W32/X3DAUDIO.h"
@@ -136,6 +138,55 @@ namespace RE
 		{
 			static REL::Relocation<BSXAudio2Audio**> singleton{ REL::RelocationID(1345596, 2703146) };  // VR: tested
 			return *singleton;
+		}
+
+		/**
+		 * A voice that listens to the level of the sounds sent to it.
+		 */
+		struct XAudio2Monitor
+		{
+		public:
+			// members
+			REX::W32::IUnknown*             effectAPO;  // 00 - the effect that measures the level
+			REX::W32::IXAudio27SubmixVoice* voice;      // 08
+		};
+		static_assert(sizeof(XAudio2Monitor) == 0x10);
+
+		/**
+		 * The monitors that listen to a sound's level, by the ID CreateMonitor gave; a released one is empty. Read them
+		 * under GetMonitorLock.
+		 */
+		[[nodiscard]] static BSTSmallArray<XAudio2Monitor, 8>& GetActiveMonitors()
+		{
+			static REL::Relocation<BSTSmallArray<XAudio2Monitor, 8>*> data{ REL::VariantID(65846, 2666254, 0x387E6D0) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The released monitors, which CreateMonitor uses again.
+		 */
+		[[nodiscard]] static BSTSmallArray<XAudio2Monitor, 8>& GetInactiveMonitors()
+		{
+			static REL::Relocation<BSTSmallArray<XAudio2Monitor, 8>*> data{ REL::VariantID(850059, 2666257, 0x387E760) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The lock of GetActiveMonitors and GetInactiveMonitors.
+		 */
+		[[nodiscard]] static BSSpinLock& GetMonitorLock()
+		{
+			static REL::Relocation<BSSpinLock*> data{ REL::VariantID(1000104, 2703125, 0x5B6E038) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The speed of sound the 3D audio starts with, 24041.56 units a second. A constant.
+		 */
+		[[nodiscard]] static const float& GetDefaultSpeedOfSound()
+		{
+			static REL::Relocation<const float*> data{ REL::VariantID(207777, 207777, 0x2E4B780, 4563742) };  // VR: checked
+			return *data;
 		}
 
 		// members

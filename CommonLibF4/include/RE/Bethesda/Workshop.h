@@ -1536,6 +1536,82 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(552874, 2195191) };  // VR: checked
 			return func(a_workshop, a_item, a_notSelectable);
 		}
+
+		/**
+		 * Whether the item that is placed snaps to another one. The snap sound plays when it becomes true.
+		 */
+		[[nodiscard]] inline bool& GetPlacementSnapped()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(1237814, 2689869, 0x59414C1, 4797129) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Whether the item that is placed is moved by itself while the player stands still (CheckFreeMovePosition keeps it
+		 * in reach).
+		 */
+		[[nodiscard]] inline bool& GetFreeMove()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(1504022, 2689845, 0x59414E4, 4797137) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The status this frame's placement checks found. Update copies it to CurrentPlacementStatus and tells the menu
+		 * when they differ.
+		 */
+		[[nodiscard]] inline PlacementStatusValue& GetNextPlacementStatus()
+		{
+			static REL::Relocation<PlacementStatusValue*> data{ REL::VariantID(140777, 2689853, 0x59414F1, 4797145) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The item's turn about the vertical against the player's view, in radians.
+		 */
+		[[nodiscard]] inline float& GetPlacementAngle()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(348358, 2689864, 0x5941508, 4797155) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * How far in front of the player the item is held, in game units.
+		 */
+		[[nodiscard]] inline float& GetPlacementDistance()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(1302358, 2689966, 0x5941D24, 4797254) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * What tells the workshop's sinks in FO4VR which reference the primary wand points at. The game makes it when it
+		 * is first used: register with RegisterForPrimaryPickRefChangeEventVR.
+		 */
+		[[nodiscard]] inline BSTEventSource<PrimaryPickRefUpdateEvent>& GetPrimaryPickRefEventSourceVR()
+		{
+			static REL::Relocation<BSTEventSource<PrimaryPickRefUpdateEvent>*> data{ REL::VariantID(0, 0, 0x5942BD0) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * How far from the player the workshop finds an item to edit, 600 units. The game sets it when it first looks for
+		 * one. FO4VR sets it anew each time: 1200, or 600 for a part of the items.
+		 */
+		[[nodiscard]] inline float& GetEditItemReach()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(437786, 2690271, 0x5942E8C, 4797560) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The same for the power generator the player looks at, 600 units.
+		 */
+		[[nodiscard]] inline float& GetPowerGeneratorReach()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(195638, 2690276, 0x5942EA0, 4797565) };  // VR: checked
+			return *data;
+		}
 	}
 
 	namespace SplineUtils

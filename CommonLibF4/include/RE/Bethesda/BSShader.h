@@ -370,6 +370,15 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSDFPrePassShader };
 		static constexpr auto VTABLE{ VTABLE::BSDFPrePassShader };
 
+		/**
+		 * The shader of the deferred pass' geometry.
+		 */
+		[[nodiscard]] static BSDFPrePassShader* GetSingleton()
+		{
+			static REL::Relocation<BSDFPrePassShader**> data{ REL::VariantID(363334, 2712985, 0x6886DA0) };  // VR: checked
+			return *data;
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 #else
@@ -431,6 +440,15 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::BSFaceCustomizationShader };
 		static constexpr auto VTABLE{ VTABLE::BSFaceCustomizationShader };
+
+		/**
+		 * The width and the height of the texture the face tints are drawn into, two numbers.
+		 */
+		[[nodiscard]] static std::uint32_t* GetTintTextureSize()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1307816, 2666739, 0x38AC250) };  // VR: checked
+			return data.get();
+		}
 
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)

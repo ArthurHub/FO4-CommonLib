@@ -4,6 +4,7 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/NetImmerse/NiAVObject.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
@@ -106,6 +107,34 @@ namespace RE
 			using func_t = decltype(&BSFaceGenManager::OverrideHeadPartTextures);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1158923, 2209306) };  // VR: tested
 			return func(this, a_textureSet, a_property, a_slot, a_unk4);
+		}
+
+		/**
+		 * The actor base the character menu shows a woman with. The face functions put it in the place of the player's.
+		 */
+		[[nodiscard]] static TESNPC* GetFemaleDummyNPC()
+		{
+			static REL::Relocation<TESNPC**> data{ REL::VariantID(579951, 2692123, 0x5A3C418, 4799415) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The actor base the character menu shows a man with.
+		 */
+		[[nodiscard]] static TESNPC* GetMaleDummyNPC()
+		{
+			static REL::Relocation<TESNPC**> data{ REL::VariantID(626647, 2692121, 0x5A3C3E0, 4799413) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The face morphs' strength of each actor base whose intensity isn't 1. 1.10.984 and later don't have it (address
+		 * 0 there).
+		 */
+		[[nodiscard]] static BSTHashMap<TESNPC*, float>& GetMorphIntensities()
+		{
+			static REL::Relocation<BSTHashMap<TESNPC*, float>*> data{ REL::VariantID(993772, 0, 0x373CCF0) };  // VR: checked
+			return *data;
 		}
 
 		// members

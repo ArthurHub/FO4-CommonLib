@@ -497,6 +497,71 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(906805, 2226961, 0xCD5BD0) };  // VR: checked
 			return func(a_sound);
 		}
+
+		/**
+		 * How many open menus pause the game's sounds.
+		 */
+		[[nodiscard]] inline std::uint32_t& GetMenuPauseCount()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(64940, 2697566, 0x5ACD700, 4804941) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * How many open loading menus pause sounds. 1.10.984 and later don't have it (address 0 there).
+		 */
+		[[nodiscard]] inline std::uint32_t& GetLoadingMenuPauseCount()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(965675, 0, 0x5ACD704) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * How many open menus pause the radio (QRadioCategoryPaused).
+		 */
+		[[nodiscard]] inline std::uint32_t& GetRadioPauseCount()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(284247, 2697567, 0x5ACD708, 4804942) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The milliseconds the sounds take to fade as a menu pauses them.
+		 */
+		[[nodiscard]] inline std::uint16_t& GetMenuPauseFadeOutTime()
+		{
+			static REL::Relocation<std::uint16_t*> data{ REL::VariantID(1185185, 2697569, 0x5ACD70C, 4804944) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The milliseconds the sounds take to come back.
+		 */
+		[[nodiscard]] inline std::uint16_t& GetMenuPauseFadeInTime()
+		{
+			static REL::Relocation<std::uint16_t*> data{ REL::VariantID(503671, 2697570, 0x5ACD710, 4804945) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * While it is above 0, UpdateRegionSounds does nothing.
+		 */
+		[[nodiscard]] inline std::int32_t& GetRegionSoundBlockCount()
+		{
+			static REL::Relocation<std::int32_t*> data{ REL::VariantID(653397, 2697557, 0x5ACD780, 4804932) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The sound categories that pause while a menu that pauses the game's sounds is open (GetRadioPauseCount counts
+		 * the menus).
+		 */
+		[[nodiscard]] inline BSTSet<BGSSoundCategory*>& GetMenuPausedCategories()
+		{
+			// the game's code points 8 bytes into it
+			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(1183074, 2663854, 0x37BFE10), -0x8 };  // VR: checked
+			return *reinterpret_cast<BSTSet<BGSSoundCategory*>*>(data.address());
+		}
 	}
 
 	namespace TESAudio::DuckingMgmt

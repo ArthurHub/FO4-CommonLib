@@ -418,6 +418,15 @@ namespace RE
 		 */
 		[[nodiscard]] std::span<float, 4> GetSplitDistances() noexcept { return REL::RelocateMember<float[4]>(this, 0x250, 0x240); }
 
+		/**
+		 * The cosine of the angle the light may turn before UpdateCamerasI moves the cascades with it.
+		 */
+		[[nodiscard]] static float& GetDirectionChangeCosine()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(84894, 2678313, 0x392BA00, 4784981) };  // VR: checked
+			return *data;
+		}
+
 		// members
 		NiPoint3A                     acceptedDirection;      // 200 (VR 1F0)
 		NiPoint3A                     priorDirection;         // 210

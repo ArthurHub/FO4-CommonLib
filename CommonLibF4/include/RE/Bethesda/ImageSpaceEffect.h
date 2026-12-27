@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiTArray.h"
 
 namespace RE
@@ -585,6 +586,24 @@ namespace RE
 			using func_t = decltype(&ImageSpaceEffectVatsTarget::ClearOverrideColor);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1187937, 2317987) };  // VR: tested
 			return func();
+		}
+
+		/**
+		 * Whether the highlight has the override color (SetOverrideColor).
+		 */
+		[[nodiscard]] static bool& GetOverrideColorActive()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(384369, 2712810, 0x6885B4C) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The highlight's color while GetOverrideColorActive is true.
+		 */
+		[[nodiscard]] static NiColor& GetOverrideColor()
+		{
+			static REL::Relocation<NiColor*> data{ REL::VariantID(1285265, 2712811, 0x6885B50) };  // VR: checked
+			return *data;
 		}
 
 		// members

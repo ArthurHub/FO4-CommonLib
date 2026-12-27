@@ -5,6 +5,12 @@
 
 namespace RE
 {
+	namespace BSGraphics
+	{
+		class PixelShader;
+		class VertexShader;
+	}
+
 	/**
 	 * The engine's Bink video player: the main menu's background loop, the Pip-Boy's S.P.E.C.I.A.L. videos and
 	 * Papyrus' Game.PlayBink. Its size differs by runtime (0x38 bytes on 1.10.163 and VR, 0x58 on 1.10.984+), so it declares
@@ -308,6 +314,42 @@ namespace RE
 			using func_t = decltype(&MoviePlayer::RequestStop);
 			static REL::Relocation<func_t> func{ REL::VariantID(1480257, 2300565, 0x250E650) };  // VR: checked
 			return func(this);
+		}
+
+		/**
+		 * The vertex shader every movie is drawn with, made with the first one.
+		 */
+		[[nodiscard]] static BSGraphics::VertexShader*& GetVertexShader()
+		{
+			static REL::Relocation<BSGraphics::VertexShader**> data{ REL::VariantID(67091, 2710692, 0x65F4DD8) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The pixel shader every movie is drawn with, made with the first one.
+		 */
+		[[nodiscard]] static BSGraphics::PixelShader*& GetPixelShader()
+		{
+			static REL::Relocation<BSGraphics::PixelShader**> data{ REL::VariantID(286285, 2710693, 0x65F4DE0) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The compiled vertex shader inside the exe.
+		 */
+		[[nodiscard]] static const std::uint8_t* GetVertexShaderData()
+		{
+			static REL::Relocation<const std::uint8_t*> data{ REL::VariantID(571231, 2384579, 0x3073960) };  // VR: checked
+			return data.get();
+		}
+
+		/**
+		 * The compiled pixel shader inside the exe.
+		 */
+		[[nodiscard]] static const std::uint8_t* GetPixelShaderData()
+		{
+			static REL::Relocation<const std::uint8_t*> data{ REL::VariantID(716718, 2384580, 0x3073BE0) };  // VR: checked
+			return data.get();
 		}
 
 		// members

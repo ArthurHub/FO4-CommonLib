@@ -7,6 +7,9 @@
 
 namespace RE
 {
+	class NiCamera;
+	class BSIStream;
+
 	class BSShader;
 	class BSShaderAccumulator;
 	class BSGeometry;
@@ -305,6 +308,25 @@ namespace RE
 			using func_t = decltype(&BSShaderManager::SetLoadedRange);
 			static REL::Relocation<func_t> func{ REL::VariantID(864616, 2316561, 0x27AE360) };  // VR: checked
 			return func(a_range);
+		}
+
+		/**
+		 * The open shader package, ShadersFX/Shaders<number>.fxp, while the shaders are loaded from it.
+		 */
+		[[nodiscard]] static BSIStream*& GetShaderPackageStream()
+		{
+			static REL::Relocation<BSIStream**> data{ REL::VariantID(1160120, 2713313, 0x689B5D0) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The camera of the pass that is drawn now, which the image space effects and the shaders read. FO4VR has no such
+		 * global (address 0 there): the same code takes the camera of DrawWorld.
+		 */
+		[[nodiscard]] static NiCamera*& GetCamera()
+		{
+			static REL::Relocation<NiCamera**> data{ REL::VariantID(543218, 2712461, 0) };  // VR: broken (VR has none)
+			return *data;
 		}
 	};
 }

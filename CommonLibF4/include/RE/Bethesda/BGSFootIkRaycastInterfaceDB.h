@@ -16,6 +16,15 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSFootIkRaycastInterfaceDB };
 		static constexpr auto VTABLE{ VTABLE::BGSFootIkRaycastInterfaceDB };
 
+		/**
+		 * The game's one, or null before it is made.
+		 */
+		[[nodiscard]] static BGSFootIkRaycastInterfaceDB* GetSingleton()
+		{
+			static REL::Relocation<BGSFootIkRaycastInterfaceDB**> data{ REL::VariantID(1127541, 2690997, 0x5A38C30, 4798290) };  // VR: checked
+			return *data;
+		}
+
 		// members
 		std::uint8_t unk09[0x4F];  // 09
 	};

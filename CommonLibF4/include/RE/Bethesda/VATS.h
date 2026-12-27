@@ -459,6 +459,15 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1415367, 2194809) };  // VR: tested
 			return func();
 		}
+
+		/**
+		 * The highlighted targets, behind a lock that AddTarget, RemoveTarget and ClearTargets take.
+		 */
+		[[nodiscard]] inline BSTArray<BSTSmartPointer<VatsEffectTarget>>& GetTargets()
+		{
+			static REL::Relocation<BSTArray<BSTSmartPointer<VatsEffectTarget>>*> data{ REL::VariantID(385501, 2689806, 0x59413B8, 4797095) };  // VR: checked
+			return *data;
+		}
 	}
 
 	namespace VATSEvents

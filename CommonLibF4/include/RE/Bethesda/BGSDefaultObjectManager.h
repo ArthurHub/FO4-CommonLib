@@ -582,4 +582,27 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(BGSDefaultObject) == 0x38);
+
+	// Default objects with a static object of their own in the exe.
+	namespace DefaultObjects
+	{
+		/**
+		 * The default object PipboyCleanObject_DO, the cleaned Pip-Boy.
+		 */
+		[[nodiscard]] inline BGSDefaultObject* GetPipboyClean()
+		{
+			static REL::Relocation<BGSDefaultObject*> data{ REL::VariantID(334585, 2692464, 0x5A3E2B8, 4799756) };  // VR: checked
+			return data.get();
+		}
+
+		/**
+		 * The default object VATSLongBurstKeyword: the keyword of the weapons that fire more rounds in a VATS attack, as
+		 * the minigun does.
+		 */
+		[[nodiscard]] inline BGSDefaultObject* GetVATSLongBurst()
+		{
+			static REL::Relocation<BGSDefaultObject*> data{ REL::VariantID(477389, 2692392, 0x5A3DAD8, 4799684) };  // VR: checked
+			return data.get();
+		}
+	}
 }

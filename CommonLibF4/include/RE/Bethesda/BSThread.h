@@ -162,6 +162,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(556439, 2227608) };  // VR: tested
 			return func(a_unk1);
 		}
+
+		/**
+		 * How many threads the frame's job lists are divided among, 6. 1.10.984 and later have the 6 in the code (address
+		 * 0 there).
+		 */
+		[[nodiscard]] static std::uint32_t& GetThreadCount()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(212659, 0, 0x5ACE438) };  // VR: checked
+			return *data;
+		}
 	};
 
 	/**

@@ -87,5 +87,16 @@ namespace RE
 			ChunkDesc     chunks[4];   // ??
 			BSFixedString streamName;  // ??
 		};
+
+		class Manager;
+
+		/**
+		 * The thread that reads the streamed textures. Made at the start, one for the game.
+		 */
+		[[nodiscard]] inline Manager* GetManager()
+		{
+			static REL::Relocation<Manager**> data{ REL::VariantID(1467591, 2704215, 0x6057270) };  // VR: checked
+			return *data;
+		}
 	}
 }

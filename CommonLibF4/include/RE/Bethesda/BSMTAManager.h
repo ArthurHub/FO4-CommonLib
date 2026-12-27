@@ -6,6 +6,8 @@
 
 namespace RE
 {
+	class BSShaderAccumulator;
+
 	class BSRenderPass;
 
 	struct PersistentPassList
@@ -186,5 +188,23 @@ namespace RE
 			std::uint32_t                   registerGeometryGroupPassCount;  // 34
 		};
 		static_assert(sizeof(RegisterObjectTask) == 0x38);
+
+		/**
+		 * The accumulator the threads fill. Null outside the threaded accumulation.
+		 */
+		[[nodiscard]] inline BSShaderAccumulator*& GetShaderAccumulator()
+		{
+			static REL::Relocation<BSShaderAccumulator**> data{ REL::VariantID(1301235, 2712963, 0x6886C70) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The registrations the threads could not do themselves, which RegisterObjects works off.
+		 */
+		[[nodiscard]] inline BSTArray<RegisterObjectTask>& GetProxyRegisterObjectTasks()
+		{
+			static REL::Relocation<BSTArray<RegisterObjectTask>*> data{ REL::VariantID(377203, 2712969, 0x6886C90) };  // VR: checked
+			return *data;
+		}
 	}
 }

@@ -731,6 +731,25 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::TESDataHandler__ArchiveRegistrationListener };
 		static constexpr auto VTABLE{ VTABLE::TESDataHandler__ArchiveRegistrationListener };
+
+		/**
+		 * The streams of the registered archives by their names. Read it under GetArchivesLock.
+		 */
+		[[nodiscard]] static BSTHashMap<BSFixedString, BSTSmartPointer<BSResource::Stream>>& GetArchives()
+		{
+			// the game's code points 8 bytes into it
+			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(21567, 2661344, 0x36FB8E8), -0x8 };  // VR: checked
+			return *reinterpret_cast<BSTHashMap<BSFixedString, BSTSmartPointer<BSResource::Stream>>*>(data.address());
+		}
+
+		/**
+		 * The lock of GetArchives.
+		 */
+		[[nodiscard]] static BSSpinLock& GetArchivesLock()
+		{
+			static REL::Relocation<BSSpinLock*> data{ REL::VariantID(827927, 2689123, 0x59351C4, 4796409) };  // VR: checked
+			return *data;
+		}
 	};
 	static_assert(sizeof(TESDataHandler::ArchiveRegistrationListener) == 0x8);
 

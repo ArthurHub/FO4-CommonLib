@@ -122,6 +122,17 @@ namespace RE
 			return func(this, a_group, a_state, a_alphaBlend);
 		}
 
+		using RegisterObjectFunc_t = bool (*)(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4);
+
+		/**
+		 * The table of the functions that sort a geometry into passes, one for each render mode (the accumulator's).
+		 */
+		[[nodiscard]] static RegisterObjectFunc_t** GetRegisterObjectFuncs()
+		{
+			static REL::Relocation<RegisterObjectFunc_t**> data{ REL::VariantID(1279938, 2712707, 0x6879860) };  // VR: checked
+			return data.get();
+		}
+
 		// members
 		PassGroup                                                  groups[GROUP_COUNT];       // 0018
 		BSTArray<void*>                                            unkF5E8;                   // F5E8
@@ -246,6 +257,17 @@ namespace RE
 			using func_t = decltype(&BSShaderAccumulator::RenderAllBatches);
 			static REL::Relocation<func_t> func{ REL::VariantID(703478, 2317893, 0) };  // VR: broken (VR has none)
 			return func(this);
+		}
+
+		using RegisterObjectFunc_t = bool (*)(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4);
+
+		/**
+		 * The table of the functions that sort a geometry into passes, one for each render mode (the accumulator's).
+		 */
+		[[nodiscard]] static RegisterObjectFunc_t** GetRegisterObjectFuncs()
+		{
+			static REL::Relocation<RegisterObjectFunc_t**> data{ REL::VariantID(1279938, 2712707, 0x6879860) };  // VR: checked
+			return data.get();
 		}
 
 		// members

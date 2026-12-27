@@ -14,6 +14,11 @@
 
 namespace RE
 {
+	class BSGeometrySegmentData;
+	class NiAlphaProperty;
+	class NiTexture;
+	class NiTransform;
+
 	class BSIStream;
 	enum class DXGI_MODE_SCALING;
 	enum class DXGI_MODE_SCANLINE_ORDER;
@@ -2652,6 +2657,131 @@ namespace RE
 			using func_t = decltype(&RegisterD3DTexture);
 			static REL::Relocation<func_t> func{ REL::RelocationID(788672, 2277287) };  // VR: tested
 			return func(a_texture);
+		}
+
+		/**
+		 * One opaque draw of the depth pass (GetZPrePassDraws).
+		 */
+		struct ZPrePassDrawData
+		{
+		public:
+			// members
+			TriShape*              shape;      // 00
+			const NiTransform*     world;      // 08
+			BSGeometrySegmentData* segments;   // 10 - or null: the whole shape is drawn
+			std::uint32_t          unk18;      // 18 - from the pass' technique field; the index count of a draw without segments
+			std::uint16_t          cullMode;   // 1C - 0 for a two-sided surface, else 1
+			std::uint16_t          depthBias;  // 1E
+		};
+		static_assert(sizeof(ZPrePassDrawData) == 0x20);
+
+		/**
+		 * One alpha tested draw of the depth pass (GetAlphaTestZPrePassDraws).
+		 */
+		struct AlphaTestZPrePassDrawData :
+			public ZPrePassDrawData  // 00
+		{
+		public:
+			// members
+			NiTexture*       diffuse;    // 20
+			NiAlphaProperty* alpha;      // 28
+			float            uv[4];      // 30 - the texture coordinates' offset and scale
+			std::uint32_t    clampMode;  // 40 - of the texture
+		};
+		static_assert(sizeof(AlphaTestZPrePassDrawData) == 0x48);
+
+		/**
+		 * How many entries of GetZPrePassDraws are in use this frame. It can count past the 16,384 there are: the ones
+		 * past them are not kept.
+		 */
+		[[nodiscard]] inline std::uint32_t& GetZPrePassDrawCount()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(844802, 2704458, 0x60F3D10) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * How many entries of GetFirstPersonZPrePassDraws are in use this frame. It can count past the 16,384 there are:
+		 * the ones past them are not kept.
+		 */
+		[[nodiscard]] inline std::uint32_t& GetFirstPersonZPrePassDrawCount()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(163482, 2704459, 0x60F3D14) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * How many entries of GetAlphaTestZPrePassDraws are in use this frame. It can count past the 16,384 there are: the
+		 * ones past them are not kept.
+		 */
+		[[nodiscard]] inline std::uint32_t& GetAlphaTestZPrePassDrawCount()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1064092, 2704460, 0x60F3D18) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * How many entries of GetFirstPersonAlphaTestZPrePassDraws are in use this frame. It can count past the 16,384
+		 * there are: the ones past them are not kept.
+		 */
+		[[nodiscard]] inline std::uint32_t& GetFirstPersonAlphaTestZPrePassDrawCount()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(382658, 2704461, 0x60F3D1C) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The 16,384 entries of the depth pass' opaque draws.
+		 */
+		[[nodiscard]] inline ZPrePassDrawData* GetZPrePassDraws()
+		{
+			static REL::Relocation<ZPrePassDrawData*> data{ REL::VariantID(1503321, 2704464, 0x60F3D30) };  // VR: checked
+			return data.get();
+		}
+
+		/**
+		 * The same for the first person's.
+		 */
+		[[nodiscard]] inline ZPrePassDrawData* GetFirstPersonZPrePassDraws()
+		{
+			static REL::Relocation<ZPrePassDrawData*> data{ REL::VariantID(548629, 2704465, 0x6173D30) };  // VR: checked
+			return data.get();
+		}
+
+		/**
+		 * The 16,384 entries of the depth pass' alpha tested draws.
+		 */
+		[[nodiscard]] inline AlphaTestZPrePassDrawData* GetAlphaTestZPrePassDraws()
+		{
+			static REL::Relocation<AlphaTestZPrePassDrawData*> data{ REL::VariantID(297801, 2704578, 0x623E700) };  // VR: checked
+			return data.get();
+		}
+
+		/**
+		 * The same for the first person's.
+		 */
+		[[nodiscard]] inline AlphaTestZPrePassDrawData* GetFirstPersonAlphaTestZPrePassDraws()
+		{
+			static REL::Relocation<AlphaTestZPrePassDrawData*> data{ REL::VariantID(919131, 2704589, 0x635E700) };  // VR: checked
+			return data.get();
+		}
+
+		/**
+		 * How many merged instance draws the depth pass has this frame.
+		 */
+		[[nodiscard]] inline std::uint32_t& GetMergeInstancedZPrePassDrawCount()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1283533, 2704462, 0x60F3D20) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * How many alpha tested merged instance draws the depth pass has this frame.
+		 */
+		[[nodiscard]] inline std::uint32_t& GetMergeInstancedAlphaTestZPrePassDrawCount()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(602241, 2704463, 0x60F3D24) };  // VR: checked
+			return *data;
 		}
 	};
 

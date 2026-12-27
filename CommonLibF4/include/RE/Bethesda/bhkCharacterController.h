@@ -1333,6 +1333,15 @@ namespace RE
 			return func(a_world, a_bodyId);
 		}
 
+		/**
+		 * The material of the bumper's shape: the CRC of the name CharacterBumper. InitSDM sets it.
+		 */
+		[[nodiscard]] static std::uint32_t& GetBumperMaterial()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1232984, 2704804, 0x65A4F44) };  // VR: checked
+			return *data;
+		}
+
 		// members
 		hkVector4f                                                             forwardVec;                 // 140
 		hkStepInfo                                                             stepInfo;                   // 150

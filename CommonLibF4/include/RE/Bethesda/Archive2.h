@@ -671,6 +671,17 @@ namespace RE::BSResource::Archive2
 		}
 	};
 	static_assert(sizeof(AsyncReaderStream) == 0x38);
+
+	class Manager;
+
+	/**
+	 * The index of the general archives (GNRL) and what reads them. Made at the start, one for the game.
+	 */
+	[[nodiscard]] inline Manager* GetManager()
+	{
+		static REL::Relocation<Manager**> data{ REL::VariantID(455726, 2703380, 0x5C5E928) };  // VR: checked
+		return *data;
+	}
 }
 
 namespace RE::BSResource

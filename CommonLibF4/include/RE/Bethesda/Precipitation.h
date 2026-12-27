@@ -127,6 +127,16 @@ namespace RE
 			return func(this, a_delta);
 		}
 
+		/**
+		 * The 16 numbers of the matrix that takes a place in the world to the precipitation map. FO4VR has no such global
+		 * (address 0 there).
+		 */
+		[[nodiscard]] static float* GetOcclusionMatrix()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(817636, 2713095, 0) };  // VR: broken (VR has none)
+			return data.get();
+		}
+
 		// members
 		std::uint8_t                   unk08[0x48];           // 08
 		NiPointer<NiCamera>            occlusionCamera;       // 50 - the camera of the map of what shelters from the rain

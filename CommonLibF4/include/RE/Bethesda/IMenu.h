@@ -1538,6 +1538,15 @@ namespace RE
 			return func();
 		}
 
+		/**
+		 * What the console's pick hit when it has no reference. CalculateConsolePickRefs clears it.
+		 */
+		[[nodiscard]] static NiPointer<NiAVObject>& GetPicked3D()
+		{
+			static REL::Relocation<NiPointer<NiAVObject>*> data{ REL::VariantID(1533513, 2701394, 0x5B3CC48) };  // VR: checked
+			return *data;
+		}
+
 		// members
 		Rumble::AutoRumblePause* rumbleLock;  // E0
 		bool                     minimized;   // E8
@@ -2421,6 +2430,15 @@ namespace RE
 			using func_t = decltype(&PipboyMenu::RefreshMapMarkers);
 			static REL::Relocation<func_t> func{ REL::VariantID(434114, 2224187, 0xBA20E0) };  // VR: tested
 			return func(this, a_markerID);
+		}
+
+		/**
+		 * The page the Pip-Boy shows, counted from 0: STAT, INV, DATA, MAP, RADIO.
+		 */
+		[[nodiscard]] static std::uint32_t& GetCurrentPage()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1287022, 2696944, 0x5AC9F54, 4804316) };  // VR: checked
+			return *data;
 		}
 
 		// members
@@ -3720,6 +3738,24 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * When the lock gave way, in milliseconds since the system's start; 0 while it hasn't.
+		 */
+		[[nodiscard]] static std::uint64_t& GetUnlockTime()
+		{
+			static REL::Relocation<std::uint64_t*> data{ REL::VariantID(970683, 2701602, 0x5B3D298) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The reference whose lock is picked, or null.
+		 */
+		[[nodiscard]] static TESObjectREFR*& GetTarget()
+		{
+			static REL::Relocation<TESObjectREFR**> data{ REL::VariantID(1190207, 2701603, 0x5B3D290) };  // VR: checked
+			return *data;
+		}
+
 		// members
 		NiMatrix3             origPickRotate;           // 0E0
 		NiPoint3              origPickTranslate;        // 110
@@ -4758,6 +4794,15 @@ namespace RE
 			using func_t = decltype(&BookMenu::AnimatePageFlip);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1370308, 2248513) };  // VR: tested
 			return func(this, a_forward);
+		}
+
+		/**
+		 * The book OpenBookMenu was last called with. It stays after the menu is closed.
+		 */
+		[[nodiscard]] static TESObjectBOOK*& GetBook()
+		{
+			static REL::Relocation<TESObjectBOOK**> data{ REL::VariantID(823300, 2701336, 0x5B3C940) };  // VR: checked
+			return *data;
 		}
 
 		// members

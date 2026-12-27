@@ -34,4 +34,14 @@ namespace RE::ScreenSplatter
 		static REL::Relocation<func_t> func{ REL::VariantID(907893, 2194781, 0x1F25C0) };  // VR: tested
 		return func();
 	}
+
+	/**
+	 * Whether there are splatters at all: bScreenSplatterEnabled as it was when the game started. Update, Activate and
+	 * Clear do nothing without it.
+	 */
+	[[nodiscard]] inline bool& GetEnabled()
+	{
+		static REL::Relocation<bool*> data{ REL::VariantID(1551380, 2689668, 0x5940E40, 4796957) };  // VR: checked
+		return *data;
+	}
 }
