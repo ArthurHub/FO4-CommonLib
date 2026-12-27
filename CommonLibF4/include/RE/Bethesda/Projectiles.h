@@ -20,6 +20,8 @@
 
 namespace RE
 {
+	class CombatController;
+
 	class BGSMaterialType;
 	class CFilter;
 	class TESFaction;

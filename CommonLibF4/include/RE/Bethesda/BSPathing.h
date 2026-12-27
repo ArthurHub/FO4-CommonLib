@@ -1,18 +1,53 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTObjectArena.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/Bethesda/BSTTuple.h"
 #include "RE/Bethesda/Events.h"
 #include "RE/Bethesda/MemoryManager.h"
+#include "RE/Bethesda/Movement.h"
 #include "RE/Bethesda/MovementManager.h"
 #include "RE/Bethesda/NavMesh.h"
+#include "RE/Bethesda/Projectiles.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	struct BSFastNavmeshVertHandle;
+
+	class TESForm;
+
+	class BGSAction;
+	class BGSLoadGameBuffer;
+	class BGSSaveGameBuffer;
+	class BSPathingLOSGridMap;
+	class BSPathingLOSMap;
+	class CombatCoverSearch;
+	class CombatPathingSearchArea;
+	class IMovementPlayIdleResult;
+	class IValidateGoalFunctor;
+	class PathingCell;
+	class TESActorBase;
+	class TESFile;
+	class TESIdleForm;
+	class TESKey;
+	class hknpSphereShape;
+	enum class LANDING_TYPE : std::uint32_t;
+	struct BSPathSmootherPOV;
+	struct ICheckEndReachedFunctor;
+	struct INavmeshSearchFilterSet;
+	struct IPathSmootherRayCast;
+	struct IPathingNodeGenerator;
+	struct ISmoothingRayValidator;
+	struct PathIdleData;
+
 	class CombatNavmeshSearch;
 	class CombatPathBuilder;
 	class bhkWorld;
@@ -607,21 +642,21 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::FindTriangleForLocationWaterFilter };
 		static constexpr auto VTABLE{ VTABLE::FindTriangleForLocationWaterFilter };
 
-		// The engine's constructor; unk1C is whether a_traversal has kCanFloat.
-		FindTriangleForLocationWaterFilter(float a_unk18, REX::EnumSet<BSPathingActorAttributes::TRAVERSAL_TYPE, std::uint8_t> a_traversal, float a_maxAbove, float a_maxBelow) :
+		// The engine's constructor. An actor that can't float isn't put on a triangle under a_waterHeight that is water.
+		FindTriangleForLocationWaterFilter(float a_waterHeight, REX::EnumSet<BSPathingActorAttributes::TRAVERSAL_TYPE, std::uint8_t> a_traversal, float a_maxAbove, float a_maxBelow) :
 			FindTriangleForLocationTraversableFilter(Uninitialized{})
 		{
 			using func_t = FindTriangleForLocationWaterFilter* (*)(FindTriangleForLocationWaterFilter*, float, std::uint8_t, float, float);
 			static REL::Relocation<func_t> func{ REL::RelocationID(509587, 2300687) };  // VR: tested
-			func(this, a_unk18, a_traversal.underlying(), a_maxAbove, a_maxBelow);
+			func(this, a_waterHeight, a_traversal.underlying(), a_maxAbove, a_maxBelow);
 		}
 
 		// override (FindTriangleForLocationTraversableFilter)
 		bool CheckTriangle(const NiPoint3& a_location, const BSNavmesh* a_navmesh, std::uint16_t a_triangle, const NiPoint3& a_onTriangle) const override;  // 01
 
 		// members
-		float unk18;  // 18
-		bool  unk1C;  // 1C
+		float waterHeight;  // 18
+		bool  canFloat;     // 1C - the engine's constructor sets it from the actor's flags
 	};
 	static_assert(sizeof(FindTriangleForLocationWaterFilter) == 0x20);
 
@@ -655,9 +690,9 @@ namespace RE
 		}
 
 		// members
-		FindTriangleForLocationFilterCheckDeltaZ defaultFilter;  // 08 - 180 above, 64 below
-		std::byte                                unk18[0x18];    // 18 - a BSTArray, its element type unknown
-		std::uint64_t                            unk30;          // 30 - a lock, cleared by the constructor
+		FindTriangleForLocationFilterCheckDeltaZ defaultFilter;       // 08 - 180 above, 64 below
+		BSTArray<BSTSmartPointer<BSNavmesh>>     expiredNavmeshes;    // 18
+		BSReadWriteLock                          expiredNavmeshLock;  // 30
 	};
 	static_assert(sizeof(BSPathing) == 0x38);
 
@@ -939,7 +974,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingRequestClosePoint };
 
 		// members
-		std::byte unk140[0x48];  // 140
+		BSTSmartPointer<IValidateGoalFunctor> validGoalFunctor;           // 140
+		BSPathingLocation                     minDistanceLocation;        // 148
+		float                                 minDistance;                // 178
+		float                                 maxDistance;                // 17C
+		bool                                  preferredTrianglesOnly;     // 180
+		bool                                  nonPreferredTrianglesOnly;  // 181
+		bool                                  stochastic;                 // 182
+		bool                                  succeeded;                  // 183
 	};
 	static_assert(sizeof(PathingRequestClosePoint) == 0x188);
 
@@ -963,7 +1005,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingRequestCover };
 
 		// members
-		std::byte unk140[0x40];  // 140
+		NiPoint3      threatLocation;        // 140
+		float         searchRadius;          // 14C - around the start
+		float         sneakHeight;           // 150 - the actor's when it sneaks
+		float         maxHeightDifference;   // 154
+		std::uint32_t maxLocations;          // 158
+		bool          canSneak;              // 15C - cover as high as sneakHeight will do
+		bool          allowBehindThreat;     // 15D
+		bool          reverseThreatSide;     // 15E
+		bool          farthestFirst;         // 15F
+		bool          sortByThreatDistance;  // 160 - by the distance from the threat, not from the place searched
+		bool          requireLean;           // 161
+		NiPoint3      preferredDirection;    // 164
+		NiPoint3      searchLocation;        // 170 - (0, 0, 0): the start
 	};
 	static_assert(sizeof(PathingRequestCover) == 0x180);
 
@@ -975,7 +1029,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingRequestFlee };
 
 		// members
-		std::byte unk140[0x8];  // 140
+		float minFleeDistance;  // 140
 	};
 	static_assert(sizeof(PathingRequestFlee) == 0x148);
 
@@ -987,7 +1041,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingRequestFly };
 
 		// members
-		std::byte unk140[0x20];  // 140
+		ObjectRefHandle  ref;              // 140
+		const BGSAction* action;           // 148
+		float            actionData;       // 150
+		float            heightOffsetMin;  // 154
+		float            heightOffsetMax;  // 158
+		bool             useHeightOffset;  // 15C
 	};
 	static_assert(sizeof(PathingRequestFly) == 0x160);
 
@@ -999,7 +1058,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingRequestFlyAction };
 
 		// members
-		std::byte unk160[0x38];  // 160
+		std::int32_t       actionType;              // 160
+		ObjectRefHandle    target;                  // 164
+		NiPoint3           targetLocation;          // 168
+		const TESIdleForm* entryIdle;               // 178
+		const TESIdleForm* actionIdle;              // 180
+		const TESIdleForm* actionFailedIdle;        // 188
+		bool               disableCollisionChecks;  // 190
+		std::uint32_t      targetCollisionGroup;    // 194
 	};
 	static_assert(sizeof(PathingRequestFlyAction) == 0x198);
 
@@ -1023,7 +1089,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingRequestFlyLand };
 
 		// members
-		std::byte unk160[0x20];  // 160
+		ObjectRefHandle landingRef;                // 160
+		NiPoint3        groundLocation;            // 164
+		LANDING_TYPE    landingType;               // 170
+		float           searchRadius;              // 174
+		float           sphereRadius;              // 178
+		std::uint16_t   maxSearchAttempts;         // 17C
+		bool            searchOverridesGoalAngle;  // 17E
 	};
 	static_assert(sizeof(PathingRequestFlyLand) == 0x180);
 
@@ -1035,7 +1107,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingRequestFlyOrbit };
 
 		// members
-		std::byte unk160[0x8];  // 160
+		float        orbitRadius;     // 160
+		std::int32_t orbitDirection;  // 164
 	};
 	static_assert(sizeof(PathingRequestFlyOrbit) == 0x168);
 
@@ -1056,7 +1129,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingRequestHide };
 
 		// members
-		std::byte unk140[0x38];  // 140
+		BSPathingLocation threatLocation;  // 140
+		float             minDistance;     // 170
 	};
 	static_assert(sizeof(PathingRequestHide) == 0x178);
 
@@ -1068,7 +1142,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingRequestOptimalLocation };
 
 		// members
-		std::byte unk140[0x10];  // 140
+		float innerRadius;  // 140
+		float outerRadius;  // 144
+		float minDistance;  // 148
+		float maxDistance;  // 14C
 	};
 	static_assert(sizeof(PathingRequestOptimalLocation) == 0x150);
 
@@ -1225,7 +1302,7 @@ namespace RE
 	static_assert(sizeof(TeleportPath) == 0x50);
 
 	/**
-	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 * A MovementMessage of the engine's.
 	 */
 	class __declspec(novtable) MovementMessageActorCollision :
 		public MovementMessage  // 00
@@ -1235,7 +1312,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessageActorCollision };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		ActorHandle otherActor;  // 10
 	};
 	static_assert(sizeof(MovementMessageActorCollision) == 0x18);
 
@@ -1251,7 +1328,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessagePathEvent };
 
 		// members
-		std::uint64_t unk10;  // 10
+		BSTSmartPointer<BSPathingRequest> request;  // 10
 	};
 	static_assert(sizeof(MovementMessagePathEvent) == 0x18);
 
@@ -1266,7 +1343,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessageNewPath };
 
 		// members
-		std::uint64_t unk18;  // 18
+		BSTSmartPointer<BSPathingSolution> path;  // 18
 	};
 	static_assert(sizeof(MovementMessageNewPath) == 0x20);
 
@@ -1284,7 +1361,7 @@ namespace RE
 	static_assert(sizeof(MovementMessageUpdateRequestImmediate) == 0x20);
 
 	/**
-	 * A BSPathingDoor of the engine's. Its fields are not mapped.
+	 * A BSPathingDoor of the engine's.
 	 */
 	class __declspec(novtable) PathingDoor :
 		public BSPathingDoor  // 00
@@ -1294,12 +1371,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingDoor };
 
 		// members
-		std::uint8_t unk10[0x68];  // 10
+		std::uint32_t     doorID;     // 10
+		ObjectRefHandle   door;       // 14
+		BSPathingLocation thisSide;   // 18
+		BSPathingLocation otherSide;  // 48
 	};
 	static_assert(sizeof(PathingDoor) == 0x78);
 
 	/**
-	 * A BSPathingCell of the engine's. Its fields are not mapped.
+	 * A BSPathingCell of the engine's.
 	 */
 	class __declspec(novtable) PathingCell :
 		public BSPathingCell  // 00
@@ -1309,12 +1389,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingCell };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		std::uint32_t worldSpaceID;  // 10 - 0 for an interior
+		std::uint32_t cellKey;       // 14 - the interior's form ID; outside, x in the high and y in the low 16 bits
 	};
 	static_assert(sizeof(PathingCell) == 0x18);
 
 	/**
-	 * A BSPathingLockData of the engine's. Its fields are not mapped.
+	 * A BSPathingLockData of the engine's.
 	 */
 	class __declspec(novtable) PathingLockData :
 		public BSPathingLockData  // 00
@@ -1323,16 +1404,35 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::PathingLockData };
 		static constexpr auto VTABLE{ VTABLE::PathingLockData };
 
+		/**
+		 * What opens doors for an actor.
+		 */
+		struct ActorLockData
+		{
+		public:
+			// members
+			TESActorBase* actorBase;      // 00
+			TESKey*       keys[2];        // 08
+			TESKey**      otherKeys;      // 18 - when it has more than two
+			std::uint8_t  otherKeyCount;  // 20
+			bool          hasLockPick;    // 21
+			bool          isAlarmed;      // 22
+			bool          isGuard;        // 23
+		};
+		static_assert(sizeof(ActorLockData) == 0x28);
+
 		// add
 		virtual PathingLockData* Copy();  // 07
 
 		// members
-		std::uint8_t unk10[0x38];  // 10
+		ActorHandle   actor;          // 10
+		ActorLockData lockData;       // 18
+		bool          respectMinUse;  // 40
 	};
 	static_assert(sizeof(PathingLockData) == 0x48);
 
 	/**
-	 * A PathingRequest of the engine's. Its fields are not mapped.
+	 * A PathingRequest of the engine's.
 	 */
 	class __declspec(novtable) PathingRequestClosestGoal :
 		public PathingRequest  // 00
@@ -1344,12 +1444,13 @@ namespace RE
 		class PathBuilder;
 
 		// members
-		std::uint8_t unk140[0x20];  // 140
+		BSTArray<BSPathingLocation> goals;        // 140
+		std::uint32_t               closestGoal;  // 158 - an index into goals
 	};
 	static_assert(sizeof(PathingRequestClosestGoal) == 0x160);
 
 	/**
-	 * A PathingRequest of the engine's. Its fields are not mapped.
+	 * A PathingRequest of the engine's.
 	 */
 	class __declspec(novtable) PathingRequestLOS :
 		public PathingRequest  // 00
@@ -1359,12 +1460,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingRequestLOS };
 
 		// members
-		std::uint8_t unk140[0x38];  // 140
+		BSTSmartPointer<BSPathingLOSGridMap> grid;                   // 140
+		BSTArray<NiPoint3>                   ignoredLocations;       // 148
+		float                                ignoredLocationRadius;  // 160
+		NiPoint3                             searchCenter;           // 164
+		float                                searchCenterRadius;     // 170
 	};
 	static_assert(sizeof(PathingRequestLOS) == 0x178);
 
 	/**
-	 * A BSPathingRequest of the engine's. Its fields are not mapped.
+	 * A BSPathingRequest of the engine's.
 	 */
 	class __declspec(novtable) QuestPathingRequest :
 		public BSPathingRequest  // 00
@@ -1374,12 +1479,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::QuestPathingRequest };
 
 		// members
-		std::uint8_t unk140[0x50];  // 140
+		TeleportPath teleportPath;  // 140
 	};
 	static_assert(sizeof(QuestPathingRequest) == 0x190);
 
 	/**
-	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 * A MovementMessage of the engine's.
 	 */
 	class __declspec(novtable) MovementMessageDoor :
 		public MovementMessage  // 00
@@ -1389,7 +1494,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessageDoor };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		BSTSmartPointer<BSPathingDoor> door;  // 10
 	};
 	static_assert(sizeof(MovementMessageDoor) == 0x18);
 
@@ -1418,7 +1523,7 @@ namespace RE
 	static_assert(sizeof(MovementMessageBlocked) == 0x10);
 
 	/**
-	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 * A MovementMessage of the engine's.
 	 */
 	class __declspec(novtable) MovementMessageFreezeDirection :
 		public MovementMessage  // 00
@@ -1428,7 +1533,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessageFreezeDirection };
 
 		// members
-		std::uint8_t unk10[0x8];  // 10
+		std::uint32_t freezeType;  // 10 - 1: the legs keep their direction from here on; 0: nothing
+		float         direction;   // 14
 	};
 	static_assert(sizeof(MovementMessageFreezeDirection) == 0x18);
 
@@ -1443,7 +1549,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessagePathCleared };
 
 		// members
-		std::uint64_t unk18;  // 18
+		BSTSmartPointer<BSPathingSolution> path;  // 18
 	};
 	static_assert(sizeof(MovementMessagePathCleared) == 0x20);
 
@@ -1458,7 +1564,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessagePathComplete };
 
 		// members
-		std::uint64_t unk18;  // 18
+		BSTSmartPointer<BSPathingSolution> path;  // 18
 	};
 	static_assert(sizeof(MovementMessagePathComplete) == 0x20);
 
@@ -1473,12 +1579,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessagePathFailed };
 
 		// members
-		std::uint64_t unk18;  // 18
+		BSTSmartPointer<BSPathingSolution> path;  // 18
 	};
 	static_assert(sizeof(MovementMessagePathFailed) == 0x20);
 
 	/**
-	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 * A MovementMessage of the engine's.
 	 */
 	class __declspec(novtable) MovementMessagePlayIdle :
 		public MovementMessage  // 00
@@ -1488,7 +1594,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessagePlayIdle };
 
 		// members
-		std::uint8_t unk10[0xA8];  // 10
+		MovementCorrection                       correction;                // 10
+		BSFixedString                            dynamicAnimationFilename;  // A0
+		BSTSmartPointer<IMovementPlayIdleResult> requester;                 // A8
+		std::uint32_t                            idleFormID;                // B0
 	};
 	static_assert(sizeof(MovementMessagePlayIdle) == 0xB8);
 
@@ -1508,7 +1617,7 @@ namespace RE
 	static_assert(sizeof(MovementMessageSetStaticPath) == 0x18);
 
 	/**
-	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 * A MovementMessage of the engine's.
 	 */
 	class __declspec(novtable) MovementMessageWarpToLocation :
 		public MovementMessage  // 00
@@ -1518,12 +1627,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessageWarpToLocation };
 
 		// members
-		std::uint8_t unk10[0x40];  // 10
+		BSPathingLocation location;     // 10
+		NiPoint3          eulerAngles;  // 40
 	};
 	static_assert(sizeof(MovementMessageWarpToLocation) == 0x50);
 
 	/**
-	 * A MovementMessage of the engine's. Its fields are not mapped.
+	 * A MovementMessage of the engine's.
 	 */
 	class __declspec(novtable) MovementMessageWarpToMultiple :
 		public MovementMessage  // 00
@@ -1533,12 +1643,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::MovementMessageWarpToMultiple };
 
 		// members
-		std::uint8_t unk10[0x18];  // 10
+		BSTArray<MovementMessageWarpToLocation> locations;  // 10
 	};
 	static_assert(sizeof(MovementMessageWarpToMultiple) == 0x28);
 
 	/**
-	 * A BSPathingSpace of the engine's. Its fields are not mapped.
+	 * A BSPathingSpace of the engine's.
 	 */
 	class __declspec(novtable) PathingSpace :
 		public BSPathingSpace  // 00
@@ -1548,7 +1658,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathingSpace };
 
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		TESForm*     space;  // 10 - a TESWorldSpace or a TESObjectCELL
+		std::int32_t type;   // 18 - 1: a worldspace, 0: an interior
 	};
 	static_assert(sizeof(PathingSpace) == 0x20);
 
@@ -1583,7 +1694,7 @@ namespace RE
 	static_assert(sizeof(BSPathing::EdgeFoundVisitor) == 0x8);
 
 	/**
-	 * A BSPathingRequest of the engine's. Its fields are not mapped.
+	 * A BSPathingRequest of the engine's.
 	 */
 	class __declspec(novtable) CombatPathingRequest :
 		public BSPathingRequest  // 00
@@ -1605,12 +1716,19 @@ namespace RE
 		virtual void LoadGame(BGSLoadGameBuffer* a_buffer);                                // 11
 
 		// members
-		std::uint8_t unk140[0x28];  // 140
+		ActorHandle                        actor;           // 140
+		std::uint32_t                      flags;           // 144
+		float                              targetHeight;    // 148
+		float                              searchRadius;    // 14C
+		float                              searchDistance;  // 150
+		std::uint32_t                      unk154;          // 154
+		NiPointer<CombatPathingSearchArea> searchArea;      // 158
+		BSTSmartPointer<BSPathingSolution> updatingPath;    // 160
 	};
 	static_assert(sizeof(CombatPathingRequest) == 0x168);
 
 	/**
-	 * A CombatPathingRequest of the engine's. Its fields are not mapped.
+	 * A CombatPathingRequest of the engine's.
 	 */
 	class __declspec(novtable) CombatPathingRequestAdapter :
 		public CombatPathingRequest  // 00
@@ -1620,12 +1738,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatPathingRequestAdapter };
 
 		// members
-		std::uint8_t unk168[0x8];  // 168
+		BSTSmartPointer<PathingRequest> request;  // 168
 	};
 	static_assert(sizeof(CombatPathingRequestAdapter) == 0x170);
 
 	/**
-	 * A CombatPathingRequest of the engine's. Its fields are not mapped.
+	 * A CombatPathingRequest of the engine's.
 	 */
 	class __declspec(novtable) CombatPathingRequestCovered :
 		public CombatPathingRequest  // 00
@@ -1635,12 +1753,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatPathingRequestCovered };
 
 		// members
-		std::uint8_t unk168[0x28];  // 168
+		NiPointer<CombatCoverSearch>       coverSearch;  // 168
+		BSTSmartPointer<BSPathingSolution> path;         // 170
+		std::uint64_t                      unk178;       // 178
+		std::uint64_t                      unk180;       // 180
+		std::uint32_t                      pathNode;     // 188
 	};
 	static_assert(sizeof(CombatPathingRequestCovered) == 0x190);
 
 	/**
-	 * A CombatPathingRequest of the engine's. Its fields are not mapped.
+	 * A CombatPathingRequest of the engine's.
 	 */
 	class __declspec(novtable) CombatPathingRequestMultiGoal :
 		public CombatPathingRequest  // 00
@@ -1649,8 +1771,12 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::CombatPathingRequestMultiGoal };
 		static constexpr auto VTABLE{ VTABLE::CombatPathingRequestMultiGoal };
 
+		struct WeightedGoal;
+
 		// members
-		std::uint8_t unk168[0x38];  // 168
+		BSTArray<WeightedGoal>             goals;          // 168
+		BSTArray<BSFastNavmeshTriLocation> goalLocations;  // 180 - where each goal is on the navmesh, while it searches
+		std::uint32_t                      chosenGoal;     // 198
 	};
 	static_assert(sizeof(CombatPathingRequestMultiGoal) == 0x1A0);
 
@@ -1694,7 +1820,7 @@ namespace RE
 	static_assert(sizeof(CombatSearchLockData) == 0x48);
 
 	/**
-	 * A IPathFollowerState of the engine's. Its fields are not mapped.
+	 * A IPathFollowerState of the engine's.
 	 */
 	class __declspec(novtable) PathFollowerStateFollowPathToParameter :
 		public IPathFollowerState  // 00
@@ -1704,12 +1830,20 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathFollowerStateFollowPathToParameter };
 
 		// members
-		std::uint8_t unk08[0x38];  // 08
+		std::uint64_t                  pad08;                    // 08
+		NiPoint3A                      goalPosition;             // 10
+		const ICheckEndReachedFunctor* endReachedFunctor;        // 20
+		BSTSmartPointer<PathIdleData>  animationAtEnd;           // 28
+		float                          nextNodeSpeed;            // 30
+		float                          nextNodeParameter;        // 34
+		bool                           actorToPathContributing;  // 38
+		bool                           passedParameterIsGoal;    // 39
+		bool                           nextNodeSpeedNormalized;  // 3A
 	};
 	static_assert(sizeof(PathFollowerStateFollowPathToParameter) == 0x40);
 
 	/**
-	 * A IPathFollowerState of the engine's. Its fields are not mapped.
+	 * A IPathFollowerState of the engine's.
 	 */
 	class __declspec(novtable) PathFollowerStateKeepLastDirection :
 		public IPathFollowerState  // 00
@@ -1719,12 +1853,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathFollowerStateKeepLastDirection };
 
 		// members
-		std::uint8_t unk08[0x28];  // 08
+		std::uint64_t                  pad08;              // 08
+		NiPoint3A                      lastDirection;      // 10
+		float                          lastSpeed;          // 20
+		const ICheckEndReachedFunctor* endReachedFunctor;  // 28
 	};
 	static_assert(sizeof(PathFollowerStateKeepLastDirection) == 0x30);
 
 	/**
-	 * A IPathFollowerState of the engine's. Its fields are not mapped.
+	 * A IPathFollowerState of the engine's.
 	 */
 	class __declspec(novtable) PathFollowerStatePlayIdle :
 		public IPathFollowerState  // 00
@@ -1734,12 +1871,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathFollowerStatePlayIdle };
 
 		// members
-		std::uint8_t unk08[0x10];  // 08
+		BSTSmartPointer<PathIdleData> idleData;  // 08
+		std::uint32_t                 state;     // 10
 	};
 	static_assert(sizeof(PathFollowerStatePlayIdle) == 0x18);
 
 	/**
-	 * A IPathFollowerState of the engine's. Its fields are not mapped.
+	 * A IPathFollowerState of the engine's.
 	 */
 	class __declspec(novtable) PathFollowerStateShortcut :
 		public IPathFollowerState  // 00
@@ -1749,12 +1887,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathFollowerStateShortcut };
 
 		// members
-		std::uint8_t unk08[0x20];  // 08
+		bhkCollisionQueryResultHandle castResult;     // 08
+		hkRefPtr<hknpSphereShape>     castShape;      // 10
+		float                         nextCheckTime;  // 18 - in seconds
+		std::uint32_t                 startNode;      // 1C
+		std::uint32_t                 targetNode;     // 20
+		bool                          canShortcut;    // 24
 	};
 	static_assert(sizeof(PathFollowerStateShortcut) == 0x28);
 
 	/**
-	 * A location behind cover. Its own fields are not mapped.
+	 * A location behind cover.
 	 */
 	class __declspec(novtable) PathingCoverLocation :
 		public BSPathingLocation  // 08
@@ -1774,7 +1917,16 @@ namespace RE
 		virtual void Write(BSPathingStreamWrite& a_dst) const;  // 02 - result unproven (void kept)
 
 		// members
-		std::uint8_t unk38[0x30];  // 38
+		NiPoint3     leftVertex;        // 38 - of the triangle's edge that is the cover
+		NiPoint3     rightVertex;       // 44
+		NiPoint3     coverNormal;       // 50 - level, of length 1, at a right angle to the edge
+		std::uint8_t coverHeight;       // 5C
+		bool         standCover;        // 5D - as high as the actor
+		bool         higherThanCrouch;  // 5E - higher than the sneaking actor
+		bool         leftEdgeOpen;      // 5F
+		bool         rightEdgeOpen;     // 60
+		std::uint8_t edge;              // 61
+		std::uint8_t state;             // 62
 	};
 	static_assert(sizeof(PathingCoverLocation) == 0x68);
 
@@ -1809,7 +1961,12 @@ namespace RE
 		virtual void Unk_02() = 0;  // 02
 
 		// members
-		std::uint8_t            unk10[0x128];  // 010
+		std::uint8_t            unk10[0x100];  // 10 - the nodes, the tree that finds one by its key, the queue
+		void*                   bestNode;      // 110 - so far, when the goal isn't reached
+		void*                   currentNode;   // 118 - taken off the queue and looked at next; null when the queue is empty
+		void*                   startNode;     // 120
+		std::uint64_t           unk128;        // 128
+		std::uint64_t           unk130;        // 130
 		BSTSmallArray<void*, N> unk138;        // 138
 		bool                    unk148;        // 148 + 8 * N
 	};
@@ -1821,7 +1978,7 @@ namespace RE
 	static_assert(sizeof(AStarSearch<ParentSpaceNode, TeleportLink, 1>) == 0x158);
 
 	/**
-	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 * A AStarSearch of the engine's.
 	 */
 	class __declspec(novtable) BSNavmeshInfoSearch :
 		public AStarSearch<const BSNavmeshInfo*, BSTSmartPointer<BSPathingDoor>, 22>  // 00
@@ -1831,7 +1988,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSNavmeshInfoSearch };
 
 		// members
-		std::uint8_t unk200[0x40];  // 200
+		NiPoint3             startLocation;         // 200
+		const BSNavmeshInfo* startMesh;             // 210
+		NiPoint3             goalLocation;          // 218
+		const BSNavmeshInfo* goalMesh;              // 228
+		BSPathingLockData*   actorLockData;         // 230
+		std::uint32_t        doorLockDisposition;   // 238
+		bool                 sameSpace;             // 23C
+		bool                 reverseDoorLockCheck;  // 23D
+		bool                 restrictToLoadedArea;  // 23E
 	};
 	static_assert(sizeof(BSNavmeshInfoSearch) == 0x240);
 
@@ -1848,7 +2013,7 @@ namespace RE
 	static_assert(sizeof(BSPrecomputedNavmeshInfoSearch) == 0x240);
 
 	/**
-	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 * A AStarSearch of the engine's.
 	 */
 	class __declspec(novtable) BSNavmeshSearch :
 		public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>  // 00
@@ -1858,12 +2023,15 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSNavmeshSearch };
 
 		// members
-		std::uint8_t unk168[0x50];  // 168
+		BSFastNavmeshTriLocation startLocation;                // 168
+		BSFastNavmeshTriLocation goalLocation;                 // 188
+		INavmeshSearchFilterSet* filters;                      // 1A8
+		float                    preferredTriangleMultiplier;  // 1B0
 	};
 	static_assert(sizeof(BSNavmeshSearch) == 0x1B8);
 
 	/**
-	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 * A AStarSearch of the engine's.
 	 */
 	class __declspec(novtable) BSPathSmootherPOVSearch :
 		public AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>  // 00
@@ -1873,12 +2041,29 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSPathSmootherPOVSearch };
 
 		// members
-		std::uint8_t unk1B0[0x150];  // 1B0
+		const BSPathingRequest&                       request;              // 1B0
+		BSFastNavmeshTriLocation                      startLocation;        // 1B8
+		BSFastNavmeshTriLocation                      goalLocation;         // 1D8
+		IPathSmootherRayCast&                         preferredRayCast;     // 1F8
+		ISmoothingRayValidator&                       rayValidator;         // 200
+		IPathingNodeGenerator&                        nodeGenerator;        // 208
+		const BSScrapArray<BSFastNavmeshTriLocation>& triangles;            // 210
+		const BSScrapArray<BSFastNavmeshEdgeHandle>&  edges;                // 218
+		BSScrapArray<BSFastNavmeshEdgeHandle>&        badNodes;             // 220
+		BSScrapArray<BSPathSmootherPOV*>              leftPOVs;             // 228
+		BSScrapArray<BSPathSmootherPOV*>              rightPOVs;            // 248
+		BSScrapArray<BSPathSmootherPOV*>              avoidNodePOVs;        // 268
+		BSScrapArray<BSPathSmootherPOV*>              startEdgeHelperPOVs;  // 288
+		BSScrapArray<BSPathSmootherPOV*>              goalEdgeHelperPOVs;   // 2A8
+		BSScrapArray<BSPathSmootherPOV*>              avoidNodeHelperPOVs;  // 2C8
+		std::uint64_t                                 unk2E8;               // 2E8
+		BSPathSmootherPOV*                            goalPOV;              // 2F0
+		void*                                         tracker;              // 2F8
 	};
 	static_assert(sizeof(BSPathSmootherPOVSearch) == 0x300);
 
 	/**
-	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 * A AStarSearch of the engine's.
 	 */
 	class __declspec(novtable) CombatNavmeshSearch :
 		public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>  // 00
@@ -1897,12 +2082,18 @@ namespace RE
 		virtual void GetSearchPolicy();  // 09 - PDB: CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,CombatPathingSearchPolicyWithdraw>::GetSearchPolicy(uint)
 
 		// members
-		std::uint8_t unk168[0x68];  // 168
+		CombatPathBuilder*                    builder;            // 168
+		BSTSmartPointer<CombatPathingRequest> request;            // 170
+		BSTArray<CombatNavmeshSearchNode>     nodes;              // 178
+		BSTArray<BSFastNavmeshEdgeHandle>     links;              // 190
+		BSTArray<CombatNavmeshSearchNode>     waypoints;          // 1A8
+		const void*                           alternateGoalNode;  // 1C0
+		std::uint32_t                         state;              // 1C8
 	};
 	static_assert(sizeof(CombatNavmeshSearch) == 0x1D0);
 
 	/**
-	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 * A AStarSearch of the engine's.
 	 */
 	class __declspec(novtable) NavMeshSearchFitSphere :
 		public AStarSearch<BSFastNavmeshTriLocation, void*, 3>  // 00
@@ -1912,12 +2103,18 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NavMeshSearchFitSphere };
 
 		// members
-		std::uint8_t unk168[0x40];  // 168
+		NiPoint3                                                             searchCenter;         // 168
+		float                                                                searchRadius;         // 174
+		float                                                                sphereRadius;         // 178
+		BSTArray<BSTSmartPointer<BSNavmesh>>                                 keptNavmeshes;        // 180 - so that none goes while its triangles are searched
+		BSPathingAvoidNodeArray*                                             avoidNodes;           // 198
+		bool                                                                 allowWaterTriangles;  // 1A0
+		REX::EnumSet<BSPathingActorAttributes::TRAVERSAL_TYPE, std::uint8_t> traversalFlags;       // 1A1
 	};
 	static_assert(sizeof(NavMeshSearchFitSphere) == 0x1A8);
 
 	/**
-	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 * A AStarSearch of the engine's.
 	 */
 	class __declspec(novtable) NavMeshSearchFlee :
 		public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>  // 00
@@ -1927,12 +2124,17 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NavMeshSearchFlee };
 
 		// members
-		std::uint8_t unk168[0x48];  // 168
+		BSTSmartPointer<PathingRequestFlee> request;                // 168
+		std::uint8_t                        unk170[0x20];           // 170
+		NiPoint3                            avoidNodeCenter;        // 190
+		float                               distanceUpperBound;     // 19C
+		bool                                favorGoingTowardsGoal;  // 1A0
+		NiPoint3                            goalLocation;           // 1A4
 	};
 	static_assert(sizeof(NavMeshSearchFlee) == 0x1B0);
 
 	/**
-	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 * A AStarSearch of the engine's.
 	 */
 	class __declspec(novtable) NavMeshSearchLOS :
 		public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>  // 00
@@ -1942,12 +2144,21 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NavMeshSearchLOS };
 
 		// members
-		std::uint8_t unk168[0x80];  // 168
+		BSTSmartPointer<PathingRequestLOS> request;                     // 168
+		BSFastNavmeshTriLocation           startLocation;               // 170
+		BSPathingLOSMap*                   losMap;                      // 190
+		bool                               hasGoalNode;                 // 198
+		BSFastNavmeshTriLocation           goalLocation;                // 1A0
+		std::int8_t                        minLOSScore;                 // 1C0
+		const void*                        firstIgnoredGoal;            // 1C8
+		const void*                        lastValidNode;               // 1D0
+		const void*                        closestNode;                 // 1D8
+		float                              closestNodeDistanceSquared;  // 1E0
 	};
 	static_assert(sizeof(NavMeshSearchLOS) == 0x1E8);
 
 	/**
-	 * A AStarSearch of the engine's. Its fields are not mapped.
+	 * A AStarSearch of the engine's.
 	 */
 	class __declspec(novtable) TeleportDoorSearch :
 		public AStarSearch<ParentSpaceNode, TeleportLink, 1>  // 00
@@ -1957,14 +2168,20 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TeleportDoorSearch };
 
 		// members
-		std::uint8_t unk158[0x78];  // 158
+		ParentSpaceNode    startSpaceNode;       // 158
+		BSPathingLocation  startLocation;        // 170
+		ParentSpaceNode    goalNode;             // 1A0
+		std::uint32_t      restrictions;         // 1B8
+		float              maxDistance;          // 1BC
+		BSPathingLockData* lockData;             // 1C0
+		std::uint32_t      doorLockDisposition;  // 1C8
 	};
 	static_assert(sizeof(TeleportDoorSearch) == 0x1D0);
 
 	namespace VelocityObstacle::Utilities
 	{
 		/**
-		 * A BSPathing::EdgeFoundVisitor of the engine's. Its fields are not mapped.
+		 * A BSPathing::EdgeFoundVisitor of the engine's.
 		 */
 		struct __declspec(novtable) BuildOpenEdgeListsVisitor :
 			public BSPathing::EdgeFoundVisitor  // 00
@@ -1974,13 +2191,17 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::VelocityObstacle__Utilities__BuildOpenEdgeListsVisitor };
 
 			// members
-			std::uint8_t unk08[0x28];  // 08
+			BSScrapArray<BSScrapArray<BSFastNavmeshVertHandle>*>&                     edgeLists;      // 08
+			BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc, 32>& keptNavmeshes;  // 10
+			NiPoint3                                                                  center;         // 18
+			float                                                                     radius;         // 24
+			bool                                                                      facingOnly;     // 28
 		};
 		static_assert(sizeof(BuildOpenEdgeListsVisitor) == 0x30);
 	}
 
 	/**
-	 * A IPathFollowerState of the engine's. Its fields are not mapped.
+	 * A IPathFollowerState of the engine's.
 	 */
 	class __declspec(novtable) PathFollowerStateTurnToAngle :
 		public IPathFollowerState  // 00
@@ -1990,12 +2211,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::PathFollowerStateTurnToAngle };
 
 		// members
-		std::uint8_t unk08[0x20];  // 08
+		BSPathingFaceTarget faceTarget;  // 08
 	};
 	static_assert(sizeof(PathFollowerStateTurnToAngle) == 0x28);
 
 	/**
-	 * A BSPathing::CheckLineOfSightFilter of the engine's. Its fields are not mapped.
+	 * A BSPathing::CheckLineOfSightFilter of the engine's.
 	 */
 	struct __declspec(novtable) CheckLineOfSightFilterMisc :
 		public BSPathing::CheckLineOfSightFilter  // 00
@@ -2005,12 +2226,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CheckLineOfSightFilterMisc };
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		bool isLargeCreature;  // 08
 	};
 	static_assert(sizeof(CheckLineOfSightFilterMisc) == 0x10);
 
 	/**
-	 * A BSNavmeshSearch of the engine's. Its fields are not mapped.
+	 * A BSNavmeshSearch of the engine's.
 	 */
 	class __declspec(novtable) NavMeshSearchMaxCost :
 		public BSNavmeshSearch  // 00
@@ -2020,12 +2241,16 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NavMeshSearchMaxCost };
 
 		// members
-		std::uint8_t unk1B8[0x20];  // 1B8
+		const BSPathingRequest&                      request;            // 1B8
+		const BSScrapArray<BSFastNavmeshEdgeHandle>& badNodes;           // 1C0
+		const BSScrapArray<const BSNavmeshInfo*>&    highLevelSolution;  // 1C8
+		float                                        maxDistance;        // 1D0
+		bool                                         hasGoalNode;        // 1D4
 	};
 	static_assert(sizeof(NavMeshSearchMaxCost) == 0x1D8);
 
 	/**
-	 * A BSNavmeshSearch of the engine's. Its fields are not mapped.
+	 * A BSNavmeshSearch of the engine's.
 	 */
 	class __declspec(novtable) NavMeshSearchMultipleGoals :
 		public BSNavmeshSearch  // 00
@@ -2035,12 +2260,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NavMeshSearchMultipleGoals };
 
 		// members
-		std::uint8_t unk1B8[0x28];  // 1B8
+		BSScrapArray<std::uint64_t> goalNodeKeys;  // 1B8
+		std::uint32_t               unk1D8;        // 1D8
 	};
 	static_assert(sizeof(NavMeshSearchMultipleGoals) == 0x1E0);
 
 	/**
-	 * A BSNavmeshSearch of the engine's. Its fields are not mapped.
+	 * A BSNavmeshSearch of the engine's.
 	 */
 	class __declspec(novtable) NavMeshSearchSLPoint :
 		public BSNavmeshSearch  // 00
@@ -2050,7 +2276,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NavMeshSearchSLPoint };
 
 		// members
-		std::uint8_t unk1B8[0x48];  // 1B8
+		NiPoint3                                     goalPoint;          // 1B8
+		NiPoint3                                     rightUnitVector;    // 1C4
+		NiPoint3                                     testStartPoint;     // 1D0
+		const PathingRequestSafeStraightLine&        request;            // 1E0
+		const BSScrapArray<BSFastNavmeshEdgeHandle>& badNodes;           // 1E8
+		const BSScrapArray<const BSNavmeshInfo*>&    highLevelSolution;  // 1F0
+		float                                        minValidRadius;     // 1F8
+		float                                        maxValidRadius;     // 1FC
 	};
 	static_assert(sizeof(NavMeshSearchSLPoint) == 0x200);
 
@@ -2118,12 +2351,14 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk88[0x50];  // 88
+		BSSpinLock                                                      cellCacheLock;      // 88
+		std::uint8_t                                                    loadedCells[0x30];  // 90 - a hash map of the loaded cells
+		BSTArray<BSTTuple<std::uint64_t, BSTSmartPointer<PathingCell>>> recentCells;        // C0 - by the time they were left
 	};
 	static_assert(sizeof(Pathing) == 0xD8);
 
 	/**
-	 * A BSPathingStreamRead of the engine's. Its fields are not mapped.
+	 * A BSPathingStreamRead of the engine's.
 	 */
 	class __declspec(novtable) BSPathingStreamSimpleBufferRead :
 		public BSPathingStreamRead  // 00
@@ -2151,12 +2386,14 @@ namespace RE
 		bool GetDynamicDataVersionNumber() override;                           // 13
 
 		// members
-		std::uint8_t unk08[0x18];  // 08
+		const char*   buffer;   // 08
+		const char*   current;  // 10
+		std::uint32_t size;     // 18
 	};
 	static_assert(sizeof(BSPathingStreamSimpleBufferRead) == 0x20);
 
 	/**
-	 * A BSPathingStreamWrite of the engine's. Its fields are not mapped.
+	 * A BSPathingStreamWrite of the engine's.
 	 */
 	class __declspec(novtable) BSPathingStreamSimpleBufferWrite :
 		public BSPathingStreamWrite  // 00
@@ -2181,12 +2418,14 @@ namespace RE
 		void GetType() override;                                 // 10
 
 		// members
-		std::uint8_t unk08[0x18];  // 08
+		char*         buffer;   // 08
+		char*         current;  // 10
+		std::uint32_t size;     // 18
 	};
 	static_assert(sizeof(BSPathingStreamSimpleBufferWrite) == 0x20);
 
 	/**
-	 * An AStarSearch of the engine's. Its fields are not mapped.
+	 * An AStarSearch of the engine's.
 	 */
 	class __declspec(novtable) NavMeshSearchClosePoint :
 		public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>  // 00
@@ -2196,12 +2435,19 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::NavMeshSearchClosePoint };
 
 		// members
-		std::uint8_t unk168[0x68];  // 168
+		BSTSmartPointer<PathingRequestClosePoint> request;             // 168
+		BSFastNavmeshTriLocation                  startLocation;       // 170
+		float                                     minDistance;         // 190 - a random one between the request's two
+		std::uint8_t                              unk194[0x18];        // 194
+		NiPoint3                                  avoidNodeCenter;     // 1AC
+		float                                     distanceUpperBound;  // 1B8
+		void*                                     filters;             // 1C0
+		bool                                      allowWater;          // 1C8
 	};
 	static_assert(sizeof(NavMeshSearchClosePoint) == 0x1D0);
 
 	/**
-	 * A BSNavmeshSearch of the engine's. Its fields are not mapped.
+	 * A BSNavmeshSearch of the engine's.
 	 */
 	class __declspec(novtable) NavMeshSearchHide :
 		public BSNavmeshSearch  // 00
@@ -2215,12 +2461,18 @@ namespace RE
 		void Unk_02() override;         // 02
 
 		// members
-		std::uint8_t unk1B8[0x58];  // 1B8
+		const PathingRequestHide& hideRequest;         // 1B8
+		BSFastNavmeshTriLocation  hideStartNode;       // 1C0
+		std::uint64_t             unk1E0;              // 1E0
+		std::uint64_t             unk1E8;              // 1E8
+		NiPoint3                  avoidNodeCenter;     // 1F0
+		float                     distanceUpperBound;  // 1FC
+		NiPoint3                  threatLocation;      // 200
 	};
 	static_assert(sizeof(NavMeshSearchHide) == 0x210);
 
 	/**
-	 * A BSPathingStreamRead of the engine's. Its fields are not mapped.
+	 * A BSPathingStreamRead of the engine's.
 	 */
 	class __declspec(novtable) PathingStreamLoadGame :
 		public BSPathingStreamRead  // 00
@@ -2251,12 +2503,12 @@ namespace RE
 		bool GetDynamicDataVersionNumber() override;                           // 13
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		BGSLoadGameBuffer* buffer;  // 08
 	};
 	static_assert(sizeof(PathingStreamLoadGame) == 0x10);
 
 	/**
-	 * A BSPathingStreamRead of the engine's. Its fields are not mapped.
+	 * A BSPathingStreamRead of the engine's.
 	 */
 	class __declspec(novtable) PathingStreamMasterFileRead :
 		public BSPathingStreamRead  // 00
@@ -2284,12 +2536,13 @@ namespace RE
 		bool GetDynamicDataVersionNumber() override;                           // 13
 
 		// members
-		std::uint8_t unk08[0x10];  // 08
+		const std::uint8_t* current;  // 08
+		TESFile*            file;     // 10
 	};
 	static_assert(sizeof(PathingStreamMasterFileRead) == 0x18);
 
 	/**
-	 * A BSPathingStreamWrite of the engine's. Its fields are not mapped.
+	 * A BSPathingStreamWrite of the engine's.
 	 */
 	class __declspec(novtable) PathingStreamSaveGame :
 		public BSPathingStreamWrite  // 00
@@ -2317,7 +2570,7 @@ namespace RE
 		void GetType() override;                                 // 10
 
 		// members
-		std::uint8_t unk08[0x8];  // 08
+		BGSSaveGameBuffer* buffer;  // 08
 	};
 	static_assert(sizeof(PathingStreamSaveGame) == 0x10);
 
