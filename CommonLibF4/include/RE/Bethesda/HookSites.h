@@ -2287,4 +2287,340 @@ namespace RE::HookSites
 		REL::VariantOffset(0xA0E, 0xAC2, 0xA41),
 		REL::VariantID(1355138, 2231834, 0xE8F5A0)  // AIProcess::GetBreathTimer, VR: checked
 	};
+
+	// TESObjectREFR::CopyInventoryList's call that empties the target's list before the copy, when it is asked to.
+	inline constexpr CallSite CopyInventoryListClear{
+		REL::VariantID(58209, 2200955, 0x3E4E00),  // TESObjectREFR::CopyInventoryList, VR: checked
+		REL::VariantOffset(0x71, 0x76, 0x71),
+		REL::VariantID(1080446, 2194162, 0x1B3AC0)  // BGSInventoryList::Clear, VR: checked
+	};
+
+	// TESObjectREFR::RemoveAllItems' call that empties the inventory list when the items go nowhere (no other
+	// container, and not the reason that drops them).
+	inline constexpr CallSite RemoveAllItemsClear{
+		REL::VariantID(685531, 2200985, 0x3E69D0),  // TESObjectREFR::RemoveAllItems, VR: checked
+		REL::VariantOffset(0x7A, 0x7A, 0x7A),
+		REL::VariantID(1080446, 2194162, 0x1B3AC0)  // BGSInventoryList::Clear, VR: checked
+	};
+
+	// The shader package reader's call that opens a shader package, ShadersFX/Shaders<number>.fxp, as a stream.
+	// Archive2 Backport hooks it.
+	inline constexpr CallSite ShaderPackageStream{
+		REL::VariantID(545406, 2316538, 0x27F4800),  // OG 545406, VR: checked
+		REL::VariantOffset(0x86, 0x89, 0x6A),
+		REL::VariantID(623298, 2275793, 0x1D459C0)  // BSIStream::BSIStream, VR: checked
+	};
+
+	// TES::GridArrayLoad's call, for each cell of the grid it has loaded, that attaches the cell's combined objects.
+	// Its Load3D call follows. Batched Runtime Object Combiner and Realistic Reflections hook this loop.
+	inline constexpr CallSite GridArrayLoadCombinedArt{
+		REL::VariantID(858506, 2192159, 0xFFC70),  // TES::GridArrayLoad, VR: checked
+		REL::VariantOffset(0x38E, 0x343, 0x38E),
+		REL::VariantID(1491658, 2200254, 0x39A2F0)  // TESObjectCELL::AttachCombinedObjectArt, VR: checked
+	};
+
+	// TES::GridArrayLoad's call that returns the 3D of each cell of the grid it has loaded, before it updates the 3D's
+	// transforms.
+	inline constexpr CallSite GridArrayLoad3D{
+		REL::VariantID(858506, 2192159, 0xFFC70),  // TES::GridArrayLoad, VR: checked
+		REL::VariantOffset(0x396, 0x34B, 0x396),
+		REL::VariantID(1116612, 2200233, 0x398810)  // TESObjectCELL::Load3D, VR: checked
+	};
+
+	// Main::StartUp's call of `anonymous_namespace'::Main_InitGameData: the start of the game's data load, once.
+	inline constexpr CallSite StartUpInitGameData{
+		REL::VariantID(665510, 2228907, 0xD80B20),  // Main::StartUp, VR: checked
+		REL::VariantOffset(0xAD2, 0x1028, 0xB87, 0x10BD),
+		REL::VariantID(407290, 2229085, 0xD8AC90)  // `anonymous_namespace'::Main_InitGameData, VR: checked
+	};
+
+	// Interface3D::Renderer::Create's call that empties a renderer of that name it finds: its roots, its names and its
+	// settings. NGVR hooks it.
+	inline constexpr CallSite InterfaceRendererCreateReset{
+		REL::VariantID(9993, 2222562, 0xB02120),  // OG 9993, VR: checked
+		REL::VariantOffset(0x165, 0x162, 0x17E, 0x160),
+		REL::VariantID(445986, 2222564, 0xB02980)  // OG 445986, VR: checked
+	};
+
+	// Interface3D::Renderer's destructor's call that empties it. NGVR hooks it.
+	inline constexpr CallSite InterfaceRendererDestroyReset{
+		REL::VariantID(1258129, 2222563, 0xB027B0),  // Interface3D::Renderer::~Renderer, VR: checked
+		REL::VariantOffset(0xD, 0x12, 0xD),
+		REL::VariantID(445986, 2222564, 0xB02980)  // OG 445986, VR: checked
+	};
+
+	// The scope menu's call, once its fade out has ended, that queues the player's first person 3D to be hidden. FO4VR
+	// has none. NGVR hooks it.
+	inline constexpr CallSite ScopeMenuFadeOutPlayerCull{
+		REL::VariantID(1125701, 2224485, 0),  // OG 1125701, VR: broken (VR has none)
+		REL::VariantOffset(0x3D, 0x1EE, 0),
+		REL::VariantID(1548154, 2229282, 0)  // OG 1548154, VR: broken (VR has none)
+	};
+
+	// The scope menu's call as it leaves the scope that queues the player's first person 3D to be shown again. FO4VR
+	// has none. NGVR hooks it.
+	inline constexpr CallSite ScopeMenuFadeInPlayerCull{
+		REL::VariantID(1112032, 2224485, 0),  // ScopeMenu::OnExitingFade, VR: broken (VR has none)
+		REL::VariantOffset(0x82, 0x102, 0),
+		REL::VariantID(1548154, 2229282, 0)  // OG 1548154, VR: broken (VR has none)
+	};
+
+	// VATS' change of mode: the call that queues the player's first person 3D to be hidden. FO4VR has none. NGVR hooks
+	// it.
+	inline constexpr CallSite VATSModePlayerCull{
+		REL::VariantID(358301, 2224736, 0),  // OG 358301, VR: broken (VR has none)
+		REL::VariantOffset(0x204, 0x1EA, 0),
+		REL::VariantID(1548154, 2229282, 0)  // OG 1548154, VR: broken (VR has none)
+	};
+
+	// The VATS menu's call that queues the player's first person 3D to be shown again. FO4VR has none. NGVR hooks it.
+	inline constexpr CallSite VATSEndPlayerCull{
+		REL::VariantID(1368828, 2224745, 0),  // OG 1368828, VR: broken (VR has none)
+		REL::VariantOffset(0xAB1, 0xB8B, 0),
+		REL::VariantID(1548154, 2229282, 0)  // OG 1548154, VR: broken (VR has none)
+	};
+
+	// The aiming zoom's call that queues the player's first person 3D to be hidden behind a scope's overlay (OG
+	// 1311933). FO4VR has none. NGVR hooks it.
+	inline constexpr CallSite IronSightsOverlayPlayerCull{
+		REL::VariantID(1311933, 2237308, 0),  // OG 1311933, VR: broken (VR has none)
+		REL::VariantOffset(0x48B, 0x615, 0),
+		REL::VariantID(1548154, 2229282, 0)  // OG 1548154, VR: broken (VR has none)
+	};
+
+	// The same function's other call that queues the first person 3D to be hidden, on its way without the overlay.
+	// FO4VR has none. NGVR hooks it.
+	inline constexpr CallSite IronSightsPlayerCull{
+		REL::VariantID(1311933, 2237308, 0),  // OG 1311933, VR: broken (VR has none)
+		REL::VariantOffset(0x6FC, 0x8F7, 0),
+		REL::VariantID(1548154, 2229282, 0)  // OG 1548154, VR: broken (VR has none)
+	};
+
+	// The world's visibility update's call of BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery (OG
+	// 891949). NGVR hooks it.
+	inline constexpr CallSite MainVisibilityQuery{
+		REL::VariantID(891949, 2228949, 0xD86FB0),  // OG 891949, VR: checked
+		REL::VariantOffset(0xBA, 0xBA, 0xBA),
+		REL::VariantID(1276848, 2317367, 0x277CDB0)  // BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery, VR: checked
+	};
+
+	// PlayerCamera::Update's call of TESCamera::Update, which runs the current camera state. NGVR hooks it.
+	inline constexpr CallSite PlayerCameraUpdateBase{
+		REL::VariantID(779851, 2248327, 0x12CB4E0),  // OG 779851, VR: checked
+		REL::VariantOffset(0x1ED, 0x215, 0x1ED),
+		REL::VariantID(1311278, 2214740, 0x81EED0)  // TESCamera::Update, VR: checked
+	};
+
+	// PlayerCamera::Update's call of PlayerCamera::StartAutoVanityMode when vanity mode is forced. NGVR hooks it.
+	inline constexpr CallSite PlayerCameraForcedVanity{
+		REL::VariantID(779851, 2248327, 0x12CB4E0),  // OG 779851, VR: checked
+		REL::VariantOffset(0x93, 0xA8, 0x93),
+		REL::VariantID(853233, 2248417, 0x12CFEE0)  // PlayerCamera::StartAutoVanityMode, VR: checked
+	};
+
+	// The idle input timer's call of PlayerCamera::StartAutoVanityMode (OG 179038). NGVR hooks it.
+	inline constexpr CallSite PlayerCameraIdleVanity{
+		REL::VariantID(179038, 2248331, 0x12CBB20),  // OG 179038, VR: checked
+		REL::VariantOffset(0x54, 0x54, 0x54),
+		REL::VariantID(853233, 2248417, 0x12CFEE0)  // PlayerCamera::StartAutoVanityMode, VR: checked
+	};
+
+	// BSPreCulledObjects::AddToCullingGroup's last jump, to the function that runs the queued visibility callbacks (OG
+	// 887475). NGVR hooks it.
+	inline constexpr PatchSite PreCulledVisibilityCallbacks{
+		REL::VariantID(997287, 2317327, 0x27E0F40),  // BSPreCulledObjects::AddToCullingGroup, VR: checked
+		REL::VariantOffset(0x273, 0x4D4, 0xD),
+		REL::VariantBytes("E9 88 06 00 00", "E9 07 07 00 00", "E9 EE 09 00 00")
+	};
+
+	// MultiCellVisibilityData::LaunchQuery's count of the culling jobs it starts for the first pass, 4. FO4VR reads
+	// its count from a global. NGVR writes another.
+	inline constexpr PatchSite VisibilityQueryBlockCount{
+		REL::VariantID(1276848, 2317367, 0),  // BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery, VR: broken (VR has none)
+		REL::VariantOffset(0x93, 0xAE, 0),
+		REL::VariantBytes("41 8D 6E 04", "45 8D 6E 04", "")
+	};
+
+	// MultiCellVisibilityData::LaunchQuery's count of the culling jobs it starts for the second pass, 4. FO4VR reads
+	// its count from a global. NGVR writes another.
+	inline constexpr PatchSite VisibilityQueryBlockCount2{
+		REL::VariantID(1276848, 2317367, 0),  // BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery, VR: broken (VR has none)
+		REL::VariantOffset(0x133, 0x215, 0),
+		REL::VariantBytes("41 8D 6E 04", "45 8D 6E 04", "")
+	};
+
+	// The `lea` of the job function MultiCellVisibilityData::LaunchQuery starts for the first pass's blocks. NGVR
+	// points it at its own.
+	inline constexpr PatchSite VisibilityQueryJob{
+		REL::VariantID(1276848, 2317367, 0x277CDB0),  // BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery, VR: checked
+		REL::VariantOffset(0xC4, 0x187, 0xE1),
+		REL::VariantBytes("48 8D 15 A5 1A 00 00", "48 8D 15 E2 1D 00 00", "48 8D 15 68 19 00 00")
+	};
+
+	// MultiCellVisibilityData::LaunchQuery's call that adds each of the first pass's jobs. NGVR hooks it.
+	inline constexpr CallSite VisibilityQueryAddJob{
+		REL::VariantID(1276848, 2317367, 0x277CDB0),  // BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery, VR: checked
+		REL::VariantOffset(0xD1, 0x19F, 0xEE),
+		REL::VariantID(546314, 2268875, 0x1BCFD30)  // BSJobs::JobList::AddJob, VR: checked
+	};
+
+	// The `lea` of the job function MultiCellVisibilityData::LaunchQuery starts for the second pass's blocks. NGVR
+	// points it at its own.
+	inline constexpr PatchSite VisibilityQueryJob2{
+		REL::VariantID(1276848, 2317367, 0x277CDB0),  // BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery, VR: checked
+		REL::VariantOffset(0x168, 0x2F9, 0x1C5),
+		REL::VariantBytes("48 8D 15 01 1A 00 00", "48 8D 15 70 1C 00 00", "48 8D 15 84 18 00 00")
+	};
+
+	// MultiCellVisibilityData::LaunchQuery's call that adds each of the second pass's jobs. NGVR hooks it.
+	inline constexpr CallSite VisibilityQueryAddJob2{
+		REL::VariantID(1276848, 2317367, 0x277CDB0),  // BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery, VR: checked
+		REL::VariantOffset(0x175, 0x311, 0x1D2),
+		REL::VariantID(546314, 2268875, 0x1BCFD30)  // BSJobs::JobList::AddJob, VR: checked
+	};
+
+	// The culling job's count of blocks it hands to the occlusion query, 4 (OG 868835). FO4VR's job has none. NGVR
+	// writes another.
+	inline constexpr PatchSite VisibilityQueryJobBlocks{
+		REL::VariantID(868835, 2317385, 0),  // OG 868835, VR: broken (VR has none)
+		REL::VariantOffset(0x86, 0x92, 0),
+		REL::VariantBytes("C7 44 24 40 04 00 00 00", "C7 44 24 40 04 00 00 00", "")
+	};
+
+	// The count of blocks past the first that the reader of a visibility query's results merges into the first, 3 (OG
+	// 903843). FO4VR reads its count from a global. NGVR writes another.
+	inline constexpr PatchSite VisibilityResultBlockCount{
+		REL::VariantID(903843, 2317368, 0),  // OG 903843, VR: broken (VR has none)
+		REL::VariantOffset(0x226, 0x20C, 0),
+		REL::VariantBytes("BF 03 00 00 00", "41 BE 03 00 00 00", "")
+	};
+
+	// DrawWorld::RenderPreUI's helper's call that reads the visibility query's results (OG 1264353). NGVR hooks it.
+	inline constexpr CallSite PreUIVisibilityResults{
+		REL::VariantID(1264353, 2318291, 0x2842E60),  // OG 1264353, VR: checked
+		REL::VariantOffset(0x12F, 0x11F, 0x209),
+		REL::VariantID(903843, 2317368, 0x277D010)  // OG 903843, VR: checked
+	};
+
+	// DrawWorld::LightUpdate right after it has hidden the first person node. NGVR hides its own nodes here.
+	inline constexpr PatchSite LightUpdateFirstPersonHidden{
+		REL::VariantID(102390, 2318287, 0x2841A30),  // DrawWorld::LightUpdate, VR: checked
+		REL::VariantOffset(0x16, 0x16, 0x16),
+		REL::VariantBytes("48 8B 0D E3 54 ED 03", "48 8B 0D 8B 2C C1 01", "48 8B 0D E3 42 04 04", "48 8B 0D FB 13 C7 01")
+	};
+
+	// DrawWorld::MainAccumulate right after it has hidden the first person node for the world's pass. NGVR hides its
+	// own nodes here.
+	inline constexpr PatchSite AccumulateFirstPersonHidden{
+		REL::VariantID(718911, 2318292, 0),  // DrawWorld::MainAccumulate, VR: broken (VR has none)
+		REL::VariantOffset(0x4C, 0x49, 0),
+		REL::VariantBytes("48 8B 05 2D 3F ED 03", "48 8B 05 88 17 C1 01", "", "48 8B 05 F8 FE C6 01")
+	};
+
+	// DrawWorld::MainAccumulate right after it has set the first person node's hidden flag again. NGVR sets its own
+	// nodes' here.
+	inline constexpr PatchSite AccumulateFirstPersonShown{
+		REL::VariantID(718911, 2318292, 0x28430A0),  // DrawWorld::MainAccumulate, VR: checked
+		REL::VariantOffset(0x889, 0x809, 0x8C9),
+		REL::VariantBytes("48 85 DB", "48 85 DB", "48 85 DB")
+	};
+
+	// DrawWorld::MainAccumulate right after its last change of the first person node's hidden flag, as it ends. NGVR
+	// sets its own nodes' here.
+	inline constexpr PatchSite AccumulateFirstPersonEnd{
+		REL::VariantID(718911, 2318292, 0x28430A0),  // DrawWorld::MainAccumulate, VR: checked
+		REL::VariantOffset(0x8D5, 0x855, 0x925),
+		REL::VariantBytes("48 8B 7C 24 78", "48 83 C4 40", "E8 86 D3 F9 FF")
+	};
+
+	// DrawWorld::DeferredLightsImpl right after it has shown the first person node again, as it ends. NGVR shows its
+	// own nodes here.
+	inline constexpr PatchSite DeferredLightsFirstPersonShown{
+		REL::VariantID(1108521, 2318312, 0x2846D60),  // DrawWorld::DeferredLightsImpl, VR: checked
+		REL::VariantOffset(0x3486, 0x3289, 0x20AE),
+		REL::VariantBytes("48 81 C4 70 07 00 00 5D", "4C 8D 9C 24 F8 06 00 00", "4C 8D 9C 24 A8 15 00 00")
+	};
+
+	// DrawWorld::DeferredLightsImpl's call that culls the sun's shadow casters on its own thread, without jobs (OG
+	// 1390075). FO4VR's passes two arguments more, the mask of the cascades and a bool. NGVR hooks it.
+	inline constexpr CallSite DeferredLightsSunShadowCull{
+		REL::VariantID(1108521, 2318312, 0x2846D60),  // DrawWorld::DeferredLightsImpl, VR: checked
+		REL::VariantOffset(0xE49, 0xD38, 0xBC1),
+		REL::VariantID(1390075, 2319338, 0x290D640)  // OG 1390075, VR: checked
+	};
+
+	// DrawWorld::RenderUI's call that draws the image space effects 15 to 21. NGVR hooks it.
+	inline constexpr CallSite RenderUIEffects{
+		REL::VariantID(587723, 2318322, 0x284E370),  // DrawWorld::RenderUI, VR: checked
+		REL::VariantOffset(0xD3, 0xB7, 0x127),
+		REL::VariantID(459505, 2316593, 0x27AFD70)  // ImageSpaceManager::RenderEffectRange, VR: checked
+	};
+
+	// The cascaded sun shadow pass' call that sets a cascade's depth target (OG 1144068). NGVR hooks it.
+	inline constexpr CallSite CascadeDepthTarget{
+		REL::VariantID(1144068, 2319309, 0x2931940),  // OG 1144068, VR: checked
+		REL::VariantOffset(0xCA, 0xD2, 0xF4),
+		REL::VariantID(704517, 2277189, 0x1DB9E40)  // BSGraphics::RenderTargetManager::SetCurrentDepthStencilTarget, VR: checked
+	};
+
+	// LockpickingMenu's update of the lock's angle: the call that sets the value of the sound's channel as the lock
+	// turns (OG 1008851). NGVR hooks it.
+	inline constexpr CallSite LockpickRotationVibration{
+		REL::VariantID(1008851, 2249278, 0x131DB40, 4486497),  // OG 1008851, VR: checked
+		REL::VariantOffset(0x17A, 0x17C, 0x2A3, 0x182),
+		REL::VariantID(1205875, 2268320, 0x1BB2430)  // OG 1205875, VR: checked
+	};
+
+	// BSEffectShader::SetupGeometry's copy of a constant group's data: where it takes the count of the elements to
+	// clear. Only 1.10.984 and 1.11.x have it in this form. NGVR replaces the code up to EffectConstantsSetupEnd.
+	inline constexpr PatchSite EffectConstantsSetup{
+		REL::VariantID(0, 2318786, 0),  // BSEffectShader::SetupGeometry, VR: broken (VR has none)
+		REL::VariantOffset(0, 0x9D9, 0),
+		REL::VariantBytes("", "8B D1 41 B8 04 00 00 00", "")
+	};
+
+	// The jump from the end of that copy to EffectConstantsSetupEnd. Only 1.10.984 and 1.11.x have it.
+	inline constexpr PatchSite EffectConstantsSetupJump{
+		REL::VariantID(0, 2318786, 0),  // BSEffectShader::SetupGeometry, VR: broken (VR has none)
+		REL::VariantOffset(0, 0xAD3, 0),
+		REL::VariantBytes("", "EB 07", "")
+	};
+
+	// Where BSEffectShader::SetupGeometry goes on after that copy. Only 1.10.984 and 1.11.x have it.
+	inline constexpr PatchSite EffectConstantsSetupEnd{
+		REL::VariantID(0, 2318786, 0),  // BSEffectShader::SetupGeometry, VR: broken (VR has none)
+		REL::VariantOffset(0, 0xADC, 0),
+		REL::VariantBytes("", "48 8B 85 C0 01 00 00", "")
+	};
+
+	// BSShadowDirectionalLight::UpdateCamerasI's call that updates a cascade's camera. NGVR hooks it.
+	inline constexpr CallSite ShadowCascadeCameraUpdate{
+		REL::VariantID(1242204, 2319339, 0x290DBD0),  // BSShadowDirectionalLight::UpdateCamerasI, VR: checked
+		REL::VariantOffset(0x1E73, 0x1D8E, 0x19E1),
+		REL::VariantID(121052, 2270101, 0x1C22FB0)  // NiAVObject::Update, VR: checked
+	};
+
+	// ExamineMenu::AdvanceMovie's call of the player's GetSitSleepState (slot 24, 25 on FO4VR), which closes the menu
+	// when the player stands. NGVR answers for it.
+	inline constexpr PatchSite ExamineMenuSitCheck{
+		REL::VariantID(1395000, 2223001, 0),  // ExamineMenu::AdvanceMovie, VR: broken (VR has none)
+		REL::VariantOffset(0xF1, 0xF1, 0, 0xFB),
+		REL::VariantBytes("FF 90 20 01 00 00", "FF 90 20 01 00 00", "")
+	};
+
+	// WorkbenchMenuBase::ShutdownMenu's call of the player's GetSitSleepState (slot 24, 25 on FO4VR), which makes a
+	// seated player stand up. NGVR answers for it.
+	inline constexpr PatchSite WorkbenchShutdownSitCheck{
+		REL::VariantID(913039, 2224932, 0xBFA4D0),  // WorkbenchMenuBase::ShutdownMenu, VR: checked
+		REL::VariantOffset(0xCA, 0x94, 0x9D),
+		REL::VariantBytes("FF 90 20 01 00 00", "FF 90 20 01 00 00", "FF 90 28 01 00 00")
+	};
+
+	// Main::Swap's call that sets the frame up for the first person's draw, before Main::DrawWorld_And_UI (OG 378257).
+	// NGVR hooks it.
+	inline constexpr CallSite SwapFrameStart{
+		REL::VariantID(1075087, 2228913, 0xD831F0),  // Main::Swap, VR: checked
+		REL::VariantOffset(0x1F7, 0x1DA, 0x61A),
+		REL::VariantID(378257, 2228974, 0xD88F90)  // OG 378257, VR: checked
+	};
 }
