@@ -11,6 +11,7 @@
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/Events.h"
 #include "RE/Bethesda/FavoritesManager.h"
+#include "RE/Bethesda/MiscStatManager.h"
 #include "RE/Bethesda/PipboyDataGroup.h"
 #include "RE/Bethesda/PipboyValue.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
@@ -487,6 +488,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::PipboyLogData };
 		static constexpr auto VTABLE{ VTABLE::PipboyLogData };
 
+		class PopulateStatsVisitor;
+
 		virtual ~PipboyLogData();  // 00
 
 		// override (PipboyDataGroup)
@@ -791,4 +794,22 @@ namespace RE
 		};
 		static_assert(sizeof(PipboyRadioTuningEvent) == 0x8);
 	}
+
+	/**
+	 * Fills the Pip-Boy's list of statistics.
+	 */
+	class __declspec(novtable) PipboyLogData::PopulateStatsVisitor :
+		public MiscStatManager::IMiscStatVisitor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PipboyLogData__PopulateStatsVisitor };
+		static constexpr auto VTABLE{ VTABLE::PipboyLogData__PopulateStatsVisitor };
+
+		// override (MiscStatManager::IMiscStatVisitor)
+		void Visit() override;  // 00
+
+		// members
+		PipboyLogData& data;  // 08
+	};
+	static_assert(sizeof(PipboyLogData::PopulateStatsVisitor) == 0x10);
 }

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/bhkTrapListener.h"
+
 namespace RE
 {
 	/**
@@ -20,4 +22,24 @@ namespace RE
 		std::uint8_t unk08[0x8];  // 08
 	};
 	static_assert(sizeof(BGSZoneTargetListener) == 0x10);
+
+	/**
+	 * A trap's listener: the actors in its zone and its bodies' contacts. Its fields are not mapped.
+	 */
+	class __declspec(novtable) TESTrapListener :
+		public BGSZoneTargetListener,  // 00
+		public bhkTrapListener         // 10
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESTrapListener };
+		static constexpr auto VTABLE{ VTABLE::TESTrapListener };
+
+		// override (BGSZoneTargetListener)
+		~TESTrapListener() override;      // 00
+		void CreateZoneEntry() override;  // 01
+
+		// members
+		std::uint8_t unk20[0x8];  // 20
+	};
+	static_assert(sizeof(TESTrapListener) == 0x28);
 }

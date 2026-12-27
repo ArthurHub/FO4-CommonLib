@@ -80,4 +80,25 @@ namespace RE
 		std::uint8_t unk08[0x50];  // 08
 	};
 	static_assert(sizeof(BSPathBuilder) == 0x58);
+
+	/**
+	 * A CombatPathBuilder of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatPathBuilderStandard :
+		public CombatPathBuilder  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatPathBuilderStandard };
+		static constexpr auto VTABLE{ VTABLE::CombatPathBuilderStandard };
+
+		// override (CombatPathBuilder)
+		~CombatPathBuilderStandard() override;  // 00
+		void Unk_03() override;                 // 03
+		void BuildPathStep() override;          // 04
+		void FinishPath() override;             // 05
+
+		// members
+		std::uint8_t unk80[0x150];  // 80
+	};
+	static_assert(sizeof(CombatPathBuilderStandard) == 0x1D0);
 }

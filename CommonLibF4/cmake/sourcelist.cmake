@@ -21,9 +21,12 @@ set(SOURCES
 	include/RE/Bethesda/ActorUtils.h
 	include/RE/Bethesda/ActorValueInfo.h
 	include/RE/Bethesda/AnimationCallbacks.h
+	include/RE/Bethesda/AnimationClipDataSingleton.h
 	include/RE/Bethesda/AnimationFileManagerSingleton.h
 	include/RE/Bethesda/AnimationObject.h
 	include/RE/Bethesda/AnimationSpeedContour.h
+	include/RE/Bethesda/AnimationSpeedInformation.h
+	include/RE/Bethesda/Archive.h
 	include/RE/Bethesda/Archive2.h
 	include/RE/Bethesda/Atomic.h
 	include/RE/Bethesda/AttractionObjectLOSUtils.h
@@ -88,6 +91,7 @@ set(SOURCES
 	include/RE/Bethesda/BSByteBuffer.h
 	include/RE/Bethesda/BSCacheDriveSystemUtility.h
 	include/RE/Bethesda/BSCloneReserver.h
+	include/RE/Bethesda/BSCompanionConnection.h
 	include/RE/Bethesda/BSCompanionIListener.h
 	include/RE/Bethesda/BSComputeShader.h
 	include/RE/Bethesda/BSContainer.h
@@ -103,6 +107,7 @@ set(SOURCES
 	include/RE/Bethesda/BSFaceGenDB.h
 	include/RE/Bethesda/BSFaceGenManager.h
 	include/RE/Bethesda/BSFaceGenModel.h
+	include/RE/Bethesda/BSFaceGenMorphData.h
 	include/RE/Bethesda/BSFadeNode.h
 	include/RE/Bethesda/BSFixedString.h
 	include/RE/Bethesda/BSFlattenedBoneTree.h
@@ -149,6 +154,7 @@ set(SOURCES
 	include/RE/Bethesda/BSOcclusionShape.h
 	include/RE/Bethesda/BSParticleShaderEmitter.h
 	include/RE/Bethesda/BSPassByTargetTriggerModifierInterface.h
+	include/RE/Bethesda/BSPathEventManager.h
 	include/RE/Bethesda/BSPathing.h
 	include/RE/Bethesda/BSPathingLOSGrid.h
 	include/RE/Bethesda/BSPathingLOSGridCell.h
@@ -261,14 +267,17 @@ set(SOURCES
 	include/RE/Bethesda/BSStringPool.h
 	include/RE/Bethesda/BSStringT.h
 	include/RE/Bethesda/BSSystemFile.h
+	include/RE/Bethesda/BSSystemFileAsyncFunctor.h
 	include/RE/Bethesda/BSSystemFileStorage.h
 	include/RE/Bethesda/BSSystemFileStreamer.h
 	include/RE/Bethesda/BSSystemUtility.h
 	include/RE/Bethesda/BSTArray.h
+	include/RE/Bethesda/BSTArrayBase.h
 	include/RE/Bethesda/BSTBTree.h
 	include/RE/Bethesda/BSTEvent.h
 	include/RE/Bethesda/BSTFreeList.h
 	include/RE/Bethesda/BSTHashMap.h
+	include/RE/Bethesda/BSTIOStream.h
 	include/RE/Bethesda/BSTInterpolator.h
 	include/RE/Bethesda/BSTList.h
 	include/RE/Bethesda/BSTMessageQueue.h
@@ -282,6 +291,7 @@ set(SOURCES
 	include/RE/Bethesda/BSTTuple.h
 	include/RE/Bethesda/BSTableCurve.h
 	include/RE/Bethesda/BSTaskJobber.h
+	include/RE/Bethesda/BSTasklet.h
 	include/RE/Bethesda/BSTaskletGroupData.h
 	include/RE/Bethesda/BSTaskletManagerCallback.h
 	include/RE/Bethesda/BSTempEffect.h
@@ -303,6 +313,7 @@ set(SOURCES
 	include/RE/Bethesda/CCallbackBase.h
 	include/RE/Bethesda/CELLJobs.h
 	include/RE/Bethesda/CRC.h
+	include/RE/Bethesda/CachedRaycastData.h
 	include/RE/Bethesda/Calendar.h
 	include/RE/Bethesda/CellHfCollision.h
 	include/RE/Bethesda/CharacterCollisionMessagePlayerAdapter.h
@@ -316,10 +327,14 @@ set(SOURCES
 	include/RE/Bethesda/CombatController.h
 	include/RE/Bethesda/CombatFormulas.h
 	include/RE/Bethesda/CombatGroup.h
+	include/RE/Bethesda/CombatMathUtilities.h
 	include/RE/Bethesda/CombatObject.h
+	include/RE/Bethesda/CombatPathing.h
 	include/RE/Bethesda/CombatQueuedEvent.h
 	include/RE/Bethesda/Console.h
 	include/RE/Bethesda/ControlMap.h
+	include/RE/Bethesda/CreationClub.h
+	include/RE/Bethesda/CreationClubMenu.h
 	include/RE/Bethesda/DLCPurchased.h
 	include/RE/Bethesda/DelayFunctorFactory.h
 	include/RE/Bethesda/Detection.h
@@ -327,6 +342,7 @@ set(SOURCES
 	include/RE/Bethesda/DetectionState.h
 	include/RE/Bethesda/DoorObstacleAdapter.h
 	include/RE/Bethesda/DrawWorld.h
+	include/RE/Bethesda/DynamicIdleDataSingletonHelper.h
 	include/RE/Bethesda/Events.h
 	include/RE/Bethesda/ExtraAnimGraphPreload.h
 	include/RE/Bethesda/FavoritesManager.h
@@ -346,6 +362,8 @@ set(SOURCES
 	include/RE/Bethesda/HUDModes.h
 	include/RE/Bethesda/HUDScreenModel.h
 	include/RE/Bethesda/HighProcessData.h
+	include/RE/Bethesda/HitCollectors.h
+	include/RE/Bethesda/HolotapeDataManager.h
 	include/RE/Bethesda/HookSites.h
 	include/RE/Bethesda/IAIWorldLocation.h
 	include/RE/Bethesda/IAIWorldLocationHandle.h
@@ -357,6 +375,7 @@ set(SOURCES
 	include/RE/Bethesda/IBehaviorGraphSymbolSwapSingleton.h
 	include/RE/Bethesda/ICheckEndReachedFunctor.h
 	include/RE/Bethesda/ICheckEndReachedFunctorMapper.h
+	include/RE/Bethesda/IDDQueueCollection.h
 	include/RE/Bethesda/IDebugText.h
 	include/RE/Bethesda/IEnumVisitor.h
 	include/RE/Bethesda/IEventCallbackFactory.h
@@ -390,6 +409,7 @@ set(SOURCES
 	include/RE/Bethesda/IProcedure.h
 	include/RE/Bethesda/IProcedureTreeExecState.h
 	include/RE/Bethesda/IProcedureTreeItem.h
+	include/RE/Bethesda/IProcedureTreeVisitor.h
 	include/RE/Bethesda/IProfileCallQuery.h
 	include/RE/Bethesda/IPromptMenuRequest.h
 	include/RE/Bethesda/IRaceSubGraphDataFunctor.h
@@ -412,6 +432,8 @@ set(SOURCES
 	include/RE/Bethesda/InputDevice.h
 	include/RE/Bethesda/InputEvent.h
 	include/RE/Bethesda/Interface3D.h
+	include/RE/Bethesda/InventoryFunctors.h
+	include/RE/Bethesda/InventoryScoringFunctor.h
 	include/RE/Bethesda/InventoryUserUIUtils.h
 	include/RE/Bethesda/ItemCrafted.h
 	include/RE/Bethesda/LOSEventData.h
@@ -445,6 +467,7 @@ set(SOURCES
 	include/RE/Bethesda/MovementArbiter.h
 	include/RE/Bethesda/MovementAvoidBoxEventAdapter.h
 	include/RE/Bethesda/MovementController.h
+	include/RE/Bethesda/MovementManager.h
 	include/RE/Bethesda/MovementMessageActivateDoor.h
 	include/RE/Bethesda/MovementMessageJump.h
 	include/RE/Bethesda/MovementParameters.h
@@ -456,8 +479,10 @@ set(SOURCES
 	include/RE/Bethesda/NavMesh.h
 	include/RE/Bethesda/NavMeshInfoMap.h
 	include/RE/Bethesda/NavMeshObstacleCoverManager.h
+	include/RE/Bethesda/NiSearchPath.h
 	include/RE/Bethesda/NonActorMagicTarget.h
 	include/RE/Bethesda/NullMovementState.h
+	include/RE/Bethesda/PathBuilders.h
 	include/RE/Bethesda/PathManagerPositionPlayerAdapter.h
 	include/RE/Bethesda/PathingCallbackMgr.h
 	include/RE/Bethesda/PerkRankVisitor.h
@@ -472,6 +497,7 @@ set(SOURCES
 	include/RE/Bethesda/PlayerRegionState.h
 	include/RE/Bethesda/PlayerSleepWaitMovementControllerAdapter.h
 	include/RE/Bethesda/PowerArmor.h
+	include/RE/Bethesda/PowerArmorHUDUtils.h
 	include/RE/Bethesda/PowerUtils.h
 	include/RE/Bethesda/Precipitation.h
 	include/RE/Bethesda/ProcessLists.h
@@ -519,6 +545,7 @@ set(SOURCES
 	include/RE/Bethesda/TESPackages.h
 	include/RE/Bethesda/TESRace.h
 	include/RE/Bethesda/TESRegionDataManager.h
+	include/RE/Bethesda/TESRegionNoiseFunction.h
 	include/RE/Bethesda/TESRegionObjectBase.h
 	include/RE/Bethesda/TESWaterForm.h
 	include/RE/Bethesda/TESWaterNormals.h
@@ -531,6 +558,7 @@ set(SOURCES
 	include/RE/Bethesda/UIBlurManager.h
 	include/RE/Bethesda/UIMessage.h
 	include/RE/Bethesda/UIMessageQueue.h
+	include/RE/Bethesda/UISaveLoadManager.h
 	include/RE/Bethesda/UIShaderFXInfo.h
 	include/RE/Bethesda/UserEvents.h
 	include/RE/Bethesda/Utilities.h
@@ -552,6 +580,7 @@ set(SOURCES
 	include/RE/Bethesda/WorkshopReferenceEventSink.h
 	include/RE/Bethesda/bhkCharRigidBodyController.h
 	include/RE/Bethesda/bhkCharacterController.h
+	include/RE/Bethesda/bhkCharacterControllerCinfo.h
 	include/RE/Bethesda/bhkCharacterProxy.h
 	include/RE/Bethesda/bhkCharacterRigidBody.h
 	include/RE/Bethesda/bhkCharacterState.h
@@ -563,6 +592,7 @@ set(SOURCES
 	include/RE/Bethesda/bhkPickData.h
 	include/RE/Bethesda/bhkRagdollPenetrationUtil.h
 	include/RE/Bethesda/bhkTTNode.h
+	include/RE/Bethesda/bhkTrapListener.h
 	include/RE/Bethesda/hknpBSFootIKCollector.h
 	include/RE/Fallout.h
 	include/RE/Havok/BSLookAtModifierBoneData.h
@@ -1116,6 +1146,7 @@ set(SOURCES
 	include/RE/NetImmerse/NiTimeController.h
 	include/RE/NetImmerse/NiTransform.h
 	include/RE/NetImmerse/NiTransformData.h
+	include/RE/NetImmerse/NiTriBasedGeomData.h
 	include/RE/NetImmerse/NiUVData.h
 	include/RE/NetImmerse/NiUpdateData.h
 	include/RE/NiRTTI_IDs.h
@@ -1138,6 +1169,7 @@ set(SOURCES
 	include/RE/Scaleform/Kernel/SF_Array.h
 	include/RE/Scaleform/Kernel/SF_ArrayPaged.h
 	include/RE/Scaleform/Kernel/SF_Atomic.h
+	include/RE/Scaleform/Kernel/SF_File.h
 	include/RE/Scaleform/Kernel/SF_List.h
 	include/RE/Scaleform/Kernel/SF_Log.h
 	include/RE/Scaleform/Kernel/SF_Memory.h
@@ -1152,6 +1184,7 @@ set(SOURCES
 	include/RE/Scaleform/Render/Render_Constants.h
 	include/RE/Scaleform/Render/Render_Containers.h
 	include/RE/Scaleform/Render/Render_Context.h
+	include/RE/Scaleform/Render/Render_Image.h
 	include/RE/Scaleform/Render/Render_Matrix2x4.h
 	include/RE/Scaleform/Render/Render_Matrix3x4.h
 	include/RE/Scaleform/Render/Render_Matrix4x4.h

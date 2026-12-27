@@ -57,4 +57,32 @@ namespace RE
 		};
 		static_assert(sizeof(CompiledScriptLoader) == 0x38);
 	}
+
+	namespace BSScript::UnlinkedTypes
+	{
+		/**
+		 * Only what is nested in it is declared.
+		 */
+		class InstructionStream
+		{
+		public:
+			class InstructionFunctor;
+		};
+
+		/**
+		 * A class of the engine's. It has no fields.
+		 */
+		class __declspec(novtable) InstructionStream::InstructionFunctor
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor };
+			static constexpr auto VTABLE{ VTABLE::BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor };
+
+			// add
+			virtual ~InstructionFunctor();  // 00
+			virtual void Unk_01() = 0;      // 01
+			virtual void Unk_02() = 0;      // 02
+		};
+		static_assert(sizeof(InstructionStream::InstructionFunctor) == 0x8);
+	}
 }

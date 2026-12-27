@@ -222,4 +222,22 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpTriggerModifier };
 	};
 	static_assert(sizeof(hknpTriggerModifier) == 0x8);
+
+	/**
+	 * A hknpModifier of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) RagdollFurnitureModifier :
+		public hknpModifier,                              // 00
+		public BSTSingletonSDM<RagdollFurnitureModifier>  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::RagdollFurnitureModifier };
+		static constexpr auto VTABLE{ VTABLE::RagdollFurnitureModifier };
+
+		// override (hknpModifier)
+		~RagdollFurnitureModifier() override;                                                                                                                                                                              // 00
+		std::uint32_t GetCallbackMask() override;                                                                                                                                                                          // 01
+		void          ManifoldProcessCallback(hknpSimulationThreadContext& /*a_context*/, hknpModifierSharedData& /*a_shared*/, hknpCdBody& /*a_bodyA*/, hknpCdBody& /*a_bodyB*/, hknpManifold* /*a_manifold*/) override;  // 03
+	};
+	static_assert(sizeof(RagdollFurnitureModifier) == 0x10);
 }

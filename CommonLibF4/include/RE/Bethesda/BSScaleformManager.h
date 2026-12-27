@@ -9,6 +9,7 @@
 #include "RE/Scaleform/GFx/GFx_Loader.h"
 #include "RE/Scaleform/GFx/GFx_Player.h"
 #include "RE/Scaleform/Kernel/SF_RefCount.h"
+#include "RE/Scaleform/Kernel/SF_Threads.h"
 
 namespace RE
 {
@@ -321,4 +322,54 @@ namespace RE
 		}
 	};
 	static_assert(sizeof(BSScaleformManager) == 0x40);
+
+	namespace Scaleform
+	{
+		/**
+		 * An AcquireInterface of the engine's. It adds no fields. Only 1.11 has it.
+		 */
+		class __declspec(novtable) DefaultAcquireInterface :
+			public Scaleform::AcquireInterface  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::Scaleform__DefaultAcquireInterface };
+			static constexpr auto VTABLE{ VTABLE::Scaleform__DefaultAcquireInterface };
+
+			// override (Scaleform::AcquireInterface)
+			~DefaultAcquireInterface() override;  // 00
+		};
+		static_assert(sizeof(DefaultAcquireInterface) == 0x8);
+	}
+
+	namespace Scaleform::GFx
+	{
+		/**
+		 * A FileOpenerBase of the engine's. It adds no fields.
+		 */
+		class __declspec(novtable) FileOpener :
+			public Scaleform::GFx::FileOpenerBase  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::Scaleform__GFx__FileOpener };
+			static constexpr auto VTABLE{ VTABLE::Scaleform__GFx__FileOpener };
+
+			// override (Scaleform::GFx::FileOpenerBase)
+			void Unk_01() override;  // 01
+			void Unk_02() override;  // 02
+			void Unk_03() override;  // 03
+		};
+		static_assert(sizeof(FileOpener) == 0x18);
+	}
+
+	/**
+	 * A FileOpener of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) BSScaleformFileOpener :
+		public Scaleform::GFx::FileOpener  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSScaleformFileOpener };
+		static constexpr auto VTABLE{ VTABLE::BSScaleformFileOpener };
+	};
+	static_assert(sizeof(BSScaleformFileOpener) == 0x18);
 }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/AnimationSpeedInformation.h"
 #include "RE/Havok/hkLoader.h"
 
 namespace RE
@@ -94,4 +95,20 @@ namespace RE
 		};
 		static_assert(sizeof(ProjectDBData) == 0x198);
 	}
+
+	/**
+	 * A BSAnimationDBData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) AnimationSpeedInformationDBData :
+		public BSAnimationDBData,         // 00
+		public AnimationSpeedInformation  // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AnimationSpeedInformationDBData };
+		static constexpr auto VTABLE{ VTABLE::AnimationSpeedInformationDBData };
+
+		// members
+		std::uint8_t unk38[0x8];  // 38
+	};
+	static_assert(sizeof(AnimationSpeedInformationDBData) == 0x40);
 }

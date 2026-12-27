@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/MemoryManager.h"
 namespace RE
@@ -127,4 +128,25 @@ namespace RE
 		std::uint8_t unk20[0x10];  // 20
 	};
 	static_assert(sizeof(SaveStorageWrapper) == 0x30);
+
+	namespace GameScript
+	{
+		/**
+		 * A class of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) TeleportEventHandler :
+			public BSTSingletonSDM<GameScript::TeleportEventHandler>  // 08
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::GameScript__TeleportEventHandler };
+			static constexpr auto VTABLE{ VTABLE::GameScript__TeleportEventHandler };
+
+			// add
+			virtual void Unk_00();  // 00
+
+			// members
+			std::uint64_t unk10[0x5];  // 10
+		};
+		static_assert(sizeof(TeleportEventHandler) == 0x38);
+	}
 }

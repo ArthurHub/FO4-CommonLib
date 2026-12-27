@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/IOTask.h"
+
 namespace RE
 {
 	class NiAVObject;
@@ -13,6 +15,7 @@ namespace RE::BSPrecomputedVisibility
 	class MultiCellVisibilityData
 	{
 	public:
+		class TomeCollectionBuildTask;
 		MultiCellVisibilityData() = delete;
 		MultiCellVisibilityData(const MultiCellVisibilityData&) = delete;
 		MultiCellVisibilityData& operator=(const MultiCellVisibilityData&) = delete;
@@ -50,4 +53,31 @@ namespace RE::BSPrecomputedVisibility
 			return func(this, a_cellID);
 		}
 	};
+}
+
+namespace RE
+{
+	namespace BSPrecomputedVisibility
+	{
+		/**
+		 * An IOTask of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) MultiCellVisibilityData::TomeCollectionBuildTask :
+			public IOTask  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSPrecomputedVisibility__MultiCellVisibilityData__TomeCollectionBuildTask };
+			static constexpr auto VTABLE{ VTABLE::BSPrecomputedVisibility__MultiCellVisibilityData__TomeCollectionBuildTask };
+
+			// override (IOTask)
+			~TomeCollectionBuildTask() override;  // 00
+			void Run() override;                  // 02
+			void Finish() override;               // 03
+			void Unk_08() override;               // 08
+
+			// members
+			std::uint8_t unk40[0x28];  // 40
+		};
+		static_assert(sizeof(MultiCellVisibilityData::TomeCollectionBuildTask) == 0x68);
+	}
 }

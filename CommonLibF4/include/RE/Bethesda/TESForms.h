@@ -18,6 +18,7 @@
 #include "RE/Bethesda/FormComponents.h"
 #include "RE/Bethesda/ImageSpaceData.h"
 #include "RE/Bethesda/Movement.h"
+#include "RE/Bethesda/PerkRankVisitor.h"
 #include "RE/Bethesda/Settings.h"
 #include "RE/Bethesda/TESCondition.h"
 #include "RE/Bethesda/TESFile.h"
@@ -4284,6 +4285,12 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSPerk };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kPERK };
 
+		class FindPerkInRanksVisitor;
+
+		class ApplyPerksVisitor;
+
+		class AddPerkVisitor;
+
 		// members
 		PerkData                data;            // 58
 		TESCondition            perkConditions;  // 60
@@ -6940,6 +6947,83 @@ namespace RE
 		};
 		static_assert(sizeof(MenuCategoryVolumeChangedEvent) == 0x10);
 	}
+
+	/**
+	 * Adds a perk to an actor, by the ranks of its line.
+	 */
+	class __declspec(novtable) BGSPerk::AddPerkVisitor :
+		public PerkRankVisitor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPerk__AddPerkVisitor };
+		static constexpr auto VTABLE{ VTABLE::BGSPerk__AddPerkVisitor };
+
+		// override (PerkRankVisitor)
+		BSContainer::ForEachResult operator()(PerkRankData* a_data) override;  // 00
+
+		// members
+		Actor*       actor;  // 08
+		BGSPerk*     perk;   // 10 - the perk to add, a rank of its line
+		std::uint8_t rank;   // 18
+		bool         found;  // 19
+	};
+	static_assert(sizeof(BGSPerk::AddPerkVisitor) == 0x20);
+
+	/**
+	 * Applies the perks an actor has.
+	 */
+	class __declspec(novtable) BGSPerk::ApplyPerksVisitor :
+		public PerkRankVisitor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPerk__ApplyPerksVisitor };
+		static constexpr auto VTABLE{ VTABLE::BGSPerk__ApplyPerksVisitor };
+
+		// override (PerkRankVisitor)
+		BSContainer::ForEachResult operator()(PerkRankData* a_data) override;  // 00
+
+		// members
+		Actor* actor;  // 08
+	};
+	static_assert(sizeof(BGSPerk::ApplyPerksVisitor) == 0x10);
+
+	/**
+	 * Looks for a perk among an actor's ranks.
+	 */
+	class __declspec(novtable) BGSPerk::FindPerkInRanksVisitor :
+		public PerkRankVisitor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSPerk__FindPerkInRanksVisitor };
+		static constexpr auto VTABLE{ VTABLE::BGSPerk__FindPerkInRanksVisitor };
+
+		// override (PerkRankVisitor)
+		BSContainer::ForEachResult operator()(PerkRankData* a_data) override;  // 00
+
+		// members
+		BGSPerk*      perk;   // 08 - the perk to look for
+		PerkRankData* found;  // 10 - null until it is found
+	};
+	static_assert(sizeof(BGSPerk::FindPerkInRanksVisitor) == 0x18);
+
+	/**
+	 * Looks for an object among a weather's sky statics.
+	 */
+	class __declspec(novtable) SkyStaticFindFunctor :
+		public TESWeather::SkyStaticFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::SkyStaticFindFunctor };
+		static constexpr auto VTABLE{ VTABLE::SkyStaticFindFunctor };
+
+		// override (TESWeather::SkyStaticFunctor)
+		BSContainer::ForEachResult operator()(TESObjectSTAT* a_static) override;  // 00
+
+		// members
+		TESBoundObject* object;  // 08 - the object to look for
+		bool            found;   // 10
+	};
+	static_assert(sizeof(SkyStaticFindFunctor) == 0x18);
 }
 
 namespace std

@@ -51,6 +51,7 @@
 #include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkStringPtr.h"
 #include "RE/Havok/hknpBodyId.h"
+#include "RE/Havok/hknpMaterial.h"
 #include "RE/NetImmerse/NiObject.h"
 
 namespace RE

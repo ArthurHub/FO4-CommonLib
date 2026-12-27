@@ -31,4 +31,23 @@ namespace RE
 		std::uint8_t unk08[0x18];  // 08
 	};
 	static_assert(sizeof(PathSmootherRayCastUsePreferredTris) == 0x20);
+
+	/**
+	 * An IPathSmootherRayCast of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathSmootherRayCastUseTrianglePath :
+		public IPathSmootherRayCast  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathSmootherRayCastUseTrianglePath };
+		static constexpr auto VTABLE{ VTABLE::PathSmootherRayCastUseTrianglePath };
+
+		// override (IPathSmootherRayCast)
+		void Unk_00() override;                      // 00
+		void CheckSegmentAgainstNavMesh() override;  // 01
+
+		// members
+		std::uint8_t unk08[0x50];  // 08
+	};
+	static_assert(sizeof(PathSmootherRayCastUseTrianglePath) == 0x58);
 }

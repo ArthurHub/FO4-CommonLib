@@ -528,4 +528,26 @@ namespace RE
 		};
 		static_assert(sizeof(ReportMod_ConfirmCallback) == 0x30);
 	}
+
+	namespace ModManager
+	{
+		/**
+		 * An AsyncModRequest of the engine's. Its fields are not mapped. VR does not have it. It is 0x190 bytes on 1.10.984.
+		 * It is 0x2B8 bytes on 1.11. The declared size is the smaller one.
+		 */
+		class __declspec(novtable) GetDetailsRequest :
+			public ModManager::AsyncModRequest  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::ModManager__GetDetailsRequest };
+			static constexpr auto VTABLE{ VTABLE::ModManager__GetDetailsRequest };
+
+			// override (ModManager::AsyncModRequest)
+			~GetDetailsRequest() override;  // 00
+
+			// members
+			std::uint8_t unk20[0x160];  // 20
+		};
+		static_assert(sizeof(GetDetailsRequest) == 0x180);
+	}
 }

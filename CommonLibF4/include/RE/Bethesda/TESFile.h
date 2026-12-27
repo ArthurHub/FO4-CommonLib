@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSStringT.h"
 #include "RE/Bethesda/BSSystemFile.h"
+#include "RE/Bethesda/BSSystemFileAsyncFunctor.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTList.h"
@@ -1025,4 +1026,28 @@ namespace RE
 		std::uint8_t unk1C0[0x30];  // 1C0
 	};
 	static_assert(sizeof(CompressedArchiveFile) == 0x1F0);
+
+	/**
+	 * Only what is nested in it is declared.
+	 */
+	class BSFile::PageCache
+	{
+	public:
+		class PhysReadType;
+	};
+
+	/**
+	 * A BSSystemFileAsyncFunctor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSFile::PageCache::PhysReadType :
+		public BSSystemFileAsyncFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSFile__PageCache__PhysReadType };
+		static constexpr auto VTABLE{ VTABLE::BSFile__PageCache__PhysReadType };
+
+		// members
+		std::uint8_t unk30[0x8];  // 30
+	};
+	static_assert(sizeof(BSFile::PageCache::PhysReadType) == 0x38);
 }

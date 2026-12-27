@@ -23,4 +23,22 @@ namespace RE
 		virtual void LoadObject();              // 07 - PDB: CombatBlackboardMember<CombatBlackboardMemberBase,CombatSuppressiveFireBehavior*>::LoadObject(BGSLoadGameBuffer*,void*)
 	};
 	static_assert(sizeof(CombatBlackboardMemberBase) == 0x8);
+
+	/**
+	 * A CombatBlackboardMemberBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) CombatStaticBlackboardMemberBase :
+		public CombatBlackboardMemberBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatStaticBlackboardMemberBase };
+		static constexpr auto VTABLE{ VTABLE::CombatStaticBlackboardMemberBase };
+
+		// override (CombatBlackboardMemberBase)
+		~CombatStaticBlackboardMemberBase() override;  // 00
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(CombatStaticBlackboardMemberBase) == 0x18);
 }

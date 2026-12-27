@@ -354,4 +354,29 @@ namespace RE
 		BSPCGamepadDevice* device;  // B0 - the connected pad's device: FindConnectedGamepadID makes it, Poll forwards to it
 	};
 	static_assert(sizeof(BSPCGamepadDeviceHandler) == 0xB8);
+
+	/**
+	 * A BSPCGamepadDeviceDelegate of the engine's. Its fields are not mapped. Only 1.10.163 has it.
+	 */
+	class __declspec(novtable) BSPCOrbisGamepadDevice :
+		public BSPCGamepadDeviceDelegate  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPCOrbisGamepadDevice };
+		static constexpr auto VTABLE{ VTABLE::BSPCOrbisGamepadDevice };
+
+		// override (BSPCGamepadDeviceDelegate)
+		void Initialize() override;                                                                                // 00
+		void Poll(float a_pollDelta) override;                                                                     // 01
+		void Shutdown() override;                                                                                  // 02
+		void ClearInputState() override;                                                                           // 05
+		void SetVibration(float a_left, float a_right) override;                                                   // 06
+		void Unk_09() override;                                                                                    // 09
+		void Unk_0A() override;                                                                                    // 0A
+		void NormalizeThumbstickValue(std::int32_t a_x, std::int32_t a_y, float& a_outX, float& a_outY) override;  // 0C
+
+		// members
+		std::uint8_t unk108[0xD0];  // 108
+	};
+	static_assert(sizeof(BSPCOrbisGamepadDevice) == 0x1D8);
 }

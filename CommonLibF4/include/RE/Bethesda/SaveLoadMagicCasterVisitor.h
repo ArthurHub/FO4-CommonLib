@@ -49,4 +49,23 @@ namespace RE
 		std::uint8_t unk08[0x20];  // 08
 	};
 	static_assert(sizeof(SaveGameMagicCasterVisitor) == 0x28);
+
+	/**
+	 * A SaveLoadMagicCasterVisitor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) RevertSelectedSpellFunctor :
+		public SaveLoadMagicCasterVisitor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::RevertSelectedSpellFunctor };
+		static constexpr auto VTABLE{ VTABLE::RevertSelectedSpellFunctor };
+
+		// override (SaveLoadMagicCasterVisitor)
+		~RevertSelectedSpellFunctor() override;                         // 00
+		bool operator()(MagicSystem::CastingSource a_source) override;  // 01
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(RevertSelectedSpellFunctor) == 0x18);
 }

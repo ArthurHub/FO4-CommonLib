@@ -4,6 +4,7 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSResource.h"
+#include "RE/Bethesda/BSResource/Location.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSmallIndexScatterTable.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
@@ -818,5 +819,28 @@ namespace RE
 			void*       unk10;  // 10
 		};
 		static_assert(sizeof(NameFoundEvent) == 0x18);
+	}
+
+	namespace BSResource
+	{
+		/**
+		 * A Location of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) MemoryFileLocation :
+			public BSResource::Location  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSResource__MemoryFileLocation };
+			static constexpr auto VTABLE{ VTABLE::BSResource__MemoryFileLocation };
+
+			// override (BSResource::Location)
+			ErrorCode   DoCreateStream(const char* a_path, BSTSmartPointer<Stream>& a_result, Location*& a_location, bool a_writable, LocationTraverser* a_traverser) override;  // 03
+			ErrorCode   DoTraversePrefix(char const* a_prefix, LocationTraverser& a_traverser) override;                                                                         // 05
+			char const* DoGetName() const override;                                                                                                                              // 09
+
+			// members
+			std::uint8_t unk10[0x40];  // 10
+		};
+		static_assert(sizeof(MemoryFileLocation) == 0x50);
 	}
 }

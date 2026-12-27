@@ -198,4 +198,244 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeFlight };
 	};
 	static_assert(sizeof(CombatBehaviorTreeFlight) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeActionEquipmentSelector :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeActionEquipmentSelector };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeActionEquipmentSelector };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeActionEquipmentSelector) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeBlock :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeBlock };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeBlock };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeBlock) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeBow :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeBow };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeBow };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeBow) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeCloseMovement :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeCloseMovement };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeCloseMovement };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeCloseMovement) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeCombat :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeCombat };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeCombat };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeCombat) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeFindAttackLocation :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeFindAttackLocation };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeFindAttackLocation };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeFindAttackLocation) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeGrenade :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeGrenade };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeGrenade };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeGrenade) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeGun :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeGun };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeGun };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeGun) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeHide :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeHide };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeHide };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeHide) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeLowCombat :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeLowCombat };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeLowCombat };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeLowCombat) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeMagic :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeMagic };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeMagic };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeMagic) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeMelee :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeMelee };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeMelee };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeMelee) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeMovement :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeMovement };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeMovement };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeMovement) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeMovementRequest :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeMovementRequest };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeMovementRequest };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeMovementRequest) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeThrow :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeThrow };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeThrow };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeThrow) == 0x18);
+
+	/**
+	 * A CombatBehaviorTree of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) CombatBehaviorTreeUsePotion :
+		public CombatBehaviorTree  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::CombatBehaviorTreeUsePotion };
+		static constexpr auto VTABLE{ VTABLE::CombatBehaviorTreeUsePotion };
+
+		// override (CombatBehaviorTree)
+		void Initialize() override;  // 00
+	};
+	static_assert(sizeof(CombatBehaviorTreeUsePotion) == 0x18);
 }

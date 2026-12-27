@@ -5,6 +5,7 @@
 #include "RE/Bethesda/BGSInventoryInterface.h"
 #include "RE/Bethesda/BGSInventoryItem.h"
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSInputEventReceiver.h"
 #include "RE/Bethesda/BSInputEventSingleUser.h"
 #include "RE/Bethesda/BSInputEventUser.h"
 #include "RE/Bethesda/BSModelDB.h"
@@ -4405,6 +4406,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::StartMenuBase };
 		static constexpr auto VTABLE{ VTABLE::StartMenuBase };
 
+		class noConnectionLoadOrder;
+
 		class BNetParentalControlCallback;
 
 		virtual ~StartMenuBase();  // 00
@@ -5208,6 +5211,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::DownloadAllMenu };
 		static constexpr auto MENU_NAME{ "DownloadAllMenu"sv };
 
+		class FXDownloadAll;
+
 		virtual ~DownloadAllMenu();  // 00
 
 		// override (GameMenuBase)
@@ -5337,6 +5342,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::ExamineMenu__FXExamineMenu };
 		static constexpr auto VTABLE{ VTABLE::ExamineMenu__FXExamineMenu };
 
+		class FXExamineSubMenu;
+
 		// members
 		std::uint8_t unkB0[0x880];  // B0
 	};
@@ -5354,5 +5361,140 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1327120, 2224206) };  // VR: tested
 			return func(a_markerID);
 		}
+	}
+
+	namespace BuildABot
+	{
+		/**
+		 * A BSInputEventSingleUser of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) InputHandler :
+			public BSInputEventSingleUser  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BuildABot__InputHandler };
+			static constexpr auto VTABLE{ VTABLE::BuildABot__InputHandler };
+
+			// members
+			std::uint8_t unk20[0x8];  // 20
+		};
+		static_assert(sizeof(InputHandler) == 0x28);
+	}
+
+	/**
+	 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped. Only 1.10.984 and 1.11 have it.
+	 */
+	class __declspec(novtable) DownloadAllMenu::FXDownloadAll :
+		public BSGFxShaderFXTarget  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DownloadAllMenu__FXDownloadAll };
+		static constexpr auto VTABLE{ VTABLE::DownloadAllMenu__FXDownloadAll };
+
+		// members
+		std::uint8_t unkB0[0x160];  // B0
+	};
+	static_assert(sizeof(DownloadAllMenu::FXDownloadAll) == 0x210);
+
+	/**
+	 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExamineMenu::FXExamineMenu::FXExamineSubMenu :
+		public BSGFxShaderFXTarget  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExamineMenu__FXExamineMenu__FXExamineSubMenu };
+		static constexpr auto VTABLE{ VTABLE::ExamineMenu__FXExamineMenu__FXExamineSubMenu };
+
+		// members
+		std::uint8_t unkB0[0xB0];  // B0
+	};
+	static_assert(sizeof(ExamineMenu::FXExamineMenu::FXExamineSubMenu) == 0x160);
+
+	/**
+	 * An IMessageBoxCallback of the engine's. It adds no fields. Only 1.11 has it.
+	 */
+	class __declspec(novtable) StartMenuBase::noConnectionLoadOrder :
+		public IMessageBoxCallback  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::StartMenuBase__noConnectionLoadOrder };
+		static constexpr auto VTABLE{ VTABLE::StartMenuBase__noConnectionLoadOrder };
+
+		// override (IMessageBoxCallback)
+		~noConnectionLoadOrder() override;                   // 00
+		void operator()(std::uint8_t a_buttonIdx) override;  // 01
+	};
+	static_assert(sizeof(StartMenuBase::noConnectionLoadOrder) == 0x10);
+
+	namespace nsBarterMenu
+	{
+		/**
+		 * Which items of an inventory the barter menu lists.
+		 */
+		class __declspec(novtable) ValidFunc :
+			public ContainerMenuBase::IValidFunc  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsBarterMenu__ValidFunc };
+			static constexpr auto VTABLE{ VTABLE::nsBarterMenu__ValidFunc };
+
+			// override (ContainerMenuBase::IValidFunc)
+			bool operator()(BGSInventoryItem& a_item, std::uint32_t a_stackID) override;  // 00
+
+			// members
+			ObjectRefHandle    inventoryRef;  // 08 - whose inventory it is
+			ContainerMenuBase& menu;          // 10
+			Actor*             vendor;        // 18
+		};
+		static_assert(sizeof(ValidFunc) == 0x20);
+	}
+
+	namespace nsContainerMenu
+	{
+		/**
+		 * Which items of an inventory the container menu lists.
+		 */
+		class __declspec(novtable) ValidFunc :
+			public ContainerMenuBase::IValidFunc  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsContainerMenu__ValidFunc };
+			static constexpr auto VTABLE{ VTABLE::nsContainerMenu__ValidFunc };
+
+			// override (ContainerMenuBase::IValidFunc)
+			bool operator()(BGSInventoryItem& a_item, std::uint32_t a_stackID) override;  // 00
+
+			// members
+			ObjectRefHandle    inventoryRef;    // 08 - whose inventory it is
+			ContainerMenuBase& menu;            // 10
+			std::uint32_t      mode;            // 18 - the container menu's mode
+			std::int32_t       detectionLevel;  // 1C - how well the inventory's owner sees the player
+		};
+		static_assert(sizeof(ValidFunc) == 0x20);
+	}
+
+	namespace nsStartMenu_InputMapping
+	{
+		/**
+		 * Waits for the key the player presses for an input in the pause menu's list, and maps it.
+		 */
+		class __declspec(novtable) RemapHandler :
+			public BSInputEventReceiver  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsStartMenu_InputMapping__RemapHandler };
+			static constexpr auto VTABLE{ VTABLE::nsStartMenu_InputMapping__RemapHandler };
+
+			// override (BSInputEventReceiver)
+			void PerformInputProcessing(const InputEvent* a_queueHead) override;  // 00
+
+			// members
+			Scaleform::Ptr<Scaleform::GFx::Movie> movie;      // 10
+			const char*                           event;      // 18 - the input whose key is changed; null when none is
+			Scaleform::GFx::Value                 entryList;  // 20 - the list of the inputs
+			Scaleform::GFx::Value                 menuObj;    // 40
+		};
+		static_assert(sizeof(RemapHandler) == 0x60);
 	}
 }

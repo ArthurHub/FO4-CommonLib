@@ -16,6 +16,10 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkcdSimdTree };
 		static constexpr auto VTABLE{ VTABLE::hkcdSimdTree };
 
+		class IParallelBuild;
+
+		class BuildContext;
+
 		struct Node :
 			public hkcdFourAabb  // 00
 		{
@@ -57,4 +61,61 @@ namespace RE
 		virtual void Unk_01() = 0;  // 01
 	};
 	static_assert(sizeof(hkcdSimdTree::LeafCollector) == 0x8);
+
+	/**
+	 * A class of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hkcdSimdTree::BuildContext
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkcdSimdTree__BuildContext };
+		static constexpr auto VTABLE{ VTABLE::hkcdSimdTree__BuildContext };
+
+		// add
+		virtual ~BuildContext();  // 00
+		virtual void Unk_01();    // 01
+
+		// members
+		std::uint8_t unk08[0x28];  // 08
+	};
+	static_assert(sizeof(hkcdSimdTree::BuildContext) == 0x30);
+
+	/**
+	 * Only what is nested in it is declared.
+	 */
+	class hkcdSimdTree::IParallelBuild
+	{
+	public:
+		class IRunnable;
+	};
+
+	/**
+	 * A class of the engine's. It has no fields.
+	 */
+	class __declspec(novtable) hkcdSimdTree::IParallelBuild::IRunnable
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkcdSimdTree__IParallelBuild__IRunnable };
+		static constexpr auto VTABLE{ VTABLE::hkcdSimdTree__IParallelBuild__IRunnable };
+
+		// add
+		virtual ~IRunnable();       // 00
+		virtual void Unk_01() = 0;  // 01
+	};
+	static_assert(sizeof(hkcdSimdTree::IParallelBuild::IRunnable) == 0x8);
+
+	/**
+	 * A BuildContext of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) hknpExternMeshShapeBuildContext :
+		public hkcdSimdTree::BuildContext  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpExternMeshShapeBuildContext };
+		static constexpr auto VTABLE{ VTABLE::hknpExternMeshShapeBuildContext };
+
+		// members
+		std::uint8_t unk30[0x28];  // 30
+	};
+	static_assert(sizeof(hknpExternMeshShapeBuildContext) == 0x58);
 }

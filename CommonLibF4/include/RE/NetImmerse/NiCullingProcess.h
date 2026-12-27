@@ -73,4 +73,19 @@ namespace RE
 		bool            customCullPlanesSet;   // 11F
 	};
 	static_assert(sizeof(NiCullingProcess) == 0x120);
+
+	/**
+	 * A NiCullingProcess of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) BSFadeNodeCuller :
+		public NiCullingProcess  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSFadeNodeCuller };
+		static constexpr auto VTABLE{ VTABLE::BSFadeNodeCuller };
+
+		// override (NiCullingProcess)
+		const NiRTTI* GetRTTI() const override;  // 00
+	};
+	static_assert(sizeof(BSFadeNodeCuller) == 0x120);
 }

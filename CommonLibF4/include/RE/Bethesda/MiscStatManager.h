@@ -9,6 +9,7 @@ namespace RE
 	class MiscStatManager
 	{
 	public:
+		class FindStatByCRC;
 		struct IMiscStatVisitor;
 		// A misc stat's value by its name, as Papyrus Game.QueryStat reads it; false where the game has no stat of that
 		// name.
@@ -75,4 +76,23 @@ namespace RE
 		virtual void Visit();  // 00 - PDB: MiscStatManager::FindStatByCRC::Visit(BSFixedString&,BSFixedString&,MiscStatManager::MISC_STAT_TYPE,int,bool)
 	};
 	static_assert(sizeof(MiscStatManager::IMiscStatVisitor) == 0x8);
+
+	/**
+	 * Finds a statistic of the game by the checksum of its name.
+	 */
+	class __declspec(novtable) MiscStatManager::FindStatByCRC :
+		public MiscStatManager::IMiscStatVisitor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MiscStatManager__FindStatByCRC };
+		static constexpr auto VTABLE{ VTABLE::MiscStatManager__FindStatByCRC };
+
+		// override (MiscStatManager::IMiscStatVisitor)
+		void Visit() override;  // 00
+
+		// members
+		BSFixedString name;  // 08 - the stat's name, empty until it is found
+		std::uint32_t crc;   // 10 - the checksum to look for
+	};
+	static_assert(sizeof(MiscStatManager::FindStatByCRC) == 0x18);
 }

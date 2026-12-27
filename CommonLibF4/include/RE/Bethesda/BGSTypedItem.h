@@ -664,4 +664,22 @@ namespace RE
 		std::uint8_t unk10[0x8];  // 10
 	};
 	static_assert(sizeof(BGSProcedureTreeProcedure) == 0x18);
+
+	/**
+	 * A BGSTypedItem of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSProcedureTreeSimultaneous :
+		public BGSTypedItem<BGSProcedureTreeSimultaneous, BGSProcedureTreeBranch>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSProcedureTreeSimultaneous };
+		static constexpr auto VTABLE{ VTABLE::BGSProcedureTreeSimultaneous };
+
+		// override (BGSTypedItem<BGSProcedureTreeSimultaneous, BGSProcedureTreeBranch>)
+		~BGSProcedureTreeSimultaneous() override;  // 00
+
+		// members
+		std::uint8_t unk30[0x10];  // 30
+	};
+	static_assert(sizeof(BGSProcedureTreeSimultaneous) == 0x40);
 }

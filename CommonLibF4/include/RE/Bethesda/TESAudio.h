@@ -498,4 +498,38 @@ namespace RE
 			return func(a_sound);
 		}
 	}
+
+	namespace TESAudio::DuckingMgmt
+	{
+		/**
+		 * A setting made for one sound category, with the name it is found by in the INI file.
+		 */
+		class __declspec(novtable) InstancedIni
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::TESAudio__DuckingMgmt__InstancedIni };
+			static constexpr auto VTABLE{ VTABLE::TESAudio__DuckingMgmt__InstancedIni };
+
+			// add
+			virtual void Unk_00() = 0;  // 00
+
+			// members
+			SettingT<INISettingCollection> setting;     // 08
+			std::uint16_t                  unk20;       // 20
+			char                           name[0x40];  // 22 - what the setting's name points to
+		};
+		static_assert(sizeof(InstancedIni) == 0x68);
+
+		/**
+		 * An InstancedIni for an attenuation. It adds no fields.
+		 */
+		class __declspec(novtable) AttenInstancedIni :
+			public TESAudio::DuckingMgmt::InstancedIni  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::TESAudio__DuckingMgmt__AttenInstancedIni };
+			static constexpr auto VTABLE{ VTABLE::TESAudio__DuckingMgmt__AttenInstancedIni };
+		};
+		static_assert(sizeof(AttenInstancedIni) == 0x68);
+	}
 }

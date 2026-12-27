@@ -1,7 +1,10 @@
 #pragma once
 
+#include "RE/Bethesda/Archive2.h"
 #include "RE/Bethesda/BSResource/Entry.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/IOTask.h"
 
 namespace RE
@@ -273,5 +276,28 @@ namespace RE
 			std::uint8_t unkB8[0x18];  // B8
 		};
 		static_assert(sizeof(NewInventoryMenuItemMaterialSwapMaterialLoadTask) == 0xD0);
+	}
+
+	namespace BSStaticTriShapeDB
+	{
+		/**
+		 * A class of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) Manager :
+			public BSTEventSink<BSResource::Archive2::ClearRegistryEvent>,  // 00
+			public BSTSingletonSDM<BSStaticTriShapeDB::Manager>             // 08
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSStaticTriShapeDB__Manager };
+			static constexpr auto VTABLE{ VTABLE::BSStaticTriShapeDB__Manager };
+
+			// override (BSTEventSink<BSResource::Archive2::ClearRegistryEvent>)
+			~Manager() override;                                                                                                                                                      // 00
+			BSEventNotifyControl ProcessEvent(const BSResource::Archive2::ClearRegistryEvent& a_event, BSTEventSource<BSResource::Archive2::ClearRegistryEvent>* a_source) override;  // 01
+
+			// members
+			std::uint64_t unk10[0x10];  // 10
+		};
+		static_assert(sizeof(Manager) == 0x90);
 	}
 }

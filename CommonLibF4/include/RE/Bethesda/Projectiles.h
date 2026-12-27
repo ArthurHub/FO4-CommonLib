@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/Archive2.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSSoundHandle.h"
@@ -592,4 +593,28 @@ namespace RE
 #else
 	static_assert(sizeof(BarrierProjectile) == 0x290);
 #endif
+
+	namespace BSResource::Archive2
+	{
+		/**
+		 * Only what is nested in it is declared.
+		 */
+		class Manager
+		{
+		public:
+			class MemoryCacheLocation;
+		};
+
+		/**
+		 * A MemoryFileLocation of the engine's. It adds no fields.
+		 */
+		class __declspec(novtable) Manager::MemoryCacheLocation :
+			public BSResource::MemoryFileLocation  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSResource__Archive2__Manager__MemoryCacheLocation };
+			static constexpr auto VTABLE{ VTABLE::BSResource__Archive2__Manager__MemoryCacheLocation };
+		};
+		static_assert(sizeof(Manager::MemoryCacheLocation) == 0x50);
+	}
 }

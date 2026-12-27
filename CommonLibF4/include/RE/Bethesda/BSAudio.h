@@ -304,4 +304,22 @@ namespace RE
 		std::uint8_t unk20[0xC0];  // 20
 	};
 	static_assert(sizeof(BSXAudio2DataSrc) == 0xE0);
+
+	/**
+	 * A CXAPOBase of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) BSCXAPOWrapper :
+		public CXAPOBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSCXAPOWrapper };
+		static constexpr auto VTABLE{ VTABLE::BSCXAPOWrapper };
+
+		// add
+		virtual void Unk_0F() = 0;  // 0F
+		virtual void Unk_10() = 0;  // 10
+		virtual void Unk_11() = 0;  // 11
+		virtual void Unk_12() = 0;  // 12
+	};
+	static_assert(sizeof(BSCXAPOWrapper) == 0x30);
 }

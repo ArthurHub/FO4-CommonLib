@@ -5824,4 +5824,23 @@ namespace RE
 		std::uint8_t unk08[0x10];  // 08
 	};
 	static_assert(sizeof(HasSpellVisitor) == 0x18);
+
+	/**
+	 * A Component of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) AimModelPlayerComponent :
+		public AimModel::Component  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::AimModelPlayerComponent };
+		static constexpr auto VTABLE{ VTABLE::AimModelPlayerComponent };
+
+		// override (AimModel::Component)
+		void Update() override;  // 01
+		void Unk_02() override;  // 02
+
+		// members
+		std::uint8_t unk10[0xF0];  // 10
+	};
+	static_assert(sizeof(AimModelPlayerComponent) == 0x100);
 }

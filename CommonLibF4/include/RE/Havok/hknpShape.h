@@ -56,6 +56,7 @@ namespace RE
 
 	class hkAabb;
 	class hkcdVertex;
+	class hknpCollisionQueryCollector;
 	class hknpShapeSignals;
 	class hkRefCountedProperties;
 	class hkTransformf;

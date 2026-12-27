@@ -320,3 +320,17 @@ namespace RE::Scaleform
 	};
 	static_assert(sizeof(RefCountVImpl) == 0x10);
 }
+
+namespace RE
+{
+	namespace Scaleform
+	{
+		/**
+		 * The base of a reference-counted class T with virtual AddRef and Release. STAT is the memory statistic its objects count to.
+		 */
+		template <class T, std::int32_t STAT>
+		class __declspec(novtable) RefCountBaseV :
+			public RefCountBaseStatImpl<RefCountVImpl, STAT>  // 00
+		{};
+	}
+}

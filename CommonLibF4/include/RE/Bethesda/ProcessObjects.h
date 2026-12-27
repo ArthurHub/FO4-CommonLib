@@ -119,4 +119,25 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ProcessObjectsLOD };
 	};
 	static_assert(sizeof(ProcessObjectsLOD) == 0x30);
+
+	/**
+	 * A job that changes the textures of a tree of objects.
+	 */
+	struct __declspec(novtable) ProcessObjectsLocal :
+		public ProcessObjects  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ProcessObjectsLocal };
+		static constexpr auto VTABLE{ VTABLE::ProcessObjectsLocal };
+
+		// override (ProcessObjects)
+		void Unk_01() override;  // 01
+
+		// members
+		NiAVObject*  root;         // 30
+		std::uint8_t unk38[0x18];  // 38 - the textures to change
+		bool         undo;         // 50
+		bool         wait;         // 51
+	};
+	static_assert(sizeof(ProcessObjectsLocal) == 0x58);
 }

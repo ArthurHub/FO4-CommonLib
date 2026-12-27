@@ -675,6 +675,36 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::UnitTestMemoryHeap };
 	};
 	static_assert(sizeof(UnitTestMemoryHeap) == 0x2B0);
+
+	namespace CompactingStore
+	{
+		/**
+		 * A class of the engine's. It has no fields.
+		 */
+		class __declspec(novtable) MoveCallback
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::CompactingStore__MoveCallback };
+			static constexpr auto VTABLE{ VTABLE::CompactingStore__MoveCallback };
+
+			// add
+			virtual void Unk_00() = 0;  // 00
+			virtual void Unk_01();      // 01
+		};
+		static_assert(sizeof(MoveCallback) == 0x8);
+
+		/**
+		 * A MoveCallback of the engine's. It adds no fields.
+		 */
+		class __declspec(novtable) NoopMoveCallback :
+			public CompactingStore::MoveCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::CompactingStore__NoopMoveCallback };
+			static constexpr auto VTABLE{ VTABLE::CompactingStore__NoopMoveCallback };
+		};
+		static_assert(sizeof(NoopMoveCallback) == 0x8);
+	}
 }
 
 #define F4_HEAP_REDEFINE_HELPER(...)                                                                          \

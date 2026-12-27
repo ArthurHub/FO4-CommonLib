@@ -396,4 +396,44 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::AudioLoadToCacheTask };
 	};
 	static_assert(sizeof(AudioLoadToCacheTask) == 0x68);
+
+	/**
+	 * An IOTask of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSParticleObjectCloneTask :
+		public IOTask  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSParticleObjectCloneTask };
+		static constexpr auto VTABLE{ VTABLE::BGSParticleObjectCloneTask };
+
+		// override (IOTask)
+		~BGSParticleObjectCloneTask() override;  // 00
+		void Run() override;                     // 02
+		void Finish() override;                  // 03
+		void Process() override;                 // 05
+
+		// members
+		std::uint8_t unk40[0x20];  // 40
+	};
+	static_assert(sizeof(BGSParticleObjectCloneTask) == 0x60);
+
+	/**
+	 * A QueuedFile of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) QueuedNamedFile :
+		public QueuedFile  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::QueuedNamedFile };
+		static constexpr auto VTABLE{ VTABLE::QueuedNamedFile };
+
+		// override (QueuedFile)
+		~QueuedNamedFile() override;                                         // 00
+		bool GetDescription(char* a_buffer, std::uint32_t a_size) override;  // 01
+
+		// members
+		std::uint8_t unk60[0x8];  // 60
+	};
+	static_assert(sizeof(QueuedNamedFile) == 0x68);
 }

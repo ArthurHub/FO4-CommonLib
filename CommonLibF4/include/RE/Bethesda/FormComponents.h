@@ -3509,4 +3509,100 @@ namespace RE
 		std::uint8_t unk18[0x58];  // 18
 	};
 	static_assert(sizeof(BGSMusicSingleTrack) == 0x70);
+
+	/**
+	 * A BSISoundDescriptor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSSoundDescriptor :
+		public BSISoundDescriptor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSSoundDescriptor };
+		static constexpr auto VTABLE{ VTABLE::BGSSoundDescriptor };
+
+		// override (BSISoundDescriptor)
+		~BGSSoundDescriptor() override;  // 00
+
+		// add
+		virtual void Unk_05();      // 05 - InitItem
+		virtual void Unk_06();      // 06
+		virtual void Unk_07() = 0;  // 07
+		virtual void Unk_08() = 0;  // 08
+		virtual void Unk_09() = 0;  // 09
+		virtual void Unk_0A();      // 0A
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(BGSSoundDescriptor) == 0x18);
+
+	/**
+	 * A BGSSoundDescriptor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSAutoWeaponSoundDef :
+		public BGSSoundDescriptor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSAutoWeaponSoundDef };
+		static constexpr auto VTABLE{ VTABLE::BGSAutoWeaponSoundDef };
+
+		// members
+		std::uint8_t unk18[0x20];  // 18
+	};
+	static_assert(sizeof(BGSAutoWeaponSoundDef) == 0x38);
+
+	/**
+	 * A BGSSoundDescriptor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSCompoundSoundDef :
+		public BGSSoundDescriptor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSCompoundSoundDef };
+		static constexpr auto VTABLE{ VTABLE::BGSCompoundSoundDef };
+
+		// members
+		std::uint8_t unk18[0x30];  // 18
+	};
+	static_assert(sizeof(BGSCompoundSoundDef) == 0x48);
+
+	/**
+	 * A BGSSoundDescriptor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSStandardSoundDef :
+		public BGSSoundDescriptor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSStandardSoundDef };
+		static constexpr auto VTABLE{ VTABLE::BGSStandardSoundDef };
+
+		class SoundPlaybackCharacteristics;
+
+		// members
+		std::uint8_t unk18[0x40];  // 18
+	};
+	static_assert(sizeof(BGSStandardSoundDef) == 0x58);
+
+	/**
+	 * A BSIPlaybackCharacteristics of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BGSStandardSoundDef::SoundPlaybackCharacteristics :
+		public BSISoundDescriptor::BSIPlaybackCharacteristics  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSStandardSoundDef__SoundPlaybackCharacteristics };
+		static constexpr auto VTABLE{ VTABLE::BGSStandardSoundDef__SoundPlaybackCharacteristics };
+
+		// override (BSISoundDescriptor::BSIPlaybackCharacteristics)
+		~SoundPlaybackCharacteristics() override;  // 00
+		void Unk_01() override;                    // 01
+		void Unk_02() override;                    // 02
+		void Unk_03() override;                    // 03
+		void Unk_04() override;                    // 04
+		void Unk_05() override;                    // 05
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(BGSStandardSoundDef::SoundPlaybackCharacteristics) == 0x10);
 }

@@ -509,6 +509,7 @@ namespace RE
 		public BSTEventSource<BGSInventoryListEvent::Event>  // 00
 	{
 	public:
+		class InventoryWeightFunctor;
 		BGSInventoryList(const TESContainer* a_container, ObjectRefHandle a_owner)
 		{
 			auto native_handle = a_owner.native_handle();
@@ -1197,6 +1198,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::TESObjectREFR };
 		static constexpr auto VTABLE{ VTABLE::TESObjectREFR };
 		static constexpr auto FORM_ID{ ENUM_FORM_ID::kREFR };
+
+		class HandleOutfitItemsFunctor;
 
 		struct RemoveItemData
 		{
@@ -3652,4 +3655,72 @@ namespace RE
 		};
 		static_assert(sizeof(CanPickPocketAliasChecker) == 0x10);
 	}
+
+	/**
+	 * Adds up the weight of an inventory.
+	 */
+	class __declspec(novtable) BGSInventoryList::InventoryWeightFunctor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BGSInventoryList__InventoryWeightFunctor };
+		static constexpr auto VTABLE{ VTABLE::BGSInventoryList__InventoryWeightFunctor };
+
+		// add
+		virtual void Unk_00();      // 00
+		virtual void Unk_01() = 0;  // 01
+
+		// members
+		float weight;  // 08
+	};
+	static_assert(sizeof(BGSInventoryList::InventoryWeightFunctor) == 0x10);
+
+	/**
+	 * Collects an outfit's items from an inventory; what derives from it does something with them.
+	 */
+	class __declspec(novtable) TESObjectREFR::HandleOutfitItemsFunctor
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::TESObjectREFR__HandleOutfitItemsFunctor };
+		static constexpr auto VTABLE{ VTABLE::TESObjectREFR__HandleOutfitItemsFunctor };
+
+		// add
+		virtual void Unk_00() = 0;  // 00
+		virtual void Unk_01();      // 01
+
+		// members
+		BSTArray<void*> items;          // 08 - the outfit's items found so far
+		std::uint32_t   itemCount;      // 20
+		std::uint32_t   outfitID;       // 24 - the outfit's form ID
+		TESBoundObject* currentObject;  // 28
+		TESObjectREFR*  reference;      // 30 - whose items they are
+		void*           setSecondData;  // 38 - the function that fills an entry's second value
+	};
+	static_assert(sizeof(TESObjectREFR::HandleOutfitItemsFunctor) == 0x40);
+
+	/**
+	 * Equips an outfit's items.
+	 */
+	class __declspec(novtable) EquipActorOutfitItemsFunctor :
+		public TESObjectREFR::HandleOutfitItemsFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::EquipActorOutfitItemsFunctor };
+		static constexpr auto VTABLE{ VTABLE::EquipActorOutfitItemsFunctor };
+
+		// members
+		bool queueItem;  // 40
+	};
+	static_assert(sizeof(EquipActorOutfitItemsFunctor) == 0x48);
+
+	/**
+	 * Removes an outfit's items. It adds no fields.
+	 */
+	class __declspec(novtable) RemoveOutfitItemsFunctor :
+		public TESObjectREFR::HandleOutfitItemsFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::RemoveOutfitItemsFunctor };
+		static constexpr auto VTABLE{ VTABLE::RemoveOutfitItemsFunctor };
+	};
+	static_assert(sizeof(RemoveOutfitItemsFunctor) == 0x40);
 }

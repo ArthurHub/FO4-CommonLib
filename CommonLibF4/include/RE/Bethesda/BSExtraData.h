@@ -6911,4 +6911,73 @@ namespace RE
 		std::uint8_t unk18[0x18];  // 18
 	};
 	static_assert(sizeof(ExtraRefWeaponSounds) == 0x30);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraGIDBuffer :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraGIDBuffer };
+		static constexpr auto VTABLE{ VTABLE::ExtraGIDBuffer };
+
+		// members
+		std::uint8_t unk18[0x10];  // 18
+	};
+	static_assert(sizeof(ExtraGIDBuffer) == 0x28);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraMasterFileCell :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraMasterFileCell };
+		static constexpr auto VTABLE{ VTABLE::ExtraMasterFileCell };
+
+		// override (BSExtraData)
+		~ExtraMasterFileCell() override;  // 00
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraMasterFileCell) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraMasterLocation :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraMasterLocation };
+		static constexpr auto VTABLE{ VTABLE::ExtraMasterLocation };
+
+		// override (BSExtraData)
+		~ExtraMasterLocation() override;  // 00
+
+		// members
+		std::uint8_t unk18[0x8];  // 18
+	};
+	static_assert(sizeof(ExtraMasterLocation) == 0x20);
+
+	/**
+	 * A BSExtraData of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExtraPreVisRefs :
+		public BSExtraData  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExtraPreVisRefs };
+		static constexpr auto VTABLE{ VTABLE::ExtraPreVisRefs };
+
+		// override (BSExtraData)
+		~ExtraPreVisRefs() override;  // 00
+
+		// members
+		std::uint8_t unk18[0x30];  // 18
+	};
+	static_assert(sizeof(ExtraPreVisRefs) == 0x48);
 }

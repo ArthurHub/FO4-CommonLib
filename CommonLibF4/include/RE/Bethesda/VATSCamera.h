@@ -78,4 +78,26 @@ namespace RE
 		};
 		static_assert(sizeof(StationaryCameraState) == 0x70);
 	}
+
+	namespace VATSCamera
+	{
+		/**
+		 * A BaseState of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) ActorLookCameraState :
+			public VATSCamera::BaseState  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::VATSCamera__ActorLookCameraState };
+			static constexpr auto VTABLE{ VTABLE::VATSCamera__ActorLookCameraState };
+
+			// override (VATSCamera::BaseState)
+			~ActorLookCameraState() override;  // 00
+			void PreUpdate() override;         // 01
+
+			// members
+			std::uint8_t unk20[0x80];  // 20
+		};
+		static_assert(sizeof(ActorLookCameraState) == 0xA0);
+	}
 }

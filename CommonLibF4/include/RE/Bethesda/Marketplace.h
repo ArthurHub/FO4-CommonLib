@@ -1231,6 +1231,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::MarketplaceMenu };
 		static constexpr auto VTABLE{ VTABLE::MarketplaceMenu };
 
+		class errorCallback;
+
 		// override (BSTEventSink<MenuOpenCloseEvent>)
 		BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent& a_event, BSTEventSource<MenuOpenCloseEvent>* a_source) override;  // 01
 
@@ -1238,4 +1240,20 @@ namespace RE
 		std::uint8_t unkE8[0x20];  // E8
 	};
 	static_assert(sizeof(MarketplaceMenu) == 0x108);
+
+	/**
+	 * An IMessageBoxCallback of the engine's. It adds no fields. Only 1.11 has it.
+	 */
+	class __declspec(novtable) MarketplaceMenu::errorCallback :
+		public IMessageBoxCallback  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MarketplaceMenu__errorCallback };
+		static constexpr auto VTABLE{ VTABLE::MarketplaceMenu__errorCallback };
+
+		// override (IMessageBoxCallback)
+		~errorCallback() override;                           // 00
+		void operator()(std::uint8_t a_buttonIdx) override;  // 01
+	};
+	static_assert(sizeof(MarketplaceMenu::errorCallback) == 0x10);
 }

@@ -73,4 +73,20 @@ namespace RE
 		bool                hasHit;  // 80 — true if a hit was recorded
 	};
 	static_assert(sizeof(hknpClosestHitCollector) == 0x90);
+
+	/**
+	 * A hknpClosestHitCollector of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) hknpAnyHitCollector :
+		public hknpClosestHitCollector  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpAnyHitCollector };
+		static constexpr auto VTABLE{ VTABLE::hknpAnyHitCollector };
+
+		// override (hknpClosestHitCollector)
+		~hknpAnyHitCollector() override;  // 00
+		bool HasHit() const override;     // 03
+	};
+	static_assert(sizeof(hknpAnyHitCollector) == 0x90);
 }

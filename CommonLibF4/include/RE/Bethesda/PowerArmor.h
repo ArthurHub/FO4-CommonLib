@@ -508,4 +508,28 @@ namespace RE
 #else
 	static_assert(sizeof(PowerArmorGeometry) == 0x178);
 #endif
+
+	namespace PowerArmor
+	{
+		/**
+		 * A class of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) EventHandler :
+			public BSTEventSink<TESHitEvent>,           // 00
+			public BSTEventSink<TESTriggerEnterEvent>,  // 08
+			public BSTEventSink<TESTriggerLeaveEvent>   // 10
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::PowerArmor__EventHandler };
+			static constexpr auto VTABLE{ VTABLE::PowerArmor__EventHandler };
+
+			// override (BSTEventSink<TESHitEvent>)
+			~EventHandler() override;                                                                                       // 00
+			BSEventNotifyControl ProcessEvent(const TESHitEvent& a_event, BSTEventSource<TESHitEvent>* a_source) override;  // 01
+
+			// members
+			std::uint8_t unk18[0x10];  // 18
+		};
+		static_assert(sizeof(EventHandler) == 0x28);
+	}
 }

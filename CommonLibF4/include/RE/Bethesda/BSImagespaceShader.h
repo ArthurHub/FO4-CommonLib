@@ -2164,4 +2164,22 @@ namespace RE
 	};
 	// 0x240 on 1.10.163, 0x2B8 on 1.10.984 and later: BSImagespaceShader is larger there
 	static_assert(sizeof(BSImagespaceShaderWaterWadingHeightmap) == 0x240);
+
+	/**
+	 * A BSImagespaceShaderCopy of the engine's. Its fields are not mapped. Only 1.10.984 and 1.11 have it.
+	 */
+	class __declspec(novtable) BSImagespaceShaderCopyNormals :
+		public BSImagespaceShaderCopy  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSImagespaceShaderCopyNormals };
+		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderCopyNormals };
+
+		// override (BSImagespaceShaderCopy)
+		void Unk_11() override;  // 11
+
+		// members
+		std::uint8_t unk240[0x78];  // 240
+	};
+	static_assert(sizeof(BSImagespaceShaderCopyNormals) == 0x2B8);
 }

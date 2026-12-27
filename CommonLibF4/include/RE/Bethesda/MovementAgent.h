@@ -452,4 +452,29 @@ namespace RE
 		std::uint8_t unk20[0x58];  // 20
 	};
 	static_assert(sizeof(MovementHandlerAgentDirectControl) == 0x78);
+
+	/**
+	 * A MovementHandlerAgent of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) MovementHandlerAgentStorePlannerOutput :
+		public MovementHandlerAgent,        // 00
+		public IMovementQueryDesiredDeltas  // 20
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::MovementHandlerAgentStorePlannerOutput };
+		static constexpr auto VTABLE{ VTABLE::MovementHandlerAgentStorePlannerOutput };
+
+		// override (MovementHandlerAgent)
+		~MovementHandlerAgentStorePlannerOutput() override;  // 00
+		void GetAgentType() override;                        // 01
+		void Unk_02() override;                              // 02
+		void RegisterWithController() override;              // 04
+		void UnregisterWithController() override;            // 0A
+		void SaveGame() override;                            // 0B
+		void LoadGame() override;                            // 0C
+
+		// members
+		std::uint8_t unk28[0x48];  // 28
+	};
+	static_assert(sizeof(MovementHandlerAgentStorePlannerOutput) == 0x70);
 }

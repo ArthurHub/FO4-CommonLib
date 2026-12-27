@@ -520,4 +520,42 @@ namespace RE
 			return func(a_ref, a_mode, a_unk3, a_unk4, a_unk5);
 		}
 	}
+
+	namespace CreationClub
+	{
+		/**
+		 * An IMessageBoxCallback of the engine's. It adds no fields. 1.10.163 and 1.10.984 have it, 1.11 and VR do not.
+		 */
+		class __declspec(novtable) CreationChanged_ConfirmResetCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::CreationClub__CreationChanged_ConfirmResetCallback };
+			static constexpr auto VTABLE{ VTABLE::CreationClub__CreationChanged_ConfirmResetCallback };
+
+			// override (IMessageBoxCallback)
+			~CreationChanged_ConfirmResetCallback() override;    // 00
+			void operator()(std::uint8_t a_buttonIdx) override;  // 01
+		};
+		static_assert(sizeof(CreationChanged_ConfirmResetCallback) == 0x10);
+	}
+
+	namespace nsIncludedContentMessage
+	{
+		/**
+		 * An IMessageBoxCallback of the engine's. It adds no fields. Only 1.10.984 and 1.11 have it.
+		 */
+		class __declspec(novtable) IncludedContentMessageDialogCallback :
+			public IMessageBoxCallback  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::nsIncludedContentMessage__IncludedContentMessageDialogCallback };
+			static constexpr auto VTABLE{ VTABLE::nsIncludedContentMessage__IncludedContentMessageDialogCallback };
+
+			// override (IMessageBoxCallback)
+			~IncludedContentMessageDialogCallback() override;    // 00
+			void operator()(std::uint8_t a_buttonIdx) override;  // 01
+		};
+		static_assert(sizeof(IncludedContentMessageDialogCallback) == 0x10);
+	}
 }

@@ -682,4 +682,22 @@ namespace RE
 		std::byte unkC8[0x38];  // C8
 	};
 	static_assert(sizeof(ImageSpaceEffectRainSplash) == 0x100);
+
+	/**
+	 * An ImageSpaceEffectParam of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSImagespaceShaderCopyParam :
+		public ImageSpaceEffectParam  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSImagespaceShaderCopyParam };
+		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderCopyParam };
+
+		// override (ImageSpaceEffectParam)
+		~BSImagespaceShaderCopyParam() override;  // 00
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(BSImagespaceShaderCopyParam) == 0x10);
 }

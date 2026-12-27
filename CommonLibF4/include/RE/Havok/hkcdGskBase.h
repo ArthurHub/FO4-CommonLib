@@ -19,4 +19,36 @@ namespace RE
 		};
 		static_assert(sizeof(ShapeInterface) == 0x8);
 	}
+
+	/**
+	 * A ShapeInterface of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) hkcdGsk_Vector4ShapeInterface :
+		public hkcdGskBase::ShapeInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hkcdGsk_Vector4ShapeInterface };
+		static constexpr auto VTABLE{ VTABLE::hkcdGsk_Vector4ShapeInterface };
+
+		// override (hkcdGskBase::ShapeInterface)
+		void Unk_00() override;  // 00
+		void Unk_01() override;  // 01
+	};
+	static_assert(sizeof(hkcdGsk_Vector4ShapeInterface) == 0x8);
+
+	/**
+	 * A ShapeInterface of the engine's. It adds no fields.
+	 */
+	class __declspec(novtable) hknpConvexConvexShapeBaseInterface :
+		public hkcdGskBase::ShapeInterface  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::hknpConvexConvexShapeBaseInterface };
+		static constexpr auto VTABLE{ VTABLE::hknpConvexConvexShapeBaseInterface };
+
+		// override (hkcdGskBase::ShapeInterface)
+		void Unk_00() override;  // 00
+		void Unk_01() override;  // 01
+	};
+	static_assert(sizeof(hknpConvexConvexShapeBaseInterface) == 0x8);
 }

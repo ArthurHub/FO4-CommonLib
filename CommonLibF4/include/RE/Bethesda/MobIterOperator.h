@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	class TESActorBase;
+
 	/**
 	 * What ProcessLists::IterateMobs calls for each actor in one of ProcessLists' four arrays.
 	 */
@@ -34,4 +36,24 @@ namespace RE
 		std::uint8_t unk10[0x138];  // 10
 	};
 	static_assert(sizeof(HighActorCuller) == 0x148);
+
+	/**
+	 * Resets the 3D of the actors it goes over.
+	 */
+	class __declspec(novtable) Reset3DMobIterator :
+		public MobIterOperator  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::Reset3DMobIterator };
+		static constexpr auto VTABLE{ VTABLE::Reset3DMobIterator };
+
+		// override (MobIterOperator)
+		~Reset3DMobIterator() override;  // 00
+		void Operate() override;         // 01
+
+		// members
+		TESActorBase* actorBase;     // 10 - only the actors made from it
+		std::uint8_t  reset3DFlags;  // 18 - what AIProcess::Set3DUpdateFlag gets
+	};
+	static_assert(sizeof(Reset3DMobIterator) == 0x20);
 }

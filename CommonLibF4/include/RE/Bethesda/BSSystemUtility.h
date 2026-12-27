@@ -37,4 +37,145 @@ namespace RE
 		virtual ~BSSteamAwardsSystemUtility() {}  // 00
 	};
 	static_assert(sizeof(BSSteamAwardsSystemUtility) == 0x8);
+
+	/**
+	 * A class of the engine's. Its fields are not mapped. It is 0x700 bytes on 1.11. The declared size is the smaller one.
+	 */
+	class __declspec(novtable) BSGameDataSystemUtility
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSGameDataSystemUtility };
+		static constexpr auto VTABLE{ VTABLE::BSGameDataSystemUtility };
+
+		// add
+		virtual ~BSGameDataSystemUtility();  // 00
+		virtual void Unk_01();               // 01
+		virtual void Unk_02();               // 02
+		virtual void Unk_03();               // 03
+		virtual void Unk_04();               // 04
+		virtual void Unk_05();               // 05
+		virtual void Unk_06();               // 06
+		virtual void Unk_07();               // 07
+		virtual void Unk_08();               // 08
+
+		// members
+		std::uint8_t unk08[0x6D8];  // 08
+	};
+	static_assert(sizeof(BSGameDataSystemUtility) == 0x6E0);
+
+	/**
+	 * A class of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSSysInfoSystemUtility
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSysInfoSystemUtility };
+		static constexpr auto VTABLE{ VTABLE::BSSysInfoSystemUtility };
+
+		// add
+		virtual ~BSSysInfoSystemUtility();  // 00
+		virtual void Unk_01();              // 01
+		virtual void Unk_02();              // 02
+
+		// members
+		std::uint8_t unk08[0x48];  // 08
+	};
+	static_assert(sizeof(BSSysInfoSystemUtility) == 0x50);
+
+	/**
+	 * A class of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSSystemUtilitiesStrings
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSystemUtilitiesStrings };
+		static constexpr auto VTABLE{ VTABLE::BSSystemUtilitiesStrings };
+
+		// add
+		virtual ~BSSystemUtilitiesStrings();  // 00
+		virtual void Unk_01();                // 01
+		virtual void Unk_02();                // 02
+
+		// members
+		std::uint8_t unk08[0x80];  // 08
+	};
+	static_assert(sizeof(BSSystemUtilitiesStrings) == 0x88);
+
+	/**
+	 * What the game asks of the platform it runs on: users, saves, achievements. Its fields are not mapped. It is 0x110
+	 * bytes on 1.10.984. It is 0x118 bytes on 1.11. The declared size is the smaller one.
+	 */
+	class __declspec(novtable) BSSystemUtility
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSystemUtility };
+		static constexpr auto VTABLE{ VTABLE::BSSystemUtility };
+
+		// add
+		virtual void Unk_00();  // 00
+		virtual void Unk_01();  // 01
+		virtual void Unk_02();  // 02
+		virtual void Unk_03();  // 03
+		virtual void Unk_04();  // 04
+		virtual void Unk_05();  // 05
+		virtual void Unk_06();  // 06
+		virtual void Unk_07();  // 07
+		virtual void Unk_08();  // 08
+		virtual void Unk_09();  // 09
+		virtual void Unk_0A();  // 0A
+		virtual void Unk_0B();  // 0B
+		virtual void Unk_0C();  // 0C
+		virtual void Unk_0D();  // 0D
+		virtual void Unk_0E();  // 0E
+		virtual void Unk_0F();  // 0F
+		virtual void Unk_10();  // 10
+		virtual void Unk_11();  // 11
+		virtual void Unk_12();  // 12
+		virtual void Unk_13();  // 13
+		virtual void Unk_14();  // 14
+		virtual void Unk_15();  // 15
+		virtual void Unk_16();  // 16
+
+		// members
+		std::uint8_t unk08[0xE0];  // 08
+	};
+	static_assert(sizeof(BSSystemUtility) == 0xE8);
+
+	/**
+	 * BSSystemUtility::QInstance's object on Steam: the overlay, the add-ons that are installed and the ticket of the
+	 * user. Its fields are not mapped. It is 0x1F8 bytes on 1.10.984. It is 0x200 bytes on 1.11. The declared size is the
+	 * smaller one.
+	 */
+	class __declspec(novtable) BSSteamSystemUtility :
+		public BSSystemUtility  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSSteamSystemUtility };
+		static constexpr auto VTABLE{ VTABLE::BSSteamSystemUtility };
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t unkE8[0xC8];  // E8
+#else
+		std::uint8_t unkE8[0x70];  // E8
+#endif
+	};
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(sizeof(BSSteamSystemUtility) == 0x1B0);
+#else
+	static_assert(sizeof(BSSteamSystemUtility) == 0x158);
+#endif
+
+	/**
+	 * A BSGameDataSystemUtility of the engine's. It adds no fields. It is 0x700 bytes on 1.11. The declared size is the
+	 * smaller one.
+	 */
+	class __declspec(novtable) BSWin32GameDataSystemUtility :
+		public BSGameDataSystemUtility  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSWin32GameDataSystemUtility };
+		static constexpr auto VTABLE{ VTABLE::BSWin32GameDataSystemUtility };
+	};
+	static_assert(sizeof(BSWin32GameDataSystemUtility) == 0x6E0);
 }

@@ -926,6 +926,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::HUDCrosshair };
 		static constexpr auto VTABLE{ VTABLE::HUDCrosshair };
 
+		class FXCrosshairBase;
+
 		/**
 		 * Gives the crosshair the opacity of the setting fCrosshairAlphaPercent:Interface, when it isn't alphaPercent already.
 		 */
@@ -1868,4 +1870,93 @@ namespace RE
 		BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8> throttledNames;  // 110
 	};
 	static_assert(sizeof(HUDLocationText) == 0x148);
+
+	/**
+	 * A FlashDirectionalHitIndicators of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) DirectionalHitIndicators :
+		public FlashDirectionalHitIndicators  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::DirectionalHitIndicators };
+		static constexpr auto VTABLE{ VTABLE::DirectionalHitIndicators };
+
+		// override (FlashDirectionalHitIndicators)
+		~DirectionalHitIndicators() override;  // 00
+		void UpdateDisplayObject() override;   // 04
+
+		// members
+		std::uint8_t unk110[0x38];  // 110
+	};
+	static_assert(sizeof(DirectionalHitIndicators) == 0x148);
+
+	/**
+	 * A FlashExplosiveIndicators of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) ExplosiveIndicators :
+		public FlashExplosiveIndicators  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::ExplosiveIndicators };
+		static constexpr auto VTABLE{ VTABLE::ExplosiveIndicators };
+
+		// override (FlashExplosiveIndicators)
+		~ExplosiveIndicators() override;      // 00
+		void UpdateDisplayObject() override;  // 04
+
+		// members
+		std::uint8_t unk110[0x38];  // 110
+	};
+	static_assert(sizeof(ExplosiveIndicators) == 0x148);
+
+	/**
+	 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDCrosshair::FXCrosshairBase :
+		public BSGFxShaderFXTarget  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDCrosshair__FXCrosshairBase };
+		static constexpr auto VTABLE{ VTABLE::HUDCrosshair__FXCrosshairBase };
+
+		class FXCrosshairTicks;
+
+		// members
+		std::uint8_t unkB0[0x420];  // B0
+	};
+	static_assert(sizeof(HUDCrosshair::FXCrosshairBase) == 0x4D0);
+
+	/**
+	 * A HUDComponentBase of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDFlashLightWidget :
+		public HUDComponentBase  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDFlashLightWidget };
+		static constexpr auto VTABLE{ VTABLE::HUDFlashLightWidget };
+
+		// override (HUDComponentBase)
+		~HUDFlashLightWidget() override;      // 00
+		void UpdateDisplayObject() override;  // 04
+
+		// members
+		std::uint8_t unkF8[0x18];  // F8
+	};
+	static_assert(sizeof(HUDFlashLightWidget) == 0x110);
+
+	/**
+	 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) HUDCrosshair::FXCrosshairBase::FXCrosshairTicks :
+		public BSGFxShaderFXTarget  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::HUDCrosshair__FXCrosshairBase__FXCrosshairTicks };
+		static constexpr auto VTABLE{ VTABLE::HUDCrosshair__FXCrosshairBase__FXCrosshairTicks };
+
+		// members
+		std::uint8_t unkB0[0x2C0];  // B0
+	};
+	static_assert(sizeof(HUDCrosshair::FXCrosshairBase::FXCrosshairTicks) == 0x370);
 }

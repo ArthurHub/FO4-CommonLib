@@ -152,4 +152,23 @@ namespace RE
 		std::uint8_t unk08[0x8];  // 08
 	};
 	static_assert(sizeof(BSSphereConstructor) == 0x10);
+
+	/**
+	 * A BSShapeConstructor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSArrowConstructor :
+		public BSShapeConstructor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSArrowConstructor };
+		static constexpr auto VTABLE{ VTABLE::BSArrowConstructor };
+
+		// override (BSShapeConstructor)
+		~BSArrowConstructor() override;      // 00
+		void CreateTriangleData() override;  // 01
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(BSArrowConstructor) == 0x18);
 }

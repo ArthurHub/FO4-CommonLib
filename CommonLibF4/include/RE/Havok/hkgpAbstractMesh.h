@@ -2,6 +2,8 @@
 
 #include "RE/Havok/hkContainerHeapAllocator.h"
 #include "RE/Havok/hkReferencedObject.h"
+#include "RE/Havok/hkcdGsk.h"
+#include "RE/Havok/hkcdGskBase.h"
 
 namespace RE
 {
@@ -83,6 +85,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::IConvexOverlapImpl };
 		static constexpr auto VTABLE{ VTABLE::IConvexOverlapImpl };
+
+		class ShapeInterface;
 	};
 	static_assert(sizeof(IConvexOverlapImpl) == 0x8);
 
@@ -230,4 +234,43 @@ namespace RE
 		std::uint8_t unk08[0x8];  // 08
 	};
 	static_assert(sizeof(hkgpMesh::TriangleShape) == 0x10);
+
+	/**
+	 * A pair of convex shapes for IConvexOverlapImpl's distance.
+	 */
+	class __declspec(novtable) IConvexOverlapImpl::ShapeInterface :
+		public hkcdGskBase::ShapeInterface,  // 00
+		public hkcdGsk::Cache                // 08
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::IConvexOverlapImpl__ShapeInterface };
+		static constexpr auto VTABLE{ VTABLE::IConvexOverlapImpl__ShapeInterface };
+
+		// override (hkcdGskBase::ShapeInterface)
+		void Unk_00() override;  // 00
+		void Unk_01() override;  // 01
+	};
+	static_assert(sizeof(IConvexOverlapImpl::ShapeInterface) == 0x10);
+
+	namespace hkgpIndexedMeshInternals
+	{
+		/**
+		 * An IEdgeCollapse of the engine's. It adds no fields.
+		 */
+		class __declspec(novtable) DefaultEdgeCollapseInterface :
+			public hkgpIndexedMesh::IEdgeCollapse  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::hkgpIndexedMeshInternals__DefaultEdgeCollapseInterface };
+			static constexpr auto VTABLE{ VTABLE::hkgpIndexedMeshInternals__DefaultEdgeCollapseInterface };
+
+			// override (hkgpIndexedMesh::IEdgeCollapse)
+			void Unk_00() override;                                                                                                                                                                         // 00
+			void Unk_01() override;                                                                                                                                                                         // 01
+			void RemoveTriangle() override;                                                                                                                                                                 // 02
+			bool ValidTriangleSet(hkArrayBase<hkgpIndexedMeshDefinitions::Triangle*>& a_arrayBase, hkgpIndexedMeshDefinitions::Vertex* a_vertex1, hkgpIndexedMeshDefinitions::Vertex* a_vertex2) override;  // 03
+			void Bind() override;                                                                                                                                                                           // 04
+		};
+		static_assert(sizeof(DefaultEdgeCollapseInterface) == 0x8);
+	}
 }

@@ -2,9 +2,11 @@
 
 #include "RE/Bethesda/Archive2.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSStaticTriShapeDB.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
+#include "RE/Bethesda/BSThread.h"
 
 namespace RE
 {
@@ -125,6 +127,8 @@ namespace RE
 			static constexpr auto RTTI{ RTTI::BGSCombinedCellGeometryDB__CDX };
 			static constexpr auto VTABLE{ VTABLE::BGSCombinedCellGeometryDB__CDX };
 
+			class PsgBatchIter;
+
 			/**
 			 * The index, or null before the game's data loads.
 			 */
@@ -202,5 +206,52 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(870294, 2199269) };  // VR: tested
 			return func(a_cellID, a_cellX, a_cellY, a_world, a_task, a_priority);
 		}
+	}
+
+	namespace BGSCombinedCellGeometryDB
+	{
+		/**
+		 * Goes over the geometry of one combined cell, for its loading.
+		 */
+		class __declspec(novtable) CDX::PsgBatchIter :
+			public BSStaticTriShapeDB::IBatchRequestIter  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSCombinedCellGeometryDB__CDX__PsgBatchIter };
+			static constexpr auto VTABLE{ VTABLE::BGSCombinedCellGeometryDB__CDX__PsgBatchIter };
+
+			// override (BSStaticTriShapeDB::IBatchRequestIter)
+			bool Next(BSResource::ID& a_id) override;  // 00
+
+			// members
+			std::uint8_t firstKey[0x10];    // 08 - a CDXInfoKey
+			std::uint8_t currentKey[0x10];  // 18 - a CDXInfoKey
+			void*        tree;              // 28
+			void*        cursor;            // 30
+			bool         prefetchSignal;    // 38
+		};
+		static_assert(sizeof(CDX::PsgBatchIter) == 0x40);
+	}
+
+	namespace BGSCombinedCellGeometryDB::Unpacker
+	{
+		/**
+		 * A BSThread of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) Thread :
+			public BSThread  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BGSCombinedCellGeometryDB__Unpacker__Thread };
+			static constexpr auto VTABLE{ VTABLE::BGSCombinedCellGeometryDB__Unpacker__Thread };
+
+			// override (BSThread)
+			~Thread() override;                   // 00
+			std::uint32_t ThreadProc() override;  // 01
+
+			// members
+			std::uint8_t unk50[0x8];  // 50
+		};
+		static_assert(sizeof(Thread) == 0x58);
 	}
 }

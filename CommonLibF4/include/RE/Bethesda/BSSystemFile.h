@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSThread.h"
 
 namespace RE
 {
@@ -24,6 +25,9 @@ namespace RE
 		class Streamer
 		{
 		public:
+			class PhysicalReadThread;
+			class ControlThread;
+			class StreamerThread;
 			/**
 			 * The streamer, made on the first call.
 			 */
@@ -328,4 +332,49 @@ namespace RE
 		void*         file;   // 08
 	};
 	static_assert(sizeof(BSSystemFile) == 0x10);
+
+	namespace BSSystemFileStreamer
+	{
+		/**
+		 * A BSThread of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) Streamer::StreamerThread :
+			public BSThread  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSSystemFileStreamer__Streamer__StreamerThread };
+			static constexpr auto VTABLE{ VTABLE::BSSystemFileStreamer__Streamer__StreamerThread };
+
+			// override (BSThread)
+			~StreamerThread() override;  // 00
+
+			// members
+			std::uint8_t unk50[0x10];  // 50
+		};
+		static_assert(sizeof(Streamer::StreamerThread) == 0x60);
+
+		/**
+		 * A StreamerThread of the engine's. It adds no fields.
+		 */
+		class __declspec(novtable) Streamer::ControlThread :
+			public BSSystemFileStreamer::Streamer::StreamerThread  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSSystemFileStreamer__Streamer__ControlThread };
+			static constexpr auto VTABLE{ VTABLE::BSSystemFileStreamer__Streamer__ControlThread };
+		};
+		static_assert(sizeof(Streamer::ControlThread) == 0x60);
+
+		/**
+		 * A StreamerThread of the engine's. It adds no fields.
+		 */
+		class __declspec(novtable) Streamer::PhysicalReadThread :
+			public BSSystemFileStreamer::Streamer::StreamerThread  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::BSSystemFileStreamer__Streamer__PhysicalReadThread };
+			static constexpr auto VTABLE{ VTABLE::BSSystemFileStreamer__Streamer__PhysicalReadThread };
+		};
+		static_assert(sizeof(Streamer::PhysicalReadThread) == 0x60);
+	}
 }

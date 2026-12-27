@@ -214,4 +214,22 @@ namespace RE
 		std::uint8_t unk18[0x8];  // 18
 	};
 	static_assert(sizeof(FindNonExcludedDeliveryFunctor) == 0x20);
+
+	/**
+	 * A MagicItemFindKeywordFunctor of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) FindEffectKeywordOnTargetFunctor :
+		public MagicItemFindKeywordFunctor  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::FindEffectKeywordOnTargetFunctor };
+		static constexpr auto VTABLE{ VTABLE::FindEffectKeywordOnTargetFunctor };
+
+		// override (MagicItemFindKeywordFunctor)
+		~FindEffectKeywordOnTargetFunctor() override;  // 00
+
+		// members
+		std::uint8_t unk20[0x8];  // 20
+	};
+	static_assert(sizeof(FindEffectKeywordOnTargetFunctor) == 0x28);
 }

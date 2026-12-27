@@ -6,6 +6,7 @@
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/MemoryManager.h"
+#include "RE/Bethesda/NavMesh.h"
 #include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
@@ -1338,6 +1339,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::PathingRequestClosestGoal };
 		static constexpr auto VTABLE{ VTABLE::PathingRequestClosestGoal };
 
+		class PathBuilder;
+
 		// members
 		std::uint8_t unk140[0x20];  // 140
 	};
@@ -2071,4 +2074,203 @@ namespace RE
 			return func(this, a_ref);
 		}
 	};
+
+	/**
+	 * A BSPathingStreamRead of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPathingStreamSimpleBufferRead :
+		public BSPathingStreamRead  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathingStreamSimpleBufferRead };
+		static constexpr auto VTABLE{ VTABLE::BSPathingStreamSimpleBufferRead };
+
+		// override (BSPathingStreamRead)
+		bool DoRead(BSFixedString& a_fixedString) override;                    // 00
+		bool DoRead(float& a_value) override;                                  // 01
+		bool DoRead(std::uint64_t& a_number) override;                         // 02
+		bool DoRead(std::int64_t& a_number) override;                          // 03
+		bool DoRead(std::uint32_t& a_number) override;                         // 04
+		bool DoRead(std::int32_t& a_number) override;                          // 05
+		bool DoRead(std::uint16_t& a_number) override;                         // 06
+		bool DoRead(std::int16_t& a_number) override;                          // 07
+		bool DoRead(std::uint8_t& a_byte) override;                            // 08
+		bool DoRead(char& a_name) override;                                    // 09
+		bool DoRead(bool& a_flag) override;                                    // 0A
+		bool DoReadNumericID(std::uint32_t& a_number, bool& a_flag) override;  // 0B
+		bool DoReadNumericID(std::uint32_t& a_number) override;                // 0C
+		void GetType() override;                                               // 11
+		void Unk_12() override;                                                // 12
+		bool GetDynamicDataVersionNumber() override;                           // 13
+
+		// members
+		std::uint8_t unk08[0x18];  // 08
+	};
+	static_assert(sizeof(BSPathingStreamSimpleBufferRead) == 0x20);
+
+	/**
+	 * A BSPathingStreamWrite of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) BSPathingStreamSimpleBufferWrite :
+		public BSPathingStreamWrite  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::BSPathingStreamSimpleBufferWrite };
+		static constexpr auto VTABLE{ VTABLE::BSPathingStreamSimpleBufferWrite };
+
+		// override (BSPathingStreamWrite)
+		bool DoWrite(BSFixedString& a_fixedString) override;     // 00
+		bool DoWrite(float a_value) override;                    // 01
+		bool DoWrite(std::uint64_t a_number) override;           // 02
+		bool DoWrite(std::int64_t a_number) override;            // 03
+		bool DoWrite(std::uint32_t a_number) override;           // 04
+		bool DoWrite(std::int32_t a_number) override;            // 05
+		bool DoWrite(std::uint16_t a_number) override;           // 06
+		bool DoWrite(std::int16_t a_number) override;            // 07
+		bool DoWrite(std::uint8_t a_byte) override;              // 08
+		bool DoWrite(char a_name) override;                      // 09
+		bool DoWrite(bool a_flag) override;                      // 0A
+		bool DoWriteNumericID(std::uint32_t a_number) override;  // 0B
+		void GetType() override;                                 // 10
+
+		// members
+		std::uint8_t unk08[0x18];  // 08
+	};
+	static_assert(sizeof(BSPathingStreamSimpleBufferWrite) == 0x20);
+
+	/**
+	 * An AStarSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NavMeshSearchClosePoint :
+		public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NavMeshSearchClosePoint };
+		static constexpr auto VTABLE{ VTABLE::NavMeshSearchClosePoint };
+
+		// members
+		std::uint8_t unk168[0x68];  // 168
+	};
+	static_assert(sizeof(NavMeshSearchClosePoint) == 0x1D0);
+
+	/**
+	 * A BSNavmeshSearch of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) NavMeshSearchHide :
+		public BSNavmeshSearch  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::NavMeshSearchHide };
+		static constexpr auto VTABLE{ VTABLE::NavMeshSearchHide };
+
+		// override (BSNavmeshSearch)
+		~NavMeshSearchHide() override;  // 00
+		void Unk_02() override;         // 02
+
+		// members
+		std::uint8_t unk1B8[0x58];  // 1B8
+	};
+	static_assert(sizeof(NavMeshSearchHide) == 0x210);
+
+	/**
+	 * A BSPathingStreamRead of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathingStreamLoadGame :
+		public BSPathingStreamRead  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingStreamLoadGame };
+		static constexpr auto VTABLE{ VTABLE::PathingStreamLoadGame };
+
+		// override (BSPathingStreamRead)
+		bool DoRead(BSFixedString& a_fixedString) override;                    // 00
+		bool DoRead(float& a_value) override;                                  // 01
+		bool DoRead(std::uint64_t& a_number) override;                         // 02
+		bool DoRead(std::int64_t& a_number) override;                          // 03
+		bool DoRead(std::uint32_t& a_number) override;                         // 04
+		bool DoRead(std::int32_t& a_number) override;                          // 05
+		bool DoRead(std::uint16_t& a_number) override;                         // 06
+		bool DoRead(std::int16_t& a_number) override;                          // 07
+		bool DoRead(std::uint8_t& a_byte) override;                            // 08
+		bool DoRead(char& a_name) override;                                    // 09
+		bool DoRead(bool& a_flag) override;                                    // 0A
+		bool DoReadNumericID(std::uint32_t& a_number, bool& a_flag) override;  // 0B
+		bool DoReadNumericID(std::uint32_t& a_number) override;                // 0C
+		void Unk_0D() override;                                                // 0D
+		void Unk_0E() override;                                                // 0E
+		void Unk_0F() override;                                                // 0F
+		void GetType() override;                                               // 11
+		void Unk_12() override;                                                // 12
+		bool GetDynamicDataVersionNumber() override;                           // 13
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(PathingStreamLoadGame) == 0x10);
+
+	/**
+	 * A BSPathingStreamRead of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathingStreamMasterFileRead :
+		public BSPathingStreamRead  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingStreamMasterFileRead };
+		static constexpr auto VTABLE{ VTABLE::PathingStreamMasterFileRead };
+
+		// override (BSPathingStreamRead)
+		bool DoRead(BSFixedString& a_fixedString) override;                    // 00
+		bool DoRead(float& a_value) override;                                  // 01
+		bool DoRead(std::uint64_t& a_number) override;                         // 02
+		bool DoRead(std::int64_t& a_number) override;                          // 03
+		bool DoRead(std::uint32_t& a_number) override;                         // 04
+		bool DoRead(std::int32_t& a_number) override;                          // 05
+		bool DoRead(std::uint16_t& a_number) override;                         // 06
+		bool DoRead(std::int16_t& a_number) override;                          // 07
+		bool DoRead(std::uint8_t& a_byte) override;                            // 08
+		bool DoRead(char& a_name) override;                                    // 09
+		bool DoRead(bool& a_flag) override;                                    // 0A
+		bool DoReadNumericID(std::uint32_t& a_number, bool& a_flag) override;  // 0B
+		bool DoReadNumericID(std::uint32_t& a_number) override;                // 0C
+		void GetType() override;                                               // 11
+		void Unk_12() override;                                                // 12
+		bool GetDynamicDataVersionNumber() override;                           // 13
+
+		// members
+		std::uint8_t unk08[0x10];  // 08
+	};
+	static_assert(sizeof(PathingStreamMasterFileRead) == 0x18);
+
+	/**
+	 * A BSPathingStreamWrite of the engine's. Its fields are not mapped.
+	 */
+	class __declspec(novtable) PathingStreamSaveGame :
+		public BSPathingStreamWrite  // 00
+	{
+	public:
+		static constexpr auto RTTI{ RTTI::PathingStreamSaveGame };
+		static constexpr auto VTABLE{ VTABLE::PathingStreamSaveGame };
+
+		// override (BSPathingStreamWrite)
+		bool DoWrite(BSFixedString& a_fixedString) override;     // 00
+		bool DoWrite(float a_value) override;                    // 01
+		bool DoWrite(std::uint64_t a_number) override;           // 02
+		bool DoWrite(std::int64_t a_number) override;            // 03
+		bool DoWrite(std::uint32_t a_number) override;           // 04
+		bool DoWrite(std::int32_t a_number) override;            // 05
+		bool DoWrite(std::uint16_t a_number) override;           // 06
+		bool DoWrite(std::int16_t a_number) override;            // 07
+		bool DoWrite(std::uint8_t a_byte) override;              // 08
+		bool DoWrite(char a_name) override;                      // 09
+		bool DoWrite(bool a_flag) override;                      // 0A
+		bool DoWriteNumericID(std::uint32_t a_number) override;  // 0B
+		void Unk_0C() override;                                  // 0C
+		void Unk_0D() override;                                  // 0D
+		void Unk_0E() override;                                  // 0E
+		void GetType() override;                                 // 10
+
+		// members
+		std::uint8_t unk08[0x8];  // 08
+	};
+	static_assert(sizeof(PathingStreamSaveGame) == 0x10);
 }

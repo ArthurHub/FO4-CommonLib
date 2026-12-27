@@ -105,3 +105,57 @@ namespace RE::Scaleform
 	};
 	static_assert(sizeof(SysAllocPaged) == 0x8);
 }
+
+namespace RE
+{
+	namespace Scaleform
+	{
+		/**
+		 * The one allocator of class T, as an allocator of kind Base. It adds no fields.
+		 */
+		template <class T, class Base>
+		class __declspec(novtable) SysAllocBase_SingletonSupport :
+			public Base  // 00
+		{};
+	}
+
+	namespace Scaleform
+	{
+		/**
+		 * A SysAllocBase_SingletonSupport of the engine's. Its fields are not mapped.
+		 */
+		class __declspec(novtable) SysAllocMalloc :
+			public Scaleform::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::Scaleform__SysAllocMalloc };
+			static constexpr auto VTABLE{ VTABLE::Scaleform__SysAllocMalloc };
+
+			// override (Scaleform::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>)
+			~SysAllocMalloc() override;  // 00
+
+			// members
+			std::uint8_t unk08[0x8];  // 08
+		};
+		static_assert(sizeof(SysAllocMalloc) == 0x10);
+
+		/**
+		 * A class of the engine's. It has no fields.
+		 */
+		class __declspec(novtable) SysMemMapper
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::Scaleform__SysMemMapper };
+			static constexpr auto VTABLE{ VTABLE::Scaleform__SysMemMapper };
+
+			// add
+			virtual void Unk_00() = 0;  // 00
+			virtual void Unk_01() = 0;  // 01
+			virtual void Unk_02() = 0;  // 02
+			virtual void Unk_03() = 0;  // 03
+			virtual void Unk_04() = 0;  // 04
+			virtual void Unk_05();      // 05
+		};
+		static_assert(sizeof(SysMemMapper) == 0x8);
+	}
+}

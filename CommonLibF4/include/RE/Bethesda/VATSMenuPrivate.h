@@ -3,6 +3,7 @@
 #include "RE/Bethesda/BSInputEventUser.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/IMenu.h"
+#include "RE/Bethesda/SWFToCodeFunctionHandler.h"
 
 namespace RE
 {
@@ -22,6 +23,8 @@ namespace RE
 		public:
 			static constexpr auto RTTI{ RTTI::VATSMenuPrivate__VatsMenuObj };
 			static constexpr auto VTABLE{ VTABLE::VATSMenuPrivate__VatsMenuObj };
+
+			class FXPartInfo;
 
 			// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -55,5 +58,44 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(391948, 2224729) };  // VR: tested
 			return func(a_actor, a_unk2);
 		}
+	}
+
+	namespace VATSMenuPrivate
+	{
+		/**
+		 * What the VATS menu's movie calls: SelectPart, QueueAction, StartPlayback, CycleTarget, ExecuteCritical,
+		 * CancelPlayback.
+		 */
+		class __declspec(novtable) ASFunctionHandler :
+			public SWFToCodeFunctionHandler  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::VATSMenuPrivate__ASFunctionHandler };
+			static constexpr auto VTABLE{ VTABLE::VATSMenuPrivate__ASFunctionHandler };
+
+			// override (SWFToCodeFunctionHandler)
+			~ASFunctionHandler() override;           // 00
+			void Call(const Params&) override;       // 01
+			void MapCodeObjectFunctions() override;  // 02
+
+			// members
+			VatsMenuObj* menu;  // 10 - the menu it calls
+		};
+		static_assert(sizeof(ASFunctionHandler) == 0x18);
+
+		/**
+		 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped. VR does not have it.
+		 */
+		class __declspec(novtable) VatsMenuObj::FXPartInfo :
+			public BSGFxShaderFXTarget  // 00
+		{
+		public:
+			static constexpr auto RTTI{ RTTI::VATSMenuPrivate__VatsMenuObj__FXPartInfo };
+			static constexpr auto VTABLE{ VTABLE::VATSMenuPrivate__VatsMenuObj__FXPartInfo };
+
+			// members
+			std::uint8_t unkB0[0x168];  // B0
+		};
+		static_assert(sizeof(VatsMenuObj::FXPartInfo) == 0x218);
 	}
 }
