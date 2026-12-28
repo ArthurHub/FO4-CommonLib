@@ -1597,6 +1597,27 @@ namespace RE
 				return func(a_unused, a_texture, a_degradeLevel, a_force, a_newTexture, a_chunks, a_read);
 			}
 
+			/**
+			 * Writes the constant buffer every shader reads once a frame.
+			 */
+			void SetPerFrameConstants()
+			{
+				using func_t = decltype(&Renderer::SetPerFrameConstants);
+				static REL::Relocation<func_t> func{ REL::VariantID(1434298, 2276957, 0x1D93910) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * How many pixels a query has seen, or -1 while the graphics card isn't done with it. a_wait waits until it is; a_flush lets the
+			 * call send off what the card still has to do.
+			 */
+			[[nodiscard]] std::uint32_t GetOcclusionQueryResults(OcclusionQuery* a_query, bool a_wait, bool a_flush)
+			{
+				using func_t = decltype(&Renderer::GetOcclusionQueryResults);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1030798, 2276965) };  // VR: checked
+				return func(this, a_query, a_wait, a_flush);
+			}
+
 			// members
 			bool skipNextPresent;  // 00
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -2042,6 +2063,16 @@ namespace RE
 				using func_t = decltype(&State::FindCameraStateData);
 				static REL::Relocation<func_t> func{ REL::VariantID(279742, 0, 0x1DAAF30) };  // VR: tested
 				return func(this, a_camera, a_jitter);
+			}
+
+			/**
+			 * Works out a camera's matrices for the renderer, without keeping them: what CacheCameraData puts into its cache.
+			 */
+			void BuildCameraStateData(CameraStateData& a_data, const NiCamera& a_camera, bool a_useJitter) const
+			{
+				using func_t = decltype(&State::BuildCameraStateData);
+				static REL::Relocation<func_t> func{ REL::VariantID(2424, 2277097, 0x1DAA370) };  // VR: checked
+				return func(this, a_data, a_camera, a_useJitter);
 			}
 
 			// members, at 1.10.163's and VR's offsets

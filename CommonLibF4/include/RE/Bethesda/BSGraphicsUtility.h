@@ -94,4 +94,14 @@ namespace RE::BSGraphics::Utility
 		static REL::Relocation<func_t> func{ REL::RelocationID(217367, 2277108) };  // VR: tested
 		return func(a_triangleCount, a_indices, a_vertexCount, a_positions, a_texCoords0, a_texCoords1, a_normals, a_binormals, a_tangents, a_colors, a_skinBoneWeights, a_skinBoneIndices, a_landscapeData1, a_landscapeData2, a_eyeData, a_keepPositions);
 	}
+
+	/**
+	 * Works a skinned shape's bone matrices out for this frame, unless they are. FO4VR's takes the frame: the function above.
+	 */
+	inline void CalcBoneMatrices(BSTriShape* a_shape)
+	{
+		using func_t = void (*)(BSTriShape*);
+		static REL::Relocation<func_t> func{ REL::VariantID(795227, 2277105, 0) };  // VR: broken (VR has none)
+		return func(a_shape);
+	}
 }

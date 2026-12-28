@@ -293,6 +293,17 @@ namespace RE
 			return func(this, a_culler, a_portal);
 		}
 
+		/**
+		 * Works out which lights reach a node, when its light list is out of date: the first of the two steps for a node that
+		 * was queued for it. False when there was nothing to do.
+		 */
+		static bool UpdateQueuedObjectLightingStart(BSFadeNode* a_node, const ShadowSceneNode* a_scene, bool a_unused, bool a_activeLightsOnly, bool a_singleLightList, bool a_lockLightAdd)
+		{
+			using func_t = decltype(&ShadowSceneNode::UpdateQueuedObjectLightingStart);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1311210, 2317475) };  // VR: checked
+			return func(a_node, a_scene, a_unused, a_activeLightsOnly, a_singleLightList, a_lockLightAdd);
+		}
+
 		// members (flat offsets; FO4VR's are 0x40 higher, the constructor's stores up to 2F4 prove it)
 		std::uint64_t unk140;                  // 140
 		std::uint32_t visibleNonShadowLights;  // 148

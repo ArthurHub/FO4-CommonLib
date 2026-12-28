@@ -209,6 +209,38 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(1543785, 2318710, 0) };  // VR: broken (VR has none)
 			return func(a_unused, a_pass, a_technique, a_alphaTest);
 		}
+
+		/**
+		 * Ends the technique that is set (GetCurrentShader): the next pass sets its own. The engine's name is EndPass, as that of FO4VR's
+		 * function above, which takes the draw state.
+		 */
+		static void EndCurrentPass()
+		{
+			using func_t = decltype(&BSBatchRenderer::EndCurrentPass);
+			static REL::Relocation<func_t> func{ REL::VariantID(15937, 2318704, 0) };  // VR: broken (VR has none)
+			return func();
+		}
+
+		/**
+		 * RenderPassImmediately for a pass whose technique is set already: the material, unless it is set too, and the shape.
+		 */
+		static void RenderPassImmediatelySameTechnique(BSRenderPass* a_pass, bool a_alphaTest)
+		{
+			using func_t = decltype(&BSBatchRenderer::RenderPassImmediatelySameTechnique);
+			static REL::Relocation<func_t> func{ REL::VariantID(403067, 2318700, 0) };  // VR: broken (VR has none)
+			return func(a_pass, a_alphaTest);
+		}
+
+		/**
+		 * The recorded command buffers of a pass in a group, null when there are none. With a_group -1 those of a_passGroup, by its own
+		 * index. 1.10.984 and later never call it: RenderBatches has it inlined, so a hook on it sees nothing there.
+		 */
+		[[nodiscard]] CommandBufferPassesData* GetCommandBufferPasses(std::uint32_t a_group, std::uint32_t a_pass, const PassGroup* a_passGroup) const
+		{
+			using func_t = decltype(&BSBatchRenderer::GetCommandBufferPasses);
+			static REL::Relocation<func_t> func{ REL::VariantID(481249, 2318733, 0) };  // VR: broken (VR has none)
+			return func(this, a_group, a_pass, a_passGroup);
+		}
 	};
 	static_assert(sizeof(BSBatchRenderer) == 0x480);
 
@@ -219,6 +251,7 @@ namespace RE
 			kIdle,
 			kCollecting,
 			kExecuting,
+			kReplaying  // the threads are done, what they put off is registered. The name is ours
 		};
 
 		class CalculateBoneMatricesTask
@@ -302,6 +335,26 @@ namespace RE
 			using func_t = decltype(&RegisterObjects);
 			static REL::Relocation<func_t> func{ REL::RelocationID(883019, 2318478) };  // VR: checked
 			return func(a_data);
+		}
+
+		/**
+		 * Whether shapes are registered on threads.
+		 */
+		[[nodiscard]] inline bool QEnabled()
+		{
+			using func_t = decltype(&QEnabled);
+			static REL::Relocation<func_t> func{ REL::VariantID(1497973, 2318467, 0x28751D0) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Starts to collect a_accumulator's shapes for the threads: the counterpart of EndAccumulation. The name is ours.
+		 */
+		inline void StartAccumulation(BSShaderAccumulator* a_accumulator)
+		{
+			using func_t = decltype(&StartAccumulation);
+			static REL::Relocation<func_t> func{ REL::VariantID(312795, 2318473, 0x28755C0) };  // VR: checked
+			return func(a_accumulator);
 		}
 	}
 }

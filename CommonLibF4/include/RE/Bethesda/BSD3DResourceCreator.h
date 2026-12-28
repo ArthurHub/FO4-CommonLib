@@ -102,6 +102,27 @@ namespace RE
 			return func(this, a_texture);
 		}
 
+		/**
+		 * Queues a constant buffer that never changes. Returns its record, 0x20 bytes that aren't mapped, at once: the resource thread
+		 * fills it in later.
+		 */
+		[[nodiscard]] void* AddImmutableConstantBufferToCreate(const BufferCreationRequest& a_request, const void* a_data)
+		{
+			using func_t = decltype(&BSD3DResourceCreator::AddImmutableConstantBufferToCreate);
+			static REL::Relocation<func_t> func{ REL::VariantID(497314, 2277418, 0x1DD2DE0) };  // VR: checked
+			return func(this, a_request, a_data);
+		}
+
+		/**
+		 * Keeps a buffer until the graphics card is done with it, then releases it.
+		 */
+		void AddBufferToRelease(BSGraphics::Buffer* a_buffer)
+		{
+			using func_t = decltype(&BSD3DResourceCreator::AddBufferToRelease);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1278677, 2277426) };  // VR: checked
+			return func(this, a_buffer);
+		}
+
 		// members (OG 1550816 / VR 0x1DD26D0, the constructor; 0x99180 allocated, VR 0x98CC0)
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::byte unk50[0x98C70];  // 50

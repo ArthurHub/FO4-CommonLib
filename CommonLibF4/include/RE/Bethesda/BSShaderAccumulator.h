@@ -306,6 +306,37 @@ namespace RE
 		}
 
 		/**
+		 * Forgets the passes that were registered and not drawn, of every pass list and geometry group. a_force also does it while the
+		 * batch renderer keeps its passes. FO4VR has ClearRenderPasses.
+		 */
+		void ClearActivePasses(bool a_force)
+		{
+			using func_t = decltype(&BSShaderAccumulator::ClearActivePasses);
+			static REL::Relocation<func_t> func{ REL::VariantID(596187, 2317896, 0) };  // VR: broken (VR has none)
+			return func(this, a_force);
+		}
+
+		/**
+		 * Sorts the shapes with alpha blending by how far they are from the accumulator's camera, for RenderAlphaGeometry.
+		 */
+		void SortAlphaPasses()
+		{
+			using func_t = decltype(&BSShaderAccumulator::SortAlphaPasses);
+			static REL::Relocation<func_t> func{ REL::VariantID(582406, 2317898, 0) };  // VR: broken (VR has none)
+			return func(this);
+		}
+
+		/**
+		 * Draws a geometry group, or forgets its passes without drawing them. The name is ours.
+		 */
+		void RenderOrClearGeometryGroup(std::uint32_t a_group, bool a_render)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderOrClearGeometryGroup);
+			static REL::Relocation<func_t> func{ REL::VariantID(226148, 2317884, 0) };  // VR: broken (VR has none)
+			return func(this, a_group, a_render);
+		}
+
+		/**
 		 * Draws the passes of a geometry group (BSBatchRenderer::geometryGroups). FO4VR's groups are its own class's.
 		 */
 		void RenderGeometryGroup(std::uint32_t a_group, bool a_alphaBlend)

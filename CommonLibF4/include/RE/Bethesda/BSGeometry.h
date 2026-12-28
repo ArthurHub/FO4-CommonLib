@@ -239,6 +239,16 @@ namespace RE
 			return REL::RelocateMember<TRISHAPE_RUNTIME_DATA>(this, 0x160, 0x1A0);
 		}
 
+		/**
+		 * Copies the shape's own members to a clone of it: CreateClone's part for each class.
+		 */
+		void CopyMembers(BSTriShape* a_target, NiCloningProcess& a_cloning)
+		{
+			using func_t = decltype(&BSTriShape::CopyMembers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1025408, 2270509) };  // VR: checked
+			return func(this, a_target, a_cloning);
+		}
+
 		// members
 		// Note: no VR pad needed here — the +0x40 gap is already absorbed by BSGeometry
 		// being 0x40 larger in VR (0x1A0 vs 0x160), so BSTriShape members follow at
@@ -471,6 +481,17 @@ namespace RE
 			return func(this, a_count, a_instances);
 		}
 
+		/**
+		 * Tests the shape's groups of instances against a_planes, six of them, and marks those that can be seen for the next draw. False
+		 * when none can. A shape with a distance to fade at has the second plane moved there.
+		 */
+		[[nodiscard]] bool CullGroups(const NiPoint4* a_planes, const NiCamera* a_camera) const
+		{
+			using func_t = decltype(&BSMultiStreamInstanceTriShape::CullGroups);
+			static REL::Relocation<func_t> func{ REL::VariantID(324948, 2275776, 0x1D44700) };  // VR: checked
+			return func(this, a_planes, a_camera);
+		}
+
 		// members
 #if !defined(FALLOUT_CROSS_VR)
 		BSTArray<InstanceGroup*> groups;                         // 170, VR 1B0
@@ -661,6 +682,16 @@ namespace RE
 		{
 			using func_t = decltype(&BSMeshLODTriShape::GetNumPrimitivesAtLodMode);
 			static REL::Relocation<func_t> func{ REL::RelocationID(307173, 2319097) };  // VR: tested
+			return func(this, a_mode);
+		}
+
+		/**
+		 * The first index to draw: 0, or with bit 0x80 in a_mode the start of the level of detail its other bits name.
+		 */
+		[[nodiscard]] std::uint32_t GetStartIndex(std::uint32_t a_mode) const
+		{
+			using func_t = decltype(&BSMeshLODTriShape::GetStartIndex);
+			static REL::Relocation<func_t> func{ REL::VariantID(759964, 2319094, 0x28F9920) };  // VR: checked
 			return func(this, a_mode);
 		}
 

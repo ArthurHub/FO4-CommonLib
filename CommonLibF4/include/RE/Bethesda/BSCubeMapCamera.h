@@ -77,6 +77,16 @@ namespace RE
 			return func(this, a_scene);
 		}
 
+		/**
+		 * Turns the camera to look out of a face of the cube.
+		 */
+		void SetupTransformation(Face a_face)
+		{
+			using func_t = decltype(&BSCubeMapCamera::SetupTransformation);
+			static REL::Relocation<func_t> func{ REL::VariantID(1166706, 2318828, 0x2898BF0) };  // VR: checked
+			return func(this, a_face);
+		}
+
 		// members
 		BSTArray<NiPointer<NiAVObject>> cubeMapScene;           // 1A0, VR 230
 		NiPointer<BSShaderAccumulator>  accumulator;            // 1B8, VR 248

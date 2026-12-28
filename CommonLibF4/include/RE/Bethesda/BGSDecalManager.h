@@ -7,6 +7,7 @@
 #include "RE/NetImmerse/NiNode.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
+#include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
@@ -231,5 +232,36 @@ namespace RE
 			bool                  parallaxOcclusionShadows;    // CC
 		};
 		static_assert(sizeof(BSDFDecal) == 0xD0);
+
+		/**
+		 * What the shaders get for one deferred decal, as it lies in the structured buffer the decals are drawn from. The name is ours.
+		 */
+		struct DecalShaderData
+		{
+		public:
+			/**
+			 * Fills it from a decal. a_worldLight also looks for the direction of the light on a decal with parallax shadows. The name is
+			 * ours.
+			 */
+			void Set(const BSDFDecal* a_decal, bool a_worldLight)
+			{
+				using func_t = decltype(&DecalShaderData::Set);
+				static REL::Relocation<func_t> func{ REL::VariantID(1422094, 2318403, 0x28643B0) };  // VR: checked
+				return func(this, a_decal, a_worldLight);
+			}
+
+			// members
+			NiTransform   dynamicObjectWorld;  // 00 - of what the decal moves with, the identity for a decal of the world
+			NiMatrix3     projection;          // 40
+			NiPoint3      origin;              // 70
+			float         width;               // 7C
+			float         height;              // 80
+			float         depth;               // 84
+			float         alpha;               // 88
+			std::uint32_t stencilRef;          // 8C - 0 for a decal of the world
+			std::uint32_t subTex;              // 90
+			NiPoint3      lightDirection;      // 94 - zero without a_worldLight
+		};
+		static_assert(sizeof(DecalShaderData) == 0xA0);
 	}
 }

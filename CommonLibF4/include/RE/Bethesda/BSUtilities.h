@@ -4,6 +4,9 @@
 
 namespace RE
 {
+	class NiCamera;
+	class NiPlane;
+
 	class BSFlattenedBoneTree;
 	class NiAVObject;
 }
@@ -45,5 +48,15 @@ namespace RE::BSUtilities
 		using func_t = decltype(&SetAlwaysDraw);
 		static REL::Relocation<func_t> func{ REL::RelocationID(59285, 2274840) };  // VR: tested
 		return func(a_object);
+	}
+
+	/**
+	 * Puts a_reflected where a mirror in a_plane shows a_camera, with its view frustum. The name is ours.
+	 */
+	inline void ReflectCamera(const NiCamera& a_camera, const NiPlane& a_plane, NiCamera& a_reflected)
+	{
+		using func_t = decltype(&ReflectCamera);
+		static REL::Relocation<func_t> func{ REL::RelocationID(1452194, 2274848) };  // VR: checked
+		return func(a_camera, a_plane, a_reflected);
 	}
 }

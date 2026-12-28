@@ -329,5 +329,26 @@ namespace RE
 			static REL::Relocation<NiCamera**> data{ REL::VariantID(543218, 2712461, 0) };  // VR: broken (VR has none)
 			return *data;
 		}
+
+		/**
+		 * Sets the ambient light that comes from the six directions, two colors for each axis, as Sky does it every frame. a_specular and
+		 * a_scale are the tint and the strength of what the light reflects; FO4VR's function doesn't read them.
+		 */
+		static void SetDirectionalAmbientColors(const NiColor (&a_colors)[3][2], const NiColor& a_specular, float a_scale)
+		{
+			using func_t = decltype(&BSShaderManager::SetDirectionalAmbientColors);
+			static REL::Relocation<func_t> func{ REL::VariantID(1427080, 2316552, 0x27F57A0) };  // VR: checked
+			return func(a_colors, a_specular, a_scale);
+		}
+
+		/**
+		 * The colors SetDirectionalAmbientColors has set, or with a_cached those it was given last.
+		 */
+		static void GetDirectionalAmbientColors(NiColor (&a_colors)[3][2], bool a_cached)
+		{
+			using func_t = decltype(&BSShaderManager::GetDirectionalAmbientColors);
+			static REL::Relocation<func_t> func{ REL::VariantID(601946, 2316553, 0) };  // VR: broken (VR has none)
+			return func(a_colors, a_cached);
+		}
 	};
 }

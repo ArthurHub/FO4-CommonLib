@@ -11,6 +11,9 @@
 
 namespace RE
 {
+	class BSGeometry;
+	class BSShaderAccumulator;
+
 	class NiCamera;
 	class BSFadeNode;
 	struct BSCompoundFrustum;
@@ -153,6 +156,38 @@ namespace RE
 			using func_t = decltype(&BSCullingGroup::SetCompoundFrustum);
 			static REL::Relocation<func_t> func{ REL::VariantID(158202, 0, 0x2864660) };  // VR: checked
 			return func(this, a_frustum);
+		}
+
+		/**
+		 * Registers the shapes that Process left visible with a_accumulator, on threads where BSMTAManager is enabled.
+		 */
+		void AccumulatePasses(BSShaderAccumulator* a_accumulator)
+		{
+			using func_t = decltype(&BSCullingGroup::AccumulatePasses);
+			static REL::Relocation<func_t> func{ REL::VariantID(626862, 2275919, 0x1D4CF30) };  // VR: checked
+			return func(this, a_accumulator);
+		}
+
+		/**
+		 * Adds a shape to cull with its bound. The first and the last shape of a group that is blended in its own order say so with
+		 * a_startAlpha and a_stopAlpha.
+		 */
+		void AddP1(BSGeometry* a_geometry, const NiBound& a_bound, bool a_startAlpha, bool a_noSortAlpha, bool a_stopAlpha, CullingJob::SubGroup* a_subGroup)
+		{
+			using func_t = decltype(&BSCullingGroup::AddP1);
+			static REL::Relocation<func_t> func{ REL::RelocationID(357475, 2275927) };  // VR: checked
+			return func(this, a_geometry, a_bound, a_startAlpha, a_noSortAlpha, a_stopAlpha, a_subGroup);
+		}
+
+		/**
+		 * Empties the group's lists of what was added: the subgroups, nodes and shapes with a_objects, the second list of shapes with
+		 * a_secondGeometry.
+		 */
+		void Cleanup(bool a_objects, bool a_secondGeometry)
+		{
+			using func_t = decltype(&BSCullingGroup::Cleanup);
+			static REL::Relocation<func_t> func{ REL::RelocationID(519696, 2275920) };  // VR: checked
+			return func(this, a_objects, a_secondGeometry);
 		}
 
 		// members

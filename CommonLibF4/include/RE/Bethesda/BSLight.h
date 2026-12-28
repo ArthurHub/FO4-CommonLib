@@ -522,6 +522,31 @@ namespace RE
 			return func(this, a_planes, a_vertices, a_indices, a_count, a_direction, a_translation, a_face);
 		}
 
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		/**
+		 * Finds what casts a shadow into each cascade and registers it with the cascade's accumulator. With the precomputed visibility in
+		 * use a group of its own takes what that shows, else a_group is what is culled. a_cascades says which cascades. a_flags is 2 or 3, by a
+		 * setting of FO4VR's that isn't known.
+		 */
+		void AccumulateFromLists(BSCullingGroup& a_group, std::uint32_t a_cascades, std::uint8_t a_flags)
+		{
+			using func_t = decltype(&BSShadowDirectionalLight::AccumulateFromLists);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x290D640) };  // VR: checked
+			return func(this, a_group, a_cascades, a_flags);
+		}
+#elif !defined(FALLOUT_CROSS_VR)
+		/**
+		 * Finds what casts a shadow into each cascade and registers it with the cascade's accumulator. With the precomputed visibility in
+		 * use a group of its own takes what that shows, else a_group is what is culled.
+		 */
+		void AccumulateFromLists(BSCullingGroup& a_group)
+		{
+			using func_t = decltype(&BSShadowDirectionalLight::AccumulateFromLists);
+			static REL::Relocation<func_t> func{ REL::VariantID(1390075, 2319338, 0) };  // VR: broken (other arguments there)
+			return func(this, a_group);
+		}
+#endif
+
 		// members
 		NiPoint3A                     acceptedDirection;      // 200 (VR 1F0)
 		NiPoint3A                     priorDirection;         // 210
