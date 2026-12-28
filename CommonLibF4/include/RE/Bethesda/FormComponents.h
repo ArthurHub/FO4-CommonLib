@@ -895,7 +895,7 @@ namespace RE
 					newArray[i] = array[i];
 				}
 				BGSTypedKeywordValue<TYPE> newValue;
-				newValue.keywordIndex = detail::BGSKeywordGetIndexForTypedKeyword(a_keyword, BGSKeyword::KeywordType::kAttachPoint);
+				newValue.keywordIndex = detail::BGSKeywordGetIndexForTypedKeyword(a_keyword, TYPE);
 				newArray[size] = newValue;
 				mm.Deallocate(array, false);
 				array = newArray;
