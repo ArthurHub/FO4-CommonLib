@@ -1,16 +1,20 @@
 set(TESTS
 	tests/NoGame.cpp
+	tests/RE/Bethesda/Archive2Tests.cpp
 	tests/RE/Bethesda/AudioUtilTests.cpp
 	tests/RE/Bethesda/BSGraphicsTests.cpp
 	tests/RE/Bethesda/BSShaderTests.cpp
 	tests/RE/Bethesda/BSTArrayTests.cpp
+	tests/RE/Bethesda/BSTimerTests.cpp
 	tests/RE/Bethesda/CRCTests.cpp
 	tests/RE/Bethesda/CollisionFilterTests.cpp
 	tests/RE/Bethesda/FormsTests.cpp
+	tests/RE/Bethesda/GameScriptTests.cpp
 	tests/RE/Bethesda/HookSitesTests.cpp
 	tests/RE/Bethesda/IMenuTests.cpp
 	tests/RE/Bethesda/InputEventTests.cpp
 	tests/RE/Bethesda/InventoryTests.cpp
+	tests/RE/Bethesda/UITests.cpp
 	tests/RE/Havok/hkRefPtrTests.cpp
 	tests/RE/NetImmerse/NiTransformTests.cpp
 	tests/REL/IDTests.cpp

@@ -541,7 +541,7 @@ namespace RE::BSResource::Archive2
 			StandardContext* standardCtx = nullptr;
 			PlatformContext* platformCtx;
 		};                                              // 18
-		const std::uint64_t startOffset = 0;            // 02
+		const std::uint64_t startOffset = 0;            // 20
 		BSFixedString       name;                       // 28
 		std::uint32_t       currentRelativeOffset = 0;  // 30
 		std::uint32_t       compressedSize = 0;         // 34
