@@ -70,7 +70,7 @@ namespace RE
 				return func(this, a_obj);
 			}
 
-			static constexpr REL::RelocationID LoadFromBoundInfoBufferID{ 294775, 2314375 };  // VR: tested
+			static constexpr REL::RelocationID LoadFromBoundInfoBufferID{ 294775, 2314375 };  // VR: checked
 
 			/**
 			 * Reads the scripts bound to a_objHandle from a save through a_handleReaderWriter and a_storage. It runs

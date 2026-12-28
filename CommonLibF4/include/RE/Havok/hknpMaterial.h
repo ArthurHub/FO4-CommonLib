@@ -71,7 +71,7 @@ namespace RE
 		hknpMaterial(const hknpMaterial& a_rhs)
 		{
 			using func_t = hknpMaterial* (*)(hknpMaterial*, const hknpMaterial&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(862311, 2255589) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(862311, 2255589) };  // VR: checked
 			func(this, a_rhs);
 		}
 
@@ -83,7 +83,7 @@ namespace RE
 		void UpdateFlags()
 		{
 			using func_t = void (*)(hknpMaterial*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1474174, 2255590) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1474174, 2255590) };  // VR: checked
 			func(this);
 		}
 

@@ -92,14 +92,14 @@ namespace RE
 		void DisablePipboyShader()
 		{
 			using func_t = decltype(&PipboyManager::DisablePipboyShader);
-			static REL::Relocation<func_t> func{ REL::VariantID(662519, 2225485, 0xC35220) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(662519, 2225485, 0xC35220) };  // VR: checked
 			return func(this);
 		}
 
 		void EnablePipboyShader()
 		{
 			using func_t = decltype(&PipboyManager::EnablePipboyShader);
-			static REL::Relocation<func_t> func{ REL::VariantID(157921, 2225484, 0xC34EC0) };  // VR: tested (VR inlines RefreshPipboyRenderSurface into it)
+			static REL::Relocation<func_t> func{ REL::VariantID(157921, 2225484, 0xC34EC0) };  // VR: checked (VR inlines RefreshPipboyRenderSurface into it)
 			return func(this);
 		}
 
@@ -113,14 +113,14 @@ namespace RE
 		void LowerPipboy(LOWER_REASON a_reason)
 		{
 			using func_t = decltype(&PipboyManager::LowerPipboy);
-			static REL::Relocation<func_t> func{ REL::VariantID(1444875, 2225454, 0xC33450) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1444875, 2225454, 0xC33450) };  // VR: checked
 			return func(this, a_reason);
 		}
 
 		void OnPipboyCloseAnim()
 		{
 			using func_t = decltype(&PipboyManager::OnPipboyCloseAnim);
-			static REL::Relocation<func_t> func{ REL::VariantID(1231000, 2225457, 0xC337A0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1231000, 2225457, 0xC337A0) };  // VR: checked
 			return func(this);
 		}
 
@@ -226,14 +226,14 @@ namespace RE
 		void PlayPipboyOpenAnim(const RE::BSFixedString& a_menuName)
 		{
 			using func_t = decltype(&PipboyManager::PlayPipboyOpenAnim);
-			static REL::Relocation<func_t> func{ REL::VariantID(663900, 2225444, 0xC32530) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(663900, 2225444, 0xC32530) };  // VR: checked
 			return func(this, a_menuName);
 		}
 
 		void PlayPipboyOpenTerminalAnim(BGSTerminal* a_terminal)
 		{
 			using func_t = decltype(&PipboyManager::PlayPipboyOpenTerminalAnim);
-			static REL::Relocation<func_t> func{ REL::VariantID(743427, 2225445, 0xC32CD0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(743427, 2225445, 0xC32CD0) };  // VR: checked
 			return func(this, a_terminal);
 		}
 
@@ -254,7 +254,7 @@ namespace RE
 		void RaisePipboy()
 		{
 			using func_t = decltype(&PipboyManager::RaisePipboy);
-			static REL::Relocation<func_t> func{ REL::VariantID(726763, 2225455, 0xC335A0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(726763, 2225455, 0xC335A0) };  // VR: checked
 			return func(this);
 		}
 
@@ -282,7 +282,7 @@ namespace RE
 		void UpdateCursorConstraint(bool a_enable)
 		{
 			using func_t = decltype(&PipboyManager::UpdateCursorConstraint);
-			static REL::Relocation<func_t> func{ REL::VariantID(900802, 2225488, 0xC35430) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(900802, 2225488, 0xC35430) };  // VR: checked
 			return func(this, a_enable);
 		}
 

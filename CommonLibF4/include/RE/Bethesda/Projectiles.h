@@ -164,7 +164,7 @@ namespace RE
 		static ProjectileHandle Launch(ProjectileLaunchData& a_data)
 		{
 			using func_t = decltype(&Projectile::Launch);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1452334, 2236958) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1452334, 2236958) };  // VR: checked
 			return func(a_data);
 		}
 

@@ -31,8 +31,8 @@ namespace RE
 		virtual Actor*         GetActor();      // 03 - { return nullptr; }
 
 		// The constructor and destructor's IDs: FalloutVRESL builds its own buffers with them.
-		static constexpr REL::RelocationID ConstructorID{ 1194911, 2718152 };  // VR: tested
-		static constexpr REL::RelocationID DestructorID{ 489977, 2228310 };    // VR: tested
+		static constexpr REL::RelocationID ConstructorID{ 1194911, 2718152 };  // VR: checked
+		static constexpr REL::RelocationID DestructorID{ 489977, 2228310 };    // VR: checked
 
 		void SaveDataEndian(const void* a_data, std::uint32_t a_size)
 		{

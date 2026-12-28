@@ -1362,7 +1362,7 @@ namespace RE
 		void ClearAllKeywords()
 		{
 			using func_t = decltype(&BGSKeywordForm::ClearAllKeywords);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1121947, 2192765) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1121947, 2192765) };  // VR: checked
 			return func(this);
 		}
 
@@ -1941,7 +1941,7 @@ namespace RE
 		[[nodiscard]] BGSLocalizedStrings::ScrapStringBuffer GetText(TESFile& a_file) const
 		{
 			using func_t = decltype(&BGSLocalizedStringDL::GetText);
-			static REL::Relocation<func_t> func{ REL::RelocationID(472297, 2194238) };  // VR: tested (R15/relresult-scrap-string)
+			static REL::Relocation<func_t> func{ REL::RelocationID(472297, 2194238) };  // VR: checked (R15/relresult-scrap-string)
 			return func(this, a_file);
 		}
 
@@ -3055,7 +3055,7 @@ namespace RE
 		void RemoveAllScriptAddedLeveledObjects()
 		{
 			using func_t = decltype(&TESLeveledList::RemoveAllScriptAddedLeveledObjects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1500052, 2193268) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1500052, 2193268) };  // VR: checked
 			return func(this);
 		}
 

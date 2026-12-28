@@ -337,7 +337,7 @@ namespace RE
 		NiLight* GenDynamic(TESObjectREFR* a_ref, NiAVObject* a_parent, bool a_dynamic, bool a_ignoreRefRadius, bool a_affectRequesterOnly, NiPointer<BSLight>* a_bsLight, float a_shadowDepthBias, bool a_noShadows)
 		{
 			using func_t = decltype(&TESObjectLIGH::GenDynamic);
-			static REL::Relocation<func_t> func{ REL::RelocationID(30546, 2198256) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(30546, 2198256) };  // VR: checked
 			return func(this, a_ref, a_parent, a_dynamic, a_ignoreRefRadius, a_affectRequesterOnly, a_bsLight, a_shadowDepthBias, a_noShadows);
 		}
 
@@ -597,7 +597,7 @@ namespace RE
 
 		[[nodiscard]] static BSTHashMap<const TESNPC*, BSTArray<BGSHeadPart*>>& GetAlternateHeadPartListMap()
 		{
-			static REL::Relocation<BSTHashMap<const TESNPC*, BSTArray<BGSHeadPart*>>*> map{ REL::RelocationID(1306546, 2662364), -0x8 };  // VR: tested
+			static REL::Relocation<BSTHashMap<const TESNPC*, BSTArray<BGSHeadPart*>>*> map{ REL::RelocationID(1306546, 2662364), -0x8 };  // VR: checked
 			return *map;
 		}
 
@@ -605,7 +605,7 @@ namespace RE
 		[[nodiscard]] static TESNPC* GetDefaultNPC(TESNPC* npc)
 		{
 			using func_t = decltype(&TESNPC::GetDefaultNPC);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1073775, 2207507) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1073775, 2207507) };  // VR: checked
 			return func(npc);
 		}
 
@@ -1134,7 +1134,7 @@ namespace RE
 		void Show(TESObjectREFR* a_refr)
 		{
 			using func_t = decltype(&BGSTerminal::Show);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1069012, 2197776) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1069012, 2197776) };  // VR: checked
 			return func(this, a_refr);
 		}
 

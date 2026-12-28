@@ -1731,7 +1731,7 @@ namespace RE
 		void ClearModel()
 		{
 			using func_t = decltype(&Inventory3DManager::ClearModel);
-			static REL::Relocation<func_t> func{ REL::VariantID(63218, 2249113, 0x13092F0) };  // VR: tested (VR first handles a VR-only member, then runs the flat body)
+			static REL::Relocation<func_t> func{ REL::VariantID(63218, 2249113, 0x13092F0) };  // VR: checked (VR first handles a VR-only member, then runs the flat body)
 			return func(this);
 		}
 
@@ -1752,21 +1752,21 @@ namespace RE
 		void End3D()
 		{
 			using func_t = decltype(&Inventory3DManager::End3D);
-			static REL::Relocation<func_t> func{ REL::VariantID(1512675, 2249086, 0x1307050) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1512675, 2249086, 0x1307050) };  // VR: checked
 			return func(this);
 		}
 
 		void SetModelScale(float a_scale)
 		{
 			using func_t = decltype(&Inventory3DManager::SetModelScale);
-			static REL::Relocation<func_t> func{ REL::VariantID(1319701, 2249097, 0x1307FF0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1319701, 2249097, 0x1307FF0) };  // VR: checked
 			return func(this, a_scale);
 		}
 
 		void SetModelScreenPosition(const NiPoint3& a_position, bool a_screenCoords)
 		{
 			using func_t = decltype(&Inventory3DManager::SetModelScreenPosition);
-			static REL::Relocation<func_t> func{ REL::VariantID(2967, 2249096, 0x1307FC0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(2967, 2249096, 0x1307FC0) };  // VR: checked
 			return func(this, a_position, a_screenCoords);
 		}
 
@@ -2052,14 +2052,14 @@ namespace RE
 		void CheckAndSetItemForPlacement()
 		{
 			using func_t = decltype(&WorkshopMenu::CheckAndSetItemForPlacement);
-			static REL::Relocation<func_t> func{ REL::VariantID(1541862, 2224991, 0xC03100) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1541862, 2224991, 0xC03100) };  // VR: checked
 			return func(this);
 		}
 
 		void UpdateButtonText()
 		{
 			using func_t = decltype(&WorkshopMenu::UpdateButtonText);
-			static REL::Relocation<func_t> func{ REL::VariantID(1089189, 2224992, 0xC03210) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1089189, 2224992, 0xC03210) };  // VR: checked
 			return func(this);
 		}
 
@@ -2405,14 +2405,14 @@ namespace RE
 		void SetTexture(NiTexture* niTexture)
 		{
 			using func_t = decltype(&BSScaleformExternalTexture::SetTexture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(119731, 2287494) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(119731, 2287494) };  // VR: checked
 			return func(this, niTexture);
 		}
 
 		void ReleaseTexture()
 		{
 			using func_t = decltype(&BSScaleformExternalTexture::ReleaseTexture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(651971, 2287493) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(651971, 2287493) };  // VR: checked
 			return func(this);
 		}
 
@@ -2808,7 +2808,7 @@ namespace RE
 		void TakeAllItems()
 		{
 			using func_t = decltype(&ContainerMenu::TakeAllItems);
-			static REL::Relocation<func_t> func{ REL::VariantID(1323703, 2248619, 0x12E71E0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1323703, 2248619, 0x12E71E0) };  // VR: checked
 			return func(this);
 		}
 
@@ -3951,7 +3951,7 @@ namespace RE
 		static void OnEnterFurniture(const ObjectRefHandle& a_handle)
 		{
 			using func_t = decltype(&SitWaitMenu::OnEnterFurniture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(562238, 2249503) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(562238, 2249503) };  // VR: checked
 			return func(a_handle);
 		}
 
@@ -3962,7 +3962,7 @@ namespace RE
 		static void OnExitFurniture()
 		{
 			using func_t = decltype(&SitWaitMenu::OnExitFurniture);
-			static REL::Relocation<func_t> func{ REL::VariantID(454795, 2249504, 0x132CC10) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(454795, 2249504, 0x132CC10) };  // VR: checked
 			return func();
 		}
 
@@ -4111,7 +4111,7 @@ namespace RE
 		static void ShowHolotapeInTerminal(const BSFixedString& a_holotapePath)
 		{
 			using func_t = decltype(&HolotapeMenu::ShowHolotapeInTerminal);
-			static REL::Relocation<func_t> func{ REL::VariantID(390509, 2224029, 0xB8E310) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(390509, 2224029, 0xB8E310) };  // VR: checked
 			return func(a_holotapePath);
 		}
 

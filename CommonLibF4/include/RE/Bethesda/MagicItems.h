@@ -339,7 +339,7 @@ namespace RE
 		bool Cast(TESObjectREFR* caster, TESObjectREFR* target, Actor* anyActor, BSScript::IVirtualMachine* vm, std::uint32_t stackID = 0)
 		{
 			using func_t = decltype(&SpellItem::Cast);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1511987, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1511987, 0) };  // VR: checked
 			return func(this, caster, target, anyActor, vm, stackID);
 		}
 

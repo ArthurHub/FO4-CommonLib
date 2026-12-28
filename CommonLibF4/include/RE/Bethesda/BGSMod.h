@@ -364,7 +364,7 @@ namespace RE::BGSMod
 			static bool CreateInstanceDataForObjectAndExtra(TESBoundObject& a_object, ExtraDataList& a_extra, const INSTANCE_FILTER* a_filter, bool a_useDefault)
 			{
 				using func_t = decltype(&Items::CreateInstanceDataForObjectAndExtra);
-				static REL::Relocation<func_t> func{ REL::RelocationID(147297, 2189244) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(147297, 2189244) };  // VR: checked
 				return func(a_object, a_extra, a_filter, a_useDefault);
 			}
 

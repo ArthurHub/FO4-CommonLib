@@ -327,7 +327,7 @@ namespace RE
 		[[nodiscard]] Setting* GetPtr(const char* name)
 		{
 			using func_t = decltype(&SettingCollectionList::GetPtr);
-			static REL::Relocation<func_t> func{ REL::RelocationID(504957, 2205219) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(504957, 2205219) };  // VR: checked
 			return func(this, name);
 		}
 		// members

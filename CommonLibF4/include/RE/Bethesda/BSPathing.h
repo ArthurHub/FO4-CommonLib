@@ -280,7 +280,7 @@ namespace RE
 		bool ResolveNavMeshLocation()
 		{
 			using func_t = bool (*)(BSPathingLocation*);
-			static REL::Relocation<func_t> func{ REL::VariantID(96679, 2300660, 0x2514750) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(96679, 2300660, 0x2514750) };  // VR: checked
 			return func(this);
 		}
 

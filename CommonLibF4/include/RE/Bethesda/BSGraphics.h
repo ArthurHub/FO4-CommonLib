@@ -122,14 +122,14 @@ namespace RE
 		inline Texture* CreateTexture(TextureHeader& header, bool sRGB)
 		{
 			using func_t = Texture* (*)(TextureHeader& header, bool sRGB);
-			static REL::Relocation<func_t> func{ REL::RelocationID(270276, 2277286) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(270276, 2277286) };  // VR: checked
 			return func(header, sRGB);
 		}
 
 		inline void LoadTextureData(Texture* texture, char* data, std::uint32_t dataSize, std::uint32_t mipLevel)
 		{
 			using func_t = decltype(&BSGraphics::LoadTextureData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(415185, 2277289) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(415185, 2277289) };  // VR: checked
 			return func(texture, data, dataSize, mipLevel);
 		}
 
@@ -2295,7 +2295,7 @@ namespace RE
 			 */
 			[[nodiscard]] static std::uintptr_t* GetRenderTargetHandles()
 			{
-				static REL::Relocation<std::uintptr_t*> table{ REL::RelocationID(597836, 2704695) };  // VR: tested
+				static REL::Relocation<std::uintptr_t*> table{ REL::RelocationID(597836, 2704695) };  // VR: checked
 				return table.get();
 			}
 
@@ -2305,7 +2305,7 @@ namespace RE
 			 */
 			[[nodiscard]] static std::uint16_t* GetDepthStencilTargetPersistency()
 			{
-				static REL::Relocation<std::uint16_t*> table{ REL::RelocationID(589459, 2704711) };  // VR: tested
+				static REL::Relocation<std::uint16_t*> table{ REL::RelocationID(589459, 2704711) };  // VR: checked
 				return table.get();
 			}
 
@@ -2315,7 +2315,7 @@ namespace RE
 			 */
 			[[nodiscard]] static std::uintptr_t* GetDepthStencilTargetHandles()
 			{
-				static REL::Relocation<std::uintptr_t*> table{ REL::RelocationID(383514, 2704696) };  // VR: tested
+				static REL::Relocation<std::uintptr_t*> table{ REL::RelocationID(383514, 2704696) };  // VR: checked
 				return table.get();
 			}
 
@@ -2325,7 +2325,7 @@ namespace RE
 			 */
 			[[nodiscard]] static std::uint16_t* GetCubeMapRenderTargetPersistency()
 			{
-				static REL::Relocation<std::uint16_t*> table{ REL::RelocationID(1247572, 2704723) };  // VR: tested
+				static REL::Relocation<std::uint16_t*> table{ REL::RelocationID(1247572, 2704723) };  // VR: checked
 				return table.get();
 			}
 
@@ -2335,7 +2335,7 @@ namespace RE
 			 */
 			[[nodiscard]] static std::uintptr_t* GetCubeMapRenderTargetHandles()
 			{
-				static REL::Relocation<std::uintptr_t*> table{ REL::VariantID(378223, 2704694, 0x65A3AD8) };  // VR: tested
+				static REL::Relocation<std::uintptr_t*> table{ REL::VariantID(378223, 2704694, 0x65A3AD8) };  // VR: checked
 				return table.get();
 			}
 

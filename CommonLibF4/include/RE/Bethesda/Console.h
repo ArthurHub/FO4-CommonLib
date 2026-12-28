@@ -11,7 +11,7 @@ namespace RE
 	public:
 		[[nodiscard]] static ConsoleLog* GetSingleton()
 		{
-			static REL::Relocation<ConsoleLog**> singleton{ REL::RelocationID(689441, 2690148, 689441, 4797437) };  // VR: tested
+			static REL::Relocation<ConsoleLog**> singleton{ REL::RelocationID(689441, 2690148, 689441, 4797437) };  // VR: checked
 			return *singleton;
 		}
 
@@ -29,7 +29,7 @@ namespace RE
 		void Print(const char* a_fmt, std::va_list a_args)
 		{
 			using func_t = decltype(&ConsoleLog::Print);
-			static REL::Relocation<func_t> func{ REL::RelocationID(799546, 2248592) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(799546, 2248592) };  // VR: checked
 			func(this, a_fmt, a_args);
 		}
 
@@ -57,7 +57,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bool& GetConsoleMode()
 		{
-			static REL::Relocation<std::uint32_t*> tlsIndex{ REL::RelocationID(842564, 2787938) };  // VR: tested
+			static REL::Relocation<std::uint32_t*> tlsIndex{ REL::RelocationID(842564, 2787938) };  // VR: checked
 			const auto                             slots = reinterpret_cast<const std::uintptr_t*>(__readgsqword(0x58));
 			return *reinterpret_cast<bool*>(slots[*tlsIndex] + 0x830);
 		}

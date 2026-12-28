@@ -116,7 +116,7 @@ namespace RE
 		{
 			if (REL::Module::IsVR()) {
 				using func_t = decltype(&Sky::ReleaseWeatherOverride);
-				static REL::Relocation<func_t> func{ REL::RelocationID(338757, 2208862) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(338757, 2208862) };  // VR: checked
 				return func(this);
 			}
 			if (overrideWeather) {

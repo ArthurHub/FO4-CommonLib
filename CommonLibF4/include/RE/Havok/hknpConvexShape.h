@@ -99,7 +99,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetNumberOfUniqueVertices() const
 		{
 			using func_t = std::int32_t (*)(const hknpConvexShape*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(428905, 2260417) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(428905, 2260417) };  // VR: checked
 			return func(this);
 		}
 

@@ -96,7 +96,7 @@ namespace RE
 	public:
 		[[nodiscard]] static BGSDecalManager* GetSingleton()
 		{
-			static REL::Relocation<BGSDecalManager**> singleton{ REL::RelocationID(716374, 2689264, 716374, 4796551) };  // VR: tested
+			static REL::Relocation<BGSDecalManager**> singleton{ REL::RelocationID(716374, 2689264, 716374, 4796551) };  // VR: checked
 			return *singleton;
 		}
 

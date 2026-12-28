@@ -162,7 +162,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::uint32_t& GetTotalFormCount()
 		{
-			static REL::Relocation<std::uint32_t*> count{ REL::VariantID(1117101, 2689124, 0x5935170, 4796410) };  // VR: tested
+			static REL::Relocation<std::uint32_t*> count{ REL::VariantID(1117101, 2689124, 0x5935170, 4796410) };  // VR: checked
 			return *count;
 		}
 

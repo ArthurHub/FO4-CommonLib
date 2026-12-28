@@ -54,21 +54,21 @@ namespace RE
 		inline NiAVObject* CalculateProjectileLOS(Actor* a_actor, BGSProjectile* a_projectile, bhkPickData& a_pickData)
 		{
 			using func_t = NiAVObject* (*)(Actor*, BGSProjectile*, bhkPickData&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(55339, 2240616) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(55339, 2240616) };  // VR: checked
 			return func(a_actor, a_projectile, a_pickData);
 		}
 
 		[[nodiscard]] inline bool IsActorUsingMagic(Actor* a_actor)
 		{
 			using func_t = decltype(&IsActorUsingMagic);
-			static REL::Relocation<func_t> func{ REL::VariantID(1203754, 2240627, 0x1133C30) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1203754, 2240627, 0x1133C30) };  // VR: checked
 			return func(a_actor);
 		}
 
 		[[nodiscard]] inline bool IsActorUsingMelee(Actor* a_actor)
 		{
 			using func_t = decltype(&IsActorUsingMelee);
-			static REL::Relocation<func_t> func{ REL::RelocationID(858050, 2240626) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(858050, 2240626) };  // VR: checked
 			return func(a_actor);
 		}
 

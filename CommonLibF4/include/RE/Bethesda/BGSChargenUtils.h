@@ -380,8 +380,8 @@ namespace RE
 		 */
 		[[nodiscard]] static BGSChargenUtils* GetCurrent()
 		{
-			static REL::Relocation<BGSChargenUtils**> editors{ REL::RelocationID(933771, 2696603, 933771, 4803944) };  // VR: tested
-			static REL::Relocation<std::uint32_t*>    index{ REL::RelocationID(229165, 2696597, 229165, 4803938) };    // VR: tested
+			static REL::Relocation<BGSChargenUtils**> editors{ REL::RelocationID(933771, 2696603, 933771, 4803944) };  // VR: checked
+			static REL::Relocation<std::uint32_t*>    index{ REL::RelocationID(229165, 2696597, 229165, 4803938) };    // VR: checked
 			return editors.get()[*index];
 		}
 

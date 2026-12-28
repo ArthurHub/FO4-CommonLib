@@ -42,7 +42,7 @@ namespace RE
 	void NiAVObject::Update(NiUpdateData& a_data)
 	{
 		using func_t = decltype(&NiAVObject::Update);
-		static REL::Relocation<func_t> func{ REL::RelocationID(121052, 2270101) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(121052, 2270101) };  // VR: checked
 		return func(this, a_data);
 	}
 }

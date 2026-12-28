@@ -70,7 +70,7 @@ namespace RE
 		void SetWorldPosition(hkVector4f& a_position)
 		{
 			using func_t = void (*)(hknpBSMouseSpringAction*, hkVector4f&);
-			static REL::Relocation<func_t> func{ REL::VariantID(399959, 2278516, 0x1E4A960) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(399959, 2278516, 0x1E4A960) };  // VR: checked
 			func(this, a_position);
 		}
 
@@ -80,7 +80,7 @@ namespace RE
 		void SetGoalRotation(void* a_rotation, void* a_transform)
 		{
 			using func_t = void (*)(hknpBSMouseSpringAction*, void*, void*);
-			static REL::Relocation<func_t> func{ REL::VariantID(1277635, 2278517, 0x1E4A9B0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1277635, 2278517, 0x1E4A9B0) };  // VR: checked
 			func(this, a_rotation, a_transform);
 		}
 
@@ -88,7 +88,7 @@ namespace RE
 		hkVector4f* GetWorldPosition()
 		{
 			using func_t = hkVector4f* (*)(hknpBSMouseSpringAction*);
-			static REL::Relocation<func_t> func{ REL::VariantID(745851, 2278518, 0x1E4AA10) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(745851, 2278518, 0x1E4AA10) };  // VR: checked
 			return func(this);
 		}
 
@@ -96,7 +96,7 @@ namespace RE
 		hkVector4f* GetLocalPosition()
 		{
 			using func_t = hkVector4f* (*)(hknpBSMouseSpringAction*);
-			static REL::Relocation<func_t> func{ REL::VariantID(1184410, 2278519, 0x1E4AA20) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1184410, 2278519, 0x1E4AA20) };  // VR: checked
 			return func(this);
 		}
 
@@ -107,7 +107,7 @@ namespace RE
 		void ApplyAction(hknpWorld* a_world, float a_deltaTime, bool a_cacheDiff = false)
 		{
 			using func_t = void (*)(hknpBSMouseSpringAction*, hknpWorld*, float, bool);
-			static REL::Relocation<func_t> func{ REL::VariantID(40673, 2278520, 0x1E4AA30) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(40673, 2278520, 0x1E4AA30) };  // VR: checked
 			func(this, a_world, a_deltaTime, a_cacheDiff);
 		}
 

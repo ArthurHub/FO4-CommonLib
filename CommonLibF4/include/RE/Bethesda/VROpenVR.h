@@ -52,7 +52,7 @@ namespace RE::VROpenVR
 	// The interfaces' cache; null off VR. A member stays null until the game first asks for that interface.
 	[[nodiscard]] inline OpenVRContext* GetContext()
 	{
-		return reinterpret_cast<OpenVRContext*>(REL::VariantOffset(0, 0, 0x5ACBBF0).address());  // VR: tested
+		return reinterpret_cast<OpenVRContext*>(REL::VariantOffset(0, 0, 0x5ACBBF0).address());  // VR: checked
 	}
 
 	/**
@@ -61,7 +61,7 @@ namespace RE::VROpenVR
 	 */
 	[[nodiscard]] inline void* GetVRSystem()
 	{
-		const auto address = REL::VariantOffset(0, 0, 0x5BBEAB0).address();  // VR: tested
+		const auto address = REL::VariantOffset(0, 0, 0x5BBEAB0).address();  // VR: checked
 		return address ? *reinterpret_cast<void**>(address) : nullptr;       // NOLINT(performance-no-int-to-ptr)
 	}
 
@@ -71,7 +71,7 @@ namespace RE::VROpenVR
 	 */
 	[[nodiscard]] inline const TrackedDeviceTransform* GetTrackedDeviceTransforms(bool a_render)
 	{
-		const auto address = REL::VariantOffset(0, 0, a_render ? 0x5BBCAB0 : 0x5BBDAB0).address();  // VR: tested
+		const auto address = REL::VariantOffset(0, 0, a_render ? 0x5BBCAB0 : 0x5BBDAB0).address();  // VR: checked
 		return reinterpret_cast<const TrackedDeviceTransform*>(address);                            // NOLINT(performance-no-int-to-ptr)
 	}
 

@@ -196,7 +196,7 @@ namespace RE
 		bool SetVolume(float a_volume)
 		{
 			using func_t = decltype(&BSSoundHandle::SetVolume);
-			static REL::Relocation<func_t> func{ REL::RelocationID(422259, 2267057) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(422259, 2267057) };  // VR: checked
 			return func(this, a_volume);
 		}
 

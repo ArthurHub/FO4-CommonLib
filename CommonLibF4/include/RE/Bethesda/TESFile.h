@@ -338,13 +338,13 @@ namespace RE
 		}
 
 		// Address Library IDs of the loader's functions ESL and plugin-limit mods hook (FalloutVRESL, Daytripper).
-		static constexpr REL::RelocationID AddToDataHandlerID{ 63159, 2714705 };              // VR: tested
-		static constexpr REL::RelocationID GetThreadSafeFileForThreadID{ 1004882, 2192565 };  // VR: tested
-		static constexpr REL::RelocationID LoadTESInfoID{ 883999, 2192494 };                  // VR: tested
-		static constexpr REL::RelocationID ReadFormHeaderID{ 1583129, 2192562 };              // VR: tested
-		static constexpr REL::RelocationID RemoveFromOwnedIDMapID{ 722648, 2192574 };         // VR: tested
-		static constexpr REL::VariantID    SetCompileIndexID{ 861150, 2192513, 0x1371A0 };    // VR: tested
-		static constexpr REL::RelocationID SetDependenciesCheckedID{ 702680, 2192511 };       // VR: tested
+		static constexpr REL::RelocationID AddToDataHandlerID{ 63159, 2714705 };              // VR: checked
+		static constexpr REL::RelocationID GetThreadSafeFileForThreadID{ 1004882, 2192565 };  // VR: checked
+		static constexpr REL::RelocationID LoadTESInfoID{ 883999, 2192494 };                  // VR: checked
+		static constexpr REL::RelocationID ReadFormHeaderID{ 1583129, 2192562 };              // VR: checked
+		static constexpr REL::RelocationID RemoveFromOwnedIDMapID{ 722648, 2192574 };         // VR: checked
+		static constexpr REL::VariantID    SetCompileIndexID{ 861150, 2192513, 0x1371A0 };    // VR: checked
+		static constexpr REL::RelocationID SetDependenciesCheckedID{ 702680, 2192511 };       // VR: checked
 
 		/**
 		 * Adds the file to TESDataHandler's file lists, and a checked file to the compiled files (AddCompiledFile). It runs

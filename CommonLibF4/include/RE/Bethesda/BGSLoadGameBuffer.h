@@ -33,8 +33,8 @@ namespace RE
 		virtual std::uint8_t GetVersion(void);  // 01
 
 		// The constructor and destructor's IDs: FalloutVRESL builds its own buffers with them.
-		static constexpr REL::RelocationID ConstructorID{ 1506873, 2228258 };  // VR: tested
-		static constexpr REL::RelocationID DestructorID{ 1240703, 2228259 };   // VR: tested
+		static constexpr REL::RelocationID ConstructorID{ 1506873, 2228258 };  // VR: checked
+		static constexpr REL::RelocationID DestructorID{ 1240703, 2228259 };   // VR: checked
 
 		// Copies the next a_size bytes to a_data and moves on. The game passes the width of one value as
 		// a_valueSize, for a byte swap that PC builds don't do.

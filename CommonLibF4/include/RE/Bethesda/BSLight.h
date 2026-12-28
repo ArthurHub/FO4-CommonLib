@@ -68,7 +68,7 @@ namespace RE
 		[[nodiscard]] float GetLuminanceAtPoint(const NiPoint3& a_point, const NiLight* a_excluded)
 		{
 			using func_t = decltype(&BSLight::GetLuminanceAtPoint);
-			static REL::Relocation<func_t> func{ REL::RelocationID(170662, 2318428) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(170662, 2318428) };  // VR: checked
 			return func(this, a_point, a_excluded);
 		}
 

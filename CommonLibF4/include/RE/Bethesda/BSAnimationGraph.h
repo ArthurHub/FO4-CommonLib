@@ -266,7 +266,7 @@ namespace RE
 		void SetActiveGraph(std::int32_t a_index)
 		{
 			using func_t = decltype(&BSAnimationGraphManager::SetActiveGraph);
-			static REL::Relocation<func_t> func{ REL::VariantID(121579, 2256665, 0x1690240) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(121579, 2256665, 0x1690240) };  // VR: checked
 			return func(this, a_index);
 		}
 
@@ -422,7 +422,7 @@ namespace RE
 
 		[[nodiscard]] static BSBehaviorGraphSwapSingleton* GetSingleton()
 		{
-			static REL::Relocation<BSBehaviorGraphSwapSingleton**> singleton{ REL::RelocationID(153510, 2693577, 153510, 4800869) };  // VR: tested
+			static REL::Relocation<BSBehaviorGraphSwapSingleton**> singleton{ REL::RelocationID(153510, 2693577, 153510, 4800869) };  // VR: checked
 			return *singleton;
 		}
 

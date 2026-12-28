@@ -36,7 +36,7 @@ namespace RE
 		[[nodiscard]] bool IsReferenceInSynchronizedScene(const ObjectRefHandle& a_ref)
 		{
 			using func_t = decltype(&BGSSynchronizedAnimationManager::IsReferenceInSynchronizedScene);
-			static REL::Relocation<func_t> func{ REL::RelocationID(915329, 2214437) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(915329, 2214437) };  // VR: checked
 			return func(this, a_ref);
 		}
 

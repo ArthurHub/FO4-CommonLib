@@ -2455,14 +2455,14 @@ namespace RE
 		void SetAmmoCount(std::uint32_t a_count)
 		{
 			using func_t = decltype(&ExtraDataList::SetAmmoCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(290026, 2190538) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(290026, 2190538) };  // VR: checked
 			return func(this, a_count);
 		}
 
 		void SetCount(std::int16_t a_count)
 		{
 			using func_t = decltype(&ExtraDataList::SetCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1460465, 2190125) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1460465, 2190125) };  // VR: checked
 			return func(this, a_count);
 		}
 
@@ -2483,7 +2483,7 @@ namespace RE
 		void SetPersistentCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&ExtraDataList::SetPersistentCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(335243, 2190147) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(335243, 2190147) };  // VR: checked
 			return func(this, a_cell);
 		}
 
@@ -2510,7 +2510,7 @@ namespace RE
 		bool ClearFavorite()
 		{
 			using func_t = decltype(&ExtraDataList::ClearFavorite);
-			static REL::Relocation<func_t> func{ REL::VariantID(254434, 2190191, 0x8B340) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(254434, 2190191, 0x8B340) };  // VR: checked
 			return func(this);
 		}
 
@@ -2524,21 +2524,21 @@ namespace RE
 		float GetScale()
 		{
 			using func_t = decltype(&ExtraDataList::GetScale);
-			static REL::Relocation<func_t> func{ REL::VariantID(1499172, 2190233, 0x8C080) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1499172, 2190233, 0x8C080) };  // VR: checked
 			return func(this);
 		}
 
 		float GetCurrentCharge()
 		{
 			using func_t = decltype(&ExtraDataList::GetCurrentCharge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(980329, 2190229) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(980329, 2190229) };  // VR: checked
 			return func(this);
 		}
 
 		void SetCurrentCharge(float a_charge)
 		{
 			using func_t = decltype(&ExtraDataList::SetCurrentCharge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(648722, 2190127) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(648722, 2190127) };  // VR: checked
 			return func(this, a_charge);
 		}
 
@@ -4975,7 +4975,7 @@ namespace RE
 		ExtraDataList* ctor()
 		{
 			using func_t = decltype(&ExtraDataList::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1329859, 2190088) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1329859, 2190088) };  // VR: checked
 			return func(this);
 		}
 

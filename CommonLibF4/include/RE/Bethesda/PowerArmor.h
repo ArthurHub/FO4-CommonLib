@@ -48,7 +48,7 @@ namespace RE
 		inline bool SwitchToPowerArmor(Actor& a_actor, TESObjectREFR* a_furniture, bool a_fromFurnitureEnter)
 		{
 			using func_t = decltype(&SwitchToPowerArmor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1187476, 2219442) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1187476, 2219442) };  // VR: checked
 			return func(a_actor, a_furniture, a_fromFurnitureEnter);
 		}
 
@@ -60,7 +60,7 @@ namespace RE
 		inline void SwitchFromPowerArmorFurnitureLoaded(Actor& a_actor, std::uint32_t a_processType)
 		{
 			using func_t = decltype(&SwitchFromPowerArmorFurnitureLoaded);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1150710, 2219448) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1150710, 2219448) };  // VR: checked
 			return func(a_actor, a_processType);
 		}
 
@@ -439,7 +439,7 @@ namespace RE
 		void ShowPipboyPAGeometry()
 		{
 			using func_t = decltype(&PowerArmorGeometry::ShowPipboyPAGeometry);
-			static REL::Relocation<func_t> func{ REL::VariantID(19066, 2248876, 0x12FD820) };  // VR: tested (VR's own version: the image-space trigger moved into a helper)
+			static REL::Relocation<func_t> func{ REL::VariantID(19066, 2248876, 0x12FD820) };  // VR: checked (VR's own version: the image-space trigger moved into a helper)
 			return func(this);
 		}
 

@@ -20,7 +20,7 @@ namespace RE
 
 		[[nodiscard]] static bhkCollisionFilter* GetSingleton()
 		{
-			static REL::Relocation<bhkCollisionFilter**> singleton{ REL::RelocationID(469495, 2690149, 469495, 4797438) };  // VR: tested
+			static REL::Relocation<bhkCollisionFilter**> singleton{ REL::RelocationID(469495, 2690149, 469495, 4797438) };  // VR: checked
 			return *singleton;
 		}
 

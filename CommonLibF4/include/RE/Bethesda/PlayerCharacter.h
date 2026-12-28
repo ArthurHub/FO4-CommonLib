@@ -648,7 +648,7 @@ namespace RE
 		void QueueFastTravel(const ObjectRefHandle& a_marker, bool a_allowAutoSave)
 		{
 			using func_t = decltype(&PlayerCharacter::QueueFastTravel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(556824, 2232918) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(556824, 2232918) };  // VR: checked
 			return func(this, a_marker, a_allowAutoSave);
 		}
 
@@ -940,7 +940,7 @@ namespace RE
 		void UpdateVRUI(float a_deltaSeconds, bool a_unk)
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateVRUI);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF7180) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF7180) };  // VR: checked
 			return func(this, a_deltaSeconds, a_unk);
 		}
 

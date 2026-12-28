@@ -115,7 +115,7 @@ namespace RE
 		private:
 			static BSModelProcessor** GetSingletonPtr()
 			{
-				static REL::Relocation<BSModelProcessor**> singleton{ REL::RelocationID(684147, 2689142, 684147, 4796429) };  // VR: tested
+				static REL::Relocation<BSModelProcessor**> singleton{ REL::RelocationID(684147, 2689142, 684147, 4796429) };  // VR: checked
 				return singleton.get();
 			}
 		};

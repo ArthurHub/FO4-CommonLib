@@ -231,15 +231,15 @@ namespace RE
 			}
 
 			using persists_t = bool(TESObjectREFR*);                                                    // TESObjectREFR::GetRefPersists
-			static REL::Relocation<persists_t*> getRefPersists{ REL::RelocationID(1239795, 2200812) };  // VR: tested
+			static REL::Relocation<persists_t*> getRefPersists{ REL::RelocationID(1239795, 2200812) };  // VR: checked
 			if (getRefPersists(a_ref)) {
 				return;
 			}
 
 			using handle_t = ObjectRefHandle*(TESObjectREFR*, ObjectRefHandle*);                 // TESObjectREFR::GetHandle
-			static REL::Relocation<handle_t*> getHandle{ REL::RelocationID(1573130, 2201196) };  // VR: tested
+			static REL::Relocation<handle_t*> getHandle{ REL::RelocationID(1573130, 2201196) };  // VR: checked
 			using add_t = void(ObjectRefHandle&);                                                // DeferredDeleter::Add
-			static REL::Relocation<add_t*> add{ REL::RelocationID(1008116, 2228656) };           // VR: tested
+			static REL::Relocation<add_t*> add{ REL::RelocationID(1008116, 2228656) };           // VR: checked
 			ObjectRefHandle                handle;
 			add(*getHandle(a_ref, std::addressof(handle)));
 		}

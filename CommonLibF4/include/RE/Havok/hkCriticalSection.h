@@ -8,7 +8,7 @@ namespace RE
 		explicit hkCriticalSection(std::int32_t a_spinCount = 0)
 		{
 			using func_t = void (*)(hkCriticalSection*, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1042911, 2258580) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1042911, 2258580) };  // VR: checked
 			func(this, a_spinCount);
 		}
 

@@ -105,7 +105,7 @@ namespace RE
 		[[nodiscard]] float GetListenerDistance(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&BSAudioManager::GetListenerDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1442297, 2267159) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1442297, 2267159) };  // VR: checked
 			return func(this, a_position);
 		}
 

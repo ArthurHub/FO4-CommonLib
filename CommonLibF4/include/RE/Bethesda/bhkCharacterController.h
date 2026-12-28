@@ -538,14 +538,14 @@ namespace RE
 		static bhkNPCollisionObject* Getbhk(bhkWorld* world, hknpBodyId& bodyId)
 		{
 			using func_t = bhkNPCollisionObject* (*)(bhkWorld*, hknpBodyId&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(730034, 2277920) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(730034, 2277920) };  // VR: checked
 			return func(world, bodyId);
 		}
 
 		static bhkNPCollisionObject* Getbhk(hknpBSWorld* a_world, const hknpBodyId& a_bodyId)
 		{
 			using func_t = bhkNPCollisionObject* (*)(hknpBSWorld*, const hknpBodyId&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(823017, 2277919) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(823017, 2277919) };  // VR: checked
 			return func(a_world, a_bodyId);
 		}
 
@@ -580,21 +580,21 @@ namespace RE
 		void SetLinearVelocity(hkVector4f& a_velocity)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::SetLinearVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(301531, 2277933) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(301531, 2277933) };  // VR: checked
 			return func(this, a_velocity);
 		}
 
 		void SetAngularVelocity(hkVector4f& a_velocity)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::SetAngularVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(287752, 2277935) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(287752, 2277935) };  // VR: checked
 			return func(this, a_velocity);
 		}
 
 		void SetVelocity(hkVector4f& a_linearVelocity, hkVector4f& a_angularVelocity)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::SetVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(713376, 2277937) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(713376, 2277937) };  // VR: checked
 			return func(this, a_linearVelocity, a_angularVelocity);
 		}
 
@@ -605,28 +605,28 @@ namespace RE
 		bool GetPreviousLinearVelocity(hkVector4f& a_velocityOut)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::GetPreviousLinearVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(353575, 2277938) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(353575, 2277938) };  // VR: checked
 			return func(this, a_velocityOut);
 		}
 
 		void ApplyLinearImpulse(hkVector4f& a_impulse)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::ApplyLinearImpulse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(858124, 2277940) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(858124, 2277940) };  // VR: checked
 			return func(this, a_impulse);
 		}
 
 		void ApplyPointImpulseAt(hkVector4f& a_impulse, hkVector4f& a_point)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::ApplyPointImpulseAt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(844417, 2277942) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(844417, 2277942) };  // VR: checked
 			return func(this, a_impulse, a_point);
 		}
 
 		void SetMass(float a_mass)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::SetMass);
-			static REL::Relocation<func_t> func{ REL::RelocationID(70998, 2277947) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(70998, 2277947) };  // VR: checked
 			return func(this, a_mass);
 		}
 
@@ -637,7 +637,7 @@ namespace RE
 		std::uint32_t GetCollisionFilterInfo() const
 		{
 			using func_t = CFilter* (*)(const bhkNPCollisionObject*, CFilter*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(229984, 2277949) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(229984, 2277949) };  // VR: checked
 			CFilter                        result{};
 			return func(this, &result)->filter;
 		}
@@ -648,7 +648,7 @@ namespace RE
 		bool GetCenterOfMassInWorld(hkVector4f& a_centerOut)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::GetCenterOfMassInWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(122876, 2277951) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(122876, 2277951) };  // VR: checked
 			return func(this, a_centerOut);
 		}
 

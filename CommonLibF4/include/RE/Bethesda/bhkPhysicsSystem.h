@@ -263,7 +263,7 @@ namespace RE
 		bool CreateInstance(bhkWorld& a_world, hkTransformf& a_transform)
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*, bhkWorld&, hkTransformf&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1245299, 2278009) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1245299, 2278009) };  // VR: checked
 			return func(this, a_world, a_transform);
 		}
 
@@ -276,7 +276,7 @@ namespace RE
 		bool HasInstanceInWorld(bhkWorld& a_world)
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*, bhkWorld&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(792872, 2278011) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(792872, 2278011) };  // VR: checked
 			return func(this, a_world);
 		}
 
@@ -291,7 +291,7 @@ namespace RE
 		hknpBodyId* GetBodyId(hknpBodyId* a_outBodyId, std::int32_t a_index)
 		{
 			using func_t = hknpBodyId* (*)(bhkPhysicsSystem*, hknpBodyId*, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(526734, 2278013) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(526734, 2278013) };  // VR: checked
 			return func(this, a_outBodyId, a_index);
 		}
 
@@ -305,7 +305,7 @@ namespace RE
 		bool ContainsBodyId(hknpBodyId a_bodyId)
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*, hknpBodyId);
-			static REL::Relocation<func_t> func{ REL::RelocationID(260599, 2278014) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(260599, 2278014) };  // VR: checked
 			return func(this, a_bodyId);
 		}
 
@@ -319,7 +319,7 @@ namespace RE
 		bool AddToWorld()
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(512878, 2278019) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(512878, 2278019) };  // VR: checked
 			return func(this);
 		}
 
@@ -333,7 +333,7 @@ namespace RE
 		bool ChangeWorld(bhkWorld& a_newWorld, hkTransformf& a_transform)
 		{
 			using func_t = bool (*)(bhkPhysicsSystem*, bhkWorld&, hkTransformf&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(153808, 2278021) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(153808, 2278021) };  // VR: checked
 			return func(this, a_newWorld, a_transform);
 		}
 
@@ -345,7 +345,7 @@ namespace RE
 		void* GetMaterialCinfo(std::int32_t a_index)
 		{
 			using func_t = void* (*)(bhkPhysicsSystem*, std::int32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(139822, 2278024) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(139822, 2278024) };  // VR: checked
 			return func(this, a_index);
 		}
 

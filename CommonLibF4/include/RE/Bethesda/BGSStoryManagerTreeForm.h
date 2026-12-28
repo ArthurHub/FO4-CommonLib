@@ -606,7 +606,7 @@ namespace RE
 		static void LoadAllChildDataForAllQuests()
 		{
 			using func_t = decltype(&TESQuest::LoadAllChildDataForAllQuests);
-			static REL::Relocation<func_t> func{ LoadAllChildDataForAllQuestsID };  // VR: tested
+			static REL::Relocation<func_t> func{ LoadAllChildDataForAllQuestsID };  // VR: checked
 			return func();
 		}
 

@@ -160,7 +160,7 @@ namespace RE
 	public:
 		[[nodiscard]] static ViewCaster* GetSingleton()
 		{
-			static REL::Relocation<ViewCaster**> singleton{ REL::RelocationID(1261078, 2690449, 1261078, 4797738) };  // VR: tested
+			static REL::Relocation<ViewCaster**> singleton{ REL::RelocationID(1261078, 2690449, 1261078, 4797738) };  // VR: checked
 			return *singleton;
 		}
 

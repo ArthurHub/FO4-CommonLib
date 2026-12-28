@@ -443,7 +443,7 @@ namespace RE
 	public:
 		[[nodiscard]] static EventSource_t* GetEventSource()
 		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(960389, 2695529, 960389, 4802820) };  // VR: tested
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(960389, 2695529, 960389, 4802820) };  // VR: checked
 			if (!*singleton) {
 				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
 			}
@@ -786,7 +786,7 @@ namespace RE
 
 		[[nodiscard]] static HUDDataModel* GetSingleton()
 		{
-			static REL::Relocation<HUDDataModel**> singleton{ REL::RelocationID(910584, 2694613, 910584, 4801904) };  // VR: tested
+			static REL::Relocation<HUDDataModel**> singleton{ REL::RelocationID(910584, 2694613, 910584, 4801904) };  // VR: checked
 			return *singleton;
 		}
 

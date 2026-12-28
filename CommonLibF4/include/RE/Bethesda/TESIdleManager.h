@@ -23,7 +23,7 @@ namespace RE
 
 		[[nodiscard]] static TESIdleManager* GetSingleton()
 		{
-			static REL::Relocation<TESIdleManager**> singleton{ REL::RelocationID(567608, 2689096, 567608, 4796382) };  // VR: tested
+			static REL::Relocation<TESIdleManager**> singleton{ REL::RelocationID(567608, 2689096, 567608, 4796382) };  // VR: checked
 			return *singleton;
 		}
 

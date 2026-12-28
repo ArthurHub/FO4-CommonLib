@@ -1126,14 +1126,14 @@ namespace RE
 		[[nodiscard]] LOCK_LEVEL GetLockLevel(TESObjectREFR* a_owner)
 		{
 			using func_t = decltype(&REFR_LOCK::GetLockLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(782953, 2191018) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(782953, 2191018) };  // VR: checked
 			return func(this, a_owner);
 		}
 
 		void SetLocked(bool a_locked)
 		{
 			using func_t = decltype(&REFR_LOCK::SetLocked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(157617, 2191020) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(157617, 2191020) };  // VR: checked
 			return func(this, a_locked);
 		}
 
@@ -1409,7 +1409,7 @@ namespace RE
 		void AttachAllChildRef3D()
 		{
 			using func_t = decltype(&TESObjectREFR::AttachAllChildRef3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1047133, 2202699) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1047133, 2202699) };  // VR: checked
 			return func(this);
 		}
 
@@ -1421,7 +1421,7 @@ namespace RE
 		void AttachToParentRef3D()
 		{
 			using func_t = decltype(&TESObjectREFR::AttachToParentRef3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(145114, 2202697) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(145114, 2202697) };  // VR: checked
 			return func(this);
 		}
 
@@ -1474,7 +1474,7 @@ namespace RE
 		void DropAddOn3DReplacement(NiAVObject* a_object)
 		{
 			using func_t = decltype(&TESObjectREFR::DropAddOn3DReplacement);
-			static REL::Relocation<func_t> func{ REL::RelocationID(66286, 2201030) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(66286, 2201030) };  // VR: checked
 			return func(this, a_object);
 		}
 
@@ -1598,7 +1598,7 @@ namespace RE
 		REFR_LOCK* AddLock()
 		{
 			using func_t = decltype(&TESObjectREFR::AddLock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1303717, 2202646) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1303717, 2202646) };  // VR: checked
 			return func(this);
 		}
 
@@ -1661,14 +1661,14 @@ namespace RE
 		[[nodiscard]] TESWorldSpace* GetWorldSpace()
 		{
 			using func_t = decltype(&TESObjectREFR::GetWorldSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(576133, 2201167) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(576133, 2201167) };  // VR: checked
 			return func(this);
 		}
 
 		void InitHavokForCollisionObject()
 		{
 			using func_t = decltype(&TESObjectREFR::InitHavokForCollisionObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(471391, 2201067, 0x3EEE60) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(471391, 2201067, 0x3EEE60) };  // VR: checked
 			return func(this);
 		}
 
@@ -1871,7 +1871,7 @@ namespace RE
 		void Set3DSimple(NiAVObject* a_object, bool a_queue3DTasks)
 		{
 			using func_t = decltype(&TESObjectREFR::Set3DSimple);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1409981, 2201056) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1409981, 2201056) };  // VR: checked
 			return func(this, a_object, a_queue3DTasks);
 		}
 
@@ -1927,7 +1927,7 @@ namespace RE
 		NiPoint3& GetObjectCenter(NiPoint3& center)
 		{
 			using func_t = decltype(&TESObjectREFR::GetObjectCenter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(777738, 2201092) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(777738, 2201092) };  // VR: checked
 			return func(this, center);
 		}
 

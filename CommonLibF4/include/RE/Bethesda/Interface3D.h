@@ -147,7 +147,7 @@ namespace RE
 				float    a_dimmerVal)
 			{
 				using func_t = decltype(&Renderer::MainScreen_AddPointLight);
-				static REL::Relocation<func_t> func{ REL::VariantID(1335675, 2222531, 0xB00550) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(1335675, 2222531, 0xB00550) };  // VR: checked
 				return func(this, a_translation, a_diffuse, a_radius, a_dimmerVal);
 			}
 
@@ -169,7 +169,7 @@ namespace RE
 			void MainScreen_ClearLights()
 			{
 				using func_t = decltype(&Renderer::MainScreen_ClearLights);
-				static REL::Relocation<func_t> func{ REL::VariantID(683530, 2222533, 0xB00860) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(683530, 2222533, 0xB00860) };  // VR: checked
 				return func(this);
 			}
 
@@ -237,7 +237,7 @@ namespace RE
 			void MainScreen_SetWorldAttached3D(NiAVObject* a_root3D)
 			{
 				using func_t = decltype(&Renderer::MainScreen_SetWorldAttached3D);
-				static REL::Relocation<func_t> func{ REL::VariantID(724778, 2222529, 0xB00500) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(724778, 2222529, 0xB00500) };  // VR: checked
 				return func(this, a_root3D);
 			}
 
@@ -259,21 +259,21 @@ namespace RE
 				float    a_dimmerVal)
 			{
 				using func_t = decltype(&Renderer::Offscreen_AddLight);
-				static REL::Relocation<func_t> func{ REL::VariantID(1267198, 2222543, 0xB00AF0) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(1267198, 2222543, 0xB00AF0) };  // VR: checked
 				return func(this, a_translation, a_diffuse, a_specular, a_dimmerVal);
 			}
 
 			void Offscreen_Clear3D()
 			{
 				using func_t = decltype(&Renderer::Offscreen_Clear3D);
-				static REL::Relocation<func_t> func{ REL::VariantID(1533262, 2222542, 0xB00AC0) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(1533262, 2222542, 0xB00AC0) };  // VR: checked
 				return func(this);
 			}
 
 			void Offscreen_ClearLights()
 			{
 				using func_t = decltype(&Renderer::Offscreen_ClearLights);
-				static REL::Relocation<func_t> func{ REL::VariantID(1039253, 2222545, 0xB00F30) };  // VR: tested (the VR CSV's 1039253 is MainScreen_ClearLights)
+				static REL::Relocation<func_t> func{ REL::VariantID(1039253, 2222545, 0xB00F30) };  // VR: checked (the VR CSV's 1039253 is MainScreen_ClearLights)
 				return func(this);
 			}
 
@@ -321,7 +321,7 @@ namespace RE
 			static void Offscreen_SetDebugMode(bool a_on, bool a_small, std::uint32_t a_target)
 			{
 				using func_t = decltype(&Renderer::Offscreen_SetDebugMode);
-				static REL::Relocation<func_t> func{ REL::VariantID(1277879, 2222549, 0xB01140) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(1277879, 2222549, 0xB01140) };  // VR: checked
 				return func(a_on, a_small, a_target);
 			}
 
@@ -332,7 +332,7 @@ namespace RE
 				float   a_dimmerVal)
 			{
 				using func_t = decltype(&Renderer::Offscreen_SetDirectionalLight);
-				static REL::Relocation<func_t> func{ REL::VariantID(987144, 2222544, 0xB00C40) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(987144, 2222544, 0xB00C40) };  // VR: checked
 				return func(this, a_xyPlaneAngle, a_zAngle, a_diffuse, a_dimmerVal);
 			}
 

@@ -41,7 +41,7 @@ namespace RE
 		[[nodiscard]] std::int32_t FindIndex(const BSFixedString& a_key) const
 		{
 			using func_t = decltype(&NiExtraDataContainer::FindIndex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1017602, 2269897) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1017602, 2269897) };  // VR: checked
 			return func(this, a_key);
 		}
 
@@ -55,7 +55,7 @@ namespace RE
 		bool RemoveExtra(const BSFixedString& a_key)
 		{
 			using func_t = decltype(&NiExtraDataContainer::RemoveExtra);
-			static REL::Relocation<func_t> func{ REL::VariantID(1097280, 2269898, 0x1C15EB0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1097280, 2269898, 0x1C15EB0) };  // VR: checked
 			return func(this, a_key);
 		}
 
@@ -155,7 +155,7 @@ namespace RE
 		bool AddExtraData(const BSFixedString& a_key, NiExtraData* a_extra)
 		{
 			using func_t = bool (NiObjectNET::*)(const BSFixedString&, NiExtraData*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1370670, 2269920) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1370670, 2269920) };  // VR: checked
 			return func(this, a_key, a_extra);
 		}
 
@@ -163,7 +163,7 @@ namespace RE
 		bool AddExtraData(NiExtraData* a_extra)
 		{
 			using func_t = bool (NiObjectNET::*)(NiExtraData*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(573050, 2269921) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(573050, 2269921) };  // VR: checked
 			return func(this, a_extra);
 		}
 
@@ -171,7 +171,7 @@ namespace RE
 		bool InsertExtraData(NiExtraData* a_extra)
 		{
 			using func_t = decltype(&NiObjectNET::InsertExtraData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(956675, 2269929) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(956675, 2269929) };  // VR: checked
 			return func(this, a_extra);
 		}
 
@@ -179,7 +179,7 @@ namespace RE
 		bool RemoveExtraData(const BSFixedString& a_key)
 		{
 			using func_t = decltype(&NiObjectNET::RemoveExtraData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(904664, 2269923) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(904664, 2269923) };  // VR: checked
 			return func(this, a_key);
 		}
 

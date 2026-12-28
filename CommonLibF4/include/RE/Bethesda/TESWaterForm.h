@@ -174,7 +174,7 @@ namespace RE
 
 		[[nodiscard]] static TESWaterSystem* GetSingleton()
 		{
-			static REL::Relocation<TESWaterSystem**> singleton{ REL::RelocationID(1006049, 2689094, 1006049, 4796380) };  // VR: tested
+			static REL::Relocation<TESWaterSystem**> singleton{ REL::RelocationID(1006049, 2689094, 1006049, 4796380) };  // VR: checked
 			return *singleton;
 		}
 

@@ -137,7 +137,7 @@ namespace RE
 			std::int32_t         a_cancelButtonIndex = -1)
 		{
 			using func_t = decltype(&MessageMenuManager::Create);
-			static REL::Relocation<func_t> func{ REL::RelocationID(89563, 2249456) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(89563, 2249456) };  // VR: checked
 			return func(this, a_headerText, a_bodyText, a_callback, a_warningContext, a_button1Text, a_button2Text, a_button3Text, a_button4Text, a_ensureUnique, a_cancelButtonIndex);
 		}
 

@@ -162,7 +162,7 @@ namespace RE
 
 		[[nodiscard]] static IOManager* GetSingleton()
 		{
-			static REL::Relocation<IOManager**> singleton{ REL::RelocationID(510460, 2704140) };  // VR: tested
+			static REL::Relocation<IOManager**> singleton{ REL::RelocationID(510460, 2704140) };  // VR: checked
 			return *singleton;
 		}
 
@@ -173,14 +173,14 @@ namespace RE
 		void Pause()
 		{
 			using func_t = decltype(&IOManager::Pause);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1494589, 2275046) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1494589, 2275046) };  // VR: checked
 			return func(this);
 		}
 
 		void Resume()
 		{
 			using func_t = decltype(&IOManager::Resume);
-			static REL::Relocation<func_t> func{ REL::RelocationID(962150, 2275047) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(962150, 2275047) };  // VR: checked
 			return func(this);
 		}
 

@@ -122,7 +122,7 @@ namespace RE
 		[[nodiscard]] inline float CalculateAimModelWobble(Actor* a_actor)
 		{
 			using func_t = decltype(&CombatFormulas::CalculateAimModelWobble);
-			static REL::Relocation<func_t> func{ REL::RelocationID(211411, 2209037) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(211411, 2209037) };  // VR: checked
 			return func(a_actor);
 		}
 

@@ -68,7 +68,7 @@ namespace RE
 		void UnregisterCursor()
 		{
 			using func_t = decltype(&MenuCursor::UnregisterCursor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1225249, 2287486) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1225249, 2287486) };  // VR: checked
 			return func(this);
 		}
 

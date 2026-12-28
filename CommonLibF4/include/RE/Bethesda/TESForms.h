@@ -1033,7 +1033,7 @@ namespace RE
 		[[nodiscard]] static ENUM_FORM_ID GetFormTypeFromString(const char* a_formTypeString)
 		{
 			using func_t = decltype(&TESForm::GetFormTypeFromString);
-			static REL::Relocation<func_t> func{ REL::VariantID(565203, 2193108, 0x15A470) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(565203, 2193108, 0x15A470) };  // VR: checked
 			return func(a_formTypeString);
 		}
 
@@ -2566,7 +2566,7 @@ namespace RE
 		void AttachReference3D(TESObjectREFR* a_ref, bool a_unk1, bool a_queueAttach)
 		{
 			using func_t = decltype(&TESObjectCELL::AttachReference3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(125567, 2200620) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(125567, 2200620) };  // VR: checked
 			return func(this, a_ref, a_unk1, a_queueAttach);
 		}
 
@@ -2581,7 +2581,7 @@ namespace RE
 		bool GetLandHeight(const NiPoint3& a_point, float& a_height)
 		{
 			using func_t = decltype(&TESObjectCELL::GetLandHeight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(953304, 2200264) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(953304, 2200264) };  // VR: checked
 			return func(this, a_point, a_height);
 		}
 

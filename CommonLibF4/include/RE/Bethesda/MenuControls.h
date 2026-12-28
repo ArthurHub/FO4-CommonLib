@@ -56,7 +56,7 @@ namespace RE
 	public:
 		[[nodiscard]] static MenuControls* GetSingleton()
 		{
-			static REL::Relocation<MenuControls**> singleton{ REL::RelocationID(520890, 2689089, 520890, 4796375) };  // VR: tested
+			static REL::Relocation<MenuControls**> singleton{ REL::RelocationID(520890, 2689089, 520890, 4796375) };  // VR: checked
 			return *singleton;
 		}
 
@@ -81,7 +81,7 @@ namespace RE
 			ForcePauseGame(false);
 #else
 			using func_t = void (*)(MenuControls*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1307560, 2249384) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1307560, 2249384) };  // VR: checked
 			func(this);
 #endif
 		}
@@ -95,7 +95,7 @@ namespace RE
 		void ForcePauseGame(bool a_ignoreBlocks, const char* a_caller = "MenuControls::ForcePauseGame")
 		{
 			using func_t = void (*)(MenuControls*, bool, const char*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1307560, 2249384) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1307560, 2249384) };  // VR: checked
 			func(this, a_ignoreBlocks, a_caller);
 		}
 #endif

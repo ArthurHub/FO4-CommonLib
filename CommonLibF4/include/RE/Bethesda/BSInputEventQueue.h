@@ -20,7 +20,7 @@ namespace RE
 	public:
 		[[nodiscard]] static BSInputEventQueue* GetSingleton()
 		{
-			static REL::Relocation<BSInputEventQueue**> singleton{ REL::RelocationID(664562, 2694386, 664562, 4801677) };  // VR: tested
+			static REL::Relocation<BSInputEventQueue**> singleton{ REL::RelocationID(664562, 2694386, 664562, 4801677) };  // VR: checked
 			return *singleton;
 		}
 
@@ -41,7 +41,7 @@ namespace RE
 		void AddCharEvent(std::uint32_t a_charCode)
 		{
 			using func_t = decltype(&BSInputEventQueue::AddCharEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(175935, 2268424, 0x1BBA390) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(175935, 2268424, 0x1BBA390) };  // VR: checked
 			return func(this, a_charCode);
 		}
 
@@ -51,7 +51,7 @@ namespace RE
 		void AddMouseMoveEvent(std::int32_t a_deviceID, std::int32_t a_x, std::int32_t a_y)
 		{
 			using func_t = decltype(&BSInputEventQueue::AddMouseMoveEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(787450, 2268425, 0x1BBA3E0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(787450, 2268425, 0x1BBA3E0) };  // VR: checked
 			return func(this, a_deviceID, a_x, a_y);
 		}
 
@@ -62,7 +62,7 @@ namespace RE
 		void AddCursorMoveEvent(std::int32_t a_deviceID, std::int32_t a_x, std::int32_t a_y)
 		{
 			using func_t = void (*)(BSInputEventQueue*, std::int32_t, std::int32_t, std::int32_t, INPUT_DEVICE);
-			static REL::Relocation<func_t> func{ REL::VariantID(1132643, 2268426, 0x1BBA460) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1132643, 2268426, 0x1BBA460) };  // VR: checked
 			return func(this, a_deviceID, a_x, a_y, INPUT_DEVICE::kMouse);
 		}
 
@@ -73,7 +73,7 @@ namespace RE
 		void AddThumbstickEvent(std::int32_t a_deviceID, std::int32_t a_idCode, float a_x, float a_y, DIRECTION_VAL a_prevDir, DIRECTION_VAL a_currDir)
 		{
 			using func_t = decltype(&BSInputEventQueue::AddThumbstickEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(1478538, 2268427, 0x1BBA4F0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1478538, 2268427, 0x1BBA4F0) };  // VR: checked
 			return func(this, a_deviceID, a_idCode, a_x, a_y, a_prevDir, a_currDir);
 		}
 
