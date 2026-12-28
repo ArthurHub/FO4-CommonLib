@@ -2690,4 +2690,5 @@ namespace RE
 		bool                                        running;              // 6A
 		bool                                        yielding;             // 6B
 	};
+	static_assert(sizeof(PathingTaskData) == 0x70);
 }

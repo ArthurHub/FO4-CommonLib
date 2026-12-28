@@ -404,6 +404,7 @@ namespace RE
 			std::uint32_t                           flags;                  // C8
 			std::uint8_t                            overallPriority;        // CC
 		};
+		static_assert(sizeof(JobListLocal) == 0xD0);
 
 		/**
 		 * A list of functions the job threads run. The handle is a pointer to the list's data.

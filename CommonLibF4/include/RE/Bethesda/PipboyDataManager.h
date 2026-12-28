@@ -939,4 +939,5 @@ namespace RE
 		std::int32_t                   renderMode;       // 2A4
 		NiPointer<NiNode>              fogOfWarOverlay;  // 2A8
 	};
+	static_assert(sizeof(LocalMapRenderer) == 0x2B0);
 }

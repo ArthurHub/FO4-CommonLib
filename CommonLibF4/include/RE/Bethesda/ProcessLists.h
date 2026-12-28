@@ -460,4 +460,5 @@ namespace RE
 		std::uint32_t         crimeDay;          // 78
 		BSReadWriteLock       lock;              // 7C
 	};
+	static_assert(sizeof(Crime) == 0x88);
 }

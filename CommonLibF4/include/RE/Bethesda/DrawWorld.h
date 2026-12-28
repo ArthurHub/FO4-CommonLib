@@ -744,4 +744,5 @@ namespace RE
 		NiMatrix3                   worldRotate;    // 40
 		bool                        enabled;        // 70
 	};
+	static_assert(sizeof(BSDistantObjectInstanceRenderer) == 0x80);
 }
