@@ -2817,4 +2817,353 @@ namespace RE::HookSites
 		REL::VariantOffset(0x38, 0, 0x38),
 		REL::VariantID(1121747, 0, 0x20CC660)  // UI::ScreenSpace_SetRenderTarget, VR: checked
 	};
+
+	// GameVM's constructor's call that makes the script VM. Faster-Papyrus takes the VM it gives.
+	inline constexpr CallSite GameVMCreateVirtualMachine{
+		REL::VariantID(35833, 2251292, 0x13F5970),  // GameVM::GameVM, VR: checked
+		REL::VariantOffset(0x51A, 0x73B, 0x51A),
+		REL::VariantID(424587, 2314605, 0x26CB700)  // BSScript::CreateVirtualMachine, VR: checked
+	};
+
+	// CodeTasklet::HandleArrayCreate's limit of a new array's size, 128 elements (cmp ebx, 0x80; the limit is at +2).
+	// Faster-Papyrus raises it.
+	inline constexpr PatchSite ArrayCreateSizeLimit{
+		REL::VariantID(1337567, 2315689, 0x2742570),  // BSScript::Internal::CodeTasklet::HandleArrayCreate, VR: checked
+		REL::VariantOffset(0x186, 0x1BE, 0x186),
+		REL::VariantBytes("81 FB 80 00 00 00", "81 FB 80 00 00 00", "81 FB 80 00 00 00")
+	};
+
+	// LinkerProcessor::ConvertVariableType's branch on a script that failed to link, whose type becomes None: taken to keep the type
+	// on 1.10.163 and VR, taken to drop it on 1.10.984 and 1.11.x. Faster-Papyrus keeps every type.
+	inline constexpr PatchSite ConvertVariableTypeInvalidLink{
+		REL::VariantID(1067614, 2316087, 0x2767AB0),  // BSScript::LinkerProcessor::ConvertVariableType, VR: checked
+		REL::VariantOffset(0x62A, 0x3FE, 0x62A),
+		REL::VariantBytes("75 18", "74 19", "75 18")
+	};
+
+	// GameVM::HandleOverflows' test of whether a warning lasted long enough to write every stack to the script log. Faster-Papyrus
+	// never lets it.
+	inline constexpr PatchSite HandleOverflowsDump{
+		REL::VariantID(857394, 2251364, 0x13FC2D0),  // GameVM::HandleOverflows, VR: checked
+		REL::VariantOffset(0x1E0, 0x1B9, 0x1E0),
+		REL::VariantBytes("80 7C 24 70 00 0F 84 B7 00 00 00", "44 38 65 38 0F 84 CC 01 00 00", "80 7C 24 70 00 0F 84 B7 00 00 00")
+	};
+
+	// GameScript::Logger::PostErrorImpl's test for an error (severity 2 or more), which it formats a second time and throws away.
+	// Faster-Papyrus skips that.
+	inline constexpr PatchSite ScriptLogErrorSeverity{
+		REL::VariantID(511441, 2250474, 0x13A09B0),  // GameScript::Logger::PostErrorImpl, VR: checked
+		REL::VariantOffset(0x5D, 0x5D, 0x5D),
+		REL::VariantBytes("83 FF 02 7C 22", "83 FF 02 7C 22", "83 FF 02 7C 22")
+	};
+
+	// CodeTasklet::Process where it gives the tasklet back to the VM: PushTask, inlined. 1.10.163 and VR call it.
+	inline constexpr PatchSite TaskletProcessPushTask{
+		REL::VariantID(0, 2315660, 0),  // BSScript::Internal::CodeTasklet::Process, VR: broken (VR has none)
+		REL::VariantOffset(0, 0xA9B, 0),
+		REL::VariantBytes("", "48 8D 9E 40 02 00 00", "")
+	};
+
+	// CreateHandle<Hazard> with no free reference handle left, as HandleTableFull.
+	inline constexpr PatchSite HandleTableFullHazard{
+		REL::VariantID(472884, 2226228, 0xCA5C60),  // BSPointerHandleManagerInterface<Hazard>::CreateHandle, VR: checked
+		REL::VariantOffset(0xA5, 0xC6, 0xA5),
+		REL::VariantBytes("C7 07 00 00 00 00", "C7 03 00 00 00 00", "C7 07 00 00 00 00")
+	};
+
+	// CreateHandle<Projectile> with no free reference handle left, as HandleTableFull.
+	inline constexpr PatchSite HandleTableFullProjectile{
+		REL::VariantID(505174, 2228633, 0xD6C190),  // BSPointerHandleManagerInterface<Projectile>::CreateHandle, VR: checked
+		REL::VariantOffset(0xA5, 0xC6, 0xA5),
+		REL::VariantBytes("C7 07 00 00 00 00", "C7 03 00 00 00 00", "C7 07 00 00 00 00")
+	};
+
+	// CreateHandle<Explosion> with no free reference handle left, as HandleTableFull.
+	inline constexpr PatchSite HandleTableFullExplosion{
+		REL::VariantID(1478967, 2236714, 0x103A370),  // BSPointerHandleManagerInterface<Explosion>::CreateHandle, VR: checked
+		REL::VariantOffset(0xA5, 0xC6, 0xA5),
+		REL::VariantBytes("C7 07 00 00 00 00", "C7 03 00 00 00 00", "C7 07 00 00 00 00")
+	};
+
+	// Main::StartUp's call that builds the free list of reference handles. 1.10.984 and 1.11.x have it inlined.
+	inline constexpr CallSite StartUpInitHandles{
+		REL::VariantID(665510, 0, 0xD80B20),  // Main::StartUp, VR: checked
+		REL::VariantOffset(0x446, 0, 0x47A),
+		REL::VariantID(354567, 0, 0xD9AFF0)  // HandleManager::InitSDM, VR: checked
+	};
+
+	// TESFile::DecompressCurrentForm's call of zlib's inflateInit. FastDecompress puts its own decompression here.
+	inline constexpr CallSite DecompressFormInflateInit{
+		REL::VariantID(116758, 2192561, 0x139100),  // TESFile::DecompressCurrentForm, VR: checked
+		REL::VariantOffset(0x17D, 0x1B2, 0x17D),
+		REL::VariantID(598687, 2168030, 0x1BD8180)  // zlib::inflateInit_, VR: checked
+	};
+
+	// TESFile::DecompressCurrentForm's call of zlib's inflate.
+	inline constexpr CallSite DecompressFormInflate{
+		REL::VariantID(116758, 2192561, 0x139100),  // TESFile::DecompressCurrentForm, VR: checked
+		REL::VariantOffset(0x1AF, 0x1E4, 0x1AF),
+		REL::VariantID(224011, 2168026, 0x1BD66A0)  // zlib::inflate, VR: checked
+	};
+
+	// PluginsFile::WriteOut's call of SetFileAttributesA that takes the read-only mark off Plugins.txt before the file is deleted.
+	inline constexpr PatchSite PluginsFileSetAttributes{
+		REL::VariantID(420121, 2189106, 0x46F80),  // PluginsFile::WriteOut, VR: checked
+		REL::VariantOffset(0x92, 0x92, 0x92),
+		REL::VariantBytes("FF 15 50 11 BD 02", "FF 15 88 59 05 02", "FF 15 78 50 C0 02", "FF 15 B0 30 1F 02")
+	};
+
+	// TESLeveledList::AddScriptAddedLeveledObject's call that puts the entry in the list.
+	inline constexpr CallSite ScriptAddedLeveledObject{
+		REL::VariantID(860553, 2193269, 0x164020),  // TESLeveledList::AddScriptAddedLeveledObject, VR: checked
+		REL::VariantOffset(0x6C, 0x6D, 0x6C),
+		REL::VariantID(1163308, 2193258, 0x162760)  // TESLeveledList::AddLeveledObject, VR: checked
+	};
+
+	// TESObjectCELL::GetLocation's call for the cell's own location, before it asks the world space.
+	inline constexpr CallSite CellLocationFromExtra{
+		REL::VariantID(868663, 2200179, 0x395C60),  // TESObjectCELL::GetLocation, VR: checked
+		REL::VariantOffset(0x3E, 0x3E, 0x3E),
+		REL::VariantID(270059, 2190358, 0x90F70)  // ExtraDataList::GetLocation, VR: checked
+	};
+
+	// The player's level-up: the call that updates an actor whose level goes by the player's. 1.10.163 and VR make it in
+	// ProcessLists::ForAllActors, 1.10.984 and 1.11.x in PlayerCharacter::FinishLevelUp itself. SPID hooks this
+	// call.
+	inline constexpr CallSite PlayerLevelUpActorUpdate{
+		REL::VariantID(1091255, 2232967, 0xF423A0),  // PlayerCharacter::FinishLevelUp or its loop, VR: checked
+		REL::VariantOffset(0x86, 0xA6, 0x86),
+		REL::VariantID(986062, 2230995, 0xE48740)  // Actor::HandleUpdatePlayerLevel, VR: checked
+	};
+
+	// TESObjectREFR::AddInventoryItem where it cuts the count of a new stack to 16 bits (movzx r8d, word [rsp + ...]). Addictol
+	// reads the whole number.
+	inline constexpr PatchSite AddInventoryItemCount{
+		REL::VariantID(78185, 2200949, 0x3E3DD0),  // TESObjectREFR::AddInventoryItem, VR: checked
+		REL::VariantOffset(0x43E, 0x531, 0x43E),
+		REL::VariantBytes("44 0F B7 44 24 74", "44 0F B7 44 24 70", "44 0F B7 44 24 74")
+	};
+
+	// TESObjectREFR::SetParentCell's test for a reference visible from far, whose old cell's count goes down.
+	inline constexpr PatchSite SetParentCellDistantRelease{
+		REL::VariantID(921453, 2201169, 0x3F7620),  // TESObjectREFR::SetParentCell, VR: checked
+		REL::VariantOffset(0x6B, 0x6B, 0x6B),
+		REL::VariantBytes("F7 43 10 00 80 00 00 75 16", "F7 43 10 00 80 00 00 75 16", "F7 43 10 00 80 00 00 75 16")
+	};
+
+	// TESObjectREFR::SetParentCell's test for a reference visible from far, whose new cell's count goes up.
+	inline constexpr PatchSite SetParentCellDistantAdd{
+		REL::VariantID(921453, 2201169, 0x3F7620),  // TESObjectREFR::SetParentCell, VR: checked
+		REL::VariantOffset(0xCC, 0xCC, 0xCC),
+		REL::VariantBytes("F7 43 10 00 80 00 00 75 16", "F7 43 10 00 80 00 00 75 16", "F7 43 10 00 80 00 00 75 16")
+	};
+
+	// PairedStopHandler's call that ends the paired animations the actor has a part in.
+	inline constexpr CallSite PairedStopRemoveScenes{
+		REL::VariantID(1194942, 2235324, 0xFF1870),  // PairedStopHandler::executeHandler, VR: checked
+		REL::VariantOffset(0x92, 0x92, 0x92),
+		REL::VariantID(435062, 2214441, 0x8023F0)  // BGSSynchronizedAnimationManager::RemoveScenesContainingReference, VR: checked
+	};
+
+	// hkbBehaviorGraph::processEventlessGlobalTransitions where it reads a transition's index as a signed number (movsx r9d, word
+	// [...]; the byte that says so is at +2). Addictol reads it as unsigned.
+	inline constexpr PatchSite EventlessTransitionIndex{
+		REL::VariantID(919820, 2260478, 0x17C0F80),  // hkbBehaviorGraph::processEventlessGlobalTransitions, VR: checked
+		REL::VariantOffset(0x89, 0x8C, 0x89),
+		REL::VariantBytes("44 0F BF 0C 07", "44 0F BF 0C 07", "44 0F BF 0C 07")
+	};
+
+	// TESNPC::Load's test for a face preset before it reads a tint's color and strength (TEND). Any other NPC of the game's own
+	// plugins goes without it while bUseFaceGenPreprocessedHeads:General is on.
+	inline constexpr PatchSite NPCLoadTintValue{
+		REL::VariantID(588473, 2207355, 0x599DF0),  // TESNPC::Load, VR: checked
+		REL::VariantOffset(0x63D, 0x654, 0x63D),
+		REL::VariantBytes("41 8B 47 70 C1 E8 02 A8 01 75 2A", "41 8B 47 70 C1 E8 02 A8 01 75 2A", "41 8B 47 70 C1 E8 02 A8 01 75 2A")
+	};
+
+	// TESNPC::Load's test for a face preset before it reads which tint the next values are for (TETI), as NPCLoadTintValue.
+	inline constexpr PatchSite NPCLoadTintIndex{
+		REL::VariantID(588473, 2207355, 0x599DF0),  // TESNPC::Load, VR: checked
+		REL::VariantOffset(0x850, 0x89B, 0x850),
+		REL::VariantBytes("41 8B 47 70 C1 E8 02 A8 01 75 2A", "41 8B 47 70 C1 E8 02 A8 01 75 2A", "41 8B 47 70 C1 E8 02 A8 01 75 2A")
+	};
+
+	// TESNPC::FreeTintingData's test for a face preset, whose tints it keeps. Addictol makes it keep every NPC's.
+	inline constexpr PatchSite NPCFreeTintingData{
+		REL::VariantID(1264833, 2207492, 0x5A85F0),  // TESNPC::FreeTintingData, VR: checked
+		REL::VariantOffset(0xF9, 0xF3, 0xF9),
+		REL::VariantBytes("8B 4F 70 C1 E9 02 F6 C1 01 0F 85 92 00 00 00", "8B 4E 70 C1 E9 02 F6 C1 01 75 77", "8B 4F 70 C1 E9 02 F6 C1 01 0F 85 92 00 00 00")
+	};
+
+	// BSFaceGenManager::QueueHeadParts' walk to the NPC whose face is shown (TESNPC::faceNPC), before it names the prepared face
+	// textures.
+	inline constexpr PatchSite QueueHeadPartsFaceNPC{
+		REL::VariantID(1211128, 2209307, 0x667780),  // BSFaceGenManager::QueueHeadParts, VR: checked
+		REL::VariantOffset(0x350, 0x483, 0x350),
+		REL::VariantBytes("49 8B 85 70 02 00 00 48 85 C0 74 13", "49 8B 85 70 02 00 00 48 85 C0 74 10", "49 8B 85 70 02 00 00 48 85 C0 74 13")
+	};
+
+	// BSScaleformManager::LoadMovie's call that sets the movie's background alpha (slot 21). 1.10.984 and 1.11.x take the function's
+	// address here and call it 2E later.
+	inline constexpr PatchSite LoadMovieBackgroundAlpha{
+		REL::VariantID(1526234, 2287422, 0x219A9A0),  // BSScaleformManager::LoadMovie, VR: checked
+		REL::VariantOffset(0x216, 0x279, 0x216),
+		REL::VariantBytes("FF 90 08 01 00 00", "48 8B 91 08 01 00 00", "FF 90 08 01 00 00")
+	};
+
+	// LoadingMenu::ProcessMessage's last test before it takes the message's cell as the one that is loaded. Addictol turns it into
+	// a jump.
+	inline constexpr PatchSite LoadingMenuPickGate{
+		REL::VariantID(991513, 2249217, 0x1313DB0),  // LoadingMenu::ProcessMessage, VR: checked
+		REL::VariantOffset(0x116, 0x116, 0x10F),
+		REL::VariantBytes("75 1E", "75 1E", "75 2E")
+	};
+
+	// LoadingMenu::PopulateLoadScreens' test for a load without a load screen (LoadingMenu +270). Addictol makes it always so.
+	inline constexpr PatchSite LoadScreenPick{
+		REL::VariantID(316170, 2249232, 0x1315C00),  // LoadingMenu::PopulateLoadScreens, VR: checked
+		REL::VariantOffset(0x1B, 0x15, 0x1B),
+		REL::VariantBytes("0F 85 33 02 00 00", "0F 85 FB 01 00 00", "0F 85 33 02 00 00")
+	};
+
+	// LoadingMenu::Render's call that draws the interface's 3D after anti-aliasing, over the load screen.
+	inline constexpr CallSite LoadingMenuRenderUI{
+		REL::VariantID(135719, 2249225, 0x1314B70),  // LoadingMenu::Render, VR: checked
+		REL::VariantOffset(0x414, 0x3CC, 0x4CF),
+		REL::VariantID(386550, 2222551, 0xB01550)  // Interface3D::Renderer::RenderPostAA, VR: checked
+	};
+
+	// WorkshopMenu::ProcessMessage where it notes that the first of its interpolators still runs, after it asked for its value.
+	// Addictol hooks it.
+	inline constexpr PatchSite WorkshopMenuInterpolating{
+		REL::VariantID(1280212, 2224975, 0xBFE4B0),  // WorkshopMenu::ProcessMessage, VR: checked
+		REL::VariantOffset(0x3A5, 0x39F, 0x49B, 0x3A0),
+		REL::VariantBytes("41 B4 01 41 8B DE", "B3 01 44 38 B6 34 03 00 00", "41 B4 01 41 8B DE")
+	};
+
+	// The HUD message queue's arena where a page ran empty: it reads the next page's address from the page. Only 1.10.984 and
+	// 1.11.x have it as a function of its own.
+	inline constexpr PatchSite HUDMessageArenaNextPage{
+		REL::VariantID(0, 2220806, 0),  // BSTObjectArena<HUDNotification>'s end of a page, VR: broken (VR has none)
+		REL::VariantOffset(0, 0x10, 0),
+		REL::VariantBytes("", "48 8B B9 C0 00 00 00", "")
+	};
+
+	// HUDMessagesModel::UpdateHUDModel where it reads the first message's place in the queue. Only 1.10.984 and 1.11.x have it in
+	// this form.
+	inline constexpr PatchSite HUDMessagesQueueRead{
+		REL::VariantID(0, 2220746, 0),  // HUDMessagesModel::UpdateHUDModel, VR: broken (VR has none)
+		REL::VariantOffset(0, 0x3F0, 0),
+		REL::VariantBytes("", "4C 8B B7 28 01 00 00", "")
+	};
+
+	// Moon::Init's mode of the moon's billboard node, 4 (NiBillboardNode's kAlwaysFaceCenter; the byte at +7). Addictol writes 3
+	// (kRigidFaceCamera) there.
+	inline constexpr PatchSite MoonBillboardMode{
+		REL::VariantID(114988, 2208804, 0x6328C0),  // Moon::Init, VR: checked
+		REL::VariantOffset(0x1DB, 0x1F0, 0x1DB),
+		REL::VariantBytes("66 83 88 40 01 00 00 04", "66 83 88 40 01 00 00 04", "66 83 88 80 01 00 00 04")
+	};
+
+	// The game window's creation: its call of RegisterClassA. Addictol gives the class the exe's icon.
+	inline constexpr PatchSite RegisterWindowClass{
+		REL::VariantID(193854, 2276814, 0x1D9C4C0),  // BSGraphics::Renderer::Init, on 1.10.163 and VR a function of its own, VR: checked
+		REL::VariantOffset(0x92, 0x194, 0xA3),
+		REL::VariantBytes("FF 15 68 02 F0 00", "FF 15 7E 39 B5 00", "FF 15 0F 0C EB 00", "FF 15 1E A9 C2 00")
+	};
+
+	// The call of CoCreateInstance that makes XAudio2: in XAudio2Create on 1.10.163 and VR, in BSXAudio2Graph's constructor on
+	// 1.10.984 and 1.11.x.
+	inline constexpr PatchSite XAudio2CreateInstance{
+		REL::VariantID(303985, 2267547, 0x1B77810),  // XAudio2Create or BSXAudio2Graph::BSXAudio2Graph, VR: checked
+		REL::VariantOffset(0x43, 0x108, 0x43),
+		REL::VariantBytes("FF 15 2F 37 12 01", "FF 15 52 1E D2 00", "FF 15 DF 5B 0D 01", "FF 15 8A 9B DF 00")
+	};
+
+	// BSResource::Archive2::Index::AddDataFromReader where it writes the archive's number into a file's entry: 8 bits, 16 on
+	// 1.11.240.
+	inline constexpr PatchSite ArchiveIndexFileArchive{
+		REL::VariantID(960903, 2269367, 0x1BF5D00),  // BSResource::Archive2::Index::AddDataFromReader, VR: checked
+		REL::VariantOffset(0x207, 0xF5, 0x207, 0x14F),
+		REL::VariantBytes("40 88 7C 24 4C", "44 88 64 24 3C", "40 88 7C 24 4C", "66 44 89 64 24 4C")
+	};
+
+	// SDirectory2::Retrieve (for a stream) where it compares a file's archive number with the count of archives: 8 bits, 16 on
+	// 1.11.240, whose lists are longer.
+	inline constexpr PatchSite ArchiveRetrieveStreamCheck{
+		REL::VariantID(1298455, 2269311, 0x1BF0F10),  // BSResource::SDirectory2::Retrieve, VR: checked
+		REL::VariantOffset(0xB5, 0xB5, 0xB5),
+		REL::VariantBytes("0F B6 85 54 01 00 00 3B 81 30 1C 00 00", "0F B6 85 54 01 00 00 3B 81 30 1C 00 00", "0F B6 85 54 01 00 00 3B 81 30 1C 00 00", "0F B7 85 54 01 00 00 3B 81 30 70 00 00")
+	};
+
+	// SDirectory2::Retrieve (for a stream) where it takes the archive's stream from the list.
+	inline constexpr PatchSite ArchiveRetrieveStreamGet{
+		REL::VariantID(1298455, 2269311, 0x1BF0F10),  // BSResource::SDirectory2::Retrieve, VR: checked
+		REL::VariantOffset(0xD6, 0xC8, 0xD6),
+		REL::VariantBytes("48 8B 54 C1 30", "48 8B 54 C1 30", "48 8B 54 C1 30")
+	};
+
+	// SDirectory2::Retrieve (for a stream) where it reads a file's archive number again, for the stream it gives.
+	inline constexpr PatchSite ArchiveRetrieveStreamName{
+		REL::VariantID(1298455, 2269311, 0x1BF0F10),  // BSResource::SDirectory2::Retrieve, VR: checked
+		REL::VariantOffset(0x13F, 0x12F, 0x13F),
+		REL::VariantBytes("0F B6 85 54 01 00 00", "0F B6 85 54 01 00 00", "0F B6 85 54 01 00 00", "0F B7 85 54 01 00 00")
+	};
+
+	// SDirectory2::Retrieve (for an asynchronous stream) where it compares a file's archive number with the count of archives.
+	inline constexpr PatchSite ArchiveRetrieveAsyncCheck{
+		REL::VariantID(788223, 2269323, 0x1BF1C10),  // BSResource::SDirectory2::Retrieve, VR: checked
+		REL::VariantOffset(0x8C, 0x8C, 0x8C),
+		REL::VariantBytes("0F B6 86 54 01 00 00 3B 81 30 1C 00 00", "0F B6 86 54 01 00 00 3B 81 30 1C 00 00", "0F B6 86 54 01 00 00 3B 81 30 1C 00 00", "0F B7 87 54 01 00 00 3B 81 30 70 00 00")
+	};
+
+	// SDirectory2::Retrieve (for an asynchronous stream) where it takes the archive's stream from the list.
+	inline constexpr PatchSite ArchiveRetrieveAsyncGet{
+		REL::VariantID(788223, 2269323, 0x1BF1C10),  // BSResource::SDirectory2::Retrieve, VR: checked
+		REL::VariantOffset(0xB5, 0xAD, 0xB5),
+		REL::VariantBytes("48 8B 94 C1 30 08 00 00", "48 8B 94 C1 30 08 00 00", "48 8B 94 C1 30 08 00 00", "48 8B 94 C1 30 20 00 00")
+	};
+
+	// SDirectory2::ReplicateDirTo where it writes the directory's hash into a copied file's entry.
+	inline constexpr PatchSite ArchiveReplicateDir{
+		REL::VariantID(338420, 2269319, 0x1BF15B0),  // BSResource::SDirectory2::ReplicateDirTo, VR: checked
+		REL::VariantOffset(0x2FD, 0x296, 0x2FD),
+		REL::VariantBytes("89 5F 08", "89 5F 08", "89 5F 08")
+	};
+
+	// BSTextureStreamer::Manager::StartStreamingChunks where it compares a texture's archive number with the count of archives.
+	inline constexpr PatchSite ArchiveTextureChunks{
+		REL::VariantID(844246, 2275576, 0x1D3A250),  // BSTextureStreamer::Manager::StartStreamingChunks, VR: checked
+		REL::VariantOffset(0x3D, 0x3D, 0x3D),
+		REL::VariantBytes("41 0F B6 56 0C", "45 0F B6 46 0C", "41 0F B6 56 0C", "45 0F B7 46 0C")
+	};
+
+	// BSGraphics::Renderer::CreateStreamingTexture where it writes into the texture's stream data, after the archive number, whose
+	// width moves the place.
+	inline constexpr PatchSite ArchiveTextureStreamData{
+		REL::VariantID(917602, 2276914, 0x1D91520),  // BSGraphics::Renderer::CreateStreamingTexture, VR: checked
+		REL::VariantOffset(0x8B, 0x8B, 0x8B),
+		REL::VariantBytes("48 8B 4C 24 30 0F B6 51 3C 66 89 50 06", "48 8B 4C 24 30 0F B6 51 3C 66 89 50 06", "48 8B 4C 24 30 0F B6 51 3C 66 89 50 06", "48 8B 4C 24 30 0F B6 51 3C 66 89 50 08")
+	};
+
+	// BSGraphics::CreateStreamingDDSTexture where it writes the texture's archive number into the description of what is read.
+	inline constexpr PatchSite ArchiveTextureReadDesc{
+		REL::VariantID(823682, 2277293, 0x1DC1790),  // BSGraphics::CreateStreamingDDSTexture, VR: checked
+		REL::VariantOffset(0xA5, 0x95, 0xA5),
+		REL::VariantBytes("66 41 89 46 12", "66 41 89 46 12", "66 41 89 46 12")
+	};
+
+	// BSTextureStreamer::Manager::LoadChunks where it reads a texture's archive number for the read it starts.
+	inline constexpr PatchSite ArchiveTextureLoad{
+		REL::VariantID(979945, 2275550, 0x1D37A70),  // BSTextureStreamer::Manager::LoadChunks, VR: checked
+		REL::VariantOffset(0x27, 0x32, 0x27),
+		REL::VariantBytes("0F B6 5A 0C", "0F B6 5A 0C", "0F B6 5A 0C", "0F B7 5A 0C")
+	};
+
+	// BSScaleformExternalTexture::SetTexture's jump to BSScaleformImageLoader::MountImage at its end (E9, not a call).
+	inline constexpr PatchSite ExternalTextureMountImage{
+		REL::VariantID(119731, 2287494, 0x219E730),  // BSScaleformExternalTexture::SetTexture, VR: checked
+		REL::VariantOffset(0xBC, 0x6B, 0xBC),
+		REL::VariantBytes("E9 BF 15 1D 00", "E9 C0 D9 17 00", "E9 EF 13 1D 00", "E9 F0 DA 17 00")
+	};
 }
