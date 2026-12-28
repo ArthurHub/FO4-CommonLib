@@ -129,11 +129,11 @@ namespace RE
 		/**
 		* Releases the charged spell; false when nothing was cast.
 		*/
-		[[nodiscard]] bool ReleaseCast(TESBoundObject* a_source, bool a_arg2)
+		[[nodiscard]] bool ReleaseCast(TESBoundObject* a_source, bool a_playReleaseSound)
 		{
 			using func_t = decltype(&MagicCaster::ReleaseCast);
 			static REL::Relocation<func_t> func{ REL::RelocationID(549963, 2226293) };  // VR: tested
-			return func(this, a_source, a_arg2);
+			return func(this, a_source, a_playReleaseSound);
 		}
 
 		/**

@@ -317,11 +317,11 @@ namespace RE
 		 * The player's chance to hit a_bodyPart of a_target with a_weapon, as V.A.T.S. shows it. The weapon goes by value: the
 		 * engine destroys the copy it is given.
 		 */
-		[[nodiscard]] inline float GetVATSChanceToHit(TESObjectREFR& a_target, BGSObjectInstanceT<TESObjectWEAP> a_weapon, BGSBodyPart* a_bodyPart, float a_unk4)
+		[[nodiscard]] inline float GetVATSChanceToHit(TESObjectREFR& a_target, BGSObjectInstanceT<TESObjectWEAP> a_weapon, BGSBodyPart* a_bodyPart, float a_partPercentVisible)
 		{
 			using func_t = decltype(&GetVATSChanceToHit);
 			static REL::Relocation<func_t> func{ REL::VariantID(984570, 2209034, 0x64F200) };  // VR: tested
-			return func(a_target, a_weapon, a_bodyPart, a_unk4);
+			return func(a_target, a_weapon, a_bodyPart, a_partPercentVisible);
 		}
 
 		/**

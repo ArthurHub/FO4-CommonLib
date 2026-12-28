@@ -288,14 +288,14 @@ namespace RE
 			return func(this, a_dependent);
 		}
 
-		// Gives graph i the 3D a_targets[i] to animate (BShkbAnimationGraph::SetTargetImpl, which takes a_flag), under
+		// Gives graph i the 3D a_targets[i] to animate (BShkbAnimationGraph::SetTargetImpl, which takes a_mapBones), under
 		// updateLock. False when the counts differ (nothing is set), or when a target is null or its graph already
 		// animates other 3D (the other graphs are still set).
-		bool SetTargets(BSScrapArray<NiAVObject*>& a_targets, bool a_flag)
+		bool SetTargets(BSScrapArray<NiAVObject*>& a_targets, bool a_mapBones)
 		{
 			using func_t = decltype(&BSAnimationGraphManager::SetTargets);
 			static REL::Relocation<func_t> func{ REL::RelocationID(231694, 2256659) };  // VR: tested
-			return func(this, a_targets, a_flag);
+			return func(this, a_targets, a_mapBones);
 		}
 
 		/**

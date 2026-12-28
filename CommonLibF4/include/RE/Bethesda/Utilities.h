@@ -362,11 +362,11 @@ namespace RE
 		 * Runs a_action on a_actor's graph and gives a_file, the animation file its dynamic idle resolves to; false when the action
 		 * was refused or the actor has no graph.
 		 */
-		[[nodiscard]] inline bool RunActionOnActorGetFile(Actor& a_actor, TESActionData& a_action, BSFixedString& a_file, bool a_unk4)
+		[[nodiscard]] inline bool RunActionOnActorGetFile(Actor& a_actor, TESActionData& a_action, BSFixedString& a_file, bool a_allowActiveButReleasedRoots)
 		{
 			using func_t = decltype(&RunActionOnActorGetFile);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1073018, 2236389) };  // VR: tested
-			return func(a_actor, a_action, a_file, a_unk4);
+			return func(a_actor, a_action, a_file, a_allowActiveButReleasedRoots);
 		}
 
 		/**

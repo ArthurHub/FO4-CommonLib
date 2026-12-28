@@ -1008,11 +1008,11 @@ namespace RE
 		// null. The engine's own Papyrus SendAssaultAlarm calls it right after Actor::AttackAlarm. Does nothing to
 		// an actor already in combat with the target. Needs the actor's high process data. Returns whether the actor
 		// fights the target, true too when it already did.
-		bool EnterCombat(Actor* a_actor, Actor* a_target, Actor* a_unk = nullptr)
+		bool EnterCombat(Actor* a_actor, Actor* a_target, Actor* a_ally = nullptr)
 		{
 			using func_t = decltype(&AIProcess::EnterCombat);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1514649, 2231840) };  // VR: tested
-			return func(this, a_actor, a_target, a_unk);
+			return func(this, a_actor, a_target, a_ally);
 		}
 
 		// The actor's cached illumination (HighProcessData +0x490), what the engine's detection formula reads
@@ -2015,11 +2015,11 @@ namespace RE
 		/**
 		 * Runs the actor's unequip package procedure: takes off what the running package says.
 		 */
-		void ProcessRemoveWorn(Actor* a_actor, bool a_unk2)
+		void ProcessRemoveWorn(Actor* a_actor, bool a_iterateIndex)
 		{
 			using func_t = decltype(&AIProcess::ProcessRemoveWorn);
 			static REL::Relocation<func_t> func{ REL::RelocationID(771423, 2232294) };  // VR: tested
-			return func(this, a_actor, a_unk2);
+			return func(this, a_actor, a_iterateIndex);
 		}
 
 		/**
@@ -2880,11 +2880,11 @@ namespace RE
 		}
 
 		// Has the actor and its friends take a_attacker's blow as a crime. Papyrus SendAssaultAlarm calls it.
-		void AttackAlarm(Actor* a_attacker, bool a_flag)
+		void AttackAlarm(Actor* a_attacker, bool a_minor)
 		{
 			using func_t = decltype(&Actor::AttackAlarm);
 			static REL::Relocation<func_t> func{ REL::RelocationID(756976, 2229832) };  // VR: tested
-			return func(this, a_attacker, a_flag);
+			return func(this, a_attacker, a_minor);
 		}
 
 		// The damage resistance the worn armor gives; worked out again after a change of it, else armorRating.
@@ -2985,11 +2985,11 @@ namespace RE
 		 * The force a killing hit of a_killer's weapon puts on the body (CombatFormulas::GetDeathForce), when the
 		 * process allows a death force. The floats and points are as the actor's death passes them, unnamed here.
 		 */
-		void DoWeaponKillForce(Actor* a_killer, float a_arg2, float a_arg3, NiPoint3& a_arg4, NiPoint3& a_arg5, bool a_arg6, HitData* a_hitData)
+		void DoWeaponKillForce(Actor* a_killer, float a_damage, float a_forceMultiplier, NiPoint3& a_hitDirection, NiPoint3& a_hitLocation, bool a_ranged, HitData* a_hitData)
 		{
 			using func_t = decltype(&Actor::DoWeaponKillForce);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1481263, 2231184) };  // VR: tested
-			return func(this, a_killer, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_hitData);
+			return func(this, a_killer, a_damage, a_forceMultiplier, a_hitDirection, a_hitLocation, a_ranged, a_hitData);
 		}
 
 		/**
@@ -3003,25 +3003,25 @@ namespace RE
 		}
 
 		/**
-		 * The actor update's check of the equips its process has queued (three callers, the actor update's); a_arg1
-		 * as they pass it.
+		 * The actor update's check of the equips its process has queued (three callers, the actor update's); with
+		 * a_forceEquip they are done even while the process still waits for an item to be ready.
 		 */
-		void PollItemEquip(bool a_arg1)
+		void PollItemEquip(bool a_forceEquip)
 		{
 			using func_t = decltype(&Actor::PollItemEquip);
 			static REL::Relocation<func_t> func{ REL::RelocationID(612104, 2230558) };  // VR: tested
-			return func(this, a_arg1);
+			return func(this, a_forceEquip);
 		}
 
 		/**
-		 * Actor::UnequipObject's step for the worn item a_handle (its only caller, once per form-type branch). a_arg3 is
-		 * the stack index (it reads that stack's extra data and instance); a_arg2 and a_arg5 are as the unequip passes them.
+		 * Actor::UnequipObject's step for the worn item a_handle (its only caller, once per form-type branch). a_number
+		 * items of the stack a_stackID are taken off; with a_forceEquip it doesn't ask whether the stack is worn.
 		 */
-		void RemoveActorWornItem(InventoryInterface::Handle& a_handle, std::int32_t a_arg2, std::uint32_t a_arg3, BGSEquipIndex a_equipIndex, bool a_arg5)
+		void RemoveActorWornItem(InventoryInterface::Handle& a_handle, std::int32_t a_number, std::uint32_t a_stackID, BGSEquipIndex a_equipIndex, bool a_forceEquip)
 		{
 			using func_t = decltype(&Actor::RemoveActorWornItem);
 			static REL::Relocation<func_t> func{ REL::VariantID(1275286, 2230483, 0xE11E00) };  // VR: tested
-			return func(this, a_handle, a_arg2, a_arg3, a_equipIndex, a_arg5);
+			return func(this, a_handle, a_number, a_stackID, a_equipIndex, a_forceEquip);
 		}
 
 		/**
@@ -3900,11 +3900,11 @@ namespace RE
 		}
 
 		// Ends the mover's path.
-		void StopMoving(float a_arg1)
+		void StopMoving(float a_decelerationMult)
 		{
 			using func_t = decltype(&Actor::StopMoving);
 			static REL::Relocation<func_t> func{ REL::RelocationID(940952, 2230262) };  // VR: tested
-			return func(this, a_arg1);
+			return func(this, a_decelerationMult);
 		}
 
 		/**
@@ -4252,11 +4252,11 @@ namespace RE
 			return func(this);
 		}
 
-		[[nodiscard]] bool IsOnMovingObject(bool a_unk) const
+		[[nodiscard]] bool IsOnMovingObject(bool a_checkMinimumSpeed) const
 		{
 			using func_t = decltype(&Actor::IsOnMovingObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(229980, 2229643) };  // VR: tested
-			return func(this, a_unk);
+			return func(this, a_checkMinimumSpeed);
 		}
 
 		// True when the actor's speed is at least a blend of its walk and run speeds (from its movement state).
@@ -4602,11 +4602,11 @@ namespace RE
 		/**
 		* Whether the actor can be knocked down now (its knock state, race and graph allow it).
 		*/
-		[[nodiscard]] bool CanKnockDown(bool a_arg1)
+		[[nodiscard]] bool CanKnockDown(bool a_allowDeadActors)
 		{
 			using func_t = decltype(&Actor::CanKnockDown);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1408026, 2229906) };  // VR: tested
-			return func(this, a_arg1);
+			return func(this, a_allowDeadActors);
 		}
 
 		/**
@@ -5158,13 +5158,14 @@ namespace RE
 
 		/**
 		 * Decides by the part's data, the weapon and chance whether a hit cuts a limb off (a_dismember) or blows it up (a_explode).
-		 * Both are read too: true on entry asks for it, and either is cleared for a limb that is gone. a_unk5 picks the chances.
+		 * Both are read too: true on entry asks for it, and either is cleared for a limb that is gone. a_bloodyMess (the perk Bloody Mess)
+		 * takes other chances.
 		 */
-		static void CheckLimbExplodeOrDismember(Actor* a_actor, BGSBodyPart* a_part, HitData& a_hit, BGSObjectInstance& a_weapon, bool a_unk5, bool& a_dismember, bool& a_explode)
+		static void CheckLimbExplodeOrDismember(Actor* a_actor, BGSBodyPart* a_part, HitData& a_hit, BGSObjectInstance& a_weapon, bool a_bloodyMess, bool& a_dismember, bool& a_explode)
 		{
 			using func_t = decltype(&Actor::CheckLimbExplodeOrDismember);
 			static REL::Relocation<func_t> func{ REL::RelocationID(568068, 2230574) };  // VR: tested
-			return func(a_actor, a_part, a_hit, a_weapon, a_unk5, a_dismember, a_explode);
+			return func(a_actor, a_part, a_hit, a_weapon, a_bloodyMess, a_dismember, a_explode);
 		}
 
 		/**
@@ -5339,11 +5340,11 @@ namespace RE
 		 * reference taken without an a_object is worth. The player's crimeCounts[0] goes up by a_count when a_owner is a faction or a
 		 * unique NPC.
 		 */
-		void StealAlarm(TESObjectREFR* a_ref, BGSObjectInstance* a_object, std::int32_t a_count, std::int32_t a_value, TESForm* a_owner, bool a_unk6)
+		void StealAlarm(TESObjectREFR* a_ref, BGSObjectInstance* a_object, std::int32_t a_count, std::int32_t a_value, TESForm* a_owner, bool a_allowWarning)
 		{
 			using func_t = decltype(&Actor::StealAlarm);
 			static REL::Relocation<func_t> func{ REL::RelocationID(552041, 2229830) };  // VR: tested
-			return func(this, a_ref, a_object, a_count, a_value, a_owner, a_unk6);
+			return func(this, a_ref, a_object, a_count, a_value, a_owner, a_allowWarning);
 		}
 
 		/**
@@ -5946,23 +5947,23 @@ namespace RE
 		/**
 		* Starts the patrol at the patrol point nearest a_position.
 		*/
-		void StartAtNearestPoint(const NiPoint3& a_position, bool a_arg2, bool a_arg3)
+		void StartAtNearestPoint(const NiPoint3& a_position, bool a_repeatable, bool a_waitForOccupiedPoints)
 		{
 			using func_t = decltype(&PatrolActorPackageData::StartAtNearestPoint);
 			static REL::Relocation<func_t> func{ REL::RelocationID(720250, 2235059) };  // VR: tested
-			return func(this, a_position, a_arg2, a_arg3);
+			return func(this, a_position, a_repeatable, a_waitForOccupiedPoints);
 		}
 
 		/**
 		* Makes the patrol point at a_index (clamped to the last) the current one and releases the one left. With the
-		* patrol's flag at +0x34 set, a_arg2 first reserves the new point for the actor (ExtraPatrolRefInUseData); a
+		* patrol's flag at +0x34 set, a_waitForOccupiedPoints first reserves the new point for the actor (ExtraPatrolRefInUseData); a
 		* point another actor holds leaves the current one as it is. Returns whether the point is now the current one.
 		*/
-		bool SetCurrentReference(std::uint32_t a_index, bool a_arg2)
+		bool SetCurrentReference(std::uint32_t a_index, bool a_waitForOccupiedPoints)
 		{
 			using func_t = decltype(&PatrolActorPackageData::SetCurrentReference);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1172305, 2235058) };  // VR: tested
-			return func(this, a_index, a_arg2);
+			return func(this, a_index, a_waitForOccupiedPoints);
 		}
 
 		// members

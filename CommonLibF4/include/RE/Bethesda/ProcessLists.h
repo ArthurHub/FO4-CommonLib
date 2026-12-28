@@ -159,11 +159,11 @@ namespace RE
 		/**
 		* Updates the cloth simulation level of detail of one actor.
 		*/
-		void UpdateClothLOD(Actor& a_actor, float a_distanceSquared, float a_arg3, std::uint32_t& a_count, float& a_timing)
+		void UpdateClothLOD(Actor& a_actor, float a_distanceSquared, float a_invThreadCount, std::uint32_t& a_count, float& a_timing)
 		{
 			using func_t = decltype(&ProcessLists::UpdateClothLOD);
 			static REL::Relocation<func_t> func{ REL::RelocationID(440241, 2234079) };  // VR: tested
-			return func(this, a_actor, a_distanceSquared, a_arg3, a_count, a_timing);
+			return func(this, a_actor, a_distanceSquared, a_invThreadCount, a_count, a_timing);
 		}
 
 		/**
@@ -180,11 +180,11 @@ namespace RE
 		 * The lists' work of a frame: the detection budget, the high actors' targets and greetings and, for an a_delta above 0,
 		 * RunActorUpdate of each high actor. The frame's own call gives 0: the actors are updated by jobs after it.
 		 */
-		void RunActorUpdates(float a_delta, bool a_unk)
+		void RunActorUpdates(float a_delta, bool a_onlyPackages)
 		{
 			using func_t = decltype(&ProcessLists::RunActorUpdates);
 			static REL::Relocation<func_t> func{ REL::RelocationID(578132, 2234075) };  // VR: tested
-			return func(this, a_delta, a_unk);
+			return func(this, a_delta, a_onlyPackages);
 		}
 
 		/**

@@ -284,11 +284,11 @@ namespace RE
 		 * Makes a_world the loaded world: unloads the old one's cells, makes the new one's portal graph and attaches
 		 * its sky cell.
 		 */
-		void SetWorldSpace(TESWorldSpace* a_world, bool a_unk)
+		void SetWorldSpace(TESWorldSpace* a_world, bool a_initPositionVars)
 		{
 			using func_t = decltype(&TES::SetWorldSpace);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1217659, 2192046) };  // VR: tested
-			return func(this, a_world, a_unk);
+			return func(this, a_world, a_initPositionVars);
 		}
 
 		/**
@@ -376,21 +376,21 @@ namespace RE
 		/**
 		 * Closes the open menus and shows the loading screen for a_location, which may be null. HideLoadingMenu ends it.
 		 */
-		void ShowLoadingMenu(BGSLocation* a_location, bool a_unk2, bool a_unk3)
+		void ShowLoadingMenu(BGSLocation* a_location, bool a_loadingToInterior, bool a_simpleView)
 		{
 			using func_t = decltype(&TES::ShowLoadingMenu);
 			static REL::Relocation<func_t> func{ REL::RelocationID(370540, 2192090) };  // VR: tested
-			return func(this, a_location, a_unk2, a_unk3);
+			return func(this, a_location, a_loadingToInterior, a_simpleView);
 		}
 
 		/**
 		 * Ends the loading screen ShowLoadingMenu shows.
 		 */
-		void HideLoadingMenu(BGSLocation* a_location, bool a_unk2, float a_unk3, bool a_unk4)
+		void HideLoadingMenu(BGSLocation* a_location, bool a_skipAutoFadeUp, float a_fadeDuration, bool a_forceCloseFader)
 		{
 			using func_t = decltype(&TES::HideLoadingMenu);
 			static REL::Relocation<func_t> func{ REL::RelocationID(874976, 2192091) };  // VR: tested
-			return func(this, a_location, a_unk2, a_unk3, a_unk4);
+			return func(this, a_location, a_skipAutoFadeUp, a_fadeDuration, a_forceCloseFader);
 		}
 
 		/**

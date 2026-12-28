@@ -281,11 +281,11 @@ namespace RE
 		/**
 		 * Makes the holder's graphs move the nodes under a_root; false without a manager.
 		 */
-		[[nodiscard]] bool SetAnimationGraphTargets(NiAVObject& a_root, bool a_unk2)
+		[[nodiscard]] bool SetAnimationGraphTargets(NiAVObject& a_root, bool a_mapBones)
 		{
 			using func_t = decltype(&IAnimationGraphManagerHolder::SetAnimationGraphTargets);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1340816, 2214556) };  // VR: tested
-			return func(this, a_root, a_unk2);
+			return func(this, a_root, a_mapBones);
 		}
 	};
 	static_assert(sizeof(IAnimationGraphManagerHolder) == 0x8);
@@ -1860,11 +1860,11 @@ namespace RE
 		}
 
 		// Sets the reference's 3D without the extra work of the Set3D virtual (queued 3D tasks).
-		void Set3DSimple(NiAVObject* a_object, bool a_unk)
+		void Set3DSimple(NiAVObject* a_object, bool a_queue3DTasks)
 		{
 			using func_t = decltype(&TESObjectREFR::Set3DSimple);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1409981, 2201056) };  // VR: tested
-			return func(this, a_object, a_unk);
+			return func(this, a_object, a_queue3DTasks);
 		}
 
 		void SetLocationOnReference(const NiPoint3& a_point)
@@ -3028,11 +3028,11 @@ namespace RE
 		/**
 		 * Takes a_damage off a destructible reference's health.
 		 */
-		void DamageObject(float a_damage, bool a_unk2)
+		void DamageObject(float a_damage, bool a_selfDamage)
 		{
 			using func_t = decltype(&TESObjectREFR::DamageObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(771685, 2200750) };  // VR: tested
-			return func(this, a_damage, a_unk2);
+			return func(this, a_damage, a_selfDamage);
 		}
 
 		/**
@@ -3058,21 +3058,22 @@ namespace RE
 		/**
 		 * Whether the furniture has a marker nobody uses.
 		 */
-		[[nodiscard]] bool HasFreeMarker(bool a_unk1)
+		[[nodiscard]] bool HasFreeMarker(bool a_ignoreReservations)
 		{
 			using func_t = decltype(&TESObjectREFR::HasFreeMarker);
 			static REL::Relocation<func_t> func{ REL::RelocationID(157232, 2202569) };  // VR: tested
-			return func(this, a_unk1);
+			return func(this, a_ignoreReservations);
 		}
 
 		/**
-		 * Marks a marker of the furniture as used by a_actor, or free again. The game passes true for a_unk4.
+		 * Marks a marker of the furniture as used by a_actor, or free again. The game passes true for a_ignoreReservations: false
+		 * takes the marker from those that reserved it too.
 		 */
-		void SetMarkerUsed(std::uint32_t a_marker, Actor& a_actor, bool a_used, bool a_unk4)
+		void SetMarkerUsed(std::uint32_t a_marker, Actor& a_actor, bool a_used, bool a_ignoreReservations)
 		{
 			using func_t = decltype(&TESObjectREFR::SetMarkerUsed);
 			static REL::Relocation<func_t> func{ REL::RelocationID(132520, 2202567) };  // VR: tested
-			return func(this, a_marker, a_actor, a_used, a_unk4);
+			return func(this, a_marker, a_actor, a_used, a_ignoreReservations);
 		}
 
 		/**
@@ -3424,14 +3425,14 @@ namespace RE
 		}
 
 		/**
-		 * Makes an empty reference, an actor, a projectile or a hazard, by its form type (ENUM_FORM_ID). a_flag is
+		 * Makes an empty reference, an actor, a projectile or a hazard, by its form type (ENUM_FORM_ID). a_add is
 		 * passed to an actor's constructor.
 		 */
-		[[nodiscard]] static ObjectRefHandle CreateReference(std::uint8_t a_formType, bool a_flag)
+		[[nodiscard]] static ObjectRefHandle CreateReference(std::uint8_t a_formType, bool a_add)
 		{
 			using func_t = decltype(&TESObjectREFR::CreateReference);
 			static REL::Relocation<func_t> func{ REL::RelocationID(744432, 2200771) };  // VR: tested
-			return func(a_formType, a_flag);
+			return func(a_formType, a_add);
 		}
 
 		/**

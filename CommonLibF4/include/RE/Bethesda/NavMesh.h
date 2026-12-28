@@ -611,11 +611,11 @@ namespace RE
 		}
 
 		// The engine's BreakTriangleOnEdge; the arguments' meaning beyond their types is unproven. Gives 2.
-		std::int32_t BreakTriangleOnEdge(std::uint16_t a_triangle, std::int32_t a_edge, std::uint16_t a_unk)
+		std::int32_t BreakTriangleOnEdge(std::uint16_t a_triangle, std::int32_t a_edge, std::uint16_t a_cutVertIndex)
 		{
 			using func_t = decltype(&BSNavmesh::BreakTriangleOnEdge);
 			static REL::Relocation<func_t> func{ REL::RelocationID(719764, 2300988) };  // VR: tested
-			return func(this, a_triangle, a_edge, a_unk);
+			return func(this, a_triangle, a_edge, a_cutVertIndex);
 		}
 
 		// Empties precuts (activePrecuts stays). 1.10.984 and later also free each precut's triangle array; 1.10.163 and VR
@@ -659,14 +659,14 @@ namespace RE
 
 		/**
 		 * The open edge (one without a neighbouring triangle) whose midpoint is nearest a_location across, within
-		 * a_maxDistance and a height window around a_location.z (a_flag swaps the window's spans above and below), in
+		 * a_maxDistance and a height window around a_location.z (a_flipForStartNode swaps the window's spans above and below), in
 		 * a_triangle and a_edge. False when there is none.
 		 */
-		bool FindClosestOpenEdgeForLocation(const NiPoint3& a_location, float a_maxDistance, std::uint16_t* a_triangle, std::int32_t* a_edge, bool a_flag) const
+		bool FindClosestOpenEdgeForLocation(const NiPoint3& a_location, float a_maxDistance, std::uint16_t* a_triangle, std::int32_t* a_edge, bool a_flipForStartNode) const
 		{
 			using func_t = decltype(&BSNavmesh::FindClosestOpenEdgeForLocation);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1349217, 2301044) };  // VR: tested
-			return func(this, a_location, a_maxDistance, a_triangle, a_edge, a_flag);
+			return func(this, a_location, a_maxDistance, a_triangle, a_edge, a_flipForStartNode);
 		}
 
 		/**
@@ -1188,23 +1188,23 @@ namespace RE
 		}
 
 		/**
-		 * Undoes the cut of obstacles[a_index] and drops its undo data; the engine's a_flag is not mapped.
+		 * Undoes the cut of obstacles[a_index] and drops its undo data. a_updateState is handed to the cutter.
 		 */
-		bool RemoveObstacle(std::uint32_t a_index, bool a_flag)
+		bool RemoveObstacle(std::uint32_t a_index, bool a_updateState)
 		{
 			using func_t = decltype(&BSNavmesh::RemoveObstacle);
 			static REL::Relocation<func_t> func{ REL::RelocationID(494868, 2301068) };  // VR: tested
-			return func(this, a_index, a_flag);
+			return func(this, a_index, a_updateState);
 		}
 
 		/**
-		 * RemoveObstacle for every obstacle, with a_flag.
+		 * RemoveObstacle for every obstacle, with a_updateState.
 		 */
-		void ClearAllObstacles(bool a_flag)
+		void ClearAllObstacles(bool a_updateState)
 		{
 			using func_t = decltype(&BSNavmesh::ClearAllObstacles);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1424299, 2301069) };  // VR: tested
-			return func(this, a_flag);
+			return func(this, a_updateState);
 		}
 
 		/**

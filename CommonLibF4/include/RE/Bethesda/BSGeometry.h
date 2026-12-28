@@ -317,21 +317,21 @@ namespace RE
 		/**
 		 * Writes the positions of every vertex into dynamicData, under the shape's lock.
 		 */
-		void UpdateDynamicPositions(const NiPoint3* a_positions, bool a_unk2)
+		void UpdateDynamicPositions(const NiPoint3* a_positions, bool a_computeBound)
 		{
 			using func_t = decltype(&BSDynamicTriShape::UpdateDynamicPositions);
 			static REL::Relocation<func_t> func{ REL::RelocationID(446600, 2270753) };  // VR: tested
-			return func(this, a_positions, a_unk2);
+			return func(this, a_positions, a_computeBound);
 		}
 
 		/**
 		 * UpdateDynamicPositions with a value of eye data a vertex, for shapes whose vertices have it. Either may be null.
 		 */
-		void UpdateDynamicPositionsEyeData(const NiPoint3* a_positions, const float* a_eyeData, bool a_unk3)
+		void UpdateDynamicPositionsEyeData(const NiPoint3* a_positions, const float* a_eyeData, bool a_computeBound)
 		{
 			using func_t = decltype(&BSDynamicTriShape::UpdateDynamicPositionsEyeData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1576815, 2270754) };  // VR: tested
-			return func(this, a_positions, a_eyeData, a_unk3);
+			return func(this, a_positions, a_eyeData, a_computeBound);
 		}
 
 		/**

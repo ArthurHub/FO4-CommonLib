@@ -64,11 +64,11 @@ namespace RE
 			 * The demand step: makes a_entry's stream for a_name from rootLocation (GetOrCreateEntryStream) into a_stream when
 			 * the entry's state lets it, and sets a_action. True when the entry was taken for loading.
 			 */
-			bool DemandEntryAction(const char* a_name, EntryBase* a_entry, BSTSmartPointer<Stream>& a_stream, RequestAction& a_action, bool a_unk5)
+			bool DemandEntryAction(const char* a_name, EntryBase* a_entry, BSTSmartPointer<Stream>& a_stream, RequestAction& a_action, bool a_searchIfNoStream)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::DemandEntryAction);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1125456, 2269458) };  // VR: tested
-				return func(this, a_name, a_entry, a_stream, a_action, a_unk5);
+				return func(this, a_name, a_entry, a_stream, a_action, a_searchIfNoStream);
 			}
 
 			/**
@@ -96,11 +96,11 @@ namespace RE
 			 * The queued-load step: skips a dead entry when allowDeadLoadSkipping is set, else makes its stream for a_name from
 			 * rootLocation into a_stream. Returns the engine's step code (0, 1, 2).
 			 */
-			std::uint32_t LoadEntryFromQueueAction(const char* a_name, EntryBase* a_entry, BSTSmartPointer<Stream>& a_stream, bool a_unk4)
+			std::uint32_t LoadEntryFromQueueAction(const char* a_name, EntryBase* a_entry, BSTSmartPointer<Stream>& a_stream, bool a_skipIfBusy)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::LoadEntryFromQueueAction);
 				static REL::Relocation<func_t> func{ REL::RelocationID(990737, 2269461) };  // VR: tested
-				return func(this, a_name, a_entry, a_stream, a_unk4);
+				return func(this, a_name, a_entry, a_stream, a_skipIfBusy);
 			}
 
 			/**

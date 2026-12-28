@@ -541,11 +541,11 @@ namespace RE
 		}
 
 		// Fallout 4 VR's is a stub that returns false.
-		bool TryDialogueCamera(bool a_unk1, bool a_unk2)
+		bool TryDialogueCamera(bool a_forceResume, bool a_playerIsSpeaker)
 		{
 			using func_t = decltype(&PlayerCharacter::TryDialogueCamera);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1169982, 2232980) };  // VR: tested
-			return func(this, a_unk1, a_unk2);
+			return func(this, a_forceResume, a_playerIsSpeaker);
 		}
 
 		[[nodiscard]] static ActorHandle GetPlayerHandle()
@@ -1012,11 +1012,11 @@ namespace RE
 		/**
 		 * Whether the player may sleep or wait now; a_furniture is the bed or chair, or null. a_showMessage tells the player why not.
 		 */
-		[[nodiscard]] bool CanPassTime(TESObjectREFR* a_furniture, bool a_showMessage, bool a_unk3)
+		[[nodiscard]] bool CanPassTime(TESObjectREFR* a_furniture, bool a_showMessage, bool a_allowWaitWhileJumping)
 		{
 			using func_t = decltype(&PlayerCharacter::CanPassTime);
 			static REL::Relocation<func_t> func{ REL::RelocationID(763175, 2232915) };  // VR: tested
-			return func(this, a_furniture, a_showMessage, a_unk3);
+			return func(this, a_furniture, a_showMessage, a_allowWaitWhileJumping);
 		}
 
 		/**

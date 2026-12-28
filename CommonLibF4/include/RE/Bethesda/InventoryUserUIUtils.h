@@ -227,11 +227,11 @@ namespace RE
 		 * Where the mouse cursor's ray hits the screen of SetScreenPickGeometry, for GetScreenPickUV and GetScreenPickRefraction. False
 		 * when it misses it. a_firstPerson takes the first person field of view.
 		 */
-		inline bool PickScreen(NiCamera* a_camera, bool a_firstPerson, float a_unk3, float a_unk4)
+		inline bool PickScreen(NiCamera* a_camera, bool a_firstPerson, float a_screenThickness, float a_refractStrength)
 		{
 			using func_t = decltype(&PickScreen);
 			static REL::Relocation<func_t> func{ REL::VariantID(315374, 2249730, 0x1346640) };  // VR: tested
-			return func(a_camera, a_firstPerson, a_unk3, a_unk4);
+			return func(a_camera, a_firstPerson, a_screenThickness, a_refractStrength);
 		}
 
 		/**
@@ -249,13 +249,13 @@ namespace RE
 	{
 		/**
          * The health a_effect of a_item restores, as the item cards show it; 0 when a_effect is null or has no base
-         * effect. a_arg3 (a float) is not mapped.
+         * effect. a_elapsedTime is taken off its duration.
          */
-		inline float GetEffectHPGain(MagicItem* a_item, EffectItem* a_effect, float a_arg3)
+		inline float GetEffectHPGain(MagicItem* a_item, EffectItem* a_effect, float a_elapsedTime)
 		{
 			using func_t = decltype(&GetEffectHPGain);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1406687, 2249725) };  // VR: tested
-			return func(a_item, a_effect, a_arg3);
+			return func(a_item, a_effect, a_elapsedTime);
 		}
 	}
 }

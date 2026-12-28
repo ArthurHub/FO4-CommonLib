@@ -227,14 +227,14 @@ namespace RE
 
 		/**
 		 * Gives a reference what the alias adds to the one it holds, unless the reference is in the alias already;
-		 * ReferenceAlias.ApplyToRef does this with a_flag false. With a_flag, an actor in no other quest's started alias
+		 * ReferenceAlias.ApplyToRef does this with a_recalc false. With a_recalc, an actor in no other quest's started alias
 		 * gets more of it.
 		 */
-		void ApplyToRef(const BSPointerHandle<TESObjectREFR>& a_ref, bool a_flag)
+		void ApplyToRef(const BSPointerHandle<TESObjectREFR>& a_ref, bool a_recalc)
 		{
 			using func_t = decltype(&BGSRefAlias::ApplyToRef);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1380083, 2206685) };  // VR: tested
-			return func(this, a_ref, a_flag);
+			return func(this, a_ref, a_recalc);
 		}
 
 		/**

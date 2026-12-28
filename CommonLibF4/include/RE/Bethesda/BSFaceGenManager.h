@@ -106,11 +106,11 @@ namespace RE
 		/**
 		 * Puts the texture of one slot of a texture set (-1: of all slots) on a head part's property.
 		 */
-		void OverrideHeadPartTextures(BGSTextureSet* a_textureSet, BSLightingShaderProperty* a_property, std::uint32_t a_slot, bool a_unk4)
+		void OverrideHeadPartTextures(BGSTextureSet* a_textureSet, BSLightingShaderProperty* a_property, std::uint32_t a_slot, bool a_forceDefault)
 		{
 			using func_t = decltype(&BSFaceGenManager::OverrideHeadPartTextures);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1158923, 2209306) };  // VR: tested
-			return func(this, a_textureSet, a_property, a_slot, a_unk4);
+			return func(this, a_textureSet, a_property, a_slot, a_forceDefault);
 		}
 
 		/**
@@ -189,11 +189,11 @@ namespace RE
 		/**
 		 * The same without data of a head that is still loading.
 		 */
-		void QueueCustomizationTexturesForNPC(TESNPC* a_npc, NiAVObject* a_head, bool a_1, bool a_2, Callback_t* a_onDone, Callback_t* a_onCancel, void* a_data, const BSTSmartPointer<BSFaceGenUtils::FaceGenData>& a_faceGen)
+		void QueueCustomizationTexturesForNPC(TESNPC* a_npc, NiAVObject* a_head, bool a_updateBodyTint, bool a_initialize, Callback_t* a_onDone, Callback_t* a_onCancel, void* a_data, const BSTSmartPointer<BSFaceGenUtils::FaceGenData>& a_faceGen)
 		{
 			using func_t = void (*)(BSFaceGenManager*, TESNPC*, NiAVObject*, bool, bool, Callback_t*, Callback_t*, void*, const BSTSmartPointer<BSFaceGenUtils::FaceGenData>&);
 			static REL::Relocation<func_t> func{ REL::RelocationID(47366, 2209315) };  // VR: tested
-			return func(this, a_npc, a_head, a_1, a_2, a_onDone, a_onCancel, a_data, a_faceGen);
+			return func(this, a_npc, a_head, a_updateBodyTint, a_initialize, a_onDone, a_onCancel, a_data, a_faceGen);
 		}
 
 		/**

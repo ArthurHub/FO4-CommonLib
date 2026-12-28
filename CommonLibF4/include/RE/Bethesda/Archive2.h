@@ -691,13 +691,13 @@ namespace RE::BSResource::Archive2
 	{
 	public:
 		/**
-		 * The constructor, which reads the archive's header.
+		 * The constructor, which reads the archive's header. With a_namesOnly it reads the names in it only.
 		 */
-		[[nodiscard]] BSALoader* ctor(BSTSmartPointer<BSResource::Stream>& a_stream, bool a_flag)
+		[[nodiscard]] BSALoader* ctor(BSTSmartPointer<BSResource::Stream>& a_stream, bool a_namesOnly)
 		{
 			using func_t = decltype(&BSALoader::ctor);
 			static REL::Relocation<func_t> func{ REL::RelocationID(485331, 2269339) };  // VR: checked
-			return func(this, a_stream, a_flag);
+			return func(this, a_stream, a_namesOnly);
 		}
 	};
 

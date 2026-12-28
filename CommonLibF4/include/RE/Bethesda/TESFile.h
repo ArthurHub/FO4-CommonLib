@@ -435,14 +435,14 @@ namespace RE
 		}
 
 		/**
-		 * Reads the file's header record (TES4: version, masters, flags) into this file; a_unk may be null (the
+		 * Reads the file's header record (TES4: version, masters, flags) into this file; a_parentFile may be null (the
 		 * engine reads its interiorCellOffsetData). It runs while the game loads its data files: called later, it breaks the loaded data. FalloutVRESL hooks it to read the ESL flag on VR.
 		 */
-		[[nodiscard]] TES_RETURN_CODE LoadTESInfo(TESFile* a_unk)
+		[[nodiscard]] TES_RETURN_CODE LoadTESInfo(TESFile* a_parentFile)
 		{
 			using func_t = decltype(&TESFile::LoadTESInfo);
 			static REL::Relocation<func_t> func{ REL::RelocationID(883999, 2192494) };  // VR: tested
-			return func(this, a_unk);
+			return func(this, a_parentFile);
 		}
 
 		/**

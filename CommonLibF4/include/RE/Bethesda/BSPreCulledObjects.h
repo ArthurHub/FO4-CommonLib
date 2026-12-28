@@ -46,13 +46,14 @@ namespace RE
 	{
 	public:
 		/**
-		 * Tests all of the culler's entries against its frustum's planes. What a_flag does isn't settled.
+		 * Tests all of the culler's entries against its frustum's planes. With a_usePreviousResults, entries
+		 * the last pass found culled aren't tested again, every second group of four in turn.
 		 */
-		void ProcessVectorFrustum(bool a_flag)
+		void ProcessVectorFrustum(bool a_usePreviousResults)
 		{
 			using func_t = decltype(&BSCuller::ProcessVectorFrustum);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1527196, 2275911) };  // VR: tested
-			return func(this, a_flag);
+			return func(this, a_usePreviousResults);
 		}
 
 		// members
@@ -125,14 +126,14 @@ namespace RE
 		}
 
 		/**
-		 * Culls everything that was added, in jobs, and hands the visible objects to the group's accumulator. What
-		 * a_flag does isn't settled.
+		 * Culls everything that was added, in jobs, and hands the visible objects to the group's accumulator. With
+		 * a_firstStageOnly the cullers of the second stage don't run.
 		 */
-		void Process(bool a_flag)
+		void Process(bool a_firstStageOnly)
 		{
 			using func_t = decltype(&BSCullingGroup::Process);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1147875, 2275918) };  // VR: tested
-			return func(this, a_flag);
+			return func(this, a_firstStageOnly);
 		}
 
 		/**

@@ -174,13 +174,13 @@ namespace RE
 
 		/**
 		 * Queues a message that fades the sound a_soundID to a_attenuation over a_milliseconds. BSSoundHandle::FadeTo
-		 * sends it with a_unk4 0.
+		 * sends it with a_followUpAction 0.
 		 */
-		void FadeTo(std::uint32_t a_soundID, std::uint16_t a_attenuation, std::uint16_t a_milliseconds, std::uint32_t a_unk4)
+		void FadeTo(std::uint32_t a_soundID, std::uint16_t a_attenuation, std::uint16_t a_milliseconds, std::uint32_t a_followUpAction)
 		{
 			using func_t = decltype(&BSAudioManager::FadeTo);
 			static REL::Relocation<func_t> func{ REL::RelocationID(455914, 2267120) };  // VR: tested
-			return func(this, a_soundID, a_attenuation, a_milliseconds, a_unk4);
+			return func(this, a_soundID, a_attenuation, a_milliseconds, a_followUpAction);
 		}
 
 		/**
@@ -261,11 +261,11 @@ namespace RE
 		/**
 		 * Stops every sound. The game passes false and 1000.
 		 */
-		void KillAll(bool a_unk1, std::uint64_t a_milliseconds)
+		void KillAll(bool a_wait, std::uint64_t a_milliseconds)
 		{
 			using func_t = decltype(&BSAudioManager::KillAll);
 			static REL::Relocation<func_t> func{ REL::RelocationID(580105, 2267108) };  // VR: tested
-			return func(this, a_unk1, a_milliseconds);
+			return func(this, a_wait, a_milliseconds);
 		}
 
 		/**

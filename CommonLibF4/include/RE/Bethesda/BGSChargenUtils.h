@@ -76,25 +76,25 @@ namespace RE
 		/**
 		 * Builds a_npc's face customization textures from a_tints into a_data at once: it starts the build, waits for the
 		 * textures to load (a Sleep loop, no timeout) and renders them. With a null a_data it builds into a FaceGenData of
-		 * its own and releases it. a_unk goes on to StartFaceCustomizationGenerationForNPC's last argument.
+		 * its own and releases it. a_forceMaxLayers is StartFaceCustomizationGenerationForNPC's.
 		 */
-		inline bool GenerateFaceCustomizationForNPC(TESNPC& a_npc, BSTArray<BGSCharacterTint::Entry*>& a_tints, FaceGenData* a_data, bool a_unk)
+		inline bool GenerateFaceCustomizationForNPC(TESNPC& a_npc, BSTArray<BGSCharacterTint::Entry*>& a_tints, FaceGenData* a_data, bool a_forceMaxLayers)
 		{
 			using func_t = decltype(&GenerateFaceCustomizationForNPC);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1198179, 2209523) };  // VR: tested
-			return func(a_npc, a_tints, a_data, a_unk);
+			return func(a_npc, a_tints, a_data, a_forceMaxLayers);
 		}
 
 		/**
 		 * Starts building a_npc's face customization textures from a_tints into a_data (its stamp goes up by one) and says
-		 * whether it did. a_unk4 is the build's scratch buffer (0x1400 bytes, 8-aligned) the render step reads; both callers
-		 * pass 0 for a_unk5; a_unk6's meaning isn't known (false from the asynchronous caller).
+		 * whether it did. a_customizationBuffer is the build's scratch buffer (0x1400 bytes, 8-aligned) the render step reads; both callers
+		 * pass 0 for a_loadingPriority. With a_forceMaxLayers the texture arrays get 128 layers in place of as many as the face has.
 		 */
-		inline bool StartFaceCustomizationGenerationForNPC(TESNPC& a_npc, BSTArray<BGSCharacterTint::Entry*>& a_tints, FaceGenData& a_data, void* a_unk4, std::uint32_t a_unk5, bool a_unk6)
+		inline bool StartFaceCustomizationGenerationForNPC(TESNPC& a_npc, BSTArray<BGSCharacterTint::Entry*>& a_tints, FaceGenData& a_data, void* a_customizationBuffer, std::uint32_t a_loadingPriority, bool a_forceMaxLayers)
 		{
 			using func_t = decltype(&StartFaceCustomizationGenerationForNPC);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1436335, 2209525) };  // VR: tested
-			return func(a_npc, a_tints, a_data, a_unk4, a_unk5, a_unk6);
+			return func(a_npc, a_tints, a_data, a_customizationBuffer, a_loadingPriority, a_forceMaxLayers);
 		}
 
 		/**
@@ -267,11 +267,11 @@ namespace RE
 		/**
 		 * Morphs a head part's shape to an NPC's face and attaches it to the head.
 		 */
-		inline void PrepareHeadPart(BSFaceGenNiNode* a_head, BGSHeadPart* a_part, TESNPC* a_npc, bool a_flag)
+		inline void PrepareHeadPart(BSFaceGenNiNode* a_head, BGSHeadPart* a_part, TESNPC* a_npc, bool a_chargen)
 		{
 			using func_t = decltype(&PrepareHeadPart);
 			static REL::Relocation<func_t> func{ REL::RelocationID(840416, 2209534) };  // VR: tested
-			return func(a_head, a_part, a_npc, a_flag);
+			return func(a_head, a_part, a_npc, a_chargen);
 		}
 
 		/**

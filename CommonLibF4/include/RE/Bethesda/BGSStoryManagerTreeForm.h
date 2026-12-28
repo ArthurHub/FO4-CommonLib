@@ -743,11 +743,11 @@ namespace RE
 		 * Appends to a_infos the infos of the quest's topics of a type and subtype that a_speaker may say to a_target
 		 * now (their conditions pass), narrowed by a_topic, a_branch and a_keyword where they aren't null.
 		 */
-		void GetAllMatchingInfos(DIALOGUE_TYPE a_type, DIALOGUE_SUBTYPE a_subtype, TESObjectREFR* a_speaker, TESObjectREFR* a_target, BSTArray<TESTopicInfo*>* a_infos, bool a_arg6, TESTopic* a_topic, BGSDialogueBranch* a_branch, BGSKeyword* a_keyword)
+		void GetAllMatchingInfos(DIALOGUE_TYPE a_type, DIALOGUE_SUBTYPE a_subtype, TESObjectREFR* a_speaker, TESObjectREFR* a_target, BSTArray<TESTopicInfo*>* a_infos, bool a_checkConditions, TESTopic* a_topic, BGSDialogueBranch* a_branch, BGSKeyword* a_keyword)
 		{
 			using func_t = decltype(&TESQuest::GetAllMatchingInfos);
 			static REL::Relocation<func_t> func{ REL::VariantID(1255851, 2207827, 0x5C8540) };  // VR: tested
-			return func(this, a_type, a_subtype, a_speaker, a_target, a_infos, a_arg6, a_topic, a_branch, a_keyword);
+			return func(this, a_type, a_subtype, a_speaker, a_target, a_infos, a_checkConditions, a_topic, a_branch, a_keyword);
 		}
 
 		/**

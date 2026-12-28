@@ -152,11 +152,11 @@ namespace RE
 		}
 
 		// Draws the frame: the world, then the menus. The main loop calls it; a hook target, not for other threads.
-		void DrawWorld_And_UI(bool a_unk1)
+		void DrawWorld_And_UI(bool a_background)
 		{
 			using func_t = decltype(&Main::DrawWorld_And_UI);
 			static REL::Relocation<func_t> func{ REL::RelocationID(408683, 2228969) };  // VR: tested
-			return func(this, a_unk1);
+			return func(this, a_background);
 		}
 
 		/**
@@ -250,11 +250,11 @@ namespace RE
 		 * Has the texture streamer load the full textures of all shapes under a_object at once; with a_wait it returns when they are
 		 * there.
 		 */
-		static void ForceUpgradeTextures(NiAVObject* a_object, bool a_unk2, bool a_wait)
+		static void ForceUpgradeTextures(NiAVObject* a_object, bool a_undo, bool a_wait)
 		{
 			using func_t = decltype(&Main::ForceUpgradeTextures);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1417022, 2229490) };  // VR: tested
-			return func(a_object, a_unk2, a_wait);
+			return func(a_object, a_undo, a_wait);
 		}
 
 		/**

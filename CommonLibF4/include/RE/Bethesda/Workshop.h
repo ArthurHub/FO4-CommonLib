@@ -1145,11 +1145,11 @@ namespace RE
 		/**
 		 * Whether workshop mode can scrap a_ref.
 		 */
-		[[nodiscard]] inline bool WorkshopCanScrapRef(TESObjectREFR& a_ref, bool a_unk2)
+		[[nodiscard]] inline bool WorkshopCanScrapRef(TESObjectREFR& a_ref, bool a_ignoreInventory)
 		{
 			using func_t = decltype(&WorkshopCanScrapRef);
 			static REL::Relocation<func_t> func{ REL::RelocationID(431436, 2194959) };  // VR: tested
-			return func(a_ref, a_unk2);
+			return func(a_ref, a_ignoreInventory);
 		}
 
 		/**
@@ -1296,11 +1296,11 @@ namespace RE
 		/**
 		 * Adds the workbenches the current workshop shares its storage with to a_containers.
 		 */
-		inline void CollectLinkedWorkshopContainers(BSScrapArray<NiPointer<TESObjectREFR>>& a_containers, bool a_unk2)
+		inline void CollectLinkedWorkshopContainers(BSScrapArray<NiPointer<TESObjectREFR>>& a_containers, bool a_skipPlayer)
 		{
 			using func_t = decltype(&CollectLinkedWorkshopContainers);
 			static REL::Relocation<func_t> func{ REL::RelocationID(911327, 2195116) };  // VR: tested
-			return func(a_containers, a_unk2);
+			return func(a_containers, a_skipPlayer);
 		}
 
 		/**
@@ -1877,22 +1877,22 @@ namespace RE
 		 * Looks for the power source under the crosshair and highlights it. The engine's is a template,
 		 * UpdateForegroundReference<FindCurrentPowerGenerator>; this name is ours.
 		 */
-		inline void UpdateForegroundPowerGenerator(FindCurrentPowerGenerator& a_finder, ContextData& a_context, bool a_flag)
+		inline void UpdateForegroundPowerGenerator(FindCurrentPowerGenerator& a_finder, ContextData& a_context, bool a_lineOfSight)
 		{
 			using func_t = decltype(&UpdateForegroundPowerGenerator);
 			static REL::Relocation<func_t> func{ REL::RelocationID(326169, 2195312) };  // VR: checked
-			return func(a_finder, a_context, a_flag);
+			return func(a_finder, a_context, a_lineOfSight);
 		}
 
 		/**
 		 * Looks for the thing under the crosshair that could be moved and highlights it. The engine's is a template,
 		 * UpdateForegroundReference<FindWorkshopEditItem>; this name is ours.
 		 */
-		inline void UpdateForegroundEditItem(FindWorkshopEditItem& a_finder, ContextData& a_context, bool a_flag)
+		inline void UpdateForegroundEditItem(FindWorkshopEditItem& a_finder, ContextData& a_context, bool a_lineOfSight)
 		{
 			using func_t = decltype(&UpdateForegroundEditItem);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1411424, 2195314) };  // VR: tested
-			return func(a_finder, a_context, a_flag);
+			return func(a_finder, a_context, a_lineOfSight);
 		}
 
 		/**

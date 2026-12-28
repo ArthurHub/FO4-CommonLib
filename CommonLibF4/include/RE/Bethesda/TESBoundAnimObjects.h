@@ -334,11 +334,11 @@ namespace RE
 		// light keeps them until it is built again. a_ref's own light settings apply when given, and its radius
 		// unless a_ignoreRefRadius. a_dynamic makes the light dynamic, and a_noShadows builds it without shadows
 		// whatever its flags. PlayerCharacter::ShowPipboyLight passes (nullptr, node, true, true, false, ..., false).
-		NiLight* GenDynamic(TESObjectREFR* a_ref, NiAVObject* a_parent, bool a_dynamic, bool a_ignoreRefRadius, bool a_unk5, NiPointer<BSLight>* a_bsLight, float a_unk7, bool a_noShadows)
+		NiLight* GenDynamic(TESObjectREFR* a_ref, NiAVObject* a_parent, bool a_dynamic, bool a_ignoreRefRadius, bool a_affectRequesterOnly, NiPointer<BSLight>* a_bsLight, float a_shadowDepthBias, bool a_noShadows)
 		{
 			using func_t = decltype(&TESObjectLIGH::GenDynamic);
 			static REL::Relocation<func_t> func{ REL::RelocationID(30546, 2198256) };  // VR: tested
-			return func(this, a_ref, a_parent, a_dynamic, a_ignoreRefRadius, a_unk5, a_bsLight, a_unk7, a_noShadows);
+			return func(this, a_ref, a_parent, a_dynamic, a_ignoreRefRadius, a_affectRequesterOnly, a_bsLight, a_shadowDepthBias, a_noShadows);
 		}
 
 		/**
@@ -797,11 +797,11 @@ namespace RE
 		 * Adds a head part. a_skipRaceDefault refuses one the race has by default, with false; a_withExtraParts adds the part's
 		 * extra parts too.
 		 */
-		bool AddHeadPart(BGSHeadPart* a_part, bool a_unk2, bool a_skipRaceDefault, bool a_withExtraParts)
+		bool AddHeadPart(BGSHeadPart* a_part, bool a_ensureUnique, bool a_skipRaceDefault, bool a_withExtraParts)
 		{
 			using func_t = decltype(&TESNPC::AddHeadPart);
 			static REL::Relocation<func_t> func{ REL::RelocationID(735660, 2207430) };  // VR: tested
-			return func(this, a_part, a_unk2, a_skipRaceDefault, a_withExtraParts);
+			return func(this, a_part, a_ensureUnique, a_skipRaceDefault, a_withExtraParts);
 		}
 
 		/**

@@ -1052,11 +1052,11 @@ namespace RE
 		 * Makes references of a form at a place: what ObjectReference.PlaceAtMe does. The last one is returned. The
 		 * engine's own is in an unnamed namespace.
 		 */
-		[[nodiscard]] inline TESObjectREFR* PlaceAtMeHelper(const NiPoint3& a_position, const NiPoint3& a_rotation, TESObjectCELL* a_cell, TESWorldSpace* a_world, TESForm& a_form, std::uint32_t a_count, std::uint16_t a_unk7, bool a_persist, bool a_disabled, bool a_deleteWhenAble, TESObjectREFR* a_ref)
+		[[nodiscard]] inline TESObjectREFR* PlaceAtMeHelper(const NiPoint3& a_position, const NiPoint3& a_rotation, TESObjectCELL* a_cell, TESWorldSpace* a_world, TESForm& a_form, std::uint32_t a_count, std::uint16_t a_calcLevel, bool a_persist, bool a_disabled, bool a_deleteWhenAble, TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&PlaceAtMeHelper);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1267617, 2254270) };  // VR: tested
-			return func(a_position, a_rotation, a_cell, a_world, a_form, a_count, a_unk7, a_persist, a_disabled, a_deleteWhenAble, a_ref);
+			return func(a_position, a_rotation, a_cell, a_world, a_form, a_count, a_calcLevel, a_persist, a_disabled, a_deleteWhenAble, a_ref);
 		}
 
 		/**
@@ -1073,11 +1073,11 @@ namespace RE
 		 * Removes things that are no references from a container, for ObjectReference.RemoveItem. A form list removes
 		 * each of its forms. The engine's own is in an unnamed namespace.
 		 */
-		inline void RemoveNonRefItem(TESObjectREFR* a_from, TESForm* a_form, std::uint32_t a_count, bool a_silent, TESObjectREFR* a_to, bool a_flag, std::uint32_t a_stackID, BSScript::IVirtualMachine* a_vm)
+		inline void RemoveNonRefItem(TESObjectREFR* a_from, TESForm* a_form, std::uint32_t a_count, bool a_silent, TESObjectREFR* a_to, bool a_removeByComponent, std::uint32_t a_stackID, BSScript::IVirtualMachine* a_vm)
 		{
 			using func_t = decltype(&RemoveNonRefItem);
 			static REL::Relocation<func_t> func{ REL::RelocationID(892338, 2254288) };  // VR: checked
-			return func(a_from, a_form, a_count, a_silent, a_to, a_flag, a_stackID, a_vm);
+			return func(a_from, a_form, a_count, a_silent, a_to, a_removeByComponent, a_stackID, a_vm);
 		}
 
 		/**

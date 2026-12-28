@@ -2784,11 +2784,11 @@ namespace RE
 		virtual void               UpdateList(bool a_inContainer) override;                                                                                                          // 26
 
 		// Opens the menu on a container or an actor, without the activation's checks. Mode 0 loots; taking becomes stealing by itself.
-		static void OpenContainerMenu(TESObjectREFR& a_container, ContainerMenuMode a_mode, bool a_unk)
+		static void OpenContainerMenu(TESObjectREFR& a_container, ContainerMenuMode a_mode, bool a_animatingOpen)
 		{
 			using func_t = decltype(&ContainerMenu::OpenContainerMenu);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1105206, 2248608) };  // VR: tested
-			return func(a_container, a_mode, a_unk);
+			return func(a_container, a_mode, a_animatingOpen);
 		}
 
 		/**
@@ -4917,11 +4917,11 @@ namespace RE
 		 * Opens the book menu on a_book with a_text: on a_ref in the world, or with a_extra from the inventory. The book's
 		 * model starts at a_position with a_rotation and a_scale.
 		 */
-		static void OpenBookMenu(const BSStringT<char>& a_text, const ExtraDataList* a_extra, TESObjectREFR* a_ref, TESObjectBOOK* a_book, const NiPoint3& a_position, const NiMatrix3& a_rotation, float a_scale, bool a_unk8)
+		static void OpenBookMenu(const BSStringT<char>& a_text, const ExtraDataList* a_extra, TESObjectREFR* a_ref, TESObjectBOOK* a_book, const NiPoint3& a_position, const NiMatrix3& a_rotation, float a_scale, bool a_inWorld)
 		{
 			using func_t = decltype(&BookMenu::OpenBookMenu);
 			static REL::Relocation<func_t> func{ REL::RelocationID(43450, 2248510) };  // VR: tested
-			return func(a_text, a_extra, a_ref, a_book, a_position, a_rotation, a_scale, a_unk8);
+			return func(a_text, a_extra, a_ref, a_book, a_position, a_rotation, a_scale, a_inWorld);
 		}
 
 		/**

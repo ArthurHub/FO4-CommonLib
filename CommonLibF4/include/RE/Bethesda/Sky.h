@@ -183,11 +183,11 @@ namespace RE
 		/**
 		 * Makes a_climate the current climate; a new one resets the weather.
 		 */
-		void SetCurrentClimate(TESClimate* a_climate, bool a_unk)
+		void SetCurrentClimate(TESClimate* a_climate, bool a_force)
 		{
 			using func_t = decltype(&Sky::SetCurrentClimate);
 			static REL::Relocation<func_t> func{ REL::RelocationID(434824, 2208856) };  // VR: tested
-			return func(this, a_climate, a_unk);
+			return func(this, a_climate, a_force);
 		}
 
 		/**
@@ -290,11 +290,11 @@ namespace RE
 		/**
 		 * Works out the sun's god rays from the two weathers.
 		 */
-		void GetGodraysSettings(void* a_unk1, void* a_unk2)
+		void GetGodraysSettings(void* a_medium, void* a_postprocess)
 		{
 			using func_t = decltype(&Sky::GetGodraysSettings);
 			static REL::Relocation<func_t> func{ REL::VariantID(1156439, 2208841, 0) };  // VR: broken (VR has none)
-			return func(this, a_unk1, a_unk2);
+			return func(this, a_medium, a_postprocess);
 		}
 
 		// members

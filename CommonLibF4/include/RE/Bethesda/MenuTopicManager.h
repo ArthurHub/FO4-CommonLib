@@ -42,11 +42,11 @@ namespace RE
 		 * Ends the conversation of the dialogue menu: does nothing unless the menu is open, or when the player plays in a
 		 * scene other than a non-null a_scene. a_speaker, or else the speaker, is the actor whose talk stops.
 		 */
-		void SpeakerShutMenu(TESObjectREFR* a_speaker, BGSScene* a_scene, bool a_arg3)
+		void SpeakerShutMenu(TESObjectREFR* a_speaker, BGSScene* a_scene, bool a_shutMenu)
 		{
 			using func_t = decltype(&MenuTopicManager::SpeakerShutMenu);
 			static REL::Relocation<func_t> func{ REL::RelocationID(674395, 2227155) };  // VR: tested
-			return func(this, a_speaker, a_scene, a_arg3);
+			return func(this, a_speaker, a_scene, a_shutMenu);
 		}
 
 		/**

@@ -411,11 +411,11 @@ namespace RE
 			/**
 			 * The point a_depth in front of the renderer's camera, through a point of its screen.
 			 */
-			void GetWorldPointFromScreenPoint(NiPoint3& a_world, const NiPoint2& a_screen, float a_depth, bool a_unk4)
+			void GetWorldPointFromScreenPoint(NiPoint3& a_world, const NiPoint2& a_screen, float a_depth, bool a_adjustForAspectRatio)
 			{
 				using func_t = decltype(&Renderer::GetWorldPointFromScreenPoint);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1329675, 2222554) };  // VR: tested
-				return func(this, a_world, a_screen, a_depth, a_unk4);
+				return func(this, a_world, a_screen, a_depth, a_adjustForAspectRatio);
 			}
 
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)

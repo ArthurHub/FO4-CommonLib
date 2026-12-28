@@ -20,12 +20,12 @@ namespace RE
 			return func(a_name, a_value);
 		}
 
-		// Adds a_delta to a misc stat, as Papyrus Game.IncrementStat does, which passes a_arg true.
-		static void ModVal(const BSFixedString& a_name, std::int32_t a_delta, bool a_arg)
+		// Adds a_delta to a misc stat, as Papyrus Game.IncrementStat does, which passes a_notify true.
+		static void ModVal(const BSFixedString& a_name, std::int32_t a_delta, bool a_notify)
 		{
 			using func_t = decltype(&MiscStatManager::ModVal);
 			static REL::Relocation<func_t> func{ REL::RelocationID(811495, 2194720) };  // VR: tested
-			return func(a_name, a_delta, a_arg);
+			return func(a_name, a_delta, a_notify);
 		}
 
 		/**

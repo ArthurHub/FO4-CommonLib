@@ -193,11 +193,11 @@ namespace RE
 		 * Makes the geometry of a_object water of a type at a height; RemoveWater undoes it. Its shader property must be a
 		 * BSWaterShaderProperty: the engine writes to it as one without a check.
 		 */
-		[[nodiscard]] bool AddWater(NiAVObject* a_object, TESWaterForm* a_form, float a_height, BSTArray<NiPointer<BSMultiBoundAABB>>* a_bounds, bool a_unk5, bool a_unk6)
+		[[nodiscard]] bool AddWater(NiAVObject* a_object, TESWaterForm* a_form, float a_height, BSTArray<NiPointer<BSMultiBoundAABB>>* a_bounds, bool a_noDisplacements, bool a_proceduralWater)
 		{
 			using func_t = decltype(&TESWaterSystem::AddWater);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1169411, 2213934) };  // VR: tested
-			return func(this, a_object, a_form, a_height, a_bounds, a_unk5, a_unk6);
+			return func(this, a_object, a_form, a_height, a_bounds, a_noDisplacements, a_proceduralWater);
 		}
 
 		/**
@@ -233,11 +233,11 @@ namespace RE
 		/**
 		 * AddWater for every geometry below a_object.
 		 */
-		void AddWaterRecurse(NiAVObject* a_object, TESWaterForm* a_form, float a_height, BSTArray<NiPointer<BSMultiBoundAABB>>* a_bounds, bool a_unk6, bool a_unk7)
+		void AddWaterRecurse(NiAVObject* a_object, TESWaterForm* a_form, float a_height, BSTArray<NiPointer<BSMultiBoundAABB>>* a_bounds, bool a_noDisplacements, bool a_proceduralWater)
 		{
 			using func_t = decltype(&TESWaterSystem::AddWaterRecurse);
 			static REL::Relocation<func_t> func{ REL::RelocationID(558036, 2213933) };  // VR: tested
-			return func(this, a_object, a_form, a_height, a_bounds, a_unk6, a_unk7);
+			return func(this, a_object, a_form, a_height, a_bounds, a_noDisplacements, a_proceduralWater);
 		}
 
 		/**
@@ -293,11 +293,11 @@ namespace RE
 		/**
 		 * Switches the system off.
 		 */
-		void DisableWaterSystem(bool a_unk2, bool a_unk3)
+		void DisableWaterSystem(bool a_freeMemory, bool a_final)
 		{
 			using func_t = decltype(&TESWaterSystem::DisableWaterSystem);
 			static REL::Relocation<func_t> func{ REL::RelocationID(465988, 2213950) };  // VR: tested
-			return func(this, a_unk2, a_unk3);
+			return func(this, a_freeMemory, a_final);
 		}
 
 		/**

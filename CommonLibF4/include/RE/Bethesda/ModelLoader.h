@@ -27,11 +27,11 @@ namespace RE
 		 * Queues the load of a_ref's 3D at a_priority, as a cell's attach does. a_ref keeps its 3D when it has one:
 		 * TESObjectREFR::Set3D(nullptr) first to load it again.
 		 */
-		void QueueReference(TESObjectREFR* a_ref, IO_TASK_PRIORITY a_priority, bool a_arg3)
+		void QueueReference(TESObjectREFR* a_ref, IO_TASK_PRIORITY a_priority, bool a_allowReferenceQueuing)
 		{
 			using func_t = decltype(&ModelLoader::QueueReference);
 			static REL::Relocation<func_t> func{ REL::RelocationID(83541, 2191867) };  // VR: tested
-			return func(this, a_ref, a_priority, a_arg3);
+			return func(this, a_ref, a_priority, a_allowReferenceQueuing);
 		}
 
 		/**

@@ -212,13 +212,14 @@ namespace RE
 
 			/**
 			 * Reads an object SaveObject wrote from a_storage into a_object (null reads past it). False when a read fails.
-			 * The last two arguments' meaning isn't known.
+			 * a_dataValid is cleared when
+			 * the saved object doesn't fit its type, a_lockedToStackID gets the ID of the stack that had it locked, or 0.
 			 */
-			static bool LoadObject(Object* a_object, BSStorage& a_storage, IVMSaveLoadInterface& a_saveLoad, IVirtualMachine& a_vm, bool& a_unk5, std::uint32_t& a_unk6)
+			static bool LoadObject(Object* a_object, BSStorage& a_storage, IVMSaveLoadInterface& a_saveLoad, IVirtualMachine& a_vm, bool& a_dataValid, std::uint32_t& a_lockedToStackID)
 			{
 				using func_t = decltype(&Object::LoadObject);
 				static REL::Relocation<func_t> func{ REL::RelocationID(745082, 2314435) };  // VR: tested
-				return func(a_object, a_storage, a_saveLoad, a_vm, a_unk5, a_unk6);
+				return func(a_object, a_storage, a_saveLoad, a_vm, a_dataValid, a_lockedToStackID);
 			}
 
 			/**

@@ -103,12 +103,12 @@ namespace RE
 		/// Manually trigger one step of the spring physics.
 		/// Normally called automatically by the action manager each physics step.
 		/// Also called during paused physics (flag at 0x1465a3d8c == 0).
-		/// The action's own virtual applyAction (vtable slot 6) calls it with a_param3 true.
-		void ApplyAction(hknpWorld* a_world, float a_deltaTime, bool a_param3 = false)
+		/// The action's own virtual applyAction (vtable slot 6) calls it with a_cacheDiff true.
+		void ApplyAction(hknpWorld* a_world, float a_deltaTime, bool a_cacheDiff = false)
 		{
 			using func_t = void (*)(hknpBSMouseSpringAction*, hknpWorld*, float, bool);
 			static REL::Relocation<func_t> func{ REL::VariantID(40673, 2278520, 0x1E4AA30) };  // VR: tested
-			func(this, a_world, a_deltaTime, a_param3);
+			func(this, a_world, a_deltaTime, a_cacheDiff);
 		}
 
 		// members — 0xE0 bytes total; the constructor sets memSizeAndRefCount to 0xFFFF0001, unk10 to 0, bodyId to the grabbed body

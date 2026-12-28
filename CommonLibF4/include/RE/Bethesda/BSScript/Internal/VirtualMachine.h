@@ -350,11 +350,11 @@ namespace RE
 				/**
 				 * What DispatchMethodCall does: makes a stack for the call and queues it.
 				 */
-				[[nodiscard]] bool DispatchMethodCallImpl(const BSTSmartPointer<BSScript::Object>& a_self, const BSFixedString& a_function, const BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)>& a_arguments, const BSTSmartPointer<BSScript::IStackCallbackFunctor>& a_callback, bool a_flag)
+				[[nodiscard]] bool DispatchMethodCallImpl(const BSTSmartPointer<BSScript::Object>& a_self, const BSFixedString& a_function, const BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)>& a_arguments, const BSTSmartPointer<BSScript::IStackCallbackFunctor>& a_callback, bool a_unbindSelfAfterCall)
 				{
 					using func_t = decltype(&VirtualMachine::DispatchMethodCallImpl);
 					static REL::Relocation<func_t> func{ REL::RelocationID(1334919, 2315262) };  // VR: tested
-					return func(this, a_self, a_function, a_arguments, a_callback, a_flag);
+					return func(this, a_self, a_function, a_arguments, a_callback, a_unbindSelfAfterCall);
 				}
 
 				/**
@@ -508,11 +508,11 @@ namespace RE
 			 * Checks a call's arguments against the function's parameters, and gives a None argument the parameter's type.
 			 * The engine's own is in an unnamed namespace.
 			 */
-			[[nodiscard]] inline bool ValidateSignatureAndFixupNones(const BSTSmartPointer<BSScript::IFunction>& a_function, BSScrapArray<BSScript::Variable>& a_arguments, const char* a_unk3, std::uint32_t a_stackID)
+			[[nodiscard]] inline bool ValidateSignatureAndFixupNones(const BSTSmartPointer<BSScript::IFunction>& a_function, BSScrapArray<BSScript::Variable>& a_arguments, char* a_errors, std::uint32_t a_stackID)
 			{
 				using func_t = decltype(&ValidateSignatureAndFixupNones);
 				static REL::Relocation<func_t> func{ REL::RelocationID(713830, 2315603) };  // VR: tested
-				return func(a_function, a_arguments, a_unk3, a_stackID);
+				return func(a_function, a_arguments, a_errors, a_stackID);
 			}
 		}
 	}

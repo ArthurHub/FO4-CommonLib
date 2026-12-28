@@ -480,15 +480,15 @@ namespace RE
 		///
 		/// @param a_object  Scene graph object with attached physics
 		/// @param a_type    Target motion type (STATIC=0, DYNAMIC=1, KEYFRAMED=2)
-		/// @param a_param3  Purpose not fully RE'd
-		/// @param a_param4  Purpose not fully RE'd
-		/// @param a_param5  Purpose not fully RE'd
+		/// @param a_recurse  The objects under it too
+		/// @param a_force  Even when its BSXFlags don't say that it has physics
+		/// @param a_param5  Handed on, but not read
 		/// Static in the game: the object is the first argument, and no world is passed.
-		static bool SetMotion(NiAVObject* a_object, hknpMotionPropertiesId::Preset a_type, bool a_param3, bool a_param4, bool a_param5)
+		static bool SetMotion(NiAVObject* a_object, hknpMotionPropertiesId::Preset a_type, bool a_recurse, bool a_force, bool a_param5)
 		{
 			using func_t = decltype(&bhkWorld::SetMotion);
 			static REL::Relocation<func_t> func{ REL::RelocationID(357289, 2277723) };  // VR: tested
-			return func(a_object, a_type, a_param3, a_param4, a_param5);
+			return func(a_object, a_type, a_recurse, a_force, a_param5);
 		}
 
 		/// Enable or disable collision for a NiAVObject's physics body: clears or sets bit 14 of its collision filter.
@@ -518,11 +518,11 @@ namespace RE
 		 * Moves the bodies under a_object to where their nodes are. Without a_always only when its BSXFlags say that
 		 * it has some; false when nothing was done.
 		 */
-		static bool UpdatePosition(NiAVObject* a_object, bool a_arg2, bool a_always)
+		static bool UpdatePosition(NiAVObject* a_object, bool a_recurse, bool a_always)
 		{
 			using func_t = decltype(&bhkWorld::UpdatePosition);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1580552, 2277724) };  // VR: tested
-			return func(a_object, a_arg2, a_always);
+			return func(a_object, a_recurse, a_always);
 		}
 
 		/**
@@ -803,11 +803,11 @@ namespace RE
 			return func(a_object, a_source, a_magnitude, a_arg4);
 		}
 
-		[[nodiscard]] inline bool NotifyReferenceOfDynamicMovement(TESObjectREFR& a_ref, bool a_arg2)
+		[[nodiscard]] inline bool NotifyReferenceOfDynamicMovement(TESObjectREFR& a_ref, bool a_moving)
 		{
 			using func_t = decltype(&NotifyReferenceOfDynamicMovement);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1134010, 2208695) };  // VR: tested
-			return func(a_ref, a_arg2);
+			return func(a_ref, a_moving);
 		}
 
 		/**

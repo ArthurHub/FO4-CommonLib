@@ -116,13 +116,13 @@ namespace RE
 		}
 
 		/**
-		 * Gives a_geometry's shader property a material made from this data, as F4SE's material swap does (a_arg2 false).
+		 * Gives a_geometry's shader property a material made from this data, as F4SE's material swap does (a_swap false).
 		 */
-		void ApplyMaterialData(BSGeometry* a_geometry, bool a_arg2)
+		void ApplyMaterialData(BSGeometry* a_geometry, bool a_swap)
 		{
 			using func_t = decltype(&BSShaderData::ApplyMaterialData);
 			static REL::Relocation<func_t> func{ REL::RelocationID(108626, 2316352) };  // VR: tested
-			return func(this, a_geometry, a_arg2);
+			return func(this, a_geometry, a_swap);
 		}
 
 		/**
@@ -138,11 +138,11 @@ namespace RE
 		/**
 		 * Gives a geometry a shader property made from this data.
 		 */
-		void AddShaderProperty(NiAVObject* a_object, bool a_unk2)
+		void AddShaderProperty(NiAVObject* a_object, bool a_loadTextures)
 		{
 			using func_t = decltype(&BSShaderData::AddShaderProperty);
 			static REL::Relocation<func_t> func{ REL::RelocationID(631265, 2316336) };  // VR: checked
-			return func(this, a_object, a_unk2);
+			return func(this, a_object, a_loadTextures);
 		}
 
 		/**
@@ -168,11 +168,11 @@ namespace RE
 		/**
 		 * Writes the shader flags of this data into a property.
 		 */
-		void SetupShaderFlags(BSShaderProperty* a_property, NiAVObject* a_object, bool a_unk3, bool a_unk4)
+		void SetupShaderFlags(BSShaderProperty* a_property, NiAVObject* a_object, bool a_updateVertexColors, bool a_keepDecal)
 		{
 			using func_t = decltype(&BSShaderData::SetupShaderFlags);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1253344, 2316339) };  // VR: tested
-			return func(this, a_property, a_object, a_unk3, a_unk4);
+			return func(this, a_property, a_object, a_updateVertexColors, a_keepDecal);
 		}
 
 		/**
@@ -336,11 +336,11 @@ namespace RE
 		 * Loads the material file at a_path (a .bgsm / .bgem under Materials\) through the material database and
 		 * copies its data into a_data. Returns 0 when it loaded, the database's error otherwise.
 		 */
-		inline std::uint32_t Demand(const char* a_path, BSShaderData& a_data, bool a_arg3)
+		inline std::uint32_t Demand(const char* a_path, BSShaderData& a_data, bool a_forceReload)
 		{
 			using func_t = decltype(&BSMaterialDB::Demand);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1007580, 2274963) };  // VR: tested
-			return func(a_path, a_data, a_arg3);
+			return func(a_path, a_data, a_forceReload);
 		}
 
 		/**

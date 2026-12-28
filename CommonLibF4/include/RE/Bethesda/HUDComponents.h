@@ -2086,11 +2086,11 @@ namespace RE
 		 * Adds the reference to markers with its angle from where the camera looks; nothing for the player or once 48 are there.
 		 * Every marker of the compass comes through here.
 		 */
-		void CalculateCompassAngle(const ObjectRefHandle& a_ref, MarkerIconTypes a_icon, bool a_unk3, bool a_unk4)
+		void CalculateCompassAngle(const ObjectRefHandle& a_ref, MarkerIconTypes a_icon, bool a_showFloatingQuestMarker, bool a_hostile)
 		{
 			using func_t = decltype(&CalculateCompassMarkersFunctor::CalculateCompassAngle);
 			static REL::Relocation<func_t> func{ REL::RelocationID(915287, 2220615) };  // VR: tested
-			return func(this, a_ref, a_icon, a_unk3, a_unk4);
+			return func(this, a_ref, a_icon, a_showFloatingQuestMarker, a_hostile);
 		}
 
 		/**

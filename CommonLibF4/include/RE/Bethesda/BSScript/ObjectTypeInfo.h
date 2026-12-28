@@ -460,14 +460,14 @@ namespace RE
 
 			/**
 			 * Releases a linked type's data (its variables, properties, functions and states); the linker runs it before
-			 * it loads the type again, the destructor at the end. With a_unk set, each function is first asked
-			 * IFunction::GetIsNative and treated by its answer.
+			 * it loads the type again, the destructor at the end. With a_forReload the native functions stay
+			 * (IFunction::GetIsNative).
 			 */
-			void Clear(bool a_unk)
+			void Clear(bool a_forReload)
 			{
 				using func_t = decltype(&ObjectTypeInfo::Clear);
 				static REL::Relocation<func_t> func{ REL::RelocationID(40343, 2314544) };  // VR: tested
-				return func(this, a_unk);
+				return func(this, a_forReload);
 			}
 
 			/**

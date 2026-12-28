@@ -120,13 +120,13 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BGSAIWorldLocationRefRadius };
 
 		/**
-		 * The constructor: a place around a reference. What the last number is for isn't settled.
+		 * The constructor: a place around a reference, a_height high (at least fAIMinLocationHeight).
 		 */
-		[[nodiscard]] BGSAIWorldLocationRefRadius* ctor(const NiPointer<TESObjectREFR>& a_ref, float a_radius, float a_unk3)
+		[[nodiscard]] BGSAIWorldLocationRefRadius* ctor(const NiPointer<TESObjectREFR>& a_ref, float a_radius, float a_height)
 		{
 			using func_t = decltype(&BGSAIWorldLocationRefRadius::ctor);
 			static REL::Relocation<func_t> func{ REL::RelocationID(964254, 2188379) };  // VR: tested
-			return func(this, a_ref, a_radius, a_unk3);
+			return func(this, a_ref, a_radius, a_height);
 		}
 
 		// members

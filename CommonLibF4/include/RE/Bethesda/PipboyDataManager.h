@@ -66,11 +66,11 @@ namespace RE
 		 * The reference a marker for a_target goes on: the target itself, or the door on a_path the player takes first when it is
 		 * in another place. An empty handle when there is none on the map a_scope.
 		 */
-		[[nodiscard]] inline ObjectRefHandle GetTrackingRef(const ObjectRefHandle& a_target, TeleportPath* a_path, MARKER_SCOPE a_scope, bool a_unk4)
+		[[nodiscard]] inline ObjectRefHandle GetTrackingRef(const ObjectRefHandle& a_target, TeleportPath* a_path, MARKER_SCOPE a_scope, bool a_validatePath)
 		{
 			using func_t = decltype(&GetTrackingRef);
 			static REL::Relocation<func_t> func{ REL::RelocationID(616987, 2222688) };  // VR: tested
-			return func(a_target, a_path, a_scope, a_unk4);
+			return func(a_target, a_path, a_scope, a_validatePath);
 		}
 	}
 
@@ -824,11 +824,11 @@ namespace RE
 		/**
 		 * The corners of the box around the player the local map draws, turned with the worldspace's map.
 		 */
-		inline void GetLoadedAreaExtents(NiPoint3& a_min, NiPoint3& a_max, bool a_unk3)
+		inline void GetLoadedAreaExtents(NiPoint3& a_min, NiPoint3& a_max, bool a_companionMap)
 		{
 			using func_t = decltype(&GetLoadedAreaExtents);
 			static REL::Relocation<func_t> func{ REL::RelocationID(274773, 2224091) };  // VR: tested
-			return func(a_min, a_max, a_unk3);
+			return func(a_min, a_max, a_companionMap);
 		}
 
 		/**

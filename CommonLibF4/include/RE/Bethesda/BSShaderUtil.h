@@ -82,19 +82,19 @@ namespace RE::BSShaderUtil
 	}
 
 	// Culls a_scene for a_camera and hands what is seen to the accumulator of a_process. For the render thread.
-	inline void AccumulateScene(NiCamera* a_camera, NiAVObject* a_scene, BSCullingProcess& a_process, bool a_unk)
+	inline void AccumulateScene(NiCamera* a_camera, NiAVObject* a_scene, BSCullingProcess& a_process, bool a_fadeNodeOnVisible)
 	{
 		using func_t = decltype(&AccumulateScene);
 		static REL::Relocation<func_t> func{ REL::RelocationID(1551978, 2317574) };  // VR: tested
-		return func(a_camera, a_scene, a_process, a_unk);
+		return func(a_camera, a_scene, a_process, a_fadeNodeOnVisible);
 	}
 
 	// AccumulateScene for each object of a_scenes. For the render thread.
-	inline void AccumulateSceneArray(NiCamera* a_camera, BSTArray<NiPointer<NiAVObject>>& a_scenes, BSCullingProcess& a_process, bool a_unk)
+	inline void AccumulateSceneArray(NiCamera* a_camera, BSTArray<NiPointer<NiAVObject>>& a_scenes, BSCullingProcess& a_process, bool a_skipHidden)
 	{
 		using func_t = decltype(&AccumulateSceneArray);
 		static REL::Relocation<func_t> func{ REL::RelocationID(899120, 2317575) };  // VR: tested
-		return func(a_camera, a_scenes, a_process, a_unk);
+		return func(a_camera, a_scenes, a_process, a_skipHidden);
 	}
 
 	// Drops the render passes of every geometry under a_object, through its shader property. For the render thread:
@@ -147,13 +147,14 @@ namespace RE::BSShaderUtil
 
 	/**
 	 * Sets the horizontal field of view, in degrees, of a scene graph's camera, or of a_camera when it isn't null.
-	 * The settings can lock the value; a_force sets it anyway. What a_flag does isn't settled.
+	 * The settings can lock the value; a_force sets it anyway. With a_setLODMult the camera's LOD
+	 * factor follows the field of view.
 	 */
-	inline void SetCameraFOV(BSSceneGraph* a_sceneGraph, float a_fov, bool a_force, NiCamera* a_camera, bool a_flag)
+	inline void SetCameraFOV(BSSceneGraph* a_sceneGraph, float a_fov, bool a_force, NiCamera* a_camera, bool a_setLODMult)
 	{
 		using func_t = void (*)(BSSceneGraph*, float, bool, NiCamera*, bool);
 		static REL::Relocation<func_t> func{ REL::RelocationID(1491349, 2317601) };  // VR: tested
-		return func(a_sceneGraph, a_fov, a_force, a_camera, a_flag);
+		return func(a_sceneGraph, a_fov, a_force, a_camera, a_setLODMult);
 	}
 
 	/**

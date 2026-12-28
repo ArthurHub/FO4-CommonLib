@@ -652,11 +652,11 @@ namespace RE
 			 * Renderer data of a dynamic shape from a_vertexData (a_vertexDataSize bytes, layout a_vertexDesc) and
 			 * 16-bit indices. For the render thread.
 			 */
-			[[nodiscard]] DynamicTriShape* CreateDynamicTriShape(void* a_vertexData, std::uint32_t a_vertexDataSize, std::uint64_t a_vertexDesc, std::uint32_t a_arg4, std::uint16_t* a_indices, std::uint32_t a_arg6)
+			[[nodiscard]] DynamicTriShape* CreateDynamicTriShape(void* a_vertexData, std::uint32_t a_vertexDataSize, std::uint64_t a_vertexDesc, std::uint32_t a_vertexCount, std::uint16_t* a_indices, std::uint32_t a_indexCount)
 			{
 				using func_t = decltype(&Renderer::CreateDynamicTriShape);
 				static REL::Relocation<func_t> func{ REL::RelocationID(946526, 2276852) };  // VR: tested
-				return func(this, a_vertexData, a_vertexDataSize, a_vertexDesc, a_arg4, a_indices, a_arg6);
+				return func(this, a_vertexData, a_vertexDataSize, a_vertexDesc, a_vertexCount, a_indices, a_indexCount);
 			}
 
 			/**
@@ -1038,21 +1038,21 @@ namespace RE
 			/**
 			 * A new texture of a_width x a_height from a_data, with a_usage and a_format; a_sRGB picks the sRGB variant.
 			 */
-			[[nodiscard]] Texture* CreateTextureFromBuffer(std::uint32_t a_width, std::uint32_t a_height, char* a_data, bool a_unk4, bool a_unk5, Usage a_usage, Format a_format, bool a_unk8)
+			[[nodiscard]] Texture* CreateTextureFromBuffer(std::uint32_t a_width, std::uint32_t a_height, char* a_data, bool a_sRGB, bool a_uav, Usage a_usage, Format a_format, bool a_mipMaps)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateTextureFromBuffer);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1249629, 2276917) };  // VR: tested
-				return func(this, a_width, a_height, a_data, a_unk4, a_unk5, a_usage, a_format, a_unk8);
+				return func(this, a_width, a_height, a_data, a_sRGB, a_uav, a_usage, a_format, a_mipMaps);
 			}
 
 			/**
 			 * A new texture read from a_stream (a DDS file). a_unk2 is unused; the other two go to the loader.
 			 */
-			[[nodiscard]] Texture* CreateTextureFromStream(BSResourceNiBinaryStream* a_stream, bool a_unk2, bool a_unk3, bool a_unk4)
+			[[nodiscard]] Texture* CreateTextureFromStream(BSResourceNiBinaryStream* a_stream, bool a_unk2, bool a_forceSRGB, bool a_allowDegrade)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::CreateTextureFromStream);
 				static REL::Relocation<func_t> func{ REL::RelocationID(39969, 2276913) };  // VR: tested
-				return func(this, a_stream, a_unk2, a_unk3, a_unk4);
+				return func(this, a_stream, a_unk2, a_forceSRGB, a_allowDegrade);
 			}
 
 			/**
@@ -1141,11 +1141,11 @@ namespace RE
 			 * The texture streamer's texture from a_desc's header, with its stream data when the texture streams (Texture
 			 * flags3 bit 0). a_unused isn't read on VR.
 			 */
-			[[nodiscard]] Texture* CreateStreamingTexture(BSTextureStreamer::NativeDesc<TextureHeader>& a_desc, bool a_unused, bool a_arg3, BSTextureStreamer::ChunkReadDesc& a_readDesc, bool a_arg5)
+			[[nodiscard]] Texture* CreateStreamingTexture(BSTextureStreamer::NativeDesc<TextureHeader>& a_desc, bool a_unused, bool a_forceSRGB, BSTextureStreamer::ChunkReadDesc& a_readDesc, bool a_allowDegrade)
 			{
 				using func_t = decltype(&Renderer::CreateStreamingTexture);
 				static REL::Relocation<func_t> func{ REL::RelocationID(917602, 2276914) };  // VR: tested
-				return func(this, a_desc, a_unused, a_arg3, a_readDesc, a_arg5);
+				return func(this, a_desc, a_unused, a_forceSRGB, a_readDesc, a_allowDegrade);
 			}
 
 			/**
@@ -1404,11 +1404,11 @@ namespace RE
 			/**
 			 * Copies a texture into another on the current context.
 			 */
-			void CopyTexture(Texture* a_target, Texture* a_source, std::uint32_t a_unk3, std::uint32_t a_unk4, std::uint32_t a_unk5, std::uint32_t a_unk6)
+			void CopyTexture(Texture* a_target, Texture* a_source, std::uint32_t a_x, std::uint32_t a_y, std::uint32_t a_width, std::uint32_t a_height)
 			{
 				using func_t = decltype(&Renderer::CopyTexture);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1007733, 2276922) };  // VR: tested
-				return func(this, a_target, a_source, a_unk3, a_unk4, a_unk5, a_unk6);
+				return func(this, a_target, a_source, a_x, a_y, a_width, a_height);
 			}
 
 			/**
@@ -1579,11 +1579,11 @@ namespace RE
 			 * Draws the collected depth pass: opaque objects, then alpha tested ones. Every call passes null, null, 0, 1,
 			 * 0, 1. The flat games don't read the renderer.
 			 */
-			void DoZPrePass(void* a_unk1, void* a_unk2, float a_1, float a_2, float a_3, float a_4)
+			void DoZPrePass(const NiCamera* a_firstCamera, const NiCamera* a_secondCamera, float a_firstDepthNear, float a_firstDepthFar, float a_secondDepthNear, float a_secondDepthFar)
 			{
 				using func_t = decltype(&Renderer::DoZPrePass);
 				static REL::Relocation<func_t> func{ REL::VariantID(1491502, 2276973, 0x1D955E0) };  // VR: tested
-				return func(this, a_unk1, a_unk2, a_1, a_2, a_3, a_4);
+				return func(this, a_firstCamera, a_secondCamera, a_firstDepthNear, a_firstDepthFar, a_secondDepthNear, a_secondDepthFar);
 			}
 
 			/**
@@ -2377,14 +2377,14 @@ namespace RE
 			}
 
 			/**
-			 * Copies a render target's texture into a_texture, on the immediate context: the whole resource with a_unk3, else the
+			 * Copies a render target's texture into a_texture, on the immediate context: the whole resource with a_wholeResource, else the
 			 * first subresource alone. a_unk4 isn't read.
 			 */
-			void CopyRenderTargetToTexture(std::int32_t a_target, Texture* a_texture, bool a_unk3, bool a_unk4)
+			void CopyRenderTargetToTexture(std::int32_t a_target, Texture* a_texture, bool a_wholeResource, bool a_unk4)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::CopyRenderTargetToTexture);
 				static REL::Relocation<func_t> func{ REL::VariantID(1561984, 2277216, 0x1DBAD20) };  // VR: tested
-				return func(this, a_target, a_texture, a_unk3, a_unk4);
+				return func(this, a_target, a_texture, a_wholeResource, a_unk4);
 			}
 
 			void GenerateMipsForRenderTarget(std::int32_t a_target)
@@ -2405,11 +2405,11 @@ namespace RE
 			/**
 			 * Writes the render target's texture to the file a_path in a_format, under the renderer's lock.
 			 */
-			void SaveRenderTargetToFile(std::int32_t a_target, char* a_path, TextureFileFormat a_format, bool a_unk4)
+			void SaveRenderTargetToFile(std::int32_t a_target, char* a_path, TextureFileFormat a_format, bool a_saveAlpha)
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::SaveRenderTargetToFile);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1216468, 2277214) };  // VR: tested
-				return func(this, a_target, a_path, a_format, a_unk4);
+				return func(this, a_target, a_path, a_format, a_saveAlpha);
 			}
 
 			// Destroys every target the manager made; the game does it as the renderer shuts down or resizes.
@@ -2792,21 +2792,21 @@ namespace RE
 		/**
 		 * Writes a D3D11 texture to a file, under the renderer's lock.
 		 */
-		[[nodiscard]] inline bool SaveD3D11TextureToFile(REX::W32::ID3D11Texture2D* a_texture, const char* a_path, TextureFileFormat a_format, bool a_unk4, bool a_unk5)
+		[[nodiscard]] inline bool SaveD3D11TextureToFile(REX::W32::ID3D11Texture2D* a_texture, const char* a_path, TextureFileFormat a_format, bool a_saveAlpha, bool a_noConversion)
 		{
 			using func_t = decltype(&SaveD3D11TextureToFile);
 			static REL::Relocation<func_t> func{ REL::RelocationID(146224, 2277032) };  // VR: tested
-			return func(a_texture, a_path, a_format, a_unk4, a_unk5);
+			return func(a_texture, a_path, a_format, a_saveAlpha, a_noConversion);
 		}
 
 		/**
 		 * Makes the texture of a description from a texture archive, with the mips its chunks hold.
 		 */
-		[[nodiscard]] inline bool CreateStreamingDDSTexture(BSTextureStreamer::NativeDesc<TextureHeader>& a_desc, Texture** a_texture, bool a_unk3, void* a_chunkRead, bool a_unk5)
+		[[nodiscard]] inline bool CreateStreamingDDSTexture(BSTextureStreamer::NativeDesc<TextureHeader>& a_desc, Texture** a_texture, bool a_forceSRGB, void* a_chunkRead, bool a_allowDegrade)
 		{
 			using func_t = decltype(&CreateStreamingDDSTexture);
 			static REL::Relocation<func_t> func{ REL::RelocationID(823682, 2277293) };  // VR: tested
-			return func(a_desc, a_texture, a_unk3, a_chunkRead, a_unk5);
+			return func(a_desc, a_texture, a_forceSRGB, a_chunkRead, a_allowDegrade);
 		}
 
 		/**

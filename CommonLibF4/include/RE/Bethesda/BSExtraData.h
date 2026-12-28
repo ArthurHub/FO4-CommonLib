@@ -2546,11 +2546,11 @@ namespace RE
 
 		// Adds an actor to ExtraFollower's list with the float, adding the extra; the player's handle does nothing. Holds the write
 		// lock.
-		void AddFollower(const ActorHandle& a_follower, float a_unk)
+		void AddFollower(const ActorHandle& a_follower, float a_followDistance)
 		{
 			using func_t = decltype(&ExtraDataList::AddFollower);
 			static REL::Relocation<func_t> func{ REL::RelocationID(384117, 2190158) };  // VR: tested
-			return func(this, a_follower, a_unk);
+			return func(this, a_follower, a_followDistance);
 		}
 
 		// Makes the reference have (a_has) or lack the keyword, whatever its base says, in ExtraKeywords. Holds the write lock.
@@ -3776,13 +3776,13 @@ namespace RE
 
 		/**
 		* Unlinks the reference a_ref owns this list of from what ExtraLinkedRef links it to and from its
-		* ExtraLinkedRefChildren; a_flag is handed on to the unlinking (its role is not proven).
+		* ExtraLinkedRefChildren; with a_removeFromChildren it is taken out of its links' ExtraLinkedRefChildren too.
 		*/
-		void CleanUpLinkedRefs(TESObjectREFR* a_ref, bool a_flag)
+		void CleanUpLinkedRefs(TESObjectREFR* a_ref, bool a_removeFromChildren)
 		{
 			using func_t = decltype(&ExtraDataList::CleanUpLinkedRefs);
 			static REL::Relocation<func_t> func{ REL::RelocationID(669053, 2190309) };  // VR: tested
-			return func(this, a_ref, a_flag);
+			return func(this, a_ref, a_removeFromChildren);
 		}
 
 		/**

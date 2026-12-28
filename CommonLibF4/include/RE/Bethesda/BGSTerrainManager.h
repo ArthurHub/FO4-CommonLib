@@ -100,11 +100,11 @@ namespace RE
 		 * Loads, fades and drops blocks for a viewer at a_position. a_type 2 is a jump to a new place, 3 a full update; the game's
 		 * frame update passes others. For the main thread.
 		 */
-		void Update(const NiPoint3& a_position, const std::uint32_t& a_type, bool a_unk4)
+		void Update(const NiPoint3& a_position, const std::uint32_t& a_type, bool a_exteriorPreload)
 		{
 			using func_t = decltype(&BGSTerrainManager::Update);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1011681, 2213602) };  // VR: tested
-			return func(this, a_position, a_type, a_unk4);
+			return func(this, a_position, a_type, a_exteriorPreload);
 		}
 
 		/**
@@ -130,11 +130,11 @@ namespace RE
 		/**
 		 * Drops every block; the next Update loads them again.
 		 */
-		void UnloadAll(bool a_unk2, bool a_unk3)
+		void UnloadAll(bool a_unloadStaticData, bool a_shutdown)
 		{
 			using func_t = decltype(&BGSTerrainManager::UnloadAll);
 			static REL::Relocation<func_t> func{ REL::RelocationID(594795, 2213612) };  // VR: tested
-			return func(this, a_unk2, a_unk3);
+			return func(this, a_unloadStaticData, a_shutdown);
 		}
 
 		/**
@@ -313,11 +313,11 @@ namespace RE
 		/**
 		 * Whether the square's blocks are shown while a_cell is the loaded one.
 		 */
-		[[nodiscard]] bool CheckNodeVisible(TESObjectCELL* a_cell, bool a_unk3)
+		[[nodiscard]] bool CheckNodeVisible(TESObjectCELL* a_cell, bool a_strict)
 		{
 			using func_t = decltype(&BGSTerrainNode::CheckNodeVisible);
 			static REL::Relocation<func_t> func{ REL::RelocationID(322648, 2213677) };  // VR: tested
-			return func(this, a_cell, a_unk3);
+			return func(this, a_cell, a_strict);
 		}
 
 		/**

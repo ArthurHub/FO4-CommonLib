@@ -130,11 +130,11 @@ namespace RE
 		/**
 		 * The action points a_action costs, a_cost before the player's perks adjust it (NGVR passes true, false).
 		 */
-		[[nodiscard]] static float AdjustActionPoints(Action a_action, float a_cost, bool a_arg3, bool a_arg4)
+		[[nodiscard]] static float AdjustActionPoints(Action a_action, float a_cost, bool a_vats, bool a_specialAttack)
 		{
 			using func_t = decltype(&ActionPoints::AdjustActionPoints);
 			static REL::Relocation<func_t> func{ REL::RelocationID(604271, 2209662) };  // VR: tested
-			return func(a_action, a_cost, a_arg3, a_arg4);
+			return func(a_action, a_cost, a_vats, a_specialAttack);
 		}
 	};
 	static_assert(std::is_empty_v<ActionPoints>);
@@ -241,11 +241,11 @@ namespace RE
 		/**
 		 * Ends the playback of the queued attacks. Without a_force it does nothing while the first one's action is 9.
 		 */
-		void QuitVATSPlayback(bool a_force, bool a_unk2, bool a_unk3)
+		void QuitVATSPlayback(bool a_force, bool a_finishCommandPlayback, bool a_forceQuitNow)
 		{
 			using func_t = decltype(&VATS::QuitVATSPlayback);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1522578, 2237192) };  // VR: checked
-			return func(this, a_force, a_unk2, a_unk3);
+			return func(this, a_force, a_finishCommandPlayback, a_forceQuitNow);
 		}
 
 		/**

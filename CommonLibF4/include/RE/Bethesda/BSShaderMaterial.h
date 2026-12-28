@@ -112,13 +112,14 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSEffectShaderMaterial };
 
 		/**
-		 * Asks the texture database for the material's textures by their paths. What a_flag does isn't settled.
+		 * Asks the texture database for the material's textures by their paths. a_checkHD is handed
+		 * on with each.
 		 */
-		void LoadTextures(bool a_flag)
+		void LoadTextures(bool a_checkHD)
 		{
 			using func_t = decltype(&BSEffectShaderMaterial::LoadTextures);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1047095, 2318776) };  // VR: tested
-			return func(this, a_flag);
+			return func(this, a_checkHD);
 		}
 
 		// members - offsets are VR's, read from Fallout4VR.exe: Create 0x2894720 allocates 0xB0, CopyMembers
@@ -552,11 +553,11 @@ namespace RE
 		 * Gives the shared material equal to a_material, a new copy when there is none, with a reference the caller owns. With
 		 * a_unique the copy isn't shared. BSShaderProperty::SetMaterial does this for a property.
 		 */
-		[[nodiscard]] BSShaderMaterial* RegisterMaterial(BSShaderMaterial* a_material, bool a_unique, bool a_unk3)
+		[[nodiscard]] BSShaderMaterial* RegisterMaterial(BSShaderMaterial* a_material, bool a_unique, bool a_defaultGlowmap)
 		{
 			using func_t = decltype(&BSMaterialManager::RegisterMaterial);
 			static REL::Relocation<func_t> func{ REL::RelocationID(571316, 2318458) };  // VR: tested
-			return func(this, a_material, a_unique, a_unk3);
+			return func(this, a_material, a_unique, a_defaultGlowmap);
 		}
 
 		/**

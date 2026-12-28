@@ -530,11 +530,11 @@ namespace RE
 		/**
 		 * Opens the looks menu on a_ref, as Papyrus's Game.ShowRaceMenu does, with its arguments.
 		 */
-		inline void ShowLooksMenu(TESObjectREFR* a_ref, std::uint32_t a_mode, TESObjectREFR* a_unk3, TESObjectREFR* a_unk4, TESObjectREFR* a_unk5)
+		inline void ShowLooksMenu(TESObjectREFR* a_ref, std::uint32_t a_mode, TESObjectREFR* a_femaleSpouse, TESObjectREFR* a_maleSpouse, TESObjectREFR* a_vendor)
 		{
 			using func_t = decltype(&ShowLooksMenu);
 			static REL::Relocation<func_t> func{ REL::RelocationID(411372, 2223366) };  // VR: tested
-			return func(a_ref, a_mode, a_unk3, a_unk4, a_unk5);
+			return func(a_ref, a_mode, a_femaleSpouse, a_maleSpouse, a_vendor);
 		}
 	}
 

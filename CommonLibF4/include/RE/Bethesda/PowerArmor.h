@@ -45,11 +45,11 @@ namespace RE
 		}
 
 		// Puts the actor into the power armor frame a_furniture, as entering it does.
-		inline bool SwitchToPowerArmor(Actor& a_actor, TESObjectREFR* a_furniture, bool a_unk)
+		inline bool SwitchToPowerArmor(Actor& a_actor, TESObjectREFR* a_furniture, bool a_fromFurnitureEnter)
 		{
 			using func_t = decltype(&SwitchToPowerArmor);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1187476, 2219442) };  // VR: tested
-			return func(a_actor, a_furniture, a_unk);
+			return func(a_actor, a_furniture, a_fromFurnitureEnter);
 		}
 
 		/**
@@ -337,13 +337,13 @@ namespace RE
 
 		/**
 		 * Brings a frame's visible pieces in line with its inventory after a menu moved a_object to or off it; a plain AddItem or
-		 * RemoveItem leaves them as they were. With a_unk3 false an armor piece is also fitted to the frame's slots.
+		 * RemoveItem leaves them as they were. With a_fromContainer false an armor piece is also fitted to the frame's slots.
 		 */
-		inline void HandleItemTransfer(TESObjectREFR& a_frame, TESBoundObject& a_object, bool a_unk3, BSTSmartPointer<ExtraDataList> a_extra)
+		inline void HandleItemTransfer(TESObjectREFR& a_frame, TESBoundObject& a_object, bool a_fromContainer, BSTSmartPointer<ExtraDataList> a_extra)
 		{
 			using func_t = decltype(&HandleItemTransfer);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1525458, 2219433) };  // VR: checked
-			return func(a_frame, a_object, a_unk3, a_extra);
+			return func(a_frame, a_object, a_fromContainer, a_extra);
 		}
 
 		/**

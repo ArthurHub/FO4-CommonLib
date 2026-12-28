@@ -2558,11 +2558,11 @@ namespace RE
 		};
 		static_assert(sizeof(RENDER_DATA) == 0x20);
 
-		void AttachReference3D(TESObjectREFR* a_ref, bool a_unk1, bool a_unk2)
+		void AttachReference3D(TESObjectREFR* a_ref, bool a_unk1, bool a_queueAttach)
 		{
 			using func_t = decltype(&TESObjectCELL::AttachReference3D);
 			static REL::Relocation<func_t> func{ REL::RelocationID(125567, 2200620) };  // VR: tested
-			return func(this, a_ref, a_unk1, a_unk2);
+			return func(this, a_ref, a_unk1, a_queueAttach);
 		}
 
 		[[nodiscard]] bhkWorld* GetbhkWorld() const
@@ -2675,24 +2675,24 @@ namespace RE
 
 		/**
 		 * Puts a_ref in the cell: sets its parent cell and adds it to the cell's reference list (and, for a loaded
-		 * cell, its 3D). Does nothing for a null reference or one without a base object. a_unk goes on to
-		 * AttachReference3D; its meaning isn't proven.
+		 * cell, its 3D). Does nothing for a null reference or one without a base object. a_onTop goes on to
+		 * AttachReference3D.
 		 */
-		void AddReference(TESObjectREFR* a_ref, bool a_unk)
+		void AddReference(TESObjectREFR* a_ref, bool a_onTop)
 		{
 			using func_t = void (TESObjectCELL::*)(TESObjectREFR*, bool);
 			static REL::Relocation<func_t> func{ REL::RelocationID(128520, 2200618) };  // VR: tested
-			return func(this, a_ref, a_unk);
+			return func(this, a_ref, a_onTop);
 		}
 
 		/**
 		 * AddReference with the reference behind a_ref; nothing for a handle that no longer resolves.
 		 */
-		void AddReference(const ObjectRefHandle& a_ref, bool a_unk)
+		void AddReference(const ObjectRefHandle& a_ref, bool a_onTop)
 		{
 			using func_t = void (TESObjectCELL::*)(const ObjectRefHandle&, bool);
 			static REL::Relocation<func_t> func{ REL::RelocationID(923409, 2200619) };  // VR: tested
-			return func(this, a_ref, a_unk);
+			return func(this, a_ref, a_onTop);
 		}
 
 		// Takes the reference out of the cell's list, and its 3D out of the cell's.
@@ -2968,11 +2968,11 @@ namespace RE
 		/**
 		 * Puts the cell's references that want 3D on the load queue, by their priority.
 		 */
-		void QueueReferences(bool a_unk)
+		void QueueReferences(bool a_highPriorityOnly)
 		{
 			using func_t = decltype(&TESObjectCELL::QueueReferences);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1465588, 2200293) };  // VR: tested
-			return func(this, a_unk);
+			return func(this, a_highPriorityOnly);
 		}
 
 		/**
@@ -3009,11 +3009,11 @@ namespace RE
 		 * Takes the cell out of the loaded world: its references' 3D, land, physics and combined objects, back to the
 		 * loaded state. Does nothing unless the cell is attached or attaching.
 		 */
-		void Detach(bool a_unk1, bool a_unk2)
+		void Detach(bool a_detachHavok, bool a_duringCellUnload)
 		{
 			using func_t = decltype(&TESObjectCELL::Detach);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1226169, 2200400) };  // VR: tested
-			return func(this, a_unk1, a_unk2);
+			return func(this, a_detachHavok, a_duringCellUnload);
 		}
 
 		/**
@@ -3473,11 +3473,11 @@ namespace RE
 		/**
 		 * Attaches the land's 3D to its cell's: geometry, textures and visibility.
 		 */
-		void Attach3D(bool a_unk)
+		void Attach3D(bool a_createPhysics)
 		{
 			using func_t = decltype(&TESObjectLAND::Attach3D);
 			static REL::Relocation<func_t> func{ REL::RelocationID(40873, 2200047) };  // VR: tested
-			return func(this, a_unk);
+			return func(this, a_createPhysics);
 		}
 
 		/**
@@ -3672,13 +3672,14 @@ namespace RE
 		/**
 		 * Appends to a_infos the topic's infos a_speaker may say to a_target now (their conditions pass). False, with
 		 * nothing added, for a deleted topic, one without infos, or when its quest's conditions (QConditions) fail for
-		 * a_speaker, which the player skips. The engine sets a_flag (false first).
+		 * a_speaker, which the player skips. a_dispositionFailure is set when an info
+		 * was refused for the speaker's disposition.
 		 */
-		bool GetAllMatchingInfos(BSTArray<TESTopicInfo*>* a_infos, bool& a_flag, TESObjectREFR* a_speaker, TESObjectREFR* a_target, bool a_arg5, TESTopic* a_previousTopic)
+		bool GetAllMatchingInfos(BSTArray<TESTopicInfo*>* a_infos, bool& a_dispositionFailure, TESObjectREFR* a_speaker, TESObjectREFR* a_target, bool a_isConversation, TESTopic* a_previousTopic)
 		{
 			using func_t = decltype(&TESTopic::GetAllMatchingInfos);
 			static REL::Relocation<func_t> func{ REL::RelocationID(765603, 2208364) };  // VR: tested
-			return func(this, a_infos, a_flag, a_speaker, a_target, a_arg5, a_previousTopic);
+			return func(this, a_infos, a_dispositionFailure, a_speaker, a_target, a_isConversation, a_previousTopic);
 		}
 
 		/**

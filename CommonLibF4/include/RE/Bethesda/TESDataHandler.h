@@ -248,22 +248,22 @@ namespace RE
 		 * Data load only (see CompileFilesID): opens and compiles the plugin files in load order, then constructs their
 		 * forms. Both of the engine's callers pass false; false also clears one of TES's pointers (+0xD8).
 		 */
-		bool CompileFiles(bool a_unk)
+		bool CompileFiles(bool a_downloadedContentOnly)
 		{
 			using func_t = decltype(&TESDataHandler::CompileFiles);
 			static REL::Relocation<func_t> func{ REL::RelocationID(57137, 2192321) };  // VR: tested
-			return func(this, a_unk);
+			return func(this, a_downloadedContentOnly);
 		}
 
 		/**
 		 * Data load only (see CompileFilesID): makes or loads the form of a_file's current record. a_form is the form
 		 * to load into; null finds or makes it by the record's ID. False when the record is skipped.
 		 */
-		bool ConstructObject(TESFile* a_file, bool a_unk3, TESForm* a_form, bool a_unk5)
+		bool ConstructObject(TESFile* a_file, bool a_noExistingForms, TESForm* a_form, bool a_ignoreMissingLastLoadedCell)
 		{
 			using func_t = decltype(&TESDataHandler::ConstructObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1333622, 2192328) };  // VR: tested
-			return func(this, a_file, a_unk3, a_form, a_unk5);
+			return func(this, a_file, a_noExistingForms, a_form, a_ignoreMissingLastLoadedCell);
 		}
 
 		/**
@@ -277,15 +277,15 @@ namespace RE
 		}
 
 		/**
-		 * Data load only (see CompileFilesID): reads the plugins file and orders the plugin files by it. With a_unk false, as
+		 * Data load only (see CompileFilesID): reads the plugins file and orders the plugin files by it. With a_sortOnly false, as
 		 * the start-up passes, it also marks the listed ones to load and returns whether there was one; the start-up marks
 		 * the game's own master when there wasn't.
 		 */
-		bool SortAndLoadPluginsFromPluginsFile(bool a_unk)
+		bool SortAndLoadPluginsFromPluginsFile(bool a_sortOnly)
 		{
 			using func_t = decltype(&TESDataHandler::SortAndLoadPluginsFromPluginsFile);
 			static REL::Relocation<func_t> func{ REL::RelocationID(196618, 2192324, 196618, 4476763) };  // VR: tested
-			return func(this, a_unk);
+			return func(this, a_sortOnly);
 		}
 
 		/**

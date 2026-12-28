@@ -67,17 +67,17 @@ namespace RE
 			}
 
 			/**
-			 * Queues a read of a_size bytes at a_offset of a_file (its path a_id) into a_buffer at a_priority: with a_unk10 in
+			 * Queues a read of a_size bytes at a_offset of a_file (its path a_id) into a_buffer at a_priority: with a_cache in
 			 * 64 KB blocks (1.10.163 and VR through the other Request, 1.10.984 and 1.11.x inline), without it whole, through the
 			 * other Request. a_signal counts the blocks done, a_blocks gets their number, a_read the bytes. False when nothing
 			 * was queued.
 			 */
 			bool Request(BSSystemFile* a_file, ID& a_id, void* a_buffer, std::uint64_t a_size, std::uint64_t a_offset, std::uint32_t a_priority,
-				std::uint32_t* a_signal, std::uint32_t& a_blocks, std::uint64_t* a_read, bool a_unk10, BSEventFlag* a_event)
+				std::uint32_t* a_signal, std::uint32_t& a_blocks, std::uint64_t* a_read, bool a_cache, BSEventFlag* a_event)
 			{
 				using func_t = bool (Streamer::*)(BSSystemFile*, ID&, void*, std::uint64_t, std::uint64_t, std::uint32_t, std::uint32_t*, std::uint32_t&, std::uint64_t*, bool, BSEventFlag*);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1472527, 2268842) };  // VR: tested
-				return func(this, a_file, a_id, a_buffer, a_size, a_offset, a_priority, a_signal, a_blocks, a_read, a_unk10, a_event);
+				return func(this, a_file, a_id, a_buffer, a_size, a_offset, a_priority, a_signal, a_blocks, a_read, a_cache, a_event);
 			}
 
 			/**
@@ -85,11 +85,11 @@ namespace RE
 			 * a_signal counts it done, a_read gets the bytes. False when it wasn't queued.
 			 */
 			bool Request(BSSystemFile* a_file, ID& a_id, void* a_buffer, std::uint64_t a_size, std::uint64_t a_offset, std::uint32_t a_priority,
-				std::uint32_t* a_signal, std::uint64_t* a_read, bool a_unk9, BSEventFlag* a_event)
+				std::uint32_t* a_signal, std::uint64_t* a_read, bool a_cache, BSEventFlag* a_event)
 			{
 				using func_t = bool (Streamer::*)(BSSystemFile*, ID&, void*, std::uint64_t, std::uint64_t, std::uint32_t, std::uint32_t*, std::uint64_t*, bool, BSEventFlag*);
 				static REL::Relocation<func_t> func{ REL::RelocationID(646993, 2268843) };  // VR: tested
-				return func(this, a_file, a_id, a_buffer, a_size, a_offset, a_priority, a_signal, a_read, a_unk9, a_event);
+				return func(this, a_file, a_id, a_buffer, a_size, a_offset, a_priority, a_signal, a_read, a_cache, a_event);
 			}
 
 			/**
@@ -106,11 +106,11 @@ namespace RE
 			/**
 			 * Waits until *a_signal reaches a_count (a Request's blocks), on a_event when given.
 			 */
-			void WaitOnSignalCount(std::uint32_t* a_signal, std::uint32_t a_count, bool a_unk3, BSEventFlag* a_event)
+			void WaitOnSignalCount(std::uint32_t* a_signal, std::uint32_t a_count, bool a_useLock, BSEventFlag* a_event)
 			{
 				using func_t = decltype(&Streamer::WaitOnSignalCount);
 				static REL::Relocation<func_t> func{ REL::RelocationID(316643, 2268849) };  // VR: tested
-				return func(this, a_signal, a_count, a_unk3, a_event);
+				return func(this, a_signal, a_count, a_useLock, a_event);
 			}
 
 			/**

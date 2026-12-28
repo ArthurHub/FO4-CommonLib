@@ -1188,11 +1188,11 @@ namespace RE
 		 * Damages a_ref by a_damage less what it resists of a_damageType, and moves it on to the stage it then is in. Null for
 		 * plain damage.
 		 */
-		void DamageObject(TESObjectREFR* a_ref, ActorValueInfo* a_damageType, float a_damage, bool a_unk4)
+		void DamageObject(TESObjectREFR* a_ref, ActorValueInfo* a_damageType, float a_damage, bool a_selfDamage)
 		{
 			using func_t = decltype(&BGSDestructibleObjectForm::DamageObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(774939, 2192676) };  // VR: tested
-			return func(this, a_ref, a_damageType, a_damage, a_unk4);
+			return func(this, a_ref, a_damageType, a_damage, a_selfDamage);
 		}
 
 		/**
@@ -2546,11 +2546,11 @@ namespace RE
 		 * Picks a_ref's NPC from this base's leveled templates, once, and sets a_ref up with it: template base, object template
 		 * mods, inventory, race and scripts. Nothing without a leveled template or when a_ref has its pick.
 		 */
-		void CalcTemplateForRef(TESObjectREFR* a_ref, bool a_unk2)
+		void CalcTemplateForRef(TESObjectREFR* a_ref, bool a_skipInit)
 		{
 			using func_t = decltype(&TESActorBaseData::CalcTemplateForRef);
 			static REL::Relocation<func_t> func{ REL::RelocationID(382446, 2192884) };  // VR: tested
-			return func(this, a_ref, a_unk2);
+			return func(this, a_ref, a_skipInit);
 		}
 
 		// members

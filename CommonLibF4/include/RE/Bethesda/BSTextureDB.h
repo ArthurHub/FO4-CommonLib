@@ -74,13 +74,13 @@ namespace RE
 
 		/**
 		 * Asks for the texture at a path without waiting for it: a_handle keeps the request, GetTextureFromHandle takes
-		 * the texture from it. The game's callers pass true for a_unk3.
+		 * the texture from it. The game's callers pass true for a_allowSearch.
 		 */
-		[[nodiscard]] static BSResource::ErrorCode Request(const char* a_path, Handle& a_handle, bool a_unk3, bool a_isCubeMap, std::uint32_t a_loadLevel, std::uint32_t a_priority, bool a_replicateCubeMap, bool a_isSRGB, bool a_allowDegrade)
+		[[nodiscard]] static BSResource::ErrorCode Request(const char* a_path, Handle& a_handle, bool a_allowSearch, bool a_isCubeMap, std::uint32_t a_loadLevel, std::uint32_t a_priority, bool a_replicateCubeMap, bool a_isSRGB, bool a_allowDegrade)
 		{
 			using func_t = decltype(&BSTextureDB::Request);
 			static REL::Relocation<func_t> func{ REL::RelocationID(721878, 2274874) };  // VR: tested
-			return func(a_path, a_handle, a_unk3, a_isCubeMap, a_loadLevel, a_priority, a_replicateCubeMap, a_isSRGB, a_allowDegrade);
+			return func(a_path, a_handle, a_allowSearch, a_isCubeMap, a_loadLevel, a_priority, a_replicateCubeMap, a_isSRGB, a_allowDegrade);
 		}
 
 		/**

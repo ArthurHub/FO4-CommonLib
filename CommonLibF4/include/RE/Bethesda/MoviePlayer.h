@@ -130,11 +130,11 @@ namespace RE
 		/**
 		 * Advances and draws the movie by one frame; whether it is still playing.
 		 */
-		bool Update(bool a_arg1, bool a_arg2)
+		bool Update(bool a_forceContinue, bool a_skipClear)
 		{
 			using func_t = decltype(&Movie::Update);
 			static REL::Relocation<func_t> func{ REL::RelocationID(783050, 2300585) };  // VR: tested
-			return func(this, a_arg1, a_arg2);
+			return func(this, a_forceContinue, a_skipClear);
 		}
 
 		/**

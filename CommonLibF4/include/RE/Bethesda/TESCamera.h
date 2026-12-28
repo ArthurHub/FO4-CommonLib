@@ -679,14 +679,14 @@ namespace RE
 
 		/**
 		 * Starts the dialogue camera while the player is the camera target: pushes the dialogue state (PushState;
-		 * 1.10.163 inlines it). a_arg goes negated to the dialogue camera; its meaning isn't known. VR's PushState
+		 * 1.10.163 inlines it). Its opening is played unless a_isResume is set. VR's PushState
 		 * does nothing while the game's IVRSystem pointer is set, as it is in VR play.
 		 */
-		void StartDialogueMode(bool a_arg)
+		void StartDialogueMode(bool a_isResume)
 		{
 			using func_t = decltype(&PlayerCamera::StartDialogueMode);
 			static REL::Relocation<func_t> func{ REL::VariantID(424877, 2248366, 0x12CCAA0) };  // VR: tested
-			return func(this, a_arg);
+			return func(this, a_isResume);
 		}
 
 		/**
@@ -815,11 +815,11 @@ namespace RE
 		/**
 		 * Fades out the actor the camera at a_position is too near to; a_actor is the one faded, in and out.
 		 */
-		void CollideAndFadeOutActor(const NiPoint3& a_position, Actor*& a_actor, bool a_unk3)
+		void CollideAndFadeOutActor(const NiPoint3& a_position, Actor*& a_actor, bool a_fadeOutCloseActors)
 		{
 			using func_t = decltype(&PlayerCamera::CollideAndFadeOutActor);
 			static REL::Relocation<func_t> func{ REL::RelocationID(202079, 2248393) };  // VR: checked
-			return func(this, a_position, a_actor, a_unk3);
+			return func(this, a_position, a_actor, a_fadeOutCloseActors);
 		}
 
 		/**
@@ -1119,11 +1119,11 @@ namespace RE
 	/**
 	 * Shakes the player's camera, less the farther a_source is. VR's function is empty: nothing shakes there.
 	 */
-	inline void ShakeCamera(float a_strength, const NiPoint3& a_source, float a_duration, float a_unk4)
+	inline void ShakeCamera(float a_strength, const NiPoint3& a_source, float a_duration, float a_distanceMult)
 	{
 		using func_t = decltype(&ShakeCamera);
 		static REL::Relocation<func_t> func{ REL::RelocationID(758209, 2214730) };  // VR: tested
-		return func(a_strength, a_source, a_duration, a_unk4);
+		return func(a_strength, a_source, a_duration, a_distanceMult);
 	}
 
 	/**
