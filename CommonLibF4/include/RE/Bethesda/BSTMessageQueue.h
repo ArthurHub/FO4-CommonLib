@@ -68,21 +68,28 @@ namespace RE
 	struct BSTLocklessQueue
 	{
 	public:
+		// how far apart a queue's counters are, and what the queue is aligned to
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static constexpr std::size_t kCounterAlign = 0x40;
+#else
+		static constexpr std::size_t kCounterAlign = 0x80;
+#endif
+
 		template <class T, std::uint32_t SIZE, std::uint32_t UNKNOWN>
-		class alignas(0x80) PtrMultiProdCons
+		class alignas(kCounterAlign) PtrMultiProdCons
 		{
 		public:
 			// members
-			T* data[SIZE];                                   // 00
-			alignas(0x80) volatile std::uint32_t start;      // ??
-			alignas(0x80) volatile std::uint32_t fetched;    // ??
-			alignas(0x80) volatile std::uint32_t end;        // ??
-			alignas(0x80) volatile std::uint32_t allocated;  // ??
+			T* data[SIZE];                                            // 00
+			alignas(kCounterAlign) volatile std::uint32_t start;      // ??
+			alignas(kCounterAlign) volatile std::uint32_t fetched;    // ??
+			alignas(kCounterAlign) volatile std::uint32_t end;        // ??
+			alignas(kCounterAlign) volatile std::uint32_t allocated;  // ??
 		};
-		static_assert(sizeof(PtrMultiProdCons<void*, 128, 0>) == 0x600);
+		static_assert(sizeof(PtrMultiProdCons<void*, 128, 0>) == 0x400 + 4 * kCounterAlign);
 
 		template <class QueueContainer, class T, std::uint32_t SIZE, std::uint32_t UNKNOWN>
-		struct alignas(0x80) ObjQueueBase
+		struct alignas(kCounterAlign) ObjQueueBase
 		{
 		public:
 			// members
@@ -90,13 +97,13 @@ namespace RE
 			QueueContainer queued;      // ??
 			QueueContainer free;        // ??
 		};
-		static_assert(sizeof(ObjQueueBase<PtrMultiProdCons<void*, 128, 0>, void*, 64, 0>) == 0xE00);
+		static_assert(sizeof(ObjQueueBase<PtrMultiProdCons<void*, 128, 0>, void*, 64, 0>) == 0xA00 + 8 * kCounterAlign);
 
 		template <class T, std::uint32_t SIZE, std::uint32_t UNKNOWN>
-		class alignas(0x80) ObjMultiProdCons :
+		class alignas(kCounterAlign) ObjMultiProdCons :
 			public ObjQueueBase<PtrMultiProdCons<T, SIZE * 2, UNKNOWN>, T, SIZE, UNKNOWN>
 		{};
-		static_assert(sizeof(ObjMultiProdCons<void*, 64, 0>) == 0xE00);
+		static_assert(sizeof(ObjMultiProdCons<void*, 64, 0>) == 0xA00 + 8 * kCounterAlign);
 	};
 
 	// TODO: This isn't accurate, this is contains a statically allocated BSTLocklessQueue, figure out how to do this

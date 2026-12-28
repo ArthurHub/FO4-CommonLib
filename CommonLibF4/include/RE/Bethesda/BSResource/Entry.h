@@ -4,6 +4,7 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSResource/BSResourceEnums.h"
+#include "RE/Bethesda/BSTMessageQueue.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 
@@ -502,7 +503,7 @@ namespace RE
 			// members
 			StreamerTraits<T_RHandleType, T_SIZE>::StreamRequest* table[T_SIZE * 2];  // 00
 																					  //	BSTLocklessQueue::ObjMultiProdCons<StreamerTraits<T_RHandleType, T_SIZE>::StreamRequest, T_SIZE, 0> queue;  // ??
-			std::byte                                                        pad10000[0x70400 - 0x10000];
+			std::byte                                                        pad10000[0x60000 + 8 * BSTLocklessQueue::kCounterAlign];
 			typename T_RHandleType::U_Entry::U_EntryDBTraitsCArgs            cargs[T_SIZE];  // ??
 			BSNonReentrantSpinLock                                           schedProtect;   // ??
 			std::byte                                                        pad88404[0x88440 - 0x88404];
