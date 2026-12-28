@@ -1687,15 +1687,16 @@ namespace RE::HookSites
 	// Archives.
 
 	// BSResource::Archive2::Register's test of the archive's version (cmp dword [rsp+74h], 1; ja reject): 1.10.163 and VR
-	// load version-1 BA2s only. Archive2 Backport writes 8 into its immediate. 1.10.984 and 1.11.x have no such test.
+	// load version-1 BA2s only. Archive2 Backport writes 8 into its immediate. 1.10.984 and 1.11.x test against 8
+	// themselves, so there is nothing to patch (address 0 there).
 	inline constexpr PatchSite Archive2RegisterVersionGate{
-		REL::VariantID(1566228, 2269272, 0x1BEEAD0),  // BSResource::Archive2::Register, VR: tested
+		REL::VariantID(1566228, 0, 0x1BEEAD0),  // BSResource::Archive2::Register, VR: tested
 		REL::VariantOffset(0x3DB, 0, 0x3DB),
 		REL::VariantBytes("83 7C 24 74 01", "", "83 7C 24 74 01")
 	};
 	// The same test in BSResource::Archive2::IterateArchivePathStrings (cmp dword [rsp+34h], 1).
 	inline constexpr PatchSite Archive2IterateVersionGate{
-		REL::VariantID(624471, 2269294, 0x1BF0580),  // BSResource::Archive2::IterateArchivePathStrings, VR: tested
+		REL::VariantID(624471, 0, 0x1BF0580),  // BSResource::Archive2::IterateArchivePathStrings, VR: tested
 		REL::VariantOffset(0xB6, 0, 0xB6),
 		REL::VariantBytes("83 7C 24 34 01", "", "83 7C 24 34 01")
 	};
