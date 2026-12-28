@@ -615,6 +615,33 @@ namespace RE::HookSites
 		REL::VariantOffset(0x1BB, 0x15B, 0x230),
 		REL::VariantID(1313739, 2224716, 0xBEB280)  // OG 1313739, VR: tested
 	};
+	// MenuOpenHandler's call of PauseMenu::TogglePauseMenu: the pause button. A hook here leaves the handler's VATS, workshop and
+	// console alone, and the menu's other openers.
+	inline constexpr CallSite PauseButtonToggle{
+		REL::VariantID(927099, 2249425, 0x1326760),  // MenuOpenHandler::OnButtonEvent, VR: checked
+		REL::VariantOffset(0x33C, 0x2DE, 0x4DB, 0x2E5),
+		REL::VariantID(466621, 2223963, 0xB8A7A0)  // PauseMenu::TogglePauseMenu, VR: checked
+	};
+	// MenuOpenHandler's call of Console::ToggleOpenConsole: the console's key.
+	inline constexpr CallSite ConsoleKeyToggle{
+		REL::VariantID(927099, 2249425, 0x1326760),  // MenuOpenHandler::OnButtonEvent, VR: checked
+		REL::VariantOffset(0x25C, 0x1FC, 0x2C9),
+		REL::VariantID(1484235, 2248542, 0x12DCD00)  // Console::ToggleOpenConsole, VR: checked
+	};
+	// The call of Workshop::StartNearbyWorkshop by the button that is held near a workshop: the point of view's on flat
+	// (TogglePOVHandler), the pause button on VR (MenuOpenHandler).
+	inline constexpr CallSite WorkshopButtonStart{
+		REL::VariantID(1263350, 2234890, 0x1326760),  // the handler's OnButtonEvent, VR: checked
+		REL::VariantOffset(0x1B4, 0x1B4, 0x5D4),
+		REL::VariantID(937340, 2194880, 0x1FDE20)  // Workshop::StartNearbyWorkshop, VR: tested
+	};
+	// ReadyWeaponHandler's call of PlayerControls::DoAction for a reload. The handler draws and holsters by a virtual, so a hook here
+	// stops the reload alone. VR's handler has the flat game's copy of the call too, at 0x5B4, which the wands never reach.
+	inline constexpr CallSite ReloadButtonAction{
+		REL::VariantID(1411297, 2234886, 0xFC9220),  // ReadyWeaponHandler::OnButtonEvent, VR: checked
+		REL::VariantOffset(0x2D4, 0x35A, 0x28E),
+		REL::VariantID(818081, 2234796, 0xFC07E0)  // PlayerControls::DoAction, VR: tested
+	};
 	// The GFx movie's key dispatch (OG 372723). ROCK hooks it.
 	inline constexpr CallSite GFxKeyDispatch{
 		REL::VariantID(1198450, 2287217, 0x218FAB0),  // OG 1198450, VR: tested
