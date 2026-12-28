@@ -1722,7 +1722,7 @@ namespace RE
 		virtual void CalculateCachedLinearVelocity();                   // 0A - PDB: CombatThreatProjectile::CalculateCachedLinearVelocity(TESObjectREFR*)
 
 		// members
-		std::uint32_t   threatID;                   // 10 - the reference's form ID
+		std::uint32_t   threatID;                   // 10 - the reference's form ID, 0 once the threat is over
 		ObjectRefHandle threatRef;                  // 14
 		NiPoint3        threatLocation;             // 18
 		NiPoint3        threatAngle;                // 24

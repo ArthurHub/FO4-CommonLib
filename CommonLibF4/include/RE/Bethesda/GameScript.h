@@ -993,6 +993,12 @@ namespace RE
 		 */
 		[[nodiscard]] inline bool PlayIdleAction(Actor* a_actor, BGSAction* a_action, TESObjectREFR* a_target, BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID)
 		{
+			// 1.10.984 and 1.11.x have only the native itself, whose order is a native's: the VM and the stack first
+			if (REL::Module::IsNG()) {
+				using native_t = bool (*)(BSScript::IVirtualMachine*, std::uint32_t, Actor*, BGSAction*, TESObjectREFR*);
+				static REL::Relocation<native_t> native{ REL::RelocationID(1451490, 2251634) };
+				return native(a_vm, a_stackID, a_actor, a_action, a_target);
+			}
 			using func_t = decltype(&PlayIdleAction);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1451490, 2251634) };  // VR: checked
 			return func(a_actor, a_action, a_target, a_vm, a_stackID);

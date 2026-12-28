@@ -635,6 +635,13 @@ namespace RE::HookSites
 		REL::VariantOffset(0x1B4, 0x1B4, 0x5D4),
 		REL::VariantID(937340, 2194880, 0x1FDE20)  // Workshop::StartNearbyWorkshop, VR: tested
 	};
+	// The other call of Workshop::StartNearbyWorkshop a button leads to on flat, which holding the point of view's near a workshop
+	// reaches first: that of the prompt the HUD shows there. FO4VR has none.
+	inline constexpr CallSite WorkshopPromptStart{
+		REL::VariantID(290345, 2225098, 0),  // nsWorkshopMenu::WorkshopMenuPromptRequest::OnPromptPressed, VR: broken (VR has none)
+		REL::VariantOffset(0x34, 0x34, 0x0),
+		REL::VariantID(937340, 2194880, 0x1FDE20)  // Workshop::StartNearbyWorkshop, VR: tested
+	};
 	// ReadyWeaponHandler's call of PlayerControls::DoAction for a reload. The handler draws and holsters by a virtual, so a hook here
 	// stops the reload alone. VR's handler has the flat game's copy of the call too, at 0x5B4, which the wands never reach.
 	inline constexpr CallSite ReloadButtonAction{
