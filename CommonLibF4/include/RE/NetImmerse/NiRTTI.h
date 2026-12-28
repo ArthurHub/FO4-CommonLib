@@ -102,6 +102,10 @@ To netimmerse_cast(const From* a_from)
 
 	static REL::Relocation<const RE::NiRTTI*> to{ RE::Ni_Impl::remove_cvpr_t<To>::Ni_RTTI };
 
+	if (!to.address()) {  // the running game has no such class, so nothing is one
+		return nullptr;
+	}
+
 	const RE::NiRTTI* toRTTI = to.get();
 	const RE::NiRTTI* fromRTTI = a_from->GetRTTI();
 	while (fromRTTI) {

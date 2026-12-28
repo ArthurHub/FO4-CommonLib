@@ -14,9 +14,11 @@ set(TESTS
 	tests/RE/Bethesda/IMenuTests.cpp
 	tests/RE/Bethesda/InputEventTests.cpp
 	tests/RE/Bethesda/InventoryTests.cpp
+	tests/RE/Bethesda/ShadowSettingsTests.cpp
 	tests/RE/Bethesda/UITests.cpp
 	tests/RE/Havok/hkRefPtrTests.cpp
 	tests/RE/NetImmerse/NiTransformTests.cpp
+	tests/RE/RTTITests.cpp
 	tests/REL/IDTests.cpp
 	tests/REL/NoGameTests.cpp
 	tests/REL/OffsetTests.cpp

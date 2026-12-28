@@ -134,7 +134,7 @@ namespace RE
 		[[nodiscard]] static float* GetOcclusionMatrix()
 		{
 			static REL::Relocation<float*> data{ REL::VariantID(817636, 2713095, 0) };  // VR: broken (VR has none)
-			return data.get();
+			return data.address() ? data.get() : nullptr;
 		}
 
 		// members

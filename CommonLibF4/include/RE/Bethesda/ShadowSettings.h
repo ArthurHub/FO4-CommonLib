@@ -112,7 +112,7 @@ namespace RE::ShadowSettings
 	[[nodiscard]] inline Setting* GetFocusShadowMapDoubleEveryXUnit()
 	{
 		static REL::Relocation<Setting*> setting{ REL::VariantID(1524371, 2678335, 0, 4785003) };  // VR: broken (VR has none)
-		return setting.get();
+		return setting.address() ? setting.get() : nullptr;
 	}
 
 	/**
@@ -148,7 +148,7 @@ namespace RE::ShadowSettings
 	[[nodiscard]] inline Setting* GetSinglePassDirShadow()
 	{
 		static REL::Relocation<Setting*> setting{ REL::VariantID(1141804, 2677963, 0, 4784631) };  // VR: broken (VR has none)
-		return setting.get();
+		return setting.address() ? setting.get() : nullptr;
 	}
 
 	/**
@@ -166,7 +166,7 @@ namespace RE::ShadowSettings
 	[[nodiscard]] inline Setting* GetUseShadowSplits()
 	{
 		static REL::Relocation<Setting*> setting{ REL::VariantID(0, 0, 0x391d840) };  // VR: tested
-		return setting.get();
+		return setting.address() ? setting.get() : nullptr;
 	}
 
 	/**
@@ -175,7 +175,7 @@ namespace RE::ShadowSettings
 	[[nodiscard]] inline Setting* GetAllowFocusShadows()
 	{
 		static REL::Relocation<Setting*> setting{ REL::VariantID(0, 0, 0x37c69f8) };  // VR: tested
-		return setting.get();
+		return setting.address() ? setting.get() : nullptr;
 	}
 
 	/**
@@ -184,7 +184,7 @@ namespace RE::ShadowSettings
 	[[nodiscard]] inline Setting* GetShadowUpdateFrameDelay()
 	{
 		static REL::Relocation<Setting*> setting{ REL::VariantID(0, 0, 0x391fe00) };  // VR: tested
-		return setting.get();
+		return setting.address() ? setting.get() : nullptr;
 	}
 
 	/**

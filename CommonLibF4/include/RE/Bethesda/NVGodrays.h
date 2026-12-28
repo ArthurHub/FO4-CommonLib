@@ -32,7 +32,7 @@ namespace RE::NVGodrays
 	[[nodiscard]] inline Setting* GetEnableSetting()
 	{
 		static REL::Relocation<Setting*> setting{ REL::VariantID(80231, 2678124, 0, 4784792) };  // VR: broken (VR has none)
-		return setting.get();
+		return setting.address() ? setting.get() : nullptr;
 	}
 
 	/**
@@ -41,7 +41,7 @@ namespace RE::NVGodrays
 	[[nodiscard]] inline Setting* GetQualitySetting()
 	{
 		static REL::Relocation<Setting*> setting{ REL::VariantID(738612, 2678126, 0, 4784794) };  // VR: broken (VR has none)
-		return setting.get();
+		return setting.address() ? setting.get() : nullptr;
 	}
 
 	/**
@@ -50,7 +50,7 @@ namespace RE::NVGodrays
 	[[nodiscard]] inline bool* GetRuntimeDisabled()
 	{
 		static REL::Relocation<bool*> data{ REL::VariantID(532616, 2713055, 0) };  // VR: broken (VR has none)
-		return data.get();
+		return data.address() ? data.get() : nullptr;
 	}
 
 	/**
@@ -59,7 +59,7 @@ namespace RE::NVGodrays
 	[[nodiscard]] inline QualityPreset* GetQualityPresets()
 	{
 		static REL::Relocation<QualityPreset*> data{ REL::VariantID(1066080, 2395775, 0) };  // VR: broken (VR has none)
-		return data.get();
+		return data.address() ? data.get() : nullptr;
 	}
 
 	/**

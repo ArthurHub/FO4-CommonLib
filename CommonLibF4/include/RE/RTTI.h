@@ -204,6 +204,10 @@ namespace RE
 	To fallout_cast(From* a_from)  //
 		requires(detail::cast_is_valid_v<To, From*>)
 	{
+		if (!a_from) {
+			return nullptr;
+		}
+
 		REL::Relocation<void*> from{ detail::remove_cvpr_t<From>::RTTI };
 		REL::Relocation<void*> to{ detail::remove_cvpr_t<To>::RTTI };
 		return static_cast<To>(
