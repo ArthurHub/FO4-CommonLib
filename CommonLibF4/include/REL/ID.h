@@ -37,6 +37,8 @@ namespace REL
 	 */
 	class RelocationID
 	{
+		friend class VariantID;
+
 	public:
 		constexpr RelocationID() noexcept = default;
 
@@ -177,6 +179,46 @@ namespace REL
 #ifdef ENABLE_FALLOUT_VR
 			_vrOffset = a_vrOffset;
 #endif
+		}
+
+		/**
+		 * The flat IDs of a RelocationID, and no address on VR.
+		 */
+		explicit constexpr VariantID([[maybe_unused]] const RelocationID& a_flat) noexcept
+		{
+#ifdef ENABLE_FALLOUT_F4
+			_f4ID = a_flat._f4ID;
+#endif
+#ifdef ENABLE_FALLOUT_NG
+			_ngID = a_flat._ngID;
+#endif
+#ifdef ENABLE_FALLOUT_AE
+			_aeID = a_flat._aeID;
+#endif
+		}
+
+		/**
+		 * The same address on VR, and none on flat.
+		 */
+		[[nodiscard]] constexpr VariantID vr_only() const noexcept
+		{
+#ifdef ENABLE_FALLOUT_VR
+			return VariantID(0, 0, _vrOffset);
+#else
+			return {};
+#endif
+		}
+
+		/**
+		 * The same address on flat, and none on VR.
+		 */
+		[[nodiscard]] constexpr VariantID flat_only() const noexcept
+		{
+			auto found = *this;
+#ifdef ENABLE_FALLOUT_VR
+			found._vrOffset = 0;
+#endif
+			return found;
 		}
 
 		[[nodiscard]] std::uintptr_t address() const

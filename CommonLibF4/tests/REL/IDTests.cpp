@@ -46,3 +46,17 @@ TEST_CASE("VariantID: what only VR has is at address 0 on flat", "[REL][ID]")
 	CHECK(vrOnly.id() == 0);
 	CHECK((vrOnly.address() != 0) == REL::Module::IsVR());
 }
+
+TEST_CASE("VariantID: vr_only and flat_only leave the other games without an address", "[REL][VariantID]")
+{
+	constexpr REL::VariantID everywhere{ 1, 2, 0x30, 4 };
+	const auto               onVR = REL::Module::get().base() + 0x30;
+	CHECK(everywhere.vr_only().id() == 0);
+	CHECK(everywhere.flat_only().id() == forGame<std::uint64_t>(1, 2, 4, 0));
+	CHECK(everywhere.vr_only().address() == (REL::Module::IsVR() ? onVR : 0));
+	if (REL::Module::IsVR()) {
+		CHECK(everywhere.flat_only().address() == 0);
+	}
+	CHECK(REL::VariantID(REL::RelocationID(1, 2, 3, 4)).id() == forGame<std::uint64_t>(1, 2, 4, 0));
+	CHECK((!REL::Module::IsVR() || REL::VariantID(REL::RelocationID(1, 2, 3, 4)).address() == 0));
+}

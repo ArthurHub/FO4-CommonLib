@@ -2,6 +2,10 @@
 
 #include "REL/Module.h"
 
+#include <algorithm>
+#include <array>
+#include <cstring>
+#include <span>
 #include <string_view>
 
 namespace REL
@@ -118,11 +122,14 @@ namespace REL
 	 * The bytes a site holds on each runtime, written as hex text ("84 C0 74 1E"): the builds differ in rip-relative
 	 * displacements, registers and jump sizes, so each runtime has its own, and their counts can differ. On 1.11.x (AE)
 	 * they are 1.10.984's unless the fourth argument gives their own. Empty where the runtime has no site. Text that
-	 * isn't bytes stops the build.
+	 * isn't bytes, or is more than MAX_SIZE of them, stops the build. It is a range of the running game's bytes, so it
+	 * converts to a std::span of them, which lives as long as it does.
 	 */
 	class VariantBytes
 	{
 	public:
+		static constexpr std::size_t MAX_SIZE = 64;
+
 		constexpr VariantBytes() noexcept = default;
 
 		consteval VariantBytes(std::string_view a_f4, std::string_view a_ng, std::string_view a_vr) :
@@ -139,24 +146,105 @@ namespace REL
 				NotBytes();
 			}
 #ifdef ENABLE_FALLOUT_F4
-			_f4 = a_f4;
+			_f4 = Bytes(a_f4);
 #endif
 #ifdef ENABLE_FALLOUT_NG
-			_ng = a_ng;
+			_ng = Bytes(a_ng);
 #endif
 #ifdef ENABLE_FALLOUT_AE
-			_ae = a_ae;
+			_ae = Bytes(a_ae);
 #endif
 #ifdef ENABLE_FALLOUT_VR
-			_vr = a_vr;
+			_vr = Bytes(a_vr);
+#endif
+		}
+
+		/**
+		 * The same bytes on every runtime. More than MAX_SIZE of them stop the build, or the plugin when it is made as
+		 * the plugin runs. It has no text().
+		 */
+		explicit constexpr VariantBytes([[maybe_unused]] std::span<const std::uint8_t> a_everywhere)
+		{
+			if (a_everywhere.size() > MAX_SIZE) {
+				stl::report_and_fail("REL::VariantBytes takes 64 bytes at most"sv);
+			}
+#ifdef ENABLE_FALLOUT_F4
+			_f4 = Bytes(a_everywhere);
+#endif
+#ifdef ENABLE_FALLOUT_NG
+			_ng = Bytes(a_everywhere);
+#endif
+#ifdef ENABLE_FALLOUT_AE
+			_ae = Bytes(a_everywhere);
+#endif
+#ifdef ENABLE_FALLOUT_VR
+			_vr = Bytes(a_everywhere);
 #endif
 		}
 
 		/**
 		 * The running game's bytes as hex text; empty where it has no site.
 		 */
-		[[nodiscard]] std::string_view text() const noexcept
+		[[nodiscard]] std::string_view text() const noexcept { return here().text; }
+
+		[[nodiscard]] std::size_t         size() const noexcept { return here().size; }
+		[[nodiscard]] bool                empty() const noexcept { return size() == 0; }
+		[[nodiscard]] const std::uint8_t* data() const noexcept { return here().values.data(); }
+		[[nodiscard]] const std::uint8_t* begin() const noexcept { return data(); }
+		[[nodiscard]] const std::uint8_t* end() const noexcept { return data() + size(); }
+
+		/**
+		 * The running game's byte at a_index (below size()).
+		 */
+		[[nodiscard]] std::uint8_t operator[](std::size_t a_index) const noexcept { return data()[a_index]; }
+
+		/**
+		 * Whether the size() bytes at a_address are these: false where the runtime has none.
+		 */
+		[[nodiscard]] bool Matches(std::uintptr_t a_address) const noexcept
 		{
+			return a_address && !empty() && std::memcmp(reinterpret_cast<const void*>(a_address), data(), size()) == 0;  // NOLINT(performance-no-int-to-ptr)
+		}
+
+	private:
+		static constexpr std::uint8_t Nibble(char a_digit) noexcept
+		{
+			return static_cast<std::uint8_t>(a_digit <= '9' ? a_digit - '0' : (a_digit | 0x20) - 'a' + 10);
+		}
+
+		/**
+		 * One runtime's bytes. The text is only there when they were written as text.
+		 */
+		struct Bytes
+		{
+			constexpr Bytes() noexcept = default;
+
+			explicit constexpr Bytes(std::string_view a_text) noexcept :
+				size((a_text.size() + 1) / 3), text(a_text)
+			{
+				for (std::size_t i = 0; i < size; ++i) {
+					values[i] = static_cast<std::uint8_t>(Nibble(a_text[i * 3]) << 4 | Nibble(a_text[i * 3 + 1]));
+				}
+			}
+
+			explicit constexpr Bytes(std::span<const std::uint8_t> a_bytes) noexcept :
+				size(a_bytes.size())
+			{
+				std::ranges::copy(a_bytes, values.begin());
+			}
+
+			// members
+			std::array<std::uint8_t, MAX_SIZE> values{};
+			std::size_t                        size{ 0 };
+			std::string_view                   text;
+		};
+
+		/**
+		 * The running game's bytes.
+		 */
+		[[nodiscard]] const Bytes& here() const noexcept
+		{
+			static constexpr Bytes none;
 			switch (Module::GetRuntime()) {
 #ifdef ENABLE_FALLOUT_NG
 			case Module::Runtime::NG:
@@ -175,43 +263,8 @@ namespace REL
 				return _vr;
 #endif
 			default:
-				return {};
+				return none;
 			}
-		}
-
-		[[nodiscard]] std::size_t size() const noexcept { return (text().size() + 1) / 3; }
-
-		/**
-		 * The running game's byte at a_index (below size()).
-		 */
-		[[nodiscard]] std::uint8_t operator[](std::size_t a_index) const noexcept
-		{
-			const auto t = text();
-			return static_cast<std::uint8_t>(Nibble(t[a_index * 3]) << 4 | Nibble(t[a_index * 3 + 1]));
-		}
-
-		/**
-		 * Whether the size() bytes at a_address are these: false where the runtime has none.
-		 */
-		[[nodiscard]] bool Matches(std::uintptr_t a_address) const noexcept
-		{
-			const auto count = size();
-			if (!a_address || count == 0) {
-				return false;
-			}
-			const auto bytes = reinterpret_cast<const std::uint8_t*>(a_address);  // NOLINT(performance-no-int-to-ptr)
-			for (std::size_t i = 0; i < count; ++i) {
-				if (bytes[i] != (*this)[i]) {
-					return false;
-				}
-			}
-			return true;
-		}
-
-	private:
-		static constexpr std::uint8_t Nibble(char a_digit) noexcept
-		{
-			return static_cast<std::uint8_t>(a_digit <= '9' ? a_digit - '0' : (a_digit | 0x20) - 'a' + 10);
 		}
 
 		static constexpr bool IsDigit(char a_char) noexcept
@@ -220,14 +273,14 @@ namespace REL
 		}
 
 		/**
-		 * Empty, or two hex digits per byte with one space between bytes.
+		 * Empty, or two hex digits per byte with one space between bytes, for at most MAX_SIZE bytes.
 		 */
 		static constexpr bool IsBytes(std::string_view a_text) noexcept
 		{
 			if (a_text.empty()) {
 				return true;
 			}
-			if (a_text.size() % 3 != 2) {
+			if (a_text.size() % 3 != 2 || a_text.size() >= MAX_SIZE * 3) {
 				return false;
 			}
 			for (std::size_t i = 0; i < a_text.size(); ++i) {
@@ -244,16 +297,16 @@ namespace REL
 		static void NotBytes() noexcept {}
 
 #ifdef ENABLE_FALLOUT_F4
-		std::string_view _f4;
+		Bytes _f4;
 #endif
 #ifdef ENABLE_FALLOUT_NG
-		std::string_view _ng;
+		Bytes _ng;
 #endif
 #ifdef ENABLE_FALLOUT_AE
-		std::string_view _ae;
+		Bytes _ae;
 #endif
 #ifdef ENABLE_FALLOUT_VR
-		std::string_view _vr;
+		Bytes _vr;
 #endif
 	};
 }
