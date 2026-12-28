@@ -595,11 +595,11 @@ namespace RE::HookSites
 		REL::VariantOffset(0x1CC, 0x1D0, 0x1CC, 0x1E1),
 		REL::VariantID(179769, 2199906, 0x37CF50)  // ImageSpaceModifierInstanceForm::Trigger, VR: tested
 	};
-	// ScopeMenu's show callback's call of ImageSpaceModifierInstanceForm::Trigger (the scope blackout). True Scopes hooks
-	// it.
+	// ScopeMenu's show callback's call of ImageSpaceModifierInstanceForm::Trigger (the scope blackout). 1.10.984 and later have
+	// the callback inlined in the change of the scope menu's state. True Scopes hooks it.
 	inline constexpr CallSite ScopeMenuBlackoutImodA{
-		REL::VariantID(1125701, 2224474, 0xBC84E0),  // OG 1125701, VR: tested
-		REL::VariantOffset(0xAE, 0xBF, 0x9B),
+		REL::VariantID(1125701, 2224485, 0xBC84E0),  // OG 1125701, VR: tested
+		REL::VariantOffset(0xAE, 0x264, 0x9B),
 		REL::VariantID(179769, 2199906, 0x37CF50)  // ImageSpaceModifierInstanceForm::Trigger, VR: tested
 	};
 	// PipboyInventoryData::GetMergeableStackEntry's call of PipboyInventoryData::IsUIMergeableStack. ROCK hooks it. Not
@@ -1761,9 +1761,10 @@ namespace RE::HookSites
 	};
 
 	// OG 405150 (Pip-Boy input handler destructor)'s patch place. The second instruction of the function (mov
-	// [rsp+18h], rsi). Buffout 4's InputSwitchPatch detours it.
+	// [rsp+18h], rsi). 1.10.984 and later have it inlined in PipboyMenu's deleting destructor, whose edx says whether to free
+	// the menu. Buffout 4's InputSwitchPatch detours it.
 	inline constexpr PatchSite InputSwitchDtorEntry{
-		REL::VariantID(405150, 2224180, 0xB9FC10),  // OG 405150 (Pip-Boy input handler destructor), VR: tested
+		REL::VariantID(405150, 2224215, 0xB9FC10),  // OG 405150 (Pip-Boy input handler destructor), VR: tested
 		REL::VariantOffset(0xA, 0xA, 0xA),
 		REL::VariantBytes("48 89 74 24 18", "48 89 74 24 18", "48 89 74 24 18")
 	};
@@ -1850,10 +1851,10 @@ namespace RE::HookSites
 	};
 
 	// FirstPersonState::CalculatePitchOffsetChaseValue's call of BSInputDeviceManager::QUsingGamepad. Buffout 4's
-	// InputSwitchPatch redirects it.
+	// InputSwitchPatch redirects it. 1.10.984 and later have the function inlined in FirstPersonState::Update.
 	inline constexpr CallSite PitchOffsetChaseUsingGamepad{
-		REL::VariantID(1262531, 2248276, 0x12C68D0),  // FirstPersonState::CalculatePitchOffsetChaseValue, VR: tested
-		REL::VariantOffset(0x1F, 0x1F, 0x1F),
+		REL::VariantID(1262531, 2248260, 0x12C68D0),  // FirstPersonState::CalculatePitchOffsetChaseValue or Update, VR: tested
+		REL::VariantOffset(0x1F, 0x239, 0x1F),
 		REL::VariantID(875683, 2268386, 0x1BB8250)  // BSInputDeviceManager::QUsingGamepad, VR: tested
 	};
 
@@ -1875,11 +1876,12 @@ namespace RE::HookSites
 	};
 
 	// BSD3DResourceCreator::CreateTextureRequested's patch place. Its CreateTexture2D call (lea r9, [rdi+8]; call
-	// [rax+28h]). Buffout 4's CreateTexture2DWarning hooks it. 1.10.984 and 1.11.x: as D3DResourceThreadCreateTexture.
+	// [rax+28h]). Buffout 4's CreateTexture2DWarning hooks it. 1.10.984 and later have
+	// none (address 0): the function is inlined in ThreadProc, where the call is D3DResourceThreadCreateTexture's.
 	inline constexpr PatchSite CreateTextureRequestedCall{
-		REL::VariantID(1165600, 2277444, 0x1DD45A0),  // BSD3DResourceCreator::CreateTextureRequested, VR: tested
-		REL::VariantOffset(0x4C, 0x4D, 0x5F),
-		REL::VariantBytes("4C 8D 4F 08 FF 50 28", "48 8B 01 FF 50 28", "4C 8D 4F 08 FF 50 28")
+		REL::VariantID(1165600, 0, 0x1DD45A0),  // BSD3DResourceCreator::CreateTextureRequested, VR: tested
+		REL::VariantOffset(0x4C, 0x0, 0x5F),
+		REL::VariantBytes("4C 8D 4F 08 FF 50 28", "", "4C 8D 4F 08 FF 50 28")
 	};
 
 	// OG 934716 (a WorkshopMenuNode visitor)'s patch place. Its cmp rbx, rdi; je. Buffout 4's FasterWorkshopPatch
@@ -2115,10 +2117,11 @@ namespace RE::HookSites
 	// JobListManager::ActorAndCellUpdates' call of ProcessLists::RunActorUpdates: once a frame with a time of 0 and false, so it
 	// updates no actor itself. Before it only Main::StartOfFrameUpdate ran; after it the function queues the jobs that update the
 	// actors, the combat groups and the cloth, so a hook here runs ahead of the frame's actor updates, on the thread that runs
-	// the job list. The callee has other callers: only the calls of this site are the frame's.
+	// the job list. The callee has other callers: only the calls of this site are the frame's. 1.10.984 and later have the function
+	// inlined in the job.
 	inline constexpr CallSite ActorUpdatesRunActorUpdates{
-		REL::VariantID(556439, 2227608, 0xD05730),  // JobListManager::ActorAndCellUpdates, VR: tested
-		REL::VariantOffset(0x17, 0x17, 0x17),
+		REL::VariantID(556439, 2227611, 0xD05730),  // JobListManager::ActorAndCellUpdates or its caller, VR: tested
+		REL::VariantOffset(0x17, 0x23, 0x17),
 		REL::VariantID(578132, 2234075, 0xF896D0)  // ProcessLists::RunActorUpdates, VR: tested
 	};
 
@@ -2133,9 +2136,10 @@ namespace RE::HookSites
 
 	// ProcessLists::UpdateActorAnimScenegraph's call of Actor::UpdateQueuedScenegraph: an actor's 3D update that was put off, after
 	// its equipment queue and with its physics commands deferred. A job for each high-process actor, on the job threads.
+	// 1.10.984 and later have the function inlined in the job.
 	inline constexpr CallSite ActorAnimSceneGraph{
-		REL::VariantID(1249435, 2234082, 0xF8A7C0),  // ProcessLists::UpdateActorAnimScenegraph, VR: tested
-		REL::VariantOffset(0xB6, 0x11A, 0xB6),
+		REL::VariantID(1249435, 2234150, 0xF8A7C0),  // ProcessLists::UpdateActorAnimScenegraph or its caller, VR: tested
+		REL::VariantOffset(0xB6, 0x124, 0xB6),
 		REL::VariantID(1256380, 2229778, 0xDCF2E0)  // Actor::UpdateQueuedScenegraph, VR: tested
 	};
 
@@ -2495,10 +2499,11 @@ namespace RE::HookSites
 		REL::VariantBytes("BF 03 00 00 00", "41 BE 03 00 00 00", "")
 	};
 
-	// DrawWorld::RenderPreUI's helper's call that reads the visibility query's results (OG 1264353). NGVR hooks it.
+	// DrawWorld::RenderPreUI's helper's call that reads the visibility query's results (OG 1264353). 1.10.984 and later have the
+	// helper inlined in RenderPreUI. NGVR hooks it.
 	inline constexpr CallSite PreUIVisibilityResults{
-		REL::VariantID(1264353, 2318291, 0x2842E60),  // OG 1264353, VR: checked
-		REL::VariantOffset(0x12F, 0x11F, 0x209),
+		REL::VariantID(1264353, 2318321, 0x2842E60),  // OG 1264353 or RenderPreUI, VR: checked
+		REL::VariantOffset(0x12F, 0x180, 0x209),
 		REL::VariantID(903843, 2317368, 0x277D010)  // OG 903843, VR: checked
 	};
 
