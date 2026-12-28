@@ -555,9 +555,9 @@ namespace RE
 		std::byte                     unk224[0x2C];           // 224
 		float                         splitDistances[4];      // 250
 		std::byte                     unk260[0x60];           // 260
-		NiPointer<NiCamera>           shadowCamera;           // 2C0
-		BSGeometryListCullingProcess* cullingProcess;         // 2C8
-		bool                          unk2D0;                 // 2D0
+		NiPointer<NiCamera>           shadowCamera;           // 2C0 (VR 2B0)
+		BSGeometryListCullingProcess* cullingProcess;         // 2C8 (VR 2B8)
+		bool                          unk2D0;                 // 2D0 (VR 2C0)
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(BSShadowDirectionalLight) == 0x2D0);
