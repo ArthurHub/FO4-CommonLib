@@ -2905,9 +2905,9 @@ namespace RE
 		}
 
 		/**
-		 * Writes a D3D11 texture to a file, under the renderer's lock.
+		 * Writes a D3D11 texture to a file, under the renderer's lock. It doesn't say whether that worked.
 		 */
-		[[nodiscard]] inline bool SaveD3D11TextureToFile(REX::W32::ID3D11Texture2D* a_texture, const char* a_path, TextureFileFormat a_format, bool a_saveAlpha, bool a_noConversion)
+		inline void SaveD3D11TextureToFile(REX::W32::ID3D11Texture2D* a_texture, const char* a_path, TextureFileFormat a_format, bool a_saveAlpha, bool a_noConversion)
 		{
 			using func_t = decltype(&SaveD3D11TextureToFile);
 			static REL::Relocation<func_t> func{ REL::RelocationID(146224, 2277032) };  // VR: checked

@@ -1920,13 +1920,6 @@ namespace RE
 	struct BGSLocalizedStringDL
 	{
 	public:
-		void GetDescription(BSStringT<char>& a_out, const TESForm* a_form) const
-		{
-			using func_t = decltype(&BGSLocalizedStringDL::GetDescription);
-			static REL::Relocation<func_t> func{ REL::RelocationID(523613, 2193019) };
-			return func(this, a_out, a_form);
-		}
-
 		/**
 		 * Reads the current chunk of a_file (positioned by ReadChunkHeader) into id: the chunk's 4-byte string ID
 		 * when the file's strings are in string tables (TESFile::IsDelocalized); id stays as it is otherwise.

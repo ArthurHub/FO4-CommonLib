@@ -162,7 +162,7 @@ namespace RE
 		}
 
 		/**
-		 * The speeds the race has of its own for a movement type. False when it has none.
+		 * The speeds of a movement type for the race: the race's own, else the movement type's. False only without a movement type.
 		 */
 		[[nodiscard]] bool GetMovementTypeDataForMovementType(BGSMovementType* a_type, Movement::TypeData& a_data)
 		{

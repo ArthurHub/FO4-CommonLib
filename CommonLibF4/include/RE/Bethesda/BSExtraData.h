@@ -2397,7 +2397,7 @@ namespace RE
 			return std::unique_ptr<T>{ static_cast<T*>(RemoveExtra(T::TYPE).release()) };
 		}
 
-		bool SetBendableSplineInfo(float* a_thickness, float* a_slack, NiPoint3* a_halfExtents = nullptr, bool* a_detachedEnd = nullptr)
+		void SetBendableSplineInfo(float* a_thickness, float* a_slack, NiPoint3* a_halfExtents = nullptr, bool* a_detachedEnd = nullptr)
 		{
 			using func_t = decltype(&ExtraDataList::SetBendableSplineInfo);
 			static REL::Relocation<func_t> func{ REL::RelocationID(894306, 2190623) };
@@ -4928,9 +4928,10 @@ namespace RE
 		}
 
 		/**
-		 * The interaction the reference takes part in, a piece of furniture or a paired animation. False without one.
+		 * The interaction the reference takes part in, a piece of furniture or a paired animation. Without one
+		 * a_interaction stays as it was: pass a null pointer.
 		 */
-		[[nodiscard]] bool GetInteraction(BSTSmartPointer<RefrInteraction>& a_interaction)
+		void GetInteraction(BSTSmartPointer<RefrInteraction>& a_interaction)
 		{
 			using func_t = decltype(&ExtraDataList::GetInteraction);
 			static REL::Relocation<func_t> func{ REL::VariantID(488964, 2190593, 0x9A2E0) };  // VR: checked
@@ -4938,9 +4939,9 @@ namespace RE
 		}
 
 		/**
-		 * The material swap the reference has of its own (ExtraModelSwap), null without one.
+		 * The model the reference has in place of its base object's (ExtraModelSwap), null without one.
 		 */
-		[[nodiscard]] BGSMaterialSwap* GetModelSwap()
+		[[nodiscard]] TESModel* GetModelSwap()
 		{
 			using func_t = decltype(&ExtraDataList::GetModelSwap);
 			static REL::Relocation<func_t> func{ REL::RelocationID(8292, 2190484) };  // VR: checked

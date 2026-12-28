@@ -2137,7 +2137,8 @@ namespace RE
 		}
 
 		/**
-		 * The location ref type of the reference's ExtraLocationRefType, null without one.
+		 * The location ref type the base object forces on its references ('CFLR'), null without one. The reference's own
+		 * ExtraLocationRefType isn't read.
 		 */
 		[[nodiscard]] BGSLocationRefType* GetBaseLocationRefType() const
 		{
@@ -3413,7 +3414,7 @@ namespace RE
 
 		/**
 		 * The interaction the reference takes part in, by its extra data (ExtraDataList::GetInteraction). False when
-		 * there is none.
+		 * there is none and a_interaction was null: it stays as it was then.
 		 */
 		[[nodiscard]] bool GetInteraction(BSTSmartPointer<RefrInteraction>& a_interaction)
 		{
