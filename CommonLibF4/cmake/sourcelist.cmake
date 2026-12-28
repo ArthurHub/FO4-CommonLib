@@ -167,6 +167,7 @@ set(SOURCES
 	include/RE/Bethesda/BSPortalGraph.h
 	include/RE/Bethesda/BSPreCulledObjects.h
 	include/RE/Bethesda/BSPrecomputedVisibility.h
+	include/RE/Bethesda/BSProceduralGeometry.h
 	include/RE/Bethesda/BSProceduralLightningController.h
 	include/RE/Bethesda/BSQueuedResourceCollectionBase.h
 	include/RE/Bethesda/BSRagdollContactListenerModifierInterface.h

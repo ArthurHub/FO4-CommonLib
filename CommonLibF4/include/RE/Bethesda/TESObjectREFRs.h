@@ -21,6 +21,11 @@
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiRefObject.h"
 
+namespace RE::BSProceduralGeometry::BendableSpline
+{
+	struct GenerationParams;
+}
+
 namespace RE
 {
 	enum class COMBAT_WEAPON_TYPE : std::int32_t;
@@ -3602,6 +3607,17 @@ namespace RE
 			using func_t = decltype(&TESObjectREFR::IsAshPile);
 			static REL::Relocation<func_t> func{ REL::RelocationID(12825, 2201129) };  // VR: checked
 			return func(a_form);
+		}
+
+		/**
+		 * What the 3D of a wire is made with: its base form's values, and the reference's own ends, thickness and slack. Nothing for a
+		 * reference of another kind.
+		 */
+		void GetSplineGenerationParams(BSProceduralGeometry::BendableSpline::GenerationParams& a_params) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetSplineGenerationParams);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1187357, 2201120) };  // VR: checked
+			return func(this, a_params);
 		}
 
 		// members
