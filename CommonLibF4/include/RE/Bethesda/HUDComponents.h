@@ -16,6 +16,9 @@
 #include "RE/Bethesda/HUDDirectionalHitIndicatorDataModel.h"
 #include "RE/Bethesda/HUDModes.h"
 #include "RE/Bethesda/IMenu.h"
+#include "RE/Bethesda/PipboyManager.h"
+#include "RE/Bethesda/PlayerCharacter.h"
+#include "RE/Bethesda/ViewCaster.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/Scaleform/Render/Render_Types2D.h"
 
@@ -191,16 +194,36 @@ namespace RE
 	static_assert(sizeof(HUDMarkerData) == 0x38);
 
 	/**
-	 * What the quick loot panel shows. Its six event sinks (MenuOpenCloseEvent at 10, then HUDModeEvent,
-	 * OpenContainerMenuEventData, TESContainerChangedEvent, ClearQuickContainerEvent, MenuModeChangeEvent) and the data
-	 * behind them aren't mapped. 0x288 on flat (the same on 1.10.984+, its sized delete), 0x370 on VR.
+	 * What the quick loot panel shows: the container the player looks at, its rows and the row that is selected.
 	 */
 	class __declspec(novtable) HUDQuickContainerDataModel :
-		public BSInputEventUser  // 00
+		public BSInputEventUser,                          // 000
+		public BSTEventSink<MenuOpenCloseEvent>,          // 010
+		public BSTEventSink<HUDModeEvent>,                // 018
+		public BSTEventSink<OpenContainerMenuEventData>,  // 020
+		public BSTEventSink<TESContainerChangedEvent>,    // 028
+		public BSTEventSink<ClearQuickContainerEvent>,    // 030
+		public BSTEventSink<MenuModeChangeEvent>          // 038
 	{
 	public:
 		static constexpr auto RTTI{ RTTI::HUDQuickContainerDataModel };
 		static constexpr auto VTABLE{ VTABLE::HUDQuickContainerDataModel };
+
+		// override
+		virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent& a_event, BSTEventSource<MenuOpenCloseEvent>* a_source) override;                  // 01
+		virtual BSEventNotifyControl ProcessEvent(const HUDModeEvent& a_event, BSTEventSource<HUDModeEvent>* a_source) override;                              // 01
+		virtual BSEventNotifyControl ProcessEvent(const OpenContainerMenuEventData& a_event, BSTEventSource<OpenContainerMenuEventData>* a_source) override;  // 01
+		virtual BSEventNotifyControl ProcessEvent(const TESContainerChangedEvent& a_event, BSTEventSource<TESContainerChangedEvent>* a_source) override;      // 01
+		virtual BSEventNotifyControl ProcessEvent(const ClearQuickContainerEvent& a_event, BSTEventSource<ClearQuickContainerEvent>* a_source) override;      // 01
+		virtual BSEventNotifyControl ProcessEvent(const MenuModeChangeEvent& a_event, BSTEventSource<MenuModeChangeEvent>* a_source) override;                // 01
+
+		/**
+		 * The panel's state, as the HUD's widget and the rollover get it; no value before the first. `container` is a part of it.
+		 */
+		[[nodiscard]] const BSTOptional<QuickContainerStateData>& GetState() const noexcept
+		{
+			return *reinterpret_cast<const BSTOptional<QuickContainerStateData>*>(unk40 + 0x8);
+		}
 
 		// Fills in the rows of the container the player looks at.
 		void AddItemRows(QuickContainerStateData& a_state)
@@ -288,27 +311,56 @@ namespace RE
 		}
 
 		// members
+		alignas(8) std::byte unk40[0x90];  // 040 - a BSTValueEventSource<QuickContainerStateEvent>, which goes on past container: GetState()
+		ObjectRefHandle container;         // 0D0 - whose items it shows
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		std::byte       unk10[0xC0];   // 010
-		ObjectRefHandle container;     // 0D0 - whose items it shows
-		std::byte       unkD4[0x274];  // 0D4
-		std::int32_t    firstRow;      // 348 - the topmost row on screen
-		std::int32_t    selectedRow;   // 34C
-		std::int32_t    numRows;       // 350
-		std::byte       unk354[0x1C];  // 354
+		std::byte                                             unkD4[0x4C];          // 0D4
+		BSTValueEventSource<RolloverSuppressedEvent>          rolloverSuppressed;   // VR 120
+		BSTValueEventSource<BlockPipboyOpeningEvent>          blockPipboyOpening;   // VR 138
+		BSTValueEventSink<PrimaryWandViewCasterUpdateEvent>   primaryWandUpdate;    // VR 150
+		BSTValueEventSink<SecondaryWandViewCasterUpdateEvent> secondaryWandUpdate;  // VR 1B0
+		BSTValueEventSink<ViewCasterUpdateEvent>              viewCasterUpdate;     // VR 210
+		BSTValueEventSink<IsPipboyActiveEvent>                pipboyActive;         // VR 270
+		InventoryUserUIInterface                              inventoryInterface;   // VR 288 - the container's items
+		HUDModes                                              hudModes;             // VR 308
+		BSTArray<BSFixedString>                               hidingMenus;          // VR 328 - the menus that hide the panel
+		BSTOptional<float>                                    unk340;               // VR 340 - a value that is added up
+		std::int32_t                                          firstRow;             // VR 348 - the topmost row on screen
+		std::int32_t                                          selectedRow;          // VR 34C
+		std::int32_t                                          numRows;              // VR 350
+		std::int32_t                                          unk354;               // VR 354
+		bool                                                  unk358[3];            // VR 358
+		std::uint32_t                                         unk35C;               // VR 35C
+		bool                                                  unk360[3];            // VR 360
+		ObjectRefHandle                                       primaryPickRef;       // VR 364 - what the primary wand points at
+		ObjectRefHandle                                       secondaryPickRef;     // VR 368 - what the secondary wand points at
 #else
-		std::byte       unk10[0xC0];   // 010
-		ObjectRefHandle container;     // 0D0 - whose items it shows
-		std::byte       unkD4[0x19C];  // 0D4
-		std::int32_t    firstRow;      // 270 - the topmost row on screen
-		std::int32_t    selectedRow;   // 274
-		std::int32_t    numRows;       // 278
-		std::byte       unk27C[0xC];   // 27C
+		std::byte                                    unkD4[0x3C];         // 0D4
+		BSTValueEventSource<RolloverSuppressedEvent> rolloverSuppressed;  // 110
+		BSTValueEventSource<BlockPipboyOpeningEvent> blockPipboyOpening;  // 128
+		BSTValueEventSink<ViewCasterUpdateEvent>     viewCasterUpdate;    // 140
+		BSTValueEventSink<IsPipboyActiveEvent>       pipboyActive;        // 198
+		InventoryUserUIInterface                     inventoryInterface;  // 1B0 - the container's items
+		HUDModes                                     hudModes;            // 230
+		BSTArray<BSFixedString>                      hidingMenus;         // 250 - the menus that hide the panel
+		BSTOptional<float>                           unk268;              // 268 - a value that is added up
+		std::int32_t                                 firstRow;            // 270 - the topmost row on screen
+		std::int32_t                                 selectedRow;         // 274
+		std::int32_t                                 numRows;             // 278
+		std::int32_t                                 unk27C;              // 27C
+		bool                                         unk280[3];           // 280
 #endif
 	};
+	static_assert(offsetof(HUDQuickContainerDataModel, container) == 0xD0);
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(HUDQuickContainerDataModel, rolloverSuppressed) == 0x120);
+	static_assert(offsetof(HUDQuickContainerDataModel, inventoryInterface) == 0x288);
+	static_assert(offsetof(HUDQuickContainerDataModel, primaryPickRef) == 0x364);
 	static_assert(sizeof(HUDQuickContainerDataModel) == 0x370);
 #else
+	static_assert(offsetof(HUDQuickContainerDataModel, rolloverSuppressed) == 0x110);
+	static_assert(offsetof(HUDQuickContainerDataModel, inventoryInterface) == 0x1B0);
+	static_assert(offsetof(HUDQuickContainerDataModel, unk27C) == 0x27C);
 	static_assert(sizeof(HUDQuickContainerDataModel) == 0x288);
 #endif
 
@@ -377,6 +429,28 @@ namespace RE
 #else
 	static_assert(sizeof(HUDQuickContainer) == 0x7F8);
 #endif
+
+	/**
+	 * The reference the player looks at and can activate, for the health shown of it; no value when there is none, or while the
+	 * rollover gives way to the quick container. VR: only the seated mode's rollover sends it; each wand has an event of its own.
+	 */
+	class PlayerActivatePickRefEvent :
+		public BSTValueEvent<ObjectRefHandle>  // 00
+	{
+	private:
+		using EventSource_t = BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>;
+
+	public:
+		[[nodiscard]] static EventSource_t* GetEventSource()
+		{
+			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(960389, 2695529, 960389, 4802820) };  // VR: tested
+			if (!*singleton) {
+				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
+			}
+			return *singleton;
+		}
+	};
+	static_assert(sizeof(PlayerActivatePickRefEvent) == 0x08);
 
 	class HUDRolloverStateEvent :
 		public BSTValueEvent<ShowRolloverParameters>  // 00
@@ -519,7 +593,7 @@ namespace RE
 	/**
 	 * The data behind the activation prompt: what the player looks at and what activating it does. A member of
 	 * HUDDataModel: flat has one, VR one per wand and one for the seated mode, from HUDRolloverModelPrimary,
-	 * HUDRolloverModelSecondary and HUDRolloverModelSeated. Its data isn't mapped.
+	 * HUDRolloverModelSecondary and HUDRolloverModelSeated. The value event sinks are what it goes by, the sources what it tells.
 	 */
 	class __declspec(novtable) HUDRolloverModel :
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -594,13 +668,45 @@ namespace RE
 		virtual void Unk_23();      // 23
 
 		// members
-		std::byte unk10[0x210];  // 10
+		BSTValueEventSink<PickRefStateChangedEvent>          pickRefStateChanged;           // VR 010
+		BSTValueEventSink<QuickContainerStateEvent>          quickContainerState;           // VR 028
+		BSTValueEventSink<HUDReinitializedEvent>             hudReinitialized;              // VR 110
+		BSTValueEventSink<AutoLoadDoorRolloverEvent>         autoLoadDoorRollover;          // VR 128
+		BSTValueEventSink<PlayerCommandTypeEvent>            playerCommandType;             // VR 158
+		BSTValueEventSink<CompanionMenuEnabled>              companionMenuEnabled;          // VR 178
+		BSTValueEventSink<InventoryUpdateEvent>              inventoryUpdate;               // VR 190
+		BSTValueEventSink<QuickContainerStateRequiresUpdate> quickContainerRequiresUpdate;  // VR 1B0
+		BSTValueEventSink<RolloverSuppressedEvent>           rolloverSuppressed;            // VR 1C8
+		BSTValueEventSink<IsPipboyActiveEvent>               pipboyActive;                  // VR 1E0
+		BSTValueEventSource<PlayerCrosshairModeEvent>        crosshairMode;                 // VR 1F8
+		BSTOptional<BSFixedString>                           heldUserEvent;                 // VR 210 - of the button that is held down
 #else
 		// members
-		std::byte unk20[0x588];  // 20
+		HUDQuickContainerDataModel                           quickContainer;                // 020
+		BSTValueEventSink<PickRefStateChangedEvent>          pickRefStateChanged;           // 2A8
+		BSTValueEventSink<QuickContainerStateEvent>          quickContainerState;           // 2C0
+		BSTValueEventSink<HUDReinitializedEvent>             hudReinitialized;              // 398
+		BSTValueEventSink<ViewCasterUpdateEvent>             viewCasterUpdate;              // 3B0
+		BSTValueEventSink<AutoLoadDoorRolloverEvent>         autoLoadDoorRollover;          // 408
+		BSTValueEventSink<PlayerCommandTypeEvent>            playerCommandType;             // 438
+		BSTValueEventSink<MultiActivateUseRolloverEvent>     multiActivateUseRollover;      // 458
+		BSTValueEventSink<CompanionMenuEnabled>              companionMenuEnabled;          // 478
+		BSTValueEventSink<InventoryUpdateEvent>              inventoryUpdate;               // 490
+		BSTValueEventSink<QuickContainerStateRequiresUpdate> quickContainerRequiresUpdate;  // 4B0
+		BSTValueEventSink<RolloverSuppressedEvent>           rolloverSuppressed;            // 4C8
+		BSTValueEventSink<IsPipboyActiveEvent>               pipboyActive;                  // 4E0
+		BSTValueEventSource<HUDCommmandModeEvent>            commandMode;                   // 4F8
+		BSTValueEventSource<HUDRolloverStateEvent>           rolloverState;                 // 510
+		BSTValueEventSource<PlayerCrosshairModeEvent>        crosshairMode;                 // 550
+		BSTValueEventSource<HUDRolloverIsCrime>              rolloverIsCrime;               // 568
+		BSTValueEventSource<PlayerActivatePickRefEvent>      activatePickRef;               // 580
+		BSTOptional<BSFixedString>                           heldUserEvent;                 // 598 - of the button that is held down
 #endif
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+	static_assert(offsetof(HUDRolloverModel, hudReinitialized) == 0x110);
+	static_assert(offsetof(HUDRolloverModel, inventoryUpdate) == 0x190);
+	static_assert(offsetof(HUDRolloverModel, crosshairMode) == 0x1F8);
 	static_assert(sizeof(HUDRolloverModel) == 0x220);
 
 	// VR only: the primary wand's rollover data.
@@ -611,10 +717,16 @@ namespace RE
 	{
 	public:
 		// members
-		std::byte unk230[0xE0];  // 230
-		std::byte unk310[0x18];  // 310 - a BSTValueEventSource<PrimaryPlayerActivatePickRefEvent>: the handle the wand points at
-		std::byte unk328[0x18];  // 328
+		std::uint64_t                                           unk230;                    // 230
+		BSTValueEventSink<PrimaryWandViewCasterUpdateEvent>     viewCasterUpdate;          // 238
+		BSTValueEventSink<PrimaryMultiActivateUseRolloverEvent> multiActivateUseRollover;  // 298
+		BSTValueEventSource<PrimaryHUDRolloverStateEvent>       rolloverState;             // 2B8
+		BSTValueEventSource<PrimaryHUDRolloverIsCrime>          rolloverIsCrime;           // 2F8
+		BSTValueEventSource<PrimaryPlayerActivatePickRefEvent>  activatePickRef;           // 310 - the handle the wand points at
+		BSTValueEventSource<HUDCommmandModeEvent>               commandMode;               // 328
 	};
+	static_assert(offsetof(HUDRolloverModelPrimary, viewCasterUpdate) == 0x238);
+	static_assert(offsetof(HUDRolloverModelPrimary, activatePickRef) == 0x310);
 	static_assert(sizeof(HUDRolloverModelPrimary) == 0x340);
 
 	// VR only: the secondary wand's rollover data.
@@ -623,8 +735,14 @@ namespace RE
 	{
 	public:
 		// members
-		std::byte unk220[0xF8];  // 220
+		BSTValueEventSink<SecondaryWandViewCasterUpdateEvent>     viewCasterUpdate;          // 220
+		BSTValueEventSink<SecondaryMultiActivateUseRolloverEvent> multiActivateUseRollover;  // 280
+		BSTValueEventSource<SecondaryHUDRolloverStateEvent>       rolloverState;             // 2A0
+		BSTValueEventSource<SecondaryHUDRolloverIsCrime>          rolloverIsCrime;           // 2E0
+		BSTValueEventSource<SecondaryPlayerActivatePickRefEvent>  activatePickRef;           // 2F8 - the handle the wand points at
+		std::uint64_t                                             unk310;                    // 310 - the constructor leaves it alone
 	};
+	static_assert(offsetof(HUDRolloverModelSecondary, activatePickRef) == 0x2F8);
 	static_assert(sizeof(HUDRolloverModelSecondary) == 0x318);
 
 	// VR only: the rollover data of the seated mode.
@@ -635,16 +753,26 @@ namespace RE
 	{
 	public:
 		// members
-		std::byte unk230[0x110];  // 230
+		std::uint64_t                                    unk230;                    // 230
+		BSTValueEventSink<ViewCasterUpdateEvent>         viewCasterUpdate;          // 238
+		BSTValueEventSink<MultiActivateUseRolloverEvent> multiActivateUseRollover;  // 298
+		BSTValueEventSource<HUDRolloverStateEvent>       rolloverState;             // 2B8
+		BSTValueEventSource<HUDRolloverIsCrime>          rolloverIsCrime;           // 2F8
+		BSTValueEventSource<PlayerActivatePickRefEvent>  activatePickRef;           // 310
+		BSTValueEventSource<HUDCommmandModeEvent>        commandMode;               // 328
 	};
+	static_assert(offsetof(HUDRolloverModelSeated, activatePickRef) == 0x310);
 	static_assert(sizeof(HUDRolloverModelSeated) == 0x340);
 #else
+	static_assert(offsetof(HUDRolloverModel, pickRefStateChanged) == 0x2A8);
+	static_assert(offsetof(HUDRolloverModel, playerCommandType) == 0x438);
+	static_assert(offsetof(HUDRolloverModel, commandMode) == 0x4F8);
+	static_assert(offsetof(HUDRolloverModel, heldUserEvent) == 0x598);
 	static_assert(sizeof(HUDRolloverModel) == 0x5A8);
 #endif
 
 	/**
-	 * The models behind the HUD's widgets, one object made at startup. Only the rollover models are reached here; the
-	 * others (the quick container's, the ammo count's...) follow them and aren't mapped.
+	 * The models behind the HUD's widgets, one object made at startup. Each has a getter here.
 	 */
 	class __declspec(novtable) HUDDataModel :
 		public BSInputEventReceiver,          // 00
@@ -683,6 +811,11 @@ namespace RE
 			return reinterpret_cast<HUDRolloverModel*>(reinterpret_cast<std::uintptr_t>(this) + 0x18);
 		}
 #endif
+
+		/**
+		 * The quick loot panel's. On flat it lies in the rollover model.
+		 */
+		[[nodiscard]] HUDQuickContainerDataModel* GetQuickContainerModel() noexcept { return GetModel<HUDQuickContainerDataModel, 0x38, 0x9B0>(); }
 
 		/**
 		 * The enemy whose health the HUD shows.
@@ -728,6 +861,11 @@ namespace RE
 		 * The icons of the effects on the player.
 		 */
 		[[nodiscard]] HUDActiveEffectsModel* GetActiveEffectsModel() noexcept { return GetModel<HUDActiveEffectsModel, 0xEC0, 0x1628>(); }
+
+		/**
+		 * What sends the state of the Pip-Boy's condition boy.
+		 */
+		[[nodiscard]] BSTValueEventSource<ConditionBoyEvent>* GetConditionBoySource() noexcept { return GetModel<BSTValueEventSource<ConditionBoyEvent>, 0x1320, 0x1A88>(); }
 
 		/**
 		 * The compass's markers, made anew each frame. Hold GetCompassMarkersLock() to read them.
@@ -1668,28 +1806,6 @@ namespace RE
 		bool  isActive;       // 8
 	};
 	static_assert(sizeof(ManualCountdownTimer) == 0xC);
-
-	/**
-	 * The reference the player looks at and can activate, for the health shown of it; no value when there is none, or while the
-	 * rollover gives way to the quick container. VR: only the seated mode's rollover sends it; each wand has an event of its own.
-	 */
-	class PlayerActivatePickRefEvent :
-		public BSTValueEvent<ObjectRefHandle>  // 00
-	{
-	private:
-		using EventSource_t = BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>;
-
-	public:
-		[[nodiscard]] static EventSource_t* GetEventSource()
-		{
-			static REL::Relocation<EventSource_t**> singleton{ REL::RelocationID(960389, 2695529, 960389, 4802820) };  // VR: tested
-			if (!*singleton) {
-				*singleton = new EventSource_t(&BSTGlobalEvent::GetSingleton()->eventSourceSDMKiller);
-			}
-			return *singleton;
-		}
-	};
-	static_assert(sizeof(PlayerActivatePickRefEvent) == 0x08);
 
 	/**
 	 * The enemy whose health the HUD shows: V.A.T.S.'s target, the one the aim assist found, or what the player looks at.
