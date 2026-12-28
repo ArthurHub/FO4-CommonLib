@@ -2623,4 +2623,198 @@ namespace RE::HookSites
 		REL::VariantOffset(0x1F7, 0x1DA, 0x61A),
 		REL::VariantID(378257, 2228974, 0xD88F90)  // OG 378257, VR: checked
 	};
+
+	// Main::OnIdle's call that waits for the frame's jobs, right after Main::Swap: what runs here has the main thread
+	// alone. RuntimeBaker and Faster Shadows hook it.
+	inline constexpr CallSite OnIdleWaitForJobs{
+		REL::VariantID(633524, 2228917, 0xD83DE0),  // Main::OnIdle, VR: checked
+		REL::VariantOffset(0x6FB, 0xCEB, 0x6E1),
+		REL::VariantID(790315, 2227538, 0xD04460)  // JobListManager's wait, OG 790315, VR: checked
+	};
+
+	// Main::Swap's call that finds the actors the camera sees. Faster Shadows hooks it.
+	inline constexpr CallSite SwapHighActorCull{
+		REL::VariantID(1075087, 2228913, 0xD831F0),  // Main::Swap, VR: checked
+		REL::VariantOffset(0x1CC, 0x1AF, 0x201),
+		REL::VariantID(1127689, 2232734, 0xEE91B0)  // HighActorCuller::Run, VR: checked
+	};
+
+	// The sun's shadow culling asks here whether the precomputed visibility is in use. Faster Shadows hooks it.
+	inline constexpr CallSite SunShadowsPreCulledCheck{
+		REL::VariantID(1390075, 2319338, 0x290D640),  // BSShadowDirectionalLight::AccumulateFromLists, VR: checked
+		REL::VariantOffset(0xBD, 0xB9, 0xBD),
+		REL::VariantID(917969, 2317322, 0x27E0D50)  // BSPreCulledObjects::QEnabled, VR: checked
+	};
+
+	// The sun's shadow culling with the precomputed visibility in use, for each cascade: tests what lies in it. Faster
+	// Shadows hooks it.
+	inline constexpr CallSite SunShadowsProcess{
+		REL::VariantID(1390075, 2319338, 0x290D640),  // BSShadowDirectionalLight::AccumulateFromLists, VR: checked
+		REL::VariantOffset(0x28D, 0x33E, 0x2B2),
+		REL::VariantID(1147875, 2275918, 0x1D4C860)  // BSCullingGroup::Process, VR: checked
+	};
+
+	// And registers what SunShadowsProcess has found with the cascade's accumulator. Faster Shadows hooks it.
+	inline constexpr CallSite SunShadowsAccumulate{
+		REL::VariantID(1390075, 2319338, 0x290D640),  // BSShadowDirectionalLight::AccumulateFromLists, VR: checked
+		REL::VariantOffset(0x2A3, 0x354, 0x2C8),
+		REL::VariantID(626862, 2275919, 0x1D4CF30)  // BSCullingGroup::AccumulatePasses, VR: checked
+	};
+
+	// The same without the precomputed visibility. Faster Shadows hooks it.
+	inline constexpr CallSite SunShadowsAccumulateNoPrevis{
+		REL::VariantID(1390075, 2319338, 0x290D640),  // BSShadowDirectionalLight::AccumulateFromLists, VR: checked
+		REL::VariantOffset(0x4A3, 0x5B1, 0x54D),
+		REL::VariantID(626862, 2275919, 0x1D4CF30)  // BSCullingGroup::AccumulatePasses, VR: checked
+	};
+
+	// BSCullingGroup::AccumulatePasses' call that starts the threaded registration. MTAEndAccumulationSubmit is what
+	// ends it. Faster Shadows hooks it.
+	inline constexpr CallSite AccumulatePassesThreaded{
+		REL::VariantID(626862, 2275919, 0x1D4CF30),  // BSCullingGroup::AccumulatePasses, VR: checked
+		REL::VariantOffset(0x2C, 0x2A, 0x30),
+		REL::VariantID(312795, 2318473, 0x28755C0)  // BSMTAManager::StartAccumulation, VR: checked
+	};
+
+	// PrepareSunShadow places the cascades' cameras before the frame's draw unless this says no. 1.10.984 and later have it
+	// inlined in the function that sets the draw up. Faster Shadows hooks it.
+	inline constexpr CallSite SunShadowsCameraCheck{
+		REL::VariantID(432406, 2318298, 0x28440C0),  // DrawWorld::PrepareSunShadow or its caller, VR: checked
+		REL::VariantOffset(0x4, 0x168, 0xC),
+		REL::VariantID(891082, 2275902, 0x1D4B6C0)  // CullingJob::QBatchEnabled, VR: checked
+	};
+
+	// And gathers what casts a shadow into them unless this says no. Faster Shadows hooks it.
+	inline constexpr CallSite SunShadowsBatchCheck{
+		REL::VariantID(432406, 2318298, 0x28440C0),  // DrawWorld::PrepareSunShadow or its caller, VR: checked
+		REL::VariantOffset(0x31, 0x195, 0x58),
+		REL::VariantID(891082, 2275902, 0x1D4B6C0)  // CullingJob::QBatchEnabled, VR: checked
+	};
+
+	// The draw of the lights does both now where this says that PrepareSunShadow hasn't. Faster Shadows hooks it.
+	inline constexpr CallSite DeferredLightsBatchCheck{
+		REL::VariantID(1108521, 2318312, 0x2846D60),  // DrawWorld::DeferredLightsImpl, VR: checked
+		REL::VariantOffset(0xE26, 0xD15, 0xB68),
+		REL::VariantID(891082, 2275902, 0x1D4B6C0)  // CullingJob::QBatchEnabled, VR: checked
+	};
+
+	// The call that asks how much of the sun is seen. 1.10.163 has a function for one of the sun's three queries, the others ask in
+	// the loop over them. Faster Shadows hooks it.
+	inline constexpr CallSite SunGlareQueryResults{
+		REL::VariantID(223119, 2317889, 0x281DCA0),  // the poll of the sun's queries, OG 223119, VR: checked
+		REL::VariantOffset(0x3A, 0x86, 0x5D),
+		REL::VariantID(1030798, 2276965, 0x1D948D0)  // BSGraphics::Renderer::GetOcclusionQueryResults, VR: checked
+	};
+
+	// DrawWorld::LightUpdate's call that adds and takes away the lights queued since the last frame. Faster Shadows
+	// hooks it.
+	inline constexpr CallSite LightUpdateQueuedLights{
+		REL::VariantID(102390, 2318287, 0x2841A30),  // DrawWorld::LightUpdate, VR: checked
+		REL::VariantOffset(0x1D, 0x1D, 0x1D),
+		REL::VariantID(1421093, 2317469, 0x27EAE30)  // ShadowSceneNode::ProcessAllQueuedLights, VR: checked
+	};
+
+	// BSFadeNode::OnVisible's call that works out which lights reach the node. Faster Shadows hooks it.
+	inline constexpr CallSite FadeNodeVisibleLighting{
+		REL::VariantID(531348, 2316460, 0x27A8280),  // BSFadeNode::OnVisible, VR: checked
+		REL::VariantOffset(0x2CF, 0x2C7, 0x31C),
+		REL::VariantID(1311210, 2317475, 0x27EB740)  // ShadowSceneNode::UpdateQueuedObjectLightingStart, VR: checked
+	};
+
+	// Each job thread's first call, on that thread: a place to set a thread up. Faster Shadows hooks it.
+	inline constexpr CallSite JobThreadEventFlag{
+		REL::VariantID(1492866, 2268871, 0x1BD3860),  // a job thread's function, OG 1492866, VR: checked
+		REL::VariantOffset(0x31, 0x31, 0x31),
+		REL::VariantID(584048, 2268808, 0x1BC7F90)  // BSSystemFileStreamer::SetThreadEventFlag, VR: checked
+	};
+
+	// The serving thread's call that takes its render context, on that thread. Faster Shadows hooks it.
+	inline constexpr CallSite ServingThreadSetContext{
+		REL::VariantID(1166392, 2227631, 0xD07D70),  // JobListManager's serving thread's function, OG 1166392, VR: checked
+		REL::VariantOffset(0x31, 0x31, 0x31),
+		REL::VariantID(93981, 2276993, 0x1D993D0)  // BSGraphics::Renderer::SetContext, VR: checked
+	};
+
+	// The pass draw asks here how many triangles of a shape with levels of detail to draw. PassDrawLODStart is the next
+	// call. Dynamic Texture LOD hooks it.
+	inline constexpr CallSite PassDrawLODTriangles{
+		REL::VariantID(1152191, 2318696, 0x28909C0),  // OG 1152191, VR: checked
+		REL::VariantOffset(0x397, 0x3A7, 0x3BE),
+		REL::VariantID(307173, 2319097, 0x28F9A30)  // BSMeshLODTriShape::GetNumPrimitivesAtLodMode, VR: checked
+	};
+
+	// And here from which index on. Dynamic Texture LOD hooks it.
+	inline constexpr CallSite PassDrawLODStart{
+		REL::VariantID(1152191, 2318696, 0x28909C0),  // OG 1152191, VR: checked
+		REL::VariantOffset(0x3A6, 0x3B5, 0x3CC),
+		REL::VariantID(759964, 2319094, 0x28F9920)  // BSMeshLODTriShape::GetStartIndex, VR: checked
+	};
+
+	// And draws it with both. Dynamic Texture LOD hooks it.
+	inline constexpr CallSite PassDrawLODDraw{
+		REL::VariantID(1152191, 2318696, 0x28909C0),  // OG 1152191, VR: checked
+		REL::VariantOffset(0x3C7, 0x3D6, 0x3ED),
+		REL::VariantID(763320, 2276846, 0x1D8E7C0)  // BSGraphics::Renderer::DrawTriShape, VR: checked
+	};
+
+	// The renderer's call, once a frame, that lets the resource thread's finished work in and released buffers go.
+	// Dynamic Texture LOD hooks it.
+	inline constexpr CallSite ResourceCreatorFrame{
+		REL::VariantID(288964, 2276833, 0x1D8D860),  // BSGraphics::Renderer::Begin, VR: checked
+		REL::VariantOffset(0x30, 0x32, 0x23),
+		REL::VariantID(1130247, 2277435, 0x1DD3A90)  // BSD3DResourceCreator::FrameUpdate, VR: checked
+	};
+
+	// Interface3D keeps the world's ambient light here, before it draws a model. FO4VR's has no such step. Realistic
+	// Reflections hooks it.
+	inline constexpr CallSite Interface3DGetAmbient{
+		REL::VariantID(917134, 2222570, 0),  // Interface3D's draw of a model, OG 917134, VR: broken (VR has none)
+		REL::VariantOffset(0x24C, 0x281, 0),
+		REL::VariantID(601946, 2316553, 0)  // BSShaderManager::GetDirectionalAmbientColors, VR: broken (VR has none)
+	};
+
+	// Interface3D sets one color from every side, that of a global, for the model. Realistic Reflections hooks it.
+	inline constexpr CallSite Interface3DSetAmbient{
+		REL::VariantID(917134, 2222570, 0),  // Interface3D's draw of a model, OG 917134, VR: broken (VR has none)
+		REL::VariantOffset(0x2AC, 0x2C7, 0),
+		REL::VariantID(1427080, 2316552, 0)  // BSShaderManager::SetDirectionalAmbientColors, VR: broken (VR has none)
+	};
+
+	// Interface3D puts the world's ambient light back, after the draw. Realistic Reflections hooks it.
+	inline constexpr CallSite Interface3DRestoreAmbient{
+		REL::VariantID(917134, 2222570, 0),  // Interface3D's draw of a model, OG 917134, VR: broken (VR has none)
+		REL::VariantOffset(0x6DC, 0x724, 0),
+		REL::VariantID(1427080, 2316552, 0)  // BSShaderManager::SetDirectionalAmbientColors, VR: broken (VR has none)
+	};
+
+	// BSDFPrePassShader::CreateCommandBuffer's call that gives the environment map of a pass its place among the
+	// frame's. Realistic Reflections hooks it.
+	inline constexpr CallSite PrePassTextures{
+		REL::VariantID(1285447, 2318501, 0),  // BSDFPrePassShader::CreateCommandBuffer, VR: broken (VR has none)
+		REL::VariantOffset(0xE20, 0xD1D, 0),
+		REL::VariantID(1396762, 2318986, 0)  // BSDFCompositeShaderEnvmapAccumulator::AssignUsedTexture, VR: broken (VR has none)
+	};
+
+	// ViewCaster::UpdatePickRef's call for the 3D its cast sphere has met. FO4VR's wands have functions of their own.
+	// b21's vehicles hooks it.
+	inline constexpr CallSite PickRefShapeCastRef{
+		REL::VariantID(795749, 2219554, 0),  // ViewCaster::UpdatePickRef, VR: broken (VR has none)
+		REL::VariantOffset(0x672, 0xA9F, 0),
+		REL::VariantID(766937, 2201082, 0)  // TESObjectREFR::FindReferenceFor3D, VR: broken (VR has none)
+	};
+
+	// The same for the 3D its ray has met. b21's vehicles hooks it.
+	inline constexpr CallSite PickRefRayRef{
+		REL::VariantID(795749, 2219554, 0),  // ViewCaster::UpdatePickRef, VR: broken (VR has none)
+		REL::VariantOffset(0x1155, 0x1995, 0),
+		REL::VariantID(766937, 2201082, 0)  // TESObjectREFR::FindReferenceFor3D, VR: broken (VR has none)
+	};
+
+	// UI::ScreenSpace_RenderMenus' call that sets the target the menus are drawn on. 1.10.984 and later have it inlined.
+	// Realistic Reflections hooks it.
+	inline constexpr CallSite MenusSetRenderTarget{
+		REL::VariantID(230711, 0, 0x20CC750),  // UI::ScreenSpace_RenderMenus, VR: checked
+		REL::VariantOffset(0x38, 0, 0x38),
+		REL::VariantID(1121747, 0, 0x20CC660)  // UI::ScreenSpace_SetRenderTarget, VR: checked
+	};
 }
