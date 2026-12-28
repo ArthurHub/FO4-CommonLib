@@ -433,23 +433,44 @@ namespace RE
 		}
 
 		/**
-		 * Draws one image space effect from a render target into another.
+		 * Draws one image space effect from a render target into another. 1.10.163 only: the newer games have it inside
+		 * RenderEffectByID.
 		 */
 		void RenderEffect(ImageSpaceEffect* a_effect, std::uint32_t a_source, std::uint32_t a_target, ImageSpaceEffectParam* a_param)
 		{
 			using func_t = decltype(&ImageSpaceManager::RenderEffect);
-			static REL::Relocation<func_t> func{ REL::VariantID(325252, 2316595, 0) };  // VR: broken (one argument more there)
+			static REL::Relocation<func_t> func{ REL::VariantID(325252, 0, 0) };  // VR: broken (RenderEffectVR there, with one argument more)
 			return func(this, a_effect, a_source, a_target, a_param);
+		}
+
+		/**
+		 * Draws the image space effect with an index in the manager's effects from a render target into another.
+		 */
+		void RenderEffectByID(std::uint32_t a_effectID, std::uint32_t a_source, std::uint32_t a_target, ImageSpaceEffectParam* a_param)
+		{
+			using func_t = decltype(&ImageSpaceManager::RenderEffectByID);
+			static REL::Relocation<func_t> func{ REL::VariantID(1309722, 2316595, 0) };  // VR: broken (RenderEffectByIDVR there, with one argument more)
+			return func(this, a_effectID, a_source, a_target, a_param);
+		}
+
+		/**
+		 * FO4VR's RenderEffectByID.
+		 */
+		void RenderEffectByIDVR(BSShaderUtil::SceneRenderState* a_state, std::uint32_t a_effectID, std::uint32_t a_source, std::uint32_t a_target, ImageSpaceEffectParam* a_param)
+		{
+			using func_t = decltype(&ImageSpaceManager::RenderEffectByIDVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27B0010) };  // VR: checked
+			return func(this, a_state, a_effectID, a_source, a_target, a_param);
 		}
 
 		/**
 		 * FO4VR's RenderEffect between two render targets.
 		 */
-		void RenderEffectVR(ImageSpaceEffect* a_effect, BSShaderUtil::SceneRenderState* a_state, std::uint32_t a_source, std::uint32_t a_target, ImageSpaceEffectParam* a_param)
+		void RenderEffectVR(BSShaderUtil::SceneRenderState* a_state, ImageSpaceEffect* a_effect, std::uint32_t a_source, std::uint32_t a_target, ImageSpaceEffectParam* a_param)
 		{
 			using func_t = decltype(&ImageSpaceManager::RenderEffectVR);
 			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27B01A0) };  // VR: checked
-			return func(this, a_effect, a_state, a_source, a_target, a_param);
+			return func(this, a_state, a_effect, a_source, a_target, a_param);
 		}
 
 		/**
