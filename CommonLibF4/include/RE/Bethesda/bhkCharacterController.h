@@ -223,6 +223,15 @@ namespace RE
 			return func(this, a_from, a_to, a_radius);
 		}
 
+		/**
+		 * The one object, or null.
+		 */
+		[[nodiscard]] static bhkCharacterControllerShapeManager* GetSingleton()
+		{
+			static REL::Relocation<bhkCharacterControllerShapeManager**> singleton{ REL::RelocationID(654574, 2704817, 654574, 2704817) };  // VR: checked
+			return *singleton;
+		}
+
 		// members
 		std::uint32_t                unk000;              // 00
 		ConvexKey                    convexKeys[10];      // 04

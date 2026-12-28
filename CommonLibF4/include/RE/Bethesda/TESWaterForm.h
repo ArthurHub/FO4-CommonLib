@@ -376,6 +376,15 @@ namespace RE
 			return func(this, a_cell);
 		}
 
+		/**
+		 * The one object; null before the game's data has loaded.
+		 */
+		[[nodiscard]] static BGSAutoWater* GetSingleton()
+		{
+			static REL::Relocation<BGSAutoWater**> singleton{ REL::RelocationID(1225773, 2689093, 1225773, 4796379) };  // VR: checked
+			return *singleton;
+		}
+
 		// members
 		std::uint64_t                         unk00;                          // 00
 		BSTArray<NiPointer<BSMultiBoundAABB>> multiBounds;                    // 08

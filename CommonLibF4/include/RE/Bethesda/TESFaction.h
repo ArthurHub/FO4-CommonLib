@@ -175,6 +175,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Sets the bounty this faction has on an NPC. 0 takes the NPC off the list.
+		 */
+		void SetCrimeGoldValue(TESNPC* a_npc, std::uint32_t a_amount)
+		{
+			using func_t = decltype(&TESFaction::SetCrimeGoldValue);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1021765, 2207194) };  // VR: checked
+			return func(this, a_npc, a_amount);
+		}
+
 		// members
 		BSTHashMap<const TESNPC*, std::uint32_t>* crimeGoldMap;           // 50
 		FACTION_DATA                              data;                   // 58

@@ -763,6 +763,20 @@ namespace RE
 		kDisableShells = 0x01000000,
 	};
 
+	// The kinds of weapon the combat code tells apart.
+	enum class COMBAT_WEAPON_TYPE : std::int32_t
+	{
+		kMelee = 0,
+		kBow = 1,
+		kGun = 2,
+		kGrenade = 3,  // a grenade that explodes by a timer
+		kThrown = 4,   // any other thrown weapon
+		kStaff = 5,
+		kMine = 6,
+		kNone = 7,  // also: any
+		kInvalid = 8
+	};
+
 	class __declspec(novtable) TESObjectWEAP :
 		public TESBoundObject,             // 000
 		public TESFullName,                // 068
@@ -1038,6 +1052,16 @@ namespace RE
 			return func(a_sink);
 		}
 
+		/**
+		 * The weapon's kind for the combat code. a_data gives the ammunition a thrown weapon is told apart by, null takes the weapon's own.
+		 */
+		[[nodiscard]] COMBAT_WEAPON_TYPE GetCombatWeaponType(const InstanceData* a_data) const
+		{
+			using func_t = decltype(&TESObjectWEAP::GetCombatWeaponType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1311272, 2198951) };  // VR: checked
+			return func(this, a_data);
+		}
+
 		// members
 		TESObjectWEAP::Data      weaponData;         // 198
 		BGSModelMaterialSwap*    firstPersonModel;   // 2D0
@@ -1089,6 +1113,16 @@ namespace RE
 			using func_t = decltype(&TESAmmo::GetReloadsWithAmmoRef);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1035622, 2197864) };
 			return func(a_ammo);
+		}
+
+		/**
+		 * How many shots of an ammunition a reference carries. One with a health, a fusion core, counts what is left in each.
+		 */
+		[[nodiscard]] static std::uint32_t GetInventoryAmmoTotal(TESObjectREFR& a_ref, TESAmmo* a_ammo)
+		{
+			using func_t = decltype(&TESAmmo::GetInventoryAmmoTotal);
+			static REL::Relocation<func_t> func{ REL::VariantID(1488545, 2197863, 0x2F2FD0) };  // VR: checked
+			return func(a_ref, a_ammo);
 		}
 
 		// members

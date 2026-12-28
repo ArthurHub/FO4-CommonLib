@@ -108,6 +108,15 @@ namespace RE
 			return func(this, a_data);
 		}
 
+		/**
+		 * The one object, or null.
+		 */
+		[[nodiscard]] static BGSDismembermentManager* GetSingleton()
+		{
+			static REL::Relocation<BGSDismembermentManager**> singleton{ REL::RelocationID(913200, 2689329, 913200, 4796618) };  // VR: checked
+			return *singleton;
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint8_t           states[0x8280];                // 00 - from 40: the cuts on their way, in lockless queues

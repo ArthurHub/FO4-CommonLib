@@ -90,6 +90,15 @@ namespace RE
 			return func(a_data);
 		}
 
+		/**
+		 * The one object, which ExteriorCellLoader::Initialize makes.
+		 */
+		[[nodiscard]] static ExteriorCellLoader* GetSingleton()
+		{
+			static REL::Relocation<ExteriorCellLoader**> singleton{ REL::RelocationID(1227199, 2690786, 1227199, 4798075) };  // VR: checked
+			return *singleton;
+		}
+
 		// members
 		BSReadWriteLock                                      mapLock;      // 00
 		BSTHashMap<std::uint32_t, NiPointer<CellLoaderTask>> queuedCells;  // 08 - by the cell's place in the grid
@@ -494,6 +503,47 @@ namespace RE
 			using func_t = decltype(&TES::HandleQueuedLoadedAreaShift);
 			static REL::Relocation<func_t> func{ REL::VariantID(431181, 2192025, 0xF5DE0) };  // VR: tested
 			return func(this);
+		}
+
+		/**
+		 * The water's height at a position, from its cell or one of the eight around it. The worldspace's distant water where that cell isn't
+		 * loaded, the lowest float without water.
+		 */
+		[[nodiscard]] float GetWaterHeight(const NiPoint3& a_position)
+		{
+			using func_t = decltype(&TES::GetWaterHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(850586, 2192088) };  // VR: checked
+			return func(this, a_position);
+		}
+
+		/**
+		 * Whether a position is in the grid of loaded cells. Always true in an interior.
+		 */
+		[[nodiscard]] bool IsCoordInLoadedArea(const NiPoint3& a_position)
+		{
+			using func_t = decltype(&TES::IsCoordInLoadedArea);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1234257, 2192038) };  // VR: checked
+			return func(this, a_position);
+		}
+
+		/**
+		 * Whether a cell is the interior the player is in or in the grid of loaded cells.
+		 */
+		[[nodiscard]] bool IsCellInLoadedArea(TESObjectCELL* a_cell, bool a_includeQueued)
+		{
+			using func_t = decltype(&TES::IsCellInLoadedArea);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1313551, 2192039) };  // VR: checked
+			return func(this, a_cell, a_includeQueued);
+		}
+
+		/**
+		 * Whether a reference may get its 3D now: neither deleted nor disabled, and no actor whose skeleton is about to be reset.
+		 */
+		[[nodiscard]] bool CanAttach3D(TESObjectREFR* a_ref)
+		{
+			using func_t = decltype(&TES::CanAttach3D);
+			static REL::Relocation<func_t> func{ REL::RelocationID(639872, 2192083) };  // VR: checked
+			return func(this, a_ref);
 		}
 
 		// members

@@ -370,6 +370,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The reference a package's location is near to: the one it names, the actor's linked one, or the actor itself. Null without one.
+		 */
+		[[nodiscard]] TESObjectREFR* GetLocationReference(Actor* a_actor)
+		{
+			using func_t = decltype(&TESPackage::GetLocationReference);
+			static REL::Relocation<func_t> func{ REL::RelocationID(691139, 2211715) };  // VR: checked
+			return func(this, a_actor);
+		}
+
 		// members
 		PACKAGE_DATA                                       data;            // 20
 		TESPackageData*                                    packData;        // 30

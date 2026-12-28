@@ -295,6 +295,15 @@ namespace RE
 			return func(this, a_race, a_subgraph, a_behavior, a_paths);
 		}
 
+		/**
+		 * The one object; null before the game's data has loaded.
+		 */
+		[[nodiscard]] static BGSAnimationSubGraphDataSingleton* GetSingleton()
+		{
+			static REL::Relocation<BGSAnimationSubGraphDataSingleton**> singleton{ REL::RelocationID(1363506, 2688845, 1363506, 4796109) };  // VR: checked
+			return *singleton;
+		}
+
 		// members
 		std::uint64_t                            unk00;                    // 00
 		BSTHashMap<std::uint32_t, std::uint32_t> raceToSubGraphDataIndex;  // 08 - by the race's form ID

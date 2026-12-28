@@ -1915,6 +1915,37 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(454847, 2225018, 0xC09E80) };  // VR: checked
 			return func(a_node);
 		}
+
+		/**
+		 * Whether a settlement counts a reference as a resource: a bed, a settler, or anything with a value the workshop adds up.
+		 */
+		[[nodiscard]] inline bool IsResourceObject(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&IsResourceObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1186896, 2194917) };  // VR: checked
+			return func(a_ref);
+		}
+
+		/**
+		 * Whether two references of a settlement are on the same power grid.
+		 */
+		[[nodiscard]] inline bool HaveSharedPowerGrid(TESObjectREFR& a_first, TESObjectREFR& a_second)
+		{
+			using func_t = decltype(&HaveSharedPowerGrid);
+			static REL::Relocation<func_t> func{ REL::RelocationID(423908, 2194925) };  // VR: checked
+			return func(a_first, a_second);
+		}
+
+		/**
+		 * Whether workshop mode could pick up a reference: it can be scrapped or built. 1.10.984 and later have it inlined where they
+		 * ask: a hook on it sees nothing there.
+		 */
+		[[nodiscard]] inline bool ItemCanBeMoved(TESObjectREFR& a_ref)
+		{
+			using func_t = decltype(&ItemCanBeMoved);
+			static REL::Relocation<func_t> func{ REL::RelocationID(956033, 2195165) };  // VR: checked
+			return func(a_ref);
+		}
 	}
 
 	namespace SplineUtils

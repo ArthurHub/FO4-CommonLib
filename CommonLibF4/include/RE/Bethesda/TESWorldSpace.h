@@ -859,6 +859,19 @@ namespace RE
 			return func(this, a_x, a_y, a_priority);
 		}
 
+		using EnumCallback_t = bool(TESObjectREFR* a_ref, std::int64_t a_data);
+
+		/**
+		 * Calls a_callback for the references of the loaded cells that are near both positions, from the first one's cell outward. The
+		 * callback returns whether to go on.
+		 */
+		void EnumReferencesCloseToPoint(const NiPoint3& a_position1, float a_radius1, const NiPoint3& a_position2, float a_radius2, EnumCallback_t* a_callback, std::int64_t a_data)
+		{
+			using func_t = decltype(&TESWorldSpace::EnumReferencesCloseToPoint);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1028290, 2202936) };  // VR: checked
+			return func(this, a_position1, a_radius1, a_position2, a_radius2, a_callback, a_data);
+		}
+
 		// members
 		BSTHashMap<std::int32_t, TESObjectCELL*>                       cellMap;                  // 040
 		TESObjectCELL*                                                 persistentCell;           // 070

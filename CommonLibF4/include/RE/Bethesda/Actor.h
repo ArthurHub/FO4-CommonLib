@@ -2271,6 +2271,47 @@ namespace RE
 			return func(this, a_source, a_force);
 		}
 
+		/**
+		 * Whether one of the target's active effects comes from a_spell.
+		 */
+		[[nodiscard]] bool IsSpellTarget(MagicItem* a_spell)
+		{
+			using func_t = decltype(&MagicTarget::IsSpellTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(270548, 2226390) };  // VR: checked
+			return func(this, a_spell);
+		}
+
+		/**
+		 * Dispels the target's active effects but those of permanent items (abilities, constant enchantments). a_now ends them in the call and
+		 * not at the next update.
+		 */
+		void DispelAllSpells(bool a_now)
+		{
+			using func_t = decltype(&MagicTarget::DispelAllSpells);
+			static REL::Relocation<func_t> func{ REL::RelocationID(629902, 2226389) };  // VR: checked
+			return func(this, a_now);
+		}
+
+		/**
+		 * Whether the target has the addiction that a_item can give.
+		 */
+		[[nodiscard]] bool IsAddicted(AlchemyItem* a_item)
+		{
+			using func_t = decltype(&MagicTarget::IsAddicted);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1045548, 2226414) };  // VR: checked
+			return func(this, a_item);
+		}
+
+		/**
+		 * Whether an active effect has a keyword, and the magic item it comes from.
+		 */
+		[[nodiscard]] bool HasEffectWithKeyword(const BGSKeyword* a_keyword, MagicItem** a_item = nullptr)
+		{
+			using func_t = decltype(&MagicTarget::HasEffectWithKeyword);
+			static REL::Relocation<func_t> func{ REL::RelocationID(747676, 2226395) };  // VR: checked
+			return func(this, a_keyword, a_item);
+		}
+
 		// members
 		virtual ~MagicTarget();  // 00
 
@@ -5608,6 +5649,233 @@ namespace RE
 			using func_t = decltype(&Actor::FindActorOwner);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1336304, 2229577) };  // VR: checked
 			return func(a_faction);
+		}
+
+		/**
+		 * The actor's radius in game units: the cached one, worked out when there is none.
+		 */
+		[[nodiscard]] float GetRadius() const
+		{
+			using func_t = decltype(&Actor::GetRadius);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1577932, 2229845) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The actor's height in game units: the height of its bound times its scale, or that of its ragdoll while it is one.
+		 */
+		[[nodiscard]] float GetHeight() const
+		{
+			using func_t = decltype(&Actor::GetHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(61215, 2229853) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The actor this one rides, and whether there is one.
+		 */
+		bool GetMount(NiPointer<Actor>& a_mount) const
+		{
+			using func_t = decltype(&Actor::GetMount);
+			static REL::Relocation<func_t> func{ REL::RelocationID(206538, 2231232) };  // VR: checked
+			return func(this, a_mount);
+		}
+
+		/**
+		 * The actor that rides this one, and whether there is one.
+		 */
+		bool GetRider(NiPointer<Actor>& a_rider) const
+		{
+			using func_t = decltype(&Actor::GetRider);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1335877, 2231233) };  // VR: checked
+			return func(this, a_rider);
+		}
+
+		/**
+		 * Whether the actor flees, from a fight or by its package.
+		 */
+		[[nodiscard]] bool IsFleeing()
+		{
+			using func_t = decltype(&Actor::IsFleeing);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1361361, 2230011) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the actor follows a_target, by its running package or as its follow target. The name is ours: IsFollowing without an
+		 * argument is another function.
+		 */
+		[[nodiscard]] bool IsFollowingActor(Actor* a_target)
+		{
+			using func_t = decltype(&Actor::IsFollowingActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(114952, 2230141) };  // VR: checked
+			return func(this, a_target);
+		}
+
+		/**
+		 * Whether the item of an equip index is in an attack (its attack state isn't none). Index -1 asks for any item.
+		 */
+		[[nodiscard]] bool IsAttacking(BGSEquipIndex a_equipIndex) const
+		{
+			using func_t = decltype(&Actor::IsAttacking);
+			static REL::Relocation<func_t> func{ REL::RelocationID(61843, 2231117) };  // VR: checked
+			return func(this, a_equipIndex);
+		}
+
+		/**
+		 * The same for the attack states of a bow or a gun only.
+		 */
+		[[nodiscard]] bool IsRangedAttacking(BGSEquipIndex a_equipIndex) const
+		{
+			using func_t = decltype(&Actor::IsRangedAttacking);
+			static REL::Relocation<func_t> func{ REL::RelocationID(472963, 2231124) };  // VR: checked
+			return func(this, a_equipIndex);
+		}
+
+		/**
+		 * Whether the actor could start a melee attack now: controls enabled, not knocked down, the weapon sheathed or drawn and not between
+		 * the two, and no attack about to start.
+		 */
+		[[nodiscard]] bool CanMeleeAttack() const
+		{
+			using func_t = decltype(&Actor::CanMeleeAttack);
+			static REL::Relocation<func_t> func{ REL::RelocationID(179802, 2231130) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether a limb is crippled: its condition is 0 or less and the actor doesn't ignore crippled limbs. The name is ours: IsCrippled
+		 * without an argument asks for any limb.
+		 */
+		[[nodiscard]] bool IsLimbCrippled(const ActorValueInfo* a_condition) const
+		{
+			using func_t = decltype(&Actor::IsLimbCrippled);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1051996, 2230999) };  // VR: checked
+			return func(this, a_condition);
+		}
+
+		/**
+		 * Whom the actor's AI deals with: the target of its package, or currentCombatTarget while an interrupt runs or it flees.
+		 */
+		[[nodiscard]] ActorHandle GetCurrentTarget()
+		{
+			using func_t = decltype(&Actor::GetCurrentTarget);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1170742, 2229798) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Adds up the weight of what the actor has equipped, and keeps it in equippedWeight.
+		 */
+		float CalcEquippedWeight()
+		{
+			using func_t = decltype(&Actor::CalcEquippedWeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1561549, 2230533) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Equips the ammunition of the weapon in an equip index, the stack in the best condition. Returns whether it is equipped, also
+		 * when it was already.
+		 */
+		bool EquipAmmo(BGSEquipIndex a_equipIndex)
+		{
+			using func_t = decltype(&Actor::EquipAmmo);
+			static REL::Relocation<func_t> func{ REL::RelocationID(318597, 2231063) };  // VR: checked
+			return func(this, a_equipIndex);
+		}
+
+		/**
+		 * Whether the actor is in the faction of the combatants, from its cached values when they hold.
+		 */
+		[[nodiscard]] bool IsInCombatantFaction() const
+		{
+			using func_t = decltype(&Actor::IsInCombatantFaction);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1088986, 2231064) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the actor has the keyword of an NPC (not of a creature), from its cached values when they hold.
+		 */
+		[[nodiscard]] bool IsNPC()
+		{
+			using func_t = decltype(&Actor::IsNPC);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1120134, 2230361) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Equips the best weapon the actor carries (GetBestWeapon), unless it has it equipped.
+		 */
+		void EquipBestWeapon()
+		{
+			using func_t = decltype(&Actor::EquipBestWeapon);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1446746, 2229943) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the actor's extra data has the refraction of a stealth effect.
+		 */
+		[[nodiscard]] bool IsRefractive()
+		{
+			using func_t = decltype(&Actor::IsRefractive);
+			static REL::Relocation<func_t> func{ REL::RelocationID(660780, 2231259) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The damage a second the actor does to a_target with what it has equipped, or unarmed. In a fight at least that of the best
+		 * weapon of its combat inventory. No target counts no armor.
+		 */
+		[[nodiscard]] float CalculateDamagePerSecond(Actor* a_target)
+		{
+			using func_t = decltype(&Actor::CalculateDamagePerSecond);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1459119, 2231073) };  // VR: checked
+			return func(this, a_target);
+		}
+
+		/**
+		 * Where the actor aims against where its body points, in radians. False for an actor without a behavior graph that says so.
+		 */
+		bool GetCurrentAimAngles(float& a_heading, float& a_looking) const
+		{
+			using func_t = decltype(&Actor::GetCurrentAimAngles);
+			static REL::Relocation<func_t> func{ REL::RelocationID(955231, 2230375) };  // VR: checked
+			return func(this, a_heading, a_looking);
+		}
+
+		/**
+		 * How far a melee attack with a_weapon reaches in game units, the actor's scale counted. Without an object it is the unarmed weapon's.
+		 */
+		[[nodiscard]] float GetAttackReach(const BGSObjectInstanceT<TESObjectWEAP>& a_weapon) const
+		{
+			using func_t = decltype(&Actor::GetAttackReach);
+			static REL::Relocation<func_t> func{ REL::RelocationID(645871, 2231055) };  // VR: checked
+			return func(this, a_weapon);
+		}
+
+		/**
+		 * Gives the actor a spell's effects: an ability, an addiction or a disease is added to its spells, any other is cast on it at once.
+		 * a_caster and a_source aren't read.
+		 */
+		void ApplySpell(SpellItem* a_spell, Actor* a_caster, TESBoundObject* a_source)
+		{
+			using func_t = decltype(&Actor::ApplySpell);
+			static REL::Relocation<func_t> func{ REL::RelocationID(722232, 2231300) };  // VR: checked
+			return func(this, a_spell, a_caster, a_source);
+		}
+
+		/**
+		 * Fills the array with the actor's followers and theirs, without those that have no process. The followers of an actor told to wait
+		 * are left out, not the actor itself. True when the array holds anyone.
+		 */
+		bool CollectFollowers(BSScrapArray<Actor*>& a_followers)
+		{
+			using func_t = decltype(&Actor::CollectFollowers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(25621, 2229841) };  // VR: checked
+			return func(this, a_followers);
 		}
 
 		// members

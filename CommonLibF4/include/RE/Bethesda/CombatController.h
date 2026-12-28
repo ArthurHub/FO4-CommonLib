@@ -829,6 +829,15 @@ namespace RE
 			return func(this, a_actor, a_target, a_type, a_subtype, a_force, a_delay);
 		}
 
+		/**
+		 * The one object, or null.
+		 */
+		[[nodiscard]] static CombatDialogueManager* GetSingleton()
+		{
+			static REL::Relocation<CombatDialogueManager**> singleton{ REL::RelocationID(691257, 2693915, 691257, 4801207) };  // VR: checked
+			return *singleton;
+		}
+
 		// members
 		std::uint32_t   unk00;  // 00
 		BSReadWriteLock lock;   // 04
@@ -905,6 +914,108 @@ namespace RE
 		{
 			using func_t = decltype(&CombatInventory::VerifyEquippedItems);
 			static REL::Relocation<func_t> func{ REL::RelocationID(986368, 2238372) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the inventory knows an item, one that waits for its ammunition or ammunition itself too.
+		 */
+		[[nodiscard]] bool HasItem(const BGSObjectInstance& a_item) const
+		{
+			using func_t = decltype(&CombatInventory::HasItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1198948, 2238326) };  // VR: checked
+			return func(this, a_item);
+		}
+
+		/**
+		 * Whether an item can be equipped now: the actor may equip at all, and what is in its slots was there long enough and isn't busy. Null
+		 * asks for emptying slot a_slot.
+		 */
+		[[nodiscard]] bool CanEquip(std::uint32_t a_slot, CombatInventoryItem* a_item)
+		{
+			using func_t = decltype(&CombatInventory::CanEquip);
+			static REL::Relocation<func_t> func{ REL::RelocationID(134742, 2238327) };  // VR: checked
+			return func(this, a_slot, a_item);
+		}
+
+		/**
+		 * Equips an item in place of what is in its slots, without asking CanEquip. Null empties slot a_slot. Nothing happens when it is equipped.
+		 */
+		void Equip(std::uint32_t a_slot, CombatInventoryItem* a_item)
+		{
+			using func_t = decltype(&CombatInventory::Equip);
+			static REL::Relocation<func_t> func{ REL::RelocationID(200669, 2238328) };  // VR: checked
+			return func(this, a_slot, a_item);
+		}
+
+		/**
+		 * Whether the actor could use an item: it has a score, its slots are free of crippled limbs, and default equipment isn't in the way.
+		 */
+		[[nodiscard]] bool IsItemValid(const CombatInventoryItem* a_item) const
+		{
+			using func_t = decltype(&CombatInventory::IsItemValid);
+			static REL::Relocation<func_t> func{ REL::RelocationID(705457, 2238331) };  // VR: checked
+			return func(this, a_item);
+		}
+
+		/**
+		 * The damage a second of the actor's best weapon against a_target, 0 without one.
+		 */
+		[[nodiscard]] float CalculateMaximumDPS(Actor* a_target) const
+		{
+			using func_t = decltype(&CombatInventory::CalculateMaximumDPS);
+			static REL::Relocation<func_t> func{ REL::RelocationID(131663, 2238335) };  // VR: checked
+			return func(this, a_target);
+		}
+
+		/**
+		 * The item of a category (its index in items) that reaches furthest, of those IsItemValid takes. 0 is what does damage, 3 shields and
+		 * torches, 5 grenades.
+		 */
+		[[nodiscard]] CombatInventoryItem* FindCurrentMaximumRangeItem(std::uint32_t a_category) const
+		{
+			using func_t = decltype(&CombatInventory::FindCurrentMaximumRangeItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(104233, 2238338) };  // VR: checked
+			return func(this, a_category);
+		}
+
+		/**
+		 * The same by score: the first that IsItemValid takes, for a category is kept sorted.
+		 */
+		[[nodiscard]] CombatInventoryItem* FindCurrentMaximumScoreItem(std::uint32_t a_category) const
+		{
+			using func_t = decltype(&CombatInventory::FindCurrentMaximumScoreItem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(674763, 2238339) };  // VR: checked
+			return func(this, a_category);
+		}
+
+		/**
+		 * How good an item is for the actor in this fight, by its type. a_ammo is a gun's or a bow's ammunition.
+		 */
+		[[nodiscard]] float CalculateItemScore(const BGSObjectInstance& a_item, TESForm* a_ammo) const
+		{
+			using func_t = decltype(&CombatInventory::CalculateItemScore);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1006020, 2238341) };  // VR: checked
+			return func(this, a_item, a_ammo);
+		}
+
+		/**
+		 * Whether the actor's race has an equip slot, or the slots it is made of.
+		 */
+		[[nodiscard]] bool CheckSlot(const BGSEquipSlot* a_slot) const
+		{
+			using func_t = decltype(&CombatInventory::CheckSlot);
+			static REL::Relocation<func_t> func{ REL::RelocationID(367093, 2238343) };  // VR: checked
+			return func(this, a_slot);
+		}
+
+		/**
+		 * Whether what is equipped has been so for its least time, and is what was chosen last.
+		 */
+		[[nodiscard]] bool CanChangeEquipment() const
+		{
+			using func_t = decltype(&CombatInventory::CanChangeEquipment);
+			static REL::Relocation<func_t> func{ REL::RelocationID(167130, 2238346) };  // VR: checked
 			return func(this);
 		}
 

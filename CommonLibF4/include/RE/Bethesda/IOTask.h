@@ -294,6 +294,47 @@ namespace RE
 		}
 
 	public:
+		/**
+		 * Puts a task into the queue and wakes the background thread. A task the manager waits for (GetLoadingPriority) goes first. Always true.
+		 */
+		bool AddTask(IOTask* a_task)
+		{
+			using func_t = decltype(&IOManager::AddTask);
+			static REL::Relocation<func_t> func{ REL::RelocationID(968205, 2275035) };  // VR: checked
+			return func(this, a_task);
+		}
+
+		/**
+		 * Cancels a task: at once when it hasn't started or is done, else after its Run. It calls the task's Cancel with a_owner. Nothing
+		 * happens in its PostProcess.
+		 */
+		void CancelTask(IOTask* a_task, void* a_owner)
+		{
+			using func_t = decltype(&IOManager::CancelTask);
+			static REL::Relocation<func_t> func{ REL::RelocationID(768217, 2275037) };  // VR: checked
+			return func(this, a_task, a_owner);
+		}
+
+		/**
+		 * The same without waiting: false for a task that is running.
+		 */
+		bool TryCancelTask(IOTask* a_task, void* a_owner)
+		{
+			using func_t = decltype(&IOManager::TryCancelTask);
+			static REL::Relocation<func_t> func{ REL::RelocationID(222421, 2275038) };  // VR: checked
+			return func(this, a_task, a_owner);
+		}
+
+		/**
+		 * Waits while a task runs on the background thread. It doesn't wait for one that is still in the queue.
+		 */
+		void WaitForTask(IOTask* a_task)
+		{
+			using func_t = decltype(&IOManager::WaitForTask);
+			static REL::Relocation<func_t> func{ REL::RelocationID(820094, 2275039) };  // VR: checked
+			return func(this, a_task);
+		}
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		alignas(8) std::byte unk0000[0x1300];  // 0000 (its vtable pointer at 0000)

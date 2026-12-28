@@ -80,6 +80,16 @@ namespace RE
 			return REL::Module::IsAE() ? &REL::RelocateMember<DLCAppFound_t*>(this, 0x6F8) : nullptr;
 		}
 
+		/**
+		 * The one object, made on the first call.
+		 */
+		[[nodiscard]] static BSGameDataSystemUtility* QInstance()
+		{
+			using func_t = decltype(&BSGameDataSystemUtility::QInstance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(737157, 2320314, 737157, 4506436) };  // VR: checked
+			return func();
+		}
+
 		// members
 		bool                           bootCheck;                     // 08
 		bool                           isActive;                      // 09
@@ -212,6 +222,25 @@ namespace RE
 		{
 			return REL::RelocateMember<bool>(this, REL::Module::IsAE() ? 0x110 : REL::Module::IsNG() ? 0x108 :
 																									   0xE4);
+		}
+
+		/**
+		 * Whether the player owns a DLC. a_dlcIndex is its place in Steam's list of the game's DLCs; 0 stands for the game and always holds.
+		 * The virtual function's slot differs on 1.11.x, where DoGetAdditionalContentIsOwned calls another one.
+		 */
+		[[nodiscard]] bool GetAdditionalContentIsOwned(std::uint32_t a_dlcIndex) const
+		{
+			using func_t = bool (BSSystemUtility::*)(std::uint32_t) const;
+			return REL::RelocateVirtual<func_t>(REL::Module::IsAE() ? 0x0F : 0x0D, 0x0D, this, a_dlcIndex);
+		}
+
+		/**
+		 * Whether a DLC is installed, by the same index. Its slot differs on 1.11.x too.
+		 */
+		[[nodiscard]] bool GetAdditionalContentIsInstalled(std::uint32_t a_dlcIndex) const
+		{
+			using func_t = bool (BSSystemUtility::*)(std::uint32_t) const;
+			return REL::RelocateVirtual<func_t>(REL::Module::IsAE() ? 0x10 : 0x0E, 0x0E, this, a_dlcIndex);
 		}
 
 		// members

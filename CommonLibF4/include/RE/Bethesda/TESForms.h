@@ -3337,6 +3337,26 @@ namespace RE
 			return func(this, a_ref, a_parent, a_testMultiBounds);
 		}
 
+		/**
+		 * The last placed reference of the cell with a base object. Null without one.
+		 */
+		[[nodiscard]] TESObjectREFR* GetFirstRefr(TESObject* a_object, bool a_skipDeleted)
+		{
+			using func_t = decltype(&TESObjectCELL::GetFirstRefr);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1354585, 2200653) };  // VR: checked
+			return func(this, a_object, a_skipDeleted);
+		}
+
+		/**
+		 * Where the console's `coc` puts the player in this cell: a marker for it, else a door, a map marker or another reference.
+		 */
+		void DetermineCOCPlacement(NiPoint3& a_position, NiPoint3& a_angle)
+		{
+			using func_t = decltype(&TESObjectCELL::DetermineCOCPlacement);
+			static REL::Relocation<func_t> func{ REL::RelocationID(154268, 2200344) };  // VR: checked
+			return func(this, a_position, a_angle);
+		}
+
 		// members
 		BSSpinLock                             grassCreateLock;  // 30
 		BSSpinLock                             grassTaskLock;    // 38
@@ -4415,6 +4435,26 @@ namespace RE
 		class ApplyPerksVisitor;
 
 		class AddPerkVisitor;
+
+		/**
+		 * Whether a perk's conditions on the sex allow it for a reference. Its other conditions aren't asked.
+		 */
+		[[nodiscard]] bool IsPerkAttainable(TESObjectREFR* a_ref) const
+		{
+			using func_t = decltype(&BGSPerk::IsPerkAttainable);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1339794, 2206552) };  // VR: checked
+			return func(this, a_ref);
+		}
+
+		/**
+		 * The SPECIAL value a perk asks for and how much of it, from its first condition on an actor value. Null and 0 without one.
+		 */
+		void GetSPECIALForPerk(ActorValueInfo*& a_special, std::uint32_t& a_value) const
+		{
+			using func_t = decltype(&BGSPerk::GetSPECIALForPerk);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1070927, 2206560) };  // VR: checked
+			return func(this, a_special, a_value);
+		}
 
 		// members
 		PerkData                data;            // 58

@@ -1157,6 +1157,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Puts a global's value of now into the text of the quest's running objectives, as Papyrus' UpdateCurrentInstanceGlobal does.
+		 */
+		bool UpdateCurrentInstanceGlobal(TESGlobal* a_global)
+		{
+			using func_t = decltype(&TESQuest::UpdateCurrentInstanceGlobal);
+			static REL::Relocation<func_t> func{ REL::VariantID(326058, 2207776, 0x5C4180) };  // VR: checked
+			return func(this, a_global);
+		}
+
 		// members
 		BSTArray<BGSQuestInstanceText*>                                               instanceData;            // 038
 		std::uint32_t                                                                 currentInstanceID;       // 050

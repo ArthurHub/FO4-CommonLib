@@ -585,6 +585,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * The first of the group's enemies that is a guard, null without one.
+		 */
+		[[nodiscard]] Actor* IsInCombatWithGuard() const
+		{
+			using func_t = decltype(&CombatGroup::IsInCombatWithGuard);
+			static REL::Relocation<func_t> func{ REL::VariantID(1443777, 2238180, 0x10AD110) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint32_t                      id;                       // 000
 		std::uint32_t                      index;                    // 004 - its place in CombatManager::groups

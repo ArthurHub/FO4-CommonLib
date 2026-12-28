@@ -978,6 +978,37 @@ namespace RE
 			return func(this, a_intensity);
 		}
 
+		/**
+		 * The one actor of an NPC that is flagged as unique, null when none was made or it isn't unique.
+		 */
+		[[nodiscard]] static Actor* GetUniqueActor(TESNPC* a_npc)
+		{
+			using func_t = decltype(&TESNPC::GetUniqueActor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1141880, 2207404) };  // VR: checked
+			return func(a_npc);
+		}
+
+		/**
+		 * The height an NPC's reference is scaled to: the NPC's own, between its smallest and largest by the reference's form ID, times the
+		 * race's for its sex. Null takes the NPC's race. The engine's name is GetHeight.
+		 */
+		[[nodiscard]] float GetNPCHeight(const TESObjectREFR* a_ref, TESRace* a_race)
+		{
+			using func_t = decltype(&TESNPC::GetNPCHeight);
+			static REL::Relocation<func_t> func{ REL::RelocationID(674794, 2207473) };  // VR: checked
+			return func(this, a_ref, a_race);
+		}
+
+		/**
+		 * Whether one of the NPC's relationships is of an association type.
+		 */
+		[[nodiscard]] bool HasAssociationType(BGSAssociationType* a_type) const
+		{
+			using func_t = decltype(&TESNPC::HasAssociationType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(679137, 2207396) };  // VR: checked
+			return func(this, a_type);
+		}
+
 		// members
 		BGSAttachParentArray attachParents;    // 220
 		NPC_DATA             data;             // 238

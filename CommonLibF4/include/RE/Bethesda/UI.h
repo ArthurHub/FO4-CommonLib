@@ -264,6 +264,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether a menu is on the menu stack and its movie is shown. An open menu can be hidden.
+		 */
+		[[nodiscard]] bool IsMenuVisible(const BSFixedString& a_menuName)
+		{
+			using func_t = decltype(&UI::IsMenuVisible);
+			static REL::Relocation<func_t> func{ REL::RelocationID(813096, 2284746) };  // VR: checked
+			return func(this, a_menuName);
+		}
+
 		// members, at 1.10.x's and VR's offsets
 		BSTArray<BSFixedString>                releasedMovies;              // 178
 		BSTArray<Scaleform::Ptr<IMenu>>        menuStack;                   // 190

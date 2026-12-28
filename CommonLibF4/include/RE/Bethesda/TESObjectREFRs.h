@@ -23,6 +23,8 @@
 
 namespace RE
 {
+	enum class COMBAT_WEAPON_TYPE : std::int32_t;
+
 	class BGSInventoryItem;
 
 	class EffectItem;
@@ -3498,6 +3500,108 @@ namespace RE
 			using func_t = decltype(&TESObjectREFR::SetDismembered);
 			static REL::Relocation<func_t> func{ REL::RelocationID(706134, 2201103) };  // VR: tested
 			return func(this, a_limb, a_weapon, a_cause, a_lastHitLimb, a_explode, a_severRoot, a_offset);
+		}
+
+		/**
+		 * The reference's lock, or that of the door it teleports to.
+		 */
+		[[nodiscard]] const ExtraLock* GetExtraLock() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetExtraLock);
+			static REL::Relocation<func_t> func{ REL::RelocationID(823850, 2202654) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The best weapon the reference carries, an empty instance without one. kNone takes any combat type and -1 any WEAPON_TYPE.
+		 * a_score gets its score and may be null.
+		 */
+		[[nodiscard]] BGSObjectInstanceT<TESObjectWEAP> GetBestWeapon(COMBAT_WEAPON_TYPE a_combatType, std::int32_t a_weaponType, bool a_useCanNotWear, float* a_score) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetBestWeapon);
+			static REL::Relocation<func_t> func{ REL::RelocationID(731481, 2200992) };  // VR: checked
+			return func(this, a_combatType, a_weaponType, a_useCanNotWear, a_score);
+		}
+
+		/**
+		 * Moves a number of caps from this reference to another.
+		 */
+		void PayGoldToContainer(TESObjectREFR* a_container, std::int32_t a_amount)
+		{
+			using func_t = decltype(&TESObjectREFR::PayGoldToContainer);
+			static REL::Relocation<func_t> func{ REL::RelocationID(816558, 2200924) };  // VR: checked
+			return func(this, a_container, a_amount);
+		}
+
+		/**
+		 * Moves the reference to where the editor placed it, and sets it to its angle there. a_allowUnloaded lets it leave the loaded area;
+		 * without it the call can say false and do nothing. a_location is the cell or worldspace to look it up for, null for its own.
+		 */
+		bool MoveToEditorLocation(TESForm* a_location, bool a_allowUnloaded)
+		{
+			using func_t = decltype(&TESObjectREFR::MoveToEditorLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1430102, 2200739) };  // VR: checked
+			return func(this, a_location, a_allowUnloaded);
+		}
+
+		/**
+		 * Whether the reference carries a quest item.
+		 */
+		[[nodiscard]] bool HasQuestObject() const
+		{
+			using func_t = decltype(&TESObjectREFR::HasQuestObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1486127, 2200834) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the reference carries an item that a quest's alias holds.
+		 */
+		[[nodiscard]] bool HasAliasedObject() const
+		{
+			using func_t = decltype(&TESObjectREFR::HasAliasedObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1392270, 2200835) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * What the reference has equipped in a biped slot, of one form type, from its inventory. An empty instance without one.
+		 */
+		[[nodiscard]] BGSObjectInstance GetEquippedObject(BIPED_OBJECT a_slot, ENUM_FORM_ID a_formType) const
+		{
+			using func_t = decltype(&TESObjectREFR::GetEquippedObject);
+			static REL::Relocation<func_t> func{ REL::RelocationID(380889, 2200978) };  // VR: checked
+			return func(this, a_slot, a_formType);
+		}
+
+		/**
+		 * The name of the place the reference is in: its interior cell's, or the one its worldspace has for the position.
+		 */
+		[[nodiscard]] const BGSLocalizedString& GetMapNameForLocation() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetMapNameForLocation);
+			static REL::Relocation<func_t> func{ REL::RelocationID(522775, 2200852) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The reference's location ref type: its base object's, or the first of its own.
+		 */
+		[[nodiscard]] BGSLocationRefType* GetFirstLocationRefType() const
+		{
+			using func_t = decltype(&TESObjectREFR::GetFirstLocationRefType);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1204713, 2202675) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether a base object, or the base object of a reference, has the keyword of an ash or goo pile.
+		 */
+		[[nodiscard]] static bool IsAshPile(const TESForm* a_form)
+		{
+			using func_t = decltype(&TESObjectREFR::IsAshPile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(12825, 2201129) };  // VR: checked
+			return func(a_form);
 		}
 
 		// members

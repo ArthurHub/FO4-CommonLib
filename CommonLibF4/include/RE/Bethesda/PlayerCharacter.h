@@ -1533,6 +1533,89 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether an actor is one of the player's followers.
+		 */
+		[[nodiscard]] bool IsPlayerFollower(Actor* a_actor)
+		{
+			using func_t = decltype(&PlayerCharacter::IsPlayerFollower);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1580603, 2233075) };  // VR: checked
+			return func(this, a_actor);
+		}
+
+		/**
+		 * Lets a number of hours go by at once, as waiting does, without its menu. Without a_allowAutosave the autosaves of waiting and
+		 * sleeping are held back.
+		 */
+		void PassTime(std::int32_t a_hours, bool a_allowAutosave)
+		{
+			using func_t = decltype(&PlayerCharacter::PassTime);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1005712, 2232891) };  // VR: checked
+			return func(this, a_hours, a_allowAutosave);
+		}
+
+		/**
+		 * Sets the charge of the VATS critical bar, kept between 0 and a full bar.
+		 */
+		void SetVATSCriticalCharge(float a_charge)
+		{
+			using func_t = decltype(&PlayerCharacter::SetVATSCriticalCharge);
+			static REL::Relocation<func_t> func{ REL::RelocationID(593606, 2233218) };  // VR: checked
+			return func(this, a_charge);
+		}
+
+		/**
+		 * Whether an objective of a quest that is tracked is shown.
+		 */
+		[[nodiscard]] bool HasActiveQuests() const
+		{
+			using func_t = decltype(&PlayerCharacter::HasActiveQuests);
+			static REL::Relocation<func_t> func{ REL::RelocationID(587858, 2232997) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether what holds the player's feet up is a workshop object or furniture, 20 units or more below the player. 1.10.984 and
+		 * later have it inlined in the player's update: a hook on it sees nothing there.
+		 */
+		[[nodiscard]] bool IsStandingOnFurniture()
+		{
+			using func_t = decltype(&PlayerCharacter::IsStandingOnFurniture);
+			static REL::Relocation<func_t> func{ REL::VariantID(195746, 2233088, 0xF1F3E0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * The player's bounty with a faction, violent and nonviolent crimes together.
+		 */
+		[[nodiscard]] std::uint32_t GetTotalAccumulatedCrimeGold(const TESFaction* a_faction) const
+		{
+			using func_t = decltype(&PlayerCharacter::GetTotalAccumulatedCrimeGold);
+			static REL::Relocation<func_t> func{ REL::VariantID(1217063, 2233127, 0xF227E0) };  // VR: checked
+			return func(this, a_faction);
+		}
+
+		/**
+		 * The reference the player bumps into now, not the one it stands on. Null without one.
+		 */
+		[[nodiscard]] TESObjectREFR* GetBumpedRef()
+		{
+			using func_t = decltype(&PlayerCharacter::GetBumpedRef);
+			static REL::Relocation<func_t> func{ REL::VariantID(714167, 2233089, 0xF1F4A0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Where an item the player drops would appear: in front of the eyes, short of what is in the way. a_advanceRotation turns the next
+		 * drop a little further, so that several don't land on each other. a_allowBackup allows a place that isn't clear.
+		 */
+		bool GetDropPoint(TESBoundObject* a_object, NiPoint3& a_point, bool a_allowBackup, bool a_advanceRotation)
+		{
+			using func_t = decltype(&PlayerCharacter::GetDropPoint);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1390497, 2233047) };  // VR: checked
+			return func(this, a_object, a_point, a_allowBackup, a_advanceRotation);
+		}
+
 		// members
 #ifdef ENABLE_FALLOUT_VR
 		// f4sevr-port: VR layout, read out of Fallout4VR.exe 1.2.72's PlayerCharacter ctor (0xEED4F0),

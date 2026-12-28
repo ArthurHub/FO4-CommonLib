@@ -240,6 +240,36 @@ namespace RE
 			return func(this, a_file, a_name);
 		}
 
+		/**
+		 * The effect with the highest cost. a_delivery and a_areaOnly are handed to the search, -1 for any delivery.
+		 */
+		[[nodiscard]] EffectItem* GetCostliestEffect(MagicSystem::Delivery a_delivery, bool a_areaOnly) const
+		{
+			using func_t = decltype(&MagicItem::GetCostliestEffect);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112524, 2189854) };  // VR: checked
+			return func(this, a_delivery, a_areaOnly);
+		}
+
+		/**
+		 * The largest area of the item's effects, in feet, 0 without one.
+		 */
+		[[nodiscard]] std::int32_t GetLargestArea() const
+		{
+			using func_t = decltype(&MagicItem::GetLargestArea);
+			static REL::Relocation<func_t> func{ REL::RelocationID(473394, 2189857) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether an effect of the item has an area and isn't barred from using it.
+		 */
+		[[nodiscard]] bool HasAreaEffect()
+		{
+			using func_t = decltype(&MagicItem::HasAreaEffect);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1353874, 2189847) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSTArray<EffectItem*>                                        listOfEffects;    // 98
 		std::int32_t                                                 hostileCount;     // B0
