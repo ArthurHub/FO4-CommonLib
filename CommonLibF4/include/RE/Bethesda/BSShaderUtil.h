@@ -4,6 +4,7 @@
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
+#include "RE/NetImmerse/NiTransform.h"
 
 namespace RE
 {
@@ -172,12 +173,13 @@ namespace RE::BSShaderUtil
 	}
 
 	/**
-	 * The matrix that projects the world along the line from one point to another: 16 floats, aligned to 16 bytes.
+	 * The matrix that projects the world along a_direction, which needs no unit length, for the space a_transform gives:
+	 * 16 floats, aligned to 16 bytes.
 	 */
-	inline void GenerateWorldSpaceProjectionFromWorldSpaceVector(const NiPoint3& a_from, const NiPoint3& a_to, float* a_projection)
+	inline void GenerateWorldSpaceProjectionFromWorldSpaceVector(const NiPoint3& a_direction, const NiTransform& a_transform, float* a_projection)
 	{
 		using func_t = decltype(&GenerateWorldSpaceProjectionFromWorldSpaceVector);
 		static REL::Relocation<func_t> func{ REL::RelocationID(406838, 2317587) };  // VR: checked
-		return func(a_from, a_to, a_projection);
+		return func(a_direction, a_transform, a_projection);
 	}
 }

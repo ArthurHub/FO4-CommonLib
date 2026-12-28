@@ -2732,13 +2732,20 @@ namespace RE
 
 			/**
 			 * Sets a logical depth stencil target up, once, as the renderer starts; a_persistency as in
-			 * GetDepthStencilTargetPersistency.
+			 * GetDepthStencilTargetPersistency. 1.10.984 and later read one more flag behind the properties: it is false here.
 			 */
 			void CreateDepthStencilTarget(std::int32_t a_target, const DepthStencilTargetProperties& a_properties, std::uint8_t a_persistency)
 			{
 				using func_t = decltype(&RenderTargetManager::CreateDepthStencilTarget);
 				static REL::Relocation<func_t> func{ REL::VariantID(1159619, 2277177, 0x1DB96E0) };  // VR: checked
-				return func(this, a_target, a_properties, a_persistency);
+
+				struct Properties : DepthStencilTargetProperties
+				{
+					bool unk18 = false;  // 18
+				};
+				static_assert(sizeof(Properties) == 0x1C);
+				const Properties properties{ a_properties };
+				return func(this, a_target, properties, a_persistency);
 			}
 
 			/**

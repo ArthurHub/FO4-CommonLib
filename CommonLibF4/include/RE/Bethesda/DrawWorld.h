@@ -597,10 +597,16 @@ namespace RE
 		}
 
 		/**
-		 * The job that adds the sun's light to the deferred lighting's target. It works on a copy of a_state. FO4VR
-		 * only; the name is ours.
+		 * What FO4VR's DrawSunLight takes: at least 0x3D2 bytes, more than a SceneRenderState. Not known any further, so
+		 * only one the engine made can be passed. The name is ours.
 		 */
-		inline void DrawSunLight(const BSShaderUtil::SceneRenderState& a_state)
+		struct SunLightState;
+
+		/**
+		 * The job that adds the sun's light to the deferred lighting's target. It works on a copy of part of a_state.
+		 * FO4VR only; the name is ours.
+		 */
+		inline void DrawSunLight(const SunLightState& a_state)
 		{
 			using func_t = decltype(&DrawSunLight);
 			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2849990) };  // VR: checked

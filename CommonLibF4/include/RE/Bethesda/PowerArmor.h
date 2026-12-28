@@ -45,7 +45,7 @@ namespace RE
 		}
 
 		// Puts the actor into the power armor frame a_furniture, as entering it does.
-		inline bool SwitchToPowerArmor(Actor& a_actor, TESObjectREFR* a_furniture, bool a_fromFurnitureEnter)
+		inline void SwitchToPowerArmor(Actor& a_actor, TESObjectREFR* a_furniture, bool a_fromFurnitureEnter)
 		{
 			using func_t = decltype(&SwitchToPowerArmor);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1187476, 2219442) };  // VR: checked

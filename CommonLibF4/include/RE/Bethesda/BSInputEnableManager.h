@@ -124,7 +124,7 @@ namespace RE
 			forceOtherInputEventsFlags.reset();
 		}
 
-		bool EnableUserEvent(std::uint32_t a_layerID, UEFlag a_userEventFlags, bool a_enable, UserEvents::SENDER_ID a_senderID)
+		void EnableUserEvent(std::uint32_t a_layerID, UEFlag a_userEventFlags, bool a_enable, UserEvents::SENDER_ID a_senderID)
 		{
 			using func_t = decltype(&BSInputEnableManager::EnableUserEvent);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1432984, 2268263) };
@@ -132,7 +132,7 @@ namespace RE
 		}
 
 		// TODO: this doesn't seem to work in VR
-		bool EnableOtherEvent(std::uint32_t a_layerID, OEFlag a_otherEventFlags, bool a_enable, UserEvents::SENDER_ID a_senderID)
+		void EnableOtherEvent(std::uint32_t a_layerID, OEFlag a_otherEventFlags, bool a_enable, UserEvents::SENDER_ID a_senderID)
 		{
 			using func_t = decltype(&BSInputEnableManager::EnableOtherEvent);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1419268, 2268265) };
