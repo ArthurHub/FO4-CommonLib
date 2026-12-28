@@ -908,7 +908,7 @@ namespace RE
 		}
 
 		// Fallout 4 VR only, no ID. Poses the first-person arm from the upper arm down so the hand holds *a_weapon
-		// at *a_offsetNode. The player update calls it twice a frame (VRHookSites::Update1stPersonArm1 / 2).
+		// at *a_offsetNode. The player update calls it twice a frame (HookSites::Update1stPersonArm1 / 2).
 		void Update1stPersonArm(NiNode** a_weapon, NiNode** a_offsetNode)
 		{
 			using func_t = decltype(&PlayerCharacter::Update1stPersonArm);

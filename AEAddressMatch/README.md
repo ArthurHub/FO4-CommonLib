@@ -39,7 +39,7 @@ the 1.11.x ID of every relocation whose 1.10.984 ID the 1.11.x file lacks, or ha
 
 The report lists each pairing outside the generated tables, and what stays unpaired: a type 1.11.x dropped (Creation
 Club's), or one no name pins down. Using an unpaired relocation on 1.11.x stops the plugin with its ID named.
-`FlatHookSites`' call sites are checked to still call their callee on 1.11.x.
+`HookSites`' call sites that 1.11.x has are checked to still call their callee there.
 
 A new 1.11.x build is a rerun against its exe and file: a relocation with a fourth value is left as it is, so a
 moved one gets its new ID by hand, or by removing the fourth values first.

@@ -20,7 +20,7 @@ Only .rdata, .data and .pdata are read, which SteamStub leaves unencrypted on di
         --ae-exe <1.11.x Fallout4.exe> --ae-lib version-1-11-240-0.bin [--ref IDs.h ...] [--root ../CommonLibF4]
         [--write] [--out report.md]
 
-Without --write it only reports. FlatHookSites' call sites are checked on 1.11.x as well.
+Without --write it only reports. HookSites' call sites are checked on 1.11.x as well.
 """
 import argparse
 import bisect
@@ -39,7 +39,7 @@ RE_RELOC = re.compile(
 RE_ANON = re.compile(r"\?A0x[0-9a-fA-F]+@")
 RE_LAMBDA = re.compile(r"<lambda_[0-9a-f]+>")
 RE_CALLSITE = re.compile(
-    r"CallSite\s+(\w+)\s*\{\s*REL::RelocationID\(([^)]*)\),(?:\s*//[^\n]*)?\s*REL::VariantOffset\(([^)]*)\),(?:\s*//[^\n]*)?\s*REL::RelocationID\(([^)]*)\)"
+    r"CallSite\s+(\w+)\s*\{\s*REL::VariantID\(([^)]*)\),(?:\s*//[^\n]*)?\s*REL::VariantOffset\(([^)]*)\),(?:\s*//[^\n]*)?\s*REL::VariantID\(([^)]*)\)"
 )
 
 
@@ -248,12 +248,14 @@ class Matcher:
 
 
 def check_call_sites(root, ae):
-    """FlatHookSites' call sites on 1.11.x: still a call rel32 to their callee."""
+    """The HookSites call sites 1.11.x has: still a call rel32 to their callee."""
     out = []
-    path = root / "include/RE/Bethesda/FlatHookSites.h"
+    path = root / "include/RE/Bethesda/HookSites.h"
     for m in RE_CALLSITE.finditer(path.read_text(encoding="utf-8")):
         name, fn, offs, target = m.group(1), m.group(2).split(","), m.group(3).split(","), m.group(4).split(",")
         pick = lambda v: int(v[3] if len(v) > 3 else v[1], 0)  # noqa: E731
+        if not pick(fn):
+            continue  # not on 1.11.x
         fn_off, tgt_off = ae.id2off.get(pick(fn)), ae.id2off.get(pick(target))
         if fn_off is None or tgt_off is None:
             out.append((name, "function or callee has no 1.11.x ID"))

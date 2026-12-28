@@ -40,9 +40,12 @@ when it is unknown on VR.
 address library, and reports the tags.
 
 VR-only engine pieces with no address-library ID live in `RE/Bethesda/VR*.h`: `VRSettings` (the [VR] settings
-the game reads), `VRWorldData` (the room rotation turning uses), `VRRenderCamera` (the per-eye render camera),
-`VRViewCaster` (a wand's activation ray and the reference it is on) and `VRHookSites` (call and patch sites mods
-hook, each with what the unpatched game has there).
+the game reads), `VRWorldData` (the room rotation turning uses), `VRRenderCamera` (the per-eye render camera) and
+`VRViewCaster` (a wand's activation ray and the reference it is on).
+
+The places mods hook or patch are in `RE/Bethesda/HookSites.h`, one declaration for every version of the game, each with
+what the unpatched game has there; `Verify()` says whether it still does. `VRHookSites.h` and `FlatHookSites.h` keep the
+names some of them had before.
 
 
 ## Tools

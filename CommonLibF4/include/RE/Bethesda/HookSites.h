@@ -4,8 +4,8 @@
 // the unpatched game has there, so a mod can check it before writing and leave the game alone when the bytes differ
 // (another mod already there). One declaration per site, for every runtime: its function and the offset into it, then
 // the function a call site calls or the bytes a patch site holds. A runtime without the site has no ID for its
-// function, and the site's address is 0 there (the sites only VR has are 0 on flat). VRHookSites and FlatHookSites
-// keep the sites they had. The 1.11.x offsets and bytes are 1.11.240's.
+// function, and the site's address is 0 there (the sites only VR has are 0 on flat). The 1.11.x offsets and bytes are
+// 1.11.240's. VRHookSites and FlatHookSites have other names for some of these sites, for code written with them.
 namespace RE::HookSites
 {
 	// A `call rel32` (E8, 5 bytes) at an offset into a function, which a mod redirects with write_call<5>, and the
@@ -13,6 +13,26 @@ namespace RE::HookSites
 	struct CallSite
 	{
 	public:
+		constexpr CallSite() noexcept = default;
+
+		constexpr CallSite(REL::VariantID a_function, REL::VariantOffset a_offset, REL::VariantID a_target) noexcept :
+			function(a_function), offset(a_offset), target(a_target)
+		{}
+
+		/**
+		 * A site only VR has, by the offsets of the call and of the function it calls in the exe.
+		 */
+		constexpr CallSite(std::size_t a_vrSite, std::size_t a_vrTarget) noexcept :
+			function(0, 0, a_vrSite), target(0, 0, a_vrTarget)
+		{}
+
+		/**
+		 * A site only flat has.
+		 */
+		constexpr CallSite(REL::RelocationID a_function, REL::VariantOffset a_offset, REL::RelocationID a_target) noexcept :
+			function(a_function), offset(a_offset), target(a_target)
+		{}
+
 		[[nodiscard]] std::uintptr_t address() const
 		{
 			const auto start = function.address();
@@ -48,6 +68,30 @@ namespace RE::HookSites
 	struct PatchSite
 	{
 	public:
+		constexpr PatchSite() noexcept = default;
+
+		constexpr PatchSite(REL::VariantID a_function, REL::VariantOffset a_offset, REL::VariantBytes a_expected,
+			std::size_t a_padding = 0, REL::VariantOffset a_paddingBack = {}) noexcept :
+			function(a_function),
+			offset(a_offset), expected(a_expected), padding(a_padding), paddingBack(a_paddingBack)
+		{}
+
+		/**
+		 * A site only VR has, by its offset in the exe. Its padding, if any, is right before it.
+		 */
+		constexpr PatchSite(std::size_t a_vrSite, std::span<const std::uint8_t> a_expected, std::size_t a_padding = 0) :
+			function(0, 0, a_vrSite), expected(a_expected), padding(a_padding), paddingBack(0, 0, a_padding)
+		{}
+
+		/**
+		 * A site only flat has, with the same bytes in each version.
+		 */
+		constexpr PatchSite(REL::RelocationID a_function, REL::VariantOffset a_offset, std::span<const std::uint8_t> a_expected,
+			std::size_t a_padding = 0, REL::VariantOffset a_paddingBack = {}) :
+			function(a_function),
+			offset(a_offset), expected(a_expected), padding(a_padding), paddingBack(a_paddingBack)
+		{}
+
 		[[nodiscard]] std::uintptr_t address() const
 		{
 			const auto start = function.address();
@@ -60,10 +104,38 @@ namespace RE::HookSites
 		// them.
 		[[nodiscard]] bool Verify() const { return expected.Matches(address()); }
 
+		// Where the int3 bytes a hot patch writes its long jump in start: `paddingBack` before the site. 0 where the
+		// site has none.
+		[[nodiscard]] std::uintptr_t PaddingAddress() const
+		{
+			const auto at = address();
+			const auto back = paddingBack.offset();
+			return at && padding != 0 && back != 0 ? at - back : 0;
+		}
+
+		// Whether the `padding` bytes at PaddingAddress() are int3 (CC), where a hot patch writes its long jump and the
+		// site's first 2 bytes jump back to it: false where the site has none, or once something wrote there.
+		[[nodiscard]] bool HasPadding() const
+		{
+			const auto at = PaddingAddress();
+			if (!at) {
+				return false;
+			}
+			const auto bytes = reinterpret_cast<const std::uint8_t*>(at);  // NOLINT(performance-no-int-to-ptr)
+			for (std::size_t i = 0; i < padding; ++i) {
+				if (bytes[i] != 0xCC) {
+					return false;
+				}
+			}
+			return true;
+		}
+
 		// members
-		REL::VariantID     function;  // the function the bytes are in
-		REL::VariantOffset offset;    // the first byte's offset into it
-		REL::VariantBytes  expected;  // what the unpatched game has there
+		REL::VariantID     function;       // the function the bytes are in
+		REL::VariantOffset offset;         // the first byte's offset into it
+		REL::VariantBytes  expected;       // what the unpatched game has there
+		std::size_t        padding{ 0 };   // the int3 bytes a hot patch needs before the site, none by default
+		REL::VariantOffset paddingBack{};  // how far before the site they start, in a short jump's reach (126)
 	};
 
 	// Main loop.
@@ -79,6 +151,14 @@ namespace RE::HookSites
 		REL::VariantID(633524, 2228917, 0xD83DE0),  // Main::OnIdle, VR: tested
 		REL::VariantOffset(0x76, 0x158, 0x59),
 		REL::VariantID(997618, 2725251, 0x28B3320)  // BSResourceReloadManager::Update, VR: tested
+	};
+	// Main::OnIdle's call of BGSDynamicPersistenceManager::DemoteQueuedActors, behind the game-data-loaded gate: once a
+	// frame on the main thread, in menus and while paused, before the frame is drawn. FO4-CommonFramework's frame tick on
+	// flat; on VR it hooks the call right before this one (MainUpdateFrameTick).
+	inline constexpr CallSite OnIdleDemoteQueuedActors{
+		REL::VariantID(633524, 2228917, 0xD83DE0),  // Main::OnIdle, VR: checked
+		REL::VariantOffset(0x210, 0x492, 0x28A),
+		REL::VariantID(727554, 2193821, 0x194350)  // BGSDynamicPersistenceManager::DemoteQueuedActors, VR: checked
 	};
 	// Main::OnIdle_UpdateTimer's call of bhkWorld::SetDeltaTime. Heisenberg and ROCK hook it.
 	inline constexpr CallSite UpdateTimerSetDeltaTime{
@@ -3205,5 +3285,286 @@ namespace RE::HookSites
 		REL::VariantID(119731, 2287494, 0x219E730),  // BSScaleformExternalTexture::SetTexture, VR: tested
 		REL::VariantOffset(0xBC, 0x6B, 0xBC),
 		REL::VariantBytes("E9 BF 15 1D 00", "E9 C0 D9 17 00", "E9 EF 13 1D 00", "E9 F0 DA 17 00")
+	};
+
+	// Main loop, Main::OnIdle and the update it runs, VR only.
+
+	// Once a frame on the main thread, a call to a small lock helper, right before OnIdleDemoteQueuedActors;
+	// FO4-CommonFramework's frame tick on VR.
+	inline constexpr CallSite MainUpdateFrameTick{
+		REL::VariantID(0, 0, 0xD83DE0),  // Main::OnIdle, VR: tested
+		REL::VariantOffset(0, 0, 0x27E),
+		REL::VariantID(0, 0, 0xD3C820)  // 0xD3C820, VR: tested
+	};
+	// Main::OnIdle's call of the VR locomotion step; FRIK's smooth movement.
+	inline constexpr CallSite OnIdleVRMovement{
+		REL::VariantID(0, 0, 0xD83DE0),  // Main::OnIdle, VR: tested
+		REL::VariantOffset(0, 0, 0xE4),
+		REL::VariantID(0, 0, 0x1BA7BA0)  // the VR locomotion step, VR: tested
+	};
+	inline constexpr CallSite MainUpdateSwap{
+		REL::VariantID(0, 0, 0xD83DE0),  // Main::OnIdle, VR: tested
+		REL::VariantOffset(0, 0, 0x6DC),
+		REL::VariantID(0, 0, 0xD831F0)  // Main::Swap, VR: tested
+	};
+	inline constexpr CallSite MainUpdateMultiBoundCulling{
+		REL::VariantID(0, 0, 0xD83DE0),  // Main::OnIdle, VR: tested
+		REL::VariantOffset(0, 0, 0x67D),
+		REL::VariantID(0, 0, 0xD84930)  // Main::OnIdle_MultiBoundCulling, VR: tested
+	};
+	inline constexpr CallSite MainUpdateBoneTreeUpdate{
+		REL::VariantID(0, 0, 0xD84D30),  // the update Main::OnIdle runs, VR: tested
+		REL::VariantOffset(0, 0, 0x1B4),
+		REL::VariantID(0, 0, 0xF10ED0)  // PlayerCharacter::Update3rdPSceneGraph, VR: tested
+	};
+	inline constexpr CallSite MainUpdateEnd{
+		REL::VariantID(0, 0, 0xD84D30),  // the update Main::OnIdle runs, VR: tested
+		REL::VariantOffset(0, 0, 0x1FC),
+		REL::VariantID(0, 0, 0xDA09A0)  // BSTEventSource<PlayerUpdateEvent>::Notify, VR: tested
+	};
+	inline constexpr CallSite DrawWorldAndUIDraw{
+		REL::VariantID(0, 0, 0xD87A80),  // Main::DrawWorld_And_UI, VR: tested
+		REL::VariantOffset(0, 0, 0x4E),
+		REL::VariantID(0, 0, 0x2841530)  // 0x2841530, VR: tested
+	};
+
+	// The player, VR only.
+
+	// The player update's NiAVObject::Update of the player's 3D.
+	inline constexpr CallSite PlayerUpdate3D{
+		REL::VariantID(0, 0, 0xF0FC60),  // the player update, VR: tested
+		REL::VariantOffset(0, 0, 0x30A),
+		REL::VariantID(0, 0, 0x1C22FB0)  // NiAVObject::Update, VR: tested
+	};
+	// The player update's call of TESObjectREFR::SetupAnimationUpdateDataForReference, with the frame's delta time.
+	inline constexpr CallSite PlayerAnimationUpdateData{
+		REL::VariantID(0, 0, 0xF0FA50),  // PlayerCharacter::UpdateAnimation, VR: tested
+		REL::VariantOffset(0, 0, 0x18F),
+		REL::VariantID(0, 0, 0x4189C0)  // TESObjectREFR::SetupAnimationUpdateDataForReference, VR: tested
+	};
+	// PlayerCharacter::Update1stPersonArm, called twice a frame.
+	inline constexpr CallSite Update1stPersonArm1{
+		REL::VariantID(0, 0, 0xEF5BE0),  // 0xEF5BE0, VR: tested
+		REL::VariantOffset(0, 0, 0x528),
+		REL::VariantID(0, 0, 0xEF6280)  // PlayerCharacter::Update1stPersonArm, VR: tested
+	};
+	inline constexpr CallSite Update1stPersonArm2{
+		REL::VariantID(0, 0, 0xEF5BE0),  // 0xEF5BE0, VR: tested
+		REL::VariantOffset(0, 0, 0x56B),
+		REL::VariantID(0, 0, 0xEF6280)  // PlayerCharacter::Update1stPersonArm, VR: tested
+	};
+	// Actor::ReEquipAll when leaving power armor.
+	inline constexpr CallSite PowerArmorExitReEquipAll{
+		REL::VariantID(0, 0, 0xF01020),  // 0xF01020, VR: tested
+		REL::VariantOffset(0, 0, 0x508),
+		REL::VariantID(0, 0, 0xDDF050)  // Actor::ReEquipAll, VR: tested
+	};
+	// ExtraDataList::SetMultiBoundRef when entering power armor.
+	inline constexpr CallSite PowerArmorEnterSetMultiBoundRef{
+		REL::VariantID(0, 0, 0xF00680),  // 0xF00680, VR: tested
+		REL::VariantOffset(0, 0, 0x746),
+		REL::VariantID(0, 0, 0x91320)  // ExtraDataList::SetMultiBoundRef, VR: tested
+	};
+	inline constexpr CallSite GunReloadGetCurrentWeapon{
+		REL::VariantID(0, 0, 0xF30260),  // 0xF30260, VR: checked
+		REL::VariantOffset(0, 0, 0x1C),
+		REL::VariantID(0, 0, 0xE50DA0)  // Actor::GetCurrentWeapon, VR: checked
+	};
+	// BSFlattenedBoneTree's NiNode::UpdateDownwardPass, right before it refreshes its own world transforms.
+	inline constexpr CallSite BoneTreeUpdateDownwardPass{
+		REL::VariantID(0, 0, 0x1C21130),  // 0x1C21130, VR: checked
+		REL::VariantOffset(0, 0, 0x26),
+		REL::VariantID(0, 0, 0x1C18620)  // NiNode::UpdateDownwardPass, VR: checked
+	};
+	// PipboyManager::InitPipboy's PlayerCharacter::IsPipboyLightOn as the Pip-Boy opens: it saves the result as
+	// wasPipboyLightActive and hides the light when set, and the close shows it again. In power armor it stores
+	// false without the call, which is why the light stays on there; an `xor eax, eax` in its place does that
+	// everywhere.
+	inline constexpr CallSite InitPipboyIsPipboyLightOn{
+		REL::VariantID(0, 0, 0xC34780),  // PipboyManager::InitPipboy, VR: tested
+		REL::VariantOffset(0, 0, 0x331),
+		REL::VariantID(0, 0, 0xF27790)  // PlayerCharacter::IsPipboyLightOn, VR: tested
+	};
+
+	// The calls of BGSAudio::PlaySoundDescriptor that play an item's equip and unequip sounds; the last is in the player's
+	// fast equip sound handler. ROCK redirects them. No engine code reaches EquipSound1's and UnequipSound1's lambdas
+	// (.pdata only).
+	inline constexpr CallSite EquipSound1{
+		REL::VariantID(0, 0, 0xFF4870),  // 0xFF4870, VR: tested
+		REL::VariantOffset(0, 0, 0x61),
+		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: tested
+	};
+	inline constexpr CallSite EquipSound2{
+		REL::VariantID(0, 0, 0xFF5FA0),  // 0xFF5FA0, VR: tested
+		REL::VariantOffset(0, 0, 0xA6),
+		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: tested
+	};
+	inline constexpr CallSite UnequipSound1{
+		REL::VariantID(0, 0, 0xFF4900),  // 0xFF4900, VR: tested
+		REL::VariantOffset(0, 0, 0x61),
+		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: tested
+	};
+	inline constexpr CallSite UnequipSound2{
+		REL::VariantID(0, 0, 0xFF5E40),  // 0xFF5E40, VR: tested
+		REL::VariantOffset(0, 0, 0xA6),
+		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: tested
+	};
+	inline constexpr CallSite FastEquipSound{
+		REL::VariantID(0, 0, 0xFF4510),  // 0xFF4510, VR: tested
+		REL::VariantOffset(0, 0, 0x62),
+		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: tested
+	};
+	// The call of Actor::GetItemSound for the player's pickup and putdown sound: null plays nothing.
+	inline constexpr CallSite PlayerItemSound{
+		REL::VariantID(0, 0, 0xF20720),  // 0xF20720, VR: tested
+		REL::VariantOffset(0, 0, 0x1A),
+		REL::VariantID(0, 0, 0xDC13D0)  // Actor::GetItemSound, VR: tested
+	};
+
+	// Equipping, VR only; ROCK redirects these for a weapon in each hand.
+
+	// ActorEquipManager::ToggleEquipItem's BGSEquipType::GetEquipSlotForForm, and its test whether the equip waits for the
+	// animation.
+	inline constexpr CallSite ToggleEquipItemGetSlot{
+		REL::VariantID(0, 0, 0xE70920),  // ActorEquipManager::ToggleEquipItem, VR: tested
+		REL::VariantOffset(0, 0, 0x117),
+		REL::VariantID(0, 0, 0x146260)  // BGSEquipType::GetEquipSlotForForm, VR: tested
+	};
+	inline constexpr CallSite ToggleEquipItemQueues{
+		REL::VariantID(0, 0, 0xE70920),  // ActorEquipManager::ToggleEquipItem, VR: tested
+		REL::VariantOffset(0, 0, 0x159),
+		REL::VariantID(0, 0, 0xDF5050)  // Actor::ShouldQueueEquipObject, VR: tested
+	};
+	// ActorEquipManager::RestoreLastOneHandItem, at the end of each Equip and Unequip.
+	inline constexpr CallSite EquipSpellRestoreOneHand{
+		REL::VariantID(0, 0, 0xE72780),  // ActorEquipManager::Equip of a spell, VR: tested
+		REL::VariantOffset(0, 0, 0x569),
+		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: tested
+	};
+	inline constexpr CallSite EquipItemRestoreOneHand{
+		REL::VariantID(0, 0, 0xE72DA0),  // ActorEquipManager::Equip of an item, VR: tested
+		REL::VariantOffset(0, 0, 0x50A),
+		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: tested
+	};
+	inline constexpr CallSite UnequipSpellRestoreOneHand{
+		REL::VariantID(0, 0, 0xE742B0),  // ActorEquipManager::Unequip of a spell, VR: tested
+		REL::VariantOffset(0, 0, 0x28D),
+		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: tested
+	};
+	inline constexpr CallSite UnequipItemRestoreOneHand{
+		REL::VariantID(0, 0, 0xE745F0),  // ActorEquipManager::Unequip of an item, VR: tested
+		REL::VariantOffset(0, 0, 0x27D),
+		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: tested
+	};
+	// BGSEquipType::GetEquipSlot for one bit of a stack being unequipped: the bit's base slot (a slot with no parents under
+	// the item's slot), the slot the functor then unequips from. No engine code reaches the functor (.pdata only).
+	inline constexpr CallSite UnequipStackGetSlot{
+		REL::VariantID(0, 0, 0xE202E0),  // 0xE202E0, VR: tested
+		REL::VariantOffset(0, 0, 0xD),
+		REL::VariantID(0, 0, 0x1462E0)  // BGSEquipType::GetEquipSlot, VR: tested
+	};
+	// The search for the worn copy's extra data as an equipped item's model is put together.
+	inline constexpr CallSite EquippedModelFindExtra{
+		REL::VariantID(0, 0, 0x1CCEC0),  // 0x1CCEC0, VR: tested
+		REL::VariantOffset(0, 0, 0xF8),
+		REL::VariantID(0, 0, 0x1CE8A0)  // BGSInventoryItem::ForEachStack<FindEquippedExtraDataFunctor>, VR: tested
+	};
+	// The player's recoil in TESObjectWEAP::Fire.
+	inline constexpr CallSite WeaponFireRecoil{
+		REL::VariantID(0, 0, 0x333740),  // TESObjectWEAP::Fire, VR: tested
+		REL::VariantOffset(0, 0, 0x6E6),
+		REL::VariantID(0, 0, 0xEF96B0)  // 0xEF96B0, VR: tested
+	};
+	// The inventory's 3D preview drawing its composite. Inventory 3D Fix redirects it.
+	inline constexpr CallSite Inventory3DComposite{
+		REL::VariantID(0, 0, 0xB02E30),  // 0xB02E30, VR: tested
+		REL::VariantOffset(0, 0, 0x667),
+		REL::VariantID(0, 0, 0x27B08C0)  // 0x27B08C0, VR: tested
+	};
+
+	// Rendering, VR only.
+
+	// The scene depth-stencil is bound while this commits the graphics state.
+	inline constexpr CallSite SceneDepthCommitGraphicsState{
+		REL::VariantID(0, 0, 0x1D8E7C0),  // 0x1D8E7C0, VR: tested
+		REL::VariantOffset(0, 0, 0x8A),
+		REL::VariantID(0, 0, 0x1D9B5D0)  // CommitGraphicsState, VR: tested
+	};
+	// The player-space pass draw: the Pip-Boy, then PlayerWorldNode (hands, wands).
+	inline constexpr CallSite PlayerPassDraw{
+		REL::VariantID(0, 0, 0x284E370),  // 0x284E370, VR: tested
+		REL::VariantOffset(0, 0, 0x31C),
+		REL::VariantID(0, 0, 0x27FF820)  // BSShaderUtil::RenderScene, VR: tested
+	};
+
+	// The console, VR only.
+
+	// ConsoleLog::Print handing the line it formatted to ConsoleLog::AddString: a hook here sees every
+	// line the console prints, also before the console menu first opens. RPS UI Framework hooks it.
+	inline constexpr CallSite ConsolePrintAddString{
+		REL::VariantID(0, 0, 0x12E3E80),  // ConsoleLog::Print, VR: tested
+		REL::VariantOffset(0, 0, 0x5F),
+		REL::VariantID(0, 0, 0x12E3F10)  // ConsoleLog::AddString, VR: tested
+	};
+
+	// Patch sites, VR only.
+
+	// The body of a PlayerCharacter virtual that, after the animation graph update, resets the body
+	// pose to hang off the camera; FRIK replaces it.
+	inline constexpr PatchSite PlayerPostAnimGraph{
+		REL::VariantID(0, 0, 0xF2F0A0),  // 0xF2F0A0, VR: tested
+		REL::VariantOffset(0, 0, 0x8),
+		REL::VariantBytes("", "", "F6 81 56 12 00 00 10")
+	};
+	// The player update's virtual call (call [rax+458h], 6 bytes).
+	inline constexpr PatchSite PlayerUpdateVirtualCall458{
+		REL::VariantID(0, 0, 0xF0FC60),  // the player update, VR: checked
+		REL::VariantOffset(0, 0, 0x3EC),
+		REL::VariantBytes("", "", "FF 90 58 04 00 00")
+	};
+	// The primary wand's mesh path, a string the game loads it from.
+	inline constexpr PatchSite PrimaryWandMeshPath{
+		REL::VariantID(0, 0, 0x2D686D8),  // 0x2D686D8, not a function, VR: tested
+		REL::VariantOffset(0, 0, 0),
+		REL::VariantBytes("", "", "44 61 74 61 5C 4D 65 73 68 65 73 5C 77 6F 72 6C 64 5F 70 72 69 6D 61 72 79 57 61 6E 64 2E 6E 69 66 00")
+	};
+	// ActorEquipManager's Equip asking the item for its slot (mov rax, [r14]; mov rdx, rbx; mov rcx, r14; call [rax+38h]).
+	// ROCK puts its own choice of hand there.
+	inline constexpr PatchSite EquipItemGetSlot{
+		REL::VariantID(0, 0, 0xE72DA0),  // ActorEquipManager::Equip of an item, VR: tested
+		REL::VariantOffset(0, 0, 0x79),
+		REL::VariantBytes("", "", "49 8B 06 48 8B D3 49 8B CE FF 50 38")
+	};
+	// The player update's test whether the weapon's alpha changed (ucomiss xmm6, [rdi+910h]; je). ROCK keeps the alpha at 1
+	// there.
+	inline constexpr PatchSite PlayerWeaponAlpha{
+		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: tested
+		REL::VariantOffset(0, 0, 0x3AA),
+		REL::VariantBytes("", "", "0F 2E B7 10 09 00 00 0F 84 7D 00 00 00")
+	};
+
+	// Patch sites of every runtime.
+
+	// The start of BGSEntryPoint::HandleEntryPoint, its first 4 instructions (mov rax, rsp, then rdx, r8 and r9 stored
+	// to the shadow space): none is rip-relative, so a detour's thunk runs them as copied and a 5-byte branch fits over
+	// them. 16 int3 bytes come before it on 1.10.163 and VR, room for a hot patch's long jump at the start minus 5, which
+	// a short jump over the first 2 bytes (EB F9) reaches. 1.10.984 and 1.11.240 have 1 there, after the previous
+	// function's ret, and 9 at the start minus 0x69, filler between two earlier functions: outside every .pdata range, and
+	// no branch or address in the exe lands in it. Cheats and Tools detours it.
+	inline constexpr PatchSite HandleEntryPointStart{
+		REL::VariantID(714336, 2206243, 0x54B7E0),  // BGSEntryPoint::HandleEntryPoint, VR: tested
+		REL::VariantOffset(0, 0, 0),
+		REL::VariantBytes("48 8B C4 48 89 50 10 4C 89 40 18 4C 89 48 20", "48 8B C4 48 89 50 10 4C 89 40 18 4C 89 48 20", "48 8B C4 48 89 50 10 4C 89 40 18 4C 89 48 20"),
+		5,
+		REL::VariantOffset(5, 0x69, 5)
+	};
+
+	// The `mov r12d, 0FFFFh` (6 bytes) in DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh before a loop whose 16-bit
+	// triangle index runs up to the navmesh's 32-bit triangle count: past 0xFFFF triangles it never ends. FRIK jumps from
+	// here to code that also masks the count (edi) to 16 bits.
+	inline constexpr PatchSite AppendNavmeshLoopEnd{
+		REL::VariantID(1512556, 2301453, 0x25672E0),  // DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh, VR: tested
+		REL::VariantOffset(0x384, 0x3A0, 0x384),
+		REL::VariantBytes("41 BC FF FF 00 00", "41 BC FF FF 00 00", "41 BC FF FF 00 00")
 	};
 }
