@@ -12,6 +12,7 @@
 namespace RE
 {
 	class BSFadeNode;
+	class BSShadowDirectionalLight;
 	class NiCamera;
 
 	class NiAVObject;
@@ -38,6 +39,39 @@ namespace RE::BSPrecomputedVisibility
 		struct PendingDynamicObjectUpdate;
 
 		class TomeCollectionBuildTask;
+
+		/**
+		 * What FO4VR's DoQuery asks, and the lists that get the answers. The game fills it for each frame with its own lists, those
+		 * of BSPreCulledObjects::GetVisibleObjects, GetDynamicObjectsVR and their neighbours.
+		 */
+		struct QueryParams
+		{
+		public:
+			using ObjectList = BSTObjectArena<BSPreCulledObjects::ObjectRecord, BSTObjectArenaHeapAlloc, 512>;
+
+			enum class FLAG : std::uint32_t
+			{
+				kShadows = 1 << 0,
+				kRain = 1 << 1
+			};
+
+			// members
+			BSTArray<BSPreCulledObjects::VisibleShadowObject>* shadowIDs;       // 00
+			ObjectList*                                        shadowObjects;   // 08
+			BSShadowDirectionalLight*                          shadowLight;     // 10
+			float                                              shadowDistance;  // 18 - 0 or less for no limit
+			std::uint32_t                                      cascades;        // 1C - a bit for each of the light's
+			BSTArray<std::uint32_t>*                           rainIDs;         // 20
+			ObjectList*                                        rainObjects;     // 28
+			NiPoint3                                           rainDirection;   // 30
+			float                                              rainDistance;    // 3C - the rain is only asked for above 0
+			BSTArray<std::uint32_t>*                           visibleIDs;      // 40
+			ObjectList*                                        visibleObjects;  // 48
+			NiCamera*                                          camera;          // 50
+			REX::EnumSet<FLAG, std::uint8_t>                   flags;           // 58
+		};
+		static_assert(sizeof(QueryParams) == 0x60);
+
 		MultiCellVisibilityData() = delete;
 		MultiCellVisibilityData(const MultiCellVisibilityData&) = delete;
 		MultiCellVisibilityData& operator=(const MultiCellVisibilityData&) = delete;
@@ -88,13 +122,23 @@ namespace RE::BSPrecomputedVisibility
 		/**
 		 * Gives the objects a camera sees by the cells' precomputed visibility, those whose shadow it sees, and those
 		 * the rain map needs: the static ones by their IDs, the moving ones in lists of the culling's. False without
-		 * visibility data.
+		 * visibility data. FO4VR's is DoQueryVR.
 		 */
 		[[nodiscard]] bool DoQuery(NiCamera* a_camera, BSTArray<std::uint32_t>& a_visibleIDs, void* a_visibleObjects, bool a_shadow, const NiPoint3& a_lightDirection, float a_shadowFar, BSTArray<std::uint32_t>& a_shadowIDs, void* a_shadowObjects, bool a_rain, const NiPoint3& a_rainDirection, float a_rainFar, BSTArray<std::uint32_t>& a_rainIDs, void* a_rainObjects)
 		{
 			using func_t = decltype(&MultiCellVisibilityData::DoQuery);
 			static REL::Relocation<func_t> func{ REL::VariantID(903843, 2317368, 0) };  // VR: broken (other arguments there)
 			return func(this, a_camera, a_visibleIDs, a_visibleObjects, a_shadow, a_lightDirection, a_shadowFar, a_shadowIDs, a_shadowObjects, a_rain, a_rainDirection, a_rainFar, a_rainIDs, a_rainObjects);
+		}
+
+		/**
+		 * FO4VR's DoQuery: all of it in one struct.
+		 */
+		[[nodiscard]] bool DoQueryVR(QueryParams& a_params)
+		{
+			using func_t = decltype(&MultiCellVisibilityData::DoQueryVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x277D010) };  // VR: checked
+			return func(this, a_params);
 		}
 
 		/**
@@ -137,7 +181,8 @@ namespace RE::BSPrecomputedVisibility
 		const void*                          singleCellTome;               // 118
 		void*                                tomeCollection;               // 120
 		void*                                pendingTomeCollection;        // 128
-		std::uint8_t                         unk130[0x10];                 // 130
+		void*                                shadowCuller;                 // 130 - what DoQueryVR finds shadow casters with
+		void*                                rainCuller;                   // 138 - the same for the rain
 		std::uint32_t                        queryMode;                    // 140
 		bool                                 isPaused;                     // 144
 		bool                                 cellsChanged;                 // 145
@@ -267,13 +312,35 @@ namespace RE::BSPrecomputedVisibility
 	}
 
 	/**
+	 * What FO4VR's TestDynamicObjectVR asks, and the lists that get the shapes. DoQueryVR makes one of MultiCellVisibilityData's
+	 * members and its QueryParams. The name is ours.
+	 */
+	struct DynamicObjectQuery
+	{
+	public:
+		using ObjectList = MultiCellVisibilityData::QueryParams::ObjectList;
+
+		// members
+		void*         shadowCuller;     // 00 - null when no shadows are asked for
+		ObjectList*   shadowObjects;    // 08
+		void*         rainCuller;       // 10 - null when no rain is asked for
+		ObjectList*   rainObjects;      // 18 - the shapes below a fade node; others the rain sees go into shadowObjects
+		void*         occlusionBuffer;  // 20 - with null the camera sees nothing
+		ObjectList*   visibleObjects;   // 28
+		NiCamera*     camera;           // 30
+		std::uint32_t flags;            // 38 - bit 0: a fade node that is seen gets BSFadeNode::OnVisible, not only its fade in
+	};
+	static_assert(sizeof(DynamicObjectQuery) == 0x40);
+
+	/**
 	 * Whether a shape below a fade node is visible: TestDynamicObject's call for each on 1.10.163. a_functor holds what that
-	 * call has set up. From 1.10.984 on it is TestFadeNodeGeometries, for all of a node's shapes; FO4VR has another query.
+	 * call has set up. From 1.10.984 on it is TestFadeNodeGeometries, for all of a node's shapes. On FO4VR a_functor is a
+	 * DynamicObjectQuery*, whose lists get the shape, and a bool*, set when it has something to draw; the result is always true.
 	 */
 	[[nodiscard]] inline bool TestFadeNodeGeometry(void* a_functor, const VisibilityRenderData& a_object)
 	{
 		using func_t = decltype(&TestFadeNodeGeometry);
-		static REL::Relocation<func_t> func{ REL::VariantID(1379163, 0, 0) };  // VR: broken (other arguments there)
+		static REL::Relocation<func_t> func{ REL::VariantID(1379163, 0, 0x2780080) };  // VR: checked
 		return func(a_functor, a_object);
 	}
 
@@ -290,12 +357,12 @@ namespace RE::BSPrecomputedVisibility
 
 	/**
 	 * Tests each shape of a fade node's list and puts the answers where a_functor says: TestDynamicObject's call from 1.10.984 on.
-	 * The name is ours.
+	 * FO4VR has it, with TestFadeNodeGeometry's a_functor, and never calls it. The name is ours.
 	 */
 	inline void TestFadeNodeGeometries(BSFadeNode* a_node, void* a_functor)
 	{
 		using func_t = decltype(&TestFadeNodeGeometries);
-		static REL::Relocation<func_t> func{ REL::VariantID(0, 2317408, 0) };  // VR: broken (VR has none)
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 2317408, 0x27820A0) };  // VR: checked
 		return func(a_node, a_functor);
 	}
 
@@ -312,13 +379,24 @@ namespace RE::BSPrecomputedVisibility
 	/**
 	 * Whether an object that isn't part of the precomputed visibility can be seen this frame. a_occlusionBuffer is
 	 * the visibility library's; a_visible gets the shapes that are seen, a_bounds their boxes, both may be null.
-	 * FO4VR has another query.
+	 * FO4VR's is TestDynamicObjectVR.
 	 */
 	[[nodiscard]] inline bool TestDynamicObject(NiCamera* a_camera, NiAVObject* a_object, void* a_occlusionBuffer, bool a_updateFadeNodes, BSTArray<BSPreCulledObjects::ObjectRecord>* a_visible, void* a_bounds)
 	{
 		using func_t = decltype(&TestDynamicObject);
 		static REL::Relocation<func_t> func{ REL::VariantID(548073, 2317412, 0) };  // VR: broken (other arguments there)
 		return func(a_camera, a_object, a_occlusionBuffer, a_updateFadeNodes, a_visible, a_bounds);
+	}
+
+	/**
+	 * FO4VR's TestDynamicObject, for the camera, the shadows and the rain at once. True when the camera sees the object; for a fade
+	 * node the shadows or the rain are enough. The lists get the shapes: none may be null whose question is asked.
+	 */
+	[[nodiscard]] inline bool TestDynamicObjectVR(NiAVObject* a_object, DynamicObjectQuery* a_query)
+	{
+		using func_t = decltype(&TestDynamicObjectVR);
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x277FAC0) };  // VR: checked
+		return func(a_object, a_query);
 	}
 
 	/**
@@ -332,7 +410,7 @@ namespace RE::BSPrecomputedVisibility
 	}
 
 	/**
-	 * The same for a shadow caster. FO4VR has another query.
+	 * The same for a shadow caster. FO4VR's TestDynamicObjectVR tests them too.
 	 */
 	[[nodiscard]] inline bool TestDynamicShadowCaster(NiCamera* a_camera, NiAVObject* a_object, void* a_shadowCuller, bool a_updateFadeNodes, BSTArray<BSPreCulledObjects::ObjectRecord>* a_visible, void* a_bounds)
 	{
