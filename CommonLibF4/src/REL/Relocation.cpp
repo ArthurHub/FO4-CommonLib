@@ -4,6 +4,36 @@
 
 namespace REL
 {
+	namespace detail
+	{
+		/**
+		 * The message of a use of an address the running game lacks: a_binding is the function that declares it, empty for
+		 * one declared outside any.
+		 */
+		std::string no_address_message(std::string_view a_binding, std::string_view a_gameVersion)
+		{
+			return std::format(
+				"This version of the game has no address for something this plugin uses{}.\n"
+				"This means this script extender plugin does not support this version of the game yet.\n"
+				"Game version: {}"sv,
+				a_binding.empty() ? ""s : std::format(" ({})"sv, a_binding), a_gameVersion);
+		}
+
+		/**
+		 * Stops the plugin at the use of an address the running game lacks, naming the binding declared at a_where. A
+		 * process with no game (NO_GAME) has nobody to close a message box: it ends with the message on stderr.
+		 */
+		void fail_no_address(const std::source_location& a_where) noexcept
+		{
+			const auto message = no_address_message(a_where.function_name(), Module::get().version().string());
+			if (NO_GAME) {
+				std::fprintf(stderr, "%s(%u): %s\nNo game in this process (REL::NO_GAME): a RelocationID or a flat ID has no address in it.\n", a_where.file_name(), static_cast<unsigned>(a_where.line()), message.c_str());
+				std::_Exit(EXIT_FAILURE);
+			}
+			stl::report_and_fail(message, a_where);
+		}
+	}
+
 	void safe_write(std::uintptr_t a_dst, const void* a_src, std::size_t a_count)
 	{
 		std::uint32_t old{ 0 };

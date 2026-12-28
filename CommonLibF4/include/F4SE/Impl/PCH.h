@@ -67,6 +67,16 @@ static_assert(
 #include "REX/W32/KERNEL32.h"
 #include "REX/W32/USER32.h"
 
+namespace REL
+{
+	extern const bool NO_GAME;
+
+	namespace detail
+	{
+		[[noreturn]] void fail_no_address(const std::source_location& a_where) noexcept;
+	}
+}
+
 namespace F4SE
 {
 	using namespace std::literals;
@@ -507,12 +517,20 @@ namespace F4SE
 			}
 		}
 
+		/**
+		 * Gives an object the plugin makes the game's vtable of its class. A game that lacks the class stops the plugin,
+		 * naming a_where, the constructor that calls this: the engine would call through the plugin's own vtable. False
+		 * only in a process with no game (REL::NO_GAME), whose objects keep the vtable they have.
+		 */
 		template <class T>
-		bool emplace_vtable(T* a_ptr)
+		bool emplace_vtable(T* a_ptr, std::source_location a_where = std::source_location::current())
 		{
-			auto address = T::VTABLE[0].address();
-			if (!address) {
-				return false;
+			const auto address = T::VTABLE[0].address();
+			if (!address) [[unlikely]] {
+				if (REL::NO_GAME) {
+					return false;
+				}
+				REL::detail::fail_no_address(a_where);
 			}
 			reinterpret_cast<std::uintptr_t*>(a_ptr)[0] = address;
 			return true;

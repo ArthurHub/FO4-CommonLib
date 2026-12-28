@@ -1,10 +1,13 @@
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/interfaces/catch_interfaces_capture.hpp>
 
 #include "REL/Relocation.h"
 #include "Runtimes.h"
 
 #include <cstdint>
 #include <type_traits>
+
+#include <Windows.h>
 
 namespace
 {
@@ -111,6 +114,95 @@ namespace
 	static_assert(!REL::detail::invokes_with_result_place_v<Result* (*)(const Owner*, void*, int)>);
 	static_assert(REL::detail::member_returns_through_place_v<Small4>);
 	static_assert(!REL::detail::member_returns_through_place_v<Kind>);
+
+	// Each use of an address no game has is in a function of its own, whose name the stop has to give.
+	void useByCall()
+	{
+		static REL::Relocation<void (*)()> function{ REL::RelocationID(0, 0) };
+		function();
+	}
+
+	void useByVariantCall()
+	{
+		static REL::Relocation<void (*)()> function{ REL::VariantID(0, 0, 0) };
+		function();
+	}
+
+	void useByMemberCall()
+	{
+		const Compiled                                    object;
+		static REL::Relocation<decltype(&Compiled::Get8)> function{ REL::VariantOffset(0, 0, 0) };
+		std::ignore = function(&object, 1);
+	}
+
+	void useByDereference()
+	{
+		static REL::Relocation<int*> data{ REL::RelocationID(0, 0), 0x10 };
+		*data = 1;
+	}
+
+	void useByArrow()
+	{
+		static REL::Relocation<Owner*> data{ REL::VariantID(0, 0, 0) };
+		data->base = 1;
+	}
+
+	void useByGet()
+	{
+		static REL::Relocation<int*> data{ REL::VariantOffset(0, 0, 0) };
+		std::ignore = data.get();
+	}
+
+	void useByAssigned()
+	{
+		REL::Relocation<int*> data;
+		data = REL::VariantID(0, 0, 0);
+		std::ignore = data.get();
+	}
+
+	void useByWrite()
+	{
+		REL::Relocation<std::uintptr_t> site{ REL::RelocationID(0, 0), 0x10 };
+		site.write_fill(REL::NOP, 5);
+	}
+
+	void useByWriteCall()
+	{
+		REL::Relocation<std::uintptr_t> site{ REL::VariantID(0, 0, 0), 0x10 };
+		site.write_call<5>(&useByCall);
+	}
+
+	void useByWriteVirtual()
+	{
+		REL::Relocation<std::uintptr_t> vtable{ REL::RelocationID(0, 0) };
+		vtable.write_vfunc(1, &useByCall);
+	}
+
+	struct Vtabled
+	{
+		static constexpr std::array<REL::RelocationID, 1> VTABLE{ REL::RelocationID(0, 0) };
+
+		void* vtable{ nullptr };
+	};
+
+	struct MissingUse
+	{
+		const char* name;
+		void (*use)();
+	};
+
+	constexpr MissingUse MISSING_USES[]{
+		{ "useByCall", &useByCall },
+		{ "useByVariantCall", &useByVariantCall },
+		{ "useByMemberCall", &useByMemberCall },
+		{ "useByDereference", &useByDereference },
+		{ "useByArrow", &useByArrow },
+		{ "useByGet", &useByGet },
+		{ "useByAssigned", &useByAssigned },
+		{ "useByWrite", &useByWrite },
+		{ "useByWriteCall", &useByWriteCall },
+		{ "useByWriteVirtual", &useByWriteVirtual },
+	};
 }
 
 TEST_CASE("invoke: a member function's class result is whole, and the only one left", "[REL][Relocation]")
@@ -124,21 +216,101 @@ TEST_CASE("invoke: a member function's class result is whole, and the only one l
 	CHECK(Result::alive == 0);
 }
 
-TEST_CASE("Relocation: a VariantID with no address keeps address 0, and a call names its binding", "[REL][Relocation]")
+TEST_CASE("Relocation: a missing address is 0 in every form and records its binding", "[REL][Relocation]")
 {
-	// no address in any runtime: what VariantID(0, 0, vr) is on flat
-	const REL::Relocation<void (*)()> missing{ REL::VariantID(0, 0, 0) };
-	const auto                        line = std::source_location::current().line() - 1;
-	CHECK(missing.address() == 0);
-	CHECK(missing.where().line() == line);
+	// no address in any runtime: what an ID or offset of 0 is in the game that lacks it
+	const auto isMissing = [](const auto& a_relocation, std::source_location a_here = std::source_location::current()) {
+		CHECK(a_relocation.address() == 0);
+		CHECK(a_relocation.where().line() == a_here.line());
+	};
+	isMissing(REL::Relocation<int*>{ REL::RelocationID(0, 0) });
+	isMissing(REL::Relocation<int*>{ REL::RelocationID(0, 0), 0x10 });
+	isMissing(REL::Relocation<int*>{ REL::RelocationID(0, 0), REL::Offset(0x10) });
+	isMissing(REL::Relocation<int*>{ REL::RelocationID(0, 0), REL::VariantOffset(0x10, 0x10, 0x10) });
+	isMissing(REL::Relocation<int*>{ REL::VariantID(0, 0, 0) });
+	isMissing(REL::Relocation<int*>{ REL::VariantID(0, 0, 0), 0x10 });
+	isMissing(REL::Relocation<int*>{ REL::VariantOffset(0, 0, 0) });
+	isMissing(REL::Relocation<int*>{ std::uintptr_t{ 0 } });
+	isMissing(REL::Relocation<void (*)()>{ REL::VariantID(0, 0, 0) });
+}
 
-	const REL::Relocation<std::uintptr_t> offset{ REL::VariantID(0, 0, 0), 0x10 };
-	CHECK(offset.address() == 0);
+TEST_CASE("Relocation: an address the game has is that and its offset", "[REL][Relocation]")
+{
+	const auto base = REL::Module::get().base();
+	CHECK(REL::Relocation<int*>{ REL::ID(1), 0x10 }.address() == base + 0x10);
+	CHECK(REL::Relocation<int*>{ REL::ID(1), REL::VariantOffset(1, 2, 3, 4) }.address() == base + Tests::forGame(1, 2, 4, 3));
+	CHECK(REL::Relocation<int*>{ REL::Offset(0x20) }.address() == base + 0x20);
 
+	const REL::Relocation<int*> vrOnly{ REL::VariantID(0, 0, 0x3000), -0x8 };
+	CHECK(vrOnly.address() == (REL::Module::IsVR() ? base + 0x2FF8 : 0));
+}
+
+TEST_CASE("Relocation: an assigned ID records the line that assigns it", "[REL][Relocation]")
+{
+	const auto                  base = REL::Module::get().base();
+	REL::Relocation<int*>       relocation;
+	const REL::Relocation<int*> made{ REL::Offset(0x10) };
+
+	relocation = REL::Offset(0x20);
+	CHECK(relocation.where().line() == std::source_location::current().line() - 1);
+	CHECK(relocation.address() == base + 0x20);
+	relocation = REL::RelocationID(0, 0);
+	CHECK(relocation.where().line() == std::source_location::current().line() - 1);
+	CHECK(relocation.address() == 0);
+	relocation = made;
+	CHECK(relocation.where().line() == made.where().line());
+	relocation = base;
+	CHECK(relocation.address() == base);
+}
+
+TEST_CASE("Relocation: using a missing address stops the process and names the binding", "[REL][Relocation]")
+{
+	// the uses run one a process, each in this same test: the variable tells the child which
+	constexpr auto variable = "COMMONLIB_TEST_MISSING_USE";
+
+	char name[32]{};
+	if (GetEnvironmentVariableA(variable, name, sizeof(name))) {
+		std::ranges::find(MISSING_USES, std::string_view(name), &MissingUse::name)->use();
+		FAIL("the use did not stop the process");
+	}
+
+	char exe[MAX_PATH]{};
+	REQUIRE(GetModuleFileNameA(nullptr, exe, sizeof(exe)) != 0);
+	const auto command = std::format(R"(""{}" "{}" 2>&1")", exe, Catch::getResultCapture().getCurrentTestName());
+
+	for (const auto& use : MISSING_USES) {
+		INFO("use: " << use.name);
+		SetEnvironmentVariableA(variable, use.name);
+		std::FILE* const child = _popen(command.c_str(), "r");
+		SetEnvironmentVariableA(variable, nullptr);
+		REQUIRE(child != nullptr);
+
+		std::string output;
+		char        part[256];
+		while (std::fgets(part, sizeof(part), child)) {
+			output += part;
+		}
+		INFO("output: " << output);
+		CHECK(_pclose(child) != 0);
+		CHECK(output.find("This version of the game has no address") != std::string::npos);
+		CHECK(output.find(use.name) != std::string::npos);
+		CHECK(output.find("Game version: " + REL::Module::get().version().string()) != std::string::npos);
+	}
+}
+
+TEST_CASE("emplace_vtable: with no game an object keeps the vtable it has", "[REL]")
+{
+	Vtabled object;
+	CHECK_FALSE(REL::stl::emplace_vtable(&object));
+	CHECK(object.vtable == nullptr);
+}
+
+TEST_CASE("no_address_message: names the binding and the game version", "[REL][Relocation]")
+{
 	const auto message = REL::detail::no_address_message("RE::PlayerCharacter::SetWeaponShown", "1.11.240.0");
 	CHECK(message.find("(RE::PlayerCharacter::SetWeaponShown)") != std::string::npos);
 	CHECK(message.find("Game version: 1.11.240.0") != std::string::npos);
-	CHECK(REL::detail::no_address_message("", "1.10.984.0").starts_with("A function this plugin calls has no address"));
+	CHECK(REL::detail::no_address_message("", "1.10.984.0").starts_with("This version of the game has no address for something this plugin uses.\n"));
 }
 
 TEST_CASE("invoke: a member function's trivial 4- and 8-byte results come through a place after this", "[REL][Relocation]")

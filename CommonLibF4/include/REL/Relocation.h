@@ -276,19 +276,37 @@ namespace REL
 
 	namespace detail
 	{
+		[[nodiscard]] std::string no_address_message(std::string_view a_binding, std::string_view a_gameVersion);
+
 		/**
-		 * The message of a call through a relocation the running game has no address for: a_function is the binding.
+		 * A place inside what is at a_address: still 0 when the running game lacks that.
 		 */
-		[[nodiscard]] inline std::string no_address_message(std::string_view a_function, std::string_view a_gameVersion)
+		[[nodiscard]] constexpr std::uintptr_t add_offset(std::uintptr_t a_address, std::ptrdiff_t a_offset) noexcept
 		{
-			return std::format(
-				"A function this plugin calls{} has no address in this version of the game.\n"
-				"This means this script extender plugin does not support this version of the game yet.\n"
-				"Game version: {}",
-				a_function.empty() ? std::string() : std::format(" ({})", a_function), a_gameVersion);
+			return a_address ? a_address + a_offset : 0;
 		}
+
+		/**
+		 * An ID or offset assigned to a Relocation, with the line that assigns it: operator= takes no default argument.
+		 */
+		template <class T>
+		struct located
+		{
+			located(T a_id, std::source_location a_where = std::source_location::current()) :
+				id(a_id), where(a_where)
+			{}
+
+			// members
+			T                    id;
+			std::source_location where;
+		};
 	}
 
+	/**
+	 * An address in the game, used as T: a function to call, or data to read. address() is 0 where the running game
+	 * lacks it, so code can test for it. Using it there, by a call, as data or as a place to write, stops the plugin
+	 * with a message naming the binding: the line that makes the relocation (where()).
+	 */
 	template <class T = std::uintptr_t>
 	class Relocation
 	{
@@ -301,47 +319,44 @@ namespace REL
 
 		constexpr Relocation() noexcept = default;
 
-		explicit constexpr Relocation(std::uintptr_t a_address) noexcept :
-			_impl{ a_address } {}
+		explicit constexpr Relocation(std::uintptr_t a_address, std::source_location a_where = std::source_location::current()) noexcept :
+			_impl{ a_address }, _where{ a_where } {}
 
-		explicit Relocation(Offset a_offset) :
-			_impl{ a_offset.address() } {}
+		explicit Relocation(Offset a_offset, std::source_location a_where = std::source_location::current()) :
+			_impl{ a_offset.address() }, _where{ a_where } {}
 
-		explicit Relocation(VariantOffset a_offset) :
-			_impl{ a_offset.address() } {}
+		explicit Relocation(VariantOffset a_offset, std::source_location a_where = std::source_location::current()) :
+			_impl{ a_offset.address() }, _where{ a_where } {}
 
-		explicit Relocation(ID a_id) :
-			_impl{ a_id.address() } {}
+		explicit Relocation(ID a_id, std::source_location a_where = std::source_location::current()) :
+			_impl{ a_id.address() }, _where{ a_where } {}
 
-		explicit Relocation(ID a_id, std::ptrdiff_t a_offset) :
-			_impl{ a_id.address() + a_offset } {}
+		explicit Relocation(ID a_id, std::ptrdiff_t a_offset, std::source_location a_where = std::source_location::current()) :
+			_impl{ detail::add_offset(a_id.address(), a_offset) }, _where{ a_where } {}
 
-		explicit Relocation(ID a_id, Offset a_offset) :
-			_impl{ a_id.address() + a_offset.offset() } {}
+		explicit Relocation(ID a_id, Offset a_offset, std::source_location a_where = std::source_location::current()) :
+			_impl{ detail::add_offset(a_id.address(), a_offset.offset()) }, _where{ a_where } {}
 
-		explicit Relocation(ID a_id, VariantOffset a_offset) :
-			_impl{ a_id.address() + a_offset.offset() } {}
+		explicit Relocation(ID a_id, VariantOffset a_offset, std::source_location a_where = std::source_location::current()) :
+			_impl{ detail::add_offset(a_id.address(), a_offset.offset()) }, _where{ a_where } {}
 
-		explicit Relocation(RelocationID a_id) :
-			_impl{ a_id.address() } {}
+		explicit Relocation(RelocationID a_id, std::source_location a_where = std::source_location::current()) :
+			_impl{ a_id.address() }, _where{ a_where } {}
 
-		explicit Relocation(RelocationID a_id, std::ptrdiff_t a_offset) :
-			_impl{ a_id.address() + a_offset } {}
+		explicit Relocation(RelocationID a_id, std::ptrdiff_t a_offset, std::source_location a_where = std::source_location::current()) :
+			_impl{ detail::add_offset(a_id.address(), a_offset) }, _where{ a_where } {}
 
-		explicit Relocation(RelocationID a_id, Offset a_offset) :
-			_impl{ a_id.address() + a_offset.offset() } {}
+		explicit Relocation(RelocationID a_id, Offset a_offset, std::source_location a_where = std::source_location::current()) :
+			_impl{ detail::add_offset(a_id.address(), a_offset.offset()) }, _where{ a_where } {}
 
-		explicit Relocation(RelocationID a_id, VariantOffset a_offset) :
-			_impl{ a_id.address() + a_offset.offset() } {}
+		explicit Relocation(RelocationID a_id, VariantOffset a_offset, std::source_location a_where = std::source_location::current()) :
+			_impl{ detail::add_offset(a_id.address(), a_offset.offset()) }, _where{ a_where } {}
 
-		// An Address Library ID on flat and a fixed offset on FO4VR, for what the FO4VR database has no ID for. A runtime
-		// the VariantID has no address for leaves address() 0, so code can test for it; a call through it stops the
-		// plugin with a message naming a_where, the binding's line, instead of calling 0.
 		explicit Relocation(VariantID a_id, std::source_location a_where = std::source_location::current()) :
 			_impl{ a_id.address() }, _where{ a_where } {}
 
 		explicit Relocation(VariantID a_id, std::ptrdiff_t a_offset, std::source_location a_where = std::source_location::current()) :
-			_impl{ a_id.address() ? a_id.address() + a_offset : 0 }, _where{ a_where } {}
+			_impl{ detail::add_offset(a_id.address(), a_offset) }, _where{ a_where } {}
 
 		constexpr Relocation& operator=(std::uintptr_t a_address) noexcept
 		{
@@ -349,28 +364,29 @@ namespace REL
 			return *this;
 		}
 
-		Relocation& operator=(Offset a_offset)
+		Relocation& operator=(detail::located<Offset> a_id)
 		{
-			_impl = a_offset.address();
-			return *this;
+			return *this = Relocation(a_id.id, a_id.where);
 		}
 
-		Relocation& operator=(VariantOffset a_offset)
+		Relocation& operator=(detail::located<VariantOffset> a_id)
 		{
-			_impl = a_offset.address();
-			return *this;
+			return *this = Relocation(a_id.id, a_id.where);
 		}
 
-		Relocation& operator=(ID a_id)
+		Relocation& operator=(detail::located<ID> a_id)
 		{
-			_impl = a_id.address();
-			return *this;
+			return *this = Relocation(a_id.id, a_id.where);
 		}
 
-		Relocation& operator=(VariantID a_id)
+		Relocation& operator=(detail::located<RelocationID> a_id)
 		{
-			_impl = a_id.address();
-			return *this;
+			return *this = Relocation(a_id.id, a_id.where);
+		}
+
+		Relocation& operator=(detail::located<VariantID> a_id)
+		{
+			return *this = Relocation(a_id.id, a_id.where);
 		}
 
 		template <class U = value_type>
@@ -392,90 +408,87 @@ namespace REL
 			noexcept(std::is_nothrow_invocable_v<const value_type&, Args...>)
 			requires(std::invocable<const value_type&, Args...>)
 		{
-			if (_impl == 0) [[unlikely]] {
-				fail_no_address();
-			}
 			return REL::invoke(get(), std::forward<Args>(a_args)...);
 		}
 
+		// The address, 0 where the running game lacks it: the one accessor that asks and never stops the plugin.
 		[[nodiscard]] constexpr std::uintptr_t address() const noexcept { return _impl; }
 
-		// Where a relocation made from a VariantID was declared: the binding a call without an address names.
+		// The line that made the relocation or last assigned an ID to it: the binding the stop names.
 		[[nodiscard]] constexpr const std::source_location& where() const noexcept { return _where; }
 		[[nodiscard]] std::size_t                           offset() const { return _impl - base(); }
 
 		[[nodiscard]] value_type get() const
 			noexcept(std::is_nothrow_copy_constructible_v<value_type>)
 		{
-			assert(_impl != 0);
-			return stl::unrestricted_cast<value_type>(_impl);
+			return stl::unrestricted_cast<value_type>(used_address());
 		}
 
 		void write(const void* a_src, std::size_t a_count)
 			requires(std::same_as<value_type, std::uintptr_t>)
 		{
-			safe_write(address(), a_src, a_count);
+			safe_write(used_address(), a_src, a_count);
 		}
 
 		template <std::integral U>
 		void write(const U& a_data)
 			requires(std::same_as<value_type, std::uintptr_t>)
 		{
-			safe_write(address(), std::addressof(a_data), sizeof(U));
+			safe_write(used_address(), std::addressof(a_data), sizeof(U));
 		}
 
 		void write(const std::initializer_list<std::uint8_t> a_data)
 			requires(std::same_as<value_type, std::uintptr_t>)
 		{
-			safe_write(address(), a_data.begin(), a_data.size());
+			safe_write(used_address(), a_data.begin(), a_data.size());
 		}
 
 		template <class U>
 		void write(const std::span<U> a_data)
 			requires(std::same_as<value_type, std::uintptr_t>)
 		{
-			safe_write(address(), a_data.data(), a_data.size_bytes());
+			safe_write(used_address(), a_data.data(), a_data.size_bytes());
 		}
 
 		template <std::size_t N>
 		std::uintptr_t write_branch(const std::uintptr_t a_dst)
 			requires(std::same_as<value_type, std::uintptr_t>)
 		{
-			return F4SE::GetTrampoline().write_branch<N>(address(), a_dst);
+			return F4SE::GetTrampoline().write_branch<N>(used_address(), a_dst);
 		}
 
 		template <std::size_t N, class F>
 		std::uintptr_t write_branch(const F a_dst)
 			requires(std::same_as<value_type, std::uintptr_t>)
 		{
-			return F4SE::GetTrampoline().write_branch<N>(address(), stl::unrestricted_cast<std::uintptr_t>(a_dst));
+			return F4SE::GetTrampoline().write_branch<N>(used_address(), stl::unrestricted_cast<std::uintptr_t>(a_dst));
 		}
 
 		template <std::size_t N>
 		std::uintptr_t write_call(const std::uintptr_t a_dst)
 			requires(std::same_as<value_type, std::uintptr_t>)
 		{
-			return F4SE::GetTrampoline().write_call<N>(address(), a_dst);
+			return F4SE::GetTrampoline().write_call<N>(used_address(), a_dst);
 		}
 
 		template <std::size_t N, class F>
 		std::uintptr_t write_call(const F a_dst)
 			requires(std::same_as<value_type, std::uintptr_t>)
 		{
-			return F4SE::GetTrampoline().write_call<N>(address(), stl::unrestricted_cast<std::uintptr_t>(a_dst));
+			return F4SE::GetTrampoline().write_call<N>(used_address(), stl::unrestricted_cast<std::uintptr_t>(a_dst));
 		}
 
 		void write_fill(const std::uint8_t a_value, const std::size_t a_count)
 			requires(std::same_as<value_type, std::uintptr_t>)
 		{
-			safe_fill(address(), a_value, a_count);
+			safe_fill(used_address(), a_value, a_count);
 		}
 
 		template <class U = value_type>
 		std::uintptr_t write_vfunc(std::size_t a_idx, std::uintptr_t a_newFunc)
 			requires(std::same_as<U, std::uintptr_t>)
 		{
-			const auto addr = address() + (sizeof(void*) * a_idx);
+			const auto addr = used_address() + (sizeof(void*) * a_idx);
 			const auto result = *reinterpret_cast<std::uintptr_t*>(addr);
 			safe_write(addr, a_newFunc);
 			return result;
@@ -493,9 +506,15 @@ namespace REL
         [[nodiscard]] static std::uintptr_t base() { return Module::get().base(); }
 		// clang-format on
 
-		[[noreturn]] void fail_no_address() const
+		/**
+		 * The address for a use of it. The stop is out of line, so a use costs one branch that is never taken.
+		 */
+		[[nodiscard]] std::uintptr_t used_address() const noexcept
 		{
-			stl::report_and_fail(detail::no_address_message(_where.function_name(), Module::get().version().string()), _where);
+			if (_impl == 0) [[unlikely]] {
+				detail::fail_no_address(_where);
+			}
+			return _impl;
 		}
 
 		std::uintptr_t       _impl{ 0 };

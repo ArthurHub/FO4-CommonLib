@@ -32,7 +32,8 @@ namespace REL
 
 	/**
 	 * An address by its Address Library ID in each runtime. 1.11.x (AE) keeps most of 1.10.980's IDs, so its ID is the
-	 * NG one unless the fourth argument gives the ID 1.11.x moved the address to.
+	 * NG one unless the fourth argument gives the ID 1.11.x moved the address to. A runtime whose ID is 0 lacks the
+	 * address: address() and offset() are 0 there, and a Relocation made from it stops the plugin where it is used.
 	 */
 	class RelocationID
 	{
@@ -86,17 +87,13 @@ namespace REL
 
 		[[nodiscard]] std::uintptr_t address() const
 		{
-			auto thisOffset = offset();
-			return thisOffset ? base() + offset() : 0;
+			const auto thisOffset = offset();
+			return thisOffset ? base() + thisOffset : 0;
 		}
 
 		[[nodiscard]] std::size_t offset() const
 		{
-			auto thisID = id();
-			if (!thisID && !NO_GAME && !Module::IsVR()) {
-				// flat: 0 is no ID of this runtime, and its address 0 would be called or read
-				failNoID();
-			}
+			const auto thisID = id();
 			return thisID ? IDDB::get().id2offset(thisID) : 0;
 		}
 
@@ -132,21 +129,6 @@ namespace REL
 	private:
 		[[nodiscard]] static std::uintptr_t base() { return Module::get().base(); }
 
-		// Stops the plugin, naming the ID it has on 1.10.163, when the running game has none: called in place of the
-		// address 0, which would crash with no word of why.
-		[[noreturn]] void failNoID() const
-		{
-			std::uint64_t f4ID = 0;
-#ifdef ENABLE_FALLOUT_F4
-			f4ID = _f4ID;
-#endif
-			stl::report_and_fail(std::format(
-				"An address this plugin uses has no address library id for this version of the game (its 1.10.163 id is {}).\n"
-				"This means this script extender plugin does not support this version of the game yet.\n"
-				"Game version: {}"sv,
-				f4ID, Module::get().version().string()));
-		}
-
 #ifdef ENABLE_FALLOUT_F4
 		std::uint64_t _f4ID{ 0 };
 #endif
@@ -163,7 +145,7 @@ namespace REL
 
 	/**
 	 * An address by its Address Library ID on flat and its offset in VR. On 1.11.x (AE) it is the NG ID unless the
-	 * fourth argument gives the ID 1.11.x moved the address to.
+	 * fourth argument gives the ID 1.11.x moved the address to. A runtime with a 0 lacks the address, as with RelocationID.
 	 */
 	class VariantID
 	{
@@ -199,8 +181,8 @@ namespace REL
 
 		[[nodiscard]] std::uintptr_t address() const
 		{
-			auto thisOffset = offset();
-			return thisOffset ? base() + offset() : 0;
+			const auto thisOffset = offset();
+			return thisOffset ? base() + thisOffset : 0;
 		}
 
 		[[nodiscard]] std::size_t offset() const
