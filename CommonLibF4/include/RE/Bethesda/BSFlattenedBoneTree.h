@@ -148,7 +148,7 @@ namespace RE
 		[[nodiscard]] static NiAVObject* ConvertNodeTree(NiAVObject* a_root)
 		{
 			using func_t = decltype(&BSFlattenedBoneTree::ConvertNodeTree);
-			static REL::Relocation<func_t> func{ REL::RelocationID(633230, 2270063) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(633230, 2270063) };  // VR: checked
 			return func(a_root);
 		}
 

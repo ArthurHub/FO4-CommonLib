@@ -76,7 +76,7 @@ namespace RE
 				std::uint32_t* a_signal, std::uint32_t& a_blocks, std::uint64_t* a_read, bool a_cache, BSEventFlag* a_event)
 			{
 				using func_t = bool (Streamer::*)(BSSystemFile*, ID&, void*, std::uint64_t, std::uint64_t, std::uint32_t, std::uint32_t*, std::uint32_t&, std::uint64_t*, bool, BSEventFlag*);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1472527, 2268842) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(1472527, 2268842) };  // VR: checked
 				return func(this, a_file, a_id, a_buffer, a_size, a_offset, a_priority, a_signal, a_blocks, a_read, a_cache, a_event);
 			}
 
@@ -88,7 +88,7 @@ namespace RE
 				std::uint32_t* a_signal, std::uint64_t* a_read, bool a_cache, BSEventFlag* a_event)
 			{
 				using func_t = bool (Streamer::*)(BSSystemFile*, ID&, void*, std::uint64_t, std::uint64_t, std::uint32_t, std::uint32_t*, std::uint64_t*, bool, BSEventFlag*);
-				static REL::Relocation<func_t> func{ REL::RelocationID(646993, 2268843) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(646993, 2268843) };  // VR: checked
 				return func(this, a_file, a_id, a_buffer, a_size, a_offset, a_priority, a_signal, a_read, a_cache, a_event);
 			}
 
@@ -99,7 +99,7 @@ namespace RE
 			bool RequestAt(BSSystemFile* a_file, ID& a_id, std::uint64_t a_size, std::uint64_t a_offset, std::uint32_t a_priority, BSEventFlag* a_event)
 			{
 				using func_t = decltype(&Streamer::RequestAt);
-				static REL::Relocation<func_t> func{ REL::RelocationID(366945, 0) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(366945, 0) };  // VR: checked
 				return func(this, a_file, a_id, a_size, a_offset, a_priority, a_event);
 			}
 
@@ -109,7 +109,7 @@ namespace RE
 			void WaitOnSignalCount(std::uint32_t* a_signal, std::uint32_t a_count, bool a_useLock, BSEventFlag* a_event)
 			{
 				using func_t = decltype(&Streamer::WaitOnSignalCount);
-				static REL::Relocation<func_t> func{ REL::RelocationID(316643, 2268849) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(316643, 2268849) };  // VR: checked
 				return func(this, a_signal, a_count, a_useLock, a_event);
 			}
 

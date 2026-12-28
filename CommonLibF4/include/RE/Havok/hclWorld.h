@@ -24,7 +24,7 @@ namespace RE
 		void addClothJobs(void* a_jobQueue, std::int32_t a_unk2, float a_timeStep, void* a_unk4, void* a_jobs)
 		{
 			using func_t = decltype(&hclWorld::addClothJobs);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1469635, 2278751) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1469635, 2278751) };  // VR: checked
 			return func(this, a_jobQueue, a_unk2, a_timeStep, a_unk4, a_jobs);
 		}
 
@@ -52,7 +52,7 @@ namespace RE
 		void addClothInstance(hclClothInstance* a_instance)
 		{
 			using func_t = decltype(&hclWorld::addClothInstance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(301316, 2278747) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(301316, 2278747) };  // VR: checked
 			return func(this, a_instance);
 		}
 
@@ -62,7 +62,7 @@ namespace RE
 		[[nodiscard]] std::int32_t calcStepBufferSize(std::int32_t a_threads)
 		{
 			using func_t = decltype(&hclWorld::calcStepBufferSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(948136, 2278755) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(948136, 2278755) };  // VR: checked
 			return func(this, a_threads);
 		}
 

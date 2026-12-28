@@ -31,7 +31,7 @@ namespace RE
 		void Flush()
 		{
 			using func_t = decltype(&BSTaskJobber::Flush);
-			static REL::Relocation<func_t> func{ REL::RelocationID(955202, 2269116) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(955202, 2269116) };  // VR: checked
 			return func(this);
 		}
 

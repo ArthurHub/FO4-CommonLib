@@ -25,7 +25,7 @@ namespace RE
 		void SetLinearVelocity(const hkVector4f& a_velocity, float a_deltaTime)
 		{
 			using func_t = decltype(&bhkCharacterRigidBody::SetLinearVelocity);
-			static REL::Relocation<func_t> func{ REL::RelocationID(660783, 2281011) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(660783, 2281011) };  // VR: checked
 			return func(this, a_velocity, a_deltaTime);
 		}
 

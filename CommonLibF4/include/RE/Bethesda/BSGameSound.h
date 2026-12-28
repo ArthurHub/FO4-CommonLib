@@ -57,7 +57,7 @@ namespace RE
 		float UpdateFrequencyModifier()
 		{
 			using func_t = decltype(&BSGameSound::UpdateFrequencyModifier);
-			static REL::Relocation<func_t> func{ REL::RelocationID(157156, 2267454) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(157156, 2267454) };  // VR: checked
 			return func(this);
 		}
 
@@ -68,7 +68,7 @@ namespace RE
 		void CalcInitialFrequency()
 		{
 			using func_t = decltype(&BSGameSound::CalcInitialFrequency);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1456559, 2267475) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1456559, 2267475) };  // VR: checked
 			return func(this);
 		}
 
@@ -78,7 +78,7 @@ namespace RE
 		void Stop(bool a_fade)
 		{
 			using func_t = decltype(&BSGameSound::Stop);
-			static REL::Relocation<func_t> func{ REL::RelocationID(872335, 2267467) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(872335, 2267467) };  // VR: checked
 			return func(this, a_fade);
 		}
 

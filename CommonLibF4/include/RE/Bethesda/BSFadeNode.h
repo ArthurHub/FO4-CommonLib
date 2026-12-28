@@ -23,14 +23,14 @@ namespace RE
 		void AttachLight(BSLight* a_light, const NiBound* a_bound)
 		{
 			using func_t = decltype(&BSShaderPropertyLightData::AttachLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(37746, 2319060) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(37746, 2319060) };  // VR: checked
 			return func(this, a_light, a_bound);
 		}
 
 		void RemoveLight(BSLight* a_light)
 		{
 			using func_t = decltype(&BSShaderPropertyLightData::RemoveLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(981017, 2319061) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(981017, 2319061) };  // VR: checked
 			return func(this, a_light);
 		}
 
@@ -317,7 +317,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bool& GetFadeEnabled()
 		{
-			static REL::Relocation<bool*> value{ REL::RelocationID(1220201, 2677766, 1220201, 4784434) };  // VR: tested
+			static REL::Relocation<bool*> value{ REL::RelocationID(1220201, 2677766, 1220201, 4784434) };  // VR: checked
 			return value.get()[0];
 		}
 
@@ -332,7 +332,7 @@ namespace RE
 		[[nodiscard]] float ComputeFadeAmount(FadeUpdateData& a_data, float& a_distance)
 		{
 			using func_t = decltype(&BSFadeNode::ComputeFadeAmount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1040250, 2316481) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1040250, 2316481) };  // VR: checked
 			return func(this, a_data, a_distance);
 		}
 
@@ -342,7 +342,7 @@ namespace RE
 		[[nodiscard]] bool UpdateFadeAmount(float a_amount, FadeUpdateData& a_data)
 		{
 			using func_t = decltype(&BSFadeNode::UpdateFadeAmount);
-			static REL::Relocation<func_t> func{ REL::VariantID(928617, 2316463, 0x27A8650) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(928617, 2316463, 0x27A8650) };  // VR: checked
 			return func(this, a_amount, a_data);
 		}
 

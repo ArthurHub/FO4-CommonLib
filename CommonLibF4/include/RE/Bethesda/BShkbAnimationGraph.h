@@ -136,7 +136,7 @@ namespace RE
 		void BeforeWholePhysicsUpdate(void* a_buffer)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::BeforeWholePhysicsUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1348502, 2256836) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1348502, 2256836) };  // VR: checked
 			return func(this, a_buffer);
 		}
 
@@ -147,7 +147,7 @@ namespace RE
 		void AfterWholePhysicsUpdate(void* a_buffer, DeferredMove* a_move)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::AfterWholePhysicsUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1414229, 2256837) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1414229, 2256837) };  // VR: checked
 			return func(this, a_buffer, a_move);
 		}
 
@@ -158,7 +158,7 @@ namespace RE
 		void InterpPose(std::uint16_t a_bones, DeferredMove* a_move)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::InterpPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1273937, 2256850) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1273937, 2256850) };  // VR: checked
 			return func(this, a_bones, a_move);
 		}
 
@@ -168,7 +168,7 @@ namespace RE
 		void UseContextEventQueue(hkbContext& a_context, BSScrapArray<BSTTuple<BSFixedString, BSFixedString>>* a_events)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::UseContextEventQueue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(777324, 2256852) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(777324, 2256852) };  // VR: checked
 			return func(this, a_context, a_events);
 		}
 
@@ -178,7 +178,7 @@ namespace RE
 		void UpdateImpl(BSAnimationUpdateData& a_data)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::UpdateImpl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(800317, 2256858) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(800317, 2256858) };  // VR: checked
 			return func(this, a_data);
 		}
 
@@ -218,7 +218,7 @@ namespace RE
 		[[nodiscard]] bool ActivateImpl()
 		{
 			using func_t = decltype(&BShkbAnimationGraph::ActivateImpl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(109203, 2256856) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(109203, 2256856) };  // VR: checked
 			return func(this);
 		}
 
@@ -228,7 +228,7 @@ namespace RE
 		[[nodiscard]] bool DeactivateImpl(BSScrapArray<BSTTuple<BSFixedString, BSFixedString>>* a_events)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::DeactivateImpl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1281964, 2256872) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1281964, 2256872) };  // VR: checked
 			return func(this, a_events);
 		}
 
@@ -238,7 +238,7 @@ namespace RE
 		void GenerateImpl(BSScrapArray<BSTTuple<BSFixedString, BSFixedString>>* a_events)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::GenerateImpl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(997127, 2256860) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(997127, 2256860) };  // VR: checked
 			return func(this, a_events);
 		}
 
@@ -248,7 +248,7 @@ namespace RE
 		void ReceiveChannelsImpl(BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>& a_channels)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::ReceiveChannelsImpl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(12398, 2256861) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(12398, 2256861) };  // VR: checked
 			return func(this, a_channels);
 		}
 
@@ -258,7 +258,7 @@ namespace RE
 		[[nodiscard]] bool ReceiveRequestImpl(const BSFixedString& a_event, BSScrapArray<BSTTuple<BSFixedString, BSFixedString>>* a_events)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::ReceiveRequestImpl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(876457, 2256862) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(876457, 2256862) };  // VR: checked
 			return func(this, a_event, a_events);
 		}
 
@@ -268,7 +268,7 @@ namespace RE
 		void SyncFromTargetImpl()
 		{
 			using func_t = decltype(&BShkbAnimationGraph::SyncFromTargetImpl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1537207, 2256868) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1537207, 2256868) };  // VR: checked
 			return func(this);
 		}
 
@@ -278,7 +278,7 @@ namespace RE
 		void VisitGraph(BSAnimGraphVisit::BShkbVisitor& a_visitor)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::VisitGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(194777, 2256830) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(194777, 2256830) };  // VR: checked
 			return func(this, a_visitor);
 		}
 
@@ -390,7 +390,7 @@ namespace RE
 		inline std::int32_t RetrieveBindingFromContainer(hkRootLevelContainer& a_container, hkaAnimationBinding*& a_binding, const char* a_name)
 		{
 			using func_t = decltype(&RetrieveBindingFromContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(517701, 2258079) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(517701, 2258079) };  // VR: checked
 			return func(a_container, a_binding, a_name);
 		}
 
@@ -400,7 +400,7 @@ namespace RE
 		inline void ConvertAnimationAnnotations(const BSTHashMap<BSFixedString, std::int32_t>& a_eventIDs, hkbAnimationBindingWithTriggers& a_binding, const char* a_clip, const char* a_graph)
 		{
 			using func_t = decltype(&ConvertAnimationAnnotations);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1225653, 2258077) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1225653, 2258077) };  // VR: checked
 			return func(a_eventIDs, a_binding, a_clip, a_graph);
 		}
 
@@ -416,7 +416,7 @@ namespace RE
 			[[nodiscard]] hkbNode* Next()
 			{
 				using func_t = decltype(&GraphTraverser::Next);
-				static REL::Relocation<func_t> func{ REL::RelocationID(849404, 2258082) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(849404, 2258082) };  // VR: checked
 				return func(this);
 			}
 
@@ -434,7 +434,7 @@ namespace RE
 	inline void AddStateMachineTemplateToMap(BSTHashMap<std::uint16_t, hkbStateMachine*>& a_map, hkPointerMap<std::uint16_t, hkbStateMachine*>& a_templates)
 	{
 		using func_t = decltype(&AddStateMachineTemplateToMap);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1160523, 2257984) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(1160523, 2257984) };  // VR: checked
 		return func(a_map, a_templates);
 	}
 
@@ -446,7 +446,7 @@ namespace RE
 	inline bool LoadIdle(const BSFixedString& a_name, void* a_handle)
 	{
 		using func_t = decltype(&LoadIdle);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1500522, 2257464) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(1500522, 2257464) };  // VR: checked
 		return func(a_name, a_handle);
 	}
 
@@ -461,7 +461,7 @@ namespace RE
 		[[nodiscard]] inline BShkbAnimationGraph* GetGraphFromContext(const hkbContext& a_context)
 		{
 			using func_t = decltype(&GetGraphFromContext);
-			static REL::Relocation<func_t> func{ REL::RelocationID(675502, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(675502, 0) };  // VR: checked
 			return func(a_context);
 		}
 	}

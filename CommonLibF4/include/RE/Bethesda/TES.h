@@ -200,7 +200,7 @@ namespace RE
 		void UpdateMultiBoundVisibility(BSCullingProcess* a_cullingProcess)
 		{
 			using func_t = decltype(&TES::UpdateMultiBoundVisibility);
-			static REL::Relocation<func_t> func{ REL::VariantID(1281872, 2192134, 0xFE100) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1281872, 2192134, 0xFE100) };  // VR: checked
 			return func(this, a_cullingProcess);
 		}
 
@@ -252,7 +252,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetExteriorBufferSize()
 		{
 			using func_t = decltype(&TES::GetExteriorBufferSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(185983, 2192113) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(185983, 2192113) };  // VR: checked
 			return func();
 		}
 
@@ -262,7 +262,7 @@ namespace RE
 		void PurgeBufferedCells()
 		{
 			using func_t = decltype(&TES::PurgeBufferedCells);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1075115, 2192036) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1075115, 2192036) };  // VR: checked
 			return func(this);
 		}
 
@@ -296,7 +296,7 @@ namespace RE
 		void SetWorldSpace(TESWorldSpace* a_world, bool a_initPositionVars)
 		{
 			using func_t = decltype(&TES::SetWorldSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1217659, 2192046) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1217659, 2192046) };  // VR: checked
 			return func(this, a_world, a_initPositionVars);
 		}
 
@@ -316,7 +316,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetInteriorBufferSize()
 		{
 			using func_t = decltype(&TES::GetInteriorBufferSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(624672, 2192114) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(624672, 2192114) };  // VR: checked
 			return func();
 		}
 
@@ -326,7 +326,7 @@ namespace RE
 		[[nodiscard]] static BSTArray<TESObjectCELL*>* QTransitionCellA()
 		{
 			using func_t = decltype(&TES::QTransitionCellA);
-			static REL::Relocation<func_t> func{ REL::VariantID(1063195, 2192115, 0xFCEF0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1063195, 2192115, 0xFCEF0) };  // VR: checked
 			return func();
 		}
 
@@ -346,7 +346,7 @@ namespace RE
 		void DetachGridCells()
 		{
 			using func_t = decltype(&TES::DetachGridCells);
-			static REL::Relocation<func_t> func{ REL::VariantID(98738, 2192160, 0x100110) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(98738, 2192160, 0x100110) };  // VR: checked
 			return func(this);
 		}
 
@@ -357,7 +357,7 @@ namespace RE
 		void QueueReferencesForAttachedCells()
 		{
 			using func_t = decltype(&TES::QueueReferencesForAttachedCells);
-			static REL::Relocation<func_t> func{ REL::RelocationID(358322, 2192116) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(358322, 2192116) };  // VR: checked
 			return func(this);
 		}
 
@@ -378,7 +378,7 @@ namespace RE
 		void UpdateCellAnimations(BSJobs::JobList* a_jobs)
 		{
 			using func_t = decltype(&TES::UpdateCellAnimations);
-			static REL::Relocation<func_t> func{ REL::VariantID(480366, 2192029, 0xF6860) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(480366, 2192029, 0xF6860) };  // VR: checked
 			return func(this, a_jobs);
 		}
 
@@ -418,7 +418,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetMaterialType(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&TES::GetMaterialType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(480596, 2192081) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(480596, 2192081) };  // VR: checked
 			return func(this, a_position);
 		}
 
@@ -472,7 +472,7 @@ namespace RE
 		void LoadInterior(TESObjectCELL* a_cell, const NiPoint3* a_position)
 		{
 			using func_t = decltype(&TES::LoadInterior);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1096651, 2192047) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1096651, 2192047) };  // VR: checked
 			return func(this, a_cell, a_position);
 		}
 
@@ -482,7 +482,7 @@ namespace RE
 		void LeaveInterior(const NiPoint3* a_position)
 		{
 			using func_t = decltype(&TES::LeaveInterior);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1386854, 2192048) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1386854, 2192048) };  // VR: checked
 			return func(this, a_position);
 		}
 
@@ -501,7 +501,7 @@ namespace RE
 		void HandleQueuedLoadedAreaShift()
 		{
 			using func_t = decltype(&TES::HandleQueuedLoadedAreaShift);
-			static REL::Relocation<func_t> func{ REL::VariantID(431181, 2192025, 0xF5DE0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(431181, 2192025, 0xF5DE0) };  // VR: checked
 			return func(this);
 		}
 

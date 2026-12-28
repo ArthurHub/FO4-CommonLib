@@ -151,7 +151,7 @@ namespace RE
 		static hknpPhysicsSystemData* ScaleSystem(hknpPhysicsSystemData& a_out, const hknpPhysicsSystemData& a_in, const hkSimdFloat32& a_scale)
 		{
 			using func_t = decltype(&hknpPhysicsSystemData::ScaleSystem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1350542, 2278059) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1350542, 2278059) };  // VR: checked
 			return func(a_out, a_in, a_scale);
 		}
 	};

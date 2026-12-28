@@ -68,7 +68,7 @@ namespace RE
 		[[nodiscard]] inline float GetEquippedArmorDamageResistance(const Actor& a_actor, const ActorValueInfo* a_info)
 		{
 			using func_t = decltype(&ActorUtils::GetEquippedArmorDamageResistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1204866, 2227189) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1204866, 2227189) };  // VR: checked
 			return func(a_actor, a_info);
 		}
 
@@ -177,7 +177,7 @@ namespace RE
 		[[nodiscard]] inline bool ShouldRedressForObject(Actor& a_actor, TESBoundObject& a_object)
 		{
 			using func_t = decltype(&ShouldRedressForObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(987365, 2227201) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(987365, 2227201) };  // VR: checked
 			return func(a_actor, a_object);
 		}
 

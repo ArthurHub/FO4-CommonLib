@@ -214,7 +214,7 @@ namespace RE
 		[[nodiscard]] float GetPlayerUpdateMult()
 		{
 			using func_t = decltype(&VATS::GetPlayerUpdateMult);
-			static REL::Relocation<func_t> func{ REL::RelocationID(767429, 2237202) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(767429, 2237202) };  // VR: checked
 			return func(this);
 		}
 
@@ -234,7 +234,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetQueuedTargetCountUnique()
 		{
 			using func_t = decltype(&VATS::GetQueuedTargetCountUnique);
-			static REL::Relocation<func_t> func{ REL::RelocationID(80708, 2237185) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(80708, 2237185) };  // VR: checked
 			return func(this);
 		}
 
@@ -264,7 +264,7 @@ namespace RE
 		void SetMode(VATS_MODE_ENUM a_mode)
 		{
 			using func_t = decltype(&VATS::SetMode);
-			static REL::Relocation<func_t> func{ REL::VariantID(602086, 2237182, 0x1064F60) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(602086, 2237182, 0x1064F60) };  // VR: checked
 			return func(this, a_mode);
 		}
 
@@ -294,7 +294,7 @@ namespace RE
 		[[nodiscard]] float GetUpdateMult(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&VATS::GetUpdateMult);
-			static REL::Relocation<func_t> func{ REL::VariantID(819285, 2237204, 0x1067470) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(819285, 2237204, 0x1067470) };  // VR: checked
 			return func(this, a_ref);
 		}
 
@@ -500,7 +500,7 @@ namespace RE
 		inline void Enable(bool a_white, bool a_unk2)
 		{
 			using func_t = decltype(&Enable);
-			static REL::Relocation<func_t> func{ REL::VariantID(499745, 2194803, 0x1F5C70) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(499745, 2194803, 0x1F5C70) };  // VR: checked
 			return func(a_white, a_unk2);
 		}
 
@@ -510,7 +510,7 @@ namespace RE
 		inline void Disable(bool a_clearTargets)
 		{
 			using func_t = decltype(&Disable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(845361, 2194804) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(845361, 2194804) };  // VR: checked
 			return func(a_clearTargets);
 		}
 
@@ -540,7 +540,7 @@ namespace RE
 		inline void ClearTargets()
 		{
 			using func_t = decltype(&ClearTargets);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1415367, 2194809) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1415367, 2194809) };  // VR: checked
 			return func();
 		}
 

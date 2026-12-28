@@ -178,7 +178,7 @@ namespace RE
 		static void TaskUnpackFunc(BSPackedTask& a_task)
 		{
 			using func_t = decltype(&TaskQueueInterface::TaskUnpackFunc);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1546751, 2229323) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1546751, 2229323) };  // VR: checked
 			return func(a_task);
 		}
 
@@ -208,7 +208,7 @@ namespace RE
 		void QueueSyncPowerArmorFurnitureVisuals(TESObjectREFR* a_furniture, bool a_force3DUpdate, BGSInventoryItem* a_tempItemToAdd, bool a_hideCore, bool a_unk5)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueSyncPowerArmorFurnitureVisuals);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1437924, 2229293) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1437924, 2229293) };  // VR: checked
 			return func(this, a_furniture, a_force3DUpdate, a_tempItemToAdd, a_hideCore, a_unk5);
 		}
 
@@ -259,7 +259,7 @@ namespace RE
 		void QueueActorHitMe(Actor* a_target, HitData& a_hit)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueActorHitMe);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1142570, 2229193) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1142570, 2229193) };  // VR: checked
 			return func(this, a_target, a_hit);
 		}
 
@@ -342,7 +342,7 @@ namespace RE
 		void QueueActorReactToAttack(Actor* a_actor, Actor* a_attacker, const BGSObjectInstance* a_weapon, EffectItem* a_effect)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueActorReactToAttack);
-			static REL::Relocation<func_t> func{ REL::VariantID(302072, 2229308, 0xDB00C0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(302072, 2229308, 0xDB00C0) };  // VR: checked
 			return func(this, a_actor, a_attacker, a_weapon, a_effect);
 		}
 

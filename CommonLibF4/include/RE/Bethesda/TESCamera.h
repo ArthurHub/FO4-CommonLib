@@ -505,7 +505,7 @@ namespace RE
 		[[nodiscard]] float GetDefaultFOV() const
 		{
 			using func_t = decltype(&PlayerCamera::GetDefaultFOV);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1287375, 2248397) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1287375, 2248397) };  // VR: checked
 			return func(this);
 		}
 
@@ -564,7 +564,7 @@ namespace RE
 		void StopAutoVanityMode()
 		{
 			using func_t = decltype(&PlayerCamera::StopAutoVanityMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(760254, 2248418) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(760254, 2248418) };  // VR: checked
 			return func(this);
 		}
 
@@ -585,7 +585,7 @@ namespace RE
 		[[nodiscard]] bool AllowCharacterRotation()
 		{
 			using func_t = decltype(&PlayerCamera::AllowCharacterRotation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(535441, 2248414) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(535441, 2248414) };  // VR: checked
 			return func(this);
 		}
 
@@ -628,7 +628,7 @@ namespace RE
 		void ProcessWeaponDrawnChange(bool a_drawn)
 		{
 			using func_t = decltype(&PlayerCamera::ProcessWeaponDrawnChange);
-			static REL::Relocation<func_t> func{ REL::VariantID(368524, 2248406, 0x12CECF0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(368524, 2248406, 0x12CECF0) };  // VR: checked
 			return func(this, a_drawn);
 		}
 
@@ -639,7 +639,7 @@ namespace RE
 		void RestoreCollidedActorFade()
 		{
 			using func_t = decltype(&PlayerCamera::RestoreCollidedActorFade);
-			static REL::Relocation<func_t> func{ REL::RelocationID(527688, 2248410) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(527688, 2248410) };  // VR: checked
 			return func(this);
 		}
 
@@ -705,7 +705,7 @@ namespace RE
 		void UpdateCameraHeading()
 		{
 			using func_t = decltype(&PlayerCamera::UpdateCameraHeading);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1360289, 2248338) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1360289, 2248338) };  // VR: checked
 			return func(this);
 		}
 
@@ -723,7 +723,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&PlayerCamera::SaveGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(168565, 2248411, 0x12CEEF0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(168565, 2248411, 0x12CEEF0) };  // VR: checked
 			return func(this, a_buffer);
 		}
 
@@ -734,7 +734,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&PlayerCamera::LoadGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(617926, 2248412, 0x12CF4E0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(617926, 2248412, 0x12CF4E0) };  // VR: checked
 			return func(this, a_buffer);
 		}
 
@@ -745,7 +745,7 @@ namespace RE
 		void Revert(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&PlayerCamera::Revert);
-			static REL::Relocation<func_t> func{ REL::VariantID(44384, 2248413, 0x12CF910) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(44384, 2248413, 0x12CF910) };  // VR: checked
 			return func(this, a_buffer);
 		}
 
@@ -757,7 +757,7 @@ namespace RE
 		void MovePhysicsBodyToWorld(TESObjectCELL* a_oldCell, TESObjectCELL* a_newCell)
 		{
 			using func_t = decltype(&PlayerCamera::MovePhysicsBodyToWorld);
-			static REL::Relocation<func_t> func{ REL::VariantID(758667, 2248395, 0x12CE290) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(758667, 2248395, 0x12CE290) };  // VR: checked
 			return func(this, a_oldCell, a_newCell);
 		}
 
@@ -768,7 +768,7 @@ namespace RE
 		void UpdateCameraRigidBodyPos()
 		{
 			using func_t = decltype(&PlayerCamera::UpdateCameraRigidBodyPos);
-			static REL::Relocation<func_t> func{ REL::RelocationID(516861, 2248396) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(516861, 2248396) };  // VR: checked
 			return func(this);
 		}
 
@@ -778,7 +778,7 @@ namespace RE
 		void Force1stPerson()
 		{
 			using func_t = decltype(&PlayerCamera::Force1stPerson);
-			static REL::Relocation<func_t> func{ REL::RelocationID(110083, 2248340) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(110083, 2248340) };  // VR: checked
 			return func(this);
 		}
 
@@ -788,7 +788,7 @@ namespace RE
 		void Force3rdPerson()
 		{
 			using func_t = decltype(&PlayerCamera::Force3rdPerson);
-			static REL::Relocation<func_t> func{ REL::RelocationID(162201, 2248348) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(162201, 2248348) };  // VR: checked
 			return func(this);
 		}
 
@@ -898,7 +898,7 @@ namespace RE
 		void UpdateCamera()
 		{
 			using func_t = decltype(&PlayerCamera::UpdateCamera);
-			static REL::Relocation<func_t> func{ REL::VariantID(779851, 2248327, 0x12CB4E0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(779851, 2248327, 0x12CB4E0) };  // VR: checked
 			return func(this);
 		}
 
@@ -1132,7 +1132,7 @@ namespace RE
 	inline void ShakeCamera(float a_strength, const NiPoint3& a_source, float a_duration, float a_distanceMult)
 	{
 		using func_t = decltype(&ShakeCamera);
-		static REL::Relocation<func_t> func{ REL::RelocationID(758209, 2214730) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(758209, 2214730) };  // VR: checked
 		return func(a_strength, a_source, a_duration, a_distanceMult);
 	}
 

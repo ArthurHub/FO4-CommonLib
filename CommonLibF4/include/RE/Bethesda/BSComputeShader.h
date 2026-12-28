@@ -27,7 +27,7 @@ namespace RE
 		void LoadTechniquesFromStream(BSIStream* a_stream)
 		{
 			using func_t = decltype(&BSComputeShader::LoadTechniquesFromStream);
-			static REL::Relocation<func_t> func{ REL::RelocationID(166975, 2319682) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(166975, 2319682) };  // VR: checked
 			return func(this, a_stream);
 		}
 

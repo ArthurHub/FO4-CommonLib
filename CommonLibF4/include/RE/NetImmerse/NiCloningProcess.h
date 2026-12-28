@@ -31,7 +31,7 @@ namespace RE
 		 */
 		[[nodiscard]] static char& GetDefaultAppendChar()
 		{
-			static REL::Relocation<char*> data{ REL::RelocationID(1412389, 2666440) };  // VR: tested
+			static REL::Relocation<char*> data{ REL::RelocationID(1412389, 2666440) };  // VR: checked
 			return *data;
 		}
 

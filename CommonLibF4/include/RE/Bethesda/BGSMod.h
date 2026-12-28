@@ -238,7 +238,7 @@ namespace RE::BGSMod
 			TESObjectMISC* GetLooseMod()
 			{
 				using func_t = decltype(&Mod::GetLooseMod);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1359613, 2197514) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(1359613, 2197514) };  // VR: checked
 				return func(this);
 			}
 
@@ -277,7 +277,7 @@ namespace RE::BGSMod
 			[[nodiscard]] static std::uint8_t CalculateModRank(TESForm* a_object, Mod& a_mod, const INSTANCE_FILTER& a_filter, bool a_epic)
 			{
 				using func_t = decltype(&Mod::CalculateModRank);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1021923, 2197525) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(1021923, 2197525) };  // VR: checked
 				return func(a_object, a_mod, a_filter, a_epic);
 			}
 
@@ -287,7 +287,7 @@ namespace RE::BGSMod
 			[[nodiscard]] BGSTypedKeywordValueArray<KeywordType::kModAssociation>* GetModAssociationArray()
 			{
 				using func_t = decltype(&Mod::GetModAssociationArray);
-				static REL::Relocation<func_t> func{ REL::RelocationID(698469, 2197534) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(698469, 2197534) };  // VR: checked
 				return func(this);
 			}
 
@@ -374,7 +374,7 @@ namespace RE::BGSMod
 			void Load(TESFile* a_file)
 			{
 				using func_t = decltype(&Items::Load);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1159322, 2189241) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(1159322, 2189241) };  // VR: checked
 				return func(this, a_file);
 			}
 
@@ -393,7 +393,7 @@ namespace RE::BGSMod
 			static bool CreateInstanceDataForReference(TESObjectREFR* a_ref, const INSTANCE_FILTER* a_filter, bool a_useDefault)
 			{
 				using func_t = decltype(&Items::CreateInstanceDataForReference);
-				static REL::Relocation<func_t> func{ REL::RelocationID(67834, 2189243) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(67834, 2189243) };  // VR: checked
 				return func(a_ref, a_filter, a_useDefault);
 			}
 

@@ -192,7 +192,7 @@ namespace RE
 		void ResetSpeechChallengeInfo()
 		{
 			using func_t = decltype(&BGSSceneActionPlayerDialogue::ResetSpeechChallengeInfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1102187, 2196818) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1102187, 2196818) };  // VR: checked
 			return func(this);
 		}
 	};
@@ -275,7 +275,7 @@ namespace RE
 	inline void EvaluateSpeechChallengeText(TESTopicInfo* a_info, std::uint8_t a_index, TESTopicInfo* a_challenge, TESQuest* a_quest)
 	{
 		using func_t = decltype(&EvaluateSpeechChallengeText);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1351129, 2196828) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(1351129, 2196828) };  // VR: checked
 		return func(a_info, a_index, a_challenge, a_quest);
 	}
 }

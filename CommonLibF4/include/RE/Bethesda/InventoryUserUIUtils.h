@@ -73,7 +73,7 @@ namespace RE
 		[[nodiscard]] inline bool IsValidItem(const BGSInventoryItem& a_item, std::uint32_t a_stackID)
 		{
 			using func_t = decltype(&IsValidItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1567424, 2222621) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1567424, 2222621) };  // VR: checked
 			return func(a_item, a_stackID);
 		}
 	}
@@ -129,7 +129,7 @@ namespace RE
 		[[nodiscard]] inline bool HasRequiredInventoryForCraftingMenu(TESObjectREFR* a_furniture)
 		{
 			using func_t = decltype(&HasRequiredInventoryForCraftingMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(639634, 2249717) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(639634, 2249717) };  // VR: checked
 			return func(a_furniture);
 		}
 
@@ -147,7 +147,7 @@ namespace RE
 		inline void PlayMenuSoundDescriptor(BGSSoundDescriptorForm* a_sound, bool a_useUIOutput)
 		{
 			using func_t = decltype(&PlayMenuSoundDescriptor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(602685, 2249708) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(602685, 2249708) };  // VR: checked
 			return func(a_sound, a_useUIOutput);
 		}
 
@@ -219,7 +219,7 @@ namespace RE
 		inline void SetScreenPickGeometry(BSGeometry* a_screen)
 		{
 			using func_t = decltype(&SetScreenPickGeometry);
-			static REL::Relocation<func_t> func{ REL::VariantID(1458975, 2249729, 0x1346630) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1458975, 2249729, 0x1346630) };  // VR: checked
 			return func(a_screen);
 		}
 
@@ -230,7 +230,7 @@ namespace RE
 		inline bool PickScreen(NiCamera* a_camera, bool a_firstPerson, float a_screenThickness, float a_refractStrength)
 		{
 			using func_t = decltype(&PickScreen);
-			static REL::Relocation<func_t> func{ REL::VariantID(315374, 2249730, 0x1346640) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(315374, 2249730, 0x1346640) };  // VR: checked
 			return func(a_camera, a_firstPerson, a_screenThickness, a_refractStrength);
 		}
 
@@ -265,7 +265,7 @@ namespace RE
 		inline float GetEffectHPGain(MagicItem* a_item, EffectItem* a_effect, float a_elapsedTime)
 		{
 			using func_t = decltype(&GetEffectHPGain);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1406687, 2249725) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1406687, 2249725) };  // VR: checked
 			return func(a_item, a_effect, a_elapsedTime);
 		}
 	}

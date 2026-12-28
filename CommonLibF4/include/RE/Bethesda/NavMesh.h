@@ -352,7 +352,7 @@ namespace RE
 		void Read(BSPathingStreamRead& a_src)
 		{
 			using func_t = decltype(&BSNavmeshGrid::Read);
-			static REL::Relocation<func_t> func{ REL::RelocationID(456726, 2302219) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(456726, 2302219) };  // VR: checked
 			return func(this, a_src);
 		}
 
@@ -562,7 +562,7 @@ namespace RE
 		[[nodiscard]] std::uint16_t GetCoverIndexForEdge(std::uint16_t a_triangle, std::int32_t a_edge) const
 		{
 			using func_t = decltype(&BSNavmesh::GetCoverIndexForEdge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(405868, 2300996) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(405868, 2300996) };  // VR: checked
 			return func(this, a_triangle, a_edge);
 		}
 
@@ -571,7 +571,7 @@ namespace RE
 		[[nodiscard]] bool IsCoverEdgeDynamic(std::uint16_t a_coverIndex) const
 		{
 			using func_t = decltype(&BSNavmesh::IsCoverEdgeDynamic);
-			static REL::Relocation<func_t> func{ REL::RelocationID(910541, 2301001) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(910541, 2301001) };  // VR: checked
 			return func(this, a_coverIndex);
 		}
 
@@ -886,7 +886,7 @@ namespace RE
 		[[nodiscard]] NiPoint3 GetClosestVertex(std::uint16_t a_triangle, std::uint16_t a_otherTriangle) const
 		{
 			using func_t = decltype(&BSNavmesh::GetClosestVertex);
-			static REL::Relocation<func_t> func{ REL::VariantID(703242, 2301038, 0x253C0C0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(703242, 2301038, 0x253C0C0) };  // VR: checked
 			return func(this, a_triangle, a_otherTriangle);
 		}
 
@@ -1322,7 +1322,7 @@ namespace RE
 		void FindInterectingEdge2(BSNavMeshInternal::FIEResult& a_result, std::uint16_t a_triangle, std::int32_t a_edge, const NiPoint3& a_from, const NiPoint3& a_to)
 		{
 			using func_t = decltype(&BSNavmesh::FindInterectingEdge2);
-			static REL::Relocation<func_t> func{ REL::RelocationID(553284, 2301061) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(553284, 2301061) };  // VR: checked
 			return func(this, a_result, a_triangle, a_edge, a_from, a_to);
 		}
 

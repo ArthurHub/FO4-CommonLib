@@ -37,7 +37,7 @@ namespace RE
 		[[nodiscard]] bool GetClipInformation(const SubgraphIdentifier& a_subgraph, const BSFixedString& a_clip, const BSFixedString& a_variation, AnimationClipData& a_data)
 		{
 			using func_t = bool (*)(AnimationClipDataSingleton*, const SubgraphIdentifier&, const BSFixedString&, const BSFixedString&, AnimationClipData&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1039027, 2256735) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1039027, 2256735) };  // VR: checked
 			return func(this, a_subgraph, a_clip, a_variation, a_data);
 		}
 
@@ -47,7 +47,7 @@ namespace RE
 		[[nodiscard]] bool GetClipInformation(const SubgraphIdentifier& a_subgraph, const BSFixedString& a_clip, AnimationClipData& a_data)
 		{
 			using func_t = bool (*)(AnimationClipDataSingleton*, const SubgraphIdentifier&, const BSFixedString&, AnimationClipData&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(254964, 2256734) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(254964, 2256734) };  // VR: checked
 			return func(this, a_subgraph, a_clip, a_data);
 		}
 
@@ -69,7 +69,7 @@ namespace RE
 		static void ForEachImportantEventData(const BSFixedString& a_animation, IAnimationEventDataForEachFunctor& a_functor)
 		{
 			using func_t = decltype(&AnimationEventLookupSingleton::ForEachImportantEventData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(744630, 2188799) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(744630, 2188799) };  // VR: checked
 			return func(a_animation, a_functor);
 		}
 	};

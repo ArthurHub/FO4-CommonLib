@@ -66,7 +66,7 @@ namespace RE
 		void UpdateForManager(const BSTSmartPointer<BSAnimationGraphManager>& a_manager)
 		{
 			using func_t = decltype(&AnimationFileManagerSingleton::UpdateForManager);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1402044, 2257431) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1402044, 2257431) };  // VR: checked
 			return func(this, a_manager);
 		}
 	};

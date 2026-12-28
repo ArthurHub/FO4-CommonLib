@@ -112,7 +112,7 @@ namespace RE
 		bool OpenBink(PlaybackSettings& a_settings)
 		{
 			using func_t = decltype(&Movie::OpenBink);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1435418, 2300583) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1435418, 2300583) };  // VR: checked
 			return func(this, a_settings);
 		}
 
@@ -123,7 +123,7 @@ namespace RE
 		bool LoadBink(PlaybackSettings& a_settings)
 		{
 			using func_t = decltype(&Movie::LoadBink);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1235476, 2300584) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1235476, 2300584) };  // VR: checked
 			return func(this, a_settings);
 		}
 
@@ -133,7 +133,7 @@ namespace RE
 		bool Update(bool a_forceContinue, bool a_skipClear)
 		{
 			using func_t = decltype(&Movie::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(783050, 2300585) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(783050, 2300585) };  // VR: checked
 			return func(this, a_forceContinue, a_skipClear);
 		}
 
@@ -144,7 +144,7 @@ namespace RE
 		void SetupAudioHandler(std::uint32_t a_track)
 		{
 			using func_t = decltype(&Movie::SetupAudioHandler);
-			static REL::Relocation<func_t> func{ REL::RelocationID(633128, 2300553) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(633128, 2300553) };  // VR: checked
 			return func(this, a_track);
 		}
 
@@ -297,7 +297,7 @@ namespace RE
 		bool Update()
 		{
 			using func_t = decltype(&MoviePlayer::Update);
-			static REL::Relocation<func_t> func{ REL::VariantID(830178, 2300560, 0x250E1F0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(830178, 2300560, 0x250E1F0) };  // VR: checked
 			return func(this);
 		}
 

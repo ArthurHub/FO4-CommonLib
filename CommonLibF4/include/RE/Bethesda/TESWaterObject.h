@@ -124,7 +124,7 @@ namespace RE
 		bool Update()
 		{
 			using func_t = decltype(&TESWaterReflections::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(907876, 2213919) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(907876, 2213919) };  // VR: checked
 			return func(this);
 		}
 

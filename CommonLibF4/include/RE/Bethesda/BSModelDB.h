@@ -201,7 +201,7 @@ namespace RE
 		[[nodiscard]] BSResource::ErrorCode AddRequest(const char* a_path, const DBTraits::ArgsType& a_args)
 		{
 			using func_t = decltype(&QueuedHandles::AddRequest);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1436314, 2275160) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1436314, 2275160) };  // VR: checked
 			return func(this, a_path, a_args);
 		}
 	};
@@ -216,7 +216,7 @@ namespace RE
 		[[nodiscard]] inline BSResource::ErrorCode AddRequest(QueuedHandles* a_task, const char* a_path, const BSModelDB::DBTraits::ArgsType& a_args)
 		{
 			using func_t = decltype(&AddRequest);
-			static REL::Relocation<func_t> func{ REL::VariantID(838348, 2199257, 0x342BA0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(838348, 2199257, 0x342BA0) };  // VR: checked
 			return func(a_task, a_path, a_args);
 		}
 	}
@@ -239,7 +239,7 @@ namespace RE
 			void AddRequest(TESModel* a_model, const BSModelDB::DBTraits::ArgsType& a_args)
 			{
 				using func_t = decltype(&TESQueuedHandles::AddRequest);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1227170, 2192612) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(1227170, 2192612) };  // VR: checked
 				return func(this, a_model, a_args);
 			}
 		};

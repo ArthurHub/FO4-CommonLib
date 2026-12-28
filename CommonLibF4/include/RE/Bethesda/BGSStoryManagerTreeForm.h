@@ -175,7 +175,7 @@ namespace RE
 		void Resolve(bool a_alwaysPass)
 		{
 			using func_t = decltype(&TESQuestStageItem::Resolve);
-			static REL::Relocation<func_t> func{ REL::RelocationID(835423, 2208070) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(835423, 2208070) };  // VR: checked
 			return func(this, a_alwaysPass);
 		}
 
@@ -590,14 +590,14 @@ namespace RE
 		[[nodiscard]] static bool IsFormReserved(std::uint32_t a_formID)
 		{
 			using func_t = decltype(&TESQuest::IsFormReserved);
-			static REL::Relocation<func_t> func{ REL::RelocationID(642907, 2207803) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(642907, 2207803) };  // VR: checked
 			return func(a_formID);
 		}
 
 		/**
 		 * The address of LoadAllChildDataForAllQuests, for a hook (FalloutVRESL hooks it on VR).
 		 */
-		static constexpr REL::RelocationID LoadAllChildDataForAllQuestsID{ 1214813, 2207829 };  // VR: tested
+		static constexpr REL::RelocationID LoadAllChildDataForAllQuestsID{ 1214813, 2207829 };  // VR: checked
 
 		/**
 		 * Loads the child data (dialogue) of every quest from the plugins. The engine calls it while it loads the data;
@@ -801,7 +801,7 @@ namespace RE
 		static void ClearConditionalAliasStateData()
 		{
 			using func_t = decltype(&TESQuest::ClearConditionalAliasStateData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(713533, 2207818) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(713533, 2207818) };  // VR: checked
 			return func();
 		}
 
@@ -857,7 +857,7 @@ namespace RE
 		[[nodiscard]] bool IsSafeToFreeInfos()
 		{
 			using func_t = decltype(&TESQuest::IsSafeToFreeInfos);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1523655, 2207834) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1523655, 2207834) };  // VR: checked
 			return func(this);
 		}
 
@@ -890,7 +890,7 @@ namespace RE
 		void ReserveAliasedForms(bool a_reserve)
 		{
 			using func_t = decltype(&TESQuest::ReserveAliasedForms);
-			static REL::Relocation<func_t> func{ REL::RelocationID(974259, 2207805) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(974259, 2207805) };  // VR: checked
 			return func(this, a_reserve);
 		}
 
@@ -977,7 +977,7 @@ namespace RE
 		void FinishedLoadingQuestReferences()
 		{
 			using func_t = decltype(&TESQuest::FinishedLoadingQuestReferences);
-			static REL::Relocation<func_t> func{ REL::VariantID(811172, 2207833, 0x5C9420) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(811172, 2207833, 0x5C9420) };  // VR: checked
 			return func(this);
 		}
 
@@ -988,7 +988,7 @@ namespace RE
 		void LoadAllChildDataFromFile(TESFile* a_file, BSScrapArray<TESForm*>& a_forms)
 		{
 			using func_t = decltype(&TESQuest::LoadAllChildDataFromFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(520558, 2207831) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(520558, 2207831) };  // VR: checked
 			return func(this, a_file, a_forms);
 		}
 
@@ -1000,7 +1000,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle FindRefsForAlias(BGSRefAlias* a_alias, BSTSmallArray<ObjectRefHandle>* a_refs, BGSStoryEvent* a_event, PeriodicUpdateTimer* a_timer, bool& a_timedOut)
 		{
 			using func_t = decltype(&TESQuest::FindRefsForAlias);
-			static REL::Relocation<func_t> func{ REL::RelocationID(771548, 2207851) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(771548, 2207851) };  // VR: checked
 			return func(this, a_alias, a_refs, a_event, a_timer, a_timedOut);
 		}
 
@@ -1091,7 +1091,7 @@ namespace RE
 		void ClearCachedTextDataOnAliases()
 		{
 			using func_t = void (*)(void*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1535486, 2207874) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1535486, 2207874) };  // VR: checked
 			return func(REL::Module::IsNG() ? static_cast<void*>(std::addressof(aliases)) : this);
 		}
 
@@ -1101,7 +1101,7 @@ namespace RE
 		void ClearPartialAliasFill()
 		{
 			using func_t = decltype(&TESQuest::ClearPartialAliasFill);
-			static REL::Relocation<func_t> func{ REL::RelocationID(835279, 2207788) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(835279, 2207788) };  // VR: checked
 			return func(this);
 		}
 
@@ -1112,7 +1112,7 @@ namespace RE
 		[[nodiscard]] bool FillAliases(BGSStoryEvent* a_event, PeriodicUpdateTimer* a_timer, bool* a_timedOut)
 		{
 			using func_t = decltype(&TESQuest::FillAliases);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1252688, 2207786) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1252688, 2207786) };  // VR: checked
 			return func(this, a_event, a_timer, a_timedOut);
 		}
 
@@ -1123,7 +1123,7 @@ namespace RE
 		[[nodiscard]] bool VisitMatchingInfos(GetAllMatchingInfosFunctor& a_functor)
 		{
 			using func_t = decltype(&TESQuest::VisitMatchingInfos);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1242216, 2207828) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1242216, 2207828) };  // VR: checked
 			return func(this, a_functor);
 		}
 
@@ -1133,7 +1133,7 @@ namespace RE
 		void SetWantDormant(bool a_dormant)
 		{
 			using func_t = decltype(&TESQuest::SetWantDormant);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1449641, 2207728) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1449641, 2207728) };  // VR: checked
 			return func(this, a_dormant);
 		}
 
@@ -1143,7 +1143,7 @@ namespace RE
 		void ShutDown()
 		{
 			using func_t = decltype(&TESQuest::ShutDown);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1438949, 2207785) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438949, 2207785) };  // VR: checked
 			return func(this);
 		}
 
@@ -1153,7 +1153,7 @@ namespace RE
 		void StartUp()
 		{
 			using func_t = decltype(&TESQuest::StartUp);
-			static REL::Relocation<func_t> func{ REL::RelocationID(710337, 2207784) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(710337, 2207784) };  // VR: checked
 			return func(this);
 		}
 
@@ -1321,7 +1321,7 @@ namespace RE
 		void AddQuestToTopicArrays(TESQuest& a_quest)
 		{
 			using func_t = decltype(&BGSStoryTeller::AddQuestToTopicArrays);
-			static REL::Relocation<func_t> func{ REL::RelocationID(172929, 2214221) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(172929, 2214221) };  // VR: checked
 			return func(this, a_quest);
 		}
 

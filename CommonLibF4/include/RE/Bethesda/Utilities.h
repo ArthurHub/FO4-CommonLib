@@ -109,7 +109,7 @@ namespace RE
 		[[nodiscard]] inline bool FindValidNavmeshLocation(const BSPathingLocation& a_location, float a_radius, std::uint8_t a_traversal, BSPathingLocation& a_result)
 		{
 			using func_t = decltype(&FindValidNavmeshLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(783474, 2240643) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(783474, 2240643) };  // VR: checked
 			return func(a_location, a_radius, a_traversal, a_result);
 		}
 
@@ -153,7 +153,7 @@ namespace RE
 		[[nodiscard]] inline bool IsTargetWithinStrikeAngle(Actor* a_actor, TESObjectREFR* a_target, BGSAttackData* a_attack, float a_angle, float* a_difference, bool a_flag)
 		{
 			using func_t = decltype(&IsTargetWithinStrikeAngle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1347011, 2240613) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1347011, 2240613) };  // VR: checked
 			return func(a_actor, a_target, a_attack, a_angle, a_difference, a_flag);
 		}
 	};
@@ -195,7 +195,7 @@ namespace RE
 		[[nodiscard]] inline float GetAnimationMaxDuration(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&GetAnimationMaxDuration);
-			static REL::Relocation<func_t> func{ REL::RelocationID(177755, 2214279) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(177755, 2214279) };  // VR: checked
 			return func(a_ref);
 		}
 
@@ -205,7 +205,7 @@ namespace RE
 		[[nodiscard]] inline bool GetActiveContourFromHolder(IAnimationGraphManagerHolder& a_holder, BSTSmartPointer<AnimationSpeedContour>& a_contour)
 		{
 			using func_t = decltype(&GetActiveContourFromHolder);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1388221, 2214292) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1388221, 2214292) };  // VR: checked
 			return func(a_holder, a_contour);
 		}
 
@@ -237,7 +237,7 @@ namespace RE
 		[[nodiscard]] inline bool GetTimesForClipDataFromEvent(BSScrapArray<UtilsClipData>& a_clips, const BSFixedString& a_event, float& a_time, float& a_currentTime, bool a_relativeToCurrent)
 		{
 			using func_t = decltype(&GetTimesForClipDataFromEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(45902, 2214276) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(45902, 2214276) };  // VR: checked
 			return func(a_clips, a_event, a_time, a_currentTime, a_relativeToCurrent);
 		}
 	}
@@ -291,7 +291,7 @@ namespace RE
 		[[nodiscard]] bool RetrieveSubGraphData(std::uint32_t a_race, const SubgraphIdentifier& a_subgraph, BSFixedString& a_behavior, BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& a_paths)
 		{
 			using func_t = decltype(&BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1291992, 2188860) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1291992, 2188860) };  // VR: checked
 			return func(this, a_race, a_subgraph, a_behavior, a_paths);
 		}
 
@@ -404,7 +404,7 @@ namespace RE
 		[[nodiscard]] inline bool IsIdleLoading(TESObjectREFR& a_ref, const BSFixedString& a_file)
 		{
 			using func_t = decltype(&IsIdleLoading);
-			static REL::Relocation<func_t> func{ REL::RelocationID(686648, 2236391) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(686648, 2236391) };  // VR: checked
 			return func(a_ref, a_file);
 		}
 
@@ -435,7 +435,7 @@ namespace RE
 		inline void GatherAnimationSubGraph(Actor& a_actor, const BGSAnimationSubGraphDataSingleton::Role& a_role, BSScrapArray<IKeywordFormBase*>& a_keywords, BSTSmallArray<SubgraphIdentifier, 2>& a_subgraphs)
 		{
 			using func_t = decltype(&GatherAnimationSubGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(516584, 2236384) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(516584, 2236384) };  // VR: checked
 			return func(a_actor, a_role, a_keywords, a_subgraphs);
 		}
 
@@ -445,7 +445,7 @@ namespace RE
 		inline void ReleaseSubGraph(Actor& a_actor, BSTSmallArray<SubgraphHandle, 2>& a_handles, bool a_flag)
 		{
 			using func_t = decltype(&ReleaseSubGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(143557, 2236386) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(143557, 2236386) };  // VR: checked
 			return func(a_actor, a_handles, a_flag);
 		}
 

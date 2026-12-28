@@ -31,7 +31,7 @@ namespace RE
 		BSVisit::BSVisitControl UpdateRec(NiAVObject* a_object)
 		{
 			using func_t = decltype(&ProcessObjects::UpdateRec);
-			static REL::Relocation<func_t> func{ REL::RelocationID(145470, 2229528) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(145470, 2229528) };  // VR: checked
 			return func(this, a_object);
 		}
 

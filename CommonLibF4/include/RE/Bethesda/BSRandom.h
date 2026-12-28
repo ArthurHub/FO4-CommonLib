@@ -60,14 +60,14 @@ namespace RE
 		inline float Float(float a_min, float a_max)
 		{
 			using func_t = decltype(&BSRandom::Float);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1118937, 2267953) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1118937, 2267953) };  // VR: checked
 			return func(a_min, a_max);
 		}
 
 		inline float Float0To1()
 		{
 			using func_t = decltype(&BSRandom::Float0To1);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1025602, 2267954) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1025602, 2267954) };  // VR: checked
 			return func();
 		}
 

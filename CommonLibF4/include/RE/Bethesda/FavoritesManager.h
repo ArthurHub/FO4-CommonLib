@@ -91,7 +91,7 @@ namespace RE
 		void ClearCurrentAmmoCount()
 		{
 			using func_t = decltype(&FavoritesManager::ClearCurrentAmmoCount);
-			static REL::Relocation<func_t> func{ REL::VariantID(541959, 2248745, 0x12F2060) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(541959, 2248745, 0x12F2060) };  // VR: checked
 			return func(this);
 		}
 
@@ -112,7 +112,7 @@ namespace RE
 		void SetQuickkeyItem(InventoryInterface::Handle& a_item, BSTArray<std::uint32_t>& a_stackIDs, std::int32_t a_slot)
 		{
 			using func_t = decltype(&FavoritesManager::SetQuickkeyItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1405302, 2248747) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1405302, 2248747) };  // VR: checked
 			return func(this, a_item, a_stackIDs, a_slot);
 		}
 

@@ -103,7 +103,7 @@ namespace RE
 		void Update(const NiPoint3& a_position, const std::uint32_t& a_type, bool a_exteriorPreload)
 		{
 			using func_t = decltype(&BGSTerrainManager::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1011681, 2213602) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1011681, 2213602) };  // VR: checked
 			return func(this, a_position, a_type, a_exteriorPreload);
 		}
 
@@ -123,7 +123,7 @@ namespace RE
 		void SetNeedsImmediateUpdate(const std::int32_t& a_cellX, const std::int32_t& a_cellY)
 		{
 			using func_t = decltype(&BGSTerrainManager::SetNeedsImmediateUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(915544, 2213605) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(915544, 2213605) };  // VR: checked
 			return func(this, a_cellX, a_cellY);
 		}
 
@@ -193,7 +193,7 @@ namespace RE
 		[[nodiscard]] static TESWorldSpace* GetLODWorld(const TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&BGSTerrainManager::GetLODWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(391158, 2213626) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(391158, 2213626) };  // VR: checked
 			return func(a_cell);
 		}
 
@@ -266,7 +266,7 @@ namespace RE
 		void UpdateWaterVisibility(NiNode* a_water)
 		{
 			using func_t = decltype(&BGSTerrainNode::UpdateWaterVisibility);
-			static REL::Relocation<func_t> func{ REL::RelocationID(529133, 2213664) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(529133, 2213664) };  // VR: checked
 			return func(this, a_water);
 		}
 
@@ -276,7 +276,7 @@ namespace RE
 		void UpdateBlockVisibility()
 		{
 			using func_t = decltype(&BGSTerrainNode::UpdateBlockVisibility);
-			static REL::Relocation<func_t> func{ REL::RelocationID(62705, 2213665) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(62705, 2213665) };  // VR: checked
 			return func(this);
 		}
 
@@ -286,7 +286,7 @@ namespace RE
 		void BuildCellCache(BSScrapArray<TESObjectCELL*>& a_cells)
 		{
 			using func_t = decltype(&BGSTerrainNode::BuildCellCache);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1079398, 2213679) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1079398, 2213679) };  // VR: checked
 			return func(this, a_cells);
 		}
 
@@ -306,7 +306,7 @@ namespace RE
 		[[nodiscard]] float GetRangeSq(const NiPoint3& a_point)
 		{
 			using func_t = decltype(&BGSTerrainNode::GetRangeSq);
-			static REL::Relocation<func_t> func{ REL::RelocationID(876028, 2213680) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(876028, 2213680) };  // VR: checked
 			return func(this, a_point);
 		}
 
@@ -316,7 +316,7 @@ namespace RE
 		[[nodiscard]] bool CheckNodeVisible(TESObjectCELL* a_cell, bool a_strict)
 		{
 			using func_t = decltype(&BGSTerrainNode::CheckNodeVisible);
-			static REL::Relocation<func_t> func{ REL::RelocationID(322648, 2213677) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(322648, 2213677) };  // VR: checked
 			return func(this, a_cell, a_strict);
 		}
 
@@ -365,7 +365,7 @@ namespace RE
 		void Attach()
 		{
 			using func_t = decltype(&BGSTerrainChunk::Attach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1118335, 2213538) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1118335, 2213538) };  // VR: checked
 			return func(this);
 		}
 
@@ -375,7 +375,7 @@ namespace RE
 		void Detach()
 		{
 			using func_t = decltype(&BGSTerrainChunk::Detach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(824959, 2213540) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(824959, 2213540) };  // VR: checked
 			return func(this);
 		}
 
@@ -405,7 +405,7 @@ namespace RE
 		void Prepare()
 		{
 			using func_t = decltype(&BGSTerrainChunk::Prepare);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1339886, 2213552) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1339886, 2213552) };  // VR: checked
 			return func(this);
 		}
 
@@ -425,7 +425,7 @@ namespace RE
 		static void AttachWater(bool a_attach)
 		{
 			using func_t = decltype(&BGSTerrainChunk::AttachWater);
-			static REL::Relocation<func_t> func{ REL::RelocationID(92673, 2213543) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(92673, 2213543) };  // VR: checked
 			return func(a_attach);
 		}
 

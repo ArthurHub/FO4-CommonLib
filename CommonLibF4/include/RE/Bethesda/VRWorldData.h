@@ -75,7 +75,7 @@ namespace RE
 		void UpdateHmdOffset()
 		{
 			using func_t = void (*)(VRWorldData*);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BA7A80) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BA7A80) };  // VR: checked
 			func(this);
 		}
 	};

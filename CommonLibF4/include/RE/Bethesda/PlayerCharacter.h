@@ -1032,7 +1032,7 @@ namespace RE
 		[[nodiscard]] bool CanEnterIronSights()
 		{
 			using func_t = decltype(&PlayerCharacter::CanEnterIronSights);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1278889, 2233936) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1278889, 2233936) };  // VR: checked
 			return func(this);
 		}
 
@@ -1089,7 +1089,7 @@ namespace RE
 		void SwitchBehaviorGraph()
 		{
 			using func_t = decltype(&PlayerCharacter::SwitchBehaviorGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1209774, 2233239) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1209774, 2233239) };  // VR: checked
 			return func(this);
 		}
 
@@ -1100,7 +1100,7 @@ namespace RE
 		void FastTravel(TESObjectREFR* a_marker, PLAYER_TARGET_LOC& a_target)
 		{
 			using func_t = decltype(&PlayerCharacter::FastTravel);
-			static REL::Relocation<func_t> func{ REL::VariantID(746423, 2232917, 0xF05A20) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(746423, 2232917, 0xF05A20) };  // VR: checked
 			return func(this, a_marker, a_target);
 		}
 
@@ -1143,7 +1143,7 @@ namespace RE
 		void ShowShield()
 		{
 			using func_t = decltype(&PlayerCharacter::ShowShield);
-			static REL::Relocation<func_t> func{ REL::VariantID(1416942, 2232893, 0xF02B00) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1416942, 2232893, 0xF02B00) };  // VR: checked
 			return func(this);
 		}
 
@@ -1153,7 +1153,7 @@ namespace RE
 		void HideShield()
 		{
 			using func_t = decltype(&PlayerCharacter::HideShield);
-			static REL::Relocation<func_t> func{ REL::VariantID(380570, 2232892, 0xF02980) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(380570, 2232892, 0xF02980) };  // VR: checked
 			return func(this);
 		}
 
@@ -1276,7 +1276,7 @@ namespace RE
 		[[nodiscard]] bool GetCanForceGreet()
 		{
 			using func_t = decltype(&PlayerCharacter::GetCanForceGreet);
-			static REL::Relocation<func_t> func{ REL::RelocationID(641467, 2233013) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(641467, 2233013) };  // VR: checked
 			return func(this);
 		}
 
@@ -1296,7 +1296,7 @@ namespace RE
 		[[nodiscard]] bool QIsBusyActivatingTeleportDoor()
 		{
 			using func_t = decltype(&PlayerCharacter::QIsBusyActivatingTeleportDoor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1259575, 2233085) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1259575, 2233085) };  // VR: checked
 			return func(this);
 		}
 
@@ -1350,7 +1350,7 @@ namespace RE
 		void UpdateSprintInput()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateSprintInput);
-			static REL::Relocation<func_t> func{ REL::VariantID(153632, 2233272, 0xF2F630) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(153632, 2233272, 0xF2F630) };  // VR: checked
 			return func(this);
 		}
 
@@ -1408,7 +1408,7 @@ namespace RE
 		void UpdateHeldWeapon()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateHeldWeapon);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF5BE0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF5BE0) };  // VR: checked
 			return func(this);
 		}
 
@@ -1448,7 +1448,7 @@ namespace RE
 		void UpdatePipboyLook()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdatePipboyLook);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF67B0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF67B0) };  // VR: checked
 			return func(this);
 		}
 
@@ -1459,7 +1459,7 @@ namespace RE
 		[[nodiscard]] static bool SetGeometryAlpha(NiAVObject* a_object, const float& a_alpha)
 		{
 			using func_t = decltype(&PlayerCharacter::SetGeometryAlpha);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF4B270) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF4B270) };  // VR: checked
 			return func(a_object, a_alpha);
 		}
 
@@ -1470,7 +1470,7 @@ namespace RE
 		void SetupVRNodes()
 		{
 			using func_t = decltype(&PlayerCharacter::SetupVRNodes);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF21A0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF21A0) };  // VR: checked
 			return func(this);
 		}
 
@@ -1480,7 +1480,7 @@ namespace RE
 		void UpdateHomingTargetActor()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateHomingTargetActor);
-			static REL::Relocation<func_t> func{ REL::VariantID(689133, 2233941, 0xF7A600) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(689133, 2233941, 0xF7A600) };  // VR: checked
 			return func(this);
 		}
 
@@ -1490,7 +1490,7 @@ namespace RE
 		void UpdateAutoAimActor(float a_maxDistance, bool a_screenPercentage)
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateAutoAimActor);
-			static REL::Relocation<func_t> func{ REL::VariantID(395197, 2233942, 0xF7A870) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(395197, 2233942, 0xF7A870) };  // VR: checked
 			return func(this, a_maxDistance, a_screenPercentage);
 		}
 
@@ -1500,7 +1500,7 @@ namespace RE
 		void UpdateCamera()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateCamera);
-			static REL::Relocation<func_t> func{ REL::VariantID(775548, 2232922, 0xF07720) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(775548, 2232922, 0xF07720) };  // VR: checked
 			return func(this);
 		}
 
@@ -1510,7 +1510,7 @@ namespace RE
 		void UpdatePickRef()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdatePickRef);
-			static REL::Relocation<func_t> func{ REL::VariantID(37890, 2233116, 0xF210E0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(37890, 2233116, 0xF210E0) };  // VR: checked
 			return func(this);
 		}
 
@@ -1530,7 +1530,7 @@ namespace RE
 		void FindActorsToDisplayOnTheHUD()
 		{
 			using func_t = decltype(&PlayerCharacter::FindActorsToDisplayOnTheHUD);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1095403, 2233931) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1095403, 2233931) };  // VR: checked
 			return func(this);
 		}
 
@@ -1551,7 +1551,7 @@ namespace RE
 		void UpdateMainThread()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateMainThread);
-			static REL::Relocation<func_t> func{ REL::VariantID(1134912, 2233008, 0xF112B0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1134912, 2233008, 0xF112B0) };  // VR: checked
 			return func(this);
 		}
 
@@ -1646,7 +1646,7 @@ namespace RE
 		void UpdateHighSpeedLoadingFlag()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateHighSpeedLoadingFlag);
-			static REL::Relocation<func_t> func{ REL::VariantID(999772, 2233199, 0xF273D0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(999772, 2233199, 0xF273D0) };  // VR: checked
 			return func(this);
 		}
 

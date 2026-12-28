@@ -168,7 +168,7 @@ namespace RE
 		void ModifyActorValue(Actor* a_actor, float a_value, ActorValueInfo* a_actorValue)
 		{
 			using func_t = decltype(&ValueModifierEffect::ModifyActorValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(703726, 2226901) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(703726, 2226901) };  // VR: checked
 			return func(this, a_actor, a_value, a_actorValue);
 		}
 

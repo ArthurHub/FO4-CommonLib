@@ -49,7 +49,7 @@ namespace RE
 		 */
 		[[nodiscard]] static NiPoint3& GetPosition()
 		{
-			static REL::Relocation<NiPoint3*> data{ REL::VariantID(729125, 2712679, 0x68795B8) };  // VR: tested
+			static REL::Relocation<NiPoint3*> data{ REL::VariantID(729125, 2712679, 0x68795B8) };  // VR: checked
 			return *data;
 		}
 
@@ -58,7 +58,7 @@ namespace RE
 		 */
 		[[nodiscard]] static NiColorA& GetDiscColor()
 		{
-			static REL::Relocation<NiColorA*> data{ REL::VariantID(495509, 2712683, 0x68797D0) };  // VR: tested
+			static REL::Relocation<NiColorA*> data{ REL::VariantID(495509, 2712683, 0x68797D0) };  // VR: checked
 			return *data;
 		}
 
@@ -162,7 +162,7 @@ namespace RE
 		void SetBaseTexturesFromWeather(TESWeather& a_weather)
 		{
 			using func_t = decltype(&Clouds::SetBaseTexturesFromWeather);
-			static REL::Relocation<func_t> func{ REL::RelocationID(359489, 2208798) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(359489, 2208798) };  // VR: checked
 			return func(this, a_weather);
 		}
 

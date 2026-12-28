@@ -144,7 +144,7 @@ namespace RE
 			[[nodiscard]] bool CursorGoto(Cursor& a_cursor, const CDXInfoKey& a_key) const
 			{
 				using func_t = decltype(&CDXTree::CursorGoto);
-				static REL::Relocation<func_t> func{ REL::RelocationID(939871, 0) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(939871, 0) };  // VR: checked
 				return func(this, a_cursor, a_key);
 			}
 
@@ -195,7 +195,7 @@ namespace RE
 			void Register(const char* a_file, std::uint64_t a_pluginIndex)
 			{
 				using func_t = decltype(&CDX::Register);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1255135, 2199424) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(1255135, 2199424) };  // VR: checked
 				return func(this, a_file, a_pluginIndex);
 			}
 
@@ -206,7 +206,7 @@ namespace RE
 			[[nodiscard]] bool BatchRequest(const CDXInfoKey& a_key, IO_TASK_PRIORITY a_priority, LoadTask* a_task)
 			{
 				using func_t = decltype(&CDX::BatchRequest);
-				static REL::Relocation<func_t> func{ REL::RelocationID(321633, 2199283) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(321633, 2199283) };  // VR: checked
 				return func(this, a_key, a_priority, a_task);
 			}
 
@@ -216,7 +216,7 @@ namespace RE
 			void PreloadGrid(std::uint32_t a_worldID, std::int32_t a_cellX, std::int32_t a_cellY, TESWorldSpace* a_world, IO_TASK_PRIORITY a_priority)
 			{
 				using func_t = decltype(&CDX::PreloadGrid);
-				static REL::Relocation<func_t> func{ REL::RelocationID(733297, 2199284) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(733297, 2199284) };  // VR: checked
 				return func(this, a_worldID, a_cellX, a_cellY, a_world, a_priority);
 			}
 

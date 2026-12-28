@@ -309,7 +309,7 @@ namespace RE
 		inline void DoActorToFurnitureSwap(Actor& a_actor, TESObjectREFR& a_furniture, std::uint32_t a_processType)
 		{
 			using func_t = decltype(&DoActorToFurnitureSwap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1050084, 2219466) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1050084, 2219466) };  // VR: checked
 			return func(a_actor, a_furniture, a_processType);
 		}
 
@@ -320,7 +320,7 @@ namespace RE
 		inline void SwitchFromPowerArmorStart(Actor& a_actor)
 		{
 			using func_t = decltype(&SwitchFromPowerArmorStart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(550299, 2219450) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(550299, 2219450) };  // VR: checked
 			return func(a_actor);
 		}
 
@@ -383,7 +383,7 @@ namespace RE
 		inline void HandleFurniture3DLoad(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&HandleFurniture3DLoad);
-			static REL::Relocation<func_t> func{ REL::RelocationID(201688, 2219452) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(201688, 2219452) };  // VR: checked
 			return func(a_ref);
 		}
 
@@ -449,7 +449,7 @@ namespace RE
 		void UpdatePowerArmorHUD()
 		{
 			using func_t = decltype(&PowerArmorGeometry::UpdatePowerArmorHUD);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1511766, 2248874) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1511766, 2248874) };  // VR: checked
 			return func(this);
 		}
 

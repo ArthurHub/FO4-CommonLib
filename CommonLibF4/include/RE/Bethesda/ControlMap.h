@@ -144,7 +144,7 @@ namespace RE
 		void MapToUserEvent(InputEvent* a_event)
 		{
 			using func_t = decltype(&ControlMap::MapToUserEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(647956, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(647956, 0) };  // VR: checked
 			return func(this, a_event);
 		}
 

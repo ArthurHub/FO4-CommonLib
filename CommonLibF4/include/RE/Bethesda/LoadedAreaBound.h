@@ -28,7 +28,7 @@ namespace RE
 		[[nodiscard]] bool WarpPhysicsBody(const hknpBSWorld& a_world, hknpBodyId a_body, hkLocalArray<hknpBodyId>& a_warped)
 		{
 			using func_t = decltype(&LoadedAreaBound::WarpPhysicsBody);
-			static REL::Relocation<func_t> func{ REL::RelocationID(560771, 2208667) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(560771, 2208667) };  // VR: checked
 			return func(this, a_world, a_body, a_warped);
 		}
 

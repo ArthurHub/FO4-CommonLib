@@ -158,7 +158,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSTSmallArray<XAudio2Monitor, 8>& GetActiveMonitors()
 		{
-			static REL::Relocation<BSTSmallArray<XAudio2Monitor, 8>*> data{ REL::VariantID(65846, 2666254, 0x387E6D0) };  // VR: tested
+			static REL::Relocation<BSTSmallArray<XAudio2Monitor, 8>*> data{ REL::VariantID(65846, 2666254, 0x387E6D0) };  // VR: checked
 			return *data;
 		}
 
@@ -357,7 +357,7 @@ namespace RE
 		[[nodiscard]] bool DoQueuedSyncOpen(const BSResource::ID& a_id)
 		{
 			using func_t = decltype(&BSXAudio2DataSrc::DoQueuedSyncOpen);
-			static REL::Relocation<func_t> func{ REL::RelocationID(363610, 2267597) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(363610, 2267597) };  // VR: checked
 			return func(this, a_id);
 		}
 
@@ -367,7 +367,7 @@ namespace RE
 		[[nodiscard]] bool DoTestAsyncOpenReady()
 		{
 			using func_t = decltype(&BSXAudio2DataSrc::DoTestAsyncOpenReady);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1079185, 2267599) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1079185, 2267599) };  // VR: checked
 			return func(this);
 		}
 

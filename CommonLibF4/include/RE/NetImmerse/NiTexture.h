@@ -69,7 +69,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetMinLOD() const
 		{
 			using func_t = decltype(&NiTexture::GetMinLOD);
-			static REL::Relocation<func_t> func{ REL::RelocationID(602808, 2270145) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(602808, 2270145) };  // VR: checked
 			return func(this);
 		}
 
@@ -79,7 +79,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetMemorySize() const
 		{
 			using func_t = decltype(&NiTexture::GetMemorySize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1508017, 2270140) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1508017, 2270140) };  // VR: checked
 			return func(this);
 		}
 
@@ -90,7 +90,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetTotalSize() const
 		{
 			using func_t = decltype(&NiTexture::GetTotalSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(803181, 2270141) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(803181, 2270141) };  // VR: checked
 			return func(this);
 		}
 
@@ -100,7 +100,7 @@ namespace RE
 		[[nodiscard]] const char* GetFormatString() const
 		{
 			using func_t = decltype(&NiTexture::GetFormatString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(98191, 2270142) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(98191, 2270142) };  // VR: checked
 			return func(this);
 		}
 
@@ -163,7 +163,7 @@ namespace RE
 		[[nodiscard]] static NiTexture* CreateStreaming(void* a_userDataIn, void* a_userDataOut, const char* a_name, bool a_isDDXHint, bool a_isSRGB, bool a_allowDegrade)
 		{
 			using func_t = decltype(&NiTexture::CreateStreaming);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1189766, 2270137) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1189766, 2270137) };  // VR: checked
 			return func(a_userDataIn, a_userDataOut, a_name, a_isDDXHint, a_isSRGB, a_allowDegrade);
 		}
 

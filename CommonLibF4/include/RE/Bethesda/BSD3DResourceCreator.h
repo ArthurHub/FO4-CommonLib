@@ -28,7 +28,7 @@ namespace RE
 		[[nodiscard]] BSGraphics::Buffer* AddBufferToCreate(const BufferCreationRequest& a_request, void* a_data)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::AddBufferToCreate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(604491, 2277417) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(604491, 2277417) };  // VR: checked
 			return func(this, a_request, a_data);
 		}
 
@@ -38,7 +38,7 @@ namespace RE
 		void AddSRVToCreate(BSGraphics::Buffer* a_buffer)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::AddSRVToCreate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(788160, 2277422) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(788160, 2277422) };  // VR: checked
 			return func(this, a_buffer);
 		}
 
@@ -48,7 +48,7 @@ namespace RE
 		void CreateBufferRequested(BufferCreationRequest& a_request)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::CreateBufferRequested);
-			static REL::Relocation<func_t> func{ REL::VariantID(1579954, 2277441, 0x1DD4050) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1579954, 2277441, 0x1DD4050) };  // VR: checked
 			return func(this, a_request);
 		}
 
@@ -58,7 +58,7 @@ namespace RE
 		void CreateSRVRequested(BSGraphics::Texture* a_texture)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::CreateSRVRequested);
-			static REL::Relocation<func_t> func{ REL::VariantID(858265, 2277448, 0x1DD4980) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(858265, 2277448, 0x1DD4980) };  // VR: checked
 			return func(this, a_texture);
 		}
 
@@ -68,7 +68,7 @@ namespace RE
 		void Flush(REX::W32::ID3D11DeviceContext* a_context)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::Flush);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1210092, 2277436) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210092, 2277436) };  // VR: checked
 			return func(this, a_context);
 		}
 
@@ -78,7 +78,7 @@ namespace RE
 		void FrameUpdate(REX::W32::ID3D11DeviceContext* a_context)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::FrameUpdate);
-			static REL::Relocation<func_t> func{ REL::VariantID(1130247, 2277435, 0x1DD3A90) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1130247, 2277435, 0x1DD3A90) };  // VR: checked
 			return func(this, a_context);
 		}
 
@@ -88,7 +88,7 @@ namespace RE
 		void ReleaseBufferRequested(BSGraphics::Buffer* a_buffer)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::ReleaseBufferRequested);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1283253, 2277450) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1283253, 2277450) };  // VR: checked
 			return func(this, a_buffer);
 		}
 
@@ -98,7 +98,7 @@ namespace RE
 		void AddTextureToRelease(BSGraphics::Texture* a_texture)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::AddTextureToRelease);
-			static REL::Relocation<func_t> func{ REL::RelocationID(639849, 2277429) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(639849, 2277429) };  // VR: checked
 			return func(this, a_texture);
 		}
 
@@ -119,7 +119,7 @@ namespace RE
 		void AddBufferToRelease(BSGraphics::Buffer* a_buffer)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::AddBufferToRelease);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1278677, 2277426) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1278677, 2277426) };  // VR: checked
 			return func(this, a_buffer);
 		}
 

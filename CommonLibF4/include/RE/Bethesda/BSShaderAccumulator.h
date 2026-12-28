@@ -113,7 +113,7 @@ namespace RE
 		[[nodiscard]] static bool RegisterObject_ShadowMapOrMask(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4)
 		{
 			using func_t = decltype(&BSShaderAccumulator::RegisterObject_ShadowMapOrMask);
-			static REL::Relocation<func_t> func{ REL::VariantID(1071289, 2317861, 0x281C730) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1071289, 2317861, 0x281C730) };  // VR: checked
 			return func(a_accumulator, a_geometry, a_property, a_unk4);
 		}
 
@@ -123,7 +123,7 @@ namespace RE
 		[[nodiscard]] static bool RegisterObject_OcclusionMap(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4)
 		{
 			using func_t = decltype(&BSShaderAccumulator::RegisterObject_OcclusionMap);
-			static REL::Relocation<func_t> func{ REL::VariantID(1123174, 2317865, 0x281CB50) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1123174, 2317865, 0x281CB50) };  // VR: checked
 			return func(a_accumulator, a_geometry, a_property, a_unk4);
 		}
 
@@ -133,7 +133,7 @@ namespace RE
 		void RenderGroup(std::uint8_t a_group, void* a_state, bool a_alphaBlend)
 		{
 			using func_t = decltype(&BSShaderAccumulator::RenderGroup);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281E400) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281E400) };  // VR: checked
 			return func(this, a_group, a_state, a_alphaBlend);
 		}
 
@@ -144,7 +144,7 @@ namespace RE
 		 */
 		[[nodiscard]] static RegisterObjectFunc_t** GetRegisterObjectFuncs()
 		{
-			static REL::Relocation<RegisterObjectFunc_t**> data{ REL::VariantID(1279938, 2712707, 0x6879860) };  // VR: tested
+			static REL::Relocation<RegisterObjectFunc_t**> data{ REL::VariantID(1279938, 2712707, 0x6879860) };  // VR: checked
 			return data.get();
 		}
 
@@ -154,7 +154,7 @@ namespace RE
 		void ClearRenderPasses()
 		{
 			using func_t = decltype(&BSShaderAccumulator::ClearRenderPasses);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281EC00) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281EC00) };  // VR: checked
 			return func(this);
 		}
 
@@ -177,7 +177,7 @@ namespace RE
 		[[nodiscard]] BSShaderAccumulator* ctorVR()
 		{
 			using func_t = decltype(&BSShaderAccumulator::ctorVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281B790) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281B790) };  // VR: checked
 			return func(this);
 		}
 
@@ -307,7 +307,7 @@ namespace RE
 		[[nodiscard]] static bool RegisterObject_ShadowMapOrMask(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4)
 		{
 			using func_t = decltype(&BSShaderAccumulator::RegisterObject_ShadowMapOrMask);
-			static REL::Relocation<func_t> func{ REL::VariantID(1071289, 2317861, 0x281C730) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1071289, 2317861, 0x281C730) };  // VR: checked
 			return func(a_accumulator, a_geometry, a_property, a_unk4);
 		}
 
@@ -317,7 +317,7 @@ namespace RE
 		[[nodiscard]] static bool RegisterObject_OcclusionMap(BSShaderAccumulator* a_accumulator, BSGeometry* a_geometry, BSShaderProperty* a_property, void* a_unk4)
 		{
 			using func_t = decltype(&BSShaderAccumulator::RegisterObject_OcclusionMap);
-			static REL::Relocation<func_t> func{ REL::VariantID(1123174, 2317865, 0x281CB50) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1123174, 2317865, 0x281CB50) };  // VR: checked
 			return func(a_accumulator, a_geometry, a_property, a_unk4);
 		}
 
@@ -389,7 +389,7 @@ namespace RE
 		 */
 		[[nodiscard]] static RegisterObjectFunc_t** GetRegisterObjectFuncs()
 		{
-			static REL::Relocation<RegisterObjectFunc_t**> data{ REL::VariantID(1279938, 2712707, 0x6879860) };  // VR: tested
+			static REL::Relocation<RegisterObjectFunc_t**> data{ REL::VariantID(1279938, 2712707, 0x6879860) };  // VR: checked
 			return data.get();
 		}
 
@@ -399,7 +399,7 @@ namespace RE
 		void ClearRenderPasses()
 		{
 			using func_t = decltype(&BSShaderAccumulator::ClearRenderPasses);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281EC00) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281EC00) };  // VR: checked
 			return func(this);
 		}
 
@@ -422,7 +422,7 @@ namespace RE
 		[[nodiscard]] BSShaderAccumulator* ctorVR()
 		{
 			using func_t = decltype(&BSShaderAccumulator::ctorVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281B790) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281B790) };  // VR: checked
 			return func(this);
 		}
 

@@ -52,7 +52,7 @@ namespace RE
 		inline void OnLevelUpMessageDisplayed()
 		{
 			using func_t = decltype(&OnLevelUpMessageDisplayed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1516597, 2223319) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1516597, 2223319) };  // VR: checked
 			return func();
 		}
 	}

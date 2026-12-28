@@ -79,7 +79,7 @@ namespace RE
 			void LoadFromBoundInfoBuffer(std::size_t a_objHandle, IHandleReaderWriter& a_handleReaderWriter, BSStorage& a_storage)
 			{
 				using func_t = decltype(&ObjectBindPolicy::LoadFromBoundInfoBuffer);
-				static REL::Relocation<func_t> func{ REL::RelocationID(294775, 2314375) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(294775, 2314375) };  // VR: checked
 				return func(this, a_objHandle, a_handleReaderWriter, a_storage);
 			}
 

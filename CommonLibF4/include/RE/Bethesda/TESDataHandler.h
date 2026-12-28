@@ -251,7 +251,7 @@ namespace RE
 		bool CompileFiles(bool a_downloadedContentOnly)
 		{
 			using func_t = decltype(&TESDataHandler::CompileFiles);
-			static REL::Relocation<func_t> func{ REL::RelocationID(57137, 2192321) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(57137, 2192321) };  // VR: checked
 			return func(this, a_downloadedContentOnly);
 		}
 
@@ -262,7 +262,7 @@ namespace RE
 		bool ConstructObject(TESFile* a_file, bool a_noExistingForms, TESForm* a_form, bool a_ignoreMissingLastLoadedCell)
 		{
 			using func_t = decltype(&TESDataHandler::ConstructObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1333622, 2192328) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1333622, 2192328) };  // VR: checked
 			return func(this, a_file, a_noExistingForms, a_form, a_ignoreMissingLastLoadedCell);
 		}
 
@@ -272,7 +272,7 @@ namespace RE
 		static void RegisterBaseArchivesForFile(const char* a_fileName)
 		{
 			using func_t = decltype(&TESDataHandler::RegisterBaseArchivesForFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1279060, 2192347) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1279060, 2192347) };  // VR: checked
 			return func(a_fileName);
 		}
 
@@ -284,7 +284,7 @@ namespace RE
 		bool SortAndLoadPluginsFromPluginsFile(bool a_sortOnly)
 		{
 			using func_t = decltype(&TESDataHandler::SortAndLoadPluginsFromPluginsFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(196618, 2192324, 196618, 4476763) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(196618, 2192324, 196618, 4476763) };  // VR: checked
 			return func(this, a_sortOnly);
 		}
 
@@ -295,7 +295,7 @@ namespace RE
 		TESWorldSpace* GetExtCellDataFromFileByEditorID(const char* a_editorID, std::int32_t& a_cellX, std::int32_t& a_cellY)
 		{
 			using func_t = decltype(&TESDataHandler::GetExtCellDataFromFileByEditorID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1411233, 2192293) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1411233, 2192293) };  // VR: checked
 			return func(this, a_editorID, a_cellX, a_cellY);
 		}
 
@@ -317,7 +317,7 @@ namespace RE
 		void AddCompiledFile(TESFile* a_file)
 		{
 			using func_t = decltype(&TESDataHandler::AddCompiledFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(118217, 2192312) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(118217, 2192312) };  // VR: checked
 			return func(this, a_file);
 		}
 
@@ -327,7 +327,7 @@ namespace RE
 		void FindAndInsertFiles(const char* a_folder)
 		{
 			using func_t = decltype(&TESDataHandler::FindAndInsertFiles);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1258854, 2192315) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1258854, 2192315) };  // VR: checked
 			return func(this, a_folder);
 		}
 
@@ -338,7 +338,7 @@ namespace RE
 		bool ConstructObjectList(TESFile* a_file, bool a_firstFile)
 		{
 			using func_t = decltype(&TESDataHandler::ConstructObjectList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1043280, 2192326) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1043280, 2192326) };  // VR: checked
 			return func(this, a_file, a_firstFile);
 		}
 
@@ -349,7 +349,7 @@ namespace RE
 		static void RegisterAdditionalArchivesForFile(const char* a_fileName, std::uint32_t a_compileIndex)
 		{
 			using func_t = decltype(&TESDataHandler::RegisterAdditionalArchivesForFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(280736, 2192348) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(280736, 2192348) };  // VR: checked
 			return func(a_fileName, a_compileIndex);
 		}
 
@@ -682,7 +682,7 @@ namespace RE
 		void InitAllForms()
 		{
 			using func_t = decltype(&TESDataHandler::InitAllForms);
-			static REL::Relocation<func_t> func{ REL::RelocationID(189223, 2192344) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(189223, 2192344) };  // VR: checked
 			return func(this);
 		}
 
@@ -774,7 +774,7 @@ namespace RE
 		[[nodiscard]] static BSTHashMap<BSFixedString, BSTSmartPointer<BSResource::Stream>>& GetArchives()
 		{
 			// the game's code points 8 bytes into it
-			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(21567, 2661344, 0x36FB8E8), -0x8 };  // VR: tested
+			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(21567, 2661344, 0x36FB8E8), -0x8 };  // VR: checked
 			return *reinterpret_cast<BSTHashMap<BSFixedString, BSTSmartPointer<BSResource::Stream>>*>(data.address());
 		}
 

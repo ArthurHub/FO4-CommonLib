@@ -23,7 +23,7 @@ namespace RE::ScreenSplatter
 	inline void Clear()
 	{
 		using func_t = decltype(&Clear);
-		static REL::Relocation<func_t> func{ REL::VariantID(1478405, 2194783, 0x1F2950) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::VariantID(1478405, 2194783, 0x1F2950) };  // VR: checked
 		return func();
 	}
 
@@ -31,7 +31,7 @@ namespace RE::ScreenSplatter
 	inline void Update()
 	{
 		using func_t = decltype(&Update);
-		static REL::Relocation<func_t> func{ REL::VariantID(907893, 2194781, 0x1F25C0) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::VariantID(907893, 2194781, 0x1F25C0) };  // VR: checked
 		return func();
 	}
 

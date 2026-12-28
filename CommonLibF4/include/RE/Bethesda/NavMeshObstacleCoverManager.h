@@ -33,7 +33,7 @@ namespace RE
 		[[nodiscard]] BSNavmeshObstacleCoverData* GetObstacleCoverData(const BSFixedString& a_model, std::uint32_t a_index)
 		{
 			using func_t = decltype(&NavMeshObstacleCoverManager::GetObstacleCoverData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(834246, 2196123) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(834246, 2196123) };  // VR: checked
 			return func(this, a_model, a_index);
 		}
 
@@ -54,7 +54,7 @@ namespace RE
 		[[nodiscard]] NavMeshObstacleCoverManager* ctor()
 		{
 			using func_t = decltype(&NavMeshObstacleCoverManager::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(463901, 2196118, 0x26CBA0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(463901, 2196118, 0x26CBA0) };  // VR: checked
 			return func(this);
 		}
 

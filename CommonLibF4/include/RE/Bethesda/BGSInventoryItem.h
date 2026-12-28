@@ -94,7 +94,7 @@ namespace RE
 			void SaveGame(BGSSaveFormBuffer* a_buffer) const
 			{
 				using func_t = decltype(&Stack::SaveGame);
-				static REL::Relocation<func_t> func{ REL::RelocationID(149217, 2194058) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(149217, 2194058) };  // VR: checked
 				return func(this, a_buffer);
 			}
 
@@ -791,7 +791,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer) const
 		{
 			using func_t = decltype(&BGSInventoryItem::SaveGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1234736, 2194081) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1234736, 2194081) };  // VR: checked
 			return func(this, a_buffer);
 		}
 
@@ -802,7 +802,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&BGSInventoryItem::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(343255, 2194082) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(343255, 2194082) };  // VR: checked
 			return func(this, a_buffer);
 		}
 
@@ -813,7 +813,7 @@ namespace RE
 		void InitLoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&BGSInventoryItem::InitLoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(222749, 2194083) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(222749, 2194083) };  // VR: checked
 			return func(this, a_buffer);
 		}
 
@@ -823,7 +823,7 @@ namespace RE
 		void FinishLoadGame()
 		{
 			using func_t = decltype(&BGSInventoryItem::FinishLoadGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(820395, 2194084, 0x1AEB60) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(820395, 2194084, 0x1AEB60) };  // VR: checked
 			return func(this);
 		}
 
@@ -843,7 +843,7 @@ namespace RE
 		[[nodiscard]] Stack* GetStackAt(std::uint32_t a_index)
 		{
 			using func_t = decltype(&BGSInventoryItem::GetStackAt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1398059, 2194108) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1398059, 2194108) };  // VR: checked
 			return func(this, a_index);
 		}
 

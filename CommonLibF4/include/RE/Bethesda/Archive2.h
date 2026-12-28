@@ -213,7 +213,7 @@ namespace RE::BSResource::Archive2
 		void AddDataFile(BSTSmartPointer<Stream>& a_stream, const ID& a_name, std::uint32_t a_index)
 		{
 			using func_t = decltype(&Index::AddDataFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(270048, 2269366) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(270048, 2269366) };  // VR: checked
 			return func(this, a_stream, a_name, a_index);
 		}
 
@@ -224,7 +224,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode AddDataFromReader(DataReader& a_reader, std::uint32_t a_index)
 		{
 			using func_t = decltype(&Index::AddDataFromReader);
-			static REL::Relocation<func_t> func{ REL::RelocationID(960903, 2269367) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(960903, 2269367) };  // VR: checked
 			return func(this, a_reader, a_index);
 		}
 
@@ -753,7 +753,7 @@ namespace RE::BSResource
 	inline void Register(const char* a_name, Location* a_location, ArchiveFoundStreamCB* a_callback)
 	{
 		using func_t = decltype(&Register);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1566228, 2269272) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(1566228, 2269272) };  // VR: checked
 		return func(a_name, a_location, a_callback);
 	}
 

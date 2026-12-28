@@ -227,7 +227,7 @@ namespace RE
 		void Cull(NiCullingProcess& a_culler)
 		{
 			using func_t = decltype(&NiAVObject::Cull);
-			static REL::Relocation<func_t> func{ REL::RelocationID(860960, 2270121) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(860960, 2270121) };  // VR: checked
 			return func(this, a_culler);
 		}
 

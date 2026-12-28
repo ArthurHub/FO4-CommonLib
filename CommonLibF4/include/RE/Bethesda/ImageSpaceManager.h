@@ -351,7 +351,7 @@ namespace RE
 		void ResetToBaseData()
 		{
 			using func_t = decltype(&ImageSpaceManager::ResetToBaseData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1438195, 2316610) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438195, 2316610) };  // VR: checked
 			return func(this);
 		}
 
@@ -362,7 +362,7 @@ namespace RE
 		void RenderEffectRange(std::int32_t a_first, std::int32_t a_last, std::int32_t a_sourceTarget, std::int32_t a_target)
 		{
 			using func_t = decltype(&ImageSpaceManager::RenderEffectRange);
-			static REL::Relocation<func_t> func{ REL::RelocationID(459505, 2316593) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(459505, 2316593) };  // VR: checked
 			return func(this, a_first, a_last, a_sourceTarget, a_target);
 		}
 
@@ -428,7 +428,7 @@ namespace RE
 		void SetLUTData(const ImageSpaceLUTData* a_data)
 		{
 			using func_t = decltype(&ImageSpaceManager::SetLUTData);
-			static REL::Relocation<func_t> func{ REL::VariantID(1331100, 2316617, 0x27B0E60) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1331100, 2316617, 0x27B0E60) };  // VR: checked
 			return func(this, a_data);
 		}
 
@@ -459,7 +459,7 @@ namespace RE
 		void RenderEffectByIDVR(BSShaderUtil::SceneRenderState* a_state, std::uint32_t a_effectID, std::uint32_t a_source, std::uint32_t a_target, ImageSpaceEffectParam* a_param)
 		{
 			using func_t = decltype(&ImageSpaceManager::RenderEffectByIDVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27B0010) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27B0010) };  // VR: checked
 			return func(this, a_state, a_effectID, a_source, a_target, a_param);
 		}
 
@@ -469,7 +469,7 @@ namespace RE
 		void RenderEffectVR(BSShaderUtil::SceneRenderState* a_state, ImageSpaceEffect* a_effect, std::uint32_t a_source, std::uint32_t a_target, ImageSpaceEffectParam* a_param)
 		{
 			using func_t = decltype(&ImageSpaceManager::RenderEffectVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27B01A0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27B01A0) };  // VR: checked
 			return func(this, a_state, a_effect, a_source, a_target, a_param);
 		}
 

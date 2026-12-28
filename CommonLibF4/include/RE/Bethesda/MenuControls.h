@@ -67,7 +67,7 @@ namespace RE
 		void RegisterHandlers()
 		{
 			using func_t = decltype(&MenuControls::RegisterHandlers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(548136, 2249389) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(548136, 2249389) };  // VR: checked
 			return func(this);
 		}
 

@@ -123,7 +123,7 @@ namespace RE
 			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
 			{
 				using func_t = bool (*)(ResetDriversFunctor*, BSTSmartPointer<BShkbAnimationGraph>&);
-				static REL::Relocation<func_t> func{ REL::VariantID(1385332, 2214612, 0x8119C0) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(1385332, 2214612, 0x8119C0) };  // VR: checked
 				return func(this, a_graph);
 			}
 
@@ -144,7 +144,7 @@ namespace RE
 			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
 			{
 				using func_t = bool (*)(UpdateRagdollConstraints*, BSTSmartPointer<BShkbAnimationGraph>&);
-				static REL::Relocation<func_t> func{ REL::VariantID(853503, 2214614, 0x811A20) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(853503, 2214614, 0x811A20) };  // VR: checked
 				return func(this, a_graph);
 			}
 
@@ -165,7 +165,7 @@ namespace RE
 			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
 			{
 				using func_t = bool (*)(RemoveAttachmentsFromWorldFunctor*, BSTSmartPointer<BShkbAnimationGraph>&);
-				static REL::Relocation<func_t> func{ REL::VariantID(55454, 2214617, 0x811AB0) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(55454, 2214617, 0x811AB0) };  // VR: checked
 				return func(this, a_graph);
 			}
 
@@ -186,7 +186,7 @@ namespace RE
 			bool operator()(BSTSmartPointer<BShkbAnimationGraph>& a_graph)
 			{
 				using func_t = bool (*)(RestoreOriginalMassInRagdollFunctor*, BSTSmartPointer<BShkbAnimationGraph>&);
-				static REL::Relocation<func_t> func{ REL::VariantID(1371542, 2214618, 0x811AE0) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(1371542, 2214618, 0x811AE0) };  // VR: checked
 				return func(this, a_graph);
 			}
 
@@ -236,7 +236,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t ProcessGraphEvent(const BSFixedString& a_event)
 		{
 			using func_t = decltype(&BSAnimationGraphManager::ProcessGraphEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1199489, 2256664) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1199489, 2256664) };  // VR: checked
 			return func(this, a_event);
 		}
 
@@ -246,7 +246,7 @@ namespace RE
 		[[nodiscard]] bool Activate()
 		{
 			using func_t = decltype(&BSAnimationGraphManager::Activate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(950096, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(950096, 0) };  // VR: checked
 			return func(this);
 		}
 
@@ -450,7 +450,7 @@ namespace RE
 		void UpdateForManager(const BSAnimationGraphManager& a_manager)
 		{
 			using func_t = decltype(&BSBehaviorGraphSwapSingleton::UpdateForManager);
-			static REL::Relocation<func_t> func{ REL::RelocationID(186714, 2257931) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(186714, 2257931) };  // VR: checked
 			return func(this, a_manager);
 		}
 
@@ -461,7 +461,7 @@ namespace RE
 		bool ReleaseSubGraph(BShkbAnimationGraph& a_graph, const SubgraphHandle& a_handle, SubgraphIdentifier& a_identifier, bool a_relinkNow)
 		{
 			using func_t = decltype(&BSBehaviorGraphSwapSingleton::ReleaseSubGraph);
-			static REL::Relocation<func_t> func{ REL::VariantID(874306, 2257935, 0x17744F0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(874306, 2257935, 0x17744F0) };  // VR: checked
 			return func(this, a_graph, a_handle, a_identifier, a_relinkNow);
 		}
 	};
@@ -489,7 +489,7 @@ namespace RE
 		[[nodiscard]] void* GetDataIfLoaded(const SubgraphHandle& a_handle, const IO_TASK_PRIORITY& a_priority) const
 		{
 			using func_t = decltype(&BSSubBehaviorGraphSingleton::GetDataIfLoaded);
-			static REL::Relocation<func_t> func{ REL::RelocationID(604010, 2258156) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(604010, 2258156) };  // VR: checked
 			return func(this, a_handle, a_priority);
 		}
 
@@ -499,7 +499,7 @@ namespace RE
 		void RemoveSubGraph(const SubgraphHandle& a_handle)
 		{
 			using func_t = decltype(&BSSubBehaviorGraphSingleton::RemoveSubGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(99403, 2258155) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(99403, 2258155) };  // VR: checked
 			return func(this, a_handle);
 		}
 	};
@@ -568,7 +568,7 @@ namespace RE
 		static bool GetRemappedBehaviorName(BSFixedString& a_name)
 		{
 			using func_t = decltype(&BehaviorNameRemappingSingleton::GetRemappedBehaviorName);
-			static REL::Relocation<func_t> func{ REL::RelocationID(478319, 2188800) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(478319, 2188800) };  // VR: checked
 			return func(a_name);
 		}
 	};

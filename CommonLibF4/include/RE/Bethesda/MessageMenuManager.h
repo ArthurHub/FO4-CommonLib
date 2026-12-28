@@ -533,7 +533,7 @@ namespace RE
 		inline void ShowLooksMenu(TESObjectREFR* a_ref, std::uint32_t a_mode, TESObjectREFR* a_femaleSpouse, TESObjectREFR* a_maleSpouse, TESObjectREFR* a_vendor)
 		{
 			using func_t = decltype(&ShowLooksMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(411372, 2223366) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(411372, 2223366) };  // VR: checked
 			return func(a_ref, a_mode, a_femaleSpouse, a_maleSpouse, a_vendor);
 		}
 	}

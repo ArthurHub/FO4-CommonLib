@@ -81,7 +81,7 @@ namespace RE
 		inline float GetForceLockChance(float a_skill, std::int32_t a_lockLevel)
 		{
 			using func_t = decltype(&GamePlayFormulas::GetForceLockChance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(549534, 2209065) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(549534, 2209065) };  // VR: checked
 			return func(a_skill, a_lockLevel);
 		}
 
@@ -206,7 +206,7 @@ namespace RE
 	[[nodiscard]] inline float GetWeaponAttackActionPoints(BGSObjectInstanceT<TESObjectWEAP> a_weapon, bool a_vats, bool a_special)
 	{
 		using func_t = decltype(&GetWeaponAttackActionPoints);
-		static REL::Relocation<func_t> func{ REL::VariantID(85995, 2209661, 0x6874C0) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::VariantID(85995, 2209661, 0x6874C0) };  // VR: checked
 		return func(a_weapon, a_vats, a_special);
 	}
 }

@@ -29,7 +29,7 @@ namespace RE
 		void AfterWholePhysicsUpdate(BSTArray<NiPointer<bhkNPCollisionObject>>* a_released)
 		{
 			using func_t = decltype(&bhkCharRigidBodyController::AfterWholePhysicsUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1105281, 2278655) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1105281, 2278655) };  // VR: checked
 			return func(this, a_released);
 		}
 

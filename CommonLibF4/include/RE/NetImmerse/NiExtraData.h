@@ -246,7 +246,7 @@ namespace RE
 		void SetWorld(hclBSWorld* a_world)
 		{
 			using func_t = decltype(&BSClothExtraData::SetWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(19064, 2278307) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(19064, 2278307) };  // VR: checked
 			return func(this, a_world);
 		}
 
@@ -257,7 +257,7 @@ namespace RE
 		void SetSettleOnTransitionToSim(bool a_settle)
 		{
 			using func_t = decltype(&BSClothExtraData::SetSettleOnTransitionToSim);
-			static REL::Relocation<func_t> func{ REL::RelocationID(638869, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(638869, 0) };  // VR: checked
 			return func(this, a_settle);
 		}
 
@@ -268,7 +268,7 @@ namespace RE
 		bool CreateInstance(NiAVObject& a_object, const NiTransform& a_world, NiAVObject* a_skeleton)
 		{
 			using func_t = decltype(&BSClothExtraData::CreateInstance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1470471, 2278305) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1470471, 2278305) };  // VR: checked
 			return func(this, a_object, a_world, a_skeleton);
 		}
 
@@ -314,7 +314,7 @@ namespace RE
 		[[nodiscard]] bool Update(float a_delta, bool a_blink)
 		{
 			using func_t = decltype(&BSFaceGenAnimationData::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(3139, 2209139) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(3139, 2209139) };  // VR: checked
 			return func(this, a_delta, a_blink);
 		}
 
@@ -324,7 +324,7 @@ namespace RE
 		void SetDead(bool a_dead, bool a_instantly)
 		{
 			using func_t = decltype(&BSFaceGenAnimationData::SetDead);
-			static REL::Relocation<func_t> func{ REL::RelocationID(110770, 2209135) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(110770, 2209135) };  // VR: checked
 			return func(this, a_dead, a_instantly);
 		}
 
@@ -641,7 +641,7 @@ namespace RE
 		 */
 		[[nodiscard]] static const BSFixedString& GetExtraDataName()
 		{
-			static REL::Relocation<BSFixedString*> name{ REL::RelocationID(1145300, 2712853) };  // VR: tested
+			static REL::Relocation<BSFixedString*> name{ REL::RelocationID(1145300, 2712853) };  // VR: checked
 			return *name;
 		}
 
@@ -658,7 +658,7 @@ namespace RE
 		void BuildTriShapeData(BSTriShape& a_shape, BSFadeNode* a_fadeNode)
 		{
 			using func_t = decltype(&BSPackedCombinedGeomDataExtra::BuildTriShapeData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(503821, 2318210) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(503821, 2318210) };  // VR: checked
 			return func(this, a_shape, a_fadeNode);
 		}
 
@@ -668,7 +668,7 @@ namespace RE
 		void BuildMergeInstancedTriShapeData(BSMergeInstancedTriShape& a_shape, BSFadeNode* a_fadeNode)
 		{
 			using func_t = decltype(&BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(657056, 2318211) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(657056, 2318211) };  // VR: checked
 			return func(this, a_shape, a_fadeNode);
 		}
 
@@ -679,7 +679,7 @@ namespace RE
 		[[nodiscard]] bool ShouldUseMergeInstancedTriShape() const
 		{
 			using func_t = decltype(&BSPackedCombinedGeomDataExtra::ShouldUseMergeInstancedTriShape);
-			static REL::Relocation<func_t> func{ REL::RelocationID(982241, 2318213) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(982241, 2318213) };  // VR: checked
 			return func(this);
 		}
 
@@ -730,7 +730,7 @@ namespace RE
 		[[nodiscard]] static BSPositionData* CreateFromVertexIndexData(const void* a_vertices, const std::uint16_t* a_indices, std::uint32_t a_vertexCount, std::uint32_t a_indexCount, const VertexDescInfo& a_desc, bool a_copySkin)
 		{
 			using func_t = decltype(&BSPositionData::CreateFromVertexIndexData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(396524, 2270283) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(396524, 2270283) };  // VR: checked
 			return func(a_vertices, a_indices, a_vertexCount, a_indexCount, a_desc, a_copySkin);
 		}
 
@@ -949,7 +949,7 @@ namespace RE
 		[[nodiscard]] inline NiNode* FindOrCreateNode(NiNode* a_root, const BSFixedString& a_point, const char* a_name, NiNode* a_parent, AttachCallback* a_attached)
 		{
 			using func_t = decltype(&FindOrCreateNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(629285, 2277627) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(629285, 2277627) };  // VR: checked
 			return func(a_root, a_point, a_name, a_parent, a_attached);
 		}
 	}

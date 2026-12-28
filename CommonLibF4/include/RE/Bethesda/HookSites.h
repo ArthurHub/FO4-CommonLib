@@ -711,16 +711,16 @@ namespace RE::HookSites
 	// The call of Workshop::StartNearbyWorkshop by the button that is held near a workshop: the point of view's on flat
 	// (TogglePOVHandler), the pause button on VR (MenuOpenHandler).
 	inline constexpr CallSite WorkshopButtonStart{
-		REL::VariantID(1263350, 2234890, 0x1326760),  // the handler's OnButtonEvent, VR: tested
+		REL::VariantID(1263350, 2234890, 0x1326760),  // the handler's OnButtonEvent, VR: checked
 		REL::VariantOffset(0x1B4, 0x1B4, 0x5D4),
-		REL::VariantID(937340, 2194880, 0x1FDE20)  // Workshop::StartNearbyWorkshop, VR: tested
+		REL::VariantID(937340, 2194880, 0x1FDE20)  // Workshop::StartNearbyWorkshop, VR: checked
 	};
 	// The other call of Workshop::StartNearbyWorkshop a button leads to on flat, which holding the point of view's near a workshop
 	// reaches first: that of the prompt the HUD shows there. FO4VR has none.
 	inline constexpr CallSite WorkshopPromptStart{
 		REL::VariantID(290345, 2225098, 0),  // nsWorkshopMenu::WorkshopMenuPromptRequest::OnPromptPressed, VR: broken (VR has none)
 		REL::VariantOffset(0x34, 0x34, 0x0),
-		REL::VariantID(937340, 2194880, 0x1FDE20)  // Workshop::StartNearbyWorkshop, VR: tested
+		REL::VariantID(937340, 2194880, 0x1FDE20)  // Workshop::StartNearbyWorkshop, VR: checked
 	};
 	// ReadyWeaponHandler's call of PlayerControls::DoAction for a reload. The handler draws and holsters by a virtual, so a hook here
 	// stops the reload alone. VR's handler has the flat game's copy of the call too, at 0x5B4, which the wands never reach.
@@ -854,9 +854,9 @@ namespace RE::HookSites
 	// The deferred resolve's light-accumulation bind of slot 1 (BSGraphics::RenderTargetManager::SetCurrentRenderTarget).
 	// True Scopes hooks it.
 	inline constexpr CallSite ResolveAccumBind1{
-		REL::VariantID(73644, 2317577, 0x27FF8B0),  // OG 73644, VR: tested
+		REL::VariantID(73644, 2317577, 0x27FF8B0),  // OG 73644, VR: checked
 		REL::VariantOffset(0x538, 0x5B1, 0x54A),
-		REL::VariantID(1502425, 2277188, 0x1DB9DD0)  // BSGraphics::RenderTargetManager::SetCurrentRenderTarget, VR: tested
+		REL::VariantID(1502425, 2277188, 0x1DB9DD0)  // BSGraphics::RenderTargetManager::SetCurrentRenderTarget, VR: checked
 	};
 	// An immediate draw's call of the pass geometry draw (OG 1152191). SCISSORS hooks it.
 	inline constexpr CallSite PassDraw4{
@@ -866,9 +866,9 @@ namespace RE::HookSites
 	};
 	// A pass draw (OG 1152191). SCISSORS hooks it.
 	inline constexpr CallSite PassDraw1{
-		REL::VariantID(534855, 2318706, 0x2891AF0),  // OG 534855, VR: tested
+		REL::VariantID(534855, 2318706, 0x2891AF0),  // OG 534855, VR: checked
 		REL::VariantOffset(0x75, 0x75, 0x87),
-		REL::VariantID(1152191, 2318696, 0x28909C0)  // OG 1152191, VR: tested
+		REL::VariantID(1152191, 2318696, 0x28909C0)  // OG 1152191, VR: checked
 	};
 	// A pass draw (OG 1152191). SCISSORS hooks it.
 	inline constexpr CallSite PassDraw2{
@@ -896,42 +896,42 @@ namespace RE::HookSites
 	};
 	// Main::OnIdle's call that runs the scope eye gate (0xEF19F0), right after the arm update. True Scopes hooks it.
 	inline constexpr CallSite OnIdleScopeEyeGate{
-		REL::VariantID(0, 0, 0xD83DE0),  // Main::OnIdle, VR: tested
+		REL::VariantID(0, 0, 0xD83DE0),  // Main::OnIdle, VR: checked
 		REL::VariantOffset(0, 0, 0x15C),
-		REL::VariantID(0, 0, 0xEF19F0)  // 0xEF19F0, VR: tested
+		REL::VariantID(0, 0, 0xEF19F0)  // 0xEF19F0, VR: checked
 	};
 
 	// Hits, damage and melee, VR only.
 
 	// A VR melee hit's call of Actor::CombatHit. SCISSORS hooks it.
 	inline constexpr CallSite MeleeCombatHit4{
-		REL::VariantID(0, 0, 0xE56B10),  // 0xE56B10, VR: tested
+		REL::VariantID(0, 0, 0xE56B10),  // 0xE56B10, VR: checked
 		REL::VariantOffset(0, 0, 0x2FA),
-		REL::VariantID(0, 0, 0xE57EB0)  // Actor::CombatHit, VR: tested
+		REL::VariantID(0, 0, 0xE57EB0)  // Actor::CombatHit, VR: checked
 	};
 	// The VR melee impact callback's first call of Actor::GetCurrentWeapon. ROCK hooks it.
 	inline constexpr CallSite SecondaryMeleeWeapon1{
-		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: tested
+		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: checked
 		REL::VariantOffset(0, 0, 0x43),
-		REL::VariantID(0, 0, 0xE50DA0)  // Actor::GetCurrentWeapon, VR: tested
+		REL::VariantID(0, 0, 0xE50DA0)  // Actor::GetCurrentWeapon, VR: checked
 	};
 	// The VR melee impact callback's second call of Actor::GetCurrentWeapon. ROCK hooks it.
 	inline constexpr CallSite SecondaryMeleeWeapon2{
-		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: tested
+		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: checked
 		REL::VariantOffset(0, 0, 0x63),
-		REL::VariantID(0, 0, 0xE50DA0)  // Actor::GetCurrentWeapon, VR: tested
+		REL::VariantID(0, 0, 0xE50DA0)  // Actor::GetCurrentWeapon, VR: checked
 	};
 	// The VR melee impact callback's call of the object impact (0xE56FA0). ROCK hooks it.
 	inline constexpr CallSite SecondaryMeleeObjectImpact{
-		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: tested
+		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: checked
 		REL::VariantOffset(0, 0, 0x8E2),
-		REL::VariantID(0, 0, 0xE56FA0)  // 0xE56FA0, VR: tested
+		REL::VariantID(0, 0, 0xE56FA0)  // 0xE56FA0, VR: checked
 	};
 	// The VR melee impact callback's call of the actor hit (0xE56B10). ROCK hooks it.
 	inline constexpr CallSite SecondaryMeleeActorHit{
-		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: tested
+		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: checked
 		REL::VariantOffset(0, 0, 0x8F3),
-		REL::VariantID(0, 0, 0xE56B10)  // 0xE56B10, VR: tested
+		REL::VariantID(0, 0, 0xE56B10)  // 0xE56B10, VR: checked
 	};
 
 	// Equipping and weapons, VR only.
@@ -939,69 +939,69 @@ namespace RE::HookSites
 	// Actor::EquipObject's call of VR's equip preparation (0xEF8E60), which delays the trigger after an equip. ROCK hooks
 	// it.
 	inline constexpr CallSite EquipObjectPrepare{
-		REL::VariantID(0, 0, 0xE0F920),  // Actor::EquipObject, VR: tested
+		REL::VariantID(0, 0, 0xE0F920),  // Actor::EquipObject, VR: checked
 		REL::VariantOffset(0, 0, 0xE74),
-		REL::VariantID(0, 0, 0xEF8E60)  // 0xEF8E60, VR: tested
+		REL::VariantID(0, 0, 0xEF8E60)  // 0xEF8E60, VR: checked
 	};
 	// The player's recoil step's call of Actor::GetAimModel. ROCK hooks it.
 	inline constexpr CallSite SecondaryAimModel1{
-		REL::VariantID(0, 0, 0xEF96B0),  // callee, VR: tested
+		REL::VariantID(0, 0, 0xEF96B0),  // callee, VR: checked
 		REL::VariantOffset(0, 0, 0x2C),
-		REL::VariantID(0, 0, 0xE526A0)  // Actor::GetAimModel, VR: tested
+		REL::VariantID(0, 0, 0xE526A0)  // Actor::GetAimModel, VR: checked
 	};
 	// A call of Actor::GetAimModel in the player's aim update. ROCK hooks it.
 	inline constexpr CallSite SecondaryAimModel2{
-		REL::VariantID(0, 0, 0xEFD0B0),  // 0xEFD0B0, VR: tested
+		REL::VariantID(0, 0, 0xEFD0B0),  // 0xEFD0B0, VR: checked
 		REL::VariantOffset(0, 0, 0x20),
-		REL::VariantID(0, 0, 0xE526A0)  // Actor::GetAimModel, VR: tested
+		REL::VariantID(0, 0, 0xE526A0)  // Actor::GetAimModel, VR: checked
 	};
 	// A call of Actor::GetAimModel in the player's aim update. ROCK hooks it.
 	inline constexpr CallSite SecondaryAimModel3{
-		REL::VariantID(0, 0, 0xEFD1C0),  // 0xEFD1C0, VR: tested
+		REL::VariantID(0, 0, 0xEFD1C0),  // 0xEFD1C0, VR: checked
 		REL::VariantOffset(0, 0, 0x27),
-		REL::VariantID(0, 0, 0xE526A0)  // Actor::GetAimModel, VR: tested
+		REL::VariantID(0, 0, 0xE526A0)  // Actor::GetAimModel, VR: checked
 	};
 
 	// Pip-Boy, menus and Scaleform, VR only.
 
 	// The Pip-Boy's hand input's first call of BSUIScaleformData::SendUIScaleformEvent. ROCK hooks it.
 	inline constexpr CallSite PipboyHandSendEvent1{
-		REL::VariantID(0, 0, 0xBA2550),  // 0xBA2550, VR: tested
+		REL::VariantID(0, 0, 0xBA2550),  // 0xBA2550, VR: checked
 		REL::VariantOffset(0, 0, 0x8FF),
-		REL::VariantID(0, 0, 0x20D9BF0)  // BSUIScaleformData::SendUIScaleformEvent, VR: tested
+		REL::VariantID(0, 0, 0x20D9BF0)  // BSUIScaleformData::SendUIScaleformEvent, VR: checked
 	};
 	// The Pip-Boy's hand input's second call of BSUIScaleformData::SendUIScaleformEvent. ROCK hooks it.
 	inline constexpr CallSite PipboyHandSendEvent2{
-		REL::VariantID(0, 0, 0xBA2550),  // 0xBA2550, VR: tested
+		REL::VariantID(0, 0, 0xBA2550),  // 0xBA2550, VR: checked
 		REL::VariantOffset(0, 0, 0x93C),
-		REL::VariantID(0, 0, 0x20D9BF0)  // BSUIScaleformData::SendUIScaleformEvent, VR: tested
+		REL::VariantID(0, 0, 0x20D9BF0)  // BSUIScaleformData::SendUIScaleformEvent, VR: checked
 	};
 	// The Pip-Boy light handler's call of VR's flashlight-hold query (0xFC1C40). ROCK hooks it.
 	inline constexpr CallSite PipboyLightHoldQuery{
-		REL::VariantID(0, 0, 0x1326D90),  // 0x1326D90, VR: tested
+		REL::VariantID(0, 0, 0x1326D90),  // 0x1326D90, VR: checked
 		REL::VariantOffset(0, 0, 0x2ED),
-		REL::VariantID(0, 0, 0xFC1C40)  // 0xFC1C40, VR: tested
+		REL::VariantID(0, 0, 0xFC1C40)  // 0xFC1C40, VR: checked
 	};
 	// A quick-loot panel update's call of BSSpinLock::Lock. ROCK hooks it to give the panel to the left wand. VR only.
 	inline constexpr CallSite QuickLootPanelLock{
-		REL::VariantID(0, 0, 0xA92290),  // 0xA92290, VR: tested
+		REL::VariantID(0, 0, 0xA92290),  // 0xA92290, VR: checked
 		REL::VariantOffset(0, 0, 0x187),
-		REL::VariantID(0, 0, 0x24E10)  // BSSpinLock::Lock, VR: tested
+		REL::VariantID(0, 0, 0x24E10)  // BSSpinLock::Lock, VR: checked
 	};
 
 	// World, references and decals, VR only.
 
 	// BGSDistantTreeBlock::UpdateTreeVisibility's call of VR's loaded-mod count. FalloutVRESL hooks it.
 	inline constexpr CallSite DistantTreeVisibilityFileForTempID{
-		REL::VariantID(0, 0, 0x79EF50),  // BGSDistantTreeBlock::UpdateTreeVisibility, VR: tested
+		REL::VariantID(0, 0, 0x79EF50),  // BGSDistantTreeBlock::UpdateTreeVisibility, VR: checked
 		REL::VariantOffset(0, 0, 0xBA),
-		REL::VariantID(0, 0, 0x11E8D0)  // 0x11E8D0, VR: tested
+		REL::VariantID(0, 0, 0x11E8D0)  // 0x11E8D0, VR: checked
 	};
 	// The pre-culled objects' AddObjectByID worker's call of Get3DForID (0x27E0980). Buffout 4 hooks it.
 	inline constexpr CallSite PreCulledGet3DForID{
-		REL::VariantID(0, 0, 0x27E05F0),  // 0x27E05F0, VR: tested
+		REL::VariantID(0, 0, 0x27E05F0),  // 0x27E05F0, VR: checked
 		REL::VariantOffset(0, 0, 0x85),
-		REL::VariantID(0, 0, 0x27E0980)  // 0x27E0980, VR: tested
+		REL::VariantID(0, 0, 0x27E0980)  // 0x27E0980, VR: checked
 	};
 
 	// Rendering, VR only.
@@ -1009,65 +1009,65 @@ namespace RE::HookSites
 	// The eye gate's call that feeds its per-frame scope proximity verdict (True Scopes' pose gate; ROCK's native scopes).
 	// ROCK and True Scopes hook it.
 	inline constexpr CallSite ScopeEyeGateVerdict{
-		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: tested
+		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: checked
 		REL::VariantOffset(0, 0, 0xA1F),
-		REL::VariantID(0, 0, 0xEFAA60)  // 0xEFAA60, VR: tested
+		REL::VariantID(0, 0, 0xEFAA60)  // 0xEFAA60, VR: checked
 	};
 	// The eye gate's call of ImageSpaceModifierInstanceForm::Trigger: the aim controller's approach fade. True Scopes
 	// hooks it.
 	inline constexpr CallSite ScopeApproachFade{
-		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: tested
+		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: checked
 		REL::VariantOffset(0, 0, 0xB1C),
-		REL::VariantID(0, 0, 0x37CF50)  // ImageSpaceModifierInstanceForm::Trigger, VR: tested
+		REL::VariantID(0, 0, 0x37CF50)  // ImageSpaceModifierInstanceForm::Trigger, VR: checked
 	};
 	// The scope state update's read of the renderer's scoped flag (0x1D947B0). True Scopes hooks it.
 	inline constexpr CallSite ScopeStateRead{
-		REL::VariantID(0, 0, 0xEFAA60),  // 0xEFAA60, VR: tested
+		REL::VariantID(0, 0, 0xEFAA60),  // 0xEFAA60, VR: checked
 		REL::VariantOffset(0, 0, 0x57),
-		REL::VariantID(0, 0, 0x1D947B0)  // 0x1D947B0, VR: tested
+		REL::VariantID(0, 0, 0x1D947B0)  // 0x1D947B0, VR: checked
 	};
 	// The scope state update's write of the renderer's scoped flag (0x1D947A0), its only caller. True Scopes hooks it.
 	inline constexpr CallSite ScopeArmWrite{
-		REL::VariantID(0, 0, 0xEFAA60),  // 0xEFAA60, VR: tested
+		REL::VariantID(0, 0, 0xEFAA60),  // 0xEFAA60, VR: checked
 		REL::VariantOffset(0, 0, 0x6E),
-		REL::VariantID(0, 0, 0x1D947A0)  // 0x1D947A0, VR: tested
+		REL::VariantID(0, 0, 0x1D947A0)  // 0x1D947A0, VR: checked
 	};
 	// The renderer's frame end: the full submit of the stereo texture (0x1BABE90). RPS UI Framework hooks it.
 	inline constexpr CallSite SubmitStereoTextureFull{
-		REL::VariantID(0, 0, 0x1D8DAB0),  // BSGraphics::Renderer::End, VR: tested
+		REL::VariantID(0, 0, 0x1D8DAB0),  // BSGraphics::Renderer::End, VR: checked
 		REL::VariantOffset(0, 0, 0x72),
-		REL::VariantID(0, 0, 0x1BABE90)  // 0x1BABE90, VR: tested
+		REL::VariantID(0, 0, 0x1BABE90)  // 0x1BABE90, VR: checked
 	};
 	// The second submit of the stereo texture (0x1BABE90); the full one and this run both or neither. RPS UI Framework
 	// hooks it.
 	inline constexpr CallSite SubmitStereoTextureSpecial{
-		REL::VariantID(0, 0, 0x1D8DBF0),  // 0x1D8DBF0, VR: tested
+		REL::VariantID(0, 0, 0x1D8DBF0),  // 0x1D8DBF0, VR: checked
 		REL::VariantOffset(0, 0, 0x35),
-		REL::VariantID(0, 0, 0x1BABE90)  // 0x1BABE90, VR: tested
+		REL::VariantID(0, 0, 0x1BABE90)  // 0x1BABE90, VR: checked
 	};
 	// A record draw (0x1DA51E0) in the geometry record pass (0x1D97AA0). SCISSORS hooks it.
 	inline constexpr CallSite RecordDraw1{
-		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: tested
+		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: checked
 		REL::VariantOffset(0, 0, 0xE5C),
-		REL::VariantID(0, 0, 0x1DA51E0)  // 0x1DA51E0, VR: tested
+		REL::VariantID(0, 0, 0x1DA51E0)  // 0x1DA51E0, VR: checked
 	};
 	// A record draw (0x1DA4C40) in the geometry record pass. SCISSORS hooks it.
 	inline constexpr CallSite RecordDraw2{
-		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: tested
+		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: checked
 		REL::VariantOffset(0, 0, 0xE73),
-		REL::VariantID(0, 0, 0x1DA4C40)  // 0x1DA4C40, VR: tested
+		REL::VariantID(0, 0, 0x1DA4C40)  // 0x1DA4C40, VR: checked
 	};
 	// A record draw (0x1DA51E0) in the geometry record pass. SCISSORS hooks it.
 	inline constexpr CallSite RecordDraw3{
-		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: tested
+		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: checked
 		REL::VariantOffset(0, 0, 0xE91),
-		REL::VariantID(0, 0, 0x1DA51E0)  // 0x1DA51E0, VR: tested
+		REL::VariantID(0, 0, 0x1DA51E0)  // 0x1DA51E0, VR: checked
 	};
 	// A record draw (0x1DA4FA0) in the geometry record pass. SCISSORS hooks it.
 	inline constexpr CallSite RecordDraw4{
-		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: tested
+		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: checked
 		REL::VariantOffset(0, 0, 0xEA8),
-		REL::VariantID(0, 0, 0x1DA4FA0)  // 0x1DA4FA0, VR: tested
+		REL::VariantID(0, 0, 0x1DA4FA0)  // 0x1DA4FA0, VR: checked
 	};
 	// BSShaderUtil::RenderScene's forward render pass (0x281CC90). Inventory 3D Fix hooks it.
 	inline constexpr CallSite RenderSceneForwardPass{
@@ -1078,45 +1078,45 @@ namespace RE::HookSites
 	// The deferred resolve's light-accumulation bind of slot 0 (BSGraphics::RenderTargetManager::SetCurrentRenderTarget).
 	// True Scopes hooks it.
 	inline constexpr CallSite ResolveAccumBind0{
-		REL::VariantID(0, 0, 0x27FF8B0),  // 0x27FF8B0, VR: tested
+		REL::VariantID(0, 0, 0x27FF8B0),  // 0x27FF8B0, VR: checked
 		REL::VariantOffset(0, 0, 0x51B),
-		REL::VariantID(0, 0, 0x1DB9DD0)  // BSGraphics::RenderTargetManager::SetCurrentRenderTarget, VR: tested
+		REL::VariantID(0, 0, 0x1DB9DD0)  // BSGraphics::RenderTargetManager::SetCurrentRenderTarget, VR: checked
 	};
 	// BSShaderUtil::SetCameraFOV's call that sets up each eye's projection. Better Scopes and VRCP FovUtil hook it.
 	inline constexpr CallSite SetCameraFOVEyeProjection{
-		REL::VariantID(0, 0, 0x2804A90),  // BSShaderUtil::SetCameraFOV, VR: tested
+		REL::VariantID(0, 0, 0x2804A90),  // BSShaderUtil::SetCameraFOV, VR: checked
 		REL::VariantOffset(0, 0, 0x196),
-		REL::VariantID(0, 0, 0x1C2BF60)  // 0x1C2BF60, VR: tested
+		REL::VariantID(0, 0, 0x1C2BF60)  // 0x1C2BF60, VR: checked
 	};
 	// An immediate draw's call of the pass geometry draw (0x28909C0). SCISSORS hooks it.
 	inline constexpr CallSite PassDraw5{
-		REL::VariantID(0, 0, 0x284AFE0),  // 0x284AFE0, VR: tested
+		REL::VariantID(0, 0, 0x284AFE0),  // 0x284AFE0, VR: checked
 		REL::VariantOffset(0, 0, 0x33B),
-		REL::VariantID(0, 0, 0x28909C0)  // 0x28909C0, VR: tested
+		REL::VariantID(0, 0, 0x28909C0)  // 0x28909C0, VR: checked
 	};
 	// A cached group replay (0x28AA8D0). SCISSORS hooks it.
 	inline constexpr CallSite ReplayGroup1{
-		REL::VariantID(0, 0, 0x28AAB20),  // 0x28AAB20, VR: tested
+		REL::VariantID(0, 0, 0x28AAB20),  // 0x28AAB20, VR: checked
 		REL::VariantOffset(0, 0, 0x41),
-		REL::VariantID(0, 0, 0x28AA8D0)  // 0x28AA8D0, VR: tested
+		REL::VariantID(0, 0, 0x28AA8D0)  // 0x28AA8D0, VR: checked
 	};
 	// A cached group replay (0x28AA8D0). SCISSORS hooks it.
 	inline constexpr CallSite ReplayGroup2{
-		REL::VariantID(0, 0, 0x28AABA0),  // 0x28AABA0, VR: tested
+		REL::VariantID(0, 0, 0x28AABA0),  // 0x28AABA0, VR: checked
 		REL::VariantOffset(0, 0, 0x27),
-		REL::VariantID(0, 0, 0x28AA8D0)  // 0x28AA8D0, VR: tested
+		REL::VariantID(0, 0, 0x28AA8D0)  // 0x28AA8D0, VR: checked
 	};
 	// A cached group replay (0x28AA8D0). SCISSORS hooks it.
 	inline constexpr CallSite ReplayGroup3{
-		REL::VariantID(0, 0, 0x28AABE0),  // 0x28AABE0, VR: tested
+		REL::VariantID(0, 0, 0x28AABE0),  // 0x28AABE0, VR: checked
 		REL::VariantOffset(0, 0, 0x2C),
-		REL::VariantID(0, 0, 0x28AA8D0)  // 0x28AA8D0, VR: tested
+		REL::VariantID(0, 0, 0x28AA8D0)  // 0x28AA8D0, VR: checked
 	};
 	// The effect shader's per-geometry setup call (0x2813560). FRIK hooks it.
 	inline constexpr CallSite EffectShaderSetup{
-		REL::VariantID(0, 0, 0x28D31F0),  // 0x28D31F0, VR: tested
+		REL::VariantID(0, 0, 0x28D31F0),  // 0x28D31F0, VR: checked
 		REL::VariantOffset(0, 0, 0x4A),
-		REL::VariantID(0, 0, 0x2813560)  // 0x2813560, VR: tested
+		REL::VariantID(0, 0, 0x2813560)  // 0x2813560, VR: checked
 	};
 
 	// Patch sites.
@@ -1483,7 +1483,7 @@ namespace RE::HookSites
 	// TESDataHandler::ClearData's store of the loaded-file count (mov [r14+0FC0h], edi). FalloutVRESL NOPs it so its
 	// own file count survives.
 	inline constexpr PatchSite ClearDataLoadedFileCount{
-		REL::VariantID(0, 0, 0x11EDE0),  // TESDataHandler::ClearData, VR: tested
+		REL::VariantID(0, 0, 0x11EDE0),  // TESDataHandler::ClearData, VR: checked
 		REL::VariantOffset(0, 0, 0x996),
 		REL::VariantBytes("", "", "41 89 BE C0 0F 00 00")
 	};
@@ -1491,7 +1491,7 @@ namespace RE::HookSites
 	// it with its own call and a jump past it; Daytripper 4's small file loader keeps its first 0x22 bytes and branches
 	// from there to its own call, which comes back at the site's end.
 	inline constexpr PatchSite AddFileLoop{
-		REL::VariantID(0, 0, 0x123490),  // 0x123490, VR: tested
+		REL::VariantID(0, 0, 0x123490),  // 0x123490, VR: checked
 		REL::VariantOffset(0, 0, 0x9B5),
 		REL::VariantBytes(
 			"",
@@ -1506,21 +1506,21 @@ namespace RE::HookSites
 	// A test in BipedAnim::LoadAndAttachAddOn's second weapon model setup (test al, al; je; cmp r12d, 20h). ROCK jumps
 	// from there to its own choice of model.
 	inline constexpr PatchSite AddOnSecondWeaponTest1{
-		REL::VariantID(0, 0, 0x1C9F70),  // BipedAnim::LoadAndAttachAddOn, VR: tested
+		REL::VariantID(0, 0, 0x1C9F70),  // BipedAnim::LoadAndAttachAddOn, VR: checked
 		REL::VariantOffset(0, 0, 0x22D),
 		REL::VariantBytes("", "", "84 C0 74 1E 41 83 FC 20")
 	};
 	// The second test in BipedAnim::LoadAndAttachAddOn's second weapon model setup (test al, al; je; cmp r12d, 20h).
 	// ROCK jumps from there to its own choice of model.
 	inline constexpr PatchSite AddOnSecondWeaponTest2{
-		REL::VariantID(0, 0, 0x1C9F70),  // BipedAnim::LoadAndAttachAddOn, VR: tested
+		REL::VariantID(0, 0, 0x1C9F70),  // BipedAnim::LoadAndAttachAddOn, VR: checked
 		REL::VariantOffset(0, 0, 0x307),
 		REL::VariantBytes("", "", "84 C0 74 0A 41 83 FC 20")
 	};
 	// The third test in BipedAnim::LoadAndAttachAddOn's second weapon model setup (test al, al; je; cmp r12d, 20h).
 	// ROCK jumps from there to its own choice of model.
 	inline constexpr PatchSite AddOnSecondWeaponTest3{
-		REL::VariantID(0, 0, 0x1C9F70),  // BipedAnim::LoadAndAttachAddOn, VR: tested
+		REL::VariantID(0, 0, 0x1C9F70),  // BipedAnim::LoadAndAttachAddOn, VR: checked
 		REL::VariantOffset(0, 0, 0x337),
 		REL::VariantBytes("", "", "84 C0 74 16 41 83 FC 20")
 	};
@@ -1530,48 +1530,48 @@ namespace RE::HookSites
 	// The has-scope bit taken from the weapon flags in the player's weapon update (shr ebx, 15h; and bl, 1). ROCK jumps
 	// to code that adds its own scope test.
 	inline constexpr PatchSite ScopeGeometryHasScope{
-		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: tested
+		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: checked
 		REL::VariantOffset(0, 0, 0x88E),
 		REL::VariantBytes("", "", "C1 EB 15 80 E3 01")
 	};
 	// The player weapon update's test of the scope decision (test bl, bl). ROCK writes test al, al.
 	inline constexpr PatchSite ScopeConeFadeTest{
-		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: tested
+		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: checked
 		REL::VariantOffset(0, 0, 0xA28),
 		REL::VariantBytes("", "", "84 DB")
 	};
 	// The melee velocity check's load of the primary wand node (mov rax, [rip+...]). ROCK calls its own wand choice
 	// there.
 	inline constexpr PatchSite MeleeVelocityWandLoad{
-		REL::VariantID(0, 0, 0xEFE880),  // 0xEFE880, VR: tested
+		REL::VariantID(0, 0, 0xEFE880),  // 0xEFE880, VR: checked
 		REL::VariantOffset(0, 0, 0x4E3),
 		REL::VariantBytes("", "", "48 8B 05 46 A1 BC 04")
 	};
 	// The melee contact's load of the primary wand node for the gun bash speed (mov rax, [rip+...]). ROCK calls its own
 	// wand choice there.
 	inline constexpr PatchSite MeleeBashWandLoad{
-		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: tested
+		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: checked
 		REL::VariantOffset(0, 0, 0x333),
 		REL::VariantBytes("", "", "48 8B 05 76 9B BC 04")
 	};
 	// The melee contact's load of the primary wand node for the hit (mov r14, [rip+...]). ROCK calls its own wand
 	// choice there.
 	inline constexpr PatchSite MeleeHitWandLoad{
-		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: tested
+		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: checked
 		REL::VariantOffset(0, 0, 0x50A),
 		REL::VariantBytes("", "", "4C 8B 35 9F 99 BC 04")
 	};
 	// The melee contact's load of the primary wand node for the hit velocity (mov rax, [rip+...]). ROCK calls its own
 	// wand choice there.
 	inline constexpr PatchSite MeleeHitVelocityWandLoad{
-		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: tested
+		REL::VariantID(0, 0, 0xEFF000),  // 0xEFF000, VR: checked
 		REL::VariantOffset(0, 0, 0x6F8),
 		REL::VariantBytes("", "", "48 8B 05 B1 97 BC 04")
 	};
 	// ReadyWeaponHandler's grip result (sete dil). VR Controls Config writes xor edi, edi so the grip no longer draws
 	// or sheathes the weapon.
 	inline constexpr PatchSite ReadyWeaponGripCheck{
-		REL::VariantID(0, 0, 0xFC9220),  // 0xFC9220, VR: tested
+		REL::VariantID(0, 0, 0xFC9220),  // 0xFC9220, VR: checked
 		REL::VariantOffset(0, 0, 0x81),
 		REL::VariantBytes("", "", "40 0F 94 C7")
 	};
@@ -1580,13 +1580,13 @@ namespace RE::HookSites
 
 	// A jump in BGSTerminal::Show's Pip-Boy display decision (je). Heisenberg writes jmp.
 	inline constexpr PatchSite TerminalPipboyTest2{
-		REL::VariantID(0, 0, 0x2EDE20),  // BGSTerminal::Show, VR: tested
+		REL::VariantID(0, 0, 0x2EDE20),  // BGSTerminal::Show, VR: checked
 		REL::VariantOffset(0, 0, 0x3E),
 		REL::VariantBytes("", "", "74")
 	};
 	// A jump in the terminal's Pip-Boy display decision (jne). Heisenberg writes jmp so terminals show on the Pip-Boy.
 	inline constexpr PatchSite TerminalPipboyTest1{
-		REL::VariantID(0, 0, 0xC33C60),  // 0xC33C60, VR: tested
+		REL::VariantID(0, 0, 0xC33C60),  // 0xC33C60, VR: checked
 		REL::VariantOffset(0, 0, 0xA0),
 		REL::VariantBytes("", "", "75")
 	};
@@ -1605,111 +1605,111 @@ namespace RE::HookSites
 
 	// A store in the geometry record pass (mov [rsp+60h], rbx). Buffout 4 jumps to code that skips a null glow map.
 	inline constexpr PatchSite GeometryRecordStore{
-		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: tested
+		REL::VariantID(0, 0, 0x1D97AA0),  // 0x1D97AA0, VR: checked
 		REL::VariantOffset(0, 0, 0x2E4),
 		REL::VariantBytes("", "", "48 89 5C 24 60")
 	};
 	// A shadow cascade entry's store (mov [rax+r10+90h], rdx). VR Shadow Boost jumps to code that also clears the
 	// entry.
 	inline constexpr PatchSite ShadowCascadeEntryStore{
-		REL::VariantID(0, 0, 0x27A51E0),  // 0x27A51E0, VR: tested
+		REL::VariantID(0, 0, 0x27A51E0),  // 0x27A51E0, VR: checked
 		REL::VariantOffset(0, 0, 0xC0),
 		REL::VariantBytes("", "", "4A 89 94 10 90 00 00 00")
 	};
 	// ShadowSceneNode::UpdateLightList's jump past the tiled light dispatch on VR (jne). Tiled Lighting NOPs it.
 	inline constexpr PatchSite UpdateLightListVRSkip{
-		REL::VariantID(0, 0, 0x27EE2F0),  // ShadowSceneNode::UpdateLightList, VR: tested
+		REL::VariantID(0, 0, 0x27EE2F0),  // ShadowSceneNode::UpdateLightList, VR: checked
 		REL::VariantOffset(0, 0, 0x2DC),
 		REL::VariantBytes("", "", "75 16")
 	};
 	// A shadow load through r10 (mov rbp, [r10+180h]). VR Shadow Boost jumps to code that checks r10 and rbp first.
 	inline constexpr PatchSite ShadowNodeLoad{
-		REL::VariantID(0, 0, 0x2813740),  // 0x2813740, VR: tested
+		REL::VariantID(0, 0, 0x2813740),  // 0x2813740, VR: checked
 		REL::VariantOffset(0, 0, 0x3F),
 		REL::VariantBytes("", "", "49 8B AA 80 01 00 00")
 	};
 	// The right eye's far shadow dispatch test (je). VR Shadow Boost writes jmp.
 	inline constexpr PatchSite ShadowStereoDispatchTest{
-		REL::VariantID(0, 0, 0x281BD40),  // 0x281BD40, VR: tested
+		REL::VariantID(0, 0, 0x281BD40),  // 0x281BD40, VR: checked
 		REL::VariantOffset(0, 0, 0xDC),
 		REL::VariantBytes("", "", "74")
 	};
 	// A second pass's tail jump to the geometry draw (jmp rel32). SCISSORS jumps to the same code.
 	inline constexpr PatchSite PassDrawTailJump2{
-		REL::VariantID(0, 0, 0x28458A0),  // 0x28458A0, VR: tested
+		REL::VariantID(0, 0, 0x28458A0),  // 0x28458A0, VR: checked
 		REL::VariantOffset(0, 0, 0x32),
 		REL::VariantBytes("", "", "E9 E9 B0 04 00")
 	};
 	// The low byte of the initial shadow cascade mask (mov dword ptr [rip+...], 0Fh: the 0F). VR Shadow Boost rewrites
 	// it.
 	inline constexpr PatchSite ShadowCascadeMaskInitial{
-		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: tested
+		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: checked
 		REL::VariantOffset(0, 0, 0x1B),
 		REL::VariantBytes("", "", "0F")
 	};
 	// The low byte of the fallback shadow cascade mask (mov dword ptr [rip+...], 0Fh: the 0F). VR Shadow Boost rewrites
 	// it.
 	inline constexpr PatchSite ShadowCascadeMaskFallback{
-		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: tested
+		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: checked
 		REL::VariantOffset(0, 0, 0x58),
 		REL::VariantBytes("", "", "0F")
 	};
 	// The low byte of the cascade mask rotation's second entry (mov dword ptr [rsp+64h], 5: the 05). VR Shadow Boost
 	// rewrites it.
 	inline constexpr PatchSite ShadowCascadeMaskRotation1{
-		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: tested
+		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: checked
 		REL::VariantOffset(0, 0, 0x6C),
 		REL::VariantBytes("", "", "05")
 	};
 	// The low byte of the cascade mask rotation's fourth entry (mov dword ptr [rsp+6Ch], 9: the 09). VR Shadow Boost
 	// rewrites it.
 	inline constexpr PatchSite ShadowCascadeMaskRotation3{
-		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: tested
+		REL::VariantID(0, 0, 0x284E9E0),  // 0x284E9E0, VR: checked
 		REL::VariantOffset(0, 0, 0x7F),
 		REL::VariantBytes("", "", "09")
 	};
 	// A read of the shadow cascade count in the render setup (mov eax, [rip+...]). VR Shadow Boost writes mov eax, 4.
 	inline constexpr PatchSite ShadowCascadeCountRead2{
-		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: tested
+		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: checked
 		REL::VariantOffset(0, 0, 0xD40),
 		REL::VariantBytes("", "", "8B 05 72 F0 07 01")
 	};
 	// The render target setup's jump past the VR tiled targets (je). Tiled Lighting NOPs it.
 	inline constexpr PatchSite TiledLightingTargetGate1{
-		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: tested
+		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: checked
 		REL::VariantOffset(0, 0, 0x1026),
 		REL::VariantBytes("", "", "74 3A")
 	};
 	// The render target setup's jump past the tiled targets (je). Tiled Lighting NOPs it.
 	inline constexpr PatchSite TiledLightingTargetGate2{
-		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: tested
+		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: checked
 		REL::VariantOffset(0, 0, 0x116C),
 		REL::VariantBytes("", "", "74 3A")
 	};
 	// A second read of the shadow cascade count in the render setup (mov eax, [rip+...]). VR Shadow Boost writes mov
 	// eax, 4.
 	inline constexpr PatchSite ShadowCascadeCountRead3{
-		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: tested
+		REL::VariantID(0, 0, 0x28A4A60),  // 0x28A4A60, VR: checked
 		REL::VariantOffset(0, 0, 0x11DC),
 		REL::VariantBytes("", "", "8B 05 D6 EB 07 01")
 	};
 	// The displacement of the right eye's shadow map read for activation (mov rcx, [r15+58h]: the 58). VR Shadow Boost
 	// writes 50h, the left eye's.
 	inline constexpr PatchSite ShadowMapActivateEye{
-		REL::VariantID(0, 0, 0x290D640),  // 0x290D640, VR: tested
+		REL::VariantID(0, 0, 0x290D640),  // 0x290D640, VR: checked
 		REL::VariantOffset(0, 0, 0x390),
 		REL::VariantBytes("", "", "58")
 	};
 	// The displacement of the right eye's shadow map read for the dispatch (mov rdx, [r15+58h]: the 58). VR Shadow
 	// Boost writes 50h.
 	inline constexpr PatchSite ShadowMapDispatchEye{
-		REL::VariantID(0, 0, 0x290D640),  // 0x290D640, VR: tested
+		REL::VariantID(0, 0, 0x290D640),  // 0x290D640, VR: checked
 		REL::VariantOffset(0, 0, 0x399),
 		REL::VariantBytes("", "", "58")
 	};
 	// The immediate of the setup's cascade count test (cmp dword ptr [rip+...], 2: the 02). VR Shadow Boost writes 4.
 	inline constexpr PatchSite ShadowCascadeCountCompare{
-		REL::VariantID(0, 0, 0x290DBD0),  // 0x290DBD0, VR: tested
+		REL::VariantID(0, 0, 0x290DBD0),  // 0x290DBD0, VR: checked
 		REL::VariantOffset(0, 0, 0x39),
 		REL::VariantBytes("", "", "02")
 	};
@@ -2795,14 +2795,14 @@ namespace RE::HookSites
 	// PrepareSunShadow places the cascades' cameras before the frame's draw unless this says no. 1.10.984 and later have it
 	// inlined in the function that sets the draw up. Faster Shadows hooks it.
 	inline constexpr CallSite SunShadowsCameraCheck{
-		REL::VariantID(432406, 2318298, 0x28440C0),  // DrawWorld::PrepareSunShadow or its caller, VR: tested
+		REL::VariantID(432406, 2318298, 0x28440C0),  // DrawWorld::PrepareSunShadow or its caller, VR: checked
 		REL::VariantOffset(0x4, 0x168, 0xC),
 		REL::VariantID(891082, 2275902, 0x1D4B6C0)  // CullingJob::QBatchEnabled, VR: checked
 	};
 
 	// And gathers what casts a shadow into them unless this says no. Faster Shadows hooks it.
 	inline constexpr CallSite SunShadowsBatchCheck{
-		REL::VariantID(432406, 2318298, 0x28440C0),  // DrawWorld::PrepareSunShadow or its caller, VR: tested
+		REL::VariantID(432406, 2318298, 0x28440C0),  // DrawWorld::PrepareSunShadow or its caller, VR: checked
 		REL::VariantOffset(0x31, 0x195, 0x58),
 		REL::VariantID(891082, 2275902, 0x1D4B6C0)  // CullingJob::QBatchEnabled, VR: checked
 	};
@@ -3386,35 +3386,35 @@ namespace RE::HookSites
 	// fast equip sound handler. ROCK redirects them. No engine code reaches EquipSound1's and UnequipSound1's lambdas
 	// (.pdata only).
 	inline constexpr CallSite EquipSound1{
-		REL::VariantID(0, 0, 0xFF4870),  // 0xFF4870, VR: tested
+		REL::VariantID(0, 0, 0xFF4870),  // 0xFF4870, VR: checked
 		REL::VariantOffset(0, 0, 0x61),
-		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: tested
+		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: checked
 	};
 	inline constexpr CallSite EquipSound2{
-		REL::VariantID(0, 0, 0xFF5FA0),  // 0xFF5FA0, VR: tested
+		REL::VariantID(0, 0, 0xFF5FA0),  // 0xFF5FA0, VR: checked
 		REL::VariantOffset(0, 0, 0xA6),
-		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: tested
+		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: checked
 	};
 	inline constexpr CallSite UnequipSound1{
-		REL::VariantID(0, 0, 0xFF4900),  // 0xFF4900, VR: tested
+		REL::VariantID(0, 0, 0xFF4900),  // 0xFF4900, VR: checked
 		REL::VariantOffset(0, 0, 0x61),
-		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: tested
+		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: checked
 	};
 	inline constexpr CallSite UnequipSound2{
-		REL::VariantID(0, 0, 0xFF5E40),  // 0xFF5E40, VR: tested
+		REL::VariantID(0, 0, 0xFF5E40),  // 0xFF5E40, VR: checked
 		REL::VariantOffset(0, 0, 0xA6),
-		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: tested
+		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: checked
 	};
 	inline constexpr CallSite FastEquipSound{
-		REL::VariantID(0, 0, 0xFF4510),  // 0xFF4510, VR: tested
+		REL::VariantID(0, 0, 0xFF4510),  // 0xFF4510, VR: checked
 		REL::VariantOffset(0, 0, 0x62),
-		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: tested
+		REL::VariantID(0, 0, 0x81FBF0)  // BGSAudio::PlaySoundDescriptor, VR: checked
 	};
 	// The call of Actor::GetItemSound for the player's pickup and putdown sound: null plays nothing.
 	inline constexpr CallSite PlayerItemSound{
-		REL::VariantID(0, 0, 0xF20720),  // 0xF20720, VR: tested
+		REL::VariantID(0, 0, 0xF20720),  // 0xF20720, VR: checked
 		REL::VariantOffset(0, 0, 0x1A),
-		REL::VariantID(0, 0, 0xDC13D0)  // Actor::GetItemSound, VR: tested
+		REL::VariantID(0, 0, 0xDC13D0)  // Actor::GetItemSound, VR: checked
 	};
 
 	// Equipping, VR only; ROCK redirects these for a weapon in each hand.
@@ -3422,75 +3422,75 @@ namespace RE::HookSites
 	// ActorEquipManager::ToggleEquipItem's BGSEquipType::GetEquipSlotForForm, and its test whether the equip waits for the
 	// animation.
 	inline constexpr CallSite ToggleEquipItemGetSlot{
-		REL::VariantID(0, 0, 0xE70920),  // ActorEquipManager::ToggleEquipItem, VR: tested
+		REL::VariantID(0, 0, 0xE70920),  // ActorEquipManager::ToggleEquipItem, VR: checked
 		REL::VariantOffset(0, 0, 0x117),
-		REL::VariantID(0, 0, 0x146260)  // BGSEquipType::GetEquipSlotForForm, VR: tested
+		REL::VariantID(0, 0, 0x146260)  // BGSEquipType::GetEquipSlotForForm, VR: checked
 	};
 	inline constexpr CallSite ToggleEquipItemQueues{
-		REL::VariantID(0, 0, 0xE70920),  // ActorEquipManager::ToggleEquipItem, VR: tested
+		REL::VariantID(0, 0, 0xE70920),  // ActorEquipManager::ToggleEquipItem, VR: checked
 		REL::VariantOffset(0, 0, 0x159),
-		REL::VariantID(0, 0, 0xDF5050)  // Actor::ShouldQueueEquipObject, VR: tested
+		REL::VariantID(0, 0, 0xDF5050)  // Actor::ShouldQueueEquipObject, VR: checked
 	};
 	// ActorEquipManager::RestoreLastOneHandItem, at the end of each Equip and Unequip.
 	inline constexpr CallSite EquipSpellRestoreOneHand{
-		REL::VariantID(0, 0, 0xE72780),  // ActorEquipManager::Equip of a spell, VR: tested
+		REL::VariantID(0, 0, 0xE72780),  // ActorEquipManager::Equip of a spell, VR: checked
 		REL::VariantOffset(0, 0, 0x569),
-		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: tested
+		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: checked
 	};
 	inline constexpr CallSite EquipItemRestoreOneHand{
-		REL::VariantID(0, 0, 0xE72DA0),  // ActorEquipManager::Equip of an item, VR: tested
+		REL::VariantID(0, 0, 0xE72DA0),  // ActorEquipManager::Equip of an item, VR: checked
 		REL::VariantOffset(0, 0, 0x50A),
-		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: tested
+		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: checked
 	};
 	inline constexpr CallSite UnequipSpellRestoreOneHand{
-		REL::VariantID(0, 0, 0xE742B0),  // ActorEquipManager::Unequip of a spell, VR: tested
+		REL::VariantID(0, 0, 0xE742B0),  // ActorEquipManager::Unequip of a spell, VR: checked
 		REL::VariantOffset(0, 0, 0x28D),
-		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: tested
+		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: checked
 	};
 	inline constexpr CallSite UnequipItemRestoreOneHand{
-		REL::VariantID(0, 0, 0xE745F0),  // ActorEquipManager::Unequip of an item, VR: tested
+		REL::VariantID(0, 0, 0xE745F0),  // ActorEquipManager::Unequip of an item, VR: checked
 		REL::VariantOffset(0, 0, 0x27D),
-		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: tested
+		REL::VariantID(0, 0, 0xE714A0)  // ActorEquipManager::RestoreLastOneHandItem, VR: checked
 	};
 	// BGSEquipType::GetEquipSlot for one bit of a stack being unequipped: the bit's base slot (a slot with no parents under
 	// the item's slot), the slot the functor then unequips from. No engine code reaches the functor (.pdata only).
 	inline constexpr CallSite UnequipStackGetSlot{
-		REL::VariantID(0, 0, 0xE202E0),  // 0xE202E0, VR: tested
+		REL::VariantID(0, 0, 0xE202E0),  // 0xE202E0, VR: checked
 		REL::VariantOffset(0, 0, 0xD),
-		REL::VariantID(0, 0, 0x1462E0)  // BGSEquipType::GetEquipSlot, VR: tested
+		REL::VariantID(0, 0, 0x1462E0)  // BGSEquipType::GetEquipSlot, VR: checked
 	};
 	// The search for the worn copy's extra data as an equipped item's model is put together.
 	inline constexpr CallSite EquippedModelFindExtra{
-		REL::VariantID(0, 0, 0x1CCEC0),  // 0x1CCEC0, VR: tested
+		REL::VariantID(0, 0, 0x1CCEC0),  // 0x1CCEC0, VR: checked
 		REL::VariantOffset(0, 0, 0xF8),
-		REL::VariantID(0, 0, 0x1CE8A0)  // BGSInventoryItem::ForEachStack<FindEquippedExtraDataFunctor>, VR: tested
+		REL::VariantID(0, 0, 0x1CE8A0)  // BGSInventoryItem::ForEachStack<FindEquippedExtraDataFunctor>, VR: checked
 	};
 	// The player's recoil in TESObjectWEAP::Fire.
 	inline constexpr CallSite WeaponFireRecoil{
-		REL::VariantID(0, 0, 0x333740),  // TESObjectWEAP::Fire, VR: tested
+		REL::VariantID(0, 0, 0x333740),  // TESObjectWEAP::Fire, VR: checked
 		REL::VariantOffset(0, 0, 0x6E6),
-		REL::VariantID(0, 0, 0xEF96B0)  // 0xEF96B0, VR: tested
+		REL::VariantID(0, 0, 0xEF96B0)  // 0xEF96B0, VR: checked
 	};
 	// The inventory's 3D preview drawing its composite. Inventory 3D Fix redirects it.
 	inline constexpr CallSite Inventory3DComposite{
-		REL::VariantID(0, 0, 0xB02E30),  // 0xB02E30, VR: tested
+		REL::VariantID(0, 0, 0xB02E30),  // 0xB02E30, VR: checked
 		REL::VariantOffset(0, 0, 0x667),
-		REL::VariantID(0, 0, 0x27B08C0)  // 0x27B08C0, VR: tested
+		REL::VariantID(0, 0, 0x27B08C0)  // 0x27B08C0, VR: checked
 	};
 
 	// Rendering, VR only.
 
 	// The scene depth-stencil is bound while this commits the graphics state.
 	inline constexpr CallSite SceneDepthCommitGraphicsState{
-		REL::VariantID(0, 0, 0x1D8E7C0),  // 0x1D8E7C0, VR: tested
+		REL::VariantID(0, 0, 0x1D8E7C0),  // 0x1D8E7C0, VR: checked
 		REL::VariantOffset(0, 0, 0x8A),
-		REL::VariantID(0, 0, 0x1D9B5D0)  // CommitGraphicsState, VR: tested
+		REL::VariantID(0, 0, 0x1D9B5D0)  // CommitGraphicsState, VR: checked
 	};
 	// The player-space pass draw: the Pip-Boy, then PlayerWorldNode (hands, wands).
 	inline constexpr CallSite PlayerPassDraw{
-		REL::VariantID(0, 0, 0x284E370),  // 0x284E370, VR: tested
+		REL::VariantID(0, 0, 0x284E370),  // 0x284E370, VR: checked
 		REL::VariantOffset(0, 0, 0x31C),
-		REL::VariantID(0, 0, 0x27FF820)  // BSShaderUtil::RenderScene, VR: tested
+		REL::VariantID(0, 0, 0x27FF820)  // BSShaderUtil::RenderScene, VR: checked
 	};
 
 	// The console, VR only.
@@ -3498,9 +3498,9 @@ namespace RE::HookSites
 	// ConsoleLog::Print handing the line it formatted to ConsoleLog::AddString: a hook here sees every
 	// line the console prints, also before the console menu first opens. RPS UI Framework hooks it.
 	inline constexpr CallSite ConsolePrintAddString{
-		REL::VariantID(0, 0, 0x12E3E80),  // ConsoleLog::Print, VR: tested
+		REL::VariantID(0, 0, 0x12E3E80),  // ConsoleLog::Print, VR: checked
 		REL::VariantOffset(0, 0, 0x5F),
-		REL::VariantID(0, 0, 0x12E3F10)  // ConsoleLog::AddString, VR: tested
+		REL::VariantID(0, 0, 0x12E3F10)  // ConsoleLog::AddString, VR: checked
 	};
 
 	// Patch sites, VR only.
@@ -3527,14 +3527,14 @@ namespace RE::HookSites
 	// ActorEquipManager's Equip asking the item for its slot (mov rax, [r14]; mov rdx, rbx; mov rcx, r14; call [rax+38h]).
 	// ROCK puts its own choice of hand there.
 	inline constexpr PatchSite EquipItemGetSlot{
-		REL::VariantID(0, 0, 0xE72DA0),  // ActorEquipManager::Equip of an item, VR: tested
+		REL::VariantID(0, 0, 0xE72DA0),  // ActorEquipManager::Equip of an item, VR: checked
 		REL::VariantOffset(0, 0, 0x79),
 		REL::VariantBytes("", "", "49 8B 06 48 8B D3 49 8B CE FF 50 38")
 	};
 	// The player update's test whether the weapon's alpha changed (ucomiss xmm6, [rdi+910h]; je). ROCK keeps the alpha at 1
 	// there.
 	inline constexpr PatchSite PlayerWeaponAlpha{
-		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: tested
+		REL::VariantID(0, 0, 0xEF7B00),  // 0xEF7B00, VR: checked
 		REL::VariantOffset(0, 0, 0x3AA),
 		REL::VariantBytes("", "", "0F 2E B7 10 09 00 00 0F 84 7D 00 00 00")
 	};

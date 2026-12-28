@@ -162,7 +162,7 @@ namespace RE
 		void AttachProperty(NiShadeProperty* a_property)
 		{
 			using func_t = decltype(&BSGeometry::AttachProperty);
-			static REL::Relocation<func_t> func{ REL::RelocationID(940139, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(940139, 0) };  // VR: checked
 			return func(this, a_property);
 		}
 
@@ -182,7 +182,7 @@ namespace RE
 		void CopyMembers(BSGeometry* a_target, NiCloningProcess& a_cloning)
 		{
 			using func_t = decltype(&BSGeometry::CopyMembers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(343352, 2270391) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(343352, 2270391) };  // VR: checked
 			return func(this, a_target, a_cloning);
 		}
 
@@ -245,7 +245,7 @@ namespace RE
 		void CopyMembers(BSTriShape* a_target, NiCloningProcess& a_cloning)
 		{
 			using func_t = decltype(&BSTriShape::CopyMembers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1025408, 2270509) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1025408, 2270509) };  // VR: checked
 			return func(this, a_target, a_cloning);
 		}
 
@@ -330,7 +330,7 @@ namespace RE
 		void UpdateDynamicPositions(const NiPoint3* a_positions, bool a_computeBound)
 		{
 			using func_t = decltype(&BSDynamicTriShape::UpdateDynamicPositions);
-			static REL::Relocation<func_t> func{ REL::RelocationID(446600, 2270753) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(446600, 2270753) };  // VR: checked
 			return func(this, a_positions, a_computeBound);
 		}
 
@@ -340,7 +340,7 @@ namespace RE
 		void UpdateDynamicPositionsEyeData(const NiPoint3* a_positions, const float* a_eyeData, bool a_computeBound)
 		{
 			using func_t = decltype(&BSDynamicTriShape::UpdateDynamicPositionsEyeData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1576815, 2270754) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1576815, 2270754) };  // VR: checked
 			return func(this, a_positions, a_eyeData, a_computeBound);
 		}
 
@@ -350,7 +350,7 @@ namespace RE
 		void SetDynamicDataSize(std::uint32_t a_size)
 		{
 			using func_t = decltype(&BSDynamicTriShape::SetDynamicDataSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(101430, 2270752) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(101430, 2270752) };  // VR: checked
 			return func(this, a_size);
 		}
 
@@ -486,7 +486,7 @@ namespace RE
 		void AddInstances(std::uint32_t a_count, const std::uint16_t* a_instances)
 		{
 			using func_t = decltype(&BSMultiStreamInstanceTriShape::AddInstances);
-			static REL::Relocation<func_t> func{ REL::VariantID(572756, 2275764, 0x1D432C0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(572756, 2275764, 0x1D432C0) };  // VR: checked
 			return func(this, a_count, a_instances);
 		}
 
@@ -497,7 +497,7 @@ namespace RE
 		[[nodiscard]] bool CullGroups(const NiPoint4* a_planes, const NiCamera* a_camera) const
 		{
 			using func_t = decltype(&BSMultiStreamInstanceTriShape::CullGroups);
-			static REL::Relocation<func_t> func{ REL::VariantID(324948, 2275776, 0x1D44700) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(324948, 2275776, 0x1D44700) };  // VR: checked
 			return func(this, a_planes, a_camera);
 		}
 

@@ -41,7 +41,7 @@ namespace RE::BSShaderUtil
 		SceneRenderState(NiCamera* a_camera, BSShaderAccumulator* a_accumulator)
 		{
 			using func_t = SceneRenderState* (*)(SceneRenderState*, NiCamera*, BSShaderAccumulator*);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2812BE0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2812BE0) };  // VR: checked
 			func(this, a_camera, a_accumulator);
 		}
 
@@ -86,12 +86,12 @@ namespace RE::BSShaderUtil
 	{
 		if (REL::Module::IsVR()) {
 			using func_t = void (*)(NiCamera*, BSShaderAccumulator*, SceneRenderState*, bool);
-			static REL::Relocation<func_t> func{ REL::VariantID(1310228, 2317576, 0x27FF820) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1310228, 2317576, 0x27FF820) };  // VR: checked
 			SceneRenderState               state(a_camera, a_accumulator);
 			return func(a_camera, a_accumulator, &state, a_useJitter);
 		}
 		using func_t = decltype(&RenderScene);
-		static REL::Relocation<func_t> func{ REL::VariantID(1310228, 2317576, 0x27FF820) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::VariantID(1310228, 2317576, 0x27FF820) };  // VR: checked
 		return func(a_camera, a_accumulator, a_useJitter);
 	}
 
@@ -99,7 +99,7 @@ namespace RE::BSShaderUtil
 	inline void AccumulateScene(NiCamera* a_camera, NiAVObject* a_scene, BSCullingProcess& a_process, bool a_fadeNodeOnVisible)
 	{
 		using func_t = decltype(&AccumulateScene);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1551978, 2317574) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(1551978, 2317574) };  // VR: checked
 		return func(a_camera, a_scene, a_process, a_fadeNodeOnVisible);
 	}
 
@@ -107,7 +107,7 @@ namespace RE::BSShaderUtil
 	inline void AccumulateSceneArray(NiCamera* a_camera, BSTArray<NiPointer<NiAVObject>>& a_scenes, BSCullingProcess& a_process, bool a_skipHidden)
 	{
 		using func_t = decltype(&AccumulateSceneArray);
-		static REL::Relocation<func_t> func{ REL::RelocationID(899120, 2317575) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(899120, 2317575) };  // VR: checked
 		return func(a_camera, a_scenes, a_process, a_skipHidden);
 	}
 
@@ -116,7 +116,7 @@ namespace RE::BSShaderUtil
 	inline void ClearRenderPasses(NiAVObject* a_object)
 	{
 		using func_t = decltype(&ClearRenderPasses);
-		static REL::Relocation<func_t> func{ REL::RelocationID(613616, 2317600) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(613616, 2317600) };  // VR: checked
 		return func(a_object);
 	}
 
@@ -134,7 +134,7 @@ namespace RE::BSShaderUtil
 	inline void SetMaterialAlpha(NiAVObject* a_object, float a_alpha, bool a_onlyFade)
 	{
 		using func_t = decltype(&SetMaterialAlpha);
-		static REL::Relocation<func_t> func{ REL::RelocationID(211260, 2317566) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(211260, 2317566) };  // VR: checked
 		return func(a_object, a_alpha, a_onlyFade);
 	}
 
@@ -167,7 +167,7 @@ namespace RE::BSShaderUtil
 	inline void SetCameraFOV(BSSceneGraph* a_sceneGraph, float a_fov, bool a_force, NiCamera* a_camera, bool a_setLODMult)
 	{
 		using func_t = void (*)(BSSceneGraph*, float, bool, NiCamera*, bool);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1491349, 2317601) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(1491349, 2317601) };  // VR: checked
 		return func(a_sceneGraph, a_fov, a_force, a_camera, a_setLODMult);
 	}
 

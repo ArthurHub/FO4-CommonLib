@@ -320,7 +320,7 @@ namespace RE
 		bool AddCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESWorldSpace::AddCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(707641, 2202891) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(707641, 2202891) };  // VR: checked
 			return func(this, a_cell);
 		}
 
@@ -350,7 +350,7 @@ namespace RE
 		void ClearPortalGraph()
 		{
 			using func_t = decltype(&TESWorldSpace::ClearPortalGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(621725, 2202900) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(621725, 2202900) };  // VR: checked
 			return func(this);
 		}
 
@@ -360,7 +360,7 @@ namespace RE
 		void CreatePortalGraph()
 		{
 			using func_t = decltype(&TESWorldSpace::CreatePortalGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1367344, 2202899) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367344, 2202899) };  // VR: checked
 			return func(this);
 		}
 
@@ -400,7 +400,7 @@ namespace RE
 		void ReleaseCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESWorldSpace::ReleaseCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(773166, 2202892) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(773166, 2202892) };  // VR: checked
 			return func(this, a_cell);
 		}
 
@@ -585,7 +585,7 @@ namespace RE
 		[[nodiscard]] const BGSLocalizedString& GetMapNameForLocation(const NiPoint3& a_point)
 		{
 			using func_t = decltype(&TESWorldSpace::GetMapNameForLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(683097, 2202886) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(683097, 2202886) };  // VR: checked
 			return func(this, a_point);
 		}
 
@@ -648,7 +648,7 @@ namespace RE
 		void RemoveFromPersistentRefData(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESWorldSpace::RemoveFromPersistentRefData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(539297, 2202906) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(539297, 2202906) };  // VR: checked
 			return func(this, a_ref);
 		}
 
@@ -669,7 +669,7 @@ namespace RE
 		void AssignPersistentRefsToCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESWorldSpace::AssignPersistentRefsToCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(190856, 2202915) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(190856, 2202915) };  // VR: checked
 			return func(this, a_cell);
 		}
 
@@ -699,7 +699,7 @@ namespace RE
 		void AttachMultiBoundNodes()
 		{
 			using func_t = decltype(&TESWorldSpace::AttachMultiBoundNodes);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1112348, 2202903) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112348, 2202903) };  // VR: checked
 			return func(this);
 		}
 
@@ -751,7 +751,7 @@ namespace RE
 		void LoadLowResMaxHeightData()
 		{
 			using func_t = decltype(&TESWorldSpace::LoadLowResMaxHeightData);
-			static REL::Relocation<func_t> func{ REL::VariantID(181666, 2202929, 0x480290) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(181666, 2202929, 0x480290) };  // VR: checked
 			return func(this);
 		}
 
@@ -834,7 +834,7 @@ namespace RE
 		[[nodiscard]] TESObjectREFR* FindClosestPerch(const NiPoint3& a_point)
 		{
 			using func_t = decltype(&TESWorldSpace::FindClosestPerch);
-			static REL::Relocation<func_t> func{ REL::VariantID(1268398, 2202910, 0x47EA60) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1268398, 2202910, 0x47EA60) };  // VR: checked
 			return func(this, a_point);
 		}
 
@@ -956,7 +956,7 @@ namespace RE
 		static void UndoImmediateTransition()
 		{
 			using func_t = decltype(&WorldCameraMode::UndoImmediateTransition);
-			static REL::Relocation<func_t> func{ REL::VariantID(1058505, 2214955, 0x831DC0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1058505, 2214955, 0x831DC0) };  // VR: checked
 			return func();
 		}
 

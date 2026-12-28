@@ -216,7 +216,7 @@ namespace RE
 		void Preload()
 		{
 			using func_t = decltype(&MagicItem::Preload);
-			static REL::Relocation<func_t> func{ REL::RelocationID(68426, 2189833) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(68426, 2189833) };  // VR: checked
 			return func(this);
 		}
 
@@ -236,7 +236,7 @@ namespace RE
 		void LoadEffectItemList(TESFile* a_file, const char* a_name)
 		{
 			using func_t = decltype(&MagicItem::LoadEffectItemList);
-			static REL::Relocation<func_t> func{ REL::VariantID(282300, 2189830, 0x78A30) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(282300, 2189830, 0x78A30) };  // VR: checked
 			return func(this, a_file, a_name);
 		}
 
@@ -477,21 +477,21 @@ namespace RE
 		[[nodiscard]] inline bool UsesResourceWhileCharging(const MagicItem* a_item, MagicSystem::CastingSource a_source)
 		{
 			using func_t = decltype(&UsesResourceWhileCharging);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1548990, 2226468) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1548990, 2226468) };  // VR: checked
 			return func(a_item, a_source);
 		}
 
 		[[nodiscard]] inline bool UsesResourceWhileCasting(const MagicItem* a_item, MagicSystem::CastingSource a_source)
 		{
 			using func_t = decltype(&UsesResourceWhileCasting);
-			static REL::Relocation<func_t> func{ REL::RelocationID(45965, 2226469) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(45965, 2226469) };  // VR: checked
 			return func(a_item, a_source);
 		}
 
 		[[nodiscard]] inline bool UsesResourceOnRelease(const MagicItem* a_item, MagicSystem::CastingSource a_source)
 		{
 			using func_t = decltype(&UsesResourceOnRelease);
-			static REL::Relocation<func_t> func{ REL::VariantID(1269169, 2226470, 0xCBA500) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1269169, 2226470, 0xCBA500) };  // VR: checked
 			return func(a_item, a_source);
 		}
 	}

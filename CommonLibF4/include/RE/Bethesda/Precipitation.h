@@ -35,7 +35,7 @@ namespace RE
 		static void RenderOcclusionMap()
 		{
 			using func_t = decltype(&Precipitation::RenderOcclusionMap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1114882, 2208812) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1114882, 2208812) };  // VR: checked
 			return func();
 		}
 
@@ -45,7 +45,7 @@ namespace RE
 		void FlushAll()
 		{
 			using func_t = decltype(&Precipitation::FlushAll);
-			static REL::Relocation<func_t> func{ REL::RelocationID(258883, 2208821) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(258883, 2208821) };  // VR: checked
 			return func(this);
 		}
 
@@ -63,7 +63,7 @@ namespace RE
 		 */
 		[[nodiscard]] static float& GetOcclusionBoxSize()
 		{
-			static REL::Relocation<float*> data{ REL::RelocationID(153127, 2692285, 153127, 4799577) };  // VR: tested
+			static REL::Relocation<float*> data{ REL::RelocationID(153127, 2692285, 153127, 4799577) };  // VR: checked
 			return *data;
 		}
 
@@ -72,7 +72,7 @@ namespace RE
 		 */
 		[[nodiscard]] static NiPoint3& GetOcclusionDirection()
 		{
-			static REL::Relocation<NiPoint3*> data{ REL::RelocationID(348873, 2692288, 348873, 4799580) };  // VR: tested
+			static REL::Relocation<NiPoint3*> data{ REL::RelocationID(348873, 2692288, 348873, 4799580) };  // VR: checked
 			return *data;
 		}
 
@@ -92,7 +92,7 @@ namespace RE
 		static void CreatePrecip(NiPointer<BSGeometry>& a_geometry, BGSShaderParticleGeometryData& a_data, float& a_unk3, float& a_unk4)
 		{
 			using func_t = decltype(&Precipitation::CreatePrecip);
-			static REL::Relocation<func_t> func{ REL::RelocationID(338325, 2208822) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(338325, 2208822) };  // VR: checked
 			return func(a_geometry, a_data, a_unk3, a_unk4);
 		}
 
@@ -102,7 +102,7 @@ namespace RE
 		void RenderOcclusionMapImpl(BSParticleShaderCubeEmitter* a_emitter)
 		{
 			using func_t = decltype(&Precipitation::RenderOcclusionMapImpl);
-			static REL::Relocation<func_t> func{ REL::VariantID(856638, 2208823, 0x6350C0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(856638, 2208823, 0x6350C0) };  // VR: checked
 			return func(this, a_emitter);
 		}
 
@@ -112,7 +112,7 @@ namespace RE
 		void UpdateRainOcclusionData(BGSShaderParticleGeometryData* a_data)
 		{
 			using func_t = decltype(&Precipitation::UpdateRainOcclusionData);
-			static REL::Relocation<func_t> func{ REL::VariantID(1171599, 2208825, 0x635AF0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1171599, 2208825, 0x635AF0) };  // VR: checked
 			return func(this, a_data);
 		}
 
@@ -123,7 +123,7 @@ namespace RE
 		void Update(float a_delta)
 		{
 			using func_t = decltype(&Precipitation::Update);
-			static REL::Relocation<func_t> func{ REL::VariantID(1298357, 2208820, 0x634990) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1298357, 2208820, 0x634990) };  // VR: checked
 			return func(this, a_delta);
 		}
 

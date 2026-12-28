@@ -246,7 +246,7 @@ namespace RE
 		[[nodiscard]] bool HavokDetached()
 		{
 			using func_t = decltype(&Projectile::HavokDetached);
-			static REL::Relocation<func_t> func{ REL::VariantID(1332888, 2236976, 0x1050830) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1332888, 2236976, 0x1050830) };  // VR: checked
 			return func(this);
 		}
 
@@ -257,7 +257,7 @@ namespace RE
 		[[nodiscard]] BGSMaterialType* GetMaterialAtImpact(TESObjectREFR* a_hit, const NiPoint3& a_position, CFilter a_filter, hknpBodyId a_body, std::uint32_t a_shapeKey, NiNode* a_node, BGSBodyPartDefs::LIMB_ENUM a_limb)
 		{
 			using func_t = decltype(&Projectile::GetMaterialAtImpact);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1176004, 2237041) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1176004, 2237041) };  // VR: checked
 			return func(this, a_hit, a_position, a_filter, a_body, a_shapeKey, a_node, a_limb);
 		}
 
@@ -279,7 +279,7 @@ namespace RE
 		[[nodiscard]] static bool IsValidImpact(TESObjectREFR* a_hit, CFilter a_filter, Projectile* a_projectile, hknpBodyId a_body)
 		{
 			using func_t = decltype(&Projectile::IsValidImpact);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1509644, 2237061) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1509644, 2237061) };  // VR: checked
 			return func(a_hit, a_filter, a_projectile, a_body);
 		}
 
@@ -292,7 +292,7 @@ namespace RE
 		void MoveForTime(float a_delta)
 		{
 			using func_t = decltype(&Projectile::MoveForTime);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1438823, 2237048) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438823, 2237048) };  // VR: checked
 			return func(this, a_delta);
 		}
 
@@ -303,7 +303,7 @@ namespace RE
 		[[nodiscard]] static NiAVObject* PickSceneGraph(NiAVObject* a_root, const NiPoint3& a_from, const NiPoint3& a_direction, float& a_length, bool a_ignoreHead)
 		{
 			using func_t = decltype(&Projectile::PickSceneGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(862306, 2237016) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(862306, 2237016) };  // VR: checked
 			return func(a_root, a_from, a_direction, a_length, a_ignoreHead);
 		}
 
@@ -386,7 +386,7 @@ namespace RE
 		void ProcessStick()
 		{
 			using func_t = decltype(&MissileProjectile::ProcessStick);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1389073, 2236899) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1389073, 2236899) };  // VR: checked
 			return func(this);
 		}
 
@@ -397,7 +397,7 @@ namespace RE
 		void ProcessImpale()
 		{
 			using func_t = decltype(&MissileProjectile::ProcessImpale);
-			static REL::Relocation<func_t> func{ REL::RelocationID(860254, 2236898) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(860254, 2236898) };  // VR: checked
 			return func(this);
 		}
 

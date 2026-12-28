@@ -49,7 +49,7 @@ namespace RE
 		void Run(NiCamera* a_camera)
 		{
 			using func_t = decltype(&HighActorCuller::Run);
-			static REL::Relocation<func_t> func{ REL::VariantID(1127689, 2232734, 0xEE91B0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1127689, 2232734, 0xEE91B0) };  // VR: checked
 			return func(this, a_camera);
 		}
 

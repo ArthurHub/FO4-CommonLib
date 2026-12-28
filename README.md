@@ -33,15 +33,16 @@ ctest --preset vr
 
 ## What works on VR
 
-A relocation's line is tagged `// VR: tested` (called in game on VR and seen to work), `// VR: checked`
-(address and signature read off the VR binary) or `// VR: broken (why)` (known not to work on VR), and untagged
-when it is unknown on VR.
+A relocation's line is tagged `// VR: tested` (seen in game on VR to do what it says: a test looked at its effect, or a mod
+ships it), `// VR: checked` (its address and signature are proven in the VR binary, but nobody has seen its effect yet) or
+`// VR: broken (why)` (known not to work on VR), and untagged when it is unknown on VR. A `checked` one can still be
+wrong: look at what your first call does.
 [VRAddressCheck](VRAddressCheck/README.md) checks every address against a decrypted Fallout4VR.exe and the VR
 address library, and reports the tags.
 
 VR-only engine pieces with no address-library ID live in `RE/Bethesda/VR*.h`: `VRSettings` (the [VR] settings
-the game reads), `VRWorldData` (the room rotation turning uses), `VRRenderCamera` (the per-eye render camera) and
-`VRViewCaster` (a wand's activation ray and the reference it is on).
+the game reads), `VRWorldData` (the room rotation turning uses) and `VRRenderCamera` (the per-eye render camera). A wand's
+activation ray and the reference it is on are `ViewCasterPrimaryWand` and `ViewCasterSecondaryWand` in `ViewCaster.h`.
 
 The places mods hook or patch are in `RE/Bethesda/HookSites.h`, one declaration for every version of the game, each with
 what the unpatched game has there; `Verify()` says whether it still does. `VRHookSites.h` and `FlatHookSites.h` keep the

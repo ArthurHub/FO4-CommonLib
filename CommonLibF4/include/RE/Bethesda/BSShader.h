@@ -120,7 +120,7 @@ namespace RE
 		[[nodiscard]] bool BeginTechniqueVR(std::uint32_t a_vertexShader, std::uint32_t a_hullShader, std::uint32_t a_domainShader, std::uint32_t a_pixelShader, BSShaderUtil::SceneRenderState* a_state)
 		{
 			using func_t = decltype(&BSShader::BeginTechniqueVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2814BE0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2814BE0) };  // VR: checked
 			return func(this, a_vertexShader, a_hullShader, a_domainShader, a_pixelShader, a_state);
 		}
 
@@ -617,7 +617,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::uint32_t* GetTintTextureSize()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1307816, 2666739, 0x38AC250) };  // VR: tested
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1307816, 2666739, 0x38AC250) };  // VR: checked
 			return data.get();
 		}
 

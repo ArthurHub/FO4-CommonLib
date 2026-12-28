@@ -69,7 +69,7 @@ namespace RE
 		[[nodiscard]] inline ObjectRefHandle GetTrackingRef(const ObjectRefHandle& a_target, TeleportPath* a_path, MARKER_SCOPE a_scope, bool a_validatePath)
 		{
 			using func_t = decltype(&GetTrackingRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(616987, 2222688) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(616987, 2222688) };  // VR: checked
 			return func(a_target, a_path, a_scope, a_validatePath);
 		}
 	}
@@ -348,7 +348,7 @@ namespace RE
 		void InitializeItem(BGSInventoryItem* a_item, BGSInventoryItem::Stack* a_stack, PipboyObject* a_row, std::uint32_t& a_arg4, std::uint32_t a_arg5)
 		{
 			using func_t = decltype(&PipboyInventoryData::InitializeItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(482276, 2225264) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(482276, 2225264) };  // VR: checked
 			return func(this, a_item, a_stack, a_row, a_arg4, a_arg5);
 		}
 
@@ -448,7 +448,7 @@ namespace RE
 		void PopulateComparisonInfoForSection(ENUM_FORM_ID a_type)
 		{
 			using func_t = decltype(&PipboyInventoryData::PopulateComparisonInfoForSection);
-			static REL::Relocation<func_t> func{ REL::RelocationID(777739, 2225272) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(777739, 2225272) };  // VR: checked
 			return func(this, a_type);
 		}
 
@@ -487,7 +487,7 @@ namespace RE
 		[[nodiscard]] PipboyObject* GenerateStandardQuest(BGSInstancedQuestObjective* a_objective)
 		{
 			using func_t = decltype(&PipboyQuestData::GenerateStandardQuest);
-			static REL::Relocation<func_t> func{ REL::RelocationID(753912, 2225734) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(753912, 2225734) };  // VR: checked
 			return func(this, a_objective);
 		}
 
@@ -634,7 +634,7 @@ namespace RE
 		void PopulateTravelLocations(PipboyArray& a_locations)
 		{
 			using func_t = decltype(&PipboyMapData::PopulateTravelLocations);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1457538, 2225545) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1457538, 2225545) };  // VR: checked
 			return func(this, a_locations);
 		}
 
@@ -827,7 +827,7 @@ namespace RE
 		inline void GetLoadedAreaExtents(NiPoint3& a_min, NiPoint3& a_max, bool a_companionMap)
 		{
 			using func_t = decltype(&GetLoadedAreaExtents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(274773, 2224091) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(274773, 2224091) };  // VR: checked
 			return func(a_min, a_max, a_companionMap);
 		}
 
@@ -837,7 +837,7 @@ namespace RE
 		inline void GetLocalMapCameraExtents(NiPoint3& a_leftTop, NiPoint3& a_rightTop, NiPoint3& a_leftBottom)
 		{
 			using func_t = decltype(&GetLocalMapCameraExtents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1020638, 2224090) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1020638, 2224090) };  // VR: checked
 			return func(a_leftTop, a_rightTop, a_leftBottom);
 		}
 	}
@@ -899,7 +899,7 @@ namespace RE
 		[[nodiscard]] inline LocalMapRenderer* InitRenderer(bool a_companion)
 		{
 			using func_t = decltype(&InitRenderer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(433445, 2224093) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(433445, 2224093) };  // VR: checked
 			return func(a_companion);
 		}
 
@@ -926,7 +926,7 @@ namespace RE
 		[[nodiscard]] NiTexture* Render(bool a_saveToTexture)
 		{
 			using func_t = decltype(&LocalMapRenderer::Render);
-			static REL::Relocation<func_t> func{ REL::RelocationID(213532, 2194685) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(213532, 2194685) };  // VR: checked
 			return func(this, a_saveToTexture);
 		}
 

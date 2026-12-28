@@ -419,7 +419,7 @@ namespace RE
 		[[nodiscard]] inline bool QCurrentSpaceIsExterior()
 		{
 			using func_t = decltype(&QCurrentSpaceIsExterior);
-			static REL::Relocation<func_t> func{ REL::RelocationID(874484, 2226941) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(874484, 2226941) };  // VR: checked
 			return func();
 		}
 
@@ -430,7 +430,7 @@ namespace RE
 		inline void LockAcousticSpace(bool a_lock)
 		{
 			using func_t = decltype(&LockAcousticSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1008936, 2226937) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1008936, 2226937) };  // VR: checked
 			return func(a_lock);
 		}
 
@@ -452,7 +452,7 @@ namespace RE
 		inline void CategorizeVoice(TESObjectREFR& a_speaker, BSSoundHandle& a_voice, BGSScene* a_scene, TESTopic* a_topic, const BGSSoundOutput* a_output)
 		{
 			using func_t = decltype(&CategorizeVoice);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1122067, 2226929) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1122067, 2226929) };  // VR: checked
 			return func(a_speaker, a_voice, a_scene, a_topic, a_output);
 		}
 
@@ -473,7 +473,7 @@ namespace RE
 		[[nodiscard]] inline bool QRadioCategoryPaused()
 		{
 			using func_t = decltype(&QRadioCategoryPaused);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1290526, 2226970) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1290526, 2226970) };  // VR: checked
 			return func();
 		}
 
@@ -503,7 +503,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::uint32_t& GetMenuPauseCount()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(64940, 2697566, 0x5ACD700, 4804941) };  // VR: tested
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(64940, 2697566, 0x5ACD700, 4804941) };  // VR: checked
 			return *data;
 		}
 
@@ -512,7 +512,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::uint32_t& GetLoadingMenuPauseCount()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(965675, 0, 0x5ACD704) };  // VR: tested
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(965675, 0, 0x5ACD704) };  // VR: checked
 			return *data;
 		}
 
@@ -521,7 +521,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::uint32_t& GetRadioPauseCount()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(284247, 2697567, 0x5ACD708, 4804942) };  // VR: tested
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(284247, 2697567, 0x5ACD708, 4804942) };  // VR: checked
 			return *data;
 		}
 
@@ -530,7 +530,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::uint16_t& GetMenuPauseFadeOutTime()
 		{
-			static REL::Relocation<std::uint16_t*> data{ REL::VariantID(1185185, 2697569, 0x5ACD70C, 4804944) };  // VR: tested
+			static REL::Relocation<std::uint16_t*> data{ REL::VariantID(1185185, 2697569, 0x5ACD70C, 4804944) };  // VR: checked
 			return *data;
 		}
 
@@ -539,7 +539,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::uint16_t& GetMenuPauseFadeInTime()
 		{
-			static REL::Relocation<std::uint16_t*> data{ REL::VariantID(503671, 2697570, 0x5ACD710, 4804945) };  // VR: tested
+			static REL::Relocation<std::uint16_t*> data{ REL::VariantID(503671, 2697570, 0x5ACD710, 4804945) };  // VR: checked
 			return *data;
 		}
 
@@ -548,7 +548,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::int32_t& GetRegionSoundBlockCount()
 		{
-			static REL::Relocation<std::int32_t*> data{ REL::VariantID(653397, 2697557, 0x5ACD780, 4804932) };  // VR: tested
+			static REL::Relocation<std::int32_t*> data{ REL::VariantID(653397, 2697557, 0x5ACD780, 4804932) };  // VR: checked
 			return *data;
 		}
 
@@ -559,7 +559,7 @@ namespace RE
 		[[nodiscard]] inline BSTSet<BGSSoundCategory*>& GetMenuPausedCategories()
 		{
 			// the game's code points 8 bytes into it
-			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(1183074, 2663854, 0x37BFE10), -0x8 };  // VR: tested
+			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(1183074, 2663854, 0x37BFE10), -0x8 };  // VR: checked
 			return *reinterpret_cast<BSTSet<BGSSoundCategory*>*>(data.address());
 		}
 	}

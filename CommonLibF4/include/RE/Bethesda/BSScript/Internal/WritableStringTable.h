@@ -24,7 +24,7 @@ namespace RE
 				void AddToStringTable(const BSFixedString& a_string)
 				{
 					using func_t = decltype(&WritableStringTable::AddToStringTable);
-					static REL::Relocation<func_t> func{ REL::RelocationID(178219, 2314802) };  // VR: tested
+					static REL::Relocation<func_t> func{ REL::RelocationID(178219, 2314802) };  // VR: checked
 					return func(this, a_string);
 				}
 
@@ -34,7 +34,7 @@ namespace RE
 				bool Write(BSStorage& a_storage)
 				{
 					using func_t = decltype(&WritableStringTable::Write);
-					static REL::Relocation<func_t> func{ REL::VariantID(1387067, 2314804, 0x26DCFC0) };  // VR: tested
+					static REL::Relocation<func_t> func{ REL::VariantID(1387067, 2314804, 0x26DCFC0) };  // VR: checked
 					return func(this, a_storage);
 				}
 
@@ -44,7 +44,7 @@ namespace RE
 				bool WriteString(BSStorage& a_storage, const BSFixedString& a_string)
 				{
 					using func_t = decltype(&WritableStringTable::WriteString);
-					static REL::Relocation<func_t> func{ REL::RelocationID(934731, 2314805) };  // VR: tested
+					static REL::Relocation<func_t> func{ REL::RelocationID(934731, 2314805) };  // VR: checked
 					return func(this, a_storage, a_string);
 				}
 

@@ -86,7 +86,7 @@ namespace RE
 		void UpdateSystemTransform(NiUpdateData& a_data)
 		{
 			using func_t = decltype(&NiParticleSystem::UpdateSystemTransform);
-			static REL::Relocation<func_t> func{ REL::RelocationID(965631, 2273759) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(965631, 2273759) };  // VR: checked
 			return func(this, a_data);
 		}
 

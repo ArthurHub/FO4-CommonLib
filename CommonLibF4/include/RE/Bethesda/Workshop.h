@@ -214,7 +214,7 @@ namespace RE
 			bool UpdateWirelessConnection(TESObjectREFR& a_item)
 			{
 				using func_t = decltype(&ExtraData::UpdateWirelessConnection);
-				static REL::Relocation<func_t> func{ REL::RelocationID(811213, 2195004) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(811213, 2195004) };  // VR: checked
 				return func(this, a_item);
 			}
 
@@ -234,7 +234,7 @@ namespace RE
 			[[nodiscard]] bool IsPowered(TESObjectREFR& a_item)
 			{
 				using func_t = decltype(&ExtraData::IsPowered);
-				static REL::Relocation<func_t> func{ REL::RelocationID(399664, 2195001) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(399664, 2195001) };  // VR: checked
 				return func(this, a_item);
 			}
 
@@ -244,7 +244,7 @@ namespace RE
 			[[nodiscard]] PowerUtils::PowerGrid* GetPowerGrid(TESObjectREFR& a_ref)
 			{
 				using func_t = decltype(&ExtraData::GetPowerGrid);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1529707, 2195002) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(1529707, 2195002) };  // VR: checked
 				return func(this, a_ref);
 			}
 
@@ -1017,7 +1017,7 @@ namespace RE
 		[[nodiscard]] inline bool GetAvailableCount(std::uint32_t& a_count, std::uint32_t a_row, std::uint32_t a_column)
 		{
 			using func_t = decltype(&GetAvailableCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1583245, 2195156) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1583245, 2195156) };  // VR: checked
 			return func(a_count, a_row, a_column);
 		}
 
@@ -1118,7 +1118,7 @@ namespace RE
 		inline void RecalculateResources(TESObjectREFR& a_workshop)
 		{
 			using func_t = decltype(&RecalculateResources);
-			static REL::Relocation<func_t> func{ REL::RelocationID(730242, 2194984) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(730242, 2194984) };  // VR: checked
 			return func(a_workshop);
 		}
 
@@ -1128,7 +1128,7 @@ namespace RE
 		[[nodiscard]] inline bool CanProduce(TESObjectREFR& a_item)
 		{
 			using func_t = decltype(&CanProduce);
-			static REL::Relocation<func_t> func{ REL::RelocationID(49501, 2194986) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(49501, 2194986) };  // VR: checked
 			return func(a_item);
 		}
 
@@ -1138,7 +1138,7 @@ namespace RE
 		[[nodiscard]] inline bool ItemNeedsRepair(TESObjectREFR* a_item)
 		{
 			using func_t = decltype(&ItemNeedsRepair);
-			static REL::Relocation<func_t> func{ REL::RelocationID(773277, 2195056) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(773277, 2195056) };  // VR: checked
 			return func(a_item);
 		}
 
@@ -1148,7 +1148,7 @@ namespace RE
 		[[nodiscard]] inline bool WorkshopCanScrapRef(TESObjectREFR& a_ref, bool a_ignoreInventory)
 		{
 			using func_t = decltype(&WorkshopCanScrapRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(431436, 2194959) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(431436, 2194959) };  // VR: checked
 			return func(a_ref, a_ignoreInventory);
 		}
 
@@ -1158,7 +1158,7 @@ namespace RE
 		[[nodiscard]] inline bool CanStoreRef(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&CanStoreRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(829383, 2195195) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(829383, 2195195) };  // VR: checked
 			return func(a_ref);
 		}
 
@@ -1168,7 +1168,7 @@ namespace RE
 		[[nodiscard]] inline bool CanStorePlacementItem()
 		{
 			using func_t = decltype(&CanStorePlacementItem);
-			static REL::Relocation<func_t> func{ REL::VariantID(1188514, 2194963, 0x204660) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1188514, 2194963, 0x204660) };  // VR: checked
 			return func();
 		}
 
@@ -1178,7 +1178,7 @@ namespace RE
 		[[nodiscard]] inline bool CanSelectPlacementRef()
 		{
 			using func_t = decltype(&CanSelectPlacementRef);
-			static REL::Relocation<func_t> func{ REL::VariantID(1534132, 2194964, 0x2046E0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1534132, 2194964, 0x2046E0) };  // VR: checked
 			return func();
 		}
 
@@ -1219,7 +1219,7 @@ namespace RE
 		inline void MakeReferenceStatic(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&MakeReferenceStatic);
-			static REL::Relocation<func_t> func{ REL::RelocationID(641794, 2195055) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(641794, 2195055) };  // VR: checked
 			return func(a_ref);
 		}
 
@@ -1269,7 +1269,7 @@ namespace RE
 		inline void CancelActiveEdit(const ContextData& a_context)
 		{
 			using func_t = decltype(&CancelActiveEdit);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1160715, 2195151) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1160715, 2195151) };  // VR: checked
 			return func(a_context);
 		}
 
@@ -1289,7 +1289,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t GetStoredItemCount(TESForm& a_form)
 		{
 			using func_t = decltype(&GetStoredItemCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(7829, 2194993) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(7829, 2194993) };  // VR: checked
 			return func(a_form);
 		}
 
@@ -1299,7 +1299,7 @@ namespace RE
 		inline void CollectLinkedWorkshopContainers(BSScrapArray<NiPointer<TESObjectREFR>>& a_containers, bool a_skipPlayer)
 		{
 			using func_t = decltype(&CollectLinkedWorkshopContainers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(911327, 2195116) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(911327, 2195116) };  // VR: checked
 			return func(a_containers, a_skipPlayer);
 		}
 
@@ -1331,7 +1331,7 @@ namespace RE
 		inline void HandleReferenceEvent(TESObjectREFR& a_workshop, TESObjectREFR& a_item, bool a_open)
 		{
 			using func_t = decltype(&HandleReferenceEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(939220, 2194951) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(939220, 2194951) };  // VR: checked
 			return func(a_workshop, a_item, a_open);
 		}
 
@@ -1504,22 +1504,22 @@ namespace RE
 		 * Whether the item in hand can be placed where it is, and why not: PlaceCurrentReference places it for kValidPlacement only.
 		 * PlacementStatusEvent tells its changes.
 		 */
-		inline REL::Relocation<PlacementStatusValue*> CurrentPlacementStatus{ REL::RelocationID(365920, 2689854, 365920, 4797146) };  // VR: tested
+		inline REL::Relocation<PlacementStatusValue*> CurrentPlacementStatus{ REL::RelocationID(365920, 2689854, 365920, 4797146) };  // VR: checked
 
 		/**
 		 * The reference the item in hand rests on; PlaceCurrentReference links the item to it, and it moves along from then on.
 		 */
-		inline REL::Relocation<ObjectRefHandle*> PlacementSupport{ REL::VariantID(980093, 2689947, 0x5941CC4, 4797236) };  // VR: tested
+		inline REL::Relocation<ObjectRefHandle*> PlacementSupport{ REL::VariantID(980093, 2689947, 0x5941CC4, 4797236) };  // VR: checked
 
 		/**
 		 * The reference under the crosshair a wire could go to, or start from.
 		 */
-		inline REL::Relocation<ObjectRefHandle*> CurrentPowerConnection{ REL::RelocationID(518280, 2689950, 518280, 4797239) };  // VR: tested
+		inline REL::Relocation<ObjectRefHandle*> CurrentPowerConnection{ REL::RelocationID(518280, 2689950, 518280, 4797239) };  // VR: checked
 
 		/**
 		 * The reference the wire in hand starts from; empty while none is strung.
 		 */
-		inline REL::Relocation<ObjectRefHandle*> FirstPowerConnection{ REL::RelocationID(1418848, 2689951, 1418848, 4797240) };  // VR: tested
+		inline REL::Relocation<ObjectRefHandle*> FirstPowerConnection{ REL::RelocationID(1418848, 2689951, 1418848, 4797240) };  // VR: checked
 
 		/**
 		 * Repairs an item of a workshop: clears its destruction, wakes a turret, sends ItemRepairedEvent and has it powered as when
@@ -1549,7 +1549,7 @@ namespace RE
 		[[nodiscard]] inline float GetBudgetFraction()
 		{
 			using func_t = decltype(&GetBudgetFraction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1282871, 2194881) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1282871, 2194881) };  // VR: checked
 			return func();
 		}
 
@@ -1626,7 +1626,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetEditItemReach()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(437786, 2690271, 0x5942E8C, 4797560) };  // VR: tested
+			static REL::Relocation<float*> data{ REL::VariantID(437786, 2690271, 0x5942E8C, 4797560) };  // VR: checked
 			return *data;
 		}
 
@@ -1635,7 +1635,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetPowerGeneratorReach()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(195638, 2690276, 0x5942EA0, 4797565) };  // VR: tested
+			static REL::Relocation<float*> data{ REL::VariantID(195638, 2690276, 0x5942EA0, 4797565) };  // VR: checked
 			return *data;
 		}
 
@@ -1651,7 +1651,7 @@ namespace RE
 			[[nodiscard]] bool ClampToGround(const PlacementItemData& a_item, NiPoint3& a_position, bool a_force)
 			{
 				using func_t = decltype(&GroundInfo::ClampToGround);
-				static REL::Relocation<func_t> func{ REL::VariantID(1215825, 2195553, 0x250DD0) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(1215825, 2195553, 0x250DD0) };  // VR: checked
 				return func(this, a_item, a_position, a_force);
 			}
 
@@ -1686,7 +1686,7 @@ namespace RE
 			[[nodiscard]] bool Count(TESForm* a_component, std::uint32_t a_count) const
 			{
 				using func_t = decltype(&RecipeBuildCount::Count);
-				static REL::Relocation<func_t> func{ REL::VariantID(438214, 0, 0x20F6C0) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(438214, 0, 0x20F6C0) };  // VR: checked
 				return func(this, a_component, a_count);
 			}
 
@@ -1829,7 +1829,7 @@ namespace RE
 		inline void CheckSnappedPowerConnections(ContextData& a_context, TESObjectREFR& a_ref, PlacementItemData& a_item)
 		{
 			using func_t = decltype(&CheckSnappedPowerConnections);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1169064, 2195213) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1169064, 2195213) };  // VR: checked
 			return func(a_context, a_ref, a_item);
 		}
 
@@ -1839,7 +1839,7 @@ namespace RE
 		inline void FindAndRemoveHolotapeFromTerminal(TESObjectREFR& a_terminal)
 		{
 			using func_t = decltype(&FindAndRemoveHolotapeFromTerminal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1271194, 2195190) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1271194, 2195190) };  // VR: checked
 			return func(a_terminal);
 		}
 
@@ -1850,7 +1850,7 @@ namespace RE
 		inline void FinishDestroyItem(ContextData& a_context, NiPointer<TESObjectREFR>& a_ref, bool a_attachedWire)
 		{
 			using func_t = decltype(&FinishDestroyItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(798394, 2195123) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(798394, 2195123) };  // VR: checked
 			return func(a_context, a_ref, a_attachedWire);
 		}
 
@@ -1892,7 +1892,7 @@ namespace RE
 		inline void UpdateForegroundEditItem(FindWorkshopEditItem& a_finder, ContextData& a_context, bool a_lineOfSight)
 		{
 			using func_t = decltype(&UpdateForegroundEditItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1411424, 2195314) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1411424, 2195314) };  // VR: checked
 			return func(a_finder, a_context, a_lineOfSight);
 		}
 

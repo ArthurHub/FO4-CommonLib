@@ -194,7 +194,7 @@ namespace RE
 		void ClearPath()
 		{
 			using func_t = decltype(&ActorMover::ClearPath);
-			static REL::Relocation<func_t> func{ REL::RelocationID(903222, 2234297) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(903222, 2234297) };  // VR: checked
 			return func(this);
 		}
 
@@ -208,7 +208,7 @@ namespace RE
 		[[nodiscard]] bool IsPathValid()
 		{
 			using func_t = decltype(&ActorMover::IsPathValid);
-			static REL::Relocation<func_t> func{ REL::RelocationID(800997, 2234314) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(800997, 2234314) };  // VR: checked
 			return func(this);
 		}
 

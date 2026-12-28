@@ -369,7 +369,7 @@ namespace RE
 		[[nodiscard]] static bool HasOnlyOpenCloseAnims(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&BGSOpenCloseForm::HasOnlyOpenCloseAnims);
-			static REL::Relocation<func_t> func{ REL::VariantID(45754, 2192796, 0x14A0F0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(45754, 2192796, 0x14A0F0) };  // VR: checked
 			return func(a_ref);
 		}
 
@@ -786,7 +786,7 @@ namespace RE
 
 		// Reads the texture's name from the record's current chunk, as its form loads: a hook target. It runs while
 		// the game loads its data files: called later, it breaks the loaded data.
-		static constexpr REL::RelocationID LoadTextureChunkID{ 954557, 2193423 };  // VR: tested
+		static constexpr REL::RelocationID LoadTextureChunkID{ 954557, 2193423 };  // VR: checked
 
 		/**
 		 * True when a_other isn't a TESTexture or names another texture, false for the same name.
@@ -1212,7 +1212,7 @@ namespace RE
 		void DamageObject(TESObjectREFR* a_ref, float a_damage, bool a_selfDamage)
 		{
 			using func_t = void (*)(BGSDestructibleObjectForm*, TESObjectREFR*, float, bool);
-			static REL::Relocation<func_t> func{ REL::VariantID(210663, 2192675, 0x141210) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(210663, 2192675, 0x141210) };  // VR: checked
 			return func(this, a_ref, a_damage, a_selfDamage);
 		}
 
@@ -1372,7 +1372,7 @@ namespace RE
 		void Load(TESFile* a_file)
 		{
 			using func_t = decltype(&BGSKeywordForm::Load);
-			static REL::Relocation<func_t> func{ REL::RelocationID(924700, 2192758) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(924700, 2192758) };  // VR: checked
 			return func(this, a_file);
 		}
 
@@ -1466,7 +1466,7 @@ namespace RE
 		static void LoadMessageIcon(BGSMessageIcon* a_icon, TESFile* a_file)
 		{
 			using func_t = decltype(&BGSMessageIcon::LoadMessageIcon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1367951, 2192785) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367951, 2192785) };  // VR: checked
 			return func(a_icon, a_file);
 		}
 
@@ -2002,7 +2002,7 @@ namespace RE
 		static void LoadDescriptionData(TESDescription* a_description, TESFile* a_file)
 		{
 			using func_t = decltype(&TESDescription::LoadDescriptionData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(948516, 2193021) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(948516, 2193021) };  // VR: checked
 			return func(a_description, a_file);
 		}
 
@@ -2127,7 +2127,7 @@ namespace RE
 		static void LoadFullNameChunk(TESFullName* a_name, TESFile* a_file)
 		{
 			using func_t = decltype(&TESFullName::LoadFullNameChunk);
-			static REL::Relocation<func_t> func{ REL::RelocationID(180349, 2193215) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(180349, 2193215) };  // VR: checked
 			return func(a_name, a_file);
 		}
 
@@ -2187,7 +2187,7 @@ namespace RE
 		static void LoadModelChildDataChunk(TESModel* a_model, TESFile* a_file)
 		{
 			using func_t = decltype(&TESModel::LoadModelChildDataChunk);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1440069, 2193300) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1440069, 2193300) };  // VR: checked
 			return func(a_model, a_file);
 		}
 
@@ -2197,7 +2197,7 @@ namespace RE
 		static void LoadFlags(TESModel* a_model, TESFile* a_file)
 		{
 			using func_t = decltype(&TESModel::LoadFlags);
-			static REL::Relocation<func_t> func{ REL::VariantID(1201840, 2193296, 0x166C20) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1201840, 2193296, 0x166C20) };  // VR: checked
 			return func(a_model, a_file);
 		}
 
@@ -2210,7 +2210,7 @@ namespace RE
 			std::uint32_t*& a_addons, std::int8_t& a_numAddons, BSResource::ID*& a_materials, std::int8_t& a_numMaterials, TESFile* a_file)
 		{
 			using func_t = decltype(&TESModel::LoadModelChildDataChunkIntoArrays);
-			static REL::Relocation<func_t> func{ REL::RelocationID(908241, 2193302) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(908241, 2193302) };  // VR: checked
 			return func(a_textures, a_numTextures, a_numTexturesSRGB, a_addons, a_numAddons, a_materials, a_numMaterials, a_file);
 		}
 
@@ -2253,7 +2253,7 @@ namespace RE
 		static void LoadModelChunk(TESModel* a_model, TESFile* a_file)
 		{
 			using func_t = decltype(&TESModel::LoadModelChunk);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1187988, 2193299) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1187988, 2193299) };  // VR: checked
 			return func(a_model, a_file);
 		}
 
@@ -2360,8 +2360,8 @@ namespace RE
 			return func(a_form, a_ref);
 		}
 
-		static constexpr REL::RelocationID LoadModelMaterialSwapChunkID{ 231508, 2189264 };    // VR: tested
-		static constexpr REL::RelocationID LoadColorRemappingIndexChunkID{ 576980, 2189265 };  // VR: tested
+		static constexpr REL::RelocationID LoadModelMaterialSwapChunkID{ 231508, 2189264 };    // VR: checked
+		static constexpr REL::RelocationID LoadColorRemappingIndexChunkID{ 576980, 2189265 };  // VR: checked
 
 		// members
 		BGSMaterialSwap* swapForm;             // 30
@@ -2560,7 +2560,7 @@ namespace RE
 		void CalcTemplateForRef(TESObjectREFR* a_ref, bool a_skipInit)
 		{
 			using func_t = decltype(&TESActorBaseData::CalcTemplateForRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(382446, 2192884) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(382446, 2192884) };  // VR: checked
 			return func(this, a_ref, a_skipInit);
 		}
 
@@ -2700,7 +2700,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&TESAIForm::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(780477, 2192962) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(780477, 2192962) };  // VR: checked
 			return func(this, a_buffer);
 		}
 
@@ -3065,7 +3065,7 @@ namespace RE
 		void FreeLeveledList()
 		{
 			using func_t = decltype(&TESLeveledList::FreeLeveledList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(645214, 2193257) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(645214, 2193257) };  // VR: checked
 			return func(this);
 		}
 
@@ -3075,7 +3075,7 @@ namespace RE
 		[[nodiscard]] TESGlobal* GetSpecialGlobal()
 		{
 			using func_t = decltype(&TESLeveledList::GetSpecialGlobal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1550105, 2193254) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1550105, 2193254) };  // VR: checked
 			return func(this);
 		}
 
@@ -3086,7 +3086,7 @@ namespace RE
 		[[nodiscard]] static TESLeveledList* AddCalcedObject(BSScrapArray<CALCED_OBJECT>& a_objects, TESBoundObject* a_object, std::int32_t a_count, ContainerItemExtra* a_extra, INSTANCE_FILTER* a_filter, const char* a_name)
 		{
 			using func_t = decltype(&TESLeveledList::AddCalcedObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1077611, 2193263) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1077611, 2193263) };  // VR: checked
 			return func(a_objects, a_object, a_count, a_extra, a_filter, a_name);
 		}
 
@@ -3147,7 +3147,7 @@ namespace RE
 		static void UpdateProduce3D(TESObjectREFR& a_plant, NiAVObject* a_3D, bool a_queue)
 		{
 			using func_t = decltype(&TESProduceForm::UpdateProduce3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1252415, 2193331) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1252415, 2193331) };  // VR: checked
 			return func(a_plant, a_3D, a_queue);
 		}
 
@@ -3252,7 +3252,7 @@ namespace RE
 		[[nodiscard]] void* GetDerivedData(REGION_DATA_ID a_id, NiPoint3& a_position, TESWorldSpace* a_world)
 		{
 			using func_t = decltype(&TESRegionList::GetDerivedData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(931141, 2196341) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(931141, 2196341) };  // VR: checked
 			return func(this, a_id, a_position, a_world);
 		}
 

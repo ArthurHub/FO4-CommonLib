@@ -442,7 +442,7 @@ namespace RE
 		static void RemoveDelayedScriptActionReference(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&Script::RemoveDelayedScriptActionReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(314166, 2204307) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(314166, 2204307) };  // VR: checked
 			return func(a_ref);
 		}
 

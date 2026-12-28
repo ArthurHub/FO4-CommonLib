@@ -489,7 +489,7 @@ namespace RE
 		[[nodiscard]] CombatAimController* ctor(CombatController* a_controller, PRIORITY a_priority)
 		{
 			using func_t = decltype(&CombatAimController::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(998485, 2237311) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(998485, 2237311) };  // VR: checked
 			return func(this, a_controller, a_priority);
 		}
 
@@ -576,7 +576,7 @@ namespace RE
 		void StartFiring()
 		{
 			using func_t = decltype(&CombatProjectileAimController::StartFiring);
-			static REL::Relocation<func_t> func{ REL::RelocationID(601580, 2237371) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(601580, 2237371) };  // VR: checked
 			return func(this);
 		}
 
@@ -1142,7 +1142,7 @@ namespace RE
 		[[nodiscard]] CombatTargetSelectorStandard* ctor(CombatController* a_controller, CombatTargetSelector::PRIORITY a_priority)
 		{
 			using func_t = decltype(&CombatTargetSelectorStandard::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(730724, 2240421) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(730724, 2240421) };  // VR: checked
 			return func(this, a_controller, a_priority);
 		}
 

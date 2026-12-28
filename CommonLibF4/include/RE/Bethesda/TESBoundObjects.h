@@ -308,7 +308,7 @@ namespace RE
 		static void AddToBiped(const BGSObjectInstanceT<TESObjectARMO>& a_armor, TESRace* a_race, BSTSmartPointer<BipedAnim>& a_biped, SEX a_sex, std::uint16_t a_addonIndex)
 		{
 			using func_t = decltype(&TESObjectARMO::AddToBiped);
-			static REL::Relocation<func_t> func{ REL::RelocationID(724793, 2198529) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(724793, 2198529) };  // VR: checked
 			return func(a_armor, a_race, a_biped, a_sex, a_addonIndex);
 		}
 
@@ -483,7 +483,7 @@ namespace RE
 		* The ID of InitItemImpl, which names the collection's combined mesh as BuildCreatedNIFName does. Daytripper4
 		* patches that naming for light files.
 		*/
-		static constexpr REL::VariantID InitItemImplID{ 1048630, 2197656, 0x2E2C20 };  // VR: tested
+		static constexpr REL::VariantID InitItemImplID{ 1048630, 2197656, 0x2E2C20 };  // VR: checked
 
 		/**
 		* Writes the name of a form's combined mesh into a_buffer of a_size bytes: "SCOL\<its file>\CM<its ID less the
@@ -1560,7 +1560,7 @@ namespace RE
 		[[nodiscard]] bool UseModel(TESRace* a_race)
 		{
 			using func_t = decltype(&TESObjectARMA::UseModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(976291, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(976291, 0) };  // VR: checked
 			return func(this, a_race);
 		}
 

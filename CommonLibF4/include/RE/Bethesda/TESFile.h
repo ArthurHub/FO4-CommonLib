@@ -441,7 +441,7 @@ namespace RE
 		[[nodiscard]] TES_RETURN_CODE LoadTESInfo(TESFile* a_parentFile)
 		{
 			using func_t = decltype(&TESFile::LoadTESInfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(883999, 2192494) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(883999, 2192494) };  // VR: checked
 			return func(this, a_parentFile);
 		}
 
@@ -462,7 +462,7 @@ namespace RE
 		[[nodiscard]] bool ReadFormHeader()
 		{
 			using func_t = decltype(&TESFile::ReadFormHeader);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1583129, 2192562) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1583129, 2192562) };  // VR: checked
 			return func(this);
 		}
 
@@ -492,7 +492,7 @@ namespace RE
 		[[nodiscard]] bool SetDependenciesChecked()
 		{
 			using func_t = decltype(&TESFile::SetDependenciesChecked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(702680, 2192511) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(702680, 2192511) };  // VR: checked
 			return func(this);
 		}
 
@@ -643,7 +643,7 @@ namespace RE
 			return func(this, a_files, a_unk2);
 		}
 
-		static constexpr REL::RelocationID GenIndexTableID{ 1371515, 2192502 };  // VR: tested
+		static constexpr REL::RelocationID GenIndexTableID{ 1371515, 2192502 };  // VR: checked
 
 		/**
 		 * Moves to the next record (past a group's header, or past the current record), reads its header and gives
@@ -801,7 +801,7 @@ namespace RE
 		void DecompressCurrentForm()
 		{
 			using func_t = decltype(&TESFile::DecompressCurrentForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(116758, 2192561) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(116758, 2192561) };  // VR: checked
 			return func(this);
 		}
 
@@ -884,7 +884,7 @@ namespace RE
 		void LoadForm(TESForm* a_form)
 		{
 			using func_t = decltype(&TESFile::LoadForm);
-			static REL::Relocation<func_t> func{ REL::VariantID(1183915, 2192544, 0x138950) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1183915, 2192544, 0x138950) };  // VR: checked
 			return func(this, a_form);
 		}
 
@@ -959,7 +959,7 @@ namespace RE
 		[[nodiscard]] static bool GetTempIDCanLoadFromFile(std::uint32_t a_formID, TESFile* a_file)
 		{
 			using func_t = decltype(&TESFile::GetTempIDCanLoadFromFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1268081, 2192572) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1268081, 2192572) };  // VR: checked
 			return func(a_formID, a_file);
 		}
 

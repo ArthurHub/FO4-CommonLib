@@ -53,7 +53,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::uint32_t& GetWriteSide()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::RelocationID(1577505, 2713010) };  // VR: tested
+			static REL::Relocation<std::uint32_t*> data{ REL::RelocationID(1577505, 2713010) };  // VR: checked
 			return *data;
 		}
 
@@ -62,7 +62,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::uint32_t (&GetLightCounts())[2]
 		{
-			static REL::Relocation<std::uint32_t(*)[2]> data{ REL::RelocationID(1366811, 2713007) };  // VR: tested
+			static REL::Relocation<std::uint32_t(*)[2]> data{ REL::RelocationID(1366811, 2713007) };  // VR: checked
 			return *data;
 		}
 
@@ -72,7 +72,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline LightRecord (&GetLightRecords())[2][MAX_LIGHTS]
 		{
-			static REL::Relocation<LightRecord(*)[2][MAX_LIGHTS]> data{ REL::RelocationID(223744, 2713009) };  // VR: tested
+			static REL::Relocation<LightRecord(*)[2][MAX_LIGHTS]> data{ REL::RelocationID(223744, 2713009) };  // VR: checked
 			return *data;
 		}
 #endif
@@ -112,7 +112,7 @@ namespace RE
 		inline void AddLight(std::uint32_t a_type, const float (&a_leftPosition)[4], const float (&a_rightPosition)[4], float a_radius, const NiColor& a_color, const NiPoint3& a_attenuation, bool a_noRoughness, bool a_noRimLight, bool a_attenuationOnly, bool a_specular)
 		{
 			using func_t = decltype(&AddLight);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2889940) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2889940) };  // VR: checked
 			return func(a_type, a_leftPosition, a_rightPosition, a_radius, a_color, a_attenuation, a_noRoughness, a_noRimLight, a_attenuationOnly, a_specular);
 		}
 #elif !defined(FALLOUT_CROSS_VR)
@@ -136,7 +136,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t UpdateLightListTiledPackingCallback(void* a_data, NiPointer<BSLight>& a_light, bool& a_remove)
 		{
 			using func_t = decltype(&UpdateLightListTiledPackingCallback);
-			static REL::Relocation<func_t> func{ REL::VariantID(999390, 2317525, 0x27EE6C0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(999390, 2317525, 0x27EE6C0) };  // VR: checked
 			return func(a_data, a_light, a_remove);
 		}
 
@@ -147,7 +147,7 @@ namespace RE
 		inline void InitSDM(BSIStream* a_stream)
 		{
 			using func_t = decltype(&InitSDM);
-			static REL::Relocation<func_t> func{ REL::VariantID(186923, 2318543, 0x2889A80) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(186923, 2318543, 0x2889A80) };  // VR: checked
 			return func(a_stream);
 		}
 	}

@@ -279,7 +279,7 @@ namespace RE
 		[[nodiscard]] ActorValueInfo* ctor(std::int32_t a_index, const char* a_name, ActorValue::AVType a_type, std::uint32_t a_flags)
 		{
 			using func_t = decltype(&ActorValueInfo::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1469980, 2209711) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1469980, 2209711) };  // VR: checked
 			return func(this, a_index, a_name, a_type, a_flags);
 		}
 

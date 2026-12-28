@@ -23,7 +23,7 @@ namespace RE
 				void AddToTypeTable(BSTSmartPointer<ObjectTypeInfo>& a_type, IVMSaveLoadInterface& a_saveLoad)
 				{
 					using func_t = decltype(&WritableTypeTable::AddToTypeTable);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1432949, 2314820) };  // VR: tested
+					static REL::Relocation<func_t> func{ REL::RelocationID(1432949, 2314820) };  // VR: checked
 					return func(this, a_type, a_saveLoad);
 				}
 

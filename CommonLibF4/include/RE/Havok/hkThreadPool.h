@@ -69,7 +69,7 @@ namespace RE
 		void InitMTSystem(const std::uint32_t& a_owner, bool a_largerBuffer)
 		{
 			using func_t = decltype(&bhkMultithreadedSystem::InitMTSystem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1189995, 2278447) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1189995, 2278447) };  // VR: checked
 			return func(this, a_owner, a_largerBuffer);
 		}
 

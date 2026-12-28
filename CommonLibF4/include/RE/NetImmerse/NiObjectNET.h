@@ -108,7 +108,7 @@ namespace RE
 		void LinkObject(NiStream& a_stream, std::uint32_t a_count)
 		{
 			using func_t = decltype(&NiExtraDataContainer::LinkObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(19042, 2269901) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(19042, 2269901) };  // VR: checked
 			return func(this, a_stream, a_count);
 		}
 

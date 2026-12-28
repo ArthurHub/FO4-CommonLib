@@ -256,7 +256,7 @@ namespace RE
 		static void InitSDM()
 		{
 			using func_t = decltype(&HandleManager::InitSDM);
-			static REL::Relocation<func_t> func{ REL::RelocationID(354567, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(354567, 0) };  // VR: checked
 			return func();
 		}
 	};

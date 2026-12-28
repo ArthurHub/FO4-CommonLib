@@ -81,7 +81,7 @@ namespace RE
 		void Shutdown()
 		{
 			using func_t = decltype(&hkVisualDebugger::Shutdown);
-			static REL::Relocation<func_t> func{ REL::RelocationID(156043, 2263300) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(156043, 2263300) };  // VR: checked
 			func(this);
 		}
 

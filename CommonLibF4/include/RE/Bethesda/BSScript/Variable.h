@@ -231,7 +231,7 @@ namespace RE
 			void PreSave(IVMSaveLoadInterface& a_saveLoad)
 			{
 				using func_t = decltype(&Variable::PreSave);
-				static REL::Relocation<func_t> func{ REL::RelocationID(287744, 2314479) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(287744, 2314479) };  // VR: checked
 				return func(this, a_saveLoad);
 			}
 
@@ -250,7 +250,7 @@ namespace RE
 			void DumpToLogIfObjIs(ErrorLogger& a_log, const BSTThreadScrapFunction<bool(Object&)>& a_isObj, const BSTThreadScrapFunction<void(BSFixedString&)>& a_print) const
 			{
 				using func_t = decltype(&Variable::DumpToLogIfObjIs);
-				static REL::Relocation<func_t> func{ REL::RelocationID(506583, 2314483) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(506583, 2314483) };  // VR: checked
 				return func(this, a_log, a_isObj, a_print);
 			}
 

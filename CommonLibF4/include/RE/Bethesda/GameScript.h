@@ -650,7 +650,7 @@ namespace RE
 			void SetTopicInfoBeginFragment(std::uint32_t a_infoID, const BSFixedString& a_script, const BSFixedString& a_function)
 			{
 				using func_t = decltype(&FragmentSystem::SetTopicInfoBeginFragment);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1131170, 2249901) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(1131170, 2249901) };  // VR: checked
 				return func(this, a_infoID, a_script, a_function);
 			}
 
@@ -660,7 +660,7 @@ namespace RE
 			void SetTopicInfoEndFragment(std::uint32_t a_infoID, const BSFixedString& a_script, const BSFixedString& a_function)
 			{
 				using func_t = decltype(&FragmentSystem::SetTopicInfoEndFragment);
-				static REL::Relocation<func_t> func{ REL::RelocationID(146834, 2249902) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(146834, 2249902) };  // VR: checked
 				return func(this, a_infoID, a_script, a_function);
 			}
 
@@ -725,7 +725,7 @@ namespace RE
 		inline void AddItemToContainer(TESObjectREFR& a_container, TESForm& a_item, std::uint32_t a_count, bool a_silent, std::uint32_t a_stackID, BSScript::IVirtualMachine* a_vm)
 		{
 			using func_t = decltype(&AddItemToContainer);
-			static REL::Relocation<func_t> func{ REL::VariantID(991278, 2253996, 0x1480D30) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(991278, 2253996, 0x1480D30) };  // VR: checked
 			return func(a_container, a_item, a_count, a_silent, a_stackID, a_vm);
 		}
 
@@ -1061,7 +1061,7 @@ namespace RE
 		[[nodiscard]] inline TESObjectREFR* PlaceAtMeHelper(const NiPoint3& a_position, const NiPoint3& a_rotation, TESObjectCELL* a_cell, TESWorldSpace* a_world, TESForm& a_form, std::uint32_t a_count, std::uint16_t a_calcLevel, bool a_persist, bool a_disabled, bool a_deleteWhenAble, TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&PlaceAtMeHelper);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1267617, 2254270) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1267617, 2254270) };  // VR: checked
 			return func(a_position, a_rotation, a_cell, a_world, a_form, a_count, a_calcLevel, a_persist, a_disabled, a_deleteWhenAble, a_ref);
 		}
 
@@ -1071,7 +1071,7 @@ namespace RE
 		inline void PostModifyInventoryItemMod(TESObjectREFR* a_ref, TESBoundObject* a_object, bool a_equipLocked)
 		{
 			using func_t = decltype(&PostModifyInventoryItemMod);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1153963, 2254271) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1153963, 2254271) };  // VR: checked
 			return func(a_ref, a_object, a_equipLocked);
 		}
 
@@ -1093,7 +1093,7 @@ namespace RE
 		[[nodiscard]] inline bool SetCurrentStageID_Latent(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESQuest* a_self, std::int32_t a_stage)
 		{
 			using func_t = decltype(&SetCurrentStageID_Latent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(844510, 2254380) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(844510, 2254380) };  // VR: checked
 			return func(a_vm, a_stackID, a_self, a_stage);
 		}
 
@@ -1104,7 +1104,7 @@ namespace RE
 		[[nodiscard]] inline bool HasPerk(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, Actor* a_self, BGSPerk* a_perk)
 		{
 			using func_t = decltype(&HasPerk);
-			static REL::Relocation<func_t> func{ REL::VariantID(581736, 2251564, 0x140BF30) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(581736, 2251564, 0x140BF30) };  // VR: checked
 			return func(a_vm, a_stackID, a_self, a_perk);
 		}
 
@@ -1175,7 +1175,7 @@ namespace RE
 		void Update(float a_budget)
 		{
 			using func_t = decltype(&GameVM::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(759508, 2251303) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(759508, 2251303) };  // VR: checked
 			return func(this, a_budget);
 		}
 
@@ -1259,7 +1259,7 @@ namespace RE
 		void DispatchRenderSafeCalls(float a_budget)
 		{
 			using func_t = decltype(&GameVM::DispatchRenderSafeCalls);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1343068, 2251305) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1343068, 2251305) };  // VR: checked
 			return func(this, a_budget);
 		}
 
@@ -1269,7 +1269,7 @@ namespace RE
 		void DispatchPostRenderCalls(float a_budget)
 		{
 			using func_t = decltype(&GameVM::DispatchPostRenderCalls);
-			static REL::Relocation<func_t> func{ REL::RelocationID(890788, 2251306) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(890788, 2251306) };  // VR: checked
 			return func(this, a_budget);
 		}
 
@@ -1290,7 +1290,7 @@ namespace RE
 		void HandleOverflows()
 		{
 			using func_t = decltype(&GameVM::HandleOverflows);
-			static REL::Relocation<func_t> func{ REL::RelocationID(857394, 2251364) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(857394, 2251364) };  // VR: checked
 			return func(this);
 		}
 
@@ -1310,7 +1310,7 @@ namespace RE
 		void LoadGame(BSStorage& a_storage)
 		{
 			using func_t = decltype(&GameVM::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(428960, 2251331) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(428960, 2251331) };  // VR: checked
 			return func(this, a_storage);
 		}
 
@@ -1321,7 +1321,7 @@ namespace RE
 		void UpdateTime()
 		{
 			using func_t = decltype(&GameVM::UpdateTime);
-			static REL::Relocation<func_t> func{ REL::VariantID(1304916, 2251301, 0x13F6BE0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1304916, 2251301, 0x13F6BE0) };  // VR: checked
 			return func(this);
 		}
 

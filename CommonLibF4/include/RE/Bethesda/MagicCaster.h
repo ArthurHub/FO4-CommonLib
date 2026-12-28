@@ -122,7 +122,7 @@ namespace RE
 		void StartCast()
 		{
 			using func_t = decltype(&MagicCaster::StartCast);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1219769, 2226331) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1219769, 2226331) };  // VR: checked
 			return func(this);
 		}
 
@@ -132,7 +132,7 @@ namespace RE
 		[[nodiscard]] bool ReleaseCast(TESBoundObject* a_source, bool a_playReleaseSound)
 		{
 			using func_t = decltype(&MagicCaster::ReleaseCast);
-			static REL::Relocation<func_t> func{ REL::RelocationID(549963, 2226293) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(549963, 2226293) };  // VR: checked
 			return func(this, a_source, a_playReleaseSound);
 		}
 
@@ -159,14 +159,14 @@ namespace RE
 		void PrepareCastingSounds(MagicItem* a_spell)
 		{
 			using func_t = decltype(&MagicCaster::PrepareCastingSounds);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1433285, 2226324) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1433285, 2226324) };  // VR: checked
 			return func(this, a_spell);
 		}
 
 		void PlayReleaseSound(MagicItem* a_spell)
 		{
 			using func_t = decltype(&MagicCaster::PlayReleaseSound);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1013036, 2226340) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1013036, 2226340) };  // VR: checked
 			return func(this, a_spell);
 		}
 

@@ -91,7 +91,7 @@ namespace RE
 			void DumpToLogIfObjIs(ErrorLogger& a_log, const BSTThreadScrapFunction<bool(Object&)>& a_isObj, const BSTThreadScrapFunction<void(BSFixedString&)>& a_print)
 			{
 				using func_t = decltype(&Array::DumpToLogIfObjIs);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1441254, 2314919) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(1441254, 2314919) };  // VR: checked
 				return func(this, a_log, a_isObj, a_print);
 			}
 

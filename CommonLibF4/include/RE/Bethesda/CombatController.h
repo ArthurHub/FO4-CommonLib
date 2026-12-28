@@ -128,7 +128,7 @@ namespace RE
 		[[nodiscard]] CombatUnreachableTarget* GetUnreachableTarget(Actor* a_target)
 		{
 			using func_t = decltype(&CombatState::GetUnreachableTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1447778, 2240109) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1447778, 2240109) };  // VR: checked
 			return func(this, a_target);
 		}
 
@@ -138,7 +138,7 @@ namespace RE
 		[[nodiscard]] float GetUnreachableTargetDistance(Actor* a_target)
 		{
 			using func_t = decltype(&CombatState::GetUnreachableTargetDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(649951, 2240110) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(649951, 2240110) };  // VR: checked
 			return func(this, a_target);
 		}
 
@@ -232,7 +232,7 @@ namespace RE
 		[[nodiscard]] bool StartFiring()
 		{
 			using func_t = decltype(&CombatBehaviorContextGun::StartFiring);
-			static REL::Relocation<func_t> func{ REL::RelocationID(853454, 2216142) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(853454, 2216142) };  // VR: checked
 			return func(this);
 		}
 
@@ -398,7 +398,7 @@ namespace RE
 		[[nodiscard]] bool CanChangeTarget()
 		{
 			using func_t = decltype(&CombatController::CanChangeTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(342075, 2216402) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(342075, 2216402) };  // VR: checked
 			return func(this);
 		}
 
@@ -409,7 +409,7 @@ namespace RE
 		void UpdateTarget()
 		{
 			using func_t = decltype(&CombatController::UpdateTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(62393, 2216403) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(62393, 2216403) };  // VR: checked
 			return func(this);
 		}
 
@@ -426,7 +426,7 @@ namespace RE
 		[[nodiscard]] bool CheckShouldUpdate()
 		{
 			using func_t = decltype(&CombatController::CheckShouldUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(151166, 2216380) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(151166, 2216380) };  // VR: checked
 			return func(this);
 		}
 
@@ -447,7 +447,7 @@ namespace RE
 		void ChangeStance(std::uint32_t a_stance)
 		{
 			using func_t = decltype(&CombatController::ChangeStance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(259641, 2216409) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(259641, 2216409) };  // VR: checked
 			return func(this, a_stance);
 		}
 
@@ -514,7 +514,7 @@ namespace RE
 		void AddAimController(CombatAimController* a_controller)
 		{
 			using func_t = decltype(&CombatController::AddAimController);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1076066, 2216423) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1076066, 2216423) };  // VR: checked
 			return func(this, a_controller);
 		}
 
@@ -524,21 +524,21 @@ namespace RE
 		void AddTargetSelector(CombatTargetSelector* a_selector)
 		{
 			using func_t = decltype(&CombatController::AddTargetSelector);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1537826, 2216404) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1537826, 2216404) };  // VR: checked
 			return func(this, a_selector);
 		}
 
 		void AddViewController(CombatViewController* a_controller)
 		{
 			using func_t = decltype(&CombatController::AddViewController);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1138755, 2216433) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1138755, 2216433) };  // VR: checked
 			return func(this, a_controller);
 		}
 
 		void AddCombatObject(CombatObject* a_object)
 		{
 			using func_t = decltype(&CombatController::AddCombatObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1415304, 2216442) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1415304, 2216442) };  // VR: checked
 			return func(this, a_object);
 		}
 
@@ -558,7 +558,7 @@ namespace RE
 		[[nodiscard]] bool CheckAim(const NiPoint3& a_target)
 		{
 			using func_t = bool (*)(CombatController*, const NiPoint3&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1034723, 2216427) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1034723, 2216427) };  // VR: checked
 			return func(this, a_target);
 		}
 
@@ -568,7 +568,7 @@ namespace RE
 		[[nodiscard]] bool CheckAim(const ActorStance& a_stance, const NiPoint3& a_source)
 		{
 			using func_t = bool (*)(CombatController*, const ActorStance&, const NiPoint3&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1553243, 2216428) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1553243, 2216428) };  // VR: checked
 			return func(this, a_stance, a_source);
 		}
 
@@ -578,7 +578,7 @@ namespace RE
 		[[nodiscard]] bool CheckAim(const ActorStance& a_stance, const NiPoint3& a_source, const NiPoint3& a_target)
 		{
 			using func_t = bool (*)(CombatController*, const ActorStance&, const NiPoint3&, const NiPoint3&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(475229, 2216430) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(475229, 2216430) };  // VR: checked
 			return func(this, a_stance, a_source, a_target);
 		}
 
@@ -588,7 +588,7 @@ namespace RE
 		[[nodiscard]] bool CheckLOS(const ActorStance& a_stance, const NiPoint3& a_source)
 		{
 			using func_t = bool (*)(CombatController*, const ActorStance&, const NiPoint3&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(209471, 2216431) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(209471, 2216431) };  // VR: checked
 			return func(this, a_stance, a_source);
 		}
 
@@ -598,7 +598,7 @@ namespace RE
 		[[nodiscard]] bool CheckLOS(const ActorStance& a_stance, const NiPoint3& a_source, const NiPoint3& a_target)
 		{
 			using func_t = bool (*)(CombatController*, const ActorStance&, const NiPoint3&, const NiPoint3&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1166354, 2216432) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1166354, 2216432) };  // VR: checked
 			return func(this, a_stance, a_source, a_target);
 		}
 
@@ -629,7 +629,7 @@ namespace RE
 		[[nodiscard]] bool CheckTargetReachable(float a_distance)
 		{
 			using func_t = decltype(&CombatController::CheckTargetReachable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(162117, 2216449) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(162117, 2216449) };  // VR: checked
 			return func(this, a_distance);
 		}
 
@@ -639,7 +639,7 @@ namespace RE
 		[[nodiscard]] bool IsTargetReachable(float a_distance)
 		{
 			using func_t = decltype(&CombatController::IsTargetReachable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(852943, 2216450) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(852943, 2216450) };  // VR: checked
 			return func(this, a_distance);
 		}
 
@@ -650,7 +650,7 @@ namespace RE
 		[[nodiscard]] bool ChooseBestMovementDirection(const NiPoint3& a_direction1, const NiPoint3& a_direction2, float a_chance)
 		{
 			using func_t = decltype(&CombatController::ChooseBestMovementDirection);
-			static REL::Relocation<func_t> func{ REL::RelocationID(504458, 2216453) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(504458, 2216453) };  // VR: checked
 			return func(this, a_direction1, a_direction2, a_chance);
 		}
 
@@ -678,7 +678,7 @@ namespace RE
 		void ForceUpdateCombatArea()
 		{
 			using func_t = decltype(&CombatController::ForceUpdateCombatArea);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1031640, 2216437) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1031640, 2216437) };  // VR: checked
 			return func(this);
 		}
 
@@ -688,7 +688,7 @@ namespace RE
 		[[nodiscard]] CombatController* ctor(Actor* a_actor, CombatGroup* a_group)
 		{
 			using func_t = decltype(&CombatController::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1352385, 2216378) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1352385, 2216378) };  // VR: checked
 			return func(this, a_actor, a_group);
 		}
 
@@ -708,7 +708,7 @@ namespace RE
 		void RemoveAimController(CombatAimController* a_aim)
 		{
 			using func_t = decltype(&CombatController::RemoveAimController);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1155554, 2216424) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1155554, 2216424) };  // VR: checked
 			return func(this, a_aim);
 		}
 
@@ -728,7 +728,7 @@ namespace RE
 		void UpdatePackageData(TESPackage* a_package)
 		{
 			using func_t = decltype(&CombatController::UpdatePackageData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(445888, 2216408) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(445888, 2216408) };  // VR: checked
 			return func(this, a_package);
 		}
 
@@ -797,7 +797,7 @@ namespace RE
 		[[nodiscard]] inline bool Execute(Actor* a_actor, ANIM a_animation, std::uint32_t a_input)
 		{
 			using func_t = decltype(&Execute);
-			static REL::Relocation<func_t> func{ REL::RelocationID(608040, 2237488) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(608040, 2237488) };  // VR: checked
 			return func(a_actor, a_animation, a_input);
 		}
 	}
@@ -815,7 +815,7 @@ namespace RE
 		[[nodiscard]] bool StartDialogue(CombatController* a_controller, std::int32_t a_type, std::int32_t a_subtype, bool a_force, float a_delay)
 		{
 			using func_t = bool (*)(CombatDialogueManager*, CombatController*, std::int32_t, std::int32_t, bool, float);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1512408, 2238049) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1512408, 2238049) };  // VR: checked
 			return func(this, a_controller, a_type, a_subtype, a_force, a_delay);
 		}
 
@@ -825,7 +825,7 @@ namespace RE
 		[[nodiscard]] bool StartDialogue(Actor* a_actor, TESObjectREFR* a_target, std::int32_t a_type, std::int32_t a_subtype, bool a_force, float a_delay)
 		{
 			using func_t = bool (*)(CombatDialogueManager*, Actor*, TESObjectREFR*, std::int32_t, std::int32_t, bool, float);
-			static REL::Relocation<func_t> func{ REL::RelocationID(966312, 2238050) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(966312, 2238050) };  // VR: checked
 			return func(this, a_actor, a_target, a_type, a_subtype, a_force, a_delay);
 		}
 
@@ -883,7 +883,7 @@ namespace RE
 		[[nodiscard]] bool AddCompositeItem(BGSObjectInstance& a_item, TESForm* a_ammo)
 		{
 			using func_t = decltype(&CombatInventory::AddCompositeItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1191310, 2238356) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1191310, 2238356) };  // VR: checked
 			return func(this, a_item, a_ammo);
 		}
 
@@ -893,7 +893,7 @@ namespace RE
 		[[nodiscard]] bool AddRangedWeapon(BGSObjectInstance& a_weapon, TESAmmo* a_ammo)
 		{
 			using func_t = decltype(&CombatInventory::AddRangedWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(179476, 2238360) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(179476, 2238360) };  // VR: checked
 			return func(this, a_weapon, a_ammo);
 		}
 
@@ -964,7 +964,7 @@ namespace RE
 		[[nodiscard]] float CalculateMaximumDPS(Actor* a_target) const
 		{
 			using func_t = decltype(&CombatInventory::CalculateMaximumDPS);
-			static REL::Relocation<func_t> func{ REL::RelocationID(131663, 2238335) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(131663, 2238335) };  // VR: checked
 			return func(this, a_target);
 		}
 

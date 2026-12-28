@@ -88,14 +88,14 @@ namespace RE::BSPrecomputedVisibility
 		void RegisterDynamicObject(NiAVObject* a_object)
 		{
 			using func_t = decltype(&MultiCellVisibilityData::RegisterDynamicObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(272586, 2317373) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(272586, 2317373) };  // VR: checked
 			return func(this, a_object);
 		}
 
 		void UnregisterDynamicObject(NiAVObject* a_object)
 		{
 			using func_t = decltype(&MultiCellVisibilityData::UnregisterDynamicObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(697930, 2317374) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(697930, 2317374) };  // VR: checked
 			return func(this, a_object);
 		}
 
@@ -105,7 +105,7 @@ namespace RE::BSPrecomputedVisibility
 		[[nodiscard]] bool IsCellVisibilityActive(std::uint32_t a_cellID)
 		{
 			using func_t = decltype(&MultiCellVisibilityData::IsCellVisibilityActive);
-			static REL::Relocation<func_t> func{ REL::RelocationID(708710, 2317378) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(708710, 2317378) };  // VR: checked
 			return func(this, a_cellID);
 		}
 
@@ -115,7 +115,7 @@ namespace RE::BSPrecomputedVisibility
 		void LaunchQuery(NiCamera* a_camera)
 		{
 			using func_t = decltype(&MultiCellVisibilityData::LaunchQuery);
-			static REL::Relocation<func_t> func{ REL::VariantID(1276848, 2317367, 0x277CDB0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1276848, 2317367, 0x277CDB0) };  // VR: checked
 			return func(this, a_camera);
 		}
 
@@ -157,7 +157,7 @@ namespace RE::BSPrecomputedVisibility
 		void TrySwapTomes()
 		{
 			using func_t = decltype(&MultiCellVisibilityData::TrySwapTomes);
-			static REL::Relocation<func_t> func{ REL::VariantID(1377511, 2317369, 0x277DA00) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1377511, 2317369, 0x277DA00) };  // VR: checked
 			return func(this);
 		}
 
@@ -283,7 +283,7 @@ namespace RE::BSPrecomputedVisibility
 		[[nodiscard]] inline BSResource::ErrorCode Request(const BSResource::ID& a_id, void* a_handle, std::uint32_t a_priority)
 		{
 			using func_t = BSResource::ErrorCode (*)(const BSResource::ID&, void*, std::uint32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(610876, 2318164) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(610876, 2318164) };  // VR: checked
 			return func(a_id, a_handle, a_priority);
 		}
 	}

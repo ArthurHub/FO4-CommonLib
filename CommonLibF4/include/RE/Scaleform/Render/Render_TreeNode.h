@@ -21,14 +21,14 @@ namespace RE::Scaleform::Render
 		[[nodiscard]] bool IsBatchingDisabled() const
 		{
 			using func_t = decltype(&TreeNode::IsBatchingDisabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(368430, 2290667) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(368430, 2290667) };  // VR: checked
 			return func(this);
 		}
 
 		void SetMatrix(const Matrix2F& a_matrix)
 		{
 			using func_t = decltype(&TreeNode::SetMatrix);
-			static REL::Relocation<func_t> func{ REL::RelocationID(296525, 2290678) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(296525, 2290678) };  // VR: checked
 			return func(this, a_matrix);
 		}
 
@@ -55,7 +55,7 @@ namespace RE::Scaleform::Render
 		bool Insert(std::size_t a_index, TreeNode* a_node)
 		{
 			using func_t = decltype(&TreeContainer::Insert);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1366481, 2290665) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1366481, 2290665) };  // VR: checked
 			return func(this, a_index, a_node);
 		}
 
@@ -65,7 +65,7 @@ namespace RE::Scaleform::Render
 		void Remove(std::size_t a_index, std::size_t a_count)
 		{
 			using func_t = decltype(&TreeContainer::Remove);
-			static REL::Relocation<func_t> func{ REL::RelocationID(126985, 2290671) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(126985, 2290671) };  // VR: checked
 			return func(this, a_index, a_count);
 		}
 
@@ -91,7 +91,7 @@ namespace RE::Scaleform::Render
 		void SetViewport(const Viewport& a_viewport)
 		{
 			using func_t = decltype(&TreeRoot::SetViewport);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1530610, 2290685) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1530610, 2290685) };  // VR: checked
 			return func(this, a_viewport);
 		}
 	};

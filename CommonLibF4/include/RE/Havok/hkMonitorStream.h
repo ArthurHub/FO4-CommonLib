@@ -15,7 +15,7 @@ namespace RE
 		 */
 		[[nodiscard]] static hkMonitorStream* GetInstancePtr()
 		{
-			static REL::Relocation<std::uint32_t*> slot{ REL::RelocationID(1467653, 2702743) };  // VR: tested
+			static REL::Relocation<std::uint32_t*> slot{ REL::RelocationID(1467653, 2702743) };  // VR: checked
 			return static_cast<hkMonitorStream*>(REX::W32::TlsGetValue(*slot));
 		}
 

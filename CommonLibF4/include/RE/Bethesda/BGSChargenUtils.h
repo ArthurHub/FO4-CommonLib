@@ -60,7 +60,7 @@ namespace RE
 			void Reset()
 			{
 				using func_t = decltype(&FaceGenData::Reset);
-				static REL::Relocation<func_t> func{ REL::RelocationID(706094, 2209499) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(706094, 2209499) };  // VR: checked
 				return func(this);
 			}
 
@@ -113,7 +113,7 @@ namespace RE
 		inline void UpdateFaceCustomizationTexturesOnScene(NiAVObject* a_root, TESNPC* a_npc, bool a_unk3, bool a_unk4)
 		{
 			using func_t = decltype(&UpdateFaceCustomizationTexturesOnScene);
-			static REL::Relocation<func_t> func{ REL::RelocationID(927505, 2209541) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(927505, 2209541) };  // VR: checked
 			return func(a_root, a_npc, a_unk3, a_unk4);
 		}
 
@@ -134,7 +134,7 @@ namespace RE
 		inline void PrepareHeadPartForShaders(BSFaceGenNiNode* a_faceNode, BGSHeadPart* a_headPart, TESNPC* a_npc, void* a_pending)
 		{
 			using func_t = decltype(&PrepareHeadPartForShaders);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1434907, 2209538) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1434907, 2209538) };  // VR: checked
 			return func(a_faceNode, a_headPart, a_npc, a_pending);
 		}
 
@@ -184,7 +184,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t QCustomizationBufferSize()
 		{
 			using func_t = decltype(&QCustomizationBufferSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(997515, 2209524) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(997515, 2209524) };  // VR: checked
 			return func();
 		}
 
@@ -194,7 +194,7 @@ namespace RE
 		[[nodiscard]] inline bool PollFaceCustomizationLoads(FaceGenData& a_data)
 		{
 			using func_t = decltype(&PollFaceCustomizationLoads);
-			static REL::Relocation<func_t> func{ REL::RelocationID(114103, 2209526) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(114103, 2209526) };  // VR: checked
 			return func(a_data);
 		}
 
@@ -205,7 +205,7 @@ namespace RE
 		inline void RenderFaceCustomizationTextures(FaceGenData& a_data, void* a_buffer)
 		{
 			using func_t = decltype(&RenderFaceCustomizationTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(459377, 2209527) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(459377, 2209527) };  // VR: checked
 			return func(a_data, a_buffer);
 		}
 
@@ -222,7 +222,7 @@ namespace RE
 			[[nodiscard]] std::int32_t Apply(BSGeometry* a_geometry)
 			{
 				using func_t = decltype(&UpdateFaceCustomizationTexturesFunctor::Apply);
-				static REL::Relocation<func_t> func{ REL::VariantID(308794, 2209592, 0x681A80) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(308794, 2209592, 0x681A80) };  // VR: checked
 				return func(this, a_geometry);
 			}
 
@@ -239,7 +239,7 @@ namespace RE
 		inline void CreateHeadHelper(TESNPC* a_npc, NiPointer<BSFaceGenNiNode>& a_head, void* a_handle, bool a_unk4, bool a_unk5, void* a_unk6)
 		{
 			using func_t = decltype(&CreateHeadHelper);
-			static REL::Relocation<func_t> func{ REL::RelocationID(159356, 2209355) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(159356, 2209355) };  // VR: checked
 			return func(a_npc, a_head, a_handle, a_unk4, a_unk5, a_unk6);
 		}
 
@@ -249,7 +249,7 @@ namespace RE
 		inline void UpdateBodyTintHelper(TESNPC* a_npc, NiAVObject* a_root)
 		{
 			using func_t = decltype(&UpdateBodyTintHelper);
-			static REL::Relocation<func_t> func{ REL::RelocationID(825803, 2209372) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(825803, 2209372) };  // VR: checked
 			return func(a_npc, a_root);
 		}
 
@@ -270,7 +270,7 @@ namespace RE
 		inline void PrepareHeadPart(BSFaceGenNiNode* a_head, BGSHeadPart* a_part, TESNPC* a_npc, bool a_chargen)
 		{
 			using func_t = decltype(&PrepareHeadPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(840416, 2209534) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(840416, 2209534) };  // VR: checked
 			return func(a_head, a_part, a_npc, a_chargen);
 		}
 
@@ -280,7 +280,7 @@ namespace RE
 		[[nodiscard]] inline bool BuildHeadNodeForNPC(TESNPC* a_npc, NiPointer<BSFaceGenNiNode>& a_head, ModelDBHandle& a_handle)
 		{
 			using func_t = decltype(&BuildHeadNodeForNPC);
-			static REL::Relocation<func_t> func{ REL::RelocationID(615787, 2209533) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(615787, 2209533) };  // VR: checked
 			return func(a_npc, a_head, a_handle);
 		}
 
@@ -467,7 +467,7 @@ namespace RE
 		void Initialize(TESObjectREFR* a_ref, EditMode a_mode)
 		{
 			using func_t = decltype(&BGSChargenUtils::Initialize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(891619, 2227262) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(891619, 2227262) };  // VR: checked
 			return func(this, a_ref, a_mode);
 		}
 

@@ -31,7 +31,7 @@ namespace RE
 		void AddDetectionListener(DetectionListener* a_listener, Actor::DETECTION_PRIORITY a_priority)
 		{
 			using func_t = decltype(&ActorKnowledge::AddDetectionListener);
-			static REL::Relocation<func_t> func{ REL::RelocationID(168425, 2235114) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(168425, 2235114) };  // VR: checked
 			return func(this, a_listener, a_priority);
 		}
 

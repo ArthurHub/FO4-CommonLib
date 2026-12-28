@@ -25,14 +25,14 @@ namespace RE
 		void LockDataGroup()
 		{
 			using func_t = decltype(&PipboyDataGroup::LockDataGroup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(287528, 2225147) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(287528, 2225147) };  // VR: checked
 			return func(this);
 		}
 
 		void UnlockDataGroup()
 		{
 			using func_t = decltype(&PipboyDataGroup::UnlockDataGroup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1165260, 2225148) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1165260, 2225148) };  // VR: checked
 			return func(this);
 		}
 

@@ -110,7 +110,7 @@ namespace RE
 		void RemoveTarget(Actor* a_target)
 		{
 			using func_t = decltype(&CombatGroup::RemoveTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(109011, 2238106) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(109011, 2238106) };  // VR: checked
 			return func(this, a_target);
 		}
 
@@ -336,7 +336,7 @@ namespace RE
 		[[nodiscard]] bool GetTargetLastSuspectedLocation(Actor* a_target, BGSWorldLocation& a_location, float a_maxAge)
 		{
 			using func_t = decltype(&CombatGroup::GetTargetLastSuspectedLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(874875, 2238149) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(874875, 2238149) };  // VR: checked
 			return func(this, a_target, a_location, a_maxAge);
 		}
 
@@ -376,7 +376,7 @@ namespace RE
 		void NotifyMemberKilled(Actor* a_member, Actor* a_killer)
 		{
 			using func_t = decltype(&CombatGroup::NotifyMemberKilled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(792685, 2238155) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(792685, 2238155) };  // VR: checked
 			return func(this, a_member, a_killer);
 		}
 
@@ -387,7 +387,7 @@ namespace RE
 		[[nodiscard]] Actor* FindTargetNearLocation(const BGSWorldLocation& a_location, float a_radius, bool a_knownOnly)
 		{
 			using func_t = decltype(&CombatGroup::FindTargetNearLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(589410, 2238158) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(589410, 2238158) };  // VR: checked
 			return func(this, a_location, a_radius, a_knownOnly);
 		}
 
@@ -408,7 +408,7 @@ namespace RE
 		[[nodiscard]] Actor* FindClosestMemberToLocation(const BGSWorldLocation& a_location, Actor* a_except, float a_maxDistance)
 		{
 			using func_t = decltype(&CombatGroup::FindClosestMemberToLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(800334, 2238163) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(800334, 2238163) };  // VR: checked
 			return func(this, a_location, a_except, a_maxDistance);
 		}
 
@@ -428,7 +428,7 @@ namespace RE
 		void StartSearch()
 		{
 			using func_t = decltype(&CombatGroup::StartSearch);
-			static REL::Relocation<func_t> func{ REL::RelocationID(760732, 2238189) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(760732, 2238189) };  // VR: checked
 			return func(this);
 		}
 
@@ -438,7 +438,7 @@ namespace RE
 		void ClearSearch()
 		{
 			using func_t = decltype(&CombatGroup::ClearSearch);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1259041, 2238193) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1259041, 2238193) };  // VR: checked
 			return func(this);
 		}
 
@@ -449,7 +449,7 @@ namespace RE
 		void Update()
 		{
 			using func_t = decltype(&CombatGroup::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(761887, 2238103) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(761887, 2238103) };  // VR: checked
 			return func(this);
 		}
 
@@ -479,7 +479,7 @@ namespace RE
 		[[nodiscard]] bool CheckSplitGroupForTarget(Actor& a_target)
 		{
 			using func_t = decltype(&CombatGroup::CheckSplitGroupForTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(693266, 2238110) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(693266, 2238110) };  // VR: checked
 			return func(this, a_target);
 		}
 
@@ -716,7 +716,7 @@ namespace RE
 		[[nodiscard]] bool ShouldPlayCombatMusic()
 		{
 			using func_t = decltype(&CombatManager::ShouldPlayCombatMusic);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1280640, 2240017) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1280640, 2240017) };  // VR: checked
 			return func(this);
 		}
 
@@ -736,7 +736,7 @@ namespace RE
 		[[nodiscard]] bool GetWantToHelpTarget(Actor* a_actor, Actor* a_other)
 		{
 			using func_t = decltype(&CombatManager::GetWantToHelpTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1428724, 2240009) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1428724, 2240009) };  // VR: checked
 			return func(this, a_actor, a_other);
 		}
 

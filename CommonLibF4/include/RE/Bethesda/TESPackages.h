@@ -275,7 +275,7 @@ namespace RE
 		[[nodiscard]] NiPoint3 GetLocationCoord(Actor* a_actor)
 		{
 			using func_t = decltype(&TESPackage::GetLocationCoord);
-			static REL::Relocation<func_t> func{ REL::RelocationID(479761, 2211712) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(479761, 2211712) };  // VR: checked
 			return func(this, a_actor);
 		}
 
@@ -283,7 +283,7 @@ namespace RE
 		[[nodiscard]] float GetPackageRadiusActorToLocation(Actor* a_actor, bool a_secondLocation)
 		{
 			using func_t = decltype(&TESPackage::GetPackageRadiusActorToLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(479983, 2211752) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(479983, 2211752) };  // VR: checked
 			return func(this, a_actor, a_secondLocation);
 		}
 
@@ -345,7 +345,7 @@ namespace RE
 		[[nodiscard]] bool QualifyAsCurrentPackage(Actor* a_actor)
 		{
 			using func_t = decltype(&TESPackage::QualifyAsCurrentPackage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(337771, 2211747) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(337771, 2211747) };  // VR: checked
 			return func(this, a_actor);
 		}
 
@@ -366,7 +366,7 @@ namespace RE
 		[[nodiscard]] bool IsInterruptPackage()
 		{
 			using func_t = decltype(&TESPackage::IsInterruptPackage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1383213, 2211734) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1383213, 2211734) };  // VR: checked
 			return func(this);
 		}
 

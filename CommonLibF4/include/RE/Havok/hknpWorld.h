@@ -1010,7 +1010,7 @@ namespace RE
 		void PreCollide(const hknpStepInput& a_input)
 		{
 			using func_t = decltype(&hknpWorld::PreCollide);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1492137, 2255741) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492137, 2255741) };  // VR: checked
 			return func(this, a_input);
 		}
 
@@ -1202,7 +1202,7 @@ namespace RE
 		void ActivateBodiesInAabb16(const hkAabb16& a_box)
 		{
 			using func_t = decltype(&hknpWorld::ActivateBodiesInAabb16);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1063493, 2255698) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1063493, 2255698) };  // VR: checked
 			return func(this, a_box);
 		}
 
@@ -1245,7 +1245,7 @@ namespace RE
 		void InvalidateInactiveCachesForBodies(const hkArray<hknpBodyId>& a_bodyIds)
 		{
 			using func_t = decltype(&hknpWorld::InvalidateInactiveCachesForBodies);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1195124, 2255701) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1195124, 2255701) };  // VR: checked
 			return func(this, a_bodyIds);
 		}
 
@@ -1256,7 +1256,7 @@ namespace RE
 		void GenerateCollideTasks(const hknpStepInput& a_input, hkTaskGraph* a_graph, hknpSolverData*& a_solverData)
 		{
 			using func_t = decltype(&hknpWorld::GenerateCollideTasks);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1101628, 2255674) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1101628, 2255674) };  // VR: checked
 			return func(this, a_input, a_graph, a_solverData);
 		}
 
@@ -1267,7 +1267,7 @@ namespace RE
 		void GenerateSolveTasks(hknpSolverData*& a_solverData, hkTaskGraph* a_graph)
 		{
 			using func_t = decltype(&hknpWorld::GenerateSolveTasks);
-			static REL::Relocation<func_t> func{ REL::RelocationID(635523, 2255675) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(635523, 2255675) };  // VR: checked
 			return func(this, a_solverData, a_graph);
 		}
 
@@ -1278,7 +1278,7 @@ namespace RE
 		void ActivateFilteredBodiesInAabb16(const hkAabb16& a_box, std::uint32_t a_filterInfo, std::uint8_t a_broadPhaseLayer)
 		{
 			using func_t = decltype(&hknpWorld::ActivateFilteredBodiesInAabb16);
-			static REL::Relocation<func_t> func{ REL::RelocationID(517821, 2255699) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(517821, 2255699) };  // VR: checked
 			return func(this, a_box, a_filterInfo, a_broadPhaseLayer);
 		}
 

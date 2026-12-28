@@ -62,7 +62,7 @@ namespace RE
 		void processEventlessGlobalTransitions(const hkbContext& a_context)
 		{
 			using func_t = decltype(&hkbBehaviorGraph::processEventlessGlobalTransitions);
-			static REL::Relocation<func_t> func{ REL::RelocationID(919820, 2260478) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(919820, 2260478) };  // VR: checked
 			return func(this, a_context);
 		}
 

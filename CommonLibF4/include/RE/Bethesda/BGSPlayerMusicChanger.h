@@ -26,7 +26,7 @@ namespace RE
 		void Revert()
 		{
 			using func_t = decltype(&BGSPlayerMusicChanger::Revert);
-			static REL::Relocation<func_t> func{ REL::RelocationID(482479, 2232684) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(482479, 2232684) };  // VR: checked
 			return func(this);
 		}
 

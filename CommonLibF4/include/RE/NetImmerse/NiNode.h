@@ -301,7 +301,7 @@ namespace RE
 		void UpdateMorphing(NiUpdateData& a_data)
 		{
 			using func_t = decltype(&BSFaceGenNiNode::UpdateMorphing);
-			static REL::Relocation<func_t> func{ REL::RelocationID(317245, 2209487) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(317245, 2209487) };  // VR: checked
 			return func(this, a_data);
 		}
 
@@ -311,7 +311,7 @@ namespace RE
 		void UpdateAllChildrenMorphData(bool a_force)
 		{
 			using func_t = decltype(&BSFaceGenNiNode::UpdateAllChildrenMorphData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(213436, 2209481) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(213436, 2209481) };  // VR: checked
 			return func(this, a_force);
 		}
 

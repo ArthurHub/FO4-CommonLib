@@ -76,7 +76,7 @@ namespace RE
 		[[nodiscard]] std::uint64_t GetDuration() const
 		{
 			using func_t = decltype(&BSSoundHandle::GetDuration);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1192939, 2267062) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1192939, 2267062) };  // VR: checked
 			return func(this);
 		}
 
@@ -213,7 +213,7 @@ namespace RE
 		void Seek(std::uint64_t a_milliseconds)
 		{
 			using func_t = decltype(&BSSoundHandle::Seek);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1524823, 2267068) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1524823, 2267068) };  // VR: checked
 			return func(this, a_milliseconds);
 		}
 
@@ -223,7 +223,7 @@ namespace RE
 		void SetSoundCategory(BSISoundCategory* a_category, std::uint16_t a_unk2)
 		{
 			using func_t = decltype(&BSSoundHandle::SetSoundCategory);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1140884, 2267052) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1140884, 2267052) };  // VR: checked
 			return func(this, a_category, a_unk2);
 		}
 
@@ -258,7 +258,7 @@ namespace RE
 		[[nodiscard]] bool IsReady() const
 		{
 			using func_t = decltype(&BSSoundHandle::IsReady);
-			static REL::Relocation<func_t> func{ REL::RelocationID(926805, 2267063) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(926805, 2267063) };  // VR: checked
 			return func(this);
 		}
 
@@ -421,7 +421,7 @@ namespace RE
 	inline void PlayAddonLoopingSound(BSSoundHandle& a_handle, BGSSoundDescriptorForm& a_sound, float a_volume, NiAVObject& a_object)
 	{
 		using func_t = decltype(&PlayAddonLoopingSound);
-		static REL::Relocation<func_t> func{ REL::RelocationID(160635, 2197230) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(160635, 2197230) };  // VR: checked
 		return func(a_handle, a_sound, a_volume, a_object);
 	}
 }

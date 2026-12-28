@@ -102,7 +102,7 @@ namespace RE
 		void AddFadeNodeLocked(BSFadeNode* a_node)
 		{
 			using func_t = decltype(&BSLight::AddFadeNodeLocked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1210164, 2318420) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210164, 2318420) };  // VR: checked
 			return func(this, a_node);
 		}
 
@@ -112,7 +112,7 @@ namespace RE
 		void RemoveFadeNode(BSFadeNode* a_node)
 		{
 			using func_t = decltype(&BSLight::RemoveFadeNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1289423, 2318422) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1289423, 2318422) };  // VR: checked
 			return func(this, a_node);
 		}
 
@@ -122,7 +122,7 @@ namespace RE
 		void RemoveAllObjects()
 		{
 			using func_t = decltype(&BSLight::RemoveAllObjects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1368652, 2318423) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1368652, 2318423) };  // VR: checked
 			return func(this);
 		}
 
@@ -144,7 +144,7 @@ namespace RE
 		void ComputeProjection(float (&a_matrix)[4][4], const NiCamera* a_camera, const NiFrustum& a_frustum, bool a_parabolic)
 		{
 			using func_t = decltype(&BSLight::ComputeProjection);
-			static REL::Relocation<func_t> func{ REL::VariantID(1204055, 2318435, 0x286F350) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1204055, 2318435, 0x286F350) };  // VR: checked
 			return func(this, a_matrix, a_camera, a_frustum, a_parabolic);
 		}
 
@@ -164,7 +164,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t TestFrustumCullVR(NiCullingProcess& a_culler, bool a_unk2)
 		{
 			using func_t = decltype(&BSLight::TestFrustumCullVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x286D890) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x286D890) };  // VR: checked
 			return func(this, a_culler, a_unk2);
 		}
 
@@ -175,7 +175,7 @@ namespace RE
 		void UpdateGoboProjection()
 		{
 			using func_t = decltype(&BSLight::UpdateGoboProjection);
-			static REL::Relocation<func_t> func{ REL::VariantID(920980, 2318438, 0x286FC30) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(920980, 2318438, 0x286FC30) };  // VR: checked
 			return func(this);
 		}
 
@@ -185,7 +185,7 @@ namespace RE
 		void CreateConeGeometry()
 		{
 			using func_t = decltype(&BSLight::CreateConeGeometry);
-			static REL::Relocation<func_t> func{ REL::VariantID(879696, 2318439, 0x286FFA0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(879696, 2318439, 0x286FFA0) };  // VR: checked
 			return func(this);
 		}
 
@@ -249,7 +249,7 @@ namespace RE
 		void AddFadeNode(BSFadeNode* a_node)
 		{
 			using func_t = decltype(&BSLight::AddFadeNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(439201, 2318419) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(439201, 2318419) };  // VR: checked
 			return func(this, a_node);
 		}
 
@@ -363,7 +363,7 @@ namespace RE
 		[[nodiscard]] BSShadowLight* ctor()
 		{
 			using func_t = decltype(&BSShadowLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(162780, 2319304, 0x2931240) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(162780, 2319304, 0x2931240) };  // VR: checked
 			return func(this);
 		}
 
@@ -433,7 +433,7 @@ namespace RE
 		[[nodiscard]] BSShadowFrustumLight* ctor(float a_fovX, float a_fovY, float a_falloffPower, float a_near, float a_far)
 		{
 			using func_t = decltype(&BSShadowFrustumLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(191363, 2319635, 0x29120E0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(191363, 2319635, 0x29120E0) };  // VR: checked
 			return func(this, a_fovX, a_fovY, a_falloffPower, a_near, a_far);
 		}
 
@@ -497,7 +497,7 @@ namespace RE
 		 */
 		[[nodiscard]] static float& GetDirectionChangeCosine()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(84894, 2678313, 0x392BA00, 4784981) };  // VR: tested
+			static REL::Relocation<float*> data{ REL::VariantID(84894, 2678313, 0x392BA00, 4784981) };  // VR: checked
 			return *data;
 		}
 
@@ -507,7 +507,7 @@ namespace RE
 		[[nodiscard]] BSShadowDirectionalLight* ctor(std::uint32_t a_cascades)
 		{
 			using func_t = decltype(&BSShadowDirectionalLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1113565, 2319332, 0x290CC30) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1113565, 2319332, 0x290CC30) };  // VR: checked
 			return func(this, a_cascades);
 		}
 
@@ -518,7 +518,7 @@ namespace RE
 		void ComputeCullingPlanesFromHull(NiFrustumPlanes& a_planes, const NiPoint3* a_vertices, const std::uint32_t* a_indices, std::uint32_t a_count, const NiPoint3& a_direction, const NiPoint3& a_translation, std::uint32_t a_face)
 		{
 			using func_t = decltype(&BSShadowDirectionalLight::ComputeCullingPlanesFromHull);
-			static REL::Relocation<func_t> func{ REL::VariantID(1015816, 2319340, 0x290F940) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1015816, 2319340, 0x290F940) };  // VR: checked
 			return func(this, a_planes, a_vertices, a_indices, a_count, a_direction, a_translation, a_face);
 		}
 
@@ -532,7 +532,7 @@ namespace RE
 		void AccumulateFromLists(BSCullingGroup& a_group, std::uint32_t a_cascades, std::uint8_t a_registerMode)
 		{
 			using func_t = decltype(&BSShadowDirectionalLight::AccumulateFromLists);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x290D640) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x290D640) };  // VR: checked
 			return func(this, a_group, a_cascades, a_registerMode);
 		}
 #elif !defined(FALLOUT_CROSS_VR)
@@ -581,7 +581,7 @@ namespace RE
 		[[nodiscard]] BSShadowParabolicLight* ctor(bool a_omni)
 		{
 			using func_t = decltype(&BSShadowParabolicLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1166515, 2319644, 0x2915210) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1166515, 2319644, 0x2915210) };  // VR: checked
 			return func(this, a_omni);
 		}
 	};

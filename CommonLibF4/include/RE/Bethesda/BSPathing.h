@@ -251,7 +251,7 @@ namespace RE
 		void SetupData(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_cell)
 		{
 			using func_t = decltype(&BSPathingLocation::SetupData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1102709, 2300673) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1102709, 2300673) };  // VR: checked
 			return func(this, a_location, a_cell);
 		}
 
@@ -352,7 +352,7 @@ namespace RE
 		bool IsTraversable(std::uint8_t a_traversal)
 		{
 			using func_t = decltype(&BSPathingLocation::IsTraversable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1223671, 2300670) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1223671, 2300670) };  // VR: checked
 			return func(this, a_traversal);
 		}
 
@@ -374,7 +374,7 @@ namespace RE
 		bool IsValidLocation(float a_radius)
 		{
 			using func_t = decltype(&BSPathingLocation::IsValidLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(387165, 2300666) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(387165, 2300666) };  // VR: checked
 			return func(this, a_radius);
 		}
 
@@ -968,7 +968,7 @@ namespace RE
 		[[nodiscard]] static BSTSmartPointer<PathingRequest> Create()
 		{
 			using func_t = PathingRequest* (*)(void*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(233037, 2212803) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(233037, 2212803) };  // VR: checked
 			void*                          memory = RE::malloc(sizeof(PathingRequest));
 			return BSTSmartPointer<PathingRequest>{ memory ? func(memory) : nullptr };
 		}
@@ -2347,7 +2347,7 @@ namespace RE
 		[[nodiscard]] BSPathingLocation MakePathingLocationInCell(const NiPoint3& a_position, TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&Pathing::MakePathingLocationInCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(595941, 2212579) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(595941, 2212579) };  // VR: checked
 			return func(this, a_position, a_cell);
 		}
 
@@ -2357,7 +2357,7 @@ namespace RE
 		[[nodiscard]] bool GetPathingCell(const TESObjectREFR* a_ref, BSTSmartPointer<BSPathingCell>& a_cell)
 		{
 			using func_t = decltype(&Pathing::GetPathingCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(239739, 2212624) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(239739, 2212624) };  // VR: checked
 			return func(this, a_ref, a_cell);
 		}
 
@@ -2635,7 +2635,7 @@ namespace RE
 		[[nodiscard]] bool BuildPath(const BSTSmartPointer<BSPathingRequest>& a_request, const BSTSmartPointer<BSActorPathingMessageQueue>& a_queue)
 		{
 			using func_t = decltype(&PathManagerImpl::BuildPath);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1214536, 2300926) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1214536, 2300926) };  // VR: checked
 			return func(this, a_request, a_queue);
 		}
 

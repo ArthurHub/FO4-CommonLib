@@ -217,7 +217,7 @@ namespace RE
 		static void StoreObjectDamageHelper(void* a_unused, float a_damage, bhkNPCollisionObject* a_object, bhkNPCollisionObject* a_other, TESObjectREFR* a_ref, TESObjectREFR* a_otherRef)
 		{
 			using func_t = decltype(&FOCollisionListener::StoreObjectDamageHelper);
-			static REL::Relocation<func_t> func{ REL::RelocationID(803500, 2208570) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(803500, 2208570) };  // VR: checked
 			return func(a_unused, a_damage, a_object, a_other, a_ref, a_otherRef);
 		}
 

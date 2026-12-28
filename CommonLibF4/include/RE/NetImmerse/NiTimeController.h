@@ -95,7 +95,7 @@ namespace RE
 		void CopyMembers(NiTimeController* a_target, NiCloningProcess& a_cloning)
 		{
 			using func_t = decltype(&NiTimeController::CopyMembers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(596875, 2270160) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(596875, 2270160) };  // VR: checked
 			return func(this, a_target, a_cloning);
 		}
 

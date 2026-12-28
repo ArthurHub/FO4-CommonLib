@@ -114,7 +114,7 @@ namespace RE
 		void LoosenConstraints(hknpWorld& a_world)
 		{
 			using func_t = decltype(&hknpEaseConstraintsAction::LoosenConstraints);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1159472, 2260679) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1159472, 2260679) };  // VR: checked
 			return func(this, a_world);
 		}
 
@@ -124,7 +124,7 @@ namespace RE
 		void RestoreConstraints(hknpWorld& a_world, float a_duration)
 		{
 			using func_t = decltype(&hknpEaseConstraintsAction::RestoreConstraints);
-			static REL::Relocation<func_t> func{ REL::RelocationID(893490, 2260680) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(893490, 2260680) };  // VR: checked
 			return func(this, a_world, a_duration);
 		}
 

@@ -75,7 +75,7 @@ namespace RE
 		[[nodiscard]] bool IsCopy(const BSShaderMaterial* a_other) const
 		{
 			using func_t = decltype(&BSShaderMaterial::IsCopy);
-			static REL::Relocation<func_t> func{ REL::RelocationID(240430, 2318087) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(240430, 2318087) };  // VR: checked
 			return func(this, a_other);
 		}
 
@@ -118,7 +118,7 @@ namespace RE
 		void LoadTextures(bool a_checkHD)
 		{
 			using func_t = decltype(&BSEffectShaderMaterial::LoadTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1047095, 2318776) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1047095, 2318776) };  // VR: checked
 			return func(this, a_checkHD);
 		}
 
@@ -202,7 +202,7 @@ namespace RE
 		void LoadTextureSet(const char* a_path, BSTextureSet* a_textureSet, bool a_unk3)
 		{
 			using func_t = decltype(&BSLightingShaderMaterialBase::LoadTextureSet);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1330664, 2317661) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1330664, 2317661) };  // VR: checked
 			return func(this, a_path, a_textureSet, a_unk3);
 		}
 

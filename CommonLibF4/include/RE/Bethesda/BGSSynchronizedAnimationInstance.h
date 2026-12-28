@@ -25,7 +25,7 @@ namespace RE
 		[[nodiscard]] bool ContainsCharacterRefr(const ObjectRefHandle& a_ref, bool a_removeFromScene)
 		{
 			using func_t = decltype(&BGSSynchronizedAnimationInstance::ContainsCharacterRefr);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1291193, 2214404) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1291193, 2214404) };  // VR: checked
 			return func(this, a_ref, a_removeFromScene);
 		}
 
@@ -35,7 +35,7 @@ namespace RE
 		[[nodiscard]] bool AddCharacter(const ObjectRefHandle& a_ref, const BSFixedString& a_role)
 		{
 			using func_t = decltype(&BGSSynchronizedAnimationInstance::AddCharacter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(537664, 2214402) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(537664, 2214402) };  // VR: checked
 			return func(this, a_ref, a_role);
 		}
 

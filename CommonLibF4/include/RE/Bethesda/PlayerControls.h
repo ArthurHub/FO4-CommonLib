@@ -355,7 +355,7 @@ namespace RE
 		void HandleLeftAttackEvent(const ButtonEvent* a_event)
 		{
 			using func_t = decltype(&AttackBlockHandler::HandleLeftAttackEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(437499, 2234892, 0xFCAC00) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(437499, 2234892, 0xFCAC00) };  // VR: checked
 			return func(this, a_event);
 		}
 
@@ -365,7 +365,7 @@ namespace RE
 		void HandleRightAttackEvent(const ButtonEvent* a_event)
 		{
 			using func_t = decltype(&AttackBlockHandler::HandleRightAttackEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(300076, 2234896, 0xFCB100) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(300076, 2234896, 0xFCB100) };  // VR: checked
 			return func(this, a_event);
 		}
 
@@ -386,7 +386,7 @@ namespace RE
 		void HandlePowerAttacks(float a_heldSeconds)
 		{
 			using func_t = decltype(&AttackBlockHandler::HandlePowerAttacks);
-			static REL::Relocation<func_t> func{ REL::VariantID(659734, 2234895, 0xFCB060) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(659734, 2234895, 0xFCB060) };  // VR: checked
 			return func(this, a_heldSeconds);
 		}
 

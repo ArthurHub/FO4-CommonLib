@@ -38,9 +38,11 @@ The exit code is 1 when a tagged relocation, a hook site or a setting fails, so 
 
 A relocation's line carries a marker comment that says how far it is known to work on Fallout 4 VR:
 
-- `// VR: tested`: called on VR in game and seen to work (a mod that ships it counts).
-- `// VR: checked`: address and signature read off the VR binary (function start, the arguments it reads,
-  what it returns), but not called in game.
+- `// VR: tested`: seen in game on VR to do what it says. A test looked at its effect through something else, or a mod
+  ships it. For a hook site: its bytes are there in the running game, and it is shown to be the right place and not another
+  one with the same bytes.
+- `// VR: checked`: address and signature proven in the VR binary (function start, the arguments it reads, what it
+  returns). It may have run in game too, but nobody has seen that it does what it says.
 - `// VR: broken (why)`: known not to work on VR, with the reason (usually an ID the VR address library
   lacks, with no VR address found for it yet). Calling it on VR crashes.
 - no marker: unknown on VR.

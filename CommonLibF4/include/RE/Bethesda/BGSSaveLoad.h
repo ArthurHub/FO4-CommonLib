@@ -202,7 +202,7 @@ namespace RE
 		void DeleteForm(TESForm* a_form)
 		{
 			using func_t = decltype(&BGSSaveLoadGame::DeleteForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(999620, 2227909) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(999620, 2227909) };  // VR: checked
 			return func(this, a_form);
 		}
 
@@ -212,7 +212,7 @@ namespace RE
 		void InitForms(bool a_load)
 		{
 			using func_t = decltype(&BGSSaveLoadGame::InitForms);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1370961, 2227888) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1370961, 2227888) };  // VR: checked
 			return func(this, a_load);
 		}
 
@@ -508,7 +508,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetMajorVersion()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::GetMajorVersion);
-			static REL::Relocation<func_t> func{ REL::RelocationID(479357, 2228050) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(479357, 2228050) };  // VR: checked
 			return func();
 		}
 
@@ -518,7 +518,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetMinorVersion()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::GetMinorVersion);
-			static REL::Relocation<func_t> func{ REL::RelocationID(918120, 2228051) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(918120, 2228051) };  // VR: checked
 			return func();
 		}
 
@@ -538,7 +538,7 @@ namespace RE
 		[[nodiscard]] static bool HasSaveGames()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::HasSaveGames);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1433156, 2228055) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1433156, 2228055) };  // VR: checked
 			return func();
 		}
 
@@ -548,7 +548,7 @@ namespace RE
 		[[nodiscard]] bool IsLoadingAllowed()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::IsLoadingAllowed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(361558, 2228047) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(361558, 2228047) };  // VR: checked
 			return func(this);
 		}
 
@@ -559,7 +559,7 @@ namespace RE
 		[[nodiscard]] bool IsSavingAllowed()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::IsSavingAllowed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(735045, 2228045) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(735045, 2228045) };  // VR: checked
 			return func(this);
 		}
 
@@ -706,7 +706,7 @@ namespace RE
 		void BufferScreenShot()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::BufferScreenShot);
-			static REL::Relocation<func_t> func{ REL::VariantID(1234898, 2228079, 0xD3A820) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1234898, 2228079, 0xD3A820) };  // VR: checked
 			return func(this);
 		}
 
@@ -841,7 +841,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t SaveInitialData(BGSSaveFormBuffer* a_buffer, TESForm* a_form, std::uint32_t a_changes)
 		{
 			using func_t = decltype(&BGSSaveLoadInitialData::SaveInitialData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(662910, 2228015) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(662910, 2228015) };  // VR: checked
 			return func(a_buffer, a_form, a_changes);
 		}
 	};

@@ -45,7 +45,7 @@ namespace RE
 		static void StartOver()
 		{
 			using func_t = decltype(&TextureUpdateStage::StartOver);
-			static REL::Relocation<func_t> func{ REL::RelocationID(812159, 2229526) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(812159, 2229526) };  // VR: checked
 			return func();
 		}
 
@@ -63,7 +63,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::span<float, 2> GetDegradeDistances()
 		{
-			static REL::Relocation<float(*)[2]> data{ REL::RelocationID(306844, 2698341) };  // VR: tested
+			static REL::Relocation<float(*)[2]> data{ REL::RelocationID(306844, 2698341) };  // VR: checked
 			return *data;
 		}
 
@@ -194,19 +194,19 @@ namespace RE
 		// The root of everything drawn in the world, whose camera is WorldRootCamera.
 		[[nodiscard]] static SceneGraph* GetWorldRootNode()
 		{
-			static REL::Relocation<SceneGraph**> node{ REL::RelocationID(569647, 2698065) };  // VR: tested
+			static REL::Relocation<SceneGraph**> node{ REL::RelocationID(569647, 2698065) };  // VR: checked
 			return *node;
 		}
 
 		[[nodiscard]] static NiNode* GetLandLODRoot()
 		{
-			static REL::Relocation<NiNode**> node{ REL::RelocationID(1208715, 2698035) };  // VR: tested
+			static REL::Relocation<NiNode**> node{ REL::RelocationID(1208715, 2698035) };  // VR: checked
 			return *node;
 		}
 
 		[[nodiscard]] static NiNode* GetObjectLODRoot()
 		{
-			static REL::Relocation<NiNode**> node{ REL::RelocationID(1115209, 2698036) };  // VR: tested
+			static REL::Relocation<NiNode**> node{ REL::RelocationID(1115209, 2698036) };  // VR: checked
 			return *node;
 		}
 
@@ -222,7 +222,7 @@ namespace RE
 		void DrawWorld_And_UI(bool a_background)
 		{
 			using func_t = decltype(&Main::DrawWorld_And_UI);
-			static REL::Relocation<func_t> func{ REL::RelocationID(408683, 2228969) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(408683, 2228969) };  // VR: checked
 			return func(this, a_background);
 		}
 
@@ -243,7 +243,7 @@ namespace RE
 		static bool StartUp()
 		{
 			using func_t = decltype(&Main::StartUp);
-			static REL::Relocation<func_t> func{ REL::RelocationID(665510, 2228907) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(665510, 2228907) };  // VR: checked
 			return func();
 		}
 
@@ -253,7 +253,7 @@ namespace RE
 		void Swap()
 		{
 			using func_t = decltype(&Main::Swap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1075087, 2228913) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1075087, 2228913) };  // VR: checked
 			return func(this);
 		}
 
@@ -320,7 +320,7 @@ namespace RE
 		static void ForceUpgradeTextures(NiAVObject* a_object, bool a_undo, bool a_wait)
 		{
 			using func_t = decltype(&Main::ForceUpgradeTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1417022, 2229490) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1417022, 2229490) };  // VR: checked
 			return func(a_object, a_undo, a_wait);
 		}
 
@@ -331,7 +331,7 @@ namespace RE
 		static void UpdateTexturesAndWait()
 		{
 			using func_t = decltype(&Main::UpdateTexturesAndWait);
-			static REL::Relocation<func_t> func{ REL::VariantID(567356, 2229488, 0xDBA630) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(567356, 2229488, 0xDBA630) };  // VR: checked
 			return func();
 		}
 
@@ -372,7 +372,7 @@ namespace RE
 		static void InitTES(void* a_unused, NiNode* a_objectRoot)
 		{
 			using func_t = decltype(&Main::InitTES);
-			static REL::Relocation<func_t> func{ REL::RelocationID(708657, 2228911) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(708657, 2228911) };  // VR: checked
 			return func(a_unused, a_objectRoot);
 		}
 

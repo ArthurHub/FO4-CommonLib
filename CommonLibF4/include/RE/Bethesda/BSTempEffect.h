@@ -288,7 +288,7 @@ namespace RE
 		static void ClearEffectForWeapon(NiAVObject* a_weapon3D)
 		{
 			using func_t = decltype(&BSTempEffectWeaponBlood::ClearEffectForWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(718866, 2212158) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(718866, 2212158) };  // VR: checked
 			return func(a_weapon3D);
 		}
 
@@ -341,7 +341,7 @@ namespace RE
 		void DecalProjection()
 		{
 			using func_t = decltype(&BSTempEffectGeometryDecal::DecalProjection);
-			static REL::Relocation<func_t> func{ REL::RelocationID(825090, 2212077) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(825090, 2212077) };  // VR: checked
 			return func(this);
 		}
 
