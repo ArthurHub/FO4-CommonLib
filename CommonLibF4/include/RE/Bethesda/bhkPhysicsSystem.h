@@ -49,6 +49,7 @@
 #include "RE/Havok/hkMemoryAllocator.h"
 #include "RE/Havok/hkMemoryRouter.h"
 #include "RE/Havok/hkRefPtr.h"
+#include "RE/Havok/hkSimdFloat.h"
 #include "RE/Havok/hkStringPtr.h"
 #include "RE/Havok/hknpBodyId.h"
 #include "RE/Havok/hknpMaterial.h"
@@ -142,6 +143,17 @@ namespace RE
 
 		hkArray<hkRefPtr<const hkReferencedObject>> referencedObjects;  // 60
 		hkStringPtr                                 name;               // 70
+
+		/**
+		 * Makes a_out a copy of a_in for a reference of another scale: shapes, masses, offsets and constraints. The name is the engine's; it
+		 * is a function of its own file there, not of the class. Returns a_out.
+		 */
+		static hknpPhysicsSystemData* ScaleSystem(hknpPhysicsSystemData& a_out, const hknpPhysicsSystemData& a_in, const hkSimdFloat32& a_scale)
+		{
+			using func_t = decltype(&hknpPhysicsSystemData::ScaleSystem);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1350542, 2278059) };  // VR: checked
+			return func(a_out, a_in, a_scale);
+		}
 	};
 	static_assert(sizeof(hknpPhysicsSystemData) == 0x78);
 

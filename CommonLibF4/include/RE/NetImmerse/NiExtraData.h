@@ -261,6 +261,17 @@ namespace RE
 			return func(this, a_settle);
 		}
 
+		/**
+		 * Makes the simulated cloths of the extra data for a_object's 3D, unless they are there: a_world is where it stands, a_skeleton the 3D
+		 * whose bones move it. Whether there are any now.
+		 */
+		bool CreateInstance(NiAVObject& a_object, const NiTransform& a_world, NiAVObject* a_skeleton)
+		{
+			using func_t = decltype(&BSClothExtraData::CreateInstance);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1470471, 2278305) };  // VR: checked
+			return func(this, a_object, a_world, a_skeleton);
+		}
+
 		// members
 		std::uint8_t unk18[0x68];  // 18
 	};

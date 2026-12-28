@@ -115,6 +115,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(521404, 2256103) };  // VR: tested
 			return func(a_object, a_class, a_writer, a_flags);
 		}
+
+		/**
+		 * Writes a_object, of the class a_class, and all it points to as a binary packfile (.hkx) for the platform a_options names. kText
+		 * isn't supported here: it writes nothing.
+		 */
+		static hkResult SavePackfile(const void* a_object, const hkClass& a_class, hkStreamWriter* a_writer, const hkPackfileWriter::Options& a_options, hkPackfileWriter::AddObjectListener* a_listener = nullptr, SaveFlag a_flags = SaveFlag::kNone)
+		{
+			using func_t = decltype(&hkSerializeUtil::SavePackfile);
+			static REL::Relocation<func_t> func{ REL::RelocationID(935612, 2256101) };  // VR: checked
+			return func(a_object, a_class, a_writer, a_options, a_listener, a_flags);
+		}
 	};
 
 	/**

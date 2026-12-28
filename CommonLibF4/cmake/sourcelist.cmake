@@ -592,6 +592,7 @@ set(SOURCES
 	include/RE/Bethesda/bhkPhysicsSystem.h
 	include/RE/Bethesda/bhkPickData.h
 	include/RE/Bethesda/bhkRagdollPenetrationUtil.h
+	include/RE/Bethesda/bhkStream.h
 	include/RE/Bethesda/bhkTTNode.h
 	include/RE/Bethesda/bhkTrapListener.h
 	include/RE/Bethesda/hknpBSFootIKCollector.h
