@@ -235,13 +235,24 @@ namespace RE
 		}
 
 		/**
-		 * The names of the buttons an event is bound to: the keyboard's, or else the mouse's, and the gamepad's.
+		 * The names of the buttons an event is bound to: the keyboard's, or else the mouse's, and the gamepad's. FO4VR's is
+		 * GetAllButtonsForUserEventVR.
 		 */
 		inline void GetAllButtonsForUserEvent(const BSFixedString& a_event, BSFixedStringCS& a_button, BSFixedStringCS& a_gamepadButton)
 		{
 			using func_t = decltype(&GetAllButtonsForUserEvent);
 			static REL::Relocation<func_t> func{ REL::VariantID(653484, 2249715, 0, 0) };  // VR: broken (other arguments there)
 			return func(a_event, a_button, a_gamepadButton);
+		}
+
+		/**
+		 * FO4VR's GetAllButtonsForUserEvent, with the names for each kind of wand too.
+		 */
+		inline void GetAllButtonsForUserEventVR(const BSFixedString& a_event, BSFixedStringCS& a_button, BSFixedStringCS& a_gamepadButton, BSFixedStringCS& a_viveButton, BSFixedStringCS& a_oculusButton, BSFixedStringCS& a_windowsMRButton)
+		{
+			using func_t = decltype(&GetAllButtonsForUserEventVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x13457E0) };  // VR: checked
+			return func(a_event, a_button, a_gamepadButton, a_viveButton, a_oculusButton, a_windowsMRButton);
 		}
 	}
 

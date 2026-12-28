@@ -956,14 +956,24 @@ namespace RE
 		}
 
 		/**
-		 * Loads the models of an item's object mods and attaches them to its 3D, and returns how many. FO4VR's takes
-		 * other arguments on the stack: it is not bound there.
+		 * Loads the models of an item's object mods and attaches them to its 3D, and returns how many. FO4VR's is
+		 * LoadAndAttach3DVR.
 		 */
 		[[nodiscard]] std::uint32_t LoadAndAttach3D(NiNode* a_parent, const BSModelDB::DBTraits::ArgsType& a_args, TESObjectREFR* a_owner, BSModelDB::HandleListHead* a_handles, bool a_firstPerson, TBO_InstanceData* a_instanceData, bool a_forceHighLOD) const
 		{
 			using func_t = decltype(&BGSObjectInstanceExtra::LoadAndAttach3D);
 			static REL::Relocation<func_t> func{ REL::VariantID(1578610, 2189024, 0) };  // VR: broken (other arguments there)
 			return func(this, a_parent, a_args, a_owner, a_handles, a_firstPerson, a_instanceData, a_forceHighLOD);
+		}
+
+		/**
+		 * FO4VR's LoadAndAttach3D. a_scale is the scale of the attached models; -1 takes the owner's, or 1 without an owner.
+		 */
+		[[nodiscard]] std::uint32_t LoadAndAttach3DVR(NiNode* a_parent, const BSModelDB::DBTraits::ArgsType& a_args, TESObjectREFR* a_owner, BSModelDB::HandleListHead* a_handles, bool a_firstPerson, float a_scale, TBO_InstanceData* a_instanceData, bool a_forceHighLOD) const
+		{
+			using func_t = decltype(&BGSObjectInstanceExtra::LoadAndAttach3DVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x3C8B0) };  // VR: checked
+			return func(this, a_parent, a_args, a_owner, a_handles, a_firstPerson, a_scale, a_instanceData, a_forceHighLOD);
 		}
 
 		// members

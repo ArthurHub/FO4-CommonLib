@@ -165,13 +165,24 @@ namespace RE
 		}
 
 		/**
-		 * Casts the ray and keeps what it meets. PlayerCharacter::UpdatePickRef does it once a frame.
+		 * Casts the ray and keeps what it meets. PlayerCharacter::UpdatePickRef does it once a frame. FO4VR's is UpdatePickRefVR.
 		 */
 		void UpdatePickRef(bhkWorld* a_world, const NiPoint3& a_origin, const NiPoint3& a_direction, std::uint32_t a_collisionGroup)
 		{
 			using func_t = decltype(&ViewCaster::UpdatePickRef);
 			static REL::Relocation<func_t> func{ REL::VariantID(795749, 2219554, 0) };  // VR: broken (one argument more there)
 			return func(this, a_world, a_origin, a_direction, a_collisionGroup);
+		}
+
+		/**
+		 * FO4VR's UpdatePickRef. With a_extended the ray is 30 times as long, unless the player is commanding an actor: the game
+		 * casts again so when the first ray met nothing.
+		 */
+		void UpdatePickRefVR(bhkWorld* a_world, const NiPoint3& a_origin, const NiPoint3& a_direction, std::uint32_t a_collisionGroup, bool a_extended)
+		{
+			using func_t = decltype(&ViewCaster::UpdatePickRefVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x9D13C0) };  // VR: checked
+			return func(this, a_world, a_origin, a_direction, a_collisionGroup, a_extended);
 		}
 
 		/**
