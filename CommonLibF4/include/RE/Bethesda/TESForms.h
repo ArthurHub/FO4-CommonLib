@@ -1216,13 +1216,13 @@ namespace RE
 		}
 
 		/**
-		 * Makes a_file the form's file: added to its files, or, for a file that isn't a master, in place of the
-		 * others that aren't.
+		 * Makes a_file the form's last file: a master takes the place of the files that aren't masters, another file is
+		 * added after those there are. Null takes the last file off.
 		 */
 		void SetFile(TESFile* a_file)
 		{
 			using func_t = decltype(&TESForm::SetFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(140014, 2193106) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(140014, 2193106) };  // VR: checked
 			return func(this, a_file);
 		}
 
@@ -3546,13 +3546,15 @@ namespace RE
 		}
 
 		/**
-		* Fills a_params with the grass of the land's quad at (a_x, a_y), at most a_count; the count filled.
-		*/
-		[[nodiscard]] std::int32_t GetGrassParameters(std::int32_t a_x, std::int32_t a_y, TESGrassAreaParam* a_params, std::uint32_t a_count) const
+		 * Fills a_params, at most a_count, with the grasses at a vertex of the loaded land; the count filled. a_quadrant is one of
+		 * the four quarters (0 to 3), a_vertex 17 * row + column in it. It reads the eight vertices around it too, for density:
+		 * the row and the column have to be 1 to 15.
+		 */
+		[[nodiscard]] std::int32_t GetGrassParameters(std::int32_t a_quadrant, std::int32_t a_vertex, TESGrassAreaParam* a_params, std::uint32_t a_count) const
 		{
 			using func_t = decltype(&TESObjectLAND::GetGrassParameters);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1348019, 2200055) };  // VR: tested
-			return func(this, a_x, a_y, a_params, a_count);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1348019, 2200055) };  // VR: checked
+			return func(this, a_quadrant, a_vertex, a_params, a_count);
 		}
 
 		/**

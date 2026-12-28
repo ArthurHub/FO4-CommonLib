@@ -759,13 +759,13 @@ namespace RE
 		}
 
 		/**
-		 * Updates the player's first-person rotation offset blend-out flag and zeroes the offset's timer; does nothing
-		 * while the player is on a mount.
+		 * Zeroes the timer of the first-person rotation offset's blend-out and sets its flag to a_blendingOut, but a flag that
+		 * is clear is set by false too: only a second call with false clears it. On a mount the flag stays as it is.
 		 */
 		void SetBlendingOutFirstPersonRotationOffset(bool a_blendingOut)
 		{
 			using func_t = decltype(&PlayerCharacter::SetBlendingOutFirstPersonRotationOffset);
-			static REL::Relocation<func_t> func{ REL::RelocationID(766372, 2233220) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(766372, 2233220) };  // VR: checked
 			return func(this, a_blendingOut);
 		}
 

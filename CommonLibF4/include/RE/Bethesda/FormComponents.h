@@ -2208,13 +2208,14 @@ namespace RE
 		}
 
 		/**
-		 * Queues the models of the model's addon nodes, and their textures, under a_parent at a_priority.
+		 * Queues the models of the model's addon nodes, and their textures, under a_parent and at its priority. a_loadLevel is
+		 * the load level of the models and textures (BSModelDB::DBTraits::ArgsType's).
 		 */
-		void QueueAddons(QueuedFile* a_parent, std::uint32_t a_priority)
+		void QueueAddons(QueuedFile* a_parent, std::uint32_t a_loadLevel)
 		{
 			using func_t = decltype(&TESModel::QueueAddons);
-			static REL::Relocation<func_t> func{ REL::RelocationID(573534, 2193307) };  // VR: tested
-			return func(this, a_parent, a_priority);
+			static REL::Relocation<func_t> func{ REL::RelocationID(573534, 2193307) };  // VR: checked
+			return func(this, a_parent, a_loadLevel);
 		}
 
 		/**

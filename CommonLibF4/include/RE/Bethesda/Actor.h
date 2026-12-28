@@ -5018,14 +5018,14 @@ namespace RE
 		}
 
 		/**
-		 * Whether an attack a_attacker starts now should be the one that kills the actor. In VATS it is what the queued shot
-		 * was worked out to do.
+		 * Whether an attack this actor starts now, with its best attack and its weapon, would kill a_victim. False for a dead
+		 * one or one it can't kill. For the player in VATS it is what the queued shot at a_victim was worked out to do.
 		 */
-		[[nodiscard]] bool ShouldAttackKillActor(Actor* a_attacker)
+		[[nodiscard]] bool ShouldAttackKillActor(Actor* a_victim)
 		{
 			using func_t = decltype(&Actor::ShouldAttackKillActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(885769, 2231076) };  // VR: tested
-			return func(this, a_attacker);
+			static REL::Relocation<func_t> func{ REL::RelocationID(885769, 2231076) };  // VR: checked
+			return func(this, a_victim);
 		}
 
 		/**
@@ -5039,12 +5039,13 @@ namespace RE
 		}
 
 		/**
-		 * Has the combat style, and a fight that goes on, follow what changed on the actor.
+		 * Copies the fight's state to the actor: currentCombatTarget from the combat controller's target, and niFlags' bit 0x4000
+		 * by whether that controller searches. Out of combat it clears both. It leaves the combat style alone.
 		 */
 		void UpdateCombatData()
 		{
 			using func_t = decltype(&Actor::UpdateCombatData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1219317, 2229666) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1219317, 2229666) };  // VR: checked
 			return func(this);
 		}
 

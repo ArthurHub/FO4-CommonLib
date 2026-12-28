@@ -852,12 +852,13 @@ namespace RE
 		}
 
 		/**
-		 * Wakes up several bodies at once. a_broadPhaseLayer is the layer their boxes go to.
+		 * Wakes up those of the bodies whose broad phase layer collides with a_broadPhaseLayer (the game's
+		 * hknpBSBroadPhaseConfig, layers 0 to 6); the others stay asleep. 0 collides with the layers 0 to 4, 5 with none.
 		 */
 		void ActivateBodies(const hkArrayBase<hknpBodyId>& a_bodyIds, std::uint8_t a_broadPhaseLayer)
 		{
 			using func_t = decltype(&hknpWorld::ActivateBodies);
-			static REL::Relocation<func_t> func{ REL::RelocationID(238090, 2255700) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(238090, 2255700) };  // VR: checked
 			return func(this, a_bodyIds, a_broadPhaseLayer);
 		}
 
