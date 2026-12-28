@@ -201,7 +201,8 @@ namespace RE
 
 		/**
 		 * Adds up the results of the queries that ask how much of the sun is covered, once they are there: the
-		 * brightness of the sun's glare follows them. FO4VR doesn't have the function.
+		 * brightness of the sun's glare follows them. FO4VR has its two halves apart: 0x281DCA0 asks for
+		 * the queries' results, 0x281DD70 adds them up.
 		 */
 		void ResetSunOcclusion()
 		{
@@ -433,7 +434,8 @@ namespace RE
 
 		/**
 		 * Adds up the results of the queries that ask how much of the sun is covered, once they are there: the
-		 * brightness of the sun's glare follows them. FO4VR doesn't have the function.
+		 * brightness of the sun's glare follows them. FO4VR has its two halves apart: 0x281DCA0 asks for
+		 * the queries' results, 0x281DD70 adds them up.
 		 */
 		void ResetSunOcclusion()
 		{
