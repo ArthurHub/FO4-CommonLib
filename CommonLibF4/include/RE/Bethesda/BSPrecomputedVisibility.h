@@ -340,7 +340,7 @@ namespace RE::BSPrecomputedVisibility
 	[[nodiscard]] inline bool TestFadeNodeGeometry(void* a_functor, const VisibilityRenderData& a_object)
 	{
 		using func_t = decltype(&TestFadeNodeGeometry);
-		static REL::Relocation<func_t> func{ REL::VariantID(1379163, 0, 0x2780080) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::VariantID(1379163, 0, 0x2780080) };  // VR: tested
 		return func(a_functor, a_object);
 	}
 
@@ -395,7 +395,7 @@ namespace RE::BSPrecomputedVisibility
 	[[nodiscard]] inline bool TestDynamicObjectVR(NiAVObject* a_object, DynamicObjectQuery* a_query)
 	{
 		using func_t = decltype(&TestDynamicObjectVR);
-		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x277FAC0) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x277FAC0) };  // VR: tested
 		return func(a_object, a_query);
 	}
 

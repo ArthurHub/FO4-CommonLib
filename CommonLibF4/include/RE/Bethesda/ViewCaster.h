@@ -182,7 +182,7 @@ namespace RE
 		void UpdatePickRefVR(bhkWorld* a_world, const NiPoint3& a_origin, const NiPoint3& a_direction, std::uint32_t a_collisionGroup, bool a_extended)
 		{
 			using func_t = decltype(&ViewCaster::UpdatePickRefVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x9D13C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x9D13C0) };  // VR: tested
 			return func(this, a_world, a_origin, a_direction, a_collisionGroup, a_extended);
 		}
 

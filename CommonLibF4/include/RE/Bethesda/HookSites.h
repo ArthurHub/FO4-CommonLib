@@ -3130,7 +3130,7 @@ namespace RE::HookSites
 	// LoadingMenu::ProcessMessage's last test before it takes the message's cell as the one that is loaded. Addictol turns it into
 	// a jump.
 	inline constexpr PatchSite LoadingMenuPickGate{
-		REL::VariantID(991513, 2249217, 0x1313DB0),  // LoadingMenu::ProcessMessage, VR: checked
+		REL::VariantID(991513, 2249217, 0x1313DB0),  // LoadingMenu::ProcessMessage, VR: tested
 		REL::VariantOffset(0x116, 0x116, 0x106),
 		REL::VariantBytes("75 1E", "75 1E", "75 1E")
 	};

@@ -251,7 +251,7 @@ namespace RE
 		inline void GetAllButtonsForUserEventVR(const BSFixedString& a_event, BSFixedStringCS& a_button, BSFixedStringCS& a_gamepadButton, BSFixedStringCS& a_viveButton, BSFixedStringCS& a_oculusButton, BSFixedStringCS& a_windowsMRButton)
 		{
 			using func_t = decltype(&GetAllButtonsForUserEventVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x13457E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x13457E0) };  // VR: tested
 			return func(a_event, a_button, a_gamepadButton, a_viveButton, a_oculusButton, a_windowsMRButton);
 		}
 	}
