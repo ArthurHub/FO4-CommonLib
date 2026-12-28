@@ -125,7 +125,7 @@ namespace RE
 			bool PopFrame()
 			{
 				using func_t = decltype(&Stack::PopFrame);
-				static REL::Relocation<func_t> func{ REL::RelocationID(872902, 2314677) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(872902, 2314677) };  // VR: tested
 				return func(this);
 			}
 
@@ -135,7 +135,7 @@ namespace RE
 			[[nodiscard]] IMemoryPagePolicy::AllocationStatus PushFrame(const BSTSmartPointer<IFunction>& a_function, const BSTSmartPointer<ObjectTypeInfo>& a_objectType, Variable& a_self, BSScrapArray<Variable>& a_arguments)
 			{
 				using func_t = decltype(&Stack::PushFrame);
-				static REL::Relocation<func_t> func{ REL::RelocationID(845514, 2314678) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(845514, 2314678) };  // VR: tested
 				return func(this, a_function, a_objectType, a_self, a_arguments);
 			}
 
@@ -145,7 +145,7 @@ namespace RE
 			void SetState(State a_state, IVMObjectBindInterface& a_bindInterface)
 			{
 				using func_t = decltype(&Stack::SetState);
-				static REL::Relocation<func_t> func{ REL::RelocationID(738806, 2314679) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(738806, 2314679) };  // VR: tested
 				return func(this, a_state, a_bindInterface);
 			}
 

@@ -984,7 +984,7 @@ namespace RE
 		[[nodiscard]] static Actor* GetUniqueActor(TESNPC* a_npc)
 		{
 			using func_t = decltype(&TESNPC::GetUniqueActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1141880, 2207404) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1141880, 2207404) };  // VR: tested
 			return func(a_npc);
 		}
 
@@ -995,7 +995,7 @@ namespace RE
 		[[nodiscard]] float GetNPCHeight(const TESObjectREFR* a_ref, TESRace* a_race)
 		{
 			using func_t = decltype(&TESNPC::GetNPCHeight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(674794, 2207473) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(674794, 2207473) };  // VR: tested
 			return func(this, a_ref, a_race);
 		}
 
@@ -1005,7 +1005,7 @@ namespace RE
 		[[nodiscard]] bool HasAssociationType(BGSAssociationType* a_type) const
 		{
 			using func_t = decltype(&TESNPC::HasAssociationType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(679137, 2207396) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(679137, 2207396) };  // VR: tested
 			return func(this, a_type);
 		}
 

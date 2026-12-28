@@ -42,7 +42,7 @@ namespace RE
 		void HandleInputEvent(const InputEvent* a_event)
 		{
 			using func_t = decltype(&BSInputEventUser::HandleInputEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(273977, 2248445) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(273977, 2248445) };  // VR: tested
 			return func(this, a_event);
 		}
 

@@ -37,7 +37,7 @@ namespace RE
 			bool ConvertVariableType(const BSFixedString& a_name, TypeInfo& a_type)
 			{
 				using func_t = decltype(&LinkerProcessor::ConvertVariableType);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1067614, 2316087) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1067614, 2316087) };  // VR: tested
 				return func(this, a_name, a_type);
 			}
 

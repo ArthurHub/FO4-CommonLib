@@ -135,7 +135,7 @@ namespace RE::BSResource
 		[[nodiscard]] LooseFileLocation* ctor(const char* a_directory)
 		{
 			using func_t = decltype(&LooseFileLocation::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(697499, 0, 0x19CE60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(697499, 0, 0x19CE60) };  // VR: tested
 			return func(this, a_directory);
 		}
 

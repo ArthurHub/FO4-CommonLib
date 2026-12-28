@@ -330,7 +330,7 @@ namespace RE
 		[[nodiscard]] ViewCasterUpdateData* ctor(const ViewCasterData& a_data)
 		{
 			using func_t = decltype(&ViewCasterUpdateData::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1423597, 0, 0x9D0B00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1423597, 0, 0x9D0B00) };  // VR: tested
 			return func(this, a_data);
 		}
 

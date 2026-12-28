@@ -228,7 +228,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bhkCharacterControllerShapeManager* GetSingleton()
 		{
-			static REL::Relocation<bhkCharacterControllerShapeManager**> singleton{ REL::RelocationID(654574, 2704817, 654574, 2704817) };  // VR: checked
+			static REL::Relocation<bhkCharacterControllerShapeManager**> singleton{ REL::RelocationID(654574, 2704817, 654574, 2704817) };  // VR: tested
 			return *singleton;
 		}
 

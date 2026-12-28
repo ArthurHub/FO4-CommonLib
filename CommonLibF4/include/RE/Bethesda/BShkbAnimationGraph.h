@@ -308,7 +308,7 @@ namespace RE
 		[[nodiscard]] bool GetVariableImpl(const BSFixedString& a_name, bool& a_value) const
 		{
 			using func_t = bool (*)(const BShkbAnimationGraph*, const BSFixedString&, bool&);
-			static REL::Relocation<func_t> func{ REL::VariantID(815875, 2256880, 0x16AE4B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(815875, 2256880, 0x16AE4B0) };  // VR: tested
 			return func(this, a_name, a_value);
 		}
 
@@ -318,7 +318,7 @@ namespace RE
 		[[nodiscard]] bool GetVariableImpl(const BSFixedString& a_name, float& a_value) const
 		{
 			using func_t = bool (*)(const BShkbAnimationGraph*, const BSFixedString&, float&);
-			static REL::Relocation<func_t> func{ REL::VariantID(1254547, 2256881, 0x16AE4C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1254547, 2256881, 0x16AE4C0) };  // VR: tested
 			return func(this, a_name, a_value);
 		}
 
@@ -328,7 +328,7 @@ namespace RE
 		[[nodiscard]] bool GetVariableImpl(const BSFixedString& a_name, std::int32_t& a_value) const
 		{
 			using func_t = bool (*)(const BShkbAnimationGraph*, const BSFixedString&, std::int32_t&);
-			static REL::Relocation<func_t> func{ REL::VariantID(110974, 2256882, 0x16AE4D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(110974, 2256882, 0x16AE4D0) };  // VR: tested
 			return func(this, a_name, a_value);
 		}
 

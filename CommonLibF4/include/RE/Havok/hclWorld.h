@@ -42,7 +42,7 @@ namespace RE
 		[[nodiscard]] hclWorld* ctor(const Options& a_options)
 		{
 			using func_t = decltype(&hclWorld::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(90502, 2278744) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(90502, 2278744) };  // VR: tested
 			return func(this, a_options);
 		}
 
@@ -52,7 +52,7 @@ namespace RE
 		void addClothInstance(hclClothInstance* a_instance)
 		{
 			using func_t = decltype(&hclWorld::addClothInstance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(301316, 2278747) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(301316, 2278747) };  // VR: tested
 			return func(this, a_instance);
 		}
 
@@ -62,7 +62,7 @@ namespace RE
 		[[nodiscard]] std::int32_t calcStepBufferSize(std::int32_t a_threads)
 		{
 			using func_t = decltype(&hclWorld::calcStepBufferSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(948136, 2278755) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(948136, 2278755) };  // VR: tested
 			return func(this, a_threads);
 		}
 

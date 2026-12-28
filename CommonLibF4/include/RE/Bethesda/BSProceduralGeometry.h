@@ -31,7 +31,7 @@ namespace RE
 		[[nodiscard]] BSBezierCurve* ctor()
 		{
 			using func_t = decltype(&BSBezierCurve::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(257547, 2276461) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(257547, 2276461) };  // VR: tested
 			return func(this);
 		}
 
@@ -41,7 +41,7 @@ namespace RE
 		void GetPositionAtDistance(float a_distance, NiPoint3& a_position) const
 		{
 			using func_t = decltype(&BSBezierCurve::GetPositionAtDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(762218, 2276466) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(762218, 2276466) };  // VR: tested
 			return func(this, a_distance, a_position);
 		}
 
@@ -51,7 +51,7 @@ namespace RE
 		[[nodiscard]] float QApproximateLength() const
 		{
 			using func_t = decltype(&BSBezierCurve::QApproximateLength);
-			static REL::Relocation<func_t> func{ REL::RelocationID(29351, 2276468) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(29351, 2276468) };  // VR: tested
 			return func(this);
 		}
 
@@ -98,7 +98,7 @@ namespace RE::BSProceduralGeometry::BendableSpline
 	inline void CreateInstance(NiNode* a_parent, const GenerationParams& a_params, BSTextureSet* a_textures, bool a_unk4, bool a_sway)
 	{
 		using func_t = void (*)(NiNode*, const GenerationParams&, BSTextureSet*, bool, bool);
-		static REL::Relocation<func_t> func{ REL::RelocationID(602951, 2276107) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(602951, 2276107) };  // VR: tested
 		return func(a_parent, a_params, a_textures, a_unk4, a_sway);
 	}
 
@@ -118,7 +118,7 @@ namespace RE::BSProceduralGeometry::BendableSpline
 	inline void GetMidpoint(const GenerationParams& a_params, NiPoint3& a_midpoint)
 	{
 		using func_t = decltype(&GetMidpoint);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1112011, 2276109) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1112011, 2276109) };  // VR: tested
 		return func(a_params, a_midpoint);
 	}
 }

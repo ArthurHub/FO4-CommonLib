@@ -23,7 +23,7 @@ namespace RE
 			void GetGetFunction(BSTSmartPointer<IFunction>& a_function)
 			{
 				using func_t = decltype(&PropertyTypeInfo::GetGetFunction);
-				static REL::Relocation<func_t> func{ REL::RelocationID(796559, 2315611) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(796559, 2315611) };  // VR: tested
 				return func(this, a_function);
 			}
 
@@ -33,7 +33,7 @@ namespace RE
 			void GetSetFunction(BSTSmartPointer<IFunction>& a_function)
 			{
 				using func_t = decltype(&PropertyTypeInfo::GetSetFunction);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1393798, 2315612) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1393798, 2315612) };  // VR: tested
 				return func(this, a_function);
 			}
 

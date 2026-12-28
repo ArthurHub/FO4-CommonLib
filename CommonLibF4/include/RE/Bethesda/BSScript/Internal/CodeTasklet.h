@@ -121,7 +121,7 @@ namespace RE
 				bool ReturnFromFunction(const Variable& a_result, BSBitReader& a_reader)
 				{
 					using func_t = decltype(&CodeTasklet::ReturnFromFunction);
-					static REL::Relocation<func_t> func{ REL::RelocationID(891214, 2315661) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(891214, 2315661) };  // VR: tested
 					return func(this, a_result, a_reader);
 				}
 
@@ -131,7 +131,7 @@ namespace RE
 				void HandleArrayCreate(BSBitReader& a_reader)
 				{
 					using func_t = decltype(&CodeTasklet::HandleArrayCreate);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1337567, 2315689) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1337567, 2315689) };  // VR: tested
 					return func(this, a_reader);
 				}
 
@@ -141,7 +141,7 @@ namespace RE
 				void HandleArrayAddElements(BSBitReader& a_reader)
 				{
 					using func_t = decltype(&CodeTasklet::HandleArrayAddElements);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1553607, 2315695) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1553607, 2315695) };  // VR: tested
 					return func(this, a_reader);
 				}
 

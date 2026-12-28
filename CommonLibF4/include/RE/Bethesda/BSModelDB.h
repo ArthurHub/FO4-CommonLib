@@ -216,7 +216,7 @@ namespace RE
 		[[nodiscard]] inline BSResource::ErrorCode AddRequest(QueuedHandles* a_task, const char* a_path, const BSModelDB::DBTraits::ArgsType& a_args)
 		{
 			using func_t = decltype(&AddRequest);
-			static REL::Relocation<func_t> func{ REL::VariantID(838348, 2199257, 0x342BA0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(838348, 2199257, 0x342BA0) };  // VR: tested
 			return func(a_task, a_path, a_args);
 		}
 	}

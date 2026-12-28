@@ -450,7 +450,7 @@ namespace RE
 		void UpdateForManager(const BSAnimationGraphManager& a_manager)
 		{
 			using func_t = decltype(&BSBehaviorGraphSwapSingleton::UpdateForManager);
-			static REL::Relocation<func_t> func{ REL::RelocationID(186714, 2257931) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(186714, 2257931) };  // VR: tested
 			return func(this, a_manager);
 		}
 
@@ -461,7 +461,7 @@ namespace RE
 		bool ReleaseSubGraph(BShkbAnimationGraph& a_graph, const SubgraphHandle& a_handle, SubgraphIdentifier& a_identifier, bool a_relinkNow)
 		{
 			using func_t = decltype(&BSBehaviorGraphSwapSingleton::ReleaseSubGraph);
-			static REL::Relocation<func_t> func{ REL::VariantID(874306, 2257935, 0x17744F0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(874306, 2257935, 0x17744F0) };  // VR: tested
 			return func(this, a_graph, a_handle, a_identifier, a_relinkNow);
 		}
 	};
@@ -478,7 +478,7 @@ namespace RE
 
 		[[nodiscard]] static BSSubBehaviorGraphSingleton* GetSingleton()
 		{
-			static REL::Relocation<BSSubBehaviorGraphSingleton**> singleton{ REL::RelocationID(992609, 2702806) };  // VR: checked
+			static REL::Relocation<BSSubBehaviorGraphSingleton**> singleton{ REL::RelocationID(992609, 2702806) };  // VR: tested
 			return *singleton;
 		}
 
@@ -489,7 +489,7 @@ namespace RE
 		[[nodiscard]] void* GetDataIfLoaded(const SubgraphHandle& a_handle, const IO_TASK_PRIORITY& a_priority) const
 		{
 			using func_t = decltype(&BSSubBehaviorGraphSingleton::GetDataIfLoaded);
-			static REL::Relocation<func_t> func{ REL::RelocationID(604010, 2258156) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(604010, 2258156) };  // VR: tested
 			return func(this, a_handle, a_priority);
 		}
 
@@ -499,7 +499,7 @@ namespace RE
 		void RemoveSubGraph(const SubgraphHandle& a_handle)
 		{
 			using func_t = decltype(&BSSubBehaviorGraphSingleton::RemoveSubGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(99403, 2258155) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(99403, 2258155) };  // VR: tested
 			return func(this, a_handle);
 		}
 	};

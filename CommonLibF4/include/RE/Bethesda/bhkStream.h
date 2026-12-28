@@ -28,7 +28,7 @@ namespace RE
 		static std::uint32_t LoadBinary(NiStream& a_stream, void*& a_object, const hkClass& a_class)
 		{
 			using func_t = decltype(&bhkStream::LoadBinary);
-			static REL::Relocation<func_t> func{ REL::VariantID(928590, 2278474, 0x1E42F10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(928590, 2278474, 0x1E42F10) };  // VR: tested
 			return func(a_stream, a_object, a_class);
 		}
 
@@ -49,7 +49,7 @@ namespace RE
 		[[nodiscard]] static SaveBinaryLayout GetSaveTargetLayout()
 		{
 			using func_t = decltype(&bhkStream::GetSaveTargetLayout);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1518924, 2278463) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1518924, 2278463) };  // VR: tested
 			return func();
 		}
 
@@ -59,7 +59,7 @@ namespace RE
 		static void SetSaveTargetLayout(SaveBinaryLayout a_layout)
 		{
 			using func_t = decltype(&bhkStream::SetSaveTargetLayout);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1079894, 2278462) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1079894, 2278462) };  // VR: tested
 			return func(a_layout);
 		}
 	};

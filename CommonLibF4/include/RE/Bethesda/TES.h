@@ -95,7 +95,7 @@ namespace RE
 		 */
 		[[nodiscard]] static ExteriorCellLoader* GetSingleton()
 		{
-			static REL::Relocation<ExteriorCellLoader**> singleton{ REL::RelocationID(1227199, 2690786, 1227199, 4798075) };  // VR: checked
+			static REL::Relocation<ExteriorCellLoader**> singleton{ REL::RelocationID(1227199, 2690786, 1227199, 4798075) };  // VR: tested
 			return *singleton;
 		}
 
@@ -522,7 +522,7 @@ namespace RE
 		[[nodiscard]] bool IsCoordInLoadedArea(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&TES::IsCoordInLoadedArea);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1234257, 2192038) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1234257, 2192038) };  // VR: tested
 			return func(this, a_position);
 		}
 
@@ -532,7 +532,7 @@ namespace RE
 		[[nodiscard]] bool IsCellInLoadedArea(TESObjectCELL* a_cell, bool a_includeQueued)
 		{
 			using func_t = decltype(&TES::IsCellInLoadedArea);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1313551, 2192039) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1313551, 2192039) };  // VR: tested
 			return func(this, a_cell, a_includeQueued);
 		}
 
@@ -542,7 +542,7 @@ namespace RE
 		[[nodiscard]] bool CanAttach3D(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TES::CanAttach3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(639872, 2192083) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(639872, 2192083) };  // VR: tested
 			return func(this, a_ref);
 		}
 

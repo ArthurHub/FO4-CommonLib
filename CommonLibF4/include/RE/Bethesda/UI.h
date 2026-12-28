@@ -270,7 +270,7 @@ namespace RE
 		[[nodiscard]] bool IsMenuVisible(const BSFixedString& a_menuName)
 		{
 			using func_t = decltype(&UI::IsMenuVisible);
-			static REL::Relocation<func_t> func{ REL::RelocationID(813096, 2284746) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(813096, 2284746) };  // VR: tested
 			return func(this, a_menuName);
 		}
 

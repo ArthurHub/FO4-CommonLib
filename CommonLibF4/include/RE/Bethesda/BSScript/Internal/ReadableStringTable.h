@@ -48,7 +48,7 @@ namespace RE
 					bool ReadStringIntoBuffer(BSStorage& a_storage, std::uint32_t a_length, StringEntry& a_entry)
 					{
 						using func_t = decltype(&StringTableScrapPage::ReadStringIntoBuffer);
-						static REL::Relocation<func_t> func{ REL::RelocationID(1442270, 2314798) };  // VR: checked
+						static REL::Relocation<func_t> func{ REL::RelocationID(1442270, 2314798) };  // VR: tested
 						return func(this, a_storage, a_length, a_entry);
 					}
 

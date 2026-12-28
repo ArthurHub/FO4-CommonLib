@@ -300,7 +300,7 @@ namespace RE
 		static bool UpdateQueuedObjectLightingStart(BSFadeNode* a_node, const ShadowSceneNode* a_scene, bool a_unused, bool a_activeLightsOnly, bool a_singleLightList, bool a_lockLightAdd)
 		{
 			using func_t = decltype(&ShadowSceneNode::UpdateQueuedObjectLightingStart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1311210, 2317475) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1311210, 2317475) };  // VR: tested
 			return func(a_node, a_scene, a_unused, a_activeLightsOnly, a_singleLightList, a_lockLightAdd);
 		}
 

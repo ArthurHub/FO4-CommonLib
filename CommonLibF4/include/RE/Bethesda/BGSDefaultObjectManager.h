@@ -592,7 +592,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline BGSDefaultObject* GetPlayerChildKeyword()
 		{
-			static REL::Relocation<BGSDefaultObject*> data{ REL::VariantID(1238101, 2692124, 0x5A3C430, 4799416) };  // VR: checked
+			static REL::Relocation<BGSDefaultObject*> data{ REL::VariantID(1238101, 2692124, 0x5A3C430, 4799416) };  // VR: tested
 			return data.get();
 		}
 

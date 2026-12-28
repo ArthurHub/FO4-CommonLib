@@ -56,7 +56,7 @@ namespace RE::BSUtilities
 	inline void ReflectCamera(const NiCamera& a_camera, const NiPlane& a_plane, NiCamera& a_reflected)
 	{
 		using func_t = decltype(&ReflectCamera);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1452194, 2274848) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1452194, 2274848) };  // VR: tested
 		return func(a_camera, a_plane, a_reflected);
 	}
 }

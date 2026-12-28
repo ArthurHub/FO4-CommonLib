@@ -3348,7 +3348,7 @@ namespace RE
 		[[nodiscard]] TESObjectREFR* GetFirstRefr(TESObject* a_object, bool a_skipDeleted)
 		{
 			using func_t = decltype(&TESObjectCELL::GetFirstRefr);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1354585, 2200653) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1354585, 2200653) };  // VR: tested
 			return func(this, a_object, a_skipDeleted);
 		}
 
@@ -3358,7 +3358,7 @@ namespace RE
 		void DetermineCOCPlacement(NiPoint3& a_position, NiPoint3& a_angle)
 		{
 			using func_t = decltype(&TESObjectCELL::DetermineCOCPlacement);
-			static REL::Relocation<func_t> func{ REL::RelocationID(154268, 2200344) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(154268, 2200344) };  // VR: tested
 			return func(this, a_position, a_angle);
 		}
 
@@ -4457,7 +4457,7 @@ namespace RE
 		[[nodiscard]] bool IsPerkAttainable(TESObjectREFR* a_ref) const
 		{
 			using func_t = decltype(&BGSPerk::IsPerkAttainable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1339794, 2206552) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1339794, 2206552) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -4467,7 +4467,7 @@ namespace RE
 		void GetSPECIALForPerk(ActorValueInfo*& a_special, std::uint32_t& a_value) const
 		{
 			using func_t = decltype(&BGSPerk::GetSPECIALForPerk);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1070927, 2206560) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1070927, 2206560) };  // VR: tested
 			return func(this, a_special, a_value);
 		}
 

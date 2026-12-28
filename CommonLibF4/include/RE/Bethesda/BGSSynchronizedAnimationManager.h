@@ -77,7 +77,7 @@ namespace RE
 		[[nodiscard]] bool AreReferencesInSameScene(const ObjectRefHandle& a_first, const ObjectRefHandle& a_second)
 		{
 			using func_t = decltype(&BGSSynchronizedAnimationManager::AreReferencesInSameScene);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1499752, 2214440) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1499752, 2214440) };  // VR: tested
 			return func(this, a_first, a_second);
 		}
 
@@ -87,7 +87,7 @@ namespace RE
 		[[nodiscard]] bool FindSceneCharacters(const ObjectRefHandle& a_ref, BSScrapArray<ObjectRefHandle>& a_characters)
 		{
 			using func_t = decltype(&BGSSynchronizedAnimationManager::FindSceneCharacters);
-			static REL::Relocation<func_t> func{ REL::RelocationID(410688, 2214435) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(410688, 2214435) };  // VR: tested
 			return func(this, a_ref, a_characters);
 		}
 

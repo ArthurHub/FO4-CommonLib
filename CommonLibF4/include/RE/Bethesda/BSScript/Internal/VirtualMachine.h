@@ -416,7 +416,7 @@ namespace RE
 				bool StartScriptExecution(BSScript::Stack* a_stack)
 				{
 					using func_t = decltype(&VirtualMachine::StartScriptExecution);
-					static REL::Relocation<func_t> func{ REL::RelocationID(370149, 2315230) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(370149, 2315230) };  // VR: tested
 					return func(this, a_stack);
 				}
 
@@ -427,7 +427,7 @@ namespace RE
 				bool AttemptFunctionReturn(BSScript::Stack* a_stack, bool a_popFrame, bool a_fromTasklet)
 				{
 					using func_t = decltype(&VirtualMachine::AttemptFunctionReturn);
-					static REL::Relocation<func_t> func{ REL::RelocationID(4306, 2315232) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(4306, 2315232) };  // VR: tested
 					return func(this, a_stack, a_popFrame, a_fromTasklet);
 				}
 
@@ -438,7 +438,7 @@ namespace RE
 				void ProcessResumeQueue(float a_budget, std::uint32_t& a_waitingStacks)
 				{
 					using func_t = decltype(&VirtualMachine::ProcessResumeQueue);
-					static REL::Relocation<func_t> func{ REL::RelocationID(464818, 2315238) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(464818, 2315238) };  // VR: tested
 					return func(this, a_budget, a_waitingStacks);
 				}
 
@@ -448,7 +448,7 @@ namespace RE
 				bool SuspendStack(BSScript::Stack* a_stack, const BSTSmartPointer<BSScript::Internal::IFuncCallQuery>& a_query)
 				{
 					using func_t = decltype(&VirtualMachine::SuspendStack);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1292242, 2315249) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1292242, 2315249) };  // VR: tested
 					return func(this, a_stack, a_query);
 				}
 
@@ -458,7 +458,7 @@ namespace RE
 				[[nodiscard]] bool PopNextStackToResume(BSScript::Internal::SuspendedStack& a_stack)
 				{
 					using func_t = decltype(&VirtualMachine::PopNextStackToResume);
-					static REL::Relocation<func_t> func{ REL::RelocationID(121235, 2315250) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(121235, 2315250) };  // VR: tested
 					return func(this, a_stack);
 				}
 
@@ -469,7 +469,7 @@ namespace RE
 				void CreateStack(BSScript::Stack::StackType a_type, const BSTSmartPointer<BSScript::IStackCallbackFunctor>& a_callback, const BSTSmartPointer<BSScript::Object>& a_objToUnbind, BSTSmartPointer<BSScript::Stack>& a_stack)
 				{
 					using func_t = decltype(&VirtualMachine::CreateStack);
-					static REL::Relocation<func_t> func{ REL::RelocationID(107558, 2315251) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(107558, 2315251) };  // VR: tested
 					return func(this, a_type, a_callback, a_objToUnbind, a_stack);
 				}
 
@@ -479,7 +479,7 @@ namespace RE
 				void CleanUpStack(BSScript::Stack* a_stack)
 				{
 					using func_t = decltype(&VirtualMachine::CleanUpStack);
-					static REL::Relocation<func_t> func{ REL::RelocationID(38511, 2315254) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(38511, 2315254) };  // VR: tested
 					return func(this, a_stack);
 				}
 
@@ -489,7 +489,7 @@ namespace RE
 				void CallOnInit(const BSTSmartPointer<BSScript::Object>& a_object)
 				{
 					using func_t = decltype(&VirtualMachine::CallOnInit);
-					static REL::Relocation<func_t> func{ REL::RelocationID(888703, 2315256) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(888703, 2315256) };  // VR: tested
 					return func(this, a_object);
 				}
 
@@ -499,7 +499,7 @@ namespace RE
 				[[nodiscard]] bool PopNextFunctionMessage(BSScript::Internal::FunctionMessage& a_message)
 				{
 					using func_t = decltype(&VirtualMachine::PopNextFunctionMessage);
-					static REL::Relocation<func_t> func{ REL::RelocationID(153591, 2315260) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(153591, 2315260) };  // VR: tested
 					return func(this, a_message);
 				}
 
@@ -509,7 +509,7 @@ namespace RE
 				void PushTask(BSScript::Internal::CodeTasklet* a_tasklet)
 				{
 					using func_t = decltype(&VirtualMachine::PushTask);
-					static REL::Relocation<func_t> func{ REL::RelocationID(497808, 2315569) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(497808, 2315569) };  // VR: tested
 					return func(this, a_tasklet);
 				}
 
@@ -520,7 +520,7 @@ namespace RE
 				void PreSave()
 				{
 					using func_t = decltype(&VirtualMachine::PreSave);
-					static REL::Relocation<func_t> func{ REL::VariantID(0, 2315264, 0x2712590) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::VariantID(0, 2315264, 0x2712590) };  // VR: tested
 					return func(this);
 				}
 
@@ -638,7 +638,7 @@ namespace RE
 		inline bool CreateVirtualMachine(BSTSmartPointer<IVirtualMachine>& a_vm, IVMSaveLoadInterface*& a_saveLoad, IVMDebugInterface*& a_debug, ErrorLogger& a_logger, IMemoryPagePolicy& a_pagePolicy, IObjectHandlePolicy& a_handlePolicy, ObjectBindPolicy& a_bindPolicy, IClientVM& a_client, IStackCallbackSaveInterface& a_callbackSaver, IProfilePolicy* a_profilePolicy, ISavePatcherInterface& a_savePatcher)
 		{
 			using func_t = decltype(&CreateVirtualMachine);
-			static REL::Relocation<func_t> func{ REL::RelocationID(424587, 2314605) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(424587, 2314605) };  // VR: tested
 			return func(a_vm, a_saveLoad, a_debug, a_logger, a_pagePolicy, a_handlePolicy, a_bindPolicy, a_client, a_callbackSaver, a_profilePolicy, a_savePatcher);
 		}
 	}

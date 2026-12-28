@@ -228,7 +228,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::uint32_t& GetFirstFree()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::RelocationID(665313, 2688741, 665313, 4796005) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::RelocationID(665313, 2688741, 665313, 4796005) };  // VR: tested
 			return *data;
 		}
 
@@ -237,7 +237,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::uint32_t& GetLastFree()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::RelocationID(1566197, 2688742, 1566197, 4796006) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::RelocationID(1566197, 2688742, 1566197, 4796006) };  // VR: tested
 			return *data;
 		}
 
@@ -256,7 +256,7 @@ namespace RE
 		static void InitSDM()
 		{
 			using func_t = decltype(&HandleManager::InitSDM);
-			static REL::Relocation<func_t> func{ REL::RelocationID(354567, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(354567, 0) };  // VR: tested
 			return func();
 		}
 	};

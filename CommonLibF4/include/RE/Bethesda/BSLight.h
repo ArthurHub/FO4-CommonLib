@@ -532,7 +532,7 @@ namespace RE
 		void AccumulateFromLists(BSCullingGroup& a_group, std::uint32_t a_cascades, std::uint8_t a_registerMode)
 		{
 			using func_t = decltype(&BSShadowDirectionalLight::AccumulateFromLists);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x290D640) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x290D640) };  // VR: tested
 			return func(this, a_group, a_cascades, a_registerMode);
 		}
 #elif !defined(FALLOUT_CROSS_VR)

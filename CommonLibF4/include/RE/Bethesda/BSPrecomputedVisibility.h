@@ -113,7 +113,7 @@ namespace RE::BSPrecomputedVisibility
 		void TrySwapTomes()
 		{
 			using func_t = decltype(&MultiCellVisibilityData::TrySwapTomes);
-			static REL::Relocation<func_t> func{ REL::VariantID(1377511, 2317369, 0x277DA00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1377511, 2317369, 0x277DA00) };  // VR: tested
 			return func(this);
 		}
 
@@ -238,7 +238,7 @@ namespace RE::BSPrecomputedVisibility
 		[[nodiscard]] inline BSResource::ErrorCode Request(const BSResource::ID& a_id, void* a_handle, std::uint32_t a_priority)
 		{
 			using func_t = BSResource::ErrorCode (*)(const BSResource::ID&, void*, std::uint32_t);
-			static REL::Relocation<func_t> func{ REL::RelocationID(610876, 2318164) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(610876, 2318164) };  // VR: tested
 			return func(a_id, a_handle, a_priority);
 		}
 	}

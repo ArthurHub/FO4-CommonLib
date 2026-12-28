@@ -624,7 +624,7 @@ namespace RE
 		void SetupHeldStatesForForceRelease()
 		{
 			using func_t = decltype(&PlayerControls::SetupHeldStatesForForceRelease);
-			static REL::Relocation<func_t> func{ REL::RelocationID(44322, 2234797) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(44322, 2234797) };  // VR: tested
 			return func(this);
 		}
 
@@ -635,7 +635,7 @@ namespace RE
 		void ForceReleaseHeldStateHandlers()
 		{
 			using func_t = decltype(&PlayerControls::ForceReleaseHeldStateHandlers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(389891, 2234798) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(389891, 2234798) };  // VR: tested
 			return func(this);
 		}
 
@@ -646,7 +646,7 @@ namespace RE
 		[[nodiscard]] bool ShouldProcessPlayerInput()
 		{
 			using func_t = decltype(&PlayerControls::ShouldProcessPlayerInput);
-			static REL::Relocation<func_t> func{ REL::VariantID(463069, 0, 0xFC21D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(463069, 0, 0xFC21D0) };  // VR: tested
 			return func(this);
 		}
 

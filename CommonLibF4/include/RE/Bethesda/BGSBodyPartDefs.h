@@ -113,7 +113,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BGSDismembermentManager* GetSingleton()
 		{
-			static REL::Relocation<BGSDismembermentManager**> singleton{ REL::RelocationID(913200, 2689329, 913200, 4796618) };  // VR: checked
+			static REL::Relocation<BGSDismembermentManager**> singleton{ REL::RelocationID(913200, 2689329, 913200, 4796618) };  // VR: tested
 			return *singleton;
 		}
 

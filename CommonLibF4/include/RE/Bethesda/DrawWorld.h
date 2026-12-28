@@ -727,7 +727,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline BSCullingGroup* GetSunShadowCullingGroup()
 		{
-			static REL::Relocation<BSCullingGroup*> data{ REL::RelocationID(1117782, 2677980, 1117782, 4784648) };  // VR: checked
+			static REL::Relocation<BSCullingGroup*> data{ REL::RelocationID(1117782, 2677980, 1117782, 4784648) };  // VR: tested
 			return data.get();
 		}
 	}

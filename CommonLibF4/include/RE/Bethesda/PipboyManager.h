@@ -208,7 +208,7 @@ namespace RE
 		void OpenPipboyVR(const BSFixedString& a_menuName)
 		{
 			using func_t = decltype(&PipboyManager::OpenPipboyVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC32840) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC32840) };  // VR: tested
 			return func(this, a_menuName);
 		}
 
@@ -218,7 +218,7 @@ namespace RE
 		void ClosePipboyVR(const BSFixedString& a_menuName)
 		{
 			using func_t = decltype(&PipboyManager::ClosePipboyVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC32A20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC32A20) };  // VR: tested
 			return func(this, a_menuName);
 		}
 #endif

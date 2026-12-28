@@ -923,7 +923,7 @@ namespace RE
 		[[nodiscard]] bool HasItem(const BGSObjectInstance& a_item) const
 		{
 			using func_t = decltype(&CombatInventory::HasItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1198948, 2238326) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1198948, 2238326) };  // VR: tested
 			return func(this, a_item);
 		}
 
@@ -934,7 +934,7 @@ namespace RE
 		[[nodiscard]] bool CanEquip(std::uint32_t a_slot, CombatInventoryItem* a_item)
 		{
 			using func_t = decltype(&CombatInventory::CanEquip);
-			static REL::Relocation<func_t> func{ REL::RelocationID(134742, 2238327) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(134742, 2238327) };  // VR: tested
 			return func(this, a_slot, a_item);
 		}
 
@@ -944,7 +944,7 @@ namespace RE
 		void Equip(std::uint32_t a_slot, CombatInventoryItem* a_item)
 		{
 			using func_t = decltype(&CombatInventory::Equip);
-			static REL::Relocation<func_t> func{ REL::RelocationID(200669, 2238328) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(200669, 2238328) };  // VR: tested
 			return func(this, a_slot, a_item);
 		}
 
@@ -954,7 +954,7 @@ namespace RE
 		[[nodiscard]] bool IsItemValid(const CombatInventoryItem* a_item) const
 		{
 			using func_t = decltype(&CombatInventory::IsItemValid);
-			static REL::Relocation<func_t> func{ REL::RelocationID(705457, 2238331) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(705457, 2238331) };  // VR: tested
 			return func(this, a_item);
 		}
 
@@ -964,7 +964,7 @@ namespace RE
 		[[nodiscard]] float CalculateMaximumDPS(Actor* a_target) const
 		{
 			using func_t = decltype(&CombatInventory::CalculateMaximumDPS);
-			static REL::Relocation<func_t> func{ REL::RelocationID(131663, 2238335) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(131663, 2238335) };  // VR: tested
 			return func(this, a_target);
 		}
 
@@ -975,7 +975,7 @@ namespace RE
 		[[nodiscard]] CombatInventoryItem* FindCurrentMaximumRangeItem(std::uint32_t a_category) const
 		{
 			using func_t = decltype(&CombatInventory::FindCurrentMaximumRangeItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(104233, 2238338) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(104233, 2238338) };  // VR: tested
 			return func(this, a_category);
 		}
 
@@ -985,7 +985,7 @@ namespace RE
 		[[nodiscard]] CombatInventoryItem* FindCurrentMaximumScoreItem(std::uint32_t a_category) const
 		{
 			using func_t = decltype(&CombatInventory::FindCurrentMaximumScoreItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(674763, 2238339) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(674763, 2238339) };  // VR: tested
 			return func(this, a_category);
 		}
 
@@ -995,7 +995,7 @@ namespace RE
 		[[nodiscard]] float CalculateItemScore(const BGSObjectInstance& a_item, TESForm* a_ammo) const
 		{
 			using func_t = decltype(&CombatInventory::CalculateItemScore);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1006020, 2238341) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1006020, 2238341) };  // VR: tested
 			return func(this, a_item, a_ammo);
 		}
 
@@ -1005,7 +1005,7 @@ namespace RE
 		[[nodiscard]] bool CheckSlot(const BGSEquipSlot* a_slot) const
 		{
 			using func_t = decltype(&CombatInventory::CheckSlot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(367093, 2238343) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(367093, 2238343) };  // VR: tested
 			return func(this, a_slot);
 		}
 
@@ -1015,7 +1015,7 @@ namespace RE
 		[[nodiscard]] bool CanChangeEquipment() const
 		{
 			using func_t = decltype(&CombatInventory::CanChangeEquipment);
-			static REL::Relocation<func_t> func{ REL::RelocationID(167130, 2238346) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(167130, 2238346) };  // VR: tested
 			return func(this);
 		}
 

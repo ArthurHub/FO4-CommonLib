@@ -86,7 +86,7 @@ namespace RE
 		[[nodiscard]] static BSGameDataSystemUtility* QInstance()
 		{
 			using func_t = decltype(&BSGameDataSystemUtility::QInstance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(737157, 2320314, 737157, 4506436) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(737157, 2320314, 737157, 4506436) };  // VR: tested
 			return func();
 		}
 

@@ -300,7 +300,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BGSAnimationSubGraphDataSingleton* GetSingleton()
 		{
-			static REL::Relocation<BGSAnimationSubGraphDataSingleton**> singleton{ REL::RelocationID(1363506, 2688845, 1363506, 4796109) };  // VR: checked
+			static REL::Relocation<BGSAnimationSubGraphDataSingleton**> singleton{ REL::RelocationID(1363506, 2688845, 1363506, 4796109) };  // VR: tested
 			return *singleton;
 		}
 

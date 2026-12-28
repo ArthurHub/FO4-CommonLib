@@ -1212,7 +1212,7 @@ namespace RE
 		void DamageObject(TESObjectREFR* a_ref, float a_damage, bool a_selfDamage)
 		{
 			using func_t = void (*)(BGSDestructibleObjectForm*, TESObjectREFR*, float, bool);
-			static REL::Relocation<func_t> func{ REL::VariantID(210663, 2192675, 0x141210) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(210663, 2192675, 0x141210) };  // VR: tested
 			return func(this, a_ref, a_damage, a_selfDamage);
 		}
 

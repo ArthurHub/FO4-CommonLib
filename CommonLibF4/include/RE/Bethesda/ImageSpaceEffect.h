@@ -665,7 +665,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSTArray<NiPoint2>& GetRippleStarts()
 		{
-			static REL::Relocation<BSTArray<NiPoint2>*> data{ REL::RelocationID(743674, 2713171) };  // VR: checked
+			static REL::Relocation<BSTArray<NiPoint2>*> data{ REL::RelocationID(743674, 2713171) };  // VR: tested
 			return *data;
 		}
 
@@ -674,7 +674,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSTArray<NiPoint2>& GetRippleEnds()
 		{
-			static REL::Relocation<BSTArray<NiPoint2>*> data{ REL::RelocationID(85370, 2713168) };  // VR: checked
+			static REL::Relocation<BSTArray<NiPoint2>*> data{ REL::RelocationID(85370, 2713168) };  // VR: tested
 			return *data;
 		}
 

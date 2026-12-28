@@ -337,7 +337,7 @@ namespace RE
 		static void SetDirectionalAmbientColors(const NiColor (&a_colors)[3][2], const NiColor& a_specular, float a_scale)
 		{
 			using func_t = decltype(&BSShaderManager::SetDirectionalAmbientColors);
-			static REL::Relocation<func_t> func{ REL::VariantID(1427080, 2316552, 0x27F57A0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1427080, 2316552, 0x27F57A0) };  // VR: tested
 			return func(a_colors, a_specular, a_scale);
 		}
 

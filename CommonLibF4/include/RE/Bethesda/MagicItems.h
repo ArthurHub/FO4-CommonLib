@@ -247,7 +247,7 @@ namespace RE
 		[[nodiscard]] EffectItem* GetCostliestEffect(MagicSystem::Delivery a_delivery, bool a_areaOnly) const
 		{
 			using func_t = decltype(&MagicItem::GetCostliestEffect);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1112524, 2189854) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112524, 2189854) };  // VR: tested
 			return func(this, a_delivery, a_areaOnly);
 		}
 
@@ -257,7 +257,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetLargestArea() const
 		{
 			using func_t = decltype(&MagicItem::GetLargestArea);
-			static REL::Relocation<func_t> func{ REL::RelocationID(473394, 2189857) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(473394, 2189857) };  // VR: tested
 			return func(this);
 		}
 
@@ -267,7 +267,7 @@ namespace RE
 		[[nodiscard]] bool HasAreaEffect()
 		{
 			using func_t = decltype(&MagicItem::HasAreaEffect);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1353874, 2189847) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1353874, 2189847) };  // VR: tested
 			return func(this);
 		}
 

@@ -119,7 +119,7 @@ namespace RE
 		void AddBufferToRelease(BSGraphics::Buffer* a_buffer)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::AddBufferToRelease);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1278677, 2277426) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1278677, 2277426) };  // VR: tested
 			return func(this, a_buffer);
 		}
 

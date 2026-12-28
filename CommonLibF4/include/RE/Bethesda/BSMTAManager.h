@@ -404,7 +404,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline MODE& GetMode()
 		{
-			static REL::Relocation<MODE*> data{ REL::RelocationID(181368, 2712965) };  // VR: checked
+			static REL::Relocation<MODE*> data{ REL::RelocationID(181368, 2712965) };  // VR: tested
 			return *data;
 		}
 	}

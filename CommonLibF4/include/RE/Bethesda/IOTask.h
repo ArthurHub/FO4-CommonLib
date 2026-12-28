@@ -300,7 +300,7 @@ namespace RE
 		bool AddTask(IOTask* a_task)
 		{
 			using func_t = decltype(&IOManager::AddTask);
-			static REL::Relocation<func_t> func{ REL::RelocationID(968205, 2275035) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(968205, 2275035) };  // VR: tested
 			return func(this, a_task);
 		}
 
@@ -311,7 +311,7 @@ namespace RE
 		void CancelTask(IOTask* a_task, void* a_owner)
 		{
 			using func_t = decltype(&IOManager::CancelTask);
-			static REL::Relocation<func_t> func{ REL::RelocationID(768217, 2275037) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(768217, 2275037) };  // VR: tested
 			return func(this, a_task, a_owner);
 		}
 
@@ -321,7 +321,7 @@ namespace RE
 		bool TryCancelTask(IOTask* a_task, void* a_owner)
 		{
 			using func_t = decltype(&IOManager::TryCancelTask);
-			static REL::Relocation<func_t> func{ REL::RelocationID(222421, 2275038) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(222421, 2275038) };  // VR: tested
 			return func(this, a_task, a_owner);
 		}
 
@@ -331,7 +331,7 @@ namespace RE
 		void WaitForTask(IOTask* a_task)
 		{
 			using func_t = decltype(&IOManager::WaitForTask);
-			static REL::Relocation<func_t> func{ REL::RelocationID(820094, 2275039) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(820094, 2275039) };  // VR: tested
 			return func(this, a_task);
 		}
 

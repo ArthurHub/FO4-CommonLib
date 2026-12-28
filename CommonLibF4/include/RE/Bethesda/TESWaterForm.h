@@ -381,7 +381,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BGSAutoWater* GetSingleton()
 		{
-			static REL::Relocation<BGSAutoWater**> singleton{ REL::RelocationID(1225773, 2689093, 1225773, 4796379) };  // VR: checked
+			static REL::Relocation<BGSAutoWater**> singleton{ REL::RelocationID(1225773, 2689093, 1225773, 4796379) };  // VR: tested
 			return *singleton;
 		}
 

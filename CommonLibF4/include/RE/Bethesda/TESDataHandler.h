@@ -682,7 +682,7 @@ namespace RE
 		void InitAllForms()
 		{
 			using func_t = decltype(&TESDataHandler::InitAllForms);
-			static REL::Relocation<func_t> func{ REL::RelocationID(189223, 2192344) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(189223, 2192344) };  // VR: tested
 			return func(this);
 		}
 

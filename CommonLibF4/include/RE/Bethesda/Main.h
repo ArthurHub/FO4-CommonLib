@@ -45,7 +45,7 @@ namespace RE
 		static void StartOver()
 		{
 			using func_t = decltype(&TextureUpdateStage::StartOver);
-			static REL::Relocation<func_t> func{ REL::RelocationID(812159, 2229526) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(812159, 2229526) };  // VR: tested
 			return func();
 		}
 
@@ -54,7 +54,7 @@ namespace RE
 		 */
 		[[nodiscard]] static NiPoint3& GetCenter()
 		{
-			static REL::Relocation<NiPoint3*> data{ REL::RelocationID(1091111, 2698360) };  // VR: checked
+			static REL::Relocation<NiPoint3*> data{ REL::RelocationID(1091111, 2698360) };  // VR: tested
 			return *data;
 		}
 
@@ -63,7 +63,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::span<float, 2> GetDegradeDistances()
 		{
-			static REL::Relocation<float(*)[2]> data{ REL::RelocationID(306844, 2698341) };  // VR: checked
+			static REL::Relocation<float(*)[2]> data{ REL::RelocationID(306844, 2698341) };  // VR: tested
 			return *data;
 		}
 
@@ -73,7 +73,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bool& GetRound()
 		{
-			static REL::Relocation<bool*> data{ REL::RelocationID(1196154, 2698347) };  // VR: checked
+			static REL::Relocation<bool*> data{ REL::RelocationID(1196154, 2698347) };  // VR: tested
 			return *data;
 		}
 
@@ -82,7 +82,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bool& GetUpdatingAndWaiting()
 		{
-			static REL::Relocation<bool*> data{ REL::RelocationID(745903, 2698345) };  // VR: checked
+			static REL::Relocation<bool*> data{ REL::RelocationID(745903, 2698345) };  // VR: tested
 			return *data;
 		}
 	};
@@ -178,7 +178,7 @@ namespace RE
 		 */
 		[[nodiscard]] static NiNode* GetSkyRoot()
 		{
-			static REL::Relocation<NiNode**> node{ REL::RelocationID(1227780, 2698068) };  // VR: checked
+			static REL::Relocation<NiNode**> node{ REL::RelocationID(1227780, 2698068) };  // VR: tested
 			return *node;
 		}
 
@@ -187,7 +187,7 @@ namespace RE
 		 */
 		[[nodiscard]] static NiNode* GetWeatherRoot()
 		{
-			static REL::Relocation<NiNode**> node{ REL::RelocationID(1447023, 2698069) };  // VR: checked
+			static REL::Relocation<NiNode**> node{ REL::RelocationID(1447023, 2698069) };  // VR: tested
 			return *node;
 		}
 

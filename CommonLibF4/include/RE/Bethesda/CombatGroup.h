@@ -591,7 +591,7 @@ namespace RE
 		[[nodiscard]] Actor* IsInCombatWithGuard() const
 		{
 			using func_t = decltype(&CombatGroup::IsInCombatWithGuard);
-			static REL::Relocation<func_t> func{ REL::VariantID(1443777, 2238180, 0x10AD110) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1443777, 2238180, 0x10AD110) };  // VR: tested
 			return func(this);
 		}
 

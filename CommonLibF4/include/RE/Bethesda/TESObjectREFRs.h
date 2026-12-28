@@ -3515,7 +3515,7 @@ namespace RE
 		[[nodiscard]] const ExtraLock* GetExtraLock() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetExtraLock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(823850, 2202654) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(823850, 2202654) };  // VR: tested
 			return func(this);
 		}
 
@@ -3526,7 +3526,7 @@ namespace RE
 		[[nodiscard]] BGSObjectInstanceT<TESObjectWEAP> GetBestWeapon(COMBAT_WEAPON_TYPE a_combatType, std::int32_t a_weaponType, bool a_useCanNotWear, float* a_score) const
 		{
 			using func_t = decltype(&TESObjectREFR::GetBestWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(731481, 2200992) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(731481, 2200992) };  // VR: tested
 			return func(this, a_combatType, a_weaponType, a_useCanNotWear, a_score);
 		}
 
@@ -3536,7 +3536,7 @@ namespace RE
 		void PayGoldToContainer(TESObjectREFR* a_container, std::int32_t a_amount)
 		{
 			using func_t = decltype(&TESObjectREFR::PayGoldToContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(816558, 2200924) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(816558, 2200924) };  // VR: tested
 			return func(this, a_container, a_amount);
 		}
 
@@ -3547,7 +3547,7 @@ namespace RE
 		bool MoveToEditorLocation(TESForm* a_location, bool a_allowUnloaded)
 		{
 			using func_t = decltype(&TESObjectREFR::MoveToEditorLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1430102, 2200739) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1430102, 2200739) };  // VR: tested
 			return func(this, a_location, a_allowUnloaded);
 		}
 
@@ -3557,7 +3557,7 @@ namespace RE
 		[[nodiscard]] bool HasQuestObject() const
 		{
 			using func_t = decltype(&TESObjectREFR::HasQuestObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1486127, 2200834) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1486127, 2200834) };  // VR: tested
 			return func(this);
 		}
 
@@ -3567,7 +3567,7 @@ namespace RE
 		[[nodiscard]] bool HasAliasedObject() const
 		{
 			using func_t = decltype(&TESObjectREFR::HasAliasedObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1392270, 2200835) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1392270, 2200835) };  // VR: tested
 			return func(this);
 		}
 
@@ -3577,7 +3577,7 @@ namespace RE
 		[[nodiscard]] BGSObjectInstance GetEquippedObject(BIPED_OBJECT a_slot, ENUM_FORM_ID a_formType) const
 		{
 			using func_t = decltype(&TESObjectREFR::GetEquippedObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(380889, 2200978) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(380889, 2200978) };  // VR: tested
 			return func(this, a_slot, a_formType);
 		}
 
@@ -3587,7 +3587,7 @@ namespace RE
 		[[nodiscard]] const BGSLocalizedString& GetMapNameForLocation() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetMapNameForLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(522775, 2200852) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(522775, 2200852) };  // VR: tested
 			return func(this);
 		}
 
@@ -3597,7 +3597,7 @@ namespace RE
 		[[nodiscard]] BGSLocationRefType* GetFirstLocationRefType() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetFirstLocationRefType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1204713, 2202675) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1204713, 2202675) };  // VR: tested
 			return func(this);
 		}
 
@@ -3607,7 +3607,7 @@ namespace RE
 		[[nodiscard]] static bool IsAshPile(const TESForm* a_form)
 		{
 			using func_t = decltype(&TESObjectREFR::IsAshPile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(12825, 2201129) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(12825, 2201129) };  // VR: tested
 			return func(a_form);
 		}
 
@@ -3618,7 +3618,7 @@ namespace RE
 		void GetSplineGenerationParams(BSProceduralGeometry::BendableSpline::GenerationParams& a_params) const
 		{
 			using func_t = decltype(&TESObjectREFR::GetSplineGenerationParams);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1187357, 2201120) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1187357, 2201120) };  // VR: tested
 			return func(this, a_params);
 		}
 

@@ -140,7 +140,7 @@ namespace RE
 		 */
 		[[nodiscard]] static float& GetMaxDampedSpeed()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(61995, 2664490, 0x3840524) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(61995, 2664490, 0x3840524) };  // VR: tested
 			return *data;
 		}
 

@@ -245,7 +245,7 @@ namespace RE
 		void CopyMembers(BSTriShape* a_target, NiCloningProcess& a_cloning)
 		{
 			using func_t = decltype(&BSTriShape::CopyMembers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1025408, 2270509) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1025408, 2270509) };  // VR: tested
 			return func(this, a_target, a_cloning);
 		}
 
@@ -497,7 +497,7 @@ namespace RE
 		[[nodiscard]] bool CullGroups(const NiPoint4* a_planes, const NiCamera* a_camera) const
 		{
 			using func_t = decltype(&BSMultiStreamInstanceTriShape::CullGroups);
-			static REL::Relocation<func_t> func{ REL::VariantID(324948, 2275776, 0x1D44700) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(324948, 2275776, 0x1D44700) };  // VR: tested
 			return func(this, a_planes, a_camera);
 		}
 
@@ -700,7 +700,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetStartIndex(std::uint32_t a_mode) const
 		{
 			using func_t = decltype(&BSMeshLODTriShape::GetStartIndex);
-			static REL::Relocation<func_t> func{ REL::VariantID(759964, 2319094, 0x28F9920) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(759964, 2319094, 0x28F9920) };  // VR: tested
 			return func(this, a_mode);
 		}
 

@@ -1693,7 +1693,7 @@ namespace RE
 			[[nodiscard]] std::uint32_t GetOcclusionQueryResults(OcclusionQuery* a_query, bool a_wait, bool a_flush)
 			{
 				using func_t = decltype(&Renderer::GetOcclusionQueryResults);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1030798, 2276965) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1030798, 2276965) };  // VR: tested
 				return func(this, a_query, a_wait, a_flush);
 			}
 
@@ -2150,7 +2150,7 @@ namespace RE
 			void BuildCameraStateData(CameraStateData& a_data, const NiCamera& a_camera, bool a_useJitter) const
 			{
 				using func_t = decltype(&State::BuildCameraStateData);
-				static REL::Relocation<func_t> func{ REL::VariantID(2424, 2277097, 0x1DAA370) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(2424, 2277097, 0x1DAA370) };  // VR: tested
 				return func(this, a_data, a_camera, a_useJitter);
 			}
 
@@ -3120,7 +3120,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::size_t& GetTextureMemoryUsed()
 		{
-			static REL::Relocation<std::size_t*> data{ REL::RelocationID(495855, 2704734) };  // VR: checked
+			static REL::Relocation<std::size_t*> data{ REL::RelocationID(495855, 2704734) };  // VR: tested
 			return *data;
 		}
 
@@ -3130,7 +3130,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::size_t& GetTextureMemoryLimit()
 		{
-			static REL::Relocation<std::size_t*> data{ REL::RelocationID(610992, 2666768) };  // VR: checked
+			static REL::Relocation<std::size_t*> data{ REL::RelocationID(610992, 2666768) };  // VR: tested
 			return *data;
 		}
 	};

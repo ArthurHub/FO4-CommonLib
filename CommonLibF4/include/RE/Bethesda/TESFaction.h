@@ -181,7 +181,7 @@ namespace RE
 		void SetCrimeGoldValue(TESNPC* a_npc, std::uint32_t a_amount)
 		{
 			using func_t = decltype(&TESFaction::SetCrimeGoldValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1021765, 2207194) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1021765, 2207194) };  // VR: tested
 			return func(this, a_npc, a_amount);
 		}
 

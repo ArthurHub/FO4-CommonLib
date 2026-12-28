@@ -5427,7 +5427,7 @@ namespace RE
 		[[nodiscard]] ExtraCombinedRefs* ctor(std::uint32_t a_refs, std::uint32_t a_objects)
 		{
 			using func_t = decltype(&ExtraCombinedRefs::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(520544, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(520544, 0) };  // VR: tested
 			return func(this, a_refs, a_objects);
 		}
 

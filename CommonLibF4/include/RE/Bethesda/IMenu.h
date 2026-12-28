@@ -1542,7 +1542,7 @@ namespace RE
 		static void ToggleOpenConsole()
 		{
 			using func_t = decltype(&Console::ToggleOpenConsole);
-			static REL::Relocation<func_t> func{ REL::VariantID(1484235, 2248542, 0x12DCD00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1484235, 2248542, 0x12DCD00) };  // VR: tested
 			return func();
 		}
 
@@ -4765,7 +4765,7 @@ namespace RE
 		static void TogglePauseMenu(bool a_ignoreBlocks = false, const char* a_caller = "PlayerPause")
 		{
 			using func_t = decltype(&PauseMenu::TogglePauseMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(466621, 2223963) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(466621, 2223963) };  // VR: tested
 			return func(a_ignoreBlocks, a_caller);
 		}
 
@@ -5163,7 +5163,7 @@ namespace RE
 		static void HandleMenuButton(const ButtonEvent& a_event)
 		{
 			using func_t = decltype(&VATSMenu::HandleMenuButton);
-			static REL::Relocation<func_t> func{ REL::VariantID(1313739, 2224716, 0xBEB280) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1313739, 2224716, 0xBEB280) };  // VR: tested
 			return func(a_event);
 		}
 

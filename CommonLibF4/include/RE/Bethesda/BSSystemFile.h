@@ -515,7 +515,7 @@ namespace RE
 		[[nodiscard]] inline std::int32_t inflateInit_(void* a_stream, const char* a_version, std::int32_t a_streamSize)
 		{
 			using func_t = decltype(&inflateInit_);
-			static REL::Relocation<func_t> func{ REL::RelocationID(598687, 2168030) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(598687, 2168030) };  // VR: tested
 			return func(a_stream, a_version, a_streamSize);
 		}
 
@@ -525,7 +525,7 @@ namespace RE
 		[[nodiscard]] inline std::int32_t inflateInit2_(void* a_stream, std::int32_t a_windowBits, const char* a_version, std::int32_t a_streamSize)
 		{
 			using func_t = decltype(&inflateInit2_);
-			static REL::Relocation<func_t> func{ REL::RelocationID(346092, 2168029) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(346092, 2168029) };  // VR: tested
 			return func(a_stream, a_windowBits, a_version, a_streamSize);
 		}
 
@@ -535,7 +535,7 @@ namespace RE
 		inline std::int32_t inflateEnd(void* a_stream)
 		{
 			using func_t = decltype(&inflateEnd);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1144181, 2168028) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1144181, 2168028) };  // VR: tested
 			return func(a_stream);
 		}
 
@@ -545,7 +545,7 @@ namespace RE
 		inline std::int32_t inflateReset(void* a_stream)
 		{
 			using func_t = decltype(&inflateReset);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1555665, 2168031) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1555665, 2168031) };  // VR: tested
 			return func(a_stream);
 		}
 	}

@@ -22,7 +22,7 @@ namespace RE
 		 */
 		[[nodiscard]] static CopyType& GetDefaultCopyType()
 		{
-			static REL::Relocation<CopyType*> data{ REL::RelocationID(895701, 2703475) };  // VR: checked
+			static REL::Relocation<CopyType*> data{ REL::RelocationID(895701, 2703475) };  // VR: tested
 			return *data;
 		}
 
@@ -31,7 +31,7 @@ namespace RE
 		 */
 		[[nodiscard]] static char& GetDefaultAppendChar()
 		{
-			static REL::Relocation<char*> data{ REL::RelocationID(1412389, 2666440) };  // VR: checked
+			static REL::Relocation<char*> data{ REL::RelocationID(1412389, 2666440) };  // VR: tested
 			return *data;
 		}
 

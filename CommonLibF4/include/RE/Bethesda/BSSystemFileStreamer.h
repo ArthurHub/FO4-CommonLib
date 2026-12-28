@@ -21,7 +21,7 @@ namespace RE::BSSystemFileStreamer
 	inline BSEventFlag* SetThreadEventFlag(BSEventFlag* a_flag)
 	{
 		using func_t = decltype(&SetThreadEventFlag);
-		static REL::Relocation<func_t> func{ REL::RelocationID(584048, 2268808) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(584048, 2268808) };  // VR: tested
 		return func(a_flag);
 	}
 }

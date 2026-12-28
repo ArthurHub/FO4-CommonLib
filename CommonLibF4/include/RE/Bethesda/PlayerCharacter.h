@@ -1307,7 +1307,7 @@ namespace RE
 		void ToggleControllerSprint()
 		{
 			using func_t = decltype(&PlayerCharacter::ToggleControllerSprint);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1266044, 2233198) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1266044, 2233198) };  // VR: tested
 			return func(this);
 		}
 
@@ -1318,7 +1318,7 @@ namespace RE
 		bool ActivatePickRefOfHand(std::uint32_t a_hand)
 		{
 			using func_t = decltype(&PlayerCharacter::ActivatePickRefOfHand);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF8B00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF8B00) };  // VR: tested
 			return func(this, a_hand);
 		}
 
@@ -1561,7 +1561,7 @@ namespace RE
 		[[nodiscard]] bool IsPlayerFollower(Actor* a_actor)
 		{
 			using func_t = decltype(&PlayerCharacter::IsPlayerFollower);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1580603, 2233075) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1580603, 2233075) };  // VR: tested
 			return func(this, a_actor);
 		}
 
@@ -1572,7 +1572,7 @@ namespace RE
 		void PassTime(std::int32_t a_hours, bool a_allowAutosave)
 		{
 			using func_t = decltype(&PlayerCharacter::PassTime);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1005712, 2232891) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1005712, 2232891) };  // VR: tested
 			return func(this, a_hours, a_allowAutosave);
 		}
 
@@ -1582,7 +1582,7 @@ namespace RE
 		void SetVATSCriticalCharge(float a_charge)
 		{
 			using func_t = decltype(&PlayerCharacter::SetVATSCriticalCharge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(593606, 2233218) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(593606, 2233218) };  // VR: tested
 			return func(this, a_charge);
 		}
 
@@ -1592,7 +1592,7 @@ namespace RE
 		[[nodiscard]] bool HasActiveQuests() const
 		{
 			using func_t = decltype(&PlayerCharacter::HasActiveQuests);
-			static REL::Relocation<func_t> func{ REL::RelocationID(587858, 2232997) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(587858, 2232997) };  // VR: tested
 			return func(this);
 		}
 
@@ -1614,7 +1614,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetTotalAccumulatedCrimeGold(const TESFaction* a_faction) const
 		{
 			using func_t = decltype(&PlayerCharacter::GetTotalAccumulatedCrimeGold);
-			static REL::Relocation<func_t> func{ REL::VariantID(1217063, 2233127, 0xF227E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1217063, 2233127, 0xF227E0) };  // VR: tested
 			return func(this, a_faction);
 		}
 
@@ -1635,7 +1635,7 @@ namespace RE
 		bool GetDropPoint(TESBoundObject* a_object, NiPoint3& a_point, bool a_allowBackup, bool a_advanceRotation)
 		{
 			using func_t = decltype(&PlayerCharacter::GetDropPoint);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1390497, 2233047) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1390497, 2233047) };  // VR: tested
 			return func(this, a_object, a_point, a_allowBackup, a_advanceRotation);
 		}
 
@@ -1646,7 +1646,7 @@ namespace RE
 		void UpdateHighSpeedLoadingFlag()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateHighSpeedLoadingFlag);
-			static REL::Relocation<func_t> func{ REL::VariantID(999772, 2233199, 0xF273D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(999772, 2233199, 0xF273D0) };  // VR: tested
 			return func(this);
 		}
 

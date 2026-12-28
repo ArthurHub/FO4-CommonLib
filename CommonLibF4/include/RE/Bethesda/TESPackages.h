@@ -377,7 +377,7 @@ namespace RE
 		[[nodiscard]] TESObjectREFR* GetLocationReference(Actor* a_actor)
 		{
 			using func_t = decltype(&TESPackage::GetLocationReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(691139, 2211715) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(691139, 2211715) };  // VR: tested
 			return func(this, a_actor);
 		}
 

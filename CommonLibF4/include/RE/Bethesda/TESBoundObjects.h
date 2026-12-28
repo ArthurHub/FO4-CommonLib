@@ -1058,7 +1058,7 @@ namespace RE
 		[[nodiscard]] COMBAT_WEAPON_TYPE GetCombatWeaponType(const InstanceData* a_data) const
 		{
 			using func_t = decltype(&TESObjectWEAP::GetCombatWeaponType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1311272, 2198951) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1311272, 2198951) };  // VR: tested
 			return func(this, a_data);
 		}
 
@@ -1121,7 +1121,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetInventoryAmmoTotal(TESObjectREFR& a_ref, TESAmmo* a_ammo)
 		{
 			using func_t = decltype(&TESAmmo::GetInventoryAmmoTotal);
-			static REL::Relocation<func_t> func{ REL::VariantID(1488545, 2197863, 0x2F2FD0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1488545, 2197863, 0x2F2FD0) };  // VR: tested
 			return func(a_ref, a_ammo);
 		}
 

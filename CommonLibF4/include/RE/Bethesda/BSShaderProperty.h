@@ -941,7 +941,7 @@ namespace RE
 		void SetLights(std::uint8_t a_count, BSLight** a_lights)
 		{
 			using func_t = decltype(&BSRenderPass::SetLights);
-			static REL::Relocation<func_t> func{ REL::VariantID(231947, 2318682, 0x28904B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(231947, 2318682, 0x28904B0) };  // VR: tested
 			return func(this, a_count, a_lights);
 		}
 
@@ -951,7 +951,7 @@ namespace RE
 		static void EnableBatchAllocMode(bool a_enable)
 		{
 			using func_t = decltype(&BSRenderPass::EnableBatchAllocMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(283785, 2318689) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(283785, 2318689) };  // VR: tested
 			return func(a_enable);
 		}
 
@@ -960,7 +960,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSSmallBlockAllocatorUtil::UserPoolBase* GetPool()
 		{
-			static REL::Relocation<BSSmallBlockAllocatorUtil::UserPoolBase**> data{ REL::RelocationID(990025, 2713099) };  // VR: checked
+			static REL::Relocation<BSSmallBlockAllocatorUtil::UserPoolBase**> data{ REL::RelocationID(990025, 2713099) };  // VR: tested
 			return *data;
 		}
 
@@ -969,7 +969,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSSmallBlockAllocatorUtil::UserPoolBase* GetLightArrayPool()
 		{
-			static REL::Relocation<BSSmallBlockAllocatorUtil::UserPoolBase**> data{ REL::RelocationID(1209916, 2713100) };  // VR: checked
+			static REL::Relocation<BSSmallBlockAllocatorUtil::UserPoolBase**> data{ REL::RelocationID(1209916, 2713100) };  // VR: tested
 			return *data;
 		}
 

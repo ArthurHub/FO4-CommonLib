@@ -164,7 +164,7 @@ namespace RE
 		void AccumulatePasses(BSShaderAccumulator* a_accumulator)
 		{
 			using func_t = decltype(&BSCullingGroup::AccumulatePasses);
-			static REL::Relocation<func_t> func{ REL::VariantID(626862, 2275919, 0x1D4CF30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(626862, 2275919, 0x1D4CF30) };  // VR: tested
 			return func(this, a_accumulator);
 		}
 
@@ -175,7 +175,7 @@ namespace RE
 		void AddP1(BSGeometry* a_geometry, const NiBound& a_bound, bool a_startAlpha, bool a_noSortAlpha, bool a_stopAlpha, CullingJob::SubGroup* a_subGroup)
 		{
 			using func_t = decltype(&BSCullingGroup::AddP1);
-			static REL::Relocation<func_t> func{ REL::RelocationID(357475, 2275927) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(357475, 2275927) };  // VR: tested
 			return func(this, a_geometry, a_bound, a_startAlpha, a_noSortAlpha, a_stopAlpha, a_subGroup);
 		}
 
@@ -186,7 +186,7 @@ namespace RE
 		void Cleanup(bool a_objects, bool a_secondGeometry)
 		{
 			using func_t = decltype(&BSCullingGroup::Cleanup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(519696, 2275920) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(519696, 2275920) };  // VR: tested
 			return func(this, a_objects, a_secondGeometry);
 		}
 
