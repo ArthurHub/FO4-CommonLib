@@ -466,10 +466,14 @@ namespace RE
 
 		struct ViewData;
 
+		/**
+		 * What the next draw of a Context is to have set. A setter changes a member and marks it in the dirty members; the draw then binds
+		 * what is marked. Context::lastDrawCallShadowState has what the last draw used.
+		 */
 		class alignas(0x10) RendererShadowState
 		{
 		public:
-			// Marks every state as changed, so the next draw sets them all again.
+			// Marks every state as changed, so the next draw sets them all again. It forgets the textures, constant buffers and shaders.
 			void Invalidate()
 			{
 				using func_t = decltype(&BSGraphics::RendererShadowState::Invalidate);
@@ -487,10 +491,85 @@ namespace RE
 				return REL::Module::IsVR() ? *reinterpret_cast<ViewData**>(base + 0x6F0) : reinterpret_cast<ViewData*>(base + 0x6D0);
 			}
 
+			// members
+			std::uint32_t                        dirty;                    // 000 - what the next draw sets again: 1 targets, 2 viewport, 4 depth and stencil, 8 raster, 10 blend, 20 input layout, 40 topology
+			std::uint32_t                        dirtyVSTextures;          // 004 - a bit for each slot, as all of these
+			std::uint32_t                        dirtyVSSamplers;          // 008
+			std::uint32_t                        dirtyDSTextures;          // 00C
+			std::uint32_t                        dirtyDSSamplers;          // 010
+			std::uint32_t                        dirtyPSTextures;          // 014
+			std::uint32_t                        dirtyPSSamplers;          // 018
+			std::uint32_t                        dirtyCSTextures;          // 01C
+			std::uint32_t                        dirtyCSSamplers;          // 020
+			std::uint32_t                        dirtyCSUAVs;              // 024
+			bool                                 depthReadOnly;            // 028 - bind the depth target's view that can't be written, so that it can be read as a texture
+			bool                                 stencilReadOnly;          // 029
+			bool                                 useInputLayout;           // 02A - false draws without one
+			std::int32_t                         renderTargets[8];         // 02C - indices of RendererData's; -1 for none
+			std::int32_t                         depthStencilTarget;       // 04C
+			std::uint32_t                        depthStencilTargetSlice;  // 050
+			std::int32_t                         cubeMapRenderTarget;      // 054
+			std::uint32_t                        cubeMapRenderTargetView;  // 058
+			SetRenderTargetMode                  renderTargetModes[8];     // 05C - each is done once, as the targets are bound
+			SetRenderTargetMode                  depthStencilTargetMode;   // 07C
+			SetRenderTargetMode                  cubeMapRenderTargetMode;  // 080
+			std::int32_t                         unk084[3];                // 084 - -1 when made
+			REX::W32::D3D11_VIEWPORT             viewport;                 // 090
+			std::uint32_t                        depthMode;                // 0A8 - this and the next: which state of the renderer's table
+			std::uint32_t                        stencilMode;              // 0AC
+			std::uint32_t                        unk0B0;                   // 0B0 - another table of depth states when it isn't 0
+			std::uint32_t                        stencilRef;               // 0B4
+			std::uint32_t                        rasterFillMode;           // 0B8
+			std::uint32_t                        rasterCullMode;           // 0BC
+			std::uint32_t                        rasterDepthBiasMode;      // 0C0
+			std::uint32_t                        rasterScissorMode;        // 0C4
+			std::uint32_t                        blendMode;                // 0C8
+			std::uint32_t                        blendAlphaToCoverage;     // 0CC
+			std::uint32_t                        blendWriteMode;           // 0D0 - which color channels are written
+			bool                                 alphaTestEnabled;         // 0D4
+			float                                alphaTestRef;             // 0D8
+			TextureAddressMode                   vsAddressModes[16];       // 0DC
+			TextureFilterMode                    vsFilterModes[16];        // 11C
+			REX::W32::ID3D11ShaderResourceView*  vsTextures[16];           // 160
+			std::uint32_t                        vsSamplerVariants[16];    // 1E0
+			TextureAddressMode                   dsAddressModes[16];       // 220
+			TextureFilterMode                    dsFilterModes[16];        // 260
+			REX::W32::ID3D11ShaderResourceView*  dsTextures[16];           // 2A0
+			std::uint32_t                        dsSamplerVariants[16];    // 320
+			TextureAddressMode                   psAddressModes[16];       // 360
+			TextureFilterMode                    psFilterModes[16];        // 3A0
+			REX::W32::ID3D11ShaderResourceView*  psTextures[16];           // 3E0
+			std::uint32_t                        psSamplerVariants[16];    // 460
+			TextureAddressMode                   csAddressModes[16];       // 4A0
+			TextureFilterMode                    csFilterModes[16];        // 4E0
+			REX::W32::ID3D11ShaderResourceView*  csTextures[16];           // 520
+			std::uint32_t                        csSamplerVariants[16];    // 5A0
+			REX::W32::ID3D11UnorderedAccessView* csUAVs[8];                // 5E0
+			REX::W32::ID3D11Buffer*              vsConstantBuffers[3];     // 620 - what is bound for each ConstantGroupLevel
+			REX::W32::ID3D11Buffer*              psConstantBuffers[3];     // 638
+			REX::W32::ID3D11Buffer*              unk650[2][3];             // 650 - the same for the hull and domain shader; which is first isn't known
+			std::uint64_t                        vertexDesc;               // 680
+			VertexShader*                        vertexShader;             // 688
+			DomainShader*                        domainShader;             // 690
+			HullShader*                          hullShader;               // 698
+			PixelShader*                         pixelShader;              // 6A0
+			REX::W32::D3D11_PRIMITIVE_TOPOLOGY   topology;                 // 6A8
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-			std::byte pad[0x730];  // 000 - VR's two in Context are 0x730 apart (VR 0x1D8BD00 builds them at 1EE0 and 2610)
+			NiPoint3A          posAdjust[2];           // VR 6B0 - what is taken off a place in the world before it is drawn, for each eye
+			NiPoint3A          previousPosAdjust[2];   // VR 6D0 - the last frame's
+			BSTArray<ViewData> viewData;               // VR 6F0 - one for each eye
+			float              clearColor[4];          // VR 708
+			float              previousClearColor[4];  // VR 718
+			std::uint8_t       stencilClearValue;      // VR 728
+			std::uint8_t       unk729;                 // VR 729 - the value a constant of FO4VR's was filled with last
+			bool               unk72A;                 // VR 72A - that constant has to be filled again
 #else
-			std::byte pad[0x910];  // 000
+			NiPoint3A    posAdjust;              // 6B0 - what is taken off a place in the world before it is drawn
+			NiPoint3A    previousPosAdjust;      // 6C0 - the last frame's
+			std::byte    viewData[0x210];        // 6D0 - a ViewData: GetViewData()
+			float        clearColor[4];          // 8E0
+			float        previousClearColor[4];  // 8F0
+			std::uint8_t stencilClearValue;      // 900
 #endif
 		};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
