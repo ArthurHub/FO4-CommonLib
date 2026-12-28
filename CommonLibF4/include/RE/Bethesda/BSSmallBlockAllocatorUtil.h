@@ -2,10 +2,12 @@
 
 namespace RE
 {
+	class BSSmallBlockAllocator;
+
 	namespace BSSmallBlockAllocatorUtil
 	{
 		/**
-		 * A class of the engine's. Its fields are not mapped.
+		 * A pool of blocks of one size.
 		 */
 		class __declspec(novtable) UserPoolBase
 		{
@@ -37,7 +39,11 @@ namespace RE
 			}
 
 			// members
-			std::uint8_t unk08[0x30];  // 08
+			std::uint8_t           unk08[0x1C];     // 08 - the pages and how many blocks they have
+			std::uint32_t          blockSize;       // 24
+			BSSmallBlockAllocator* allocator;       // 28 - null: the pool gets its blocks elsewhere
+			std::uint32_t          spareBlocks;     // 30 - an empty page is given back when this many blocks are free besides it
+			std::uint32_t          batchModeCount;  // 34 - how often batch mode is on (BSRenderPass::EnableBatchAllocMode); FreeBlockPage is told whether it is
 		};
 		static_assert(sizeof(UserPoolBase) == 0x38);
 	}

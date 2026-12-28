@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSCullingProcess.h"
+#include "RE/Bethesda/BSGeometry.h"
 #include "RE/Bethesda/BSNiNode.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiBound.h"
@@ -274,4 +275,20 @@ namespace RE
 		NiMatrix3 rotation;  // 40
 	};
 	static_assert(sizeof(BSMultiBoundOBB) == 0x70);
+
+	/**
+	 * Instances of a BSMultiStreamInstanceTriShape that are culled as one: the box around them.
+	 */
+	struct BSMultiStreamInstanceTriShape::InstanceGroup :
+		public BSMultiBoundAABB  // 00
+	{
+	public:
+		// members
+		BSGraphics::Buffer* instanceBuffer;  // 40
+		std::uint32_t       triangleCount;   // 48 - of all instances
+		std::uint32_t       instanceCount;   // 4C
+		bool                visible;         // 50 - CullGroups' answer for the next draw
+		bool                hidden;          // 51 - by the precomputed visibility: CullGroups passes it over
+	};
+	static_assert(sizeof(BSMultiStreamInstanceTriShape::InstanceGroup) == 0x60);
 }

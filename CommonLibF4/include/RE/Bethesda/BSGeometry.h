@@ -454,12 +454,21 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSMultiStreamInstanceTriShape };
 		static constexpr auto VTABLE{ VTABLE::BSMultiStreamInstanceTriShape };
 
-		struct InstanceGroup;
+		struct InstanceGroup;  // in BSMultiBound.h
 
 		/**
-		 * A group of instances: a bound and their number. Its fields are not mapped.
+		 * A group of instances, as AddGroup takes it.
 		 */
-		struct GroupHeader;
+		struct GroupHeader
+		{
+		public:
+			// members
+			NiPoint3      center;             // 00
+			NiPoint3      halfExtents;        // 0C
+			std::uint32_t unk18;              // 18 - AddGroup doesn't read it
+			std::uint32_t instanceCount;      // 1C
+			std::uint32_t floatsPerInstance;  // 20
+		};
 
 		/**
 		 * Adds a group of instances, and returns its index.

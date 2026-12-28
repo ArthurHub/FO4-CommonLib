@@ -15,6 +15,9 @@
 
 namespace RE
 {
+	class hkbStateMachine;
+	struct SubgraphHandle;
+
 	class NiPoint3;
 	class NiQuaternion;
 
@@ -461,4 +464,33 @@ namespace RE
 			return func(a_context);
 		}
 	}
+
+	/**
+	 * The sub-graphs a BShkbAnimationGraph has swapped in or waits for: its swapData, changed under the graph's swapDataLock.
+	 */
+	class BShkbAnimationGraphSwapData
+	{
+	public:
+		/**
+		 * One sub-graph.
+		 */
+		struct Entry
+		{
+		public:
+			// members
+			std::uint64_t handle;       // 00 - a SubgraphHandle
+			void*         sharedData;   // 08 - null until it is loaded
+			std::uint8_t  unk10[0x30];  // 10 - an array of 0x20-byte elements, one of them in place: the names' numbers for each behavior
+			std::uint8_t  useCount;     // 40
+			bool          remove;       // 41 - nobody uses it any more
+		};
+		static_assert(sizeof(Entry) == 0x48);
+
+		// members
+		BSTArray<Entry>   entries;       // 00
+		hkbStateMachine*  stateMachine;  // 18 - counted; the entry i plays in its state i + 1
+		hkbBehaviorGraph* behavior;      // 20 - counted; the context's
+		BSSpinLock*       lock;          // 28 - the graph's swapDataLock
+	};
+	static_assert(sizeof(BShkbAnimationGraphSwapData) == 0x30);
 }

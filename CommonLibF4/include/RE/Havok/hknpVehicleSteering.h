@@ -16,6 +16,18 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hknpVehicleSteering };
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleSteering };
 
+		/**
+		 * What CalcSteering works out.
+		 */
+		struct SteeringAnglesOutput
+		{
+		public:
+			// members
+			float  mainSteeringAngle;                     // 00
+			float  mainSteeringAngleAssumingNoReduction;  // 04 - before the vehicle's speed makes it smaller
+			float* wheelsSteeringAngle;                   // 08 - for each wheel; 0 for one that doesn't steer
+		};
+
 		// add
 		virtual void CalcSteering();  // 04 - PDB: hknpVehicleDefaultSteering::calcSteering(float,hknpVehicleInstance*,hknpVehicleDriverInput::FilteredDriverInputOutput&,hknpVehicleSteering::SteeringAnglesOutput&)
 	};

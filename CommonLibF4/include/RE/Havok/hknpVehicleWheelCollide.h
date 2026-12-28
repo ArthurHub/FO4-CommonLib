@@ -37,6 +37,24 @@ namespace RE
 			kUserWheelCollide5 = 7
 		};
 
+		/**
+		 * Where a wheel touches: an element of CollideWheels' a_wheelOutputs.
+		 */
+		struct CollisionDetectionWheelOutput
+		{
+		public:
+			// members
+			hkVector4f    contactPosition;          // 00
+			hkVector4f    contactNormal;            // 10
+			float         contactFriction;          // 20
+			std::uint32_t contactBodyID;            // 24 - 0x7FFFFFFF for none
+			std::uint32_t contactShapeKey;          // 28
+			float         currentSuspensionLength;  // 2C
+			float         suspensionClosingSpeed;   // 30
+			float         suspensionScalingFactor;  // 34 - 1 for a wheel in the air
+		};
+		static_assert(sizeof(CollisionDetectionWheelOutput) == 0x40);
+
 		// add
 		virtual void Init();                                                                                                      // 04 - PDB: hknpVehicleLinearCastWheelCollide::init(hknpVehicleInstance*)
 		virtual void CollideWheels(float a_deltaTime, const hknpVehicleInstance* a_vehicle, void* a_wheelOutputs, void* a_unk4);  // 05 - a_unk4 goes on to the cast of each wheel

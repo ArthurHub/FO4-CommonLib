@@ -19,6 +19,8 @@ namespace RE
 
 namespace RE::BSPrecomputedVisibility
 {
+	struct BackgroundQuery;
+
 	/**
 	 * The precomputed visibility (previs) of the loaded cells.
 	 */
@@ -139,6 +141,13 @@ namespace RE::BSPrecomputedVisibility
 		std::uint32_t                        queryMode;                    // 140
 		bool                                 isPaused;                     // 144
 		bool                                 cellsChanged;                 // 145
+		void*                                unk148;                       // VR 148 - another job of LaunchQuery's
+		BackgroundQuery*                     cameraQueries;                // VR 150 - 1 or 4
+		void*                                shadowQueries;                // VR 158 - 5, 0x19050 each
+		void*                                rainQueries;                  // VR 160 - 5 more of the same
+		void*                                occlusionBuffer;              // VR 168 - an Umbra::OcclusionBuffer: the last result, changed with cameraQueries[0]'s
+		void*                                shadowSplitJobList;           // VR 170
+		BSSpinLock                           unk178;                       // VR 178
 #else
 		BSEventFlag                          shadowQueryDoneEvent;         // 50
 		void*                                shadowQueryJobList;           // 58
@@ -154,6 +163,9 @@ namespace RE::BSPrecomputedVisibility
 		std::uint32_t                        queryMode;                    // 100
 		bool                                 isPaused;                     // 104
 		bool                                 cellsChanged;                 // 105
+		BackgroundQuery*                     cameraQueries;                // 108 - 4
+		void*                                shadowQueries;                // 110 - 5, 0x19038 each
+		void*                                occlusionBuffer;              // 118 - an Umbra::OcclusionBuffer: the last result, changed with cameraQueries[0]'s
 #endif
 	};
 
@@ -363,7 +375,8 @@ namespace RE
 	{
 
 		/**
-		 * The depth the visibility library has drawn the scene's occluders with. Its fields are not mapped.
+		 * The depth the visibility library has drawn the scene's occluders with. The object starts at the next multiple of 16; its byte at 598
+		 * is false until a query has filled it, and every box counts as visible then. The other fields are not mapped.
 		 */
 		class OcclusionBuffer
 		{

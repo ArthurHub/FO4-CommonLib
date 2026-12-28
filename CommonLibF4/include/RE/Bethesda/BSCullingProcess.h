@@ -6,6 +6,7 @@
 #include "RE/NetImmerse/NiAccumulator.h"
 #include "RE/NetImmerse/NiCullingProcess.h"
 #include "RE/NetImmerse/NiFrustumPlanes.h"
+#include "RE/NetImmerse/NiPlane.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
@@ -170,7 +171,7 @@ namespace RE
 	static_assert(sizeof(BSCullingProcess) == 0x1A0);
 
 	/**
-	 * A BSCullingProcess of the engine's. Its fields are not mapped.
+	 * Culls to a sphere around a camera, in two halves (SetCamera).
 	 */
 	class __declspec(novtable) BSParabolicCullingProcess :
 		public BSCullingProcess  // 00
@@ -202,7 +203,13 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk1A0[0x40];  // 1A0
+		float               unk1A0;       // 1A0 - SetCamera writes the radius here too
+		void*               unk1A8;       // 1A8 - TestParabolicCulling answers 3 only while it is set
+		NiPlane             plane;        // 1B0 - between the halves: through the camera, facing its way
+		NiPoint3            center;       // 1C0
+		float               radius;       // 1CC
+		std::uint64_t       unk1D0;       // 1D0
+		NiPointer<NiCamera> firstCamera;  // 1D8 - what SetCamera's a_keepFirst has kept
 	};
 	static_assert(sizeof(BSParabolicCullingProcess) == 0x1E0);
 

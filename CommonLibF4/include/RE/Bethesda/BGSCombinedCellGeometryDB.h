@@ -5,11 +5,17 @@
 #include "RE/Bethesda/BSStaticTriShapeDB.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSThread.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BSFadeNode;
+	class BSGeometry;
+	class NiNode;
+
 	class BSTriShape;
 	class QueuedFile;
 	class TESWorldSpace;
@@ -18,6 +24,19 @@ namespace RE
 	namespace BGSCombinedCellGeometryDB
 	{
 		class LoadTask;
+
+		/**
+		 * What was loaded for a cell. LOADED_CELL_DATA::combinedGeometry points to the database's entry, which has the pointer to it at 20.
+		 */
+		struct Data
+		{
+		public:
+			// members
+			BSTHashMap<const BSGeometry*, NiPointer<BSFadeNode>> fadeNodes;  // 00 - the node a reference's part of the geometry is shown under
+			BSTHashMap<std::uint32_t, NiPointer<NiNode>>         roots;      // 30 - each file's 3D, by the keys of ExtraCombinedRefs
+			NiPointer<NiNode>                                    physics;    // 60
+		};
+		static_assert(sizeof(Data) == 0x68);
 
 		/**
 		 * One row of the index of precombined data (a plugin's .cdx file), ordered by key, then data: which merged
