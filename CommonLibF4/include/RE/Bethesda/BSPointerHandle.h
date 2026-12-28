@@ -28,7 +28,8 @@ namespace RE
 		enum : std::uint32_t
 		{
 			kFreeListBits = FREE_LIST_BITS,
-			kAgeShift = AGE_SHIFT,
+			kAgeBits = AGE_SHIFT,   // how many bits the age has, above the index's kFreeListBits
+			kAgeShift = AGE_SHIFT,  // the same number: the age isn't shifted by it but by kFreeListBits
 		};
 
 		BSUntypedPointerHandle() noexcept = default;
