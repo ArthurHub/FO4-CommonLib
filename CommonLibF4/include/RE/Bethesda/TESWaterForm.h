@@ -361,7 +361,7 @@ namespace RE
 	static_assert(offsetof(TESWaterSystem, lock) == 0x118);
 
 	/**
-	 * The game's splitting of a cell's water into culled pieces. Its fields are not mapped.
+	 * The game's splitting of a cell's water into culled pieces.
 	 */
 	class BGSAutoWater
 	{
@@ -375,5 +375,11 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(442274, 2213814) };  // VR: tested
 			return func(this, a_cell);
 		}
+
+		// members
+		std::uint64_t                         unk00;                          // 00
+		BSTArray<NiPointer<BSMultiBoundAABB>> multiBounds;                    // 08
+		NiPointer<NiAVObject>                 defaultCellWaterObject;         // 20
+		NiPointer<NiAVObject>                 defaultCellWaterRipplesObject;  // 28
 	};
 }

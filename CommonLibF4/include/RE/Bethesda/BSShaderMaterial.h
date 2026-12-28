@@ -568,5 +568,14 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1393394, 2318459) };  // VR: tested
 			return func(this, a_material);
 		}
+
+		// members
+		std::uint64_t      unk00;          // 00
+		BSShaderMaterial** table;          // 08
+		std::uint32_t      tableSize;      // 10
+		std::uint32_t      active;         // 14 - the materials in it
+		std::uint32_t      maxActive;      // 18 - more than these and the table grows
+		std::uint32_t      uniqueCounter;  // 1C
+		std::uint32_t      control;        // 20 - the lock
 	};
 }

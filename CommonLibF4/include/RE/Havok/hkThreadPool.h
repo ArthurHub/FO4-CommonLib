@@ -4,6 +4,11 @@
 
 namespace RE
 {
+	namespace BSJobs
+	{
+		class JobList;
+	}
+
 	class hkJobQueue;
 	class hkTaskQueue;
 
@@ -52,7 +57,7 @@ namespace RE
 	static_assert(sizeof(bhkThreadPool) == 0x38);
 
 	/**
-	 * The threads the physics and the behavior graphs share. Its fields are not mapped.
+	 * The threads the physics and the behavior graphs share.
 	 */
 	class bhkMultithreadedSystem
 	{
@@ -67,5 +72,13 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1189995, 2278447) };  // VR: tested
 			return func(this, a_owner, a_largerBuffer);
 		}
+
+		// members
+		std::uint8_t     unk00[0x20];    // 00 - from 8: the setting for the number of threads
+		std::uint32_t    resourceOwner;  // 20 - the thread that may use the two
+		void*            jobQueue;       // 28 - an hkJobQueue
+		hkThreadPool*    jobThreadPool;  // 30
+		std::uint64_t    unk38;          // 38
+		BSJobs::JobList* jobList;        // 40
 	};
 }

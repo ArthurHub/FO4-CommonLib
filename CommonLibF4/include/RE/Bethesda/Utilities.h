@@ -2,8 +2,10 @@
 
 #include "RE/Bethesda/Actor.h"
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSModelDB.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTObjectArena.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/TESBoundObjects.h"
@@ -242,11 +244,41 @@ namespace RE
 
 	/**
 	 * The behavior graphs, animations and speed contours of each race's animation subgraphs, by subgraph identifier.
-	 * Its fields are not mapped.
+	 *
 	 */
 	class BGSAnimationSubGraphDataSingleton
 	{
 	public:
+		/**
+		 * The subgraphs of a race.
+		 */
+		struct RaceSubGraphData
+		{
+		public:
+			/**
+			 * A subgraph: its behavior file, its animation folders and the keywords that ask for it. 0x70 bytes.
+			 */
+			struct SubGraphData;
+
+			/**
+			 * The subgraphs of one kind, and where those for an actor with so many keywords start.
+			 */
+			struct SubGraphDataArray
+			{
+			public:
+				// members
+				BSTArray<SubGraphData>  subGraphs;                      // 00
+				BSTArray<std::uint32_t> actorKeywordCountStartIndices;  // 18
+			};
+			static_assert(sizeof(SubGraphDataArray) == 0x30);
+
+			// members
+			SubGraphDataArray               subGraphs[10];  // 000 - by role * 2 + 1 for the first person
+			BSTSmallArray<std::uint32_t, 2> ownedRaces;     // 1E0 - the form IDs of the races that use them
+			std::uint8_t                    useCount;       // 1F8
+		};
+		static_assert(sizeof(RaceSubGraphData) == 0x200);
+
 		/**
 		 * What a subgraph animates: the third person's body, the first person's, a piece of furniture. Its values are not mapped.
 		 */
@@ -262,6 +294,12 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1291992, 2188860) };  // VR: tested
 			return func(this, a_race, a_subgraph, a_behavior, a_paths);
 		}
+
+		// members
+		std::uint64_t                            unk00;                    // 00
+		BSTHashMap<std::uint32_t, std::uint32_t> raceToSubGraphDataIndex;  // 08 - by the race's form ID
+		BSTArray<RaceSubGraphData>               raceSubGraphData;         // 38
+		BSReadWriteLock                          dataLock;                 // 50
 	};
 
 	namespace BGSAnimationSystemUtils

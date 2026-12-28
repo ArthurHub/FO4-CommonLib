@@ -596,11 +596,16 @@ namespace RE
 	static_assert(sizeof(BSAudioManager) == 0x238);
 
 	/**
-	 * A sound that stands for several: what is done to it is done to each. Its fields are not mapped.
+	 * A sound that stands for several: what is done to it is done to each.
 	 */
 	class BSMultisound
 	{
 	public:
+		/**
+		 * One of the sounds. 0x68 bytes.
+		 */
+		struct Component;
+
 		/**
 		 * The IDs of the sounds a multisound's ID stands for.
 		 */
@@ -610,6 +615,11 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(2026, 2267485) };  // VR: checked
 			return func(this, a_soundID, a_soundIDs);
 		}
+
+		// members
+		BSTArray<Component> components;   // 00
+		std::uint32_t       masterIndex;  // 18
+		std::uint32_t       usageFlags;   // 1C
 	};
 
 	/**

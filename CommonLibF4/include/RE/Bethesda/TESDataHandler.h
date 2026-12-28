@@ -62,9 +62,19 @@ namespace RE
 	class BGSConstructFormsInAllFilesMap
 	{
 	public:
+		/**
+		 * A form that was made, and how. 0x10 bytes, the form first.
+		 */
+		struct ConstructFormData;
+
 		// Address Library IDs of the two AddReference overloads (VR 0x17F4D0 and 0x17F700), for hooking.
 		static constexpr REL::RelocationID AddReferenceID{ 706698, 2193595 };
 		static constexpr REL::RelocationID AddReferenceOtherID{ 505969, 2193596 };
+
+		// members
+		std::uint8_t                fileMaps[0x30];       // 00 - a hash map by the file
+		BSTArray<ConstructFormData> constructedForms[3];  // 30 - set up one after the other
+		std::uint32_t               count;                // 78
 	};
 
 	struct TESFileCollection

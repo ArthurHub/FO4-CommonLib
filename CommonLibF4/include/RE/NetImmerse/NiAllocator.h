@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
+
 namespace RE
 {
 	/**
@@ -56,6 +58,17 @@ namespace RE
 	{
 	public:
 		struct Chunk;
+
+		// members
+		std::size_t       blockSize;        // 00
+		std::uint8_t      numBlocks;        // 08 - in a chunk
+		Chunk*            chunks;           // 10
+		std::size_t       numChunks;        // 18
+		std::size_t       maxNumChunks;     // 20
+		Chunk*            allocChunk;       // 28
+		Chunk*            deallocChunk;     // 30
+		Chunk*            emptyChunk;       // 38
+		BSCriticalSection criticalSection;  // 40
 	};
 
 	/**

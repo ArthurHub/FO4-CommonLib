@@ -1,6 +1,8 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
+#include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
@@ -70,7 +72,7 @@ namespace RE::BGSBodyPartDefs
 namespace RE
 {
 	/**
-	 * Cuts limbs off actors, in jobs of its own. Its fields are not mapped.
+	 * Cuts limbs off actors, in jobs of its own.
 	 */
 	class BGSDismembermentManager
 	{
@@ -105,5 +107,22 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(102565, 0) };  // VR: checked
 			return func(this, a_data);
 		}
+
+		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t           states[0x8280];                // 00 - from 40: the cuts on their way, in lockless queues
+		BSNonReentrantSpinLock finalizeDismembermentMapLock;  // 8280
+		std::uint64_t          finalizeDismembermentMap[6];   // 8288 - a hash map by the reference
+		NiPoint3A              refPoseBinormal;               // 82C0
+		NiPoint3A              refPoseTangent;                // 82D0
+		float                  finalCutOffset;                // 82E0
+#else
+		std::uint8_t           states[0x8400];                // 00 - from 80: the cuts on their way, in lockless queues
+		BSNonReentrantSpinLock finalizeDismembermentMapLock;  // 8400
+		std::uint64_t          finalizeDismembermentMap[6];   // 8408 - a hash map by the reference
+		NiPoint3A              refPoseBinormal;               // 8440
+		NiPoint3A              refPoseTangent;                // 8450
+		float                  finalCutOffset;                // 8460
+#endif
 	};
 }

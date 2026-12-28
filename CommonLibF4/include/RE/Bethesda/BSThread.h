@@ -1,6 +1,9 @@
 #pragma once
 
+#include "RE/Bethesda/Atomic.h"
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSSemaphore.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTSingleton.h"
 
 namespace RE
@@ -347,6 +350,19 @@ namespace RE
 		{
 		public:
 			/**
+			 * A function to run, with what it is given.
+			 */
+			struct JobInstance
+			{
+			public:
+				// members
+				void*       function;  // 00
+				void*       data;      // 08
+				const char* name;      // 10
+			};
+			static_assert(sizeof(JobInstance) == 0x18);
+
+			/**
 			 * Runs the list's jobs on a thread, or one of them, until the end or a place where it has to wait. The bits of
 			 * the result say why it stopped.
 			 */
@@ -367,6 +383,26 @@ namespace RE
 				static REL::Relocation<func_t> func{ REL::VariantID(1579633, 2268895, 0x1BD0620) };  // VR: tested
 				return func(this, a_waitFor, a_singleThreaded);
 			}
+
+			// members
+			BSTArray<JobInstance>                   jobs;                   // 00
+			BSTArray<BSTAtomicValue<std::int64_t>>  signalJobCounts;        // 18 - how many jobs each waiting place still waits for
+			BSTArray<BSTAtomicValue<std::int64_t>>  signalJobCountsStatic;  // 30 - the same, as they are when the list starts
+			BSTArray<BSTAtomicValue<std::uint32_t>> stalledJobCounts;       // 48
+			BSFixedString                           name;                   // 60
+			BSEventFlag                             threadSignOffEvent;     // 68
+			std::int64_t                            doneGuards[4];          // 70
+			std::int64_t                            currentJob;             // 90
+			std::int64_t                            threadsSignedUp;        // 98
+			std::int64_t                            version;                // A0
+			std::int64_t*                           waitForGuard;           // A8
+			BSEventFlag*                            eventFlag;              // B0
+			std::uint32_t                           syncCount;              // B8
+			std::uint32_t                           lastSignalJob;          // BC
+			std::uint32_t                           currentDoneGuard;       // C0
+			std::uint32_t                           usedThreads;            // C4
+			std::uint32_t                           flags;                  // C8
+			std::uint8_t                            overallPriority;        // CC
 		};
 
 		/**

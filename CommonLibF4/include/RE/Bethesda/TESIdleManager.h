@@ -4,6 +4,8 @@
 
 namespace RE
 {
+	class TESIdleForm;
+
 	class BGSAction;
 	class TESObjectREFR;
 
@@ -51,5 +53,10 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(574403, 2207277) };  // VR: tested
 			return func(this, a_ref, a_action);
 		}
+
+		// members
+		std::uint64_t          unk00;                // 00
+		std::uint8_t           idleAnimRoots[0x28];  // 08 - a string map: the IDLE_ANIM_ROOT of each behavior graph's name
+		BSTArray<TESIdleForm*> loadedIdles;          // 30
 	};
 }

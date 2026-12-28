@@ -823,6 +823,9 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(1255812, 2227989, 0xD332D0) };  // VR: checked
 			return func(this, a_note, a_args);
 		}
+
+		// members
+		BSTArray<char*> notes;  // 00
 	};
 
 	/**
