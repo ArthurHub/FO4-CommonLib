@@ -323,7 +323,7 @@ namespace RE
 		inline void End()
 		{
 			using func_t = decltype(&End);
-			static REL::Relocation<func_t> func{ REL::VariantID(200894, 2318320, 0x284E950) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(200894, 2318323, 0x284E950) };  // VR: checked
 			return func();
 		}
 

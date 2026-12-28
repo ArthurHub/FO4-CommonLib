@@ -2342,12 +2342,12 @@ namespace RE
 
 		/**
 		 * A place in a cell for the path finding, by a position. The engine's name is MakePathingLocation too; this
-		 * one is ours, to keep the two apart. 1.10.984 and later have it inlined.
+		 * one is ours, to keep the two apart.
 		 */
 		[[nodiscard]] BSPathingLocation MakePathingLocationInCell(const NiPoint3& a_position, TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&Pathing::MakePathingLocationInCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(595941, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(595941, 2212579) };  // VR: tested
 			return func(this, a_position, a_cell);
 		}
 

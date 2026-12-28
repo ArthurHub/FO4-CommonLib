@@ -105,13 +105,12 @@ namespace RE
 		}
 
 		/**
-		 * Sets the camera the group's objects are culled against. Before the first Add. 1.10.984 and later have it
-		 * inlined.
+		 * Sets the camera the group's objects are culled against. Before the first Add.
 		 */
 		void StartAdding(NiCamera* a_camera)
 		{
 			using func_t = decltype(&BSCullingGroup::StartAdding);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1549363, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1549363, 2317633) };  // VR: tested
 			return func(this, a_camera);
 		}
 
