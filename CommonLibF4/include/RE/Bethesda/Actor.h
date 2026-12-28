@@ -3159,7 +3159,11 @@ namespace RE
 			return func(this, a_equipIndex);
 		}
 
-		NiAVObject* GetClosestBone(NiPoint3 a_impactLocation, NiPoint3 a_movementDirection)
+		/**
+		 * The node of the actor's 3D that a ray along a_movementDirection through a_impactLocation hits, else the closest biped
+		 * node within 200 units; null without one. a_impactLocation becomes the point that was hit, or that node's position.
+		 */
+		NiAVObject* GetClosestBone(NiPoint3& a_impactLocation, const NiPoint3& a_movementDirection)
 		{
 			using func_t = decltype(&Actor::GetClosestBone);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1180004, 2230051) };
@@ -3717,7 +3721,11 @@ namespace RE
 			return func(this, a_reloadAll, a_additionalFlags, a_queueReset, a_excludeFlags);
 		}
 
-		void RewardExperience(float a_amount, bool a_direct, TESObjectREFR* a_actionTarget, TESObjectREFR* a_killWeapon)
+		/**
+		 * Adds a_amount to the actor's experience, as it is with a_direct; else its intelligence and its perks change it first.
+		 * The perks see a_actionTarget and a_killWeapon, the weapon's form and not a reference to one. Both may be null.
+		 */
+		void RewardExperience(float a_amount, bool a_direct, TESObjectREFR* a_actionTarget, TESObjectWEAP* a_killWeapon)
 		{
 			using func_t = decltype(&Actor::RewardExperience);
 			static REL::Relocation<func_t> func{ REL::RelocationID(262786, 2230428) };  // VR: tested

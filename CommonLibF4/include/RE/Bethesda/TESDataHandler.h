@@ -532,9 +532,9 @@ namespace RE
 
 		/**
 		 * The cell of a_world (the loaded world when null) that holds a_point, made with NewCell when there is none;
-		 * a_created, when not null, is set when it was made.
+		 * a_created, when not null, is set when it was made. a_point then becomes the cell's corner, at height 0.
 		 */
-		TESObjectCELL* SelectCell(NiPoint3 a_point, bool* a_created, TESWorldSpace* a_world)
+		TESObjectCELL* SelectCell(NiPoint3& a_point, bool* a_created, TESWorldSpace* a_world)
 		{
 			using func_t = decltype(&TESDataHandler::SelectCell);
 			static REL::Relocation<func_t> func{ REL::RelocationID(376601, 2192302) };  // VR: tested

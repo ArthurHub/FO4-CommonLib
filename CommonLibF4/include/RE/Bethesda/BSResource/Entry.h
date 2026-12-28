@@ -63,9 +63,10 @@ namespace RE
 
 			/**
 			 * The demand step: makes a_entry's stream for a_name from rootLocation (GetOrCreateEntryStream) into a_stream when
-			 * the entry's state lets it, and sets a_action. True when the entry was taken for loading.
+			 * the entry's state lets it, and sets a_action. kNone when the entry is taken for loading or loaded already, kNotExist when
+			 * there is no stream for it.
 			 */
-			bool DemandEntryAction(const char* a_name, EntryBase* a_entry, BSTSmartPointer<Stream>& a_stream, RequestAction& a_action, bool a_searchIfNoStream)
+			ErrorCode DemandEntryAction(const char* a_name, EntryBase* a_entry, BSTSmartPointer<Stream>& a_stream, RequestAction& a_action, bool a_searchIfNoStream)
 			{
 				using func_t = decltype(&EntryDBBaseUtil::DemandEntryAction);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1125456, 2269458) };  // VR: checked

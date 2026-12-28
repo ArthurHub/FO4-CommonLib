@@ -318,6 +318,29 @@ namespace RE
 		{};
 		static_assert(sizeof(IndexBuffer) == 0x50);
 
+		/**
+		 * A buffer of equal elements that shaders read and write. BSD3DResourceCreator's thread fills it in; until pendingRequests is
+		 * 0 its D3D objects aren't there, and who needs them waits for requestEventToWait.
+		 */
+		struct StructuredBuffer
+		{
+		public:
+			// members
+			REX::W32::ID3D11Buffer*              buffer;              // 00
+			REX::W32::ID3D11ShaderResourceView*  shaderResource;      // 08
+			REX::W32::ID3D11UnorderedAccessView* unorderedAccess;     // 10 - only when it is asked for
+			REX::W32::ID3D11Buffer*              readBackBuffer;      // 18 - a copy the CPU can read, only when it is asked for
+			REX::W32::ID3D11Query*               query;               // 20 - ends when the copy for the CPU is done
+			BSEventFlag*                         requestEventToWait;  // 28
+			BSTAtomicValue<std::uint32_t>        pendingRequests;     // 30
+			std::uint32_t                        elementCount;        // 34
+			std::uint32_t                        refCount;            // 38
+			std::uint32_t                        pad3C;               // 3C
+		};
+		static_assert(sizeof(StructuredBuffer) == 0x40);
+		static_assert(offsetof(StructuredBuffer, requestEventToWait) == 0x28);
+		static_assert(offsetof(StructuredBuffer, elementCount) == 0x34);
+
 		class ConstantGroup
 		{
 		public:
@@ -903,9 +926,10 @@ namespace RE
 			}
 
 			/**
-			 * Copies a_count elements of a_stride bytes into a structured buffer; 0 for a_count takes the buffer's own.
+			 * Copies a_count elements of a_stride bytes into a_buffer, after waiting for its pending requests; 0 for a_count takes the
+			 * buffer's own.
 			 */
-			void UpdateStructuredBuffer(Buffer* a_buffer, const void* a_data, std::uint32_t a_stride, std::uint32_t a_count)
+			void UpdateStructuredBuffer(StructuredBuffer* a_buffer, const void* a_data, std::uint32_t a_stride, std::uint32_t a_count)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::UpdateStructuredBuffer);
 				static REL::Relocation<func_t> func{ REL::RelocationID(402301, 2276904) };  // VR: checked
