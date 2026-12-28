@@ -5459,7 +5459,7 @@ namespace RE
 		void AddWeaponBlood(float a_damage, HitData& a_hit, Actor* a_target)
 		{
 			using func_t = decltype(&Actor::AddWeaponBlood);
-			static REL::Relocation<func_t> func{ REL::VariantID(1465002, 2230118, 0xDF6B10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1465002, 2230118, 0xDF6B10) };  // VR: tested
 			return func(this, a_damage, a_hit, a_target);
 		}
 
@@ -5657,7 +5657,7 @@ namespace RE
 		[[nodiscard]] static Actor* FindActorOwner(TESFaction* a_faction)
 		{
 			using func_t = decltype(&Actor::FindActorOwner);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1336304, 2229577) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1336304, 2229577) };  // VR: tested
 			return func(a_faction);
 		}
 
@@ -5831,7 +5831,7 @@ namespace RE
 		[[nodiscard]] bool IsRefractive()
 		{
 			using func_t = decltype(&Actor::IsRefractive);
-			static REL::Relocation<func_t> func{ REL::RelocationID(660780, 2231259) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(660780, 2231259) };  // VR: tested
 			return func(this);
 		}
 

@@ -39,7 +39,7 @@ namespace RE
 		static std::uint32_t SaveBinary(NiStream& a_stream, const void* a_object, const hkClass& a_class)
 		{
 			using func_t = decltype(&bhkStream::SaveBinary);
-			static REL::Relocation<func_t> func{ REL::VariantID(1567933, 2278473, 0x1E42D20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1567933, 2278473, 0x1E42D20) };  // VR: tested
 			return func(a_stream, a_object, a_class);
 		}
 

@@ -306,7 +306,7 @@ namespace RE
 		static void SetLoadedRange(const REX::W32::RECT& a_range)
 		{
 			using func_t = decltype(&BSShaderManager::SetLoadedRange);
-			static REL::Relocation<func_t> func{ REL::VariantID(864616, 2316561, 0x27AE360) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(864616, 2316561, 0x27AE360) };  // VR: tested
 			return func(a_range);
 		}
 

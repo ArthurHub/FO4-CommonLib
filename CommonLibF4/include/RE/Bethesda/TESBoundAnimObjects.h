@@ -264,7 +264,7 @@ namespace RE
 		void HandlePlayerTeleport(const ObjectRefHandle& a_door)
 		{
 			using func_t = decltype(&TESObjectDOOR::HandlePlayerTeleport);
-			static REL::Relocation<func_t> func{ REL::RelocationID(232839, 2198691) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(232839, 2198691) };  // VR: tested
 			return func(this, a_door);
 		}
 

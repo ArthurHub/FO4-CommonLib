@@ -100,7 +100,7 @@ namespace RE
 		inline void RadioFile(std::uint32_t a_sceneID, TESObjectREFR& a_transmitter, BSSoundHandle& a_handle, const BSResource::ID& a_file, const char* a_path)
 		{
 			using func_t = decltype(&RadioFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(822534, 2227677) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(822534, 2227677) };  // VR: tested
 			return func(a_sceneID, a_transmitter, a_handle, a_file, a_path);
 		}
 	}
@@ -1000,7 +1000,7 @@ namespace RE
 				return native(a_vm, a_stackID, a_actor, a_action, a_target);
 			}
 			using func_t = decltype(&PlayIdleAction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1451490, 2251634) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1451490, 2251634) };  // VR: tested
 			return func(a_actor, a_action, a_target, a_vm, a_stackID);
 		}
 
@@ -1010,7 +1010,7 @@ namespace RE
 		inline void mem_ObjectReference_Say(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESObjectREFR* a_self, TESTopic* a_topic, Actor* a_speakAs, bool a_speakInPlayersHead, TESObjectREFR* a_target)
 		{
 			using func_t = decltype(&mem_ObjectReference_Say);
-			static REL::Relocation<func_t> func{ REL::VariantID(19872, 2253528, 0x1493450) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(19872, 2253528, 0x1493450) };  // VR: tested
 			return func(a_vm, a_stackID, a_self, a_topic, a_speakAs, a_speakInPlayersHead, a_target);
 		}
 
@@ -1030,7 +1030,7 @@ namespace RE
 		inline void mem_Actor_SendAssaultAlarm(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, Actor* a_self)
 		{
 			using func_t = decltype(&mem_Actor_SendAssaultAlarm);
-			static REL::Relocation<func_t> func{ REL::VariantID(308040, 2251635, 0x140F250) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(308040, 2251635, 0x140F250) };  // VR: tested
 			return func(a_vm, a_stackID, a_self);
 		}
 

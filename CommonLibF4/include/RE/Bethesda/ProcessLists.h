@@ -246,7 +246,7 @@ namespace RE
 		[[nodiscard]] bool IsCrimeinGlobalCrimeList(Actor* a_target, Actor* a_criminal, Actor* a_witness, PackageNS::CRIME_TYPE a_type, TESForm* a_unused, std::uint32_t a_crimeNumber)
 		{
 			using func_t = decltype(&ProcessLists::IsCrimeinGlobalCrimeList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1212647, 2234061) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1212647, 2234061) };  // VR: tested
 			return func(this, a_target, a_criminal, a_witness, a_type, a_unused, a_crimeNumber);
 		}
 

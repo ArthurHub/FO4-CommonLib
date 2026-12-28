@@ -1361,7 +1361,7 @@ namespace RE
 		void OnExperienceModified(float a_before, float a_added)
 		{
 			using func_t = decltype(&PlayerCharacter::OnExperienceModified);
-			static REL::Relocation<func_t> func{ REL::RelocationID(569508, 2233291) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(569508, 2233291) };  // VR: tested
 			return func(this, a_before, a_added);
 		}
 
@@ -1428,7 +1428,7 @@ namespace RE
 		void StartGrabObjectVR(std::uint32_t a_hand)
 		{
 			using func_t = decltype(&PlayerCharacter::StartGrabObjectVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF18EE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF18EE0) };  // VR: tested
 			return func(this, a_hand);
 		}
 
@@ -1438,7 +1438,7 @@ namespace RE
 		[[nodiscard]] bool CreateHandMouseSpring(std::uint32_t a_hand, TESObjectREFR* a_ref, GrabbingType a_type, float a_distance, NiAVObject* a_object, const NiPoint3& a_point)
 		{
 			using func_t = decltype(&PlayerCharacter::CreateHandMouseSpring);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF19250) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF19250) };  // VR: tested
 			return func(this, a_hand, a_ref, a_type, a_distance, a_object, a_point);
 		}
 
@@ -2098,7 +2098,7 @@ namespace RE
 		[[nodiscard]] BGSPickPocket* ctor(TESObjectREFR* a_victim, std::uint32_t a_value)
 		{
 			using func_t = decltype(&BGSPickPocket::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(601363, 2214046) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(601363, 2214046) };  // VR: tested
 			return func(this, a_victim, a_value);
 		}
 

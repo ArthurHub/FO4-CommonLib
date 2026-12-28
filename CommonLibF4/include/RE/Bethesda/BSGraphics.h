@@ -1682,7 +1682,7 @@ namespace RE
 			void SetPerFrameConstants()
 			{
 				using func_t = decltype(&Renderer::SetPerFrameConstants);
-				static REL::Relocation<func_t> func{ REL::VariantID(1434298, 2276957, 0x1D93910) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1434298, 2276957, 0x1D93910) };  // VR: tested
 				return func(this);
 			}
 

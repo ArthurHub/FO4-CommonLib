@@ -1559,7 +1559,7 @@ namespace RE
 		[[nodiscard]] inline bool CanScrapPlacementRef(TESObjectREFR* a_workshop, TESObjectREFR* a_item, bool a_notSelectable)
 		{
 			using func_t = decltype(&CanScrapPlacementRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(552874, 2195191) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(552874, 2195191) };  // VR: tested
 			return func(a_workshop, a_item, a_notSelectable);
 		}
 
@@ -1923,7 +1923,7 @@ namespace RE
 		[[nodiscard]] inline bool IsResourceObject(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&IsResourceObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1186896, 2194917) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1186896, 2194917) };  // VR: tested
 			return func(a_ref);
 		}
 
@@ -1933,7 +1933,7 @@ namespace RE
 		[[nodiscard]] inline bool HaveSharedPowerGrid(TESObjectREFR& a_first, TESObjectREFR& a_second)
 		{
 			using func_t = decltype(&HaveSharedPowerGrid);
-			static REL::Relocation<func_t> func{ REL::RelocationID(423908, 2194925) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(423908, 2194925) };  // VR: tested
 			return func(a_first, a_second);
 		}
 
@@ -1944,7 +1944,7 @@ namespace RE
 		[[nodiscard]] inline bool ItemCanBeMoved(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&ItemCanBeMoved);
-			static REL::Relocation<func_t> func{ REL::RelocationID(956033, 2195165) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(956033, 2195165) };  // VR: tested
 			return func(a_ref);
 		}
 	}

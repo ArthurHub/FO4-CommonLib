@@ -238,7 +238,7 @@ namespace RE
 		void RemoveObject(BSFadeNode* a_object, bool a_fromPortalGraph, bool a_immediate)
 		{
 			using func_t = decltype(&ShadowSceneNode::RemoveObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1286835, 2317471) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1286835, 2317471) };  // VR: tested
 			return func(this, a_object, a_fromPortalGraph, a_immediate);
 		}
 

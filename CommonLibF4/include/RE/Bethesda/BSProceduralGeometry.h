@@ -108,7 +108,7 @@ namespace RE::BSProceduralGeometry::BendableSpline
 	inline void CreateInstance(NiNode* a_parent, const GenerationParams& a_params, const BSBezierCurve& a_curve, BSTextureSet* a_textures, bool a_unk5, bool a_sway)
 	{
 		using func_t = void (*)(NiNode*, const GenerationParams&, const BSBezierCurve&, BSTextureSet*, bool, bool);
-		static REL::Relocation<func_t> func{ REL::RelocationID(43181, 2276108) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(43181, 2276108) };  // VR: tested
 		return func(a_parent, a_params, a_curve, a_textures, a_unk5, a_sway);
 	}
 

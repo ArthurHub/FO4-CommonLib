@@ -96,7 +96,7 @@ namespace RE
 			void SelectPart(std::uint32_t a_index)
 			{
 				using func_t = decltype(&VatsMenuObj::SelectPart);
-				static REL::Relocation<func_t> func{ REL::VariantID(1376525, 2224746, 0xBEEBA0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1376525, 2224746, 0xBEEBA0) };  // VR: tested
 				return func(this, a_index);
 			}
 
@@ -146,7 +146,7 @@ namespace RE
 			void SelectTargetVR(const NiPointer<TESObjectREFR>& a_target)
 			{
 				using func_t = decltype(&VatsMenuObj::SelectTargetVR);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xBF0570) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xBF0570) };  // VR: tested
 				return func(this, a_target);
 			}
 

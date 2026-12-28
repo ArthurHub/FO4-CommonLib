@@ -172,7 +172,7 @@ namespace RE
 		[[nodiscard]] NiShadeProperty* QShaderProperty()
 		{
 			using func_t = decltype(&BSGeometry::QShaderProperty);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1286348, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1286348, 0) };  // VR: tested
 			return func(this);
 		}
 
