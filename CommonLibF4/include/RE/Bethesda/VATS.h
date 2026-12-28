@@ -70,13 +70,13 @@ namespace RE
 
 		/**
 		 * Adds a_amount points to the player's critical meter, which fVATSCriticalChargeLimit (100) fill: a full one becomes a banked critical while there is room, and
-		 * a perk may give another.
+		 * a perk may give another. a_fill leaves the meter full whatever the amount; when the amount alone fills it, one more is banked.
 		 */
-		inline void IncreaseCriticalCharge(float a_amount, bool a_showMessage)
+		inline void IncreaseCriticalCharge(float a_amount, bool a_fill)
 		{
 			using func_t = decltype(&IncreaseCriticalCharge);
 			static REL::Relocation<func_t> func{ REL::VariantID(211103, 2237283, 0x106AFB0) };  // VR: tested
-			return func(a_amount, a_showMessage);
+			return func(a_amount, a_fill);
 		}
 
 		/**

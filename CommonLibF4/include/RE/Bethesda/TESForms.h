@@ -5041,14 +5041,15 @@ namespace RE
 		static_assert(sizeof(IMPACT_DATA_DATA) == 0x18);
 
 		/**
-		 * The unit vector an impact's effect points along: the surface's normal, the way the shot came, or its
-		 * reflection. a_noDirection makes it the normal. 1.10.984 and later have it inlined.
+		 * The unit vector an impact's effect points along: the surface's normal, back along the way the shot came, or the shot's
+		 * reflection. a_direction is the way the shot flies; for the back face the last two are that way on. 1.10.984 and later have it
+		 * inlined.
 		 */
-		static void CalculateOrientationVector(ORIENTATION a_orientation, const NiPoint3A& a_normal, const NiPoint3A& a_direction, bool a_noDirection, NiPoint3A& a_result)
+		static void CalculateOrientationVector(ORIENTATION a_orientation, const NiPoint3A& a_direction, const NiPoint3A& a_normal, bool a_backFace, NiPoint3A& a_result)
 		{
 			using func_t = decltype(&BGSImpactData::CalculateOrientationVector);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1081454, 0) };  // VR: tested
-			return func(a_orientation, a_normal, a_direction, a_noDirection, a_result);
+			return func(a_orientation, a_direction, a_normal, a_backFace, a_result);
 		}
 
 		// members
@@ -6357,7 +6358,7 @@ namespace RE
 		}
 
 		/**
-		 * The middle of the scene's actors, by their bounds; a_withPlayer counts the player in.
+		 * The middle of the scene's actors, by their bounds. The player is never counted: the engine doesn't read a_withPlayer.
 		 */
 		[[nodiscard]] NiPoint3 FindSceneCenterPoint(bool a_withPlayer)
 		{

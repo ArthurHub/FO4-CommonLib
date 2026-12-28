@@ -1899,13 +1899,13 @@ namespace RE
 
 		/**
 		 * Catches a_actor up on the packages it should have run while it was unloaded, and puts it where the last of them left it.
-		 * a_skipCurrent leaves out the package it has now. Nothing for an actor with 3D.
+		 * a_endCurrent ends the package it has (PackageDone) before each of them. Nothing for an actor with 3D.
 		 */
-		void UpdateMissedPackages(Actor* a_actor, bool a_skipCurrent)
+		void UpdateMissedPackages(Actor* a_actor, bool a_endCurrent)
 		{
 			using func_t = decltype(&AIProcess::UpdateMissedPackages);
 			static REL::Relocation<func_t> func{ REL::RelocationID(415459, 2231535) };  // VR: tested
-			return func(this, a_actor, a_skipCurrent);
+			return func(this, a_actor, a_endCurrent);
 		}
 
 		/**

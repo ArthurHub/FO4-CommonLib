@@ -79,14 +79,14 @@ namespace RE
 		}
 
 		/**
-		 * The node of the bone at a_index in transforms; when it has none, makes it (and its parents' first) and
-		 * sets a_created.
+		 * The node of the bone at a_index in transforms; when it has none, makes it (and its parents' first).
+		 * True in a_deferAttach leaves the first node that is made without its parent, marks the bone and the tree for it, and is cleared.
 		 */
-		NiNode* GetOrCreateBoneNode(std::int32_t a_index, bool& a_created)
+		NiNode* GetOrCreateBoneNode(std::int32_t a_index, bool& a_deferAttach)
 		{
 			using func_t = decltype(&BSFlattenedBoneTree::GetOrCreateBoneNode);
 			static REL::Relocation<func_t> func{ REL::RelocationID(986026, 2270070) };  // VR: tested
-			return func(this, a_index, a_created);
+			return func(this, a_index, a_deferAttach);
 		}
 
 		// The index of the named bone in transforms, or -1.

@@ -108,13 +108,13 @@ namespace RE
 		}
 
 		/**
-		 * The block of distant land that shows a point, null outside the worldspace's.
+		 * The block of distant land that shows a point, null outside the worldspace's. a_allowMapChunk takes the map's block too.
 		 */
-		[[nodiscard]] BGSTerrainChunk* GetChunkForPoint(const NiPoint3& a_point, bool a_loadedOnly)
+		[[nodiscard]] BGSTerrainChunk* GetChunkForPoint(const NiPoint3& a_point, bool a_allowMapChunk)
 		{
 			using func_t = decltype(&BGSTerrainManager::GetChunkForPoint);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1419817, 2213608) };  // VR: tested
-			return func(this, a_point, a_loadedOnly);
+			return func(this, a_point, a_allowMapChunk);
 		}
 
 		/**
@@ -251,13 +251,13 @@ namespace RE
 		}
 
 		/**
-		 * The block of land that shows a point: this square's or one below it.
+		 * The block of land that shows a point: this square's or one below it. a_allowMapChunk takes the square's block for the map too.
 		 */
-		[[nodiscard]] BGSTerrainChunk* GetChunkForPoint(const NiPoint3& a_point, bool a_loadedOnly)
+		[[nodiscard]] BGSTerrainChunk* GetChunkForPoint(const NiPoint3& a_point, bool a_allowMapChunk)
 		{
 			using func_t = decltype(&BGSTerrainNode::GetChunkForPoint);
 			static REL::Relocation<func_t> func{ REL::RelocationID(822597, 2213661) };  // VR: tested
-			return func(this, a_point, a_loadedOnly);
+			return func(this, a_point, a_allowMapChunk);
 		}
 
 		/**

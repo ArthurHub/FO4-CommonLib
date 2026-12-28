@@ -984,12 +984,12 @@ namespace RE
 
 		[[nodiscard]] NiNode* GetRoot() const { return root; }
 
-		// Takes one slot's 3D off and empties it, as unequipping does.
-		void RemovePart(BIPOBJECT* a_part, bool a_updateGraph)
+		// Takes one slot's 3D off and empties it, as unequipping does. a_queueDetach leaves the detach of the 3D to the task queue.
+		void RemovePart(BIPOBJECT* a_part, bool a_queueDetach)
 		{
 			using func_t = decltype(&BipedAnim::RemovePart);
 			static REL::Relocation<func_t> func{ REL::RelocationID(575576, 2194342) };  // VR: tested
-			return func(this, a_part, a_updateGraph);
+			return func(this, a_part, a_queueDetach);
 		}
 
 		// Takes a piece of a biped's 3D out of the scene.
@@ -1030,13 +1030,14 @@ namespace RE
 		}
 
 		/**
-		 * Hides or shows the segments of a skinned part that the armour in other slots covers.
+		 * Hides or shows the segments of a skinned part that the armour in other slots covers. a_firstPerson: the first-person model's part,
+		 * for which the race's first-person slots count.
 		 */
-		void HideShowSkinParts(BSTriShape* a_skin, BIPED_OBJECT a_slot, bool a_hide)
+		void HideShowSkinParts(BSTriShape* a_skin, BIPED_OBJECT a_slot, bool a_firstPerson)
 		{
 			using func_t = decltype(&BipedAnim::HideShowSkinParts);
 			static REL::Relocation<func_t> func{ REL::RelocationID(580514, 2194385) };  // VR: tested
-			return func(this, a_skin, a_slot, a_hide);
+			return func(this, a_skin, a_slot, a_firstPerson);
 		}
 
 		/**
@@ -3422,13 +3423,14 @@ namespace RE
 		}
 
 		/**
-		 * Adds what leveled lists have picked to the reference's inventory.
+		 * Adds what leveled lists have picked to the reference's inventory. a_leveledItemID is the list's form ID, which is kept with each
+		 * item; with an outfit it isn't read.
 		 */
-		void AddObjectsAsLeveledItem(BSScrapArray<CALCED_OBJECT>& a_objects, std::int32_t a_count, BGSOutfit* a_outfit)
+		void AddObjectsAsLeveledItem(BSScrapArray<CALCED_OBJECT>& a_objects, std::int32_t a_leveledItemID, BGSOutfit* a_outfit)
 		{
 			using func_t = decltype(&TESObjectREFR::AddObjectsAsLeveledItem);
 			static REL::Relocation<func_t> func{ REL::RelocationID(44391, 2200957) };  // VR: tested
-			return func(this, a_objects, a_count, a_outfit);
+			return func(this, a_objects, a_leveledItemID, a_outfit);
 		}
 
 		/**
@@ -3847,13 +3849,14 @@ namespace RE
 		}
 
 		/**
-		 * Whether nothing stands between an explosion and a target. a_hit gets the place that stopped the ray.
+		 * Whether nothing stands between an explosion and a target. a_normal is that of the surface it went off at, which the ray starts a
+		 * little off; it is only read.
 		 */
-		[[nodiscard]] static bool RunLOSPick(Explosion* a_explosion, const NiPoint3A& a_from, TESObjectREFR* a_target, const NiPoint3A& a_to, NiPoint3A& a_hit, ObjectRefHandle a_ignored)
+		[[nodiscard]] static bool RunLOSPick(Explosion* a_explosion, const NiPoint3A& a_from, TESObjectREFR* a_target, const NiPoint3A& a_to, NiPoint3A& a_normal, ObjectRefHandle a_ignored)
 		{
 			using func_t = decltype(&Explosion::RunLOSPick);
 			static REL::Relocation<func_t> func{ REL::RelocationID(456775, 2236667) };  // VR: tested
-			return func(a_explosion, a_from, a_target, a_to, a_hit, a_ignored);
+			return func(a_explosion, a_from, a_target, a_to, a_normal, a_ignored);
 		}
 
 		/**

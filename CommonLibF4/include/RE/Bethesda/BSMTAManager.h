@@ -182,13 +182,14 @@ namespace RE
 		}
 
 		/**
-		 * Draws the passes of one of the 13 pass groups, in the order they came in. FO4VR draws another way.
+		 * Draws the passes of one of the 13 pass groups, in the order they came in. a_geometryGroup is the
+		 * geometry group whose command buffers are used, 0xFFFFFFFF for none. FO4VR draws another way.
 		 */
-		void RenderBatches(std::int32_t a_group, bool a_alphaTest, std::uint32_t a_flags)
+		void RenderBatches(std::int32_t a_group, bool a_alphaTest, std::uint32_t a_geometryGroup)
 		{
 			using func_t = decltype(&BSBatchRenderer::RenderBatches);
 			static REL::Relocation<func_t> func{ REL::VariantID(1083446, 2318697, 0) };  // VR: broken (VR has none)
-			return func(this, a_group, a_alphaTest, a_flags);
+			return func(this, a_group, a_alphaTest, a_geometryGroup);
 		}
 
 		/**

@@ -26,11 +26,11 @@ namespace RE
 			/**
 			 * Keeps a script's stack until a quest's stage is done. False when it is done already.
 			 */
-			[[nodiscard]] bool WaitForQuestStage(std::uint32_t a_stackID, std::uint32_t a_questID, std::uint32_t a_stage, BSScript::IVirtualMachine* a_vm)
+			[[nodiscard]] bool WaitForQuestStage(std::uint32_t a_questID, std::uint32_t a_stage, std::uint32_t a_stackID, BSScript::IVirtualMachine* a_vm)
 			{
 				using func_t = decltype(&QuestCallbackMgr::WaitForQuestStage);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1302675, 2250898) };  // VR: tested
-				return func(this, a_stackID, a_questID, a_stage, a_vm);
+				return func(this, a_questID, a_stage, a_stackID, a_vm);
 			}
 
 			/**

@@ -96,11 +96,11 @@ namespace RE
 			 * Queues a prefetch of a_size bytes at a_offset of a_file (its path a_id) at a_priority. 1.10.984 and 1.11.x
 			 * have no function of their own: there BSSystemFileStreamer::RequestAt holds it.
 			 */
-			bool RequestAt(BSSystemFile* a_file, ID& a_id, std::uint64_t a_offset, std::uint64_t a_size, std::uint32_t a_priority, BSEventFlag* a_event)
+			bool RequestAt(BSSystemFile* a_file, ID& a_id, std::uint64_t a_size, std::uint64_t a_offset, std::uint32_t a_priority, BSEventFlag* a_event)
 			{
 				using func_t = decltype(&Streamer::RequestAt);
 				static REL::Relocation<func_t> func{ REL::RelocationID(366945, 0) };  // VR: tested
-				return func(this, a_file, a_id, a_offset, a_size, a_priority, a_event);
+				return func(this, a_file, a_id, a_size, a_offset, a_priority, a_event);
 			}
 
 			/**

@@ -189,13 +189,14 @@ namespace RE
 		}
 
 		/**
-		 * Draws one pass group of the accumulator's batches (BSBatchRenderer::RenderBatches). FO4VR draws another way.
+		 * Draws one pass group of the accumulator's batches (BSBatchRenderer::RenderBatches), or of the geometry group
+		 * a_geometryGroup's unless that is 0xFFFFFFFF. FO4VR draws another way.
 		 */
-		void RenderBatches(std::int32_t a_group, bool a_alphaTest, std::uint32_t a_flags)
+		void RenderBatches(std::int32_t a_group, bool a_alphaTest, std::uint32_t a_geometryGroup)
 		{
 			using func_t = decltype(&BSShaderAccumulator::RenderBatches);
 			static REL::Relocation<func_t> func{ REL::VariantID(1048494, 2317894, 0) };  // VR: broken (other arguments there)
-			return func(this, a_group, a_alphaTest, a_flags);
+			return func(this, a_group, a_alphaTest, a_geometryGroup);
 		}
 
 		/**
@@ -420,13 +421,14 @@ namespace RE
 		}
 
 		/**
-		 * Draws one pass group of the accumulator's batches (BSBatchRenderer::RenderBatches). FO4VR draws another way.
+		 * Draws one pass group of the accumulator's batches (BSBatchRenderer::RenderBatches), or of the geometry group
+		 * a_geometryGroup's unless that is 0xFFFFFFFF. FO4VR draws another way.
 		 */
-		void RenderBatches(std::int32_t a_group, bool a_alphaTest, std::uint32_t a_flags)
+		void RenderBatches(std::int32_t a_group, bool a_alphaTest, std::uint32_t a_geometryGroup)
 		{
 			using func_t = decltype(&BSShaderAccumulator::RenderBatches);
 			static REL::Relocation<func_t> func{ REL::VariantID(1048494, 2317894, 0) };  // VR: broken (other arguments there)
-			return func(this, a_group, a_alphaTest, a_flags);
+			return func(this, a_group, a_alphaTest, a_geometryGroup);
 		}
 
 		/**
