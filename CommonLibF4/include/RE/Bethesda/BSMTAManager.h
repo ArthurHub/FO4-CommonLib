@@ -8,6 +8,8 @@
 
 namespace RE
 {
+	class BSShaderMaterial;
+
 	class BSShader;
 
 	class BSShaderAccumulator;
@@ -241,6 +243,45 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(481249, 2318733, 0) };  // VR: broken (VR has none)
 			return func(this, a_group, a_pass, a_passGroup);
 		}
+
+		/**
+		 * Adds a pass' command buffer to those of its pass in a group, which it makes or empties for this frame first. What finds no room
+		 * is left out. The arguments but a_commandBuffer are GetCommandBufferPasses'. The game calls it on every flat version.
+		 */
+		void UpdateCommandBufferPasses(std::uint32_t a_group, std::uint32_t a_pass, std::byte* a_commandBuffer, PassGroup* a_passGroup)
+		{
+			using func_t = decltype(&BSBatchRenderer::UpdateCommandBufferPasses);
+			static REL::Relocation<func_t> func{ REL::VariantID(336069, 2318732, 0) };  // VR: broken (VR has none)
+			return func(this, a_group, a_pass, a_commandBuffer, a_passGroup);
+		}
+
+		/**
+		 * The shader whose technique is set now, null after EndCurrentPass. A draw of one's own puts these three back as they were. FO4VR
+		 * keeps them in the draw state.
+		 */
+		[[nodiscard]] static BSShader*& GetCurrentShader()
+		{
+			static REL::Relocation<BSShader**> data{ REL::VariantID(631319, 2713106, 0) };  // VR: broken (VR has none)
+			return *data;
+		}
+
+		/**
+		 * The technique that is set now.
+		 */
+		[[nodiscard]] static std::uint32_t& GetCurrentTechnique()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(850419, 2713107, 0) };  // VR: broken (VR has none)
+			return *data;
+		}
+
+		/**
+		 * The material that is set now.
+		 */
+		[[nodiscard]] static const BSShaderMaterial*& GetCurrentMaterial()
+		{
+			static REL::Relocation<const BSShaderMaterial**> data{ REL::VariantID(1069742, 2713109, 0) };  // VR: broken (VR has none)
+			return *data;
+		}
 	};
 	static_assert(sizeof(BSBatchRenderer) == 0x480);
 
@@ -355,6 +396,15 @@ namespace RE
 			using func_t = decltype(&StartAccumulation);
 			static REL::Relocation<func_t> func{ REL::VariantID(312795, 2318473, 0x28755C0) };  // VR: checked
 			return func(a_accumulator);
+		}
+
+		/**
+		 * How far the threaded registration is. kIdle outside of BSCullingGroup::AccumulatePasses.
+		 */
+		[[nodiscard]] inline MODE& GetMode()
+		{
+			static REL::Relocation<MODE*> data{ REL::RelocationID(181368, 2712965) };  // VR: checked
+			return *data;
 		}
 	}
 }

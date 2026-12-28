@@ -5,6 +5,7 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTMessageQueue.h"
 #include "RE/Bethesda/BSTTuple.h"
+#include "RE/NetImmerse/NiPoint.h"
 
 namespace RE
 {
@@ -46,6 +47,24 @@ namespace RE
 			using func_t = decltype(&TextureUpdateStage::StartOver);
 			static REL::Relocation<func_t> func{ REL::RelocationID(812159, 2229526) };  // VR: checked
 			return func();
+		}
+
+		/**
+		 * The place this round measures textures' distance from: the player's, taken by StartOver.
+		 */
+		[[nodiscard]] static NiPoint3& GetCenter()
+		{
+			static REL::Relocation<NiPoint3*> data{ REL::RelocationID(1091111, 2698360) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * How far from GetCenter, in game units, a texture loses its first mip and its second.
+		 */
+		[[nodiscard]] static std::span<float, 2> GetDegradeDistances()
+		{
+			static REL::Relocation<float(*)[2]> data{ REL::RelocationID(306844, 2698341) };  // VR: checked
+			return *data;
 		}
 	};
 	static_assert(sizeof(TextureUpdateStage) == 0x8);
@@ -133,6 +152,24 @@ namespace RE
 			using func_t = decltype(&Main::WorldRootCamera);
 			static REL::Relocation<func_t> func{ REL::RelocationID(384264, 2228956) };
 			return func();
+		}
+
+		/**
+		 * The node the sky's 3D is under.
+		 */
+		[[nodiscard]] static NiNode* GetSkyRoot()
+		{
+			static REL::Relocation<NiNode**> node{ REL::RelocationID(1227780, 2698068) };  // VR: checked
+			return *node;
+		}
+
+		/**
+		 * The node the weather's 3D, the rain and the snow, is under.
+		 */
+		[[nodiscard]] static NiNode* GetWeatherRoot()
+		{
+			static REL::Relocation<NiNode**> node{ REL::RelocationID(1447023, 2698069) };  // VR: checked
+			return *node;
 		}
 
 		// The root of everything drawn in the world, whose camera is WorldRootCamera.

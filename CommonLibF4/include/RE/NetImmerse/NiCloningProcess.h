@@ -17,6 +17,24 @@ namespace RE
 			kCopyUnique,
 		};
 
+		/**
+		 * The copyType the engine's own clones take. TES' constructor sets it, to kCopyExact.
+		 */
+		[[nodiscard]] static CopyType& GetDefaultCopyType()
+		{
+			static REL::Relocation<CopyType*> data{ REL::RelocationID(895701, 2703475) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The appendChar the engine's own clones take.
+		 */
+		[[nodiscard]] static char& GetDefaultAppendChar()
+		{
+			static REL::Relocation<char*> data{ REL::RelocationID(1412389, 2666440) };  // VR: checked
+			return *data;
+		}
+
 		// members - defaults as the engine's own clones use them
 		BSTHashMap<NiObject*, NiObject*>      cloneMap;                          // 00
 		BSTHashMap<NiObject*, bool>           processMap;                        // 30

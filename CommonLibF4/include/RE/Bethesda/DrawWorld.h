@@ -701,6 +701,35 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(1138818, 2318289, 0x2841BE0) };  // VR: tested
 			return func(a_process, a_group, a_noShadowGroup, a_occlusionGroup, a_roomGroups, a_excludeRooms);
 		}
+
+		/**
+		 * Whether the frame draws NVIDIA's HBAO in place of the game's own ambient occlusion: bEnable:NVHBAO while the game runs. The
+		 * Interface's 3D is drawn with it off. FO4VR has none.
+		 */
+		[[nodiscard]] inline bool& GetHBAOEnabled()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(713655, 2666641, 0) };  // VR: broken (VR has none)
+			return *data;
+		}
+
+		/**
+		 * Whether the ambient occlusion's shaders run beside the frame's other work. The Interface's 3D is drawn with it off. FO4VR has
+		 * none.
+		 */
+		[[nodiscard]] inline bool& GetAsyncAOEnabled()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(1194431, 2712999, 0) };  // VR: broken (VR has none)
+			return *data;
+		}
+
+		/**
+		 * The culling group the sun's shadows are gathered with: what BSShadowDirectionalLight::AccumulateFromLists is given.
+		 */
+		[[nodiscard]] inline BSCullingGroup* GetSunShadowCullingGroup()
+		{
+			static REL::Relocation<BSCullingGroup*> data{ REL::RelocationID(1117782, 2677980, 1117782, 4784648) };  // VR: checked
+			return data.get();
+		}
 	}
 
 	/**
