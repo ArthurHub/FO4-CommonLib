@@ -3844,7 +3844,7 @@ namespace RE
 		void CreateLight()
 		{
 			using func_t = decltype(&Explosion::CreateLight);
-			static REL::Relocation<func_t> func{ REL::VariantID(360666, 2236672, 0x1034440) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(360666, 2236672, 0x1034440) };  // VR: checked
 			return func(this);
 		}
 

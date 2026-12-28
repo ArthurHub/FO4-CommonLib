@@ -1937,7 +1937,7 @@ namespace RE
 		void ClearSyncedXPUpdate()
 		{
 			using func_t = decltype(&HUDNotificationsModel::ClearSyncedXPUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(449586, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(449586, 0) };  // VR: checked
 			return func(this);
 		}
 
@@ -1947,7 +1947,7 @@ namespace RE
 		[[nodiscard]] bool IsExperienceMeterDoneShowingSyncedXP(XPChangeData& a_data)
 		{
 			using func_t = decltype(&HUDNotificationsModel::IsExperienceMeterDoneShowingSyncedXP);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1566176, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1566176, 0) };  // VR: checked
 			return func(this, a_data);
 		}
 
@@ -1967,7 +1967,7 @@ namespace RE
 		void SetSyncedXPUpdate(XPChangeData& a_data, std::uint32_t a_milliseconds)
 		{
 			using func_t = decltype(&HUDNotificationsModel::SetSyncedXPUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(543361, 0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(543361, 0) };  // VR: checked
 			return func(this, a_data, a_milliseconds);
 		}
 
@@ -1998,7 +1998,7 @@ namespace RE
 		void UpdateLocationVignette()
 		{
 			using func_t = decltype(&HUDNotificationsModel::UpdateLocationVignette);
-			static REL::Relocation<func_t> func{ REL::RelocationID(307644, 2221151) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(307644, 2221151) };  // VR: checked
 			return func(this);
 		}
 

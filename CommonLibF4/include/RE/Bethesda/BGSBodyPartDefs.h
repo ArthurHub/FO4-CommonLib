@@ -93,7 +93,7 @@ namespace RE
 		[[nodiscard]] bool DoCut(DismemberState& a_state, NiPointer<NiNode>& a_limb)
 		{
 			using func_t = decltype(&BGSDismembermentManager::DoCut);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1477377, 2196669) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1477377, 2196669) };  // VR: checked
 			return func(this, a_state, a_limb);
 		}
 

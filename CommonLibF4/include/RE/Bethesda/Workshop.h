@@ -1559,7 +1559,7 @@ namespace RE
 		[[nodiscard]] inline bool CanScrapPlacementRef(TESObjectREFR* a_workshop, TESObjectREFR* a_item, bool a_notSelectable)
 		{
 			using func_t = decltype(&CanScrapPlacementRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(552874, 2195191) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(552874, 2195191) };  // VR: checked
 			return func(a_workshop, a_item, a_notSelectable);
 		}
 

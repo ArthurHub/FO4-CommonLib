@@ -5459,7 +5459,7 @@ namespace RE
 		void AddWeaponBlood(float a_damage, HitData& a_hit, Actor* a_target)
 		{
 			using func_t = decltype(&Actor::AddWeaponBlood);
-			static REL::Relocation<func_t> func{ REL::VariantID(1465002, 2230118, 0xDF6B10) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1465002, 2230118, 0xDF6B10) };  // VR: checked
 			return func(this, a_damage, a_hit, a_target);
 		}
 
@@ -5657,7 +5657,7 @@ namespace RE
 		[[nodiscard]] static Actor* FindActorOwner(TESFaction* a_faction)
 		{
 			using func_t = decltype(&Actor::FindActorOwner);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1336304, 2229577) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1336304, 2229577) };  // VR: checked
 			return func(a_faction);
 		}
 

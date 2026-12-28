@@ -2079,7 +2079,7 @@ namespace RE
 		void UpdateRequirements(bool a_wire)
 		{
 			using func_t = decltype(&WorkshopMenu::UpdateRequirements);
-			static REL::Relocation<func_t> func{ REL::VariantID(931840, 2225003, 0xC063C0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(931840, 2225003, 0xC063C0) };  // VR: checked
 			return func(this, a_wire);
 		}
 
@@ -2829,7 +2829,7 @@ namespace RE
 		[[nodiscard]] bool ShouldPlantExplosiveWeapon(const BGSInventoryItem& a_item)
 		{
 			using func_t = decltype(&ContainerMenu::ShouldPlantExplosiveWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(177585, 2248623) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(177585, 2248623) };  // VR: checked
 			return func(this, a_item);
 		}
 
@@ -5190,7 +5190,7 @@ namespace RE
 		{
 			// the game's function belongs to the menu's VatsMenuObj, and only FO4VR's takes the target
 			using func_t = void (*)(BSGFxShaderFXTarget*, NiPointer<TESObjectREFR>);
-			static REL::Relocation<func_t> func{ REL::VariantID(1496467, 2224765, 0xBF01B0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1496467, 2224765, 0xBF01B0) };  // VR: checked
 			if (REL::Module::IsVR()) {
 				return func(vatsMenuObject.get(), a_target);
 			}
