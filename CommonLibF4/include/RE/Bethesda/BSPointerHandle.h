@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
@@ -182,7 +183,8 @@ namespace RE
 	/**
 	 * The game's table of reference handles, which BSPointerHandleManagerInterface reads: a handle's low 21 bits are its
 	 * entry's index. An entry's control word repeats the handle's age bits (21-25) and has bit 26 set while it is used;
-	 * its object is the reference's BSHandleRefObject (TESObjectREFR + 0x20).
+	 * its object is the reference's BSHandleRefObject (TESObjectREFR + 0x20). The index bits of an entry that is free name the next free
+	 * one's index, the last one's its own; the age stays, and grows when the entry is taken.
 	 */
 	class HandleManager
 	{
@@ -201,10 +203,12 @@ namespace RE
 
 		static constexpr std::uint32_t kInUseBit{ 1u << 26 };
 		static constexpr std::uint32_t kIndexMask{ 0x1FFFFF };
+		static constexpr std::uint32_t kAgeMask{ 0x3E00000 };
+		static constexpr std::uint32_t kNoFreeEntry{ 0xFFFFFFFF };  // GetFirstFree and GetLastFree with a full table
 		static constexpr std::size_t   kEntryCount{ 0x200000 };
 
 		/**
-		 * The whole table. Read it on the game's thread: the engine changes entries without a lock a mod can take.
+		 * The whole table. Read it on the game's thread or under GetLock, which the engine takes to change an entry.
 		 * 1.10.163 and VR hold the table in place; 1.10.984 and later hold a pointer to it there (their code adds it to
 		 * the entry's offset).
 		 */
@@ -216,6 +220,43 @@ namespace RE
 			}
 			static REL::Relocation<Entry(*)[kEntryCount]> entries{ REL::RelocationID(1103816, 2688744, 1103816, 4796008) };  // VR: tested
 			return { *entries };
+		}
+
+		/**
+		 * The first free entry's index, kNoFreeEntry with none left. Free entries are linked through their control words.
+		 */
+		[[nodiscard]] static std::uint32_t& GetFirstFree()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::RelocationID(665313, 2688741, 665313, 4796005) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The last free entry's index, behind which Destroy puts the next one.
+		 */
+		[[nodiscard]] static std::uint32_t& GetLastFree()
+		{
+			static REL::Relocation<std::uint32_t*> data{ REL::RelocationID(1566197, 2688742, 1566197, 4796006) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The table's lock. CreateHandle and Destroy hold it for writing.
+		 */
+		[[nodiscard]] static BSReadWriteLock& GetLock()
+		{
+			static REL::Relocation<BSReadWriteLock*> data{ REL::RelocationID(884415, 2688743, 884415, 4796007) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Fills the free list with the whole table, at the start of the game. 1.10.984 and later have it inlined.
+		 */
+		static void InitSDM()
+		{
+			using func_t = decltype(&HandleManager::InitSDM);
+			static REL::Relocation<func_t> func{ REL::RelocationID(354567, 0) };  // VR: checked
+			return func();
 		}
 	};
 
