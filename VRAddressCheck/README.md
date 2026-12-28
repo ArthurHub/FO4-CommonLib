@@ -38,17 +38,20 @@ The exit code is 1 when a tagged relocation, a hook site or a setting fails, so 
 
 A relocation's line carries a marker comment that says how far it is known to work on Fallout 4 VR:
 
-- `// VR: tested`: seen in game on VR to do what it says. A test looked at its effect through something else, or a mod
-  ships it. For a hook site: its bytes are there in the running game, and it is shown to be the right place and not another
-  one with the same bytes.
-- `// VR: checked`: address and signature proven in the VR binary (function start, the arguments it reads, what it
-  returns). It may have run in game too, but nobody has seen that it does what it says.
+- `// VR: verified`: tested, and somebody who hadn't seen the declaration read the game's code, and what he found agrees with
+  the name, the arguments, the result and the comment.
+- `// VR: tested`: seen to work in the game on VR, by a test that looked at its effect or by a released mod that uses it. That
+  says nothing about every word of its comment. For a hook site: its bytes are there in the running game, and it is shown to
+  be the right place and not another one with the same bytes.
+- `// VR: checked`: address and arguments read in the VR binary, never seen to work in the game. The description may be wrong:
+  look at what your first call does.
 - `// VR: broken (why)`: known not to work on VR, with the reason (usually an ID the VR address library
   lacks, with no VR address found for it yet). Calling it on VR crashes.
 - no marker: unknown on VR.
 
-Tag a relocation in the same change that adds or verifies it. The report counts the markers, lists the
-known-broken ones with their reasons apart from new problems, and lists every tested or checked relocation
+Tag a relocation in the same change that adds or tests it. Whoever changes the name, the arguments, the result or the comment
+of a verified one makes it `tested` again. The report counts the markers, lists the
+known-broken ones with their reasons apart from new problems, and lists every verified, tested or checked relocation
 with the game's own name for its address.
 
 The exit code is also 1 when a relocation tagged broken resolves after all, so its tag gets a look.

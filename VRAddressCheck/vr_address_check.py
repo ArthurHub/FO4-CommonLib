@@ -10,7 +10,7 @@ against a decrypted Fallout4VR.exe:
 - the HookSites call sites VR has (function + offset) must still be `call rel32` to their callee, and VRSettings'
   Setting objects must carry the name they are declared for.
 
-It also reads the `// VR: tested` / `// VR: checked` marker on each relocation's line and reports what the tags
+It also reads the `// VR:` marker (`verified`, `tested`, `checked`, `broken`) on each relocation's line and reports what the tags
 cover. Usage:
 
     python vr_address_check.py --exe Fallout4VR-decrypted.exe --csv version-1-2-72-0.csv [--db fo4_database.csv]
@@ -37,7 +37,7 @@ RE_RELOCATION_ID = re.compile(r"REL::RelocationID\s*[({]\s*(\d+)\s*,\s*(\d+)\s*(
 RE_VARIANT_ID = re.compile(r"REL::VariantID\s*[({]\s*(\d+)\s*,\s*(\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*(?:,\s*\d+\s*)?[)}]")
 RE_OFFSET = re.compile(r"REL::Offset\s*[({]\s*(0x[0-9A-Fa-f]+)\s*[)}]")
 RE_VARIANT_OFFSET = re.compile(r"REL::VariantOffset\s*[({]\s*(0x[0-9A-Fa-f]+|\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*,\s*(0x[0-9A-Fa-f]+)\s*(?:,\s*(?:0x[0-9A-Fa-f]+|\d+)\s*)?[)}]")
-RE_MARKER = re.compile(r"//.*\bVR:\s*(tested|checked|broken)\b(?:\s*\((.*)\))?")
+RE_MARKER = re.compile(r"//.*\bVR:\s*(verified|tested|checked|broken)\b(?:\s*\((.*)\))?")
 RE_FUNC_NAME = re.compile(r"decltype\(\s*&\s*([\w:]+)\s*\)")
 # a relocation of a callable: Relocation<func_t>, Relocation<decltype(&...)> or Relocation<R (*)(...)>
 RE_FUNCTION_RELOCATION = re.compile(r"Relocation<\s*(?:func_t\s*>|decltype\s*\(\s*&|[^>;{]*\(\s*\*\s*\)\s*\()")
@@ -283,7 +283,7 @@ def main():
     out.append(f"\nRTTI / vtable IDs with no row in the VR CSV: {table_missing} (they only matter when used).\n")
     out.append("## VR markers (outside the ID tables)\n")
     out.append("| Marker | Count |\n|---|---|")
-    for marker in ("tested", "checked", "broken", "untagged"):
+    for marker in ("verified", "tested", "checked", "broken", "untagged"):
         out.append(f"| {marker} | {marker_counts[marker]} |")
     out.append("\n## Problems\n")
     if problems:
@@ -311,7 +311,7 @@ def main():
         out.append(f"| {name} | {rva + IMAGE_BASE:#x} | {result} |")
     out.append("\n## Tagged\n")
     out.append("| Where | Name | VR | Marker | Game name |\n|---|---|---|---|---|")
-    for e in sorted((e for e in entries if e["marker"] in ("tested", "checked")), key=lambda e: (e["marker"], e["file"], e["line"])):
+    for e in sorted((e for e in entries if e["marker"] in ("verified", "tested", "checked")), key=lambda e: (e["marker"], e["file"], e["line"])):
         rva = e.get("rva")
         target = f"{rva + IMAGE_BASE:#x}" if rva is not None else e.get("status", "")
         out.append(f"| {e['file']}:{e['line']} | {e['name']} | {target} | {e['marker']} | {names.get(rva, '') if rva is not None else ''} |")
@@ -321,7 +321,7 @@ def main():
         open(args.out, "w", encoding="utf-8", newline="\n").write(report)
     summary = ", ".join(f"{s}: {c}" for s, c in status_counts.most_common())
     print(f"{len(entries)} relocations - {summary}")
-    print(f"markers - tested {marker_counts['tested']}, checked {marker_counts['checked']}, broken {marker_counts['broken']}, untagged {marker_counts['untagged']}")
+    print(f"markers - verified {marker_counts['verified']}, tested {marker_counts['tested']}, checked {marker_counts['checked']}, broken {marker_counts['broken']}, untagged {marker_counts['untagged']}")
     print(f"problems: {len(problems)}; known broken: {len(known)} (stale tags: {len(stale)}); hook sites / settings failing: {sum(1 for s in special if s[2] != 'ok')} of {len(special)}")
     return 1 if any(e["marker"] for e in problems) or stale or any(s[2] != "ok" for s in special) else 0
 

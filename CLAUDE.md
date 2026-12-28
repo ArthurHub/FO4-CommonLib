@@ -34,9 +34,11 @@ carries it as a submodule, and the mods build on that. It keeps upstream's names
   `REL::Relocation` there (a call, `get()`, `*`, `->`, a `write*`) stops the plugin with a message naming the binding's
   line. `safe_write`, `safe_fill` and F4SE's trampoline stop too when the plain address they are given is in the first
   64 KiB. A getter that answers null on such a game tests `address()` before it uses the relocation.
-- Every relocation's line carries its `// VR:` marker (`tested`, `checked`, `broken (why)`), set in the change that
-  adds or verifies it; the meanings are in [VRAddressCheck](VRAddressCheck/README.md). `tested` is only for what was seen
-  to do what it says: a call that ran, or gave a plausible answer, stays `checked`. Run VRAddressCheck before
+- Every relocation's line carries its `// VR:` marker, set in the change that adds or tests it: `checked` (read in the exe,
+  never seen to work), `tested` (a test saw its effect in the game, or a released mod uses it; a call that only ran or gave a
+  plausible answer stays `checked`), `verified` (tested, and a blind reading of the code agrees with name, arguments, result
+  and comment) or `broken (why)`. A change of any of those four makes a `verified` one `tested`. More in
+  [VRAddressCheck](VRAddressCheck/README.md). Run VRAddressCheck before
   committing a change to an address: exit 1 is a failure. An ID has to be in the VR address library release
   `IDDB::MINIMUM_VR_ADDRESS_LIBRARY` names, which `F4SE::Init` requires of the player.
 - A place mods hook or patch goes in `RE/Bethesda/HookSites.h`, one declaration for all runtimes: a `CallSite` has the

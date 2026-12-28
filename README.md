@@ -33,10 +33,16 @@ ctest --preset vr
 
 ## What works on VR
 
-A relocation's line is tagged `// VR: tested` (seen in game on VR to do what it says: a test looked at its effect, or a mod
-ships it), `// VR: checked` (its address and signature are proven in the VR binary, but nobody has seen its effect yet) or
-`// VR: broken (why)` (known not to work on VR), and untagged when it is unknown on VR. A `checked` one can still be
-wrong: look at what your first call does.
+A tag on a relocation's line says how far you can trust it on VR:
+
+| Tag | Means |
+| --- | --- |
+| `// VR: verified` | Tested, and a second, blind reading of the game's code agrees with its name, arguments, result and comment |
+| `// VR: tested` | Seen to work in the game, by a test that looked at its effect or by a released mod. Its comment may still be off in a detail |
+| `// VR: checked` | Address and arguments read in the VR binary, never seen to work. The description may be wrong: look at what your first call does |
+| `// VR: broken (why)` | Known not to work on VR |
+| none | Unknown on VR |
+
 [VRAddressCheck](VRAddressCheck/README.md) checks every address against a decrypted Fallout4VR.exe and the VR
 address library, and reports the tags.
 
