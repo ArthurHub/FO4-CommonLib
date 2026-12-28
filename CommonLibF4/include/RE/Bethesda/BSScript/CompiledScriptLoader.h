@@ -67,6 +67,19 @@ namespace RE
 		{
 		public:
 			class InstructionFunctor;
+
+			// members
+			ScrapHeap*                     scrapHeap;           // 00
+			std::uint32_t                  numInstructions;     // 08
+			std::uint32_t                  numArguments;        // 0C
+			std::uint32_t                  localVarBitCount;    // 10
+			std::uint32_t                  memberVarBitCount;   // 14
+			MemoryManager::AutoScrapBuffer scrapBuffer;         // 18
+			void*                          baseInstruction;     // 20
+			void*                          currentInstruction;  // 28
+			void*                          headArguments;       // 30 - the blocks the arguments are in: the first, the one being filled, the last
+			void*                          currentArguments;    // 38
+			void*                          tailArguments;       // 40
 		};
 
 		/**

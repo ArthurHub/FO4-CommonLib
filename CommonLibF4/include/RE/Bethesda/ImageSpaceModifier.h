@@ -8,6 +8,7 @@
 
 namespace RE
 {
+	class ImageSpaceModifierInstanceForm;
 	class TESImageSpaceModifier;
 	class TESImageSpaceModifierForm;
 

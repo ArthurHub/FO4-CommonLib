@@ -3,6 +3,7 @@
 #include "RE/Bethesda/Actor.h"
 #include "RE/Bethesda/BGSInventoryInterface.h"
 #include "RE/Bethesda/BGSInventoryItem.h"
+#include "RE/Bethesda/BSCullingProcess.h"
 #include "RE/Bethesda/BSExtraData.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSStringT.h"
@@ -13,6 +14,8 @@
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/Events.h"
 #include "RE/Bethesda/FavoritesManager.h"
+#include "RE/Bethesda/ImageSpaceEffect.h"
+#include "RE/Bethesda/LocalMapCamera.h"
 #include "RE/Bethesda/MiscStatManager.h"
 #include "RE/Bethesda/PipboyDataGroup.h"
 #include "RE/Bethesda/PipboyValue.h"
@@ -21,9 +24,13 @@
 #include "RE/Bethesda/VATS.h"
 #include "RE/Bethesda/Workshop.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BSShaderAccumulator;
+	class NiNode;
+
 	class LocalMapRenderer;
 	class EffectItem;
 	class PipboyArray;
@@ -908,7 +915,7 @@ namespace RE
 	}
 
 	/**
-	 * Draws the Pip-Boy's local map. Its fields are not mapped.
+	 * Draws the Pip-Boy's local map.
 	 */
 	class LocalMapRenderer
 	{
@@ -922,5 +929,14 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(213532, 2194685) };  // VR: tested
 			return func(this, a_saveToTexture);
 		}
+
+		// members
+		BSCullingProcess               culler;           // 00
+		LocalMapCamera                 camera;           // 1A0
+		NiPointer<BSShaderAccumulator> accumulator;      // 208
+		ImageSpaceShaderParam          imageSpaceParam;  // 210
+		std::int32_t                   renderTarget;     // 2A0
+		std::int32_t                   renderMode;       // 2A4
+		NiPointer<NiNode>              fogOfWarOverlay;  // 2A8
 	};
 }

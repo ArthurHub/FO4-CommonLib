@@ -1,7 +1,11 @@
 #pragma once
 
+#include "RE/Bethesda/Atomic.h"
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSResource/BSResourceEnums.h"
+#include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSThread.h"
 
 namespace RE
@@ -146,7 +150,47 @@ namespace RE
 				static REL::Relocation<func_t> func{ REL::VariantID(854720, 2268845, 0x1BCD560) };  // VR: checked
 				return func(this);
 			}
+
+			// members
+			void*                                    vtable;                    // 00
+			BSTHashMap<BSFixedString, std::uint32_t> registeredPaths;           // 08
+			BSTArray<std::uint64_t>                  fileVersions;              // 38
+			BSReadWriteLock                          fileVersionLock;           // 50
+			std::uint8_t                             controlThread[0x60];       // 58 - a ControlThread
+			std::uint8_t                             physicalReadThread[0x60];  // B8 - a PhysicalReadThread
+			BSEventFlag                              controlHasWork;            // 118
+			BSEventFlag                              physicalHasWork;           // 120
+			BSEventFlag                              controlEndPhase;           // 128
+			BSCriticalSection                        registerLock;              // 130
+			BSCriticalSection                        enableLock;                // 158
+			BSCriticalSection                        signalWaitLock;            // 180
+			std::uint64_t                            servicedFromCache;         // 1A8 - this and the next three count the reads
+			std::uint64_t                            misses;                    // 1B0
+			std::uint64_t                            pinHits;                   // 1B8
+			std::uint64_t                            pinMisses;                 // 1C0
+			std::uint64_t                            uncacheRequestID;          // 1C8
+			std::uint64_t                            uncachedHandledID;         // 1D0
+			void*                                    controlRequestQueue;       // 1D8
+			void*                                    physicalRequestQueue;      // 1E0
+			void*                                    completedPhysicalQueue;    // 1E8
+			void*                                    cacheEntries;              // 1F0
+			void*                                    cacheTable;                // 1F8
+			std::uint8_t                             unk200[0x30];              // 200
+			void*                                    pageMemory;                // 230
+			char*                                    pageMemoryNext;            // 238
+			char*                                    pageMemoryEnd;             // 240
+			void*                                    activeControl;             // 248
+			void*                                    priorityTree;              // 250
+			void*                                    lowestPriority;            // 258
+			void*                                    fileTree;                  // 260
+			std::uint32_t                            currentID;                 // 268
+			std::uint32_t                            threadEventTls;            // 26C
+			std::uint32_t                            hotEntryCount;             // 270
+			bool                                     run;                       // 274
+			bool                                     enabled;                   // 275
+			bool                                     signaledForWait;           // 276
 		};
+		static_assert(sizeof(Streamer) == 0x278);
 
 		/**
 		 * Wakes the streamer's thread.

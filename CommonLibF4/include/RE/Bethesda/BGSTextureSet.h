@@ -4,6 +4,7 @@
 #include "RE/Bethesda/BSResource.h"
 #include "RE/Bethesda/BSResource/Stream.h"
 #include "RE/Bethesda/BSShaderManager.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTextureSet.h"
 #include "RE/Bethesda/FormComponents.h"
@@ -17,6 +18,8 @@
 
 namespace RE
 {
+	class TESFile;
+
 	class BSEffectShaderProperty;
 	class BSLightingShaderProperty;
 	class BSEffectShaderPropertyColorController;
@@ -41,7 +44,7 @@ namespace RE
 		class ScrapStreamer;
 
 		/**
-		 * Reads forms' records from a plugin. Its fields are not mapped.
+		 * Reads forms' records from a plugin.
 		 */
 		class BGSFormStreamer
 		{
@@ -55,6 +58,18 @@ namespace RE
 				static REL::Relocation<func_t> func{ REL::RelocationID(112295, 2197846) };  // VR: checked
 				return func(this, a_form);
 			}
+
+			// members
+			std::uint8_t buffer[0x20];  // 00 - the record's bytes: the buffer, its size, at 10 the place in it, at 18 the version
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			std::uint64_t      unk20;         // 20
+			BSTArray<TESFile*> files;         // 28 - the plugins that load before the one that is read, and it
+			bool               missingFiles;  // 40
+#else
+			BSTArray<TESFile*> files;         // 20 - the plugins that load before the one that is read, and it
+			BSTArray<TESFile*> smallFiles;    // 38
+			bool               missingFiles;  // 50
+#endif
 		};
 	}
 

@@ -8,13 +8,19 @@
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/Events.h"
+#include "RE/Bethesda/ImageSpaceModifier.h"
 #include "RE/Bethesda/MemoryManager.h"
+#include "RE/Bethesda/TESForms.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
 #include "RE/NetImmerse/NiAVObject.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BGSCameraShot;
+	class ImageSpaceModifierInstanceForm;
+	class ImageSpaceModifierInstanceRB;
+
 	class SpellItem;
 
 	class BGSCameraPath;
@@ -568,7 +574,7 @@ namespace RE
 	}
 
 	/**
-	 * Which camera shot shows the VATS playback now. Its fields are not mapped.
+	 * Which camera shot shows the VATS playback now.
 	 */
 	class VATSCameraContext
 	{
@@ -583,5 +589,39 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(1311933, 2237308, 0) };  // VR: broken (VR has none)
 			return func(this, a_command, a_attacker, a_target, a_commandTime, a_playbackTime, a_firstProjectile, a_lastProjectile, a_path);
 		}
+
+		// members
+#if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
+		BGSCameraPath*                  forceCameraPath;               // 00 - the path that is taken whatever its conditions
+		BGSCameraPath*                  cameraPath;                    // 08
+		BSSimpleList<BGSCameraShot*>*   cameraList;                    // 10 - the path's shots
+		BGSCameraShot*                  camera;                        // 18 - the shot that plays
+		ImageSpaceModifierInstanceForm* imageSpaceModifier;            // 20
+		ImageSpaceModifierInstanceRB*   transitionImageSpaceModifier;  // 28
+		BGSCameraShot::CAM_ACTION       cameraAction;                  // 30
+		BSTSmartPointer<VATSCommand>    cameraCommand;                 // 38
+		BSTSmartPointer<VATSCommand>    previousCommand;               // 40
+		float                           cameraTimer;                   // 48
+		float                           cameraMinTimer;                // 4C
+		float                           dynamicCamCutTime;             // 50
+		float                           dynamicCamShotTimer;           // 54
+		float                           dynamicCamActionTime;          // 58
+		float                           dynamicCamIntroTime;           // 5C
+		float                           dynamicCamOutroTime;           // 60
+		float                           nextHitFrameSec;               // 64
+		bool                            advanceCameraShot;             // 68
+		bool                            hasFollowCamera;               // 69
+		bool                            hasHitCamera;                  // 6A
+		bool                            dynamicCameraTimes;            // 6B
+		bool                            calculateHitFrame;             // 6C
+		bool                            forceFirstPerson;              // 6D
+		bool                            cameraPathFinished;            // 6E
+		NiPoint3                        dollyStartingPos;              // 70
+		float                           dollyStartTime;                // 7C
+		float                           dollyPercentage;               // 80
+		float                           dollyTime;                     // 84
+		bool                            dollyToNewPos;                 // 88
+		bool                            playCameraZoomSounds;          // 89
+#endif
 	};
 }

@@ -47,6 +47,7 @@
 
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/Bethesda/bhkCharacterController.h"
+#include "RE/Havok/hkRefPtr.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkVector4.h"
 #include "RE/Havok/hknpCollisionResult.h"
@@ -55,6 +56,10 @@
 
 namespace RE
 {
+	class TESObjectCELL;
+	class hknpBSMaterialProperties;
+	class hknpSphereShape;
+
 	class CFilter;
 	class TESObjectREFR;
 
@@ -213,7 +218,7 @@ namespace RE
 
 	/**
 	 * Finds the height of the ground at a point by casting a small sphere down: the pathing grid's builder uses it.
-	 * Its fields are not mapped.
+	 *
 	 */
 	class HeightFieldCaster
 	{
@@ -228,5 +233,15 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1132802, 2189438) };  // VR: checked
 			return func(this, a_point, a_ref, a_material, a_strayed);
 		}
+
+		// members
+		std::uint8_t              warnedReferences[0x20];  // 00 - a set in the thread's scrap heap
+		TESObjectCELL*            cell;                    // 20
+		TESObjectCELL*            skyCell;                 // 28
+		hknpBSMaterialProperties* materialProperties;      // 30
+		hkRefPtr<hknpSphereShape> shape;                   // 38
+		float                     castLength;              // 40
+		float                     radius;                  // 44
+		float                     maxHeight;               // 48
 	};
 };

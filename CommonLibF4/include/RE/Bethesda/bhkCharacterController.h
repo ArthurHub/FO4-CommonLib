@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSBound.h"
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTHashMap.h"
@@ -22,6 +23,8 @@
 
 namespace RE
 {
+	class hknpConvexShape;
+
 	/// COL_LAYER — Collision layer enum (47 layers).
 	/// Extracted from layer name table at VR 0x1438af760.
 	/// Used in CFilter::filter (bits 0-6 = layer, bits 7+ = group/subgroup).
@@ -170,6 +173,34 @@ namespace RE
 	{
 	public:
 		/**
+		 * What a hull was made from.
+		 */
+		struct ConvexKey
+		{
+		public:
+			// members
+			NiPoint3 top;           // 00
+			NiPoint3 bottom;        // 0C
+			float    radius;        // 18
+			float    stepHeight;    // 1C
+			bool     shrinkConvex;  // 20
+		};
+		static_assert(sizeof(ConvexKey) == 0x24);
+
+		/**
+		 * What a capsule was made from.
+		 */
+		struct CapsuleKey
+		{
+		public:
+			// members
+			NiPoint3 from;    // 00
+			NiPoint3 to;      // 0C
+			float    radius;  // 18
+		};
+		static_assert(sizeof(CapsuleKey) == 0x1C);
+
+		/**
 		 * An upright actor's hull: a tip below, two rings of eight and a low top, 18 points in all. The two ends and the
 		 * radius are in game units; a_step, in Havok's, lifts the lower ring. a_inset leaves room for the engine's margin.
 		 * The shape has one reference, which RemoveReference gives back.
@@ -191,6 +222,16 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1526865, 2278282) };  // VR: tested
 			return func(this, a_from, a_to, a_radius);
 		}
+
+		// members
+		std::uint32_t                unk000;              // 00
+		ConvexKey                    convexKeys[10];      // 04
+		hkRefPtr<hknpConvexShape>    convexShapes[10];    // 170
+		std::uint32_t                currentConvexSlot;   // 1C0 - the next to be written
+		CapsuleKey                   capsuleKeys[10];     // 1C4
+		hkRefPtr<hkReferencedObject> capsuleShapes[10];   // 2E0
+		std::uint32_t                currentCapsuleSlot;  // 330
+		BSReadWriteLock              lock;                // 334
 	};
 
 	struct DamageImpactData;

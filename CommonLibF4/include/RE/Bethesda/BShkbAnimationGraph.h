@@ -7,6 +7,7 @@
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTObjectArena.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/BSTTuple.h"
 #include "RE/Havok/hkbCharacter.h"
@@ -347,7 +348,7 @@ namespace RE
 		}
 
 		/**
-		 * Walks the nodes of a behavior graph, each once, breadth first. Its fields are not mapped.
+		 * Walks the nodes of a behavior graph, each once, breadth first.
 		 */
 		class GraphTraverser
 		{
@@ -361,6 +362,11 @@ namespace RE
 				static REL::Relocation<func_t> func{ REL::RelocationID(849404, 2258082) };  // VR: tested
 				return func(this);
 			}
+
+			// members
+			BSTObjectArena<hkbNode*, BSTObjectArenaScrapAlloc, 32> visitQueue;       // 00
+			std::uint8_t                                           seenNodes[0x20];  // 40 - a set in the thread's scrap heap
+			std::uint32_t                                          flags;            // 60
 		};
 	}
 

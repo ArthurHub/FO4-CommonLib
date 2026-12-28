@@ -147,8 +147,7 @@ namespace RE
 		}
 
 		/**
-		 * What the VATS menu changes in the game while it is open: cameras, meters, the player's action points. Its fields
-		 * are not mapped.
+		 * What the VATS menu changes in the game while it is open: cameras, meters, the player's action points.
 		 */
 		class GameState
 		{
@@ -162,6 +161,17 @@ namespace RE
 				static REL::Relocation<func_t> func{ REL::VariantID(358301, 2224736, 0xBEC9E0) };  // VR: checked
 				return func(this, a_state);
 			}
+
+			// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+			float actionPointRestoreMult;  // 00
+			bool  cullBloodSplatter;       // 04
+#else
+			float worldFOV;                // 00 - this and the others: what the menu has changed, to put it back
+			float actionPointRestoreMult;  // 04
+			bool  cullFirstPerson;         // 08
+			bool  cullBloodSplatter;       // 09
+#endif
 		};
 
 		/**

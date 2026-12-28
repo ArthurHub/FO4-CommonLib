@@ -41,6 +41,11 @@ namespace RE
 				static REL::Relocation<func_t> func{ REL::RelocationID(1314501, 2314644) };  // VR: checked
 				return func(this);
 			}
+
+			// members
+			std::uint32_t refCount;                  // 00
+			BSFixedString type;                      // 08 - the script's name
+			std::uint32_t diffTypeAndPropertyCount;  // 10 - the low 3 bits: how it differs from the same script of the parent form; the rest: the number of properties, which follow at 18, each 0x20 bytes and its name first
 		};
 	}
 }
