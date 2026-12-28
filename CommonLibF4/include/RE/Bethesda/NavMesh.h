@@ -439,7 +439,7 @@ namespace RE
 		[[nodiscard]] std::uint16_t FindTriangleForLocation(const NiPoint3& a_location) const
 		{
 			using func_t = std::uint16_t (*)(const BSNavmesh*, const NiPoint3&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(22035, 2301039) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(22035, 2301039) };  // VR: verified
 			return func(this, a_location);
 		}
 
@@ -448,7 +448,7 @@ namespace RE
 		[[nodiscard]] std::uint16_t FindTriangleForLocation(const NiPoint3& a_location, FindTriangleForLocationFilter& a_filter) const
 		{
 			using func_t = std::uint16_t (*)(const BSNavmesh*, const NiPoint3&, FindTriangleForLocationFilter&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1338526, 2301040) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1338526, 2301040) };  // VR: verified
 			return func(this, a_location, a_filter);
 		}
 
@@ -499,7 +499,7 @@ namespace RE
 		bool GetEdgeVertices(std::uint16_t a_triangle, std::int32_t a_edge, NiPoint3* a_start, NiPoint3* a_end) const
 		{
 			using func_t = decltype(&BSNavmesh::GetEdgeVertices);
-			static REL::Relocation<func_t> func{ REL::RelocationID(364617, 2301005) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(364617, 2301005) };  // VR: verified
 			return func(this, a_triangle, a_edge, a_start, a_end);
 		}
 
@@ -845,7 +845,7 @@ namespace RE
 		[[nodiscard]] std::int32_t FindIntersectingEdgeFast(std::uint16_t a_triangle, std::int32_t a_skipEdge, const NiPoint3& a_start, const NiPoint3& a_end) const
 		{
 			using func_t = decltype(&BSNavmesh::FindIntersectingEdgeFast);
-			static REL::Relocation<func_t> func{ REL::VariantID(1323377, 2301062, 0x253EB70) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1323377, 2301062, 0x253EB70) };  // VR: verified
 			return func(this, a_triangle, a_skipEdge, a_start, a_end);
 		}
 
@@ -1000,7 +1000,7 @@ namespace RE
 		void GetOverlappedTriangleList(const NiPointer<BSNavmeshObstacleData>& a_obstacle, const NiPoint3& a_padding, BSTArray<std::uint16_t>& a_triangles) const
 		{
 			using func_t = void (*)(const BSNavmesh*, const NiPointer<BSNavmeshObstacleData>&, const NiPoint3&, BSTArray<std::uint16_t>&);
-			static REL::Relocation<func_t> func{ REL::VariantID(609856, 2301072, 0x25401E0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(609856, 2301072, 0x25401E0) };  // VR: verified
 			return func(this, a_obstacle, a_padding, a_triangles);
 		}
 
@@ -1142,7 +1142,7 @@ namespace RE
 		void FlipTriangle(std::uint16_t a_triangle)
 		{
 			using func_t = decltype(&BSNavmesh::FlipTriangle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1513167, 2301027) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1513167, 2301027) };  // VR: verified
 			return func(this, a_triangle);
 		}
 
@@ -1183,7 +1183,7 @@ namespace RE
 		bool AddObstacle(NiPointer<BSNavmeshObstacleData>& a_obstacle)
 		{
 			using func_t = decltype(&BSNavmesh::AddObstacle);
-			static REL::Relocation<func_t> func{ REL::VariantID(1213820, 2301066, 0x253F470) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1213820, 2301066, 0x253F470) };  // VR: verified
 			return func(this, a_obstacle);
 		}
 

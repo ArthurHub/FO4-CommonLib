@@ -61,7 +61,7 @@ namespace RE
 			void MakeDeepCopy(BSTSmartPointer<Stack>& a_copy) const
 			{
 				using func_t = decltype(&Stack::MakeDeepCopy);
-				static REL::Relocation<func_t> func{ REL::RelocationID(709198, 2194054) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(709198, 2194054) };  // VR: verified
 				return func(this, a_copy);
 			}
 
@@ -602,7 +602,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetInstanceDataStack(const TBO_InstanceData* a_data) const
 		{
 			using func_t = decltype(&BGSInventoryItem::GetInstanceDataStack);
-			static REL::Relocation<func_t> func{ REL::RelocationID(664604, 2194073) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(664604, 2194073) };  // VR: verified
 			return func(this, a_data);
 		}
 
@@ -834,7 +834,7 @@ namespace RE
 		[[nodiscard]] bool CanBePickedUp() const
 		{
 			using func_t = decltype(&BGSInventoryItem::CanBePickedUp);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1434670, 2194077) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1434670, 2194077) };  // VR: verified
 			return func(this);
 		}
 

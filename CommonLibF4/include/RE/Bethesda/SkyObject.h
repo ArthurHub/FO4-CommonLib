@@ -106,7 +106,7 @@ namespace RE
 		void Init(NiNode* a_root)
 		{
 			using func_t = decltype(&Moon::Init);
-			static REL::Relocation<func_t> func{ REL::RelocationID(114988, 2208804) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(114988, 2208804) };  // VR: verified
 			return func(this, a_root);
 		}
 

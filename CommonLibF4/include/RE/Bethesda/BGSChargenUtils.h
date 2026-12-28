@@ -380,8 +380,8 @@ namespace RE
 		 */
 		[[nodiscard]] static BGSChargenUtils* GetCurrent()
 		{
-			static REL::Relocation<BGSChargenUtils**> editors{ REL::RelocationID(933771, 2696603, 933771, 4803944) };  // VR: checked
-			static REL::Relocation<std::uint32_t*>    index{ REL::RelocationID(229165, 2696597, 229165, 4803938) };    // VR: checked
+			static REL::Relocation<BGSChargenUtils**> editors{ REL::RelocationID(933771, 2696603, 933771, 4803944) };  // VR: tested
+			static REL::Relocation<std::uint32_t*>    index{ REL::RelocationID(229165, 2696597, 229165, 4803938) };    // VR: tested
 			return editors.get()[*index];
 		}
 
@@ -557,7 +557,7 @@ namespace RE
 		void MoveAroundBody(float a_delta)
 		{
 			using func_t = decltype(&LooksMenu::MoveAroundBody);
-			static REL::Relocation<func_t> func{ REL::RelocationID(639497, 2223361) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(639497, 2223361) };  // VR: verified
 			return func(this, a_delta);
 		}
 

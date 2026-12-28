@@ -222,7 +222,7 @@ namespace RE
 		void SetVelocities(const hkVector4f& a_linear, const hkVector4f& a_angular, const hkVector4f& a_point)
 		{
 			using func_t = decltype(&hknpMotion::SetVelocities);
-			static REL::Relocation<func_t> func{ REL::RelocationID(664114, 2258603) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(664114, 2258603) };  // VR: verified
 			return func(this, a_linear, a_angular, a_point);
 		}
 

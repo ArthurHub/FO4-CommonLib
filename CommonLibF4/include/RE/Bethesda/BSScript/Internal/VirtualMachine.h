@@ -302,7 +302,7 @@ namespace RE
 				[[nodiscard]] bool AllStacksFrozen()
 				{
 					using func_t = decltype(&VirtualMachine::AllStacksFrozen);
-					static REL::Relocation<func_t> func{ REL::RelocationID(87721, 2315259) };  // VR: tested
+					static REL::Relocation<func_t> func{ REL::RelocationID(87721, 2315259) };  // VR: verified
 					return func(this);
 				}
 

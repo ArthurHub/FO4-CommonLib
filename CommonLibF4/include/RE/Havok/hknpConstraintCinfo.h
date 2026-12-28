@@ -114,7 +114,7 @@ namespace RE
 		void Init(const hknpConstraintCinfo& a_cinfo, hknpConstraintId a_id)
 		{
 			using func_t = decltype(&hknpConstraint::Init);
-			static REL::Relocation<func_t> func{ REL::RelocationID(269044, 2258787) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(269044, 2258787) };  // VR: verified
 			func(this, a_cinfo, a_id);
 		}
 

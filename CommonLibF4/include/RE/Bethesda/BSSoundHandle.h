@@ -84,7 +84,7 @@ namespace RE
 		[[nodiscard]] bool IsEnvelopeLoop() const
 		{
 			using func_t = decltype(&BSSoundHandle::IsEnvelopeLoop);
-			static REL::Relocation<func_t> func{ REL::RelocationID(529498, 2267051) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(529498, 2267051) };  // VR: verified
 			return func(this);
 		}
 

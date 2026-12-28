@@ -77,7 +77,7 @@ namespace RE
 		void QueueWaterSplashEffects(float a_scale, const NiPoint3& a_position)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueWaterSplashEffects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(60360, 2229241) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(60360, 2229241) };  // VR: verified
 			return func(this, a_scale, a_position);
 		}
 
@@ -321,7 +321,7 @@ namespace RE
 		void QueueTogglePipboyLight()
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueTogglePipboyLight);
-			static REL::Relocation<func_t> func{ REL::VariantID(588241, 2229290, 0xDAF090) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(588241, 2229290, 0xDAF090) };  // VR: verified
 			return func(this);
 		}
 

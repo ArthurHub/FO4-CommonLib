@@ -599,7 +599,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetTravelLocationRefr(std::uint32_t a_markerID)
 		{
 			using func_t = decltype(&PipboyMapData::GetTravelLocationRefr);
-			static REL::Relocation<func_t> func{ REL::RelocationID(501825, 2225515) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(501825, 2225515) };  // VR: verified
 			return func(this, a_markerID);
 		}
 

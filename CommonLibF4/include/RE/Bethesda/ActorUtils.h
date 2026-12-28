@@ -167,7 +167,7 @@ namespace RE
 		[[nodiscard]] inline bool InCanUseForCombatFurniture(Actor& a_actor)
 		{
 			using func_t = decltype(&InCanUseForCombatFurniture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(908161, 2227200) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(908161, 2227200) };  // VR: verified
 			return func(a_actor);
 		}
 

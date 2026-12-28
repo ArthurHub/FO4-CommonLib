@@ -174,7 +174,7 @@ namespace RE
 		bool SetGoal(TESObjectREFR* a_goal, float a_radius, BSPathingAvoidNodeArray* a_avoidNodes)
 		{
 			using func_t = bool (*)(ActorMover*, TESObjectREFR*, float, BSPathingAvoidNodeArray*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1438155, 2234291) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1438155, 2234291) };  // VR: verified
 			return func(this, a_goal, a_radius, a_avoidNodes);
 		}
 

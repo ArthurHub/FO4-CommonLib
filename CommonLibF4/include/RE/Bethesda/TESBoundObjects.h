@@ -171,7 +171,7 @@ namespace RE
 		[[nodiscard]] NiPoint3 GetBoundMin() const
 		{
 			using func_t = decltype(&TESBoundObject::GetBoundMin);
-			static REL::Relocation<func_t> func{ REL::RelocationID(135107, 2198331) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(135107, 2198331) };  // VR: verified
 			return func(this);
 		}
 
@@ -967,7 +967,7 @@ namespace RE
 		float GetShotsPerSecond(InstanceData* a_instanceData)
 		{
 			using func_t = decltype(&TESObjectWEAP::GetShotsPerSecond);
-			static REL::Relocation<func_t> func{ REL::RelocationID(752116, 2198956) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(752116, 2198956) };  // VR: tested
 			return func(this, a_instanceData);
 		}
 

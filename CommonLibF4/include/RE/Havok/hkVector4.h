@@ -264,7 +264,7 @@ namespace RE
 		void SetRotatedInverseDir(const hkQuaternionf& a_rotation, const hkVector4f& a_vector)
 		{
 			using func_t = void (*)(hkVector4f*, const hkQuaternionf&, const hkVector4f&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1503515, 2257148) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1503515, 2257148) };  // VR: verified
 			return func(this, a_rotation, a_vector);
 		}
 

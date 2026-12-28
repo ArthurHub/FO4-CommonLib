@@ -545,7 +545,7 @@ namespace RE
 		[[nodiscard]] bool IsAliasedRef(std::uint32_t a_aliasID, const BSPointerHandle<TESObjectREFR>& a_ref)
 		{
 			using func_t = decltype(&TESQuest::IsAliasedRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(595565, 2207811) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(595565, 2207811) };  // VR: verified
 			return func(this, a_aliasID, a_ref);
 		}
 
@@ -1031,7 +1031,7 @@ namespace RE
 		void SetFailed(bool a_failed)
 		{
 			using func_t = decltype(&TESQuest::SetFailed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(651761, 2207729) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(651761, 2207729) };  // VR: verified
 			return func(this, a_failed);
 		}
 
@@ -1300,7 +1300,7 @@ namespace RE
 		[[nodiscard]] bool GetIsQuestStarted(TESQuest* a_quest) const
 		{
 			using func_t = decltype(&BGSStoryTeller::GetIsQuestStarted);
-			static REL::Relocation<func_t> func{ REL::RelocationID(174864, 2207986) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(174864, 2207986) };  // VR: verified
 			return func(this, a_quest);
 		}
 

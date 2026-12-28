@@ -478,7 +478,7 @@ namespace RE
 		[[nodiscard]] TESContainer* GetOrAddContainer()
 		{
 			using func_t = decltype(&TESFurniture::GetOrAddContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(42437, 2198064) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(42437, 2198064) };  // VR: verified
 			return func(this);
 		}
 

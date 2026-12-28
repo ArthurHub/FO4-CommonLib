@@ -73,7 +73,7 @@ namespace RE
 		[[nodiscard]] char* LoadStringA(char* a_string)
 		{
 			using func_t = char* (BGSLoadGameBuffer::*)(char*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(947002, 2228266) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(947002, 2228266) };  // VR: verified
 			return func(this, a_string);
 		}
 

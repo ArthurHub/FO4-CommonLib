@@ -650,7 +650,7 @@ namespace RE
 	[[nodiscard]] inline std::uint32_t GetDesiredDegradeLevel(const NiPoint3& a_position, float a_radius)
 	{
 		using func_t = decltype(&GetDesiredDegradeLevel);
-		static REL::Relocation<func_t> func{ REL::RelocationID(363807, 2229495) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(363807, 2229495) };  // VR: verified
 		return func(a_position, a_radius);
 	}
 }

@@ -742,7 +742,7 @@ namespace RE
 		[[nodiscard]] static const TESFileArray* AddNew(TESFile* a_file)
 		{
 			using func_t = decltype(&TESFileArray::AddNew);
-			static REL::Relocation<func_t> func{ REL::RelocationID(369138, 2193039) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(369138, 2193039) };  // VR: verified
 			return func(a_file);
 		}
 
@@ -987,7 +987,7 @@ namespace RE
 		[[nodiscard]] static TESForm* GetFormByNumericID(TESFormID a_formID)
 		{
 			using func_t = decltype(&TESForm::GetFormByNumericID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(796114, 2193092) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(796114, 2193092) };  // VR: verified
 			return func(a_formID);
 		}
 
@@ -3828,7 +3828,7 @@ namespace RE
 		bool GetAudioFullPath(char* a_buffer, BGSVoiceType* a_voiceType, TESTopic* a_topic, TESTopicInfo* a_info)
 		{
 			using func_t = decltype(&TESResponse::GetAudioFullPath);
-			static REL::Relocation<func_t> func{ REL::RelocationID(506618, 2208307) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(506618, 2208307) };  // VR: verified
 			return func(this, a_buffer, a_voiceType, a_topic, a_info);
 		}
 

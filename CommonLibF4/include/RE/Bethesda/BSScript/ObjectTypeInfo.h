@@ -445,7 +445,7 @@ namespace RE
 			[[nodiscard]] bool VariableHasUserFlag(const BSFixedString& a_variable, const BSFixedString& a_flag, bool a_validOnly) const
 			{
 				using func_t = decltype(&ObjectTypeInfo::VariableHasUserFlag);
-				static REL::Relocation<func_t> func{ REL::VariantID(979020, 2314523, 0x26C1DD0) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(979020, 2314523, 0x26C1DD0) };  // VR: verified
 				return func(this, a_variable, a_flag, a_validOnly);
 			}
 

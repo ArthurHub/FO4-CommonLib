@@ -325,7 +325,7 @@ namespace RE
 		void SetPackageLocation(PackageLocation* a_location)
 		{
 			using func_t = decltype(&TESPackage::SetPackageLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1210699, 2211681) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210699, 2211681) };  // VR: verified
 			return func(this, a_location);
 		}
 

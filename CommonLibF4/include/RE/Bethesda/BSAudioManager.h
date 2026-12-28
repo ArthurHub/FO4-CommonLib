@@ -264,7 +264,7 @@ namespace RE
 		void KillAll(bool a_wait, std::uint64_t a_milliseconds)
 		{
 			using func_t = decltype(&BSAudioManager::KillAll);
-			static REL::Relocation<func_t> func{ REL::RelocationID(580105, 2267108) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(580105, 2267108) };  // VR: verified
 			return func(this, a_wait, a_milliseconds);
 		}
 

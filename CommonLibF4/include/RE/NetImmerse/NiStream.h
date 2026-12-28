@@ -374,7 +374,7 @@ namespace RE
 		NiStream* ctor()
 		{
 			using func_t = decltype(&NiStream::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(275127, 2270568) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(275127, 2270568) };  // VR: verified
 			return func(this);
 		}
 

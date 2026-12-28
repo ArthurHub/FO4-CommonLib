@@ -309,7 +309,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t DoSeek(std::int64_t a_offset, SeekMode a_mode, std::uint64_t& a_position)
 		{
 			using func_t = decltype(&BSSystemFile::DoSeek);
-			static REL::Relocation<func_t> func{ REL::RelocationID(907957, 2268780) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(907957, 2268780) };  // VR: verified
 			return func(this, a_offset, a_mode, a_position);
 		}
 
@@ -363,7 +363,7 @@ namespace RE
 		static std::uint32_t SetTime(const char* a_path, const REX::W32::FILETIME* a_created, const REX::W32::FILETIME* a_accessed, const REX::W32::FILETIME* a_modified)
 		{
 			using func_t = decltype(&BSSystemFile::SetTime);
-			static REL::Relocation<func_t> func{ REL::RelocationID(524201, 2268774) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(524201, 2268774) };  // VR: verified
 			return func(a_path, a_created, a_accessed, a_modified);
 		}
 

@@ -187,7 +187,7 @@ namespace RE
 		void SetCamera(NiCamera* a_camera, float a_radius, bool a_keepFirst)
 		{
 			using func_t = decltype(&BSParabolicCullingProcess::SetCamera);
-			static REL::Relocation<func_t> func{ REL::RelocationID(887695, 2321120, 887695, 4507612) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(887695, 2321120, 887695, 4507612) };  // VR: verified
 			return func(this, a_camera, a_radius, a_keepFirst);
 		}
 

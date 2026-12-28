@@ -40,7 +40,7 @@ namespace RE
 		void EnableAllSegments()
 		{
 			using func_t = decltype(&BSGeometrySegmentData::EnableAllSegments);
-			static REL::Relocation<func_t> func{ REL::RelocationID(246125, 2270009) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(246125, 2270009) };  // VR: verified
 			return func(this);
 		}
 

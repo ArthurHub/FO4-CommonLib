@@ -670,7 +670,7 @@ namespace RE
 		void GetBodyAabb(hknpBodyId a_bodyId, void* a_aabbOut)
 		{
 			typedef void                   func_t(hknpWorld*, hknpBodyId, void*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(249572, 2255609) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(249572, 2255609) };  // VR: tested
 			func(this, a_bodyId, a_aabbOut);
 		}
 

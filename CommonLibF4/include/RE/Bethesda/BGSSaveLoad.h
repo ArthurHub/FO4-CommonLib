@@ -608,7 +608,7 @@ namespace RE
 		[[nodiscard]] bool CanSave(std::int32_t a_unk) const
 		{
 			using func_t = decltype(&BGSSaveLoadManager::CanSave);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1505554, 2228046) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1505554, 2228046) };  // VR: verified
 			return func(this, a_unk);
 		}
 

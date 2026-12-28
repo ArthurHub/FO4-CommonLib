@@ -781,7 +781,7 @@ namespace RE
 		inline void RegisterForPlacementStatusEvent(BSTEventSink<PlacementStatusEvent>* a_sink)
 		{
 			using func_t = decltype(&RegisterForPlacementStatusEvent);
-			static REL::Relocation<func_t> func{ REL::VariantID(1325826, 2194948, 0x203B20) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1325826, 2194948, 0x203B20) };  // VR: verified
 			return func(a_sink);
 		}
 
@@ -915,7 +915,7 @@ namespace RE
 		[[nodiscard]] inline bool IsPowered(const TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&Workshop::IsPowered);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1546240, 2194916) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1546240, 2194916) };  // VR: verified
 			return func(a_ref);
 		}
 
@@ -1412,7 +1412,7 @@ namespace RE
 		inline void RefillSharedWorkshopContainer()
 		{
 			using func_t = decltype(&RefillSharedWorkshopContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(957664, 2194977) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(957664, 2194977) };  // VR: verified
 			return func();
 		}
 

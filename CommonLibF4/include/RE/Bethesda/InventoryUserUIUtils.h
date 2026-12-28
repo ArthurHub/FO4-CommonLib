@@ -199,7 +199,7 @@ namespace RE
 		[[nodiscard]] inline bool GetScreenPickUV(float& a_u, float& a_v)
 		{
 			using func_t = decltype(&GetScreenPickUV);
-			static REL::Relocation<func_t> func{ REL::VariantID(236009, 2249727, 0x1346590) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(236009, 2249727, 0x1346590) };  // VR: verified
 			return func(a_u, a_v);
 		}
 

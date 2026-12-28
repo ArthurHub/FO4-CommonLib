@@ -92,7 +92,7 @@ namespace RE::Scaleform::GFx
 		[[nodiscard]] ASStringNode* SubstringNode(std::int32_t a_start, std::int32_t a_end) const
 		{
 			using func_t = decltype(&ASConstString::SubstringNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(441318, 2290032) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(441318, 2290032) };  // VR: verified
 			return func(this, a_start, a_end);
 		}
 	};

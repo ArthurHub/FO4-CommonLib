@@ -145,7 +145,7 @@ namespace RE
 		[[nodiscard]] inline BGSSoundDescriptorForm* GetBatteryCriticalSound()
 		{
 			using func_t = decltype(&GetBatteryCriticalSound);
-			static REL::Relocation<func_t> func{ REL::VariantID(947454, 2194748, 0x1F05C0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(947454, 2194748, 0x1F05C0) };  // VR: verified
 			return func();
 		}
 
@@ -276,7 +276,7 @@ namespace RE
 		[[nodiscard]] inline TESBoundObject* GetBatteryObject(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&GetBatteryObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(559520, 2219462) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(559520, 2219462) };  // VR: verified
 			return func(a_ref);
 		}
 

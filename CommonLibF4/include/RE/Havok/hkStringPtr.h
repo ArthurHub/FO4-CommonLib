@@ -18,7 +18,7 @@ namespace RE
 		hkStringPtr(const char* a_string)
 		{
 			using func_t = void (*)(hkStringPtr*, const char*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1051944, 2255573) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1051944, 2255573) };  // VR: verified
 			func(this, a_string);
 		}
 

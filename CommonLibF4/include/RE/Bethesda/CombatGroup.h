@@ -418,7 +418,7 @@ namespace RE
 		[[nodiscard]] bool IsFleeing()
 		{
 			using func_t = decltype(&CombatGroup::IsFleeing);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1150186, 2238182) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1150186, 2238182) };  // VR: verified
 			return func(this);
 		}
 

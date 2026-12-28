@@ -348,7 +348,7 @@ namespace RE
 			[[nodiscard]] static ErrorCode GetOrCreateStream(const char* a_name, Location& a_location, BSTSmartPointer<Stream>& a_result)
 			{
 				using func_t = ErrorCode(IEntryDB*, const char*, Location&, BSTSmartPointer<Stream>&);
-				static REL::Relocation<func_t*> func{ REL::VariantID(1488112, 2269447, 0x1BEC610) };  // VR: tested
+				static REL::Relocation<func_t*> func{ REL::VariantID(1488112, 2269447, 0x1BEC610) };  // VR: verified
 				return func(nullptr, a_name, a_location, a_result);
 			}
 

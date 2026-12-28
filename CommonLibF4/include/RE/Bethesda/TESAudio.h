@@ -244,7 +244,7 @@ namespace RE
 		static bool PlayOneShot(BSSoundHandle& a_handle, BGSSoundDescriptorForm* a_descriptor, const NiPoint3& a_position, NiAVObject* a_objectToFollow, bool a_highPriority)
 		{
 			using func_t = decltype(&BGSAudio::PlayOneShot);
-			static REL::Relocation<func_t> func{ REL::RelocationID(376497, 2228531) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(376497, 2228531) };  // VR: verified
 			return func(a_handle, a_descriptor, a_position, a_objectToFollow, a_highPriority);
 		}
 	};
@@ -357,7 +357,7 @@ namespace RE
 		inline void AddRemoveCategoryDucking(CategoryDuckingType a_type, bool a_add)
 		{
 			using func_t = decltype(&AddRemoveCategoryDucking);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1455887, 2227000) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1455887, 2227000) };  // VR: verified
 			return func(a_type, a_add);
 		}
 

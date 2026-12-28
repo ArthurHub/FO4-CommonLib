@@ -532,7 +532,7 @@ namespace RE
 		void SetCameraOverride(bool a_override)
 		{
 			using func_t = decltype(&PlayerCamera::SetCameraOverride);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1418633, 2248407) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1418633, 2248407) };  // VR: verified
 			return func(this, a_override);
 		}
 
@@ -684,7 +684,7 @@ namespace RE
 		void StartAutoVanityMode()
 		{
 			using func_t = decltype(&PlayerCamera::StartAutoVanityMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(853233, 2248417) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(853233, 2248417) };  // VR: verified
 			return func(this);
 		}
 

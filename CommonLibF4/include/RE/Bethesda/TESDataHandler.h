@@ -823,7 +823,7 @@ namespace RE
 		inline bool WriteOut(const BSTArray<TESFile*>& a_files)
 		{
 			using func_t = decltype(&WriteOut);
-			static REL::Relocation<func_t> func{ REL::RelocationID(420121, 2189106) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(420121, 2189106) };  // VR: verified
 			return func(a_files);
 		}
 	}

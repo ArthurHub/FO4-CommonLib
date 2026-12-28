@@ -1114,9 +1114,9 @@ namespace RE::HookSites
 	};
 	// The effect shader's per-geometry setup call (0x2813560). FRIK hooks it.
 	inline constexpr CallSite EffectShaderSetup{
-		REL::VariantID(0, 0, 0x28D31F0),  // 0x28D31F0, VR: checked
+		REL::VariantID(0, 0, 0x28D31F0),  // 0x28D31F0, VR: tested
 		REL::VariantOffset(0, 0, 0x4A),
-		REL::VariantID(0, 0, 0x2813560)  // 0x2813560, VR: checked
+		REL::VariantID(0, 0, 0x2813560)  // 0x2813560, VR: tested
 	};
 
 	// Patch sites.
@@ -3482,15 +3482,15 @@ namespace RE::HookSites
 
 	// The scene depth-stencil is bound while this commits the graphics state.
 	inline constexpr CallSite SceneDepthCommitGraphicsState{
-		REL::VariantID(0, 0, 0x1D8E7C0),  // 0x1D8E7C0, VR: checked
+		REL::VariantID(0, 0, 0x1D8E7C0),  // 0x1D8E7C0, VR: tested
 		REL::VariantOffset(0, 0, 0x8A),
-		REL::VariantID(0, 0, 0x1D9B5D0)  // CommitGraphicsState, VR: checked
+		REL::VariantID(0, 0, 0x1D9B5D0)  // CommitGraphicsState, VR: tested
 	};
 	// The player-space pass draw: the Pip-Boy, then PlayerWorldNode (hands, wands).
 	inline constexpr CallSite PlayerPassDraw{
-		REL::VariantID(0, 0, 0x284E370),  // 0x284E370, VR: checked
+		REL::VariantID(0, 0, 0x284E370),  // 0x284E370, VR: tested
 		REL::VariantOffset(0, 0, 0x31C),
-		REL::VariantID(0, 0, 0x27FF820)  // BSShaderUtil::RenderScene, VR: checked
+		REL::VariantID(0, 0, 0x27FF820)  // BSShaderUtil::RenderScene, VR: tested
 	};
 
 	// The console, VR only.
@@ -3498,9 +3498,9 @@ namespace RE::HookSites
 	// ConsoleLog::Print handing the line it formatted to ConsoleLog::AddString: a hook here sees every
 	// line the console prints, also before the console menu first opens. RPS UI Framework hooks it.
 	inline constexpr CallSite ConsolePrintAddString{
-		REL::VariantID(0, 0, 0x12E3E80),  // ConsoleLog::Print, VR: checked
+		REL::VariantID(0, 0, 0x12E3E80),  // ConsoleLog::Print, VR: tested
 		REL::VariantOffset(0, 0, 0x5F),
-		REL::VariantID(0, 0, 0x12E3F10)  // ConsoleLog::AddString, VR: checked
+		REL::VariantID(0, 0, 0x12E3F10)  // ConsoleLog::AddString, VR: tested
 	};
 
 	// Patch sites, VR only.

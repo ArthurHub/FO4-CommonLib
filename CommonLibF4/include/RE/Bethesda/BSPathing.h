@@ -397,7 +397,7 @@ namespace RE
 		void PrintDebugText(char* a_buffer, std::int32_t a_size) const
 		{
 			using func_t = decltype(&BSPathingLocation::PrintDebugText);
-			static REL::Relocation<func_t> func{ REL::RelocationID(681163, 2300665) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(681163, 2300665) };  // VR: verified
 			return func(this, a_buffer, a_size);
 		}
 

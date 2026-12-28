@@ -166,7 +166,7 @@ namespace RE
 		void ClearGeomArray()
 		{
 			using func_t = decltype(&BSFadeNode::ClearGeomArray);
-			static REL::Relocation<func_t> func{ REL::RelocationID(667542, 2316483) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(667542, 2316483) };  // VR: verified
 			return func(this);
 		}
 
@@ -229,7 +229,7 @@ namespace RE
 		void Init()
 		{
 			using func_t = decltype(&BSFadeNode::Init);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1211707, 2316458) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1211707, 2316458) };  // VR: verified
 			return func(this);
 		}
 

@@ -41,7 +41,7 @@ namespace RE
 		void UnregisterCodeObject(Scaleform::GFx::Value& a_menuObj)
 		{
 			using func_t = decltype(&SWFToCodeFunctionHandler::UnregisterCodeObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(665544, 2287416) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(665544, 2287416) };  // VR: verified
 			return func(this, a_menuObj);
 		}
 	};

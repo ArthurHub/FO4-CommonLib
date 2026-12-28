@@ -845,7 +845,7 @@ namespace RE
 		[[nodiscard]] bool IsBodyConstrained()
 		{
 			using func_t = decltype(&bhkNPCollisionObject::IsBodyConstrained);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1066019, 2277954) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1066019, 2277954) };  // VR: verified
 			return func(this);
 		}
 
@@ -908,7 +908,7 @@ namespace RE
 		bhkNPCollisionObject* ctor(std::uint32_t a_bodyIndex, bhkPhysicsSystem* a_system)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(238994, 2277915) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(238994, 2277915) };  // VR: verified
 			return func(this, a_bodyIndex, a_system);
 		}
 

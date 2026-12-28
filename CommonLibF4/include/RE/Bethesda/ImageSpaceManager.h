@@ -372,7 +372,7 @@ namespace RE
 		void SetOverrideBaseData(ImageSpaceBaseData* a_data)
 		{
 			using func_t = decltype(&ImageSpaceManager::SetOverrideBaseData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1279301, 2316607) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1279301, 2316607) };  // VR: verified
 			return func(this, a_data);
 		}
 

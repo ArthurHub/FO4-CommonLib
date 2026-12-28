@@ -153,7 +153,7 @@ namespace RE
 		[[nodiscard]] inline bool ItemGeneratesPower(TESObjectREFR& a_refr)
 		{
 			using func_t = decltype(&ItemGeneratesPower);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1068273, 2195079) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1068273, 2195079) };  // VR: verified
 			return func(a_refr);
 		}
 

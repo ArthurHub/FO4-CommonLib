@@ -694,7 +694,7 @@ namespace RE
 		void ProcessShouldEquipItems(BSScrapArray<BSTTuple<std::uint32_t, std::uint32_t>>& a_toEquip)
 		{
 			using func_t = decltype(&BGSInventoryList::ProcessShouldEquipItems);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1118634, 2194168) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1118634, 2194168) };  // VR: verified
 			return func(this, a_toEquip);
 		}
 
@@ -715,7 +715,7 @@ namespace RE
 		void RemoveDefaultLeveledItems()
 		{
 			using func_t = decltype(&BGSInventoryList::RemoveDefaultLeveledItems);
-			static REL::Relocation<func_t> func{ REL::RelocationID(13019, 2194171) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(13019, 2194171) };  // VR: verified
 			return func(this);
 		}
 
@@ -1126,14 +1126,14 @@ namespace RE
 		[[nodiscard]] LOCK_LEVEL GetLockLevel(TESObjectREFR* a_owner)
 		{
 			using func_t = decltype(&REFR_LOCK::GetLockLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(782953, 2191018) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(782953, 2191018) };  // VR: tested
 			return func(this, a_owner);
 		}
 
 		void SetLocked(bool a_locked)
 		{
 			using func_t = decltype(&REFR_LOCK::SetLocked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(157617, 2191020) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(157617, 2191020) };  // VR: tested
 			return func(this, a_locked);
 		}
 
@@ -1598,7 +1598,7 @@ namespace RE
 		REFR_LOCK* AddLock()
 		{
 			using func_t = decltype(&TESObjectREFR::AddLock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1303717, 2202646) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1303717, 2202646) };  // VR: tested
 			return func(this);
 		}
 
@@ -2102,7 +2102,7 @@ namespace RE
 		[[nodiscard]] bool MakeInventoryChanges()
 		{
 			using func_t = decltype(&TESObjectREFR::MakeInventoryChanges);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1042757, 2200952) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1042757, 2200952) };  // VR: verified
 			return func(this);
 		}
 
@@ -2278,7 +2278,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetInventoryItemStack(const BGSObjectInstance& a_object) const
 		{
 			using func_t = decltype(&TESObjectREFR::GetInventoryItemStack);
-			static REL::Relocation<func_t> func{ REL::RelocationID(156363, 2200972) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(156363, 2200972) };  // VR: verified
 			return func(this, a_object);
 		}
 
@@ -2299,7 +2299,7 @@ namespace RE
 		[[nodiscard]] TBO_InstanceData* GetInventoryItemInstanceData(TESBoundObject* a_object, std::uint32_t a_stackIndex) const
 		{
 			using func_t = decltype(&TESObjectREFR::GetInventoryItemInstanceData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(142432, 2200974) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(142432, 2200974) };  // VR: verified
 			return func(this, a_object, a_stackIndex);
 		}
 
@@ -2310,7 +2310,7 @@ namespace RE
 		void SetItemOwnership(TESBoundObject* a_object, std::uint32_t a_stackIndex, TESForm* a_owner)
 		{
 			using func_t = decltype(&TESObjectREFR::SetItemOwnership);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1486548, 2200967) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1486548, 2200967) };  // VR: verified
 			return func(this, a_object, a_stackIndex, a_owner);
 		}
 
@@ -2559,7 +2559,7 @@ namespace RE
 		void GetBoundCenter(NiPoint3& a_out) const
 		{
 			using func_t = decltype(&TESObjectREFR::GetBoundCenter);
-			static REL::Relocation<func_t> func{ REL::VariantID(1575693, 2201091, 0x3F0E50) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1575693, 2201091, 0x3F0E50) };  // VR: verified
 			return func(this, a_out);
 		}
 
@@ -3031,7 +3031,7 @@ namespace RE
 		void RemoveLock()
 		{
 			using func_t = decltype(&TESObjectREFR::RemoveLock);
-			static REL::Relocation<func_t> func{ REL::RelocationID(944514, 2202647) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(944514, 2202647) };  // VR: verified
 			return func(this);
 		}
 
@@ -3168,7 +3168,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetKeywordItemCount(BGSKeyword* a_keyword, ENUM_FORM_ID a_type, bool a_wornOnly, BSScrapArray<TESForm*>* a_items)
 		{
 			using func_t = decltype(&TESObjectREFR::GetKeywordItemCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(130321, 2200994) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(130321, 2200994) };  // VR: verified
 			return func(this, a_keyword, a_type, a_wornOnly, a_items);
 		}
 
@@ -3539,7 +3539,7 @@ namespace RE
 		void PayGoldToContainer(TESObjectREFR* a_container, std::int32_t a_amount)
 		{
 			using func_t = decltype(&TESObjectREFR::PayGoldToContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(816558, 2200924) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(816558, 2200924) };  // VR: verified
 			return func(this, a_container, a_amount);
 		}
 
@@ -3810,7 +3810,7 @@ namespace RE
 		[[nodiscard]] float GetDamage()
 		{
 			using func_t = decltype(&Explosion::GetDamage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1270292, 2236658) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1270292, 2236658) };  // VR: verified
 			return func(this);
 		}
 

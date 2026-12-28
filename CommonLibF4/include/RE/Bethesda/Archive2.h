@@ -134,7 +134,7 @@ namespace RE::BSResource::Archive2
 		ErrorCode NextString()
 		{
 			using func_t = decltype(&DataReader::NextString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(515639, 2269269) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(515639, 2269269) };  // VR: verified
 			return func(this);
 		}
 

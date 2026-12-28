@@ -175,7 +175,7 @@ namespace RE
 		static void SelectSoundTrack(std::uint32_t a_track, std::uint32_t& a_flags)
 		{
 			using func_t = decltype(&Movie::SelectSoundTrack);
-			static REL::Relocation<func_t> func{ REL::RelocationID(991905, 2300550) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(991905, 2300550) };  // VR: verified
 			return func(a_track, a_flags);
 		}
 

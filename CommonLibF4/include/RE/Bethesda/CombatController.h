@@ -118,7 +118,7 @@ namespace RE
 		[[nodiscard]] float GetContinuousDamageTaken()
 		{
 			using func_t = decltype(&CombatState::GetContinuousDamageTaken);
-			static REL::Relocation<func_t> func{ REL::RelocationID(279752, 2240104) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(279752, 2240104) };  // VR: verified
 			return func(this);
 		}
 
@@ -954,7 +954,7 @@ namespace RE
 		[[nodiscard]] bool IsItemValid(const CombatInventoryItem* a_item) const
 		{
 			using func_t = decltype(&CombatInventory::IsItemValid);
-			static REL::Relocation<func_t> func{ REL::RelocationID(705457, 2238331) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(705457, 2238331) };  // VR: verified
 			return func(this, a_item);
 		}
 

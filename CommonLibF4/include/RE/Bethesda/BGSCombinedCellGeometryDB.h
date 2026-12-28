@@ -227,7 +227,7 @@ namespace RE
 			[[nodiscard]] bool GetHasDataForCell(const CDXInfoKey& a_key, CDXTree::Cursor& a_cursor)
 			{
 				using func_t = decltype(&CDX::GetHasDataForCell);
-				static REL::Relocation<func_t> func{ REL::RelocationID(478254, 2199380) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(478254, 2199380) };  // VR: verified
 				return func(this, a_key, a_cursor);
 			}
 

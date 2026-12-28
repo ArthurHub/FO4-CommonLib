@@ -196,7 +196,7 @@ namespace RE
 		void LoadTerminalHolotape(BGSTerminal* a_terminal)
 		{
 			using func_t = decltype(&PipboyManager::LoadTerminalHolotape);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC33C60) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC33C60) };  // VR: verified
 			return func(this, a_terminal);
 		}
 #endif
@@ -323,7 +323,7 @@ namespace RE
 		void TriggerVHold()
 		{
 			using func_t = decltype(&PipboyManager::TriggerVHold);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1145232, 2225475) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1145232, 2225475) };  // VR: verified
 			return func(this);
 		}
 

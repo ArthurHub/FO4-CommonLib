@@ -187,7 +187,7 @@ namespace RE
 		void SetCurrentClimate(TESClimate* a_climate, bool a_force)
 		{
 			using func_t = decltype(&Sky::SetCurrentClimate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(434824, 2208856) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(434824, 2208856) };  // VR: verified
 			return func(this, a_climate, a_force);
 		}
 

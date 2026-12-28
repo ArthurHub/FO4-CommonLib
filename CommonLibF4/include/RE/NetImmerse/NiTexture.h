@@ -118,7 +118,7 @@ namespace RE
 		[[nodiscard]] static NiTexture* CreateEmpty(const BSFixedString& a_name, bool a_isSRGB, bool a_unused)
 		{
 			using func_t = decltype(&NiTexture::CreateEmpty);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1255534, 2270138) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1255534, 2270138) };  // VR: verified
 			return func(a_name, a_isSRGB, a_unused);
 		}
 

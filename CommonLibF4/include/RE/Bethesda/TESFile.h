@@ -117,7 +117,7 @@ namespace RE
 		void AllocateBuffer(std::uint64_t a_size)
 		{
 			using func_t = decltype(&BSFile::AllocateBuffer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1014032, 2268959) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1014032, 2268959) };  // VR: verified
 			return func(this, a_size);
 		}
 

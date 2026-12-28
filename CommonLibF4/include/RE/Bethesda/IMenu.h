@@ -764,7 +764,7 @@ namespace RE
 		void SetMemberUInt(const char* a_name, std::uint32_t a_value)
 		{
 			using func_t = decltype(&BSGFxObject::SetMemberUInt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(840966, 2287010) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(840966, 2287010) };  // VR: verified
 			return func(this, a_name, a_value);
 		}
 
@@ -4303,7 +4303,7 @@ namespace RE
 		void OnExitingFade()
 		{
 			using func_t = decltype(&ScopeMenu::OnExitingFade);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1112032, 2224475) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1112032, 2224475) };  // VR: verified
 			return func(this);
 		}
 
@@ -4406,7 +4406,7 @@ namespace RE
 		[[nodiscard]] inline const BSFixedString& QHUDMenu()
 		{
 			using func_t = decltype(&QHUDMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(579695, 2284866) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(579695, 2284866) };  // VR: verified
 			return func();
 		}
 
@@ -5121,7 +5121,7 @@ namespace RE
 		static void ToggleSleepWaitMenu(const ObjectRefHandle& a_bed, bool a_sleep)
 		{
 			using func_t = decltype(&SleepWaitMenu::ToggleSleepWaitMenu);
-			static REL::Relocation<func_t> func{ REL::VariantID(846428, 2249519, 0x132E220) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(846428, 2249519, 0x132E220) };  // VR: verified
 			return func(a_bed, a_sleep);
 		}
 

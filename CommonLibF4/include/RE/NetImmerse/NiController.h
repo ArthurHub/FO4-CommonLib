@@ -80,7 +80,7 @@ namespace RE
 		void DeactivateAll(float a_easeOutTime)
 		{
 			using func_t = decltype(&NiControllerManager::DeactivateAll);
-			static REL::Relocation<func_t> func{ REL::RelocationID(597628, 2201391) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(597628, 2201391) };  // VR: verified
 			return func(this, a_easeOutTime);
 		}
 

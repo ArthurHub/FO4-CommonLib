@@ -369,7 +369,7 @@ namespace RE
 		[[nodiscard]] inline std::int32_t GetSoundLevelValue(SOUND_LEVEL a_level, float a_mult)
 		{
 			using func_t = decltype(&AiFormulas::GetSoundLevelValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(134575, 2208966) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(134575, 2208966) };  // VR: verified
 			return func(a_level, a_mult);
 		}
 

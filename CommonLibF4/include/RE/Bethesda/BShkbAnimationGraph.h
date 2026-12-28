@@ -208,7 +208,7 @@ namespace RE
 		[[nodiscard]] bool SetVariableImpl(const BSFixedString& a_name, bool a_value)
 		{
 			using func_t = bool (*)(BShkbAnimationGraph*, const BSFixedString&, bool);
-			static REL::Relocation<func_t> func{ REL::RelocationID(563624, 2256875) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(563624, 2256875) };  // VR: verified
 			return func(this, a_name, a_value);
 		}
 
@@ -308,7 +308,7 @@ namespace RE
 		[[nodiscard]] bool GetVariableImpl(const BSFixedString& a_name, bool& a_value) const
 		{
 			using func_t = bool (*)(const BShkbAnimationGraph*, const BSFixedString&, bool&);
-			static REL::Relocation<func_t> func{ REL::VariantID(815875, 2256880, 0x16AE4B0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(815875, 2256880, 0x16AE4B0) };  // VR: verified
 			return func(this, a_name, a_value);
 		}
 

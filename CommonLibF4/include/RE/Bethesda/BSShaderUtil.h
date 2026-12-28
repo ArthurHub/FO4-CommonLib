@@ -126,7 +126,7 @@ namespace RE::BSShaderUtil
 	inline void SetCameraFOV(NiCamera* a_camera, float a_fov, float a_far, float a_near)
 	{
 		using func_t = decltype(&SetCameraFOV);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1463640, 2317602) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(1463640, 2317602) };  // VR: verified
 		return func(a_camera, a_fov, a_far, a_near);
 	}
 

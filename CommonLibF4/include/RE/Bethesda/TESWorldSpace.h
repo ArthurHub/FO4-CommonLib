@@ -258,7 +258,7 @@ namespace RE
 		bool GetWaterHeight(const NiPoint3& a_point, float& a_height)
 		{
 			using func_t = decltype(&TESWorldSpace::GetWaterHeight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(924104, 2202874) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(924104, 2202874) };  // VR: verified
 			return func(this, a_point, a_height);
 		}
 

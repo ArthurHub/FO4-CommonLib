@@ -441,7 +441,7 @@ namespace RE
 		static void SetMotionBlurRecurse(NiAVObject* a_object, bool a_set)
 		{
 			using func_t = decltype(&BSShaderProperty::SetMotionBlurRecurse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1037472, 2316288) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1037472, 2316288) };  // VR: verified
 			return func(a_object, a_set);
 		}
 
@@ -530,7 +530,7 @@ namespace RE
 		void MakeValidForRendering(BSGeometry* a_geometry)
 		{
 			using func_t = decltype(&BSLightingShaderProperty::MakeValidForRendering);
-			static REL::Relocation<func_t> func{ REL::RelocationID(226872, 2316421) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(226872, 2316421) };  // VR: verified
 			return func(this, a_geometry);
 		}
 

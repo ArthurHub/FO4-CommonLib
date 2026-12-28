@@ -143,7 +143,7 @@ namespace RE
 		void RestoreCullState()
 		{
 			using func_t = decltype(&BGSTerrainManager::RestoreCullState);
-			static REL::Relocation<func_t> func{ REL::RelocationID(45609, 2213624) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(45609, 2213624) };  // VR: verified
 			return func(this);
 		}
 

@@ -207,7 +207,7 @@ namespace RE
 		[[nodiscard]] bool HasTransformController() const
 		{
 			using func_t = decltype(&NiAVObject::HasTransformController);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1272325, 2270128) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1272325, 2270128) };  // VR: verified
 			return func(this);
 		}
 

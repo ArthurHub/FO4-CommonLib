@@ -89,7 +89,7 @@ namespace RE
 		void SetBoneMatrices(BSGeometry* a_geometry)
 		{
 			using func_t = decltype(&BSShader::SetBoneMatrices);
-			static REL::Relocation<func_t> func{ REL::VariantID(595476, 2318868, 0x2813810) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(595476, 2318868, 0x2813810) };  // VR: verified
 			return func(this, a_geometry);
 		}
 

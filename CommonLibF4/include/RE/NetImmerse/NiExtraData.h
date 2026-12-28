@@ -334,7 +334,7 @@ namespace RE
 		void ResetCurrentMorphs(float a_blend)
 		{
 			using func_t = decltype(&BSFaceGenAnimationData::ResetCurrentMorphs);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1174798, 2209133) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1174798, 2209133) };  // VR: verified
 			return func(this, a_blend);
 		}
 
@@ -521,7 +521,7 @@ namespace RE
 		BSFaceGenBaseMorphExtraData* ctor(BSGeometry* a_geometry)
 		{
 			using func_t = decltype(&BSFaceGenBaseMorphExtraData::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1538752, 2209430) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1538752, 2209430) };  // VR: verified
 			return func(this, a_geometry);
 		}
 

@@ -829,7 +829,7 @@ namespace RE
 			void CancelTimerGameTime(std::int32_t a_timerID, BSTSmartPointer<BSScript::Object>& a_object)
 			{
 				using func_t = decltype(&TimerEventHandler::CancelTimerGameTime);
-				static REL::Relocation<func_t> func{ REL::VariantID(1375222, 2254900, 0x14F3600) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(1375222, 2254900, 0x14F3600) };  // VR: verified
 				return func(this, a_timerID, a_object);
 			}
 

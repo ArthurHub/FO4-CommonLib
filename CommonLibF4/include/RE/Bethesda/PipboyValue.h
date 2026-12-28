@@ -239,7 +239,7 @@ namespace RE
 		{
 			using func_t = void (*)(PipboyObject*, const BSFixedString&, const T&);
 			if constexpr (std::is_same_v<T, bool>) {
-				static REL::Relocation<func_t> func{ REL::RelocationID(1563865, 2225298) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(1563865, 2225298) };  // VR: verified
 				return func(this, a_name, a_value);
 			} else if constexpr (std::is_same_v<T, float>) {
 				static REL::Relocation<func_t> func{ REL::RelocationID(965774, 2225296) };  // VR: tested

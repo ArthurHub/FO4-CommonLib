@@ -477,7 +477,7 @@ namespace RE
 			void Invalidate()
 			{
 				using func_t = decltype(&BSGraphics::RendererShadowState::Invalidate);
-				static REL::Relocation<func_t> func{ REL::VariantID(1244391, 2277078, 0x1DA6170) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(1244391, 2277078, 0x1DA6170) };  // VR: verified
 				return func(this);
 			}
 
@@ -714,7 +714,7 @@ namespace RE
 			[[nodiscard]] TriShapeDataAccess* GetTriShapeDataAccess(IndexBuffer* a_indexBuffer, bool a_unk)
 			{
 				using func_t = decltype(&Renderer::GetTriShapeDataAccess);
-				static REL::Relocation<func_t> func{ REL::RelocationID(751226, 2276893) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(751226, 2276893) };  // VR: verified
 				return func(this, a_indexBuffer, a_unk);
 			}
 
@@ -1084,7 +1084,7 @@ namespace RE
 			void GetTextureDimensions(Texture* a_texture, std::uint32_t& a_width, std::uint32_t& a_height)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::GetTextureDimensions);
-				static REL::Relocation<func_t> func{ REL::RelocationID(289187, 2276926) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(289187, 2276926) };  // VR: verified
 				return func(this, a_texture, a_width, a_height);
 			}
 
@@ -2459,7 +2459,7 @@ namespace RE
 			[[nodiscard]] std::uint32_t QCurrentRenderTargetHeight() const
 			{
 				using func_t = decltype(&BSGraphics::RenderTargetManager::QCurrentRenderTargetHeight);
-				static REL::Relocation<func_t> func{ REL::RelocationID(745539, 2277181) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::RelocationID(745539, 2277181) };  // VR: verified
 				return func(this);
 			}
 

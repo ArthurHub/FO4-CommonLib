@@ -207,7 +207,7 @@ namespace RE
 		inline void TransformWorldPoseToModelPose(std::int32_t a_numTransforms, const hkQsTransformf& a_worldFromModel, const hkQsTransformf* a_poseWorld, hkQsTransformf* a_poseModelOut)
 		{
 			using func_t = decltype(&TransformWorldPoseToModelPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1139527, 2260694) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1139527, 2260694) };  // VR: verified
 			return func(a_numTransforms, a_worldFromModel, a_poseWorld, a_poseModelOut);
 		}
 
@@ -278,7 +278,7 @@ namespace RE
 		inline void TransformLocalPoseToWorldPose(std::int32_t a_numTransforms, const std::int16_t* a_parentIndices, const hkQsTransformf& a_worldFromModel, const hkQsTransformf* a_poseLocal, hkQsTransformf* a_poseWorldOut)
 		{
 			using func_t = decltype(&TransformLocalPoseToWorldPose);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1377857, 2260695) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1377857, 2260695) };  // VR: verified
 			return func(a_numTransforms, a_parentIndices, a_worldFromModel, a_poseLocal, a_poseWorldOut);
 		}
 	}

@@ -623,7 +623,7 @@ namespace RE
 		static void ClearOverrideColor()
 		{
 			using func_t = decltype(&ImageSpaceEffectVatsTarget::ClearOverrideColor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1187937, 2317987) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1187937, 2317987) };  // VR: verified
 			return func();
 		}
 
