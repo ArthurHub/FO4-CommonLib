@@ -34,6 +34,18 @@ namespace RE
 		virtual void OnCharacterEvent(const CharacterEvent*) { return; }          // 07, VR 0A
 		virtual void OnButtonEvent(const ButtonEvent*) { return; }                // 08, VR 0B
 
+		/**
+		 * Gives the user an event as the game does: when it is enabled, the event isn't stopped and ShouldHandleEvent takes it, the virtual
+		 * of the event's type. 1.10.984 and later have it inlined for the player's controls and the menus, so a hook there sees only
+		 * the camera's events; the vtable's slots are reached on every version.
+		 */
+		void HandleInputEvent(const InputEvent* a_event)
+		{
+			using func_t = decltype(&BSInputEventUser::HandleInputEvent);
+			static REL::Relocation<func_t> func{ REL::RelocationID(273977, 2248445) };  // VR: checked
+			return func(this, a_event);
+		}
+
 		F4_HEAP_REDEFINE_NEW(BSInputEventUser);
 
 		// members

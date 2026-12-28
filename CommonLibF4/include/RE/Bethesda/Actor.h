@@ -5484,6 +5484,16 @@ namespace RE
 		}
 
 		/**
+		 * Whether the behavior graph's iSyncSprintState is above 0: it has been told to sprint, and bIsSprinting follows.
+		 */
+		[[nodiscard]] bool GetWantSprinting()
+		{
+			using func_t = decltype(&Actor::GetWantSprinting);
+			static REL::Relocation<func_t> func{ REL::RelocationID(680559, 2230402) };  // VR: checked
+			return func(this);
+		}
+
+		/**
 		 * The behavior graph's own bIsSprinting, which lags behind the actor's state.
 		 */
 		[[nodiscard]] bool GetGraphSprinting()

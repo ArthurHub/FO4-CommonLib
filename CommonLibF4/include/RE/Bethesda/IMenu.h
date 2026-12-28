@@ -1536,6 +1536,16 @@ namespace RE
 			return func();
 		}
 
+		/**
+		 * Opens the console, or closes it when it is open, as its key does. The key's own checks, survival mode among them, are the caller's.
+		 */
+		static void ToggleOpenConsole()
+		{
+			using func_t = decltype(&Console::ToggleOpenConsole);
+			static REL::Relocation<func_t> func{ REL::VariantID(1484235, 2248542, 0x12DCD00) };  // VR: checked
+			return func();
+		}
+
 		[[nodiscard]] static decltype(auto) GetCurrentPickIndex()
 		{
 			static REL::Relocation<std::int32_t*> currentPickIndex{ REL::RelocationID(1407033, 2701382) };
@@ -4748,6 +4758,18 @@ namespace RE
 		using StartMenuBase::GetMember;
 
 		/**
+		 * Opens the pause menu, or closes it when it is open, as the pause button does: nothing while a control is being remapped, while a
+		 * menu that forbids it is open or the player goes through a door. It hides FavoritesMenu first. From 1.10.984 on a_ignoreBlocks
+		 * opens it all the same, unless MainMenu is open; 1.11.x takes the caller's name too, which 1.11.240 ignores.
+		 */
+		static void TogglePauseMenu(bool a_ignoreBlocks = false, const char* a_caller = "PlayerPause")
+		{
+			using func_t = decltype(&PauseMenu::TogglePauseMenu);
+			static REL::Relocation<func_t> func{ REL::RelocationID(466621, 2223963) };  // VR: checked
+			return func(a_ignoreBlocks, a_caller);
+		}
+
+		/**
 		 * Greys out the menu's save and load entries while the game refuses to do so, saves in survival too.
 		 */
 		void CheckIfSaveLoadPossible()
@@ -5133,6 +5155,17 @@ namespace RE
 		virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override;                   // 03
 		virtual void               AdvanceMovie(float a_timeDelta, std::uint64_t a_time) override;  // 04
 		virtual void               PreDisplay() override;                                           // 05
+
+		/**
+		 * What the VATS button does with an event of it: held longer than fVANSButtonHeldThreshold shows the way to the quest (V.A.N.S.), let go
+		 * sooner opens VATS. Nothing while VATS is open or can't be entered.
+		 */
+		static void HandleMenuButton(const ButtonEvent& a_event)
+		{
+			using func_t = decltype(&VATSMenu::HandleMenuButton);
+			static REL::Relocation<func_t> func{ REL::VariantID(1313739, 2224716, 0xBEB280) };  // VR: checked
+			return func(a_event);
+		}
 
 		/**
 		 * Fills the movie's list of the body parts of a_target the player can aim at, and the menu's own of them. On flat the

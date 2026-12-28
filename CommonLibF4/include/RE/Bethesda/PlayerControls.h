@@ -618,6 +618,39 @@ namespace RE
 		void RegisterHandler(HeldStateHandler* a_handler) { DoRegisterHandler(a_handler, true); }
 
 		/**
+		 * Has every handler that holds something (heldStateActive) let go of it at its next event. While the handlers are being given
+		 * events, once that is over.
+		 */
+		void SetupHeldStatesForForceRelease()
+		{
+			using func_t = decltype(&PlayerControls::SetupHeldStatesForForceRelease);
+			static REL::Relocation<func_t> func{ REL::RelocationID(44322, 2234797) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Ends now what the handlers hold and have been set up to let go of: an attack, aiming, a grab. Each gets a ButtonEvent named
+		 * ForceRelease. While the handlers are being given events, once that is over. Call SetupHeldStatesForForceRelease first.
+		 */
+		void ForceReleaseHeldStateHandlers()
+		{
+			using func_t = decltype(&PlayerControls::ForceReleaseHeldStateHandlers);
+			static REL::Relocation<func_t> func{ REL::RelocationID(389891, 2234798) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Whether the handlers get events now: not in a menu mode, with blockPlayerInput set, while the player is dying, in a scene that takes
+		 * the controls, nor, on flat, with the Pip-Boy up. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] bool ShouldProcessPlayerInput()
+		{
+			using func_t = decltype(&PlayerControls::ShouldProcessPlayerInput);
+			static REL::Relocation<func_t> func{ REL::VariantID(463069, 0, 0xFC21D0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
 		 * attackHandler's rightAttackHeldSeconds: how long the right attack button has been held; -1 without the
 		 * handler.
 		 */

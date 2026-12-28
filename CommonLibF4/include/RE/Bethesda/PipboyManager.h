@@ -200,6 +200,29 @@ namespace RE
 		}
 #endif
 
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		/**
+		 * Opens the Pip-Boy at once with a menu in it (PipboyMenu::MENU_NAME), on the arm or projected as the settings say. The Pip-Boy's
+		 * button and touch call it. Nothing while the player gets into or out of power armor. FO4VR only; the name is ours.
+		 */
+		void OpenPipboyVR(const BSFixedString& a_menuName)
+		{
+			using func_t = decltype(&PipboyManager::OpenPipboyVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC32840) };  // VR: checked
+			return func(this, a_menuName);
+		}
+
+		/**
+		 * Closes the Pip-Boy OpenPipboyVR opened. FO4VR only; the name is ours.
+		 */
+		void ClosePipboyVR(const BSFixedString& a_menuName)
+		{
+			using func_t = decltype(&PipboyManager::ClosePipboyVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xC32A20) };  // VR: checked
+			return func(this, a_menuName);
+		}
+#endif
+
 		void PlayPipboyOpenAnim(const RE::BSFixedString& a_menuName)
 		{
 			using func_t = decltype(&PipboyManager::PlayPipboyOpenAnim);

@@ -1301,6 +1301,28 @@ namespace RE
 		}
 
 		/**
+		 * Turns the sprint that the button asks for on or off. SprintHandler calls it when the button goes down, after StopSneaking and
+		 * only while the player may sprint; UpdateSprintInput does the rest each frame.
+		 */
+		void ToggleControllerSprint()
+		{
+			using func_t = decltype(&PlayerCharacter::ToggleControllerSprint);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1266044, 2233198) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Activates what one wand points at (a_hand 0 left, 1 right, as primaryWandHand; 3 is ActivatePickRef), as the activate button of
+		 * that hand does. False when there is nothing, on a mount, and for the secondary hand in power armor. FO4VR only; the name is ours.
+		 */
+		bool ActivatePickRefOfHand(std::uint32_t a_hand)
+		{
+			using func_t = decltype(&PlayerCharacter::ActivatePickRefOfHand);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xEF8B00) };  // VR: checked
+			return func(this, a_hand);
+		}
+
+		/**
 		 * Whether the player may activate a_ref beyond his reach, as he can a follower he gives orders to.
 		 */
 		[[nodiscard]] bool CanActivateAtADistance(TESObjectREFR* a_ref)
