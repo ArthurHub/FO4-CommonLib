@@ -316,7 +316,7 @@ namespace RE
 		}
 
 		/**
-		 * The same without waiting: false for a task that is running.
+		 * The same without waiting: false for a task that is running, finishing or in its PostProcess. True for one that is canceled already.
 		 */
 		bool TryCancelTask(IOTask* a_task, void* a_owner)
 		{
