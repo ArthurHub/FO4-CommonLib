@@ -765,7 +765,7 @@ namespace RE
 		void SetBlendingOutFirstPersonRotationOffset(bool a_blendingOut)
 		{
 			using func_t = decltype(&PlayerCharacter::SetBlendingOutFirstPersonRotationOffset);
-			static REL::Relocation<func_t> func{ REL::RelocationID(766372, 2233220) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(766372, 2233220) };  // VR: tested
 			return func(this, a_blendingOut);
 		}
 

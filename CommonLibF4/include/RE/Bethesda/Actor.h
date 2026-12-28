@@ -5024,7 +5024,7 @@ namespace RE
 		[[nodiscard]] bool ShouldAttackKillActor(Actor* a_victim)
 		{
 			using func_t = decltype(&Actor::ShouldAttackKillActor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(885769, 2231076) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(885769, 2231076) };  // VR: tested
 			return func(this, a_victim);
 		}
 
@@ -5045,7 +5045,7 @@ namespace RE
 		void UpdateCombatData()
 		{
 			using func_t = decltype(&Actor::UpdateCombatData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1219317, 2229666) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1219317, 2229666) };  // VR: tested
 			return func(this);
 		}
 

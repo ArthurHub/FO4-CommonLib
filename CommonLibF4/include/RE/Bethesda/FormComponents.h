@@ -2214,7 +2214,7 @@ namespace RE
 		void QueueAddons(QueuedFile* a_parent, std::uint32_t a_loadLevel)
 		{
 			using func_t = decltype(&TESModel::QueueAddons);
-			static REL::Relocation<func_t> func{ REL::RelocationID(573534, 2193307) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(573534, 2193307) };  // VR: tested
 			return func(this, a_parent, a_loadLevel);
 		}
 

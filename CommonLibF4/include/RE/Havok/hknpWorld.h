@@ -858,7 +858,7 @@ namespace RE
 		void ActivateBodies(const hkArrayBase<hknpBodyId>& a_bodyIds, std::uint8_t a_broadPhaseLayer)
 		{
 			using func_t = decltype(&hknpWorld::ActivateBodies);
-			static REL::Relocation<func_t> func{ REL::RelocationID(238090, 2255700) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(238090, 2255700) };  // VR: tested
 			return func(this, a_bodyIds, a_broadPhaseLayer);
 		}
 

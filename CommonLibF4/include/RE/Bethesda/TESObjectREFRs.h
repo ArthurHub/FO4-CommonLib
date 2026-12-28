@@ -3083,7 +3083,7 @@ namespace RE
 		void SetMarkerUsed(std::uint32_t a_marker, Actor& a_actor, bool a_used, bool a_ignoreReservations)
 		{
 			using func_t = decltype(&TESObjectREFR::SetMarkerUsed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(132520, 2202567) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(132520, 2202567) };  // VR: tested
 			return func(this, a_marker, a_actor, a_used, a_ignoreReservations);
 		}
 

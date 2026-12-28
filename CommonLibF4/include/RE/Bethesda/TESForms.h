@@ -1222,7 +1222,7 @@ namespace RE
 		void SetFile(TESFile* a_file)
 		{
 			using func_t = decltype(&TESForm::SetFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(140014, 2193106) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(140014, 2193106) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -3553,7 +3553,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetGrassParameters(std::int32_t a_quadrant, std::int32_t a_vertex, TESGrassAreaParam* a_params, std::uint32_t a_count) const
 		{
 			using func_t = decltype(&TESObjectLAND::GetGrassParameters);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1348019, 2200055) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1348019, 2200055) };  // VR: tested
 			return func(this, a_quadrant, a_vertex, a_params, a_count);
 		}
 
