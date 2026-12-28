@@ -157,7 +157,7 @@ namespace RE
 		[[nodiscard]] TESObjectCELL* GetSkyCell()
 		{
 			using func_t = decltype(&TESWorldSpace::GetSkyCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(903020, 2202924) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(903020, 2202924) };  // VR: verified
 			return func(this);
 		}
 

@@ -255,7 +255,7 @@ namespace RE
 		void SetMagicTimeSlowdown(float a_world, float a_player)
 		{
 			using func_t = decltype(&VATS::SetMagicTimeSlowdown);
-			static REL::Relocation<func_t> func{ REL::RelocationID(249054, 2237201) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(249054, 2237201) };  // VR: verified
 			return func(this, a_world, a_player);
 		}
 

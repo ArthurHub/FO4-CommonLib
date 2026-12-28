@@ -494,7 +494,7 @@ namespace RE
 		[[nodiscard]] const char* GetDisplayFullName(const ExtraDataList& a_extra) const
 		{
 			using func_t = const char* (*)(const BGSInventoryItem*, const ExtraDataList&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(623232, 2194080) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(623232, 2194080) };  // VR: verified
 			return func(this, a_extra);
 		}
 
@@ -572,7 +572,7 @@ namespace RE
 		[[nodiscard]] ExtraDataList* GetExtraDataAt(std::uint32_t a_stackID) const
 		{
 			using func_t = decltype(&BGSInventoryItem::GetExtraDataAt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(340277, 2194092) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(340277, 2194092) };  // VR: verified
 			return func(this, a_stackID);
 		}
 
@@ -616,7 +616,7 @@ namespace RE
 		[[nodiscard]] bool IsEquipped(std::uint32_t a_stackID) const
 		{
 			using func_t = decltype(&BGSInventoryItem::IsEquipped);
-			static REL::Relocation<func_t> func{ REL::RelocationID(806787, 2194086) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(806787, 2194086) };  // VR: verified
 			return func(this, a_stackID);
 		}
 

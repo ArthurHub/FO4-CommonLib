@@ -314,7 +314,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetNumericID() const
 		{
 			using func_t = decltype(&BGSNumericIDIndex::GetNumericID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(915982, 2228199) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(915982, 2228199) };  // VR: verified
 			return func(this);
 		}
 
@@ -322,7 +322,7 @@ namespace RE
 		void SetNumericID(std::uint32_t a_formID)
 		{
 			using func_t = decltype(&BGSNumericIDIndex::SetNumericID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1527703, 2228200) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1527703, 2228200) };  // VR: verified
 			return func(this, a_formID);
 		}
 
@@ -363,7 +363,7 @@ namespace RE
 		void LoadData()
 		{
 			using func_t = decltype(&BGSSaveLoadFileEntry::LoadData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1100644, 2227871) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1100644, 2227871) };  // VR: verified
 			return func(this);
 		}
 
@@ -660,12 +660,12 @@ namespace RE
 					std::uint64_t data[4];
 				};
 				using func_t = bool (*)(BGSSaveLoadManager*, const char*, std::int32_t, std::uint32_t, bool, Callback*);
-				static REL::Relocation<func_t> func{ REL::VariantID(954817, 2228036, 0xD36910) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(954817, 2228036, 0xD36910) };  // VR: verified
 				Callback                       none{};
 				return func(this, a_name, a_deviceID, a_options, a_userSave, &none);
 			}
 			using func_t = decltype(&BGSSaveLoadManager::SaveGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(954817, 2228036, 0xD36910) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(954817, 2228036, 0xD36910) };  // VR: verified
 			return func(this, a_name, a_deviceID, a_options, a_userSave);
 		}
 

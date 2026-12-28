@@ -41,7 +41,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetDaysPassed() const
 		{
 			using func_t = decltype(&Calendar::GetDaysPassed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1209930, 2228563) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1209930, 2228563) };  // VR: verified
 			return func(this);
 		}
 
@@ -54,7 +54,7 @@ namespace RE
 		[[nodiscard]] float GetHour() const
 		{
 			using func_t = decltype(&Calendar::GetHour);
-			static REL::Relocation<func_t> func{ REL::RelocationID(332207, 2228562) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(332207, 2228562) };  // VR: verified
 			return func(this);
 		}
 

@@ -442,7 +442,7 @@ namespace RE
 		[[nodiscard]] std::size_t Size(void* a_block)
 		{
 			using func_t = decltype(&MemoryManager::Size);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1453698, 2267858) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1453698, 2267858) };  // VR: verified
 			return func(this, a_block);
 		}
 

@@ -642,7 +642,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetNextID()
 		{
 			using func_t = decltype(&TESDataHandler::GetNextID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(664265, 2192311) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(664265, 2192311) };  // VR: verified
 			return func(this);
 		}
 

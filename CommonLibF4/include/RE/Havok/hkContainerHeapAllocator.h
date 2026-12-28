@@ -31,7 +31,7 @@ namespace RE
 
 		[[nodiscard]] static Allocator* GetSingleton()
 		{
-			static REL::Relocation<Allocator*> singleton{ REL::RelocationID(409811, 2665426) };  // VR: tested
+			static REL::Relocation<Allocator*> singleton{ REL::RelocationID(409811, 2665426) };  // VR: verified
 			return singleton.get();
 		}
 	};

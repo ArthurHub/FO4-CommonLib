@@ -1143,7 +1143,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetLevel(TESObjectREFR* a_owner)
 		{
 			using func_t = decltype(&REFR_LOCK::GetLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(689812, 2191019) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(689812, 2191019) };  // VR: verified
 			return func(this, a_owner);
 		}
 
@@ -1706,7 +1706,7 @@ namespace RE
 		[[nodiscard]] TESContainer* HasContainer()
 		{
 			using func_t = decltype(&TESObjectREFR::HasContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1213017, 2201022) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1213017, 2201022) };  // VR: verified
 			return func(this);
 		}
 
@@ -1745,7 +1745,7 @@ namespace RE
 		[[nodiscard]] bool GetEditorDead() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetEditorDead);
-			static REL::Relocation<func_t> func{ REL::RelocationID(941388, 2200781) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(941388, 2200781) };  // VR: verified
 			return func(this);
 		}
 
@@ -1777,7 +1777,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetLockLevel()
 		{
 			using func_t = decltype(&TESObjectREFR::GetLockLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(305507, 2202650) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(305507, 2202650) };  // VR: verified
 			return func(this);
 		}
 
@@ -1816,7 +1816,7 @@ namespace RE
 		[[nodiscard]] bool IsMarker()
 		{
 			using func_t = decltype(&TESObjectREFR::IsMarker);
-			static REL::Relocation<func_t> func{ REL::RelocationID(364958, 2201157) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(364958, 2201157) };  // VR: verified
 			return func(this);
 		}
 
@@ -3111,7 +3111,7 @@ namespace RE
 		void RemoveLight(bool a_spellEffectLight)
 		{
 			using func_t = decltype(&TESObjectREFR::RemoveLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(162205, 2200909) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(162205, 2200909) };  // VR: verified
 			return func(this, a_spellEffectLight);
 		}
 
@@ -3241,7 +3241,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetEnableStateParent()
 		{
 			using func_t = decltype(&TESObjectREFR::GetEnableStateParent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1025526, 2202691) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1025526, 2202691) };  // VR: verified
 			return func(this);
 		}
 
@@ -3802,7 +3802,7 @@ namespace RE
 		[[nodiscard]] Actor* GetActorOwner()
 		{
 			using func_t = decltype(&Explosion::GetActorOwner);
-			static REL::Relocation<func_t> func{ REL::RelocationID(551996, 2236659) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(551996, 2236659) };  // VR: verified
 			return func(this);
 		}
 

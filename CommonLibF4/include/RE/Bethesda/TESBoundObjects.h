@@ -960,7 +960,7 @@ namespace RE
 		[[nodiscard]] BGSProjectile* GetProjectile(const TESAmmo* a_ammo, const InstanceData* a_instanceData) const
 		{
 			using func_t = decltype(&TESObjectWEAP::GetProjectile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1379893, 2198934) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1379893, 2198934) };  // VR: verified
 			return func(this, a_ammo, a_instanceData);
 		}
 

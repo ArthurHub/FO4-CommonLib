@@ -44,7 +44,7 @@ namespace RE::BSResource
 		void GenerateFromPath(const char* a_path)
 		{
 			using func_t = void (*)(ID&, const char*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(570861, 2269259) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(570861, 2269259) };  // VR: verified
 			return func(*this, a_path);
 		}
 

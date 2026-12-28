@@ -490,7 +490,7 @@ namespace RE
 		[[nodiscard]] static BGSDefaultObjectManager* GetSingleton()
 		{
 			using func_t = decltype(&BGSDefaultObjectManager::GetSingleton);
-			static REL::Relocation<func_t> func{ REL::RelocationID(484974, 2192468) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(484974, 2192468) };  // VR: verified
 			return func();
 		}
 

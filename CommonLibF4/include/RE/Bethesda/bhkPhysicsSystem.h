@@ -216,7 +216,7 @@ namespace RE
 		void CopyMembers(bhkPhysicsSystem* a_destination, NiCloningProcess& a_cloning)
 		{
 			using func_t = decltype(&bhkPhysicsSystem::CopyMembers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(301764, 2278007) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(301764, 2278007) };  // VR: verified
 			func(this, a_destination, a_cloning);
 		}
 

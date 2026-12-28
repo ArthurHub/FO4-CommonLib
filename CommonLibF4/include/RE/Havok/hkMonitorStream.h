@@ -36,7 +36,7 @@ namespace RE
 		void Resize(std::int32_t a_size)
 		{
 			using func_t = decltype(&hkMonitorStream::Resize);
-			static REL::Relocation<func_t> func{ REL::VariantID(854140, 2257310, 0x1720F40) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(854140, 2257310, 0x1720F40) };  // VR: verified
 			func(this, a_size);
 		}
 

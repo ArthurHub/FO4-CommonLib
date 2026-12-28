@@ -699,7 +699,7 @@ namespace RE
 		[[nodiscard]] Actor* GetActorDoingPlayerCommand()
 		{
 			using func_t = decltype(&PlayerCharacter::GetActorDoingPlayerCommand);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1539559, 2233148) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1539559, 2233148) };  // VR: verified
 			return func(this);
 		}
 

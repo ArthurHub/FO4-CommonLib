@@ -146,7 +146,7 @@ namespace RE
 		void Process(NiAVObject* a_object)
 		{
 			using func_t = decltype(&BSCullingProcess::Process);
-			static REL::Relocation<func_t> func{ REL::VariantID(409428, 2275931, 0x1D4DA00) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(409428, 2275931, 0x1D4DA00) };  // VR: verified
 			return func(this, a_object);
 		}
 

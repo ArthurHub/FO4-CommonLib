@@ -215,7 +215,7 @@ namespace RE
 		void SetCameraFOV(float a_fov)
 		{
 			using func_t = decltype(&Main::SetCameraFOV);
-			static REL::Relocation<func_t> func{ REL::VariantID(1348813, 2228973, 0xD88F40) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1348813, 2228973, 0xD88F40) };  // VR: verified
 			return func(this, a_fov);
 		}
 

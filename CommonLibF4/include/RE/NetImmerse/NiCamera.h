@@ -39,7 +39,7 @@ namespace RE
 		[[nodiscard]] static bool BoundInFrustum(const NiBound& a_bound, NiCamera* a_camera)
 		{
 			using func_t = decltype(&NiCamera::BoundInFrustum);
-			static REL::Relocation<func_t> func{ REL::RelocationID(781526, 2194525) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(781526, 2194525) };  // VR: verified
 			return func(a_bound, a_camera);
 		}
 
@@ -108,7 +108,7 @@ namespace RE
 		[[nodiscard]] bool WindowPointToRay(std::int32_t a_x, std::int32_t a_y, NiPoint3& a_origin, NiPoint3& a_direction, float a_width, float a_height)
 		{
 			using func_t = decltype(&NiCamera::WindowPointToRay);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1351962, 2270337) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1351962, 2270337) };  // VR: verified
 			return func(this, a_x, a_y, a_origin, a_direction, a_width, a_height);
 		}
 

@@ -89,7 +89,7 @@ namespace RE
 		[[nodiscard]] bool IsTrue(ConditionCheckParams& a_params)
 		{
 			using func_t = bool (TESConditionItem::*)(ConditionCheckParams&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(43452, 2212009) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(43452, 2212009) };  // VR: verified
 			return func(this, a_params);
 		}
 

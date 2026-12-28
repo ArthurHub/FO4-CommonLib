@@ -1020,7 +1020,7 @@ namespace RE
 		void SetActive(bool a_active)
 		{
 			using func_t = decltype(&TESQuest::SetActive);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1567562, 2207734) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1567562, 2207734) };  // VR: verified
 			return func(this, a_active);
 		}
 

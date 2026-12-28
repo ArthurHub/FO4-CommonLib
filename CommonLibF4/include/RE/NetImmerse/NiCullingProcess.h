@@ -56,7 +56,7 @@ namespace RE
 		void SetFrustum(const NiFrustum& a_frustum)
 		{
 			using func_t = decltype(&NiCullingProcess::SetFrustum);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1142496, 2270782) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1142496, 2270782) };  // VR: verified
 			return func(this, a_frustum);
 		}
 

@@ -316,7 +316,7 @@ namespace RE
 		void SetPackType(PTYPE a_type)
 		{
 			using func_t = decltype(&TESPackage::SetPackType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(308433, 2211680) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(308433, 2211680) };  // VR: verified
 			return func(this, a_type);
 		}
 

@@ -23,14 +23,14 @@ namespace RE
 		inline void PopHUDMode(const HUDModeType& a_hudMode)
 		{
 			using func_t = decltype(&SendHUDMessage::PopHUDMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1495042, 2222444) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1495042, 2222444) };  // VR: verified
 			return func(a_hudMode);
 		}
 
 		inline void PushHUDMode(const HUDModeType& a_hudMode)
 		{
 			using func_t = decltype(&SendHUDMessage::PushHUDMode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1321764, 2222443) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1321764, 2222443) };  // VR: verified
 			return func(a_hudMode);
 		}
 

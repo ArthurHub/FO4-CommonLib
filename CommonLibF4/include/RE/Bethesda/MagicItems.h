@@ -82,7 +82,7 @@ namespace RE
 		bool SetMagnitude(float a_magnitude)
 		{
 			using func_t = decltype(&EffectItem::SetMagnitude);
-			static REL::Relocation<func_t> func{ REL::VariantID(365771, 2189601, 0x6DE20) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(365771, 2189601, 0x6DE20) };  // VR: verified
 			return func(this, a_magnitude);
 		}
 
@@ -102,7 +102,7 @@ namespace RE
 		bool SetDuration(std::int32_t a_duration)
 		{
 			using func_t = decltype(&EffectItem::SetDuration);
-			static REL::Relocation<func_t> func{ REL::VariantID(884031, 2189605, 0x6DEE0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(884031, 2189605, 0x6DEE0) };  // VR: verified
 			return func(this, a_duration);
 		}
 

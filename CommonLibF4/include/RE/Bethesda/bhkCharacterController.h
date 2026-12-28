@@ -442,7 +442,7 @@ namespace RE
 		[[nodiscard]] static bhkNPCollisionObject* CreateObject()
 		{
 			using func_t = decltype(&bhkNPCollisionObject::CreateObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(1264820, 2277912, 0x1E07240) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1264820, 2277912, 0x1E07240) };  // VR: verified
 			return func();
 		}
 
@@ -1319,7 +1319,7 @@ namespace RE
 		void SetPosition(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&bhkCharacterController::SetPosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(286114, 2278185) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(286114, 2278185) };  // VR: verified
 			return func(this, a_position);
 		}
 

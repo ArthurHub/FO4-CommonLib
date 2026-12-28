@@ -361,7 +361,7 @@ namespace RE
 		[[nodiscard]] static OPEN_STATE GetOpenState(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&BGSOpenCloseForm::GetOpenState);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1480253, 2192799) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1480253, 2192799) };  // VR: verified
 			return func(a_ref);
 		}
 
@@ -1171,7 +1171,7 @@ namespace RE
 		static void ClearDestruction(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&BGSDestructibleObjectForm::ClearDestruction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1163157, 2192700) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1163157, 2192700) };  // VR: verified
 			return func(a_ref);
 		}
 
@@ -1637,7 +1637,7 @@ namespace RE
 		[[nodiscard]] float GetPropertyValue(ActorValueInfo& a_info)
 		{
 			using func_t = decltype(&BGSPropertySheet::GetPropertyValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(896561, 2189303) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(896561, 2189303) };  // VR: verified
 			return func(this, a_info);
 		}
 
@@ -1867,7 +1867,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetObjectCount(const TESObject* a_object) const
 		{
 			using func_t = decltype(&TESContainer::GetObjectCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(820166, 2193006) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(820166, 2193006) };  // VR: verified
 			return func(this, a_object);
 		}
 
@@ -2538,7 +2538,7 @@ namespace RE
 		[[nodiscard]] std::int8_t GetFactionRank(TESFaction* a_faction, bool a_isPlayer)
 		{
 			using func_t = decltype(&TESActorBaseData::GetFactionRank);
-			static REL::Relocation<func_t> func{ REL::RelocationID(736048, 2192898) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(736048, 2192898) };  // VR: verified
 			return func(this, a_faction, a_isPlayer);
 		}
 

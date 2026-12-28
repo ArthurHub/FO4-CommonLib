@@ -201,7 +201,7 @@ namespace RE
 		[[nodiscard]] bool IsPathing()
 		{
 			using func_t = decltype(&ActorMover::IsPathing);
-			static REL::Relocation<func_t> func{ REL::RelocationID(203246, 2234312) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(203246, 2234312) };  // VR: verified
 			return func(this);
 		}
 

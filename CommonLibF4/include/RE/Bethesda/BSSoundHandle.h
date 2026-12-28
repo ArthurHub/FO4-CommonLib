@@ -98,7 +98,7 @@ namespace RE
 		[[nodiscard]] bool IsPlaying() const
 		{
 			using func_t = decltype(&BSSoundHandle::IsPlaying);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1514207, 2267046) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1514207, 2267046) };  // VR: verified
 			return func(this);
 		}
 
@@ -116,7 +116,7 @@ namespace RE
 		[[nodiscard]] bool IsValid() const
 		{
 			using func_t = decltype(&BSSoundHandle::IsValid);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1154607, 2267048) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1154607, 2267048) };  // VR: verified
 			return func(this);
 		}
 
@@ -125,14 +125,14 @@ namespace RE
 		bool Pause()
 		{
 			using func_t = decltype(&BSSoundHandle::Pause);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1168427, 2267044) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1168427, 2267044) };  // VR: verified
 			return func(this);
 		}
 
 		bool Play()
 		{
 			using func_t = decltype(&BSSoundHandle::Play);
-			static REL::Relocation<func_t> func{ REL::RelocationID(384073, 2267042) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(384073, 2267042) };  // VR: verified
 			return func(this);
 		}
 
@@ -154,7 +154,7 @@ namespace RE
 		bool SetFrequency(float a_frequency)
 		{
 			using func_t = decltype(&BSSoundHandle::SetFrequency);
-			static REL::Relocation<func_t> func{ REL::VariantID(940583, 2267059, 0x1B4AE90) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(940583, 2267059, 0x1B4AE90) };  // VR: verified
 			return func(this, a_frequency);
 		}
 
@@ -168,21 +168,21 @@ namespace RE
 		void SetObjectToFollow(const NiAVObject* a_object)
 		{
 			using func_t = decltype(&BSSoundHandle::SetObjectToFollow);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1179144, 2267066) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1179144, 2267066) };  // VR: verified
 			return func(this, a_object);
 		}
 
 		void SetOutputModel(const BSISoundOutputModel* a_outputModel)
 		{
 			using func_t = decltype(&BSSoundHandle::SetOutputModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(170407, 2267053) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(170407, 2267053) };  // VR: verified
 			return func(this, a_outputModel);
 		}
 
 		bool SetPosition(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&BSSoundHandle::SetPosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1538508, 2267064) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1538508, 2267064) };  // VR: verified
 			return func(this, a_position);
 		}
 
@@ -203,7 +203,7 @@ namespace RE
 		bool Stop()
 		{
 			using func_t = decltype(&BSSoundHandle::Stop);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1340948, 2267045) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1340948, 2267045) };  // VR: verified
 			return func(this);
 		}
 

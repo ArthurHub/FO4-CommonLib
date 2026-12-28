@@ -2345,7 +2345,7 @@ namespace RE
 		[[nodiscard]] BGSPrimitive* GetPrimitive()
 		{
 			using func_t = decltype(&ExtraDataList::GetPrimitive);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1271508, 2190427) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1271508, 2190427) };  // VR: verified
 			return func(this);
 		}
 
@@ -2439,7 +2439,7 @@ namespace RE
 		float GetHealth(TESBoundObject* a_object)
 		{
 			using func_t = decltype(&ExtraDataList::GetHealth);
-			static REL::Relocation<func_t> func{ REL::RelocationID(289351, 2190225) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(289351, 2190225) };  // VR: verified
 			return func(this, a_object);
 		}
 
@@ -2492,7 +2492,7 @@ namespace RE
 		void SetFavorite(std::int8_t a_quickKeyIndex)
 		{
 			using func_t = decltype(&ExtraDataList::SetFavorite);
-			static REL::Relocation<func_t> func{ REL::RelocationID(534268, 2190188) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(534268, 2190188) };  // VR: verified
 			return func(this, a_quickKeyIndex);
 		}
 
@@ -2868,7 +2868,7 @@ namespace RE
 		void SetOwnership(TESForm* a_owner, bool a_noCrime)
 		{
 			using func_t = decltype(&ExtraDataList::SetOwnership);
-			static REL::Relocation<func_t> func{ REL::RelocationID(772604, 2190115) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(772604, 2190115) };  // VR: verified
 			return func(this, a_owner, a_noCrime);
 		}
 
@@ -3523,7 +3523,7 @@ namespace RE
 		void SetEssentialOverridden(bool a_essential)
 		{
 			using func_t = decltype(&ExtraDataList::SetEssentialOverridden);
-			static REL::Relocation<func_t> func{ REL::VariantID(328650, 2190653, 0x9C590) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(328650, 2190653, 0x9C590) };  // VR: verified
 			return func(this, a_essential);
 		}
 

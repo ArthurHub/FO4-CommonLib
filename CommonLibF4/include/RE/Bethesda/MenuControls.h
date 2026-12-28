@@ -112,14 +112,14 @@ namespace RE
 		void RegisterHandler(BSInputEventUser* a_handler)
 		{
 			using func_t = decltype(&MenuControls::RegisterHandler);
-			static REL::Relocation<func_t> func{ REL::VariantID(827678, 2249387, 0x1323720) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(827678, 2249387, 0x1323720) };  // VR: verified
 			return func(this, a_handler);
 		}
 
 		void UnregisterHandler(BSInputEventUser* a_handler)
 		{
 			using func_t = decltype(&MenuControls::UnregisterHandler);
-			static REL::Relocation<func_t> func{ REL::RelocationID(734727, 2249388) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(734727, 2249388) };  // VR: verified
 			return func(this, a_handler);
 		}
 

@@ -1437,7 +1437,7 @@ namespace RE
 		[[nodiscard]] inline BSTEventSource<Event>* GetEventSource()
 		{
 			using func_t = decltype(&LevelIncrease::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::RelocationID(349120, 2233736) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(349120, 2233736) };  // VR: verified
 			return func();
 		}
 	}
@@ -1693,7 +1693,7 @@ namespace RE
 		[[nodiscard]] static BSTEventSource<TESCellFullyLoadedEvent>* GetEventSource()
 		{
 			using func_t = decltype(&TESCellFullyLoadedEvent::GetEventSource);
-			static REL::Relocation<func_t> func{ REL::VariantID(1534478, 2201824, 0x42A6B0) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1534478, 2201824, 0x42A6B0) };  // VR: verified
 			return func();
 		}
 
@@ -4184,7 +4184,7 @@ namespace RE
 		inline void SendOpenCloseEvent(const NiPointer<TESObjectREFR>& a_ref, const NiPointer<TESObjectREFR>& a_activeRef, bool a_opened)
 		{
 			using func_t = decltype(&SendOpenCloseEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(225224, 2201671) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(225224, 2201671) };  // VR: verified
 			return func(a_ref, a_activeRef, a_opened);
 		}
 

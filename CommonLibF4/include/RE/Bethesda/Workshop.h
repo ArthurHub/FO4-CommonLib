@@ -1475,7 +1475,7 @@ namespace RE
 			inline void AddObject(TESObjectREFR& a_item)
 			{
 				using func_t = decltype(&AddObject);
-				static REL::Relocation<func_t> func{ REL::VariantID(1002706, 2195107, 0x214A00) };  // VR: tested
+				static REL::Relocation<func_t> func{ REL::VariantID(1002706, 2195107, 0x214A00) };  // VR: verified
 				return func(a_item);
 			}
 

@@ -347,7 +347,7 @@ namespace RE
 		[[nodiscard]] BSLight* AddLight(NiLight* a_light, bool a_dynamic)
 		{
 			using func_t = decltype(&ShadowSceneNode::AddLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1029787, 2317456) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1029787, 2317456) };  // VR: verified
 			return func(this, a_light, a_dynamic);
 		}
 
@@ -367,7 +367,7 @@ namespace RE
 		void RemoveLight(const NiPointer<BSLight>& a_light)
 		{
 			using func_t = void (ShadowSceneNode::*)(const NiPointer<BSLight>&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1410391, 2317464) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1410391, 2317464) };  // VR: verified
 			return func(this, a_light);
 		}
 

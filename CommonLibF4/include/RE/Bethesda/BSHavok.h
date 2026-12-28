@@ -363,7 +363,7 @@ namespace RE
 		static bool Enable(NiAVObject* a_object, bool a_enable, bool a_recurse, bool a_force)
 		{
 			using func_t = decltype(&bhkWorld::Enable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(343580, 2277725) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(343580, 2277725) };  // VR: verified
 			return func(a_object, a_enable, a_recurse, a_force);
 		}
 
@@ -379,7 +379,7 @@ namespace RE
 		static bool Activate(NiAVObject* a_object, bool a_activate, bool a_recurse, bool a_force)
 		{
 			using func_t = decltype(&bhkWorld::Activate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1207639, 2277728) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1207639, 2277728) };  // VR: verified
 			return func(a_object, a_activate, a_recurse, a_force);
 		}
 
@@ -387,7 +387,7 @@ namespace RE
 		static bool IsActive(NiAVObject* a_object, bool a_recurse, bool a_force)
 		{
 			using func_t = decltype(&bhkWorld::IsActive);
-			static REL::Relocation<func_t> func{ REL::RelocationID(848114, 2277729) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(848114, 2277729) };  // VR: verified
 			return func(a_object, a_recurse, a_force);
 		}
 

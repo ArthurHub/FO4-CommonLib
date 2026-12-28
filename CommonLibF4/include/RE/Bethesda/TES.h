@@ -274,7 +274,7 @@ namespace RE
 		void CancelMasterFileLoads()
 		{
 			using func_t = decltype(&TES::CancelMasterFileLoads);
-			static REL::Relocation<func_t> func{ REL::RelocationID(303135, 2192061) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(303135, 2192061) };  // VR: verified
 			return func(this);
 		}
 
@@ -285,7 +285,7 @@ namespace RE
 		void ResumeMasterFileLoads()
 		{
 			using func_t = decltype(&TES::ResumeMasterFileLoads);
-			static REL::Relocation<func_t> func{ REL::RelocationID(37029, 2192062) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(37029, 2192062) };  // VR: verified
 			return func(this);
 		}
 
@@ -408,7 +408,7 @@ namespace RE
 		[[nodiscard]] TESLandTexture* GetLandTexture(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&TES::GetLandTexture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(549652, 2192076) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(549652, 2192076) };  // VR: verified
 			return func(this, a_position);
 		}
 
@@ -450,7 +450,7 @@ namespace RE
 		[[nodiscard]] bool GetLandHeight(const NiPoint3& a_position, float& a_height) const
 		{
 			using func_t = decltype(&TES::GetLandHeight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(58595, 2192072) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(58595, 2192072) };  // VR: verified
 			return func(this, a_position, a_height);
 		}
 

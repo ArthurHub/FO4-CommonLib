@@ -130,7 +130,7 @@ namespace RE
 		static void StopCrossFade(float a_fadeTime)
 		{
 			using func_t = decltype(&ImageSpaceModifierInstanceForm::StopCrossFade);
-			static REL::Relocation<func_t> func{ REL::RelocationID(149082, 2199915) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(149082, 2199915) };  // VR: verified
 			return func(a_fadeTime);
 		}
 

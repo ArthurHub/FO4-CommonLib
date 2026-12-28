@@ -123,7 +123,7 @@ namespace RE
 		bool GetSoundHandle(BSSoundHandle& a_handle, const BSISoundDescriptor* a_descriptor, float a_distance, std::uint32_t a_usageFlags, BSISoundDescriptor::ExtraResolutionData* a_data = nullptr)
 		{
 			using func_t = decltype(&BSAudioManager::GetSoundHandle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1419045, 2267105) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1419045, 2267105) };  // VR: verified
 			return func(this, a_handle, a_descriptor, a_distance, a_usageFlags, a_data);
 		}
 

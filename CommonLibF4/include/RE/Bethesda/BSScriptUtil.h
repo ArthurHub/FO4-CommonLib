@@ -1512,7 +1512,7 @@ namespace RE::BSScript
 	inline bool ZeroFunctionArguments(BSScrapArray<Variable>& a_out)
 	{
 		using func_t = decltype(&ZeroFunctionArguments);
-		static REL::Relocation<func_t> func{ REL::RelocationID(704975, 2314598) };  // VR: tested
+		static REL::Relocation<func_t> func{ REL::RelocationID(704975, 2314598) };  // VR: verified
 		return func(a_out);
 	}
 

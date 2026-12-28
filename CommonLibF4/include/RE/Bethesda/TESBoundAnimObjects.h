@@ -719,7 +719,7 @@ namespace RE
 		void SetHairColor(BGSColorForm* a_color)
 		{
 			using func_t = decltype(&TESNPC::SetHairColor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1201742, 2207426) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::RelocationID(1201742, 2207426) };  // VR: verified
 			return func(this, a_color);
 		}
 
