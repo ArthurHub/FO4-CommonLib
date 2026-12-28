@@ -10,10 +10,20 @@ namespace RE
 	class BSSceneGraph;
 
 	class BSCullingProcess;
+	class BSShader;
 	class BSShaderAccumulator;
+	class BSShaderMaterial;
 	class NiNode;
 	class NiAVObject;
 	class NiCamera;
+
+	namespace BSGraphics
+	{
+		class DomainShader;
+		class HullShader;
+		class PixelShader;
+		class VertexShader;
+	}
 }
 
 namespace RE::BSShaderUtil
@@ -36,31 +46,35 @@ namespace RE::BSShaderUtil
 		}
 
 		// members
-		void*                unk000;            // 000
-		std::uint64_t        unk008[5];         // 008
-		BSShaderAccumulator* accumulator;       // 030
-		std::uint64_t        unk038;            // 038
-		std::uint32_t        unk040;            // 040
-		std::uint64_t        unk048;            // 048
-		bool                 unk050;            // 050
-		std::uint32_t        unk054;            // 054
-		std::uint32_t        unk058;            // 058
-		std::uint32_t        unk05C;            // 05C
-		NiCamera*            camera;            // 060
-		bool                 unk068;            // 068
-		float                unk06C[6];         // 06C
-		std::uint32_t        viewport[4];       // 084 - the render target manager's
-		float                unk094;            // 094
-		std::uint8_t         unk098[0x6];       // 098
-		std::uint64_t        unk0A0;            // 0A0
-		std::uint32_t        unk0A8;            // 0A8
-		float                unk0AC;            // 0AC
-		float                unk0B0;            // 0B0
-		std::uint32_t        unk0B4;            // 0B4
-		std::uint64_t        unk0B8;            // 0B8
-		std::uint32_t        unk0C0;            // 0C0
-		std::uint32_t        unk0C4[2][16][4];  // 0C4
-		std::uint16_t        unk2C4;            // 2C4
+		void*                     unk000;            // 000
+		BSGraphics::VertexShader* vertexShader;      // 008 - these four are set by BSShader::BeginTechniqueVR
+		BSGraphics::HullShader*   hullShader;        // 010
+		BSGraphics::DomainShader* domainShader;      // 018
+		BSGraphics::PixelShader*  pixelShader;       // 020
+		std::uint64_t             unk028;            // 028 - BeginTechniqueVR clears it
+		BSShaderAccumulator*      accumulator;       // 030
+		BSShader*                 shader;            // 038 - whose technique is set up, null for none
+		std::uint32_t             technique;         // 040
+		const BSShaderMaterial*   material;          // 048 - the one that is set up
+		bool                      unk050;            // 050
+		std::int32_t              renderTarget;      // 054 - an index into the render target manager's, -1 for none
+		std::uint32_t             unk058;            // 058
+		std::uint32_t             unk05C;            // 05C
+		NiCamera*                 camera;            // 060
+		bool                      unk068;            // 068
+		float                     unk06C[6];         // 06C
+		std::uint32_t             viewport[4];       // 084 - the render target manager's
+		float                     unk094;            // 094
+		std::uint8_t              unk098[0x6];       // 098
+		std::uint64_t             unk0A0;            // 0A0
+		std::uint32_t             unk0A8;            // 0A8
+		float                     unk0AC;            // 0AC
+		float                     unk0B0;            // 0B0
+		std::uint32_t             unk0B4;            // 0B4
+		std::uint64_t             unk0B8;            // 0B8
+		std::uint32_t             unk0C0;            // 0C0
+		std::uint32_t             unk0C4[2][16][4];  // 0C4
+		std::uint16_t             unk2C4;            // 2C4
 	};
 	static_assert(sizeof(SceneRenderState) == 0x2C8);
 
