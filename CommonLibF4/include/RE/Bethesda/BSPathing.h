@@ -390,7 +390,9 @@ namespace RE
 
 		/**
 		 * Writes the location as text into a_buffer of a_size chars: "<navmesh ID>, Tri <triangle>, x y z" with a
-		 * triangle, else the navmesh ID (or the navmeshes' IDs) and x y z.
+		 * triangle, else the navmesh ID (or the navmeshes' IDs) and x y z. Without a navmesh it is "<Cell <name> has no
+		 * navmesh>" (the name is empty), or "<Unknown Pathing Location>" without a cell too. The game's function returns the
+		 * length, which isn't handed on here.
 		 */
 		void PrintDebugText(char* a_buffer, std::int32_t a_size) const
 		{

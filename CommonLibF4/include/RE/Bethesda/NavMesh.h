@@ -444,7 +444,7 @@ namespace RE
 		}
 
 		// The triangle a_location is over that a_filter takes, the nearest in z of those its grid cell lists; 0xFFFF when
-		// there is none.
+		// there is none. The first one less than 1 unit away in z ends the search, even when a later one is nearer.
 		[[nodiscard]] std::uint16_t FindTriangleForLocation(const NiPoint3& a_location, FindTriangleForLocationFilter& a_filter) const
 		{
 			using func_t = std::uint16_t (*)(const BSNavmesh*, const NiPoint3&, FindTriangleForLocationFilter&);

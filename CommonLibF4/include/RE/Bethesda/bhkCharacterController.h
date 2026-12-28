@@ -840,7 +840,7 @@ namespace RE
 		}
 
 		/**
-		 * Whether a constraint of its physics system holds the body, as either of the two.
+		 * Whether a constraint of its physics system holds the body, as either of the two. Constraints of type 0xB don't count.
 		 */
 		[[nodiscard]] bool IsBodyConstrained()
 		{

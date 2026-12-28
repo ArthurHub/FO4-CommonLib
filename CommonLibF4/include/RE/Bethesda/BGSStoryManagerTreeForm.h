@@ -1025,7 +1025,8 @@ namespace RE
 		}
 
 		/**
-		 * Fails the quest, with the HUD's message when the quest shows one; false takes the failure back.
+		 * Fails the quest, with the HUD's message when the quest shows one, and marks it as completed too; nothing for a
+		 * quest that is completed or failed already. False clears only the failure: the quest stays completed.
 		 */
 		void SetFailed(bool a_failed)
 		{

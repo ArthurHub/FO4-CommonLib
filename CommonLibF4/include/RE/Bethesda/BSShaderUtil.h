@@ -121,8 +121,8 @@ namespace RE::BSShaderUtil
 	}
 
 	// Gives a_camera a frustum of a_fov degrees. The far distance comes before the near one; equal ones make a frustum
-	// without depth. FO4VR gives each view the headset's eye projection instead (not symmetric) and leaves a_fov aside
-	// unless a debug override is set.
+	// without depth. FO4VR gives each view the headset's eye projection instead (not symmetric) unless a debug override is
+	// set; there a_fov only sets the camera's LOD factor (+0x224), as it does on every version.
 	inline void SetCameraFOV(NiCamera* a_camera, float a_fov, float a_far, float a_near)
 	{
 		using func_t = decltype(&SetCameraFOV);

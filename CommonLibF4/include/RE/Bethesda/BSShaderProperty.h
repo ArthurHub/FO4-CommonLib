@@ -524,7 +524,8 @@ namespace RE
 
 		/**
 		 * Sets the flags that depend on a_geometry's vertex layout (it reads GetVertexDesc and calls SetFlag), as the
-		 * game does after it gives the property a material.
+		 * game does after it gives the property a material. The material changes too where the flags need it: default
+		 * textures for missing ones, and a scale of 1 for one that isn't above 0.
 		 */
 		void MakeValidForRendering(BSGeometry* a_geometry)
 		{

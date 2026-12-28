@@ -4864,7 +4864,7 @@ namespace RE
 		}
 
 		/**
-		 * What the actor regains of the value a second.
+		 * What the actor regains of the value a second. Asking for health can set the actor's bleedout rate.
 		 */
 		[[nodiscard]] float GetRestoreActorValueRate(ActorValueInfo& a_info)
 		{
@@ -6035,7 +6035,8 @@ namespace RE
 			return *singleton;
 		}
 
-		// Whether the actor may equip the stack of an inventory handle (BGSInventoryInterface), and what stops it.
+		// Whether the actor may equip the stack of an inventory handle (BGSInventoryInterface), and what stops it. The game's
+		// function doesn't read the manager it is called on.
 		[[nodiscard]] CanEquipResult CanEquip(Actor* a_actor, const std::uint32_t& a_handleID, std::uint32_t a_stackID)
 		{
 			using func_t = decltype(&ActorEquipManager::CanEquip);

@@ -4298,7 +4298,8 @@ namespace RE
 		virtual void OnButtonEvent(const ButtonEvent* a_event) override;  // 08
 
 		// Ends the scope view once the fade out is done: stops the scope's imagespace modifier and hides the menu
-		// (SetMenuCanBeVisible(false)); it stays open.
+		// (SetMenuCanBeVisible(false)); it stays open. When the menu's byte at +0xF8 is set, the player is alive and VATS
+		// isn't open, it also forces the camera to third person and clears a flag of the player.
 		void OnExitingFade()
 		{
 			using func_t = decltype(&ScopeMenu::OnExitingFade);

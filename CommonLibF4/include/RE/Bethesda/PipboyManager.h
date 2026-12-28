@@ -190,7 +190,8 @@ namespace RE
 
 		/**
 		 * Fallout 4 VR only, no ID. Loads a terminal holotape, where PlayPipboyLoadHolotapeAnim sends one: on the Pip-Boy's
-		 * screen when the game allows it there (power armor and two settings decide), otherwise as the terminal menu.
+		 * screen when the game allows it there (power armor and two settings decide), otherwise as the terminal menu, which
+		 * doesn't open at once: the Pip-Boy closes first, and a_terminal is kept until it has.
 		 */
 		void LoadTerminalHolotape(BGSTerminal* a_terminal)
 		{

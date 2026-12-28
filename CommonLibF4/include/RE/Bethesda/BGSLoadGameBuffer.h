@@ -67,8 +67,8 @@ namespace RE
 		}
 
 		/**
-		 * Reads a string SaveString wrote into a_string, which must hold its characters and a terminator. Named
-		 * LoadStringA, as the game's own symbols have it: Windows' LoadString macro renames LoadString.
+		 * Reads a string SaveString wrote into a_string, which must hold its characters and a terminator, and returns it;
+		 * null has the function allocate the string. Named LoadStringA, as the game's own symbols have it: Windows' LoadString macro renames LoadString.
 		 */
 		[[nodiscard]] char* LoadStringA(char* a_string)
 		{

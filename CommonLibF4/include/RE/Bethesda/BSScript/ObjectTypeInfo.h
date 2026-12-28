@@ -439,7 +439,8 @@ namespace RE
 			}
 
 			/**
-			 * Whether the variable a_variable carries the user flag a_flag.
+			 * Whether the variable a_variable carries the user flag a_flag. With a_validOnly it is false for a type that is only
+			 * partly linked.
 			 */
 			[[nodiscard]] bool VariableHasUserFlag(const BSFixedString& a_variable, const BSFixedString& a_flag, bool a_validOnly) const
 			{

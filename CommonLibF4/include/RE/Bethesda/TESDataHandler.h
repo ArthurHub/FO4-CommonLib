@@ -817,7 +817,8 @@ namespace RE
 
 		/**
 		 * Writes Plugins.txt anew from a_files, in their order, without those that have no master and those the game loads by itself (its
-		 * DLCs; 1.10.984 and later also Fallout4.ccc's). False when the file can't be replaced.
+		 * DLCs; 1.10.984 and later also Fallout4.ccc's). False when the file can't be replaced. With an empty a_files the
+		 * old file is deleted and no new one written: that is true.
 		 */
 		inline bool WriteOut(const BSTArray<TESFile*>& a_files)
 		{

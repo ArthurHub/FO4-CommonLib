@@ -112,8 +112,8 @@ namespace RE
 		}
 
 		/**
-		 * A texture named a_name with no renderer texture, its sRGB bit from a_isSRGB; the third argument is not read
-		 * on VR. Its reference count is 0: keep it in a NiPointer.
+		 * A texture named a_name with no renderer texture, its sRGB bit from a_isSRGB; no version reads the third
+		 * argument. Its reference count is 0: keep it in a NiPointer.
 		 */
 		[[nodiscard]] static NiTexture* CreateEmpty(const BSFixedString& a_name, bool a_isSRGB, bool a_unused)
 		{

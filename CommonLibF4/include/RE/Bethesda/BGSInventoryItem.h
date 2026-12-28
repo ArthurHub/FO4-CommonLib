@@ -828,7 +828,8 @@ namespace RE
 		}
 
 		/**
-		 * Whether the player may take the item: a playable object, by its first stack, that no quest alias holds.
+		 * Whether the player may take the item: a playable object, by its first stack, that no quest alias holds and that isn't
+		 * an embedded weapon (kEmbeddedWeapon).
 		 */
 		[[nodiscard]] bool CanBePickedUp() const
 		{

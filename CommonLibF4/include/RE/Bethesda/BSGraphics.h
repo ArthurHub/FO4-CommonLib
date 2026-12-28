@@ -708,7 +708,8 @@ namespace RE
 			}
 
 			/**
-			 * The same as GetDynamicTriShapeStaticDataAccess for an index buffer alone: only indexData is set.
+			 * The same as GetDynamicTriShapeStaticDataAccess for an index buffer alone: only indexData is set. The game's
+			 * function doesn't read the renderer it is called on.
 			 */
 			[[nodiscard]] TriShapeDataAccess* GetTriShapeDataAccess(IndexBuffer* a_indexBuffer, bool a_unk)
 			{
@@ -1077,6 +1078,9 @@ namespace RE
 				return func(this, a_target);
 			}
 
+			/**
+			 * The size of a_texture's top level. The game's function doesn't read the renderer it is called on.
+			 */
 			void GetTextureDimensions(Texture* a_texture, std::uint32_t& a_width, std::uint32_t& a_height)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::GetTextureDimensions);

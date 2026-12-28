@@ -2553,7 +2553,8 @@ namespace RE
 		}
 
 		/**
-		 * The middle of the reference's bound, (GetBoundMin + GetBoundMax) / 2, in a_out.
+		 * The middle of the reference's bound, (GetBoundMin + GetBoundMax) / 2, in a_out. The game's function returns a_out,
+		 * which isn't handed on here.
 		 */
 		void GetBoundCenter(NiPoint3& a_out) const
 		{
@@ -3804,7 +3805,8 @@ namespace RE
 			return func(this);
 		}
 
-		// What it is worth, from its base and damageMult: worked out once, then kept in calculatedDamage.
+		// What it is worth, from its base, damageMult and its owner's skill multiplier: worked out once, then kept in
+		// calculatedDamage.
 		[[nodiscard]] float GetDamage()
 		{
 			using func_t = decltype(&Explosion::GetDamage);

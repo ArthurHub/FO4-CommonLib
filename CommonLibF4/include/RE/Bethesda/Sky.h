@@ -181,7 +181,8 @@ namespace RE
 		}
 
 		/**
-		 * Makes a_climate the current climate; a new one resets the weather.
+		 * Makes a_climate the current climate and resets the weather; the climate there is already does so only with a_force.
+		 * Null is the default climate (form 0x15F), taken only when there is no climate yet or with a_force.
 		 */
 		void SetCurrentClimate(TESClimate* a_climate, bool a_force)
 		{

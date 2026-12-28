@@ -83,7 +83,8 @@ namespace RE
 		}
 
 		/**
-		 * Binds the bone matrices of a skinned geometry for the next draw. For the thread that draws.
+		 * Binds the bone matrices of a skinned geometry for the next draw. For the thread that draws. The game's function
+		 * doesn't read the shader it is called on.
 		 */
 		void SetBoneMatrices(BSGeometry* a_geometry)
 		{

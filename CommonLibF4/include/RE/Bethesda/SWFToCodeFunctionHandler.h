@@ -36,6 +36,7 @@ namespace RE
 
 		/**
 		 * Undoes RegisterCodeObject on a_menuObj: calls its onCodeObjDestruction, if it has one, and clears its BGSCodeObj.
+		 * The game's function doesn't read the handler it is called on.
 		 */
 		void UnregisterCodeObject(Scaleform::GFx::Value& a_menuObj)
 		{

@@ -551,7 +551,8 @@ namespace RE
 		}
 
 		/**
-		 * Turns the camera round the body by a_delta of its whole way, which goes from 0 to 1.
+		 * Turns the camera round the body by a_delta of its whole way, which goes from 0 to 1. The game's function works on
+		 * the menu's global actor and doesn't read the menu it is called on.
 		 */
 		void MoveAroundBody(float a_delta)
 		{

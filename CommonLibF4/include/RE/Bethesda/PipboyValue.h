@@ -230,7 +230,8 @@ namespace RE
 		}
 
 		/**
-		 * Makes a member of a_value and adds it, in place of the one that has its name. The engine has this for these types.
+		 * Makes a member of a_value and adds it, in place of the one that has its name. The engine has this for these types;
+		 * its function returns the new PipboyPrimitiveValue, which isn't handed on here.
 		 */
 		template <class T>
 		void CreateMember(const BSFixedString& a_name, const T& a_value)

@@ -194,7 +194,7 @@ namespace RE
 
 		/**
 		 * Where the mouse points on the Pip-Boy's or the terminal's screen, 0 to 1. False, with both 0, unless such a menu
-		 * is up and uses the cursor.
+		 * is up and uses the cursor; false when the pick isn't valid too, and then the two may hold something else.
 		 */
 		[[nodiscard]] inline bool GetScreenPickUV(float& a_u, float& a_v)
 		{

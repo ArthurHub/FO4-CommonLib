@@ -678,7 +678,8 @@ namespace RE
 
 		/**
 		 * Pushes the auto vanity state (PushState) unless it is current or the POV can't change. VR's PushState does
-		 * nothing while the game's IVRSystem pointer is set, as it is in VR play.
+		 * nothing while the game's IVRSystem pointer is set, as it is in VR play. For a player on a mount it also stores the
+		 * mount's handle in the camera (+0x64).
 		 */
 		void StartAutoVanityMode()
 		{
