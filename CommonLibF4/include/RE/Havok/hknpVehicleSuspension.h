@@ -3,9 +3,12 @@
 #include "RE/Havok/hkArray.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkVector4.h"
+#include "RE/Havok/hknpVehicleWheelCollide.h"
 
 namespace RE
 {
+	class hknpVehicleInstance;
+
 	/**
 	 * A hkReferencedObject of the engine's. Its fields are not mapped (0x20 by its sized delete on all four runtimes).
 	 */
@@ -27,7 +30,7 @@ namespace RE
 		static_assert(sizeof(SuspensionWheelParameters) == 0x30);
 
 		// add
-		virtual void CalcSuspension();  // 04 - PDB: hknpVehicleDefaultSuspension::calcSuspension(float,hknpVehicleInstance*,hknpVehicleWheelCollide::CollisionDetectionWheelOutput*,float*)
+		virtual void CalcSuspension(float a_deltaTime, const hknpVehicleInstance* a_vehicle, const hknpVehicleWheelCollide::CollisionDetectionWheelOutput* a_wheelOutputs, float* a_forcesOut);  // 04 - each has one for every wheel
 
 		// members
 		hkArray<SuspensionWheelParameters> wheelParams;  // 10

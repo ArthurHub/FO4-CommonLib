@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/Archive2.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSResource/Entry.h"
 #include "RE/Bethesda/BSStaticTriShapeDB.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
@@ -26,7 +27,7 @@ namespace RE
 		class LoadTask;
 
 		/**
-		 * What was loaded for a cell. LOADED_CELL_DATA::combinedGeometry points to the database's entry, which has the pointer to it at 20.
+		 * What was loaded for a cell.
 		 */
 		struct Data
 		{
@@ -37,6 +38,15 @@ namespace RE
 			NiPointer<NiNode>                                    physics;    // 60
 		};
 		static_assert(sizeof(Data) == 0x68);
+
+		/**
+		 * The database's entry of a cell, with its data. Users are counted in its ctrl. The name is ours: the engine's is a BSResource::Entry
+		 * whose second argument belongs to the database.
+		 */
+		struct DataEntry :
+			public BSResource::Entry<Data*, void>  // 00
+		{};
+		static_assert(sizeof(DataEntry) == 0x30);
 
 		/**
 		 * One row of the index of precombined data (a plugin's .cdx file), ordered by key, then data: which merged

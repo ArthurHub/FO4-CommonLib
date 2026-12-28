@@ -15,6 +15,7 @@
 
 namespace RE
 {
+	class BShkbAnimationGraphSwapData;
 	class hkbStateMachine;
 	struct SubgraphHandle;
 
@@ -349,7 +350,7 @@ namespace RE
 		NiAVObject*                  target;                         // 388 - the 3D it animates (SetTargetImpl / GetTargetImpl)
 		hkbGeneratorOutput*          output;                         // 390
 		hkbGeneratorOutput*          lastOutput;                     // 398
-		void*                        swapData;                       // 3A0 - a BShkbAnimationGraphSwapData, under swapDataLock
+		BShkbAnimationGraphSwapData* swapData;                       // 3A0 - under swapDataLock
 		float                        timestep;                       // 3A8
 		float                        currentOutputWeight;            // 3AC
 		float                        previousOutputWeight;           // 3B0

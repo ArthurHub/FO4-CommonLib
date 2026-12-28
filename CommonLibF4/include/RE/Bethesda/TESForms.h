@@ -32,6 +32,11 @@
 
 namespace RE
 {
+	namespace BGSCombinedCellGeometryDB
+	{
+		struct DataEntry;
+	}
+
 	class TESRegionGrassObjectList;
 	class TESTexture;
 
@@ -2410,7 +2415,7 @@ namespace RE
 		BSTArray<ObjectRefHandle>                                skyActors;                  // 150
 		BSTArray<ObjectRefHandle>                                flightAvoidAreas;           // 168
 		BSReadWriteLock                                          waterLock;                  // 180
-		void*                                                    combinedGeometry;           // 188 - TODO
+		BGSCombinedCellGeometryDB::DataEntry*                    combinedGeometry;           // 188
 		NiPointer<QueuedFile>                                    combinedGeometryTask;       // 190
 		BSSimpleList<ObjectRefHandle>                            activatingRefs;             // 198
 		BSSimpleList<ObjectRefHandle>                            waterRefs;                  // 1A8

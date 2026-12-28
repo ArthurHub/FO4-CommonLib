@@ -56,13 +56,13 @@ namespace RE
 		static_assert(sizeof(CollisionDetectionWheelOutput) == 0x40);
 
 		// add
-		virtual void Init();                                                                                                      // 04 - PDB: hknpVehicleLinearCastWheelCollide::init(hknpVehicleInstance*)
-		virtual void CollideWheels(float a_deltaTime, const hknpVehicleInstance* a_vehicle, void* a_wheelOutputs, void* a_unk4);  // 05 - a_unk4 goes on to the cast of each wheel
-		virtual void UpdateBeforeCollisionDetection();                                                                            // 06 - PDB: hknpVehicleLinearCastWheelCollide::updateBeforeCollisionDetection(hknpVehicleInstance*)
-		virtual void AddToWorld(hknpWorld* a_world);                                                                              // 07
-		virtual void RemoveFromWorld();                                                                                           // 08
-		virtual void SetCollisionFilterInfo(std::uint32_t a_filterInfo);                                                          // 09
-		virtual void WheelCollideCallback(const hknpVehicleInstance* a_vehicle, std::uint8_t a_wheel, void* a_wheelOutput);       // 0A - for a mod's own
+		virtual void Init();                                                                                                                               // 04 - PDB: hknpVehicleLinearCastWheelCollide::init(hknpVehicleInstance*)
+		virtual void CollideWheels(float a_deltaTime, const hknpVehicleInstance* a_vehicle, CollisionDetectionWheelOutput* a_wheelOutputs, void* a_unk4);  // 05 - a_unk4 goes on to the cast of each wheel
+		virtual void UpdateBeforeCollisionDetection();                                                                                                     // 06 - PDB: hknpVehicleLinearCastWheelCollide::updateBeforeCollisionDetection(hknpVehicleInstance*)
+		virtual void AddToWorld(hknpWorld* a_world);                                                                                                       // 07
+		virtual void RemoveFromWorld();                                                                                                                    // 08
+		virtual void SetCollisionFilterInfo(std::uint32_t a_filterInfo);                                                                                   // 09
+		virtual void WheelCollideCallback(const hknpVehicleInstance* a_vehicle, std::uint8_t a_wheel, CollisionDetectionWheelOutput& a_wheelOutput);       // 0A - for a mod's own
 
 		// members
 		hkBool                                 alreadyUsed;               // 10
@@ -93,9 +93,9 @@ namespace RE
 		static_assert(sizeof(WheelState) == 0x80);
 
 		// add
-		virtual void CastSingleWheel();                                                                                                    // 0B - PDB: hknpVehicleLinearCastWheelCollide::castSingleWheel(hknpVehicleInstance*,uchar,hknpWorld*,hknpCollisionResult&)
-		virtual void GetCollisionOutputFromCastResult();                                                                                   // 0C - PDB: hknpVehicleLinearCastWheelCollide::getCollisionOutputFromCastResult(hknpVehicleInstance*,uchar,hknpCollisionResult&,hknpWorld*,hknpVehicleWheelCollide::CollisionDetectionWheelOutput&)
-		virtual void GetCollisionOutputWithoutHit(const hknpVehicleInstance* a_vehicle, std::uint8_t a_wheel, void* a_wheelOutput) const;  // 0D
+		virtual void CastSingleWheel();                                                                                                                             // 0B - PDB: hknpVehicleLinearCastWheelCollide::castSingleWheel(hknpVehicleInstance*,uchar,hknpWorld*,hknpCollisionResult&)
+		virtual void GetCollisionOutputFromCastResult();                                                                                                            // 0C - PDB: hknpVehicleLinearCastWheelCollide::getCollisionOutputFromCastResult(hknpVehicleInstance*,uchar,hknpCollisionResult&,hknpWorld*,hknpVehicleWheelCollide::CollisionDetectionWheelOutput&)
+		virtual void GetCollisionOutputWithoutHit(const hknpVehicleInstance* a_vehicle, std::uint8_t a_wheel, CollisionDetectionWheelOutput& a_wheelOutput) const;  // 0D
 
 		/**
 		 * A cylinder of 32 sides for a wheel, in the physics world's units. The object itself isn't read.
@@ -126,10 +126,10 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleRayCastWheelCollide };
 
 		// add
-		virtual void CalcWheelsAABB(const hknpVehicleInstance* a_vehicle, hkAabb& a_aabbOut) const;                                        // 0B
-		virtual void CastSingleWheel();                                                                                                    // 0C - PDB: hknpVehicleRayCastWheelCollide::castSingleWheel(hknpVehicleInstance::WheelInfo&,hknpWorld*,hknpCollisionQueryCollector*)
-		virtual void GetCollisionOutputFromCastResult();                                                                                   // 0D - PDB: hknpVehicleRayCastWheelCollide::getCollisionOutputFromCastResult(hknpVehicleInstance*,uchar,hknpClosestHitCollector&,hknpVehicleWheelCollide::CollisionDetectionWheelOutput&,hknpWorld*)
-		virtual void GetCollisionOutputWithoutHit(const hknpVehicleInstance* a_vehicle, std::uint8_t a_wheel, void* a_wheelOutput) const;  // 0E
+		virtual void CalcWheelsAABB(const hknpVehicleInstance* a_vehicle, hkAabb& a_aabbOut) const;                                                                 // 0B
+		virtual void CastSingleWheel();                                                                                                                             // 0C - PDB: hknpVehicleRayCastWheelCollide::castSingleWheel(hknpVehicleInstance::WheelInfo&,hknpWorld*,hknpCollisionQueryCollector*)
+		virtual void GetCollisionOutputFromCastResult();                                                                                                            // 0D - PDB: hknpVehicleRayCastWheelCollide::getCollisionOutputFromCastResult(hknpVehicleInstance*,uchar,hknpClosestHitCollector&,hknpVehicleWheelCollide::CollisionDetectionWheelOutput&,hknpWorld*)
+		virtual void GetCollisionOutputWithoutHit(const hknpVehicleInstance* a_vehicle, std::uint8_t a_wheel, CollisionDetectionWheelOutput& a_wheelOutput) const;  // 0E
 	};
 	static_assert(sizeof(hknpVehicleRayCastWheelCollide) == 0x18);
 }

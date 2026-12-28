@@ -6,6 +6,8 @@
 
 namespace RE
 {
+	class hknpVehicleInstance;
+
 	/**
 	 * A hkReferencedObject of the engine's. It adds no fields to hkReferencedObject.
 	 */
@@ -29,7 +31,7 @@ namespace RE
 		};
 
 		// add
-		virtual void CalcSteering();  // 04 - PDB: hknpVehicleDefaultSteering::calcSteering(float,hknpVehicleInstance*,hknpVehicleDriverInput::FilteredDriverInputOutput&,hknpVehicleSteering::SteeringAnglesOutput&)
+		virtual void CalcSteering(float a_deltaTime, const hknpVehicleInstance* a_vehicle, const void* a_filteredDriverInput, SteeringAnglesOutput& a_out);  // 04
 	};
 	static_assert(sizeof(hknpVehicleSteering) == 0x10);
 
@@ -44,7 +46,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::hknpVehicleDefaultSteering };
 
 		// add
-		virtual void CalcMainSteeringAngle();  // 05 - PDB: hknpVehicleDefaultSteering::calcMainSteeringAngle(float,hknpVehicleInstance*,hknpVehicleDriverInput::FilteredDriverInputOutput&,hknpVehicleSteering::SteeringAnglesOutput&)
+		virtual void CalcMainSteeringAngle(float a_deltaTime, const hknpVehicleInstance* a_vehicle, const void* a_filteredDriverInput, SteeringAnglesOutput& a_out);  // 05 - fills in the two main angles
 
 		// members
 		float           maxSteeringAngle;           // 10
