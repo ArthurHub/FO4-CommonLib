@@ -23,8 +23,8 @@ namespace RE::Scaleform::GFx
 		public RefCountBase<State, 2>  // 00
 	{
 	public:
-		// CHANGED: numbered as the game has them from kFileOpener on (12, not 9): the game's Scaleform has three more
-		// states before it, one before kZlibSupport and one before kAS2Support, whose names aren't known.
+		// CHANGED: numbered as the game has them, where its Scaleform has states whose names aren't known: 8, 10 and 11 (the
+		// accelerometer's and the place's), 21 (the default font library's name) and 37.
 		enum class StateType : std::int32_t
 		{
 			kNone,
@@ -36,7 +36,7 @@ namespace RE::Scaleform::GFx
 			kFSCommandHandler,
 			kExternalInterface,
 			kMultitouchInterface,
-			kVirtualKeyboardInterface,
+			kVirtualKeyboardInterface = 9,
 
 			kFileOpener = 12,
 			kURLBuilder,
@@ -47,14 +47,14 @@ namespace RE::Scaleform::GFx
 			kImportVisitor,
 			kFontPackParams,
 			kFontLib,
-			kFontProvider,
+			kFontProvider = 22,
 			kFontMap,
 			kTaskManager,
 			kTextClipboard,
 			kTextKeyMap,
 			kIMEManager,
 			kXMLSupport,
-			kZlibSupport = 29,
+			kZlibSupport,
 			kFontCompactorParams,
 			kImagePackerParams,
 			kAudio,

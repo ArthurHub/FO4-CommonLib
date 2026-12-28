@@ -20,8 +20,9 @@ namespace RE
 		{
 			kAlwaysFaceCamera = 0x0,
 			kRotateAboutUp = 0x1,
-			kRigidFaceCamera = 0x3,
-			kAlwaysFaceCenter = 0x4,
+			kRigidFaceCamera = 0x2,
+			kAlwaysFaceCenter = 0x3,
+			kRigidFaceCenter = 0x4,
 			kBSRotateAboutUp = 0x5
 		};
 
