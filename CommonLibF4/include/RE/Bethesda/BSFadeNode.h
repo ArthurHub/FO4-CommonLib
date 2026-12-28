@@ -41,14 +41,14 @@ namespace RE
 		BSTArray<BSLight*> lightList;         // 10
 
 		/**
-		 * Fills a_lights (room for a_size) with the shadow scene's sun or other light first (a_useSun picks), then the
-		 * lights of lightList whose NiLight isn't app-culled; returns how many it wrote.
+		 * Fills a_lights (room for a_size) with one of the shadow scene's own lights first, sunLight, or directionalShadowLight with
+		 * a_useShadowLight, then the lights of lightList whose NiLight isn't app-culled; returns how many it wrote.
 		 */
-		std::uint32_t CreateActiveLightList(BSLight** a_lights, std::uint32_t a_size, ShadowSceneNode* a_scene, bool a_useSun)
+		std::uint32_t CreateActiveLightList(BSLight** a_lights, std::uint32_t a_size, ShadowSceneNode* a_scene, bool a_useShadowLight)
 		{
 			using func_t = decltype(&BSShaderPropertyLightData::CreateActiveLightList);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1312870, 2319067) };  // VR: tested
-			return func(this, a_lights, a_size, a_scene, a_useSun);
+			return func(this, a_lights, a_size, a_scene, a_useShadowLight);
 		}
 	};
 	static_assert(sizeof(BSShaderPropertyLightData) == 0x28);
