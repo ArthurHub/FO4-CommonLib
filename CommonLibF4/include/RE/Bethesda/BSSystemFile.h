@@ -508,5 +508,45 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(224011, 2168026) };  // VR: checked
 			return func(a_stream, a_flush);
 		}
+
+		/**
+		 * zlib 1.2.7's inflateInit_: sets a z_stream up for inflate. a_version is "1.2.7", a_streamSize 0x58.
+		 */
+		[[nodiscard]] inline std::int32_t inflateInit_(void* a_stream, const char* a_version, std::int32_t a_streamSize)
+		{
+			using func_t = decltype(&inflateInit_);
+			static REL::Relocation<func_t> func{ REL::RelocationID(598687, 2168030) };  // VR: checked
+			return func(a_stream, a_version, a_streamSize);
+		}
+
+		/**
+		 * inflateInit_ with the window's size: 8 to 15, negative for data without a header.
+		 */
+		[[nodiscard]] inline std::int32_t inflateInit2_(void* a_stream, std::int32_t a_windowBits, const char* a_version, std::int32_t a_streamSize)
+		{
+			using func_t = decltype(&inflateInit2_);
+			static REL::Relocation<func_t> func{ REL::RelocationID(346092, 2168029) };  // VR: checked
+			return func(a_stream, a_windowBits, a_version, a_streamSize);
+		}
+
+		/**
+		 * Frees what inflateInit has made.
+		 */
+		inline std::int32_t inflateEnd(void* a_stream)
+		{
+			using func_t = decltype(&inflateEnd);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1144181, 2168028) };  // VR: checked
+			return func(a_stream);
+		}
+
+		/**
+		 * Makes a stream ready for new data, without freeing what it holds.
+		 */
+		inline std::int32_t inflateReset(void* a_stream)
+		{
+			using func_t = decltype(&inflateReset);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1555665, 2168031) };  // VR: checked
+			return func(a_stream);
+		}
 	}
 }

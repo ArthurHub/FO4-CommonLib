@@ -5878,6 +5878,16 @@ namespace RE
 			return func(this, a_followers);
 		}
 
+		/**
+		 * Makes an actor whose level goes by the player's work out again what depends on it. Nothing happens for the player.
+		 */
+		void HandleUpdatePlayerLevel()
+		{
+			using func_t = decltype(&Actor::HandleUpdatePlayerLevel);
+			static REL::Relocation<func_t> func{ REL::RelocationID(986062, 2230995) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		NiTFlags<std::uint32_t, Actor>                   niFlags;                      // 2D0
 		float                                            updateTargetTimer;            // 2D4

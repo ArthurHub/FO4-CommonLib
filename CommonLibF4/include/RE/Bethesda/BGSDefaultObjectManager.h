@@ -587,6 +587,16 @@ namespace RE
 	namespace DefaultObjects
 	{
 		/**
+		 * The default object PlayerChildKeyword_DO: the keyword of actors whose face is made from
+		 * the player's and the other parent's.
+		 */
+		[[nodiscard]] inline BGSDefaultObject* GetPlayerChildKeyword()
+		{
+			static REL::Relocation<BGSDefaultObject*> data{ REL::VariantID(1238101, 2692124, 0x5A3C430, 4799416) };  // VR: checked
+			return data.get();
+		}
+
+		/**
 		 * The default object PipboyCleanObject_DO, the cleaned Pip-Boy.
 		 */
 		[[nodiscard]] inline BGSDefaultObject* GetPipboyClean()

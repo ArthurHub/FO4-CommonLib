@@ -71,6 +71,26 @@ namespace RE
 			return func(this, a_action, a_success);
 		}
 
+		/**
+		 * Whether the two references play in the same paired animation.
+		 */
+		[[nodiscard]] bool AreReferencesInSameScene(const ObjectRefHandle& a_first, const ObjectRefHandle& a_second)
+		{
+			using func_t = decltype(&BGSSynchronizedAnimationManager::AreReferencesInSameScene);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1499752, 2214440) };  // VR: checked
+			return func(this, a_first, a_second);
+		}
+
+		/**
+		 * Everyone in the paired animation a_ref plays in. False without one.
+		 */
+		[[nodiscard]] bool FindSceneCharacters(const ObjectRefHandle& a_ref, BSScrapArray<ObjectRefHandle>& a_characters)
+		{
+			using func_t = decltype(&BGSSynchronizedAnimationManager::FindSceneCharacters);
+			static REL::Relocation<func_t> func{ REL::RelocationID(410688, 2214435) };  // VR: checked
+			return func(this, a_ref, a_characters);
+		}
+
 		// members
 		BSTArray<BSTSmartPointer<BGSSynchronizedAnimationInstance>> currentSynchAnims;  // 18
 		BSReadWriteLock                                             synchAnimsLock;     // 30

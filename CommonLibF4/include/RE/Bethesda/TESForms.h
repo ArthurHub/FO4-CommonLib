@@ -4698,6 +4698,15 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSEntryPointPerkEntry };
 		static constexpr auto VTABLE{ VTABLE::BGSEntryPointPerkEntry };
 
+		/**
+		 * The lock around the perk entries' condition checks, which share one temporary reference.
+		 */
+		[[nodiscard]] static BSSpinLock& GetConditionLock()
+		{
+			static REL::Relocation<BSSpinLock*> data{ REL::VariantID(97468, 2692049, 0x5A3BCD0, 4799341) };  // VR: checked
+			return *data;
+		}
+
 		// members
 		REX::EnumSet<BGSEntryPoint::ENTRY_POINT, std::uint8_t> entryPoint;    // 10
 		std::uint8_t                                           function;      // 11 - GetFunction

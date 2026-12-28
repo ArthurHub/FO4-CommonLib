@@ -676,6 +676,16 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Calls InitItem of every form, once the plugins are loaded: some forms first, the rest in jobs.
+		 */
+		void InitAllForms()
+		{
+			using func_t = decltype(&TESDataHandler::InitAllForms);
+			static REL::Relocation<func_t> func{ REL::RelocationID(189223, 2192344) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		TESObjectList*                    objectList;                                            // 0060
 		BSTArray<TESForm*>                formArrays[std::to_underlying(ENUM_FORM_ID::kTotal)];  // 0068

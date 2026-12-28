@@ -134,6 +134,16 @@ namespace RE
 			return func(this, a_offset);
 		}
 
+		/**
+		 * The speed (500), the length of lastFrameSpringVelocity, up to which the first person camera's movement is damped. Above
+		 * it dampeningWeight falls.
+		 */
+		[[nodiscard]] static float& GetMaxDampedSpeed()
+		{
+			static REL::Relocation<float*> data{ REL::VariantID(61995, 2664490, 0x3840524) };  // VR: checked
+			return *data;
+		}
+
 		// members
 		NiPoint3    lastPosition;              // 28 - FLT_MAX each when made
 		NiPoint3    lastFrameSpringVelocity;   // 34
