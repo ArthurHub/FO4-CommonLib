@@ -8,6 +8,7 @@
 
 namespace RE
 {
+	class BSFadeNode;
 	class NiCamera;
 
 	class NiAVObject;
@@ -180,24 +181,46 @@ namespace RE::BSPrecomputedVisibility
 	}
 
 	/**
-	 * Whether a shape below a fade node is visible: TestDynamicObject's call for each. a_functor holds what that
-	 * call has set up. FO4VR has another query.
+	 * Whether a shape below a fade node is visible: TestDynamicObject's call for each on 1.10.163. a_functor holds what that
+	 * call has set up. From 1.10.984 on it is TestFadeNodeGeometries, for all of a node's shapes; FO4VR has another query.
 	 */
 	[[nodiscard]] inline bool TestFadeNodeGeometry(void* a_functor, const VisibilityRenderData& a_object)
 	{
 		using func_t = decltype(&TestFadeNodeGeometry);
-		static REL::Relocation<func_t> func{ REL::VariantID(1379163, 2317408, 0) };  // VR: broken (other arguments there)
+		static REL::Relocation<func_t> func{ REL::VariantID(1379163, 0, 0) };  // VR: broken (other arguments there)
 		return func(a_functor, a_object);
 	}
 
 	/**
-	 * The same for TestDynamicShadowCaster. FO4VR has another query.
+	 * The same for TestDynamicShadowCaster, on 1.10.163. From 1.10.984 on it is TestFadeNodeShadowCasterGeometries; FO4VR has
+	 * another query.
 	 */
 	[[nodiscard]] inline bool TestFadeNodeShadowCasterGeometry(void* a_functor, const VisibilityRenderData& a_object)
 	{
 		using func_t = decltype(&TestFadeNodeShadowCasterGeometry);
-		static REL::Relocation<func_t> func{ REL::VariantID(287701, 2317410, 0) };  // VR: broken (VR has none)
+		static REL::Relocation<func_t> func{ REL::VariantID(287701, 0, 0) };  // VR: broken (VR has none)
 		return func(a_functor, a_object);
+	}
+
+	/**
+	 * Tests each shape of a fade node's list and puts the answers where a_functor says: TestDynamicObject's call from 1.10.984 on.
+	 * The name is ours.
+	 */
+	inline void TestFadeNodeGeometries(BSFadeNode* a_node, void* a_functor)
+	{
+		using func_t = decltype(&TestFadeNodeGeometries);
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 2317408, 0) };  // VR: broken (VR has none)
+		return func(a_node, a_functor);
+	}
+
+	/**
+	 * The same for TestDynamicShadowCaster. The name is ours.
+	 */
+	inline void TestFadeNodeShadowCasterGeometries(BSFadeNode* a_node, void* a_functor)
+	{
+		using func_t = decltype(&TestFadeNodeShadowCasterGeometries);
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 2317410, 0) };  // VR: broken (VR has none)
+		return func(a_node, a_functor);
 	}
 
 	/**

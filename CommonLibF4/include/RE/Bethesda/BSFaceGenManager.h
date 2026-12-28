@@ -137,7 +137,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSTHashMap<TESNPC*, float>& GetMorphIntensities()
 		{
-			static REL::Relocation<BSTHashMap<TESNPC*, float>*> data{ REL::VariantID(993772, 0, 0x373CCF0) };  // VR: checked
+			static REL::Relocation<BSTHashMap<TESNPC*, float>*> data{ REL::VariantID(993772, 0, 0x373CCF0), -0x8 };  // VR: checked
 			return *data;
 		}
 

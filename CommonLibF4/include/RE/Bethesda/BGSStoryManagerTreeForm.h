@@ -1085,13 +1085,14 @@ namespace RE
 		class GetAllMatchingInfosFunctor;
 
 		/**
-		 * Forgets the names the quest's aliases have cached for the text.
+		 * Forgets the names the quest's aliases have cached for the text. From 1.10.984 on the function takes the array
+		 * of aliases, not the quest.
 		 */
 		void ClearCachedTextDataOnAliases()
 		{
-			using func_t = decltype(&TESQuest::ClearCachedTextDataOnAliases);
+			using func_t = void (*)(void*);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1535486, 2207874) };  // VR: checked
-			return func(this);
+			return func(REL::Module::IsNG() ? static_cast<void*>(std::addressof(aliases)) : this);
 		}
 
 		/**

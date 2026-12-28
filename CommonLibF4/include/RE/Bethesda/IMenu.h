@@ -5128,13 +5128,19 @@ namespace RE
 		virtual void               PreDisplay() override;                                           // 05
 
 		/**
-		 * Fills the movie's list of the body parts of a_target the player can aim at, and the menu's own of them.
+		 * Fills the movie's list of the body parts of a_target the player can aim at, and the menu's own of them. On flat the
+		 * game asks the menu for the target it shows, whatever a_target is.
 		 */
 		void UpdatePartInfos(NiPointer<TESObjectREFR> a_target)
 		{
-			using func_t = decltype(&VATSMenu::UpdatePartInfos);
+			// the game's function belongs to the menu's VatsMenuObj, and only FO4VR's takes the target
+			using func_t = void (*)(BSGFxShaderFXTarget*, NiPointer<TESObjectREFR>);
 			static REL::Relocation<func_t> func{ REL::VariantID(1496467, 2224765, 0xBF01B0) };  // VR: checked
-			return func(this, a_target);
+			if (REL::Module::IsVR()) {
+				return func(vatsMenuObject.get(), a_target);
+			}
+			using flat_t = void (*)(BSGFxShaderFXTarget*);
+			return reinterpret_cast<flat_t>(func.address())(vatsMenuObject.get());
 		}
 
 		// members

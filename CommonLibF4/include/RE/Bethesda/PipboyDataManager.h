@@ -428,11 +428,11 @@ namespace RE
 		/**
 		 * The short name of an effect's kind of damage or resistance, for the item card.
 		 */
-		void GetAbbrev(EffectItem* a_effect, BSStringT<char>& a_result)
+		static void GetAbbrev(EffectItem* a_effect, BSStringT<char>& a_result)
 		{
 			using func_t = decltype(&PipboyInventoryData::GetAbbrev);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1220946, 2225249) };  // VR: checked
-			return func(this, a_effect, a_result);
+			return func(a_effect, a_result);
 		}
 
 		/**

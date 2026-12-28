@@ -18,7 +18,6 @@ namespace RE
 	class SpellItem;
 
 	class BGSCameraPath;
-	class NiCamera;
 	class TESObjectWEAP;
 
 	class BSPathingLocation;
@@ -87,6 +86,7 @@ namespace RE
 
 	class Actor;
 	class BGSBodyPart;
+	class BGSCameraShot;
 	class BSLight;
 	class NiAVObject;
 	class TESIdleForm;
@@ -263,9 +263,9 @@ namespace RE
 		}
 
 		/**
-		 * The camera VATS plays its shots with, null outside of them. FO4VR has no such camera.
+		 * The camera shot the playback shows now, null outside of one. FO4VR has no such shots.
 		 */
-		[[nodiscard]] NiCamera* GetCurrentCamera()
+		[[nodiscard]] BGSCameraShot* GetCurrentCamera()
 		{
 			using func_t = decltype(&VATS::GetCurrentCamera);
 			static REL::Relocation<func_t> func{ REL::VariantID(1323516, 2237207, 0) };  // VR: broken (VR has none)

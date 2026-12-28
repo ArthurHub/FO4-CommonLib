@@ -3307,13 +3307,13 @@ namespace RE
 		}
 
 		/**
-		 * Collects the loaded cells a box touches.
+		 * Collects the loaded cells a box touches: the current interior, or the current worldspace's cells.
 		 */
-		void GetOverlappedCells(NiPoint3& a_min, NiPoint3& a_max, BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>& a_cells)
+		static void GetOverlappedCells(NiPoint3& a_min, NiPoint3& a_max, BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>& a_cells)
 		{
 			using func_t = decltype(&TESObjectCELL::GetOverlappedCells);
 			static REL::Relocation<func_t> func{ REL::RelocationID(347426, 2200187) };  // VR: checked
-			return func(this, a_min, a_max, a_cells);
+			return func(a_min, a_max, a_cells);
 		}
 
 		/**
@@ -3967,6 +3967,7 @@ namespace RE
 
 		/**
 		 * Ties the line to the scene it is said in, in a table beside the lines; null takes it out.
+		 * While a plugin's record is read, the game passes the scene's form ID in place of the pointer.
 		 */
 		void SetScene(BGSScene* a_scene)
 		{
