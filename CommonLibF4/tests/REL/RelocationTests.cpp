@@ -185,10 +185,32 @@ namespace
 		void* vtable{ nullptr };
 	};
 
+	// Writes to a plain address, which was 0x10 past one the game lacks: the stop can only name the place.
+	void writeBytes()
+	{
+		REL::safe_write(REL::RelocationID(0, 0).address() + 0x10, std::uint32_t{ 1 });
+	}
+
+	void writeFill()
+	{
+		REL::safe_fill(REL::RelocationID(0, 0).address() + 0x10, REL::NOP, 5);
+	}
+
+	void writeCall()
+	{
+		F4SE::GetTrampoline().write_call<5>(REL::RelocationID(0, 0).address() + 0x10, &useByCall);
+	}
+
+	void writeBranch()
+	{
+		F4SE::GetTrampoline().write_branch<6>(REL::RelocationID(0, 0).address() + 0x10, &useByCall);
+	}
+
 	struct MissingUse
 	{
 		const char* name;
 		void (*use)();
+		const char* named{ name };  // what the stop names
 	};
 
 	constexpr MissingUse MISSING_USES[]{
@@ -202,6 +224,10 @@ namespace
 		{ "useByWrite", &useByWrite },
 		{ "useByWriteCall", &useByWriteCall },
 		{ "useByWriteVirtual", &useByWriteVirtual },
+		{ "writeBytes", &writeBytes, "writes to (0x10)" },
+		{ "writeFill", &writeFill, "writes to (0x10)" },
+		{ "writeCall", &writeCall, "writes to (0x10)" },
+		{ "writeBranch", &writeBranch, "writes to (0x10)" },
 	};
 }
 
@@ -293,9 +319,17 @@ TEST_CASE("Relocation: using a missing address stops the process and names the b
 		INFO("output: " << output);
 		CHECK(_pclose(child) != 0);
 		CHECK(output.find("This version of the game has no address") != std::string::npos);
-		CHECK(output.find(use.name) != std::string::npos);
+		CHECK(output.find(use.named) != std::string::npos);
 		CHECK(output.find("Game version: " + REL::Module::get().version().string()) != std::string::npos);
 	}
+}
+
+TEST_CASE("safe_write, safe_fill: an address there is is written to", "[REL][Relocation]")
+{
+	std::array<std::uint8_t, 4> memory{ 1, 2, 3, 4 };
+	REL::safe_write(reinterpret_cast<std::uintptr_t>(memory.data()), std::uint8_t{ 9 });
+	REL::safe_fill(reinterpret_cast<std::uintptr_t>(memory.data() + 2), REL::NOP, 2);
+	CHECK(memory == std::array<std::uint8_t, 4>{ 9, 2, REL::NOP, REL::NOP });
 }
 
 TEST_CASE("emplace_vtable: with no game an object keeps the vtable it has", "[REL]")

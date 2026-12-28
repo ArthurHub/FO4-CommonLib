@@ -137,6 +137,8 @@ namespace F4SE
 		template <std::size_t N>
 		[[nodiscard]] std::uintptr_t write_branch(std::uintptr_t a_src, std::uintptr_t a_dst, std::uint8_t a_data)
 		{
+			REL::detail::check_destination(a_src);
+
 			const auto disp = reinterpret_cast<std::int32_t*>(a_src + N - 4);
 			const auto nextOp = a_src + N;
 			const auto func = nextOp + *disp;

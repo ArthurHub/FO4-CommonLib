@@ -74,6 +74,7 @@ namespace REL
 	namespace detail
 	{
 		[[noreturn]] void fail_no_address(const std::source_location& a_where) noexcept;
+		void              check_destination(std::uintptr_t a_dst) noexcept;
 	}
 }
 

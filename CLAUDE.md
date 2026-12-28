@@ -32,7 +32,8 @@ carries it as a submodule, and the mods build on that. It keeps upstream's names
   vrOffset)`.
 - An address a game lacks is a 0 in its place. `address()` is 0 there in every form and only asks; using the
   `REL::Relocation` there (a call, `get()`, `*`, `->`, a `write*`) stops the plugin with a message naming the binding's
-  line. A getter that answers null on such a game tests `address()` before it uses the relocation.
+  line. `safe_write`, `safe_fill` and F4SE's trampoline stop too when the plain address they are given is in the first
+  64 KiB. A getter that answers null on such a game tests `address()` before it uses the relocation.
 - Every relocation's line carries its `// VR:` marker (`tested`, `checked`, `broken (why)`), set in the change that
   adds or verifies it; the meanings are in [VRAddressCheck](VRAddressCheck/README.md). Run VRAddressCheck before
   committing a change to an address: exit 1 is a failure. An ID has to be in the VR address library release
