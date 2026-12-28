@@ -230,9 +230,9 @@ namespace RE
 		NiPoint3A                                                  unkF6A0;                   // F6A0 - starts as eyePosition does
 		std::uint32_t                                              unkF6B0;                   // F6B0
 		void*                                                      unkF6B8;                   // F6B8
-		BSTArray<BSGeometry*>                                      unkF6C0;                   // F6C0
-		std::uint32_t                                              unkF6D8;                   // F6D8 - how many of unkF6C0 are done
-		bool                                                       unkF6DC;                   // F6DC
+		BSTArray<BSGeometry*>                                      staticShadowCasters;       // F6C0 - the shapes that shadowRegisterMode 2 has found to stand still
+		std::uint32_t                                              unkF6D8;                   // F6D8 - how many of staticShadowCasters are done
+		std::uint8_t                                               shadowRegisterMode;        // F6DC - what becomes of a shape: 0 registered, 1 only when it moves, 2 sorted into moving and standing still, 3 nothing
 	};
 	static_assert(offsetof(BSShaderAccumulator, unkF5E8) == 0xF5E8);
 	static_assert(offsetof(BSShaderAccumulator, silhouetteColor) == 0xF66C);

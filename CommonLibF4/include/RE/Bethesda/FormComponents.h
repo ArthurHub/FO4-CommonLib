@@ -1207,12 +1207,13 @@ namespace RE
 
 		/**
 		 * Damages a_ref by a_damage as it is, and moves it on to the stage it then is in. The overload with a damage type ends here.
+		 * Without a_selfDamage it stops before a stage whose flag 8 is set.
 		 */
-		void DamageObject(TESObjectREFR* a_ref, float a_damage, bool a_unk3)
+		void DamageObject(TESObjectREFR* a_ref, float a_damage, bool a_selfDamage)
 		{
 			using func_t = void (*)(BGSDestructibleObjectForm*, TESObjectREFR*, float, bool);
 			static REL::Relocation<func_t> func{ REL::VariantID(210663, 2192675, 0x141210) };  // VR: checked
-			return func(this, a_ref, a_damage, a_unk3);
+			return func(this, a_ref, a_damage, a_selfDamage);
 		}
 
 		// members

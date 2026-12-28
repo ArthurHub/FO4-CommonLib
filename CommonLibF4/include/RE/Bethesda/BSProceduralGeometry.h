@@ -93,23 +93,23 @@ namespace RE::BSProceduralGeometry::BendableSpline
 
 	/**
 	 * Makes the 3D of a tube from start to end, which hangs down by slack, and attaches it to a_parent. Nothing when the ends are the
-	 * same place. The two bools aren't settled.
+	 * same place. The engine doesn't read a_unk4. a_sway has the tube move in the wind also when a_params.windSensibility is 0.
 	 */
-	inline void CreateInstance(NiNode* a_parent, const GenerationParams& a_params, BSTextureSet* a_textures, bool a_unk4, bool a_unk5)
+	inline void CreateInstance(NiNode* a_parent, const GenerationParams& a_params, BSTextureSet* a_textures, bool a_unk4, bool a_sway)
 	{
 		using func_t = void (*)(NiNode*, const GenerationParams&, BSTextureSet*, bool, bool);
 		static REL::Relocation<func_t> func{ REL::RelocationID(602951, 2276107) };  // VR: checked
-		return func(a_parent, a_params, a_textures, a_unk4, a_unk5);
+		return func(a_parent, a_params, a_textures, a_unk4, a_sway);
 	}
 
 	/**
 	 * The same along a curve that is sampled already.
 	 */
-	inline void CreateInstance(NiNode* a_parent, const GenerationParams& a_params, const BSBezierCurve& a_curve, BSTextureSet* a_textures, bool a_unk5, bool a_unk6)
+	inline void CreateInstance(NiNode* a_parent, const GenerationParams& a_params, const BSBezierCurve& a_curve, BSTextureSet* a_textures, bool a_unk5, bool a_sway)
 	{
 		using func_t = void (*)(NiNode*, const GenerationParams&, const BSBezierCurve&, BSTextureSet*, bool, bool);
 		static REL::Relocation<func_t> func{ REL::RelocationID(43181, 2276108) };  // VR: checked
-		return func(a_parent, a_params, a_curve, a_textures, a_unk5, a_unk6);
+		return func(a_parent, a_params, a_curve, a_textures, a_unk5, a_sway);
 	}
 
 	/**

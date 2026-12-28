@@ -525,14 +525,15 @@ namespace RE
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		/**
 		 * Finds what casts a shadow into each cascade and registers it with the cascade's accumulator. With the precomputed visibility in
-		 * use a group of its own takes what that shows, else a_group is what is culled. a_cascades says which cascades. a_flags is 2 or 3, by a
-		 * setting of FO4VR's that isn't known.
+		 * use a group of its own takes what that shows, else a_group is what is culled. a_cascades has a bit for each cascade.
+		 * a_registerMode is BSShaderAccumulator::shadowRegisterMode while the shadows are split: 2 in a frame that draws the maps of what
+		 * stands still, 3 in one that uses them again.
 		 */
-		void AccumulateFromLists(BSCullingGroup& a_group, std::uint32_t a_cascades, std::uint8_t a_flags)
+		void AccumulateFromLists(BSCullingGroup& a_group, std::uint32_t a_cascades, std::uint8_t a_registerMode)
 		{
 			using func_t = decltype(&BSShadowDirectionalLight::AccumulateFromLists);
 			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x290D640) };  // VR: checked
-			return func(this, a_group, a_cascades, a_flags);
+			return func(this, a_group, a_cascades, a_registerMode);
 		}
 #elif !defined(FALLOUT_CROSS_VR)
 		/**
