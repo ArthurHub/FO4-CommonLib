@@ -621,7 +621,7 @@ namespace RE
 			if FALLOUT_REL_CONSTEXPR (REL::Module::IsVR()) {
 				return VRcompiledFileCollection;
 			} else {
-				return REL::RelocateMember<TESFileCollection*>(this, 0xFC0, 0);
+				return &REL::RelocateMember<TESFileCollection>(this, 0xFC0, 0);
 			}
 		}
 

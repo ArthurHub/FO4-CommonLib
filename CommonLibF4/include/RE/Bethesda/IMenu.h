@@ -4687,6 +4687,11 @@ namespace RE
 		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
 		{
 			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+#ifdef FALLOUT_CROSS_VR
+			if (REL::Module::IsVR()) {  // the cross build lays the class out as 1.10.163's
+				return offset < 0x1F8 ? offset : offset - (offset < 0x200 ? 0x10 : 0x8);
+			}
+#endif
 			if (!REL::Module::IsNG()) {  // true on 1.11.x too
 				return offset;
 			}
@@ -4803,6 +4808,11 @@ namespace RE
 		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
 		{
 			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+#ifdef FALLOUT_CROSS_VR
+			if (REL::Module::IsVR()) {  // the cross build lays the class out as 1.10.163's
+				return offset - 0x8;
+			}
+#endif
 			if (!REL::Module::IsNG()) {  // true on 1.11.x too
 				return offset;
 			}
@@ -4892,6 +4902,11 @@ namespace RE
 		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
 		{
 			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+#ifdef FALLOUT_CROSS_VR
+			if (REL::Module::IsVR()) {  // the cross build lays the class out as 1.10.163's
+				return offset - 0x8;
+			}
+#endif
 			if (!REL::Module::IsNG()) {  // true on 1.11.x too
 				return offset;
 			}
