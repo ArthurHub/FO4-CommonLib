@@ -1,14 +1,20 @@
 #pragma once
 
 #include "RE/Bethesda/BSInputEventUser.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/Bethesda/IMenu.h"
 #include "RE/Bethesda/SWFToCodeFunctionHandler.h"
 #include "RE/Bethesda/TESObjectREFRs.h"
+#include "RE/Bethesda/VATS.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BGSBodyPart;
+	class NiAVObject;
+
 	class TESObjectWEAP;
 	class TESObjectREFR;
 
@@ -19,7 +25,26 @@ namespace RE
 		enum class MenuStateIndex : std::uint32_t;
 
 		/**
-		 * A BSGFxShaderFXTarget of the engine's. Its fields are not mapped.
+		 * A part of the target that V.A.T.S. can aim at.
+		 */
+		struct PartInfo
+		{
+		public:
+			// members
+			BGSBodyPart*                      bodyPart;   // 00 - null for the whole of a target without body part data
+			NiPointer<NiAVObject>             node;       // 08
+			BSTSmartPointer<VatsEffectTarget> highlight;  // 10
+			std::int64_t                      unk18;      // 18 - -1 when made, as the next three
+			std::int64_t                      unk20;      // 20
+			float                             unk28;      // 28
+			float                             unk2C;      // 2C
+			std::uint32_t                     unk30;      // 30
+			std::uint16_t                     unk34;      // 34
+		};
+		static_assert(sizeof(PartInfo) == 0x38);
+
+		/**
+		 * The V.A.T.S. menu's movie and what it shows.
 		 */
 		class __declspec(novtable) VatsMenuObj :
 			public BSGFxShaderFXTarget,                    // 00
@@ -32,6 +57,18 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::VATSMenuPrivate__VatsMenuObj };
 
 			class FXPartInfo;
+
+			/**
+			 * A target's place in the order from left to right.
+			 */
+			struct TargetHeading
+			{
+			public:
+				// members
+				std::uint32_t target;   // 00 - its index in targets
+				float         heading;  // 04
+			};
+			static_assert(sizeof(TargetHeading) == 0x8);
 
 			/**
 			 * Spends the critical hit on the next attack, as the button in the menu does.
@@ -115,9 +152,51 @@ namespace RE
 
 			// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-			std::uint8_t unkD0[0x13E8];  // VR D0
+			Scaleform::GFx::Movie*                  movie;               // VR 00D0 - counted
+			std::uint8_t                            unk0D8[0x40];        // VR 00D8
+			std::uint8_t                            unk118[0x18];        // VR 0118 - an array of 0x10-byte elements that start with a counted reference: the targets
+			std::uint8_t                            unk130[0x8];         // VR 0130
+			BSTSmallArray<bool, 26>                 limbShown;           // VR 0138 - by BGSBodyPartDefs::LIMB_ENUM
+			BSTSmallArray<BSGFxShaderFXTarget*, 16> partObjects;         // VR 0168 - each part's in the movie, owned
+			BSTSmallArray<PartInfo, 16>             parts;               // VR 01F8 - of the target that is aimed at
+			std::uint8_t                            unk588[0xB90];       // VR 0588 - an array of 0xB8-byte elements, 16 of them in place
+			std::uint32_t                           selectedPart;        // VR 1118 - its index in parts; -1 for none
+			MenuStateIndex                          state;               // VR 111C
+			std::uint64_t                           unk1120;             // VR 1120
+			BSGFxShaderFXTarget                     resistances;         // VR 1128 - the next four are the movie's ResistancesInstance, ...
+			BSGFxShaderFXTarget                     resistanceBrackets;  // VR 11D8
+			BSGFxShaderFXTarget                     applyCritical;       // VR 1288
+			BSGFxShaderFXTarget                     fourLeaf;            // VR 1338
+			BSTSmartPointer<BSInputEnableLayer>     inputLayer;          // VR 13E8
+			std::uint8_t                            unk13F0[0xBE];       // VR 13F0
+			bool                                    onePart;             // VR 14AE - only the first part can be aimed at
+			std::uint8_t                            unk14AF[0x9];        // VR 14AF
 #else
-			std::uint8_t unkD0[0x1510];  // D0
+			Scaleform::GFx::Movie*                  movie;               // 00D0 - counted
+			std::uint8_t                            unk0D8[0x148];       // 00D8
+			BSTArray<NiPointer<TESObjectREFR>>      targets;             // 0220
+			BSTArray<TargetHeading>                 headings;            // 0238 - the targets from left to right
+			BSTSmallArray<bool, 26>                 limbShown;           // 0250 - by BGSBodyPartDefs::LIMB_ENUM
+			BSTSmallArray<BSGFxShaderFXTarget*, 16> partObjects;         // 0280 - each part's in the movie, a FXPartInfo, owned
+			BSTSmallArray<PartInfo, 16>             parts;               // 0310 - of the target that is aimed at
+			std::uint8_t                            unk6A0[0xB90];       // 06A0 - an array of 0xB8-byte elements, 16 of them in place
+			std::uint32_t                           selectedTarget;      // 1230 - its index in headings; -1 for none
+			std::uint32_t                           selectedPart;        // 1234 - its index in parts; -1 for none
+			MenuStateIndex                          state;               // 1238
+			std::uint64_t                           unk1240;             // 1240
+			BSGFxShaderFXTarget                     resistances;         // 1248 - the next four are the movie's ResistancesInstance, ...
+			BSGFxShaderFXTarget                     resistanceBrackets;  // 12F8
+			BSGFxShaderFXTarget                     applyCritical;       // 13A8
+			BSGFxShaderFXTarget                     fourLeaf;            // 1458
+			BSTSmartPointer<BSInputEnableLayer>     inputLayer;          // 1508
+			std::uint64_t                           unk1510;             // 1510
+			BSTSmartPointer<VATSCommand>            currentCommand;      // 1518 - the attack that is played back
+			std::uint8_t                            unk1520[0x84];       // 1520
+			float                                   criticalMeter;       // 15A4 - the last frame's: the charge, and 100 for each stored one
+			std::uint32_t                           criticalCount;       // 15A8 - the stored ones, the last frame's
+			std::uint8_t                            unk15AC[0x23];       // 15AC
+			bool                                    onePart;             // 15CF - only the first part can be aimed at
+			std::uint8_t                            unk15D0[0x10];       // 15D0
 #endif
 		};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
