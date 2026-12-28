@@ -264,7 +264,7 @@ namespace RE
 		inline void SetInterface3DRenderFunc(Interface3DRenderFunc_t* a_function)
 		{
 			using func_t = decltype(&SetInterface3DRenderFunc);
-			static REL::Relocation<func_t> func{ REL::VariantID(304631, 2318358, 0x284F070) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(304631, 2318358, 0x284F060) };  // VR: checked
 			return func(a_function);
 		}
 
@@ -274,7 +274,7 @@ namespace RE
 		inline void SetCompanionLocalMapRenderFunc(CompanionLocalMapRenderFunc_t* a_function)
 		{
 			using func_t = decltype(&SetCompanionLocalMapRenderFunc);
-			static REL::Relocation<func_t> func{ REL::VariantID(1182240, 2318360, 0x284F090) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(1182240, 2318360, 0x284F080) };  // VR: checked
 			return func(a_function);
 		}
 
@@ -495,7 +495,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline Interface3DRenderFunc_t*& GetInterface3DRenderFunc()
 		{
-			static REL::Relocation<Interface3DRenderFunc_t**> data{ REL::VariantID(912279, 2712900, 0x6885D00) };  // VR: tested
+			static REL::Relocation<Interface3DRenderFunc_t**> data{ REL::VariantID(912279, 2712900, 0x6885CF8) };  // VR: checked
 			return *data;
 		}
 
@@ -505,7 +505,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline Interface3DPostRenderFunc_t*& GetInterface3DPostRenderFunc()
 		{
-			static REL::Relocation<Interface3DPostRenderFunc_t**> data{ REL::VariantID(1131507, 2712901, 0x6885D08) };  // VR: tested
+			static REL::Relocation<Interface3DPostRenderFunc_t**> data{ REL::VariantID(1131507, 2712901, 0x6885D00) };  // VR: checked
 			return *data;
 		}
 
