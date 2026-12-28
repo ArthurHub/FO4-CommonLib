@@ -4,13 +4,35 @@
 
 namespace RE
 {
+	struct hknpBody;
 	struct hknpCollisionQueryContext;
-	struct hknpShapeQueryInfo;
 
 	class hkTransformf;
 	class hknpCollisionQueryCollector;
 	class hknpShape;
-	class hknpShapeCastQuery;
+
+	/**
+	 * Where one of a query's two shapes comes from: a body, a child of its compound shape, or the query itself.
+	 */
+	struct hknpShapeQueryInfo
+	{
+	public:
+		// members
+		const hknpBody*     body{ nullptr };                  // 00 - null for the query's own shape
+		const hknpShape*    rootShape{ nullptr };             // 08 - the body's
+		const hknpShape*    parentShape{ nullptr };           // 10 - the compound shape a child is taken from
+		std::uint32_t       shapeKey{ 0xFFFFFFFF };           // 18 - the child's; 0xFFFFFFFF for the whole shape
+		std::uint32_t       shapeKeyBits{ 0 };                // 1C - how many bits of it are used
+		const hkTransformf* transform{ nullptr };             // 20 - the shape's place in the world
+		std::uint64_t       unk28{ 0 };                       // 28
+		float               convexRadius{ 0.0f };             // 30
+		std::uint32_t       hasScale{ 0 };                    // 34
+		std::uint32_t       scaleMode{ 0 };                   // 38
+		std::uint32_t       pad3C{ 0 };                       // 3C
+		hkVector4f          scale{ 1.0f, 1.0f, 1.0f, 1.0f };  // 40
+		hkVector4f          scaleOffset;                      // 50
+	};
+	static_assert(sizeof(hknpShapeQueryInfo) == 0x60);
 
 	/**
 	 * Picks the query's function by the classes of the two shapes. The world has one. It has no vtable, and its tables

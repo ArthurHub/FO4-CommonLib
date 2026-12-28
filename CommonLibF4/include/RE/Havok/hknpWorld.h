@@ -279,12 +279,8 @@ namespace RE
 		/// Self-locking: acquires read lock at world+0x690 internally.
 		/// Callers do NOT need to manage locking.
 		///
-		/// NOTE: The hknpShapeCastQuery struct is ~0x78 bytes with complex precomputed
-		/// inverse direction fields (rcpps + movmskps). Consider using QueryAabb +
-		/// post-filter as a simpler alternative for spatial proximity detection.
-		///
-		/// @param a_query              Shape cast query (~0x78 bytes, partially RE'd)
-		/// @param a_queryOrientation   The query shape's rotation (a hkRotationf, three hkVector4f columns)
+		/// @param a_query              A hknpShapeCastQuery*. Its filter is the world's, GetCollisionFilter()
+		/// @param a_queryOrientation   The query shape's rotation (a hkRotationf*, three hkVector4f columns)
 		/// @param a_collector          Receives hit results
 		/// @param a_startPointCollector Optional: collects hits at the start position (can be nullptr)
 		void CastShape(void* a_query, void* a_queryOrientation, hknpCollisionQueryCollector* a_collector, hknpCollisionQueryCollector* a_startPointCollector)

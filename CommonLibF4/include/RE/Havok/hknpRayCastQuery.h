@@ -8,6 +8,7 @@
 namespace RE
 {
 	class hknpCollisionFilter;
+	class hknpShape;
 
 	class hkcdRay
 	{
@@ -65,6 +66,26 @@ namespace RE
 		REX::EnumSet<hkcdRayQueryFlags::Enum, std::uint32_t> flags;  // 50
 	};
 	static_assert(sizeof(hknpRayCastQuery) == 0x60);
+
+	/**
+	 * What hknpWorld::CastShape takes: a shape moved along a ray. bhkPickData::SetStartEnd fills a ray with its inverse.
+	 */
+	class hknpShapeCastQuery :
+		public hknpCollisionQuery  // 00
+	{
+	public:
+		// members
+		const hknpShape* shape{ nullptr };  // 20
+		std::uint64_t    pad28{ 0 };        // 28
+		hkcdRay          ray{};             // 30
+		float            unk60{ 0.001f };   // 60 - what the game gives, as are the zeros below
+		std::uint32_t    unk64{ 0 };        // 64
+		std::uint32_t    unk68{ 0 };        // 68
+		std::uint32_t    pad6C{ 0 };        // 6C
+		std::uint64_t    unk70{ 0 };        // 70
+		std::uint64_t    pad78{ 0 };        // 78
+	};
+	static_assert(sizeof(hknpShapeCastQuery) == 0x80);
 
 	class hknpRayCastQueryResult :
 		public hknpCollisionResult  // 00
