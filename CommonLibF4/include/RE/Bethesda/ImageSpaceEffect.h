@@ -1,6 +1,8 @@
 #pragma once
 
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiColor.h"
+#include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiRefObject.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 #include "RE/NetImmerse/NiTArray.h"
@@ -656,6 +658,25 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::ImageSpaceEffectWaterDisplacement };
 		static constexpr auto VTABLE{ VTABLE::ImageSpaceEffectWaterDisplacement };
+
+		/**
+		 * Where the ripples of this frame start, for TESWaterSystem::AddRipple's: its place from the player, in units of 1024. Render draws a
+		 * strip into the displacement map from each to the end with the same index, and empties both arrays. The name is ours.
+		 */
+		[[nodiscard]] static BSTArray<NiPoint2>& GetRippleStarts()
+		{
+			static REL::Relocation<BSTArray<NiPoint2>*> data{ REL::RelocationID(743674, 2713171) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Where they end: the start with half of AddRipple's value added to both parts.
+		 */
+		[[nodiscard]] static BSTArray<NiPoint2>& GetRippleEnds()
+		{
+			static REL::Relocation<BSTArray<NiPoint2>*> data{ REL::RelocationID(85370, 2713168) };  // VR: checked
+			return *data;
+		}
 
 		// members
 		NiPointer<BSTriShape> partialScreenTriShape;    // B0

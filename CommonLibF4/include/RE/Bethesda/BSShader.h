@@ -227,6 +227,32 @@ namespace RE
 		}
 
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		/**
+		 * Fills in the pixel shader's lights for a pass that is lit as it is drawn: the colors and how many there are, then the places and
+		 * radii, for each eye. At most six; sceneLights[0], the sun, isn't one of them. With a_space 1 the matrices, one for each eye, take
+		 * them to the shape's own space and the radii are divided by a_scale; otherwise they stay in the world's. The name is ours.
+		 */
+		static void SetupPointLights(BSGraphics::ConstantGroup& a_constants, const BSShaderUtil::SceneRenderState& a_state, const BSRenderPass* a_pass, const float (*a_worldToModel)[4], const float (*a_worldToModelRight)[4], std::int32_t a_count, std::uint32_t a_unk7, float a_scale, std::uint32_t a_space)
+		{
+			using func_t = decltype(&BSLightingShader::SetupPointLights);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28B8280) };  // VR: checked
+			return func(a_constants, a_state, a_pass, a_worldToModel, a_worldToModelRight, a_count, a_unk7, a_scale, a_space);
+		}
+#elif !defined(FALLOUT_CROSS_VR)
+		/**
+		 * Fills in the pixel shader's lights for a pass that is lit as it is drawn: the colors and how many there are, then the places and
+		 * radii. At most six; sceneLights[0], the sun, isn't one of them. With a_space 1 a_worldToModel takes them to the shape's own space
+		 * and the radii are divided by a_scale; otherwise they stay in the world's. The name is ours.
+		 */
+		static void SetupPointLights(BSGraphics::ConstantGroup& a_constants, const BSRenderPass* a_pass, const float (*a_worldToModel)[4], std::int32_t a_count, std::uint32_t a_unk5, float a_scale, std::uint32_t a_space)
+		{
+			using func_t = decltype(&BSLightingShader::SetupPointLights);
+			static REL::Relocation<func_t> func{ REL::VariantID(514989, 2319004, 0) };  // VR: broken (other arguments there)
+			return func(a_constants, a_pass, a_worldToModel, a_count, a_unk5, a_scale, a_space);
+		}
+#endif
+
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		// members, VR's: it has none of flat's 8 bytes at 118, so the others are 8 bytes lower
 		std::byte     unk120[0x30];  // 118 - a hash map of 8-byte entries, 0x100 buckets
 		std::uint32_t unk150;        // 148

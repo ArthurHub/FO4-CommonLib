@@ -4,6 +4,7 @@
 #include "RE/Bethesda/BSFadeNode.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSSmallBlockAllocatorUtil.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiAlphaProperty.h"
@@ -932,6 +933,44 @@ namespace RE
 			using func_t = decltype(&BSRenderPass::ctorVR);
 			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2890350) };  // VR: tested
 			return func(this, a_shader, a_property, a_technique, a_unk4C, a_geometry, a_lightCount, a_lights);
+		}
+
+		/**
+		 * Gives the pass other lights. It copies the list, and keeps its own array when that is long enough.
+		 */
+		void SetLights(std::uint8_t a_count, BSLight** a_lights)
+		{
+			using func_t = decltype(&BSRenderPass::SetLights);
+			static REL::Relocation<func_t> func{ REL::VariantID(231947, 2318682, 0x28904B0) };  // VR: checked
+			return func(this, a_count, a_lights);
+		}
+
+		/**
+		 * Turns batch mode on for both pools, or off again: calls are counted.
+		 */
+		static void EnableBatchAllocMode(bool a_enable)
+		{
+			using func_t = decltype(&BSRenderPass::EnableBatchAllocMode);
+			static REL::Relocation<func_t> func{ REL::RelocationID(283785, 2318689) };  // VR: checked
+			return func(a_enable);
+		}
+
+		/**
+		 * The pool the passes are allocated in. Its blocks are 0x58 bytes.
+		 */
+		[[nodiscard]] static BSSmallBlockAllocatorUtil::UserPoolBase* GetPool()
+		{
+			static REL::Relocation<BSSmallBlockAllocatorUtil::UserPoolBase**> data{ REL::RelocationID(990025, 2713099) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The pool of sceneLights with up to four lights: 0x20 bytes. A longer array comes from the heap.
+		 */
+		[[nodiscard]] static BSSmallBlockAllocatorUtil::UserPoolBase* GetLightArrayPool()
+		{
+			static REL::Relocation<BSSmallBlockAllocatorUtil::UserPoolBase**> data{ REL::RelocationID(1209916, 2713100) };  // VR: checked
+			return *data;
 		}
 
 		// members

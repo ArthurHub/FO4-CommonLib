@@ -3114,6 +3114,25 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(901559, 2277052, 0x1DA03D0) };  // VR: checked
 			return func(a_state, a_data, a_vertexDesc, a_cullMode, a_depthBiasMode);
 		}
+
+		/**
+		 * The bytes of the textures that are loaded, by their sizes.
+		 */
+		[[nodiscard]] inline std::size_t& GetTextureMemoryUsed()
+		{
+			static REL::Relocation<std::size_t*> data{ REL::RelocationID(495855, 2704734) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * When GetTextureMemoryUsed reaches it no texture is made sharper: the graphics card's own memory less 640 MB, set when the device
+		 * is made. As a std::size_t it is huge for a card with less.
+		 */
+		[[nodiscard]] inline std::size_t& GetTextureMemoryLimit()
+		{
+			static REL::Relocation<std::size_t*> data{ REL::RelocationID(610992, 2666768) };  // VR: checked
+			return *data;
+		}
 	};
 
 	namespace BSShaderTechniqueIDMap

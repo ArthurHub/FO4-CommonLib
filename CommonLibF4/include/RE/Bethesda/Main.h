@@ -66,6 +66,25 @@ namespace RE
 			static REL::Relocation<float(*)[2]> data{ REL::RelocationID(306844, 2698341) };  // VR: checked
 			return *data;
 		}
+
+		/**
+		 * The round the stages are in, which StartOver flips. A texture was looked at in this round when bit 5 of NiTexture's flags
+		 * is the same.
+		 */
+		[[nodiscard]] static bool& GetRound()
+		{
+			static REL::Relocation<bool*> data{ REL::RelocationID(1196154, 2698347) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * True while Main::UpdateTexturesAndWait runs.
+		 */
+		[[nodiscard]] static bool& GetUpdatingAndWaiting()
+		{
+			static REL::Relocation<bool*> data{ REL::RelocationID(745903, 2698345) };  // VR: checked
+			return *data;
+		}
 	};
 	static_assert(sizeof(TextureUpdateStage) == 0x8);
 

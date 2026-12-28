@@ -453,6 +453,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(186714, 2257931) };  // VR: checked
 			return func(this, a_manager);
 		}
+
+		/**
+		 * Gives up one use of a graph's sub-graph; the last one takes it out of the graph. a_identifier gets its identifier. False when the graph
+		 * doesn't have it. Without a_relinkNow the graph links its global transitions again later.
+		 */
+		bool ReleaseSubGraph(BShkbAnimationGraph& a_graph, const SubgraphHandle& a_handle, SubgraphIdentifier& a_identifier, bool a_relinkNow)
+		{
+			using func_t = decltype(&BSBehaviorGraphSwapSingleton::ReleaseSubGraph);
+			static REL::Relocation<func_t> func{ REL::VariantID(874306, 2257935, 0x17744F0) };  // VR: checked
+			return func(this, a_graph, a_handle, a_identifier, a_relinkNow);
+		}
 	};
 
 	/**
