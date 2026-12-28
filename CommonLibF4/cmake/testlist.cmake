@@ -1,6 +1,8 @@
 set(TESTS
 	tests/NoGame.cpp
 	tests/RE/Bethesda/AudioUtilTests.cpp
+	tests/RE/Bethesda/BSGraphicsTests.cpp
+	tests/RE/Bethesda/BSShaderTests.cpp
 	tests/RE/Bethesda/BSTArrayTests.cpp
 	tests/RE/Bethesda/CRCTests.cpp
 	tests/RE/Bethesda/CollisionFilterTests.cpp

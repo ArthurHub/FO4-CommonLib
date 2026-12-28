@@ -274,7 +274,7 @@ namespace RE
 			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
 		}
 
-		// members, at 1.10.163's offsets
+		// members, at 1.10.163's offsets; VR has neither of the first two and the others 8 bytes lower
 		std::uint32_t unk118;              // 118
 		std::uint32_t currentTechniqueID;  // 11C - what SetupTechnique was called with last
 		std::byte     unk120[0x30];        // 120 - a hash map of 8-byte entries, 0x100 buckets
@@ -284,6 +284,11 @@ namespace RE
 		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
 		{
 			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+#	ifdef FALLOUT_CROSS_VR
+			if (REL::Module::IsVR() && offset >= 0x120) {  // VR has none of the 8 bytes at 118
+				return offset - 0x8;
+			}
+#	endif
 			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
 		}
 #endif
@@ -393,7 +398,7 @@ namespace RE
 			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
 		}
 
-		// members, at 1.10.163's offsets
+		// members, at 1.10.163's offsets; VR has neither of the first two and the others 8 bytes lower
 		std::uint32_t         currentTechniqueID;  // 118 - what SetupTechnique was called with last
 		std::uint32_t         currentDecl;         // 11C - SetupTechnique clears it
 		NiPointer<BSGeometry> screenShape;         // 120 - two triangles over the whole target
@@ -405,6 +410,11 @@ namespace RE
 		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
 		{
 			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+#	ifdef FALLOUT_CROSS_VR
+			if (REL::Module::IsVR() && offset >= 0x120) {  // VR has none of the 8 bytes at 118
+				return offset - 0x8;
+			}
+#	endif
 			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
 		}
 #endif

@@ -2204,6 +2204,11 @@ namespace RE
 			[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
 			{
 				const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+#ifdef FALLOUT_CROSS_VR
+				if (REL::Module::IsVR() && offset >= 0x3B0) {  // VR's cameraState is larger, one ViewData per eye
+					return offset + 0x230;
+				}
+#endif
 				return offset + (REL::Module::IsNG() && offset >= 0xA8 && offset < 0xB4 ? 4 : 0);
 			}
 		};
