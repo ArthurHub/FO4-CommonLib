@@ -1127,6 +1127,18 @@ namespace RE
 		}
 
 		/**
+		 * What putting the weapon away or drawing it means for a fight: nothing out of combat. With a_yield AttemptYield(false); else,
+		 * after a yield tried in this combat, the faction of resistArrestCrime notes the time the player resisted arrest. It touches
+		 * no weapon. The name is ours.
+		 */
+		void YieldOrResistArrest(bool a_yield)
+		{
+			using func_t = decltype(&PlayerCharacter::YieldOrResistArrest);
+			static REL::Relocation<func_t> func{ REL::VariantID(441398, 2233094, 0xF203B0) };  // VR: checked
+			return func(this, a_yield);
+		}
+
+		/**
 		 * Ends the player's sleep or wait: places the actors, restores health after a sleep, sends the sleep or wait stop event and
 		 * queues the autosave the setting asks for.
 		 */
@@ -1453,14 +1465,14 @@ namespace RE
 		}
 
 		/**
-		 * Writes the alpha of the lighting material of every shape under an object. The result is always false. FO4VR
-		 * only; the name is ours.
+		 * Writes currentFade and currentDecalFade of the fade node that the shader property of each shape under an object names:
+		 * all that is under the same fade node fades with it. The result is always false. FO4VR only; the name is ours.
 		 */
-		[[nodiscard]] static bool SetGeometryAlpha(NiAVObject* a_object, const float& a_alpha)
+		static bool SetGeometryFade(NiAVObject* a_object, const float& a_fade)
 		{
-			using func_t = decltype(&PlayerCharacter::SetGeometryAlpha);
+			using func_t = decltype(&PlayerCharacter::SetGeometryFade);
 			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF4B270) };  // VR: checked
-			return func(a_object, a_alpha);
+			return func(a_object, a_fade);
 		}
 
 		/**
