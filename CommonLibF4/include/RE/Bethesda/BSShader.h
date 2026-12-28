@@ -16,6 +16,7 @@ namespace RE
 	class BSRenderPass;
 
 	class BSIStream;
+	struct GroupBatchState;
 
 	struct __declspec(novtable) BSReloadShaderI
 	{
@@ -165,6 +166,16 @@ namespace RE
 			using func_t = decltype(&BSUtilityShader::CreateCommandBuffer);
 			static REL::Relocation<func_t> func{ REL::VariantID(768994, 2319078, 0) };  // VR: broken (other arguments there)
 			return func(this, a_pass);
+		}
+
+		/**
+		 * FO4VR's CreateCommandBuffer, a virtual there (02): it takes the state of the batch the pass is recorded for.
+		 */
+		[[nodiscard]] BSGraphics::CommandBuffer* CreateCommandBufferVR(BSRenderPass* a_pass, GroupBatchState* a_state)
+		{
+			using func_t = decltype(&BSUtilityShader::CreateCommandBufferVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28F4500) };  // VR: checked
+			return func(this, a_pass, a_state);
 		}
 
 		/**
@@ -366,13 +377,23 @@ namespace RE
 
 		/**
 		 * Starts the technique for a point light and sets its place, color, radius and shadow map. False when the
-		 * technique can't begin. FO4VR's takes one argument more, which isn't settled: it is not bound there.
+		 * technique can't begin. FO4VR's is SetupPointLightGeometryVR.
 		 */
 		[[nodiscard]] bool SetupPointLightGeometry(BSLight* a_light, std::uint32_t a_technique, bool a_setState)
 		{
 			using func_t = decltype(&BSDFLightShader::SetupPointLightGeometry);
 			static REL::Relocation<func_t> func{ REL::VariantID(212931, 2319153, 0) };  // VR: broken (other arguments there)
 			return func(this, a_light, a_technique, a_setState);
+		}
+
+		/**
+		 * FO4VR's SetupPointLightGeometry, with the scene's render state.
+		 */
+		[[nodiscard]] bool SetupPointLightGeometryVR(BSLight* a_light, std::uint32_t a_technique, BSShaderUtil::SceneRenderState* a_state, bool a_setState)
+		{
+			using func_t = decltype(&BSDFLightShader::SetupPointLightGeometryVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x29214E0) };  // VR: checked
+			return func(this, a_light, a_technique, a_state, a_setState);
 		}
 
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
@@ -461,14 +482,25 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSDFCompositeShader };
 
 		/**
-		 * Sets the state, the textures and the constants for one deferred decal. FO4VR's takes three arguments more,
-		 * which aren't settled: it is not bound there.
+		 * Sets the state, the textures and the constants for one deferred decal, the a_index-th of those drawn together.
+		 * FO4VR's is SetupDecalGeometryVR.
 		 */
-		void SetupDecalGeometry(BSDeferredDecal::BSDFDecal* a_decal, std::uint32_t a_technique, bool a_flag)
+		void SetupDecalGeometry(BSDeferredDecal::BSDFDecal* a_decal, std::uint32_t a_index, bool a_flag)
 		{
 			using func_t = decltype(&BSDFCompositeShader::SetupDecalGeometry);
 			static REL::Relocation<func_t> func{ REL::VariantID(1107481, 2318629, 0) };  // VR: broken (other arguments there)
-			return func(this, a_decal, a_technique, a_flag);
+			return func(this, a_decal, a_index, a_flag);
+		}
+
+		/**
+		 * FO4VR's SetupDecalGeometry. a_lastTechnique keeps the technique from one decal to the next, which starts only when
+		 * it changes: 0xFFFFFFFF before the first. On flat the shader keeps it.
+		 */
+		void SetupDecalGeometryVR(BSDeferredDecal::BSDFDecal* a_decal, std::uint32_t a_index, BSShaderUtil::SceneRenderState* a_state, std::uint32_t& a_lastTechnique, bool a_flag)
+		{
+			using func_t = decltype(&BSDFCompositeShader::SetupDecalGeometryVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x291A4F0) };  // VR: checked
+			return func(this, a_decal, a_index, a_state, a_lastTechnique, a_flag);
 		}
 
 		// members

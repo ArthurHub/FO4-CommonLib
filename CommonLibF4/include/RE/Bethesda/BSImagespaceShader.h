@@ -1286,13 +1286,23 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSImagespaceShaderLensFlare };
 
 		/**
-		 * Draws the lens flares of the lights that are seen. FO4VR's takes one argument more: it is not bound there.
+		 * Draws the lens flares of the lights that are seen. FO4VR's is RenderLensFlareVR.
 		 */
 		static void RenderLensFlare(NiCamera& a_camera)
 		{
 			using func_t = decltype(&BSImagespaceShaderLensFlare::RenderLensFlare);
 			static REL::Relocation<func_t> func{ REL::VariantID(676108, 2317547, 0) };  // VR: broken (one argument more there)
 			return func(a_camera);
+		}
+
+		/**
+		 * FO4VR's RenderLensFlare, with the scene's render state. FO4VR never calls it itself.
+		 */
+		static void RenderLensFlareVR(NiCamera& a_camera, BSShaderUtil::SceneRenderState* a_state)
+		{
+			using func_t = decltype(&BSImagespaceShaderLensFlare::RenderLensFlareVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27FA4D0) };  // VR: checked
+			return func(a_camera, a_state);
 		}
 
 		// members

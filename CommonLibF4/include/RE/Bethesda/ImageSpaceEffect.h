@@ -65,6 +65,8 @@ namespace RE
 		virtual ~ImageSpaceEffect();  // 00
 
 		// add
+		// FO4VR's Render has a third argument, the scene's BSShaderUtil::SceneRenderState*, which BSImagespaceShader's hands to what it
+		// draws with: a call through this declaration leaves it unset there
 		virtual void Render(BSTriShape* a_geometry, ImageSpaceEffectParam* a_param);                                                   // 01
 		virtual void Dispatch(ImageSpaceEffectParam* a_param, bool a_useAsyncPipe, std::uint32_t a_effect, EffectDesc* a_effectDesc);  // 02
 		virtual void Setup(ImageSpaceManager* a_manager, ImageSpaceEffectParam* a_param);                                              // 03

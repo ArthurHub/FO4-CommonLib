@@ -754,13 +754,23 @@ namespace RE
 		}
 
 		/**
-		 * Draws the instances. FO4VR's has one argument more, which isn't settled: it is not bound there.
+		 * Draws the instances. FO4VR's is RenderVR.
 		 */
 		void Render()
 		{
 			using func_t = decltype(&BSDistantObjectInstanceRenderer::Render);
 			static REL::Relocation<func_t> func{ REL::VariantID(148163, 2317917, 0) };  // VR: broken (one argument more there)
 			return func(this);
+		}
+
+		/**
+		 * FO4VR's Render, with the scene's render state.
+		 */
+		void RenderVR(BSShaderUtil::SceneRenderState* a_state)
+		{
+			using func_t = decltype(&BSDistantObjectInstanceRenderer::RenderVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28273E0) };  // VR: checked
+			return func(this, a_state);
 		}
 
 		// members

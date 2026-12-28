@@ -128,7 +128,7 @@ namespace RE
 		}
 
 		/**
-		 * Draws the passes of a group with the thread's draw state, sorted. For the frame's draw.
+		 * Draws the passes of a group, sorted. a_state is the scene's BSShaderUtil::SceneRenderState. For the frame's draw.
 		 */
 		void RenderGroup(std::uint8_t a_group, void* a_state, bool a_alphaBlend)
 		{
@@ -193,8 +193,18 @@ namespace RE
 		}
 
 		/**
+		 * FO4VR's RenderAlphaGeometry, with the scene's render state.
+		 */
+		void RenderAlphaGeometryVR(BSShaderUtil::SceneRenderState* a_state)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderAlphaGeometryVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281E640) };  // VR: checked
+			return func(this, a_state);
+		}
+
+		/**
 		 * Draws one pass group of the accumulator's batches (BSBatchRenderer::RenderBatches), or of the geometry group
-		 * a_geometryGroup's unless that is 0xFFFFFFFF. FO4VR draws another way.
+		 * a_geometryGroup's unless that is 0xFFFFFFFF. FO4VR's is RenderGroup, for its own groups.
 		 */
 		void RenderBatches(std::int32_t a_group, bool a_alphaTest, std::uint32_t a_geometryGroup)
 		{
@@ -425,6 +435,16 @@ namespace RE
 			using func_t = decltype(&BSShaderAccumulator::RenderAlphaGeometry);
 			static REL::Relocation<func_t> func{ REL::VariantID(1445970, 2317903, 0) };  // VR: broken (other arguments there)
 			return func(this);
+		}
+
+		/**
+		 * FO4VR's RenderAlphaGeometry, with the scene's render state.
+		 */
+		void RenderAlphaGeometryVR(BSShaderUtil::SceneRenderState* a_state)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderAlphaGeometryVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281E640) };  // VR: checked
+			return func(this, a_state);
 		}
 
 		/**
