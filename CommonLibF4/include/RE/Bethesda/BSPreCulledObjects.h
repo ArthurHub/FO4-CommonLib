@@ -34,7 +34,7 @@ namespace RE
 		[[nodiscard]] inline bool QBatchEnabled()
 		{
 			using func_t = decltype(&QBatchEnabled);
-			static REL::Relocation<func_t> func{ REL::RelocationID(891082, 2275902) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(891082, 2275902) };  // VR: tested
 			return func();
 		}
 	}
@@ -52,7 +52,7 @@ namespace RE
 		void ProcessVectorFrustum(bool a_flag)
 		{
 			using func_t = decltype(&BSCuller::ProcessVectorFrustum);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1527196, 2275911) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1527196, 2275911) };  // VR: tested
 			return func(this, a_flag);
 		}
 	};
@@ -102,7 +102,7 @@ namespace RE
 		void StartAdding(NiCamera* a_camera)
 		{
 			using func_t = decltype(&BSCullingGroup::StartAdding);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1549363, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1549363, 0) };  // VR: tested
 			return func(this, a_camera);
 		}
 
@@ -112,7 +112,7 @@ namespace RE
 		void AddP1FadeNode(BSFadeNode* a_node, CullingJob::SubGroup* a_subGroup)
 		{
 			using func_t = decltype(&BSCullingGroup::AddP1FadeNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(166850, 2275956) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(166850, 2275956) };  // VR: tested
 			return func(this, a_node, a_subGroup);
 		}
 
@@ -123,7 +123,7 @@ namespace RE
 		void Process(bool a_flag)
 		{
 			using func_t = decltype(&BSCullingGroup::Process);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1147875, 2275918) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1147875, 2275918) };  // VR: tested
 			return func(this, a_flag);
 		}
 
@@ -133,7 +133,7 @@ namespace RE
 		void SetCamera(NiCamera* a_camera)
 		{
 			using func_t = decltype(&BSCullingGroup::SetCamera);
-			static REL::Relocation<func_t> func{ REL::RelocationID(260488, 2319330) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(260488, 2319330) };  // VR: tested
 			return func(this, a_camera);
 		}
 
@@ -499,7 +499,7 @@ namespace RE
 		[[nodiscard]] static NiAVObject* Get3DForID(std::uint32_t a_id)
 		{
 			using func_t = decltype(&BSPreCulledObjects::Get3DForID);
-			static REL::Relocation<func_t> func{ REL::VariantID(1087700, 2317330, 0x27E0980) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1087700, 2317330, 0x27E0980) };  // VR: tested
 			return func(a_id);
 		}
 

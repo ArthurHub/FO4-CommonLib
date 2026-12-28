@@ -20,7 +20,7 @@ namespace RE
 		void addClothJobs(void* a_jobQueue, std::int32_t a_unk2, float a_timeStep, void* a_unk4, void* a_jobs)
 		{
 			using func_t = decltype(&hclWorld::addClothJobs);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1469635, 2278751) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1469635, 2278751) };  // VR: tested
 			return func(this, a_jobQueue, a_unk2, a_timeStep, a_unk4, a_jobs);
 		}
 

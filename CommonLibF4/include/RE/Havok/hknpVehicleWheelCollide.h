@@ -85,7 +85,7 @@ namespace RE
 		[[nodiscard]] hknpConvexShape* createWheelShape(float a_width, float a_radius)
 		{
 			using func_t = decltype(&hknpVehicleLinearCastWheelCollide::createWheelShape);
-			static REL::Relocation<func_t> func{ REL::RelocationID(513342, 2282275) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(513342, 2282275) };  // VR: tested
 			return func(this, a_width, a_radius);
 		}
 

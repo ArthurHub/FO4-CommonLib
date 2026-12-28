@@ -35,7 +35,7 @@ namespace RE
 		[[nodiscard]] bool AddCharacter(const ObjectRefHandle& a_ref, const BSFixedString& a_role)
 		{
 			using func_t = decltype(&BGSSynchronizedAnimationInstance::AddCharacter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(537664, 2214402) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(537664, 2214402) };  // VR: tested
 			return func(this, a_ref, a_role);
 		}
 

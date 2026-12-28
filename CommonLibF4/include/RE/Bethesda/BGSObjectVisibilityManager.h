@@ -87,7 +87,7 @@ namespace RE
 		[[nodiscard]] BGSObjectVisibilityManager* ctor()
 		{
 			using func_t = decltype(&BGSObjectVisibilityManager::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(584591, 2194267, 0x1C08B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(584591, 2194267, 0x1C08B0) };  // VR: tested
 			return func(this);
 		}
 

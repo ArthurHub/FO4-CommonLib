@@ -39,7 +39,7 @@ namespace RE
 		static void Clear(bool a_free)
 		{
 			using func_t = decltype(&CELLJobs::Clear);
-			static REL::Relocation<func_t> func{ REL::RelocationID(316802, 2200153) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(316802, 2200153) };  // VR: tested
 			return func(a_free);
 		}
 	};

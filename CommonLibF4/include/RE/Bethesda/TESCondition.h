@@ -137,7 +137,7 @@ namespace RE
 		[[nodiscard]] static bool CheckValue(ENUM_COMPARISON_CONDITION a_comparison, float a_left, float a_right)
 		{
 			using func_t = decltype(&TESCondition::CheckValue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(650626, 2211992) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(650626, 2211992) };  // VR: tested
 			return func(a_comparison, a_left, a_right);
 		}
 
@@ -148,7 +148,7 @@ namespace RE
 		[[nodiscard]] bool IsTrueFor(ConditionCheckParams& a_params)
 		{
 			using func_t = decltype(&TESCondition::IsTrueFor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(743921, 2211990) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(743921, 2211990) };  // VR: tested
 			return func(this, a_params);
 		}
 

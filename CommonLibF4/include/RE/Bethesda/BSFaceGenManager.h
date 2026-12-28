@@ -118,7 +118,7 @@ namespace RE
 		 */
 		[[nodiscard]] static TESNPC* GetFemaleDummyNPC()
 		{
-			static REL::Relocation<TESNPC**> data{ REL::VariantID(579951, 2692123, 0x5A3C418, 4799415) };  // VR: checked
+			static REL::Relocation<TESNPC**> data{ REL::VariantID(579951, 2692123, 0x5A3C418, 4799415) };  // VR: tested
 			return *data;
 		}
 
@@ -127,7 +127,7 @@ namespace RE
 		 */
 		[[nodiscard]] static TESNPC* GetMaleDummyNPC()
 		{
-			static REL::Relocation<TESNPC**> data{ REL::VariantID(626647, 2692121, 0x5A3C3E0, 4799413) };  // VR: checked
+			static REL::Relocation<TESNPC**> data{ REL::VariantID(626647, 2692121, 0x5A3C3E0, 4799413) };  // VR: tested
 			return *data;
 		}
 
@@ -137,7 +137,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSTHashMap<TESNPC*, float>& GetMorphIntensities()
 		{
-			static REL::Relocation<BSTHashMap<TESNPC*, float>*> data{ REL::VariantID(993772, 0, 0x373CCF0), -0x8 };  // VR: checked
+			static REL::Relocation<BSTHashMap<TESNPC*, float>*> data{ REL::VariantID(993772, 0, 0x373CCF0), -0x8 };  // VR: tested
 			return *data;
 		}
 
@@ -150,7 +150,7 @@ namespace RE
 		static void RefreshMeshFromBaseMorphExtraData(void* a_unused, BSTriShape* a_shape)
 		{
 			using func_t = decltype(&BSFaceGenManager::RefreshMeshFromBaseMorphExtraData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(775390, 2209300) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(775390, 2209300) };  // VR: tested
 			return func(a_unused, a_shape);
 		}
 
@@ -182,7 +182,7 @@ namespace RE
 		void QueueCustomizationTexturesForNPC(TESNPC* a_npc, NiAVObject* a_head, bool a_updateBodyTint, bool a_initialize, BSFaceGenPendingHeadData* a_pending, Callback_t* a_onQueued, Callback_t* a_onFinish, void* a_data, const BSTSmartPointer<BSFaceGenUtils::FaceGenData>& a_faceGen)
 		{
 			using func_t = void (*)(BSFaceGenManager*, TESNPC*, NiAVObject*, bool, bool, BSFaceGenPendingHeadData*, Callback_t*, Callback_t*, void*, const BSTSmartPointer<BSFaceGenUtils::FaceGenData>&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1336045, 2209317) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1336045, 2209317) };  // VR: tested
 			return func(this, a_npc, a_head, a_updateBodyTint, a_initialize, a_pending, a_onQueued, a_onFinish, a_data, a_faceGen);
 		}
 
@@ -192,7 +192,7 @@ namespace RE
 		void QueueCustomizationTexturesForNPC(TESNPC* a_npc, NiAVObject* a_head, bool a_1, bool a_2, Callback_t* a_onDone, Callback_t* a_onCancel, void* a_data, const BSTSmartPointer<BSFaceGenUtils::FaceGenData>& a_faceGen)
 		{
 			using func_t = void (*)(BSFaceGenManager*, TESNPC*, NiAVObject*, bool, bool, Callback_t*, Callback_t*, void*, const BSTSmartPointer<BSFaceGenUtils::FaceGenData>&);
-			static REL::Relocation<func_t> func{ REL::RelocationID(47366, 2209315) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(47366, 2209315) };  // VR: tested
 			return func(this, a_npc, a_head, a_1, a_2, a_onDone, a_onCancel, a_data, a_faceGen);
 		}
 
@@ -203,7 +203,7 @@ namespace RE
 		static void QueueHeadParts(void* a_unused, TESNPC* a_npc, std::uint32_t a_priority, QueuedFile* a_parent)
 		{
 			using func_t = decltype(&BSFaceGenManager::QueueHeadParts);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1211128, 2209307) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1211128, 2209307) };  // VR: tested
 			return func(a_unused, a_npc, a_priority, a_parent);
 		}
 

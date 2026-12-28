@@ -1422,7 +1422,7 @@ namespace RE
 		void ReplaceTagsInString(BSStringT<char>& a_text)
 		{
 			using func_t = decltype(&ExtraTextDisplayData::ReplaceTagsInString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1229720, 2191322) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1229720, 2191322) };  // VR: tested
 			return func(this, a_text);
 		}
 
@@ -2214,7 +2214,7 @@ namespace RE
 		void RemoveAll(bool a_delete)
 		{
 			using func_t = decltype(&BaseExtraList::RemoveAll);
-			static REL::Relocation<func_t> func{ REL::RelocationID(787543, 2190077) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(787543, 2190077) };  // VR: tested
 			return func(this, a_delete);
 		}
 
@@ -4923,7 +4923,7 @@ namespace RE
 		[[nodiscard]] bool GetInteraction(BSTSmartPointer<RefrInteraction>& a_interaction)
 		{
 			using func_t = decltype(&ExtraDataList::GetInteraction);
-			static REL::Relocation<func_t> func{ REL::VariantID(488964, 2190593, 0x9A2E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(488964, 2190593, 0x9A2E0) };  // VR: tested
 			return func(this, a_interaction);
 		}
 
@@ -4933,7 +4933,7 @@ namespace RE
 		[[nodiscard]] BGSMaterialSwap* GetModelSwap()
 		{
 			using func_t = decltype(&ExtraDataList::GetModelSwap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(8292, 2190484) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(8292, 2190484) };  // VR: tested
 			return func(this);
 		}
 
@@ -4953,7 +4953,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&ExtraDataList::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(516776, 2190664) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(516776, 2190664) };  // VR: tested
 			return func(this, a_buffer);
 		}
 

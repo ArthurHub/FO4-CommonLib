@@ -510,7 +510,7 @@ namespace RE
 			 */
 			[[nodiscard]] static BSTArray<Renderer*>& GetRenderers()
 			{
-				static REL::Relocation<BSTArray<Renderer*>*> data{ REL::VariantID(996993, 2696455, 0x5AC8C08, 4803746) };  // VR: checked
+				static REL::Relocation<BSTArray<Renderer*>*> data{ REL::VariantID(996993, 2696455, 0x5AC8C08, 4803746) };  // VR: tested
 				return *data;
 			}
 

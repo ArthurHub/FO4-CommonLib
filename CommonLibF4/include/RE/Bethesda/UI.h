@@ -260,7 +260,7 @@ namespace RE
 		void ScreenSpace_RenderMenus()
 		{
 			using func_t = decltype(&UI::ScreenSpace_RenderMenus);
-			static REL::Relocation<func_t> func{ REL::RelocationID(230711, 2284762) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(230711, 2284762) };  // VR: tested
 			return func(this);
 		}
 

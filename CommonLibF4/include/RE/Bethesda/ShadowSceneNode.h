@@ -279,7 +279,7 @@ namespace RE
 		void UpdateRoomAndPortalVisibility(BSMultiBoundRoom* a_room, BSCullingProcess* a_culler, const NiFrustumPlanes& a_planes, bool a_firstRoom, bool a_simple)
 		{
 			using func_t = decltype(&ShadowSceneNode::UpdateRoomAndPortalVisibility);
-			static REL::Relocation<func_t> func{ REL::VariantID(759713, 2317489, 0x27EC780) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(759713, 2317489, 0x27EC780) };  // VR: tested
 			return func(this, a_room, a_culler, a_planes, a_firstRoom, a_simple);
 		}
 

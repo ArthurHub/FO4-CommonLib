@@ -172,7 +172,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::uint32_t& GetThreadCount()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(212659, 0, 0x5ACE438) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(212659, 0, 0x5ACE438) };  // VR: tested
 			return *data;
 		}
 	};
@@ -353,7 +353,7 @@ namespace RE
 			[[nodiscard]] std::int32_t RunJobsInternal(std::uint32_t a_thread, ThreadJobListState& a_state, bool a_single)
 			{
 				using func_t = decltype(&JobListLocal::RunJobsInternal);
-				static REL::Relocation<func_t> func{ REL::RelocationID(329005, 2268897) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(329005, 2268897) };  // VR: tested
 				return func(this, a_thread, a_state, a_single);
 			}
 
@@ -364,7 +364,7 @@ namespace RE
 			void Submit(JobListLocal* a_waitFor, bool a_singleThreaded)
 			{
 				using func_t = decltype(&JobListLocal::Submit);
-				static REL::Relocation<func_t> func{ REL::VariantID(1579633, 2268895, 0x1BD0620) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1579633, 2268895, 0x1BD0620) };  // VR: tested
 				return func(this, a_waitFor, a_singleThreaded);
 			}
 		};

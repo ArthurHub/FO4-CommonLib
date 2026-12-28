@@ -888,7 +888,7 @@ namespace RE
 		void UpdateCamera()
 		{
 			using func_t = decltype(&PlayerCamera::UpdateCamera);
-			static REL::Relocation<func_t> func{ REL::VariantID(779851, 2248327, 0x12CB4E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(779851, 2248327, 0x12CB4E0) };  // VR: tested
 			return func(this);
 		}
 

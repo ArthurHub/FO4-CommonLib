@@ -2342,7 +2342,7 @@ namespace RE
 		[[nodiscard]] BSPathingLocation MakePathingLocationInCell(const NiPoint3& a_position, TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&Pathing::MakePathingLocationInCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(595941, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(595941, 0) };  // VR: tested
 			return func(this, a_position, a_cell);
 		}
 
@@ -2352,7 +2352,7 @@ namespace RE
 		[[nodiscard]] bool GetPathingCell(const TESObjectREFR* a_ref, BSTSmartPointer<BSPathingCell>& a_cell)
 		{
 			using func_t = decltype(&Pathing::GetPathingCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(239739, 2212624) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(239739, 2212624) };  // VR: tested
 			return func(this, a_ref, a_cell);
 		}
 
@@ -2592,7 +2592,7 @@ namespace RE
 		[[nodiscard]] static BSPathManager* QInstance()
 		{
 			using func_t = decltype(&BSPathManager::QInstance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1381662, 2188695) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1381662, 2188695) };  // VR: tested
 			return func();
 		}
 
@@ -2601,7 +2601,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSPathManager* GetSingletonData()
 		{
-			static REL::Relocation<BSPathManager*> data{ REL::RelocationID(265402, 2688750, 265402, 4796014) };  // VR: checked
+			static REL::Relocation<BSPathManager*> data{ REL::RelocationID(265402, 2688750, 265402, 4796014) };  // VR: tested
 			return data.get();
 		}
 	};
@@ -2618,7 +2618,7 @@ namespace RE
 		[[nodiscard]] bool BuildPath(const BSTSmartPointer<BSPathingRequest>& a_request, const BSTSmartPointer<BSActorPathingMessageQueue>& a_queue)
 		{
 			using func_t = decltype(&PathManagerImpl::BuildPath);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1214536, 2300926) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1214536, 2300926) };  // VR: tested
 			return func(this, a_request, a_queue);
 		}
 	};

@@ -66,7 +66,7 @@ namespace RE::BSPrecomputedVisibility
 		void LaunchQuery(NiCamera* a_camera)
 		{
 			using func_t = decltype(&MultiCellVisibilityData::LaunchQuery);
-			static REL::Relocation<func_t> func{ REL::VariantID(1276848, 2317367, 0x277CDB0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1276848, 2317367, 0x277CDB0) };  // VR: tested
 			return func(this, a_camera);
 		}
 

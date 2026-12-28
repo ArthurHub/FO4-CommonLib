@@ -165,7 +165,7 @@ namespace RE
 		[[nodiscard]] static BSSystemUtility* QInstance()
 		{
 			using func_t = decltype(&BSSystemUtility::QInstance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1157942, 2255102, 1157942, 4487665) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1157942, 2255102, 1157942, 4487665) };  // VR: tested
 			return func();
 		}
 

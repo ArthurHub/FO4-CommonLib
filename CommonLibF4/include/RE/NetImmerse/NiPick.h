@@ -67,7 +67,7 @@ namespace RE
 		bool PickObjects(const NiPoint3& a_origin, const NiPoint3& a_direction, bool a_append = false)
 		{
 			using func_t = decltype(&NiPick::PickObjects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(980041, 2271377) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(980041, 2271377) };  // VR: tested
 			return func(this, a_origin, a_direction, a_append);
 		}
 
@@ -96,7 +96,7 @@ namespace RE
 		NiPick* ctor(std::uint32_t a_capacity, std::uint32_t a_growth)
 		{
 			using func_t = decltype(&NiPick::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(728374, 2271375) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(728374, 2271375) };  // VR: tested
 			return func(this, a_capacity, a_growth);
 		}
 

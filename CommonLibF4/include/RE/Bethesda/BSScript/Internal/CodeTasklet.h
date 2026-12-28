@@ -100,7 +100,7 @@ namespace RE
 				void HandleStructCreate(BSBitReader& a_reader)
 				{
 					using func_t = decltype(&CodeTasklet::HandleStructCreate);
-					static REL::Relocation<func_t> func{ REL::RelocationID(587593, 2315700) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(587593, 2315700) };  // VR: tested
 					return func(this, a_reader);
 				}
 

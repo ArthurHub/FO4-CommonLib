@@ -3075,7 +3075,7 @@ namespace RE
 		[[nodiscard]] static TESLeveledList* AddCalcedObject(BSScrapArray<CALCED_OBJECT>& a_objects, TESBoundObject* a_object, std::int32_t a_count, ContainerItemExtra* a_extra, INSTANCE_FILTER* a_filter, const char* a_name)
 		{
 			using func_t = decltype(&TESLeveledList::AddCalcedObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1077611, 2193263) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1077611, 2193263) };  // VR: tested
 			return func(a_objects, a_object, a_count, a_extra, a_filter, a_name);
 		}
 
@@ -3241,7 +3241,7 @@ namespace RE
 		[[nodiscard]] void* GetDerivedData(REGION_DATA_ID a_id, NiPoint3& a_position, TESWorldSpace* a_world)
 		{
 			using func_t = decltype(&TESRegionList::GetDerivedData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(931141, 2196341) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(931141, 2196341) };  // VR: tested
 			return func(this, a_id, a_position, a_world);
 		}
 

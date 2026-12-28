@@ -754,7 +754,7 @@ namespace RE
 		[[nodiscard]] static BSTHashMap<BSFixedString, BSTSmartPointer<BSResource::Stream>>& GetArchives()
 		{
 			// the game's code points 8 bytes into it
-			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(21567, 2661344, 0x36FB8E8), -0x8 };  // VR: checked
+			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(21567, 2661344, 0x36FB8E8), -0x8 };  // VR: tested
 			return *reinterpret_cast<BSTHashMap<BSFixedString, BSTSmartPointer<BSResource::Stream>>*>(data.address());
 		}
 

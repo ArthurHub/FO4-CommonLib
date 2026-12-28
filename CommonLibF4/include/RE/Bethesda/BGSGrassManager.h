@@ -51,7 +51,7 @@ namespace RE
 		void AddCellGrass(TESObjectCELL& a_cell, bool* a_cancel)
 		{
 			using func_t = decltype(&BGSGrassManager::AddCellGrass);
-			static REL::Relocation<func_t> func{ REL::RelocationID(171173, 2193854) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(171173, 2193854) };  // VR: tested
 			return func(this, a_cell, a_cancel);
 		}
 
@@ -72,7 +72,7 @@ namespace RE
 		[[nodiscard]] BSInstanceTriShape* LoadGrassType(GrassParam* a_param, std::int32_t a_x, std::int32_t a_y, std::uint64_t& a_key, BSFixedString& a_name)
 		{
 			using func_t = decltype(&BGSGrassManager::LoadGrassType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(273529, 2193866) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(273529, 2193866) };  // VR: tested
 			return func(this, a_param, a_x, a_y, a_key, a_name);
 		}
 
@@ -82,7 +82,7 @@ namespace RE
 		void RemoveCellGrass(TESObjectCELL& a_cell)
 		{
 			using func_t = decltype(&BGSGrassManager::RemoveCellGrass);
-			static REL::Relocation<func_t> func{ REL::RelocationID(334567, 2193857) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(334567, 2193857) };  // VR: tested
 			return func(this, a_cell);
 		}
 

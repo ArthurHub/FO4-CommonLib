@@ -339,7 +339,7 @@ namespace RE
 		 */
 		[[nodiscard]] static const std::uint8_t* GetVertexShaderData()
 		{
-			static REL::Relocation<const std::uint8_t*> data{ REL::VariantID(571231, 2384579, 0x3073960) };  // VR: checked
+			static REL::Relocation<const std::uint8_t*> data{ REL::VariantID(571231, 2384579, 0x3073960) };  // VR: tested
 			return data.get();
 		}
 
@@ -348,7 +348,7 @@ namespace RE
 		 */
 		[[nodiscard]] static const std::uint8_t* GetPixelShaderData()
 		{
-			static REL::Relocation<const std::uint8_t*> data{ REL::VariantID(716718, 2384580, 0x3073BE0) };  // VR: checked
+			static REL::Relocation<const std::uint8_t*> data{ REL::VariantID(716718, 2384580, 0x3073BE0) };  // VR: tested
 			return data.get();
 		}
 

@@ -484,7 +484,7 @@ namespace RE
 		void HandleQueuedLoadedAreaShift()
 		{
 			using func_t = decltype(&TES::HandleQueuedLoadedAreaShift);
-			static REL::Relocation<func_t> func{ REL::VariantID(431181, 2192025, 0xF5DE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(431181, 2192025, 0xF5DE0) };  // VR: tested
 			return func(this);
 		}
 

@@ -383,7 +383,7 @@ namespace RE
 		inline void HandleFurniture3DLoad(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&HandleFurniture3DLoad);
-			static REL::Relocation<func_t> func{ REL::RelocationID(201688, 2219452) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(201688, 2219452) };  // VR: tested
 			return func(a_ref);
 		}
 

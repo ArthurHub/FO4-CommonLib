@@ -19,7 +19,7 @@ namespace RE
 		[[nodiscard]] static float evaluateBlendCurve(std::int32_t a_curve, float a_time)
 		{
 			using func_t = decltype(&hkbBlendCurveUtils::evaluateBlendCurve);
-			static REL::Relocation<func_t> func{ REL::RelocationID(703643, 2258401) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(703643, 2258401) };  // VR: tested
 			return func(a_curve, a_time);
 		}
 

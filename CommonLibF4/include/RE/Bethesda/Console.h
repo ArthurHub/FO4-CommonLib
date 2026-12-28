@@ -57,7 +57,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bool& GetConsoleMode()
 		{
-			static REL::Relocation<std::uint32_t*> tlsIndex{ REL::RelocationID(842564, 2787938) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> tlsIndex{ REL::RelocationID(842564, 2787938) };  // VR: tested
 			const auto                             slots = reinterpret_cast<const std::uintptr_t*>(__readgsqword(0x58));
 			return *reinterpret_cast<bool*>(slots[*tlsIndex] + 0x830);
 		}

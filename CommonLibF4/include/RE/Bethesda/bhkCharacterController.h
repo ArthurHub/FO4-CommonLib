@@ -188,7 +188,7 @@ namespace RE
 		[[nodiscard]] hknpShape* GetCapsuleShape(NiPoint3& a_from, NiPoint3& a_to, float a_radius)
 		{
 			using func_t = decltype(&bhkCharacterControllerShapeManager::GetCapsuleShape);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1526865, 2278282) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1526865, 2278282) };  // VR: tested
 			return func(this, a_from, a_to, a_radius);
 		}
 	};
@@ -1348,7 +1348,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::uint32_t& GetBumperMaterial()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1232984, 2704804, 0x65A4F44) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1232984, 2704804, 0x65A4F44) };  // VR: tested
 			return *data;
 		}
 
@@ -1358,7 +1358,7 @@ namespace RE
 		void IntegrateStep(BSTArray<NiPointer<bhkNPCollisionObject>>* a_deferredReleaseColObjs)
 		{
 			using func_t = decltype(&bhkCharacterController::IntegrateStep);
-			static REL::Relocation<func_t> func{ REL::RelocationID(184333, 2278243, 184333, 4492556) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(184333, 2278243, 184333, 4492556) };  // VR: tested
 			return func(this, a_deferredReleaseColObjs);
 		}
 
@@ -1368,7 +1368,7 @@ namespace RE
 		void Move(MoveData& a_data)
 		{
 			using func_t = decltype(&bhkCharacterController::Move);
-			static REL::Relocation<func_t> func{ REL::RelocationID(678028, 2278207) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(678028, 2278207) };  // VR: tested
 			return func(this, a_data);
 		}
 

@@ -107,7 +107,7 @@ namespace RE
 		void Copy(PackageSchedule* a_other)
 		{
 			using func_t = decltype(&PackageSchedule::Copy);
-			static REL::Relocation<func_t> func{ REL::RelocationID(704311, 2211946) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(704311, 2211946) };  // VR: tested
 			return func(this, a_other);
 		}
 
@@ -251,7 +251,7 @@ namespace RE
 		[[nodiscard]] bool IsInterruptPackage()
 		{
 			using func_t = decltype(&TESPackage::IsInterruptPackage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1383213, 2211734) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1383213, 2211734) };  // VR: tested
 			return func(this);
 		}
 

@@ -246,7 +246,7 @@ namespace RE
 		[[nodiscard]] bool Activate()
 		{
 			using func_t = decltype(&BSAnimationGraphManager::Activate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(950096, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(950096, 0) };  // VR: tested
 			return func(this);
 		}
 

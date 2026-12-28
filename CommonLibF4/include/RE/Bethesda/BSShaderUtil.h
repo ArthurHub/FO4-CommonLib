@@ -152,7 +152,7 @@ namespace RE::BSShaderUtil
 	inline void SetCameraFOV(BSSceneGraph* a_sceneGraph, float a_fov, bool a_force, NiCamera* a_camera, bool a_flag)
 	{
 		using func_t = void (*)(BSSceneGraph*, float, bool, NiCamera*, bool);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1491349, 2317601) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1491349, 2317601) };  // VR: tested
 		return func(a_sceneGraph, a_fov, a_force, a_camera, a_flag);
 	}
 

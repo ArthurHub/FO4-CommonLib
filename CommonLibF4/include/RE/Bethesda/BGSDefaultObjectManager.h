@@ -591,7 +591,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline BGSDefaultObject* GetPipboyClean()
 		{
-			static REL::Relocation<BGSDefaultObject*> data{ REL::VariantID(334585, 2692464, 0x5A3E2B8, 4799756) };  // VR: checked
+			static REL::Relocation<BGSDefaultObject*> data{ REL::VariantID(334585, 2692464, 0x5A3E2B8, 4799756) };  // VR: tested
 			return data.get();
 		}
 
@@ -601,7 +601,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline BGSDefaultObject* GetVATSLongBurst()
 		{
-			static REL::Relocation<BGSDefaultObject*> data{ REL::VariantID(477389, 2692392, 0x5A3DAD8, 4799684) };  // VR: checked
+			static REL::Relocation<BGSDefaultObject*> data{ REL::VariantID(477389, 2692392, 0x5A3DAD8, 4799684) };  // VR: tested
 			return data.get();
 		}
 	}

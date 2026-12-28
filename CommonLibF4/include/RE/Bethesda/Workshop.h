@@ -244,7 +244,7 @@ namespace RE
 			[[nodiscard]] PowerUtils::PowerGrid* GetPowerGrid(TESObjectREFR& a_ref)
 			{
 				using func_t = decltype(&ExtraData::GetPowerGrid);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1529707, 2195002) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1529707, 2195002) };  // VR: tested
 				return func(this, a_ref);
 			}
 
@@ -1528,7 +1528,7 @@ namespace RE
 		inline void RepairItem(TESObjectREFR& a_item)
 		{
 			using func_t = decltype(&RepairItem);
-			static REL::Relocation<func_t> func{ REL::VariantID(243380, 2194899, 0x1FE490) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(243380, 2194899, 0x1FE490) };  // VR: tested
 			return func(a_item);
 		}
 
@@ -1626,7 +1626,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetEditItemReach()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(437786, 2690271, 0x5942E8C, 4797560) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(437786, 2690271, 0x5942E8C, 4797560) };  // VR: tested
 			return *data;
 		}
 
@@ -1635,7 +1635,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetPowerGeneratorReach()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(195638, 2690276, 0x5942EA0, 4797565) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(195638, 2690276, 0x5942EA0, 4797565) };  // VR: tested
 			return *data;
 		}
 
@@ -1651,7 +1651,7 @@ namespace RE
 			[[nodiscard]] bool ClampToGround(const PlacementItemData& a_item, NiPoint3& a_position, bool a_force)
 			{
 				using func_t = decltype(&GroundInfo::ClampToGround);
-				static REL::Relocation<func_t> func{ REL::VariantID(1215825, 2195553, 0x250DD0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1215825, 2195553, 0x250DD0) };  // VR: tested
 				return func(this, a_item, a_position, a_force);
 			}
 
@@ -1686,7 +1686,7 @@ namespace RE
 			[[nodiscard]] bool Count(TESForm* a_component, std::uint32_t a_count) const
 			{
 				using func_t = decltype(&RecipeBuildCount::Count);
-				static REL::Relocation<func_t> func{ REL::VariantID(438214, 0, 0x20F6C0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(438214, 0, 0x20F6C0) };  // VR: tested
 				return func(this, a_component, a_count);
 			}
 
@@ -1829,7 +1829,7 @@ namespace RE
 		inline void CheckSnappedPowerConnections(ContextData& a_context, TESObjectREFR& a_ref, PlacementItemData& a_item)
 		{
 			using func_t = decltype(&CheckSnappedPowerConnections);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1169064, 2195213) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1169064, 2195213) };  // VR: tested
 			return func(a_context, a_ref, a_item);
 		}
 
@@ -1839,7 +1839,7 @@ namespace RE
 		inline void FindAndRemoveHolotapeFromTerminal(TESObjectREFR& a_terminal)
 		{
 			using func_t = decltype(&FindAndRemoveHolotapeFromTerminal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1271194, 2195190) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1271194, 2195190) };  // VR: tested
 			return func(a_terminal);
 		}
 
@@ -1849,7 +1849,7 @@ namespace RE
 		inline void FinishDestroyItem(ContextData& a_context, ObjectRefHandle& a_ref, bool a_store)
 		{
 			using func_t = decltype(&FinishDestroyItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(798394, 2195123) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(798394, 2195123) };  // VR: tested
 			return func(a_context, a_ref, a_store);
 		}
 
@@ -1891,7 +1891,7 @@ namespace RE
 		inline void UpdateForegroundEditItem(FindWorkshopEditItem& a_finder, ContextData& a_context, bool a_flag)
 		{
 			using func_t = decltype(&UpdateForegroundEditItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1411424, 2195314) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1411424, 2195314) };  // VR: tested
 			return func(a_finder, a_context, a_flag);
 		}
 

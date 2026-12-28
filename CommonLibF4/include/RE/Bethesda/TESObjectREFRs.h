@@ -374,7 +374,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BGSEquipIndex& GetDefault()
 		{
-			static REL::Relocation<BGSEquipIndex*> data{ REL::VariantID(1148511, 2690436, 0x59444C8, 4797725) };  // VR: checked
+			static REL::Relocation<BGSEquipIndex*> data{ REL::VariantID(1148511, 2690436, 0x59444C8, 4797725) };  // VR: tested
 			return *data;
 		}
 
@@ -3409,7 +3409,7 @@ namespace RE
 		[[nodiscard]] bool GetInteraction(BSTSmartPointer<RefrInteraction>& a_interaction)
 		{
 			using func_t = decltype(&TESObjectREFR::GetInteraction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1290196, 2200870) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1290196, 2200870) };  // VR: tested
 			return func(this, a_interaction);
 		}
 
@@ -3419,7 +3419,7 @@ namespace RE
 		void AddObjectsAsLeveledItem(BSScrapArray<CALCED_OBJECT>& a_objects, std::int32_t a_count, BGSOutfit* a_outfit)
 		{
 			using func_t = decltype(&TESObjectREFR::AddObjectsAsLeveledItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(44391, 2200957) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(44391, 2200957) };  // VR: tested
 			return func(this, a_objects, a_count, a_outfit);
 		}
 
@@ -3430,7 +3430,7 @@ namespace RE
 		[[nodiscard]] static ObjectRefHandle CreateReference(std::uint8_t a_formType, bool a_flag)
 		{
 			using func_t = decltype(&TESObjectREFR::CreateReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(744432, 2200771) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(744432, 2200771) };  // VR: tested
 			return func(a_formType, a_flag);
 		}
 
@@ -3442,7 +3442,7 @@ namespace RE
 		[[nodiscard]] std::uint16_t CalcLevel(bool a_allowShift)
 		{
 			using func_t = decltype(&TESObjectREFR::CalcLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1134005, 2202630) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1134005, 2202630) };  // VR: tested
 			return func(this, a_allowShift);
 		}
 
@@ -3463,7 +3463,7 @@ namespace RE
 		[[nodiscard]] bool HasLeveledCreatureCalced()
 		{
 			using func_t = decltype(&TESObjectREFR::HasLeveledCreatureCalced);
-			static REL::Relocation<func_t> func{ REL::RelocationID(544297, 2202656) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(544297, 2202656) };  // VR: tested
 			return func(this);
 		}
 
@@ -3474,7 +3474,7 @@ namespace RE
 		[[nodiscard]] bool InvalidatesPreCalcDataForCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESObjectREFR::InvalidatesPreCalcDataForCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(332226, 2201029) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(332226, 2201029) };  // VR: tested
 			return func(this, a_cell);
 		}
 
@@ -3495,7 +3495,7 @@ namespace RE
 		void SetDismembered(BGSBodyPartDefs::LIMB_ENUM a_limb, BGSObjectInstance& a_weapon, BGSBodyPartDefs::CAUSE_OF_DEATH a_cause, BGSBodyPartDefs::LIMB_ENUM a_lastHitLimb, bool a_explode, BSFixedString& a_severRoot, float a_offset)
 		{
 			using func_t = decltype(&TESObjectREFR::SetDismembered);
-			static REL::Relocation<func_t> func{ REL::RelocationID(706134, 2201103) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(706134, 2201103) };  // VR: tested
 			return func(this, a_limb, a_weapon, a_cause, a_lastHitLimb, a_explode, a_severRoot, a_offset);
 		}
 
@@ -3731,7 +3731,7 @@ namespace RE
 		[[nodiscard]] static bool RunLOSPick(Explosion* a_explosion, const NiPoint3A& a_from, TESObjectREFR* a_target, const NiPoint3A& a_to, NiPoint3A& a_hit, ObjectRefHandle a_ignored)
 		{
 			using func_t = decltype(&Explosion::RunLOSPick);
-			static REL::Relocation<func_t> func{ REL::RelocationID(456775, 2236667) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(456775, 2236667) };  // VR: tested
 			return func(a_explosion, a_from, a_target, a_to, a_hit, a_ignored);
 		}
 
@@ -3741,7 +3741,7 @@ namespace RE
 		[[nodiscard]] static Explosion* SpawnExplosion(SpawnExplosionData& a_data)
 		{
 			using func_t = decltype(&Explosion::SpawnExplosion);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1013178, 2236642) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1013178, 2236642) };  // VR: tested
 			return func(a_data);
 		}
 

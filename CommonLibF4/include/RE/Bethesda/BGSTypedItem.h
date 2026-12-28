@@ -125,7 +125,7 @@ namespace RE
 		[[nodiscard]] BGSAIWorldLocationRefRadius* ctor(const NiPointer<TESObjectREFR>& a_ref, float a_radius, float a_unk3)
 		{
 			using func_t = decltype(&BGSAIWorldLocationRefRadius::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(964254, 2188379) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(964254, 2188379) };  // VR: tested
 			return func(this, a_ref, a_radius, a_unk3);
 		}
 

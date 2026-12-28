@@ -305,7 +305,7 @@ namespace RE
 		static void InitTES(void* a_unused, NiNode* a_objectRoot)
 		{
 			using func_t = decltype(&Main::InitTES);
-			static REL::Relocation<func_t> func{ REL::RelocationID(708657, 2228911) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(708657, 2228911) };  // VR: tested
 			return func(a_unused, a_objectRoot);
 		}
 

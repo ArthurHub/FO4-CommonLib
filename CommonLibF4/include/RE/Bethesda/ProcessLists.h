@@ -256,7 +256,7 @@ namespace RE
 		void NullOutActorInCrimeList(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&ProcessLists::NullOutActorInCrimeList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1071518, 2234041) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1071518, 2234041) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -266,7 +266,7 @@ namespace RE
 		void RemoveStaleHandles()
 		{
 			using func_t = decltype(&ProcessLists::RemoveStaleHandles);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1372310, 2233999) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1372310, 2233999) };  // VR: tested
 			return func(this);
 		}
 
@@ -383,7 +383,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BGSAIOperationsMeter* GetSingleton()
 		{
-			static REL::Relocation<BGSAIOperationsMeter**> singleton{ REL::VariantID(1424821, 2692861, 0x5A62B10, 4800153) };  // VR: checked
+			static REL::Relocation<BGSAIOperationsMeter**> singleton{ REL::VariantID(1424821, 2692861, 0x5A62B10, 4800153) };  // VR: tested
 			return *singleton;
 		}
 
@@ -393,7 +393,7 @@ namespace RE
 		[[nodiscard]] bool CheckPermissionForUpdateDetection()
 		{
 			using func_t = decltype(&BGSAIOperationsMeter::CheckPermissionForUpdateDetection);
-			static REL::Relocation<func_t> func{ REL::VariantID(115493, 2209760, 0x691080) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(115493, 2209760, 0x691080) };  // VR: tested
 			return func(this);
 		}
 
@@ -432,7 +432,7 @@ namespace RE
 		[[nodiscard]] bool IsCrimeViolent()
 		{
 			using func_t = decltype(&Crime::IsCrimeViolent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1048076, 2234960) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1048076, 2234960) };  // VR: tested
 			return func(this);
 		}
 	};

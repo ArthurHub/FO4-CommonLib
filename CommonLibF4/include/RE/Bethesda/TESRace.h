@@ -167,7 +167,7 @@ namespace RE
 		[[nodiscard]] bool GetMovementTypeDataForMovementType(BGSMovementType* a_type, Movement::TypeData& a_data)
 		{
 			using func_t = decltype(&TESRace::GetMovementTypeDataForMovementType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(442785, 2208122) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(442785, 2208122) };  // VR: tested
 			return func(this, a_type, a_data);
 		}
 

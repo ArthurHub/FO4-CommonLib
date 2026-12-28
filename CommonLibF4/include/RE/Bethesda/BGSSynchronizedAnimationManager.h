@@ -57,7 +57,7 @@ namespace RE
 		[[nodiscard]] bool EvaluateAction(BGSActionData& a_action, bool& a_handled)
 		{
 			using func_t = decltype(&BGSSynchronizedAnimationManager::EvaluateAction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(666374, 2214431) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(666374, 2214431) };  // VR: tested
 			return func(this, a_action, a_handled);
 		}
 

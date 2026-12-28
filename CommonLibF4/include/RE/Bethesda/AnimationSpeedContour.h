@@ -34,7 +34,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetGraphSpeedForRequestedSpeedAndDirection(const AnimationSpeedInformationTypes::RequestedSpeed& a_speed, float a_direction, const BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>& a_lastAdjustments, AnimationSpeedInformationTypes::GraphSpeedInput& a_input, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>& a_adjustments) const
 		{
 			using func_t = decltype(&AnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirection);
-			static REL::Relocation<func_t> func{ REL::RelocationID(289793, 2257819) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(289793, 2257819) };  // VR: tested
 			return func(this, a_speed, a_direction, a_lastAdjustments, a_input, a_adjustments);
 		}
 

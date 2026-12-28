@@ -343,7 +343,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline NiCamera*& GetVisCamera()
 		{
-			static REL::Relocation<NiCamera**> data{ REL::VariantID(81406, 2712878, 0x6885C88) };  // VR: checked
+			static REL::Relocation<NiCamera**> data{ REL::VariantID(81406, 2712878, 0x6885C88) };  // VR: tested
 			return *data;
 		}
 
@@ -352,7 +352,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline NiCamera*& GetWorldCamera()
 		{
-			static REL::Relocation<NiCamera**> data{ REL::VariantID(1444212, 2712877, 0x6885C80) };  // VR: checked
+			static REL::Relocation<NiCamera**> data{ REL::VariantID(1444212, 2712877, 0x6885C80) };  // VR: tested
 			return *data;
 		}
 
@@ -361,7 +361,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline ShadowSceneNode*& GetShadowSceneNode()
 		{
-			static REL::Relocation<ShadowSceneNode**> data{ REL::VariantID(879298, 2712857, 0x6885D40) };  // VR: checked
+			static REL::Relocation<ShadowSceneNode**> data{ REL::VariantID(879298, 2712857, 0x6885D40) };  // VR: tested
 			return *data;
 		}
 
@@ -371,7 +371,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline bool& GetFirstPersonInWorld()
 		{
-			static REL::Relocation<bool*> data{ REL::VariantID(34473, 2712889, 0x6885CD0) };  // VR: checked
+			static REL::Relocation<bool*> data{ REL::VariantID(34473, 2712889, 0x6885CD0) };  // VR: tested
 			return *data;
 		}
 
@@ -390,7 +390,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetWorldFOV()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(703584, 2677956, 0x391FDB8, 4784624) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(703584, 2677956, 0x391FDB8, 4784624) };  // VR: tested
 			return *data;
 		}
 
@@ -399,7 +399,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetFirstPersonMinDepth()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(1098847, 2712858, 0x6885D48) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(1098847, 2712858, 0x6885D48) };  // VR: tested
 			return *data;
 		}
 
@@ -409,7 +409,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetFirstPersonMaxDepth()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(483683, 2677954, 0x391FDC8, 4784622) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(483683, 2677954, 0x391FDC8, 4784622) };  // VR: tested
 			return *data;
 		}
 
@@ -418,7 +418,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetWorldMinDepth()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(417116, 2712859, 0x6885D4C) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(417116, 2712859, 0x6885D4C) };  // VR: tested
 			return *data;
 		}
 
@@ -427,7 +427,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetWorldMaxDepth()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(1384353, 2677955, 0x391FDCC, 4784623) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(1384353, 2677955, 0x391FDCC, 4784623) };  // VR: tested
 			return *data;
 		}
 
@@ -463,7 +463,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline NiNode*& GetSkyRoot()
 		{
-			static REL::Relocation<NiNode**> data{ REL::VariantID(393899, 2712865, 0x6885C00) };  // VR: checked
+			static REL::Relocation<NiNode**> data{ REL::VariantID(393899, 2712865, 0x6885C00) };  // VR: tested
 			return *data;
 		}
 
@@ -473,7 +473,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline NiNode*& GetWeatherRoot()
 		{
-			static REL::Relocation<NiNode**> data{ REL::VariantID(613500, 2712866, 0x6885C08) };  // VR: checked
+			static REL::Relocation<NiNode**> data{ REL::VariantID(613500, 2712866, 0x6885C08) };  // VR: tested
 			return *data;
 		}
 
@@ -492,7 +492,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline Interface3DRenderFunc_t*& GetInterface3DRenderFunc()
 		{
-			static REL::Relocation<Interface3DRenderFunc_t**> data{ REL::VariantID(912279, 2712900, 0x6885D00) };  // VR: checked
+			static REL::Relocation<Interface3DRenderFunc_t**> data{ REL::VariantID(912279, 2712900, 0x6885D00) };  // VR: tested
 			return *data;
 		}
 
@@ -502,7 +502,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline Interface3DPostRenderFunc_t*& GetInterface3DPostRenderFunc()
 		{
-			static REL::Relocation<Interface3DPostRenderFunc_t**> data{ REL::VariantID(1131507, 2712901, 0x6885D08) };  // VR: checked
+			static REL::Relocation<Interface3DPostRenderFunc_t**> data{ REL::VariantID(1131507, 2712901, 0x6885D08) };  // VR: tested
 			return *data;
 		}
 
@@ -549,7 +549,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline OcclusionMapRenderFunc_t*& GetOcclusionMapRenderFunc()
 		{
-			static REL::Relocation<OcclusionMapRenderFunc_t**> data{ REL::VariantID(426737, 2712905, 0x6885D28) };  // VR: checked
+			static REL::Relocation<OcclusionMapRenderFunc_t**> data{ REL::VariantID(426737, 2712905, 0x6885D28) };  // VR: tested
 			return *data;
 		}
 
@@ -558,7 +558,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetTwoCascadeShadowDistanceVR()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(0, 0, 0x3924808) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(0, 0, 0x3924808) };  // VR: tested
 			return *data;
 		}
 
@@ -611,7 +611,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t AddVisibleDecal(void* a_query, BSDeferredDecal::BSDFDecal* a_decal)
 		{
 			using func_t = decltype(&AddVisibleDecal);
-			static REL::Relocation<func_t> func{ REL::VariantID(165434, 2318386, 0x2846B10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(165434, 2318386, 0x2846B10) };  // VR: tested
 			return func(a_query, a_decal);
 		}
 
@@ -622,7 +622,7 @@ namespace RE
 		inline void RenderDeferredDecals(BSScrapArray<BSDeferredDecal::BSDFDecal*>& a_decals, std::uint32_t a_groupCount, bool a_editor)
 		{
 			using func_t = decltype(&RenderDeferredDecals);
-			static REL::Relocation<func_t> func{ REL::VariantID(223495, 2318310, 0x2845CC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(223495, 2318310, 0x2845CC0) };  // VR: tested
 			return func(a_decals, a_groupCount, a_editor);
 		}
 
@@ -643,7 +643,7 @@ namespace RE
 		inline void SetFirstPersonInWorld(bool a_inWorld)
 		{
 			using func_t = decltype(&SetFirstPersonInWorld);
-			static REL::Relocation<func_t> func{ REL::VariantID(664162, 2318348, 0x284EF70) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(664162, 2318348, 0x284EF70) };  // VR: tested
 			return func(a_inWorld);
 		}
 
@@ -695,7 +695,7 @@ namespace RE
 		inline void BuildSceneLists(BSCullingProcess* a_process, BSCullingGroup& a_group, BSCullingGroup& a_noShadowGroup, BSCullingGroup& a_occlusionGroup, BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<0x10>>& a_roomGroups, bool a_excludeRooms)
 		{
 			using func_t = decltype(&BuildSceneLists);
-			static REL::Relocation<func_t> func{ REL::VariantID(1138818, 2318289, 0x2841BE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1138818, 2318289, 0x2841BE0) };  // VR: tested
 			return func(a_process, a_group, a_noShadowGroup, a_occlusionGroup, a_roomGroups, a_excludeRooms);
 		}
 	}

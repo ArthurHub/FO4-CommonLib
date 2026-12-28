@@ -222,7 +222,7 @@ namespace RE
 			[[nodiscard]] std::int32_t Apply(BSGeometry* a_geometry)
 			{
 				using func_t = decltype(&UpdateFaceCustomizationTexturesFunctor::Apply);
-				static REL::Relocation<func_t> func{ REL::VariantID(308794, 2209592, 0x681A80) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(308794, 2209592, 0x681A80) };  // VR: tested
 				return func(this, a_geometry);
 			}
 		};
@@ -234,7 +234,7 @@ namespace RE
 		inline void CreateHeadHelper(TESNPC* a_npc, NiPointer<BSFaceGenNiNode>& a_head, void* a_handle, bool a_unk4, bool a_unk5, void* a_unk6)
 		{
 			using func_t = decltype(&CreateHeadHelper);
-			static REL::Relocation<func_t> func{ REL::RelocationID(159356, 2209355) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(159356, 2209355) };  // VR: tested
 			return func(a_npc, a_head, a_handle, a_unk4, a_unk5, a_unk6);
 		}
 
@@ -244,7 +244,7 @@ namespace RE
 		inline void UpdateBodyTintHelper(TESNPC* a_npc, NiAVObject* a_root)
 		{
 			using func_t = decltype(&UpdateBodyTintHelper);
-			static REL::Relocation<func_t> func{ REL::RelocationID(825803, 2209372) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(825803, 2209372) };  // VR: tested
 			return func(a_npc, a_root);
 		}
 
@@ -265,7 +265,7 @@ namespace RE
 		inline void PrepareHeadPart(BSFaceGenNiNode* a_head, BGSHeadPart* a_part, TESNPC* a_npc, bool a_flag)
 		{
 			using func_t = decltype(&PrepareHeadPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(840416, 2209534) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(840416, 2209534) };  // VR: tested
 			return func(a_head, a_part, a_npc, a_flag);
 		}
 
@@ -275,7 +275,7 @@ namespace RE
 		[[nodiscard]] inline bool BuildHeadNodeForNPC(TESNPC* a_npc, NiPointer<BSFaceGenNiNode>& a_head, ModelDBHandle& a_handle)
 		{
 			using func_t = decltype(&BuildHeadNodeForNPC);
-			static REL::Relocation<func_t> func{ REL::RelocationID(615787, 2209533) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(615787, 2209533) };  // VR: tested
 			return func(a_npc, a_head, a_handle);
 		}
 
@@ -442,7 +442,7 @@ namespace RE
 		[[nodiscard]] static bool ConvertWeightToTriangleCoord(NiPoint2& a_coord, const NiPoint3& a_weight)
 		{
 			using func_t = decltype(&BGSChargenUtils::ConvertWeightToTriangleCoord);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1345474, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1345474, 0) };  // VR: tested
 			return func(a_coord, a_weight);
 		}
 
@@ -462,7 +462,7 @@ namespace RE
 		void Initialize(TESObjectREFR* a_ref, EditMode a_mode)
 		{
 			using func_t = decltype(&BGSChargenUtils::Initialize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(891619, 2227262) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(891619, 2227262) };  // VR: tested
 			return func(this, a_ref, a_mode);
 		}
 

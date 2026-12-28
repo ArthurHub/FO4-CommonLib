@@ -421,7 +421,7 @@ namespace RE
 	inline void PlayAddonLoopingSound(BSSoundHandle& a_handle, BGSSoundDescriptorForm& a_sound, float a_volume, NiAVObject& a_object)
 	{
 		using func_t = decltype(&PlayAddonLoopingSound);
-		static REL::Relocation<func_t> func{ REL::RelocationID(160635, 2197230) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(160635, 2197230) };  // VR: tested
 		return func(a_handle, a_sound, a_volume, a_object);
 	}
 }

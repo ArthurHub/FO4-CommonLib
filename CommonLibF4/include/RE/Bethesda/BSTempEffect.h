@@ -341,7 +341,7 @@ namespace RE
 		void DecalProjection()
 		{
 			using func_t = decltype(&BSTempEffectGeometryDecal::DecalProjection);
-			static REL::Relocation<func_t> func{ REL::RelocationID(825090, 2212077) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(825090, 2212077) };  // VR: tested
 			return func(this);
 		}
 

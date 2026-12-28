@@ -29,7 +29,7 @@ namespace RE
 			[[nodiscard]] bool WaitForQuestStage(std::uint32_t a_stackID, std::uint32_t a_questID, std::uint32_t a_stage, BSScript::IVirtualMachine* a_vm)
 			{
 				using func_t = decltype(&QuestCallbackMgr::WaitForQuestStage);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1302675, 2250898) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1302675, 2250898) };  // VR: tested
 				return func(this, a_stackID, a_questID, a_stage, a_vm);
 			}
 
@@ -39,7 +39,7 @@ namespace RE
 			void WaitForQuestStartImpl(std::uint32_t a_questID, bool a_setStage, std::uint32_t a_stage, std::uint32_t a_stackID, BSScript::IVirtualMachine* a_vm)
 			{
 				using func_t = decltype(&QuestCallbackMgr::WaitForQuestStartImpl);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1186741, 2250906) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1186741, 2250906) };  // VR: tested
 				return func(this, a_questID, a_setStage, a_stage, a_stackID, a_vm);
 			}
 

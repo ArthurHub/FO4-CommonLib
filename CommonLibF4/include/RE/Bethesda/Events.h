@@ -4214,7 +4214,7 @@ namespace RE
 		inline void SendCommandModeGiveCommand(NiPointer<TESObjectREFR>& a_commanded, NiPointer<TESObjectREFR>& a_target, std::int32_t a_command)
 		{
 			using func_t = decltype(&SendCommandModeGiveCommand);
-			static REL::Relocation<func_t> func{ REL::RelocationID(420514, 2201591) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(420514, 2201591) };  // VR: tested
 			return func(a_commanded, a_target, a_command);
 		}
 
@@ -4224,7 +4224,7 @@ namespace RE
 		inline void SendTopicInfo(std::uint32_t a_topicInfoID, NiPointer<TESObjectREFR>& a_speaker, TopicInfoEventType a_type, std::uint16_t a_unk4, BSTSmartPointer<REFREventCallbacks::IEventCallback>& a_callback)
 		{
 			using func_t = decltype(&SendTopicInfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1469712, 2201722) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1469712, 2201722) };  // VR: tested
 			return func(a_topicInfoID, a_speaker, a_type, a_unk4, a_callback);
 		}
 

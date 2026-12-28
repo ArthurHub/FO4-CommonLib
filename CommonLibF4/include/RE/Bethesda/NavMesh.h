@@ -1321,7 +1321,7 @@ namespace RE
 		void FindInterectingEdge2(BSNavMeshInternal::FIEResult& a_result, std::uint16_t a_triangle, std::int32_t a_edge, const NiPoint3& a_from, const NiPoint3& a_to)
 		{
 			using func_t = decltype(&BSNavmesh::FindInterectingEdge2);
-			static REL::Relocation<func_t> func{ REL::RelocationID(553284, 2301061) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(553284, 2301061) };  // VR: tested
 			return func(this, a_result, a_triangle, a_edge, a_from, a_to);
 		}
 

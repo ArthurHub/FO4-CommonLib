@@ -41,7 +41,7 @@ namespace RE
 		[[nodiscard]] static NiObject* CreateObject()
 		{
 			using func_t = decltype(&NiBillboardNode::CreateObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(616101, 2270556, 0x1C38220) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(616101, 2270556, 0x1C38220) };  // VR: tested
 			return func();
 		}
 

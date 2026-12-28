@@ -134,7 +134,7 @@ namespace RE
 		[[nodiscard]] static bool BeginPass(std::uint32_t a_technique, BSShader* a_shader, BSShaderUtil::SceneRenderState* a_state)
 		{
 			using func_t = decltype(&BSBatchRenderer::BeginPass);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2891280) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2891280) };  // VR: tested
 			return func(a_technique, a_shader, a_state);
 		}
 
@@ -165,7 +165,7 @@ namespace RE
 		[[nodiscard]] static bool RenderPassImmediatelyVR(BSRenderPass* a_pass, bool a_alphaTest, BSShaderUtil::SceneRenderState* a_state)
 		{
 			using func_t = decltype(&BSBatchRenderer::RenderPassImmediatelyVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2891040) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2891040) };  // VR: tested
 			return func(a_pass, a_alphaTest, a_state);
 		}
 

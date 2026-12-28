@@ -142,7 +142,7 @@ namespace RE
 		 */
 		[[nodiscard]] static RegisterObjectFunc_t** GetRegisterObjectFuncs()
 		{
-			static REL::Relocation<RegisterObjectFunc_t**> data{ REL::VariantID(1279938, 2712707, 0x6879860) };  // VR: checked
+			static REL::Relocation<RegisterObjectFunc_t**> data{ REL::VariantID(1279938, 2712707, 0x6879860) };  // VR: tested
 			return data.get();
 		}
 
@@ -152,7 +152,7 @@ namespace RE
 		void ClearRenderPasses()
 		{
 			using func_t = decltype(&BSShaderAccumulator::ClearRenderPasses);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281EC00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281EC00) };  // VR: tested
 			return func(this);
 		}
 
@@ -163,7 +163,7 @@ namespace RE
 		[[nodiscard]] GroupBatch** MakeSortedGroupBatch(GroupBatch** a_batch, std::uint8_t a_group, BSShaderUtil::SceneRenderState* a_state)
 		{
 			using func_t = decltype(&BSShaderAccumulator::MakeSortedGroupBatch);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281DF50) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281DF50) };  // VR: tested
 			return func(this, a_batch, a_group, a_state);
 		}
 
@@ -173,7 +173,7 @@ namespace RE
 		[[nodiscard]] BSShaderAccumulator* ctorVR()
 		{
 			using func_t = decltype(&BSShaderAccumulator::ctorVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281B790) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281B790) };  // VR: tested
 			return func(this);
 		}
 
@@ -342,7 +342,7 @@ namespace RE
 		 */
 		[[nodiscard]] static RegisterObjectFunc_t** GetRegisterObjectFuncs()
 		{
-			static REL::Relocation<RegisterObjectFunc_t**> data{ REL::VariantID(1279938, 2712707, 0x6879860) };  // VR: checked
+			static REL::Relocation<RegisterObjectFunc_t**> data{ REL::VariantID(1279938, 2712707, 0x6879860) };  // VR: tested
 			return data.get();
 		}
 
@@ -352,7 +352,7 @@ namespace RE
 		void ClearRenderPasses()
 		{
 			using func_t = decltype(&BSShaderAccumulator::ClearRenderPasses);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281EC00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281EC00) };  // VR: tested
 			return func(this);
 		}
 
@@ -363,7 +363,7 @@ namespace RE
 		[[nodiscard]] GroupBatch** MakeSortedGroupBatch(GroupBatch** a_batch, std::uint8_t a_group, BSShaderUtil::SceneRenderState* a_state)
 		{
 			using func_t = decltype(&BSShaderAccumulator::MakeSortedGroupBatch);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281DF50) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281DF50) };  // VR: tested
 			return func(this, a_batch, a_group, a_state);
 		}
 
@@ -373,7 +373,7 @@ namespace RE
 		[[nodiscard]] BSShaderAccumulator* ctorVR()
 		{
 			using func_t = decltype(&BSShaderAccumulator::ctorVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281B790) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281B790) };  // VR: tested
 			return func(this);
 		}
 
@@ -495,7 +495,7 @@ namespace RE
 		void QueueGroup(std::uint8_t a_group, BSShaderUtil::SceneRenderState* a_state, bool a_alphaBlend)
 		{
 			using func_t = decltype(&GroupBatchQueue::QueueGroup);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC680) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC680) };  // VR: tested
 			return func(this, a_group, a_state, a_alphaBlend);
 		}
 	};

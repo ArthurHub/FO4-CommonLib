@@ -49,7 +49,7 @@ namespace RE
 			void SetMenuState(MenuStateIndex a_state)
 			{
 				using func_t = decltype(&VatsMenuObj::SetMenuState);
-				static REL::Relocation<func_t> func{ REL::VariantID(1368828, 2224745, 0xBEE780) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1368828, 2224745, 0xBEE780) };  // VR: tested
 				return func(this, a_state);
 			}
 
@@ -79,7 +79,7 @@ namespace RE
 			void UpdateTargets(float a_delta)
 			{
 				using func_t = decltype(&VatsMenuObj::UpdateTargets);
-				static REL::Relocation<func_t> func{ REL::VariantID(248713, 2224763, 0xBEF810) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(248713, 2224763, 0xBEF810) };  // VR: tested
 				return func(this, a_delta);
 			}
 
@@ -99,7 +99,7 @@ namespace RE
 			void UpdateState(float a_delta)
 			{
 				using func_t = decltype(&VatsMenuObj::UpdateState);
-				static REL::Relocation<func_t> func{ REL::VariantID(343428, 2224771, 0xBF1060) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(343428, 2224771, 0xBF1060) };  // VR: tested
 				return func(this, a_delta);
 			}
 
@@ -178,7 +178,7 @@ namespace RE
 		inline void CollectPotentialTargets(bool a_onlyAccumulated)
 		{
 			using func_t = decltype(&CollectPotentialTargets);
-			static REL::Relocation<func_t> func{ REL::VariantID(1414565, 2224731, 0xBEBCD0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1414565, 2224731, 0xBEBCD0) };  // VR: tested
 			return func(a_onlyAccumulated);
 		}
 

@@ -1055,7 +1055,7 @@ namespace RE
 		[[nodiscard]] inline TESObjectREFR* PlaceAtMeHelper(const NiPoint3& a_position, const NiPoint3& a_rotation, TESObjectCELL* a_cell, TESWorldSpace* a_world, TESForm& a_form, std::uint32_t a_count, std::uint16_t a_unk7, bool a_persist, bool a_disabled, bool a_deleteWhenAble, TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&PlaceAtMeHelper);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1267617, 2254270) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1267617, 2254270) };  // VR: tested
 			return func(a_position, a_rotation, a_cell, a_world, a_form, a_count, a_unk7, a_persist, a_disabled, a_deleteWhenAble, a_ref);
 		}
 
@@ -1065,7 +1065,7 @@ namespace RE
 		inline void PostModifyInventoryItemMod(TESObjectREFR* a_ref, TESBoundObject* a_object, bool a_equipLocked)
 		{
 			using func_t = decltype(&PostModifyInventoryItemMod);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1153963, 2254271) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1153963, 2254271) };  // VR: tested
 			return func(a_ref, a_object, a_equipLocked);
 		}
 
@@ -1087,7 +1087,7 @@ namespace RE
 		[[nodiscard]] inline bool SetCurrentStageID_Latent(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, TESQuest* a_self, std::int32_t a_stage)
 		{
 			using func_t = decltype(&SetCurrentStageID_Latent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(844510, 2254380) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(844510, 2254380) };  // VR: tested
 			return func(a_vm, a_stackID, a_self, a_stage);
 		}
 
@@ -1098,7 +1098,7 @@ namespace RE
 		[[nodiscard]] inline bool HasPerk(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackID, Actor* a_self, BGSPerk* a_perk)
 		{
 			using func_t = decltype(&HasPerk);
-			static REL::Relocation<func_t> func{ REL::VariantID(581736, 2251564, 0x140BF30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(581736, 2251564, 0x140BF30) };  // VR: tested
 			return func(a_vm, a_stackID, a_self, a_perk);
 		}
 

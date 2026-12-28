@@ -136,7 +136,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t UpdateLightListTiledPackingCallback(void* a_data, NiPointer<BSLight>& a_light, bool& a_remove)
 		{
 			using func_t = decltype(&UpdateLightListTiledPackingCallback);
-			static REL::Relocation<func_t> func{ REL::VariantID(999390, 2317525, 0x27EE6C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(999390, 2317525, 0x27EE6C0) };  // VR: tested
 			return func(a_data, a_light, a_remove);
 		}
 
@@ -147,7 +147,7 @@ namespace RE
 		inline void InitSDM(BSIStream* a_stream)
 		{
 			using func_t = decltype(&InitSDM);
-			static REL::Relocation<func_t> func{ REL::VariantID(186923, 2318543, 0x2889A80) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(186923, 2318543, 0x2889A80) };  // VR: tested
 			return func(a_stream);
 		}
 	}

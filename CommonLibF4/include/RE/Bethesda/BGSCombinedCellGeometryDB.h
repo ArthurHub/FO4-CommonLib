@@ -115,7 +115,7 @@ namespace RE
 			[[nodiscard]] bool CursorGoto(Cursor& a_cursor, const CDXInfoKey& a_key) const
 			{
 				using func_t = decltype(&CDXTree::CursorGoto);
-				static REL::Relocation<func_t> func{ REL::RelocationID(939871, 0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(939871, 0) };  // VR: tested
 				return func(this, a_cursor, a_key);
 			}
 

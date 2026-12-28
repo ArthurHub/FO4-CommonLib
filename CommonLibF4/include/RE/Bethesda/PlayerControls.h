@@ -386,7 +386,7 @@ namespace RE
 		void HandlePowerAttacks(float a_heldSeconds)
 		{
 			using func_t = decltype(&AttackBlockHandler::HandlePowerAttacks);
-			static REL::Relocation<func_t> func{ REL::VariantID(659734, 2234895, 0xFCB060) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(659734, 2234895, 0xFCB060) };  // VR: tested
 			return func(this, a_heldSeconds);
 		}
 

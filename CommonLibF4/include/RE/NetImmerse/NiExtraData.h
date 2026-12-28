@@ -257,7 +257,7 @@ namespace RE
 		void SetSettleOnTransitionToSim(bool a_settle)
 		{
 			using func_t = decltype(&BSClothExtraData::SetSettleOnTransitionToSim);
-			static REL::Relocation<func_t> func{ REL::RelocationID(638869, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(638869, 0) };  // VR: tested
 			return func(this, a_settle);
 		}
 
@@ -719,7 +719,7 @@ namespace RE
 		[[nodiscard]] static BSPositionData* CreateFromVertexIndexData(const void* a_vertices, const std::uint16_t* a_indices, std::uint32_t a_vertexCount, std::uint32_t a_indexCount, const VertexDescInfo& a_desc, bool a_copySkin)
 		{
 			using func_t = decltype(&BSPositionData::CreateFromVertexIndexData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(396524, 2270283) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(396524, 2270283) };  // VR: tested
 			return func(a_vertices, a_indices, a_vertexCount, a_indexCount, a_desc, a_copySkin);
 		}
 

@@ -441,7 +441,7 @@ namespace RE
 		void PopulateComparisonInfoForSection(ENUM_FORM_ID a_type)
 		{
 			using func_t = decltype(&PipboyInventoryData::PopulateComparisonInfoForSection);
-			static REL::Relocation<func_t> func{ REL::RelocationID(777739, 2225272) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(777739, 2225272) };  // VR: tested
 			return func(this, a_type);
 		}
 
@@ -480,7 +480,7 @@ namespace RE
 		[[nodiscard]] PipboyObject* GenerateStandardQuest(BGSInstancedQuestObjective* a_objective)
 		{
 			using func_t = decltype(&PipboyQuestData::GenerateStandardQuest);
-			static REL::Relocation<func_t> func{ REL::RelocationID(753912, 2225734) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(753912, 2225734) };  // VR: tested
 			return func(this, a_objective);
 		}
 
@@ -627,7 +627,7 @@ namespace RE
 		void PopulateTravelLocations(PipboyArray& a_locations)
 		{
 			using func_t = decltype(&PipboyMapData::PopulateTravelLocations);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1457538, 2225545) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1457538, 2225545) };  // VR: tested
 			return func(this, a_locations);
 		}
 
@@ -892,7 +892,7 @@ namespace RE
 		[[nodiscard]] inline LocalMapRenderer* InitRenderer(bool a_companion)
 		{
 			using func_t = decltype(&InitRenderer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(433445, 2224093) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(433445, 2224093) };  // VR: tested
 			return func(a_companion);
 		}
 
@@ -919,7 +919,7 @@ namespace RE
 		[[nodiscard]] NiTexture* Render(bool a_saveToTexture)
 		{
 			using func_t = decltype(&LocalMapRenderer::Render);
-			static REL::Relocation<func_t> func{ REL::RelocationID(213532, 2194685) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(213532, 2194685) };  // VR: tested
 			return func(this, a_saveToTexture);
 		}
 	};

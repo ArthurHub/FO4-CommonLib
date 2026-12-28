@@ -161,7 +161,7 @@ namespace RE
 		void AttachProperty(NiShadeProperty* a_property)
 		{
 			using func_t = decltype(&BSGeometry::AttachProperty);
-			static REL::Relocation<func_t> func{ REL::RelocationID(940139, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(940139, 0) };  // VR: tested
 			return func(this, a_property);
 		}
 
@@ -181,7 +181,7 @@ namespace RE
 		void CopyMembers(BSGeometry* a_target, NiCloningProcess& a_cloning)
 		{
 			using func_t = decltype(&BSGeometry::CopyMembers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(343352, 2270391) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(343352, 2270391) };  // VR: tested
 			return func(this, a_target, a_cloning);
 		}
 
@@ -466,7 +466,7 @@ namespace RE
 		void AddInstances(std::uint32_t a_count, const std::uint16_t* a_instances)
 		{
 			using func_t = decltype(&BSMultiStreamInstanceTriShape::AddInstances);
-			static REL::Relocation<func_t> func{ REL::VariantID(572756, 2275764, 0x1D432C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(572756, 2275764, 0x1D432C0) };  // VR: tested
 			return func(this, a_count, a_instances);
 		}
 

@@ -118,7 +118,7 @@ namespace RE
 		[[nodiscard]] bool BeginTechniqueVR(std::uint32_t a_vertexShader, std::uint32_t a_hullShader, std::uint32_t a_domainShader, std::uint32_t a_pixelShader, BSShaderUtil::SceneRenderState* a_state)
 		{
 			using func_t = decltype(&BSShader::BeginTechniqueVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2814BE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2814BE0) };  // VR: tested
 			return func(this, a_vertexShader, a_hullShader, a_domainShader, a_pixelShader, a_state);
 		}
 
@@ -465,7 +465,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSDFPrePassShader* GetSingleton()
 		{
-			static REL::Relocation<BSDFPrePassShader**> data{ REL::VariantID(363334, 2712985, 0x6886DA0) };  // VR: checked
+			static REL::Relocation<BSDFPrePassShader**> data{ REL::VariantID(363334, 2712985, 0x6886DA0) };  // VR: tested
 			return *data;
 		}
 
@@ -548,7 +548,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::uint32_t* GetTintTextureSize()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1307816, 2666739, 0x38AC250) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1307816, 2666739, 0x38AC250) };  // VR: tested
 			return data.get();
 		}
 

@@ -29,7 +29,7 @@ namespace RE
 		[[nodiscard]] static bool PerformSaveValidityChecks(void* a_unused, Callback_t* a_accepted, Callback_t* a_declined)
 		{
 			using func_t = decltype(&UISaveLoadManager::PerformSaveValidityChecks);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1281237, 2249680) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1281237, 2249680) };  // VR: tested
 			return func(a_unused, a_accepted, a_declined);
 		}
 

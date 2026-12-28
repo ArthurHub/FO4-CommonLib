@@ -1276,7 +1276,7 @@ namespace RE
 		void GetColorBoundRects(BSTObjectArena<ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>& a_bounds)
 		{
 			using func_t = decltype(&BSGFxShaderFXTarget::GetColorBoundRects);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1539756, 2287035) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1539756, 2287035) };  // VR: tested
 			return func(this, a_bounds);
 		}
 
@@ -1620,7 +1620,7 @@ namespace RE
 		void OnHUDModeChanged()
 		{
 			using func_t = decltype(&HUDMenu::OnHUDModeChanged);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1224312, 2248859) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1224312, 2248859) };  // VR: tested
 			return func(this);
 		}
 
@@ -1630,7 +1630,7 @@ namespace RE
 		void UpdateHUD()
 		{
 			using func_t = decltype(&HUDMenu::UpdateHUD);
-			static REL::Relocation<func_t> func{ REL::RelocationID(83681, 2248849) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(83681, 2248849) };  // VR: tested
 			return func(this);
 		}
 
@@ -2501,7 +2501,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::uint32_t& GetCurrentPage()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1287022, 2696944, 0x5AC9F54, 4804316) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1287022, 2696944, 0x5AC9F54, 4804316) };  // VR: tested
 			return *data;
 		}
 
@@ -2511,7 +2511,7 @@ namespace RE
 		[[nodiscard]] PipboyMenu* ctor()
 		{
 			using func_t = decltype(&PipboyMenu::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(712982, 2224179, 0xB9F710) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(712982, 2224179, 0xB9F710) };  // VR: tested
 			return func(this);
 		}
 
@@ -2521,7 +2521,7 @@ namespace RE
 		void RefreshCursor()
 		{
 			using func_t = decltype(&PipboyMenu::RefreshCursor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1533778, 2224196) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1533778, 2224196) };  // VR: tested
 			return func(this);
 		}
 
@@ -4116,7 +4116,7 @@ namespace RE
 		[[nodiscard]] static const TESForm* GetTextReplaceForm(void* a_unused, const char* a_tag)
 		{
 			using func_t = decltype(&HolotapeMenu::GetTextReplaceForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1054073, 2224035) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1054073, 2224035) };  // VR: tested
 			return func(a_unused, a_tag);
 		}
 

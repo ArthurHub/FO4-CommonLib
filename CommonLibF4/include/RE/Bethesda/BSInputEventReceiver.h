@@ -58,7 +58,7 @@ namespace RE
 		void AddHelpMessage(const BGSMessage* a_message, const BSFixedString& a_event, float a_duration, float a_interval, std::int32_t a_maxTimes, const BSFixedString& a_context, std::int32_t a_priority)
 		{
 			using func_t = decltype(&HelpMessageManager::AddHelpMessage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(485511, 2248805) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(485511, 2248805) };  // VR: tested
 			return func(this, a_message, a_event, a_duration, a_interval, a_maxTimes, a_context, a_priority);
 		}
 

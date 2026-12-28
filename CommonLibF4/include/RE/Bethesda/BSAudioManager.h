@@ -497,7 +497,7 @@ namespace RE
 		[[nodiscard]] SoundMessage* AcquireMessage(SOUND_MSG a_message, std::uint32_t a_soundID, std::int64_t a_data, void* a_pointer, NiAVObject* a_object, const NiPoint3& a_position)
 		{
 			using func_t = decltype(&BSAudioManager::AcquireMessage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(358552, 2267191) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(358552, 2267191) };  // VR: tested
 			return func(this, a_message, a_soundID, a_data, a_pointer, a_object, a_position);
 		}
 
@@ -549,7 +549,7 @@ namespace RE
 		void ComposeMessage(SOUND_MSG a_message, std::uint32_t a_soundID, std::int64_t a_data, void* a_pointer, NiAVObject* a_object, const NiPoint3& a_position)
 		{
 			using func_t = decltype(&BSAudioManager::ComposeMessage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1242221, 2267167) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1242221, 2267167) };  // VR: tested
 			return func(this, a_message, a_soundID, a_data, a_pointer, a_object, a_position);
 		}
 

@@ -472,7 +472,7 @@ namespace RE
 		void CopyMembers(BSShaderProperty* a_target, NiCloningProcess& a_cloning)
 		{
 			using func_t = decltype(&BSShaderProperty::CopyMembers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(791618, 2316259) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(791618, 2316259) };  // VR: tested
 			return func(this, a_target, a_cloning);
 		}
 
@@ -598,7 +598,7 @@ namespace RE
 		void LoadTextureSet(std::uint32_t a_index)
 		{
 			using func_t = decltype(&BSLightingShaderProperty::LoadTextureSet);
-			static REL::Relocation<func_t> func{ REL::RelocationID(410015, 2316425) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(410015, 2316425) };  // VR: tested
 			return func(this, a_index);
 		}
 
@@ -609,7 +609,7 @@ namespace RE
 		[[nodiscard]] bool ApplyMaterial()
 		{
 			using func_t = decltype(&BSLightingShaderProperty::ApplyMaterial);
-			static REL::Relocation<func_t> func{ REL::VariantID(515793, 0, 0x54DB0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(515793, 0, 0x54DB0) };  // VR: tested
 			return func(this);
 		}
 
@@ -930,7 +930,7 @@ namespace RE
 		[[nodiscard]] BSRenderPass* ctorVR(BSShader* a_shader, BSShaderProperty* a_property, std::uint32_t a_technique, std::uint8_t a_unk4C, BSGeometry* a_geometry, std::uint8_t a_lightCount, BSLight** a_lights)
 		{
 			using func_t = decltype(&BSRenderPass::ctorVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2890350) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2890350) };  // VR: tested
 			return func(this, a_shader, a_property, a_technique, a_unk4C, a_geometry, a_lightCount, a_lights);
 		}
 

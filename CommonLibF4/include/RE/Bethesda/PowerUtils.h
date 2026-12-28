@@ -35,7 +35,7 @@ namespace RE
 		inline void GatherPotentialConnectionsAroundRadiator(TESObjectREFR& a_radiator, BSTScrapSet<TESObjectREFR*>& a_refs)
 		{
 			using func_t = decltype(&GatherPotentialConnectionsAroundRadiator);
-			static REL::Relocation<func_t> func{ REL::RelocationID(668080, 2195084) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(668080, 2195084) };  // VR: tested
 			return func(a_radiator, a_refs);
 		}
 	}
@@ -84,7 +84,7 @@ namespace RE
 			[[nodiscard]] bool GatherPowered(BSTScrapSet<TESObjectREFR*>& a_powered, TESObjectREFR* a_ref, bool a_state)
 			{
 				using func_t = decltype(&PowerGrid::GatherPowered);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1175967, 2195569) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1175967, 2195569) };  // VR: tested
 				return func(this, a_powered, a_ref, a_state);
 			}
 

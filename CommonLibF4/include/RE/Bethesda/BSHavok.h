@@ -816,7 +816,7 @@ namespace RE
 		[[nodiscard]] inline NiAVObject* GetClosestBipedAVObject(NiAVObject* a_root, const hkSphere& a_sphere, bool a_ignoreHead)
 		{
 			using func_t = decltype(&GetClosestBipedAVObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(840641, 2208700) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(840641, 2208700) };  // VR: tested
 			return func(a_root, a_sphere, a_ignoreHead);
 		}
 	}

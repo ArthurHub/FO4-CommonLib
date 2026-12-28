@@ -959,7 +959,7 @@ namespace RE
 		[[nodiscard]] static bool GetTempIDCanLoadFromFile(std::uint32_t a_formID, TESFile* a_file)
 		{
 			using func_t = decltype(&TESFile::GetTempIDCanLoadFromFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1268081, 2192572) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1268081, 2192572) };  // VR: tested
 			return func(a_formID, a_file);
 		}
 

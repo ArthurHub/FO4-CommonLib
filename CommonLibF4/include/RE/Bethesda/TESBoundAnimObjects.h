@@ -932,7 +932,7 @@ namespace RE
 		void FillBoneScaleMap(NiAVObject* a_root, BSTHashMap<BSFixedString, NiPoint3>*& a_scales, const NiPoint3* a_weight)
 		{
 			using func_t = decltype(&TESNPC::FillBoneScaleMap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1091278, 2207360) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1091278, 2207360) };  // VR: tested
 			return func(this, a_root, a_scales, a_weight);
 		}
 
@@ -943,7 +943,7 @@ namespace RE
 		void CalculateBodyTintColor(NiColorA& a_color, BGSCharacterTint::Entry* a_skinTone, bool a_force, bool a_unk4)
 		{
 			using func_t = decltype(&TESNPC::CalculateBodyTintColor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(134537, 2207435) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(134537, 2207435) };  // VR: tested
 			return func(this, a_color, a_skinTone, a_force, a_unk4);
 		}
 
@@ -954,7 +954,7 @@ namespace RE
 		void InitParts(TESObjectREFR* a_ref, BSTSmartPointer<BipedAnim>& a_biped, bool a_force)
 		{
 			using func_t = decltype(&TESNPC::InitParts);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1336090, 2207452) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1336090, 2207452) };  // VR: tested
 			return func(this, a_ref, a_biped, a_force);
 		}
 
@@ -964,7 +964,7 @@ namespace RE
 		[[nodiscard]] bool InitWornObject(BSTSmartPointer<BipedAnim>& a_biped, BGSObjectInstance& a_object)
 		{
 			using func_t = decltype(&TESNPC::InitWornObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1374346, 2207455) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1374346, 2207455) };  // VR: tested
 			return func(this, a_biped, a_object);
 		}
 
@@ -974,7 +974,7 @@ namespace RE
 		void SetFacialBoneMorphIntensity(float a_intensity)
 		{
 			using func_t = decltype(&TESNPC::SetFacialBoneMorphIntensity);
-			static REL::Relocation<func_t> func{ REL::VariantID(1256673, 2207415, 0x59F710) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1256673, 2207415, 0x59F710) };  // VR: tested
 			return func(this, a_intensity);
 		}
 

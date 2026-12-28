@@ -459,7 +459,7 @@ namespace RE
 		void RenderEffectByIDVR(BSShaderUtil::SceneRenderState* a_state, std::uint32_t a_effectID, std::uint32_t a_source, std::uint32_t a_target, ImageSpaceEffectParam* a_param)
 		{
 			using func_t = decltype(&ImageSpaceManager::RenderEffectByIDVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27B0010) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27B0010) };  // VR: tested
 			return func(this, a_state, a_effectID, a_source, a_target, a_param);
 		}
 
@@ -469,7 +469,7 @@ namespace RE
 		void RenderEffectVR(BSShaderUtil::SceneRenderState* a_state, ImageSpaceEffect* a_effect, std::uint32_t a_source, std::uint32_t a_target, ImageSpaceEffectParam* a_param)
 		{
 			using func_t = decltype(&ImageSpaceManager::RenderEffectVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27B01A0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x27B01A0) };  // VR: tested
 			return func(this, a_state, a_effect, a_source, a_target, a_param);
 		}
 

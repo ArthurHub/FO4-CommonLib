@@ -164,7 +164,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t TestFrustumCullVR(NiCullingProcess& a_culler, bool a_unk2)
 		{
 			using func_t = decltype(&BSLight::TestFrustumCullVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x286D890) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x286D890) };  // VR: tested
 			return func(this, a_culler, a_unk2);
 		}
 
@@ -175,7 +175,7 @@ namespace RE
 		void UpdateGoboProjection()
 		{
 			using func_t = decltype(&BSLight::UpdateGoboProjection);
-			static REL::Relocation<func_t> func{ REL::VariantID(920980, 2318438, 0x286FC30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(920980, 2318438, 0x286FC30) };  // VR: tested
 			return func(this);
 		}
 
@@ -185,7 +185,7 @@ namespace RE
 		void CreateConeGeometry()
 		{
 			using func_t = decltype(&BSLight::CreateConeGeometry);
-			static REL::Relocation<func_t> func{ REL::VariantID(879696, 2318439, 0x286FFA0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(879696, 2318439, 0x286FFA0) };  // VR: tested
 			return func(this);
 		}
 
@@ -363,7 +363,7 @@ namespace RE
 		[[nodiscard]] BSShadowLight* ctor()
 		{
 			using func_t = decltype(&BSShadowLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(162780, 2319304, 0x2931240) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(162780, 2319304, 0x2931240) };  // VR: tested
 			return func(this);
 		}
 
@@ -433,7 +433,7 @@ namespace RE
 		[[nodiscard]] BSShadowFrustumLight* ctor(float a_fovX, float a_fovY, float a_falloffPower, float a_near, float a_far)
 		{
 			using func_t = decltype(&BSShadowFrustumLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(191363, 2319635, 0x29120E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(191363, 2319635, 0x29120E0) };  // VR: tested
 			return func(this, a_fovX, a_fovY, a_falloffPower, a_near, a_far);
 		}
 
@@ -497,7 +497,7 @@ namespace RE
 		 */
 		[[nodiscard]] static float& GetDirectionChangeCosine()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(84894, 2678313, 0x392BA00, 4784981) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(84894, 2678313, 0x392BA00, 4784981) };  // VR: tested
 			return *data;
 		}
 
@@ -507,7 +507,7 @@ namespace RE
 		[[nodiscard]] BSShadowDirectionalLight* ctor(std::uint32_t a_cascades)
 		{
 			using func_t = decltype(&BSShadowDirectionalLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1113565, 2319332, 0x290CC30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1113565, 2319332, 0x290CC30) };  // VR: tested
 			return func(this, a_cascades);
 		}
 
@@ -518,7 +518,7 @@ namespace RE
 		void ComputeCullingPlanesFromHull(NiFrustumPlanes& a_planes, const NiPoint3* a_vertices, const std::uint32_t* a_indices, std::uint32_t a_count, const NiPoint3& a_direction, const NiPoint3& a_translation, std::uint32_t a_face)
 		{
 			using func_t = decltype(&BSShadowDirectionalLight::ComputeCullingPlanesFromHull);
-			static REL::Relocation<func_t> func{ REL::VariantID(1015816, 2319340, 0x290F940) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1015816, 2319340, 0x290F940) };  // VR: tested
 			return func(this, a_planes, a_vertices, a_indices, a_count, a_direction, a_translation, a_face);
 		}
 
@@ -555,7 +555,7 @@ namespace RE
 		[[nodiscard]] BSShadowParabolicLight* ctor(bool a_omni)
 		{
 			using func_t = decltype(&BSShadowParabolicLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1166515, 2319644, 0x2915210) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1166515, 2319644, 0x2915210) };  // VR: tested
 			return func(this, a_omni);
 		}
 	};

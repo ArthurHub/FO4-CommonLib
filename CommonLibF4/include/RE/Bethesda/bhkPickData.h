@@ -182,7 +182,7 @@ namespace RE
 		[[nodiscard]] bhkPickData* ctor(CFilter a_filter, const NiPoint3& a_from, const NiPoint3& a_to)
 		{
 			using func_t = decltype(&bhkPickData::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(884870, 2192211) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(884870, 2192211) };  // VR: tested
 			return func(this, a_filter, a_from, a_to);
 		}
 

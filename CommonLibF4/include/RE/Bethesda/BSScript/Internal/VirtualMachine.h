@@ -343,7 +343,7 @@ namespace RE
 				[[nodiscard]] bool AttemptStackThaw(BSScript::Stack* a_stack)
 				{
 					using func_t = decltype(&VirtualMachine::AttemptStackThaw);
-					static REL::Relocation<func_t> func{ REL::RelocationID(428326, 2315248) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(428326, 2315248) };  // VR: tested
 					return func(this, a_stack);
 				}
 
@@ -353,7 +353,7 @@ namespace RE
 				[[nodiscard]] bool DispatchMethodCallImpl(const BSTSmartPointer<BSScript::Object>& a_self, const BSFixedString& a_function, const BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)>& a_arguments, const BSTSmartPointer<BSScript::IStackCallbackFunctor>& a_callback, bool a_flag)
 				{
 					using func_t = decltype(&VirtualMachine::DispatchMethodCallImpl);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1334919, 2315262) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1334919, 2315262) };  // VR: tested
 					return func(this, a_self, a_function, a_arguments, a_callback, a_flag);
 				}
 
@@ -364,7 +364,7 @@ namespace RE
 				[[nodiscard]] bool GetMethod(const BSTSmartPointer<BSScript::ObjectTypeInfo>& a_type, const BSFixedString& a_state, const BSFixedString& a_function, BSTSmartPointer<BSScript::ObjectTypeInfo>& a_owner, BSTSmartPointer<BSScript::IFunction>& a_result)
 				{
 					using func_t = decltype(&VirtualMachine::GetMethod);
-					static REL::Relocation<func_t> func{ REL::RelocationID(549268, 2315224) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(549268, 2315224) };  // VR: tested
 					return func(this, a_type, a_state, a_function, a_owner, a_result);
 				}
 
@@ -374,7 +374,7 @@ namespace RE
 				[[nodiscard]] bool GetProperty(const BSTSmartPointer<BSScript::ObjectTypeInfo>& a_type, const char* a_name, BSTSmartPointer<BSScript::ObjectTypeInfo>& a_owner, BSScript::PropertyTypeInfo& a_result)
 				{
 					using func_t = decltype(&VirtualMachine::GetProperty);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1201966, 2315222) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1201966, 2315222) };  // VR: tested
 					return func(this, a_type, a_name, a_owner, a_result);
 				}
 
@@ -384,7 +384,7 @@ namespace RE
 				[[nodiscard]] bool ProcessObjectCleanup(float a_budget, std::uint32_t& a_left)
 				{
 					using func_t = decltype(&VirtualMachine::ProcessObjectCleanup);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1111819, 2315241) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1111819, 2315241) };  // VR: tested
 					return func(this, a_budget, a_left);
 				}
 
@@ -394,7 +394,7 @@ namespace RE
 				[[nodiscard]] bool QueueFunctionCall(BSScript::Stack* a_stack, const BSTSmartPointer<BSScript::Internal::IFuncCallQuery>& a_query)
 				{
 					using func_t = decltype(&VirtualMachine::QueueFunctionCall);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1039670, 0) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1039670, 0) };  // VR: tested
 					return func(this, a_stack, a_query);
 				}
 
@@ -404,7 +404,7 @@ namespace RE
 				[[nodiscard]] bool QueueReturn(BSScript::Stack* a_stack)
 				{
 					using func_t = decltype(&VirtualMachine::QueueReturn);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1185086, 0) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1185086, 0) };  // VR: tested
 					return func(this, a_stack);
 				}
 
@@ -511,7 +511,7 @@ namespace RE
 			[[nodiscard]] inline bool ValidateSignatureAndFixupNones(const BSTSmartPointer<BSScript::IFunction>& a_function, BSScrapArray<BSScript::Variable>& a_arguments, const char* a_unk3, std::uint32_t a_stackID)
 			{
 				using func_t = decltype(&ValidateSignatureAndFixupNones);
-				static REL::Relocation<func_t> func{ REL::RelocationID(713830, 2315603) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(713830, 2315603) };  // VR: tested
 				return func(a_function, a_arguments, a_unk3, a_stackID);
 			}
 		}

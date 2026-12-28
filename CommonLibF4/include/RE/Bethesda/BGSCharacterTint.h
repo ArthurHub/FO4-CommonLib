@@ -272,7 +272,7 @@ namespace RE
 			void SetEntryData(BGSCharacterTint::Template::Groups& a_groups, std::uint16_t a_id, float a_value, std::uint32_t a_color)
 			{
 				using func_t = decltype(&Entries::SetEntryData);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1092649, 2196512) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1092649, 2196512) };  // VR: tested
 				return func(this, a_groups, a_id, a_value, a_color);
 			}
 

@@ -1498,7 +1498,7 @@ namespace RE
 			void SetCameraState(const CameraStateData* a_camera, const NiRect<float>* a_viewport, float a_minDepth, float a_maxDepth)
 			{
 				using func_t = decltype(&Renderer::SetCameraState);
-				static REL::Relocation<func_t> func{ REL::VariantID(1105256, 0, 0x1DAA860) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1105256, 0, 0x1DAA860) };  // VR: tested
 				return func(this, a_camera, a_viewport, a_minDepth, a_maxDepth);
 			}
 
@@ -1520,7 +1520,7 @@ namespace RE
 			static void SetupDynamicTriShape(BSDynamicTriShape* a_shape)
 			{
 				using func_t = decltype(&Renderer::SetupDynamicTriShape);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1DA7420) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1DA7420) };  // VR: tested
 				return func(a_shape);
 			}
 
@@ -1582,7 +1582,7 @@ namespace RE
 			void DoZPrePass(void* a_unk1, void* a_unk2, float a_1, float a_2, float a_3, float a_4)
 			{
 				using func_t = decltype(&Renderer::DoZPrePass);
-				static REL::Relocation<func_t> func{ REL::VariantID(1491502, 2276973, 0x1D955E0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1491502, 2276973, 0x1D955E0) };  // VR: tested
 				return func(this, a_unk1, a_unk2, a_1, a_2, a_3, a_4);
 			}
 
@@ -1593,7 +1593,7 @@ namespace RE
 			[[nodiscard]] static bool StreamingTextureUpgrade(void* a_unused, Texture* a_texture, std::uint32_t a_degradeLevel, bool a_force, Texture*& a_newTexture, BSTextureStreamer::ChunkDesc* a_chunks, BSTextureStreamer::ChunkReadDesc& a_read)
 			{
 				using func_t = decltype(&Renderer::StreamingTextureUpgrade);
-				static REL::Relocation<func_t> func{ REL::RelocationID(580617, 2277276) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(580617, 2277276) };  // VR: tested
 				return func(a_unused, a_texture, a_degradeLevel, a_force, a_newTexture, a_chunks, a_read);
 			}
 
@@ -2040,7 +2040,7 @@ namespace RE
 			[[nodiscard]] CameraStateData* FindCameraStateData(const NiCamera* a_camera, bool a_jitter)
 			{
 				using func_t = decltype(&State::FindCameraStateData);
-				static REL::Relocation<func_t> func{ REL::VariantID(279742, 0, 0x1DAAF30) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(279742, 0, 0x1DAAF30) };  // VR: tested
 				return func(this, a_camera, a_jitter);
 			}
 
@@ -2866,7 +2866,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::uint32_t& GetZPrePassDrawCount()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(844802, 2704458, 0x60F3D10) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(844802, 2704458, 0x60F3D10) };  // VR: tested
 			return *data;
 		}
 
@@ -3052,7 +3052,7 @@ namespace RE
 		inline void PackDynamicParticleData(std::uint32_t a_vertexCount, NiParticles* a_particles, void* a_dest)
 		{
 			using func_t = decltype(&PackDynamicParticleData);
-			static REL::Relocation<func_t> func{ REL::VariantID(854665, 2277107, 0x1DACD00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(854665, 2277107, 0x1DACD00) };  // VR: tested
 			return func(a_vertexCount, a_particles, a_dest);
 		}
 	}

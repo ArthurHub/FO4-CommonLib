@@ -372,7 +372,7 @@ namespace RE
 		void GenerateMultibounds(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&BGSAutoWater::GenerateMultibounds);
-			static REL::Relocation<func_t> func{ REL::RelocationID(442274, 2213814) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(442274, 2213814) };  // VR: tested
 			return func(this, a_cell);
 		}
 	};

@@ -479,7 +479,7 @@ namespace RE
 		[[nodiscard]] bool CheckSplitGroupForTarget(Actor& a_target)
 		{
 			using func_t = decltype(&CombatGroup::CheckSplitGroupForTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(693266, 2238110) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(693266, 2238110) };  // VR: tested
 			return func(this, a_target);
 		}
 

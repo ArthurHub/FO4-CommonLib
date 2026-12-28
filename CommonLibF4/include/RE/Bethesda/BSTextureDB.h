@@ -110,7 +110,7 @@ namespace RE
 		[[nodiscard]] static bool GetDBID(const char* a_path, BSResource::ID& a_id)
 		{
 			using func_t = decltype(&BSTextureDB::GetDBID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1500054, 2274880) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1500054, 2274880) };  // VR: tested
 			return func(a_path, a_id);
 		}
 	};

@@ -272,7 +272,7 @@ namespace RE
 		[[nodiscard]] bool ShouldOpenForRef(const ObjectRefHandle& a_ref)
 		{
 			using func_t = decltype(&HUDQuickContainerDataModel::ShouldOpenForRef);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xA94EA0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xA94EA0) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -283,7 +283,7 @@ namespace RE
 		void UpdateHUDModel()
 		{
 			using func_t = decltype(&HUDQuickContainerDataModel::UpdateHUDModel);
-			static REL::Relocation<func_t> func{ REL::VariantID(352670, 2221633, 0xA92290) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(352670, 2221633, 0xA92290) };  // VR: tested
 			return func(this);
 		}
 
@@ -540,7 +540,7 @@ namespace RE
 		[[nodiscard]] static bool HasRolloverValue(const void* a_captures)
 		{
 			using func_t = decltype(&HUDRolloverModel::HasRolloverValue);
-			static REL::Relocation<func_t> func{ REL::VariantID(428258, 0, 0xAC5C30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(428258, 0, 0xAC5C30) };  // VR: tested
 			return func(a_captures);
 		}
 
@@ -562,7 +562,7 @@ namespace RE
 		[[nodiscard]] static bool ShouldShowRollover(const void* a_conditions)
 		{
 			using func_t = decltype(&HUDRolloverModel::ShouldShowRollover);
-			static REL::Relocation<func_t> func{ REL::VariantID(827607, 2222147, 0xAC7F60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(827607, 2222147, 0xAC7F60) };  // VR: tested
 			return func(a_conditions);
 		}
 
@@ -1341,7 +1341,7 @@ namespace RE
 		void SetCompassMarkerData(HUDMarkerData& a_data)
 		{
 			using func_t = decltype(&HUDCompassMarker::SetCompassMarkerData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(756668, 2220221) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(756668, 2220221) };  // VR: tested
 			return func(this, a_data);
 		}
 
@@ -1927,7 +1927,7 @@ namespace RE
 		[[nodiscard]] bool CanDisplayXPChange(ExperienceModelData& a_data)
 		{
 			using func_t = decltype(&HUDNotificationsModel::CanDisplayXPChange);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1541491, 2221154) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1541491, 2221154) };  // VR: tested
 			return func(this, a_data);
 		}
 
@@ -1957,7 +1957,7 @@ namespace RE
 		[[nodiscard]] bool IsExperienceMeterReadyToShowSyncedXP(XPChangeData& a_data)
 		{
 			using func_t = decltype(&HUDNotificationsModel::IsExperienceMeterReadyToShowSyncedXP);
-			static REL::Relocation<func_t> func{ REL::RelocationID(170386, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(170386, 0) };  // VR: tested
 			return func(this, a_data);
 		}
 
@@ -1978,7 +1978,7 @@ namespace RE
 		void UpdateDisplayTimers(std::uint32_t a_minTime, std::uint32_t a_maxTime)
 		{
 			using func_t = decltype(&HUDNotificationsModel::UpdateDisplayTimers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(27517, 2221152) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(27517, 2221152) };  // VR: tested
 			return func(this, a_minTime, a_maxTime);
 		}
 
@@ -1988,7 +1988,7 @@ namespace RE
 		void UpdateExperienceMeter()
 		{
 			using func_t = decltype(&HUDNotificationsModel::UpdateExperienceMeter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1237281, 2221153) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1237281, 2221153) };  // VR: tested
 			return func(this);
 		}
 
@@ -2008,7 +2008,7 @@ namespace RE
 		void UpdateQuestVignette_QuestCompleted()
 		{
 			using func_t = decltype(&HUDNotificationsModel::UpdateQuestVignette_QuestCompleted);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1305825, 2221150) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1305825, 2221150) };  // VR: tested
 			return func(this);
 		}
 
