@@ -363,11 +363,11 @@ namespace RE
 				 * Looks a function up in a type and the types it extends, in a state and then outside of any. a_owner is the
 				 * type that has it.
 				 */
-				[[nodiscard]] bool GetMethod(const BSTSmartPointer<BSScript::ObjectTypeInfo>& a_type, const BSFixedString& a_state, const BSFixedString& a_function, BSTSmartPointer<BSScript::ObjectTypeInfo>& a_owner, BSTSmartPointer<BSScript::IFunction>& a_result)
+				[[nodiscard]] bool GetMethod(const BSTSmartPointer<BSScript::ObjectTypeInfo>& a_type, const BSFixedString& a_function, const BSFixedString& a_state, BSTSmartPointer<BSScript::ObjectTypeInfo>& a_owner, BSTSmartPointer<BSScript::IFunction>& a_result)
 				{
 					using func_t = decltype(&VirtualMachine::GetMethod);
 					static REL::Relocation<func_t> func{ REL::RelocationID(549268, 2315224) };  // VR: tested
-					return func(this, a_type, a_state, a_function, a_owner, a_result);
+					return func(this, a_type, a_function, a_state, a_owner, a_result);
 				}
 
 				/**
