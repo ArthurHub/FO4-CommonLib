@@ -12,10 +12,12 @@
 namespace RE
 {
 	struct GroupBatch;
+	struct GroupBatchState;
 
 	struct BSShaderProperty;
 	class BSLight;
 	class BSRenderPass;
+	class NiCamera;
 	class ShadowSceneNode;
 
 	namespace BSGraphics
@@ -157,13 +159,15 @@ namespace RE
 		}
 
 		/**
-		 * Makes the batch of a group whose passes are drawn in their sorted order. a_batch gets it, and the caller
-		 * owns it. FO4VR only; the name is ours.
+		 * Makes the batch of a group whose passes are drawn in their sorted order, with a copy of a_state. a_batch
+		 * gets it, and the caller owns it. FO4VR only; the name is ours.
+		 *
+		 * RETYPED: a_state was a BSShaderUtil::SceneRenderState*.
 		 */
-		[[nodiscard]] GroupBatch** MakeSortedGroupBatch(GroupBatch** a_batch, std::uint8_t a_group, BSShaderUtil::SceneRenderState* a_state)
+		[[nodiscard]] GroupBatch** MakeSortedGroupBatch(GroupBatch** a_batch, std::uint8_t a_group, GroupBatchState* a_state)
 		{
 			using func_t = decltype(&BSShaderAccumulator::MakeSortedGroupBatch);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281DF50) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281DF50) };  // VR: checked
 			return func(this, a_batch, a_group, a_state);
 		}
 
@@ -390,13 +394,15 @@ namespace RE
 		}
 
 		/**
-		 * Makes the batch of a group whose passes are drawn in their sorted order. a_batch gets it, and the caller
-		 * owns it. FO4VR only; the name is ours.
+		 * Makes the batch of a group whose passes are drawn in their sorted order, with a copy of a_state. a_batch
+		 * gets it, and the caller owns it. FO4VR only; the name is ours.
+		 *
+		 * RETYPED: a_state was a BSShaderUtil::SceneRenderState*.
 		 */
-		[[nodiscard]] GroupBatch** MakeSortedGroupBatch(GroupBatch** a_batch, std::uint8_t a_group, BSShaderUtil::SceneRenderState* a_state)
+		[[nodiscard]] GroupBatch** MakeSortedGroupBatch(GroupBatch** a_batch, std::uint8_t a_group, GroupBatchState* a_state)
 		{
 			using func_t = decltype(&BSShaderAccumulator::MakeSortedGroupBatch);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281DF50) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281DF50) };  // VR: checked
 			return func(this, a_batch, a_group, a_state);
 		}
 
@@ -467,6 +473,39 @@ namespace RE
 #endif
 
 	/**
+	 * What the passes of a GroupBatch are recorded with: the camera and the accumulator they belong to. The game makes one on its
+	 * stack, and each batch keeps a copy. FO4VR only; it is not a BSShaderUtil::SceneRenderState. The name is ours.
+	 */
+	struct alignas(0x10) GroupBatchState
+	{
+	public:
+		/**
+		 * The game's constructor: the state for what a_accumulator holds, seen by a_camera. FO4VR only.
+		 */
+		GroupBatchState(NiCamera* a_camera, BSShaderAccumulator* a_accumulator)
+		{
+			using func_t = GroupBatchState* (*)(GroupBatchState*, NiCamera*, BSShaderAccumulator*);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2813060) };  // VR: checked
+			func(this, a_camera, a_accumulator);
+		}
+
+		// members
+		void*                unk000;         // 000
+		BSShaderAccumulator* accumulator;    // 008
+		float                unk010[3];      // 010
+		std::uint32_t        unk01C;         // 01C
+		std::uint32_t        unk020;         // 020
+		std::uint32_t        unk024[2];      // 024
+		std::uint8_t         unk02C[0x220];  // 02C
+		bool                 alphaBlend;     // 24C - QueueGroup's third argument
+		std::uint8_t         pad24D[3];      // 24D
+		std::uint8_t         unk250[0x170];  // 250 - 16-byte vectors at first, so the state has to be aligned
+		NiCamera*            camera;         // 3C0
+		bool                 unk3C8;         // 3C8
+	};
+	static_assert(sizeof(GroupBatchState) == 0x3D0);
+
+	/**
 	 * The recorded draw of a group's passes: FO4VR records them in jobs and plays them back in the frame's draw. The
 	 * name is ours.
 	 */
@@ -506,13 +545,13 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t   unk000[0x3D0];   // 000
-		BSRenderPass** passes;          // 3D0
-		std::uint8_t   unk3D8[0x48];    // 3D8
-		void**         commandBuffers;  // 420 - one for each pass, null while it isn't recorded
-		std::uint8_t   unk428[0x18];    // 428
-		void*          job;             // 440 - what WaitForPackets waits for
-		std::uint8_t   unk448[0x38];    // 448
+		GroupBatchState state;           // 000
+		BSRenderPass**  passes;          // 3D0
+		std::uint8_t    unk3D8[0x48];    // 3D8
+		void**          commandBuffers;  // 420 - one for each pass, null while it isn't recorded
+		std::uint8_t    unk428[0x18];    // 428
+		void*           job;             // 440 - what WaitForPackets waits for
+		std::uint8_t    unk448[0x38];    // 448
 	};
 	static_assert(sizeof(GroupBatch) == 0x480);
 
@@ -524,13 +563,16 @@ namespace RE
 	{
 	public:
 		/**
-		 * Makes the batch of a group and hands it to the thread that draws. It frees a_state, which has to come from
-		 * the game's heap. An empty group does nothing, and a_state stays the caller's. FO4VR only; the name is ours.
+		 * Makes the batch of a group of a_state's accumulator and hands it to the thread that draws. The batch copies
+		 * a_state, which stays the caller's; its alphaBlend is set to a_alphaBlend first. An empty group does nothing.
+		 * FO4VR only; the name is ours.
+		 *
+		 * RETYPED: a_state was a BSShaderUtil::SceneRenderState*.
 		 */
-		void QueueGroup(std::uint8_t a_group, BSShaderUtil::SceneRenderState* a_state, bool a_alphaBlend)
+		void QueueGroup(std::uint8_t a_group, GroupBatchState* a_state, bool a_alphaBlend)
 		{
 			using func_t = decltype(&GroupBatchQueue::QueueGroup);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC680) };  // VR: tested
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC680) };  // VR: checked
 			return func(this, a_group, a_state, a_alphaBlend);
 		}
 	};

@@ -38,7 +38,8 @@ namespace RE
 
 		// add
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-		// a_state is the draw state of the thread: it keeps the shader (38), the technique (40) and the material (48) set up
+		// a_state is the scene's BSShaderUtil::SceneRenderState, which keeps the shader, the technique and the material that are set
+		// up. Only 02 and 03 record a batch and get its GroupBatchState instead
 		virtual void* unk02([[maybe_unused]] BSRenderPass* a_pass, [[maybe_unused]] void* a_state) { return nullptr; }                // 02 - makes the pass's command buffer
 		virtual void  unk03(BSRenderPass* a_pass, void* a_commandBuffer, void* a_state);                                              // 03
 		virtual bool  SetupTechnique(std::uint32_t a_currentPass, void* a_state) = 0;                                                 // 04
