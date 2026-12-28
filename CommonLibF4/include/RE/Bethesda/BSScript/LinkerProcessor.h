@@ -30,6 +30,17 @@ namespace RE
 			virtual void              SetLoader(ILoader* a_loader) override;               // 02 - { loader = a_loader; }
 			virtual bool              Process(const BSFixedString& a_className) override;  // 03
 
+			/**
+			 * The type a compiled script names as a_name ("int", a script, a struct, each also as an array). False when there is none,
+			 * or when that script failed to link.
+			 */
+			bool ConvertVariableType(const BSFixedString& a_name, TypeInfo& a_type)
+			{
+				using func_t = decltype(&LinkerProcessor::ConvertVariableType);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1067614, 2316087) };  // VR: checked
+				return func(this, a_name, a_type);
+			}
+
 			// members
 			Internal::VirtualMachine* virtualMachine;  // 08  //size 0x8
 			ErrorLogger*              errorLogger;     // 10  //size 0x8

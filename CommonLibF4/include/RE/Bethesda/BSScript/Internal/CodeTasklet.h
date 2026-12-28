@@ -104,6 +104,57 @@ namespace RE
 					return func(this, a_reader);
 				}
 
+				/**
+				 * Runs the stack's instructions until the function ends, waits or has used up its share, then says so to the VM.
+				 */
+				void Process()
+				{
+					using func_t = decltype(&CodeTasklet::Process);
+					static REL::Relocation<func_t> func{ REL::RelocationID(614585, 2315660) };  // VR: checked
+					return func(this);
+				}
+
+				/**
+				 * Ends the function the tasklet runs, with a_result. True when the caller goes on in this tasklet, with a_reader at its next
+				 * instruction. 1.10.984 and later have it inlined in Process: a hook on it sees nothing there.
+				 */
+				bool ReturnFromFunction(const Variable& a_result, BSBitReader& a_reader)
+				{
+					using func_t = decltype(&CodeTasklet::ReturnFromFunction);
+					static REL::Relocation<func_t> func{ REL::RelocationID(891214, 2315661) };  // VR: checked
+					return func(this, a_result, a_reader);
+				}
+
+				/**
+				 * Runs the instruction that makes an array; more than 128 elements are an error.
+				 */
+				void HandleArrayCreate(BSBitReader& a_reader)
+				{
+					using func_t = decltype(&CodeTasklet::HandleArrayCreate);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1337567, 2315689) };  // VR: checked
+					return func(this, a_reader);
+				}
+
+				/**
+				 * Runs the instruction that adds a value once or more at an array's end; more than 128 elements are an error.
+				 */
+				void HandleArrayAddElements(BSBitReader& a_reader)
+				{
+					using func_t = decltype(&CodeTasklet::HandleArrayAddElements);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1553607, 2315695) };  // VR: checked
+					return func(this, a_reader);
+				}
+
+				/**
+				 * Runs the instruction that puts an element into an array at an index; more than 128 elements are an error.
+				 */
+				void HandleArrayInsertElement(BSBitReader& a_reader)
+				{
+					using func_t = decltype(&CodeTasklet::HandleArrayInsertElement);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1311834, 2315696) };  // VR: checked
+					return func(this, a_reader);
+				}
+
 				// members
 				Stack*                                    stack;                    // 10
 				VirtualMachine*                           vm;                       // 18

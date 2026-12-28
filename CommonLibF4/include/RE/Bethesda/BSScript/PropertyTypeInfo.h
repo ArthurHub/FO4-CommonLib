@@ -17,6 +17,26 @@ namespace RE
 			{
 			};
 
+			/**
+			 * The function that reads the property. An auto property gets one made; a_function stays as it is when there is neither.
+			 */
+			void GetGetFunction(BSTSmartPointer<IFunction>& a_function)
+			{
+				using func_t = decltype(&PropertyTypeInfo::GetGetFunction);
+				static REL::Relocation<func_t> func{ REL::RelocationID(796559, 2315611) };  // VR: checked
+				return func(this, a_function);
+			}
+
+			/**
+			 * The function that writes the property. An auto property gets one made; a_function stays as it is when there is neither.
+			 */
+			void GetSetFunction(BSTSmartPointer<IFunction>& a_function)
+			{
+				using func_t = decltype(&PropertyTypeInfo::GetSetFunction);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1393798, 2315612) };  // VR: checked
+				return func(this, a_function);
+			}
+
 			// members
 			BSFixedString                            parentObjName;  // 00
 			BSFixedString                            propertyName;   // 08

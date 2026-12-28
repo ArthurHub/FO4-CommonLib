@@ -13,6 +13,8 @@
 
 namespace RE
 {
+	class BSStorage;
+
 	namespace BSScript
 	{
 		namespace Internal
@@ -38,6 +40,18 @@ namespace RE
 				class StringTableScrapPage
 				{
 				public:
+					/**
+					 * Reads a string of a_length bytes to the page's free part and points a_entry at it. False when the storage can't be read.
+					 * It doesn't check that the page has the room. 1.10.984 and later have it inlined where the table is read: a hook on it
+					 * sees nothing there.
+					 */
+					bool ReadStringIntoBuffer(BSStorage& a_storage, std::uint32_t a_length, StringEntry& a_entry)
+					{
+						using func_t = decltype(&StringTableScrapPage::ReadStringIntoBuffer);
+						static REL::Relocation<func_t> func{ REL::RelocationID(1442270, 2314798) };  // VR: checked
+						return func(this, a_storage, a_length, a_entry);
+					}
+
 					// members
 					char              buffer[0x1000];  // 0000
 					char*             curr;            // 1000

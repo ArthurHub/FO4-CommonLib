@@ -21,6 +21,7 @@
 #include "RE/Bethesda/BSScript/Object.h"
 #include "RE/Bethesda/BSScript/ObjectTypeInfo.h"
 #include "RE/Bethesda/BSScript/PropertyTypeInfo.h"
+#include "RE/Bethesda/BSScript/Stack.h"
 #include "RE/Bethesda/BSScript/Variable.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTFreeList.h"
@@ -306,8 +307,9 @@ namespace RE
 				}
 
 				/**
-				 * Starts the call a_query describes on a_stack: checks the arguments, pushes the frame, runs a native function at once. The
-				 * result says how it went. Hook it to see or stop a script call.
+				 * Starts the call a_query describes on a_stack: checks the arguments, pushes the frame, runs a native function at once. 0:
+				 * a script function was set up; 1: the call is over and the caller goes on; 2: the caller stops, as its stack was queued,
+				 * suspended or waits. Hook it to see or stop a script call.
 				 */
 				std::uint32_t AttemptFunctionCall(Stack* a_stack, const BSTSmartPointer<IFuncCallQuery>& a_query, bool a_fromTasklet)
 				{
@@ -389,23 +391,137 @@ namespace RE
 				}
 
 				/**
-				 * Queues a call a stack makes. 1.10.984 and later have it inlined.
+				 * Queues a call a stack makes.
 				 */
 				[[nodiscard]] bool QueueFunctionCall(BSScript::Stack* a_stack, const BSTSmartPointer<BSScript::Internal::IFuncCallQuery>& a_query)
 				{
 					using func_t = decltype(&VirtualMachine::QueueFunctionCall);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1039670, 0) };  // VR: tested
+					static REL::Relocation<func_t> func{ REL::RelocationID(1039670, 2315226) };  // VR: tested
 					return func(this, a_stack, a_query);
 				}
 
 				/**
-				 * Queues the end of the function a stack runs. 1.10.984 and later have it inlined.
+				 * Queues the end of the function a stack runs.
 				 */
 				[[nodiscard]] bool QueueReturn(BSScript::Stack* a_stack)
 				{
 					using func_t = decltype(&VirtualMachine::QueueReturn);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1185086, 0) };  // VR: tested
+					static REL::Relocation<func_t> func{ REL::RelocationID(1185086, 2315227) };  // VR: tested
 					return func(this, a_stack);
+				}
+
+				/**
+				 * Gives a_stack a tasklet, or takes the one it has, and puts it in the list of what runs next (PushTask). Always true.
+				 */
+				bool StartScriptExecution(BSScript::Stack* a_stack)
+				{
+					using func_t = decltype(&VirtualMachine::StartScriptExecution);
+					static REL::Relocation<func_t> func{ REL::RelocationID(370149, 2315230) };  // VR: checked
+					return func(this, a_stack);
+				}
+
+				/**
+				 * Ends the function a_stack runs. True means the function that called it goes on in the same tasklet; else the stack is
+				 * suspended, or finished when that was its last frame.
+				 */
+				bool AttemptFunctionReturn(BSScript::Stack* a_stack, bool a_popFrame, bool a_fromTasklet)
+				{
+					using func_t = decltype(&VirtualMachine::AttemptFunctionReturn);
+					static REL::Relocation<func_t> func{ REL::RelocationID(4306, 2315232) };  // VR: checked
+					return func(this, a_stack, a_popFrame, a_fromTasklet);
+				}
+
+				/**
+				 * One frame's stacks that wait to go on, for up to a_budget milliseconds: frozen ones, latent functions that ended, then the
+				 * queue. a_waitingStacks gets how many the queues held.
+				 */
+				void ProcessResumeQueue(float a_budget, std::uint32_t& a_waitingStacks)
+				{
+					using func_t = decltype(&VirtualMachine::ProcessResumeQueue);
+					static REL::Relocation<func_t> func{ REL::RelocationID(464818, 2315238) };  // VR: checked
+					return func(this, a_budget, a_waitingStacks);
+				}
+
+				/**
+				 * Queues a_stack for a later frame, with the call it wants to make or none. Always true.
+				 */
+				bool SuspendStack(BSScript::Stack* a_stack, const BSTSmartPointer<BSScript::Internal::IFuncCallQuery>& a_query)
+				{
+					using func_t = decltype(&VirtualMachine::SuspendStack);
+					static REL::Relocation<func_t> func{ REL::RelocationID(1292242, 2315249) };  // VR: checked
+					return func(this, a_stack, a_query);
+				}
+
+				/**
+				 * Takes the next stack that waits to go on, from the queue or its overflow. False when there is none.
+				 */
+				[[nodiscard]] bool PopNextStackToResume(BSScript::Internal::SuspendedStack& a_stack)
+				{
+					using func_t = decltype(&VirtualMachine::PopNextStackToResume);
+					static REL::Relocation<func_t> func{ REL::RelocationID(121235, 2315250) };  // VR: checked
+					return func(this, a_stack);
+				}
+
+				/**
+				 * A new, empty stack with a free ID, among the running ones. a_callback gets its result; a_objToUnbind is unbound when it
+				 * ends.
+				 */
+				void CreateStack(BSScript::Stack::StackType a_type, const BSTSmartPointer<BSScript::IStackCallbackFunctor>& a_callback, const BSTSmartPointer<BSScript::Object>& a_objToUnbind, BSTSmartPointer<BSScript::Stack>& a_stack)
+				{
+					using func_t = decltype(&VirtualMachine::CreateStack);
+					static REL::Relocation<func_t> func{ REL::RelocationID(107558, 2315251) };  // VR: checked
+					return func(this, a_type, a_callback, a_objToUnbind, a_stack);
+				}
+
+				/**
+				 * Takes a stack that has ended out of the running ones, which frees it unless something else holds it.
+				 */
+				void CleanUpStack(BSScript::Stack* a_stack)
+				{
+					using func_t = decltype(&VirtualMachine::CleanUpStack);
+					static REL::Relocation<func_t> func{ REL::RelocationID(38511, 2315254) };  // VR: checked
+					return func(this, a_stack);
+				}
+
+				/**
+				 * Runs a new script object's OnInit on a stack of its own. An object without the event is only marked as initialized.
+				 */
+				void CallOnInit(const BSTSmartPointer<BSScript::Object>& a_object)
+				{
+					using func_t = decltype(&VirtualMachine::CallOnInit);
+					static REL::Relocation<func_t> func{ REL::RelocationID(888703, 2315256) };  // VR: checked
+					return func(this, a_object);
+				}
+
+				/**
+				 * Takes the next call or return other threads have queued, from the queue or its overflow. False when there is none.
+				 */
+				[[nodiscard]] bool PopNextFunctionMessage(BSScript::Internal::FunctionMessage& a_message)
+				{
+					using func_t = decltype(&VirtualMachine::PopNextFunctionMessage);
+					static REL::Relocation<func_t> func{ REL::RelocationID(153591, 2315260) };  // VR: checked
+					return func(this, a_message);
+				}
+
+				/**
+				 * Puts a tasklet in the list the next frame's tasks are made of (vmTasks).
+				 */
+				void PushTask(BSScript::Internal::CodeTasklet* a_tasklet)
+				{
+					using func_t = decltype(&VirtualMachine::PushTask);
+					static REL::Relocation<func_t> func{ REL::RelocationID(497808, 2315569) };  // VR: checked
+					return func(this, a_tasklet);
+				}
+
+				/**
+				 * What SaveGame does first: it cleans up what nothing uses, then collects the strings and types of every object, stack and
+				 * message for the save's tables.
+				 */
+				void PreSave()
+				{
+					using func_t = decltype(&VirtualMachine::PreSave);
+					static REL::Relocation<func_t> func{ REL::VariantID(0, 2315264, 0x2712590) };  // VR: checked
+					return func(this);
 				}
 
 				// members
@@ -514,6 +630,16 @@ namespace RE
 				static REL::Relocation<func_t> func{ REL::RelocationID(713830, 2315603) };  // VR: tested
 				return func(a_function, a_arguments, a_errors, a_stackID);
 			}
+		}
+
+		/**
+		 * Makes the script VM and gives it with two of its interfaces. GameVM's constructor calls it, once.
+		 */
+		inline bool CreateVirtualMachine(BSTSmartPointer<IVirtualMachine>& a_vm, IVMSaveLoadInterface*& a_saveLoad, IVMDebugInterface*& a_debug, ErrorLogger& a_logger, IMemoryPagePolicy& a_pagePolicy, IObjectHandlePolicy& a_handlePolicy, ObjectBindPolicy& a_bindPolicy, IClientVM& a_client, IStackCallbackSaveInterface& a_callbackSaver, IProfilePolicy* a_profilePolicy, ISavePatcherInterface& a_savePatcher)
+		{
+			using func_t = decltype(&CreateVirtualMachine);
+			static REL::Relocation<func_t> func{ REL::RelocationID(424587, 2314605) };  // VR: checked
+			return func(a_vm, a_saveLoad, a_debug, a_logger, a_pagePolicy, a_handlePolicy, a_bindPolicy, a_client, a_callbackSaver, a_profilePolicy, a_savePatcher);
 		}
 	}
 }

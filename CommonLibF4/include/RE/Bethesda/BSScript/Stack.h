@@ -22,14 +22,17 @@ namespace RE
 	namespace BSScript
 	{
 		class ErrorLogger;
+		class IFunction;
 		class IProfilePolicy;
 		class IStackCallbackFunctor;
 		class MemoryPage;  // stub
 		class Object;
+		class ObjectTypeInfo;
 		class StackFrame;
 		class Variable;
 
 		struct IMemoryPagePolicy;
+		struct IVMObjectBindInterface;
 
 		namespace Internal
 		{
@@ -114,6 +117,36 @@ namespace RE
 				using func_t = decltype(&Stack::DumpBaseDebugInfo);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1441781, 2314695) };  // VR: tested
 				return func(this, a_logger);
+			}
+
+			/**
+			 * Destroys the variables of the frame on top and makes the one below it the top. False without a frame.
+			 */
+			bool PopFrame()
+			{
+				using func_t = decltype(&Stack::PopFrame);
+				static REL::Relocation<func_t> func{ REL::RelocationID(872902, 2314677) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * Puts a frame for a_function on the stack, with room for its variables, and moves the arguments into it.
+			 */
+			[[nodiscard]] IMemoryPagePolicy::AllocationStatus PushFrame(const BSTSmartPointer<IFunction>& a_function, const BSTSmartPointer<ObjectTypeInfo>& a_objectType, Variable& a_self, BSScrapArray<Variable>& a_arguments)
+			{
+				using func_t = decltype(&Stack::PushFrame);
+				static REL::Relocation<func_t> func{ REL::RelocationID(845514, 2314678) };  // VR: checked
+				return func(this, a_function, a_objectType, a_self, a_arguments);
+			}
+
+			/**
+			 * Sets the state. kFinished also hands the result to the callback and unbinds objToUnbind.
+			 */
+			void SetState(State a_state, IVMObjectBindInterface& a_bindInterface)
+			{
+				using func_t = decltype(&Stack::SetState);
+				static REL::Relocation<func_t> func{ REL::RelocationID(738806, 2314679) };  // VR: checked
+				return func(this, a_state, a_bindInterface);
 			}
 
 			// members

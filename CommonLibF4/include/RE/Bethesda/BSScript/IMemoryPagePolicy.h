@@ -23,7 +23,12 @@ namespace RE
 			static constexpr auto RTTI{ RTTI::BSScript__IMemoryPagePolicy };
 			static constexpr auto VTABLE{ VTABLE::BSScript__IMemoryPagePolicy };
 
-			enum class AllocationStatus;
+			enum class AllocationStatus
+			{
+				kSucceeded,
+				kFailed,
+				kOutOfMemory  // the stack waits for memory (Stack::State::kWaitingOnMemory)
+			};
 			enum class NewPageStrategy;
 
 			virtual ~IMemoryPagePolicy() = default;  // 00
