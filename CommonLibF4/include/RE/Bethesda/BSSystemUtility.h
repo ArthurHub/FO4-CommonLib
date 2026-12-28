@@ -62,6 +62,24 @@ namespace RE
 		virtual void Unk_07();                                      // 07
 		virtual void Unk_08();                                      // 08
 
+		using DLCAppFound_t = void(const char*);
+
+		/**
+		 * The Steam app IDs of the DLC that Steam has installed, as text. Null before 1.11, which has no such list.
+		 */
+		[[nodiscard]] BSTArray<BSFixedString>* GetInstalledDLCApps() noexcept
+		{
+			return REL::Module::IsAE() ? &REL::RelocateMember<BSTArray<BSFixedString>>(this, 0x6E0) : nullptr;
+		}
+
+		/**
+		 * Called with each app ID that is new in GetInstalledDLCApps. Null before 1.11.
+		 */
+		[[nodiscard]] DLCAppFound_t** GetDLCAppFoundCallback() noexcept
+		{
+			return REL::Module::IsAE() ? &REL::RelocateMember<DLCAppFound_t*>(this, 0x6F8) : nullptr;
+		}
+
 		// members
 		bool                           bootCheck;                     // 08
 		bool                           isActive;                      // 09
@@ -169,12 +187,41 @@ namespace RE
 			return func();
 		}
 
+		/**
+		 * Whether the game's window has lost the focus. At BC, on 1.11 at C4.
+		 */
+		[[nodiscard]] bool& GetLostFocus() noexcept
+		{
+			return REL::RelocateMember<bool>(this, REL::Module::IsAE() ? 0xC4 : 0xBC);
+		}
+
+		/**
+		 * Set once the platform asks the game to quit: the main loop, the loading screen and
+		 * IOManager::LoadQueuedPriority stop at it. At BD, on 1.11 at C5.
+		 */
+		[[nodiscard]] bool& GetQuitRequested() noexcept
+		{
+			return REL::RelocateMember<bool>(this, REL::Module::IsAE() ? 0xC5 : 0xBD);
+		}
+
+		/**
+		 * Whether a user has started the game (the main menu's "press a button"); the pause menu clears it when the user signs
+		 * out. At E4, on 1.10.984 at 108, on 1.11 at 110.
+		 */
+		[[nodiscard]] bool& GetUserEngaged() noexcept
+		{
+			return REL::RelocateMember<bool>(this, REL::Module::IsAE() ? 0x110 : REL::Module::IsNG() ? 0x108 :
+																									   0xE4);
+		}
+
 		// members
-		char         titleName[0x80];        // 08 - empty: the game gives Initialize none
-		const void*  titleNetworkID;         // 88
-		const void*  titleNetworkSignature;  // 90
-		void*        eventCallback;          // 98 - called with the notification
-		std::uint8_t unkA0[0x48];            // A0 - in another order on 1.10.984 and later
+		char          titleName[0x80];         // 08 - empty: the game gives Initialize none
+		const void*   titleNetworkID;          // 88
+		const void*   titleNetworkSignature;   // 90
+		void*         eventCallback;           // 98 - called with the notification
+		std::uint64_t unkA0;                   // A0
+		void*         authenticationCallback;  // A8 - called with a byte once the platform answered a request for the user's ticket
+		std::uint8_t  unkB0[0x38];             // B0 - in another order on 1.10.984 and later: use the getters
 	};
 	static_assert(sizeof(BSSystemUtility) == 0xE8);
 

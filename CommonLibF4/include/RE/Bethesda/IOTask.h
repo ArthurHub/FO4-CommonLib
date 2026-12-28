@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -9,6 +10,8 @@
 
 namespace RE
 {
+	class IOManagerThread;
+
 	class BGSLocation;
 	class BSFaceGenNiNode;
 	class BSGameSound;
@@ -121,8 +124,10 @@ namespace RE
 	static_assert(sizeof(QueuedFile) == 0x60);
 
 	/**
-	 * The game's IO manager: the queues of IOTasks its background threads run. Its layout isn't mapped: 0x1480 bytes
-	 * on 1.10.163 (the flat size here), 0x1500 on 1.10.984 and later, 0x1300 on VR, as the game allocates it.
+	 * The game's IO manager: the queues of IOTasks its background thread runs. It is 0x1480 bytes on 1.10.163 (the flat
+	 * size here), 0x1500 on 1.10.984 and later and 0x1300 on VR, as the game allocates it. What differs is its base, the
+	 * event sources and the queue of tasks that wait for their PostProcess; the members behind that are the same on every
+	 * version, so they are reached through getters that know where they start.
 	 */
 	class IOManager
 	{
@@ -186,6 +191,84 @@ namespace RE
 			return func(this, a_task);
 		}
 
+		using ExternalCount_t = std::uint32_t();
+		using LoadProgress_t = void(float);
+
+		// how many numbers GetBucketCounts has
+		static constexpr std::uint32_t kBucketCount = 30;
+
+		/**
+		 * How many tasks have run and wait for their PostProcess on the main thread (UpdateQueue).
+		 */
+		[[nodiscard]] std::uint32_t GetPostProcessCount() const noexcept { return REL::RelocateMember<const std::uint32_t>(this, TailOffset() - 0x24); }
+
+		/**
+		 * The background thread that runs the tasks.
+		 */
+		[[nodiscard]] IOManagerThread*& GetThread() noexcept { return REL::RelocateMember<IOManagerThread*>(this, TailOffset() + 0x40); }
+
+		/**
+		 * How many tasks wait for the thread, by urgency: kBucketCount numbers, five for each priority, a task's is
+		 * its key's top byte times five plus the byte below it.
+		 */
+		[[nodiscard]] std::int32_t* GetBucketCounts() const noexcept { return REL::RelocateMember<std::int32_t* const>(this, TailOffset() + 0x48); }
+
+		/**
+		 * The root of the tree of waiting tasks, ordered by key (IOTask::left and right). Its lock is GetScheduleLock.
+		 */
+		[[nodiscard]] IOTask*& GetScheduleRoot() noexcept { return REL::RelocateMember<IOTask*>(this, TailOffset() + 0x50); }
+
+		/**
+		 * The waiting task with the lowest key, which runs next.
+		 */
+		[[nodiscard]] IOTask*& GetNextScheduled() noexcept { return REL::RelocateMember<IOTask*>(this, TailOffset() + 0x58); }
+
+		/**
+		 * What else has work to load: the game's callback, whose count LoadQueuedPriority adds to the tasks'. Null without one.
+		 */
+		[[nodiscard]] ExternalCount_t*& GetExternalCountCallback() noexcept { return REL::RelocateMember<ExternalCount_t*>(this, TailOffset() + 0x68); }
+
+		/**
+		 * Called by LoadQueuedPriority with how much of its work is done, in percent, up to 100 at its end. Null without one.
+		 */
+		[[nodiscard]] LoadProgress_t*& GetLoadProgressCallback() noexcept { return REL::RelocateMember<LoadProgress_t*>(this, TailOffset() + 0x80); }
+
+		/**
+		 * The Windows ID of the background thread.
+		 */
+		[[nodiscard]] std::uint32_t& GetThreadID() noexcept { return REL::RelocateMember<std::uint32_t>(this, TailOffset() + 0xA0); }
+
+		/**
+		 * The IO_TASK_PRIORITY LoadQueuedPriority is loading; 6 when it isn't, 7 to make it return at once.
+		 */
+		[[nodiscard]] std::int32_t& GetLoadingPriority() noexcept { return REL::RelocateMember<std::int32_t>(this, TailOffset() + 0xA4); }
+
+		/**
+		 * How many tasks wait for the thread or run on it: AddTask adds one, the end of its work or a cancel takes it away.
+		 */
+		[[nodiscard]] std::uint32_t GetQueuedCount() const noexcept { return REL::RelocateMember<const std::uint32_t>(this, TailOffset() + 0xB0); }
+
+		/**
+		 * The lock of the tree of waiting tasks: the number of readers, with the top bit set by a writer.
+		 */
+		[[nodiscard]] std::uint32_t& GetScheduleLock() noexcept { return REL::RelocateMember<std::uint32_t>(this, TailOffset() + 0xB4); }
+
+		/**
+		 * Whether Pause stopped the manager's thread.
+		 */
+		[[nodiscard]] bool IsPaused() const noexcept { return REL::RelocateMember<const bool>(this, TailOffset() + 0xB8); }
+
+	private:
+		/**
+		 * Where the members behind the manager's base start: 1380 on 1.10.163, 1400 on 1.10.984 and later, 1240 on VR.
+		 */
+		[[nodiscard]] static std::ptrdiff_t TailOffset() noexcept
+		{
+			return REL::Module::IsVR() ? 0x1240 : REL::Module::IsNG() ? 0x1400 :
+			                                                            0x1380;
+		}
+
+	public:
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		alignas(8) std::byte unk0000[0x1300];  // 0000 (its vtable pointer at 0000)
