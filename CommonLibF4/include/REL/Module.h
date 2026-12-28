@@ -10,6 +10,10 @@ namespace REL
 	 * and IDDB has every ID at offset 0, so an address resolves, and using it is an access violation.
 	 * It is false in src/REL/NoGame.cpp, alone in that file so the linker takes it from the library only when the
 	 * executable does not define it. An executable of unit tests defines it true in one of its own sources.
+	 *
+	 * Such a process pretends to be the game version its environment names in COMMONLIB_NO_GAME_VERSION ("1.11.240"),
+	 * one of a runtime the build has, for as long as it runs. Without the variable it is VR where the build has it, else
+	 * the oldest flat game it has, whose offsets the members are declared at.
 	 */
 	extern const bool NO_GAME;
 
@@ -129,6 +133,9 @@ namespace REL
 	private:
 		Module();
 		~Module() noexcept = default;
+
+		[[nodiscard]] static Runtime runtime_of(const Version& a_version) noexcept;
+		[[nodiscard]] static Version no_game_version();
 
 		void load_segments();
 		void load_version();

@@ -211,11 +211,35 @@ if(BUILD_TESTS)
 		Catch2::Catch2WithMain
 	)
 
+	target_include_directories("${PROJECT_NAME}Tests" PRIVATE tests)
+
 	target_precompile_headers(
 		"${PROJECT_NAME}Tests"
 		PRIVATE
 		include/F4SE/Impl/PCH.h
 	)
 
-	catch_discover_tests("${PROJECT_NAME}Tests" PROPERTIES TIMEOUT 60)
+	# The suite runs once as each runtime of the build, every test in a process that pretends to be that game (REL::NO_GAME).
+	# --name also tells the lists of discovered tests apart: Catch2 names their files after the arguments.
+	set(TEST_VERSIONS "")
+	if(ENABLE_FALLOUT_F4)
+		list(APPEND TEST_VERSIONS 1.10.163)
+	endif()
+	if(ENABLE_FALLOUT_NG)
+		list(APPEND TEST_VERSIONS 1.10.984)
+	endif()
+	if(ENABLE_FALLOUT_AE)
+		list(APPEND TEST_VERSIONS 1.11.240)
+	endif()
+	if(ENABLE_FALLOUT_VR)
+		list(APPEND TEST_VERSIONS 1.2.72)
+	endif()
+	foreach(version IN LISTS TEST_VERSIONS)
+		catch_discover_tests(
+			"${PROJECT_NAME}Tests"
+			TEST_PREFIX "${version}/"
+			EXTRA_ARGS --name "${version}"
+			PROPERTIES TIMEOUT 60 ENVIRONMENT "COMMONLIB_NO_GAME_VERSION=${version}"
+		)
+	endforeach()
 endif()

@@ -21,7 +21,8 @@ The `ENABLE_FALLOUT_*` options pick the runtimes a build supports:
   and only the accessors that switch at runtime (`GetRuntimeData`, `RelocateMember`) read the right field on both.
 
 
-The unit tests, in `CommonLibF4/tests/`, run without the game. The presets build them:
+The unit tests, in `CommonLibF4/tests/`, run without the game, once as each game version the build supports. The presets
+build them:
 
 ```
 cmake --preset build-debug-msvc-vcpkg-vr

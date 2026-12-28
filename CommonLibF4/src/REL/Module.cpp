@@ -25,12 +25,12 @@ namespace REL
 		if (NO_GAME) {
 			// larger than the game's image, and only reserved: every address in it faults when it is used
 			constexpr std::size_t size = 0x10000000;
-			_filename = RUNTIMES.front();
+			_version = no_game_version();
+			_runtime = runtime_of(_version);
+			_filename = RUNTIMES[_runtime == Runtime::VR ? 0 : 1];
 			_filePath = _filename;
 			_base = reinterpret_cast<std::uintptr_t>(REX::W32::VirtualAlloc(nullptr, size, REX::W32::MEM_RESERVE, REX::W32::PAGE_NOACCESS));
 			_natvis = _base;
-			_version = Version{ 1, 2, 72, 0 };
-			_runtime = Runtime::VR;
 			return;
 		}
 
@@ -70,21 +70,75 @@ namespace REL
 		load_segments();
 	}
 
+	/**
+	 * The runtime a game of this version is.
+	 */
+	Module::Runtime Module::runtime_of(const Version& a_version) noexcept
+	{
+		switch (a_version[1]) {
+		case 2:  // search for 2 in 1.2.72.0
+			return Runtime::VR;
+		case 11:  // 1.11.x
+			return Runtime::AE;
+		default:
+			return (a_version[2] > 163) ? Runtime::NG : Runtime::F4;
+		}
+	}
+
+	/**
+	 * The version a process with no game pretends to be, see NO_GAME. One the build has no runtime for ends the process
+	 * with a line on stderr: its tests would run as another game than the one they were started for.
+	 */
+	Version Module::no_game_version()
+	{
+		constexpr auto                   variable = "COMMONLIB_NO_GAME_VERSION";
+		constexpr std::array<Runtime, 4> built{
+#ifdef ENABLE_FALLOUT_VR
+			Runtime::VR,
+#endif
+#ifdef ENABLE_FALLOUT_F4
+			Runtime::F4,
+#endif
+#ifdef ENABLE_FALLOUT_NG
+			Runtime::NG,
+#endif
+#ifdef ENABLE_FALLOUT_AE
+			Runtime::AE,
+#endif
+		};
+
+		std::array<char, 32> text{};
+		const auto           length = REX::W32::GetEnvironmentVariableA(variable, text.data(), static_cast<std::uint32_t>(text.size()));
+		if (length == 0) {
+			switch (built.front()) {
+			case Runtime::VR:
+				return Version{ 1, 2, 72 };
+			case Runtime::F4:
+				return Version{ 1, 10, 163 };
+			default:
+				return Version{ 1, 10, 984 };
+			}
+		}
+
+		if (length < text.size()) {
+			try {
+				const Version version{ std::string_view{ text.data(), length } };
+				if (std::ranges::contains(built, runtime_of(version))) {
+					return version;
+				}
+			} catch (const std::invalid_argument&) {  // not a version: the message below
+			}
+		}
+		std::fprintf(stderr, "%s is \"%s\", which is no game version this build supports\n", variable, text.data());
+		std::_Exit(EXIT_FAILURE);
+	}
+
 	void Module::load_version()
 	{
 		const auto version = GetFileVersion(_filename);
 		if (version) {
 			_version = *version;
-			switch (_version[1]) {
-			case 2:  // search for 2 in 1.2.72.0
-				_runtime = Runtime::VR;
-				break;
-			case 11:  // 1.11.x
-				_runtime = Runtime::AE;
-				break;
-			default:
-				_runtime = (_version[2] > 163) ? Runtime::NG : Runtime::F4;
-			}
+			_runtime = runtime_of(_version);
 			return;
 		}
 		stl::report_and_error(

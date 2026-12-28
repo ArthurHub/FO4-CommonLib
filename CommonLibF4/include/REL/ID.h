@@ -205,22 +205,32 @@ namespace REL
 
 		[[nodiscard]] std::size_t offset() const
 		{
+#ifdef ENABLE_FALLOUT_VR
+			if (Module::IsVR()) {
+				return _vrOffset;
+			}
+#endif
+			const auto thisID = id();
+			return thisID ? IDDB::get().id2offset(thisID) : 0;
+		}
+
+		/**
+		 * The running flat game's ID, 0 where it has none. Always 0 on VR, which has an offset instead.
+		 */
+		[[nodiscard]] FALLOUT_REL std::uint64_t id() const noexcept
+		{
 			switch (Module::GetRuntime()) {
 #ifdef ENABLE_FALLOUT_NG
 			case Module::Runtime::NG:
-				return _ngID ? IDDB::get().id2offset(_ngID) : 0;
+				return _ngID;
 #endif
 #ifdef ENABLE_FALLOUT_AE
 			case Module::Runtime::AE:
-				return _aeID ? IDDB::get().id2offset(_aeID) : 0;
+				return _aeID;
 #endif
 #ifdef ENABLE_FALLOUT_F4
 			case Module::Runtime::F4:
-				return _f4ID ? IDDB::get().id2offset(_f4ID) : 0;
-#endif
-#ifdef ENABLE_FALLOUT_VR
-			case Module::Runtime::VR:
-				return _vrOffset;
+				return _f4ID;
 #endif
 			default:
 				return 0;

@@ -11,8 +11,10 @@ set(TESTS
 	tests/RE/Bethesda/InventoryTests.cpp
 	tests/RE/Havok/hkRefPtrTests.cpp
 	tests/RE/NetImmerse/NiTransformTests.cpp
+	tests/REL/IDTests.cpp
 	tests/REL/NoGameTests.cpp
 	tests/REL/OffsetTests.cpp
 	tests/REL/RelocationTests.cpp
 	tests/REL/VersionTests.cpp
+	tests/Runtimes.h
 )

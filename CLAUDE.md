@@ -18,6 +18,10 @@ carries it as a submodule, and the mods build on that. It keeps upstream's names
   them (`BUILD_TESTS`); run them with `ctest --preset vr` / `flat` / `all`. `tests/NoGame.cpp` sets `REL::NO_GAME`: a
   test may use whatever doesn't read or call the game, so no heap (`malloc`, `BSFixedString`, a `BSTArray`
   that grows without an allocator of the test's own).
+- ctest runs the suite once as each game version of the build (`1.11.240/BSTimer: ...`), which it names in the environment
+  variable `COMMONLIB_NO_GAME_VERSION`; started by hand without it, the tests run as VR, or as 1.10.163 in a flat build. A
+  value that differs between the games is checked with `Tests::forGame` (`tests/Runtimes.h`), and an accessor's offset
+  with `Tests::offsetOf`: a new or changed one gets its line, with offsets read off the exes, not off the accessor.
 - `pre-commit run --files <changed files>` formats (clang-format 16, tabs) and runs the checks.
 
 ## Addresses

@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "REL/Relocation.h"
+#include "Runtimes.h"
 
 #include <cstdint>
 #include <type_traits>
@@ -165,4 +166,39 @@ TEST_CASE("RelocateVirtual: a trivial 8-byte result comes through a place after 
 	const auto    eight = REL::RelocateVirtual<decltype(&Virtual::Get8)>(0, 0, &object, 5);
 	CHECK(eight.low == 7);
 	CHECK(eight.high == 12);
+}
+
+TEST_CASE("Relocate: the running game's value", "[REL][Relocation]")
+{
+	CHECK(REL::Relocate(1, 2, 3) == Tests::forGame(1, 2, 2, 3));
+	CHECK(REL::Relocate(1, 2) == Tests::forGame(1, 2, 2, 1));  // VR has 1.10.163's
+}
+
+TEST_CASE("RelocateMember: flat has one offset, VR its own", "[REL][Relocation]")
+{
+	std::array<std::int32_t, 4> object{ 10, 11, 12, 13 };
+	CHECK(REL::RelocateMember<std::int32_t>(&object, 0x4, 0xC) == Tests::forGame(11, 11, 11, 13));
+	CHECK(REL::RelocateMember<std::int32_t>(&object, 0x8) == 12);
+
+	REL::RelocateMember<std::int32_t>(&object, 0x4, 0xC) = 20;
+	CHECK(object[Tests::forGame(1, 1, 1, 3)] == 20);
+}
+
+TEST_CASE("RelocateMemberIfNewer: the offset changes from the version on", "[REL][Relocation]")
+{
+	const std::array<std::int32_t, 2> object{ 10, 11 };
+	CHECK(REL::RelocateMemberIfNewer<const std::int32_t>(REL::Version{ 1, 10, 984 }, &object, 0x0, 0x4) == Tests::forGame(10, 11, 11, 10));
+	CHECK(REL::RelocateMemberIfNewer<const std::int32_t>(REL::Version{ 1, 11, 137 }, &object, 0x0, 0x4) == Tests::forGame(10, 10, 11, 10));
+}
+
+TEST_CASE("RelocateVirtual: flat has one slot, VR its own", "[REL][Relocation]")
+{
+	struct Slots
+	{
+		virtual int First() const { return 1; }   // 00
+		virtual int Second() const { return 2; }  // 01
+	};
+
+	const Slots object;
+	CHECK(REL::RelocateVirtual<decltype(&Slots::First)>(0, 1, &object) == Tests::forGame(1, 1, 1, 2));
 }
