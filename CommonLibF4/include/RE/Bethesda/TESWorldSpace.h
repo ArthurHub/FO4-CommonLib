@@ -863,7 +863,7 @@ namespace RE
 
 		/**
 		 * Calls a_callback for the references of the loaded cells that are near both positions, from the first one's cell outward. The
-		 * callback returns whether to go on.
+		 * callback returns whether to stop.
 		 */
 		void EnumReferencesCloseToPoint(const NiPoint3& a_position1, float a_radius1, const NiPoint3& a_position2, float a_radius2, EnumCallback_t* a_callback, std::int64_t a_data)
 		{

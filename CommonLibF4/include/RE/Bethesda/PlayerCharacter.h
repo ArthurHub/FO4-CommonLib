@@ -1608,7 +1608,8 @@ namespace RE
 		}
 
 		/**
-		 * The player's bounty with a faction, violent and nonviolent crimes together.
+		 * All the bounty the player ever got with a faction, violent and nonviolent crimes together. Paying it off takes nothing away;
+		 * what he owes now is GetCrimeGoldValue.
 		 */
 		[[nodiscard]] std::uint32_t GetTotalAccumulatedCrimeGold(const TESFaction* a_faction) const
 		{

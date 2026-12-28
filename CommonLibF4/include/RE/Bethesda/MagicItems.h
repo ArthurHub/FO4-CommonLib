@@ -241,7 +241,8 @@ namespace RE
 		}
 
 		/**
-		 * The effect with the highest cost. a_delivery and a_areaOnly are handed to the search, -1 for any delivery.
+		 * The effect with the highest cost, of those a_delivery delivers (5, one past the last, for any) and, with a_areaOnly, that have an
+		 * area. The first of equals, null when none fits. Costs are compared as whole numbers.
 		 */
 		[[nodiscard]] EffectItem* GetCostliestEffect(MagicSystem::Delivery a_delivery, bool a_areaOnly) const
 		{

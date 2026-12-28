@@ -268,13 +268,13 @@ namespace RE
 			public:
 				// members
 				BSTArray<SubGraphData>  subGraphs;                      // 00
-				BSTArray<std::uint32_t> actorKeywordCountStartIndices;  // 18
+				BSTArray<std::uint32_t> actorKeywordCountStartIndices;  // 18 - by a count of keywords, the first subgraph that asks for no more; -1 for none
 			};
 			static_assert(sizeof(SubGraphDataArray) == 0x30);
 
 			// members
 			SubGraphDataArray               subGraphs[10];  // 000 - by role * 2 + 1 for the first person
-			BSTSmallArray<std::uint32_t, 2> ownedRaces;     // 1E0 - the form IDs of the races that use them
+			BSTSmallArray<std::uint32_t, 2> ownedRaces;     // 1E0 - the form IDs of the races whose data was added
 			std::uint8_t                    useCount;       // 1F8
 		};
 		static_assert(sizeof(RaceSubGraphData) == 0x200);
