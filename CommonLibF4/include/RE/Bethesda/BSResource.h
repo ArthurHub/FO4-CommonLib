@@ -22,6 +22,16 @@ namespace RE::BSResource
 	}
 
 	/**
+	 * Makes a_location answer for one file, whatever other locations have it: later reads of a_path go there.
+	 */
+	inline void RegisterStreamAt(const char* a_path, Location* a_location)
+	{
+		using func_t = decltype(&RegisterStreamAt);
+		static REL::Relocation<func_t> func{ REL::RelocationID(210839, 2269497) };  // VR: checked
+		return func(a_path, a_location);
+	}
+
+	/**
 	 * True when a_path (relative to Data) is in a registered location, loose or in an archive: the search starts at
 	 * a_start, or at the root location for null.
 	 */

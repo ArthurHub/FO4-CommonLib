@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSResource/BSResourceEnums.h"
 #include "RE/Bethesda/BSResource/Stream.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
@@ -119,7 +120,7 @@ namespace RE::BSResource
 	static_assert(sizeof(CacheDrive::Impl) == 0x98);
 
 	/**
-	 * A BSResource::Location of the engine's. Its fields are not mapped.
+	 * The files below a directory of the disk.
 	 */
 	class __declspec(novtable) LooseFileLocation :
 		public BSResource::Location  // 00
@@ -128,8 +129,20 @@ namespace RE::BSResource
 		static constexpr auto RTTI{ RTTI::BSResource__LooseFileLocation };
 		static constexpr auto VTABLE{ VTABLE::BSResource__LooseFileLocation };
 
+		/**
+		 * The constructor, for the files below a directory. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] LooseFileLocation* ctor(const char* a_directory)
+		{
+			using func_t = decltype(&LooseFileLocation::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(697499, 0, 0x19CE60) };  // VR: checked
+			return func(this, a_directory);
+		}
+
 		// members
-		std::uint8_t unk10[0x10];  // 10
+		BSFixedString directory;               // 10
+		std::uint32_t minimumAsyncPacketSize;  // 18 - DoGetMinimumAsyncPacketSize's answer, 0x10000 when made
+		bool          asyncStreams;            // 1C - DoCreateAsyncStream makes none without it; false when made. The name is ours
 	};
 	static_assert(sizeof(LooseFileLocation) == 0x20);
 

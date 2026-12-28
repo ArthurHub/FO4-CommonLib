@@ -207,6 +207,20 @@ namespace RE
 	};
 	static_assert(sizeof(BSModelDB::QueuedHandles) == 0xD0);
 
+	namespace BGSCombinedCellGeometryDB::ModelDB
+	{
+		/**
+		 * Adds a model file of a cell's combined geometry to what a_task loads. LoadTask does it for each of the cell's combined meshes and
+		 * for its physics. A member of QueuedHandles in the engine: its header can't name the arguments' type.
+		 */
+		[[nodiscard]] inline BSResource::ErrorCode AddRequest(QueuedHandles* a_task, const char* a_path, const BSModelDB::DBTraits::ArgsType& a_args)
+		{
+			using func_t = decltype(&AddRequest);
+			static REL::Relocation<func_t> func{ REL::VariantID(838348, 2199257, 0x342BA0) };  // VR: checked
+			return func(a_task, a_path, a_args);
+		}
+	}
+
 	namespace TESModelDB
 	{
 		/**

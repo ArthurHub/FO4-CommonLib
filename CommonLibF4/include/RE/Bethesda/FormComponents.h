@@ -1190,7 +1190,7 @@ namespace RE
 		 */
 		void DamageObject(TESObjectREFR* a_ref, ActorValueInfo* a_damageType, float a_damage, bool a_selfDamage)
 		{
-			using func_t = decltype(&BGSDestructibleObjectForm::DamageObject);
+			using func_t = void (*)(BGSDestructibleObjectForm*, TESObjectREFR*, ActorValueInfo*, float, bool);
 			static REL::Relocation<func_t> func{ REL::RelocationID(774939, 2192676) };  // VR: tested
 			return func(this, a_ref, a_damageType, a_damage, a_selfDamage);
 		}
@@ -1203,6 +1203,16 @@ namespace RE
 			using func_t = decltype(&BGSDestructibleObjectForm::UpdateCurrentDamageStage);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1382943, 2192683) };  // VR: tested
 			return func(this, a_ref, a_always);
+		}
+
+		/**
+		 * Damages a_ref by a_damage as it is, and moves it on to the stage it then is in. The overload with a damage type ends here.
+		 */
+		void DamageObject(TESObjectREFR* a_ref, float a_damage, bool a_unk3)
+		{
+			using func_t = void (*)(BGSDestructibleObjectForm*, TESObjectREFR*, float, bool);
+			static REL::Relocation<func_t> func{ REL::VariantID(210663, 2192675, 0x141210) };  // VR: checked
+			return func(this, a_ref, a_damage, a_unk3);
 		}
 
 		// members

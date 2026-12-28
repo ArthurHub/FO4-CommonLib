@@ -2,6 +2,8 @@
 
 namespace RE
 {
+	class NiCamera;
+
 	class TESActorBase;
 
 	/**
@@ -31,6 +33,25 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::HighActorCuller };
 		static constexpr auto VTABLE{ VTABLE::HighActorCuller };
+
+		/**
+		 * The one Main::Swap runs.
+		 */
+		[[nodiscard]] static HighActorCuller* GetSingleton()
+		{
+			static REL::Relocation<HighActorCuller*> singleton{ REL::VariantID(854620, 2698090, 0x5B04590) };  // VR: checked
+			return singleton.get();
+		}
+
+		/**
+		 * Goes over the actors the game keeps and says which of them a_camera can see. Main::Swap does it once a frame, before the draw.
+		 */
+		void Run(NiCamera* a_camera)
+		{
+			using func_t = decltype(&HighActorCuller::Run);
+			static REL::Relocation<func_t> func{ REL::VariantID(1127689, 2232734, 0xEE91B0) };  // VR: checked
+			return func(this, a_camera);
+		}
 
 		// members
 		std::uint8_t unk10[0x138];  // 10

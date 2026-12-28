@@ -63,9 +63,9 @@ namespace RE
 
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		// add
-		virtual void                  Unk_00();                                           // 00 - clears the event value and unk6C
-		virtual void                  Unk_01(const void* a_unk, const NiPoint3* a_unk2);  // 01 - sets the event value and unk60
-		virtual const ViewCasterData& GetViewCasterDataRef();                             // 02 - the event value, or a static default
+		virtual void                  Unk_00();                                                                    // 00 - clears the event value and unk6C
+		virtual void                  SetViewCasterData(const ViewCasterData& a_data, const NiPoint3& a_contact);  // 01 - keeps what the caster points at and where the ray met it, under the write lock, and sends the update event when it has changed
+		virtual const ViewCasterData& GetViewCasterDataRef();                                                      // 02 - the event value, or a static default
 #endif
 
 		/**
@@ -115,6 +115,19 @@ namespace RE
 			return func(this, a_data);
 		}
 
+#if !defined(ENABLE_FALLOUT_VR)
+		/**
+		 * Keeps what the caster points at and where the ray met it, under the write lock, and sends the update event when it has changed. UpdatePickRef's
+		 * last step; 1.10.163 has it inlined there. A virtual function on VR.
+		 */
+		void SetViewCasterData(const ViewCasterData& a_data, const NiPoint3& a_contact)
+		{
+			using func_t = decltype(&ViewCasterBase::SetViewCasterData);
+			static REL::Relocation<func_t> func{ REL::VariantID(664226, 2219550, 0) };  // VR: broken (a virtual on VR, slot 1)
+			return func(this, a_data, a_contact);
+		}
+#endif
+
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::byte       updateEventSource[0x58];  // 08 - BSTValueEventSource<ViewCasterUpdateEvent>; its value is 0x40 here
@@ -159,6 +172,17 @@ namespace RE
 			using func_t = decltype(&ViewCaster::UpdatePickRef);
 			static REL::Relocation<func_t> func{ REL::VariantID(795749, 2219554, 0) };  // VR: broken (one argument more there)
 			return func(this, a_world, a_origin, a_direction, a_collisionGroup);
+		}
+
+		/**
+		 * Whether a reference may be what the player's look activates: it has a name, and what else its kind asks for (an actor that isn't in
+		 * furniture that forbids it, a power armor that stands, the player on the right side of a marker).
+		 */
+		[[nodiscard]] bool IsActivatable(const TESObjectREFR* a_ref) const
+		{
+			using func_t = decltype(&ViewCaster::IsActivatable);
+			static REL::Relocation<func_t> func{ REL::VariantID(1263461, 2219555, 0x9D2E30) };  // VR: checked
+			return func(this, a_ref);
 		}
 
 		// members
@@ -300,6 +324,16 @@ namespace RE
 	struct ViewCasterUpdateData
 	{
 	public:
+		/**
+		 * The constructor: a_data, and what follows from its reference. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] ViewCasterUpdateData* ctor(const ViewCasterData& a_data)
+		{
+			using func_t = decltype(&ViewCasterUpdateData::ctor);
+			static REL::Relocation<func_t> func{ REL::VariantID(1423597, 0, 0x9D0B00) };  // VR: checked
+			return func(this, a_data);
+		}
+
 		// members
 		ViewCasterData data;                  // 00
 		bool           playerShouldActivate;  // 28, VR 30 - close enough for it

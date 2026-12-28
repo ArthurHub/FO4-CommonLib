@@ -105,6 +105,16 @@ namespace RE::BSPrecomputedVisibility
 			return func(this);
 		}
 
+		/**
+		 * Takes the visibility data over that a job has built for the cells loaded now, once it is there and no query runs.
+		 */
+		void TrySwapTomes()
+		{
+			using func_t = decltype(&MultiCellVisibilityData::TrySwapTomes);
+			static REL::Relocation<func_t> func{ REL::VariantID(1377511, 2317369, 0x277DA00) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		std::uint64_t          unk000;             // 00
 		BSCriticalSection      updateAllLock;      // 08
@@ -205,9 +215,19 @@ namespace RE::BSPrecomputedVisibility
 		 */
 		[[nodiscard]] inline BSResource::ErrorCode Request(const char* a_path, void* a_handle, std::uint32_t a_priority)
 		{
-			using func_t = decltype(&Request);
+			using func_t = BSResource::ErrorCode (*)(const char*, void*, std::uint32_t);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1474803, 2318165) };  // VR: checked
 			return func(a_path, a_handle, a_priority);
+		}
+
+		/**
+		 * The same by the file's resource ID.
+		 */
+		[[nodiscard]] inline BSResource::ErrorCode Request(const BSResource::ID& a_id, void* a_handle, std::uint32_t a_priority)
+		{
+			using func_t = BSResource::ErrorCode (*)(const BSResource::ID&, void*, std::uint32_t);
+			static REL::Relocation<func_t> func{ REL::RelocationID(610876, 2318164) };  // VR: checked
+			return func(a_id, a_handle, a_priority);
 		}
 	}
 
@@ -287,6 +307,16 @@ namespace RE::BSPrecomputedVisibility
 		using func_t = decltype(&TestDynamicObject);
 		static REL::Relocation<func_t> func{ REL::VariantID(548073, 2317412, 0) };  // VR: broken (other arguments there)
 		return func(a_camera, a_object, a_occlusionBuffer, a_updateFadeNodes, a_visible, a_bounds);
+	}
+
+	/**
+	 * TestDynamicObject for every object of RegisterDynamicObject: DoQuery's part for what moves. The name is ours.
+	 */
+	inline void TestDynamicObjects(MultiCellVisibilityData* a_data, NiCamera* a_camera, void* a_occlusionBuffer, bool a_updateFadeNodes, BSTArray<BSPreCulledObjects::ObjectRecord>* a_visible, void* a_bounds)
+	{
+		using func_t = decltype(&TestDynamicObjects);
+		static REL::Relocation<func_t> func{ REL::VariantID(162587, 2317383, 0) };  // VR: broken (VR has none)
+		return func(a_data, a_camera, a_occlusionBuffer, a_updateFadeNodes, a_visible, a_bounds);
 	}
 
 	/**

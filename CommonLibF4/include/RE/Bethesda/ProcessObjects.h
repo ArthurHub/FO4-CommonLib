@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSContainer.h"
 #include "RE/Bethesda/BSShaderProperty.h"
+#include "RE/Bethesda/BSVisit.h"
 #include "RE/Bethesda/Main.h"
 
 namespace RE
@@ -23,6 +24,16 @@ namespace RE
 
 		// add
 		virtual BSContainer::ForEachResult operator()(NiTexture* a_texture);  // 01
+
+		/**
+		 * Works out how sharp the textures of an object and everything below it have to be: the stage's step for one object.
+		 */
+		BSVisit::BSVisitControl UpdateRec(NiAVObject* a_object)
+		{
+			using func_t = decltype(&ProcessObjects::UpdateRec);
+			static REL::Relocation<func_t> func{ REL::RelocationID(145470, 2229528) };  // VR: checked
+			return func(this, a_object);
+		}
 
 		// members
 		NiAVObject*   player3D;              // 10

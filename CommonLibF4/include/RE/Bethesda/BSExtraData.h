@@ -5421,6 +5421,16 @@ namespace RE
 		 */
 		[[nodiscard]] const BSTSet<std::uint32_t>& GetReferences() const noexcept { return REL::RelocateMember<const BSTSet<std::uint32_t>>(this, 0x18); }
 
+		/**
+		 * The constructor, with how many references and combined meshes to make room for. 1.10.984 and later have it inlined.
+		 */
+		[[nodiscard]] ExtraCombinedRefs* ctor(std::uint32_t a_refs, std::uint32_t a_objects)
+		{
+			using func_t = decltype(&ExtraCombinedRefs::ctor);
+			static REL::Relocation<func_t> func{ REL::RelocationID(520544, 0) };  // VR: checked
+			return func(this, a_refs, a_objects);
+		}
+
 		// members
 		BSTHashMap<std::uint32_t, std::uint32_t> combinedRefIDs;   // 18 - the form IDs of the references whose meshes were combined, with their flags
 		BSTArray<std::uint32_t>                  combinedObjects;  // 48 - the IDs of the combined meshes

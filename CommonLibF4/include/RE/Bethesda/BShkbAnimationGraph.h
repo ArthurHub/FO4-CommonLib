@@ -15,6 +15,9 @@
 
 namespace RE
 {
+	class NiPoint3;
+	class NiQuaternion;
+
 	class hkbBehaviorGraph;
 	class hkbGeneratorOutput;
 
@@ -273,6 +276,56 @@ namespace RE
 			using func_t = decltype(&BShkbAnimationGraph::VisitGraph);
 			static REL::Relocation<func_t> func{ REL::RelocationID(194777, 2256830) };  // VR: tested
 			return func(this, a_visitor);
+		}
+
+		/**
+		 * Sets a vector.
+		 */
+		[[nodiscard]] bool SetVariableImpl(const BSFixedString& a_name, const NiPoint3& a_value)
+		{
+			using func_t = bool (*)(BShkbAnimationGraph*, const BSFixedString&, const NiPoint3&);
+			static REL::Relocation<func_t> func{ REL::RelocationID(297320, 2256878) };  // VR: checked
+			return func(this, a_name, a_value);
+		}
+
+		/**
+		 * Sets a rotation.
+		 */
+		[[nodiscard]] bool SetVariableImpl(const BSFixedString& a_name, const NiQuaternion& a_value)
+		{
+			using func_t = bool (*)(BShkbAnimationGraph*, const BSFixedString&, const NiQuaternion&);
+			static REL::Relocation<func_t> func{ REL::VariantID(909048, 2256879, 0x16AE440) };  // VR: checked
+			return func(this, a_name, a_value);
+		}
+
+		/**
+		 * Reads a bool. False when the graph has none of that name.
+		 */
+		[[nodiscard]] bool GetVariableImpl(const BSFixedString& a_name, bool& a_value) const
+		{
+			using func_t = bool (*)(const BShkbAnimationGraph*, const BSFixedString&, bool&);
+			static REL::Relocation<func_t> func{ REL::VariantID(815875, 2256880, 0x16AE4B0) };  // VR: checked
+			return func(this, a_name, a_value);
+		}
+
+		/**
+		 * Reads a float.
+		 */
+		[[nodiscard]] bool GetVariableImpl(const BSFixedString& a_name, float& a_value) const
+		{
+			using func_t = bool (*)(const BShkbAnimationGraph*, const BSFixedString&, float&);
+			static REL::Relocation<func_t> func{ REL::VariantID(1254547, 2256881, 0x16AE4C0) };  // VR: checked
+			return func(this, a_name, a_value);
+		}
+
+		/**
+		 * Reads a whole number.
+		 */
+		[[nodiscard]] bool GetVariableImpl(const BSFixedString& a_name, std::int32_t& a_value) const
+		{
+			using func_t = bool (*)(const BShkbAnimationGraph*, const BSFixedString&, std::int32_t&);
+			static REL::Relocation<func_t> func{ REL::VariantID(110974, 2256882, 0x16AE4D0) };  // VR: checked
+			return func(this, a_name, a_value);
 		}
 
 		// members

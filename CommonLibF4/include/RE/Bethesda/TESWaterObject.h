@@ -117,6 +117,17 @@ namespace RE
 			kMapMode = 0x1000
 		};
 
+		/**
+		 * Draws the next faces of the water's cube map when they are due: flagged as dirty, or with a map that changes once
+		 * reflectionUpdateTimer is over the setting. Nothing with the flag kDontUpdate.
+		 */
+		bool Update()
+		{
+			using func_t = decltype(&TESWaterReflections::Update);
+			static REL::Relocation<func_t> func{ REL::RelocationID(907876, 2213919) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		REX::EnumSet<Flags, std::uint16_t>     flags;                  // 10
 		NiPlane                                reflectWaterPlane;      // 14

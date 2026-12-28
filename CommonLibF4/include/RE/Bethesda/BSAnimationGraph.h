@@ -443,6 +443,54 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(10120, 2257934) };  // VR: tested
 			return func(this, a_graph, a_handle, a_priority);
 		}
+
+		/**
+		 * Swaps the sub-graphs in that a manager's graphs wait for, those that are loaded by now.
+		 */
+		void UpdateForManager(const BSAnimationGraphManager& a_manager)
+		{
+			using func_t = decltype(&BSBehaviorGraphSwapSingleton::UpdateForManager);
+			static REL::Relocation<func_t> func{ REL::RelocationID(186714, 2257931) };  // VR: checked
+			return func(this, a_manager);
+		}
+	};
+
+	/**
+	 * The loaded sub-graphs (a weapon's animations), which the graphs that swap them in share. Its fields are not mapped.
+	 */
+	class BSSubBehaviorGraphSingleton
+	{
+	public:
+		BSSubBehaviorGraphSingleton() = delete;
+		BSSubBehaviorGraphSingleton(const BSSubBehaviorGraphSingleton&) = delete;
+		BSSubBehaviorGraphSingleton& operator=(const BSSubBehaviorGraphSingleton&) = delete;
+
+		[[nodiscard]] static BSSubBehaviorGraphSingleton* GetSingleton()
+		{
+			static REL::Relocation<BSSubBehaviorGraphSingleton**> singleton{ REL::RelocationID(992609, 2702806) };  // VR: checked
+			return *singleton;
+		}
+
+		/**
+		 * The shared data of a sub-graph that has finished loading (BSSubBehaviorGraphSingletonData::sharedData), else null. One that still
+		 * waits is moved up to a_priority.
+		 */
+		[[nodiscard]] void* GetDataIfLoaded(const SubgraphHandle& a_handle, const IO_TASK_PRIORITY& a_priority) const
+		{
+			using func_t = decltype(&BSSubBehaviorGraphSingleton::GetDataIfLoaded);
+			static REL::Relocation<func_t> func{ REL::RelocationID(604010, 2258156) };  // VR: checked
+			return func(this, a_handle, a_priority);
+		}
+
+		/**
+		 * Gives up one use of a sub-graph. The last one takes it out of the map, stops its load and lets it go later.
+		 */
+		void RemoveSubGraph(const SubgraphHandle& a_handle)
+		{
+			using func_t = decltype(&BSSubBehaviorGraphSingleton::RemoveSubGraph);
+			static REL::Relocation<func_t> func{ REL::RelocationID(99403, 2258155) };  // VR: checked
+			return func(this, a_handle);
+		}
 	};
 
 	/**

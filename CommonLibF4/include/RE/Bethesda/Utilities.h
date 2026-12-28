@@ -498,6 +498,17 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(672186, 2233303) };
 			return func();
 		}
+
+		/**
+		 * Makes the arc that shows where the grenade the player is about to throw will go, as a bendable spline below a reference that
+		 * is kept for it.
+		 */
+		inline void UpdateGrenadeTrajectory()
+		{
+			using func_t = decltype(&UpdateGrenadeTrajectory);
+			static REL::Relocation<func_t> func{ REL::VariantID(381377, 2233302, 0xF34260) };  // VR: checked
+			return func();
+		}
 	}
 
 	namespace MovementUtils

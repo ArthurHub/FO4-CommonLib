@@ -3357,6 +3357,16 @@ namespace RE
 			return func(this, a_position, a_angle);
 		}
 
+		/**
+		 * Makes the cell's grass, at once or in a task of its own as BGSGrassManager is set. Nothing for a cell without a land.
+		 */
+		void QueueGrassData()
+		{
+			using func_t = decltype(&TESObjectCELL::QueueGrassData);
+			static REL::Relocation<func_t> func{ REL::RelocationID(714474, 2200438) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 		BSSpinLock                             grassCreateLock;  // 30
 		BSSpinLock                             grassTaskLock;    // 38

@@ -1616,6 +1616,17 @@ namespace RE
 			return func(this, a_object, a_point, a_allowBackup, a_advanceRotation);
 		}
 
+		/**
+		 * Works out whether the player is in high speed loading, which he is while he rides an actor that flies outside. Cells load without
+		 * their small references and grass then; when it ends this queues them.
+		 */
+		void UpdateHighSpeedLoadingFlag()
+		{
+			using func_t = decltype(&PlayerCharacter::UpdateHighSpeedLoadingFlag);
+			static REL::Relocation<func_t> func{ REL::VariantID(999772, 2233199, 0xF273D0) };  // VR: checked
+			return func(this);
+		}
+
 		// members
 #ifdef ENABLE_FALLOUT_VR
 		// f4sevr-port: VR layout, read out of Fallout4VR.exe 1.2.72's PlayerCharacter ctor (0xEED4F0),

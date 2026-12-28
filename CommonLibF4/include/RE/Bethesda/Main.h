@@ -36,6 +36,17 @@ namespace RE
 
 		// add
 		virtual bool Update() = 0;  // 00
+
+		/**
+		 * Starts the next round of the texture streaming: keeps where the player is (GetCenter) and turns the mark that says which
+		 * textures this round has seen.
+		 */
+		static void StartOver()
+		{
+			using func_t = decltype(&TextureUpdateStage::StartOver);
+			static REL::Relocation<func_t> func{ REL::RelocationID(812159, 2229526) };  // VR: checked
+			return func();
+		}
 	};
 	static_assert(sizeof(TextureUpdateStage) == 0x8);
 
