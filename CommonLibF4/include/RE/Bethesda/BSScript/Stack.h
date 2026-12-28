@@ -45,7 +45,13 @@ namespace RE
 			public BSIntrusiveRefCounted  // 00
 		{
 		public:
-			enum class StackType;
+			// What a stack was made for: to run a call, to set an object's properties, or its OnInit.
+			enum class StackType
+			{
+				kNormal = 0,
+				kPropertyInit = 1,
+				kInitEvent = 2,
+			};
 
 			enum class FreezeState
 			{

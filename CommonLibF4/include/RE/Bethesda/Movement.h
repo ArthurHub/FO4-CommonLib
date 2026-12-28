@@ -44,7 +44,14 @@ namespace RE::Movement
 // How an actor moves and is to move, which picks the animation its path starts or turns with.
 namespace RE::MovementLargeDelta
 {
-	enum class SPEED;
+	// How fast the actor moves now, or will on its path.
+	enum class SPEED
+	{
+		kStanding = 0,
+		kWalking = 1,
+		kRunning = 2,
+		kTotal = 3,
+	};
 
 	enum class FROM_DIRECTION
 	{

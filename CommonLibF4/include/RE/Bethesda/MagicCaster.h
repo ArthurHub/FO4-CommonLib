@@ -19,8 +19,27 @@ namespace RE
 	class BGSArtObject;
 	namespace MagicSystem
 	{
-		enum class CannotCastReason;
-		enum class CastingSource;
+		// Why CheckCast says no.
+		enum class CannotCastReason
+		{
+			kOK = 0,
+			kMagicka = 1,
+			kPowerUsed = 2,
+			kUnderwater = 3,
+			kMultipleCast = 4,
+			kItemCharge = 5,
+		};
+
+		// Which of an actor's four casters: Fallout 4 casts with the right hand and with the instant one. kOther is the voice of the
+		// engine's own table.
+		enum class CastingSource
+		{
+			kLeftHand = 0,
+			kRightHand = 1,
+			kOther = 2,
+			kInstant = 3,
+		};
+
 	}
 
 	class ActiveEffect;

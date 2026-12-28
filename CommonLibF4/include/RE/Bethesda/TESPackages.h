@@ -56,7 +56,122 @@ namespace RE
 		kHeadtrack = 0x1D
 	};
 
-	enum class PACKAGE_PROCEDURE_TYPE;
+	// The kinds of package by the procedures they run: the index into TESPackage::GetProcedureLists. 33, 48, 49 and 50 run a custom
+	// procedure as 46 does, and what tells them apart isn't known.
+	enum class PACKAGE_PROCEDURE_TYPE
+	{
+		kNone = -1,
+		kExploreTravel = 0,
+		kExploreWander = 1,
+		kExploreActivate = 2,
+		kExploreAcquire = 3,
+		kSleep = 4,
+		kEat = 5,
+		kFollowWithEscort = 6,
+		kAmbushFollow = 7,
+		kEscortActor = 8,
+		kEscortObject = 9,
+		kDialogue = 10,
+		kAlarm = 11,
+		kActivate = 12,
+		kGreet = 13,
+		kObserveCombat = 14,
+		kObserveDialogue = 15,
+		kTalkToDead = 16,
+		kFlee = 17,
+		kTrespass = 18,
+		kGetUp = 19,
+		kExploreNPC = 20,
+		kMount = 21,
+		kDismount = 22,
+		kDoNothing = 23,
+		kExploreAcquireGeneric = 24,
+		kAccompany = 25,
+		kUseItemAt = 26,
+		kVampireFeed = 27,
+		kAmbush = 28,
+		kSurface = 29,
+		kFleeNonCombat = 30,
+		kSearch = 31,
+		kClearMountPosition = 32,
+		kAvoidReference = 34,
+		kSandbox = 35,
+		kPatrol = 36,
+		kBumpReaction = 37,
+		kGrenadeMineReaction = 38,
+		kGuard = 39,
+		kStealWarn = 40,
+		kPickpocketWarn = 41,
+		kUseWeapon = 42,
+		kFollowWithoutEscort = 43,
+		kMovementBlocked = 44,
+		kCannibal = 45,
+		kCustom = 46,
+		kLanding = 47,
+		kClearPowerArmorExit = 51,
+		kTotal = 52,
+	};
+
+	// One step of a package, as TESPackage::GetProcedureLists has them.
+	enum class PACKAGE_PROCEDURE : std::int32_t
+	{
+		kTravel = 0,
+		kWander = 1,
+		kActivate = 2,
+		kAcquire = 3,
+		kSleep = 4,
+		kEat = 5,
+		kFollow = 6,
+		kEscort = 7,
+		kAlarm = 8,
+		kFlee = 9,
+		kYield = 10,
+		kDialogue = 11,
+		kWait = 12,
+		kTravelTarget = 13,
+		kPursue = 14,
+		kGreet = 15,
+		kCreateFollow = 16,
+		kObserveCombat = 17,
+		kObserveDialogue = 18,
+		kGreetDead = 19,
+		kWarn = 20,
+		kGetUp = 21,
+		kMountHorse = 22,
+		kDismountHorse = 23,
+		kDoNothing = 24,
+		kNotify = 25,
+		kAccompany = 26,
+		kUseItemAt = 27,
+		kFeed = 28,
+		kAmbushWait = 29,
+		kSurface = 30,
+		kWaitForSpell = 31,
+		kChooseCast = 32,
+		kFleeNonCombat = 33,
+		kRemoveWornItems = 34,
+		kSearch = 35,
+		kClearMountPosition = 36,
+		kAvoidReference = 38,
+		kUnequipArmor = 39,
+		kTakeBackItem = 40,
+		kSandbox = 41,
+		kUseIdleMarker = 42,
+		kPatrol = 43,
+		kBumpReaction = 44,
+		kGrenadeMinePickupThrow = 45,
+		kGuard = 46,
+		kAlertSearch = 47,
+		kDialogueActivate = 48,
+		kUseWeapon = 49,
+		kMovementBlocked = 50,
+		kCannibalFeed = 51,
+		kCustom = 52,
+		kLand = 53,
+		kClearPowerArmorExit = 54,
+		kDone = 55  // ends a list
+	};
+
 	enum class TOPIC_MODE;
 
 	class Crime;
@@ -176,7 +291,7 @@ namespace RE
 
 		/**
 		* PROCEDURE_LIST_COUNT lists, one per procedureType: the procedures a package of that type runs, in order, ended
-		* by 0x37. The running procedure is the running package's list at AIProcess::GetProcedureIndexRunning.
+		* by PACKAGE_PROCEDURE::kDone. The running procedure is the running package's list at AIProcess::GetProcedureIndexRunning.
 		*/
 		[[nodiscard]] static const std::int32_t* const* GetProcedureLists()
 		{

@@ -25,8 +25,33 @@ namespace RE
 	class TESQuest;
 	class TESWorldSpace;
 
-	enum class BS_TASK_STATE;
-	enum class IO_TASK_PRIORITY;
+	// Where an IOTask is on its way: made, in the queue, being put in or out of the queue, run by the background thread, waiting for
+	// its PostProcess, done, canceled, and in its PostProcess on the main thread.
+	enum class BS_TASK_STATE
+	{
+		kPending = 0,
+		kQueued = 1,
+		kMoving = 2,
+		kRunning = 3,
+		kFinishing = 4,
+		kCompleted = 5,
+		kCanceled = 6,
+		kPostProcessing = 7,
+	};
+
+	// How urgent an IOTask is, the least value first. IOManager's loading priority is kTotal while it doesn't wait for one, and
+	// kDisabled where waiting is off.
+	enum class IO_TASK_PRIORITY
+	{
+		kCritical = 0,
+		kVeryHigh = 1,
+		kHigh = 2,
+		kMid = 3,
+		kLow = 4,
+		kVeryLow = 5,
+		kTotal = 6,
+		kDisabled = 7,
+	};
 
 	/**
 	 * A task of the game's IO manager (IOManager), which its background threads run: file and model loads. It is

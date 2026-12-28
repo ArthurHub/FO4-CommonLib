@@ -106,7 +106,29 @@ namespace RE
 		kFurnEntryType
 	};
 
-	enum class SCRIPT_ERROR;
+	// What stopped the script compiler. W is a while loop's stack.
+	enum class SCRIPT_ERROR
+	{
+		kNoError = 0,
+		kScriptNameMissing = 1,
+		kSyntax = 2,
+		kBadVariableName = 3,
+		kUnknownVariable = 4,
+		kNoCommands = 5,
+		kExpression = 6,
+		kMissingSetVarAlias = 7,
+		kWStackOverflow = 8,
+		kWStackUnderflow = 9,
+		kIfStackOverflow = 10,
+		kIfStackUnderflow = 11,
+		kOutOfMemory = 12,
+		kUnhandledCommand = 13,
+		kFileType = 14,
+		kFileCorrupt = 15,
+		kLineTooLong = 16,
+		kUnknownObject = 17,
+	};
+
 	enum class SCRIPT_OUTPUT;
 
 	class BGSPackageDataList;

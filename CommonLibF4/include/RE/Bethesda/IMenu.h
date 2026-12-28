@@ -59,7 +59,14 @@ namespace RE
 
 	class TESObjectBOOK;
 
-	enum class ContainerMenuMode;
+	// What the container menu was opened for. The quick container passes 1, 6 and 8 too; what they are isn't known.
+	enum class ContainerMenuMode
+	{
+		kLoot = 0,
+		kPickpocket = 2,
+		kTeammate = 3,
+		kPowerArmor = 4,
+	};
 
 	// How a menu's list marks an item.
 	enum class EQUIP_TYPE

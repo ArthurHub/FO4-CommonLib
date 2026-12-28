@@ -153,7 +153,14 @@ namespace RE
 	namespace MagicSystem
 	{
 		enum class CannotCastReason;
-		enum class WardState;
+		// What a ward does.
+		enum class WardState
+		{
+			kNone = 0,
+			kAbsorb = 1,
+			kBreak = 2,
+		};
+
 	}
 
 	namespace PerkValueEvents
