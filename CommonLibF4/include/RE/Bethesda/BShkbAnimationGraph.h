@@ -297,7 +297,7 @@ namespace RE
 		float                        currentOutputWeight;            // 3AC
 		float                        previousOutputWeight;           // 3B0
 		bhkWorld*                    physicsWorld;                   // 3B8 - SetPhysicsWorldImpl's
-		std::uint16_t                numBones;                       // 3C0
+		std::uint16_t                numBones;                       // 3C0 - that the last pose has, fewer than the skeleton for a far actor
 		bool                         dirtyNonTransformTargets;       // 3C2
 		bool                         inLoad;                         // 3C3
 		bool                         inActivate;                     // 3C4

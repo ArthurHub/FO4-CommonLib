@@ -29,7 +29,7 @@ namespace RE
 		struct SubGroup;
 
 		/**
-		 * Whether the culling jobs draw through the batch renderer. True in every retail game.
+		 * Whether the culling jobs draw through the batch renderer. False in every retail game, and nothing writes the flag.
 		 */
 		[[nodiscard]] inline bool QBatchEnabled()
 		{

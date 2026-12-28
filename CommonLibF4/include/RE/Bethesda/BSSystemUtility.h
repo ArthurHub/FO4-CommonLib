@@ -170,7 +170,7 @@ namespace RE
 		}
 
 		// members
-		char         titleName[0x80];        // 08
+		char         titleName[0x80];        // 08 - empty: the game gives Initialize none
 		const void*  titleNetworkID;         // 88
 		const void*  titleNetworkSignature;  // 90
 		void*        eventCallback;          // 98 - called with the notification

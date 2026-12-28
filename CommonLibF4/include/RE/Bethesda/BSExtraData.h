@@ -6167,7 +6167,7 @@ namespace RE
 		static constexpr auto TYPE{ EXTRA_DATA_TYPE::kNavmeshPortal };
 
 		// members
-		std::uint64_t navMeshID;  // 18 - the form ID of the navmesh, in the lower half
+		std::uint64_t navMeshID;  // 18 - the form ID of the navmesh, in the lower half, as the plugin's file has it
 		std::uint16_t triangle;   // 20
 	};
 	static_assert(sizeof(ExtraNavMeshPortal) == 0x28);
@@ -7324,7 +7324,7 @@ namespace RE
 		~ExtraPreVisRefs() override;  // 00
 
 		// members
-		BSTSet<std::uint32_t> refs;  // 18 - the form IDs of the references in the precomputed visibility
+		BSTSet<std::uint32_t> refs;  // 18 - the form IDs of the references in the precomputed visibility, as the plugin's file has them
 	};
 	static_assert(sizeof(ExtraPreVisRefs) == 0x48);
 }

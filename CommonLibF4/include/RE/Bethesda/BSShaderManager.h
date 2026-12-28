@@ -311,7 +311,8 @@ namespace RE
 		}
 
 		/**
-		 * The open shader package, ShadersFX/Shaders<number>.fxp, while the shaders are loaded from it.
+		 * The open shader package, ShadersFX/Shaders<number>.fxp, while the shaders are loaded from it. It isn't cleared after:
+		 * the stream it points to is gone then.
 		 */
 		[[nodiscard]] static BSIStream*& GetShaderPackageStream()
 		{

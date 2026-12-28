@@ -96,7 +96,7 @@ namespace RE
 		// members
 		BSTArray<IMovementPathManagerAgent*>        agents;             // 28
 		IMovementControllerRegisterInterface*       registerInterface;  // 40
-		std::uint32_t                               state;              // 48 - 0: no path, 1: following one
+		std::uint32_t                               state;              // 48 - 0: no path, 1: one is being built, 2: following it, 3: at its end
 		BSTSmartPointer<BSPathingRequest>           request;            // 50
 		BSTSmartPointer<BSPathingSolution>          path;               // 58
 		BSTSmartPointer<BSActorPathingMessageQueue> messageQueue;       // 60

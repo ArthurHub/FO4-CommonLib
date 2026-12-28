@@ -4445,7 +4445,8 @@ namespace RE
 		}
 
 		/**
-		 * Sets the actor's injured state, a bool variable of its animation graph (SetGraphVariableBool).
+		 * Sets the actor's injured state, the bool "Injured" of its animation graph (SetGraphVariableBool). No graph of the game
+		 * has that variable: it does nothing there, and GetInjured says false.
 		 */
 		void SetInjured(bool a_injured)
 		{
@@ -4508,8 +4509,8 @@ namespace RE
 		}
 
 		/**
-		 * True when the package the actor runs (or, failing that, the one its extra data names) has flag 0x80000 set;
-		 * false without a process.
+		 * True when the package the actor runs has flag 0x80000 set; without one, or while an interrupt package runs
+		 * (TESPackage::IsInterruptPackage), the one its extra data names counts. False without a process.
 		 */
 		[[nodiscard]] bool IsAllowedToFall() const
 		{
