@@ -1847,7 +1847,7 @@ namespace RE
 		 * Takes a scrapped or stored thing out of the workshop: its wires, its links and its place in the workshop's list. a_attachedWire: it is
 		 * a wire that goes with the thing it hangs on, so the workshop's connections are left alone.
 		 */
-		inline void FinishDestroyItem(ContextData& a_context, ObjectRefHandle& a_ref, bool a_attachedWire)
+		inline void FinishDestroyItem(ContextData& a_context, NiPointer<TESObjectREFR>& a_ref, bool a_attachedWire)
 		{
 			using func_t = decltype(&FinishDestroyItem);
 			static REL::Relocation<func_t> func{ REL::RelocationID(798394, 2195123) };  // VR: tested
