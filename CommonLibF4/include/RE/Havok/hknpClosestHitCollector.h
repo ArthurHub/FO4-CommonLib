@@ -8,7 +8,7 @@
 // Usage:
 //   RE::hknpClosestHitCollector collector;
 //   world->CastRay(query, &collector);
-//   if (collector.HasHit()) {
+//   if (collector.hasHit) {
 //       float dist = collector.result.fraction;
 //       hknpBodyId hitBody = collector.result.hitBodyInfo.m_bodyId;
 //       hkVector4f hitPos = collector.result.position;

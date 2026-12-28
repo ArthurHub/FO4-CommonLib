@@ -176,7 +176,8 @@ namespace RE
 
 		/**
 		 * FO4VR's UpdatePickRef. With a_extended the ray is 30 times as long, unless the player is commanding an actor: the game
-		 * casts again so when the first ray met nothing.
+		 * casts again so when the first ray met nothing. What the long ray meets is in magnetismRef or the objects of
+		 * ViewCasterData: further away than fActivatePickLength:Interface nothing is picked for activation.
 		 */
 		void UpdatePickRefVR(bhkWorld* a_world, const NiPoint3& a_origin, const NiPoint3& a_direction, std::uint32_t a_collisionGroup, bool a_extended)
 		{
