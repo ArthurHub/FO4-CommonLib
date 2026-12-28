@@ -622,13 +622,13 @@ namespace RE
 
 			/**
 			 * Checks a call's arguments against the function's parameters, and gives a None argument the parameter's type.
-			 * The engine's own is in an unnamed namespace.
+			 * a_error gets why it failed, up to a_errorSize characters; it may be null. The engine's own is in an unnamed namespace.
 			 */
-			[[nodiscard]] inline bool ValidateSignatureAndFixupNones(const BSTSmartPointer<BSScript::IFunction>& a_function, BSScrapArray<BSScript::Variable>& a_arguments, char* a_errors, std::uint32_t a_stackID)
+			[[nodiscard]] inline bool ValidateSignatureAndFixupNones(const BSTSmartPointer<BSScript::IFunction>& a_function, BSScrapArray<BSScript::Variable>& a_arguments, char* a_error, std::uint32_t a_errorSize)
 			{
 				using func_t = decltype(&ValidateSignatureAndFixupNones);
 				static REL::Relocation<func_t> func{ REL::RelocationID(713830, 2315603) };  // VR: tested
-				return func(a_function, a_arguments, a_errors, a_stackID);
+				return func(a_function, a_arguments, a_error, a_errorSize);
 			}
 		}
 
