@@ -31,7 +31,7 @@ namespace RE
 
 		/**
 		 * Frees the buffer and takes one of a_size bytes from the thread's Havok heap for debug data, unless it has that
-		 * size already.
+		 * size already. 0 or less only frees it.
 		 */
 		void Resize(std::int32_t a_size)
 		{

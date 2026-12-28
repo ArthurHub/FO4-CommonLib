@@ -1413,7 +1413,8 @@ namespace RE
 		}
 
 		/**
-		 * Moves the controller to where its owner wants it: the mover's whole input for a frame.
+		 * Moves the controller to where its owner wants it: the mover's whole input for a frame. The engine's result, a number
+		 * from 0 to 2, isn't given; 1 is that nothing moved.
 		 */
 		void Move(MoveData& a_data)
 		{

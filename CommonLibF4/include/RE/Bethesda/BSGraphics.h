@@ -874,7 +874,7 @@ namespace RE
 
 			// The rest is for the thread that draws, and works on the targets bound there.
 
-			// Starts a frame in the window, which becomes GetCurrentRendererWindow.
+			// Starts a frame in the window, which becomes GetCurrentRendererWindow. Window 0 for one without a swap chain.
 			void Begin(std::uint32_t a_windowID)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::Begin);
@@ -883,7 +883,7 @@ namespace RE
 			}
 
 			/**
-			 * Takes a reference to a shape's renderer data.
+			 * Takes a reference to a shape's renderer data. this isn't read.
 			 */
 			void IncRef(TriShape* a_shape)
 			{
@@ -944,7 +944,7 @@ namespace RE
 			}
 
 			// Ends the frame and presents it. FO4VR also hands it to the headset, always with a_submit; the flat game has no use for
-			// a_submit.
+			// a_submit. With skipNextPresent set it presents nothing and only clears that.
 			void End(bool a_submit = false)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::End);

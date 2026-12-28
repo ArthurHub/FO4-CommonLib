@@ -1165,7 +1165,8 @@ namespace RE
 
 		/**
 		 * Makes a_ref whole again: its destruction stage, health and destroyed flag taken off and its 3D put back to the
-		 * undamaged model, with the destruction event sent. Nothing for an object that can't be destroyed.
+		 * undamaged model, with the destruction event sent. Nothing for an object that can't be destroyed. It also enables a
+		 * reference that is disabled and has no enable parent.
 		 */
 		static void ClearDestruction(TESObjectREFR* a_ref)
 		{
@@ -2531,7 +2532,8 @@ namespace RE
 		}
 
 		/**
-		 * The base's rank in the faction, -2 when it isn't in it.
+		 * The base's rank in the faction, -2 when it isn't in it. With a_isPlayer also -2 for a faction the player is
+		 * expelled from.
 		 */
 		[[nodiscard]] std::int8_t GetFactionRank(TESFaction* a_faction, bool a_isPlayer)
 		{

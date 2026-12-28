@@ -963,7 +963,8 @@ namespace RE
 			kTotal = 6
 		};
 
-		// Moves the running package on by a number of procedures.
+		// Moves the running package on by a number of procedures. It stays within the package's; at the last one, the end, the
+		// package is done.
 		void AddToProcedureIndexRunning(Actor* a_actor, std::int32_t a_number)
 		{
 			using func_t = decltype(&AIProcess::AddToProcedureIndexRunning);
@@ -1952,7 +1953,8 @@ namespace RE
 		}
 
 		/**
-		 * Takes the actor out of the furniture the process holds, frees its marker and leaves him in a_state.
+		 * Takes the actor out of the furniture the process holds, frees its marker and leaves him in a_state. 9, which has no
+		 * enumerator, leaves his state as it is.
 		 */
 		void ClearFurniture(Actor& a_actor, SIT_SLEEP_STATE a_state)
 		{
@@ -2179,7 +2181,7 @@ namespace RE
 		}
 
 		/**
-		 * Makes the data of the high process, as Actor::MoveToHigh asks for. Use Actor's.
+		 * Makes the data of the high process, as Actor::MoveToHigh asks for. Use Actor's. a_actor isn't read.
 		 */
 		void MoveToHigh(Actor& a_actor)
 		{
@@ -2936,7 +2938,8 @@ namespace RE
 			return func(this);
 		}
 
-		// The rating one stack of an item would give the actor, with its armor perks; -1 for the worn stack.
+		// The rating one stack of an item would give the actor, with its armor perks; -1 for the worn stack. The condition, and
+		// the instance data the perks see, are those of the item's first stack, whatever a_stackID.
 		[[nodiscard]] float CalcArmorRating(const BGSInventoryItem& a_item, std::uint32_t a_stackID)
 		{
 			using func_t = float (*)(Actor*, const BGSInventoryItem&, std::uint32_t);
@@ -3357,7 +3360,8 @@ namespace RE
 			return func(this);
 		}
 
-		// Can't be hit: its own flag (ExtraGhost), its package's or its base's.
+		// Can't be hit. An ExtraGhost (SetGhost) decides alone, for or against the record: the flag the process keeps of it, or
+		// the extra's own without a process. Without an ExtraGhost it is the base's flag.
 		[[nodiscard]] bool GetGhost()
 		{
 			using func_t = decltype(&Actor::GetGhost);
@@ -3920,7 +3924,8 @@ namespace RE
 			return func(this, a_target, a_commandingActor);
 		}
 
-		// Takes the actor out of its furniture. a_moveActor puts it at the furniture's exit, with a_update3D its 3D at once.
+		// Takes the actor out of its furniture: at once with a_instant, else by an exit action. The other two count only with
+		// a_instant: a_moveActor puts it at the furniture's exit, a_update3D brings its 3D there now.
 		void StopInteractingQuick(bool a_instant, bool a_moveActor, bool a_update3D)
 		{
 			using func_t = decltype(&Actor::StopInteractingQuick);
@@ -4807,7 +4812,8 @@ namespace RE
 		}
 
 		/**
-		 * Whether the animation, not the movement controller, moves the actor.
+		 * Whether the animation, not the movement controller, moves or turns the actor: the graph has bAnimationDriven or
+		 * bAllowRotation set.
 		 */
 		[[nodiscard]] bool IsAnimationDriven()
 		{
@@ -5125,7 +5131,8 @@ namespace RE
 
 		/**
 		 * What a queued Reset3D runs in the end: a_reloadAll takes every part off the biped first, the flags are RESET_3D_FLAGS bits.
-		 * The engine calls it from its task queue; nothing without a process and 3D.
+		 * The engine calls it from its task queue; nothing without a process and 3D. The flags of 0x17 are always added, unless
+		 * excluded.
 		 */
 		void DoReset3D(bool a_reloadAll, std::uint32_t a_additionalFlags, std::uint32_t a_excludeFlags)
 		{
@@ -6079,7 +6086,8 @@ namespace RE
 			return func(this, a_actor, a_handleID, a_stackID, a_slot, a_allowUnequip, a_ignoreLock);
 		}
 
-		// UnequipObject of what an actor has equipped, a spell too.
+		// UnequipObject of what an actor has equipped, a spell too. Whether it came off isn't given: the engine sets no result
+		// for a spell.
 		void UnequipItem(Actor* a_actor, const EquippedItem& a_item, bool a_queueEquip)
 		{
 			using func_t = decltype(&ActorEquipManager::UnequipItem);

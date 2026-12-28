@@ -341,7 +341,8 @@ namespace RE
 
 		/**
 		 * Makes a scene light without shadows for a_light and queues it. RemoveLight takes it out again. Keep a reference
-		 * to a_light: the scene drops a light that nothing else holds, and a second one around the same a_light.
+		 * to a_light: the scene drops a light that nothing else holds, and a second one around the same a_light. Null for a
+		 * light that is neither exactly a NiPointLight nor a NiDirectionalLight.
 		 */
 		[[nodiscard]] BSLight* AddLight(NiLight* a_light, bool a_dynamic)
 		{

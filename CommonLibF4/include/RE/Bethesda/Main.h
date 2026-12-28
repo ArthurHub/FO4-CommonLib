@@ -210,7 +210,8 @@ namespace RE
 			return *node;
 		}
 
-		// Gives the world's camera a field of view in degrees; PlayerCamera sets it again when its own changes.
+		// Gives the world's camera a field of view in degrees; PlayerCamera sets it again when its own changes. Nothing while
+		// VATS's mode is kPlayback. this isn't read.
 		void SetCameraFOV(float a_fov)
 		{
 			using func_t = decltype(&Main::SetCameraFOV);

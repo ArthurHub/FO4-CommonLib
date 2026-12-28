@@ -172,7 +172,8 @@ namespace RE
 
 		/**
 		 * Shows a message box with any number of buttons. The callback gets the index of the one pressed; the queue keeps a
-		 * reference to it. a_cancelButtonIndex is 1.11.x's: the button the cancel key presses, -1 for none.
+		 * reference to it. a_cancelButtonIndex is 1.11.x's: the button the cancel key presses, -1 for none. The message is
+		 * dropped without a word while the game quits, when 20 wait already, or when a_warningContext is suppressed.
 		 */
 		void QueueMessage(
 			const char*                          a_headerText,

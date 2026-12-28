@@ -310,7 +310,8 @@ namespace RE
 		}
 
 		/**
-		 * Changes the package's type and drops the data and target the new type has no use for.
+		 * Changes the package's type, drops the data, location and target the new type has no use for and makes those it needs.
+		 * kFind is taken as kExplore. Nothing for the type it has.
 		 */
 		void SetPackType(PTYPE a_type)
 		{

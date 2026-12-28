@@ -39,7 +39,8 @@ namespace RE::BSResource
 	public:
 		[[nodiscard]] bool operator==(const ID&) const noexcept = default;
 
-		// Sets the ID to the one of a path relative to Data (file, extension and folder hashed apart).
+		// Sets the ID to the one of a path relative to Data (file, extension and folder hashed apart). Start from an empty ID: a
+		// path without a folder leaves the folder's hash as it was, and an empty path writes nothing.
 		void GenerateFromPath(const char* a_path)
 		{
 			using func_t = void (*)(ID&, const char*);

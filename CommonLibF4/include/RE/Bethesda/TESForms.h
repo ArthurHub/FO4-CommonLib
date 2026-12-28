@@ -2700,7 +2700,8 @@ namespace RE
 			return func(this, a_ref, a_onTop);
 		}
 
-		// Takes the reference out of the cell's list, and its 3D out of the cell's.
+		// Takes the reference out of the cell's lists and clears its parent cell. In a persistent cell it takes off the
+		// ExtraPersistentCell instead, and the parent cell stays. The reference's 3D stays where it is.
 		void RemoveReference(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESObjectCELL::RemoveReference);

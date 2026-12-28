@@ -269,7 +269,7 @@ namespace RE
 		/**
 		 * Cancels the exterior cells queued to load in the background and pauses the BGSDynamicPersistenceManager, for loading
 		 * cells on the calling thread (TESWorldSpace::LoadCell). The pause is counted: each call needs one
-		 * ResumeMasterFileLoads, on every way out.
+		 * ResumeMasterFileLoads, on every way out. this isn't read.
 		 */
 		void CancelMasterFileLoads()
 		{
@@ -280,7 +280,7 @@ namespace RE
 
 		/**
 		 * Ends one CancelMasterFileLoads. The last one queues the persistence manager's waiting tasks; the canceled cell
-		 * loads aren't queued again here.
+		 * loads aren't queued again here. this isn't read.
 		 */
 		void ResumeMasterFileLoads()
 		{

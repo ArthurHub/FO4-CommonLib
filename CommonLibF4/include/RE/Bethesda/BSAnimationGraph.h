@@ -241,7 +241,7 @@ namespace RE
 		}
 
 		/**
-		 * Starts the active graph. False when the graph refuses.
+		 * Starts the active graph. False when the graph refuses, true when there is no graph.
 		 */
 		[[nodiscard]] bool Activate()
 		{

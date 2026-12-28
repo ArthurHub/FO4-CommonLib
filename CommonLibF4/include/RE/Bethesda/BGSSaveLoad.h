@@ -648,8 +648,9 @@ namespace RE
 
 		/**
 		 * Saves the game as a_name (no folder), or under a name of its own when null. On the main thread it is written before this
-		 * returns; from another one FO4VR queues it and gives false. a_userSave: false marks
-		 * it as one of the game's own (quick, auto and exit saves). Leave the device and the options as they are.
+		 * returns; from another one FO4VR queues it and gives false. False too when saving isn't allowed or the write failed.
+		 * a_userSave: false marks it as one of the game's own (quick, auto and exit saves). Leave the device and the options as
+		 * they are.
 		 */
 		bool SaveGame(const char* a_name, std::int32_t a_deviceID = -1, std::uint32_t a_options = 0, bool a_userSave = true)
 		{

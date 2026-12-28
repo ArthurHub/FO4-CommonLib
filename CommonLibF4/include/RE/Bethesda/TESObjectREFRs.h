@@ -1138,7 +1138,8 @@ namespace RE
 		}
 
 		// The lock's level as a number: its base level, which a leveled lock raises with the level of a_owner's place, 99 at
-		// most. GetLockLevel gives the step it falls in.
+		// most. A null a_owner takes the player's level, and a lock that needs a key keeps its base level. GetLockLevel gives
+		// the step it falls in.
 		[[nodiscard]] std::int32_t GetLevel(TESObjectREFR* a_owner)
 		{
 			using func_t = decltype(&REFR_LOCK::GetLevel);
@@ -1679,8 +1680,8 @@ namespace RE
 			return func(this);
 		}
 
-		// Whether it may be moved: one made at run time always, else not a static, a tree, a flora, a terminal, or a furniture
-		// but a power armor frame.
+		// Whether it may be moved: one made at run time always, else not a static (but a marker), a static collection, a tree, a
+		// flora, a terminal, or a furniture (but a power armor frame).
 		[[nodiscard]] bool CanBeMoved()
 		{
 			using func_t = decltype(&TESObjectREFR::CanBeMoved);

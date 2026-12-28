@@ -2433,7 +2433,8 @@ namespace RE
 		}
 
 		/**
-		 * a_object's full health scaled by the list's ExtraHealth (its kHealth extra) when it has one.
+		 * a_object's full health scaled by the list's ExtraHealth (its kHealth extra) when it has one. -1 for an object
+		 * without health.
 		 */
 		float GetHealth(TESBoundObject* a_object)
 		{

@@ -180,7 +180,8 @@ namespace RE
 		enum class VATS_MODE_ENUM
 		{
 			kNone = 0,
-			kPlayback = 1
+			kPlayback = 1,   // the flat game's
+			kPlaybackVR = 2  // FO4VR's: it sets nothing up for a 1
 		};
 
 		virtual ~VATS();  // 00
@@ -259,7 +260,8 @@ namespace RE
 		}
 
 		/**
-		 * Enters or leaves the playback and sends VATSEvents::ModeChange. VR's also handles a mode 2, which nothing there sets.
+		 * Enters the playback (kPlayback on flat, kPlaybackVR on FO4VR, where a kPlayback is only stored) or leaves it (kNone), and
+		 * sends VATSEvents::ModeChange. Nothing when a_mode is the mode already.
 		 */
 		void SetMode(VATS_MODE_ENUM a_mode)
 		{

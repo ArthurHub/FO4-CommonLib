@@ -54,7 +54,8 @@ namespace RE
 		}
 
 		// Where a_point is on the screen: x from the left and y from the bottom, both from 0 to 1 inside a_port, and its depth.
-		// False when it is behind the camera.
+		// A point behind the camera gives true too, at the place it would have as far ahead: check the side first, it is behind
+		// when the fourth row of a_worldToCam times the point is below 0. False, with nothing written, only when that is within a_zeroTolerance of 0.
 		static bool WorldPtToScreenPt3(const float (&a_worldToCam)[4][4], const NiRect<float>& a_port, const NiPoint3& a_point, float& a_x, float& a_y, float& a_z, float a_zeroTolerance = 1e-5F)
 		{
 			using func_t = bool (*)(const float(&)[4][4], const NiRect<float>&, const NiPoint3&, float&, float&, float&, float);
