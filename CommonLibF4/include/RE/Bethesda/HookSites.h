@@ -2669,12 +2669,8 @@ namespace RE::HookSites
 		REL::VariantID(1390075, 2319338, 0x290D640)  // OG 1390075, VR: checked
 	};
 
-	// DrawWorld::RenderUI's call that draws the image space effects 15 to 21. NGVR hooks it.
-	inline constexpr CallSite RenderUIEffects{
-		REL::VariantID(587723, 2318322, 0x284E370),  // DrawWorld::RenderUI, VR: checked
-		REL::VariantOffset(0xD3, 0xB7, 0x127),
-		REL::VariantID(459505, 2316593, 0x27AFD70)  // ImageSpaceManager::RenderEffectRange, VR: checked
-	};
+	// DrawWorld::RenderUI's call that draws the image space effects 15 to 21, by another name. NGVR hooks it.
+	inline constexpr CallSite RenderUIEffects = EffectRangeAfterInterface;
 
 	// The cascaded sun shadow pass' call that sets a cascade's depth target (OG 1144068). NGVR hooks it.
 	inline constexpr CallSite CascadeDepthTarget{
