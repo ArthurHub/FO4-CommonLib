@@ -6,10 +6,17 @@
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/CombatGroup.h"
 #include "RE/Bethesda/CombatObject.h"
+#include "RE/Bethesda/TESObjectREFRs.h"
+#include "RE/Bethesda/TESRace.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BGSAttackData;
+
+	class CombatPath;
+	class CombatProjectileAimController;
+
 	class CombatBehaviorTree;
 
 	class Actor;
@@ -197,7 +204,23 @@ namespace RE
 	static_assert(offsetof(CombatState, damageTaken) == 0x78);
 
 	/**
-	 * What the combat behavior of an actor with a gun works with. Its fields are not mapped.
+	 * An attack animation of a melee attacker: how far it reaches and how long it takes.
+	 */
+	struct CombatAttackData
+	{
+	public:
+		// members
+		NiPointer<BGSAttackData> attackData;         // 00
+		NiPoint3                 attackVector;       // 08
+		NiPoint3                 attackTranslation;  // 14
+		float                    attackDistance;     // 20
+		float                    attackTime;         // 24
+		AITimer                  recoveryTimer;      // 28 - until it may be used again
+	};
+	static_assert(sizeof(CombatAttackData) == 0x30);
+
+	/**
+	 * What the combat behavior of an actor with a gun works with.
 	 */
 	class CombatBehaviorContextGun
 	{
@@ -212,10 +235,19 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(853454, 2216142) };  // VR: tested
 			return func(this);
 		}
+
+		// members
+		AITimer                                  targetUpdateTimer;         // 00
+		AITimer                                  gunStateUpdateTimer;       // 08
+		NiPointer<CombatProjectileAimController> aimController;             // 10
+		NiPointer<CombatProjectileAimController> suppressionAimController;  // 18 - for shooting at a target it doesn't see
+		CombatProjectileAimController*           currentAimController;      // 20 - one of the two
+		BGSObjectInstance                        weapon;                    // 28
+		BGSEquipIndex                            equipIndex;                // 38
 	};
 
 	/**
-	 * What the combat behavior of an actor in melee works with. Its fields are not mapped.
+	 * What the combat behavior of an actor in melee works with.
 	 */
 	class CombatBehaviorContextMelee
 	{
@@ -229,14 +261,32 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(891003, 2243572) };  // VR: checked
 			return func(this);
 		}
+
+		// members
+		BSTArray<CombatAttackData> attacks;              // 00
+		BSTArray<CombatAttackData> chargeAttacks;        // 18
+		std::uint32_t              attackType;           // 30
+		float                      reach;                // 34
+		float                      minAttackDistance;    // 38
+		float                      maxAttackDistance;    // 3C
+		float                      speedMult;            // 40
+		std::uint64_t              currentEquipmentSet;  // 48 - what the attacks were computed for
+		BGSObjectInstance          item;                 // 50
+		BGSEquipIndex              equipIndex;           // 60
+		std::uint64_t              unk68;                // 68
 	};
 
 	/**
-	 * The combat behavior of looking for a better weapon, armor or shield nearby. Its fields are not mapped.
+	 * The combat behavior of looking for a better weapon, armor or shield nearby.
 	 */
 	class CombatBehaviorFindObject
 	{
 	public:
+		/**
+		 * An object nearby with what it would replace, and its score. 0x68 bytes.
+		 */
+		struct ObjectData;
+
 		/**
 		 * What a search works with: the actor, where it and its target are, the scores of what it has. Its fields are not mapped.
 		 */
@@ -251,10 +301,14 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1333384, 2241004) };  // VR: checked
 			return func(this, a_armor, a_distanceSquared, a_search);
 		}
+
+		// members
+		BSTArray<ObjectData>  objects;  // 00 - what was found, with its score
+		NiPointer<CombatPath> path;     // 18 - to the one it goes for
 	};
 
 	/**
-	 * The combat behavior of firing a gun. Its fields are not mapped.
+	 * The combat behavior of firing a gun.
 	 */
 	class CombatBehaviorGunFire
 	{
@@ -268,6 +322,9 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1428184, 2216166) };  // VR: checked
 			return func(this);
 		}
+
+		// members
+		AITimer waitTimer;  // 00
 	};
 
 	/**
@@ -746,7 +803,7 @@ namespace RE
 	}
 
 	/**
-	 * What actors say in combat, and how often. Its fields are not mapped.
+	 * What actors say in combat, and how often.
 	 */
 	class CombatDialogueManager
 	{
@@ -771,11 +828,42 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(966312, 2238050) };  // VR: tested
 			return func(this, a_actor, a_target, a_type, a_subtype, a_force, a_delay);
 		}
+
+		// members
+		std::uint32_t   unk00;  // 00
+		BSReadWriteLock lock;   // 04
 	};
 
 	/**
-	 * What a fighting actor can attack, defend and heal with, scored for the choice of its equipment. Its fields are
-	 * not mapped.
+	 * Items that can be used together, and how good they are as a whole. The ranges are in game units.
+	 */
+	struct CombatEquipment
+	{
+	public:
+		// members
+		BSTArray<NiPointer<CombatInventoryItem>> items;         // 00
+		float                                    score;         // 18
+		float                                    maxRange;      // 1C
+		float                                    optimalRange;  // 20
+		float                                    minimumRange;  // 24
+		std::uint16_t                            slots;         // 28 - the actor's equip slots they take, a bit for each
+	};
+	static_assert(sizeof(CombatEquipment) == 0x30);
+
+	/**
+	 * An item a fighting actor has equipped, and since when.
+	 */
+	struct CombatEquippedItem
+	{
+	public:
+		// members
+		NiPointer<CombatInventoryItem> item;       // 00
+		AITimeStamp                    equipTime;  // 08
+	};
+	static_assert(sizeof(CombatEquippedItem) == 0x10);
+
+	/**
+	 * What a fighting actor can attack, defend and heal with, scored for the choice of its equipment.
 	 */
 	class CombatInventory
 	{
@@ -819,5 +907,36 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(986368, 2238372) };  // VR: checked
 			return func(this);
 		}
+
+		// members
+		CombatController*                        controller;                    // 00
+		BSTArray<NiPointer<CombatInventoryItem>> items[7];                      // 08 - by the item's GetCategory
+		BSTArray<BGSObjectInstance>              primaryItems;                  // B0 - guns and bows that wait for their ammunition
+		BSTArray<TESForm*>                       secondaryItems;                // C8 - ammunition
+		const BSTArray<EquipSlotData>*           equipSlots;                    // E0 - the race's
+		std::uint8_t                             itemCounts[0x30];              // E8 - a hash map: how many of each item the actor has
+		BSTArray<BGSObjectInstance>              defaultEquipment;              // 118
+		CombatEquipment                          desiredEquipment;              // 130 - the choice
+		CombatEquipment                          currentEquipment;              // 160
+		BSTArray<CombatEquippedItem>             equippedItems;                 // 190
+		AITimer                                  updateTimer;                   // 1A8
+		float                                    maxRange;                      // 1B0 - this and the next: of the current equipment
+		float                                    optimalMinRange;               // 1B4
+		float                                    optimalMaxRange;               // 1B8
+		float                                    actorExtents;                  // 1BC - the attacker's and the target's together
+		float                                    actorCollisionExtents;         // 1C0
+		float                                    effectiveDistanceMin;          // 1C4
+		float                                    effectiveDistanceMax;          // 1C8
+		float                                    maximumOffensiveRange;         // 1CC
+		float                                    maximumOptimalOffensiveRange;  // 1D0
+		float                                    minimumRange;                  // 1D4
+		float                                    optimalRangeMult;              // 1D8
+		float                                    detectionRange;                // 1DC
+		std::uint32_t                            itemRestrictions;              // 1E0 - the categories the actor can't use now, a bit for each
+		std::uint16_t                            availableEquipSlots;           // 1E4 - those whose limb isn't crippled or gone, a bit for each
+		std::uint16_t                            defaultEquipmentSlots;         // 1E6
+		std::uint16_t                            flags;                         // 1E8
+		BSReadWriteLock                          lock;                          // 1EC
 	};
+	static_assert(sizeof(CombatInventory) == 0x1F8);
 }

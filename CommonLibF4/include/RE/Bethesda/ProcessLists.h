@@ -421,7 +421,7 @@ namespace RE
 	};
 
 	/**
-	 * A crime somebody has seen: who, what, where, the bounty. Its fields are not mapped.
+	 * A crime somebody has seen: who, what, where, the bounty.
 	 */
 	class Crime
 	{
@@ -435,5 +435,29 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1048076, 2234960) };  // VR: tested
 			return func(this);
 		}
+
+		// members
+		std::uint32_t         refCount;          // 00
+		PackageNS::CRIME_TYPE type;              // 04
+		ObjectRefHandle       victim;            // 08 - who was robbed or attacked, or what was trespassed on
+		ActorHandle           criminal;          // 0C
+		bool                  reported;          // 10
+		TESBoundObject*       stolenObject;      // 18
+		std::uint32_t         stolenCount;       // 20
+		BSTArray<ActorHandle> witnesses;         // 28 - who knows of it
+		TESForm*              owner;             // 40 - of what was stolen
+		std::uint32_t         crimeNumber;       // 48
+		bool                  guardsResponding;  // 4C
+		std::uint32_t         crimeStamp;        // 50
+		float                 crimeTimeStamp;    // 54
+		std::uint32_t         crimeGoldAdded;    // 58 - the bounty
+		TESFaction*           crimeFaction;      // 60 - that keeps the bounty
+		bool                  cannotRemove;      // 68
+		std::uint16_t         commentCount;      // 6A
+		std::uint32_t         value;             // 6C - of what was stolen
+		float                 weight;            // 70
+		bool                  processed;         // 74
+		std::uint32_t         crimeDay;          // 78
+		BSReadWriteLock       lock;              // 7C
 	};
 }
