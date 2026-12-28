@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/Atomic.h"
 #include "RE/Bethesda/BSContainer.h"
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
@@ -21,6 +22,10 @@
 
 namespace RE
 {
+	class IPathBuilder;
+	class PathManagerImpl;
+	class PathingTaskData;
+
 	class BSPathingLocation;
 
 	class BSPathingCell;
@@ -2581,7 +2586,7 @@ namespace RE
 	static_assert(sizeof(PathingStreamSaveGame) == 0x10);
 
 	/**
-	 * What the AI asks for its paths: it hands the requests to the path server. Its fields are not mapped.
+	 * What the AI asks for its paths: it hands the requests to the path server.
 	 */
 	class BSPathManager
 	{
@@ -2604,14 +2609,26 @@ namespace RE
 			static REL::Relocation<BSPathManager*> data{ REL::RelocationID(265402, 2688750, 265402, 4796014) };  // VR: tested
 			return data.get();
 		}
+
+		// members
+		PathManagerImpl* impl;            // 00
+		std::uint64_t    unk08;           // 08
+		std::uint64_t    unk10;           // 10
+		std::uint8_t     unk18;           // 18
+		bool             forceImmediate;  // 19 - a path is computed at once, not in the queue
 	};
 
 	/**
-	 * The path server behind BSPathManager: its queues and its thread. Its fields are not mapped.
+	 * The path server behind BSPathManager: its queues and its thread.
 	 */
 	class PathManagerImpl
 	{
 	public:
+		/**
+		 * A task that is done, or a call to wake up. 0x10 bytes.
+		 */
+		struct PathManagerMessage;
+
 		/**
 		 * Gives the path server a request. The answer comes through the queue.
 		 */
@@ -2621,10 +2638,29 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1214536, 2300926) };  // VR: tested
 			return func(this, a_request, a_queue);
 		}
+
+		// members
+		std::uint8_t                 unk00[0x50];           // 00 - the server's thread
+		PathingTaskData*             taskHead;              // 50
+		PathingTaskData**            taskTail;              // 58
+		BSEventFlag                  haveWork;              // 60
+		BSEventFlag                  workComplete;          // 68
+		BSNonReentrantSpinLock       taskQueueLock;         // 70
+		bool                         paused;                // 74
+		bool                         stopping;              // 75
+		BSSpinLock                   taskletsCompleteLock;  // 78
+		BSTArray<PathManagerMessage> taskletsComplete;      // 80
+		std::uint32_t                state;                 // 98
+		std::uint32_t                pauseRetryCount;       // 9C
+		BSSpinLock                   taskCountLock;         // A0
+		std::uint32_t                currentTaskCount;      // A8
+		bool                         cancelPaths;           // AC
+		BSSpinLock                   updateLock;            // B0
+		std::uint32_t                requestPauseCount;     // B8
 	};
 
 	/**
-	 * One path on its way through the path server: the request, the search, the answer. Its fields are not mapped.
+	 * One path on its way through the path server: the request, the search, the answer.
 	 */
 	class PathingTaskData
 	{
@@ -2638,5 +2674,20 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(877770, 2300915) };  // VR: checked
 			return func(this);
 		}
+
+		// members
+		std::uint32_t                               refCount;             // 00
+		BSTSmartPointer<BSPathingRequest>           request;              // 08
+		BSTSmartPointer<BSPathingSolution>          solution;             // 10
+		IPathBuilder*                               pathBuilder;          // 18
+		PathingTaskData*                            next;                 // 20 - in the server's queue
+		BSSpinLock                                  rayCastLock;          // 28
+		BSTArray<void*>                             rayCastRequests;      // 30
+		BSTArray<void*>                             rayCastPaths;         // 48
+		BSTSmartPointer<BSActorPathingMessageQueue> messageQueue;         // 60 - where the answer goes
+		bool                                        waitingForRayCasts;   // 68
+		bool                                        waitingForHavokPath;  // 69
+		bool                                        running;              // 6A
+		bool                                        yielding;             // 6B
 	};
 }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/IOTask.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
@@ -52,5 +53,11 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(392281, 2191890) };  // VR: checked
 			return func(this, a_node);
 		}
+
+		// members
+		std::uint64_t   unk00;                // 00
+		std::uint64_t   queuedReferences[6];  // 08 - a hash map: the task of each reference whose 3D is being loaded
+		std::uint64_t   delayedQueue[6];      // 38 - a hash map
+		BSReadWriteLock referencesLock;       // 68
 	};
 }

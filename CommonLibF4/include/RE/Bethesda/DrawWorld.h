@@ -4,11 +4,14 @@
 #include "RE/Bethesda/BSShaderManager.h"
 #include "RE/Bethesda/BSShaderUtil.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/NetImmerse/NiMatrix3.h"
 #include "RE/NetImmerse/NiPoint.h"
 #include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
+	class BSShaderMaterial;
+
 	class BSCullingGroup;
 	class BSRenderPass;
 
@@ -701,11 +704,16 @@ namespace RE
 	}
 
 	/**
-	 * Draws the distant objects many of which look the same, by instances. Its fields are not mapped.
+	 * Draws the distant objects many of which look the same, by instances.
 	 */
 	class BSDistantObjectInstanceRenderer
 	{
 	public:
+		/**
+		 * One kind of object: its handle, its shape and the blocks of its instances. 0x28 bytes.
+		 */
+		struct InstancedGeometry;
+
 		/**
 		 * The renderer, made at its first use.
 		 */
@@ -725,5 +733,15 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(148163, 2317917, 0) };  // VR: broken (one argument more there)
 			return func(this);
 		}
+
+		// members
+		BSTArray<InstancedGeometry> objectTypes;    // 00
+		std::uint32_t               nextHandle;     // 18
+		BSRenderPass*               pass;           // 20
+		BSShaderMaterial*           material;       // 28
+		std::uint32_t               geometryCount;  // 30
+		NiPoint3                    worldOffset;    // 34
+		NiMatrix3                   worldRotate;    // 40
+		bool                        enabled;        // 70
 	};
 }

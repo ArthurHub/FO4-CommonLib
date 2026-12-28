@@ -225,6 +225,11 @@ namespace RE
 				static REL::Relocation<func_t> func{ REL::VariantID(308794, 2209592, 0x681A80) };  // VR: tested
 				return func(this, a_geometry);
 			}
+
+			// members
+			TESNPC* npc;                         // 00
+			bool    forceNewTextures;            // 08
+			bool    updateTextureFilenamesOnly;  // 09
 		};
 
 		/**

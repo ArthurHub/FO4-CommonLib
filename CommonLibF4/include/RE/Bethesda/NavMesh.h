@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
@@ -1379,6 +1380,16 @@ namespace RE
 	class DynamicNavmesh
 	{
 	public:
+		/**
+		 * A precut of a workshop object, to switch on or off. 0x80 bytes.
+		 */
+		struct PrecutActivationRecord;
+
+		/**
+		 * An object that cuts the navmesh, or stops to. 0xC0 bytes.
+		 */
+		struct OperationRecord;
+
 		class BuildThread;
 		static DynamicNavmesh* GetSingleton()
 		{
@@ -1392,6 +1403,19 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(854653, 2301428) };
 			return func(this);
 		}
+
+		// members
+		std::uint64_t                    unk00;                  // 00
+		BSTArray<PrecutActivationRecord> precutToggles;          // 08
+		BSTArray<std::uint32_t>          newNavmeshesToPrecut;   // 20 - form IDs
+		std::uint8_t                     activePrecutIDs[0x30];  // 38 - a hash set
+		BSTArray<OperationRecord>        operations;             // 68
+		BSSpinLock                       updatePrecutLock;       // 80
+		BSSpinLock                       updateOperationsLock;   // 88
+		BuildThread*                     buildThread;            // 90
+		float                            lastModificationTime;   // 98
+		bool                             needsBuild;             // 9C
+		bool                             waitingForPathManager;  // 9D
 	};
 
 	/**

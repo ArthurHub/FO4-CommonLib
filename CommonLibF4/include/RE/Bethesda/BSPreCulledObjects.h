@@ -40,8 +40,7 @@ namespace RE
 	}
 
 	/**
-	 * Tests many bounds at once against a compound frustum. BSCullingGroup's work is done by it. Its fields are not
-	 * mapped.
+	 * Tests many bounds at once against a compound frustum. BSCullingGroup's work is done by it.
 	 */
 	class BSCuller
 	{
@@ -55,10 +54,19 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1527196, 2275911) };  // VR: tested
 			return func(this, a_flag);
 		}
+
+		// members
+		float              planes[6][4];          // 00 - the frustum's, each value of all planes together
+		float              sphereBounds[512][4];  // 60 - center and radius of each entry
+		NiAVObject*        objects[512];          // 2060
+		std::uint8_t       flags[512][5];         // 3060 - what the culling does with each entry
+		BSCompoundFrustum* compoundFrustum;       // 3A60
+		std::uint32_t      size;                  // 3A68 - the entries
+		std::uint8_t       unk3A6C[4];            // 3A6C
 	};
 
 	/**
-	 * A set of objects to cull against one camera, which a job each works on. Its fields are not mapped.
+	 * A set of objects to cull against one camera, which a job each works on.
 	 */
 	class BSCullingGroup
 	{
@@ -146,6 +154,37 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::VariantID(158202, 0, 0x2864660) };  // VR: checked
 			return func(this, a_frustum);
 		}
+
+		// members
+		float planes[6][4];  // 00
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		std::uint8_t       unk060[0x10];            // 60
+		std::uint8_t       subGroups[0x38];         // 70 - an arena, as nodeCullers and the next two: what was added, 512 to a BSCuller
+		std::uint8_t       nodeCullers[0x38];       // A8
+		BSCuller*          currentNodeCuller;       // E0 - the one that isn't full
+		std::uint8_t       geometryCullers[0x38];   // E8
+		BSCuller*          currentGeometryCuller;   // 120
+		std::uint8_t       geometryCullers2[0x38];  // 128
+		BSCuller*          currentGeometryCuller2;  // 160
+		BSCompoundFrustum* compoundFrustum;         // 168
+		NiCamera*          camera;                  // 170
+		bool               useExistingVisibility;   // 178
+		bool               callFadeNodeOnVisible;   // 179
+		bool               ignorePreCull;           // 17A
+#else
+		std::uint8_t       subGroups[0x38];         // 60 - an arena, as nodeCullers and the next two: what was added, 512 to a BSCuller
+		std::uint8_t       nodeCullers[0x38];       // 98
+		BSCuller*          currentNodeCuller;       // D0 - the one that isn't full
+		std::uint8_t       geometryCullers[0x38];   // D8
+		BSCuller*          currentGeometryCuller;   // 110
+		std::uint8_t       geometryCullers2[0x38];  // 118
+		BSCuller*          currentGeometryCuller2;  // 150
+		BSCompoundFrustum* compoundFrustum;         // 158
+		NiCamera*          camera;                  // 160
+		bool               useExistingVisibility;   // 168
+		bool               callFadeNodeOnVisible;   // 169
+		bool               ignorePreCull;           // 16A
+#endif
 	};
 
 	struct BSPreCulledObjects

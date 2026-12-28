@@ -2,6 +2,7 @@
 
 #include "RE/Bethesda/BSGraphics.h"
 #include "RE/Bethesda/BSLock.h"
+#include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/MemoryManager.h"
 #include "RE/NetImmerse/NiAVObject.h"
 #include "RE/NetImmerse/NiProperty.h"
@@ -759,11 +760,16 @@ namespace RE
 #endif
 
 	/**
-	 * Puts many shapes together into one. Its fields are not mapped.
+	 * Puts many shapes together into one.
 	 */
 	class BSMeshCombiner
 	{
 	public:
+		/**
+		 * The shapes of one vertex description, for each level of detail. 0x60 bytes.
+		 */
+		struct DescEntry;
+
 		/**
 		 * Adds a shape, or a part of its triangles for one level of detail. a_leaves is the leaf animation it hangs
 		 * under, a_index gets its place among the added ones; both may be null.
@@ -794,6 +800,11 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1546307, 0) };  // VR: checked
 			return func(a_left, a_right);
 		}
+
+		// members
+		BSTArray<DescEntry>                 entries;        // 00
+		BSTArray<NiPointer<BSLeafAnimNode>> leafAnimNodes;  // 18
+		bool                                generateExtra;  // 30
 	};
 }
 

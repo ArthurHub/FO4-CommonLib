@@ -1,10 +1,13 @@
 #pragma once
 
+#include "RE/Bethesda/Atomic.h"
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPreCulledObjects.h"
 #include "RE/Bethesda/BSResource/BSResourceEnums.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/IOTask.h"
 #include "RE/NetImmerse/NiPoint.h"
+#include "RE/NetImmerse/NiSmartPointer.h"
 
 namespace RE
 {
@@ -17,11 +20,21 @@ namespace RE
 namespace RE::BSPrecomputedVisibility
 {
 	/**
-	 * The precomputed visibility (previs) of the loaded cells. Its fields are not mapped.
+	 * The precomputed visibility (previs) of the loaded cells.
 	 */
 	class MultiCellVisibilityData
 	{
 	public:
+		/**
+		 * A cell with visibility data, and its form ID. 0x10 bytes.
+		 */
+		struct CellVisibilityDataRecord;
+
+		/**
+		 * A moving object to add to the data or to take out. 0x10 bytes.
+		 */
+		struct PendingDynamicObjectUpdate;
+
 		class TomeCollectionBuildTask;
 		MultiCellVisibilityData() = delete;
 		MultiCellVisibilityData(const MultiCellVisibilityData&) = delete;
@@ -91,6 +104,47 @@ namespace RE::BSPrecomputedVisibility
 			static REL::Relocation<func_t> func{ REL::RelocationID(1068766, 2317361) };  // VR: checked
 			return func(this);
 		}
+
+		// members
+		std::uint64_t          unk000;             // 00
+		BSCriticalSection      updateAllLock;      // 08
+		BSSpinLock             updateTomeLock;     // 30
+		BSNonReentrantSpinLock updateDynamicLock;  // 38
+		BSEventFlag            queryDoneEvent;     // 40
+		void*                  queryJobList;       // 48
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		BSEventFlag                          unk050;                       // 50 - this and the next are made and never used
+		BSEventFlag                          unk058;                       // 58
+		void*                                shadowQueryJobList;           // 60
+		void*                                rainQueryJobList;             // 68
+		std::uint8_t                         duplicateMask[0x10];          // 70
+		BSTArray<CellVisibilityDataRecord>   activeCells;                  // 80
+		std::uint8_t                         unk098[0x60];                 // 98 - the moving objects' set
+		BSTArray<PendingDynamicObjectUpdate> pendingDynamicObjectUpdates;  // F8
+		NiPointer<TomeCollectionBuildTask>   tomeCollectionBuildTask;      // 110
+		const void*                          singleCellTome;               // 118
+		void*                                tomeCollection;               // 120
+		void*                                pendingTomeCollection;        // 128
+		std::uint8_t                         unk130[0x10];                 // 130
+		std::uint32_t                        queryMode;                    // 140
+		bool                                 isPaused;                     // 144
+		bool                                 cellsChanged;                 // 145
+#else
+		BSEventFlag                          shadowQueryDoneEvent;         // 50
+		void*                                shadowQueryJobList;           // 58
+		std::uint8_t                         duplicateMask[0x10];          // 60
+		BSTArray<CellVisibilityDataRecord>   activeCells;                  // 70
+		std::uint8_t                         unk088[0x30];                 // 88 - the moving objects' set
+		BSTArray<PendingDynamicObjectUpdate> pendingDynamicObjectUpdates;  // B8
+		NiPointer<TomeCollectionBuildTask>   tomeCollectionBuildTask;      // D0
+		const void*                          singleCellTome;               // D8
+		void*                                tomeCollection;               // E0
+		void*                                pendingTomeCollection;        // E8
+		std::uint8_t                         unk0F0[0x10];                 // F0
+		std::uint32_t                        queryMode;                    // 100
+		bool                                 isPaused;                     // 104
+		bool                                 cellsChanged;                 // 105
+#endif
 	};
 
 	/**

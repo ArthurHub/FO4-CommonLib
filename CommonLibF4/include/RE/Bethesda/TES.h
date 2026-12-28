@@ -1,8 +1,10 @@
 #pragma once
 
 #include "RE/Bethesda/BSContainer.h"
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
 #include "RE/Bethesda/BSTEvent.h"
+#include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/BSTList.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTTuple.h"
@@ -15,6 +17,8 @@
 
 namespace RE
 {
+	class CellLoaderTask;
+
 	enum class IO_TASK_PRIORITY;
 
 	class BGSLocation;
@@ -53,7 +57,7 @@ namespace RE
 
 	// The game's world manager: the cells around the player and the world they are in.
 	/**
-	 * Loads the exterior cells around the player, on its own thread. Its fields are not mapped.
+	 * Loads the exterior cells around the player, on its own thread.
 	 */
 	class ExteriorCellLoader
 	{
@@ -85,6 +89,10 @@ namespace RE
 			static REL::Relocation<func_t> func{ REL::RelocationID(1133249, 2199881) };  // VR: checked
 			return func(a_data);
 		}
+
+		// members
+		BSReadWriteLock                                      mapLock;      // 00
+		BSTHashMap<std::uint32_t, NiPointer<CellLoaderTask>> queuedCells;  // 08 - by the cell's place in the grid
 	};
 
 	class __declspec(novtable) TES :
