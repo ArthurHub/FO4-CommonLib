@@ -371,7 +371,8 @@ namespace RE
 		}
 
 		/**
-		 * The reference a package's location is near to: the one it names, the actor's linked one, or the actor itself. Null without one.
+		 * The reference a package's location is near to: the one it names, the actor's linked one, or the actor itself, which a package
+		 * without a location gives too. Null when the location's reference isn't there.
 		 */
 		[[nodiscard]] TESObjectREFR* GetLocationReference(Actor* a_actor)
 		{
