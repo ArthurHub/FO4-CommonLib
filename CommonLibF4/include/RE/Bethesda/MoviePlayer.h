@@ -13,8 +13,8 @@ namespace RE
 
 	/**
 	 * The engine's Bink video player: the main menu's background loop, the Pip-Boy's S.P.E.C.I.A.L. videos and
-	 * Papyrus' Game.PlayBink. Its size differs by runtime (0x38 bytes on 1.10.163 and VR, 0x58 on 1.10.984+), so it declares
-	 * no members: the engine makes and owns every Movie, and its functions and accessors are what can be used.
+	 * Papyrus' Game.PlayBink. The engine makes and owns every Movie. It is 0x38 bytes on 1.10.163 and VR and 0x58 from 1.10.984 on,
+	 * where the members have the same places and what follows them isn't mapped.
 	 */
 	class __declspec(novtable) Movie :
 		public BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>  // 00
@@ -189,15 +189,20 @@ namespace RE
 			return func(a_name, a_size, a_suffix);
 		}
 
-#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-	private:
 		// members
-		std::byte unk08[0x30];  // 08
-#endif
+		void*         bink;           // 08 - the Bink handle, null while no movie is open
+		void*         textures;       // 10 - the frame's, made by LoadBink
+		std::uint32_t frame;          // 18
+		std::uint32_t skippedFrames;  // 1C
+		std::uint32_t soundTrack;     // 20
+		float         scale;          // 24 - of the picture; 1 on VR, which doesn't fit it to the screen
+		float         offsetX;        // 28 - half of the width the scaled picture leaves free
+		float         offsetY;        // 2C
+		State         state;          // 30
+		bool          opening;        // 34 - only while Play opens the movie
+		bool          unk35;          // 35
 	};
-#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	static_assert(sizeof(Movie) == 0x38);
-#endif
 
 	/**
 	 * A class of the engine's. Its fields are not mapped.
