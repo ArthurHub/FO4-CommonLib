@@ -341,7 +341,8 @@ namespace RE
 				}
 
 				/**
-				 * Lets a stack go on that was frozen, when nothing it waits for is left. The caller holds the VM's locks.
+				 * Lets a frozen stack go on, unless another stack holds the lock of the object it runs on: then it stays frozen. Always
+				 * true, so freezeState has the answer. The caller holds the VM's locks.
 				 */
 				[[nodiscard]] bool AttemptStackThaw(BSScript::Stack* a_stack)
 				{

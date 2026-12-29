@@ -79,13 +79,15 @@ namespace RE
 			}
 
 			// members
-			StateOutput       current;   // 00
-			StateOutput       previous;  // 40 - from the last state, to move on from
-			BaseState*        state;     // 80 - null while it is off
-			void*             unk88;     // 88
-			NiPointer<NiNode> root;      // 90
-			float             duration;  // 98 - of the way from the last state to this one, in seconds
-			float             elapsed;   // 9C
+			StateOutput       current;     // 00
+			StateOutput       previous;    // 40 - from the last state, to move on from
+			BaseState*        state;       // 80 - null while it is off
+			void*             unk88;       // 88 - an object whose first virtual Update calls when the way to the state ends
+			NiPointer<NiNode> root;        // 90
+			float             duration;    // 98 - of the way from the last state to this one, in seconds
+			float             elapsed;     // 9C
+			bool              movesRoot;   // A0 - whether Update moves root and sets the camera's field of view; true at first
+			bool              isNewState;  // A1 - from a change of the state to the next Update
 		};
 	}
 

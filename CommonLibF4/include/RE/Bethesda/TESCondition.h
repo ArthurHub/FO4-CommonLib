@@ -136,9 +136,10 @@ namespace RE
 		 */
 		[[nodiscard]] static bool CheckValue(ENUM_COMPARISON_CONDITION a_comparison, float a_left, float a_right)
 		{
-			using func_t = decltype(&TESCondition::CheckValue);
+			// the code compares the whole register, and the enum has one byte
+			using func_t = bool (*)(std::uint32_t, float, float);
 			static REL::Relocation<func_t> func{ REL::RelocationID(650626, 2211992) };  // VR: checked
-			return func(a_comparison, a_left, a_right);
+			return func(std::to_underlying(a_comparison), a_left, a_right);
 		}
 
 		/**
