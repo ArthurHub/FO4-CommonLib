@@ -24,7 +24,8 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::GameScript__QuestCallbackMgr };
 
 			/**
-			 * Keeps a script's stack until a quest's stage is done. False when it is done already.
+			 * Notes a script's stack to be woken when a quest's stage is set, whether or not that stage is done already. False when the
+			 * form isn't a quest.
 			 */
 			[[nodiscard]] bool WaitForQuestStage(std::uint32_t a_questID, std::uint32_t a_stage, std::uint32_t a_stackID, BSScript::IVirtualMachine* a_vm)
 			{

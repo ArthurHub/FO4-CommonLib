@@ -545,7 +545,7 @@ namespace RE
 	{
 	public:
 		/**
-		 * Makes the projectile's muzzle flash light at flash3D and keeps it in unk20, unless muzzle flash lights are off.
+		 * Makes the projectile's muzzle flash light at flash3D and keeps it in light, unless muzzle flash lights are off.
 		 */
 		void AttachLight()
 		{
@@ -555,8 +555,8 @@ namespace RE
 		}
 
 		/**
-		 * Adds the light to the scene while the flash shows and scales it by the flash's age. With a_moveWithOrigin it first
-		 * moves the light by the last shift of the world's origin.
+		 * Adds the light to the scene while the flash is enabled, with a dimmer of 1, and sets the dimmer to 0 else. With a_moveWithOrigin
+		 * it first moves the light by the last shift of the world's origin.
 		 */
 		void UpdateLight(bool a_moveWithOrigin)
 		{

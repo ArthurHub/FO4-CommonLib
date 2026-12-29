@@ -3076,8 +3076,8 @@ namespace RE
 		}
 
 		/**
-		 * Adds an object a leveled list has picked to the result, or raises the count of the same one. The result is
-		 * always null.
+		 * Adds an object a leveled list has picked to the result, or raises the count of the same one. For a weapon that
+		 * is new in the result it gives the weapon's list of ammo for NPCs (npcAddAmmoList), else null.
 		 */
 		[[nodiscard]] static TESLeveledList* AddCalcedObject(BSScrapArray<CALCED_OBJECT>& a_objects, TESBoundObject* a_object, std::int32_t a_count, ContainerItemExtra* a_extra, INSTANCE_FILTER* a_filter, const char* a_name)
 		{
