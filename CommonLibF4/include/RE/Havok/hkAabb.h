@@ -24,9 +24,10 @@ namespace RE
 	static_assert(sizeof(hkAabb) == 0x20);
 
 	/**
-	 * A box in the broad phase's 16-bit coordinates. hkIntSpaceUtil holds the factors to and from Havok's.
+	 * A box in the broad phase's 16-bit coordinates. hkIntSpaceUtil holds the factors to and from Havok's. Havok reads it as one
+	 * aligned register, so a copy at an address that isn't a multiple of 16 crashes.
 	 */
-	class hkAabb16
+	class alignas(0x10) hkAabb16
 	{
 	public:
 		// members
