@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSResourceNiBinaryStream.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
 #include "RE/NetImmerse/NiObject.h"
@@ -261,7 +262,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSTextureArray__MasterTexture };
 
 		// members
-		std::uint8_t unk60[0x148];  // 60
+		std::uint8_t    unk60[0x130];  // 060
+		BSReadWriteLock unk190;        // 190
+		std::uint8_t    unk198[0x10];  // 198
 	};
 	static_assert(sizeof(BSTextureArray::MasterTexture) == 0x1A8);
 }

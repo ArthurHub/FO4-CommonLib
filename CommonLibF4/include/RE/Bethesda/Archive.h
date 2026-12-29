@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/TESFile.h"
 #include "RE/NetImmerse/NiRefObject.h"
 
@@ -48,7 +49,9 @@ namespace RE
 		~Archive() override;  // 00
 
 		// members
-		std::uint8_t unk1F0[0x70];  // 1F0
+		std::uint8_t      unk1F0[0x20];  // 1F0
+		BSCriticalSection unk210;        // 210
+		std::uint8_t      unk238[0x28];  // 238
 	};
 	static_assert(sizeof(Archive) == 0x260);
 }

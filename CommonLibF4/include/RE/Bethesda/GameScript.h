@@ -1556,7 +1556,9 @@ namespace RE
 			static constexpr auto VTABLE{ VTABLE::GameScript__MenuEventHandler };
 
 			// members
-			std::uint8_t unk20[0x98];  // 20
+			std::uint64_t unk20;        // 20
+			BSSpinLock    unk28;        // 28
+			std::uint8_t  unk30[0x88];  // 30
 		};
 		static_assert(sizeof(MenuEventHandler) == 0xB8);
 

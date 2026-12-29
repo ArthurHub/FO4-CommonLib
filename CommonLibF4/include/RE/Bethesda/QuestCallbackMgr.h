@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSScript/IVirtualMachine.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
@@ -45,7 +46,9 @@ namespace RE
 			}
 
 			// members
-			std::uint8_t unk19[0xAF];  // 19
+			std::uint8_t unk19[0x3F];  // 19
+			BSSpinLock   unk58;        // 58 - WaitForQuestStage takes it
+			std::uint8_t unk60[0x68];  // 60
 		};
 		static_assert(sizeof(QuestCallbackMgr) == 0xC8);
 	}

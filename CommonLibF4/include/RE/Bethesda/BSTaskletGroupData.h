@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
+
 namespace RE
 {
 	/**
@@ -34,7 +36,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSWin32TaskletGroupData };
 
 		// members
-		std::uint8_t unk10[0x40];  // 10
+		std::uint64_t     unk10;        // 10
+		BSCriticalSection unk18;        // 18 - guards the count of the tasks that are done
+		std::uint8_t      unk40[0x10];  // 40
 	};
 	static_assert(sizeof(BSWin32TaskletGroupData) == 0x50);
 }

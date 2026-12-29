@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
+
 namespace RE
 {
 	/**
@@ -76,7 +78,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSWin32TaskletManager };
 
 		// members
-		std::uint8_t unk20[0xA90];  // 20
+		std::uint8_t      unk20[0x60];   // 20
+		BSCriticalSection unk80;         // 80
+		std::uint8_t      unkA8[0xA08];  // A8
 	};
 	static_assert(sizeof(BSWin32TaskletManager) == 0xAB0);
 }

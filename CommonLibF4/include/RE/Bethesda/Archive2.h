@@ -878,7 +878,9 @@ namespace RE
 			char const* DoGetName() const override;                                                                                                                              // 09
 
 			// members
-			std::uint8_t unk10[0x40];  // 10
+			std::uint8_t    unk10[0x30];  // 10
+			BSReadWriteLock unk40;        // 40
+			std::uint64_t   unk48;        // 48
 		};
 		static_assert(sizeof(MemoryFileLocation) == 0x50);
 	}

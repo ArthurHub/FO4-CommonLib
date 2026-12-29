@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSPointerHandle.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
@@ -40,7 +41,9 @@ namespace RE
 		}
 
 		// members
-		std::uint8_t unk0C[0xB4];  // 0C
+		std::uint8_t    unk0C[0x34];  // 0C
+		BSReadWriteLock unk40;        // 40 - AddCharacter takes it for writing
+		std::uint8_t    unk48[0x78];  // 48
 	};
 	static_assert(sizeof(BGSSynchronizedAnimationInstance) == 0xC0);
 }

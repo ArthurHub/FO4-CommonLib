@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSFixedString.h"
+#include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/Events.h"
@@ -52,7 +53,8 @@ namespace RE
 		}
 
 		// members
-		std::uint64_t unk18[0x13];  // 18
+		std::uint64_t   unk18[0x12];  // 18
+		BSReadWriteLock unkA8;        // A8
 	};
 	static_assert(sizeof(AnimationClipDataSingleton) == 0xB0);
 

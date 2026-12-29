@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
+
 namespace RE
 {
 	/**
@@ -42,7 +44,9 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::DebugText };
 
 		// members
-		std::uint8_t unk08[0x58];  // 08
+		std::uint8_t unk08[0x30];  // 08
+		BSSpinLock   unk38;        // 38
+		std::uint8_t unk40[0x20];  // 40
 	};
 	static_assert(sizeof(DebugText) == 0x60);
 }

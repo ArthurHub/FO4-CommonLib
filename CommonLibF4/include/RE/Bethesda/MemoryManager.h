@@ -1,5 +1,7 @@
 #pragma once
 
+#include "RE/Bethesda/BSLock.h"
+
 namespace RE
 {
 	class HeapBlock;
@@ -691,8 +693,19 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BSSmallBlockAllocator };
 		static constexpr auto VTABLE{ VTABLE::BSSmallBlockAllocator };
 
+		struct Unk08
+		{
+		public:
+			// members
+			std::uint64_t     unk00[4];  // 00
+			BSCriticalSection unk20;     // 20
+		};
+		static_assert(sizeof(Unk08) == 0x48);
+
 		// members
-		std::uint8_t unk08[0x1260];  // 08
+		Unk08             unk08[0x40];    // 0008
+		BSCriticalSection unk1208;        // 1208
+		std::uint8_t      unk1230[0x38];  // 1230
 	};
 	static_assert(sizeof(BSSmallBlockAllocator) == 0x1268);
 
