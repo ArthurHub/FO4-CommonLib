@@ -98,7 +98,7 @@ namespace RE
 		// Makes one on the game's heap, with no camera and no accumulator. Destroy ends it.
 		[[nodiscard]] static BSCullingProcess* Create(NiVisibleArray* a_visibleSet = nullptr)
 		{
-			auto* process = static_cast<BSCullingProcess*>(aligned_alloc(0x10, sizeof(BSCullingProcess)));
+			auto* process = malloc<BSCullingProcess>();
 			return process ? process->ctor(a_visibleSet) : nullptr;
 		}
 

@@ -203,6 +203,8 @@ namespace RE
 			static constexpr auto RTTI{ RTTI::BSDeferredDecal__BSDFDecal };
 			static constexpr auto VTABLE{ VTABLE::BSDeferredDecal__BSDFDecal };
 
+			F4_HEAP_REDEFINE_ALIGNED_NEW(BSDFDecal);
+
 			/**
 			 * The constructor. a_texture is the handle of the decal's texture in the resource database.
 			 */

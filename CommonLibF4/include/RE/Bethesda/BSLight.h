@@ -58,6 +58,8 @@ namespace RE
 
 		virtual ~BSLight();  // 00
 
+		F4_HEAP_REDEFINE_ALIGNED_NEW(BSLight);
+
 		// add
 		virtual void               SetLight(NiLight* a_light);  // 02 - also flags point and ambient lights
 		[[nodiscard]] virtual bool IsShadowLight() const;       // 03 - BSShadowLight and its subclasses

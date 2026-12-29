@@ -51,7 +51,7 @@ namespace RE
 		}
 		virtual ~NiAlphaProperty();
 
-		F4_HEAP_REDEFINE_ALIGNED_NEW(NiAlphaProperty);
+		F4_HEAP_REDEFINE_NEW(NiAlphaProperty);
 
 		/**
 		 * Sets the destination blend function, bits 5-8 of flags. Written here, as the game's own setter is (1.10.163
@@ -83,7 +83,7 @@ namespace RE
 		 */
 		[[nodiscard]] static NiAlphaProperty* Create()
 		{
-			auto* property = static_cast<NiAlphaProperty*>(aligned_alloc(0x10, sizeof(NiAlphaProperty)));
+			auto* property = malloc<NiAlphaProperty>();
 			return property ? property->ctor() : nullptr;
 		}
 
