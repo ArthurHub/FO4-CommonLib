@@ -1726,13 +1726,117 @@ namespace RE
 				return func(this, a_query, a_wait, a_flush);
 			}
 
+			/**
+			 * FO4VR's: whether anything may be drawn for both eyes. The game clears it while it draws the scope's picture. The name is ours.
+			 */
+			void SetStereoAllowed(bool a_allowed)
+			{
+				using func_t = decltype(&Renderer::SetStereoAllowed);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94750) };  // VR: checked
+				return func(this, a_allowed);
+			}
+
+			/**
+			 * FO4VR's: whether the next draws are for both eyes: each is then drawn as two instances, one in each half of the target. Put
+			 * back what GetStereo gave. Pushed work uses RenderSubmissionThread::QueueSetStereo. The name is ours.
+			 */
+			void SetStereo(bool a_stereo)
+			{
+				using func_t = decltype(&Renderer::SetStereo);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94760) };  // VR: checked
+				return func(this, a_stereo);
+			}
+
+			/**
+			 * FO4VR's: what SetStereo has set. The name is ours.
+			 */
+			[[nodiscard]] bool GetStereo()
+			{
+				using func_t = decltype(&Renderer::GetStereo);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94770) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * FO4VR's: whether the next draw is for both eyes: SetStereo and SetStereoAllowed are both on. The name is ours.
+			 */
+			[[nodiscard]] bool IsDrawingStereo()
+			{
+				using func_t = decltype(&Renderer::IsDrawingStereo);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94780) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * FO4VR's: whether the player looks through a scope. Main::Swap then draws the world once more, for the scope's picture. The
+			 * name is ours.
+			 */
+			void SetScoped(bool a_scoped)
+			{
+				using func_t = decltype(&Renderer::SetScoped);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947A0) };  // VR: checked
+				return func(this, a_scoped);
+			}
+
+			/**
+			 * FO4VR's: what SetScoped has set. The name is ours.
+			 */
+			[[nodiscard]] bool GetScoped()
+			{
+				using func_t = decltype(&Renderer::GetScoped);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947B0) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * FO4VR's: whether the scope's picture is being drawn. Main::Swap sets it around that draw. The name is ours.
+			 */
+			void SetScopePass(bool a_scopePass)
+			{
+				using func_t = decltype(&Renderer::SetScopePass);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947C0) };  // VR: checked
+				return func(this, a_scopePass);
+			}
+
+			/**
+			 * FO4VR's: whether the scope's picture is being drawn, into render targets and a depth target of its own, and not the
+			 * headset's. The name is ours.
+			 */
+			[[nodiscard]] bool GetScopePass()
+			{
+				using func_t = decltype(&Renderer::GetScopePass);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947D0) };  // VR: checked
+				return func(this);
+			}
+
+			/**
+			 * FO4VR's: sets unk05. Main::Swap clears it before the scope's picture and sets it after; DrawWorld::End clears it.
+			 */
+			void SetUnk05(bool a_unk)
+			{
+				using func_t = decltype(&Renderer::SetUnk05);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947E0) };  // VR: checked
+				return func(this, a_unk);
+			}
+
+			/**
+			 * FO4VR's: unk05, which DrawWorld::Begin and MainAccumulate ask, among others: they do part of their work only when it is set.
+			 */
+			[[nodiscard]] bool GetUnk05()
+			{
+				using func_t = decltype(&Renderer::GetUnk05);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947F0) };  // VR: checked
+				return func(this);
+			}
+
 			// members
 			bool skipNextPresent;  // 00
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
-			std::uint8_t unk01;  // 01 - set by VR 0x1D94750
-			std::uint8_t unk02;  // 02
-			std::uint8_t unk03;  // 03 - set and read by VR 0x1D947A0 / 0x1D947B0; True Scopes and ROCK read it for the scope pass
-			std::uint8_t unk04;  // 04 - read by VR 0x1D947D0: 0 picks depth target 1 for the scene depth, 1 target 12
+			bool stereoAllowed;  // 01 - SetStereoAllowed. RENAMED: was unk01
+			bool stereo;         // 02 - SetStereo. RENAMED: was unk02
+			bool scoped;         // 03 - SetScoped. RENAMED: was unk03
+			bool scopePass;      // 04 - SetScopePass. RENAMED: was unk04
+			bool unk05;          // 05 - SetUnk05
 #endif
 			ResetRenderTargets_t resetRenderTargets;  // 08
 			RendererData         data;                // 10

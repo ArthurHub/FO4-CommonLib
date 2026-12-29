@@ -4,6 +4,7 @@
 #include "RE/Bethesda/BSShaderManager.h"
 #include "RE/Bethesda/BSShaderUtil.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSThread.h"
 #include "RE/NetImmerse/NiAccumulator.h"
 #include "RE/NetImmerse/NiColor.h"
 #include "RE/NetImmerse/NiPoint.h"
@@ -448,6 +449,17 @@ namespace RE
 		}
 
 		/**
+		 * Draws what refracts the scene into the refraction normals, each of its two groups in a depth range of its own. For the frame's
+		 * draw; Refraction calls it. FO4VR's is RenderSubmissionThread::QueueRefraction.
+		 */
+		bool RenderNormals(NiCamera* a_camera, float a_firstDepthMin, float a_firstDepthMax, float a_depthMin, float a_depthMax)
+		{
+			using func_t = decltype(&BSShaderAccumulator::RenderNormals);
+			static REL::Relocation<func_t> func{ REL::VariantID(346618, 2317883, 0) };  // VR: broken (VR has none)
+			return func(this, a_camera, a_firstDepthMin, a_firstDepthMax, a_depthMin, a_depthMax);
+		}
+
+		/**
 		 * Draws one pass group of the accumulator's batches (BSBatchRenderer::RenderBatches), or of the geometry group
 		 * a_geometryGroup's unless that is 0xFFFFFFFF. FO4VR draws another way.
 		 */
@@ -576,24 +588,9 @@ namespace RE
 	static_assert(sizeof(GroupBatch) == 0x480);
 
 	/**
-	 * The batches that wait to be drawn, in the frame's order. FO4VR only; the name is ours. Its fields are not
-	 * mapped.
+	 * What QueueGroup is called on is FO4VR's thread that draws, not a queue of batches.
+	 *
+	 * CHANGED: was a class of its own with QueueGroup alone.
 	 */
-	struct GroupBatchQueue
-	{
-	public:
-		/**
-		 * Makes the batch of a group of a_state's accumulator and hands it to the thread that draws. The batch copies
-		 * a_state, which stays the caller's; its alphaBlend is set to a_alphaBlend first. An empty group does nothing.
-		 * FO4VR only; the name is ours.
-		 *
-		 * RETYPED: a_state was a BSShaderUtil::SceneRenderState*.
-		 */
-		void QueueGroup(std::uint8_t a_group, GroupBatchState* a_state, bool a_alphaBlend)
-		{
-			using func_t = decltype(&GroupBatchQueue::QueueGroup);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC680) };  // VR: checked
-			return func(this, a_group, a_state, a_alphaBlend);
-		}
-	};
+	using GroupBatchQueue = RenderSubmissionThread;
 }

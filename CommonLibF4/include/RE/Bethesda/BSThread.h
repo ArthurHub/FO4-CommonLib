@@ -8,7 +8,11 @@
 
 namespace RE
 {
+	class BSRenderPass;
 	class IOManager;
+	class NiCamera;
+
+	struct GroupBatchState;
 
 	class BSThread
 	{
@@ -275,28 +279,213 @@ namespace RE
 	};
 	static_assert(sizeof(IOManagerThread) == 0x100);
 
-#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 	/**
-	 * VR only: the thread that submits the renderer's work (0xB0, made once at VR 0x28BBA10, kept in the global at
-	 * VR 0x689B418). Its members are the VS2012 std::mutex, queue and condition variables it waits on; not mapped.
+	 * FO4VR only: the thread that draws the world, with a queue of jobs. DrawWorld::RenderPreUI lets go of the renderer, its stages
+	 * push jobs, and it takes the renderer back after WaitUntilDone. The thread takes the renderer's lock for each run of jobs, so a
+	 * job may draw. The Queue functions are the game's, for the time in between and the game thread; each comes with its own copy of the push,
+	 * and there is none for a job of any kind: a mod's own job has to lock the mutex, add to the deque, count pushed up and signal
+	 * workReady, all in the C++ runtime's VS2012 layout. The names of the functions and members are ours.
 	 */
 	class __declspec(novtable) RenderSubmissionThread :
 		public BSThread  // 00
 	{
 	public:
+		// The jobs: a VS2012 std::mutex, std::deque<std::function<void()>> and two condition variables.
+		struct JobQueue
+		{
+		public:
+			/**
+			 * The thread's loop: runs jobs in their order until the queue stops.
+			 */
+			void Run()
+			{
+				using func_t = decltype(&JobQueue::Run);
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28C97F0) };  // VR: checked
+				return func(this);
+			}
+
+			// members
+			void*         mutex;       // 00 - a _Mtx_t
+			void*         jobs[4];     // 08 - the deque: its proxy, map, map size and the first job's place
+			std::uint64_t jobCount;    // 28 - the deque's size
+			void*         workReady;   // 30 - a _Cnd_t: signalled after a push
+			void*         workDone;    // 38 - a _Cnd_t: signalled when the queue is empty
+			std::uint64_t pushed;      // 40 - jobs pushed so far, counted by the pushing thread after its signal
+			std::uint64_t done;        // 48 - jobs run so far
+			bool          stopping;    // 50 - ends the loop once the queue is empty
+			std::uint8_t  pad51[0x7];  // 51
+		};
+		static_assert(sizeof(JobQueue) == 0x58);
+
+		/**
+		 * The thread, null before the renderer is set up and off VR.
+		 */
+		[[nodiscard]] static RenderSubmissionThread* GetSingleton()
+		{
+			static REL::Relocation<RenderSubmissionThread**> singleton{ REL::VariantID(0, 0, 0x689B418) };  // VR: checked
+			return singleton.address() ? *singleton : nullptr;
+		}
+
+		/**
+		 * Makes the thread and starts it. The renderer's set-up calls it, once.
+		 */
+		static void Create()
+		{
+			using func_t = decltype(&RenderSubmissionThread::Create);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBA10) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Waits until every job pushed so far has run. The caller must not hold the renderer.
+		 */
+		void WaitUntilDone()
+		{
+			using func_t = decltype(&RenderSubmissionThread::WaitUntilDone);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBAC0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Pushes BSGraphics::State::SetCameraData. The groups queued from here on use a_useJitter too.
+		 */
+		void QueueCameraData(const NiCamera* a_camera, bool a_useJitter, float a_minDepth, float a_maxDepth)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueCameraData);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBD40) };  // VR: checked
+			return func(this, a_camera, a_useJitter, a_minDepth, a_maxDepth);
+		}
+
+		/**
+		 * Pushes the update of two inverse matrices in the frame's constants, one for each eye, from the camera that is set.
+		 */
+		void QueueInverseCameraMatrices()
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueInverseCameraMatrices);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBDD0) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Pushes BSGraphics::RenderTargetManager::SetCurrentRenderTarget. A render target of -1 clears the slot.
+		 */
+		void QueueSetCurrentRenderTarget(std::int32_t a_slot, std::int32_t a_renderTarget, std::int32_t a_mode)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueSetCurrentRenderTarget);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBF00) };  // VR: checked
+			return func(this, a_slot, a_renderTarget, a_mode);
+		}
+
+		/**
+		 * Pushes BSGraphics::Renderer::SetStereo.
+		 */
+		void QueueSetStereo(bool a_stereo)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueSetStereo);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC050) };  // VR: checked
+			return func(this, a_stereo);
+		}
+
+		/**
+		 * Pushes BSGraphics::Renderer::DoZPrePass. The game gives the first person's camera and depths first, then the world's.
+		 */
+		void QueueZPrePass(const NiCamera* a_firstCamera, const NiCamera* a_secondCamera, float a_firstDepthNear, float a_firstDepthFar, float a_secondDepthNear, float a_secondDepthFar)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueZPrePass);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC190) };  // VR: checked
+			return func(this, a_firstCamera, a_secondCamera, a_firstDepthNear, a_firstDepthFar, a_secondDepthNear, a_secondDepthFar);
+		}
+
+		/**
+		 * Pushes pass group 5 of a_state's accumulator, the decals without blending. An empty group does nothing.
+		 */
+		void QueueDecals(GroupBatchState* a_state)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueDecals);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC230) };  // VR: checked
+			return func(this, a_state);
+		}
+
+		/**
+		 * Pushes pass group 6 of a_state's accumulator, the blended decals. An empty group does nothing.
+		 */
+		void QueueBlendedDecals(GroupBatchState* a_state)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueBlendedDecals);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC370) };  // VR: checked
+			return func(this, a_state);
+		}
+
+		/**
+		 * Pushes one pass, which has to live until it is drawn. The batch copies a_state; its alphaBlend is set to a_alphaBlend first.
+		 */
+		void QueuePass(BSRenderPass* a_pass, GroupBatchState* a_state, bool a_alphaBlend)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueuePass);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC4B0) };  // VR: checked
+			return func(this, a_pass, a_state, a_alphaBlend);
+		}
+
+		/**
+		 * Makes the batch of a group of a_state's accumulator and pushes it. The batch copies a_state, which stays the caller's; its
+		 * alphaBlend is set to a_alphaBlend first. An empty group does nothing.
+		 */
+		void QueueGroup(std::uint8_t a_group, GroupBatchState* a_state, bool a_alphaBlend)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueGroup);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC680) };  // VR: checked
+			return func(this, a_group, a_state, a_alphaBlend);
+		}
+
+		/**
+		 * QueueGroup with the passes drawn in their sorted order (BSShaderAccumulator::MakeSortedGroupBatch).
+		 */
+		void QueueSortedGroup(std::uint8_t a_group, GroupBatchState* a_state, bool a_alphaBlend)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueSortedGroup);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC7C0) };  // VR: checked
+			return func(this, a_group, a_state, a_alphaBlend);
+		}
+
+		/**
+		 * Sorts the accumulator's blended passes that are in no group and pushes them as one batch. None does nothing.
+		 */
+		void QueueAlphaPasses(GroupBatchState* a_state)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueAlphaPasses);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC900) };  // VR: checked
+			return func(this, a_state);
+		}
+
+		/**
+		 * Pushes the last part of Forward: a copy of the scene and the water when there is any, pass groups 0x19, 0xF, 0x10 and 9, and the
+		 * blended passes.
+		 */
+		void QueueForwardAlpha(GroupBatchState* a_state)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueForwardAlpha);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BCAD0) };  // VR: checked
+			return func(this, a_state);
+		}
+
+		/**
+		 * Pushes the refraction normals of a_state's accumulator: pass group 8 with a_camera and the first depths, group 7 with the
+		 * state's own camera and the others. The flat games' is BSShaderAccumulator::RenderNormals.
+		 */
+		void QueueRefraction(const NiCamera* a_camera, float a_firstDepthMin, float a_firstDepthMax, float a_depthMin, float a_depthMax, GroupBatchState* a_state)
+		{
+			using func_t = decltype(&RenderSubmissionThread::QueueRefraction);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BD1D0) };  // VR: checked
+			return func(this, a_camera, a_firstDepthMin, a_firstDepthMax, a_depthMin, a_depthMax, a_state);
+		}
+
 		// members
-		void*         unk50;        // 50 - a _Mtx_t (_Mtx_init)
-		std::byte     unk58[0x28];  // 58
-		void*         unk80;        // 80 - a _Cnd_t (_Cnd_init)
-		void*         unk88;        // 88 - a _Cnd_t
-		std::uint64_t unk90;        // 90
-		std::uint64_t unk98;        // 98
-		bool          unkA0;        // A0
-		std::byte     unkA1[0xB];   // A1
-		std::uint32_t unkAC;        // AC - the others spin on it (lock cmpxchg)
+		JobQueue               queue;      // 50
+		bool                   useJitter;  // A8 - what QueueCameraData was given last
+		std::uint8_t           padA9[3];   // A9
+		volatile std::uint32_t running;    // AC - 1 while the loop runs; the destructor waits for 0
 	};
 	static_assert(sizeof(RenderSubmissionThread) == 0xB0);
-#endif
 
 	namespace BSJobs
 	{
