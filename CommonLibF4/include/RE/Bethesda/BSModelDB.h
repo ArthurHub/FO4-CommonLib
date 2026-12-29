@@ -47,6 +47,10 @@ namespace RE
 		public:
 			using U_Type = NiPointer<NiNode>;
 
+			// how large the database is: the loads its streamer holds, and the queues of its releases
+			static constexpr std::uint32_t kMaxRequests = 4096;
+			static constexpr std::uint32_t kReleaseBuckets = 512;
+
 			struct ArgsType
 			{
 			public:
@@ -81,6 +85,15 @@ namespace RE
 			}
 		};
 		static_assert(std::is_empty_v<DBTraits>);
+
+		// the lock of the streamer's order and the end of the database, as the four exes have them
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(offsetof(BSResource::EntryDB<DBTraits>, streamer.schedProtect) == 0x88400);
+		static_assert(sizeof(BSResource::EntryDB<DBTraits>) == 0x8B600);
+#else
+		static_assert(offsetof(BSResource::EntryDB<DBTraits>, streamer.schedProtect) == 0x88600);
+		static_assert(sizeof(BSResource::EntryDB<DBTraits>) == 0x8B800);
+#endif
 
 		/**
 		 * Post-processes the models the database loads: DBTraits::Create calls the singleton's PostCreate for each model

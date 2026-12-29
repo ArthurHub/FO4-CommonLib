@@ -494,29 +494,34 @@ namespace RE
 		};
 		static_assert(std::is_empty_v<StreamerTraits<void, 0>>);
 
-		// TODO: fix this
+		/**
+		 * The loads a database has queued, by priority. T_SIZE is how many requests it holds; each database has its own number
+		 * (its DBTraits' kMaxRequests). A request's index in queue.data is its arguments' index in cargs.
+		 */
 		template <class T_RHandleType, std::uint32_t T_SIZE>
-		class Streamer
+		class alignas(0x80) Streamer
 		{
 		public:
 			using U_RHandleType = T_RHandleType;
+			using StreamRequest = typename StreamerTraits<T_RHandleType, T_SIZE>::StreamRequest;
 
 			// members
-			StreamerTraits<T_RHandleType, T_SIZE>::StreamRequest* table[T_SIZE * 2];  // 00
-																					  //	BSTLocklessQueue::ObjMultiProdCons<StreamerTraits<T_RHandleType, T_SIZE>::StreamRequest, T_SIZE, 0> queue;  // ??
-			std::byte                                                        pad10000[0x60000 + 8 * BSTLocklessQueue::kCounterAlign];
-			typename T_RHandleType::U_Entry::U_EntryDBTraitsCArgs            cargs[T_SIZE];  // ??
-			BSNonReentrantSpinLock                                           schedProtect;   // ??
-			std::byte                                                        pad88404[0x88440 - 0x88404];
-			BSResource::StreamerTraits<T_RHandleType, T_SIZE>::StreamRequest rescheduleSearchRequest;  // ??
-			BSTAtomicValue<std::uint32_t>                                    IDGen;                    // ??
-			StreamerTraits<T_RHandleType, T_SIZE>::StreamRequest*            root;                     // ??
-			StreamerTraits<T_RHandleType, T_SIZE>::StreamRequest*            lowest;                   // ??
-			StreamerTraits<T_RHandleType, T_SIZE>::StreamRequest*            tombstone;                // ??
-			std::uint32_t                                                    tableActive;              // ??
-			std::byte                                                        pad884A4[0x88500 - 0x884A4];
+			StreamRequest*                                               table[T_SIZE * 2];  // 00
+			BSTLocklessQueue::ObjMultiProdCons<StreamRequest, T_SIZE, 0> queue;              // ??
+			typename T_RHandleType::U_Entry::U_EntryDBTraitsCArgs        cargs[T_SIZE];      // ??
+			BSNonReentrantSpinLock                                       schedProtect;       // ??
+			alignas(0x40) StreamRequest rescheduleSearchRequest;                             // ??
+			BSTAtomicValue<std::uint32_t> IDGen;                                             // ??
+			StreamRequest*                root;                                              // ??
+			StreamRequest*                lowest;                                            // ??
+			StreamRequest*                tombstone;                                         // ??
+			std::uint32_t                 tableActive;                                       // ??
 		};
 
+		/**
+		 * T_EntryDBTraits::U_DBTraits says how large the database is: kMaxRequests is how many loads its streamer holds,
+		 * kReleaseBuckets how many queues its releases are spread over.
+		 */
 		template <class T_EntryDBTraits>
 		class EntryDBBase :
 			public EntryDBBaseUtil,
@@ -524,9 +529,9 @@ namespace RE
 		{
 		public:
 			// members
-			REntryCache<EntryCacheTraits<typename T_EntryDBTraits::U_DBTraits::U_Type, typename T_EntryDBTraits::CArgs, DAP, 64>>                                            cache;         // 00
-			Streamer<RHandleType<Entry<typename T_EntryDBTraits::U_DBTraits::U_Type, typename T_EntryDBTraits::CArgs>, EntryDB<typename T_EntryDBTraits::U_DBTraits>>, 4096> streamer;      // ?? : 80
-			EntryBucketQueue<Entry<typename T_EntryDBTraits::U_DBTraits::U_Type, typename T_EntryDBTraits::CArgs>, 512>                                                      releaseQueue;  // ??
+			REntryCache<EntryCacheTraits<typename T_EntryDBTraits::U_DBTraits::U_Type, typename T_EntryDBTraits::CArgs, DAP, 64>>                                                                                 cache;         // 00
+			Streamer<RHandleType<Entry<typename T_EntryDBTraits::U_DBTraits::U_Type, typename T_EntryDBTraits::CArgs>, EntryDB<typename T_EntryDBTraits::U_DBTraits>>, T_EntryDBTraits::U_DBTraits::kMaxRequests> streamer;      // ?? : 80
+			EntryBucketQueue<Entry<typename T_EntryDBTraits::U_DBTraits::U_Type, typename T_EntryDBTraits::CArgs>, T_EntryDBTraits::U_DBTraits::kReleaseBuckets>                                                  releaseQueue;  // ??
 		};
 
 		template <class T_DBTraits>

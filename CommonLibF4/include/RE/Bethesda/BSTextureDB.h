@@ -18,6 +18,10 @@ namespace RE
 		public:
 			using U_Type = NiPointer<NiTexture>;
 
+			// how large the database is: the loads its streamer holds, and the queues of its releases
+			static constexpr std::uint32_t kMaxRequests = 1024;
+			static constexpr std::uint32_t kReleaseBuckets = 64;
+
 			struct ArgsType
 			{
 			public:
@@ -38,6 +42,15 @@ namespace RE
 			}
 		};
 		static_assert(std::is_empty_v<DBTraits>);
+
+		// the lock of the streamer's order and the end of the database, as the four exes have them
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
+		static_assert(offsetof(BSResource::EntryDB<DBTraits>, streamer.schedProtect) == 0x22400);
+		static_assert(sizeof(BSResource::EntryDB<DBTraits>) == 0x22C00);
+#else
+		static_assert(offsetof(BSResource::EntryDB<DBTraits>, streamer.schedProtect) == 0x22600);
+		static_assert(sizeof(BSResource::EntryDB<DBTraits>) == 0x22E00);
+#endif
 
 		/**
 		 * Releases the texture database's textures no one holds; a_all runs every pass of it, else one.
