@@ -60,13 +60,15 @@ namespace RE
 		}
 
 		// members
-		float              planes[6][4];          // 00 - the frustum's, the normal and the distance of each
-		float              sphereBounds[512][4];  // 60 - center and radius of each entry
-		NiAVObject*        objects[512];          // 2060
-		std::uint8_t       flags[512][5];         // 3060 - of each entry: 0 is what the last test found, 1 keeps it from being culled
-		BSCompoundFrustum* compoundFrustum;       // 3A60
-		std::uint32_t      size;                  // 3A68 - the entries
-		std::uint8_t       unk3A6C[4];            // 3A6C
+		float planes[6][4];  // 00 - the frustum's, the normal and the distance of each
+		// The bounds of each four entries together: the centers' x of all four, their y, their z, then the radii. Entry i has
+		// sphereBounds[i / 4][...][i % 4]. RETYPED: was [512][4], a center and a radius for each entry.
+		float              sphereBounds[128][4][4];  // 60
+		NiAVObject*        objects[512];             // 2060
+		std::uint8_t       flags[512][5];            // 3060 - of each entry: 0 is what the last test found, 1 keeps it from being culled
+		BSCompoundFrustum* compoundFrustum;          // 3A60
+		std::uint32_t      size;                     // 3A68 - the entries
+		std::uint8_t       unk3A6C[4];               // 3A6C
 	};
 
 	/**
