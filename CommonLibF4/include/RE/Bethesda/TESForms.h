@@ -5221,7 +5221,7 @@ namespace RE
 
 		/**
 		 * Makes a_ref a special reference of the location with a_refType, as a created reference: in the location's
-		 * new special references, and the location and type in the reference's extra data.
+		 * new special references, and the location and type in the reference's extra data. A null a_refType takes it off them.
 		 */
 		void AddNewSpecialRef(TESObjectREFR* a_ref, BGSLocationRefType* a_refType)
 		{

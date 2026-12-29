@@ -2462,8 +2462,8 @@ namespace RE
 		}
 
 		/**
-		 * For a reference made in game that has a location ref type and an ExtraLocation, registers it again as that
-		 * location's special reference (BGSLocation::AddNewSpecialRef); nothing while the data loads.
+		 * Takes a reference made in game that has a location ref type and an ExtraLocation off that location's new special
+		 * references (BGSLocation::AddNewSpecialRef with no type); nothing while the data loads.
 		 */
 		static void CleanUpNewSpecialRef(TESObjectREFR& a_ref)
 		{

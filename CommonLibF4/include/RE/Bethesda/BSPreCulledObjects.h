@@ -49,8 +49,8 @@ namespace RE
 	{
 	public:
 		/**
-		 * Tests all of the culler's entries against its frustum's planes. With a_usePreviousResults, entries
-		 * the last pass found culled aren't tested again, every second group of four in turn.
+		 * Tests all of the culler's entries against its frustum's planes, four at a time: the first flag of one that is inside is 0xFF, and
+		 * its second flag else. With a_usePreviousResults a group of four none of which has both flags at 0 isn't tested again.
 		 */
 		void ProcessVectorFrustum(bool a_usePreviousResults)
 		{
@@ -60,10 +60,10 @@ namespace RE
 		}
 
 		// members
-		float              planes[6][4];          // 00 - the frustum's, each value of all planes together
+		float              planes[6][4];          // 00 - the frustum's, the normal and the distance of each
 		float              sphereBounds[512][4];  // 60 - center and radius of each entry
 		NiAVObject*        objects[512];          // 2060
-		std::uint8_t       flags[512][5];         // 3060 - what the culling does with each entry
+		std::uint8_t       flags[512][5];         // 3060 - of each entry: 0 is what the last test found, 1 keeps it from being culled
 		BSCompoundFrustum* compoundFrustum;       // 3A60
 		std::uint32_t      size;                  // 3A68 - the entries
 		std::uint8_t       unk3A6C[4];            // 3A6C

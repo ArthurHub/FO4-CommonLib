@@ -441,8 +441,7 @@ namespace RE
 		}
 
 		/**
-		 * Has the actor take a stance, with the animations that need it: 0 lets the game choose, 2 is crouched, 3 and 5 are in
-		 * cover.
+		 * Has the actor take a stance, with the animations that need it: 0 is taken as 1, 2 is crouched, 3 and 5 are in cover.
 		 */
 		void ChangeStance(std::uint32_t a_stance)
 		{

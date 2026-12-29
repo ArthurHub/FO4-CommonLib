@@ -2533,7 +2533,8 @@ namespace RE
 		}
 
 		/**
-		 * Shows or hides the menu's cursor by the kind of input in use.
+		 * Shows the menu's cursor, or hides it with a gamepad in use, except on the map's page while no question is on the screen. FO4VR
+		 * always hides it.
 		 */
 		void RefreshCursor()
 		{

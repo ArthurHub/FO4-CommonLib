@@ -64,7 +64,8 @@ namespace RE
 
 		/**
 		 * The reference a marker for a_target goes on: the target itself, or the door on a_path the player takes first when it is
-		 * in another place. An empty handle when there is none on the map a_scope.
+		 * in another place. An empty handle when there is none on the map a_scope. Without a_path the target's own world or cell
+		 * decides, but only when a_validatePath is false: with it, no path gives no reference.
 		 */
 		[[nodiscard]] inline ObjectRefHandle GetTrackingRef(const ObjectRefHandle& a_target, TeleportPath* a_path, MARKER_SCOPE a_scope, bool a_validatePath)
 		{

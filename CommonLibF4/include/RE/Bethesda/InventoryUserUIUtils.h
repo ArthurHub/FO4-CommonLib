@@ -259,8 +259,10 @@ namespace RE
 	namespace UIUtils
 	{
 		/**
-         * The health a_effect of a_item restores, as the item cards show it; 0 when a_effect is null or has no base
-         * effect. a_elapsedTime is taken off its duration.
+         * The part of the player's health a_effect of a_item still gives back after a_elapsedTime seconds, 1 for all of it: for a
+         * stimpak its magnitude in hundredths by the share of its duration that is left; for a health value modifier that lasts and isn't
+         * undone at its end, its magnitude by the seconds left, over the player's health without its damage. 0 for any other effect and
+         * for null.
          */
 		inline float GetEffectHPGain(MagicItem* a_item, EffectItem* a_effect, float a_elapsedTime)
 		{

@@ -10,7 +10,7 @@ namespace RE
 
 	struct CELLJobs
 	{
-		// A reference of the jobs that update a cell's animated references
+		// A reference of the jobs that update a cell's animated references. In the jobs' own list FO4VR's entries are 0x20 apart, not 0x18.
 		struct AnimatedRefJobData
 		{
 		public:

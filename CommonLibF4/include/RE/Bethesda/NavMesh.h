@@ -402,7 +402,8 @@ namespace RE
 	namespace BSNavMeshInternal
 	{
 		/**
-		 * The edge a line crosses: the triangle, the edge's number, the place. Its fields are not mapped.
+		 * The edge a line crosses: at 00 the kind of crossing (3 for an edge, 0 for none), at 04 the edge's number or -1, at 08 the
+		 * place. The rest is not mapped.
 		 */
 		struct FIEResult;
 

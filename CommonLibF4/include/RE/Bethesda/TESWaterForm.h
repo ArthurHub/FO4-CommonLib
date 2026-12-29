@@ -95,7 +95,8 @@ namespace RE
 		}
 
 		/**
-		 * Writes what changes by the frame into a material: the scroll of its normal maps and its colours.
+		 * Writes the form's colours, made linear, and its other values into a material, and whether it reflects the screen. The textures and
+		 * the scroll of the normal maps aren't touched.
 		 */
 		void UpdateWaterMaterial(BSWaterShaderMaterial* a_material)
 		{

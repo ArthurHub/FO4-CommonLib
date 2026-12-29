@@ -52,7 +52,8 @@ namespace RE
 
 			/**
 			 * The request step of the entry state machine (ctrl's top bits): counts a request on a_entry and asks its stream
-			 * to prefetch at a_priority << 8 | resourcePriorityBase. Sets a_action; returns the engine's step code (1, 6).
+			 * to prefetch at a_priority << 8 | resourcePriorityBase. Sets a_action; returns the engine's step code: 6 when it is or was
+			 * requested or is being loaded, 0 when it is loaded, 1 when there is nowhere to load it from.
 			 */
 			std::uint32_t RequestEntryAction(EntryBase* a_entry, RequestAction& a_action, std::uint32_t a_priority)
 			{
@@ -96,7 +97,8 @@ namespace RE
 
 			/**
 			 * The queued-load step: skips a dead entry when allowDeadLoadSkipping is set, else makes its stream for a_name from
-			 * rootLocation into a_stream. Returns the engine's step code (0, 1, 2).
+			 * rootLocation into a_stream. Returns the engine's step code (0, 1, 2). Never comes back for an entry nothing has
+			 * requested (state bits 0).
 			 */
 			std::uint32_t LoadEntryFromQueueAction(const char* a_name, EntryBase* a_entry, BSTSmartPointer<Stream>& a_stream, bool a_skipIfBusy)
 			{

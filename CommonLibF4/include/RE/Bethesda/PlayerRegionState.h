@@ -60,7 +60,7 @@ namespace RE
 		}
 
 		/**
-		 * What the region at a place says: its sounds, music, name, weather. Its fields are not mapped.
+		 * What the region at a place says: the same fields in the same order as PlayerRegionState has from regionSounds (18) on.
 		 */
 		struct Data;
 
