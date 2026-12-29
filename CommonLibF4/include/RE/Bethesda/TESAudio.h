@@ -508,11 +508,11 @@ namespace RE
 		}
 
 		/**
-		 * How many open loading menus pause sounds. 1.10.984 and later don't have it (address 0 there).
+		 * How many open menus pause the category of the player's voice.
 		 */
-		[[nodiscard]] inline std::uint32_t& GetLoadingMenuPauseCount()
+		[[nodiscard]] inline std::uint32_t& GetPlayerVoicePauseCount()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(965675, 0, 0x5ACD704) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(965675, 2697567, 0x5ACD704, 4804942) };  // VR: checked
 			return *data;
 		}
 
@@ -521,7 +521,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::uint32_t& GetRadioPauseCount()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(284247, 2697567, 0x5ACD708, 4804942) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(284247, 2697568, 0x5ACD708, 4804943) };  // VR: checked
 			return *data;
 		}
 
