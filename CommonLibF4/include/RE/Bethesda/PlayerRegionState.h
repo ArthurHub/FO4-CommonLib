@@ -70,7 +70,7 @@ namespace RE
 		static void DetermineRegionStateFromLocation(TESObjectCELL& a_cell, const NiPoint3& a_position, Data& a_data)
 		{
 			using func_t = decltype(&PlayerRegionState::DetermineRegionStateFromLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(192570, 2233969) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(192570, 2233969) };  // VR: tested
 			return func(a_cell, a_position, a_data);
 		}
 
@@ -120,7 +120,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t GetNumRefsInTrigger(const ObjectRefHandle& a_trigger)
 		{
 			using func_t = decltype(&GetNumRefsInTrigger);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1100844, 2208742) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1100844, 2208742) };  // VR: tested
 			return func(a_trigger);
 		}
 
@@ -131,7 +131,7 @@ namespace RE
 		inline void BodyInTrigger(hknpBody& a_body, NiPointer<TESObjectREFR>& a_trigger)
 		{
 			using func_t = decltype(&BodyInTrigger);
-			static REL::Relocation<func_t> func{ REL::VariantID(617804, 2208756, 0x62C450) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(617804, 2208756, 0x62C450) };  // VR: tested
 			return func(a_body, a_trigger);
 		}
 
@@ -141,7 +141,7 @@ namespace RE
 		inline void BodyLeftTrigger(hknpBody& a_body, NiPointer<TESObjectREFR>& a_trigger)
 		{
 			using func_t = decltype(&BodyLeftTrigger);
-			static REL::Relocation<func_t> func{ REL::RelocationID(921841, 2208757) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(921841, 2208757) };  // VR: tested
 			return func(a_body, a_trigger);
 		}
 

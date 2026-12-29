@@ -296,7 +296,7 @@ namespace RE
 		[[nodiscard]] float GetUpdateMult(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&VATS::GetUpdateMult);
-			static REL::Relocation<func_t> func{ REL::VariantID(819285, 2237204, 0x1067470) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(819285, 2237204, 0x1067470) };  // VR: tested
 			return func(this, a_ref);
 		}
 

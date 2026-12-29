@@ -6462,7 +6462,7 @@ namespace RE
 		[[nodiscard]] inline bool UnLockDoorsatLocation(TESObjectREFR* a_ref, Actor* a_actor)
 		{
 			using func_t = decltype(&UnLockDoorsatLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1334205, 2231530) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1334205, 2231530) };  // VR: tested
 			return func(a_ref, a_actor);
 		}
 	}

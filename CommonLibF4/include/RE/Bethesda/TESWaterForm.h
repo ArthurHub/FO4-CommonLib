@@ -101,7 +101,7 @@ namespace RE
 		void UpdateWaterMaterial(BSWaterShaderMaterial* a_material)
 		{
 			using func_t = decltype(&TESWaterForm::UpdateWaterMaterial);
-			static REL::Relocation<func_t> func{ REL::VariantID(674876, 2202768, 0x473BF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(674876, 2202768, 0x473BF0) };  // VR: tested
 			return func(this, a_material);
 		}
 

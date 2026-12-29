@@ -801,7 +801,7 @@ namespace RE
 		static void ClearConditionalAliasStateData()
 		{
 			using func_t = decltype(&TESQuest::ClearConditionalAliasStateData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(713533, 2207818) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(713533, 2207818) };  // VR: tested
 			return func();
 		}
 

@@ -55,7 +55,7 @@ namespace RE
 		void ProcessVectorFrustum(bool a_usePreviousResults)
 		{
 			using func_t = decltype(&BSCuller::ProcessVectorFrustum);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1527196, 2275911) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1527196, 2275911) };  // VR: tested
 			return func(this, a_usePreviousResults);
 		}
 

@@ -202,7 +202,7 @@ namespace RE
 		[[nodiscard]] bool UpdateQueue()
 		{
 			using func_t = decltype(&IOManager::UpdateQueue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1338062, 2275041) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1338062, 2275041) };  // VR: tested
 			return func(this);
 		}
 
@@ -212,7 +212,7 @@ namespace RE
 		void AddPostProcessTask(IOTask* a_task)
 		{
 			using func_t = decltype(&IOManager::AddPostProcessTask);
-			static REL::Relocation<func_t> func{ REL::RelocationID(260486, 2275042) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(260486, 2275042) };  // VR: tested
 			return func(this, a_task);
 		}
 

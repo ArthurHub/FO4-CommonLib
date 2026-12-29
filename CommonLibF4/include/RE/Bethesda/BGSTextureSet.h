@@ -111,7 +111,7 @@ namespace RE
 		void dtor()
 		{
 			using func_t = decltype(&BSShaderData::dtor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(287580, 2203699) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(287580, 2203699) };  // VR: tested
 			return func(this);
 		}
 
@@ -191,7 +191,7 @@ namespace RE
 		[[nodiscard]] bool LoadFromJSONStream(const char* a_text, BSShaderManager::ShaderEnum a_shader)
 		{
 			using func_t = decltype(&BSShaderData::LoadFromJSONStream);
-			static REL::Relocation<func_t> func{ REL::RelocationID(656029, 2316348) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(656029, 2316348) };  // VR: tested
 			return func(this, a_text, a_shader);
 		}
 

@@ -178,7 +178,7 @@ namespace RE
 		static void TaskUnpackFunc(BSPackedTask& a_task)
 		{
 			using func_t = decltype(&TaskQueueInterface::TaskUnpackFunc);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1546751, 2229323) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1546751, 2229323) };  // VR: tested
 			return func(a_task);
 		}
 
@@ -260,7 +260,7 @@ namespace RE
 		void QueueActorHitMe(Actor* a_target, HitData& a_hit)
 		{
 			using func_t = decltype(&TaskQueueInterface::QueueActorHitMe);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1142570, 2229193) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1142570, 2229193) };  // VR: tested
 			return func(this, a_target, a_hit);
 		}
 

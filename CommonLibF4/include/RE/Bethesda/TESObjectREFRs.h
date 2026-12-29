@@ -2468,7 +2468,7 @@ namespace RE
 		static void CleanUpNewSpecialRef(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&TESObjectREFR::CleanUpNewSpecialRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(220059, 2202678) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(220059, 2202678) };  // VR: tested
 			return func(a_ref);
 		}
 
@@ -3625,7 +3625,7 @@ namespace RE
 		void GetSplineGenerationParams(BSProceduralGeometry::BendableSpline::GenerationParams& a_params) const
 		{
 			using func_t = decltype(&TESObjectREFR::GetSplineGenerationParams);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1187357, 2201120) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1187357, 2201120) };  // VR: tested
 			return func(this, a_params);
 		}
 

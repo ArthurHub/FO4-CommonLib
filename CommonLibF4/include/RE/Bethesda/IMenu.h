@@ -1532,7 +1532,7 @@ namespace RE
 		static void RunQueuedCommands()
 		{
 			using func_t = decltype(&Console::RunQueuedCommands);
-			static REL::Relocation<func_t> func{ REL::VariantID(675475, 2248538, 0x12DC740) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(675475, 2248538, 0x12DC740) };  // VR: tested
 			return func();
 		}
 
@@ -2539,7 +2539,7 @@ namespace RE
 		void RefreshCursor()
 		{
 			using func_t = decltype(&PipboyMenu::RefreshCursor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1533778, 2224196) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1533778, 2224196) };  // VR: tested
 			return func(this);
 		}
 
@@ -4134,7 +4134,7 @@ namespace RE
 		[[nodiscard]] static const TESForm* GetTextReplaceForm(void* a_unused, const char* a_tag)
 		{
 			using func_t = decltype(&HolotapeMenu::GetTextReplaceForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1054073, 2224035) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1054073, 2224035) };  // VR: tested
 			return func(a_unused, a_tag);
 		}
 

@@ -330,7 +330,7 @@ namespace RE
 		void UpdateDynamicPositions(const NiPoint3* a_positions, bool a_computeBound)
 		{
 			using func_t = decltype(&BSDynamicTriShape::UpdateDynamicPositions);
-			static REL::Relocation<func_t> func{ REL::RelocationID(446600, 2270753) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(446600, 2270753) };  // VR: tested
 			return func(this, a_positions, a_computeBound);
 		}
 
@@ -340,7 +340,7 @@ namespace RE
 		void UpdateDynamicPositionsEyeData(const NiPoint3* a_positions, const float* a_eyeData, bool a_computeBound)
 		{
 			using func_t = decltype(&BSDynamicTriShape::UpdateDynamicPositionsEyeData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1576815, 2270754) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1576815, 2270754) };  // VR: tested
 			return func(this, a_positions, a_eyeData, a_computeBound);
 		}
 

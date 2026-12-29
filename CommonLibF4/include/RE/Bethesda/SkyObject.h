@@ -162,7 +162,7 @@ namespace RE
 		void SetBaseTexturesFromWeather(TESWeather& a_weather)
 		{
 			using func_t = decltype(&Clouds::SetBaseTexturesFromWeather);
-			static REL::Relocation<func_t> func{ REL::RelocationID(359489, 2208798) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(359489, 2208798) };  // VR: tested
 			return func(this, a_weather);
 		}
 

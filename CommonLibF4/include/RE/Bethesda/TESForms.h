@@ -2715,7 +2715,7 @@ namespace RE
 		void SetCullCellMarkers(bool a_cull)
 		{
 			using func_t = decltype(&TESObjectCELL::SetCullCellMarkers);
-			static REL::Relocation<func_t> func{ REL::VariantID(172461, 2192259, 0x1014D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(172461, 2192259, 0x1014D0) };  // VR: tested
 			return func(this, a_cull);
 		}
 
@@ -5319,7 +5319,7 @@ namespace RE
 		void FindUnloadedSpecialRefs(UnloadedSpecialRefQuery& a_query)
 		{
 			using func_t = decltype(&BGSLocation::FindUnloadedSpecialRefs);
-			static REL::Relocation<func_t> func{ REL::RelocationID(293207, 2207884) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(293207, 2207884) };  // VR: tested
 			return func(this, a_query);
 		}
 

@@ -149,7 +149,7 @@ namespace RE
 		static void SendUIScaleformEvent(const BSFixedString& a_menuName, Scaleform::GFx::Event* a_event)
 		{
 			using func_t = decltype(&BSUIScaleformData::SendUIScaleformEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(922159, 2284983) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(922159, 2284983) };  // VR: tested
 			return func(a_menuName, a_event);
 		}
 

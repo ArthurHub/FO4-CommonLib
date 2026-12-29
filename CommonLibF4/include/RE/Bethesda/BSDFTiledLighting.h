@@ -112,7 +112,7 @@ namespace RE
 		inline void AddLight(std::uint32_t a_type, const float (&a_leftPosition)[4], const float (&a_rightPosition)[4], float a_radius, const NiColor& a_color, const NiPoint3& a_attenuation, bool a_noRoughness, bool a_noRimLight, bool a_attenuationOnly, bool a_specular)
 		{
 			using func_t = decltype(&AddLight);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2889940) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2889940) };  // VR: tested
 			return func(a_type, a_leftPosition, a_rightPosition, a_radius, a_color, a_attenuation, a_noRoughness, a_noRimLight, a_attenuationOnly, a_specular);
 		}
 #elif !defined(FALLOUT_CROSS_VR)

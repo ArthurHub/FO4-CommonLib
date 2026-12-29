@@ -957,7 +957,7 @@ namespace RE
 		static void UndoImmediateTransition()
 		{
 			using func_t = decltype(&WorldCameraMode::UndoImmediateTransition);
-			static REL::Relocation<func_t> func{ REL::VariantID(1058505, 2214955, 0x831DC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1058505, 2214955, 0x831DC0) };  // VR: tested
 			return func();
 		}
 

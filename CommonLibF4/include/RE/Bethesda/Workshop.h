@@ -1549,7 +1549,7 @@ namespace RE
 		[[nodiscard]] inline float GetBudgetFraction()
 		{
 			using func_t = decltype(&GetBudgetFraction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1282871, 2194881) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1282871, 2194881) };  // VR: tested
 			return func();
 		}
 

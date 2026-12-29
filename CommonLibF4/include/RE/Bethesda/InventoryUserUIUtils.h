@@ -219,7 +219,7 @@ namespace RE
 		inline void SetScreenPickGeometry(BSGeometry* a_screen)
 		{
 			using func_t = decltype(&SetScreenPickGeometry);
-			static REL::Relocation<func_t> func{ REL::VariantID(1458975, 2249729, 0x1346630) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1458975, 2249729, 0x1346630) };  // VR: tested
 			return func(a_screen);
 		}
 
@@ -267,7 +267,7 @@ namespace RE
 		inline float GetEffectHPGain(MagicItem* a_item, EffectItem* a_effect, float a_elapsedTime)
 		{
 			using func_t = decltype(&GetEffectHPGain);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1406687, 2249725) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1406687, 2249725) };  // VR: tested
 			return func(a_item, a_effect, a_elapsedTime);
 		}
 	}

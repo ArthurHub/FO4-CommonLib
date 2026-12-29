@@ -274,7 +274,7 @@ namespace RE
 		void UpdateFog()
 		{
 			using func_t = decltype(&Sky::UpdateFog);
-			static REL::Relocation<func_t> func{ REL::RelocationID(153929, 2208850) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(153929, 2208850) };  // VR: tested
 			return func(this);
 		}
 

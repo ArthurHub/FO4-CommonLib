@@ -41,7 +41,7 @@ namespace RE
 		[[nodiscard]] BGSFootIkRaycastInterfaceDB* ctor()
 		{
 			using func_t = decltype(&BGSFootIkRaycastInterfaceDB::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1220813, 2214351, 0x7F7EC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1220813, 2214351, 0x7F7EC0) };  // VR: tested
 			return func(this);
 		}
 

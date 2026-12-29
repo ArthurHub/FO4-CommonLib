@@ -194,7 +194,7 @@ namespace RE
 		[[nodiscard]] inline bool PollFaceCustomizationLoads(FaceGenData& a_data)
 		{
 			using func_t = decltype(&PollFaceCustomizationLoads);
-			static REL::Relocation<func_t> func{ REL::RelocationID(114103, 2209526) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(114103, 2209526) };  // VR: tested
 			return func(a_data);
 		}
 

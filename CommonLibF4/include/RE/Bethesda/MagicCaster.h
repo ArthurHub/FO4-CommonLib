@@ -159,7 +159,7 @@ namespace RE
 		void PrepareCastingSounds(MagicItem* a_spell)
 		{
 			using func_t = decltype(&MagicCaster::PrepareCastingSounds);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1433285, 2226324) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1433285, 2226324) };  // VR: tested
 			return func(this, a_spell);
 		}
 

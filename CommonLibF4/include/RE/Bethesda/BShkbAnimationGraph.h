@@ -279,7 +279,7 @@ namespace RE
 		void VisitGraph(BSAnimGraphVisit::BShkbVisitor& a_visitor)
 		{
 			using func_t = decltype(&BShkbAnimationGraph::VisitGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(194777, 2256830) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(194777, 2256830) };  // VR: tested
 			return func(this, a_visitor);
 		}
 

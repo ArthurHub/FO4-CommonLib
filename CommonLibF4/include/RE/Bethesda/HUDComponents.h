@@ -295,7 +295,7 @@ namespace RE
 		[[nodiscard]] bool ShouldOpenForRef(const ObjectRefHandle& a_ref)
 		{
 			using func_t = decltype(&HUDQuickContainerDataModel::ShouldOpenForRef);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xA94EA0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xA94EA0) };  // VR: tested
 			return func(this, a_ref);
 		}
 

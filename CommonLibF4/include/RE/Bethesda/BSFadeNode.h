@@ -349,7 +349,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bool& GetFadeEnabled()
 		{
-			static REL::Relocation<bool*> value{ REL::RelocationID(1220201, 2677766, 1220201, 4784434) };  // VR: checked
+			static REL::Relocation<bool*> value{ REL::RelocationID(1220201, 2677766, 1220201, 4784434) };  // VR: tested
 			return value.get()[0];
 		}
 

@@ -288,7 +288,7 @@ namespace RE
 		static void ClearEffectForWeapon(NiAVObject* a_weapon3D)
 		{
 			using func_t = decltype(&BSTempEffectWeaponBlood::ClearEffectForWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(718866, 2212158) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(718866, 2212158) };  // VR: tested
 			return func(a_weapon3D);
 		}
 

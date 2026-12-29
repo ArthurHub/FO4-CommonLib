@@ -3143,7 +3143,7 @@ namespace RE
 		static void UpdateProduce3D(TESObjectREFR& a_plant, NiAVObject* a_3D, bool a_queue)
 		{
 			using func_t = decltype(&TESProduceForm::UpdateProduce3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1252415, 2193331) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1252415, 2193331) };  // VR: tested
 			return func(a_plant, a_3D, a_queue);
 		}
 

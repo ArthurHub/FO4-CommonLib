@@ -290,7 +290,7 @@ namespace RE
 		inline void SetUpdateWaterFunc(UpdateWaterFunc_t* a_function)
 		{
 			using func_t = decltype(&SetUpdateWaterFunc);
-			static REL::Relocation<func_t> func{ REL::VariantID(570869, 2318355, 0x284F030) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(570869, 2318355, 0x284F030) };  // VR: tested
 			return func(a_function);
 		}
 

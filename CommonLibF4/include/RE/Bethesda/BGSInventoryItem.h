@@ -823,7 +823,7 @@ namespace RE
 		void FinishLoadGame()
 		{
 			using func_t = decltype(&BGSInventoryItem::FinishLoadGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(820395, 2194084, 0x1AEB60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(820395, 2194084, 0x1AEB60) };  // VR: tested
 			return func(this);
 		}
 

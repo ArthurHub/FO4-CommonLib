@@ -1432,7 +1432,7 @@ namespace RE
 		void ReplaceTagsInString(BSStringT<char>& a_text)
 		{
 			using func_t = decltype(&ExtraTextDisplayData::ReplaceTagsInString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1229720, 2191322) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1229720, 2191322) };  // VR: tested
 			return func(this, a_text);
 		}
 

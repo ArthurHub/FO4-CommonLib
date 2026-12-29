@@ -107,7 +107,7 @@ namespace RE::Scaleform::Render
 			void AddToPropagateImpl()
 			{
 				using func_t = decltype(&Entry::AddToPropagateImpl);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1463104, 2288262) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1463104, 2288262) };  // VR: tested
 				return func(this);
 			}
 

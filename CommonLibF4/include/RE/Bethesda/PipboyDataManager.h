@@ -70,7 +70,7 @@ namespace RE
 		[[nodiscard]] inline ObjectRefHandle GetTrackingRef(const ObjectRefHandle& a_target, TeleportPath* a_path, MARKER_SCOPE a_scope, bool a_validatePath)
 		{
 			using func_t = decltype(&GetTrackingRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(616987, 2222688) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(616987, 2222688) };  // VR: tested
 			return func(a_target, a_path, a_scope, a_validatePath);
 		}
 	}
@@ -838,7 +838,7 @@ namespace RE
 		inline void GetLocalMapCameraExtents(NiPoint3& a_leftTop, NiPoint3& a_rightTop, NiPoint3& a_leftBottom)
 		{
 			using func_t = decltype(&GetLocalMapCameraExtents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1020638, 2224090) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1020638, 2224090) };  // VR: tested
 			return func(a_leftTop, a_rightTop, a_leftBottom);
 		}
 	}

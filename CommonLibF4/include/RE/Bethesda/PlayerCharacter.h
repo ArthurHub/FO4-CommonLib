@@ -1134,7 +1134,7 @@ namespace RE
 		void YieldOrResistArrest(bool a_yield)
 		{
 			using func_t = decltype(&PlayerCharacter::YieldOrResistArrest);
-			static REL::Relocation<func_t> func{ REL::VariantID(441398, 2233094, 0xF203B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(441398, 2233094, 0xF203B0) };  // VR: tested
 			return func(this, a_yield);
 		}
 
@@ -1155,7 +1155,7 @@ namespace RE
 		void ShowShield()
 		{
 			using func_t = decltype(&PlayerCharacter::ShowShield);
-			static REL::Relocation<func_t> func{ REL::VariantID(1416942, 2232893, 0xF02B00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1416942, 2232893, 0xF02B00) };  // VR: tested
 			return func(this);
 		}
 
@@ -1165,7 +1165,7 @@ namespace RE
 		void HideShield()
 		{
 			using func_t = decltype(&PlayerCharacter::HideShield);
-			static REL::Relocation<func_t> func{ REL::VariantID(380570, 2232892, 0xF02980) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(380570, 2232892, 0xF02980) };  // VR: tested
 			return func(this);
 		}
 

@@ -214,7 +214,7 @@ namespace RE
 		[[nodiscard]] BSResource::ErrorCode AddRequest(const char* a_path, const DBTraits::ArgsType& a_args)
 		{
 			using func_t = decltype(&QueuedHandles::AddRequest);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1436314, 2275160) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1436314, 2275160) };  // VR: tested
 			return func(this, a_path, a_args);
 		}
 	};

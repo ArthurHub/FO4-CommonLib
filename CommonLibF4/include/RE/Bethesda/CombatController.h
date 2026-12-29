@@ -446,7 +446,7 @@ namespace RE
 		void ChangeStance(std::uint32_t a_stance)
 		{
 			using func_t = decltype(&CombatController::ChangeStance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(259641, 2216409) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(259641, 2216409) };  // VR: tested
 			return func(this, a_stance);
 		}
 

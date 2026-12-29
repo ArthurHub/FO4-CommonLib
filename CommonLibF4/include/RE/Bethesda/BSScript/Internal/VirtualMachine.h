@@ -511,7 +511,7 @@ namespace RE
 				void PushTask(BSScript::Internal::CodeTasklet* a_tasklet)
 				{
 					using func_t = decltype(&VirtualMachine::PushTask);
-					static REL::Relocation<func_t> func{ REL::RelocationID(497808, 2315569) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(497808, 2315569) };  // VR: tested
 					return func(this, a_tasklet);
 				}
 

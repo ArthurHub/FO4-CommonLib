@@ -1041,7 +1041,7 @@ namespace RE
 		void AdjustAttackDamage()
 		{
 			using func_t = decltype(&HitData::AdjustAttackDamage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1364261, 2236864) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1364261, 2236864) };  // VR: tested
 			return func(this);
 		}
 

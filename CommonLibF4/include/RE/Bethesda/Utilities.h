@@ -237,7 +237,7 @@ namespace RE
 		[[nodiscard]] inline bool GetTimesForClipDataFromEvent(BSScrapArray<UtilsClipData>& a_clips, const BSFixedString& a_event, float& a_time, float& a_currentTime, bool a_relativeToCurrent)
 		{
 			using func_t = decltype(&GetTimesForClipDataFromEvent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(45902, 2214276) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(45902, 2214276) };  // VR: tested
 			return func(a_clips, a_event, a_time, a_currentTime, a_relativeToCurrent);
 		}
 	}
