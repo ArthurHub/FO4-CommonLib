@@ -157,7 +157,7 @@ namespace RE
 		[[nodiscard]] float GetOriginalMassOfBody(hknpBodyId a_bodyId) const
 		{
 			using func_t = decltype(&hkbnpRagdollInterface::GetOriginalMassOfBody);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1550916, 2258503) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1550916, 2258503) };  // VR: tested
 			return func(this, a_bodyId);
 		}
 

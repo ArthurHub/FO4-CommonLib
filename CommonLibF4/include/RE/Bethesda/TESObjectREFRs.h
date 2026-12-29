@@ -3446,7 +3446,7 @@ namespace RE
 		[[nodiscard]] bool GetInteraction(BSTSmartPointer<RefrInteraction>& a_interaction)
 		{
 			using func_t = decltype(&TESObjectREFR::GetInteraction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1290196, 2200870) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1290196, 2200870) };  // VR: tested
 			return func(this, a_interaction);
 		}
 

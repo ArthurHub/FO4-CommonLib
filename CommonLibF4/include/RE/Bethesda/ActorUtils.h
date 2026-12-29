@@ -68,7 +68,7 @@ namespace RE
 		[[nodiscard]] inline float GetEquippedArmorDamageResistance(const Actor& a_actor, const ActorValueInfo* a_condition)
 		{
 			using func_t = decltype(&ActorUtils::GetEquippedArmorDamageResistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1204866, 2227189) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1204866, 2227189) };  // VR: tested
 			return func(a_actor, a_condition);
 		}
 

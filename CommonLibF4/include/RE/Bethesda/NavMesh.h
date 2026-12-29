@@ -563,7 +563,7 @@ namespace RE
 		[[nodiscard]] std::uint16_t GetCoverIndexForEdge(std::uint16_t a_triangle, std::int32_t a_edge) const
 		{
 			using func_t = decltype(&BSNavmesh::GetCoverIndexForEdge);
-			static REL::Relocation<func_t> func{ REL::RelocationID(405868, 2300996) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(405868, 2300996) };  // VR: tested
 			return func(this, a_triangle, a_edge);
 		}
 
@@ -572,7 +572,7 @@ namespace RE
 		[[nodiscard]] bool IsCoverEdgeDynamic(std::uint16_t a_coverIndex) const
 		{
 			using func_t = decltype(&BSNavmesh::IsCoverEdgeDynamic);
-			static REL::Relocation<func_t> func{ REL::RelocationID(910541, 2301001) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(910541, 2301001) };  // VR: tested
 			return func(this, a_coverIndex);
 		}
 

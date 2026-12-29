@@ -252,7 +252,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetExteriorBufferSize()
 		{
 			using func_t = decltype(&TES::GetExteriorBufferSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(185983, 2192113) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(185983, 2192113) };  // VR: tested
 			return func();
 		}
 
@@ -316,7 +316,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetInteriorBufferSize()
 		{
 			using func_t = decltype(&TES::GetInteriorBufferSize);
-			static REL::Relocation<func_t> func{ REL::RelocationID(624672, 2192114) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(624672, 2192114) };  // VR: tested
 			return func();
 		}
 

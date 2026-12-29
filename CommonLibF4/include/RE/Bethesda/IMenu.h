@@ -1637,7 +1637,7 @@ namespace RE
 		void OnHUDModeChanged()
 		{
 			using func_t = decltype(&HUDMenu::OnHUDModeChanged);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1224312, 2248859) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1224312, 2248859) };  // VR: tested
 			return func(this);
 		}
 
@@ -1647,7 +1647,7 @@ namespace RE
 		void UpdateHUD()
 		{
 			using func_t = decltype(&HUDMenu::UpdateHUD);
-			static REL::Relocation<func_t> func{ REL::RelocationID(83681, 2248849) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(83681, 2248849) };  // VR: tested
 			return func(this);
 		}
 
@@ -2079,7 +2079,7 @@ namespace RE
 		void UpdateRequirements(bool a_wire)
 		{
 			using func_t = decltype(&WorkshopMenu::UpdateRequirements);
-			static REL::Relocation<func_t> func{ REL::VariantID(931840, 2225003, 0xC063C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(931840, 2225003, 0xC063C0) };  // VR: tested
 			return func(this, a_wire);
 		}
 
@@ -2830,7 +2830,7 @@ namespace RE
 		[[nodiscard]] bool ShouldPlantExplosiveWeapon(const BGSInventoryItem& a_item)
 		{
 			using func_t = decltype(&ContainerMenu::ShouldPlantExplosiveWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(177585, 2248623) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(177585, 2248623) };  // VR: tested
 			return func(this, a_item);
 		}
 
@@ -3816,11 +3816,13 @@ namespace RE
 			return func(a_lockedRef);
 		}
 
-		// Shows the lock's level and the number of bobby pins.
+		/**
+		 * Shows the lock's level and the number of bobby pins. Only while a lock is picked: without one it crashes.
+		 */
 		void SendLockInfoToMenu()
 		{
 			using func_t = decltype(&LockpickingMenu::SendLockInfoToMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1256681, 2249267) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1256681, 2249267) };  // VR: tested
 			return func(this);
 		}
 
@@ -4784,7 +4786,7 @@ namespace RE
 		void CheckIfSaveLoadPossible()
 		{
 			using func_t = decltype(&PauseMenu::CheckIfSaveLoadPossible);
-			static REL::Relocation<func_t> func{ REL::VariantID(425422, 2223965, 0xB8ACC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(425422, 2223965, 0xB8ACC0) };  // VR: tested
 			return func(this);
 		}
 

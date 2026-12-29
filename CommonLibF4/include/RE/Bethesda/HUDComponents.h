@@ -1891,7 +1891,7 @@ namespace RE
 		void UpdateHUDModel()
 		{
 			using func_t = decltype(&HUDExplosivesDataModel::UpdateHUDModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1454466, 2220406) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1454466, 2220406) };  // VR: tested
 			return func(this);
 		}
 
@@ -1961,7 +1961,7 @@ namespace RE
 		void UpdateHUDModel()
 		{
 			using func_t = decltype(&HUDMessagesModel::UpdateHUDModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(7397, 2220746) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(7397, 2220746) };  // VR: tested
 			return func(this);
 		}
 
@@ -2104,7 +2104,7 @@ namespace RE
 		void UpdateExperienceMeter()
 		{
 			using func_t = decltype(&HUDNotificationsModel::UpdateExperienceMeter);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1237281, 2221153) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1237281, 2221153) };  // VR: tested
 			return func(this);
 		}
 
@@ -2114,7 +2114,7 @@ namespace RE
 		void UpdateLocationVignette()
 		{
 			using func_t = decltype(&HUDNotificationsModel::UpdateLocationVignette);
-			static REL::Relocation<func_t> func{ REL::RelocationID(307644, 2221151) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(307644, 2221151) };  // VR: tested
 			return func(this);
 		}
 
@@ -2124,7 +2124,7 @@ namespace RE
 		void UpdateQuestVignette_QuestCompleted()
 		{
 			using func_t = decltype(&HUDNotificationsModel::UpdateQuestVignette_QuestCompleted);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1305825, 2221150) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1305825, 2221150) };  // VR: tested
 			return func(this);
 		}
 

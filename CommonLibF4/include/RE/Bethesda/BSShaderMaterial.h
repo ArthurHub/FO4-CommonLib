@@ -75,7 +75,7 @@ namespace RE
 		[[nodiscard]] bool IsCopy(const BSShaderMaterial* a_other) const
 		{
 			using func_t = decltype(&BSShaderMaterial::IsCopy);
-			static REL::Relocation<func_t> func{ REL::RelocationID(240430, 2318087) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(240430, 2318087) };  // VR: tested
 			return func(this, a_other);
 		}
 

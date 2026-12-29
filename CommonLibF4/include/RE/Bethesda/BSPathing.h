@@ -356,7 +356,7 @@ namespace RE
 		bool IsTraversable(std::uint8_t a_traversal)
 		{
 			using func_t = decltype(&BSPathingLocation::IsTraversable);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1223671, 2300670) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1223671, 2300670) };  // VR: tested
 			return func(this, a_traversal);
 		}
 
@@ -378,7 +378,7 @@ namespace RE
 		bool IsValidLocation(float a_radius)
 		{
 			using func_t = decltype(&BSPathingLocation::IsValidLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(387165, 2300666) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(387165, 2300666) };  // VR: tested
 			return func(this, a_radius);
 		}
 

@@ -217,7 +217,7 @@ namespace RE
 		[[nodiscard]] float GetPlayerUpdateMult()
 		{
 			using func_t = decltype(&VATS::GetPlayerUpdateMult);
-			static REL::Relocation<func_t> func{ REL::RelocationID(767429, 2237202) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(767429, 2237202) };  // VR: tested
 			return func(this);
 		}
 

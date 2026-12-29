@@ -46,7 +46,7 @@ namespace RE
 
 		[[nodiscard]] static BSReadWriteLock& GetRWLock()
 		{
-			static REL::Relocation<BSReadWriteLock*> rwLock{ REL::RelocationID(589656, 2701704) };  // VR: checked
+			static REL::Relocation<BSReadWriteLock*> rwLock{ REL::RelocationID(589656, 2701704) };  // VR: tested
 			return *rwLock;
 		}
 
@@ -111,7 +111,7 @@ namespace RE
 		bool DisplayNextSubtitle()
 		{
 			using func_t = decltype(&SubtitleManager::DisplayNextSubtitle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(102120, 2249551) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(102120, 2249551) };  // VR: tested
 			return func(this);
 		}
 

@@ -129,7 +129,7 @@ namespace RE
 		[[nodiscard]] inline bool HasRequiredInventoryForCraftingMenu(TESObjectREFR* a_furniture)
 		{
 			using func_t = decltype(&HasRequiredInventoryForCraftingMenu);
-			static REL::Relocation<func_t> func{ REL::RelocationID(639634, 2249717) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(639634, 2249717) };  // VR: tested
 			return func(a_furniture);
 		}
 

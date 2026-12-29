@@ -306,7 +306,7 @@ namespace RE
 		[[nodiscard]] float GetRangeSq(const NiPoint3& a_point)
 		{
 			using func_t = decltype(&BGSTerrainNode::GetRangeSq);
-			static REL::Relocation<func_t> func{ REL::RelocationID(876028, 2213680) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(876028, 2213680) };  // VR: tested
 			return func(this, a_point);
 		}
 

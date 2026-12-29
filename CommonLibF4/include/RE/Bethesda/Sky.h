@@ -254,7 +254,7 @@ namespace RE
 		[[nodiscard]] float GetCurrentWeatherDuration()
 		{
 			using func_t = decltype(&Sky::GetCurrentWeatherDuration);
-			static REL::Relocation<func_t> func{ REL::RelocationID(802470, 2208899) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(802470, 2208899) };  // VR: tested
 			return func(this);
 		}
 

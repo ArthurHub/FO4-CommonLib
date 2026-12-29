@@ -4938,7 +4938,7 @@ namespace RE
 		void GetInteraction(BSTSmartPointer<RefrInteraction>& a_interaction)
 		{
 			using func_t = decltype(&ExtraDataList::GetInteraction);
-			static REL::Relocation<func_t> func{ REL::VariantID(488964, 2190593, 0x9A2E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(488964, 2190593, 0x9A2E0) };  // VR: tested
 			return func(this, a_interaction);
 		}
 
@@ -4948,7 +4948,7 @@ namespace RE
 		[[nodiscard]] TESModel* GetModelSwap()
 		{
 			using func_t = decltype(&ExtraDataList::GetModelSwap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(8292, 2190484) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(8292, 2190484) };  // VR: tested
 			return func(this);
 		}
 

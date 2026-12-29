@@ -268,7 +268,7 @@ namespace RE
 		inline void CollectPotentialTargets(bool a_onlyAccumulated)
 		{
 			using func_t = decltype(&CollectPotentialTargets);
-			static REL::Relocation<func_t> func{ REL::VariantID(1414565, 2224731, 0xBEBCD0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1414565, 2224731, 0xBEBCD0) };  // VR: tested
 			return func(a_onlyAccumulated);
 		}
 

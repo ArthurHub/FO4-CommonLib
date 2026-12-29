@@ -369,7 +369,7 @@ namespace RE
 		[[nodiscard]] static bool HasOnlyOpenCloseAnims(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&BGSOpenCloseForm::HasOnlyOpenCloseAnims);
-			static REL::Relocation<func_t> func{ REL::VariantID(45754, 2192796, 0x14A0F0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(45754, 2192796, 0x14A0F0) };  // VR: tested
 			return func(a_ref);
 		}
 

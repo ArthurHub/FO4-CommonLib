@@ -106,7 +106,7 @@ namespace RE
 		[[nodiscard]] inline std::int32_t GetNumCrippledAttackConditions(Actor& a_actor)
 		{
 			using func_t = decltype(&CombatFormulas::GetNumCrippledAttackConditions);
-			static REL::Relocation<func_t> func{ REL::RelocationID(170270, 2209041) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(170270, 2209041) };  // VR: tested
 			return func(a_actor);
 		}
 

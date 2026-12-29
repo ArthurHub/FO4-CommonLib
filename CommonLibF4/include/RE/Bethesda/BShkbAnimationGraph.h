@@ -391,7 +391,7 @@ namespace RE
 		inline std::int32_t RetrieveBindingFromContainer(hkRootLevelContainer& a_container, hkaAnimationBinding*& a_binding, const char* a_name)
 		{
 			using func_t = decltype(&RetrieveBindingFromContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(517701, 2258079) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(517701, 2258079) };  // VR: tested
 			return func(a_container, a_binding, a_name);
 		}
 

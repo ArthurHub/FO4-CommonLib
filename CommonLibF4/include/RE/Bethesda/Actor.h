@@ -2151,7 +2151,7 @@ namespace RE
 		[[nodiscard]] BSTHashMap<BSFixedString, NiPoint3>* GetBoneScaleMap(Actor& a_actor, bool a_update, NiAVObject* a_root)
 		{
 			using func_t = decltype(&AIProcess::GetBoneScaleMap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(628510, 2231575) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(628510, 2231575) };  // VR: tested
 			return func(this, a_actor, a_update, a_root);
 		}
 

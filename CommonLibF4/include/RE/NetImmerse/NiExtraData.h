@@ -679,7 +679,7 @@ namespace RE
 		[[nodiscard]] bool ShouldUseMergeInstancedTriShape() const
 		{
 			using func_t = decltype(&BSPackedCombinedGeomDataExtra::ShouldUseMergeInstancedTriShape);
-			static REL::Relocation<func_t> func{ REL::RelocationID(982241, 2318213) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(982241, 2318213) };  // VR: tested
 			return func(this);
 		}
 

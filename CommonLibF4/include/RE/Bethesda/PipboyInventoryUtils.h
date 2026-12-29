@@ -68,7 +68,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t GetEquipState(const BGSInventoryItem* a_item, const BGSInventoryItem::Stack* a_stack)
 		{
 			using func_t = decltype(&GetEquipState);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1443740, 2225236) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1443740, 2225236) };  // VR: tested
 			return func(a_item, a_stack);
 		}
 

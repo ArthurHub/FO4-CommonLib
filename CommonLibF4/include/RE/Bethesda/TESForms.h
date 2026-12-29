@@ -6225,7 +6225,7 @@ namespace RE
 		[[nodiscard]] bool CanActorsRunScene()
 		{
 			using func_t = decltype(&BGSScene::CanActorsRunScene);
-			static REL::Relocation<func_t> func{ REL::RelocationID(796086, 2206838) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(796086, 2206838) };  // VR: tested
 			return func(this);
 		}
 
@@ -6258,7 +6258,7 @@ namespace RE
 		void EndAllSceneDialogue()
 		{
 			using func_t = decltype(&BGSScene::EndAllSceneDialogue);
-			static REL::Relocation<func_t> func{ REL::RelocationID(904456, 2206866) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(904456, 2206866) };  // VR: tested
 			return func(this);
 		}
 
@@ -6301,7 +6301,7 @@ namespace RE
 		void SetSceneRandomDialoguePack()
 		{
 			using func_t = decltype(&BGSScene::SetSceneRandomDialoguePack);
-			static REL::Relocation<func_t> func{ REL::RelocationID(924157, 2206847) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(924157, 2206847) };  // VR: tested
 			return func(this);
 		}
 
@@ -6312,7 +6312,7 @@ namespace RE
 		void CheckforScenePackage(Actor* a_actor)
 		{
 			using func_t = decltype(&BGSScene::CheckforScenePackage);
-			static REL::Relocation<func_t> func{ REL::VariantID(595788, 2206840, 0x578260) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(595788, 2206840, 0x578260) };  // VR: tested
 			return func(this, a_actor);
 		}
 
