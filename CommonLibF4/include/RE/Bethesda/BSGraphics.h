@@ -1513,13 +1513,14 @@ namespace RE
 			}
 
 			/**
-			 * Copies a texture into another on the current context.
+			 * Copies a rectangle of a texture to the same place in another, on the current context.
+			 * CHANGED: the source comes first. The two had each other's name.
 			 */
-			void CopyTexture(Texture* a_target, Texture* a_source, std::uint32_t a_x, std::uint32_t a_y, std::uint32_t a_width, std::uint32_t a_height)
+			void CopyTexture(Texture* a_source, Texture* a_target, std::uint32_t a_x, std::uint32_t a_y, std::uint32_t a_width, std::uint32_t a_height)
 			{
 				using func_t = decltype(&Renderer::CopyTexture);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1007733, 2276922) };  // VR: checked
-				return func(this, a_target, a_source, a_x, a_y, a_width, a_height);
+				return func(this, a_source, a_target, a_x, a_y, a_width, a_height);
 			}
 
 			/**

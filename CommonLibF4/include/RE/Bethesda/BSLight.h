@@ -515,9 +515,9 @@ namespace RE
 
 		/**
 		 * Makes the planes of a convex outline that is drawn along the light's direction: of its edges the five
-		 * longest, and one for the face with the index a_face.
+		 * longest, and one across the direction, through the vertex with the index a_face.
 		 */
-		void ComputeCullingPlanesFromHull(NiFrustumPlanes& a_planes, const NiPoint3* a_vertices, const std::uint32_t* a_indices, std::uint32_t a_count, const NiPoint3& a_direction, const NiPoint3& a_translation, std::uint32_t a_face)
+		void ComputeCullingPlanesFromHull(NiFrustumPlanes& a_planes, const NiPoint3A* a_vertices, const std::uint32_t* a_indices, std::uint32_t a_count, const NiPoint3A& a_direction, const NiPoint3A& a_translation, std::uint32_t a_face)
 		{
 			using func_t = decltype(&BSShadowDirectionalLight::ComputeCullingPlanesFromHull);
 			static REL::Relocation<func_t> func{ REL::VariantID(1015816, 2319340, 0x290F940) };  // VR: checked

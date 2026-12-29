@@ -1283,13 +1283,17 @@ namespace RE
 			return func(this, a_actor, a_package);
 		}
 
-		// Puts a_actor's weapon on its drawn or sheathed node at once, with no animation. The engine's name has a
-		// biped slot argument after the actor; its code never reads it.
-		void ForceWeaponDrawnSheathed(BSTSmartPointer<BipedAnim>& a_biped, Actor* a_actor)
+		/**
+		 * Shows the round (##NifRound) in a_biped's 3D while the hand that a_slot belongs to has ammunition, else hides it, and hides the
+		 * light (##LightOn). It draws or sheathes nothing. Nothing at all without that hand's weapon bone there, or without a middle-high
+		 * process.
+		 * RENAMED: was ForceWeaponDrawnSheathed, without a_slot.
+		 */
+		void ResetWeaponRoundAndLight(BSTSmartPointer<BipedAnim>& a_biped, Actor* a_actor, BIPED_OBJECT a_slot)
 		{
-			using func_t = decltype(&AIProcess::ForceWeaponDrawnSheathed);
+			using func_t = decltype(&AIProcess::ResetWeaponRoundAndLight);
 			static REL::Relocation<func_t> func{ REL::RelocationID(701511, 2232341) };  // VR: checked
-			return func(this, a_biped, a_actor);
+			return func(this, a_biped, a_actor, a_slot);
 		}
 
 		void SetEquippedItem(Actor* a_actor, const BGSObjectInstance& a_instance, const BGSEquipSlot* a_slot)
