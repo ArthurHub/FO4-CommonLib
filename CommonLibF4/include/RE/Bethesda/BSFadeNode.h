@@ -57,7 +57,7 @@ namespace RE
 		}
 
 		/**
-		 * Takes a_node, the list's node, out of every light of the list and empties the list. Null does nothing.
+		 * Takes a_node, the list's node, out of every light of the list, empties the list and ends the fence. Null does nothing.
 		 */
 		void RemoveFromLights(BSFadeNode* a_node)
 		{

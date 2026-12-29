@@ -449,13 +449,14 @@ namespace RE
 		}
 
 		/**
-		 * Draws what refracts the scene into the refraction normals, each of its two groups in a depth range of its own. For the frame's
-		 * draw; Refraction calls it. FO4VR's is RenderSubmissionThread::QueueRefraction.
+		 * Draws what refracts the scene into the refraction normals, each of its two groups in a depth range of its own: the first only
+		 * when the frame has drawn into them before. Always false. For the frame's draw; Refraction calls it. FO4VR draws them with
+		 * RenderSubmissionThread::QueueRefraction, and nothing calls its RenderNormals, which takes the scene's render state too.
 		 */
 		bool RenderNormals(NiCamera* a_camera, float a_firstDepthMin, float a_firstDepthMax, float a_depthMin, float a_depthMax)
 		{
 			using func_t = decltype(&BSShaderAccumulator::RenderNormals);
-			static REL::Relocation<func_t> func{ REL::VariantID(346618, 2317883, 0) };  // VR: broken (VR has none)
+			static REL::Relocation<func_t> func{ REL::VariantID(346618, 2317883, 0) };  // VR: broken (another argument there, and no caller)
 			return func(this, a_camera, a_firstDepthMin, a_firstDepthMax, a_depthMin, a_depthMax);
 		}
 

@@ -609,8 +609,8 @@ namespace RE
 		}
 
 		/**
-		 * Sets what FO4VR's Begin calls first: the game updates the headset's pose there. It must not be null. With the scope up it is
-		 * called for the scope's picture only. The game sets its own again each frame. The name is ours.
+		 * Sets what FO4VR's Begin calls first: the game updates the headset's pose there. Begin goes on without one when it is null.
+		 * With the scope up it is called for the scope's picture only. The game sets its own again each frame. The name is ours.
 		 */
 		inline void SetFrameStartFuncVR(FrameStartFuncVR_t* a_function)
 		{
@@ -713,8 +713,9 @@ namespace RE
 		}
 
 		/**
-		 * Which way the light on a decal goes: a unit vector from the nearest light that reaches it, out of the first 8 of the object it is
-		 * on. The sun's direction where the scene is lit by the sun alone, a fixed one where no light reaches it.
+		 * Which way the light on a decal goes: a unit vector from the nearest light with a shadow that reaches it. It looks through the first
+		 * 8 lights of the object the decal is on, from the object's place, or without an object the scene's lights with a shadow, from the
+		 * decal's. The sun's direction where the scene is lit by the sun alone, a fixed one where no such light reaches it.
 		 */
 		[[nodiscard]] inline NiPoint3 GetWorldLightDirForDecal(const BSDeferredDecal::BSDFDecal* a_decal)
 		{

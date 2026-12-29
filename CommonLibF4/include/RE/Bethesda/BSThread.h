@@ -357,7 +357,7 @@ namespace RE
 		}
 
 		/**
-		 * Pushes the update of two inverse matrices in the frame's constants, one for each eye, from the camera that is set.
+		 * Pushes a job that fills ViewData::inv1stPersonProjMat of both eyes: the inverse of the eye's projMat, turned over.
 		 */
 		void QueueInverseCameraMatrices()
 		{
@@ -397,7 +397,8 @@ namespace RE
 		}
 
 		/**
-		 * Pushes pass group 5 of a_state's accumulator, the decals without blending. An empty group does nothing.
+		 * Pushes pass group 5 of a_state's accumulator, the decals without blending. Nothing for an empty group or with the
+		 * accumulator's renderDecals off.
 		 */
 		void QueueDecals(GroupBatchState* a_state)
 		{
@@ -407,7 +408,8 @@ namespace RE
 		}
 
 		/**
-		 * Pushes pass group 6 of a_state's accumulator, the blended decals. An empty group does nothing.
+		 * Pushes pass group 6 of a_state's accumulator, the blended decals. Nothing for an empty group or with the accumulator's
+		 * renderDecals off.
 		 */
 		void QueueBlendedDecals(GroupBatchState* a_state)
 		{
@@ -458,8 +460,8 @@ namespace RE
 		}
 
 		/**
-		 * Pushes the last part of Forward: a copy of the scene and the water when there is any, pass groups 0x19, 0xF, 0x10 and 9, and the
-		 * blended passes.
+		 * Pushes the last part of Forward: a copy of the scene and the water when there is any, pass groups 0x19, 0xF, 0x10 and 9, the
+		 * blended passes (left out while VR 0x27AE770 gives 3) and pass group 0x17.
 		 */
 		void QueueForwardAlpha(GroupBatchState* a_state)
 		{
@@ -469,8 +471,9 @@ namespace RE
 		}
 
 		/**
-		 * Pushes the refraction normals of a_state's accumulator: pass group 8 with a_camera and the first depths, group 7 with the
-		 * state's own camera and the others. The flat games' is BSShaderAccumulator::RenderNormals.
+		 * Pushes the refraction normals of a_state's accumulator: pass group 8 with a_camera and the first depths, only when the frame has
+		 * drawn into the normals before, and group 7 with the state's own camera and the others. The flat games' is
+		 * BSShaderAccumulator::RenderNormals.
 		 */
 		void QueueRefraction(const NiCamera* a_camera, float a_firstDepthMin, float a_firstDepthMax, float a_depthMin, float a_depthMax, GroupBatchState* a_state)
 		{

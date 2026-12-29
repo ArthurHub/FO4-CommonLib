@@ -348,8 +348,8 @@ namespace RE
 
 		/**
 		 * UpdateQueuedObjectLightingStart without a sorted list: gives a_node the lights of its room, else of the portal it is in, else
-		 * of the whole scene, those that reach it and in that list's order.
-		 * Holds each light's lock. Always true.
+		 * of the whole scene, those that reach it and in that list's order. Lights with a shadow are skipped, so they leave the list; a
+		 * NiDirectionalLight is taken wherever the node is. Holds each light's lock. Always true.
 		 */
 		static bool UpdateQueuedObjectLightingLocked(BSFadeNode* a_node, const ShadowSceneNode* a_scene, BSMultiBoundRoom* a_room, BSPortalSharedNode* a_portal)
 		{
