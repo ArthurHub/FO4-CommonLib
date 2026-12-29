@@ -16,6 +16,7 @@
 //   }
 
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkHeap.h"
 #include "RE/Havok/hknpCollisionQueryCollector.h"
 #include "RE/Havok/hknpCollisionResult.h"
 
@@ -31,6 +32,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hknpClosestHitCollector };
 		static constexpr auto VTABLE{ VTABLE::hknpClosestHitCollector };
+
+		HK_HEAP_REDEFINE_NEW()
 
 		/**
 		 * Sets the fields as the game's constructor does (1.10.163 951692+0x10; 1.10.984 and 1.11.x inline it at every

@@ -21,6 +21,7 @@
 // external linker errors. The declarations are kept here for vtable completeness.
 
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkHeap.h"
 #include "RE/Havok/hknpCollisionQueryCollector.h"
 #include "RE/Havok/hknpCollisionResult.h"
 
@@ -36,6 +37,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hknpAllHitsCollector };
 		static constexpr auto VTABLE{ VTABLE::hknpAllHitsCollector };
+
+		HK_HEAP_REDEFINE_NEW()
 
 		hknpAllHitsCollector()
 		{

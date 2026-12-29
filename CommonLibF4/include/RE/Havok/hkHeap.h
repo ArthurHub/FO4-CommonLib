@@ -42,8 +42,9 @@ namespace RE
 }
 
 /**
- * Puts a class's objects on the Havok heap, with their own size: for a mod's classes that derive from hkReferencedObject
- * and that the engine deletes through their virtual destructor.
+ * Puts a class's objects on the Havok heap, with their own size: for the classes whose virtual destructor is the game's, and
+ * for a mod's own that derive from hkReferencedObject and that the engine deletes. new and delete need a thread with a
+ * hkMemoryRouter: no thread has one before Havok has started, as at plugin load.
  */
 #define HK_HEAP_REDEFINE_NEW()                                                                                                                 \
 	using hkHeapObject = void;                                                                                                                 \

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Havok/hkArray.h"
+#include "RE/Havok/hkHeap.h"
 #include "RE/Havok/hkReferencedObject.h"
 #include "RE/Havok/hkVector4.h"
 
@@ -36,6 +37,8 @@ namespace RE
 			std::int32_t material;  // C - a convex shape has none (-1 or 0xFFFF)
 		};
 		static_assert(sizeof(Triangle) == 0x10);
+
+		HK_HEAP_REDEFINE_NEW()
 
 		hkGeometry()
 		{

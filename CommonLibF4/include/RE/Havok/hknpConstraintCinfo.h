@@ -472,6 +472,8 @@ namespace RE
 	struct __declspec(novtable) hkpBallAndSocketConstraintData : public hkpConstraintData
 	{
 	public:
+		HK_HEAP_REDEFINE_NEW()
+
 		struct Atoms
 		{
 		public:
@@ -540,6 +542,8 @@ namespace RE
 	struct __declspec(novtable) hkpLimitedHingeConstraintData : public hkpConstraintData
 	{
 	public:
+		HK_HEAP_REDEFINE_NEW()
+
 		struct Atoms
 		{
 		public:
@@ -686,6 +690,8 @@ namespace RE
 	struct __declspec(novtable) hkpPrismaticConstraintData : public hkpConstraintData
 	{
 	public:
+		HK_HEAP_REDEFINE_NEW()
+
 		struct Atoms
 		{
 		public:
@@ -839,6 +845,8 @@ namespace RE
 	struct __declspec(novtable) hkpRagdollConstraintData : public hkpConstraintData
 	{
 	public:
+		HK_HEAP_REDEFINE_NEW()
+
 		struct Atoms
 		{
 		public:
@@ -1406,6 +1414,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::hkpFixedConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpFixedConstraintData };
 
+		HK_HEAP_REDEFINE_NEW()
+
 		struct Atoms
 		{
 		public:
@@ -1466,6 +1476,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkpHingeConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpHingeConstraintData };
+
+		HK_HEAP_REDEFINE_NEW()
 
 		struct Atoms
 		{
@@ -1533,6 +1545,8 @@ namespace RE
 	public:
 		static constexpr auto RTTI{ RTTI::hkpStiffSpringConstraintData };
 		static constexpr auto VTABLE{ VTABLE::hkpStiffSpringConstraintData };
+
+		HK_HEAP_REDEFINE_NEW()
 
 		struct Atoms
 		{
