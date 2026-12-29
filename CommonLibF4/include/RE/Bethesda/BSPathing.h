@@ -248,6 +248,10 @@ namespace RE
 			return func(this, a_info);
 		}
 
+		/**
+		 * Puts the location at a place in a cell and forgets its triangle. The navmesh it knows stays, and of navMeshes only a single one, as
+		 * navMesh.
+		 */
 		void SetupData(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_cell)
 		{
 			using func_t = decltype(&BSPathingLocation::SetupData);

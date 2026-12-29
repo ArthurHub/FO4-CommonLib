@@ -201,7 +201,8 @@ namespace RE
 	}
 
 	/**
-	 * The action points an attack with a weapon costs, in VATS or out of it.
+	 * The action points an attack with a weapon costs: none in god mode, and out of VATS the weapon's cost times
+	 * fActionPointsRunAndGunMult, which can be 0. A special attack of a melee weapon is its power attack.
 	 */
 	[[nodiscard]] inline float GetWeaponAttackActionPoints(BGSObjectInstanceT<TESObjectWEAP> a_weapon, bool a_vats, bool a_special)
 	{

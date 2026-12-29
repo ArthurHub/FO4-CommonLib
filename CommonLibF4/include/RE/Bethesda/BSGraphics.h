@@ -3038,7 +3038,8 @@ namespace RE
 
 		/**
 		 * Hands what changed in the shadow state to D3D11: the targets, viewport, states and textures. Each draw calls it; call it
-		 * before a draw of your own on the context.
+		 * before a draw of your own on the context. FO4VR hands on nothing when the state is the one it handed on last, so what you set in
+		 * D3D11 yourself has to be put back.
 		 */
 		inline void SetDirtyStates(bool a_outputStateOnly, bool a_compute)
 		{

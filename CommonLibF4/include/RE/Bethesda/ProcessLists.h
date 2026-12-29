@@ -261,7 +261,7 @@ namespace RE
 		}
 
 		/**
-		 * Takes the handles of deleted actors out of the lists.
+		 * Takes the handles of deleted actors out of the lists. The last handle of a list takes the place of one that goes, so the order changes.
 		 */
 		void RemoveStaleHandles()
 		{
