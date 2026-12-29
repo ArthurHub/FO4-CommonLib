@@ -127,8 +127,10 @@ namespace RE
 		}
 
 		/**
-		 * Gives an object a shadow map of the sun of its own, or takes it back. False when none is left
-		 * (iMaxFocusShadows:Display); FO4VR allows none unless bVrAllowFocusShadows:VRDisplay is on.
+		 * Gives an object the next of the sun's shadow maps for single objects, when one is left. a_focus only chooses the
+		 * limit that counts, iMaxFocusShadowsDialogue:Display (true) or iMaxFocusShadows:Display (false), neither above 4: it
+		 * never takes one back, which ClearSunShadowFocusTargets does for all. The answer is whether another object
+		 * would still get one, so the last one is answered with false. FO4VR allows none unless bVrAllowFocusShadows:VRDisplay is on.
 		 */
 		[[nodiscard]] inline bool SetSunShadowFocusTarget(BSFadeNode* a_node, bool a_focus)
 		{
@@ -851,11 +853,12 @@ namespace RE
 		}
 
 		/**
-		 * Takes the frame's mark off the objects that a pass has noted, and empties that list. The name is ours.
+		 * Takes the shadow maps back that SetSunShadowFocusTarget has given, from all their objects. Main calls it each frame.
+		 * The name is ours. RENAMED: was ClearDrawnMarks.
 		 */
-		inline void ClearDrawnMarks()
+		inline void ClearSunShadowFocusTargets()
 		{
-			using func_t = decltype(&ClearDrawnMarks);
+			using func_t = decltype(&ClearSunShadowFocusTargets);
 			static REL::Relocation<func_t> func{ REL::VariantID(1248183, 2318369, 0x284F210) };  // VR: checked
 			return func();
 		}
