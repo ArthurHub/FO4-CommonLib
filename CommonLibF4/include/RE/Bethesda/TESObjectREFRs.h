@@ -1056,7 +1056,7 @@ namespace RE
 		[[nodiscard]] BIPOBJECT* GetShieldObject()
 		{
 			using func_t = decltype(&BipedAnim::GetShieldObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(965451, 2194364) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(965451, 2194364) };  // VR: tested
 			return func(this);
 		}
 
@@ -1066,7 +1066,7 @@ namespace RE
 		[[nodiscard]] BIPOBJECT* GetBodyObject()
 		{
 			using func_t = decltype(&BipedAnim::GetBodyObject);
-			static REL::Relocation<func_t> func{ REL::VariantID(606377, 2194365, 0x1C9760) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(606377, 2194365, 0x1C9760) };  // VR: tested
 			return func(this);
 		}
 
@@ -2113,7 +2113,7 @@ namespace RE
 		[[nodiscard]] bool GetPermanentlyPersistent() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetPermanentlyPersistent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(268956, 2200815) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(268956, 2200815) };  // VR: tested
 			return func(this);
 		}
 
@@ -2144,7 +2144,7 @@ namespace RE
 		[[nodiscard]] BGSLocationRefType* GetBaseLocationRefType() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetBaseLocationRefType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1470705, 2202674) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1470705, 2202674) };  // VR: tested
 			return func(this);
 		}
 
@@ -2176,7 +2176,7 @@ namespace RE
 		[[nodiscard]] bool GetHasMandatoryAnimUpdate() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetHasMandatoryAnimUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1326090, 2201074) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1326090, 2201074) };  // VR: tested
 			return func(this);
 		}
 
@@ -2357,7 +2357,7 @@ namespace RE
 		[[nodiscard]] std::uint16_t GetCalcLevel() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetCalcLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(902237, 2200965) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(902237, 2200965) };  // VR: tested
 			return func(this);
 		}
 
@@ -2445,7 +2445,7 @@ namespace RE
 		void SetCurrentSceneActionComplete(std::uint32_t a_actionType)
 		{
 			using func_t = decltype(&TESObjectREFR::SetCurrentSceneActionComplete);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1221698, 2200883) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1221698, 2200883) };  // VR: tested
 			return func(this, a_actionType);
 		}
 
@@ -2488,7 +2488,7 @@ namespace RE
 		[[nodiscard]] bool MustRefPersist() const
 		{
 			using func_t = decltype(&TESObjectREFR::MustRefPersist);
-			static REL::Relocation<func_t> func{ REL::RelocationID(521148, 2200817) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(521148, 2200817) };  // VR: tested
 			return func(this);
 		}
 
@@ -2499,7 +2499,7 @@ namespace RE
 		[[nodiscard]] bool GetOriginalOpenByDefaultState() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetOriginalOpenByDefaultState);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1493784, 2200851) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1493784, 2200851) };  // VR: tested
 			return func(this);
 		}
 
@@ -2657,7 +2657,7 @@ namespace RE
 		[[nodiscard]] float GetLightSpotNearClip() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetLightSpotNearClip);
-			static REL::Relocation<func_t> func{ REL::VariantID(912397, 2202613, 0x467BF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(912397, 2202613, 0x467BF0) };  // VR: tested
 			return func(this);
 		}
 
@@ -2668,7 +2668,7 @@ namespace RE
 		[[nodiscard]] float GetEndDistanceCap() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetEndDistanceCap);
-			static REL::Relocation<func_t> func{ REL::VariantID(660433, 2202610, 0x467B00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(660433, 2202610, 0x467B00) };  // VR: tested
 			return func(this);
 		}
 
@@ -2719,7 +2719,7 @@ namespace RE
 		[[nodiscard]] bool GetTemporarilyPersistent() const
 		{
 			using func_t = decltype(&TESObjectREFR::GetTemporarilyPersistent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(535025, 2200814) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(535025, 2200814) };  // VR: tested
 			return func(this);
 		}
 
@@ -3457,7 +3457,7 @@ namespace RE
 		[[nodiscard]] std::uint16_t CalcLevel(bool a_allowShift)
 		{
 			using func_t = decltype(&TESObjectREFR::CalcLevel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1134005, 2202630) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1134005, 2202630) };  // VR: tested
 			return func(this, a_allowShift);
 		}
 
@@ -3478,7 +3478,7 @@ namespace RE
 		[[nodiscard]] bool HasLeveledCreatureCalced()
 		{
 			using func_t = decltype(&TESObjectREFR::HasLeveledCreatureCalced);
-			static REL::Relocation<func_t> func{ REL::RelocationID(544297, 2202656) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(544297, 2202656) };  // VR: tested
 			return func(this);
 		}
 

@@ -505,7 +505,7 @@ namespace RE
 		[[nodiscard]] float GetDefaultFOV() const
 		{
 			using func_t = decltype(&PlayerCamera::GetDefaultFOV);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1287375, 2248397) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1287375, 2248397) };  // VR: tested
 			return func(this);
 		}
 
@@ -628,7 +628,7 @@ namespace RE
 		void ProcessWeaponDrawnChange(bool a_drawn)
 		{
 			using func_t = decltype(&PlayerCamera::ProcessWeaponDrawnChange);
-			static REL::Relocation<func_t> func{ REL::VariantID(368524, 2248406, 0x12CECF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(368524, 2248406, 0x12CECF0) };  // VR: tested
 			return func(this, a_drawn);
 		}
 

@@ -3071,7 +3071,7 @@ namespace RE
 		[[nodiscard]] TESGlobal* GetSpecialGlobal()
 		{
 			using func_t = decltype(&TESLeveledList::GetSpecialGlobal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1550105, 2193254) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1550105, 2193254) };  // VR: tested
 			return func(this);
 		}
 

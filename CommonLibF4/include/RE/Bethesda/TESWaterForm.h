@@ -110,7 +110,7 @@ namespace RE
 		[[nodiscard]] TESObjectACTI* GetProceduralWater()
 		{
 			using func_t = decltype(&TESWaterForm::GetProceduralWater);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1392813, 2202766) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1392813, 2202766) };  // VR: tested
 			return func(this);
 		}
 

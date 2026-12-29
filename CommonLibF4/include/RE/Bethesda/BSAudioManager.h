@@ -179,7 +179,7 @@ namespace RE
 		void FadeTo(std::uint32_t a_soundID, std::uint16_t a_attenuation, std::uint16_t a_milliseconds, std::uint32_t a_followUpAction)
 		{
 			using func_t = decltype(&BSAudioManager::FadeTo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(455914, 2267120) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(455914, 2267120) };  // VR: tested
 			return func(this, a_soundID, a_attenuation, a_milliseconds, a_followUpAction);
 		}
 
@@ -296,7 +296,7 @@ namespace RE
 		void SuspendAudioThread()
 		{
 			using func_t = decltype(&BSAudioManager::SuspendAudioThread);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1366970, 2267100) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1366970, 2267100) };  // VR: tested
 			return func(this);
 		}
 
@@ -306,7 +306,7 @@ namespace RE
 		void ResumeAudioThread()
 		{
 			using func_t = decltype(&BSAudioManager::ResumeAudioThread);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1274072, 2267101) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1274072, 2267101) };  // VR: tested
 			return func(this);
 		}
 
@@ -442,7 +442,7 @@ namespace RE
 		[[nodiscard]] const NiPoint3& GetListenerFront()
 		{
 			using func_t = decltype(&BSAudioManager::GetListenerFront);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1269604, 2267158) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1269604, 2267158) };  // VR: tested
 			return func(this);
 		}
 
@@ -549,7 +549,7 @@ namespace RE
 		void ComposeMessage(SOUND_MSG a_message, std::uint32_t a_soundID, std::int64_t a_data, void* a_pointer, NiAVObject* a_object, const NiPoint3& a_position)
 		{
 			using func_t = decltype(&BSAudioManager::ComposeMessage);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1242221, 2267167) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1242221, 2267167) };  // VR: tested
 			return func(this, a_message, a_soundID, a_data, a_pointer, a_object, a_position);
 		}
 

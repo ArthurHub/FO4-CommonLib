@@ -81,7 +81,7 @@ namespace RE
 		inline float GetForceLockChance(float a_skill, std::int32_t a_lockLevel)
 		{
 			using func_t = decltype(&GamePlayFormulas::GetForceLockChance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(549534, 2209065) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(549534, 2209065) };  // VR: tested
 			return func(a_skill, a_lockLevel);
 		}
 

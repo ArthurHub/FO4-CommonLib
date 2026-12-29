@@ -60,7 +60,7 @@ namespace RE
 			void Reset()
 			{
 				using func_t = decltype(&FaceGenData::Reset);
-				static REL::Relocation<func_t> func{ REL::RelocationID(706094, 2209499) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(706094, 2209499) };  // VR: tested
 				return func(this);
 			}
 

@@ -227,7 +227,7 @@ namespace RE
 		void SetCloudSunLight(NiDirectionalLight* a_light)
 		{
 			using func_t = decltype(&ShadowSceneNode::SetCloudSunLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1574480, 2317478) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1574480, 2317478) };  // VR: tested
 			return func(this, a_light);
 		}
 
@@ -377,7 +377,7 @@ namespace RE
 		void SetSunLight(NiDirectionalLight* a_light)
 		{
 			using func_t = decltype(&ShadowSceneNode::SetSunLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(803964, 2317477) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(803964, 2317477) };  // VR: tested
 			return func(this, a_light);
 		}
 

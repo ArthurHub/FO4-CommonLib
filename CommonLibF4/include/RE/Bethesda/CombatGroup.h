@@ -110,7 +110,7 @@ namespace RE
 		void RemoveTarget(Actor* a_target)
 		{
 			using func_t = decltype(&CombatGroup::RemoveTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(109011, 2238106) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(109011, 2238106) };  // VR: tested
 			return func(this, a_target);
 		}
 
@@ -438,7 +438,7 @@ namespace RE
 		void ClearSearch()
 		{
 			using func_t = decltype(&CombatGroup::ClearSearch);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1259041, 2238193) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1259041, 2238193) };  // VR: tested
 			return func(this);
 		}
 

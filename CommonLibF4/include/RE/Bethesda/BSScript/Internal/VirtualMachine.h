@@ -262,7 +262,7 @@ namespace RE
 				void ForceFullGarbageCollection()
 				{
 					using func_t = decltype(&VirtualMachine::ForceFullGarbageCollection);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1202197, 2315243) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1202197, 2315243) };  // VR: tested
 					return func(this);
 				}
 
@@ -283,7 +283,7 @@ namespace RE
 				[[nodiscard]] bool ProcessArrayCleanup(float a_budget)
 				{
 					using func_t = decltype(&VirtualMachine::ProcessArrayCleanup);
-					static REL::Relocation<func_t> func{ REL::RelocationID(780305, 2315239) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(780305, 2315239) };  // VR: tested
 					return func(this, a_budget);
 				}
 
@@ -368,7 +368,7 @@ namespace RE
 				[[nodiscard]] bool GetMethod(const BSTSmartPointer<BSScript::ObjectTypeInfo>& a_type, const BSFixedString& a_function, const BSFixedString& a_state, BSTSmartPointer<BSScript::ObjectTypeInfo>& a_owner, BSTSmartPointer<BSScript::IFunction>& a_result)
 				{
 					using func_t = decltype(&VirtualMachine::GetMethod);
-					static REL::Relocation<func_t> func{ REL::RelocationID(549268, 2315224) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(549268, 2315224) };  // VR: tested
 					return func(this, a_type, a_function, a_state, a_owner, a_result);
 				}
 
@@ -378,7 +378,7 @@ namespace RE
 				[[nodiscard]] bool GetProperty(const BSTSmartPointer<BSScript::ObjectTypeInfo>& a_type, const char* a_name, BSTSmartPointer<BSScript::ObjectTypeInfo>& a_owner, BSScript::PropertyTypeInfo& a_result)
 				{
 					using func_t = decltype(&VirtualMachine::GetProperty);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1201966, 2315222) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1201966, 2315222) };  // VR: tested
 					return func(this, a_type, a_name, a_owner, a_result);
 				}
 
@@ -418,7 +418,7 @@ namespace RE
 				bool StartScriptExecution(BSScript::Stack* a_stack)
 				{
 					using func_t = decltype(&VirtualMachine::StartScriptExecution);
-					static REL::Relocation<func_t> func{ REL::RelocationID(370149, 2315230) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(370149, 2315230) };  // VR: tested
 					return func(this, a_stack);
 				}
 
@@ -491,7 +491,7 @@ namespace RE
 				void CallOnInit(const BSTSmartPointer<BSScript::Object>& a_object)
 				{
 					using func_t = decltype(&VirtualMachine::CallOnInit);
-					static REL::Relocation<func_t> func{ REL::RelocationID(888703, 2315256) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(888703, 2315256) };  // VR: tested
 					return func(this, a_object);
 				}
 
@@ -501,7 +501,7 @@ namespace RE
 				[[nodiscard]] bool PopNextFunctionMessage(BSScript::Internal::FunctionMessage& a_message)
 				{
 					using func_t = decltype(&VirtualMachine::PopNextFunctionMessage);
-					static REL::Relocation<func_t> func{ REL::RelocationID(153591, 2315260) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(153591, 2315260) };  // VR: tested
 					return func(this, a_message);
 				}
 
@@ -629,7 +629,7 @@ namespace RE
 			[[nodiscard]] inline bool ValidateSignatureAndFixupNones(const BSTSmartPointer<BSScript::IFunction>& a_function, BSScrapArray<BSScript::Variable>& a_arguments, char* a_error, std::uint32_t a_errorSize)
 			{
 				using func_t = decltype(&ValidateSignatureAndFixupNones);
-				static REL::Relocation<func_t> func{ REL::RelocationID(713830, 2315603) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(713830, 2315603) };  // VR: tested
 				return func(a_function, a_arguments, a_error, a_errorSize);
 			}
 		}

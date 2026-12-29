@@ -153,7 +153,7 @@ namespace RE
 		[[nodiscard]] inline bool IsTargetWithinStrikeAngle(Actor* a_actor, TESObjectREFR* a_target, BGSAttackData* a_attack, float a_angle, float* a_difference, bool a_flag)
 		{
 			using func_t = decltype(&IsTargetWithinStrikeAngle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1347011, 2240613) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1347011, 2240613) };  // VR: tested
 			return func(a_actor, a_target, a_attack, a_angle, a_difference, a_flag);
 		}
 	};

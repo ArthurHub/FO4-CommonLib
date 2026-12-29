@@ -100,7 +100,7 @@ namespace RE
 		[[nodiscard]] static bool TextureExists(const char* a_path)
 		{
 			using func_t = decltype(&BSTextureDB::TextureExists);
-			static REL::Relocation<func_t> func{ REL::VariantID(421736, 2274881, 0x1D17030) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(421736, 2274881, 0x1D17030) };  // VR: tested
 			return func(a_path);
 		}
 
@@ -110,7 +110,7 @@ namespace RE
 		[[nodiscard]] static bool GetDBID(const char* a_path, BSResource::ID& a_id)
 		{
 			using func_t = decltype(&BSTextureDB::GetDBID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1500054, 2274880) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1500054, 2274880) };  // VR: tested
 			return func(a_path, a_id);
 		}
 	};

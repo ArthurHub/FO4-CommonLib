@@ -1028,7 +1028,7 @@ namespace RE
 			void ResetZPrePass()
 			{
 				using func_t = decltype(&BSGraphics::Renderer::ResetZPrePass);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1359409, 2276968) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1359409, 2276968) };  // VR: tested
 				return func(this);
 			}
 
@@ -1379,7 +1379,7 @@ namespace RE
 			[[nodiscard]] std::uint32_t GetTextureDataSize(Texture* a_texture)
 			{
 				using func_t = decltype(&BSGraphics::Renderer::GetTextureDataSize);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1059794, 2276930) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1059794, 2276930) };  // VR: tested
 				return func(this, a_texture);
 			}
 
@@ -2158,7 +2158,7 @@ namespace RE
 			void SetCameraViewPort(const NiRect<float>* a_rect, float a_minDepth, float a_maxDepth)
 			{
 				using func_t = decltype(&State::SetCameraViewPort);
-				static REL::Relocation<func_t> func{ REL::VariantID(36372, 2277092, 0x1DA9200) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(36372, 2277092, 0x1DA9200) };  // VR: tested
 				return func(this, a_rect, a_minDepth, a_maxDepth);
 			}
 
@@ -2966,7 +2966,7 @@ namespace RE
 		inline void UnregisterD3DTexture(REX::W32::ID3D11Texture2D* a_texture)
 		{
 			using func_t = decltype(&UnregisterD3DTexture);
-			static REL::Relocation<func_t> func{ REL::VariantID(602032, 2277288, 0x1DC0D30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(602032, 2277288, 0x1DC0D30) };  // VR: tested
 			return func(a_texture);
 		}
 
@@ -2976,7 +2976,7 @@ namespace RE
 		inline void RegisterD3DTexture(REX::W32::ID3D11Texture2D* a_texture)
 		{
 			using func_t = decltype(&RegisterD3DTexture);
-			static REL::Relocation<func_t> func{ REL::RelocationID(788672, 2277287) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(788672, 2277287) };  // VR: tested
 			return func(a_texture);
 		}
 
@@ -3017,7 +3017,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::uint32_t& GetZPrePassDrawCount()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(844802, 2704458, 0x60F3D10) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(844802, 2704458, 0x60F3D10) };  // VR: tested
 			return *data;
 		}
 
@@ -3161,7 +3161,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::size_t& GetTextureMemoryUsed()
 		{
-			static REL::Relocation<std::size_t*> data{ REL::RelocationID(495855, 2704734) };  // VR: checked
+			static REL::Relocation<std::size_t*> data{ REL::RelocationID(495855, 2704734) };  // VR: tested
 			return *data;
 		}
 

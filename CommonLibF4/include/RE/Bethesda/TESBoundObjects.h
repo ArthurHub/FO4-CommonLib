@@ -1560,7 +1560,7 @@ namespace RE
 		[[nodiscard]] bool UseModel(TESRace* a_race)
 		{
 			using func_t = decltype(&TESObjectARMA::UseModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(976291, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(976291, 0) };  // VR: tested
 			return func(this, a_race);
 		}
 

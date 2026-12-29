@@ -20,7 +20,7 @@ namespace RE
 		[[nodiscard]] hkbAnimationBindingWithTriggers* ctor()
 		{
 			using func_t = decltype(&hkbAnimationBindingWithTriggers::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(374483, 2260595) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(374483, 2260595) };  // VR: tested
 			return func(this);
 		}
 

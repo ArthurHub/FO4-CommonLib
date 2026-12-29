@@ -911,7 +911,7 @@ namespace RE
 		void CopyHeadPartsFrom(BGSHeadPart** a_source, std::uint32_t a_count, BGSHeadPart**& a_parts, std::uint32_t& a_partCount)
 		{
 			using func_t = decltype(&TESNPC::CopyHeadPartsFrom);
-			static REL::Relocation<func_t> func{ REL::RelocationID(760265, 2207459) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(760265, 2207459) };  // VR: tested
 			return func(this, a_source, a_count, a_parts, a_partCount);
 		}
 

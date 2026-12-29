@@ -219,7 +219,7 @@ namespace RE
 		[[nodiscard]] hknpShape* GetCapsuleShape(NiPoint3& a_from, NiPoint3& a_to, float a_radius)
 		{
 			using func_t = decltype(&bhkCharacterControllerShapeManager::GetCapsuleShape);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1526865, 2278282) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1526865, 2278282) };  // VR: tested
 			return func(this, a_from, a_to, a_radius);
 		}
 

@@ -58,7 +58,7 @@ namespace RE
 		void SetCamera(NiCamera* a_camera)
 		{
 			using func_t = decltype(&BSCompoundFrustum::SetCamera);
-			static REL::Relocation<func_t> func{ REL::RelocationID(645668, 2276370) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(645668, 2276370) };  // VR: tested
 			return func(this, a_camera);
 		}
 

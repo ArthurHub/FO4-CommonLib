@@ -138,7 +138,7 @@ namespace RE
 		{
 			// the code compares the whole register, and the enum has one byte
 			using func_t = bool (*)(std::uint32_t, float, float);
-			static REL::Relocation<func_t> func{ REL::RelocationID(650626, 2211992) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(650626, 2211992) };  // VR: tested
 			return func(std::to_underlying(a_comparison), a_left, a_right);
 		}
 
@@ -149,7 +149,7 @@ namespace RE
 		[[nodiscard]] bool IsTrueFor(ConditionCheckParams& a_params)
 		{
 			using func_t = decltype(&TESCondition::IsTrueFor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(743921, 2211990) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(743921, 2211990) };  // VR: tested
 			return func(this, a_params);
 		}
 

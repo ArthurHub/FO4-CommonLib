@@ -844,7 +844,7 @@ namespace RE
 		[[nodiscard]] Stack* GetStackAt(std::uint32_t a_index)
 		{
 			using func_t = decltype(&BGSInventoryItem::GetStackAt);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1398059, 2194108) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1398059, 2194108) };  // VR: tested
 			return func(this, a_index);
 		}
 

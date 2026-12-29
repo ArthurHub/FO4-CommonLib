@@ -194,19 +194,19 @@ namespace RE
 		// The root of everything drawn in the world, whose camera is WorldRootCamera.
 		[[nodiscard]] static SceneGraph* GetWorldRootNode()
 		{
-			static REL::Relocation<SceneGraph**> node{ REL::RelocationID(569647, 2698065) };  // VR: checked
+			static REL::Relocation<SceneGraph**> node{ REL::RelocationID(569647, 2698065) };  // VR: tested
 			return *node;
 		}
 
 		[[nodiscard]] static NiNode* GetLandLODRoot()
 		{
-			static REL::Relocation<NiNode**> node{ REL::RelocationID(1208715, 2698035) };  // VR: checked
+			static REL::Relocation<NiNode**> node{ REL::RelocationID(1208715, 2698035) };  // VR: tested
 			return *node;
 		}
 
 		[[nodiscard]] static NiNode* GetObjectLODRoot()
 		{
-			static REL::Relocation<NiNode**> node{ REL::RelocationID(1115209, 2698036) };  // VR: checked
+			static REL::Relocation<NiNode**> node{ REL::RelocationID(1115209, 2698036) };  // VR: tested
 			return *node;
 		}
 

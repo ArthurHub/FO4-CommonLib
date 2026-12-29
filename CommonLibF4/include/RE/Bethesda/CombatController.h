@@ -128,7 +128,7 @@ namespace RE
 		[[nodiscard]] CombatUnreachableTarget* GetUnreachableTarget(Actor* a_target)
 		{
 			using func_t = decltype(&CombatState::GetUnreachableTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1447778, 2240109) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1447778, 2240109) };  // VR: tested
 			return func(this, a_target);
 		}
 
@@ -138,7 +138,7 @@ namespace RE
 		[[nodiscard]] float GetUnreachableTargetDistance(Actor* a_target)
 		{
 			using func_t = decltype(&CombatState::GetUnreachableTargetDistance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(649951, 2240110) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(649951, 2240110) };  // VR: tested
 			return func(this, a_target);
 		}
 
@@ -514,7 +514,7 @@ namespace RE
 		void AddAimController(CombatAimController* a_controller)
 		{
 			using func_t = decltype(&CombatController::AddAimController);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1076066, 2216423) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1076066, 2216423) };  // VR: tested
 			return func(this, a_controller);
 		}
 
@@ -524,7 +524,7 @@ namespace RE
 		void AddTargetSelector(CombatTargetSelector* a_selector)
 		{
 			using func_t = decltype(&CombatController::AddTargetSelector);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1537826, 2216404) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1537826, 2216404) };  // VR: tested
 			return func(this, a_selector);
 		}
 
@@ -708,7 +708,7 @@ namespace RE
 		void RemoveAimController(CombatAimController* a_aim)
 		{
 			using func_t = decltype(&CombatController::RemoveAimController);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1155554, 2216424) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1155554, 2216424) };  // VR: tested
 			return func(this, a_aim);
 		}
 

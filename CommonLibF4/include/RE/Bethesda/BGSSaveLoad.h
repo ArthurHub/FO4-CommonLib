@@ -508,7 +508,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetMajorVersion()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::GetMajorVersion);
-			static REL::Relocation<func_t> func{ REL::RelocationID(479357, 2228050) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(479357, 2228050) };  // VR: tested
 			return func();
 		}
 
@@ -518,7 +518,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t GetMinorVersion()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::GetMinorVersion);
-			static REL::Relocation<func_t> func{ REL::RelocationID(918120, 2228051) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(918120, 2228051) };  // VR: tested
 			return func();
 		}
 
@@ -538,7 +538,7 @@ namespace RE
 		[[nodiscard]] static bool HasSaveGames()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::HasSaveGames);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1433156, 2228055) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1433156, 2228055) };  // VR: tested
 			return func();
 		}
 
@@ -548,7 +548,7 @@ namespace RE
 		[[nodiscard]] bool IsLoadingAllowed()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::IsLoadingAllowed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(361558, 2228047) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(361558, 2228047) };  // VR: tested
 			return func(this);
 		}
 
@@ -559,7 +559,7 @@ namespace RE
 		[[nodiscard]] bool IsSavingAllowed()
 		{
 			using func_t = decltype(&BGSSaveLoadManager::IsSavingAllowed);
-			static REL::Relocation<func_t> func{ REL::RelocationID(735045, 2228045) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(735045, 2228045) };  // VR: tested
 			return func(this);
 		}
 

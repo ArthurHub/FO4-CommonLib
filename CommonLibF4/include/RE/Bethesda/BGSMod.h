@@ -238,7 +238,7 @@ namespace RE::BGSMod
 			TESObjectMISC* GetLooseMod()
 			{
 				using func_t = decltype(&Mod::GetLooseMod);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1359613, 2197514) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1359613, 2197514) };  // VR: tested
 				return func(this);
 			}
 
@@ -287,7 +287,7 @@ namespace RE::BGSMod
 			[[nodiscard]] BGSTypedKeywordValueArray<KeywordType::kModAssociation>* GetModAssociationArray()
 			{
 				using func_t = decltype(&Mod::GetModAssociationArray);
-				static REL::Relocation<func_t> func{ REL::RelocationID(698469, 2197534) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(698469, 2197534) };  // VR: tested
 				return func(this);
 			}
 

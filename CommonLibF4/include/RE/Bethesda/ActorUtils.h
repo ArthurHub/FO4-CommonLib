@@ -177,7 +177,7 @@ namespace RE
 		[[nodiscard]] inline bool ShouldRedressForObject(Actor& a_actor, TESBoundObject& a_object)
 		{
 			using func_t = decltype(&ShouldRedressForObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(987365, 2227201) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(987365, 2227201) };  // VR: tested
 			return func(a_actor, a_object);
 		}
 

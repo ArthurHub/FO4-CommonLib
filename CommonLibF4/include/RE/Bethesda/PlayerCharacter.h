@@ -1288,7 +1288,7 @@ namespace RE
 		[[nodiscard]] bool GetCanForceGreet()
 		{
 			using func_t = decltype(&PlayerCharacter::GetCanForceGreet);
-			static REL::Relocation<func_t> func{ REL::RelocationID(641467, 2233013) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(641467, 2233013) };  // VR: tested
 			return func(this);
 		}
 
@@ -1308,7 +1308,7 @@ namespace RE
 		[[nodiscard]] bool QIsBusyActivatingTeleportDoor()
 		{
 			using func_t = decltype(&PlayerCharacter::QIsBusyActivatingTeleportDoor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1259575, 2233085) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1259575, 2233085) };  // VR: tested
 			return func(this);
 		}
 
@@ -1451,7 +1451,7 @@ namespace RE
 		[[nodiscard]] bool CreateHandMouseSpring(std::uint32_t a_hand, TESObjectREFR* a_ref, GrabbingType a_type, float a_distance, NiAVObject* a_object, const NiPoint3& a_point)
 		{
 			using func_t = decltype(&PlayerCharacter::CreateHandMouseSpring);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF19250) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF19250) };  // VR: tested
 			return func(this, a_hand, a_ref, a_type, a_distance, a_object, a_point);
 		}
 
@@ -2111,7 +2111,7 @@ namespace RE
 		[[nodiscard]] BGSPickPocket* ctor(TESObjectREFR* a_victim, std::uint32_t a_value)
 		{
 			using func_t = decltype(&BGSPickPocket::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(601363, 2214046) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(601363, 2214046) };  // VR: tested
 			return func(this, a_victim, a_value);
 		}
 

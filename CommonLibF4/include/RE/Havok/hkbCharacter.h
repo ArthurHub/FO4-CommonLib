@@ -72,7 +72,7 @@ namespace RE
 		[[nodiscard]] hkbContext* ctor(hkbCharacter* a_character, hkbPhysicsInterface* a_physics, hkbAttachmentManager* a_attachments)
 		{
 			using func_t = decltype(&hkbContext::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1381136, 2258328) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1381136, 2258328) };  // VR: tested
 			return func(this, a_character, a_physics, a_attachments);
 		}
 

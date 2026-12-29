@@ -473,7 +473,7 @@ namespace RE
 		[[nodiscard]] inline bool QRadioCategoryPaused()
 		{
 			using func_t = decltype(&QRadioCategoryPaused);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1290526, 2226970) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1290526, 2226970) };  // VR: tested
 			return func();
 		}
 
@@ -521,7 +521,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::uint32_t& GetRadioPauseCount()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(284247, 2697568, 0x5ACD708, 4804943) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(284247, 2697568, 0x5ACD708, 4804943) };  // VR: tested
 			return *data;
 		}
 

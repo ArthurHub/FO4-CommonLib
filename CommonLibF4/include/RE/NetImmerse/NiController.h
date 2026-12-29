@@ -214,7 +214,7 @@ namespace RE
 		void SetInterpsWeightAndTime(float a_weight, float a_easeSpinner, float a_time)
 		{
 			using func_t = decltype(&NiControllerSequence::SetInterpsWeightAndTime);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1505243, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1505243, 0) };  // VR: tested
 			return func(this, a_weight, a_easeSpinner, a_time);
 		}
 

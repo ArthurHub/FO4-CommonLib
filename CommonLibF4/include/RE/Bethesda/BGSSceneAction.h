@@ -192,7 +192,7 @@ namespace RE
 		void ResetSpeechChallengeInfo()
 		{
 			using func_t = decltype(&BGSSceneActionPlayerDialogue::ResetSpeechChallengeInfo);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1102187, 2196818) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1102187, 2196818) };  // VR: tested
 			return func(this);
 		}
 	};

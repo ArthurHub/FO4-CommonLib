@@ -2449,7 +2449,7 @@ namespace RE
 		[[nodiscard]] EnchantmentItem* GetEnchantment()
 		{
 			using func_t = decltype(&ExtraDataList::GetEnchantment);
-			static REL::Relocation<func_t> func{ REL::RelocationID(398744, 2190580) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(398744, 2190580) };  // VR: tested
 			return func(this);
 		}
 
@@ -2967,7 +2967,7 @@ namespace RE
 		REF_ACTIVATE_DATA* GetActivateData(TESObjectREFR* a_parent)
 		{
 			using func_t = decltype(&ExtraDataList::GetActivateData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(427143, 2190316) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(427143, 2190316) };  // VR: tested
 			return func(this, a_parent);
 		}
 
@@ -3050,7 +3050,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetMasterRoom()
 		{
 			using func_t = decltype(&ExtraDataList::GetMasterRoom);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1577275, 2190391) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1577275, 2190391) };  // VR: tested
 			return func(this);
 		}
 
@@ -3090,7 +3090,7 @@ namespace RE
 		[[nodiscard]] const BSFixedString& GetTeleportName()
 		{
 			using func_t = decltype(&ExtraDataList::GetTeleportName);
-			static REL::Relocation<func_t> func{ REL::RelocationID(127509, 2190253) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(127509, 2190253) };  // VR: tested
 			return func(this);
 		}
 
@@ -3195,7 +3195,7 @@ namespace RE
 		void SetMultiBound(BSMultiBound* a_multiBound)
 		{
 			using func_t = decltype(&ExtraDataList::SetMultiBound);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1158198, 2190369) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1158198, 2190369) };  // VR: tested
 			return func(this, a_multiBound);
 		}
 
@@ -3203,7 +3203,7 @@ namespace RE
 		void SetMultiBoundData(MultiBoundMarkerData* a_data)
 		{
 			using func_t = decltype(&ExtraDataList::SetMultiBoundData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(387629, 2190367) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(387629, 2190367) };  // VR: tested
 			return func(this, a_data);
 		}
 
@@ -3227,7 +3227,7 @@ namespace RE
 		void SetRoom(BSMultiBoundRoom* a_room)
 		{
 			using func_t = decltype(&ExtraDataList::SetRoom);
-			static REL::Relocation<func_t> func{ REL::RelocationID(477817, 2190375) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(477817, 2190375) };  // VR: tested
 			return func(this, a_room);
 		}
 
@@ -3624,7 +3624,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetLinkedPlaneRef(std::int32_t a_index)
 		{
 			using func_t = decltype(&ExtraDataList::GetLinkedPlaneRef);
-			static REL::Relocation<func_t> func{ REL::VariantID(1341439, 2190376, 0x91C70) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1341439, 2190376, 0x91C70) };  // VR: tested
 			return func(this, a_index);
 		}
 
@@ -3824,7 +3824,7 @@ namespace RE
 		void RemoveAttachRefChild(const ObjectRefHandle& a_child)
 		{
 			using func_t = decltype(&ExtraDataList::RemoveAttachRefChild);
-			static REL::Relocation<func_t> func{ REL::VariantID(439213, 2190279, 0x8D670) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(439213, 2190279, 0x8D670) };  // VR: tested
 			return func(this, a_child);
 		}
 
@@ -4904,7 +4904,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetOpenCloseActivateRef()
 		{
 			using func_t = decltype(&ExtraDataList::GetOpenCloseActivateRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(980558, 2190328) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(980558, 2190328) };  // VR: tested
 			return func(this);
 		}
 
@@ -5439,7 +5439,7 @@ namespace RE
 		[[nodiscard]] ExtraCombinedRefs* ctor(std::uint32_t a_refs, std::uint32_t a_objects)
 		{
 			using func_t = decltype(&ExtraCombinedRefs::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(520544, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(520544, 0) };  // VR: tested
 			return func(this, a_refs, a_objects);
 		}
 

@@ -489,7 +489,7 @@ namespace RE
 		[[nodiscard]] CombatAimController* ctor(CombatController* a_controller, PRIORITY a_priority)
 		{
 			using func_t = decltype(&CombatAimController::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(998485, 2237311) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(998485, 2237311) };  // VR: tested
 			return func(this, a_controller, a_priority);
 		}
 

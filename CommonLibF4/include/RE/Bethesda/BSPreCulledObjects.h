@@ -144,7 +144,7 @@ namespace RE
 		void SetCamera(NiCamera* a_camera)
 		{
 			using func_t = decltype(&BSCullingGroup::SetCamera);
-			static REL::Relocation<func_t> func{ REL::RelocationID(260488, 2319330) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(260488, 2319330) };  // VR: tested
 			return func(this, a_camera);
 		}
 

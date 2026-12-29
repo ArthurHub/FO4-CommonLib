@@ -129,7 +129,7 @@ namespace RE
 		void SetCombinedFrustum(const NiFrustum& a_frustum, NiFrustum& a_combined)
 		{
 			using func_t = decltype(&NiCamera::SetCombinedFrustum);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1C2BEE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1C2BEE0) };  // VR: tested
 			return func(this, a_frustum, a_combined);
 		}
 
@@ -140,7 +140,7 @@ namespace RE
 		void SetOwnCombinedFrustum(const NiFrustum& a_frustum)
 		{
 			using func_t = decltype(&NiCamera::SetOwnCombinedFrustum);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1C2BF80) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1C2BF80) };  // VR: tested
 			return func(this, a_frustum);
 		}
 

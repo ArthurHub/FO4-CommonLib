@@ -484,14 +484,14 @@ namespace RE
 		[[nodiscard]] inline bool UsesResourceWhileCasting(const MagicItem* a_item, MagicSystem::CastingSource a_source)
 		{
 			using func_t = decltype(&UsesResourceWhileCasting);
-			static REL::Relocation<func_t> func{ REL::RelocationID(45965, 2226469) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(45965, 2226469) };  // VR: tested
 			return func(a_item, a_source);
 		}
 
 		[[nodiscard]] inline bool UsesResourceOnRelease(const MagicItem* a_item, MagicSystem::CastingSource a_source)
 		{
 			using func_t = decltype(&UsesResourceOnRelease);
-			static REL::Relocation<func_t> func{ REL::VariantID(1269169, 2226470, 0xCBA500) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1269169, 2226470, 0xCBA500) };  // VR: tested
 			return func(a_item, a_source);
 		}
 	}

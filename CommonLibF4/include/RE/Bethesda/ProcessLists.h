@@ -235,7 +235,7 @@ namespace RE
 		[[nodiscard]] ObjectRefHandle GetActorRefInHigh(TESNPC* a_base, bool a_unk2)
 		{
 			using func_t = decltype(&ProcessLists::GetActorRefInHigh);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1016463, 2234042) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1016463, 2234042) };  // VR: tested
 			return func(this, a_base, a_unk2);
 		}
 
@@ -246,7 +246,7 @@ namespace RE
 		[[nodiscard]] bool IsCrimeinGlobalCrimeList(Actor* a_target, Actor* a_criminal, Actor* a_witness, PackageNS::CRIME_TYPE a_type, TESForm* a_unused, std::uint32_t a_crimeNumber)
 		{
 			using func_t = decltype(&ProcessLists::IsCrimeinGlobalCrimeList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1212647, 2234061) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1212647, 2234061) };  // VR: tested
 			return func(this, a_target, a_criminal, a_witness, a_type, a_unused, a_crimeNumber);
 		}
 
@@ -266,7 +266,7 @@ namespace RE
 		void RemoveStaleHandles()
 		{
 			using func_t = decltype(&ProcessLists::RemoveStaleHandles);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1372310, 2233999) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1372310, 2233999) };  // VR: tested
 			return func(this);
 		}
 
@@ -393,7 +393,7 @@ namespace RE
 		[[nodiscard]] bool CheckPermissionForUpdateDetection()
 		{
 			using func_t = decltype(&BGSAIOperationsMeter::CheckPermissionForUpdateDetection);
-			static REL::Relocation<func_t> func{ REL::VariantID(115493, 2209760, 0x691080) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(115493, 2209760, 0x691080) };  // VR: tested
 			return func(this);
 		}
 
@@ -432,7 +432,7 @@ namespace RE
 		[[nodiscard]] bool IsCrimeViolent()
 		{
 			using func_t = decltype(&Crime::IsCrimeViolent);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1048076, 2234960) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1048076, 2234960) };  // VR: tested
 			return func(this);
 		}
 

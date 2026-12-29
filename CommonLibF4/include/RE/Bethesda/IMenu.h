@@ -2902,7 +2902,7 @@ namespace RE
 		inline void ShowSpeechChallengeAnim()
 		{
 			using func_t = decltype(&DialogueMenuUtils::ShowSpeechChallengeAnim);
-			static REL::Relocation<func_t> func{ REL::RelocationID(868159, 2249665) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(868159, 2249665) };  // VR: tested
 			return func();
 		}
 

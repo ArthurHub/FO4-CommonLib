@@ -73,7 +73,7 @@ namespace RE
 		[[nodiscard]] inline bool IsValidItem(const BGSInventoryItem& a_item, std::uint32_t a_stackID)
 		{
 			using func_t = decltype(&IsValidItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1567424, 2222621) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1567424, 2222621) };  // VR: tested
 			return func(a_item, a_stackID);
 		}
 	}

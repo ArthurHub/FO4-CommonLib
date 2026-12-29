@@ -78,7 +78,7 @@ namespace RE
 		void Stop(bool a_fade)
 		{
 			using func_t = decltype(&BSGameSound::Stop);
-			static REL::Relocation<func_t> func{ REL::RelocationID(872335, 2267467) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(872335, 2267467) };  // VR: tested
 			return func(this, a_fade);
 		}
 
