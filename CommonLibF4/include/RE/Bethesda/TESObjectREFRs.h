@@ -2170,7 +2170,8 @@ namespace RE
 		}
 
 		/**
-		 * Whether the reference's animation must be updated even when it isn't seen.
+		 * Whether the reference's animation must be updated even when it isn't seen: an automatic door's, or that of a base whose form flag
+		 * 1 << 8 is set (the reference's own flag doesn't count).
 		 */
 		[[nodiscard]] bool GetHasMandatoryAnimUpdate() const
 		{

@@ -611,6 +611,7 @@ namespace RE
 			}
 
 			// members
+			// not a valid pointer on 1.11.240 (0x1B70): take GetCurrentContext()->shadowState there
 			RendererShadowState*           shadowState;              // 0000
 			BSD3DResourceCreator*          resourceCreator;          // 0008
 			std::uint32_t                  adapter;                  // 0010

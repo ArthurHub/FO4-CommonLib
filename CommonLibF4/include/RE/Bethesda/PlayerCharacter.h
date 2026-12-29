@@ -1445,7 +1445,8 @@ namespace RE
 		}
 
 		/**
-		 * CreateMouseSpring for one hand. FO4VR only.
+		 * CreateMouseSpring for one hand. FO4VR only. a_distance counts only without a_object: with one it is worked out, from the hand to
+		 * a_point for GrabbingType::kNormal and to the center of mass for the others.
 		 */
 		[[nodiscard]] bool CreateHandMouseSpring(std::uint32_t a_hand, TESObjectREFR* a_ref, GrabbingType a_type, float a_distance, NiAVObject* a_object, const NiPoint3& a_point)
 		{

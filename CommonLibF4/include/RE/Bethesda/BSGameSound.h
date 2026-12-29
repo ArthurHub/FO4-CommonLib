@@ -103,7 +103,7 @@ namespace RE
 		float                initialFrequency;      // AC
 		float                frequencyModifier;     // B0
 		std::uint16_t        staticAttenuation;     // B4 - the descriptor's
-		std::uint16_t        systemAttenuation;     // B6 - the sound system's
+		std::uint16_t        systemAttenuation;     // B6 - the sound system's; what BSAudioManager::FadeTo changes
 		std::uint16_t        distanceAttenuation;   // B8
 		std::uint16_t        faderAttenuation;      // BA - the fader's
 		std::uint8_t         frequencyPct;          // BC

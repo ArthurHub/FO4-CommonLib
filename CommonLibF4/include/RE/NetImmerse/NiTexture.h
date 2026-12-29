@@ -95,7 +95,8 @@ namespace RE
 		}
 
 		/**
-		 * The name of the texture's pixel format, from a table of the game's.
+		 * The name of the texture's pixel format, from a table of the game's. The format is the one of the renderer texture's shader resource
+		 * view, which it has to have.
 		 */
 		[[nodiscard]] const char* GetFormatString() const
 		{

@@ -3161,7 +3161,7 @@ namespace RE
 
 		/**
 		 * The node of the actor's 3D that a ray along a_movementDirection through a_impactLocation hits, else the closest biped
-		 * node within 200 units; null without one. a_impactLocation becomes the point that was hit, or that node's position.
+		 * node, however far away it is; null without one. a_impactLocation becomes the point that was hit, or that node's position.
 		 */
 		NiAVObject* GetClosestBone(NiPoint3& a_impactLocation, const NiPoint3& a_movementDirection)
 		{
@@ -4013,6 +4013,10 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * False for an actor with one keyword of the engine's. No code of the game sets which one, so it asks for null, and an actor
+		 * may warp unless its HasKeyword is true for null.
+		 */
 		[[nodiscard]] bool CanWarpOnPathFailure() const
 		{
 			using func_t = decltype(&Actor::CanWarpOnPathFailure);
@@ -4175,6 +4179,10 @@ namespace RE
 			return func(this);
 		}
 
+		/**
+		 * Whether the actor's heading is fixed: by its flag 1 << 4 (niFlags) or while it is knocked about (not KNOCK_STATE_ENUM 0 or 7), unless
+		 * its movement controller says that it isn't held.
+		 */
 		[[nodiscard]] bool GetHeadingFixed() const
 		{
 			using func_t = decltype(&Actor::GetHeadingFixed);
@@ -4301,7 +4309,10 @@ namespace RE
 			return func(this, a_checkMinimumSpeed);
 		}
 
-		// True when the actor's speed is at least a blend of its walk and run speeds (from its movement state).
+		/**
+		 * Whether the speed the movement controller asks for is at least a blend of the actor's forward walk and run (its movement state's):
+		 * the run counts for (fJogInterpolationBetweenWalkAndRun + 1) / 2, a game setting, and the walk for the rest.
+		 */
 		[[nodiscard]] bool IsRunning() const
 		{
 			using func_t = decltype(&Actor::IsRunning);
@@ -4812,6 +4823,10 @@ namespace RE
 			return func(this, a_archetype);
 		}
 
+		/**
+		 * Whether the movement controller asks for a speed of 5 units a second or more. That isn't the same as changing place: it can be
+		 * true for an actor that stands.
+		 */
 		[[nodiscard]] bool GetMoving()
 		{
 			using func_t = decltype(&Actor::GetMoving);

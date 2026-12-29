@@ -146,7 +146,7 @@ namespace RE
 		}
 
 		/**
-		 * Writes this data into a lighting property: its flags, material, textures and values.
+		 * Gives a lighting property a material of the kind its flags ask for, with this data's values. It leaves the textures alone.
 		 */
 		void SetupDataLightingShader(BSLightingShaderProperty* a_property)
 		{

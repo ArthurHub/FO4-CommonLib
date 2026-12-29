@@ -271,7 +271,10 @@ namespace RE
 		virtual bool IsTargetAtLocation(Actor* a_actor, std::int32_t a_extraRadius);                                                                        // 4D
 		virtual bool IsPackageOwner(Actor*) { return true; }                                                                                                // 4E
 
-		// Where the package has the actor be; NiPoint3's no-value for one with no location.
+		/**
+		 * Where the package has the actor be. For one with no location the place a_actor's package started at, and the world's origin
+		 * without an actor.
+		 */
 		[[nodiscard]] NiPoint3 GetLocationCoord(Actor* a_actor)
 		{
 			using func_t = decltype(&TESPackage::GetLocationCoord);
