@@ -552,4 +552,77 @@ namespace RE
 			}
 		};
 	}
+
+	class BSLight;
+
+	/**
+	 * Runs the queries of the precomputed visibility for moving objects as jobs. While they run, the lights' lists are changed
+	 * through it: each thread notes its changes, and one thread makes them afterwards.
+	 */
+	class BSDynamicObjectQueryManager
+	{
+	public:
+		/**
+		 * Whether the queries run as jobs. Main::StartUp sets it.
+		 */
+		[[nodiscard]] static bool QEnabled()
+		{
+			using func_t = decltype(&BSDynamicObjectQueryManager::QEnabled);
+			static REL::Relocation<func_t> func{ REL::VariantID(342533, 2318556, 0x288A360) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Whether queries are running now, so that a change of a light list has to be queued.
+		 */
+		[[nodiscard]] static bool QActive()
+		{
+			using func_t = decltype(&BSDynamicObjectQueryManager::QActive);
+			static REL::Relocation<func_t> func{ REL::VariantID(781609, 2318557, 0x288A370) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Notes on this thread's list that a_node gets a_light (BSLight::AddFadeNode). For the job threads while QActive.
+		 */
+		static void AddFadeNodeToLight(BSLight* a_light, BSFadeNode* a_node)
+		{
+			using func_t = decltype(&BSDynamicObjectQueryManager::AddFadeNodeToLight);
+			static REL::Relocation<func_t> func{ REL::VariantID(1524569, 2318562, 0x288A630) };  // VR: checked
+			return func(a_light, a_node);
+		}
+
+		/**
+		 * Notes on this thread's list that a_node's light list ends (BSShaderPropertyLightData::RemoveFencedLights). For the job threads
+		 * while QActive.
+		 */
+		static void RemoveFencedLights(BSFadeNode* a_node)
+		{
+			using func_t = decltype(&BSDynamicObjectQueryManager::RemoveFencedLights);
+			static REL::Relocation<func_t> func{ REL::VariantID(553844, 2318563, 0x288A690) };  // VR: checked
+			return func(a_node);
+		}
+
+		/**
+		 * Makes the noted changes of every thread, once the queries are done: all the additions, then the removals. FO4VR's is
+		 * FinishQueriesVR.
+		 */
+		static void ProcessDeferredTasks()
+		{
+			using func_t = decltype(&BSDynamicObjectQueryManager::ProcessDeferredTasks);
+			static REL::Relocation<func_t> func{ REL::VariantID(1548960, 2318569, 0) };  // VR: broken (VR has none)
+			return func();
+		}
+
+		/**
+		 * FO4VR's last job of the queries: takes over their results, makes the noted changes as ProcessDeferredTasks does, frees the lists
+		 * and ends QActive. The name is ours.
+		 */
+		static void FinishQueriesVR(void* a_unused)
+		{
+			using func_t = decltype(&BSDynamicObjectQueryManager::FinishQueriesVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x288ACD0) };  // VR: checked
+			return func(a_unused);
+		}
+	};
 }

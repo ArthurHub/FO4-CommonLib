@@ -24,6 +24,33 @@ namespace RE
 	class NiAVObject;
 	class NiCamera;
 
+	/**
+	 * What the scene is drawn into.
+	 */
+	namespace BSShaderRenderTargets
+	{
+		/**
+		 * Describes every render, depth and cube target of the game to BSGraphics::RenderTargetManager. The renderer calls it by pointer,
+		 * once at the start: hook it to change a target's size or format.
+		 */
+		inline void Create()
+		{
+			using func_t = decltype(&Create);
+			static REL::Relocation<func_t> func{ REL::VariantID(1118299, 2318909, 0x28A4A60) };  // VR: checked
+			return func();
+		}
+
+		/**
+		 * Whether FO4VR's Create makes the scene's targets twice as wide as an eye, for both eyes side by side: true in the exe, and
+		 * nothing changes it. The name is ours.
+		 */
+		[[nodiscard]] inline bool& GetDoubleWidthVR()
+		{
+			static REL::Relocation<bool*> data{ REL::VariantID(0, 0, 0x3926680) };  // VR: checked
+			return *data;
+		}
+	}
+
 	// The world pass's globals: what Main::DrawWorld_And_UI draws the world and the first-person geometry with. They
 	// are set while a world is loaded; the first-person ones are null before the player has 3D.
 	namespace DrawWorld
@@ -110,12 +137,19 @@ namespace RE
 			return func(a_node, a_focus);
 		}
 
-		// The stages of the frame's draw, in the order RenderPreUI runs them. Each is for the frame's own draw only: hook one to
-		// draw before or after it. On FO4VR a stage records most of its commands, which run later in the frame: a draw made
-		// right after the stage comes before what the stage recorded.
+		// The stages of the frame's draw, in the order RenderPreUI runs them. Each is for the frame's own draw only. On 1.10.163 a
+		// hook on one draws before or after it. 1.10.984 and later have Refraction, DoUmbraQuery, PrepareSunShadow and
+		// ForwardAlphaImpl inside their callers: a hook on one of them never runs there. On FO4VR the stages from DeferredPrePass on
+		// push most of their work to RenderSubmissionThread, which draws it later in the frame: a draw made right after such a
+		// stage comes before what the stage pushed, and has to be pushed too.
 		using UpdateWaterFunc_t = void(BSGeometryListCullingProcess*);
 		using Interface3DRenderFunc_t = void(std::int32_t a_renderTarget);
 		using CompanionLocalMapRenderFunc_t = void();
+		using LandscapeCullFunc_t = void();
+		using FrameStartFuncVR_t = void();
+		using VATSEffectRenderFunc_t = void(NiCamera* a_camera);
+		using Additional1stPersonFunc_t = void(BSTArray<NiPointer<NiAVObject>>* a_objects);
+		using LensFlareRenderFunc_t = void(const NiCamera& a_camera);
 
 		/**
 		 * Prepares the frame before its stages: the cameras' updates and frusta, the clear colour and the TAA jitter.
@@ -188,7 +222,8 @@ namespace RE
 		}
 
 		/**
-		 * Draws the ambient occlusion. On FO4VR the recorded commands call it.
+		 * Draws the ambient occlusion: image space effects 0x46 and 0x47. FO4VR has the two apart, as jobs of
+		 * RenderSubmissionThread: this one is effect 0x47 there, HookSites::AmbientOcclusionJobStart is 0x46.
 		 */
 		inline void ImagespaceSAO()
 		{
@@ -507,6 +542,185 @@ namespace RE
 		{
 			static REL::Relocation<Interface3DPostRenderFunc_t**> data{ REL::VariantID(1131507, 2712901, 0x6885D00) };  // VR: tested
 			return *data;
+		}
+
+		/**
+		 * Sets what MainAccumulate calls once it has sorted the scene into its culling groups. The game sets an empty function of the
+		 * landscape's, again each frame.
+		 */
+		inline void SetLandscapeCullFunc(LandscapeCullFunc_t* a_function)
+		{
+			using func_t = decltype(&SetLandscapeCullFunc);
+			static REL::Relocation<func_t> func{ REL::VariantID(1009268, 2318356, 0x284F040) };  // VR: checked
+			return func(a_function);
+		}
+
+		/**
+		 * Sets what RenderPreUI calls last, with the world's camera: the game draws the masks of VATS there. On FO4VR that is after the
+		 * submission thread is done, on the game thread again. The game sets its own again each frame.
+		 */
+		inline void SetVATSEffectRenderFunc(VATSEffectRenderFunc_t* a_function)
+		{
+			using func_t = decltype(&SetVATSEffectRenderFunc);
+			static REL::Relocation<func_t> func{ REL::VariantID(1448266, 2318357, 0x284F050) };  // VR: checked
+			return func(a_function);
+		}
+
+		/**
+		 * Sets GetInterface3DPostRenderFunc: what draws the 3D interface after the last image space effects. The game sets its own again
+		 * each frame.
+		 */
+		inline void SetInterface3DPostRenderFunc(Interface3DRenderFunc_t* a_function)
+		{
+			using func_t = decltype(&SetInterface3DPostRenderFunc);
+			static REL::Relocation<func_t> func{ REL::VariantID(743689, 2318359, 0x284F070) };  // VR: checked
+			return func(a_function);
+		}
+
+		/**
+		 * Sets what adds objects to the first person's draw: Add1stPersonGeomToCuller hands it the list to add to. The game's own adds the
+		 * temporary effects of the first person, and is set again each frame. Null adds nothing.
+		 */
+		inline void SetAdditional1stPersonFunc(Additional1stPersonFunc_t* a_function)
+		{
+			using func_t = decltype(&SetAdditional1stPersonFunc);
+			static REL::Relocation<func_t> func{ REL::VariantID(38485, 2318361, 0x284F090) };  // VR: checked
+			return func(a_function);
+		}
+
+		/**
+		 * Sets what Forward calls to draw the lens flares. The game sets its own again each frame. FO4VR sets it too and never calls it.
+		 */
+		inline void SetLensFlareRenderFunc(LensFlareRenderFunc_t* a_function)
+		{
+			using func_t = decltype(&SetLensFlareRenderFunc);
+			static REL::Relocation<func_t> func{ REL::VariantID(477353, 2318362, 0x284F0A0) };  // VR: checked
+			return func(a_function);
+		}
+
+		/**
+		 * Sets GetOcclusionMapRenderFunc. The game sets its own again each frame.
+		 */
+		inline void SetOcclusionMapRenderFunc(OcclusionMapRenderFunc_t* a_function)
+		{
+			using func_t = decltype(&SetOcclusionMapRenderFunc);
+			static REL::Relocation<func_t> func{ REL::VariantID(916141, 2318363, 0x284F0B0) };  // VR: checked
+			return func(a_function);
+		}
+
+		/**
+		 * Sets what FO4VR's Begin calls first: the game updates the headset's pose there. It must not be null. With the scope up it is
+		 * called for the scope's picture only. The game sets its own again each frame. The name is ours.
+		 */
+		inline void SetFrameStartFuncVR(FrameStartFuncVR_t* a_function)
+		{
+			using func_t = decltype(&SetFrameStartFuncVR);
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x284F0C0) };  // VR: checked
+			return func(a_function);
+		}
+
+		/**
+		 * Sets GetFinalRenderTarget. The game sets it each frame. The name is ours.
+		 */
+		inline void SetFinalRenderTarget(std::int32_t a_renderTarget)
+		{
+			using func_t = decltype(&SetFinalRenderTarget);
+			static REL::Relocation<func_t> func{ REL::VariantID(52347, 2318343, 0x284EF20) };  // VR: checked
+			return func(a_renderTarget);
+		}
+
+		/**
+		 * What SetUpdateWaterFunc has set.
+		 */
+		[[nodiscard]] inline UpdateWaterFunc_t*& GetUpdateWaterFunc()
+		{
+			static REL::Relocation<UpdateWaterFunc_t**> data{ REL::VariantID(254226, 2712897, 0x6885CE0) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * What SetLandscapeCullFunc has set.
+		 */
+		[[nodiscard]] inline LandscapeCullFunc_t*& GetLandscapeCullFunc()
+		{
+			static REL::Relocation<LandscapeCullFunc_t**> data{ REL::VariantID(473367, 2712898, 0x6885CE8) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * What SetVATSEffectRenderFunc has set.
+		 */
+		[[nodiscard]] inline VATSEffectRenderFunc_t*& GetVATSEffectRenderFunc()
+		{
+			static REL::Relocation<VATSEffectRenderFunc_t**> data{ REL::VariantID(693228, 2712899, 0x6885CF0) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * What SetCompanionLocalMapRenderFunc has set. RenderUI calls it after the first image space effects.
+		 */
+		[[nodiscard]] inline CompanionLocalMapRenderFunc_t*& GetCompanionLocalMapRenderFunc()
+		{
+			static REL::Relocation<CompanionLocalMapRenderFunc_t**> data{ REL::VariantID(1350784, 2712902, 0x6885D08) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * What SetAdditional1stPersonFunc has set.
+		 */
+		[[nodiscard]] inline Additional1stPersonFunc_t*& GetAdditional1stPersonFunc()
+		{
+			static REL::Relocation<Additional1stPersonFunc_t**> data{ REL::VariantID(1570634, 2712903, 0x6885D10) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * What SetLensFlareRenderFunc has set.
+		 */
+		[[nodiscard]] inline LensFlareRenderFunc_t*& GetLensFlareRenderFunc()
+		{
+			static REL::Relocation<LensFlareRenderFunc_t**> data{ REL::VariantID(207644, 2712904, 0x6885D20) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * What SetFrameStartFuncVR has set.
+		 */
+		[[nodiscard]] inline FrameStartFuncVR_t*& GetFrameStartFuncVR()
+		{
+			static REL::Relocation<FrameStartFuncVR_t**> data{ REL::VariantID(0, 0, 0x6885D18) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * The render target the last image space effects draw to, and what GetInterface3DPostRenderFunc is given: 4 for the headset's
+		 * picture on FO4VR. The name is ours.
+		 */
+		[[nodiscard]] inline std::int32_t& GetFinalRenderTarget()
+		{
+			static REL::Relocation<std::int32_t*> data{ REL::VariantID(1178284, 2712885, 0x6885CB4) };  // VR: checked
+			return *data;
+		}
+
+		/**
+		 * Draws NVIDIA's ambient occlusion, which RenderPreUI does after ImagespaceSAO with GetHBAOEnabled. FO4VR has none.
+		 */
+		inline void NvidiaHBAO()
+		{
+			using func_t = decltype(&NvidiaHBAO);
+			static REL::Relocation<func_t> func{ REL::VariantID(253972, 2318304, 0) };  // VR: broken (VR has none)
+			return func();
+		}
+
+		/**
+		 * Which way the light on a decal goes: a unit vector from the nearest light that reaches it, out of the first 8 of the object it is
+		 * on. The sun's direction where the scene is lit by the sun alone, a fixed one where no light reaches it.
+		 */
+		[[nodiscard]] inline NiPoint3 GetWorldLightDirForDecal(const BSDeferredDecal::BSDFDecal* a_decal)
+		{
+			using func_t = decltype(&GetWorldLightDirForDecal);
+			static REL::Relocation<func_t> func{ REL::VariantID(437113, 2318398, 0x28459A0) };  // VR: checked
+			return func(a_decal);
 		}
 
 		/**

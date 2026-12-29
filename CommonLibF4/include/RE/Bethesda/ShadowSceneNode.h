@@ -304,6 +304,70 @@ namespace RE
 			return func(a_node, a_scene, a_unused, a_activeLightsOnly, a_singleLightList, a_lockLightAdd);
 		}
 
+		// A light and how far it is from an object (BSLight::CalculateLuminanceToBound), as UpdateQueuedObjectLightingStart sorts them.
+		struct LightListEntry
+		{
+		public:
+			// members
+			BSLight* light;      // 00 - null ends a list
+			float    luminance;  // 08
+		};
+		static_assert(sizeof(LightListEntry) == 0x10);
+
+		/**
+		 * The order of two LightListEntry, as qsort wants it: the larger value first, so the light that is farthest off comes first. The
+		 * name is ours.
+		 */
+		[[nodiscard]] static int CompareLightListEntries(const void* a_left, const void* a_right)
+		{
+			using func_t = decltype(&ShadowSceneNode::CompareLightListEntries);
+			static REL::Relocation<func_t> func{ REL::VariantID(426179, 2317502, 0x27EEAF0) };  // VR: checked
+			return func(a_left, a_right);
+		}
+
+		/**
+		 * Gives a_node the lights of a sorted list, up to the entry without a light, and takes the others away. Holds each light's lock.
+		 * Always true. 1.10.984 and later have it inside UpdateQueuedObjectLightingStart.
+		 */
+		static bool UpdateQueuedObjectLightingListLocked(BSFadeNode* a_node, LightListEntry* a_lights)
+		{
+			using func_t = decltype(&ShadowSceneNode::UpdateQueuedObjectLightingListLocked);
+			static REL::Relocation<func_t> func{ REL::RelocationID(932395, 0) };  // VR: checked
+			return func(a_node, a_lights);
+		}
+
+		/**
+		 * The same without the locks.
+		 */
+		static bool UpdateQueuedObjectLightingList(BSFadeNode* a_node, LightListEntry* a_lights)
+		{
+			using func_t = decltype(&ShadowSceneNode::UpdateQueuedObjectLightingList);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1450808, 0) };  // VR: checked
+			return func(a_node, a_lights);
+		}
+
+		/**
+		 * UpdateQueuedObjectLightingStart without a sorted list: gives a_node the lights of its room, else of the portal it is in, else
+		 * of the whole scene, those that reach it and in that list's order.
+		 * Holds each light's lock. Always true.
+		 */
+		static bool UpdateQueuedObjectLightingLocked(BSFadeNode* a_node, const ShadowSceneNode* a_scene, BSMultiBoundRoom* a_room, BSPortalSharedNode* a_portal)
+		{
+			using func_t = decltype(&ShadowSceneNode::UpdateQueuedObjectLightingLocked);
+			static REL::Relocation<func_t> func{ REL::RelocationID(386650, 2317508) };  // VR: checked
+			return func(a_node, a_scene, a_room, a_portal);
+		}
+
+		/**
+		 * The same without the locks.
+		 */
+		static bool UpdateQueuedObjectLighting(BSFadeNode* a_node, const ShadowSceneNode* a_scene, BSMultiBoundRoom* a_room, BSPortalSharedNode* a_portal)
+		{
+			using func_t = decltype(&ShadowSceneNode::UpdateQueuedObjectLighting);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1395467, 2317509) };  // VR: checked
+			return func(a_node, a_scene, a_room, a_portal);
+		}
+
 		// members (flat offsets; FO4VR's are 0x40 higher, the constructor's stores up to 2F4 prove it)
 		std::uint64_t unk140;                  // 140
 		std::uint32_t visibleNonShadowLights;  // 148

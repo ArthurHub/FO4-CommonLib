@@ -118,5 +118,27 @@ namespace RE::VROpenVR
 		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BA9D20) };  // VR: tested
 		func(a_hand, a_strength, a_seconds, a_shape, a_periodMs);
 	}
+
+	/**
+	 * Hands one eye's half of a_texture, an ID3D11Texture2D, to the compositor (an IVRCompositor_022): the left half for eye 0, the
+	 * right one for any other. The name is ours.
+	 */
+	inline void SubmitEye(void* a_compositor, std::int32_t a_eye, void* a_texture)
+	{
+		using func_t = decltype(&SubmitEye);
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BAC170) };  // VR: checked
+		return func(a_compositor, a_eye, a_texture);
+	}
+
+	/**
+	 * Hands both halves of a_texture, an ID3D11Texture2D with the eyes side by side, to the headset, when the compositor takes a
+	 * picture. Renderer::End calls it with render target 4. The name is ours.
+	 */
+	inline void SubmitBothEyes(void* a_texture)
+	{
+		using func_t = decltype(&SubmitBothEyes);
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BABE90) };  // VR: checked
+		return func(a_texture);
+	}
 }
 #endif

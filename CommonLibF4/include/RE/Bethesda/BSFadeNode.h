@@ -34,8 +34,40 @@ namespace RE
 			return func(this, a_light);
 		}
 
+		/**
+		 * Starts filling the list anew: puts the fence at 0, so every light in the list is behind it until AttachLight brings it in
+		 * front again. RemoveFencedLights ends it.
+		 */
+		void FenceAllLights()
+		{
+			using func_t = decltype(&BSShaderPropertyLightData::FenceAllLights);
+			static REL::Relocation<func_t> func{ REL::VariantID(1060633, 2319065, 0x28F2060) };  // VR: checked
+			return func(this);
+		}
+
+		/**
+		 * Takes the lights behind the fence out, and a_node, the list's node, out of each of them. Then there is no fence until
+		 * FenceAllLights; a second call does nothing.
+		 */
+		void RemoveFencedLights(BSFadeNode* a_node)
+		{
+			using func_t = decltype(&BSShaderPropertyLightData::RemoveFencedLights);
+			static REL::Relocation<func_t> func{ REL::RelocationID(1499863, 2319066) };  // VR: checked
+			return func(this, a_node);
+		}
+
+		/**
+		 * Takes a_node, the list's node, out of every light of the list and empties the list. Null does nothing.
+		 */
+		void RemoveFromLights(BSFadeNode* a_node)
+		{
+			using func_t = decltype(&BSShaderPropertyLightData::RemoveFromLights);
+			static REL::Relocation<func_t> func{ REL::RelocationID(51609, 2319058) };  // VR: checked
+			return func(this, a_node);
+		}
+
 		// members
-		std::uint32_t      lightListFence;    // 00
+		std::uint32_t      lightListFence;    // 00 - lights from here on are dropped by RemoveFencedLights; -1 without a fence
 		std::uint32_t      shadowAccumFlags;  // 04
 		std::uint32_t      lightListChanged;  // 08
 		BSTArray<BSLight*> lightList;         // 10
