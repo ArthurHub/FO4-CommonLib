@@ -267,7 +267,9 @@ namespace RE
 			}
 
 			/**
-			 * Sets the strength and the color of the tint entry with a template ID, which is added when it isn't there.
+			 * Sets the strength (0 to 1, kept in hundredths) and the color of the tint entry with a template ID, which is added
+			 * when it isn't there. An entry that comes out as the template's default isn't kept: it is taken out, or not added.
+			 * A mask that is only on or off gets the full strength for any above 0.
 			 */
 			void SetEntryData(BGSCharacterTint::Template::Groups& a_groups, std::uint16_t a_id, float a_value, std::uint32_t a_color)
 			{

@@ -487,7 +487,9 @@ namespace RE
 		}
 
 		/**
-		 * Checks the file's masters against the loaded files and marks it checked; false when one is missing. It runs while the game loads its data files: called later, it breaks the loaded data.
+		 * Marks the file's masters checked (kChecked), and theirs; false when one is missing or of a newer version than the
+		 * game knows. The file's own mark is its caller's to set. A file that is itself of a newer version loses that mark and
+		 * kActive, and is answered with true. It runs while the game loads its data files: called later, it breaks the loaded data.
 		 */
 		[[nodiscard]] bool SetDependenciesChecked()
 		{

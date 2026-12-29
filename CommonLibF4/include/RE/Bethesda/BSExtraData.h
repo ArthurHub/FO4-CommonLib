@@ -4703,8 +4703,10 @@ namespace RE
 		}
 
 		/**
-		 * Reads a saved reference's extra data from a save (TESObjectREFR::InitLoadGame and BGSInventoryItem::InitLoadGame
-		 * call it): the counterpart of SaveGame.
+		 * Finishes the list after a save has been read, when every form is there: it ties what was dropped to who dropped it
+		 * and crimes to the actor who knows them, has the package, the action list and the object instance do their own part,
+		 * and takes out an extra whose form is gone (TESObjectREFR::InitLoadGame and BGSInventoryItem::InitLoadGame call it).
+		 * a_buffer tells it the reference and which extras the save has.
 		 */
 		void InitLoadGame(BGSLoadFormBuffer* a_buffer)
 		{

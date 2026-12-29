@@ -352,7 +352,8 @@ namespace RE
 		}
 
 		/**
-		 * Tells the precomputed visibility which 3D an ID of GetVisibleObjects has; null takes it out.
+		 * Tells the precomputed visibility which 3D an ID of GetVisibleObjects has; null takes it out, and the ID's callback
+		 * too (RemoveVisibilityCallBackForID).
 		 */
 		static void UpdateIDto3DMap(std::uint32_t a_id, NiAVObject* a_object)
 		{

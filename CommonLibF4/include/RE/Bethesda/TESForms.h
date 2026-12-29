@@ -1502,7 +1502,9 @@ namespace RE
 
 		/**
 		 * Runs ClearDataComponent on each component the form's type has, then drops its sparse full name. On a live form
-		 * it empties the form.
+		 * it frees the data the components point at (a model's textures, what destruction does) and drops their links to other
+		 * forms. What a component holds itself stays, as TESFullName's name, TESValueForm's value and TESWeightForm's weight:
+		 * InitializeDataAllComponents empties those.
 		 */
 		void ClearDataAllComponents()
 		{

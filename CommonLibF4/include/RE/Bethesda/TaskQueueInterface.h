@@ -254,7 +254,8 @@ namespace RE
 		}
 
 		/**
-		 * Has a_target take a_hit, queued with a copy of it for the game thread's next task run.
+		 * Has a_target take a_hit, queued with a copy of it for the game thread's next task run. At once when a task that is
+		 * being run calls it, or while the game takes no tasks (it loads or ends).
 		 */
 		void QueueActorHitMe(Actor* a_target, HitData& a_hit)
 		{

@@ -3059,7 +3059,9 @@ namespace RE
 		}
 
 		/**
-		 * Makes the texture of a description from a texture archive, with the mips its chunks hold.
+		 * Makes the texture of a description from a texture archive, without its pixels, and fills a_chunkRead (a
+		 * BSTextureStreamer::ChunkReadDesc whose sizes has room for every chunk) with what is to be read for it. That is every
+		 * chunk, but with a_allowDegrade a flat texture from 512 pixels on starts at a later one while the game may lower textures.
 		 */
 		[[nodiscard]] inline bool CreateStreamingDDSTexture(BSTextureStreamer::NativeDesc<TextureHeader>& a_desc, Texture** a_texture, bool a_forceSRGB, void* a_chunkRead, bool a_allowDegrade)
 		{

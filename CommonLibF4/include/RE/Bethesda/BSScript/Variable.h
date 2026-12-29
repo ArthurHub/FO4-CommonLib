@@ -225,8 +225,8 @@ namespace RE
 			}
 
 			/**
-			 * The save's first pass over the value: pre-saves the object, struct or array it holds, or adds a string to
-			 * the save's string table.
+			 * The save's first pass over the value: adds a string to the save's string table, and of an object, a struct or
+			 * an array of either the name of its type. It doesn't go into what the value holds.
 			 */
 			void PreSave(IVMSaveLoadInterface& a_saveLoad)
 			{
