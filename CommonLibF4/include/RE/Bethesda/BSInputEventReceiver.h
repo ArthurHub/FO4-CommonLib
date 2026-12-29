@@ -36,6 +36,28 @@ namespace RE
 		public BSTSingletonSDM<HelpMessageManager>   // 18
 	{
 	public:
+		/**
+		 * A message that waits for its event, with what AddHelpMessage was given.
+		 */
+		struct Message
+		{
+		public:
+			// members
+			const BGSMessage* message;   // 00
+			BSFixedString     event;     // 08
+			BSFixedString     text;      // 10
+			BSFixedString     context;   // 18
+			float             duration;  // 20 - in seconds, the largest float when none was given
+			float             interval;  // 24
+			float             unk28;     // 28 - 0 at first
+			std::int32_t      maxTimes;  // 2C - -1 when none was given
+			std::uint32_t     unk30;     // 30 - what BGSMessage::GetConvertedDescription gave for text; one with any isn't added while a gamepad is in use
+			std::int32_t      priority;  // 34
+			bool              unk38;     // 38 - true at first
+			bool              unk39;     // 39 - true at first
+		};
+		static_assert(sizeof(Message) == 0x40);
+
 		static constexpr auto RTTI{ RTTI::HelpMessageManager };
 		static constexpr auto VTABLE{ VTABLE::HelpMessageManager };
 
@@ -63,11 +85,11 @@ namespace RE
 		}
 
 		// members
-		BSTArray<void*> messages;             // 20 - the messages shown now
-		std::uint32_t   currentMessage;       // 38 - its index
-		std::int32_t    currentGroup;         // 3C
-		BSSpinLock      lock;                 // 40 - for the messages
-		bool            refreshDescriptions;  // 48
+		BSTArray<Message> messages;             // 20 - the messages whose event hasn't come yet. RETYPED: was BSTArray<void*>; the array has them, not pointers to them
+		std::uint32_t     currentMessage;       // 38 - its index
+		std::int32_t      currentGroup;         // 3C
+		BSSpinLock        lock;                 // 40 - for the messages
+		bool              refreshDescriptions;  // 48
 	};
 	static_assert(sizeof(HelpMessageManager) == 0x50);
 }
