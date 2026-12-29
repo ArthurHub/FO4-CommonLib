@@ -356,7 +356,7 @@ namespace RE
 		std::uint32_t                             unk104;                          // 104
 		bool                                      skipNextUpdate;                  // 108
 		void*                                     unk110;                          // 110
-		BSReadWriteLock                           lock;                            // 118
+		BSSpinLock                                lock;                            // 118
 		NiPointer<NiAVObject>                     defaultDisplacementWaterObject;  // 120
 	};
 	static_assert(offsetof(TESWaterSystem, lock) == 0x118);

@@ -5548,13 +5548,13 @@ namespace RE
 		/**
 		 * Ends the actor's permanent effects (abilities, diseases, addictions), by where they come from: the actor base's spells, the
 		 * race's, the ability every actor has (a_all: DEFAULT_OBJECT::kEveryActorAbility), the enchantments of what it wears. The
-		 * spells added to the actor and its aliases' go in any case. a_now is DispelFromSource's a_force, for what it wears.
+		 * spells added to the actor and its aliases' go in any case. a_force is handed to DispelFromSource, for what it wears.
 		 */
-		void DispelPermanentMagic(bool a_actorBase, bool a_race, bool a_all, bool a_worn, bool a_now)
+		void DispelPermanentMagic(bool a_actorBase, bool a_race, bool a_all, bool a_worn, bool a_force)
 		{
 			using func_t = decltype(&Actor::DispelPermanentMagic);
 			static REL::Relocation<func_t> func{ REL::RelocationID(821197, 2231288) };  // VR: checked
-			return func(this, a_actorBase, a_race, a_all, a_worn, a_now);
+			return func(this, a_actorBase, a_race, a_all, a_worn, a_force);
 		}
 
 		/**
