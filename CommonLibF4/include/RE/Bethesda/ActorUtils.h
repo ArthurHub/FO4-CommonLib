@@ -64,12 +64,12 @@ namespace RE
 		};
 		static_assert(sizeof(ArmorRatingVisitor) == 0x40);
 
-		// The resistance to a damage type that the actor's worn armor gives. 0 unless a_info is a resistance.
-		[[nodiscard]] inline float GetEquippedArmorDamageResistance(const Actor& a_actor, const ActorValueInfo* a_info)
+		// The rating of the actor's worn armor that covers a limb, its damage types' values added. 0 unless a_condition is a limb's condition.
+		[[nodiscard]] inline float GetEquippedArmorDamageResistance(const Actor& a_actor, const ActorValueInfo* a_condition)
 		{
 			using func_t = decltype(&ActorUtils::GetEquippedArmorDamageResistance);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1204866, 2227189) };  // VR: checked
-			return func(a_actor, a_info);
+			return func(a_actor, a_condition);
 		}
 
 		// Whether the player may use a stimpak on the reference, such as a companion that is down.

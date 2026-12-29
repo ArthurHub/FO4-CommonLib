@@ -209,7 +209,8 @@ namespace RE
 			}
 
 			/**
-			 * Connects a_item to a power radiator in its range, or ends the wireless connection it has moved out of.
+			 * Connects a_item to a power radiator in its range, and says whether it did. Nothing for an item that has power already or
+			 * takes none.
 			 */
 			bool UpdateWirelessConnection(TESObjectREFR& a_item)
 			{
@@ -1011,8 +1012,8 @@ namespace RE
 		}
 
 		/**
-		 * How many of the menu item at a_row and a_column the current workshop can build, to a_count: 999 for the wire. False
-		 * without a recipe there.
+		 * How many of the menu item at a_row and a_column the current workshop can build, to a_count: 999 for the wire. False, with
+		 * a_count as it was, without a recipe or a column there.
 		 */
 		[[nodiscard]] inline bool GetAvailableCount(std::uint32_t& a_count, std::uint32_t a_row, std::uint32_t a_column)
 		{
@@ -1213,8 +1214,8 @@ namespace RE
 		}
 
 		/**
-		 * Puts a_ref into the cell it stands in and its 3D into that cell's physics world, where it keeps still. Nothing for an
-		 * actor.
+		 * Puts a_ref into the cell it stands in and its 3D into that cell's physics world, where it keeps still. An actor stays in
+		 * his cell: he is processed again, is no ghost, and picks his package anew.
 		 */
 		inline void MakeReferenceStatic(TESObjectREFR& a_ref)
 		{
@@ -1325,8 +1326,8 @@ namespace RE
 		}
 
 		/**
-		 * Tells a workshop that one of its items changed (opened, closed, switched) and has its power and resources counted again.
-		 * The game's thread calls it; a_open isn't read.
+		 * Tells a workshop that one of its items changed (opened, closed, switched): counts the capacity, the load and what is powered of
+		 * its grids at once, and queues the workshop for its resources. The game's thread calls it; a_open isn't read.
 		 */
 		inline void HandleReferenceEvent(TESObjectREFR& a_workshop, TESObjectREFR& a_item, bool a_open)
 		{
@@ -1554,7 +1555,8 @@ namespace RE
 		}
 
 		/**
-		 * Whether an item of a workshop can be scrapped or stored now. With a_notSelectable true only for one the player can't select.
+		 * Whether an item that is held, or stands where the workshop can build, can be scrapped or stored now. With a_notSelectable true
+		 * only for one the player can't select.
 		 */
 		[[nodiscard]] inline bool CanScrapPlacementRef(TESObjectREFR* a_workshop, TESObjectREFR* a_item, bool a_notSelectable)
 		{
@@ -1622,7 +1624,7 @@ namespace RE
 
 		/**
 		 * How far from the player the workshop finds an item to edit, 600 units. The game sets it when it first looks for
-		 * one. FO4VR sets it anew each time: 1200, or 600 for a part of the items.
+		 * one, and never again. On FO4VR it is 1200 when a flag of the game is set at that time.
 		 */
 		[[nodiscard]] inline float& GetEditItemReach()
 		{

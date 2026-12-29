@@ -80,13 +80,14 @@ namespace RE
 
 			/**
 			 * Collects what the grid powers, by its power, each object's need, and the switches and logic gates between
-			 * them. With a_ref it tests a switch as if it were in a_state.
+			 * them. a_ref counts as switched off with a_isOff, and as on without. False when nothing is powered, as in a
+			 * grid without capacity.
 			 */
-			[[nodiscard]] bool GatherPowered(BSTScrapSet<TESObjectREFR*>& a_powered, TESObjectREFR* a_ref, bool a_state)
+			[[nodiscard]] bool GatherPowered(BSTScrapSet<TESObjectREFR*>& a_powered, TESObjectREFR* a_ref, bool a_isOff)
 			{
 				using func_t = decltype(&PowerGrid::GatherPowered);
 				static REL::Relocation<func_t> func{ REL::RelocationID(1175967, 2195569) };  // VR: checked
-				return func(this, a_powered, a_ref, a_state);
+				return func(this, a_powered, a_ref, a_isOff);
 			}
 
 			// members

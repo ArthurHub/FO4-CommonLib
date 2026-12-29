@@ -685,7 +685,7 @@ namespace RE
 
 		// members
 		std::uint8_t  unk18[0x60];           // 18
-		std::uint8_t  unk78[0x18];           // 78 - an array of 0x20 bytes for each shape
+		std::uint8_t  unk78[0x18];           // 78 - an array of 0x28 bytes for each shape
 		std::uint64_t vertexDesc;            // 90
 		std::uint32_t totalVerts;            // 98
 		std::uint32_t totalPrims;            // 9C

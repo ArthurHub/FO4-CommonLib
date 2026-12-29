@@ -6218,7 +6218,9 @@ namespace RE
 
 		/**
 		 * Whether the scene's actors can run it now (each actor alias's reference checked; for a player dialogue scene,
-		 * also the game's dialogue state). Calls SetSceneRandomDialoguePack first.
+		 * also the game's dialogue state). Calls SetSceneRandomDialoguePack first. An actor in another scene is taken out of
+		 * it when that one is over or can be broken off. A random scene also has to wait for the one before it, and sets the
+		 * wait for the next.
 		 */
 		[[nodiscard]] bool CanActorsRunScene()
 		{
@@ -6292,8 +6294,9 @@ namespace RE
 		}
 
 		/**
-		 * For a random scene (BOOL_BITS::kRandom) only: with the actors of its first two actor aliases loaded and free,
-		 * may start them talking and set BOOL_BITS::kQueueActive.
+		 * For a random scene (BOOL_BITS::kRandom) only: counts the wait for the next random scene down. When that is over
+		 * and the actors of its first two actor aliases are loaded and free, starts them talking, or sets
+		 * BOOL_BITS::kQueueActive when they can't.
 		 */
 		void SetSceneRandomDialoguePack()
 		{

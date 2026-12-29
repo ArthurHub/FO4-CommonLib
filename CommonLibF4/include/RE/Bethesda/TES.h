@@ -247,7 +247,7 @@ namespace RE
 		}
 
 		/**
-		 * The engine's exterior cell buffer size: a count it sets at startup.
+		 * How many exterior cells the engine keeps: the INI setting uExterior Cell Buffer:General.
 		 */
 		[[nodiscard]] static std::uint32_t GetExteriorBufferSize()
 		{
@@ -311,7 +311,7 @@ namespace RE
 		}
 
 		/**
-		 * The engine's interior cell buffer size: a count it sets at startup.
+		 * How many interior cells the engine keeps: the INI setting uInterior Cell Buffer:General.
 		 */
 		[[nodiscard]] static std::uint32_t GetInteriorBufferSize()
 		{
