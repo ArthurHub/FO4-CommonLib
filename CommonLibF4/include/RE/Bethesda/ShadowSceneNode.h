@@ -162,9 +162,10 @@ namespace RE
 		}
 
 		/**
-		 * Files a queued light in the list its kind belongs to. The caller holds lightLock, as ProcessQueuedLights does.
+		 * Files a queued light in the list its kind belongs to and gives null, or the light that list already has around the same
+		 * NiLight. The caller holds lightLock, as ProcessQueuedLights does.
 		 */
-		void AddQueuedLight(BSLight* a_light)
+		BSLight* AddQueuedLight(BSLight* a_light)
 		{
 			using func_t = decltype(&ShadowSceneNode::AddQueuedLight);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1385930, 2317459) };  // VR: checked
