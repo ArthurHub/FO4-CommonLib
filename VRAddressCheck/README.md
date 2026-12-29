@@ -22,7 +22,7 @@ offset of a `VariantID` or `VariantOffset` as is. Then:
 
 | Result | Meaning |
 |---|---|
-| `ID missing in VR CSV` | the ID resolves to 0 on VR, so calling it crashes. Give it a `VariantID` with the VR offset. |
+| `ID missing in VR CSV` | the ID resolves to 0 on VR, so using it stops the plugin with a message that names the binding. Give it a `VariantID` with the VR offset. |
 | `not a function start` | a function's address is inside another function, or between functions. |
 | `function in .data` | a function's ID maps to data on VR: the ID is wrong for VR. |
 | `ok`, `ok (leaf)` | a function at a `.pdata` entry, or a frameless leaf function right after `int3` / `ret` padding. |
@@ -46,7 +46,8 @@ A relocation's line carries a marker comment that says how far it is known to wo
 - `// VR: checked`: address and arguments read in the VR binary, never seen to work in the game. The description may be wrong:
   look at what your first call does.
 - `// VR: broken (why)`: known not to work on VR, with the reason (usually an ID the VR address library
-  lacks, with no VR address found for it yet). Calling it on VR crashes.
+  lacks, with no VR address found for it yet). Using it on VR stops the
+  plugin with a message that names the binding; its `address()` is 0.
 - no marker: unknown on VR.
 
 Tag a relocation in the same change that adds or tests it. Whoever changes the name, the arguments, the result or the comment
