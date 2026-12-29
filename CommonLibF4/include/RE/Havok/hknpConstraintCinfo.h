@@ -877,6 +877,11 @@ namespace RE
 		};
 
 		/**
+		 * The engine's constructor: the vtable, a reference count of 1, identity frames, its default limits and no motors.
+		 */
+		hkpRagdollConstraintData() { ctor(); }
+
+		/**
 		 * Makes one with the engine's constructor (identity frames, its default limits, no motors) from Havok's heap,
 		 * with one reference, the caller's. The world takes its own when hknpWorld::CreateConstraint gets it.
 		 */
