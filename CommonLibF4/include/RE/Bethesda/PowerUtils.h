@@ -1,6 +1,7 @@
 #pragma once
 
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTBTree.h"
 #include "RE/Bethesda/BSTHashMap.h"
 #include "RE/Bethesda/CRC.h"
 #include "RE/Bethesda/MemoryManager.h"

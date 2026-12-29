@@ -247,4 +247,82 @@ namespace RE
 		node_type*    _root{ nullptr };        // 10
 		node_type*    _availNodes{ nullptr };  // 18
 	};
+
+	/**
+	 * A set of pointers or other keys of 8 bytes that the engine makes for one piece of work: a tree of nodes on the thread's scrap heap,
+	 * with no order a reader can rely on. Make and destroy it on one thread, in the order of a stack.
+	 * CHANGED: a tree in place of a hash table, without iterators, find and insert.
+	 */
+	template <class Key>
+	class BSTScrapSet
+	{
+	public:
+		static_assert(sizeof(Key) == 8, "the engine's functions here are those for keys of 8 bytes");
+
+		using key_type = Key;
+		using size_type = std::uint32_t;
+
+		struct node_type
+		{
+		public:
+			// members
+			key_type   entries[6];   // 00
+			node_type* nodes[7];     // 30 - the first is null in a node with none below it
+			size_type  usedEntries;  // 68
+		};
+		static_assert(sizeof(node_type) == 0x70);
+
+		BSTScrapSet()
+		{
+			using func_t = void(BSTScrapSet*);
+			static REL::Relocation<func_t> func{ REL::VariantID(822531, 2267964, 0x1B961B0) };  // VR: checked
+			func(this);
+		}
+
+		BSTScrapSet(const BSTScrapSet&) = delete;
+		BSTScrapSet(BSTScrapSet&&) = delete;
+
+		~BSTScrapSet()
+		{
+			using func_t = void(BSTScrapSet*);
+			static REL::Relocation<func_t> func{ REL::RelocationID(883578, 2189435) };  // VR: checked
+			func(this);
+		}
+
+		BSTScrapSet& operator=(const BSTScrapSet&) = delete;
+		BSTScrapSet& operator=(BSTScrapSet&&) = delete;
+
+		[[nodiscard]] bool      empty() const noexcept { return _size == 0; }
+		[[nodiscard]] size_type size() const noexcept { return _size; }
+		[[nodiscard]] bool      contains(const key_type& a_key) const { return contains(_root, a_key); }
+
+	private:
+		/**
+		 * Whether a node or one below it has the key.
+		 */
+		[[nodiscard]] static bool contains(const node_type* a_node, const key_type& a_key)
+		{
+			if (!a_node) {
+				return false;
+			}
+			const auto end = a_node->entries + a_node->usedEntries;
+			if (std::find(a_node->entries, end, a_key) != end) {
+				return true;
+			}
+			for (size_type i = 0; a_node->nodes[0] && i <= a_node->usedEntries; ++i) {
+				if (contains(a_node->nodes[i], a_key)) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		// members
+		void*         _scrapHeap{ nullptr };   // 00
+		size_type     _size{ 0 };              // 08
+		std::uint32_t _allocatedSize{ 0 };     // 0C - keys there is room for: 6 for each node
+		node_type*    _root{ nullptr };        // 10
+		node_type*    _availNodes{ nullptr };  // 18
+	};
+	static_assert(sizeof(BSTScrapSet<void*>) == 0x20);
 }
