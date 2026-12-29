@@ -1119,7 +1119,7 @@ namespace RE
 		inline void RecalculateResources(TESObjectREFR& a_workshop)
 		{
 			using func_t = decltype(&RecalculateResources);
-			static REL::Relocation<func_t> func{ REL::RelocationID(730242, 2194984) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(730242, 2194984) };  // VR: tested
 			return func(a_workshop);
 		}
 
