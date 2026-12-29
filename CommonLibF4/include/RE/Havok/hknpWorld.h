@@ -1246,7 +1246,7 @@ namespace RE
 		void InvalidateInactiveCachesForBodies(const hkArray<hknpBodyId>& a_bodyIds)
 		{
 			using func_t = decltype(&hknpWorld::InvalidateInactiveCachesForBodies);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1195124, 2255701) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1195124, 2255701) };  // VR: tested
 			return func(this, a_bodyIds);
 		}
 
@@ -1279,7 +1279,7 @@ namespace RE
 		void ActivateFilteredBodiesInAabb16(const hkAabb16& a_box, std::uint32_t a_filterInfo, std::uint8_t a_broadPhaseLayer)
 		{
 			using func_t = decltype(&hknpWorld::ActivateFilteredBodiesInAabb16);
-			static REL::Relocation<func_t> func{ REL::RelocationID(517821, 2255699) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(517821, 2255699) };  // VR: tested
 			return func(this, a_box, a_filterInfo, a_broadPhaseLayer);
 		}
 

@@ -1128,7 +1128,7 @@ namespace RE
 		[[nodiscard]] inline bool CanProduce(TESObjectREFR& a_item)
 		{
 			using func_t = decltype(&CanProduce);
-			static REL::Relocation<func_t> func{ REL::RelocationID(49501, 2194986) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(49501, 2194986) };  // VR: tested
 			return func(a_item);
 		}
 

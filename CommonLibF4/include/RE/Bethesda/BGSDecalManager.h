@@ -212,7 +212,7 @@ namespace RE
 			[[nodiscard]] BSDFDecal* ctor(const NiPoint3& a_position, const NiMatrix3& a_rotation, const DECAL_CREATION_DATA& a_data, void* a_texture, std::uint16_t a_index)
 			{
 				using func_t = decltype(&BSDFDecal::ctor);
-				static REL::Relocation<func_t> func{ REL::RelocationID(186253, 2317450) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(186253, 2317450) };  // VR: tested
 				return func(this, a_position, a_rotation, a_data, a_texture, a_index);
 			}
 

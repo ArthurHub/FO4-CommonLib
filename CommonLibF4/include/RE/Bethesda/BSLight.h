@@ -146,7 +146,7 @@ namespace RE
 		void ComputeProjection(float (&a_matrix)[4][4], const NiCamera* a_camera, const NiFrustum& a_frustum, bool a_parabolic)
 		{
 			using func_t = decltype(&BSLight::ComputeProjection);
-			static REL::Relocation<func_t> func{ REL::VariantID(1204055, 2318435, 0x286F350) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1204055, 2318435, 0x286F350) };  // VR: tested
 			return func(this, a_matrix, a_camera, a_frustum, a_parabolic);
 		}
 
@@ -520,7 +520,7 @@ namespace RE
 		void ComputeCullingPlanesFromHull(NiFrustumPlanes& a_planes, const NiPoint3A* a_vertices, const std::uint32_t* a_indices, std::uint32_t a_count, const NiPoint3A& a_direction, const NiPoint3A& a_translation, std::uint32_t a_face)
 		{
 			using func_t = decltype(&BSShadowDirectionalLight::ComputeCullingPlanesFromHull);
-			static REL::Relocation<func_t> func{ REL::VariantID(1015816, 2319340, 0x290F940) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1015816, 2319340, 0x290F940) };  // VR: tested
 			return func(this, a_planes, a_vertices, a_indices, a_count, a_direction, a_translation, a_face);
 		}
 

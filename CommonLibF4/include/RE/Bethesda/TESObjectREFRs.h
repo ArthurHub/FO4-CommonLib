@@ -1059,7 +1059,7 @@ namespace RE
 		void HideShowSkinParts(BSTriShape* a_skin, BIPED_OBJECT a_slot, bool a_firstPerson)
 		{
 			using func_t = decltype(&BipedAnim::HideShowSkinParts);
-			static REL::Relocation<func_t> func{ REL::RelocationID(580514, 2194385) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(580514, 2194385) };  // VR: tested
 			return func(this, a_skin, a_slot, a_firstPerson);
 		}
 
@@ -1069,7 +1069,7 @@ namespace RE
 		void HideHeadExtraGeometry(BIPED_OBJECT a_slot)
 		{
 			using func_t = decltype(&BipedAnim::HideHeadExtraGeometry);
-			static REL::Relocation<func_t> func{ REL::RelocationID(445574, 2194386) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(445574, 2194386) };  // VR: tested
 			return func(this, a_slot);
 		}
 
@@ -1109,7 +1109,7 @@ namespace RE
 		[[nodiscard]] static BGSEquipIndex GetBipedObjectEquipIndex(TESObjectREFR* a_ref, TESForm* a_form, BIPED_OBJECT a_bipedObject)
 		{
 			using func_t = decltype(&BipedAnim::GetBipedObjectEquipIndex);
-			static REL::Relocation<func_t> func{ REL::RelocationID(51303, 2194380) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(51303, 2194380) };  // VR: tested
 			return func(a_ref, a_form, a_bipedObject);
 		}
 
@@ -2424,7 +2424,7 @@ namespace RE
 		void StoreRefAttachNodeInitialPosition()
 		{
 			using func_t = decltype(&TESObjectREFR::StoreRefAttachNodeInitialPosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1192424, 2202701) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1192424, 2202701) };  // VR: tested
 			return func(this);
 		}
 

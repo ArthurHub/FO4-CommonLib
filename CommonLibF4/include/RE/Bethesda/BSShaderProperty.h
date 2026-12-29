@@ -601,7 +601,7 @@ namespace RE
 		void LoadTextureSet(const char* a_path)
 		{
 			using func_t = decltype(&BSLightingShaderProperty::LoadTextureSet);
-			static REL::Relocation<func_t> func{ REL::RelocationID(410015, 2316425) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(410015, 2316425) };  // VR: tested
 			return func(this, a_path);
 		}
 

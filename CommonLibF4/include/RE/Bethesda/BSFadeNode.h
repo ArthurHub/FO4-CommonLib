@@ -365,7 +365,7 @@ namespace RE
 		[[nodiscard]] float ComputeFadeAmount(FadeUpdateData& a_data, float& a_distance)
 		{
 			using func_t = decltype(&BSFadeNode::ComputeFadeAmount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1040250, 2316481) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1040250, 2316481) };  // VR: tested
 			return func(this, a_data, a_distance);
 		}
 
@@ -377,7 +377,7 @@ namespace RE
 		[[nodiscard]] bool UpdateFadeAmount(float a_amount, FadeUpdateData& a_data)
 		{
 			using func_t = decltype(&BSFadeNode::UpdateFadeAmount);
-			static REL::Relocation<func_t> func{ REL::VariantID(928617, 2316463, 0x27A8650) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(928617, 2316463, 0x27A8650) };  // VR: tested
 			return func(this, a_amount, a_data);
 		}
 

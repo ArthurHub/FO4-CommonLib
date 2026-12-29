@@ -73,7 +73,7 @@ namespace RE::RadioManager
 	inline void RegisterRadioTransmitterImpl(TESObjectREFR& a_transmitter, std::uint32_t a_unk2, TESObjectREFR* a_from, bool a_updateReceivers)
 	{
 		using func_t = decltype(&RegisterRadioTransmitterImpl);
-		static REL::Relocation<func_t> func{ REL::RelocationID(498557, 2227696) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(498557, 2227696) };  // VR: tested
 		return func(a_transmitter, a_unk2, a_from, a_updateReceivers);
 	}
 

@@ -125,7 +125,7 @@ namespace RE
 			void DumpBaseDebugInfo(BSScript::ErrorLogger& a_logger)
 			{
 				using func_t = decltype(&Stack::DumpBaseDebugInfo);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1441781, 2314695) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1441781, 2314695) };  // VR: tested
 				return func(this, a_logger);
 			}
 
@@ -179,7 +179,7 @@ namespace RE
 			void dtor()
 			{
 				using func_t = decltype(&Stack::dtor);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1325300, 2314676) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1325300, 2314676) };  // VR: tested
 				return func(this);
 			}
 		};

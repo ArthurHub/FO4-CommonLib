@@ -38,7 +38,7 @@ namespace RE
 		void AddSRVToCreate(BSGraphics::Buffer* a_buffer)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::AddSRVToCreate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(788160, 2277422) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(788160, 2277422) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -68,7 +68,7 @@ namespace RE
 		void Flush(REX::W32::ID3D11DeviceContext* a_context)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::Flush);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1210092, 2277436) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210092, 2277436) };  // VR: tested
 			return func(this, a_context);
 		}
 
@@ -78,7 +78,7 @@ namespace RE
 		void FrameUpdate(REX::W32::ID3D11DeviceContext* a_context)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::FrameUpdate);
-			static REL::Relocation<func_t> func{ REL::VariantID(1130247, 2277435, 0x1DD3A90) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1130247, 2277435, 0x1DD3A90) };  // VR: tested
 			return func(this, a_context);
 		}
 

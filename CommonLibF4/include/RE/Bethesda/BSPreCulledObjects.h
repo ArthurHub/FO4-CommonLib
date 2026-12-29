@@ -125,7 +125,7 @@ namespace RE
 		void AddP1FadeNode(BSFadeNode* a_node, CullingJob::SubGroup* a_subGroup)
 		{
 			using func_t = decltype(&BSCullingGroup::AddP1FadeNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(166850, 2275956) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(166850, 2275956) };  // VR: tested
 			return func(this, a_node, a_subGroup);
 		}
 

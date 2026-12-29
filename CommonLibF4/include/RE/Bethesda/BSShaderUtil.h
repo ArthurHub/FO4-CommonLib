@@ -117,7 +117,7 @@ namespace RE::BSShaderUtil
 	inline void ClearRenderPasses(NiAVObject* a_object)
 	{
 		using func_t = decltype(&ClearRenderPasses);
-		static REL::Relocation<func_t> func{ REL::RelocationID(613616, 2317600) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(613616, 2317600) };  // VR: tested
 		return func(a_object);
 	}
 
@@ -135,7 +135,7 @@ namespace RE::BSShaderUtil
 	inline void SetMaterialAlpha(NiAVObject* a_object, float a_alpha, bool a_onlyFade)
 	{
 		using func_t = decltype(&SetMaterialAlpha);
-		static REL::Relocation<func_t> func{ REL::RelocationID(211260, 2317566) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(211260, 2317566) };  // VR: tested
 		return func(a_object, a_alpha, a_onlyFade);
 	}
 

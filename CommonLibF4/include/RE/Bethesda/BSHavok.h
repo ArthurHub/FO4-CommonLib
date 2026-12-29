@@ -744,7 +744,7 @@ namespace RE
 		[[nodiscard]] inline float ComputeAttachedBodySystemMass(hknpBSWorld& a_world, hknpBodyId a_bodyId)
 		{
 			using func_t = decltype(&ComputeAttachedBodySystemMass);
-			static REL::Relocation<func_t> func{ REL::RelocationID(608304, 2278110) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(608304, 2278110) };  // VR: tested
 			return func(a_world, a_bodyId);
 		}
 
@@ -799,7 +799,7 @@ namespace RE
 		inline void AddExplosionImpulse(NiAVObject* a_object, const hkVector4f& a_source, float a_magnitude, void* a_arg4)
 		{
 			using func_t = decltype(&AddExplosionImpulse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1092820, 2208701) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1092820, 2208701) };  // VR: tested
 			return func(a_object, a_source, a_magnitude, a_arg4);
 		}
 

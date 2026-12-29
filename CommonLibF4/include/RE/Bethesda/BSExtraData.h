@@ -373,7 +373,7 @@ namespace RE
 		inline void DetachParentsAddedByNode(NiPointer<NiAVObject>& a_part, NiNode& a_root)
 		{
 			using func_t = decltype(&DetachParentsAddedByNode);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1548116, 2197536) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1548116, 2197536) };  // VR: tested
 			return func(a_part, a_root);
 		}
 	}

@@ -109,7 +109,7 @@ namespace RE
 		void OverrideHeadPartTextures(BGSTextureSet* a_textureSet, BSLightingShaderProperty* a_property, std::uint32_t a_slot, bool a_forceDefault)
 		{
 			using func_t = decltype(&BSFaceGenManager::OverrideHeadPartTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1158923, 2209306) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1158923, 2209306) };  // VR: tested
 			return func(this, a_textureSet, a_property, a_slot, a_forceDefault);
 		}
 
@@ -150,7 +150,7 @@ namespace RE
 		static void RefreshMeshFromBaseMorphExtraData(void* a_unused, BSTriShape* a_shape)
 		{
 			using func_t = decltype(&BSFaceGenManager::RefreshMeshFromBaseMorphExtraData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(775390, 2209300) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(775390, 2209300) };  // VR: tested
 			return func(a_unused, a_shape);
 		}
 

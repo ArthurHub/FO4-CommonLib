@@ -246,7 +246,7 @@ namespace RE
 		[[nodiscard]] bool HavokDetached()
 		{
 			using func_t = decltype(&Projectile::HavokDetached);
-			static REL::Relocation<func_t> func{ REL::VariantID(1332888, 2236976, 0x1050830) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1332888, 2236976, 0x1050830) };  // VR: tested
 			return func(this);
 		}
 

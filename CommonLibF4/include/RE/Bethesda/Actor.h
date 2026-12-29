@@ -1292,7 +1292,7 @@ namespace RE
 		void ResetWeaponRoundAndLight(BSTSmartPointer<BipedAnim>& a_biped, Actor* a_actor, BIPED_OBJECT a_slot)
 		{
 			using func_t = decltype(&AIProcess::ResetWeaponRoundAndLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(701511, 2232341) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(701511, 2232341) };  // VR: tested
 			return func(this, a_biped, a_actor, a_slot);
 		}
 

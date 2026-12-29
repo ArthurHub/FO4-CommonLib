@@ -273,7 +273,7 @@ namespace RE
 		inline void UpdateBodyTintHelper(TESNPC* a_npc, NiAVObject* a_root)
 		{
 			using func_t = decltype(&UpdateBodyTintHelper);
-			static REL::Relocation<func_t> func{ REL::RelocationID(825803, 2209372) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(825803, 2209372) };  // VR: tested
 			return func(a_npc, a_root);
 		}
 

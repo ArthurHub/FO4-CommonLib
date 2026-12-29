@@ -1472,7 +1472,7 @@ namespace RE
 		static bool SetGeometryFade(NiAVObject* a_object, const float& a_fade)
 		{
 			using func_t = decltype(&PlayerCharacter::SetGeometryFade);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF4B270) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0xF4B270) };  // VR: tested
 			return func(a_object, a_fade);
 		}
 
@@ -1546,7 +1546,7 @@ namespace RE
 		void FindActorsToDisplayOnTheHUD()
 		{
 			using func_t = decltype(&PlayerCharacter::FindActorsToDisplayOnTheHUD);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1095403, 2233931) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1095403, 2233931) };  // VR: tested
 			return func(this);
 		}
 

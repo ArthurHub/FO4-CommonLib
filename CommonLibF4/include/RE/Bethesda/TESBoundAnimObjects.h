@@ -891,7 +891,7 @@ namespace RE
 		void FreeTintingData(bool a_unk1)
 		{
 			using func_t = decltype(&TESNPC::FreeTintingData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1264833, 2207492) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1264833, 2207492) };  // VR: tested
 			return func(this, a_unk1);
 		}
 

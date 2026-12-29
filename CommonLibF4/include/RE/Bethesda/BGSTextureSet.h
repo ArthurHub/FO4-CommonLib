@@ -123,7 +123,7 @@ namespace RE
 		void ApplyMaterialData(BSGeometry* a_geometry, bool a_swap)
 		{
 			using func_t = decltype(&BSShaderData::ApplyMaterialData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(108626, 2316352) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(108626, 2316352) };  // VR: tested
 			return func(this, a_geometry, a_swap);
 		}
 
@@ -133,7 +133,7 @@ namespace RE
 		static void LoadAndApplyMaterialData(BSGeometry* a_geometry)
 		{
 			using func_t = decltype(&BSShaderData::LoadAndApplyMaterialData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1172558, 2316351) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1172558, 2316351) };  // VR: tested
 			return func(a_geometry);
 		}
 

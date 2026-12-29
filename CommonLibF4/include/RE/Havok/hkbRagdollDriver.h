@@ -226,7 +226,7 @@ namespace RE
 		inline void ApplyHardKeyFrame(hkbPhysicsInterface* a_physicsInterface, const hkVector4f& a_position, const hkQuaternionf& a_rotation, float a_invDeltaTime, hkReferencedObject* a_rigidBody)
 		{
 			using func_t = decltype(&ApplyHardKeyFrame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(401475, 2261039) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(401475, 2261039) };  // VR: tested
 			return func(a_physicsInterface, a_position, a_rotation, a_invDeltaTime, a_rigidBody);
 		}
 	}
