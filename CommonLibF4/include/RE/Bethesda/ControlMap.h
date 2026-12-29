@@ -139,7 +139,8 @@ namespace RE
 		void SetIgnoreKeyboardMouse(bool a_value) noexcept { ignoreKeyboardMouse = a_value; }
 
 		/**
-		 * Gives an input event the user event its key is mapped to now. No twin was found on 1.10.984 and later.
+		 * Gives an input event the user event its key is mapped to now. Only an event whose strUserEvent is "" gets one: an
+		 * event's own default, a string without a pool entry, is left as it is. No twin was found on 1.10.984 and later.
 		 */
 		void MapToUserEvent(InputEvent* a_event)
 		{
