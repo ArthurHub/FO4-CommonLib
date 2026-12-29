@@ -19,6 +19,8 @@ namespace RE
 			public BSIntrusiveRefCounted  // 00
 		{
 		public:
+			F4_HEAP_REDEFINE_NEW(PropertyGroupInfo);
+
 			// members
 			BSFixedString           groupName;      // 08
 			BSFixedString           docString;      // 10
