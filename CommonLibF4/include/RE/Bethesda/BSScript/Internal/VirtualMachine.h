@@ -267,9 +267,10 @@ namespace RE
 				}
 
 				/**
-				* One frame's cleanup of objects nothing holds, within a_budget milliseconds.
+				* One frame's cleanup of objects nothing holds, within a_budget milliseconds, or to the end when it is 0.
+				* True when it took an object out.
 				*/
-				[[nodiscard]] std::uint64_t ProcessUnneededObjectCleanup(float a_budget)
+				[[nodiscard]] bool ProcessUnneededObjectCleanup(float a_budget)
 				{
 					using func_t = decltype(&VirtualMachine::ProcessUnneededObjectCleanup);
 					static REL::Relocation<func_t> func{ REL::RelocationID(925208, 2315242) };  // VR: checked

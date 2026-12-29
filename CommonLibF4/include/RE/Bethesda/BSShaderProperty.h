@@ -595,13 +595,14 @@ namespace RE
 		}
 
 		/**
-		 * Asks for the textures of the material's texture set; the material gets the index.
+		 * Has the material load the textures of the texture set it holds (BSLightingShaderMaterialBase::LoadTextureSet). a_path goes
+		 * along unread: the engine gives null.
 		 */
-		void LoadTextureSet(std::uint32_t a_index)
+		void LoadTextureSet(const char* a_path)
 		{
 			using func_t = decltype(&BSLightingShaderProperty::LoadTextureSet);
 			static REL::Relocation<func_t> func{ REL::RelocationID(410015, 2316425) };  // VR: checked
-			return func(this, a_index);
+			return func(this, a_path);
 		}
 
 		/**

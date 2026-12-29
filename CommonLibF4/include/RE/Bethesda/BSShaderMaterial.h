@@ -197,7 +197,8 @@ namespace RE
 		}
 
 		/**
-		 * Loads the textures of a texture set into the material.
+		 * Makes a_textureSet the material's, unless it is null, and loads the textures of the set the material then has. The code reads
+		 * neither a_path nor a_unk3.
 		 */
 		void LoadTextureSet(const char* a_path, BSTextureSet* a_textureSet, bool a_unk3)
 		{
