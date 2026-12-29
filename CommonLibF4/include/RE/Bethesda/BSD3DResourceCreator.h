@@ -63,7 +63,7 @@ namespace RE
 		}
 
 		/**
-		 * Makes everything that is queued now, and waits for it.
+		 * Copies the data of the buffers that were made and wait for it. Nothing when another thread has the lock.
 		 */
 		void Flush(REX::W32::ID3D11DeviceContext* a_context)
 		{
@@ -73,7 +73,7 @@ namespace RE
 		}
 
 		/**
-		 * The frame's part of the work: copies what is ready and lets released buffers go.
+		 * The frame's part of the work: copies the data of the buffers that were made, waiting for the lock, then what is left of the textures.
 		 */
 		void FrameUpdate(REX::W32::ID3D11DeviceContext* a_context)
 		{

@@ -206,7 +206,8 @@ namespace RE
 			F4_HEAP_REDEFINE_ALIGNED_NEW(BSDFDecal);
 
 			/**
-			 * The constructor. a_texture is the handle of the decal's texture in the resource database.
+			 * The constructor. a_texture is an array of ten texture handles, which are moved into the decal and null after it. Only the decal
+			 * with a_index 0 gets a multibound.
 			 */
 			[[nodiscard]] BSDFDecal* ctor(const NiPoint3& a_position, const NiMatrix3& a_rotation, const DECAL_CREATION_DATA& a_data, void* a_texture, std::uint16_t a_index)
 			{

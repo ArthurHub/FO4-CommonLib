@@ -367,7 +367,8 @@ namespace RE
 		}
 
 		/**
-		* For each of the part's attach points, detaches the first node of that name under a_root.
+		* For each attach point of the part and all that is under it, detaches the first node of that name under a_root: at once on the
+		* main thread, else through the task queue.
 		*/
 		inline void DetachParentsAddedByNode(NiPointer<NiAVObject>& a_part, NiNode& a_root)
 		{

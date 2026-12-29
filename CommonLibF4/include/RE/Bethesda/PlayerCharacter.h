@@ -1540,7 +1540,8 @@ namespace RE
 		}
 
 		/**
-		 * Collects the actors of high process whose health or name the HUD may show, by their distance to the player.
+		 * Collects the actors of high process whose health or name the HUD may show: those that the recon scope has marked, and those that
+		 * fight the player within the distance of hostile enemies.
 		 */
 		void FindActorsToDisplayOnTheHUD()
 		{

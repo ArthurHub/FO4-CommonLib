@@ -119,7 +119,8 @@ namespace RE
 			}
 
 			/**
-			 * Writes the functions a stack is in to the script log.
+			 * Writes what a stack is to a log, without its frames: the number, the counts, the state, the type, the return value, whether it
+			 * has a callback and an object to unbind, and the heading of the frames.
 			 */
 			void DumpBaseDebugInfo(BSScript::ErrorLogger& a_logger)
 			{

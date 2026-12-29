@@ -26,7 +26,8 @@ namespace RE
 		virtual ~BSTaskJobber();  // 00
 
 		/**
-		 * Waits until every task that was given to the jobber is done, and does tasks itself meanwhile.
+		 * Puts the tasks that wait into the job lists and submits those, without waiting for their end. Nothing while another thread adds
+		 * to the jobber.
 		 */
 		void Flush()
 		{

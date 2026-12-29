@@ -120,7 +120,7 @@ namespace RE
 		}
 
 		/**
-		 * Adds a fade node that is always tested by itself.
+		 * Adds each shape of a fade node's list by itself, but for those that are switched off there.
 		 */
 		void AddP1FadeNode(BSFadeNode* a_node, CullingJob::SubGroup* a_subGroup)
 		{

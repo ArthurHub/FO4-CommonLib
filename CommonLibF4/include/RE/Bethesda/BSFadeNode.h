@@ -354,12 +354,13 @@ namespace RE
 		}
 
 		/**
-		 * What the fade of one node is computed from: distances, the frame's time. Made on the caller's stack; its fields are not mapped.
+		 * What the fade of one node is computed from: at 00 the place it is seen from, at 0C what the distance is multiplied with. Made on
+		 * the caller's stack; the rest is not mapped.
 		 */
 		struct FadeUpdateData;
 
 		/**
-		 * How visible the node should be at its distance, from 0 to 1.
+		 * How visible the node should be at its distance: 1 or less, and below 0 past its far distance. a_distance gets the distance.
 		 */
 		[[nodiscard]] float ComputeFadeAmount(FadeUpdateData& a_data, float& a_distance)
 		{
@@ -369,7 +370,9 @@ namespace RE
 		}
 
 		/**
-		 * Moves the node's fade towards an amount, by the frame's time. True when it is drawn.
+		 * Moves the fade of a node that is seen towards a_amount, a step for the frame's time, and is true. A node of the type 3 gets
+		 * a_amount at once, and every node one above 1.5, less 2. With 1 the distance decides, once the amount before it has run out a step
+		 * at a time, and the answer is false.
 		 */
 		[[nodiscard]] bool UpdateFadeAmount(float a_amount, FadeUpdateData& a_data)
 		{

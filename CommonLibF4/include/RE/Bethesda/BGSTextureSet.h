@@ -116,7 +116,9 @@ namespace RE
 		}
 
 		/**
-		 * Gives a_geometry's shader property a material made from this data, as F4SE's material swap does (a_swap false).
+		 * Gives a_geometry's shader property a material made from this data, as F4SE's material swap does (a_swap false), and the geometry
+		 * an alpha property if the data needs one. A swap keeps the property's decal flags, and data that is no decal doesn't blend then.
+		 * Nothing for a property without a name.
 		 */
 		void ApplyMaterialData(BSGeometry* a_geometry, bool a_swap)
 		{
@@ -126,7 +128,7 @@ namespace RE
 		}
 
 		/**
-		 * Reads the material file a geometry's shader property names (its root name) and applies it.
+		 * Reads the material file that is the name of a geometry's shader property, and applies it.
 		 */
 		static void LoadAndApplyMaterialData(BSGeometry* a_geometry)
 		{
