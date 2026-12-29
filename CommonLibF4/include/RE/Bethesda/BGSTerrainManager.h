@@ -286,7 +286,7 @@ namespace RE
 		void BuildCellCache(BSScrapArray<TESObjectCELL*>& a_cells)
 		{
 			using func_t = decltype(&BGSTerrainNode::BuildCellCache);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1079398, 2213679) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1079398, 2213679) };  // VR: tested
 			return func(this, a_cells);
 		}
 
@@ -365,7 +365,7 @@ namespace RE
 		void Attach()
 		{
 			using func_t = decltype(&BGSTerrainChunk::Attach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1118335, 2213538) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1118335, 2213538) };  // VR: tested
 			return func(this);
 		}
 
@@ -375,7 +375,7 @@ namespace RE
 		void Detach()
 		{
 			using func_t = decltype(&BGSTerrainChunk::Detach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(824959, 2213540) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(824959, 2213540) };  // VR: tested
 			return func(this);
 		}
 
@@ -405,7 +405,7 @@ namespace RE
 		void Prepare()
 		{
 			using func_t = decltype(&BGSTerrainChunk::Prepare);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1339886, 2213552) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1339886, 2213552) };  // VR: tested
 			return func(this);
 		}
 

@@ -82,7 +82,7 @@ namespace RE
 		void RemoveCellGrass(TESObjectCELL& a_cell)
 		{
 			using func_t = decltype(&BGSGrassManager::RemoveCellGrass);
-			static REL::Relocation<func_t> func{ REL::RelocationID(334567, 2193857) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(334567, 2193857) };  // VR: tested
 			return func(this, a_cell);
 		}
 

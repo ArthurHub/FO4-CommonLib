@@ -202,7 +202,7 @@ namespace RE
 		void DeleteForm(TESForm* a_form)
 		{
 			using func_t = decltype(&BGSSaveLoadGame::DeleteForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(999620, 2227909) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(999620, 2227909) };  // VR: tested
 			return func(this, a_form);
 		}
 
@@ -842,7 +842,7 @@ namespace RE
 		[[nodiscard]] static std::uint32_t SaveInitialData(BGSSaveFormBuffer* a_buffer, TESForm* a_form, std::uint32_t a_changes)
 		{
 			using func_t = decltype(&BGSSaveLoadInitialData::SaveInitialData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(662910, 2228015) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(662910, 2228015) };  // VR: tested
 			return func(a_buffer, a_form, a_changes);
 		}
 	};

@@ -239,7 +239,7 @@ namespace RE
 		inline void CreateHeadHelper(TESNPC* a_npc, NiPointer<BSFaceGenNiNode>& a_head, void* a_handle, bool a_unk4, bool a_unk5, void* a_unk6)
 		{
 			using func_t = decltype(&CreateHeadHelper);
-			static REL::Relocation<func_t> func{ REL::RelocationID(159356, 2209355) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(159356, 2209355) };  // VR: tested
 			return func(a_npc, a_head, a_handle, a_unk4, a_unk5, a_unk6);
 		}
 
@@ -280,7 +280,7 @@ namespace RE
 		[[nodiscard]] inline bool BuildHeadNodeForNPC(TESNPC* a_npc, NiPointer<BSFaceGenNiNode>& a_head, ModelDBHandle& a_handle)
 		{
 			using func_t = decltype(&BuildHeadNodeForNPC);
-			static REL::Relocation<func_t> func{ REL::RelocationID(615787, 2209533) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(615787, 2209533) };  // VR: tested
 			return func(a_npc, a_head, a_handle);
 		}
 

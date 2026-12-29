@@ -54,7 +54,7 @@ namespace RE
 		[[nodiscard]] NavMeshObstacleCoverManager* ctor()
 		{
 			using func_t = decltype(&NavMeshObstacleCoverManager::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(463901, 2196118, 0x26CBA0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(463901, 2196118, 0x26CBA0) };  // VR: tested
 			return func(this);
 		}
 

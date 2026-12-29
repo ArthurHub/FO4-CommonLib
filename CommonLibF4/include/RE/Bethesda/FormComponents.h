@@ -1213,7 +1213,7 @@ namespace RE
 		void DamageObject(TESObjectREFR* a_ref, float a_damage, bool a_selfDamage)
 		{
 			using func_t = void (*)(BGSDestructibleObjectForm*, TESObjectREFR*, float, bool);
-			static REL::Relocation<func_t> func{ REL::VariantID(210663, 2192675, 0x141210) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(210663, 2192675, 0x141210) };  // VR: tested
 			return func(this, a_ref, a_damage, a_selfDamage);
 		}
 
@@ -2556,7 +2556,7 @@ namespace RE
 		void CalcTemplateForRef(TESObjectREFR* a_ref, bool a_skipInit)
 		{
 			using func_t = decltype(&TESActorBaseData::CalcTemplateForRef);
-			static REL::Relocation<func_t> func{ REL::RelocationID(382446, 2192884) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(382446, 2192884) };  // VR: tested
 			return func(this, a_ref, a_skipInit);
 		}
 
@@ -2696,7 +2696,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&TESAIForm::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(780477, 2192962) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(780477, 2192962) };  // VR: tested
 			return func(this, a_buffer);
 		}
 

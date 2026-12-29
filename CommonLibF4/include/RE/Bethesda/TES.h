@@ -296,7 +296,7 @@ namespace RE
 		void SetWorldSpace(TESWorldSpace* a_world, bool a_initPositionVars)
 		{
 			using func_t = decltype(&TES::SetWorldSpace);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1217659, 2192046) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1217659, 2192046) };  // VR: tested
 			return func(this, a_world, a_initPositionVars);
 		}
 
@@ -418,7 +418,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetMaterialType(const NiPoint3& a_position)
 		{
 			using func_t = decltype(&TES::GetMaterialType);
-			static REL::Relocation<func_t> func{ REL::RelocationID(480596, 2192081) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(480596, 2192081) };  // VR: tested
 			return func(this, a_position);
 		}
 
@@ -472,7 +472,7 @@ namespace RE
 		void LoadInterior(TESObjectCELL* a_cell, const NiPoint3* a_position)
 		{
 			using func_t = decltype(&TES::LoadInterior);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1096651, 2192047) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1096651, 2192047) };  // VR: tested
 			return func(this, a_cell, a_position);
 		}
 
@@ -482,7 +482,7 @@ namespace RE
 		void LeaveInterior(const NiPoint3* a_position)
 		{
 			using func_t = decltype(&TES::LeaveInterior);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1386854, 2192048) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1386854, 2192048) };  // VR: tested
 			return func(this, a_position);
 		}
 
@@ -501,7 +501,7 @@ namespace RE
 		void HandleQueuedLoadedAreaShift()
 		{
 			using func_t = decltype(&TES::HandleQueuedLoadedAreaShift);
-			static REL::Relocation<func_t> func{ REL::VariantID(431181, 2192025, 0xF5DE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(431181, 2192025, 0xF5DE0) };  // VR: tested
 			return func(this);
 		}
 

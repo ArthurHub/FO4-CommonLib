@@ -964,7 +964,7 @@ namespace RE
 		NiNode* AttachSkinnedObject(NiNode* a_objectRoot, NiNode* a_parent, BIPED_OBJECT a_bipedObject, bool a_firstPerson)
 		{
 			using func_t = decltype(&BipedAnim::AttachSkinnedObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1575810, 2194388) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1575810, 2194388) };  // VR: tested
 			return func(this, a_objectRoot, a_parent, a_bipedObject, a_firstPerson);
 		}
 
@@ -3044,7 +3044,7 @@ namespace RE
 		void DamageObject(float a_damage, bool a_selfDamage)
 		{
 			using func_t = decltype(&TESObjectREFR::DamageObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(771685, 2200750) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(771685, 2200750) };  // VR: tested
 			return func(this, a_damage, a_selfDamage);
 		}
 
@@ -3123,7 +3123,7 @@ namespace RE
 		void AddWaterRefToWaterSystem()
 		{
 			using func_t = decltype(&TESObjectREFR::AddWaterRefToWaterSystem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1524174, 2201187) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1524174, 2201187) };  // VR: tested
 			return func(this);
 		}
 
@@ -3223,7 +3223,7 @@ namespace RE
 		void Set3DVerySimple(NiAVObject* a_object)
 		{
 			using func_t = decltype(&TESObjectREFR::Set3DVerySimple);
-			static REL::Relocation<func_t> func{ REL::RelocationID(678342, 2201057) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(678342, 2201057) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -3436,7 +3436,7 @@ namespace RE
 		void AddObjectsAsLeveledItem(BSScrapArray<CALCED_OBJECT>& a_objects, std::int32_t a_leveledItemID, BGSOutfit* a_outfit)
 		{
 			using func_t = decltype(&TESObjectREFR::AddObjectsAsLeveledItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(44391, 2200957) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(44391, 2200957) };  // VR: tested
 			return func(this, a_objects, a_leveledItemID, a_outfit);
 		}
 
@@ -3512,7 +3512,7 @@ namespace RE
 		void SetDismembered(BGSBodyPartDefs::LIMB_ENUM a_limb, BGSObjectInstance& a_weapon, BGSBodyPartDefs::CAUSE_OF_DEATH a_cause, BGSBodyPartDefs::LIMB_ENUM a_lastHitLimb, bool a_explode, BSFixedString& a_severRoot, float a_offset)
 		{
 			using func_t = decltype(&TESObjectREFR::SetDismembered);
-			static REL::Relocation<func_t> func{ REL::RelocationID(706134, 2201103) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(706134, 2201103) };  // VR: tested
 			return func(this, a_limb, a_weapon, a_cause, a_lastHitLimb, a_explode, a_severRoot, a_offset);
 		}
 
@@ -3832,7 +3832,7 @@ namespace RE
 		bool CheckInit3D()
 		{
 			using func_t = decltype(&Explosion::CheckInit3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1166533, 2236681) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1166533, 2236681) };  // VR: tested
 			return func(this);
 		}
 
@@ -3842,7 +3842,7 @@ namespace RE
 		void ApplyImpactDecals()
 		{
 			using func_t = decltype(&Explosion::ApplyImpactDecals);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1540997, 2236666) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1540997, 2236666) };  // VR: tested
 			return func(this);
 		}
 
@@ -3852,7 +3852,7 @@ namespace RE
 		void CreateLight()
 		{
 			using func_t = decltype(&Explosion::CreateLight);
-			static REL::Relocation<func_t> func{ REL::VariantID(360666, 2236672, 0x1034440) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(360666, 2236672, 0x1034440) };  // VR: tested
 			return func(this);
 		}
 
@@ -3873,7 +3873,7 @@ namespace RE
 		[[nodiscard]] static Explosion* SpawnExplosion(SpawnExplosionData& a_data)
 		{
 			using func_t = decltype(&Explosion::SpawnExplosion);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1013178, 2236642) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1013178, 2236642) };  // VR: tested
 			return func(a_data);
 		}
 

@@ -52,7 +52,7 @@ namespace RE
 		void addClothInstance(hclClothInstance* a_instance)
 		{
 			using func_t = decltype(&hclWorld::addClothInstance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(301316, 2278747) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(301316, 2278747) };  // VR: tested
 			return func(this, a_instance);
 		}
 

@@ -1495,7 +1495,7 @@ namespace RE
 		void UpdateHomingTargetActor()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateHomingTargetActor);
-			static REL::Relocation<func_t> func{ REL::VariantID(689133, 2233941, 0xF7A600) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(689133, 2233941, 0xF7A600) };  // VR: tested
 			return func(this);
 		}
 
@@ -1515,7 +1515,7 @@ namespace RE
 		void UpdateCamera()
 		{
 			using func_t = decltype(&PlayerCharacter::UpdateCamera);
-			static REL::Relocation<func_t> func{ REL::VariantID(775548, 2232922, 0xF07720) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(775548, 2232922, 0xF07720) };  // VR: tested
 			return func(this);
 		}
 

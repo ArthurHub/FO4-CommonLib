@@ -1411,7 +1411,7 @@ namespace RE
 		void IntegrateStep(BSTArray<NiPointer<bhkNPCollisionObject>>* a_deferredReleaseColObjs)
 		{
 			using func_t = decltype(&bhkCharacterController::IntegrateStep);
-			static REL::Relocation<func_t> func{ REL::RelocationID(184333, 2278243, 184333, 4492556) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(184333, 2278243, 184333, 4492556) };  // VR: tested
 			return func(this, a_deferredReleaseColObjs);
 		}
 

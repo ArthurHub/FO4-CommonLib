@@ -257,7 +257,7 @@ namespace RE
 		[[nodiscard]] BGSMaterialType* GetMaterialAtImpact(TESObjectREFR* a_hit, const NiPoint3& a_position, CFilter a_filter, hknpBodyId a_body, std::uint32_t a_shapeKey, NiNode* a_node, BGSBodyPartDefs::LIMB_ENUM a_limb)
 		{
 			using func_t = decltype(&Projectile::GetMaterialAtImpact);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1176004, 2237041) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1176004, 2237041) };  // VR: tested
 			return func(this, a_hit, a_position, a_filter, a_body, a_shapeKey, a_node, a_limb);
 		}
 
@@ -303,7 +303,7 @@ namespace RE
 		[[nodiscard]] static NiAVObject* PickSceneGraph(NiAVObject* a_root, const NiPoint3& a_from, const NiPoint3& a_direction, float& a_length, bool a_ignoreHead)
 		{
 			using func_t = decltype(&Projectile::PickSceneGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(862306, 2237016) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(862306, 2237016) };  // VR: tested
 			return func(a_root, a_from, a_direction, a_length, a_ignoreHead);
 		}
 

@@ -216,7 +216,7 @@ namespace RE
 		void Preload()
 		{
 			using func_t = decltype(&MagicItem::Preload);
-			static REL::Relocation<func_t> func{ REL::RelocationID(68426, 2189833) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(68426, 2189833) };  // VR: tested
 			return func(this);
 		}
 

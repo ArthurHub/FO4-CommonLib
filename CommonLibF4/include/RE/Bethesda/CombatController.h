@@ -232,7 +232,7 @@ namespace RE
 		[[nodiscard]] bool StartFiring()
 		{
 			using func_t = decltype(&CombatBehaviorContextGun::StartFiring);
-			static REL::Relocation<func_t> func{ REL::RelocationID(853454, 2216142) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(853454, 2216142) };  // VR: tested
 			return func(this);
 		}
 
@@ -409,7 +409,7 @@ namespace RE
 		void UpdateTarget()
 		{
 			using func_t = decltype(&CombatController::UpdateTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(62393, 2216403) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(62393, 2216403) };  // VR: tested
 			return func(this);
 		}
 
@@ -531,14 +531,14 @@ namespace RE
 		void AddViewController(CombatViewController* a_controller)
 		{
 			using func_t = decltype(&CombatController::AddViewController);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1138755, 2216433) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1138755, 2216433) };  // VR: tested
 			return func(this, a_controller);
 		}
 
 		void AddCombatObject(CombatObject* a_object)
 		{
 			using func_t = decltype(&CombatController::AddCombatObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1415304, 2216442) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1415304, 2216442) };  // VR: tested
 			return func(this, a_object);
 		}
 
@@ -688,7 +688,7 @@ namespace RE
 		[[nodiscard]] CombatController* ctor(Actor* a_actor, CombatGroup* a_group)
 		{
 			using func_t = decltype(&CombatController::ctor);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1352385, 2216378) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1352385, 2216378) };  // VR: tested
 			return func(this, a_actor, a_group);
 		}
 
@@ -729,7 +729,7 @@ namespace RE
 		void UpdatePackageData(TESPackage* a_package)
 		{
 			using func_t = decltype(&CombatController::UpdatePackageData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(445888, 2216408) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(445888, 2216408) };  // VR: tested
 			return func(this, a_package);
 		}
 
@@ -894,7 +894,7 @@ namespace RE
 		[[nodiscard]] bool AddRangedWeapon(BGSObjectInstance& a_weapon, TESAmmo* a_ammo)
 		{
 			using func_t = decltype(&CombatInventory::AddRangedWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(179476, 2238360) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(179476, 2238360) };  // VR: tested
 			return func(this, a_weapon, a_ammo);
 		}
 

@@ -124,7 +124,7 @@ namespace RE
 		void RestoreConstraints(hknpWorld& a_world, float a_duration)
 		{
 			using func_t = decltype(&hknpEaseConstraintsAction::RestoreConstraints);
-			static REL::Relocation<func_t> func{ REL::RelocationID(893490, 2260680) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(893490, 2260680) };  // VR: tested
 			return func(this, a_world, a_duration);
 		}
 

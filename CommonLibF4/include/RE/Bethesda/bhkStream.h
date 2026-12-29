@@ -28,7 +28,7 @@ namespace RE
 		static std::uint32_t LoadBinary(NiStream& a_stream, void*& a_object, const hkClass& a_class)
 		{
 			using func_t = decltype(&bhkStream::LoadBinary);
-			static REL::Relocation<func_t> func{ REL::VariantID(928590, 2278474, 0x1E42F10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(928590, 2278474, 0x1E42F10) };  // VR: tested
 			return func(a_stream, a_object, a_class);
 		}
 

@@ -207,7 +207,7 @@ namespace RE
 		void Update(float a_delta)
 		{
 			using func_t = decltype(&Sky::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1322941, 2208846) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1322941, 2208846) };  // VR: tested
 			return func(this, a_delta);
 		}
 
@@ -234,7 +234,7 @@ namespace RE
 		void SetWetnessEnvMap(const BSFixedString& a_path)
 		{
 			using func_t = decltype(&Sky::SetWetnessEnvMap);
-			static REL::Relocation<func_t> func{ REL::VariantID(1529608, 2208837, 0x6399C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1529608, 2208837, 0x6399C0) };  // VR: tested
 			return func(this, a_path);
 		}
 

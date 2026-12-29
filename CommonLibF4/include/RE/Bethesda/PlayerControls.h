@@ -381,12 +381,14 @@ namespace RE
 		}
 
 		/**
-		 * Starts a power attack when the button has been held long enough, and again after each further delay.
+		 * Starts a power attack when the button has been held long enough, and again after each further delay. Only between a press and
+		 * its release: both delays are null before the first press, and with checkForPowerAttack at kNone the action it asks for is
+		 * past the last default object, which can crash.
 		 */
 		void HandlePowerAttacks(float a_heldSeconds)
 		{
 			using func_t = decltype(&AttackBlockHandler::HandlePowerAttacks);
-			static REL::Relocation<func_t> func{ REL::VariantID(659734, 2234895, 0xFCB060) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(659734, 2234895, 0xFCB060) };  // VR: tested
 			return func(this, a_heldSeconds);
 		}
 

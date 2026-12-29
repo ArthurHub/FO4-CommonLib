@@ -2353,7 +2353,7 @@ namespace RE
 		[[nodiscard]] BSPathingLocation MakePathingLocationInCell(const NiPoint3& a_position, TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&Pathing::MakePathingLocationInCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(595941, 2212579) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(595941, 2212579) };  // VR: tested
 			return func(this, a_position, a_cell);
 		}
 
@@ -2363,7 +2363,7 @@ namespace RE
 		[[nodiscard]] bool GetPathingCell(const TESObjectREFR* a_ref, BSTSmartPointer<BSPathingCell>& a_cell)
 		{
 			using func_t = decltype(&Pathing::GetPathingCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(239739, 2212624) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(239739, 2212624) };  // VR: tested
 			return func(this, a_ref, a_cell);
 		}
 

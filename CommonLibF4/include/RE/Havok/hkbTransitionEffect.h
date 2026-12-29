@@ -96,7 +96,7 @@ namespace RE
 		void Update(const hkbContext& a_context, float a_timestep) override  // 08
 		{
 			using func_t = void (*)(hkbBlendingTransitionEffect*, const hkbContext&, float);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1547691, 2282534) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1547691, 2282534) };  // VR: tested
 			return func(this, a_context, a_timestep);
 		}
 

@@ -387,7 +387,7 @@ namespace RE
 		[[nodiscard]] Actor* FindTargetNearLocation(const BGSWorldLocation& a_location, float a_radius, bool a_knownOnly)
 		{
 			using func_t = decltype(&CombatGroup::FindTargetNearLocation);
-			static REL::Relocation<func_t> func{ REL::RelocationID(589410, 2238158) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(589410, 2238158) };  // VR: tested
 			return func(this, a_location, a_radius, a_knownOnly);
 		}
 
@@ -428,7 +428,7 @@ namespace RE
 		void StartSearch()
 		{
 			using func_t = decltype(&CombatGroup::StartSearch);
-			static REL::Relocation<func_t> func{ REL::RelocationID(760732, 2238189) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(760732, 2238189) };  // VR: tested
 			return func(this);
 		}
 
@@ -480,7 +480,7 @@ namespace RE
 		[[nodiscard]] bool CheckSplitGroupForTarget(Actor& a_target)
 		{
 			using func_t = decltype(&CombatGroup::CheckSplitGroupForTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(693266, 2238110) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(693266, 2238110) };  // VR: tested
 			return func(this, a_target);
 		}
 

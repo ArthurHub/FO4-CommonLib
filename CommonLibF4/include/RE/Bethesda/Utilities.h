@@ -291,7 +291,7 @@ namespace RE
 		[[nodiscard]] bool RetrieveSubGraphData(std::uint32_t a_race, const SubgraphIdentifier& a_subgraph, BSFixedString& a_behavior, BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& a_paths)
 		{
 			using func_t = decltype(&BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1291992, 2188860) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1291992, 2188860) };  // VR: tested
 			return func(this, a_race, a_subgraph, a_behavior, a_paths);
 		}
 

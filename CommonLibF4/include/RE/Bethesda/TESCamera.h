@@ -728,7 +728,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&PlayerCamera::SaveGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(168565, 2248411, 0x12CEEF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(168565, 2248411, 0x12CEEF0) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -740,7 +740,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&PlayerCamera::LoadGame);
-			static REL::Relocation<func_t> func{ REL::VariantID(617926, 2248412, 0x12CF4E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(617926, 2248412, 0x12CF4E0) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -763,7 +763,7 @@ namespace RE
 		void MovePhysicsBodyToWorld(TESObjectCELL* a_oldCell, TESObjectCELL* a_newCell)
 		{
 			using func_t = decltype(&PlayerCamera::MovePhysicsBodyToWorld);
-			static REL::Relocation<func_t> func{ REL::VariantID(758667, 2248395, 0x12CE290) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(758667, 2248395, 0x12CE290) };  // VR: tested
 			return func(this, a_oldCell, a_newCell);
 		}
 

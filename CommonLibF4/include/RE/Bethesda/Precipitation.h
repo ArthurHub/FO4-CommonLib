@@ -45,7 +45,7 @@ namespace RE
 		void FlushAll()
 		{
 			using func_t = decltype(&Precipitation::FlushAll);
-			static REL::Relocation<func_t> func{ REL::RelocationID(258883, 2208821) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(258883, 2208821) };  // VR: tested
 			return func(this);
 		}
 

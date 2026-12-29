@@ -4753,7 +4753,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&ExtraDataList::SaveGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(605470, 2190663) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(605470, 2190663) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -4965,7 +4965,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&ExtraDataList::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(516776, 2190664) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(516776, 2190664) };  // VR: tested
 			return func(this, a_buffer);
 		}
 

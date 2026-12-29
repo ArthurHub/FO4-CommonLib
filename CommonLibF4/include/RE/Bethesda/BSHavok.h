@@ -521,7 +521,7 @@ namespace RE
 		static bool UpdatePosition(NiAVObject* a_object, bool a_recurse, bool a_always)
 		{
 			using func_t = decltype(&bhkWorld::UpdatePosition);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1580552, 2277724) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1580552, 2277724) };  // VR: tested
 			return func(a_object, a_recurse, a_always);
 		}
 
@@ -820,7 +820,7 @@ namespace RE
 		[[nodiscard]] inline NiAVObject* GetClosestBipedAVObject(NiAVObject* a_root, const hkSphere& a_sphere, bool a_ignoreHead)
 		{
 			using func_t = decltype(&GetClosestBipedAVObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(840641, 2208700) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(840641, 2208700) };  // VR: tested
 			return func(a_root, a_sphere, a_ignoreHead);
 		}
 	}

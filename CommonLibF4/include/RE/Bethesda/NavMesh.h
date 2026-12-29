@@ -352,7 +352,7 @@ namespace RE
 		void Read(BSPathingStreamRead& a_src)
 		{
 			using func_t = decltype(&BSNavmeshGrid::Read);
-			static REL::Relocation<func_t> func{ REL::RelocationID(456726, 2302219) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(456726, 2302219) };  // VR: tested
 			return func(this, a_src);
 		}
 

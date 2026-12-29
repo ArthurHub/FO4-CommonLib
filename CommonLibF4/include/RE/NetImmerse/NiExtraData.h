@@ -246,7 +246,7 @@ namespace RE
 		void SetWorld(hclBSWorld* a_world)
 		{
 			using func_t = decltype(&BSClothExtraData::SetWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(19064, 2278307) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(19064, 2278307) };  // VR: tested
 			return func(this, a_world);
 		}
 
@@ -268,7 +268,7 @@ namespace RE
 		bool CreateInstance(NiAVObject& a_object, const NiTransform& a_world, NiAVObject* a_skeleton)
 		{
 			using func_t = decltype(&BSClothExtraData::CreateInstance);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1470471, 2278305) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1470471, 2278305) };  // VR: tested
 			return func(this, a_object, a_world, a_skeleton);
 		}
 
@@ -314,7 +314,7 @@ namespace RE
 		[[nodiscard]] bool Update(float a_delta, bool a_blink)
 		{
 			using func_t = decltype(&BSFaceGenAnimationData::Update);
-			static REL::Relocation<func_t> func{ REL::RelocationID(3139, 2209139) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(3139, 2209139) };  // VR: tested
 			return func(this, a_delta, a_blink);
 		}
 

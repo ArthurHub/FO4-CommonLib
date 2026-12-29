@@ -143,7 +143,7 @@ namespace RE
 		void AttachToWorld(NiNode* a_root, std::uint32_t a_x, std::uint32_t a_y)
 		{
 			using func_t = decltype(&GridCellArray::AttachToWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1154471, 2194581) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1154471, 2194581) };  // VR: tested
 			return func(this, a_root, a_x, a_y);
 		}
 
@@ -216,7 +216,7 @@ namespace RE
 		void AttachAllLand3D()
 		{
 			using func_t = decltype(&GridCellArray::AttachAllLand3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1354567, 2194578) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1354567, 2194578) };  // VR: tested
 			return func(this);
 		}
 

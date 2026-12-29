@@ -87,7 +87,7 @@ namespace RE
 			void SetMenuState(MenuStateIndex a_state)
 			{
 				using func_t = decltype(&VatsMenuObj::SetMenuState);
-				static REL::Relocation<func_t> func{ REL::VariantID(1368828, 2224745, 0xBEE780) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1368828, 2224745, 0xBEE780) };  // VR: tested
 				return func(this, a_state);
 			}
 
@@ -97,7 +97,7 @@ namespace RE
 			void SelectPart(std::uint32_t a_index)
 			{
 				using func_t = decltype(&VatsMenuObj::SelectPart);
-				static REL::Relocation<func_t> func{ REL::VariantID(1376525, 2224746, 0xBEEBA0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1376525, 2224746, 0xBEEBA0) };  // VR: tested
 				return func(this, a_index);
 			}
 

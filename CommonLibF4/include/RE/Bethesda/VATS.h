@@ -266,7 +266,7 @@ namespace RE
 		void SetMode(VATS_MODE_ENUM a_mode)
 		{
 			using func_t = decltype(&VATS::SetMode);
-			static REL::Relocation<func_t> func{ REL::VariantID(602086, 2237182, 0x1064F60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(602086, 2237182, 0x1064F60) };  // VR: tested
 			return func(this, a_mode);
 		}
 

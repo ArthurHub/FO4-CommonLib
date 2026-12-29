@@ -320,7 +320,7 @@ namespace RE
 		bool AddCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESWorldSpace::AddCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(707641, 2202891) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(707641, 2202891) };  // VR: tested
 			return func(this, a_cell);
 		}
 
@@ -351,7 +351,7 @@ namespace RE
 		void ClearPortalGraph()
 		{
 			using func_t = decltype(&TESWorldSpace::ClearPortalGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(621725, 2202900) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(621725, 2202900) };  // VR: tested
 			return func(this);
 		}
 
@@ -361,7 +361,7 @@ namespace RE
 		void CreatePortalGraph()
 		{
 			using func_t = decltype(&TESWorldSpace::CreatePortalGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1367344, 2202899) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367344, 2202899) };  // VR: tested
 			return func(this);
 		}
 
@@ -401,7 +401,7 @@ namespace RE
 		void ReleaseCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESWorldSpace::ReleaseCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(773166, 2202892) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(773166, 2202892) };  // VR: tested
 			return func(this, a_cell);
 		}
 
@@ -649,7 +649,7 @@ namespace RE
 		void RemoveFromPersistentRefData(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESWorldSpace::RemoveFromPersistentRefData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(539297, 2202906) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(539297, 2202906) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -670,7 +670,7 @@ namespace RE
 		void AssignPersistentRefsToCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESWorldSpace::AssignPersistentRefsToCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(190856, 2202915) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(190856, 2202915) };  // VR: tested
 			return func(this, a_cell);
 		}
 
@@ -752,7 +752,7 @@ namespace RE
 		void LoadLowResMaxHeightData()
 		{
 			using func_t = decltype(&TESWorldSpace::LoadLowResMaxHeightData);
-			static REL::Relocation<func_t> func{ REL::VariantID(181666, 2202929, 0x480290) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(181666, 2202929, 0x480290) };  // VR: tested
 			return func(this);
 		}
 

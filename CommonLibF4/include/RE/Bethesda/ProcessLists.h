@@ -162,7 +162,7 @@ namespace RE
 		void UpdateClothLOD(Actor& a_actor, float a_distanceSquared, float a_invThreadCount, std::uint32_t& a_count, float& a_timing)
 		{
 			using func_t = decltype(&ProcessLists::UpdateClothLOD);
-			static REL::Relocation<func_t> func{ REL::RelocationID(440241, 2234079) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(440241, 2234079) };  // VR: tested
 			return func(this, a_actor, a_distanceSquared, a_invThreadCount, a_count, a_timing);
 		}
 

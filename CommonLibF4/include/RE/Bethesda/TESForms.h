@@ -2728,7 +2728,7 @@ namespace RE
 		void UpdateAllRefsLoaded()
 		{
 			using func_t = decltype(&TESObjectCELL::UpdateAllRefsLoaded);
-			static REL::Relocation<func_t> func{ REL::RelocationID(374552, 2200415) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(374552, 2200415) };  // VR: tested
 			return func(this);
 		}
 
@@ -2866,7 +2866,7 @@ namespace RE
 		void AttachToWorld(NiNode* a_root)
 		{
 			using func_t = decltype(&TESObjectCELL::AttachToWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1105920, 2200231) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1105920, 2200231) };  // VR: tested
 			return func(this, a_root);
 		}
 
@@ -2876,7 +2876,7 @@ namespace RE
 		void CreateCellData()
 		{
 			using func_t = decltype(&TESObjectCELL::CreateCellData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(917757, 2200190) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(917757, 2200190) };  // VR: tested
 			return func(this);
 		}
 
@@ -2896,7 +2896,7 @@ namespace RE
 		void DecQueuedDistantRefCount(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESObjectCELL::DecQueuedDistantRefCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(865141, 2200424) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(865141, 2200424) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -3018,7 +3018,7 @@ namespace RE
 		void Detach(bool a_detachHavok, bool a_duringCellUnload)
 		{
 			using func_t = decltype(&TESObjectCELL::Detach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1226169, 2200400) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1226169, 2200400) };  // VR: tested
 			return func(this, a_detachHavok, a_duringCellUnload);
 		}
 
@@ -3138,7 +3138,7 @@ namespace RE
 		void IncQueuedDistantRefCount(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&TESObjectCELL::IncQueuedDistantRefCount);
-			static REL::Relocation<func_t> func{ REL::RelocationID(519873, 2200423) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(519873, 2200423) };  // VR: tested
 			return func(this, a_ref);
 		}
 
@@ -3148,7 +3148,7 @@ namespace RE
 		void LoadAndAttachVisibilityData()
 		{
 			using func_t = decltype(&TESObjectCELL::LoadAndAttachVisibilityData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(558001, 2200383) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(558001, 2200383) };  // VR: tested
 			return func(this);
 		}
 
@@ -3159,7 +3159,7 @@ namespace RE
 		static bhkWorld* CreateWorld(const NiPoint3& a_center, TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESObjectCELL::CreateWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(21152, 2200459) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(21152, 2200459) };  // VR: tested
 			return func(a_center, a_cell);
 		}
 
@@ -3171,7 +3171,7 @@ namespace RE
 		static void MoveExteriorWorld(const NiPoint3& a_point)
 		{
 			using func_t = decltype(&TESObjectCELL::MoveExteriorWorld);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1123706, 2200460) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1123706, 2200460) };  // VR: tested
 			return func(a_point);
 		}
 
@@ -3198,7 +3198,7 @@ namespace RE
 		[[nodiscard]] bool HasPrecomputedVisibilityData() const
 		{
 			using func_t = decltype(&TESObjectCELL::HasPrecomputedVisibilityData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(475448, 2200436) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(475448, 2200436) };  // VR: tested
 			return func(this);
 		}
 
@@ -3250,7 +3250,7 @@ namespace RE
 		[[nodiscard]] bool LoadAllTempData()
 		{
 			using func_t = decltype(&TESObjectCELL::LoadAllTempData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(657440, 2200376) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(657440, 2200376) };  // VR: tested
 			return func(this);
 		}
 
@@ -3300,7 +3300,7 @@ namespace RE
 		void ClearReference3D()
 		{
 			using func_t = decltype(&TESObjectCELL::ClearReference3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1084894, 2200327) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1084894, 2200327) };  // VR: tested
 			return func(this);
 		}
 
@@ -3342,7 +3342,7 @@ namespace RE
 		void PerformCellNodeAttach(TESObjectREFR* a_ref, NiNode* a_parent, bool a_testMultiBounds)
 		{
 			using func_t = decltype(&TESObjectCELL::PerformCellNodeAttach);
-			static REL::Relocation<func_t> func{ REL::VariantID(90562, 2200656, 0x3CB870) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(90562, 2200656, 0x3CB870) };  // VR: tested
 			return func(this, a_ref, a_parent, a_testMultiBounds);
 		}
 
@@ -3515,7 +3515,7 @@ namespace RE
 		void Attach3D(bool a_createPhysics)
 		{
 			using func_t = decltype(&TESObjectLAND::Attach3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(40873, 2200047) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(40873, 2200047) };  // VR: tested
 			return func(this, a_createPhysics);
 		}
 

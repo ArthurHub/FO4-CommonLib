@@ -1011,7 +1011,7 @@ namespace RE
 		void PreCollide(const hknpStepInput& a_input)
 		{
 			using func_t = decltype(&hknpWorld::PreCollide);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1492137, 2255741) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1492137, 2255741) };  // VR: tested
 			return func(this, a_input);
 		}
 
@@ -1257,7 +1257,7 @@ namespace RE
 		void GenerateCollideTasks(const hknpStepInput& a_input, hkTaskGraph* a_graph, hknpSolverData*& a_solverData)
 		{
 			using func_t = decltype(&hknpWorld::GenerateCollideTasks);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1101628, 2255674) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1101628, 2255674) };  // VR: tested
 			return func(this, a_input, a_graph, a_solverData);
 		}
 
@@ -1268,7 +1268,7 @@ namespace RE
 		void GenerateSolveTasks(hknpSolverData*& a_solverData, hkTaskGraph* a_graph)
 		{
 			using func_t = decltype(&hknpWorld::GenerateSolveTasks);
-			static REL::Relocation<func_t> func{ REL::RelocationID(635523, 2255675) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(635523, 2255675) };  // VR: tested
 			return func(this, a_solverData, a_graph);
 		}
 

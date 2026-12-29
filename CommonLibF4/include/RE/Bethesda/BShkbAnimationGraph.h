@@ -435,7 +435,7 @@ namespace RE
 	inline void AddStateMachineTemplateToMap(BSTHashMap<std::uint16_t, hkbStateMachine*>& a_templates, hkPointerMap<std::uint16_t, hkbStateMachine*>& a_map)
 	{
 		using func_t = decltype(&AddStateMachineTemplateToMap);
-		static REL::Relocation<func_t> func{ REL::RelocationID(1160523, 2257984) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::RelocationID(1160523, 2257984) };  // VR: tested
 		return func(a_templates, a_map);
 	}
 

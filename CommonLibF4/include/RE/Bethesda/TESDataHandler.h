@@ -327,7 +327,7 @@ namespace RE
 		void FindAndInsertFiles(const char* a_folder)
 		{
 			using func_t = decltype(&TESDataHandler::FindAndInsertFiles);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1258854, 2192315) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1258854, 2192315) };  // VR: tested
 			return func(this, a_folder);
 		}
 
@@ -338,7 +338,7 @@ namespace RE
 		bool ConstructObjectList(TESFile* a_file, bool a_firstFile)
 		{
 			using func_t = decltype(&TESDataHandler::ConstructObjectList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1043280, 2192326) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1043280, 2192326) };  // VR: tested
 			return func(this, a_file, a_firstFile);
 		}
 
@@ -682,7 +682,7 @@ namespace RE
 		void InitAllForms()
 		{
 			using func_t = decltype(&TESDataHandler::InitAllForms);
-			static REL::Relocation<func_t> func{ REL::RelocationID(189223, 2192344) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(189223, 2192344) };  // VR: tested
 			return func(this);
 		}
 
