@@ -28,7 +28,7 @@ namespace RE::Scaleform::Render
 		void SetMatrix(const Matrix2F& a_matrix)
 		{
 			using func_t = decltype(&TreeNode::SetMatrix);
-			static REL::Relocation<func_t> func{ REL::RelocationID(296525, 2290678) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(296525, 2290678) };  // VR: tested
 			return func(this, a_matrix);
 		}
 
@@ -55,7 +55,7 @@ namespace RE::Scaleform::Render
 		bool Insert(std::size_t a_index, TreeNode* a_node)
 		{
 			using func_t = decltype(&TreeContainer::Insert);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1366481, 2290665) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1366481, 2290665) };  // VR: tested
 			return func(this, a_index, a_node);
 		}
 
@@ -91,7 +91,7 @@ namespace RE::Scaleform::Render
 		void SetViewport(const Viewport& a_viewport)
 		{
 			using func_t = decltype(&TreeRoot::SetViewport);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1530610, 2290685) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1530610, 2290685) };  // VR: tested
 			return func(this, a_viewport);
 		}
 	};

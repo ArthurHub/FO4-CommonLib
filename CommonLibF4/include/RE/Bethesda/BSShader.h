@@ -121,7 +121,7 @@ namespace RE
 		[[nodiscard]] bool BeginTechniqueVR(std::uint32_t a_vertexShader, std::uint32_t a_hullShader, std::uint32_t a_domainShader, std::uint32_t a_pixelShader, BSShaderUtil::SceneRenderState* a_state)
 		{
 			using func_t = decltype(&BSShader::BeginTechniqueVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2814BE0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x2814BE0) };  // VR: tested
 			return func(this, a_vertexShader, a_hullShader, a_domainShader, a_pixelShader, a_state);
 		}
 

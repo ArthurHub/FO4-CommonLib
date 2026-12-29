@@ -494,7 +494,7 @@ namespace RE
 		[[nodiscard]] bool SetDependenciesChecked()
 		{
 			using func_t = decltype(&TESFile::SetDependenciesChecked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(702680, 2192511) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(702680, 2192511) };  // VR: tested
 			return func(this);
 		}
 

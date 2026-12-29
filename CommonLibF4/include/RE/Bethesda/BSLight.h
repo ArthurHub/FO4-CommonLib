@@ -102,7 +102,7 @@ namespace RE
 		void AddFadeNodeLocked(BSFadeNode* a_node)
 		{
 			using func_t = decltype(&BSLight::AddFadeNodeLocked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1210164, 2318420) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210164, 2318420) };  // VR: tested
 			return func(this, a_node);
 		}
 
@@ -175,7 +175,7 @@ namespace RE
 		void UpdateGoboProjection()
 		{
 			using func_t = decltype(&BSLight::UpdateGoboProjection);
-			static REL::Relocation<func_t> func{ REL::VariantID(920980, 2318438, 0x286FC30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(920980, 2318438, 0x286FC30) };  // VR: tested
 			return func(this);
 		}
 
@@ -363,7 +363,7 @@ namespace RE
 		[[nodiscard]] BSShadowLight* ctor()
 		{
 			using func_t = decltype(&BSShadowLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(162780, 2319304, 0x2931240) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(162780, 2319304, 0x2931240) };  // VR: tested
 			return func(this);
 		}
 
@@ -433,7 +433,7 @@ namespace RE
 		[[nodiscard]] BSShadowFrustumLight* ctor(float a_fovX, float a_fovY, float a_falloffPower, float a_near, float a_far)
 		{
 			using func_t = decltype(&BSShadowFrustumLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(191363, 2319635, 0x29120E0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(191363, 2319635, 0x29120E0) };  // VR: tested
 			return func(this, a_fovX, a_fovY, a_falloffPower, a_near, a_far);
 		}
 
@@ -507,7 +507,7 @@ namespace RE
 		[[nodiscard]] BSShadowDirectionalLight* ctor(std::uint32_t a_cascades)
 		{
 			using func_t = decltype(&BSShadowDirectionalLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1113565, 2319332, 0x290CC30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1113565, 2319332, 0x290CC30) };  // VR: tested
 			return func(this, a_cascades);
 		}
 
@@ -581,7 +581,7 @@ namespace RE
 		[[nodiscard]] BSShadowParabolicLight* ctor(bool a_omni)
 		{
 			using func_t = decltype(&BSShadowParabolicLight::ctor);
-			static REL::Relocation<func_t> func{ REL::VariantID(1166515, 2319644, 0x2915210) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1166515, 2319644, 0x2915210) };  // VR: tested
 			return func(this, a_omni);
 		}
 	};

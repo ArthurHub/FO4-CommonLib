@@ -1496,7 +1496,7 @@ namespace RE
 		void InitializeDataAllComponents()
 		{
 			using func_t = decltype(&TESForm::InitializeDataAllComponents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(933335, 2193071) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(933335, 2193071) };  // VR: tested
 			return func(this);
 		}
 
@@ -1509,7 +1509,7 @@ namespace RE
 		void ClearDataAllComponents()
 		{
 			using func_t = decltype(&TESForm::ClearDataAllComponents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(41964, 2193074) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(41964, 2193074) };  // VR: tested
 			return func(this);
 		}
 
@@ -1542,7 +1542,7 @@ namespace RE
 		static void SaveGameUnloadedFormData(BGSSaveGameBuffer* a_buffer)
 		{
 			using func_t = decltype(&TESForm::SaveGameUnloadedFormData);
-			static REL::Relocation<func_t> func{ REL::VariantID(1179587, 2193099, 0x159D50) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1179587, 2193099, 0x159D50) };  // VR: tested
 			return func(a_buffer);
 		}
 
@@ -5929,7 +5929,7 @@ namespace RE
 		void CopyInheritedPhasesAndActions()
 		{
 			using func_t = decltype(&BGSScene::CopyInheritedPhasesAndActions);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1106085, 2206829) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1106085, 2206829) };  // VR: tested
 			return func(this);
 		}
 

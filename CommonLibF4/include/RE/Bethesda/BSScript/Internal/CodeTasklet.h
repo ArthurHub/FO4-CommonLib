@@ -121,7 +121,7 @@ namespace RE
 				bool ReturnFromFunction(const Variable& a_result, BSBitReader& a_reader)
 				{
 					using func_t = decltype(&CodeTasklet::ReturnFromFunction);
-					static REL::Relocation<func_t> func{ REL::RelocationID(891214, 2315661) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(891214, 2315661) };  // VR: tested
 					return func(this, a_result, a_reader);
 				}
 

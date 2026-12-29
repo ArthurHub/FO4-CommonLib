@@ -467,7 +467,7 @@ namespace RE
 			void Clear(bool a_forReload)
 			{
 				using func_t = decltype(&ObjectTypeInfo::Clear);
-				static REL::Relocation<func_t> func{ REL::RelocationID(40343, 2314544) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(40343, 2314544) };  // VR: tested
 				return func(this, a_forReload);
 			}
 
@@ -489,7 +489,7 @@ namespace RE
 			bool CopyFromLinkedData(Internal::LinkedType& a_linked, ErrorLogger& a_log)
 			{
 				using func_t = decltype(&ObjectTypeInfo::CopyFromLinkedData);
-				static REL::Relocation<func_t> func{ REL::RelocationID(210398, 2314545) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(210398, 2314545) };  // VR: tested
 				return func(this, a_linked, a_log);
 			}
 
@@ -499,7 +499,7 @@ namespace RE
 			void MergePropertyGroups(BSTArray<BSTSmartPointer<PropertyGroupInfo>>& a_groups, ParentTraversalOrder a_order) const
 			{
 				using func_t = decltype(&ObjectTypeInfo::MergePropertyGroups);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1463971, 2314542) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1463971, 2314542) };  // VR: tested
 				return func(this, a_groups, a_order);
 			}
 
@@ -510,7 +510,7 @@ namespace RE
 			void MergePropertyGroupsImpl(BSTArray<BSTSmartPointer<PropertyGroupInfo>>& a_groups, ParentTraversalOrder a_order) const
 			{
 				using func_t = decltype(&ObjectTypeInfo::MergePropertyGroupsImpl);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1100223, 2314547) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1100223, 2314547) };  // VR: tested
 				return func(this, a_groups, a_order);
 			}
 

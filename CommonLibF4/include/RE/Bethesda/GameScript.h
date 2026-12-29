@@ -1259,7 +1259,7 @@ namespace RE
 		void DispatchRenderSafeCalls(float a_budget)
 		{
 			using func_t = decltype(&GameVM::DispatchRenderSafeCalls);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1343068, 2251305) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1343068, 2251305) };  // VR: tested
 			return func(this, a_budget);
 		}
 
@@ -1269,7 +1269,7 @@ namespace RE
 		void DispatchPostRenderCalls(float a_budget)
 		{
 			using func_t = decltype(&GameVM::DispatchPostRenderCalls);
-			static REL::Relocation<func_t> func{ REL::RelocationID(890788, 2251306) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(890788, 2251306) };  // VR: tested
 			return func(this, a_budget);
 		}
 
@@ -1310,7 +1310,7 @@ namespace RE
 		void LoadGame(BSStorage& a_storage)
 		{
 			using func_t = decltype(&GameVM::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(428960, 2251331) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(428960, 2251331) };  // VR: tested
 			return func(this, a_storage);
 		}
 

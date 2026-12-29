@@ -109,7 +109,7 @@ namespace RE
 			void WaitOnSignalCount(std::uint32_t* a_signal, std::uint32_t a_count, bool a_useLock, BSEventFlag* a_event)
 			{
 				using func_t = decltype(&Streamer::WaitOnSignalCount);
-				static REL::Relocation<func_t> func{ REL::RelocationID(316643, 2268849) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(316643, 2268849) };  // VR: tested
 				return func(this, a_signal, a_count, a_useLock, a_event);
 			}
 

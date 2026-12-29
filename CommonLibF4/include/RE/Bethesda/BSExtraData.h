@@ -1118,7 +1118,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&BGSRefAliasInstanceData::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1414277, 2191283) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1414277, 2191283) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -1143,7 +1143,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&ExtraAliasInstanceArray::SaveGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1301296, 2191298) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1301296, 2191298) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -1177,7 +1177,7 @@ namespace RE
 		void SaveGame(BGSSaveGameBuffer* a_buffer)
 		{
 			using func_t = decltype(&ExtraKeywords::SaveGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1265117, 2191404) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1265117, 2191404) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -1409,7 +1409,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&ExtraTextDisplayData::SaveGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1520345, 2191326) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1520345, 2191326) };  // VR: tested
 			return func(this, a_buffer);
 		}
 

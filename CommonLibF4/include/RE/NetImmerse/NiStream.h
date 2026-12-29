@@ -403,7 +403,7 @@ namespace RE
 		[[nodiscard]] bool Load(const char* a_name, NiBinaryStream* a_stream)
 		{
 			using func_t = decltype(&BSStream::Load);
-			static REL::Relocation<func_t> func{ REL::RelocationID(160035, 2276168) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(160035, 2276168) };  // VR: tested
 			return func(this, a_name, a_stream);
 		}
 

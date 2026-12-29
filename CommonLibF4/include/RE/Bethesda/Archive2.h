@@ -213,7 +213,7 @@ namespace RE::BSResource::Archive2
 		void AddDataFile(BSTSmartPointer<Stream>& a_stream, const ID& a_name, std::uint32_t a_index)
 		{
 			using func_t = decltype(&Index::AddDataFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(270048, 2269366) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(270048, 2269366) };  // VR: tested
 			return func(this, a_stream, a_name, a_index);
 		}
 

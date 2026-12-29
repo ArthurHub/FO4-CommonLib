@@ -181,7 +181,7 @@ namespace RE
 		void CopyTemplateData(const BSShaderData& a_source)
 		{
 			using func_t = decltype(&BSShaderData::CopyTemplateData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1570304, 2316354) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1570304, 2316354) };  // VR: tested
 			return func(this, a_source);
 		}
 

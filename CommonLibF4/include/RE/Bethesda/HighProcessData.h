@@ -318,7 +318,7 @@ namespace RE
 		inline void ChangeEyeTarget(std::uint32_t a_handle, const NiPointer<NiAVObject>& a_target)
 		{
 			using func_t = decltype(&ChangeEyeTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(740637, 2219238) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(740637, 2219238) };  // VR: tested
 			return func(a_handle, a_target);
 		}
 

@@ -118,7 +118,7 @@ namespace RE
 		void LoadTextures(bool a_checkHD)
 		{
 			using func_t = decltype(&BSEffectShaderMaterial::LoadTextures);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1047095, 2318776) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1047095, 2318776) };  // VR: tested
 			return func(this, a_checkHD);
 		}
 

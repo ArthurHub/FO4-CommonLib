@@ -315,7 +315,7 @@ namespace RE
 				std::uint32_t AttemptFunctionCall(Stack* a_stack, const BSTSmartPointer<IFuncCallQuery>& a_query, bool a_fromTasklet)
 				{
 					using func_t = decltype(&VirtualMachine::AttemptFunctionCall);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1500402, 2315231) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1500402, 2315231) };  // VR: tested
 					return func(this, a_stack, a_query, a_fromTasklet);
 				}
 
@@ -429,7 +429,7 @@ namespace RE
 				bool AttemptFunctionReturn(BSScript::Stack* a_stack, bool a_popFrame, bool a_fromTasklet)
 				{
 					using func_t = decltype(&VirtualMachine::AttemptFunctionReturn);
-					static REL::Relocation<func_t> func{ REL::RelocationID(4306, 2315232) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(4306, 2315232) };  // VR: tested
 					return func(this, a_stack, a_popFrame, a_fromTasklet);
 				}
 
@@ -460,7 +460,7 @@ namespace RE
 				[[nodiscard]] bool PopNextStackToResume(BSScript::Internal::SuspendedStack& a_stack)
 				{
 					using func_t = decltype(&VirtualMachine::PopNextStackToResume);
-					static REL::Relocation<func_t> func{ REL::RelocationID(121235, 2315250) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(121235, 2315250) };  // VR: tested
 					return func(this, a_stack);
 				}
 
@@ -522,7 +522,7 @@ namespace RE
 				void PreSave()
 				{
 					using func_t = decltype(&VirtualMachine::PreSave);
-					static REL::Relocation<func_t> func{ REL::VariantID(0, 2315264, 0x2712590) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::VariantID(0, 2315264, 0x2712590) };  // VR: tested
 					return func(this);
 				}
 
@@ -640,7 +640,7 @@ namespace RE
 		inline bool CreateVirtualMachine(BSTSmartPointer<IVirtualMachine>& a_vm, IVMSaveLoadInterface*& a_saveLoad, IVMDebugInterface*& a_debug, ErrorLogger& a_logger, IMemoryPagePolicy& a_pagePolicy, IObjectHandlePolicy& a_handlePolicy, ObjectBindPolicy& a_bindPolicy, IClientVM& a_client, IStackCallbackSaveInterface& a_callbackSaver, IProfilePolicy* a_profilePolicy, ISavePatcherInterface& a_savePatcher)
 		{
 			using func_t = decltype(&CreateVirtualMachine);
-			static REL::Relocation<func_t> func{ REL::RelocationID(424587, 2314605) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(424587, 2314605) };  // VR: tested
 			return func(a_vm, a_saveLoad, a_debug, a_logger, a_pagePolicy, a_handlePolicy, a_bindPolicy, a_client, a_callbackSaver, a_profilePolicy, a_savePatcher);
 		}
 	}

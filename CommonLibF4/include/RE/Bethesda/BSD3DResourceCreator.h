@@ -28,7 +28,7 @@ namespace RE
 		[[nodiscard]] BSGraphics::Buffer* AddBufferToCreate(const BufferCreationRequest& a_request, void* a_data)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::AddBufferToCreate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(604491, 2277417) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(604491, 2277417) };  // VR: tested
 			return func(this, a_request, a_data);
 		}
 
@@ -48,7 +48,7 @@ namespace RE
 		void CreateBufferRequested(BufferCreationRequest& a_request)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::CreateBufferRequested);
-			static REL::Relocation<func_t> func{ REL::VariantID(1579954, 2277441, 0x1DD4050) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1579954, 2277441, 0x1DD4050) };  // VR: tested
 			return func(this, a_request);
 		}
 
@@ -58,7 +58,7 @@ namespace RE
 		void CreateSRVRequested(BSGraphics::Texture* a_texture)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::CreateSRVRequested);
-			static REL::Relocation<func_t> func{ REL::VariantID(858265, 2277448, 0x1DD4980) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(858265, 2277448, 0x1DD4980) };  // VR: tested
 			return func(this, a_texture);
 		}
 
@@ -88,7 +88,7 @@ namespace RE
 		void ReleaseBufferRequested(BSGraphics::Buffer* a_buffer)
 		{
 			using func_t = decltype(&BSD3DResourceCreator::ReleaseBufferRequested);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1283253, 2277450) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1283253, 2277450) };  // VR: tested
 			return func(this, a_buffer);
 		}
 

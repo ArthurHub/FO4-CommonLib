@@ -165,7 +165,7 @@ namespace RE
 		[[nodiscard]] static NiTexture* CreateStreaming(void* a_userDataIn, void* a_userDataOut, const char* a_name, bool a_isDDXHint, bool a_isSRGB, bool a_allowDegrade)
 		{
 			using func_t = decltype(&NiTexture::CreateStreaming);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1189766, 2270137) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1189766, 2270137) };  // VR: tested
 			return func(a_userDataIn, a_userDataOut, a_name, a_isDDXHint, a_isSRGB, a_allowDegrade);
 		}
 

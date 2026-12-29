@@ -92,7 +92,7 @@ namespace RE
 		static void CreatePrecip(NiPointer<BSGeometry>& a_geometry, BGSShaderParticleGeometryData& a_data, float& a_unk3, float& a_unk4)
 		{
 			using func_t = decltype(&Precipitation::CreatePrecip);
-			static REL::Relocation<func_t> func{ REL::RelocationID(338325, 2208822) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(338325, 2208822) };  // VR: tested
 			return func(a_geometry, a_data, a_unk3, a_unk4);
 		}
 
@@ -102,7 +102,7 @@ namespace RE
 		void RenderOcclusionMapImpl(BSParticleShaderCubeEmitter* a_emitter)
 		{
 			using func_t = decltype(&Precipitation::RenderOcclusionMapImpl);
-			static REL::Relocation<func_t> func{ REL::VariantID(856638, 2208823, 0x6350C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(856638, 2208823, 0x6350C0) };  // VR: tested
 			return func(this, a_emitter);
 		}
 

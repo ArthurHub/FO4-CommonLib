@@ -135,7 +135,7 @@ namespace RE
 		[[nodiscard]] inline bool SetSunShadowFocusTarget(BSFadeNode* a_node, bool a_focus)
 		{
 			using func_t = decltype(&SetSunShadowFocusTarget);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1434230, 2318368) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1434230, 2318368) };  // VR: tested
 			return func(a_node, a_focus);
 		}
 
@@ -159,7 +159,7 @@ namespace RE
 		inline void Begin()
 		{
 			using func_t = decltype(&Begin);
-			static REL::Relocation<func_t> func{ REL::VariantID(502840, 2318286, 0x2841530) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(502840, 2318286, 0x2841530) };  // VR: tested
 			return func();
 		}
 
@@ -411,7 +411,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline bool& GetFirstPersonInWorld()
 		{
-			static REL::Relocation<bool*> data{ REL::VariantID(34473, 2712889, 0x6885CD0) };  // VR: checked
+			static REL::Relocation<bool*> data{ REL::VariantID(34473, 2712889, 0x6885CD0) };  // VR: tested
 			return *data;
 		}
 
@@ -449,7 +449,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetFirstPersonMaxDepth()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(483683, 2677954, 0x391FDC8, 4784622) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(483683, 2677954, 0x391FDC8, 4784622) };  // VR: tested
 			return *data;
 		}
 
@@ -458,7 +458,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline float& GetWorldMinDepth()
 		{
-			static REL::Relocation<float*> data{ REL::VariantID(417116, 2712859, 0x6885D4C) };  // VR: checked
+			static REL::Relocation<float*> data{ REL::VariantID(417116, 2712859, 0x6885D4C) };  // VR: tested
 			return *data;
 		}
 
@@ -859,7 +859,7 @@ namespace RE
 		inline void ClearSunShadowFocusTargets()
 		{
 			using func_t = decltype(&ClearSunShadowFocusTargets);
-			static REL::Relocation<func_t> func{ REL::VariantID(1248183, 2318369, 0x284F210) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1248183, 2318369, 0x284F210) };  // VR: tested
 			return func();
 		}
 
@@ -870,7 +870,7 @@ namespace RE
 		inline void SetFirstPersonInWorld(bool a_inWorld)
 		{
 			using func_t = decltype(&SetFirstPersonInWorld);
-			static REL::Relocation<func_t> func{ REL::VariantID(664162, 2318348, 0x284EF70) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(664162, 2318348, 0x284EF70) };  // VR: tested
 			return func(a_inWorld);
 		}
 

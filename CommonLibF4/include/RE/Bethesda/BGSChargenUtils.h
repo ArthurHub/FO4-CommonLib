@@ -270,7 +270,7 @@ namespace RE
 		inline void PrepareHeadPart(BSFaceGenNiNode* a_head, BGSHeadPart* a_part, TESNPC* a_npc, bool a_chargen)
 		{
 			using func_t = decltype(&PrepareHeadPart);
-			static REL::Relocation<func_t> func{ REL::RelocationID(840416, 2209534) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(840416, 2209534) };  // VR: tested
 			return func(a_head, a_part, a_npc, a_chargen);
 		}
 

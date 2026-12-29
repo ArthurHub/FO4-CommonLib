@@ -3061,7 +3061,7 @@ namespace RE
 		void FreeLeveledList()
 		{
 			using func_t = decltype(&TESLeveledList::FreeLeveledList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(645214, 2193257) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(645214, 2193257) };  // VR: tested
 			return func(this);
 		}
 

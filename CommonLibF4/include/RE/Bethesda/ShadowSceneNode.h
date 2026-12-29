@@ -47,7 +47,7 @@ namespace RE
 		void ProcessQueuedLights(BSCullingProcess* a_culler)
 		{
 			using func_t = decltype(&ShadowSceneNode::ProcessQueuedLights);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1369106, 2317467) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1369106, 2317467) };  // VR: tested
 			return func(this, a_culler);
 		}
 
@@ -68,7 +68,7 @@ namespace RE
 		void SetPortalGraph(BSPortalGraph* a_graph)
 		{
 			using func_t = decltype(&ShadowSceneNode::SetPortalGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(152805, 2317496) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(152805, 2317496) };  // VR: tested
 			return func(this, a_graph);
 		}
 
@@ -177,7 +177,7 @@ namespace RE
 		void UpdateQueuedLight(BSLight* a_light)
 		{
 			using func_t = decltype(&ShadowSceneNode::UpdateQueuedLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(222957, 2317472) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(222957, 2317472) };  // VR: tested
 			return func(this, a_light);
 		}
 
@@ -187,7 +187,7 @@ namespace RE
 		void RemoveQueuedLight(const NiPointer<BSLight>& a_light)
 		{
 			using func_t = decltype(&ShadowSceneNode::RemoveQueuedLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(160251, 2317465) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(160251, 2317465) };  // VR: tested
 			return func(this, a_light);
 		}
 
@@ -258,7 +258,7 @@ namespace RE
 		void RemoveDecal(BSDeferredDecal::BSDFDecal* a_decal)
 		{
 			using func_t = decltype(&ShadowSceneNode::RemoveDecal);
-			static REL::Relocation<func_t> func{ REL::RelocationID(42224, 2317461) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(42224, 2317461) };  // VR: tested
 			return func(this, a_decal);
 		}
 

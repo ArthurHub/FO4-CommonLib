@@ -134,7 +134,7 @@ namespace RE
 		void RenderGroup(std::uint8_t a_group, void* a_state, bool a_alphaBlend)
 		{
 			using func_t = decltype(&BSShaderAccumulator::RenderGroup);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281E400) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x281E400) };  // VR: tested
 			return func(this, a_group, a_state, a_alphaBlend);
 		}
 

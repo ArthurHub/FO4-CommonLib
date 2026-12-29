@@ -174,7 +174,7 @@ namespace RE
 			void PreSave(IVMSaveLoadInterface& a_saveLoad)
 			{
 				using func_t = decltype(&Object::PreSave);
-				static REL::Relocation<func_t> func{ REL::RelocationID(216040, 2314432) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(216040, 2314432) };  // VR: tested
 				return func(this, a_saveLoad);
 			}
 
@@ -196,7 +196,7 @@ namespace RE
 			bool SaveObject(BSStorage& a_storage, IVMSaveLoadInterface& a_saveLoad, IVirtualMachine& a_vm)
 			{
 				using func_t = decltype(&Object::SaveObject);
-				static REL::Relocation<func_t> func{ REL::RelocationID(999940, 2314433) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(999940, 2314433) };  // VR: tested
 				return func(this, a_storage, a_saveLoad, a_vm);
 			}
 
@@ -218,7 +218,7 @@ namespace RE
 			static bool LoadObject(Object* a_object, BSStorage& a_storage, IVMSaveLoadInterface& a_saveLoad, IVirtualMachine& a_vm, bool& a_dataValid, std::uint32_t& a_lockedToStackID)
 			{
 				using func_t = decltype(&Object::LoadObject);
-				static REL::Relocation<func_t> func{ REL::RelocationID(745082, 2314435) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(745082, 2314435) };  // VR: tested
 				return func(a_object, a_storage, a_saveLoad, a_vm, a_dataValid, a_lockedToStackID);
 			}
 

@@ -217,7 +217,7 @@ namespace RE
 		[[nodiscard]] inline BSResource::ErrorCode UpdateRequest(void* a_handle, NiPointer<QueuedFile>& a_task, const TESObjectCELL* a_cell, IO_TASK_PRIORITY a_priority)
 		{
 			using func_t = decltype(&UpdateRequest);
-			static REL::Relocation<func_t> func{ REL::RelocationID(739340, 2199268) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(739340, 2199268) };  // VR: tested
 			return func(a_handle, a_task, a_cell, a_priority);
 		}
 	}

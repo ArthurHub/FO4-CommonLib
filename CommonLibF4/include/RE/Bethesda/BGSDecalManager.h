@@ -246,7 +246,7 @@ namespace RE
 			void Set(const BSDFDecal* a_decal, bool a_worldLight)
 			{
 				using func_t = decltype(&DecalShaderData::Set);
-				static REL::Relocation<func_t> func{ REL::VariantID(1422094, 2318403, 0x28643B0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1422094, 2318403, 0x28643B0) };  // VR: tested
 				return func(this, a_decal, a_worldLight);
 			}
 

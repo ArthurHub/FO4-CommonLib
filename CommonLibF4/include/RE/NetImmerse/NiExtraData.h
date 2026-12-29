@@ -658,7 +658,7 @@ namespace RE
 		void BuildTriShapeData(BSTriShape& a_shape, BSFadeNode* a_fadeNode)
 		{
 			using func_t = decltype(&BSPackedCombinedGeomDataExtra::BuildTriShapeData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(503821, 2318210) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(503821, 2318210) };  // VR: tested
 			return func(this, a_shape, a_fadeNode);
 		}
 
@@ -668,7 +668,7 @@ namespace RE
 		void BuildMergeInstancedTriShapeData(BSMergeInstancedTriShape& a_shape, BSFadeNode* a_fadeNode)
 		{
 			using func_t = decltype(&BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(657056, 2318211) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(657056, 2318211) };  // VR: tested
 			return func(this, a_shape, a_fadeNode);
 		}
 

@@ -82,7 +82,7 @@ namespace RE
 		void Add(NiAVObject* a_object, const NiBound& a_bound, std::uint32_t a_flags)
 		{
 			using func_t = decltype(&BSCullingGroup::Add);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1175493, 2275917) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1175493, 2275917) };  // VR: tested
 			return func(this, a_object, a_bound, a_flags);
 		}
 
@@ -113,7 +113,7 @@ namespace RE
 		void StartAdding(NiCamera* a_camera)
 		{
 			using func_t = decltype(&BSCullingGroup::StartAdding);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1549363, 2317633) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1549363, 2317633) };  // VR: tested
 			return func(this, a_camera);
 		}
 
@@ -175,7 +175,7 @@ namespace RE
 		void AddP1(BSGeometry* a_geometry, const NiBound& a_bound, bool a_startAlpha, bool a_noSortAlpha, bool a_stopAlpha, CullingJob::SubGroup* a_subGroup)
 		{
 			using func_t = decltype(&BSCullingGroup::AddP1);
-			static REL::Relocation<func_t> func{ REL::RelocationID(357475, 2275927) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(357475, 2275927) };  // VR: tested
 			return func(this, a_geometry, a_bound, a_startAlpha, a_noSortAlpha, a_stopAlpha, a_subGroup);
 		}
 
@@ -186,7 +186,7 @@ namespace RE
 		void Cleanup(bool a_objects, bool a_secondGeometry)
 		{
 			using func_t = decltype(&BSCullingGroup::Cleanup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(519696, 2275920) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(519696, 2275920) };  // VR: tested
 			return func(this, a_objects, a_secondGeometry);
 		}
 
@@ -358,7 +358,7 @@ namespace RE
 		static void UpdateIDto3DMap(std::uint32_t a_id, NiAVObject* a_object)
 		{
 			using func_t = decltype(&BSPreCulledObjects::UpdateIDto3DMap);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1162647, 2317305) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1162647, 2317305) };  // VR: tested
 			return func(a_id, a_object);
 		}
 
@@ -368,7 +368,7 @@ namespace RE
 		static void AddVisibilityCallBackForID(std::uint32_t a_id, const VisibilityCallback& a_callback)
 		{
 			using func_t = decltype(&BSPreCulledObjects::AddVisibilityCallBackForID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(350676, 2317306) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(350676, 2317306) };  // VR: tested
 			return func(a_id, a_callback);
 		}
 
@@ -378,7 +378,7 @@ namespace RE
 		static void AddVisibilityCallBackForObj(NiAVObject* a_object, const VisibilityCallback& a_callback)
 		{
 			using func_t = decltype(&BSPreCulledObjects::AddVisibilityCallBackForObj);
-			static REL::Relocation<func_t> func{ REL::RelocationID(388959, 2317309) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(388959, 2317309) };  // VR: tested
 			return func(a_object, a_callback);
 		}
 
@@ -388,7 +388,7 @@ namespace RE
 		static void RemoveVisibilityCallBackForID(std::uint32_t a_id)
 		{
 			using func_t = decltype(&BSPreCulledObjects::RemoveVisibilityCallBackForID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(136788, 2317308) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(136788, 2317308) };  // VR: tested
 			return func(a_id);
 		}
 
@@ -398,7 +398,7 @@ namespace RE
 		static void RemoveVisibilityCallBackForObj(NiAVObject* a_object)
 		{
 			using func_t = decltype(&BSPreCulledObjects::RemoveVisibilityCallBackForObj);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1080001, 2317310) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1080001, 2317310) };  // VR: tested
 			return func(a_object);
 		}
 
@@ -574,7 +574,7 @@ namespace RE
 		[[nodiscard]] static NiAVObject* Get3DForID(std::uint32_t a_id)
 		{
 			using func_t = decltype(&BSPreCulledObjects::Get3DForID);
-			static REL::Relocation<func_t> func{ REL::VariantID(1087700, 2317330, 0x27E0980) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1087700, 2317330, 0x27E0980) };  // VR: tested
 			return func(a_id);
 		}
 
