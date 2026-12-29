@@ -1040,7 +1040,7 @@ namespace RE
 		std::int8_t                                              numHeadParts;                  // 2E8
 		std::int8_t                                              soundLevel;                    // 2E9
 		std::int8_t                                              bodyTintColorR;                // 2EA
-		std::int8_t                                              bodyTintColorG;                // 2EN
+		std::int8_t                                              bodyTintColorG;                // 2EB
 		std::int8_t                                              bodyTintColorB;                // 2EC
 		std::int8_t                                              bodyTintColorA;                // 2ED
 		BSTArray<BGSRelationship*>*                              relationships;                 // 2F0

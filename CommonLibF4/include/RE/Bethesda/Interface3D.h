@@ -487,7 +487,8 @@ namespace RE
 #endif
 
 			/**
-			 * Moves the lights of a_scene to their parameters; with a_needsSetup it makes them all anew first, and clears it.
+			 * Moves the lights of a_lights to where their parameters say. With a_needsSetup it first takes every light out of
+			 * a_scene and puts these in, and clears it.
 			 */
 			void UpdateLights(BSTArray<LightParams>& a_lights, ShadowSceneNode* a_scene, bool& a_needsSetup)
 			{

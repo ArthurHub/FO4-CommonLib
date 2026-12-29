@@ -3163,7 +3163,9 @@ namespace RE
 		}
 
 		/**
-		 * Moves the origin of the exterior physics world (ExteriorCellSingleton) to a_point. Static.
+		 * Moves the origin of the exterior physics world (ExteriorCellSingleton) so that a_point is well inside of it. Nothing while
+		 * a_point is within the world's border, 63,488 units from the origin on either axis; the new origin is one Havok's side
+		 * works out, not a_point.
 		 */
 		static void MoveExteriorWorld(const NiPoint3& a_point)
 		{

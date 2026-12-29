@@ -474,7 +474,8 @@ namespace RE
 		}
 
 		/**
-		 * Splits the group when a_target is far from what the rest fights. The caller holds the group's lock.
+		 * Splits the members who can't attack a_target (Actor::CanAttackActor) off into a group of their own. True when everybody
+		 * who is left can attack it; false when some can't and stay. It takes the group's lock itself.
 		 */
 		[[nodiscard]] bool CheckSplitGroupForTarget(Actor& a_target)
 		{

@@ -314,8 +314,8 @@ namespace RE
 		}
 
 		/**
-		 * Adds a_cell to the world's cell map by its grid place; false when it can't (a persistent cell, or the place
-		 * is taken).
+		 * Adds a_cell to the world's cell map by its grid place, or makes it the world's persistent cell when it is one; false
+		 * when the place is taken.
 		 */
 		bool AddCell(TESObjectCELL* a_cell)
 		{
@@ -345,7 +345,8 @@ namespace RE
 		}
 
 		/**
-		 * Takes the world's portal graph out of the scene and frees the references' multibounds.
+		 * Takes the world's portal graph out of the scene and frees the references' multibounds. Nothing while something else
+		 * holds the graph, too.
 		 */
 		void ClearPortalGraph()
 		{
@@ -663,8 +664,8 @@ namespace RE
 		}
 
 		/**
-		 * Adds to a_cell (TESObjectCELL::AddReference) the fixed persistent references recorded for its place that aren't
-		 * in it, except full-LOD ones and those whose parent cell has form flag 0x2000.
+		 * Adds to a_cell (TESObjectCELL::AddReference) the persistent references of its place that aren't in it: the fixed ones
+		 * recorded for it and the mobile ones that stand there, except full-LOD ones and those whose parent cell has form flag 0x2000.
 		 */
 		void AssignPersistentRefsToCell(TESObjectCELL* a_cell)
 		{

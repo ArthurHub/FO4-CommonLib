@@ -1488,7 +1488,9 @@ namespace RE
 		}
 
 		/**
-		 * Follows the target of a weapon with homing shots.
+		 * Keeps homingTarget: with a weapon whose shots home and VATS closed, the actor under the crosshair becomes the target
+		 * while the player aims, and is forgotten when it is dead or was lost for longer than a setting. Without such a weapon,
+		 * or in VATS, there is no target.
 		 */
 		void UpdateHomingTargetActor()
 		{

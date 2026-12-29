@@ -137,7 +137,8 @@ namespace RE
 		}
 
 		/**
-		 * Loads the cell at a_x, a_y, its land and its visibility data, and attaches it under a_root.
+		 * Attaches a cell under a_root by its place in the array, 0 to dimension - 1, not by its coordinates. While the attach queue
+		 * is on the cell only goes into it; off, it is loaded first, with its land and its visibility data.
 		 */
 		void AttachToWorld(NiNode* a_root, std::uint32_t a_x, std::uint32_t a_y)
 		{

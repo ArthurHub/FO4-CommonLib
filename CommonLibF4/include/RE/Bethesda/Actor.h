@@ -1855,8 +1855,8 @@ namespace RE
 		}
 
 		/**
-		 * Moves the actor's fade (FADE_STATE, fadeAlpha) on; whether the fade ended with the actor disabled, deleted or through a
-		 * door. a_time is how long a whole fade takes in seconds, 0 for the game's own setting.
+		 * Moves the actor's fade (FADE_STATE, fadeAlpha) on. True while a fade for a door, a disable or a delete runs, and when the
+		 * call took the actor through the door. a_time is how long a whole fade takes in seconds, 0 for the game's own setting.
 		 */
 		bool FadeUpdate(Actor* a_actor, float a_time)
 		{
@@ -5166,7 +5166,8 @@ namespace RE
 
 		/**
 		 * Puts the actor straight into the pose and place of the furniture it occupies, without the entry animation, as after a load
-		 * or a rest; 1 once it is placed. An actor of middle-low or low process, or without furniture, isn't moved.
+		 * or a rest. 1 when it is placed, an NPC through the task queue; 2 when the furniture has no 3D yet; 0 when it can't be: an
+		 * actor of middle-low or low process, or without furniture.
 		 */
 		std::int32_t InitializeChairBedQuickPosition()
 		{
@@ -5176,7 +5177,8 @@ namespace RE
 		}
 
 		/**
-		 * Adds a_crime's bounty to the faction that tracks crimes against its victim, with the HUD message, and marks who saw it.
+		 * Gives a_crime the faction that tracks it: the one it has, else that of this actor, its victim, else of its owner. Only a
+		 * crime of the player's gets a bounty with that faction, and the HUD message.
 		 */
 		void AddCrimeTrackingFactionCrimeGold(Crime* a_crime)
 		{
@@ -5544,8 +5546,9 @@ namespace RE
 		}
 
 		/**
-		 * Ends the actor's permanent effects, by where they come from: the actor base's spells, the race's, the
-		 * enchantments of what it wears. What a_all and a_now add isn't settled.
+		 * Ends the actor's permanent effects (abilities, diseases, addictions), by where they come from: the actor base's spells, the
+		 * race's, the ability every actor has (a_all: DEFAULT_OBJECT::kEveryActorAbility), the enchantments of what it wears. The
+		 * spells added to the actor and its aliases' go in any case. a_now is DispelFromSource's a_force, for what it wears.
 		 */
 		void DispelPermanentMagic(bool a_actorBase, bool a_race, bool a_all, bool a_worn, bool a_now)
 		{

@@ -723,7 +723,8 @@ namespace RE
 		}
 
 		/**
-		 * Takes the combat settings of the actor's package: its combat style, its guard area.
+		 * Takes the actor's combat style anew (Actor::GetCombatStyle) and wakes a controller that is inactive, unless the actor's
+		 * package forbids it. a_package isn't read.
 		 */
 		void UpdatePackageData(TESPackage* a_package)
 		{

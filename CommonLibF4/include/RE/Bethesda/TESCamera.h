@@ -561,6 +561,10 @@ namespace RE
 			return func(a_ref);
 		}
 
+		/**
+		 * Leaves the vanity state for the one PopState gives. In VR PopState gives none while the headset runs, and SetState does
+		 * nothing without one: the camera stays in the state.
+		 */
 		void StopAutoVanityMode()
 		{
 			using func_t = decltype(&PlayerCamera::StopAutoVanityMode);
@@ -730,7 +734,8 @@ namespace RE
 
 		/**
 		 * Reads what SaveGame wrote: the camera's fields, each camera state's TESCameraState::LoadGame, then the
-		 * current state (SetState).
+		 * current state (SetState). In VR the two fields of view are the settings' instead of the save's
+		 * (fDefaultWorldFOV:Display, fDefault1stPersonFOV:Display).
 		 */
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
@@ -763,7 +768,8 @@ namespace RE
 		}
 
 		/**
-		 * Moves the camera's physics body to the camera's position, under physicsWorld's lock; nothing without a body.
+		 * Moves the camera's physics body to the place of the actor the camera follows (cameraTarget) and stops it, under
+		 * physicsWorld's lock; nothing without a body.
 		 * PlayerCharacter::PositionPlayer calls it.
 		 */
 		void UpdateCameraRigidBodyPos()

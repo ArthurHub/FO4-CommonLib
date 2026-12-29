@@ -251,7 +251,8 @@ namespace RE
 		}
 
 		/**
-		 * Takes a reference that is deleted out of the crimes that name it.
+		 * For a reference that is deleted: ends the crimes it is the victim or the criminal of, and takes an actor off the lists of
+		 * those who know of the others.
 		 */
 		void NullOutActorInCrimeList(TESObjectREFR* a_ref)
 		{
