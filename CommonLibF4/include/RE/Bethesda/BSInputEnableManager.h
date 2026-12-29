@@ -3,8 +3,10 @@
 #include "RE/Bethesda/BSFixedString.h"
 #include "RE/Bethesda/BSLock.h"
 #include "RE/Bethesda/BSTArray.h"
+#include "RE/Bethesda/BSTEvent.h"
 #include "RE/Bethesda/BSTSingleton.h"
 #include "RE/Bethesda/BSTSmartPointer.h"
+#include "RE/Bethesda/MemoryManager.h"
 #include "RE/Bethesda/UserEvents.h"
 
 namespace RE
@@ -55,6 +57,8 @@ namespace RE
 	class BSInputEnableLayer
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(BSInputEnableLayer);
+
 		constexpr BSInputEnableLayer() noexcept {}  // NOLINT(modernize-use-equals-default)
 
 		[[nodiscard]] std::uint32_t DecRef() const

@@ -119,6 +119,8 @@ namespace RE
 		static constexpr auto RTTI{ RTTI::BGSAIWorldLocationRefRadius };
 		static constexpr auto VTABLE{ VTABLE::BGSAIWorldLocationRefRadius };
 
+		F4_HEAP_REDEFINE_NEW(BGSAIWorldLocationRefRadius);
+
 		/**
 		 * The constructor: a place around a reference, a_height high (at least fAIMinLocationHeight).
 		 */

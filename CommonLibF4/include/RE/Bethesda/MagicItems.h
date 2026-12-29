@@ -38,6 +38,8 @@ namespace RE
 	class EffectItem
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(EffectItem);
+
 		/**
 		 * Makes an effect item on the game's heap through the engine's constructor: the setting, magnitude, duration and
 		 * area given, no conditions, rawCost computed from the setting. Free it with Destroy; null when the heap has no room.

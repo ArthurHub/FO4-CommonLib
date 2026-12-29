@@ -334,6 +334,8 @@ namespace RE
 	class CombatController
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(CombatController);
+
 		/**
 		 * CombatGroup::IsTarget of the controller's group.
 		 */

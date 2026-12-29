@@ -1271,6 +1271,7 @@ set(SOURCES
 	src/RE/Bethesda/BSScript/Object.cpp
 	src/RE/Bethesda/BSScript/ObjectTypeInfo.cpp
 	src/RE/Bethesda/BSScript/PackedInstructionStream.cpp
+	src/RE/Bethesda/BSScript/Stack.cpp
 	src/RE/Bethesda/BSScript/StackFrame.cpp
 	src/RE/Bethesda/BSScript/Struct.cpp
 	src/RE/Bethesda/BSScript/StructTypeInfo.cpp

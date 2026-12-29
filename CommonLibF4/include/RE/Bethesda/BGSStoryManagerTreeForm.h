@@ -294,6 +294,8 @@ namespace RE
 	class BGSQuestInstanceText
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(BGSQuestInstanceText);
+
 		struct StringData
 		{
 		public:

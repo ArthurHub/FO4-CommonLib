@@ -118,6 +118,8 @@ namespace RE
 				struct PendingLatentReturn
 				{
 				public:
+					F4_HEAP_REDEFINE_NEW(PendingLatentReturn);
+
 					// members
 					std::uint32_t stackID;      // 00
 					Variable      returnValue;  // 08

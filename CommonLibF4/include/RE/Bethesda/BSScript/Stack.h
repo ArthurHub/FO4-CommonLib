@@ -25,7 +25,7 @@ namespace RE
 		class IFunction;
 		class IProfilePolicy;
 		class IStackCallbackFunctor;
-		class MemoryPage;  // stub
+		class MemoryPage;
 		class Object;
 		class ObjectTypeInfo;
 		class StackFrame;
@@ -48,6 +48,8 @@ namespace RE
 			public BSIntrusiveRefCounted  // 00
 		{
 		public:
+			F4_HEAP_REDEFINE_NEW(Stack);
+
 			// What a stack was made for: to run a call, to set an object's properties, or its OnInit.
 			enum class StackType
 			{
@@ -84,6 +86,13 @@ namespace RE
 				std::uint32_t              availableMemoryInBytes;  // 08
 			};
 			static_assert(sizeof(MemoryPageData) == 0x10);
+
+			Stack() = default;
+			Stack(const Stack&) = delete;
+
+			~Stack();
+
+			Stack& operator=(const Stack&) = delete;
 
 			[[nodiscard]] std::uint32_t GetPageForFrame(const StackFrame* a_frame) const
 			{
@@ -164,6 +173,14 @@ namespace RE
 			BSTSmartPointer<IStackCallbackFunctor>  callback;       // 90
 			BSTSmartPointer<Object>                 objToUnbind;    // 98
 			BSTSmartPointer<Stack>                  nextStack;      // A0
+
+		private:
+			void dtor()
+			{
+				using func_t = decltype(&Stack::dtor);
+				static REL::Relocation<func_t> func{ REL::RelocationID(1325300, 2314676) };  // VR: checked
+				return func(this);
+			}
 		};
 		static_assert(sizeof(Stack) == 0xA8);
 	}

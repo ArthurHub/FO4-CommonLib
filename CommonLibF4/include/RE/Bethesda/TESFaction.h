@@ -100,6 +100,8 @@ namespace RE
 	struct RANK_DATA
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(RANK_DATA);
+
 		// members
 		BGSLocalizedString maleRankTitle;    // 00
 		BGSLocalizedString femaleRankTitle;  // 08

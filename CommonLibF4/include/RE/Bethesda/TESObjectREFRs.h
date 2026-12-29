@@ -944,6 +944,17 @@ namespace RE
 		public BSIntrusiveRefCounted  // 0000
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(BipedAnim);
+
+		/**
+		 * As the engine's: every part comes off its reference's 3D before the slots go.
+		 */
+		~BipedAnim()
+		{
+			root = nullptr;
+			RemoveAllParts();
+		}
+
 		[[nodiscard]] BIPOBJECT* GetBipObject(BIPED_OBJECT a_bipedObject) { return std::addressof(object[std::to_underlying(a_bipedObject)]); }
 
 		[[nodiscard]] const BIPOBJECT* GetBipObject(BIPED_OBJECT a_bipedObject) const { return std::addressof(object[std::to_underlying(a_bipedObject)]); }
@@ -991,6 +1002,17 @@ namespace RE
 			using func_t = decltype(&BipedAnim::RemovePart);
 			static REL::Relocation<func_t> func{ REL::RelocationID(575576, 2194342) };  // VR: tested
 			return func(this, a_part, a_queueDetach);
+		}
+
+		/**
+		 * RemovePart for every slot and every buffered one, with the detach of the 3D left to the task queue. While the game takes
+		 * an outfit off a reference, only the buffered ones.
+		 */
+		void RemoveAllParts()
+		{
+			using func_t = decltype(&BipedAnim::RemoveAllParts);
+			static REL::Relocation<func_t> func{ REL::RelocationID(509763, 2194340) };  // VR: checked
+			return func(this);
 		}
 
 		// Takes a piece of a biped's 3D out of the scene.

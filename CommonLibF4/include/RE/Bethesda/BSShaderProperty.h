@@ -867,6 +867,8 @@ namespace RE
 	class BSEffectShaderData
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(BSEffectShaderData);
+
 		using NodeFilter_t = bool(NiAVObject* a_object);
 
 		// members

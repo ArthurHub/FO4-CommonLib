@@ -912,6 +912,8 @@ namespace RE
 			public BSIntrusiveRefCounted  // 00
 		{
 		public:
+			F4_HEAP_REDEFINE_NEW(Parent);
+
 			// members
 			BSFixedString parent;       // 08 - the node the place is relative to; empty: the root
 			BSFixedString name;         // 10

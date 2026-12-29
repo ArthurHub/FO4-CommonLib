@@ -15,7 +15,19 @@ namespace RE
 {
 	namespace BSScript
 	{
-		class MemoryPage;  // stub
+		/**
+		 * A block the frames of a script stack lie in: its size, then that many bytes.
+		 */
+		class MemoryPage
+		{
+		public:
+			F4_HEAP_REDEFINE_NEW(MemoryPage);
+
+			// members
+			std::uint32_t sizeInBytes;  // 0
+			std::byte     memory[0];    // 4
+		};
+		static_assert(sizeof(MemoryPage) == 0x4);
 
 		struct __declspec(novtable) IMemoryPagePolicy
 		{

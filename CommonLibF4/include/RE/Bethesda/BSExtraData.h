@@ -6267,6 +6267,8 @@ namespace RE
 	class OcclusionPlaneLinkedRefData
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(OcclusionPlaneLinkedRefData);
+
 		// members
 		ObjectRefHandle linkedRefs[4];  // 00 - by the edge they touch
 	};

@@ -3187,6 +3187,8 @@ namespace RE
 	struct GROUP_REACTION
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(GROUP_REACTION);
+
 		// members
 		TESForm*       form;           // 00
 		std::int32_t   reaction;       // 08

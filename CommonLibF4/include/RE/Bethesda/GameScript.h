@@ -549,6 +549,8 @@ namespace RE
 				public BSIntrusiveRefCounted  // 00
 			{
 			public:
+				F4_HEAP_REDEFINE_NEW(Fragment);
+
 				// members
 				BSFixedString objectName;    // 08
 				BSFixedString functionName;  // 10
@@ -559,6 +561,8 @@ namespace RE
 				public BSIntrusiveRefCounted  // 00
 			{
 			public:
+				F4_HEAP_REDEFINE_NEW(QuestStageFragments);
+
 				// members
 				BSTHashMap<std::uint32_t, BSTSmartPointer<Fragment>> itemFragments;  // 08
 			};
@@ -568,6 +572,8 @@ namespace RE
 				public BSIntrusiveRefCounted  // 00
 			{
 			public:
+				F4_HEAP_REDEFINE_NEW(QuestFragments);
+
 				// members
 				BSTHashMap<std::uint32_t, BSTSmartPointer<QuestStageFragments>> stageFragments;  // 08
 			};
@@ -577,6 +583,8 @@ namespace RE
 				public BSIntrusiveRefCounted  // 00
 			{
 			public:
+				F4_HEAP_REDEFINE_NEW(BeginEndFragments);
+
 				// members
 				BSTSmartPointer<Fragment> beginFragment;  // 08
 				BSTSmartPointer<Fragment> endFragment;    // 10
@@ -587,6 +595,8 @@ namespace RE
 				public BSIntrusiveRefCounted  // 00
 			{
 			public:
+				F4_HEAP_REDEFINE_NEW(SceneFragments);
+
 				// members
 				BSTSmartPointer<Fragment>                                     beginFragment;    // 08
 				BSTSmartPointer<Fragment>                                     endFragment;      // 10
@@ -599,6 +609,8 @@ namespace RE
 				public BSIntrusiveRefCounted  // 00
 			{
 			public:
+				F4_HEAP_REDEFINE_NEW(PackageFragments);
+
 				// members
 				BSTSmartPointer<Fragment> beginFragment;   // 08
 				BSTSmartPointer<Fragment> endFragment;     // 10
@@ -610,6 +622,8 @@ namespace RE
 				public BSIntrusiveRefCounted  // 00
 			{
 			public:
+				F4_HEAP_REDEFINE_NEW(PerkFragments);
+
 				// members
 				BSTHashMap<std::uint32_t, BSTSmartPointer<Fragment>> entryFragments;  // 08
 			};
@@ -619,6 +633,8 @@ namespace RE
 				public BSIntrusiveRefCounted  // 00
 			{
 			public:
+				F4_HEAP_REDEFINE_NEW(TerminalFragments);
+
 				// members
 				BSTHashMap<std::uint32_t, BSTSmartPointer<Fragment>> menuItemFragments;  // 08
 			};
@@ -736,6 +752,8 @@ namespace RE
 				public BSIntrusiveRefCounted  // 00
 			{
 			public:
+				F4_HEAP_REDEFINE_NEW(ScriptTimer);
+
 				// members
 				std::uint32_t                     targetTime;  // 04 - milliseconds, on the clock of its list
 				std::int32_t                      timerID;     // 08
@@ -748,6 +766,8 @@ namespace RE
 				public BSIntrusiveRefCounted  // 00
 			{
 			public:
+				F4_HEAP_REDEFINE_NEW(DistanceEventData);
+
 				enum class EventType : std::uint32_t
 				{
 					kLessThan = 0,

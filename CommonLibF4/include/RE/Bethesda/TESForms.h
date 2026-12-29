@@ -2075,6 +2075,8 @@ namespace RE
 		struct WeatherSound
 		{
 		public:
+			F4_HEAP_REDEFINE_NEW(WeatherSound);
+
 			// members
 			BGSSoundDescriptorForm*               soundForm;  // 00
 			REX::EnumSet<SoundType, std::int32_t> type;       // 08
@@ -2119,6 +2121,8 @@ namespace RE
 	struct WeatherEntry
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(WeatherEntry);
+
 		// members
 		TESWeather*   weather;    // 00
 		std::uint32_t chance;     // 08
@@ -5353,6 +5357,8 @@ namespace RE
 	struct MESSAGEBOX_BUTTON
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(MESSAGEBOX_BUTTON);
+
 		// members
 		BGSLocalizedString text;        // 00
 		TESCondition       conditions;  // 08

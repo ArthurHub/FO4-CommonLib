@@ -144,6 +144,8 @@ namespace RE
 		public BSIntrusiveRefCounted  // 000
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(VATSCommand);
+
 		// members
 		REX::EnumSet<ActionPoints::Action, std::int32_t>       action;              // 004 - kTotal when made
 		ObjectRefHandle                                        target;              // 008

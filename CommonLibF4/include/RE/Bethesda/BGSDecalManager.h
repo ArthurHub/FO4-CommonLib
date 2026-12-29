@@ -82,6 +82,8 @@ namespace RE
 	class BGSDecalGroup
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(BGSDecalGroup);
+
 		// members
 		bool                           permanentGroup;  // 00
 		bool                           manualSaveLoad;  // 01

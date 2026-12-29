@@ -672,6 +672,8 @@ namespace RE
 	class QueuedItem
 	{
 	public:
+		F4_HEAP_REDEFINE_NEW(QueuedItem);
+
 		/**
 		 * Starts loading the item's models for a_actor, for an equip of an armor, a weapon or one of a few other
 		 * bound object types. False, with nothing queued, for an unequip, another type or a null actor.

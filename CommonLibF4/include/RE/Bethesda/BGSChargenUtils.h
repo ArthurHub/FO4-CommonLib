@@ -54,6 +54,22 @@ namespace RE
 			public BSIntrusiveRefCounted  // 000
 		{
 		public:
+			F4_HEAP_REDEFINE_NEW(FaceGenData);
+
+			FaceGenData() = default;
+			FaceGenData(const FaceGenData&) = delete;
+
+			/**
+			 * The engine's destructor also lets hairLookupTexture's handle go.
+			 */
+			~FaceGenData()
+			{
+				dtor();
+				stl::memzero(this);
+			}
+
+			FaceGenData& operator=(const FaceGenData&) = delete;
+
 			/**
 			 * Lets the textures go and zeroes the counters.
 			 */
@@ -65,11 +81,19 @@ namespace RE
 			}
 
 			// members
-			NiPointer<NiTexture> textures[4];                     // 008 - BSTextureArray::StaticTextureIndexed
-			std::byte            hairLookupTexture[0x30 - 0x28];  // 028 - BSResource::RHandleType
-			std::uint32_t        layerCount;                      // 030
-			std::uint32_t        lru[128];                        // 034
-			std::uint32_t        stamp;                           // 234
+			NiPointer<NiTexture> textures[4];                       // 008 - BSTextureArray::StaticTextureIndexed
+			std::byte            hairLookupTexture[0x30 - 0x28]{};  // 028 - BSResource::RHandleType
+			std::uint32_t        layerCount;                        // 030
+			std::uint32_t        lru[128];                          // 034
+			std::uint32_t        stamp;                             // 234
+
+		private:
+			void dtor()
+			{
+				using func_t = decltype(&FaceGenData::dtor);
+				static REL::Relocation<func_t> func{ REL::RelocationID(481807, 2209337) };  // VR: checked
+				return func(this);
+			}
 		};
 		static_assert(sizeof(FaceGenData) == 0x238);
 

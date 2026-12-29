@@ -16,7 +16,7 @@ namespace RE
 {
 	namespace BSScript
 	{
-		class MemoryPage;  // stub
+		class MemoryPage;
 
 		struct IMemoryPagePolicy;
 

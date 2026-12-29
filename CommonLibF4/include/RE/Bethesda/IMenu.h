@@ -3104,6 +3104,8 @@ namespace RE
 		struct InitParams
 		{
 		public:
+			F4_HEAP_REDEFINE_NEW(InitParams);
+
 			InitParams();
 
 			// members; CHANGED: inspectMode false and showFeaturedItemMessage true, the engine constructor's defaults
