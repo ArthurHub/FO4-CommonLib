@@ -30,15 +30,26 @@ TEST_CASE("BSShader: GetMember gives the running game's offsets", "[RE][BSShader
 #if !defined(ENABLE_FALLOUT_VR) || defined(FALLOUT_CROSS_VR)
 TEST_CASE("BSShader's classes: GetMember gives the running game's offsets of their own members", "[RE][BSShader]")
 {
+	using RE::BSBloodSplatterShader;
+	using RE::BSDFCompositeShader;
 	using RE::BSDFLightShader;
+	using RE::BSDFPrePassShader;
+	using RE::BSDistantTreeShader;
+	using RE::BSEffectShader;
+	using RE::BSFaceCustomizationShader;
 	using RE::BSLightingShader;
+	using RE::BSParticleShader;
 	using RE::BSSkyShader;
 	using RE::BSUtilityShader;
+	using RE::BSWaterShader;
 
 	CHECK(offsetOf<BSLightingShader>(&BSLightingShader::unk120) == forGame(0x120, 0x198, 0x198, 0x118));
 	CHECK(offsetOf<BSLightingShader>(&BSLightingShader::unk150) == forGame(0x150, 0x1C8, 0x1C8, 0x148));
 	CHECK(offsetOf<BSDFLightShader>(&BSDFLightShader::screenShape) == forGame(0x120, 0x198, 0x198, 0x118));
 	CHECK(offsetOf<BSDFLightShader>(&BSDFLightShader::boxShape) == forGame(0x138, 0x1B0, 0x1B0, 0x130));
+
+	CHECK(offsetOf<BSDFCompositeShader>(&BSDFCompositeShader::screenTriShape) == forGame(0x120, 0x198, 0x198, 0x118));
+	CHECK(offsetOf<BSFaceCustomizationShader>(&BSFaceCustomizationShader::screenTriShape) == forGame(0x120, 0x198, 0x198, 0x118));
 
 	if (!REL::Module::IsVR()) {  // VR's shaders don't keep the technique
 		CHECK(offsetOf<BSUtilityShader>(&BSUtilityShader::currentTechniqueID) == forGame(0x118, 0x190, 0x190, 0));
@@ -47,6 +58,16 @@ TEST_CASE("BSShader's classes: GetMember gives the running game's offsets of the
 		CHECK(offsetOf<BSSkyShader>(&BSSkyShader::currentTechniqueID) == forGame(0x118, 0x190, 0x190, 0));
 		CHECK(offsetOf<BSDFLightShader>(&BSDFLightShader::currentTechniqueID) == forGame(0x118, 0x190, 0x190, 0));
 		CHECK(offsetOf<BSDFLightShader>(&BSDFLightShader::currentDecl) == forGame(0x11C, 0x194, 0x194, 0));
+		CHECK(offsetOf<BSDFCompositeShader>(&BSDFCompositeShader::currentTechniqueID) == forGame(0x118, 0x190, 0x190, 0));
+		CHECK(offsetOf<BSDFCompositeShader>(&BSDFCompositeShader::currentDecl) == forGame(0x11C, 0x194, 0x194, 0));
+		CHECK(offsetOf<BSBloodSplatterShader>(&BSBloodSplatterShader::currentTechniqueID) == forGame(0x118, 0x190, 0x190, 0));
+		CHECK(offsetOf<BSDFPrePassShader>(&BSDFPrePassShader::currentTechniqueID) == forGame(0x118, 0x190, 0x190, 0));
+		CHECK(offsetOf<BSDistantTreeShader>(&BSDistantTreeShader::currentTechniqueID) == forGame(0x118, 0x190, 0x190, 0));
+		CHECK(offsetOf<BSEffectShader>(&BSEffectShader::currentTechniqueID) == forGame(0x118, 0x190, 0x190, 0));
+		CHECK(offsetOf<BSFaceCustomizationShader>(&BSFaceCustomizationShader::currentTechniqueID) == forGame(0x118, 0x190, 0x190, 0));
+		CHECK(offsetOf<BSFaceCustomizationShader>(&BSFaceCustomizationShader::currentDecl) == forGame(0x11C, 0x194, 0x194, 0));
+		CHECK(offsetOf<BSParticleShader>(&BSParticleShader::currentTechniqueID) == forGame(0x118, 0x190, 0x190, 0));
+		CHECK(offsetOf<BSWaterShader>(&BSWaterShader::currentTechniqueID) == forGame(0x11C, 0x194, 0x194, 0));
 	}
 }
 #endif

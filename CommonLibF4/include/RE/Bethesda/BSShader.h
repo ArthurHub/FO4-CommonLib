@@ -461,8 +461,33 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 #else
+		using BSShader::GetMember;
+
+		/**
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSBloodSplatterShader::currentTechniqueID).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSBloodSplatterShader::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSBloodSplatterShader::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.163's offsets; VR has none of them
 		std::uint32_t currentTechniqueID;  // 118 - what SetupTechnique was called with last
 		std::uint32_t unk11C;              // 11C
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
+		}
 #endif
 	};
 	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
@@ -473,7 +498,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSShader of the engine's. Its fields are not mapped.
+	 * A BSShader of the engine's.
 	 */
 	class __declspec(novtable) BSDFCompositeShader :
 		public BSShader  // 00
@@ -508,9 +533,39 @@ namespace RE
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		NiPointer<BSTriShape> screenTriShape;  // VR 118 - one triangle that covers the whole target
 #else
+		using BSShader::GetMember;
+
+		/**
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSDFCompositeShader::currentTechniqueID).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSDFCompositeShader::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSDFCompositeShader::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.163's offsets; VR has neither of the first two and screenTriShape 8 bytes lower
 		std::uint32_t         currentTechniqueID;  // 118 - what SetupTechnique was called with last
 		std::uint32_t         currentDecl;         // 11C - the lowest three bits of the technique
 		NiPointer<BSTriShape> screenTriShape;      // 120 - one triangle that covers the whole target
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+#	ifdef FALLOUT_CROSS_VR
+			if (REL::Module::IsVR() && offset >= 0x120) {  // VR has none of the 8 bytes at 118
+				return offset - 0x8;
+			}
+#	endif
+			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
+		}
 #endif
 	};
 	// 0x128 on 1.10.163, 0x1A0 on 1.10.984 and later: BSShader is larger there
@@ -552,8 +607,33 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 #else
+		using BSShader::GetMember;
+
+		/**
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSDFPrePassShader::currentTechniqueID).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSDFPrePassShader::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSDFPrePassShader::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.163's offsets; VR has none of them
 		std::uint32_t currentTechniqueID;  // 118 - what SetupTechnique was called with last
 		std::uint32_t currentDecl;         // 11C - the part of the technique that says which vertex layout it draws
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
+		}
 #endif
 	};
 	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
@@ -574,7 +654,37 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::BSDistantTreeShader };
 
 		// members
+#if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		std::uint8_t unk118[0x8];  // 118
+#else
+		using BSShader::GetMember;
+
+		/**
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSDistantTreeShader::currentTechniqueID).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSDistantTreeShader::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSDistantTreeShader::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.163's offsets; VR has none of them
+		std::uint32_t currentTechniqueID;  // 118 - what SetupTechnique was called with last. RENAMED: was the first half of unk118
+		std::uint32_t unk11C;              // 11C
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
+		}
+#endif
 	};
 	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
 	static_assert(sizeof(BSDistantTreeShader) == 0x120);
@@ -592,8 +702,33 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 #else
+		using BSShader::GetMember;
+
+		/**
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSEffectShader::currentTechniqueID).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSEffectShader::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSEffectShader::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.163's offsets; VR has none of them
 		std::uint32_t currentTechniqueID;  // 118 - what SetupTechnique was called with last
 		std::uint32_t unk11C;              // 11C
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
+		}
 #endif
 	};
 	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
@@ -604,7 +739,7 @@ namespace RE
 #endif
 
 	/**
-	 * A BSShader of the engine's. Its fields are not mapped.
+	 * A BSShader of the engine's.
 	 */
 	class __declspec(novtable) BSFaceCustomizationShader :
 		public BSShader  // 00
@@ -626,9 +761,39 @@ namespace RE
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 		NiPointer<BSTriShape> screenTriShape;  // VR 118 - one triangle that covers the whole target
 #else
+		using BSShader::GetMember;
+
+		/**
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSFaceCustomizationShader::currentTechniqueID).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSFaceCustomizationShader::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSFaceCustomizationShader::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.163's offsets; VR has neither of the first two and screenTriShape 8 bytes lower
 		std::uint32_t         currentTechniqueID;  // 118 - what SetupTechnique was called with last
 		std::uint32_t         currentDecl;         // 11C - SetupTechnique clears it
 		NiPointer<BSTriShape> screenTriShape;      // 120 - one triangle that covers the whole target
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+#	ifdef FALLOUT_CROSS_VR
+			if (REL::Module::IsVR() && offset >= 0x120) {  // VR has none of the 8 bytes at 118
+				return offset - 0x8;
+			}
+#	endif
+			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
+		}
 #endif
 	};
 	// 0x128 on 1.10.163, 0x1A0 on 1.10.984 and later: BSShader is larger there
@@ -651,8 +816,33 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 #else
+		using BSShader::GetMember;
+
+		/**
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSParticleShader::currentTechniqueID).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSParticleShader::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSParticleShader::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.163's offsets; VR has none of them
 		std::uint32_t currentTechniqueID;  // 118 - what SetupTechnique was called with last
 		std::uint32_t unk11C;              // 11C
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
+		}
 #endif
 	};
 	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
@@ -675,8 +865,33 @@ namespace RE
 		// members
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)
 #else
+		using BSShader::GetMember;
+
+		/**
+		 * BSShader::GetMember() for this class's own members, as GetMember(&BSWaterShader::currentTechniqueID).
+		 */
+		template <class T>
+		[[nodiscard]] T& GetMember(T BSWaterShader::*a_member) noexcept
+		{
+			return REL::RelocateMember<T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		template <class T>
+		[[nodiscard]] const T& GetMember(T BSWaterShader::*a_member) const noexcept
+		{
+			return REL::RelocateMember<const T>(this, MemberOffset(&(this->*a_member)));
+		}
+
+		// members, at 1.10.163's offsets; VR has none of them
 		std::uint32_t unk118;              // 118
 		std::uint32_t currentTechniqueID;  // 11C - what SetupTechnique was called with last
+
+	private:
+		[[nodiscard]] std::ptrdiff_t MemberOffset(const void* a_member) const noexcept
+		{
+			const auto offset = static_cast<const std::byte*>(a_member) - reinterpret_cast<const std::byte*>(this);
+			return offset + (REL::Module::IsNG() && offset >= 0x20 ? 0x78 : 0);
+		}
 #endif
 	};
 	// 0x120 on 1.10.163, 0x198 on 1.10.984 and later: BSShader is larger there
