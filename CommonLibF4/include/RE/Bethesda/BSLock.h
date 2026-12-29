@@ -10,6 +10,9 @@ namespace RE
 	};
 	static_assert(sizeof(BSCriticalSection) == 0x28);
 
+	/**
+	 * A lock of one number, 1 while somebody has it. It doesn't know who: a thread that takes it twice waits for ever. BSAutoLock takes it.
+	 */
 	class BSNonReentrantSpinLock
 	{
 	public:
@@ -160,6 +163,31 @@ namespace RE
 	};
 
 	extern template struct BSAutoLockDefaultPolicy<BSSpinLock>;
+
+	/**
+	 * Takes the lock as the engine's inlined code does: it gives the rest of its time slice away for the first 10,000 tries, then sleeps.
+	 */
+	template <>
+	struct BSAutoLockDefaultPolicy<BSNonReentrantSpinLock>
+	{
+	public:
+		static void lock(BSNonReentrantSpinLock& a_mutex)
+		{
+			constexpr std::uint32_t SPINS{ 10000 };
+			stl::atomic_ref         value{ a_mutex.lock };
+			std::uint32_t           expected{ 0 };
+			for (std::uint32_t tries = 0; !value.compare_exchange_strong(expected, 1); expected = 0) {
+				REX::W32::Sleep(tries < SPINS ? 0 : 1);
+				tries += tries < SPINS ? 1 : 0;
+			}
+		}
+
+		static void unlock(BSNonReentrantSpinLock& a_mutex)
+		{
+			stl::atomic_ref value{ a_mutex.lock };
+			value.exchange(0);
+		}
+	};
 
 	template <class Mutex>
 	struct BSAutoLockReadLockPolicy

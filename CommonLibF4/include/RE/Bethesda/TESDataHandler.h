@@ -769,7 +769,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::TESDataHandler__ArchiveRegistrationListener };
 
 		/**
-		 * The streams of the registered archives by their names. Read it under GetArchivesLock.
+		 * The streams of the plugins' archives by their names, with or without the Data folder in front, so one can be there twice. The
+		 * archives the INI files name aren't in it. Read it under GetArchivesLock.
 		 */
 		[[nodiscard]] static BSTHashMap<BSFixedString, BSTSmartPointer<BSResource::Stream>>& GetArchives()
 		{
@@ -779,11 +780,11 @@ namespace RE
 		}
 
 		/**
-		 * The lock of GetArchives.
+		 * The lock of GetArchives. It isn't reentrant.
 		 */
-		[[nodiscard]] static BSSpinLock& GetArchivesLock()
+		[[nodiscard]] static BSNonReentrantSpinLock& GetArchivesLock()
 		{
-			static REL::Relocation<BSSpinLock*> data{ REL::VariantID(827927, 2689123, 0x59351C4, 4796409) };  // VR: checked
+			static REL::Relocation<BSNonReentrantSpinLock*> data{ REL::VariantID(827927, 2689123, 0x59351C4, 4796409) };  // VR: checked
 			return *data;
 		}
 
