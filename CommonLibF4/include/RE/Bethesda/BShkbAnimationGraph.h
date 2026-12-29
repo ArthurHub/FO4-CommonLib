@@ -429,14 +429,14 @@ namespace RE
 	}
 
 	/**
-	 * Adds every state machine of a_templates to a_map by its 16-bit ID: the behavior graph loader's step. The
-	 * engine's own is in an anonymous namespace.
+	 * Adds every state machine of a_templates to a_map, Havok's own map, by its 16-bit ID: the behavior graph loader's
+	 * step. The engine's own is in an anonymous namespace.
 	 */
-	inline void AddStateMachineTemplateToMap(BSTHashMap<std::uint16_t, hkbStateMachine*>& a_map, hkPointerMap<std::uint16_t, hkbStateMachine*>& a_templates)
+	inline void AddStateMachineTemplateToMap(BSTHashMap<std::uint16_t, hkbStateMachine*>& a_templates, hkPointerMap<std::uint16_t, hkbStateMachine*>& a_map)
 	{
 		using func_t = decltype(&AddStateMachineTemplateToMap);
 		static REL::Relocation<func_t> func{ REL::RelocationID(1160523, 2257984) };  // VR: checked
-		return func(a_map, a_templates);
+		return func(a_templates, a_map);
 	}
 
 	/**
