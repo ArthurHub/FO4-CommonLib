@@ -3153,7 +3153,8 @@ namespace RE
 		}
 
 		/**
-		 * Makes a physics world centred on a_center, for a_cell's interior (null for the exterior one). Static.
+		 * Makes a physics world centred on a_center, for a_cell's interior (null for the exterior one). The middle is up to a step of
+		 * the broad phase's grid (hkIntSpaceUtil::bitScaleInv) off it.
 		 */
 		static bhkWorld* CreateWorld(const NiPoint3& a_center, TESObjectCELL* a_cell)
 		{

@@ -515,8 +515,8 @@ namespace RE
 		}
 
 		/**
-		 * Moves the bodies under a_object to where their nodes are. Without a_always only when its BSXFlags say that
-		 * it has some; false when nothing was done.
+		 * Marks the bodies under a_object to be put where their nodes are, which each node's next Update does; till then nothing has
+		 * moved. Without a_always only when its BSXFlags say that it has some; false when nothing was done.
 		 */
 		static bool UpdatePosition(NiAVObject* a_object, bool a_recurse, bool a_always)
 		{

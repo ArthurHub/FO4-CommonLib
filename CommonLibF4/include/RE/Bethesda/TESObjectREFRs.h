@@ -3430,7 +3430,8 @@ namespace RE
 
 		/**
 		 * Adds what leveled lists have picked to the reference's inventory. a_leveledItemID is the list's form ID, which is kept with each
-		 * item; with an outfit it isn't read.
+		 * item; with an outfit it isn't read. An NPC given a weapon gets what the weapon's npcAddAmmoList picks too, and a reference
+		 * without an inventory gets its container's items first.
 		 */
 		void AddObjectsAsLeveledItem(BSScrapArray<CALCED_OBJECT>& a_objects, std::int32_t a_leveledItemID, BGSOutfit* a_outfit)
 		{

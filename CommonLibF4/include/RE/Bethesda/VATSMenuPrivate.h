@@ -81,7 +81,8 @@ namespace RE
 			}
 
 			/**
-			 * Moves the menu to another state. Nothing when it is in it already.
+			 * Moves the menu to another state. Nothing when it is in it already. State 1 waits for the player to aim down the
+			 * sights and goes on to 2 at once when there is nothing to wait for.
 			 */
 			void SetMenuState(MenuStateIndex a_state)
 			{
