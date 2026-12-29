@@ -25,8 +25,8 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::ActorKnowledge };
 
 		/**
-		 * Adds a listener to this pair of actors' detection, and asks for a detection update at the priority. The
-		 * knowledge keeps the pointer without a reference: the listener has to outlive it or be removed.
+		 * Adds a listener to this pair of actors' detection, with a reference, and asks for a detection update. With a priority above
+		 * none and a last run recent enough for it the listener is told of that run at once; when it answers kNone it isn't added.
 		 */
 		void AddDetectionListener(DetectionListener* a_listener, Actor::DETECTION_PRIORITY a_priority)
 		{

@@ -18,9 +18,28 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::DetectionListener };
 
 		// add
-		virtual void DetectionUpdated();  // 02 - PDB: DetectionCollector::DetectionUpdated(ActorKnowledge*)
-		virtual void Unk_03();            // 03
-		virtual void Unk_04();            // 04
+
+		/**
+		 * Called when the detection of the knowledge's target was worked out anew. The answer is an Actor::DETECTION_PRIORITY: how soon the
+		 * listener wants the next one. kNone takes it off the knowledge's list.
+		 *
+		 * RETYPED: was void DetectionUpdated().
+		 */
+		virtual std::int32_t DetectionUpdated(ActorKnowledge* a_knowledge);  // 02
+
+		/**
+		 * Called at the start of ActorKnowledge::AddDetectionListener.
+		 *
+		 * RENAMED: was Unk_03, without an argument.
+		 */
+		virtual void DetectionListenerAdded(ActorKnowledge* a_knowledge);  // 03
+
+		/**
+		 * Called when the listener is taken off the knowledge's list, or wasn't put on it because it wants no more.
+		 *
+		 * RENAMED: was Unk_04, without an argument.
+		 */
+		virtual void DetectionListenerRemoved(ActorKnowledge* a_knowledge);  // 04
 	};
 	static_assert(sizeof(DetectionListener) == 0x10);
 
