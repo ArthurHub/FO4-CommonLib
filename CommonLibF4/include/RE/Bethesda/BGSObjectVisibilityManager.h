@@ -60,14 +60,14 @@ namespace RE
 		void AddReference(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&BGSObjectVisibilityManager::AddReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(10580, 2194272) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(10580, 2194272) };  // VR: tested
 			return func(this, a_ref);
 		}
 
 		void RemoveReference(TESObjectREFR& a_ref)
 		{
 			using func_t = decltype(&BGSObjectVisibilityManager::RemoveReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1099652, 2194273) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1099652, 2194273) };  // VR: tested
 			return func(this, a_ref);
 		}
 

@@ -133,7 +133,7 @@ namespace RE
 			void UpdateModelBound(NiBound& a_bound)
 			{
 				using func_t = decltype(&Instance::UpdateModelBound);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1084965, 2270467) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1084965, 2270467) };  // VR: tested
 				return func(this, a_bound);
 			}
 

@@ -1373,7 +1373,7 @@ namespace RE
 		void OnExperienceModified(float a_before, float a_added)
 		{
 			using func_t = decltype(&PlayerCharacter::OnExperienceModified);
-			static REL::Relocation<func_t> func{ REL::RelocationID(569508, 2233291) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(569508, 2233291) };  // VR: tested
 			return func(this, a_before, a_added);
 		}
 

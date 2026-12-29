@@ -446,7 +446,7 @@ namespace RE
 		inline void ReleaseSubGraph(Actor& a_actor, BSTSmallArray<SubgraphHandle, 2>& a_handles, bool a_relinkNow)
 		{
 			using func_t = decltype(&ReleaseSubGraph);
-			static REL::Relocation<func_t> func{ REL::RelocationID(143557, 2236386) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(143557, 2236386) };  // VR: tested
 			return func(a_actor, a_handles, a_relinkNow);
 		}
 

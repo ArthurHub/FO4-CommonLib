@@ -49,7 +49,7 @@ namespace RE
 		 */
 		[[nodiscard]] static NiPoint3& GetPosition()
 		{
-			static REL::Relocation<NiPoint3*> data{ REL::VariantID(729125, 2712679, 0x68795B8) };  // VR: checked
+			static REL::Relocation<NiPoint3*> data{ REL::VariantID(729125, 2712679, 0x68795B8) };  // VR: tested
 			return *data;
 		}
 
@@ -58,7 +58,7 @@ namespace RE
 		 */
 		[[nodiscard]] static NiColorA& GetDiscColor()
 		{
-			static REL::Relocation<NiColorA*> data{ REL::VariantID(495509, 2712683, 0x68797D0) };  // VR: checked
+			static REL::Relocation<NiColorA*> data{ REL::VariantID(495509, 2712683, 0x68797D0) };  // VR: tested
 			return *data;
 		}
 

@@ -122,7 +122,7 @@ namespace RE
 		void StartCast()
 		{
 			using func_t = decltype(&MagicCaster::StartCast);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1219769, 2226331) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1219769, 2226331) };  // VR: tested
 			return func(this);
 		}
 

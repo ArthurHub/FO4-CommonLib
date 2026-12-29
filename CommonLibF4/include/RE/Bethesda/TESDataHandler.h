@@ -295,7 +295,7 @@ namespace RE
 		TESWorldSpace* GetExtCellDataFromFileByEditorID(const char* a_editorID, std::int32_t& a_cellX, std::int32_t& a_cellY)
 		{
 			using func_t = decltype(&TESDataHandler::GetExtCellDataFromFileByEditorID);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1411233, 2192293) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1411233, 2192293) };  // VR: tested
 			return func(this, a_editorID, a_cellX, a_cellY);
 		}
 
@@ -775,7 +775,7 @@ namespace RE
 		[[nodiscard]] static BSTHashMap<BSFixedString, BSTSmartPointer<BSResource::Stream>>& GetArchives()
 		{
 			// the game's code points 8 bytes into it
-			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(21567, 2661344, 0x36FB8E8), -0x8 };  // VR: checked
+			static REL::Relocation<std::uintptr_t> data{ REL::VariantID(21567, 2661344, 0x36FB8E8), -0x8 };  // VR: tested
 			return *reinterpret_cast<BSTHashMap<BSFixedString, BSTSmartPointer<BSResource::Stream>>*>(data.address());
 		}
 

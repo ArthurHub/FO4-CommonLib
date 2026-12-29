@@ -235,7 +235,7 @@ namespace RE
 		[[nodiscard]] std::uint32_t GetQueuedTargetCountUnique()
 		{
 			using func_t = decltype(&VATS::GetQueuedTargetCountUnique);
-			static REL::Relocation<func_t> func{ REL::RelocationID(80708, 2237185) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(80708, 2237185) };  // VR: tested
 			return func(this);
 		}
 

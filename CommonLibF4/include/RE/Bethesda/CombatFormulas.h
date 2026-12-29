@@ -341,7 +341,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t CalcAttackStagger(ActorValueOwner* a_attacker, ActorValueOwner* a_target, const BGSObjectInstance& a_weapon)
 		{
 			using func_t = decltype(&CalcAttackStagger);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1336123, 2209012) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1336123, 2209012) };  // VR: tested
 			return func(a_attacker, a_target, a_weapon);
 		}
 	}

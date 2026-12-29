@@ -663,7 +663,7 @@ namespace RE
 		[[nodiscard]] inline hknpShape* ScaleShape(const hknpShape& a_shape, const hkVector4f& a_scale)
 		{
 			using func_t = decltype(&ScaleShape);
-			static REL::Relocation<func_t> func{ REL::RelocationID(401718, 2278116) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(401718, 2278116) };  // VR: tested
 			return func(a_shape, a_scale);
 		}
 
@@ -724,7 +724,7 @@ namespace RE
 		inline void SetLayerAndGroup(NiAVObject* a_object, COL_LAYER a_layer, std::uint32_t a_group)
 		{
 			using func_t = decltype(&SetLayerAndGroup);
-			static REL::Relocation<func_t> func{ REL::RelocationID(9899, 2278106) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(9899, 2278106) };  // VR: tested
 			return func(a_object, a_layer, a_group);
 		}
 
@@ -810,7 +810,7 @@ namespace RE
 		[[nodiscard]] inline bool NotifyReferenceOfDynamicMovement(TESObjectREFR& a_ref, bool a_moving)
 		{
 			using func_t = decltype(&NotifyReferenceOfDynamicMovement);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1134010, 2208695) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1134010, 2208695) };  // VR: tested
 			return func(a_ref, a_moving);
 		}
 

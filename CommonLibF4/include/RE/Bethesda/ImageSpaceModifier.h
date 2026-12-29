@@ -75,7 +75,7 @@ namespace RE
 		 */
 		[[nodiscard]] static bool& GetEnabled()
 		{
-			static REL::Relocation<bool*> value{ REL::RelocationID(209788, 2661740) };  // VR: checked
+			static REL::Relocation<bool*> value{ REL::RelocationID(209788, 2661740) };  // VR: tested
 			return value.get()[0];
 		}
 

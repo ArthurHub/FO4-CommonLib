@@ -639,7 +639,7 @@ namespace RE
 		void RestoreCollidedActorFade()
 		{
 			using func_t = decltype(&PlayerCamera::RestoreCollidedActorFade);
-			static REL::Relocation<func_t> func{ REL::RelocationID(527688, 2248410) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(527688, 2248410) };  // VR: tested
 			return func(this);
 		}
 
@@ -706,7 +706,7 @@ namespace RE
 		void UpdateCameraHeading()
 		{
 			using func_t = decltype(&PlayerCamera::UpdateCameraHeading);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1360289, 2248338) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1360289, 2248338) };  // VR: tested
 			return func(this);
 		}
 

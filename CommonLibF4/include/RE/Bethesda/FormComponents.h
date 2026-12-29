@@ -1373,7 +1373,7 @@ namespace RE
 		void Load(TESFile* a_file)
 		{
 			using func_t = decltype(&BGSKeywordForm::Load);
-			static REL::Relocation<func_t> func{ REL::RelocationID(924700, 2192758) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(924700, 2192758) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -1467,7 +1467,7 @@ namespace RE
 		static void LoadMessageIcon(BGSMessageIcon* a_icon, TESFile* a_file)
 		{
 			using func_t = decltype(&BGSMessageIcon::LoadMessageIcon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1367951, 2192785) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1367951, 2192785) };  // VR: tested
 			return func(a_icon, a_file);
 		}
 
@@ -1996,7 +1996,7 @@ namespace RE
 		static void LoadDescriptionData(TESDescription* a_description, TESFile* a_file)
 		{
 			using func_t = decltype(&TESDescription::LoadDescriptionData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(948516, 2193021) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(948516, 2193021) };  // VR: tested
 			return func(a_description, a_file);
 		}
 
@@ -2121,7 +2121,7 @@ namespace RE
 		static void LoadFullNameChunk(TESFullName* a_name, TESFile* a_file)
 		{
 			using func_t = decltype(&TESFullName::LoadFullNameChunk);
-			static REL::Relocation<func_t> func{ REL::RelocationID(180349, 2193215) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(180349, 2193215) };  // VR: tested
 			return func(a_name, a_file);
 		}
 
@@ -2181,7 +2181,7 @@ namespace RE
 		static void LoadModelChildDataChunk(TESModel* a_model, TESFile* a_file)
 		{
 			using func_t = decltype(&TESModel::LoadModelChildDataChunk);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1440069, 2193300) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1440069, 2193300) };  // VR: tested
 			return func(a_model, a_file);
 		}
 
@@ -2191,7 +2191,7 @@ namespace RE
 		static void LoadFlags(TESModel* a_model, TESFile* a_file)
 		{
 			using func_t = decltype(&TESModel::LoadFlags);
-			static REL::Relocation<func_t> func{ REL::VariantID(1201840, 2193296, 0x166C20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1201840, 2193296, 0x166C20) };  // VR: tested
 			return func(a_model, a_file);
 		}
 
@@ -2204,7 +2204,7 @@ namespace RE
 			std::uint32_t*& a_addons, std::int8_t& a_numAddons, BSResource::ID*& a_materials, std::int8_t& a_numMaterials, TESFile* a_file)
 		{
 			using func_t = decltype(&TESModel::LoadModelChildDataChunkIntoArrays);
-			static REL::Relocation<func_t> func{ REL::RelocationID(908241, 2193302) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(908241, 2193302) };  // VR: tested
 			return func(a_textures, a_numTextures, a_numTexturesSRGB, a_addons, a_numAddons, a_materials, a_numMaterials, a_file);
 		}
 
@@ -2248,7 +2248,7 @@ namespace RE
 		static void LoadModelChunk(TESModel* a_model, TESFile* a_file)
 		{
 			using func_t = decltype(&TESModel::LoadModelChunk);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1187988, 2193299) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1187988, 2193299) };  // VR: tested
 			return func(a_model, a_file);
 		}
 
@@ -3082,7 +3082,7 @@ namespace RE
 		[[nodiscard]] static TESLeveledList* AddCalcedObject(BSScrapArray<CALCED_OBJECT>& a_objects, TESBoundObject* a_object, std::int32_t a_count, ContainerItemExtra* a_extra, INSTANCE_FILTER* a_filter, const char* a_name)
 		{
 			using func_t = decltype(&TESLeveledList::AddCalcedObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1077611, 2193263) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1077611, 2193263) };  // VR: tested
 			return func(a_objects, a_object, a_count, a_extra, a_filter, a_name);
 		}
 

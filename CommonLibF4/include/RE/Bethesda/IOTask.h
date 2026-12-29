@@ -136,7 +136,7 @@ namespace RE
 		void QueueMe()
 		{
 			using func_t = decltype(&QueuedFile::QueueMe);
-			static REL::Relocation<func_t> func{ REL::RelocationID(312704, 2275108) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(312704, 2275108) };  // VR: tested
 			return func(this);
 		}
 

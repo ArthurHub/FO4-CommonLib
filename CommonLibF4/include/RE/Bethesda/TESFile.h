@@ -801,7 +801,7 @@ namespace RE
 		void DecompressCurrentForm()
 		{
 			using func_t = decltype(&TESFile::DecompressCurrentForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(116758, 2192561) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(116758, 2192561) };  // VR: tested
 			return func(this);
 		}
 
@@ -884,7 +884,7 @@ namespace RE
 		void LoadForm(TESForm* a_form)
 		{
 			using func_t = decltype(&TESFile::LoadForm);
-			static REL::Relocation<func_t> func{ REL::VariantID(1183915, 2192544, 0x138950) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1183915, 2192544, 0x138950) };  // VR: tested
 			return func(this, a_form);
 		}
 

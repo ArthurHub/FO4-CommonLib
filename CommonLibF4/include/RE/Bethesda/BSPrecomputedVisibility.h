@@ -568,7 +568,7 @@ namespace RE
 		[[nodiscard]] static bool QEnabled()
 		{
 			using func_t = decltype(&BSDynamicObjectQueryManager::QEnabled);
-			static REL::Relocation<func_t> func{ REL::VariantID(342533, 2318556, 0x288A360) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(342533, 2318556, 0x288A360) };  // VR: tested
 			return func();
 		}
 
@@ -578,7 +578,7 @@ namespace RE
 		[[nodiscard]] static bool QActive()
 		{
 			using func_t = decltype(&BSDynamicObjectQueryManager::QActive);
-			static REL::Relocation<func_t> func{ REL::VariantID(781609, 2318557, 0x288A370) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(781609, 2318557, 0x288A370) };  // VR: tested
 			return func();
 		}
 
@@ -588,7 +588,7 @@ namespace RE
 		static void AddFadeNodeToLight(BSLight* a_light, BSFadeNode* a_node)
 		{
 			using func_t = decltype(&BSDynamicObjectQueryManager::AddFadeNodeToLight);
-			static REL::Relocation<func_t> func{ REL::VariantID(1524569, 2318562, 0x288A630) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1524569, 2318562, 0x288A630) };  // VR: tested
 			return func(a_light, a_node);
 		}
 
@@ -599,7 +599,7 @@ namespace RE
 		static void RemoveFencedLights(BSFadeNode* a_node)
 		{
 			using func_t = decltype(&BSDynamicObjectQueryManager::RemoveFencedLights);
-			static REL::Relocation<func_t> func{ REL::VariantID(553844, 2318563, 0x288A690) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(553844, 2318563, 0x288A690) };  // VR: tested
 			return func(a_node);
 		}
 
@@ -621,7 +621,7 @@ namespace RE
 		static void FinishQueriesVR(void* a_unused)
 		{
 			using func_t = decltype(&BSDynamicObjectQueryManager::FinishQueriesVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x288ACD0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x288ACD0) };  // VR: tested
 			return func(a_unused);
 		}
 	};

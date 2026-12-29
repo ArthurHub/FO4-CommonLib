@@ -321,7 +321,7 @@ namespace RE
 		[[nodiscard]] static int CompareLightListEntries(const void* a_left, const void* a_right)
 		{
 			using func_t = decltype(&ShadowSceneNode::CompareLightListEntries);
-			static REL::Relocation<func_t> func{ REL::VariantID(426179, 2317502, 0x27EEAF0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(426179, 2317502, 0x27EEAF0) };  // VR: tested
 			return func(a_left, a_right);
 		}
 
@@ -332,7 +332,7 @@ namespace RE
 		static bool UpdateQueuedObjectLightingListLocked(BSFadeNode* a_node, LightListEntry* a_lights)
 		{
 			using func_t = decltype(&ShadowSceneNode::UpdateQueuedObjectLightingListLocked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(932395, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(932395, 0) };  // VR: tested
 			return func(a_node, a_lights);
 		}
 
@@ -342,7 +342,7 @@ namespace RE
 		static bool UpdateQueuedObjectLightingList(BSFadeNode* a_node, LightListEntry* a_lights)
 		{
 			using func_t = decltype(&ShadowSceneNode::UpdateQueuedObjectLightingList);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1450808, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1450808, 0) };  // VR: tested
 			return func(a_node, a_lights);
 		}
 
@@ -354,7 +354,7 @@ namespace RE
 		static bool UpdateQueuedObjectLightingLocked(BSFadeNode* a_node, const ShadowSceneNode* a_scene, BSMultiBoundRoom* a_room, BSPortalSharedNode* a_portal)
 		{
 			using func_t = decltype(&ShadowSceneNode::UpdateQueuedObjectLightingLocked);
-			static REL::Relocation<func_t> func{ REL::RelocationID(386650, 2317508) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(386650, 2317508) };  // VR: tested
 			return func(a_node, a_scene, a_room, a_portal);
 		}
 
@@ -364,7 +364,7 @@ namespace RE
 		static bool UpdateQueuedObjectLighting(BSFadeNode* a_node, const ShadowSceneNode* a_scene, BSMultiBoundRoom* a_room, BSPortalSharedNode* a_portal)
 		{
 			using func_t = decltype(&ShadowSceneNode::UpdateQueuedObjectLighting);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1395467, 2317509) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1395467, 2317509) };  // VR: tested
 			return func(a_node, a_scene, a_room, a_portal);
 		}
 

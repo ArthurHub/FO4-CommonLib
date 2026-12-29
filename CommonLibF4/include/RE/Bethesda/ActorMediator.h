@@ -84,7 +84,7 @@ namespace RE
 		static void SetStatesAfterAction(BGSActionData& a_action, bool a_success)
 		{
 			using func_t = decltype(&ActorStateManager::SetStatesAfterAction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(267243, 2231478) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(267243, 2231478) };  // VR: tested
 			return func(a_action, a_success);
 		}
 
@@ -94,7 +94,7 @@ namespace RE
 		static void SetStatesBeforeAction(BGSActionData& a_action)
 		{
 			using func_t = decltype(&ActorStateManager::SetStatesBeforeAction);
-			static REL::Relocation<func_t> func{ REL::RelocationID(121956, 2231477) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(121956, 2231477) };  // VR: tested
 			return func(a_action);
 		}
 

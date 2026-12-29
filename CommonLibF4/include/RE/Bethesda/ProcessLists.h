@@ -383,7 +383,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BGSAIOperationsMeter* GetSingleton()
 		{
-			static REL::Relocation<BGSAIOperationsMeter**> singleton{ REL::VariantID(1424821, 2692861, 0x5A62B10, 4800153) };  // VR: checked
+			static REL::Relocation<BGSAIOperationsMeter**> singleton{ REL::VariantID(1424821, 2692861, 0x5A62B10, 4800153) };  // VR: tested
 			return *singleton;
 		}
 

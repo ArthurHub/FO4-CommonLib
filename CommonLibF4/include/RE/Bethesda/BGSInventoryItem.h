@@ -94,7 +94,7 @@ namespace RE
 			void SaveGame(BGSSaveFormBuffer* a_buffer) const
 			{
 				using func_t = decltype(&Stack::SaveGame);
-				static REL::Relocation<func_t> func{ REL::RelocationID(149217, 2194058) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(149217, 2194058) };  // VR: tested
 				return func(this, a_buffer);
 			}
 
@@ -791,7 +791,7 @@ namespace RE
 		void SaveGame(BGSSaveFormBuffer* a_buffer) const
 		{
 			using func_t = decltype(&BGSInventoryItem::SaveGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1234736, 2194081) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1234736, 2194081) };  // VR: tested
 			return func(this, a_buffer);
 		}
 
@@ -802,7 +802,7 @@ namespace RE
 		void LoadGame(BGSLoadFormBuffer* a_buffer)
 		{
 			using func_t = decltype(&BGSInventoryItem::LoadGame);
-			static REL::Relocation<func_t> func{ REL::RelocationID(343255, 2194082) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(343255, 2194082) };  // VR: tested
 			return func(this, a_buffer);
 		}
 

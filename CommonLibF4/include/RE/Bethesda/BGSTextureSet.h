@@ -151,7 +151,7 @@ namespace RE
 		void SetupDataLightingShader(BSLightingShaderProperty* a_property)
 		{
 			using func_t = decltype(&BSShaderData::SetupDataLightingShader);
-			static REL::Relocation<func_t> func{ REL::RelocationID(559354, 2316342) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(559354, 2316342) };  // VR: tested
 			return func(this, a_property);
 		}
 
@@ -171,7 +171,7 @@ namespace RE
 		void SetupShaderFlags(BSShaderProperty* a_property, NiAVObject* a_object, bool a_updateVertexColors, bool a_keepDecal)
 		{
 			using func_t = decltype(&BSShaderData::SetupShaderFlags);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1253344, 2316339) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1253344, 2316339) };  // VR: tested
 			return func(this, a_property, a_object, a_updateVertexColors, a_keepDecal);
 		}
 

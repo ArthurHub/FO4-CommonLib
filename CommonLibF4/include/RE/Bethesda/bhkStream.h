@@ -59,7 +59,7 @@ namespace RE
 		static void SetSaveTargetLayout(SaveBinaryLayout a_layout)
 		{
 			using func_t = decltype(&bhkStream::SetSaveTargetLayout);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1079894, 2278462) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1079894, 2278462) };  // VR: tested
 			return func(a_layout);
 		}
 	};

@@ -113,7 +113,7 @@ namespace RE
 		bool AllocateNewLayerImpl(BSTSmartPointer<BSInputEnableLayer>& a_layer, IDebugNameFunctor& a_debugName)
 		{
 			using func_t = decltype(&BSInputEnableManager::AllocateNewLayerImpl);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1046474, 2268268) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1046474, 2268268) };  // VR: tested
 			return func(this, a_layer, a_debugName);
 		}
 

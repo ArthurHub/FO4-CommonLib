@@ -3567,7 +3567,7 @@ namespace RE::HookSites
 	// The start of BSShaderPropertyLightData::CreateActiveLightList (mov [rsp+8], rbx), the one place that picks which of an object's lights
 	// a surface drawn forward gets. A 5-byte branch fits over it. All four callers call it, on every version.
 	inline constexpr PatchSite CreateActiveLightListStart{
-		REL::VariantID(1312870, 2319067, 0x28F2150),  // BSShaderPropertyLightData::CreateActiveLightList, VR: checked
+		REL::VariantID(1312870, 2319067, 0x28F2150),  // BSShaderPropertyLightData::CreateActiveLightList, VR: tested
 		REL::VariantOffset(0, 0, 0),
 		REL::VariantBytes("48 89 5C 24 08", "48 89 5C 24 08", "48 89 5C 24 08")
 	};
@@ -3577,56 +3577,56 @@ namespace RE::HookSites
 
 	// Binds the motion vectors' target and depth and clears it. Its second instruction is rip-relative: a detour has to relocate it.
 	inline constexpr PatchSite MotionVectorsJobStart{
-		REL::VariantID(0, 0, 0x2845260),  // 0x2845260, VR: checked
+		REL::VariantID(0, 0, 0x2845260),  // 0x2845260, VR: tested
 		REL::VariantOffset(0, 0, 0),
 		REL::VariantBytes("", "", "48 83 EC 38 48 8D 0D D5 40 9F 03")
 	};
 
 	// The first half of the ambient occlusion, image space effect 0x46. The second is DrawWorld::ImagespaceSAO.
 	inline constexpr PatchSite AmbientOcclusionJobStart{
-		REL::VariantID(0, 0, 0x28455A0),  // 0x28455A0, VR: checked
+		REL::VariantID(0, 0, 0x28455A0),  // 0x28455A0, VR: tested
 		REL::VariantOffset(0, 0, 0),
 		REL::VariantBytes("", "", "48 81 EC 08 03 00 00")
 	};
 
 	// The compute shader of the tiled lights.
 	inline constexpr PatchSite TiledLightsJobStart{
-		REL::VariantID(0, 0, 0x2848E70),  // 0x2848E70, VR: checked
+		REL::VariantID(0, 0, 0x2848E70),  // 0x2848E70, VR: tested
 		REL::VariantOffset(0, 0, 0),
 		REL::VariantBytes("", "", "48 89 5C 24 08")
 	};
 
 	// Binds and clears the two light targets, then draws the stencil of the characters' own light.
 	inline constexpr PatchSite LightTargetsJobStart{
-		REL::VariantID(0, 0, 0x28493D0),  // 0x28493D0, VR: checked
+		REL::VariantID(0, 0, 0x28493D0),  // 0x28493D0, VR: tested
 		REL::VariantOffset(0, 0, 0),
 		REL::VariantBytes("", "", "48 89 5C 24 08")
 	};
 
 	// The ambient lights.
 	inline constexpr PatchSite AmbientLightsJobStart{
-		REL::VariantID(0, 0, 0x284A7D0),  // 0x284A7D0, VR: checked
+		REL::VariantID(0, 0, 0x284A7D0),  // 0x284A7D0, VR: tested
 		REL::VariantOffset(0, 0, 0),
 		REL::VariantBytes("", "", "48 89 5C 24 10")
 	};
 
 	// The lights without a shadow, one draw each. PassDraw5 is in it.
 	inline constexpr PatchSite LocalLightsJobStart{
-		REL::VariantID(0, 0, 0x284AFE0),  // 0x284AFE0, VR: checked
+		REL::VariantID(0, 0, 0x284AFE0),  // 0x284AFE0, VR: tested
 		REL::VariantOffset(0, 0, 0),
 		REL::VariantBytes("", "", "48 89 5C 24 10")
 	};
 
 	// The light of one shadow light, after its shadow map.
 	inline constexpr PatchSite ShadowLightJobStart{
-		REL::VariantID(0, 0, 0x284B630),  // 0x284B630, VR: checked
+		REL::VariantID(0, 0, 0x284B630),  // 0x284B630, VR: tested
 		REL::VariantOffset(0, 0, 0),
 		REL::VariantBytes("", "", "48 89 5C 24 08")
 	};
 
 	// Binds the composite's target and masks what the lenses don't show, before the G-buffer and the light are put together.
 	inline constexpr PatchSite CompositeSetupJobStart{
-		REL::VariantID(0, 0, 0x284CA70),  // 0x284CA70, VR: checked
+		REL::VariantID(0, 0, 0x284CA70),  // 0x284CA70, VR: tested
 		REL::VariantOffset(0, 0, 0),
 		REL::VariantBytes("", "", "40 53 48 83 EC 30")
 	};

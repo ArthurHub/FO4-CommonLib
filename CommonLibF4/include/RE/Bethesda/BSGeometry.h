@@ -162,7 +162,7 @@ namespace RE
 		void AttachProperty(NiShadeProperty* a_property)
 		{
 			using func_t = decltype(&BSGeometry::AttachProperty);
-			static REL::Relocation<func_t> func{ REL::RelocationID(940139, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(940139, 0) };  // VR: tested
 			return func(this, a_property);
 		}
 

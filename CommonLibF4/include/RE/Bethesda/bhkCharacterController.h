@@ -730,7 +730,7 @@ namespace RE
 		bool ApplyAngularImpulse(hkVector4f& a_impulse)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::ApplyAngularImpulse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(60083, 2277941) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(60083, 2277941) };  // VR: tested
 			return func(this, a_impulse);
 		}
 
@@ -1401,7 +1401,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::uint32_t& GetBumperMaterial()
 		{
-			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1232984, 2704804, 0x65A4F44) };  // VR: checked
+			static REL::Relocation<std::uint32_t*> data{ REL::VariantID(1232984, 2704804, 0x65A4F44) };  // VR: tested
 			return *data;
 		}
 

@@ -45,7 +45,7 @@ namespace RE
 		static void StartOver()
 		{
 			using func_t = decltype(&TextureUpdateStage::StartOver);
-			static REL::Relocation<func_t> func{ REL::RelocationID(812159, 2229526) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(812159, 2229526) };  // VR: tested
 			return func();
 		}
 
@@ -63,7 +63,7 @@ namespace RE
 		 */
 		[[nodiscard]] static std::span<float, 2> GetDegradeDistances()
 		{
-			static REL::Relocation<float(*)[2]> data{ REL::RelocationID(306844, 2698341) };  // VR: checked
+			static REL::Relocation<float(*)[2]> data{ REL::RelocationID(306844, 2698341) };  // VR: tested
 			return *data;
 		}
 

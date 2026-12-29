@@ -158,7 +158,7 @@ namespace RE
 		 */
 		[[nodiscard]] static BSTSmallArray<XAudio2Monitor, 8>& GetActiveMonitors()
 		{
-			static REL::Relocation<BSTSmallArray<XAudio2Monitor, 8>*> data{ REL::VariantID(65846, 2666254, 0x387E6D0) };  // VR: checked
+			static REL::Relocation<BSTSmallArray<XAudio2Monitor, 8>*> data{ REL::VariantID(65846, 2666254, 0x387E6D0) };  // VR: tested
 			return *data;
 		}
 

@@ -281,7 +281,7 @@ namespace RE
 		[[nodiscard]] bool CreateAnimationGraphManager(const char* a_projectName)
 		{
 			using func_t = decltype(&IAnimationGraphManagerHolder::CreateAnimationGraphManager);
-			static REL::Relocation<func_t> func{ REL::RelocationID(532453, 2214553) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(532453, 2214553) };  // VR: tested
 			return func(this, a_projectName);
 		}
 
@@ -292,7 +292,7 @@ namespace RE
 		[[nodiscard]] bool SetAnimationGraphTargets(NiAVObject& a_root, bool a_mapBones)
 		{
 			using func_t = decltype(&IAnimationGraphManagerHolder::SetAnimationGraphTargets);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1340816, 2214556) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1340816, 2214556) };  // VR: tested
 			return func(this, a_root, a_mapBones);
 		}
 	};
@@ -1016,7 +1016,7 @@ namespace RE
 		void RemoveBipedWeapon(BIPED_OBJECT a_slot, bool a_queue3DTasks)
 		{
 			using func_t = decltype(&BipedAnim::RemoveBipedWeapon);
-			static REL::Relocation<func_t> func{ REL::RelocationID(919473, 2194354) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(919473, 2194354) };  // VR: tested
 			return func(this, a_slot, a_queue3DTasks);
 		}
 
@@ -1077,7 +1077,7 @@ namespace RE
 		void GetTorchObject(BGSEquipIndex a_equipIndex, NiPointer<NiAVObject>& a_object)
 		{
 			using func_t = decltype(&BipedAnim::GetTorchObject);
-			static REL::Relocation<func_t> func{ REL::RelocationID(367686, 2194363) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(367686, 2194363) };  // VR: tested
 			return func(this, a_equipIndex, a_object);
 		}
 
@@ -2413,7 +2413,7 @@ namespace RE
 		void RestoreRagDollData(RagDollData* a_data)
 		{
 			using func_t = decltype(&TESObjectREFR::RestoreRagDollData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1341982, 2200875) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1341982, 2200875) };  // VR: tested
 			return func(this, a_data);
 		}
 
@@ -2814,7 +2814,7 @@ namespace RE
 		void SetDismembermentAppliedTo3D(BGSBodyPartDefs::LIMB_ENUM a_limb)
 		{
 			using func_t = decltype(&TESObjectREFR::SetDismembermentAppliedTo3D);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1569670, 2201106) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1569670, 2201106) };  // VR: tested
 			return func(this, a_limb);
 		}
 
@@ -2835,7 +2835,7 @@ namespace RE
 		void SaveRagDollData()
 		{
 			using func_t = decltype(&TESObjectREFR::SaveRagDollData);
-			static REL::Relocation<func_t> func{ REL::VariantID(1169449, 2200874, 0x3DF9F0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1169449, 2200874, 0x3DF9F0) };  // VR: tested
 			return func(this);
 		}
 
@@ -3446,7 +3446,7 @@ namespace RE
 		[[nodiscard]] static ObjectRefHandle CreateReference(std::uint8_t a_formType, bool a_add)
 		{
 			using func_t = decltype(&TESObjectREFR::CreateReference);
-			static REL::Relocation<func_t> func{ REL::RelocationID(744432, 2200771) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(744432, 2200771) };  // VR: tested
 			return func(a_formType, a_add);
 		}
 
@@ -3490,7 +3490,7 @@ namespace RE
 		[[nodiscard]] bool InvalidatesPreCalcDataForCell(TESObjectCELL* a_cell)
 		{
 			using func_t = decltype(&TESObjectREFR::InvalidatesPreCalcDataForCell);
-			static REL::Relocation<func_t> func{ REL::RelocationID(332226, 2201029) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(332226, 2201029) };  // VR: tested
 			return func(this, a_cell);
 		}
 

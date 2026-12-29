@@ -36,7 +36,7 @@ namespace RE
 		inline void Create()
 		{
 			using func_t = decltype(&Create);
-			static REL::Relocation<func_t> func{ REL::VariantID(1118299, 2318909, 0x28A4A60) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1118299, 2318909, 0x28A4A60) };  // VR: tested
 			return func();
 		}
 
@@ -46,7 +46,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline bool& GetDoubleWidthVR()
 		{
-			static REL::Relocation<bool*> data{ REL::VariantID(0, 0, 0x3926680) };  // VR: checked
+			static REL::Relocation<bool*> data{ REL::VariantID(0, 0, 0x3926680) };  // VR: tested
 			return *data;
 		}
 	}
@@ -551,7 +551,7 @@ namespace RE
 		inline void SetLandscapeCullFunc(LandscapeCullFunc_t* a_function)
 		{
 			using func_t = decltype(&SetLandscapeCullFunc);
-			static REL::Relocation<func_t> func{ REL::VariantID(1009268, 2318356, 0x284F040) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1009268, 2318356, 0x284F040) };  // VR: tested
 			return func(a_function);
 		}
 
@@ -562,7 +562,7 @@ namespace RE
 		inline void SetVATSEffectRenderFunc(VATSEffectRenderFunc_t* a_function)
 		{
 			using func_t = decltype(&SetVATSEffectRenderFunc);
-			static REL::Relocation<func_t> func{ REL::VariantID(1448266, 2318357, 0x284F050) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1448266, 2318357, 0x284F050) };  // VR: tested
 			return func(a_function);
 		}
 
@@ -573,7 +573,7 @@ namespace RE
 		inline void SetInterface3DPostRenderFunc(Interface3DRenderFunc_t* a_function)
 		{
 			using func_t = decltype(&SetInterface3DPostRenderFunc);
-			static REL::Relocation<func_t> func{ REL::VariantID(743689, 2318359, 0x284F070) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(743689, 2318359, 0x284F070) };  // VR: tested
 			return func(a_function);
 		}
 
@@ -584,7 +584,7 @@ namespace RE
 		inline void SetAdditional1stPersonFunc(Additional1stPersonFunc_t* a_function)
 		{
 			using func_t = decltype(&SetAdditional1stPersonFunc);
-			static REL::Relocation<func_t> func{ REL::VariantID(38485, 2318361, 0x284F090) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(38485, 2318361, 0x284F090) };  // VR: tested
 			return func(a_function);
 		}
 
@@ -604,7 +604,7 @@ namespace RE
 		inline void SetOcclusionMapRenderFunc(OcclusionMapRenderFunc_t* a_function)
 		{
 			using func_t = decltype(&SetOcclusionMapRenderFunc);
-			static REL::Relocation<func_t> func{ REL::VariantID(916141, 2318363, 0x284F0B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(916141, 2318363, 0x284F0B0) };  // VR: tested
 			return func(a_function);
 		}
 
@@ -615,7 +615,7 @@ namespace RE
 		inline void SetFrameStartFuncVR(FrameStartFuncVR_t* a_function)
 		{
 			using func_t = decltype(&SetFrameStartFuncVR);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x284F0C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x284F0C0) };  // VR: tested
 			return func(a_function);
 		}
 
@@ -625,7 +625,7 @@ namespace RE
 		inline void SetFinalRenderTarget(std::int32_t a_renderTarget)
 		{
 			using func_t = decltype(&SetFinalRenderTarget);
-			static REL::Relocation<func_t> func{ REL::VariantID(52347, 2318343, 0x284EF20) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(52347, 2318343, 0x284EF20) };  // VR: tested
 			return func(a_renderTarget);
 		}
 
@@ -634,7 +634,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline UpdateWaterFunc_t*& GetUpdateWaterFunc()
 		{
-			static REL::Relocation<UpdateWaterFunc_t**> data{ REL::VariantID(254226, 2712897, 0x6885CE0) };  // VR: checked
+			static REL::Relocation<UpdateWaterFunc_t**> data{ REL::VariantID(254226, 2712897, 0x6885CE0) };  // VR: tested
 			return *data;
 		}
 
@@ -643,7 +643,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline LandscapeCullFunc_t*& GetLandscapeCullFunc()
 		{
-			static REL::Relocation<LandscapeCullFunc_t**> data{ REL::VariantID(473367, 2712898, 0x6885CE8) };  // VR: checked
+			static REL::Relocation<LandscapeCullFunc_t**> data{ REL::VariantID(473367, 2712898, 0x6885CE8) };  // VR: tested
 			return *data;
 		}
 
@@ -652,7 +652,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline VATSEffectRenderFunc_t*& GetVATSEffectRenderFunc()
 		{
-			static REL::Relocation<VATSEffectRenderFunc_t**> data{ REL::VariantID(693228, 2712899, 0x6885CF0) };  // VR: checked
+			static REL::Relocation<VATSEffectRenderFunc_t**> data{ REL::VariantID(693228, 2712899, 0x6885CF0) };  // VR: tested
 			return *data;
 		}
 
@@ -661,7 +661,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline CompanionLocalMapRenderFunc_t*& GetCompanionLocalMapRenderFunc()
 		{
-			static REL::Relocation<CompanionLocalMapRenderFunc_t**> data{ REL::VariantID(1350784, 2712902, 0x6885D08) };  // VR: checked
+			static REL::Relocation<CompanionLocalMapRenderFunc_t**> data{ REL::VariantID(1350784, 2712902, 0x6885D08) };  // VR: tested
 			return *data;
 		}
 
@@ -670,7 +670,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline Additional1stPersonFunc_t*& GetAdditional1stPersonFunc()
 		{
-			static REL::Relocation<Additional1stPersonFunc_t**> data{ REL::VariantID(1570634, 2712903, 0x6885D10) };  // VR: checked
+			static REL::Relocation<Additional1stPersonFunc_t**> data{ REL::VariantID(1570634, 2712903, 0x6885D10) };  // VR: tested
 			return *data;
 		}
 
@@ -688,7 +688,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline FrameStartFuncVR_t*& GetFrameStartFuncVR()
 		{
-			static REL::Relocation<FrameStartFuncVR_t**> data{ REL::VariantID(0, 0, 0x6885D18) };  // VR: checked
+			static REL::Relocation<FrameStartFuncVR_t**> data{ REL::VariantID(0, 0, 0x6885D18) };  // VR: tested
 			return *data;
 		}
 
@@ -698,7 +698,7 @@ namespace RE
 		 */
 		[[nodiscard]] inline std::int32_t& GetFinalRenderTarget()
 		{
-			static REL::Relocation<std::int32_t*> data{ REL::VariantID(1178284, 2712885, 0x6885CB4) };  // VR: checked
+			static REL::Relocation<std::int32_t*> data{ REL::VariantID(1178284, 2712885, 0x6885CB4) };  // VR: tested
 			return *data;
 		}
 
@@ -835,7 +835,7 @@ namespace RE
 		[[nodiscard]] inline std::uint32_t AddVisibleDecal(void* a_query, BSDeferredDecal::BSDFDecal* a_decal)
 		{
 			using func_t = decltype(&AddVisibleDecal);
-			static REL::Relocation<func_t> func{ REL::VariantID(165434, 2318386, 0x2846B10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(165434, 2318386, 0x2846B10) };  // VR: tested
 			return func(a_query, a_decal);
 		}
 
@@ -846,7 +846,7 @@ namespace RE
 		inline void RenderDeferredDecals(BSScrapArray<BSDeferredDecal::BSDFDecal*>& a_decals, std::uint32_t a_groupCount, bool a_editor)
 		{
 			using func_t = decltype(&RenderDeferredDecals);
-			static REL::Relocation<func_t> func{ REL::VariantID(223495, 2318310, 0x2845CC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(223495, 2318310, 0x2845CC0) };  // VR: tested
 			return func(a_decals, a_groupCount, a_editor);
 		}
 

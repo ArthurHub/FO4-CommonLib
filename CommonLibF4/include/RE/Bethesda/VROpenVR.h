@@ -126,7 +126,7 @@ namespace RE::VROpenVR
 	inline void SubmitEye(void* a_compositor, std::int32_t a_eye, void* a_texture)
 	{
 		using func_t = decltype(&SubmitEye);
-		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BAC170) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BAC170) };  // VR: tested
 		return func(a_compositor, a_eye, a_texture);
 	}
 
@@ -137,7 +137,7 @@ namespace RE::VROpenVR
 	inline void SubmitBothEyes(void* a_texture)
 	{
 		using func_t = decltype(&SubmitBothEyes);
-		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BABE90) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1BABE90) };  // VR: tested
 		return func(a_texture);
 	}
 }

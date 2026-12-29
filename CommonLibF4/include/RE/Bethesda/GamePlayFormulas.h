@@ -207,7 +207,7 @@ namespace RE
 	[[nodiscard]] inline float GetWeaponAttackActionPoints(BGSObjectInstanceT<TESObjectWEAP> a_weapon, bool a_vats, bool a_special)
 	{
 		using func_t = decltype(&GetWeaponAttackActionPoints);
-		static REL::Relocation<func_t> func{ REL::VariantID(85995, 2209661, 0x6874C0) };  // VR: checked
+		static REL::Relocation<func_t> func{ REL::VariantID(85995, 2209661, 0x6874C0) };  // VR: tested
 		return func(a_weapon, a_vats, a_special);
 	}
 }

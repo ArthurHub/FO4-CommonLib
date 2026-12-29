@@ -308,14 +308,14 @@ namespace RE
 			if (REL::Module::IsVR()) {
 				// FO4VR's function takes what the others work out: the middle, then half the width and height
 				using func_t = void (*)(const NiColorA&);
-				static REL::Relocation<func_t> func{ REL::VariantID(864616, 2316561, 0x27AE360) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(864616, 2316561, 0x27AE360) };  // VR: tested
 				const auto                     halfWidth = (a_range.x2 - a_range.x1) / 2;
 				const auto                     halfHeight = (a_range.y1 - a_range.y2) / 2;
 				const NiColorA                 middleAndHalf{ static_cast<float>(a_range.x1 + halfWidth), static_cast<float>(a_range.y2 + halfHeight), static_cast<float>(halfWidth), static_cast<float>(halfHeight) };
 				return func(middleAndHalf);
 			}
 			using func_t = decltype(&BSShaderManager::SetLoadedRange);
-			static REL::Relocation<func_t> func{ REL::VariantID(864616, 2316561, 0x27AE360) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(864616, 2316561, 0x27AE360) };  // VR: tested
 			return func(a_range);
 		}
 

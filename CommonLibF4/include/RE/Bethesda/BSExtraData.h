@@ -2224,7 +2224,7 @@ namespace RE
 		void RemoveAll(bool a_delete)
 		{
 			using func_t = decltype(&BaseExtraList::RemoveAll);
-			static REL::Relocation<func_t> func{ REL::RelocationID(787543, 2190077) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(787543, 2190077) };  // VR: tested
 			return func(this, a_delete);
 		}
 
@@ -4742,7 +4742,7 @@ namespace RE
 		bool RestoreSavedHavokData(TESObjectREFR* a_ref)
 		{
 			using func_t = decltype(&ExtraDataList::RestoreSavedHavokData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(219894, 2190495) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(219894, 2190495) };  // VR: tested
 			return func(this, a_ref);
 		}
 

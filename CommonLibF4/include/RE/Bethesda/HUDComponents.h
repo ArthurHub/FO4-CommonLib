@@ -2043,7 +2043,7 @@ namespace RE
 		[[nodiscard]] bool CanDisplayXPChange(ExperienceModelData& a_data)
 		{
 			using func_t = decltype(&HUDNotificationsModel::CanDisplayXPChange);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1541491, 2221154) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1541491, 2221154) };  // VR: tested
 			return func(this, a_data);
 		}
 
@@ -2053,7 +2053,7 @@ namespace RE
 		void ClearSyncedXPUpdate()
 		{
 			using func_t = decltype(&HUDNotificationsModel::ClearSyncedXPUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(449586, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(449586, 0) };  // VR: tested
 			return func(this);
 		}
 
@@ -2063,7 +2063,7 @@ namespace RE
 		[[nodiscard]] bool IsExperienceMeterDoneShowingSyncedXP(XPChangeData& a_data)
 		{
 			using func_t = decltype(&HUDNotificationsModel::IsExperienceMeterDoneShowingSyncedXP);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1566176, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1566176, 0) };  // VR: tested
 			return func(this, a_data);
 		}
 
@@ -2073,7 +2073,7 @@ namespace RE
 		[[nodiscard]] bool IsExperienceMeterReadyToShowSyncedXP(XPChangeData& a_data)
 		{
 			using func_t = decltype(&HUDNotificationsModel::IsExperienceMeterReadyToShowSyncedXP);
-			static REL::Relocation<func_t> func{ REL::RelocationID(170386, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(170386, 0) };  // VR: tested
 			return func(this, a_data);
 		}
 
@@ -2083,7 +2083,7 @@ namespace RE
 		void SetSyncedXPUpdate(XPChangeData& a_data, std::uint32_t a_milliseconds)
 		{
 			using func_t = decltype(&HUDNotificationsModel::SetSyncedXPUpdate);
-			static REL::Relocation<func_t> func{ REL::RelocationID(543361, 0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(543361, 0) };  // VR: tested
 			return func(this, a_data, a_milliseconds);
 		}
 
@@ -2094,7 +2094,7 @@ namespace RE
 		void UpdateDisplayTimers(std::uint32_t a_minTime, std::uint32_t a_maxTime)
 		{
 			using func_t = decltype(&HUDNotificationsModel::UpdateDisplayTimers);
-			static REL::Relocation<func_t> func{ REL::RelocationID(27517, 2221152) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(27517, 2221152) };  // VR: tested
 			return func(this, a_minTime, a_maxTime);
 		}
 
@@ -2205,7 +2205,7 @@ namespace RE
 		void CalculateCompassAngle(const ObjectRefHandle& a_ref, MarkerIconTypes a_icon, bool a_showFloatingQuestMarker, bool a_hostile)
 		{
 			using func_t = decltype(&CalculateCompassMarkersFunctor::CalculateCompassAngle);
-			static REL::Relocation<func_t> func{ REL::RelocationID(915287, 2220615) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(915287, 2220615) };  // VR: tested
 			return func(this, a_ref, a_icon, a_showFloatingQuestMarker, a_hostile);
 		}
 

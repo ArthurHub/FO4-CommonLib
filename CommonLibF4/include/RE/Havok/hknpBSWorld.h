@@ -124,7 +124,7 @@ namespace RE
 		void UnmarkForRead()
 		{
 			using func_t = decltype(&hknpBSWorld::UnmarkForRead);
-			static REL::Relocation<func_t> func{ REL::RelocationID(485648, 2277694) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(485648, 2277694) };  // VR: tested
 			return func(this);
 		}
 
@@ -220,7 +220,7 @@ namespace RE
 		void ApplyBodyAngularImpulse(hknpBodyId a_bodyId, const hkVector4f& a_impulse)
 		{
 			using func_t = decltype(&hknpBSWorld::ApplyBodyAngularImpulse);
-			static REL::Relocation<func_t> func{ REL::RelocationID(222853, 2721631) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(222853, 2721631) };  // VR: tested
 			return func(this, a_bodyId, a_impulse);
 		}
 

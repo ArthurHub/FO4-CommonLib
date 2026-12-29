@@ -255,7 +255,7 @@ namespace RE
 		void SetupData(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_cell)
 		{
 			using func_t = decltype(&BSPathingLocation::SetupData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1102709, 2300673) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1102709, 2300673) };  // VR: tested
 			return func(this, a_location, a_cell);
 		}
 
@@ -974,7 +974,7 @@ namespace RE
 		[[nodiscard]] static BSTSmartPointer<PathingRequest> Create()
 		{
 			using func_t = PathingRequest* (*)(void*);
-			static REL::Relocation<func_t> func{ REL::RelocationID(233037, 2212803) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(233037, 2212803) };  // VR: tested
 			void*                          memory = RE::malloc(sizeof(PathingRequest));
 			return BSTSmartPointer<PathingRequest>{ memory ? func(memory) : nullptr };
 		}

@@ -80,7 +80,7 @@ namespace RE
 		void GetRegionSoundsCopy(BSTArray<TESRegionSound*>& a_sounds)
 		{
 			using func_t = decltype(&PlayerRegionState::GetRegionSoundsCopy);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1097292, 2233965) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1097292, 2233965) };  // VR: tested
 			return func(this, a_sounds);
 		}
 

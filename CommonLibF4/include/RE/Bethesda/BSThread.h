@@ -300,7 +300,7 @@ namespace RE
 			void Run()
 			{
 				using func_t = decltype(&JobQueue::Run);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28C97F0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28C97F0) };  // VR: tested
 				return func(this);
 			}
 
@@ -322,7 +322,7 @@ namespace RE
 		 */
 		[[nodiscard]] static RenderSubmissionThread* GetSingleton()
 		{
-			static REL::Relocation<RenderSubmissionThread**> singleton{ REL::VariantID(0, 0, 0x689B418) };  // VR: checked
+			static REL::Relocation<RenderSubmissionThread**> singleton{ REL::VariantID(0, 0, 0x689B418) };  // VR: tested
 			return singleton.address() ? *singleton : nullptr;
 		}
 
@@ -332,7 +332,7 @@ namespace RE
 		static void Create()
 		{
 			using func_t = decltype(&RenderSubmissionThread::Create);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBA10) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBA10) };  // VR: tested
 			return func();
 		}
 
@@ -342,7 +342,7 @@ namespace RE
 		void WaitUntilDone()
 		{
 			using func_t = decltype(&RenderSubmissionThread::WaitUntilDone);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBAC0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBAC0) };  // VR: tested
 			return func(this);
 		}
 
@@ -352,7 +352,7 @@ namespace RE
 		void QueueCameraData(const NiCamera* a_camera, bool a_useJitter, float a_minDepth, float a_maxDepth)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueCameraData);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBD40) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBD40) };  // VR: tested
 			return func(this, a_camera, a_useJitter, a_minDepth, a_maxDepth);
 		}
 
@@ -362,7 +362,7 @@ namespace RE
 		void QueueInverseCameraMatrices()
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueInverseCameraMatrices);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBDD0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBDD0) };  // VR: tested
 			return func(this);
 		}
 
@@ -372,7 +372,7 @@ namespace RE
 		void QueueSetCurrentRenderTarget(std::int32_t a_slot, std::int32_t a_renderTarget, std::int32_t a_mode)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueSetCurrentRenderTarget);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBF00) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BBF00) };  // VR: tested
 			return func(this, a_slot, a_renderTarget, a_mode);
 		}
 
@@ -382,7 +382,7 @@ namespace RE
 		void QueueSetStereo(bool a_stereo)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueSetStereo);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC050) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC050) };  // VR: tested
 			return func(this, a_stereo);
 		}
 
@@ -392,7 +392,7 @@ namespace RE
 		void QueueZPrePass(const NiCamera* a_firstCamera, const NiCamera* a_secondCamera, float a_firstDepthNear, float a_firstDepthFar, float a_secondDepthNear, float a_secondDepthFar)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueZPrePass);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC190) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC190) };  // VR: tested
 			return func(this, a_firstCamera, a_secondCamera, a_firstDepthNear, a_firstDepthFar, a_secondDepthNear, a_secondDepthFar);
 		}
 
@@ -403,7 +403,7 @@ namespace RE
 		void QueueDecals(GroupBatchState* a_state)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueDecals);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC230) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC230) };  // VR: tested
 			return func(this, a_state);
 		}
 
@@ -414,7 +414,7 @@ namespace RE
 		void QueueBlendedDecals(GroupBatchState* a_state)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueBlendedDecals);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC370) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC370) };  // VR: tested
 			return func(this, a_state);
 		}
 
@@ -424,7 +424,7 @@ namespace RE
 		void QueuePass(BSRenderPass* a_pass, GroupBatchState* a_state, bool a_alphaBlend)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueuePass);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC4B0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC4B0) };  // VR: tested
 			return func(this, a_pass, a_state, a_alphaBlend);
 		}
 
@@ -435,7 +435,7 @@ namespace RE
 		void QueueGroup(std::uint8_t a_group, GroupBatchState* a_state, bool a_alphaBlend)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueGroup);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC680) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC680) };  // VR: tested
 			return func(this, a_group, a_state, a_alphaBlend);
 		}
 
@@ -445,7 +445,7 @@ namespace RE
 		void QueueSortedGroup(std::uint8_t a_group, GroupBatchState* a_state, bool a_alphaBlend)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueSortedGroup);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC7C0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC7C0) };  // VR: tested
 			return func(this, a_group, a_state, a_alphaBlend);
 		}
 
@@ -455,7 +455,7 @@ namespace RE
 		void QueueAlphaPasses(GroupBatchState* a_state)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueAlphaPasses);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC900) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BC900) };  // VR: tested
 			return func(this, a_state);
 		}
 
@@ -466,7 +466,7 @@ namespace RE
 		void QueueForwardAlpha(GroupBatchState* a_state)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueForwardAlpha);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BCAD0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BCAD0) };  // VR: tested
 			return func(this, a_state);
 		}
 
@@ -478,7 +478,7 @@ namespace RE
 		void QueueRefraction(const NiCamera* a_camera, float a_firstDepthMin, float a_firstDepthMax, float a_depthMin, float a_depthMax, GroupBatchState* a_state)
 		{
 			using func_t = decltype(&RenderSubmissionThread::QueueRefraction);
-			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BD1D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x28BD1D0) };  // VR: tested
 			return func(this, a_camera, a_firstDepthMin, a_firstDepthMax, a_depthMin, a_depthMax, a_state);
 		}
 

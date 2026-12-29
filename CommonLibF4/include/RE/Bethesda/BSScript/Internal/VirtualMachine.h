@@ -293,7 +293,7 @@ namespace RE
 				[[nodiscard]] bool ProcessStructCleanup(float a_budget)
 				{
 					using func_t = decltype(&VirtualMachine::ProcessStructCleanup);
-					static REL::Relocation<func_t> func{ REL::RelocationID(155003, 2315240) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(155003, 2315240) };  // VR: tested
 					return func(this, a_budget);
 				}
 
@@ -388,7 +388,7 @@ namespace RE
 				[[nodiscard]] bool ProcessObjectCleanup(float a_budget, std::uint32_t& a_left)
 				{
 					using func_t = decltype(&VirtualMachine::ProcessObjectCleanup);
-					static REL::Relocation<func_t> func{ REL::RelocationID(1111819, 2315241) };  // VR: checked
+					static REL::Relocation<func_t> func{ REL::RelocationID(1111819, 2315241) };  // VR: tested
 					return func(this, a_budget, a_left);
 				}
 

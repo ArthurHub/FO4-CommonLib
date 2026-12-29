@@ -30,7 +30,7 @@ namespace RE
 		void RemoveLight(BSLight* a_light)
 		{
 			using func_t = decltype(&BSShaderPropertyLightData::RemoveLight);
-			static REL::Relocation<func_t> func{ REL::RelocationID(981017, 2319061) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(981017, 2319061) };  // VR: tested
 			return func(this, a_light);
 		}
 
@@ -41,7 +41,7 @@ namespace RE
 		void FenceAllLights()
 		{
 			using func_t = decltype(&BSShaderPropertyLightData::FenceAllLights);
-			static REL::Relocation<func_t> func{ REL::VariantID(1060633, 2319065, 0x28F2060) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1060633, 2319065, 0x28F2060) };  // VR: tested
 			return func(this);
 		}
 
@@ -52,7 +52,7 @@ namespace RE
 		void RemoveFencedLights(BSFadeNode* a_node)
 		{
 			using func_t = decltype(&BSShaderPropertyLightData::RemoveFencedLights);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1499863, 2319066) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1499863, 2319066) };  // VR: tested
 			return func(this, a_node);
 		}
 
@@ -62,7 +62,7 @@ namespace RE
 		void RemoveFromLights(BSFadeNode* a_node)
 		{
 			using func_t = decltype(&BSShaderPropertyLightData::RemoveFromLights);
-			static REL::Relocation<func_t> func{ REL::RelocationID(51609, 2319058) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(51609, 2319058) };  // VR: tested
 			return func(this, a_node);
 		}
 

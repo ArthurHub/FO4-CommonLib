@@ -827,7 +827,7 @@ namespace RE
 		inline void GetLoadedAreaExtents(NiPoint3& a_min, NiPoint3& a_max, bool a_companionMap)
 		{
 			using func_t = decltype(&GetLoadedAreaExtents);
-			static REL::Relocation<func_t> func{ REL::RelocationID(274773, 2224091) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(274773, 2224091) };  // VR: tested
 			return func(a_min, a_max, a_companionMap);
 		}
 

@@ -1518,7 +1518,7 @@ namespace RE
 		void LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size)
 		{
 			using func_t = decltype(&TESForm::LoadData);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1344469, 2193076) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1344469, 2193076) };  // VR: tested
 			return func(this, a_file, a_data, a_size);
 		}
 
@@ -1572,7 +1572,7 @@ namespace RE
 		void LoadForm(TESFile* a_file)
 		{
 			using func_t = decltype(&TESForm::LoadForm);
-			static REL::Relocation<func_t> func{ REL::RelocationID(759477, 2193140) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(759477, 2193140) };  // VR: tested
 			return func(this, a_file);
 		}
 
@@ -2926,7 +2926,7 @@ namespace RE
 		[[nodiscard]] std::int32_t GetDetachTime()
 		{
 			using func_t = decltype(&TESObjectCELL::GetDetachTime);
-			static REL::Relocation<func_t> func{ REL::RelocationID(551379, 2200239) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(551379, 2200239) };  // VR: tested
 			return func(this);
 		}
 
@@ -3308,7 +3308,7 @@ namespace RE
 		[[nodiscard]] bool GetLowestProcessMiddleLow()
 		{
 			using func_t = decltype(&TESObjectCELL::GetLowestProcessMiddleLow);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1452987, 2200181) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1452987, 2200181) };  // VR: tested
 			return func(this);
 		}
 

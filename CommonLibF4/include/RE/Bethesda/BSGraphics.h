@@ -1528,7 +1528,7 @@ namespace RE
 			[[nodiscard]] PixelShader* CreatePixelShaderFromStream(BSIStream* a_stream)
 			{
 				using func_t = decltype(&Renderer::CreatePixelShaderFromStream);
-				static REL::Relocation<func_t> func{ REL::RelocationID(957517, 2276951) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(957517, 2276951) };  // VR: tested
 				return func(this, a_stream);
 			}
 
@@ -1609,7 +1609,7 @@ namespace RE
 			void SetCameraState(const CameraStateData* a_camera, const NiRect<float>* a_viewport, float a_minDepth, float a_maxDepth)
 			{
 				using func_t = decltype(&Renderer::SetCameraState);
-				static REL::Relocation<func_t> func{ REL::VariantID(1105256, 0, 0x1DAA860) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(1105256, 0, 0x1DAA860) };  // VR: tested
 				return func(this, a_camera, a_viewport, a_minDepth, a_maxDepth);
 			}
 
@@ -1631,7 +1631,7 @@ namespace RE
 			static void SetupDynamicTriShape(BSDynamicTriShape* a_shape)
 			{
 				using func_t = decltype(&Renderer::SetupDynamicTriShape);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1DA7420) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1DA7420) };  // VR: tested
 				return func(a_shape);
 			}
 
@@ -1735,7 +1735,7 @@ namespace RE
 			void SetStereoAllowed(bool a_allowed)
 			{
 				using func_t = decltype(&Renderer::SetStereoAllowed);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94750) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94750) };  // VR: tested
 				return func(this, a_allowed);
 			}
 
@@ -1746,7 +1746,7 @@ namespace RE
 			void SetStereo(bool a_stereo)
 			{
 				using func_t = decltype(&Renderer::SetStereo);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94760) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94760) };  // VR: tested
 				return func(this, a_stereo);
 			}
 
@@ -1756,7 +1756,7 @@ namespace RE
 			[[nodiscard]] bool GetStereo()
 			{
 				using func_t = decltype(&Renderer::GetStereo);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94770) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94770) };  // VR: tested
 				return func(this);
 			}
 
@@ -1766,7 +1766,7 @@ namespace RE
 			[[nodiscard]] bool IsDrawingStereo()
 			{
 				using func_t = decltype(&Renderer::IsDrawingStereo);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94780) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D94780) };  // VR: tested
 				return func(this);
 			}
 
@@ -1777,7 +1777,7 @@ namespace RE
 			void SetScoped(bool a_scoped)
 			{
 				using func_t = decltype(&Renderer::SetScoped);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947A0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947A0) };  // VR: tested
 				return func(this, a_scoped);
 			}
 
@@ -1787,7 +1787,7 @@ namespace RE
 			[[nodiscard]] bool GetScoped()
 			{
 				using func_t = decltype(&Renderer::GetScoped);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947B0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947B0) };  // VR: tested
 				return func(this);
 			}
 
@@ -1797,7 +1797,7 @@ namespace RE
 			void SetScopePass(bool a_scopePass)
 			{
 				using func_t = decltype(&Renderer::SetScopePass);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947C0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947C0) };  // VR: tested
 				return func(this, a_scopePass);
 			}
 
@@ -1808,7 +1808,7 @@ namespace RE
 			[[nodiscard]] bool GetScopePass()
 			{
 				using func_t = decltype(&Renderer::GetScopePass);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947D0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947D0) };  // VR: tested
 				return func(this);
 			}
 
@@ -1818,7 +1818,7 @@ namespace RE
 			void SetUnk05(bool a_unk)
 			{
 				using func_t = decltype(&Renderer::SetUnk05);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947E0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947E0) };  // VR: tested
 				return func(this, a_unk);
 			}
 
@@ -1828,7 +1828,7 @@ namespace RE
 			[[nodiscard]] bool GetUnk05()
 			{
 				using func_t = decltype(&Renderer::GetUnk05);
-				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947F0) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(0, 0, 0x1D947F0) };  // VR: tested
 				return func(this);
 			}
 
@@ -2227,7 +2227,7 @@ namespace RE
 			void CacheCameraData(const NiCamera* a_camera, bool a_useJitter)
 			{
 				using func_t = decltype(&State::CacheCameraData);
-				static REL::Relocation<func_t> func{ REL::VariantID(969049, 2277088, 0x1DA8C40) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(969049, 2277088, 0x1DA8C40) };  // VR: tested
 				return func(this, a_camera, a_useJitter);
 			}
 
@@ -2276,7 +2276,7 @@ namespace RE
 			[[nodiscard]] CameraStateData* FindCameraStateData(const NiCamera* a_camera, bool a_jitter)
 			{
 				using func_t = decltype(&State::FindCameraStateData);
-				static REL::Relocation<func_t> func{ REL::VariantID(279742, 0, 0x1DAAF30) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(279742, 0, 0x1DAAF30) };  // VR: tested
 				return func(this, a_camera, a_jitter);
 			}
 
@@ -2848,7 +2848,7 @@ namespace RE
 			void SetUseDynamicResolutionViewportAsDefaultViewport(bool a_use)
 			{
 				using func_t = decltype(&RenderTargetManager::SetUseDynamicResolutionViewportAsDefaultViewport);
-				static REL::Relocation<func_t> func{ REL::VariantID(676851, 2277194, 0x1DBA030) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::VariantID(676851, 2277194, 0x1DBA030) };  // VR: tested
 				return func(this, a_use);
 			}
 
@@ -3044,7 +3044,7 @@ namespace RE
 		inline void SetDirtyStates(bool a_outputStateOnly, bool a_compute)
 		{
 			using func_t = decltype(&SetDirtyStates);
-			static REL::Relocation<func_t> func{ REL::VariantID(1557284, 2277017, 0x1D9B5D0) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1557284, 2277017, 0x1D9B5D0) };  // VR: tested
 			return func(a_outputStateOnly, a_compute);
 		}
 
@@ -3054,7 +3054,7 @@ namespace RE
 		inline void SaveD3D11TextureToFile(REX::W32::ID3D11Texture2D* a_texture, const char* a_path, TextureFileFormat a_format, bool a_saveAlpha, bool a_noConversion)
 		{
 			using func_t = decltype(&SaveD3D11TextureToFile);
-			static REL::Relocation<func_t> func{ REL::RelocationID(146224, 2277032) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(146224, 2277032) };  // VR: tested
 			return func(a_texture, a_path, a_format, a_saveAlpha, a_noConversion);
 		}
 
@@ -3344,7 +3344,7 @@ namespace RE
 		inline void WaitBufferUntilReady(Buffer* a_buffer, bool a_escalate)
 		{
 			using func_t = decltype(&WaitBufferUntilReady);
-			static REL::Relocation<func_t> func{ REL::RelocationID(21070, 2276803) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(21070, 2276803) };  // VR: tested
 			return func(a_buffer, a_escalate);
 		}
 	}

@@ -374,7 +374,7 @@ namespace RE::BGSMod
 			void Load(TESFile* a_file)
 			{
 				using func_t = decltype(&Items::Load);
-				static REL::Relocation<func_t> func{ REL::RelocationID(1159322, 2189241) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(1159322, 2189241) };  // VR: tested
 				return func(this, a_file);
 			}
 
@@ -393,7 +393,7 @@ namespace RE::BGSMod
 			static bool CreateInstanceDataForReference(TESObjectREFR* a_ref, const INSTANCE_FILTER* a_filter, bool a_useDefault)
 			{
 				using func_t = decltype(&Items::CreateInstanceDataForReference);
-				static REL::Relocation<func_t> func{ REL::RelocationID(67834, 2189243) };  // VR: checked
+				static REL::Relocation<func_t> func{ REL::RelocationID(67834, 2189243) };  // VR: tested
 				return func(a_ref, a_filter, a_useDefault);
 			}
 

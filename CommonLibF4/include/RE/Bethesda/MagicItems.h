@@ -236,7 +236,7 @@ namespace RE
 		void LoadEffectItemList(TESFile* a_file, const char* a_name)
 		{
 			using func_t = decltype(&MagicItem::LoadEffectItemList);
-			static REL::Relocation<func_t> func{ REL::VariantID(282300, 2189830, 0x78A30) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(282300, 2189830, 0x78A30) };  // VR: tested
 			return func(this, a_file, a_name);
 		}
 

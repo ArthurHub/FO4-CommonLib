@@ -308,7 +308,7 @@ namespace RE
 		static void AddToBiped(const BGSObjectInstanceT<TESObjectARMO>& a_armor, TESRace* a_race, BSTSmartPointer<BipedAnim>& a_biped, SEX a_sex, std::uint16_t a_addonIndex)
 		{
 			using func_t = decltype(&TESObjectARMO::AddToBiped);
-			static REL::Relocation<func_t> func{ REL::RelocationID(724793, 2198529) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(724793, 2198529) };  // VR: tested
 			return func(a_armor, a_race, a_biped, a_sex, a_addonIndex);
 		}
 

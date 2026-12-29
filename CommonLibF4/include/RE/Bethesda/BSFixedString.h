@@ -386,7 +386,7 @@ namespace RE
 		static void LoadChunk(BSFixedStringCS& a_text, TESFile& a_file)
 		{
 			using func_t = decltype(&BGSLocalizedStringIL::LoadChunk);
-			static REL::Relocation<func_t> func{ REL::VariantID(604066, 2194240, 0x1BB800) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(604066, 2194240, 0x1BB800) };  // VR: tested
 			return func(a_text, a_file);
 		}
 	};

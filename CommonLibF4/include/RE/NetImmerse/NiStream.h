@@ -295,7 +295,7 @@ namespace RE
 		void LoadFixedString(BSFixedString& a_string)
 		{
 			using func_t = decltype(&NiStream::LoadFixedString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1374106, 2270583) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1374106, 2270583) };  // VR: tested
 			return func(this, a_string);
 		}
 
@@ -305,7 +305,7 @@ namespace RE
 		void SaveFixedString(const BSFixedString& a_string)
 		{
 			using func_t = decltype(&NiStream::SaveFixedString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1014994, 2270584) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1014994, 2270584) };  // VR: tested
 			return func(this, a_string);
 		}
 
@@ -316,7 +316,7 @@ namespace RE
 		void LoadCString(char*& a_string)
 		{
 			using func_t = decltype(&NiStream::LoadCString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(949310, 2270581) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(949310, 2270581) };  // VR: tested
 			return func(this, a_string);
 		}
 
@@ -326,7 +326,7 @@ namespace RE
 		void LoadCStringAsFixedString(BSFixedString& a_string)
 		{
 			using func_t = decltype(&NiStream::LoadCStringAsFixedString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(217160, 2270585) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(217160, 2270585) };  // VR: tested
 			return func(this, a_string);
 		}
 
@@ -336,7 +336,7 @@ namespace RE
 		void SaveCString(const char* a_string)
 		{
 			using func_t = decltype(&NiStream::SaveCString);
-			static REL::Relocation<func_t> func{ REL::RelocationID(590316, 2270582) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(590316, 2270582) };  // VR: tested
 			return func(this, a_string);
 		}
 

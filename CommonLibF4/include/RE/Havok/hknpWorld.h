@@ -1203,7 +1203,7 @@ namespace RE
 		void ActivateBodiesInAabb16(const hkAabb16& a_box)
 		{
 			using func_t = decltype(&hknpWorld::ActivateBodiesInAabb16);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1063493, 2255698) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1063493, 2255698) };  // VR: tested
 			return func(this, a_box);
 		}
 

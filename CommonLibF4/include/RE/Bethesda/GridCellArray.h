@@ -153,7 +153,7 @@ namespace RE
 		void EnableQueuedCellAttachDetach(bool a_enable)
 		{
 			using func_t = decltype(&GridCellArray::EnableQueuedCellAttachDetach);
-			static REL::Relocation<func_t> func{ REL::RelocationID(661044, 2194586) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(661044, 2194586) };  // VR: tested
 			return func(this, a_enable);
 		}
 

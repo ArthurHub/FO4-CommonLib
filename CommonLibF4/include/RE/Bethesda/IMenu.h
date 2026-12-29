@@ -1212,7 +1212,7 @@ namespace RE
 		void EnableVerticalGradient()
 		{
 			using func_t = decltype(&BSGFxShaderFXTarget::EnableVerticalGradient);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1235532, 2287024) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1235532, 2287024) };  // VR: tested
 			return func(this);
 		}
 
@@ -1786,7 +1786,7 @@ namespace RE
 		void UnloadInventoryItem()
 		{
 			using func_t = decltype(&Inventory3DManager::UnloadInventoryItem);
-			static REL::Relocation<func_t> func{ REL::RelocationID(524897, 2249089) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(524897, 2249089) };  // VR: tested
 			return func(this);
 		}
 
@@ -1796,7 +1796,7 @@ namespace RE
 		void RotateModel(const NiPoint2& a_input)
 		{
 			using func_t = decltype(&Inventory3DManager::RotateModel);
-			static REL::Relocation<func_t> func{ REL::RelocationID(1210026, 2249111) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(1210026, 2249111) };  // VR: tested
 			return func(this, a_input);
 		}
 
@@ -1807,7 +1807,7 @@ namespace RE
 		void Display()
 		{
 			using func_t = decltype(&Inventory3DManager::Display);
-			static REL::Relocation<func_t> func{ REL::VariantID(475804, 2249085, 0x1306E70) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(475804, 2249085, 0x1306E70) };  // VR: tested
 			return func(this);
 		}
 
@@ -3174,7 +3174,7 @@ namespace RE
 		void BuildSharedContainer()
 		{
 			using func_t = decltype(&WorkbenchMenuBase::BuildSharedContainer);
-			static REL::Relocation<func_t> func{ REL::RelocationID(589226, 2224943) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::RelocationID(589226, 2224943) };  // VR: tested
 			return func(this);
 		}
 

@@ -974,7 +974,7 @@ namespace RE
 		void SetFacialBoneMorphIntensity(float a_intensity)
 		{
 			using func_t = decltype(&TESNPC::SetFacialBoneMorphIntensity);
-			static REL::Relocation<func_t> func{ REL::VariantID(1256673, 2207415, 0x59F710) };  // VR: checked
+			static REL::Relocation<func_t> func{ REL::VariantID(1256673, 2207415, 0x59F710) };  // VR: tested
 			return func(this, a_intensity);
 		}
 
