@@ -234,13 +234,13 @@ namespace RE
 
 		/**
 		 * Clears an object's render passes and takes it out of the lights that light it. a_fromPortalGraph: also out of the
-		 * portal graph's always rendered objects, at once or queued (a_immediate).
+		 * portal graph's always rendered objects, queued (a_queue) or at once.
 		 */
-		void RemoveObject(BSFadeNode* a_object, bool a_fromPortalGraph, bool a_immediate)
+		void RemoveObject(BSFadeNode* a_object, bool a_fromPortalGraph, bool a_queue)
 		{
 			using func_t = decltype(&ShadowSceneNode::RemoveObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(1286835, 2317471) };  // VR: checked
-			return func(this, a_object, a_fromPortalGraph, a_immediate);
+			return func(this, a_object, a_fromPortalGraph, a_queue);
 		}
 
 		/**
