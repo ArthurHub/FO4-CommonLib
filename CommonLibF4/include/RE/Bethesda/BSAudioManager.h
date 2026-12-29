@@ -492,7 +492,7 @@ namespace RE
 
 		/**
 		 * Takes a message from the free list and fills it in. What the data and the pointer are depends on the
-		 * message. The caller holds the message lock.
+		 * message, whose highest bit is dropped. The caller holds the message lock.
 		 */
 		[[nodiscard]] SoundMessage* AcquireMessage(SOUND_MSG a_message, std::uint32_t a_soundID, std::int64_t a_data, void* a_pointer, NiAVObject* a_object, const NiPoint3& a_position)
 		{

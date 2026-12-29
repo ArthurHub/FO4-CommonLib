@@ -45,7 +45,7 @@ namespace RE
 		static constexpr auto VTABLE{ VTABLE::Sun };
 
 		/**
-		 * Where the sun stands in the sky, relative to its root; Update writes it each frame.
+		 * Where the sun stands in the sky: the local place of its root node. Update writes it each frame.
 		 */
 		[[nodiscard]] static NiPoint3& GetPosition()
 		{

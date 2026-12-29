@@ -286,7 +286,8 @@ namespace RE
 		}
 
 		/**
-		 * Makes the holder's graphs move the nodes under a_root; false without a manager.
+		 * Makes the holder's graph move the nodes under a_root. False without a manager, for one that hasn't exactly one graph, and when the
+		 * graph moves another root already.
 		 */
 		[[nodiscard]] bool SetAnimationGraphTargets(NiAVObject& a_root, bool a_mapBones)
 		{

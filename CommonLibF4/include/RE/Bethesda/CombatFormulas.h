@@ -400,7 +400,8 @@ namespace RE
 	namespace CombatAIFormulas
 	{
 		/**
-		 * How much the size of an actor's combat group adds to its will to attack.
+		 * What the others who fight the player make of an actor's will to attack him: his combat style's groupOffensiveMult to the power of
+		 * their number. 1 for an actor with another target, for a style with 1 or more, and as a rule for one the player aims at.
 		 */
 		[[nodiscard]] inline float CalcGroupOffensiveMult(Actor* a_actor)
 		{

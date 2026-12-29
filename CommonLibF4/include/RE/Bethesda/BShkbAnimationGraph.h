@@ -253,7 +253,8 @@ namespace RE
 		}
 
 		/**
-		 * Sends an event to the graph. False when the graph doesn't know it or isn't active.
+		 * Sends an event to the graph. True when it started a transition: false for one the graph doesn't know or has nothing to do for,
+		 * and while the graph isn't active or waits to link its global transitions again.
 		 */
 		[[nodiscard]] bool ReceiveRequestImpl(const BSFixedString& a_event, BSScrapArray<BSTTuple<BSFixedString, BSFixedString>>* a_events)
 		{
@@ -263,7 +264,7 @@ namespace RE
 		}
 
 		/**
-		 * Copies the state of the graph this one follows.
+		 * Copies the local rotation and place of the nodes the graph moves into its character's pose. The scale isn't copied.
 		 */
 		void SyncFromTargetImpl()
 		{

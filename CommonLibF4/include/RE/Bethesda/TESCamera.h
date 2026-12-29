@@ -774,7 +774,8 @@ namespace RE
 		}
 
 		/**
-		 * Switches to the first person state.
+		 * Switches to the first person state, or to the dialogue camera while that one can run. Nothing while the camera follows somebody
+		 * else than the player or his mount, and on FO4VR while the headset runs (VROpenVR::GetVRSystem).
 		 */
 		void Force1stPerson()
 		{
@@ -784,7 +785,8 @@ namespace RE
 		}
 
 		/**
-		 * Switches to the third person state, or to the dialogue camera while that one can run.
+		 * Switches to the third person state, or to the dialogue camera while that one can run. On FO4VR it does nothing while the headset
+		 * runs (VROpenVR::GetVRSystem).
 		 */
 		void Force3rdPerson()
 		{

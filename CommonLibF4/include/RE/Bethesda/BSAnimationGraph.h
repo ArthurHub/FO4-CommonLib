@@ -231,7 +231,8 @@ namespace RE
 		static_assert(sizeof(DependentManagerSmartPtr) == 0x08);
 
 		/**
-		 * Sends an animation event to the manager's graphs; returns how many took it.
+		 * Sends an animation event to the active graph and to the managers that depend on this one: 1 when the active graph took it (as
+		 * BShkbAnimationGraph::ReceiveRequestImpl says), else 0.
 		 */
 		[[nodiscard]] std::uint32_t ProcessGraphEvent(const BSFixedString& a_event)
 		{
@@ -563,7 +564,8 @@ namespace RE
 		BehaviorNameRemappingSingleton() = delete;
 
 		/**
-		 * Replaces a_name with the behavior name the game uses in its place; false when it has none.
+		 * Replaces a_name with the behavior name the game uses in its place, as often as that one has another in turn. False when it has
+		 * none. Only names with "Wrapping" in them are looked up.
 		 */
 		static bool GetRemappedBehaviorName(BSFixedString& a_name)
 		{

@@ -440,13 +440,14 @@ namespace RE
 		}
 
 		/**
-		 * Lets an actor's graphs give up some subgraphs, whose handles are emptied. What a_flag does isn't settled.
+		 * Lets an actor's graphs give up some subgraphs, and takes the handles of those they had off the array. a_relinkNow is
+		 * BSBehaviorGraphSwapSingleton::ReleaseSubGraph's.
 		 */
-		inline void ReleaseSubGraph(Actor& a_actor, BSTSmallArray<SubgraphHandle, 2>& a_handles, bool a_flag)
+		inline void ReleaseSubGraph(Actor& a_actor, BSTSmallArray<SubgraphHandle, 2>& a_handles, bool a_relinkNow)
 		{
 			using func_t = decltype(&ReleaseSubGraph);
 			static REL::Relocation<func_t> func{ REL::RelocationID(143557, 2236386) };  // VR: checked
-			return func(a_actor, a_handles, a_flag);
+			return func(a_actor, a_handles, a_relinkNow);
 		}
 
 		/**

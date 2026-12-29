@@ -2088,8 +2088,8 @@ namespace RE
 		}
 
 		/**
-		 * Moves the time of the notification that shows on: a_minTime and a_maxTime, in milliseconds, bound how long
-		 * it stays, by whether others wait.
+		 * Moves the time of the notification that shows on, and takes it away once it is over. It starts with a_minTime when it is the
+		 * only one and with a_maxTime when others wait, in milliseconds. One left alone ends as soon as it has shown for a_minTime.
 		 */
 		void UpdateDisplayTimers(std::uint32_t a_minTime, std::uint32_t a_maxTime)
 		{

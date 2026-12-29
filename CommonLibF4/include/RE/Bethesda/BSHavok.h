@@ -803,6 +803,10 @@ namespace RE
 			return func(a_object, a_source, a_magnitude, a_arg4);
 		}
 
+		/**
+		 * Sets or clears the kNotifyPos of the reference's collision object (bhkNPCollisionObjectBase::Flag), an actor's being the first below
+		 * his 3D. Setting it sets kSetLocalPos too, which clearing leaves. True when that changed kNotifyPos.
+		 */
 		[[nodiscard]] inline bool NotifyReferenceOfDynamicMovement(TESObjectREFR& a_ref, bool a_moving)
 		{
 			using func_t = decltype(&NotifyReferenceOfDynamicMovement);

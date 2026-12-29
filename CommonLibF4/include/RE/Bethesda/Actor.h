@@ -2995,8 +2995,8 @@ namespace RE
 		}
 
 		/**
-		 * Queues the actor's critical stage (TaskQueueInterface::QueueActorApplyCriticalStage) when it has a current
-		 * process; nothing without one.
+		 * Queues the actor's critical stage (TaskQueueInterface::QueueActorApplyCriticalStage) when its 3D is loaded;
+		 * nothing without one.
 		 */
 		void ApplyCriticalStage()
 		{
@@ -5376,7 +5376,7 @@ namespace RE
 
 		/**
 		 * Whether the actor has a line of sight to a_target, whichever way he looks. Answers from the last check and asks for a new
-		 * one.
+		 * one when a_priority wants it. False too without a check, or with one that is too old for a_priority.
 		 */
 		bool Request360LOS(Actor* a_target, DETECTION_PRIORITY a_priority)
 		{

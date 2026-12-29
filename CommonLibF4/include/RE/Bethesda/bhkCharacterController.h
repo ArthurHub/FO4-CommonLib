@@ -724,7 +724,10 @@ namespace RE
 			return func(this, a_linearOut, a_angularOut);
 		}
 
-		void ApplyAngularImpulse(hkVector4f& a_impulse)
+		/**
+		 * Turns its body by an angular impulse in Havok's units; false when the object isn't in a world.
+		 */
+		bool ApplyAngularImpulse(hkVector4f& a_impulse)
 		{
 			using func_t = decltype(&bhkNPCollisionObject::ApplyAngularImpulse);
 			static REL::Relocation<func_t> func{ REL::RelocationID(60083, 2277941) };  // VR: checked
