@@ -620,11 +620,15 @@ namespace RE
 			return func(this, a_stackID);
 		}
 
-		bool IsQuestObject(std::int32_t a_stackIterations)
+		/**
+		 * Whether one stack, by its index, is a quest's item. False for an index it doesn't have: -1 doesn't ask for any stack
+		 * (TESObjectREFR::HasQuestObject looks at all of them).
+		 */
+		bool IsQuestObject(std::uint32_t a_stackID)
 		{
 			using func_t = decltype(&BGSInventoryItem::IsQuestObject);
 			static REL::Relocation<func_t> func{ REL::RelocationID(823447, 2194076) };
-			return func(this, a_stackIterations);
+			return func(this, a_stackID);
 		}
 
 		// Joins the stacks that a menu shows as one, and drops the empty ones.
