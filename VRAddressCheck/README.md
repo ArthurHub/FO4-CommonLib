@@ -1,58 +1,62 @@
-# VR address check
+# Check Fallout 4 VR addresses
 
-`vr_address_check.py` checks every address FO4-CommonLib uses on Fallout 4 VR against the game, with no game
-running. It needs Python 3 and nothing else.
+[`vr_address_check.py`](vr_address_check.py) compares relocation declarations in the library headers with
+the VR Address Library and a local executable. It also checks recognized call sites and setting names.
+Run it after an address change. The game can stay closed.
 
+## Generate a report
+
+Use Python 3 with the standard library. From the repository root, replace the two example paths with
+a readable Fallout4VR.exe 1.2.72 with decrypted code and the matching
+[VR Address Library](https://www.nexusmods.com/fallout4/mods/64879) CSV. For release checks use the
+[minimum supported version](../CommonLibF4/include/REL/IDDB.h) so that a newer CSV cannot hide a missing ID.
+
+```powershell
+$inputs = @(
+    '--exe', 'C:\Fallout builds\VR\Fallout4VR-decrypted.exe',
+    '--csv', 'C:\Fallout builds\VR\version-1-2-72-0.csv'
+)
+python VRAddressCheck/vr_address_check.py @inputs --out vr-report.md
 ```
-python vr_address_check.py --exe Fallout4VR-decrypted.exe --csv version-1-2-72-0.csv --db fo4_database.csv --out report.md
-```
 
-- `--exe`: Fallout4VR.exe 1.2.72 with its code decrypted. The Steam copy's `.text` is encrypted on disk, so
-  decrypt it with [Steamless](https://github.com/atom0s/Steamless) first.
-- `--csv`: the `version-1-2-72-0.csv` of [VR Address Library for F4SEVR Plugins](https://www.nexusmods.com/fallout4/mods/64879),
-  the file plugins load at runtime.
-- `--db` (optional): `fo4_database.csv` from [fallout_vr_address_library](https://github.com/alandtse/fallout_vr_address_library),
-  which names the functions in the report.
-- `--include` defaults to `../CommonLibF4/include`.
+The console shows counts. `--out` saves the detailed Markdown report. Two optional arguments help with investigation.
 
-## What it checks
+- `--db` accepts `fo4_database.csv` from the [VR address database](https://github.com/alandtse/fallout_vr_address_library)
+  to add known function names to the report.
+- `--include` selects the header tree. The default is this checkout's `CommonLibF4/include`.
 
-Each relocation in the headers is resolved the way `REL` resolves it on VR: an ID through the CSV, the VR
-offset of a `VariantID` or `VariantOffset` as is. Then:
+## Interpret the result
+
+**Exit code 1** means a tagged problem, a stale `broken` tag, or a failed call-site or setting check.
+**Exit code 0** can still include untagged problems. Review the **Problems** section and the separate
+count of missing RTTI and vtable IDs. Expected failures tagged `broken` appear under **Known broken**.
 
 | Result | Meaning |
-|---|---|
-| `ID missing in VR CSV` | the ID resolves to 0 on VR, so using it stops the plugin with a message that names the binding. Give it a `VariantID` with the VR offset. |
-| `not a function start` | a function's address is inside another function, or between functions. |
-| `function in .data` | a function's ID maps to data on VR: the ID is wrong for VR. |
-| `ok`, `ok (leaf)` | a function at a `.pdata` entry, or a frameless leaf function right after `int3` / `ret` padding. |
-| `ok (data)`, `ok (code)` | anything else that resolves inside the image. |
+| --- | --- |
+| `no VR address` | The selected ID is explicitly zero. Check that VR support was intentionally omitted |
+| `ID missing in VR CSV` | A nonzero ID has no row. [Runtime lookup](../CommonLibF4/docs/runtime-support.md#missing-addresses) terminates the game. Check the CSV release and the ID |
+| `outside the image` | The offset falls outside the executable's sections. A zero VR offset in a `VariantID` can also produce this result |
+| `not a function start` | The address is inside another function or in a gap without recognized padding |
+| `function in .data` | A callable resolved to data. Inspect the binding and its VR target |
+| `ok`, `ok (leaf)` | The address matches a function start in `.pdata` or a possible leaf function after `int3` or `ret` |
+| `ok (data)`, `ok (code)` | The address falls in a section of the image. The scanner did not classify the declaration as a callable |
 
-The call sites in `HookSites.h` that VR has (its function plus its offset) must still be `call rel32` to their callee,
-and the Setting objects in `VRSettings.h` must carry the name they are declared for.
-`HookSites.h`'s `VariantOffset`s are offsets into a function, not addresses: they are not checked as relocations.
-
-The exit code is 1 when a tagged relocation, a hook site or a setting fails, so the check can gate a change.
+The scanner recognizes specific declaration patterns in headers. It uses the CSV for IDs and reads VR
+offsets directly. In [HookSites.h](../CommonLibF4/include/RE/Bethesda/HookSites.h), the offsets are
+relative to functions. The separate call check verifies a five-byte relative call to the expected target.
+It does not validate every patch site. For [VRSettings.h](../CommonLibF4/include/RE/Bethesda/VRSettings.h)
+it compares setting names with those in the executable.
 
 ## VR markers
 
-A relocation's line carries a marker comment that says how far it is known to work on Fallout 4 VR:
+Use the [shared definitions](../README.md#what-works-on-vr). Place the marker on the relocation line
+in the same change that adds or tests the binding.
 
-- `// VR: verified`: tested, and somebody who hadn't seen the declaration read the game's code, and what he found agrees with
-  the name, the arguments, the result and the comment.
-- `// VR: tested`: seen to work in the game on VR, by a test that looked at its effect or by a released mod that uses it. That
-  says nothing about every word of its comment. For a hook site: its bytes are there in the running game, and it is shown to
-  be the right place and not another one with the same bytes.
-- `// VR: checked`: address and arguments read in the VR binary, never seen to work in the game. The description may be wrong:
-  look at what your first call does.
-- `// VR: broken (why)`: known not to work on VR, with the reason (usually an ID the VR address library
-  lacks, with no VR address found for it yet). Using it on VR stops the
-  plugin with a message that names the binding; its `address()` is 0.
-- no marker: unknown on VR.
+- An offline match alone cannot establish the arguments, return value or observed effect.
+- For `tested`, record an observable effect or a released mod using the binding. For a hook, confirm the live
+  bytes and establish that the call is the intended one.
+- For `verified`, an independent reader must also confirm the name, arguments, result and description without
+  seeing the declaration first. Changing any of those four returns the tag to `tested` pending review.
+- Give a reason with `broken`. If the address starts resolving, investigate before changing the tag.
 
-Tag a relocation in the same change that adds or tests it. Whoever changes the name, the arguments, the result or the comment
-of a verified one makes it `tested` again. The report counts the markers, lists the
-known-broken ones with their reasons apart from new problems, and lists every verified, tested or checked relocation
-with the game's own name for its address.
-
-The exit code is also 1 when a relocation tagged broken resolves after all, so its tag gets a look.
+See [Contributing](../CONTRIBUTING.md#add-or-change-a-binding) for the remaining checks.

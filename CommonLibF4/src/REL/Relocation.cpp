@@ -36,7 +36,7 @@ namespace REL
 		}
 
 		/**
-		 * Stops the plugin at the use of an address the running game lacks, naming the binding declared at a_where.
+		 * Reports the missing binding declared at a_where and terminates the process.
 		 */
 		void fail_no_address(const std::source_location& a_where) noexcept
 		{
@@ -44,8 +44,8 @@ namespace REL
 		}
 
 		/**
-		 * Stops the plugin before it writes to a place in the first 64 KiB, which Windows never maps: the address of
-		 * something the running game lacks (0), or an offset added to it.
+		 * Terminates the process before a write to the first 64 KiB, which Windows never maps.
+		 * This catches both missing addresses and small offsets added to them.
 		 */
 		void check_destination(std::uintptr_t a_dst) noexcept
 		{

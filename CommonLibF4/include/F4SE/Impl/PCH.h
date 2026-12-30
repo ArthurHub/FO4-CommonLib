@@ -519,9 +519,8 @@ namespace F4SE
 		}
 
 		/**
-		 * Gives an object the plugin makes the game's vtable of its class. A game that lacks the class stops the plugin,
-		 * naming a_where, the constructor that calls this: the engine would call through the plugin's own vtable. False
-		 * only in a process with no game (REL::NO_GAME), whose objects keep the vtable they have.
+		 * Installs the game's vtable on a plugin-created object. A missing vtable reports a_where and terminates
+		 * the game process. With REL::NO_GAME the object keeps its own vtable and the function returns false.
 		 */
 		template <class T>
 		bool emplace_vtable(T* a_ptr, std::source_location a_where = std::source_location::current())

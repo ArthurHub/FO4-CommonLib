@@ -30,10 +30,10 @@ carries it as a submodule, and the mods build on that. It keeps upstream's names
   library's (the `f4` ID when left out, as the VR library keeps old-gen IDs), `ae` the 1.11.x one (the `ng` ID when
   left out; `AEAddressMatch` finds where 1.11.x moved it). An address with no VR ID is a `REL::VariantID(f4, ng,
   vrOffset)`.
-- An address a game lacks is a 0 in its place. `address()` is 0 there in every form and only asks; using the
-  `REL::Relocation` there (a call, `get()`, `*`, `->`, a `write*`) stops the plugin with a message naming the binding's
-  line. `safe_write`, `safe_fill` and F4SE's trampoline stop too when the plain address they are given is in the first
-  64 KiB. A getter that answers null on such a game tests `address()` before it uses the relocation.
+- Use an explicit zero for an unsupported runtime in `RelocationID` or `VariantID`. Guard optional bindings with
+  `address()` before use. Using a zero-address relocation terminates the process, as does a write in the first 64 KiB.
+  A nonzero ID absent from the database terminates the process during lookup, before the guard can run.
+  See [missing addresses](CommonLibF4/docs/runtime-support.md#missing-addresses).
 - Every relocation's line carries its `// VR:` marker, set in the change that adds or tests it: `checked` (read in the exe,
   never seen to work), `tested` (a test saw its effect in the game, or a released mod uses it; a call that only ran or gave a
   plausible answer stays `checked`), `verified` (tested, and a blind reading of the code agrees with name, arguments, result
@@ -67,4 +67,5 @@ carries it as a submodule, and the mods build on that. It keeps upstream's names
 - The version is in three places that move together: `project(... VERSION)` in `CommonLibF4/CMakeLists.txt`,
   `version-semver` in `vcpkg.json` and `version-string` in `CommonLibF4/vcpkg.json`. Every linking binary embeds it in
   its license notice. With a new version refresh the README's Numbers: FO4-RE-Bench's
-  `py -3.13 tools/LibraryStats/library_stats.py --since <the last version's tag>` prints them.
+  `py -3.13 tools/LibraryStats/library_stats.py --since <the last version's tag>` prints them. Count pass, fail and
+  skip outcomes from a committed bench snapshot and pin the release links to that commit. Leave the latest results link on main.

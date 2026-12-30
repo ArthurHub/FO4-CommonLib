@@ -1,26 +1,9 @@
 """
-Give each relocation in CommonLibF4 its 1.11.x (AE) Address Library ID, with no game running.
+Match 1.10.984 (NG) Address Library IDs to Fallout 4 1.11.x (AE) offline.
 
-REL resolves a relocation on 1.11.x by its fourth value, or by its 1.10.984 (NG) ID when it has none. This finds the
-1.11.x ID of every relocation whose NG ID the 1.11.x Address Library lacks or has for another thing, and writes it as
-the fourth value:
-
-- RTTI_IDs.h: the type descriptor of the same mangled name in the 1.11.x exe, the hash of an anonymous namespace
-  left out, as it differs per build;
-- VTABLE_IDs.h: the vtable of the same complete object locator (type, offset, constructor displacement offset);
-- the rest (singletons, functions, NiRTTI_IDs.h): the 1.11.x ID that other CommonLibF4s pair with the same NG ID
-  (--ref, an IDs.h whose entries read { 1.10.163, 1.10.984, 1.11.x }), checked in the 1.11.x Address Library and exe:
-  the same kind of thing as in 1.10.984 (a function start, code, .rdata, .data) and, for data, the same distance to
-  the nearest type descriptors on each side. Data that no reference pairs is placed by those distances alone, when
-  both sides agree.
-
-Only .rdata, .data and .pdata are read, which SteamStub leaves unencrypted on disk. Usage:
-
-    python ae_address_match.py --ng-exe <1.10.984 Fallout4.exe> --ng-lib version-1-10-984-0.bin
-        --ae-exe <1.11.x Fallout4.exe> --ae-lib version-1-11-240-0.bin [--ref IDs.h ...] [--root ../CommonLibF4]
-        [--write] [--out report.md]
-
-Without --write it only reports. HookSites' call sites are checked on 1.11.x as well.
+Existing fourth arguments and zero NG IDs are skipped. Review the report for
+unpaired IDs and failed call-site checks even when the command succeeds.
+See AEAddressMatch/README.md for matching rules and PowerShell examples.
 """
 import argparse
 import bisect
@@ -270,14 +253,15 @@ def check_call_sites(root, ae):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ng-exe", required=True)
-    ap.add_argument("--ng-lib", required=True)
-    ap.add_argument("--ae-exe", required=True)
-    ap.add_argument("--ae-lib", required=True)
-    ap.add_argument("--ref", action="append", default=[])
-    ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent / "CommonLibF4"))
-    ap.add_argument("--write", action="store_true")
-    ap.add_argument("--out")
+    ap.add_argument("--ng-exe", required=True, help="Fallout4.exe 1.10.984")
+    ap.add_argument("--ng-lib", required=True, help="matching 1.10.984 Address Library .bin")
+    ap.add_argument("--ae-exe", required=True, help="Fallout4.exe 1.11.x")
+    ap.add_argument("--ae-lib", required=True, help="matching 1.11.x Address Library .bin")
+    ap.add_argument("--ref", action="append", default=[], help="header with {F4, NG, AE} ID triples, repeatable")
+    ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent / "CommonLibF4"),
+                    help="CommonLibF4 directory containing include/ and src/")
+    ap.add_argument("--write", action="store_true", help="edit matching declarations in place (default is report only)")
+    ap.add_argument("--out", help="save a Markdown copy of the report")
     args = ap.parse_args()
 
     root = Path(args.root)
@@ -336,7 +320,7 @@ def main():
             lines.append(f"| {g} | {k} | {v} |")
     lines += ["", "## Call sites on 1.11.x", ""] + [f"- {n}: {r}" for n, r in check_call_sites(root, ae)]
     lines += ["", f"## Paired outside the generated tables ({len(paired)})", ""] + [f"- {p}" for p in paired]
-    lines += ["", f"## Unpaired ({len(unpaired)}): no 1.11.x ID, so using one stops the plugin with its ID named", ""]
+    lines += ["", f"## Unpaired ({len(unpaired)})", "", "Looking up a missing nonzero ID terminates the game process.", ""]
     lines += [f"- {u}" for u in unpaired]
     if args.write:
         lines += ["", f"Wrote {written} fourth values."]

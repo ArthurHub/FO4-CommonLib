@@ -1,7 +1,7 @@
 # Changelog
 
-What changes for a plugin that uses FO4-CommonLib. The git history has every commit; this file has what you may have to
-act on, and what is worth knowing.
+Use this guide when updating a plugin that links FO4-CommonLib. Start with the checklist for your release,
+then search for names your plugin uses. See the [API overview](CommonLibF4/docs/api-overview.md) for current headers.
 
 **How versions work.** The version is `MAJOR.MINOR.PATCH`. A change that stops a plugin's code from compiling, or that
 makes the same code do something else, raises the major version. New bindings raise the minor version, and corrections
@@ -13,15 +13,14 @@ license notice. A corrected address or offset does not count as a breaking chang
 
 ## 3.0.0 - 2026-12-30
 
-Compared with the tag `v2.0.0`. In this order:
+Changes since `v2.0.0`. **Check for behavior changes even if your plugin compiles.**
 
-- [Before you update](#before-you-update)
-- [New](#new)
-- [Compiles as before, does something else](#compiles-as-before-does-something-else): **read this one even if your plugin
-  builds without an error**
-- [No longer compiles](#no-longer-compiles)
-- [Corrected, nothing to change](#corrected-nothing-to-change)
-- [If you used a commit between 2.0.0 and 3.0.0](#if-you-used-a-commit-between-200-and-300)
+| If you are… | Read |
+| --- | --- |
+| Updating from 2.0.0 | [Before you update](#before-you-update) and [changes that still compile](#compiles-as-before-does-something-else) |
+| Fixing a build | [Functions](#functions), [handles](#handles-by-reference), [overrides](#virtual-functions), [members](#members), [Havok](#havok), [hook sites](#hook-sites) and [other compile errors](#no-longer-compiles) |
+| Using an unreleased commit after 2.0.0 | [Additional changes between releases](#if-you-used-a-commit-between-200-and-300) |
+| Exploring the release | [New APIs](#new) and [corrections that require no code changes](#corrected-nothing-to-change) |
 
 ### Before you update
 
@@ -59,8 +58,8 @@ The [README](README.md#numbers) has the numbers. By area:
   `INVISIBLE_LAYERS`, `TRANSPARENT_LAYERS`).
 - **A handle from its value:** `explicit BSPointerHandle(native_handle_type)` turns `native_handle()` back into a handle, for
   code that keeps one in plain data. `get()` still checks its age.
-- **Errors that name the binding:** using an address that the running game does not have stops the plugin with one message
-  that names the line of the binding and the version of the game, in release builds too.
+- **Errors that name the binding.** Using a zero-address relocation displays the binding's source location and game version,
+  then terminates the game process. This also applies to release builds.
 - **Marks:** `// VR: verified`, `tested`, `checked` and `broken` say how far a binding is proven on VR
   ([what they mean](README.md#what-works-on-vr)). Some bindings that said `tested` in 2.0.0 now say `checked`. They did not
   change: nobody had seen their effect in the game.
@@ -99,10 +98,11 @@ The [README](README.md#numbers) has the numbers. By area:
   the constraint data classes ask Havok's heap for memory. This needs a thread that has a `hkMemoryRouter`. No thread has one
   while plugins load. An object on the stack, a member, or one made with `Create` is as before.
 - **`hkpBallAndSocketConstraintData{}`** runs the game's constructor. It filled the object with zeros before.
-- **`stl::emplace_vtable`** for a class that the running game does not have stops the plugin. It returned false before.
-- **An address the game does not have:** `address()` returns 0 and only asks. Using the relocation (a call, `get()`, `*`,
-  `->`, a write) stops the plugin. Test `address()` first. `safe_write`, `safe_fill` and the trampoline also stop at an
-  address in the first 64 KiB.
+- **`stl::emplace_vtable`** now terminates the game process if the runtime lacks the class. It used to return false.
+- **[Missing addresses](CommonLibF4/docs/runtime-support.md#missing-addresses).** Check `address()` first.
+  When it returns zero, a call, `get()`, `*`, `->` or a write through the relocation terminates the game process.
+  `safe_write`, `safe_fill` and the trampoline also terminate the process on writes to the first 64 KiB.
+  A nonzero ID absent from the database fails earlier, during lookup.
 - **Class results of member functions.** If you declare your own `REL::Relocation` of a member function pointer, or use
   `REL::RelocateVirtual`, and the function returns a class or a union: it is now always returned through the hidden place
   after `this`, as the game's compiler does it. In 2.0.0 small structs were read from a register. Undo what you wrote to get

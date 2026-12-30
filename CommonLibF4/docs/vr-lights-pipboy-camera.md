@@ -1,16 +1,19 @@
 # VR layouts: lights, the Pip-Boy manager and the camera
 
-Fallout 4 VR lays some classes out differently from the flat game. This page is about the ones a mod meets when it changes a
-light, the Pip-Boy or a camera, and about the traps in using them. The headers have every member with its offset.
+Use this guide to [change a live light](#changing-a-light-that-is-on), [track the Pip-Boy light](#the-pip-boy-light)
+or [project a world point](#the-camera). Check the build layout before writing to any field.
 
 ## Which build has which layout
 
-`NiAVObject` is 0x40 bytes larger on VR. The members of every class that derives from it are that much higher.
+In the engine, VR adds 0x40 bytes after the fields shared by both versions of `NiAVObject`.
+The library keeps [`sizeof(NiAVObject)`](../include/RE/NetImmerse/NiAVObject.h) at 0x120 in every build.
+Derived types such as [`NiLight`](../include/RE/NetImmerse/NiLight.h) account for the extra space themselves.
+For example, `dimmer` is at 0x144 on flat and 0x184 on VR.
 
-- A build for VR alone has VR's layout. A build for flat alone has the flat one.
-- A build for VR and flat at once lays these classes out as flat, so on VR their members read the wrong place. Use an
-  accessor that switches at runtime where there is one: `NiCamera::GetWorldToCam`, `GetViewFrustum` and `GetPort`,
-  `NiNode::GetRuntimeData`.
+VR-only and flat-only builds use the corresponding layouts below. In a cross build, `NiCamera` and `NiLight`
+use the flat layout even when the DLL runs on VR. Use runtime accessors such as `NiCamera::GetWorldToCam()`,
+`GetViewFrustum()`, `GetPort()` and `NiNode::GetRuntimeData()`. For direct writes to VR light fields in
+the examples below, use a VR-only build. See [runtime support](runtime-support.md#reading-fields-in-a-cross-build).
 
 | Class | Size on flat | Size on VR | Header |
 | --- | --- | --- | --- |
@@ -26,22 +29,22 @@ follows it in them is higher on VR too.
 
 ## Lights
 
-Three objects make a light:
+[`TESObjectLIGH::GenDynamic`](../include/RE/Bethesda/TESBoundAnimObjects.h) copies the form's settings when it creates
+a light. Editing the form later leaves existing lights unchanged. Choose the object that owns the value you need.
 
-- `TESObjectLIGH`, the form, has the settings of the plugin file.
-- `NiPointLight` is the light in the scene: color, radius, brightness and falloff. Every light from a form is one, spot lights
-  too.
-- `BSLight` is the renderer's side: the cone of a spot light, the texture it throws (gobo), and the volume it is drawn with.
-  `BSShadowLight` and its subclasses add the shadow maps.
+| Object | Role |
+| --- | --- |
+| `TESObjectLIGH` | Defaults from the plugin file |
+| [`NiPointLight`](../include/RE/NetImmerse/NiPointLight.h) | Scene color, radius, brightness and attenuation, including for spotlights |
+| [`BSLight`](../include/RE/Bethesda/BSLight.h) | Spotlight cone, projected texture (gobo) and light volume. `BSShadowLight` and its subclasses add shadow maps |
 
-`TESObjectLIGH::GenDynamic` makes the second and third from the first. It copies the values of the form once. A change of the form
-does not reach a light that exists: change the light itself, or make it again.
+The flat attenuation offsets in `NiPointLight.h` are inferred from VR. Check them on the target runtime before writing.
 
 ### Changing a light that is on
 
 | To change | Set |
 | --- | --- |
-| Color | `NiLight::diffuse`. `GenDynamic` puts the color of the form divided by 255 there |
+| Color | `NiLight::diffuse`. `GenDynamic` divides each channel by 255 and negates the result for a negative light |
 | Brightness | `NiLight::dimmer`. It starts as the fade value of the form |
 | Radius | `NiLight::radius`, all three components |
 | How it fades with distance | `NiPointLight::attenConstant`, `attenScalar`, `attenExponent`: the light at a distance is `attenConstant + attenScalar * pow(distance / radius, attenExponent)` |
@@ -51,10 +54,11 @@ does not reach a light that exists: change the light itself, or make it again.
 
 After a change of a spot light's angle or radius:
 
-1. Set `BSLight::shape` to `Shape::kNone`, then call `SetShape` with `Shape::kSpot`. `SetShape` does nothing when the shape is the
-   same as before. Its comment has the numbers to pass.
-2. Call `SetCameraFrustum` for the camera of the light: `BSLight::camera` for the texture of a light without shadows, or the camera
-   of the shadow map. The near and far distances of a shadow map are set again in each frame. The angle is not.
+1. Set `BSLight::shape` to `Shape::kNone`, then call `SetShape` with `Shape::kSpot`. `SetShape` returns early when the
+   shape is unchanged. [BSLight.h](../include/RE/Bethesda/BSLight.h) gives the cone dimensions and describes the renderer lock.
+2. Call `SetCameraFrustum` with angles in radians. Use `BSLight::camera` for the projected texture of a light without
+   shadows or the shadow map's camera for a shadow light. The game resets the shadow map's near and far distances
+   each frame but keeps the angle.
 
 Other traps:
 
@@ -64,9 +68,9 @@ Other traps:
 
 ### The Pip-Boy light
 
-`PlayerCharacter::pipboyLight` is the `BSLight` and `niPipboyLight` the `NiLight` of the Pip-Boy light. They are
-empty while it is off. `IsPipboyLightOn` tells, and `ShowPipboyLight` switches it. That one makes the light with `GenDynamic` each
-time, so your changes are gone after it was off.
+[`PlayerCharacter::IsPipboyLightOn`](../include/RE/Bethesda/PlayerCharacter.h) reports whether the light is on.
+`ShowPipboyLight` recreates it with `GenDynamic` each time it switches on. Reacquire `pipboyLight` (the
+`BSLight`) and `niPipboyLight` (the `NiLight`) and reapply any changes. Both pointers are empty while the light is off.
 
 ## The Pip-Boy manager
 
@@ -85,5 +89,25 @@ VR's `NiCamera` can have several views, one for each eye.
   positions and rotations in each frame, in the space of the world.
 - `viewFrustum` is a pointer on VR, and the value itself on flat. It is the frustum around all views, which culling uses.
   `GetViewFrustum` works on both.
-- `WorldPtToScreenPt3` returns true for a point behind the camera too. Check the side first: the fourth row of `worldToCam` times the
-  point is below 0 for a point behind it.
+- [`WorldPtToScreenPt3`](../include/RE/NetImmerse/NiCamera.h) can succeed for a point behind the camera.
+  Check the fourth row of the matrix first. This example returns projected coordinates for a point in front
+  of the camera. A point outside the viewport can still project successfully.
+
+```cpp
+#include "RE/Fallout.h"
+
+std::optional<RE::NiPoint3> ProjectInFront(const RE::NiCamera& camera, const RE::NiPoint3& point)
+{
+    const auto& row = camera.GetWorldToCam()[3];
+    const float w = row[0] * point.x + row[1] * point.y + row[2] * point.z + row[3];
+    RE::NiPoint3 screen{};
+    if (w <= 0.0F || !camera.WorldPtToScreenPt3(point, screen.x, screen.y, screen.z)) {
+        return std::nullopt;
+    }
+    return screen;
+}
+```
+
+The projected X coordinate increases from the left and Y from the bottom. For an overlay aligned to a specific
+VR eye, use the current frame's [`VRRenderCamera`](../include/RE/Bethesda/VRRenderCamera.h) view-projection
+matrix and position adjustment together. Eye 0 is left and eye 1 is right.

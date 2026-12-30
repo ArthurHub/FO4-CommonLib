@@ -1,27 +1,81 @@
 # FO4-CommonLib
 
-A fork of [alandtse/CommonLibF4](https://github.com/alandtse/CommonLibF4) for F4SE plugins of Fallout 4 VR (1.2.72)
-and flat Fallout 4 (1.10.163, 1.10.984 and 1.11.240). It goes its own way because:
-1. VR and pre-NG stopped getting updates upstream.
-2. Almost all CommonLibF4 updates are in [libxse/commonlibf4](https://github.com/libxse/commonlibf4), which doesn't
-   support VR.
+A C++23 library for building F4SE plugins for Fallout 4 VR and flat Fallout 4. Read game objects, call engine functions,
+listen for events and check hook sites across four runtimes. [VR verification tags](#what-works-on-vr) distinguish
+bindings checked in the executable from those tested in the game.
 
-It keeps upstream's names: the CMake target `CommonLibF4::CommonLibF4` and the namespaces `RE`, `REL` and `F4SE`.
-[FO4-CommonFramework](https://github.com/ArthurHub/FO4-CommonFramework) is built on it.
+**[Build your first plugin](CommonLibF4/docs/getting-started.md)** ·
+**[Find an API](CommonLibF4/docs/api-overview.md)** ·
+**[Upgrade to 3.0.0](CHANGELOG.md#before-you-update)**
 
-It has the types of the game, the addresses of its functions and data on each version, and the places to hook: actors, AI and
-combat, inventory, the world, events, menus, Papyrus, saves, rendering and Havok physics. What is new since 2.0.0 was read in the exes
-of the four versions. Much of it, not all, has been seen to work in the running game: on VR each binding says how far it is
-proven ([What works on VR](#what-works-on-vr)).
+This fork of [alandtse/CommonLibF4](https://github.com/alandtse/CommonLibF4) maintains VR and pre-NG support
+alongside newer flat releases. It retains the CMake target `CommonLibF4::CommonLibF4` and the `RE`, `REL` and
+`F4SE` namespaces. For a mod template with configuration and packaging, see
+[FO4-CommonFramework](https://github.com/ArthurHub/FO4-CommonFramework).
 
-- [CHANGELOG.md](CHANGELOG.md): what changed, and what to do when you update
-- [Havok in this library](CommonLibF4/docs/havok.md): physics, with an example
-- [VR layouts of lights, the Pip-Boy and the camera](CommonLibF4/docs/vr-lights-pipboy-camera.md)
+## Builds
 
+| Choose | Game versions | When to use it |
+| --- | --- | --- |
+| VR | 1.2.72 | Your plugin uses VR layouts or VR-only members |
+| Flat | 1.10.163, 1.10.984, 1.11.240 | One DLL for the three flat releases |
+| Cross (default) | VR and flat | One DLL for both, using runtime accessors wherever layouts differ |
+
+For example, `NiCamera::viewFrustum` is a pointer in VR and an inline value on flat. Use `GetViewFrustum()` in
+shared code. See [runtime support](CommonLibF4/docs/runtime-support.md) for CMake options, version checks and
+missing addresses. Only 1.11.240 has been checked in the 1.11.x series.
+
+## Guides
+
+| I want to… | Start here |
+| --- | --- |
+| Fix a plugin that fails to load | [Runtime files and troubleshooting](CommonLibF4/docs/getting-started.md#troubleshooting) |
+| Share one codebase across VR and flat | [Runtime support](CommonLibF4/docs/runtime-support.md) |
+| React to game loads and menu changes | [Messages and events](CommonLibF4/docs/events.md) |
+| Find a reference, count items or inspect equipped stacks | [Actors and inventory](CommonLibF4/docs/actors-and-inventory.md) |
+| Check a call or patch site before using it | [Hooks and patches](CommonLibF4/docs/hooks.md) |
+| Cast a ray, create a body or handle collisions | [Havok](CommonLibF4/docs/havok.md) |
+| Change lights or work with the Pip-Boy and per-eye cameras | [VR layouts and rendering](CommonLibF4/docs/vr-lights-pipboy-camera.md) |
+| Check binding coverage and in-game results | [Coverage](#numbers) and [test results](#in-game-test-results) |
+| Add a binding or test the library | [Contributing](CONTRIBUTING.md), [build commands](#build-and-test-the-library) and [tools](#tools) |
+
+Upgrading from 2.0.0? Check [changes that still compile](CHANGELOG.md#compiles-as-before-does-something-else)
+even if your build passes.
+
+## F4SE Plugin Requirements
+
+Players need the script extender and address database for their game version.
+
+| Game | Script extender | Address database |
+| --- | --- | --- |
+| VR | [F4SEVR](https://f4se.silverlock.org/) | [VR Address Library for F4SEVR Plugins](https://www.nexusmods.com/fallout4/mods/64879) **1.14.0 or newer** |
+| Flat | [F4SE](https://f4se.silverlock.org/) | [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) |
+
+`F4SE::Init` checks the VR Address Library minimum at startup. Include it in your mod's requirements.
+Before publishing a DLL, read the [license and source requirements](#license).
+
+## What works on VR
+
+Look for a comment on the line that declares the relocation.
+
+| Tag | Evidence on VR |
+| --- | --- |
+| `// VR: verified` | Tested in game. An independent reading of the executable also confirms the name, arguments, result and description |
+| `// VR: tested` | A test observed the effect in game or a released mod uses the binding. Details in the description may still be wrong |
+| `// VR: checked` | The address and arguments were checked in the executable. The effect still needs confirmation in game |
+| `// VR: broken (why)` | The binding has no usable VR address. See the comment for the reason |
+| No tag | Unknown |
+
+On flat, an ID records a match in the executable. Check the [bench results](#fo4-re-bench) for in-game evidence.
+
+> [!WARNING]
+> A binding with an explicit zero for this runtime can be checked with `address()`. If a nonzero ID is missing
+> from the installed Address Library, the lookup itself terminates the game.
+> See [missing addresses](CommonLibF4/docs/runtime-support.md#missing-addresses) for both cases.
 
 ## Numbers
 
-Version 3.0.0 on 2026-12-30, beside version 2.0.0 of 2026-12-10, counted the same way:
+The same counting method was used for 3.0.0 (2026-12-30) and 2.0.0 (2026-12-10).
 
 |  | 3.0.0 | 2.0.0 |
 | --- | ---: | ---: |
@@ -38,112 +92,58 @@ Version 3.0.0 on 2026-12-30, beside version 2.0.0 of 2026-12-10, counted the sam
 | Engine globals, settings and singletons | 534 | 110 |
 | Game events you can listen to | 182 | 23 |
 | Classes and structs | 6,223 | 1,436 |
-| - with an assert of their size | 5,886 | 1,324 |
+| - with a compile-time size check | 5,886 | 1,324 |
 | Hook and patch sites | 481 | 23 |
 
-The marks speak of VR alone ([what they mean](#what-works-on-vr)). The `broken` ones have no address there.
+### In-game test results
 
-Of the tests of [FO4-RE-Bench](#fo4-re-bench) that ran in the game, these passed: 1,631 of 1,655 on VR 1.2.72, 1,596 of 1,613 on
-1.10.163, 1,596 of 1,612 on 1.10.984, and 1,583 of 1,615 on 1.11.240. On each version 1 to 3 failed, and the others were skipped
-([why](https://github.com/ArthurHub/FO4-RE-Bench/blob/main/docs/open-work.md#probes-that-fail-or-skip)).
+These counts come from the [FO4-RE-Bench snapshot for 3.0.0](https://github.com/ArthurHub/FO4-RE-Bench/tree/283bcca19de87637877761f42345ebb996255108/results).
+Each row counts the last recorded outcome of each probe on that runtime. The results span multiple runs and
+library revisions. Each probe records the commit and time of its run.
 
+| Game | Passed | Failed | Skipped | Total |
+| --- | ---: | ---: | ---: | ---: |
+| VR 1.2.72 | 1,631 | 3 | 21 | 1,655 |
+| 1.10.163 | 1,596 | 1 | 16 | 1,613 |
+| 1.10.984 | 1,596 | 1 | 15 | 1,612 |
+| 1.11.240 | 1,583 | 3 | 29 | 1,615 |
 
-## Builds
+[Failures and skips at release](https://github.com/ArthurHub/FO4-RE-Bench/blob/283bcca19de87637877761f42345ebb996255108/docs/open-work.md#probes-that-fail-or-skip) ·
+[Latest results](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/results)
 
-The `ENABLE_FALLOUT_*` options pick the runtimes a build supports:
+## FO4-RE-Bench
 
-- **VR** (`ENABLE_FALLOUT_VR` alone): every type has VR's layout.
-- **Flat** (`ENABLE_FALLOUT_F4`, `ENABLE_FALLOUT_NG` and `ENABLE_FALLOUT_AE`): 1.10.163, 1.10.984 and 1.11.x in one
-  build. Its 1.11.x IDs are checked on 1.11.240 alone.
-- **Cross** (VR with a flat runtime, which defines `FALLOUT_CROSS_VR`): one DLL for all of them. Each type keeps one game's layout,
-  and only the accessors that switch at runtime (`GetRuntimeData`, `RelocateMember`) read the right field on both.
+[FO4-RE-Bench](https://github.com/ArthurHub/FO4-RE-Bench) calls bindings in the running game and compares their
+behavior with independent evidence, such as the game's type information or an observable effect.
 
+- [Probes and usage examples](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/src)
+- [Evidence behind the VR tags](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/tools/LibxseSync)
+- [Engine notes](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/docs/engine) on frames, threads, memory, saves, menus and VR
+- [Havok measurements](https://github.com/ArthurHub/FO4-RE-Bench/blob/main/docs/havok.md)
 
-The unit tests, in `CommonLibF4/tests/`, run without the game, once as each game version the build supports. The presets
-build them:
+## Build and test the library
 
-```
+From the repository root in an x64 Developer PowerShell with the
+[build prerequisites](CONTRIBUTING.md#prerequisites), run the VR suite without launching Fallout 4.
+
+```powershell
 cmake --preset build-debug-msvc-vcpkg-vr
 cmake --build --preset debug-msvc-vcpkg-vr
 ctest --preset vr
 ```
 
-
-## What works on VR
-
-A tag on a relocation's line says how far you can trust it on VR:
-
-| Tag | Means |
-| --- | --- |
-| `// VR: verified` | Tested, and a second, blind reading of the game's code agrees with its name, arguments, result and comment |
-| `// VR: tested` | Seen to work in the game, by a test that looked at its effect or by a released mod. Its comment may still be off in a detail |
-| `// VR: checked` | Address and arguments read in the VR binary, never seen to work. The description may be wrong: look at what your first call does |
-| `// VR: broken (why)` | Known not to work on VR |
-| none | Unknown on VR |
-
-The evidence for a mark is in [FO4-RE-Bench](#fo4-re-bench). For the flat versions there are no marks: an ID there says that the
-function was matched in that exe, and the bench's results say what ran.
-
-[VRAddressCheck](VRAddressCheck/README.md) checks every address against a decrypted Fallout4VR.exe and the VR
-address library, and reports the tags.
-
-VR-only engine pieces with no address-library ID live in `RE/Bethesda/VR*.h`: `VRSettings` (the [VR] settings
-the game reads), `VRWorldData` (the room rotation turning uses) and `VRRenderCamera` (the per-eye render camera). A wand's
-activation ray and the reference it is on are `ViewCasterPrimaryWand` and `ViewCasterSecondaryWand` in `ViewCaster.h`.
-
-The places mods hook or patch are in `RE/Bethesda/HookSites.h`, one declaration for every version of the game, each with
-what the unpatched game has there; `Verify()` says whether it still does. `VRHookSites.h` and `FlatHookSites.h` keep the
-names some of them had before.
-
-
-## FO4-RE-Bench
-
-[FO4-RE-Bench](https://github.com/ArthurHub/FO4-RE-Bench) is the plugin that this library is tested with. It calls the bindings in
-the running game and compares what they do with something independent, such as the game's own type information or an effect that
-can be seen. In its repository are:
-
-- the [tests](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/src), which also show how a binding is used
-- the [latest result](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/results) of each test on each version of the game
-- the [evidence](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/tools/LibxseSync) behind the marks: what was read in which exe,
-  and how it was proven
-- [facts about the engine](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/docs/engine): how frames, threads, memory, saves,
-  menus and VR work, and [Havok](https://github.com/ArthurHub/FO4-RE-Bench/blob/main/docs/havok.md)
-
+Replace `vr` with `flat` or `all` in all three commands for the other builds. See
+[Contributing](CONTRIBUTING.md) for generated files, tests and address checks.
 
 ## Tools
 
-- [VRAddressCheck](VRAddressCheck/README.md): checks every address on Fallout 4 VR against a decrypted exe and the VR
-  address library, and reports the `// VR:` tags.
-- [AEAddressMatch](AEAddressMatch/README.md): gives each relocation its 1.11.x Address Library ID, matched offline
-  from the 1.10.984 and 1.11.x exes.
-- `AddressLibDecoder`: writes an Address Library `.bin` out as a text list of IDs and offsets.
-- `AddressLibGen`: builds Address Library `.bin` files from ID and offset mappings.
-- `RTTIDump`: an F4SE plugin that dumps the running game's RTTI and NiRTTI into ID headers (`NiRTTI_IDs.h`).
-
-
-## General Requirements
-
-- [Visual Studio](https://visualstudio.microsoft.com/) 2022 or 2026, x64 with the C++ desktop workload
-- [CMake](https://cmake.org/) 3.21+ and [Ninja](https://ninja-build.org/), which the presets use
-- [vcpkg](https://github.com/microsoft/vcpkg), found by `VCPKG_INSTALLATION_ROOT`. It installs the libraries this one needs, as
-  [mmio](https://github.com/Ryan-rsm-McKenzie/mmio), [spdlog](https://github.com/gabime/spdlog) and Catch2 for the tests
-- [pre-commit](https://pre-commit.com/), which formats with clang-format 16 and runs the repo's checks:
-  `pre-commit install` once after cloning
-
-
-## F4SE Plugin Requirements
-
-### End User Dependencies
-
-- VR: [VR Address Library for F4SEVR Plugins](https://www.nexusmods.com/fallout4/mods/64879) 1.14.0 or newer and
-  [F4SEVR](https://f4se.silverlock.org/)
-- Flat: [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) and
-  [F4SE](https://f4se.silverlock.org/)
-
-### Development
-
-- [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327)
-- [VR Address Library for F4SEVR Plugins](https://www.nexusmods.com/fallout4/mods/64879)
+| Tool | Purpose |
+| --- | --- |
+| [VRAddressCheck](VRAddressCheck/README.md) | Check addresses against the VR executable and address database, and report VR tags |
+| [AEAddressMatch](AEAddressMatch/README.md) | Match 1.11.x Address Library IDs offline using the 1.10.984 and 1.11.x executables |
+| [AddressLibDecoder](AddressLibDecoder/README.md) | Convert a flat Address Library `.bin` file to a text list of IDs and offsets |
+| [AddressLibGen](AddressLibGen/README.md) | Assign new IDs to paired addresses and generate flat `.bin` files |
+| [RTTIDump](RTTIDump/README.md) | Generate RTTI, vtable and NiRTTI headers from the running game |
 
 ## Credits
 

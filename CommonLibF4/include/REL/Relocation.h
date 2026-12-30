@@ -303,9 +303,8 @@ namespace REL
 	}
 
 	/**
-	 * An address in the game, used as T: a function to call, or data to read. address() is 0 where the running game
-	 * lacks it, so code can test for it. Using it there, by a call, as data or as a place to write, stops the plugin
-	 * with a message naming the binding: the line that makes the relocation (where()).
+	 * An engine function or data address used as T. Check address() for zero on runtimes that may lack it.
+	 * Calling, reading or writing through a missing relocation reports the binding's location and terminates the process.
 	 */
 	template <class T = std::uintptr_t>
 	class Relocation
@@ -411,7 +410,7 @@ namespace REL
 			return REL::invoke(get(), std::forward<Args>(a_args)...);
 		}
 
-		// The address, 0 where the running game lacks it: the one accessor that asks and never stops the plugin.
+		// Returns zero if the runtime lacks this address.
 		[[nodiscard]] constexpr std::uintptr_t address() const noexcept { return _impl; }
 
 		// The line that made the relocation or last assigned an ID to it: the binding the stop names.

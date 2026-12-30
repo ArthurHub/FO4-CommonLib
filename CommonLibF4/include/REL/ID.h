@@ -31,9 +31,9 @@ namespace REL
 	};
 
 	/**
-	 * An address by its Address Library ID in each runtime. 1.11.x (AE) keeps most of 1.10.980's IDs, so its ID is the
-	 * NG one unless the fourth argument gives the ID 1.11.x moved the address to. A runtime whose ID is 0 lacks the
-	 * address: address() and offset() are 0 there, and a Relocation made from it stops the plugin where it is used.
+	 * An Address Library ID per runtime. VR defaults to the first ID and AE to the second.
+	 * A selected ID of zero makes address() and offset() return zero. A nonzero ID missing from the database
+	 * terminates the process during lookup.
 	 */
 	class RelocationID
 	{

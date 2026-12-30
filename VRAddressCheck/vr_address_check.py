@@ -1,23 +1,8 @@
 """
-Check every address FO4-CommonLib uses on Fallout 4 VR against the game, with no game running.
+Check recognized VR relocations, call sites and setting names in FO4-CommonLib headers offline.
+Use --out for details, including untagged problems that do not fail the check.
 
-For each relocation in the headers (REL::ID, RelocationID, VariantID, Offset, VariantOffset), the VR address is
-resolved the way REL does it at runtime (an ID through the VR address library CSV, an offset as is) and checked
-against a decrypted Fallout4VR.exe:
-
-- an ID the VR address library has no row for resolves to 0: calling it crashes;
-- a function must be at a function start (an entry of .pdata, or a leaf function after int3 / ret padding);
-- the HookSites call sites VR has (function + offset) must still be `call rel32` to their callee, and VRSettings'
-  Setting objects must carry the name they are declared for.
-
-It also reads the `// VR:` marker (`verified`, `tested`, `checked`, `broken`) on each relocation's line and reports what the tags
-cover. Usage:
-
-    python vr_address_check.py --exe Fallout4VR-decrypted.exe --csv version-1-2-72-0.csv [--db fo4_database.csv]
-        [--include ../CommonLibF4/include] [--out report.md]
-
-The Steam copy of Fallout4VR.exe has its .text encrypted on disk: decrypt it first (Steamless). --db is the
-fallout_vr_address_library's fo4_database.csv, which names functions in the report.
+See VRAddressCheck/README.md for the report format, exit codes and marker definitions.
 """
 import argparse
 import bisect
@@ -200,7 +185,8 @@ def main():
     parser.add_argument("--exe", required=True, help="decrypted Fallout4VR.exe 1.2.72")
     parser.add_argument("--csv", required=True, help="VR address library version-1-2-72-0.csv")
     parser.add_argument("--db", help="fallout_vr_address_library fo4_database.csv, for names")
-    parser.add_argument("--include", default=os.path.join(os.path.dirname(__file__), "..", "CommonLibF4", "include"))
+    parser.add_argument("--include", default=os.path.join(os.path.dirname(__file__), "..", "CommonLibF4", "include"),
+                        help="header tree (default is this checkout's CommonLibF4/include)")
     parser.add_argument("--out", help="write the markdown report here")
     args = parser.parse_args()
 
