@@ -5701,6 +5701,7 @@ namespace RE
 
 		/**
 		 * The actor's height in game units: the height of its bound times its scale, or that of its ragdoll while it is one.
+		 * An actor in high process keeps the first answer (HighProcessData::cachedActorHeight): a later change of its scale or bound doesn't show.
 		 */
 		[[nodiscard]] float GetHeight() const
 		{
