@@ -9,6 +9,44 @@ and flat Fallout 4 (1.10.163, 1.10.984 and 1.11.240). It goes its own way becaus
 It keeps upstream's names: the CMake target `CommonLibF4::CommonLibF4` and the namespaces `RE`, `REL` and `F4SE`.
 [FO4-CommonFramework](https://github.com/ArthurHub/FO4-CommonFramework) is built on it.
 
+It has the types of the game, the addresses of its functions and data on each version, and the places to hook: actors, AI and
+combat, inventory, the world, events, menus, Papyrus, saves, rendering and Havok physics. What is new since 2.0.0 was read in the exes
+of the four versions. Much of it, not all, has been seen to work in the running game: on VR each binding says how far it is
+proven ([What works on VR](#what-works-on-vr)).
+
+- [CHANGELOG.md](CHANGELOG.md): what changed, and what to do when you update
+- [Havok in this library](CommonLibF4/docs/havok.md): physics, with an example
+- [VR layouts of lights, the Pip-Boy and the camera](CommonLibF4/docs/vr-lights-pipboy-camera.md)
+
+
+## Numbers
+
+Version 3.0.0 on 2026-12-30, beside version 2.0.0 of 2026-12-10, counted the same way:
+
+|  | 3.0.0 | 2.0.0 |
+| --- | ---: | ---: |
+| Engine functions you can call | 6,163 | 834 |
+| - with an address on VR 1.2.72 | 6,075 | 828 |
+| - with an address on 1.10.163 | 6,036 | 820 |
+| - with an address on 1.10.984 | 5,984 | 663 |
+| - with an address on 1.11.240 | 5,981 | 663 |
+| - marked `verified` for VR | 243 | 0 |
+| - marked `tested` for VR | 4,299 | 76 |
+| - marked `checked` for VR | 1,016 | 75 |
+| - marked `broken` for VR | 88 | 6 |
+| - without a mark for VR | 517 | 677 |
+| Engine globals, settings and singletons | 534 | 110 |
+| Game events you can listen to | 182 | 23 |
+| Classes and structs | 6,223 | 1,436 |
+| - with an assert of their size | 5,886 | 1,324 |
+| Hook and patch sites | 481 | 23 |
+
+The marks speak of VR alone ([what they mean](#what-works-on-vr)). The `broken` ones have no address there.
+
+Of the tests of [FO4-RE-Bench](#fo4-re-bench) that ran in the game, these passed: 1,631 of 1,655 on VR 1.2.72, 1,596 of 1,613 on
+1.10.163, 1,596 of 1,612 on 1.10.984, and 1,583 of 1,615 on 1.11.240. On each version 1 to 3 failed, and the others were skipped
+([why](https://github.com/ArthurHub/FO4-RE-Bench/blob/main/docs/open-work.md#probes-that-fail-or-skip)).
+
 
 ## Builds
 
@@ -43,6 +81,9 @@ A tag on a relocation's line says how far you can trust it on VR:
 | `// VR: broken (why)` | Known not to work on VR |
 | none | Unknown on VR |
 
+The evidence for a mark is in [FO4-RE-Bench](#fo4-re-bench). For the flat versions there are no marks: an ID there says that the
+function was matched in that exe, and the bench's results say what ran.
+
 [VRAddressCheck](VRAddressCheck/README.md) checks every address against a decrypted Fallout4VR.exe and the VR
 address library, and reports the tags.
 
@@ -53,6 +94,20 @@ activation ray and the reference it is on are `ViewCasterPrimaryWand` and `ViewC
 The places mods hook or patch are in `RE/Bethesda/HookSites.h`, one declaration for every version of the game, each with
 what the unpatched game has there; `Verify()` says whether it still does. `VRHookSites.h` and `FlatHookSites.h` keep the
 names some of them had before.
+
+
+## FO4-RE-Bench
+
+[FO4-RE-Bench](https://github.com/ArthurHub/FO4-RE-Bench) is the plugin that this library is tested with. It calls the bindings in
+the running game and compares what they do with something independent, such as the game's own type information or an effect that
+can be seen. In its repository are:
+
+- the [tests](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/src), which also show how a binding is used
+- the [latest result](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/results) of each test on each version of the game
+- the [evidence](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/tools/LibxseSync) behind the marks: what was read in which exe,
+  and how it was proven
+- [facts about the engine](https://github.com/ArthurHub/FO4-RE-Bench/tree/main/docs/engine): how frames, threads, memory, saves,
+  menus and VR work, and [Havok](https://github.com/ArthurHub/FO4-RE-Bench/blob/main/docs/havok.md)
 
 
 ## Tools
@@ -70,7 +125,8 @@ names some of them had before.
 
 - [Visual Studio](https://visualstudio.microsoft.com/) 2022 or 2026, x64 with the C++ desktop workload
 - [CMake](https://cmake.org/) 3.21+ and [Ninja](https://ninja-build.org/), which the presets use
-- [vcpkg](https://github.com/microsoft/vcpkg), found by `VCPKG_INSTALLATION_ROOT`
+- [vcpkg](https://github.com/microsoft/vcpkg), found by `VCPKG_INSTALLATION_ROOT`. It installs the libraries this one needs, as
+  [mmio](https://github.com/Ryan-rsm-McKenzie/mmio), [spdlog](https://github.com/gabime/spdlog) and Catch2 for the tests
 - [pre-commit](https://pre-commit.com/), which formats with clang-format 16 and runs the repo's checks:
   `pre-commit install` once after cloning
 
@@ -97,6 +153,23 @@ names some of them had before.
 - Thanks to maintainers of active forks:
   [po3](https://github.com/powerof3/CommonLibF4)
   [shad0wshayd3](https://github.com/shad0wshayd3/CommonLibF4)
+
+What the library knows of the game comes from the four exes, and from what others found out first and made public. Each fact was
+read again in the exes:
+
+- [libxse/commonlibf4](https://github.com/libxse/commonlibf4): declarations and IDs of flat 1.11.x
+- The VR Address Library ([files](https://www.nexusmods.com/fallout4/mods/64879),
+  [database](https://github.com/alandtse/fallout_vr_address_library)) and the
+  [Address Library](https://www.nexusmods.com/fallout4/mods/47327) for flat
+- [F4SE and F4SEVR](https://f4se.silverlock.org/): names and layouts
+- [f4_decomp](https://github.com/momusdigital/f4_decomp): names, callers and members of 1.10.163
+- [BethesdaGhidraScripts](https://github.com/alandtse/BethesdaGhidraScripts): function names of 1.11.x
+- The authors of open mods, among them [ArthurHub](https://github.com/ArthurHub) (Cheats-Tools, Immersive Flashlight, and FRIK
+  with rollingrock), [brunocatani](https://github.com/brunocatani) (ROCK),
+  [rollingrock](https://github.com/rollingrock) (FRIK, True Scopes, Better Scopes),
+  [1001Bits](https://github.com/1001Bits) (Heisenberg), [CylonSurfer](https://github.com/CylonSurfer) (Virtual Holsters, Virtual Reloads)
+  and the authors of Buffout 4. [FO4-RE-Bench](https://github.com/ArthurHub/FO4-RE-Bench/blob/main/docs/sources.md#mods) has the
+  whole list
 
 ## License
 

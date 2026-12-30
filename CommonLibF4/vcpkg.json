@@ -1,6 +1,6 @@
 {
   "name": "commonlibf4",
-  "version-string": "2.0.0",
+  "version-string": "3.0.0",
   "description": "A reverse engineered resource for developing F4SE plugins for Fallout 4",
   "homepage": "https://github.com/Ryan-rsm-McKenzie/CommonLibF4",
   "license": "GPL-3.0-or-later",

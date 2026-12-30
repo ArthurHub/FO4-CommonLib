@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
   "name": "umbrella",
-  "version-semver": "2.0.0",
+  "version-semver": "3.0.0",
   "port-version": 0,
   "description": "A reverse engineered resource for developing F4SE plugins for Fallout 4",
   "homepage": "https://github.com/ArthurHub/FO4-CommonLib",

@@ -60,8 +60,11 @@ carries it as a submodule, and the mods build on that. It keeps upstream's names
 
 ## Commits and versions
 
+- Work is on `master`. A breaking change goes into [CHANGELOG.md](CHANGELOG.md) in the same commit: the old name, the new one and
+  what a plugin has to do, and first of all when the old code still compiles and means something else.
 - Conventional Commits, as the PR title lint checks. A change that only tags relocations tested is
   `chore: <what> tested on VR`.
 - The version is in three places that move together: `project(... VERSION)` in `CommonLibF4/CMakeLists.txt`,
   `version-semver` in `vcpkg.json` and `version-string` in `CommonLibF4/vcpkg.json`. Every linking binary embeds it in
-  its license notice.
+  its license notice. With a new version refresh the README's Numbers: FO4-RE-Bench's
+  `py -3.13 tools/LibraryStats/library_stats.py --since <the last version's tag>` prints them.
