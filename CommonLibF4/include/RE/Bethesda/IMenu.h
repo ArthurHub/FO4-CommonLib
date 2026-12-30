@@ -4916,11 +4916,10 @@ namespace RE
 			if (!REL::Module::IsNG()) {  // true on 1.11.x too
 				return offset;
 			}
-			const bool isAE = REL::Module::IsAE();
-			if (isAE && offset >= 0x27A && offset < 0x280) {
-				return offset + 0x21;  // 1.11.x has a flag more ahead of allowSkip
+			if (REL::Module::IsAE()) {  // 1.11.x has a flag more ahead of allowSkip
+				return offset + (offset >= 0x27A && offset < 0x280 ? 0x21 : 0x20);
 			}
-			return offset + (isAE ? 0x20 : 0x10);
+			return offset + 0x10;
 		}
 	};
 #if defined(ENABLE_FALLOUT_VR) && !defined(FALLOUT_CROSS_VR)

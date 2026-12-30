@@ -447,7 +447,7 @@ namespace RE
 		const auto             value = static_cast<std::int32_t>(std::to_underlying(a_object));
 		const auto             flatTotal = static_cast<std::int32_t>(std::to_underlying(DEFAULT_OBJECT::kTotal));
 		const bool             isVR = REL::Module::IsVR();
-		if (isVR || REL::Module::IsNG()) {
+		if (REL::Module::IsVR() || REL::Module::IsNG()) {
 			switch (a_object) {
 			case DEFAULT_OBJECT::kHelpManualVRViveWand:
 				return isVR ? INSERTED : -1;
