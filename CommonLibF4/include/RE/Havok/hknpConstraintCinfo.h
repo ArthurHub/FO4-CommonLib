@@ -28,14 +28,16 @@
 //
 // Usage:
 //   // Create a ball-and-socket constraint for grab
-//   auto* data = createBallAndSocketData(pivotA, pivotB);  // see below
+//   auto* data = RE::hkpBallAndSocketConstraintData::Create();
+//   data->SetInBodySpace(pivotA, pivotB);
 //
 //   RE::hknpConstraintCinfo cinfo;
 //   cinfo.constraintData = data;
 //   cinfo.bodyIdA = handBodyId.value;
 //   cinfo.bodyIdB = objectBodyId.value;
 //   cinfo.flags = 0;
-//   uint32_t constraintId = world->CreateConstraint(cinfo);
+//   std::uint32_t constraintId;
+//   world->CreateConstraint(&constraintId, cinfo);  // 0xFFFFFFFF: none was made
 //
 //   // Later: destroy it
 //   world->DestroyConstraints(&constraintId, 1);
@@ -458,8 +460,7 @@ namespace RE
 	/// active, the solver tries to keep both pivots at the same world position.
 	///
 	/// Usage:
-	///   // Construct on Havok heap memory (0x70 bytes): the constructor sets the vtable
-	///   auto* data = new (memory) RE::hkpBallAndSocketConstraintData();
+	///   auto* data = RE::hkpBallAndSocketConstraintData::Create();  // on Havok's heap
 	///   data->SetInBodySpace(grabPointInHandLocalSpace, grabPointInObjectLocalSpace);  // +0x30, +0x40
 	///
 	/// For grab: pivotA is typically {0,0,0} (hand center), pivotB is the

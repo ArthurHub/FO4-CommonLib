@@ -15,24 +15,18 @@
 //     +0x08: CRITICAL_SECTION (Windows critical section, ~40 bytes)
 //     +0x30: byte    enabled flag
 //
-//   IMPORTANT: All collision query functions (CastRay, CastShape, QueryAabb,
-//   GetClosestPoints) acquire their own read lock internally. Callers do NOT
-//   need to manage locking for these functions.
-//
-//   Lock acquire: FUN_1415388f0(world+0x690) — EnterCriticalSection, increment reader count
-//   Lock release: FUN_141538a30(world+0x690) — EnterCriticalSection, decrement reader count
-//
-//   bhkWorld::PickObject also handles its own locking (at bhkWorld+0x6D8,
-//   separate from hknpWorld+0x690).
+//   IMPORTANT: the collision queries (CastRay, CastShape, QueryAabb, GetClosestPoints) take no lock. They only run that
+//   check, which reports an error while another thread writes. Hold a hknpBSWorld::ReadLock around them.
+//   bhkWorld::PickObject takes the game's lock itself.
 //
 // Getting an hknpWorld pointer:
 //   // Via bhkWorld (Bethesda wrapper):
 //   RE::bhkWorld* bhk = cell->GetbhkWorld();
-//   RE::hknpWorld* world = HavokUtils::GetHknpWorld(bhk);  // bhkWorld+0x60
+//   RE::hknpBSWorld* world = RE::hknpBSWorld::FromBhkWorld(bhk);  // bhkWorld+0x60
 //
 // Coordinate space:
 //   All hknpWorld operations use Havok space (1 unit ≈ 70 game units).
-//   Convert with HavokUtils::kHavokScale (1.0f / 70.0f).
+//   Convert with BS_TO_HK_SCALE and HK_TO_BS_SCALE, or NI_TO_HK and HK_TO_NI (BSHavok.h).
 //
 // Memory layout (key offsets from 'this'):
 //   +0x20  = hknpBody*  body array (stride 0x90, indexed by hknpBodyId::value)
@@ -43,7 +37,7 @@
 //   +0x5D0 = hknpMotionPropertiesLibrary*  motion properties library (hkRefPtr)
 //   +0x5D8 = hknpBodyQualityLibrary*       body quality library (hkRefPtr)
 //   +0x648 = void*      event dispatcher (hknpEventDispatcher*)
-//   +0x690 = void*      read/write lock (critical section)
+//   +0x690 = hknpThreadSafetyCheck  the check above, no lock
 //
 // All REL::IDs verified against fo4_database.csv for Fallout 4 VR.
 // Ghidra RE on Fallout4VR.exe.unpacked.exe.
@@ -250,8 +244,7 @@ namespace RE
 
 		/// Cast a ray through the world, collecting hits into the collector.
 		///
-		/// Self-locking: acquires read lock at world+0x690 internally.
-		/// Callers do NOT need to manage locking.
+		/// Takes no lock: hold a hknpBSWorld::ReadLock.
 		///
 		/// @param a_query     Raycast query struct (start point, direction, max distance)
 		/// @param a_collector Receives hit results (use hknpClosestHitCollector or hknpAllHitsCollector)
@@ -276,8 +269,7 @@ namespace RE
 		/// Sweep a shape through the world (linear cast / shape cast).
 		/// This is the Havok 2014 equivalent of "linearCast" from older Havok versions.
 		///
-		/// Self-locking: acquires read lock at world+0x690 internally.
-		/// Callers do NOT need to manage locking.
+		/// Takes no lock: hold a hknpBSWorld::ReadLock.
 		///
 		/// @param a_query              A hknpShapeCastQuery*. Its filter is the world's, GetCollisionFilter()
 		/// @param a_queryOrientation   The query shape's rotation (a hkRotationf*, three hkVector4f columns)
@@ -292,8 +284,7 @@ namespace RE
 
 		/// Find the closest points between a shape and the world geometry.
 		///
-		/// Self-locking: acquires read lock at world+0x690 internally.
-		/// Callers do NOT need to manage locking.
+		/// Takes no lock: hold a hknpBSWorld::ReadLock.
 		///
 		/// @param a_query     A hknpClosestPointsQuery: the hknpCollisionQuery (00-1F), the query shape at 20, the greatest
 		///                    distance (float) at 28, a qword 0 at 30 (as DecalCaster::GetPenetrations fills it)
@@ -313,15 +304,14 @@ namespace RE
 		/// of each candidate body against the query AABB. Results are filtered by
 		/// collisionFilterInfo.
 		///
-		/// Self-locking: acquires read lock at world+0x690 internally.
-		/// Callers do NOT need to manage locking.
+		/// Takes no lock: hold a hknpBSWorld::ReadLock.
 		///
 		/// Internal behavior (Ghidra confirmed):
-		///   1. Acquires read lock at world+0x690
+		///   1. Havok's thread check at world+0x690
 		///   2. Converts AABB to broadphase quantized shorts
 		///   3. Broadphase tree query → candidate body ID array
 		///   4. For each candidate: collision filter check + narrowphase overlap test
-		///   5. Releases read lock, frees candidates
+		///   5. Ends the check, frees candidates
 		///
 		/// @param a_query     hknpAabbQuery struct (0x40 bytes, see hknpAabbQuery.h)
 		/// @param a_collector Receives hits (use hknpAllHitsCollector for multiple results)
@@ -480,7 +470,7 @@ namespace RE
 			func(this, a_bodyIds, a_count, a_activationMode);
 		}
 
-		/// Flush deferred body additions (when CreateBody was called with additionMode=0).
+		/// Adds the bodies that wait for it now: those made with AdditionMode::kAddBodyInNextStep.
 		/// Only needed if you batch-create bodies with deferred mode.
 		void CommitAddBodies()
 		{
@@ -807,7 +797,7 @@ namespace RE
 		/// @param a_angVelOut    [out] Computed angular velocity (float[4])
 		///
 		/// Example (VR hand tracking):
-		///   float targetPos[4] = { handX * kHavokScale, handY * kHavokScale, handZ * kHavokScale, 0 };
+		///   float targetPos[4] = { handX * BS_TO_HK_SCALE, handY * BS_TO_HK_SCALE, handZ * BS_TO_HK_SCALE, 0 };
 		///   float targetRot[4] = { qx, qy, qz, qw };
 		///   float linVel[4], angVel[4];
 		///   world->ComputeHardKeyFrame(handBodyId, targetPos, targetRot, dt, linVel, angVel);

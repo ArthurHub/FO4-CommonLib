@@ -26,7 +26,7 @@
 //   cinfo.shape = myShape;
 //   cinfo.motionId = { world->AllocateMotion() };
 //   cinfo.qualityId = 0xFF;  // the default of its kind; the motion's creation info has the motion properties
-//   cinfo.position = { x * kHavokScale, y * kHavokScale, z * kHavokScale, 0 };
+//   cinfo.position = { x * BS_TO_HK_SCALE, y * BS_TO_HK_SCALE, z * BS_TO_HK_SCALE, 0 };
 //   cinfo.userData = 0;  // MUST be 0 or valid pointer!
 //   auto bodyId = world->CreateBody(cinfo);
 
@@ -89,8 +89,8 @@ namespace RE
 	{
 	public:
 		/// Default constructor — sets safe defaults.
-		/// After construction: shape=nullptr, bodyId=auto, motionId=auto,
-		/// the default quality, identity orientation, zero position.
+		/// After construction: no shape, a body ID that the world chooses, the default quality, identity orientation, zero
+		/// position, and a motionId of none, with which CreateBody crashes: set it (see motionId).
 		hknpBodyCinfo()
 		{
 			typedef hknpBodyCinfo*         func_t(hknpBodyCinfo*);

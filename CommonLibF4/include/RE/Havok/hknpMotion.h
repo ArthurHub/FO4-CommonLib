@@ -16,7 +16,7 @@
 // Confirmed by reading actual motion data in HIGGS-FO4VR contact detection.
 //
 // Coordinate space: all positions/velocities are in Havok space (1 unit = 70 game units).
-// Use HavokUtils::kHavokScale (1/70) to convert to game space.
+// Multiply by HK_TO_BS_SCALE (BSHavok.h) to convert to game space.
 //
 // Usage:
 //   // Get motion for a body
@@ -83,7 +83,7 @@ namespace RE
 	struct hknpMotion
 	{
 	public:
-		// +0x00: World-space position (Havok coordinates, divide by kHavokScale for game units).
+		// +0x00: World-space position (Havok coordinates, times HK_TO_BS_SCALE for game units).
 		// This is the CENTER OF MASS position, not necessarily the visual origin.
 		// w is the mass factor: RebuildMotionMassProperties multiplies the shapes' mass by it, and SetBodyMass sets it.
 		hkVector4f position;  // 00
