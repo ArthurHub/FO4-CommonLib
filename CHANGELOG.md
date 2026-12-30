@@ -317,10 +317,12 @@ Code that uses these gets the right result now. If you worked round one of them,
 
 **On VR**
 
-- The members of these are where VR has them: the projectiles, `PlayerCharacter`, `PlayerCamera`, `PlayerControls`, `VATS`,
-  `FavoritesManager`, `ImageSpaceManager`, `Interface3D::Renderer`, `ActorValueInfo`, `BGSSaveLoadManager`, many menus
+- The members of these are where VR has them: the projectiles, `PlayerCharacter`, `PlayerCamera`, the camera states,
+  `PlayerControls`, the input devices, `VATS`, `PowerArmorGeometry`, `FavoritesManager`, `ImageSpaceManager`,
+  `Interface3D::Renderer`, `ActorValueInfo`, `BGSSaveLoadManager`, many menus
   (workshop, container, barter, examine, Pip-Boy, message box, holotape, power armor), and the renderer's `Context`, `State`,
-  `RenderTargetManager` and `RendererShadowState`.
+  `RenderTargetManager` and `RendererShadowState`. If your plugin adds an offset of its own to reach one, use the member
+  and remove the offset: `PlayerCharacter::syncedXPChange`, for example, went from 0x1250 to 0x1280.
 - `MiddleHighProcessData` from `headNode` to `animationVariableCache`, the active effects and the animation graph among them:
   they were read 8 bytes too early.
 - `TESDataHandler::GetRuntimeData`, `ContainerMenu::TakeAllItems` and `SitWaitMenu::OnExitFurniture` work.

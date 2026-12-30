@@ -13,7 +13,7 @@ The [starter plugin](getting-started.md) registers its message listener once, in
 | `kPostLoad` | Connect to another plugin after the DLLs have loaded |
 | `kGameLoaded` | Register a UI sink at the main menu. A save may not be loaded yet |
 | `kPreLoadGame` | Release state associated with the previous save |
-| `kPostLoadGame` | Resolve references again after a successful load |
+| `kPostLoadGame` | Resolve references again. F4SE also sends it when the load failed: `message->data` is not null when it succeeded |
 | `kNewGame` | Reset state for a new game |
 
 ## Log menus opening and closing
@@ -61,5 +61,8 @@ two sides of the transfer. See [actors and inventory](actors-and-inventory.md).
 
 [Dispatch](../include/RE/Bethesda/BSTEvent.h) calls sinks synchronously under the source lock.
 Return `kContinue` to let other sinks receive the event. `kStop` ends dispatch to later sinks.
-Keep the callback short. For deferred work, copy the values you need and queue a task through
-`F4SE::GetTaskInterface()->AddTask(...)` when the interface is available. Event references expire after dispatch.
+Keep the callback short. Event references expire after dispatch.
+
+Many events come on a worker thread. To change something in the game, copy the values you need and hand them to
+the game thread with [a queue of your own](hooks.md#a-complete-hook-run-work-on-the-game-thread).
+`F4SE::GetTaskInterface()->AddTask(...)` does not do that. See [threads](threads.md).

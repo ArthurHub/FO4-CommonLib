@@ -19,7 +19,7 @@ alongside newer flat releases. It retains the CMake target `CommonLibF4::CommonL
 | --- | --- | --- |
 | VR | 1.2.72 | Your plugin uses VR layouts or VR-only members |
 | Flat | 1.10.163, 1.10.984, 1.11.240 | One DLL for the three flat releases |
-| Cross (default) | VR and flat | One DLL for both, using runtime accessors wherever layouts differ |
+| Cross (default) | VR and flat | One DLL for both. Many classes have [the wrong member offsets](CommonLibF4/docs/runtime-support.md#classes-that-differ-in-a-cross-build) on one of the two games, so your code needs runtime accessors |
 
 For example, `NiCamera::viewFrustum` is a pointer in VR and an inline value on flat. Use `GetViewFrustum()` in
 shared code. See [runtime support](CommonLibF4/docs/runtime-support.md) for CMake options, version checks and
@@ -32,8 +32,9 @@ missing addresses. Only 1.11.240 has been checked in the 1.11.x series.
 | Fix a plugin that fails to load | [Runtime files and troubleshooting](CommonLibF4/docs/getting-started.md#troubleshooting) |
 | Share one codebase across VR and flat | [Runtime support](CommonLibF4/docs/runtime-support.md) |
 | React to game loads and menu changes | [Messages and events](CommonLibF4/docs/events.md) |
+| Know which thread my code runs on | [Threads](CommonLibF4/docs/threads.md) |
 | Find a reference, count items or inspect equipped stacks | [Actors and inventory](CommonLibF4/docs/actors-and-inventory.md) |
-| Check a call or patch site before using it | [Hooks and patches](CommonLibF4/docs/hooks.md) |
+| Hook a call, or run code every frame | [Hooks and patches](CommonLibF4/docs/hooks.md) |
 | Cast a ray, create a body or handle collisions | [Havok](CommonLibF4/docs/havok.md) |
 | Change lights or work with the Pip-Boy and per-eye cameras | [VR layouts and rendering](CommonLibF4/docs/vr-lights-pipboy-camera.md) |
 | Check binding coverage and in-game results | [Coverage](#numbers) and [test results](#in-game-test-results) |
@@ -61,7 +62,7 @@ Look for a comment on the line that declares the relocation.
 | Tag | Evidence on VR |
 | --- | --- |
 | `// VR: verified` | Tested in game. An independent reading of the executable also confirms the name, arguments, result and description |
-| `// VR: tested` | A test observed the effect in game or a released mod uses the binding. Details in the description may still be wrong |
+| `// VR: tested` | A test observed the effect in game, or a mod that is known to work relies on it. Use by a mod alone is not enough. Details in the description may still be wrong |
 | `// VR: checked` | The address and arguments were checked in the executable. The effect still needs confirmation in game |
 | `// VR: broken (why)` | The binding has no usable VR address. See the comment for the reason |
 | No tag | Unknown |

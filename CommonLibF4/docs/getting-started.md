@@ -14,7 +14,10 @@ You can build the DLL before installing the game.
 git init HelloCommonLib
 Set-Location HelloCommonLib
 git submodule add https://github.com/ArthurHub/FO4-CommonLib.git external/FO4-CommonLib
+git -C external/FO4-CommonLib checkout v3.0.0
 ```
+
+Stay on a released version. Read the [changelog](../../CHANGELOG.md) before you move to a newer one.
 
 Create these three files in `HelloCommonLib/`. When adding the library to an existing project, merge the
 dependencies into your project's vcpkg manifest.
@@ -42,7 +45,13 @@ target_link_libraries(HelloCommonLib PRIVATE CommonLibF4::CommonLibF4)
 ```
 
 The nested `CommonLibF4` directory builds just the library. The target supplies the include paths, C++23
-requirement and runtime definitions. This example uses the default [cross build](runtime-support.md).
+requirement and runtime definitions.
+
+> [!IMPORTANT]
+> **Choose VR or flat before you read any field of a game object.** This example builds one DLL for both, which is safe
+> only because it reads none. In such a cross build many members compile and then read the wrong place on one of the games.
+> Add the [options for VR only or flat only](runtime-support.md#choose-a-build) to the configure command below, unless
+> you need one DLL for both.
 
 **`main.cpp`**
 

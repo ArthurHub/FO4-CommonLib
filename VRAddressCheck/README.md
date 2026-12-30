@@ -53,7 +53,8 @@ Use the [shared definitions](../README.md#what-works-on-vr). Place the marker on
 in the same change that adds or tests the binding.
 
 - An offline match alone cannot establish the arguments, return value or observed effect.
-- For `tested`, record an observable effect or a released mod using the binding. For a hook, confirm the live
+- For `tested`, record an observable effect, or a mod that is known to work and relies on the binding. That some
+  mod uses it is not enough. For a hook, confirm the live
   bytes and establish that the call is the intended one.
 - For `verified`, an independent reader must also confirm the name, arguments, result and description without
   seeing the declaration first. Changing any of those four returns the tag to `tested` pending review.

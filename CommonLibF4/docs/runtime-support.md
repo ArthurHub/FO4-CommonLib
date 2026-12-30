@@ -1,7 +1,8 @@
 # Runtime support
 
 Choose the DLLs you plan to ship before using fields from the headers. A VR-only DLL and a flat-only DLL can
-share source code while compiling different layouts. A single DLL for both needs runtime accessors.
+share source code while compiling different layouts. A single DLL for both needs runtime accessors, and a wrong field
+read there gives no error. Choose it only when you need one file for both games.
 
 ## Choose a build
 
@@ -51,8 +52,9 @@ std::optional<RE::NiMatrix3> RoomRotation()
 
 ## Reading fields in a cross build
 
-A runtime check cannot change the offsets the compiler used for direct field access. For example,
-[NiCamera](../include/RE/NetImmerse/NiCamera.h) declares the flat layout in a cross build.
+A runtime check cannot change the offsets the compiler used for direct field access. A cross build has one layout for
+each class, mostly flat's, and [for a few classes VR's](#classes-that-differ-in-a-cross-build). For example,
+[NiCamera](../include/RE/NetImmerse/NiCamera.h) declares the flat layout.
 On flat, the frustum is stored at `0x160`. On VR, a pointer to it is at `0x200`.
 Use the following accessors on a live camera.
 
@@ -65,6 +67,48 @@ Use the following accessors on a live camera.
 
 If an accessor is missing, check both layouts before adding one with `REL::RelocateMember`. Some fields also
 change type, as the frustum does. See [VR layouts](vr-lights-pipboy-camera.md) for more examples.
+
+### Classes that differ in a cross build
+
+Calling the functions of these classes is safe. Reading or writing their members directly is not, on the game named in
+the heading, unless the member comes before the first one that moves. The list compares the compiled layouts of 3.0.0.
+
+**Wrong on flat.** These have VR's layout:
+
+| Class | From | Use instead |
+| --- | --- | --- |
+| `PlayerCharacter` | flat `0x628` | `GetFirstPerson3D()`, or a function. The members it has from `Actor` are right, but for `ActorState::headTracking` on VR |
+| `MiddleHighProcessData` | flat `0x1F8` | |
+| `BSScript::Internal::VirtualMachine` | flat `0xA000` | |
+
+**Wrong on VR.** These have flat's layout:
+
+| Area | Classes |
+| --- | --- |
+| Scene graph | `NiNode`, `NiCamera`, `NiLight`, `NiGeometry` and all classes derived from them, `BSShadowFrustumLight`, `BSShadowDirectionalLight`, `ShadowSceneNode`, `BSCullingGroup`, `BSFaceGenManager`. Use `NiNode::GetRuntimeData()` for the children |
+| Player and input | `PlayerCamera`, `PlayerControls`, `PlayerControlsData`, `ActivateHandler`, `LookHandler`, `ControlMap`, `BSInputDeviceManager`, `ViewCaster` and the classes around it |
+| Actors and combat | `ActorState` (`headTracking` only), `Projectile` and all classes derived from it, `VATS`, `BGSDismembermentManager`, `PowerArmorGeometry` |
+| Menus | `IMenu` (`depthPriority`) and with it every menu. Most have more that moves, as the containers, the workbenches, the Pip-Boy, the workshop, the favorites and the terminals. `Inventory3DManager`, `DisplayItemModel`, `FlatScreenModel`, `PipboyManager`, `PipboyDataManager`, `PipboyMapData`, `FavoritesManager`, `MultiActivateManager`, `HUDRollover`, `HUDRolloverModel`, `HUDQuickContainerDataModel`, `HUDSubtitleDisplayData`, `MoviePlayer`, `BGSMoviePlayer`, `BSScaleformRenderer` |
+| World | `Sky`, `BGSDecalManager`, `BGSDecalNode`, `ImageSpaceManager`, `BGSSaveLoadGame`, `BGSDefaultObjectManager`, `ActorValueInfo` |
+| Shaders and materials | `BSRenderPass`, `BSShaderAccumulator`, `BSShaderData`, `BSShaderMaterial` and all materials derived from it, `BSLightingShaderProperty`, `BSSkyShaderProperty`, `BSGrassShaderProperty`, `BSDFLightShader`, `BSDFCompositeShader` |
+
+**Wrong on both games.** `BSTriShape` and all classes derived from it: `numTriangles` compiles to `0x120`, but is at `0x160` on
+flat and `0x1A0` on VR. Use `GetTriShapeRuntimeData()`, and `GetDynamicRuntimeData()`, `GetSubIndexRuntimeData()` or
+`GetInstanceRuntimeData()` of the derived class.
+
+**Left out.** Some classes don't declare the members that differ, so using one is a compile error. These have an accessor:
+
+| Class | Accessor |
+| --- | --- |
+| `BSGeometry`, and with it the shapes, lines and particles | `GetRuntimeData()` |
+| `BSFadeNode` | `GetFadeNodeRuntimeData()` |
+| `BSFlattenedBoneTree` | `GetBoneTreeRuntimeData()` |
+| `TESDataHandler` | `GetRuntimeData()` |
+
+A class that holds one of the classes above, as `HUDDataModel` does, has everything after it in the wrong place too. The size of a class can also
+differ where no member does: don't allocate one with `sizeof`, and don't derive from one, without checking it.
+
+For a class that isn't here, look in its header for an `#if` with `FALLOUT_CROSS_VR` or `ENABLE_FALLOUT_VR` around the members.
 
 ## Missing addresses
 

@@ -13,13 +13,14 @@ for the plugin interfaces.
 
 ## Plugin lifecycle and compatibility
 
-[Build a plugin](getting-started.md) · [Choose runtimes](runtime-support.md) · [Check hook sites](hooks.md)
+[Build a plugin](getting-started.md) · [Choose runtimes](runtime-support.md) · [Check hook sites](hooks.md) · [Threads](threads.md)
 
 | Task | Start with | Header |
 | --- | --- | --- |
 | Initialize logging and F4SE interfaces | `F4SE::Init`, `F4SE::InitInfo` | [API.h](../include/F4SE/API.h) |
 | Declare plugin compatibility or listen for messages | `F4SE::PluginVersionData`, `F4SE::MessagingInterface` | [Interfaces.h](../include/F4SE/Interfaces.h) |
-| Queue work for the game or UI | `F4SE::TaskInterface::AddTask`, `AddUITask` | [Interfaces.h](../include/F4SE/Interfaces.h) |
+| Run work on the game thread or every frame | [A frame hook](hooks.md#a-complete-hook-run-work-on-the-game-thread) on `HookSites::OnIdleDemoteQueuedActors` or, on VR, `MainUpdateFrameTick` | [HookSites.h](../include/RE/Bethesda/HookSites.h) |
+| Run work later on some thread of the game | `F4SE::TaskInterface::AddTask`, `AddUITask`. [Not the game thread](threads.md) | [Interfaces.h](../include/F4SE/Interfaces.h) |
 | Save plugin data with a character | `F4SE::SerializationInterface`, `SetSaveCallback`, `SetLoadCallback`, `SetRevertCallback` | [Interfaces.h](../include/F4SE/Interfaces.h) |
 | Register Papyrus functions | `F4SE::PapyrusInterface::Register` | [Interfaces.h](../include/F4SE/Interfaces.h) |
 | Identify the current runtime | `REL::Module::IsVR`, `IsF4`, `IsNG`, `IsAE` | [Module.h](../include/REL/Module.h) |
