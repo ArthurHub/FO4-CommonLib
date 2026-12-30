@@ -121,7 +121,8 @@ namespace RE::BSResource::SDirectory2
 	}
 
 	/**
-	 * The same as an AsyncStream.
+	 * The same as an AsyncStream. It crashes for a file of an archive the game keeps in memory (the INI's
+	 * SResourceArchiveMemoryCacheList: Misc, Shaders, Interface and Materials): those have no async stream.
 	 */
 	inline bool Retrieve(Cursor& a_cursor, BSTSmartPointer<AsyncStream>& a_stream)
 	{
