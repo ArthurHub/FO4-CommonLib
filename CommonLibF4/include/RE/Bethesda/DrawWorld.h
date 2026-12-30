@@ -717,7 +717,7 @@ namespace RE
 		/**
 		 * Which way the light on a decal goes: a unit vector from the nearest light with a shadow that reaches it. It looks through the first
 		 * 8 lights of the object the decal is on, from the object's place, or without an object the scene's lights with a shadow, from the
-		 * decal's. The sun's direction where the scene is lit by the sun alone, a fixed one where no such light reaches it.
+		 * decal's. The sun's direction where the scene is lit by the sun alone, zero where no such light reaches it.
 		 */
 		[[nodiscard]] inline NiPoint3 GetWorldLightDirForDecal(const BSDeferredDecal::BSDFDecal* a_decal)
 		{
