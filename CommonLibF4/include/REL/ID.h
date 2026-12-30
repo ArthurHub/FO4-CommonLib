@@ -256,6 +256,10 @@ namespace REL
 			case Module::Runtime::F4:
 				return _f4ID;
 #endif
+#ifdef ENABLE_FALLOUT_VR
+			case Module::Runtime::VR:
+				return 0;
+#endif
 			default:
 				return 0;
 			}
