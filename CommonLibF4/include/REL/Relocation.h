@@ -483,6 +483,10 @@ namespace REL
 			safe_fill(used_address(), a_value, a_count);
 		}
 
+		/**
+		 * Puts a_newFunc in the vtable's slot and returns what was there. The caller has that only once a_newFunc can be
+		 * called: where another thread may call the slot now, a_newFunc has to work before the result is stored.
+		 */
 		template <class U = value_type>
 		std::uintptr_t write_vfunc(std::size_t a_idx, std::uintptr_t a_newFunc)
 			requires(std::same_as<U, std::uintptr_t>)

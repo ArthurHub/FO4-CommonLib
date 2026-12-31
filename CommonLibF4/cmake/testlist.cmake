@@ -1,4 +1,5 @@
 set(TESTS
+	tests/F4SE/TrampolineTests.cpp
 	tests/NoGame.cpp
 	tests/RE/Bethesda/Archive2Tests.cpp
 	tests/RE/Bethesda/AudioUtilTests.cpp

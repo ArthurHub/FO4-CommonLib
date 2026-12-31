@@ -11,6 +11,13 @@ license notice. A corrected address or offset does not count as a breaking chang
 **Notes in the headers.** Many of the members and functions that changed have a comment that starts with `RENAMED:`,
 `RETYPED:`, `CHANGED:`, `MOVED:` or `SPLIT:`. If a name you used is gone, search the headers for the old name.
 
+## Unreleased
+
+- **`write_call`, `write_branch`:** the jump or address in the trampoline is written before the game's code is changed, and
+  a 5-byte call or jump that is already there changes by its offset alone. Before, another thread that ran the call at that
+  moment could crash the game. They still return the original only once the hook is live
+  ([hooks](CommonLibF4/docs/hooks.md#redirecting-a-call)).
+
 ## 3.0.0 - 2026-12-30
 
 Changes since `v2.0.0`. **Check for behavior changes even if your plugin compiles.**

@@ -129,6 +129,10 @@ namespace F4SE
 		return mem;
 	}
 
+	/**
+	 * Writes a 5-byte jump or call at a_src that goes to a_dst through a jump in the trampoline. That jump is written
+	 * first: another thread may run a_src as soon as it is changed.
+	 */
 	void Trampoline::write_5branch(std::uintptr_t a_src, std::uintptr_t a_dst, std::uint8_t a_opcode)
 	{
 #pragma pack(push, 1)
@@ -164,6 +168,10 @@ namespace F4SE
 			mem = reinterpret_cast<TrampolineAssembly*>(it->second);
 		} else {
 			mem = allocate<TrampolineAssembly>();
+			mem->jmp = static_cast<std::uint8_t>(0xFF);
+			mem->modrm = static_cast<std::uint8_t>(0x25);
+			mem->disp = static_cast<std::int32_t>(0);
+			mem->addr = static_cast<std::uint64_t>(a_dst);
 			_5branches.emplace(a_dst, reinterpret_cast<std::byte*>(mem));
 		}
 
@@ -177,14 +185,18 @@ namespace F4SE
 		SrcAssembly assembly;
 		assembly.opcode = a_opcode;
 		assembly.disp = static_cast<std::int32_t>(disp);
-		REL::safe_write(a_src, &assembly, sizeof(assembly));
-
-		mem->jmp = static_cast<std::uint8_t>(0xFF);
-		mem->modrm = static_cast<std::uint8_t>(0x25);
-		mem->disp = static_cast<std::int32_t>(0);
-		mem->addr = static_cast<std::uint64_t>(a_dst);
+		if (*reinterpret_cast<const std::uint8_t*>(a_src) == a_opcode) {
+			// a redirected call or jump changes by its offset alone, so that no thread runs a half-written one
+			REL::safe_write(a_src + offsetof(SrcAssembly, disp), assembly.disp);
+		} else {
+			REL::safe_write(a_src, &assembly, sizeof(assembly));
+		}
 	}
 
+	/**
+	 * Writes a 6-byte jump or call at a_src that goes to a_dst through an address in the trampoline, which is written
+	 * first: another thread may run a_src as soon as it is changed.
+	 */
 	void Trampoline::write_6branch(std::uintptr_t a_src, std::uintptr_t a_dst, std::uint8_t a_modrm)
 	{
 #pragma pack(push, 1)
@@ -206,6 +218,7 @@ namespace F4SE
 			mem = reinterpret_cast<std::uintptr_t*>(it->second);
 		} else {
 			mem = allocate<std::uintptr_t>();
+			*mem = a_dst;
 			_6branches.emplace(a_dst, reinterpret_cast<std::byte*>(mem));
 		}
 
@@ -221,8 +234,6 @@ namespace F4SE
 		assembly.modrm = a_modrm;
 		assembly.disp = static_cast<std::int32_t>(disp);
 		REL::safe_write(a_src, &assembly, sizeof(assembly));
-
-		*mem = a_dst;
 	}
 
 	void Trampoline::log_stats() const

@@ -77,6 +77,10 @@ namespace F4SE
 		[[nodiscard]] constexpr std::size_t allocated_size() const noexcept { return _size; }
 		[[nodiscard]] constexpr std::size_t free_size() const noexcept { return _capacity - _size; }
 
+		/**
+		 * Redirects the jump at a_src to a_dst and returns where it went before. The caller has that only once a_dst can be
+		 * reached: where another thread may run a_src now, a_dst has to work before the result is stored.
+		 */
 		template <std::size_t N>
 		std::uintptr_t write_branch(std::uintptr_t a_src, std::uintptr_t a_dst)
 		{
@@ -102,6 +106,10 @@ namespace F4SE
 			return write_branch<N>(a_src, stl::unrestricted_cast<std::uintptr_t>(a_dst));
 		}
 
+		/**
+		 * Redirects the call at a_src to a_dst and returns where it went before. The caller has that only once a_dst can be
+		 * reached: where another thread may run a_src now, a_dst has to work before the result is stored.
+		 */
 		template <std::size_t N>
 		std::uintptr_t write_call(std::uintptr_t a_src, std::uintptr_t a_dst)
 		{

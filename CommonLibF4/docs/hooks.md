@@ -44,7 +44,8 @@ you know the call to be one that several plugins share, as in [the example below
    `trampoline = true` and a sufficient `trampolineSize` for all your hooks.
 3. Install once while no other thread can execute the site. Check `Verify()` immediately before writing.
    [`F4SE::GetTrampoline().write_call<5>`](../include/F4SE/Trampoline.h) takes the **call address** and
-   replacement function and returns the previous target address.
+   replacement function and returns the previous target address. You have that address only once the replacement is
+   live, so a replacement that another thread may reach at that moment must not depend on it yet.
 4. Keep the original target with its exact signature. For an observation hook, forward the original arguments
    once and preserve the return value. Calling through the patched site again would re-enter your hook.
 
